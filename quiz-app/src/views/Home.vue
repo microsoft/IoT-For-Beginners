@@ -18,9 +18,8 @@ export default {
   name: "Home",
   computed: {
     questions() {
-      return this.$t("quizzes");
+      return messages[this.$i18n.locale].quizzes;
     },
   },
-  i18n: { messages },
 };
 </script>
