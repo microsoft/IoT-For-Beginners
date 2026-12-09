@@ -747,5 +747,5 @@ with open('file.txt', 'w', encoding='utf-8') as f:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免責事項**：  
-本書類はAI翻訳サービス「Co-op Translator」（https://github.com/Azure/co-op-translator）を使用して翻訳されています。正確性には努めておりますが、自動翻訳には誤りや不正確な部分が含まれる場合があります。正式な情報は原文（原言語）の文書が権威ある情報源とみなされるべきです。重要な情報については専門の人間による翻訳をお勧めします。本翻訳の利用に起因するいかなる誤解や誤訳についても、当方は一切の責任を負いかねます。
+本書類はAI翻訳サービス「[Co-op Translator](https://github.com/Azure/co-op-translator)」を使用して翻訳されています。正確性には努めておりますが、自動翻訳には誤りや不正確な部分が含まれる場合があります。正式な情報は原文（原言語）の文書が権威ある情報源とみなされるべきです。重要な情報については専門の人間による翻訳をお勧めします。本翻訳の利用に起因するいかなる誤解や誤訳についても、当方は一切の責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
