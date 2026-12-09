@@ -3,31 +3,22 @@
     <nav>
       <router-link class="navlink" to="/">Home</router-link>
       <label for="locale">locale</label>
-      <select v-model="native_name">
+      <select id="locale" v-model="native_name">
         <option v-for="lan in iso_639_1_map_keys" :key="lan">
           {{ lan }}
         </option>
       </select>
     </nav>
-    <div id="app">
+    <div>
       <h1>{{ $t("title") }}</h1>
-      <router-view>
-        <Quiz />
-      </router-view>
+      <router-view />
     </div>
   </div>
 </template>
 
 <script>
-import Quiz from "@/components/Quiz.vue";
-import messages from "@/assets/translations";
-
 export default {
   name: "App",
-  i18n: { messages },
-  components: {
-    Quiz,
-  },
   data() {
     return {
       native_name: "English",
@@ -49,13 +40,23 @@ export default {
   },
   watch: {
     native_name(val) {
-      this.$root.$i18n.locale = this.iso_639_1_map[val];
+      this.$i18n.locale = this.iso_639_1_map[val];
     },
-  },
-  created() {
-    if (this.$route.query.loc) {
-      this.locale = this.$route.query.loc;
-    }
+    "$route.query.loc": {
+      immediate: true,
+      handler(locale) {
+        if (locale === undefined) return;
+        const entry = Object.entries(this.iso_639_1_map)
+          .find(([, code]) => code === locale);
+        if (entry) {
+          this.native_name = entry[0];
+          this.$i18n.locale = entry[1];
+        } else {
+          this.native_name = "English";
+          this.$i18n.locale = "en";
+        }
+      },
+    },
   },
 };
 </script>
