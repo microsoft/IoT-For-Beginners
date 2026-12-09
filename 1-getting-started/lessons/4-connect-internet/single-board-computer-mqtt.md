@@ -6,7 +6,7 @@ In this part of the lesson, you will connect your Raspberry Pi or virtual IoT de
 
 ## Install the MQTT client package
 
-To communicate with the MQTT broker, you need to install an MQTT library pip package either on your Pi, or in your virtual environment if you are using a virtual device.
+To communicate with the MQTT broker, you need Python 3.7 or higher and an MQTT library pip package either on your Pi, or in your virtual environment if you are using a virtual device.
 
 ### Task
 
@@ -19,7 +19,7 @@ Install the pip package
 1. Run the following command to install the MQTT pip package:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.0,<3.0"
     ```
 
 ## Code the device
@@ -55,7 +55,7 @@ Write the device code.
 1. Add the following code below this new code to create an MQTT client object and connect to the MQTT broker:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()

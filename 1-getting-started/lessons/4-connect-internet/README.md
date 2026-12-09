@@ -220,12 +220,12 @@ Configure a Python virtual environment and install the MQTT pip packages.
     Python 3.9.1
     ```
 
-    > 💁 Your Python version may be different - as long as it's version 3.6 or higher you are good. If not, delete this folder, install a newer version of Python and try again.
+    > 💁 Your Python version may be different - as long as it's version 3.7 or higher you are good. If not, delete this folder, install a newer version of Python and try again.
 
 1. Run the following commands to install the pip package for [Paho-MQTT](https://pypi.org/project/paho-mqtt/), a popular MQTT library.
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.0,<3.0"
     ```
 
     This pip package will only be installed in the virtual environment, and will not be available outside of this.
@@ -286,7 +286,7 @@ Write the server code.
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
