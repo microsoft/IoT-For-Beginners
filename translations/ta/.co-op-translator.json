@@ -37,7 +37,7 @@
   },
   "1-getting-started/lessons/2-deeper-dive/README.md": {
     "original_hash": "9dd7f645ad1c6f20b72fee512987f772",
-    "translation_date": "2025-10-11T11:30:02+00:00",
+    "translation_date": "2026-12-09T22:24:24+00:00",
     "source_file": "1-getting-started/lessons/2-deeper-dive/README.md",
     "language_code": "ta"
   },
@@ -697,7 +697,7 @@
   },
   "6-consumer/lessons/4-multiple-language-support/README.md": {
     "original_hash": "c16de27b0074abe81d6a8bad5e5b1a6b",
-    "translation_date": "2025-10-11T12:14:54+00:00",
+    "translation_date": "2026-12-09T22:16:16+00:00",
     "source_file": "6-consumer/lessons/4-multiple-language-support/README.md",
     "language_code": "ta"
   },
@@ -738,8 +738,8 @@
     "language_code": "ta"
   },
   "README.md": {
-    "original_hash": "29027fa73b2c0eec9a3b01a48641c199",
-    "translation_date": "2026-04-24T15:18:05+00:00",
+    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
+    "translation_date": "2026-12-09T22:15:17+00:00",
     "source_file": "README.md",
     "language_code": "ta"
   },
@@ -760,6 +760,52 @@
     "translation_date": "2026-01-07T01:05:03+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "ta"
+  },
+  "__translation_failures__": {
+    "3-transport/lessons/2-store-location-data/README.md": {
+      "original_hash": "e345843ccfeb7261d81500d19c64d476",
+      "source_file": "3-transport/lessons/2-store-location-data/README.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-09T22:19:24+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/1-predict-plant-growth/README.md": {
+      "original_hash": "d105b44deae539165855c976dcdeca99",
+      "source_file": "2-farm/lessons/1-predict-plant-growth/README.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-09T22:25:39+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md": {
+      "original_hash": "4d8e7a066d75b625e7a979c14157041d",
+      "source_file": "2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-09T22:29:35+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/5-migrate-application-to-the-cloud/README.md": {
+      "original_hash": "5f2d2f4a5a023c93ab34a0cc5b47c0c4",
+      "source_file": "2-farm/lessons/5-migrate-application-to-the-cloud/README.md",
+      "language_code": "ta",
+      "failure_date": "2026-12-09T22:31:50+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    }
   },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
