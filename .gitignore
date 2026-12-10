@@ -9,3 +9,4 @@
 .ipynb_checkpoints
 /node_modules
 quiz-app/dist
+/pdf/

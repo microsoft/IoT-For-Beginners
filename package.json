@@ -4,7 +4,8 @@
 	"description": "IoT for Beginners - A Curriculum",
 	"main": "index.js",
 	"scripts": {
-		"convert": "node_modules/.bin/docsify-to-pdf"
+		"convert": "node docsifytopdf.js",
+		"test:quiz": "node --test quiz-app/tests/quiz.test.mjs"
 	},
 	"repository": {
 		"type": "git",
@@ -23,6 +24,10 @@
 	},
 	"homepage": "https://github.com/microsoft/IoT-For-Beginners#readme",
 	"devDependencies": {
-		"docsify-to-pdf": "0.0.5"
+		"markdown-it": "^15.0.3",
+		"playwright": "^1.65.2"
+	},
+	"engines": {
+		"node": "^22.12.0 || >=24.0.0"
 	}
 }

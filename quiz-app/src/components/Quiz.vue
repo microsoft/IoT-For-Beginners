@@ -1,7 +1,7 @@
 <template>
   <div class="card">
     <div v-for="q in questions" :key="q.id">
-      <div v-if="route == q.id">
+      <div v-if="String($route.params.id) === String(q.id)">
         <h2>{{ q.title }}</h2>
         <hr />
         <h3 v-if="complete" class="message">{{ $t("complete") }}</h3>
@@ -36,24 +36,21 @@ export default {
       currentQuestion: 0,
       complete: false,
       error: false,
-      route: "",
-      locale: "",
     };
   },
   computed: {
     questions() {
-      return this.$t("quizzes");
+      return messages[this.$i18n.locale].quizzes;
     },
   },
 
-  i18n: { messages },
   methods: {
     handleAnswerClick(isCorrect) {
       this.error = false;
       let nextQuestion = this.currentQuestion + 1;
       if (isCorrect == "true") {
-        //always 3 questions per quiz
-        if (nextQuestion < 3) {
+        const quiz = this.questions.find(q => String(q.id) === String(this.$route.params.id));
+        if (nextQuestion < quiz.quiz.length) {
           this.currentQuestion = nextQuestion;
         } else {
           this.complete = true;
@@ -63,9 +60,17 @@ export default {
       }
     },
   },
-  created() {
-    this.route = this.$route.params.id;
-    this.locale = this.$route.query.loc;
+  watch: {
+    "$route.params.id"() {
+      this.currentQuestion = 0;
+      this.complete = false;
+      this.error = false;
+    },
+    "$i18n.locale"() {
+      this.currentQuestion = 0;
+      this.complete = false;
+      this.error = false;
+    },
   },
 };
 </script>

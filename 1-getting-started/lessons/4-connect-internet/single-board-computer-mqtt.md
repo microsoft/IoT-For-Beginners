@@ -19,7 +19,7 @@ Install the pip package
 1. Run the following command to install the MQTT pip package:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
 ## Code the device
@@ -55,7 +55,7 @@ Write the device code.
 1. Add the following code below this new code to create an MQTT client object and connect to the MQTT broker:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,7 +63,7 @@ Write the device code.
     print("MQTT connected!")
     ```
 
-    This code creates the client object, connects to the public MQTT broker, and starts a processing loop that runs in a background thread listening for messages on any subscribed topics.
+    This code creates the client object using Paho's version 2 callback API, with `client_id` set to your unique client name. It connects to the public MQTT broker and starts a processing loop that runs in a background thread listening for messages on any subscribed topics. Paho 2 requires Python 3.7 or newer; use a currently supported Python version.
 
 1. Run the code in the same way as you ran the code from the previous part of the assignment. If you are using a virtual IoT device, then make sure the CounterFit app is running and the light sensor and LED have been created on the correct pins.
 
