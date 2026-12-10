@@ -193,7 +193,7 @@
   },
   "2-farm/lessons/2-detect-soil-moisture/README.md": {
     "original_hash": "4fb20273d299dc8d07a8f06c9cd0cdd9",
-    "translation_date": "2025-08-27T21:21:16+00:00",
+    "translation_date": "2026-12-10T04:23:10+00:00",
     "source_file": "2-farm/lessons/2-detect-soil-moisture/README.md",
     "language_code": "fi"
   },
@@ -738,8 +738,8 @@
     "language_code": "fi"
   },
   "README.md": {
-    "original_hash": "29027fa73b2c0eec9a3b01a48641c199",
-    "translation_date": "2026-04-24T13:13:01+00:00",
+    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
+    "translation_date": "2026-12-10T04:20:20+00:00",
     "source_file": "README.md",
     "language_code": "fi"
   },
@@ -760,6 +760,30 @@
     "translation_date": "2026-01-06T06:37:03+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "fi"
+  },
+  "__translation_failures__": {
+    "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md": {
+      "original_hash": "f3c5d8afa2ef6a0b425ef8ff20615cb4",
+      "source_file": "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md",
+      "language_code": "fi",
+      "failure_date": "2026-12-10T04:21:13+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'wio-terminal-relay.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'wio-terminal-relay.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/2-detect-soil-moisture/pi-soil-moisture.md": {
+      "original_hash": "9d4d00a47d5d0f3e6ce42c0d1020064a",
+      "source_file": "2-farm/lessons/2-detect-soil-moisture/pi-soil-moisture.md",
+      "language_code": "fi",
+      "failure_date": "2026-12-10T04:24:21+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'pi-soil-moisture.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'pi-soil-moisture.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    }
   },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
