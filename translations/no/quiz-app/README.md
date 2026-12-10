@@ -1,119 +1,64 @@
 # Quizer
 
-Disse quizene er forhånds- og etterforelesningsquizene for IoT for nybegynnere-kurset på https://aka.ms/iot-beginners
+Dette er quizene før og etter forelesningene for [IoT for nybegynnere](https://aka.ms/iot-beginners). Appen bruker Vue 3, Vue Router 4 og Vue I18n 11, med Vite til utviklings- og produksjonsbygg.
+
+Quizspørsmålene er samlet fra `src/assets/translations`. Behold det eksisterende JSON-formatet når du redigerer spørsmålene; spørsmålsteksten vises som ren tekst, ikke HTML eller uttrykk for oversettelsesmeldinger.
 
 ## Prosjektoppsett
 
-```
-npm install
+Installer Node.js 22.12 eller nyere i Node 22-serien, eller Node 24 eller nyere. Fra `quiz-app` mappen installerer du de nøyaktige versjonene som er registrert i låsefilen:
+
+```sh
+npm ci
 ```
 
-### Kompilerer og oppdaterer automatisk for utvikling
+Start utviklingsserveren, og åpne deretter localhost-URL-en som vises i terminalen:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompilerer og minimerer for produksjon
+Utviklingsserveren lytter på `127.0.0.1`. Hold den lokal: Den er ikke en produksjonsserver og bør ikke eksponeres mot Internett.
 
-```
+## Bygg og kontroller
+
+Bygg statiske produksjonsfiler i `dist`, og kontroller deretter kildekoden med ESLint:
+
+```sh
 npm run build
-```
-
-### Utfører linting og fikser filer
-
-```
 npm run lint
 ```
 
-### Tilpass konfigurasjonen
+Hvis du vil prøve produksjonsbygget lokalt, kjører du `npm run preview`. Både utviklings- og forhåndsvisningskommandoene er kun for lokal bruk.
 
-Se [Konfigurasjonsreferanse](https://cli.vuejs.org/config/).
+Nettleserregresjonstestene dekker alle fire støttede språkvariantene, quizsvar og fullføring, navigasjon og inndata for språkvarianter som ikke støttes. Etter at du har bygget quizappen ovenfor, kjører du disse kommandoene fra rotmappen til repositoriet for å installere testavhengighetene og nettleseren, og deretter kjøre testene:
 
-Kreditering: Takk til den originale versjonen av denne quiz-appen: https://github.com/arpan45/simple-quiz-vue
-
-
-## Distribuering til Azure
-
-Her er en steg-for-steg guide for å komme i gang:
-
-1. Fork en GitHub-repositorium  
-Sørg for at koden til din statiske webapp ligger i ditt GitHub-repositorium. Fork dette repositoriet.
-
-2. Opprett en Azure Static Web App  
-- Opprett en [Azure-konto](http://azure.microsoft.com)  
-- Gå til [Azure-portalen](https://portal.azure.com)  
-- Klikk på "Opprett en ressurs" og søk etter "Static Web App".  
-- Klikk "Opprett".  
-
-3. Konfigurer den statiske webappen  
-- Grunnleggende:  
-  - Abonnement: Velg ditt Azure-abonnement.  
-  - Ressursgruppe: Opprett en ny ressursgruppe eller bruk en eksisterende.  
-  - Navn: Gi et navn til din statiske webapp.  
-  - Region: Velg regionen nærmest brukerne dine.  
-
-- #### Distribusjonsdetaljer:  
-  - Kilde: Velg "GitHub".  
-  - GitHub-konto: Autoriser Azure til å få tilgang til din GitHub-konto.  
-  - Organisasjon: Velg din GitHub-organisasjon.  
-  - Repositorium: Velg repositoriet som inneholder din statiske webapp.  
-  - Gren: Velg grenen du ønsker å distribuere fra.  
-
-- #### Byggdetaljer:  
-  - Byggeforhåndsinnstillinger: Velg rammeverket appen din er bygget med (f.eks. React, Angular, Vue, osv.).  
-  - App-plassering: Angi mappen som inneholder appkoden din (f.eks. / hvis den er i roten).  
-  - API-plassering: Hvis du har en API, angi dens plassering (valgfritt).  
-  - Utdata-plassering: Angi mappen der byggeutdataene genereres (f.eks. build eller dist).  
-
-4. Gjennomgå og opprett  
-Gjennomgå innstillingene dine og klikk "Opprett". Azure vil sette opp nødvendige ressurser og opprette en GitHub Actions-arbeidsflyt i ditt repositorium.
-
-5. GitHub Actions-arbeidsflyt  
-Azure vil automatisk opprette en GitHub Actions-arbeidsflytfil i ditt repositorium (.github/workflows/azure-static-web-apps-<name>.yml). Denne arbeidsflyten vil håndtere bygge- og distribusjonsprosessen.
-
-6. Overvåk distribusjonen  
-Gå til "Actions"-fanen i ditt GitHub-repositorium.  
-Du bør se en arbeidsflyt som kjører. Denne arbeidsflyten vil bygge og distribuere din statiske webapp til Azure.  
-Når arbeidsflyten er fullført, vil appen din være live på den oppgitte Azure-URL-en.
-
-### Eksempel på arbeidsflytfil
-
-Her er et eksempel på hvordan GitHub Actions-arbeidsflytfilen kan se ut:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Ekstra ressurser  
-- [Azure Static Web Apps-dokumentasjon](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions-dokumentasjon](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Distribusjon til Azure
+
+Distribuer innholdet i `quiz-app/dist`, ikke kildetreet eller utviklingsserveren. I [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), kobler du til forken din og bruker disse bygginnstillingene:
+
+| Innstilling | Verdi |
+| --- | --- |
+| Appplassering | `quiz-app` |
+| API-plassering | La stå tomt |
+| Utdataplassering | `dist` |
+| Node.js | En versjon som støttes av `package.json` |
+
+La Azure generere distribusjonsarbeidsflyten, og lagre distribusjonstokenet som en GitHub Actions-hemmelighet. Legg aldri tokenet i kildekoden.
+
+Den medfølgende `public/staticwebapp.config.json` skriver om klientsideruter som `/quiz/1` til `index.html`, slik at det fungerer å oppdatere en quiz-URL. Andre statiske verter trenger samme reservevisning for historikk. Hvis du vil distribuere under en undermappe, angir du Vites `base` alternativ i `vite.config.mjs`; ruteren bruker automatisk denne basisbanen.
+
+Kreditering: Basert på [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
