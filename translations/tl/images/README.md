@@ -1,12 +1,14 @@
-# Mga Larawan
+# Mga larawan
 
-Ang mga larawan sa [icons](../../../images/icons) folder ay mula sa [Noun Project](https://thenounproject.com) at nangangailangan ng pagkilala. Ang bawat larawan ay may nakalistang kinakailangang pagkilala. Ang mga larawang ito ay dapat gamitin para sa anumang diagram na nangangailangan ng mga ito upang mapanatili ang pagkakapare-pareho ng mga imahe.
+Gumagamit ang ilang diagram ng mga icon mula sa [Noun Project](https://thenounproject.com). Nakalista ang mga gumawa at pagkilala sa kanila sa [Mga pagkilala sa pinagmulan ng larawan](../attributions.md). Walang hiwalay na `icons` folder sa repositoryong ito; gamitin ang kasalukuyang [Diagrams.sketch](../../../images/Diagrams.sketch) dokumento bilang panimulang punto para sa magkakatugmang mga larawan, at panatilihin ang mga kinakailangang pagkilala kapag muling ginagamit ang isang icon.
 
-Ang [Diagrams.sketch](../../../images/Diagrams.sketch) file ay isang [Sketch](https://www.sketch.com) na dokumento na naglalaman ng lahat ng diagram na ginagamit sa mga aralin at proyekto. Kung ikaw ay kasali sa isang pagsasalin, mangyaring isalin din ang mga ito sa pamamagitan ng pagkopya at pag-update ng dokumento, o sa pamamagitan ng pagbibigay ng listahan ng mga salitang kailangang isalin bilang isang GitHub issue.
+Ang [Diagrams.sketch](../../../images/Diagrams.sketch) file ay isang [Sketch](https://www.sketch.com) na dokumentong naglalaman ng lahat ng diagram na ginamit sa mga aralin at proyekto. Kung kasali ka sa isang pagsasalin, pakisalin din ang mga ito sa pamamagitan ng pagkopya at pag-update sa dokumento, o sa pamamagitan ng pagbibigay ng listahan ng mga salitang kailangan mong ipasalin bilang isang isyu sa GitHub.
 
-Ang iba pang mga larawan ay ginagamit sa buong mga aralin at proyekto.
+Ginagamit ang iba pang larawan sa kabuuan ng mga aralin at proyekto.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
