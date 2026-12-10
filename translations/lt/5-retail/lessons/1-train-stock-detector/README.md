@@ -1,167 +1,192 @@
-# Sukurkite atsargų detektorių
+# Išmokykite atsargų detektorių
 
-![Pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-19.cf6973cecadf080c.webp)
+![Šios pamokos apžvalga, pateikta sketchnote forma](../../../../../translated_images/lt/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Sketchnote autorė – [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę versiją.
 
-Šiame vaizdo įraše pateikiama objekto aptikimo ir Azure Custom Vision paslaugos apžvalga, kuri bus aptarta šioje pamokoje.
+Šiame vaizdo įraše apžvelgiama objektų aptikimo funkcija „Azure Custom Vision“ tarnyboje – tarnyboje, kurią aptarsime šioje pamokoje.
 
-[![Custom Vision 2 - Objekto aptikimas paprastai | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![„Custom Vision 2“ – paprastas objektų aptikimas | „The Xamarin Show“](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte vaizdo įrašą
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą
 
-## Klausimai prieš paskaitą
+## Testas prieš paskaitą
 
-[Klausimai prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Testas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Įvadas
 
-Ankstesniame projekte naudojote dirbtinį intelektą, kad sukurtumėte vaizdų klasifikatorių – modelį, kuris gali nustatyti, ar vaizde yra kažkas, pavyzdžiui, prinokusių ar neprinokusių vaisių. Kitas dirbtinio intelekto modelio tipas, kurį galima naudoti su vaizdais, yra objekto aptikimas. Šie modeliai neklasifikuoja vaizdo pagal žymes, o yra mokomi atpažinti objektus ir gali juos surasti vaizduose, ne tik aptikti, kad objektas yra vaizde, bet ir nustatyti, kurioje vaizdo vietoje jis yra. Tai leidžia skaičiuoti objektus vaizduose.
+Ankstesniame projekte naudojote DI vaizdų klasifikatoriui išmokyti – tai modelis, galintis nustatyti, ar vaizde yra kažkas, pavyzdžiui, prinokusių ar neprinokusių vaisių. Kitas DI modelio tipas, kurį galima naudoti su vaizdais, yra objektų aptikimas. Šie modeliai vaizdo neklasifikuoja pagal žymas; jie mokomi atpažinti objektus ir rasti juos vaizduose. Jie ne tik nustato, kad objektas yra vaizde, bet ir aptinka jo vietą vaizde. Taip galima suskaičiuoti objektus vaizduose.
 
-Šioje pamokoje sužinosite apie objekto aptikimą, įskaitant tai, kaip jis gali būti naudojamas mažmeninėje prekyboje. Taip pat sužinosite, kaip debesyje apmokyti objekto aptikimo modelį.
+Šioje pamokoje sužinosite apie objektų aptikimą ir kaip jį galima naudoti mažmeninėje prekyboje. Taip pat sužinosite, kaip išmokyti objektų detektorių debesyje.
 
 Šioje pamokoje aptarsime:
 
-* [Objekto aptikimą](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objekto aptikimo naudojimą mažmeninėje prekyboje](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objekto aptikimo modelio mokymą](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objekto aptikimo modelio testavimą](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objekto aptikimo modelio per-mokymą](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Objektų aptikimą](#object-detection)
+* [Objektų aptikimo naudojimą mažmeninėje prekyboje](#use-object-detection-in-retail)
+* [Objektų detektoriaus mokymą](#train-an-object-detector)
+* [Objektų detektoriaus testavimą](#test-your-object-detector)
+* [Objektų detektoriaus mokymą iš naujo](#retrain-your-object-detector)
 
-## Objekto aptikimas
+## Objektų aptikimas
 
-Objekto aptikimas apima objektų aptikimą vaizduose naudojant dirbtinį intelektą. Skirtingai nei vaizdų klasifikatorius, kurį apmokėte ankstesniame projekte, objekto aptikimas nėra susijęs su geriausios žymės numatymu visam vaizdui, o su vieno ar kelių objektų suradimu vaizde.
+Objektų aptikimas – tai objektų aptikimas vaizduose naudojant DI. Skirtingai nuo vaizdų klasifikatoriaus, kurį išmokėte ankstesniame projekte, objektų aptikimo tikslas nėra nustatyti geriausią viso vaizdo žymą, o rasti vieną ar daugiau objektų vaizde.
 
-### Objekto aptikimas vs vaizdų klasifikavimas
+### Objektų aptikimas ir vaizdų klasifikavimas
 
-Vaizdų klasifikavimas susijęs su viso vaizdo klasifikavimu – kokia tikimybė, kad visas vaizdas atitinka kiekvieną žymę. Jūs gaunate tikimybes kiekvienai žymei, kuri buvo naudojama modelio mokymui.
+Vaizdų klasifikavimas – tai viso vaizdo klasifikavimas: kokia tikimybė, kad visas vaizdas atitinka kiekvieną žymą. Gaunate tikimybes pagal visas žymas, kurios buvo naudojamos modeliui mokyti.
 
-![Vaizdų klasifikavimas anakardžių riešutams ir pomidorų pastai](../../../../../translated_images/lt/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Anakardžių riešutų ir pomidorų pastos klasifikavimas pagal vaizdą](../../../../../translated_images/lt/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Pavyzdyje aukščiau du vaizdai klasifikuojami naudojant modelį, apmokytą klasifikuoti anakardžių riešutų indelius arba pomidorų pastos skardines. Pirmasis vaizdas yra anakardžių riešutų indelis, ir klasifikatorius pateikia du rezultatus:
+Pirmiau pateiktame pavyzdyje du vaizdai klasifikuojami naudojant modelį, išmokytą klasifikuoti anakardžių riešutų indelius arba pomidorų pastos skardines. Pirmajame vaizde yra anakardžių riešutų indelis, o vaizdų klasifikatorius pateikė du rezultatus:
 
-| Žymė            | Tikimybė |
-| ---------------- | --------: |
-| `anakardžių riešutai`  | 98.4%       |
-| `pomidorų pasta` | 1.6%        |
+| Žyma            | Tikimybė |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Antrasis vaizdas yra pomidorų pastos skardinė, ir rezultatai yra:
+Antrajame vaizde yra pomidorų pastos skardinė, o rezultatai yra tokie:
 
-| Žymė            | Tikimybė |
-| ---------------- | --------: |
-| `anakardžių riešutai`  | 0.7%        |
-| `pomidorų pasta` | 99.3%       |
+| Žyma            | Tikimybė |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Galėtumėte naudoti šias vertes su procentine riba, kad numatytumėte, kas yra vaizde. Bet kas, jei vaizde būtų kelios pomidorų pastos skardinės arba tiek anakardžių riešutų, tiek pomidorų pasta? Rezultatai greičiausiai neatitiktų jūsų lūkesčių. Čia praverčia objekto aptikimas.
+Šias reikšmes galėtumėte naudoti kartu su slenkstine procentine reikšme, kad nuspėtumėte, kas yra vaizde. Bet kas, jei vaizde būtų kelios pomidorų pastos skardinės arba ir anakardžių riešutų, ir pomidorų pastos? Tikėtina, kad rezultatai nebūtų tokie, kokių tikitės. Čia ir praverčia objektų aptikimas.
 
-Objekto aptikimas apima modelio mokymą atpažinti objektus. Vietoj to, kad pateiktumėte vaizdus su objektu ir nurodytumėte, kad kiekvienas vaizdas yra viena žymė ar kita, jūs pažymite vaizdo dalį, kurioje yra konkretus objektas, ir priskiriate žymę. Galite pažymėti vieną objektą vaizde arba kelis. Tokiu būdu modelis išmoksta, kaip atrodo pats objektas, o ne tik kaip atrodo vaizdai, kuriuose yra objektas.
+Objektų aptikimas apima modelio mokymą atpažinti objektus. Užuot pateikę jam vaizdus su objektu ir nurodę, kad kiekvienas vaizdas priklauso vienai ar kitai žymai, pažymite vaizdo sritį, kurioje yra konkretus objektas, ir priskiriate jai žymą. Vaizde galite pažymėti vieną arba kelis objektus. Taip modelis išmoksta, kaip atrodo pats objektas, o ne tik kaip atrodo vaizdai, kuriuose yra tas objektas.
 
-Kai vėliau naudojate modelį vaizdų numatymui, vietoj žymių ir procentų sąrašo gaunate aptiktų objektų sąrašą su jų ribojančiais langeliais ir tikimybe, kad objektas atitinka priskirtą žymę.
+Kai vėliau naudosite modelį vaizdams nuspėti, vietoj žymų ir procentinių reikšmių sąrašo gausite aptiktų objektų sąrašą, kuriame bus nurodyti jų aprėžimo langeliai ir tikimybė, kad objektas atitinka priskirtą žymą.
 
-> 🎓 *Ribojantys langeliai* yra langeliai aplink objektą.
+> 🎓 *Aprėžimo langeliai* – tai langeliai aplink objektą.
 
-![Objekto aptikimas anakardžių riešutams ir pomidorų pastai](../../../../../translated_images/lt/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Anakardžių riešutų ir pomidorų pastos objektų aptikimas](../../../../../translated_images/lt/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Vaizde aukščiau yra tiek anakardžių riešutų indelis, tiek trys pomidorų pastos skardinės. Objekto aptikimo modelis aptiko anakardžių riešutus, pateikdamas ribojantį langelį, kuriame yra anakardžių riešutai, su procentine tikimybe, kad ribojantis langelis apima objektą, šiuo atveju 97.6%. Modelis taip pat aptiko tris pomidorų pastos skardines ir pateikia tris atskirus ribojančius langelius, po vieną kiekvienai aptiktai skardinei, ir kiekvienas langelis turi procentinę tikimybę, kad ribojantis langelis apima pomidorų pastos skardinę.
+Pirmiau pateiktame vaizde yra anakardžių riešutų indelis ir trys pomidorų pastos skardinės. Objektų detektorius aptiko anakardžių riešutus ir grąžino juos apimantį aprėžimo langelį bei procentinę tikimybę, kad aprėžimo langelyje yra objektas; šiuo atveju ji lygi 97.6%. Objektų detektorius taip pat aptiko tris pomidorų pastos skardines ir pateikė tris atskirus aprėžimo langelius – po vieną kiekvienai aptiktai skardinei. Prie kiekvieno langelio nurodyta procentinė tikimybė, kad jame yra pomidorų pastos skardinė.
 
-✅ Pagalvokite apie skirtingus scenarijus, kuriems galėtumėte naudoti vaizdais pagrįstus dirbtinio intelekto modelius. Kurie iš jų reikalautų klasifikavimo, o kurie – objekto aptikimo?
+✅ Pagalvokite apie skirtingus scenarijus, kuriems galėtumėte naudoti DI modelius su vaizdais. Kuriems iš jų reikėtų klasifikavimo, o kuriems – objektų aptikimo?
 
-### Kaip veikia objekto aptikimas
+### Kaip veikia objektų aptikimas
 
-Objekto aptikimas naudoja sudėtingus ML modelius. Šie modeliai veikia padalindami vaizdą į kelias ląsteles, tada tikrina, ar ribojančio langelio centras yra vaizdo dalis, kuri atitinka vieną iš vaizdų, naudotų modelio mokymui. Galite tai įsivaizduoti kaip vaizdų klasifikatoriaus paleidimą per skirtingas vaizdo dalis, ieškant atitikimų.
+Objektams aptikti naudojami sudėtingi ML modeliai. Šie modeliai padalija vaizdą į kelias ląsteles, tada tikrina, ar aprėžimo langelio centras yra vaizdo, atitinkančio vieną iš modelio mokymui naudotų vaizdų, centre. Galite įsivaizduoti, kad vaizdų klasifikatorius paleidžiamas skirtingose vaizdo dalyse ir ieško atitikmenų.
 
-> 💁 Tai yra drastiškas supaprastinimas. Yra daug objekto aptikimo technikų, apie kurias galite daugiau sužinoti [Objekto aptikimo puslapyje Vikipedijoje](https://wikipedia.org/wiki/Object_detection).
+> 💁 Tai labai supaprastintas paaiškinimas. Objektams aptikti naudojama daug būdų, apie kuriuos galite daugiau sužinoti [Vikipedijos puslapyje apie objektų aptikimą](https://wikipedia.org/wiki/Object_detection).
 
-Yra keletas skirtingų modelių, galinčių atlikti objekto aptikimą. Vienas ypač garsus modelis yra [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), kuris yra nepaprastai greitas ir gali aptikti 20 skirtingų objektų klasių, tokių kaip žmonės, šunys, buteliai ir automobiliai.
+Objektus aptikti gali įvairūs modeliai. Vienas ypač žinomas modelis yra [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), kuris yra neįtikėtinai greitas ir gali aptikti 20 skirtingų objektų klasių, pavyzdžiui, žmones, šunis, butelius ir automobilius.
 
-✅ Perskaitykite apie YOLO modelį [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Sužinokite daugiau apie YOLO modelį svetainėje [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Objekto aptikimo modelius galima per-mokyti naudojant perkėlimo mokymą, kad aptiktų pasirinktinius objektus.
+Objektų aptikimo modelius galima iš naujo mokyti naudojant perkėlimo mokymą, kad jie aptiktų pasirinktinius objektus.
 
-## Objekto aptikimo naudojimas mažmeninėje prekyboje
+## Objektų aptikimo naudojimas mažmeninėje prekyboje
 
-Objekto aptikimas turi daug panaudojimo galimybių mažmeninėje prekyboje. Kai kurios iš jų:
+Objektų aptikimas mažmeninėje prekyboje gali būti naudojamas įvairiai. Štai keli pavyzdžiai:
 
-* **Atsargų tikrinimas ir skaičiavimas** – atpažįstant, kada lentynose trūksta atsargų. Jei atsargų per mažai, darbuotojams ar robotams gali būti siunčiami pranešimai, kad lentynos būtų papildytos.
-* **Kaukės aptikimas** – parduotuvėse, kuriose galioja kaukių politika viešosios sveikatos įvykių metu, objekto aptikimas gali atpažinti žmones su kaukėmis ir be jų.
-* **Automatinis atsiskaitymas** – aptinkant prekes, paimtas nuo lentynų automatizuotose parduotuvėse, ir tinkamai apmokestinant klientus.
-* **Pavojų aptikimas** – atpažįstant sudužusius daiktus ant grindų ar išsiliejusius skysčius, pranešant valymo komandoms.
+* **Atsargų tikrinimas ir skaičiavimas** - nustatoma, kada lentynose lieka mažai atsargų. Jei atsargų per mažai, darbuotojams arba robotams galima išsiųsti pranešimus, kad jie papildytų lentynas.
+* **Kaukių aptikimas** - parduotuvėse, kuriose per visuomenės sveikatos įvykius galioja kaukių dėvėjimo taisyklės, objektų aptikimo funkcija gali atpažinti žmones su kaukėmis ir be jų.
+* **Automatizuotas atsiskaitymas** - automatinėse parduotuvėse nuo lentynų paimtų prekių aptikimas ir tinkamos sumos priskaičiavimas pirkėjams.
+* **Pavojų aptikimas** - ant grindų sudužusių daiktų arba išsiliejusių skysčių atpažinimas ir valymo darbuotojų perspėjimas.
 
-✅ Atlikite tyrimą: Kokie dar galėtų būti objekto aptikimo panaudojimo atvejai mažmeninėje prekyboje?
+✅ Atlikite tyrimą: kokie dar objektų aptikimo naudojimo atvejai galimi mažmeninėje prekyboje?
 
-## Objekto aptikimo modelio mokymas
+## Išmokykite objektų detektorių
 
-Galite apmokyti objekto aptikimo modelį naudodami Custom Vision, panašiai kaip mokėte vaizdų klasifikatorių.
+Objektų detektorių galite išmokyti naudodami „Custom Vision“ panašiai kaip mokėte vaizdų klasifikatorių.
 
-### Užduotis – sukurkite objekto aptikimo modelį
+### Užduotis – sukurkite objektų detektorių
 
-1. Sukurkite šio projekto išteklių grupę, pavadintą `stock-detector`.
+1. Sukurkite šiam projektui išteklių grupę, pavadintą `stock-detector`
 
-1. Sukurkite nemokamą Custom Vision mokymo išteklių ir nemokamą Custom Vision prognozavimo išteklių `stock-detector` išteklių grupėje. Pavadinkite juos `stock-detector-training` ir `stock-detector-prediction`.
+1. Išteklių grupėje `stock-detector` sukurkite nemokamą „Custom Vision“ mokymo išteklių ir nemokamą „Custom Vision“ prognozavimo išteklių. Pavadinkite juos `stock-detector-training` ir `stock-detector-prediction`.
 
-    > 💁 Galite turėti tik vieną nemokamą mokymo ir prognozavimo išteklių, todėl įsitikinkite, kad išvalėte ankstesnių pamokų projektus.
+    > 💁 Galite turėti tik po vieną nemokamą mokymo ir prognozavimo išteklių, todėl būtinai pašalinkite ankstesnėse pamokose sukurtus projekto išteklius.
 
-    > ⚠️ Jei reikia, galite kreiptis į [instrukcijas, kaip sukurti mokymo ir prognozavimo išteklius iš 4 projekto, 1 pamokos](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Jei reikia, žr. [4 projekto 1 pamokos instrukcijas, kaip sukurti mokymo ir prognozavimo išteklius](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Paleiskite Custom Vision portalą adresu [CustomVision.ai](https://customvision.ai) ir prisijunkite naudodami Microsoft paskyrą, kurią naudojote savo Azure paskyrai.
+1. Atidarykite „Custom Vision“ portalą adresu [CustomVision.ai](https://customvision.ai) ir prisijunkite naudodami „Microsoft“ paskyrą, susietą su jūsų „Azure“ paskyra.
 
-1. Sekite [„Sukurti naują projektą“ skyrių „Sukurti objekto aptikimo modelį“ greitojoje pradžioje Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project), kad sukurtumėte naują Custom Vision projektą. UI gali keistis, todėl šie dokumentai visada yra naujausias šaltinis.
+1. Vadovaudamiesi „Microsoft“ dokumentuose pateikta [greitosios darbo pradžios „Sukurkite objektų detektorių“ skiltimi „Sukurkite naują projektą“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project), sukurkite naują „Custom Vision“ projektą. Vartotojo sąsaja gali keistis, o šie dokumentai yra nuolat atnaujinamas informacijos šaltinis.
 
-    Savo projektą pavadinkite `stock-detector`.
+Pavadinkite projektą `stock-detector`.
 
-    Kurdamas projektą, įsitikinkite, kad naudojate anksčiau sukurtą `stock-detector-training` išteklių. Naudokite *Objekto aptikimo* projekto tipą ir *Produktai lentynose* domeną.
+Kurdami projektą, būtinai naudokite anksčiau sukurtą išteklių `stock-detector-training`. Pasirinkite projekto tipą *Object Detection* ir domeną *Products on Shelves*.
 
-    ![Custom Vision projekto nustatymai su pavadinimu fruit-quality-detector, be aprašymo, išteklius nustatytas į fruit-quality-detector-training, projekto tipas nustatytas į klasifikaciją, klasifikacijos tipai nustatyti į multi class ir domenai nustatyti į maistą](../../../../../translated_images/lt/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+![„Custom Vision“ projekto parametrai: pavadinimas fruit-quality-detector, nėra aprašo, išteklius fruit-quality-detector-training, projekto tipas classification, klasifikavimo tipas multi class, domenas food](../../../../../translated_images/lt/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Produktų lentynose domenas yra specialiai pritaikytas atsargų aptikimui parduotuvių lentynose. Daugiau apie skirtingus domenus skaitykite [„Pasirinkti domeną“ dokumentacijoje Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+✅ Lentynose esančių produktų domenas yra specialiai pritaikytas atsargoms parduotuvių lentynose aptikti. Daugiau apie skirtingus domenus skaitykite „Microsoft“ dokumentų skiltyje [„Domeno pasirinkimas“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Skirkite šiek tiek laiko, kad išnagrinėtumėte Custom Vision UI savo objekto aptikimo modeliui.
+✅ Skirkite laiko ir susipažinkite su „Custom Vision“ vartotojo sąsaja, skirta jūsų objektų detektoriui.
 
-### Užduotis – apmokykite savo objekto aptikimo modelį
+### Užduotis – išmokykite objektų detektorių
 
-Norėdami apmokyti savo modelį, jums reikės vaizdų rinkinio, kuriame yra objektai, kuriuos norite aptikti.
+Norint išmokyti modelį, reikės vaizdų rinkinio, kuriame būtų objektai, kuriuos norite aptikti.
 
-1. Surinkite vaizdus, kuriuose yra aptinkamas objektas. Jums reikės bent 15 vaizdų, kuriuose yra kiekvienas aptinkamas objektas, iš įvairių kampų ir skirtingomis apšvietimo sąlygomis, tačiau kuo daugiau, tuo geriau. Šis objekto aptikimo modelis naudoja *Produktai lentynose* domeną, todėl pabandykite objektus išdėstyti taip, tarsi jie būtų parduotuvės lentynoje. Jums taip pat reikės kelių vaizdų modelio testavimui. Jei aptinkate daugiau nei vieną objektą, norėsite turėti testavimo vaizdų, kuriuose yra visi objektai.
+1. Surinkite vaizdus, kuriuose yra aptiktinas objektas. Kiekvienam aptiktinam objektui reikės bent 15 vaizdų iš įvairių kampų ir skirtingomis apšvietimo sąlygomis, tačiau kuo daugiau, tuo geriau. Šis objektų detektorius naudoja domeną *Products on shelves*, todėl stenkitės objektus išdėstyti taip, lyg jie būtų parduotuvės lentynoje. Modeliui išbandyti taip pat reikės kelių vaizdų. Jei aptinkate daugiau nei vieną objektą, pasirūpinkite, kad kai kuriuose bandomuosiuose vaizduose būtų visi objektai.
 
-    > 💁 Vaizdai su keliais skirtingais objektais skaičiuojami į 15 vaizdų minimumą visiems vaizde esantiems objektams.
+    > 💁 Vaizdai, kuriuose yra keli skirtingi objektai, įskaičiuojami į mažiausią 15 vaizdų skaičių kiekvienam vaizde esančiam objektui.
 
-    Jūsų vaizdai turėtų būti png arba jpeg formatu, mažesni nei 6MB. Jei juos sukuriate, pavyzdžiui, su iPhone, jie gali būti aukštos raiškos HEIC formatu, todėl juos reikės konvertuoti ir galbūt sumažinti. Kuo daugiau vaizdų, tuo geriau, ir turėtumėte turėti panašų kiekį prinokusių ir neprinokusių.
+Vaizdai turi būti png arba jpeg formato ir mažesni nei 6 MB. Pavyzdžiui, jei juos sukursite „iPhone“, tai gali būti didelės raiškos HEIC vaizdai, kuriuos reikės konvertuoti ir galbūt sumažinti. Kuo daugiau vaizdų, tuo geriau; taip pat turėtų būti panašus skaičius prinokusių ir neprinokusių vaisių.
 
-    Modelis yra skirtas produktams lentynose, todėl pabandykite fotografuoti objektus lentynose.
+Modelis skirtas produktams lentynose, todėl fotografuokite objektus lentynose.
 
-    Galite rasti keletą pavyzdinių vaizdų, kuriuos galite naudoti [vaizdų](../../../../../5-retail/lessons/1-train-stock-detector/images) aplanke su anakardžių riešutais ir pomidorų pasta.
+Aplanke [images](../../../../../5-retail/lessons/1-train-stock-detector/images) rasite pavyzdinių anakardžių riešutų ir pomidorų pastos vaizdų, kuriuos galite naudoti.
 
-1. Sekite [„Įkelti ir pažymėti vaizdus“ skyrių „Sukurti objekto aptikimo modelį“ greitojoje pradžioje Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), kad įkeltumėte savo mokymo vaizdus. Sukurkite atitinkamas žymes, priklausomai nuo objektų tipų, kuriuos norite aptikti.
+Vadovaudamiesi „Microsoft“ dokumentuose pateikta [greitosios darbo pradžios „Sukurkite objektų detektorių“ skiltimi „Įkelkite ir pažymėkite vaizdus“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), įkelkite mokymo vaizdus. Sukurkite atitinkamas žymas, atsižvelgdami į objektų, kuriuos norite aptikti, tipus.
 
-    ![Įkėlimo dialogai, rodantys prinokusių ir neprinokusių bananų vaizdų įkėlimą](../../../../../translated_images/lt/image-upload-object-detector.77c7892c3093cb59.webp)
+![Įkėlimo dialogo langai, kuriuose įkeliami prinokusių ir neprinokusių bananų vaizdai](../../../../../translated_images/lt/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Kai piešiate ribojančius langelius objektams, laikykite juos glaudžiai aplink objektą. Gali užtrukti, kol pažymėsite visus vaizdus, tačiau įrankis aptiks, ką jis mano esant ribojančiais langeliais, todėl procesas bus greitesnis.
+Braižydami objektų aprėžimo langelius, brėžkite juos kuo tiksliau aplink objektą. Visų vaizdų kontūrų žymėjimas gali užtrukti, tačiau įrankis aptiks, kur, jo manymu, yra aprėžimo langeliai, todėl darbas vyks greičiau.
 
-    ![Pomidorų pastos žymėjimas](../../../../../translated_images/lt/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+![Pomidorų pastos žymėjimas](../../../../../translated_images/lt/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Jei turite daugiau nei 15 vaizdų kiekvienam objektui, galite mokyti po 15, tada naudoti **Siūlomos žymės** funkciją. Tai naudos apmokytą modelį objektų aptikimui nepažymėtuose vaizduose. Tada galite patvirtinti aptiktus objektus arba atmesti ir perpiešti ribojančius langelius. Tai gali sutaupyti *daug* laiko.
+> 💁 Jei turite daugiau nei 15 kiekvieno objekto vaizdų, galite išmokyti modelį panaudoję 15 vaizdų, o tada naudoti funkciją **Suggested tags**. Ji pasitelks išmokytą modelį objektams nepažymėtuose vaizduose aptikti. Tada galėsite patvirtinti aptiktus objektus arba juos atmesti ir iš naujo nubrėžti aprėžimo langelius. Taip galima sutaupyti *daug* laiko.
 
-1. Sekite [„Apmokyti detektorių“ skyrių „Sukurti objekto aptikimo modelį“ greitojoje pradžioje Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector), kad apmokytumėte objekto aptikimo modelį pagal pažymėtus vaizdus.
+1. Vadovaudamiesi „Microsoft“ dokumentuose pateikta [greitosios darbo pradžios „Sukurkite objektų detektorių“ skiltimi „Išmokykite detektorių“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector), išmokykite objektų detektorių naudodami pažymėtus vaizdus.
 
-    Jums bus suteikta galimybė pasirinkti mokymo tipą. Pasirinkite **Greitas mokymas**.
+Galėsite pasirinkti mokymo tipą. Pasirinkite **Quick Training**.
 
-Objekto aptikimo modelis pradės mokytis. Mokymas užtruks kelias minutes.
+Tada bus mokomas objektų detektorius. Mokymas užtruks kelias minutes.
 
-## Testuokite savo objekto aptikimo modelį
+## Išbandykite objektų detektorių
 
-Kai jūsų objekto aptikimo modelis bus apmokytas, galite jį testuoti, pateikdami naujus vaizdus, kad aptiktumėte objektus.
+Išmokę objektų detektorių, galite jį išbandyti pateikdami naujų vaizdų, kuriuose jis turės aptikti objektus.
 
-### Užduotis – testuokite savo objekto aptikimo modelį
+### Užduotis – išbandykite objektų detektorių
 
-1. Naudokite **Greito testavimo** mygtuką, kad įkeltumėte testavimo vaizdus ir patikrintumėte, ar objektai aptinkami. Naudokite anksčiau sukurtus testavimo vaizdus, o ne tuos, kurie buvo naudojami mokymui.
+1. Naudokite mygtuką **Quick Test**, kad įkeltumėte bandomuosius vaizdus ir patikrintumėte, ar objektai aptinkami. Naudokite anksčiau sukurtus bandomuosius vaizdus, o ne vaizdus, kuriuos naudojote modeliui mokyti.
 
-    ![3 pomidorų pastos sk
-[Po paskaitos viktorina](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+![Aptiktos 3 pomidorų pastos skardinės, kurių tikimybės yra 38%, 35.5% ir 34.6%](../../../../../translated_images/lt/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-## Peržiūra ir savarankiškas mokymasis
+1. Išbandykite visus turimus bandomuosius vaizdus ir stebėkite tikimybes.
 
-* Kai treniravote savo objektų detektorių, turėjote matyti *Tikslumo* (Precision), *Atsiminimo* (Recall) ir *mAP* reikšmes, kurios įvertina sukurtą modelį. Pasidomėkite, ką šios reikšmės reiškia, naudodamiesi [„Įvertinkite detektorių“ skyriumi iš „Sukurkite objektų detektorių“ greitos pradžios vadovo Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Skaitykite daugiau apie objektų atpažinimą [Vikipedijos puslapyje apie objektų atpažinimą](https://wikipedia.org/wiki/Object_detection)
+## Išmokykite objektų detektorių iš naujo
+
+Išbandę objektų detektorių, galite gauti ne tokius rezultatus, kokių tikitės, kaip ir naudojant vaizdų klasifikatorius ankstesniame projekte. Galite patobulinti objektų detektorių iš naujo mokydami jį su vaizdais, kuriuose jis suklydo.
+
+Kiekvieną kartą prognozuojant naudojant greitojo testavimo parinktį, išsaugomi vaizdas ir rezultatai. Šiuos vaizdus galite panaudoti modeliui iš naujo mokyti.
+
+1. Naudodami skirtuką **Predictions**, raskite vaizdus, kuriuos naudojote testavimui
+
+1. Patvirtinkite tikslius aptikimo rezultatus, ištrinkite neteisingus ir pridėkite trūkstamus objektus.
+
+1. Iš naujo išmokykite ir išbandykite modelį.
+
+---
+
+## 🚀 Iššūkis
+
+Kas nutiktų, jei naudotumėte objektų detektorių į panašius daiktus, pavyzdžiui, to paties prekės ženklo pomidorų pastos ir smulkintų pomidorų skardines?
+
+Jei turite panašių daiktų, išbandykite detektorių pridėdami jų vaizdų.
+
+## Testas po paskaitos
+
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+
+## Apžvalga ir savarankiškas mokymasis
+
+* Mokydami objektų detektorių, turėjote matyti reikšmes *Precision*, *Recall* ir *mAP*, kuriomis įvertinamas sukurtas modelis. Sužinokite, ką reiškia šios reikšmės, perskaitę „Microsoft“ dokumentų greitosios darbo pradžios „Sukurkite objektų detektorių“ skiltį [„Įvertinkite detektorių“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Daugiau apie objektų aptikimą skaitykite [Vikipedijos puslapyje apie objektų aptikimą](https://wikipedia.org/wiki/Object_detection)
 
 ## Užduotis
 
@@ -169,5 +194,7 @@ Kai jūsų objekto aptikimo modelis bus apmokytas, galite jį testuoti, pateikda
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

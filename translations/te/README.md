@@ -1,39 +1,39 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/IoT-For-Beginners.svg)](https://github.com/microsoft/IoT-For-Beginners/blob/master/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub లైసెన్స్](https://img.shields.io/github/license/microsoft/IoT-For-Beginners.svg)](https://github.com/microsoft/IoT-For-Beginners/blob/master/LICENSE)
+[![GitHub సహకారులు](https://img.shields.io/github/contributors/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/graphs/contributors/)
+[![GitHub సమస్యలు](https://img.shields.io/github/issues/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/issues/)
+[![GitHub పుల్ రిక్వెస్ట్‌లు](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
+[![PRలకు స్వాగతం](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/IoT-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/IoT-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/IoT-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/IoT-For-Beginners/stargazers/)
+[![GitHub వీక్షకులు](https://img.shields.io/github/watchers/microsoft/IoT-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/IoT-For-Beginners/watchers/)
+[![GitHub ఫోర్క్‌లు](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/network/)
+[![GitHub స్టార్లు](https://img.shields.io/github/stars/microsoft/IoT-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/IoT-For-Beginners/stargazers/)
 
-### ఆజ్యూర్ AI ఫౌండ్రి కమ్యూనిటీ లో చేరండి
+### Azure AI Foundry కమ్యూనిటీలో చేరండి 
 
-మీకు AI అప్లికేషన్లు నిర్మించడంలో ఎటువంటి సందేహాలు కలుగుతే, MCP గురించి fellow learners మరియు అనుభవజ్ఞులైన డెవలపర్లతో చర్చలో పాల్గొనండి. ఇది ప్రశ్నల కోసం సపోర్టివ్ కమ్యూనిటీ, ఇక్కడ జ్ఞానం స్వేచ్ఛగా పంచుకుంటారు.
+AI యాప్‌లను రూపొందించేటప్పుడు ఎక్కడైనా ఇబ్బంది ఎదురైనా లేదా ఏవైనా ప్రశ్నలు ఉన్నా, MCP గురించి చర్చల్లో తోటి అభ్యాసకులు, అనుభవజ్ఞులైన డెవలపర్లతో చేరండి. ఇది ప్రశ్నలను స్వాగతిస్తూ, జ్ఞానాన్ని స్వేచ్ఛగా పంచుకునే సహాయక కమ్యూనిటీ.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-మీకు పProduct feedback లేదా錯పరిష్కరణలో సమస్యలు ఉంటే సందర్శించండి:
+రూపొందించేటప్పుడు ఉత్పత్తిపై అభిప్రాయం లేదా లోపాలు ఉంటే ఇక్కడికి వెళ్లండి:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry డెవలపర్ ఫోరమ్](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-ఈ వనరులను ఉపయోగించడం ప్రారంభించడానికి ఈ దశలను పాటించండి:
-1. **రిపాజిటరీని Fork చేయండి**: క్లిక్ చేయండి [![GitHub forks](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
-2. **రిపాజిటరీని Clone చేయండి**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
-3. [**మైక్రోసాఫ్ట్ ఫౌండ్రి డిస్కార్ట్ లో చేరి నిపుణులు మరియు fellow డెవలపర్లను కలవండి**](https://discord.com/invite/ByRwuEEgH4)
+ఈ వనరులను ఉపయోగించడం ప్రారంభించడానికి ఈ దశలను అనుసరించండి:
+1. **రిపోజిటరీని ఫోర్క్ చేయండి**: క్లిక్ చేయండి [![GitHub ఫోర్క్‌లు](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
+2. **రిపోజిటరీని క్లోన్ చేయండి**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
+3. [**Microsot Foundry Discordలో చేరి నిపుణులను, తోటి డెవలపర్లను కలవండి**](https://discord.com/invite/ByRwuEEgH4)
 
 
-### 🌐 బహుబాషా మద్దతు
+### 🌐 బహుభాషా మద్దతు
 
-#### GitHub Action ద్వారా మద్దతు (స్వయంచాలకంగా మరియు ఎప్పుడు నవీకరణలతో)
+#### అనువాదాలు నిర్వహించబడుతున్న సాధనం [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](./README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[అరబిక్](../ar/README.md) | [బెంగాలీ](../bn/README.md) | [బల్గేరియన్](../bg/README.md) | [బర్మీస్ (మయన్మార్)](../my/README.md) | [చైనీస్ (సరళీకృత)](../zh-CN/README.md) | [చైనీస్ (సాంప్రదాయ, హాంకాంగ్)](../zh-HK/README.md) | [చైనీస్ (సాంప్రదాయ, మకావు)](../zh-MO/README.md) | [చైనీస్ (సాంప్రదాయ, తైవాన్)](../zh-TW/README.md) | [క్రొయేషియన్](../hr/README.md) | [చెక్](../cs/README.md) | [డానిష్](../da/README.md) | [డచ్](../nl/README.md) | [ఎస్టోనియన్](../et/README.md) | [ఫిన్నిష్](../fi/README.md) | [ఫ్రెంచ్](../fr/README.md) | [జర్మన్](../de/README.md) | [గ్రీక్](../el/README.md) | [హీబ్రూ](../he/README.md) | [హిందీ](../hi/README.md) | [హంగేరియన్](../hu/README.md) | [ఇండోనేషియన్](../id/README.md) | [ఇటాలియన్](../it/README.md) | [జపనీస్](../ja/README.md) | [కన్నడ](../kn/README.md) | [ఖ్మేర్](../km/README.md) | [కొరియన్](../ko/README.md) | [లిథువేనియన్](../lt/README.md) | [మలయ్](../ms/README.md) | [మలయాళం](../ml/README.md) | [మరాఠీ](../mr/README.md) | [నేపాలీ](../ne/README.md) | [నైజీరియన్ పిడ్జిన్](../pcm/README.md) | [నార్వేజియన్](../no/README.md) | [పర్షియన్ (ఫార్సీ)](../fa/README.md) | [పోలిష్](../pl/README.md) | [పోర్చుగీస్ (బ్రెజిల్)](../pt-BR/README.md) | [పోర్చుగీస్ (పోర్చుగల్)](../pt-PT/README.md) | [పంజాబీ (గుర్ముఖి)](../pa/README.md) | [రొమేనియన్](../ro/README.md) | [రష్యన్](../ru/README.md) | [సెర్బియన్ (సిరిలిక్)](../sr/README.md) | [స్లోవాక్](../sk/README.md) | [స్లోవేనియన్](../sl/README.md) | [స్పానిష్](../es/README.md) | [స్వాహిలి](../sw/README.md) | [స్వీడిష్](../sv/README.md) | [తగాలాగ్ (ఫిలిపినో)](../tl/README.md) | [తమిళం](../ta/README.md) | [తెలుగు](./README.md) | [థాయ్](../th/README.md) | [టర్కిష్](../tr/README.md) | [ఉక్రేనియన్](../uk/README.md) | [ఉర్దూ](../ur/README.md) | [వియత్నామీస్](../vi/README.md)
 
-> **స్థానికంగా క్లోన్ చేయాలని భావిస్తున్నారా?**
+> **స్థానికంగా క్లోన్ చేసుకోవాలనుకుంటున్నారా?**
 >
-> ఈ రిపాజిటరీలో 50+ భాషా అనువాదాలు ఉన్నందున డౌన్లోడ్ పరిమాణం పెరుగుతుంది. అనువాదాలు లేకుండా క్లోన్ చేయడానికి sparse checkout ఉపయోగించండి:
+> ఈ రిపోజిటరీలో 50కి పైగా భాషల అనువాదాలు ఉన్నాయి. వీటి వల్ల డౌన్‌లోడ్ పరిమాణం గణనీయంగా పెరుగుతుంది. అనువాదాలు లేకుండా క్లోన్ చేయడానికి sparse checkout ఉపయోగించండి:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -49,175 +49,176 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> ఇది కోర్సును పూర్తి చేయడానికి అవసరమైన ప్రతి దాన్ని much వేగంగా డౌన్లోడ్ చేస్తుంది.
+> దీనివల్ల కోర్సును పూర్తి చేయడానికి అవసరమైన ప్రతిదీ మరింత వేగంగా డౌన్‌లోడ్ అవుతుంది.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-# మొదటి అడుగులు - IoT కోసం ఒక పాఠ్యక్రమం
+# ప్రారంభకుల కోసం IoT - ఒక పాఠ్యప్రణాళిక
 
-మైక్రోసాఫ్ట్ లోని ఆజ్యూర్ క్లౌడ్ అడ్వకేట్లు IoT మౌలికాంశాల గురించి 12 వారాలు, 24 పాఠాలు కలిగిన పాఠ్యక్రమాన్ని అందిస్తున్నారు. ప్రతి పాఠంలో ముందుగాను మరియు శిక్షణ-తరువాత క్విజ్‌లు, పాఠాన్ని పూర్తిచేయడానికి వ్రాసిన సూచనలు, పరిష్కారం, అసైన్‌మెంట్ మరియు మరిన్ని ఉంటాయి. మా ప్రాజెక్ట్ ఆధారిత పాఠ్య విధానం మీరు నేర్పుకోగా నిర్మించగలరు - ఇది కొత్త నైపుణ్యాలు 'మిగిలిపోవడానికి' సుస్థిరమైన మార్గం.
+Microsoftలోని Azure Cloud Advocates, IoT ప్రాథమిక అంశాలపై 12 వారాల, 24 పాఠాల పాఠ్యప్రణాళికను అందించడానికి సంతోషిస్తున్నారు. ప్రతి పాఠంలో పాఠానికి ముందు, తర్వాత క్విజ్‌లు, పాఠాన్ని పూర్తి చేయడానికి రాతపూర్వక సూచనలు, ఒక పరిష్కారం, అసైన్‌మెంట్ తదితరాలు ఉంటాయి. మా ప్రాజెక్ట్ ఆధారిత బోధనా విధానం నిర్మిస్తూ నేర్చుకోవడానికి వీలు కల్పిస్తుంది. కొత్త నైపుణ్యాలు గుర్తుండిపోయేలా చేయడానికి ఇది నిరూపితమైన మార్గం.
 
-ఈ ప్రాజెక్టులు ఫారం నుండి టేబుల్ వరకు ఆహారం ప్రయాణాన్ని కవర్ చేస్తాయి. ఇందులో వ్యవసాయం, రవాణా, ఉత్పత్తి, రీటెయిల్ మరియు వినియోగదారులు - IoT పరికరాల కోసం ప్రాచుర్యం పొందిన పరిశ్రమ రంగాలు ఉన్నాయి.
+ఈ ప్రాజెక్టులు పొలం నుంచి భోజనపు బల్ల వరకు ఆహార ప్రయాణాన్ని వివరిస్తాయి. ఇందులో వ్యవసాయం, రవాణా నిర్వహణ, తయారీ, చిల్లర వ్యాపారం, వినియోగదారుల రంగాలు ఉన్నాయి. ఇవన్నీ IoT పరికరాలు విస్తృతంగా ఉపయోగించే పరిశ్రమ రంగాలు.
 
-![24 పాఠాలను కవర్ చేసే ప్రణాళిక; పరిచయం, వ్యవసాయం, రవాణా, ప్రాసెసింగ్, రీటెయిల్ మరియు వంట](../../translated_images/te/Roadmap.bb1dec285dda0eda.webp)
+![పరిచయం, వ్యవసాయం, రవాణా, ప్రాసెసింగ్, చిల్లర వ్యాపారం మరియు వంటకు సంబంధించిన 24 పాఠాలను చూపే కోర్సు మార్గపటం](../../translated_images/te/Roadmap.bb1dec285dda0eda.webp)
 
-> [నిత్య నరసింహన్](https://github.com/nitya) చేత సృష్టించిన స్కేచ్‌నోట్. పెద్ద వెర్షన్ కోసం చిత్రాన్ని నొక్కండి.
+> స్కెచ్‌నోట్ రూపొందించినవారు [Nitya Narasimhan](https://github.com/nitya). పెద్ద చిత్రాన్ని చూడటానికి చిత్రంపై క్లిక్ చేయండి.
 
-**మా రచయితలు [జెన్ ఫాక్స్](https://github.com/jenfoxbot), [జెన్ లూపర్](https://github.com/jlooper), [జిం బెన్నెట్](https://github.com/jimbobbennett) మరియు మా స్కేచ్‌నోట్ కళాకారుడు [నిత్య నరసింహన్](https://github.com/nitya) కు హృదయపూర్వక ధన్యవాదాలు.**
+**మా రచయితలకు హృదయపూర్వక ధన్యవాదాలు [Jen Fox](https://github.com/jenfoxbot), [Jen Looper](https://github.com/jlooper), [Jim Bennett](https://github.com/jimbobbennett), అలాగే మా స్కెచ్‌నోట్ కళాకారిణి [Nitya Narasimhan](https://github.com/nitya).**
 
-**ఈ పాఠ్యక్రమాన్ని సమీక్షించడానికి మరియు అనువదించడానికి సహకరించిన మా [మైక్రోసాఫ్ట్ లెర్న్ స్టూడెంట్ అంబాసిడర్లు](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) కు కూడా ధన్యవాదాలు - [ఆదిత్య కార్గ్](https://github.com/AdityaGarg00), [అనురাগ్ శర్మ](https://github.com/Anurag-0-1-A), [అర్పిత దాస్](https://github.com/Arpiiitaaa), [ఆర్యన్ జైన్](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [భవేశ్ సునెజా](https://github.com/EliteWarrior315), [ఫెయిత్ హుజ్జా](https://faithhunja.github.io/), [లతీఫా బెల్లో](https://www.linkedin.com/in/lateefah-bello/), [మాన్వి ఝా](https://github.com/Severus-Matthew), [మిరైల్ టాన్](https://www.linkedin.com/in/mireille-tan-a4834819a/), [మోహమ్మద్ ఇఫ్తేహర్ (ఇఫ్తు) ఎబ్నె జలాల్](https://github.com/Iftu119), [మోహమ్మద్ జుల్ఫికార](https://github.com/mohzulfikar), [ప్రియంశు శ్రీవాస్తవ్](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [తన్మయి గౌడుచెరువు](https://github.com/innovation-platform), మరియు [జీనా కామెల్](https://www.linkedin.com/in/zina-kamel/).**
+**ఈ పాఠ్యప్రణాళికను సమీక్షిస్తూ, అనువదిస్తున్న మా బృందానికి కూడా ధన్యవాదాలు: [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) వీరు ఈ పాఠ్యప్రణాళికను సమీక్షిస్తూ, అనువదిస్తున్నారు - [Aditya Garg](https://github.com/AdityaGarg00), [Anurag Sharma](https://github.com/Anurag-0-1-A), [Arpita Das](https://github.com/Arpiiitaaa), [Aryan Jain](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [Bhavesh Suneja](https://github.com/EliteWarrior315), [Faith Hunja](https://faithhunja.github.io/), [Lateefah Bello](https://www.linkedin.com/in/lateefah-bello/), [Manvi Jha](https://github.com/Severus-Matthew), [Mireille Tan](https://www.linkedin.com/in/mireille-tan-a4834819a/), [Mohammad Iftekher (Iftu) Ebne Jalal](https://github.com/Iftu119), [Mohammad Zulfikar](https://github.com/mohzulfikar), [Priyanshu Srivastav](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [Thanmai Gowducheruvu](https://github.com/innovation-platform), మరియు [Zina Kamel](https://www.linkedin.com/in/zina-kamel/).**
 
-టீమ్ ని కలవండి!
+బృందాన్ని కలవండి!
 
-[![ప్రోమో వీడియో](../../images/IOT.gif)](https://youtu.be/-wippUJRi5k)
+[![ప్రచార వీడియో](../../images/IOT.gif)](https://youtu.be/-wippUJRi5k)
 
-**గిఫ్** [మోహిత్ జైసల్](https://linkedin.com/in/mohitjaisal) వద్దుండి
+**GIF రూపొందించినవారు** [Mohit Jaisal](https://linkedin.com/in/mohitjaisal)
 
-> 🎥 ప్రాజెక్ట్ గురించి ఒక వీడియో కోసం పైన ఉన్న చిత్రాన్ని నొక్కండి!
+> 🎥 ప్రాజెక్ట్ గురించిన వీడియో కోసం పై చిత్రంపై క్లిక్ చేయండి!
 
-> **గురుత్వకారులు**, ఈ పాఠ్యక్రమాన్ని ఎలా ఉపయోగించాలో కొన్ని సూచనలు మేము [ఇక్కడ](for-teachers.md) చేర్చాము. మీ స్వంత పాఠాలు సృష్టించాలనుకుంటే, మేము [పాఠం కాపురం](lesson-template/README.md) కూడా అందిస్తున్నాము.
+> **ఉపాధ్యాయులకు**, మేము [కొన్ని సూచనలను చేర్చాము](for-teachers.md) ఈ పాఠ్యప్రణాళికను ఎలా ఉపయోగించాలో తెలిపే సూచనలు. మీరు మీ స్వంత పాఠాలను రూపొందించాలనుకుంటే, మేము ఒక నమూనాను కూడా చేర్చాము: [పాఠం టెంప్లేట్](lesson-template/README.md).
 
-> **[విద్యార్థులు](https://aka.ms/student-page)**, ఈ పాఠ్యక్రమాన్ని స్వయంగా ఉపయోగించడానికి, మొత్తం రిపోను ఫోర్క్ చేసి, ముందుగాను క్విజ్, పాఠాన్ని చదవడం మరియు కార్యక్రమాల решించడానికి ప్రయత్నించండి. పరిష్కారం కోడ్ ని కాపీ చేయడం కాకుండా పాఠాలు అర్థం చేసుకొని ప్రాజెక్టులను సృష్టించండి; కోడ్ ప్రతి ప్రాజెక్టు ఆధారిత పాఠం లో /solutions ఫోల్డర్ లో ఉంది. లేదా మీ స్నేహితులతో అధ్యయన గుంపు ఉంచి కంటెంట్ ను కలిసి అధ్యయనం చేయండి. మరింతకు, మేము [Microsoft Learn](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn) ని సూచిస్తాము.
+> **[విద్యార్థులకు](https://aka.ms/student-page)**, ఈ పాఠ్యప్రణాళికను స్వయంగా ఉపయోగించడానికి మొత్తం రిపోజిటరీని ఫోర్క్ చేసి, వ్యాయామాలను మీరే పూర్తి చేయండి. ఉపన్యాసానికి ముందు క్విజ్‌తో ప్రారంభించి, ఆపై ఉపన్యాసాన్ని చదివి, మిగతా కార్యకలాపాలను పూర్తి చేయండి. పరిష్కార కోడ్‌ను కాపీ చేయకుండా పాఠాలను అర్థం చేసుకుని ప్రాజెక్టులను రూపొందించడానికి ప్రయత్నించండి; అయితే ఆ కోడ్ /ప్రతి ప్రాజెక్ట్ ఆధారిత పాఠంలోని solutions ఫోల్డర్లలో అందుబాటులో ఉంది. స్నేహితులతో అధ్యయన బృందాన్ని ఏర్పాటు చేసుకుని, కంటెంట్‌ను కలిసి అధ్యయనం చేయడం కూడా మంచి ఆలోచన. తదుపరి అధ్యయనం కోసం మేము సిఫార్సు చేసేది [Microsoft Learn](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn).
 
-ఈ కోర్సు వీడియో అవలోకనాన్ని ఇక్కడ చూడండి:
+ఈ కోర్సు యొక్క వీడియో అవలోకనం కోసం ఈ వీడియోను చూడండి:
 
-[![ప్రోమో వీడియో](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "Promo video")
+[![ప్రచార వీడియో](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "Promo video")
 
-> 🎥 ప్రాజెక్ట్ గురించి ఒక వీడియో కోసం పైన ఉన్న చిత్రాన్ని నొక్కండి!
+> 🎥 ప్రాజెక్ట్ గురించిన వీడియో కోసం పై చిత్రంపై క్లిక్ చేయండి!
 
-## పాఠ్య విధానం
+## బోధనా విధానం
 
-మేము ఈ పాఠ్యక్రమాన్ని నిర్మించేటప్పుడు ఇద్దరు పాఠ్య విధాన నియమాలను ఎంచుకున్నాము: ప్రాజెక్ట్ ఆధారితంగా ఉండటం మరియు తరచూ క్విజ్‌లు ఇవ్వడం. ఈ సిరీస్ చివరన, విద్యార్థులు ఒక మొక్కలను పర్యవేక్షించే, నీరు ఇచ్చే వ్యవస్థ, ఒక వాహన ట్రాకర్, ఆహారాన్ని పర్యవేక్షించే స్మార్ట్ ఫ్యాక్టరీ సెట్ అప్, ఊహించదగిన వాయిస్ నియంత్రిత వంట టైమర్ నిర్మించును మరియు IoT మౌలికాలను నేరిస్తారు; డివైస్ కోడ్ రాయడం, క్లౌడ్ కి కనెక్ట్ కావడం, టెలిమెట్రీ విశ్లేషణ, మరియు ఎడ్జ్ లో AI నడపడం మొదలైనవి.
+ఈ పాఠ్యప్రణాళికను రూపొందించేటప్పుడు మేము రెండు బోధనా సూత్రాలను ఎంచుకున్నాము: ఇది ప్రాజెక్ట్ ఆధారితంగా ఉండటం, తరచుగా క్విజ్‌లు ఉండటం. ఈ శ్రేణి ముగిసే నాటికి విద్యార్థులు మొక్కలను పర్యవేక్షించి నీరు పోసే వ్యవస్థ, వాహన ట్రాకర్, ఆహారాన్ని ట్రాక్ చేసి తనిఖీ చేసే స్మార్ట్ ఫ్యాక్టరీ ఏర్పాటు, వాయిస్‌తో నియంత్రించే వంట టైమర్‌ను రూపొందిస్తారు. అలాగే పరికరాల కోసం కోడ్ రాయడం, క్లౌడ్‌కు కనెక్ట్ చేయడం, టెలిమెట్రీని విశ్లేషించడం, ఎడ్జ్‌లో AIని అమలు చేయడం సహా Internet of Things ప్రాథమిక అంశాలను నేర్చుకుంటారు.
 
-విషయాలు ప్రాజెక్టులతో సరిపోతూ ఉంటే విద్యార్థులకు మరింత ఆసక్తి కలిగి ఉంటుంది మరియు తత్వాలను మెరుగ్గా గ్రహిస్తారు.
+కంటెంట్ ప్రాజెక్టులకు అనుగుణంగా ఉండేలా చూడటం వల్ల విద్యార్థులకు అభ్యాస ప్రక్రియ మరింత ఆసక్తికరంగా మారుతుంది, భావనలు కూడా బాగా గుర్తుంటాయి.
 
-అలాగే, తరగతి ముందు చిన్న క్విజ్ విద్యార్థులకు అవలోకనాన్ని ఇస్తుంది, తరగతి తర్వాత క్విజ్ వారి మెరుగైన గ్రహిష్టానికి ఉపయోగపడుతుంది. ఈ పాఠ్యక్రమం సరళమైనది, సరదాగా తీసుకోవచ్చు. ప్రాథమికంగా ప్రాజెక్టులు చిన్నదిగా మొదలై 12 వారాల చివరకు తీవ్రమయినదిగా ఉంటాయి.
+అదనంగా, తరగతికి ముందు తక్కువ ఒత్తిడితో కూడిన క్విజ్ విద్యార్థి దృష్టిని అంశాన్ని నేర్చుకోవడంపై కేంద్రీకరిస్తుంది; తరగతి తర్వాత రెండవ క్విజ్ నేర్చుకున్నది మరింత బాగా గుర్తుండేలా చేస్తుంది. ఈ పాఠ్యప్రణాళిక అనువుగా, సరదాగా ఉండేలా రూపొందించబడింది. దీన్ని పూర్తిగా లేదా కొంత భాగం మాత్రమే అభ్యసించవచ్చు. ప్రాజెక్టులు చిన్నవిగా ప్రారంభమై, 12 వారాల వ్యవధి ముగిసే నాటికి క్రమంగా సంక్లిష్టమవుతాయి.
 
-ప్రతి ప్రాజెక్టు విద్యార్థులకు మరియు హాబీస్ర గల భౌతిక హార్డ్వేర్ ఆధారంగా ఉంటుంది. ప్రజెక్టు యొక్క ప్రత్యేక డొమైన్ ను అధ్యయనం చేయడం ద్వారా ప్రాతినిథ్యం చేసుకోబడుతుంది. ఒక విజయవంతమైన డెవలపర్ కావాలంటే సమస్యలను పరిష్కరించే డొమైన్ యొక్క అవగాహన అవసరం. ఈ నేపథ్య జ్ఞానం విద్యార్థులకి వారి IoT సొల్యూషన్స్ ని ఆలోచించడానికి సహాయపడుతుంది మరియు వారు పరిష్కరించబోవు చివరి వినియోగదారుని గూర్చి అవగాహన కలిగిస్తుంది.
+ప్రతి ప్రాజెక్ట్ విద్యార్థులు, అభిరుచి గల వారికి అందుబాటులో ఉండే వాస్తవ హార్డ్‌వేర్‌పై ఆధారపడి ఉంటుంది. ప్రతి ప్రాజెక్ట్ సంబంధిత రంగాన్ని పరిశీలిస్తూ, అవసరమైన నేపథ్య జ్ఞానాన్ని అందిస్తుంది. విజయవంతమైన డెవలపర్ కావడానికి, సమస్యలను పరిష్కరించే రంగాన్ని అర్థం చేసుకోవడం ఉపయోగపడుతుంది. ఈ నేపథ్య జ్ఞానం వల్ల విద్యార్థులు తమ IoT పరిష్కారాలను, అభ్యాసాన్ని, IoT డెవలపర్‌గా తాము పరిష్కరించాల్సి వచ్చే వాస్తవ సమస్యల సందర్భంలో ఆలోచించగలుగుతారు. తాము రూపొందించే పరిష్కారాలు ఎందుకు అవసరమో తెలుసుకుని, తుది వినియోగదారు అవసరాలను అర్థం చేసుకుంటారు.
 
 ## హార్డ్‌వేర్
-మనం వ్యక్తిగత అభిరుచులు, ప్రోగ్రామింగ్ భాష జ్ఞానం లేదా అభిరుచులు, నేర్చుకోవడం లక్ష్యాలు మరియు అందుబాటును ఆధారంగా IoT హార్డ్వేర్‌ను రెండు ఎంపికలు చేసుకోవచ్చు. హార్డ్వేర్ అందుబాటులో లేనివారు లేదా కొనుగోలు చేయడానికి ముందే మరింత నేర్చుకోవడానికి కోరుకునేవారికి మేము 'వర్చువల్ హార్డ్వేర్' ఆవిర్భావం కూడా అందించాం. మా మిత్రులు Seeed Studio నుండి పూర్తి కిట్లను కొనుగోలు చేయడానికి లింకులు సహా [hardware page](./hardware.md)లో మీరు మరింత చదవవచ్చు మరియు 'షాపింగ్ లిస్ట్'ను పొందవచ్చు.
 
-> 💁 మా [Code of Conduct](CODE_OF_CONDUCT.md),  [Contributing](CONTRIBUTING.md), మరియు  [Translations](..) మార్గదర్శకాలను చూడండి. మీ నిర్మాణాత్మక అభిప్రాయాన్ని స్వాగతించాము!
+వ్యక్తిగత అభిరుచి, ప్రోగ్రామింగ్ భాషల పరిజ్ఞానం లేదా ప్రాధాన్యతలు, అభ్యాస లక్ష్యాలు, లభ్యత ఆధారంగా ప్రాజెక్టులకు ఉపయోగించడానికి మేము రెండు IoT హార్డ్‌వేర్ ఎంపికలను అందిస్తున్నాము. హార్డ్‌వేర్ అందుబాటులో లేనివారికి లేదా కొనుగోలు చేయడానికి ముందు మరింత తెలుసుకోవాలనుకునేవారికి 'వర్చువల్ హార్డ్‌వేర్' వెర్షన్‌ను కూడా అందించాము. మరిన్ని వివరాలు, 'కొనుగోలు జాబితా'ను ఇక్కడ చూడవచ్చు: [హార్డ్‌వేర్ పేజీ](./hardware.md), ఇందులో Seeed Studioలోని మా మిత్రుల నుంచి పూర్తి కిట్‌లను కొనుగోలు చేసే లింకులు కూడా ఉన్నాయి.
+
+> 💁 మా మార్గదర్శకాలను చూడండి: [ప్రవర్తనా నియమావళి](CODE_OF_CONDUCT.md), [సహకారం](CONTRIBUTING.md), మరియు [అనువాదాలు](..) మార్గదర్శకాలు. మీ నిర్మాణాత్మక అభిప్రాయాన్ని మేము స్వాగతిస్తున్నాము!
 >
-> 🔧 సమస్యలు ఎదురైతే? సాధారణ సమస్యల పరిష్కాంతులకు మా [Troubleshooting Guide](TROUBLESHOOTING.md)ను చూడండి.
+> 🔧 సమస్యలు ఎదురవుతున్నాయా? మా మార్గదర్శిని చూడండి: [ట్రబుల్‌షూటింగ్ గైడ్](TROUBLESHOOTING.md) సాధారణ సమస్యలకు పరిష్కారాల కోసం.
 
-## ప్రతి పాఠం లో భాగాలు:
+## ప్రతి పాఠంలో ఉండేవి:
 
-- స్కెచ్నోట్
-- ఐచ్ఛిక అదనపు వీడియో
-- పాఠానికి ముందు వార్మప్ క్విజ్
-- రాత పాఠం
-- ప్రాజెక్టు ఆధారిత పాఠాలకు, ప్రాజెక్టును ఎలా నిర్మించాలో దశల వారీ మార్గదర్శకాలు
+- స్కెచ్‌నోట్
+- ఐచ్ఛిక అనుబంధ వీడియో
+- పాఠానికి ముందు సన్నాహక క్విజ్
+- రాతపూర్వక పాఠం
+- ప్రాజెక్ట్ ఆధారిత పాఠాల కోసం ప్రాజెక్ట్‌ను నిర్మించే దశల వారీ మార్గదర్శకాలు
 - జ్ఞాన తనిఖీలు
 - ఒక సవాలు
-- అదనపు పఠనం
+- అనుబంధ పఠనం
 - అసైన్‌మెంట్
-- [పాఠానంతర క్విజ్](https://ff-quizzes.netlify.app/en/)
+- [పాఠం తర్వాత క్విజ్](https://ff-quizzes.netlify.app/en/)
 
-> **క్విజ్ గురించి ఒక నోట్**: అన్ని క్విజ్లు quiz-app ఫోల్డర్‌లో ఉన్నాయి, మొత్తం 48 క్విజ్లు, ఒక్కొక్కటిలో మూడు ప్రశ్నలు ఉన్నాయి. అవి పాఠాల నుండి లింక్ చేయబడ్డాయి కానీ quiz app ని స్థానికంగా నడిపించవచ్చు లేదా Azure కు డిప్లాయ్ చేయవచ్చు; quiz-app ఫోల్డర్ లోని సూచనలు అనుసరించండి. అవి క్రమంగా స్థానిక భాషలలోకి మారుతున్నారు.
+> **క్విజ్‌ల గురించి ఒక గమనిక**: అన్ని క్విజ్‌లు quiz-app ఫోల్డర్‌లో ఉన్నాయి. మొత్తం 48 క్విజ్‌లు ఉన్నాయి; ఒక్కోదానిలో మూడు ప్రశ్నలు ఉంటాయి. పాఠాల నుంచి వాటికి లింకులు ఉన్నాయి, అయితే క్విజ్ యాప్‌ను స్థానికంగా అమలు చేయవచ్చు లేదా Azureలో డిప్లాయ్ చేయవచ్చు; సూచనలను ఇక్కడ అనుసరించండి: `quiz-app` ఫోల్డర్. వాటిని క్రమంగా స్థానికీకరిస్తున్నారు.
 
 ## పాఠాలు
 
-|       |              ప్రాజెక్టు పేరు              |                       నేర్పబడే భావనలు                       | నేర్చుకునే లక్ష్యాలు                                                                                                                                                 |                                                        లింక్ చేసిన పాఠం                                                         |
+|       |              ప్రాజెక్ట్ పేరు              |                       బోధించే భావనలు                       | అభ్యాస లక్ష్యాలు                                                                                                                                                 |                                                        అనుసంధానించిన పాఠం                                                         |
 | :---: | :------------------------------------: | :---------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------: |
-|  01   | [Getting started](./1-getting-started/README.md) |                     IoT పరిచయం                     | IoT అనుబంధ మౌలిక సూత్రాలు మరియు IoT పరిష్కారాల ప్రాథమిక నిర్మాణ భాగాలు గమనించండి, ఉదాహరణకు సెన్సార్లు మరియు క్లౌడ్ సర్వీసులు, మీ మొదటి IoT పరికరాన్ని సెట్ చేస్తున్నప్పుడు |                      [Introduction to IoT](./1-getting-started/lessons/1-introduction-to-iot/README.md)                      |
-|  02   | [Getting started](./1-getting-started/README.md) |                   IoT లో లోతుగా అన్వేషణ                    | IoT వ్యవస్థ భాగాలు, మైక్రోకంట్రోలర్లు మరియు సింగిల్-బోర్డు కంప్యూటర్లు గురించి మరింత తెలుసుకోండి                                                            |                        [A deeper dive into IoT](./1-getting-started/lessons/2-deeper-dive/README.md)                         |
-|  03   | [Getting started](./1-getting-started/README.md) | సెన్సార్లు మరియు యాక్చుఏటర్లతో భౌతిక ప్రపంచంతో సంభాషణ | భౌతిక ప్రపంచం నుండి డేటాను సేకరించడానికి సెన్సార్ల గురించి, మరియు ఫీడ్బ్యాక్ పంపడానికి యాక్చుఏటర్ల గురించి తెలుసుకోండి, రాత్రి దీపం నిర్మించేటప్పుడు                                           | [Interact with the physical world with sensors and actuators](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
-|  04   | [Getting started](./1-getting-started/README.md) |             మీ పరికరాన్ని ఇంటర్నెట్ తో కనెక్ట్ చేయండి             | మీ రాత్రి దీపాన్ని MQTT బ్రోకర్‌తో కనెక్ట్ చేయడం ద్వారా సందేశాలు పంపగలిగే మరియు అందగలిగే విధంగా IoT పరికరాన్ని ఇంటర్నెట్ కు ఎలా కనెక్ట్ చేయాలి తెలుసుకోండి                               |               [Connect your device to the Internet](./1-getting-started/lessons/4-connect-internet/README.md)                |
-|  05   |            [Farm](./2-farm/README.md)            |                    మొక్క వృద్ధిని అంచనా వేయండి                     | IoT పరికరం ద్వారా సేకరించిన ఉష్ణోగ్రత డేటా ఆధారంగా మొక్క వృద్ధిని ఎలా అంచనా వేయాలి                                                                                  |                          [Predict plant growth](./2-farm/lessons/1-predict-plant-growth/README.md)                           |
-|  06   |            [Farm](./2-farm/README.md)            |                    మట్టితో తేమను గుర్తించండి                     | మట్టి తేమను గుర్తించడం మరియు మట్టి తేమ సెన్సార్‌ను కేలిబ్రేట్ చేయడం                                                                                              |                          [Detect soil moisture](./2-farm/lessons/2-detect-soil-moisture/README.md)                           |
-|  07   |            [Farm](./2-farm/README.md)            |                  ఆటోమేటిక్ డుంపు నీటిపోసం                   | రెలే మరియు MQTT ఉపయోగించి నీటిపోసం ఆటోమేటెడ్ మరియు స‌మ‌య‌పాల‌న ఎలా చేయాలో తెలుసుకోండి                                                                                                      |                      [Automated plant watering](./2-farm/lessons/3-automated-plant-watering/README.md)                       |
-|  08   |            [Farm](./2-farm/README.md)            |               మీ మొక్కను క్లౌడ్ కు తరలించండి               | క్లౌడ్ మరియు క్లౌడ్ హోస్టెడ్ IoT సర్వీసులు గురించి తెలుసుకోండి మరియు మీ మొక్కను పబ్లిక్ MQTT బ్రోకర్ బదులుగా వీటిలో ఒకదానితో ఎలా కనెక్ట్ చేయాలో తెలుసుకోండి                                   |               [Migrate your plant to the cloud](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
-|  09   |            [Farm](./2-farm/README.md)            |         మీ అప్లికేషన్ లాజిక్ ను క్లౌడ్ కు తరలించండి         | IoT సందేశాలకు స్పందించే క్లౌడ్ లో అప్లికేషన్ లాజిక్ ఎలా వ్రాయాలో తెలుసుకోండి                                                                          |         [Migrate your application logic to the cloud](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
-|  10   |            [Farm](./2-farm/README.md)            |                   మీ మొక్కను సురక్షితం ఉంచండి                    | IoT భద్రత గురించి తెలుసుకోండి మరియు కీలు మరియు సర్టిఫికేట్లు సహాయంతో మీ మొక్కను ఎలా సురక్షితం ఉంచాలో నేర్చుకోండి                                                                          |                        [Keep your plant secure](./2-farm/lessons/6-keep-your-plant-secure/README.md)                         |
-|  11   |       [Transport](./3-transport/README.md)       |                      భౌగోళిక స్థానం ట్రాకింగ్                      | IoT పరికరాల కోసం GPS స్థానం ట్రాకింగ్ గురించి తెలుసుకోండి                                                                                                                   |                           [Location tracking](./3-transport/lessons/1-location-tracking/README.md)                           |
-|  12   |       [Transport](./3-transport/README.md)       |                     స్థానం డేటాను నిల్వచేయండి                     | తర్వాత విశ్లేషణ లేదా విజువలైజేషన్ కోసం IoT డేటాను నిల్వ చేయడం ఎలా చేసుకోవాలో తెలుసుకోండి                                                                                                      |                         [Store location data](./3-transport/lessons/2-store-location-data/README.md)                         |
-|  13   |       [Transport](./3-transport/README.md)       |                   స్థానం డేటాను విజువలైజ్ చేయండి                   | మ్యాప్ పై స్థానం డేటాను ఎలా విజువలైజ్ చేయాలో మరియు మ్యాప్‌లు నిజమైన 3D ప్రపంచాన్ని 2 కొలమానాలలో ఎలా ప్రాతినిధ్యం వహిస్తాయో తెలుసుకోండి                                                            |                     [Visualize location data](./3-transport/lessons/3-visualize-location-data/README.md)                     |
-|  14   |       [Transport](./3-transport/README.md)       |                          జియోఫెన్స్                          | జియోఫెన్సెస్ గురించి తెలుసుకోండి, మరియు సరఫరా గొలుసులో వాహనాలు వారి గమ్యస్థానానికి దగ్గరగా ఉన్నప్పుడు ఎలా తెలియజేస్తాయో తెలుసుకోండి                                           |                                   [Geofences](./3-transport/lessons/4-geofences/README.md)                                   |
-|  15   |   [Manufacturing](./4-manufacturing/README.md)   |               పండు నాణ్యత గుర్తింపు శిక్షణ                | పండు నాణ్యతను గుర్తించే క్లౌడ్ లో ఇమేజ్ క్లాసిఫయర్ శిక్షణ గురించి తెలుసుకోండి                                                                                       |                 [Train a fruit quality detector](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
-|  16   |   [Manufacturing](./4-manufacturing/README.md)   |           IoT పరికరం నుండి పండు నాణ్యత తనిఖీ            | IoT పరికరం నుండి మీ పండు నాణ్యత గుర్తింపుని ఉపయోగించడం గురించిన సమాచారం                                                                                                    |           [Check fruit quality from an IoT device](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
-|  17   |   [Manufacturing](./4-manufacturing/README.md)   |             అంచున మీ పండు గుర్తింపుని నడిపించండి             | అంచు దగ్గర ఉన్న IoT పరికరం పై మీ పండు గుర్తింపుని నడపడం గురించి తెలుసుకోండి                                                                                                |             [Run your fruit detector on the edge](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)             |
-|  18   |   [Manufacturing](./4-manufacturing/README.md)   |        సెన్సార్ నుండి పండు నాణ్యత గుర్తింపుని ప్రేరేపించండి        | సెన్సార్ ద్వారా పండు నాణ్యత గుర్తింపుని ప్రారంభించడం గురించిన సమాచారం                                                                                                        |        [Trigger fruit quality detection from a sensor](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
-|  19   |          [Retail](./5-retail/README.md)          |                   స్టాక్ గుర్తింపుని శిక్షణ                    | వస్తువుల గుర్తింపు ఉపయోగించి షాపులో స్టాక్ లెక్కింపు కోసం స్టాక్ గుర్తింపుని శిక్షణ ఎలా చేయాలో తెలుసుకోండి                                                                                |                        [Train a stock detector](./5-retail/lessons/1-train-stock-detector/README.md)                         |
-|  20   |          [Retail](./5-retail/README.md)          |               IoT పరికరం నుండి స్టాక్ తనిఖీ                | ఆబ్జెక్ట్ డిటక్షన్ మోడల్ ఉపయోగించి IoT పరికరం నుండి స్టాక్ తనిఖీ ఎలా చేయాలో తెలుసుకోండి                                                                                         |                     [Check stock from an IoT device](./5-retail/lessons/2-check-stock-device/README.md)                      |
-|  21   |        [Consumer](./6-consumer/README.md)        |             IoT పరికరం తో వాగ్ధానం గుర్తింపు             | IoT పరికరం నుండి వాగ్ధానాన్ని గుర్తించి ఒక స్మార్ట్ టైమర్ తయారు చేయడం                                                                                             |                  [Recognize speech with an IoT device](./6-consumer/lessons/1-speech-recognition/README.md)                  |
-|  22   |        [Consumer](./6-consumer/README.md)        |                     భాషను అర్థం చేసుకోవడం                     | IoT పరికరానికి మాట్లాడిన వాక్యాలను అర్థం చేసుకునే విధానం                                                                                                           |                        [Understand language](./6-consumer/lessons/2-language-understanding/README.md)                        |
-|  23   |        [Consumer](./6-consumer/README.md)        |           టైమర్ సెట్ చేసి మాట్లాడే ఫీడ్బ్యాక్ ఇవ్వండి           | IoT పరికరంలో టైమర్‌ని ఎలా సెట్ చేయాలో మరియు టైమర్ ఎప్పుడు సెట్ అయింది, ఎప్పుడు ముగిసింది అనేదానిపై మాట్లాడే ఫీడ్బ్యాక్ ఎలా ఇవ్వాలో నేర్చుకోండి                                                    |                 [Set a timer and provide spoken feedback](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
-|  24   |        [Consumer](./6-consumer/README.md)        |                 అనేక భాషలను మద్దతు ఇవ్వండి                  | అనేక భాషలను మద్దతు ఇవ్వడం ఎలా చేయాలో తెలుసుకోండి, మాట్లాడుకున్నప్పుడు మరియు మీ స్మార్ట్ టైమర్ నుండి వచ్చే ప్రతిస్పందనల మాదిరిగురించి                                                               |                   [Support multiple languages](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
+|  01   | [ప్రారంభించండి](./1-getting-started/README.md) |                     IoT పరిచయం                     | మీరు మీ మొదటి IoT పరికరాన్ని సెటప్ చేస్తున్నప్పుడు, IoT యొక్క ప్రాథమిక సూత్రాలు, సెన్సార్లు మరియు క్లౌడ్ సేవల వంటి IoT పరిష్కారాల ప్రాథమిక నిర్మాణ భాగాల గురించి తెలుసుకోండి |                      [IoT పరిచయం](./1-getting-started/lessons/1-introduction-to-iot/README.md)                      |
+|  02   | [ప్రారంభించండి](./1-getting-started/README.md) |                   IoT గురించి మరింత లోతుగా                   | IoT వ్యవస్థలోని భాగాలతో పాటు, మైక్రోకంట్రోలర్లు మరియు సింగిల్-బోర్డ్ కంప్యూటర్ల గురించి మరింత తెలుసుకోండి                                                            |                        [IoT గురించి మరింత లోతుగా](./1-getting-started/lessons/2-deeper-dive/README.md)                         |
+|  03   | [ప్రారంభించండి](./1-getting-started/README.md) | సెన్సార్లు మరియు యాక్చుయేటర్లతో భౌతిక ప్రపంచంతో పరస్పర చర్య చేయండి | నైట్‌లైట్‌ను తయారుచేస్తూ, భౌతిక ప్రపంచం నుంచి డేటాను సేకరించే సెన్సార్ల గురించి, ప్రతిస్పందనను పంపే యాక్చుయేటర్ల గురించి తెలుసుకోండి                                           | [సెన్సార్లు మరియు యాక్చుయేటర్లతో భౌతిక ప్రపంచంతో పరస్పర చర్య చేయండి](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
+|  04   | [ప్రారంభించండి](./1-getting-started/README.md) |             మీ పరికరాన్ని ఇంటర్నెట్‌కు కనెక్ట్ చేయండి             | మీ నైట్‌లైట్‌ను MQTT బ్రోకర్‌కు కనెక్ట్ చేయడం ద్వారా, సందేశాలను పంపడానికి మరియు స్వీకరించడానికి IoT పరికరాన్ని ఇంటర్నెట్‌కు ఎలా కనెక్ట్ చేయాలో తెలుసుకోండి                               |               [మీ పరికరాన్ని ఇంటర్నెట్‌కు కనెక్ట్ చేయండి](./1-getting-started/lessons/4-connect-internet/README.md)                |
+|  05   |            [వ్యవసాయం](./2-farm/README.md)            |                    మొక్కల పెరుగుదలను అంచనా వేయండి                     | IoT పరికరం సేకరించిన ఉష్ణోగ్రత డేటాను ఉపయోగించి మొక్కల పెరుగుదలను ఎలా అంచనా వేయాలో తెలుసుకోండి                                                                                  |                          [మొక్కల పెరుగుదలను అంచనా వేయండి](./2-farm/lessons/1-predict-plant-growth/README.md)                           |
+|  06   |            [వ్యవసాయం](./2-farm/README.md)            |                    నేల తేమను గుర్తించండి                     | నేల తేమను ఎలా గుర్తించాలో, నేల తేమ సెన్సార్‌ను ఎలా కాలిబ్రేట్ చేయాలో తెలుసుకోండి                                                                                              |                          [నేల తేమను గుర్తించండి](./2-farm/lessons/2-detect-soil-moisture/README.md)                           |
+|  07   |            [వ్యవసాయం](./2-farm/README.md)            |                  మొక్కలకు ఆటోమేటిక్‌గా నీరు పెట్టడం                   | రిలే మరియు MQTT ఉపయోగించి నీరు పెట్టే ప్రక్రియను ఎలా ఆటోమేట్ చేయాలో, సమయాన్ని ఎలా నిర్దేశించాలో తెలుసుకోండి                                                                                                      |                      [మొక్కలకు ఆటోమేటిక్‌గా నీరు పెట్టడం](./2-farm/lessons/3-automated-plant-watering/README.md)                       |
+|  08   |            [వ్యవసాయం](./2-farm/README.md)            |               మీ మొక్కను క్లౌడ్‌కు తరలించండి               | క్లౌడ్ మరియు క్లౌడ్‌లో హోస్ట్ చేసిన IoT సేవల గురించి, పబ్లిక్ MQTT బ్రోకర్‌కు బదులుగా వీటిలో ఒకదానికి మీ మొక్కను ఎలా కనెక్ట్ చేయాలో తెలుసుకోండి                                   |               [మీ మొక్కను క్లౌడ్‌కు తరలించండి](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
+|  09   |            [వ్యవసాయం](./2-farm/README.md)            |         మీ అప్లికేషన్ లాజిక్‌ను క్లౌడ్‌కు తరలించండి         | IoT సందేశాలకు ప్రతిస్పందించే అప్లికేషన్ లాజిక్‌ను క్లౌడ్‌లో ఎలా రాయవచ్చో తెలుసుకోండి                                                                          |         [మీ అప్లికేషన్ లాజిక్‌ను క్లౌడ్‌కు తరలించండి](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
+|  10   |            [వ్యవసాయం](./2-farm/README.md)            |                   మీ మొక్కను సురక్షితంగా ఉంచండి                    | IoT భద్రత గురించి, కీలు మరియు సర్టిఫికెట్లతో మీ మొక్కను ఎలా సురక్షితంగా ఉంచాలో తెలుసుకోండి                                                                          |                        [మీ మొక్కను సురక్షితంగా ఉంచండి](./2-farm/lessons/6-keep-your-plant-secure/README.md)                         |
+|  11   |       [రవాణా](./3-transport/README.md)       |                      స్థాన ట్రాకింగ్                      | IoT పరికరాల కోసం GPS స్థాన ట్రాకింగ్ గురించి తెలుసుకోండి                                                                                                                   |                           [స్థాన ట్రాకింగ్](./3-transport/lessons/1-location-tracking/README.md)                           |
+|  12   |       [రవాణా](./3-transport/README.md)       |                     స్థాన డేటాను నిల్వ చేయండి                     | తర్వాత దృశ్యరూపంలో చూపడానికి లేదా విశ్లేషించడానికి IoT డేటాను ఎలా నిల్వ చేయాలో తెలుసుకోండి                                                                                                      |                         [స్థాన డేటాను నిల్వ చేయండి](./3-transport/lessons/2-store-location-data/README.md)                         |
+|  13   |       [రవాణా](./3-transport/README.md)       |                   స్థాన డేటాను దృశ్యరూపంలో చూపండి                   | మ్యాప్‌లో స్థాన డేటాను దృశ్యరూపంలో ఎలా చూపాలో, అలాగే మ్యాప్‌లు వాస్తవ 3d ప్రపంచాన్ని 2 పరిమాణాల్లో ఎలా సూచిస్తాయో తెలుసుకోండి                                                            |                     [స్థాన డేటాను దృశ్యరూపంలో చూపండి](./3-transport/lessons/3-visualize-location-data/README.md)                     |
+|  14   |       [రవాణా](./3-transport/README.md)       |                          జియోఫెన్సులు                          | జియోఫెన్సుల గురించి, సరఫరా గొలుసులోని వాహనాలు తమ గమ్యస్థానానికి దగ్గరగా ఉన్నప్పుడు హెచ్చరించడానికి వాటిని ఎలా ఉపయోగించవచ్చో తెలుసుకోండి                                           |                                   [జియోఫెన్సులు](./3-transport/lessons/4-geofences/README.md)                                   |
+|  15   |   [తయారీ](./4-manufacturing/README.md)   |               పండ్ల నాణ్యతను గుర్తించే డిటెక్టర్‌కు శిక్షణ ఇవ్వండి                | పండ్ల నాణ్యతను గుర్తించడానికి క్లౌడ్‌లో ఇమేజ్ క్లాసిఫైయర్‌కు ఎలా శిక్షణ ఇవ్వాలో తెలుసుకోండి                                                                                       |                 [పండ్ల నాణ్యతను గుర్తించే డిటెక్టర్‌కు శిక్షణ ఇవ్వండి](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
+|  16   |   [తయారీ](./4-manufacturing/README.md)   |           IoT పరికరం నుంచి పండ్ల నాణ్యతను తనిఖీ చేయండి            | IoT పరికరం నుంచి మీ పండ్ల నాణ్యత డిటెక్టర్‌ను ఎలా ఉపయోగించాలో తెలుసుకోండి                                                                                                    |           [IoT పరికరం నుంచి పండ్ల నాణ్యతను తనిఖీ చేయండి](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
+|  17   |   [తయారీ](./4-manufacturing/README.md)   |             మీ ఫ్రూట్ డిటెక్టర్‌ను ఎడ్జ్‌లో రన్ చేయండి             | ఎడ్జ్‌లోని IoT పరికరంపై మీ ఫ్రూట్ డిటెక్టర్‌ను ఎలా రన్ చేయాలో తెలుసుకోండి                                                                                                |             [మీ ఫ్రూట్ డిటెక్టర్‌ను ఎడ్జ్‌లో రన్ చేయండి](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)             |
+|  18   |   [తయారీ](./4-manufacturing/README.md)   |        సెన్సార్‌తో పండ్ల నాణ్యత గుర్తింపును ప్రారంభించండి        | సెన్సార్‌తో పండ్ల నాణ్యత గుర్తింపును ఎలా ప్రారంభించాలో తెలుసుకోండి                                                                                                        |        [సెన్సార్‌తో పండ్ల నాణ్యత గుర్తింపును ప్రారంభించండి](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
+|  19   |          [రిటైల్](./5-retail/README.md)          |                   స్టాక్‌ను గుర్తించే డిటెక్టర్‌కు శిక్షణ ఇవ్వండి                    | దుకాణంలోని స్టాక్‌ను లెక్కించే డిటెక్టర్‌కు శిక్షణ ఇవ్వడానికి ఆబ్జెక్ట్ డిటెక్షన్‌ను ఎలా ఉపయోగించాలో తెలుసుకోండి                                                                                |                        [స్టాక్‌ను గుర్తించే డిటెక్టర్‌కు శిక్షణ ఇవ్వండి](./5-retail/lessons/1-train-stock-detector/README.md)                         |
+|  20   |          [రిటైల్](./5-retail/README.md)          |               IoT పరికరం నుంచి స్టాక్‌ను తనిఖీ చేయండి                | ఆబ్జెక్ట్ డిటెక్షన్ మోడల్‌ను ఉపయోగించి IoT పరికరం నుంచి స్టాక్‌ను ఎలా తనిఖీ చేయాలో తెలుసుకోండి                                                                                         |                     [IoT పరికరం నుంచి స్టాక్‌ను తనిఖీ చేయండి](./5-retail/lessons/2-check-stock-device/README.md)                      |
+|  21   |        [వినియోగదారు](./6-consumer/README.md)        |             IoT పరికరంతో ప్రసంగాన్ని గుర్తించండి             | స్మార్ట్ టైమర్‌ను రూపొందించడానికి IoT పరికరం నుంచి ప్రసంగాన్ని ఎలా గుర్తించాలో తెలుసుకోండి                                                                                             |                  [IoT పరికరంతో ప్రసంగాన్ని గుర్తించండి](./6-consumer/lessons/1-speech-recognition/README.md)                  |
+|  22   |        [వినియోగదారు](./6-consumer/README.md)        |                     భాషను అర్థం చేసుకోండి                     | IoT పరికరంతో మాట్లాడిన వాక్యాలను ఎలా అర్థం చేసుకోవాలో తెలుసుకోండి                                                                                                           |                        [భాషను అర్థం చేసుకోండి](./6-consumer/lessons/2-language-understanding/README.md)                        |
+|  23   |        [వినియోగదారు](./6-consumer/README.md)        |           టైమర్‌ను సెట్ చేసి, మాట్లాడి ప్రతిస్పందించండి           | IoT పరికరంలో టైమర్‌ను ఎలా సెట్ చేయాలో, టైమర్ సెట్ అయినప్పుడు మరియు ముగిసినప్పుడు మాట్లాడి ఎలా తెలియజేయాలో తెలుసుకోండి                                                    |                 [టైమర్‌ను సెట్ చేసి, మాట్లాడి ప్రతిస్పందించండి](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
+|  24   |        [వినియోగదారు](./6-consumer/README.md)        |                 బహుళ భాషలకు మద్దతు ఇవ్వండి                  | మీ స్మార్ట్ టైమర్‌తో మాట్లాడటానికి, అలాగే దాని ప్రతిస్పందనలకు బహుళ భాషల్లో ఎలా మద్దతు ఇవ్వాలో తెలుసుకోండి                                                               |                   [బహుళ భాషలకు మద్దతు ఇవ్వండి](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
 
 ## ఆఫ్‌లైన్ యాక్సెస్
 
-మీరు ఈ డాక్యుమెంటేషన్‌ను ఆఫ్‌లైన్‌లో నడిపించడానికి [Docsify](https://docsify.js.org/#/) ఉపయోగించవచ్చు. ఈ రిపోని ఫోర్క్ చేయండి, మీ స్థానిక మెషీన్‌లో [Docsify ను ఇన్‌స్టాల్](https://docsify.js.org/#/quickstart) చేయండి, ఆపై ఈ రిపో రూట్ ఫోల్డర్‌లో `docsify serve` టైప్ చేయండి. వెబ్‌సైట్ మీ స్థానికహోస్ట్‌లో 3000 పోర్ట్‌లో సర్వ్ అవుతుంది: `localhost:3000`.
+[Docsify](https://docsify.js.org/#/) ఉపయోగించి ఈ డాక్యుమెంటేషన్‌ను ఆఫ్‌లైన్‌లో అమలు చేయవచ్చు. ఈ రెపోను ఫోర్క్ చేసి, మీ స్థానిక మెషీన్‌లో [Docsifyని ఇన్‌స్టాల్ చేయండి](https://docsify.js.org/#/quickstart), ఆపై ఈ రెపో యొక్క రూట్ ఫోల్డర్‌లో `docsify serve` అని టైప్ చేయండి. వెబ్‌సైట్ మీ localhostలో పోర్ట్ 3000లో అందుబాటులో ఉంటుంది: `localhost:3000`.
 
 ## క్విజ్
 
-ప్రతి అధ్యాయం మీద మీ జ్ఞానాన్ని పరీక్షించే ఇంటరాక్టివ్ క్విజ్ ఆత్మీయులందించినందుకు కృతజ్ఞతలు. మీరు మీ జ్ఞానాన్ని [ఇక్కడ](https://ff-quizzes.netlify.app/en/) పరీక్షించవచ్చు
+ప్రతి అధ్యాయంలోని మీ జ్ఞానాన్ని పరీక్షించే ఇంటరాక్టివ్ క్విజ్‌ను హోస్ట్ చేసిన కమ్యూనిటీకి ధన్యవాదాలు. మీరు మీ జ్ఞానాన్ని [ఇక్కడ](https://ff-quizzes.netlify.app/en/) పరీక్షించుకోవచ్చు 
 
 ### PDF
 
-ఈ విషయం యొక్క PDFని మీకు అవసరమైతే ఆఫ్‌లైన్ యాక్సెస్ కోసం తయారుచేసుకోవచ్చు. దీని కోసం, మీరు [npm ను ఇన్‌స్టాల్ చేయాలి](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) మరియు ఈ రిపో రూట్ ఫోల్డర్‌లో క్రింది కమాండ్లను నడిపించండి:
+అవసరమైతే, ఆఫ్‌లైన్‌లో యాక్సెస్ చేసుకోవడానికి ఈ కంటెంట్‌కు PDFను రూపొందించవచ్చు. దీని కోసం, [npm ఇన్‌స్టాల్ చేసి ఉందని](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) నిర్ధారించుకుని, ఈ రెపో యొక్క రూట్ ఫోల్డర్‌లో కింది ఆదేశాలను అమలు చేయండి:
 
 ```sh
 npm i
 npm run convert
 ```
 
-### స్లైడ్స్
+### స్లైడ్‌లు
 
-కొన్ని పాఠాలకు స్లైడ్ డెక్స్ [slides](../../slides) ఫోల్డర్‌లో ఉన్నాయి.
+కొన్ని పాఠాల కోసం స్లైడ్ డెక్‌లు [slides](../../slides) ఫోల్డర్‌లో ఉన్నాయి.
 
 
 ## ఇతర పాఠ్యాంశాలు
 
-మా టీమ్ ఇతర పాఠ్యాంశాలు కూడా ఉత్పత్తి చేస్తుంది! వీటిని చూడండి:
+మా బృందం ఇతర పాఠ్యాంశాలను రూపొందిస్తుంది! వీటిని చూడండి:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js for Beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain for Beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![ప్రారంభకుల కోసం LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![ప్రారంభకుల కోసం LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![ప్రారంభకుల కోసం LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
-[![AZD for Beginners](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి ఎడ్జ్ AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి AI ఏజెంట్లు](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / ఏజెంట్లు
+[![ప్రారంభకుల కోసం AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం AI ఏజెంట్లు](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### జనరేటివ్ AI సిరీస్
-[![కొత్తవారికి జనరేటివ్ AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం జనరేటివ్ AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![జనరేటివ్ AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![జనరేటివ్ AI (జావా)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![జనరేటివ్ AI (జావాస్క్రిప్ట్)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+[![జనరేటివ్ AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![జనరేటివ్ AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### కోర్ లెర్నింగ్
-[![కొత్తవారికి ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి డేటా సైన్స్](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి సైబర్‌సెక్యూరిటీ](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![కొత్తవారికి వెబ్ డెవలప్మెంట్](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![కొత్తవారికి XR అభివృద్ధి](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### ప్రాథమిక అభ్యాసం
+[![ప్రారంభకుల కోసం ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం డేటా సైన్స్](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం సైబర్ భద్రత](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![ప్రారంభకుల కోసం వెబ్ డెవలప్‌మెంట్](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![ప్రారంభకుల కోసం XR డెవలప్‌మెంట్](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### కోపైలట్ సిరీస్
-[![AI జతప్రోగ్రామింగ్ కొరకు కోపైలట్](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![C#/.NET కొరకు కోపైలట్](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![కోపైలట్ అడ్వెంచర్](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### Copilot సిరీస్
+[![AI పెయిర్డ్ ప్రోగ్రామింగ్ కోసం Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![C#/.NET కోసం Copilot](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot సాహసయాత్ర](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## చిత్ర హక్కులు
+## చిత్రాల ఆపాదనలు
 
-మీరు ఈ పాఠ్యক্রমంలో ఉపయోగించిన చిత్రాలకు సంబంధించిన అన్ని హక్కులను అవసరం ఉన్న చోట [Attributions](./attributions.md) లో కనుగొనవచ్చు.
+అవసరమైన చోట, ఈ పాఠ్యాంశంలో ఉపయోగించిన చిత్రాల ఆపాదనలన్నింటినీ [ఆపాదనలు](./attributions.md)లో చూడవచ్చు.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**డిస్క్లైమర్**:  
-ఈ డాక్యుమెంట్‌ను AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వం కోసం ప్రయత్నించినప్పటికీ, ఆటోమేటిక్ అనువాదాలలో తప్పులు లేదా అసత్యతలు ఉండవచ్చని దయచేసి గమనించండి. మౌలిక పత్రం స్వదేశీ భాషలో అందుబాటులో ఉన్నదే అధికారిక మూలం అని పరిగణించవలెను. ముఖ్య సమాచారం కోసం, నిపుణుల మానవ అనువాదాన్ని సిఫారసు చేస్తున్నాము. ఈ అనువాదం ఉపయోగంలో వచ్చే ఏవైనా అవగాహన లోపాలు లేదా తప్పు అర్థం చేసుకోవడాలకు మేము బాధ్యులం కంలాము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

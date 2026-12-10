@@ -697,7 +697,7 @@
   },
   "6-consumer/lessons/4-multiple-language-support/README.md": {
     "original_hash": "c16de27b0074abe81d6a8bad5e5b1a6b",
-    "translation_date": "2026-01-07T03:47:44+00:00",
+    "translation_date": "2026-12-09T22:44:16+00:00",
     "source_file": "6-consumer/lessons/4-multiple-language-support/README.md",
     "language_code": "ml"
   },
@@ -738,8 +738,8 @@
     "language_code": "ml"
   },
   "README.md": {
-    "original_hash": "29027fa73b2c0eec9a3b01a48641c199",
-    "translation_date": "2026-04-24T12:29:38+00:00",
+    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
+    "translation_date": "2026-12-09T22:43:28+00:00",
     "source_file": "README.md",
     "language_code": "ml"
   },
@@ -760,6 +760,19 @@
     "translation_date": "2026-01-07T01:14:30+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "ml"
+  },
+  "__translation_failures__": {
+    "2-farm/lessons/6-keep-your-plant-secure/README.md": {
+      "original_hash": "81c437c568eee1b0dda1f04e88150d37",
+      "source_file": "2-farm/lessons/6-keep-your-plant-secure/README.md",
+      "language_code": "ml",
+      "failure_date": "2026-12-09T22:46:24+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    }
   },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",

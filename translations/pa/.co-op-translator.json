@@ -7,7 +7,7 @@
   },
   "1-getting-started/lessons/1-introduction-to-iot/README.md": {
     "original_hash": "9bae08314d8487cb76ddf3d8797e1544",
-    "translation_date": "2025-08-27T12:58:24+00:00",
+    "translation_date": "2026-12-10T00:36:37+00:00",
     "source_file": "1-getting-started/lessons/1-introduction-to-iot/README.md",
     "language_code": "pa"
   },
@@ -37,7 +37,7 @@
   },
   "1-getting-started/lessons/2-deeper-dive/README.md": {
     "original_hash": "9dd7f645ad1c6f20b72fee512987f772",
-    "translation_date": "2025-08-27T13:20:52+00:00",
+    "translation_date": "2026-12-10T00:31:04+00:00",
     "source_file": "1-getting-started/lessons/2-deeper-dive/README.md",
     "language_code": "pa"
   },
@@ -49,7 +49,7 @@
   },
   "1-getting-started/lessons/3-sensors-and-actuators/README.md": {
     "original_hash": "e9ee00eb5fc55922a73762acc542166b",
-    "translation_date": "2025-08-27T12:43:42+00:00",
+    "translation_date": "2026-12-10T00:33:06+00:00",
     "source_file": "1-getting-started/lessons/3-sensors-and-actuators/README.md",
     "language_code": "pa"
   },
@@ -193,7 +193,7 @@
   },
   "2-farm/lessons/2-detect-soil-moisture/README.md": {
     "original_hash": "4fb20273d299dc8d07a8f06c9cd0cdd9",
-    "translation_date": "2025-08-27T11:45:08+00:00",
+    "translation_date": "2026-12-10T01:16:41+00:00",
     "source_file": "2-farm/lessons/2-detect-soil-moisture/README.md",
     "language_code": "pa"
   },
@@ -319,7 +319,7 @@
   },
   "3-transport/lessons/1-location-tracking/README.md": {
     "original_hash": "52ed2bd997d08040f79a1a6ef2bac958",
-    "translation_date": "2025-08-27T14:45:02+00:00",
+    "translation_date": "2026-12-10T00:22:36+00:00",
     "source_file": "3-transport/lessons/1-location-tracking/README.md",
     "language_code": "pa"
   },
@@ -487,7 +487,7 @@
   },
   "4-manufacturing/lessons/4-trigger-fruit-detector/README.md": {
     "original_hash": "f74f4ccb61f00e5f7e9f49c3ed416e36",
-    "translation_date": "2025-08-27T10:49:26+00:00",
+    "translation_date": "2026-12-10T00:49:03+00:00",
     "source_file": "4-manufacturing/lessons/4-trigger-fruit-detector/README.md",
     "language_code": "pa"
   },
@@ -523,7 +523,7 @@
   },
   "5-retail/lessons/1-train-stock-detector/README.md": {
     "original_hash": "8df310a42f902139a01417dacb1ffbef",
-    "translation_date": "2025-08-27T10:04:12+00:00",
+    "translation_date": "2026-12-10T00:52:18+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/README.md",
     "language_code": "pa"
   },
@@ -577,7 +577,7 @@
   },
   "6-consumer/lessons/1-speech-recognition/README.md": {
     "original_hash": "6d6aa1be033625d201a190fc9c5cbfb4",
-    "translation_date": "2025-08-27T14:08:03+00:00",
+    "translation_date": "2026-12-10T00:09:41+00:00",
     "source_file": "6-consumer/lessons/1-speech-recognition/README.md",
     "language_code": "pa"
   },
@@ -655,7 +655,7 @@
   },
   "6-consumer/lessons/3-spoken-feedback/README.md": {
     "original_hash": "b73fe10ec6b580fba2affb6f6e0a5c4d",
-    "translation_date": "2025-08-27T13:49:37+00:00",
+    "translation_date": "2026-12-10T00:15:12+00:00",
     "source_file": "6-consumer/lessons/3-spoken-feedback/README.md",
     "language_code": "pa"
   },
@@ -697,7 +697,7 @@
   },
   "6-consumer/lessons/4-multiple-language-support/README.md": {
     "original_hash": "c16de27b0074abe81d6a8bad5e5b1a6b",
-    "translation_date": "2025-08-27T13:29:52+00:00",
+    "translation_date": "2026-12-10T00:07:18+00:00",
     "source_file": "6-consumer/lessons/4-multiple-language-support/README.md",
     "language_code": "pa"
   },
@@ -738,8 +738,8 @@
     "language_code": "pa"
   },
   "README.md": {
-    "original_hash": "29027fa73b2c0eec9a3b01a48641c199",
-    "translation_date": "2026-04-24T15:07:31+00:00",
+    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
+    "translation_date": "2026-12-10T00:03:44+00:00",
     "source_file": "README.md",
     "language_code": "pa"
   },
@@ -760,6 +760,239 @@
     "translation_date": "2026-01-06T03:52:33+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "pa"
+  },
+  "__translation_failures__": {
+    "6-consumer/lessons/2-language-understanding/README.md": {
+      "original_hash": "6f4ba69d77f16c4a5110623a96a215c3",
+      "source_file": "6-consumer/lessons/2-language-understanding/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:06:22+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "6-consumer/lessons/1-speech-recognition/wio-terminal-speech-to-text.md": {
+      "original_hash": "3f92edf2975175577174910caca4a389",
+      "source_file": "6-consumer/lessons/1-speech-recognition/wio-terminal-speech-to-text.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:11:37+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'wio-terminal-speech-to-text.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'wio-terminal-speech-to-text.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "6-consumer/lessons/1-speech-recognition/wio-terminal-audio.md": {
+      "original_hash": "2f336726b9410e97c3aaed76cc89b0d8",
+      "source_file": "6-consumer/lessons/1-speech-recognition/wio-terminal-audio.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:14:10+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'wio-terminal-audio.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'wio-terminal-audio.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "6-consumer/lessons/3-spoken-feedback/wio-terminal-text-to-speech.md": {
+      "original_hash": "a202fa5889790a3777bfc33dd9f4b459",
+      "source_file": "6-consumer/lessons/3-spoken-feedback/wio-terminal-text-to-speech.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:17:49+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'wio-terminal-text-to-speech.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'wio-terminal-text-to-speech.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "3-transport/lessons/2-store-location-data/README.md": {
+      "original_hash": "e345843ccfeb7261d81500d19c64d476",
+      "source_file": "3-transport/lessons/2-store-location-data/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:21:12+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "3-transport/lessons/4-geofences/README.md": {
+      "original_hash": "078ae664c7b686bf069545e9a5fc95b2",
+      "source_file": "3-transport/lessons/4-geofences/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:25:02+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "3-transport/lessons/3-visualize-location-data/README.md": {
+      "original_hash": "9095c61445c2bca7245ef9b59a186a11",
+      "source_file": "3-transport/lessons/3-visualize-location-data/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:27:13+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md": {
+      "original_hash": "a4f0c166010e31fd7b6ca20bc88dec6d",
+      "source_file": "1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:34:19+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'wio-terminal.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "1-getting-started/lessons/1-introduction-to-iot/virtual-device.md": {
+      "original_hash": "52b4de6144b2efdced7797a5339d6035",
+      "source_file": "1-getting-started/lessons/1-introduction-to-iot/virtual-device.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:37:59+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'virtual-device.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "1-getting-started/lessons/1-introduction-to-iot/pi.md": {
+      "original_hash": "8ff0d0a1d29832bb896b9c103b69a452",
+      "source_file": "1-getting-started/lessons/1-introduction-to-iot/pi.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:39:36+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'pi.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "1-getting-started/lessons/4-connect-internet/README.md": {
+      "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
+      "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:43:02+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 2 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "4-manufacturing/lessons/2-check-fruit-from-device/README.md": {
+      "original_hash": "557f4ee96b752e0651d2e6e74aa6bd14",
+      "source_file": "4-manufacturing/lessons/2-check-fruit-from-device/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:44:29+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "4-manufacturing/lessons/3-run-fruit-detector-edge/README.md": {
+      "original_hash": "2625af24587465c5547ae33d6cc000a5",
+      "source_file": "4-manufacturing/lessons/3-run-fruit-detector-edge/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:46:17+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "4-manufacturing/lessons/1-train-fruit-detector/README.md": {
+      "original_hash": "f5e63c916d2dd97d58be12aaf76bd9f1",
+      "source_file": "4-manufacturing/lessons/1-train-fruit-detector/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:47:58+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "5-retail/lessons/2-check-stock-device/README.md": {
+      "original_hash": "1c9e5fa8b7be726c75a97232b1e41c97",
+      "source_file": "5-retail/lessons/2-check-stock-device/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:50:42+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/6-keep-your-plant-secure/README.md": {
+      "original_hash": "81c437c568eee1b0dda1f04e88150d37",
+      "source_file": "2-farm/lessons/6-keep-your-plant-secure/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:54:35+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 2 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/1-predict-plant-growth/README.md": {
+      "original_hash": "d105b44deae539165855c976dcdeca99",
+      "source_file": "2-farm/lessons/1-predict-plant-growth/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:55:32+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 2 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md": {
+      "original_hash": "4d8e7a066d75b625e7a979c14157041d",
+      "source_file": "2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:58:56+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 2 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md": {
+      "original_hash": "f3c5d8afa2ef6a0b425ef8ff20615cb4",
+      "source_file": "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T00:59:38+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'wio-terminal-relay.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/3-automated-plant-watering/README.md": {
+      "original_hash": "f7bb24ba53fb627ddb38a8b24a05e594",
+      "source_file": "2-farm/lessons/3-automated-plant-watering/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T01:02:44+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 2 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    },
+    "2-farm/lessons/5-migrate-application-to-the-cloud/README.md": {
+      "original_hash": "5f2d2f4a5a023c93ab34a0cc5b47c0c4",
+      "source_file": "2-farm/lessons/5-migrate-application-to-the-cloud/README.md",
+      "language_code": "pa",
+      "failure_date": "2026-12-10T01:14:23+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    }
   },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",

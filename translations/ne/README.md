@@ -1,39 +1,39 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/IoT-For-Beginners.svg)](https://github.com/microsoft/IoT-For-Beginners/blob/master/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub इजाजतपत्र](https://img.shields.io/github/license/microsoft/IoT-For-Beginners.svg)](https://github.com/microsoft/IoT-For-Beginners/blob/master/LICENSE)
+[![GitHub योगदानकर्ताहरू](https://img.shields.io/github/contributors/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/graphs/contributors/)
+[![GitHub मुद्दाहरू](https://img.shields.io/github/issues/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/issues/)
+[![GitHub पुल अनुरोधहरू](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
+[![पुल अनुरोधहरू स्वागत छ](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/IoT-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/IoT-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/IoT-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/IoT-For-Beginners/stargazers/)
+[![GitHub हेर्नेहरू](https://img.shields.io/github/watchers/microsoft/IoT-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/IoT-For-Beginners/watchers/)
+[![GitHub फोर्कहरू](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/network/)
+[![GitHub ताराहरू](https://img.shields.io/github/stars/microsoft/IoT-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/IoT-For-Beginners/stargazers/)
 
-### Azure AI Foundry समुदायमा सहभागी हुनुहोस्
+### Azure AI Foundry समुदायमा सहभागी हुनुहोस् 
 
-यदि तपाईं अड्किनु भयो वा AI अनुप्रयोगहरू विकास गर्ने बारे कुनै प्रश्नहरू छन् भने। सहकर्मी सिक्नेहरू र अनुभव भएका विकासकर्ताहरूसँग MCP को बारेमा छलफलमा सहभागी हुनुहोस्। यो एक सहयोगी समुदाय हो जहाँ प्रश्नहरू स्वागतयोग्य हुन्छन् र ज्ञान स्वतन्त्र रूपमा साझा गरिन्छ।
+यदि तपाईंलाई अड्किनुभयो वा AI एपहरू बनाउनेबारे कुनै प्रश्न छन् भने, MCP सम्बन्धी छलफलमा अन्य सिक्नेहरू र अनुभवी विकासकर्ताहरूसँग सहभागी हुनुहोस्। यो सहयोगी समुदाय हो जहाँ प्रश्नहरूको स्वागत गरिन्छ र ज्ञान खुलेर बाँडिन्छ।
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-यदि तपाईंलाई उत्पादन प्रतिक्रिया वा त्रुटिहरू छन् भने निर्माण गर्दा भ्रमण गर्नुहोस्:
+उत्पादनसम्बन्धी प्रतिक्रिया दिन वा बनाउने क्रममा देखिएका त्रुटिहरूबारे जानकारी दिन यहाँ जानुहोस्:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry विकासकर्ता फोरम](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-यी स्रोतहरू प्रयोग गर्नका लागि यी चरणहरू पालना गर्नुहोस्:
-1. **रेकपोजिटरी फोर्क गर्नुहोस्**: Click गर्नुहोस् [![GitHub forks](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
-2. **रेकपोजिटरी क्लोन गर्नुहोस्**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
-3. [**Microsoft Foundry Discord मा सामेल हुनुहोस् र विशेषज्ञ र सहकर्मी विकासकर्ताहरूसँग भेट्नुहोस्**](https://discord.com/invite/ByRwuEEgH4)
+यी स्रोतहरू प्रयोग गर्न सुरु गर्न निम्न चरणहरू पालना गर्नुहोस्:
+1. **रिपोजिटरी फोर्क गर्नुहोस्**: क्लिक गर्नुहोस् [![GitHub फोर्कहरू](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
+2. **रिपोजिटरी क्लोन गर्नुहोस्**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
+3. [**Microsoft Foundry Discord मा सामेल हुनुहोस् र विशेषज्ञहरू तथा अन्य विकासकर्ताहरूसँग भेट्नुहोस्**](https://discord.com/invite/ByRwuEEgH4)
 
 
-### 🌐 बहुभाषी समर्थन
+### 🌐 बहुभाषिक समर्थन
 
-#### GitHub Action मार्फत समर्थन गरिएको (स्वचालित र सधैं अद्यावधिक)
+#### अनुवादहरू यहाँ अद्यावधिक गरिन्छन् [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](./README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[अरबी](../ar/README.md) | [बङ्गाली](../bn/README.md) | [बुल्गेरियाली](../bg/README.md) | [बर्मेली (म्यानमार)](../my/README.md) | [चिनियाँ (सरलीकृत)](../zh-CN/README.md) | [चिनियाँ (परम्परागत, हङकङ)](../zh-HK/README.md) | [चिनियाँ (परम्परागत, मकाउ)](../zh-MO/README.md) | [चिनियाँ (परम्परागत, ताइवान)](../zh-TW/README.md) | [क्रोएसियाली](../hr/README.md) | [चेक](../cs/README.md) | [डेनिस](../da/README.md) | [डच](../nl/README.md) | [इस्टोनियाली](../et/README.md) | [फिनिस](../fi/README.md) | [फ्रान्सेली](../fr/README.md) | [जर्मन](../de/README.md) | [ग्रीक](../el/README.md) | [हिब्रु](../he/README.md) | [हिन्दी](../hi/README.md) | [हङ्गेरियाली](../hu/README.md) | [इन्डोनेसियाली](../id/README.md) | [इटालियन](../it/README.md) | [जापानी](../ja/README.md) | [कन्नड](../kn/README.md) | [खमेर](../km/README.md) | [कोरियाली](../ko/README.md) | [लिथुआनियाली](../lt/README.md) | [मलाय](../ms/README.md) | [मलयालम](../ml/README.md) | [मराठी](../mr/README.md) | [नेपाली](./README.md) | [नाइजेरियन पिजिन](../pcm/README.md) | [नर्वेजियन](../no/README.md) | [फारसी (फारसी)](../fa/README.md) | [पोलिस](../pl/README.md) | [पोर्चुगिज (ब्राजिल)](../pt-BR/README.md) | [पोर्चुगिज (पोर्चुगल)](../pt-PT/README.md) | [पञ्जाबी (गुरमुखी)](../pa/README.md) | [रोमानियाली](../ro/README.md) | [रुसी](../ru/README.md) | [सर्बियाली (सिरिलिक)](../sr/README.md) | [स्लोभाक](../sk/README.md) | [स्लोभेनियाली](../sl/README.md) | [स्पेनी](../es/README.md) | [स्वाहिली](../sw/README.md) | [स्विडिस](../sv/README.md) | [टागालोग (फिलिपिनो)](../tl/README.md) | [तमिल](../ta/README.md) | [तेलुगु](../te/README.md) | [थाई](../th/README.md) | [टर्की](../tr/README.md) | [युक्रेनी](../uk/README.md) | [उर्दू](../ur/README.md) | [भियतनामी](../vi/README.md)
 
-> **स्थानीय रूपमा क्लोन गर्न प्राथमिकता दिनुहुन्छ?**
+> **स्थानीय रूपमा क्लोन गर्न चाहनुहुन्छ??**
 >
-> यो रेकपोजिटरीमा ५०+ भाषा अनुवादहरू छन् जसले डाउनलोड साइज उल्लेखनीय रूपमा बढाउँछ। अनुवादहरू बिना क्लोन गर्न sparse checkout प्रयोग गर्नुहोस्:
+> यो रिपोजिटरीमा ५० भन्दा बढी भाषाका अनुवादहरू छन्, जसले डाउनलोडको आकार उल्लेखनीय रूपमा बढाउँछ। अनुवादहरू बिना क्लोन गर्न sparse checkout प्रयोग गर्नुहोस्:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -49,113 +49,114 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> यसले तपाईंलाई छिटो डाउनलोडको साथ कोर्स पूरा गर्न आवश्यक सबै कुरा दिन्छ।
+> यसले पाठ्यक्रम पूरा गर्न आवश्यक सबै कुरा धेरै छिटो डाउनलोडमा उपलब्ध गराउँछ।
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-# IoT शुरुवातकर्ताहरुका लागि - एक पाठ्यक्रम
+# IoT का लागि शुरुआती पाठ्यक्रम
 
-माइक्रोसफ्टका Azure क्लाउड प्रवक्ताहरूले IoT आधारहरूबारे १२ हप्ता, २४ पाठहरूको पाठ्यक्रम प्रस्ताव गर्न पाउँदा खुशी छन्। प्रत्येक पाठमा पूर्व र उत्तर-पाठ क्विज़हरू, पाठ पूरा गर्न लेखिएको निर्देशनहरू, समाधान, असाइनमेन्ट र थप समावेश छन्। हाम्रो परियोजना-आधारित शिक्षण विधिले तपाईंलाई निर्माण गर्दै सिक्न अनुमति दिन्छ, जुन नयाँ कौशलहरू 'टिकाउने' एउटा प्रमाणित विधि हो।
+Microsoft का Azure Cloud Advocates ले IoT का आधारभूत कुराहरू समेट्ने १२ हप्ताको, २४ पाठको पाठ्यक्रम प्रस्तुत गर्न पाउँदा खुसी छन्। प्रत्येक पाठमा पाठअघि र पाठपछिका क्विजहरू, पाठ पूरा गर्न लिखित निर्देशनहरू, समाधान, एउटा असाइनमेन्ट र अन्य सामग्री समावेश छन्। हाम्रो परियोजनामा आधारित शिक्षण विधिले निर्माण गर्दै सिक्न दिन्छ—नयाँ सीपहरू दिगो रूपमा सिक्ने प्रमाणित तरिका।
 
-परियोजनाहरूले खानालाई खेतबाट टेबुलसम्मको यात्रा समेट्छ। यसमा खेती, रसद, उत्पादन, खुद्रा र उपभोक्ता - सबै IoT उपकरणहरूको लोकप्रिय उद्योग क्षेत्रहरू समावेश छन्।
+परियोजनाहरूले खेतदेखि खानाको टेबलसम्म खाद्यपदार्थको यात्रा समेट्छन्। यसमा खेती, ढुवानी, उत्पादन, खुद्रा बिक्री र उपभोक्ता क्षेत्र समावेश छन्—यी सबै IoT उपकरणका लोकप्रिय उद्योग क्षेत्र हुन्।
 
-![एक रोडम्याप जसले २४ पाठहरू समेट्छ—परिचय, खेती, यातायात, प्रशोधन, खुद्रा र खाना पकाउने](../../translated_images/ne/Roadmap.bb1dec285dda0eda.webp)
+![परिचय, खेती, ढुवानी, प्रशोधन, खुद्रा बिक्री र खाना पकाउने विषय समेटिएका २४ पाठ देखाउने पाठ्यक्रमको मार्गचित्र](../../translated_images/ne/Roadmap.bb1dec285dda0eda.webp)
 
-> स्केचनोट [Nitya Narasimhan](https://github.com/nitya) द्वारा। ठूलो संस्करणको लागि छवि क्लिक गर्नुहोस्।
+> स्केचनोट बनाउने [Nitya Narasimhan](https://github.com/nitya)। ठूलो संस्करण हेर्न तस्बिरमा क्लिक गर्नुहोस्।
 
-**हाम्रो लेखकहरूलाई हार्दिक धन्यवाद [Jen Fox](https://github.com/jenfoxbot), [Jen Looper](https://github.com/jlooper), [Jim Bennett](https://github.com/jimbobbennett), र हाम्रो स्केचनोट कलाकार [Nitya Narasimhan](https://github.com/nitya) लाई।**
+**हाम्रा लेखकहरूलाई हार्दिक धन्यवाद [Jen Fox](https://github.com/jenfoxbot), [Jen Looper](https://github.com/jlooper), [Jim Bennett](https://github.com/jimbobbennett)र हाम्रा स्केचनोट कलाकार [Nitya Narasimhan](https://github.com/nitya).**
 
-**हाम्रो [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) टोलीलाई पनि धन्यवाद, जसले यो पाठ्यक्रम समीक्षा र अनुवाद गरिरहेका छन् - [Aditya Garg](https://github.com/AdityaGarg00), [Anurag Sharma](https://github.com/Anurag-0-1-A), [Arpita Das](https://github.com/Arpiiitaaa), [Aryan Jain](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [Bhavesh Suneja](https://github.com/EliteWarrior315), [Faith Hunja](https://faithhunja.github.io/), [Lateefah Bello](https://www.linkedin.com/in/lateefah-bello/), [Manvi Jha](https://github.com/Severus-Matthew), [Mireille Tan](https://www.linkedin.com/in/mireille-tan-a4834819a/), [Mohammad Iftekher (Iftu) Ebne Jalal](https://github.com/Iftu119), [Mohammad Zulfikar](https://github.com/mohzulfikar), [Priyanshu Srivastav](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [Thanmai Gowducheruvu](https://github.com/innovation-platform), र [Zina Kamel](https://www.linkedin.com/in/zina-kamel/)।**
+**हाम्रो टोलीका [Microsoft Learn का विद्यार्थी राजदूतहरू](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) जसले यो पाठ्यक्रमको समीक्षा र अनुवाद गर्दै आएका छन्— [Aditya Garg](https://github.com/AdityaGarg00), [Anurag Sharma](https://github.com/Anurag-0-1-A), [Arpita Das](https://github.com/Arpiiitaaa), [Aryan Jain](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [Bhavesh Suneja](https://github.com/EliteWarrior315), [Faith Hunja](https://faithhunja.github.io/), [Lateefah Bello](https://www.linkedin.com/in/lateefah-bello/), [Manvi Jha](https://github.com/Severus-Matthew), [Mireille Tan](https://www.linkedin.com/in/mireille-tan-a4834819a/), [Mohammad Iftekher (Iftu) Ebne Jalal](https://github.com/Iftu119), [Mohammad Zulfikar](https://github.com/mohzulfikar), [Priyanshu Srivastav](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [Thanmai Gowducheruvu](https://github.com/innovation-platform)र [Zina Kamel](https://www.linkedin.com/in/zina-kamel/).**
 
 टोलीलाई भेट्नुहोस्!
 
-[![प्रमो भिडियो](../../images/IOT.gif)](https://youtu.be/-wippUJRi5k)
+[![प्रचार भिडियो](../../images/IOT.gif)](https://youtu.be/-wippUJRi5k)
 
-**Gif द्वारा** [Mohit Jaisal](https://linkedin.com/in/mohitjaisal)
+**GIF बनाउने** [Mohit Jaisal](https://linkedin.com/in/mohitjaisal)
 
-> 🎥 माथि छवि क्लिक गर्नुहोस् परियोजनाको भिडियोका लागि!
+> 🎥 परियोजनाबारे भिडियो हेर्न माथिको तस्बिरमा क्लिक गर्नुहोस्!
 
-> **शिक्षकहरू**, हामीले [यो पाठ्यक्रम प्रयोग गर्ने केही सुझावहरू](for-teachers.md) समावेश गरेका छौं। यदि तपाईंले आफ्नो स्वयम् पाठहरू बनाउन चाहानुहुन्छ भने, हामीले एक [पाठ टेम्प्लेट](lesson-template/README.md) पनि समावेश गरेका छौं।
+> **शिक्षकहरू**, हामीले [केही सुझावहरू समावेश गरेका छौँ](for-teachers.md) यो पाठ्यक्रम कसरी प्रयोग गर्ने भन्नेबारे। यदि तपाईं आफ्नै पाठहरू बनाउन चाहनुहुन्छ भने, हामीले एउटा [पाठको टेम्प्लेट](lesson-template/README.md).
 
-> **[विद्यार्थीहरू](https://aka.ms/student-page)**, यो पाठ्यक्रम आफ्नै रूपमा प्रयोग गर्न, पूरै रेकपोजिटरी फोर्क गर्नुहोस् र आफ्नो अनुकूल अभ्यासहरू पूरा गर्नुहोस्, सुरुमा पूर्व-व्याख्यान क्विज दिएर, त्यसपछि व्याख्यान पढेर बाँकी गतिविधिहरू पूरा गर्नुहोस्। समाधान कोड प्रतिलिपि नगरीकन सिकाइका आधारमा परियोजनाहरू सिर्जना गर्ने प्रयास गर्नुहोस्; यद्यपि त्यो कोड प्रत्येक परियोजना-केन्द्रित पाठको /solutions फोल्डरमा उपलब्ध छ। अर्को विचार भनेको साथीहरूसँग अध्ययन समूह गठन गरेर सामग्री सँगै जानु हो। थप अध्ययनका लागि हामी [Microsoft Learn](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn) सिफारिस गर्छौं।
+> **[विद्यार्थीहरू](https://aka.ms/student-page)**, यो पाठ्यक्रम आफैँ प्रयोग गर्न, सम्पूर्ण रिपोजिटरी फोर्क गर्नुहोस् र पाठअघि दिइने क्विजबाट सुरु गरी, पाठ पढेर बाँकी गतिविधिहरू पूरा गर्दै अभ्यासहरू आफैँ गर्नुहोस्। समाधानको कोड नक्कल गर्नुभन्दा पाठहरू बुझेर परियोजनाहरू बनाउन प्रयास गर्नुहोस्; यद्यपि त्यो कोड प्रत्येक परियोजनाकेन्द्रित पाठका /समाधान फोल्डरहरूमा उपलब्ध छ। अर्को उपाय भनेको साथीहरूसँग अध्ययन समूह बनाएर सामग्री सँगै पढ्नु हो। थप अध्ययनका लागि हामी [Microsoft Learn](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn).
 
-यस कोर्सको भिडियो परिचय प्राप्त गर्न, यो भिडियो हेर्नुहोस्:
+यस पाठ्यक्रमको भिडियो अवलोकनका लागि यो भिडियो हेर्नुहोस्:
 
-[![प्रमो भिडियो](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "प्रमो भिडियो")
+[![प्रचार भिडियो](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "Promo video")
 
-> 🎥 माथि छवि क्लिक गर्नुहोस् परियोजनाको भिडियोका लागि!
+> 🎥 परियोजनाबारे भिडियो हेर्न माथिको तस्बिरमा क्लिक गर्नुहोस्!
 
-## शिक्षण पद्धति
+## शिक्षण विधि
 
-हामीले यो पाठ्यक्रम बनाउँदा दुई शिक्षण सिद्धान्तहरू रोजेका छौं: यो परियोजना-आधारित हुनुपर्ने र यसमा बारम्बार क्विजहरू हुनुपर्ने। यो श्रृंखलाको अन्त्यसम्म, विद्यार्थीहरूले एउटा बिरुवा अनुगमन र पानी हाल्ने प्रणाली, वाहन ट्र्याकर, स्मार्ट कारखाना सेटअप जसले खाना ट्र्याक र जाँच गर्दछ, र आवाज नियन्त्रित खाना पकाउने टाइमर निर्माण गर्नेछन्, र IoT को आधारहरू सिक्नेछन् जसमा उपकरण कोड लेख्ने, क्लाउडसँग जडान गर्ने, टेलीमेट्री विश्लेषण गर्ने र एजमा AI चलाउने समावेश छ।
+यो पाठ्यक्रम बनाउँदा हामीले दुई शैक्षिक सिद्धान्त अपनाएका छौँ: यसलाई परियोजनामा आधारित बनाउने र यसमा बारम्बार क्विजहरू समावेश गर्ने। यो शृङ्खलाको अन्त्यसम्ममा विद्यार्थीहरूले बिरुवाको निगरानी र सिँचाइ गर्ने प्रणाली, सवारी साधन ट्र्याकर, खाद्यपदार्थको निगरानी र जाँच गर्ने स्मार्ट कारखाना प्रणाली, र आवाजद्वारा नियन्त्रित खाना पकाउने टाइमर बनाइसकेका हुनेछन्। साथै, उपकरणका लागि कोड लेख्ने, क्लाउडमा जडान गर्ने, टेलिमेट्री विश्लेषण गर्ने र एजमा AI चलाउने तरिकासहित इन्टरनेट अफ थिङ्सका आधारभूत कुराहरू सिकेका हुनेछन्।
 
-सामग्री परियोजनासँग मेल खान दिनेले विद्यार्थीहरूलाई आकर्षक र अवधारणाहरूको अवधारणालाई वृद्धि गर्ने बनाउँछ।
+सामग्रीलाई परियोजनाहरूसँग मिलाएर प्रस्तुत गर्दा विद्यार्थीहरूका लागि सिकाइ प्रक्रिया थप रुचिकर हुन्छ र अवधारणाहरूको सम्झना बलियो हुन्छ।
 
-यसका अतिरिक्त, कक्षाको अघि एक कम जोखिमको क्विजले विद्यार्थीलाई विषय सिक्न प्रेरित गर्दछ भने कक्षापछि दोस्रो क्विजले अझ बढी अवधारण सुनिश्चित गर्दछ। यो पाठ्यक्रम लचिलो र रमाइलो बनाउन डिजाइन गरिएको छ र पूर्ण वा अंशमा लिन सकिन्छ। परियोजनाहरू सानोतिनोबाट सुरु भएर १२ हप्ताको अन्त्यतिर जटिल बन्दै जान्छन्।
+यसका साथै, कक्षा अघि लिइने कम जोखिमको क्विजले विद्यार्थीलाई विषय सिक्न तयार पार्छ भने कक्षापछिको दोस्रो क्विजले सिकेका कुरा अझ राम्रोसँग सम्झन मद्दत गर्छ। यो पाठ्यक्रम लचिलो र रमाइलो हुने गरी तयार गरिएको छ, र यसलाई पूरै वा आंशिक रूपमा लिन सकिन्छ। परियोजनाहरू सुरुआतमा सरल हुन्छन् र १२ हप्ताको चक्रको अन्त्यसम्ममा क्रमशः जटिल हुँदै जान्छन्।
 
-प्रत्येक परियोजना विद्यार्थीहरू र शौकियहरूलाई उपलब्ध वास्तविक हार्डवेयरमा आधारित छ। प्रत्येक परियोजनाले सम्बन्धित पृष्ठभूमि ज्ञान प्रदान गर्दै परियोजना डोमेनमा हेर्छ। सफल विकासकर्ता बन्नका लागि तपाईंले समस्या समाधान गरिरहेको डोमेन बुझ्नु आवश्यक हुन्छ, जसले विद्यार्थीहरूलाई IoT समाधान र सिकाइलाई वास्तविक दुनियाँको समस्या सन्दर्भमा सोच्न मद्दत गर्दछ। विद्यार्थीहरूले उनीहरूले निर्माण गरिरहेको समाधानको 'किन' सिक्छन् र अन्तिम प्रयोगकर्ताको कदर प्राप्त गर्छन्।
+प्रत्येक परियोजना विद्यार्थी र हौशीहरूले प्रयोग गर्न सक्ने वास्तविक संसारका हार्डवेयरमा आधारित छ। प्रत्येक परियोजनाले सम्बन्धित क्षेत्रलाई ध्यानमा राख्दै आवश्यक पृष्ठभूमि ज्ञान प्रदान गर्छ। सफल विकासकर्ता बन्न, समस्या समाधान गरिरहेको क्षेत्र बुझ्नु उपयोगी हुन्छ। यो पृष्ठभूमि ज्ञानले विद्यार्थीहरूलाई आफ्ना IoT समाधानहरू र सिकाइलाई IoT विकासकर्ताका रूपमा समाधान गर्नुपर्ने वास्तविक संसारका समस्याहरूसँग जोडेर सोच्न मद्दत गर्छ। विद्यार्थीहरूले आफूले बनाइरहेका समाधानहरूको ‘किन’ बुझ्छन् र अन्तिम प्रयोगकर्ताप्रति समझदारी विकास गर्छन्।
 
 ## हार्डवेयर
-हामीसँग परियोजनाहरूका लागि प्रयोग गर्न दुई किसिमका IoT हार्डवेयर छनोटहरू छन्, जुन व्यक्तिगत रुचि, प्रोग्रामिङ भाषा ज्ञान वा प्राथमिकताहरू, सिकाइ लक्ष्यहरू र उपलब्धतामा निर्भर गर्दछ। जसले हार्डवेयर पहुँच छैन वा खरिद गर्नुभन्दा पहिले थप सिक्न चाहन्छन् तीका लागि हामीले 'भर्चुअल हार्डवेयर' संस्करण पनि प्रदान गरेका छौं। तपाईं [hardware page](./hardware.md) मा थप पढ्न र 'शपिंग लिस्ट' पाउन सक्नुहुन्छ, जसमा Seeed Studio का साथीहरूले उपलब्ध गराएका पूरै किटहरू किन्न लिङ्कहरू पनि छन्।
 
-> 💁 हाम्रो [कोड अफ कन्डक्ट](CODE_OF_CONDUCT.md), [योगदान](CONTRIBUTING.md), र [अनुवाद](..) दिशानिर्देशहरू फेला पार्नुहोस्। हामी तपाईंको रचनात्मक प्रतिक्रिया स्वागत गर्छौं!
+व्यक्तिगत रुचि, प्रोग्रामिङ भाषाको ज्ञान वा रुचि, सिकाइका लक्ष्य र उपलब्धताका आधारमा परियोजनाहरूका लागि IoT हार्डवेयरका दुई विकल्प छन्। हार्डवेयरमा पहुँच नभएका वा खरिद गर्ने निर्णय गर्नुअघि अझ बढी सिक्न चाहनेहरूका लागि हामीले ‘भर्चुअल हार्डवेयर’ संस्करण पनि उपलब्ध गराएका छौँ। थप जानकारी र ‘किनमेल सूची’ यस [हार्डवेयर पृष्ठमा](./hardware.md)पाउन सकिन्छ; यसमा Seeed Studio का हाम्रा साथीहरूबाट पूरा किटहरू किन्नका लिङ्कहरू पनि समावेश छन्।
+
+> 💁 हाम्रो [आचार संहिता](CODE_OF_CONDUCT.md), [योगदान गर्ने](CONTRIBUTING.md)र [अनुवादसम्बन्धी](..) निर्देशिकाहरू हेर्नुहोस्। तपाईंको रचनात्मक प्रतिक्रियालाई हामी स्वागत गर्छौँ!
 >
-> 🔧 समस्याहरू छन्? सामान्य समस्याहरूका समाधानहरूका लागि हाम्रो [समस्या समाधान मार्गदर्शन](TROUBLESHOOTING.md) जाँच गर्नुहोस्। 
+> 🔧 समस्या भइरहेको छ? हाम्रो [समस्या निवारण मार्गदर्शिका](TROUBLESHOOTING.md) मा सामान्य समस्याहरूका समाधान हेर्नुहोस्।
 
 ## प्रत्येक पाठमा समावेश छन्:
 
-- स्केच नोट
-- वैकल्पिक पूरक भिडियो
-- पूर्व-पाठ वार्मअप क्विज
+- स्केचनोट
+- ऐच्छिक पूरक भिडियो
+- पाठअघिको तयारी क्विज
 - लिखित पाठ
-- परियोजना आधारित पाठहरूका लागि, परियोजना कसरी निर्माण गर्ने चरण-दर-चरण मार्गनिर्देशन
-- ज्ञान जाँचहरू
+- परियोजनामा आधारित पाठहरूका लागि, परियोजना कसरी बनाउने भन्ने चरणबद्ध निर्देशिका
+- ज्ञान जाँच
 - एउटा चुनौती
-- पूरक पढाइ
-- कार्य 
-- [पोस्ट-पाठ क्विज](https://ff-quizzes.netlify.app/en/)
+- पूरक पठन सामग्री
+- असाइनमेन्ट
+- [पाठपछिको क्विज](https://ff-quizzes.netlify.app/en/)
 
-> **क्विजहरू बारे एउटा नोट**: सबै क्विजहरू क्विज-एप फोल्डरमा छन्, जसले तीन प्रश्नहरूसहित जम्मा ४८ क्विजहरू समावेश गर्दछ। तिनीहरू पाठहरू भित्रबाट लिंक गरिएका छन् तर क्विज एप्लिकेसन स्थानीय रूपमा चलाउन सकिन्छ वा Azure मा डिप्लोय गर्न सकिन्छ; `quiz-app` फोल्डरमा दिइएको निर्देशन पालना गर्नुहोस्। यी क्रमिक रूपमा स्थानीयकरण भइरहेका छन्।
+> **क्विजबारे एउटा सूचना**: सबै क्विजहरू quiz-app फोल्डरमा छन्; जम्मा ४८ वटा क्विज छन् र प्रत्येकमा तीन प्रश्न छन्। पाठहरूमा तिनका लिङ्क दिइएका छन्, तर क्विज एप स्थानीय रूपमा चलाउन वा Azure मा डिप्लोय गर्न सकिन्छ; निर्देशनहरू `quiz-app` फोल्डरमा हेर्नुहोस्। तिनलाई क्रमशः स्थानीयकरण गरिँदै छ।
 
 ## पाठहरू
 
-|       |              परियोजना नाम               |                       सिकाइ गराइएका अवधारणाहरू                        | सिकाइ उद्देश्यहरू                                                                                                                                                      |                                                        लिंक गरिएको पाठ                                                        |
-| :---: | :------------------------------------: | :------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------: |
-|  01   | [शुरु गर्दै](./1-getting-started/README.md) |                     IoT परिचय                                    | IoT का आधारभूत सिद्धान्तहरू र IoT समाधानका आधारभूत निर्माण खण्डहरू जस्तै सेन्सरहरू र क्लाउड सेवाहरू सिक्नुहोस्, जब तपाईं आफ्नो पहिलो IoT उपकरण सेटअप गर्दै हुनुहुन्छ |                     [IoT परिचय](./1-getting-started/lessons/1-introduction-to-iot/README.md)                     |
-|  02   | [शुरु गर्दै](./1-getting-started/README.md) |                   IoT को गहिरो दृष्टिले अध्ययन                    | IoT प्रणालीका कम्पोनेन्टहरू, साथै माइक्रोकन्ट्रोलर र सिंगल-बोर्ड कम्प्युटरहरूबारे थप जान्नुहोस्                                                                    |                       [IoT गहिरो अध्ययन](./1-getting-started/lessons/2-deeper-dive/README.md)                        |
-|  03   | [शुरु गर्दै](./1-getting-started/README.md) | सेन्सरहरू र एक्टुएटरहरूसँग भौतिक संसारसँग अन्तर्क्रिया गर्नुहोस्   | भौतिक संसारबाट डाटा सङ्कलन गर्न सेन्सरहरूको बारेमा जान्नुहोस्, र रातको बत्ती बनाउँदै फिडब्याक दिन एक्टुएटरहरू प्रयोग गर्न सिक्नुहोस्                                   | [सेन्सरहरू र एक्टुएटरहरूसँग भौतिक संसारसँग अन्तर्क्रिया](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
-|  04   | [शुरु गर्दै](./1-getting-started/README.md) |             तपाईंको उपकरण इन्टरनेटसँग जडान गर्नुहोस्             | तपाईंको रातको बत्ती MQTT ब्रोकरमा जडान गरेर सन्देशहरू पठाउन र प्राप्त गर्न IoT उपकरणलाई इन्टरनेटमा कसरी जडान गर्ने भनेर जान्नुहोस्                                    |               [इंटरनेटमा उपकरण जडान](./1-getting-started/lessons/4-connect-internet/README.md)               |
-|  05   |            [खेती](./2-farm/README.md)            |                 बिरुवा वृद्धिको पूर्वानुमान गर्नुहोस्                | IoT उपकरणबाट संकलित तापक्रम डाटाको प्रयोग गर्दै बिरुवा वृद्धिको पूर्वानुमान कसरी गर्ने जान्नुहोस्                                                                    |                         [बिरुवा वृद्धिको पूर्वानुमान](./2-farm/lessons/1-predict-plant-growth/README.md)                          |
-|  06   |            [खेती](./2-farm/README.md)            |                  माटोमा नमी पत्ता लगाउनुहोस्                       | माटो नमी पत्ता लगाउन र एउटा माटो नमी सेन्सर क्यालिब्रेट कसरी गर्ने जान्नुहोस्                                                                                         |                         [माटो नमी पत्ता लगाउनुहोस्](./2-farm/lessons/2-detect-soil-moisture/README.md)                          |
-|  07   |            [खेती](./2-farm/README.md)            |                बिरुवा सिँचाइलाई स्वचालित बनाउनुहोस्                 | रिले र MQTT को प्रयोग गरी सिँचाइलाई स्वचालित र समय निर्धारण गर्ने तरिका जान्नुहोस्                                                                                     |                     [स्वचालित बिरुवा सिँचाइ](./2-farm/lessons/3-automated-plant-watering/README.md)                      |
-|  08   |            [खेती](./2-farm/README.md)            |                तपाईंको बिरुवालाई क्लाउडमा स्थानान्तरण गर्नुहोस्          | क्लाउड र क्लाउड-होस्टेड IoT सेवाहरूका विषयमा जान्नुहोस् र तपाईंको बिरुवा सार्वजनिक MQTT ब्रोकरको सट्टा यी मध्ये एकमा कसरी जडान गर्ने                                     |               [तपाईंको बिरुवा क्लाउडमा स्थानान्तरण](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
-|  09   |            [खेती](./2-farm/README.md)            |             तपाईंको एप्लिकेसन तर्क क्लाउडमा स्थानान्तरण गर्नुहोस्        | IoT सन्देशहरूमा प्रतिक्रिया दिने एप्लिकेसन तर्क क्लाउडमा कसरी लेख्ने जान्नुहोस्                                                                                         |         [एप्लिकेसन तर्क क्लाउडमा स्थानान्तरण](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
-|  10   |            [खेती](./2-farm/README.md)            |                 तपाईंको बिरुवा सुरक्षित राख्नुहोस्                     | IoT सुरक्षा र की र प्रमाणपत्रहरूसँग तपाईंको बिरुवा कसरी सुरक्षित राख्ने जान्नुहोस्                                                                                       |                        [तपाईंको बिरुवा सुरक्षित राख्नुहोस्](./2-farm/lessons/6-keep-your-plant-secure/README.md)                        |
-|  11   |       [परिवहन](./3-transport/README.md)       |                   स्थान ट्र्याकिंग                              | IoT उपकरणहरूका लागि GPS स्थान ट्र्याकिंगबारे जान्नुहोस्                                                                                                                 |                        [स्थान ट्र्याकिंग](./3-transport/lessons/1-location-tracking/README.md)                         |
-|  12   |       [परिवहन](./3-transport/README.md)       |                      स्थान डाटा भण्डारण                        | पछि अवलोकन वा विश्लेषणका लागि IoT डाटा कसरी भण्डारण गर्ने जान्नुहोस्                                                                                                   |                         [स्थान डाटा भण्डारण](./3-transport/lessons/2-store-location-data/README.md)                          |
-|  13   |       [परिवहन](./3-transport/README.md)       |                    स्थान डाटा प्रदर्शन                       | नक्सामा स्थान डाटा प्रदर्शन गर्ने र नक्सहरुले ३D संसारलाई २D मा कसरी प्रतिनिधित्व गर्छन् भनेर जान्नुहोस्                                                             |                     [स्थान डाटा प्रदर्शन](./3-transport/lessons/3-visualize-location-data/README.md)                      |
-|  14   |       [परिवहन](./3-transport/README.md)       |                          जियोफेन्स                             | जियोफेन्सबारे जान्नुहोस्, र कसरी आपूर्ति श्रृंखलाका वाहनहरू आफ्नो गन्तव्य नजिक छ भनेर सुचित गर्न प्रयोग गर्न सकिन्छ                                                   |                                    [जियोफेन्स](./3-transport/lessons/4-geofences/README.md)                                    |
-|  15   |   [निर्माण](./4-manufacturing/README.md)   |               फलफूल गुणस्तर डिटेक्टर प्रशिक्षण                 | क्लाउडमा छविहरू वर्गीकरण गर्ने प्रशिक्षित गर्नुहोस् ताकि फलफूलको गुणस्तर पत्ता लगाउन सकियोस्                                                                             |                 [फलफूल गुणस्तर डिटेक्टर प्रशिक्षण](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
-|  16   |   [निर्माण](./4-manufacturing/README.md)   |            IoT उपकरणबाट फलफूल गुणस्तर जाँच                    | IoT उपकरणबाट तपाईंको फलफूल गुणस्तर डिटेक्टर प्रयोग गर्ने सामना गर्नुहोस्                                                                                               |           [IoT उपकरणबाट फलफूल गुणस्तर जाँच](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
-|  17   |   [निर्माण](./4-manufacturing/README.md)   |             एजमा तपाईंको फलफूल डिटेक्टर चलाउनुहोस्            | एजमा IoT उपकरणमा तपाईंको फलफूल डिटेक्टर कसरी चलाउने जान्नुहोस्                                                                                                       |             [एजमा फलफूल डिटेक्टर चलाउनुहोस्](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)              |
-|  18   |   [निर्माण](./4-manufacturing/README.md)   |        सेन्सरबाट फलफूल गुणस्तर पत्ता लगाउने ट्रिगर गर्नुहोस्    | सेन्सरबाट फलफूल गुणस्तर पत्ता लगाउन ट्रिगर कसरी गर्ने जान्नुहोस्                                                                                                      |        [सेन्सरबाट फलफूल गुणस्तर पत्ता लगाउने ट्रिगर](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
-|  19   |          [खुद्रा कारोबार](./5-retail/README.md)          |                   स्टक डिटेक्टर प्रशिक्षण                       | पसलमा वस्तु गणना गर्नको लागि वस्तु पहिचान प्रयोग गरी स्टक डिटेक्टर प्रशिक्षण कसरी गर्ने जान्नुहोस्                                                                    |                        [स्टक डिटेक्टर प्रशिक्षण](./5-retail/lessons/1-train-stock-detector/README.md)                        |
-|  20   |          [खुद्रा कारोबार](./5-retail/README.md)          |                   IoT उपकरणबाट स्टक जाँच                       | IoT उपकरणबाट वस्तु पहिचान मोडेल प्रयोग गरी स्टक कसरी जाँच गर्ने जान्नुहोस्                                                                                           |                     [IoT उपकरणबाट स्टक जाँच](./5-retail/lessons/2-check-stock-device/README.md)                     |
-|  21   |        [उपभोक्ता](./6-consumer/README.md)        |             IoT उपकरणबाट भाषण चिन्हारी गर्नुहोस्                 | IoT उपकरणबाट भाषण चिन्हारी गरी स्मार्ट टाइमर निर्माण कसरी गर्ने जान्नुहोस्                                                                                            |                  [IoT उपकरणबाट भाषण चिन्हारी](./6-consumer/lessons/1-speech-recognition/README.md)                  |
-|  22   |        [उपभोक्ता](./6-consumer/README.md)        |                   भाषा बुझ्नुहोस्                              | IoT उपकरणसँग बोलेका वाक्यहरू कसरी बुझ्ने जान्नुहोस्                                                                                                                 |                        [भाषा बुझ्नुहोस्](./6-consumer/lessons/2-language-understanding/README.md)                        |
-|  23   |        [उपभोक्ता](./6-consumer/README.md)        |               टाइमर सेट गर्नुहोस् र बोली प्रतिक्रिया दिनुहोस्      | IoT उपकरणमा टाइमर कसरी सेट गर्ने र टाइमर सेट हुँदा र समाप्त हुँदा बोली प्रतिक्रिया कसरी दिन सिक्नुहोस्                                                                 |                 [टाइमर सेट र बोली प्रतिक्रिया](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
-|  24   |        [उपभोक्ता](./6-consumer/README.md)        |                बहुभाषी समर्थन गर्नुहोस्                       | स्मार्ट टाइमरसँग बोलिने र प्रतिक्रिया स्वरूप बहुभाषी कसरी समर्थन गर्ने जान्नुहोस्                                                                                       |                   [बहुभाषी समर्थन](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
+|       |              परियोजनाको नाम              |                       सिकाइने अवधारणाहरू                       | सिकाइका उद्देश्यहरू                                                                                                                                                 |                                                        लिङ्क गरिएको पाठ                                                         |
+| :---: | :------------------------------------: | :---------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------: |
+|  01   | [सुरुवात गर्दै](./1-getting-started/README.md) |                     IoT को परिचय                     | पहिलो IoT उपकरण सेटअप गर्दा IoT का आधारभूत सिद्धान्तहरू र सेन्सर तथा क्लाउड सेवाजस्ता IoT समाधानका आधारभूत निर्माण खण्डहरूबारे जान्नुहोस् |                      [IoT को परिचय](./1-getting-started/lessons/1-introduction-to-iot/README.md)                      |
+|  02   | [सुरुवात गर्दै](./1-getting-started/README.md) |                   IoT बारे अझ गहिरो जानकारी                    | IoT प्रणालीका घटकहरू, साथै माइक्रोकन्ट्रोलरहरू र एकल-बोर्ड कम्प्युटरहरूबारे थप जान्नुहोस्                                                            |                        [IoT बारे अझ गहिरो जानकारी](./1-getting-started/lessons/2-deeper-dive/README.md)                         |
+|  03   | [सुरुवात गर्दै](./1-getting-started/README.md) | सेन्सर र एक्चुएटरमार्फत भौतिक संसारसँग अन्तरक्रिया गर्नुहोस् | रात्रि बत्ती बनाउँदै गर्दा भौतिक संसारबाट डेटा सङ्कलन गर्ने सेन्सरहरू र प्रतिक्रिया पठाउने एक्चुएटरहरूबारे जान्नुहोस्                                           | [सेन्सर र एक्चुएटरमार्फत भौतिक संसारसँग अन्तरक्रिया गर्नुहोस्](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
+|  04   | [सुरुवात गर्दै](./1-getting-started/README.md) |             आफ्नो उपकरणलाई इन्टरनेटमा जडान गर्नुहोस्             | MQTT ब्रोकरमा आफ्नो रात्रि बत्ती जडान गरेर सन्देशहरू पठाउन र प्राप्त गर्न IoT उपकरणलाई इन्टरनेटमा कसरी जडान गर्ने भन्नेबारे जान्नुहोस्                               |               [आफ्नो उपकरणलाई इन्टरनेटमा जडान गर्नुहोस्](./1-getting-started/lessons/4-connect-internet/README.md)                |
+|  05   |            [कृषि](./2-farm/README.md)            |                    बिरुवाको वृद्धि पूर्वानुमान गर्नुहोस्                     | IoT उपकरणले सङ्कलन गरेको तापक्रमको डेटा प्रयोग गरेर बिरुवाको वृद्धि कसरी पूर्वानुमान गर्ने भन्नेबारे जान्नुहोस्                                                                                  |                          [बिरुवाको वृद्धि पूर्वानुमान गर्नुहोस्](./2-farm/lessons/1-predict-plant-growth/README.md)                           |
+|  06   |            [कृषि](./2-farm/README.md)            |                    माटोको चिस्यान पत्ता लगाउनुहोस्                     | माटोको चिस्यान कसरी पत्ता लगाउने र माटोको चिस्यान मापन गर्ने सेन्सरलाई कसरी क्यालिब्रेट गर्ने भन्नेबारे जान्नुहोस्                                                                                              |                          [माटोको चिस्यान पत्ता लगाउनुहोस्](./2-farm/lessons/2-detect-soil-moisture/README.md)                           |
+|  07   |            [कृषि](./2-farm/README.md)            |                  बिरुवामा स्वचालित सिँचाइ                   | रिले र MQTT प्रयोग गरेर सिँचाइलाई कसरी स्वचालित बनाउने र समय निर्धारण गर्ने भन्नेबारे जान्नुहोस्                                                                                                      |                      [बिरुवामा स्वचालित सिँचाइ](./2-farm/lessons/3-automated-plant-watering/README.md)                       |
+|  08   |            [कृषि](./2-farm/README.md)            |               आफ्नो बिरुवालाई क्लाउडमा सार्नुहोस्               | क्लाउड र क्लाउडमा होस्ट गरिएका IoT सेवाहरूबारे, साथै सार्वजनिक MQTT ब्रोकरको सट्टा तीमध्ये कुनै एउटामा आफ्नो बिरुवालाई कसरी जडान गर्ने भन्नेबारे जान्नुहोस्                                   |               [आफ्नो बिरुवालाई क्लाउडमा सार्नुहोस्](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
+|  09   |            [कृषि](./2-farm/README.md)            |         आफ्नो एप्लिकेसनको तर्क क्लाउडमा सार्नुहोस्         | IoT सन्देशहरूमा प्रतिक्रिया दिने एप्लिकेसनको तर्क क्लाउडमा कसरी लेख्न सकिन्छ भन्नेबारे जान्नुहोस्                                                                          |         [आफ्नो एप्लिकेसनको तर्क क्लाउडमा सार्नुहोस्](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
+|  10   |            [कृषि](./2-farm/README.md)            |                   आफ्नो बिरुवालाई सुरक्षित राख्नुहोस्                    | IoT सुरक्षाबारे र कुञ्जी तथा प्रमाणपत्र प्रयोग गरेर आफ्नो बिरुवालाई कसरी सुरक्षित राख्ने भन्नेबारे जान्नुहोस्                                                                          |                        [आफ्नो बिरुवालाई सुरक्षित राख्नुहोस्](./2-farm/lessons/6-keep-your-plant-secure/README.md)                         |
+|  11   |       [यातायात](./3-transport/README.md)       |                      स्थान ट्र्याकिङ                      | IoT उपकरणहरूका लागि GPS स्थान ट्र्याकिङबारे जान्नुहोस्                                                                                                                   |                           [स्थान ट्र्याकिङ](./3-transport/lessons/1-location-tracking/README.md)                           |
+|  12   |       [यातायात](./3-transport/README.md)       |                     स्थान डेटा भण्डारण गर्नुहोस्                     | पछि दृश्यात्मक बनाउन वा विश्लेषण गर्न IoT डेटा कसरी भण्डारण गर्ने भन्नेबारे जान्नुहोस्                                                                                                      |                         [स्थान डेटा भण्डारण गर्नुहोस्](./3-transport/lessons/2-store-location-data/README.md)                         |
+|  13   |       [यातायात](./3-transport/README.md)       |                   स्थान डेटा दृश्यात्मक बनाउनुहोस्                   | नक्सामा स्थान डेटा दृश्यात्मक बनाउने र नक्साले वास्तविक 3d संसारलाई 2 आयाममा कसरी देखाउँछ भन्नेबारे जान्नुहोस्                                                            |                     [स्थान डेटा दृश्यात्मक बनाउनुहोस्](./3-transport/lessons/3-visualize-location-data/README.md)                     |
+|  14   |       [यातायात](./3-transport/README.md)       |                          भू-सीमाहरू                          | भू-सीमाहरूबारे र आपूर्ति शृङ्खलाका सवारीसाधनहरू आफ्नो गन्तव्यनजिक हुँदा सचेत गराउन तिनलाई कसरी प्रयोग गर्न सकिन्छ भन्नेबारे जान्नुहोस्                                           |                                   [भू-सीमाहरू](./3-transport/lessons/4-geofences/README.md)                                   |
+|  15   |   [उत्पादन](./4-manufacturing/README.md)   |               फलको गुणस्तर पहिचान गर्ने प्रणालीलाई तालिम दिनुहोस्                | फलको गुणस्तर पहिचान गर्न क्लाउडमा छवि वर्गीकरणकर्ता कसरी तालिम दिने भन्नेबारे जान्नुहोस्                                                                                       |                 [फलको गुणस्तर पहिचान गर्ने प्रणालीलाई तालिम दिनुहोस्](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
+|  16   |   [उत्पादन](./4-manufacturing/README.md)   |           IoT उपकरणबाट फलको गुणस्तर जाँच गर्नुहोस्            | IoT उपकरणबाट आफ्नो फलको गुणस्तर पहिचान गर्ने प्रणाली कसरी प्रयोग गर्ने भन्नेबारे जान्नुहोस्                                                                                                    |           [IoT उपकरणबाट फलको गुणस्तर जाँच गर्नुहोस्](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
+|  17   |   [उत्पादन](./4-manufacturing/README.md)   |             आफ्नो फल पहिचान प्रणालीलाई एजमा चलाउनुहोस्             | एजमा रहेको IoT उपकरणमा आफ्नो फल पहिचान प्रणाली कसरी चलाउने भन्नेबारे जान्नुहोस्                                                                                                |             [आफ्नो फल पहिचान प्रणालीलाई एजमा चलाउनुहोस्](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)             |
+|  18   |   [उत्पादन](./4-manufacturing/README.md)   |        सेन्सरबाट फलको गुणस्तर पहिचान सुरु गर्नुहोस्        | सेन्सरबाट फलको गुणस्तर पहिचान कसरी सुरु गर्ने भन्नेबारे जान्नुहोस्                                                                                                        |        [सेन्सरबाट फलको गुणस्तर पहिचान सुरु गर्नुहोस्](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
+|  19   |          [खुद्रा व्यापार](./5-retail/README.md)          |                   स्टक पहिचान गर्ने प्रणालीलाई तालिम दिनुहोस्                    | पसलको स्टक गन्ने स्टक पहिचान प्रणालीलाई तालिम दिन वस्तु पहिचान कसरी प्रयोग गर्ने भन्नेबारे जान्नुहोस्                                                                                |                        [स्टक पहिचान गर्ने प्रणालीलाई तालिम दिनुहोस्](./5-retail/lessons/1-train-stock-detector/README.md)                         |
+|  20   |          [खुद्रा व्यापार](./5-retail/README.md)          |               IoT उपकरणबाट स्टक जाँच गर्नुहोस्                | वस्तु पहिचान मोडेल प्रयोग गरेर IoT उपकरणबाट स्टक कसरी जाँच गर्ने भन्नेबारे जान्नुहोस्                                                                                         |                     [IoT उपकरणबाट स्टक जाँच गर्नुहोस्](./5-retail/lessons/2-check-stock-device/README.md)                      |
+|  21   |        [उपभोक्ता](./6-consumer/README.md)        |             IoT उपकरणबाट बोली पहिचान गर्नुहोस्             | स्मार्ट टाइमर बनाउन IoT उपकरणबाट बोली कसरी पहिचान गर्ने भन्नेबारे जान्नुहोस्                                                                                             |                  [IoT उपकरणबाट बोली पहिचान गर्नुहोस्](./6-consumer/lessons/1-speech-recognition/README.md)                  |
+|  22   |        [उपभोक्ता](./6-consumer/README.md)        |                     भाषा बुझ्नुहोस्                     | IoT उपकरणमा बोलिएका वाक्यहरू कसरी बुझ्ने भन्नेबारे जान्नुहोस्                                                                                                           |                        [भाषा बुझ्नुहोस्](./6-consumer/lessons/2-language-understanding/README.md)                        |
+|  23   |        [उपभोक्ता](./6-consumer/README.md)        |           टाइमर सेट गर्नुहोस् र बोलीमार्फत प्रतिक्रिया दिनुहोस्           | IoT उपकरणमा टाइमर कसरी सेट गर्ने र टाइमर सेट हुँदा तथा सकिँदा बोलीमार्फत प्रतिक्रिया कसरी दिने भन्नेबारे जान्नुहोस्                                                    |                 [टाइमर सेट गर्नुहोस् र बोलीमार्फत प्रतिक्रिया दिनुहोस्](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
+|  24   |        [उपभोक्ता](./6-consumer/README.md)        |                 धेरै भाषाहरूलाई समर्थन गर्नुहोस्                  | स्मार्ट टाइमरमा बोलिने भाषाहरू र यसका प्रतिक्रियाहरू दुवैमा धेरै भाषाहरूलाई कसरी समर्थन गर्ने भन्नेबारे जान्नुहोस्                                                               |                   [धेरै भाषाहरूलाई समर्थन गर्नुहोस्](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
 
 ## अफलाइन पहुँच
 
-तपाईं [Docsify](https://docsify.js.org/#/) प्रयोग गरी यो डकुमेन्टेसन अफलाइन चलाउन सक्नुहुन्छ। यस रिपोमा फोर्क गर्नुहोस्, आफ्नो स्थानीय मेसिनमा [Docsify स्थापना](https://docsify.js.org/#/quickstart) गर्नुहोस्, र त्यसपछि यस रिपोको मूल फोल्डरमा `docsify serve` टाइप गर्नुहोस्। वेबसाइट तपाईंका स्थानीयहोस्ट: पोर्ट ३००० मा सुरु हुनेछ: `localhost:3000`।
+[Docsify](https://docsify.js.org/#/) प्रयोग गरेर तपाईं यो दस्तावेज अफलाइन चलाउन सक्नुहुन्छ। यो रिपो फोर्क गर्नुहोस्, आफ्नो स्थानीय मेसिनमा [Docsify स्थापना गर्नुहोस्](https://docsify.js.org/#/quickstart), त्यसपछि यस रिपोको मूल फोल्डरमा गएर `docsify serve` टाइप गर्नुहोस्। वेबसाइट तपाईंको लोकलहोस्टको 3000 पोर्टमा उपलब्ध हुनेछ: `localhost:3000`।
 
-## क्विज
+## प्रश्नोत्तरी
 
-हरेक अध्यायमा तपाईंको ज्ञान परीक्षण गर्ने अन्तरक्रियात्मक क्विजको आयोजना गर्ने समुदायलाई धन्यवाद। तपाईं आफ्नो ज्ञान यहाँ [परीक्षण गर्न सक्नुहुन्छ](https://ff-quizzes.netlify.app/en/) 
+प्रत्येक अध्यायमा तपाईंको ज्ञानको परीक्षण गर्ने अन्तरक्रियात्मक प्रश्नोत्तरी आयोजना गरेकोमा समुदायलाई धन्यवाद। तपाईं आफ्नो ज्ञान [यहाँ](https://ff-quizzes.netlify.app/en/) परीक्षण गर्न सक्नुहुन्छ 
 
 ### PDF
 
-यदि आवश्यक परेमा अफलाइन पहुँचका लागि यो सामग्रीको PDF सिर्जना गर्न सक्नुहुन्छ। यसका लागि, सुनिश्चित गर्नुहोस् तपाईंले [npm इन्स्टल](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) गर्नुभएको छ र यस रिपोको मूल फोल्डरमा तलका आदेशहरू चलाउनुहोस्:
+आवश्यक परेमा अफलाइन पहुँचका लागि तपाईं यो सामग्रीको PDF बनाउन सक्नुहुन्छ। यसका लागि [npm स्थापना गरिएको छ](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) भनी सुनिश्चित गर्नुहोस् र यस रिपोको मूल फोल्डरमा निम्न आदेशहरू चलाउनुहोस्:
 
 ```sh
 npm i
@@ -164,59 +165,60 @@ npm run convert
 
 ### स्लाइडहरू
 
-केही पाठहरूका लागि स्लाइड डेकहरू [slides](../../slides) फोल्डरमा उपलब्ध छन्।
+केही पाठका स्लाइड डेकहरू [स्लाइडहरू](../../slides) फोल्डरमा छन्।
+
 
 ## अन्य पाठ्यक्रमहरू
 
-हाम्रो टोलीले अन्य पाठ्यक्रमहरू पनि उत्पादन गर्छ! जाँच गर्नुहोस्:
+हाम्रो टोलीले अन्य पाठ्यक्रमहरू पनि तयार गर्छ! यी हेर्नुहोस्:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js for Beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain for Beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![सुरुआतीहरूका लागि LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![सुरुआतीहरूका लागि LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![सुरुआतीहरूका लागि LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
-[![AZD for Beginners](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि एज एआई](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि एआई एजेन्टहरू](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
-
----
- 
-### जेनेरेटिभ एआई सिरिज
-[![सुरुआतीहरूको लागि जेनेरेटिभ एआई](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![जेनेरेटिभ एआई (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![जेनेरेटिभ एआई (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![जेनेरेटिभ एआई (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / एजेन्टहरू
+[![सुरुआतीहरूका लागि AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि AI एजेन्टहरू](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### मूल सिकाइ
-[![सुरुआतीहरूको लागि ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि डाटा विज्ञान](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि एआई](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि साइबरसिक्युरिटी](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![सुरुआतीहरूको लागि वेब विकास](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![सुरुआतीहरूको लागि XR विकास](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### जेनेरेटिभ AI शृङ्खला
+[![सुरुआतीहरूका लागि जेनेरेटिभ AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![जेनेरेटिभ AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![जेनेरेटिभ AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![जेनेरेटिभ AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### कोपाइलट सिरिज
-[![AI जोडी प्रोग्रामिङका लागि कोपाइलट](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![C#/.NET का लागि कोपाइलट](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![कोपाइलट साहसिक](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### आधारभूत सिकाइ
+[![सुरुआतीहरूका लागि ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि डेटा साइन्स](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि साइबर सुरक्षा](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![सुरुआतीहरूका लागि वेब विकास](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![सुरुआतीहरूका लागि XR विकास](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### Copilot शृङ्खला
+[![AI जोडी प्रोग्रामिङका लागि Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![C#/.NET का लागि Copilot](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot साहसिक यात्रा](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## छवि श्रेयहरू
+## छवि श्रेय
 
-तपाईं यस पाठ्यक्रममा प्रयोग भएका सबै छविहरूका श्रेयहरू आवश्यक परेको ठाउँमा [Attributions](./attributions.md) मा फेला पार्न सक्नुहुन्छ।
+आवश्यक परेको ठाउँमा यस पाठ्यक्रममा प्रयोग गरिएका छविहरूका सबै श्रेय तपाईंले [श्रेयहरू](./attributions.md) मा पाउन सक्नुहुन्छ।
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**अस्वीकरण**:  
-यो दस्तावेज [Co-op Translator](https://github.com/Azure/co-op-translator) एआई अनुवाद सेवा प्रयोग गरी अनुवाद गरिएको हो। हामी शुद्धताका लागि प्रयासरत छौं, तर कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादमा त्रुटिहरू वा गलतफहमीहरू हुन सक्छन्। मूल भाषा मा रहेको दस्तावेजलाई अधिकारिक स्रोतको रूपमा विचार गर्नुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलतफहमी वा गलत व्याख्याको लागि हामी जिम्मेवार छैनौं।
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
