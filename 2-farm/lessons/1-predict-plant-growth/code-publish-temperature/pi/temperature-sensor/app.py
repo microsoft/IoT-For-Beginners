@@ -10,7 +10,7 @@ id = '<ID>'
 client_telemetry_topic = id + '/telemetry'
 client_name = id + 'temperature_sensor_client'
 
-mqtt_client = mqtt.Client(client_name)
+mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
 mqtt_client.connect('test.mosquitto.org')
 
 mqtt_client.loop_start()

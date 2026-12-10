@@ -1,113 +1,57 @@
 # Quizzes
 
-These quizzes are the pre- and post-lecture quizzes for the IoT for Beginners curriculum at https://aka.ms/iot-beginners
+These are the pre- and post-lecture quizzes for [IoT for Beginners](https://aka.ms/iot-beginners). The app uses Vue 3, Vue Router 4 and Vue I18n 11, with Vite for development and production builds.
+
+Quiz questions are bundled from `src/assets/translations`. Keep their existing JSON format when editing questions; question text is displayed as plain text, not HTML or translation-message expressions.
 
 ## Project setup
 
-```
-npm install
+Install Node.js 22.12 or newer on the Node 22 line, or Node 24 or newer. From the `quiz-app` folder, install the exact versions recorded in the lockfile:
+
+```sh
+npm ci
 ```
 
-### Compiles and hot-reloads for development
+Start the development server, then open the localhost URL printed in your terminal:
 
-```
+```sh
 npm run serve
 ```
 
-### Compiles and minifies for production
+The development server binds to `127.0.0.1`. Keep it local: it is not a production server and should not be exposed to the Internet.
 
-```
+## Build and check
+
+Build static production files in `dist`, then check the source with ESLint:
+
+```sh
 npm run build
-```
-
-### Lints and fixes files
-
-```
 npm run lint
 ```
 
-### Customize configuration
+To try the production build locally, run `npm run preview`. Both development and preview commands are local-only.
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Browser regression tests cover all four supported locales, quiz answers and completion, navigation, and unsupported locale inputs. After building the quiz app above, run these commands from the repository root to install the test dependencies and browser, then run the tests:
 
-Credits: Thanks to the original version of this quiz app: https://github.com/arpan45/simple-quiz-vue
-
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## Deploying to Azure
 
-Here’s a step-by-step guide to help you get started:
+Deploy the contents of `quiz-app/dist`, not the source tree or development server. In [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), connect your fork and use these build settings:
 
-1. Fork the a GitHub Repository
-Ensure your static web app code is in your GitHub repository. Fork this repository.
+| Setting | Value |
+| --- | --- |
+| App location | `quiz-app` |
+| API location | Leave empty |
+| Output location | `dist` |
+| Node.js | A version supported by `package.json` |
 
-2. Create an Azure Static Web App
-- Create and [Azure account](http://azure.microsoft.com)
-- Go to the [Azure portal](https://portal.azure.com) 
-- Click on “Create a resource” and search for “Static Web App”.
-- Click “Create”.
+Let Azure generate the deployment workflow and store its deployment token as a GitHub Actions secret. Never put the token in source code.
 
-3. Configure the Static Web App
-- Basics: Subscription: Select your Azure subscription.
-- Resource Group: Create a new resource group or use an existing one.
-- Name: Provide a name for your static web app.
-- Region: Choose the region closest to your users.
+The included `public/staticwebapp.config.json` rewrites client-side routes such as `/quiz/1` to `index.html`, so refreshing a quiz URL works. Other static hosts need the same history fallback. To deploy under a subdirectory, set Vite's `base` option in `vite.config.mjs`; the router uses that base automatically.
 
-- #### Deployment Details:
-- Source: Select “GitHub”.
-- GitHub Account: Authorize Azure to access your GitHub account.
-- Organization: Select your GitHub organization.
-- Repository: Choose the repository containing your static web app.
-- Branch: Select the branch you want to deploy from.
-
-- #### Build Details:
-- Build Presets: Choose the framework your app is built with (e.g., React, Angular, Vue, etc.).
-- App Location: Specify the folder containing your app code (e.g., / if it’s in the root).
-- API Location: If you have an API, specify its location (optional).
-- Output Location: Specify the folder where the build output is generated (e.g., build or dist).
-
-4. Review and Create
-Review your settings and click “Create”. Azure will set up the necessary resources and create a GitHub Actions workflow in your repository.
-
-5. GitHub Actions Workflow
-Azure will automatically create a GitHub Actions workflow file in your repository (.github/workflows/azure-static-web-apps-<name>.yml). This workflow will handle the build and deployment process.
-
-6. Monitor the Deployment
-Go to the “Actions” tab in your GitHub repository.
-You should see a workflow running. This workflow will build and deploy your static web app to Azure.
-Once the workflow completes, your app will be live on the provided Azure URL.
-
-### Example Workflow File
-
-Here’s an example of what the GitHub Actions workflow file might look like:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Additional Resources
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Credits: Based on [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
