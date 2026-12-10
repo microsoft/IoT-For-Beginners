@@ -1,39 +1,39 @@
 [![Lisensi GitHub](https://img.shields.io/github/license/microsoft/IoT-For-Beginners.svg)](https://github.com/microsoft/IoT-For-Beginners/blob/master/LICENSE)
 [![Kontributor GitHub](https://img.shields.io/github/contributors/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/graphs/contributors/)
 [![Isu GitHub](https://img.shields.io/github/issues/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/issues/)
-[![Permintaan tarik GitHub](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
-[![PRs Selamat Datang](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Permintaan pull GitHub](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
+[![Kami Menyambut PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 [![Pengamat GitHub](https://img.shields.io/github/watchers/microsoft/IoT-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/IoT-For-Beginners/watchers/)
-[![Forks GitHub](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/network/)
+[![Fork GitHub](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/network/)
 [![Bintang GitHub](https://img.shields.io/github/stars/microsoft/IoT-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/IoT-For-Beginners/stargazers/)
 
-### Bergabunglah dengan Komunitas Azure AI Foundry
+### Bergabunglah dengan Komunitas Azure AI Foundry 
 
-Jika Anda mengalami kendala atau memiliki pertanyaan tentang membangun aplikasi AI. Bergabunglah dengan sesama pelajar dan pengembang berpengalaman dalam diskusi tentang MCP. Ini adalah komunitas yang mendukung di mana pertanyaan disambut dan pengetahuan dibagikan secara bebas.
+Jika Anda mengalami kesulitan atau memiliki pertanyaan tentang pembuatan aplikasi AI, bergabunglah dengan sesama pembelajar dan pengembang berpengalaman dalam diskusi tentang MCP. Ini adalah komunitas suportif tempat pertanyaan diterima dan pengetahuan dibagikan dengan bebas.
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Jika Anda memiliki umpan balik produk atau menemukan kesalahan saat membangun kunjungi:
+Jika Anda memiliki masukan produk atau menemui kesalahan saat membuat, kunjungi:
 
 [![Forum Pengembang Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-Ikuti langkah-langkah ini untuk memulai menggunakan sumber daya ini:
-1. **Fork Repositori**: Klik [![Forks GitHub](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
-2. **Clone Repositori**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
-3. [**Bergabunglah dengan Microsot Foundry Discord dan temui para ahli dan sesama pengembang**](https://discord.com/invite/ByRwuEEgH4)
+Ikuti langkah-langkah berikut untuk mulai menggunakan sumber daya ini:
+1. **Fork Repositori**: Klik [![Fork GitHub](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
+2. **Klon Repositori**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
+3. [**Bergabunglah dengan Discord Microsoft Foundry dan temui para ahli serta sesama pengembang**](https://discord.com/invite/ByRwuEEgH4)
 
 
-### 🌐 Dukungan Multi-Bahasa
+### 🌐 Dukungan Multibahasa
 
-#### Didukung melalui GitHub Action (Otomatis & Selalu Terbaru)
+#### Terjemahan dikelola dengan [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arab](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Birma (Myanmar)](../my/README.md) | [Tionghoa (Sederhana)](../zh-CN/README.md) | [Tionghoa (Tradisional, Hong Kong)](../zh-HK/README.md) | [Tionghoa (Tradisional, Macau)](../zh-MO/README.md) | [Tionghoa (Tradisional, Taiwan)](../zh-TW/README.md) | [Kroasia](../hr/README.md) | [Ceko](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finlandia](../fi/README.md) | [Perancis](../fr/README.md) | [Jerman](../de/README.md) | [Yunani](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hongaria](../hu/README.md) | [Indonesia](./README.md) | [Italia](../it/README.md) | [Jepang](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Lituania](../lt/README.md) | [Melayu](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Norwegia](../no/README.md) | [Persia (Farsi)](../fa/README.md) | [Polandia](../pl/README.md) | [Portugis (Brasil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbia (Sirilik)](../sr/README.md) | [Slowakia](../sk/README.md) | [Slovenia](../sl/README.md) | [Spanyol](../es/README.md) | [Swahili](../sw/README.md) | [Swedia](../sv/README.md) | [Tagalog (Filipina)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thailand](../th/README.md) | [Turki](../tr/README.md) | [Ukrainia](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
+[Arab](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burma (Myanmar)](../my/README.md) | [Tionghoa (Sederhana)](../zh-CN/README.md) | [Tionghoa (Tradisional, Hong Kong)](../zh-HK/README.md) | [Tionghoa (Tradisional, Makau)](../zh-MO/README.md) | [Tionghoa (Tradisional, Taiwan)](../zh-TW/README.md) | [Kroasia](../hr/README.md) | [Ceko](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finlandia](../fi/README.md) | [Prancis](../fr/README.md) | [Jerman](../de/README.md) | [Yunani](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hungaria](../hu/README.md) | [Indonesia](./README.md) | [Italia](../it/README.md) | [Jepang](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Lituania](../lt/README.md) | [Melayu](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepal](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Norwegia](../no/README.md) | [Persia (Farsi)](../fa/README.md) | [Polandia](../pl/README.md) | [Portugis (Brasil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbia (Sirilik)](../sr/README.md) | [Slovakia](../sk/README.md) | [Slovenia](../sl/README.md) | [Spanyol](../es/README.md) | [Swahili](../sw/README.md) | [Swedia](../sv/README.md) | [Tagalog (Filipina)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turki](../tr/README.md) | [Ukraina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
 
-> **Lebih suka Clone Secara Lokal?**
+> **Lebih suka mengklon secara lokal?**
 >
-> Repositori ini mencakup lebih dari 50 terjemahan bahasa yang secara signifikan meningkatkan ukuran unduhan. Untuk meng-clone tanpa terjemahan, gunakan sparse checkout:
+> Repositori ini mencakup lebih dari 50 terjemahan bahasa yang secara signifikan meningkatkan ukuran unduhan. Untuk mengklon tanpa terjemahan, gunakan sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -49,113 +49,114 @@ Ikuti langkah-langkah ini untuk memulai menggunakan sumber daya ini:
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Ini memberi Anda semua yang Anda butuhkan untuk menyelesaikan kursus dengan waktu unduh yang jauh lebih cepat.
+> Ini menyediakan semua yang Anda perlukan untuk menyelesaikan kursus dengan unduhan yang jauh lebih cepat.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 # IoT untuk Pemula - Kurikulum
 
-Advokat Cloud Azure di Microsoft dengan senang hati menawarkan kurikulum 12 minggu, 24 pelajaran yang membahas dasar-dasar IoT. Setiap pelajaran mencakup kuis sebelum dan sesudah pelajaran, instruksi tertulis untuk menyelesaikan pelajaran, solusi, tugas, dan lainnya. Pedagogi berbasis proyek kami memungkinkan Anda belajar sambil membangun, cara yang terbukti agar keterampilan baru 'menempel'.
+Azure Cloud Advocates di Microsoft dengan senang hati menawarkan kurikulum 12 minggu, 24 pelajaran tentang dasar-dasar IoT. Setiap pelajaran mencakup kuis sebelum dan sesudah pelajaran, instruksi tertulis untuk menyelesaikan pelajaran, solusi, tugas, dan lainnya. Pedagogi berbasis proyek kami memungkinkan Anda belajar sambil membangun, cara yang terbukti membuat keterampilan baru 'melekat'.
 
-Proyek-proyek mencakup perjalanan makanan dari peternakan ke meja. Ini termasuk pertanian, logistik, manufaktur, ritel, dan konsumen - semua area industri yang populer untuk perangkat IoT.
+Proyek-proyek ini mencakup perjalanan makanan dari pertanian hingga ke meja makan. Ini meliputi pertanian, logistik, manufaktur, ritel, dan konsumen—semuanya merupakan bidang industri populer untuk perangkat IoT.
 
-![Peta jalan untuk kursus yang menunjukkan 24 pelajaran mencakup pengantar, pertanian, transportasi, pengolahan, ritel dan memasak](../../translated_images/id/Roadmap.bb1dec285dda0eda.webp)
+![Peta jalan kursus yang menunjukkan 24 pelajaran yang mencakup pengantar, pertanian, transportasi, pemrosesan, ritel, dan memasak](../../translated_images/id/Roadmap.bb1dec285dda0eda.webp)
 
 > Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk versi yang lebih besar.
 
-**Terima kasih hangat kepada para penulis kami [Jen Fox](https://github.com/jenfoxbot), [Jen Looper](https://github.com/jlooper), [Jim Bennett](https://github.com/jimbobbennett), dan artis sketchnote kami [Nitya Narasimhan](https://github.com/nitya).**
+**Terima kasih sebesar-besarnya kepada para penulis kami [Jen Fox](https://github.com/jenfoxbot), [Jen Looper](https://github.com/jlooper), [Jim Bennett](https://github.com/jimbobbennett), dan seniman sketchnote kami [Nitya Narasimhan](https://github.com/nitya).**
 
-**Terima kasih juga kepada tim kami dari [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) yang telah meninjau dan menerjemahkan kurikulum ini - [Aditya Garg](https://github.com/AdityaGarg00), [Anurag Sharma](https://github.com/Anurag-0-1-A), [Arpita Das](https://github.com/Arpiiitaaa), [Aryan Jain](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [Bhavesh Suneja](https://github.com/EliteWarrior315), [Faith Hunja](https://faithhunja.github.io/), [Lateefah Bello](https://www.linkedin.com/in/lateefah-bello/), [Manvi Jha](https://github.com/Severus-Matthew), [Mireille Tan](https://www.linkedin.com/in/mireille-tan-a4834819a/), [Mohammad Iftekher (Iftu) Ebne Jalal](https://github.com/Iftu119), [Mohammad Zulfikar](https://github.com/mohzulfikar), [Priyanshu Srivastav](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [Thanmai Gowducheruvu](https://github.com/innovation-platform), dan [Zina Kamel](https://www.linkedin.com/in/zina-kamel/).**
+**Terima kasih juga kepada tim [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) kami yang telah meninjau dan menerjemahkan kurikulum ini - [Aditya Garg](https://github.com/AdityaGarg00), [Anurag Sharma](https://github.com/Anurag-0-1-A), [Arpita Das](https://github.com/Arpiiitaaa), [Aryan Jain](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [Bhavesh Suneja](https://github.com/EliteWarrior315), [Faith Hunja](https://faithhunja.github.io/), [Lateefah Bello](https://www.linkedin.com/in/lateefah-bello/), [Manvi Jha](https://github.com/Severus-Matthew), [Mireille Tan](https://www.linkedin.com/in/mireille-tan-a4834819a/), [Mohammad Iftekher (Iftu) Ebne Jalal](https://github.com/Iftu119), [Mohammad Zulfikar](https://github.com/mohzulfikar), [Priyanshu Srivastav](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [Thanmai Gowducheruvu](https://github.com/innovation-platform), dan [Zina Kamel](https://www.linkedin.com/in/zina-kamel/).**
 
-Kenali timnya!
+Kenali tim kami!
 
-[![Video promo](../../images/IOT.gif)](https://youtu.be/-wippUJRi5k)
+[![Video promosi](../../images/IOT.gif)](https://youtu.be/-wippUJRi5k)
 
 **Gif oleh** [Mohit Jaisal](https://linkedin.com/in/mohitjaisal)
 
-> 🎥 Klik gambar di atas untuk video tentang proyek!
+> 🎥 Klik gambar di atas untuk melihat video tentang proyek ini!
 
-> **Guru**, kami telah [menyertakan beberapa saran](for-teachers.md) tentang cara menggunakan kurikulum ini. Jika Anda ingin membuat pelajaran sendiri, kami juga menyertakan [template pelajaran](lesson-template/README.md).
+> **Guru**, kami telah [menyertakan beberapa saran](for-teachers.md) tentang cara menggunakan kurikulum ini. Jika Anda ingin membuat pelajaran sendiri, kami juga telah menyertakan [templat pelajaran](lesson-template/README.md).
 
-> **[Siswa](https://aka.ms/student-page)**, untuk menggunakan kurikulum ini secara mandiri, fork seluruh repo dan selesaikan latihan sendiri, mulai dengan kuis sebelum kuliah, lalu baca materi kuliah dan selesaikan aktivitas lainnya. Cobalah membuat proyek dengan memahami pelajaran daripada menyalin kode solusi; namun kode tersebut tersedia di folder /solutions dalam setiap pelajaran berorientasi proyek. Ide lain adalah membentuk kelompok belajar dengan teman dan mempelajari konten bersama. Untuk studi lebih lanjut, kami merekomendasikan [Microsoft Learn](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn).
+> **[Siswa](https://aka.ms/student-page)**, untuk menggunakan kurikulum ini sendiri, fork seluruh repo dan kerjakan latihan secara mandiri, dimulai dengan kuis sebelum kuliah, lalu membaca materi kuliah dan menyelesaikan aktivitas lainnya. Cobalah membuat proyek dengan memahami pelajarannya alih-alih menyalin kode solusi; namun, kode tersebut tersedia di folder /solutions dalam setiap pelajaran yang berorientasi pada proyek. Ide lainnya adalah membentuk kelompok belajar bersama teman-teman dan mempelajari materi bersama. Untuk pembelajaran lebih lanjut, kami merekomendasikan [Microsoft Learn](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn).
 
-Untuk gambaran video dari kursus ini, tonton video ini:
+Untuk ikhtisar video tentang kursus ini, tonton video berikut:
 
-[![Video promo](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "Video promo")
+[![Video promosi](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "Video promosi")
 
-> 🎥 Klik gambar di atas untuk video tentang proyek!
+> 🎥 Klik gambar di atas untuk melihat video tentang proyek ini!
 
 ## Pedagogi
 
-Kami telah memilih dua prinsip pedagogis saat membangun kurikulum ini: memastikan bahwa ini berbasis proyek dan termasuk kuis yang sering. Pada akhir seri ini, siswa akan telah membangun sistem pemantauan dan penyiraman tanaman, pelacak kendaraan, pengaturan pabrik pintar untuk melacak dan memeriksa makanan, dan timer memasak yang dikendalikan suara, serta mempelajari dasar Internet of Things termasuk cara menulis kode perangkat, menghubungkan ke cloud, menganalisis telemetri, dan menjalankan AI di edge.
+Kami memilih dua prinsip pedagogis saat menyusun kurikulum ini: memastikan kurikulum berbasis proyek dan mencakup kuis secara berkala. Pada akhir rangkaian ini, siswa akan membuat sistem pemantauan dan penyiraman tanaman, pelacak kendaraan, pengaturan pabrik pintar untuk melacak dan memeriksa makanan, serta pengatur waktu memasak yang dikendalikan suara. Mereka juga akan mempelajari dasar-dasar Internet of Things, termasuk cara menulis kode perangkat, terhubung ke cloud, menganalisis telemetri, dan menjalankan AI di edge.
 
-Dengan memastikan bahwa konten selaras dengan proyek, proses dibuat lebih menarik bagi siswa dan retensi konsep akan meningkat.
+Dengan memastikan bahwa konten selaras dengan proyek, proses pembelajaran menjadi lebih menarik bagi siswa dan pemahaman konsep akan meningkat.
 
-Selain itu, kuis dengan tingkat kesulitan rendah sebelum kelas menetapkan niat siswa untuk mempelajari topik, sementara kuis kedua setelah kelas memastikan retensi lebih lanjut. Kurikulum ini dirancang agar fleksibel dan menyenangkan serta dapat diambil secara keseluruhan atau sebagian. Proyek dimulai dari kecil dan semakin kompleks di akhir siklus 12 minggu.
+Selain itu, kuis berisiko rendah sebelum kelas menetapkan tujuan siswa untuk mempelajari suatu topik, sementara kuis kedua setelah kelas memastikan pemahaman yang lebih mendalam. Kurikulum ini dirancang agar fleksibel dan menyenangkan serta dapat diikuti seluruhnya atau sebagian. Proyek-proyeknya dimulai dari hal sederhana dan menjadi semakin kompleks pada akhir siklus 12 minggu.
 
-Setiap proyek didasarkan pada perangkat keras dunia nyata yang tersedia bagi siswa dan hobiis. Setiap proyek memeriksa domain proyek spesifik, memberikan pengetahuan latar belakang yang relevan. Untuk menjadi pengembang yang sukses, membantu untuk memahami domain di mana Anda memecahkan masalah; memberikan pengetahuan latar belakang ini memungkinkan siswa memikirkan solusi dan pembelajaran IoT mereka dalam konteks jenis masalah dunia nyata yang mungkin mereka diminta untuk selesaikan sebagai pengembang IoT. Siswa mempelajari 'mengapa' dari solusi yang mereka bangun, dan mendapatkan apresiasi terhadap pengguna akhir.
+Setiap proyek didasarkan pada perangkat keras dunia nyata yang tersedia bagi siswa dan penggemar. Setiap proyek mengkaji bidang proyek tertentu dan memberikan pengetahuan latar belakang yang relevan. Untuk menjadi pengembang yang sukses, memahami bidang tempat Anda memecahkan masalah akan sangat membantu. Dengan memberikan pengetahuan latar belakang ini, siswa dapat memikirkan solusi IoT dan pembelajaran mereka dalam konteks masalah dunia nyata yang mungkin diminta untuk mereka pecahkan sebagai pengembang IoT. Siswa mempelajari 'alasan' di balik solusi yang mereka buat dan memahami sudut pandang pengguna akhir.
 
 ## Perangkat Keras
-Kami memiliki dua pilihan perangkat IoT yang dapat digunakan untuk proyek tergantung pada preferensi pribadi, pengetahuan bahasa pemrograman atau preferensi, tujuan pembelajaran, dan ketersediaan. Kami juga menyediakan versi 'perangkat keras virtual' bagi mereka yang tidak memiliki akses ke perangkat keras, atau ingin belajar lebih banyak sebelum memutuskan membeli. Anda dapat membaca lebih lanjut dan menemukan 'daftar belanja' di [halaman perangkat keras](./hardware.md), termasuk tautan untuk membeli paket lengkap dari teman-teman kami di Seeed Studio.
 
-> 💁 Temukan [Kode Etik](CODE_OF_CONDUCT.md), [Kontribusi](CONTRIBUTING.md), dan panduan [Terjemahan](..) kami. Kami menyambut umpan balik konstruktif Anda!
+Kami menyediakan dua pilihan perangkat keras IoT untuk digunakan dalam proyek, tergantung pada preferensi pribadi, pengetahuan atau preferensi bahasa pemrograman, tujuan pembelajaran, dan ketersediaan. Kami juga menyediakan versi 'perangkat keras virtual' bagi mereka yang tidak memiliki akses ke perangkat keras atau ingin mempelajari lebih lanjut sebelum memutuskan untuk membeli. Anda dapat membaca selengkapnya dan menemukan 'daftar belanja' di [halaman perangkat keras](./hardware.md), termasuk tautan untuk membeli kit lengkap dari teman-teman kami di Seeed Studio.
+
+> 💁 Temukan panduan [Kode Etik](CODE_OF_CONDUCT.md), [Kontribusi](CONTRIBUTING.md), dan [Terjemahan](..) kami. Kami menyambut masukan Anda yang membangun!
 >
-> 🔧 Mengalami masalah? Lihat [Panduan Pemecahan Masalah](TROUBLESHOOTING.md) kami untuk solusi masalah umum.
+> 🔧 Mengalami masalah? Lihat [Panduan Pemecahan Masalah](TROUBLESHOOTING.md) kami untuk solusi atas masalah umum.
 
 ## Setiap pelajaran mencakup:
 
 - sketchnote
-- video tambahan opsional
+- video pelengkap opsional
 - kuis pemanasan sebelum pelajaran
-- pelajaran tertulis
-- untuk pelajaran berbasis proyek, panduan langkah demi langkah tentang cara membangun proyek
-- pemeriksaan pengetahuan
-- sebuah tantangan
-- bacaan tambahan
+- materi pelajaran tertulis
+- untuk pelajaran berbasis proyek, panduan langkah demi langkah tentang cara membuat proyek
+- pemeriksaan pemahaman
+- tantangan
+- bacaan pelengkap
 - tugas
-- [kuis pasca-pelajaran](https://ff-quizzes.netlify.app/en/)
+- [kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/)
 
-> **Catatan tentang kuis**: Semua kuis terdapat dalam folder quiz-app, dengan total 48 kuis masing-masing berisi tiga pertanyaan. Mereka terhubung dari dalam pelajaran tapi aplikasi kuis dapat dijalankan secara lokal atau dideploy ke Azure; ikuti instruksi dalam folder `quiz-app`. Kuis ini sedang secara bertahap dilokalkan.
+> **Catatan tentang kuis**: Semua kuis terdapat di folder quiz-app, dengan total 48 kuis yang masing-masing terdiri dari tiga pertanyaan. Tautannya tersedia dalam pelajaran, tetapi aplikasi kuis dapat dijalankan secara lokal atau diterapkan ke Azure; ikuti petunjuk di folder `quiz-app`. Kuis-kuis tersebut secara bertahap sedang dilokalkan.
 
 ## Pelajaran
 
-|       |              Nama Proyek               |                       Konsep yang Diajarkan                      | Tujuan Pembelajaran                                                                                                                                                 |                                                        Pelajaran Terkait                                                         |
-| :---: | :------------------------------------: | :--------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------: |
-|  01   | [Memulai](./1-getting-started/README.md) |                     Pengenalan IoT                     | Pelajari prinsip dasar IoT dan blok bangunan dasar solusi IoT seperti sensor dan layanan cloud saat Anda mengatur perangkat IoT pertama Anda |                      [Pengenalan IoT](./1-getting-started/lessons/1-introduction-to-iot/README.md)                      |
-|  02   | [Memulai](./1-getting-started/README.md) |                   Pendalaman IoT                    | Pelajari lebih lanjut tentang komponen sistem IoT, serta mikrokontroler dan komputer papan tunggal                                                            |                        [Pendalaman IoT](./1-getting-started/lessons/2-deeper-dive/README.md)                         |
-|  03   | [Memulai](./1-getting-started/README.md) | Berinteraksi dengan dunia fisik melalui sensor dan aktuator | Pelajari tentang sensor untuk mengumpulkan data dari dunia fisik, dan aktuator untuk mengirim umpan balik, sambil membangun lampu tidur                                           | [Berinteraksi dengan dunia fisik melalui sensor dan aktuator](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
-|  04   | [Memulai](./1-getting-started/README.md) |             Menghubungkan perangkat Anda ke Internet             | Pelajari cara menghubungkan perangkat IoT ke Internet untuk mengirim dan menerima pesan dengan menghubungkan lampu tidur Anda ke broker MQTT                               |               [Menghubungkan perangkat Anda ke Internet](./1-getting-started/lessons/4-connect-internet/README.md)                |
-|  05   |            [Pertanian](./2-farm/README.md)            |                    Memprediksi pertumbuhan tanaman                     | Pelajari cara memprediksi pertumbuhan tanaman menggunakan data suhu yang ditangkap oleh perangkat IoT                                                                                  |                          [Memprediksi pertumbuhan tanaman](./2-farm/lessons/1-predict-plant-growth/README.md)                           |
-|  06   |            [Pertanian](./2-farm/README.md)            |                    Mendeteksi kelembaban tanah                     | Pelajari cara mendeteksi kelembaban tanah dan mengkalibrasi sensor kelembaban tanah                                                                                              |                          [Mendeteksi kelembaban tanah](./2-farm/lessons/2-detect-soil-moisture/README.md)                           |
+|       |              Nama Proyek              |                       Konsep yang Diajarkan                       | Tujuan Pembelajaran                                                                                                                                                 |                                                        Pelajaran Tertaut                                                         |
+| :---: | :------------------------------------: | :---------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------: |
+|  01   | [Memulai](./1-getting-started/README.md) |                     Pengantar IoT                     | Pelajari prinsip dasar IoT dan komponen dasar solusi IoT seperti sensor dan layanan cloud sambil menyiapkan perangkat IoT pertama Anda |                      [Pengantar IoT](./1-getting-started/lessons/1-introduction-to-iot/README.md)                      |
+|  02   | [Memulai](./1-getting-started/README.md) |                   Mendalami IoT                    | Pelajari lebih lanjut tentang komponen sistem IoT, serta mikrokontroler dan komputer papan tunggal                                                            |                        [Mendalami IoT](./1-getting-started/lessons/2-deeper-dive/README.md)                         |
+|  03   | [Memulai](./1-getting-started/README.md) | Berinteraksi dengan dunia fisik menggunakan sensor dan aktuator | Pelajari sensor untuk mengumpulkan data dari dunia fisik, dan aktuator untuk mengirimkan umpan balik, sambil membuat lampu tidur                                           | [Berinteraksi dengan dunia fisik menggunakan sensor dan aktuator](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
+|  04   | [Memulai](./1-getting-started/README.md) |             Hubungkan perangkat Anda ke Internet             | Pelajari cara menghubungkan perangkat IoT ke Internet untuk mengirim dan menerima pesan dengan menghubungkan lampu tidur Anda ke broker MQTT                               |               [Hubungkan perangkat Anda ke Internet](./1-getting-started/lessons/4-connect-internet/README.md)                |
+|  05   |            [Pertanian](./2-farm/README.md)            |                    Prediksi pertumbuhan tanaman                     | Pelajari cara memprediksi pertumbuhan tanaman menggunakan data suhu yang direkam oleh perangkat IoT                                                                                  |                          [Prediksi pertumbuhan tanaman](./2-farm/lessons/1-predict-plant-growth/README.md)                           |
+|  06   |            [Pertanian](./2-farm/README.md)            |                    Deteksi kelembapan tanah                     | Pelajari cara mendeteksi kelembapan tanah dan mengkalibrasi sensor kelembapan tanah                                                                                              |                          [Deteksi kelembapan tanah](./2-farm/lessons/2-detect-soil-moisture/README.md)                           |
 |  07   |            [Pertanian](./2-farm/README.md)            |                  Penyiraman tanaman otomatis                   | Pelajari cara mengotomatiskan dan menjadwalkan penyiraman menggunakan relay dan MQTT                                                                                                      |                      [Penyiraman tanaman otomatis](./2-farm/lessons/3-automated-plant-watering/README.md)                       |
-|  08   |            [Pertanian](./2-farm/README.md)            |               Migrasikan tanaman Anda ke cloud               | Pelajari tentang cloud dan layanan IoT yang dihosting di cloud serta cara menghubungkan tanaman Anda ke salah satunya sebagai pengganti broker MQTT publik                                   |               [Migrasikan tanaman Anda ke cloud](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
-|  09   |            [Pertanian](./2-farm/README.md)            |         Migrasikan logika aplikasi Anda ke cloud         | Pelajari bagaimana Anda dapat menulis logika aplikasi di cloud yang merespons pesan IoT                                                                          |         [Migrasikan logika aplikasi Anda ke cloud](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
-|  10   |            [Pertanian](./2-farm/README.md)            |                   Amankan tanaman Anda                    | Pelajari tentang keamanan IoT dan cara menjaga keamanan tanaman Anda dengan kunci dan sertifikat                                                                          |                        [Amankan tanaman Anda](./2-farm/lessons/6-keep-your-plant-secure/README.md)                         |
-|  11   |       [Transportasi](./3-transport/README.md)       |                      Pelacakan lokasi                      | Pelajari tentang pelacakan lokasi GPS untuk perangkat IoT                                                                                                                   |                           [Pelacakan lokasi](./3-transport/lessons/1-location-tracking/README.md)                           |
-|  12   |       [Transportasi](./3-transport/README.md)       |                     Menyimpan data lokasi                     | Pelajari cara menyimpan data IoT untuk divisualisasikan atau dianalisis nanti                                                                                                      |                         [Menyimpan data lokasi](./3-transport/lessons/2-store-location-data/README.md)                         |
-|  13   |       [Transportasi](./3-transport/README.md)       |                   Visualisasi data lokasi                   | Pelajari tentang visualisasi data lokasi di peta, dan bagaimana peta merepresentasikan dunia 3D nyata dalam 2 dimensi                                                            |                     [Visualisasi data lokasi](./3-transport/lessons/3-visualize-location-data/README.md)                     |
-|  14   |       [Transportasi](./3-transport/README.md)       |                          Geofence                          | Pelajari tentang geofence, dan bagaimana mereka dapat digunakan untuk memberi peringatan saat kendaraan dalam rantai pasokan mendekati tujuan mereka                                           |                                   [Geofence](./3-transport/lessons/4-geofences/README.md)                                   |
-|  15   |   [Manufaktur](./4-manufacturing/README.md)   |               Melatih detektor kualitas buah                | Pelajari tentang melatih pengklasifikasi gambar di cloud untuk mendeteksi kualitas buah                                                                                       |                 [Melatih detektor kualitas buah](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
-|  16   |   [Manufaktur](./4-manufacturing/README.md)   |           Memeriksa kualitas buah dari perangkat IoT            | Pelajari tentang menggunakan detektor kualitas buah dari perangkat IoT                                                                                                    |           [Memeriksa kualitas buah dari perangkat IoT](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
-|  17   |   [Manufaktur](./4-manufacturing/README.md)   |             Menjalankan detektor buah Anda di edge             | Pelajari tentang menjalankan detektor buah Anda pada perangkat IoT di edge                                                                                                |             [Menjalankan detektor buah Anda di edge](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)             |
-|  18   |   [Manufaktur](./4-manufacturing/README.md)   |        Memicu deteksi kualitas buah dari sensor        | Pelajari tentang memicu deteksi kualitas buah dari sensor                                                                                                        |        [Memicu deteksi kualitas buah dari sensor](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
-|  19   |          [Ritel](./5-retail/README.md)          |                   Melatih detektor stok                    | Pelajari cara menggunakan deteksi objek untuk melatih detektor stok untuk menghitung stok di toko                                                                                |                        [Melatih detektor stok](./5-retail/lessons/1-train-stock-detector/README.md)                         |
-|  20   |          [Ritel](./5-retail/README.md)          |               Memeriksa stok dari perangkat IoT                | Pelajari cara memeriksa stok dari perangkat IoT menggunakan model deteksi objek                                                                                         |                     [Memeriksa stok dari perangkat IoT](./5-retail/lessons/2-check-stock-device/README.md)                      |
-|  21   |        [Konsumen](./6-consumer/README.md)        |             Mengenali suara dengan perangkat IoT             | Pelajari cara mengenali suara dari perangkat IoT untuk membangun timer pintar                                                                                             |                  [Mengenali suara dengan perangkat IoT](./6-consumer/lessons/1-speech-recognition/README.md)                  |
-|  22   |        [Konsumen](./6-consumer/README.md)        |                     Memahami bahasa                     | Pelajari cara memahami kalimat yang diucapkan ke perangkat IoT                                                                                                           |                        [Memahami bahasa](./6-consumer/lessons/2-language-understanding/README.md)                        |
-|  23   |        [Konsumen](./6-consumer/README.md)        |           Mengatur timer dan memberikan umpan balik suara           | Pelajari cara mengatur timer di perangkat IoT dan memberikan umpan balik suara saat timer diatur dan selesai                                                    |                 [Mengatur timer dan memberikan umpan balik suara](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
-|  24   |        [Konsumen](./6-consumer/README.md)        |                 Mendukung banyak bahasa                  | Pelajari cara mendukung berbagai bahasa, baik saat diajak bicara maupun respons dari timer pintar Anda                                                               |                   [Mendukung banyak bahasa](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
+|  08   |            [Pertanian](./2-farm/README.md)            |               Migrasikan tanaman Anda ke cloud               | Pelajari tentang cloud dan layanan IoT yang di-host di cloud serta cara menghubungkan tanaman Anda ke salah satunya, bukan ke broker MQTT publik                                   |               [Migrasikan tanaman Anda ke cloud](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
+|  09   |            [Pertanian](./2-farm/README.md)            |         Migrasikan logika aplikasi Anda ke cloud         | Pelajari cara menulis logika aplikasi di cloud yang merespons pesan IoT                                                                          |         [Migrasikan logika aplikasi Anda ke cloud](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
+|  10   |            [Pertanian](./2-farm/README.md)            |                   Jaga keamanan tanaman Anda                    | Pelajari keamanan IoT dan cara menjaga keamanan tanaman Anda menggunakan kunci dan sertifikat                                                                          |                        [Jaga keamanan tanaman Anda](./2-farm/lessons/6-keep-your-plant-secure/README.md)                         |
+|  11   |       [Transportasi](./3-transport/README.md)       |                      Pelacakan lokasi                      | Pelajari pelacakan lokasi GPS untuk perangkat IoT                                                                                                                   |                           [Pelacakan lokasi](./3-transport/lessons/1-location-tracking/README.md)                           |
+|  12   |       [Transportasi](./3-transport/README.md)       |                     Simpan data lokasi                     | Pelajari cara menyimpan data IoT untuk divisualisasikan atau dianalisis nanti                                                                                                      |                         [Simpan data lokasi](./3-transport/lessons/2-store-location-data/README.md)                         |
+|  13   |       [Transportasi](./3-transport/README.md)       |                   Visualisasikan data lokasi                   | Pelajari visualisasi data lokasi di peta, dan cara peta merepresentasikan dunia nyata 3D dalam 2 dimensi                                                            |                     [Visualisasikan data lokasi](./3-transport/lessons/3-visualize-location-data/README.md)                     |
+|  14   |       [Transportasi](./3-transport/README.md)       |                          Geofence                          | Pelajari geofence dan cara menggunakannya untuk memberi peringatan saat kendaraan dalam rantai pasokan berada dekat dengan tujuannya                                           |                                   [Geofence](./3-transport/lessons/4-geofences/README.md)                                   |
+|  15   |   [Manufaktur](./4-manufacturing/README.md)   |               Latih pendeteksi kualitas buah                | Pelajari cara melatih pengklasifikasi gambar di cloud untuk mendeteksi kualitas buah                                                                                       |                 [Latih pendeteksi kualitas buah](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
+|  16   |   [Manufaktur](./4-manufacturing/README.md)   |           Periksa kualitas buah dari perangkat IoT            | Pelajari cara menggunakan pendeteksi kualitas buah Anda dari perangkat IoT                                                                                                    |           [Periksa kualitas buah dari perangkat IoT](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
+|  17   |   [Manufaktur](./4-manufacturing/README.md)   |             Jalankan pendeteksi buah Anda di edge             | Pelajari cara menjalankan pendeteksi buah Anda pada perangkat IoT di edge                                                                                                |             [Jalankan pendeteksi buah Anda di edge](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)             |
+|  18   |   [Manufaktur](./4-manufacturing/README.md)   |        Picu deteksi kualitas buah dari sensor        | Pelajari cara memicu deteksi kualitas buah dari sensor                                                                                                        |        [Picu deteksi kualitas buah dari sensor](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
+|  19   |          [Ritel](./5-retail/README.md)          |                   Latih pendeteksi stok                    | Pelajari cara menggunakan deteksi objek untuk melatih pendeteksi stok guna menghitung stok di toko                                                                                |                        [Latih pendeteksi stok](./5-retail/lessons/1-train-stock-detector/README.md)                         |
+|  20   |          [Ritel](./5-retail/README.md)          |               Periksa stok dari perangkat IoT                | Pelajari cara memeriksa stok dari perangkat IoT menggunakan model deteksi objek                                                                                         |                     [Periksa stok dari perangkat IoT](./5-retail/lessons/2-check-stock-device/README.md)                      |
+|  21   |        [Konsumen](./6-consumer/README.md)        |             Kenali ucapan dengan perangkat IoT             | Pelajari cara mengenali ucapan dari perangkat IoT untuk membuat timer pintar                                                                                             |                  [Kenali ucapan dengan perangkat IoT](./6-consumer/lessons/1-speech-recognition/README.md)                  |
+|  22   |        [Konsumen](./6-consumer/README.md)        |                     Pahami bahasa                     | Pelajari cara memahami kalimat yang diucapkan kepada perangkat IoT                                                                                                           |                        [Pahami bahasa](./6-consumer/lessons/2-language-understanding/README.md)                        |
+|  23   |        [Konsumen](./6-consumer/README.md)        |           Atur timer dan berikan umpan balik lisan           | Pelajari cara mengatur timer pada perangkat IoT dan memberikan umpan balik lisan tentang kapan timer disetel dan kapan timer selesai                                                    |                 [Atur timer dan berikan umpan balik lisan](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
+|  24   |        [Konsumen](./6-consumer/README.md)        |                 Dukung berbagai bahasa                  | Pelajari cara mendukung berbagai bahasa, baik untuk ucapan yang ditujukan kepada timer pintar maupun untuk responsnya                                                               |                   [Dukung berbagai bahasa](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
 
-## Akses Offline
+## Akses offline
 
-Anda dapat menjalankan dokumentasi ini secara offline menggunakan [Docsify](https://docsify.js.org/#/). Fork repo ini, [pasang Docsify](https://docsify.js.org/#/quickstart) di mesin lokal Anda, lalu di folder root repo ini, ketik `docsify serve`. Situs web akan dilayani di port 3000 pada localhost Anda: `localhost:3000`.
+Anda dapat menjalankan dokumentasi ini secara offline menggunakan [Docsify](https://docsify.js.org/#/). Fork repo ini, [instal Docsify](https://docsify.js.org/#/quickstart) di mesin lokal Anda, lalu di folder root repo ini, ketik `docsify serve`. Situs web akan disajikan di port 3000 pada localhost Anda: `localhost:3000`.
 
 ## Kuis
 
-Terima kasih kepada komunitas yang telah menyediakan kuis interaktif yang menguji pengetahuan Anda di setiap bab. Anda dapat menguji pengetahuan Anda [di sini](https://ff-quizzes.netlify.app/en/) 
+Terima kasih kepada komunitas yang telah menyelenggarakan kuis interaktif untuk menguji pengetahuan Anda di setiap bab. Anda dapat menguji pengetahuan Anda [di sini](https://ff-quizzes.netlify.app/en/) 
 
 ### PDF
 
-Anda dapat menghasilkan PDF dari konten ini untuk akses offline jika diperlukan. Untuk melakukan ini, pastikan Anda telah menginstal [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) dan jalankan perintah berikut di folder root repo ini:
+Anda dapat membuat PDF dari konten ini untuk akses offline jika diperlukan. Untuk melakukannya, pastikan [npm sudah terinstal](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) dan jalankan perintah berikut di folder root repo ini:
 
 ```sh
 npm i
@@ -164,11 +165,12 @@ npm run convert
 
 ### Slide
 
-Terdapat slide untuk beberapa pelajaran di folder [slides](../../slides).
+Tersedia dek slide untuk beberapa pelajaran di folder [slides](../../slides).
 
-## Kurikulum Lain
 
-Tim kami juga memproduksi kurikulum lain! Lihat:
+## Kurikulum Lainnya
+
+Tim kami membuat kurikulum lainnya! Lihat:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -205,18 +207,18 @@ Tim kami juga memproduksi kurikulum lain! Lihat:
 ---
  
 ### Seri Copilot
-[![Copilot untuk Pemrograman Berpasangan AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot untuk Pemrograman Berpasangan dengan AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot untuk C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Petualangan Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## Atribusi gambar
 
-Anda dapat menemukan semua atribusi untuk gambar yang digunakan dalam kurikulum ini jika diperlukan di [Atribusi](./attributions.md).
+Anda dapat menemukan semua atribusi untuk gambar yang digunakan dalam kurikulum ini, jika diperlukan, di [Atribusi](./attributions.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk mencapai akurasi, harap disadari bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi penting, disarankan menggunakan jasa terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau kesalahan tafsir yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
