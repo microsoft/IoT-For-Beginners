@@ -156,12 +156,15 @@ Thanks to the community for hosting the interactive quiz which tests your knowle
 
 ### PDF
 
-You can generate a PDF of this content for offline access if needed. To do this, make sure you have [npm installed](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) and run the following commands in the root folder of this repo:
+You can generate a PDF of the 24 main lessons for offline access. Install [Node.js](https://nodejs.org/) 22.12 or newer on the Node 22 line, or Node 24 or newer, then run these commands in the root folder of this repo:
 
 ```sh
-npm i
+npm ci
+npx playwright install chromium
 npm run convert
 ```
+
+The converter reads the lesson order from `docs/_sidebar.md` and writes `pdf/readme.pdf`. It uses a local Chromium browser to render Markdown without running scripts. Internet access is needed for externally hosted images; a missing image stops generation with its URL so you can resolve the problem before sharing the PDF. On Linux, you may need `npx playwright install --with-deps chromium` to install browser system libraries.
 
 ### Slides
 
