@@ -193,7 +193,7 @@
   },
   "2-farm/lessons/2-detect-soil-moisture/README.md": {
     "original_hash": "4fb20273d299dc8d07a8f06c9cd0cdd9",
-    "translation_date": "2025-08-25T21:38:12+00:00",
+    "translation_date": "2026-12-10T01:31:35+00:00",
     "source_file": "2-farm/lessons/2-detect-soil-moisture/README.md",
     "language_code": "fa"
   },
@@ -760,6 +760,19 @@
     "translation_date": "2026-01-05T17:29:25+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "fa"
+  },
+  "__translation_failures__": {
+    "README.md": {
+      "original_hash": "a647ad21599afb1c31211b21a6b354b4",
+      "source_file": "README.md",
+      "language_code": "fa",
+      "failure_date": "2026-12-10T01:30:02+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' did not safely preserve protected placeholders (preserved 118 of 118 protected placeholders; first mismatch is @@LINK_DESTINATION_20@@ on source line 22).",
+      "translator_version": "0.24.3",
+      "failure_policy_version": 1
+    }
   },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
