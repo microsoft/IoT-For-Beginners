@@ -1,89 +1,117 @@
-# Raspberry Pi Hibaelhárítási Útmutató
+# Hibaelhárítási útmutató Raspberry Pihez
 
-Ez az útmutató megoldásokat kínál a Raspberry Pi eszközökön futó IoT projektek során gyakran előforduló problémákra.  
-Kezdőknek készült az IoT-For-Beginners tanfolyam követéséhez, de általános Pi fejlesztéshez is hasznos.
+Ez az útmutató megoldásokat kínál a Raspberry Pi-eszközökön futó IoT-projektek során felmerülő gyakori problémákra.  
+Az IoT-For-Beginners tananyagot követő kezdőknek készült, de általános Raspberry Pi-fejlesztéshez is hasznos.
 
 ---
 
-## 1. Telepítési és Függőségi Hibák
+## 1. Telepítési és függőségi hibák
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Ez akkor fordul elő, ha a szükséges Python modulok nincsenek telepítve.
+Ez akkor fordul elő, ha a szükséges Python-modulok nincsenek telepítve.
 
-**Megoldás**
+**Megoldás:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Hozzáférés megtagadva a parancsfájlok futtatásakor
+Ezt gyakran az okozza, hogy emelt jogosultság nélkül próbálsz hozzáférni a GPIO-hoz, az I2C-hez vagy a rendszer hardveréhez.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Gyors megoldás:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Ajánlott megoldás (így elkerülhető a `sudo` minden alkalommal):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / Az SPI nem működik
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Add hozzá a felhasználót a GPIO-csoporthoz:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / Az SPI-eszközök nem észlelhetők
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Engedélyezd az interfészeket:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Interfészbeállítások**
+   
+   → **I2C engedélyezése** / **SPI engedélyezése**
+2. Ellenőrizd, hogy megjelenik-e az I2C-eszköz:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Videóproblémák
+❗ A kamera nem észlelhető, vagy nem indul el
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Engedélyezd a kamera interfészét:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Interfészbeállítások** → **Kamera** → **Engedélyezés**
+2. Indítsd újra a rendszert:
+   ```bash
+   sudo reboot
+   ```
+3. Ellenőrizd, hogy látható-e a kamera:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Kapcsolódási problémák
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Probléma                          | Megoldás                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Az SSH-kapcsolatot elutasítja a rendszer           | `sudo raspi-config → Interface Options → SSH` |
+| Az eszköz nem jelenik meg a hálózaton    | Ellenőrizd az IP-címet ezzel: `hostname -I`                 |
+| Lassú Wi-Fi / Instabil kapcsolat | Részesítsd előnyben a 2,4 GHz-es sávot, és frissítsd az operációs rendszert                |
+| A Raspberry Pi nem érhető el kijelző nélkül     | Adj hozzá egy `ssh` fájlt a boot partícióhoz              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Teljesítményproblémák
 
-Close unused applications
+### ❗ A Raspberry Pi lassan működik / Akadozik
 
-Reduce background services
+Zárd be a nem használt alkalmazásokat
 
-Use Lite OS if no desktop needed
+Csökkentsd a háttérben futó szolgáltatások számát
 
-Ensure sufficient power supply (5V/3A or better)
+Használd a Lite OS-t, ha nincs szükséged asztali környezetre
 
-Check CPU load:
-top
-htop
+Gondoskodj megfelelő tápegységről (5 V-os/3 A-es vagy nagyobb)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU-terhelés / Memóriaterhelés:** 
+  ```bash
+  top
+  htop
+  ```
+* **Tárolóproblémák:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Nyilatkozat**:
-Ez a dokumentum az AI fordítószolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár arra törekszünk, hogy a fordítás pontos legyen, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum, annak anyanyelvén tekintendő hiteles forrásnak. Kritikus információk esetén professzionális, emberi fordítást javasolunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy félreértelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,14 @@
 # Picha
 
-Picha zilizopo kwenye folda ya [icons](../../../images/icons) zinatoka kwa [Noun Project](https://thenounproject.com) na zinahitaji kutajwa chanzo. Kila picha inaorodhesha chanzo kinachohitajika. Picha hizi zinapaswa kutumika kwa michoro yoyote inayozihitaji ili kuweka mwonekano wa picha kuwa thabiti.
+Baadhi ya michoro hutumia ikoni kutoka kwa [Noun Project](https://thenounproject.com). Majina ya waundaji wake na sifa zao yameorodheshwa katika [Sifa za picha](../attributions.md). Hakuna folda tofauti ya `icons` katika hazina hii; tumia hati iliyopo [Diagrams.sketch](../../../images/Diagrams.sketch) kama mwanzo wa kupata picha zinazolingana, na uhifadhi sifa zinazohitajika unapotumia tena ikoni.
 
-Faili ya [Diagrams.sketch](../../../images/Diagrams.sketch) ni hati ya [Sketch](https://www.sketch.com) inayojumuisha michoro yote inayotumika kwenye masomo na miradi. Ikiwa unahusika katika tafsiri, tafadhali pia tafsiri michoro hii kwa kunakili na kusasisha hati hiyo, au kwa kutoa orodha ya maneno unayohitaji kutafsiriwa kama suala la GitHub.
+Faili ya [Diagrams.sketch](../../../images/Diagrams.sketch) ni hati ya [Sketch](https://www.sketch.com) iliyo na michoro yote inayotumika katika masomo na miradi. Ikiwa unashiriki katika tafsiri, tafadhali itafsiri pia kwa kunakili na kusasisha hati hiyo, au kwa kutoa orodha ya maneno unayohitaji yatafsiriwe kama suala la GitHub.
 
-Picha nyingine zinatumika katika masomo na miradi yote.
+Picha nyingine hutumika katika masomo na miradi yote.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
