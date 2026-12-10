@@ -1,160 +1,273 @@
-C, vyslovováno *I-squared-C*, je protokol pro komunikaci mezi více řadiči a periferiemi, kde každé připojené zařízení může fungovat jako řadič nebo periferie komunikující přes I²C sběrnici (název pro systém přenosu dat). Data jsou posílána jako adresované pakety, přičemž každý paket obsahuje adresu zařízení, pro které je určen.
+# Detekce vlhkosti půdy
 
-> 💁 Tento model byl dříve označován jako master/slave, ale tato terminologie se opouští kvůli její spojitosti s otroctvím. [Open Source Hardware Association přijala označení controller/peripheral](https://www.oshwa.org/a-resolution-to-redefine-spi-signal-names/), ale stále můžete narazit na odkazy na starou terminologii.
+![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-6.3e493b60eee85adc.webp)
 
-Zařízení mají adresu, která se používá při připojení k I²C sběrnici, a obvykle je pevně nastavena na zařízení. Například každý typ Grove senzoru od Seeed má stejnou adresu, takže všechny světelné senzory mají stejnou adresu, všechny tlačítka mají stejnou adresu, která se liší od adresy světelného senzoru. Některá zařízení umožňují změnit adresu, například změnou nastavení jumperů nebo propojením pinů.
+> Sketchnote vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte jeho větší verzi.
 
-I²C má sběrnici složenou ze 2 hlavních vodičů spolu s 2 napájecími vodiči:
+Tato lekce byla vyučována v rámci [série IoT pro začátečníky, projekt 2 – Digitální zemědělství](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) pořádané [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+
+[![Senzory vlhkosti půdy a digitální zemědělství](https://img.youtube.com/vi/ZzpTu3x4c6M/0.jpg)](https://youtu.be/ZzpTu3x4c6M)
+
+## Kvíz před lekcí
+
+[Kvíz před lekcí](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/11)
+
+## Úvod
+
+V minulé lekci jsme se věnovali měření vlastnosti okolního prostředí a jejímu využití k předpovídání růstu rostlin. Teplotu lze regulovat, ale je to nákladné a vyžaduje to prostředí s řízenými podmínkami. Nejsnáze lze u rostlin regulovat vodu – její přísun se řídí každý den, ať už pomocí rozsáhlých zavlažovacích systémů, nebo malými dětmi, které zalévají své zahrádky konvemi.
+
+![Dítě zalévá zahrádku](../../../../../translated_images/cs/child-watering-garden.9a5d3f1bfe6d0d8d.webp)
+
+V této lekci se naučíte měřit vlhkost půdy a v příští lekci se naučíte ovládat automatický zavlažovací systém. Tato lekce představuje třetí senzor; už jste použili světelný senzor a teplotní senzor. V této lekci se také dozvíte více o tom, jak senzory a akční členy komunikují se zařízeními IoT, abyste lépe porozuměli tomu, jak může senzor vlhkosti půdy odesílat data do zařízení IoT.
+
+V této lekci se budeme věnovat:
+
+* [Vlhkost půdy](#soil-moisture)
+* [Jak senzory komunikují se zařízeními IoT](#how-sensors-communicate-with-iot-devices)
+* [Měření úrovně vlhkosti v půdě](#measure-the-moisture-levels-in-soil)
+* [Kalibrace senzoru](#sensor-calibration)
+
+## Vlhkost půdy
+
+Rostliny potřebují k růstu vodu. Absorbují ji celou rostlinou, přičemž většinu přijímají kořenovým systémem. Rostliny vodu využívají ke třem účelům:
+
+* [Fotosyntéza](https://wikipedia.org/wiki/Photosynthesis) - rostliny vytvářejí chemickou reakci vody, oxidu uhličitého a světla, při které vznikají sacharidy a kyslík.
+* [Transpirace](https://wikipedia.org/wiki/Transpiration) - rostliny využívají vodu k difúzi oxidu uhličitého ze vzduchu do rostliny skrze póry v listech. Tento proces také rozvádí živiny po rostlině a ochlazuje ji, podobně jako se lidé ochlazují pocením.
+* Stavba - rostliny potřebují vodu také k udržení své struktury – tvoří je z 90 % voda (na rozdíl od lidí, u nichž je to pouze 60 %) a tato voda udržuje buňky pevné. Pokud rostlina nemá dostatek vody, zvadne a nakonec odumře.
+
+![Voda se vstřebává kořeny rostliny a poté se rozvádí po rostlině, kde se využívá k fotosyntéze a udržení její struktury](../../../../../translated_images/cs/transpiration.b735aa34e4372e65.webp)
+
+✅ Zjistěte: kolik vody se ztrácí transpirací?
+
+Kořenový systém získává vodu z vlhkosti půdy, ve které rostlina roste. Pokud je v půdě vody příliš málo, rostlina nemůže absorbovat dostatek vody pro svůj růst; pokud je jí příliš mnoho, kořeny nemohou absorbovat dostatek kyslíku potřebného pro svou funkci. Kořeny pak odumírají a rostlina nemůže získat dostatek živin k přežití.
+
+Aby zemědělec dosáhl co nejlepšího růstu rostlin, nesmí být půda ani příliš mokrá, ani příliš suchá. Zařízení IoT s tím mohou pomoci měřením vlhkosti půdy, díky čemuž může zemědělec zalévat pouze tehdy, když je to potřeba.
+
+### Způsoby měření vlhkosti půdy
+
+K měření vlhkosti půdy lze použít řadu různých typů senzorů:
+
+* Rezistivní - rezistivní senzor má 2 sondy, které se zasouvají do půdy. Do jedné sondy se přivádí elektrický proud a druhá jej přijímá. Senzor pak měří odpor půdy – tedy o kolik se proud na druhé sondě sníží. Voda je dobrým vodičem elektřiny, takže čím vyšší je obsah vody v půdě, tím nižší je její odpor.
+
+    ![Rezistivní senzor vlhkosti půdy](../../../../../translated_images/cs/resistive-soil-moisture-sensor.728a138a3d109e06.webp)
+
+    > 💁 Rezistivní senzor vlhkosti půdy si můžete sestavit ze dvou kousků kovu, například hřebíků, které od sebe budou vzdálené několik centimetrů. Odpor mezi nimi můžete měřit multimetrem.
+
+* Kapacitní - kapacitní senzor vlhkosti měří množství elektrického náboje, které lze uložit mezi kladnou a zápornou elektrickou destičkou, tedy [kapacitu](https://wikipedia.org/wiki/Capacitance). Kapacita půdy se mění s úrovní vlhkosti a lze ji převést na napětí, které může měřit zařízení IoT. Čím vlhčí je půda, tím nižší je výstupní napětí.
+
+    ![Kapacitní senzor vlhkosti půdy](../../../../../translated_images/cs/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+
+Oba tyto senzory jsou analogové a jako ukazatel vlhkosti půdy vracejí napětí. Jak se tedy toto napětí dostane do vašeho kódu? Než se těmito senzory budeme dále zabývat, podívejme se, jak senzory a akční členy komunikují se zařízeními IoT.
+
+## Jak senzory komunikují se zařízeními IoT
+
+V dosavadních lekcích jste se seznámili s řadou senzorů a akčních členů, které komunikovaly s vaší vývojovou sadou IoT, pokud jste prováděli praktická cvičení s fyzickým hardwarem. Jak ale tato komunikace funguje? Jak se měření odporu ze senzoru vlhkosti půdy změní na číslo, které můžete použít v kódu?
+
+Ke komunikaci s většinou senzorů a akčních členů potřebujete nějaký hardware a komunikační protokol – tedy přesně definovaný způsob odesílání a přijímání dat. Vezměme si například kapacitní senzor vlhkosti půdy:
+
+* Jak se tento senzor připojuje k zařízení IoT?
+* Pokud měří napětí, tedy analogový signál, bude potřebovat ADC, který vytvoří digitální reprezentaci hodnoty. Tato hodnota se pak odesílá jako střídavé napětí, které přenáší 0 a 1 – ale jak dlouho se odesílá každý bit?
+* Pokud senzor vrací digitální hodnotu, půjde o proud 0 a 1; jak dlouho se ale odesílá každý bit?
+* Pokud je napětí vysoké po dobu 0.1s, jde o jeden bit 1, dva po sobě jdoucí bity 1, nebo deset?
+* Kdy začíná číslo? Je `00001101` 25, nebo je prvních 5 bitů koncem předchozí hodnoty?
+
+Hardware zajišťuje fyzické propojení, kterým se data přenášejí. Různé komunikační protokoly zajišťují, že jsou data odesílána nebo přijímána správným způsobem, aby je bylo možné interpretovat.
+
+### Piny General Purpose Input Output (GPIO)
+
+GPIO je sada pinů, které můžete použít k připojení hardwaru k zařízení IoT. Často jsou k dispozici ve vývojových sadách IoT, jako jsou Raspberry Pi nebo Wio Terminal. Přes piny GPIO můžete používat různé komunikační protokoly popsané v této části. Některé piny GPIO poskytují napětí, obvykle 3.3V nebo 5V, některé jsou uzemňovací a jiné lze programově nastavit tak, aby napětí odesílaly (výstup) nebo přijímaly (vstup).
+
+> 💁 Elektrický obvod musí propojit napětí se zemí přes obvod, který používáte. Napětí si můžete představit jako kladný pól (+ve) baterie a zem jako záporný pól (-ve).
+
+Piny GPIO můžete přímo používat s některými digitálními senzory a akčními členy, pokud vám záleží pouze na hodnotách zapnuto nebo vypnuto – zapnutý stav se označuje jako vysoký a vypnutý jako nízký. Příklady:
+
+* Tlačítko. Tlačítko můžete připojit mezi pin 5V a pin nastavený jako vstup. Po stisknutí tlačítka se uzavře obvod mezi pinem 5V a vstupním pinem přes tlačítko. V kódu můžete načíst napětí na vstupním pinu. Pokud je vysoké (5V), tlačítko je stisknuté; pokud je nízké (0v), stisknuté není. Pamatujte, že se nečte samotné napětí, ale získáte digitální signál 1 nebo 0 podle toho, zda napětí překračuje určitou mez.
+
+    ![Tlačítko je napájeno napětím 5 voltů. Když není stisknuté, vrací 0 voltů neboli 0; po stisknutí vrací 5 voltů neboli 1](../../../../../translated_images/cs/button-with-digital.3749edea8eb885af.webp)
+
+* LED. LED můžete připojit mezi výstupní pin a uzemňovací pin (pomocí rezistoru, jinak LED spálíte). V kódu můžete nastavit výstupní pin na vysokou hodnotu. Odešle se tak napětí 3.3V a vytvoří se obvod z pinu 3.3V přes LED k uzemňovacímu pinu. LED se rozsvítí.
+
+    ![LED dostane signál 0 (3.3V), který ji rozsvítí. Pokud dostane 0 (0v), LED nesvítí.](../../../../../translated_images/cs/led-digital-control.13b9be14077ea49f.webp)
+
+U pokročilejších senzorů můžete pomocí pinů GPIO odesílat a přijímat digitální data přímo s digitálními senzory a akčními členy nebo prostřednictvím řídicích desek s ADC a DAC, které slouží ke komunikaci s analogovými senzory a akčními členy.
+
+> 💁 Pokud pro tato cvičení používáte Raspberry Pi, Grove Base Hat obsahuje hardware, který převádí signály z analogových senzorů na digitální, aby je bylo možné odesílat přes GPIO.
+
+✅ Pokud máte zařízení IoT s piny GPIO, najděte tyto piny a schéma, které ukazuje, které piny slouží k napájení, uzemnění nebo programování.
+
+### Analogové piny
+
+Některá zařízení, například zařízení Arduino, mají analogové piny. Ty jsou stejné jako piny GPIO, ale místo podpory pouze digitálního signálu mají ADC, který převádí rozsahy napětí na číselné hodnoty. ADC má obvykle rozlišení 10 bitů, což znamená, že převádí napětí na hodnotu v rozsahu 0-1,023.
+
+Například na desce s napětím 3.3V by při výstupu senzoru 3.3V byla vrácená hodnota 1,023. Pokud by výstupní napětí bylo 1.65v, vrácená hodnota by byla 511.
+
+![Senzor vlhkosti půdy vysílá napětí 3.3V a vrací 1.65v, tedy hodnotu 511](../../../../../translated_images/cs/analog-sensor-voltage.3b6f315392247399.webp)
+
+> 💁 V lekci 3 o nočním světle vracel světelný senzor hodnotu od 0 do 1,023. Pokud používáte Wio Terminal, byl senzor připojen k analogovému pinu. Pokud používáte Raspberry Pi, byl senzor připojen k analogovému pinu na základové desce s integrovaným ADC, který umožňuje komunikaci přes piny GPIO. Virtuální zařízení bylo nastaveno tak, aby odesílalo hodnotu od 0 do 1,023, čímž simulovalo analogový pin.
+
+Senzory vlhkosti půdy pracují s napětím, takže využívají analogové piny a vracejí hodnoty od 0 do 1,023.
+
+### Sběrnice Inter Integrated Circuit  (I<sup>2</sup>C)
+
+I<sup>2</sup>C, vyslovováno *I-squared-C*, je protokol s více řídicími jednotkami a více periferiemi, ve kterém může každé připojené zařízení fungovat jako řídicí jednotka nebo periferie komunikující přes sběrnici I<sup>2</sup>C (název komunikačního systému, který přenáší data). Data se odesílají v adresovaných paketech a každý paket obsahuje adresu připojeného zařízení, pro které je určen.
+
+> 💁 Tento model se dříve označoval jako master/slave, ale tato terminologie se opouští kvůli jejímu spojení s otroctvím. Organizace [Open Source Hardware Association přijala označení controller/peripheral](https://www.oshwa.org/a-resolution-to-redefine-spi-signal-names/), stále se však můžete setkat s odkazy na starší terminologii.
+
+Zařízení mají adresu, která se používá při připojení ke sběrnici I<sup>2</sup>C a která je obvykle pevně zakódovaná v zařízení. Například každý typ senzoru Grove od Seeed má stejnou adresu, takže všechny světelné senzory mají stejnou adresu a všechna tlačítka mají stejnou adresu, která se liší od adresy světelného senzoru. Některá zařízení umožňují změnit adresu úpravou nastavení propojek nebo spojením pinů pájením.
+
+Sběrnice I<sup>2</sup>C se skládá ze 2 hlavních vodičů a 2 napájecích vodičů:
 
 | Vodič | Název | Popis |
 | ---- | --------- | ----------- |
-| SDA | Serial Data | Tento vodič slouží k přenosu dat mezi zařízeními. |
-| SCL | Serial Clock | Tento vodič posílá hodinový signál rychlostí nastavenou řadičem. |
-| VCC | Voltage common collector | Napájení pro zařízení. Je připojeno k vodičům SDA a SCL, aby jim poskytovalo napájení přes pull-up rezistor, který vypíná signál, když žádné zařízení není řadičem. |
-| GND | Ground | Poskytuje společnou zem pro elektrický obvod. |
+| SDA | Sériová data | Tento vodič slouží k odesílání dat mezi zařízeními. |
+| SCL | Sériové hodiny | Tento vodič přenáší hodinový signál rychlostí nastavenou řídicí jednotkou. |
+| VCC | Společný napájecí vodič | Napájecí zdroj zařízení. Je připojen k vodičům SDA a SCL, aby je napájel přes pull-up rezistor, který vypne signál, když žádné zařízení nefunguje jako řídicí jednotka. |
+| GND | Zem | Zajišťuje společné uzemnění elektrického obvodu. |
 
-![I2C sběrnice se 3 zařízeními připojenými k vodičům SDA a SCL, sdílející společný zemnící vodič](../../../../../translated_images/cs/i2c.83da845dde02256b.webp)
+![Sběrnice I2C se 3 zařízeními připojenými k vodičům SDA a SCL, která sdílejí společný uzemňovací vodič](../../../../../translated_images/cs/i2c.83da845dde02256b.webp)
 
-Pro přenos dat jedno zařízení vydá startovací podmínku, aby ukázalo, že je připraveno posílat data. Poté se stane řadičem. Řadič následně pošle adresu zařízení, se kterým chce komunikovat, spolu s informací, zda chce data číst nebo zapisovat. Po přenosu dat řadič pošle stopovací podmínku, aby naznačil, že skončil. Poté se jiné zařízení může stát řadičem a posílat nebo přijímat data.
+Zařízení odešle data tak, že vyšle podmínku start, čímž signalizuje, že je připraveno data odeslat. Poté se stane řídicí jednotkou. Řídicí jednotka pak odešle adresu zařízení, se kterým chce komunikovat, a také informaci, zda chce data číst, nebo zapisovat. Po přenosu dat odešle řídicí jednotka podmínku stop, která signalizuje, že přenos dokončila. Poté se řídicí jednotkou může stát jiné zařízení a odesílat nebo přijímat data.
 
-I<sup>2</sup>C má omezení rychlosti, s 3 různými režimy běžícími na pevně stanovených rychlostech. Nejrychlejší je režim vysoké rychlosti s maximální rychlostí 3,4 Mbps (megabitů za sekundu), i když jen velmi málo zařízení tuto rychlost podporuje. Například Raspberry Pi je omezeno na rychlý režim s rychlostí 400 Kbps (kilobitů za sekundu). Standardní režim běží na 100 Kbps.
+Sběrnice I<sup>2</sup>C má omezené rychlosti a nabízí 3 různé režimy s pevně danými rychlostmi. Nejrychlejší je režim High Speed s maximální rychlostí 3.4Mbps (megabitů za sekundu), ale jen velmi málo zařízení tuto rychlost podporuje. Například Raspberry Pi je omezeno na režim Fast s rychlostí 400Kbps (kilobitů za sekundu). Režim Standard pracuje rychlostí 100Kbps.
 
-> 💁 Pokud používáte Raspberry Pi s Grove Base hat jako své IoT zařízení, na desce uvidíte několik I<sup>2</sup>C konektorů, které můžete použít ke komunikaci s I<sup>2</sup>C senzory. Analogové Grove senzory také používají I<sup>2</sup>C s ADC k odesílání analogových hodnot jako digitálních dat, takže světelný senzor, který jste použili, simuloval analogový pin, přičemž hodnota byla odeslána přes I<sup>2</sup>C, protože Raspberry Pi podporuje pouze digitální piny.
+> 💁 Pokud jako hardware pro IoT používáte Raspberry Pi s deskou Grove Base Hat, uvidíte na desce několik konektorů I<sup>2</sup>C, které můžete použít ke komunikaci se senzory I<sup>2</sup>C. Analogové senzory Grove také používají I<sup>2</sup>C spolu s ADC k odesílání analogových hodnot jako digitálních dat, takže světelný senzor, který jste použili, simuloval analogový pin a jeho hodnota se odesílala přes I<sup>2</sup>C, protože Raspberry Pi podporuje pouze digitální piny.
 
 ### Univerzální asynchronní přijímač-vysílač (UART)
 
-UART zahrnuje fyzické obvody, které umožňují komunikaci mezi dvěma zařízeními. Každé zařízení má 2 komunikační piny - vysílací (Tx) a přijímací (Rx), přičemž Tx pin prvního zařízení je připojen k Rx pinu druhého zařízení a Tx pin druhého zařízení je připojen k Rx pinu prvního zařízení. To umožňuje přenos dat v obou směrech.
+UART využívá fyzické obvody, které umožňují komunikaci mezi dvěma zařízeními. Každé zařízení má 2 komunikační piny – vysílací (Tx) a přijímací (Rx), přičemž pin Tx prvního zařízení je připojen k pinu Rx druhého zařízení a pin Tx druhého zařízení je připojen k pinu Rx prvního. Díky tomu lze odesílat data oběma směry.
 
-* Zařízení 1 vysílá data ze svého Tx pinu, která jsou přijímána zařízením 2 na jeho Rx pinu
-* Zařízení 1 přijímá data na svém Rx pinu, která jsou vysílána zařízením 2 z jeho Tx pinu
+* Zařízení 1 vysílá data ze svého pinu Tx a zařízení 2 je přijímá na svém pinu Rx
+* Zařízení 1 přijímá data na svém pinu Rx, která zařízení 2 vysílá ze svého pinu Tx
 
-![UART s Tx pinem na jednom čipu připojeným k Rx pinu na druhém čipu a naopak](../../../../../translated_images/cs/uart.d0dbd3fb9e3728c6.webp)
+![UART s pinem Tx jednoho čipu připojeným k pinu Rx druhého čipu a naopak](../../../../../translated_images/cs/uart.d0dbd3fb9e3728c6.webp)
 
-> 🎓 Data jsou odesílána po jednom bitu, což se nazývá *sériová* komunikace. Většina operačních systémů a mikrokontrolérů má *sériové porty*, tedy připojení, která mohou odesílat a přijímat sériová data a jsou dostupná vašemu kódu.
+> 🎓 Data se odesílají po jednotlivých bitech, což se označuje jako *sériová* komunikace. Většina operačních systémů a mikrokontrolérů má *sériové porty*, tedy připojení, která mohou odesílat a přijímat sériová data dostupná vašemu kódu.
 
-UART zařízení mají [baudovou rychlost](https://wikipedia.org/wiki/Symbol_rate) (také známou jako symbolová rychlost), což je rychlost, jakou budou data odesílána a přijímána v bitech za sekundu. Běžná baudová rychlost je 9 600, což znamená, že každou sekundu je odesláno 9 600 bitů (0 a 1) dat.
+Zařízení UART mají [přenosovou rychlost](https://wikipedia.org/wiki/Symbol_rate) (také označovanou jako symbolová rychlost), která udává rychlost odesílání a přijímání dat v bitech za sekundu. Běžná přenosová rychlost je 9 600, což znamená, že se každou sekundu odešle 9 600 bitů (0 a 1) dat.
 
-UART používá startovací a koncové bity - to znamená, že odesílá startovací bit, aby naznačil, že se chystá odeslat bajt (8 bitů) dat, a poté koncový bit po odeslání 8 bitů.
+UART používá start a stop bity – to znamená, že odešle start bit, aby oznámil, že se chystá odeslat bajt (8 bitů) dat, a po odeslání 8 bitů následuje stop bit.
 
-Rychlost UART závisí na hardwaru, ale ani nejrychlejší implementace nepřekračují 6,5 Mbps (megabitů za sekundu, nebo milionů bitů, 0 nebo 1, odeslaných za sekundu).
+Rychlost UART závisí na hardwaru, ale ani nejrychlejší implementace nepřesahují 6,5 Mb/s (megabitů za sekundu, tedy milionů bitů, 0 nebo 1, odeslaných za sekundu).
 
-UART můžete použít přes GPIO piny - můžete nastavit jeden pin jako Tx a druhý jako Rx, a poté je připojit k jinému zařízení.
+UART můžete používat přes piny GPIO – jeden pin můžete nastavit jako Tx a další jako Rx a poté je připojit k jinému zařízení.
 
-> 💁 Pokud používáte Raspberry Pi s Grove Base hat jako své IoT zařízení, na desce uvidíte UART konektor, který můžete použít ke komunikaci se senzory využívajícími protokol UART.
+> 💁 Pokud jako hardware pro IoT používáte Raspberry Pi s deskou Grove Base Hat, uvidíte na desce konektor UART, který můžete použít ke komunikaci se senzory využívajícími protokol UART.
 
 ### Sériové periferní rozhraní (SPI)
 
-SPI je navrženo pro komunikaci na krátké vzdálenosti, například na mikrokontroléru pro komunikaci s úložným zařízením, jako je flash paměť. Je založeno na modelu řadič/periferie s jedním řadičem (obvykle procesorem IoT zařízení), který komunikuje s více periferiemi. Řadič vše ovládá výběrem periferie a odesíláním nebo požadováním dat.
+SPI je navrženo pro komunikaci na krátké vzdálenosti, například když mikrokontrolér komunikuje s úložným zařízením, jako je flash paměť. Je založeno na modelu řadič/periferní zařízení, v němž jediný řadič (obvykle procesor zařízení IoT) komunikuje s několika periferními zařízeními. Řadič vše ovládá výběrem periferního zařízení a odesíláním nebo vyžadováním dat.
 
-> 💁 Stejně jako I<sup>2</sup>C jsou termíny řadič a periferie nedávné změny, takže můžete stále narazit na starší termíny.
+> 💁 Stejně jako u I<sup>2</sup>C jde o nedávné změny názvů řadič a periferní zařízení, takže se můžete setkat i se staršími označeními.
 
-Řadiče SPI používají 3 vodiče spolu s 1 extra vodičem na periferii. Periferie používají 4 vodiče. Tyto vodiče jsou:
+Řadiče SPI používají 3 vodiče a navíc 1 další vodič pro každé periferní zařízení. Periferní zařízení používají 4 vodiče. Jsou to:
 
 | Vodič | Název | Popis |
 | ---- | --------- | ----------- |
-| COPI | Výstup řadiče, vstup periferie | Tento vodič slouží k odesílání dat z řadiče do periferie. |
-| CIPO | Vstup řadiče, výstup periferie | Tento vodič slouží k odesílání dat z periferie do řadiče. |
-| SCLK | Sériový hodinový signál | Tento vodič odesílá hodinový signál rychlostí nastavenou řadičem. |
-| CS   | Výběr čipu | Řadič má více vodičů, jeden na periferii, a každý vodič se připojuje k vodiči CS na odpovídající periferii. |
+| COPI | Výstup řadiče, vstup periferního zařízení | Tento vodič slouží k odesílání dat z řadiče do periferního zařízení. |
+| CIPO | Vstup řadiče, výstup periferního zařízení | Tento vodič slouží k odesílání dat z periferního zařízení do řadiče. |
+| SCLK | Sériové hodiny | Tento vodič vysílá hodinový signál s rychlostí nastavenou řadičem. |
+| CS   | Výběr čipu | Řadič má několik vodičů, jeden pro každé periferní zařízení, a každý vodič je připojen k vodiči CS odpovídajícího periferního zařízení. |
 
-![SPI s jedním řadičem a dvěma periferiemi](../../../../../translated_images/cs/spi.297431d6f98b386b.webp)
+![SPI s jedním řadičem a dvěma periferními zařízeními](../../../../../translated_images/cs/spi.297431d6f98b386b.webp)
 
-Vodič CS se používá k aktivaci jedné periferie najednou, komunikaci přes vodiče COPI a CIPO. Když řadič potřebuje změnit periferii, deaktivuje vodič CS připojený k aktuálně aktivní periferii a poté aktivuje vodič připojený k periferii, se kterou chce komunikovat dál.
+Vodič CS slouží k aktivaci jednoho periferního zařízení v daném okamžiku, které komunikuje přes vodiče COPI a CIPO. Když řadič potřebuje přepnout na jiné periferní zařízení, deaktivuje vodič CS připojený k právě aktivnímu perifernímu zařízení a poté aktivuje vodič připojený k perifernímu zařízení, se kterým chce komunikovat jako dalším.
 
-SPI je *plně duplexní*, což znamená, že řadič může současně odesílat a přijímat data ze stejné periferie pomocí vodičů COPI a CIPO. SPI používá hodinový signál na vodiči SCLK k synchronizaci zařízení, takže na rozdíl od přímého odesílání přes UART nepotřebuje startovací a koncové bity.
+SPI je *plně duplexní*, což znamená, že řadič může současně odesílat i přijímat data ze stejného periferního zařízení pomocí vodičů COPI a CIPO. SPI používá na vodiči SCLK hodinový signál, který udržuje zařízení synchronizovaná, takže na rozdíl od přímého odesílání přes UART nepotřebuje start a stop bity.
 
-Pro SPI nejsou definovány žádné rychlostní limity, přičemž implementace často dokážou přenášet několik megabajtů dat za sekundu.
+Pro SPI nejsou stanoveny žádné rychlostní limity a jeho implementace často dokážou přenášet několik megabajtů dat za sekundu.
 
-IoT vývojové sady často podporují SPI přes některé GPIO piny. Například na Raspberry Pi můžete použít GPIO piny 19, 21, 23, 24 a 26 pro SPI.
+Vývojové sady pro IoT často podporují SPI na některých pinech GPIO. Například na Raspberry Pi můžete pro SPI použít piny GPIO 19, 21, 23, 24 a 26.
 
-### Bezdrátové připojení
+### Bezdrátová komunikace
 
-Některé senzory mohou komunikovat přes standardní bezdrátové protokoly, jako je Bluetooth (hlavně Bluetooth Low Energy, nebo BLE), LoRaWAN (protokol **Lo**ng **Ra**nge s nízkou spotřebou energie) nebo WiFi. Tyto protokoly umožňují vzdáleným senzorům, které nejsou fyzicky připojeny k IoT zařízení, komunikovat.
+Některé senzory mohou komunikovat prostřednictvím standardních bezdrátových protokolů, jako je Bluetooth (především Bluetooth Low Energy neboli BLE), LoRaWAN (síťový protokol s nízkou spotřebou energie pro **Lo**ng **Ra**nge neboli komunikaci na velkou vzdálenost) nebo Wi-Fi. Ty umožňují používat vzdálené senzory, které nejsou fyzicky připojeny k zařízení IoT.
 
-Jedním z příkladů jsou komerční senzory vlhkosti půdy. Ty měří vlhkost půdy na poli a poté odesílají data přes LoRaWAN do centrálního zařízení, které data zpracuje nebo odešle přes internet. To umožňuje senzoru být vzdálený od IoT zařízení, které spravuje data, čímž se snižuje spotřeba energie a potřeba velkých WiFi sítí nebo dlouhých kabelů.
+Jedním z příkladů jsou komerční senzory vlhkosti půdy. Měří vlhkost půdy na poli a poté odesílají data přes LoRaWan do zařízení typu hub, které data zpracuje nebo odešle přes internet. Díky tomu může být senzor umístěn mimo zařízení IoT, které data spravuje, což snižuje spotřebu energie i potřebu rozsáhlých sítí Wi-Fi nebo dlouhých kabelů.
 
-BLE je populární pro pokročilé senzory, jako jsou fitness trackery, které fungují na zápěstí. Tyto trackery kombinují více senzorů a odesílají data ze senzorů do IoT zařízení, například vašeho telefonu, přes BLE.
+BLE je oblíbené u pokročilých senzorů, například fitness náramků nošených na zápěstí. Tyto náramky kombinují několik senzorů a odesílají jejich data do zařízení IoT v podobě vašeho telefonu prostřednictvím BLE.
 
-✅ Máte na sobě, ve svém domě nebo ve škole nějaké Bluetooth senzory? Mohou to být například teplotní senzory, senzory obsazenosti, sledovače zařízení nebo fitness zařízení.
+✅ Máte u sebe, doma nebo ve škole nějaké senzory Bluetooth? Mohou to být teplotní senzory, senzory přítomnosti, lokátory zařízení nebo fitness zařízení.
 
-Jedním z populárních způsobů připojení komerčních zařízení je Zigbee. Zigbee používá WiFi k vytvoření síťových struktur mezi zařízeními, kde každé zařízení se připojuje k co největšímu počtu blízkých zařízení, čímž vytváří velké množství spojení jako pavučina. Když jedno zařízení chce odeslat zprávu na internet, může ji odeslat nejbližším zařízením, která ji poté přeposílají dalším blízkým zařízením a tak dále, dokud nedosáhne koordinátora a může být odeslána na internet.
+Jedním z oblíbených způsobů připojení komerčních zařízení je Zigbee. Zigbee využívá Wi-Fi k vytváření síťových sítí mezi zařízeními, přičemž každé zařízení se připojuje k co největšímu počtu zařízení v okolí a vytváří velké množství spojení připomínajících pavoučí síť. Když chce některé zařízení odeslat zprávu na internet, může ji poslat nejbližším zařízením, která ji pak předají dalším zařízením v okolí a tak dále, dokud nedorazí ke koordinátoru, odkud ji lze odeslat na internet.
 
-> 🐝 Název Zigbee odkazuje na taneček včel po návratu do úlu.
+> 🐝 Název Zigbee odkazuje na včelí taneček, kterým včely medonosné po návratu do úlu sdělují ostatním informace.
 
-## Měření úrovně vlhkosti půdy
+## Měření vlhkosti půdy
 
-Úroveň vlhkosti půdy můžete měřit pomocí senzoru vlhkosti půdy, IoT zařízení a pokojové rostliny nebo blízkého záhonu půdy.
+Vlhkost půdy můžete měřit pomocí senzoru vlhkosti půdy, zařízení IoT a pokojové rostliny nebo nedalekého kousku půdy.
 
-### Úkol - měření vlhkosti půdy
+### Úkol – měření vlhkosti půdy
 
-Projděte si příslušný návod k měření vlhkosti půdy pomocí vašeho IoT zařízení:
+Podle příslušného návodu změřte vlhkost půdy pomocí svého zařízení IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-soil-moisture.md)
-* [Jednodeskový počítač - Raspberry Pi](pi-soil-moisture.md)
-* [Jednodeskový počítač - Virtuální zařízení](virtual-device-soil-moisture.md)
+* [Arduino – Wio Terminal](wio-terminal-soil-moisture.md)
+* [Jednodeskový počítač – Raspberry Pi](pi-soil-moisture.md)
+* [Jednodeskový počítač – virtuální zařízení](virtual-device-soil-moisture.md)
 
-## Kalibrace senzoru
+## Kalibrace senzorů
 
-Senzory se spoléhají na měření elektrických vlastností, jako je odpor nebo kapacita.
+Senzory měří elektrické vlastnosti, jako je odpor nebo kapacita.
 
-> 🎓 Odpor, měřený v ohmech (Ω), je míra odporu vůči elektrickému proudu, který prochází materiálem. Když je na materiál aplikováno napětí, množství proudu, který jím prochází, závisí na odporu materiálu. Více si můžete přečíst na [stránce o elektrickém odporu na Wikipedii](https://wikipedia.org/wiki/Electrical_resistance_and_conductance).
+> 🎓 Odpor, měřený v ohmech (Ω), udává, jak velký odpor klade látka průchodu elektrického proudu. Více se dočtete na [stránce o elektrickém odporu na Wikipedii](https://wikipedia.org/wiki/Electrical_resistance_and_conductance).
 
-> 🎓 Kapacita, měřená ve faradech (F), je schopnost komponenty nebo obvodu shromažďovat a ukládat elektrickou energii. Více si můžete přečíst na [stránce o kapacitě na Wikipedii](https://wikipedia.org/wiki/Capacitance).
+> 🎓 Kapacita, měřená ve faradech (F), vyjadřuje schopnost součástky nebo obvodu shromažďovat a ukládat elektrickou energii. Více se o kapacitě dočtete na [stránce o kapacitě na Wikipedii](https://wikipedia.org/wiki/Capacitance).
 
-Tato měření nejsou vždy užitečná - představte si teplotní senzor, který vám poskytne měření 22,5 kΩ! Místo toho je nutné naměřenou hodnotu převést na užitečnou jednotku kalibrací - tedy přiřazením naměřených hodnot k měřené veličině, aby bylo možné nové měření převést na správnou jednotku.
+Tato měření nejsou vždy užitečná – představte si teplotní senzor, který by vám ukázal hodnotu 22,5 kΩ! Naměřenou hodnotu je tedy třeba převést na užitečnou jednotku pomocí kalibrace, tedy přiřazením naměřených hodnot k měřené veličině, aby bylo možné nové hodnoty převést na správnou jednotku.
 
-Některé senzory jsou již předkalibrované. Například teplotní senzor, který jste použili v předchozí lekci, byl již kalibrován tak, aby mohl vracet měření teploty ve °C. V továrně by první vyrobený senzor byl vystaven řadě známých teplot a měřen odpor. To by pak bylo použito k vytvoření výpočtu, který může převádět z naměřené hodnoty v Ω (jednotka odporu) na °C.
+Některé senzory se dodávají předem kalibrované. Například teplotní senzor, který jste použili v minulé lekci, už byl zkalibrován tak, aby vracel naměřenou teplotu ve °C. Ve výrobě se první vyrobený senzor vystaví řadě známých teplot a změří se jeho odpor. Tyto údaje se pak použijí k vytvoření výpočtu, který dokáže převést naměřenou hodnotu v Ω (jednotce odporu) na °C.
 
-> 💁 Vzorec pro výpočet odporu z teploty se nazývá [Steinhart–Hartova rovnice](https://wikipedia.org/wiki/Steinhart–Hart_equation).
+> 💁 Vzorec pro výpočet odporu z teploty se nazývá [Steinhartova-Hartova rovnice](https://wikipedia.org/wiki/Steinhart–Hart_equation).
 
 ### Kalibrace senzoru vlhkosti půdy
 
 Vlhkost půdy se měří pomocí gravimetrického nebo objemového obsahu vody.
 
-* Gravimetrický je hmotnost vody v jednotkové hmotnosti půdy, měřená jako počet kilogramů vody na kilogram suché půdy
-* Objemový je objem vody v jednotkovém objemu půdy, měřený jako počet kubických metrů vody na kubické metry suché půdy
+* Gravimetrický obsah je hmotnost vody v jednotkové hmotnosti půdy, vyjádřená jako počet kilogramů vody na kilogram suché půdy
+* Objemový obsah je objem vody v jednotkovém objemu půdy, vyjádřený jako počet krychlových metrů vody na krychlový metr suché půdy
 
-> 🇺🇸 Pro Američany, díky konzistenci jednotek, lze tyto hodnoty měřit v librách místo kilogramů nebo v kubických stopách místo kubických metrů.
+> 🇺🇸 Pro Američany platí, že vzhledem ke konzistenci jednotek lze místo kilogramů použít libry a místo krychlových metrů krychlové stopy.
 
-Senzory vlhkosti půdy měří elektrický odpor nebo kapacitu - to se mění nejen podle vlhkosti půdy, ale také podle typu půdy, protože složky v půdě mohou měnit její elektrické vlastnosti. Ideálně by měly být senzory kalibrovány - tedy odebráním hodnot ze senzoru a jejich porovnáním s měřeními získanými vědeckým přístupem. Například laboratoř může vypočítat gravimetrickou vlhkost půdy pomocí vzorků konkrétního pole odebraných několikrát ročně a tyto hodnoty použít ke kalibraci senzoru, přiřazením hodnoty senzoru k gravimetrické vlhkosti půdy.
+Senzory vlhkosti půdy měří elektrický odpor nebo kapacitu – tyto hodnoty se mění nejen podle vlhkosti půdy, ale také podle jejího typu, protože složení půdy může ovlivnit její elektrické vlastnosti. V ideálním případě by měly být senzory kalibrovány, tedy měly by se odečty ze senzoru porovnat s měřeními získanými vědečtějším způsobem. Laboratoř může například vypočítat gravimetrickou vlhkost půdy pomocí vzorků z konkrétního pole odebraných několikrát za rok a tyto hodnoty pak použít ke kalibraci senzoru tak, aby jeho odečty odpovídaly gravimetrické vlhkosti půdy.
 
-![Graf napětí vs obsah vlhkosti půdy](../../../../../translated_images/cs/soil-moisture-to-voltage.df86d80cda158700.webp)
+![Graf závislosti napětí na obsahu vlhkosti v půdě](../../../../../translated_images/cs/soil-moisture-to-voltage.df86d80cda158700.webp)
 
-Výše uvedený graf ukazuje, jak kalibrovat senzor. Napětí je zachyceno pro vzorek půdy, který je poté měřen v laboratoři porovnáním vlhkého hmotnosti se suchou hmotností (měřením hmotnosti vlhké, poté sušením v troubě a měřením suché). Jakmile je odebráno několik hodnot, mohou být vykresleny na grafu a na body může být přizpůsobena čára. Tato čára pak může být použita k převodu hodnot senzoru vlhkosti půdy odebraných IoT zařízením na skutečná měření vlhkosti půdy.
+Výše uvedený graf ukazuje, jak kalibrovat senzor . Napětí se zaznamená u vzorku půdy, který se poté změří v laboratoři porovnáním hmotnosti vlhkého a suchého vzorku (nejprve se změří hmotnost vlhkého vzorku, poté se vysuší v troubě a změří se suchý vzorek). Po získání několika odečtů je lze zakreslit do grafu a proložit jimi přímku. Tuto přímku lze poté použít k převodu odečtů senzoru vlhkosti půdy pořízených zařízením IoT na skutečné hodnoty vlhkosti půdy.
 
-💁 U odporových senzorů vlhkosti půdy napětí roste s rostoucí vlhkostí půdy. U kapacitních senzorů vlhkosti půdy napětí klesá s rostoucí vlhkostí půdy, takže grafy pro tyto senzory by klesaly, nikoli stoupaly.
+💁 U odporových senzorů vlhkosti půdy se napětí zvyšuje s rostoucí vlhkostí půdy. U kapacitních senzorů vlhkosti půdy napětí naopak s rostoucí vlhkostí klesá, takže jejich grafy by klesaly, nikoli stoupaly.
 
-![Hodnota vlhkosti půdy interpolovaná z grafu](../../../../../translated_images/cs/soil-moisture-to-voltage-with-reading.681cb3e1f8b68caf.webp)
+![Hodnota vlhkosti půdy odečtená z grafu](../../../../../translated_images/cs/soil-moisture-to-voltage-with-reading.681cb3e1f8b68caf.webp)
 
-Výše uvedený graf ukazuje hodnotu napětí ze senzoru vlhkosti půdy, a sledováním této hodnoty k čáře na grafu lze vypočítat skutečnou vlhkost půdy.
+Výše uvedený graf ukazuje odečet napětí ze senzoru vlhkosti půdy. Když od něj sledujeme cestu k přímce v grafu, můžeme vypočítat skutečnou vlhkost půdy.
 
-Tento přístup znamená, že farmář potřebuje získat jen několik laboratorních měření pro pole, poté může použít IoT zařízení k měření vlhkosti půdy - což výrazně urychluje čas potřebný k měření.
+Díky tomuto přístupu stačí, aby zemědělec získal několik laboratorních měření pro dané pole, a pak může pomocí zařízení IoT měřit vlhkost půdy, což výrazně urychlí provádění měření.
 
 ---
 
 ## 🚀 Výzva
 
-Odporové a kapacitní senzory vlhkosti půdy mají řadu rozdílů. Jaké jsou tyto rozdíly a který typ (pokud vůbec) je nejlepší pro farmáře? Mění se tato odpověď mezi rozvojovými a rozvinutými zeměmi?
+Odporové a kapacitní senzory vlhkosti půdy se v mnoha ohledech liší. V čem se tyto rozdíly projevují a který typ (pokud vůbec nějaký) je pro zemědělce nejvhodnější? Změní se odpověď mezi rozvojovými a rozvinutými zeměmi?
 
-## Kvíz po přednášce
+## Kvíz po lekci
 
-[Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/12)
+[Kvíz po lekci](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/12)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Přečtěte si o hardwaru a protokolech používaných senzory a aktuátory:
+Přečtěte si o hardwaru a protokolech používaných senzory a akčními členy:
 
-* [GPIO stránka na Wikipedii](https://wikipedia.org/wiki/General-purpose_input/output)
-* [UART stránka na Wikipedii](https://wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)
-* [SPI stránka na Wikipedii](https://wikipedia.org/wiki/Serial_Peripheral_Interface)
-* [I<sup>2</sup>C stránka na Wikipedii](https://wikipedia.org/wiki/I²C)
-* [Zigbee stránka na Wikipedii](https://wikipedia.org/wiki/Zigbee)
+* [Stránka GPIO na Wikipedii](https://wikipedia.org/wiki/General-purpose_input/output)
+* [Stránka UART na Wikipedii](https://wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)
+* [Stránka SPI na Wikipedii](https://wikipedia.org/wiki/Serial_Peripheral_Interface)
+* [Stránka I<sup>2</sup>C na Wikipedii](https://wikipedia.org/wiki/I²C)
+* [Stránka Zigbee na Wikipedii](https://wikipedia.org/wiki/Zigbee)
 
 ## Zadání
 
-[Kalibrujte svůj senzor](assignment.md)
+[Zkalibrujte svůj senzor](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

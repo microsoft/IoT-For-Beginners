@@ -1,165 +1,200 @@
-# Készíts egy készletérzékelőt
+# Készletérzékelő betanítása
 
-![A lecke vázlatos áttekintése](../../../../../translated_images/hu/lesson-19.cf6973cecadf080c.webp)
+![Az óra áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-19.cf6973cecadf080c.webp)
 
-> Vázlatrajz: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Sketchnote készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-Ez a videó áttekintést nyújt az Azure Custom Vision szolgáltatásról, amelyet ebben a leckében fogunk tárgyalni.
+Ez a videó áttekintést nyújt az objektumfelismerésről és az Azure Custom Vision szolgáltatásról, amelyről ebben az órában lesz szó.
 
-[![Custom Vision 2 - Objektumfelismerés egyszerűen | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 – Egyszerű objektumfelismerés | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
 > 🎥 Kattints a fenti képre a videó megtekintéséhez
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Bevezetés
 
-Az előző projektben mesterséges intelligenciát használtál egy képosztályozó modell betanítására, amely meg tudja mondani, hogy egy kép tartalmaz-e valamit, például érett vagy éretlen gyümölcsöt. Egy másik típusú AI modell, amely képekkel használható, az objektumfelismerés. Ezek a modellek nem címkékkel osztályozzák a képet, hanem arra vannak betanítva, hogy felismerjék az objektumokat, és megtalálják őket a képeken. Nemcsak azt érzékelik, hogy az objektum jelen van-e, hanem azt is, hogy hol található a képen. Ez lehetővé teszi az objektumok megszámlálását a képeken.
+Az előző projektben mesterséges intelligenciával tanítottál be egy képosztályozót – egy olyan modellt, amely meg tudja állapítani, hogy egy képen látható-e valami, például érett vagy éretlen gyümölcs. A képekkel használható MI-modellek egy másik típusa az objektumfelismerő. Ezek a modellek nem címkék alapján osztályozzák a képeket, hanem objektumok felismerésére tanítják be őket, és meg is tudják találni ezeket a képeken. Nemcsak azt állapítják meg, hogy az objektum jelen van-e a képen, hanem azt is, hogy hol található. Így meg lehet számolni a képeken látható objektumokat.
 
-Ebben a leckében megismerkedsz az objektumfelismeréssel, beleértve annak kiskereskedelemben való alkalmazását. Megtanulod, hogyan lehet objektumérzékelőt betanítani a felhőben.
+Ebben az órában megismerkedsz az objektumfelismeréssel, többek között azzal, hogyan használható a kiskereskedelemben. Azt is megtanulod, hogyan taníthatsz be objektumfelismerőt a felhőben.
 
-Ebben a leckében a következő témákat tárgyaljuk:
+Ebben az órában a következőkről lesz szó:
 
-* [Objektumfelismerés](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektumfelismerés használata a kiskereskedelemben](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektumérzékelő betanítása](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektumérzékelő tesztelése](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektumérzékelő újratanítása](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Objektumfelismerés](#object-detection)
+* [Objektumfelismerés használata a kiskereskedelemben](#use-object-detection-in-retail)
+* [Objektumfelismerő betanítása](#train-an-object-detector)
+* [Objektumfelismerő tesztelése](#test-your-object-detector)
+* [Objektumfelismerő újratanítása](#retrain-your-object-detector)
 
 ## Objektumfelismerés
 
-Az objektumfelismerés mesterséges intelligencia segítségével érzékeli az objektumokat a képeken. Az előző projektben betanított képosztályozóval ellentétben az objektumfelismerés nem az egész kép legjobb címkéjének előrejelzéséről szól, hanem egy vagy több objektum megtalálásáról a képen.
+Az objektumfelismerés során mesterséges intelligenciával ismerünk fel objektumokat a képeken. Az előző projektben betanított képosztályozóval ellentétben az objektumfelismerés nem azt jelenti, hogy előre jelezzük a teljes kép legvalószínűbb címkéjét, hanem azt, hogy megkeresünk egy vagy több objektumot a képen.
 
-### Objektumfelismerés vs képosztályozás
+### Objektumfelismerés és képosztályozás
 
-A képosztályozás az egész kép osztályozásáról szól - milyen valószínűséggel felel meg az egész kép az egyes címkéknek. Az eredmény egy valószínűségi lista minden címkére, amelyet a modell betanításához használtak.
+A képosztályozás a teljes kép besorolását jelenti – vagyis annak megállapítását, hogy mekkora valószínűséggel illik a teljes kép az egyes címkékhez. A modell betanításához használt összes címkére vonatkozó valószínűségeket kapod meg.
 
-![Képosztályozás kesudióval és paradicsompürével](../../../../../translated_images/hu/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Kesudió és paradicsompüré képosztályozása](../../../../../translated_images/hu/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-A fenti példában két képet osztályoznak egy olyan modellel, amelyet kesudiótartók és paradicsompüré konzervdobozok osztályozására tanítottak be. Az első kép egy kesudiótartó, és az osztályozó két eredményt ad:
+A fenti példában két képet osztályoz egy olyan modell, amelyet kesudiót tartalmazó dobozok és paradicsompürét tartalmazó konzervdobozok felismerésére tanítottak be. Az első képen egy doboz kesudió látható. A képosztályozó két eredménye:
 
-| Címke          | Valószínűség |
+| Címke            | Valószínűség |
 | -------------- | ----------: |
-| `kesudió`      | 98.4%       |
-| `paradicsompüré` | 1.6%        |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-A második kép egy paradicsompüré konzervdoboz, és az eredmények:
+A második képen egy paradicsompüré-konzerv látható. Az eredmények:
 
-| Címke          | Valószínűség |
+| Címke            | Valószínűség |
 | -------------- | ----------: |
-| `kesudió`      | 0.7%        |
-| `paradicsompüré` | 99.3%       |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Ezeket az értékeket egy küszöbértékkel használhatod az előrejelzéshez, hogy mi van a képen. De mi van akkor, ha egy képen több paradicsompüré konzervdoboz vagy mind kesudió, mind paradicsompüré van? Az eredmények valószínűleg nem azt adják, amit szeretnél. Itt jön képbe az objektumfelismerés.
+Ezekkel az értékekkel és egy küszöbszázalékkal megjósolhatnád, mi látható a képen. De mi történik, ha a képen több paradicsompüré-konzerv vagy kesudió és paradicsompüré is van? Az eredmények valószínűleg nem azt adják, amire szükséged van. Ilyenkor jön jól az objektumfelismerés.
 
-Az objektumfelismerés során a modellt arra tanítják, hogy felismerje az objektumokat. Ahelyett, hogy képeket adnál neki, amelyek az objektumot tartalmazzák, és megmondanád, hogy az egyes képek egyik vagy másik címkéhez tartoznak, kiemeled a kép azon részét, amely az adott objektumot tartalmazza, és azt címkézed meg. Egy képen egyetlen objektumot vagy többet is megcímkézhetsz. Így a modell megtanulja, hogy maga az objektum hogyan néz ki, nem csak azt, hogy az objektumot tartalmazó képek hogyan néznek ki.
+Az objektumfelismerés során a modellt objektumok felismerésére tanítjuk be. Ahelyett, hogy olyan képeket adnánk neki, amelyeken szerepel az objektum, és megadnánk, hogy az egyes képek melyik címkéhez tartoznak, kijelöljük a képen az adott objektumot tartalmazó területet, és azt címkézzük meg. Egy képen egy vagy több objektum is megcímkézhető. Így a modell azt tanulja meg, hogyan néz ki maga az objektum, nem csak azt, hogy milyenek azok a képek, amelyeken szerepel.
 
-Amikor ezután előrejelzéseket készítesz képekkel, nem egy címkékből és százalékokból álló listát kapsz vissza, hanem egy listát a felismerhető objektumokról, azok határoló dobozával és azzal a valószínűséggel, hogy az objektum megfelel a hozzárendelt címkének.
+Amikor később képeket elemzel vele, címkék és százalékértékek listája helyett a felismert objektumok listáját kapod meg. Ez tartalmazza az objektumokat körülvevő határolókeretet, valamint annak valószínűségét, hogy az objektum megfelel a hozzárendelt címkének.
 
-> 🎓 *Határoló dobozok* azok a dobozok, amelyek az objektum körül helyezkednek el.
+> 🎓 *A határolókeretek* az objektumokat körülvevő keretek.
 
-![Objektumfelismerés kesudióval és paradicsompürével](../../../../../translated_images/hu/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Kesudió és paradicsompüré objektumfelismerése](../../../../../translated_images/hu/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-A fenti képen van egy kesudiótartó és három paradicsompüré konzervdoboz. Az objektumérzékelő felismerte a kesudiót, és visszaadta a határoló dobozt, amely tartalmazza a kesudiót, valamint a százalékos valószínűséget, hogy a határoló doboz tartalmazza az objektumot, ebben az esetben 97.6%. Az objektumérzékelő három paradicsompüré konzervdobozt is érzékelt, és három különálló határoló dobozt biztosít, egyet-egyet az érzékelt dobozokhoz, mindegyikhez százalékos valószínűséggel, hogy a határoló doboz paradicsompüré konzervdobozt tartalmaz.
+A fenti képen egy doboz kesudió és három paradicsompüré-konzerv látható. Az objektumfelismerő felismerte a kesudiót, és visszaadta a kesudiót tartalmazó határolókeretet, valamint annak valószínűségét, hogy a keret valóban az objektumot tartalmazza – ebben az esetben ez 97,6%. Az objektumfelismerő a három paradicsompüré-konzervet is felismerte, és három külön határolókeretet adott vissza, egyet-egyet mindegyik felismert konzervhez. Mindegyikhez tartozik egy valószínűségi érték, amely azt jelzi, hogy a keret paradicsompüré-konzervet tartalmaz.
 
-✅ Gondolj néhány különböző forgatókönyvre, amelyekhez képalapú AI modelleket szeretnél használni. Melyek igényelnének osztályozást, és melyek igényelnének objektumfelismerést?
+✅ Gondolj néhány különböző helyzetre, amelyben képalapú MI-modelleket használnál. Melyekhez lenne szükség osztályozásra, és melyekhez objektumfelismerésre?
 
-### Hogyan működik az objektumfelismerés
+### Az objektumfelismerés működése
 
-Az objektumfelismerés összetett gépi tanulási modelleket használ. Ezek a modellek úgy működnek, hogy a képet több cellára osztják, majd ellenőrzik, hogy a határoló doboz középpontja egy olyan kép középpontja-e, amely megfelel a modell betanításához használt képek egyikének. Ezt úgy képzelheted el, mintha egy képosztályozót futtatnál a kép különböző részein, hogy egyezéseket keress.
+Az objektumfelismerés összetett gépi tanulási modelleket használ. Ezek a modellek több cellára osztják a képet, majd ellenőrzik, hogy a határolókeret középpontja egy olyan kép középpontja-e, amely megfelel a modell betanításához használt képek valamelyikének. Ezt úgy képzelheted el, mintha egy képosztályozót futtatnál a kép különböző részein, és egyezéseket keresnél.
 
-> 💁 Ez egy drasztikus leegyszerűsítés. Számos technika létezik az objektumfelismerésre, és többet olvashatsz róluk a [Wikipedia objektumfelismerés oldalán](https://wikipedia.org/wiki/Object_detection).
+> 💁 Ez erős leegyszerűsítés. Az objektumfelismerésnek számos módszere van; ezekről bővebben olvashatsz az [Objektumfelismerés Wikipédia-oldalán](https://wikipedia.org/wiki/Object_detection).
 
-Számos különböző modell létezik, amelyek képesek objektumfelismerésre. Egy különösen híres modell a [YOLO (You Only Look Once)](https://pjreddie.com/darknet/yolo/), amely hihetetlenül gyors, és 20 különböző objektumosztályt képes felismerni, például embereket, kutyákat, palackokat és autókat.
+Számos különböző modell képes objektumfelismerésre. Az egyik különösen ismert modell a [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), amely rendkívül gyors, és 20 különböző objektumosztályt tud felismerni, például embereket, kutyákat, palackokat és autókat.
 
-✅ Olvass utána a YOLO modellnek a [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/) oldalon.
+✅ Olvass a YOLO-modellről itt: [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Az objektumfelismerő modellek újrataníthatók transzfer tanulás segítségével egyedi objektumok felismerésére.
+Az objektumfelismerő modellek transzfertanulással újrataníthatók egyéni objektumok felismerésére.
 
 ## Objektumfelismerés használata a kiskereskedelemben
 
-Az objektumfelismerésnek számos felhasználási módja van a kiskereskedelemben. Néhány példa:
+Az objektumfelismerésnek számos kiskereskedelmi felhasználási módja van. Néhány példa:
 
-* **Készletellenőrzés és számlálás** - felismeri, ha a polcokon alacsony a készlet. Ha a készlet túl alacsony, értesítéseket küldhet a személyzetnek vagy robotoknak a polcok feltöltésére.
-* **Maszkérzékelés** - olyan üzletekben, ahol közegészségügyi események során maszkviselési szabályok vannak, az objektumfelismerés felismerheti a maszkot viselő és nem viselő embereket.
-* **Automatizált számlázás** - felismeri a polcokról levett tárgyakat az automatizált üzletekben, és megfelelően számlázza az ügyfeleket.
-* **Veszélyérzékelés** - felismeri a padlón lévő törött tárgyakat vagy kiömlött folyadékokat, és értesíti a takarító személyzetet.
+* **Készlet ellenőrzése és számlálása** – annak felismerése, ha kevés áru maradt a polcokon. Ha túl alacsony a készlet, értesítést lehet küldeni a dolgozóknak vagy a robotoknak, hogy töltsék fel a polcokat.
+* **Maszkviselés felismerése** – olyan üzletekben, ahol a közegészségügyi helyzet miatt maszkviselési szabályok vannak érvényben, az objektumfelismerés meg tudja különböztetni a maszkot viselő és nem viselő embereket.
+* **Automatizált fizetés** – az automatizált üzletekben a polcokról levett áruk felismerése, majd a vásárlók megfelelő összegű terhelése.
+* **Veszélyek felismerése** – a földön lévő törött tárgyak vagy kiömlött folyadékok felismerése, valamint a takarítószemélyzet értesítése.
 
-✅ Kutass egy kicsit: Milyen további felhasználási lehetőségei vannak az objektumfelismerésnek a kiskereskedelemben?
+✅ Nézz utána: milyen további felhasználási módjai lehetnek az objektumfelismerésnek a kiskereskedelemben?
 
-## Objektumérzékelő betanítása
+## Objektumfelismerő betanítása
 
-Az objektumérzékelőt a Custom Vision segítségével lehet betanítani, hasonlóan ahhoz, ahogy a képosztályozót betanítottad.
+A Custom Vision segítségével is betaníthatsz objektumfelismerőt, hasonlóan ahhoz, ahogyan a képosztályozót betanítottad.
 
-### Feladat - hozz létre egy objektumérzékelőt
+### Feladat – objektumfelismerő létrehozása
 
-1. Hozz létre egy erőforráscsoportot ehhez a projekthez `stock-detector` néven.
+1. Hozz létre egy erőforráscsoportot ehhez a projekthez, a neve legyen `stock-detector`
 
-1. Hozz létre egy ingyenes Custom Vision tréning erőforrást és egy ingyenes Custom Vision előrejelzési erőforrást a `stock-detector` erőforráscsoportban. Nevezd el őket `stock-detector-training` és `stock-detector-prediction` néven.
+1. Hozz létre egy ingyenes Custom Vision betanítási erőforrást és egy ingyenes Custom Vision előrejelzési erőforrást a következő `stock-detector` erőforráscsoportban. Az elnevezésük legyen `stock-detector-training` és `stock-detector-prediction`.
 
-    > 💁 Csak egy ingyenes tréning és előrejelzési erőforrásod lehet, ezért győződj meg róla, hogy az előző leckék projektjeit törölted.
+    > 💁 Csak egy ingyenes betanítási és előrejelzési erőforrásod lehet, ezért töröld a korábbi leckék projektjének erőforrásait.
 
-    > ⚠️ Ha szükséges, hivatkozhatsz a [tréning és előrejelzési erőforrások létrehozására vonatkozó utasításokra a 4. projekt 1. leckéjéből](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Szükség esetén megnézheted [a 4. projekt 1. leckéjének útmutatóját a betanítási és előrejelzési erőforrások létrehozásához](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Indítsd el a Custom Vision portált a [CustomVision.ai](https://customvision.ai) oldalon, és jelentkezz be az Azure-fiókodhoz használt Microsoft-fiókkal.
+1. Nyisd meg a Custom Vision portált itt: [CustomVision.ai](https://customvision.ai), és jelentkezz be az Azure-fiókodhoz használt Microsoft-fiókkal.
 
-1. Kövesd a [Hozz létre egy új projektet szakaszt a Microsoft dokumentációjában található Objektumérzékelő gyorsindításban](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project), hogy létrehozz egy új Custom Vision projektet. A felhasználói felület változhat, és ezek a dokumentumok mindig a legfrissebb referenciák.
+1. Kövesd a [Create an object detector quickstart útmutató Create a new Project című részét a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) új Custom Vision-projekt létrehozásához. A felhasználói felület változhat, ezért ez a dokumentáció mindig a legfrissebb tájékoztatást nyújtja.
 
-    Nevezd el a projektedet `stock-detector` néven.
+    A projekt neve legyen `stock-detector`.
 
-    Amikor létrehozod a projektet, győződj meg róla, hogy a korábban létrehozott `stock-detector-training` erőforrást használod. Használd az *Object Detection* projekt típust, és a *Products on Shelves* domaint.
+    A projekt létrehozásakor ügyelj arra, hogy a korábban létrehozott `stock-detector-training` erőforrást használd. Válaszd az *Object Detection* projekttípust és a *Products on Shelves* domaint.
 
-    ![A Custom Vision projekt beállításai a névvel, leírás nélkül, az erőforrással, a projekt típussal és a domainnel](../../../../../translated_images/hu/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![A Custom Vision-projekt beállításai: a projekt neve fruit-quality-detector, nincs leírása, az erőforrás fruit-quality-detector-training, a projekttípus classification, az osztályozás típusa multi class, a domain pedig food](../../../../../translated_images/hu/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ A polcokon lévő termékek domainje kifejezetten a bolti polcokon lévő készletek érzékelésére van optimalizálva. Olvass többet a különböző domainekről a [Microsoft Docs Select a domain dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection).
+    ✅ A polcon lévő termékek domain kifejezetten az üzletek polcain található áruk felismerésére készült. A különböző domainekről bővebben a [Select a domain című, Microsoft Docs-dokumentációban olvashatsz](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Szánj időt arra, hogy felfedezd az objektumérzékelőd Custom Vision felhasználói felületét.
+✅ Szánj egy kis időt az objektumfelismerő Custom Vision-felületének felfedezésére.
 
-### Feladat - tanítsd be az objektumérzékelődet
+### Feladat – objektumfelismerő betanítása
 
-Ahhoz, hogy betanítsd a modelledet, szükséged lesz egy képkészletre, amely tartalmazza az érzékelni kívánt objektumokat.
+A modell betanításához szükséged lesz egy képkészletre, amely tartalmazza a felismerni kívánt objektumokat.
 
-1. Gyűjts össze képeket, amelyek tartalmazzák az érzékelni kívánt objektumot. Legalább 15 képre lesz szükséged minden érzékelni kívánt objektumról, különböző szögekből és különböző fényviszonyok között, de minél több, annál jobb. Ez az objektumérzékelő a *Products on Shelves* domaint használja, ezért próbáld úgy elrendezni az objektumokat, mintha bolti polcon lennének. Szükséged lesz néhány képre a modell teszteléséhez is. Ha több objektumot érzékelsz, akkor olyan tesztképekre is szükséged lesz, amelyek tartalmazzák az összes objektumot.
+1. Gyűjts képeket a felismerni kívánt objektumról. Minden objektumról legalább 15 képre lesz szükséged, különböző szögekből és különböző fényviszonyok között; minél több, annál jobb. Ez az objektumfelismerő a *Products on shelves* domaint használja, ezért próbáld úgy elhelyezni az objektumokat, mintha egy üzlet polcán lennének. A modell teszteléséhez is szükséged lesz néhány képre. Ha egynél több objektumot is felismersz, legyen néhány tesztképed, amely az összes objektumot tartalmazza.
 
-    > 💁 A több különböző objektumot tartalmazó képek beleszámítanak a 15 képes minimumba az összes objektum esetében, amely a képen van.
+    > 💁 A több különböző objektumot tartalmazó képek mindegyik objektum esetében beleszámítanak a 15 képes minimumba.
 
-    A képeidnek png vagy jpeg formátumúnak kell lenniük, és 6 MB-nál kisebbeknek. Ha például iPhone-nal készíted őket, akkor lehet, hogy nagy felbontású HEIC képek lesznek, amelyeket konvertálni és esetleg kicsinyíteni kell. Minél több kép, annál jobb, és hasonló számú érett és éretlen képre lesz szükséged.
+    A képek legyenek PNG- vagy JPEG-formátumúak, és méretük ne haladja meg a 6 MB-ot. Ha például iPhone-nal készíted őket, nagy felbontású HEIC-képek lehetnek, ezért át kell alakítanod, és esetleg le is kell kicsinyítened őket. Minél több kép, annál jobb, és hasonló számú érett és éretlen gyümölcsöt ábrázoló képed legyen.
 
-    A modell termékek polcokon való érzékelésére van tervezve, ezért próbáld meg a tárgyakat polcokon fotózni.
+    A modell polcon lévő termékekhez készült, ezért próbáld a polcra helyezett objektumokról készíteni a fényképeket.
 
-    Találsz néhány példaképet, amelyeket használhatsz a [képek](../../../../../5-retail/lessons/1-train-stock-detector/images) mappában kesudióról és paradicsompüréről.
+    Példaképeket találsz a [images](../../../../../5-retail/lessons/1-train-stock-detector/images) mappában, amely kesudiót és paradicsompürét ábrázol; ezeket felhasználhatod.
 
-1. Kövesd a [Képek feltöltése és címkézése szakaszt a Microsoft dokumentációjában található Objektumérzékelő gyorsindításban](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), hogy feltöltsd a tréningképeidet. Hozz létre releváns címkéket az érzékelni kívánt objektumtípusok alapján.
+1. Kövesd a [Create an object detector quickstart útmutató Upload and tag images című részét a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) a betanítóképek feltöltéséhez. Hozz létre megfelelő címkéket a felismerni kívánt objektumtípusok alapján.
 
-    ![A feltöltési párbeszédablakok érett és éretlen banán képeinek feltöltésével](../../../../../translated_images/hu/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![A feltöltési párbeszédablakokban érett és éretlen banánt ábrázoló képek feltöltése látható](../../../../../translated_images/hu/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Amikor határoló dobozokat rajzolsz az objektumokhoz, tartsd őket szorosan az objektum körül. Időbe telhet az összes kép körvonalazása, de az eszköz érzékeli, hogy szerinte hol vannak a határoló dobozok, ami gyorsabbá teszi a folyamatot.
+    Az objektumok határolókereteinek megrajzolásakor szorosan kövesd az objektum körvonalát. Az összes kép körberajzolása eltarthat egy ideig, de az eszköz felismeri az általa határolókeretnek vélt területeket, így gyorsabban végezhetsz.
 
     ![Paradicsompüré címkézése](../../../../../translated_images/hu/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Ha több mint 15 képed van minden objektumhoz, akkor 15 után betaníthatod, majd használhatod a **Suggested tags** funkciót. Ez a betanított modellt használja az objektumok érzékelésére a címkézetlen képen. Ezután megerősítheted az érzékelt objektumokat, vagy elutasíthatod és újrarajzolhatod a határoló dobozokat. Ez rengeteg időt takaríthat meg.
+    > 💁 Ha objektumonként több mint 15 képed van, a 15 kép után betaníthatod a modellt, majd használhatod a **Javasolt címkék** funkciót. Ezzel a betanított modell felismeri az objektumokat a még meg nem címkézett képeken. Ezután megerősítheted a felismert objektumokat, vagy elutasíthatod őket, és újrarajzolhatod a határolókereteket. Ezzel sok *időt* takaríthatsz meg.
 
-1. Kövesd a [Detektor betanítása szakaszt a Microsoft dokumentációjában található Objektumérzékelő gyorsindításban](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector), hogy betanítsd az objektumérzékelőt a címkézett képeiden.
+1. Kövesd a [Create an object detector quickstart útmutató Train the detector című részét a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) az objektumfelismerő megcímkézett képeken történő betanításához.
 
-    A tréning típusának kiválasztásakor válaszd a **Quick Training** lehetőséget.
+    A rendszer felajánl néhány betanítási típust. Válaszd a **Quick Training**.
 
-Az objektumérzékelő ezután betanul. A tréning befejezéséhez néhány percre lesz szükség.
+lehetőséget. Ezután megkezdődik az objektumfelismerő betanítása, amely néhány percig tart.
 
-## Teszteld az objektumérzé
-[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Objektumfelismerő tesztelése
 
-## Áttekintés és önálló tanulás
+Miután az objektumfelismerőt betanítottad, új képekkel tesztelheted az objektumok felismerését.
 
-* Amikor betanítottad az objektumdetektorodat, láthattál *Precízió*, *Visszahívás* és *mAP* értékeket, amelyek az elkészített modellt értékelik. Olvass utána, hogy ezek az értékek mit jelentenek a [Microsoft dokumentációjában található Objektumdetektor értékelése szakaszban, a Gyorsindítás: Objektumdetektor létrehozása című részben](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Tudj meg többet az objektumfelismerésről a [Wikipedia Objektumfelismerés oldalán](https://wikipedia.org/wiki/Object_detection)
+### Feladat – objektumfelismerő tesztelése
 
-## Feladat
+1. Használd a **Quick Test** gombot tesztképek feltöltéséhez és az objektumfelismerés ellenőrzéséhez. A korábban készített tesztképeket használd, ne a betanításhoz használt képeket.
 
-[Domainok összehasonlítása](assignment.md)
+    ![3 felismert paradicsompüré-konzerv 38%, 35,5% és 34,6%-os valószínűséggel](../../../../../translated_images/hu/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+
+1. Próbáld ki az összes elérhető tesztképet, és figyeld meg a valószínűségi értékeket.
+
+## Objektumfelismerő újratanítása
+
+Az objektumfelismerő tesztelésekor előfordulhat, hogy az eredmények nem felelnek meg az elvárásaidnak, ahogy az előző projekt képosztályozóinál is. Az objektumfelismerő javítható azzal, ha újratanítod azokon a képeken, amelyeken hibázik.
+
+A gyors tesztelési lehetőséggel készített minden előrejelzéskor a rendszer elmenti a képet és az eredményeket. Ezeket a képeket felhasználhatod a modell újratanításához.
+
+1. Használd a **Predictions** lapot a teszteléshez használt képek megkereséséhez.
+
+1. Erősítsd meg a helyes felismeréseket, töröld a hibásakat, és add hozzá a hiányzó objektumokat.
+
+1. Tanítsd újra, majd teszteld ismét a modellt.
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+## 🚀 Kihívás
+
+Mi történne, ha hasonló kinézetű termékeken használnád az objektumfelismerőt, például azonos márkájú paradicsompüré- és daraboltparadicsom-konzervdobozokon?
+
+Ha vannak hasonló kinézetű termékeid, próbáld ki az objektumfelismerőt úgy, hogy képeket adsz hozzájuk.
+
+## Óra utáni kvíz
+
+[Óra utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+
+## Ismétlés és önálló tanulás
+
+* Az objektumfelismerő betanításakor valószínűleg láttad a *Precision*, *Recall*, és a *mAP* értékeket, amelyek a létrehozott modell teljesítményét mutatják. Olvass ezekről az értékekről a [Create an object detector quickstart útmutató Evaluate the detector című részében a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Az objektumfelismerésről bővebben a következő oldalon olvashatsz: [Objektumfelismerés – Wikipédia](https://wikipedia.org/wiki/Object_detection)
+
+## Feladat
+
+[Domainek összehasonlítása](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
