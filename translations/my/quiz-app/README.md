@@ -1,117 +1,64 @@
-# မေးခွန်းများ
+# မေးခွန်းစမ်းသပ်မှုများ
 
-ဒီမေးခွန်းများဟာ IoT for Beginners သင်ခန်းစာများအတွက် သင်ခန်းစာမတိုင်မီနှင့် သင်ခန်းစာပြီးနောက် မေးခွန်းများဖြစ်ပါတယ်။ https://aka.ms/iot-beginners မှာ Curriculum ကိုကြည့်နိုင်ပါတယ်။
+ဤအရာများသည် ဟောပြောပွဲမတိုင်မီနှင့် ဟောပြောပွဲအပြီး ဖြေဆိုရမည့် မေးခွန်းစမ်းသပ်မှုများဖြစ်ပြီး [IoT for Beginners](https://aka.ms/iot-beginners)အတွက် ဖြစ်သည်။ ဤအက်ပ်သည် ဖွံ့ဖြိုးရေးနှင့် ထုတ်လုပ်မှု build များအတွက် Vite ကို အသုံးပြုပြီး Vue 3၊ Vue Router 4 နှင့် Vue I18n 11 ကို သုံးထားသည်။
 
-## Project setup
+မေးခွန်းစမ်းသပ်မှုများ၏ မေးခွန်းများကို `src/assets/translations`မှ စုစည်းထားသည်။ မေးခွန်းများကို တည်းဖြတ်သည့်အခါ ရှိပြီးသား JSON ဖော်မတ်အတိုင်း ထိန်းသိမ်းပါ။ မေးခွန်းစာသားကို HTML သို့မဟုတ် ဘာသာပြန်စာသား expression များအဖြစ်မဟုတ်ဘဲ ရိုးရိုးစာသားအဖြစ် ပြသသည်။
 
+## ပရောဂျက် စတင်သတ်မှတ်ခြင်း
+
+ဤ `quiz-app` ဖိုင်တွဲမှ Node 22 line ရှိ Node.js 22.12 သို့မဟုတ် ၎င်းထက်အသစ်၊ သို့မဟုတ် Node 24 သို့မဟုတ် ၎င်းထက်အသစ်ကို ထည့်သွင်းပါ။ ထို့နောက် lockfile တွင် မှတ်တမ်းတင်ထားသော တိကျသည့်ဗားရှင်းများကို ထည့်သွင်းပါ-
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Development အတွက် Compiles နှင့် hot-reloads
+ဖွံ့ဖြိုးရေးဆာဗာကို စတင်ပြီးနောက်၊ terminal တွင် ပြထားသည့် localhost URL ကို ဖွင့်ပါ-
 
-```
+```sh
 npm run serve
 ```
 
-### Production အတွက် Compiles နှင့် minifies
+ဖွံ့ဖြိုးရေးဆာဗာသည် `127.0.0.1`တွင် ချိတ်ဆက်အသုံးပြုနိုင်သည်။ ၎င်းကို စက်တွင်းတွင်သာ ထားပါ။ ၎င်းသည် ထုတ်လုပ်ရေးဆာဗာမဟုတ်သည့်အပြင် အင်တာနက်သို့ ဖွင့်မထားသင့်ပါ။
 
-```
+## Build လုပ်ခြင်းနှင့် စစ်ဆေးခြင်း
+
+ထုတ်လုပ်မှုအတွက် static ဖိုင်များကို `dist`တွင် build လုပ်ပြီးနောက် ESLint ဖြင့် source ကို စစ်ဆေးပါ-
+
+```sh
 npm run build
-```
-
-### Files များကို Lints နှင့် fixes
-
-```
 npm run lint
 ```
 
-### Configuration ကို Customize လုပ်ခြင်း
+ထုတ်လုပ်မှု build ကို စက်တွင်းတွင် စမ်းသပ်ရန် `npm run preview`ကို လုပ်ဆောင်ပါ။ ဖွံ့ဖြိုးရေးနှင့် preview command နှစ်ခုလုံးကို စက်တွင်းတွင်သာ အသုံးပြုရသည်။
 
-[Configuration Reference](https://cli.vuejs.org/config/) ကိုကြည့်ပါ။
+ဘရောက်ဇာ regression စမ်းသပ်မှုများတွင် ပံ့ပိုးထားသော locale လေးမျိုးလုံး၊ မေးခွန်းစမ်းသပ်မှုအဖြေများနှင့် ပြီးဆုံးမှု၊ လမ်းညွှန်မှု၊ ပံ့ပိုးမထားသော locale ထည့်သွင်းမှုများကို စမ်းသပ်သည်။ အထက်ပါအတိုင်း မေးခွန်းစမ်းသပ်မှုအက်ပ်ကို build လုပ်ပြီးနောက်၊ စမ်းသပ်မှုဆိုင်ရာ dependencies နှင့် ဘရောက်ဇာကို ထည့်သွင်းရန်၊ ထို့နောက် စမ်းသပ်မှုများကို လုပ်ဆောင်ရန် repository ၏ root မှ ဤ command များကို လုပ်ဆောင်ပါ-
 
-Credit: ဒီ quiz app ရဲ့ original version ကို ဖန်တီးသူ https://github.com/arpan45/simple-quiz-vue ကို ကျေးဇူးတင်ပါတယ်။
-
-## Azure သို့ Deploy လုပ်ခြင်း
-
-ဒီအဆင့်ဆင့်လမ်းညွှန်ကို အသုံးပြုပြီး စတင်နိုင်ပါပြီ-
-
-1. GitHub Repository ကို Fork လုပ်ပါ  
-သင့် static web app code ကို GitHub repository မှာရှိအောင်လုပ်ပါ။ ဒီ repository ကို Fork လုပ်ပါ။
-
-2. Azure Static Web App တစ်ခု Create လုပ်ပါ  
-- [Azure account](http://azure.microsoft.com) တစ်ခု Create လုပ်ပါ  
-- [Azure portal](https://portal.azure.com) ကိုသွားပါ  
-- “Create a resource” ကိုနှိပ်ပြီး “Static Web App” ကို ရှာပါ။  
-- “Create” ကိုနှိပ်ပါ။
-
-3. Static Web App ကို Configure လုပ်ပါ  
-- Basics: Subscription: သင့် Azure subscription ကို ရွေးပါ။  
-- Resource Group: Resource group အသစ်တစ်ခု Create လုပ်ပါ၊ ဒါမှမဟုတ် ရှိပြီးသား Resource group ကို အသုံးပြုပါ။  
-- Name: သင့် static web app အတွက် နာမည်ပေးပါ။  
-- Region: သင့် user များနီးစပ်ရာ Region ကို ရွေးပါ။
-
-- #### Deployment Details:
-- Source: “GitHub” ကို ရွေးပါ။  
-- GitHub Account: Azure ကို သင့် GitHub account ကို access လုပ်ခွင့်ပေးပါ။  
-- Organization: သင့် GitHub organization ကို ရွေးပါ။  
-- Repository: သင့် static web app ရှိတဲ့ repository ကို ရွေးပါ။  
-- Branch: Deploy လုပ်ချင်တဲ့ branch ကို ရွေးပါ။
-
-- #### Build Details:
-- Build Presets: သင့် app ဖန်တီးထားတဲ့ framework ကို ရွေးပါ (ဥပမာ React, Angular, Vue, စသည်တို့)။  
-- App Location: သင့် app code ရှိတဲ့ folder ကို သတ်မှတ်ပါ (ဥပမာ / အကွက်မှာ root မှာရှိရင်)။  
-- API Location: API ရှိရင်၊ အဲဒီ location ကို သတ်မှတ်ပါ (optional)။  
-- Output Location: Build output ဖိုင်များ ရှိတဲ့ folder ကို သတ်မှတ်ပါ (ဥပမာ build သို့မဟုတ် dist)။
-
-4. Review နှင့် Create  
-သင့် settings များကို ပြန်လည်ကြည့်ရှုပြီး “Create” ကိုနှိပ်ပါ။ Azure သင့် resource များကို setup လုပ်ပြီး GitHub Actions workflow ကို သင့် repository မှာ Create လုပ်ပါမည်။
-
-5. GitHub Actions Workflow  
-Azure သင့် repository မှာ GitHub Actions workflow ဖိုင် (.github/workflows/azure-static-web-apps-<name>.yml) ကို အလိုအလျောက် Create လုပ်ပါမည်။ ဒီ workflow က build နှင့် deployment process ကို စီမံပါမည်။
-
-6. Deployment ကို Monitor လုပ်ပါ  
-GitHub repository ရဲ့ “Actions” tab ကိုသွားပါ။  
-Workflow တစ်ခု run ဖြစ်နေသည်ကို တွေ့ရပါမည်။ ဒီ workflow က သင့် static web app ကို Azure သို့ build နှင့် deploy လုပ်ပါမည်။  
-Workflow ပြီးဆုံးပြီးနောက် သင့် app ကို Azure URL မှာ live ဖြစ်နေပါမည်။
-
-### Example Workflow File
-
-GitHub Actions workflow ဖိုင်ရဲ့ ဥပမာကို အောက်မှာကြည့်နိုင်ပါတယ်-  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### အပိုဆောင်း Resources  
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Azure သို့ ဖြန့်ချိခြင်း
+
+၏ အကြောင်းအရာများကို `quiz-app/dist`ဖြန့်ချိပါ။ source tree သို့မဟုတ် development server ကို မဖြန့်ချိပါနှင့်။ [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)တွင် သင်၏ fork ကို ချိတ်ဆက်ပြီး အောက်ပါ build setting များကို အသုံးပြုပါ-
+
+| Setting | တန်ဖိုး |
+| --- | --- |
+| အက်ပ်တည်နေရာ | `quiz-app` |
+| API တည်နေရာ | ဗလာထားပါ |
+| Output တည်နေရာ | `dist` |
+| Node.js | က ပံ့ပိုးထားသော ဗားရှင်း `package.json` |
+
+Azure ကို deployment workflow ဖန်တီးခွင့်ပြုပြီး ၎င်း၏ deployment token ကို GitHub Actions secret အဖြစ် သိမ်းဆည်းပါ။ token ကို source code ထဲတွင် ဘယ်တော့မှ မထည့်ပါနှင့်။
+
+ပါဝင်သော `public/staticwebapp.config.json` သည် client-side လမ်းကြောင်းများကို `/quiz/1` သို့ ပြန်လည်ရေးသားပေးသည် `index.html`ဖြစ်သည့်အတွက် မေးခွန်းစမ်းသပ်မှု URL ကို refresh လုပ်သည့်အခါ မှန်ကန်စွာ အလုပ်လုပ်သည်။ အခြား static hosting ဝန်ဆောင်မှုများတွင်လည်း အလားတူ history fallback လိုအပ်သည်။ subdirectory တစ်ခုအောက်တွင် ဖြန့်ချိရန် Vite ၏ `base` ရွေးချယ်စရာကို `vite.config.mjs`တွင် သတ်မှတ်ပါ။ router သည် ထို base ကို အလိုအလျောက် အသုံးပြုသည်။
+
+ကျေးဇူးတင်လွှာ- အခြေခံထားသည်မှာ [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူရင်းဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

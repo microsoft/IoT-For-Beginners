@@ -1,89 +1,117 @@
 # Raspberry Pi trikčių šalinimo vadovas
 
-Šiame vadove pateikiami sprendimai dažniausiai pasitaikančioms problemoms, susiduriant su IoT projektais Raspberry Pi įrenginiuose.  
-Jis skirtas pradedantiesiems, kurie seka IoT-For-Beginners mokymo programą, tačiau taip pat yra naudingas bendram Pi vystymui.
+Šiame vadove pateikiami dažniausių problemų, kylančių vykdant IoT projektus Raspberry Pi įrenginiuose, sprendimai.  
+Jis skirtas pradedantiesiems, kurie mokosi pagal IoT-For-Beginners mokymo programą, tačiau pravers ir kuriant įvairias programas Pi įrenginiams.
 
 ---
 
 ## 1. Diegimo ir priklausomybių klaidos
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Tai nutinka, kai reikalingi Python moduliai nėra įdiegti.
+Taip nutinka, kai neįdiegti reikalingi Python moduliai.
 
-**Sprendimas**
+**Sprendimas:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Permission denied vykdant scenarijus
+Dažnai taip nutinka bandant pasiekti GPIO, I2C arba sistemos aparatinę įrangą be padidintų teisių.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Greitas sprendimas:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Rekomenduojamas sprendimas (leidžia išvengti `sudo` kiekvieną kartą):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI neveikia
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Pridėkite naudotoją prie GPIO grupės:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI įrenginiai neaptinkami
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Įjunkite sąsajas:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Sąsajos parinktys**
+   
+   → **Įjungti I2C** / **Įjungti SPI**
+2. Patikrinkite, ar rodomas I2C įrenginys:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Vaizdo problemos
+❗ Kamera neaptinkama arba nepavyksta jos paleisti
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Įjunkite kameros sąsają:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Sąsajos parinktys** → **Kamera** → **Įjungti**
+2. Iš naujo paleiskite sistemą:
+   ```bash
+   sudo reboot
+   ```
+3. Patikrinkite, ar kamera matoma:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Ryšio problemos
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Problema                          | Sprendimas                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Atsisakoma SSH ryšio           | `sudo raspi-config → Interface Options → SSH` |
+| Įrenginys nerodomas tinkle    | Patikrinkite IP naudodami: `hostname -I`                 |
+| Lėtas Wi-Fi / nestabilus ryšys | Rinkitės 2,4 GHz dažnių juostą, atnaujinkite OS                |
+| Nepavyksta pasiekti Pi be monitoriaus ir klaviatūros     | Pridėkite `ssh` failą į įkrovos skaidinį              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Našumo problemos
 
-Close unused applications
+### ❗ Raspberry Pi veikia lėtai / stringa
 
-Reduce background services
+Uždarykite nenaudojamas programas
 
-Use Lite OS if no desktop needed
+Sumažinkite foninių tarnybų skaičių
 
-Ensure sufficient power supply (5V/3A or better)
+Jei nereikia darbalaukio, naudokite Lite OS
 
-Check CPU load:
-top
-htop
+Įsitikinkite, kad maitinimo šaltinis pakankamai galingas (5 V/3 A ar daugiau)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Procesoriaus / atminties apkrova:** 
+  ```bash
+  top
+  htop
+  ```
+* **Saugyklos problemos:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Esant kritinei informacijai rekomenduojamas profesionalus žmogaus vertimas. Mes neprisiimame atsakomybės už bet kokius nesusipratimus ar neteisingus interpretavimus, kylančius naudojant šį vertimą.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
