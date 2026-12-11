@@ -1,89 +1,117 @@
 # دليل استكشاف أخطاء Raspberry Pi وإصلاحها
 
-يوفر هذا الدليل حلولًا للمشاكل الشائعة التي تواجهها أثناء تشغيل مشاريع إنترنت الأشياء على أجهزة Raspberry Pi.  
-تم تصميمه للمبتدئين الذين يتبعون منهج IoT-For-Beginners، ولكنه مفيد أيضًا لتطوير Pi بشكل عام.
+يقدم هذا الدليل حلولًا للمشكلات الشائعة التي تواجه تشغيل مشاريع إنترنت الأشياء على أجهزة Raspberry Pi.  
+صُمم هذا الدليل للمبتدئين الذين يتبعون منهج IoT-For-Beginners، لكنه مفيد أيضًا لتطوير المشاريع عمومًا على Pi.
 
 ---
 
-## 1. أخطاء التثبيت والاعتماديات
+## 1. أخطاء التثبيت والتبعيات
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-يحدث هذا عندما لا يتم تثبيت وحدات Python المطلوبة.
+يحدث هذا عندما لا تكون وحدات Python المطلوبة مثبتة.
 
-**إصلاح**
+**الحل:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ تم رفض الإذن عند تشغيل البرامج النصية
+غالبًا ما يحدث ذلك عند الوصول إلى GPIO أو I2C أو أجهزة النظام دون امتيازات مرتفعة.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**حل سريع:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**الحل الموصى به (يتجنب استخدام `sudo` في كل مرة):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI لا يعمل
+
+### ❗ `RuntimeError: No access to GPIO`
+
+أضف المستخدم إلى مجموعة GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ أجهزة I2C / لم يتم اكتشاف أجهزة SPI
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. فعّل الواجهات:
+   ```bash
+   sudo raspi-config
+   ```
+   → **خيارات الواجهة**
+   
+   → **فعّل I2C** / **فعّل SPI**
+2. تحقق مما إذا كان جهاز I2C يظهر:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. الكاميرا / مشكلات الفيديو
+❗ لم يتم اكتشاف الكاميرا أو فشل تشغيلها
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. فعّل واجهة الكاميرا:
+   ```bash
+   sudo raspi-config
+   ```
+   → **خيارات الواجهة** → **الكاميرا** → **تفعيل**
+2. أعِد تشغيل النظام:
+   ```bash
+   sudo reboot
+   ```
+3. تحقق مما إذا كانت الكاميرا ظاهرة:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / مشكلات الاتصال
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| المشكلة                          | الحل                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| تم رفض اتصال SSH           | `sudo raspi-config → Interface Options → SSH` |
+| الجهاز غير ظاهر على الشبكة    | تحقق من عنوان IP باستخدام: `hostname -I`                 |
+| بطء Wi-Fi / اتصال غير مستقر | فضّل نطاق 2.4 GHz، وحدّث نظام التشغيل                |
+| تعذّر الوصول إلى Pi دون شاشة أو أجهزة طرفية     | أضف `ssh` إلى قسم الإقلاع              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. مشكلات الأداء
 
-Close unused applications
+### ❗ يعمل Raspberry Pi ببطء / متأخر الاستجابة
 
-Reduce background services
+أغلق التطبيقات غير المستخدمة
 
-Use Lite OS if no desktop needed
+قلّل خدمات الخلفية
 
-Ensure sufficient power supply (5V/3A or better)
+استخدم Lite OS إذا لم تكن بحاجة إلى سطح مكتب
 
-Check CPU load:
-top
-htop
+تأكد من كفاية مصدر الطاقة (5V/3A أو أكثر)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **تحقق من استخدام وحدة المعالجة المركزية / استخدام الذاكرة:** 
+  ```bash
+  top
+  htop
+  ```
+* **مشكلات التخزين:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**تنويه**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). على الرغم من سعينا لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر المعتمد. للحصول على معلومات هامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تحريف ناتج عن استخدام هذه الترجمة.
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,117 +1,64 @@
 # Quizze
 
-Diese Quizze sind die Vor- und Nachbereitungsquizze für das IoT für Anfänger-Curriculum unter https://aka.ms/iot-beginners
+Dies sind die Quizze vor und nach den Vorlesungen zu [IoT für Anfänger](https://aka.ms/iot-beginners). Die App verwendet Vue 3, Vue Router 4 und Vue I18n 11 sowie Vite für Entwicklungs- und Produktions-Builds.
 
-## Projektsetup
+Quizfragen werden aus `src/assets/translations`. Behalte beim Bearbeiten der Fragen ihr bestehendes JSON-Format bei; Fragetexte werden als Klartext angezeigt, nicht als HTML oder Ausdrücke für Übersetzungsnachrichten.
 
+## Projekteinrichtung
+
+Installiere Node.js 22.12 oder höher aus der Node-22-Reihe oder Node 24 oder höher. Wechsle vom `quiz-app` Ordner aus und installiere die im Lockfile aufgezeichneten exakten Versionen:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompiliert und lädt für die Entwicklung neu
+Starte den Entwicklungsserver und öffne dann die in deinem Terminal ausgegebene localhost-URL:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompiliert und minimiert für die Produktion
+Der Entwicklungsserver bindet sich an `127.0.0.1`. Lass ihn lokal: Er ist kein Produktionsserver und sollte nicht dem Internet ausgesetzt werden.
 
-```
+## Build und Prüfung
+
+Erstelle statische Produktionsdateien in `dist`und prüfe anschließend den Quellcode mit ESLint:
+
+```sh
 npm run build
-```
-
-### Überprüft und behebt Dateien
-
-```
 npm run lint
 ```
 
-### Konfiguration anpassen
+Um den Produktions-Build lokal auszuprobieren, führe `npm run preview`aus. Sowohl die Entwicklungs- als auch die Vorschau-Befehle sind ausschließlich für die lokale Verwendung vorgesehen.
 
-Siehe [Konfigurationsreferenz](https://cli.vuejs.org/config/).
+Browser-Regressionstests decken alle vier unterstützten Gebietsschemata, Quizantworten und den Abschluss des Quiz, die Navigation sowie nicht unterstützte Gebietsschema-Eingaben ab. Nachdem du die Quiz-App oben erstellt hast, führe diese Befehle im Stammverzeichnis des Repositorys aus, um die Testabhängigkeiten und den Browser zu installieren und anschließend die Tests auszuführen:
 
-Credits: Dank an die ursprüngliche Version dieser Quiz-App: https://github.com/arpan45/simple-quiz-vue
-
-
-## Deployment auf Azure
-
-Hier ist eine Schritt-für-Schritt-Anleitung, um Ihnen den Einstieg zu erleichtern:
-
-1. Forken Sie ein GitHub-Repository  
-Stellen Sie sicher, dass der Code Ihrer statischen Web-App in Ihrem GitHub-Repository ist. Forken Sie dieses Repository.
-
-2. Erstellen Sie eine Azure Static Web App  
-- Erstellen Sie ein [Azure-Konto](http://azure.microsoft.com)  
-- Gehen Sie zum [Azure-Portal](https://portal.azure.com)  
-- Klicken Sie auf „Ressource erstellen“ und suchen Sie nach „Static Web App“.  
-- Klicken Sie auf „Erstellen“.  
-
-3. Konfigurieren Sie die Static Web App  
-- Grundlagen:  
-  - Abonnement: Wählen Sie Ihr Azure-Abonnement aus.  
-  - Ressourcengruppe: Erstellen Sie eine neue Ressourcengruppe oder verwenden Sie eine bestehende.  
-  - Name: Geben Sie Ihrer statischen Web-App einen Namen.  
-  - Region: Wählen Sie die Region, die Ihren Nutzern am nächsten liegt.  
-
-- #### Deployment-Details:  
-  - Quelle: Wählen Sie „GitHub“.  
-  - GitHub-Konto: Autorisieren Sie Azure, auf Ihr GitHub-Konto zuzugreifen.  
-  - Organisation: Wählen Sie Ihre GitHub-Organisation aus.  
-  - Repository: Wählen Sie das Repository, das Ihre statische Web-App enthält.  
-  - Branch: Wählen Sie den Branch, von dem Sie deployen möchten.  
-
-- #### Build-Details:  
-  - Build-Voreinstellungen: Wählen Sie das Framework, mit dem Ihre App erstellt wurde (z. B. React, Angular, Vue usw.).  
-  - App-Standort: Geben Sie den Ordner an, der Ihren App-Code enthält (z. B. /, wenn er im Root liegt).  
-  - API-Standort: Falls Sie eine API haben, geben Sie deren Standort an (optional).  
-  - Ausgabe-Standort: Geben Sie den Ordner an, in dem die Build-Ausgabe generiert wird (z. B. build oder dist).  
-
-4. Überprüfen und Erstellen  
-Überprüfen Sie Ihre Einstellungen und klicken Sie auf „Erstellen“. Azure wird die notwendigen Ressourcen einrichten und einen GitHub Actions-Workflow in Ihrem Repository erstellen.
-
-5. GitHub Actions Workflow  
-Azure erstellt automatisch eine GitHub Actions-Workflow-Datei in Ihrem Repository (.github/workflows/azure-static-web-apps-<name>.yml). Dieser Workflow übernimmt den Build- und Deployment-Prozess.
-
-6. Überwachen Sie das Deployment  
-Gehen Sie zum Tab „Actions“ in Ihrem GitHub-Repository.  
-Sie sollten einen laufenden Workflow sehen. Dieser Workflow wird Ihre statische Web-App auf Azure erstellen und deployen.  
-Sobald der Workflow abgeschlossen ist, ist Ihre App unter der bereitgestellten Azure-URL live.
-
-### Beispiel-Workflow-Datei
-
-Hier ist ein Beispiel, wie die GitHub Actions-Workflow-Datei aussehen könnte:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Zusätzliche Ressourcen  
-- [Azure Static Web Apps Dokumentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Dokumentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Bereitstellung in Azure
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+Stelle den Inhalt von `quiz-app/dist`bereit, nicht den Quellcodebaum oder den Entwicklungsserver. Verbinde in [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)deinen Fork und verwende diese Build-Einstellungen:
+
+| Einstellung | Wert |
+| --- | --- |
+| App-Speicherort | `quiz-app` |
+| API-Speicherort | Leer lassen |
+| Ausgabespeicherort | `dist` |
+| Node.js | Eine von `package.json` |
+
+Azure unterstützte Version
+
+Die enthaltene `public/staticwebapp.config.json` schreibt clientseitige Routen wie `/quiz/1` um in `index.html`, sodass das Aktualisieren einer Quiz-URL funktioniert. Andere statische Hosts benötigen denselben Fallback für den Browserverlauf. Um die App in einem Unterverzeichnis bereitzustellen, setze Vites `base` Option in `vite.config.mjs`; der Router verwendet diese Basis automatisch.
+
+Danksagung: Basierend auf [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
 # Руководство по устранению неполадок Raspberry Pi
 
-Это руководство содержит решения распространённых проблем, возникающих при работе с IoT-проектами на устройствах Raspberry Pi.  
-Оно предназначено для новичков, следящих за учебным курсом IoT-For-Beginners, но также полезно для общего развития на платформе Pi.
+В этом руководстве приведены решения распространённых проблем, возникающих при запуске проектов IoT на устройствах Raspberry Pi.  
+Оно предназначено для начинающих, проходящих учебную программу IoT-For-Beginners, но также пригодится для разработки на Pi в целом.
 
 ---
 
 ## 1. Ошибки установки и зависимостей
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Это происходит, когда необходимые модули Python не установлены.
+Это происходит, если необходимые модули Python не установлены.
 
-**Исправление**
+**Решение:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Отказано в доступе при запуске скриптов
+Часто это происходит при обращении к GPIO, I2C или системному оборудованию без повышенных привилегий.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Быстрое решение:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Рекомендуемое решение (позволяет не использовать `sudo` каждый раз):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI не работает
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Добавьте пользователя в группу GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ Устройства / I2C и SPI не обнаружены
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Включите интерфейсы:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Параметры интерфейсов**
+   
+   → **Включить I2C** / **Включить SPI**
+2. Проверьте, отображается ли устройство I2C:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Камера / Проблемы с видео
+❗ Камера не обнаружена или не запускается
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Включите интерфейс камеры:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Параметры интерфейсов** → **Камера** → **Включить**
+2. Перезагрузите систему:
+   ```bash
+   sudo reboot
+   ```
+3. Проверьте, видна ли камера:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Проблемы с подключением
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Проблема                          | Решение                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| В подключении по SSH отказано           | `sudo raspi-config → Interface Options → SSH` |
+| Устройство не отображается в сети    | Проверьте IP-адрес с помощью: `hostname -I`                 |
+| Медленный Wi-Fi / нестабильное соединение | Предпочтительно использовать диапазон 2,4 ГГц, обновить ОС                |
+| Не удаётся получить доступ к Pi без монитора и клавиатуры     | Добавьте `ssh` файл в загрузочный раздел              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Проблемы с производительностью
 
-Close unused applications
+### ❗ Raspberry Pi работает медленно / тормозит
 
-Reduce background services
+Закройте неиспользуемые приложения
 
-Use Lite OS if no desktop needed
+Сократите количество фоновых служб
 
-Ensure sufficient power supply (5V/3A or better)
+Используйте Lite OS, если графический рабочий стол не нужен
 
-Check CPU load:
-top
-htop
+Убедитесь, что источник питания обеспечивает достаточную мощность (5 В/3 А или выше)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Проверьте загрузку процессора / и памяти:** 
+  ```bash
+  top
+  htop
+  ```
+* **Проблемы с хранилищем данных:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Отказ от ответственности**:  
-Этот документ был переведен с помощью службы автоматического перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия обеспечивать точность, имейте в виду, что автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на исходном языке считается авторитетным источником. Для критически важной информации рекомендуется профессиональный перевод человеком. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования данного перевода.
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
