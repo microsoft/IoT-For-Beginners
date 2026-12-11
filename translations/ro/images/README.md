@@ -1,12 +1,14 @@
 # Imagini
 
-Imaginile din folderul [icons](../../../images/icons) provin de la [Noun Project](https://thenounproject.com) și necesită atribuirea corespunzătoare. Fiecare imagine specifică atribuirea necesară. Aceste imagini ar trebui utilizate pentru orice diagramă care are nevoie de ele, pentru a menține consistența vizuală.
+Unele diagrame folosesc pictograme de la [Noun Project](https://thenounproject.com). Creatorii și creditele lor sunt menționate în [Atribuiri pentru imagini](../attributions.md). Nu există un folder separat numit `icons` în acest depozit; folosiți documentul existent [Diagrams.sketch](../../../images/Diagrams.sketch) ca punct de plecare pentru imagini consecvente și păstrați creditele necesare atunci când reutilizați o pictogramă.
 
-Fișierul [Diagrams.sketch](../../../images/Diagrams.sketch) este un document [Sketch](https://www.sketch.com) care conține toate diagramele utilizate în lecții și proiecte. Dacă participați la o traducere, vă rugăm să traduceți și acestea fie prin copierea și actualizarea documentului, fie prin furnizarea unei liste cu cuvintele pe care trebuie să le traduceți, sub forma unei probleme pe GitHub.
+Fișierul [Diagrams.sketch](../../../images/Diagrams.sketch) este un document [Sketch](https://www.sketch.com) care conține toate diagramele folosite în lecții și proiecte. Dacă participați la o traducere, vă rugăm să le traduceți și pe acestea, fie copiind și actualizând documentul, fie furnizând o listă cu termenii pe care doriți să îi traduceți într-o problemă GitHub.
 
-Restul imaginilor sunt utilizate pe parcursul lecțiilor și proiectelor.
+Restul imaginilor sunt folosite în lecții și proiecte.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

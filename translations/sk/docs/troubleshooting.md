@@ -1,89 +1,117 @@
-# Príručka riešenia problémov Raspberry Pi
+# Sprievodca riešením problémov s Raspberry Pi
 
-Táto príručka poskytuje riešenia bežných problémov, ktoré sa vyskytujú pri prevádzke IoT projektov na zariadeniach Raspberry Pi.  
-Je určená pre začiatočníkov sledujúcich kurz IoT-For-Beginners, ale je užitočná aj pre všeobecnú prácu s Pi.
+Táto príručka ponúka riešenia bežných problémov, ktoré sa vyskytujú pri spúšťaní projektov IoT na zariadeniach Raspberry Pi.  
+Je určená začiatočníkom, ktorí postupujú podľa učebných osnov IoT-For-Beginners, no hodí sa aj na všeobecný vývoj pre Pi.
 
 ---
 
-## 1. Inštalácia a chyby závislostí
+## 1. Chyby pri inštalácii a závislostiach
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Toto sa stáva, keď nie sú nainštalované potrebné Python moduly.
+K tomu dochádza, keď nie sú nainštalované požadované moduly Pythonu.
 
-**Oprava**
+**Riešenie:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### Nedostatočné oprávnenie pri spúšťaní skriptov
+Často je to spôsobené prístupom ku GPIO, I2C alebo systémovému hardvéru bez zvýšených oprávnení.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Rýchle riešenie:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Odporúčané riešenie (vyhne sa používaniu `sudo` zakaždým):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI nefunguje
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Pridajte používateľa do skupiny GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / Zariadenia SPI sa nenašli
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Povoliť rozhrania:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Možnosti rozhrania**
+   
+   → **Povoliť I2C** / **Povoliť SPI**
+2. Skontrolujte, či sa zariadenie I2C zobrazuje:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Problémy s videom
+Kamera sa nerozpoznala alebo sa nepodarilo spustiť
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Povoliť rozhranie kamery:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Možnosti rozhrania** → **Kamera** → **Povoliť**
+2. Reštartujte systém:
+   ```bash
+   sudo reboot
+   ```
+3. Skontrolujte, či je kamera viditeľná:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Problémy s pripojením
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Problém                          | Riešenie                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Pripojenie SSH bolo odmietnuté           | `sudo raspi-config → Interface Options → SSH` |
+| Zariadenie sa nezobrazuje v sieti    | Skontrolujte IP adresu pomocou: `hostname -I`                 |
+| Pomalé Wi-Fi / nestabilné pripojenie | Uprednostnite pásmo 2,4 GHz, aktualizujte OS                |
+| Nemožno pristupovať k Pi bez monitora a klávesnice     | Pridajte `ssh` súbor do zavádzacej oblasti              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Problémy s výkonom
 
-Close unused applications
+### Raspberry Pi beží pomaly / má oneskorenú odozvu
 
-Reduce background services
+Zatvorte nepoužívané aplikácie
 
-Use Lite OS if no desktop needed
+Obmedzte služby na pozadí
 
-Ensure sufficient power supply (5V/3A or better)
+Použite Lite OS, ak nepotrebujete grafické prostredie
 
-Check CPU load:
-top
-htop
+Zabezpečte dostatočný napájací zdroj (5 V/3 A alebo viac)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Skontrolujte zaťaženie CPU / pamäte:** 
+  ```bash
+  top
+  htop
+  ```
+* **Problémy s úložiskom:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, berte prosím na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Považujte originálny dokument v jeho pôvodnom jazyku za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
