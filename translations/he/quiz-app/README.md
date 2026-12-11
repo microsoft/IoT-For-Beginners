@@ -1,118 +1,64 @@
 # חידונים
 
-החידונים האלו הם החידונים שלפני ואחרי ההרצאות בתוכנית הלימודים "IoT למתחילים" בכתובת https://aka.ms/iot-beginners
+אלה החידונים שלפני ההרצאה ואחריה עבור [IoT למתחילים](https://aka.ms/iot-beginners). האפליקציה משתמשת ב-Vue 3, ב-Vue Router 4 וב-Vue I18n 11, ו-Vite משמש לפיתוח ולבניית גרסאות ייצור.
+
+שאלות החידון נארזות מתוך `src/assets/translations`. בעת עריכת שאלות, יש לשמור על פורמט ה-JSON הקיים שלהן; טקסט השאלות מוצג כטקסט פשוט, ולא כ-HTML או כביטויי הודעות תרגום.
 
 ## הגדרת הפרויקט
 
-```
-npm install
+התקינו את Node.js 22.12 או גרסה חדשה יותר בסדרת Node 22, או את Node 24 או גרסה חדשה יותר. מתוך תיקיית `quiz-app` התקינו את הגרסאות המדויקות הרשומות בקובץ הנעילה:
+
+```sh
+npm ci
 ```
 
-### קומפילציה וטעינה מחדש בזמן פיתוח
+הפעילו את שרת הפיתוח, ואז פתחו את כתובת localhost שמופיעה במסוף:
 
-```
+```sh
 npm run serve
 ```
 
-### קומפילציה ומזעור עבור ייצור
+שרת הפיתוח מאזין בכתובת `127.0.0.1`. השאירו אותו מקומי: הוא אינו שרת ייצור ואין לחשוף אותו לאינטרנט.
 
-```
+## בנייה ובדיקות
+
+בנו קובצי ייצור סטטיים בתוך `dist`, ואז בדקו את קוד המקור באמצעות ESLint:
+
+```sh
 npm run build
-```
-
-### בדיקת קוד ותיקון קבצים
-
-```
 npm run lint
 ```
 
-### התאמה אישית של ההגדרות
+כדי לנסות את גרסת הייצור באופן מקומי, הריצו `npm run preview`. גם פקודות הפיתוח וגם פקודות התצוגה המקדימה מיועדות לשימוש מקומי בלבד.
 
-ראו [הפניה להגדרות](https://cli.vuejs.org/config/).
+בדיקות הרגרסיה בדפדפן מכסות את כל ארבעת האזורים הנתמכים, את התשובות לחידון ואת השלמתו, את הניווט ואת הקלט של אזורים שאינם נתמכים. לאחר בניית אפליקציית החידון לעיל, הריצו את הפקודות האלה משורש המאגר כדי להתקין את תלויות הבדיקה ואת הדפדפן, ואז הריצו את הבדיקות:
 
-קרדיטים: תודה לגרסה המקורית של אפליקציית החידונים הזו: https://github.com/arpan45/simple-quiz-vue
-
-## פריסה ל-Azure
-
-להלן מדריך שלב-אחר-שלב שיעזור לכם להתחיל:
-
-1. שיבוט מאגר GitHub  
-ודאו שקוד האפליקציה הסטטית שלכם נמצא במאגר ה-GitHub שלכם. שיבטו את המאגר הזה.
-
-2. יצירת אפליקציה סטטית ב-Azure  
-- צרו [חשבון Azure](http://azure.microsoft.com)  
-- היכנסו ל-[פורטל Azure](https://portal.azure.com)  
-- לחצו על "Create a resource" וחפשו "Static Web App".  
-- לחצו על "Create".  
-
-3. הגדרת האפליקציה הסטטית  
-- #### פרטים בסיסיים:  
-  - Subscription: בחרו את המנוי שלכם ב-Azure.  
-  - Resource Group: צרו קבוצת משאבים חדשה או השתמשו בקיימת.  
-  - Name: תנו שם לאפליקציה הסטטית שלכם.  
-  - Region: בחרו את האזור הקרוב ביותר למשתמשים שלכם.  
-
-- #### פרטי פריסה:  
-  - Source: בחרו "GitHub".  
-  - GitHub Account: אשרו ל-Azure גישה לחשבון ה-GitHub שלכם.  
-  - Organization: בחרו את הארגון שלכם ב-GitHub.  
-  - Repository: בחרו את המאגר שמכיל את קוד האפליקציה הסטטית שלכם.  
-  - Branch: בחרו את הענף שממנו תרצו לפרוס.  
-
-- #### פרטי בנייה:  
-  - Build Presets: בחרו את המסגרת שבה האפליקציה שלכם נבנתה (לדוגמה, React, Angular, Vue וכו').  
-  - App Location: ציינו את התיקייה שמכילה את קוד האפליקציה שלכם (לדוגמה, / אם היא נמצאת בשורש).  
-  - API Location: אם יש לכם API, ציינו את מיקומו (אופציונלי).  
-  - Output Location: ציינו את התיקייה שבה נוצר פלט הבנייה (לדוגמה, build או dist).  
-
-4. סקירה ויצירה  
-עברו על ההגדרות ולחצו "Create". Azure יגדיר את המשאבים הנדרשים וייצור קובץ GitHub Actions במאגר שלכם.
-
-5. קובץ GitHub Actions  
-Azure ייצור אוטומטית קובץ GitHub Actions במאגר שלכם (.github/workflows/azure-static-web-apps-<name>.yml). קובץ זה יטפל בתהליך הבנייה והפריסה.
-
-6. מעקב אחר הפריסה  
-עברו ללשונית "Actions" במאגר ה-GitHub שלכם.  
-תוכלו לראות תהליך עבודה רץ. תהליך זה יבנה ויפרס את האפליקציה הסטטית שלכם ל-Azure.  
-לאחר סיום התהליך, האפליקציה שלכם תהיה זמינה בכתובת ה-URL שסופקה על ידי Azure.
-
-### דוגמה לקובץ תהליך עבודה
-
-להלן דוגמה לאיך קובץ GitHub Actions עשוי להיראות:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### משאבים נוספים  
-- [תיעוד אפליקציות סטטיות ב-Azure](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [תיעוד GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## פריסה ב-Azure
+
+פרסו את התוכן של `quiz-app/dist`, ולא את עץ המקור או את שרת הפיתוח. ב- [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), חברו את ה-fork שלכם והשתמשו בהגדרות הבנייה הבאות:
+
+| הגדרה | ערך |
+| --- | --- |
+| מיקום האפליקציה | `quiz-app` |
+| מיקום ה-API | השאירו ריק |
+| מיקום הפלט | `dist` |
+| Node.js | גרסה נתמכת של `package.json` |
+
+אפשרו ל-Azure ליצור את תהליך העבודה לפריסה ושמרו את אסימון הפריסה שלו כסוד ב-GitHub Actions. לעולם אל תכניסו את האסימון לקוד המקור.
+
+הקובץ המצורף `public/staticwebapp.config.json` משכתב נתיבים בצד הלקוח, כגון `/quiz/1` אל `index.html`, כך שרענון של כתובת חידון פועל. מארחי אתרים סטטיים אחרים זקוקים לאותה הפניה לנתיבים לא מוכרים. כדי לפרוס מתחת לתת-ספרייה, הגדירו את האפשרות `base` של Vite בתוך `vite.config.mjs`; הנתב משתמש בבסיס הזה באופן אוטומטי.
+
+תודות: מבוסס על [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

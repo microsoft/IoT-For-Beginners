@@ -1,118 +1,64 @@
-# Câu hỏi trắc nghiệm
+# Bài trắc nghiệm
 
-Các câu hỏi trắc nghiệm này là bài kiểm tra trước và sau bài giảng trong chương trình học IoT for Beginners tại https://aka.ms/iot-beginners
+Đây là các bài trắc nghiệm trước và sau bài giảng dành cho [IoT for Beginners](https://aka.ms/iot-beginners). Ứng dụng sử dụng Vue 3, Vue Router 4 và Vue I18n 11, với Vite để phát triển và tạo bản dựng production.
 
-## Cài đặt dự án
+Các câu hỏi trắc nghiệm được đóng gói từ `src/assets/translations`. Hãy giữ nguyên định dạng JSON hiện có khi chỉnh sửa câu hỏi; văn bản câu hỏi được hiển thị dưới dạng văn bản thuần, không phải HTML hay biểu thức thông điệp dịch.
 
+## Thiết lập dự án
+
+Cài đặt Node.js 22.12 trở lên trong dòng Node 22, hoặc Node 24 trở lên. Từ thư mục `quiz-app` , hãy cài đặt chính xác các phiên bản được ghi trong tệp lock:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Biên dịch và tải lại nhanh cho phát triển
+Khởi động máy chủ phát triển, sau đó mở URL localhost được in trong terminal:
 
-```
+```sh
 npm run serve
 ```
 
-### Biên dịch và tối ưu hóa cho sản xuất
+Máy chủ phát triển liên kết với `127.0.0.1`. Hãy giữ máy chủ chạy cục bộ: đây không phải máy chủ production và không nên để máy chủ truy cập được từ Internet.
 
-```
+## Tạo bản dựng và kiểm tra
+
+Tạo các tệp production tĩnh trong `dist`, sau đó kiểm tra mã nguồn bằng ESLint:
+
+```sh
 npm run build
-```
-
-### Kiểm tra và sửa lỗi tệp
-
-```
 npm run lint
 ```
 
-### Tùy chỉnh cấu hình
+Để chạy thử bản dựng production trên máy cục bộ, hãy chạy `npm run preview`. Cả lệnh phát triển lẫn lệnh xem trước đều chỉ chạy cục bộ.
 
-Xem [Tham khảo cấu hình](https://cli.vuejs.org/config/).
+Các bài kiểm thử hồi quy trên trình duyệt bao quát cả bốn ngôn ngữ được hỗ trợ, câu trả lời và quá trình hoàn thành bài trắc nghiệm, điều hướng cũng như dữ liệu đầu vào ngôn ngữ không được hỗ trợ. Sau khi tạo bản dựng ứng dụng trắc nghiệm ở trên, hãy chạy các lệnh sau từ thư mục gốc của kho lưu trữ để cài đặt các phần phụ thuộc và trình duyệt dùng cho kiểm thử, rồi chạy các bài kiểm thử:
 
-Cảm ơn: Cảm ơn phiên bản gốc của ứng dụng câu hỏi này: https://github.com/arpan45/simple-quiz-vue
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## Triển khai lên Azure
 
-Dưới đây là hướng dẫn từng bước để giúp bạn bắt đầu:
+Triển khai nội dung của `quiz-app/dist`, không phải cây mã nguồn hay máy chủ phát triển. Trong [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), hãy kết nối bản fork của bạn và sử dụng các thiết lập bản dựng sau:
 
-1. Fork một kho lưu trữ GitHub  
-Đảm bảo mã ứng dụng web tĩnh của bạn nằm trong kho lưu trữ GitHub. Fork kho lưu trữ này.
+| Thiết lập | Giá trị |
+| --- | --- |
+| Vị trí ứng dụng | `quiz-app` |
+| Vị trí API | Để trống |
+| Vị trí đầu ra | `dist` |
+| Node.js | Phiên bản được hỗ trợ bởi `package.json` |
 
-2. Tạo một Azure Static Web App  
-- Tạo một [tài khoản Azure](http://azure.microsoft.com)  
-- Truy cập [cổng Azure](https://portal.azure.com)  
-- Nhấp vào “Create a resource” và tìm kiếm “Static Web App”.  
-- Nhấp vào “Create”.
+Hãy để Azure tạo quy trình triển khai và lưu mã thông báo triển khai dưới dạng bí mật của GitHub Actions. Không bao giờ đưa mã thông báo vào mã nguồn.
 
-3. Cấu hình Static Web App  
-- Cơ bản:  
-  - Subscription: Chọn gói đăng ký Azure của bạn.  
-  - Resource Group: Tạo một nhóm tài nguyên mới hoặc sử dụng nhóm hiện có.  
-  - Name: Đặt tên cho ứng dụng web tĩnh của bạn.  
-  - Region: Chọn khu vực gần người dùng của bạn nhất.
+Tệp `public/staticwebapp.config.json` đi kèm sẽ viết lại các tuyến phía máy khách như `/quiz/1` thành `index.html`, nhờ đó việc làm mới URL bài trắc nghiệm vẫn hoạt động. Các dịch vụ lưu trữ tĩnh khác cũng cần cấu hình dự phòng lịch sử tương tự. Để triển khai trong một thư mục con, hãy đặt `base` tùy chọn trong `vite.config.mjs`; bộ định tuyến tự động sử dụng tiền tố cơ sở đó.
 
-- #### Chi tiết triển khai:  
-  - Source: Chọn “GitHub”.  
-  - GitHub Account: Cấp quyền cho Azure truy cập tài khoản GitHub của bạn.  
-  - Organization: Chọn tổ chức GitHub của bạn.  
-  - Repository: Chọn kho lưu trữ chứa ứng dụng web tĩnh của bạn.  
-  - Branch: Chọn nhánh mà bạn muốn triển khai.
-
-- #### Chi tiết xây dựng:  
-  - Build Presets: Chọn framework mà ứng dụng của bạn sử dụng (ví dụ: React, Angular, Vue, v.v.).  
-  - App Location: Chỉ định thư mục chứa mã ứng dụng của bạn (ví dụ: / nếu nằm ở thư mục gốc).  
-  - API Location: Nếu bạn có API, chỉ định vị trí của nó (tùy chọn).  
-  - Output Location: Chỉ định thư mục nơi đầu ra xây dựng được tạo (ví dụ: build hoặc dist).
-
-4. Xem lại và tạo  
-Xem lại các cài đặt của bạn và nhấp vào “Create”. Azure sẽ thiết lập các tài nguyên cần thiết và tạo một workflow GitHub Actions trong kho lưu trữ của bạn.
-
-5. Workflow GitHub Actions  
-Azure sẽ tự động tạo một tệp workflow GitHub Actions trong kho lưu trữ của bạn (.github/workflows/azure-static-web-apps-<name>.yml). Workflow này sẽ xử lý quá trình xây dựng và triển khai.
-
-6. Theo dõi triển khai  
-Truy cập tab “Actions” trong kho lưu trữ GitHub của bạn.  
-Bạn sẽ thấy một workflow đang chạy. Workflow này sẽ xây dựng và triển khai ứng dụng web tĩnh của bạn lên Azure.  
-Khi workflow hoàn tất, ứng dụng của bạn sẽ hoạt động trên URL Azure được cung cấp.
-
-### Ví dụ về tệp Workflow
-
-Dưới đây là ví dụ về tệp workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Tài nguyên bổ sung  
-- [Tài liệu Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Tài liệu GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+Ghi công: Dựa trên [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

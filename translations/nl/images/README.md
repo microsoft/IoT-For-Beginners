@@ -1,12 +1,14 @@
 # Afbeeldingen
 
-De afbeeldingen in de [icons](../../../images/icons) map zijn afkomstig van het [Noun Project](https://thenounproject.com) en vereisen attributie. Elke afbeelding vermeldt de vereiste attributie. Deze afbeeldingen moeten worden gebruikt voor elk diagram dat ze nodig heeft om de beeldconsistentie te behouden.
+Sommige diagrammen gebruiken pictogrammen van het [Noun Project](https://thenounproject.com). De makers en bronvermeldingen staan vermeld in [Bronvermeldingen bij afbeeldingen](../attributions.md). Er is geen aparte `icons` map in deze repository; gebruik het bestaande [Diagrams.sketch](../../../images/Diagrams.sketch) document als uitgangspunt voor consistente afbeeldingen, en vermeld bij hergebruik van een pictogram de vereiste bronvermelding.
 
-Het [Diagrams.sketch](../../../images/Diagrams.sketch) bestand is een [Sketch](https://www.sketch.com) document dat alle diagrammen bevat die in de lessen en projecten worden gebruikt. Als je betrokken bent bij een vertaling, vertaal deze dan ook door het document te kopiëren en bij te werken, of door een lijst van de woorden die je vertaald wilt hebben als een GitHub-issue aan te leveren.
+Het [Diagrams.sketch](../../../images/Diagrams.sketch) bestand is een [Sketch](https://www.sketch.com) document met alle diagrammen die in de lessen en projecten worden gebruikt. Als je betrokken bent bij een vertaling, vertaal deze dan ook door het document te kopiëren en bij te werken, of door in een GitHub-issue een lijst te geven van de woorden die vertaald moeten worden.
 
-De overige afbeeldingen worden door de lessen en projecten heen gebruikt.
+De overige afbeeldingen worden in de lessen en projecten gebruikt.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
