@@ -1,89 +1,117 @@
-# Raspberry Pi Průvodce řešením problémů
+# Průvodce řešením problémů s Raspberry Pi
 
-Tento průvodce poskytuje řešení běžných problémů, které se vyskytují při provozu IoT projektů na zařízeních Raspberry Pi.  
-Je určen pro začátečníky sledující kurz IoT-For-Beginners, ale je také užitečný pro obecný vývoj na Pi.
+Tento průvodce nabízí řešení běžných problémů, se kterými se můžete setkat při spouštění projektů IoT na zařízeních Raspberry Pi.  
+Je určen začátečníkům, kteří postupují podle učebních materiálů IoT-For-Beginners, ale hodí se také pro obecný vývoj na Pi.
 
 ---
 
-## 1. Chyby instalace a závislostí
+## 1. Chyby při instalaci a závislostech
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-K tomu dochází, když nejsou nainstalovány požadované Python moduly.
+K tomu dochází, když nejsou nainstalovány požadované moduly Pythonu.
 
-**Oprava**
+**Řešení:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Při spouštění skriptů je přístup odepřen
+Často k tomu dochází při přístupu ke GPIO, I2C nebo systémovému hardwaru bez zvýšených oprávnění.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Rychlé řešení:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Doporučené řešení (vyhne se používání `sudo` pokaždé):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI nefunguje
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Přidejte uživatele do skupiny GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ Zařízení I2C / Zařízení SPI nebyla rozpoznána
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Povolte rozhraní:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Možnosti rozhraní**
+   
+   → **Povolit I2C** / **Povolit SPI**
+2. Zkontrolujte, zda se zařízení I2C zobrazuje:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Problémy s videem
+❗ Kamera nebyla rozpoznána nebo se nespustí
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Povolte rozhraní kamery:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Možnosti rozhraní** → **Kamera** → **Povolit**
+2. Restartujte systém:
+   ```bash
+   sudo reboot
+   ```
+3. Zkontrolujte, zda je kamera viditelná:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Problémy s připojením
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Problém                          | Řešení                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Připojení SSH bylo odmítnuto           | `sudo raspi-config → Interface Options → SSH` |
+| Zařízení se nezobrazuje v síti    | Zkontrolujte IP adresu pomocí: `hostname -I`                 |
+| Pomalá Wi-Fi / nestabilní připojení | Upřednostněte pásmo 2,4 GHz a aktualizujte OS                |
+| Nelze přistupovat k Pi bez monitoru a klávesnice     | Přidejte `ssh` soubor do zaváděcího oddílu              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Problémy s výkonem
 
-Close unused applications
+### ❗ Raspberry Pi běží pomalu / se zpožděním
 
-Reduce background services
+Zavřete nepoužívané aplikace
 
-Use Lite OS if no desktop needed
+Omezte služby běžící na pozadí
 
-Ensure sufficient power supply (5V/3A or better)
+Pokud nepotřebujete grafické prostředí, použijte Lite OS
 
-Check CPU load:
-top
-htop
+Zajistěte dostatečný napájecí zdroj (5 V/3 A nebo více)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Zkontrolujte vytížení procesoru / a paměti:** 
+  ```bash
+  top
+  htop
+  ```
+* **problémy s úložištěm:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). I když usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho mateřském jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nezodpovídáme za jakékoliv nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
 # Panduan Pemecahan Masalah Raspberry Pi
 
-Panduan ini memberikan solusi untuk masalah umum yang ditemui saat menjalankan proyek IoT pada perangkat Raspberry Pi.  
-Ini dirancang untuk pemula yang mengikuti kurikulum IoT-For-Beginners, tetapi juga berguna untuk pengembangan Pi secara umum.
+Panduan ini menyediakan solusi untuk masalah umum yang ditemui saat menjalankan proyek IoT di perangkat Raspberry Pi.  
+Panduan ini dirancang untuk pemula yang mengikuti kurikulum IoT-For-Beginners, tetapi juga berguna untuk pengembangan Pi secara umum.
 
 ---
 
-## 1. Kesalahan Instalasi & Ketergantungan
+## 1. Kesalahan Instalasi & Dependensi
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Ini terjadi saat modul Python yang diperlukan tidak terpasang.
+Hal ini terjadi ketika modul Python yang diperlukan belum terpasang.
 
-**Perbaikan**
+**Perbaikan:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Izin ditolak saat menjalankan skrip
+Sering kali disebabkan oleh akses ke GPIO, I2C, atau perangkat keras sistem tanpa hak istimewa yang lebih tinggi.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Perbaikan cepat:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Perbaikan yang disarankan (menghindari penggunaan `sudo` setiap kali):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI Tidak Berfungsi
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Tambahkan pengguna ke grup GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / Perangkat SPI tidak terdeteksi
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Aktifkan antarmuka:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Opsi Antarmuka**
+   
+   → **Aktifkan I2C** / **Aktifkan SPI**
+2. Periksa apakah perangkat I2C muncul:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Masalah Video
+❗ Kamera tidak terdeteksi atau gagal dinyalakan
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Aktifkan antarmuka kamera:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Opsi Antarmuka** → **Kamera** → **Aktifkan**
+2. Mulai ulang sistem:
+   ```bash
+   sudo reboot
+   ```
+3. Periksa apakah kamera terlihat:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Masalah Konektivitas
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Masalah                          | Perbaikan                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Koneksi SSH ditolak           | `sudo raspi-config → Interface Options → SSH` |
+| Perangkat tidak muncul di jaringan    | Periksa IP menggunakan: `hostname -I`                 |
+| Wi-Fi lambat / koneksi tidak stabil | Pilih pita 2,4 GHz, perbarui OS                |
+| Tidak dapat mengakses Pi tanpa monitor dan keyboard     | Tambahkan `ssh` file ke partisi boot              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Masalah Performa
 
-Close unused applications
+### ❗ Raspberry Pi berjalan lambat / tersendat-sendat
 
-Reduce background services
+Tutup aplikasi yang tidak digunakan
 
-Use Lite OS if no desktop needed
+Kurangi layanan latar belakang
 
-Ensure sufficient power supply (5V/3A or better)
+Gunakan OS Lite jika tidak memerlukan desktop
 
-Check CPU load:
-top
-htop
+Pastikan catu daya mencukupi (5V/3A atau lebih tinggi)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Periksa penggunaan CPU / Memori:** 
+  ```bash
+  top
+  htop
+  ```
+* **Masalah penyimpanan:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Penafian**:
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas salah pengertian atau penafsiran yang timbul dari penggunaan terjemahan ini.
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

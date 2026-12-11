@@ -1,90 +1,117 @@
-# Raspberry Pi പ്രശ്‌നപരിഹാര മാർഗ്ഗദർശി
+# Raspberry Pi പ്രശ്നപരിഹാര ഗൈഡ്
 
-ഈ മാർഗ്ഗദർശി Raspberry Pi ഉപകരണങ്ങളിലെ IoT പ്രൊജക്റ്റുകൾ പ്രവർത്തിപ്പിക്കുമ്പോൾ ഉണ്ടാകുന്ന സാധാരണ പ്രശ്‌നങ്ങൾക്കുള്ള പരിഹാരങ്ങൾ നൽകുന്നു.  
-ഇത് IoT-For-Beginners പാഠ്യപദ്ധതി പിന്തുടരുന്ന തുടക്കക്കാർക്ക് രൂപകൽപ്പന ചെയ്തതാണെങ്കിലും, പൊതുവായ Pi വികസനത്തിനും ഇത് ഉപകാരപ്രദമാണ്.
+Raspberry Pi ഉപകരണങ്ങളിൽ IoT പ്രോജക്റ്റുകൾ പ്രവർത്തിപ്പിക്കുമ്പോൾ നേരിടുന്ന സാധാരണ പ്രശ്നങ്ങൾക്കുള്ള പരിഹാരങ്ങൾ ഈ ഗൈഡ് നൽകുന്നു.  
+IoT-For-Beginners പാഠ്യപദ്ധതി പിന്തുടരുന്ന തുടക്കക്കാർക്കായി ഇത് രൂപകൽപ്പന ചെയ്തിട്ടുണ്ടെങ്കിലും, പൊതുവായ Pi വികസനത്തിനും ഇത് പ്രയോജനകരമാണ്.
 
 ---
 
-## 1. ഇൻസ്റ്റളേഷൻ & ഡിപ്പൻഡൻസി പിശകുകൾ
+## 1. ഇൻസ്റ്റാളേഷനും ഡിപെൻഡൻസി പിശകുകളും
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-ആവശ്യമായ Python മാഡ്യൂളുകൾ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ലെങ്കിൽ ഇത് നടക്കും.
+ആവശ്യമായ Python മൊഡ്യൂളുകൾ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ലാത്തപ്പോഴാണ് ഇത് സംഭവിക്കുന്നത്.
 
-**പരിഹാരം**
+**പരിഹാരം:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ സ്ക്രിപ്റ്റുകൾ പ്രവർത്തിപ്പിക്കുമ്പോൾ അനുമതി നിഷേധിക്കപ്പെടുന്നു
+ഉയർന്ന അധികാരങ്ങളില്ലാതെ GPIO, I2C അല്ലെങ്കിൽ സിസ്റ്റം ഹാർഡ്‌വെയർ ആക്‌സസ് ചെയ്യുമ്പോഴാണ് ഇത് സാധാരണയായി സംഭവിക്കുന്നത്.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**പെട്ടെന്നുള്ള പരിഹാരം:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**ശുപാർശ ചെയ്യുന്ന പരിഹാരം (ഉപയോഗിക്കുന്നത് ഒഴിവാക്കുന്നു `sudo` ഓരോ തവണയും):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI പ്രവർത്തിക്കുന്നില്ല
+
+### ❗ `RuntimeError: No access to GPIO`
+
+ഉപയോക്താവിനെ GPIO ഗ്രൂപ്പിൽ ചേർക്കുക:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI ഉപകരണങ്ങൾ കണ്ടെത്താനായില്ല
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. ഇന്റർഫേസുകൾ പ്രവർത്തനക്ഷമമാക്കുക:
+   ```bash
+   sudo raspi-config
+   ```
+   → **ഇന്റർഫേസ് ഓപ്ഷനുകൾ**
+   
+   → **I2C പ്രവർത്തനക്ഷമമാക്കുക** / **SPI പ്രവർത്തനക്ഷമമാക്കുക**
+2. I2C ഉപകരണം കാണിക്കുന്നുണ്ടോയെന്ന് പരിശോധിക്കുക:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. ക്യാമറ / വീഡിയോ പ്രശ്നങ്ങൾ
+❗ ക്യാമറ കണ്ടെത്താനായില്ല അല്ലെങ്കിൽ ആരംഭിക്കുന്നതിൽ പരാജയപ്പെടുന്നു
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. ക്യാമറ ഇന്റർഫേസ് പ്രവർത്തനക്ഷമമാക്കുക:
+   ```bash
+   sudo raspi-config
+   ```
+   → **ഇന്റർഫേസ് ഓപ്ഷനുകൾ** → **ക്യാമറ** → **പ്രവർത്തനക്ഷമമാക്കുക**
+2. സിസ്റ്റം റീബൂട്ട് ചെയ്യുക:
+   ```bash
+   sudo reboot
+   ```
+3. ക്യാമറ ദൃശ്യമാണോയെന്ന് പരിശോധിക്കുക:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. വൈ-ഫൈ / SSH / കണക്റ്റിവിറ്റി പ്രശ്നങ്ങൾ
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| പ്രശ്നം                          | പരിഹാരം                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH കണക്ഷൻ നിരസിക്കപ്പെട്ടു           | `sudo raspi-config → Interface Options → SSH` |
+| ഉപകരണം നെറ്റ്‌വർക്കിൽ കാണുന്നില്ല    | ഇത് ഉപയോഗിച്ച് IP പരിശോധിക്കുക: `hostname -I`                 |
+| വൈ-ഫൈ വേഗത കുറവ് / അസ്ഥിരമായ കണക്ഷൻ | 2.4 GHz ബാൻഡ് തിരഞ്ഞെടുക്കുക, OS അപ്‌ഡേറ്റ് ചെയ്യുക                |
+| ഹെഡ്‌ലെസ് Pi ആക്‌സസ് ചെയ്യാനാകുന്നില്ല     | ചേർക്കുക `ssh` ബൂട്ട് പാർട്ടീഷനിലേക്കുള്ള ഫയൽ              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. പ്രകടന പ്രശ്നങ്ങൾ
 
-Close unused applications
+### ❗ Raspberry Pi വേഗം കുറവായി പ്രവർത്തിക്കുന്നു / പ്രതികരണം മന്ദമാണ്
 
-Reduce background services
+ഉപയോഗിക്കാത്ത ആപ്ലിക്കേഷനുകൾ അടയ്ക്കുക
 
-Use Lite OS if no desktop needed
+പശ്ചാത്തല സേവനങ്ങൾ കുറയ്ക്കുക
 
-Ensure sufficient power supply (5V/3A or better)
+ഡെസ്‌ക്‌ടോപ്പ് ആവശ്യമില്ലെങ്കിൽ Lite OS ഉപയോഗിക്കുക
 
-Check CPU load:
-top
-htop
+മതിയായ വൈദ്യുതി ലഭിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക (5V/3A അല്ലെങ്കിൽ അതിലും മികച്ചത്)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU പരിശോധിക്കുക / മെമ്മറി ഉപയോഗം:** 
+  ```bash
+  top
+  htop
+  ```
+* **സ്റ്റോറേജ് പ്രശ്നങ്ങൾ:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസത്യവാഗ്ദാനം**:  
-ഈ പ്രമാണം എ.ഐ. ഭാഷാന്തര സേവനമായ [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് ഭാഷാന്തരപ്പെടുത്തി. നാം കൃത്യതയ്ക്കായി ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയംഭാഷാന്തരങ്ങളിൽ പിഴവുകൾ അല്ലെങ്കിൽ അസത്യതകൾ ഉണ്ടാകാനാണ് സാധ്യത. അടിയന്തര വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യൻകൂടെയുള്ള ഭാഷാന്തരം നിർദേശിക്കുന്നു. ഈ ഭാഷാന്തരത്തിന്റെ ഉപയോഗം മൂലം ഉണ്ടാവുന്ന തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങളിലേക്കോ ഞങ്ങൾ ഉത്തരവാദിത്വമുള്ളവർ കണക്കാക്കപ്പെടുകയില്ല.  
-അസൽ പ്രമാണം അതിന്റെ മാതൃഭാഷയിൽ തന്നെ വിശ്വാസയോഗ്യ സ്രോതസ്സായി പരിഗണിക്കേണ്ടതാണ്.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

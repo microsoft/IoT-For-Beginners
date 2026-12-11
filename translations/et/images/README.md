@@ -1,12 +1,14 @@
 # Pildid
 
-[Ikoonide](../../../images/icons) kaustas olevad pildid pärinevad [Noun Project](https://thenounproject.com) platvormilt ja nõuavad autorile viitamist. Iga pildi juures on märgitud vajalik viide. Neid pilte tuleks kasutada diagrammides, et hoida visuaalne stiil ühtlane.
+Mõned diagrammid kasutavad ikoone saidilt [Noun Project](https://thenounproject.com). Nende loojad ja autoriviited on loetletud jaotises [Piltide autoriviited](../attributions.md). Eraldi `icons` kausta selles hoidlas pole; kasuta olemasolevat [Diagrams.sketch](../../../images/Diagrams.sketch) dokumenti järjepideva visuaalse stiili lähtekohana ning ikooni taaskasutamisel säilita nõutud autoriviited.
 
-[Diagrams.sketch](../../../images/Diagrams.sketch) fail on [Sketch](https://www.sketch.com) dokument, mis sisaldab kõiki diagramme, mida kasutatakse õppetundides ja projektides. Kui osalete tõlkimises, palun tõlkige ka need kas dokumenti kopeerides ja uuendades või esitades GitHubi probleemina nimekirja sõnadest, mida vajate tõlgituna.
+Fail [Diagrams.sketch](../../../images/Diagrams.sketch) on [Sketchi](https://www.sketch.com) dokument, mis sisaldab kõiki õppetundides ja projektides kasutatavaid diagramme. Kui osaled tõlkimises, tõlgi ka need, kopeerides ja ajakohastades dokumenti või esitades GitHubi probleemina tõlkimist vajavate sõnade loendi.
 
 Ülejäänud pilte kasutatakse õppetundides ja projektides.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

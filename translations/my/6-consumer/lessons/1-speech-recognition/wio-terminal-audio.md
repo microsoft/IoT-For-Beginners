@@ -1,26 +1,26 @@
-# အသံဖမ်းယူခြင်း - Wio Terminal
+# အသံဖမ်းခြင်း - Wio Terminal
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင့်ရဲ့ Wio Terminal မှာ အသံဖမ်းယူဖို့ ကုဒ်ရေးသားပါမယ်။ အသံဖမ်းယူမှုကို Wio Terminal ရဲ့ အပေါ်ဘက်မှာရှိတဲ့ ခလုတ်တစ်ခုက ထိန်းချုပ်ပါမယ်။
+ဤသင်ခန်းစာ၏ ဤအပိုင်းတွင် Wio Terminal ပေါ်၌ အသံဖမ်းယူရန် ကုဒ်ကို ရေးသားရမည်။ အသံဖမ်းယူမှုကို Wio Terminal ၏ အပေါ်ဘက်ရှိ ခလုတ်တစ်ခုဖြင့် ထိန်းချုပ်မည်။
 
-## စက်ကို အသံဖမ်းယူဖို့ အစီအစဉ်ရေးသားပါ
+## အသံဖမ်းယူရန် စက်ကို ပရိုဂရမ်ရေးသားပါ
 
-C++ ကုဒ်ကို အသုံးပြုပြီး မိုက်ခရိုဖုန်းကနေ အသံဖမ်းယူနိုင်ပါတယ်။ Wio Terminal မှာ 192KB RAM ပဲရှိပြီး၊ ဒါက တစ်စက္ကန့်အနည်းငယ်သာ အသံဖမ်းယူနိုင်ပါတယ်။ ဒါ့အပြင် 4MB flash memory ပါရှိတဲ့အတွက် ဖမ်းယူထားတဲ့ အသံကို flash memory မှာ သိမ်းဆည်းနိုင်ပါတယ်။
+C++ ကုဒ်ကို အသုံးပြု၍ မိုက်ခရိုဖုန်းမှ အသံကို ဖမ်းယူနိုင်သည်။ Wio Terminal တွင် RAM 192KB သာရှိပြီး၊ ၎င်းသည် စက္ကန့်အနည်းငယ်ထက်ပိုသော အသံကို ဖမ်းယူရန် မလုံလောက်ပါ။ ၎င်းတွင် flash memory 4MB လည်းရှိသဖြင့် ဖမ်းယူထားသောအသံကို flash memory ထဲသို့ သိမ်းဆည်းကာ ၎င်းကို အစားထိုးအသုံးပြုနိုင်သည်။
 
-ပေါင်းစပ်ထားတဲ့ မိုက်ခရိုဖုန်းက analog signal ကို ဖမ်းယူပြီး၊ Wio Terminal အသုံးပြုနိုင်တဲ့ digital signal အဖြစ် ပြောင်းလဲပေးပါတယ်။ အသံဖမ်းယူတဲ့အခါမှာ၊ ဒေတာကို မှန်ကန်တဲ့အချိန်မှာ ဖမ်းယူဖို့ လိုအပ်ပါတယ် - ဥပမာ 16KHz အသံဖမ်းယူဖို့ဆိုရင် တစ်စက္ကန့်ကို 16,000 ကြိမ် တိတိကျကျ interval တူညီစွာ ဖမ်းယူရပါမယ်။ သင့်ရဲ့ ကုဒ်ကို ဒီအလုပ်လုပ်စေမယ့်အစား၊ direct memory access controller (DMAC) ကို အသုံးပြုနိုင်ပါတယ်။ DMAC က signal ကို memory ထဲရေးဖို့ processor ကို မထိခိုက်ဘဲ လုပ်ဆောင်နိုင်တဲ့ စက်ကိရိယာတစ်ခုပါ။
+တပ်ဆင်ပါရှိသော မိုက်ခရိုဖုန်းသည် အန်နာလော့အချက်ပြမှုကို ဖမ်းယူပြီး၊ ၎င်းကို Wio Terminal အသုံးပြုနိုင်သည့် ဒစ်ဂျစ်တယ်အချက်ပြမှုအဖြစ် ပြောင်းလဲပေးသည်။ အသံဖမ်းယူသည့်အခါ ဒေတာကို သင့်လျော်သောအချိန်ကာလအတိုင်း ဖမ်းယူရန် လိုအပ်သည်။ ဥပမာ၊ 16KHz ဖြင့် အသံဖမ်းယူရန် တစ်စက္ကန့်လျှင် အတိအကျ 16,000 ကြိမ်၊ နမူနာတစ်ခုနှင့်တစ်ခုကြား အချိန်ညီမျှစွာ ဖမ်းယူရမည်။ ဤအလုပ်ကို သင့်ကုဒ်ဖြင့် လုပ်ဆောင်မည့်အစား၊ (DMAC)ကို အသုံးပြုနိုင်သည်။ ၎င်းသည် ပရိုဆက်ဆာပေါ်တွင် လုပ်ဆောင်နေသော ကုဒ်ကို မနှောင့်ယှက်ဘဲ တစ်နေရာမှ အချက်ပြမှုကို ဖမ်းယူပြီး မမ်မိုရီထဲသို့ ရေးသွင်းနိုင်သည့် ဆားကစ်ဖြစ်သည်။
 
-✅ Wikipedia ရဲ့ [direct memory access စာမျက်နှာ](https://wikipedia.org/wiki/Direct_memory_access) မှာ DMA အကြောင်း ပိုမိုဖတ်ရှုနိုင်ပါတယ်။
+DMA အကြောင်းကို ပိုမိုဖတ်ရှုရန် [Wikipedia ရှိ တိုက်ရိုက်မမ်မိုရီဝင်ရောက်မှု စာမျက်နှာ](https://wikipedia.org/wiki/Direct_memory_access).
 
-![မိုက်ခရိုဖုန်းကနေ အသံကို ADC ကနေ DMAC သို့၊ DMAC က buffer တစ်ခုထဲရေး၊ buffer ပြည့်တဲ့အခါ process လုပ်ပြီး buffer နှစ်ခုကို အလှည့်ကျရေး](../../../../../translated_images/my/dmac-adc-buffers.4509aee49145c90b.webp)
+![မိုက်ခရိုဖုန်းမှ အသံသည် ADC သို့ရောက်ပြီးနောက် DMAC သို့ ရောက်သည်။ ၎င်းသည် ဒေတာကို ဘာဖာတစ်ခုထဲသို့ ရေးသွင်းသည်။ ဤဘာဖာပြည့်သွားသောအခါ ၎င်းကို လုပ်ဆောင်ပြီး DMAC သည် ဒုတိယဘာဖာထဲသို့ ရေးသွင်းသည်](../../../../../translated_images/my/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC က ADC ကနေ အသံကို တိကျတဲ့ interval တွေမှာ ဖမ်းယူနိုင်ပါတယ်၊ ဥပမာ 16KHz အသံအတွက် တစ်စက္ကန့်ကို 16,000 ကြိမ်။ ဖမ်းယူထားတဲ့ ဒေတာကို memory buffer တစ်ခုထဲရေးနိုင်ပြီး၊ buffer ပြည့်တဲ့အခါ သင့်ရဲ့ ကုဒ်ကို process လုပ်ဖို့ အသိပေးပါတယ်။ ဒီ memory ကို အသုံးပြုရင် အသံဖမ်းယူမှုကို နှောင့်နှေးစေနိုင်ပါတယ်၊ ဒါပေမယ့် buffer အများအပြားကို စီစဉ်နိုင်ပါတယ်။ DMAC က buffer 1 ထဲရေး၊ ပြီးရင် buffer 1 ပြည့်တဲ့အခါ သင့်ရဲ့ ကုဒ်ကို အသိပေးပြီး buffer 2 ထဲရေး။ buffer 2 ပြည့်တဲ့အခါ buffer 1 ကို ပြန်ရေး။ ဒီလိုနဲ့ buffer တစ်ခု ပြည့်ဖို့ ကြာချိန်ထက် နည်းချိန်အတွင်း process လုပ်နိုင်ရင် ဒေတာမဆုံးရှုံးပါဘူး။
+DMAC သည် အသံကို 16KHz ဖြင့် ဖမ်းယူရန် တစ်စက္ကန့်လျှင် 16,000 ကြိမ်ကဲ့သို့ သတ်မှတ်ထားသော အချိန်ကာလများအတိုင်း ADC မှ အသံကို ဖမ်းယူနိုင်သည်။ ဖမ်းယူထားသောဒေတာကို ကြိုတင်သတ်မှတ်ထားသော မမ်မိုရီဘာဖာထဲသို့ ရေးသွင်းနိုင်ပြီး၊ ထိုဘာဖာပြည့်သွားသောအခါ သင့်ကုဒ်က လုပ်ဆောင်နိုင်ရန် အသင့်ဖြစ်စေသည်။ ဤမမ်မိုရီကို အသုံးပြုခြင်းသည် အသံဖမ်းယူမှုကို နှောင့်နှေးစေနိုင်သော်လည်း ဘာဖာများစွာကို သတ်မှတ်နိုင်သည်။ DMAC သည် ဘာဖာ 1 ထဲသို့ ရေးသွင်းပြီး၊ ၎င်းပြည့်သွားသောအခါ ဘာဖာ 1 ကို လုပ်ဆောင်ရန် သင့်ကုဒ်ကို အသိပေးကာ DMAC သည် ဘာဖာ 2 ထဲသို့ ရေးသွင်းသည်။ ဘာဖာ 2 ပြည့်သွားသောအခါ သင့်ကုဒ်ကို အသိပေးပြီး ဘာဖာ 1 ထဲသို့ ပြန်လည်ရေးသွင်းသည်။ ထို့ကြောင့် ဘာဖာတစ်ခုဖြည့်ရန် ကြာချိန်ထက် ပိုတိုသောအချိန်အတွင်း ဘာဖာတစ်ခုစီကို လုပ်ဆောင်နိုင်သရွေ့ ဒေတာများ ဆုံးရှုံးမည်မဟုတ်ပါ။
 
-buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memory ထဲရေးနိုင်ပါတယ်။ Flash memory ကို သတ်မှတ်ထားတဲ့ လိပ်စာတွေကို အသုံးပြုပြီးရေးရပါတယ်၊ ဘယ်မှာရေးမယ်၊ ဘယ်လောက်ရေးမယ်ဆိုတာ သတ်မှတ်ရပါတယ်၊ memory ထဲမှာ byte array တစ်ခု update လုပ်သလိုပဲ။ Flash memory မှာ granularity ရှိပါတယ်၊ ဒါက erase နဲ့ write လုပ်ငန်းတွေကို သတ်မှတ်ထားတဲ့ အရွယ်အစားနဲ့ အလျားလိုက်ညှိဖို့လိုအပ်ပါတယ်။ ဥပမာ granularity က 4096 bytes ဖြစ်ပြီး၊ address 4200 မှာ erase လုပ်ဖို့ တောင်းဆိုရင်၊ address 4096 ကနေ 8192 အထိ ဒေတာအားလုံးကို ဖျက်နိုင်ပါတယ်။ ဒါကြောင့် အသံဒေတာကို flash memory ထဲရေးတဲ့အခါ မှန်ကန်တဲ့ အရွယ်အစားနဲ့ alignment နဲ့ရေးဖို့လိုပါတယ်။
+ဘာဖာတစ်ခုစီကို ဖမ်းယူပြီးသည်နှင့် flash memory ထဲသို့ ရေးသွင်းနိုင်သည်။ Flash memory ထဲသို့ ရေးသွင်းရာတွင် သတ်မှတ်ထားသော လိပ်စာများကို အသုံးပြုပြီး၊ မည်သည့်နေရာတွင် ရေးမည်၊ မည်မျှအရွယ်အစား ရေးမည်ကို သတ်မှတ်ရသည်။ ၎င်းသည် မမ်မိုရီရှိ ဘိုက်များ၏ array တစ်ခုကို အပ်ဒိတ်လုပ်ခြင်းနှင့် ဆင်တူသည်။ Flash memory တွင် အနုစိတ်အရွယ်အစား သတ်မှတ်ချက်ရှိသဖြင့် ဖျက်ခြင်းနှင့် ရေးသွင်းခြင်းတို့သည် သတ်မှတ်အရွယ်အစားရှိရန်သာမက ထိုအရွယ်အစားနှင့် ကိုက်ညီစွာ ချိန်ညှိထားရန်လည်း လိုအပ်သည်။ ဥပမာ၊ အနုစိတ်အရွယ်အစားမှာ 4096 ဘိုက်ဖြစ်ပြီး လိပ်စာ 4200 တွင် ဖျက်ရန် တောင်းဆိုပါက လိပ်စာ 4096 မှ 8192 အထိရှိ ဒေတာအားလုံးကို ဖျက်ပစ်နိုင်သည်။ ထို့ကြောင့် အသံဒေတာကို flash memory ထဲသို့ ရေးသွင်းသောအခါ သင့်လျော်သော အရွယ်အစားရှိသည့် အပိုင်းများဖြင့် ရေးသွင်းရမည်။
 
-### လုပ်ငန်း - flash memory ကို configure လုပ်ပါ
+### လုပ်ငန်း - flash memory ကို ပြင်ဆင်သတ်မှတ်ခြင်း
 
-1. PlatformIO ကို အသုံးပြုပြီး Wio Terminal project အသစ်တစ်ခု ဖန်တီးပါ။ ဒီ project ကို `smart-timer` လို့ အမည်ပေးပါ။ `setup` function ထဲမှာ serial port ကို configure လုပ်ဖို့ ကုဒ်ထည့်ပါ။
+1. PlatformIO ကို အသုံးပြုပြီး Wio Terminal ပရောဂျက်အသစ်တစ်ခု ဖန်တီးပါ။ ဤပရောဂျက်ကို အမည်ပေးပါ `smart-timer`ထဲသို့ ကုဒ်ထည့်ပါ။ `setup` လုပ်ဆောင်ချက်တွင် serial port ကို ပြင်ဆင်သတ်မှတ်ရန်။
 
-1. `platformio.ini` ဖိုင်ထဲမှာ အောက်ပါ library dependencies တွေထည့်ပါ၊ flash memory ကို အသုံးပြုဖို့လိုအပ်ပါတယ်။
+1. အောက်ပါ library dependencies များကို `platformio.ini` ဖိုင်ထဲသို့ ထည့်ပြီး flash memory ကို အသုံးပြုနိုင်အောင် ပြုလုပ်ပါ။
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. `main.cpp` ဖိုင်ကို ဖွင့်ပြီး flash memory library အတွက် အောက်ပါ include directive ကို ဖိုင်ရဲ့ အပေါ်ဆုံးမှာ ထည့်ပါ။
+1. ဖိုင်ကို ဖွင့်ပြီး flash memory library အတွက် အောက်ပါ include directive ကို ဖိုင်၏ အပေါ်ဆုံးတွင် ထည့်ပါ။ `main.cpp` ဖိုင်ကို ဖွင့်ပြီး flash memory library အတွက် အောက်ပါ include directive ကို ဖိုင်၏ အပေါ်ဆုံးတွင် ထည့်ပါ။
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD ဆိုတာ Serial Flash Universal Driver ကို ဆိုလိုပြီး၊ flash memory chips အားလုံးနဲ့ အလုပ်လုပ်ဖို့ ဒီဇိုင်းထုတ်ထားတဲ့ library တစ်ခုဖြစ်ပါတယ်။
+    > 🎓 SFUD သည် Serial Flash Universal Driver ၏ အတိုကောက်ဖြစ်ပြီး flash memory ချစ်ပ်အားလုံးနှင့် အလုပ်လုပ်ရန် ရည်ရွယ်ထားသော library ဖြစ်သည်။
 
-1. `setup` function ထဲမှာ flash storage library ကို set up လုပ်ဖို့ အောက်ပါကုဒ်ထည့်ပါ။
+1. လုပ်ဆောင်ချက်တွင် `setup` flash storage library ကို စတင်သတ်မှတ်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    ဒီကုဒ်က SFUD library ကို initialize လုပ်တဲ့အထိ loop လုပ်ပြီး၊ ပြီးရင် fast reads ကို ဖွင့်ပေးပါတယ်။ Built-in flash memory ကို Queued Serial Peripheral Interface (QSPI) ကို အသုံးပြုပြီး access လုပ်နိုင်ပါတယ်၊ ဒါက processor usage အနည်းငယ်နဲ့ queue မှတစ်ဆင့် ဆက်တိုက် access လုပ်နိုင်တဲ့ SPI controller တစ်မျိုးဖြစ်ပါတယ်။ ဒါကြောင့် flash memory ကို ဖတ်ခြင်းနဲ့ရေးခြင်း ပိုမြန်စေပါတယ်။
+    ဤကုဒ်သည် SFUD library ကို စတင်ပြင်ဆင်ပြီးသည်အထိ ထပ်ခါတလဲလဲ လုပ်ဆောင်ပြီးနောက် မြန်နှုန်းမြင့်ဖတ်ရှုခြင်းကို ဖွင့်ပေးသည်။ တပ်ဆင်ပါရှိသော flash memory ကို Queued Serial Peripheral Interface (QSPI)ကို အသုံးပြု၍ ရယူနိုင်သည်။ ၎င်းသည် ပရိုဆက်ဆာအသုံးပြုမှု အနည်းဆုံးဖြင့် queue မှတစ်ဆင့် ဆက်တိုက်ဝင်ရောက်နိုင်စေသော SPI controller အမျိုးအစားဖြစ်သည်။ ထိုသို့ပြုလုပ်ခြင်းကြောင့် flash memory ကို ဖတ်ရှုခြင်းနှင့် ရေးသွင်းခြင်း ပိုမိုမြန်ဆန်စေသည်။
 
-1. `src` folder ထဲမှာ `flash_writer.h` ဆိုတဲ့ ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ။
+1. ဖိုင်အသစ်တစ်ခုကို `src` ဖိုင်တွဲထဲတွင် ဖန်တီးပြီး အမည်ပေးပါ `flash_writer.h`.
 
-1. ဒီဖိုင်ရဲ့ အပေါ်ဆုံးမှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. ဤဖိုင်၏ အပေါ်ဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     #include <sfud.h>
     ```
 
-    ဒီကုဒ်က လိုအပ်တဲ့ header ဖိုင်တွေကို ထည့်သွင်းပြီး၊ flash memory နဲ့ အလုပ်လုပ်ဖို့ SFUD library ရဲ့ header ဖိုင်ကိုလည်း ထည့်သွင်းပါတယ်။
+    ဤကုဒ်တွင် flash memory နှင့် အလုပ်လုပ်ရန် SFUD library ၏ header ဖိုင်အပါအဝင် လိုအပ်သော header ဖိုင်အချို့ကို ထည့်သွင်းထားသည်။
 
-1. ဒီ header ဖိုင်ထဲမှာ `FlashWriter` ဆိုတဲ့ class တစ်ခုကို သတ်မှတ်ပါ။
+1. ဤ header ဖိုင်အသစ်တွင် အမည်ခေါ်ထားသော class တစ်ခုကို သတ်မှတ်ပါ `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     };
     ```
 
-1. `private` section ထဲမှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. အပိုင်းတွင် `private` အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     const sfud_flash *_flash;
     ```
 
-    ဒီကုဒ်က flash memory ထဲရေးမယ့် ဒေတာကို သိမ်းဆည်းဖို့ buffer တစ်ခု သတ်မှတ်ပါတယ်။ `_sfudBuffer` ဆိုတဲ့ byte array တစ်ခုကို ဒေတာရေးဖို့ သတ်မှတ်ပြီး၊ buffer ပြည့်တဲ့အခါ ဒေတာကို flash memory ထဲရေးပါတယ်။ `_sfudBufferPos` က buffer ထဲမှာရေးမယ့် လက်ရှိတည်နေရာကို သိမ်းဆည်းပြီး၊ `_sfudBufferWritePos` က flash memory ထဲမှာရေးမယ့် လက်ရှိတည်နေရာကို သိမ်းဆည်းပါတယ်။ `_flash` ကရေးမယ့် flash memory ကို pointer နဲ့ သတ်မှတ်ထားပါတယ် - microcontroller တချို့မှာ flash memory chips အများအပြားရှိနိုင်ပါတယ်။
+    ဤကုဒ်သည် flash memory ထဲသို့ မရေးသွင်းမီ ဒေတာကို သိမ်းဆည်းရန် ဘာဖာအတွက် field အချို့ကို သတ်မှတ်သည်။ ဘိုက် array တစ်ခုဖြစ်သော `_sfudBuffer`သည် ဒေတာရေးသွင်းရန် အသုံးပြုပြီး၊ ၎င်းပြည့်သွားသောအခါ ဒေတာကို flash memory ထဲသို့ ရေးသွင်းသည်။ `_sfudBufferPos` field သည် ဤဘာဖာထဲတွင် ရေးသွင်းမည့် လက်ရှိနေရာကို သိမ်းဆည်းပြီး၊ `_sfudBufferWritePos` သည် flash memory ထဲတွင် ရေးသွင်းမည့် နေရာကို သိမ်းဆည်းသည်။ `_flash` သည် ရေးသွင်းမည့် flash memory ကို ညွှန်ပြသော pointer ဖြစ်သည်။ မိုက်ခရိုကွန်ထရိုးလာအချို့တွင် flash memory ချစ်ပ်များစွာ ရှိနိုင်သည်။
 
-1. `public` section ထဲမှာ ဒီ class ကို initialize လုပ်ဖို့ အောက်ပါ method ထည့်ပါ။
+1. ဤ class ကို စတင်ပြင်ဆင်ရန် အောက်ပါ method ကို `public` အပိုင်းထဲသို့ ထည့်ပါ။
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-    ဒီကုဒ်က Wio Terminal ရဲ့ flash memory ကိုရေးဖို့ configure လုပ်ပြီး၊ flash memory ရဲ့ grain size အပေါ်မူတည်ပြီး buffer တွေကို set up လုပ်ပါတယ်။ Constructor အစား `init` method ထဲမှာ ဒီကုဒ်ကို ထည့်ထားတာက flash memory ကို `setup` function ထဲမှာ set up လုပ်ပြီးမှ ဒီ method ကို ခေါ်ဖို့လိုအပ်လို့ပါ။
+    ဤကုဒ်သည် Wio Terminal ပေါ်ရှိ ရေးသွင်းမည့် flash memory ကို ပြင်ဆင်သတ်မှတ်ပြီး flash memory ၏ အနုစိတ်အရွယ်အစားအပေါ် မူတည်၍ ဘာဖာများကို သတ်မှတ်ပေးသည်။ ၎င်းကို `init` လုပ်ဆောင်ချက်တွင် flash memory ကို ပြင်ဆင်ပြီးမှသာ ခေါ်ယူရန် လိုအပ်သောကြောင့် constructor အစား `setup` method အဖြစ် သတ်မှတ်ထားသည်။
 
-1. `public` section ထဲမှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `public` အပိုင်းထဲသို့ ထည့်ပါ။
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-    ဒီကုဒ်က flash storage system ထဲကို bytes တွေရေးဖို့ method တွေကို သတ်မှတ်ပါတယ်။ Memory buffer မှာရေးပြီး၊ buffer ပြည့်တဲ့အခါ flash memory ထဲရေးပါတယ်၊ buffer ပြည့်တဲ့နေရာမှာရှိတဲ့ ဒေတာကို ဖျက်ပြီးမှရေးပါတယ်။ `flushSfudBuffer` ဆိုတဲ့ method က အပြည့်မဖြစ်တဲ့ buffer ကိုရေးဖို့ သတ်မှတ်ထားပါတယ်၊ ဒါက data capture လုပ်တဲ့အခါ grain size ရဲ့ တိတိကျကျ မဟုတ်တဲ့ အပိုင်းကိုရေးဖို့လိုအပ်လို့ပါ။
+    ဤကုဒ်သည် flash storage စနစ်သို့ ဘိုက်များရေးသွင်းရန် method များကို သတ်မှတ်သည်။ ၎င်းသည် flash memory အတွက် သင့်လျော်သောအရွယ်အစားရှိ မမ်မိုရီအတွင်း ဘာဖာထဲသို့ ရေးသွင်းပြီး၊ ဘာဖာပြည့်သွားသောအခါ ထိုနေရာရှိ ရှိပြီးသားဒေတာကို ဖျက်ကာ flash memory ထဲသို့ ရေးသွင်းသည်။ ထို့အပြင် `flushSfudBuffer` မပြည့်သေးသော ဘာဖာကို ရေးသွင်းရန်လည်း အသုံးပြုသည်။ ဖမ်းယူထားသောဒေတာသည် အနုစိတ်အရွယ်အစား၏ အမြှောက်ကိန်းအတိအကျ မဖြစ်နိုင်သဖြင့် ဒေတာ၏ နောက်ဆုံးအပိုင်းကိုလည်း ရေးသွင်းရန် လိုအပ်သည်။
 
-    > 💁 အပိုဒေတာတွေကိုရေးမယ်၊ ဒါပေမယ့် လိုအပ်တဲ့ဒေတာကိုပဲ ဖတ်မယ်ဆိုတော့ အဆင်ပြေပါတယ်။
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### လုပ်ငန်း - အသံဖမ်းယူမှုကို set up လုပ်ပါ
+### လုပ်ငန်း - အသံဖမ်းယူမှုကို ပြင်ဆင်သတ်မှတ်ခြင်း
 
-1. `src` folder ထဲမှာ `config.h` ဆိုတဲ့ ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ။
+1. ဖိုင်အသစ်တစ်ခုကို `src` ဖိုင်တွဲထဲတွင် ဖန်တီးပြီး အမည်ပေးပါ `config.h`.
 
-1. ဒီဖိုင်ရဲ့ အပေါ်ဆုံးမှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. ဤဖိုင်၏ အပေါ်ဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     #define ADC_BUF_LEN 1600
     ```
 
-    ဒီကုဒ်က အသံဖမ်းယူမှုအတွက် constant တွေကို သတ်မှတ်ပါတယ်။
+    ဤကုဒ်သည် အသံဖမ်းယူမှုအတွက် constant အချို့ကို သတ်မှတ်ပေးသည်။
 
-    | Constant              | Value  | ဖော်ပြချက် |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | အသံရဲ့ sample rate. 16,000 ဆိုတာ 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | ဖမ်းယူမယ့် အသံရဲ့ အချိန်အတိုင်းအတာ။ ဒီကို 4 စက္ကန့်အဖြစ် သတ်မှတ်ထားပါတယ်။ အသံပိုကြာစေချင်ရင် ဒီကို တိုးချဲ့နိုင်ပါတယ်။ |
-    | SAMPLES               | 64000  | ဖမ်းယူမယ့် အသံ sample အရေအတွက်။ sample rate * စက္ကန့်အရေအတွက် |
-    | BUFFER_SIZE           | 128044 | အသံ buffer ရဲ့ အရွယ်အစား။ အသံကို WAV ဖိုင်အဖြစ် သိမ်းမယ်၊ 44 bytes header နဲ့ 128,000 bytes အသံဒေတာ (sample တစ်ခုကို 2 bytes) |
-    | ADC_BUF_LEN           | 1600   | DMAC က အသံဖမ်းယူဖို့ အသုံးပြုမယ့် buffer ရဲ့ အရွယ်အစား |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 4 စက္ကန့်က timer တောင်းဖို့အတွက် နည်းနေရင် `SAMPLE_LENGTH_SECONDS` ကို တိုးချဲ့နိုင်ပါတယ်၊ အခြား value တွေကိုလည်း ပြန်လည်တွက်ချက်ပေးပါမယ်။
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. `src` folder ထဲမှာ `mic.h` ဆိုတဲ့ ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ။
+1. ဖိုင်အသစ်တစ်ခုကို `src` ဖိုင်တွဲထဲတွင် ဖန်တီးပြီး အမည်ပေးပါ `mic.h`.
 
-1. ဒီဖိုင်ရဲ့ အပေါ်ဆုံးမှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. ဤဖိုင်၏ အပေါ်ဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     #include "flash_writer.h"
     ```
 
-    ဒီကုဒ်က လိုအပ်တဲ့ header ဖိုင်တွေကို ထည့်သွင်းပြီး၊ `config.h` နဲ့ `FlashWriter` header ဖိုင်တွေကိုလည်း ထည့်သွင်းပါတယ်။
+    ဤကုဒ်တွင် လိုအပ်သော header ဖိုင်အချို့ကို ထည့်သွင်းထားပြီး၊ `config.h` နှင့် `FlashWriter` header ဖိုင်များလည်း ပါဝင်သည်။
 
-1. မိုက်ခရိုဖုန်းကနေ အသံဖမ်းယူနိုင်တဲ့ `Mic` class ကို သတ်မှတ်ဖို့ အောက်ပါကုဒ်ထည့်ပါ။
+1. မိုက်ခရိုဖုန်းမှ အသံဖမ်းယူနိုင်သော `Mic` class တစ်ခုကို သတ်မှတ်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     Mic mic;
     ```
 
-    ဒီ class မှာ လက်ရှိတော့ အသံဖမ်းယူမှုစတင်ထားမထား၊ အသံဖမ်းယူပြီးပြီလားဆိုတာ track လုပ်ဖို့ field နှစ်ခုပဲ ရှိပါတယ်။ DMAC ကို set up လုပ်တဲ့အခါ၊ ဒါက memory buffer တွေကို ဆက်တိုက်ရေးပါတယ်၊ ဒါကြောင့် `_isRecording` flag က ဒီ buffer တွေကို process လုပ်မလား၊ မလုပ်ဘူးလားဆိုတာ သတ်မှတ်ပါတယ်။ `_isRecordingReady` flag က လိုအပ်တဲ့ 4 စက္ကန့်အသံ ဖမ်းယူပြီးပြီဆိုတာ သတ်မှတ်ပါတယ်။ `_writer` field က အသံဒေတာကို flash memory ထဲသိမ်းဖို့ အသုံးပြုပါတယ်။
+    ဤ class တွင် လက်ရှိအချိန်၌ အသံဖမ်းယူမှု စတင်ပြီးပြီလား၊ ဖမ်းယူထားသောအသံကို အသုံးပြုရန် အသင့်ဖြစ်ပြီလားဆိုသည်ကို မှတ်သားရန် field နှစ်ခုသာ ရှိသည်။ DMAC ကို ပြင်ဆင်သတ်မှတ်ပြီးသောအခါ ၎င်းသည် မမ်မိုရီဘာဖာများထဲသို့ ဆက်တိုက်ရေးသွင်းနေသဖြင့် `_isRecording` flag သည် ၎င်းတို့ကို လုပ်ဆောင်မည်လား၊ လျစ်လျူရှုမည်လားကို သတ်မှတ်ပေးသည်။ `_isRecordingReady` flag ကို လိုအပ်သော အသံ ၄ စက္ကန့်ကို ဖမ်းယူပြီးသောအခါ သတ်မှတ်မည်။ `_writer` field ကို အသံဒေတာကို flash memory ထဲသို့ သိမ်းဆည်းရန် အသုံးပြုသည်။
 
-    Global variable တစ်ခုကို `Mic` class ရဲ့ instance အဖြစ် သတ်မှတ်ထားပါတယ်။
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. `Mic` class ရဲ့ `private` section ထဲမှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `private` ၏ `Mic` အပိုင်းထဲသို့ ထည့်ပါ။
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    ဒီကုဒ်က `configureDmaAdc` ဆိုတဲ့ method ကို သတ်မှတ်ပြီး၊ DMAC ကို configure လုပ်ပါတယ်၊ ADC နဲ့ ချိတ်ဆက်ပြီး buffer နှစ်ခု `_adc_buf_0` နဲ့ `_adc_buf_1` ကို အလှည့်ကျ populate လုပ်ပါတယ်။
+    ဤကုဒ်သည် `configureDmaAdc` DMAC ကို ပြင်ဆင်သတ်မှတ်ပြီး ADC နှင့် ချိတ်ဆက်ကာ အလှည့်ကျအသုံးပြုမည့် ဘာဖာနှစ်ခုတွင် ဒေတာဖြည့်သွင်းရန် သတ်မှတ်ပေးသော method ကို သတ်မှတ်သည်။ `_adc_buf_0` နှင့် `_adc_buf_0`.
 
-    > 💁 Microcontroller development ရဲ့ downside တစ်ခုက hardware နဲ့ အလုပ်လုပ်ဖို့ လိုအပ်တဲ့ ကုဒ်ရဲ့ ရှုပ်ထွေးမှုပါ၊ သင့်ရဲ့ ကုဒ်က operating system မရှိတဲ့အတွက် hardware နဲ့ တိုက်ရိုက် အလုပ်လုပ်ပါတယ်။ ဒီကုဒ်က single-board computer သို့မဟုတ် desktop computer အတွက်ရေးတဲ့ ကုဒ်ထက် ပိုရှုပ်ထွေးပါတယ်၊ operating system က အကူအညီမပေးလို့ပါ။ Libraries တချို့က ဒီအလုပ်ကို လွယ်ကူစေနိုင်ပေမယ့် ရှုပ်ထွေးမှုတစ်ချို့တော့ ကျန်နေပါသေးတယ်။
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. ဒီကုဒ်အောက်မှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. ဤအောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-    ဒီကုဒ်က WAV header ကို 44 bytes memory ကို အသုံးပြုတဲ့ struct အဖြစ် သတ်မှတ်ပါတယ်။ WAV ဖိုင်ရဲ့ rate, size, channel အရေအတွက် စသဖြင့် အသေးစိတ်ကိုရေးပါတယ်။ Header ကို flash memory ထဲရေးပါတယ်။
+    ဤကုဒ်သည် WAV header ကို မမ်မိုရီ 44 ဘိုက် အသုံးပြုသည့် struct အဖြစ် သတ်မှတ်သည်။ ၎င်းထဲတွင် အသံဖိုင်ын sample rate၊ အရွယ်အစားနှင့် channel အရေအတွက်ဆိုင်ရာ အသေးစိတ်များကို ရေးသွင်းသည်။ ထို့နောက် ဤ header ကို flash memory ထဲသို့ ရေးသွင်းသည်။
 
-1. ဒီကုဒ်အောက်မှာ အသံ buffer တွေကို process လုပ်ဖို့ method တစ်ခု သတ်မှတ်ပါ။
+1. ဤကုဒ်အောက်တွင် အသံဘာဖာများကို လုပ်ဆောင်ရန် အသင့်ဖြစ်သောအခါ ခေါ်ယူမည့် method ကို ကြေညာရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-    အသံ buffer တွေက ADC ကနေ 16-bit integer array တွေဖြစ်ပါတယ်။ ADC က 12-bit unsigned value (0-1023) တွေကို return ပြန်ပါတယ်၊ ဒါကြောင့် ဒီ value တွေကို 16-bit signed value တွေ (2 bytes) အဖြစ် ပြောင်းလဲဖို့လိုပါတယ်၊ ပြီးရင် raw binary data အဖြစ် သိမ်းဖို့ ပြောင်းလဲရပါတယ်။
+    အသံဘာဖာများသည် ADC မှရရှိသော အသံပါဝင်သည့် 16-bit ကိန်းပြည့် array များဖြစ်သည်။ ADC သည် 12-bit unsigned တန်ဖိုးများကို ပြန်ပေးသည် (0-1023)ထို့ကြောင့် ၎င်းတို့ကို 16-bit signed တန်ဖိုးများအဖြစ် ပြောင်းလဲပြီး၊ raw binary ဒေတာအဖြစ် သိမ်းဆည်းရန် 2 ဘိုက်စီသို့ ပြောင်းလဲရမည်။
 
-    ဒီ bytes တွေကို flash memory buffer ထဲရေးပါတယ်။ ရေးမှုက index 44 မှစတင်ပါတယ် - ဒီဟာက WAV ဖိုင် header အတွက်ရေးထားတဲ့ 44 bytes ရဲ့ offset ဖြစ်ပါတယ်။ လိုအပ်တဲ့ အသံအချိန်အတိုင်းအတာအတွက် bytes အားလုံးဖမ်းယူပြီးရင်၊ ကျန်တဲ့ဒေတာကို flash memory ထဲရေးပါတယ်။
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. `Mic` class ရဲ့ `public` section ထဲမှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. ၏ `public` class ၏ `Mic` အပိုင်းထဲသို့ အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-    ဒီကုဒ်ကို DMAC က buffer တွေကို process လုပ်ဖို့ သင့်ရဲ့ ကုဒ်ကို အသိပေးတဲ့အခါ ခေါ်ပါတယ်။ Process လုပ်ဖို့ ဒေတာရှိမရှိ စစ်ပြီး၊ သက်ဆိုင်ရာ buffer နဲ့ `audioCallback` method ကို ခေါ်ပါတယ်။
+    ဤကုဒ်ကို DMAC က ခေါ်ယူပြီး ဘာဖာများကို လုပ်ဆောင်ရန် သင့်ကုဒ်အား အသိပေးမည်။ ၎င်းသည် လုပ်ဆောင်ရန် ဒေတာရှိမရှိ စစ်ဆေးပြီး သက်ဆိုင်ရာ ဘာဖာကို အသုံးပြု၍ `audioCallback` method ကို ခေါ်ယူသည်။
 
-1. Class အပြင်မှာ၊ `Mic mic;` သတ်မှတ်ချက်အောက်မှာ အောက်ပါကုဒ်ထည့်ပါ။
+1. class ၏ အပြင်ဘက်၊ `Mic mic;` ကြေညာချက်နောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-    `DMAC_1_Handler` ကို DMAC က buffer တွေကို process လုပ်ဖို့ အသိပေးတဲ့အခါ ခေါ်ပါတယ်။ Function name နဲ့ပဲ DMAC က function ကို ရှာပြီး ခေါ်ပါတယ်၊ ဒါကြောင့် ရှိနေဖို့လိုပါတယ်။
+    ကို `DMAC_1_Handler` ဘာဖာများကို လုပ်ဆောင်ရန် အသင့်ဖြစ်သောအခါ DMAC က ခေါ်ယူမည်။ ဤ function ကို အမည်ဖြင့် ရှာဖွေသောကြောင့် ခေါ်ယူနိုင်ရန် ၎င်းရှိနေရုံသာ လိုအပ်သည်။
 
-1. `Mic` class ရဲ့ `public` section ထဲမှာ အောက်ပါ method နှစ်ခုထည့်ပါ။
+1. အောက်ပါ method နှစ်ခုကို `public` ၏ `Mic` အပိုင်းထဲသို့ ထည့်ပါ။
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-    `init` method က `Mic` class ကို initialize လုပ်ဖို့ ကုဒ်ပါရှိပါတယ်။ ဒီ method က Mic pin အတွက် မှန်ကန်တဲ့ voltage ကို သတ်မှတ်ပြီး၊ flash memory writer ကို set up လုပ်ပါတယ်၊ WAV file header ကိုရေးပြီး၊ DMAC ကို configure လုပ်ပါတယ်။ `reset` method က အသံဖမ်းယူပြီး အသုံးပြုပြီးတဲ့အခါ flash memory ကို reset လုပ်ပြီး header ကို ပြန်ရေးပါတယ်။
+    method တွင် `init` class ကို စတင်ပြင်ဆင်ရန် ကုဒ်ပါဝင်သည်။ ဤ method သည် Mic pin အတွက် မှန်ကန်သော ဗို့အားကို သတ်မှတ်ပြီး၊ flash memory writer ကို ပြင်ဆင်သတ်မှတ်ကာ WAV ဖိုင် header ကို ရေးသွင်းပြီး DMAC ကို ပြင်ဆင်သတ်မှတ်သည်။ `Mic` method တွင် အသံကို ဖမ်းယူပြီး အသုံးပြုပြီးနောက် flash memory ကို ပြန်လည်သတ်မှတ်ကာ header ကို ပြန်ရေးသွင်းသည်။ `reset` အသံကို ဖမ်းယူပြီး အသုံးပြုပြီးနောက် flash memory ကို ပြန်လည်သတ်မှတ်ကာ header ကို ပြန်ရေးသွင်းသည်။
 
-### လုပ်ငန်း - အသံဖမ်းယူပါ
+### လုပ်ငန်း - အသံဖမ်းယူခြင်း
 
-1. `main.cpp` ဖိုင်ထဲမှာ `mic.h` header ဖိုင်အတွက် include directive ထည့်ပါ။
+1. ဖိုင်တွင် `main.cpp` အတွက် include directive တစ်ခုကို ထည့်ပြီး `mic.h` header ဖိုင်ကို ထည့်သွင်းပါ။
 
     ```cpp
     #include "mic.h"
     ```
 
-1. `setup` function ထဲမှာ C ခလုတ်ကို initialize လုပ်ပါ။ ဒီခလုတ်ကို နှိပ်တဲ့အခါ အသံဖမ်းယူမှုစတင်ပြီး၊ 4 စက္ကန့်အထိ ဆက်လုပ်ပါမယ်။
+1. လုပ်ဆောင်ချက်တွင် `setup` C ခလုတ်ကို စတင်ပြင်ဆင်ပါ။ ဤခလုတ်ကို နှိပ်သောအခါ အသံဖမ်းယူမှု စတင်ပြီး ၄ စက္ကန့်ကြာ ဆက်လက်လုပ်ဆောင်မည်။
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. ဒီကုဒ်အောက်မှာ မိုက်ခရိုဖုန်းကို initialize လုပ်ပြီး၊ အသံဖမ်းယူဖို့ အဆင်သင့်ဖြစ်ပြီလို့ console မှာ print လုပ်ပါ။
+1. ဤအောက်တွင် မိုက်ခရိုဖုန်းကို စတင်ပြင်ဆင်ပြီး အသံဖမ်းယူရန် အသင့်ဖြစ်ကြောင်း console တွင် ရိုက်ထုတ်ပါ။
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     Serial.println("Ready.");
     ```
 
-1. `loop` function ရဲ့ အပေါ်မှာ အသံဖမ်းယူပြီးတဲ့အခါ process လုပ်ဖို့ function တစ်ခု သတ်မှတ်ပါ။ လက်ရှိအချိန်မှာတော့ ဒီ function က ဘာမှ မလုပ်သေးပါဘူး၊ ဒါပေမယ့် ဒီသင်ခန်းစာရဲ့ နောက်ပိုင်းမှာ အသံကို စာသားအဖြစ် ပြောင်းဖို့ အသုံးပြုပါမယ်။
+1. လုပ်ဆောင်ချက်၏ `loop` အပေါ်တွင် ဖမ်းယူထားသောအသံကို လုပ်ဆောင်ရန် function တစ်ခု သတ်မှတ်ပါ။ ယခုအချိန်တွင် ၎င်းသည် ဘာမှမလုပ်သော်လည်း နောက်ပိုင်းတွင် ဤသင်ခန်းစာ၌ အသံကို စာသားအဖြစ် ပြောင်းလဲရန် ပေးပို့မည်။
 
     ```cpp
     void processAudio()
@@ -495,11 +495,49 @@ buffer တစ်ခုစီ ဖမ်းယူပြီးရင် flash memor
     }
     ```
 
-1. `loop` function ထဲမှာ အောက်ပါကုဒ်
-> 💁 ဒီကုဒ်ကို [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) ဖိုလ်ဒါမှာ ရှာဖွေနိုင်ပါတယ်။
-😀 သင့်ရဲ့ အသံမှတ်တမ်းတင်မှု အစီအစဉ်အောင်မြင်ခဲ့ပါပြီ!
+1. အောက်ပါကုဒ်ကို `loop` လုပ်ဆောင်ချက်ထဲသို့ ထည့်ပါ။
+
+    ```cpp
+    void loop()
+    {
+        if (digitalRead(WIO_KEY_C) == LOW && !mic.isRecording())
+        {
+            Serial.println("Starting recording...");
+            mic.startRecording();
+        }
+    
+        if (!mic.isRecording() && mic.isRecordingReady())
+        {
+            Serial.println("Finished recording");
+    
+            processAudio();
+    
+            mic.reset();
+        }
+    }
+    ```
+
+    ဤကုဒ်သည် C ခလုတ်ကို စစ်ဆေးသည်။ ၎င်းကို နှိပ်ထားပြီး အသံဖမ်းယူမှု မစတင်ရသေးပါက `_isRecording` ၏ `Mic` class ၏ field ကို true ဟု သတ်မှတ်သည်။ ထို့ကြောင့် `audioCallback` method သည် `Mic` class ၏ အသံ ၄ စက္ကန့် ဖမ်းယူပြီးသည်အထိ အသံကို သိမ်းဆည်းမည်။ အသံ ၄ စက္ကန့်ကို ဖမ်းယူပြီးသောအခါ `_isRecording` field ကို false ဟု သတ်မှတ်ပြီး `_isRecordingReady` field ကို true ဟု သတ်မှတ်သည်။ ထို့နောက် ၎င်းကို `loop` လုပ်ဆောင်ချက်တွင် စစ်ဆေးပြီး true ဖြစ်ပါက `processAudio` function ကို ခေါ်ယူကာ မိုက်ခရိုဖုန်း class ကို ပြန်လည်သတ်မှတ်သည်။
+
+1. ဤကုဒ်ကို build လုပ်ပြီး သင့် Wio Terminal ထဲသို့ upload လုပ်ကာ serial monitor မှတစ်ဆင့် စမ်းသပ်ကြည့်ပါ။ C ခလုတ်ကို နှိပ်ပါ (ပါဝါခလုတ်နှင့် အနီးဆုံး၊ ဘယ်ဘက်ခြမ်းရှိ ခလုတ်)ပြီးနောက် စကားပြောပါ။ အသံကို ၄ စက္ကန့်ကြာ ဖမ်းယူမည်။
+
+    ```output
+    --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
+    --- More details at http://bit.ly/pio-monitor-filters
+    --- Miniterm on /dev/cu.usbmodem1101  9600,8,N,1 ---
+    --- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+    Ready.
+    Starting recording...
+    Finished recording
+    ```
+
+> 💁 ဒီကုဒ်ကို ရှာတွေ့နိုင်တဲ့ [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) ဖိုလ်ဒါထဲမှာ။
+
+😀 သင့်အသံဖမ်းယူရေး ပရိုဂရမ် အောင်မြင်ခဲ့ပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအချော်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

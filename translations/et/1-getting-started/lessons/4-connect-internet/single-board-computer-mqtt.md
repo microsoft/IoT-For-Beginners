@@ -1,44 +1,44 @@
-# Juhi oma öölampi Interneti kaudu - Virtuaalne IoT riistvara ja Raspberry Pi
+# Juhi oma öölampi Interneti kaudu – virtuaalne IoT-riistvara ja Raspberry Pi
 
-IoT-seade tuleb programmeerida suhtlema *test.mosquitto.org*-iga, kasutades MQTT-d, et saata telemeetria väärtusi valgusanduri näitude põhjal ja vastu võtta käske LED-i juhtimiseks.
+IoT-seade tuleb programmeerida suhtlema teenusega *test.mosquitto.org* kasutades MQTT-d, et saata telemeetria väärtusi koos valgusanduri näiduga ning võtta vastu LED-i juhtimise käske.
 
-Selles õppetunni osas ühendate oma Raspberry Pi või virtuaalse IoT-seadme MQTT maakleriga.
+Selles õppetunni osas ühendad oma Raspberry Pi või virtuaalse IoT-seadme MQTT-maakleriga.
 
-## MQTT kliendipaketi installimine
+## Paigalda MQTT-kliendi pakett
 
-Et suhelda MQTT maakleriga, peate installima MQTT teegi pip-paketi kas oma Pi-le või virtuaalsesse keskkonda, kui kasutate virtuaalset seadet.
+MQTT-maakleriga suhtlemiseks tuleb paigaldada MQTT teegi pip-pakett kas oma Pi-le või virtuaalkeskkonda, kui kasutad virtuaalseadet.
 
 ### Ülesanne
 
-Installige pip-pakett
+Paigalda pip-pakett
 
-1. Avage öölambi projekt VS Code'is.
+1. Ava VS Code’is öölambi projekt.
 
-1. Kui kasutate virtuaalset IoT-seadet, veenduge, et terminal töötab virtuaalses keskkonnas. Kui kasutate Raspberry Pi-d, siis virtuaalset keskkonda ei kasutata.
+1. Kui kasutad virtuaalset IoT-seadet, veendu, et terminalis töötab virtuaalkeskkond. Kui kasutad Raspberry Pi-d, siis virtuaalkeskkonda ei kasutata.
 
-1. Käivitage järgmine käsk MQTT pip-paketi installimiseks:
+1. Käivita MQTT pip-paketi paigaldamiseks järgmine käsk:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
 ## Seadme programmeerimine
 
-Seade on valmis programmeerimiseks.
+Seade on programmeerimiseks valmis.
 
 ### Ülesanne
 
-Kirjutage seadme kood.
+Kirjuta seadme kood.
 
-1. Lisage järgmine import `app.py` faili algusesse:
+1. Lisa järgmine import-lause faili `app.py` algusesse:
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-   `paho.mqtt.client` teek võimaldab teie rakendusel suhelda MQTT kaudu.
+    Teek `paho.mqtt.client` võimaldab sinu rakendusel MQTT kaudu suhelda.
 
-1. Lisage järgmine kood pärast valgusanduri ja LED-i definitsioone:
+1. Lisa järgmine kood pärast valgusanduri ja LED-i definitsioone:
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ Kirjutage seadme kood.
     client_name = id + 'nightlight_client'
     ```
 
-   Asendage `<ID>` unikaalse ID-ga, mida kasutatakse selle seadme kliendi nimeks ja hiljem selle seadme avaldatavate ja tellitavate teemade jaoks. *test.mosquitto.org* maakler on avalik ja seda kasutavad paljud inimesed, sealhulgas teised õpilased, kes teevad seda ülesannet. Unikaalse MQTT kliendi nime ja teemanime kasutamine tagab, et teie kood ei lähe vastuollu kellegi teise omaga. Vajate seda ID-d ka hiljem, kui loote serveri koodi selle ülesande raames.
+    Asenda `<ID>` unikaalse ID-ga, mida kasutatakse selle seadmekliendi nimena ning hiljem ka teemades, mida see seade avaldab ja mille tellimusi ta esitab. *test.mosquitto.org* maakler on avalik ja seda kasutavad paljud inimesed, sealhulgas teised õpilased, kes seda ülesannet lahendavad. Kordumatu MQTT-kliendi nimi ja teemade nimed tagavad, et sinu kood ei lähe kellegi teise omaga vastuollu. Seda ID-d läheb vaja ka serverikoodi loomisel selle ülesande hilisemas osas.
 
-   > 💁 Võite kasutada veebisaiti nagu [GUIDGen](https://www.guidgen.com), et genereerida unikaalne ID.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-   `client_name` on unikaalne nimi sellele MQTT kliendile maakleris.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Lisage järgmine kood selle uue koodi alla, et luua MQTT kliendi objekt ja ühendada MQTT maakleriga:
+1. Lisa selle uue koodi alla järgmine kood, et luua MQTT-kliendi objekt ja ühendada see MQTT-maakleriga:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Kirjutage seadme kood.
     print("MQTT connected!")
     ```
 
-   See kood loob kliendi objekti, ühendab avaliku MQTT maakleriga ja käivitab töötlemislingi, mis töötab taustalõimes ja kuulab sõnumeid tellitud teemadel.
+    See kood loob kliendiobjekti, kasutades Paho versiooni 2 tagasihelistamise API-t, kus `client_id` on määratud sinu kordumatu kliendinimi. See loob ühenduse avaliku MQTT-maakleriga ja käivitab taustalõimes töötava töötlussilmuse, mis kuulab tellitud teemadel saabuvaid sõnumeid. Paho 2 vajab Python 3.7 või uuemat versiooni; kasuta praegu toetatud Pythoni versiooni.
 
-1. Käivitage kood samamoodi nagu käivitasite koodi ülesande eelmisest osast. Kui kasutate virtuaalset IoT-seadet, veenduge, et CounterFit rakendus töötab ja valgusandur ning LED on loodud õigetele pinidele.
+1. Käivita kood samamoodi, nagu käivitasid koodi ülesande eelmises osas. Kui kasutad virtuaalset IoT-seadet, veendu, et CounterFit rakendus töötab ning valgusandur ja LED on loodud õigetele viikudele.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,11 +74,13 @@ Kirjutage seadme kood.
     Light level: 0
     ```
 
-> 💁 Selle koodi leiate [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) kaustast või [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) kaustast.
+> 💁 Selle koodi leiad kaustast [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) või kaustast [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) kaustast.
 
-😀 Olete edukalt ühendanud oma seadme MQTT maakleriga.
+😀 Ühendasid seadme edukalt MQTT-maakleriga.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

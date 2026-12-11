@@ -1,12 +1,12 @@
-# Styr din natlampe over internettet - Virtuel IoT-hardware og Raspberry Pi
+# Styr din natlampe via internettet – virtuel IoT-hardware og Raspberry Pi
 
-IoT-enheden skal kodes til at kommunikere med *test.mosquitto.org* ved hjælp af MQTT for at sende telemetridata med lysfølerens aflæsninger og modtage kommandoer til at styre LED'en.
+IoT-enheden skal programmeres til at kommunikere med *test.mosquitto.org* ved hjælp af MQTT til at sende telemetriværdier med aflæsningen fra lyssensoren og modtage kommandoer til at styre LED'en.
 
-I denne del af lektionen vil du forbinde din Raspberry Pi eller virtuelle IoT-enhed til en MQTT-broker.
+I denne del af lektionen forbinder du din Raspberry Pi eller virtuelle IoT-enhed til en MQTT-broker.
 
 ## Installer MQTT-klientpakken
 
-For at kommunikere med MQTT-brokeren skal du installere en MQTT-biblioteks-pip-pakke enten på din Pi eller i dit virtuelle miljø, hvis du bruger en virtuel enhed.
+For at kommunikere med MQTT-brokeren skal du installere en MQTT-bibliotekspakke med pip enten på din Pi eller i dit virtuelle miljø, hvis du bruger en virtuel enhed.
 
 ### Opgave
 
@@ -14,31 +14,31 @@ Installer pip-pakken
 
 1. Åbn natlampeprojektet i VS Code.
 
-1. Hvis du bruger en virtuel IoT-enhed, skal du sikre dig, at terminalen kører det virtuelle miljø. Hvis du bruger en Raspberry Pi, vil du ikke bruge et virtuelt miljø.
+1. Hvis du bruger en virtuel IoT-enhed, skal du sikre dig, at terminalen kører i det virtuelle miljø. Hvis du bruger en Raspberry Pi, bruger du ikke et virtuelt miljø.
 
-1. Kør følgende kommando for at installere MQTT-pip-pakken:
+1. Kør følgende kommando for at installere MQTT-pakken med pip:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
-## Kod enheden
+## Programmer enheden
 
-Enheden er klar til at blive kodet.
+Enheden er klar til at blive programmeret.
 
 ### Opgave
 
 Skriv enhedens kode.
 
-1. Tilføj følgende import øverst i `app.py`-filen:
+1. Tilføj følgende import øverst i `app.py` filen:
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    Biblioteket `paho.mqtt.client` gør det muligt for din app at kommunikere via MQTT.
+    Biblioteket `paho.mqtt.client` giver din app mulighed for at kommunikere via MQTT.
 
-1. Tilføj følgende kode efter definitionerne af lysføleren og LED'en:
+1. Tilføj følgende kode efter definitionerne af lyssensoren og LED'en:
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ Skriv enhedens kode.
     client_name = id + 'nightlight_client'
     ```
 
-    Erstat `<ID>` med en unik ID, der vil blive brugt som navnet på denne enhedsklient og senere til de emner, som denne enhed publicerer og abonnerer på. Brokeren *test.mosquitto.org* er offentlig og bruges af mange mennesker, inklusive andre studerende, der arbejder med denne opgave. At have et unikt MQTT-klientnavn og emnenavne sikrer, at din kode ikke konflikter med andres. Du vil også få brug for denne ID, når du opretter serverkoden senere i denne opgave.
+    Erstat `<ID>` med et unikt ID, der bruges som navn på denne enhedsklient og senere til de emner, som enheden publicerer og abonnerer på. MQTT-brokeren *test.mosquitto.org* er offentlig og bruges af mange mennesker, herunder andre elever, der arbejder med denne opgave. Et unikt MQTT-klientnavn og unikke emnenavne sikrer, at din kode ikke kommer i konflikt med andres. Du skal også bruge dette ID, når du senere i opgaven opretter serverkoden.
 
-    > 💁 Du kan bruge en hjemmeside som [GUIDGen](https://www.guidgen.com) til at generere en unik ID.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `client_name` er et unikt navn for denne MQTT-klient på brokeren.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Tilføj følgende kode under denne nye kode for at oprette et MQTT-klientobjekt og forbinde til MQTT-brokeren:
+1. Tilføj følgende kode under denne nye kode for at oprette et MQTT-klientobjekt og oprette forbindelse til MQTT-brokeren:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Skriv enhedens kode.
     print("MQTT connected!")
     ```
 
-    Denne kode opretter klientobjektet, forbinder til den offentlige MQTT-broker og starter en behandlingssløjfe, der kører i en baggrundstråd og lytter efter meddelelser på alle abonnerede emner.
+    Denne kode opretter klientobjektet ved hjælp af Pahos version 2-callback-API, med `client_id` indstillet til dit unikke klientnavn. Den opretter forbindelse til den offentlige MQTT-broker og starter en behandlingsløkke, der kører i en baggrundstråd og lytter efter meddelelser på alle emner, der abonneres på. Paho 2 kræver Python 3.7 eller nyere; brug en Python-version, der stadig understøttes.
 
-1. Kør koden på samme måde, som du kørte koden fra den forrige del af opgaven. Hvis du bruger en virtuel IoT-enhed, skal du sikre dig, at CounterFit-appen kører, og at lysføleren og LED'en er oprettet på de korrekte pins.
+1. Kør koden på samme måde, som du kørte koden fra den foregående del af opgaven. Hvis du bruger en virtuel IoT-enhed, skal du sørge for, at CounterFit-appen kører, og at lyssensoren og LED'en er oprettet på de korrekte ben.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,11 +74,13 @@ Skriv enhedens kode.
     Light level: 0
     ```
 
-> 💁 Du kan finde denne kode i mappen [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) eller mappen [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi).
+> 💁 Du kan finde denne kode i mappen [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) eller i mappen [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Du har med succes forbundet din enhed til en MQTT-broker.
+😀 Du har oprettet forbindelse mellem din enhed og en MQTT-broker.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

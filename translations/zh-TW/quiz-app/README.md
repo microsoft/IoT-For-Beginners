@@ -1,116 +1,64 @@
 # 測驗
 
-這些測驗是 IoT 初學者課程（https://aka.ms/iot-beginners）的課前和課後測驗。
+以下是《 [IoT for Beginners](https://aka.ms/iot-beginners)》的課前與課後測驗。此應用程式使用 Vue 3、Vue Router 4 和 Vue I18n 11，並使用 Vite 進行開發與正式環境建置。
 
-## 專案設置
+測驗題目打包自 `src/assets/translations`。編輯題目時請保留原有的 JSON 格式；題目文字會以純文字顯示，不會作為 HTML 或翻譯訊息運算式處理。
 
+## 專案設定
+
+請在 Node 22 系列中安裝 Node.js 22.12 或更新版本，或安裝 Node 24 或更新版本。請從 `quiz-app` 資料夾安裝鎖定檔中記錄的確切版本：
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### 編譯並熱加載以進行開發
+啟動開發伺服器，然後開啟終端機中顯示的 localhost 網址：
 
-```
+```sh
 npm run serve
 ```
 
-### 編譯並壓縮以進行生產環境
+開發伺服器會繫結至 `127.0.0.1`。請僅在本機使用：這不是正式環境伺服器，不應公開至網際網路。
 
-```
+## 建置與檢查
+
+在 `dist`中建置正式環境的靜態檔案，然後使用 ESLint 檢查原始碼：
+
+```sh
 npm run build
-```
-
-### 檢查並修復文件
-
-```
 npm run lint
 ```
 
-### 自定義配置
+若要在本機試用正式環境建置版本，請執行 `npm run preview`。開發和預覽指令都僅限本機使用。
 
-請參閱 [配置參考](https://cli.vuejs.org/config/)。
+瀏覽器回歸測試涵蓋所有四種支援的語言環境、測驗作答與完成、導覽，以及不支援的語言環境輸入。在上方建置測驗應用程式後，請從儲存庫根目錄執行以下指令，安裝測試相依套件與瀏覽器，然後執行測試：
 
-致謝：感謝此測驗應用的原始版本：https://github.com/arpan45/simple-quiz-vue
-
-## 部署到 Azure
-
-以下是幫助您開始的逐步指南：
-
-1. Fork 一個 GitHub 儲存庫  
-確保您的靜態網站應用程式代碼在您的 GitHub 儲存庫中。Fork 此儲存庫。
-
-2. 建立 Azure 靜態網站應用程式  
-- 建立一個 [Azure 帳戶](http://azure.microsoft.com)  
-- 前往 [Azure 入口網站](https://portal.azure.com)  
-- 點擊「建立資源」，然後搜尋「靜態網站應用程式」。  
-- 點擊「建立」。  
-
-3. 配置靜態網站應用程式  
-- 基本設定：  
-  - 訂閱：選擇您的 Azure 訂閱。  
-  - 資源群組：建立一個新的資源群組或使用現有的資源群組。  
-  - 名稱：為您的靜態網站應用程式提供一個名稱。  
-  - 區域：選擇最接近您用戶的區域。  
-
-- #### 部署詳細資訊：  
-  - 原始碼來源：選擇「GitHub」。  
-  - GitHub 帳戶：授權 Azure 訪問您的 GitHub 帳戶。  
-  - 組織：選擇您的 GitHub 組織。  
-  - 儲存庫：選擇包含靜態網站應用程式的儲存庫。  
-  - 分支：選擇您要部署的分支。  
-
-- #### 構建詳細資訊：  
-  - 構建預設：選擇您的應用程式所使用的框架（例如 React、Angular、Vue 等）。  
-  - 應用程式位置：指定包含應用程式代碼的文件夾（例如，如果在根目錄，則為 /）。  
-  - API 位置：如果有 API，請指定其位置（可選）。  
-  - 輸出位置：指定生成輸出文件的文件夾（例如 build 或 dist）。  
-
-4. 檢查並建立  
-檢查您的設置，然後點擊「建立」。Azure 將設置必要的資源，並在您的儲存庫中建立一個 GitHub Actions 工作流程。
-
-5. GitHub Actions 工作流程  
-Azure 將自動在您的儲存庫中建立一個 GitHub Actions 工作流程文件（.github/workflows/azure-static-web-apps-<name>.yml）。此工作流程將處理構建和部署過程。
-
-6. 監控部署  
-前往您的 GitHub 儲存庫中的「Actions」標籤。  
-您應該會看到一個正在運行的工作流程。此工作流程將構建並部署您的靜態網站應用程式到 Azure。  
-一旦工作流程完成，您的應用程式將在提供的 Azure URL 上線。
-
-### 範例工作流程文件
-
-以下是 GitHub Actions 工作流程文件的範例：  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### 其他資源
-- [Azure 靜態網站應用程式文件](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions 文件](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## 部署至 Azure
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解讀概不負責。
+請部署 `quiz-app/dist`的內容，而非原始碼樹或開發伺服器。在 [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)中連結你的分支，並使用以下建置設定：
+
+| 設定 | 值 |
+| --- | --- |
+| 應用程式位置 | `quiz-app` |
+| API 位置 | 留白 |
+| 輸出位置 | `dist` |
+| Node.js | 支援的版本 `package.json` |
+
+讓 Azure 產生部署工作流程，並將部署權杖儲存為 GitHub Actions 密碼。切勿將權杖放入原始碼。
+
+隨附的 `public/staticwebapp.config.json` 會將用戶端路由（例如 `/quiz/1` ）改寫為 `index.html`，因此重新整理測驗網址也能正常運作。其他靜態主機也需要相同的 history fallback。若要部署至子目錄，請在 `base` 中設定 Vite 的 `vite.config.mjs`選項；路由器會自動使用該基底路徑。
+
+致謝：改編自 [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

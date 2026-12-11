@@ -1,120 +1,64 @@
-# Quizzes
+# Quiz dem
 
-Dis quizzes na di pre- and post-lecture quizzes for di IoT for Beginners curriculum wey dey for https://aka.ms/iot-beginners
+Dis na quizzes wey dem dey do before and after lecture for [IoT for Beginners](https://aka.ms/iot-beginners). Di app dey use Vue 3, Vue Router 4 and Vue I18n 11, while Vite dey handle development and production builds.
 
-## Project setup
+Dem bundle quiz questions from `src/assets/translations`. When you dey edit questions, keep di JSON format wey dem get already; dem dey show question text as plain text, no be HTML or translation-message expressions.
 
+## Set up di project
+
+Install Node.js 22.12 or newer for di Node 22 line, or Node 24 or newer. From di `quiz-app` folder, install di exact versions wey dey inside di lockfile:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### E go compile and hot-reload for development
+Start di development server, then open di localhost URL wey terminal print:
 
-```
+```sh
 npm run serve
 ```
 
-### E go compile and minify for production
+Di development server dey bind to `127.0.0.1`. Keep am for your local machine: e no be production server, and make you no expose am to di Internet.
 
-```
+## Build and check
+
+Build static production files for `dist`, then use ESLint check di source:
+
+```sh
 npm run build
-```
-
-### E go lint and fix files
-
-```
 npm run lint
 ```
 
-### Customize configuration
+To try di production build for your local machine, run `npm run preview`. Di development and preview commands dey work only for your local machine.
 
-Check [Configuration Reference](https://cli.vuejs.org/config/).
+Browser regression tests dey cover all four supported locales, quiz answers and completion, navigation, and locale inputs wey no dey supported. After you build di quiz app wey dey above, run these commands from di repository root to install di test dependencies and browser, then run di tests:
 
-Credits: Big thanks to di original version of dis quiz app: https://github.com/arpan45/simple-quiz-vue
-
-
-## How to Deploy am for Azure
-
-Here na step-by-step guide to help you start:
-
-1. Fork di GitHub Repository
-Make sure say your static web app code dey your GitHub repository. Fork dis repository.
-
-2. Create Azure Static Web App
-- Create [Azure account](http://azure.microsoft.com)
-- Go di [Azure portal](https://portal.azure.com) 
-- Click “Create a resource” and search for “Static Web App”.
-- Click “Create”.
-
-3. Configure di Static Web App
-- Basics: Subscription: Select your Azure subscription.
-- Resource Group: Create new resource group or use di one wey you don already get.
-- Name: Give name for your static web app.
-- Region: Choose di region wey near your users pass.
-
-- #### Deployment Details:
-- Source: Select “GitHub”.
-- GitHub Account: Allow Azure to access your GitHub account.
-- Organization: Select your GitHub organization.
-- Repository: Choose di repository wey get your static web app.
-- Branch: Select di branch wey you wan deploy from.
-
-- #### Build Details:
-- Build Presets: Choose di framework wey your app take build (e.g., React, Angular, Vue, etc.).
-- App Location: Put di folder wey get your app code (e.g., / if e dey for root).
-- API Location: If you get API, put di location (optional).
-- Output Location: Put di folder wey di build output dey generate (e.g., build or dist).
-
-4. Review and Create
-Check your settings and click “Create”. Azure go set up di resources wey you need and create GitHub Actions workflow for your repository.
-
-5. GitHub Actions Workflow
-Azure go automatically create GitHub Actions workflow file for your repository (.github/workflows/azure-static-web-apps-<name>.yml). Dis workflow go handle di build and deployment process.
-
-6. Monitor di Deployment
-Go di “Actions” tab for your GitHub repository.
-You go see workflow wey dey run. Dis workflow go build and deploy your static web app go Azure.
-Once di workflow finish, your app go dey live for di Azure URL wey dem provide.
-
-### Example Workflow File
-
-Here na example of how di GitHub Actions workflow file fit look like:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Additional Resources
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+## Deploy to Azure
+
+Deploy di contents of `quiz-app/dist`, no be di source tree or development server. For [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), connect your fork and use these build settings:
+
+| Setting | Value |
+| --- | --- |
+| App location | `quiz-app` |
+| API location | Leave am empty |
+| Output location | `dist` |
+| Node.js | Version wey `package.json` |
+
+Make Azure generate di deployment workflow and save di deployment token as GitHub Actions secret. No ever put di token inside source code.
+
+Di included `public/staticwebapp.config.json` dey rewrite client-side routes like `/quiz/1` go `index.html`, so refreshing quiz URL go work. Other static hosts need di same history fallback. To deploy under subdirectory, set Vite `base` option for `vite.config.mjs`; di router go use dat base automatically.
+
+Credits: E dey based on [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say automatic translation fit get mistake or no dey accurate well. Di original dokyument for di language wey dem write am first na di main correct one. For important information, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

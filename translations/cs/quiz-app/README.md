@@ -1,119 +1,64 @@
 # Kvízy
 
-Tyto kvízy jsou přednáškové a popřednáškové kvízy pro kurikulum IoT pro začátečníky na https://aka.ms/iot-beginners
+Jde o kvízy před přednáškou a po ní pro [IoT for Beginners](https://aka.ms/iot-beginners). Aplikace používá Vue 3, Vue Router 4 a Vue I18n 11; pro vývojová a produkční sestavení používá Vite.
+
+Otázky kvízu se načítají z `src/assets/translations`. Při úpravách otázek zachovejte jejich stávající formát JSON; text otázek se zobrazuje jako prostý text, nikoli jako HTML nebo výrazy překladových zpráv.
 
 ## Nastavení projektu
 
-```
-npm install
+Nainstalujte Node.js 22.12 nebo novější z řady Node 22, případně Node 24 nebo novější. Ve složce `quiz-app` nainstalujte přesné verze zaznamenané v souboru lock:
+
+```sh
+npm ci
 ```
 
-### Kompilace a automatické načítání pro vývoj
+Spusťte vývojový server a poté otevřete adresu localhost vypsanou v terminálu:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompilace a minimalizace pro produkci
+Vývojový server naslouchá na adrese `127.0.0.1`. Používejte jej pouze lokálně: nejde o produkční server a neměl by být vystaven internetu.
 
-```
+## Sestavení a kontrola
+
+Sestavte statické produkční soubory v `dist`a poté zkontrolujte zdrojový kód pomocí ESLint:
+
+```sh
 npm run build
-```
-
-### Kontrola a oprava souborů
-
-```
 npm run lint
 ```
 
-### Přizpůsobení konfigurace
+Chcete-li místně vyzkoušet produkční sestavení, spusťte `npm run preview`. Příkazy pro vývoj i náhled jsou určeny pouze pro místní použití.
 
-Viz [Konfigurační reference](https://cli.vuejs.org/config/).
+Testy regresí v prohlížeči pokrývají všechny čtyři podporované jazyky, odpovědi a dokončení kvízu, navigaci i nepodporované vstupy pro jazyk. Po sestavení aplikace kvízu výše spusťte tyto příkazy z kořene repozitáře, abyste nainstalovali závislosti pro testy a prohlížeč a poté spustili testy:
 
-Poděkování: Díky původní verzi této aplikace pro kvízy: https://github.com/arpan45/simple-quiz-vue
-
-
-## Nasazení na Azure
-
-Zde je podrobný průvodce, který vám pomůže začít:
-
-1. Forkněte GitHub repozitář  
-Ujistěte se, že váš kód statické webové aplikace je ve vašem GitHub repozitáři. Forkněte tento repozitář.
-
-2. Vytvořte Azure Static Web App  
-- Vytvořte si [Azure účet](http://azure.microsoft.com)  
-- Přejděte na [Azure portál](https://portal.azure.com)  
-- Klikněte na „Vytvořit prostředek“ a vyhledejte „Static Web App“.  
-- Klikněte na „Vytvořit“.  
-
-3. Konfigurace Static Web App  
-- Základy:  
-  - Předplatné: Vyberte své Azure předplatné.  
-  - Skupina prostředků: Vytvořte novou skupinu prostředků nebo použijte existující.  
-  - Název: Zadejte název pro vaši statickou webovou aplikaci.  
-  - Region: Vyberte region nejbližší vašim uživatelům.  
-
-- #### Podrobnosti nasazení:  
-  - Zdroj: Vyberte „GitHub“.  
-  - GitHub účet: Autorizujte Azure pro přístup k vašemu GitHub účtu.  
-  - Organizace: Vyberte vaši GitHub organizaci.  
-  - Repozitář: Vyberte repozitář obsahující vaši statickou webovou aplikaci.  
-  - Větev: Vyberte větev, ze které chcete nasazovat.  
-
-- #### Podrobnosti sestavení:  
-  - Předvolby sestavení: Vyberte framework, na kterém je vaše aplikace postavena (např. React, Angular, Vue, atd.).  
-  - Umístění aplikace: Zadejte složku obsahující kód vaší aplikace (např. / pokud je v kořenovém adresáři).  
-  - Umístění API: Pokud máte API, zadejte jeho umístění (volitelné).  
-  - Umístění výstupu: Zadejte složku, kde je generován výstup sestavení (např. build nebo dist).  
-
-4. Kontrola a vytvoření  
-Zkontrolujte své nastavení a klikněte na „Vytvořit“. Azure nastaví potřebné prostředky a vytvoří GitHub Actions workflow ve vašem repozitáři.
-
-5. GitHub Actions Workflow  
-Azure automaticky vytvoří GitHub Actions workflow soubor ve vašem repozitáři (.github/workflows/azure-static-web-apps-<name>.yml). Tento workflow bude zajišťovat proces sestavení a nasazení.
-
-6. Sledování nasazení  
-Přejděte na záložku „Actions“ ve vašem GitHub repozitáři.  
-Měli byste vidět běžící workflow. Tento workflow sestaví a nasadí vaši statickou webovou aplikaci na Azure.  
-Jakmile workflow dokončí, vaše aplikace bude dostupná na poskytnuté Azure URL.
-
-### Příklad workflow souboru
-
-Zde je příklad, jak může GitHub Actions workflow soubor vypadat:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Další zdroje  
-- [Dokumentace Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Dokumentace GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Nasazení do Azure
+
+Nasaďte obsah složky `quiz-app/dist`, nikoli zdrojový strom ani vývojový server. Ve službě [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)připojte svůj fork a použijte tato nastavení sestavení:
+
+| Nastavení | Hodnota |
+| --- | --- |
+| Umístění aplikace | `quiz-app` |
+| Umístění API | Ponechte prázdné |
+| Umístění výstupu | `dist` |
+| Node.js | Verze podporovaná službou `package.json` |
+
+Nechte Azure vygenerovat pracovní postup nasazení a uložte jeho token nasazení jako tajný klíč GitHub Actions. Nikdy nevkládejte token do zdrojového kódu.
+
+Přiložený soubor `public/staticwebapp.config.json` přepisuje klientské trasy, například `/quiz/1` na `index.html`, takže obnovení stránky s adresou kvízu funguje. Ostatní statické hostingové služby potřebují stejné záložní přesměrování pro historii. Chcete-li nasadit do podadresáře, nastavte ve Vite možnost `base` v souboru `vite.config.mjs`; router tuto základní cestu použije automaticky.
+
+Poděkování: Vychází z projektu [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

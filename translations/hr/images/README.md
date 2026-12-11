@@ -1,12 +1,14 @@
 # Slike
 
-Slike u mapi [icons](../../../images/icons) preuzete su s [Noun Project](https://thenounproject.com) i zahtijevaju navođenje izvora. Svaka slika navodi potrebnu atribuciju. Ove slike trebaju se koristiti za bilo koji dijagram koji ih zahtijeva kako bi se osigurala dosljednost vizuala.
+Neki dijagrami koriste ikone koje je osigurao [Noun Project](https://thenounproject.com). Njihovi autori i zasluge navedeni su u [Zasluge za slike](../attributions.md). Ne postoji zasebna `icons` mapa u ovom repozitoriju; upotrijebite postojeći [Diagrams.sketch](../../../images/Diagrams.sketch) dokument kao polazište za dosljedan vizualni stil, a pri ponovnoj upotrebi ikone navedite obavezne zasluge.
 
-Datoteka [Diagrams.sketch](../../../images/Diagrams.sketch) je dokument u formatu [Sketch](https://www.sketch.com) koji sadrži sve dijagrame korištene u lekcijama i projektima. Ako sudjelujete u prijevodu, molimo vas da također prevedete ove dijagrame tako da ili kopirate i ažurirate dokument, ili pružite popis riječi koje trebate prevesti putem GitHub issue-a.
+Datoteka [Diagrams.sketch](../../../images/Diagrams.sketch) je [Sketch](https://www.sketch.com) dokument koji sadrži sve dijagrame koji se koriste u lekcijama i projektima. Ako sudjelujete u prijevodu, prevedite ih i tako da kopirate i ažurirate dokument ili da kao GitHub issue navedete popis riječi koje treba prevesti.
 
-Ostale slike koriste se kroz lekcije i projekte.
+Ostatak slika koristi se u lekcijama i projektima.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

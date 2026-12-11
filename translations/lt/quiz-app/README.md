@@ -1,118 +1,64 @@
-# Testai
+# Viktorinos
 
-Šie testai yra prieš ir po paskaitų skirti testai „IoT for Beginners“ mokymo programai, kurią rasite adresu https://aka.ms/iot-beginners
+Tai prieš paskaitą ir po jos atliekamos viktorinos, skirtos [IoT for Beginners](https://aka.ms/iot-beginners). Programėlėje naudojami Vue 3, Vue Router 4 ir Vue I18n 11, o kūrimui ir gamybinėms versijoms kurti – Vite.
 
-## Projekto nustatymas
+Viktorinos klausimai įtraukiami iš `src/assets/translations`. Redaguodami klausimus išsaugokite esamą JSON formatą; klausimų tekstas rodomas kaip paprastas tekstas, o ne HTML ar vertimo pranešimų išraiškos.
 
+## Projekto sąranka
+
+Įdiekite Node.js 22.12 ar naujesnę 22-osios versijos linijos laidą arba Node 24 ar naujesnę versiją. Aplanke `quiz-app` įdiekite tikslias užrakto faile įrašytas versijas:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompiliavimas ir automatinis perkrovimas vystymui
+Paleiskite kūrimo serverį, tada atidarykite terminale pateiktą localhost URL:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompiliavimas ir minimizavimas produkcijai
+Kūrimo serveris susieja adresą `127.0.0.1`. Naudokite jį tik vietoje: tai nėra gamybinis serveris, todėl neturėtų būti pasiekiamas iš interneto.
 
-```
+## Kūrimas ir tikrinimas
+
+Sukurkite statinius gamybinius failus aplanke `dist`, tada patikrinkite šaltinio kodą naudodami ESLint:
+
+```sh
 npm run build
-```
-
-### Failų tikrinimas ir taisymas
-
-```
 npm run lint
 ```
 
-### Konfigūracijos pritaikymas
+Norėdami išbandyti gamybinę versiją vietoje, paleiskite `npm run preview`. Tiek kūrimo, tiek peržiūros komandos skirtos naudoti tik vietoje.
 
-Žr. [Konfigūracijos nuorodą](https://cli.vuejs.org/config/).
+Naršyklės regresijos testai apima visas keturias palaikomas kalbas, viktorinos atsakymus ir užbaigimą, naršymą bei nepalaikomos kalbos įvestis. Sukūrę anksčiau aprašytą viktorinos programėlę, vykdykite šias komandas iš saugyklos šakninio katalogo, kad įdiegtumėte testavimo priklausomybes ir naršyklę, o tada paleistumėte testus:
 
-Kreditas: Dėkojame originaliai šios testų programėlės versijai: https://github.com/arpan45/simple-quiz-vue
-
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## Diegimas į Azure
 
-Štai žingsnis po žingsnio vadovas, kuris padės jums pradėti:
+Įdiekite aplanko `quiz-app/dist`turinį, o ne šaltinio medį ar kūrimo serverį. Skiltyje [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)prijunkite savo forką ir naudokite šiuos kūrimo nustatymus:
 
-1. Sukurkite GitHub saugyklos šaką
-Įsitikinkite, kad jūsų statinės interneto programos kodas yra jūsų GitHub saugykloje. Sukurkite šaką iš šios saugyklos.
+| Nustatymas | Reikšmė |
+| --- | --- |
+| Programėlės vieta | `quiz-app` |
+| API vieta | Palikite tuščią |
+| Išvesties vieta | `dist` |
+| Node.js versija | Palaikoma `package.json` |
 
-2. Sukurkite Azure statinę interneto programą
-- Sukurkite [Azure paskyrą](http://azure.microsoft.com)
-- Eikite į [Azure portalą](https://portal.azure.com) 
-- Spustelėkite „Sukurti išteklių“ ir ieškokite „Static Web App“.
-- Spustelėkite „Sukurti“.
+Leiskite Azure sugeneruoti diegimo darbo eigą ir išsaugokite diegimo prieigos raktą kaip GitHub Actions paslaptį. Niekada nedėkite prieigos rakto į šaltinio kodą.
 
-3. Konfigūruokite statinę interneto programą
-- Pagrindai: Prenumerata: Pasirinkite savo Azure prenumeratą.
-- Išteklių grupė: Sukurkite naują išteklių grupę arba naudokite esamą.
-- Pavadinimas: Nurodykite savo statinės interneto programos pavadinimą.
-- Regionas: Pasirinkite regioną, artimiausią jūsų vartotojams.
+Pridėtas `public/staticwebapp.config.json` perrašo kliento pusės maršrutus, pavyzdžiui, `/quiz/1` į `index.html`, todėl atnaujinus viktorinos URL jis veikia. Kitiems statiniams prieglobos serveriams taip pat reikia tokio paties istorijos atsarginio maršruto. Norėdami diegti poaplankyje, nustatykite Vite `base` parinktį faile `vite.config.mjs`; maršrutizatorius automatiškai naudoja šį bazinį kelią.
 
-- #### Diegimo detalės:
-- Šaltinis: Pasirinkite „GitHub“.
-- GitHub paskyra: Įgaliokite Azure pasiekti jūsų GitHub paskyrą.
-- Organizacija: Pasirinkite savo GitHub organizaciją.
-- Saugykla: Pasirinkite saugyklą, kurioje yra jūsų statinė interneto programa.
-- Šaka: Pasirinkite šaką, iš kurios norite diegti.
-
-- #### Kūrimo detalės:
-- Kūrimo šablonai: Pasirinkite sistemą, su kuria sukurta jūsų programa (pvz., React, Angular, Vue ir kt.).
-- Programos vieta: Nurodykite aplanką, kuriame yra jūsų programos kodas (pvz., / jei jis yra šaknyje).
-- API vieta: Jei turite API, nurodykite jo vietą (neprivaloma).
-- Išvesties vieta: Nurodykite aplanką, kuriame generuojama kūrimo išvestis (pvz., build arba dist).
-
-4. Peržiūra ir sukūrimas
-Peržiūrėkite savo nustatymus ir spustelėkite „Sukurti“. Azure sukurs reikalingus išteklius ir sukurs GitHub Actions darbo eigą jūsų saugykloje.
-
-5. GitHub Actions darbo eiga
-Azure automatiškai sukurs GitHub Actions darbo eigos failą jūsų saugykloje (.github/workflows/azure-static-web-apps-<name>.yml). Ši darbo eiga tvarkys kūrimo ir diegimo procesą.
-
-6. Stebėkite diegimą
-Eikite į „Actions“ skirtuką savo GitHub saugykloje.
-Turėtumėte matyti vykdomą darbo eigą. Ši darbo eiga sukurs ir įdiegs jūsų statinę interneto programą į Azure.
-Kai darbo eiga bus baigta, jūsų programa bus pasiekiama nurodytu Azure URL.
-
-### Pavyzdinis darbo eigos failas
-
-Štai pavyzdys, kaip gali atrodyti GitHub Actions darbo eigos failas:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Papildomi ištekliai
-- [Azure statinių interneto programų dokumentacija](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions dokumentacija](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Padėka: paremta [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

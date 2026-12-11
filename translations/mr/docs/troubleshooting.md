@@ -1,89 +1,117 @@
-# Raspberry Pi समस्या निवारण मार्गदर्शक
+# Raspberry Pi समस्यानिवारण मार्गदर्शिका
 
-हा मार्गदर्शक Raspberry Pi उपकरणांवर IoT प्रकल्प चालवताना येणाऱ्या सामान्य समस्यांचे समाधान प्रदान करतो.  
-हे Beginners साठी IoT-For-Beginners अभ्यासक्रमानुसार तयार केले गेले आहे, पण सामान्य Pi विकासासाठीही उपयुक्त आहे.
+ही मार्गदर्शिका Raspberry Pi उपकरणांवर IoT प्रकल्प चालवताना आढळणाऱ्या सामान्य समस्यांवरील उपाय देते.  
+IoT-For-Beginners अभ्यासक्रमाचे अनुसरण करणाऱ्या नवशिक्यांसाठी ही तयार केली आहे, पण सामान्य Pi विकासासाठीही उपयुक्त आहे.
 
 ---
 
 ## 1. स्थापना आणि अवलंबित्व त्रुटी
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-जेव्हा आवश्यक Python मॉड्यूल्स स्थापित नसतात तेव्हा हे होते.
+आवश्यक Python मॉड्यूल्स स्थापित नसल्यास असे घडते.
 
-**सुधारणा**
+**उपाय:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### स्क्रिप्ट चालवताना ❗ परवानगी नाकारली
+उच्च विशेषाधिकारांशिवाय GPIO, I2C किंवा सिस्टम हार्डवेअर वापरल्यामुळे हे अनेकदा घडते.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**झटपट उपाय:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**शिफारस केलेला उपाय (वापरणे टाळतो `sudo` प्रत्येक वेळी):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI काम करत नाही
+
+### ❗ `RuntimeError: No access to GPIO`
+
+वापरकर्त्याला GPIO गटात जोडा:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI उपकरणे आढळत नाहीत
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. इंटरफेस सक्षम करा:
+   ```bash
+   sudo raspi-config
+   ```
+   → **इंटरफेस पर्याय**
+   
+   → **I2C सक्षम करा** / **SPI सक्षम करा**
+2. I2C उपकरण दिसत आहे का ते तपासा:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. कॅमेरा / व्हिडिओ समस्या
+❗ कॅमेरा आढळत नाही किंवा सुरू होत नाही
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. कॅमेरा इंटरफेस सक्षम करा:
+   ```bash
+   sudo raspi-config
+   ```
+   → **इंटरफेस पर्याय** → **कॅमेरा** → **सक्षम करा**
+2. सिस्टम रीबूट करा:
+   ```bash
+   sudo reboot
+   ```
+3. कॅमेरा दिसत आहे का ते तपासा:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. वाय-फाय / SSH / कनेक्टिव्हिटी समस्या
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| समस्या                          | उपाय                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH कनेक्शन नाकारले           | `sudo raspi-config → Interface Options → SSH` |
+| उपकरण नेटवर्कवर दिसत नाही    | IP तपासण्यासाठी वापरा: `hostname -I`                 |
+| वाय-फायचा वेग कमी / अस्थिर कनेक्शन | 2.4 GHz बँडला प्राधान्य द्या, OS अद्ययावत करा                |
+| Pi ला हेडलेस मोडमध्ये वापरता येत नाही     | जोडा `ssh` फाइल बूट विभाजनात              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. कार्यप्रदर्शन समस्या
 
-Close unused applications
+### ❗ Raspberry Pi मंद गतीने चालत आहे / अडखळत
 
-Reduce background services
+वापरात नसलेले अनुप्रयोग बंद करा
 
-Use Lite OS if no desktop needed
+पार्श्वभूमीतील सेवा कमी करा
 
-Ensure sufficient power supply (5V/3A or better)
+डेस्कटॉपची गरज नसल्यास Lite OS वापरा
 
-Check CPU load:
-top
-htop
+पुरेसा वीजपुरवठा असल्याची खात्री करा (5V/3A किंवा त्याहून अधिक)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU तपासा / मेमरीवरील भार:** 
+  ```bash
+  top
+  htop
+  ```
+* **स्टोरेज समस्या:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **अस्वीकरण**:
-हा दस्तऐवज AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून अनुवादित केला आहे. आम्ही अचूकतेसाठी प्रयत्न करत असलो तरी, कृपया लक्षात घ्या की स्वयंचलित अनुवादांमध्ये चुका किंवा असत्यता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला जावा. महत्त्वपूर्ण माहितीसाठी व्यावसायिक मानवी अनुवाद शिफारसीय आहे. या अनुवादाच्या वापरामुळे होणाऱ्या कोणत्याही गैरसमजात किंवा गैरवाचनासाठी आम्ही जबाबदार नाही.
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

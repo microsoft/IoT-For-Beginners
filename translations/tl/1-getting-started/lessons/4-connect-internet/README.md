@@ -1,242 +1,244 @@
-# Ikonekta ang Iyong Device sa Internet
+# Ikonekta ang iyong device sa Internet
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-4.7344e074ea68fa54.webp)
+![Isang sketchnote na buod ng araling ito](../../../../../translated_images/tl/lesson-4.7344e074ea68fa54.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-Ang araling ito ay itinuro bilang bahagi ng [Hello IoT series](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Ang aralin ay itinuro sa 2 video - isang 1 oras na aralin, at isang 1 oras na office hour na mas malalim na tinalakay ang mga bahagi ng aralin at sinagot ang mga tanong.
+Itinuro ang araling ito bilang bahagi ng [serye ng Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Itinuro ang aralin sa 2 video — isang 1-oras na aralin at isang 1-oras na oras para sa mga tanong at sagot, na mas malalim na tumalakay sa mga bahagi ng aralin at sumagot sa mga tanong.
 
 [![Aralin 4: Ikonekta ang Iyong Device sa Internet](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![Aralin 4: Ikonekta ang Iyong Device sa Internet - Office hours](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![Aralin 4: Ikonekta ang Iyong Device sa Internet — Oras para sa mga tanong at sagot](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
-> 🎥 I-click ang mga imahe sa itaas upang panoorin ang mga video
+> 🎥 I-click ang mga larawan sa itaas para panoorin ang mga video
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
 
 ## Panimula
 
-Ang **I** sa IoT ay nangangahulugang **Internet** - ang koneksyon sa cloud at mga serbisyo na nagbibigay-daan sa maraming tampok ng mga IoT device, mula sa pagkolekta ng mga sukat mula sa mga sensor na nakakonekta sa device, hanggang sa pagpapadala ng mga mensahe upang kontrolin ang mga actuator. Karaniwang kumokonekta ang mga IoT device sa isang cloud IoT service gamit ang isang standard na communication protocol, at ang serbisyong ito ay konektado sa iba pang bahagi ng iyong IoT application, mula sa mga AI service para sa matalinong desisyon sa iyong data, hanggang sa mga web app para sa kontrol o pag-uulat.
+Ang **I** sa IoT ay nangangahulugang **Internet** — ang konektibidad at mga serbisyo sa cloud na nagbibigay-daan sa maraming feature ng mga IoT device, mula sa pangangalap ng mga sukat mula sa mga sensor na nakakonekta sa device hanggang sa pagpapadala ng mga mensaheng kumokontrol sa mga actuator. Karaniwang kumokonekta ang mga IoT device sa iisang serbisyo ng IoT sa cloud gamit ang karaniwang protocol ng komunikasyon, at nakakonekta naman ang serbisyong iyon sa iba pang bahagi ng iyong IoT application — mula sa mga serbisyo ng AI na tumutulong gumawa ng matatalinong pasya batay sa iyong data hanggang sa mga web app para sa pagkontrol o pag-uulat.
 
-> 🎓 Ang data na nakokolekta mula sa mga sensor at ipinapadala sa cloud ay tinatawag na telemetry.
+> 🎓 Tinatawag na telemetry ang data na kinakalap mula sa mga sensor at ipinapadala sa cloud.
 
-Ang mga IoT device ay maaaring tumanggap ng mga mensahe mula sa cloud. Kadalasan, ang mga mensaheng ito ay naglalaman ng mga utos - mga tagubilin upang magsagawa ng isang aksyon alinman sa loob (tulad ng pag-reboot o pag-update ng firmware), o gamit ang isang actuator (tulad ng pag-on ng ilaw).
+Maaaring makatanggap ng mga mensahe mula sa cloud ang mga IoT device. Kadalasan, naglalaman ang mga mensahe ng mga command — mga tagubilin para magsagawa ng pagkilos, sa loob man ng device (gaya ng pag-restart o pag-update ng firmware), o gamit ang actuator (gaya ng pagbukas ng ilaw).
 
-Ang araling ito ay nagpapakilala ng ilang communication protocol na maaaring gamitin ng mga IoT device upang kumonekta sa cloud, at ang mga uri ng data na maaari nilang ipadala o matanggap. Magkakaroon ka rin ng hands-on na karanasan sa mga ito, idadagdag ang internet control sa iyong nightlight, at ililipat ang LED control logic sa 'server' code na tumatakbo nang lokal.
+Ipinapakilala sa araling ito ang ilan sa mga protocol ng komunikasyon na magagamit ng mga IoT device para kumonekta sa cloud, pati na ang mga uri ng data na maaari nilang ipadala o tanggapin. Magkakaroon ka rin ng praktikal na karanasan sa paggamit ng mga ito: magdaragdag ka ng kontrol sa Internet para sa iyong ilaw-panggabi at ililipat ang lohika ng pagkontrol sa LED sa code na 'server' na lokal na tumatakbo.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Mga Communication Protocol](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Message Queueing Telemetry Transport (MQTT)](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Telemetry](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Mga Utos](../../../../../1-getting-started/lessons/4-connect-internet)
+* [Mga protocol ng komunikasyon](#communication-protocols)
+* [Message Queueing Telemetry Transport (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [Telemetry](#telemetry)
+* [Mga command](#commands)
 
-## Mga Communication Protocol
+## Mga protocol ng komunikasyon
 
-Mayroong iba't ibang sikat na communication protocol na ginagamit ng mga IoT device upang makipag-ugnayan sa Internet. Ang pinakasikat ay nakabatay sa publish/subscribe messaging sa pamamagitan ng isang uri ng broker. Ang mga IoT device ay kumokonekta sa broker at nagpa-publish ng telemetry at nag-subscribe sa mga utos. Ang mga cloud service ay kumokonekta rin sa broker at nag-subscribe sa lahat ng telemetry messages at nagpa-publish ng mga utos alinman sa mga partikular na device, o sa mga grupo ng device.
+May ilang popular na protocol ng komunikasyon na ginagamit ng mga IoT device para makipag-ugnayan sa Internet. Ang mga pinakasikat ay batay sa publish/subscribe na pagmemensahe sa pamamagitan ng isang uri ng broker. Kumokonekta ang mga IoT device sa broker para mag-publish ng telemetry at mag-subscribe sa mga command. Kumokonekta rin sa broker ang mga serbisyo sa cloud para mag-subscribe sa lahat ng mensahe ng telemetry at mag-publish ng mga command para sa mga partikular na device o grupo ng mga device.
 
-![Ang mga IoT device ay kumokonekta sa isang broker at nagpa-publish ng telemetry at nag-subscribe sa mga utos. Ang mga cloud service ay kumokonekta sa broker at nag-subscribe sa lahat ng telemetry at nagpapadala ng mga utos sa mga partikular na device.](../../../../../translated_images/tl/pub-sub.7c7ed43fe9fd15d4.webp)
+![Kumokonekta ang mga IoT device sa isang broker para mag-publish ng telemetry at mag-subscribe sa mga command. Kumokonekta sa broker ang mga serbisyo sa cloud, nag-su-subscribe sa lahat ng telemetry at nagpapadala ng mga command sa mga partikular na device.](../../../../../translated_images/tl/pub-sub.7c7ed43fe9fd15d4.webp)
 
-Ang MQTT ang pinakasikat na communication protocol para sa mga IoT device at tatalakayin ito sa araling ito. Ang iba pang mga protocol ay kinabibilangan ng AMQP at HTTP/HTTPS.
+Ang MQTT ang pinakasikat na protocol ng komunikasyon para sa mga IoT device at tatalakayin ito sa araling ito. Kabilang sa iba pang protocol ang AMQP at HTTP/HTTPS.
 
 ## Message Queueing Telemetry Transport (MQTT)
 
-Ang [MQTT](http://mqtt.org) ay isang magaan, open standard na messaging protocol na maaaring magpadala ng mga mensahe sa pagitan ng mga device. Ito ay dinisenyo noong 1999 upang subaybayan ang mga oil pipeline, bago ito inilabas bilang isang open standard 15 taon ang nakalipas ng IBM.
+[Ang MQTT](http://mqtt.org) ay isang magaan at bukas na pamantayang protocol ng pagmemensahe na makapagpapadala ng mga mensahe sa pagitan ng mga device. Dinisenyo ito noong 1999 para subaybayan ang mga pipeline ng langis, at inilabas bilang bukas na pamantayan ng IBM makalipas ang 15 taon.
 
-Ang MQTT ay may isang broker at maraming kliyente. Lahat ng kliyente ay kumokonekta sa broker, at ang broker ang nagre-route ng mga mensahe sa mga kaukulang kliyente. Ang mga mensahe ay niruruta gamit ang mga tinatawag na topic, sa halip na direktang ipadala sa isang indibidwal na kliyente. Ang isang kliyente ay maaaring mag-publish sa isang topic, at ang anumang kliyente na nag-subscribe sa topic na iyon ay makakatanggap ng mensahe.
+May iisang broker at maraming client ang MQTT. Kumokonekta ang lahat ng client sa broker, at niruruta ng broker ang mga mensahe sa mga kaugnay na client. Niruruta ang mga mensahe gamit ang mga pinangalanang paksa, sa halip na direktang ipadala sa isang partikular na client. Maaaring mag-publish ang isang client sa isang paksa, at matatanggap ng lahat ng client na naka-subscribe sa paksang iyon ang mensahe.
 
-![IoT device na nagpa-publish ng telemetry sa /telemetry topic, at ang cloud service na nag-subscribe sa topic na iyon](../../../../../translated_images/tl/mqtt.cbf7f21d9adc3e17.webp)
+![IoT device na nagpa-publish ng telemetry sa /paksa ng telemetry, at serbisyo sa cloud na naka-subscribe sa paksang iyon](../../../../../translated_images/tl/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Mag-research. Kung marami kang IoT device, paano mo masisiguro na ang iyong MQTT broker ay kayang hawakan ang lahat ng mensahe?
+✅ Magsaliksik. Kung marami kang IoT device, paano mo matitiyak na kayang pangasiwaan ng iyong MQTT broker ang lahat ng mensahe?
 
-### Ikonekta ang Iyong IoT Device sa MQTT
+### Ikonekta ang iyong IoT device sa MQTT
 
-Ang unang bahagi ng pagdaragdag ng Internet control sa iyong nightlight ay ang pagkonekta nito sa isang MQTT broker.
+Ang unang hakbang sa pagdaragdag ng kontrol sa Internet sa iyong ilaw-panggabi ay ikonekta ito sa isang MQTT broker.
 
 #### Gawain
 
 Ikonekta ang iyong device sa isang MQTT broker.
 
-Sa bahaging ito ng aralin, ikokonekta mo ang iyong IoT nightlight sa internet upang ito ay makontrol nang malayuan. Sa susunod na bahagi ng araling ito, ang iyong IoT device ay magpapadala ng telemetry message sa pamamagitan ng MQTT sa isang public MQTT broker na may light level, kung saan ito ay kukunin ng ilang server code na iyong isusulat. Ang code na ito ay susuriin ang light level at magpapadala ng command message pabalik sa device na nagsasabi dito na i-on o i-off ang LED.
+Sa bahaging ito ng aralin, ikokonekta mo sa Internet ang iyong IoT na ilaw-panggabi para makontrol ito nang malayuan. Sa bandang huli ng araling ito, magpapadala ang iyong IoT device ng mensahe ng telemetry sa pamamagitan ng MQTT sa isang pampublikong MQTT broker, na naglalaman ng antas ng liwanag. Makukuha ito ng ilang server code na isusulat mo. Susuriin ng code na ito ang antas ng liwanag at magpapadala ng mensahe ng command pabalik sa device para utusang buksan o patayin ang LED.
 
-Ang totoong gamit ng ganitong setup ay maaaring mangolekta ng data mula sa maraming light sensor bago magdesisyon na i-on ang mga ilaw, sa isang lugar na may maraming ilaw, tulad ng isang stadium. Maaari nitong pigilan ang mga ilaw na ma-on kung ang isang sensor lamang ang natakpan ng ulap o ibon, ngunit ang iba pang mga sensor ay nakakakita pa rin ng sapat na liwanag.
+Maaaring gamitin sa totoong mundo ang ganitong setup para mangalap ng data mula sa maraming sensor ng liwanag bago magpasya kung bubuksan ang mga ilaw, sa isang lugar na maraming ilaw gaya ng istadyum. Maiiwasan nitong buksan ang mga ilaw kung isang sensor lang ang natakpan ng ulap o ibon, samantalang sapat naman ang liwanag na nakita ng iba pang mga sensor.
 
-✅ Anong iba pang mga sitwasyon ang mangangailangan ng data mula sa maraming sensor bago magpadala ng mga utos?
+✅ Anong iba pang sitwasyon ang mangangailangan ng pagsusuri sa data mula sa maraming sensor bago magpadala ng mga command?
 
-Sa halip na harapin ang mga komplikasyon ng pag-set up ng isang MQTT broker bilang bahagi ng gawaing ito, maaari kang gumamit ng isang public test server na nagpapatakbo ng [Eclipse Mosquitto](https://www.mosquitto.org), isang open-source MQTT broker. Ang test broker na ito ay pampublikong magagamit sa [test.mosquitto.org](https://test.mosquitto.org), at hindi nangangailangan ng account upang ma-set up, kaya't ito ay isang mahusay na tool para sa pag-test ng mga MQTT client at server.
+Sa halip na harapin ang mga komplikasyon ng pagse-set up ng MQTT broker bilang bahagi ng gawaing ito, maaari kang gumamit ng pampublikong test server na nagpapatakbo ng [Eclipse Mosquitto](https://www.mosquitto.org), isang open-source na MQTT broker. Pampublikong magagamit ang test broker na ito sa [test.mosquitto.org](https://test.mosquitto.org), at hindi kailangang gumawa ng account para magamit ito kaya mainam itong kasangkapan sa pagsubok ng mga MQTT client at server.
 
-> 💁 Ang test broker na ito ay pampubliko at hindi secure. Maaaring may ibang nakikinig sa iyong mga ipinapublish, kaya't hindi ito dapat gamitin sa anumang data na kailangang panatilihing pribado.
+> 💁 Pampubliko at hindi ligtas ang test broker na ito. Maaaring may sinumang nakikinig sa mga ipinapadala mo, kaya hindi ito dapat gamitin sa anumang data na kailangang manatiling pribado
 
-![Isang flow chart ng assignment na nagpapakita ng light levels na binabasa at sinusuri, at ang LED na kinokontrol](../../../../../translated_images/tl/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![Flow chart ng gawain na nagpapakita ng pagbasa at pagsusuri sa antas ng liwanag, at pagkontrol sa LED](../../../../../translated_images/tl/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-Sundin ang kaukulang hakbang sa ibaba upang ikonekta ang iyong device sa MQTT broker:
+Sundin ang naaangkop na hakbang sa ibaba para ikonekta ang iyong device sa MQTT broker:
 
 * [Arduino - Wio Terminal](wio-terminal-mqtt.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-mqtt.md)
 
-### Mas Malalim na Pagsusuri sa MQTT
+### Mas malalim na pagtalakay sa MQTT
 
-Ang mga topic ay maaaring magkaroon ng hierarchy, at ang mga kliyente ay maaaring mag-subscribe sa iba't ibang antas ng hierarchy gamit ang wildcards. Halimbawa, maaari kang magpadala ng temperature telemetry messages sa `/telemetry/temperature` topic at humidity messages sa `/telemetry/humidity` topic, pagkatapos sa iyong cloud app mag-subscribe sa `/telemetry/*` topic upang matanggap ang parehong temperature at humidity telemetry messages.
+Maaaring magkaroon ng herarkiya ang mga paksa, at maaaring mag-subscribe ang mga client sa iba't ibang antas ng herarkiya gamit ang mga wildcard. Halimbawa, maaari kang magpadala ng mga mensahe ng telemetry tungkol sa temperatura sa `/telemetry/temperature` paksa at mga mensahe tungkol sa halumigmig sa `/telemetry/humidity` paksa, at pagkatapos ay mag-subscribe sa iyong cloud app sa `/telemetry/*` paksa para matanggap ang mga mensahe ng telemetry tungkol sa temperatura at halumigmig.
 
-Ang mga mensahe ay maaaring ipadala na may quality of service (QoS), na tumutukoy sa garantiya ng pagtanggap ng mensahe.
+Maaaring ipadala ang mga mensahe na may antas ng kalidad ng serbisyo (QoS), na tumutukoy sa katiyakang matatanggap ang mensahe.
 
-* At most once - ang mensahe ay ipinapadala nang isang beses lamang at ang kliyente at broker ay hindi gumagawa ng karagdagang hakbang upang kilalanin ang paghahatid (fire and forget).
-* At least once - ang mensahe ay inuulit ng sender nang maraming beses hanggang sa matanggap ang pagkilala (acknowledged delivery).
-* Exactly once - ang sender at receiver ay nagsasagawa ng dalawang antas ng handshake upang matiyak na isang kopya lamang ng mensahe ang matatanggap (assured delivery).
+* Pinakamaraming isang beses — isang beses lang ipinapadala ang mensahe at wala nang karagdagang hakbang ang client at broker para kumpirmahing naihatid ito (ipadala at kalimutan).
+* Kahit isang beses — paulit-ulit na muling ipinapadala ng nagpadala ang mensahe hanggang sa matanggap ang pagkumpirma (kumpirmadong paghahatid).
+* Eksaktong isang beses — nagsasagawa ng dalawang yugtong pagkakamayan ang nagpadala at tumanggap para matiyak na iisang kopya lang ng mensahe ang matatanggap (tiyak na paghahatid).
 
-✅ Anong mga sitwasyon ang mangangailangan ng assured delivery message kaysa sa fire and forget message?
+✅ Anong mga sitwasyon ang maaaring mangailangan ng mensaheng may tiyak na paghahatid sa halip na mensaheng ipinapadala at kinakalimutan?
 
-Bagama't ang pangalan ay Message Queueing (initials sa MQTT), hindi talaga ito sumusuporta sa message queues. Nangangahulugan ito na kung ang isang kliyente ay nadiskonekta, pagkatapos ay muling kumonekta, hindi nito matatanggap ang mga mensaheng ipinadala habang ito ay nadiskonekta, maliban sa mga mensaheng sinimulan na nitong iproseso gamit ang QoS process. Ang mga mensahe ay maaaring magkaroon ng retained flag na nakatakda sa kanila. Kung ito ay nakatakda, ang MQTT broker ay mag-iimbak ng huling mensaheng ipinadala sa isang topic na may flag na ito, at ipadala ito sa anumang kliyente na mag-subscribe sa topic sa hinaharap. Sa ganitong paraan, palaging makakakuha ang mga kliyente ng pinakabagong mensahe.
+Bagama't Message Queueing ang pangalan nito (na siyang pinagmulan ng mga inisyal na MQTT), hindi talaga nito sinusuportahan ang mga pila ng mensahe. Ibig sabihin, kapag nadiskonekta ang isang client at muling kumonekta, hindi nito matatanggap ang mga mensaheng ipinadala habang hindi ito nakakonekta, maliban sa mga mensaheng sinimulan na nitong iproseso gamit ang proseso ng QoS. Maaaring lagyan ng retained flag ang mga mensahe. Kapag ginawa ito, iimbak ng MQTT broker ang huling mensaheng ipinadala sa isang paksang may ganitong flag at ipapadala ito sa sinumang client na mag-subscribe sa paksa sa hinaharap. Sa ganitong paraan, palaging makukuha ng mga client ang pinakabagong mensahe.
 
-Sinusuportahan din ng MQTT ang keep alive function na nagche-check kung ang koneksyon ay buhay pa rin sa mahabang pagitan ng mga mensahe.
+Sinusuportahan din ng MQTT ang function na keep alive na sumusuri kung aktibo pa rin ang koneksyon sa mahahabang pagitan ng mga mensahe.
 
-> 🦟 [Mosquitto mula sa Eclipse Foundation](https://mosquitto.org) ay may libreng MQTT broker na maaari mong patakbuhin upang mag-eksperimento sa MQTT, kasama ang isang public MQTT broker na maaari mong gamitin upang i-test ang iyong code, na naka-host sa [test.mosquitto.org](https://test.mosquitto.org).
+> 🦟 [May MQTT broker ang Mosquitto mula sa Eclipse Foundation](https://mosquitto.org) na libre at maaari mong patakbuhin mismo para mag-eksperimento sa MQTT. Mayroon din itong pampublikong MQTT broker na magagamit mo para subukan ang iyong code, na naka-host sa [test.mosquitto.org](https://test.mosquitto.org).
 
-Ang mga MQTT connection ay maaaring pampubliko at bukas, o naka-encrypt at secured gamit ang mga username at password, o mga certificate.
+Maaaring pampubliko at bukas ang mga koneksyon sa MQTT, o naka-encrypt at ligtas gamit ang mga username at password o certificate.
 
-> 💁 Ang MQTT ay nakikipag-ugnayan sa TCP/IP, ang parehong underlying network protocol tulad ng HTTP, ngunit sa ibang port. Maaari mo ring gamitin ang MQTT sa websockets upang makipag-ugnayan sa mga web app na tumatakbo sa browser, o sa mga sitwasyon kung saan ang mga firewall o iba pang networking rules ay nagbabawal sa standard MQTT connections.
+> 💁 Nakikipag-ugnayan ang MQTT sa pamamagitan ng TCP/IP, ang kaparehong pinagbabatayang network protocol na ginagamit ng HTTP, pero sa ibang port. Maaari mo ring gamitin ang MQTT sa pamamagitan ng websockets para makipag-ugnayan sa mga web app na tumatakbo sa browser, o sa mga sitwasyong hinaharangan ng mga firewall o iba pang panuntunan sa network ang mga karaniwang koneksyon sa MQTT.
 
 ## Telemetry
 
-Ang salitang telemetry ay nagmula sa mga salitang Griyego na nangangahulugang sukatin nang malayuan. Ang telemetry ay ang pagkolekta ng data mula sa mga sensor at pagpapadala nito sa cloud.
+Nagmula ang salitang telemetry sa mga salitang-ugat na Griyego na nangangahulugang sumukat nang malayuan. Ang telemetry ay ang pangangalap ng data mula sa mga sensor at pagpapadala nito sa cloud.
 
-> 💁 Isa sa mga pinakaunang telemetry device ay naimbento sa France noong 1874 at nagpadala ng real-time na ulat ng panahon at lalim ng niyebe mula sa Mont Blanc patungong Paris. Gumamit ito ng mga pisikal na wire dahil wala pang wireless technologies noong panahong iyon.
+> 💁 Isa sa mga pinakaunang telemetry device ay naimbento sa France noong 1874 at nagpapadala ito ng real-time na impormasyon tungkol sa lagay ng panahon at kapal ng niyebe mula Mont Blanc papuntang Paris. Gumamit ito ng mga pisikal na kawad dahil hindi pa magagamit noon ang mga wireless na teknolohiya.
 
 Balikan natin ang halimbawa ng smart thermostat mula sa Aralin 1.
 
-![Isang Internet connected thermostat na gumagamit ng maraming room sensor](../../../../../translated_images/tl/telemetry.21e5d8b97649d2eb.webp)
+![Thermostat na nakakonekta sa Internet at gumagamit ng maraming sensor sa mga kuwarto](../../../../../translated_images/tl/telemetry.21e5d8b97649d2eb.webp)
 
-Ang thermostat ay may mga temperature sensor upang mangolekta ng telemetry. Malamang na mayroon itong isang built-in na temperature sensor, at maaaring kumonekta sa maraming external temperature sensor gamit ang isang wireless protocol tulad ng [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
+May mga sensor ng temperatura ang thermostat para mangalap ng telemetry. Malamang na may isang sensor ng temperatura itong nakapaloob, at maaari rin itong kumonekta sa maraming panlabas na sensor ng temperatura gamit ang wireless na protocol gaya ng [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-Halimbawa ng telemetry data na maaaring ipadala nito:
+Narito ang isang halimbawa ng data ng telemetry na maaari nitong ipadala:
 
 | Pangalan | Halaga | Paglalarawan |
 | ---- | ----- | ----------- |
-| `thermostat_temperature` | 18°C | Ang temperatura na nasukat ng built-in na temperature sensor ng thermostat |
-| `livingroom_temperature` | 19°C | Ang temperatura na nasukat ng isang remote temperature sensor na pinangalanang `livingroom` upang tukuyin ang silid kung saan ito naroroon |
-| `bedroom_temperature` | 21°C | Ang temperatura na nasukat ng isang remote temperature sensor na pinangalanang `bedroom` upang tukuyin ang silid kung saan ito naroroon |
+| `thermostat_temperature` | 18°C | Temperaturang sinukat ng nakapaloob na sensor ng temperatura ng thermostat |
+| `livingroom_temperature` | 19°C | Temperaturang sinukat ng remote na sensor ng temperatura na pinangalanang `livingroom` para matukoy kung saang kuwarto ito naroroon |
+| `bedroom_temperature` | 21°C | Temperaturang sinukat ng remote na sensor ng temperatura na pinangalanang `bedroom` para matukoy kung saang kuwarto ito naroroon |
 
-Ang cloud service ay maaaring gumamit ng telemetry data na ito upang gumawa ng mga desisyon tungkol sa kung anong mga utos ang ipapadala upang kontrolin ang heating.
+Magagamit ng serbisyo sa cloud ang data ng telemetry na ito para magpasya kung anong mga command ang ipapadala upang kontrolin ang pampainit.
 
-### Magpadala ng Telemetry mula sa Iyong IoT Device
+### Magpadala ng telemetry mula sa iyong IoT device
 
-Ang susunod na bahagi sa pagdaragdag ng Internet control sa iyong nightlight ay ang pagpapadala ng light level telemetry sa MQTT broker sa isang telemetry topic.
+Ang susunod na hakbang sa pagdaragdag ng kontrol sa Internet sa iyong ilaw-panggabi ay ipadala ang telemetry ng antas ng liwanag sa MQTT broker gamit ang paksa ng telemetry.
 
-#### Gawain - magpadala ng telemetry mula sa iyong IoT device
+#### Gawain — magpadala ng telemetry mula sa iyong IoT device
 
-Magpadala ng light level telemetry sa MQTT broker.
+Magpadala ng telemetry ng antas ng liwanag sa MQTT broker.
 
-Ang data ay ipinapadala na naka-encode bilang JSON - pinaikli para sa JavaScript Object Notation, isang standard para sa pag-encode ng data sa text gamit ang key/value pairs.
+Ipinapadala ang data na naka-encode bilang JSON — daglat ng JavaScript Object Notation, isang pamantayan para mag-encode ng data bilang teksto gamit ang mga pares na key/value.
 
-✅ Kung hindi ka pa nakatagpo ng JSON dati, maaari kang matuto pa tungkol dito sa [JSON.org documentation](https://www.json.org/).
+✅ Kung hindi ka pa nakagamit ng JSON, maaari kang matuto pa tungkol dito sa [dokumentasyon ng JSON.org](https://www.json.org/).
 
-Sundin ang kaukulang hakbang sa ibaba upang magpadala ng telemetry mula sa iyong device patungo sa MQTT broker:
+Sundin ang naaangkop na hakbang sa ibaba para magpadala ng telemetry mula sa iyong device papunta sa MQTT broker:
 
 * [Arduino - Wio Terminal](wio-terminal-telemetry.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-telemetry.md)
 
-### Tumanggap ng Telemetry mula sa MQTT Broker
+### Tumanggap ng telemetry mula sa MQTT broker
 
-Walang saysay ang pagpapadala ng telemetry kung walang nakikinig dito. Ang light level telemetry ay nangangailangan ng isang bagay na nakikinig dito upang iproseso ang data. Ang 'server' code na ito ay ang uri ng code na ide-deploy mo sa isang cloud service bilang bahagi ng mas malaking IoT application, ngunit dito ay patatakbuhin mo ang code na ito nang lokal sa iyong computer (o sa iyong Pi kung doon ka mismo nagko-code). Ang server code ay binubuo ng isang Python app na nakikinig sa telemetry messages sa pamamagitan ng MQTT na may light levels. Sa susunod na bahagi ng araling ito, gagawin mo itong mag-reply gamit ang isang command message na may mga tagubilin upang i-on o i-off ang LED.
+Walang saysay ang pagpapadala ng telemetry kung walang nakikinig dito sa kabilang panig. Kailangang may nakikinig sa telemetry ng antas ng liwanag para maproseso ang data. Ang ganitong 'server' code ang karaniwang ipinapadala mo sa isang serbisyo sa cloud bilang bahagi ng mas malaking IoT application, pero dito ay lokal mong patatakbuhin ang code sa iyong computer (o sa iyong Pi kung doon ka mismo nagko-code). Binubuo ang server code ng Python app na nakikinig sa mga mensahe ng telemetry ng antas ng liwanag gamit ang MQTT. Sa bandang huli ng araling ito, gagawin mo itong tumugon ng mensahe ng command na nagtuturo kung bubuksan o papatayin ang LED.
 
-✅ Mag-research: Ano ang mangyayari sa mga MQTT message kung walang listener?
+✅ Magsaliksik: Ano ang nangyayari sa mga mensahe ng MQTT kapag walang nakikinig?
 
 #### I-install ang Python at VS Code
 
-Kung wala kang naka-install na Python at VS Code nang lokal, kakailanganin mong i-install ang mga ito upang ma-code ang server. Kung gumagamit ka ng virtual IoT device, o nagtatrabaho sa iyong Raspberry Pi, maaari mong laktawan ang hakbang na ito dahil dapat naka-install at naka-configure na ito.
+Kung hindi pa naka-install sa iyong computer ang Python at VS Code, kakailanganin mong i-install ang dalawa para maisulat ang server code. Kung gumagamit ka ng virtual na IoT device o nagtatrabaho sa iyong Raspberry Pi, maaari mong laktawan ang hakbang na ito dahil dapat ay naka-install at naka-configure na ang mga ito.
 
-##### Gawain - i-install ang Python at VS Code
+##### Gawain — i-install ang Python at VS Code
 
 I-install ang Python at VS Code.
 
-1. I-install ang Python. Sumangguni sa [Python downloads page](https://www.python.org/downloads/) para sa mga tagubilin sa pag-install ng pinakabagong bersyon ng Python.
+1. I-install ang Python. Sumangguni sa [pahina ng mga download ng Python](https://www.python.org/downloads/) para sa mga tagubilin kung paano i-install ang pinakabagong bersyon ng Python.
 
-1. I-install ang Visual Studio Code (VS Code). Ito ang editor na gagamitin mo upang isulat ang iyong virtual device code sa Python. Sumangguni sa [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) para sa mga tagubilin sa pag-install ng VS Code.
-💁 Malaya kang gumamit ng anumang Python IDE o editor para sa mga araling ito kung mayroon kang paboritong tool, ngunit ang mga aralin ay magbibigay ng mga tagubilin batay sa paggamit ng VS Code.
-1. I-install ang VS Code Pylance extension. Ito ay isang extension para sa VS Code na nagbibigay ng suporta sa Python language. Tingnan ang [Pylance extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) para sa mga tagubilin kung paano i-install ang extension na ito sa VS Code.
+1. I-install ang Visual Studio Code (VS Code). Ito ang editor na gagamitin mo para isulat sa Python ang code para sa iyong virtual na device. Sumangguni sa [dokumentasyon ng VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) para sa mga tagubilin kung paano i-install ang VS Code.
 
-#### I-configure ang Python virtual environment
+    > 💁 Malaya kang gumamit ng anumang Python IDE o editor sa mga araling ito kung may gusto kang gamitin, pero ibabatay sa paggamit ng VS Code ang mga tagubilin sa aralin.
 
-Isa sa mga makapangyarihang tampok ng Python ay ang kakayahang mag-install ng [pip packages](https://pypi.org) - mga package ng code na isinulat ng ibang tao at inilathala sa Internet. Maaari kang mag-install ng pip package sa iyong computer gamit ang isang command, pagkatapos ay gamitin ang package na iyon sa iyong code. Gagamitin mo ang pip para mag-install ng package na makikipag-ugnayan sa MQTT.
+1. I-install ang extension na Pylance para sa VS Code. Isa itong extension para sa VS Code na nagbibigay ng suporta sa wikang Python. Sumangguni sa [dokumentasyon ng extension na Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) para sa mga tagubilin kung paano i-install ang extension na ito sa VS Code.
 
-Sa default na setting, kapag nag-install ka ng package, ito ay magiging available saanman sa iyong computer, at maaaring magdulot ito ng problema sa mga bersyon ng package - tulad ng isang application na umaasa sa isang bersyon ng package na maaaring masira kapag nag-install ka ng bagong bersyon para sa ibang application. Upang maiwasan ang problemang ito, maaari kang gumamit ng [Python virtual environment](https://docs.python.org/3/library/venv.html), na mahalagang kopya ng Python sa isang dedikadong folder, at kapag nag-install ka ng pip packages, sila ay mai-install lamang sa folder na iyon.
+#### I-configure ang virtual na kapaligiran ng Python
 
-##### Gawain - i-configure ang Python virtual environment
+Isa sa mga makapangyarihang feature ng Python ang kakayahang mag-install ng [mga package ng pip](https://pypi.org) — mga package na naglalaman ng code na isinulat ng ibang tao at inilathala sa Internet. Maaari kang mag-install ng package ng pip sa iyong computer gamit ang iisang command, at pagkatapos ay gamitin ang package na iyon sa iyong code. Gagamit ka ng pip para mag-install ng package na makikipag-ugnayan sa pamamagitan ng MQTT.
 
-I-configure ang Python virtual environment at i-install ang MQTT pip packages.
+Bilang default, kapag nag-install ka ng package, magagamit ito saanman sa computer mo, at maaari itong magdulot ng mga problema sa mga bersyon ng package—halimbawa, maaaring umasa ang isang application sa isang bersyon ng package na masisira kapag nag-install ka ng bagong bersyon para sa ibang application. Para maiwasan ang problemang ito, maaari kang gumamit ng [virtual na kapaligiran ng Python](https://docs.python.org/3/library/venv.html), na sa diwa nito ay kopya ng Python sa isang nakalaang folder; kapag nag-install ka ng mga pip package, sa folder lang na iyon mai-install ang mga ito.
 
-1. Mula sa iyong terminal o command line, patakbuhin ang sumusunod sa isang lokasyon na iyong napili upang lumikha at mag-navigate sa isang bagong direktoryo:
+##### Gawain - mag-configure ng virtual na kapaligiran ng Python
+
+Mag-configure ng virtual na kapaligiran ng Python at mag-install ng mga MQTT pip package.
+
+1. Mula sa iyong terminal o command line, patakbuhin ang sumusunod sa lokasyong gusto mo upang gumawa at pumunta sa isang bagong direktoryo:
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. Ngayon, patakbuhin ang sumusunod upang lumikha ng virtual environment sa `.venv` folder:
+1. Ngayon, patakbuhin ang sumusunod upang gumawa ng virtual na kapaligiran sa `.venv` folder
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Kailangan mong tahasang tawagin ang `python3` upang lumikha ng virtual environment sakaling mayroon kang Python 2 na naka-install bukod sa Python 3 (ang pinakabagong bersyon). Kung mayroon kang Python 2 na naka-install, ang pagtawag sa `python` ay gagamit ng Python 2 sa halip na Python 3.
+    > 💁 Kailangan mong tahasang tawagin ang `python3` upang gumawa ng virtual na kapaligiran kung sakaling naka-install din ang Python 2 bukod sa Python 3 (pinakabagong bersyon). Kung naka-install ang Python2, ang pagtawag sa `python` ay gagamit ng Python 2 sa halip na Python 3
 
-1. I-activate ang virtual environment:
+1. I-activate ang virtual na kapaligiran:
 
     * Sa Windows:
-        * Kung gumagamit ka ng Command Prompt, o Command Prompt sa pamamagitan ng Windows Terminal, patakbuhin:
+        * Kung gumagamit ka ng Command Prompt, o Command Prompt sa pamamagitan ng Windows Terminal, patakbuhin ang:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Kung gumagamit ka ng PowerShell, patakbuhin:
+        * Kung gumagamit ka ng PowerShell, patakbuhin ang:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * Sa macOS o Linux, patakbuhin:
+    * Sa macOS o Linux, patakbuhin ang:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Ang mga command na ito ay dapat patakbuhin mula sa parehong lokasyon kung saan mo pinatakbo ang command upang lumikha ng virtual environment. Hindi mo kailangang mag-navigate sa `.venv` folder, dapat mong palaging patakbuhin ang activate command at anumang mga command upang mag-install ng mga package o magpatakbo ng code mula sa folder kung saan ka naroon noong nilikha mo ang virtual environment.
+    > 💁 Patakbuhin ang mga command na ito sa lokasyong pinatakbuhan mo ng command para gumawa ng virtual na kapaligiran. Hindi mo kailanman kailangang pumunta sa `.venv` folder; palaging patakbuhin ang activate command at anumang command para mag-install ng mga package o magpatakbo ng code mula sa folder kung nasaan ka noong ginawa mo ang virtual na kapaligiran.
 
-1. Kapag na-activate na ang virtual environment, ang default na `python` command ay tatakbo gamit ang bersyon ng Python na ginamit upang lumikha ng virtual environment. Patakbuhin ang sumusunod upang makuha ang bersyon:
+1. Kapag na-activate na ang virtual na kapaligiran, ang default na `python` command ay magpapatakbo ng bersyon ng Python na ginamit sa paggawa ng virtual na kapaligiran. Patakbuhin ang sumusunod upang malaman ang bersyon:
 
     ```sh
     python --version
     ```
 
-    Ang output ay magiging katulad ng sumusunod:
+    Magiging kahalintulad ng sumusunod ang output:
 
     ```output
     (.venv) ➜  nightlight-server python --version
     Python 3.9.1
     ```
 
-    > 💁 Ang bersyon ng iyong Python ay maaaring iba - basta't ito ay bersyon 3.6 o mas mataas, ayos na. Kung hindi, burahin ang folder na ito, mag-install ng mas bagong bersyon ng Python, at subukang muli.
+    > 💁 Gumamit ng bersyon ng Python na kasalukuyang sinusuportahan. Nangangailangan ang Paho-MQTT 2 ng Python 3.7 o mas bago. Kung masyadong luma ang Python mo, mag-install ng sinusuportahang bersyon at muling gawin ang virtual na kapaligirang ito.
 
 1. Patakbuhin ang sumusunod na mga command upang i-install ang pip package para sa [Paho-MQTT](https://pypi.org/project/paho-mqtt/), isang sikat na MQTT library.
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.1,<3"
     ```
 
-    Ang pip package na ito ay mai-install lamang sa virtual environment, at hindi magiging available sa labas nito.
+    Sa virtual na kapaligiran lang mai-install ang pip package na ito; hindi ito magagamit sa labas nito.
 
-#### Isulat ang server code
+#### Isulat ang code ng server
 
-Ngayon ay maaari nang isulat ang server code sa Python.
+Maaari nang isulat sa Python ang code ng server.
 
-##### Gawain - isulat ang server code
+##### Gawain - isulat ang code ng server
 
-Isulat ang server code.
+Isulat ang code ng server.
 
-1. Mula sa iyong terminal o command line, patakbuhin ang sumusunod sa loob ng virtual environment upang lumikha ng Python file na tinatawag na `app.py`:
+1. Mula sa iyong terminal o command line, patakbuhin ang sumusunod sa loob ng virtual na kapaligiran upang gumawa ng Python file na pinangalanang `app.py`:
 
     * Sa Windows, patakbuhin:
 
@@ -256,15 +258,15 @@ Isulat ang server code.
     code .
     ```
 
-1. Kapag nag-launch ang VS Code, i-activate nito ang Python virtual environment. Ito ay makikita sa ibabang status bar:
+1. Kapag nagbukas ang VS Code, ia-activate nito ang virtual na kapaligiran ng Python. Ipapakita ito sa status bar sa ibaba:
 
-    ![VS Code na nagpapakita ng napiling virtual environment](../../../../../translated_images/tl/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![Ipinapakita ng VS Code ang napiling virtual na kapaligiran](../../../../../translated_images/tl/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Kung ang VS Code Terminal ay tumatakbo na kapag nagbukas ang VS Code, hindi nito ma-activate ang virtual environment sa terminal. Ang pinakamadaling gawin ay patayin ang terminal gamit ang **Kill the active terminal instance** button:
+1. Kung tumatakbo na ang VS Code Terminal nang magsimula ang VS Code, hindi pa naka-activate rito ang virtual na kapaligiran. Pinakamadaling isara ang terminal gamit ang **Isara ang aktibong instance ng terminal** button:
 
-    ![VS Code Kill the active terminal instance button](../../../../../translated_images/tl/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Button na Isara ang aktibong instance ng terminal sa VS Code](../../../../../translated_images/tl/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. Mag-launch ng bagong VS Code Terminal sa pamamagitan ng pagpili sa *Terminal -> New Terminal*, o sa pagpindot ng `` CTRL+` ``. Ang bagong terminal ay maglo-load ng virtual environment, kasama ang tawag upang i-activate ito na makikita sa terminal. Ang pangalan ng virtual environment (`.venv`) ay makikita rin sa prompt:
+1. Magbukas ng bagong VS Code Terminal sa pamamagitan ng pagpili sa *Terminal -> New Terminal, o pagpindot sa `` CTRL+` ``. Ilo-load ng bagong terminal ang virtual na kapaligiran, at makikita sa terminal ang tawag para i-activate ito. Makikita rin sa prompt ang pangalan ng virtual na kapaligiran (`.venv`) :
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
@@ -284,7 +286,7 @@ Isulat ang server code.
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -300,25 +302,25 @@ Isulat ang server code.
         time.sleep(2)
     ```
 
-    Palitan ang `<ID>` sa linya 6 ng natatanging ID na ginamit mo noong nilikha ang iyong device code.
+    Palitan ang `<ID>` sa linya 6 ng natatanging ID na ginamit mo noong ginawa mo ang code ng device mo.
 
-    ⚠️ Dapat **pareho** ito sa ID na ginamit mo sa iyong device, kung hindi, ang server code ay hindi mag-subscribe o mag-publish sa tamang topic.
+    ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
-    Ang code na ito ay lumilikha ng MQTT client na may natatanging pangalan, at kumokonekta sa *test.mosquitto.org* broker. Pagkatapos ay nagsisimula ito ng processing loop na tumatakbo sa background thread na nakikinig sa mga mensahe sa anumang subscribed topics.
+    This code creates an MQTT client with a unique name using Paho's version 2 callback API, and connects to the *test.mosquitto.org* broker. The `client_id` keyword keeps the client name separate from the callback API version. It then starts a processing loop that runs on a background thread listening for messages on any subscribed topics.
 
-    Ang client ay mag-subscribe sa mga mensahe sa telemetry topic, at nagde-define ng function na tatawagin kapag may natanggap na mensahe. Kapag may natanggap na telemetry message, tatawagin ang `handle_telemetry` function, na magpi-print ng natanggap na mensahe sa console.
+    The client then subscribes to messages on the telemetry topic, and defines a function that is called when a message is received. When a telemetry message is received, the `handle_telemetry` function is called, printing the message received to the console.
 
-    Sa huli, isang infinite loop ang nagpapanatili sa application na tumatakbo. Ang MQTT client ay nakikinig sa mga mensahe sa background thread at tumatakbo habang ang pangunahing application ay tumatakbo.
+    Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
-1. Mula sa VS Code terminal, patakbuhin ang sumusunod upang patakbuhin ang iyong Python app:
+1. Mula sa VS Code terminal, patakbuhin ang sumusunod upang patakbuhin ang Python app mo:
 
     ```sh
     python app.py
     ```
 
-    Ang app ay magsisimulang makinig sa mga mensahe mula sa IoT device.
+    Magsisimulang makinig ang app sa mga mensahe mula sa IoT device.
 
-1. Siguraduhing tumatakbo ang iyong device at nagpapadala ng telemetry messages. Ayusin ang light levels na nadedetect ng iyong pisikal o virtual na device. Ang mga natatanggap na mensahe ay ipapakita sa terminal.
+1. Tiyaking tumatakbo at nagpapadala ng mga telemetry message ang device mo. Baguhin ang antas ng liwanag na nadedetek ng pisikal o virtual mong device. Ipi-print sa terminal ang mga natatanggap na mensahe.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -326,49 +328,49 @@ Isulat ang server code.
     Message received: {'light': 400}
     ```
 
-    Ang `app.py` file sa nightlight virtual environment ay kailangang tumatakbo para sa `app.py` file sa nightlight-server virtual environment upang matanggap ang mga mensaheng ipinapadala.
+    Kailangang tumatakbo ang app.py file sa virtual na kapaligirang nightlight upang matanggap ng app.py file sa virtual na kapaligirang nightlight-server ang mga ipinapadalang mensahe.
 
-> 💁 Maaari mong makita ang code na ito sa [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) folder.
+> 💁 Makikita mo ang code na ito sa [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) folder.
 
 ### Gaano kadalas dapat magpadala ng telemetry?
 
-Isang mahalagang konsiderasyon sa telemetry ay kung gaano kadalas dapat sukatin at ipadala ang data? Ang sagot ay - depende. Kung madalas kang magsukat, mas mabilis kang makakatugon sa mga pagbabago sa sukat, ngunit gagamit ka ng mas maraming power, bandwidth, magge-generate ng mas maraming data, at mangangailangan ng mas maraming cloud resources para sa pagproseso.
+Mahalagang isaalang-alang sa telemetry kung gaano kadalas susukatin at ipapadala ang data. Ang sagot: depende ito. Kung madalas kang magsukat, mas mabilis kang makatutugon sa mga pagbabago sa mga sukat, pero mas malakas kumonsumo ng kuryente, mas malaki ang bandwidth na magagamit at mas maraming data ang mabubuo, kaya mangangailangan ng mas maraming cloud resource para maproseso ito. Dapat sapat ang dalas ng pagsukat, pero hindi sobra-sobra.
 
-Para sa thermostat, ang pagsukat tuwing ilang minuto ay marahil higit pa sa sapat dahil ang temperatura ay hindi madalas magbago. Kung magsusukat ka lamang isang beses sa isang araw, maaaring mag-init ang iyong bahay para sa malamig na temperatura sa gabi sa gitna ng maaraw na araw, samantalang kung magsusukat ka bawat segundo, magkakaroon ka ng libu-libong hindi kinakailangang duplicate na sukat ng temperatura na magpapabagal sa Internet speed at bandwidth ng user (isang problema para sa mga may limitadong bandwidth plans), gagamit ng mas maraming power na maaaring maging problema para sa mga battery-powered devices tulad ng remote sensors, at magpapataas ng gastos sa cloud computing resources ng provider para sa pagproseso at pag-iimbak ng data.
+Para sa thermostat, malamang na higit pa sa sapat ang pagsukat kada ilang minuto dahil hindi naman ganoon kadalas nagbabago ang temperatura. Kung isang beses lang sa isang araw ka magsusukat, maaaring mapainit mo ang bahay mo para sa temperatura sa gabi kahit katanghaliang-tapat at maaraw. Samantala, kung bawat segundo ka magsusukat, libu-libong di-kailangang dobleng sukat ng temperatura ang makukuha mo na uubos sa bilis at bandwidth ng Internet ng mga user (isang problema para sa mga taong limitado ang bandwidth plan), mas malakas kumonsumo ng kuryente—na maaaring maging problema para sa mga device na pinapagana ng baterya gaya ng mga remote sensor—at tataas ang gastos sa cloud computing resources ng provider para iproseso at iimbak ang mga ito.
 
-Kung ikaw ay nagmo-monitor ng data sa paligid ng isang makina sa pabrika na kung masira ay maaaring magdulot ng malubhang pinsala at milyun-milyong dolyar na pagkawala ng kita, maaaring kinakailangan ang pagsukat ng maraming beses sa isang segundo. Mas mabuting mag-aksaya ng bandwidth kaysa makaligtaan ang telemetry na nagpapahiwatig na ang makina ay kailangang ihinto at ayusin bago ito masira.
+Kung minomonitor mo ang data mula sa isang makinarya sa pabrika na maaaring magdulot ng malaking pinsala at milyun-milyong dolyar na lugi kapag pumalya, maaaring kailangang magsukat nang ilang beses bawat segundo. Mas mabuting masayang ang bandwidth kaysa hindi mapansin ang telemetry na nagpapahiwatig na kailangang ihinto at kumpunihin ang makina bago ito masira.
 
-> 💁 Sa ganitong sitwasyon, maaari mong isaalang-alang ang pagkakaroon ng edge device upang iproseso muna ang telemetry upang mabawasan ang pag-asa sa Internet.
+> 💁 Sa ganitong sitwasyon, maaari mong isaalang-alang ang paggamit ng edge device para iproseso muna ang telemetry at mabawasan ang pag-asa sa Internet.
 
-### Pagkawala ng koneksyon
+### Pagkawala ng koneksiyon
 
-Ang mga koneksyon sa Internet ay maaaring hindi maaasahan, na may mga karaniwang outage. Ano ang dapat gawin ng isang IoT device sa ilalim ng ganitong mga pangyayari - dapat bang mawala ang data, o dapat ba itong iimbak hanggang maibalik ang koneksyon? Muli, ang sagot ay depende.
+Maaaring hindi maaasahan ang mga koneksiyon sa Internet at karaniwan ang mga outage. Ano ang dapat gawin ng IoT device sa ganitong mga pagkakataon—iwaksi ba nito ang data, o itago ito hanggang maibalik ang koneksiyon? Muli, depende ito.
 
-Para sa thermostat, ang data ay maaaring mawala sa sandaling makuha ang bagong sukat ng temperatura. Ang heating system ay hindi mahalaga kung 20 minuto ang nakalipas ay 20.5°C kung ang temperatura ngayon ay 19°C, ang temperatura ngayon ang magpapasya kung ang heating ay dapat naka-on o naka-off.
+Para sa thermostat, malamang na puwedeng iwaksi ang data kapag nakakuha na ng bagong sukat ng temperatura. Walang pakialam ang sistema ng pag-init na 20 minuto ang nakaraan ay 20.5°C kung 19°C na ang temperatura ngayon. Ang temperatura sa kasalukuyan ang magtatakda kung dapat bang bukas o sarado ang pampainit.
 
-Para sa mga makina, maaaring gusto mong panatilihin ang data, lalo na kung ito ay ginagamit upang maghanap ng mga trend. May mga machine learning models na maaaring mag-detect ng anomalies sa mga stream ng data sa pamamagitan ng pagtingin sa data mula sa tinukoy na panahon (tulad ng nakaraang oras) at pagtukoy ng anomalous data. Ito ay madalas na ginagamit para sa predictive maintenance, na naghahanap ng indikasyon na maaaring masira ang isang bagay sa lalong madaling panahon upang maayos o mapalitan ito bago mangyari iyon. Maaaring gusto mong ipadala ang bawat piraso ng telemetry para sa isang makina upang maiproseso ito para sa anomaly detection, kaya kapag ang IoT device ay muling nakakonekta, ipapadala nito ang lahat ng telemetry na nabuo sa panahon ng Internet outage.
+Para sa makinarya, maaaring gusto mong panatilihin ang data, lalo na kung ginagamit ito upang maghanap ng mga trend. May mga machine learning model na nakakatukoy ng mga anomalya sa mga stream ng data sa pamamagitan ng pagsusuri sa data mula sa isang takdang yugto ng panahon (gaya ng nakaraang isang oras) at pagtukoy sa hindi pangkaraniwang data. Madalas itong ginagamit para sa predictive maintenance, upang maghanap ng mga palatandaang maaaring may masira sa lalong madaling panahon para maayos o mapalitan ito bago mangyari iyon. Maaaring gusto mong ipadala ang bawat piraso ng telemetry mula sa makina upang masuri ang mga anomalya. Kaya kapag nakakonekta muli ang IoT device, ipapadala nito ang lahat ng telemetry na nabuo habang walang Internet.
 
-Dapat ding isaalang-alang ng mga IoT device designers kung ang IoT device ay maaaring magamit sa panahon ng Internet outage o pagkawala ng signal na dulot ng lokasyon. Ang isang smart thermostat ay dapat na makagawa ng ilang limitadong desisyon upang kontrolin ang heating kung hindi ito makapagpadala ng telemetry sa cloud dahil sa outage.
+Dapat ding isaalang-alang ng mga taga-disenyo ng IoT device kung magagamit ang device kapag walang Internet o nawalan ng signal dahil sa lokasyon nito. Dapat makagawa ng ilang limitadong desisyon ang smart thermostat para kontrolin ang pag-init kahit hindi ito makapagpadala ng telemetry sa cloud dahil sa outage.
 
-[![Ang Ferrari na ito ay na-brick dahil sinubukan itong i-upgrade sa ilalim ng lupa kung saan walang cell reception](../../../../../translated_images/tl/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![Nasira ang Ferrari na ito dahil may sumubok mag-upgrade rito sa ilalim ng lupa, kung saan walang signal ng cellphone](../../../../../translated_images/tl/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-Para sa MQTT upang harapin ang pagkawala ng koneksyon, ang device at server code ay kailangang maging responsable sa pagtiyak ng message delivery kung kinakailangan, halimbawa sa pamamagitan ng pag-require na ang lahat ng mga mensaheng ipinadala ay may reply sa pamamagitan ng karagdagang mga mensahe sa reply topic, at kung wala, sila ay manu-manong i-queue upang ma-replay sa ibang pagkakataon.
+Upang mahawakan ng MQTT ang pagkawala ng koneksiyon, kailangang tiyakin ng device at ng code ng server na maihahatid ang mga mensahe kung kinakailangan. Halimbawa, maaaring kailanganing tumugon sa lahat ng ipinadalang mensahe gamit ang karagdagang mga mensahe sa isang reply topic; kung walang tugon, manu-manong ilalagay ang mga ito sa pila upang maipadala muli sa ibang pagkakataon.
 
-## Mga Command
+## Mga command
 
-Ang mga command ay mga mensaheng ipinadala ng cloud sa isang device, na nag-uutos dito na gumawa ng isang bagay. Kadalasan, ito ay may kinalaman sa pagbibigay ng output sa pamamagitan ng actuator, ngunit maaari rin itong maging isang utos para sa device mismo, tulad ng pag-reboot, o pagkuha ng karagdagang telemetry at pagbabalik nito bilang tugon sa command.
+Mga mensaheng ipinapadala ng cloud sa isang device ang mga command upang utusan itong gumawa ng isang bagay. Kadalasan, may kinalaman ito sa pagbibigay ng ilang uri ng output sa pamamagitan ng actuator, pero maaari rin itong maging tagubilin para sa device mismo, gaya ng mag-reboot o kumuha ng karagdagang telemetry at ibalik ito bilang tugon sa command.
 
-![Isang Internet-connected thermostat na tumatanggap ng command upang i-on ang heating](../../../../../translated_images/tl/commands.d6c06bbbb3a02cce.webp)
+![Isang thermostat na nakakonekta sa Internet at tumatanggap ng command na buksan ang pampainit](../../../../../translated_images/tl/commands.d6c06bbbb3a02cce.webp)
 
-Ang thermostat ay maaaring tumanggap ng command mula sa cloud upang i-on ang heating. Batay sa telemetry data mula sa lahat ng sensors, kung napagpasyahan ng cloud service na ang heating ay dapat naka-on, magpapadala ito ng kaukulang command.
+Maaaring makatanggap ang thermostat ng command mula sa cloud upang buksan ang pampainit. Batay sa telemetry data mula sa lahat ng sensor, kapag napagpasiyahan ng cloud service na dapat nakabukas ang pampainit, ipapadala nito ang kaugnay na command.
 
 ### Magpadala ng mga command sa MQTT broker
 
-Ang susunod na hakbang para sa ating Internet-controlled nightlight ay para sa server code na magpadala ng command pabalik sa IoT device upang kontrolin ang ilaw batay sa light levels na nadedetect nito.
+Ang susunod na hakbang para sa nightlight na kontrolado sa Internet ay magpadala ang code ng server ng command pabalik sa IoT device upang kontrolin ang ilaw batay sa mga antas ng liwanag na nadedetek nito.
 
-1. Buksan ang server code sa VS Code.
+1. Buksan ang code ng server sa VS Code
 
-1. Idagdag ang sumusunod na linya pagkatapos ng deklarasyon ng `client_telemetry_topic` upang tukuyin kung aling topic ang pagpapadalhan ng mga command:
+1. Idagdag ang sumusunod na linya pagkatapos ideklara ang `client_telemetry_topic` upang tukuyin kung saang topic ipapadala ang mga command:
 
     ```python
     server_command_topic = id + '/commands'
@@ -383,11 +385,11 @@ Ang susunod na hakbang para sa ating Internet-controlled nightlight ay para sa s
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Ito ay nagpapadala ng JSON message sa command topic na may value ng `led_on` na naka-set sa true o false depende kung ang ilaw ay mas mababa sa 300 o hindi. Kung ang ilaw ay mas mababa sa 300, true ang ipinapadala upang iutos sa device na i-on ang LED.
+    Nagpapadala ito ng JSON message sa command topic na may halagang `led_on` na itinatakda sa true o false depende kung mas mababa sa 300 ang liwanag o hindi. Kung mas mababa sa 300 ang liwanag, ipapadala ang true upang utusan ang device na buksan ang LED.
 
-1. Patakbuhin ang code tulad ng dati.
+1. Patakbuhin ang code gaya ng dati
 
-1. Ayusin ang light levels na nadedetect ng iyong pisikal o virtual na device. Ang mga natatanggap na mensahe at mga command na ipinapadala ay isusulat sa terminal:
+1. Baguhin ang mga antas ng liwanag na nadedetek ng pisikal o virtual mong device. Isusulat sa terminal ang mga natatanggap na mensahe at ipinapadalang command:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -397,61 +399,64 @@ Ang susunod na hakbang para sa ating Internet-controlled nightlight ay para sa s
     Sending message: {'led_on': False}
     ```
 
-> 💁 Ang telemetry at mga command ay ipinapadala sa isang topic bawat isa. Nangangahulugan ito na ang telemetry mula sa maraming device ay lilitaw sa parehong telemetry topic, at ang mga command sa maraming device ay lilitaw sa parehong commands topic. Kung nais mong magpadala ng command sa isang partikular na device, maaari kang gumamit ng maraming topics, na pinangalanan gamit ang natatanging device id, tulad ng `/commands/device1`, `/commands/device2`. Sa ganitong paraan, ang isang device ay maaaring makinig sa mga mensahe na para lamang sa isang device.
+> 💁 Ipinapadala ang telemetry at mga command sa tig-iisang topic. Nangangahulugan ito na lalabas sa iisang telemetry topic ang telemetry mula sa maraming device, at lalabas sa iisang commands topic ang mga command para sa maraming device. Kung gusto mong magpadala ng command sa isang partikular na device, maaari kang gumamit ng maraming topic na pinangalanan gamit ang natatanging device ID, gaya ng `/commands/device1`, `/commands/device2`. Sa gayon, makikinig ang isang device sa mga mensaheng para lamang dito.
 
-> 💁 Maaari mong makita ang code na ito sa [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) folder.
+> 💁 Makikita mo ang code na ito sa [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) folder.
 
-### I-handle ang mga command sa IoT device
+### Pangasiwaan ang mga command sa IoT device
 
-Ngayon na ang mga command ay ipinapadala mula sa server, maaari mo nang idagdag ang code sa IoT device upang i-handle ang mga ito at kontrolin ang LED.
+Ngayong nagpapadala na ng mga command mula sa server, maaari ka nang magdagdag ng code sa IoT device upang pangasiwaan ang mga ito at kontrolin ang LED.
 
-Sundin ang kaukulang hakbang sa ibaba upang makinig sa mga command mula sa MQTT broker:
+Sundin ang kaugnay na hakbang sa ibaba upang makinig sa mga command mula sa MQTT broker:
 
 * [Arduino - Wio Terminal](wio-terminal-commands.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-commands.md)
+* [Single-board computer - Raspberry Pi/Virtual na IoT device](single-board-computer-commands.md)
 
-Kapag ang code na ito ay naisulat at tumatakbo, subukan ang pagbabago ng light levels. Panoorin ang output mula sa server at device, at panoorin ang LED habang binabago mo ang light levels.
+Kapag naisulat at tumatakbo na ang code na ito, subukang baguhin ang mga antas ng liwanag. Panoorin ang output mula sa server at device, at tingnan ang LED habang binabago mo ang mga antas ng liwanag.
 
-### Pagkawala ng koneksyon
+### Pagkawala ng koneksiyon
 
-Ano ang dapat gawin ng isang cloud service kung kailangan nitong magpadala ng command sa isang IoT device na offline? Muli, ang sagot ay depende.
+Ano ang dapat gawin ng cloud service kung kailangan nitong magpadala ng command sa isang IoT device na offline? Muli, depende ito.
 
-Kung ang pinakabagong command ay pumapalit sa naunang isa, maaaring balewalain ang naunang mga command. Kung ang cloud service ay nagpadala ng command upang i-on ang heating, pagkatapos ay nagpadala ng command upang i-off ito, ang on command ay maaaring balewalain at hindi na muling ipadala.
+Kung pinapalitan ng pinakabagong command ang nauna, malamang na puwedeng balewalain ang mga naunang command. Kung magpadala ang cloud service ng command na buksan ang pampainit at pagkatapos ay magpadala ng command na patayin ito, puwedeng balewalain at huwag nang ipadala muli ang command na magbukas.
 
-Kung ang mga command ay kailangang iproseso nang sunod-sunod, tulad ng paggalaw ng robot arm pataas, pagkatapos ay pagsara ng grabber, kailangan silang ipadala nang maayos kapag naibalik ang koneksyon.
+Kung kailangang iproseso nang sunod-sunod ang mga command—gaya ng iangat ang braso ng robot at pagkatapos ay isara ang pang-ipit—kailangang ipadala ang mga ito ayon sa pagkakasunod-sunod kapag naibalik na ang koneksiyon.
 
-✅ Paano masisiguro ng device o server code na ang mga command ay palaging ipinapadala at hinahandle nang maayos sa MQTT kung kinakailangan?
+✅ Paano matitiyak ng code ng device o server na palaging maipapadala at mapangangasiwaan nang sunod-sunod ang mga command sa MQTT kung kinakailangan?
 
 ---
 
 ## 🚀 Hamon
 
-Ang hamon sa huling tatlong aralin ay ilista ang maraming IoT devices hangga't maaari na nasa iyong bahay, paaralan, o lugar ng trabaho, at tukuyin kung sila ay binuo gamit ang microcontrollers o single-board computers, o kahit na halo ng pareho, at isipin kung anong sensors at actuators ang kanilang ginagamit.
-Para sa mga device na ito, isipin kung anong mga mensahe ang maaaring ipinapadala o natatanggap nila. Anong telemetry ang kanilang ipinapadala? Anong mga mensahe o utos ang maaaring natatanggap nila? Sa tingin mo ba ay ligtas sila?
+Sa hamon sa nakaraang tatlong aralin, ilista ang pinakamaraming IoT device na makakaya mong makita sa bahay, paaralan o pinagtatrabahuhan mo. Tukuyin kung ginawa ang mga ito gamit ang microcontroller o single-board computer, o kombinasyon ng dalawa, at pag-isipan kung anong mga sensor at actuator ang ginagamit ng mga ito.
 
-## Quiz pagkatapos ng lektura
+Para sa mga device na ito, pag-isipan kung anong mga mensahe ang maaaring ipinapadala o tinatanggap ng mga ito. Anong telemetry ang ipinapadala ng mga ito? Anong mga mensahe o command ang maaaring matanggap ng mga ito? Sa palagay mo ba ay ligtas ang mga ito?
 
-[Quiz pagkatapos ng lektura](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
+## Pagsusulit pagkatapos ng leksiyon
 
-## Review at Pag-aaral sa Sarili
+[Pagsusulit pagkatapos ng leksiyon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
 
-Magbasa pa tungkol sa MQTT sa [MQTT Wikipedia page](https://wikipedia.org/wiki/MQTT).
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Subukang magpatakbo ng MQTT broker gamit ang [Mosquitto](https://www.mosquitto.org) at kumonekta dito mula sa iyong IoT device at server code.
+Magbasa pa tungkol sa MQTT sa [pahina ng MQTT sa Wikipedia](https://wikipedia.org/wiki/MQTT).
 
-> 💁 Tip - sa default na setting, hindi pinapayagan ng Mosquitto ang anonymous connections (iyon ay ang pagkonekta nang walang username at password), at hindi rin pinapayagan ang koneksyon mula sa labas ng computer kung saan ito tumatakbo.
-> Maaari mo itong ayusin gamit ang isang [`mosquitto.conf` config file](https://www.mosquitto.org/man/mosquitto-conf-5.html) na may ganitong nilalaman:
+Subukang magpatakbo ng MQTT broker nang mag-isa gamit ang [Mosquitto](https://www.mosquitto.org) at kumonekta rito mula sa iyong IoT device at code ng server.
+
+> 💁 Tip - bilang default, hindi pinapayagan ng Mosquitto ang mga anonymous na koneksyon (ibig sabihin, pagkonekta nang walang username at password), at hindi nito pinapayagan ang mga koneksyon mula sa labas ng computer kung saan ito tumatakbo.
+> Maaari mo itong ayusin gamit ang isang [`mosquitto.conf` file ng configuration](https://www.mosquitto.org/man/mosquitto-conf-5.html) na may sumusunod:
 >
 > ```sh
 > listener 1883 0.0.0.0
 > allow_anonymous true
 > ```
 
-## Takdang Aralin
+## Takdang-aralin
 
-[Ikumpara at ihambing ang MQTT sa iba pang mga communication protocol](assignment.md)
+[Ihambing ang MQTT sa iba pang mga protocol ng komunikasyon at ilahad ang mga pagkakatulad at pagkakaiba](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

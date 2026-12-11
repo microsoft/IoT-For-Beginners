@@ -96,8 +96,8 @@
     "language_code": "km"
   },
   "1-getting-started/lessons/4-connect-internet/README.md": {
-    "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
-    "translation_date": "2026-04-06T18:52:28+00:00",
+    "original_hash": "77e0b2d8c1647be8c576ffaf5eb166a8",
+    "translation_date": "2026-12-11T01:54:54+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
     "language_code": "km"
   },
@@ -114,8 +114,8 @@
     "language_code": "km"
   },
   "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md": {
-    "original_hash": "90fb93446e03c38f3c0e4009c2471906",
-    "translation_date": "2026-04-06T18:48:35+00:00",
+    "original_hash": "9a4bc3820e040b85f0df051270d7f456",
+    "translation_date": "2026-12-11T01:52:27+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md",
     "language_code": "km"
   },
@@ -744,8 +744,8 @@
     "language_code": "km"
   },
   "README.md": {
-    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
-    "translation_date": "2026-12-10T01:25:50+00:00",
+    "original_hash": "0477287b32fd60fdfda3df752788c0d2",
+    "translation_date": "2026-12-11T01:51:06+00:00",
     "source_file": "README.md",
     "language_code": "km"
   },
@@ -786,8 +786,8 @@
     "language_code": "km"
   },
   "docs/troubleshooting.md": {
-    "original_hash": "271dcd720357806934b2f0d94e19410e",
-    "translation_date": "2026-04-06T18:37:36+00:00",
+    "original_hash": "a0442f72716dcaecf6ce14e26619fe5b",
+    "translation_date": "2026-12-11T01:51:37+00:00",
     "source_file": "docs/troubleshooting.md",
     "language_code": "km"
   },
@@ -804,8 +804,8 @@
     "language_code": "km"
   },
   "images/README.md": {
-    "original_hash": "50abd54997afa7e7a3fc7019379e49e3",
-    "translation_date": "2026-04-06T18:36:58+00:00",
+    "original_hash": "2c9cb9e67e901e2d1820e5c083f28a26",
+    "translation_date": "2026-12-11T01:51:56+00:00",
     "source_file": "images/README.md",
     "language_code": "km"
   },
@@ -822,8 +822,8 @@
     "language_code": "km"
   },
   "quiz-app/README.md": {
-    "original_hash": "2a459ea9177fb0508ca96068ae1009d2",
-    "translation_date": "2026-04-06T18:36:10+00:00",
+    "original_hash": "151ab4bfb7f08e339f424ace2d9bb39d",
+    "translation_date": "2026-12-11T01:51:23+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "km"
   },

@@ -1,89 +1,117 @@
-# Водич за решавање проблема на Raspberry Pi-ју
+# Водич за решавање проблема са Raspberry Pi-јем
 
-Овај водич пружа решења за честе проблеме који се јављају приликом покретања ИоТ пројеката на Raspberry Pi уређајима.  
-Намењен је почетницима који прате ИоТ-За-Почетнике курс, али је такође користан и за општи развој на Pi-ју.
+Овај водич нуди решења за уобичајене проблеме на које се наилази при покретању IoT пројеката на уређајима Raspberry Pi.  
+Намењен је почетницима који прате наставни програм IoT-For-Beginners, али је користан и за општи развој на Pi-ју.
 
 ---
 
-## 1. Грешке при инсталацији и зависностима
+## 1. Грешке при инсталацији и са зависностима
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Ово се дешава када потребни Python модули нису инсталирани.
+До овога долази када потребни Python модули нису инсталирани.
 
-**Решење**
+**Решење:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Одбијена дозвола при покретању скрипти
+Често је узрок приступ GPIO-у, I2C-у или системском хардверу без повишених привилегија.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Брзо решење:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Препоручено решење (избегава коришћење `sudo` сваки пут):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI не ради
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Додајте корисника у GPIO групу:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI уређаји нису откривени
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Омогућите интерфејсе:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Опције интерфејса**
+   
+   → **Омогућите I2C** / **Омогућите SPI**
+2. Проверите да ли се I2C уређај појављује:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Проблеми са камером / и видеом
+❗ Камера није откривена или не може да се покрене
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Омогућите интерфејс камере:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Опције интерфејса** → **Камера** → **Омогући**
+2. Поново покрените систем:
+   ```bash
+   sudo reboot
+   ```
+3. Проверите да ли је камера видљива:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Проблеми са повезивањем
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Проблем                          | Решење                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH веза је одбијена           | `sudo raspi-config → Interface Options → SSH` |
+| Уређај се не појављује на мрежи    | Проверите IP помоћу: `hostname -I`                 |
+| Спор Wi-Fi / нестабилна веза | Дајте предност опсегу од 2,4 GHz, ажурирајте ОС                |
+| Није могуће приступити Pi-ју без екрана     | Додајте `ssh` датотеку у партицију за покретање              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Проблеми са перформансама
 
-Close unused applications
+### ❗ Raspberry Pi ради споро / ради са застојима
 
-Reduce background services
+Затворите апликације које не користите
 
-Use Lite OS if no desktop needed
+Смањите број позадинских сервиса
 
-Ensure sufficient power supply (5V/3A or better)
+Користите Lite ОС ако вам није потребно графичко окружење
 
-Check CPU load:
-top
-htop
+Обезбедите довољно снажно напајање (5 V/3 A или јаче)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Проверите процесор / Оптерећење меморије:** 
+  ```bash
+  top
+  htop
+  ```
+* **Проблеми са складиштем:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем АИ преводилачке услуге [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитетним извором. За критичне информације препоручује се професионални превод од стране људи. Не сносимо одговорност за било каква неспоразума или погрешне тумачења настала употребом овог превода.
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

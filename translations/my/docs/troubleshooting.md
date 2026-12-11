@@ -1,89 +1,117 @@
-# Raspberry Pi ပြဿနာဖြေရှင်းချက်လမ်းညွှန်
+# Raspberry Pi ပြဿနာဖြေရှင်းခြင်း လမ်းညွှန်
 
-ဤလမ်းညွှန်သည် Raspberry Pi စက်ရုပ်များပေါ်တွင် IoT ပရောဂျက်များကို လုပ်ဆောင်စဉ် ကြုံတွေ့ရသည့် ရိုးရိုးရှင်းရှင်းပြဿနာများသို့ ဖြေရှင်းနည်းများကို ပေးဆောင်သည်။  
-IoT-For-Beginners သင်ခန်းစာအစီအစဉ်ကို လိုက်နာနေသော စတင်အသုံးပြုသူများအတွက် ရည်ရွယ်ပြီး၊ ပိုင်တီထုတ်လုပ်မှု အများပြည်သူအတွက်လည်း အသုံးဝင်သည်။
+ဤလမ်းညွှန်တွင် Raspberry Pi စက်များပေါ်၌ IoT ပရောဂျက်များကို လုပ်ဆောင်ရာတွင် ကြုံတွေ့ရလေ့ရှိသော ပြဿနာများအတွက် ဖြေရှင်းနည်းများကို ဖော်ပြထားသည်။  
+၎င်းကို IoT-For-Beginners သင်ရိုးညွှန်းတမ်းကို လေ့လာနေသော အစပြုသူများအတွက် ရည်ရွယ်ထားသော်လည်း Pi ကို ယေဘုယျဖွံ့ဖြိုးရေးလုပ်ငန်းများအတွက် အသုံးပြုရာတွင်လည်း အသုံးဝင်သည်။
 
 ---
 
-## ၁။ တပ်ဆင်ခြင်းနှင့် မူဝါဒ အမှားများ
+## ၁။ တပ်ဆင်ခြင်းနှင့် မှီခိုမှုဆိုင်ရာ အမှားများ
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-လိုအပ်သည့် Python မော်ဂျူးများ မတပ်ဆင်ထားသောအခါ ဖြစ်ပေါ်သည်။
+လိုအပ်သော Python မော်ဂျူးများကို မတပ်ဆင်ထားသည့်အခါ ဤပြဿနာ ဖြစ်ပေါ်သည်။
 
-**ပြုပြင်နည်း**
+**ဖြေရှင်းနည်း:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ ဇာတ်ညွှန်းများကို လုပ်ဆောင်သောအခါ ခွင့်ပြုချက်မရှိပါ
+GPIO၊ I2C သို့မဟုတ် စနစ်ဟာ့ဒ်ဝဲကို မြင့်မားသော အခွင့်အရေးများမရှိဘဲ အသုံးပြုခြင်းကြောင့် ဖြစ်လေ့ရှိသည်။
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**အမြန်ဖြေရှင်းနည်း:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**အကြံပြုထားသော ဖြေရှင်းနည်း (အသုံးပြုရန် မလိုအပ်စေသည် `sudo` အကြိမ်တိုင်း):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## ၂။ GPIO / I2C / SPI အလုပ်မလုပ်ခြင်း
+
+### ❗ `RuntimeError: No access to GPIO`
+
+အသုံးပြုသူကို GPIO အုပ်စုသို့ ထည့်ပါ-
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI စက်များကို မတွေ့ရှိပါ
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. အင်တာဖေ့စ်များကို ဖွင့်ပါ-
+   ```bash
+   sudo raspi-config
+   ```
+   → **အင်တာဖေ့စ် ရွေးချယ်စရာများ**
+   
+   → **I2C ကို ဖွင့်ပါ** / **SPI ကို ဖွင့်ပါ**
+2. I2C စက် ပေါ်လာခြင်းရှိမရှိ စစ်ဆေးပါ-
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## ၃။ ကင်မရာ / ဗီဒီယိုဆိုင်ရာ ပြဿနာများ
+❗ ကင်မရာကို မတွေ့ရှိပါ သို့မဟုတ် စတင်၍မရပါ
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. ကင်မရာ အင်တာဖေ့စ်ကို ဖွင့်ပါ-
+   ```bash
+   sudo raspi-config
+   ```
+   → **အင်တာဖေ့စ် ရွေးချယ်စရာများ** → **ကင်မရာ** → **ဖွင့်ပါ**
+2. စနစ်ကို ပြန်လည်စတင်ပါ-
+   ```bash
+   sudo reboot
+   ```
+၃။ ကင်မရာကို မြင်ရခြင်းရှိမရှိ စစ်ဆေးပါ-
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / ချိတ်ဆက်မှုဆိုင်ရာ ပြဿနာများ
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| ပြဿနာ                          | ဖြေရှင်းနည်း                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH ချိတ်ဆက်မှုကို ငြင်းပယ်ခံရသည်           | `sudo raspi-config → Interface Options → SSH` |
+| ကွန်ရက်ပေါ်တွင် စက်ကို မတွေ့ရပါ    | IP ကို ဤနည်းဖြင့် စစ်ဆေးပါ- `hostname -I`                 |
+| Wi-Fi နှေးခြင်း / မတည်ငြိမ်သော ချိတ်ဆက်မှု | 2.4 GHz လှိုင်းနှုန်းကို ဦးစားပေးပါ၊ OS ကို အပ်ဒိတ်လုပ်ပါ                |
+| Pi ကို မော်နီတာ၊ ကီးဘုတ်မပါဘဲ အသုံးပြု၍ မရပါ     | ထည့်ပါ `ssh` ဖိုင်ကို boot အခန်းကန့်သို့              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## ၅။ စွမ်းဆောင်ရည်ဆိုင်ရာ ပြဿနာများ
 
-Close unused applications
+### ❗ Raspberry Pi နှေးကွေးနေသည် / တုံ့ပြန်မှုနှေးကွေးနေသည်
 
-Reduce background services
+အသုံးမပြုသော အက်ပ်များကို ပိတ်ပါ
 
-Use Lite OS if no desktop needed
+နောက်ကွယ်တွင် လုပ်ဆောင်နေသော ဝန်ဆောင်မှုများကို လျှော့ချပါ
 
-Ensure sufficient power supply (5V/3A or better)
+Desktop မလိုအပ်ပါက Lite OS ကို အသုံးပြုပါ
 
-Check CPU load:
-top
-htop
+လုံလောက်သော ပါဝါထောက်ပံ့မှု ရှိကြောင်း သေချာပါစေ (5V/3A သို့မဟုတ် ပိုကောင်းသော)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU ကို စစ်ဆေးပါ / မမ်မိုရီ အသုံးပြုမှု:** 
+  ```bash
+  top
+  htop
+  ```
+* **သိုလှောင်မှုဆိုင်ရာ ပြဿနာများ:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ကာကွယ်ချက်**  
-ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားသည်။ တိကျမှန်ကန်မှုအတွက် ကြိုးစားထားသော်လည်း ပြည့်စုံမှန်ကန်မှုမရှိနိုင်သော အမှားများ ဖြစ်ပေါ်နိုင်ကြောင်း သတိပြုပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ မူရင်းစာတမ်းကို အသုံးပြုသော ဘာသာစကားဖြင့် ဖြစ်သောကြောင့် အမှန်တကယ် မှန်ကန်သောအရင်းအမြစ်အဖြစ် သတ်မှတ်စဉ်းစားရမည်ဖြစ်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များအား ရှာဖွေဖော်ပြရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုမှုကြောင့် ဖြစ်ပေါ်လာနိုင်သည့် နားမလည်မှုများ သို့မဟုတ် မှားယွင်းအနက်ဖော်ချက်များအတွက် ကျွန်ုပ်တို့သည် တာဝန်မခံနိုင်ပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

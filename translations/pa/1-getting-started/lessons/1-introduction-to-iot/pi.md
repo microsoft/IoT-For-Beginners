@@ -1,49 +1,49 @@
-# ਰਾਸਪਬੈਰੀ ਪਾਈ
+# Raspberry Pi
 
-[ਰਾਸਪਬੈਰੀ ਪਾਈ](https://raspberrypi.org) ਇੱਕ ਸਿੰਗਲ-ਬੋਰਡ ਕੰਪਿਊਟਰ ਹੈ। ਤੁਸੀਂ ਸੈਂਸਰ ਅਤੇ ਐਕਚੁਏਟਰ ਨੂੰ ਵੱਖ-ਵੱਖ ਡਿਵਾਈਸ ਅਤੇ ਈਕੋਸਿਸਟਮ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਜੋੜ ਸਕਦੇ ਹੋ। ਇਸ ਪਾਠ ਵਿੱਚ, ਤੁਸੀਂ ਇੱਕ ਹਾਰਡਵੇਅਰ ਈਕੋਸਿਸਟਮ [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html) ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ। ਤੁਸੀਂ Python ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਆਪਣੇ Pi ਨੂੰ ਕੋਡ ਕਰੋਗੇ ਅਤੇ Grove ਸੈਂਸਰਾਂ ਤੱਕ ਪਹੁੰਚ ਹਾਸਲ ਕਰੋਗੇ।
+ਇੱਕ [Raspberry Pi](https://raspberrypi.org) ਇੱਕ ਸਿੰਗਲ-ਬੋਰਡ ਕੰਪਿਊਟਰ ਹੈ। ਤੁਸੀਂ ਕਈ ਤਰ੍ਹਾਂ ਦੇ ਡਿਵਾਈਸਾਂ ਅਤੇ ਈਕੋਸਿਸਟਮਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਸੈਂਸਰ ਅਤੇ ਐਕਚੂਏਟਰ ਜੋੜ ਸਕਦੇ ਹੋ, ਅਤੇ ਇਨ੍ਹਾਂ ਪਾਠਾਂ ਲਈ ਅਸੀਂ ਇੱਕ ਹਾਰਡਵੇਅਰ ਈਕੋਸਿਸਟਮ ਵਰਤਾਂਗੇ ਜਿਸਨੂੰ [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html)ਕਿਹਾ ਜਾਂਦਾ ਹੈ। ਤੁਸੀਂ ਆਪਣੇ Pi ਲਈ ਕੋਡ ਲਿਖੋਗੇ ਅਤੇ Python ਦੀ ਵਰਤੋਂ ਕਰਕੇ Grove ਸੈਂਸਰਾਂ ਤੱਕ ਪਹੁੰਚ ਕਰੋਗੇ।
 
-![ਰਾਸਪਬੈਰੀ ਪਾਈ 4](../../../../../translated_images/pa/raspberry-pi-4.fd4590d308c3d456.webp)
+![Raspberry Pi 4](../../../../../translated_images/pa/raspberry-pi-4.fd4590d308c3d456.webp)
 
-## ਸੈਟਅਪ
+## ਸੈੱਟਅੱਪ
 
-ਜੇ ਤੁਸੀਂ ਰਾਸਪਬੈਰੀ ਪਾਈ ਨੂੰ ਆਪਣੇ IoT ਹਾਰਡਵੇਅਰ ਵਜੋਂ ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੇ ਕੋਲ ਦੋ ਚੋਣਾਂ ਹਨ - ਤੁਸੀਂ ਸਿੱਧੇ Pi 'ਤੇ ਸਾਰੇ ਪਾਠਾਂ ਅਤੇ ਕੋਡ 'ਤੇ ਕੰਮ ਕਰ ਸਕਦੇ ਹੋ, ਜਾਂ ਤੁਸੀਂ 'headless' Pi ਨਾਲ ਦੂਰੋਂ ਕਨੈਕਟ ਕਰਕੇ ਆਪਣੇ ਕੰਪਿਊਟਰ ਤੋਂ ਕੋਡ ਕਰ ਸਕਦੇ ਹੋ।
+ਜੇਕਰ ਤੁਸੀਂ ਆਪਣੇ IoT ਹਾਰਡਵੇਅਰ ਵਜੋਂ Raspberry Pi ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੇ ਕੋਲ ਦੋ ਚੋਣਾਂ ਹਨ - ਤੁਸੀਂ ਇਹ ਸਾਰੇ ਪਾਠ ਪੂਰੇ ਕਰਕੇ ਸਿੱਧਾ Pi ਉੱਤੇ ਕੋਡ ਲਿਖ ਸਕਦੇ ਹੋ, ਜਾਂ 'ਹੈੱਡਲੈੱਸ' Pi ਨਾਲ ਦੂਰੋਂ ਜੁੜ ਕੇ ਆਪਣੇ ਕੰਪਿਊਟਰ ਤੋਂ ਕੋਡ ਲਿਖ ਸਕਦੇ ਹੋ।
 
-ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਤੁਹਾਨੂੰ ਆਪਣੇ Pi ਨਾਲ Grove Base Hat ਨੂੰ ਵੀ ਜੁੜਨਾ ਹੋਵੇਗਾ।
+ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਤੁਹਾਨੂੰ Grove Base Hat ਨੂੰ ਆਪਣੇ Pi ਨਾਲ ਜੋੜਨ ਦੀ ਵੀ ਲੋੜ ਹੈ।
 
-### ਕੰਮ - ਸੈਟਅਪ
+### ਕੰਮ - ਸੈੱਟਅੱਪ
 
-ਆਪਣੇ Pi 'ਤੇ Grove Base Hat ਇੰਸਟਾਲ ਕਰੋ ਅਤੇ Pi ਨੂੰ ਕਨਫਿਗਰ ਕਰੋ।
+ਆਪਣੇ Pi ਉੱਤੇ Grove base hat ਲਗਾਓ ਅਤੇ Pi ਨੂੰ ਕੌਂਫਿਗਰ ਕਰੋ
 
-1. Grove Base Hat ਨੂੰ ਆਪਣੇ Pi ਨਾਲ ਜੁੜੋ। Hat ਦਾ ਸਾਕਟ Pi ਦੇ ਸਾਰੇ GPIO ਪਿੰਨ 'ਤੇ ਫਿੱਟ ਹੁੰਦਾ ਹੈ, ਪਿੰਨਾਂ ਦੇ ਸਿਰੇ ਤੱਕ ਸਲਾਈਡ ਕਰਦਾ ਹੈ ਅਤੇ Pi ਦੇ ਬੇਸ 'ਤੇ ਪੱਕਾ ਬੈਠਦਾ ਹੈ। ਇਹ Pi ਦੇ ਉੱਤੇ ਬੈਠਦਾ ਹੈ ਅਤੇ ਇਸਨੂੰ ਕਵਰ ਕਰਦਾ ਹੈ।
+1. Grove base hat ਨੂੰ ਆਪਣੇ Pi ਨਾਲ ਜੋੜੋ। Hat ਦਾ ਸਾਕਟ Pi ਦੇ ਸਾਰੇ GPIO ਪਿੰਨਾਂ ਉੱਤੇ ਫਿੱਟ ਹੁੰਦਾ ਹੈ। ਇਸਨੂੰ ਪਿੰਨਾਂ ਉੱਤੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਹੇਠਾਂ ਸਰਕਾਓ ਤਾਂ ਜੋ ਇਹ ਬੇਸ ਉੱਤੇ ਮਜ਼ਬੂਤੀ ਨਾਲ ਬੈਠ ਜਾਵੇ। ਇਹ Pi ਉੱਤੇ ਬੈਠ ਕੇ ਉਸਨੂੰ ਢੱਕ ਲੈਂਦਾ ਹੈ।
 
-    ![Grove Hat ਫਿੱਟ ਕਰਨਾ](../../../../../images/pi-grove-hat-fitting.gif)
+    ![Grove hat ਲਗਾਉਣਾ](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. ਇਹ ਫੈਸਲਾ ਕਰੋ ਕਿ ਤੁਸੀਂ ਆਪਣੇ Pi ਨੂੰ ਕਿਵੇਂ ਪ੍ਰੋਗਰਾਮ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੇ ਸਬੰਧਤ ਸੈਕਸ਼ਨ 'ਤੇ ਜਾਓ:
+1. ਤੈਅ ਕਰੋ ਕਿ ਤੁਸੀਂ ਆਪਣੇ Pi ਨੂੰ ਕਿਵੇਂ ਪ੍ਰੋਗਰਾਮ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੇ ਸੰਬੰਧਿਤ ਭਾਗ ਉੱਤੇ ਜਾਓ:
 
-    * [ਸਿੱਧੇ Pi 'ਤੇ ਕੰਮ ਕਰੋ](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Pi ਨੂੰ ਕੋਡ ਕਰਨ ਲਈ ਦੂਰੋਂ ਪਹੁੰਚ](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [ਸਿੱਧਾ ਆਪਣੇ Pi ਉੱਤੇ ਕੰਮ ਕਰੋ](#work-directly-on-your-pi)
+    * [Pi ਲਈ ਕੋਡ ਲਿਖਣ ਵਾਸਤੇ ਦੂਰੋਂ ਪਹੁੰਚ](#remote-access-to-code-the-pi)
 
-### ਸਿੱਧੇ Pi 'ਤੇ ਕੰਮ ਕਰੋ
+### ਸਿੱਧਾ ਆਪਣੇ Pi ਉੱਤੇ ਕੰਮ ਕਰੋ
 
-ਜੇ ਤੁਸੀਂ ਸਿੱਧੇ Pi 'ਤੇ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ ਰਾਸਪਬੈਰੀ ਪਾਈ OS ਦੇ ਡੈਸਕਟਾਪ ਵਰਜਨ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ ਤੁਹਾਨੂੰ ਲੋੜੀਂਦੇ ਸਾਰੇ ਟੂਲ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ।
+ਜੇਕਰ ਤੁਸੀਂ ਸਿੱਧਾ ਆਪਣੇ Pi ਉੱਤੇ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ Raspberry Pi OS ਦਾ ਡੈਸਕਟਾਪ ਵਰਜਨ ਵਰਤ ਸਕਦੇ ਹੋ ਅਤੇ ਲੋੜੀਂਦੇ ਸਾਰੇ ਟੂਲ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ।
 
-#### ਕੰਮ - ਸਿੱਧੇ Pi 'ਤੇ ਕੰਮ ਕਰੋ
+#### ਕੰਮ - ਸਿੱਧਾ ਆਪਣੇ Pi ਉੱਤੇ ਕੰਮ ਕਰੋ
 
-ਡਿਵੈਲਪਮੈਂਟ ਲਈ ਆਪਣੇ Pi ਨੂੰ ਸੈਟਅਪ ਕਰੋ।
+ਵਿਕਾਸ ਲਈ ਆਪਣਾ Pi ਸੈੱਟ ਅੱਪ ਕਰੋ।
 
-1. [ਰਾਸਪਬੈਰੀ ਪਾਈ ਸੈਟਅਪ ਗਾਈਡ](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ਵਿੱਚ ਦਿੱਤੇ ਨਿਰਦੇਸ਼ਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ, ਆਪਣੇ Pi ਨੂੰ ਕੀਬੋਰਡ/ਮਾਊਸ/ਮਾਨੀਟਰ ਨਾਲ ਜੁੜੋ, ਇਸਨੂੰ ਆਪਣੇ WiFi ਜਾਂ ਈਥਰਨੈਟ ਨੈਟਵਰਕ ਨਾਲ ਜੁੜੋ, ਅਤੇ ਸੌਫਟਵੇਅਰ ਨੂੰ ਅਪਡੇਟ ਕਰੋ।
+1. ਵਿੱਚ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ [Raspberry Pi ਸੈੱਟਅੱਪ ਗਾਈਡ](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ਆਪਣਾ Pi ਸੈੱਟ ਅੱਪ ਕਰਨ ਲਈ, ਇਸਨੂੰ ਕੀਬੋਰਡ ਨਾਲ ਜੋੜੋ/ਮਾਊਸ/ਮਾਨੀਟਰ ਨਾਲ ਜੋੜੋ, ਇਸਨੂੰ ਆਪਣੇ WiFi ਜਾਂ ਈਥਰਨੈੱਟ ਨੈੱਟਵਰਕ ਨਾਲ ਕਨੈਕਟ ਕਰੋ ਅਤੇ ਸਾਫਟਵੇਅਰ ਅੱਪਡੇਟ ਕਰੋ।
 
-Pi ਨੂੰ Grove ਸੈਂਸਰ ਅਤੇ ਐਕਚੁਏਟਰ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਪ੍ਰੋਗਰਾਮ ਕਰਨ ਲਈ, ਤੁਹਾਨੂੰ ਇੱਕ ਐਡੀਟਰ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੋਵੇਗੀ ਜੋ ਤੁਹਾਨੂੰ ਡਿਵਾਈਸ ਕੋਡ ਲਿਖਣ ਦੀ ਆਗਿਆ ਦੇਵੇ, ਅਤੇ ਵੱਖ-ਵੱਖ ਲਾਇਬ੍ਰੇਰੀਆਂ ਅਤੇ ਟੂਲ ਜੋ Grove ਹਾਰਡਵੇਅਰ ਨਾਲ ਇੰਟਰੈਕਟ ਕਰਦੇ ਹਨ।
+Grove ਸੈਂਸਰਾਂ ਅਤੇ ਐਕਚੂਏਟਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ Pi ਲਈ ਪ੍ਰੋਗਰਾਮ ਲਿਖਣ ਵਾਸਤੇ, ਤੁਹਾਨੂੰ ਡਿਵਾਈਸ ਕੋਡ ਲਿਖਣ ਲਈ ਇੱਕ ਐਡੀਟਰ ਅਤੇ Grove ਹਾਰਡਵੇਅਰ ਨਾਲ ਕੰਮ ਕਰਨ ਵਾਲੀਆਂ ਵੱਖ-ਵੱਖ ਲਾਇਬ੍ਰੇਰੀਆਂ ਅਤੇ ਟੂਲ ਇੰਸਟਾਲ ਕਰਨੇ ਪੈਣਗੇ।
 
-1. ਜਦੋਂ ਤੁਹਾਡਾ Pi ਰੀਬੂਟ ਹੋ ਜਾਵੇ, **Terminal** ਆਈਕਨ 'ਤੇ ਕਲਿਕ ਕਰਕੇ ਟਰਮੀਨਲ ਲਾਂਚ ਕਰੋ, ਜਾਂ *Menu -> Accessories -> Terminal* ਚੁਣੋ।
+1. ਤੁਹਾਡਾ Pi ਮੁੜ ਚਾਲੂ ਹੋ ਜਾਣ ਤੋਂ ਬਾਅਦ, ਉੱਪਰਲੀ ਮੀਨੂ ਬਾਰ ਵਿੱਚ **ਟਰਮੀਨਲ** ਆਈਕਨ ਉੱਤੇ ਕਲਿੱਕ ਕਰਕੇ Terminal ਖੋਲ੍ਹੋ, ਜਾਂ ਚੁਣੋ *ਮੀਨੂ -> ਸਹਾਇਕ ਉਪਕਰਣ -> ਟਰਮੀਨਲ*
 
-1. ਇਹ ਕਮਾਂਡ ਚਲਾਓ ਤਾਂ ਜੋ OS ਅਤੇ ਇੰਸਟਾਲ ਕੀਤੇ ਸੌਫਟਵੇਅਰ ਨੂੰ ਅਪਡੇਟ ਕੀਤਾ ਜਾ ਸਕੇ:
+1. OS ਅਤੇ ਇੰਸਟਾਲ ਕੀਤੇ ਸਾਫਟਵੇਅਰ ਨੂੰ ਅੱਪ-ਟੂ-ਡੇਟ ਰੱਖਣ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਓ:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Grove ਹਾਰਡਵੇਅਰ ਲਈ ਲੋੜੀਂਦੇ ਸਾਰੇ ਲਾਇਬ੍ਰੇਰੀਆਂ ਨੂੰ ਇੰਸਟਾਲ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਕਮਾਂਡਾਂ ਚਲਾਓ:
+1. Grove ਹਾਰਡਵੇਅਰ ਲਈ ਲੋੜੀਂਦੀਆਂ ਸਾਰੀਆਂ ਲਾਇਬ੍ਰੇਰੀਆਂ ਇੰਸਟਾਲ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਕਮਾਂਡਾਂ ਚਲਾਓ:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,124 +55,185 @@ Pi ਨੂੰ Grove ਸੈਂਸਰ ਅਤੇ ਐਕਚੁਏਟਰ ਦੀ ਵਰ
     sudo raspi-config nonint do_i2c 0
     ```
 
-    ਇਹ Git ਨੂੰ ਇੰਸਟਾਲ ਕਰਨ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਨਾਲ ਹੀ Python ਪੈਕੇਜਾਂ ਨੂੰ ਇੰਸਟਾਲ ਕਰਨ ਲਈ Pip।
+    ਇਸ ਨਾਲ Git ਇੰਸਟਾਲ ਹੋਣਾ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ਅਤੇ Python ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰਨ ਲਈ Pip ਵੀ ਇੰਸਟਾਲ ਹੁੰਦਾ ਹੈ।
 
-    Python ਦੀ ਇੱਕ ਸ਼ਕਤੀਸ਼ਾਲੀ ਵਿਸ਼ੇਸ਼ਤਾ [Pip ਪੈਕੇਜ](https://pypi.org) ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਯੋਗਤਾ ਹੈ - ਇਹ ਇੰਟਰਨੈਟ 'ਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋਏ ਹੋਰ ਲੋਕਾਂ ਦੁਆਰਾ ਲਿਖੇ ਕੋਡ ਦੇ ਪੈਕੇਜ ਹਨ। ਤੁਸੀਂ ਇੱਕ ਕਮਾਂਡ ਨਾਲ ਆਪਣੇ ਕੰਪਿਊਟਰ 'ਤੇ Pip ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ, ਫਿਰ ਆਪਣੇ ਕੋਡ ਵਿੱਚ ਉਸ ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ।
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python ਪੈਕੇਜਾਂ ਨੂੰ ਸਰੋਤ ਤੋਂ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੈ। ਇਹ ਕਮਾਂਡਾਂ ਇਸ ਪੈਕੇਜ ਲਈ ਸਰੋਤ ਕੋਡ ਵਾਲੇ ਰਿਪੋ ਨੂੰ ਕਲੋਨ ਕਰਨਗੀਆਂ, ਫਿਰ ਇਸਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਇੰਸਟਾਲ ਕਰਨਗੀਆਂ।
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 ਡਿਫਾਲਟ ਤੌਰ 'ਤੇ ਜਦੋਂ ਤੁਸੀਂ ਇੱਕ ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰਦੇ ਹੋ, ਤਾਂ ਇਹ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ 'ਤੇ ਹਰ ਜਗ੍ਹਾ ਉਪਲਬਧ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਇਹ ਪੈਕੇਜ ਵਰਜਨਾਂ ਨਾਲ ਸਮੱਸਿਆਵਾਂ ਪੈਦਾ ਕਰ ਸਕਦਾ ਹੈ - ਜਿਵੇਂ ਕਿ ਇੱਕ ਐਪਲੀਕੇਸ਼ਨ ਇੱਕ ਪੈਕੇਜ ਦੇ ਇੱਕ ਵਰਜਨ 'ਤੇ ਨਿਰਭਰ ਹੁੰਦੀ ਹੈ ਜੋ ਇੱਕ ਹੋਰ ਐਪਲੀਕੇਸ਼ਨ ਲਈ ਇੱਕ ਨਵਾਂ ਵਰਜਨ ਇੰਸਟਾਲ ਕਰਨ 'ਤੇ ਟੁੱਟ ਜਾਂਦੀ ਹੈ। ਇਸ ਸਮੱਸਿਆ ਨੂੰ ਹੱਲ ਕਰਨ ਲਈ, ਤੁਸੀਂ [Python ਵਰਚੁਅਲ ਐਨਵਾਇਰਨਮੈਂਟ](https://docs.python.org/3/library/venv.html) ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ, ਅਸਲ ਵਿੱਚ Python ਦੀ ਇੱਕ ਕਾਪੀ ਇੱਕ ਸਮਰਪਿਤ ਫੋਲਡਰ ਵਿੱਚ, ਅਤੇ ਜਦੋਂ ਤੁਸੀਂ Pip ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰਦੇ ਹੋ, ਤਾਂ ਉਹ ਸਿਰਫ ਉਸ ਫੋਲਡਰ ਵਿੱਚ ਇੰਸਟਾਲ ਹੁੰਦੇ ਹਨ। Pi ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਤੁਸੀਂ ਵਰਚੁਅਲ ਐਨਵਾਇਰਨਮੈਂਟ ਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰ ਰਹੇ ਹੋ। Grove ਇੰਸਟਾਲ ਸਕ੍ਰਿਪਟ Grove Python ਪੈਕੇਜਾਂ ਨੂੰ ਗਲੋਬਲ ਤੌਰ 'ਤੇ ਇੰਸਟਾਲ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਵਰਚੁਅਲ ਐਨਵਾਇਰਨਮੈਂਟ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ ਇੱਕ ਵਰਚੁਅਲ ਐਨਵਾਇਰਨਮੈਂਟ ਸੈਟਅਪ ਕਰਨਾ ਪਵੇਗਾ ਫਿਰ ਉਸ ਐਨਵਾਇਰਨਮੈਂਟ ਦੇ ਅੰਦਰ Grove ਪੈਕੇਜਾਂ ਨੂੰ ਮੈਨੂਅਲੀ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰਨਾ ਪਵੇਗਾ। ਗਲੋਬਲ ਪੈਕੇਜਾਂ ਦੀ ਵਰਤੋਂ ਕਰਨਾ ਆਸਾਨ ਹੈ, ਖਾਸ ਕਰਕੇ ਜਦੋਂ ਬਹੁਤ ਸਾਰੇ Pi ਡਿਵੈਲਪਰ ਹਰ ਪ੍ਰੋਜੈਕਟ ਲਈ ਇੱਕ ਸਾਫ਼ SD ਕਾਰਡ ਨੂੰ ਦੁਬਾਰਾ ਫਲੈਸ਼ ਕਰਦੇ ਹਨ।
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    ਆਖਰਕਾਰ, ਇਹ I<sup>2</sup>C ਇੰਟਰਫੇਸ ਨੂੰ ਯੋਗ ਕਰਦਾ ਹੈ।
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Pi ਨੂੰ ਰੀਬੂਟ ਕਰੋ ਜਾਂ ਮੀਨੂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਜਾਂ ਟਰਮੀਨਲ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਉਣ:
+1. ਮੀਨੂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਜਾਂ Terminal ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾ ਕੇ Pi ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ:
 
     ```sh
     sudo reboot
     ```
 
-1. ਜਦੋਂ Pi ਰੀਬੂਟ ਹੋ ਜਾਵੇ, ਟਰਮੀਨਲ ਨੂੰ ਦੁਬਾਰਾ ਲਾਂਚ ਕਰੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਓ [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ਇੰਸਟਾਲ ਕਰਨ ਲਈ - ਇਹ ਉਹ ਐਡੀਟਰ ਹੈ ਜਿਸਦੀ ਤੁਸੀਂ Python ਵਿੱਚ ਆਪਣੇ ਡਿਵਾਈਸ ਕੋਡ ਨੂੰ ਲਿਖਣ ਲਈ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ।
+1. Pi ਮੁੜ ਚਾਲੂ ਹੋ ਜਾਣ ਤੋਂ ਬਾਅਦ, Terminal ਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ ਅਤੇ ਇੰਸਟਾਲ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਓ [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - ਇਹ ਉਹ ਐਡੀਟਰ ਹੈ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ Python ਵਿੱਚ ਆਪਣੇ ਡਿਵਾਈਸ ਦਾ ਕੋਡ ਲਿਖੋਗੇ।
 
     ```sh
     sudo apt install code
     ```
 
-    ਜਦੋਂ ਇਹ ਇੰਸਟਾਲ ਹੋ ਜਾਵੇ, VS Code ਉੱਪਰਲੇ ਮੀਨੂ ਤੋਂ ਉਪਲਬਧ ਹੋਵੇਗਾ।
+    ਇਹ ਇੰਸਟਾਲ ਹੋਣ ਤੋਂ ਬਾਅਦ, VS Code ਉੱਪਰਲੀ ਮੀਨੂ ਵਿੱਚੋਂ ਖੋਲ੍ਹਿਆ ਜਾ ਸਕੇਗਾ।
 
-    > 💁 ਤੁਸੀਂ ਆਪਣੇ ਪਸੰਦੀਦਾ ਟੂਲ ਦੇ ਤੌਰ 'ਤੇ ਕੋਈ ਵੀ Python IDE ਜਾਂ ਐਡੀਟਰ ਵਰਤ ਸਕਦੇ ਹੋ, ਪਰ ਪਾਠਾਂ ਵਿੱਚ VS Code ਦੀ ਵਰਤੋਂ ਕਰਨ ਦੇ ਨਿਰਦੇਸ਼ ਦਿੱਤੇ ਜਾਣਗੇ।
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Pylance ਇੰਸਟਾਲ ਕਰੋ। ਇਹ VS Code ਲਈ ਇੱਕ ਐਕਸਟੈਂਸ਼ਨ ਹੈ ਜੋ Python ਭਾਸ਼ਾ ਸਹਾਇਤਾ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। VS Code ਵਿੱਚ ਇਸ ਐਕਸਟੈਂਸ਼ਨ ਨੂੰ ਇੰਸਟਾਲ ਕਰਨ ਦੇ ਨਿਰਦੇਸ਼ਾਂ ਲਈ [Pylance ਐਕਸਟੈਂਸ਼ਨ ਡੌਕੂਮੈਂਟੇਸ਼ਨ](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ਨੂੰ ਵੇਖੋ।
+1. Pylance ਇੰਸਟਾਲ ਕਰੋ। ਇਹ VS Code ਲਈ ਇੱਕ ਐਕਸਟੈਂਸ਼ਨ ਹੈ ਜੋ Python ਭਾਸ਼ਾ ਲਈ ਸਹਾਇਤਾ ਦਿੰਦੀ ਹੈ। ਹਦਾਇਤਾਂ ਲਈ [Pylance ਐਕਸਟੈਂਸ਼ਨ ਦੇ ਦਸਤਾਵੇਜ਼](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ਵੇਖੋ ਕਿ VS Code ਵਿੱਚ ਇਹ ਐਕਸਟੈਂਸ਼ਨ ਕਿਵੇਂ ਇੰਸਟਾਲ ਕਰਨੀ ਹੈ।
 
-### Pi ਨੂੰ ਕੋਡ ਕਰਨ ਲਈ ਦੂਰੋਂ ਪਹੁੰਚ
+### Pi ਲਈ ਕੋਡ ਲਿਖਣ ਵਾਸਤੇ ਦੂਰੋਂ ਪਹੁੰਚ
 
-Pi 'ਤੇ ਸਿੱਧੇ ਕੋਡ ਕਰਨ ਦੀ ਬਜਾਏ, ਇਹ 'headless' ਚੱਲ ਸਕਦਾ ਹੈ, ਜਿਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਇਹ ਕੀਬੋਰਡ/ਮਾਊਸ/ਮਾਨੀਟਰ ਨਾਲ ਨਹੀਂ ਜੁੜਿਆ ਹੋਇਆ ਹੈ। ਤੁਸੀਂ ਆਪਣੇ ਕੰਪਿਊਟਰ ਤੋਂ ਇਸਨੂੰ ਕਨਫਿਗਰ ਅਤੇ ਕੋਡ ਕਰ ਸਕਦੇ ਹੋ, Visual Studio Code ਦੀ ਵਰਤੋਂ ਕਰਕੇ।
+ਸਿੱਧਾ Pi ਉੱਤੇ ਕੋਡ ਲਿਖਣ ਦੀ ਬਜਾਏ, ਇਸਨੂੰ 'ਹੈੱਡਲੈੱਸ' ਚਲਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਮਤਲਬ ਕਿ ਇਹ ਕੀਬੋਰਡ ਨਾਲ ਜੁੜਿਆ ਨਹੀਂ ਹੁੰਦਾ/ਮਾਊਸ/ਜਾਂ ਮਾਨੀਟਰ ਨਾਲ, ਅਤੇ ਇਸਨੂੰ ਆਪਣੇ ਕੰਪਿਊਟਰ ਤੋਂ ਕੌਂਫਿਗਰ ਕਰਕੇ ਇਸ ਉੱਤੇ ਕੋਡ ਲਿਖਿਆ ਜਾ ਸਕਦਾ ਹੈ; ਇਸ ਲਈ Visual Studio Code ਵਰਤੋ।
 
-#### Pi OS ਸੈਟਅਪ ਕਰੋ
+#### Pi OS ਸੈੱਟ ਅੱਪ ਕਰੋ
 
-ਦੂਰੋਂ ਕੋਡ ਕਰਨ ਲਈ, Pi OS ਨੂੰ SD ਕਾਰਡ 'ਤੇ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੈ।
+ਦੂਰੋਂ ਕੋਡ ਲਿਖਣ ਲਈ, Pi OS ਨੂੰ SD Card ਉੱਤੇ ਇੰਸਟਾਲ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ।
 
-##### ਕੰਮ - Pi OS ਸੈਟਅਪ ਕਰੋ
+##### ਕੰਮ - Pi OS ਸੈੱਟ ਅੱਪ ਕਰੋ
 
-'headless' Pi OS ਸੈਟਅਪ ਕਰੋ।
+ਹੈੱਡਲੈੱਸ Pi OS ਸੈੱਟ ਅੱਪ ਕਰੋ।
 
-1. **ਰਾਸਪਬੈਰੀ ਪਾਈ ਇਮੇਜਰ** ਨੂੰ [ਰਾਸਪਬੈਰੀ ਪਾਈ OS ਸੌਫਟਵੇਅਰ ਪੇਜ](https://www.raspberrypi.org/software/) ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਇਸਨੂੰ ਇੰਸਟਾਲ ਕਰੋ।
+1. ਡਾਊਨਲੋਡ ਕਰੋ **Raspberry Pi Imager** ਤੋਂ [Raspberry Pi OS ਸਾਫਟਵੇਅਰ ਪੰਨਾ](https://www.raspberrypi.org/software/) ਅਤੇ ਇਸਨੂੰ ਇੰਸਟਾਲ ਕਰੋ
 
-1. SD ਕਾਰਡ ਨੂੰ ਆਪਣੇ ਕੰਪਿਊਟਰ ਵਿੱਚ ਪਾਓ, ਜੇ ਲੋੜ ਹੋਵੇ ਤਾਂ ਐਡਾਪਟਰ ਦੀ ਵਰਤੋਂ ਕਰੋ।
+1. ਆਪਣੇ ਕੰਪਿਊਟਰ ਵਿੱਚ SD ਕਾਰਡ ਪਾਓ; ਲੋੜ ਪੈਣ 'ਤੇ ਅਡੈਪਟਰ ਵਰਤੋ
 
-1. ਰਾਸਪਬੈਰੀ ਪਾਈ ਇਮੇਜਰ ਲਾਂਚ ਕਰੋ।
+1. Raspberry Pi Imager ਖੋਲ੍ਹੋ
 
-1. ਰਾਸਪਬੈਰੀ ਪਾਈ ਇਮੇਜਰ ਤੋਂ, **CHOOSE OS** ਬਟਨ ਚੁਣੋ, ਫਿਰ *Raspberry Pi OS (Other)* ਚੁਣੋ, ਅਤੇ *Raspberry Pi OS Lite (32-bit)* ਚੁਣੋ।
+1. Raspberry Pi Imager ਵਿੱਚੋਂ **OS ਚੁਣੋ** ਬਟਨ ਚੁਣੋ, ਫਿਰ ਚੁਣੋ *Raspberry Pi OS (ਹੋਰ)*, ਅਤੇ ਫਿਰ ਚੁਣੋ *Raspberry Pi OS Lite (32-ਬਿੱਟ)*
 
-    ![ਰਾਸਪਬੈਰੀ ਪਾਈ ਇਮੇਜਰ ਜਿਸ ਵਿੱਚ Raspberry Pi OS Lite ਚੁਣਿਆ ਗਿਆ ਹੈ](../../../../../translated_images/pa/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager ਵਿੱਚ Raspberry Pi OS Lite ਚੁਣਿਆ ਹੋਇਆ](../../../../../translated_images/pa/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite ਰਾਸਪਬੈਰੀ ਪਾਈ OS ਦਾ ਇੱਕ ਵਰਜਨ ਹੈ ਜਿਸ ਵਿੱਚ ਡੈਸਕਟਾਪ UI ਜਾਂ UI ਅਧਾਰਿਤ ਟੂਲ ਨਹੀਂ ਹਨ। ਇਹ 'headless' Pi ਲਈ ਲੋੜੀਂਦੇ ਨਹੀਂ ਹਨ ਅਤੇ ਇੰਸਟਾਲ ਨੂੰ ਛੋਟਾ ਅਤੇ ਬੂਟ ਅੱਪ ਸਮਾਂ ਤੇਜ਼ ਬਣਾਉਂਦੇ ਹਨ।
+    > 💁 Raspberry Pi OS Lite, Raspberry Pi OS ਦਾ ਉਹ ਵਰਜਨ ਹੈ ਜਿਸ ਵਿੱਚ ਡੈਸਕਟਾਪ UI ਜਾਂ UI-ਅਧਾਰਿਤ ਟੂਲ ਨਹੀਂ ਹਨ। ਹੈੱਡਲੈੱਸ Pi ਲਈ ਇਹਨਾਂ ਦੀ ਲੋੜ ਨਹੀਂ ਹੁੰਦੀ, ਇਸ ਕਰਕੇ ਇੰਸਟਾਲੇਸ਼ਨ ਛੋਟੀ ਅਤੇ ਬੂਟ ਹੋਣ ਦਾ ਸਮਾਂ ਤੇਜ਼ ਹੁੰਦਾ ਹੈ।
 
-1. **CHOOSE STORAGE** ਬਟਨ ਚੁਣੋ, ਫਿਰ ਆਪਣੇ SD ਕਾਰਡ ਨੂੰ ਚੁਣੋ।
+1. ਚੁਣੋ **ਸਟੋਰੇਜ ਚੁਣੋ** ਬਟਨ, ਫਿਰ ਆਪਣਾ SD ਕਾਰਡ ਚੁਣੋ
 
-1. **Advanced Options** ਲਾਂਚ ਕਰਨ ਲਈ `Ctrl+Shift+X` ਦਬਾਓ। ਇਹ ਵਿਕਲਪ ਰਾਸਪਬੈਰੀ ਪਾਈ OS ਨੂੰ SD ਕਾਰਡ 'ਤੇ ਇਮੇਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਪ੍ਰੀ-ਕਨਫਿਗਰੇਸ਼ਨ ਦੀ ਆਗਿਆ ਦਿੰਦੇ ਹਨ।
+1. ਖੋਲ੍ਹੋ **ਉੱਨਤ ਵਿਕਲਪ** ਦਬਾ ਕੇ `Ctrl+Shift+X`। ਇਹ ਵਿਕਲਪ SD ਕਾਰਡ ਉੱਤੇ ਇਮੇਜ ਲਿਖਣ ਤੋਂ ਪਹਿਲਾਂ Raspberry Pi OS ਦੀ ਕੁਝ ਮੁੱਢਲੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਕਰਨ ਦਿੰਦੇ ਹਨ।
 
-    1. **Enable SSH** ਚੈਕ ਬਾਕਸ ਨੂੰ ਚੈੱਕ ਕਰੋ, ਅਤੇ `pi` ਯੂਜ਼ਰ ਲਈ ਪਾਸਵਰਡ ਸੈਟ ਕਰੋ। ਇਹ ਉਹ ਪਾਸਵਰਡ ਹੈ ਜੋ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ Pi ਵਿੱਚ ਲੌਗਇਨ ਕਰਨ ਲਈ ਵਰਤੋਂ ਕਰੋਗੇ।
+    1. ਚੈੱਕ ਕਰੋ **SSH ਚਾਲੂ ਕਰੋ** ਚੈੱਕਬਾਕਸ, ਅਤੇ ਲਈ ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ `pi` ਯੂਜ਼ਰ। ਇਹ ਉਹ ਪਾਸਵਰਡ ਹੈ ਜੋ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ Pi ਵਿੱਚ ਲੌਗ ਇਨ ਕਰਨ ਲਈ ਵਰਤੋਗੇ।
 
-    1. ਜੇ ਤੁਸੀਂ Pi ਨੂੰ WiFi 'ਤੇ ਕਨੈਕਟ ਕਰਨ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਹੇ ਹੋ, **Configure WiFi** ਚੈਕ ਬਾਕਸ ਨੂੰ ਚੈੱਕ ਕਰੋ, ਅਤੇ ਆਪਣਾ WiFi SSID ਅਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ, ਨਾਲ ਹੀ ਆਪਣਾ WiFi ਦੇਸ਼ ਚੁਣੋ। ਜੇ ਤੁਸੀਂ ਈਥਰਨੈਟ ਕੇਬਲ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ ਤਾਂ ਇਹ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਜਿਸ ਨੈਟਵਰਕ ਨਾਲ ਜੁੜ ਰਹੇ ਹੋ ਉਹ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਵਾਲੇ ਨੈਟਵਰਕ ਦੇ ਸਮਾਨ ਹੈ।
+    1. ਜੇਕਰ ਤੁਸੀਂ WiFi ਰਾਹੀਂ Pi ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਹੇ ਹੋ, ਤਾਂ ਚੈੱਕ ਕਰੋ **WiFi ਕੌਂਫਿਗਰ ਕਰੋ** ਚੈੱਕਬਾਕਸ, ਅਤੇ ਆਪਣਾ WiFi SSID ਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ, ਨਾਲ ਹੀ ਆਪਣਾ WiFi ਦੇਸ਼ ਚੁਣੋ। ਜੇਕਰ ਤੁਸੀਂ ਈਥਰਨੈੱਟ ਕੇਬਲ ਵਰਤੋਗੇ ਤਾਂ ਇਹ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਉਸੇ ਨੈੱਟਵਰਕ ਨਾਲ ਕਨੈਕਟ ਹੋ ਜਿਸ ਉੱਤੇ ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੈ।
 
-    1. **Set locale settings** ਚੈਕ ਬਾਕਸ ਨੂੰ ਚੈੱਕ ਕਰੋ, ਅਤੇ ਆਪਣਾ ਦੇਸ਼ ਅਤੇ ਸਮਾਂ ਖੇਤਰ ਸੈਟ ਕਰੋ।
+    1. ਚੈੱਕ ਕਰੋ **ਲੋਕੇਲ ਸੈਟਿੰਗਾਂ ਸੈੱਟ ਕਰੋ** ਚੈੱਕਬਾਕਸ, ਅਤੇ ਆਪਣਾ ਦੇਸ਼ ਤੇ ਸਮਾਂ ਖੇਤਰ ਸੈੱਟ ਕਰੋ
 
-    1. **SAVE** ਬਟਨ ਚੁਣੋ।
+    1. ਚੁਣੋ **ਸੰਭਾਲੋ** ਬਟਨ
 
-1. SD ਕਾਰਡ 'ਤੇ OS ਲਿਖਣ ਲਈ **WRITE** ਬਟਨ ਚੁਣੋ। ਜੇ ਤੁਸੀਂ macOS ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਹਾਨੂੰ ਆਪਣਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰਨ ਲਈ ਕਿਹਾ ਜਾਵੇਗਾ ਕਿਉਂਕਿ ਡਿਸਕ ਇਮੇਜ ਲਿਖਣ ਵਾਲਾ ਟੂਲ ਵਿਸ਼ੇਸ਼ ਪਹੁੰਚ ਦੀ ਲੋੜ ਰੱਖਦਾ ਹੈ।
+1. ਚੁਣੋ **ਲਿਖੋ** ਬਟਨ ਨਾਲ OS ਨੂੰ SD ਕਾਰਡ ਉੱਤੇ ਲਿਖੋ। ਜੇਕਰ ਤੁਸੀਂ macOS ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਹਾਨੂੰ ਆਪਣਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰਨ ਲਈ ਕਿਹਾ ਜਾਵੇਗਾ, ਕਿਉਂਕਿ ਡਿਸਕ ਇਮੇਜ ਲਿਖਣ ਵਾਲੇ ਅੰਦਰੂਨੀ ਟੂਲ ਨੂੰ ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਵਾਲੀ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।
 
-OS SD ਕਾਰਡ 'ਤੇ ਲਿਖਿਆ ਜਾਵੇਗਾ, ਅਤੇ ਜਦੋਂ ਇਹ ਪੂਰਾ ਹੋ ਜਾਵੇ, OS SD ਕਾਰਡ ਨੂੰ ਬਾਹਰ ਕੱਢੇਗਾ ਅਤੇ ਤੁਹਾਨੂੰ ਸੂਚਿਤ ਕਰੇਗਾ। SD ਕਾਰਡ ਨੂੰ ਆਪਣੇ ਕੰਪਿਊਟਰ ਤੋਂ ਹਟਾਓ, ਇਸਨੂੰ Pi ਵਿੱਚ ਪਾਓ, Pi ਨੂੰ ਪਾਵਰ ਦਿਓ ਅਤੇ ਇਸਨੂੰ ਠੀਕ ਤੌਰ 'ਤੇ ਬੂਟ ਕਰਨ ਲਈ ਲਗਭਗ 2 ਮਿੰਟ ਦੀ ਉਡੀਕ ਕਰੋ।
+OS ਨੂੰ SD ਕਾਰਡ ਉੱਤੇ ਲਿਖਿਆ ਜਾਵੇਗਾ ਅਤੇ ਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ OS ਕਾਰਡ ਨੂੰ ਬਾਹਰ ਕੱਢ ਦੇਵੇਗਾ ਅਤੇ ਤੁਹਾਨੂੰ ਸੂਚਿਤ ਕਰੇਗਾ। ਆਪਣੇ ਕੰਪਿਊਟਰ ਵਿੱਚੋਂ SD ਕਾਰਡ ਕੱਢੋ, ਇਸਨੂੰ Pi ਵਿੱਚ ਪਾਓ, Pi ਨੂੰ ਚਾਲੂ ਕਰੋ ਅਤੇ ਇਸਦੇ ਠੀਕ ਤਰ੍ਹਾਂ ਬੂਟ ਹੋਣ ਲਈ ਲਗਭਗ 2 ਮਿੰਟ ਉਡੀਕੋ।
 
 #### Pi ਨਾਲ ਕਨੈਕਟ ਕਰੋ
 
-ਅਗਲਾ ਕਦਮ Pi ਤੱਕ ਦੂਰੋਂ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰਨਾ ਹੈ। ਤੁਸੀਂ ਇਹ `ssh` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਰ ਸਕਦੇ ਹੋ, ਜੋ macOS, Linux ਅਤੇ Windows ਦੇ ਹਾਲੀਆ ਵਰਜਨਾਂ 'ਤੇ ਉਪਲਬਧ ਹੈ।
+ਅਗਲਾ ਕਦਮ Pi ਤੱਕ ਦੂਰੋਂ ਪਹੁੰਚਣਾ ਹੈ। ਤੁਸੀਂ ਇਹ ਵਰਤ ਕੇ ਕਰ ਸਕਦੇ ਹੋ `ssh`, ਜੋ macOS, Linux ਅਤੇ Windows ਦੇ ਹਾਲੀਆ ਵਰਜਨਾਂ ਉੱਤੇ ਉਪਲਬਧ ਹੈ।
 
 ##### ਕੰਮ - Pi ਨਾਲ ਕਨੈਕਟ ਕਰੋ
 
-Pi ਤੱਕ ਦੂਰੋਂ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋ।
+Pi ਤੱਕ ਦੂਰੋਂ ਪਹੁੰਚੋ।
 
-1. ਟਰਮੀਨਲ ਜਾਂ ਕਮਾਂਡ ਪ੍ਰਾਂਪਟ ਲਾਂਚ ਕਰੋ, ਅਤੇ Pi ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਦਰਜ ਕਰੋ:
+1. Terminal ਜਾਂ Command Prompt ਖੋਲ੍ਹੋ ਅਤੇ Pi ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਦਰਜ ਕਰੋ:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    ਜੇ ਤੁਸੀਂ Windows ਦੇ ਪੁਰਾਣੇ ਵਰਜਨ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ ਜਿਸ ਵਿੱਚ `ssh` ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਤਾਂ ਤੁਸੀਂ OpenSSH ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ। [OpenSSH ਇੰਸਟਾਲੇਸ਼ਨ ਡੌਕੂਮੈਂਟੇਸ਼ਨ](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn) ਵਿੱਚ ਇੰਸਟਾਲੇਸ਼ਨ ਨਿਰਦੇਸ਼ਾਂ ਨੂੰ ਵੇਖੋ।
+    ਜੇਕਰ ਤੁਸੀਂ Windows ਦਾ ਪੁਰਾਣਾ ਵਰਜਨ ਵਰਤ ਰਹੇ ਹੋ ਜਿਸ ਵਿੱਚ `ssh` ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ, ਤਾਂ ਤੁਸੀਂ OpenSSH ਵਰਤ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਦੀਆਂ ਹਦਾਇਤਾਂ ਇੱਥੇ ਮਿਲਣਗੀਆਂ [OpenSSH ਇੰਸਟਾਲੇਸ਼ਨ ਦਸਤਾਵੇਜ਼](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. ਇਹ ਤੁਹਾਨੂੰ Pi ਨਾਲ ਕਨੈਕਟ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਪਾਸਵਰਡ ਪੁੱਛਣਾ ਚਾਹੀਦਾ ਹੈ।
+1. ਇਸ ਨਾਲ ਤੁਹਾਡਾ Pi ਕਨੈਕਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਇਹ ਪਾਸਵਰਡ ਪੁੱਛੇਗਾ।
 
-    `<hostname>.local` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਆਪਣੇ ਨੈਟਵਰਕ 'ਤੇ ਕੰਪਿਊਟਰਾਂ ਨੂੰ ਲੱਭਣ ਦੀ ਯੋਗਤਾ Linux ਅਤੇ Windows ਵਿੱਚ ਇੱਕ ਕਾਫ਼ੀ ਹਾਲੀਆ ਸ਼ਾਮਲ ਹੈ। ਜੇ ਤੁਸੀਂ Linux ਜਾਂ Windows ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ ਅਤੇ ਤੁਹਾਨੂੰ Hostname ਨਾ ਲੱਭਣ ਬਾਰੇ ਕੋਈ ਗਲਤੀਆਂ ਮਿਲਦੀਆਂ ਹਨ, ਤਾਂ ਤੁਹਾਨੂੰ ZeroConf ਨੈਟਵਰਕਿੰਗ (Apple ਦੁਆਰਾ Bonjour ਦੇ ਤੌਰ 'ਤੇ ਦਰਸਾਇਆ ਗਿਆ) ਯੋਗ ਕਰਨ ਲਈ ਵਾਧੂ ਸੌਫਟਵੇਅਰ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੋਵੇਗੀ:
+    ਆਪਣੇ ਨੈੱਟਵਰਕ ਉੱਤੇ ਕੰਪਿਊਟਰਾਂ ਨੂੰ ਲੱਭਣ ਲਈ `<hostname>.local` ਦੀ ਵਰਤੋਂ ਕਰਨਾ Linux ਅਤੇ Windows ਵਿੱਚ ਕਾਫ਼ੀ ਨਵੀਂ ਸਹੂਲਤ ਹੈ। ਜੇਕਰ ਤੁਸੀਂ Linux ਜਾਂ Windows ਵਰਤ ਰਹੇ ਹੋ ਅਤੇ Hostname ਨਾ ਲੱਭਣ ਬਾਰੇ ਕੋਈ ਗਲਤੀ ਆਉਂਦੀ ਹੈ, ਤਾਂ ZeroConf ਨੈੱਟਵਰਕਿੰਗ ਚਾਲੂ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ ਵਾਧੂ ਸਾਫਟਵੇਅਰ ਇੰਸਟਾਲ ਕਰਨਾ ਪਵੇਗਾ (ਜਿਸਨੂੰ Apple Bonjour ਵੀ ਕਹਿੰਦਾ ਹੈ):
 
-    1. ਜੇ ਤੁਸੀਂ Linux ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਦੀ ਵਰਤੋਂ ਕਰਕੇ Avahi ਇੰਸਟਾਲ ਕਰੋ:
+    1. ਜੇਕਰ ਤੁਸੀਂ Linux ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਨਾਲ Avahi ਇੰਸਟਾਲ ਕਰੋ:
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. ਜੇ ਤੁਸੀਂ Windows ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ZeroConf ਨੂੰ ਯੋਗ ਕਰਨ ਦਾ ਸਭ ਤੋਂ ਆਸਾਨ ਤਰੀਕਾ [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999) ਨੂੰ ਇੰਸਟਾਲ ਕਰਨਾ ਹੈ। ਤੁਸੀਂ [iTunes for Windows](https://www.apple.com/itunes/download/) ਨੂੰ ਵੀ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ ਤਾਂ ਜੋ ਯੂਟਿਲਿਟੀ ਦਾ ਇੱਕ ਨਵਾਂ ਵਰਜਨ ਪ੍ਰਾਪਤ ਕੀਤਾ ਜਾ ਸਕੇ (ਜੋ ਸਵੈਤੰਤਰ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ)।
+    1. ਜੇਕਰ ਤੁਸੀਂ Windows ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ZeroConf ਚਾਲੂ ਕਰਨ ਦਾ ਸਭ ਤੋਂ ਆਸਾਨ ਤਰੀਕਾ ਇੰਸਟਾਲ ਕਰਨਾ ਹੈ [Windows ਲਈ Bonjour Print Services](http://support.apple.com/kb/DL999)। ਤੁਸੀਂ ਇਹ ਵੀ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ [Windows ਲਈ iTunes](https://www.apple.com/itunes/download/) ਇਸ ਯੂਟਿਲਿਟੀ ਦਾ ਨਵਾਂ ਵਰਜਨ ਲੈਣ ਲਈ (ਜੋ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ).
 
-    > 💁 ਜੇ ਤੁਸੀਂ `raspberrypi.local` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਨੈਕਟ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਤਾਂ ਤੁਸੀਂ ਆਪਣੇ Pi ਦਾ IP ਐਡਰੈਸ ਵਰਤ ਸਕਦੇ ਹੋ। [ਰਾਸਪਬੈਰੀ ਪਾਈ IP ਐਡਰੈਸ ਡੌਕੂਮੈਂਟੇਸ਼ਨ](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) ਨੂੰ ਵੇਖੋ ਜੋ IP ਐਡਰੈਸ ਪ੍ਰਾਪਤ ਕਰਨ ਦੇ ਕਈ ਤਰੀਕੇ ਦੇ ਨਿਰਦੇਸ਼ ਦਿੰਦਾ ਹੈ।
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Raspberry Pi Imager Advanced Options ਵਿੱਚ ਸੈਟ ਕੀਤਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।
+1. Raspberry Pi Imager ਦੇ Advanced Options ਵਿੱਚ ਸੈੱਟ ਕੀਤਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ
 
-#### Pi 'ਤੇ ਸੌਫਟਵੇਅਰ ਕਨਫਿਗਰ ਕਰੋ
+#### Pi ਉੱਤੇ ਸਾਫਟਵੇਅਰ ਕੌਂਫਿਗਰ ਕਰੋ
 
-ਜਦੋਂ ਤੁਸੀਂ Pi ਨਾਲ ਕਨੈਕ
-ਨਵੀਂ ਪ੍ਰੋਗ੍ਰਾਮਿੰਗ ਭਾਸ਼ਾ ਜਾਂ ਤਕਨਾਲੋਜੀ ਸਿੱਖਣ ਦੀ ਸ਼ੁਰੂਆਤ ਕਰਦੇ ਸਮੇਂ, ਇੱਕ 'ਹੈਲੋ ਵਰਲਡ' ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਉਣਾ ਰਿਵਾਜ਼ੀ ਹੁੰਦਾ ਹੈ - ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਐਪਲੀਕੇਸ਼ਨ ਜੋ `"Hello World"` ਵਰਗਾ ਟੈਕਸਟ ਪ੍ਰਦਰਸ਼ਿਤ ਕਰਦੀ ਹੈ, ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਸਾਰੇ ਟੂਲ ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਕਨਫਿਗਰ ਕੀਤੇ ਗਏ ਹਨ।
+Pi ਨਾਲ ਕਨੈਕਟ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਤੁਹਾਨੂੰ ਯਕੀਨੀ ਬਣਾਉਣਾ ਚਾਹੀਦਾ ਹੈ ਕਿ OS ਅੱਪ-ਟੂ-ਡੇਟ ਹੈ ਅਤੇ Grove ਹਾਰਡਵੇਅਰ ਨਾਲ ਕੰਮ ਕਰਨ ਵਾਲੀਆਂ ਵੱਖ-ਵੱਖ ਲਾਇਬ੍ਰੇਰੀਆਂ ਤੇ ਟੂਲ ਇੰਸਟਾਲ ਕਰਨੇ ਚਾਹੀਦੇ ਹਨ।
 
-Pi ਲਈ ਹੈਲੋ ਵਰਲਡ ਐਪ ਇਹ ਯਕੀਨੀ ਬਣਾਏਗੀ ਕਿ ਤੁਹਾਡੇ ਕੋਲ Python ਅਤੇ Visual Studio Code ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਇੰਸਟਾਲ ਹਨ।
+##### ਕੰਮ - Pi ਉੱਤੇ ਸਾਫਟਵੇਅਰ ਕੌਂਫਿਗਰ ਕਰੋ
 
-ਇਹ ਐਪ `nightlight` ਨਾਮਕ ਫੋਲਡਰ ਵਿੱਚ ਹੋਵੇਗੀ, ਅਤੇ ਇਸ ਅਸਾਈਨਮੈਂਟ ਦੇ ਅਗਲੇ ਹਿੱਸਿਆਂ ਵਿੱਚ ਨਾਈਟਲਾਈਟ ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਉਣ ਲਈ ਵੱਖ-ਵੱਖ ਕੋਡ ਨਾਲ ਦੁਬਾਰਾ ਵਰਤੀ ਜਾਵੇਗੀ।
+ਇੰਸਟਾਲ ਕੀਤੇ Pi ਸਾਫਟਵੇਅਰ ਨੂੰ ਕੌਂਫਿਗਰ ਕਰੋ ਅਤੇ Grove ਲਾਇਬ੍ਰੇਰੀਆਂ ਇੰਸਟਾਲ ਕਰੋ।
+
+1. ਆਪਣੇ `ssh` ਸੈਸ਼ਨ ਵਿੱਚੋਂ Pi ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਅਤੇ ਫਿਰ ਮੁੜ ਚਾਲੂ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾਓ:
+
+    ```sh
+    sudo apt update && sudo apt full-upgrade --yes && sudo reboot
+    ```
+
+    Pi ਅੱਪਡੇਟ ਹੋ ਕੇ ਮੁੜ ਚਾਲੂ ਹੋ ਜਾਵੇਗਾ। `ssh` ਸੈਸ਼ਨ Pi ਦੇ ਮੁੜ ਚਾਲੂ ਹੋਣ 'ਤੇ ਖਤਮ ਹੋ ਜਾਵੇਗਾ, ਇਸ ਲਈ ਲਗਭਗ 30 ਸਕਿੰਟ ਉਡੀਕੋ ਅਤੇ ਫਿਰ ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰੋ।
+
+1. ਦੁਬਾਰਾ ਕਨੈਕਟ ਕੀਤੇ `ssh` ਸੈਸ਼ਨ ਵਿੱਚੋਂ Grove ਹਾਰਡਵੇਅਰ ਲਈ ਲੋੜੀਂਦੀਆਂ ਸਾਰੀਆਂ ਲਾਇਬ੍ਰੇਰੀਆਂ ਇੰਸਟਾਲ ਕਰਨ ਲਈ ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਕਮਾਂਡਾਂ ਚਲਾਓ:
+
+    ```sh
+    sudo apt install git python3-dev python3-pip --yes
+
+    git clone https://github.com/Seeed-Studio/grove.py
+    cd grove.py
+    sudo pip3 install .
+
+    sudo raspi-config nonint do_i2c 0
+    ```
+
+    ਇਸ ਨਾਲ Git ਇੰਸਟਾਲ ਹੋਣਾ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ਅਤੇ Python ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰਨ ਲਈ Pip ਵੀ ਇੰਸਟਾਲ ਹੁੰਦਾ ਹੈ।
+
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
+
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
+
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
+
+    Finally, this enables the I<sup>2</sup>C interface.
+
+1. ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਚਲਾ ਕੇ Pi ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ:
+
+    ```sh
+    sudo reboot
+    ```
+
+    ਤੁਹਾਡਾ `ssh` ਸੈਸ਼ਨ Pi ਦੇ ਮੁੜ ਚਾਲੂ ਹੋਣ 'ਤੇ ਖਤਮ ਹੋ ਜਾਵੇਗਾ। ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
+
+#### ਦੂਰੋਂ ਪਹੁੰਚ ਲਈ VS Code ਕੌਂਫਿਗਰ ਕਰੋ
+
+Pi ਕੌਂਫਿਗਰ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਇਸ ਨਾਲ Visual Studio Code ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਨੈਕਟ ਕਰ ਸਕਦੇ ਹੋ (VS Code) ਆਪਣੇ ਕੰਪਿਊਟਰ ਤੋਂ - ਇਹ ਇੱਕ ਮੁਫ਼ਤ ਡਿਵੈਲਪਰ ਟੈਕਸਟ ਐਡੀਟਰ ਹੈ ਜਿਸਦੀ ਵਰਤੋਂ ਤੁਸੀਂ Python ਵਿੱਚ ਆਪਣੇ ਡਿਵਾਈਸ ਦਾ ਕੋਡ ਲਿਖਣ ਲਈ ਕਰੋਗੇ।
+
+##### ਕੰਮ - ਦੂਰੋਂ ਪਹੁੰਚ ਲਈ VS Code ਕੌਂਫਿਗਰ ਕਰੋ
+
+ਲੋੜੀਂਦਾ ਸਾਫਟਵੇਅਰ ਇੰਸਟਾਲ ਕਰੋ ਅਤੇ ਆਪਣੇ Pi ਨਾਲ ਦੂਰੋਂ ਕਨੈਕਟ ਕਰੋ।
+
+1. ਇਹਨਾਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰਕੇ ਆਪਣੇ ਕੰਪਿਊਟਰ ਉੱਤੇ VS Code ਇੰਸਟਾਲ ਕਰੋ [VS Code ਦਸਤਾਵੇਜ਼](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+
+1. ਵਿੱਚ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ [SSH ਰਾਹੀਂ VS Code Remote Development ਦੇ ਦਸਤਾਵੇਜ਼](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) ਲੋੜੀਂਦੇ ਕੰਪੋਨੈਂਟ ਇੰਸਟਾਲ ਕਰਨ ਲਈ
+
+1. ਉਹੀ ਹਦਾਇਤਾਂ ਵਰਤ ਕੇ VS Code ਨੂੰ Pi ਨਾਲ ਕਨੈਕਟ ਕਰੋ
+
+1. ਕਨੈਕਟ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਇਹਨਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ [ਐਕਸਟੈਂਸ਼ਨਾਂ ਦਾ ਪ੍ਰਬੰਧਨ](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) ਹਦਾਇਤਾਂ, ਤਾਂ ਜੋ ਇੰਸਟਾਲ ਕੀਤੀ ਜਾ ਸਕੇ [Pylance ਐਕਸਟੈਂਸ਼ਨ](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) Pi ਉੱਤੇ ਦੂਰੋਂ
+
+## ਹੈਲੋ ਵਰਲਡ
+
+ਨਵੀਂ ਪ੍ਰੋਗਰਾਮਿੰਗ ਭਾਸ਼ਾ ਜਾਂ ਤਕਨਾਲੋਜੀ ਸ਼ੁਰੂ ਕਰਦੇ ਸਮੇਂ 'Hello World' ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਉਣਾ ਰਵਾਇਤੀ ਤਰੀਕਾ ਹੈ - ਇੱਕ ਛੋਟੀ ਐਪਲੀਕੇਸ਼ਨ ਜੋ ਇਸ ਤਰ੍ਹਾਂ ਦਾ ਲਿਖਤ ਸੁਨੇਹਾ ਦਿਖਾਉਂਦੀ ਹੈ `"Hello World"` ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਸਾਰੇ ਟੂਲ ਠੀਕ ਤਰ੍ਹਾਂ ਕੌਂਫਿਗਰ ਹੋਏ ਹਨ।
+
+Pi ਲਈ Hello World ਐਪ ਇਹ ਯਕੀਨੀ ਬਣਾਏਗੀ ਕਿ Python ਅਤੇ Visual Studio Code ਠੀਕ ਤਰ੍ਹਾਂ ਇੰਸਟਾਲ ਹਨ।
+
+ਇਹ ਐਪ ਨਾਮ ਵਾਲੇ ਫੋਲਡਰ ਵਿੱਚ ਹੋਵੇਗੀ `nightlight`, ਅਤੇ ਇਸ ਅਸਾਈਨਮੈਂਟ ਦੇ ਅਗਲੇ ਹਿੱਸਿਆਂ ਵਿੱਚ ਨਾਈਟਲਾਈਟ ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਉਣ ਲਈ ਵੱਖ-ਵੱਖ ਕੋਡਾਂ ਨਾਲ ਇਸਨੂੰ ਦੁਬਾਰਾ ਵਰਤਿਆ ਜਾਵੇਗਾ।
 
 ### ਕੰਮ - ਹੈਲੋ ਵਰਲਡ
 
-ਹੈਲੋ ਵਰਲਡ ਐਪ ਬਣਾਓ।
+Hello World ਐਪ ਬਣਾਓ।
 
-1. VS Code ਲਾਂਚ ਕਰੋ, ਚਾਹੇ ਸਿੱਧੇ Pi 'ਤੇ, ਜਾਂ ਆਪਣੇ ਕੰਪਿਊਟਰ 'ਤੇ ਅਤੇ Pi ਨਾਲ Remote SSH ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਨੈਕਟ ਕਰੋ।
+1. VS Code ਖੋਲ੍ਹੋ, ਸਿੱਧਾ Pi ਉੱਤੇ ਜਾਂ ਆਪਣੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਅਤੇ Remote SSH ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰਕੇ Pi ਨਾਲ ਕਨੈਕਟ ਹੋ ਕੇ
 
-1. VS Code ਟਰਮੀਨਲ ਲਾਂਚ ਕਰੋ *Terminal -> New Terminal* ਚੁਣ ਕੇ, ਜਾਂ `` CTRL+` `` ਦਬਾ ਕੇ। ਇਹ `pi` ਯੂਜ਼ਰ ਦੇ ਹੋਮ ਡਾਇਰੈਕਟਰੀ 'ਤੇ ਖੁੱਲੇਗਾ।
+1. VS Code ਟਰਮੀਨਲ ਖੋਲ੍ਹੋ, ਇਹ ਚੁਣ ਕੇ *ਟਰਮੀਨਲ -> ਨਵਾਂ ਟਰਮੀਨਲ, ਜਾਂ ਦਬਾ ਕੇ `` CTRL+` ``. `pi` ਵਰਤੋਂਕਾਰ ਦੀ ਹੋਮ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ।
 
-1. ਹੇਠਾਂ ਦਿੱਤੇ ਕਮਾਂਡ ਚਲਾਓ, ਆਪਣੇ ਕੋਡ ਲਈ ਇੱਕ ਡਾਇਰੈਕਟਰੀ ਬਣਾਉਣ ਲਈ, ਅਤੇ ਉਸ ਡਾਇਰੈਕਟਰੀ ਦੇ ਅੰਦਰ `app.py` ਨਾਮਕ ਇੱਕ Python ਫਾਈਲ ਬਣਾਉਣ ਲਈ:
+1. ਆਪਣੇ ਕੋਡ ਲਈ ਇੱਕ ਡਾਇਰੈਕਟਰੀ ਬਣਾਉਣ ਅਤੇ ਉਸ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ `app.py` ਨਾਂ ਦੀ Python ਫ਼ਾਈਲ ਬਣਾਉਣ ਲਈ ਹੇਠ ਲਿਖੀਆਂ ਕਮਾਂਡਾਂ ਚਲਾਓ:
 
     ```sh
     mkdir nightlight
@@ -180,27 +241,27 @@ Pi ਲਈ ਹੈਲੋ ਵਰਲਡ ਐਪ ਇਹ ਯਕੀਨੀ ਬਣਾਏ�
     touch app.py
     ```
 
-1. ਇਸ ਫੋਲਡਰ ਨੂੰ VS Code ਵਿੱਚ ਖੋਲ੍ਹੋ *File -> Open...* ਚੁਣ ਕੇ ਅਤੇ *nightlight* ਫੋਲਡਰ ਚੁਣੋ, ਫਿਰ **OK** ਚੁਣੋ।
+1. VS Code ਵਿੱਚ ਇਹ ਫੋਲਡਰ ਖੋਲ੍ਹੋ, ਇਹ ਚੁਣ ਕੇ *ਫ਼ਾਈਲ -> ਖੋਲ੍ਹੋ...* ਅਤੇ *nightlight* ਫੋਲਡਰ ਚੁਣੋ, ਫਿਰ **ਠੀਕ ਹੈ**
 
-    ![VS Code ਦਾ ਓਪਨ ਡਾਇਲਾਗ ਜੋ nightlight ਫੋਲਡਰ ਦਿਖਾ ਰਿਹਾ ਹੈ](../../../../../translated_images/pa/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![VS Code ਦਾ ਖੋਲ੍ਹਣ ਵਾਲਾ ਡਾਇਲਾਗ, ਜਿਸ ਵਿੱਚ nightlight ਫੋਲਡਰ ਦਿਖਾਇਆ ਗਿਆ ਹੈ](../../../../../translated_images/pa/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. VS Code ਐਕਸਪਲੋਰਰ ਤੋਂ `app.py` ਫਾਈਲ ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
+1. VS Code ਐਕਸਪਲੋਰਰ ਵਿੱਚੋਂ `app.py` ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠ ਲਿਖਿਆ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
 
     ```python
     print('Hello World!')
     ```
 
-    `print` ਫੰਕਸ਼ਨ ਜੋ ਵੀ ਇਸਨੂੰ ਪਾਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਉਸਨੂੰ ਕਨਸੋਲ 'ਤੇ ਪ੍ਰਦਰਸ਼ਿਤ ਕਰਦਾ ਹੈ।
+    ਫੰਕਸ਼ਨ `print` ਜੋ ਵੀ ਮੁੱਲ ਇਸ ਨੂੰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ, ਉਸਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਪ੍ਰਿੰਟ ਕਰਦਾ ਹੈ।
 
-1. VS Code ਟਰਮੀਨਲ ਤੋਂ ਹੇਠਾਂ ਦਿੱਤਾ ਕਮਾਂਡ ਚਲਾਓ, ਆਪਣੀ Python ਐਪ ਚਲਾਉਣ ਲਈ:
+1. ਆਪਣੀ Python ਐਪ ਚਲਾਉਣ ਲਈ, VS Code ਟਰਮੀਨਲ ਵਿੱਚ ਹੇਠ ਲਿਖਿਆ ਚਲਾਓ:
 
     ```sh
     python app.py
     ```
 
-    > 💁 ਜੇ ਤੁਹਾਡੇ ਕੋਲ Python 2 ਵੀ ਇੰਸਟਾਲ ਹੈ, ਤਾਂ ਤੁਹਾਨੂੰ ਇਹ ਕੋਡ ਚਲਾਉਣ ਲਈ ਖਾਸ ਤੌਰ 'ਤੇ `python3` ਕਾਲ ਕਰਨਾ ਪੈ ਸਕਦਾ ਹੈ। ਜੇ Python 2 ਇੰਸਟਾਲ ਹੈ, ਤਾਂ `python` ਕਾਲ ਕਰਨ 'ਤੇ Python 2 ਚੱਲੇਗਾ, ਨਾ ਕਿ Python 3। ਡਿਫਾਲਟ ਰੂਪ ਵਿੱਚ, ਨਵੇਂ Raspberry Pi OS ਵਰਜਨ ਸਿਰਫ Python 3 ਹੀ ਇੰਸਟਾਲ ਕਰਦੇ ਹਨ।
+    > 💁 ਤੁਹਾਨੂੰ ਇਸ ਕੋਡ ਨੂੰ ਚਲਾਉਣ ਲਈ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ `python3` ਚਲਾਉਣ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ, ਜੇ ਤੁਹਾਡੇ ਕੋਲ Python 3 ਤੋਂ ਇਲਾਵਾ Python 2 ਵੀ ਇੰਸਟਾਲ ਹੈ (ਨਵੀਨਤਮ ਵਰਜਨ). ਜੇ ਤੁਹਾਡੇ ਕੋਲ Python2 ਇੰਸਟਾਲ ਹੈ, ਤਾਂ `python` ਚਲਾਉਣ ਨਾਲ Python 3 ਦੀ ਬਜਾਏ Python 2 ਵਰਤਿਆ ਜਾਵੇਗਾ। ਮੂਲ ਰੂਪ ਵਿੱਚ, Raspberry Pi OS ਦੇ ਨਵੀਨਤਮ ਵਰਜਨਾਂ ਵਿੱਚ ਸਿਰਫ਼ Python 3 ਹੀ ਇੰਸਟਾਲ ਹੁੰਦਾ ਹੈ।
 
-    ਟਰਮੀਨਲ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤਾ ਆਉਟਪੁੱਟ ਪ੍ਰਦਰਸ਼ਿਤ ਹੋਵੇਗਾ:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
@@ -209,9 +270,11 @@ Pi ਲਈ ਹੈਲੋ ਵਰਲਡ ਐਪ ਇਹ ਯਕੀਨੀ ਬਣਾਏ�
 
 > 💁 ਤੁਸੀਂ ਇਹ ਕੋਡ [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) ਫੋਲਡਰ ਵਿੱਚ ਲੱਭ ਸਕਦੇ ਹੋ।
 
-😀 ਤੁਹਾਡਾ 'ਹੈਲੋ ਵਰਲਡ' ਪ੍ਰੋਗਰਾਮ ਸਫਲ ਰਿਹਾ!
+😀 ਤੁਹਾਡਾ 'Hello World' ਪ੍ਰੋਗਰਾਮ ਸਫ਼ਲ ਰਿਹਾ!
 
 ---
 
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁਣਭਵਤਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਮੌਜੂਦ ਮੂਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਪ੍ਰਮਾਣਿਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੇ ਪ੍ਰਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

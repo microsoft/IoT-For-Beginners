@@ -1,12 +1,14 @@
 # Obrázky
 
-Obrázky v priečinku [icons](../../../images/icons) pochádzajú z [Noun Project](https://thenounproject.com) a vyžadujú uvedenie autorstva. Každý obrázok obsahuje potrebné informácie o autorstve. Tieto obrázky by sa mali používať v akýchkoľvek diagramoch, ktoré ich potrebujú, aby sa zachovala konzistentnosť vizuálov.
+Niektoré diagramy používajú ikony z projektu [Noun Project](https://thenounproject.com). Ich autori a kredity sú uvedení v [prehľade autorstva obrázkov](../attributions.md). Neexistuje samostatný `icons` priečinok v tomto repozitári; ako východisko pre konzistentné obrázky použite existujúci [Diagrams.sketch](../../../images/Diagrams.sketch) dokument a pri opätovnom použití ikony zachovajte požadované kredity.
 
-Súbor [Diagrams.sketch](../../../images/Diagrams.sketch) je dokument [Sketch](https://www.sketch.com), ktorý obsahuje všetky diagramy použité v lekciách a projektoch. Ak sa podieľate na preklade, preložte ich buď skopírovaním a aktualizáciou dokumentu, alebo poskytnutím zoznamu slov, ktoré potrebujete preložiť, ako GitHub issue.
+Súbor [Diagrams.sketch](../../../images/Diagrams.sketch) je [Sketch](https://www.sketch.com) dokument obsahujúci všetky diagramy použité v lekciách a projektoch. Ak sa podieľate na preklade, preložte ich tiež skopírovaním a aktualizáciou dokumentu alebo uvedením zoznamu slov, ktoré treba preložiť, v issue na GitHube.
 
-Zvyšné obrázky sa používajú v priebehu lekcií a projektov.
+Ostatné obrázky sa používajú v lekciách a projektoch.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

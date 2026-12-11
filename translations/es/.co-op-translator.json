@@ -96,8 +96,8 @@
     "language_code": "es"
   },
   "1-getting-started/lessons/4-connect-internet/README.md": {
-    "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
-    "translation_date": "2025-08-26T14:58:33+00:00",
+    "original_hash": "77e0b2d8c1647be8c576ffaf5eb166a8",
+    "translation_date": "2026-12-10T22:48:38+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
     "language_code": "es"
   },
@@ -114,8 +114,8 @@
     "language_code": "es"
   },
   "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md": {
-    "original_hash": "90fb93446e03c38f3c0e4009c2471906",
-    "translation_date": "2025-08-26T15:00:59+00:00",
+    "original_hash": "9a4bc3820e040b85f0df051270d7f456",
+    "translation_date": "2026-12-10T22:47:13+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md",
     "language_code": "es"
   },
@@ -205,7 +205,7 @@
   },
   "2-farm/lessons/2-detect-soil-moisture/pi-soil-moisture.md": {
     "original_hash": "9d4d00a47d5d0f3e6ce42c0d1020064a",
-    "translation_date": "2025-08-26T14:46:48+00:00",
+    "translation_date": "2026-12-10T22:48:56+00:00",
     "source_file": "2-farm/lessons/2-detect-soil-moisture/pi-soil-moisture.md",
     "language_code": "es"
   },
@@ -738,8 +738,8 @@
     "language_code": "es"
   },
   "README.md": {
-    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
-    "translation_date": "2026-12-09T22:07:22+00:00",
+    "original_hash": "0477287b32fd60fdfda3df752788c0d2",
+    "translation_date": "2026-12-10T22:45:52+00:00",
     "source_file": "README.md",
     "language_code": "es"
   },
@@ -761,19 +761,6 @@
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "es"
   },
-  "__translation_failures__": {
-    "2-farm/lessons/2-detect-soil-moisture/pi-soil-moisture.md": {
-      "original_hash": "9d4d00a47d5d0f3e6ce42c0d1020064a",
-      "source_file": "2-farm/lessons/2-detect-soil-moisture/pi-soil-moisture.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T22:09:06+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'pi-soil-moisture.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'pi-soil-moisture.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
     "translation_date": "2025-08-26T13:52:43+00:00",
@@ -793,8 +780,8 @@
     "language_code": "es"
   },
   "docs/troubleshooting.md": {
-    "original_hash": "271dcd720357806934b2f0d94e19410e",
-    "translation_date": "2026-01-05T12:42:22+00:00",
+    "original_hash": "a0442f72716dcaecf6ce14e26619fe5b",
+    "translation_date": "2026-12-10T22:46:34+00:00",
     "source_file": "docs/troubleshooting.md",
     "language_code": "es"
   },
@@ -811,8 +798,8 @@
     "language_code": "es"
   },
   "images/README.md": {
-    "original_hash": "50abd54997afa7e7a3fc7019379e49e3",
-    "translation_date": "2025-08-26T13:59:22+00:00",
+    "original_hash": "2c9cb9e67e901e2d1820e5c083f28a26",
+    "translation_date": "2026-12-10T22:46:58+00:00",
     "source_file": "images/README.md",
     "language_code": "es"
   },
@@ -829,8 +816,8 @@
     "language_code": "es"
   },
   "quiz-app/README.md": {
-    "original_hash": "2a459ea9177fb0508ca96068ae1009d2",
-    "translation_date": "2025-08-26T15:57:16+00:00",
+    "original_hash": "151ab4bfb7f08e339f424ace2d9bb39d",
+    "translation_date": "2026-12-10T22:46:21+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "es"
   },

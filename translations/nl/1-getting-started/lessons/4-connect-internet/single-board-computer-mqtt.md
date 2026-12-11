@@ -1,44 +1,44 @@
-# Beheer je nachtlampje via het internet - Virtuele IoT-hardware en Raspberry Pi
+# Bedien je nachtlampje via internet - Virtuele IoT-hardware en Raspberry Pi
 
-Het IoT-apparaat moet worden geprogrammeerd om te communiceren met *test.mosquitto.org* via MQTT. Het apparaat stuurt telemetriegegevens met de lichtsensorwaarden en ontvangt opdrachten om de LED te bedienen.
+Het IoT-apparaat moet worden geprogrammeerd om te communiceren met *test.mosquitto.org* via MQTT telemetri waarden met de meting van de lichtsensor te verzenden en opdrachten te ontvangen om de led aan te sturen.
 
 In dit deel van de les verbind je je Raspberry Pi of virtuele IoT-apparaat met een MQTT-broker.
 
 ## Installeer het MQTT-clientpakket
 
-Om te communiceren met de MQTT-broker, moet je een MQTT-bibliotheek pip-pakket installeren, ofwel op je Raspberry Pi, of in je virtuele omgeving als je een virtueel apparaat gebruikt.
+Om met de MQTT-broker te communiceren, moet je een MQTT-bibliotheekpakket met pip installeren op je Pi of in je virtuele omgeving als je een virtueel apparaat gebruikt.
 
-### Taak
+### Opdracht
 
 Installeer het pip-pakket
 
 1. Open het nachtlampjesproject in VS Code.
 
-1. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de terminal de virtuele omgeving uitvoert. Als je een Raspberry Pi gebruikt, werk je niet met een virtuele omgeving.
+1. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de terminal de virtuele omgeving gebruikt. Als je een Raspberry Pi gebruikt, gebruik je geen virtuele omgeving.
 
-1. Voer de volgende opdracht uit om het MQTT pip-pakket te installeren:
+1. Voer de volgende opdracht uit om het MQTT-pakket met pip te installeren:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
 ## Programmeer het apparaat
 
-Het apparaat is klaar om geprogrammeerd te worden.
+Het apparaat is klaar om te worden geprogrammeerd.
 
-### Taak
+### Opdracht
 
-Schrijf de apparaatcode.
+Schrijf de code voor het apparaat.
 
-1. Voeg de volgende import toe aan de bovenkant van het bestand `app.py`:
+1. Voeg de volgende import bovenaan het `app.py` bestand toe:
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    De bibliotheek `paho.mqtt.client` stelt je app in staat om via MQTT te communiceren.
+    De `paho.mqtt.client` bibliotheek stelt je app in staat om via MQTT te communiceren.
 
-1. Voeg de volgende code toe na de definities van de lichtsensor en LED:
+1. Voeg de volgende code toe na de definities van de lichtsensor en led:
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ Schrijf de apparaatcode.
     client_name = id + 'nightlight_client'
     ```
 
-    Vervang `<ID>` door een unieke ID die zal worden gebruikt als de naam van deze apparaatclient, en later voor de onderwerpen waarop dit apparaat publiceert en zich abonneert. De *test.mosquitto.org* broker is openbaar en wordt door veel mensen gebruikt, waaronder andere studenten die aan deze opdracht werken. Het hebben van een unieke MQTT-clientnaam en onderwerpnamen zorgt ervoor dat je code niet in conflict komt met die van anderen. Je hebt deze ID ook nodig wanneer je later in deze opdracht de servercode maakt.
+    Vervang `<ID>` door een unieke ID die wordt gebruikt als naam van de client van dit apparaat en later voor de topics waarop dit apparaat publiceert en waarop het zich abonneert. De *test.mosquitto.org* broker is openbaar en wordt door veel mensen gebruikt, onder wie andere leerlingen die deze opdracht maken. Met unieke namen voor de MQTT-client en topics voorkom je dat je code botst met die van anderen. Je hebt deze ID ook nodig wanneer je later in deze opdracht de servercode maakt.
 
-    > 💁 Je kunt een website zoals [GUIDGen](https://www.guidgen.com) gebruiken om een unieke ID te genereren.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    De `client_name` is een unieke naam voor deze MQTT-client op de broker.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Voeg de volgende code toe onder deze nieuwe code om een MQTT-clientobject te maken en verbinding te maken met de MQTT-broker:
+1. Voeg de volgende code onder deze nieuwe code toe om een MQTT-clientobject te maken en verbinding te maken met de MQTT-broker:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Schrijf de apparaatcode.
     print("MQTT connected!")
     ```
 
-    Deze code maakt het clientobject, maakt verbinding met de openbare MQTT-broker, en start een verwerkingslus die in een achtergrondthread berichten beluistert op alle geabonneerde onderwerpen.
+    Deze code maakt het clientobject aan met de Paho-callback-API van versie 2, met `client_id` ingesteld op je unieke clientnaam. De code maakt verbinding met de openbare MQTT-broker en start een verwerkingslus die in een achtergrondthread draait en luistert naar berichten op alle topics waarop de client is geabonneerd. Paho 2 vereist Python 3.7 of nieuwer; gebruik een Python-versie die momenteel wordt ondersteund.
 
-1. Voer de code uit op dezelfde manier als je de code uit het vorige deel van de opdracht uitvoerde. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de lichtsensor en LED zijn aangemaakt op de juiste pinnen.
+1. Voer de code op dezelfde manier uit als de code uit het vorige deel van de opdracht. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de lichtsensor en led op de juiste pinnen zijn aangemaakt.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,11 +74,13 @@ Schrijf de apparaatcode.
     Light level: 0
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) of de map [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi).
+> 💁 Je vindt deze code in de map [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) of in de map [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
 😀 Je hebt je apparaat met succes verbonden met een MQTT-broker.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,116 +1,64 @@
 # 测验
 
-这些测验是 IoT 初学者课程（https://aka.ms/iot-beginners）的课前和课后测验。
+这是 [面向初学者的 IoT](https://aka.ms/iot-beginners)的课前和课后测验。此应用使用 Vue 3、Vue Router 4 和 Vue I18n 11，并使用 Vite 进行开发和生产构建。
+
+测验题目打包在 `src/assets/translations`中。编辑题目时，请保留现有的 JSON 格式；题目文本会作为纯文本显示，不会按 HTML 或翻译消息表达式处理。
 
 ## 项目设置
 
-```
-npm install
+在 `quiz-app` 文件夹中，安装锁文件中记录的确切版本：
+
+```sh
+npm ci
 ```
 
-### 编译并热加载用于开发
+启动开发服务器，然后打开终端中显示的 localhost URL：
 
-```
+```sh
 npm run serve
 ```
 
-### 编译并压缩用于生产
+开发服务器绑定到 `127.0.0.1`。请仅在本地使用：它不是生产服务器，不应暴露到互联网。
 
-```
+## 构建与检查
+
+在 `dist`中构建静态生产文件，然后使用 ESLint 检查源代码：
+
+```sh
 npm run build
-```
-
-### 检查并修复文件
-
-```
 npm run lint
 ```
 
-### 自定义配置
+若要在本地试用生产构建，请运行 `npm run preview`。开发和预览命令都只能在本地运行。
 
-请参阅 [配置参考](https://cli.vuejs.org/config/)。
+浏览器回归测试涵盖全部四种受支持的语言环境、测验答案与完成情况、导航以及不受支持的语言环境输入。构建上述测验应用后，请在仓库根目录运行以下命令，以安装测试依赖项和浏览器，然后运行测试：
 
-鸣谢：感谢此测验应用的原始版本：https://github.com/arpan45/simple-quiz-vue
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## 部署到 Azure
 
-以下是帮助您开始的分步指南：
+部署 `quiz-app/dist`的内容，而不是源代码树或开发服务器。在 [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)中，连接你的派生仓库，并使用以下构建设置：
 
-1. Fork 一个 GitHub 仓库  
-确保您的静态 Web 应用代码在您的 GitHub 仓库中。Fork 此仓库。
+| 设置 | 值 |
+| --- | --- |
+| 应用位置 | `quiz-app` |
+| API 位置 | 留空 |
+| 输出位置 | `dist` |
+| Node.js | 受 `package.json` |
 
-2. 创建一个 Azure 静态 Web 应用  
-- 创建一个 [Azure 账户](http://azure.microsoft.com)  
-- 进入 [Azure 门户](https://portal.azure.com)  
-- 点击“创建资源”，搜索“静态 Web 应用”。  
-- 点击“创建”。  
+让 Azure 生成部署工作流，并将其部署令牌保存为 GitHub Actions 密钥。切勿将令牌放入源代码中。
 
-3. 配置静态 Web 应用  
-- 基本信息：  
-  - 订阅：选择您的 Azure 订阅。  
-  - 资源组：创建一个新的资源组或使用现有的资源组。  
-  - 名称：为您的静态 Web 应用提供一个名称。  
-  - 区域：选择离您的用户最近的区域。  
+附带的 `public/staticwebapp.config.json` 会重写客户端路由，例如 `/quiz/1` 为 `index.html`，因此刷新测验 URL 即可正常工作。其他静态托管平台也需要相同的历史记录回退。若要部署到子目录，请设置 Vite 的 `base` 选项，并在 `vite.config.mjs`中进行配置；路由器会自动使用该基础路径。
 
-- #### 部署详情：  
-  - 源：选择“GitHub”。  
-  - GitHub 账户：授权 Azure 访问您的 GitHub 账户。  
-  - 组织：选择您的 GitHub 组织。  
-  - 仓库：选择包含静态 Web 应用的仓库。  
-  - 分支：选择您希望部署的分支。  
+鸣谢：基于 [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
-- #### 构建详情：  
-  - 构建预设：选择您的应用所使用的框架（例如 React、Angular、Vue 等）。  
-  - 应用位置：指定包含应用代码的文件夹（例如，如果在根目录则为 /）。  
-  - API 位置：如果您有 API，请指定其位置（可选）。  
-  - 输出位置：指定生成构建输出的文件夹（例如 build 或 dist）。  
+---
 
-4. 审核并创建  
-审核您的设置并点击“创建”。Azure 将设置必要的资源，并在您的仓库中创建一个 GitHub Actions 工作流。
-
-5. GitHub Actions 工作流  
-Azure 会自动在您的仓库中创建一个 GitHub Actions 工作流文件（.github/workflows/azure-static-web-apps-<name>.yml）。此工作流将处理构建和部署过程。
-
-6. 监控部署  
-进入 GitHub 仓库中的“Actions”标签。  
-您应该看到一个工作流正在运行。此工作流将构建并部署您的静态 Web 应用到 Azure。  
-工作流完成后，您的应用将上线并可通过提供的 Azure URL 访问。
-
-### 示例工作流文件
-
-以下是 GitHub Actions 工作流文件的示例：  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### 其他资源
-- [Azure 静态 Web 应用文档](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions 文档](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
-
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。对于因使用本翻译而引起的任何误解或误读，我们概不负责。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
