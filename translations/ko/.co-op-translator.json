@@ -96,8 +96,8 @@
     "language_code": "ko"
   },
   "1-getting-started/lessons/4-connect-internet/README.md": {
-    "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
-    "translation_date": "2025-08-24T23:06:51+00:00",
+    "original_hash": "77e0b2d8c1647be8c576ffaf5eb166a8",
+    "translation_date": "2026-12-11T01:39:41+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
     "language_code": "ko"
   },
@@ -114,8 +114,8 @@
     "language_code": "ko"
   },
   "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md": {
-    "original_hash": "90fb93446e03c38f3c0e4009c2471906",
-    "translation_date": "2025-08-24T23:10:25+00:00",
+    "original_hash": "9a4bc3820e040b85f0df051270d7f456",
+    "translation_date": "2026-12-11T01:37:49+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md",
     "language_code": "ko"
   },
@@ -247,7 +247,7 @@
   },
   "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md": {
     "original_hash": "f3c5d8afa2ef6a0b425ef8ff20615cb4",
-    "translation_date": "2025-08-24T22:17:20+00:00",
+    "translation_date": "2026-12-11T01:40:23+00:00",
     "source_file": "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md",
     "language_code": "ko"
   },
@@ -385,7 +385,7 @@
   },
   "3-transport/lessons/4-geofences/README.md": {
     "original_hash": "078ae664c7b686bf069545e9a5fc95b2",
-    "translation_date": "2025-08-25T00:42:16+00:00",
+    "translation_date": "2026-12-11T01:37:13+00:00",
     "source_file": "3-transport/lessons/4-geofences/README.md",
     "language_code": "ko"
   },
@@ -511,7 +511,7 @@
   },
   "4-manufacturing/lessons/4-trigger-fruit-detector/wio-terminal-proximity.md": {
     "original_hash": "288aebb0c59f7be1d2719b8f9660a313",
-    "translation_date": "2025-08-24T21:55:31+00:00",
+    "translation_date": "2026-12-11T01:40:01+00:00",
     "source_file": "4-manufacturing/lessons/4-trigger-fruit-detector/wio-terminal-proximity.md",
     "language_code": "ko"
   },
@@ -738,8 +738,8 @@
     "language_code": "ko"
   },
   "README.md": {
-    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
-    "translation_date": "2026-12-09T23:42:29+00:00",
+    "original_hash": "0477287b32fd60fdfda3df752788c0d2",
+    "translation_date": "2026-12-11T01:34:37+00:00",
     "source_file": "README.md",
     "language_code": "ko"
   },
@@ -761,41 +761,6 @@
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "ko"
   },
-  "__translation_failures__": {
-    "3-transport/lessons/4-geofences/README.md": {
-      "original_hash": "078ae664c7b686bf069545e9a5fc95b2",
-      "source_file": "3-transport/lessons/4-geofences/README.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-09T23:46:44+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "4-manufacturing/lessons/4-trigger-fruit-detector/wio-terminal-proximity.md": {
-      "original_hash": "288aebb0c59f7be1d2719b8f9660a313",
-      "source_file": "4-manufacturing/lessons/4-trigger-fruit-detector/wio-terminal-proximity.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-09T23:47:33+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'wio-terminal-proximity.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'wio-terminal-proximity.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md": {
-      "original_hash": "f3c5d8afa2ef6a0b425ef8ff20615cb4",
-      "source_file": "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-09T23:48:28+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'wio-terminal-relay.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'wio-terminal-relay.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
     "translation_date": "2025-08-24T20:53:05+00:00",
@@ -815,8 +780,8 @@
     "language_code": "ko"
   },
   "docs/troubleshooting.md": {
-    "original_hash": "271dcd720357806934b2f0d94e19410e",
-    "translation_date": "2026-01-05T22:07:26+00:00",
+    "original_hash": "a0442f72716dcaecf6ce14e26619fe5b",
+    "translation_date": "2026-12-11T01:35:30+00:00",
     "source_file": "docs/troubleshooting.md",
     "language_code": "ko"
   },
@@ -833,8 +798,8 @@
     "language_code": "ko"
   },
   "images/README.md": {
-    "original_hash": "50abd54997afa7e7a3fc7019379e49e3",
-    "translation_date": "2025-08-24T21:05:41+00:00",
+    "original_hash": "2c9cb9e67e901e2d1820e5c083f28a26",
+    "translation_date": "2026-12-11T01:35:50+00:00",
     "source_file": "images/README.md",
     "language_code": "ko"
   },
@@ -851,8 +816,8 @@
     "language_code": "ko"
   },
   "quiz-app/README.md": {
-    "original_hash": "2a459ea9177fb0508ca96068ae1009d2",
-    "translation_date": "2025-08-25T01:09:49+00:00",
+    "original_hash": "151ab4bfb7f08e339f424ace2d9bb39d",
+    "translation_date": "2026-12-11T01:35:07+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "ko"
   },
