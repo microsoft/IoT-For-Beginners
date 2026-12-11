@@ -1,116 +1,64 @@
 # Questionários
 
-Estes questionários são os questionários pré e pós-aula para o currículo de IoT para Iniciantes em https://aka.ms/iot-beginners
+Estes são os questionários pré-aula e pós-aula de [IoT for Beginners](https://aka.ms/iot-beginners). A aplicação utiliza Vue 3, Vue Router 4 e Vue I18n 11, com Vite para as compilações de desenvolvimento e produção.
+
+As perguntas do questionário são incorporadas a partir de `src/assets/translations`. Ao editar as perguntas, mantenha o formato JSON existente; o texto das perguntas é apresentado como texto simples, não como HTML nem como expressões de mensagens de tradução.
 
 ## Configuração do projeto
 
-```
-npm install
+Instale o Node.js 22.12 ou posterior da linha Node 22, ou o Node 24 ou posterior. A partir da `quiz-app` pasta, instale as versões exatas registadas no ficheiro de bloqueio:
+
+```sh
+npm ci
 ```
 
-### Compila e recarrega automaticamente para desenvolvimento
+Inicie o servidor de desenvolvimento e, em seguida, abra o URL localhost apresentado no terminal:
 
-```
+```sh
 npm run serve
 ```
 
-### Compila e minimiza para produção
+O servidor de desenvolvimento escuta em `127.0.0.1`. Mantenha-o apenas localmente: não é um servidor de produção e não deve ser exposto à Internet.
 
-```
+## Compilação e verificação
+
+Compile os ficheiros estáticos de produção em `dist`, e, em seguida, verifique o código-fonte com o ESLint:
+
+```sh
 npm run build
-```
-
-### Verifica e corrige ficheiros
-
-```
 npm run lint
 ```
 
-### Personalizar configuração
+Para experimentar localmente a compilação de produção, execute `npm run preview`. Os comandos de desenvolvimento e de pré-visualização só devem ser executados localmente.
 
-Consulte [Referência de Configuração](https://cli.vuejs.org/config/).
+Os testes de regressão no navegador abrangem os quatro idiomas suportados, as respostas e a conclusão dos questionários, a navegação e os idiomas não suportados. Depois de compilar a aplicação de questionários acima, execute estes comandos a partir da raiz do repositório para instalar as dependências e o navegador necessários aos testes e, em seguida, executar os testes:
 
-Créditos: Agradecimentos à versão original desta aplicação de questionários: https://github.com/arpan45/simple-quiz-vue
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## Implementação no Azure
 
-Aqui está um guia passo a passo para ajudá-lo a começar:
+Implemente o conteúdo de `quiz-app/dist`, não a árvore do código-fonte nem o servidor de desenvolvimento. Em [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), ligue o seu fork e utilize estas definições de compilação:
 
-1. Faça um fork de um repositório GitHub  
-Certifique-se de que o código da sua aplicação web estático está no seu repositório GitHub. Faça um fork deste repositório.
+| Definição | Valor |
+| --- | --- |
+| Localização da aplicação | `quiz-app` |
+| Localização da API | Deixe vazio |
+| Localização de saída | `dist` |
+| Node.js | Uma versão suportada por `package.json` |
 
-2. Crie uma Aplicação Web Estática no Azure  
-- Crie uma [conta Azure](http://azure.microsoft.com)  
-- Acesse o [portal Azure](https://portal.azure.com)  
-- Clique em “Criar um recurso” e procure por “Aplicação Web Estática”.  
-- Clique em “Criar”.
+Permita que o Azure gere o fluxo de trabalho de implementação e guarde o respetivo token de implementação como um segredo do GitHub Actions. Nunca inclua o token no código-fonte.
 
-3. Configure a Aplicação Web Estática  
-- Básico:  
-  - Subscrição: Selecione a sua subscrição Azure.  
-  - Grupo de Recursos: Crie um novo grupo de recursos ou utilize um existente.  
-  - Nome: Forneça um nome para a sua aplicação web estática.  
-  - Região: Escolha a região mais próxima dos seus utilizadores.  
+O ficheiro incluído `public/staticwebapp.config.json` reescreve rotas do lado do cliente, como `/quiz/1` para `index.html`, para que a atualização de um URL de questionário funcione. Outros alojamentos estáticos precisam do mesmo fallback de histórico. Para implementar num subdiretório, defina a opção do Vite `base` em `vite.config.mjs`; o router utiliza automaticamente essa base.
 
-- #### Detalhes de Implementação:  
-  - Fonte: Selecione “GitHub”.  
-  - Conta GitHub: Autorize o Azure a aceder à sua conta GitHub.  
-  - Organização: Selecione a sua organização GitHub.  
-  - Repositório: Escolha o repositório que contém a sua aplicação web estática.  
-  - Branch: Selecione a branch da qual deseja implementar.  
+Créditos: Baseado em [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
-- #### Detalhes de Construção:  
-  - Predefinições de Construção: Escolha o framework com o qual a sua aplicação foi construída (por exemplo, React, Angular, Vue, etc.).  
-  - Localização da Aplicação: Especifique a pasta que contém o código da sua aplicação (por exemplo, / se estiver na raiz).  
-  - Localização da API: Caso tenha uma API, especifique a sua localização (opcional).  
-  - Localização de Saída: Especifique a pasta onde a saída da construção é gerada (por exemplo, build ou dist).  
+---
 
-4. Rever e Criar  
-Revise as suas configurações e clique em “Criar”. O Azure configurará os recursos necessários e criará um workflow de GitHub Actions no seu repositório.
-
-5. Workflow de GitHub Actions  
-O Azure criará automaticamente um ficheiro de workflow de GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<nome>.yml). Este workflow irá gerir o processo de construção e implementação.
-
-6. Monitorizar a Implementação  
-Acesse o separador “Actions” no seu repositório GitHub.  
-Deverá ver um workflow em execução. Este workflow irá construir e implementar a sua aplicação web estática no Azure.  
-Assim que o workflow for concluído, a sua aplicação estará ativa no URL fornecido pelo Azure.
-
-### Exemplo de Ficheiro de Workflow
-
-Aqui está um exemplo de como o ficheiro de workflow de GitHub Actions pode parecer:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Recursos Adicionais  
-- [Documentação de Aplicações Web Estáticas no Azure](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentação de GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
-
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
