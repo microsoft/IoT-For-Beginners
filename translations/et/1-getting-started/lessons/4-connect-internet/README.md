@@ -1,278 +1,279 @@
 # Ühenda oma seade Internetiga
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-4.7344e074ea68fa54.webp)
+![Selle õppetunni visuaalne kokkuvõte](../../../../../translated_images/et/lesson-4.7344e074ea68fa54.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visuaalse kokkuvõtte autor: [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni vaatamiseks klõpsa pildil.
 
-See õppetund oli osa [Hello IoT sarjast](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) [Microsoft Reactorist](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Õppetund jagunes kaheks videoks: 1-tunnine loeng ja 1-tunnine küsimuste-vastuste sessioon, kus süveneti õppetunni detailidesse ja vastati küsimustele.
+See õppetund toimus sarja [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) raames, mida korraldas [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Õppetund toimus kahe videona: ühetunnise õppetunni ja ühetunnise kontoritunnina, kus süveneti õppetunni osadesse ja vastati küsimustele.
 
-[![Õppetund 4: Ühenda oma seade Internetiga](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![4. õppetund: ühenda oma seade Internetiga](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![Õppetund 4: Ühenda oma seade Internetiga - Küsimuste-vastuste sessioon](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![4. õppetund: ühenda oma seade Internetiga – kontoritunnid](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
-> 🎥 Klõpsa ülaltoodud piltidel, et vaadata videoid
+> 🎥 Videote vaatamiseks klõpsa ülalolevatel piltidel
 
-## Eelloengu viktoriin
+## Eeltest
 
-[Eelloengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
+[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
 
 ## Sissejuhatus
 
-IoT tähistab **Interneti**, mis viitab pilveühendusele ja teenustele, mis võimaldavad IoT-seadmete funktsioone, alates andurite mõõtmiste kogumisest kuni sõnumite saatmiseni, et juhtida täiturmehhanisme. IoT-seadmed ühenduvad tavaliselt ühe pilve IoT-teenusega, kasutades standardset suhtlusprotokolli, ja see teenus on ühendatud ülejäänud IoT-rakendusega, alates tehisintellekti teenustest, mis teevad andmete põhjal nutikaid otsuseid, kuni veebirakendusteni juhtimiseks või aruandluseks.
+I **I** tähistab IoT-s **Internetit** – pilveühendust ja teenuseid, mis võimaldavad kasutada paljusid IoT-seadmete funktsioone: alates seadmega ühendatud andurite näitude kogumisest kuni täiturmehhanismide juhtimiseks mõeldud sõnumite saatmiseni. IoT-seadmed ühenduvad tavaliselt ühe pilvepõhise IoT-teenusega, kasutades standardset sideprotokolli. See teenus on ühendatud ülejäänud IoT-rakendusega: alates tehisintellektiteenustest, mis aitavad andmete põhjal arukaid otsuseid teha, kuni juhtimis- või aruandlusrakendusteni veebis.
 
-> 🎓 Andmeid, mida kogutakse anduritelt ja saadetakse pilve, nimetatakse telemeetriks.
+> 🎓 Anduritelt kogutud ja pilve saadetud andmeid nimetatakse telemeetriaks.
 
-IoT-seadmed saavad pilvest sõnumeid vastu võtta. Sageli sisaldavad need sõnumid käske – juhiseid, mis käsivad seadmel teha mingi toimingu kas sisemiselt (näiteks taaskäivitamine või püsivara uuendamine) või täiturmehhanismi abil (näiteks lambi sisse lülitamine).
+IoT-seadmed saavad pilvest sõnumeid vastu võtta. Sageli sisaldavad sõnumid käske ehk juhiseid mõne toimingu tegemiseks kas seadme sees, (näiteks taaskäivitamiseks või püsivara uuendamiseks), või täiturmehhanismi abil, (näiteks tule sisselülitamiseks).
 
-Selles õppetunnis tutvustatakse mõningaid suhtlusprotokolle, mida IoT-seadmed kasutavad pilvega ühenduse loomiseks, ja andmetüüpe, mida nad võivad saata või vastu võtta. Samuti saad praktilise kogemuse, lisades oma öölambile interneti juhtimise, viies LED-i juhtimisloogika kohalikult töötavasse "serveri" koodi.
+Selles õppetunnis tutvustatakse sideprotokolle, mida IoT-seadmed saavad pilvega ühenduse loomiseks kasutada, ning andmetüüpe, mida nad võivad saata või vastu võtta. Samuti saad neid mõlemaid praktiliselt kasutada: lisad öölambile Interneti kaudu juhtimise ja liigutad LED-i juhtloogika kohapeal töötavasse „serveri“ koodi.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Suhtlusprotokollid](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Sõnumite järjekorra telemeetria transport (MQTT)](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Telemeetria](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Käsud](../../../../../1-getting-started/lessons/4-connect-internet)
+* [Sideprotokollid](#communication-protocols)
+* [Message Queueing Telemetry Transport (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [Telemeetria](#telemetry)
+* [Käsud](#commands)
 
-## Suhtlusprotokollid
+## Sideprotokollid
 
-IoT-seadmete ja Interneti vaheliseks suhtluseks kasutatakse mitmeid populaarseid protokolle. Kõige populaarsemad põhinevad avaldamise/tellimise sõnumite edastamisel mingi vahendaja kaudu. IoT-seadmed ühenduvad vahendajaga, avaldavad telemeetria ja tellivad käske. Pilveteenused ühenduvad samuti vahendajaga, tellivad kõik telemeetria sõnumid ja avaldavad käske kas konkreetsetele seadmetele või seadmete gruppidele.
+IoT-seadmed kasutavad Internetiga suhtlemiseks mitmeid populaarseid sideprotokolle. Kõige populaarsemad põhinevad/avaldamise ja tellimise sõnumside mudelil, kus kasutatakse mingit vahendajat. IoT-seadmed ühenduvad vahendajaga, avaldavad telemeetriat ja tellivad käske. Pilveteenused ühenduvad samuti vahendajaga, tellivad kõiki telemeetriasõnumeid ning avaldavad käske kas kindlatele seadmetele või seadmerühmadele.
 
-![IoT-seadmed ühenduvad vahendajaga, avaldavad telemeetria ja tellivad käske. Pilveteenused ühenduvad vahendajaga, tellivad kõik telemeetria ja saadavad käske konkreetsetele seadmetele.](../../../../../translated_images/et/pub-sub.7c7ed43fe9fd15d4.webp)
+![IoT-seadmed ühenduvad vahendajaga, avaldavad telemeetriat ja tellivad käske. Pilveteenused ühenduvad vahendajaga, tellivad kogu telemeetria ja saadavad käske kindlatele seadmetele.](../../../../../translated_images/et/pub-sub.7c7ed43fe9fd15d4.webp)
 
-MQTT on IoT-seadmete seas kõige populaarsem suhtlusprotokoll ja seda käsitletakse selles õppetunnis. Muud protokollid hõlmavad AMQP ja HTTP/HTTPS.
+MQTT on IoT-seadmete seas kõige populaarsem sideprotokoll ja seda käsitletakse selles õppetunnis. Muude protokollide hulka kuuluvad AMQP ja HTTP/HTTPS.
 
-## Sõnumite järjekorra telemeetria transport (MQTT)
+## Message Queueing Telemetry Transport (MQTT)
 
-[MQTT](http://mqtt.org) on kergekaaluline, avatud standardiga sõnumite edastamise protokoll, mis võimaldab seadmete vahel sõnumeid saata. See loodi 1999. aastal naftatorustike jälgimiseks ja vabastati 15 aastat hiljem IBM-i poolt avatud standardina.
+[MQTT](http://mqtt.org) on kergekaaluline avatud standardil põhinev sõnumsideprotokoll, mille abil saab seadmete vahel sõnumeid saata. See töötati välja 1999. aastal naftatorude jälgimiseks ning IBM avaldas selle avatud standardina 15 aastat hiljem.
 
-MQTT-l on üks vahendaja ja mitu klienti. Kõik kliendid ühenduvad vahendajaga, ja vahendaja suunab sõnumid vastavatele klientidele. Sõnumeid suunatakse nimeliste teemade kaudu, mitte otse individuaalsele kliendile. Klient saab avaldada teemas ja kõik kliendid, kes seda teemat tellivad, saavad sõnumi.
+MQTT-l on üks vahendaja ja mitu klienti. Kõik kliendid ühenduvad vahendajaga ning vahendaja suunab sõnumid asjakohastele klientidele. Sõnumeid suunatakse nimeliste teemade, mitte otse üksikute klientide kaudu. Klient saab teemas sõnumeid avaldada ning kõik seda teemat tellinud kliendid saavad sõnumi kätte.
 
-![IoT-seade avaldab telemeetria teemal /telemetry ja pilveteenus tellib seda teemat](../../../../../translated_images/et/mqtt.cbf7f21d9adc3e17.webp)
+![IoT-seade avaldab telemeetriat /telemeetria teemas ning pilveteenus tellib selle teema sõnumeid](../../../../../translated_images/et/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Uuri lähemalt. Kui sul on palju IoT-seadmeid, kuidas tagada, et sinu MQTT vahendaja suudab kõiki sõnumeid hallata?
+✅ Uuri järele. Kui sul on palju IoT-seadmeid, kuidas saad tagada, et sinu MQTT-vahendaja suudab kõiki sõnumeid käsitleda?
 
 ### Ühenda oma IoT-seade MQTT-ga
 
-Esimene samm öölambi interneti juhtimise lisamisel on selle ühendamine MQTT vahendajaga.
+Öölambile Interneti kaudu juhtimise lisamise esimene samm on selle ühendamine MQTT-vahendajaga.
 
 #### Ülesanne
 
-Ühenda oma seade MQTT vahendajaga.
+Ühenda oma seade MQTT-vahendajaga.
 
-Selles õppetunni osas ühendad oma IoT öölambi internetiga, et seda saaks kaugjuhtida. Hiljem selles õppetunnis saadab sinu IoT-seade telemeetria sõnumi MQTT kaudu avalikule MQTT vahendajale valguse tasemega, kus see võetakse vastu serveri koodiga, mille sa kirjutad. See kood kontrollib valguse taset ja saadab käsusõnumi tagasi seadmele, öeldes, kas LED tuleks sisse või välja lülitada.
+Selles õppetunni osas ühendad oma IoT-öövalgusti Internetiga, et seda saaks kaugjuhtida. Hiljem saadab sinu IoT-seade MQTT kaudu avalikku MQTT-vahendajasse telemeetriasõnumi valgustugevusega. Selle võtab vastu sinu kirjutatav serverikood. Kood kontrollib valgustugevust ja saadab seadmele tagasi käsusõnumi, mis annab juhise LED sisse või välja lülitada.
 
-Sellise seadistuse reaalne kasutusjuhtum võiks olla andmete kogumine mitmest valgusandurist enne otsustamist, kas tuled sisse lülitada, näiteks staadionil, kus on palju tulesid. See võiks takistada tulesid sisse lülitamast, kui ainult üks andur on pilvede või linnu poolt kaetud, kuid teised andurid tuvastavad piisavalt valgust.
+Sellise lahenduse tegelik kasutusjuht võiks olla andmete kogumine mitmelt valgusandurilt enne tulede sisselülitamise otsustamist, näiteks kohas, kus on palju tulesid, nagu staadion. Nii ei lülitataks tulesid sisse, kui pilv või lind varjab ainult ühe anduri, kuid teised andurid tuvastavad piisavalt valgust.
 
-✅ Millistes olukordades oleks vaja hinnata andmeid mitmest andurist enne käskude saatmist?
+✅ Millistes muudes olukordades tuleks enne käskude saatmist hinnata mitme anduri andmeid?
 
-Selle ülesande raames ei pea sa tegelema MQTT vahendaja seadistamise keerukusega, vaid saad kasutada avalikku testserverit, mis töötab [Eclipse Mosquitto](https://www.mosquitto.org) peal, mis on avatud lähtekoodiga MQTT vahendaja. See testvahendaja on avalikult saadaval aadressil [test.mosquitto.org](https://test.mosquitto.org) ja ei nõua konto seadistamist, muutes selle suurepäraseks tööriistaks MQTT klientide ja serverite testimiseks.
+Selle ülesande raames MQTT-vahendaja seadistamise keerukuse vältimiseks saad kasutada avalikku testserverit, kus töötab [Eclipse Mosquitto](https://www.mosquitto.org), avatud lähtekoodiga MQTT-vahendaja. See testvahendaja on avalikult saadaval aadressil [test.mosquitto.org](https://test.mosquitto.org)ega nõua konto loomist, mistõttu sobib see suurepäraselt MQTT-klientide ja -serverite testimiseks.
 
-> 💁 See testvahendaja on avalik ja mitte turvaline. Kõik võivad kuulata, mida sa avaldad, seega ei tohiks seda kasutada andmetega, mis peavad jääma privaatseks.
+> 💁 See testvahendaja on avalik ega ole turvaline. Igaüks võib sinu avaldatud sõnumeid pealt kuulata, seega ära kasuta seda andmetega, mida tuleb privaatsena hoida
 
-![Ülesande vooskeem, mis näitab valguse taseme lugemist ja kontrollimist ning LED-i juhtimist](../../../../../translated_images/et/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![Ülesande vooskeem, kus loetakse ja kontrollitakse valgustugevust ning juhitakse LED-i](../../../../../translated_images/et/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-Järgi allpool toodud samme, et ühendada oma seade MQTT vahendajaga:
+Seadme MQTT-vahendajaga ühendamiseks järgi allolevaid asjakohaseid juhiseid:
 
-* [Arduino - Wio Terminal](wio-terminal-mqtt.md)
-* [Üheplaadi arvuti - Raspberry Pi/virtuaalne IoT-seade](single-board-computer-mqtt.md)
+* [Arduino – Wio Terminal](wio-terminal-mqtt.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne IoT-seade](single-board-computer-mqtt.md)
 
-### Süvenemine MQTT-sse
+### MQTT lähemalt
 
-Teemadel võib olla hierarhia ja kliendid saavad tellida hierarhia erinevaid tasemeid, kasutades metamärke. Näiteks saad saata temperatuuri telemeetria sõnumeid teemal `/telemetry/temperature` ja niiskuse sõnumeid teemal `/telemetry/humidity`, ning pilverakenduses tellida teemat `/telemetry/*`, et saada nii temperatuuri kui niiskuse telemeetria sõnumeid.
+Teemadel võib olla hierarhia ning kliendid saavad metamärke kasutades tellida hierarhia eri tasemeid. Näiteks saad saata temperatuuri telemeetriasõnumeid teemasse `/telemetry/temperature` ja niiskussõnumeid teemasse `/telemetry/humidity` ning tellida pilverakenduses teema `/telemetry/*` sõnumeid, et saada nii temperatuuri kui ka niiskuse telemeetriasõnumeid.
 
-Sõnumeid saab saata kvaliteediteenusega (QoS), mis määrab sõnumi kättesaamise garantii.
+Sõnumeid saab saata teenusekvaliteediga (QoS), mis määrab, milline garantii on sõnumi kättesaamisele.
 
-* Maksimaalselt üks kord – sõnum saadetakse ainult üks kord ja klient ning vahendaja ei tee täiendavaid samme kättetoimetamise kinnitamiseks (saada ja unusta).
-* Vähemalt üks kord – sõnumit saadetakse saatja poolt mitu korda, kuni kinnitus on saadud (kinnitatud kättetoimetamine).
-* Täpselt üks kord – saatja ja vastuvõtja teevad kahe taseme käepigistuse, et tagada ainult ühe sõnumi koopia kättesaamine (kindel kättetoimetamine).
+* Maksimaalselt üks kord – sõnum saadetakse ainult üks kord ning klient ja vahendaja ei astu selle kättetoimetamise kinnitamiseks täiendavaid samme (saada ja unusta).
+* Vähemalt üks kord – saatja proovib sõnumit mitu korda uuesti saata, kuni saab kinnituse (kinnitatud kättetoimetamine).
+* Täpselt üks kord – saatja ja vastuvõtja kasutavad kaheastmelist käepigistust, et tagada sõnumist ainult ühe koopia kättesaamine (garanteeritud kättetoimetamine).
 
-✅ Millistes olukordades oleks vaja kindlat kättetoimetamise sõnumit võrreldes "saada ja unusta" sõnumiga?
+✅ Millistes olukordades võib garanteeritud kättetoimetamine olla sobivam kui „saada ja unusta“?
 
-Kuigi nimi on Message Queueing (MQTT lühend), ei toeta see tegelikult sõnumijärjekordi. See tähendab, et kui klient ühenduse katkestab ja seejärel uuesti ühendub, ei saa ta ühenduse katkestamise ajal saadetud sõnumeid, välja arvatud need, mida ta oli juba QoS-protsessi kaudu töötlema hakanud. Sõnumitel võib olla määratud säilitamise lipp. Kui see on määratud, salvestab MQTT vahendaja viimase sõnumi, mis selle lipuga teemale saadeti, ja saadab selle hiljem teemat tellivatele klientidele. Nii saavad kliendid alati viimase sõnumi.
+Kuigi nimetus on Message Queueing (MQTT-s lühendatuna), ei toeta see tegelikult sõnumijärjekordi. See tähendab, et kui klient katkestab ühenduse ja loob selle seejärel uuesti, ei saa ta ühenduse katkemise ajal saadetud sõnumeid, välja arvatud sõnumid, mille töötlemist ta oli QoS-i protsessi abil juba alustanud. Sõnumitele saab määrata säilitamise lipu. Kui see on määratud, salvestab MQTT-vahendaja selle lipuga teemasse viimati saadetud sõnumi ja saadab selle hiljem kõigile klientidele, kes selle teema tellivad. Nii saavad kliendid alati kõige värskema sõnumi.
 
-MQTT toetab ka ühenduse elusoleku funktsiooni, mis kontrollib, kas ühendus on endiselt aktiivne pikkade sõnumite vahede ajal.
+MQTT toetab ka ühenduse elusoleku kontrollimise funktsiooni, mis kontrollib pikemate sõnumivahede ajal, kas ühendus on endiselt aktiivne.
 
-> 🦟 [Mosquitto Eclipse Foundationilt](https://mosquitto.org) pakub tasuta MQTT vahendajat, mida saad ise käivitada, et MQTT-ga katsetada, samuti avalikku MQTT vahendajat, mida saad kasutada oma koodi testimiseks, aadressil [test.mosquitto.org](https://test.mosquitto.org).
+> 🦟 [Eclipse Foundationi Mosquitto](https://mosquitto.org) pakub tasuta MQTT-vahendajat, mida saad MQTT katsetamiseks ise käitada. Samuti pakub see avalikku MQTT-vahendajat, mida saad oma koodi testimiseks kasutada ja mis asub aadressil [test.mosquitto.org](https://test.mosquitto.org).
 
-MQTT ühendused võivad olla avalikud ja avatud või krüpteeritud ja turvatud kasutajanime ja parooli või sertifikaatidega.
+MQTT-ühendused võivad olla avalikud ja avatud või kaitstud krüptimise, kasutajanimede ja paroolide või sertifikaatidega.
 
-> 💁 MQTT suhtleb TCP/IP kaudu, mis on sama võrgu protokoll nagu HTTP, kuid erineval pordil. MQTT-d saab kasutada ka veebipesade kaudu, et suhelda veebirakendustega, mis töötavad brauseris, või olukordades, kus tulemüürid või muud võrgu reeglid blokeerivad standardseid MQTT ühendusi.
+> 💁 MQTT kasutab suhtlemiseks TCP/IP-d, mis on sama aluseks olev võrguprotokoll nagu HTTP-l, kuid teist porti. MQTT-d saab kasutada ka veebipesade kaudu, et suhelda brauseris töötavate veebirakendustega või olukordades, kus tulemüürid või muud võrgureeglid blokeerivad tavalisi MQTT-ühendusi.
 
 ## Telemeetria
 
-Sõna telemeetria pärineb kreeka juurtest, mis tähendavad kaugmõõtmist. Telemeetria on andurite andmete kogumise ja pilve saatmise tegevus.
+Sõna „telemeetria“ pärineb kreeka tüvedest, mis tähendavad kaugelt mõõtmist. Telemeetria on anduritelt andmete kogumine ja nende pilve saatmine.
 
-> 💁 Üks varasemaid telemeetria seadmeid leiutati Prantsusmaal 1874. aastal ja saatis reaalajas ilma- ja lumetaseme andmeid Mont Blancilt Pariisi. See kasutas füüsilisi juhtmeid, kuna traadita tehnoloogiad polnud tol ajal saadaval.
+> 💁 Üks varasemaid telemeetriaseadmeid leiutati Prantsusmaal 1874. aastal. See saatis Mont Blancilt Pariisi reaalajas ilmaandmeid ja lume paksuse näite. Kuna juhtmevaba tehnoloogia polnud tol ajal saadaval, kasutas see füüsilisi juhtmeid.
 
-Vaatame tagasi nutika termostaadi näitele 1. õppetunnist.
+Vaatame uuesti 1. õppetunni nutitermostaadi näidet.
 
-![Internetiga ühendatud termostaat, mis kasutab mitme ruumi andureid](../../../../../translated_images/et/telemetry.21e5d8b97649d2eb.webp)
+![Interneti-ühendusega termostaat, mis kasutab mitut toaandurit](../../../../../translated_images/et/telemetry.21e5d8b97649d2eb.webp)
 
-Termostaadil on temperatuuriandurid telemeetria kogumiseks. Tõenäoliselt on sellel üks sisseehitatud temperatuuriandur ja see võib ühenduda mitme välise temperatuurianduriga traadita protokolli, näiteks [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE), kaudu.
+Termostaadil on telemeetria kogumiseks temperatuuriandurid. Tõenäoliselt on sellesse sisse ehitatud üks temperatuuriandur ning see võib olla ühendatud mitme välise temperatuurianduriga, kasutades juhtmevaba protokolli, näiteks [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-Näide telemeetria andmetest, mida see saadaks, võiks olla:
+Näide saadetavatest telemeetriaandmetest:
 
 | Nimi | Väärtus | Kirjeldus |
 | ---- | ----- | ----------- |
-| `thermostat_temperature` | 18°C | Termostaadi sisseehitatud temperatuurianduri mõõdetud temperatuur |
-| `livingroom_temperature` | 19°C | Kaugtemperatuurianduri mõõdetud temperatuur, mis on nimetatud `livingroom`, et tuvastada ruum, kus see asub |
-| `bedroom_temperature` | 21°C | Kaugtemperatuurianduri mõõdetud temperatuur, mis on nimetatud `bedroom`, et tuvastada ruum, kus see asub |
+| `thermostat_temperature` | 18 °C | Termostaadi sisseehitatud temperatuurianduri mõõdetud temperatuur |
+| `livingroom_temperature` | 19 °C | Kaugtemperatuurianduri mõõdetud temperatuur; andurile on antud nimi `livingroom` toa tuvastamiseks, kus see asub |
+| `bedroom_temperature` | 21 °C | Kaugtemperatuurianduri mõõdetud temperatuur; andurile on antud nimi `bedroom` toa tuvastamiseks, kus see asub |
 
-Pilveteenus saab seejärel kasutada seda telemeetria andmeid, et teha otsuseid, milliseid käske saata kütte juhtimiseks.
+Seejärel saab pilveteenus kasutada neid telemeetriaandmeid, et otsustada, milliseid käske kütte juhtimiseks saata.
 
-### Saada telemeetria oma IoT-seadmest
+### Saada oma IoT-seadmest telemeetriat
 
-Järgmine samm öölambi interneti juhtimise lisamisel on valguse taseme telemeetria saatmine MQTT vahendajale telemeetria teemal.
+Öölambile Interneti kaudu juhtimise lisamise järgmine samm on valgustugevuse telemeetria saatmine MQTT-vahendaja telemeetriateemasse.
 
-#### Ülesanne - saada telemeetria oma IoT-seadmest
+#### Ülesanne – saada oma IoT-seadmest telemeetriat
 
-Saada valguse taseme telemeetria MQTT vahendajale.
+Saada valgustugevuse telemeetria MQTT-vahendajasse.
 
-Andmed saadetakse JSON-ina – JavaScripti objektide notatsioonina, mis on standard andmete tekstiliseks kodeerimiseks võtme/väärtuse paaridena.
+Andmed saadetakse JSON-vormingus – see on lühend nimest JavaScript Object Notation, mis on standard andmete tekstina kodeerimiseks võtme/ja väärtuse paaridena.
 
-✅ Kui sa pole varem JSON-iga kokku puutunud, saad selle kohta rohkem teada [JSON.org dokumentatsioonist](https://www.json.org/).
+✅ Kui JSON pole sulle tuttav, saad selle kohta lisateavet [JSON.org-i dokumentatsioonist](https://www.json.org/).
 
-Järgi allpool toodud samme, et saata telemeetria oma seadmest MQTT vahendajale:
+Seadmest MQTT-vahendajasse telemeetria saatmiseks järgi allolevaid asjakohaseid juhiseid:
 
-* [Arduino - Wio Terminal](wio-terminal-telemetry.md)
-* [Üheplaadi arvuti - Raspberry Pi/virtuaalne IoT-seade](single-board-computer-telemetry.md)
+* [Arduino – Wio Terminal](wio-terminal-telemetry.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne IoT-seade](single-board-computer-telemetry.md)
 
-### Võta telemeetria vastu MQTT vahendajalt
+### Võta MQTT-vahendajast telemeetriat vastu
 
-Telemeetria saatmisel pole mõtet, kui teisel poolel pole midagi, mis seda kuulaks. Valguse taseme telemeetria vajab midagi, mis seda kuulaks ja andmeid töötleks. See "serveri" kood on selline kood, mida sa paigaldaksid pilveteenusesse osana suuremast IoT-rakendusest, kuid siin hakkad seda koodi käivitama kohalikult oma arvutis (või oma Pi peal, kui sa seal otse kodeerid). Serveri kood koosneb Python rakendusest, mis kuulab telemeetria sõnumeid MQTT kaudu valguse tasemega. Hiljem selles õppetunnis paned selle vastama käsusõnumiga, mis sisaldab juhiseid LED-i sisse või välja lülitamiseks.
+Telemeetria saatmisest pole kasu, kui teises otsas pole kedagi seda kuulamas. Valgustugevuse telemeetria töötlemiseks peab keegi seda kuulama. Sellist serverikoodi juurutatakse suurema IoT-rakenduse osana pilveteenusesse, kuid siin käivitad selle koodi kohapeal oma arvutis (või otse oma Raspberry Pi-s, kui kirjutad koodi seal). Serverikood koosneb Pythoni rakendusest, mis kuulab MQTT kaudu saabuvaid valgustugevuse telemeetriasõnumeid. Hiljem paned selle vastama käsusõnumiga, mis annab juhise LED sisse või välja lülitada.
 
-✅ Uuri lähemalt: Mis juhtub MQTT sõnumitega, kui kuulajat pole?
+✅ Uuri järele: mis juhtub MQTT-sõnumitega, kui keegi neid ei kuula?
 
 #### Paigalda Python ja VS Code
 
-Kui sul pole Pythonit ja VS Code'i kohalikult paigaldatud, pead need mõlemad paigaldama, et serveri koodi kirjutada. Kui kasutad virtuaalset IoT-seadet või töötad oma Raspberry Pi peal, võid selle sammu vahele jätta, kuna need peaksid juba olema paigaldatud ja seadistatud.
+Kui Python ja VS Code pole sinu arvutisse paigaldatud, pead serveri kirjutamiseks need mõlemad paigaldama. Kui kasutad virtuaalset IoT-seadet või töötad Raspberry Pi-ga, võid selle sammu vahele jätta, sest need peaksid olema juba paigaldatud ja seadistatud.
 
-##### Ülesanne - paigalda Python ja VS Code
+##### Ülesanne – paigalda Python ja VS Code
 
 Paigalda Python ja VS Code.
 
-1. Paigalda Python. Vaata [Python allalaadimiste lehte](https://www.python.org/downloads/), et saada juhiseid Python'i uusima versiooni paigaldamiseks.
+1. Paigalda Python. Vaata juhiseid [Pythoni allalaadimislehelt](https://www.python.org/downloads/) Pythoni uusima versiooni paigaldamiseks.
 
-1. Paigalda Visual Studio Code (VS Code). See on redaktor, mida kasutad oma virtuaalse seadme koodi kirjutamiseks Pythonis. Vaata [VS Code dokumentatsiooni](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn), et saada juhiseid VS Code'i paigaldamiseks.
+1. Paigalda Visual Studio Code (VS Code). See on redaktor, mida kasutad virtuaalse seadme Pythoni koodi kirjutamiseks. Vaata juhiseid [VS Code’i dokumentatsioonist](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) VS Code’i paigaldamiseks.
 
-    > 💁 Sul on vabadus kasutada mis tahes Python IDE-d või redaktorit, kui sul on eelistatud tööriist, kuid õppetunnid annavad juhiseid VS Code'i kasutamise põhjal.
+    > 💁 Kui sul on nende õppetundide jaoks eelistatud tööriist, võid vabalt kasutada mis tahes Pythoni IDE-d või redaktorit, kuid õppetundide juhised lähtuvad VS Code’i kasutamisest.
 
-1. Paigalda VS Code Pylance laiendus. See on VS Code'i laiendus, mis pakub Python keele tuge. Vaata [Pylance laienduse dokumentatsiooni](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance), et saada juhiseid selle laienduse paigaldamiseks VS Code'is.
+1. Paigalda VS Code’i laiendus Pylance. See on VS Code’i laiendus, mis lisab Pythoni keeletoe. Vaata juhiseid [Pylance’i laienduse dokumentatsioonist](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) selle laienduse VS Code’i paigaldamiseks.
 
-#### Konfigureeri Python virtuaalne keskkond
-Üks Pythoni võimsamaid omadusi on võimalus installida [pip-pakette](https://pypi.org) – need on teiste inimeste kirjutatud ja internetti avaldatud koodipaketid. Sa saad pip-paketi oma arvutisse installida ühe käsuga ja seejärel kasutada seda oma koodis. Kasutad pip-i, et installida pakett MQTT-ga suhtlemiseks.
+#### Seadista Pythoni virtuaalkeskkond
 
-Vaikimisi, kui sa installid paketi, on see saadaval kõikjal sinu arvutis, mis võib tekitada probleeme pakettide versioonidega – näiteks kui üks rakendus sõltub ühest paketiversioonist, mis ei tööta, kui installid uue versiooni teise rakenduse jaoks. Selle probleemi lahendamiseks saad kasutada [Pythoni virtuaalset keskkonda](https://docs.python.org/3/library/venv.html), mis on sisuliselt Pythoni koopia spetsiaalses kaustas, ja kui sa installid pip-pakette, siis need installitakse ainult sellesse kausta.
+Pythoni üks võimsaid omadusi on võimalus paigaldada [pip-pakette](https://pypi.org) – need on teiste inimeste kirjutatud ja Internetis avaldatud koodipaketid. pip-paketi saad ühe käsuga oma arvutisse paigaldada ja seejärel koodis kasutada. Selle õppetunni käigus paigaldad pip-i abil paketi MQTT kaudu suhtlemiseks.
 
-##### Ülesanne – konfigureeri Pythoni virtuaalne keskkond
+Vaikimisi on pakett pärast installimist saadaval kogu arvutis ning see võib põhjustada probleeme pakettide versioonidega – näiteks võib üks rakendus sõltuda paketi versioonist, mis läheb katki, kui installite teise rakenduse jaoks uue versiooni. Selle probleemi vältimiseks saate kasutada [Pythoni virtuaalkeskkonda](https://docs.python.org/3/library/venv.html)— sisuliselt Pythoni koopiat eraldi kaustas. Kui installite pip-pakette, paigaldatakse need ainult sellesse kausta.
 
-Konfigureeri Pythoni virtuaalne keskkond ja installi MQTT pip-paketid.
+##### Ülesanne – Pythoni virtuaalkeskkonna seadistamine
 
-1. Ava terminal või käsurida ja käivita järgmised käsud endale sobivas asukohas, et luua ja liikuda uude kataloogi:
+Seadistage Pythoni virtuaalkeskkond ja installige MQTT pip-paketid.
+
+1. Käivitage terminalis või käsureal enda valitud asukohas järgmine käsk, et luua uus kataloog ja liikuda sellesse:
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. Nüüd käivita järgmine käsk, et luua virtuaalne keskkond `.venv` kaustas:
+1. Nüüd käivitage järgmine käsk, et luua virtuaalkeskkond kausta `.venv` sisse
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Sa pead selgelt kutsuma `python3`, et luua virtuaalne keskkond juhuks, kui sul on lisaks Python 3-le installitud ka Python 2 (viimane versioon). Kui sul on Python 2 installitud, siis `python` käivitamine kasutab Python 2 asemel Python 3.
+    > 💁 Virtuaalkeskkonna loomiseks peate sõnaselgelt käivitama käsu `python3` juhuks, kui teil on lisaks Python 3-le installitud ka Python 2, kasutades (uusimat versiooni). Kui teil on installitud Python 2, siis käsu `python` käivitamine kasutab Python 3 asemel Python 2-t
 
-1. Aktiveeri virtuaalne keskkond:
+1. Aktiveerige virtuaalkeskkond:
 
     * Windowsis:
-        * Kui kasutad Command Prompti või Command Prompti läbi Windows Terminali, käivita:
+        * Kui kasutate käsuviipa või Windows Terminali käsuviipa, käivitage:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Kui kasutad PowerShelli, käivita:
+        * Kui kasutate PowerShelli, käivitage:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * macOS-is või Linuxis, käivita:
+    * macOS-is või Linuxis käivitage:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Need käsud tuleks käivitada samas asukohas, kus sa käivitasid käsu virtuaalse keskkonna loomiseks. Sa ei pea kunagi `.venv` kausta sisse liikuma, sa peaksid alati käivitama aktiveerimiskäsu ja kõik käsud pakettide installimiseks või koodi käivitamiseks kaustast, kus sa virtuaalse keskkonna lõid.
+    > 💁 Need käsud tuleb käivitada samas asukohas, kus käivitasite virtuaalkeskkonna loomiseks kasutatud käsu. Te ei pea kunagi liikuma kausta `.venv` sisse; aktiveerimiskäsk ning pakettide installimise või koodi käivitamise käsud tuleb alati käivitada sellest kaustast, kus te virtuaalkeskkonna lõite.
 
-1. Kui virtuaalne keskkond on aktiveeritud, käivitab vaikimisi `python` käsk Pythoni versiooni, mida kasutati virtuaalse keskkonna loomiseks. Käivita järgmine käsk, et saada versioon:
+1. Kui virtuaalkeskkond on aktiveeritud, käivitab vaikimisi käsk `python` Pythoni versiooni, mida kasutati virtuaalkeskkonna loomiseks. Versiooni vaatamiseks käivitage järgmine käsk:
 
     ```sh
     python --version
     ```
 
-    Väljund on sarnane järgmisele:
+    Väljund sarnaneb järgmisega:
 
     ```output
     (.venv) ➜  nightlight-server python --version
     Python 3.9.1
     ```
 
-    > 💁 Sinu Pythoni versioon võib olla erinev – kui see on versioon 3.6 või uuem, siis on kõik korras. Kui ei, kustuta see kaust, installi uuem Pythoni versioon ja proovi uuesti.
+    > 💁 Kasutage praegu toetatud Pythoni versiooni. Paho-MQTT 2 vajab Pythonit 3.7 või uuemat. Kui teie Pythoni versioon on liiga vana, installige toetatud versioon ja looge virtuaalkeskkond uuesti.
 
-1. Käivita järgmised käsud, et installida pip-pakett [Paho-MQTT](https://pypi.org/project/paho-mqtt/) jaoks, mis on populaarne MQTT teek.
+1. Käivitage järgmised käsud, et installida pip-pakett [Paho-MQTT](https://pypi.org/project/paho-mqtt/)jaoks; see on populaarne MQTT teek.
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.1,<3"
     ```
 
-    See pip-pakett installitakse ainult virtuaalsesse keskkonda ja ei ole saadaval väljaspool seda.
+    See pip-pakett installitakse ainult virtuaalkeskkonda ega ole väljaspool seda saadaval.
 
-#### Kirjuta serveri kood
+#### Serverikoodi kirjutamine
 
-Serveri koodi saab nüüd kirjutada Pythonis.
+Nüüd saab serverikoodi Pythonis kirjutada.
 
-##### Ülesanne – kirjuta serveri kood
+##### Ülesanne – serverikoodi kirjutamine
 
-Kirjuta serveri kood.
+Kirjutage serverikood.
 
-1. Ava terminal või käsurida ja käivita järgmine virtuaalses keskkonnas, et luua Pythoni fail nimega `app.py`:
+1. Käivitage terminalis või käsureal virtuaalkeskkonnas järgmine käsk, et luua Pythoni fail nimega `app.py`:
 
-    * Windowsis käivita:
+    * Windowsis käivitage:
 
         ```cmd
         type nul > app.py
         ```
 
-    * macOS-is või Linuxis käivita:
+    * macOS-is või Linuxis käivitage:
 
         ```cmd
         touch app.py
         ```
 
-1. Ava praegune kaust VS Code'is:
+1. Avage praegune kaust VS Code'is:
 
     ```sh
     code .
     ```
 
-1. Kui VS Code käivitub, aktiveerib see Pythoni virtuaalse keskkonna. Seda näidatakse alumises olekuribal:
+1. VS Code'i käivitamisel aktiveeritakse Pythoni virtuaalkeskkond. Sellest annab märku alumisel olekuribal kuvatav teave:
 
-    ![VS Code näitab valitud virtuaalset keskkonda](../../../../../translated_images/et/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code'is valitud virtuaalkeskkond](../../../../../translated_images/et/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Kui VS Code Terminal on juba käimas, kui VS Code käivitub, siis virtuaalne keskkond ei ole seal aktiveeritud. Lihtsaim viis on terminal sulgeda, kasutades **Kill the active terminal instance** nuppu:
+1. Kui VS Code'i terminal töötab juba VS Code'i käivitamisel, pole virtuaalkeskkond selles aktiveeritud. Lihtsaim viis on terminal sulgeda, kasutades nuppu **Sule aktiivne terminaliaken** :
 
-    ![VS Code Kill the active terminal instance nupp](../../../../../translated_images/et/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Code'i nupp „Sule aktiivne terminaliaken“](../../../../../translated_images/et/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. Käivita uus VS Code Terminal, valides *Terminal -> New Terminal* või vajutades `` CTRL+` ``. Uus terminal laadib virtuaalse keskkonna, aktiveerimiskäsk ilmub terminalis. Virtuaalse keskkonna nimi (`.venv`) ilmub ka käsurea promptis:
+1. Avage uus VS Code'i terminal, valides *Terminal –> New Terminal või vajutades `` CTRL+` ``. Uues terminalis laaditakse virtuaalkeskkond ning terminalis kuvatakse selle aktiveerimise käsk. Virtuaalkeskkonna nimi (`.venv`) kuvatakse samuti käsuviibas:
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Ava `app.py` fail VS Code'i explorerist ja lisa järgmine kood:
+1. Avage `app.py` fail VS Code'i failihaldurist ja lisage järgmine kood:
 
     ```python
     import json
@@ -285,7 +286,7 @@ Kirjuta serveri kood.
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -301,25 +302,25 @@ Kirjuta serveri kood.
         time.sleep(2)
     ```
 
-    Asenda `<ID>` kuuendal real unikaalse ID-ga, mida kasutasid oma seadme koodi loomisel.
+    Asendage `<ID>` real 6 kordumatu ID-ga, mida kasutasite seadme koodi loomisel.
 
-    ⚠️ See **peab** olema sama ID, mida kasutasid oma seadmes, vastasel juhul ei telli ega avalda serveri kood õigele teemale.
+    ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
-    See kood loob MQTT kliendi unikaalse nimega ja ühendub *test.mosquitto.org* brokeriga. Seejärel käivitab see töötlemisloopi, mis töötab taustal ja kuulab sõnumeid tellitud teemadel.
+    This code creates an MQTT client with a unique name using Paho's version 2 callback API, and connects to the *test.mosquitto.org* broker. The `client_id` keyword keeps the client name separate from the callback API version. It then starts a processing loop that runs on a background thread listening for messages on any subscribed topics.
 
-    Klient tellib sõnumeid telemeetria teemal ja määratleb funktsiooni, mida kutsutakse, kui sõnum on saadud. Kui telemeetria sõnum on saadud, kutsutakse `handle_telemetry` funktsioon, mis prindib saadud sõnumi konsooli.
+    The client then subscribes to messages on the telemetry topic, and defines a function that is called when a message is received. When a telemetry message is received, the `handle_telemetry` function is called, printing the message received to the console.
 
-    Lõpuks hoiab lõpmatu tsükkel rakenduse käimas. MQTT klient kuulab sõnumeid taustal ja töötab kogu aeg, kui põhirakendus töötab.
+    Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
-1. Käivita VS Code terminalist järgmine käsk, et käivitada oma Pythoni rakendus:
+1. Käivitage VS Code'i terminalis järgmine käsk, et oma Pythoni rakendus käivitada:
 
     ```sh
     python app.py
     ```
 
-    Rakendus hakkab kuulama sõnumeid IoT-seadmest.
+    Rakendus hakkab IoT-seadmest saabuvaid sõnumeid kuulama.
 
-1. Veendu, et sinu seade töötab ja saadab telemeetria sõnumeid. Muuda füüsilise või virtuaalse seadme tuvastatud valguse taset. Saadetud sõnumid prinditakse terminali.
+1. Veenduge, et teie seade töötab ja saadab telemeetriasõnumeid. Muutke füüsilise või virtuaalse seadme tuvastatavat valgustaset. Saabuvad sõnumid prinditakse terminali.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -327,55 +328,55 @@ Kirjuta serveri kood.
     Message received: {'light': 400}
     ```
 
-    Virtuaalses keskkonnas olev `app.py` fail peab olema käimas, et virtuaalses keskkonnas olev `app.py` fail saaks vastu võtta saadetud sõnumeid.
+    Öövalgusti virtuaalkeskkonnas olev fail app.py peab töötama, et serveri öövalgusti virtuaalkeskkonnas olev fail app.py saaks vastu võtta saadetavaid sõnumeid.
 
-> 💁 Selle koodi leiad [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) kaustast.
+> 💁 Selle koodi leiate kaustast [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) .
 
-### Kui tihti peaks telemeetriat saatma?
+### Kui sageli tuleks telemeetriat saata?
 
-Üks oluline kaalutlus telemeetriaga on, kui tihti andmeid mõõta ja saata? Vastus on – see sõltub. Kui mõõdad tihti, saad kiiremini reageerida muutustele, kuid kasutad rohkem energiat, rohkem ribalaiust, genereerid rohkem andmeid ja vajad rohkem pilveressursse nende töötlemiseks. Sa pead mõõtma piisavalt tihti, kuid mitte liiga tihti.
+Telemeetria puhul tuleb muu hulgas otsustada, kui sageli andmeid mõõta ja saata. Vastus on: see sõltub olukorrast. Sage mõõtmine võimaldab mõõdetud muutustele kiiremini reageerida, kuid kulutab rohkem energiat, kasutab rohkem ribalaiust, tekitab rohkem andmeid ja nõuab nende töötlemiseks rohkem pilveressursse. Mõõta tuleb piisavalt sageli, kuid mitte liiga sageli.
 
-Termostaadi puhul on tõenäoliselt piisav mõõta iga paari minuti järel, kuna temperatuurid ei muutu nii tihti. Kui mõõdad ainult kord päevas, siis võid sattuda olukorda, kus kütad oma maja öiste temperatuuride järgi keset päikeselist päeva, samas kui mõõtes iga sekund saad tuhandeid tarbetult dubleeritud temperatuurimõõtmisi, mis söövad kasutaja internetikiirust ja ribalaiust (probleem inimestele, kellel on piiratud ribalaiuse plaanid), kasutavad rohkem energiat, mis võib olla probleem akutoitel seadmete puhul nagu kaugandurid, ja suurendavad pilveteenuse pakkuja kulusid nende töötlemiseks ja salvestamiseks.
+Termostaadi puhul on ilmselt enam kui küll mõõta iga paari minuti järel, sest temperatuur ei muutu kuigi sageli. Kui mõõdate ainult kord päevas, võite keset päikeselist päeva kütta maja öiste temperatuuride järgi. Kui aga mõõdate iga sekund, koguneb tuhandeid tarbetult korduvaid temperatuurinäite, mis kulutavad kasutajate Interneti-kiirust ja ribalaiust (— see on probleem piiratud andmemahuga paketi kasutajatele), kulutavad rohkem energiat, mis võib olla probleem patareitoitel seadmete, näiteks kaugsensorite puhul, ning suurendavad teenusepakkuja pilvandmetöötluse kulusid andmete töötlemisel ja talletamisel.
 
-Kui jälgid andmeid tehase masinast, mille rike võib põhjustada katastroofilisi kahjustusi ja miljoneid dollareid kaotatud tulu, siis võib olla vajalik mõõta mitu korda sekundis. Parem on raisata ribalaiust kui jätta märkamata telemeetria, mis näitab, et masin tuleb peatada ja parandada enne, kui see katki läheb.
+Kui jälgite tehases masina andmeid ja selle rike võib põhjustada katastroofilist kahju ning miljonite dollarite suurust saamata jäänud tulu, võib olla vajalik mõõta mitu korda sekundis. Parem on raisata ribalaiust kui jätta märkamata telemeetria, mis näitab, et masin tuleks enne riket peatada ja parandada.
 
-> 💁 Sellises olukorras võiks kaaluda servaseadme kasutamist, et telemeetriat esmalt töödelda ja vähendada sõltuvust internetist.
+> 💁 Sellises olukorras võiksite kaaluda servaseadme kasutamist telemeetria esmaseks töötlemiseks, et vähendada sõltuvust Internetist.
 
-### Ühenduse kaotus
+### Ühenduse katkemine
 
-Internetiühendused võivad olla ebausaldusväärsed, katkestused on tavalised. Mida peaks IoT-seade sellises olukorras tegema – kas kaotama andmed või salvestama need kuni ühendus taastub? Jällegi, vastus on see sõltub.
+Internetiühendus võib olla ebausaldusväärne ja katkestused on tavalised. Mida peaks IoT-seade sellises olukorras tegema – kas andmed kaotama või neid ühenduse taastumiseni talletama? Ka siin sõltub vastus olukorrast.
 
-Termostaadi puhul võib andmed tõenäoliselt kaotada kohe, kui uus temperatuurimõõtmine on tehtud. Küttesüsteem ei hooli sellest, et 20 minutit tagasi oli temperatuur 20.5°C, kui temperatuur on nüüd 19°C – just praegune temperatuur määrab, kas küte peaks olema sisse või välja lülitatud.
+Termostaadi puhul võib andmed tõenäoliselt kohe pärast uue temperatuurinäidu võtmist kustutada. Küttesüsteemi ei huvita, et 20 minutit tagasi oli temperatuur 20,5 °C, kui praegu on see 19 °C; kütte sisse- või väljalülitamise otsustab praegune temperatuur.
 
-Masinate puhul võib olla vajalik andmed säilitada, eriti kui neid kasutatakse trendide otsimiseks. On olemas masinõppe mudelid, mis suudavad tuvastada anomaaliaid andmevoogudes, vaadates kindla ajaperioodi (näiteks viimase tunni) andmeid ja tuvastades ebatavalisi andmeid. Seda kasutatakse sageli ennustava hoolduse jaoks, otsides märke, et midagi võib peagi katki minna, et saaks selle enne parandada või asendada. Võid soovida, et iga masinast saadetud telemeetria oleks saadetud, et seda saaks töödelda anomaaliate tuvastamiseks, nii et kui IoT-seade suudab uuesti ühenduda, saadab see kõik internetikatkestuse ajal genereeritud telemeetria.
+Masina puhul võiksite andmed alles hoida, eriti kui neid kasutatakse suundumuste jälgimiseks. Leidub masinõppemudeleid, mis tuvastavad andmevoogudes anomaaliaid, vaadeldes kindla ajavahemiku andmeid (näiteks viimase tunni andmeid) ja tuvastades ebatavalisi andmeid. Seda kasutatakse sageli ennetavaks hoolduseks, et otsida märke võimalikust rikkest ning seade enne selle juhtumist parandada või välja vahetada. Võib olla vajalik saata masinast kogu telemeetria anomaaliate tuvastamiseks töötlemisele; nii saab IoT-seade ühenduse taastumisel saata kõik Interneti-katkestuse ajal kogutud telemeetriaandmed.
 
-IoT-seadme disainerid peaksid kaaluma ka seda, kas IoT-seadet saab kasutada internetikatkestuse või signaali kadumise korral, mis on põhjustatud asukohast. Nutikas termostaat peaks suutma teha mõningaid piiratud otsuseid kütmise juhtimiseks, kui see ei saa telemeetriat pilve saata katkestuse tõttu.
+IoT-seadmete projekteerijad peaksid arvestama ka sellega, kas seadet saab kasutada Interneti-katkestuse või asukohast tingitud signaalikao ajal. Nutikas termostaat peaks suutma teha piiratud ulatuses kütte juhtimise otsuseid ka siis, kui katkestuse tõttu ei saa ta pilve telemeetriat saata.
 
-[![See Ferrari muutus kasutuskõlbmatuks, kuna keegi üritas seda uuendada maa all, kus pole mobiililevi](../../../../../translated_images/et/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![See Ferrari muutus kasutuskõlbmatuks, sest keegi üritas seda uuendada maa all, kus mobiililevi puudub](../../../../../translated_images/et/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-MQTT puhul, et käsitleda ühenduse kaotust, peavad seade ja serveri kood vastutama sõnumite edastamise tagamise eest, kui see on vajalik, näiteks nõudes, et kõik saadetud sõnumid vastatakse täiendavate sõnumitega vastusteemal, ja kui ei, siis need järjekorrastatakse käsitsi, et hiljem uuesti saata.
+Selleks et MQTT tuleks toime ühenduse katkemisega, peavad seade ja serverikood vajaduse korral tagama sõnumite kohaletoimetamise. Näiteks võib nõuda, et igale saadetud sõnumile vastataks täiendava sõnumiga vastusteemal; vastuse puudumisel saab sõnumid käsitsi järjekorda lisada ja hiljem uuesti saata.
 
-## Käsklused
+## Käsud
 
-Käsklused on sõnumid, mida pilv saadab seadmele, juhendades seda midagi tegema. Enamasti hõlmab see mingisuguse väljundi andmist läbi aktuaatori, kuid see võib olla juhis seadmele endale, näiteks taaskäivitamiseks või lisatelemeetria kogumiseks ja vastusena käsklusele tagastamiseks.
+Käsud on pilvest seadmele saadetavad sõnumid, mis annavad sellele juhiseid mingi toimingu tegemiseks. Enamasti tähendab see mingisuguse väljundi andmist aktuaatori kaudu, kuid käsk võib olla ka seadmele endale mõeldud juhis, näiteks taaskäivitamiseks või täiendava telemeetria kogumiseks ja käsule vastusena tagastamiseks.
 
-![Internetiühendusega termostaat, mis saab käsu kütmise sisselülitamiseks](../../../../../translated_images/et/commands.d6c06bbbb3a02cce.webp)
+![Internetiühendusega termostaat, mis saab käsu kütte sisselülitamiseks](../../../../../translated_images/et/commands.d6c06bbbb3a02cce.webp)
 
-Termostaat võiks saada pilvest käsu kütmise sisselülitamiseks. Kõigi sensorite telemeetriaandmete põhjal otsustab pilveteenus, et küte peaks olema sisse lülitatud, ja saadab vastava käsu.
+Termostaat võib saada pilvest käsu kütte sisselülitamiseks. Kui pilveteenus otsustab kõigi andurite telemeetria põhjal, et küte peaks olema sisse lülitatud, saadab see vastava käsu.
 
-### Saada käsklusi MQTT brokerile
+### Käskude saatmine MQTT vahendajale
 
-Järgmine samm meie internetiga juhitava öölambi jaoks on serveri koodist käsu saatmine IoT-seadmele, et juhtida valgust vastavalt tuvastatud valguse tasemele.
+Meie Interneti kaudu juhitava öövalgusti järgmine samm on serverikoodi täiendamine, et see saadaks IoT-seadmele tagasi käsu valguse juhtimiseks vastavalt tuvastatud valgustasemele.
 
-1. Ava serveri kood VS Code'is
+1. Avage serverikood VS Code'is
 
-1. Lisa järgmine rida pärast `client_telemetry_topic` deklaratsiooni, et määrata, millisele teemale käske saata:
+1. Lisage järgmine rida pärast deklaratsiooni `client_telemetry_topic` et määrata teema, millele käsud saata:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. Lisa järgmine kood `handle_telemetry` funktsiooni lõppu:
+1. Lisage järgmine kood faili `handle_telemetry` funktsiooni lõppu:
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -384,11 +385,11 @@ Järgmine samm meie internetiga juhitava öölambi jaoks on serveri koodist käs
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    See saadab JSON-sõnumi käsuteemale, kus `led_on` väärtus on määratud tõeks või vääraks sõltuvalt sellest, kas valgus on väiksem kui 300 või mitte. Kui valgus on väiksem kui 300, saadetakse tõene, et juhendada seadet LED sisse lülitama.
+    See saadab käskude teemale JSON-sõnumi, mille väärtuseks on `led_on` määratud true või false olenevalt sellest, kas valgustase on alla 300. Kui valgustase on alla 300, saadetakse true, mis annab seadmele käsu LED sisse lülitada.
 
-1. Käivita kood nagu varem
+1. Käivitage kood nagu enne
 
-1. Muuda füüsilise või virtuaalse seadme tuvastatud valguse taset. Saadetud sõnumid ja käsud prinditakse terminali:
+1. Muutke füüsilise või virtuaalse seadme tuvastatavat valgustaset. Saabuvad sõnumid ja saadetavad käsud kuvatakse terminalis:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -398,50 +399,51 @@ Järgmine samm meie internetiga juhitava öölambi jaoks on serveri koodist käs
     Sending message: {'led_on': False}
     ```
 
-> 💁 Telemeetria ja käsud saadetakse ühel teema kohta. See tähendab, et telemeetria mitmest seadmest ilmub samal telemeetria teemal ja käsud mitmele seadmele ilmuvad samal käsuteemal. Kui soovid saata käsku konkreetsele seadmele, võiksid kasutada mitut teemat, mis on nimetatud unikaalse seadme ID-ga, näiteks `/commands/device1`, `/commands/device2`. Nii saab seade kuulata sõnumeid, mis on mõeldud ainult sellele ühele seadmele.
+> 💁 Telemeetria ja käsud saadetakse kumbki ühele teemale. Seetõttu kuvatakse mitme seadme telemeetria samal telemeetria teemal ja mitmele seadmele mõeldud käsud samal käskude teemal. Kui soovite saata käsu kindlale seadmele, võite kasutada mitut teemat, mille nimed sisaldavad kordumatut seadme ID-d, näiteks `/commands/device1`, `/commands/device2`. Nii saab seade kuulata ainult sellele mõeldud sõnumeid.
 
-> 💁 Selle koodi leiad [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) kaustast.
+> 💁 Selle koodi leiate kaustast [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) .
 
-### Käskude käsitlemine IoT-seadmes
+### IoT-seadmes käskude käsitlemine
 
-Nüüd, kui käsud saadetakse serverist, saad lisada koodi IoT-seadmesse, et neid käsitleda ja LED-i juhtida.
+Nüüd, kui server saadab käske, saate lisada IoT-seadmesse koodi nende käsitlemiseks ja LED-i juhtimiseks.
 
-Järgi vastavat sammu allpool, et kuulata käske MQTT brokerilt:
+Järgige alltoodud sobivat juhist, et kuulata MQTT vahendajalt tulevaid käske:
 
-* [Arduino - Wio Terminal](wio-terminal-commands.md)
-* [Üheplaadiarvuti - Raspberry Pi/virtuaalne IoT-seade](single-board-computer-commands.md)
+* [Arduino – Wio Terminal](wio-terminal-commands.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne IoT-seade](single-board-computer-commands.md)
 
-Kui see kood on kirjutatud ja käimas, katseta valguse taseme muutmist. Vaata serveri ja seadme väljundit ning jälgi LED-i, kui muudate valguse taset.
+Kui see kood on kirjutatud ja töötab, katsetage valgustaseme muutmist. Jälgige serveri ja seadme väljundit ning LED-i, kui valgustaset muudate.
 
-### Ühenduse kaotus
+### Ühenduse katkemine
 
-Mida peaks pilveteenus tegema, kui see peab saatma käsu IoT-seadmele, mis on offline? Jällegi, vastus on see sõltub.
+Mida peaks pilveteenus tegema, kui tal on vaja saata käsk võrguühenduseta IoT-seadmele? Ka siin sõltub vastus olukorrast.
 
-Kui viimane käsk tühistab varasema, siis võib varasemad käsud tõenäoliselt ignoreerida. Kui pilveteenus saadab käsu kütmise sisselülitamiseks ja seejärel käsu kütmise väljalülitamiseks, siis võib sisse lülitamise käsku ignoreerida ja mitte uuesti saata.
+Kui uusim käsk tühistab varasema, võib varasemad käsud ilmselt eirata. Kui pilveteenus saadab käsu kütte sisselülitamiseks ja seejärel käsu kütte väljalülitamiseks, võib sisselülitamise käsu eirata ega pea seda uuesti saatma.
 
-Kui käsud tuleb töödelda järjekorras, näiteks liigutada robotkäsi üles ja seejärel sulgeda haarats, siis tuleb need järjekorras saata, kui ühendus taastub.
+Kui käske tuleb täita kindlas järjekorras, näiteks tõsta robotkäsi üles ja seejärel sulgeda haarats, tuleb need pärast ühenduse taastumist saata õiges järjekorras.
 
-✅ Kuidas võiks seade või serveri kood tagada, et käsud saadetakse ja käsitletakse alati järjekorras MQTT kaudu, kui see on vajalik?
+✅ Kuidas saaks seadme- või serverikood vajaduse korral tagada, et käsud saadetakse ja neid käsitletakse MQTT kaudu alati õiges järjekorras?
 
 ---
 
 ## 🚀 Väljakutse
 
-Viimase kolme tunni väljakutse oli loetleda nii palju IoT-seadmeid kui võimalik, mis on sinu kodus, koolis või töökohas, ja otsustada, kas need on ehitatud mikroprotsessorite või üheplaadiarvutite ümber või isegi mõlema kombinatsioonina, ning mõelda, milliseid sensoreid ja aktuaatoreid nad kasutavad.
+Viimase kolme õppetunni väljakutse oli loetleda võimalikult palju IoT-seadmeid, mis asuvad teie kodus, koolis või töökohas, otsustada, kas nende aluseks on mikrokontrollerid või üheplaadiarvutid või nende kombinatsioon, ning mõelda, milliseid andureid ja aktuaatoreid need kasutavad.
 
-Nende seadmete puhul mõtle, milliseid sõnumeid nad võivad saata või vastu võtta. Millist telemeetriat nad saadavad? Milliseid sõnumeid või käske nad võivad vastu võtta? Kas arvad, et need on turvalised?
+Mõelge nende seadmete puhul, milliseid sõnumeid nad võivad saata või vastu võtta. Millist telemeetriat nad saadavad? Milliseid sõnumeid või käske nad võivad vastu võtta? Kas arvate, et need on turvalised?
 
-## Loengu järgne viktoriin
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
+## Loengu järel tehtav viktoriin
 
-## Ülevaade ja iseseisev õppimine
+[Loengu järel tehtav viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
 
-Loe rohkem MQTT kohta [MQTT Wikipedia lehel](https://wikipedia.org/wiki/MQTT).
+## Ülevaade ja iseseisev õpe
 
-Proovi ise käivitada MQTT brokerit, kasutades [Mosquitto](https://www.mosquitto.org), ja ühenda see oma IoT seadme ja serveri koodiga.
+Lugege MQTT kohta lisaks [MQTT Wikipedia lehelt](https://wikipedia.org/wiki/MQTT).
 
-> 💁 Näpunäide - vaikimisi ei luba Mosquitto anonüümseid ühendusi (ehk ühendusi ilma kasutajanime ja paroolita) ning ei luba ühendusi arvutist väljaspool, kus see töötab.
-> Seda saab parandada [`mosquitto.conf` konfiguratsioonifailiga](https://www.mosquitto.org/man/mosquitto-conf-5.html), kasutades järgmist:
+Proovi ise MQTT-vahendusserver käivitada, kasutades [Mosquitto](https://www.mosquitto.org) ning loo sellega ühendus oma IoT-seadmest ja serverikoodist.
+
+> 💁 Nõuanne – vaikimisi ei luba Mosquitto anonüümseid ühendusi ((st ühenduse loomist ilma kasutajanime ja paroolita)), ega luba ühendusi väljastpoolt arvutit, milles see töötab.
+> Seda saab parandada [`mosquitto.conf` konfiguratsioonifailiga](https://www.mosquitto.org/man/mosquitto-conf-5.html) järgmise sisuga:
 >
 > ```sh
 > listener 1883 0.0.0.0
@@ -450,9 +452,11 @@ Proovi ise käivitada MQTT brokerit, kasutades [Mosquitto](https://www.mosquitto
 
 ## Ülesanne
 
-[Võrdle ja vastanda MQTT-d teiste suhtlusprotokollidega](assignment.md)
+[Võrdle MQTT-d teiste sideprotokollidega ning too välja nende erinevused.](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
