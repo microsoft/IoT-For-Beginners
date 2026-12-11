@@ -1,89 +1,117 @@
-# Raspberry Pi Sorun Giderme Rehberi
+# Raspberry Pi Sorun Giderme Kılavuzu
 
-Bu rehber, Raspberry Pi cihazlarında IoT projeleri çalıştırılırken karşılaşılan yaygın sorunlara çözümler sunar.  
-IoT-Başlangıç İçin müfredatını takip eden yeni başlayanlar için tasarlanmıştır, ancak genel Pi geliştirme için de faydalıdır.
+Bu kılavuz, Raspberry Pi cihazlarında IoT projeleri çalıştırırken karşılaşılan yaygın sorunlara çözümler sunar.  
+IoT-For-Beginners müfredatını izleyen yeni başlayanlar için tasarlanmıştır, ancak genel Pi geliştirme çalışmaları için de yararlıdır.
 
 ---
 
 ## 1. Kurulum ve Bağımlılık Hataları
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Gerekli Python modülleri yüklü olmadığında bu hata oluşur.
+Bu durum, gerekli Python modülleri yüklü olmadığında meydana gelir.
 
-**Çözüm**
+**Çözüm:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Komut dosyalarını çalıştırırken izin reddedildi
+Genellikle GPIO, I2C veya sistem donanımına yükseltilmiş ayrıcalıklar olmadan erişmeye çalışmaktan kaynaklanır.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Hızlı çözüm:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Önerilen çözüm (kullanmaktan kaçınır `sudo` her seferinde):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI Çalışmıyor
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Kullanıcıyı GPIO grubuna ekleyin:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI cihazları algılanmıyor
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Arayüzleri etkinleştirin:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Arayüz Seçenekleri**
+   
+   → **I2C'yi etkinleştirin** / **SPI'yi etkinleştirin**
+2. I2C cihazının görünüp görünmediğini kontrol edin:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Video Sorunları
+❗ Kamera algılanmıyor veya başlatılamıyor
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Kamera arayüzünü etkinleştirin:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Arayüz Seçenekleri** → **Kamera** → **Etkinleştir**
+2. Sistemi yeniden başlatın:
+   ```bash
+   sudo reboot
+   ```
+3. Kameranın görünür olup olmadığını kontrol edin:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Bağlantı Sorunları
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Sorun                          | Çözüm                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH bağlantısı reddedildi           | `sudo raspi-config → Interface Options → SSH` |
+| Cihaz ağda görünmüyor    | IP'yi şu komutla kontrol edin: `hostname -I`                 |
+| Yavaş Wi-Fi / kararsız bağlantı | 2,4 GHz bandını tercih edin, işletim sistemini güncelleyin                |
+| Pi'ye başsız erişilemiyor     | Ekleyin `ssh` dosyasını önyükleme bölümüne              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Performans Sorunları
 
-Close unused applications
+### ❗ Raspberry Pi yavaş çalışıyor / gecikmeli
 
-Reduce background services
+Kullanılmayan uygulamaları kapatın
 
-Use Lite OS if no desktop needed
+Arka plan hizmetlerini azaltın
 
-Ensure sufficient power supply (5V/3A or better)
+Masaüstüne ihtiyacınız yoksa Lite OS kullanın
 
-Check CPU load:
-top
-htop
+Yeterli güç kaynağı olduğundan emin olun (5V/3A veya üzeri)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU yükünü / Bellek yükünü kontrol edin:** 
+  ```bash
+  top
+  htop
+  ```
+* **Depolama sorunları:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba gösterilse de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen göz önünde bulundurun. Orijinal belge, kendi ana dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu oluşabilecek yanlış anlamalar veya yorumlamalar için sorumluluk kabul edilmemektedir.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

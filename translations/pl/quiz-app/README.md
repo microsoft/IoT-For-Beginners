@@ -1,116 +1,64 @@
 # Quizy
 
-Te quizy to quizy przed i po wykładach w ramach programu nauczania IoT dla Początkujących dostępnego na https://aka.ms/iot-beginners
+To quizy przed wykładami i po nich dla [IoT dla początkujących](https://aka.ms/iot-beginners). Aplikacja korzysta z Vue 3, Vue Router 4 i Vue I18n 11, a do tworzenia wersji deweloperskich i produkcyjnych używa Vite.
+
+Pytania quizu są dołączane z `src/assets/translations`. Podczas edytowania pytań zachowaj ich dotychczasowy format JSON; tekst pytań jest wyświetlany jako zwykły tekst, a nie HTML ani wyrażenia składni wiadomości tłumaczeniowych.
 
 ## Konfiguracja projektu
 
-```
-npm install
+Zainstaluj Node.js w wersji 22.12 lub nowszej z linii Node 22 albo w wersji 24 lub nowszej. Z folderu `quiz-app` zainstaluj dokładne wersje zapisane w pliku blokady:
+
+```sh
+npm ci
 ```
 
-### Kompilacja i automatyczne przeładowanie podczas rozwoju
+Uruchom serwer deweloperski, a następnie otwórz adres localhost wyświetlony w terminalu:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompilacja i minimalizacja dla produkcji
+Serwer deweloperski nasłuchuje na `127.0.0.1`. Uruchamiaj go lokalnie: nie jest to serwer produkcyjny i nie należy udostępniać go w Internecie.
 
-```
+## Budowanie i sprawdzanie
+
+Zbuduj statyczne pliki produkcyjne w `dist`, a następnie sprawdź kod źródłowy za pomocą ESLint:
+
+```sh
 npm run build
-```
-
-### Lintowanie i naprawa plików
-
-```
 npm run lint
 ```
 
-### Dostosowanie konfiguracji
+Aby lokalnie przetestować wersję produkcyjną, uruchom `npm run preview`. Zarówno polecenia uruchamiające tryb deweloperski, jak i podgląd działają wyłącznie lokalnie.
 
-Zobacz [Odnośnik do konfiguracji](https://cli.vuejs.org/config/).
+Testy regresyjne w przeglądarce obejmują wszystkie cztery obsługiwane języki, odpowiedzi na quizy i ich ukończenie, nawigację oraz nieobsługiwane dane wejściowe języka. Po zbudowaniu powyższej aplikacji quizowej uruchom te polecenia z katalogu głównego repozytorium, aby zainstalować zależności testowe i przeglądarkę, a następnie uruchomić testy:
 
-Podziękowania: Podziękowania dla twórców oryginalnej wersji tej aplikacji quizowej: https://github.com/arpan45/simple-quiz-vue
-
-
-## Wdrażanie na platformie Azure
-
-Oto przewodnik krok po kroku, który pomoże Ci zacząć:
-
-1. Sforkuj repozytorium GitHub  
-Upewnij się, że kod Twojej aplikacji statycznej znajduje się w Twoim repozytorium GitHub. Sforkuj to repozytorium.
-
-2. Utwórz statyczną aplikację internetową na platformie Azure  
-- Załóż [konto Azure](http://azure.microsoft.com)  
-- Przejdź do [portalu Azure](https://portal.azure.com)  
-- Kliknij „Utwórz zasób” i wyszukaj „Static Web App”.  
-- Kliknij „Utwórz”.
-
-3. Skonfiguruj statyczną aplikację internetową  
-- Podstawy: Subskrypcja: Wybierz swoją subskrypcję Azure.  
-- Grupa zasobów: Utwórz nową grupę zasobów lub użyj istniejącej.  
-- Nazwa: Podaj nazwę dla swojej statycznej aplikacji internetowej.  
-- Region: Wybierz region najbliższy Twoim użytkownikom.
-
-- #### Szczegóły wdrożenia:  
-- Źródło: Wybierz „GitHub”.  
-- Konto GitHub: Autoryzuj Azure do uzyskania dostępu do Twojego konta GitHub.  
-- Organizacja: Wybierz swoją organizację GitHub.  
-- Repozytorium: Wybierz repozytorium zawierające Twoją statyczną aplikację internetową.  
-- Gałąź: Wybierz gałąź, z której chcesz wdrożyć.
-
-- #### Szczegóły kompilacji:  
-- Presety kompilacji: Wybierz framework, na którym zbudowana jest Twoja aplikacja (np. React, Angular, Vue, itp.).  
-- Lokalizacja aplikacji: Określ folder zawierający kod Twojej aplikacji (np. / jeśli znajduje się w katalogu głównym).  
-- Lokalizacja API: Jeśli masz API, określ jego lokalizację (opcjonalne).  
-- Lokalizacja wynikowa: Określ folder, w którym generowane są wyniki kompilacji (np. build lub dist).
-
-4. Przegląd i utworzenie  
-Przejrzyj swoje ustawienia i kliknij „Utwórz”. Azure skonfiguruje niezbędne zasoby i utworzy plik workflow GitHub Actions w Twoim repozytorium.
-
-5. Workflow GitHub Actions  
-Azure automatycznie utworzy plik workflow GitHub Actions w Twoim repozytorium (.github/workflows/azure-static-web-apps-<name>.yml). Ten workflow zajmie się procesem budowania i wdrażania.
-
-6. Monitorowanie wdrożenia  
-Przejdź do zakładki „Actions” w swoim repozytorium GitHub.  
-Powinieneś zobaczyć uruchomiony workflow. Ten workflow zbuduje i wdroży Twoją statyczną aplikację internetową na platformie Azure.  
-Po zakończeniu workflow Twoja aplikacja będzie dostępna pod podanym adresem URL Azure.
-
-### Przykładowy plik workflow
-
-Oto przykład, jak może wyglądać plik workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Dodatkowe zasoby  
-- [Dokumentacja Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Dokumentacja GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Wdrażanie na Azure
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+Wdróż zawartość `quiz-app/dist`, a nie drzewo źródłowe ani serwer deweloperski. W [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), połącz swój fork i użyj następujących ustawień kompilacji:
+
+| Ustawienie | Wartość |
+| --- | --- |
+| Lokalizacja aplikacji | `quiz-app` |
+| Lokalizacja API | Pozostaw puste |
+| Lokalizacja danych wyjściowych | `dist` |
+| Node.js | Wersja obsługiwana przez `package.json` |
+
+Pozwól Azure wygenerować przepływ pracy wdrażania i zapisać token wdrożeniowy jako sekret GitHub Actions. Nigdy nie umieszczaj tokenu w kodzie źródłowym.
+
+Dołączony plik `public/staticwebapp.config.json` przepisuje trasy po stronie klienta, takie jak `/quiz/1` na `index.html`, dzięki czemu odświeżenie adresu URL quizu działa. Inne statyczne usługi hostingowe wymagają takiego samego mechanizmu awaryjnego dla historii przeglądarki. Aby wdrożyć aplikację w podkatalogu, ustaw opcję Vite `base` w pliku `vite.config.mjs`; router automatycznie używa tej ścieżki bazowej.
+
+Podziękowania: na podstawie [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

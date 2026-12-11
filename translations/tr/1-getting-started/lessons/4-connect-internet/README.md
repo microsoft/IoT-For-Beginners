@@ -1,197 +1,199 @@
-# Cihazınızı İnternete Bağlayın
+# Cihazınızı internete bağlayın
 
-![Bu dersin bir sketchnote özeti](../../../../../translated_images/tr/lesson-4.7344e074ea68fa54.webp)
+![Bu dersin çizimli özeti](../../../../../translated_images/tr/lesson-4.7344e074ea68fa54.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Çizimli notun sahibi: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürüm için görsele tıklayın.
 
-Bu ders, [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) tarafından sunulan [Hello IoT serisinin](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) bir parçası olarak öğretildi. Ders, 1 saatlik bir ders ve dersin bazı bölümlerine daha derinlemesine dalarak soruları yanıtlayan 1 saatlik bir ofis saati olmak üzere iki video olarak sunuldu.
+Bu ders, [Hello IoT serisinin](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) bir parçası olarak [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)tarafından verildi. Ders, bir saatlik ders ve konuların daha derinlemesine ele alındığı ve soruların yanıtlandığı bir saatlik soru-cevap oturumu olmak üzere iki video halinde sunuldu.
 
-[![Ders 4: Cihazınızı İnternete Bağlayın](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![Ders 4: Cihazınızı internete bağlayın](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![Ders 4: Cihazınızı İnternete Bağlayın - Ofis Saatleri](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![Ders 4: Cihazınızı internete bağlayın - Soru-cevap oturumu](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
 > 🎥 Videoları izlemek için yukarıdaki görsellere tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
+[Ders öncesi sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
 
 ## Giriş
 
-IoT'deki **I**, **Internet** anlamına gelir - IoT cihazlarının özelliklerini mümkün kılan bulut bağlantısı ve hizmetler. Bu özellikler, cihazlara bağlı sensörlerden ölçümler toplamaktan, aktüatörleri kontrol etmek için mesajlar göndermeye kadar uzanır. IoT cihazları genellikle standart bir iletişim protokolü kullanarak tek bir bulut IoT hizmetine bağlanır ve bu hizmet, IoT uygulamanızın geri kalanına bağlanır. Bu, verilerinizle akıllı kararlar almak için yapay zeka hizmetlerinden, kontrol veya raporlama için web uygulamalarına kadar her şeyi içerir.
+IoT'deki **I** harfi **Internet** anlamına gelir. Bu, cihaza bağlı sensörlerden ölçüm toplamaktan eyleyicileri kontrol etmek için mesaj göndermeye kadar IoT cihazlarının birçok özelliğini mümkün kılan bulut bağlantısı ve hizmetlerini ifade eder. IoT cihazları genellikle standart bir iletişim protokolü kullanarak tek bir bulut IoT hizmetine bağlanır. Bu hizmet de verileriniz hakkında akıllı kararlar veren yapay zekâ hizmetlerinden kontrol veya raporlama için kullanılan web uygulamalarına kadar IoT uygulamanızın geri kalanına bağlanır.
 
-> 🎓 Sensörlerden toplanan ve buluta gönderilen verilere telemetri denir.
+> 🎓 Sensörlerden toplanıp buluta gönderilen verilere telemetri denir.
 
-IoT cihazları buluttan mesajlar alabilir. Bu mesajlar genellikle komutlar içerir - yani, cihaz içinde (örneğin yeniden başlatma veya yazılım güncelleme) veya bir aktüatör kullanarak (örneğin bir ışığı açma) bir eylem gerçekleştirme talimatlarıdır.
+IoT cihazları buluttan mesaj alabilir. Bu mesajlar genellikle cihazın kendi içinde (yeniden başlatma veya ürün yazılımını güncelleme gibi)ya da bir eyleyici kullanarak (ışık açma gibi).
 
-Bu ders, IoT cihazlarının buluta bağlanmak için kullanabileceği bazı iletişim protokollerini ve gönderebilecekleri veya alabilecekleri veri türlerini tanıtır. Ayrıca, hem bunlarla pratik yapacak hem de gece lambanıza internet kontrolü ekleyerek LED kontrol mantığını yerel olarak çalışan 'sunucu' koduna taşıyacaksınız.
+Bu derste IoT cihazlarının buluta bağlanmak için kullanabileceği bazı iletişim protokolleri ve gönderip alabilecekleri veri türleri tanıtılmaktadır. Gece lambanıza internet üzerinden kontrol özelliği ekleyip LED kontrol mantığını yerel olarak çalışan 'sunucu' koduna taşıyarak her ikisini de uygulamalı olarak öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [İletişim protokolleri](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Mesaj Kuyruğu Telemetri Taşıma (MQTT)](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Telemetri](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Komutlar](../../../../../1-getting-started/lessons/4-connect-internet)
+* [İletişim protokolleri](#communication-protocols)
+* [Mesaj Kuyruklama Telemetri Taşıma (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [Telemetri](#telemetry)
+* [Komutlar](#commands)
 
-## İletişim Protokolleri
+## İletişim protokolleri
 
-IoT cihazlarının İnternet ile iletişim kurmak için kullandığı birçok popüler iletişim protokolü vardır. En popüler olanlar, bir tür aracı üzerinden yayınla/abone ol mesajlaşmasına dayanır. IoT cihazları aracıya bağlanır, telemetri yayınlar ve komutlara abone olur. Bulut hizmetleri de aracıya bağlanır, tüm telemetri mesajlarına abone olur ve belirli cihazlara veya cihaz gruplarına komutlar yayınlar.
+IoT cihazlarının internetle iletişim kurmak için kullandığı birçok yaygın iletişim protokolü vardır. En yaygın olanları yayımla/abone ol mesajlaşma modeline dayanır ve bir tür aracı kullanır. IoT cihazları aracıya bağlanır, telemetri yayımlar ve komutlara abone olur. Bulut hizmetleri de aracıya bağlanır, tüm telemetri mesajlarına abone olur ve belirli cihazlara veya cihaz gruplarına komutlar yayımlar.
 
-![IoT cihazları bir aracıya bağlanır, telemetri yayınlar ve komutlara abone olur. Bulut hizmetleri aracıya bağlanır, tüm telemetri mesajlarına abone olur ve belirli cihazlara komut gönderir.](../../../../../translated_images/tr/pub-sub.7c7ed43fe9fd15d4.webp)
+![IoT cihazları bir aracıya bağlanır, telemetri yayımlar ve komutlara abone olur. Bulut hizmetleri aracıya bağlanır, tüm telemetriye abone olur ve belirli cihazlara komutlar gönderir.](../../../../../translated_images/tr/pub-sub.7c7ed43fe9fd15d4.webp)
 
-MQTT, IoT cihazları için en popüler iletişim protokolüdür ve bu derste ele alınacaktır. Diğer protokoller arasında AMQP ve HTTP/HTTPS bulunur.
+MQTT, IoT cihazları için en yaygın iletişim protokolüdür ve bu derste ele alınmaktadır. Diğer protokoller arasında AMQP ve HTTP/HTTPS bulunur.
 
-## Mesaj Kuyruğu Telemetri Taşıma (MQTT)
+## Mesaj Kuyruklama Telemetri Taşıma (MQTT)
 
-[MQTT](http://mqtt.org), cihazlar arasında mesaj gönderebilen hafif, açık standart bir mesajlaşma protokolüdür. 1999 yılında petrol boru hatlarını izlemek için tasarlanmış ve 15 yıl sonra IBM tarafından açık bir standart olarak yayınlanmıştır.
+[MQTT](http://mqtt.org) cihazlar arasında mesaj gönderebilen, hafif ve açık standartlı bir mesajlaşma protokolüdür. 1999 yılında petrol boru hatlarını izlemek için tasarlanmış ve 15 yıl sonra IBM tarafından açık standart olarak kullanıma sunulmuştur.
 
-MQTT, tek bir aracı ve birden fazla istemciye sahiptir. Tüm istemciler aracıya bağlanır ve aracı, mesajları ilgili istemcilere yönlendirir. Mesajlar, bireysel bir istemciye doğrudan gönderilmek yerine adlandırılmış konular kullanılarak yönlendirilir. Bir istemci bir konuya yayın yapabilir ve o konuya abone olan tüm istemciler mesajı alır.
+MQTT'de tek bir aracı ve birden fazla istemci bulunur. Tüm istemciler aracıya bağlanır ve aracı, mesajları ilgili istemcilere yönlendirir. Mesajlar doğrudan tek bir istemciye gönderilmek yerine adlandırılmış konular kullanılarak yönlendirilir. Bir istemci bir konuya yayın yapabilir ve o konuya abone olan tüm istemciler mesajı alır.
 
-![IoT cihazı, /telemetry konusunda telemetri yayınlıyor ve bulut hizmeti bu konuya abone oluyor](../../../../../translated_images/tr/mqtt.cbf7f21d9adc3e17.webp)
+![Şu konuda telemetri yayımlayan IoT cihazı: /telemetri ve bu konuya abone olan bulut hizmeti](../../../../../translated_images/tr/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Araştırma yapın. Çok sayıda IoT cihazınız varsa, MQTT aracınızın tüm mesajları işleyebilmesini nasıl sağlayabilirsiniz?
+✅ Biraz araştırma yapın. Çok sayıda IoT cihazınız varsa MQTT aracınızın tüm mesajları işleyebilmesini nasıl sağlayabilirsiniz?
 
-### IoT Cihazınızı MQTT'ye Bağlayın
+### IoT cihazınızı MQTT'ye bağlayın
 
-Gece lambanıza internet kontrolü eklemenin ilk adımı, onu bir MQTT aracısına bağlamaktır.
+Gece lambanıza internet üzerinden kontrol özelliği eklemenin ilk adımı, onu bir MQTT aracısına bağlamaktır.
 
 #### Görev
 
 Cihazınızı bir MQTT aracısına bağlayın.
 
-Bu dersin bu bölümünde, IoT gece lambanızı internete bağlayarak uzaktan kontrol edilmesini sağlayacaksınız. Dersin ilerleyen bölümlerinde, IoT cihazınız bir MQTT aracısına ışık seviyesiyle ilgili bir telemetri mesajı gönderecek ve bu mesaj, yazacağınız bir sunucu kodu tarafından alınacaktır. Bu kod, ışık seviyesini kontrol edecek ve LED'i açıp kapatmasını söyleyen bir komut mesajı gönderecektir.
+Dersin bu bölümünde, uzaktan kontrol edilebilmesi için IoT gece lambanızı internete bağlayacaksınız. Dersin ilerleyen bölümlerinde IoT cihazınız, ışık seviyesini içeren bir telemetri mesajını MQTT üzerinden herkese açık bir MQTT aracısına gönderecek ve yazacağınız sunucu kodu bu mesajı alacaktır. Bu kod, ışık seviyesini kontrol edecek ve LED'i açmasını veya kapatmasını söyleyen bir komut mesajını cihaza geri gönderecektir.
 
-Böyle bir kurulumun gerçek dünya kullanım durumu, bir stadyum gibi çok sayıda ışığın bulunduğu bir yerde, ışıkları açmadan önce birden fazla ışık sensöründen veri toplamaktır. Bu, yalnızca bir sensör bulutlar veya bir kuş tarafından kapatılmış olsa bile diğer sensörlerin yeterli ışık algıladığı durumlarda ışıkların açılmasını engelleyebilir.
+Böyle bir düzeneğin gerçek dünyadaki kullanımına örnek olarak, stadyum gibi çok sayıda ışığın bulunduğu bir yerde ışıkları açmaya karar vermeden önce birden fazla ışık sensöründen veri toplamak verilebilir. Böylece yalnızca bir sensörün üzeri bulutlar veya bir kuş tarafından gölgelendiğinde, diğer sensörler yeterli ışık algılıyorsa ışıkların açılması önlenebilir.
 
-✅ Hangi durumlar, komut göndermeden önce birden fazla sensörden veri değerlendirilmesini gerektirir?
+✅ Komut göndermeden önce birden fazla sensörden gelen verilerin değerlendirilmesini gerektiren başka hangi durumlar olabilir?
 
-Bu ödevin bir parçası olarak bir MQTT aracı kurmanın karmaşıklıklarıyla uğraşmak yerine, [Eclipse Mosquitto](https://www.mosquitto.org) adlı açık kaynaklı bir MQTT aracısını çalıştıran bir genel test sunucusunu kullanabilirsiniz. Bu test aracı, [test.mosquitto.org](https://test.mosquitto.org) adresinde herkese açık olarak mevcuttur ve bir hesap oluşturulmasını gerektirmez, bu da MQTT istemcileri ve sunucularını test etmek için harika bir araçtır.
+Bu ödev kapsamında bir MQTT aracısı kurmanın zorluklarıyla uğraşmak yerine, açık kaynaklı bir MQTT aracısı olan [Eclipse Mosquitto](https://www.mosquitto.org)çalıştıran herkese açık bir test sunucusu kullanabilirsiniz. Bu test aracısına herkes şu adresten erişebilir: [test.mosquitto.org](https://test.mosquitto.org). Hesap oluşturmayı gerektirmediğinden MQTT istemcilerini ve sunucularını test etmek için harika bir araçtır.
 
-> 💁 Bu test aracı herkese açıktır ve güvenli değildir. Yayınladığınız şeyleri başkaları dinleyebilir, bu nedenle özel tutulması gereken verilerle kullanılmamalıdır.
+> 💁 Bu test aracısı herkese açıktır ve güvenli değildir. Yayımladıklarınızı herkes dinleyebilir; bu nedenle gizli tutulması gereken verilerle kullanılmamalıdır.
 
-![Görev akış şeması: ışık seviyeleri okunur ve kontrol edilir, LED kontrol edilir](../../../../../translated_images/tr/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![Işık seviyelerinin okunup kontrol edildiğini ve LED'in kontrol edildiğini gösteren ödev akış şeması](../../../../../translated_images/tr/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
 Cihazınızı MQTT aracısına bağlamak için aşağıdaki ilgili adımı izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-mqtt.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer-mqtt.md)
 
-### MQTT'ye Daha Derin Bir Bakış
+### MQTT'ye daha yakından bakış
 
-Konular bir hiyerarşiye sahip olabilir ve istemciler, joker karakterler kullanarak hiyerarşinin farklı seviyelerine abone olabilir. Örneğin, sıcaklık telemetri mesajlarını `/telemetry/temperature` konusuna ve nem mesajlarını `/telemetry/humidity` konusuna gönderebilir, ardından bulut uygulamanızda hem sıcaklık hem de nem telemetri mesajlarını almak için `/telemetry/*` konusuna abone olabilirsiniz.
+Konular hiyerarşik bir yapıya sahip olabilir ve istemciler joker karakterler kullanarak hiyerarşinin farklı seviyelerine abone olabilir. Örneğin, sıcaklık telemetri mesajlarını şu konuya gönderebilirsiniz: `/telemetry/temperature` , nem mesajlarını şu konuya gönderebilirsiniz: `/telemetry/humidity` . Ardından bulut uygulamanızda şu konuya abone olabilirsiniz: `/telemetry/*` . Böylece hem sıcaklık hem de nem telemetri mesajlarını alırsınız.
 
-Mesajlar, alınma garantisini belirleyen bir hizmet kalitesi (QoS) ile gönderilebilir.
+Mesajlar bir hizmet kalitesiyle gönderilebilir (QoS). Bu, mesajın alınmasına ilişkin güvence düzeyini belirler.
 
-* En fazla bir kez - mesaj yalnızca bir kez gönderilir ve istemci ile aracı, teslimatı onaylamak için ek adımlar atmaz (gönder ve unut).
-* En az bir kez - mesaj, onay alınana kadar gönderici tarafından birden çok kez yeniden gönderilir (onaylı teslimat).
-* Tam olarak bir kez - gönderici ve alıcı, mesajın yalnızca bir kopyasının alınmasını sağlamak için iki seviyeli bir el sıkışma sürecine girer (garantili teslimat).
+* En fazla bir kez - mesaj yalnızca bir kez gönderilir ve istemci ile aracı, teslimatı doğrulamak için ek bir işlem yapmaz (gönder ve unut).
+* En az bir kez - gönderici, alındı onayı gelene kadar mesajı birden fazla kez yeniden gönderir (onaylı teslimat).
+* Tam olarak bir kez - gönderici ve alıcı, mesajın yalnızca bir kopyasının alındığından emin olmak için iki aşamalı bir el sıkışma gerçekleştirir (güvenceli teslimat).
 
-✅ Hangi durumlar, gönder ve unut mesajı yerine garantili bir teslimat mesajı gerektirir?
+✅ Hangi durumlarda gönder ve unut mesajı yerine güvenceli teslimat mesajı gerekebilir?
 
-MQTT'nin adı Mesaj Kuyruğu (MQ) olsa da, aslında mesaj kuyruklarını desteklemez. Bu, bir istemci bağlantısı kesilip yeniden bağlanırsa, bağlantı kesilmesi sırasında gönderilen mesajları almayacağı anlamına gelir. Ancak, QoS sürecini kullanarak işlemeye başladığı mesajlar hariç. Mesajlar, bir retained (saklanan) bayrağı ile gönderilebilir. Bu bayrak ayarlandığında, MQTT aracı, bu bayrakla gönderilen bir konudaki son mesajı saklar ve daha sonra o konuya abone olan istemcilere gönderir. Bu şekilde, istemciler her zaman en son mesajı alır.
+Adında Mesaj Kuyruklama bulunsa da (MQTT'deki ilk harfler), aslında mesaj kuyruklarını desteklemez. Bu, bir istemcinin bağlantısı kesilip yeniden bağlandığında, QoS sürecini kullanarak işlemeye başlamış olduğu mesajlar dışında, bağlantının kesik olduğu sırada gönderilen mesajları alamayacağı anlamına gelir. Mesajlarda bir saklama bayrağı ayarlanabilir. Bu bayrak ayarlanırsa MQTT aracısı, bir konuda bu bayrakla gönderilen son mesajı saklar ve daha sonra konuya abone olan tüm istemcilere gönderir. Böylece istemciler her zaman en güncel mesajı alır.
 
-MQTT ayrıca, mesajlar arasındaki uzun boşluklar sırasında bağlantının hala canlı olup olmadığını kontrol eden bir keep alive (canlı tutma) işlevini destekler.
+MQTT ayrıca mesajlar arasındaki uzun aralıklarda bağlantının hâlâ etkin olup olmadığını kontrol eden bir bağlantıyı canlı tutma işlevini de destekler.
 
-> 🦟 [Eclipse Foundation'dan Mosquitto](https://mosquitto.org), MQTT ile denemeler yapmak için kendiniz çalıştırabileceğiniz ücretsiz bir MQTT aracı sunar. Ayrıca, kodunuzu test etmek için kullanabileceğiniz bir genel MQTT aracı [test.mosquitto.org](https://test.mosquitto.org) adresinde barındırılmaktadır.
+> 🦟 [Eclipse Foundation tarafından geliştirilen Mosquitto](https://mosquitto.org) MQTT ile denemeler yapmak için kendinizin çalıştırabileceği ücretsiz bir MQTT aracısının yanı sıra kodunuzu test etmek için kullanabileceğiniz, şu adreste barındırılan herkese açık bir MQTT aracısı da sunar: [test.mosquitto.org](https://test.mosquitto.org).
 
-MQTT bağlantıları herkese açık ve açık olabilir veya kullanıcı adları ve şifreler ya da sertifikalar kullanılarak şifrelenip güvenli hale getirilebilir.
+MQTT bağlantıları herkese açık olabilir veya kullanıcı adları ve parolalar ya da sertifikalar kullanılarak şifrelenip güvence altına alınabilir.
 
-> 💁 MQTT, HTTP ile aynı temel ağ protokolü olan TCP/IP üzerinden iletişim kurar, ancak farklı bir port üzerinden. Ayrıca, web tarayıcısında çalışan web uygulamalarıyla iletişim kurmak veya güvenlik duvarları ya da diğer ağ kuralları standart MQTT bağlantılarını engellediğinde MQTT'yi websockets üzerinden kullanabilirsiniz.
+> 💁 MQTT, TCP/IP üzerinden iletişim kurar. Bu, HTTP ile aynı temel ağ protokolüdür ancak farklı bir bağlantı noktası kullanır. MQTT'yi tarayıcıda çalışan web uygulamalarıyla iletişim kurmak veya güvenlik duvarlarının ya da diğer ağ kurallarının standart MQTT bağlantılarını engellediği durumlarda websockets üzerinden de kullanabilirsiniz.
 
 ## Telemetri
 
-Telemetri kelimesi, uzaktan ölçüm anlamına gelen Yunanca köklerden türetilmiştir. Telemetri, sensörlerden veri toplama ve bu verileri buluta gönderme işlemidir.
+Telemetri sözcüğü, uzaktan ölçmek anlamına gelen Yunanca köklerden türetilmiştir. Telemetri, sensörlerden veri toplama ve bunları buluta gönderme işlemidir.
 
-> 💁 İlk telemetri cihazlarından biri, 1874 yılında Fransa'da icat edilmiştir ve Mont Blanc'dan Paris'e gerçek zamanlı hava durumu ve kar derinliklerini göndermiştir. O dönemde kablosuz teknolojiler mevcut olmadığından fiziksel kablolar kullanılmıştır.
+> 💁 En eski telemetri cihazlarından biri 1874'te Fransa'da icat edilmiş ve Mont Blanc'dan Paris'e gerçek zamanlı hava durumu ve kar derinliği bilgileri göndermiştir. O dönemde kablosuz teknolojiler mevcut olmadığından fiziksel kablolar kullanılmıştır.
 
-1. Dersteki akıllı termostat örneğine geri dönelim.
+Ders 1'deki akıllı termostat örneğine geri dönelim.
 
-![Birden fazla oda sensörü kullanan internet bağlantılı bir termostat](../../../../../translated_images/tr/telemetry.21e5d8b97649d2eb.webp)
+![Birden fazla oda sensörü kullanan, internete bağlı bir termostat](../../../../../translated_images/tr/telemetry.21e5d8b97649d2eb.webp)
 
-Termostat, telemetri toplamak için sıcaklık sensörlerine sahiptir. Muhtemelen bir sıcaklık sensörü yerleşik olarak bulunur ve birden fazla harici sıcaklık sensörüne [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE) gibi bir kablosuz protokol üzerinden bağlanabilir.
+Termostatta telemetri toplamak için sıcaklık sensörleri bulunur. Büyük olasılıkla yerleşik bir sıcaklık sensörüne sahiptir ve şu gibi kablosuz bir protokol üzerinden birden fazla harici sıcaklık sensörüne bağlanabilir: [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-Gönderebileceği telemetri verilerine bir örnek:
+Göndereceği telemetri verilerine bir örnek şöyle olabilir:
 
 | Ad | Değer | Açıklama |
 | ---- | ----- | ----------- |
 | `thermostat_temperature` | 18°C | Termostatın yerleşik sıcaklık sensörü tarafından ölçülen sıcaklık |
-| `livingroom_temperature` | 19°C | `livingroom` olarak adlandırılmış bir uzaktan sıcaklık sensörü tarafından ölçülen sıcaklık |
-| `bedroom_temperature` | 21°C | `bedroom` olarak adlandırılmış bir uzaktan sıcaklık sensörü tarafından ölçülen sıcaklık |
+| `livingroom_temperature` | 19°C | Bulunduğu odayı belirtmek için şu adla adlandırılmış uzak bir sıcaklık sensörünün ölçtüğü sıcaklık: `livingroom` . |
+| `bedroom_temperature` | 21°C | Bulunduğu odayı belirtmek için şu adla adlandırılmış uzak bir sıcaklık sensörünün ölçtüğü sıcaklık: `bedroom` . |
 
-Bulut hizmeti, bu telemetri verilerini kullanarak ısıtmayı kontrol etmek için hangi komutların gönderileceği konusunda kararlar alabilir.
+Bulut hizmeti daha sonra bu telemetri verilerini kullanarak ısıtmayı kontrol etmek için hangi komutları göndereceğine karar verebilir.
 
-### IoT Cihazınızdan Telemetri Gönderin
+### IoT cihazınızdan telemetri gönderin
 
-Gece lambanıza internet kontrolü eklemenin bir sonraki adımı, ışık seviyesi telemetrisini bir telemetri konusu üzerinden MQTT aracısına göndermektir.
+Gece lambanıza internet üzerinden kontrol özelliği eklemenin sonraki adımı, ışık seviyesi telemetrisini bir telemetri konusu üzerinden MQTT aracısına göndermektir.
 
 #### Görev - IoT cihazınızdan telemetri gönderin
 
 Işık seviyesi telemetrisini MQTT aracısına gönderin.
 
-Veriler, anahtar/değer çiftlerini kullanarak metin halinde veri kodlamak için bir standart olan JSON (JavaScript Object Notation) olarak kodlanmış şekilde gönderilir.
+Veriler, JavaScript Object Notation'ın kısaltması olan JSON olarak kodlanıp gönderilir. JSON, verileri anahtar/değer çiftleri kullanarak metin biçiminde kodlamaya yönelik bir standarttır.
 
-✅ JSON hakkında daha önce bilgi sahibi değilseniz, [JSON.org dokümantasyonu](https://www.json.org/) üzerinden daha fazla bilgi edinebilirsiniz.
+✅ JSON ile daha önce karşılaşmadıysanız hakkında daha fazla bilgiyi şu kaynakta bulabilirsiniz: [JSON.org belgeleri](https://www.json.org/).
 
 Cihazınızdan MQTT aracısına telemetri göndermek için aşağıdaki ilgili adımı izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-telemetry.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer-telemetry.md)
 
-### MQTT Aracısından Telemetri Alın
+### MQTT aracısından telemetri alın
 
-Telemetri gönderiyorsanız, diğer uçta bunu dinleyen bir şeyin olması gerekir. Işık seviyesi telemetrisinin, verileri işlemek için bir şey tarafından dinlenmesi gerekir. Bu 'sunucu' kodu, daha büyük bir IoT uygulamasının bir parçası olarak bir bulut hizmetine dağıtacağınız türden bir koddur, ancak burada bu kodu bilgisayarınızda (veya doğrudan Raspberry Pi'nizde çalışıyorsanız Pi'nizde) çalıştıracaksınız. Sunucu kodu, MQTT üzerinden ışık seviyeleriyle ilgili telemetri mesajlarını dinleyen bir Python uygulamasından oluşur. Dersin ilerleyen bölümlerinde, LED'i açıp kapatma talimatları içeren bir komut mesajıyla yanıt vermesini sağlayacaksınız.
+Diğer tarafta dinleyen bir şey yoksa telemetri göndermenin bir anlamı yoktur. Verileri işlemek için ışık seviyesi telemetrisini dinleyen bir şey gerekir. Bu 'sunucu' kodu, daha büyük bir IoT uygulamasının parçası olarak bir bulut hizmetine dağıtacağınız türden bir koddur; ancak burada bu kodu bilgisayarınızda yerel olarak çalıştıracaksınız (veya doğrudan Pi üzerinde kod yazıyorsanız Pi'nizde çalıştıracaksınız). Sunucu kodu, MQTT üzerinden ışık seviyelerini içeren telemetri mesajlarını dinleyen bir Python uygulamasından oluşur. Dersin ilerleyen bölümlerinde bu uygulamanın, LED'i açma veya kapatma talimatlarını içeren bir komut mesajıyla yanıt vermesini sağlayacaksınız.
 
-✅ Araştırma yapın: Eğer bir dinleyici yoksa MQTT mesajlarına ne olur?
+✅ Biraz araştırma yapın: Hiçbir dinleyici yoksa MQTT mesajlarına ne olur?
 
-#### Python ve VS Code'u Yükleyin
+#### Python ve VS Code'u yükleyin
 
-Eğer bilgisayarınızda Python ve VS Code yüklü değilse, sunucu kodunu yazmak için her ikisini de yüklemeniz gerekecek. Eğer sanal bir IoT cihazı kullanıyorsanız veya Raspberry Pi'nizde çalışıyorsanız, bu adımı atlayabilirsiniz çünkü bunlar zaten yüklü ve yapılandırılmış olmalıdır.
+Python ve VS Code bilgisayarınızda yüklü değilse sunucuyu kodlamak için ikisini de yüklemeniz gerekir. Sanal bir IoT cihazı kullanıyorsanız veya Raspberry Pi üzerinde çalışıyorsanız bunların zaten yüklü ve yapılandırılmış olması gerektiğinden bu adımı atlayabilirsiniz.
 
 ##### Görev - Python ve VS Code'u yükleyin
 
 Python ve VS Code'u yükleyin.
 
-1. Python'u yükleyin. En son Python sürümünü yüklemek için [Python indirme sayfasına](https://www.python.org/downloads/) başvurun.
+1. Python'ı yükleyin. Python'ın en son sürümünü yükleme talimatları için şu kaynağa bakın: [Python indirme sayfası](https://www.python.org/downloads/) .
 
-2. Visual Studio Code (VS Code) yükleyin. Bu, Python'da sanal cihaz kodunuzu yazmak için kullanacağınız editördür. VS Code'u yüklemek için [VS Code dokümantasyonuna](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) başvurun.
-💁 Bu dersler için tercih ettiğiniz bir Python IDE veya editörünü kullanmakta özgürsünüz, ancak dersler VS Code kullanımı temel alınarak talimatlar verecektir.
-1. VS Code Pylance uzantısını yükleyin. Bu, VS Code için Python dil desteği sağlayan bir uzantıdır. Bu uzantıyı VS Code'a nasıl yükleyeceğinizle ilgili talimatlar için [Pylance uzantısı dokümantasyonuna](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) bakın.
+1. Visual Studio Code'u yükleyin (VS Code). Bu, sanal cihazınızın kodunu Python ile yazmak için kullanacağınız düzenleyicidir. VS Code'u yükleme talimatları için şu kaynağa bakın: [VS Code belgeleri](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
+
+    > 💁 Tercih ettiğiniz bir araç varsa bu derslerde herhangi bir Python IDE'sini veya düzenleyicisini kullanabilirsiniz, ancak derslerdeki talimatlar VS Code kullanımını temel alacaktır.
+
+1. VS Code Pylance uzantısını yükleyin. Bu uzantı, VS Code için Python dil desteği sağlar. Uzantıyı VS Code'a yükleme talimatları için şu kaynağa bakın: [Pylance uzantısı belgeleri](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
 #### Bir Python sanal ortamı yapılandırın
 
-Python'un güçlü özelliklerinden biri, [pip paketlerini](https://pypi.org) yükleyebilme yeteneğidir - bunlar, başkaları tarafından yazılmış ve internete yüklenmiş kod paketleridir. Bir pip paketini bilgisayarınıza tek bir komutla yükleyebilir ve ardından bu paketi kodunuzda kullanabilirsiniz. MQTT üzerinden iletişim kurmak için bir paket yüklemek için pip kullanacaksınız.
+Python'ın güçlü özelliklerinden biri, [pip paketlerini](https://pypi.org) yükleme olanağıdır. Bunlar, başkaları tarafından yazılmış ve internette yayımlanmış kod paketleridir. Bir pip paketini tek bir komutla bilgisayarınıza yükleyip kodunuzda kullanabilirsiniz. MQTT üzerinden iletişim kurmak için bir paketi pip ile yükleyeceksiniz.
 
-Varsayılan olarak bir paket yüklediğinizde, bu paket bilgisayarınızın her yerinde kullanılabilir hale gelir ve bu durum paket sürümleriyle ilgili sorunlara yol açabilir - örneğin, bir uygulama bir paketin bir sürümüne bağlıyken, başka bir uygulama için yeni bir sürüm yüklediğinizde bu sürüm bozulabilir. Bu sorunu aşmak için, [Python sanal ortamı](https://docs.python.org/3/library/venv.html) kullanabilirsiniz; bu, Python'un özel bir klasördeki bir kopyasıdır ve pip paketlerini yüklediğinizde yalnızca o klasöre yüklenir.
+Varsayılan olarak bir paketi yüklediğinizde bilgisayarınızın her yerinde kullanılabilir olur ve bu, paket sürümleriyle ilgili sorunlara yol açabilir. Örneğin bir uygulama, başka bir uygulama için yeni bir sürüm yüklediğinizde bozulan bir paket sürümüne bağlı olabilir. Bu sorunu aşmak için bir [Python sanal ortamı](https://docs.python.org/3/library/venv.html), yani özel bir klasörde bulunan bir Python kopyası kullanabilirsiniz. pip paketlerini yüklediğinizde bunlar yalnızca bu klasöre yüklenir.
 
-##### Görev - Bir Python sanal ortamı yapılandırın
+##### Görev - Python sanal ortamı yapılandırma
 
 Bir Python sanal ortamı yapılandırın ve MQTT pip paketlerini yükleyin.
 
-1. Terminalinizden veya komut satırınızdan, yeni bir dizin oluşturmak ve bu dizine gitmek için aşağıdaki komutları çalıştırın:
+1. Terminalinizden veya komut satırından, seçtiğiniz bir konumda yeni bir dizin oluşturup bu dizine geçmek için aşağıdaki komutu çalıştırın:
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. Şimdi `.venv` klasöründe bir sanal ortam oluşturmak için aşağıdaki komutu çalıştırın:
+1. Şimdi `.venv` klasöründe bir sanal ortam oluşturmak için aşağıdakini çalıştırın
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Sanal ortamı oluşturmak için `python3`'ü açıkça çağırmanız gerekir, çünkü Python 2'nin yanı sıra Python 3'ü de yüklemiş olabilirsiniz (en son sürüm). Python 2 yüklüyse, `python` komutunu çağırmak Python 2'yi kullanacaktır.
+    > 💁 Python 3'e ek olarak Python 2 de yüklüyse sanal ortamı oluşturmak için özellikle `python3` komutunu çağırmanız gerekir; böylece en son sürümün (kullanıldığından emin olursunuz). Python 2 yüklüyse `python` komutunu çağırmak Python 3 yerine Python 2'yi kullanır
 
 1. Sanal ortamı etkinleştirin:
 
     * Windows'ta:
-        * Komut İstemi veya Windows Terminal üzerinden Komut İstemi kullanıyorsanız, şu komutu çalıştırın:
+        * Komut İstemi'ni veya Windows Terminal üzerinden Komut İstemi'ni kullanıyorsanız şu komutu çalıştırın:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * PowerShell kullanıyorsanız, şu komutu çalıştırın:
+        * PowerShell kullanıyorsanız şu komutu çalıştırın:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
@@ -203,9 +205,9 @@ Bir Python sanal ortamı yapılandırın ve MQTT pip paketlerini yükleyin.
         source ./.venv/bin/activate
         ```
 
-    > 💁 Bu komutlar, sanal ortamı oluşturmak için komutu çalıştırdığınız aynı konumdan çalıştırılmalıdır. `.venv` klasörüne asla gitmeniz gerekmez; her zaman etkinleştirme komutunu ve paketleri yüklemek veya kod çalıştırmak için komutları sanal ortamı oluşturduğunuz klasörden çalıştırmalısınız.
+    > 💁 Bu komutları, sanal ortamı oluşturma komutunu çalıştırdığınız konumdan çalıştırmalısınız. Hiçbir zaman `.venv` klasörünün içine geçmeniz gerekmez. Etkinleştirme komutunu, paket yükleme veya kod çalıştırma komutlarını her zaman sanal ortamı oluşturduğunuz klasörden çalıştırmalısınız.
 
-1. Sanal ortam etkinleştirildikten sonra, varsayılan `python` komutu, sanal ortamı oluşturmak için kullanılan Python sürümünü çalıştırır. Sürümü almak için aşağıdaki komutu çalıştırın:
+1. Sanal ortam etkinleştirildikten sonra varsayılan `python` komutu, sanal ortamı oluşturmak için kullanılan Python sürümünü çalıştırır. Sürümü öğrenmek için aşağıdakini çalıştırın:
 
     ```sh
     python --version
@@ -218,25 +220,25 @@ Bir Python sanal ortamı yapılandırın ve MQTT pip paketlerini yükleyin.
     Python 3.9.1
     ```
 
-    > 💁 Python sürümünüz farklı olabilir - sürüm 3.6 veya daha yüksek olduğu sürece sorun yok. Değilse, bu klasörü silin, daha yeni bir Python sürümü yükleyin ve tekrar deneyin.
+    > 💁 Şu anda desteklenen bir Python sürümü kullanın. Paho-MQTT 2, Python 3.7 veya daha yenisini gerektirir. Python sürümünüz çok eskiyse desteklenen bir sürüm yükleyip bu sanal ortamı yeniden oluşturun.
 
-1. [Paho-MQTT](https://pypi.org/project/paho-mqtt/) için pip paketini yüklemek için aşağıdaki komutları çalıştırın. Bu, popüler bir MQTT kütüphanesidir.
+1. Popüler bir MQTT kitaplığı olan [Paho-MQTT](https://pypi.org/project/paho-mqtt/)için pip paketini yüklemek üzere aşağıdaki komutları çalıştırın.
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.1,<3"
     ```
 
-    Bu pip paketi yalnızca sanal ortamda yüklenecek ve bunun dışında kullanılamayacaktır.
+    Bu pip paketi yalnızca sanal ortama yüklenir ve bu ortamın dışında kullanılamaz.
 
-#### Sunucu kodunu yazın
+#### Sunucu kodunu yazma
 
 Artık sunucu kodu Python'da yazılabilir.
 
-##### Görev - Sunucu kodunu yazın
+##### Görev - sunucu kodunu yazma
 
 Sunucu kodunu yazın.
 
-1. Sanal ortamın içinde, terminalinizden veya komut satırınızdan aşağıdaki komutları çalıştırarak `app.py` adlı bir Python dosyası oluşturun:
+1. Python dosyasını oluşturmak için terminalinizden veya komut satırından sanal ortamın içinde aşağıdaki komutu çalıştırın; dosyanın adı `app.py`:
 
     * Windows'ta şu komutu çalıştırın:
 
@@ -250,28 +252,28 @@ Sunucu kodunu yazın.
         touch app.py
         ```
 
-1. Mevcut klasörü VS Code'da açın:
+1. Geçerli klasörü VS Code'da açın:
 
     ```sh
     code .
     ```
 
-1. VS Code başlatıldığında, Python sanal ortamını etkinleştirecektir. Bu, alt durum çubuğunda rapor edilecektir:
+1. VS Code başlatıldığında Python sanal ortamını etkinleştirir. Bu durum alt durum çubuğunda gösterilir:
 
-    ![VS Code seçilen sanal ortamı gösteriyor](../../../../../translated_images/tr/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![Seçili sanal ortamı gösteren VS Code](../../../../../translated_images/tr/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. VS Code Terminali, VS Code başlatıldığında zaten çalışıyorsa, sanal ortam terminalde etkinleştirilmez. En kolay çözüm, **Aktif terminal örneğini sonlandır** düğmesini kullanarak terminali kapatmaktır:
+1. VS Code başlatıldığında VS Code Terminal zaten çalışıyorsa sanal ortam bu terminalde etkinleştirilmez. Yapılacak en kolay şey, **Etkin terminal örneğini kapat** düğmesini kullanarak terminali kapatmaktır:
 
-    ![VS Code Aktif terminal örneğini sonlandır düğmesi](../../../../../translated_images/tr/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Code'daki Etkin terminal örneğini kapat düğmesi](../../../../../translated_images/tr/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. *Terminal -> Yeni Terminal* seçeneğini seçerek veya `` CTRL+` `` tuşlarına basarak yeni bir VS Code Terminali başlatın. Yeni terminal sanal ortamı yükleyecek ve bu, terminalde görünecektir. Sanal ortamın adı (`.venv`) istemde de görünecektir:
+1. Şunu seçerek yeni bir VS Code Terminal başlatın: *Terminal -> Yeni Terminal veya `` CTRL+` ``tuşlarına basın. Yeni terminal sanal ortamı yükler ve etkinleştirme çağrısı terminalde görünür. Sanal ortamın adı (`.venv`) istem satırında da görünür:
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. VS Code gezgininden `app.py` dosyasını açın ve aşağıdaki kodu ekleyin:
+1. VS Code gezgininde `app.py` dosyasını açın ve aşağıdaki kodu ekleyin:
 
     ```python
     import json
@@ -284,7 +286,7 @@ Sunucu kodunu yazın.
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -300,15 +302,15 @@ Sunucu kodunu yazın.
         time.sleep(2)
     ```
 
-    6. satırdaki `<ID>`'yi cihaz kodunuzu oluştururken kullandığınız benzersiz kimlikle değiştirin.
+    6. satırdaki `<ID>` değerini, cihaz kodunuzu oluştururken kullandığınız benzersiz kimlikle değiştirin.
 
-    ⚠️ Bu **mutlaka** cihazınızda kullandığınız kimlikle aynı olmalıdır, aksi takdirde sunucu kodu doğru konuya abone olmaz veya yayın yapmaz.
+    ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
-    Bu kod, benzersiz bir adla bir MQTT istemcisi oluşturur ve *test.mosquitto.org* broker'ına bağlanır. Daha sonra, herhangi bir abone olunan konuda mesajları dinleyen bir arka plan iş parçacığında çalışan bir işlem döngüsü başlatır.
+    This code creates an MQTT client with a unique name using Paho's version 2 callback API, and connects to the *test.mosquitto.org* broker. The `client_id` keyword keeps the client name separate from the callback API version. It then starts a processing loop that runs on a background thread listening for messages on any subscribed topics.
 
-    İstemci, telemetri konusundaki mesajlara abone olur ve bir mesaj alındığında çağrılan bir işlev tanımlar. Bir telemetri mesajı alındığında, `handle_telemetry` işlevi çağrılır ve alınan mesaj konsola yazdırılır.
+    The client then subscribes to messages on the telemetry topic, and defines a function that is called when a message is received. When a telemetry message is received, the `handle_telemetry` function is called, printing the message received to the console.
 
-    Son olarak, sonsuz bir döngü uygulamanın çalışmasını sürdürür. MQTT istemcisi, bir arka plan iş parçacığında mesajları dinler ve ana uygulama çalıştığı sürece çalışır.
+    Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
 1. Python uygulamanızı çalıştırmak için VS Code terminalinden aşağıdaki komutu çalıştırın:
 
@@ -318,7 +320,7 @@ Sunucu kodunu yazın.
 
     Uygulama, IoT cihazından gelen mesajları dinlemeye başlayacaktır.
 
-1. Cihazınızın çalıştığından ve telemetri mesajları gönderdiğinden emin olun. Fiziksel veya sanal cihazınızdaki ışık seviyelerini ayarlayın. Alınan mesajlar terminale yazdırılacaktır.
+1. Cihazınızın çalıştığından ve telemetri mesajları gönderdiğinden emin olun. Fiziksel veya sanal cihazınızın algıladığı ışık düzeylerini değiştirin. Alınan mesajlar terminale yazdırılır.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -326,55 +328,55 @@ Sunucu kodunu yazın.
     Message received: {'light': 400}
     ```
 
-    Nightlight sanal ortamındaki app.py dosyasının, nightlight-server sanal ortamındaki app.py dosyasının gönderilen mesajları alabilmesi için çalışıyor olması gerekir.
+    Mesajların gönderilebilmesi için nightlight sanal ortamındaki app.py dosyasının çalışıyor olması gerekir; böylece nightlight-server sanal ortamındaki app.py dosyası bu mesajları alabilir.
 
 > 💁 Bu kodu [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) klasöründe bulabilirsiniz.
 
-### Telemetri ne sıklıkla gönderilmeli?
+### Telemetri ne sıklıkta gönderilmeli?
 
-Telemetri ile ilgili önemli bir husus, verilerin ne sıklıkla ölçülüp gönderileceğidir. Cevap - duruma bağlıdır. Sık ölçüm yaparsanız değişikliklere daha hızlı yanıt verebilirsiniz, ancak daha fazla güç, daha fazla bant genişliği kullanır, daha fazla veri üretir ve işlemek için daha fazla bulut kaynağına ihtiyaç duyarsınız. Yeterince sık ölçüm yapmanız gerekir, ancak çok sık olmamalıdır.
+Telemetriyle ilgili önemli konulardan biri, verilerin ne sıklıkta ölçülüp gönderileceğidir. Yanıt şudur: Duruma bağlıdır. Sık ölçüm yaparsanız ölçümlerdeki değişikliklere daha hızlı yanıt verebilirsiniz; ancak daha fazla güç ve bant genişliği kullanır, daha fazla veri üretir ve bu verileri işlemek için daha fazla bulut kaynağına ihtiyaç duyarsınız. Yeterince sık ölçüm yapmanız gerekir ama aşırıya kaçmamalısınız.
 
-Bir termostat için, birkaç dakikada bir ölçüm yapmak muhtemelen yeterlidir çünkü sıcaklıklar bu kadar sık değişmez. Günde yalnızca bir kez ölçüm yaparsanız, güneşli bir günün ortasında gece sıcaklıkları için evinizi ısıtabilirsiniz, ancak her saniye ölçüm yaparsanız, gereksiz yere binlerce sıcaklık ölçümü yaparsınız ve bu, kullanıcıların internet hızını ve bant genişliğini tüketir (sınırlı bant genişliği planları olan kişiler için bir sorun), daha fazla güç kullanır (uzaktan sensörler gibi pil ile çalışan cihazlar için bir sorun olabilir) ve sağlayıcıların bulut bilişim kaynaklarının maliyetini artırır.
+Bir termostat için birkaç dakikada bir ölçüm yapmak muhtemelen fazlasıyla yeterlidir; çünkü sıcaklıklar o kadar sık değişmez. Günde yalnızca bir kez ölçüm yaparsanız, güneşli bir günün ortasında evinizi gece sıcaklıklarına göre ısıtabilirsiniz. Öte yandan her saniye ölçüm yaparsanız, kullanıcıların İnternet hızını ve bant genişliğini tüketen binlerce gereksiz, yinelenen sıcaklık ölçümü elde edersiniz (bu, sınırlı bant genişliği tarifesi kullanan kişiler için sorun yaratabilir), pille çalışan uzaktan algılayıcılar gibi cihazlarda sorun oluşturabilecek kadar fazla güç kullanır ve verileri işleyip depolayan sağlayıcının bulut bilişim kaynaklarının maliyetini artırır.
 
-Bir fabrikadaki bir makine parçasını izliyorsanız ve bu parça arızalanırsa felaketle sonuçlanabilecek hasarlara ve milyonlarca dolarlık gelir kaybına neden olabilecekse, saniyede birden fazla ölçüm yapmak gerekebilir. Bant genişliğini boşa harcamaktansa, bir makinenin durdurulması ve kırılmadan önce tamir edilmesi gerektiğini gösteren telemetriyi kaçırmamak daha iyidir.
+Bir fabrikadaki arızası büyük hasara ve milyonlarca dolarlık gelir kaybına yol açabilecek bir makinenin verilerini izliyorsanız saniyede birden çok kez ölçüm yapmak gerekebilir. Bir makinenin bozulmadan önce durdurulup onarılması gerektiğini gösteren telemetriyi kaçırmaktansa bant genişliğini boşa harcamak daha iyidir.
 
-> 💁 Bu durumda, internet bağımlılığını azaltmak için telemetriyi önce işlemek için bir uç cihaz kullanmayı düşünebilirsiniz.
+> 💁 Bu durumda, İnternet'e olan bağımlılığı azaltmak için telemetriyi önce işleyecek bir uç cihaz kullanmayı düşünebilirsiniz.
 
 ### Bağlantı kaybı
 
-İnternet bağlantıları güvenilir olmayabilir ve kesintiler yaygındır. Bu durumda bir IoT cihazı ne yapmalıdır - verileri kaybetmeli mi yoksa bağlantı yeniden sağlanana kadar saklamalı mı? Yine, cevap duruma bağlıdır.
+İnternet bağlantıları güvenilir olmayabilir ve kesintiler sık görülür. Bu koşullarda bir IoT cihazı ne yapmalıdır? Verileri kaybetmeli mi, yoksa bağlantı yeniden kurulana kadar saklamalı mı? Yine, yanıt duruma bağlıdır.
 
-Bir termostat için, yeni bir sıcaklık ölçümü alındığında veriler muhtemelen kaybedilebilir. Isıtma sistemi, 20 dakika önce sıcaklığın 20.5°C olduğunu umursamaz; şu anki sıcaklık 19°C ise, ısıtmanın açık mı kapalı mı olması gerektiğini belirleyen budur.
+Bir termostat, yeni bir sıcaklık ölçümü alır almaz eski verileri muhtemelen kaybedebilir. Sıcaklık şimdi 19°C ise 20 dakika önce 20,5°C olması ısıtma sistemi için önemli değildir; ısıtmanın açık mı kapalı mı olması gerektiğini belirleyen, o anki sıcaklıktır.
 
-Bir makine için verileri saklamak isteyebilirsiniz, özellikle de eğilimleri izlemek için kullanılıyorsa. Bazı makine öğrenimi modelleri, belirli bir zaman dilimindeki (örneğin son bir saat) verileri inceleyerek ve anormal verileri tespit ederek veri akışlarındaki anormallikleri algılayabilir. Bu genellikle kestirimci bakım için kullanılır; bir şeyin yakında kırılabileceğini gösteren işaretleri arar, böylece bu gerçekleşmeden önce tamir edebilir veya değiştirebilirsiniz. Bir makine için her bir telemetri verisinin gönderilmesini isteyebilirsiniz, böylece internet kesintisi sırasında üretilen tüm telemetri, IoT cihazı yeniden bağlanabildiğinde gönderilir.
+Makinelerde, özellikle eğilimleri saptamak için kullanılıyorsa, verileri saklamak isteyebilirsiniz. Verileri belirli bir zaman aralığı boyunca inceleyerek veri akışlarındaki anormallikleri saptayabilen makine öğrenimi modelleri vardır ((örneğin son bir saatlik veriler)) ve anormal verileri belirleyebilir. Bu, genellikle kestirimci bakım için kullanılır; böylece bir şeyin yakında bozulabileceğine dair belirtileri arayabilir ve bu gerçekleşmeden önce onu onarabilir veya değiştirebilirsiniz. Bir makinenin anormallik tespiti için işlenebilmesi amacıyla o makineye ait her telemetri verisinin gönderilmesini isteyebilirsiniz. Böylece IoT cihazı yeniden bağlandığında İnternet kesintisi sırasında üretilen tüm telemetriyi gönderir.
 
-IoT cihaz tasarımcıları ayrıca, IoT cihazının bir internet kesintisi veya konum nedeniyle sinyal kaybı sırasında kullanılabilir olup olmadığını da düşünmelidir. Akıllı bir termostat, bir kesinti nedeniyle telemetriyi buluta gönderemiyorsa, ısıtmayı kontrol etmek için bazı sınırlı kararlar alabilmelidir.
+IoT cihazı tasarımcıları, IoT cihazının İnternet kesintisi sırasında veya bulunduğu yerden kaynaklanan sinyal kaybı durumunda kullanılmaya devam edip edemeyeceğini de göz önünde bulundurmalıdır. Akıllı bir termostat, kesinti nedeniyle buluta telemetri gönderemese bile ısıtmayı kontrol etmek için sınırlı ölçüde karar verebilmelidir.
 
-[![Bu Ferrari, yeraltında hücresel sinyal olmadığı bir yerde güncellenmeye çalışıldığı için kullanılamaz hale geldi](../../../../../translated_images/tr/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![Birisi hücresel bağlantı olmayan yer altında yükseltme yapmaya çalıştığı için bu Ferrari kullanılamaz hâle geldi](../../../../../translated_images/tr/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-MQTT'nin bağlantı kaybını ele alabilmesi için, cihaz ve sunucu kodu, mesaj tesliminin gerektiğinde sağlanmasından sorumlu olmalıdır. Örneğin, gönderilen tüm mesajların bir yanıt konusu üzerinde ek mesajlarla yanıtlanmasını gerektirerek ve yanıtlanmazsa, bunları manuel olarak sıraya alarak daha sonra yeniden oynatılmasını sağlayabilir.
+MQTT'nin bağlantı kaybını yönetebilmesi için, gerekliyse mesajların iletilmesini sağlamak sunucu ve cihaz kodunun sorumluluğunda olmalıdır. Örneğin, gönderilen tüm mesajlara yanıt konusu üzerinden ek mesajlarla cevap verilmesini zorunlu kılabilir ve yanıt gelmeyen mesajları daha sonra yeniden göndermek üzere elle kuyruğa alabilirsiniz.
 
 ## Komutlar
 
-Komutlar, buluttan bir cihaza gönderilen ve bir şey yapmasını talep eden mesajlardır. Çoğu zaman bu, bir aktüatör aracılığıyla bir tür çıktı vermeyi içerir, ancak cihazın kendisi için bir talimat da olabilir, örneğin yeniden başlatmak veya ek telemetri toplamak ve bunu komuta yanıt olarak geri göndermek.
+Komutlar, buluttan bir cihaza gönderilen ve ona bir işlem yapmasını söyleyen mesajlardır. Çoğunlukla bu, bir aktüatör aracılığıyla bir tür çıktı sağlamayı içerir; ancak cihazın yeniden başlatılması veya ek telemetri toplayıp komuta yanıt olarak geri göndermesi gibi, doğrudan cihaza yönelik bir talimat da olabilir.
 
-![Bir internet bağlantılı termostatın ısıtmayı açma komutunu alması](../../../../../translated_images/tr/commands.d6c06bbbb3a02cce.webp)
+![Isıtmayı açma komutu alan, İnternet'e bağlı bir termostat](../../../../../translated_images/tr/commands.d6c06bbbb3a02cce.webp)
 
-Bir termostat, buluttan ısıtmayı açma komutunu alabilir. Tüm sensörlerden gelen telemetri verilerine dayanarak, bulut hizmeti ısıtmanın açık olması gerektiğine karar verdiyse, ilgili komutu gönderir.
+Bir termostat, buluttan ısıtmayı açma komutu alabilir. Bulut hizmeti, tüm algılayıcılardan gelen telemetri verilerine dayanarak ısıtmanın açılması gerektiğine karar verirse ilgili komutu gönderir.
 
-### MQTT broker'a komut gönderin
+### MQTT aracısına komut gönderme
 
-İnternet kontrollü gece lambamız için bir sonraki adım, sunucu kodunun algıladığı ışık seviyelerine göre ışığı kontrol etmek için IoT cihazına bir komut göndermesidir.
+İnternet üzerinden kontrol edilen gece lambamız için sıradaki adım, sunucu kodunun algıladığı ışık düzeylerine göre ışığı kontrol etmek üzere IoT cihazına bir komut göndermesidir.
 
-1. VS Code'da sunucu kodunu açın.
+1. Sunucu kodunu VS Code'da açın
 
-1. Komutları hangi konuya göndereceğinizi tanımlamak için `client_telemetry_topic` tanımından sonra aşağıdaki satırı ekleyin:
+1. Komutların hangi konuya gönderileceğini tanımlamak için `client_telemetry_topic` bildiriminden sonra aşağıdaki satırı ekleyin:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. `handle_telemetry` işlevinin sonuna aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `handle_telemetry` işlevinin sonuna ekleyin:
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -383,11 +385,11 @@ Bir termostat, buluttan ısıtmayı açma komutunu alabilir. Tüm sensörlerden 
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Bu, ışığın 300'den az olup olmamasına bağlı olarak `led_on` değerini true veya false olarak ayarlayan bir JSON mesajını komut konusuna gönderir. Işık 300'den azsa, LED'i açmasını talep etmek için true gönderilir.
+    Bu kod, değeri `led_on` 300'den küçük olup olmamasına bağlı olarak true veya false ayarlı bir JSON mesajını komut konusuna gönderir. Işık 300'den azsa cihazın LED'i açmasını bildirmek için true gönderilir.
 
-1. Daha önce olduğu gibi kodu çalıştırın.
+1. Kodu önceki gibi çalıştırın
 
-1. Fiziksel veya sanal cihazınızdaki ışık seviyelerini ayarlayın. Alınan mesajlar ve gönderilen komutlar terminale yazılacaktır:
+1. Fiziksel veya sanal cihazınızın algıladığı ışık düzeylerini değiştirin. Alınan mesajlar ve gönderilen komutlar terminale yazdırılır:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -397,50 +399,51 @@ Bir termostat, buluttan ısıtmayı açma komutunu alabilir. Tüm sensörlerden 
     Sending message: {'led_on': False}
     ```
 
-> 💁 Telemetri ve komutlar tek bir konu üzerinde gönderiliyor. Bu, birden fazla cihazdan gelen telemetri verilerinin aynı telemetri konusunda görüneceği ve birden fazla cihaza gönderilen komutların aynı komut konusunda görüneceği anlamına gelir. Belirli bir cihaza komut göndermek istiyorsanız, `/commands/device1`, `/commands/device2` gibi benzersiz cihaz kimlikleriyle adlandırılmış birden fazla konu kullanabilirsiniz. Bu şekilde bir cihaz, yalnızca o cihaza yönelik mesajları dinleyebilir.
+> 💁 Telemetri ve komutlar, her biri tek bir konu üzerinden gönderilir. Bu, birden fazla cihazın telemetrisinin aynı telemetri konusunda, birden fazla cihaza yönelik komutlarınsa aynı komutlar konusunda görüneceği anlamına gelir. Belirli bir cihaza komut göndermek istiyorsanız, örneğin `/commands/device1`, `/commands/device2`gibi benzersiz bir cihaz kimliğiyle adlandırılmış birden çok konu kullanabilirsiniz. Böylece bir cihaz yalnızca kendisine yönelik mesajları dinleyebilir.
 
 > 💁 Bu kodu [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) klasöründe bulabilirsiniz.
 
-### IoT cihazında komutları işleyin
+### IoT cihazında komutları işleme
 
-Artık sunucudan komutlar gönderildiğine göre, MQTT broker'dan komutları dinlemek ve LED'i kontrol etmek için IoT cihazına kod ekleyebilirsiniz.
+Artık sunucudan komutlar gönderildiğine göre, bunları işleyip LED'i kontrol etmesi için IoT cihazına kod ekleyebilirsiniz.
 
-MQTT broker'dan komutları dinlemek için aşağıdaki ilgili adımı izleyin:
+MQTT aracısından gelen komutları dinlemek için aşağıdaki ilgili adımı izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-commands.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer-commands.md)
 
-Bu kod yazılıp çalıştırıldıktan sonra ışık seviyelerini değiştirmeyi deneyin. Sunucu ve cihazdan gelen çıktıyı izleyin ve ışık seviyelerini değiştirdiğinizde LED'i gözlemleyin.
+Bu kodu yazıp çalıştırdıktan sonra ışık düzeylerini değiştirmeyi deneyin. Sunucunun ve cihazın çıktısını izleyin, ışık düzeylerini değiştirirken LED'i gözlemleyin.
 
 ### Bağlantı kaybı
 
-Bir IoT cihazı çevrimdışıysa, bir bulut hizmeti bu cihaza bir komut göndermesi gerektiğinde ne yapmalıdır? Yine, cevap duruma bağlıdır.
+Bir bulut hizmetinin çevrimdışı olan bir IoT cihazına komut göndermesi gerekiyorsa ne yapmalıdır? Yine, yanıt duruma bağlıdır.
 
-Eğer en son komut bir önceki komutu geçersiz kılıyorsa, önceki komutlar muhtemelen göz ardı edilebilir. Eğer bir bulut hizmeti ısıtmayı açma komutu gönderir, ardından kapatma komutu gönderirse, açma komutu göz ardı edilebilir ve yeniden gönderilmez.
+En son komut öncekini geçersiz kılıyorsa önceki komutlar muhtemelen yok sayılabilir. Bulut hizmeti ısıtmayı açma komutu gönderip ardından kapatma komutu gönderirse açma komutu yok sayılabilir ve yeniden gönderilmeyebilir.
 
-Eğer komutların sırayla işlenmesi gerekiyorsa, örneğin bir robot kolunu yukarı hareket ettirip ardından bir tutucuyu kapatmak gibi, bu komutlar bağlantı yeniden sağlandığında sırayla gönderilmelidir.
+Komutların sırayla işlenmesi gerekiyorsa (örneğin bir robot kolunu yukarı hareket ettirip ardından tutucuyu kapatmak gibi), bağlantı yeniden kurulduğunda bu komutlar sırayla gönderilmelidir.
 
-✅ Cihaz veya sunucu kodu, MQTT üzerinden komutların her zaman sırayla gönderilmesini ve işlenmesini nasıl sağlayabilir?
+✅ Gerekirse komutların MQTT üzerinden her zaman sırayla gönderilip işlenmesini cihaz veya sunucu kodu nasıl sağlayabilir?
 
 ---
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Son üç dersteki meydan okuma, evinizde, okulunuzda veya iş yerinizde bulunan IoT cihazlarını listelemek, bunların mikrodenetleyiciler mi yoksa tek kartlı bilgisayarlar mı (veya her ikisinin bir karışımı mı) olduğunu belirlemek ve hangi sensörler ve aktüatörler kullandıklarını düşünmekti.
-Bu cihazlar için, gönderdikleri veya aldıkları mesajlar hakkında düşünün. Hangi telemetri verilerini gönderiyorlar? Hangi mesajları veya komutları alabilirler? Sizce güvenli mi?
+Önceki üç dersteki meydan okuma, evinizde, okulunuzda veya iş yerinizde bulunan olabildiğince çok IoT cihazını listelemek; bunların mikrodenetleyiciler, tek kartlı bilgisayarlar veya ikisinin karışımı üzerine kurulup kurulmadığına karar vermek ve hangi algılayıcıları ve aktüatörleri kullandıklarını düşünmekti.
 
-## Ders Sonrası Test
+Bu cihazlar için hangi mesajları gönderip alabileceklerini düşünün. Hangi telemetriyi gönderiyorlar? Hangi mesajları veya komutları alabilirler? Sizce güvenliler mi?
 
-[Ders sonrası testi](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
+## Ders sonrası sınav
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+[Ders sonrası sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
 
-MQTT hakkında daha fazla bilgi edinmek için [MQTT Wikipedia sayfasını](https://wikipedia.org/wiki/MQTT) okuyun.
+## Gözden geçirme ve bireysel çalışma
 
-Kendi başınıza bir MQTT broker çalıştırmayı deneyin. [Mosquitto](https://www.mosquitto.org) kullanarak bir broker çalıştırabilir ve IoT cihazınız ile sunucu kodunuzdan bağlantı kurabilirsiniz.
+MQTT hakkında daha fazla bilgiyi [MQTT Wikipedia sayfasında okuyun](https://wikipedia.org/wiki/MQTT).
 
-> 💁 İpucu - Varsayılan olarak Mosquitto anonim bağlantılara (yani kullanıcı adı ve şifre olmadan bağlantı kurmaya) izin vermez ve çalıştığı bilgisayarın dışından bağlantılara izin vermez.  
-> Bunu, aşağıdaki gibi bir [`mosquitto.conf` yapılandırma dosyası](https://www.mosquitto.org/man/mosquitto-conf-5.html) ile düzeltebilirsiniz:
+Kendiniz bir MQTT aracısını [Mosquitto](https://www.mosquitto.org) kullanarak çalıştırmayı deneyin ve IoT cihazınızdan ve sunucu kodunuzdan ona bağlanın.
+
+> 💁 İpucu - Mosquitto varsayılan olarak anonim bağlantılara izin vermez (yani kullanıcı adı ve parola kullanmadan bağlanmaya), ayrıca çalıştığı bilgisayarın dışından gelen bağlantılara da izin vermez.
+> Bunu, aşağıdaki içeriğe sahip bir [`mosquitto.conf` yapılandırma dosyası](https://www.mosquitto.org/man/mosquitto-conf-5.html) ile düzeltebilirsiniz:
 >
 > ```sh
 > listener 1883 0.0.0.0
@@ -449,9 +452,11 @@ Kendi başınıza bir MQTT broker çalıştırmayı deneyin. [Mosquitto](https:/
 
 ## Ödev
 
-[MQTT'yi diğer iletişim protokolleriyle karşılaştırın ve farklılıklarını inceleyin](assignment.md)
+[MQTT'yi diğer iletişim protokolleriyle karşılaştırın ve aralarındaki farkları açıklayın](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
