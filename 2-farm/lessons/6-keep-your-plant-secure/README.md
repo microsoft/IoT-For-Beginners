@@ -19,7 +19,7 @@ In this lesson we'll cover:
 * [Why do you need to secure IoT devices?](#why-do-you-need-to-secure-iot-devices)
 * [Cryptography](#cryptography)
 * [Secure your IoT devices](#secure-your-iot-devices)
-* [Generate and use an X.509 certificate](#generate-and-use-an-x.509-certificates)
+* [Generate and use an X.509 certificate](#generate-and-use-an-x509-certificate)
 
 > 🗑 This is the last lesson in this project, so after completing this lesson and the assignment, don't forget to clean up your cloud services. You will need the services to complete the assignment, so make sure to complete that first.
 >
