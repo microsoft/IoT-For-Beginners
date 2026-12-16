@@ -10,7 +10,7 @@ To use CounterFit, you will need to install some free software on your computer.
 
 Install the required software.
 
-1. Install Python. Refer to the [Python downloads page](https://www.python.org/downloads/) for instructions on install the latest version of Python.
+1. Install Python 3.11. CounterFit does not start on newer versions of Python. On Windows or macOS, use an installer from the [Python 3.11.9 page](https://www.python.org/downloads/release/python-3119/), the last Python 3.11 release with installers. On Linux, use your package manager. If you install Python 3.11 from the Debian or Ubuntu packages, install `python3.11-venv` too. If your package manager does not have Python 3.11, use a version manager such as [pyenv](https://github.com/pyenv/pyenv#installation).
 
 1. Install Visual Studio Code (VS Code). This is the editor you will be using to write your virtual device code in Python. Refer to the [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) for instructions on installing VS Code.
 
@@ -47,13 +47,21 @@ Configure a Python virtual environment and install the Pip packages for CounterF
     cd nightlight
     ```
 
-1. Now run the following to create a virtual environment in the `.venv` folder
+1. Create a virtual environment with Python 3.11 in the `.venv` folder:
 
-    ```sh
-    python3 -m venv .venv
-    ```
+    > 💁 If you installed Python 3.11 with pyenv, run `pyenv local 3.11` in this folder before you create the virtual environment.
 
-    > 💁 You need to explicitly call `python3` to create the virtual environment just in case you have Python 2 installed in addition to Python 3 (the latest version). If you have Python2 installed then calling `python` will use Python 2 instead of Python 3
+    * On Windows, run:
+
+        ```cmd
+        py -3.11 -m venv .venv
+        ```
+
+    * On macOS or Linux, run:
+
+        ```sh
+        python3.11 -m venv .venv
+        ```
 
 1. Activate the virtual environment:
 
@@ -98,20 +106,22 @@ Configure a Python virtual environment and install the Pip packages for CounterF
 
     ```output
     (.venv) ➜  nightlight python --version
-    Python 3.9.1
+    Python 3.11.9
     ```
 
-    > 💁 Your Python version may be different - as long as it's version 3.6 or higher you are good. If not, delete this folder, install a newer version of Python and try again.
+    > 💁 The last number in your Python version may differ. If your version does not start with `3.11`, deactivate the environment, delete the `.venv` folder, then create it again with Python 3.11 and activate it.
 
 1. Run the following commands to install the Pip packages for CounterFit. These packages include the main CounterFit app as well as shims for Grove hardware. These shims allow you to write code as if you were programming using physical sensors and actuators from the Grove ecosystem but connected to virtual IoT devices.
 
     ```sh
-    pip install CounterFit
+    pip install CounterFit "Werkzeug<3"
     pip install counterfit-connection
     pip install counterfit-shims-grove
     ```
 
     These pip packages will only be installed in the virtual environment, and will not be available outside of this.
+
+    > 💁 CounterFit uses a version of Flask that needs Werkzeug 2. Its version of Eventlet needs Python 3.11 or earlier.
 
 ### Write the code
 
@@ -201,7 +211,9 @@ As a second 'Hello World' step, you will run the CounterFit app and connect your
     counterfit
     ```
 
-    The app will start running and open in your web browser:
+    > 💁 If port 5000 is in use, run `counterfit --port <port_number>` with an available port. Use the same port in the browser URL and in `CounterFitConnection.init`.
+
+    Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your web browser:
 
     ![The Counter Fit app running in a browser](../../../images/counterfit-first-run.png)
 
@@ -215,8 +227,6 @@ As a second 'Hello World' step, you will run the CounterFit app and connect your
     ```
 
     This code imports the `CounterFitConnection` class from the `counterfit_connection` module, which comes from the `counterfit-connection` pip package you installed earlier. It then initializes a connection to the CounterFit app running on `127.0.0.1`, which is an IP address you can always use to access your local computer (often referred to as *localhost*), on port 5000.
-
-    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
 1. You will need to launch a new VS Code terminal by selecting the **Create a new integrated terminal** button. This is because the CounterFit app is running in the current terminal.
 

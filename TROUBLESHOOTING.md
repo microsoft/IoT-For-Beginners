@@ -254,10 +254,10 @@ This guide helps you solve common problems when working with the IoT for Beginne
 **Error:** Various Python errors when starting CounterFit
 
 **Solution:**
-1. Ensure virtual environment is activated
+1. Activate a Python 3.11 virtual environment. If you do not have one, [install Python 3.11](1-getting-started/lessons/1-introduction-to-iot/virtual-device.md#setup), then [create the environment](1-getting-started/lessons/1-introduction-to-iot/virtual-device.md#configure-a-python-virtual-environment).
 2. Install/reinstall CounterFit:
    ```bash
-   pip install CounterFit
+   pip install CounterFit "Werkzeug<3"
    ```
 3. Check port 5000 is not already in use:
    - Windows: `netstat -ano | findstr :5000`
