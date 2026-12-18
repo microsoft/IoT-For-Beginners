@@ -11,7 +11,7 @@ This lesson was taught as part of the [IoT for Beginners Project 2 - Digital Agr
 
 ## Pre-lecture quiz
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/17)
 
 ## Introduction
 
@@ -633,7 +633,7 @@ Think about different ways you could handle this in your Functions App.
 
 ## Post-lecture quiz
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/18)
 
 ## Review & Self Study
 

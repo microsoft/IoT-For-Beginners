@@ -12,7 +12,7 @@ This video gives an overview of the Azure Custom Vision service, a service that 
 
 ## Pre-lecture quiz
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/29)
 
 ## Introduction
 
@@ -220,7 +220,7 @@ Try it out and see what the predictions are. You can find images to try with usi
 
 ## Post-lecture quiz
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/30)
 
 ## Review & Self Study
 
