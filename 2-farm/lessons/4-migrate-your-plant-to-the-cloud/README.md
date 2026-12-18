@@ -10,7 +10,7 @@ This lesson was taught as part of the [IoT for Beginners Project 2 - Digital Agr
 
 ## Pre-lecture quiz
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/15)
 
 ## Introduction
 
@@ -423,7 +423,7 @@ Think about how often soil moisture measurements should be sent? How can you cha
 
 ## Post-lecture quiz
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/16)
 
 ## Review & Self Study
 

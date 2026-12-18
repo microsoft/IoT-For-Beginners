@@ -10,7 +10,7 @@ This lesson was taught as part of the [IoT for Beginners Project 2 - Digital Agr
 
 ## Pre-lecture quiz
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/11)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/11)
 
 ## Introduction
 
@@ -249,7 +249,7 @@ Resistive and capacitive soil moisture sensors have a number of differences. Wha
 
 ## Post-lecture quiz
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/12)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/en/iot/quiz/12)
 
 ## Review & Self Study
 
