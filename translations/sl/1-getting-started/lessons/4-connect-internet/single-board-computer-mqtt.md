@@ -1,34 +1,34 @@
-# Nadzorujte svojo nočno lučko prek interneta - Virtualna IoT strojna oprema in Raspberry Pi
+# Upravljajte nočno lučko prek interneta – navidezna strojna oprema IoT in Raspberry Pi
 
-IoT napravo je treba programirati tako, da komunicira s *test.mosquitto.org* prek MQTT za pošiljanje telemetrijskih vrednosti z odčitki svetlobnega senzorja in prejemanje ukazov za upravljanje LED diode.
+Napravo IoT je treba programirati za komunikacijo z *test.mosquitto.org* prek MQTT, da pošilja telemetrijske vrednosti z odčitki svetlobnega senzorja in prejema ukaze za upravljanje LED.
 
-V tem delu lekcije boste povezali svoj Raspberry Pi ali virtualno IoT napravo z MQTT posrednikom.
+V tem delu lekcije boste svoj Raspberry Pi ali navidezno napravo IoT povezali s posrednikom MQTT.
 
-## Namestitev paketa MQTT odjemalca
+## Namestite paket odjemalca MQTT
 
-Za komunikacijo z MQTT posrednikom morate na svojem Pi-ju ali v virtualnem okolju, če uporabljate virtualno napravo, namestiti knjižnico MQTT prek pip paketa.
+Za komunikacijo s posrednikom MQTT morate namestiti knjižnico MQTT kot paket pip na svojem Pi-ju ali v navideznem okolju, če uporabljate navidezno napravo.
 
 ### Naloga
 
-Namestite pip paket
+Namestite paket pip
 
 1. Odprite projekt nočne lučke v VS Code.
 
-1. Če uporabljate virtualno IoT napravo, poskrbite, da terminal izvaja virtualno okolje. Če uporabljate Raspberry Pi, ne boste uporabljali virtualnega okolja.
+1. Če uporabljate navidezno napravo IoT, se prepričajte, da terminal uporablja navidezno okolje. Če uporabljate Raspberry Pi, navideznega okolja ne boste uporabljali.
 
-1. Za namestitev MQTT pip paketa zaženite naslednji ukaz:
+1. Za namestitev paketa MQTT pip zaženite naslednji ukaz:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
-## Programiranje naprave
+## Programirajte napravo
 
 Naprava je pripravljena za programiranje.
 
 ### Naloga
 
-Napišite kodo za napravo.
+Napišite kodo naprave.
 
 1. Na vrh datoteke `app.py` dodajte naslednji uvoz:
 
@@ -36,9 +36,9 @@ Napišite kodo za napravo.
     import paho.mqtt.client as mqtt
     ```
 
-    Knjižnica `paho.mqtt.client` omogoča vaši aplikaciji komunikacijo prek MQTT.
+    Knjižnica `paho.mqtt.client` vaši aplikaciji omogoča komunikacijo prek MQTT.
 
-1. Po definicijah svetlobnega senzorja in LED dodajte naslednjo kodo:
+1. Za definicijami svetlobnega senzorja in LED dodajte naslednjo kodo:
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ Napišite kodo za napravo.
     client_name = id + 'nightlight_client'
     ```
 
-    Zamenjajte `<ID>` z unikatnim ID-jem, ki bo uporabljen kot ime tega odjemalca naprave, kasneje pa tudi za teme, ki jih ta naprava objavlja in na katere se naroča. Posrednik *test.mosquitto.org* je javen in ga uporablja veliko ljudi, vključno z drugimi študenti, ki delajo na tej nalogi. Unikatno ime MQTT odjemalca in tem zagotavlja, da se vaša koda ne bo spopadala s kodo drugih. Ta ID boste potrebovali tudi, ko boste kasneje v tej nalogi ustvarjali strežniško kodo.
+    Zamenjajte `<ID>` z enoličnim ID-jem, ki bo uporabljen kot ime odjemalca te naprave in pozneje za teme, ki jih ta naprava objavlja in na katere se naroča. Posrednik *test.mosquitto.org* je javen in ga uporablja veliko ljudi, vključno z drugimi učenci, ki opravljajo to nalogo. Enolično ime odjemalca MQTT in enolična imena tem zagotavljajo, da vaša koda ne bo prišla v spor s kodo drugih. Ta ID boste potrebovali tudi pri izdelavi strežniške kode pozneje v tej nalogi.
 
-    > 💁 Za ustvarjanje unikatnega ID-ja lahko uporabite spletno stran, kot je [GUIDGen](https://www.guidgen.com).
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `client_name` je unikatno ime za tega MQTT odjemalca na posredniku.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Pod to novo kodo dodajte naslednjo kodo za ustvarjanje MQTT odjemalca in povezavo z MQTT posrednikom:
+1. Pod to novo kodo dodajte naslednjo kodo, da ustvarite objekt odjemalca MQTT in ga povežete s posrednikom MQTT:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Napišite kodo za napravo.
     print("MQTT connected!")
     ```
 
-    Ta koda ustvari objekt odjemalca, se poveže z javnim MQTT posrednikom in zažene obdelovalno zanko, ki teče v ozadju in posluša sporočila na vseh naročenih temah.
+    Ta koda ustvari objekt odjemalca z uporabo Pahovega API-ja za povratne klice različice 2, pri čemer je vrednost `client_id` nastavljena na vaše enolično ime odjemalca. Poveže se z javnim posrednikom MQTT in zažene obdelovalno zanko v niti v ozadju, ki posluša sporočila na vseh naročenih temah. Paho 2 zahteva Python 3.7 ali novejšo različico; uporabite trenutno podprto različico Pythona.
 
-1. Zaženite kodo na enak način, kot ste zagnali kodo iz prejšnjega dela naloge. Če uporabljate virtualno IoT napravo, poskrbite, da je aplikacija CounterFit zagnana in da sta svetlobni senzor in LED ustvarjena na pravilnih pinih.
+1. Kodo zaženite enako kot kodo iz prejšnjega dela naloge. Če uporabljate navidezno napravo IoT, preverite, ali se izvaja aplikacija CounterFit in ali sta bila svetlobni senzor in LED ustvarjena na ustreznih priključkih.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,11 +74,13 @@ Napišite kodo za napravo.
     Light level: 0
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) ali v mapi [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi).
+> 💁 To kodo najdete v mapi [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) ali v mapi [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Uspešno ste povezali svojo napravo z MQTT posrednikom.
+😀 Napravo ste uspešno povezali s posrednikom MQTT.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

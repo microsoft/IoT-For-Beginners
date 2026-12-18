@@ -1,118 +1,64 @@
 # Kvízek
 
-Ezek a kvízek az IoT kezdőknek tananyag előtti és utáni kvízei, amely elérhető itt: https://aka.ms/iot-beginners
+Ezek az előadások előtti és utáni kvízek a(z) [IoT for Beginners](https://aka.ms/iot-beginners). Az alkalmazás Vue 3-at, Vue Router 4-et és Vue I18n 11-et használ, a fejlesztési és éles verziók összeállításához pedig a Vite-ot.
 
-## Projekt beállítása
+A kvízkérdések innen származnak: `src/assets/translations`. A kérdések szerkesztésekor őrizze meg a meglévő JSON-formátumot; a kérdésszöveg egyszerű szövegként jelenik meg, nem HTML-ként vagy fordítási üzenetkifejezésként.
 
+## A projekt beállítása
+
+Telepítse a Node.js 22.12-es vagy újabb verzióját a Node 22-es ágon, vagy a Node 24-es vagy újabb verzióját. A `quiz-app` mappából telepítse a lockfájlban rögzített pontos verziókat:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Fordítás és automatikus újratöltés fejlesztéshez
+Indítsa el a fejlesztőkiszolgálót, majd nyissa meg a terminálon megjelenő localhost URL-t:
 
-```
+```sh
 npm run serve
 ```
 
-### Fordítás és minifikálás éles környezethez
+A fejlesztőkiszolgáló ezen a címen figyel: `127.0.0.1`. Csak helyi használatra tartsa: ez nem éles kiszolgáló, és nem szabad kitenni az internetre.
 
-```
+## Összeállítás és ellenőrzés
+
+Készítse el a statikus éles fájlokat ebben: `dist`, majd ellenőrizze a forráskódot az ESLinttel:
+
+```sh
 npm run build
-```
-
-### Fájlok ellenőrzése és javítása
-
-```
 npm run lint
 ```
 
-### Konfiguráció testreszabása
+Az éles összeállítás helyi kipróbálásához futtassa ezt: `npm run preview`. Mindkét parancs kizárólag helyi használatra való.
 
-Lásd: [Konfigurációs referencia](https://cli.vuejs.org/config/).
+A böngészős regressziós tesztek mind a négy támogatott nyelvterületet, a kvízválaszokat és a befejezést, a navigációt, valamint a nem támogatott nyelvterület-bemeneteket ellenőrzik. A fenti kvízalkalmazás összeállítása után futtassa ezeket a parancsokat a tároló gyökérkönyvtárából a tesztfüggőségek és a böngésző telepítéséhez, majd a tesztek futtatásához:
 
-Köszönet: Köszönet a kvíz alkalmazás eredeti verziójáért: https://github.com/arpan45/simple-quiz-vue
-
-## Telepítés Azure-ra
-
-Íme egy lépésről lépésre útmutató, amely segít az indulásban:
-
-1. Forkolj egy GitHub-tárházat  
-Győződj meg róla, hogy a statikus webalkalmazásod kódja a GitHub-tárházadban van. Forkold ezt a tárházat.
-
-2. Hozz létre egy Azure Static Web App-ot  
-- Hozz létre egy [Azure fiókot](http://azure.microsoft.com)  
-- Lépj be az [Azure portálra](https://portal.azure.com)  
-- Kattints a „Create a resource” gombra, és keresd meg a „Static Web App” lehetőséget.  
-- Kattints a „Create” gombra.
-
-3. Konfiguráld a Static Web App-ot  
-- **Alapok**:  
-  - Előfizetés: Válaszd ki az Azure előfizetésedet.  
-  - Erőforráscsoport: Hozz létre egy új erőforráscsoportot, vagy használd a meglévőt.  
-  - Név: Adj nevet a statikus webalkalmazásodnak.  
-  - Régió: Válaszd ki a felhasználóidhoz legközelebbi régiót.  
-
-- #### Telepítési részletek:  
-  - Forrás: Válaszd a „GitHub” lehetőséget.  
-  - GitHub fiók: Engedélyezd az Azure számára a GitHub fiókodhoz való hozzáférést.  
-  - Szervezet: Válaszd ki a GitHub szervezetedet.  
-  - Tárház: Válaszd ki azt a tárházat, amely tartalmazza a statikus webalkalmazásod.  
-  - Ág: Válaszd ki azt az ágat, amelyből telepíteni szeretnél.  
-
-- #### Build részletek:  
-  - Build előbeállítások: Válaszd ki azt a keretrendszert, amelyre az alkalmazásod épült (pl. React, Angular, Vue stb.).  
-  - Alkalmazás helye: Add meg azt a mappát, amely az alkalmazás kódját tartalmazza (pl. /, ha a gyökérben van).  
-  - API helye: Ha van API-d, add meg annak helyét (opcionális).  
-  - Kimeneti hely: Add meg azt a mappát, ahol a build kimenete generálódik (pl. build vagy dist).  
-
-4. Áttekintés és létrehozás  
-Nézd át a beállításaidat, majd kattints a „Create” gombra. Az Azure beállítja a szükséges erőforrásokat, és létrehoz egy GitHub Actions munkafolyamatot a tárházadban.
-
-5. GitHub Actions munkafolyamat  
-Az Azure automatikusan létrehoz egy GitHub Actions munkafolyamat fájlt a tárházadban (.github/workflows/azure-static-web-apps-<név>.yml). Ez a munkafolyamat kezeli a build és telepítési folyamatot.
-
-6. A telepítés figyelemmel kísérése  
-Lépj a GitHub tárházad „Actions” fülére.  
-Látnod kell egy futó munkafolyamatot. Ez a munkafolyamat felépíti és telepíti a statikus webalkalmazásodat az Azure-ra.  
-Amint a munkafolyamat befejeződik, az alkalmazásod élő lesz az Azure által biztosított URL-en.
-
-### Példa munkafolyamat fájl
-
-Íme, hogyan nézhet ki egy GitHub Actions munkafolyamat fájl:
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### További források
-- [Azure Static Web Apps dokumentáció](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions dokumentáció](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Telepítés az Azure-ba
+
+Telepítse ennek a tartalmát: `quiz-app/dist`, ne a forrásfát vagy a fejlesztőkiszolgálót. Az [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)szolgáltatásban csatlakoztassa a saját forkját, és használja ezeket az összeállítási beállításokat:
+
+| Beállítás | Érték |
+| --- | --- |
+| Alkalmazás helye | `quiz-app` |
+| API helye | Hagyja üresen |
+| Kimeneti hely | `dist` |
+| Node.js | A(z) által támogatott verzió `package.json` |
+
+Hagyja, hogy az Azure létrehozza a telepítési munkafolyamatot, és tárolja a telepítési tokent GitHub Actions-titokként. Soha ne tegye a tokent a forráskódba.
+
+A mellékelt `public/staticwebapp.config.json` olyan kliensoldali útvonalakat ír át, mint például `/quiz/1` erre: `index.html`, így egy kvíz URL-jének frissítése is működik. Más statikus tárhelyeken is szükség van ugyanerre az előzményútvonal-visszaállításra. Alkatalógusba történő telepítéshez állítsa be a Vite `base` beállítását ebben: `vite.config.mjs`; az útválasztó automatikusan ezt az alapútvonalat használja.
+
+Köszönet: A(z) [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

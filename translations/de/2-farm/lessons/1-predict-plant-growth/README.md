@@ -1,75 +1,213 @@
-# Vorhersage des Pflanzenwachstums mit IoT
+# Pflanzenwachstum mit IoT vorhersagen
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-5.42b234299279d263.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-5.42b234299279d263.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild, um eine größere Version anzuzeigen.
 
-## Quiz vor der Vorlesung
+## Quiz vor der Lektion
 
-[Quiz vor der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
+[Quiz vor der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Einführung
 
-Pflanzen benötigen bestimmte Dinge, um zu wachsen – Wasser, Kohlendioxid, Nährstoffe, Licht und Wärme. In dieser Lektion lernen Sie, wie Sie das Wachstum und die Reife von Pflanzen berechnen können, indem Sie die Lufttemperatur messen.
+Pflanzen benötigen bestimmte Dinge zum Wachsen – Wasser, Kohlendioxid, Nährstoffe, Licht und Wärme. In dieser Lektion erfahren Sie, wie Sie die Wachstums- und Reifungsraten von Pflanzen berechnen, indem Sie die Lufttemperatur messen.
 
 In dieser Lektion behandeln wir:
 
-* [Digitale Landwirtschaft](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Warum ist Temperatur beim Anbau wichtig?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Umgebungstemperatur messen](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Wachstumsgradtage (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [GDD mit Daten eines Temperatursensors berechnen](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Digitale Landwirtschaft](#digital-agriculture)
+* [Warum ist die Temperatur in der Landwirtschaft wichtig?](#why-is-temperature-important-when-farming)
+* [Umgebungstemperatur messen](#measure-ambient-temperature)
+* [Wachstumsgradtage (GDD)](#growing-degree-days)
+* [GDD anhand von Daten eines Temperatursensors berechnen](#calculate-gdd-using-temperature-sensor-data)
 
 ## Digitale Landwirtschaft
 
-Die digitale Landwirtschaft revolutioniert die Art und Weise, wie wir Landwirtschaft betreiben, indem sie Werkzeuge zur Sammlung, Speicherung und Analyse von Daten aus der Landwirtschaft nutzt. Wir befinden uns derzeit in einer Phase, die vom Weltwirtschaftsforum als „Vierte Industrielle Revolution“ bezeichnet wird, und der Aufstieg der digitalen Landwirtschaft wird als „Vierte Agrarrevolution“ oder „Landwirtschaft 4.0“ bezeichnet.
+Die digitale Landwirtschaft verändert die Art und Weise, wie wir Landwirtschaft betreiben. Dabei werden Werkzeuge eingesetzt, um Daten aus der Landwirtschaft zu erfassen, zu speichern und zu analysieren. Wir befinden uns derzeit in einer Phase, die vom Weltwirtschaftsforum als „Vierte Industrielle Revolution“ bezeichnet wird. Der Aufstieg der digitalen Landwirtschaft wird als „Vierte Agrarrevolution“ oder „Landwirtschaft 4.0“ bezeichnet.
 
-> 🎓 Der Begriff „Digitale Landwirtschaft“ umfasst auch die gesamte „Wertschöpfungskette der Landwirtschaft“, also die gesamte Reise vom Bauernhof bis zum Tisch. Dazu gehört die Überwachung der Qualität von Produkten, während diese transportiert und verarbeitet werden, Lager- und E-Commerce-Systeme, sogar Apps zur Vermietung von Traktoren!
+> 🎓 Der Begriff „digitale Landwirtschaft“ umfasst auch die gesamte „Wertschöpfungskette der Landwirtschaft“, also den kompletten Weg vom Feld bis auf den Tisch. Dazu gehört die Überwachung der Qualität der Erzeugnisse während des Transports und der Verarbeitung, ebenso wie Lager- und E-Commerce-Systeme sowie sogar Apps zur Traktorenvermietung.!
 
-Diese Veränderungen ermöglichen es Landwirten, Erträge zu steigern, weniger Dünger und Pestizide zu verwenden und Wasser effizienter zu nutzen. Obwohl sie hauptsächlich in wohlhabenderen Ländern eingesetzt werden, sinken die Preise für Sensoren und andere Geräte langsam, wodurch sie auch in Entwicklungsländern zugänglicher werden.
+Diese Veränderungen ermöglichen es Landwirten, ihre Erträge zu steigern, weniger Dünger und Pestizide einzusetzen und Wasser effizienter zu nutzen. Obwohl Sensoren und andere Geräte vor allem in wohlhabenderen Ländern eingesetzt werden, sinken ihre Preise allmählich, wodurch sie auch in Entwicklungsländern leichter zugänglich werden.
 
-Einige durch digitale Landwirtschaft ermöglichte Techniken sind:
+Zu den durch die digitale Landwirtschaft ermöglichten Methoden gehören:
 
-* Temperaturmessung – Die Messung der Temperatur ermöglicht es Landwirten, das Wachstum und die Reife von Pflanzen vorherzusagen.
-* Automatische Bewässerung – Die Messung der Bodenfeuchtigkeit und das Einschalten von Bewässerungssystemen, wenn der Boden zu trocken ist, anstatt zeitgesteuerter Bewässerung. Zeitgesteuerte Bewässerung kann dazu führen, dass Pflanzen während einer heißen, trockenen Periode zu wenig Wasser erhalten oder bei Regen überbewässert werden. Durch Bewässerung nur bei Bedarf können Landwirte ihren Wasserverbrauch optimieren.
-* Schädlingsbekämpfung – Landwirte können Kameras auf automatisierten Robotern oder Drohnen verwenden, um nach Schädlingen zu suchen, und dann Pestizide nur dort anwenden, wo sie benötigt werden, wodurch die Menge an Pestiziden reduziert und das Abfließen von Pestiziden in lokale Wasserquellen minimiert wird.
+* Temperaturmessung – durch Temperaturmessungen können Landwirte das Wachstum und die Reife von Pflanzen vorhersagen.
+* Automatisierte Bewässerung – dabei wird die Bodenfeuchtigkeit gemessen und das Bewässerungssystem eingeschaltet, wenn der Boden zu trocken ist, statt nach einem festen Zeitplan zu bewässern. Eine zeitgesteuerte Bewässerung kann dazu führen, dass Pflanzen während einer heißen, trockenen Periode zu wenig oder bei Regen zu viel Wasser erhalten. Wenn Landwirte nur dann bewässern, wenn der Boden es benötigt, können sie ihren Wasserverbrauch optimieren.
+* Schädlingsbekämpfung – Landwirte können Kameras an automatisierten Robotern oder Drohnen einsetzen, um nach Schädlingen zu suchen, und dann nur dort Pestizide ausbringen, wo sie benötigt werden. So lässt sich der Pestizideinsatz verringern und der Abfluss von Pestiziden in die örtlichen Wasservorräte reduzieren.
 
-✅ Machen Sie etwas Recherche. Welche anderen Techniken werden verwendet, um die Erträge in der Landwirtschaft zu verbessern?
+✅ Recherchieren Sie. Welche anderen Methoden werden eingesetzt, um die Erträge in der Landwirtschaft zu verbessern?
 
-> 🎓 Der Begriff „Präzisionslandwirtschaft“ beschreibt das Beobachten, Messen und Reagieren auf Pflanzen auf einer Feldbasis oder sogar auf Teilen eines Feldes. Dazu gehört das Messen von Wasser-, Nährstoff- und Schädlingsniveaus und das genaue Reagieren, wie z. B. das Bewässern nur eines kleinen Teils eines Feldes.
+> 🎓 Der Begriff „Präzisionslandwirtschaft“ bezeichnet die Beobachtung, Messung und gezielte Behandlung von Pflanzen auf Ebene einzelner Felder oder sogar einzelner Feldbereiche. Dazu gehört die Messung von Wasser-, Nährstoff- und Schädlingswerten sowie eine gezielte Reaktion darauf, beispielsweise indem nur ein kleiner Teil eines Feldes bewässert wird.
 
-## Warum ist Temperatur beim Anbau wichtig?
+## Warum ist die Temperatur in der Landwirtschaft wichtig?
 
-Beim Lernen über Pflanzen wird den meisten Schülern beigebracht, dass Wasser, Licht, Kohlendioxid und Nährstoffe notwendig sind. Pflanzen benötigen jedoch auch Wärme, um zu wachsen – deshalb blühen Pflanzen im Frühling, wenn die Temperatur steigt, Schneeglöckchen oder Narzissen können aufgrund einer kurzen Wärmeperiode früh sprießen, und Gewächshäuser und Treibhäuser sind so effektiv beim Pflanzenwachstum.
+Beim Lernen über Pflanzen erfahren die meisten Schülerinnen und Schüler, dass Wasser, Licht, Kohlendioxid (CO<sub>2</sub>) und Nährstoffe unverzichtbar sind. Pflanzen brauchen außerdem Wärme zum Wachsen – deshalb blühen sie im Frühling, wenn die Temperaturen steigen, deshalb können Schneeglöckchen oder Narzissen nach einer kurzen Wärmeperiode früh sprießen, und deshalb eignen sich Warmhäuser und Gewächshäuser so gut für das Pflanzenwachstum.
 
-> 🎓 Treibhäuser und Gewächshäuser erfüllen ähnliche Aufgaben, jedoch mit einem wichtigen Unterschied. Treibhäuser werden künstlich beheizt und ermöglichen es Landwirten, die Temperaturen genauer zu kontrollieren, während Gewächshäuser auf die Sonne angewiesen sind und die einzige Kontrolle normalerweise Fenster oder andere Öffnungen sind, um Wärme abzulassen.
+> 🎓 Warmhäuser und Gewächshäuser erfüllen eine ähnliche Aufgabe, unterscheiden sich jedoch in einem wichtigen Punkt. Warmhäuser werden künstlich beheizt und ermöglichen es Landwirten, die Temperaturen genauer zu steuern. Gewächshäuser nutzen die Sonne als Wärmequelle und bieten normalerweise nur über Fenster oder andere Öffnungen die Möglichkeit, Wärme entweichen zu lassen.
 
-Pflanzen haben eine Basis- oder Mindesttemperatur, eine optimale Temperatur und eine maximale Temperatur, die alle auf den täglichen Durchschnittstemperaturen basieren.
+Pflanzen haben eine Basis- oder Mindesttemperatur, eine optimale Temperatur und eine Höchsttemperatur, die alle auf den durchschnittlichen Tagestemperaturen basieren.
 
-* Basistemperatur – Dies ist die minimale tägliche Durchschnittstemperatur, die eine Pflanze benötigt, um zu wachsen.
-* Optimale Temperatur – Dies ist die beste tägliche Durchschnittstemperatur, um das maximale Wachstum zu erzielen.
-* Maximale Temperatur – Dies ist die maximale Temperatur, die eine Pflanze aushalten kann. Darüber hinaus stellt die Pflanze ihr Wachstum ein, um Wasser zu sparen und zu überleben.
+* Basistemperatur – dies ist die minimale durchschnittliche Tagestemperatur, die eine Pflanze zum Wachsen benötigt.
+* Optimale Temperatur – dies ist die durchschnittliche Tagestemperatur, bei der das größte Wachstum erzielt wird.
+* Höchsttemperatur – dies ist die höchste Temperatur, die eine Pflanze verträgt. Wird sie überschritten, stellt die Pflanze ihr Wachstum ein, um Wasser zu sparen und am Leben zu bleiben.
 
-> 💁 Dies sind Durchschnittstemperaturen, die über die Tages- und Nachttemperaturen gemittelt werden. Pflanzen benötigen auch unterschiedliche Temperaturen tagsüber und nachts, um effizienter zu photosynthetisieren und nachts Energie zu sparen.
+> 💁 Das sind Durchschnittstemperaturen, die sich aus den Tages- und Nachttemperaturen ergeben. Außerdem benötigen Pflanzen tagsüber und nachts unterschiedliche Temperaturen, damit sie effizienter Fotosynthese betreiben und nachts Energie sparen können.
 
-Jede Pflanzenart hat unterschiedliche Werte für ihre Basis-, optimale und maximale Temperatur. Deshalb gedeihen einige Pflanzen in heißen Ländern und andere in kälteren Ländern.
+Jede Pflanzenart hat unterschiedliche Basis-, Optimal- und Höchsttemperaturen. Deshalb gedeihen manche Pflanzen in heißen Ländern und andere in kälteren Ländern.
 
-✅ Machen Sie etwas Recherche. Für Pflanzen in Ihrem Garten, Ihrer Schule oder Ihrem lokalen Park – können Sie die Basistemperatur herausfinden?
+✅ Recherchieren Sie. Finden Sie für Pflanzen in Ihrem Garten, Ihrer Schule oder einem örtlichen Park heraus, ob Sie deren Basistemperatur ermitteln können.
 
-![Ein Diagramm, das zeigt, wie die Wachstumsrate mit steigender Temperatur zunimmt und dann abnimmt, wenn die Temperatur zu hoch wird](../../../../../translated_images/de/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Ein Diagramm, in dem die Wachstumsrate mit steigender Temperatur zunimmt und anschließend bei zu hohen Temperaturen wieder abnimmt](../../../../../translated_images/de/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Das obige Diagramm zeigt ein Beispiel für ein Wachstumsraten-Temperatur-Diagramm. Bis zur Basistemperatur gibt es kein Wachstum. Die Wachstumsrate steigt bis zur optimalen Temperatur und fällt dann nach Erreichen dieses Höhepunkts ab. Bei der maximalen Temperatur stoppt das Wachstum.
+Das Diagramm oben zeigt beispielhaft die Wachstumsrate in Abhängigkeit von der Temperatur. Bis zur Basistemperatur findet kein Wachstum statt. Die Wachstumsrate steigt bis zur optimalen Temperatur an und sinkt nach Erreichen dieses Höchstwerts wieder. Bei der Höchsttemperatur kommt das Wachstum zum Stillstand.
 
-Die Form dieses Diagramms variiert je nach Pflanzenart. Einige haben steilere Abfälle über der optimalen Temperatur, andere haben langsamere Anstiege von der Basis- zur optimalen Temperatur.
+Die Form dieses Diagramms unterscheidet sich je nach Pflanzenart. Bei manchen fällt die Wachstumsrate oberhalb der optimalen Temperatur stärker ab, bei anderen steigt sie von der Basis- bis zur optimalen Temperatur langsamer an.
 
-> 💁 Damit ein Landwirt das beste Wachstum erzielen kann, muss er die drei Temperaturwerte kennen und die Form der Diagramme für die Pflanzen verstehen, die er anbaut.
+> 💁 Um das bestmögliche Wachstum zu erzielen, muss ein Landwirt die drei Temperaturwerte kennen und die Form der Diagramme für die angebauten Pflanzen verstehen.
 
-Wenn ein Landwirt die Temperatur kontrollieren kann, beispielsweise in einem kommerziellen Treibhaus, kann er die Bedingungen für seine Pflanzen optimieren. Ein kommerzielles Treibhaus, das Tomaten anbaut, wird beispielsweise tagsüber auf etwa 25°C und nachts auf 20°C eingestellt, um das schnellste Wachstum zu erzielen.
+Wenn ein Landwirt die Temperatur steuern kann, beispielsweise in einem kommerziellen Warmhaus, kann er sie für seine Pflanzen optimieren. In einem kommerziellen Warmhaus, in dem beispielsweise Tomaten angebaut werden, wird die Temperatur tagsüber auf etwa 25 °C und nachts auf 20 °C eingestellt, um das schnellste Wachstum zu erzielen.
 
-> 🍅 Durch die Kombination dieser Temperaturen mit künstlichem Licht, Düngemitteln und kontrollierten CO
-Dieser Code öffnet die CSV-Datei und fügt am Ende eine neue Zeile hinzu. Die Zeile enthält das aktuelle Datum und die Uhrzeit in einem menschenlesbaren Format, gefolgt von der Temperatur, die vom IoT-Gerät empfangen wurde. Die Daten werden im [ISO 8601-Format](https://wikipedia.org/wiki/ISO_8601) mit Zeitzone, aber ohne Mikrosekunden gespeichert.
+> 🍅 In Kombination mit künstlicher Beleuchtung, Dünger und kontrollierten CO<sub>2</sub> -Werten können kommerzielle Anbaubetriebe das ganze Jahr über Pflanzen anbauen und ernten.
 
-1. Führen Sie diesen Code wie zuvor aus und stellen Sie sicher, dass Ihr IoT-Gerät Daten sendet. Eine CSV-Datei namens `temperature.csv` wird im gleichen Ordner erstellt. Wenn Sie diese öffnen, sehen Sie Datums-/Zeitangaben und Temperaturmessungen:
+## Umgebungstemperatur messen
+
+Temperatursensoren können mit IoT-Geräten verwendet werden, um die Umgebungstemperatur zu messen.
+
+### Aufgabe – Temperatur messen
+
+Arbeiten Sie die entsprechende Anleitung durch, um mit Ihrem IoT-Gerät die Temperatur zu überwachen:
+
+* [Arduino – Wio Terminal](wio-terminal-temp.md)
+* [Einplatinencomputer – Raspberry Pi](pi-temp.md)
+* [Einplatinencomputer – virtuelles Gerät](virtual-device-temp.md)
+
+## Wachstumsgradtage
+
+Wachstumsgradtage (auch als Wachstumsgradeinheiten bekannt) sind eine Methode, das Pflanzenwachstum anhand der Temperatur zu messen. Wenn eine Pflanze ausreichend Wasser, Nährstoffe und CO<sub>2</sub>zur Verfügung hat, bestimmt die Temperatur ihre Wachstumsrate.
+
+Wachstumsgradtage, kurz GDD, werden für jeden Tag als durchschnittliche Temperatur in Celsius berechnet, die über der Basistemperatur der Pflanze liegt. Jede Pflanze benötigt eine bestimmte Anzahl an GDD, um zu wachsen, zu blühen oder Erzeugnisse hervorzubringen und eine Ernte auszubilden. Je mehr GDD pro Tag anfallen, desto schneller wächst die Pflanze.
+
+> 🇺🇸 In den USA können Wachstumsgradtage auch in Fahrenheit berechnet werden. 5 GDD<sup>C</sup> (Wachstumsgradtage in Celsius) entsprechen 9 GDD<sup>F</sup> (Wachstumsgradtagen in Fahrenheit).
+
+Die vollständige Formel für GDD ist etwas kompliziert, aber es gibt eine vereinfachte Gleichung, die häufig als gute Näherung verwendet wird:
+
+![GDD = T max + T min geteilt durch 2, davon T base abziehen](../../../../../translated_images/de/gdd-calculation.79b3660f9c5757aa.webp)
+
+* **GDD** – dies ist die Anzahl der Wachstumsgradtage
+* **T<sub>max</sub>** – dies ist die tägliche Höchsttemperatur in Grad Celsius
+* **T<sub>min</sub>** – dies ist die tägliche Mindesttemperatur in Grad Celsius
+* **T<sub>base</sub>** – dies ist die Basistemperatur der Pflanze in Grad Celsius
+
+> 💁 Es gibt Varianten, die T<sub>max</sub> über 30 °C oder T<sub>min</sub> unter T<sub>base</sub>berücksichtigen, aber diese lassen wir vorerst außer Acht.
+
+### Beispiel – Mais/Mais 🌽
+
+Je nach Sorte benötigt Mais (oder Korn) zwischen 800 und 2.700 GDD bis zur Reife. Die Basistemperatur beträgt 10 °C.
+
+Am ersten Tag oberhalb der Basistemperatur wurden folgende Temperaturen gemessen:
+
+| Messung | Temperatur °C |
+| :---------- | :-----: |
+| Höchstwert     | 16      |
+| Tiefstwert     | 12      |
+
+Setzen wir diese Zahlen in unsere Berechnung ein:
+
+* T<sub>max</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>base</sub> = 10
+
+Damit ergibt sich folgende Berechnung:
+
+![GDD = 16 + 12 geteilt durch 2, davon 10 abgezogen; das ergibt 4](../../../../../translated_images/de/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+
+Der Mais erhielt an diesem Tag 4 GDD. Angenommen, eine Maissorte benötigt bis zur Reife 800 GDD, dann benötigt sie weitere 796 GDD, um reif zu werden.
+
+✅ Recherchieren Sie. Finden Sie für Pflanzen in Ihrem Garten, Ihrer Schule oder einem örtlichen Park heraus, ob Sie die Anzahl der GDD ermitteln können, die bis zur Reife oder zur Ausbildung einer Ernte benötigt wird.
+
+## GDD anhand von Daten eines Temperatursensors berechnen
+
+Pflanzen wachsen nicht nach einem festen Zeitplan – man kann beispielsweise keinen Samen pflanzen und wissen, dass die Pflanze genau 100 Tage später Früchte tragen wird. Als Landwirt kann man stattdessen ungefähr einschätzen, wie lange eine Pflanze zum Wachsen braucht, und dann täglich überprüfen, wann die Ernte reif ist.
+
+Auf einem großen Bauernhof bedeutet dies einen erheblichen Arbeitsaufwand und birgt das Risiko, dass der Landwirt unerwartet früh erntereife Pflanzen übersieht. Durch die Messung der Temperaturen kann der Landwirt die von einer Pflanze erhaltenen GDD berechnen und muss daher erst dann genauer nachsehen, wenn die Reifezeit näher rückt.
+
+Indem ein Landwirt mit einem IoT-Gerät Temperaturdaten erfasst, kann er automatisch benachrichtigt werden, wenn Pflanzen kurz vor der Reife stehen. Eine typische Architektur dafür sieht vor, dass die IoT-Geräte die Temperatur messen und diese Telemetriedaten über das Internet mithilfe eines Protokolls wie MQTT veröffentlichen. Servercode empfängt diese Daten dann und speichert sie an einem geeigneten Ort, beispielsweise in einer Datenbank. So lassen sich die Daten später analysieren, etwa mit einem nächtlichen Prozess, der die GDD für den jeweiligen Tag berechnet, die GDD für jede Kultur bis dahin aufsummiert und eine Benachrichtigung sendet, wenn eine Pflanze kurz vor der Reife steht.
+
+![Telemetriedaten werden an einen Server gesendet und anschließend in einer Datenbank gespeichert](../../../../../translated_images/de/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+
+Der Servercode kann die Daten auch ergänzen. So kann das IoT-Gerät beispielsweise eine Kennung veröffentlichen, die angibt, um welches Gerät es sich handelt. Der Servercode kann diese Kennung verwenden, um den Standort des Geräts und die von ihm überwachten Kulturen zu ermitteln. Außerdem kann er grundlegende Daten wie die aktuelle Uhrzeit hinzufügen, da manche IoT-Geräte nicht über die erforderliche Hardware verfügen, um die genaue Uhrzeit zu erfassen, oder zusätzlichen Code benötigen, um die aktuelle Uhrzeit über das Internet abzurufen.
+
+✅ Warum könnten verschiedene Felder deiner Meinung nach unterschiedliche Temperaturen haben?
+
+### Aufgabe – Temperaturdaten veröffentlichen
+
+Arbeiten Sie die entsprechende Anleitung durch, um mit Ihrem IoT-Gerät Temperaturdaten über MQTT zu veröffentlichen, damit sie später analysiert werden können:
+
+* [Arduino – Wio Terminal](wio-terminal-temp-publish.md)
+* [Einplatinencomputer – Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-temp-publish.md)
+
+### Aufgabe – Temperaturdaten erfassen und speichern
+
+Sobald das IoT-Gerät Telemetriedaten veröffentlicht, kann der Servercode so geschrieben werden, dass er diese Daten abonniert und speichert. Statt sie in einer Datenbank zu speichern, speichert der Servercode sie in einer Datei mit durch Kommas getrennten Werten (CSV) Datei. CSV-Dateien speichern Daten zeilenweise als Text, wobei die einzelnen Werte durch Kommas und die Datensätze durch Zeilenumbrüche getrennt werden. Sie sind eine praktische, menschenlesbare und weit verbreitete Möglichkeit, Daten in einer Datei zu speichern.
+
+Die CSV-Datei enthält zwei Spalten: *Datum* und *Temperatur*. Die *Datum* -Spalte enthält das aktuelle Datum und die Uhrzeit, zu der die Nachricht beim Server eingegangen ist. Die *Temperatur* stammt aus der Telemetrienachricht.
+
+1. Wiederholen Sie die Schritte aus Lektion 4, um Servercode zu erstellen, der Telemetriedaten abonniert. Sie müssen keinen Code zum Veröffentlichen von Befehlen hinzufügen.
+
+    Gehen Sie dazu wie folgt vor:
+
+    * Konfigurieren und aktivieren Sie eine virtuelle Python-Umgebung
+
+    * Installieren Sie das pip-Paket paho-mqtt
+
+    * Schreiben Sie den Code, der MQTT-Nachrichten abruft, die zum Telemetrie-Thema veröffentlicht werden
+
+      > ⚠️ Bei Bedarf finden Sie in [der Anleitung aus Lektion 4 Informationen zum Erstellen einer Python-App, die Telemetriedaten empfängt](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+
+    Benennen Sie den Ordner für dieses Projekt `temperature-sensor-server`.
+
+1. Stellen Sie sicher, dass `client_name` dieses Projekt widerspiegelt:
+
+    ```cpp
+    client_name = id + 'temperature_sensor_server'
+    ```
+
+1. Fügen Sie die folgenden Imports am Anfang der Datei unterhalb der vorhandenen Imports ein:
+
+    ```python
+    from os import path
+    import csv
+    from datetime import datetime
+    ```
+
+    Damit werden eine Bibliothek zum Lesen von Dateien, eine Bibliothek für die Arbeit mit CSV-Dateien und eine Bibliothek für Datums- und Zeitangaben importiert.
+
+1. Fügen Sie den folgenden Code vor der `handle_telemetry` Funktion ein:
+
+    ```python
+    temperature_file_name = 'temperature.csv'
+    fieldnames = ['date', 'temperature']
+    
+    if not path.exists(temperature_file_name):
+        with open(temperature_file_name, mode='w') as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+            writer.writeheader()
+    ```
+
+    Mit diesem Code werden Konstanten für den Namen der zu schreibenden Datei und für die Namen der Spaltenüberschriften der CSV-Datei deklariert. Die erste Zeile einer CSV-Datei enthält üblicherweise die durch Kommas getrennten Spaltenüberschriften.
+
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
+
+1. Füge den folgenden Code am Ende der `handle_telemetry` Funktion hinzu:
+
+    ```python
+    with open(temperature_file_name, mode='a') as temperature_file:        
+        temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
+        temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
+    ```
+
+    Dieser Code öffnet die CSV-Datei und hängt dann eine neue Zeile an. Die Zeile enthält das aktuelle Datum und die aktuelle Uhrzeit in einem für Menschen lesbaren Format, gefolgt von der vom IoT-Gerät empfangenen Temperatur. Die Daten werden im [ISO-8601-Format](https://wikipedia.org/wiki/ISO_8601) mit Zeitzone, aber ohne Mikrosekunden gespeichert.
+
+1. Führe diesen Code wie zuvor aus und stelle sicher, dass dein IoT-Gerät Daten sendet. Eine CSV-Datei namens `temperature.csv` wird im selben Ordner erstellt. Wenn du sie öffnest, siehst du das Datum/und die Uhrzeiten sowie die Temperaturmessungen:
 
     ```output
     date,temperature
@@ -78,59 +216,62 @@ Dieser Code öffnet die CSV-Datei und fügt am Ende eine neue Zeile hinzu. Die Z
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Lassen Sie diesen Code eine Weile laufen, um Daten zu erfassen. Idealerweise sollten Sie ihn einen ganzen Tag lang ausführen, um genügend Daten für die GDD-Berechnungen zu sammeln.
+1. Führe diesen Code eine Weile aus, um Daten zu erfassen. Idealerweise solltest du ihn einen ganzen Tag lang ausführen, um genügend Daten für die GDD-Berechnungen zu sammeln.
 
+    > 💁 Wenn du das virtuelle IoT-Gerät verwendest, aktiviere das Kontrollkästchen „Zufällig“ und lege einen Bereich fest, damit nicht jedes Mal dieselbe Temperatur zurückgegeben wird.
+    ![Aktiviere das Kontrollkästchen „Zufällig“ und lege einen Bereich fest](../../../../../translated_images/de/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Wenn du das einen ganzen Tag lang ausführen möchtest, musst du sicherstellen, dass der Computer, auf dem dein Servercode läuft, nicht in den Ruhezustand wechselt. Ändere dazu entweder die Energieeinstellungen oder führe etwas wie [dieses Python-Skript aus, das das System wach hält](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Wenn Sie ein virtuelles IoT-Gerät verwenden, aktivieren Sie das Kontrollkästchen "Zufällig" und legen Sie einen Bereich fest, um zu vermeiden, dass bei jeder Rückgabe des Temperaturwerts immer die gleiche Temperatur angezeigt wird.
-    ![Aktivieren Sie das Kontrollkästchen "Zufällig" und legen Sie einen Bereich fest](../../../../../translated_images/de/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> 💁 Diesen Code findest du im Ordner [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
 
-    > 💁 Wenn Sie dies einen ganzen Tag lang ausführen möchten, müssen Sie sicherstellen, dass der Computer, auf dem Ihr Servercode läuft, nicht in den Energiesparmodus wechselt. Ändern Sie dazu entweder Ihre Energieeinstellungen oder führen Sie etwas wie [dieses Python-Skript zum Aktivhalten des Systems](https://github.com/jaqsparow/keep-system-active) aus.
-    
-> 💁 Sie finden diesen Code im Ordner [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server).
+### Aufgabe – GDD anhand der gespeicherten Daten berechnen
 
-### Aufgabe - GDD mit den gespeicherten Daten berechnen
+Sobald der Server Temperaturdaten erfasst hat, lässt sich der GDD-Wert für eine Pflanze berechnen.
 
-Sobald der Server Temperaturdaten erfasst hat, kann die GDD für eine Pflanze berechnet werden.
+So gehst du dabei manuell vor:
 
-Die Schritte, um dies manuell zu tun, sind:
+1. Ermittle die Basistemperatur der Pflanze. Bei Erdbeeren beträgt die Basistemperatur beispielsweise 10 °C.
 
-1. Finden Sie die Basistemperatur für die Pflanze. Zum Beispiel beträgt die Basistemperatur für Erdbeeren 10°C.
+1. Ermittle anhand der `temperature.csv`die höchste und niedrigste Temperatur des Tages
 
-1. Finden Sie in der `temperature.csv` die höchsten und niedrigsten Temperaturen des Tages.
+1. Berechne den GDD-Wert mithilfe der zuvor angegebenen Formel
 
-1. Verwenden Sie die zuvor gegebene GDD-Berechnung, um die GDD zu berechnen.
+Wenn die Höchsttemperatur des Tages beispielsweise 25 °C und die Tiefsttemperatur 12 °C beträgt:
 
-Zum Beispiel, wenn die höchste Temperatur des Tages 25°C und die niedrigste 12°C beträgt:
-
-![GDD = 25 + 12 geteilt durch 2, dann 10 vom Ergebnis abziehen, ergibt 8.5](../../../../../translated_images/de/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = (25 + 12) geteilt durch 2, anschließend 10 vom Ergebnis abziehen; das ergibt 8,5](../../../../../translated_images/de/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Daher haben die Erdbeeren **8.5** GDD erhalten. Erdbeeren benötigen etwa 250 GDD, um Früchte zu tragen, also dauert es noch eine Weile.
+Die Erdbeeren haben also **8.5** GDD erhalten. Erdbeeren benötigen etwa 250 GDD, um Früchte zu tragen – bis dahin dauert es also noch eine Weile.
 
 ---
 
 ## 🚀 Herausforderung
 
-Pflanzen brauchen mehr als nur Wärme, um zu wachsen. Was wird noch benötigt?
+Pflanzen benötigen zum Wachsen mehr als nur Wärme. Was brauchen sie noch?
 
-Finden Sie heraus, ob es Sensoren gibt, die diese messen können. Was ist mit Aktoren, um diese Werte zu steuern? Wie würden Sie ein oder mehrere IoT-Geräte zusammenstellen, um das Pflanzenwachstum zu optimieren?
+Finde heraus, ob es Sensoren gibt, mit denen sich diese Faktoren messen lassen. Gibt es auch Aktoren, mit denen sich diese Werte steuern lassen? Wie würdest du ein oder mehrere IoT-Geräte zusammenstellen, um das Pflanzenwachstum zu optimieren?
 
-## Quiz nach der Vorlesung
+## Quiz nach der Lektion
 
-[Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
+[Quiz nach der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Rückblick & Selbststudium
+## Rückblick und Selbststudium
 
-* Lesen Sie mehr über digitale Landwirtschaft auf der [Wikipedia-Seite zur digitalen Landwirtschaft](https://wikipedia.org/wiki/Digital_agriculture). Lesen Sie auch mehr über Präzisionslandwirtschaft auf der [Wikipedia-Seite zur Präzisionslandwirtschaft](https://wikipedia.org/wiki/Precision_agriculture).
-* Die vollständige Berechnung der Wachstumsgradtage ist komplizierter als die hier gegebene vereinfachte Version. Lesen Sie mehr über die komplexere Gleichung und wie man mit Temperaturen unterhalb der Basislinie umgeht auf der [Wikipedia-Seite zu Wachstumsgradtagen](https://wikipedia.org/wiki/Growing_degree-day).
-* Lebensmittel könnten in Zukunft knapp werden, wenn wir weiterhin die gleichen Methoden in der Landwirtschaft verwenden. Erfahren Sie mehr über High-Tech-Landwirtschaftstechniken in diesem [Hi-Tech Farms of Future Video auf YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Lies mehr über digitale Landwirtschaft auf der [Wikipedia-Seite zur digitalen Landwirtschaft](https://wikipedia.org/wiki/Digital_agriculture). Lies auch mehr über Präzisionslandwirtschaft auf der [Wikipedia-Seite zur Präzisionslandwirtschaft](https://wikipedia.org/wiki/Precision_agriculture).
+* Die vollständige Berechnung der Growing Degree Days ist komplizierter als die hier vorgestellte vereinfachte Berechnung. Auf der [Wikipedia-Seite zu Growing Degree Days](https://wikipedia.org/wiki/Growing_degree-day).
+* erfährst du mehr über die kompliziertere Gleichung und den Umgang mit Temperaturen unterhalb des Basiswerts. [Auch bei den heutigen Anbaumethoden könnte es in Zukunft zu Nahrungsmittelknappheit kommen. In diesem](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
-## Aufgabe
+## YouTube-Video über die Hightech-Farmen der Zukunft
 
-[Visualisieren Sie GDD-Daten mit einem Jupyter Notebook](assignment.md)
+[Visualisiere GDD-Daten mit einem Jupyter Notebook](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
-# Οδηγός Αντιμετώπισης Προβλημάτων Raspberry Pi
+# Οδηγός αντιμετώπισης προβλημάτων Raspberry Pi
 
-Αυτός ο οδηγός παρέχει λύσεις για κοινά προβλήματα που αντιμετωπίζονται κατά την εκτέλεση έργων IoT σε συσκευές Raspberry Pi.  
-Έχει σχεδιαστεί για αρχάριους που ακολουθούν το πρόγραμμα σπουδών IoT-For-Beginners, αλλά είναι επίσης χρήσιμος για γενική ανάπτυξη Pi.
+Αυτός ο οδηγός παρέχει λύσεις σε συνηθισμένα προβλήματα που προκύπτουν κατά την εκτέλεση έργων IoT σε συσκευές Raspberry Pi.  
+Έχει σχεδιαστεί για αρχάριους που ακολουθούν το πρόγραμμα σπουδών IoT-For-Beginners, αλλά είναι επίσης χρήσιμος για γενική ανάπτυξη εφαρμογών σε Pi.
 
 ---
 
-## 1. Σφάλματα Εγκατάστασης & Εξαρτήσεων
+## 1. Σφάλματα εγκατάστασης και εξαρτήσεων
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Αυτό συμβαίνει όταν οι απαιτούμενοι Python modules δεν είναι εγκατεστημένοι.
+Αυτό συμβαίνει όταν δεν έχουν εγκατασταθεί οι απαιτούμενες μονάδες Python.
 
-**Επιδιόρθωση**
+**Επιδιόρθωση:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Αδυναμία εκτέλεσης σεναρίων λόγω έλλειψης δικαιωμάτων
+Συχνά προκαλείται από την πρόσβαση σε GPIO, I2C ή υλικό συστήματος χωρίς αυξημένα δικαιώματα.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Γρήγορη λύση:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Προτεινόμενη λύση (αποφεύγει τη χρήση `sudo` κάθε φορά):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / Το SPI δεν λειτουργεί
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Προσθέστε τον χρήστη στην ομάδα GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / Οι συσκευές SPI δεν εντοπίζονται
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Ενεργοποιήστε τις διεπαφές:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Επιλογές διεπαφών**
+   
+   → **Ενεργοποίηση I2C** / **Ενεργοποίηση SPI**
+2. Ελέγξτε αν εμφανίζεται η συσκευή I2C:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Κάμερα / Προβλήματα βίντεο
+❗ Η κάμερα δεν εντοπίζεται ή δεν ξεκινά
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Ενεργοποιήστε τη διεπαφή της κάμερας:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Επιλογές διεπαφών** → **Κάμερα** → **Ενεργοποίηση**
+2. Επανεκκινήστε το σύστημα:
+   ```bash
+   sudo reboot
+   ```
+3. Ελέγξτε αν είναι ορατή η κάμερα:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Προβλήματα συνδεσιμότητας
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Πρόβλημα                          | Επιδιόρθωση                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Άρνηση σύνδεσης SSH           | `sudo raspi-config → Interface Options → SSH` |
+| Η συσκευή δεν εμφανίζεται στο δίκτυο    | Ελέγξτε τη διεύθυνση IP με: `hostname -I`                 |
+| Αργό Wi-Fi / ασταθής σύνδεση | Προτιμήστε τη ζώνη 2,4 GHz και ενημερώστε το λειτουργικό σύστημα                |
+| Αδυναμία πρόσβασης στο Pi χωρίς οθόνη και πληκτρολόγιο     | Προσθέστε `ssh` ως αρχείο στο διαμέρισμα εκκίνησης              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Προβλήματα απόδοσης
 
-Close unused applications
+### ❗ Το Raspberry Pi λειτουργεί αργά / με καθυστερήσεις
 
-Reduce background services
+Κλείστε τις εφαρμογές που δεν χρησιμοποιείτε
 
-Use Lite OS if no desktop needed
+Μειώστε τις υπηρεσίες παρασκηνίου
 
-Ensure sufficient power supply (5V/3A or better)
+Χρησιμοποιήστε το Lite OS αν δεν χρειάζεστε γραφικό περιβάλλον
 
-Check CPU load:
-top
-htop
+Βεβαιωθείτε ότι το τροφοδοτικό παρέχει επαρκή ισχύ (5V/3A ή περισσότερο)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Ελέγξτε τη χρήση της CPU / τη χρήση της μνήμης:** 
+  ```bash
+  top
+  htop
+  ```
+* **Προβλήματα αποθήκευσης:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Αποποίηση Ευθύνης**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης AI [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που επιδιώκουμε την ακρίβεια, παρακαλούμε να γνωρίζετε ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική μετάφραση από ανθρώπινο μεταφραστή. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,191 +1,193 @@
 # Yhdistä laitteesi Internetiin
 
-![Tämän oppitunnin sketchnote-yhteenveto](../../../../../translated_images/fi/lesson-4.7344e074ea68fa54.webp)
+![Tämän oppitunnin kuvallinen yhteenveto](../../../../../translated_images/fi/lesson-4.7344e074ea68fa54.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Kuvallisen muistiinpanon teki [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi sen suurempana.
 
-Tämä oppitunti oli osa [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) [Microsoft Reactorilta](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti koostui kahdesta videosta: tunnin mittaisesta oppitunnista ja tunnin mittaisesta toimistotunnista, jossa syvennyttiin oppitunnin osiin ja vastattiin kysymyksiin.
+Tämä oppitunti pidettiin osana [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) — [Microsoft Reactorin](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti koostui kahdesta videosta: tunnin mittaisesta oppitunnista ja tunnin mittaisesta vastaanottoajasta, jossa perehdyttiin oppitunnin aiheisiin tarkemmin ja vastattiin kysymyksiin.
 
 [![Oppitunti 4: Yhdistä laitteesi Internetiin](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![Oppitunti 4: Yhdistä laitteesi Internetiin - Toimistotunti](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![Oppitunti 4: Yhdistä laitteesi Internetiin – vastaanottoaika](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
-> 🎥 Klikkaa yllä olevia kuvia katsoaksesi videot
+> 🎥 Katso videot klikkaamalla yllä olevia kuvia
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
 
 ## Johdanto
 
-IoT:n **I** tarkoittaa **Internet**iä – pilviyhteyksiä ja palveluita, jotka mahdollistavat monia IoT-laitteiden ominaisuuksia, kuten antureiden keräämien mittausten vastaanottamisen ja viestien lähettämisen toimilaitteiden ohjaamiseksi. IoT-laitteet yhdistyvät tyypillisesti yhteen pilvipalveluun käyttäen standardoitua viestintäprotokollaa, ja tämä palvelu yhdistyy muuhun IoT-sovellukseesi, kuten tekoälypalveluihin, jotka tekevät älykkäitä päätöksiä datan perusteella, tai verkkosovelluksiin ohjausta tai raportointia varten.
+IoT:n **I** tarkoittaa sanaa **Internet** – pilviyhteyttä ja -palveluita, jotka mahdollistavat monet IoT-laitteiden ominaisuudet: ne keräävät mittaustietoja laitteeseen liitetyistä antureista ja lähettävät viestejä toimilaitteiden ohjaamiseksi. IoT-laitteet muodostavat yleensä yhteyden yhteen pilvipalveluun tavallisen tietoliikenneprotokollan avulla. Palvelu puolestaan on yhteydessä IoT-sovelluksen muihin osiin, kuten tekoälypalveluihin, jotka tekevät datan perusteella älykkäitä päätöksiä, ja verkkosovelluksiin ohjausta tai raportointia varten.
 
-> 🎓 Antureiden keräämää ja pilveen lähetettyä dataa kutsutaan telemetriaksi.
+> 🎓 Antureista kerättyä ja pilveen lähetettyä dataa kutsutaan telemetriaksi.
 
-IoT-laitteet voivat vastaanottaa viestejä pilvestä. Usein viestit sisältävät komentoja – ohjeita suorittaa toiminto joko sisäisesti (kuten uudelleenkäynnistys tai laiteohjelmiston päivitys) tai toimilaitteen avulla (kuten valon sytyttäminen).
+IoT-laitteet voivat vastaanottaa viestejä pilvestä. Viestit sisältävät usein komentoja eli toimintaohjeita, jotka suoritetaan joko laitteen sisällä (esimerkiksi uudelleenkäynnistys tai laiteohjelmiston päivitys)tai toimilaitteen avulla (esimerkiksi valon sytyttäminen).
 
-Tässä oppitunnissa esitellään joitakin viestintäprotokollia, joita IoT-laitteet voivat käyttää pilveen yhdistämiseen, sekä datatyyppejä, joita ne voivat lähettää tai vastaanottaa. Pääset myös käytännössä kokeilemaan näitä, lisäten internet-ohjauksen yövaloon ja siirtäen LED-ohjauslogiikan paikallisesti pyörivään "palvelin"-koodiin.
+Tässä oppitunnissa esitellään joitakin tietoliikenneprotokollia, joita IoT-laitteet voivat käyttää yhteyden muodostamiseen pilveen, sekä datatyyppejä, joita ne voivat lähettää tai vastaanottaa. Pääset myös kokeilemaan niitä käytännössä: lisäät yövaloon Internet-ohjauksen ja siirrät LEDin ohjauslogiikan paikallisesti suoritettavaan palvelinkoodiin.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-* [Viestintäprotokollat](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Message Queueing Telemetry Transport (MQTT)](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Telemetria](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Komennot](../../../../../1-getting-started/lessons/4-connect-internet)
+* [Tietoliikenneprotokollat](#communication-protocols)
+* [Message Queueing Telemetry Transport (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [Telemetria](#telemetry)
+* [Komennot](#commands)
 
-## Viestintäprotokollat
+## Tietoliikenneprotokollat
 
-IoT-laitteiden ja Internetin väliseen viestintään on useita suosittuja protokollia. Suosituimmat perustuvat julkaisu/tilaus-malliin jonkinlaisen välittäjän kautta. IoT-laitteet yhdistyvät välittäjään ja julkaisevat telemetriaa sekä tilaavat komentoja. Pilvipalvelut yhdistyvät myös välittäjään, tilaavat kaikki telemetriaviestit ja julkaisevat komentoja joko tiettyihin laitteisiin tai laitejoukkoihin.
+IoT-laitteet käyttävät Internetin kanssa viestimiseen useita suosittuja tietoliikenneprotokollia. Suosituimmat perustuvat julkaisu/tilausviestintään jonkinlaisen välittäjän kautta. IoT-laitteet muodostavat yhteyden välittäjään, julkaisevat telemetriatietoja ja tilaavat komentoja. Pilvipalvelut muodostavat myös yhteyden välittäjään, tilaavat kaikki telemetriaviestit ja julkaisevat komentoja joko tietyille laitteille tai laiteryhmille.
 
-![IoT-laitteet yhdistyvät välittäjään, julkaisevat telemetriaa ja tilaavat komentoja. Pilvipalvelut yhdistyvät välittäjään, tilaavat kaikki telemetriat ja lähettävät komentoja tiettyihin laitteisiin.](../../../../../translated_images/fi/pub-sub.7c7ed43fe9fd15d4.webp)
+![IoT-laitteet muodostavat yhteyden välittäjään, julkaisevat telemetriatietoja ja tilaavat komentoja. Pilvipalvelut muodostavat yhteyden välittäjään, tilaavat kaikki telemetriatiedot ja lähettävät komentoja tietyille laitteille.](../../../../../translated_images/fi/pub-sub.7c7ed43fe9fd15d4.webp)
 
-MQTT on suosituin viestintäprotokolla IoT-laitteille, ja se käsitellään tässä oppitunnissa. Muita protokollia ovat AMQP ja HTTP/HTTPS.
+MQTT on IoT-laitteiden suosituin tietoliikenneprotokolla, ja sitä käsitellään tässä oppitunnissa. Muita protokollia ovat AMQP ja HTTP/HTTPS.
 
 ## Message Queueing Telemetry Transport (MQTT)
 
-[MQTT](http://mqtt.org) on kevyt, avoin standardi viestintäprotokolla, joka voi lähettää viestejä laitteiden välillä. Se suunniteltiin vuonna 1999 öljyputkien valvontaan, ja IBM julkaisi sen avoimena standardina 15 vuotta myöhemmin.
+[MQTT](http://mqtt.org) on kevyt, avoin viestintäprotokolla, jolla voidaan lähettää viestejä laitteiden välillä. Se suunniteltiin vuonna 1999 öljyputkien valvontaan, ja IBM julkaisi sen avoimena standardina 15 vuotta myöhemmin.
 
-MQTT:ssä on yksi välittäjä ja useita asiakkaita. Kaikki asiakkaat yhdistyvät välittäjään, ja välittäjä ohjaa viestit oikeille asiakkaille. Viestit ohjataan nimettyjen aiheiden avulla, eikä niitä lähetetä suoraan yksittäiselle asiakkaalle. Asiakas voi julkaista aiheeseen, ja kaikki asiakkaat, jotka tilaavat kyseisen aiheen, saavat viestin.
+MQTT:ssä on yksi välittäjä ja useita asiakkaita. Kaikki asiakkaat muodostavat yhteyden välittäjään, joka reitittää viestit oikeille asiakkaille. Viestit reititetään nimettyjen aiheiden avulla sen sijaan, että ne lähetettäisiin suoraan yksittäiselle asiakkaalle. Asiakas voi julkaista viestin aiheeseen, ja kaikki kyseisen aiheen tilanneet asiakkaat vastaanottavat viestin.
 
-![IoT-laite julkaisee telemetriaa /telemetry-aiheessa, ja pilvipalvelu tilaa kyseisen aiheen](../../../../../translated_images/fi/mqtt.cbf7f21d9adc3e17.webp)
+![IoT-laite julkaisee telemetriatietoja aiheeseen /telemetry ja pilvipalvelu tilaa kyseisen aiheen](../../../../../translated_images/fi/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Tee tutkimusta. Jos sinulla on paljon IoT-laitteita, miten voit varmistaa, että MQTT-välittäjäsi pystyy käsittelemään kaikki viestit?
+✅ Selvitä asiaa: Jos IoT-laitteita on paljon, miten voit varmistaa, että MQTT-välittäjäsi pystyy käsittelemään kaikki viestit?
 
 ### Yhdistä IoT-laitteesi MQTT:hen
 
-Ensimmäinen askel yövalon internet-ohjauksen lisäämisessä on sen yhdistäminen MQTT-välittäjään.
+Yövalon Internet-ohjauksen lisääminen alkaa sen yhdistämisestä MQTT-välittäjään.
 
 #### Tehtävä
 
 Yhdistä laitteesi MQTT-välittäjään.
 
-Tässä oppitunnin osassa yhdistät IoT-yövalosi internetiin, jotta sitä voidaan ohjata etänä. Myöhemmin tässä oppitunnissa IoT-laitteesi lähettää telemetriaviestin MQTT:n kautta julkiseen MQTT-välittäjään, jossa se vastaanotetaan palvelinkoodilla, jonka kirjoitat. Tämä koodi tarkistaa valotason ja lähettää komento-viestin takaisin laitteelle, kehottaen sitä sytyttämään tai sammuttamaan LEDin.
+Tässä oppitunnin osassa yhdistät IoT-yövalosi Internetiin, jotta sitä voidaan ohjata etänä. Myöhemmin oppitunnissa IoT-laitteesi lähettää MQTT:n kautta valon määrää koskevan telemetriaviestin julkiseen MQTT-välittäjään. Kirjoittamasi palvelinkoodi vastaanottaa viestin, tarkistaa valon määrän ja lähettää laitteelle komentoviestin, joka käskee sytyttää tai sammuttaa LEDin.
 
-Todellisessa käyttötilanteessa tällainen järjestely voisi kerätä dataa useista valotunnistimista ennen kuin päätetään sytyttää valot paikassa, jossa on paljon valoja, kuten stadionilla. Tämä voisi estää valojen sytyttämisen, jos vain yksi tunnistin on pilvien tai linnun peitossa, mutta muut tunnistimet havaitsevat riittävästi valoa.
+Tällaista järjestelyä voitaisiin käyttää esimerkiksi keräämään tietoja useista valoantureista ennen valojen sytyttämistä paikassa, jossa on paljon valoja, kuten stadionilla. Näin valoja ei sytytettäisi, jos pilvi tai lintu peittäisi vain yhden anturin mutta muut anturit havaitsisivat riittävästi valoa.
 
-✅ Mitkä muut tilanteet vaatisivat datan arviointia useista tunnistimista ennen komentojen lähettämistä?
+✅ Millaisissa muissa tilanteissa useiden antureiden tietoja pitäisi arvioida ennen komentojen lähettämistä?
 
-Sen sijaan, että käsittelisit MQTT-välittäjän asettamisen monimutkaisuuksia osana tätä tehtävää, voit käyttää julkista testipalvelinta, joka käyttää [Eclipse Mosquittoa](https://www.mosquitto.org), avointa MQTT-välittäjää. Tämä testivälittäjä on julkisesti saatavilla osoitteessa [test.mosquitto.org](https://test.mosquitto.org), eikä vaadi tilin luomista, mikä tekee siitä erinomaisen työkalun MQTT-asiakkaiden ja -palvelimien testaamiseen.
+Tässä tehtävässä sinun ei tarvitse selvittää MQTT-välittäjän käyttöönoton monimutkaisuuksia, vaan voit käyttää julkista testipalvelinta, jossa toimii [Eclipse Mosquitto](https://www.mosquitto.org), avoimen lähdekoodin MQTT-välittäjä. Tämä testivälittäjä on julkisesti saatavilla osoitteessa [test.mosquitto.org](https://test.mosquitto.org), eikä sen käyttöön tarvita tiliä. Se on siis erinomainen työkalu MQTT-asiakkaiden ja -palvelinten testaamiseen.
 
-> 💁 Tämä testivälittäjä on julkinen ja ei-suojattu. Kuka tahansa voi kuunnella, mitä julkaiset, joten sitä ei pitäisi käyttää yksityistä dataa sisältävien viestien kanssa.
+> 💁 Tämä testivälittäjä on julkinen eikä suojattu. Kuka tahansa voi kuunnella julkaisemiasi viestejä, joten älä käytä sitä sellaisten tietojen kanssa, jotka on pidettävä yksityisinä.
 
-![Tehtävän vuokaavio, jossa valotasoja luetaan ja tarkistetaan, ja LEDiä ohjataan](../../../../../translated_images/fi/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![Tehtävän vuokaavio, jossa luetaan ja tarkistetaan valon määrä ja ohjataan LEDiä](../../../../../translated_images/fi/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-Seuraa alla olevaa ohjetta yhdistääksesi laitteesi MQTT-välittäjään:
+Yhdistä laitteesi MQTT-välittäjään noudattamalla alla olevaa sopivaa ohjetta:
 
-* [Arduino - Wio Terminal](wio-terminal-mqtt.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalinen IoT-laite](single-board-computer-mqtt.md)
+* [Arduino – Wio Terminal](wio-terminal-mqtt.md)
+* [Yksikorttitietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-mqtt.md)
 
-### Syvällisempi katsaus MQTT:hen
+### Syväsukellus MQTT:hen
 
-Aiheilla voi olla hierarkia, ja asiakkaat voivat tilata hierarkian eri tasoja käyttämällä jokerimerkkejä. Esimerkiksi voit lähettää lämpötilatelemetriaa `/telemetry/temperature`-aiheeseen ja kosteustelemetriaa `/telemetry/humidity`-aiheeseen, ja pilvisovelluksessasi tilata `/telemetry/*`-aiheen vastaanottaaksesi sekä lämpötila- että kosteustelemetriaviestit.
+Aiheilla voi olla hierarkia, jonka eri tasoja asiakkaat voivat tilata jokerimerkkien avulla. Voit esimerkiksi lähettää lämpötilan telemetriaviestejä aiheeseen `/telemetry/temperature` ja kosteusviestejä aiheeseen `/telemetry/humidity` ja tilata pilvisovelluksessasi aiheen `/telemetry/*` saadaksesi sekä lämpötila- että kosteustelemetriaviestit.
 
-Viestit voidaan lähettää palvelutason (QoS) kanssa, joka määrittää viestin vastaanottamisen takuun.
+Viestin toimitukselle voidaan määrittää palvelun laatutaso (QoS), joka määrittää, miten varmasti viestin perillemeno taataan.
 
-* Korkeintaan kerran – viesti lähetetään vain kerran, eikä asiakas ja välittäjä tee lisätoimenpiteitä toimituksen vahvistamiseksi (lähetä ja unohda).
-* Vähintään kerran – viestiä yritetään lähettää useita kertoja, kunnes vahvistus vastaanotetaan (vahvistettu toimitus).
-* Täsmälleen kerran – lähettäjä ja vastaanottaja suorittavat kaksitasoisen käsittelyn varmistaakseen, että vain yksi kopio viestistä vastaanotetaan (varmistettu toimitus).
+* Korkeintaan kerran – viesti lähetetään vain kerran, eikä asiakas tai välittäjä tee mitään ylimääräistä toimituksen vahvistamiseksi (lähetä ja unohda).
+* Vähintään kerran – lähettäjä yrittää lähettää viestin uudelleen useita kertoja, kunnes vastaanotto kuitataan (vahvistettu toimitus).
+* Täsmälleen kerran – lähettäjä ja vastaanottaja suorittavat kaksivaiheisen kättelyn varmistaakseen, että viesti vastaanotetaan vain kerran (varmistettu toimitus).
 
-✅ Mitkä tilanteet saattaisivat vaatia varmistettua toimitusviestiä verrattuna lähetä ja unohda -viestiin?
+✅ Millaisessa tilanteessa tarvittaisiin varmistettu toimitus lähetä ja unohda -toimituksen sijaan?
 
-Vaikka nimi on Message Queueing (MQTT:n alkukirjaimet), se ei itse asiassa tue viestijonoja. Tämä tarkoittaa, että jos asiakas katkaisee yhteyden ja yhdistää uudelleen, se ei saa viestejä, jotka lähetettiin katkoksen aikana, paitsi ne viestit, jotka se oli jo aloittanut käsittelemään QoS-prosessin avulla. Viesteillä voi olla säilytysmerkki asetettuna. Jos tämä on asetettu, MQTT-välittäjä tallentaa viimeisen viestin, joka on lähetetty aiheeseen tämän merkin kanssa, ja lähettää sen kaikille asiakkaille, jotka myöhemmin tilaavat aiheen. Näin asiakkaat saavat aina viimeisimmän viestin.
+Vaikka nimessä on sanat Message Queueing (MQTT:n nimen alkuperä), se ei itse asiassa tue viestijonoja. Jos asiakas katkaisee yhteyden ja muodostaa sen myöhemmin uudelleen, se ei siis saa yhteyden katkon aikana lähetettyjä viestejä. Poikkeuksena ovat viestit, joiden käsittelyn se oli jo aloittanut QoS-prosessin avulla. Viesteille voi asettaa säilytysmerkinnän. Jos merkintä on asetettu, MQTT-välittäjä tallentaa viimeisen kyseiseen aiheeseen lähetetyn viestin, jossa merkintä on käytössä, ja lähettää sen myöhemmin aiheeseen liittyville asiakkaille. Näin asiakkaat saavat aina uusimman viestin.
 
-MQTT tukee myös keep alive -toimintoa, joka tarkistaa, onko yhteys edelleen aktiivinen pitkien viestivälien aikana.
+MQTT tukee myös keep alive -toimintoa, joka tarkistaa, onko yhteys edelleen aktiivinen viestien pitkien lähetysvälien aikana.
 
-> 🦟 [Mosquitto Eclipse Foundationilta](https://mosquitto.org) tarjoaa ilmaisen MQTT-välittäjän, jonka voit itse ajaa kokeillaksesi MQTT:tä, sekä julkisen MQTT-välittäjän, jota voit käyttää koodisi testaamiseen, osoitteessa [test.mosquitto.org](https://test.mosquitto.org).
+> 🦟 [Eclipse Foundationin Mosquitto](https://mosquitto.org) tarjoaa maksuttoman MQTT-välittäjän, jota voit käyttää itse kokeillaksesi MQTT:tä, sekä julkisen MQTT-välittäjän koodisi testaamiseen osoitteessa [test.mosquitto.org](https://test.mosquitto.org).
 
-MQTT-yhteydet voivat olla julkisia ja avoimia, tai salattuja ja suojattuja käyttäjätunnusten ja salasanojen tai sertifikaattien avulla.
+MQTT-yhteydet voivat olla julkisia ja avoimia tai salattuja ja suojattuja käyttäjätunnuksilla ja salasanoilla tai varmenteilla.
 
-> 💁 MQTT kommunikoi TCP/IP:n kautta, samaa verkon perusprotokollaa kuin HTTP, mutta eri portissa. Voit myös käyttää MQTT:tä websocketsin kautta kommunikoidaksesi verkkosovellusten kanssa, jotka toimivat selaimessa, tai tilanteissa, joissa palomuurit tai muut verkon säännöt estävät tavalliset MQTT-yhteydet.
+> 💁 MQTT käyttää TCP/IP:tä eli samaa perustana olevaa verkkoprotokollaa kuin HTTP, mutta eri portissa. Voit käyttää MQTT:tä myös websokettien kautta viestiäksesi selaimessa toimivien verkkosovellusten kanssa tai tilanteissa, joissa palomuurit tai muut verkkosäännöt estävät tavalliset MQTT-yhteydet.
 
 ## Telemetria
 
-Sana telemetria tulee kreikan juurista, jotka tarkoittavat etämittausta. Telemetria tarkoittaa datan keräämistä antureista ja sen lähettämistä pilveen.
+Sana telemetria juontuu kreikan kielen sanoista, jotka tarkoittavat etämittausta. Telemetria tarkoittaa anturitietojen keräämistä ja niiden lähettämistä pilveen.
 
-> 💁 Yksi varhaisimmista telemetrialaitteista keksittiin Ranskassa vuonna 1874, ja se lähetti reaaliaikaisia sää- ja lumensyvyystietoja Mont Blancilta Pariisiin. Se käytti fyysisiä johtoja, koska langattomat teknologiat eivät olleet tuolloin saatavilla.
+> 💁 Yksi varhaisimmista telemetrialaitteista keksittiin Ranskassa vuonna 1874. Se välitti reaaliaikaisia säätietoja ja lumensyvyyksiä Mont Blancilta Pariisiin. Laite käytti fyysisiä johtoja, sillä langatonta tekniikkaa ei tuolloin ollut saatavilla.
 
-Palataanpa esimerkkiin älytermostaatista oppitunnista 1.
+Palataan oppitunnin 1 älykkään termostaatin esimerkkiin.
 
-![Internet-yhteydellä varustettu termostaatti, joka käyttää useita huoneantureita](../../../../../translated_images/fi/telemetry.21e5d8b97649d2eb.webp)
+![Internetiin yhdistetty termostaatti, jossa on useita huoneantureita](../../../../../translated_images/fi/telemetry.21e5d8b97649d2eb.webp)
 
-Termostaatilla on lämpötila-anturit telemetrian keräämiseen. Sillä olisi todennäköisesti yksi sisäänrakennettu lämpötila-anturi, ja se saattaisi yhdistyä useisiin ulkoisiin lämpötila-antureihin langattoman protokollan, kuten [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE), kautta.
+Termostaatissa on lämpötila-antureita telemetriatietojen keräämistä varten. Siinä on todennäköisesti yksi sisäänrakennettu lämpötila-anturi, ja se voi muodostaa langattoman protokollan, kuten [Bluetooth Low Energyn](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE:n).
 
-Esimerkki telemetriadatasta, jonka se voisi lähettää, voisi olla:
+kautta yhteyden useisiin ulkoisiin lämpötila-antureihin. Sen lähettämät telemetriatiedot voisivat näyttää tältä:
 
 | Nimi | Arvo | Kuvaus |
 | ---- | ----- | ----------- |
-| `thermostat_temperature` | 18°C | Termostaatin sisäänrakennetun lämpötila-anturin mittaama lämpötila |
-| `livingroom_temperature` | 19°C | Etäanturin mittaama lämpötila, joka on nimetty `livingroom` huoneen tunnistamiseksi |
-| `bedroom_temperature` | 21°C | Etäanturin mittaama lämpötila, joka on nimetty `bedroom` huoneen tunnistamiseksi |
+| `thermostat_temperature` | 18 °C | Termostaatin sisäänrakennetun lämpötila-anturin mittaama lämpötila |
+| `livingroom_temperature` | 19 °C | Etäisen lämpötila-anturin mittaama lämpötila. Anturille on annettu nimi `livingroom` huoneen tunnistamista varten |
+| `bedroom_temperature` | 21 °C | Etäisen lämpötila-anturin mittaama lämpötila. Anturille on annettu nimi `bedroom` huoneen tunnistamista varten |
 
-Pilvipalvelu voi sitten käyttää tätä telemetriadataa päätösten tekemiseen lämmityksen ohjaamiseen liittyen.
+Pilvipalvelu voi sitten käyttää näitä telemetriatietoja päättääkseen, mitä komentoja lämmityksen ohjaamiseen lähetetään.
 
-### Lähetä telemetriaa IoT-laitteestasi
+### Lähetä telemetriatietoja IoT-laitteestasi
 
-Seuraava askel yövalon internet-ohjauksen lisäämisessä on valotason telemetrian lähettäminen MQTT-välittäjään telemetria-aiheessa.
+Yövalon Internet-ohjauksen lisäämisen seuraava vaihe on valon määrää koskevien telemetriatietojen lähettäminen MQTT-välittäjään telemetria-aiheeseen.
 
-#### Tehtävä - lähetä telemetriaa IoT-laitteestasi
+#### Tehtävä – lähetä telemetriatietoja IoT-laitteestasi
 
-Lähetä valotason telemetriaa MQTT-välittäjään.
+Lähetä valon määrää koskevat telemetriatiedot MQTT-välittäjään.
 
-Data lähetetään JSON-muodossa – lyhenne sanoista JavaScript Object Notation, standardi datan tekstimuotoiselle koodaukselle avain/arvo-pareina.
+Tiedot lähetetään JSON-muotoon koodattuina. JSON tulee sanoista JavaScript Object Notation, ja se on tekstimuotoisten tietojen koodaamiseen käytettävä standardi, jossa tiedot esitetään avain/arvopareina.
 
-✅ Jos et ole aiemmin törmännyt JSON:iin, voit oppia lisää siitä [JSON.org-dokumentaatiosta](https://www.json.org/).
+✅ Jos JSON ei ole sinulle ennestään tuttu, voit lukea siitä lisää [JSON.org-dokumentaatiosta](https://www.json.org/).
 
-Seuraa alla olevaa ohjetta lähettääksesi telemetriaa laitteestasi MQTT-välittäjään:
+Lähetä telemetriatiedot laitteestasi MQTT-välittäjään noudattamalla alla olevaa sopivaa ohjetta:
 
-* [Arduino - Wio Terminal](wio-terminal-telemetry.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalinen IoT-laite](single-board-computer-telemetry.md)
+* [Arduino – Wio Terminal](wio-terminal-telemetry.md)
+* [Yksikorttitietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-telemetry.md)
 
-### Vastaanota telemetriaa MQTT-välittäjältä
+### Vastaanota telemetriatietoja MQTT-välittäjältä
 
-Telemetrian lähettämisessä ei ole järkeä, jos kukaan ei kuuntele sitä. Valotason telemetria tarvitsee jonkun kuuntelemaan sitä datan käsittelemiseksi. Tämä "palvelin"-koodi on tyyppistä koodia, jonka voit ottaa käyttöön pilvipalvelussa osana laajempaa IoT-sovellusta, mutta tässä aiot ajaa tämän koodin paikallisesti tietokoneellasi (tai Pi:lläsi, jos koodaat suoraan siellä). Palvelinkoodi koostuu Python-sovelluksesta, joka kuuntelee telemetriaviestejä MQTT:n kautta valotasoilla. Myöhemmin tässä oppitunnissa saat sen vastaamaan komento-viestillä, jossa on ohjeet LEDin sytyttämiseen tai sammuttamiseen.
+Telemetriatietojen lähettämisestä ei ole hyötyä, jos kukaan ei vastaanota niitä. Valon määrää koskevia telemetriatietoja pitää kuunnella, jotta niitä voidaan käsitellä. Tällainen palvelinkoodi otettaisiin käyttöön osana suurempaa IoT-sovellusta pilvipalvelussa, mutta tässä suoritat sen paikallisesti tietokoneellasi (tai Raspberry Pi -laitteellasi, jos ohjelmoit suoraan sillä). Palvelinkoodi on Python-sovellus, joka kuuntelee MQTT:n kautta lähetettäviä valon määrää koskevia telemetriaviestejä. Myöhemmin tässä oppitunnissa saat sen vastaamaan komentoviestillä, joka käskee sytyttää tai sammuttaa LEDin.
 
-✅ Tee tutkimusta: Mitä tapahtuu MQTT-viesteille, jos kukaan ei kuuntele niitä?
+✅ Selvitä asiaa: Mitä MQTT-viesteille tapahtuu, jos niitä ei kuunnella?
 
 #### Asenna Python ja VS Code
 
-Jos sinulla ei ole Pythonia ja VS Codea asennettuna paikallisesti, sinun täytyy asentaa ne molemmat palvelinkoodin kirjoittamista varten. Jos käytät virtuaalista IoT-laitetta tai työskentelet Raspberry Pi:llä, voit ohittaa tämän vaiheen, sillä ne pitäisi olla jo asennettu ja konfiguroitu.
+Jos Python ja VS Code eivät ole asennettuina paikallisesti, sinun on asennettava ne palvelinkoodin ohjelmointia varten. Jos käytät virtuaalista IoT-laitetta tai Raspberry Pi -laitetta, voit ohittaa tämän vaiheen, sillä ohjelmien pitäisi olla jo asennettuina ja määritettyinä.
 
-##### Tehtävä - asenna Python ja VS Code
+##### Tehtävä – asenna Python ja VS Code
 
 Asenna Python ja VS Code.
 
-1. Asenna Python. Katso [Pythonin lataussivulta](https://www.python.org/downloads/) ohjeet uusimman Python-version asentamiseen.
+1. Asenna Python. Katso [Pythonin lataussivulta](https://www.python.org/downloads/) ohjeet Pythonin uusimman version asentamiseen.
 
-1. Asenna Visual Studio Code (VS Code). Tämä on editori, jota käytät virtuaalisen laitteen koodin kirjoittamiseen Pythonilla. Katso [VS Code -dokumentaatiosta](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ohjeet VS Coden asentamiseen.
-💁 Voit vapaasti käyttää mitä tahansa Python IDE:tä tai editoria näiden oppituntien aikana, jos sinulla on suosikkityökalu, mutta oppitunnit antavat ohjeita perustuen VS Codeen.
-1. Asenna VS Code Pylance -laajennus. Tämä on VS Code -laajennus, joka tarjoaa Python-kielituen. Katso [Pylance-laajennuksen dokumentaatio](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) saadaksesi ohjeet laajennuksen asentamiseen VS Codeen.
+1. Asenna Visual Studio Code (VS Code). Kirjoitat virtuaalisen laitteen Python-koodin tällä editorilla. Katso [VS Coden dokumentaatiosta](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ohjeet VS Coden asentamiseen.
 
-#### Määritä Python-virtuaaliympäristö
+    > 💁 Voit käyttää näissä oppitunneissa mitä tahansa Python-IDE:tä tai editoria, jos sinulla on jokin suosikkityökalu. Oppituntien ohjeet perustuvat kuitenkin VS Coden käyttöön.
 
-Yksi Pythonin tehokkaista ominaisuuksista on mahdollisuus asentaa [pip-paketteja](https://pypi.org) - nämä ovat muiden ihmisten kirjoittamia ja Internetiin julkaistuja koodipaketteja. Voit asentaa pip-paketin tietokoneellesi yhdellä komennolla ja käyttää sitä sitten koodissasi. Käytät pipiä MQTT-yhteyden muodostamiseen tarvittavan paketin asentamiseen.
+1. Asenna VS Codeen Pylance-laajennus. Se lisää VS Codeen Python-kielen tuen. Katso [Pylance-laajennuksen dokumentaatiosta](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ohjeet laajennuksen asentamiseen VS Codeen.
 
-Oletuksena, kun asennat paketin, se on käytettävissä kaikkialla tietokoneellasi, mikä voi johtaa ongelmiin pakettiversioiden kanssa - esimerkiksi yksi sovellus voi riippua tietystä pakettiversiosta, joka ei toimi, kun asennat uuden version toista sovellusta varten. Tämän ongelman kiertämiseksi voit käyttää [Python-virtuaaliympäristöä](https://docs.python.org/3/library/venv.html), joka on käytännössä Pythonin kopio omassa kansiossaan. Kun asennat pip-paketteja, ne asennetaan vain kyseiseen kansioon.
+#### Määritä Pythonin virtuaaliympäristö
 
-##### Tehtävä - määritä Python-virtuaaliympäristö
+Yksi Pythonin tehokkaista ominaisuuksista on mahdollisuus asentaa [pip-paketteja](https://pypi.org) – nämä ovat muiden kirjoittamia ja Internetissä julkaistuja koodipaketteja. Voit asentaa pip-paketin tietokoneellesi yhdellä komennolla ja käyttää sitä sitten koodissasi. Tässä oppitunnissa asennat pipin avulla paketin, jolla voit viestiä MQTT:n kautta.
 
-Määritä Python-virtuaaliympäristö ja asenna MQTT-pip-paketit.
+Oletusarvoisesti paketin asentaminen tekee sen käytettäväksi kaikkialla tietokoneellasi, mikä voi aiheuttaa ongelmia pakettiversioiden kanssa. Esimerkiksi jokin sovellus voi riippua paketin versiosta, joka lakkaa toimimasta, kun asennat uuden version toista sovellusta varten. Voit kiertää tämän ongelman käyttämällä [Pythonin virtuaaliympäristöä](https://docs.python.org/3/library/venv.html), joka on käytännössä Pythonin kopio omassa kansiossaan. Kun asennat pip-paketteja, ne asennetaan vain tähän kansioon.
 
-1. Avaa terminaali tai komentorivi ja suorita seuraavat komennot haluamassasi sijainnissa uuden hakemiston luomiseksi ja siihen siirtymiseksi:
+##### Tehtävä – määritä Pythonin virtuaaliympäristö
+
+Määritä Pythonin virtuaaliympäristö ja asenna MQTT:n pip-paketit.
+
+1. Luo uusi hakemisto ja siirry siihen suorittamalla päätteessä tai komentorivillä seuraava komento haluamassasi sijainnissa:
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. Suorita seuraava komento virtuaaliympäristön luomiseksi `.venv`-kansioon:
+1. Luo sitten seuraavalla komennolla virtuaaliympäristö `.venv` kansioon
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Sinun täytyy kutsua `python3` nimenomaisesti virtuaaliympäristön luomiseksi, jos sinulla on Python 2 asennettuna Python 3:n lisäksi (uusin versio). Jos Python 2 on asennettuna, `python` käyttää Python 2:ta Python 3:n sijaan.
+    > 💁 Virtuaaliympäristön luomiseen on kutsuttava nimenomaisesti komentoa `python3` virtuaaliympäristön luomiseksi siltä varalta, että Python 3:n lisäksi tietokoneeseen on asennettu Python 2 (uusin versio). Jos Python 2 on asennettu, komennon `python` suorittaminen käyttää Python 3:n sijaan Python 2:ta
 
 1. Aktivoi virtuaaliympäristö:
 
     * Windowsissa:
-        * Jos käytät Command Promptia tai Windows Terminalin kautta Command Promptia, suorita:
+        * Jos käytät komentokehotetta tai Windows Terminalin komentokehotetta, suorita:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -203,48 +205,48 @@ Määritä Python-virtuaaliympäristö ja asenna MQTT-pip-paketit.
         source ./.venv/bin/activate
         ```
 
-    > 💁 Nämä komennot tulee suorittaa samasta sijainnista, jossa loit virtuaaliympäristön. Sinun ei koskaan tarvitse siirtyä `.venv`-kansioon, vaan sinun tulee aina suorittaa aktivointikomento ja kaikki komennot pakettien asentamiseksi tai koodin suorittamiseksi kansiosta, jossa olit virtuaaliympäristön luomisen aikana.
+    > 💁 Nämä komennot on suoritettava samasta sijainnista, jossa suoritit virtuaaliympäristön luomiskomennon. Sinun ei koskaan tarvitse siirtyä kansioon `.venv` kansioon; suorita aina aktivointikomento sekä pakettien asennus- ja koodinsuorituskomennot siinä kansiossa, jossa loit virtuaaliympäristön.
 
-1. Kun virtuaaliympäristö on aktivoitu, oletus `python`-komento suorittaa sen Python-version, jota käytettiin virtuaaliympäristön luomiseen. Suorita seuraava komento version tarkistamiseksi:
+1. Kun virtuaaliympäristö on aktivoitu, oletuskomento `python` käynnistää virtuaaliympäristön luomiseen käytetyn Python-version. Selvitä versio suorittamalla seuraava komento:
 
     ```sh
     python --version
     ```
 
-    Tuloste näyttää suunnilleen tältä:
+    Tuloste muistuttaa seuraavaa:
 
     ```output
     (.venv) ➜  nightlight-server python --version
     Python 3.9.1
     ```
 
-    > 💁 Python-versiosi voi olla erilainen - kunhan se on versio 3.6 tai uudempi, olet hyvässä tilanteessa. Jos ei, poista tämä kansio, asenna uudempi Python-versio ja yritä uudelleen.
+    > 💁 Käytä tällä hetkellä tuettua Python-versiota. Paho-MQTT 2 edellyttää Python 3.7:ää tai uudempaa. Jos Python-versiosi on liian vanha, asenna tuettu versio ja luo tämä virtuaaliympäristö uudelleen.
 
-1. Suorita seuraavat komennot [Paho-MQTT](https://pypi.org/project/paho-mqtt/)-pip-paketin asentamiseksi, joka on suosittu MQTT-kirjasto.
+1. Asenna seuraavilla komennoilla pip-paketti [Paho-MQTT](https://pypi.org/project/paho-mqtt/), joka on suosittu MQTT-kirjasto.
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.1,<3"
     ```
 
-    Tämä pip-paketti asennetaan vain virtuaaliympäristöön eikä ole käytettävissä sen ulkopuolella.
+    Tämä pip-paketti asennetaan vain virtuaaliympäristöön, eikä se ole käytettävissä sen ulkopuolella.
 
-#### Kirjoita palvelinkoodi
+#### Kirjoita palvelimen koodi
 
-Palvelinkoodi voidaan nyt kirjoittaa Pythonilla.
+Palvelimen koodin voi nyt kirjoittaa Pythonilla.
 
-##### Tehtävä - kirjoita palvelinkoodi
+##### Tehtävä – kirjoita palvelimen koodi
 
-Kirjoita palvelinkoodi.
+Kirjoita palvelimen koodi.
 
-1. Suorita terminaalissa tai komentorivillä seuraava komento virtuaaliympäristön sisällä Python-tiedoston `app.py` luomiseksi:
+1. Luo Python-tiedosto nimeltä suorittamalla seuraava komento päätteen tai komentorivin virtuaaliympäristössä `app.py`:
 
-    * Windowsissa suorita:
+    * Suorita Windowsissa:
 
         ```cmd
         type nul > app.py
         ```
 
-    * macOS:ssä tai Linuxissa suorita:
+    * Suorita macOS:ssä tai Linuxissa:
 
         ```cmd
         touch app.py
@@ -256,22 +258,22 @@ Kirjoita palvelinkoodi.
     code .
     ```
 
-1. Kun VS Code käynnistyy, se aktivoi Python-virtuaaliympäristön. Tämä näkyy alareunan tilapalkissa:
+1. Kun VS Code käynnistyy, se aktivoi Pythonin virtuaaliympäristön. Tämän näkee alareunan tilapalkista:
 
-    ![VS Code näyttää valitun virtuaaliympäristön](../../../../../translated_images/fi/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code, jossa valittu virtuaaliympäristö näkyy](../../../../../translated_images/fi/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Jos VS Code -terminaali on jo käynnissä, kun VS Code käynnistyy, virtuaaliympäristö ei ole aktivoituna siinä. Helpoin tapa korjata tämä on sulkea terminaali käyttämällä **Sulje aktiivinen terminaali**-painiketta:
+1. Jos VS Coden pääte on jo käynnissä, kun VS Code käynnistyy, virtuaaliympäristö ei ole aktivoituna siinä. Helpointa on sulkea pääte painamalla **Lopeta aktiivinen pääteistunto** -painiketta:
 
-    ![VS Code Sulje aktiivinen terminaali -painike](../../../../../translated_images/fi/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Coden Lopeta aktiivinen pääteistunto -painike](../../../../../translated_images/fi/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. Käynnistä uusi VS Code -terminaali valitsemalla *Terminal -> New Terminal* tai painamalla `` CTRL+` ``. Uusi terminaali lataa virtuaaliympäristön, ja aktivointikutsu näkyy terminaalissa. Virtuaaliympäristön nimi (`.venv`) näkyy myös kehotteessa:
+1. Avaa uusi VS Coden pääte valitsemalla *Pääte –> Uusi pääte tai painamalla `` CTRL+` ``. Uusi pääte lataa virtuaaliympäristön, ja aktivointikomento näkyy päätteessä. Virtuaaliympäristön nimi (`.venv`) näkyy myös komentokehotteessa:
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Avaa `app.py`-tiedosto VS Code -tiedostoselaimesta ja lisää seuraava koodi:
+1. Avaa `app.py` tiedosto VS Coden Resurssienhallinnassa ja lisää seuraava koodi:
 
     ```python
     import json
@@ -284,7 +286,7 @@ Kirjoita palvelinkoodi.
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -300,17 +302,17 @@ Kirjoita palvelinkoodi.
         time.sleep(2)
     ```
 
-    Korvaa `<ID>` rivillä 6 ainutlaatuisella tunnuksella, jota käytit luodessasi laitekoodiasi.
+    Korvaa `<ID>` rivillä 6 yksilöllisellä tunnuksella, jota käytit laitekoodia luodessasi.
 
-    ⚠️ Tämä **täytyy** olla sama tunnus, jota käytit laitteessasi, muuten palvelinkoodi ei tilaa tai julkaise oikeaan aiheeseen.
+    ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
-    Tämä koodi luo MQTT-asiakkaan ainutlaatuisella nimellä ja yhdistää sen *test.mosquitto.org*-välittäjään. Se käynnistää käsittelysilmukan, joka toimii taustasäikeessä kuunnellen viestejä kaikista tilatuista aiheista.
+    This code creates an MQTT client with a unique name using Paho's version 2 callback API, and connects to the *test.mosquitto.org* broker. The `client_id` keyword keeps the client name separate from the callback API version. It then starts a processing loop that runs on a background thread listening for messages on any subscribed topics.
 
-    Asiakas tilaa viestit telemetria-aiheesta ja määrittää funktion, joka kutsutaan, kun viesti vastaanotetaan. Kun telemetriaviesti vastaanotetaan, `handle_telemetry`-funktio kutsutaan, ja vastaanotettu viesti tulostetaan konsoliin.
+    The client then subscribes to messages on the telemetry topic, and defines a function that is called when a message is received. When a telemetry message is received, the `handle_telemetry` function is called, printing the message received to the console.
 
-    Lopuksi ääretön silmukka pitää sovelluksen käynnissä. MQTT-asiakas kuuntelee viestejä taustasäikeessä ja toimii koko ajan, kun pääsovellus on käynnissä.
+    Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
-1. Suorita VS Code -terminaalista seuraava komento Python-sovelluksesi suorittamiseksi:
+1. Suorita Python-sovelluksesi VS Coden päätteessä seuraavalla komennolla:
 
     ```sh
     python app.py
@@ -318,7 +320,7 @@ Kirjoita palvelinkoodi.
 
     Sovellus alkaa kuunnella IoT-laitteelta tulevia viestejä.
 
-1. Varmista, että laitteesi on käynnissä ja lähettää telemetriaviestejä. Säädä fyysisen tai virtuaalisen laitteen havaitsemia valotasoja. Vastaanotetut viestit tulostetaan terminaaliin.
+1. Varmista, että laitteesi on käynnissä ja lähettää telemetriaviestejä. Muuta fyysisen tai virtuaalisen laitteen havaitsemaa valon määrää. Vastaanotetut viestit tulostetaan päätteeseen.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -326,55 +328,55 @@ Kirjoita palvelinkoodi.
     Message received: {'light': 400}
     ```
 
-    Nightlight-virtuaaliympäristön `app.py`-tiedoston täytyy olla käynnissä, jotta nightlight-server-virtuaaliympäristön `app.py`-tiedosto voi vastaanottaa lähetetyt viestit.
+    Nightlight-virtuaaliympäristön app.py-tiedoston on oltava käynnissä, jotta nightlight-server-virtuaaliympäristön app.py-tiedosto voi vastaanottaa lähetetyt viestit.
 
-> 💁 Löydät tämän koodin [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server)-kansiosta.
+> 💁 Löydät tämän koodin [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) -kansiosta.
 
-### Kuinka usein telemetriaa tulisi lähettää?
+### Kuinka usein telemetriaa pitäisi lähettää?
 
-Yksi tärkeä telemetriaan liittyvä kysymys on, kuinka usein dataa tulisi mitata ja lähettää? Vastaus on - se riippuu. Jos mittaat usein, voit reagoida nopeammin muutoksiin, mutta käytät enemmän virtaa, kaistanleveyttä, tuotat enemmän dataa ja tarvitset enemmän pilviresursseja sen käsittelyyn. Sinun täytyy mitata tarpeeksi usein, mutta ei liian usein.
+Telemetriaan liittyy yksi tärkeä kysymys: kuinka usein tietoja pitäisi mitata ja lähettää? Vastaus on: se riippuu. Tiheillä mittauksilla muutoksiin voidaan reagoida nopeammin, mutta ne kuluttavat enemmän virtaa ja kaistanleveyttä, tuottavat enemmän tietoa ja vaativat enemmän pilvipalveluresursseja käsittelyyn. Mittauksia on tehtävä riittävän usein, mutta ei liian usein.
 
-Termostaatille mittaaminen muutaman minuutin välein on todennäköisesti enemmän kuin tarpeeksi, koska lämpötilat eivät muutu niin usein. Jos mittaat vain kerran päivässä, saatat päätyä lämmittämään taloa yöaikojen lämpötilojen mukaan keskellä aurinkoista päivää, kun taas jos mittaat joka sekunti, saat tuhansia tarpeettomasti toistettuja lämpötilamittauksia, jotka syövät käyttäjän Internet-nopeutta ja kaistanleveyttä (ongelma ihmisille, joilla on rajoitetut kaistanleveyssuunnitelmat), käyttävät enemmän virtaa, mikä voi olla ongelma akkukäyttöisille laitteille, kuten etäantureille, ja lisäävät pilvipalveluntarjoajan laskentaresurssien kustannuksia niiden käsittelyyn ja tallentamiseen.
+Termostaatissa mittaaminen muutaman minuutin välein on luultavasti enemmän kuin tarpeeksi, sillä lämpötilat eivät muutu kovin usein. Jos mittaat vain kerran päivässä, saatat lämmittää taloa yöaikaisen lämpötilan perusteella keskellä aurinkoista päivää. Jos taas mittaat sekunnin välein, saat tuhansia turhaan toistuvia lämpötilamittauksia, jotka kuluttavat käyttäjien Internet-nopeutta ja kaistanleveyttä (mikä on ongelma ihmisille, joiden liittymässä on rajoitettu kaistanleveys), kuluttavat enemmän virtaa, mikä voi olla ongelma paristokäyttöisille laitteille, kuten etäantureille, ja lisäävät palveluntarjoajan pilvipalveluresurssien käsittely- ja tallennuskustannuksia.
 
-Jos valvot tehdaskoneen dataa, jonka vikaantuminen voisi aiheuttaa katastrofaalisia vahinkoja ja miljoonien dollarien menetettyjä tuloja, mittaaminen useita kertoja sekunnissa saattaa olla tarpeen. On parempi tuhlata kaistanleveyttä kuin jättää huomaamatta telemetria, joka osoittaa, että kone täytyy pysäyttää ja korjata ennen kuin se rikkoutuu.
+Jos seuraat tehtaassa sellaista konetta, jonka vikaantuminen voi aiheuttaa katastrofaalisia vahinkoja ja miljoonien dollarien tulonmenetykset, mittaaminen useita kertoja sekunnissa voi olla tarpeen. On parempi tuhlata kaistanleveyttä kuin jättää huomaamatta telemetria, joka kertoo, että kone on pysäytettävä ja korjattava ennen sen rikkoutumista.
 
-> 💁 Tässä tilanteessa kannattaa harkita reunalaitteen käyttöä telemetrian käsittelyyn ensin, jotta riippuvuus Internetistä vähenee.
+> 💁 Tässä tilanteessa voit harkita reunalaitteen käyttöä telemetrian käsittelyyn ensin, jolloin Internet-yhteyden varaan ei tarvitse jäädä yhtä paljon.
 
 ### Yhteyden katkeaminen
 
-Internet-yhteydet voivat olla epäluotettavia, ja katkoksia esiintyy usein. Mitä IoT-laitteen tulisi tehdä tällaisessa tilanteessa - pitäisikö sen menettää data vai tallentaa se, kunnes yhteys palautuu? Taas kerran, vastaus on se riippuu.
+Internet-yhteydet voivat olla epäluotettavia, ja katkokset ovat yleisiä. Mitä IoT-laitteen pitäisi tällaisessa tilanteessa tehdä – menettääkö se tiedot vai tallentaako ne yhteyden palautumiseen asti? Vastaus riippuu jälleen tilanteesta.
 
-Termostaatille data voidaan todennäköisesti menettää heti, kun uusi lämpötilamittaus on tehty. Lämmitysjärjestelmää ei kiinnosta, että 20 minuuttia sitten lämpötila oli 20,5°C, jos lämpötila on nyt 19°C - nykyinen lämpötila määrittää, pitäisikö lämmitys olla päällä vai ei.
+Termostaatin tiedot voidaan luultavasti hylätä heti, kun uusi lämpötilamittaus on tehty. Lämmitysjärjestelmää ei kiinnosta, että lämpötila oli 20 minuuttia sitten 20,5 °C, jos se on nyt 19 °C. Lämmityksen käynnistämisen tai sammuttamisen ratkaisee nykyinen lämpötila.
 
-Koneille data kannattaa ehkä säilyttää, erityisesti jos sitä käytetään trendien etsimiseen. On olemassa koneoppimismalleja, jotka voivat havaita poikkeavuuksia datavirroissa tarkastelemalla tietyn ajanjakson (kuten viimeisen tunnin) dataa ja havaitsemalla poikkeavaa dataa. Tätä käytetään usein ennakoivassa huollossa, etsimällä merkkejä siitä, että jokin saattaa rikkoutua pian, jotta voit korjata tai vaihtaa sen ennen kuin se tapahtuu. Saatat haluta, että kaikki koneen telemetria lähetetään, jotta se voidaan käsitellä poikkeavuuksien havaitsemiseksi, joten kun IoT-laite voi muodostaa yhteyden uudelleen, se lähettää kaikki Internet-katkoksen aikana tuotetut telemetriat.
+Koneiden kohdalla tiedot kannattaa ehkä säilyttää, etenkin jos niiden avulla etsitään kehityssuuntia. On olemassa koneoppimismalleja, jotka voivat havaita poikkeamia tietovirroista tarkastelemalla tietoja määritellyltä ajanjaksolta (kuten viimeisen tunnin ajalta) ja tunnistamalla poikkeavia tietoja. Tätä käytetään usein ennakoivaan kunnossapitoon: etsitään merkkejä siitä, että jokin saattaa pian rikkoutua, jotta se voidaan korjata tai vaihtaa ennen sitä. Koneen kaikki telemetriatiedot kannattaa ehkä lähettää poikkeamien tunnistamista varten. Kun IoT-laite saa yhteyden takaisin, se voi lähettää kaikki Internet-katkoksen aikana syntyneet telemetriatiedot.
 
-IoT-laitteiden suunnittelijoiden tulisi myös harkita, voiko IoT-laite toimia Internet-katkoksen tai sijainnin aiheuttaman signaalin menetyksen aikana. Älykäs termostaatti pitäisi pystyä tekemään joitakin rajoitettuja päätöksiä lämmityksen ohjaamiseksi, jos se ei voi lähettää telemetriaa pilveen katkoksen vuoksi.
+IoT-laitteiden suunnittelijoiden pitäisi myös pohtia, voiko IoT-laitetta käyttää Internet-katkoksen tai sijainnin aiheuttaman signaalinmenetyksen aikana. Älytermostaatin pitäisi pystyä tekemään joitakin rajallisia lämmityksen ohjauspäätöksiä, jos se ei katkoksen vuoksi pysty lähettämään telemetriaa pilveen.
 
-[![Tämä Ferrari meni käyttökelvottomaksi, koska joku yritti päivittää sitä maan alla, missä ei ole matkapuhelinverkkoa](../../../../../translated_images/fi/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![Tämä Ferrari meni käyttökelvottomaksi, koska joku yritti päivittää sitä maan alla paikassa, jossa ei ole matkapuhelinverkkoa](../../../../../translated_images/fi/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-MQTT:n käsitelläkseen yhteyden katkeamista laitteen ja palvelinkoodin täytyy huolehtia viestien toimituksesta, jos se on tarpeen, esimerkiksi vaatimalla, että kaikki lähetetyt viestit saavat vastauksen lisäviesteillä vastausaiheessa, ja jos eivät, ne jonotetaan manuaalisesti toistettavaksi myöhemmin.
+Jotta MQTT käsittelisi yhteyden katkeamisen, laitteen ja palvelimen koodin on tarvittaessa huolehdittava viestien perillemenosta. Tämä voidaan toteuttaa esimerkiksi vaatimalla, että jokaiseen lähetettyyn viestiin vastataan lisäviestillä vastausaiheessa. Jos vastausta ei saada, viestit asetetaan manuaalisesti jonoon myöhempää uudelleenlähetystä varten.
 
 ## Komennot
 
-Komennot ovat viestejä, jotka pilvi lähettää laitteelle, ohjeistaen sitä tekemään jotain. Useimmiten tämä tarkoittaa jonkinlaista ulostuloa aktuaattorin kautta, mutta se voi olla ohje laitteelle itselleen, kuten uudelleenkäynnistys tai lisätelemetrian kerääminen ja palauttaminen vastauksena komentoon.
+Komennot ovat pilvestä laitteelle lähetettäviä viestejä, joissa sitä käsketään tekemään jotakin. Useimmiten tämä tarkoittaa jonkinlaisen ulostulon ohjaamista toimilaitteen kautta, mutta komento voi olla myös laitteen itsensä ohje, kuten uudelleenkäynnistys tai ylimääräisen telemetrian kerääminen ja sen palauttaminen vastauksena komentoon.
 
-![Internet-yhteydessä oleva termostaatti vastaanottaa komennon lämmityksen kytkemiseksi päälle](../../../../../translated_images/fi/commands.d6c06bbbb3a02cce.webp)
+![Internet-yhteydellä varustettu termostaatti vastaanottaa komennon käynnistää lämmitys](../../../../../translated_images/fi/commands.d6c06bbbb3a02cce.webp)
 
-Termostaatti voisi vastaanottaa pilvestä komennon kytkeä lämmitys päälle. Kaikkien antureiden telemetriatietojen perusteella pilvipalvelu on päättänyt, että lämmitys pitäisi olla päällä, joten se lähettää asiaankuuluvan komennon.
+Termostaatti voi vastaanottaa pilvestä komennon käynnistää lämmitys. Jos pilvipalvelu on kaikkien antureiden telemetriatietojen perusteella päättänyt, että lämmityksen pitäisi olla päällä, se lähettää tarvittavan komennon.
 
-### Lähetä komentoja MQTT-välittäjälle
+### Komentojen lähettäminen MQTT-välittäjälle
 
-Seuraava askel Internet-ohjatulle yövalolle on, että palvelinkoodi lähettää komennon takaisin IoT-laitteelle ohjatakseen valoa sen havaitsemien valotasojen perusteella.
+Seuraavaksi Internetin kautta ohjattavan yövalomme palvelinkoodiin lisätään toiminto, joka lähettää IoT-laitteelle komennon valon ohjaamiseksi sen havaitseman valomäärän perusteella.
 
-1. Avaa palvelinkoodi VS Codessa
+1. Avaa palvelimen koodi VS Codessa
 
-1. Lisää seuraava rivi `client_telemetry_topic`-määrittelyn jälkeen määrittääksesi, mihin aiheeseen komennot lähetetään:
+1. Lisää seuraava rivi kohdan `client_telemetry_topic` määrittelyn jälkeen ja määritä näin aihe, johon komennot lähetetään:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. Lisää seuraava koodi `handle_telemetry`-funktion loppuun:
+1. Lisää seuraava koodi `handle_telemetry` funktion loppuun:
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -383,11 +385,11 @@ Seuraava askel Internet-ohjatulle yövalolle on, että palvelinkoodi lähettää
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Tämä lähettää JSON-viestin komentoaiheeseen, jossa `led_on`-arvo asetetaan joko trueksi tai falseksi riippuen siitä, onko valo alle 300 vai ei. Jos valo on alle 300, true lähetetään ohjeistamaan laitetta kytkemään LED päälle.
+    Tämä lähettää komentoaiheeseen JSON-viestin, jonka arvo on `led_on` true tai false sen mukaan, onko valon määrä alle 300. Jos se on alle 300, lähetetään true, joka käskee laitetta sytyttämään LED-valon.
 
 1. Suorita koodi kuten aiemmin
 
-1. Säädä fyysisen tai virtuaalisen laitteen havaitsemia valotasoja. Vastaanotetut viestit ja lähetetyt komennot kirjoitetaan terminaaliin:
+1. Muuta fyysisen tai virtuaalisen laitteen havaitsemaa valon määrää. Vastaanotetut viestit ja lähetetyt komennot tulostetaan päätteeseen:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -397,50 +399,51 @@ Seuraava askel Internet-ohjatulle yövalolle on, että palvelinkoodi lähettää
     Sending message: {'led_on': False}
     ```
 
-> 💁 Telemetria ja komennot lähetetään yksittäisellä aiheella. Tämä tarkoittaa, että telemetria useilta laitteilta näkyy samalla telemetria-aiheella, ja komennot useille laitteille näkyvät samalla komentoaiheella. Jos haluaisit lähettää komennon tietylle laitteelle, voisit käyttää useita aiheita, nimettyjä ainutlaatuisella laitetunnuksella, kuten `/commands/device1`, `/commands/device2`. Näin laite voi kuunnella viestejä, jotka on tarkoitettu vain sille yhdelle laitteelle.
+> 💁 Telemetria ja komennot lähetetään kumpikin yhteen aiheeseen. Tämä tarkoittaa, että useiden laitteiden telemetria näkyy samassa telemetria-aiheessa ja useille laitteille lähetetyt komennot samassa komentoaiheessa. Jos haluat lähettää komennon tietylle laitteelle, voit käyttää useita aiheita ja nimetä ne yksilöllisellä laitetunnuksella, esimerkiksi `/commands/device1`, `/commands/device2`. Näin laite voi kuunnella viestejä, jotka on tarkoitettu vain sille.
 
-> 💁 Löydät tämän koodin [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server)-kansiosta.
+> 💁 Löydät tämän koodin [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) -kansiosta.
 
 ### Käsittele komentoja IoT-laitteessa
 
-Nyt kun komentoja lähetetään palvelimelta, voit lisätä koodia IoT-laitteeseen niiden käsittelemiseksi ja LED:n ohjaamiseksi.
+Nyt kun palvelin lähettää komentoja, voit lisätä IoT-laitteeseen koodin, joka käsittelee niitä ja ohjaa LED-valoa.
 
-Seuraa alla olevaa ohjetta kuunnellaksesi komentoja MQTT-välittäjältä:
+Kuuntele MQTT-välittäjältä tulevia komentoja tekemällä alla oleva soveltuva vaihe:
 
-* [Arduino - Wio Terminal](wio-terminal-commands.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalinen IoT-laite](single-board-computer-commands.md)
+* [Arduino – Wio Terminal](wio-terminal-commands.md)
+* [Yksikorttitietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-commands.md)
 
-Kun tämä koodi on kirjoitettu ja käynnissä, kokeile valotasojen muuttamista. Katso palvelimen ja laitteen tulosteet ja katso LED:n toimintaa, kun muutat valotasoja.
+Kun koodi on kirjoitettu ja käynnissä, kokeile muuttaa valon määrää. Seuraa palvelimen ja laitteen tulosteita sekä LED-valoa valon määrää muuttaessasi.
 
 ### Yhteyden katkeaminen
 
-Mitä pilvipalvelun tulisi tehdä, jos sen täytyy lähettää komento IoT-laitteelle, joka on offline-tilassa? Taas kerran, vastaus on se riippuu.
+Mitä pilvipalvelun pitäisi tehdä, jos sen on lähetettävä komento offline-tilassa olevalle IoT-laitteelle? Vastaus riippuu jälleen tilanteesta.
 
-Jos uusin komento korvaa aiemman, aiemmat voidaan todennäköisesti jättää huomiotta. Jos pilvipalvelu lähettää komennon kytkeä lämmitys päälle ja sitten komennon kytkeä se pois päältä, päälle-komento voidaan jättää huomiotta eikä lähettää uudelleen.
+Jos uusin komento korvaa aiemman, aiemmat komennot voidaan luultavasti jättää huomiotta. Jos pilvipalvelu lähettää komennon käynnistää lämmitys ja lähettää sitten komennon sammuttaa se, käynnistyskomento voidaan jättää huomiotta eikä sitä tarvitse lähettää uudelleen.
 
-Jos komennot täytyy käsitellä järjestyksessä, kuten robotin käsivarren siirtäminen ylös ja sitten tarttujan sulkeminen, ne täytyy lähettää järjestyksessä, kun yhteys palautuu.
+Jos komennot on käsiteltävä järjestyksessä, esimerkiksi robotin käsivarsi on nostettava ja sitten tarttuja suljettava, ne on lähetettävä järjestyksessä yhteyden palauduttua.
 
-✅ Kuinka laite- tai palvelinkoodi voisi varmistaa, että komennot lähetetään ja käsitellään aina järjestyksessä MQTT:n kautta, jos se on tarpeen?
+✅ Miten laite tai palvelimen koodi voisi tarvittaessa varmistaa, että komennot lähetetään ja käsitellään aina järjestyksessä MQTT:n kautta?
 
 ---
 
 ## 🚀 Haaste
 
-Viimeisten kolmen oppitunnin haasteena oli listata mahdollisimman monta IoT-laitetta, jotka ovat kotonasi, koulussasi tai työpaikallasi, ja päättää, onko ne rakennettu mikro-ohjaimien vai yksikorttitietokoneiden ympärille, vai jopa näiden yhdistelmään, ja miettiä, mitä antureita ja aktuaattoreita ne käyttävät.
-Mieti näiden laitteiden kohdalla, millaisia viestejä ne saattavat lähettää tai vastaanottaa. Mitä telemetriatietoja ne lähettävät? Millaisia viestejä tai komentoja ne saattavat vastaanottaa? Uskotko, että ne ovat turvallisia?
+Kolmen edellisen oppitunnin haasteena oli luetella mahdollisimman monta IoT-laitetta, joita kodissasi, koulussasi tai työpaikallasi on, päätellä, perustuvatko ne mikro-ohjaimiin, yksikorttitietokoneisiin vai molempien yhdistelmään, ja miettiä, mitä antureita ja toimilaitteita ne käyttävät.
 
-## Luentojälkeinen kysely
+Mieti näiden laitteiden kohdalla, millaisia viestejä ne saattavat lähettää tai vastaanottaa. Mitä telemetriaa ne lähettävät? Millaisia viestejä tai komentoja ne saattavat vastaanottaa? Ovatko ne mielestäsi turvallisia?
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
+## Oppitunnin jälkeinen tietovisa
 
-## Kertaus ja itseopiskelu
+[Oppitunnin jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
+
+## Kertaus ja itsenäinen opiskelu
 
 Lue lisää MQTT:stä [MQTT:n Wikipedia-sivulta](https://wikipedia.org/wiki/MQTT).
 
-Kokeile itse käynnistää MQTT-välityspalvelin käyttämällä [Mosquittoa](https://www.mosquitto.org) ja yhdistä siihen IoT-laitteesi ja palvelinkoodisi avulla.
+Kokeile suorittaa MQTT-välittäjää itse käyttämällä [Mosquitto](https://www.mosquitto.org) ja yhdistä siihen IoT-laitteestasi ja palvelinkoodistasi.
 
-> 💁 Vinkki - Mosquitto ei oletuksena salli anonyymejä yhteyksiä (eli yhteyksiä ilman käyttäjätunnusta ja salasanaa), eikä salli yhteyksiä tietokoneen ulkopuolelta, jossa se toimii.
-> Voit korjata tämän käyttämällä [`mosquitto.conf`-asetustiedostoa](https://www.mosquitto.org/man/mosquitto-conf-5.html), jossa on seuraavat asetukset:
+> 💁 Vinkki – oletusarvoisesti Mosquitto ei salli anonyymejä yhteyksiä (eli yhteyksiä ilman käyttäjätunnusta ja salasanaa), eikä salli yhteyksiä sen tietokoneen ulkopuolelta, jossa se on käynnissä.
+> Voit korjata tämän [`mosquitto.conf` määritystiedostolla](https://www.mosquitto.org/man/mosquitto-conf-5.html) seuraavasti:
 >
 > ```sh
 > listener 1883 0.0.0.0
@@ -453,5 +456,7 @@ Kokeile itse käynnistää MQTT-välityspalvelin käyttämällä [Mosquittoa](ht
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

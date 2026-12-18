@@ -1,89 +1,117 @@
 # Raspberry Pi トラブルシューティングガイド
 
-このガイドは、Raspberry Pi デバイスで IoT プロジェクトを実行する際によくある問題の解決策を提供します。  
-IoT-For-Beginners カリキュラムを学ぶ初心者向けに設計されていますが、一般的な Pi の開発にも役立ちます。
+このガイドでは、Raspberry Pi デバイスで IoT プロジェクトを実行する際によく発生する問題の解決方法を紹介します。  
+IoT-For-Beginners のカリキュラムに沿って学ぶ初心者向けに作成されていますが、一般的な Pi 開発にも役立ちます。
 
 ---
 
 ## 1. インストールと依存関係のエラー
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-これは必要な Python モジュールがインストールされていない場合に発生します。
+必要な Python モジュールがインストールされていない場合に発生します。
 
-**修正方法**
+**対処方法:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ スクリプトの実行時にアクセスが拒否される
+GPIO、I2C、またはシステムハードウェアに、昇格した権限なしでアクセスしていることが原因でよく発生します。
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**簡単な対処方法:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**推奨される対処方法（ (使用を避ける `sudo` 毎回）):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI が動作しない
+
+### ❗ `RuntimeError: No access to GPIO`
+
+ユーザーを GPIO グループに追加します：
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI デバイスが検出されない
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. インターフェースを有効にします：
+   ```bash
+   sudo raspi-config
+   ```
+   → <strong>インターフェースオプション</strong>
+   
+   → **I2C を有効にする** / **SPI を有効にする**
+2. I2C デバイスが表示されるか確認します：
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. カメラ / ビデオの問題
+❗ カメラが検出されない、または起動しない
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. カメラインターフェースを有効にします：
+   ```bash
+   sudo raspi-config
+   ```
+   → <strong>インターフェースオプション</strong> → <strong>カメラ</strong> → <strong>有効にする</strong>
+2. システムを再起動します：
+   ```bash
+   sudo reboot
+   ```
+3. カメラが認識されているか確認します：
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / 接続の問題
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| 問題                          | 対処方法                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH 接続が拒否される           | `sudo raspi-config → Interface Options → SSH` |
+| デバイスがネットワーク上に表示されない    | 次のコマンドで IP アドレスを確認します： `hostname -I`                 |
+| Wi-Fi が遅い / 接続が不安定 | 2.4 GHz 帯を優先し、OS を更新します                |
+| Pi にヘッドレスでアクセスできない     | 追加します `ssh` ファイルをブートパーティションに              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. パフォーマンスの問題
 
-Close unused applications
+### ❗ Raspberry Pi の動作が遅い / 動作がもたつく
 
-Reduce background services
+使用していないアプリケーションを終了する
 
-Use Lite OS if no desktop needed
+バックグラウンドサービスを減らす
 
-Ensure sufficient power supply (5V/3A or better)
+デスクトップ環境が不要な場合は Lite OS を使用する
 
-Check CPU load:
-top
-htop
+電源が十分であることを確認する (5V/3A 以上)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU を確認する / メモリ使用量:** 
+  ```bash
+  top
+  htop
+  ```
+* **ストレージの問題:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**：  
-本書類はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されました。正確性には努めておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。原文の言語によるオリジナル文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間翻訳を推奨いたします。本翻訳の利用により生じたいかなる誤解や解釈違いについても、一切責任を負いかねます。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
-# Hướng Dẫn Khắc Phục Sự Cố Raspberry Pi
+# Hướng dẫn khắc phục sự cố Raspberry Pi
 
-Hướng dẫn này cung cấp giải pháp cho các sự cố phổ biến gặp phải khi chạy các dự án IoT trên thiết bị Raspberry Pi.  
-Nó được thiết kế dành cho người mới bắt đầu theo chương trình IoT-For-Beginners, nhưng cũng hữu ích cho phát triển Pi nói chung.
+Hướng dẫn này cung cấp giải pháp cho các sự cố thường gặp khi chạy dự án IoT trên thiết bị Raspberry Pi.  
+Hướng dẫn dành cho người mới bắt đầu theo học chương trình IoT-For-Beginners, nhưng cũng hữu ích cho việc phát triển trên Pi nói chung.
 
 ---
 
-## 1. Lỗi Cài Đặt & Phụ Thuộc
+## 1. Lỗi cài đặt và phụ thuộc
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Điều này xảy ra khi các mô-đun Python cần thiết chưa được cài đặt.
+Sự cố này xảy ra khi các mô-đun Python cần thiết chưa được cài đặt.
 
-**Khắc phục**
+**Cách khắc phục:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Bị từ chối quyền khi chạy tập lệnh
+Thường do truy cập GPIO, I2C hoặc phần cứng hệ thống mà không có quyền nâng cao.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Cách khắc phục nhanh:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Cách khắc phục được khuyến nghị (tránh phải dùng `sudo` mỗi lần):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI không hoạt động
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Thêm người dùng vào nhóm GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ Thiết bị I2C / SPI không được phát hiện
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Bật các giao diện:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Tùy chọn giao diện**
+   
+   → **Bật I2C** / **Bật SPI**
+2. Kiểm tra xem thiết bị I2C có xuất hiện không:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Camera / Sự cố video
+❗ Không phát hiện được camera hoặc camera không khởi động
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Bật giao diện camera:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Tùy chọn giao diện** → **Camera** → **Bật**
+2. Khởi động lại hệ thống:
+   ```bash
+   sudo reboot
+   ```
+3. Kiểm tra xem camera có hiển thị không:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Sự cố kết nối
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Sự cố                          | Cách khắc phục                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Kết nối SSH bị từ chối           | `sudo raspi-config → Interface Options → SSH` |
+| Không thấy thiết bị trên mạng    | Kiểm tra IP bằng lệnh: `hostname -I`                 |
+| Wi-Fi chậm / kết nối không ổn định | Ưu tiên băng tần 2.4 GHz, cập nhật hệ điều hành                |
+| Không thể truy cập Pi ở chế độ không màn hình     | Thêm `ssh` tệp vào phân vùng khởi động              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Sự cố hiệu năng
 
-Close unused applications
+### ❗ Raspberry Pi chạy chậm / giật, lag
 
-Reduce background services
+Đóng các ứng dụng không dùng đến
 
-Use Lite OS if no desktop needed
+Giảm số dịch vụ chạy nền
 
-Ensure sufficient power supply (5V/3A or better)
+Dùng hệ điều hành Lite nếu không cần giao diện máy tính
 
-Check CPU load:
-top
-htop
+Đảm bảo nguồn điện đủ công suất (5V/3A trở lên)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Kiểm tra CPU / mức sử dụng bộ nhớ:** 
+  ```bash
+  top
+  htop
+  ```
+* **sự cố bộ nhớ lưu trữ:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tuyên bố từ chối trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ nguyên bản nên được xem là nguồn thông tin chính xác nhất. Đối với những thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc sai lệch nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# 將您的設備連接到互聯網
+# 將你的裝置連接至互聯網
 
-![本課程的手繪筆記概述](../../../../../translated_images/zh-MO/lesson-4.7344e074ea68fa54.webp)
+![本課程的速寫筆記概覽](../../../../../translated_images/zh-MO/lesson-4.7344e074ea68fa54.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大版本。
+> 速寫筆記由 [Nitya Narasimhan](https://github.com/nitya)繪製。點擊圖片可查看較大版本。
 
-本課程是 [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) 的 [Hello IoT 系列](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) 的一部分。課程分為兩個視頻進行教學——一個1小時的課程和一個1小時的辦公時間，深入探討課程的部分內容並回答問題。
+本課程是以下系列的一部分： [Hello IoT 系列](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) 由 [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)。課程分為兩段影片：一小時課程，以及一小時辦公時間，深入探討課程部分內容並回答問題。
 
-[![課程4：將您的設備連接到互聯網](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![第 4 課：將你的裝置連接至互聯網](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![課程4：將您的設備連接到互聯網 - 辦公時間](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![第 4 課：將你的裝置連接至互聯網 — 辦公時間](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
-> 🎥 點擊上方圖片觀看視頻
+> 🎥 點擊上方圖片觀看影片
 
 ## 課前測驗
 
@@ -18,260 +18,262 @@
 
 ## 簡介
 
-IoT 中的 **I** 代表 **Internet**（互聯網）——雲端連接和服務使 IoT 設備的許多功能得以實現，例如從連接到設備的傳感器收集測量數據，或發送消息以控制執行器。IoT 設備通常使用標準通信協議連接到單一的雲端 IoT 服務，而該服務則與您的 IoT 應用的其他部分相連，例如 AI 服務用於根據數據做出智能決策，或網頁應用用於控制或報告。
+IoT 中的 **I** 代表 **Internet** （互聯網）——雲端連線和服務令 IoT 裝置具備許多功能，從收集連接至裝置的感應器所測得的數值，到傳送訊息以控制致動器。IoT 裝置通常會使用標準通訊協定連接至單一雲端 IoT 服務，而該服務會連接至 IoT 應用程式的其他部分，從根據資料作出明智決策的 AI 服務，到用於控制或報告的網頁應用程式。
 
-> 🎓 從傳感器收集並發送到雲端的數據稱為遙測。
+> 🎓 從感應器收集並傳送至雲端的資料稱為遙測資料。
 
-IoT 設備可以接收來自雲端的消息。這些消息通常包含命令——即指示執行某些操作的指令，無論是內部操作（例如重啟或更新固件），還是使用執行器（例如打開燈光）。
+IoT 裝置可以接收來自雲端的訊息。這些訊息通常包含命令，即執行某項操作的指示，可以在裝置內部執行 (例如重新啟動或更新韌體)，或使用致動器執行 (例如開燈).
 
-本課程介紹了 IoT 設備用於連接雲端的一些通信協議，以及它們可能發送或接收的數據類型。您還將親自操作，為您的夜燈添加互聯網控制，將 LED 控制邏輯移至本地運行的“服務器”代碼。
+本課程會介紹 IoT 裝置可用來連接雲端的部分通訊協定，以及它們可能傳送或接收的資料類型。你亦會親自使用兩者，為你的夜燈加入互聯網控制功能，並將 LED 控制邏輯移至本機執行的「伺服器」程式碼。
 
-在本課程中，我們將涵蓋：
+本課程將涵蓋：
 
-* [通信協議](../../../../../1-getting-started/lessons/4-connect-internet)
-* [消息隊列遙測傳輸（MQTT）](../../../../../1-getting-started/lessons/4-connect-internet)
-* [遙測](../../../../../1-getting-started/lessons/4-connect-internet)
-* [命令](../../../../../1-getting-started/lessons/4-connect-internet)
+* [通訊協定](#communication-protocols)
+* [訊息佇列遙測傳輸 (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [遙測資料](#telemetry)
+* [命令](#commands)
 
-## 通信協議
+## 通訊協定
 
-IoT 設備用於與互聯網通信的流行通信協議有很多。其中最流行的是基於某種代理的發布/訂閱消息。IoT 設備連接到代理並發布遙測數據，同時訂閱命令。雲端服務也連接到代理，訂閱所有遙測消息並發布命令，這些命令可以針對特定設備或設備組。
+IoT 裝置會使用多種常見通訊協定與互聯網通訊。當中最普遍的協定以發佈/訂閱訊息為基礎，並透過某種代理程式傳送。IoT 裝置會連接至代理程式，並發佈遙測資料及訂閱命令。雲端服務亦會連接至代理程式，訂閱所有遙測訊息，並向特定裝置或裝置群組發佈命令。
 
-![IoT 設備連接到代理並發布遙測數據，同時訂閱命令。雲端服務連接到代理，訂閱所有遙測數據並向特定設備發送命令。](../../../../../translated_images/zh-MO/pub-sub.7c7ed43fe9fd15d4.webp)
+![IoT 裝置會連接至代理程式，發佈遙測資料並訂閱命令。雲端服務會連接至代理程式，訂閱所有遙測資料，並向特定裝置傳送命令。](../../../../../translated_images/zh-MO/pub-sub.7c7ed43fe9fd15d4.webp)
 
-MQTT 是 IoT 設備最流行的通信協議，本課程將介紹它。其他協議包括 AMQP 和 HTTP/HTTPS。
+MQTT 是 IoT 裝置最常用的通訊協定，本課程會介紹此協定。其他協定包括 AMQP 和 HTTP/HTTPS。
 
-## 消息隊列遙測傳輸（MQTT）
+## 訊息佇列遙測傳輸 (MQTT)
 
-[MQTT](http://mqtt.org) 是一種輕量級的開放標準消息協議，可在設備之間傳遞消息。它於1999年設計用於監控石油管道，15年後由 IBM 作為開放標準發布。
+[MQTT](http://mqtt.org) 是一種輕量、開放標準的訊息協定，可在裝置之間傳送訊息。它於 1999 年設計，用來監控輸油管道，15 年後由 IBM 發佈為開放標準。
 
-MQTT 有一個單一的代理和多個客戶端。所有客戶端都連接到代理，代理根據需要將消息路由到相關客戶端。消息通過命名主題進行路由，而不是直接發送到個別客戶端。客戶端可以發布到某個主題，任何訂閱該主題的客戶端都會收到消息。
+MQTT 採用單一代理程式和多個用戶端。所有用戶端都會連接至代理程式，由代理程式將訊息轉送至相關用戶端。訊息會透過命名主題轉送，而非直接傳送至個別用戶端。用戶端可以向某個主題發佈訊息，而所有訂閱該主題的用戶端都會收到訊息。
 
-![IoT 設備在 /telemetry 主題上發布遙測數據，雲端服務訂閱該主題](../../../../../translated_images/zh-MO/mqtt.cbf7f21d9adc3e17.webp)
+![IoT 裝置向 /遙測主題發佈遙測資料，而雲端服務則訂閱該主題](../../../../../translated_images/zh-MO/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ 做些研究。如果您有大量 IoT 設備，如何確保您的 MQTT 代理能夠處理所有消息？
+✅ 做一些資料搜集。如果你有大量 IoT 裝置，如何確保 MQTT 代理程式能處理所有訊息？
 
-### 將您的 IoT 設備連接到 MQTT
+### 將你的 IoT 裝置連接至 MQTT
 
-為夜燈添加互聯網控制的第一步是將其連接到 MQTT 代理。
+為夜燈加入互聯網控制功能的第一步，是將它連接至 MQTT 代理程式。
 
 #### 任務
 
-將您的設備連接到 MQTT 代理。
+將你的裝置連接至 MQTT 代理程式。
 
-在本課程的這部分，您將把 IoT 夜燈連接到互聯網，以便遠程控制。稍後在本課程中，您的 IoT 設備將通過 MQTT 向公共 MQTT 代理發送光線水平的遙測消息，該消息將由您編寫的服務器代碼接收。此代碼將檢查光線水平並向設備發送命令消息，指示其打開或關閉 LED。
+在本部分課程中，你會將 IoT 夜燈連接至互聯網，以便遙距控制。稍後，你的 IoT 裝置會透過 MQTT 將包含亮度的遙測訊息傳送至公用 MQTT 代理程式，然後由你編寫的伺服器程式碼接收。該程式碼會檢查亮度，並向裝置傳送命令訊息，指示它開啟或關閉 LED。
 
-這種設置的實際應用場景可能是從多個光線傳感器收集數據後再決定是否打開燈光，例如在有大量燈光的地方，如體育場。這樣可以避免僅因一個傳感器被雲層或鳥遮擋而打開燈光，而其他傳感器檢測到足夠的光線。
+這種設定在現實世界中的應用例子，是在有大量燈具的地方（例如體育場）收集多個光線感應器的資料，再決定是否開燈。這樣可避免只有一個感應器被雲或鳥遮擋、但其他感應器仍偵測到足夠光線時，就開啟燈具。
 
-✅ 還有哪些情況需要在發送命令之前評估多個傳感器的數據？
+✅ 還有哪些情況需要先評估多個感應器的資料，才傳送命令？
 
-為了簡化本次作業中 MQTT 代理的設置，您可以使用一個運行 [Eclipse Mosquitto](https://www.mosquitto.org) 的公共測試服務器，這是一個開源的 MQTT 代理。此測試代理可在 [test.mosquitto.org](https://test.mosquitto.org) 公開使用，且不需要設置帳戶，是測試 MQTT 客戶端和服務器的絕佳工具。
+在此作業中，你毋須處理設定 MQTT 代理程式的複雜步驟，可以使用由以下項目執行的公用測試伺服器： [Eclipse Mosquitto](https://www.mosquitto.org)，這是一個開放原始碼的 MQTT 代理程式。此測試代理程式可在 [test.mosquitto.org](https://test.mosquitto.org)公開使用，而且毋須建立帳戶，是測試 MQTT 用戶端和伺服器的絕佳工具。
 
-> 💁 此測試代理是公開且不安全的。任何人都可以監聽您發布的內容，因此不應用於需要保密的數據。
+> 💁 此測試代理程式是公開且不安全的。任何人都可能監聽你發佈的內容，因此不應用於任何需要保密的資料
 
-![作業的流程圖，顯示光線水平的讀取和檢查，以及 LED 的控制](../../../../../translated_images/zh-MO/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![作業流程圖，展示如何讀取及檢查光線亮度，並控制 LED](../../../../../translated_images/zh-MO/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-按照以下相關步驟將您的設備連接到 MQTT 代理：
+請按照以下相關步驟，將你的裝置連接至 MQTT 代理程式：
 
-* [Arduino - Wio Terminal](wio-terminal-mqtt.md)
-* [單板計算機 - Raspberry Pi/虛擬 IoT 設備](single-board-computer-mqtt.md)
+* [Arduino — Wio Terminal](wio-terminal-mqtt.md)
+* [單板電腦 — Raspberry Pi/虛擬 IoT 裝置](single-board-computer-mqtt.md)
 
 ### 深入了解 MQTT
 
-主題可以有層次結構，客戶端可以使用通配符訂閱不同層次的主題。例如，您可以將溫度遙測消息發送到 `/telemetry/temperature` 主題，將濕度消息發送到 `/telemetry/humidity` 主題，然後在您的雲端應用中訂閱 `/telemetry/*` 主題以接收溫度和濕度的遙測消息。
+主題可以有階層，用戶端亦可使用萬用字元訂閱階層中的不同層級。例如，你可以將溫度遙測訊息傳送至 `/telemetry/temperature` 主題，並將濕度訊息傳送至 `/telemetry/humidity` 主題，然後在雲端應用程式中訂閱 `/telemetry/*` 主題，以接收溫度和濕度遙測訊息。
 
-消息可以設置服務質量（QoS），以確定消息接收的保證程度。
+訊息可設定服務品質 (QoS)，以決定訊息送達的保證程度。
 
-* 最多一次 - 消息僅發送一次，客戶端和代理不採取額外步驟確認交付（即發送後不再關注）。
-* 至少一次 - 發送方多次重試消息，直到收到確認（即確認交付）。
-* 恰好一次 - 發送方和接收方進行兩級握手，以確保僅接收一份消息（即保證交付）。
+* 最多一次 — 訊息只會傳送一次，用戶端和代理程式不會採取額外步驟確認訊息已送達 (盡力而為).
+* 至少一次 — 傳送方會多次重新傳送訊息，直至收到確認為止 (確認送達).
+* 恰好一次 — 傳送方和接收方會進行兩階段交握，確保只收到一份訊息副本 (確保送達).
 
-✅ 哪些情況可能需要保證交付的消息，而不是發送後不再關注的消息？
+✅ 哪些情況可能需要使用確保送達的訊息，而非盡力而為的訊息？
 
-雖然 MQTT 的名稱中有消息隊列（Message Queueing），但它實際上並不支持消息隊列。這意味著如果客戶端斷開連接，然後重新連接，它不會接收到斷開期間發送的消息，除非這些消息已通過 QoS 過程開始處理。消息可以設置保留標誌。如果設置了此標誌，MQTT 代理將存儲該主題上最後發送的消息，並將其發送給後來訂閱該主題的客戶端。這樣，客戶端將始終獲得最新消息。
+雖然名稱是訊息佇列 (MQTT 中的縮寫字母)，但它實際上並不支援訊息佇列。這表示用戶端中斷連線後再重新連線時，不會收到中斷期間傳送的訊息；但已使用 QoS 流程開始處理的訊息除外。訊息可以設定保留旗標。若設定此旗標，MQTT 代理程式便會儲存該主題上最後傳送的訊息，並在日後有用戶端訂閱該主題時將訊息傳送給它們。這樣，用戶端便能一直取得最新訊息。
 
-MQTT 還支持保持連接功能，在消息之間的長時間間隔期間檢查連接是否仍然有效。
+MQTT 亦支援保持連線功能，可在訊息傳送間隔較長時檢查連線是否仍然有效。
 
-> 🦟 [Eclipse Foundation 的 Mosquitto](https://mosquitto.org) 提供了一個免費的 MQTT 代理，您可以自行運行以實驗 MQTT，還有一個公共 MQTT 代理可用於測試您的代碼，托管於 [test.mosquitto.org](https://test.mosquitto.org)。
+> 🦟 [Eclipse Foundation 的 Mosquitto](https://mosquitto.org) 提供免費的 MQTT 代理程式，供你自行執行並試用 MQTT；亦提供可用來測試程式碼的公用 MQTT 代理程式，網址為 [test.mosquitto.org](https://test.mosquitto.org).
 
-MQTT 連接可以是公開和開放的，也可以通過用戶名和密碼或證書進行加密和安全保護。
+MQTT 連線可以是公開且開放的，也可以使用使用者名稱和密碼或憑證進行加密和保護。
 
-> 💁 MQTT 通過 TCP/IP 進行通信，這與 HTTP 使用的底層網絡協議相同，但使用不同的端口。您還可以通過 Websockets 使用 MQTT 與在瀏覽器中運行的網頁應用通信，或者在防火牆或其他網絡規則阻止標準 MQTT 連接的情況下使用。
+> 💁 MQTT 使用 TCP/IP 通訊，與 HTTP 使用相同的底層網絡協定，但使用不同連接埠。你亦可以透過 WebSocket 使用 MQTT，與在瀏覽器中執行的網頁應用程式通訊，或在防火牆或其他網絡規則封鎖標準 MQTT 連線時使用。
 
-## 遙測
+## 遙測資料
 
-遙測一詞源於希臘語，意為遠程測量。遙測是從傳感器收集數據並將其發送到雲端的行為。
+遙測一詞源自希臘語詞根，意指遙距測量。遙測是從感應器收集資料並傳送至雲端的過程。
 
-> 💁 最早的遙測設備之一於1874年在法國發明，通過物理電線將蒙特布朗的即時天氣和積雪深度數據傳送到巴黎。當時尚未有無線技術。
+> 💁 最早期的遙測裝置之一於 1874 年在法國發明，透過即時傳送天氣和勃朗峰積雪深度資料至巴黎。當時尚未有無線技術，因此使用實體電線。
 
-讓我們回顧一下課程1中的智能溫控器示例。
+讓我們回顧第 1 課中的智能恆溫器例子。
 
-![一個使用多個房間傳感器的互聯網連接溫控器](../../../../../translated_images/zh-MO/telemetry.21e5d8b97649d2eb.webp)
+![配備多個房間感應器、連接互聯網的恆溫器](../../../../../translated_images/zh-MO/telemetry.21e5d8b97649d2eb.webp)
 
-溫控器具有溫度傳感器以收集遙測數據。它很可能內置一個溫度傳感器，並可能通過無線協議（例如 [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy)）連接到多個外部溫度傳感器。
+恆溫器配備溫度感應器以收集遙測資料。它很可能內置一個溫度感應器，並可能透過無線協定連接多個外置溫度感應器，例如 [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-它可能發送的遙測數據示例如下：
+它可能傳送的遙測資料例子如下：
 
-| 名稱 | 值 | 描述 |
+| 名稱 | 數值 | 描述 |
 | ---- | ----- | ----------- |
-| `thermostat_temperature` | 18°C | 由溫控器內置溫度傳感器測量的溫度 |
-| `livingroom_temperature` | 19°C | 由遠程溫度傳感器測量的溫度，該傳感器已命名為 `livingroom` 以識別其所在房間 |
-| `bedroom_temperature` | 21°C | 由遠程溫度傳感器測量的溫度，該傳感器已命名為 `bedroom` 以識別其所在房間 |
+| `thermostat_temperature` | 18°C | 由恆溫器內置的溫度感應器測得的溫度 |
+| `livingroom_temperature` | 19°C | 由遠端溫度感應器測得的溫度；該感應器的名稱已設定為 `livingroom` 用來識別它所在的房間 |
+| `bedroom_temperature` | 21°C | 由遠端溫度感應器測得的溫度；該感應器的名稱已設定為 `bedroom` 用來識別它所在的房間 |
 
-雲端服務可以使用這些遙測數據來決定發送哪些命令以控制加熱。
+雲端服務隨後可運用這些遙測資料，決定傳送哪些命令來控制暖氣。
 
-### 從您的 IoT 設備發送遙測數據
+### 從你的 IoT 裝置傳送遙測資料
 
-為夜燈添加互聯網控制的下一步是將光線水平的遙測數據發送到 MQTT 代理的遙測主題。
+為夜燈加入互聯網控制功能的下一步，是將亮度遙測資料傳送至 MQTT 代理程式上的遙測主題。
 
-#### 任務 - 從您的 IoT 設備發送遙測數據
+#### 任務 — 從你的 IoT 裝置傳送遙測資料
 
-將光線水平的遙測數據發送到 MQTT 代理。
+將亮度遙測資料傳送至 MQTT 代理程式。
 
-數據以 JSON 格式編碼——JSON 是 JavaScript Object Notation 的縮寫，是一種使用鍵/值對以文本形式編碼數據的標準。
+資料會以 JSON 編碼，即 JavaScript Object Notation（JavaScript 物件表示法）的簡稱，這是一種使用鍵/值配對以文字編碼資料的標準。
 
-✅ 如果您之前未接觸過 JSON，可以在 [JSON.org 文檔](https://www.json.org/) 中了解更多。
+✅ 如果你未接觸過 JSON，可以在以下網站進一步了解： [JSON.org 文件](https://www.json.org/).
 
-按照以下相關步驟從您的設備向 MQTT 代理發送遙測數據：
+請按照以下相關步驟，從你的裝置向 MQTT 代理程式傳送遙測資料：
 
-* [Arduino - Wio Terminal](wio-terminal-telemetry.md)
-* [單板計算機 - Raspberry Pi/虛擬 IoT 設備](single-board-computer-telemetry.md)
+* [Arduino — Wio Terminal](wio-terminal-telemetry.md)
+* [單板電腦 — Raspberry Pi/虛擬 IoT 裝置](single-board-computer-telemetry.md)
 
-### 從 MQTT 代理接收遙測數據
+### 從 MQTT 代理程式接收遙測資料
 
-如果沒有接收端，發送遙測數據就沒有意義。光線水平的遙測數據需要有接收端來處理這些數據。該“服務器”代碼是您將作為更大 IoT 應用的一部分部署到雲端服務的代碼，但在這裡，您將在本地計算機上運行此代碼（或者如果您直接在 Raspberry Pi 上編碼，也可以在 Pi 上運行）。服務器代碼由一個 Python 應用組成，該應用通過 MQTT 接收光線水平的遙測消息。稍後在本課程中，您將使其回覆命令消息，指示打開或關閉 LED。
+如果沒有接收端監聽，傳送遙測資料便毫無意義。亮度遙測資料需要有接收端監聽並處理資料。這類「伺服器」程式碼通常會作為大型 IoT 應用程式的一部分部署至雲端服務；不過在此，你會在自己的電腦上本機執行程式碼 (如果你直接在 Raspberry Pi 上編寫程式，也可以在 Pi 上執行)。伺服器程式碼由一個 Python 應用程式組成，負責透過 MQTT 監聽包含亮度的遙測訊息。稍後在本課程中，你會令它回覆一則命令訊息，指示 LED 開啟或關閉。
 
-✅ 做些研究：如果沒有接收端，MQTT 消息會發生什麼？
+✅ 做一些資料搜集：如果沒有接收端監聽，MQTT 訊息會怎樣？
 
 #### 安裝 Python 和 VS Code
 
-如果您本地尚未安裝 Python 和 VS Code，您需要安裝它們以編寫服務器代碼。如果您使用虛擬 IoT 設備或在 Raspberry Pi 上工作，則可以跳過此步驟，因為您應該已經安裝並配置好。
+如果你的本機尚未安裝 Python 和 VS Code，便需要安裝兩者以編寫伺服器程式。如果你使用虛擬 IoT 裝置或在 Raspberry Pi 上操作，可以略過此步驟，因為兩者應已安裝及設定妥當。
 
-##### 任務 - 安裝 Python 和 VS Code
+##### 任務 — 安裝 Python 和 VS Code
 
 安裝 Python 和 VS Code。
 
-1. 安裝 Python。請參考 [Python 下載頁面](https://www.python.org/downloads/) 以獲取安裝最新版本 Python 的說明。
+1. 安裝 Python。請參閱 [Python 下載頁面](https://www.python.org/downloads/) ，查看安裝最新版本 Python 的指示。
 
-2. 安裝 Visual Studio Code (VS Code)。這是您將用來用 Python 編寫虛擬設備代碼的編輯器。請參考 [VS Code 文檔](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) 以獲取安裝 VS Code 的說明。
-💁 您可以自由選擇任何 Python IDE 或編輯器來完成這些課程，如果您有偏好的工具，但課程中的指導將基於使用 VS Code。
-1. 安裝 VS Code 的 Pylance 擴充套件。這是一個為 VS Code 提供 Python 語言支援的擴充套件。請參考 [Pylance 擴充套件文件](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) 以了解如何在 VS Code 中安裝此擴充套件。
+1. 安裝 Visual Studio Code (VS Code)。你會使用這個編輯器，以 Python 編寫虛擬裝置程式碼。請參閱 [VS Code 文件](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ，查看安裝 VS Code 的指示。
 
-#### 配置 Python 虛擬環境
+    > 💁 如果你有慣用的工具，可以自由使用任何 Python IDE 或編輯器來完成這些課程；不過課程會以使用 VS Code 為基礎提供指示。
 
-Python 的一個強大功能是能夠安裝 [pip 套件](https://pypi.org)——這些是由其他人撰寫並發布到網路上的程式碼套件。你可以使用一個指令將 pip 套件安裝到你的電腦上，然後在程式碼中使用該套件。接下來你將使用 pip 安裝一個用於 MQTT 通訊的套件。
+1. 安裝 VS Code Pylance 擴充功能。這是 VS Code 的擴充功能，可提供 Python 語言支援。請參閱 [Pylance 擴充功能文件](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ，查看如何在 VS Code 中安裝此擴充功能的指示。
 
-預設情況下，當你安裝一個套件時，它會在你的電腦上全域可用，這可能會導致套件版本的問題，例如某個應用程式依賴於某個版本的套件，但當你為另一個應用程式安裝新版本時，可能會導致問題。為了解決這個問題，你可以使用 [Python 虛擬環境](https://docs.python.org/3/library/venv.html)，它本質上是 Python 的一個副本，存放在專用的資料夾中，當你安裝 pip 套件時，它們只會安裝到該資料夾中。
+#### 設定 Python 虛擬環境
 
-##### 任務 - 配置 Python 虛擬環境
+Python 的強大功能之一，是能夠安裝 [pip 套件](https://pypi.org) ——這些是由其他人編寫並發佈至互聯網的程式碼套件。你只需使用一個命令，便可在電腦上安裝 pip 套件，然後在程式碼中使用它。你將會使用 pip 安裝一個用於透過 MQTT 通訊的套件。
 
-配置 Python 虛擬環境並安裝 MQTT 的 pip 套件。
+預設情況下，安裝套件後，它會在電腦上的任何位置都可用；這可能會導致套件版本問題，例如某個應用程式依賴的套件版本，可能會在你為另一個應用程式安裝新版本後失效。要解決這個問題，你可以使用一個 [Python 虛擬環境](https://docs.python.org/3/library/venv.html)，基本上就是放在專用資料夾中的 Python 副本；安裝 pip 套件時，套件只會安裝到該資料夾。
 
-1. 在終端或命令列中，執行以下指令以在你選擇的位置建立並進入一個新目錄：
+##### 工作 — 設定 Python 虛擬環境
+
+設定 Python 虛擬環境並安裝 MQTT pip 套件。
+
+1. 在終端機或命令提示字元中，於你選擇的位置執行以下指令，以建立並進入新的目錄：
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. 現在執行以下指令，在 `.venv` 資料夾中建立虛擬環境：
+1. 現在執行以下指令，在 `.venv` 資料夾
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 你需要明確呼叫 `python3` 來建立虛擬環境，以防你的系統同時安裝了 Python 2 和 Python 3（最新版本）。如果安裝了 Python 2，呼叫 `python` 可能會使用 Python 2 而不是 Python 3。
+    > 💁 你需要明確呼叫 `python3` 來建立虛擬環境，以防你除了 Python 3 之外也安裝了 Python 2，並確保使用 (的最新版本)。如果你安裝了 Python2，呼叫 `python` 時便會使用 Python 2，而不是 Python 3
 
-1. 啟動虛擬環境：
+1. 啟用虛擬環境：
 
     * 在 Windows 上：
-        * 如果你使用命令提示字元，或透過 Windows Terminal 使用命令提示字元，執行以下指令：
+        * 如果你使用命令提示字元，或 Windows Terminal 中的命令提示字元，請執行：
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * 如果你使用 PowerShell，執行以下指令：
+        * 如果你使用 PowerShell，請執行：
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * 在 macOS 或 Linux 上，執行以下指令：
+    * 在 macOS 或 Linux 上，請執行：
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 這些指令應該在你執行建立虛擬環境的指令的同一位置執行。你永遠不需要進入 `.venv` 資料夾，應該始終在建立虛擬環境的資料夾中執行啟動指令以及任何安裝套件或執行程式碼的指令。
+    > 💁 這些指令應在你執行建立虛擬環境指令的同一位置執行。你永遠不需要進入 `.venv` 資料夾；你應始終在建立虛擬環境時所在的資料夾中執行啟用指令，以及任何安裝套件或執行程式碼的指令。
 
-1. 啟動虛擬環境後，預設的 `python` 指令將執行用於建立虛擬環境的 Python 版本。執行以下指令以檢查版本：
+1. 啟用虛擬環境後，預設的 `python` 指令會執行用來建立虛擬環境的 Python 版本。執行以下指令以取得版本：
 
     ```sh
     python --version
     ```
 
-    輸出類似以下內容：
+    輸出會與以下內容相似：
 
     ```output
     (.venv) ➜  nightlight-server python --version
     Python 3.9.1
     ```
 
-    > 💁 你的 Python 版本可能不同——只要是 3.6 或更高版本即可。如果不是，請刪除此資料夾，安裝更新版本的 Python，然後重試。
+    > 💁 請使用目前仍受支援的 Python 版本。Paho-MQTT 2 需要 Python 3.7 或更新版本。如果你的 Python 版本太舊，請安裝受支援的版本，然後重新建立此虛擬環境。
 
-1. 執行以下指令以安裝 [Paho-MQTT](https://pypi.org/project/paho-mqtt/) 的 pip 套件，這是一個流行的 MQTT 庫。
+1. 執行以下指令，安裝 [Paho-MQTT](https://pypi.org/project/paho-mqtt/)的 pip 套件。這是一個廣受歡迎的 MQTT 程式庫。
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.1,<3"
     ```
 
-    此 pip 套件僅會安裝在虛擬環境中，且在虛擬環境外不可用。
+    此 pip 套件只會安裝在虛擬環境中，在此環境以外將無法使用。
 
-#### 撰寫伺服器程式碼
+#### 編寫伺服器程式碼
 
-現在可以使用 Python 撰寫伺服器程式碼。
+現在可以用 Python 編寫伺服器程式碼。
 
-##### 任務 - 撰寫伺服器程式碼
+##### 工作 — 編寫伺服器程式碼
 
-撰寫伺服器程式碼。
+編寫伺服器程式碼。
 
-1. 在虛擬環境中，透過終端或命令列執行以下指令以建立名為 `app.py` 的 Python 檔案：
+1. 在終端機或命令提示字元中，於虛擬環境內執行以下指令，建立名為 `app.py`:
 
-    * 在 Windows 上執行：
+    * 的 Python 檔案：
 
         ```cmd
         type nul > app.py
         ```
 
-    * 在 macOS 或 Linux 上執行：
+    * 在 Windows 上執行：
 
         ```cmd
         touch app.py
         ```
 
-1. 在 VS Code 中開啟目前資料夾：
+1. 在 macOS 或 Linux 上執行：
 
     ```sh
     code .
     ```
 
-1. 當 VS Code 啟動時，它會啟動 Python 虛擬環境。這會顯示在底部狀態列中：
+1. 在 VS Code 中開啟目前資料夾：
 
-    ![VS Code 顯示選擇的虛擬環境](../../../../../translated_images/zh-MO/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code 顯示已選取的虛擬環境](../../../../../translated_images/zh-MO/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. 如果 VS Code 的終端在啟動時已經在執行，它可能不會啟動虛擬環境。最簡單的解決方法是使用 **終止活動終端實例** 按鈕終止終端：
+1. VS Code 啟動時，如果 VS Code 終端機已在執行，它就不會啟用虛擬環境。最簡單的方法是使用 <strong>終止目前使用中的終端機執行個體</strong> 按鈕終止終端機：
 
-    ![VS Code 終止活動終端實例按鈕](../../../../../translated_images/zh-MO/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Code「終止目前使用中的終端機執行個體」按鈕](../../../../../translated_images/zh-MO/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. 透過選擇 *終端 -> 新終端* 或按下 `` CTRL+` `` 啟動新的 VS Code 終端。新的終端會載入虛擬環境，並在終端中顯示啟動指令。虛擬環境的名稱（`.venv`）也會顯示在提示符中：
+1. 選取 *終端機 —> 新增終端機，或按下 `` CTRL+` ``。新終端機會載入虛擬環境，並在終端機中顯示啟用虛擬環境的呼叫指令。虛擬環境的名稱 (`.venv`) 亦會顯示在提示字元中：
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. 從 VS Code 的檔案瀏覽器中開啟 `app.py` 檔案，並加入以下程式碼：
+1. 在 VS Code 檔案總管中開啟 `app.py` 檔案，並加入以下程式碼：
 
     ```python
     import json
@@ -284,7 +286,7 @@ Python 的一個強大功能是能夠安裝 [pip 套件](https://pypi.org)——
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -300,25 +302,25 @@ Python 的一個強大功能是能夠安裝 [pip 套件](https://pypi.org)——
         time.sleep(2)
     ```
 
-    將第 6 行的 `<ID>` 替換為你在建立裝置程式碼時使用的唯一 ID。
+    將 `<ID>` 第 6 行的內容替換為你建立裝置程式碼時使用的唯一 ID。
 
-    ⚠️ 此 ID **必須**與你在裝置上使用的 ID 相同，否則伺服器程式碼將無法訂閱或發布到正確的主題。
+    ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
-    此程式碼建立了一個具有唯一名稱的 MQTT 客戶端，並連接到 *test.mosquitto.org* broker。接著它啟動了一個處理迴圈，該迴圈在背景執行緒中運行，監聽任何已訂閱主題的訊息。
+    This code creates an MQTT client with a unique name using Paho's version 2 callback API, and connects to the *test.mosquitto.org* broker. The `client_id` keyword keeps the client name separate from the callback API version. It then starts a processing loop that runs on a background thread listening for messages on any subscribed topics.
 
-    客戶端接著訂閱了 telemetry 主題的訊息，並定義了一個函數，當接收到訊息時會被呼叫。當接收到 telemetry 訊息時，`handle_telemetry` 函數會被呼叫，並將接收到的訊息打印到控制台。
+    The client then subscribes to messages on the telemetry topic, and defines a function that is called when a message is received. When a telemetry message is received, the `handle_telemetry` function is called, printing the message received to the console.
 
-    最後，一個無限迴圈保持應用程式運行。MQTT 客戶端在背景執行緒中監聽訊息，並在主應用程式運行期間始終保持運行。
+    Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
-1. 從 VS Code 的終端執行以下指令以運行你的 Python 應用程式：
+1. 在 VS Code 終端機中執行以下指令，以執行你的 Python 應用程式：
 
     ```sh
     python app.py
     ```
 
-    應用程式將開始監聽來自 IoT 裝置的訊息。
+    應用程式會開始接收 IoT 裝置傳來的訊息。
 
-1. 確保你的裝置正在運行並發送 telemetry 訊息。調整你的實體或虛擬裝置檢測的光線水平。接收到的訊息將打印到終端。
+1. 確保你的裝置正在執行並傳送遙測訊息。調整實體或虛擬裝置偵測到的光線亮度。收到的訊息會列印在終端機中。
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -326,55 +328,55 @@ Python 的一個強大功能是能夠安裝 [pip 套件](https://pypi.org)——
     Message received: {'light': 400}
     ```
 
-    nightlight 虛擬環境中的 app.py 檔案必須正在運行，nightlight-server 虛擬環境中的 app.py 檔案才能接收到發送的訊息。
+    nightlight 虛擬環境中的 app.py 檔案必須保持執行，nightlight-server 虛擬環境中的 app.py 檔案才可以接收傳送過來的訊息。
 
 > 💁 你可以在 [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) 資料夾中找到此程式碼。
 
-### 應該多久發送一次 telemetry？
+### 應該多久傳送一次遙測資料？
 
-關於 telemetry 的一個重要考量是應該多久測量並發送一次數據？答案是——視情況而定。如果頻繁測量，你可以更快地對測量變化做出反應，但這會消耗更多電力、更多頻寬，生成更多數據，並需要更多的雲端資源來處理。你需要測量得足夠頻繁，但不能過於頻繁。
+遙測資料的一個重要考量是應該多久測量和傳送一次資料。答案是：視乎情況而定。頻繁測量可以更快回應測量值的變化，但會消耗更多電力、佔用更多頻寬、產生更多資料，亦需要更多雲端資源來處理。測量頻率要足夠高，但也不能太高。
 
-對於溫控器，每隔幾分鐘測量一次可能已經足夠，因為溫度不會頻繁變化。如果你一天只測量一次，那麼可能會在晴天的中午因夜間溫度而加熱房屋；而如果你每秒測量一次，則會生成數千個不必要的重複溫度測量，這會影響使用者的網速和頻寬（對於有限頻寬計劃的使用者來說是個問題），消耗更多電力，這對於像遠端感測器這樣的電池供電裝置可能是個問題，並增加雲端計算資源的處理和存儲成本。
+對於恆溫器來說，每隔幾分鐘測量一次大概已經足夠，因為溫度不會經常變化。如果你每天只測量一次，可能會在晴朗的日間仍以夜間溫度為依據為屋內供暖；但如果每秒測量一次，便會產生數以千計不必要的重複溫度測量資料，佔用使用者的互聯網速度和頻寬 (這會為頻寬方案有限的人帶來問題)、消耗更多電力，這對遙距感測器等電池供電裝置可能會造成問題，亦會增加供應商處理和儲存資料所需的雲端運算資源成本。
 
-如果你在監控工廠中某台機器的數據，而該機器如果故障可能會造成災難性損失和數百萬美元的收入損失，那麼可能需要每秒多次測量。浪費頻寬總比錯過顯示機器需要停止並修復的 telemetry 更好。
+如果你監察工廠機器的資料，而機器故障可能造成災難性損毀和數百萬美元的收入損失，那麼每秒測量多次可能是必要的。寧可浪費頻寬，也不要錯過顯示機器需要停機維修、以免故障的遙測資料。
 
-> 💁 在這種情況下，你可能會考慮使用邊緣裝置來先處理 telemetry，以減少對網路的依賴。
+> 💁 在這種情況下，你可以考慮使用邊緣裝置先處理遙測資料，以減少對互聯網的依賴。
 
 ### 連線中斷
 
-網路連線可能不穩定，斷線是常見的情況。在這種情況下，IoT 裝置應該怎麼做——丟失數據，還是存儲數據直到連線恢復？答案同樣是視情況而定。
+互聯網連線可能不可靠，服務中斷亦很常見。在這種情況下，IoT 裝置應該怎樣做？應該丟失資料，還是先儲存資料，直至連線恢復？答案同樣是視乎情況而定。
 
-對於溫控器，數據可能可以在新的溫度測量完成後丟失。加熱系統不會在意 20 分鐘前的溫度是 20.5°C，如果現在的溫度是 19°C，那麼現在的溫度才是決定加熱是否開啟的關鍵。
+對於恆溫器來說，測得新的溫度後，之前的資料大概可以立即丟棄。如果現在的溫度是 19°C，供暖系統不會在意 20 分鐘前是 20.5°C；決定應否開啟或關閉供暖的是目前的溫度。
 
-對於機器，你可能希望保留數據，特別是如果這些數據用於趨勢分析。有些機器學習模型可以通過查看一段時間內的數據（例如過去一小時）來檢測數據流中的異常，並識別異常數據。這通常用於預測性維護，尋找可能即將發生故障的跡象，以便在故障發生前進行修理或更換。你可能希望每一個機器的 telemetry 都被發送，以便進行異常檢測，因此一旦 IoT 裝置重新連線，它將發送所有在網路中斷期間生成的 telemetry。
+對於機器，你可能會想保留資料，尤其是當資料用於尋找趨勢時。有些機器學習模型會檢視指定時間段內的資料，從資料流中偵測異常 (例如最近一小時) 的資料，並找出異常資料。這通常用於預測性維護，尋找可能表示某個部件即將故障的跡象，讓你可以在故障發生前維修或更換部件。你可能會想傳送機器的每一筆遙測資料，以便進行異常偵測；因此，IoT 裝置重新連線後，便會傳送互聯網中斷期間產生的所有遙測資料。
 
-IoT 裝置設計者還應考慮 IoT 裝置在網路中斷或因位置導致信號丟失時是否仍能使用。一個智能溫控器應該能在無法將 telemetry 發送到雲端的情況下做出有限的決策來控制加熱。
+IoT 裝置設計人員亦應考慮，當互聯網中斷或因所在位置而失去訊號時，IoT 裝置是否仍可使用。即使因服務中斷而無法將遙測資料傳送至雲端，智能恆溫器也應能作出一些有限的決定，以控制供暖。
 
-[![這輛法拉利因為有人在地下室嘗試升級而變磚，因為沒有手機信號](../../../../../translated_images/zh-MO/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![有人嘗試在地底升級這輛 Ferrari，當時沒有手機訊號，結果令它無法運作](../../../../../translated_images/zh-MO/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-為了讓 MQTT 處理連線中斷，裝置和伺服器程式碼需要負責確保訊息的傳遞，例如要求所有發送的訊息都需要在回覆主題上收到回覆訊息，如果沒有收到回覆，則手動排隊以便稍後重播。
+要讓 MQTT 處理連線中斷，裝置和伺服器程式碼就需要在有需要時負責確保訊息送達。例如，可以要求每則已傳送訊息都必須透過回覆主題上的額外訊息取得回覆；若沒有收到回覆，則手動將訊息排入佇列，以便稍後重新傳送。
 
-## 指令
+## 命令
 
-指令是由雲端發送到裝置的訊息，用於指示裝置執行某些操作。大多數情況下，這涉及通過致動器輸出某些內容，但也可能是對裝置本身的指令，例如重新啟動或收集額外的 telemetry 並將其作為指令的回應返回。
+命令是由雲端傳送至裝置的訊息，用來指示裝置執行某項操作。大多數情況下，這涉及透過致動器提供某種輸出；但命令也可以是發給裝置本身的指示，例如重新啟動，或收集額外遙測資料並將其作為命令的回應傳回。
 
-![一個連接到網路的溫控器接收到開啟加熱的指令](../../../../../translated_images/zh-MO/commands.d6c06bbbb3a02cce.webp)
+![已連接互聯網的恆溫器收到開啟供暖的命令](../../../../../translated_images/zh-MO/commands.d6c06bbbb3a02cce.webp)
 
-例如，溫控器可能會接收到來自雲端的指令以開啟加熱。根據所有感測器的 telemetry 數據，如果雲端服務決定應該開啟加熱，它就會發送相關指令。
+恆溫器可以從雲端收到開啟供暖的命令。雲端服務根據所有感測器的遙測資料，判斷應該開啟供暖後，便會傳送相關命令。
 
-### 向 MQTT broker 發送指令
+### 向 MQTT 訊息代理傳送命令
 
-接下來，我們的網路控制夜燈需要伺服器程式碼向 IoT 裝置發送指令，以根據感測到的光線水平控制燈光。
+我們的互聯網控制夜燈下一步要做的，是讓伺服器程式碼向 IoT 裝置傳回命令，根據裝置感測到的光線亮度控制燈光。
 
 1. 在 VS Code 中開啟伺服器程式碼
 
-1. 在 `client_telemetry_topic` 宣告之後新增以下一行，以定義要發送指令的主題：
+1. 在 `client_telemetry_topic` 的宣告之後加入以下一行，以定義要傳送命令的主題：
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. 在 `handle_telemetry` 函數的結尾新增以下程式碼：
+1. 在 `handle_telemetry` 函式的末尾加入以下程式碼：
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -383,11 +385,11 @@ IoT 裝置設計者還應考慮 IoT 裝置在網路中斷或因位置導致信�
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    此程式碼向指令主題發送一個 JSON 訊息，其中 `led_on` 的值根據光線是否小於 300 設定為 true 或 false。如果光線小於 300，則發送 true 以指示裝置開啟 LED。
+    這會向命令主題傳送 JSON 訊息，並將 `led_on` 設為 true 或 false，視乎光線是否低於 300 而定。如果光線低於 300，就會傳送 true，指示裝置開啟 LED。
 
-1. 如前所述運行程式碼
+1. 如之前一樣執行程式碼
 
-1. 調整你的實體或虛擬裝置檢測的光線水平。接收到的訊息和發送的指令將顯示在終端：
+1. 調整實體或虛擬裝置偵測到的光線亮度。收到的訊息和傳送的命令都會顯示在終端機中：
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -397,50 +399,51 @@ IoT 裝置設計者還應考慮 IoT 裝置在網路中斷或因位置導致信�
     Sending message: {'led_on': False}
     ```
 
-> 💁 telemetry 和指令分別在單一主題上發送。這意味著來自多個裝置的 telemetry 會出現在同一 telemetry 主題上，而發送給多個裝置的指令會出現在同一指令主題上。如果你希望向特定裝置發送指令，可以使用多個主題，並以唯一的裝置 ID 命名，例如 `/commands/device1`、`/commands/device2`。這樣裝置就可以只監聽針對該裝置的訊息。
+> 💁 遙測資料和命令各自透過單一主題傳送。這表示多部裝置的遙測資料會出現在同一個遙測主題上，而發給多部裝置的命令會出現在同一個命令主題上。如果你想向指定裝置傳送命令，可以使用多個主題，並以唯一裝置 ID 命名，例如 `/commands/device1`, `/commands/device2`。這樣，裝置便可以只監聽專門發給自己的訊息。
 
 > 💁 你可以在 [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) 資料夾中找到此程式碼。
 
-### 在 IoT 裝置上處理指令
+### 在 IoT 裝置上處理命令
 
-現在伺服器已經開始發送指令，你可以在 IoT 裝置上新增程式碼來處理指令並控制 LED。
+現在伺服器已開始傳送命令，你可以在 IoT 裝置中加入程式碼，以處理命令並控制 LED。
 
-按照以下相關步驟來監聽來自 MQTT broker 的指令：
+按照下方相關步驟，監聽 MQTT 訊息代理發出的命令：
 
-* [Arduino - Wio Terminal](wio-terminal-commands.md)
-* [單板電腦 - Raspberry Pi/虛擬 IoT 裝置](single-board-computer-commands.md)
+* [Arduino — Wio Terminal](wio-terminal-commands.md)
+* [單板電腦 — Raspberry Pi/虛擬 IoT 裝置](single-board-computer-commands.md)
 
-一旦程式碼撰寫完成並運行，嘗試改變光線水平。觀察伺服器和裝置的輸出，並在改變光線水平時觀察 LED 的反應。
+編寫並執行此程式碼後，試着改變光線亮度。觀察伺服器和裝置的輸出，並在改變光線亮度時留意 LED。
 
 ### 連線中斷
 
-如果雲端服務需要向離線的 IoT 裝置發送指令，應該怎麼做？答案同樣是視情況而定。
+如果雲端服務需要向離線的 IoT 裝置傳送命令，應該怎樣做？答案同樣是視乎情況而定。
 
-如果最新的指令覆蓋了早期的指令，那麼早期的指令可能可以忽略。如果雲端服務發送了一個開啟加熱的指令，然後又發送了一個關閉加熱的指令，那麼可以忽略開啟指令並不重新發送。
+如果最新的命令會取代之前的命令，那麼之前的命令大概可以忽略。例如，雲端服務先傳送開啟供暖的命令，然後再傳送關閉供暖的命令；這時便可以忽略開啟供暖的命令，而不必重新傳送。
 
-如果指令需要按順序處理，例如移動機器手臂向上，然後關閉抓取器，那麼需要在連線恢復後按順序發送。
+如果命令必須依次處理，例如先將機械臂向上移動，再閉合夾爪，那麼連線恢復後便需要按順序傳送這些命令。
 
-✅ 如何讓裝置或伺服器程式碼確保指令在 MQTT 上始終按順序發送並處理？
+✅ 如有需要，裝置或伺服器程式碼可以如何確保命令透過 MQTT 按順序傳送和處理？
 
 ---
 
 ## 🚀 挑戰
 
-在過去三節課的挑戰是列出你家中、學校或工作場所中的所有 IoT 裝置，並判斷它們是基於微控制器還是單板電腦，或者是兩者的混合，並思考它們使用了哪些感測器和致動器。
-對於這些設備，思考它們可能正在發送或接收什麼消息。它們發送了哪些遙測數據？可能接收到哪些消息或指令？你認為它們的安全性如何？
+過去三節課的挑戰，是盡可能列出家中、學校或工作場所的 IoT 裝置，判斷它們是以微控制器、單板電腦，還是兩者混合方式構建，並思考它們使用了哪些感測器和致動器。
+
+對於這些裝置，思考它們可能會傳送或接收甚麼訊息。它們會傳送哪些遙測資料？可能會收到甚麼訊息或命令？你認為它們安全嗎？
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
 
-## 回顧與自學
+## 複習及自學
 
-在 [MQTT 維基百科頁面](https://wikipedia.org/wiki/MQTT)上閱讀更多有關 MQTT 的內容。
+在以下網站閱讀更多 MQTT 資料： [MQTT 維基百科頁面](https://wikipedia.org/wiki/MQTT).
 
-嘗試自己運行一個 MQTT broker，使用 [Mosquitto](https://www.mosquitto.org)，並從你的 IoT 設備和伺服器代碼連接到它。
+嘗試使用 [Mosquitto](https://www.mosquitto.org) 自行執行 MQTT broker，並從你的 IoT 裝置和伺服器程式碼連線至該 broker。
 
-> 💁 提示 - Mosquitto 預設不允許匿名連接（即無需使用者名稱和密碼的連接），也不允許來自運行它的電腦外部的連接。
-> 你可以通過使用 [`mosquitto.conf` 配置文件](https://www.mosquitto.org/man/mosquitto-conf-5.html)進行修正，內容如下：
+> 💁 提示 - Mosquitto 預設不允許匿名連線 (即是指不使用使用者名稱和密碼連線)，而且不允許從執行它的電腦以外的位置連線。
+> 你可以透過一個 [`mosquitto.conf` 設定檔](https://www.mosquitto.org/man/mosquitto-conf-5.html) 來解決這個問題，內容如下：
 >
 > ```sh
 > listener 1883 0.0.0.0
@@ -449,9 +452,11 @@ IoT 裝置設計者還應考慮 IoT 裝置在網路中斷或因位置導致信�
 
 ## 作業
 
-[比較並對比 MQTT 與其他通信協議](assignment.md)
+[比較 MQTT 與其他通訊協定，並指出它們之間的異同](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

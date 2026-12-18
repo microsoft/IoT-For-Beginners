@@ -1,39 +1,39 @@
 [![GitHub-licenc](https://img.shields.io/github/license/microsoft/IoT-For-Beginners.svg)](https://github.com/microsoft/IoT-For-Beginners/blob/master/LICENSE)
 [![GitHub-közreműködők](https://img.shields.io/github/contributors/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/graphs/contributors/)
 [![GitHub-problémák](https://img.shields.io/github/issues/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/issues/)
-[![GitHub-pull requestek](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
-[![Várjuk a PR-eket](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub pull requestek](https://img.shields.io/github/issues-pr/microsoft/IoT-For-Beginners.svg)](https://GitHub.com/microsoft/IoT-For-Beginners/pulls/)
+[![Szívesen fogadjuk a pull requesteket](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub-figyelők](https://img.shields.io/github/watchers/microsoft/IoT-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/IoT-For-Beginners/watchers/)
+[![GitHub-megfigyelők](https://img.shields.io/github/watchers/microsoft/IoT-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/IoT-For-Beginners/watchers/)
 [![GitHub-forkok](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/network/)
 [![GitHub-csillagok](https://img.shields.io/github/stars/microsoft/IoT-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/IoT-For-Beginners/stargazers/)
 
-### Csatlakozz az Azure AI Foundry közösséghez 
+### Csatlakozz az Azure AI Foundry közösségéhez 
 
-Ha elakadsz, vagy kérdésed van az AI-alkalmazások fejlesztésével kapcsolatban, csatlakozz más tanulókhoz és tapasztalt fejlesztőkhöz az MCP-ről szóló beszélgetésekben. Ez egy támogató közösség, ahol szívesen fogadjuk a kérdéseket, és szabadon megosztjuk a tudást.
+Ha elakadsz, vagy kérdésed van az AI-alkalmazások készítésével kapcsolatban, csatlakozz a többi tanulóhoz és tapasztalt fejlesztőhöz az MCP-ről szóló beszélgetésekben. Támogató közösség vagyunk, ahol szívesen fogadjuk a kérdéseket, és szabadon megosztjuk egymással a tudásunkat.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Ha visszajelzést szeretnél adni a termékről, vagy hibába ütközöl a fejlesztés során, látogass el ide:
+Ha visszajelzésed van a termékről, vagy hibát tapasztalsz az alkalmazás készítése közben, látogass el ide:
 
 [![Microsoft Foundry fejlesztői fórum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 Az erőforrások használatának megkezdéséhez kövesd az alábbi lépéseket:
-1. **Forkold a tárházat**: Kattints erre: [![GitHub-forkok](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
-2. **Klónozd a tárházat**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
-3. [**Csatlakozz a Microsot Foundry Discordhoz, és ismerkedj meg szakértőkkel és fejlesztőtársakkal**](https://discord.com/invite/ByRwuEEgH4)
+1. **Készíts egy forkot az adattárból**: Kattints a(z) [![GitHub-forkok](https://img.shields.io/github/forks/microsoft/IoT-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/IoT-For-Beginners/fork)
+2. **Klónozd az adattárat**:   `git clone https://github.com/microsoft/IoT-For-Beginners.git`
+3. [**Csatlakozz a Microsoft Foundry Discordhoz, és ismerkedj meg szakértőkkel és fejlesztőtársaiddal**](https://discord.com/invite/ByRwuEEgH4)
 
 
 ### 🌐 Többnyelvű támogatás
 
-#### Fordítások a [Co-op Translator](https://github.com/Azure/co-op-translator) karbantartásával
+#### Fordítások karbantartója: [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arab](../ar/README.md) | [Bengáli](../bn/README.md) | [Bolgár](../bg/README.md) | [Burmai (mianmari)](../my/README.md) | [Kínai (egyszerűsített)](../zh-CN/README.md) | [Kínai (hagyományos, Hongkong)](../zh-HK/README.md) | [Kínai (hagyományos, Makaó)](../zh-MO/README.md) | [Kínai (hagyományos, Tajvan)](../zh-TW/README.md) | [Horvát](../hr/README.md) | [Cseh](../cs/README.md) | [Dán](../da/README.md) | [Holland](../nl/README.md) | [Észt](../et/README.md) | [Finn](../fi/README.md) | [Francia](../fr/README.md) | [Német](../de/README.md) | [Görög](../el/README.md) | [Héber](../he/README.md) | [Hindi](../hi/README.md) | [Magyar](./README.md) | [Indonéz](../id/README.md) | [Olasz](../it/README.md) | [Japán](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreai](../ko/README.md) | [Litván](../lt/README.md) | [Maláj](../ms/README.md) | [Malajálam](../ml/README.md) | [Maráthi](../mr/README.md) | [Nepáli](../ne/README.md) | [Nigériai pidzsin](../pcm/README.md) | [Norvég](../no/README.md) | [Perzsa (fárszi)](../fa/README.md) | [Lengyel](../pl/README.md) | [Portugál (Brazília)](../pt-BR/README.md) | [Portugál (Portugália)](../pt-PT/README.md) | [Pandzsábi (gurmukhi)](../pa/README.md) | [Román](../ro/README.md) | [Orosz](../ru/README.md) | [Szerb (cirill)](../sr/README.md) | [Szlovák](../sk/README.md) | [Szlovén](../sl/README.md) | [Spanyol](../es/README.md) | [Szuahéli](../sw/README.md) | [Svéd](../sv/README.md) | [Tagalog (filippínó)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Török](../tr/README.md) | [Ukrán](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnámi](../vi/README.md)
+[arab](../ar/README.md) | [bengáli](../bn/README.md) | [bolgár](../bg/README.md) | [burmai (Mianmar)](../my/README.md) | [kínai (egyszerűsített)](../zh-CN/README.md) | [kínai (hagyományos, Hongkong)](../zh-HK/README.md) | [kínai (hagyományos, Makaó)](../zh-MO/README.md) | [kínai (hagyományos, Tajvan)](../zh-TW/README.md) | [horvát](../hr/README.md) | [cseh](../cs/README.md) | [dán](../da/README.md) | [holland](../nl/README.md) | [észt](../et/README.md) | [finn](../fi/README.md) | [francia](../fr/README.md) | [német](../de/README.md) | [görög](../el/README.md) | [héber](../he/README.md) | [hindi](../hi/README.md) | [magyar](./README.md) | [indonéz](../id/README.md) | [olasz](../it/README.md) | [japán](../ja/README.md) | [kannada](../kn/README.md) | [khmer](../km/README.md) | [koreai](../ko/README.md) | [litván](../lt/README.md) | [maláj](../ms/README.md) | [malajálam](../ml/README.md) | [maráthi](../mr/README.md) | [nepáli](../ne/README.md) | [nigériai pidzsin](../pcm/README.md) | [norvég](../no/README.md) | [perzsa (fárszi)](../fa/README.md) | [lengyel](../pl/README.md) | [portugál (Brazília)](../pt-BR/README.md) | [portugál (Portugália)](../pt-PT/README.md) | [pandzsábi (gurmukhi)](../pa/README.md) | [román](../ro/README.md) | [orosz](../ru/README.md) | [szerb (cirill)](../sr/README.md) | [szlovák](../sk/README.md) | [szlovén](../sl/README.md) | [spanyol](../es/README.md) | [szuahéli](../sw/README.md) | [svéd](../sv/README.md) | [tagalog (filippínó)](../tl/README.md) | [tamil](../ta/README.md) | [telugu](../te/README.md) | [thai](../th/README.md) | [török](../tr/README.md) | [ukrán](../uk/README.md) | [urdu](../ur/README.md) | [vietnámi](../vi/README.md)
 
-> **Inkább helyben klónoznál?**
+> **Inkább helyben klónoznál??**
 >
-> Ez a tárház több mint 50 nyelvi fordítást tartalmaz, ami jelentősen növeli a letöltés méretét. Ha fordítások nélkül szeretnéd klónozni, használj ritka checkoutot:
+> Ez az adattár több mint 50 nyelvi fordítást tartalmaz, ami jelentősen megnöveli a letöltés méretét. Fordítások nélküli klónozáshoz használj ritkított checkoutot:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -49,22 +49,22 @@ Az erőforrások használatának megkezdéséhez kövesd az alábbi lépéseket:
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Így mindent megkapsz, amire a kurzus elvégzéséhez szükséged van, jóval gyorsabb letöltéssel.
+> Így mindent megkapsz, amire a tanfolyam elvégzéséhez szükséged van, jóval gyorsabb letöltéssel.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-# IoT kezdőknek – Tanterv
+# IoT kezdőknek – tanterv
 
-A Microsoft Azure Cloud Advocates csapata örömmel kínál egy 12 hetes, 24 leckéből álló tantervet az IoT alapjairól. Minden lecke elő- és utóteszteket, a lecke elvégzéséhez szükséges írásos útmutatást, megoldást, feladatot és egyebeket tartalmaz. A projektalapú pedagógiai módszerünk lehetővé teszi, hogy alkotás közben tanulj; ez bizonyítottan segít abban, hogy az új készségek „rögzüljenek”.
+A Microsoft Azure Cloud Advocates csapata örömmel kínál egy 12 hetes, 24 leckéből álló tantervet az IoT alapjairól. Minden leckéhez tartozik óra előtti és utáni kvíz, írásos útmutató a lecke elvégzéséhez, megoldás, feladat és még sok más. Projektalapú pedagógiánk lehetővé teszi, hogy tanulás közben építs, ami bizonyítottan segít az új készségek elsajátításában és megőrzésében.
 
-A projektek az élelmiszer útját járják végig a gazdaságtól az asztalig. Ez magában foglalja a gazdálkodást, a logisztikát, a gyártást, a kiskereskedelmet és a fogyasztást – mind népszerű területek az IoT-eszközök számára.
+A projektek az élelmiszer útját mutatják be a farmtól az asztalig. Ez magában foglalja a mezőgazdaságot, a logisztikát, a gyártást, a kiskereskedelmet és a fogyasztást – mind népszerű területek az IoT-eszközök számára.
 
-![A kurzus útiterve 24 leckével, amelyek a bevezetést, a gazdálkodást, a szállítást, a feldolgozást, a kiskereskedelmet és a főzést fedik le](../../translated_images/hu/Roadmap.bb1dec285dda0eda.webp)
+![A tanfolyam ütemterve 24 leckével, amelyek a bevezetést, a mezőgazdaságot, a szállítást, a feldolgozást, a kiskereskedelmet és a főzést fedik le](../../translated_images/hu/Roadmap.bb1dec285dda0eda.webp)
 
-> Vázlatrajz: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
+> Sketchnote készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb méretű változat megtekintéséhez.
 
-**Hálás köszönet szerzőinknek, [Jen Fox](https://github.com/jenfoxbot), [Jen Looper](https://github.com/jlooper), [Jim Bennett](https://github.com/jimbobbennett), valamint vázlatrajz-készítőnknek, [Nitya Narasimhan](https://github.com/nitya).**
+**Hálás köszönet szerzőinknek: [Jen Fox](https://github.com/jenfoxbot), [Jen Looper](https://github.com/jlooper), [Jim Bennett](https://github.com/jimbobbennett), valamint sketchnote-alkotónknak: [Nitya Narasimhan](https://github.com/nitya).**
 
-**Köszönet illeti a [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) csapatunk tagjait is, akik átnézték és lefordították ezt a tantervet: [Aditya Garg](https://github.com/AdityaGarg00), [Anurag Sharma](https://github.com/Anurag-0-1-A), [Arpita Das](https://github.com/Arpiiitaaa), [Aryan Jain](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [Bhavesh Suneja](https://github.com/EliteWarrior315), [Faith Hunja](https://faithhunja.github.io/), [Lateefah Bello](https://www.linkedin.com/in/lateefah-bello/), [Manvi Jha](https://github.com/Severus-Matthew), [Mireille Tan](https://www.linkedin.com/in/mireille-tan-a4834819a/), [Mohammad Iftekher (Iftu) Ebne Jalal](https://github.com/Iftu119), [Mohammad Zulfikar](https://github.com/mohzulfikar), [Priyanshu Srivastav](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [Thanmai Gowducheruvu](https://github.com/innovation-platform) és [Zina Kamel](https://www.linkedin.com/in/zina-kamel/).**
+**Köszönjük továbbá csapatunknak, a [Microsoft Learn Student Ambassadorsnak](https://studentambassadors.microsoft.com?WT.mc_id=academic-17441-jabenn) akik átnézték és lefordították ezt a tantervet: [Aditya Garg](https://github.com/AdityaGarg00), [Anurag Sharma](https://github.com/Anurag-0-1-A), [Arpita Das](https://github.com/Arpiiitaaa), [Aryan Jain](https://www.linkedin.com/in/aryan-jain-47a4a1145/), [Bhavesh Suneja](https://github.com/EliteWarrior315), [Faith Hunja](https://faithhunja.github.io/), [Lateefah Bello](https://www.linkedin.com/in/lateefah-bello/), [Manvi Jha](https://github.com/Severus-Matthew), [Mireille Tan](https://www.linkedin.com/in/mireille-tan-a4834819a/), [Mohammad Iftekher (Iftu) Ebne Jalal](https://github.com/Iftu119), [Mohammad Zulfikar](https://github.com/mohzulfikar), [Priyanshu Srivastav](https://www.linkedin.com/in/priyanshu-srivastav-b067241ba), [Thanmai Gowducheruvu](https://github.com/innovation-platform), valamint [Zina Kamel](https://www.linkedin.com/in/zina-kamel/).**
 
 Ismerd meg a csapatot!
 
@@ -74,98 +74,101 @@ Ismerd meg a csapatot!
 
 > 🎥 Kattints a fenti képre a projektről szóló videó megtekintéséhez!
 
-> **Oktatók**, [néhány javaslatot is mellékeltünk](for-teachers.md) a tanterv használatához. Ha saját leckéket szeretnél készíteni, egy [lecketemplátumot](lesson-template/README.md) is mellékeltünk.
+> **Oktatóknak**, készítettünk [néhány javaslatot](for-teachers.md) a tanterv használatához. Ha saját leckéket szeretnél készíteni, egy [lecke-sablont](lesson-template/README.md).
 
-> **[Diákok](https://aka.ms/student-page)**, ha önállóan szeretnétek használni ezt a tantervet, forkold a teljes repót, és végezd el önállóan a feladatokat: kezdd az előadás előtti kvízzel, majd olvasd el a leckét, és végezd el a többi tevékenységet. Próbáld meg a leckék megértésével elkészíteni a projekteket ahelyett, hogy a megoldáskódot másolnád; a kód azonban minden projektközpontú lecke /solutions mappájában elérhető. Egy másik lehetőség, hogy tanulócsoportot alakítasz a barátaiddal, és együtt haladtok végig az anyagon. További tanuláshoz a [Microsoft Learn](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn) használatát javasoljuk.
+> **[Diákoknak](https://aka.ms/student-page)**, ha önállóan szeretnéd használni ezt a tantervet, készíts forkot a teljes repóból, és végezd el egyedül a gyakorlatokat: kezdd az óra előtti kvízzel, majd olvasd el az anyagot, és végezd el a többi tevékenységet. Próbáld meg a leckék megértésével elkészíteni a projekteket a megoldáskód másolása helyett; a kód azonban elérhető a /projektközpontú leckék megoldásokat tartalmazó mappáiban. Egy másik lehetőség, hogy barátaiddal tanulócsoportot alakítotok, és együtt dolgozzátok fel az anyagot. További tanuláshoz a [Microsoft Learnt](https://docs.microsoft.com/users/jimbobbennett/collections/ke2ehd351jopwr?WT.mc_id=academic-17441-jabenn).
 
-A kurzus videós áttekintéséért nézd meg ezt a videót:
+A tanfolyamot bemutató videóért nézd meg ezt a videót:
 
-[![Promóciós videó](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "Promóciós videó")
+[![Promóciós videó](https://img.youtube.com/vi/bccEMm8gRuc/0.jpg)](https://youtube.com/watch?v=bccEMm8gRuc "Promo video")
 
 > 🎥 Kattints a fenti képre a projektről szóló videó megtekintéséhez!
 
 ## Pedagógiai megközelítés
 
-A tanterv kialakításakor két pedagógiai alapelvet választottunk: a projektalapú tanulás biztosítását és a gyakori kvízek beépítését. A sorozat végére a diákok létrehoznak egy növényfigyelő és -öntöző rendszert, egy járműkövetőt, egy élelmiszer nyomon követésére és ellenőrzésére szolgáló okosgyári rendszert, valamint egy hangvezérelt főzési időzítőt; emellett elsajátítják a dolgok internetének alapjait, beleértve az eszközkód írását, a felhőhöz való csatlakozást, a telemetria elemzését és a peremhálózati MI futtatását.
+A tanterv kidolgozásakor két pedagógiai alapelvet választottunk: legyen projektalapú, és tartalmazzon gyakori kvízeket. A sorozat végére a diákok megépítenek egy növényfigyelő és -öntöző rendszert, egy járműkövetőt, egy élelmiszerek nyomon követésére és ellenőrzésére szolgáló intelligens gyári rendszert, valamint egy hangvezérlésű főzési időzítőt. Emellett elsajátítják a dolgok internetének alapjait, többek között az eszközök kódjának írását, a felhőhöz való csatlakozást, a telemetria elemzését és az MI peremhálózati futtatását.
 
-Ha a tartalmat projektekhez kötjük, a tanulási folyamat érdekesebbé válik a diákok számára, a fogalmak pedig jobban rögzülnek.
+Ha az anyag a projektekhez kapcsolódik, a tanulási folyamat érdekesebbé válik a diákok számára, és az elsajátított fogalmak jobban megmaradnak.
 
-Emellett az óra előtti, alacsony tétű kvíz segít a diáknak a témára összpontosítani, míg az óra utáni második kvíz elősegíti a tanultak további rögzülését. Ezt a tantervet rugalmasnak és szórakoztatónak terveztük, és egészben vagy részletekben is elvégezhető. A projektek egyszerűek, majd a 12 hetes ciklus végére egyre összetettebbé válnak.
+Emellett egy alacsony tétű, óra előtti kvíz ráirányítja a diák figyelmét az adott témára, az óra utáni második kvíz pedig elősegíti az ismeretek további rögzülését. Ezt a tantervet rugalmasnak és szórakoztatónak terveztük, így egészben és részletekben is elvégezhető. A projektek egyszerűek, majd a 12 hetes időszak végére egyre összetettebbé válnak.
 
-Minden projekt olyan, a valóságban is elérhető hardverre épül, amelyhez a diákok és a hobbisták hozzáférhetnek. Minden projekt bemutatja az adott projektterületet, és releváns háttérismereteket nyújt. A sikeres fejlesztői munkához hasznos megérteni azt a területet, ahol a problémákat megoldod; a háttérismeretek segítségével a diákok IoT-megoldásaikat és tanulságaikat olyan valós problémák összefüggésében értelmezhetik, amelyek megoldására IoT-fejlesztőként felkérhetik őket. A diákok megértik az általuk készített megoldások „miértjét”, és megismerik a végfelhasználó szempontjait.
+Minden projekt olyan, a való életben használatos hardverre épül, amely a diákok és a hobbisták számára is elérhető. Az egyes projektek az adott projektterületet járják körül, és releváns háttérismereteket nyújtanak. A sikeres fejlesztői munkához hasznos megérteni azt a területet, ahol a problémákat megoldod. A háttérismeretek birtokában a diákok az IoT-megoldásaikról és a tanultakról olyan valós problémák összefüggésében gondolkodhatnak, amelyek megoldására IoT-fejlesztőként felkérhetik őket. A diákok megértik az általuk készített megoldások „miértjét”, és jobban bele tudják élni magukat a végfelhasználó helyzetébe.
 
 ## Hardver
 
-A projektekhez kétféle IoT-hardver közül választhatsz, személyes preferenciáid, programozási nyelvismereted vagy -preferenciáid, tanulási céljaid és az eszközök elérhetősége alapján. Azok számára, akik nem férnek hozzá hardverhez, vagy vásárlás előtt szeretnének többet tanulni, „virtuális hardver” változatot is biztosítunk. További információkat és egy „bevásárlólistát” a [hardveroldalon](./hardware.md) találsz, többek között hivatkozásokat a teljes készletek megvásárlásához a Seeed Studio-beli barátainktól.
+A projektekhez kétféle IoT-hardver közül választhatsz, az egyéni preferenciáid, programozási nyelvi ismereteid vagy preferenciáid, tanulási céljaid és az elérhetőség alapján. Azoknak is kínálunk egy „virtuális hardveres” változatot, akik nem férnek hozzá hardverhez, vagy vásárlás előtt szeretnének többet tanulni. További információt és egy „bevásárlólistát” a [hardveroldalon](./hardware.md)találsz, többek között a Seeed Studio barátainktól beszerezhető teljes készletekre mutató hivatkozásokkal.
 
-> 💁 Tekintsd meg a [Magatartási kódexünket](CODE_OF_CONDUCT.md), a [Közreműködési útmutatónkat](CONTRIBUTING.md) és a [Fordítási útmutatónkat](..). Örömmel fogadjuk az építő jellegű visszajelzéseket!
+> 💁 Keresd fel a [Magatartási kódexünket](CODE_OF_CONDUCT.md), [Közreműködés](CONTRIBUTING.md)és [Fordítás](..) útmutatónkat. Szívesen fogadjuk az építő jellegű visszajelzéseidet!
 >
-> 🔧 Problémába ütköztél? A gyakori problémák megoldásához tekintsd meg a [Hibaelhárítási útmutatónkat](TROUBLESHOOTING.md).
+> 🔧 Problémába ütköztél? Nézd meg a [Hibaelhárítási útmutatót](TROUBLESHOOTING.md) a gyakori problémák megoldásáért.
 
-## Minden lecke tartalmaz:
+## Minden lecke a következőket tartalmazza:
 
-- vázlatrajzot
-- opcionális kiegészítő videót
-- óra előtti bemelegítő kvízt
-- írásos leckét
-- projektalapú leckék esetén lépésről lépésre útmutatót a projekt elkészítéséhez
-- tudásellenőrző kérdéseket
-- kihívást
-- kiegészítő olvasnivalót
-- feladatot
-- [óra utáni kvízt](https://ff-quizzes.netlify.app/en/)
+- sketchnote
+- opcionális kiegészítő videó
+- óra előtti bemelegítő kvíz
+- írásos lecke
+- projektalapú leckék esetén lépésről lépésre útmutató a projekt elkészítéséhez
+- tudásellenőrzők
+- kihívás
+- kiegészítő olvasnivaló
+- feladat
+- [óra utáni kvíz](https://ff-quizzes.netlify.app/en/)
 
-> **Megjegyzés a kvízekről**: Az összes kvíz a quiz-app mappában található; összesen 48, egyenként három kérdésből álló kvíz van. A leckék hivatkoznak rájuk, de a kvízalkalmazás helyben is futtatható, vagy telepíthető az Azure-ba; kövesd a `quiz-app` mappában található utasításokat. Fokozatosan lokalizáljuk őket.
+> **Megjegyzés a kvízekről**: Az összes kvíz a quiz-app mappában található: összesen 48, egyenként három kérdéssel. A leckékből hivatkozások vezetnek hozzájuk, de a kvízalkalmazás helyben is futtatható, vagy üzembe helyezhető az Azure-ban; kövesd a(z) `quiz-app` mappában található utasításokat. A kvízek lokalizálása fokozatosan történik.
 
 ## Leckék
 
-|       |              Projekt neve              |                       Tanított fogalmak                       | Tanulási célok                                                                                                                                                 |                                                        Hivatkozott lecke                                                         |
+|       |              Projekt neve              |                       Tanított fogalmak                       | Tanulási célok                                                                                                                                                 |                                                        Kapcsolódó lecke                                                         |
 | :---: | :------------------------------------: | :---------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------: |
-|  01   | [Bevezetés](./1-getting-started/README.md) |                     Bevezetés az IoT világába                     | Ismerd meg az IoT alapelveit és az IoT-megoldások alapvető építőelemeit, például az érzékelőket és a felhőszolgáltatásokat, miközben beállítod első IoT-eszközödet |                      [Bevezetés az IoT világába](./1-getting-started/lessons/1-introduction-to-iot/README.md)                      |
-|  02   | [Bevezetés](./1-getting-started/README.md) |                   Az IoT mélyebb megismerése                    | Ismerd meg az IoT-rendszerek összetevőit, valamint a mikrokontrollereket és az egylapkás számítógépeket                                                            |                        [Az IoT mélyebb megismerése](./1-getting-started/lessons/2-deeper-dive/README.md)                         |
-|  03   | [Bevezetés](./1-getting-started/README.md) | Érzékelők és beavatkozók segítségével lépj kapcsolatba a fizikai világgal | Ismerd meg a fizikai világból adatokat gyűjtő érzékelőket és a visszajelzést küldő beavatkozókat, miközben éjszakai fényt készítesz                                           | [Érzékelők és beavatkozók segítségével lépj kapcsolatba a fizikai világgal](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
-|  04   | [Bevezetés](./1-getting-started/README.md) |             Csatlakoztasd az eszközödet az internethez             | Ismerd meg, hogyan csatlakoztathatsz egy IoT-eszközt az internethez üzenetek küldéséhez és fogadásához azáltal, hogy éjszakai fényedet egy MQTT-közvetítőhöz csatlakoztatod                               |               [Csatlakoztasd az eszközödet az internethez](./1-getting-started/lessons/4-connect-internet/README.md)                |
-|  05   |            [Gazdaság](./2-farm/README.md)            |                    A növény növekedésének előrejelzése                     | Ismerd meg, hogyan jelezheted előre egy növény növekedését egy IoT-eszköz által rögzített hőmérsékleti adatok felhasználásával                                                                                  |                          [A növény növekedésének előrejelzése](./2-farm/lessons/1-predict-plant-growth/README.md)                           |
-|  06   |            [Gazdaság](./2-farm/README.md)            |                    A talajnedvesség mérése                     | Ismerd meg, hogyan mérheted a talaj nedvességtartalmát, és hogyan kalibrálhatsz egy talajnedvesség-érzékelőt                                                                                              |                          [A talajnedvesség mérése](./2-farm/lessons/2-detect-soil-moisture/README.md)                           |
-|  07   |            [Gazdaság](./2-farm/README.md)            |                  A növények automatikus öntözése                   | Ismerd meg, hogyan automatizálhatod és időzítheted az öntözést egy relé és az MQTT segítségével                                                                                                      |                      [A növények automatikus öntözése](./2-farm/lessons/3-automated-plant-watering/README.md)                       |
-|  08   |            [Gazdaság](./2-farm/README.md)            |               Költöztesd növényedet a felhőbe               | Ismerd meg a felhőt és a felhőben üzemeltetett IoT-szolgáltatásokat, valamint azt, hogyan csatlakoztathatod növényedet az egyikhez egy nyilvános MQTT-közvetítő helyett                                   |               [Költöztesd növényedet a felhőbe](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
-|  09   |            [Gazdaság](./2-farm/README.md)            |         Költöztesd alkalmazáslogikádat a felhőbe         | Ismerd meg, hogyan írhatsz a felhőben olyan alkalmazáslogikát, amely reagál az IoT-üzenetekre                                                                          |         [Költöztesd alkalmazáslogikádat a felhőbe](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
-|  10   |            [Gazdaság](./2-farm/README.md)            |                   Tartsd biztonságban növényedet                    | Ismerd meg az IoT-biztonságot, és azt, hogyan tarthatod biztonságban növényedet kulcsok és tanúsítványok segítségével                                                                          |                        [Tartsd biztonságban növényedet](./2-farm/lessons/6-keep-your-plant-secure/README.md)                         |
+|  01   | [Kezdő lépések](./1-getting-started/README.md) |                     Bevezetés az IoT világába                     | Ismerd meg az IoT alapelveit és megoldásainak alapvető építőelemeit, például az érzékelőket és a felhőszolgáltatásokat, miközben üzembe helyezed az első IoT-eszközödet |                      [Bevezetés az IoT világába](./1-getting-started/lessons/1-introduction-to-iot/README.md)                      |
+|  02   | [Kezdő lépések](./1-getting-started/README.md) |                   Az IoT részletesebben                    | Ismerd meg az IoT-rendszerek összetevőit, valamint a mikrokontrollereket és az egykártyás számítógépeket                                                            |                        [Az IoT részletesebben](./1-getting-started/lessons/2-deeper-dive/README.md)                         |
+|  03   | [Kezdő lépések](./1-getting-started/README.md) | Kapcsolódás a fizikai világhoz érzékelőkkel és beavatkozókkal | Ismerd meg, hogyan gyűjthetők adatok a fizikai világból érzékelőkkel, és hogyan küldhetők visszajelzések beavatkozókkal, miközben éjszakai fényt építesz                                           | [Kapcsolódás a fizikai világhoz érzékelőkkel és beavatkozókkal](./1-getting-started/lessons/3-sensors-and-actuators/README.md) |
+|  04   | [Kezdő lépések](./1-getting-started/README.md) |             Az eszköz csatlakoztatása az internethez             | Ismerd meg, hogyan csatlakoztatható egy IoT-eszköz az internethez üzenetek küldéséhez és fogadásához, miközben az éjszakai fényedet egy MQTT-brókerhez kapcsolod                               |               [Az eszköz csatlakoztatása az internethez](./1-getting-started/lessons/4-connect-internet/README.md)                |
+|  05   |            [Mezőgazdaság](./2-farm/README.md)            |                    A növény növekedésének előrejelzése                     | Ismerd meg, hogyan jelezhető előre a növény növekedése egy IoT-eszköz által rögzített hőmérsékleti adatok alapján                                                                                  |                          [A növény növekedésének előrejelzése](./2-farm/lessons/1-predict-plant-growth/README.md)                           |
+|  06   |            [Mezőgazdaság](./2-farm/README.md)            |                    A talaj nedvességtartalmának mérése                     | Ismerd meg, hogyan mérhető a talaj nedvességtartalma, és hogyan kalibrálható egy talajnedvesség-érzékelő                                                                                              |                          [A talaj nedvességtartalmának mérése](./2-farm/lessons/2-detect-soil-moisture/README.md)                           |
+|  07   |            [Mezőgazdaság](./2-farm/README.md)            |                  Automatikus növényöntözés                   | Ismerd meg, hogyan automatizálható és időzíthető az öntözés relé és MQTT használatával                                                                                                      |                      [Automatikus növényöntözés](./2-farm/lessons/3-automated-plant-watering/README.md)                       |
+|  08   |            [Mezőgazdaság](./2-farm/README.md)            |               A növény átköltöztetése a felhőbe               | Ismerd meg a felhőt és a felhőben üzemeltetett IoT-szolgáltatásokat, valamint azt, hogyan csatlakoztathatod a növényedet egy ilyen szolgáltatáshoz nyilvános MQTT-bróker helyett                                   |               [A növény átköltöztetése a felhőbe](./2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md)                |
+|  09   |            [Mezőgazdaság](./2-farm/README.md)            |         Az alkalmazáslogika átköltöztetése a felhőbe         | Ismerd meg, hogyan írhatsz olyan alkalmazáslogikát a felhőben, amely reagál az IoT-üzenetekre                                                                          |         [Az alkalmazáslogika átköltöztetése a felhőbe](./2-farm/lessons/5-migrate-application-to-the-cloud/README.md)         |
+|  10   |            [Mezőgazdaság](./2-farm/README.md)            |                   A növény biztonságának megőrzése                    | Ismerd meg az IoT biztonságát, valamint azt, hogyan óvhatod a növényedet kulcsokkal és tanúsítványokkal                                                                          |                        [A növény biztonságának megőrzése](./2-farm/lessons/6-keep-your-plant-secure/README.md)                         |
 |  11   |       [Szállítás](./3-transport/README.md)       |                      Helymeghatározás                      | Ismerd meg az IoT-eszközök GPS-alapú helymeghatározását                                                                                                                   |                           [Helymeghatározás](./3-transport/lessons/1-location-tracking/README.md)                           |
-|  12   |       [Szállítás](./3-transport/README.md)       |                     Helyadatok tárolása                     | Ismerd meg, hogyan tárolhatsz IoT-adatokat későbbi megjelenítés vagy elemzés céljából                                                                                                      |                         [Helyadatok tárolása](./3-transport/lessons/2-store-location-data/README.md)                         |
-|  13   |       [Szállítás](./3-transport/README.md)       |                   Helyadatok megjelenítése                   | Ismerd meg, hogyan jelenítheted meg a helyadatokat térképen, és hogyan ábrázolják a térképek a valós 3D-s világot két dimenzióban                                                            |                     [Helyadatok megjelenítése](./3-transport/lessons/3-visualize-location-data/README.md)                     |
-|  14   |       [Szállítás](./3-transport/README.md)       |                          Geokerítések                          | Ismerd meg a geokerítéseket, és azt, hogyan használhatók riasztásra, amikor az ellátási lánc járművei közel vannak a célállomásukhoz                                           |                                   [Geokerítések](./3-transport/lessons/4-geofences/README.md)                                   |
-|  15   |   [Gyártás](./4-manufacturing/README.md)   |               Taníts be egy gyümölcsminőség-érzékelőt                | Ismerd meg, hogyan taníthatsz be egy képosztályozót a felhőben a gyümölcs minőségének felismerésére                                                                                       |                 [Gyümölcsminőség-érzékelő betanítása](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
-|  16   |   [Gyártás](./4-manufacturing/README.md)   |           Ellenőrizd a gyümölcs minőségét egy IoT-eszközről            | Ismerd meg, hogyan használhatod a gyümölcsminőség-érzékelőt egy IoT-eszközről                                                                                                    |           [Ellenőrizd a gyümölcs minőségét egy IoT-eszközről](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
-|  17   |   [Gyártás](./4-manufacturing/README.md)   |             Futtasd a gyümölcsérzékelőt a peremen             | Ismerd meg, hogyan futtathatod a gyümölcsérzékelőt egy peremhálózati IoT-eszközön                                                                                                |             [Futtasd a gyümölcsérzékelőt a peremen](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)             |
-|  18   |   [Gyártás](./4-manufacturing/README.md)   |        Indítsd el a gyümölcsminőség felismerését érzékelővel        | Ismerd meg, hogyan indíthatod el egy érzékelővel a gyümölcsminőség felismerését                                                                                                        |        [Indítsd el a gyümölcsminőség felismerését érzékelővel](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
-|  19   |          [Kiskereskedelem](./5-retail/README.md)          |                   Taníts be egy készletérzékelőt                    | Ismerd meg, hogyan használhatod az objektumfelismerést egy készletérzékelő betanítására, amely megszámolja egy üzlet készletét                                                                                |                        [Készletérzékelő betanítása](./5-retail/lessons/1-train-stock-detector/README.md)                         |
-|  20   |          [Kiskereskedelem](./5-retail/README.md)          |               Ellenőrizd a készletet egy IoT-eszközről                | Ismerd meg, hogyan ellenőrizheted egy IoT-eszközről a készletet egy objektumfelismerő modell használatával                                                                                         |                     [Ellenőrizd a készletet egy IoT-eszközről](./5-retail/lessons/2-check-stock-device/README.md)                      |
-|  21   |        [Fogyasztói eszközök](./6-consumer/README.md)        |             Ismerd fel a beszédet egy IoT-eszközzel             | Ismerd meg, hogyan ismerheted fel a beszédet egy IoT-eszközzel egy intelligens időzítő elkészítéséhez                                                                                             |                  [Ismerd fel a beszédet egy IoT-eszközzel](./6-consumer/lessons/1-speech-recognition/README.md)                  |
-|  22   |        [Fogyasztói eszközök](./6-consumer/README.md)        |                     A nyelv megértése                     | Ismerd meg, hogyan értheted meg az IoT-eszköznek mondott mondatokat                                                                                                           |                        [A nyelv megértése](./6-consumer/lessons/2-language-understanding/README.md)                        |
-|  23   |        [Fogyasztói eszközök](./6-consumer/README.md)        |           Állíts be időzítőt, és adj hangos visszajelzést           | Ismerd meg, hogyan állíthatsz be időzítőt egy IoT-eszközön, és hogyan adhatsz hangos visszajelzést az időzítő beállításakor és lejártakor                                                    |                 [Időzítő beállítása és hangos visszajelzés adása](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
-|  24   |        [Fogyasztói eszközök](./6-consumer/README.md)        |                 Támogass több nyelvet                  | Ismerd meg, hogyan támogathatsz több nyelvet mind a beszéd, mind az intelligens időzítőd válaszai esetében                                                               |                   [Támogass több nyelvet](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
+|  12   |       [Szállítás](./3-transport/README.md)       |                     Helyadatok tárolása                     | Ismerd meg, hogyan tárolhatók az IoT-adatok későbbi megjelenítéshez vagy elemzéshez                                                                                                      |                         [Helyadatok tárolása](./3-transport/lessons/2-store-location-data/README.md)                         |
+|  13   |       [Szállítás](./3-transport/README.md)       |                   Helyadatok megjelenítése                   | Ismerd meg, hogyan jeleníthetők meg a helyadatok térképen, és hogyan ábrázolják a térképek a valódi, háromdimenziós világot két dimenzióban                                                            |                     [Helyadatok megjelenítése](./3-transport/lessons/3-visualize-location-data/README.md)                     |
+|  14   |       [Szállítás](./3-transport/README.md)       |                          Geokerítések                          | Ismerd meg a geokerítéseket, valamint azt, hogyan használhatók annak jelzésére, ha az ellátási láncban közlekedő járművek közel járnak a célállomásukhoz                                           |                                   [Geokerítések](./3-transport/lessons/4-geofences/README.md)                                   |
+|  15   |   [Gyártás](./4-manufacturing/README.md)   |               Gyümölcsminőség-ellenőrző betanítása                | Ismerd meg, hogyan taníthatsz be a felhőben egy képosztályozót a gyümölcsök minőségének felismerésére                                                                                       |                 [Gyümölcsminőség-ellenőrző betanítása](./4-manufacturing/lessons/1-train-fruit-detector/README.md)                 |
+|  16   |   [Gyártás](./4-manufacturing/README.md)   |           A gyümölcs minőségének ellenőrzése IoT-eszközzel            | Ismerd meg, hogyan használhatod a gyümölcsminőség-ellenőrződet IoT-eszközzel                                                                                                    |           [A gyümölcs minőségének ellenőrzése IoT-eszközzel](./4-manufacturing/lessons/2-check-fruit-from-device/README.md)            |
+|  17   |   [Gyártás](./4-manufacturing/README.md)   |             A gyümölcsfelismerő futtatása az eszköz peremén             | Ismerd meg, hogyan futtathatod a gyümölcsfelismerődet egy IoT-eszközön, az eszköz peremén                                                                                                |             [A gyümölcsfelismerő futtatása az eszköz peremén](./4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)             |
+|  18   |   [Gyártás](./4-manufacturing/README.md)   |        A gyümölcsminőség felismerésének elindítása érzékelővel        | Ismerd meg, hogyan indítható el érzékelővel a gyümölcsminőség felismerése                                                                                                        |        [A gyümölcsminőség felismerésének elindítása érzékelővel](./4-manufacturing/lessons/4-trigger-fruit-detector/README.md)         |
+|  19   |          [Kiskereskedelem](./5-retail/README.md)          |                   Készletfelismerő betanítása                    | Ismerd meg, hogyan taníthatsz be objektumfelismeréssel egy készletfelismerőt, amely megszámolja az üzlet készletét                                                                                |                        [Készletfelismerő betanítása](./5-retail/lessons/1-train-stock-detector/README.md)                         |
+|  20   |          [Kiskereskedelem](./5-retail/README.md)          |               Készlet ellenőrzése IoT-eszközzel                | Ismerd meg, hogyan ellenőrizhető a készlet IoT-eszközzel és objektumfelismerő modellel                                                                                         |                     [Készlet ellenőrzése IoT-eszközzel](./5-retail/lessons/2-check-stock-device/README.md)                      |
+|  21   |        [Fogyasztói eszközök](./6-consumer/README.md)        |             Beszédfelismerés IoT-eszközzel             | Ismerd meg, hogyan ismerhető fel a beszéd egy IoT-eszközön, és hogyan építhető intelligens időzítő                                                                                             |                  [Beszédfelismerés IoT-eszközzel](./6-consumer/lessons/1-speech-recognition/README.md)                  |
+|  22   |        [Fogyasztói eszközök](./6-consumer/README.md)        |                     A nyelv megértése                     | Ismerd meg, hogyan érthetők meg az IoT-eszköznek mondott mondatok                                                                                                           |                        [A nyelv megértése](./6-consumer/lessons/2-language-understanding/README.md)                        |
+|  23   |        [Fogyasztói eszközök](./6-consumer/README.md)        |           Időzítő beállítása és szóbeli visszajelzés adása           | Ismerd meg, hogyan állítható be időzítő egy IoT-eszközön, és hogyan adható szóbeli visszajelzés a beállításkor és az időzítő lejártakor                                                    |                 [Időzítő beállítása és szóbeli visszajelzés adása](./6-consumer/lessons/3-spoken-feedback/README.md)                  |
+|  24   |        [Fogyasztói eszközök](./6-consumer/README.md)        |                 Több nyelv támogatása                  | Ismerd meg, hogyan támogatható több nyelv, mind az intelligens időzítőhöz intézett beszéd, mind az időzítő válaszai esetén                                                               |                   [Több nyelv támogatása](./6-consumer/lessons/4-multiple-language-support/README.md)                   |
 
 ## Offline hozzáférés
 
-A dokumentációt offline is használhatod a [Docsify](https://docsify.js.org/#/) segítségével. Forkold ezt a repót, [telepítsd a Docsifyt](https://docsify.js.org/#/quickstart) a helyi gépedre, majd a repó gyökérmappájában írd be ezt: `docsify serve`. A webhely a localhost 3000-es portján lesz elérhető: `localhost:3000`.
+A dokumentáció offline is használható a következővel: [Docsify](https://docsify.js.org/#/). Forkold ezt a tárolót, [telepítsd a Docsifyt](https://docsify.js.org/#/quickstart) a helyi gépeden, majd a tároló gyökérmappájában írd be a következőt: `docsify serve`. A webhely a localhost 3000-es portján lesz elérhető: `localhost:3000`.
 
 ## Kvíz
 
-Köszönjük a közösségnek, hogy elkészítette az interaktív kvízt, amely az egyes fejezetekhez kapcsolódó tudásodat teszteli. [Itt](https://ff-quizzes.netlify.app/en/) tesztelheted a tudásodat.
+Köszönet a közösségnek, hogy elkészítette az interaktív kvízt, amely az egyes fejezetek anyagából teszteli a tudásodat. Itt tesztelheted a tudásodat: [itt](https://ff-quizzes.netlify.app/en/) 
 
 ### PDF
 
-Szükség esetén PDF-et készíthetsz ebből a tartalomból offline hozzáféréshez. Ehhez győződj meg arról, hogy [telepítetted az npm-et](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm), majd futtasd a következő parancsokat a repó gyökérmappájában:
+A 24 fő leckéből offline használatra PDF-et készíthetsz. Telepítsd a következőt: [Node.js](https://nodejs.org/) 22.12-es vagy újabb verziót a Node 22-es ágból, vagy a Node 24-es vagy újabb verzióját, majd futtasd ezeket a parancsokat a tároló gyökérmappájában:
 
 ```sh
-npm i
+npm ci
+npx playwright install chromium
 npm run convert
 ```
 
+A konverter innen olvassa be a leckék sorrendjét: `docs/_sidebar.md` és ide írja ki az eredményt: `pdf/readme.pdf`. A Markdown megjelenítéséhez helyi Chromium böngészőt használ szkriptek futtatása nélkül. Külső tárhelyen lévő képekhez internetkapcsolat szükséges; hiányzó kép esetén a létrehozás leáll, és megjeleníti a kép URL-címét, így a PDF megosztása előtt elháríthatod a problémát. Linuxon szükség lehet `npx playwright install --with-deps chromium` a böngésző rendszerkönyvtárainak telepítésére.
+
 ### Diák
 
-Néhány leckéhez diacsomagok is tartoznak a [slides](../../slides) mappában.
+Néhány leckéhez diacsomag is tartozik a [slides](../../slides) mappában.
 
 
 ## Egyéb tananyagok
@@ -181,7 +184,7 @@ Csapatunk további tananyagokat készít! Nézd meg ezeket:
 
 ### Azure / Edge / MCP / Ügynökök
 [![AZD kezdőknek](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Peremhálózati AI kezdőknek](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge AI kezdőknek](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP kezdőknek](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI-ügynökök kezdőknek](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
@@ -195,10 +198,10 @@ Csapatunk további tananyagokat készít! Nézd meg ezeket:
 
 ---
  
-### Alapvető tanulás
+### Alapozó tananyagok
 [![Gépi tanulás kezdőknek](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Adattudomány kezdőknek](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![Mesterséges intelligencia kezdőknek](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI kezdőknek](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kiberbiztonság kezdőknek](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Webfejlesztés kezdőknek](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT kezdőknek](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
@@ -207,14 +210,14 @@ Csapatunk további tananyagokat készít! Nézd meg ezeket:
 ---
  
 ### Copilot-sorozat
-[![Copilot AI-páros programozáshoz](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot C#/.NET-hez](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot az AI-val támogatott páros programozáshoz](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot C#-hoz#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Copilot-kaland](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## Képek forrásmegjelölései
 
-Az ebben a tananyagban használt képekhez szükséges forrásmegjelöléseket a [Forrásmegjelölések](./attributions.md) oldalon találod.
+Az ebben a tananyagban használt képek szükséges forrásmegjelöléseit itt találod: [Forrásmegjelölések](./attributions.md).
 
 ---
 

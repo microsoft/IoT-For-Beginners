@@ -1,118 +1,64 @@
-# Quizler
+# Testler
 
-Bu quizler, IoT for Beginners müfredatındaki ders öncesi ve sonrası quizlerdir: https://aka.ms/iot-beginners
+Bunlar, şu derslerin öncesinde ve sonrasında yapılan testlerdir: [IoT for Beginners](https://aka.ms/iot-beginners). Uygulama Vue 3, Vue Router 4 ve Vue I18n 11 kullanır; geliştirme ve üretim derlemeleri için Vite'tan yararlanır.
 
-## Proje Kurulumu
+Test soruları şuradan paketlenir: `src/assets/translations`. Soruları düzenlerken mevcut JSON biçimini koruyun; soru metni HTML veya çeviri mesajı ifadeleri olarak değil, düz metin olarak görüntülenir.
 
+## Proje kurulumu
+
+Node 22 serisinde Node.js 22.12 veya daha yeni bir sürüm ya da Node 24 veya daha yeni bir sürüm yükleyin. `quiz-app` klasöründen kilit dosyasında kayıtlı tam sürümleri yükleyin:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Geliştirme için derler ve anında yeniden yükler
+Geliştirme sunucusunu başlatın, ardından terminalinizde yazdırılan localhost URL'sini açın:
 
-```
+```sh
 npm run serve
 ```
 
-### Üretim için derler ve küçültür
+Geliştirme sunucusu şu adrese bağlanır: `127.0.0.1`. Sunucuyu yerel tutun: bu bir üretim sunucusu değildir ve İnternet'e açılmamalıdır.
 
-```
+## Derleme ve denetleme
+
+Statik üretim dosyalarını şurada derleyin: `dist`, ardından kaynak kodunu ESLint ile denetleyin:
+
+```sh
 npm run build
-```
-
-### Dosyaları kontrol eder ve düzeltir
-
-```
 npm run lint
 ```
 
-### Yapılandırmayı özelleştirme
+Üretim derlemesini yerel olarak denemek için `npm run preview`komutunu çalıştırın. Hem geliştirme hem de önizleme komutları yalnızca yerel kullanım içindir.
 
-[Configuration Reference](https://cli.vuejs.org/config/) adresine bakın.
+Tarayıcı regresyon testleri, desteklenen dört yerel ayarın tümünü, test yanıtlarını ve tamamlanmasını, gezinmeyi ve desteklenmeyen yerel ayar girdilerini kapsar. Yukarıdaki test uygulamasını derledikten sonra test bağımlılıklarını ve tarayıcıyı yüklemek, ardından testleri çalıştırmak için bu komutları depo kök dizininden çalıştırın:
 
-Teşekkürler: Bu quiz uygulamasının orijinal versiyonu için teşekkürler: https://github.com/arpan45/simple-quiz-vue
-
-## Azure'a Dağıtım
-
-Başlamak için adım adım bir rehber:
-
-1. Bir GitHub Deposu Çatallayın  
-Statik web uygulamanızın kodunun GitHub deponuzda olduğundan emin olun. Bu depoyu çatallayın.
-
-2. Bir Azure Statik Web Uygulaması Oluşturun  
-- Bir [Azure hesabı](http://azure.microsoft.com) oluşturun.  
-- [Azure portalına](https://portal.azure.com) gidin.  
-- “Create a resource” (Kaynak oluştur) seçeneğine tıklayın ve “Static Web App” arayın.  
-- “Create” (Oluştur) seçeneğine tıklayın.  
-
-3. Statik Web Uygulamasını Yapılandırın  
-- Temel Bilgiler:  
-  - Abonelik: Azure aboneliğinizi seçin.  
-  - Kaynak Grubu: Yeni bir kaynak grubu oluşturun veya mevcut birini kullanın.  
-  - Ad: Statik web uygulamanız için bir ad belirleyin.  
-  - Bölge: Kullanıcılarınıza en yakın bölgeyi seçin.  
-
-- #### Dağıtım Detayları:  
-  - Kaynak: “GitHub” seçeneğini seçin.  
-  - GitHub Hesabı: Azure'un GitHub hesabınıza erişmesine izin verin.  
-  - Organizasyon: GitHub organizasyonunuzu seçin.  
-  - Depo: Statik web uygulamanızı içeren depoyu seçin.  
-  - Dal: Hangi daldan dağıtım yapılacağını seçin.  
-
-- #### Derleme Detayları:  
-  - Derleme Ön Ayarları: Uygulamanızın hangi çerçeveyle oluşturulduğunu seçin (ör. React, Angular, Vue, vb.).  
-  - Uygulama Konumu: Uygulama kodunuzu içeren klasörü belirtin (ör. kökteyse /).  
-  - API Konumu: Bir API'niz varsa, konumunu belirtin (isteğe bağlı).  
-  - Çıktı Konumu: Derleme çıktısının oluşturulduğu klasörü belirtin (ör. build veya dist).  
-
-4. Gözden Geçir ve Oluştur  
-Ayarlarınızı gözden geçirin ve “Create” (Oluştur) seçeneğine tıklayın. Azure, gerekli kaynakları ayarlayacak ve deponuzda bir GitHub Actions iş akışı oluşturacaktır.
-
-5. GitHub Actions İş Akışı  
-Azure, deponuzda otomatik olarak bir GitHub Actions iş akışı dosyası oluşturacaktır (.github/workflows/azure-static-web-apps-<name>.yml). Bu iş akışı, derleme ve dağıtım sürecini yönetecektir.
-
-6. Dağıtımı İzleme  
-GitHub deponuzdaki “Actions” sekmesine gidin.  
-Bir iş akışının çalıştığını görmelisiniz. Bu iş akışı, statik web uygulamanızı Azure'a derleyecek ve dağıtacaktır.  
-İş akışı tamamlandığında, uygulamanız sağlanan Azure URL'sinde canlı olacaktır.
-
-### Örnek İş Akışı Dosyası
-
-GitHub Actions iş akışı dosyasının nasıl görünebileceğine dair bir örnek:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Ek Kaynaklar  
-- [Azure Statik Web Uygulamaları Belgeleri](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Belgeleri](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Azure'a dağıtım
+
+şunun içeriğini dağıtın; kaynak ağacını veya geliştirme sunucusunu değil. `quiz-app/dist`içinde [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), fork'unuzu bağlayın ve şu derleme ayarlarını kullanın:
+
+| Ayar | Değer |
+| --- | --- |
+| Uygulama konumu | `quiz-app` |
+| API konumu | Boş bırakın |
+| Çıktı konumu | `dist` |
+| Node.js | tarafından desteklenen bir sürüm `package.json` |
+
+Dağıtım iş akışını Azure'ın oluşturmasına izin verin ve dağıtım belirtecini GitHub Actions gizli dizisi olarak kaydedin. Belirteci asla kaynak koduna eklemeyin.
+
+Dahil edilen `public/staticwebapp.config.json` gibi istemci tarafı rotalarını `/quiz/1` konumuna yeniden yönlendirir `index.html`, böylece bir test URL'sini yenilemek çalışır. Diğer statik barındırma hizmetlerinde de aynı geçmiş yedeği gerekir. Bir alt dizine dağıtmak için Vite'ın `base` seçeneğini `vite.config.mjs`içinde ayarlayın; yönlendirici bu temel yolu otomatik olarak kullanır.
+
+Katkıda bulunanlar: Şuna dayanır: [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
-# Vodnik za odpravljanje težav z Raspberry Pi
+# Vodič za odpravljanje težav z Raspberry Pi
 
-Ta vodnik ponuja rešitve pogostih težav pri izvajanju IoT projektov na napravah Raspberry Pi.  
-Namenjen je začetnikom, ki sledijo učnemu načrtu IoT-For-Beginners, vendar je uporaben tudi za splošni razvoj na Pi.
+Ta vodič ponuja rešitve za pogoste težave pri izvajanju projektov IoT na napravah Raspberry Pi.  
+Namenjen je začetnikom, ki sledijo učnemu načrtu IoT-For-Beginners, uporaben pa je tudi za splošni razvoj za Pi.
 
 ---
 
 ## 1. Napake pri namestitvi in odvisnostih
 
-### ❗ `ModuleNotFoundError: Ni modula z imenom 'xyz'`
-To se zgodi, ko zahtevani Python moduli niso nameščeni.
+### ❗ `ModuleNotFoundError: No module named 'xyz'`
+Do tega pride, ko zahtevani moduli Python niso nameščeni.
 
-**Popravek**
+**Rešitev:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Zavrnjen dostop pri izvajanju skript
+Pogosto je vzrok dostopanje do GPIO, I2C ali sistemske strojne opreme brez povišanih dovoljenj.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Hitra rešitev:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Priporočena rešitev (se izogne uporabi `sudo` vsakič):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI ne deluje
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Dodajte uporabnika v skupino GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ Naprave I2C / naprave SPI niso zaznane
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Omogočite vmesnike:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Možnosti vmesnika**
+   
+   → **Omogočite I2C** / **Omogočite SPI**
+2. Preverite, ali se prikaže naprava I2C:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Težave z videom
+❗ Kamera ni zaznana ali se ne zažene
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Omogočite vmesnik kamere:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Možnosti vmesnika** → **Kamera** → **Omogoči**
+2. Znova zaženite sistem:
+   ```bash
+   sudo reboot
+   ```
+3. Preverite, ali je kamera vidna:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Težave s povezljivostjo
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Težava                          | Rešitev                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Povezava SSH zavrnjena           | `sudo raspi-config → Interface Options → SSH` |
+| Naprava ni prikazana v omrežju    | Preverite naslov IP z: `hostname -I`                 |
+| Počasen Wi-Fi / nestabilna povezava | Dajte prednost pasu 2,4 GHz in posodobite OS                |
+| Dostop do Pi brez monitorja ni mogoč     | Dodajte `ssh` datoteko v zagonsko particijo              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Težave z zmogljivostjo
 
-Close unused applications
+### ❗ Raspberry Pi deluje počasi / se zatika
 
-Reduce background services
+Zaprite neuporabljene aplikacije
 
-Use Lite OS if no desktop needed
+Zmanjšajte število storitev v ozadju
 
-Ensure sufficient power supply (5V/3A or better)
+Uporabite Lite OS, če namizja ne potrebujete
 
-Check CPU load:
-top
-htop
+Poskrbite za zadostno napajanje (5 V/3 A ali več)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Obremenitev procesorja / pomnilnika:** 
+  ```bash
+  top
+  htop
+  ```
+* **Težave s shrambo:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Opozorilo**:
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvorno jeziku velja za avtoritativni vir. Za pomembne informacije priporočamo strokoven prevod s strani človeka. Nismo odgovorni za morebitna nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

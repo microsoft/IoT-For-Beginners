@@ -1,16 +1,16 @@
-# Verbinden Sie Ihr Gerät mit dem Internet
+# Verbinde dein Gerät mit dem Internet
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-4.7344e074ea68fa54.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-4.7344e074ea68fa54.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicke auf das Bild, um eine größere Version anzusehen.
 
-Diese Lektion wurde als Teil der [Hello IoT-Serie](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) vom [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) unterrichtet. Die Lektion wurde in zwei Videos unterteilt - eine einstündige Lektion und eine einstündige Sprechstunde, in der tiefer auf Teile der Lektion eingegangen und Fragen beantwortet wurden.
+Diese Lektion wurde im Rahmen der [Hello IoT-Reihe](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) des [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)unterrichtet. Die Lektion wurde als zwei Videos angeboten – eine einstündige Lektion und eine einstündige Fragestunde, in der einzelne Teile der Lektion vertieft und Fragen beantwortet wurden.
 
-[![Lektion 4: Verbinden Sie Ihr Gerät mit dem Internet](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![Lektion 4: Verbinde dein Gerät mit dem Internet](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![Lektion 4: Verbinden Sie Ihr Gerät mit dem Internet - Sprechstunde](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![Lektion 4: Verbinde dein Gerät mit dem Internet – Fragestunde](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
-> 🎥 Klicken Sie auf die Bilder oben, um die Videos anzusehen
+> 🎥 Klicke auf die Bilder oben, um die Videos anzusehen
 
 ## Quiz vor der Lektion
 
@@ -18,174 +18,176 @@ Diese Lektion wurde als Teil der [Hello IoT-Serie](https://youtube.com/playlist?
 
 ## Einführung
 
-Das **I** in IoT steht für **Internet** – die Cloud-Konnektivität und -Dienste, die viele Funktionen von IoT-Geräten ermöglichen, von der Erfassung von Messwerten der mit dem Gerät verbundenen Sensoren bis hin zum Senden von Nachrichten zur Steuerung der Aktoren. IoT-Geräte verbinden sich typischerweise mit einem einzigen Cloud-IoT-Dienst über ein standardisiertes Kommunikationsprotokoll, und dieser Dienst ist mit dem Rest Ihrer IoT-Anwendung verbunden, von KI-Diensten zur intelligenten Entscheidungsfindung über Ihre Daten bis hin zu Webanwendungen für Steuerung oder Berichterstattung.
+Das **I** in IoT steht für **Internet** – die Cloud-Konnektivität und -Dienste, die viele Funktionen von IoT-Geräten ermöglichen: vom Erfassen von Messwerten der mit dem Gerät verbundenen Sensoren bis zum Senden von Nachrichten zur Steuerung der Aktoren. IoT-Geräte verbinden sich in der Regel über ein standardisiertes Kommunikationsprotokoll mit einem einzelnen IoT-Clouddienst. Dieser Dienst ist wiederum mit dem Rest deiner IoT-Anwendung verbunden – von KI-Diensten, die auf Grundlage deiner Daten intelligente Entscheidungen treffen, bis hin zu Web-Apps zur Steuerung oder Berichterstellung.
 
-> 🎓 Daten, die von Sensoren erfasst und an die Cloud gesendet werden, nennt man Telemetrie.
+> 🎓 Daten, die von Sensoren erfasst und an die Cloud gesendet werden, nennt man Telemetriedaten.
 
-IoT-Geräte können Nachrichten von der Cloud empfangen. Oft enthalten diese Nachrichten Befehle – also Anweisungen, eine Aktion entweder intern (wie Neustart oder Firmware-Update) oder mithilfe eines Aktors (wie das Einschalten einer Lampe) auszuführen.
+IoT-Geräte können Nachrichten aus der Cloud empfangen. Oft enthalten die Nachrichten Befehle – also Anweisungen, eine Aktion auszuführen, entweder intern (zum Beispiel einen Neustart oder ein Firmware-Update)oder mithilfe eines Aktors (zum Beispiel zum Einschalten eines Lichts).
 
-Diese Lektion führt einige der Kommunikationsprotokolle ein, die IoT-Geräte verwenden können, um sich mit der Cloud zu verbinden, sowie die Arten von Daten, die sie senden oder empfangen könnten. Sie werden auch praktisch mit diesen Protokollen arbeiten, indem Sie die Internetsteuerung zu Ihrem Nachtlicht hinzufügen und die LED-Steuerungslogik in 'Server'-Code verlagern, der lokal ausgeführt wird.
+In dieser Lektion lernst du einige Kommunikationsprotokolle kennen, mit denen IoT-Geräte eine Verbindung zur Cloud herstellen können, sowie die Arten von Daten, die sie senden oder empfangen können. Außerdem probierst du beides praktisch aus: Du fügst deiner Nachtleuchte eine Internetsteuerung hinzu und verlegst die Steuerungslogik der LED in lokal ausgeführten „Server“-Code.
 
 In dieser Lektion behandeln wir:
 
-* [Kommunikationsprotokolle](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Message Queueing Telemetry Transport (MQTT)](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Telemetrie](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Befehle](../../../../../1-getting-started/lessons/4-connect-internet)
+* [Kommunikationsprotokolle](#communication-protocols)
+* [Message Queueing Telemetry Transport (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [Telemetrie](#telemetry)
+* [Befehle](#commands)
 
 ## Kommunikationsprotokolle
 
-Es gibt eine Reihe beliebter Kommunikationsprotokolle, die von IoT-Geräten verwendet werden, um mit dem Internet zu kommunizieren. Die beliebtesten basieren auf Publish/Subscribe-Messaging über eine Art Broker. Die IoT-Geräte verbinden sich mit dem Broker und veröffentlichen Telemetrie und abonnieren Befehle. Die Cloud-Dienste verbinden sich ebenfalls mit dem Broker, abonnieren alle Telemetrie-Nachrichten und veröffentlichen Befehle entweder an bestimmte Geräte oder an Gruppen von Geräten.
+IoT-Geräte verwenden verschiedene beliebte Kommunikationsprotokolle, um mit dem Internet zu kommunizieren. Die beliebtesten basieren auf Publish-/Subscribe-Nachrichten über eine Art Broker. Die IoT-Geräte verbinden sich mit dem Broker, veröffentlichen Telemetriedaten und abonnieren Befehle. Auch die Clouddienste verbinden sich mit dem Broker, abonnieren alle Telemetrienachrichten und veröffentlichen Befehle entweder für bestimmte Geräte oder für Gerätegruppen.
 
-![IoT-Geräte verbinden sich mit einem Broker, veröffentlichen Telemetrie und abonnieren Befehle. Cloud-Dienste verbinden sich mit dem Broker, abonnieren alle Telemetrie und senden Befehle an bestimmte Geräte.](../../../../../translated_images/de/pub-sub.7c7ed43fe9fd15d4.webp)
+![IoT-Geräte verbinden sich mit einem Broker, veröffentlichen Telemetriedaten und abonnieren Befehle. Clouddienste verbinden sich mit dem Broker, abonnieren alle Telemetriedaten und senden Befehle an bestimmte Geräte.](../../../../../translated_images/de/pub-sub.7c7ed43fe9fd15d4.webp)
 
-MQTT ist das beliebteste Kommunikationsprotokoll für IoT-Geräte und wird in dieser Lektion behandelt. Andere Protokolle umfassen AMQP und HTTP/HTTPS.
+MQTT ist das beliebteste Kommunikationsprotokoll für IoT-Geräte und wird in dieser Lektion behandelt. Zu den weiteren Protokollen gehören AMQP und HTTP/HTTPS.
 
 ## Message Queueing Telemetry Transport (MQTT)
 
-[MQTT](http://mqtt.org) ist ein leichtgewichtiges, offenes Standard-Messaging-Protokoll, das Nachrichten zwischen Geräten senden kann. Es wurde 1999 entwickelt, um Öl-Pipelines zu überwachen, und 15 Jahre später von IBM als offener Standard veröffentlicht.
+[MQTT](http://mqtt.org) ist ein leichtgewichtiges Messaging-Protokoll mit offenem Standard, über das Nachrichten zwischen Geräten gesendet werden können. Es wurde 1999 zur Überwachung von Ölpipelines entwickelt und 15 Jahre später von IBM als offener Standard veröffentlicht.
 
-MQTT hat einen einzigen Broker und mehrere Clients. Alle Clients verbinden sich mit dem Broker, und der Broker leitet Nachrichten an die relevanten Clients weiter. Nachrichten werden über benannte Themen (Topics) geroutet, anstatt direkt an einen einzelnen Client gesendet zu werden. Ein Client kann ein Thema veröffentlichen, und alle Clients, die dieses Thema abonniert haben, erhalten die Nachricht.
+MQTT verwendet einen einzelnen Broker und mehrere Clients. Alle Clients verbinden sich mit dem Broker, der Nachrichten an die jeweiligen Clients weiterleitet. Nachrichten werden anhand benannter Topics weitergeleitet, anstatt direkt an einen einzelnen Client gesendet zu werden. Ein Client kann Nachrichten auf einem Topic veröffentlichen; alle Clients, die dieses Topic abonniert haben, empfangen die Nachricht.
 
-![IoT-Gerät veröffentlicht Telemetrie auf dem /telemetry-Thema, und der Cloud-Dienst abonniert dieses Thema](../../../../../translated_images/de/mqtt.cbf7f21d9adc3e17.webp)
+![Ein IoT-Gerät veröffentlicht Telemetriedaten auf dem /Telemetrie-Topic, und der Clouddienst abonniert dieses Topic](../../../../../translated_images/de/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Recherchieren Sie. Wenn Sie viele IoT-Geräte haben, wie können Sie sicherstellen, dass Ihr MQTT-Broker alle Nachrichten verarbeiten kann?
+✅ Recherchiere: Wie kannst du sicherstellen, dass dein MQTT-Broker alle Nachrichten verarbeiten kann, wenn du viele IoT-Geräte hast?
 
-### Verbinden Sie Ihr IoT-Gerät mit MQTT
+### Verbinde dein IoT-Gerät mit MQTT
 
-Der erste Schritt, um die Internetsteuerung zu Ihrem Nachtlicht hinzuzufügen, besteht darin, es mit einem MQTT-Broker zu verbinden.
+Der erste Schritt, um deiner Nachtleuchte eine Internetsteuerung hinzuzufügen, besteht darin, sie mit einem MQTT-Broker zu verbinden.
 
 #### Aufgabe
 
-Verbinden Sie Ihr Gerät mit einem MQTT-Broker.
+Verbinde dein Gerät mit einem MQTT-Broker.
 
-In diesem Teil der Lektion verbinden Sie Ihr IoT-Nachtlicht mit dem Internet, um es fernzusteuern. Später in dieser Lektion wird Ihr IoT-Gerät eine Telemetrie-Nachricht über MQTT an einen öffentlichen MQTT-Broker mit dem Lichtpegel senden, wo sie von einem Server-Code abgeholt wird, den Sie schreiben werden. Dieser Code überprüft den Lichtpegel und sendet eine Befehlsnachricht zurück an das Gerät, die ihm mitteilt, ob die LED ein- oder ausgeschaltet werden soll.
+In diesem Teil der Lektion verbindest du deine IoT-Nachtleuchte mit dem Internet, damit sie aus der Ferne gesteuert werden kann. Später in dieser Lektion sendet dein IoT-Gerät über MQTT eine Telemetrienachricht mit dem Helligkeitswert an einen öffentlichen MQTT-Broker. Anschließend wird sie von Server-Code verarbeitet, den du schreiben wirst. Dieser Code prüft den Helligkeitswert und sendet eine Befehlsnachricht an das Gerät zurück, in der es angewiesen wird, die LED ein- oder auszuschalten.
 
-Ein realer Anwendungsfall für ein solches Setup könnte darin bestehen, Daten von mehreren Lichtsensoren zu sammeln, bevor entschieden wird, ob die Lichter eingeschaltet werden sollen, an einem Ort mit vielen Lichtern, wie einem Stadion. Dies könnte verhindern, dass die Lichter eingeschaltet werden, wenn nur ein Sensor von Wolken oder einem Vogel verdeckt ist, die anderen Sensoren jedoch genügend Licht erkennen.
+Ein praktischer Anwendungsfall für einen solchen Aufbau wäre, Daten von mehreren Lichtsensoren zu erfassen, bevor entschieden wird, ob das Licht an einem Ort mit vielen Lampen, beispielsweise in einem Stadion, eingeschaltet werden soll. So ließe sich verhindern, dass das Licht eingeschaltet wird, wenn nur ein Sensor durch Wolken oder einen Vogel verdeckt ist, während die anderen Sensoren genügend Licht erfassen.
 
-✅ Welche anderen Situationen erfordern die Auswertung von Daten aus mehreren Sensoren, bevor Befehle gesendet werden?
+✅ In welchen anderen Situationen müssten Daten mehrerer Sensoren ausgewertet werden, bevor Befehle gesendet werden?
 
-Anstatt sich mit den Komplexitäten der Einrichtung eines MQTT-Brokers im Rahmen dieser Aufgabe zu befassen, können Sie einen öffentlichen Testserver verwenden, der [Eclipse Mosquitto](https://www.mosquitto.org), einen Open-Source-MQTT-Broker, ausführt. Dieser Test-Broker ist öffentlich verfügbar unter [test.mosquitto.org](https://test.mosquitto.org) und erfordert kein Konto, was ihn zu einem großartigen Werkzeug für das Testen von MQTT-Clients und -Servern macht.
+Anstatt im Rahmen dieser Aufgabe einen MQTT-Broker aufwendig selbst einzurichten, kannst du einen öffentlichen Testserver verwenden, auf dem [Eclipse Mosquitto](https://www.mosquitto.org), ein Open-Source-MQTT-Broker, läuft. Dieser Testbroker ist öffentlich unter [test.mosquitto.org](https://test.mosquitto.org)verfügbar und erfordert keine Kontoerstellung. Damit eignet er sich hervorragend zum Testen von MQTT-Clients und -Servern.
 
-> 💁 Dieser Test-Broker ist öffentlich und nicht sicher. Jeder könnte zuhören, was Sie veröffentlichen, daher sollte er nicht mit Daten verwendet werden, die privat bleiben müssen.
+> 💁 Dieser Testbroker ist öffentlich und nicht sicher. Jeder könnte mithören, was du veröffentlichst. Deshalb solltest du keine Daten verwenden, die vertraulich bleiben müssen
 
-![Ein Flussdiagramm der Aufgabe, das zeigt, wie Lichtpegel gelesen und überprüft werden und die LED gesteuert wird](../../../../../translated_images/de/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![Ein Ablaufdiagramm zur Aufgabe: Helligkeitswerte werden ausgelesen und überprüft, anschließend wird die LED angesteuert](../../../../../translated_images/de/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-Folgen Sie dem entsprechenden Schritt unten, um Ihr Gerät mit dem MQTT-Broker zu verbinden:
+Folge dem passenden Schritt unten, um dein Gerät mit dem MQTT-Broker zu verbinden:
 
-* [Arduino - Wio Terminal](wio-terminal-mqtt.md)
-* [Einplatinencomputer - Raspberry Pi/virtuelles IoT-Gerät](single-board-computer-mqtt.md)
+* [Arduino – Wio Terminal](wio-terminal-mqtt.md)
+* [Einplatinencomputer – Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-mqtt.md)
 
-### Ein tieferer Einblick in MQTT
+### MQTT genauer betrachtet
 
-Themen können eine Hierarchie haben, und Clients können verschiedene Ebenen der Hierarchie mit Platzhaltern abonnieren. Zum Beispiel können Sie Temperatur-Telemetrie-Nachrichten an das Thema `/telemetry/temperature` senden und Feuchtigkeits-Nachrichten an das Thema `/telemetry/humidity`, und dann in Ihrer Cloud-App das Thema `/telemetry/*` abonnieren, um sowohl die Temperatur- als auch die Feuchtigkeits-Telemetrie-Nachrichten zu empfangen.
+Topics können hierarchisch aufgebaut sein, und Clients können mithilfe von Platzhaltern verschiedene Ebenen der Hierarchie abonnieren. Beispielsweise kannst du Temperaturtelemetrienachrichten an das `/telemetry/temperature` Topic und Feuchtigkeitsnachrichten an das `/telemetry/humidity` Topic senden und dann in deiner Cloud-App das `/telemetry/*` Topic abonnieren, um sowohl die Temperatur- als auch die Feuchtigkeitsnachrichten zu empfangen.
 
-Nachrichten können mit einer Qualität des Dienstes (QoS) gesendet werden, die die Garantie für den Empfang der Nachricht bestimmt.
+Nachrichten können mit einer Dienstgüte (QoS)gesendet werden, die festlegt, wie zuverlässig der Empfang der Nachricht garantiert wird.
 
-* Höchstens einmal – die Nachricht wird nur einmal gesendet, und der Client und Broker unternehmen keine zusätzlichen Schritte, um die Zustellung zu bestätigen (Fire-and-Forget).
-* Mindestens einmal – die Nachricht wird vom Sender mehrmals wiederholt, bis eine Bestätigung empfangen wird (bestätigte Zustellung).
-* Genau einmal – der Sender und Empfänger führen einen Zwei-Level-Handshake durch, um sicherzustellen, dass nur eine Kopie der Nachricht empfangen wird (gesicherte Zustellung).
+* Höchstens einmal – die Nachricht wird nur einmal gesendet; Client und Broker unternehmen keine weiteren Schritte, um den Empfang zu bestätigen (Senden und vergessen).
+* Mindestens einmal – der Absender sendet die Nachricht wiederholt, bis er eine Empfangsbestätigung erhält (Bestätigte Zustellung).
+* Genau einmal – Absender und Empfänger führen einen zweistufigen Handshake durch, um sicherzustellen, dass nur eine Kopie der Nachricht empfangen wird (Garantierte Zustellung).
 
-✅ Welche Situationen könnten eine gesicherte Zustellung über eine Fire-and-Forget-Nachricht erfordern?
+✅ In welchen Situationen wäre eine Nachricht mit garantierter Zustellung erforderlich, statt einer Nachricht nach dem Prinzip „Senden und vergessen“?
 
-Obwohl der Name Message Queueing (MQTT) lautet, unterstützt es tatsächlich keine Nachrichtenwarteschlangen. Das bedeutet, dass ein Client, der sich trennt und dann wieder verbindet, keine Nachrichten empfängt, die während der Trennung gesendet wurden, außer denen, die er bereits mit dem QoS-Prozess zu verarbeiten begonnen hat. Nachrichten können ein Retained-Flag gesetzt haben. Wenn dies gesetzt ist, speichert der MQTT-Broker die letzte Nachricht, die mit diesem Flag an ein Thema gesendet wurde, und sendet diese an alle Clients, die später das Thema abonnieren. Auf diese Weise erhalten die Clients immer die neueste Nachricht.
+Obwohl der Name Message Queueing (den ausgeschriebenen Namen von MQTT)enthält, unterstützt das Protokoll tatsächlich keine Nachrichtenwarteschlangen. Das bedeutet: Wenn ein Client die Verbindung trennt und später wiederherstellt, empfängt er keine Nachrichten, die während der Unterbrechung gesendet wurden – ausgenommen Nachrichten, deren Verarbeitung er mithilfe des QoS-Verfahrens bereits begonnen hatte. Nachrichten können mit einem Retain-Flag versehen werden. Ist dieses Flag gesetzt, speichert der MQTT-Broker die zuletzt auf einem Topic gesendete Nachricht mit diesem Flag und sendet sie an alle Clients, die das Topic später abonnieren. Auf diese Weise erhalten die Clients immer die neueste Nachricht.
 
-MQTT unterstützt auch eine Keep-Alive-Funktion, die überprüft, ob die Verbindung während langer Pausen zwischen Nachrichten noch aktiv ist.
+MQTT unterstützt auch eine Keep-Alive-Funktion, die bei längeren Pausen zwischen Nachrichten prüft, ob die Verbindung noch aktiv ist.
 
-> 🦟 [Mosquitto von der Eclipse Foundation](https://mosquitto.org) bietet einen kostenlosen MQTT-Broker, den Sie selbst ausführen können, um mit MQTT zu experimentieren, sowie einen öffentlichen MQTT-Broker, den Sie zum Testen Ihres Codes verwenden können, gehostet unter [test.mosquitto.org](https://test.mosquitto.org).
+> 🦟 [Mosquitto von der Eclipse Foundation](https://mosquitto.org) bietet einen kostenlosen MQTT-Broker, den du selbst betreiben kannst, um mit MQTT zu experimentieren. Außerdem gibt es einen öffentlichen MQTT-Broker zum Testen deines Codes unter [test.mosquitto.org](https://test.mosquitto.org).
 
-MQTT-Verbindungen können öffentlich und offen oder verschlüsselt und gesichert mit Benutzernamen und Passwörtern oder Zertifikaten sein.
+MQTT-Verbindungen können öffentlich und offen sein oder mithilfe von Benutzernamen und Kennwörtern oder Zertifikaten verschlüsselt und gesichert werden.
 
-> 💁 MQTT kommuniziert über TCP/IP, dasselbe zugrunde liegende Netzwerkprotokoll wie HTTP, jedoch auf einem anderen Port. Sie können MQTT auch über Websockets verwenden, um mit Webanwendungen zu kommunizieren, die in einem Browser ausgeführt werden, oder in Situationen, in denen Firewalls oder andere Netzwerkregeln Standard-MQTT-Verbindungen blockieren.
+> 💁 MQTT kommuniziert über TCP/IP, dasselbe zugrunde liegende Netzwerkprotokoll wie HTTP, aber über einen anderen Port. Du kannst MQTT auch über WebSockets verwenden, um mit Web-Apps in einem Browser zu kommunizieren oder in Situationen, in denen Firewalls oder andere Netzwerkregeln standardmäßige MQTT-Verbindungen blockieren.
 
 ## Telemetrie
 
-Das Wort Telemetrie stammt aus griechischen Wurzeln und bedeutet "fernmessen". Telemetrie ist der Vorgang, Daten von Sensoren zu erfassen und an die Cloud zu senden.
+Das Wort Telemetrie stammt von griechischen Wortwurzeln ab und bedeutet, aus der Ferne zu messen. Telemetrie bezeichnet das Erfassen von Sensordaten und deren Übermittlung an die Cloud.
 
-> 💁 Eines der frühesten Telemetriegeräte wurde 1874 in Frankreich erfunden und sendete Echtzeit-Wetter- und Schneetiefeninformationen von Mont Blanc nach Paris. Es verwendete physische Drähte, da drahtlose Technologien zu dieser Zeit nicht verfügbar waren.
+> 💁 Eines der ersten Telemetriegeräte wurde 1874 in Frankreich erfunden. Es übermittelte Wetterdaten und die Schneehöhe in Echtzeit vom Mont Blanc nach Paris. Da es damals noch keine drahtlosen Technologien gab, wurden physische Kabel verwendet.
 
-Schauen wir uns das Beispiel des intelligenten Thermostats aus Lektion 1 an.
+Sehen wir uns noch einmal das Beispiel des intelligenten Thermostats aus Lektion 1 an.
 
-![Ein internetverbundener Thermostat mit mehreren Raumsensoren](../../../../../translated_images/de/telemetry.21e5d8b97649d2eb.webp)
+![Ein mit dem Internet verbundener Thermostat mit mehreren Raumsensoren](../../../../../translated_images/de/telemetry.21e5d8b97649d2eb.webp)
 
-Der Thermostat verfügt über Temperatursensoren zur Erfassung von Telemetrie. Höchstwahrscheinlich hat er einen eingebauten Temperatursensor und könnte sich mit mehreren externen Temperatursensoren über ein drahtloses Protokoll wie [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE) verbinden.
+Der Thermostat besitzt Temperatursensoren zur Erfassung von Telemetriedaten. Wahrscheinlich verfügt er über einen eingebauten Temperatursensor und kann über ein drahtloses Protokoll wie [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-Ein Beispiel für die Telemetriedaten, die er senden könnte, wäre:
+verbunden sein. Ein Beispiel für die Telemetriedaten, die er senden würde:
 
 | Name | Wert | Beschreibung |
 | ---- | ----- | ----------- |
-| `thermostat_temperature` | 18°C | Die Temperatur, die vom eingebauten Temperatursensor des Thermostats gemessen wurde |
-| `livingroom_temperature` | 19°C | Die Temperatur, die von einem entfernten Temperatursensor gemessen wurde, der als `livingroom` benannt wurde, um den Raum zu identifizieren, in dem er sich befindet |
-| `bedroom_temperature` | 21°C | Die Temperatur, die von einem entfernten Temperatursensor gemessen wurde, der als `bedroom` benannt wurde, um den Raum zu identifizieren, in dem er sich befindet |
+| `thermostat_temperature` | 18 °C | Die Temperatur, die vom eingebauten Temperatursensor des Thermostats gemessen wurde |
+| `livingroom_temperature` | 19 °C | Die Temperatur, die von einem entfernten Temperatursensor gemessen wurde, der benannt wurde `livingroom` um den Raum zu kennzeichnen, in dem er sich befindet |
+| `bedroom_temperature` | 21 °C | Die Temperatur, die von einem entfernten Temperatursensor gemessen wurde, der benannt wurde `bedroom` um den Raum zu kennzeichnen, in dem er sich befindet |
 
-Der Cloud-Dienst kann dann diese Telemetriedaten verwenden, um Entscheidungen darüber zu treffen, welche Befehle zur Steuerung der Heizung gesendet werden sollen.
+Der Clouddienst kann diese Telemetriedaten anschließend nutzen, um zu entscheiden, welche Befehle zur Steuerung der Heizung gesendet werden sollen.
 
-### Senden Sie Telemetrie von Ihrem IoT-Gerät
+### Telemetriedaten von deinem IoT-Gerät senden
 
-Der nächste Schritt, um die Internetsteuerung zu Ihrem Nachtlicht hinzuzufügen, besteht darin, die Lichtpegel-Telemetrie an den MQTT-Broker auf einem Telemetrie-Thema zu senden.
+Der nächste Schritt, um deiner Nachtleuchte eine Internetsteuerung hinzuzufügen, besteht darin, die Telemetriedaten zum Helligkeitswert auf einem Telemetrie-Topic an den MQTT-Broker zu senden.
 
-#### Aufgabe - Senden Sie Telemetrie von Ihrem IoT-Gerät
+#### Aufgabe – Telemetriedaten von deinem IoT-Gerät senden
 
-Senden Sie Lichtpegel-Telemetrie an den MQTT-Broker.
+Sende Telemetriedaten zum Helligkeitswert an den MQTT-Broker.
 
-Daten werden als JSON codiert gesendet – kurz für JavaScript Object Notation, ein Standard zur Codierung von Daten in Textform mit Schlüssel/Wert-Paaren.
+Daten werden als JSON codiert – die Abkürzung steht für JavaScript Object Notation. Dabei handelt es sich um einen Standard zum Codieren von Daten in Textform mithilfe von Schlüssel-/Wert-Paaren.
 
-✅ Wenn Sie JSON noch nicht kennen, können Sie mehr darüber in der [JSON.org-Dokumentation](https://www.json.org/) erfahren.
+✅ Wenn du JSON noch nicht kennst, erfährst du mehr darüber in der [Dokumentation auf JSON.org](https://www.json.org/).
 
-Folgen Sie dem entsprechenden Schritt unten, um Telemetrie von Ihrem Gerät an den MQTT-Broker zu senden:
+Folge dem passenden Schritt unten, um Telemetriedaten von deinem Gerät an den MQTT-Broker zu senden:
 
-* [Arduino - Wio Terminal](wio-terminal-telemetry.md)
-* [Einplatinencomputer - Raspberry Pi/virtuelles IoT-Gerät](single-board-computer-telemetry.md)
+* [Arduino – Wio Terminal](wio-terminal-telemetry.md)
+* [Einplatinencomputer – Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-telemetry.md)
 
-### Empfangen Sie Telemetrie vom MQTT-Broker
+### Telemetriedaten vom MQTT-Broker empfangen
 
-Es hat keinen Sinn, Telemetrie zu senden, wenn niemand am anderen Ende zuhört. Die Lichtpegel-Telemetrie benötigt etwas, das sie empfängt und verarbeitet. Dieser 'Server'-Code ist die Art von Code, die Sie als Teil einer größeren IoT-Anwendung auf einen Cloud-Dienst bereitstellen würden, aber hier werden Sie diesen Code lokal auf Ihrem Computer ausführen (oder auf Ihrem Pi, wenn Sie direkt darauf programmieren). Der Server-Code besteht aus einer Python-App, die Telemetrie-Nachrichten über MQTT mit Lichtpegeln empfängt. Später in dieser Lektion werden Sie ihn so konfigurieren, dass er mit einer Befehlsnachricht antwortet, die Anweisungen enthält, die LED ein- oder auszuschalten.
+Es bringt nichts, Telemetriedaten zu senden, wenn am anderen Ende niemand darauf wartet. Die Telemetriedaten zum Helligkeitswert müssen von etwas empfangen und verarbeitet werden. Solcher „Server“-Code wird im Rahmen einer größeren IoT-Anwendung normalerweise auf einem Clouddienst bereitgestellt. Hier führst du ihn jedoch lokal auf deinem Computer aus (oder auf deinem Pi, wenn du direkt dort programmierst). Der Server-Code besteht aus einer Python-App, die Telemetrienachrichten mit Helligkeitswerten über MQTT empfängt. Später in dieser Lektion bringst du sie dazu, mit einer Befehlsnachricht zu antworten, die Anweisungen zum Ein- oder Ausschalten der LED enthält.
 
-✅ Recherchieren Sie: Was passiert mit MQTT-Nachrichten, wenn es keinen Listener gibt?
+✅ Recherchiere: Was passiert mit MQTT-Nachrichten, wenn es keinen Empfänger gibt?
 
-#### Installieren Sie Python und VS Code
+#### Python und VS Code installieren
 
-Wenn Sie Python und VS Code nicht lokal installiert haben, müssen Sie beide installieren, um den Server zu programmieren. Wenn Sie ein virtuelles IoT-Gerät verwenden oder auf Ihrem Raspberry Pi arbeiten, können Sie diesen Schritt überspringen, da Sie dies bereits installiert und konfiguriert haben sollten.
+Wenn Python und VS Code nicht lokal installiert sind, musst du beides installieren, um den Server-Code zu schreiben. Wenn du ein virtuelles IoT-Gerät verwendest oder auf deinem Raspberry Pi arbeitest, kannst du diesen Schritt überspringen, da beides dort bereits installiert und eingerichtet sein sollte.
 
-##### Aufgabe - Installieren Sie Python und VS Code
+##### Aufgabe – Python und VS Code installieren
 
-Installieren Sie Python und VS Code.
+Installiere Python und VS Code.
 
-1. Installieren Sie Python. Besuchen Sie die [Python-Download-Seite](https://www.python.org/downloads/) für Anweisungen zur Installation der neuesten Version von Python.
+1. Installiere Python. Eine Anleitung zum Installieren der neuesten Python-Version findest du auf der [Python-Downloadseite](https://www.python.org/downloads/) .
 
-1. Installieren Sie Visual Studio Code (VS Code). Dies ist der Editor, den Sie verwenden werden, um Ihren virtuellen Gerätecode in Python zu schreiben. Besuchen Sie die [VS Code-Dokumentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) für Anweisungen zur Installation von VS Code.
-💁 Du kannst gerne jede beliebige Python-IDE oder jeden Editor für diese Lektionen verwenden, falls du ein bevorzugtes Tool hast, aber die Lektionen basieren auf Anweisungen für die Nutzung von VS Code.
-1. Installieren Sie die VS Code Pylance-Erweiterung. Dies ist eine Erweiterung für VS Code, die Unterstützung für die Programmiersprache Python bietet. Lesen Sie die [Pylance-Erweiterungsdokumentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance), um Anweisungen zur Installation dieser Erweiterung in VS Code zu erhalten.
+1. Installiere Visual Studio Code (VS Code). Mit diesem Editor schreibst du den Python-Code für dein virtuelles Gerät. Eine Anleitung zur Installation von VS Code findest du in der [VS-Code-Dokumentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-#### Konfigurieren einer Python-virtuellen Umgebung
+    > 💁 Du kannst für diese Lektionen jede beliebige Python-IDE oder jeden beliebigen Editor verwenden, wenn du ein bevorzugtes Werkzeug hast. Die Anleitungen in den Lektionen basieren jedoch auf der Verwendung von VS Code.
 
-Eine der leistungsstarken Funktionen von Python ist die Möglichkeit, [pip-Pakete](https://pypi.org) zu installieren – das sind Codepakete, die von anderen Personen geschrieben und im Internet veröffentlicht wurden. Sie können ein pip-Paket mit einem einzigen Befehl auf Ihrem Computer installieren und dieses Paket dann in Ihrem Code verwenden. Sie werden pip verwenden, um ein Paket zu installieren, das die Kommunikation über MQTT ermöglicht.
+1. Installiere die VS-Code-Erweiterung Pylance. Diese Erweiterung bietet Python-Sprachunterstützung für VS Code. Eine Anleitung zur Installation dieser Erweiterung in VS Code findest du in der [Dokumentation zur Pylance-Erweiterung](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
-Standardmäßig ist ein installiertes Paket überall auf Ihrem Computer verfügbar, was zu Problemen mit Paketversionen führen kann – beispielsweise wenn eine Anwendung von einer Version eines Pakets abhängt, die nicht mehr funktioniert, nachdem Sie eine neue Version für eine andere Anwendung installiert haben. Um dieses Problem zu umgehen, können Sie eine [Python-virtuelle Umgebung](https://docs.python.org/3/library/venv.html) verwenden, im Wesentlichen eine Kopie von Python in einem dedizierten Ordner. Wenn Sie pip-Pakete installieren, werden diese nur in diesem Ordner installiert.
+#### Eine virtuelle Python-Umgebung einrichten
 
-##### Aufgabe – Konfigurieren einer Python-virtuellen Umgebung
+Eine der leistungsstarken Funktionen von Python ist die Möglichkeit, [pip-Pakete](https://pypi.org) zu installieren. Dabei handelt es sich um Codepakete, die von anderen Personen geschrieben und im Internet veröffentlicht wurden. Du kannst ein pip-Paket mit einem einzigen Befehl auf deinem Computer installieren und es anschließend in deinem Code verwenden. Mit pip installierst du ein Paket für die MQTT-Kommunikation.
 
-Konfigurieren Sie eine Python-virtuelle Umgebung und installieren Sie die MQTT-pip-Pakete.
+Standardmäßig ist ein Paket nach der Installation überall auf Ihrem Computer verfügbar. Das kann zu Problemen mit Paketversionen führen – etwa wenn eine Anwendung von einer Version eines Pakets abhängt, die nicht mehr funktioniert, sobald Sie für eine andere Anwendung eine neue Version installieren. Um dieses Problem zu umgehen, können Sie eine [virtuelle Python-Umgebung](https://docs.python.org/3/library/venv.html)verwenden, also eine Kopie von Python in einem eigenen Ordner. Wenn Sie pip-Pakete installieren, werden sie nur in diesem Ordner installiert.
 
-1. Führen Sie in Ihrem Terminal oder Ihrer Befehlszeile Folgendes an einem Ort Ihrer Wahl aus, um ein neues Verzeichnis zu erstellen und zu diesem zu navigieren:
+##### Aufgabe – eine virtuelle Python-Umgebung konfigurieren
+
+Konfigurieren Sie eine virtuelle Python-Umgebung und installieren Sie die MQTT-Pip-Pakete.
+
+1. Führen Sie in Ihrem Terminal oder Ihrer Eingabeaufforderung an einem Ort Ihrer Wahl Folgendes aus, um ein neues Verzeichnis zu erstellen und dorthin zu wechseln:
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. Führen Sie nun Folgendes aus, um eine virtuelle Umgebung im Ordner `.venv` zu erstellen:
+1. Führen Sie nun Folgendes aus, um eine virtuelle Umgebung im `.venv` Ordner
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Sie müssen explizit `python3` aufrufen, um die virtuelle Umgebung zu erstellen, falls Sie Python 2 zusätzlich zu Python 3 (der neuesten Version) installiert haben. Wenn Python 2 installiert ist, wird durch den Aufruf von `python` Python 2 anstelle von Python 3 verwendet.
+    > 💁 Sie müssen explizit `python3` aufrufen, um die virtuelle Umgebung zu erstellen, falls zusätzlich zu Python 3 auch Python 2 installiert ist (die neueste Version). Wenn Python 2 installiert ist, wird durch den Aufruf von `python` Python 2 anstelle von Python 3 verwendet
 
 1. Aktivieren Sie die virtuelle Umgebung:
 
     * Unter Windows:
-        * Wenn Sie die Eingabeaufforderung oder die Eingabeaufforderung über Windows Terminal verwenden, führen Sie Folgendes aus:
+        * Führen Sie in der Eingabeaufforderung oder in der Eingabeaufforderung von Windows Terminal Folgendes aus:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -203,40 +205,40 @@ Konfigurieren Sie eine Python-virtuelle Umgebung und installieren Sie die MQTT-p
         source ./.venv/bin/activate
         ```
 
-    > 💁 Diese Befehle sollten von demselben Ort aus ausgeführt werden, an dem Sie den Befehl zum Erstellen der virtuellen Umgebung ausgeführt haben. Sie müssen niemals in den `.venv`-Ordner navigieren, sondern sollten immer den Aktivierungsbefehl und alle Befehle zum Installieren von Paketen oder Ausführen von Code von dem Ordner aus ausführen, in dem Sie die virtuelle Umgebung erstellt haben.
+    > 💁 Führen Sie diese Befehle am selben Ort aus, an dem Sie den Befehl zum Erstellen der virtuellen Umgebung ausgeführt haben. Sie müssen niemals in den `.venv` Ordner wechseln. Führen Sie den Aktivierungsbefehl sowie alle Befehle zum Installieren von Paketen oder Ausführen von Code stets in dem Ordner aus, in dem Sie die virtuelle Umgebung erstellt haben.
 
-1. Sobald die virtuelle Umgebung aktiviert ist, wird der Standardbefehl `python` die Version von Python ausführen, die zum Erstellen der virtuellen Umgebung verwendet wurde. Führen Sie Folgendes aus, um die Version zu überprüfen:
+1. Sobald die virtuelle Umgebung aktiviert ist, wird mit dem standardmäßigen `python` Befehl die Python-Version ausgeführt, mit der die virtuelle Umgebung erstellt wurde. Führen Sie Folgendes aus, um die Version abzurufen:
 
     ```sh
     python --version
     ```
 
-    Die Ausgabe wird ähnlich wie folgt aussehen:
+    Die Ausgabe sieht in etwa so aus:
 
     ```output
     (.venv) ➜  nightlight-server python --version
     Python 3.9.1
     ```
 
-    > 💁 Ihre Python-Version kann unterschiedlich sein – solange es Version 3.6 oder höher ist, ist alles in Ordnung. Wenn nicht, löschen Sie diesen Ordner, installieren Sie eine neuere Version von Python und versuchen Sie es erneut.
+    > 💁 Verwenden Sie eine aktuell unterstützte Python-Version. Paho-MQTT 2 erfordert Python 3.7 oder neuer. Wenn Ihre Python-Version zu alt ist, installieren Sie eine unterstützte Version und erstellen Sie diese virtuelle Umgebung neu.
 
-1. Führen Sie die folgenden Befehle aus, um das pip-Paket für [Paho-MQTT](https://pypi.org/project/paho-mqtt/), eine beliebte MQTT-Bibliothek, zu installieren:
+1. Führen Sie die folgenden Befehle aus, um das Pip-Paket für [Paho-MQTT](https://pypi.org/project/paho-mqtt/), eine beliebte MQTT-Bibliothek, zu installieren.
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.1,<3"
     ```
 
-    Dieses pip-Paket wird nur in der virtuellen Umgebung installiert und ist außerhalb dieser nicht verfügbar.
+    Dieses Pip-Paket wird nur in der virtuellen Umgebung installiert und ist außerhalb dieser Umgebung nicht verfügbar.
 
-#### Schreiben des Servercodes
+#### Den Servercode schreiben
 
 Der Servercode kann nun in Python geschrieben werden.
 
-##### Aufgabe – Schreiben des Servercodes
+##### Aufgabe – den Servercode schreiben
 
 Schreiben Sie den Servercode.
 
-1. Führen Sie in Ihrem Terminal oder Ihrer Befehlszeile Folgendes innerhalb der virtuellen Umgebung aus, um eine Python-Datei namens `app.py` zu erstellen:
+1. Führen Sie in Ihrem Terminal oder Ihrer Eingabeaufforderung innerhalb der virtuellen Umgebung Folgendes aus, um eine Python-Datei mit dem Namen `app.py`:
 
     * Unter Windows führen Sie Folgendes aus:
 
@@ -256,22 +258,22 @@ Schreiben Sie den Servercode.
     code .
     ```
 
-1. Wenn VS Code startet, wird die Python-virtuelle Umgebung aktiviert. Dies wird in der unteren Statusleiste angezeigt:
+1. Beim Start von VS Code wird die virtuelle Python-Umgebung aktiviert. Dies wird in der unteren Statusleiste angezeigt:
 
-    ![VS Code zeigt die ausgewählte virtuelle Umgebung an](../../../../../translated_images/de/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code mit ausgewählter virtueller Umgebung](../../../../../translated_images/de/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Wenn das VS Code-Terminal bereits läuft, wenn VS Code gestartet wird, wird die virtuelle Umgebung darin nicht aktiviert. Am einfachsten ist es, das Terminal mit der Schaltfläche **Aktives Terminal schließen** zu beenden:
+1. Wenn das VS-Code-Terminal beim Start von VS Code bereits geöffnet ist, ist die virtuelle Umgebung darin nicht aktiviert. Am einfachsten schließen Sie das Terminal über die Schaltfläche **Aktive Terminalinstanz beenden** :
 
-    ![VS Code-Schaltfläche zum Schließen des aktiven Terminals](../../../../../translated_images/de/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Schaltfläche „Aktive Terminalinstanz beenden“ in VS Code](../../../../../translated_images/de/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. Starten Sie ein neues VS Code-Terminal, indem Sie *Terminal -> Neues Terminal* auswählen oder `` CTRL+` `` drücken. Das neue Terminal lädt die virtuelle Umgebung, wobei der Aktivierungsaufruf im Terminal erscheint. Der Name der virtuellen Umgebung (`.venv`) wird ebenfalls in der Eingabeaufforderung angezeigt:
+1. Öffnen Sie ein neues VS-Code-Terminal, indem Sie *Terminal –> Neues Terminal auswählen oder `` CTRL+` ``drücken. Im neuen Terminal wird die virtuelle Umgebung geladen und der Aktivierungsaufruf wird im Terminal angezeigt. Der Name der virtuellen Umgebung (`.venv`) wird auch in der Eingabeaufforderung angezeigt:
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Öffnen Sie die Datei `app.py` aus dem VS Code-Explorer und fügen Sie den folgenden Code hinzu:
+1. Öffnen Sie die `app.py` Datei im VS-Code-Explorer und fügen Sie den folgenden Code hinzu:
 
     ```python
     import json
@@ -284,7 +286,7 @@ Schreiben Sie den Servercode.
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -300,17 +302,17 @@ Schreiben Sie den Servercode.
         time.sleep(2)
     ```
 
-    Ersetzen Sie `<ID>` in Zeile 6 durch die eindeutige ID, die Sie beim Erstellen Ihres Gerätecodes verwendet haben.
+    Ersetzen Sie `<ID>` in Zeile 6 durch die eindeutige ID, die Sie beim Erstellen Ihres Gerätec eine verwendet haben.
 
-    ⚠️ Diese **muss** dieselbe ID sein, die Sie auf Ihrem Gerät verwendet haben, sonst wird der Servercode nicht auf die richtigen Themen abonnieren oder veröffentlichen.
+    ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
-    Dieser Code erstellt einen MQTT-Client mit einem eindeutigen Namen und verbindet sich mit dem Broker *test.mosquitto.org*. Anschließend wird eine Verarbeitungsschleife gestartet, die in einem Hintergrundthread läuft und Nachrichten zu abonnierten Themen empfängt.
+    This code creates an MQTT client with a unique name using Paho's version 2 callback API, and connects to the *test.mosquitto.org* broker. The `client_id` keyword keeps the client name separate from the callback API version. It then starts a processing loop that runs on a background thread listening for messages on any subscribed topics.
 
-    Der Client abonniert dann Nachrichten zum Telemetrie-Thema und definiert eine Funktion, die aufgerufen wird, wenn eine Nachricht empfangen wird. Wenn eine Telemetrie-Nachricht empfangen wird, wird die Funktion `handle_telemetry` aufgerufen, die die empfangene Nachricht in der Konsole ausgibt.
+    The client then subscribes to messages on the telemetry topic, and defines a function that is called when a message is received. When a telemetry message is received, the `handle_telemetry` function is called, printing the message received to the console.
 
-    Schließlich hält eine Endlosschleife die Anwendung am Laufen. Der MQTT-Client hört auf Nachrichten in einem Hintergrundthread und läuft die ganze Zeit, während die Hauptanwendung läuft.
+    Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
-1. Führen Sie im VS Code-Terminal Folgendes aus, um Ihre Python-App auszuführen:
+1. Führen Sie im VS-Code-Terminal Folgendes aus, um Ihre Python-App zu starten:
 
     ```sh
     python app.py
@@ -318,7 +320,7 @@ Schreiben Sie den Servercode.
 
     Die App beginnt, Nachrichten vom IoT-Gerät zu empfangen.
 
-1. Stellen Sie sicher, dass Ihr Gerät läuft und Telemetrie-Nachrichten sendet. Passen Sie die Lichtstärken an, die von Ihrem physischen oder virtuellen Gerät erkannt werden. Empfangene Nachrichten werden im Terminal ausgegeben.
+1. Stellen Sie sicher, dass Ihr Gerät läuft und Telemetriedaten sendet. Ändern Sie die von Ihrem physischen oder virtuellen Gerät erfassten Lichtwerte. Empfangene Nachrichten werden im Terminal ausgegeben.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -326,55 +328,55 @@ Schreiben Sie den Servercode.
     Message received: {'light': 400}
     ```
 
-    Die Datei `app.py` in der virtuellen Umgebung des Nachtlichts muss laufen, damit die Datei `app.py` in der virtuellen Umgebung des Nachtlicht-Servers die gesendeten Nachrichten empfangen kann.
+    Die Datei app.py in der virtuellen Umgebung nightlight muss ausgeführt werden, damit die Datei app.py in der virtuellen Umgebung nightlight-server die gesendeten Nachrichten empfangen kann.
 
-> 💁 Sie finden diesen Code im Ordner [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server).
+> 💁 Diesen Code finden Sie im Ordner [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) .
 
-### Wie oft sollte Telemetrie gesendet werden?
+### Wie oft sollten Telemetriedaten gesendet werden?
 
-Eine wichtige Überlegung bei Telemetrie ist, wie oft die Daten gemessen und gesendet werden sollten. Die Antwort lautet: Es kommt darauf an. Wenn Sie häufig messen, können Sie schneller auf Änderungen reagieren, aber Sie verbrauchen mehr Energie, mehr Bandbreite, erzeugen mehr Daten und benötigen mehr Cloud-Ressourcen zur Verarbeitung. Sie müssen oft genug messen, aber nicht zu oft.
+Ein wichtiger Aspekt bei Telemetriedaten ist, wie oft die Daten gemessen und gesendet werden sollen. Die Antwort lautet: Es kommt darauf an. Wenn Sie häufig messen, können Sie schneller auf Änderungen der Messwerte reagieren, verbrauchen aber mehr Strom und Bandbreite, erzeugen mehr Daten und benötigen mehr Cloud-Ressourcen für deren Verarbeitung. Sie müssen häufig genug messen, aber nicht zu häufig.
 
-Für ein Thermostat reicht es wahrscheinlich aus, alle paar Minuten zu messen, da sich Temperaturen nicht so häufig ändern. Wenn Sie nur einmal am Tag messen, könnten Sie Ihr Haus für Nachttemperaturen mitten an einem sonnigen Tag heizen, während Sie bei einer Messung jede Sekunde Tausende unnötig duplizierter Temperaturmessungen erhalten, die die Internetgeschwindigkeit und Bandbreite der Benutzer beeinträchtigen (ein Problem für Menschen mit begrenzten Bandbreitenplänen), mehr Energie verbrauchen, was ein Problem für batteriebetriebene Geräte wie Fernsensoren sein kann, und die Kosten für die Cloud-Computing-Ressourcen des Anbieters erhöhen, die diese verarbeiten und speichern.
+Bei einem Thermostat reichen Messungen alle paar Minuten wahrscheinlich völlig aus, da sich Temperaturen nicht so oft ändern. Wenn Sie nur einmal am Tag messen, könnte Ihr Haus mitten an einem sonnigen Tag auf Nachttemperaturen beheizt werden. Messen Sie hingegen jede Sekunde, erhalten Sie Tausende unnötig wiederholter Temperaturmessungen, die die Internetgeschwindigkeit und Bandbreite der Benutzer beeinträchtigen (– ein Problem für Menschen mit begrenzten Datentarifen –), mehr Strom verbrauchen, was bei batteriebetriebenen Geräten wie Fernsensoren problematisch sein kann, und die Kosten für die Cloud-Computing-Ressourcen des Anbieters erhöhen, die für die Verarbeitung und Speicherung benötigt werden.
 
-Wenn Sie Daten rund um eine Maschine in einer Fabrik überwachen, deren Ausfall katastrophale Schäden und Millionen von Dollar an Einnahmeverlusten verursachen könnte, könnte es notwendig sein, mehrmals pro Sekunde zu messen. Es ist besser, Bandbreite zu verschwenden, als Telemetrie zu verpassen, die darauf hinweist, dass eine Maschine gestoppt und repariert werden muss, bevor sie kaputt geht.
+Wenn Sie Daten zu einer Maschine in einer Fabrik überwachen, deren Ausfall katastrophale Schäden und Umsatzeinbußen in Millionenhöhe verursachen könnte, sind möglicherweise mehrere Messungen pro Sekunde erforderlich. Es ist besser, Bandbreite zu verschwenden, als Telemetriedaten zu übersehen, die anzeigen, dass eine Maschine angehalten und repariert werden muss, bevor sie ausfällt.
 
-> 💁 In dieser Situation könnten Sie in Betracht ziehen, ein Edge-Gerät zu verwenden, um die Telemetrie zuerst zu verarbeiten und die Abhängigkeit vom Internet zu reduzieren.
+> 💁 In diesem Fall könnten Sie ein Edge-Gerät einsetzen, das die Telemetriedaten zuerst verarbeitet, um die Abhängigkeit vom Internet zu verringern.
 
-### Verlust der Konnektivität
+### Verbindungsverlust
 
-Internetverbindungen können unzuverlässig sein, mit häufigen Ausfällen. Was sollte ein IoT-Gerät unter diesen Umständen tun – sollte es die Daten verlieren oder speichern, bis die Konnektivität wiederhergestellt ist? Auch hier lautet die Antwort: Es kommt darauf an.
+Internetverbindungen können unzuverlässig sein und Ausfälle sind häufig. Was sollte ein IoT-Gerät unter diesen Umständen tun – die Daten verlieren oder sie speichern, bis die Verbindung wiederhergestellt ist? Auch hier lautet die Antwort: Es kommt darauf an.
 
-Für ein Thermostat können die Daten wahrscheinlich verloren gehen, sobald eine neue Temperaturmessung durchgeführt wurde. Das Heizsystem interessiert sich nicht dafür, dass es vor 20 Minuten 20,5°C war, wenn die Temperatur jetzt 19°C beträgt. Es ist die aktuelle Temperatur, die bestimmt, ob die Heizung ein- oder ausgeschaltet werden sollte.
+Bei einem Thermostat können die Daten wahrscheinlich verworfen werden, sobald eine neue Temperaturmessung vorliegt. Dem Heizsystem ist es egal, dass es vor 20 Minuten 20,5 °C waren, wenn die Temperatur jetzt bei 19 °C liegt. Entscheidend dafür, ob die Heizung ein- oder ausgeschaltet sein sollte, ist die aktuelle Temperatur.
 
-Für Maschinen möchten Sie möglicherweise die Daten behalten, insbesondere wenn sie verwendet werden, um Trends zu erkennen. Es gibt maschinelle Lernmodelle, die Anomalien in Datenströmen erkennen können, indem sie Daten über einen definierten Zeitraum (z. B. die letzte Stunde) betrachten und anomale Daten erkennen. Dies wird häufig für die vorausschauende Wartung verwendet, um Hinweise darauf zu finden, dass etwas bald kaputt gehen könnte, damit Sie es reparieren oder ersetzen können, bevor das passiert. Sie möchten möglicherweise jede Telemetrie für eine Maschine senden, damit sie zur Anomalieerkennung verarbeitet werden kann. Sobald das IoT-Gerät wieder eine Verbindung herstellen kann, sendet es alle während des Internetausfalls generierten Telemetrie-Daten.
+Bei Maschinen möchten Sie die Daten möglicherweise behalten, besonders wenn sie zur Erkennung von Trends verwendet werden. Es gibt Modelle für maschinelles Lernen, die Anomalien in Datenströmen erkennen können, indem sie Daten aus einem festgelegten Zeitraum betrachten (– etwa der letzten Stunde –) und ungewöhnliche Daten erkennen. Dies wird häufig für die vorausschauende Wartung verwendet, um Anzeichen dafür zu erkennen, dass etwas bald kaputtgehen könnte, damit Sie es vorher reparieren oder ersetzen können. Möglicherweise möchten Sie jedes einzelne Telemetriedatum einer Maschine zur Anomalieerkennung senden lassen. Sobald das IoT-Gerät wieder eine Verbindung herstellen kann, sendet es dann alle während des Internetausfalls erzeugten Telemetriedaten.
 
-IoT-Geräteentwickler sollten auch berücksichtigen, ob das IoT-Gerät während eines Internetausfalls oder eines Signalverlusts aufgrund des Standorts verwendet werden kann. Ein intelligentes Thermostat sollte in der Lage sein, einige begrenzte Entscheidungen zur Steuerung der Heizung zu treffen, wenn es aufgrund eines Ausfalls keine Telemetrie an die Cloud senden kann.
+Entwickler von IoT-Geräten sollten außerdem berücksichtigen, ob das IoT-Gerät während eines Internetausfalls oder eines durch den Standort verursachten Signalverlusts verwendet werden kann. Ein intelligenter Thermostat sollte begrenzte Entscheidungen zur Heizungssteuerung treffen können, wenn er aufgrund eines Ausfalls keine Telemetriedaten an die Cloud senden kann.
 
-[![Dieser Ferrari wurde unbrauchbar, weil jemand versucht hat, ihn unterirdisch zu aktualisieren, wo es keinen Mobilfunkempfang gibt](../../../../../translated_images/de/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![Dieser Ferrari wurde unbrauchbar, weil jemand versucht hat, ihn unter der Erde ohne Mobilfunkempfang zu aktualisieren](../../../../../translated_images/de/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-Damit MQTT einen Verlust der Konnektivität bewältigen kann, müssen das Geräte- und der Servercode dafür verantwortlich sein, die Nachrichtenübermittlung sicherzustellen, falls dies erforderlich ist, beispielsweise durch die Anforderung, dass alle gesendeten Nachrichten durch zusätzliche Nachrichten zu einem Antwortthema beantwortet werden, und falls nicht, werden sie manuell in eine Warteschlange gestellt, um später erneut abgespielt zu werden.
+Damit MQTT mit einem Verbindungsverlust umgehen kann, müssen der Geräte- und der Servercode bei Bedarf die Zustellung der Nachrichten sicherstellen. Beispielsweise können alle gesendeten Nachrichten eine Antwort über ein Antwortthema erfordern. Falls keine Antwort eintrifft, werden die Nachrichten manuell in eine Warteschlange gestellt und später erneut gesendet.
 
 ## Befehle
 
-Befehle sind Nachrichten, die von der Cloud an ein Gerät gesendet werden, um es anzuweisen, etwas zu tun. Meistens geht es darum, eine Art Ausgabe über einen Aktuator zu geben, aber es kann auch eine Anweisung für das Gerät selbst sein, wie z. B. einen Neustart durchzuführen oder zusätzliche Telemetrie zu sammeln und als Antwort auf den Befehl zurückzugeben.
+Befehle sind Nachrichten, die von der Cloud an ein Gerät gesendet werden und diesem Anweisungen geben. Meistens wird dabei über einen Aktor irgendeine Ausgabe gesteuert. Es kann sich aber auch um eine Anweisung an das Gerät selbst handeln, etwa einen Neustart durchzuführen oder zusätzliche Telemetriedaten zu erfassen und als Antwort auf den Befehl zurückzusenden.
 
-![Ein internetverbundenes Thermostat, das einen Befehl erhält, die Heizung einzuschalten](../../../../../translated_images/de/commands.d6c06bbbb3a02cce.webp)
+![Ein mit dem Internet verbundener Thermostat erhält den Befehl, die Heizung einzuschalten](../../../../../translated_images/de/commands.d6c06bbbb3a02cce.webp)
 
-Ein Thermostat könnte einen Befehl von der Cloud erhalten, die Heizung einzuschalten. Basierend auf den Telemetriedaten aller Sensoren hat der Cloud-Dienst entschieden, dass die Heizung eingeschaltet werden sollte, und sendet daher den entsprechenden Befehl.
+Ein Thermostat könnte von der Cloud den Befehl erhalten, die Heizung einzuschalten. Wenn der Cloud-Dienst anhand der Telemetriedaten aller Sensoren entschieden hat, dass die Heizung eingeschaltet werden sollte, sendet er den entsprechenden Befehl.
 
 ### Befehle an den MQTT-Broker senden
 
-Der nächste Schritt für unser internetgesteuertes Nachtlicht besteht darin, dass der Servercode einen Befehl zurück an das IoT-Gerät sendet, um das Licht basierend auf den erkannten Lichtstärken zu steuern.
+Im nächsten Schritt für unsere internetgesteuerte Nachtleuchte sendet der Servercode einen Befehl an das IoT-Gerät zurück, um das Licht anhand der erfassten Lichtwerte zu steuern.
 
-1. Öffnen Sie den Servercode in VS Code.
+1. Öffnen Sie den Servercode in VS Code
 
-1. Fügen Sie nach der Deklaration des `client_telemetry_topic` die folgende Zeile hinzu, um festzulegen, welches Thema für das Senden von Befehlen verwendet werden soll:
+1. Fügen Sie die folgende Zeile nach der Deklaration von `client_telemetry_topic` ein, um festzulegen, an welches Thema Befehle gesendet werden:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. Fügen Sie am Ende der Funktion `handle_telemetry` den folgenden Code hinzu:
+1. Fügen Sie den folgenden Code am Ende der `handle_telemetry` Funktion hinzu:
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -383,11 +385,11 @@ Der nächste Schritt für unser internetgesteuertes Nachtlicht besteht darin, da
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Dies sendet eine JSON-Nachricht an das Befehls-Thema mit dem Wert von `led_on`, der auf true oder false gesetzt wird, je nachdem, ob das Licht weniger als 300 beträgt oder nicht. Wenn das Licht weniger als 300 beträgt, wird true gesendet, um das Gerät anzuweisen, die LED einzuschalten.
+    Damit wird eine JSON-Nachricht mit dem Wert `led_on` an das Befehlsthema gesendet. Je nachdem, ob der Lichtwert unter 300 liegt, wird true oder false festgelegt. Liegt der Lichtwert unter 300, wird true gesendet, um das Gerät anzuweisen, die LED einzuschalten.
 
-1. Führen Sie den Code wie zuvor aus.
+1. Führen Sie den Code wie zuvor aus
 
-1. Passen Sie die Lichtstärken an, die von Ihrem physischen oder virtuellen Gerät erkannt werden. Empfangene Nachrichten und gesendete Befehle werden im Terminal ausgegeben:
+1. Ändern Sie die von Ihrem physischen oder virtuellen Gerät erfassten Lichtwerte. Empfangene Nachrichten und gesendete Befehle werden im Terminal ausgegeben:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -397,50 +399,51 @@ Der nächste Schritt für unser internetgesteuertes Nachtlicht besteht darin, da
     Sending message: {'led_on': False}
     ```
 
-> 💁 Die Telemetrie und Befehle werden jeweils über ein einzelnes Thema gesendet. Das bedeutet, dass Telemetrie von mehreren Geräten im selben Telemetrie-Thema erscheint und Befehle an mehrere Geräte im selben Befehls-Thema erscheinen. Wenn Sie einen Befehl an ein bestimmtes Gerät senden möchten, könnten Sie mehrere Themen verwenden, die mit einer eindeutigen Geräte-ID benannt sind, wie `/commands/device1`, `/commands/device2`. Auf diese Weise kann ein Gerät Nachrichten hören, die nur für dieses eine Gerät bestimmt sind.
+> 💁 Telemetriedaten und Befehle werden jeweils über ein einziges Thema gesendet. Das bedeutet, dass Telemetriedaten mehrerer Geräte im selben Telemetrie-Thema angezeigt werden und Befehle an mehrere Geräte im selben Befehlsthema erscheinen. Wenn Sie einen Befehl an ein bestimmtes Gerät senden möchten, können Sie mehrere Themen verwenden, deren Namen eine eindeutige Geräte-ID enthalten, zum Beispiel `/commands/device1`, `/commands/device2`. So kann ein Gerät nur Nachrichten empfangen, die für dieses Gerät bestimmt sind.
 
-> 💁 Sie finden diesen Code im Ordner [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server).
+> 💁 Diesen Code finden Sie im Ordner [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) .
 
 ### Befehle auf dem IoT-Gerät verarbeiten
 
-Da nun Befehle vom Server gesendet werden, können Sie jetzt Code zum IoT-Gerät hinzufügen, um diese zu verarbeiten und die LED zu steuern.
+Da nun Befehle vom Server gesendet werden, können Sie dem IoT-Gerät Code hinzufügen, der sie verarbeitet und die LED steuert.
 
-Folgen Sie dem entsprechenden Schritt unten, um Befehle vom MQTT-Broker zu empfangen:
+Führen Sie die entsprechenden folgenden Schritte aus, um Befehle vom MQTT-Broker zu empfangen:
 
-* [Arduino - Wio Terminal](wio-terminal-commands.md)
-* [Einplatinencomputer - Raspberry Pi/virtuelles IoT-Gerät](single-board-computer-commands.md)
+* [Arduino – Wio Terminal](wio-terminal-commands.md)
+* [Einplatinencomputer – Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-commands.md)
 
-Sobald dieser Code geschrieben und ausgeführt wird, experimentieren Sie mit der Änderung der Lichtstärken. Beobachten Sie die Ausgabe vom Server und Gerät und beobachten Sie die LED, während Sie die Lichtstärken ändern.
+Nachdem Sie diesen Code geschrieben und ausgeführt haben, experimentieren Sie mit verschiedenen Lichtwerten. Beobachten Sie die Ausgabe auf dem Server und dem Gerät sowie die LED, während Sie die Lichtwerte ändern.
 
-### Verlust der Konnektivität
+### Verbindungsverlust
 
 Was sollte ein Cloud-Dienst tun, wenn er einen Befehl an ein IoT-Gerät senden muss, das offline ist? Auch hier lautet die Antwort: Es kommt darauf an.
 
-Wenn der neueste Befehl einen früheren überschreibt, können die früheren wahrscheinlich ignoriert werden. Wenn ein Cloud-Dienst einen Befehl sendet, die Heizung einzuschalten, und dann einen Befehl sendet, sie auszuschalten, kann der Einschaltbefehl ignoriert und nicht erneut gesendet werden.
+Wenn der neueste Befehl einen früheren überschreibt, können die früheren Befehle wahrscheinlich ignoriert werden. Sendet ein Cloud-Dienst den Befehl, die Heizung einzuschalten, und anschließend den Befehl, sie auszuschalten, kann der Einschaltbefehl ignoriert und muss nicht erneut gesendet werden.
 
-Wenn die Befehle in einer bestimmten Reihenfolge verarbeitet werden müssen, wie z. B. das Bewegen eines Roboterarms nach oben und dann das Schließen eines Greifers, müssen sie in der richtigen Reihenfolge gesendet werden, sobald die Konnektivität wiederhergestellt ist.
+Müssen die Befehle der Reihe nach verarbeitet werden – etwa einen Roboterarm anheben und anschließend einen Greifer schließen –, müssen sie nach Wiederherstellung der Verbindung in der richtigen Reihenfolge gesendet werden.
 
-✅ Wie könnte der Geräte- oder Servercode sicherstellen, dass Befehle immer in der richtigen Reihenfolge über MQTT gesendet und verarbeitet werden, falls erforderlich?
+✅ Wie könnte der Geräte- oder Servercode sicherstellen, dass Befehle bei Bedarf immer in der richtigen Reihenfolge über MQTT gesendet und verarbeitet werden?
 
 ---
 
 ## 🚀 Herausforderung
 
-Die Herausforderung in den letzten drei Lektionen bestand darin, so viele IoT-Geräte wie möglich zu identifizieren, die sich in Ihrem Zuhause, Ihrer Schule oder Ihrem Arbeitsplatz befinden, und zu entscheiden, ob sie auf Mikrocontrollern oder Einplatinencomputern oder sogar einer Mischung aus beiden basieren, und darüber nachzudenken, welche Sensoren und Aktoren sie verwenden.
-Für diese Geräte, überlegen Sie, welche Nachrichten sie möglicherweise senden oder empfangen. Welche Telemetriedaten senden sie? Welche Nachrichten oder Befehle könnten sie empfangen? Denken Sie, dass sie sicher sind?
+Bei der Herausforderung der letzten drei Lektionen sollten Sie möglichst viele IoT-Geräte in Ihrem Zuhause, Ihrer Schule oder Ihrem Arbeitsplatz auflisten und entscheiden, ob sie auf Mikrocontrollern, Einplatinencomputern oder einer Mischung aus beidem basieren. Überlegen Sie außerdem, welche Sensoren und Aktoren sie verwenden.
 
-## Quiz nach der Vorlesung
+Überlegen Sie bei diesen Geräten, welche Nachrichten sie senden oder empfangen könnten. Welche Telemetriedaten senden sie? Welche Nachrichten oder Befehle könnten sie empfangen? Glauben Sie, dass sie sicher sind?
 
-[Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
+## Abschlusstest
 
-## Überprüfung & Selbststudium
+[Abschlusstest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
 
-Lesen Sie mehr über MQTT auf der [MQTT Wikipedia-Seite](https://wikipedia.org/wiki/MQTT).
+## Wiederholung und Selbststudium
 
-Versuchen Sie, selbst einen MQTT-Broker mit [Mosquitto](https://www.mosquitto.org) auszuführen, und verbinden Sie sich mit Ihrem IoT-Gerät und Server-Code.
+Lesen Sie mehr über MQTT auf der [MQTT-Wikipedia-Seite](https://wikipedia.org/wiki/MQTT).
 
-> 💁 Tipp - Standardmäßig erlaubt Mosquitto keine anonymen Verbindungen (also Verbindungen ohne Benutzername und Passwort) und keine Verbindungen von außerhalb des Computers, auf dem es läuft.  
-> Sie können dies mit einer [`mosquitto.conf` Konfigurationsdatei](https://www.mosquitto.org/man/mosquitto-conf-5.html) wie folgt beheben:
+Versuche, selbst einen MQTT-Broker auszuführen, indem du [Mosquitto](https://www.mosquitto.org) und verbinde dich von deinem IoT-Gerät und deinem Servercode aus damit.
+
+> 💁 Tipp – standardmäßig erlaubt Mosquitto keine anonymen Verbindungen (also Verbindungen ohne Benutzernamen und Passwort), und erlaubt keine Verbindungen von außerhalb des Computers, auf dem es ausgeführt wird.
+> Du kannst das mit einer [`mosquitto.conf` Konfigurationsdatei](https://www.mosquitto.org/man/mosquitto-conf-5.html) mit folgendem Inhalt beheben:
 >
 > ```sh
 > listener 1883 0.0.0.0
@@ -449,7 +452,11 @@ Versuchen Sie, selbst einen MQTT-Broker mit [Mosquitto](https://www.mosquitto.or
 
 ## Aufgabe
 
-[Vergleichen und kontrastieren Sie MQTT mit anderen Kommunikationsprotokollen](assignment.md)
+[Vergleiche MQTT mit anderen Kommunikationsprotokollen und stelle Gemeinsamkeiten und Unterschiede heraus](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -96,8 +96,8 @@
     "language_code": "ms"
   },
   "1-getting-started/lessons/4-connect-internet/README.md": {
-    "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
-    "translation_date": "2025-08-27T22:17:22+00:00",
+    "original_hash": "77e0b2d8c1647be8c576ffaf5eb166a8",
+    "translation_date": "2026-12-10T23:16:30+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
     "language_code": "ms"
   },
@@ -114,8 +114,8 @@
     "language_code": "ms"
   },
   "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md": {
-    "original_hash": "90fb93446e03c38f3c0e4009c2471906",
-    "translation_date": "2025-08-27T22:21:44+00:00",
+    "original_hash": "9a4bc3820e040b85f0df051270d7f456",
+    "translation_date": "2026-12-10T23:15:00+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md",
     "language_code": "ms"
   },
@@ -151,7 +151,7 @@
   },
   "2-farm/lessons/1-predict-plant-growth/README.md": {
     "original_hash": "d105b44deae539165855c976dcdeca99",
-    "translation_date": "2025-08-27T21:24:30+00:00",
+    "translation_date": "2026-12-10T23:17:37+00:00",
     "source_file": "2-farm/lessons/1-predict-plant-growth/README.md",
     "language_code": "ms"
   },
@@ -738,8 +738,8 @@
     "language_code": "ms"
   },
   "README.md": {
-    "original_hash": "a647ad21599afb1c31211b21a6b354b4",
-    "translation_date": "2026-12-10T05:04:58+00:00",
+    "original_hash": "0477287b32fd60fdfda3df752788c0d2",
+    "translation_date": "2026-12-10T23:14:05+00:00",
     "source_file": "README.md",
     "language_code": "ms"
   },
@@ -761,19 +761,6 @@
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "ms"
   },
-  "__translation_failures__": {
-    "2-farm/lessons/1-predict-plant-growth/README.md": {
-      "original_hash": "d105b44deae539165855c976dcdeca99",
-      "source_file": "2-farm/lessons/1-predict-plant-growth/README.md",
-      "language_code": "ms",
-      "failure_date": "2026-12-10T05:05:48+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
     "translation_date": "2025-08-27T20:27:39+00:00",
@@ -793,8 +780,8 @@
     "language_code": "ms"
   },
   "docs/troubleshooting.md": {
-    "original_hash": "271dcd720357806934b2f0d94e19410e",
-    "translation_date": "2026-01-06T10:16:39+00:00",
+    "original_hash": "a0442f72716dcaecf6ce14e26619fe5b",
+    "translation_date": "2026-12-10T23:14:29+00:00",
     "source_file": "docs/troubleshooting.md",
     "language_code": "ms"
   },
@@ -811,8 +798,8 @@
     "language_code": "ms"
   },
   "images/README.md": {
-    "original_hash": "50abd54997afa7e7a3fc7019379e49e3",
-    "translation_date": "2025-08-27T20:38:39+00:00",
+    "original_hash": "2c9cb9e67e901e2d1820e5c083f28a26",
+    "translation_date": "2026-12-10T23:14:45+00:00",
     "source_file": "images/README.md",
     "language_code": "ms"
   },
@@ -829,8 +816,8 @@
     "language_code": "ms"
   },
   "quiz-app/README.md": {
-    "original_hash": "2a459ea9177fb0508ca96068ae1009d2",
-    "translation_date": "2025-08-27T23:58:47+00:00",
+    "original_hash": "151ab4bfb7f08e339f424ace2d9bb39d",
+    "translation_date": "2026-12-10T23:14:18+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "ms"
   },

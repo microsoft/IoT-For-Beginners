@@ -1,89 +1,117 @@
 # Посібник з усунення несправностей Raspberry Pi
 
-Цей посібник надає рішення для поширених проблем, що виникають під час роботи з IoT-проектами на пристроях Raspberry Pi.  
-Він розроблений для початківців, що проходять навчальний курс IoT-For-Beginners, але також корисний для загальної розробки на Pi.
+У цьому посібнику наведено рішення поширених проблем, що виникають під час запуску проєктів IoT на пристроях Raspberry Pi.  
+Він призначений для початківців, які проходять навчальну програму IoT-For-Beginners, але також стане в пригоді для загальної розробки на Pi.
 
 ---
 
-## 1. Помилки встановлення та залежностей
+## 1. Помилки під час встановлення та роботи із залежностями
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Це відбувається, коли потрібні модулі Python не встановлені.
+Таке трапляється, коли потрібні модулі Python не встановлено.
 
-**Вирішення**
+**Виправлення:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Відмовлено в доступі під час запуску скриптів
+Часто це спричинено доступом до GPIO, I2C або системного обладнання без підвищених привілеїв.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Швидке рішення:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Рекомендоване рішення (дозволяє не використовувати `sudo` щоразу):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI не працює
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Додайте користувача до групи GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / Пристрої SPI не виявлено
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Увімкніть інтерфейси:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Параметри інтерфейсів**
+   
+   → **Увімкнути I2C** / **Увімкнути SPI**
+2. Перевірте, чи з’явився пристрій I2C:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Камера / Проблеми з відео
+❗ Камеру не виявлено або не вдається запустити
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Увімкніть інтерфейс камери:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Параметри інтерфейсів** → **Камера** → **Увімкнути**
+2. Перезавантажте систему:
+   ```bash
+   sudo reboot
+   ```
+3. Перевірте, чи видно камеру:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Проблеми з підключенням
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Проблема                          | Виправлення                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| У з’єднанні SSH відмовлено           | `sudo raspi-config → Interface Options → SSH` |
+| Пристрій не відображається в мережі    | Перевірте IP-адресу за допомогою: `hostname -I`                 |
+| Повільний Wi-Fi / нестабільне з’єднання | Віддайте перевагу діапазону 2,4 ГГц, оновіть ОС                |
+| Не вдається отримати доступ до Pi без монітора та клавіатури     | Додайте `ssh` файл до завантажувального розділу              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Проблеми з продуктивністю
 
-Close unused applications
+### ❗ Raspberry Pi працює повільно / з підвисаннями
 
-Reduce background services
+Закрийте програми, якими не користуєтеся
 
-Use Lite OS if no desktop needed
+Зменште кількість фонових служб
 
-Ensure sufficient power supply (5V/3A or better)
+Використовуйте Lite OS, якщо графічне середовище не потрібне
 
-Check CPU load:
-top
-htop
+Переконайтеся, що джерело живлення має достатню потужність (5 В/3 А або більше)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Перевірте навантаження на процесор / і пам’ять:** 
+  ```bash
+  top
+  htop
+  ```
+* **Проблеми зі сховищем:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Відмова від відповідальності**:  
-Цей документ було перекладено за допомогою сервісу машинного перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, зверніть увагу, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати офіційним джерелом. Для критично важливої інформації рекомендується звертатися до професійного людського перекладу. Ми не несемо відповідальності за будь-які непорозуміння чи неправильні тлумачення, що виникли внаслідок використання цього перекладу.
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

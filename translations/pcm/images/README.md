@@ -1,14 +1,14 @@
-# Images
+# Imajes
 
-Di images wey dey inside [icons](../../../images/icons) folder na from [Noun Project](https://thenounproject.com) and dem need make you give credit. Each image dey show di credit wey dem need. Make sure say you use dis images for any diagram wey need am so dat di style go dey match.
+Some diagrams dey use icons from di [Noun Project](https://thenounproject.com). Dem list di creators and credits for [image credits](../attributions.md). No get separate `icons` folder for dis repo; use di one wey dey already [Diagrams.sketch](../../../images/Diagrams.sketch) document as starting point to make di images consistent, and keep di required credits when you use an icon again.
 
-Di [Diagrams.sketch](../../../images/Diagrams.sketch) file na [Sketch](https://www.sketch.com) document wey get all di diagrams wey dem use for di lessons and projects. If you dey work on translation, abeg translate di diagrams too, either by copying and updating di document, or by giving list of di words wey you wan translate as GitHub issue.
+Di [Diagrams.sketch](../../../images/Diagrams.sketch) file na one [Sketch](https://www.sketch.com) document wey get all di diagrams wey dem use for di lessons and projects. If you dey help with translation, abeg translate dem too by copying and updating di document, or by providing a list of di words wey you need translated as a GitHub issue.
 
-Di rest images na di ones wey dem use for di lessons and projects.
+Dem use di rest of di images throughout di lessons and projects.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say automatik transleshion fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong meaning wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

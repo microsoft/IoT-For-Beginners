@@ -1,119 +1,64 @@
 # Quizzen
 
-Deze quizzen zijn de pre- en post-lezing quizzen voor het IoT for Beginners curriculum op https://aka.ms/iot-beginners
+Dit zijn de quizzen vóór en na de les voor [IoT voor beginners](https://aka.ms/iot-beginners). De app gebruikt Vue 3, Vue Router 4 en Vue I18n 11, met Vite voor ontwikkel- en productiebuilds.
 
-## Projectinstelling
+Quizvragen zijn gebundeld uit `src/assets/translations`. Houd bij het bewerken van vragen de bestaande JSON-indeling aan; vraagtekst wordt weergegeven als platte tekst, niet als HTML of als expressies voor vertaalberichten.
 
+## Project instellen
+
+Installeer Node.js 22.12 of nieuwer binnen de Node 22-reeks, of Node 24 of nieuwer. Voer vanuit de `quiz-app` map de exacte versies uit het lockbestand installeren:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Compileert en herlaadt automatisch voor ontwikkeling
+Start de ontwikkelserver en open vervolgens de localhost-URL die in je terminal wordt weergegeven:
 
-```
+```sh
 npm run serve
 ```
 
-### Compileert en minimaliseert voor productie
+De ontwikkelserver luistert op `127.0.0.1`. Houd deze lokaal: het is geen productie-server en mag niet worden blootgesteld aan het internet.
 
-```
+## Builden en controleren
+
+Bouw statische productiebestanden in `dist`, controleer vervolgens de broncode met ESLint:
+
+```sh
 npm run build
-```
-
-### Controleert en repareert bestanden
-
-```
 npm run lint
 ```
 
-### Configuratie aanpassen
+Voer het volgende uit om de productiebuild lokaal uit te proberen `npm run preview`. Zowel ontwikkel- als previewopdrachten zijn alleen voor lokaal gebruik.
 
-Zie [Configuratiereferentie](https://cli.vuejs.org/config/).
+Browserregressietests omvatten alle vier ondersteunde talen, quizantwoorden en voltooiing, navigatie en niet-ondersteunde taalinstellingen. Nadat je de quiz-app hierboven hebt gebouwd, voer je deze opdrachten uit vanuit de hoofdmap van de repository om de testafhankelijkheden en browser te installeren en vervolgens de tests uit te voeren:
 
-Credits: Dank aan de originele versie van deze quiz-app: https://github.com/arpan45/simple-quiz-vue
-
-
-## Deployen naar Azure
-
-Hier is een stapsgewijze handleiding om je op weg te helpen:
-
-1. Fork een GitHub-repository  
-Zorg ervoor dat je code voor de statische webapp in je GitHub-repository staat. Fork deze repository.
-
-2. Maak een Azure Static Web App  
-- Maak een [Azure-account](http://azure.microsoft.com)  
-- Ga naar het [Azure-portaal](https://portal.azure.com)  
-- Klik op "Create a resource" en zoek naar "Static Web App".  
-- Klik op "Create".  
-
-3. Configureer de Static Web App  
-- Basics:  
-  - Abonnement: Selecteer je Azure-abonnement.  
-  - Resourcegroep: Maak een nieuwe resourcegroep of gebruik een bestaande.  
-  - Naam: Geef een naam op voor je statische webapp.  
-  - Regio: Kies de regio die het dichtst bij je gebruikers ligt.  
-
-- #### Implementatiedetails:  
-  - Bron: Selecteer "GitHub".  
-  - GitHub-account: Autoriseer Azure om toegang te krijgen tot je GitHub-account.  
-  - Organisatie: Selecteer je GitHub-organisatie.  
-  - Repository: Kies de repository die je statische webapp bevat.  
-  - Branch: Selecteer de branch waarvan je wilt implementeren.  
-
-- #### Builddetails:  
-  - Build Presets: Kies het framework waarmee je app is gebouwd (bijv. React, Angular, Vue, etc.).  
-  - App-locatie: Geef de map op die je app-code bevat (bijv. / als het in de root staat).  
-  - API-locatie: Als je een API hebt, geef de locatie op (optioneel).  
-  - Outputlocatie: Geef de map op waar de buildoutput wordt gegenereerd (bijv. build of dist).  
-
-4. Review en maak  
-Controleer je instellingen en klik op "Create". Azure zal de benodigde resources instellen en een GitHub Actions workflow in je repository maken.
-
-5. GitHub Actions Workflow  
-Azure zal automatisch een GitHub Actions workflowbestand maken in je repository (.github/workflows/azure-static-web-apps-<name>.yml). Deze workflow zal het build- en implementatieproces afhandelen.
-
-6. Monitor de implementatie  
-Ga naar het tabblad "Actions" in je GitHub-repository.  
-Je zou een workflow moeten zien draaien. Deze workflow zal je statische webapp bouwen en implementeren naar Azure.  
-Zodra de workflow voltooid is, is je app live op de verstrekte Azure-URL.
-
-### Voorbeeld Workflowbestand
-
-Hier is een voorbeeld van hoe het GitHub Actions workflowbestand eruit zou kunnen zien:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Aanvullende bronnen  
-- [Azure Static Web Apps Documentatie](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Documentatie](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Implementeren op Azure
+
+Implementeer de inhoud van `quiz-app/dist`, niet de broncodeboom of de ontwikkelserver. Maak in [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)verbinding met je fork en gebruik deze buildinstellingen:
+
+| Instelling | Waarde |
+| --- | --- |
+| App-locatie | `quiz-app` |
+| API-locatie | Laat leeg |
+| Uitvoermap | `dist` |
+| Node.js | Een versie die wordt ondersteund door `package.json` |
+
+Laat Azure de implementatieworkflow genereren en sla het implementatietoken op als een GitHub Actions-geheim. Zet het token nooit in de broncode.
+
+De meegeleverde `public/staticwebapp.config.json` herschrijft client-side routes zoals `/quiz/1` naar `index.html`, zodat het vernieuwen van een quiz-URL werkt. Andere statische hostingproviders hebben dezelfde fallback voor de browsergeschiedenis nodig. Stel Vite's `base` optie in `vite.config.mjs`; de router gebruikt die basis automatisch.
+
+Credits: gebaseerd op [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
 # Raspberry Pi Troubleshooting Guide
 
-Dis guide dey provide solutions to common wahala wey fit show wen you dey run IoT projects for Raspberry Pi devices.  
-E design for beginners wey dey follow the IoT-For-Beginners curriculum, but e still dey useful for general Pi development.
+Dis guide dey give solution to common wahala wey people dey encounter when dem dey run IoT projects for Raspberry Pi devices.  
+Dem design am for beginners wey dey follow IoT-For-Beginners curriculum, but e still dey useful for general Pi development.
 
 ---
 
 ## 1. Installation & Dependency Errors
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Dis one dey happen wen required Python modules no install.
+Dis one dey happen when dem never install Python modules wey dem need.
 
-**Fix**
+**Fix:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Permission no dey granted wen you dey run scripts
+Most times, na because person dey access GPIO, I2C or system hardware without higher privileges.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Quick fix:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Fix wey dem recommend (wey no dey use `sudo` every time):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI no dey work
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Add user join GPIO group:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI devices no show
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Enable interfaces:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Interface Options**
+   
+   → **Enable I2C** / **Enable SPI**
+2. Check whether I2C device show:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Camera / Video wahala
+❗ Camera no show or e no fit start
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Enable camera interface:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Interface Options** → **Camera** → **Enable**
+2. Restart the system:
+   ```bash
+   sudo reboot
+   ```
+3. Check whether camera dey show:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Connection wahala
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Wahala                          | Fix                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH connection no gree           | `sudo raspi-config → Interface Options → SSH` |
+| Device no dey show for network    | Check IP with: `hostname -I`                 |
+| Wi-Fi dey slow / connection no stable | Use 2.4 GHz band, update OS                |
+| No fit access Pi without monitor or keyboard     | Add `ssh` file to boot partition              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Performance Wahala
 
-Close unused applications
+### ❗ Raspberry Pi dey run slow / dey lag
+
+Close apps wey you no dey use
 
 Reduce background services
 
-Use Lite OS if no desktop needed
+Use Lite OS if you no need desktop
 
-Ensure sufficient power supply (5V/3A or better)
+Make sure power supply get enough power (5V/3A or better)
 
-Check CPU load:
-top
-htop
-
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Check CPU / Memory load:** 
+  ```bash
+  top
+  htop
+  ```
+* **Storage wahala:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dis document na wen AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) translate am. Even though we try make e correct well, abeg make you sabi say automated translation fit get error or wahala. Di original document wey e dey dia for im own language na di correct one. For important matter dem, better make person wey sabi human translation do am. We no go responsible if any misunderstanding or wrong meaning show because of dis translation.
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
