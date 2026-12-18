@@ -96,8 +96,8 @@
     "language_code": "bn"
   },
   "1-getting-started/lessons/4-connect-internet/README.md": {
-    "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
-    "translation_date": "2025-08-27T12:21:55+00:00",
+    "original_hash": "77e0b2d8c1647be8c576ffaf5eb166a8",
+    "translation_date": "2026-12-11T04:35:26+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
     "language_code": "bn"
   },
@@ -114,8 +114,8 @@
     "language_code": "bn"
   },
   "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md": {
-    "original_hash": "90fb93446e03c38f3c0e4009c2471906",
-    "translation_date": "2025-08-27T12:31:33+00:00",
+    "original_hash": "9a4bc3820e040b85f0df051270d7f456",
+    "translation_date": "2026-12-11T04:33:57+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md",
     "language_code": "bn"
   },
@@ -151,7 +151,7 @@
   },
   "2-farm/lessons/1-predict-plant-growth/README.md": {
     "original_hash": "d105b44deae539165855c976dcdeca99",
-    "translation_date": "2025-08-27T10:56:45+00:00",
+    "translation_date": "2026-12-11T04:38:12+00:00",
     "source_file": "2-farm/lessons/1-predict-plant-growth/README.md",
     "language_code": "bn"
   },
@@ -193,7 +193,7 @@
   },
   "2-farm/lessons/2-detect-soil-moisture/README.md": {
     "original_hash": "4fb20273d299dc8d07a8f06c9cd0cdd9",
-    "translation_date": "2025-08-27T11:39:11+00:00",
+    "translation_date": "2026-12-11T04:39:41+00:00",
     "source_file": "2-farm/lessons/2-detect-soil-moisture/README.md",
     "language_code": "bn"
   },
@@ -247,7 +247,7 @@
   },
   "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md": {
     "original_hash": "f3c5d8afa2ef6a0b425ef8ff20615cb4",
-    "translation_date": "2025-08-27T11:21:38+00:00",
+    "translation_date": "2026-12-11T04:38:27+00:00",
     "source_file": "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md",
     "language_code": "bn"
   },
@@ -289,7 +289,7 @@
   },
   "2-farm/lessons/6-keep-your-plant-secure/README.md": {
     "original_hash": "81c437c568eee1b0dda1f04e88150d37",
-    "translation_date": "2025-08-27T12:07:21+00:00",
+    "translation_date": "2026-12-11T04:37:09+00:00",
     "source_file": "2-farm/lessons/6-keep-your-plant-secure/README.md",
     "language_code": "bn"
   },
@@ -361,7 +361,7 @@
   },
   "3-transport/lessons/2-store-location-data/README.md": {
     "original_hash": "e345843ccfeb7261d81500d19c64d476",
-    "translation_date": "2025-08-27T14:57:07+00:00",
+    "translation_date": "2026-12-11T04:33:31+00:00",
     "source_file": "3-transport/lessons/2-store-location-data/README.md",
     "language_code": "bn"
   },
@@ -445,7 +445,7 @@
   },
   "4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md": {
     "original_hash": "160be8c0f558687f6686dca64f10f739",
-    "translation_date": "2025-08-27T10:27:06+00:00",
+    "translation_date": "2026-12-11T04:36:04+00:00",
     "source_file": "4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md",
     "language_code": "bn"
   },
@@ -738,8 +738,8 @@
     "language_code": "bn"
   },
   "README.md": {
-    "original_hash": "29027fa73b2c0eec9a3b01a48641c199",
-    "translation_date": "2026-04-24T13:56:06+00:00",
+    "original_hash": "0477287b32fd60fdfda3df752788c0d2",
+    "translation_date": "2026-12-11T04:31:19+00:00",
     "source_file": "README.md",
     "language_code": "bn"
   },
@@ -761,96 +761,6 @@
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "bn"
   },
-  "__translation_failures__": {
-    "README.md": {
-      "original_hash": "a647ad21599afb1c31211b21a6b354b4",
-      "source_file": "README.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T22:54:50+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' did not safely preserve protected placeholders (preserved 118 of 118 protected placeholders; first mismatch is @@LINK_DESTINATION_20@@ on source line 22).",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "3-transport/lessons/2-store-location-data/README.md": {
-      "original_hash": "e345843ccfeb7261d81500d19c64d476",
-      "source_file": "3-transport/lessons/2-store-location-data/README.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T22:58:03+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "1-getting-started/lessons/4-connect-internet/README.md": {
-      "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
-      "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T23:05:55+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md": {
-      "original_hash": "160be8c0f558687f6686dca64f10f739",
-      "source_file": "4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T23:08:02+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'wio-terminal-camera.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'wio-terminal-camera.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-farm/lessons/6-keep-your-plant-secure/README.md": {
-      "original_hash": "81c437c568eee1b0dda1f04e88150d37",
-      "source_file": "2-farm/lessons/6-keep-your-plant-secure/README.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T23:10:16+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-farm/lessons/1-predict-plant-growth/README.md": {
-      "original_hash": "d105b44deae539165855c976dcdeca99",
-      "source_file": "2-farm/lessons/1-predict-plant-growth/README.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T23:11:24+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 2 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md": {
-      "original_hash": "f3c5d8afa2ef6a0b425ef8ff20615cb4",
-      "source_file": "2-farm/lessons/3-automated-plant-watering/wio-terminal-relay.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T23:12:06+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'wio-terminal-relay.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-farm/lessons/2-detect-soil-moisture/README.md": {
-      "original_hash": "4fb20273d299dc8d07a8f06c9cd0cdd9",
-      "source_file": "2-farm/lessons/2-detect-soil-moisture/README.md",
-      "language_code": "bn",
-      "failure_date": "2026-12-09T23:14:08+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
     "translation_date": "2025-08-27T09:31:34+00:00",
@@ -870,8 +780,8 @@
     "language_code": "bn"
   },
   "docs/troubleshooting.md": {
-    "original_hash": "271dcd720357806934b2f0d94e19410e",
-    "translation_date": "2026-01-05T22:07:48+00:00",
+    "original_hash": "a0442f72716dcaecf6ce14e26619fe5b",
+    "translation_date": "2026-12-11T04:31:55+00:00",
     "source_file": "docs/troubleshooting.md",
     "language_code": "bn"
   },
@@ -888,8 +798,8 @@
     "language_code": "bn"
   },
   "images/README.md": {
-    "original_hash": "50abd54997afa7e7a3fc7019379e49e3",
-    "translation_date": "2025-08-27T09:47:33+00:00",
+    "original_hash": "2c9cb9e67e901e2d1820e5c083f28a26",
+    "translation_date": "2026-12-11T04:32:11+00:00",
     "source_file": "images/README.md",
     "language_code": "bn"
   },
@@ -906,8 +816,8 @@
     "language_code": "bn"
   },
   "quiz-app/README.md": {
-    "original_hash": "2a459ea9177fb0508ca96068ae1009d2",
-    "translation_date": "2025-08-27T15:06:20+00:00",
+    "original_hash": "151ab4bfb7f08e339f424ace2d9bb39d",
+    "translation_date": "2026-12-11T04:31:41+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "bn"
   },

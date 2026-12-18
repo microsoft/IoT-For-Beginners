@@ -1,117 +1,64 @@
 # Questionários
 
-Estes questionários são os testes antes e depois das aulas do currículo IoT para Iniciantes em https://aka.ms/iot-beginners
+Estes são os questionários pré e pós-aula de [IoT for Beginners](https://aka.ms/iot-beginners). O aplicativo usa Vue 3, Vue Router 4 e Vue I18n 11, com Vite para desenvolvimento e builds de produção.
+
+As perguntas do questionário são incorporadas ao pacote a partir de `src/assets/translations`. Mantenha o formato JSON existente ao editar as perguntas; o texto das perguntas é exibido como texto simples, não como HTML ou expressões de mensagens de tradução.
 
 ## Configuração do projeto
 
-```
-npm install
+Instale Node.js 22.12 ou mais recente na linha Node 22, ou Node 24 ou mais recente. Na pasta `quiz-app` , instale as versões exatas registradas no arquivo de lock:
+
+```sh
+npm ci
 ```
 
-### Compila e recarrega automaticamente para desenvolvimento
+Inicie o servidor de desenvolvimento e abra a URL localhost exibida no terminal:
 
-```
+```sh
 npm run serve
 ```
 
-### Compila e minimiza para produção
+O servidor de desenvolvimento é vinculado a `127.0.0.1`. Mantenha-o local: não é um servidor de produção e não deve ser exposto à Internet.
 
-```
+## Build e verificação
+
+Gere os arquivos estáticos de produção em `dist`, depois verifique o código-fonte com ESLint:
+
+```sh
 npm run build
-```
-
-### Verifica e corrige arquivos
-
-```
 npm run lint
 ```
 
-### Personalizar configuração
+Para testar o build de produção localmente, execute `npm run preview`. Tanto os comandos de desenvolvimento quanto os de pré-visualização são apenas para uso local.
 
-Veja [Referência de Configuração](https://cli.vuejs.org/config/).
+Os testes de regressão no navegador abrangem os quatro idiomas compatíveis, as respostas e a conclusão dos questionários, a navegação e entradas de idioma não compatíveis. Depois de compilar o aplicativo de questionário acima, execute estes comandos na raiz do repositório para instalar as dependências de teste e o navegador e, em seguida, executar os testes:
 
-Créditos: Agradecimentos à versão original deste aplicativo de questionário: https://github.com/arpan45/simple-quiz-vue
-
-## Implantando no Azure
-
-Aqui está um guia passo a passo para ajudá-lo a começar:
-
-1. Faça um fork de um repositório GitHub  
-Certifique-se de que o código do seu aplicativo web estático está no seu repositório GitHub. Faça um fork deste repositório.
-
-2. Crie um aplicativo web estático no Azure  
-- Crie uma [conta Azure](http://azure.microsoft.com)  
-- Acesse o [portal do Azure](https://portal.azure.com)  
-- Clique em “Criar um recurso” e procure por “Aplicativo Web Estático”.  
-- Clique em “Criar”.
-
-3. Configure o aplicativo web estático  
-- Básico: Assinatura: Selecione sua assinatura do Azure.  
-- Grupo de Recursos: Crie um novo grupo de recursos ou use um existente.  
-- Nome: Forneça um nome para seu aplicativo web estático.  
-- Região: Escolha a região mais próxima dos seus usuários.
-
-- #### Detalhes de Implantação:  
-- Fonte: Selecione “GitHub”.  
-- Conta GitHub: Autorize o Azure a acessar sua conta GitHub.  
-- Organização: Selecione sua organização no GitHub.  
-- Repositório: Escolha o repositório que contém seu aplicativo web estático.  
-- Branch: Selecione o branch do qual deseja implantar.
-
-- #### Detalhes de Build:  
-- Presets de Build: Escolha o framework com o qual seu aplicativo foi construído (ex.: React, Angular, Vue, etc.).  
-- Localização do Aplicativo: Especifique a pasta que contém o código do seu aplicativo (ex.: / se estiver na raiz).  
-- Localização da API: Caso tenha uma API, especifique sua localização (opcional).  
-- Localização de Saída: Especifique a pasta onde a saída do build é gerada (ex.: build ou dist).
-
-4. Revisar e Criar  
-Revise suas configurações e clique em “Criar”. O Azure configurará os recursos necessários e criará um workflow do GitHub Actions no seu repositório.
-
-5. Workflow do GitHub Actions  
-O Azure criará automaticamente um arquivo de workflow do GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<nome>.yml). Este workflow lidará com o processo de build e implantação.
-
-6. Monitorar a Implantação  
-Acesse a aba “Actions” no seu repositório GitHub.  
-Você verá um workflow em execução. Este workflow irá construir e implantar seu aplicativo web estático no Azure.  
-Assim que o workflow for concluído, seu aplicativo estará ativo no URL fornecido pelo Azure.
-
-### Exemplo de Arquivo de Workflow
-
-Aqui está um exemplo de como o arquivo de workflow do GitHub Actions pode ser:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Recursos Adicionais  
-- [Documentação de Aplicativos Web Estáticos do Azure](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentação do GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Implantação no Azure
+
+Implante o conteúdo de `quiz-app/dist`, não a árvore de código-fonte nem o servidor de desenvolvimento. Em [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), conecte seu fork e use estas configurações de build:
+
+| Configuração | Valor |
+| --- | --- |
+| Localização do aplicativo | `quiz-app` |
+| Localização da API | Deixe vazio |
+| Localização de saída | `dist` |
+| Node.js | Uma versão compatível com `package.json` |
+
+Deixe o Azure gerar o fluxo de trabalho de implantação e armazene o token de implantação como um segredo do GitHub Actions. Nunca coloque o token no código-fonte.
+
+O arquivo incluído `public/staticwebapp.config.json` reescreve rotas do lado do cliente, como `/quiz/1` para `index.html`, para que atualizar uma URL de questionário funcione. Outros hosts estáticos precisam do mesmo fallback de histórico. Para implantar em um subdiretório, defina a opção `base` em `vite.config.mjs`; o roteador usa essa base automaticamente.
+
+Créditos: baseado em [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

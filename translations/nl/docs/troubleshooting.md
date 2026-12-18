@@ -1,89 +1,117 @@
-# Raspberry Pi Problemen Oplossen Gids
+# Probleemoplossingsgids voor Raspberry Pi
 
 Deze gids biedt oplossingen voor veelvoorkomende problemen bij het uitvoeren van IoT-projecten op Raspberry Pi-apparaten.  
-Het is ontworpen voor beginners die de IoT-For-Beginners-curriculum volgen, maar is ook nuttig voor algemene Pi-ontwikkeling.
+De gids is bedoeld voor beginners die het IoT-For-Beginners-curriculum volgen, maar is ook nuttig voor algemene ontwikkeling met de Pi.
 
 ---
 
-## 1. Installatie- & Afhankelijkheidsfouten
+## 1. Installatie- en afhankelijkheidsfouten
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
 Dit gebeurt wanneer vereiste Python-modules niet zijn geïnstalleerd.
 
-**Oplossen**
+**Oplossing:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Toegang geweigerd bij het uitvoeren van scripts
+Dit wordt vaak veroorzaakt door toegang tot GPIO, I2C of systeemhardware zonder verhoogde rechten.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Snelle oplossing:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Aanbevolen oplossing (voorkomt dat u `sudo` elke keer hoeft te gebruiken):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI werkt niet
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Voeg de gebruiker toe aan de GPIO-groep:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+I2C / SPI-apparaten worden niet gedetecteerd
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Interfaces inschakelen:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Interfaceopties**
+   
+   → **I2C inschakelen** / **SPI inschakelen**
+2. Controleer of het I2C-apparaat wordt weergegeven:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Camera / Videoproblemen
+❗ Camera wordt niet gedetecteerd of start niet
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Camera-interface inschakelen:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Interfaceopties** → **Camera** → **Inschakelen**
+2. Start het systeem opnieuw op:
+   ```bash
+   sudo reboot
+   ```
+3. Controleer of de camera zichtbaar is:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wifi / SSH / Verbindingsproblemen
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Probleem                          | Oplossing                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH-verbinding geweigerd           | `sudo raspi-config → Interface Options → SSH` |
+| Apparaat wordt niet weergegeven op het netwerk    | Controleer het IP-adres met: `hostname -I`                 |
+| Trage wifi / instabiele verbinding | Geef de voorkeur aan de 2,4GHz-band en werk het besturingssysteem bij                |
+| Geen toegang tot de Pi zonder monitor of toetsenbord     | Voeg `ssh` bestand toe aan de opstartpartitie              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Prestatieproblemen
 
-Close unused applications
+### ❗ Raspberry Pi werkt traag / haperend
 
-Reduce background services
+Sluit ongebruikte toepassingen
 
-Use Lite OS if no desktop needed
+Verminder achtergrondservices
 
-Ensure sufficient power supply (5V/3A or better)
+Gebruik Lite OS als u geen desktop nodig hebt
 
-Check CPU load:
-top
-htop
+Zorg voor voldoende stroomvoorziening (5 V/3 A of hoger)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Controleer de CPU- / en geheugengebruik:** 
+  ```bash
+  top
+  htop
+  ```
+* **Opslagproblemen:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vrijwaring**:
-Dit document is vertaald met behulp van de AI-vertalingsdienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat automatische vertalingen fouten of onjuistheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt een professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor enige misverstanden of verkeerde interpretaties voortvloeiend uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

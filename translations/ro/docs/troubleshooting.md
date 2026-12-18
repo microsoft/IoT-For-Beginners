@@ -1,89 +1,117 @@
-# Ghid de depanare Raspberry Pi
+# Ghid de depanare pentru Raspberry Pi
 
-Acest ghid oferă soluții pentru probleme comune întâlnite în timpul derulării proiectelor IoT pe dispozitive Raspberry Pi.  
-Este conceput pentru începători care urmează curriculum-ul IoT-For-Beginners, dar este util și pentru dezvoltarea generală pe Pi.
+Acest ghid oferă soluții pentru problemele frecvente întâlnite la rularea proiectelor IoT pe dispozitive Raspberry Pi.  
+Este conceput pentru începătorii care urmează programa IoT-For-Beginners, dar este util și pentru dezvoltarea generală pe Pi.
 
 ---
 
 ## 1. Erori de instalare și dependențe
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Aceasta apare atunci când modulele Python necesare nu sunt instalate.
+Acest lucru se întâmplă când modulele Python necesare nu sunt instalate.
 
-**Soluție**
+**Remediere:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Acces refuzat la rularea scripturilor
+Este adesea cauzat de accesarea GPIO, I2C sau a componentelor hardware ale sistemului fără privilegii ridicate.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Soluție rapidă:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Soluție recomandată (evită utilizarea `sudo` de fiecare dată):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI nu funcționează
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Adăugați utilizatorul la grupul GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / Dispozitivele SPI nu sunt detectate
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Activați interfețele:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Opțiuni de interfață**
+   
+   → **Activați I2C** / **Activați SPI**
+2. Verificați dacă apare dispozitivul I2C:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Cameră / Probleme video
+❗ Camera nu este detectată sau nu pornește
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Activați interfața camerei:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Opțiuni de interfață** → **Cameră** → **Activare**
+2. Reporniți sistemul:
+   ```bash
+   sudo reboot
+   ```
+3. Verificați dacă este vizibilă camera:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Probleme de conectivitate
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Problemă                          | Remediere                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Conexiune SSH refuzată           | `sudo raspi-config → Interface Options → SSH` |
+| Dispozitivul nu apare în rețea    | Verificați adresa IP folosind: `hostname -I`                 |
+| Wi-Fi lent / conexiune instabilă | Preferați banda de 2,4 GHz și actualizați sistemul de operare                |
+| Imposibil de accesat Pi fără interfață grafică     | Adăugați `ssh` fișierul în partiția de boot              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Probleme de performanță
 
-Close unused applications
+### ❗ Raspberry Pi funcționează lent / cu întârzieri
 
-Reduce background services
+Închideți aplicațiile neutilizate
 
-Use Lite OS if no desktop needed
+Reduceți serviciile care rulează în fundal
 
-Ensure sufficient power supply (5V/3A or better)
+Folosiți sistemul de operare Lite dacă nu aveți nevoie de desktop
 
-Check CPU load:
-top
-htop
+Asigurați-vă că sursa de alimentare este suficientă (5V/3A sau mai mult)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Verificați procesorul / încărcarea memoriei:** 
+  ```bash
+  top
+  htop
+  ```
+* **Probleme de stocare:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:  
-Acest document a fost tradus utilizând serviciul de traducere automată AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original, în limba sa nativă, trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventuale neînțelegeri sau interpretări greșite rezultate din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,42 +1,42 @@
 # Gece lambanızı İnternet üzerinden kontrol edin - Sanal IoT Donanımı ve Raspberry Pi
 
-IoT cihazının, ışık sensörü okumasıyla telemetri değerlerini göndermek ve LED'i kontrol etmek için komutlar almak üzere MQTT kullanarak *test.mosquitto.org* ile iletişim kuracak şekilde kodlanması gerekiyor.
+IoT cihazının iletişim kuracak şekilde kodlanması gerekir *test.mosquitto.org* ışık sensörü okumasıyla telemetri değerleri göndermek ve LED'i kontrol etmek için komutlar almak üzere MQTT kullanarak.
 
-Bu dersin bu bölümünde, Raspberry Pi veya sanal IoT cihazınızı bir MQTT brokerine bağlayacaksınız.
+Dersin bu bölümünde Raspberry Pi'nizi veya sanal IoT cihazınızı bir MQTT aracısına bağlayacaksınız.
 
 ## MQTT istemci paketini yükleyin
 
-MQTT broker ile iletişim kurmak için, Pi'nize veya sanal bir cihaz kullanıyorsanız sanal ortamınıza bir MQTT kütüphanesi pip paketi yüklemeniz gerekiyor.
+MQTT aracısıyla iletişim kurmak için Pi'nize veya sanal bir cihaz kullanıyorsanız sanal ortamınıza bir MQTT kitaplığı pip paketi yüklemeniz gerekir.
 
 ### Görev
 
-Pip paketini yükleyin
+pip paketini yükleyin
 
 1. VS Code'da gece lambası projesini açın.
 
-1. Sanal bir IoT cihazı kullanıyorsanız, terminalin sanal ortamı çalıştırdığından emin olun. Raspberry Pi kullanıyorsanız sanal bir ortam kullanmayacaksınız.
+1. Sanal bir IoT cihazı kullanıyorsanız terminalde sanal ortamın çalıştığından emin olun. Raspberry Pi kullanıyorsanız sanal ortam kullanmayacaksınız.
 
 1. MQTT pip paketini yüklemek için aşağıdaki komutu çalıştırın:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
 ## Cihazı kodlayın
 
-Cihaz kodlamaya hazır.
+Cihaz kodlanmaya hazır.
 
 ### Görev
 
 Cihaz kodunu yazın.
 
-1. `app.py` dosyasının en üstüne aşağıdaki import'u ekleyin:
+1. Aşağıdaki içe aktarma satırını dosyanın en üstüne ekleyin `app.py` dosyasına:
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    `paho.mqtt.client` kütüphanesi, uygulamanızın MQTT üzerinden iletişim kurmasını sağlar.
+    Bu `paho.mqtt.client` kitaplığı, uygulamanızın MQTT üzerinden iletişim kurmasını sağlar.
 
 1. Işık sensörü ve LED tanımlarından sonra aşağıdaki kodu ekleyin:
 
@@ -46,16 +46,16 @@ Cihaz kodunu yazın.
     client_name = id + 'nightlight_client'
     ```
 
-    `<ID>` yerine bu cihaz istemcisi için kullanılacak benzersiz bir kimlik girin. Bu kimlik, daha sonra bu cihazın yayınladığı ve abone olduğu konular için kullanılacaktır. *test.mosquitto.org* brokeri herkese açık ve birçok kişi tarafından, bu ödevi yapan diğer öğrenciler de dahil olmak üzere, kullanılmaktadır. Benzersiz bir MQTT istemci adı ve konu adları kullanmak, kodunuzun başkalarının koduyla çakışmamasını sağlar. Bu kimliği, bu ödevin ilerleyen bölümlerinde sunucu kodunu oluştururken de kullanmanız gerekecek.
+    Aşağıdaki `<ID>` ifadesini, bu cihaz istemcisinin adı olarak kullanılacak benzersiz bir kimlikle ve daha sonra bu cihazın yayımladığı ve abone olduğu konularda kullanılacak benzersiz bir kimlikle değiştirin. *test.mosquitto.org* aracısı herkese açıktır ve bu ödev üzerinde çalışan diğer öğrenciler de dâhil olmak üzere pek çok kişi tarafından kullanılır. Benzersiz bir MQTT istemci adı ve konu adları kullanmak, kodunuzun başkalarınınkiyle çakışmasını önler. Ayrıca, ödevin ilerleyen bölümlerinde sunucu kodunu oluştururken de bu kimliğe ihtiyacınız olacak.
 
-    > 💁 Benzersiz bir kimlik oluşturmak için [GUIDGen](https://www.guidgen.com) gibi bir web sitesi kullanabilirsiniz.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `client_name`, broker üzerindeki bu MQTT istemcisi için benzersiz bir isimdir.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. MQTT istemci nesnesi oluşturmak ve MQTT brokerine bağlanmak için bu yeni kodun altına aşağıdaki kodu ekleyin:
+1. Bir MQTT istemci nesnesi oluşturmak ve MQTT aracısına bağlanmak için bu yeni kodun altına aşağıdaki kodu ekleyin:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Cihaz kodunu yazın.
     print("MQTT connected!")
     ```
 
-    Bu kod, istemci nesnesini oluşturur, herkese açık MQTT brokerine bağlanır ve arka planda bir işleme döngüsü başlatır. Bu döngü, abone olunan konulardaki mesajları dinler.
+    Bu kod, Paho'nun 2. sürüm geri çağırma API'sini kullanarak istemci nesnesini oluşturur ve `client_id` benzersiz istemci adınıza ayarlanır. Herkese açık MQTT aracısına bağlanır ve abone olunan konulardaki iletileri dinleyen bir arka plan iş parçacığında çalışan bir işleme döngüsü başlatır. Paho 2, Python 3.7 veya daha yenisini gerektirir; hâlen desteklenen bir Python sürümü kullanın.
 
-1. Ödevin önceki bölümündeki kodu çalıştırdığınız şekilde bu kodu çalıştırın. Sanal bir IoT cihazı kullanıyorsanız, CounterFit uygulamasının çalıştığından ve ışık sensörü ile LED'in doğru pinlerde oluşturulduğundan emin olun.
+1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Sanal bir IoT cihazı kullanıyorsanız CounterFit uygulamasının çalıştığından ve ışık sensörü ile LED'in doğru pinlerde oluşturulduğundan emin olun.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -76,9 +76,11 @@ Cihaz kodunu yazın.
 
 > 💁 Bu kodu [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) klasöründe veya [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) klasöründe bulabilirsiniz.
 
-😀 Cihazınızı başarıyla bir MQTT brokerine bağladınız.
+😀 Cihazınızı bir MQTT aracısına başarıyla bağladınız.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

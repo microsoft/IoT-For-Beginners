@@ -1,118 +1,64 @@
 # Viktoriinid
 
-Need viktoriinid on IoT algajatele õppekava eel- ja järelloengute viktoriinid aadressil https://aka.ms/iot-beginners
+Need on loengueelne ja -järgne viktoriin [IoT for Beginners](https://aka.ms/iot-beginners). Rakendus kasutab Vue 3, Vue Router 4 ja Vue I18n 11 ning arenduseks ja tootmisversioonide koostamiseks Vitet.
+
+Viktoriiniküsimused laaditakse failist `src/assets/translations`. Küsimuste muutmisel säilita nende olemasolev JSON-vorming; küsimuste teksti kuvatakse lihttekstina, mitte HTML-i ega tõlkesõnumiavaldisena.
 
 ## Projekti seadistamine
 
-```
-npm install
+Paigalda Node.js 22.12 või uuem versioon Node 22 harus või Node 24 või uuem versioon. Liigu `quiz-app` kausta ja installi lukustusfailis määratud täpsed versioonid:
+
+```sh
+npm ci
 ```
 
-### Arenduseks kompileerimine ja kuumlaadimine
+Käivita arendusserver ja ava seejärel terminalis kuvatud localhosti URL:
 
-```
+```sh
 npm run serve
 ```
 
-### Tootmiseks kompileerimine ja minimeerimine
+Arendusserver seob end aadressiga `127.0.0.1`. Hoia see kohalikuna: see pole tootmisserver ja seda ei tohiks internetti avaldada.
 
-```
+## Koostamine ja kontrollimine
+
+Koosta staatilised tootmisfailid kataloogi `dist`ja kontrolli seejärel lähtekoodi ESLintiga:
+
+```sh
 npm run build
-```
-
-### Failide lintimine ja parandamine
-
-```
 npm run lint
 ```
 
-### Konfiguratsiooni kohandamine
+Tootmisversiooni lokaalseks proovimiseks käivita `npm run preview`. Nii arenduse kui ka eelvaate käsud on mõeldud kasutamiseks ainult kohalikus masinas.
 
-Vaata [Konfiguratsiooni viidet](https://cli.vuejs.org/config/).
+Brauseri regressioonitestid hõlmavad kõiki nelja toetatud lokaati, viktoriini vastuseid ja lõpetamist, navigeerimist ning mittetoetatud lokaadi sisendeid. Pärast ülaltoodud viktoriinirakenduse koostamist käivita hoidla juurkataloogis järgmised käsud, et installida testide sõltuvused ja brauser ning seejärel testid käivitada:
 
-Tunnustus: Tänud selle viktoriinirakenduse algversiooni eest: https://github.com/arpan45/simple-quiz-vue
-
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## Azure'i juurutamine
 
-Siin on samm-sammuline juhend, mis aitab sul alustada:
+Juuruta kataloogi `quiz-app/dist`sisu, mitte lähtekoodipuud ega arendusserverit. Ühenda [Azure Static Web Appsiga](https://learn.microsoft.com/azure/static-web-apps/getting-started)oma fork ja kasuta järgmisi koostesätteid:
 
-1. Forki GitHubi repositoorium
-Veendu, et sinu staatilise veebirakenduse kood on sinu GitHubi repositooriumis. Forki see repositoorium.
+| Säte | Väärtus |
+| --- | --- |
+| Rakenduse asukoht | `quiz-app` |
+| API asukoht | Jäta tühjaks |
+| Väljundi asukoht | `dist` |
+| Node.js | Versioon, mida toetab `package.json` |
 
-2. Loo Azure'i staatiline veebirakendus
-- Loo [Azure'i konto](http://azure.microsoft.com)
-- Mine [Azure'i portaali](https://portal.azure.com) 
-- Klõpsa “Loo ressurss” ja otsi “Static Web App”.
-- Klõpsa “Loo”.
+Lase Azure'il juurutamise töövoog luua ja salvesta juurutustõend GitHub Actionsi salaväärtusena. Ära kunagi lisa tõendit lähtekoodi.
 
-3. Konfigureeri staatiline veebirakendus
-- Põhiandmed: Tellimus: Vali oma Azure'i tellimus.
-- Ressursigrupp: Loo uus ressursigrupp või kasuta olemasolevat.
-- Nimi: Anna oma staatilisele veebirakendusele nimi.
-- Piirkond: Vali piirkond, mis on sinu kasutajatele kõige lähemal.
+Kaasasolev `public/staticwebapp.config.json` suunab ümber kliendipoolsed marsruudid, näiteks `/quiz/1` aadressile `index.html`, nii et viktoriini URL-i värskendamine toimib. Teised staatilise sisu majutusteenused vajavad sama ajaloo varuümbersuunamist. Alamkataloogi juurutamiseks määra Vite'i `base` suvand failis `vite.config.mjs`; ruuter kasutab seda baasi automaatselt.
 
-- #### Juurutamise üksikasjad:
-- Allikas: Vali “GitHub”.
-- GitHubi konto: Autoriseeri Azure, et pääseda sinu GitHubi kontole.
-- Organisatsioon: Vali oma GitHubi organisatsioon.
-- Repositoorium: Vali repositoorium, mis sisaldab sinu staatilist veebirakendust.
-- Haru: Vali haru, millest soovid juurutada.
-
-- #### Ehituse üksikasjad:
-- Ehituse eelseadistused: Vali raamistik, millele sinu rakendus on ehitatud (nt React, Angular, Vue jne).
-- Rakenduse asukoht: Määra kaust, mis sisaldab sinu rakenduse koodi (nt / kui see on juurkaustas).
-- API asukoht: Kui sul on API, määra selle asukoht (valikuline).
-- Väljundi asukoht: Määra kaust, kuhu ehituse väljund genereeritakse (nt build või dist).
-
-4. Ülevaatus ja loomine
-Vaata oma seadeid üle ja klõpsa “Loo”. Azure seadistab vajalikud ressursid ja loob GitHub Actions töövoo sinu repositooriumis.
-
-5. GitHub Actions töövoog
-Azure loob automaatselt GitHub Actions töövoo faili sinu repositooriumis (.github/workflows/azure-static-web-apps-<name>.yml). See töövoog haldab ehituse ja juurutamise protsessi.
-
-6. Juurutamise jälgimine
-Mine oma GitHubi repositooriumi “Actions” vahekaardile.
-Sa peaksid nägema töövoogu, mis töötab. See töövoog ehitab ja juurutab sinu staatilise veebirakenduse Azure'i.
-Kui töövoog on lõpule jõudnud, on sinu rakendus saadaval antud Azure'i URL-il.
-
-### Näide töövoo failist
-
-Siin on näide, milline GitHub Actions töövoo fail võib välja näha:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Täiendavad ressursid
-- [Azure Static Web Apps dokumentatsioon](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions dokumentatsioon](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Tunnustus: põhineb projektil [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

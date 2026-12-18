@@ -1,89 +1,117 @@
-# מדריך פתרון בעיות ל-Raspberry Pi
+# מדריך לפתרון בעיות ב-Raspberry Pi
 
-המדריך מספק פתרונות לבעיות נפוצות שנתקלים בהן בעת הפעלת פרויקטים של IoT על מכשירי Raspberry Pi.  
-המדריך מיועד למתחילים העוקבים אחרי תוכנית הלימודים IoT-For-Beginners, אך גם מועיל לפיתוח Pi כללי.
+המדריך מספק פתרונות לבעיות נפוצות שנתקלים בהן בעת הפעלת פרויקטים של IoT במכשירי Raspberry Pi.  
+הוא מיועד למתחילים העוקבים אחר תוכנית הלימודים IoT-For-Beginners, אך שימושי גם לפיתוח כללי ב-Pi.
 
 ---
 
 ## 1. שגיאות התקנה ותלויות
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-השגיאה מתרחשת כאשר המודולים הנדרשים של Python אינם מותקנים.
+הדבר קורה כאשר מודולי Python נדרשים אינם מותקנים.
 
-**פתרון**
+**פתרון:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ ההרשאה נדחתה בעת הפעלת סקריפטים
+לעיתים קרובות הדבר נגרם מניסיון לגשת ל-GPIO, ל-I2C או לחומרת המערכת ללא הרשאות מוגברות.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**פתרון מהיר:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**הפתרון המומלץ (נמנע משימוש ב- `sudo` בכל פעם):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI לא פועלים
+
+### ❗ `RuntimeError: No access to GPIO`
+
+הוסף את המשתמש לקבוצת GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ התקני I2C / SPI אינם מזוהים
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. הפעל ממשקים:
+   ```bash
+   sudo raspi-config
+   ```
+   → **אפשרויות ממשק**
+   
+   → **הפעלת I2C** / **הפעלת SPI**
+2. בדוק אם התקן ה-I2C מופיע:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. מצלמה / בעיות וידאו
+❗ המצלמה לא זוהתה או שההפעלה שלה נכשלת
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. הפעל את ממשק המצלמה:
+   ```bash
+   sudo raspi-config
+   ```
+   → **אפשרויות ממשק** → **מצלמה** → **הפעל**
+2. הפעל מחדש את המערכת:
+   ```bash
+   sudo reboot
+   ```
+3. בדוק אם המצלמה גלויה:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / בעיות התחברות
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| בעיה                          | פתרון                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| חיבור SSH נדחה           | `sudo raspi-config → Interface Options → SSH` |
+| המכשיר אינו מופיע ברשת    | בדוק את כתובת ה-IP באמצעות: `hostname -I`                 |
+| Wi-Fi איטי / חיבור לא יציב | העדף את תדר 2.4 GHz ועדכן את מערכת ההפעלה                |
+| לא ניתן לגשת ל-Pi ללא מסך ומקלדת     | הוסף את `ssh` הקובץ למחיצת האתחול              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. בעיות ביצועים
 
-Close unused applications
+### ❗ Raspberry Pi פועל באיטיות / איטי ומגיב באיחור
 
-Reduce background services
+סגור יישומים שאינם בשימוש
 
-Use Lite OS if no desktop needed
+צמצם שירותים הפועלים ברקע
 
-Ensure sufficient power supply (5V/3A or better)
+השתמש ב-Lite OS אם אין צורך בסביבת שולחן עבודה
 
-Check CPU load:
-top
-htop
+ודא שספק הכוח מספק חשמל בכמות מספקת (5V/3A או יותר)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **בדוק את העומס על המעבד / הזיכרון:** 
+  ```bash
+  top
+  htop
+  ```
+* **בעיות באחסון:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדייק, יש לקחת בחשבון כי תרגומים אוטומטיים עלולים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפת המקור נדרש להיחשב כמקור הסמכותי. למידע קריטי מומלץ להסתייע בתרגום מקצועי על ידי אדם. אין אנו אחראים לכל אי הבנות או פרשנויות שגויות הנובעות משימוש בתרגום זה.
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,121 +1,121 @@
-# Futtasd a gyümölcsdetektorodat az edge-en
+# Futtasd a gyümölcsdetektorodat a peremhálózaton
 
-![Egy vázlatos áttekintés erről a leckéről](../../../../../translated_images/hu/lesson-17.bc333c3c35ba8e42.webp)
+![Az óra áttekintése vázlatrajz formájában](../../../../../translated_images/hu/lesson-17.bc333c3c35ba8e42.webp)
 
-> Vázlat: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Vázlatrajz: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-Ez a videó áttekintést nyújt arról, hogyan futtathatók képosztályozók IoT-eszközökön, amely a lecke témája.
+Ez a videó áttekintést nyújt arról, hogyan futtathatók képosztályozók IoT-eszközökön; ezt a témát dolgozza fel ez a lecke.
 
 [![Custom Vision AI az Azure IoT Edge-en](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Előadás előtti kvíz
+## Lecke előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Lecke előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Bevezetés
 
-Az előző leckében a képosztályozódat használtad arra, hogy érett és éretlen gyümölcsöket osztályozz, miközben a kamerával rögzített képet az IoT-eszközödről az interneten keresztül egy felhőszolgáltatásba küldted. Ezek a hívások időt vesznek igénybe, pénzbe kerülnek, és az általad használt képadatok típusától függően adatvédelmi kérdéseket is felvethetnek.
+Az előző leckében a képosztályozóddal különböztetted meg az érett és éretlen gyümölcsöket: az IoT-eszközöd kamerájával készített képet az interneten keresztül egy felhőszolgáltatásnak küldted. Ezek a hívások időbe telnek, pénzbe kerülnek, és az általad használt képadatok típusától függően adatvédelmi vonatkozásaik is lehetnek.
 
-Ebben a leckében megtanulod, hogyan futtathatsz gépi tanulási (ML) modelleket az edge-en – azaz az IoT-eszközökön, amelyek a saját hálózatodon futnak, nem pedig a felhőben. Megismered az edge computing és a felhőalapú számítástechnika előnyeit és hátrányait, hogyan telepítheted az AI modelledet az edge-re, és hogyan érheted el azt az IoT-eszközödről.
+Ebben a leckében megtanulod, hogyan futtathatók gépi tanulási (ML) modellek a peremhálózaton – a saját hálózatodon működő IoT-eszközökön, nem pedig a felhőben. Megismered a peremhálózati és a felhőalapú számítástechnika előnyeit és hátrányait, azt, hogyan telepítheted az AI-modelledet a peremhálózatra, valamint azt, hogyan érheted el az IoT-eszközödről.
 
-Ebben a leckében a következőket tárgyaljuk:
+Ebben a leckében a következőkről lesz szó:
 
-* [Edge computing](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge-eszköz regisztrálása](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge-eszköz beállítása](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Modelled exportálása](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konténered előkészítése telepítésre](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konténer telepítése](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge-eszköz használata](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Peremhálózati számítástechnika](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [IoT Edge-eszköz regisztrálása](#register-an-iot-edge-device)
+* [IoT Edge-eszköz beállítása](#set-up-an-iot-edge-device)
+* [A modell exportálása](#export-your-model)
+* [A tároló előkészítése a telepítéshez](#prepare-your-container-for-deployment)
+* [A tároló telepítése](#deploy-your-container)
+* [Az IoT Edge-eszköz használata](#use-your-iot-edge-device)
 
-## Edge computing
+## Peremhálózati számítástechnika
 
-Az edge computing azt jelenti, hogy az IoT-adatokat feldolgozó számítógépek a lehető legközelebb helyezkednek el az adatok keletkezési helyéhez. Ahelyett, hogy ez a feldolgozás a felhőben történne, az a felhő szélére kerül – azaz a belső hálózatodra.
+A peremhálózati számítástechnika azt jelenti, hogy az IoT-adatokat feldolgozó számítógépek a lehető legközelebb vannak az adatkeletkezés helyéhez. A feldolgozás nem a felhőben történik, hanem a felhő peremére, vagyis a belső hálózatodra kerül.
 
-![Egy architektúra diagram, amely a felhőben lévő internetes szolgáltatásokat és a helyi hálózaton lévő IoT-eszközöket mutatja](../../../../../translated_images/hu/cloud-without-edge.b4da641f6022c95e.webp)
+![Architektúraábra, amely a felhő internetes szolgáltatásait és egy helyi hálózat IoT-eszközeit ábrázolja](../../../../../translated_images/hu/cloud-without-edge.b4da641f6022c95e.webp)
 
-Az eddigi leckékben az eszközök adatokat gyűjtöttek és küldtek a felhőbe elemzésre, ahol szerver nélküli funkciók vagy AI modellek futottak.
+Az eddigi leckékben az eszközök adatokat gyűjtöttek, majd elemzés, kiszolgáló nélküli függvények vagy felhőben futó AI-modellek használata céljából elküldték azokat a felhőbe.
 
-![Egy architektúra diagram, amely a helyi hálózaton lévő IoT-eszközöket mutatja, amelyek edge-eszközökhöz csatlakoznak, és ezek az edge-eszközök a felhőhöz kapcsolódnak](../../../../../translated_images/hu/cloud-with-edge.1e26462c62c126fe.webp)
+![Architektúraábra, amely egy helyi hálózat IoT-eszközeit és a peremeszközökhöz vezető kapcsolataikat ábrázolja; a peremeszközök pedig a felhőhöz csatlakoznak](../../../../../translated_images/hu/cloud-with-edge.1e26462c62c126fe.webp)
 
-Az edge computing során a felhőszolgáltatások egy részét áthelyezik a felhőről az IoT-eszközökkel azonos hálózaton futó számítógépekre, és csak akkor kommunikálnak a felhővel, ha szükséges. Például AI modelleket futtathatsz edge-eszközökön, hogy elemezd a gyümölcsök érettségét, és csak az elemzéseket küldheted vissza a felhőbe, például az érett és éretlen gyümölcsök számát.
+A peremhálózati számítástechnika során bizonyos felhőszolgáltatásokat a felhőből az IoT-eszközökkel azonos hálózaton működő számítógépekre helyezünk át, amelyek csak szükség esetén kommunikálnak a felhővel. Például peremeszközökön futtathatsz AI-modelleket, amelyek megvizsgálják a gyümölcsök érettségét, és csak az elemzési eredményeket küldik vissza a felhőbe, például az érett és az éretlen gyümölcsök számát.
 
-✅ Gondold át az eddig épített IoT-alkalmazásaidat. Mely részeiket lehetne áthelyezni az edge-re?
+✅ Gondold át az eddig elkészített IoT-alkalmazásaidat. Mely részeiket lehetne áthelyezni a peremhálózatra?
 
 ### Előnyök
 
-Az edge computing előnyei a következők:
+A peremhálózati számítástechnika előnyei:
 
-1. **Gyorsaság** – az edge computing ideális az időérzékeny adatokhoz, mivel a műveletek ugyanazon a hálózaton történnek, mint az eszköz, nem pedig az interneten keresztül. Ez nagyobb sebességet tesz lehetővé, mivel a belső hálózatok lényegesen gyorsabbak lehetnek, mint az internetkapcsolatok, és az adatok sokkal rövidebb távolságot tesznek meg.
+1. **Sebesség** – a peremhálózati számítástechnika ideális az időérzékeny adatokhoz, mivel a műveletek az eszközzel azonos hálózaton történnek, nem pedig az interneten keresztül. Ez nagyobb sebességet tesz lehetővé, mivel a belső hálózatok jóval gyorsabbak lehetnek az internetkapcsolatoknál, és az adatoknak sokkal rövidebb utat kell megtenniük.
 
-    > 💁 Bár az internetkapcsolatokhoz optikai kábeleket használnak, amelyek lehetővé teszik az adatok fénysebességgel történő továbbítását, az adatoknak időbe telik, hogy a világ körül eljussanak a felhőszolgáltatókhoz. Például, ha Európából küldesz adatokat az Egyesült Államokban lévő felhőszolgáltatásokhoz, legalább 28 ms szükséges ahhoz, hogy az adatok átkeljenek az Atlanti-óceánon egy optikai kábelen, és ez nem számítja bele az időt, amely az adatok kábelhez juttatásához, az elektromos jelek fényjelekké alakításához és visszaalakításához szükséges.
+    > 💁 Bár az internetkapcsolatokhoz használt optikai kábeleken az adatok fénysebességgel haladhatnak, a felhőszolgáltatókig hosszú ideig tarthat az út a világ körül. Ha például Európából küldesz adatokat egyesült államokbeli felhőszolgáltatásoknak, az adatoknak legalább 28 ms-ra van szükségük ahhoz, hogy optikai kábelen átszeljék az Atlanti-óceánt. Ez még nem számolja az adatnak az óceán alatti kábelhez vezető útját, az elektromos jelek fényjelekké alakítását, majd visszaalakítását a túloldalon, illetve az optikai kábeltől a felhőszolgáltatóig tartó utat.
 
-    Az edge computing kevesebb hálózati forgalmat is igényel, csökkentve annak kockázatát, hogy az adatok az internetkapcsolat korlátozott sávszélessége miatt lelassuljanak.
+    A peremhálózati számítástechnika kevesebb hálózati adatforgalmat is igényel, így kisebb annak a kockázata, hogy az internetkapcsolat korlátozott sávszélességének túlterheltsége lelassítja az adataidat.
 
-1. **Távoli hozzáférhetőség** – az edge computing akkor is működik, ha korlátozott vagy nincs kapcsolat, vagy ha a kapcsolat túl drága ahhoz, hogy folyamatosan használjuk. Például humanitárius katasztrófa sújtotta területeken, ahol az infrastruktúra korlátozott, vagy fejlődő országokban.
+1. **Távoli elérhetőség** – a peremhálózati számítástechnika akkor is működik, ha korlátozott vagy egyáltalán nincs kapcsolat, illetve ha a folyamatos kapcsolat túl drága. Ilyen például a munkavégzés olyan humanitárius katasztrófa sújtotta területeken, ahol korlátozott az infrastruktúra, vagy a fejlődő országokban.
 
-1. **Alacsonyabb költségek** – az adatok gyűjtése, tárolása, elemzése és a műveletek végrehajtása az edge-eszközön csökkenti a felhőszolgáltatások használatát, ami csökkentheti az IoT-alkalmazás teljes költségét. Az utóbbi időben növekedett az edge computingra tervezett eszközök száma, például az AI-gyorsító táblák, mint az [NVIDIA Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), amelyek kevesebb mint 100 USD-ért képesek AI-munkaterheléseket futtatni GPU-alapú hardverrel.
+1. **Alacsonyabb költségek** – az adatok peremeszközön történő gyűjtése, tárolása és elemzése, valamint a műveletek elindítása csökkenti a felhőszolgáltatások használatát, így az IoT-alkalmazás teljes költsége is kisebb lehet. Egyre több, peremhálózati számítástechnikára tervezett eszköz jelenik meg, például olyan AI-gyorsító kártyák, mint a [az NVIDIA Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)amely GPU-alapú hardverrel AI-feladatokat tud futtatni, kevesebb mint$100.
 
-1. **Adatvédelem és biztonság** – az edge computing esetében az adatok a hálózatodon maradnak, és nem kerülnek feltöltésre a felhőbe. Ez különösen előnyös érzékeny és személyazonosításra alkalmas információk esetén, mivel az adatok elemzés után nem szükségesek tárolni, ami jelentősen csökkenti az adatlopás kockázatát. Példák: orvosi adatok és biztonsági kamerafelvételek.
+1. **Adatvédelem és biztonság** – a peremhálózati számítástechnika esetén az adatok a hálózatodon maradnak, és nem kerülnek fel a felhőbe. Ez gyakran előnyös az érzékeny és személyazonosításra alkalmas információk esetén, különösen azért, mert az adatokat az elemzés után nem kell tárolni, így jelentősen csökken az adatszivárgás kockázata. Ilyenek például az egészségügyi adatok és a biztonsági kamerák felvételei.
 
-1. **Biztonsági hibás eszközök kezelése** – ha olyan eszközeid vannak, amelyek ismert biztonsági hibákkal rendelkeznek, és nem szeretnéd közvetlenül csatlakoztatni őket a hálózatodhoz vagy az internethez, akkor külön hálózatra csatlakoztathatod őket egy IoT Edge gateway eszközhöz. Ez az edge-eszköz csatlakozhat a szélesebb hálózathoz vagy az internethez, és kezelheti az adatáramlást.
+1. **Nem biztonságos eszközök kezelése** – ha vannak ismert biztonsági hibákkal rendelkező eszközeid, amelyeket nem szeretnél közvetlenül a hálózatodra vagy az internetre csatlakoztatni, külön hálózatra kapcsolhatod őket, amely egy IoT Edge-átjáróeszközhöz csatlakozik. Ez a peremeszköz ezután a tágabb hálózatodhoz vagy az internethez is kapcsolódhat, és kezelheti az adatforgalmat mindkét irányban.
 
-1. **Nem kompatibilis eszközök támogatása** – ha olyan eszközeid vannak, amelyek nem tudnak csatlakozni az IoT Hubhoz, például csak HTTP-kapcsolatot támogató eszközök vagy csak Bluetooth-kapcsolattal rendelkező eszközök, akkor egy IoT edge-eszközt használhatsz gateway eszközként, amely továbbítja az üzeneteket az IoT Hubhoz.
+1. **Nem kompatibilis eszközök támogatása** – ha vannak olyan eszközeid, amelyek nem tudnak csatlakozni az IoT Hubhoz – például csak HTTP-kapcsolatot használó vagy kizárólag Bluetooth-kapcsolattal rendelkező eszközök –, egy IoT Edge-eszközt átjáróként használhatsz, amely továbbítja az üzeneteket az IoT Hubnak.
 
-✅ Kutass egy kicsit: Milyen más előnyei lehetnek az edge computingnak?
+✅ Nézz utána: Milyen további előnyei lehetnek a peremhálózati számítástechnikának?
 
 ### Hátrányok
 
-Az edge computing hátrányai, amikor a felhő lehet előnyösebb:
+A peremhálózati számítástechnikának vannak hátrányai is, amelyek miatt bizonyos esetekben a felhő lehet a jobb választás:
 
-1. **Skálázhatóság és rugalmasság** – a felhőalapú számítástechnika valós időben képes alkalmazkodni a hálózati és adatigényekhez további szerverek és erőforrások hozzáadásával vagy csökkentésével. Az edge számítógépek hozzáadása manuális eszközök telepítését igényli.
+1. **Méretezhetőség és rugalmasság** – a felhőalapú számítástechnika valós időben igazítható a hálózati és adatigényekhez szerverek és más erőforrások hozzáadásával vagy csökkentésével. Több peremhálózati számítógép üzembe állításához manuálisan kell további eszközöket hozzáadni.
 
-1. **Megbízhatóság és ellenállóképesség** – a felhőalapú számítástechnika több szervert biztosít, gyakran több helyszínen a redundancia és a katasztrófa utáni helyreállítás érdekében. Az edge-en ugyanezen szintű redundancia eléréséhez nagy beruházásokra és sok konfigurációs munkára van szükség.
+1. **Megbízhatóság és ellenálló képesség** – a felhőalapú számítástechnika több, gyakran több különböző helyszínen működő szervert biztosít a redundancia és a katasztrófa utáni helyreállítás érdekében. Ugyanilyen szintű redundancia kialakítása a peremhálózaton jelentős beruházást és sok konfigurációs munkát igényel.
 
-1. **Karbantartás** – a felhőszolgáltatók biztosítják a rendszer karbantartását és frissítéseit.
+1. **Karbantartás** – a felhőszolgáltatók gondoskodnak a rendszerek karbantartásáról és frissítéséről.
 
-✅ Kutass egy kicsit: Milyen más hátrányai lehetnek az edge computingnak?
+✅ Nézz utána: Milyen további hátrányai lehetnek a peremhálózati számítástechnikának?
 
-A hátrányok valójában a felhőhasználat előnyeinek ellentétei – ezeket az eszközöket magadnak kell felépítened és kezelned, ahelyett, hogy a felhőszolgáltatók szakértelmére és méretgazdaságosságára támaszkodnál.
+A hátrányok lényegében a felhő használatának előnyeihez képest jelentkeznek: neked kell felépítened és kezelned ezeket az eszközöket, ahelyett hogy a felhőszolgáltatók szakértelmére és méretgazdaságosságára támaszkodnál.
 
-Néhány kockázatot maga az edge computing természete enyhít. Például, ha egy edge-eszköz egy gyárban fut, amely adatokat gyűjt a gépektől, nem kell gondolnod bizonyos katasztrófa utáni helyreállítási forgatókönyvekre. Ha a gyárban elmegy az áram, akkor nincs szükség tartalék edge-eszközre, mivel azok a gépek, amelyek az adatokat generálják, szintén áram nélkül maradnak.
+Bizonyos kockázatokat maga a peremhálózati számítástechnika jellege mérsékel. Ha például egy gyárban működő peremeszköz gépekről gyűjt adatokat, nem kell minden katasztrófa utáni helyreállítási forgatókönyvvel számolnod. Ha elmegy az áram a gyárban, nincs szükség tartalék peremeszközre, mivel az adatokat előállító gépek is áram nélkül maradnak.
 
-Az IoT-rendszerek esetében gyakran a felhő és az edge computing keverékére lesz szükséged, az egyes szolgáltatásokat a rendszer, az ügyfelek és a karbantartók igényei alapján kihasználva.
+IoT-rendszerek esetén gyakran a felhőalapú és a peremhálózati számítástechnika kombinációjára van szükség; az egyes szolgáltatásokat a rendszer, az ügyfelek és a karbantartók igényei szerint érdemes használni.
 
 ## Azure IoT Edge
 
-![Az Azure IoT Edge logója](../../../../../translated_images/hu/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Az Azure IoT Edge emblémája](../../../../../translated_images/hu/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Az Azure IoT Edge egy olyan szolgáltatás, amely segíthet a munkaterheléseket a felhőből az edge-re helyezni. Egy eszközt edge-eszközként állítasz be, és a felhőből kódot telepíthetsz erre az edge-eszközre. Ez lehetővé teszi a felhő és az edge képességeinek keverését.
+Az Azure IoT Edge egy olyan szolgáltatás, amely segíthet a feladatok felhőből a peremhálózatra történő áthelyezésében. Beállíthatsz egy eszközt peremeszközként, majd a felhőből kódot telepíthetsz rá. Így a felhő és a peremhálózat képességeit vegyesen használhatod.
 
-> 🎓 A *munkaterhelések* kifejezés bármilyen szolgáltatásra utal, amely valamilyen munkát végez, például AI modellek, alkalmazások vagy szerver nélküli funkciók.
+> 🎓 *A feladat* kifejezés olyan szolgáltatást jelöl, amely valamilyen munkát végez, például AI-modelleket, alkalmazásokat vagy kiszolgáló nélküli függvényeket.
 
-Például egy képosztályozót betaníthatsz a felhőben, majd a felhőből telepítheted egy edge-eszközre. Az IoT-eszközöd ezután képeket küld az edge-eszköznek osztályozásra, ahelyett, hogy az interneten keresztül küldené azokat. Ha egy új modellverziót kell telepítened, azt a felhőben betaníthatod, és az IoT Edge segítségével frissítheted az edge-eszközön futó modellt az új verzióra.
+Például betaníthatsz egy képosztályozót a felhőben, majd onnan telepítheted egy peremeszközre. Ezután az IoT-eszközöd a képeket a peremeszköznek küldi osztályozásra, nem pedig az interneten keresztül továbbítja őket. Ha a modell újabb változatát szeretnéd telepíteni, betaníthatod a felhőben, majd az IoT Edge segítségével frissítheted vele a peremeszközön futó modellt.
 
-> 🎓 Az IoT Edge-re telepített szoftvereket *moduloknak* nevezik. Alapértelmezés szerint az IoT Edge olyan modulokat futtat, amelyek kommunikálnak az IoT Hubbal, például az `edgeAgent` és `edgeHub` modulokat. Amikor egy képosztályozót telepítesz, az egy további modulként kerül telepítésre.
+> 🎓 Az IoT Edge-re telepített szoftverek neve *modul*. Az IoT Edge alapértelmezés szerint olyan modulokat futtat, amelyek az IoT Hubbal kommunikálnak, például a `edgeAgent` és `edgeHub` modulokat. Ha képosztályozót telepítesz, az további modulként kerül üzembe.
 
-Az IoT Edge be van építve az IoT Hubba, így az edge-eszközöket ugyanazzal a szolgáltatással kezelheted, amelyet az IoT-eszközök kezelésére használnál, ugyanolyan szintű biztonsággal.
+Az IoT Edge az IoT Hub része, ezért a peremeszközöket ugyanazzal a szolgáltatással kezelheted, amelyet az IoT-eszközök kezelésére használsz, és ugyanazt a biztonsági szintet élvezheted.
 
-Az IoT Edge kódot futtat *konténerekből* – önálló alkalmazásokból, amelyek elkülönítve futnak a számítógéped többi alkalmazásától. Amikor egy konténert futtatsz, az olyan, mintha egy külön számítógép futna a számítógépeden belül, saját szoftverrel, szolgáltatásokkal és alkalmazásokkal. A legtöbb esetben a konténerek nem férnek hozzá semmihez a számítógépeden, hacsak nem osztasz meg velük például egy mappát. A konténer ezután nyitott porton keresztül nyújt szolgáltatásokat, amelyekhez csatlakozhatsz, vagy amelyeket megoszthatsz a hálózatoddal.
+Az IoT Edge a következőkből futtat kódot: *tárolók* – önálló alkalmazások, amelyek a számítógép többi alkalmazásától elszigetelve futnak. Amikor elindítasz egy tárolót, az olyan, mint egy különálló számítógép a saját számítógépeden, amelyen saját szoftverek, szolgáltatások és alkalmazások futnak. A tárolók általában nem férnek hozzá a számítógépeden lévő dolgokhoz, kivéve, ha megosztasz velük például egy mappát. A tároló ezután egy nyitott porton keresztül tesz elérhetővé szolgáltatásokat, amelyekhez csatlakozhatsz, vagy amelyeket elérhetővé tehetsz a hálózatodon.
 
-![Egy webkérés átirányítása egy konténerbe](../../../../../translated_images/hu/container-web-browser.4ee81dd4f0d8838c.webp)
+![Tárolóra átirányított webes kérés](../../../../../translated_images/hu/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Például lehet egy konténered, amely egy weboldalt futtat a 80-as porton, az alapértelmezett HTTP-porton, és ezt a számítógépedről is elérhetővé teheted a 80-as porton.
+Például egy tárolóban futtathatsz egy webhelyet a 80-as porton, amely az alapértelmezett HTTP-port; ezt a számítógépedről szintén a 80-as porton teheted elérhetővé.
 
-✅ Kutass egy kicsit: Olvass utána a konténereknek és olyan szolgáltatásoknak, mint a Docker vagy a Moby.
+✅ Nézz utána: Olvass a tárolókról és az olyan szolgáltatásokról, mint a Docker vagy a Moby.
 
-A Custom Vision segítségével letöltheted a képosztályozókat, és konténerekként telepítheted őket, akár közvetlenül egy eszközre, akár az IoT Edge-en keresztül. Miután ezek konténerben futnak, ugyanazzal a REST API-val érhetők el, mint a felhőverzió, de az endpoint az edge-eszközre mutat, amely a konténert futtatja.
+A Custom Vision segítségével letöltheted a képosztályozókat, és tárolóként telepítheted őket, akár közvetlenül egy eszközre, akár IoT Edge-en keresztül. Ha már futnak egy tárolóban, ugyanazzal a REST API-val érheted el őket, mint a felhőbeli változatot, de a végpontnak a tárolót futtató peremeszközre kell mutatnia.
 
 ## IoT Edge-eszköz regisztrálása
 
-Ahhoz, hogy egy IoT Edge-eszközt használhass, regisztrálnod kell az IoT Hubban.
+Az IoT Edge-eszköz használatához regisztrálni kell az IoT Hubban.
 
 ### Feladat – IoT Edge-eszköz regisztrálása
 
-1. Hozz létre egy IoT Hubot a `fruit-quality-detector` erőforráscsoportban. Adj neki egyedi nevet, például `fruit-quality-detector`.
+1. Hozz létre egy IoT Hubot a `fruit-quality-detector` erőforráscsoportban. Adj neki egy egyedi nevet, amely a következőre épül: `fruit-quality-detector`.
 
-1. Regisztrálj egy `fruit-quality-detector-edge` nevű IoT Edge-eszközt az IoT Hubban. A parancs hasonló a nem edge-eszköz regisztrálásához, de meg kell adnod a `--edge-enabled` kapcsolót.
+1. Regisztrálj egy IoT Edge-eszközt ezzel a névvel: `fruit-quality-detector-edge` az IoT Hubban. Az ehhez használt parancs hasonlít a nem peremeszköz regisztrálására szolgáló parancsra, de meg kell adnod a `--edge-enabled` jelzőt.
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Ahhoz, hogy egy IoT Edge-eszközt használhass, regisztrálnod kell az IoT Hubba
                                       --hub-name <hub_name>
     ```
 
-    Cseréld ki a `<hub_name>` helyére az IoT Hubod nevét.
+    Cseréld le a `<hub_name>` részt az IoT Hubod nevére.
 
-1. Szerezd meg az eszköz kapcsolatláncát a következő parancs segítségével:
+1. Az alábbi paranccsal kérd le az eszköz kapcsolati karakterláncát:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,79 +133,90 @@ Ahhoz, hogy egy IoT Edge-eszközt használhass, regisztrálnod kell az IoT Hubba
                                                       --hub-name <hub_name>
     ```
 
-    Cseréld ki a `<hub_name>` helyére az IoT Hubod nevét.
+    Cseréld le a `<hub_name>` részt az IoT Hubod nevére.
 
-    Másold ki a kimenetben megjelenő kapcsolatláncot.
+    Take a copy of the connection string that is shown in the output.
 
 ## IoT Edge-eszköz beállítása
 
-Miután létrehoztad az edge-eszköz regisztrációját az IoT Hubban, beállíthatod az edge-eszközt.
+Miután létrehoztad a peremeszköz regisztrációját az IoT Hubban, beállíthatod magát az eszközt.
 
-### Feladat – Az IoT Edge Runtime telepítése és elindítása
+### Feladat – az IoT Edge Runtime telepítése és elindítása
 
-**Az IoT Edge runtime csak Linux konténereket futtat.** Linuxon vagy Windows-on Linux virtuális gépek használatával futtatható.
+**Az IoT Edge Runtime csak Linux-tárolókat futtat..** Linuxon futtatható, Windows rendszeren pedig Linux rendszerű virtuális gépen.
 
-* Ha Raspberry Pi-t használsz IoT-eszközként, az támogatott Linux-verziót futtat, és képes az IoT Edge runtime futtatására. Kövesd az [Azure IoT Edge telepítése Linuxra útmutatót a Microsoft dokumentációjában](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), hogy telepítsd az IoT Edge-et és állítsd be a kapcsolatláncot.
+* Ha Raspberry Pi-t használsz IoT-eszközként, azon a Linux egy támogatott változata fut, és képes az IoT Edge Runtime futtatására. Kövesd az alábbi útmutatót: [Az Azure IoT Edge telepítése Linuxra – útmutató a Microsoft dokumentációjában](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) az IoT Edge telepítéséhez és a kapcsolati karakterlánc beállításához.
 
-    > 💁 Ne feledd, a Raspberry Pi OS a Debian Linux egy változata.
+    > 💁 Ne feledd, hogy a Raspberry Pi OS a Debian Linux egyik változata.
 
-* Ha nem Raspberry Pi-t használsz, de van Linux számítógéped, futtathatod az IoT Edge runtime-ot. Kövesd az [Azure IoT Edge telepítése Linuxra útmutatót a Microsoft dokumentációjában](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), hogy telepítsd az IoT Edge-et és állítsd be a kapcsolatláncot.
+* Ha nem Raspberry Pi-t használsz, hanem Linux rendszerű számítógéped van, azon is futtathatod az IoT Edge Runtime-ot. Kövesd az alábbi útmutatót: [Az Azure IoT Edge telepítése Linuxra – útmutató a Microsoft dokumentációjában](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) az IoT Edge telepítéséhez és a kapcsolati karakterlánc beállításához.
 
-* Ha Windows-t használsz, telepítheted az IoT Edge runtime-ot egy Linux virtu
-1. Nyisd meg a Custom Vision portált a [CustomVision.ai](https://customvision.ai) oldalon, és jelentkezz be, ha még nem tetted meg. Ezután nyisd meg a `fruit-quality-detector` projektedet.
+* Windows használata esetén Linux rendszerű virtuális gépre telepítheted az IoT Edge Runtime-ot. Ehhez kövesd az alábbi útmutató [Telepítsd és indítsd el az IoT Edge Runtime-ot – „Az első IoT Edge-modul telepítése Windows-eszközre” című rövid útmutató a Microsoft dokumentációjában](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). A(z) *Modul telepítése* szakasznál megállhatsz.
 
-1. Válaszd ki a **Beállítások** gombot (⚙ ikon).
+* macOS használata esetén létrehozhatsz egy virtuális gépet (VM) a felhőben, amelyet IoT Edge-eszközként használhatsz. Ezek a felhőben létrehozható számítógépek az interneten keresztül érhetők el. Létrehozhatsz egy Linux rendszerű virtuális gépet, amelyre az IoT Edge már telepítve van. Kövesd az alábbi útmutatót: [Útmutató IoT Edge-et futtató virtuális gép létrehozásához](vm-iotedge.md) a teendők leírásáért.
 
-1. A *Domainok* listában válaszd ki a *Food (compact)* opciót.
+## A modell exportálása
 
-1. Az *Exportálási lehetőségek* alatt győződj meg róla, hogy a *Basic platforms (Tensorflow, CoreML, ONNX, ...)* van kiválasztva.
+Ahhoz, hogy a képosztályozó a peremhálózaton fusson, exportálni kell a Custom Visionből. A Custom Vision kétféle modellt tud létrehozni: standard és kompakt modelleket. A kompakt modellek különféle módszerekkel csökkentik a modell méretét, így az elég kicsi lesz ahhoz, hogy letölthető és telepíthető legyen IoT-eszközökre.
 
-1. A Beállítások oldal alján kattints a **Változtatások mentése** gombra.
+A képosztályozó létrehozásakor a *Food* domaint használtad; ez a modellváltozat ételképeken való betanításra van optimalizálva. A Custom Visionben a projekt domainjének módosításával a betanítási adataidat felhasználva új modellt taníthatsz be az új domainnel. A Custom Vision által támogatott összes domain standard és kompakt változatban is elérhető.
 
-1. Tanítsd újra a modellt a **Train** gombbal, és válaszd a *Gyors tanítás* opciót.
+### Feladat – a modell betanítása a Food (kompakt) domain használatával
 
-### Feladat - exportáld a modelledet
+1. Nyisd meg a Custom Vision portált itt: [CustomVision.ai](https://customvision.ai) és jelentkezz be, ha még nincs megnyitva. Ezután nyisd meg a `fruit-quality-detector` projektedet.
 
-Miután a modell betanításra került, konténerként kell exportálni.
+1. Kattints a **Settings** gombra (a ⚙ ikonra)
 
-1. Válaszd ki a **Teljesítmény** fület, és keresd meg a legutóbbi iterációt, amelyet a kompakt domain használatával tanítottál.
+1. A *Domains* listában válaszd ki ezt: *Food (kompakt)*
 
-1. Kattints a **Exportálás** gombra a tetején.
+1. Az *Exportálási képességek*, győződj meg arról, hogy *Alapplatformok (Tensorflow, CoreML, ONNX, ...)* van kiválasztva.
 
-1. Válaszd ki a **DockerFile** opciót, majd válassz egy verziót, amely megfelel az edge eszközödnek:
+1. A Beállítások oldal alján válaszd a **Módosítások mentése**.
 
-    * Ha Linux számítógépen, Windows számítógépen vagy virtuális gépen futtatod az IoT Edge-t, válaszd a *Linux* verziót.
-    * Ha Raspberry Pi-n futtatod az IoT Edge-t, válaszd az *ARM (Raspberry Pi 3)* verziót.
+1. Tanítsd újra a modellt a **Tanítás** gombbal, a *Gyors tanítás*.
 
-> 🎓 A Docker az egyik legnépszerűbb eszköz a konténerek kezelésére, és a DockerFile egy utasításkészlet arról, hogyan állítsuk be a konténert.
+### Feladat – a modell exportálása
 
-1. Kattints az **Exportálás** gombra, hogy a Custom Vision létrehozza a szükséges fájlokat, majd kattints a **Letöltés** gombra, hogy letöltsd őket egy zip fájlban.
+A modell betanítása után exportálni kell egy konténerként.
 
-1. Mentsd el a fájlokat a számítógépedre, majd csomagold ki a mappát.
+1. Válaszd a **Teljesítmény** lapot, és keresd meg a legutóbbi, kompakt tartománnyal betanított iterációt.
 
-## Készítsd elő a konténert a telepítéshez
+1. Válaszd az **Exportálás** gombot felül.
 
-![A konténerek először létrehozásra kerülnek, majd feltöltésre egy konténer regisztrációs helyre, ahonnan az IoT Edge telepíti őket az edge eszközre](../../../../../translated_images/hu/container-edge-flow.c246050dd60ceefd.webp)
+1. Válaszd a **DockerFile**, lehetőséget, majd válaszd ki az élperifériás eszközödnek megfelelő verziót:
 
-Miután letöltötted a modelledet, konténerként kell felépíteni, majd feltölteni egy konténer regisztrációs helyre - egy online helyre, ahol tárolhatod a konténereket. Az IoT Edge ezután letölti a konténert a regisztrációs helyről, és telepíti az eszközödre.
+    * Ha az IoT Edge-et Linux- vagy Windows-számítógépen, illetve virtuális gépen futtatod, válaszd a *Linux* verziót.
+    * Ha az IoT Edge-et Raspberry Pi eszközön futtatod, válaszd az *ARM (Raspberry Pi 3)* verziót.
 
-![Az Azure Container Registry logója](../../../../../translated_images/hu/azure-container-registry-logo.09494206991d4b29.webp)
+    > 🎓 A Docker az egyik legnépszerűbb eszköz a konténerek kezelésére, a DockerFile pedig a konténer beállítására vonatkozó utasítások gyűjteménye.
 
-A konténer regisztrációs hely, amelyet ebben a leckében használni fogsz, az Azure Container Registry. Ez nem ingyenes szolgáltatás, ezért pénzt takaríthatsz meg, ha [kitakarítod a projektedet](../../../clean-up.md), miután befejezted.
+1. Válaszd az **Exportálás** lehetőséget, hogy a Custom Vision létrehozza a szükséges fájlokat, majd **Letöltés** lehetőséget a fájlok ZIP-fájlba tömörített letöltéséhez.
 
-> 💁 Az Azure Container Registry használatának költségeit megtekintheted az [Azure Container Registry árképzési oldalán](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+1. Mentsd a fájlokat a számítógépedre, majd csomagold ki a mappát.
 
-### Feladat - telepítsd a Dockert
+## A konténer előkészítése üzembe helyezésre
 
-Ahhoz, hogy felépítsd és telepítsd az osztályozót, szükséged lehet a [Docker](https://www.docker.com/) telepítésére.
+![A konténereket létrehozzuk, majd feltöltjük egy konténerregisztrációs adatbázisba, ahonnan az IoT Edge segítségével egy élperifériás eszközre helyezzük üzembe őket](../../../../../translated_images/hu/container-edge-flow.c246050dd60ceefd.webp)
 
-Csak akkor kell ezt megtenned, ha a konténert egy másik eszközről építed, mint amelyre az IoT Edge-t telepítetted - az IoT Edge telepítése részeként a Docker automatikusan telepítésre kerül.
+Miután letöltötted a modellt, konténerré kell alakítani, majd fel kell tölteni egy konténerregisztrációs adatbázisba – egy online helyre, ahol tárolhatod a konténereket. Az IoT Edge ezután letöltheti a konténert a regisztrációs adatbázisból, és továbbíthatja az eszközödre.
 
-1. Ha a Docker konténert egy másik eszközről építed, mint az IoT Edge eszközöd, kövesd a Docker telepítési utasításait a [Docker telepítési oldalán](https://www.docker.com/products/docker-desktop), hogy telepítsd a Docker Desktopot vagy a Docker motort. Győződj meg róla, hogy a telepítés után fut.
+![Az Azure Container Registry emblémája](../../../../../translated_images/hu/azure-container-registry-logo.09494206991d4b29.webp)
 
-### Feladat - hozz létre egy konténer regisztrációs erőforrást
+Ebben a leckében az Azure Container Registryt fogod használni. Ez a szolgáltatás nem ingyenes, ezért a költségek megtakarítása érdekében ne felejtsd el [törölni a projektedet](../../../clean-up.md) a munka befejezése után.
 
-1. Futtasd az alábbi parancsot a terminálodban vagy parancssorodban, hogy létrehozz egy Azure Container Registry erőforrást:
+> 💁 Az Azure Container Registry használatának költségeit az [Azure Container Registry díjszabási oldalán](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
+
+### Feladat – a Docker telepítése
+
+A besorolótanító létrehozásához és üzembe helyezéséhez szükség lehet a [Docker](https://www.docker.com/).
+
+telepítésére. Erre csak akkor van szükséged, ha a konténert egy másik eszközön szeretnéd létrehozni, mint amelyiken az IoT Edge-et telepítetted – az IoT Edge telepítésekor a Docker is feltelepül.
+
+1. Ha az IoT Edge-eszköztől eltérő eszközön hozod létre a Docker-konténert, kövesd a Docker telepítési útmutatóját a [Docker telepítési oldalán](https://www.docker.com/products/docker-desktop) a Docker Desktop vagy a Docker Engine telepítéséhez. A telepítés után győződj meg arról, hogy fut.
+
+### Feladat – konténerregisztrációs adatbázis-erőforrás létrehozása
+
+1. Futtasd a következő parancsot a terminálban vagy a parancssorban egy Azure Container Registry-erőforrás létrehozásához:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -213,26 +224,26 @@ Csak akkor kell ezt megtenned, ha a konténert egy másik eszközről építed, 
                   --name <Container registry name>
     ```
 
-    Cseréld ki a `<Container registry name>` helyet egy egyedi névre a konténer regisztrációs helyed számára, csak betűket és számokat használva. Alapozd ezt a `fruitqualitydetector` névre. Ez a név az URL része lesz, amelyen keresztül elérheted a konténer regisztrációs helyet, ezért globálisan egyedinek kell lennie.
+    Cseréld le a `<Container registry name>` szöveget a konténerregisztrációs adatbázisod egyedi nevére; csak betűket és számokat használj. A név alapja legyen `fruitqualitydetector`. Ez a név a konténerregisztrációs adatbázis eléréséhez használt URL része lesz, ezért globálisan egyedinek kell lennie.
 
-1. Jelentkezz be az Azure Container Registry-be az alábbi parancs segítségével:
+1. Jelentkezz be az Azure Container Registrybe a következő paranccsal:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Cseréld ki a `<Container registry name>` helyet azzal a névvel, amelyet a konténer regisztrációs helyedhez használtál.
+    Cseréld le a `<Container registry name>` szöveget a konténerregisztrációs adatbázisod nevére.
 
-1. Állítsd a konténer regisztrációs helyet adminisztrációs módba, hogy jelszót generálhass az alábbi parancs segítségével:
+1. Állítsd a konténerregisztrációs adatbázist rendszergazdai módba, hogy jelszót hozhass létre a következő paranccsal:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Cseréld ki a `<Container registry name>` helyet azzal a névvel, amelyet a konténer regisztrációs helyedhez használtál.
+    Cseréld le a `<Container registry name>` szöveget a konténerregisztrációs adatbázisod nevére.
 
-1. Generálj jelszavakat a konténer regisztrációs helyedhez az alábbi parancs segítségével:
+1. Hozz létre jelszavakat a konténerregisztrációs adatbázishoz a következő paranccsal:
 
     ```sh
      az acr credential renew --password-name password \
@@ -240,33 +251,33 @@ Csak akkor kell ezt megtenned, ha a konténert egy másik eszközről építed, 
                              --name <Container registry name>
     ```
 
-    Cseréld ki a `<Container registry name>` helyet azzal a névvel, amelyet a konténer regisztrációs helyedhez használtál.
+    Cseréld le a `<Container registry name>` szöveget a konténerregisztrációs adatbázisod nevére.
 
-    Jegyezd fel a `PASSWORD` értékét, mert később szükséged lesz rá.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Feladat - építsd fel a konténeredet
+### Feladat – a konténer létrehozása
 
-A Custom Vision-től letöltött fájl egy DockerFile volt, amely tartalmazza az utasításokat arról, hogyan kell felépíteni a konténert, valamint az alkalmazáskódot, amely a konténeren belül fut, hogy hosztolja a Custom Vision modelledet, és egy REST API-t biztosítson a hívásához. A Docker segítségével felépíthetsz egy címkézett konténert a DockerFile-ból, majd feltöltheted a konténer regisztrációs helyedre.
+A Custom Visionből letöltött fájl egy DockerFile volt, amely utasításokat tartalmaz a konténer létrehozásához, valamint a konténerben futó alkalmazáskódot. Ez az alkalmazás szolgálja ki az egyéni Custom Vision-modellt, és REST API-t biztosít a meghívásához. A Docker segítségével címkézett konténert hozhatsz létre a DockerFile-ból, majd feltöltheted a konténerregisztrációs adatbázisodba.
 
-> 🎓 A konténerek címkéket kapnak, amelyek meghatározzák a nevüket és verziójukat. Ha frissíteni kell egy konténert, ugyanazzal a címkével, de újabb verzióval építheted fel.
+> 🎓 A konténerek címkéje adja meg a nevüket és verziójukat. Ha frissítened kell egy konténert, ugyanazzal a címkével, de újabb verzióval hozhatod létre.
 
-1. Nyisd meg a terminálodat vagy parancssorodat, és navigálj a kicsomagolt modellhez, amelyet a Custom Vision-től letöltöttél.
+1. Nyisd meg a terminált vagy a parancssort, és lépj be a Custom Visionből letöltött, kicsomagolt modell mappájába.
 
-1. Futtasd az alábbi parancsot, hogy felépítsd és címkézd az image-t:
+1. Futtasd a következő parancsot a rendszerkép létrehozásához és címkézéséhez:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Cseréld ki a `<platform>` helyet azzal a platformmal, amelyen a konténer futni fog. Ha Raspberry Pi-n futtatod az IoT Edge-t, állítsd `linux/armhf`-re, különben állítsd `linux/amd64`-re.
+    Cseréld le a `<platform>` szöveget annak a platformnak a nevére, amelyen ez a konténer futni fog. Ha az IoT Edge-et Raspberry Pi eszközön futtatod, állítsd ezt erre: `linux/armhf`, máskülönben erre: `linux/amd64`.
 
-    > 💁 Ha ezt a parancsot az IoT Edge eszközödön futtatod, például Raspberry Pi-ről, kihagyhatod a `--platform <platform>` részt, mivel alapértelmezés szerint az aktuális platformot használja.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Cseréld ki a `<Container registry name>` helyet azzal a névvel, amelyet a konténer regisztrációs helyedhez használtál.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Ha Linuxot vagy Raspberry Pi OS-t használsz, előfordulhat, hogy `sudo`-t kell használnod a parancs futtatásához.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    A Docker felépíti az image-t, konfigurálva az összes szükséges szoftvert. Az image ezután `classifier:v1` címkét kap.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -304,19 +315,19 @@ A Custom Vision-től letöltött fájl egy DockerFile volt, amely tartalmazza az
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Feladat - töltsd fel a konténeredet a konténer regisztrációs helyedre
+### Feladat – a konténer feltöltése a konténerregisztrációs adatbázisba
 
-1. Használd az alábbi parancsot, hogy feltöltsd a konténeredet a konténer regisztrációs helyedre:
+1. Futtasd a következő parancsot a konténerregisztrációs adatbázisba való feltöltéshez:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Cseréld ki a `<Container registry name>` helyet azzal a névvel, amelyet a konténer regisztrációs helyedhez használtál.
+    Cseréld le a `<Container registry name>` szöveget a konténerregisztrációs adatbázisod nevére.
 
-    > 💁 Ha Linuxot használsz, előfordulhat, hogy `sudo`-t kell használnod a parancs futtatásához.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    A konténer feltöltésre kerül a konténer regisztrációs helyre.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -334,14 +345,14 @@ A Custom Vision-től letöltött fájl egy DockerFile volt, amely tartalmazza az
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. A feltöltés ellenőrzéséhez listázhatod a konténereket a regisztrációs helyeden az alábbi parancs segítségével:
+1. A feltöltés ellenőrzéséhez a következő paranccsal listázhatod a regisztrációs adatbázisban lévő konténereket:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Cseréld ki a `<Container registry name>` helyet azzal a névvel, amelyet a konténer regisztrációs helyedhez használtál.
+    Cseréld le a `<Container registry name>` szöveget a konténerregisztrációs adatbázisod nevére.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -350,17 +361,17 @@ A Custom Vision-től letöltött fájl egy DockerFile volt, amely tartalmazza az
     classifier
     ```
 
-    Az outputban látni fogod az osztályozódat.
+    A kimenetben megjelenik a besorolótanító.
 
-## Telepítsd a konténeredet
+## A konténer üzembe helyezése
 
-A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez létre kell hoznod egy telepítési manifestet - egy JSON dokumentumot, amely felsorolja az edge eszközre telepítendő modulokat.
+A konténer most már üzembe helyezhető az IoT Edge-eszközödön. Ehhez meg kell adnod egy üzembehelyezési jegyzékfájlt – egy JSON-dokumentumot, amely felsorolja az élperifériás eszközre telepítendő modulokat.
 
-### Feladat - hozz létre egy telepítési manifestet
+### Feladat – az üzembehelyezési jegyzékfájl létrehozása
 
-1. Hozz létre egy új fájlt `deployment.json` néven valahol a számítógépeden.
+1. Hozz létre egy új, `deployment.json` nevű fájlt a számítógépeden.
 
-1. Add hozzá az alábbiakat a fájlhoz:
+1. Add hozzá a következőket a fájlhoz:
 
     ```json
     {
@@ -431,13 +442,13 @@ A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez lét
     }
     ```
 
-    > 💁 Ezt a fájlt megtalálhatod a [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) mappában.
+    > 💁 Ezt a fájlt a [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) mappában találod.
 
-    Cseréld ki a három `<Container registry name>` előfordulást azzal a névvel, amelyet a konténer regisztrációs helyedhez használtál. Az egyik az `ImageClassifier` modul szekcióban van, a másik kettő pedig a `registryCredentials` szekcióban.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Cseréld ki a `<Container registry password>`-t a `registryCredentials` szekcióban a konténer regisztrációs helyed jelszavával.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. A telepítési manifestet tartalmazó mappából futtasd az alábbi parancsot:
+1. Az üzembehelyezési jegyzékfájlt tartalmazó mappából futtasd a következő parancsot:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -445,17 +456,17 @@ A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez lét
                             --hub-name <hub_name>
     ```
 
-    Cseréld ki a `<hub_name>` helyet az IoT Hub nevével.
+    Cseréld le a `<hub_name>` szöveget az IoT Hubod nevére.
 
-    Az image osztályozó modul telepítésre kerül az edge eszközödre.
+    The image classifier module will be deployed to your edge device.
 
-### Feladat - ellenőrizd, hogy az osztályozó fut-e
+### Feladat – a besorolótanító működésének ellenőrzése
 
-1. Csatlakozz az IoT Edge eszközhöz:
+1. Csatlakozz az IoT Edge-eszközhöz:
 
-    * Ha Raspberry Pi-t használsz az IoT Edge futtatásához, csatlakozz ssh-n keresztül a terminálodból vagy egy távoli SSH munkamenetből a VS Code-ban.
-    * Ha Linux konténerben futtatod az IoT Edge-t Windows-on, kövesd a [sikeres konfiguráció ellenőrzési útmutatót](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration), hogy csatlakozz az IoT Edge eszközhöz.
-    * Ha virtuális gépen futtatod az IoT Edge-t, ssh-n keresztül csatlakozhatsz a géphez az `adminUsername` és `password` használatával, amelyet a VM létrehozásakor állítottál be, valamint az IP cím vagy DNS név használatával:
+    * Ha Raspberry Pi eszközön futtatod az IoT Edge-et, csatlakozz SSH-n keresztül a terminálból vagy egy távoli SSH-munkamenetben a VS Code-ban.
+    * Ha az IoT Edge-et Windows rendszeren futó Linux-konténerben használod, kövesd a [sikeres konfiguráció ellenőrzéséről szóló útmutató](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) lépéseit az IoT Edge-eszközhöz való csatlakozáshoz.
+    * Ha az IoT Edge-et virtuális gépen futtatod, SSH-n keresztül csatlakozhatsz a géphez a `adminUsername` és a `password` használatával, amelyeket a virtuális gép létrehozásakor adtál meg; használhatod az IP-címet vagy a DNS-nevet is:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -467,17 +478,17 @@ A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez lét
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Add meg a jelszavadat, amikor kéri.
+        Amikor a rendszer kéri, írd be a jelszavadat.
 
-1. Miután csatlakoztál, futtasd az alábbi parancsot, hogy megkapd az IoT Edge modulok listáját:
+1. A csatlakozás után futtasd a következő parancsot az IoT Edge-modulok listájának lekéréséhez:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Előfordulhat, hogy `sudo`-t kell használnod a parancs futtatásához.
+    > 💁 Előfordulhat, hogy ezt a parancsot a következővel kell futtatnod: `sudo`.
 
-    Látni fogod a futó modulokat:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -487,13 +498,13 @@ A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez lét
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Ellenőrizd az Image osztályozó modul naplóit az alábbi parancs segítségével:
+1. A következő paranccsal ellenőrizd a képosztályozó modul naplóit:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Előfordulhat, hogy `sudo`-t kell használnod a parancs futtatásához.
+    > 💁 Előfordulhat, hogy ezt a parancsot a következővel kell futtatnod: `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -511,18 +522,18 @@ A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez lét
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Feladat - teszteld az image osztályozót
+### Feladat – a képosztályozó tesztelése
 
-1. A CURL segítségével tesztelheted az image osztályozót az IoT Edge ügynököt futtató számítógép IP címével vagy host nevével. Keresd meg az IP címet:
+1. A képosztályozót a futtatására szolgáló számítógép IP-címével vagy állomásnevével tesztelheted a CURL használatával. Keresd meg az IP-címet:
 
-    * Ha ugyanazon a gépen vagy, amelyen az IoT Edge fut, használhatod a `localhost`-ot host névként.
-    * Ha VM-et használsz, használhatod a VM IP címét vagy DNS nevét.
-    * Ellenkező esetben megtalálhatod az IoT Edge-t futtató gép IP címét:
-      * Windows 10-en kövesd az [IP cím keresési útmutatót](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * macOS-en kövesd az [IP cím keresési útmutatót Mac-en](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Linuxon kövesd az [IP cím keresési útmutatót Linuxon](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Ha ugyanazon a gépen vagy, amelyen az IoT Edge fut, használhatod a `localhost` nevet állomásnévként.
+    * Virtuális gép használata esetén megadhatod a virtuális gép IP-címét vagy DNS-nevét.
+    * Egyébként lekérheted az IoT Edge-et futtató gép IP-címét:
+      * Windows 10 esetén kövesd a [IP-cím megkereséséről szóló útmutatót](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * macOS esetén kövesd az [IP-cím megkereséséről szóló útmutatót Macen](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Linux esetén kövesd a privát IP-cím megkereséséről szóló részt a [Linuxon az IP-cím megkereséséről szóló útmutatóban](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Tesztelheted a konténert egy helyi fájllal az alábbi curl parancs futtatásával:
+1. A konténert egy helyi fájllal tesztelheted a következő curl-parancs futtatásával:
 
     ```sh
     curl --location \
@@ -531,9 +542,9 @@ A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez lét
          --data-binary '@<file_Name>' 
     ```
 
-    Cseréld ki a `<IP address or name>` helyet az IoT Edge-t futtató számítógép IP címével vagy host nevével. Cseréld ki a `<file_Name>` helyet a tesztelendő fájl nevével.
+    Cseréld le a `<IP address or name>` szöveget az IoT Edge-et futtató számítógép IP-címére vagy állomásnevére. Cseréld le a `<file_Name>` szöveget a tesztelendő fájl nevére.
 
-    Az outputban látni fogod az előrejelzési eredményeket:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -558,40 +569,52 @@ A konténered most telepíthető az IoT Edge eszközödre. A telepítéshez lét
     }
     ```
 
-    > 💁 Itt nincs szükség előrejelzési kulcs megadására, mivel ez nem egy Azure erőforrást használ. Ehelyett a biztonságot a belső hálózaton belüli igények alapján konfigurálnák, nem pedig egy nyilvános végpont és API kulcs használatával.
+    > 💁 Itt nem kell előrejelzési kulcsot megadni, mivel ez nem Azure-erőforrást használ. Ehelyett a biztonságot a belső hálózaton, a belső biztonsági követelményeknek megfelelően kell beállítani, nem pedig nyilvános végpontra és API-kulcsra támaszkodni.
 
-## Használd az IoT Edge eszközödet
+## Az IoT Edge-eszköz használata
 
-Most, hogy az Image osztályozó telepítve lett az IoT Edge eszközre, használhatod az IoT eszközödről.
+Most, hogy a képosztályozót üzembe helyezted egy IoT Edge-eszközön, használhatod az IoT-eszközödről.
 
-### Feladat - használd az IoT Edge eszközödet
+### Feladat – az IoT Edge-eszköz használata
 
-Dolgozd végig a megfelelő útmutatót, hogy képeket osztályozz az IoT Edge osztályozóval:
+A megfelelő útmutató lépéseit követve osztályozz képeket az IoT Edge-eszközön futó képosztályozóval:
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Egylapos számítógép - Raspberry Pi/Virtual IoT eszköz](single-board-computer.md)
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Egykártyás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer.md)
 
-### Modell újratanítása
+### A modell újratanítása
 
-Az IoT Edge-en futó image osztályozók egyik hátránya, hogy nem kapcsolódnak a Custom Vision projekthez. Ha megnézed a **Predictions** fület a Custom Vision-ben, nem fogod látni azokat a képeket, amelyeket az Edge-alapú osztályozóval osztályoztál.
+Az IoT Edge-en futó képosztályozók egyik hátránya, hogy nincsenek összekapcsolva a Custom Vision-projekteddel. Ha megnézed a Custom Vision **Előrejelzések** lapját, nem fogod látni az élperifériás képosztályozóval besorolt képeket.
 
-Ez a várt viselkedés - a képek nem kerülnek a felhőbe osztályozásra, így nem lesznek elérhetők a felhőben. Az IoT Edge használatának egyik előnye a magánélet védelme, biztosítva, hogy a képek ne hagyják el a hálózatodat, a másik pedig az offline működés képessége, így nem kell a képeket feltölteni, amikor az eszköznek nincs internetkapcsolata. A hátrány viszont a modelled javítása - más módot kellene megvalósítanod a képek tárolására, amelyeket manuálisan újra lehet osztályozni a kép osztályozó javítása és újratanítása érdekében.
+Ez a várt működés: a képeket nem küldi fel a rendszer a felhőbe osztályozásra, ezért ott nem lesznek elérhetők. Az IoT Edge egyik előnye az adatvédelem: a képek nem hagyják el a hálózatodat. További előnye az offline működés, így nem kell képeket feltölteni, amikor az eszköz nem csatlakozik az internethez. Hátránya viszont, hogy nehezebb továbbfejleszteni a modellt: más módszert kell bevezetned a képek tárolására, hogy manuálisan újraosztályozhasd őket a képosztályozó fejlesztése és újratanítása érdekében.
 
-✅ Gondolkodj el azon, hogyan lehetne képeket feltölteni az osztályozó újratanításához.
+✅ Gondold át, milyen módokon tölthetnéd fel a képeket a besorolótanító újratanításához.
 
 ---
 
 ## 🚀 Kihívás
 
-Az AI modellek edge eszközökön történő futtatása gyorsabb lehet,
-* Olvass többet az edge computingról, különös tekintettel arra, hogyan segíthet a 5G az edge computing terjesztésében a [mi az edge computing és miért fontos? cikkben a NetworkWorld oldalán](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Tudj meg többet arról, hogyan futtathatsz AI szolgáltatásokat az IoT Edge-en, ha megnézed a [tanuld meg, hogyan használd az Azure IoT Edge-et egy előre elkészített AI szolgáltatáson az Edge-en nyelvfelismeréshez epizódot a Learn Live sorozatban a Microsoft Channel9-en](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+A mesterséges intelligencia modelljei gyorsabban futhatnak az élperifériás eszközökön, mint a felhőben, mivel rövidebb az adatnak a hálózaton keresztül megtett útja. Lassabbak is lehetnek viszont, mert a modellt futtató hardver teljesítménye elmaradhat a felhőben rendelkezésre állóétól.
+
+Mérd meg, és hasonlítsd össze, hogy gyorsabb vagy lassabb-e az élperifériás eszközöd meghívása, mint a felhőé. Gondold át, mi magyarázhatja az eltérést vagy annak hiányát. Nézz utána, hogyan lehet speciális hardverrel gyorsabban futtatni MI-modelleket az élperiférián.
+
+## Előadás utáni kvíz
+
+[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+
+## Áttekintés és önálló tanulás
+
+* Olvass többet a konténerekről a Wikipédián, az [operációsrendszer-szintű virtualizációról szóló oldalon](https://wikipedia.org/wiki/OS-level_virtualization)
+* Olvass többet az élperemhálózati számítástechnikáról, különösen arról, hogyan segítheti az 5G a fejlődését a NetworkWorld [Mi az élperemhálózati számítástechnika, és miért fontos? című cikkében](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Tudj meg többet az MI-szolgáltatások IoT Edge-en való futtatásáról a Microsoft Channel9 Learn Live műsorának [Ismerd meg, hogyan használható az Azure IoT Edge egy előre összeállított, élperemhálózati MI-szolgáltatással nyelvfelismerésre című epizódjából](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Feladat
 
-[Futtass más szolgáltatásokat az edge-en](assignment.md)
+[Más szolgáltatások futtatása az élperiférián](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

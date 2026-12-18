@@ -1,259 +1,279 @@
-# သင့်စက်ကိုအင်တာနက်နှင့်ချိတ်ဆက်ပါ
+# သင့်စက်ကို အင်တာနက်နှင့် ချိတ်ဆက်ပါ
 
-![ဒီသင်ခန်းစာ၏အကျဉ်းချုပ်ကိုဖော်ပြသော Sketchnote](../../../../../translated_images/my/lesson-4.7344e074ea68fa54.webp)
+![ဤသင်ခန်းစာ၏ sketchnote အကျဉ်းချုပ်](../../../../../translated_images/my/lesson-4.7344e074ea68fa54.webp)
 
-> Sketchnote ကို [Nitya Narasimhan](https://github.com/nitya) မှရေးသားထားသည်။ ပုံကိုနှိပ်ပြီး ပိုမိုကြီးမားသောဗားရှင်းကိုကြည့်ပါ။
+> Sketchnote ရေးဆွဲသူ [Nitya Narasimhan](https://github.com/nitya)။ ပိုကြီးသောပုံကို ကြည့်ရန် ပုံကို နှိပ်ပါ။
 
-ဒီသင်ခန်းစာကို [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) မှ [Hello IoT series](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) ၏အပိုင်းတစ်ခုအဖြစ်သင်ကြားခဲ့သည်။ သင်ခန်းစာကို ၂ မိနစ်စာဗီဒီယိုနှင့် ၁ နာရီစာအခန်းအချိန်အဖြစ် သင်ခန်းစာ၏အပိုင်းများကိုပိုမိုနက်နက်ရှိုင်းရှိုင်းလေ့လာပြီးမေးခွန်းများကိုဖြေဆိုရန်အတွက်သင်ကြားခဲ့သည်။
+ဤသင်ခန်းစာကို [Hello IoT စီးရီး](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) ၏ [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)တွင် သင်ကြားခဲ့သည်။ သင်ခန်းစာကို ဗီဒီယို ၂ ခုအဖြစ် သင်ကြားခဲ့ပြီး၊ တစ်ခုမှာ ၁ နာရီကြာ သင်ခန်းစာဖြစ်ကာ နောက်တစ်ခုမှာ သင်ခန်းစာ၏ အပိုင်းများကို ပိုမိုနက်ရှိုင်းစွာ လေ့လာပြီး မေးခွန်းများကို ဖြေဆိုသည့် ၁ နာရီကြာ ရုံးချိန်ဖြစ်သည်။
 
-[![သင်ခန်းစာ ၄: သင့်စက်ကိုအင်တာနက်နှင့်ချိတ်ဆက်ပါ](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![သင်ခန်းစာ ၄- သင့်စက်ကို အင်တာနက်နှင့် ချိတ်ဆက်ပါ](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![သင်ခန်းစာ ၄: သင့်စက်ကိုအင်တာနက်နှင့်ချိတ်ဆက်ပါ - အခန်းအချိန်](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![သင်ခန်းစာ ၄- သင့်စက်ကို အင်တာနက်နှင့် ချိတ်ဆက်ပါ - ရုံးချိန်](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
-> 🎥 အထက်ပါပုံများကိုနှိပ်ပြီးဗီဒီယိုများကိုကြည့်ပါ
+> 🎥 ဗီဒီယိုများကို ကြည့်ရန် အထက်ပါပုံများကို နှိပ်ပါ
 
-## သင်ခန်းစာမတိုင်မီမေးခွန်း
+## သင်ခန်းစာမစမီ မေးခွန်းတို
 
-[သင်ခန်းစာမတိုင်မီမေးခွန်း](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
+[သင်ခန်းစာမစမီ မေးခွန်းတို](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
 
-## အကျဉ်းချုပ်
+## နိဒါန်း
 
-IoT (အရာဝတ္ထုအင်တာနက်) တွင် **I** သည် **Internet** ကိုဆိုလိုသည် - စက်များနှင့်ချိတ်ဆက်မှုများကိုအင်တာနက်ကနေထောက်ပံ့ပေးပြီး IoT စက်များ၏အင်္ဂါရပ်များကိုဖန်တီးပေးသည်။ ဥပမာအားဖြင့် စက်တွင်ချိတ်ဆက်ထားသော sensor များမှတိုင်းတာမှုများကိုစုဆောင်းခြင်း၊ actuator များကိုထိန်းချုပ်ရန် message များပို့ခြင်းစသည်တို့ဖြစ်သည်။ IoT စက်များသည် 通常တစ်ခုတည်းသော cloud IoT service နှင့်ချိတ်ဆက်ပြီး standard communication protocol ကိုအသုံးပြုသည်။ အဆိုပါ service သည် AI service များမှစ၍ သင့်ဒေတာအပေါ် smart ဆုံးဖြတ်ချက်များကိုလုပ်ဆောင်ရန်၊ control သို့မဟုတ် reporting အတွက် web app များအထိ IoT application ၏အခြားအစိတ်အပိုင်းများနှင့်ချိတ်ဆက်ထားသည်။
+IoT ထဲက **I** သည် **Internet** ကို ဆိုလိုသည်။ ၎င်းမှာ IoT စက်များ၏ လုပ်ဆောင်ချက်များစွာကို ဖြစ်နိုင်စေသည့် cloud ချိတ်ဆက်မှုနှင့် ဝန်ဆောင်မှုများကို ရည်ညွှန်းသည်။ စက်နှင့် ချိတ်ဆက်ထားသော ဆင်ဆာများမှ တိုင်းတာချက်များကို စုဆောင်းခြင်းမှသည် လုပ်ဆောင်ကိရိယာများကို ထိန်းချုပ်ရန် မက်ဆေ့ချ်များ ပေးပို့ခြင်းအထိ ပါဝင်သည်။ IoT စက်များသည် ပုံမှန်အားဖြင့် စံသတ်မှတ်ထားသော ဆက်သွယ်ရေးပရိုတိုကောကို အသုံးပြု၍ cloud IoT ဝန်ဆောင်မှုတစ်ခုတည်းသို့ ချိတ်ဆက်ကြသည်။ ထိုဝန်ဆောင်မှုသည် သင့် IoT အက်ပ်လီကေးရှင်း၏ ကျန်အစိတ်အပိုင်းများနှင့် ချိတ်ဆက်ထားပြီး၊ သင့်ဒေတာအပေါ် အခြေခံ၍ ထက်မြက်သော ဆုံးဖြတ်ချက်များ ချမှတ်ပေးသည့် AI ဝန်ဆောင်မှုများမှ ထိန်းချုပ်မှု သို့မဟုတ် အစီရင်ခံမှုအတွက် ဝဘ်အက်ပ်များအထိ ပါဝင်သည်။
 
-> 🎓 Sensor များမှစုဆောင်းပြီး cloud သို့ပို့သောဒေတာကို telemetry ဟုခေါ်သည်။
+> 🎓 ဆင်ဆာများမှ စုဆောင်းပြီး cloud သို့ ပေးပို့သော ဒေတာကို telemetry ဟု ခေါ်သည်။
 
-IoT စက်များသည် cloud မှ message များကိုလက်ခံနိုင်သည်။ message များတွင် command များပါဝင်တတ်သည် - အတွင်းပိုင်းတွင် (ဥပမာ firmware ကိုပြန်လည်စတင်ခြင်း သို့မဟုတ် update လုပ်ခြင်း) သို့မဟုတ် actuator ကိုအသုံးပြုခြင်း (ဥပမာ မီးလင်းခြင်း) တစ်ခုခုလုပ်ဆောင်ရန်အညွှန်းများဖြစ်သည်။
+IoT စက်များသည် cloud မှ မက်ဆေ့ချ်များကို လက်ခံရရှိနိုင်သည်။ မက်ဆေ့ချ်များတွင် အမိန့်များ ပါဝင်လေ့ရှိပြီး ၎င်းတို့မှာ အတွင်းပိုင်းတွင် လုပ်ဆောင်ချက်တစ်ခုကို လုပ်ဆောင်ရန် ညွှန်ကြားချက်များဖြစ်သည် (ဥပမာ ပြန်လည်စတင်ခြင်း သို့မဟုတ် firmware ကို အပ်ဒိတ်လုပ်ခြင်း)၊ သို့မဟုတ် လုပ်ဆောင်ကိရိယာကို အသုံးပြု၍ လုပ်ဆောင်ခြင်း (ဥပမာ မီးဖွင့်ခြင်း).
 
-ဒီသင်ခန်းစာတွင် IoT စက်များသည် cloud နှင့်ချိတ်ဆက်ရန်အသုံးပြုနိုင်သော communication protocol များနှင့် ပို့ပေးနိုင်သည့် ဒေတာအမျိုးအစားများကိုမိတ်ဆက်ပေးမည်ဖြစ်သည်။ သင်သည် LED control logic ကို 'server' code သို့ပြောင်းပြီး locally တွင် run လုပ်ခြင်းဖြင့် Internet control ကိုသင့် nightlight တွင်ထည့်သွင်းနိုင်မည်ဖြစ်သည်။
+ဤသင်ခန်းစာတွင် IoT စက်များက cloud သို့ ချိတ်ဆက်ရန် အသုံးပြုနိုင်သော ဆက်သွယ်ရေးပရိုတိုကောအချို့နှင့် ၎င်းတို့ ပေးပို့နိုင်သည့် သို့မဟုတ် လက်ခံနိုင်သည့် ဒေတာအမျိုးအစားများကို မိတ်ဆက်ပေးမည်။ ၎င်းတို့ကို လက်တွေ့လည်း အသုံးပြုကြည့်ရမည်။ သင့်ညမီးအိမ်တွင် အင်တာနက်မှတစ်ဆင့် ထိန်းချုပ်နိုင်စွမ်း ထည့်သွင်းပြီး LED ထိန်းချုပ်မှုယုတ္တိကို စက်တွင်းတွင် လုပ်ဆောင်သည့် 'server' ကုဒ်သို့ ရွှေ့ပြောင်းပါမည်။
 
-ဒီသင်ခန်းစာတွင် ကျွန်ုပ်တို့ဖော်ပြမည့်အကြောင်းအရာများမှာ -
+ဤသင်ခန်းစာတွင် အောက်ပါတို့ကို လေ့လာမည်-
 
-* [Communication protocols](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Message Queueing Telemetry Transport (MQTT)](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Telemetry](../../../../../1-getting-started/lessons/4-connect-internet)
-* [Commands](../../../../../1-getting-started/lessons/4-connect-internet)
+* [ဆက်သွယ်ရေးပရိုတိုကောများ](#communication-protocols)
+* [Message Queueing Telemetry Transport (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [Telemetry](#telemetry)
+* [အမိန့်များ](#commands)
 
-## Communication protocols
+## ဆက်သွယ်ရေးပရိုတိုကောများ
 
-IoT စက်များသည်အင်တာနက်နှင့်ဆက်သွယ်ရန်အသုံးပြုသော communication protocol များစွာရှိသည်။ အများဆုံးအသုံးပြုသော protocol များသည် publish/subscribe messaging ကို broker တစ်ခုခုမှတစ်ဆင့်အခြေခံထားသည်။ IoT စက်များသည် broker နှင့်ချိတ်ဆက်ပြီး telemetry ကို publish လုပ်ပြီး command များကို subscribe လုပ်သည်။ cloud service များသည် broker နှင့်ချိတ်ဆက်ပြီး telemetry message များအားလုံးကို subscribe လုပ်ပြီး command များကိုတစ်ခုတည်းသောစက်များ သို့မဟုတ် စက်အုပ်စုများသို့ publish လုပ်သည်။
+IoT စက်များက အင်တာနက်နှင့် ဆက်သွယ်ရန် အသုံးပြုသည့် လူကြိုက်များသော ဆက်သွယ်ရေးပရိုတိုကောများစွာ ရှိသည်။ လူကြိုက်အများဆုံး ပရိုတိုကောများသည် publish/subscribe စာတိုပေးပို့မှုကို broker တစ်မျိုးမျိုးမှတစ်ဆင့် အသုံးပြုထားသည်။ IoT စက်များသည် broker သို့ ချိတ်ဆက်ကာ telemetry ကို ထုတ်ဝေပြီး အမိန့်များကို စာရင်းသွင်းကြသည်။ Cloud ဝန်ဆောင်မှုများသည်လည်း broker သို့ ချိတ်ဆက်ကာ telemetry မက်ဆေ့ချ်အားလုံးကို စာရင်းသွင်းပြီး သီးခြားစက်များ သို့မဟုတ် စက်အုပ်စုများထံ အမိန့်များ ထုတ်ဝေကြသည်။
 
-![IoT စက်များသည် broker နှင့်ချိတ်ဆက်ပြီး telemetry ကို publish လုပ်ပြီး command များကို subscribe လုပ်သည်။ Cloud service များသည် broker နှင့်ချိတ်ဆက်ပြီး telemetry message များအားလုံးကို subscribe လုပ်ပြီး command များကိုတိကျသောစက်များသို့ပို့သည်။](../../../../../translated_images/my/pub-sub.7c7ed43fe9fd15d4.webp)
+![IoT စက်များသည် broker သို့ ချိတ်ဆက်ကာ telemetry ကို ထုတ်ဝေပြီး အမိန့်များကို စာရင်းသွင်းကြသည်။ Cloud ဝန်ဆောင်မှုများသည် broker သို့ ချိတ်ဆက်ကာ telemetry အားလုံးကို စာရင်းသွင်းပြီး သီးခြားစက်များထံ အမိန့်များ ပေးပို့ကြသည်။](../../../../../translated_images/my/pub-sub.7c7ed43fe9fd15d4.webp)
 
-MQTT သည် IoT စက်များအတွက်အများဆုံးအသုံးပြုသော communication protocol ဖြစ်ပြီး ဒီသင်ခန်းစာတွင်ဖော်ပြထားသည်။ အခြား protocol များတွင် AMQP နှင့် HTTP/HTTPS ပါဝင်သည်။
+MQTT သည် IoT စက်များအတွက် လူကြိုက်အများဆုံး ဆက်သွယ်ရေးပရိုတိုကောဖြစ်ပြီး ဤသင်ခန်းစာတွင် လေ့လာမည်။ အခြားပရိုတိုကောများတွင် AMQP နှင့် HTTP/HTTPS တို့ ပါဝင်သည်။
 
 ## Message Queueing Telemetry Transport (MQTT)
 
-[MQTT](http://mqtt.org) သည် စက်များအကြား message များပို့ရန်အလွန်ပေါ့ပါးသော open standard messaging protocol ဖြစ်သည်။ ၎င်းကို ၁၉၉၉ ခုနှစ်တွင် ရေနံပိုက်လိုင်းများကိုစောင့်ကြည့်ရန်ဒီဇိုင်းထုတ်ခဲ့ပြီး ၁၅ နှစ်အကြာ IBM မှ open standard အဖြစ်ထုတ်ပြန်ခဲ့သည်။
+[MQTT](http://mqtt.org) သည် စက်များအကြား မက်ဆေ့ချ်များ ပေးပို့နိုင်သည့် ပေါ့ပါးပြီး ပွင့်လင်းသော စံသတ်မှတ်ချက်ဖြင့် သတ်မှတ်ထားသည့် စာတိုပေးပို့ရေးပရိုတိုကောဖြစ်သည်။ ၎င်းကို ၁၉၉၉ ခုနှစ်တွင် ရေနံပိုက်လိုင်းများကို စောင့်ကြည့်ရန် ရည်ရွယ်၍ ဒီဇိုင်းထုတ်ခဲ့ပြီး ၁၅ နှစ်အကြာတွင် IBM က ပွင့်လင်းသော စံသတ်မှတ်ချက်အဖြစ် ထုတ်ပြန်ခဲ့သည်။
 
-MQTT တွင် broker တစ်ခုနှင့် client များစွာရှိသည်။ Client များအားလုံးသည် broker နှင့်ချိတ်ဆက်ပြီး broker သည် message များကိုသက်ဆိုင်ရာ client များသို့ပို့သည်။ Message များကို named topics အသုံးပြု၍ route လုပ်သည်၊ တစ်ခုတည်းသော client သို့တိုက်ရိုက်ပို့ခြင်းမဟုတ်ပါ။ Client တစ်ခုသည် topic တစ်ခုသို့ publish လုပ်နိုင်ပြီး အဆိုပါ topic ကို subscribe လုပ်ထားသော client များအားလုံးသည် message ကိုလက်ခံရရှိမည်ဖြစ်သည်။
+MQTT တွင် broker တစ်ခုနှင့် client အများအပြား ရှိသည်။ Client အားလုံးသည် broker သို့ ချိတ်ဆက်ကြပြီး broker က မက်ဆေ့ချ်များကို သက်ဆိုင်ရာ client များထံ လမ်းကြောင်းပေးပို့သည်။ မက်ဆေ့ချ်များကို client တစ်ခုချင်းစီထံ တိုက်ရိုက်ပေးပို့ခြင်းထက် အမည်ပေးထားသော topic များကို အသုံးပြု၍ လမ်းကြောင်းပေးပို့သည်။ Client တစ်ခုသည် topic တစ်ခုသို့ ထုတ်ဝေနိုင်ပြီး ထို topic ကို စာရင်းသွင်းထားသော client အားလုံးက မက်ဆေ့ချ်ကို လက်ခံရရှိမည်။
 
-![IoT စက်သည် /telemetry topic တွင် telemetry ကို publish လုပ်ပြီး cloud service သည်အဆိုပါ topic ကို subscribe လုပ်သည်](../../../../../translated_images/my/mqtt.cbf7f21d9adc3e17.webp)
+![IoT စက်က telemetry ကို ထုတ်ဝေနေပြီး /telemetry topic ကို cloud ဝန်ဆောင်မှုက စာရင်းသွင်းထားသည်](../../../../../translated_images/my/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ သုတေသနလုပ်ပါ။ IoT စက်များများစွာရှိပါက သင့် MQTT broker သည် message များအားလုံးကို handle လုပ်နိုင်ရန်ဘယ်လိုလုပ်ဆောင်နိုင်မည်လဲ?
+✅ ကိုယ်တိုင်လေ့လာပါ။ IoT စက်များစွာရှိပါက သင့် MQTT broker သည် မက်ဆေ့ချ်အားလုံးကို ကိုင်တွယ်နိုင်ကြောင်း မည်သို့ သေချာစေနိုင်သနည်း။
 
-### သင့် IoT စက်ကို MQTT နှင့်ချိတ်ဆက်ပါ
+### သင့် IoT စက်ကို MQTT နှင့် ချိတ်ဆက်ပါ
 
-Internet control ကိုသင့် nightlight တွင်ထည့်သွင်းရန်ပထမအဆင့်မှာ MQTT broker နှင့်ချိတ်ဆက်ခြင်းဖြစ်သည်။
+သင့်ညမီးအိမ်တွင် အင်တာနက်မှတစ်ဆင့် ထိန်းချုပ်နိုင်စွမ်း ထည့်သွင်းရန် ပထမဆုံးအဆင့်မှာ ၎င်းကို MQTT broker နှင့် ချိတ်ဆက်ခြင်းဖြစ်သည်။
 
-#### Task
+#### လုပ်ဆောင်ရန်
 
-သင့်စက်ကို MQTT broker နှင့်ချိတ်ဆက်ပါ။
+သင့်စက်ကို MQTT broker နှင့် ချိတ်ဆက်ပါ။
 
-ဒီသင်ခန်းစာ၏ဒီအပိုင်းတွင် သင့် IoT nightlight ကိုအင်တာနက်နှင့်ချိတ်ဆက်ပြီး remote control လုပ်နိုင်ရန်လုပ်ဆောင်မည်။ ဒီသင်ခန်းစာ၏နောက်ပိုင်းတွင် သင့် IoT စက်သည် light level ကို public MQTT broker သို့ telemetry message တစ်ခုအဖြစ်ပို့ပြီး သင်ရေးမည့် server code မှ message ကိုလက်ခံမည်။ အဆိုပါ code သည် light level ကိုစစ်ဆေးပြီး LED ကိုဖွင့်ရန် သို့မဟုတ်ပိတ်ရန် command message တစ်ခုကိုစက်သို့ပြန်ပို့မည်။
+သင်ခန်းစာ၏ ဤအပိုင်းတွင် သင့် IoT ညမီးအိမ်ကို အင်တာနက်နှင့် ချိတ်ဆက်ကာ အဝေးမှ ထိန်းချုပ်နိုင်စေရန် လုပ်ဆောင်မည်။ ဤသင်ခန်းစာ၏ နောက်ပိုင်းတွင် သင့် IoT စက်သည် မီးအလင်းရောင်အဆင့်ပါဝင်သည့် telemetry မက်ဆေ့ချ်ကို MQTT မှတစ်ဆင့် အများသုံး MQTT broker သို့ ပေးပို့မည်ဖြစ်ပြီး၊ သင်ရေးသားမည့် server ကုဒ်က ၎င်းကို လက်ခံရယူမည်။ ထိုကုဒ်သည် အလင်းရောင်အဆင့်ကို စစ်ဆေးပြီး LED ကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန် အမိန့်မက်ဆေ့ချ်တစ်ခုကို စက်ထံ ပြန်ပို့မည်။
 
-ဒီလို setup တစ်ခု၏အမှန်တကယ်အသုံးပြုမှုကတော့ stadium ကဲ့သို့မီးများစွာရှိသောနေရာတွင် မီးများကိုဖွင့်ရန်ဆုံးဖြတ်မီ light sensor များစွာမှဒေတာကိုစုဆောင်းရန်ဖြစ်နိုင်သည်။ Sensor တစ်ခုသာတိမ်တိုက် သို့မဟုတ်ငှက်များကြောင့်အလင်းမရရှိခဲ့သော်လည်း အခြား sensor များကလုံလောက်သောအလင်းကို detect လုပ်နိုင်ပါက မီးများကိုဖွင့်ခြင်းကိုတားဆီးနိုင်သည်။
+ဤစနစ်ထည့်သွင်းမှုကို လက်တွေ့ကမ္ဘာတွင် အသုံးပြုနိုင်သည့် ဥပမာတစ်ခုမှာ အားကစားကွင်းကဲ့သို့ မီးအများအပြားရှိသော နေရာတွင် မီးဖွင့်ရန် ဆုံးဖြတ်ချက်မချမီ အလင်းဆင်ဆာများစွာမှ ဒေတာများကို စုဆောင်းခြင်းဖြစ်သည်။ ဆင်ဆာတစ်ခုကို တိမ် သို့မဟုတ် ငှက်တစ်ကောင်က ဖုံးထားသော်လည်း အခြားဆင်ဆာများက လုံလောက်သောအလင်းရောင်ရှိကြောင်း သိရှိပါက မီးများဖွင့်ခြင်းကို တားဆီးနိုင်သည်။
 
-✅ Sensor များစွာမှဒေတာကိုစစ်ဆေးပြီး command များပို့ရန်လိုအပ်သောအခြေအနေများဘာတွေလဲ?
+✅ အမိန့်များ မပေးပို့မီ ဆင်ဆာများစွာမှ ဒေတာများကို အကဲဖြတ်ရန် လိုအပ်မည့် အခြားအခြေအနေများမှာ ဘာတွေဖြစ်နိုင်သနည်း။
 
-ဒီ assignment ၏အပိုင်းတစ်ခုအဖြစ် MQTT broker တစ်ခုကို setup လုပ်ရန်အခက်အခဲများကိုမဖြစ်စေဘဲ သင်သည် [Eclipse Mosquitto](https://www.mosquitto.org) ကို run လုပ်ထားသော public test server ကိုအသုံးပြုနိုင်သည်။ ဒီ test broker သည် [test.mosquitto.org](https://test.mosquitto.org) တွင် public အဖြစ်ရရှိနိုင်ပြီး account setup လုပ်ရန်မလိုအပ်ပါ၊ MQTT client များနှင့် server များကိုစမ်းသပ်ရန်အတွက်အလွန်ကောင်းမွန်သော tool ဖြစ်သည်။
+ဤတာဝန်၏ တစ်စိတ်တစ်ပိုင်းအဖြစ် MQTT broker တစ်ခုကို တည်ဆောက်ရသည့် ရှုပ်ထွေးမှုများနှင့် မပတ်သက်ဘဲ၊ အောက်ပါဆော့ဖ်ဝဲကို အသုံးပြုထားသော အများသုံး စမ်းသပ်ဆာဗာကို အသုံးပြုနိုင်သည် [Eclipse Mosquitto](https://www.mosquitto.org)၊ ၎င်းသည် open-source MQTT broker ဖြစ်သည်။ ဤစမ်းသပ် broker ကို အများသုံးအဖြစ် ရရှိနိုင်သည့် လိပ်စာမှာ [test.mosquitto.org](https://test.mosquitto.org)ဖြစ်ပြီး အကောင့်ဖွင့်ရန် မလိုအပ်သဖြင့် MQTT client များနှင့် server များကို စမ်းသပ်ရန် အလွန်အသုံးဝင်သည်။
 
-> 💁 ဒီ test broker သည် public ဖြစ်ပြီး secure မဟုတ်ပါ။ သင် publish လုပ်သောအရာကိုမည်သူမဆိုနားထောင်နိုင်သောကြောင့် private data များနှင့်အသုံးမပြုသင့်ပါ။
+> 💁 ဤစမ်းသပ် broker သည် အများသုံးဖြစ်ပြီး လုံခြုံမှုမရှိပါ။ သင်ထုတ်ဝေသည့်အရာများကို မည်သူမဆို နားထောင်ကြည့်နိုင်သောကြောင့် လျှို့ဝှက်ထားရန်လိုသည့် ဒေတာများနှင့် ၎င်းကို မသုံးသင့်ပါ
 
-![Light level များကိုဖတ်ပြီးစစ်ဆေးခြင်းနှင့် LED ကိုထိန်းချုပ်ခြင်းကိုဖော်ပြသော assignment ၏ flow chart](../../../../../translated_images/my/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![အလင်းရောင်အဆင့်များကို ဖတ်ပြီး စစ်ဆေးကာ LED ကို ထိန်းချုပ်ပုံကို ပြသထားသည့် တာဝန်၏ flow chart](../../../../../translated_images/my/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-သင့်စက်ကို MQTT broker နှင့်ချိတ်ဆက်ရန်အောက်ပါအဆင့်ကိုလိုက်နာပါ -
+သင့်စက်ကို MQTT broker နှင့် ချိတ်ဆက်ရန် အောက်ပါသက်ဆိုင်ရာအဆင့်ကို လိုက်နာပါ-
 
 * [Arduino - Wio Terminal](wio-terminal-mqtt.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-mqtt.md)
 
-### MQTT ကိုနက်နက်ရှိုင်းရှိုင်းလေ့လာပါ
+### MQTT ကို ပိုမိုနက်ရှိုင်းစွာ လေ့လာခြင်း
 
-Topic များတွင် hierarchy ရှိနိုင်ပြီး client များသည် wildcard များကိုအသုံးပြု၍ hierarchy ၏အဆင့်များကို subscribe လုပ်နိုင်သည်။ ဥပမာအားဖြင့် temperature telemetry message များကို `/telemetry/temperature` topic သို့ပို့ပြီး humidity message များကို `/telemetry/humidity` topic သို့ပို့နိုင်သည်၊ ထို့နောက် cloud app တွင် `/telemetry/*` topic ကို subscribe လုပ်ပြီး temperature နှင့် humidity telemetry message များနှစ်ခုလုံးကိုလက်ခံနိုင်သည်။
+Topic များတွင် အဆင့်ဆင့်ဖွဲ့စည်းပုံရှိနိုင်ပြီး client များသည် wildcard များကို အသုံးပြု၍ ထိုဖွဲ့စည်းပုံ၏ အဆင့်အမျိုးမျိုးကို စာရင်းသွင်းနိုင်သည်။ ဥပမာအားဖြင့် အပူချိန် telemetry မက်ဆေ့ချ်များကို `/telemetry/temperature` topic သို့၊ စိုထိုင်းဆ မက်ဆေ့ချ်များကို `/telemetry/humidity` topic သို့ ပေးပို့ပြီးနောက် သင့် cloud app တွင် `/telemetry/*` topic ကို စာရင်းသွင်းကာ အပူချိန်နှင့် စိုထိုင်းဆ telemetry မက်ဆေ့ချ်နှစ်မျိုးလုံးကို လက်ခံရယူနိုင်သည်။
 
-Message များကို quality of service (QoS) ဖြင့်ပို့နိုင်ပြီး message ရရှိရန်အာမခံချက်ကိုသတ်မှတ်သည်။
+မက်ဆေ့ချ်များကို ဝန်ဆောင်မှုအရည်အသွေး (QoS)ဖြင့် ပေးပို့နိုင်ပြီး၊ ၎င်းက မက်ဆေ့ချ်ကို လက်ခံရရှိမည့် အာမခံချက်အဆင့်ကို ဆုံးဖြတ်ပေးသည်။
 
-* အများဆုံးတစ်ကြိမ် - message ကိုတစ်ကြိမ်သာပို့ပြီး client နှင့် broker သည် delivery ကိုအတည်ပြုရန်အပိုဆောင်ရွက်မှုများမလုပ်ပါ (fire and forget)။
-* အနည်းဆုံးတစ်ကြိမ် - sender မှ acknowledgement ရရှိသည်အထိ message ကိုကြိမ်များစွာပြန်လည်ကြိုးစားပို့သည် (acknowledged delivery)။
-* တိကျစွာတစ်ကြိမ် - sender နှင့် receiver သည် message တစ်ခုသာရရှိရန်အာမခံရန် two-level handshake ကိုလုပ်ဆောင်သည် (assured delivery)။
+* အများဆုံး တစ်ကြိမ် - မက်ဆေ့ချ်ကို တစ်ကြိမ်သာ ပေးပို့ပြီး လက်ခံရရှိကြောင်း အတည်ပြုရန် client နှင့် broker တို့က ထပ်ဆောင်းလုပ်ဆောင်ချက်များ မလုပ်ဆောင်ပါ (ပေးပို့ပြီး မစောင့်ကြည့်ခြင်း).
+* အနည်းဆုံး တစ်ကြိမ် - အတည်ပြုချက်မရမချင်း ပေးပို့သူက မက်ဆေ့ချ်ကို အကြိမ်ကြိမ် ပြန်လည်ပေးပို့သည် (လက်ခံရရှိကြောင်း အတည်ပြုထားသော ပေးပို့မှု).
+* တိတိကျကျ တစ်ကြိမ် - မက်ဆေ့ချ်မိတ္တူတစ်ခုတည်းသာ လက်ခံရရှိကြောင်း သေချာစေရန် ပေးပို့သူနှင့် လက်ခံသူတို့က အဆင့်နှစ်ဆင့်ရှိသော လက်ဆွဲညှိနှိုင်းမှုကို လုပ်ဆောင်သည် (သေချာအာမခံထားသော ပေးပို့မှု).
 
-✅ Assured delivery message ကို fire and forget message အစားအသုံးပြုရန်လိုအပ်သောအခြေအနေများဘာတွေလဲ?
+✅ ပေးပို့ပြီး မစောင့်ကြည့်သည့် မက်ဆေ့ချ်ထက် သေချာအာမခံထားသည့် မက်ဆေ့ချ်ကို လိုအပ်နိုင်သည့် အခြေအနေများမှာ ဘာတွေဖြစ်နိုင်သနည်း။
 
-MQTT တွင် Message Queueing ဟုအမည်ပေးထားသော်လည်း အမှန်တကယ် message queue မထောက်ပံ့ပါ။ Client တစ်ခု disconnect ဖြစ်ပြီး reconnect ဖြစ်ပါက disconnect ဖြစ်စဉ်တွင်ပို့ထားသော message များကိုလက်ခံမည်မဟုတ်ပါ၊ QoS process ကိုအသုံးပြု၍ process လုပ်ရန် client သည် message များကိုစတင်ထားသောအခြေအနေများမှလွဲ၍သာလျှင် message များကိုလက်ခံနိုင်သည်။ Message များတွင် retained flag ကို set လုပ်နိုင်သည်။ Flag ကို set လုပ်ထားပါက MQTT broker သည် topic တစ်ခုတွင် flag ဖြင့်ပို့ထားသောနောက်ဆုံး message ကိုသိမ်းဆည်းထားပြီး topic ကိုနောက်ပိုင်း subscribe လုပ်သော client များအားလုံးသို့ပို့မည်။ ဒီနည်းဖြင့် client များသည်နောက်ဆုံး message ကိုအမြဲရရှိမည်။
+အမည်တွင် Message Queueing (ဟူသော MQTT ၏ အတိုကောက်စာလုံးများ ပါဝင်သော်လည်း)၎င်းသည် မက်ဆေ့ချ် queue များကို အမှန်တကယ် မပံ့ပိုးပါ။ ထို့ကြောင့် client တစ်ခု ချိတ်ဆက်မှု ပြတ်တောက်ပြီးနောက် ပြန်လည်ချိတ်ဆက်ပါက QoS လုပ်ငန်းစဉ်ကို အသုံးပြု၍ စတင်လုပ်ဆောင်နေပြီးသား မက်ဆေ့ချ်များမှလွဲ၍ ပြတ်တောက်နေစဉ် ပေးပို့ထားသည့် မက်ဆေ့ချ်များကို လက်ခံရရှိမည်မဟုတ်ပါ။ မက်ဆေ့ချ်များတွင် retained အလံကို သတ်မှတ်နိုင်သည်။ ၎င်းကို သတ်မှတ်ထားပါက MQTT broker သည် ဤအလံပါသော topic တစ်ခုတွင် နောက်ဆုံးပေးပို့ထားသည့် မက်ဆေ့ချ်ကို သိမ်းဆည်းထားပြီး နောက်ပိုင်းတွင် ထို topic ကို စာရင်းသွင်းသော client များထံ ပေးပို့မည်။ ဤနည်းဖြင့် client များသည် နောက်ဆုံးမက်ဆေ့ချ်ကို အမြဲရရှိမည်။
 
-MQTT သည် message များအကြားကြာချိန်များကြီးမားသောအခါ connection သက်တမ်းရှိမရှိစစ်ဆေးရန် keep alive function ကိုထောက်ပံ့သည်။
+မက်ဆေ့ချ်များအကြား အချိန်ကြာမြင့်စွာ ကွာဟသည့်အခါ ချိတ်ဆက်မှု ဆက်လက်အသက်ဝင်နေကြောင်း စစ်ဆေးပေးသည့် keep alive လုပ်ဆောင်ချက်ကိုလည်း MQTT က ပံ့ပိုးထားသည်။
 
-> 🦟 [Eclipse Foundation မှ Mosquitto](https://mosquitto.org) သည် MQTT ကိုစမ်းသပ်ရန်သင့်ကိုယ်တိုင် run လုပ်နိုင်သော free MQTT broker တစ်ခုနှင့် သင့် code ကိုစမ်းသပ်ရန်အသုံးပြုနိုင်သော public MQTT broker တစ်ခုကို [test.mosquitto.org](https://test.mosquitto.org) တွင် host လုပ်ထားသည်။
+> 🦟 [Eclipse Foundation မှ Mosquitto](https://mosquitto.org) တွင် MQTT ကို စမ်းသပ်လေ့လာရန် ကိုယ်တိုင်အသုံးပြုနိုင်သော အခမဲ့ MQTT broker တစ်ခုနှင့် သင့်ကုဒ်ကို စမ်းသပ်ရန် အသုံးပြုနိုင်သည့် အများသုံး MQTT broker တစ်ခု ရှိပြီး၊ ၎င်းကို [test.mosquitto.org](https://test.mosquitto.org).
 
-MQTT connection များသည် public နှင့် open ဖြစ်နိုင်သည်၊ သို့မဟုတ် username နှင့် password သို့မဟုတ် certificates ကိုအသုံးပြု၍ encrypted နှင့် secured ဖြစ်နိုင်သည်။
+တွင် လက်ခံထားသည်။
 
-> 💁 MQTT သည် HTTP နှင့်တူသော underlying network protocol ဖြစ်သော TCP/IP ကိုအသုံးပြု၍ဆက်သွယ်သည်၊ သို့သော် port ကွဲပြားသည်။ MQTT ကို websockets ဖြင့်အသုံးပြု၍ browser တွင် run လုပ်နေသော web app များနှင့်ဆက်သွယ်နိုင်သည်၊ သို့မဟုတ် firewall သို့မဟုတ်အခြား networking rule များက standard MQTT connection များကို block လုပ်သောအခြေအနေများတွင်အသုံးပြုနိုင်သည်။
+> 💁 MQTT သည်/TCP/IP မှတစ်ဆင့် ဆက်သွယ်သည်။ ၎င်းသည် HTTP နှင့် တူညီသော အခြေခံကွန်ရက်ပရိုတိုကောကို အသုံးပြုသော်လည်း အခြား port တစ်ခုကို အသုံးပြုသည်။ Browser တွင် လုပ်ဆောင်သည့် ဝဘ်အက်ပ်များနှင့် ဆက်သွယ်ရန် သို့မဟုတ် firewall များနှင့် အခြားကွန်ရက်စည်းမျဉ်းများက ပုံမှန် MQTT ချိတ်ဆက်မှုများကို ပိတ်ဆို့သည့် အခြေအနေများတွင် MQTT ကို websockets မှတစ်ဆင့်လည်း အသုံးပြုနိုင်သည်။
 
 ## Telemetry
 
-Telemetry ဆိုသောစကားလုံးသည် "ဝေးကွာသောနေရာတွင်တိုင်းတာခြင်း" ဟုဆိုလိုသောဂရိအမြစ်များမှဆင်းသက်လာသည်။ Telemetry သည် sensor များမှဒေတာကိုစုဆောင်းပြီး cloud သို့ပို့ခြင်းဖြစ်သည်။
+Telemetry ဟူသော စကားလုံးသည် အဝေးမှ တိုင်းတာခြင်းဟု အဓိပ္ပာယ်ရသည့် ဂရိစကားလုံးများမှ ဆင်းသက်လာသည်။ Telemetry ဆိုသည်မှာ ဆင်ဆာများမှ ဒေတာများကို စုဆောင်းပြီး cloud သို့ ပေးပို့ခြင်းဖြစ်သည်။
 
-> 💁 Telemetry device များ၏အစောဆုံးတစ်ခုကို ၁၈၇၄ ခုနှစ်တွင် ပြင်သစ်တွင်တီထွင်ခဲ့ပြီး Mont Blanc မှ Paris သို့ real-time ရာသီဥတုနှင့်နှင်းအနက်ကိုပို့ခဲ့သည်။ ၎င်းသည် wireless technologies မရရှိနိုင်သည့်အချိန်တွင် physical wires ကိုအသုံးပြုခဲ့သည်။
+> 💁 အစောဆုံး telemetry ကိရိယာများထဲမှ တစ်ခုကို ၁၈၇၄ ခုနှစ်တွင် ပြင်သစ်၌ တီထွင်ခဲ့ပြီး Mont Blanc မှ ပဲရစ်သို့ ရာသီဥတုနှင့် နှင်းအထူအနက်ဆိုင်ရာ အချက်အလက်များကို အချိန်နှင့်တပြေးညီ ပေးပို့ခဲ့သည်။ ထိုအချိန်တွင် ကြိုးမဲ့နည်းပညာများ မရရှိသေးသောကြောင့် ရုပ်ပိုင်းဆိုင်ရာဝါယာကြိုးများကို အသုံးပြုခဲ့သည်။
 
-Lesson 1 မှ smart thermostat ၏ဥပမာကိုပြန်လည်ကြည့်ပါ။
+သင်ခန်းစာ ၁ မှ smart thermostat ဥပမာကို ပြန်လည်ကြည့်ကြရအောင်။
 
-![အခန်း sensor များစွာကိုအသုံးပြုသော Internet ချိတ်ဆက်ထားသော thermostat](../../../../../translated_images/my/telemetry.21e5d8b97649d2eb.webp)
+![အခန်းအများအပြားရှိ ဆင်ဆာများကို အသုံးပြုထားသော အင်တာနက်ချိတ်ဆက် thermostat](../../../../../translated_images/my/telemetry.21e5d8b97649d2eb.webp)
 
-Thermostat တွင် temperature sensor များရှိပြီး telemetry ကိုစုဆောင်းသည်။ ၎င်းတွင် built-in temperature sensor တစ်ခုရှိနိုင်ပြီး wireless protocol တစ်ခုဖြစ်သော [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE) ကိုအသုံးပြု၍ external temperature sensor များစွာနှင့်ချိတ်ဆက်နိုင်သည်။
+Thermostat တွင် telemetry စုဆောင်းရန် အပူချိန်ဆင်ဆာများ ပါဝင်သည်။ ၎င်းတွင် တပ်ဆင်ပြီးသား အပူချိန်ဆင်ဆာတစ်ခု ပါဝင်နိုင်ပြီး၊ [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-၎င်းသည်ပို့ပေးနိုင်သော telemetry data ၏ဥပမာမှာ -
+ကဲ့သို့ ကြိုးမဲ့ပရိုတိုကောတစ်ခုမှတစ်ဆင့် ပြင်ပအပူချိန်ဆင်ဆာများစွာနှင့် ချိတ်ဆက်နိုင်သည်။ ၎င်းပေးပို့မည့် telemetry ဒေတာ ဥပမာမှာ-
 
-| Name | Value | Description |
+| အမည် | တန်ဖိုး | ဖော်ပြချက် |
 | ---- | ----- | ----------- |
-| `thermostat_temperature` | 18°C | Thermostat ၏ built-in temperature sensor မှတိုင်းတာထားသောအပူချိန် |
-| `livingroom_temperature` | 19°C | Remote temperature sensor တစ်ခုမှတိုင်းတာထားသောအပူချိန်၊ အခန်းကိုသတ်မှတ်ရန် `livingroom` ဟုအမည်ပေးထားသည် |
-| `bedroom_temperature` | 21°C | Remote temperature sensor တစ်ခုမှတိုင်းတာထားသောအပူချိန်၊ အခန်းကိုသတ်မှတ်ရန် `bedroom` ဟုအမည်ပေးထားသည် |
+| `thermostat_temperature` | 18°C | Thermostat တွင် တပ်ဆင်ထားသော အပူချိန်ဆင်ဆာက တိုင်းတာထားသည့် အပူချိန် |
+| `livingroom_temperature` | 19°C | အောက်ပါအမည်ပေးထားသော အဝေးရှိ အပူချိန်ဆင်ဆာက တိုင်းတာထားသည့် အပူချိန် `livingroom` တည်နေရာရှိ အခန်းကို ခွဲခြားသိရှိရန် |
+| `bedroom_temperature` | 21°C | အောက်ပါအမည်ပေးထားသော အဝေးရှိ အပူချိန်ဆင်ဆာက တိုင်းတာထားသည့် အပူချိန် `bedroom` တည်နေရာရှိ အခန်းကို ခွဲခြားသိရှိရန် |
 
-Cloud service သည်ဤ telemetry data ကိုအသုံးပြု၍ heating ကိုထိန်းချုပ်ရန်ပို့ရန် command များအပေါ်ဆုံးဖြတ်ချက်များကိုလုပ်ဆောင်နိုင်သည်။
+ထို့နောက် cloud ဝန်ဆောင်မှုသည် ဤ telemetry ဒေတာကို အသုံးပြု၍ အပူပေးစနစ်ကို ထိန်းချုပ်ရန် မည်သည့်အမိန့်များ ပေးပို့ရမည်ကို ဆုံးဖြတ်နိုင်သည်။
 
-### သင့် IoT စက်မှ telemetry ပို့ပါ
+### သင့် IoT စက်မှ telemetry ပေးပို့ပါ
 
-Internet control ကိုသင့် nightlight တွင်ထည့်သွင်းရန်နောက်ထပ်အဆင့်မှာ telemetry topic တွင် MQTT broker သို့ light level telemetry ကိုပို့ခြင်းဖြစ်သည်။
+သင့်ညမီးအိမ်တွင် အင်တာနက်မှတစ်ဆင့် ထိန်းချုပ်နိုင်စွမ်း ထည့်သွင်းရန် နောက်တစ်ဆင့်မှာ အလင်းရောင်အဆင့် telemetry ကို telemetry topic တစ်ခုမှတစ်ဆင့် MQTT broker သို့ ပေးပို့ခြင်းဖြစ်သည်။
 
-#### Task - သင့် IoT စက်မှ telemetry ပို့ပါ
+#### လုပ်ဆောင်ရန် - သင့် IoT စက်မှ telemetry ပေးပို့ပါ
 
-Light level telemetry ကို MQTT broker သို့ပို့ပါ။
+အလင်းရောင်အဆင့် telemetry ကို MQTT broker သို့ ပေးပို့ပါ။
 
-ဒေတာကို JSON အဖြစ် encode လုပ်ပြီးပို့သည် - JavaScript Object Notation ၏အတိုကောက်ဖြစ်ပြီး key/value pair များကိုအသုံးပြု၍ text အဖြစ်ဒေတာကို encode လုပ်ရန် standard ဖြစ်သည်။
+ဒေတာကို JavaScript Object Notation ၏ အတိုကောက်ဖြစ်သော JSON အဖြစ် ကုဒ်ပြောင်းပေးပို့သည်။ ၎င်းသည် key/value အတွဲများကို အသုံးပြု၍ ဒေတာကို စာသားပုံစံဖြင့် ကုဒ်ပြောင်းသည့် စံနည်းလမ်းဖြစ်သည်။
 
-✅ JSON ကိုမကြုံဖူးပါက [JSON.org documentation](https://www.json.org/) တွင်ပိုမိုလေ့လာနိုင်သည်။
+✅ JSON ကို ယခင်က မလေ့လာဖူးပါက [JSON.org documentation](https://www.json.org/).
 
-သင့်စက်မှ MQTT broker သို့ telemetry ပို့ရန်အောက်ပါအဆင့်ကိုလိုက်နာပါ -
+တွင် ပိုမိုလေ့လာနိုင်သည်။
 
-* [Arduino - Wio Terminal](wio-terminal-telemetry.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-
-💁 သင့်အကြိုက်ဆုံး Python IDE သို့မဟုတ် editor ကို သုံးနိုင်ပါတယ်၊ သို့သော် ဒီသင်ခန်းစာတွေမှာ VS Code ကို အခြေခံပြီး လမ်းညွှန်ချက်တွေ ပေးမှာ ဖြစ်ပါတယ်။
-1. VS Code Pylance extension ကို install လုပ်ပါ။ ဒါဟာ Python programming language ကို support ပေးတဲ့ VS Code အတွက် extension တစ်ခုဖြစ်ပါတယ်။ ဒီ extension ကို VS Code မှာ install လုပ်နည်းအတွက် [Pylance extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ကိုကြည့်ပါ။
+* [သင့်စက်မှ MQTT broker သို့ telemetry ပေးပို့ရန် အောက်ပါသက်ဆိုင်ရာအဆင့်ကို လိုက်နာပါ-](wio-terminal-telemetry.md)
+* [Arduino - Wio Terminal/Single-board computer - Raspberry Pi](single-board-computer-telemetry.md)
 
-#### Python virtual environment ကို configure လုပ်ပါ
+### Virtual IoT device
 
-Python ရဲ့ အားသာချက်တစ်ခုက [pip packages](https://pypi.org) တွေကို install လုပ်နိုင်ခြင်းဖြစ်ပါတယ်။ Pip packages တွေက အခြားသူများရေးသားပြီး အင်တာနက်ပေါ်မှာ publish လုပ်ထားတဲ့ code packages တွေဖြစ်ပါတယ်။ Command တစ်ခုနဲ့ pip package ကို computer မှာ install လုပ်ပြီး code မှာအသုံးပြုနိုင်ပါတယ်။ MQTT ကိုအသုံးပြုဖို့ pip package တစ်ခုကို install လုပ်မှာဖြစ်ပါတယ်။
+MQTT broker မှ telemetry လက်ခံရယူပါ (လက်ခံနားထောင်မည့်သူ မရှိပါက telemetry ပေးပို့ခြင်းသည် အကျိုးမရှိပါ။ အလင်းရောင်အဆင့် telemetry ကို ဒေတာစီမံဆောင်ရွက်ရန် တစ်စုံတစ်ခုက နားထောင်နေရမည်။ ဤ 'server' ကုဒ်သည် ပိုမိုကြီးမားသော IoT အက်ပ်လီကေးရှင်း၏ အစိတ်အပိုင်းအဖြစ် cloud ဝန်ဆောင်မှုတစ်ခုသို့ တင်ပို့မည့် ကုဒ်အမျိုးအစားဖြစ်သော်လည်း ဤနေရာတွင် ၎င်းကို သင့်ကွန်ပျူတာပေါ်တွင် စက်တွင်း၌ လုပ်ဆောင်မည်)သို့မဟုတ် ထိုနေရာတွင် တိုက်ရိုက်ကုဒ်ရေးပါက သင့် Pi ပေါ်တွင် လုပ်ဆောင်မည်
 
-ပုံမှန်အားဖြင့် package တစ်ခုကို install လုပ်တဲ့အခါမှာ computer တစ်ခုလုံးမှာအသုံးပြုနိုင်ပါတယ်။ ဒါက version conflicts ဖြစ်စေတတ်ပါတယ်။ ဥပမာ application တစ်ခုက package version တစ်ခုကိုလိုအပ်ပြီး အခြား application အတွက် version အသစ်ကို install လုပ်တဲ့အခါမှာ error ဖြစ်နိုင်ပါတယ်။ ဒီပြဿနာကိုရှောင်ရှားဖို့ [Python virtual environment](https://docs.python.org/3/library/venv.html) ကိုအသုံးပြုနိုင်ပါတယ်။ Virtual environment က Python ရဲ့ copy တစ်ခုကို folder တစ်ခုထဲမှာထားပြီး pip packages တွေကို folder ထဲမှာပဲ install လုပ်ပါတယ်။
+။ Server ကုဒ်တွင် အလင်းရောင်အဆင့်များပါဝင်သည့် MQTT telemetry မက်ဆေ့ချ်များကို နားထောင်သည့် Python app တစ်ခု ပါဝင်သည်။ ဤသင်ခန်းစာ၏ နောက်ပိုင်းတွင် LED ကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန် ညွှန်ကြားသည့် အမိန့်မက်ဆေ့ချ်ဖြင့် ပြန်လည်တုံ့ပြန်စေမည်။
 
-##### Task - Python virtual environment ကို configure လုပ်ပါ
+#### ✅ ကိုယ်တိုင်လေ့လာပါ- နားထောင်သူမရှိပါက MQTT မက်ဆေ့ချ်များ ဘာဖြစ်သွားသနည်း။
 
-Python virtual environment ကို configure လုပ်ပြီး MQTT pip packages တွေကို install လုပ်ပါ။
+Python နှင့် VS Code ကို ထည့်သွင်းပါ
 
-1. Terminal သို့မဟုတ် command line မှာ အောက်ပါ command ကို run လုပ်ပြီး directory အသစ်တစ်ခုကိုဖန်တီးပြီး navigate လုပ်ပါ:
+##### Python နှင့် VS Code ကို စက်တွင်း၌ ထည့်သွင်းမထားပါက server ကုဒ်ရေးရန် ၎င်းတို့နှစ်ခုလုံးကို ထည့်သွင်းရမည်။ Virtual IoT device ကို အသုံးပြုနေပါက သို့မဟုတ် သင့် Raspberry Pi ပေါ်တွင် အလုပ်လုပ်နေပါက ၎င်းတို့ကို ထည့်သွင်းပြီး စီစဉ်သတ်မှတ်ထားပြီးသားဖြစ်သင့်သောကြောင့် ဤအဆင့်ကို ကျော်နိုင်သည်။
+
+လုပ်ဆောင်ရန် - Python နှင့် VS Code ကို ထည့်သွင်းပါ
+
+1. Python ကို ထည့်သွင်းပါ။ [Python downloads page](https://www.python.org/downloads/) တွင် နောက်ဆုံးထွက် Python ဗားရှင်းကို ထည့်သွင်းရန် ညွှန်ကြားချက်များကို ကြည့်ပါ။
+
+1. Visual Studio Code ကို ထည့်သွင်းပါ (VS Code)။ ၎င်းသည် သင့် virtual device ကုဒ်ကို Python ဖြင့် ရေးသားရန် အသုံးပြုမည့် editor ဖြစ်သည်။ [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) တွင် VS Code ကို ထည့်သွင်းရန် ညွှန်ကြားချက်များကို ကြည့်ပါ။
+
+    > 💁 သင်ခန်းစာများအတွက် နှစ်သက်ရာ Python IDE သို့မဟုတ် editor ရှိပါက မည်သည့်အရာကိုမဆို အသုံးပြုနိုင်သည်။ သို့သော် သင်ခန်းစာများတွင် VS Code အသုံးပြုပုံအပေါ် အခြေခံ၍ ညွှန်ကြားချက်များ ပေးထားမည်။
+
+1. VS Code Pylance extension ကို ထည့်သွင်းပါ။ ၎င်းသည် Python ဘာသာစကားကို ပံ့ပိုးပေးသည့် VS Code extension ဖြစ်သည်။ [Pylance extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) တွင် ဤ extension ကို VS Code တွင် ထည့်သွင်းရန် ညွှန်ကြားချက်များကို ကြည့်ပါ။
+
+#### Python virtual environment ကို စီစဉ်သတ်မှတ်ပါ
+
+Python ၏ အစွမ်းထက်သော လုပ်ဆောင်ချက်များထဲမှ တစ်ခုမှာ [pip packages](https://pypi.org) ကို ထည့်သွင်းနိုင်ခြင်းဖြစ်သည်။ ၎င်းတို့သည် အခြားသူများ ရေးသားပြီး အင်တာနက်ပေါ်တွင် ထုတ်ဝေထားသော ကုဒ်ပက်ကေ့ချ်များဖြစ်သည်။ အမိန့်တစ်ခုတည်းဖြင့် သင့်ကွန်ပျူတာတွင် pip ပက်ကေ့ချ်တစ်ခုကို ထည့်သွင်းပြီး ထိုပက်ကေ့ချ်ကို သင့်ကုဒ်တွင် အသုံးပြုနိုင်သည်။ MQTT မှတစ်ဆင့် ဆက်သွယ်ရန် ပက်ကေ့ချ်တစ်ခုကို ထည့်သွင်းရန် pip ကို အသုံးပြုမည်။
+
+ပုံမှန်အားဖြင့် package တစ်ခုကို install လုပ်သောအခါ ၎င်းကို သင့်ကွန်ပျူတာတစ်လုံးလုံးတွင် အသုံးပြုနိုင်သည်။ ၎င်းကြောင့် package version များနှင့်ပတ်သက်သော ပြဿနာများ ဖြစ်ပေါ်နိုင်သည်။ ဥပမာ၊ application တစ်ခုက package version တစ်ခုကို မှီခိုနေရပြီး အခြား application အတွက် version အသစ်တစ်ခုကို install လုပ်သောအခါ မူလ application ပျက်သွားနိုင်သည်။ ဤပြဿနာကို ရှောင်ရှားရန် [Python virtual environment](https://docs.python.org/3/library/venv.html)ကို အသုံးပြုနိုင်သည်။ ၎င်းသည် သီးသန့် folder တစ်ခုအတွင်းရှိ Python မိတ္တူတစ်ခုဖြစ်ပြီး၊ pip package များကို install လုပ်သောအခါ ထို folder ထဲတွင်သာ install လုပ်မည်ဖြစ်သည်။
+
+##### လုပ်ငန်း - Python virtual environment ကို ပြင်ဆင်သတ်မှတ်ရန်
+
+Python virtual environment ကို ပြင်ဆင်သတ်မှတ်ပြီး MQTT pip package များကို install လုပ်ပါ။
+
+1. သင့် terminal သို့မဟုတ် command line မှ၊ မိမိနှစ်သက်ရာနေရာတွင် အောက်ပါ command ကို လုပ်ဆောင်၍ directory အသစ်တစ်ခု ဖန်တီးပြီး ၎င်းထဲသို့ ဝင်ပါ-
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. `.venv` folder ထဲမှာ virtual environment တစ်ခုကိုဖန်တီးဖို့ အောက်ပါ command ကို run လုပ်ပါ:
+1. ယခု အောက်ပါ command ကို လုပ်ဆောင်၍ `.venv` folder
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Python 2 ကို install လုပ်ထားပြီး Python 3 ကိုလည်း install လုပ်ထားတဲ့အခါမှာ `python3` ကို explicitly call လုပ်ဖို့လိုအပ်ပါတယ်။ Python 2 install လုပ်ထားရင် `python` ကို call လုပ်တဲ့အခါ Python 2 ကိုအသုံးပြုနိုင်ပါတယ်။
+    > 💁 Python 3 အပြင် Python 2 ကိုပါ install လုပ်ထားပါက၊ virtual environment ကို ဖန်တီးရန် `python3` ကို အတိအလင်း ခေါ်ဆိုရန် လိုအပ်သည် (နောက်ဆုံးထွက် version)ဖြစ်သည်။ Python2 ကို install လုပ်ထားပါက `python` ကို ခေါ်ဆိုခြင်းသည် Python 3 အစား Python 2 ကို အသုံးပြုမည်ဖြစ်သည်
 
-1. Virtual environment ကို activate လုပ်ပါ:
+1. virtual environment ကို အသက်သွင်းပါ-
 
-    * Windows မှာ:
-        * Command Prompt သို့မဟုတ် Windows Terminal မှာ Command Prompt ကိုအသုံးပြုနေပါက အောက်ပါ command ကို run လုပ်ပါ:
+    * Windows တွင်-
+        * Command Prompt သို့မဟုတ် Windows Terminal မှတစ်ဆင့် Command Prompt ကို အသုံးပြုနေပါက အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * PowerShell ကိုအသုံးပြုနေပါက အောက်ပါ command ကို run လုပ်ပါ:
+        * PowerShell ကို အသုံးပြုနေပါက အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * macOS သို့မဟုတ် Linux မှာ အောက်ပါ command ကို run လုပ်ပါ:
+    * macOS သို့မဟုတ် Linux တွင် အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 ဒီ commands တွေကို virtual environment ကိုဖန်တီးတဲ့နေရာမှာပဲ run လုပ်ပါ။ `.venv` folder ထဲကို navigate လုပ်ဖို့မလိုအပ်ပါဘူး။ Activate command နဲ့ package install လုပ်တဲ့ commands တွေကို virtual environment ဖန်တီးတဲ့ folder မှာပဲ run လုပ်ပါ။
+    > 💁 ဤ command များကို virtual environment ဖန်တီးရန် command ကို လုပ်ဆောင်ခဲ့သည့် တည်နေရာတစ်ခုတည်းမှ လုပ်ဆောင်ရမည်။ `.venv` folder ထဲသို့ သွားရန် မလိုအပ်ပါ။ virtual environment ကို ဖန်တီးခဲ့စဉ်က ရှိနေခဲ့သည့် folder မှ activate command နှင့် package များ install လုပ်ရန် သို့မဟုတ် code လုပ်ဆောင်ရန် command များကို အမြဲလုပ်ဆောင်ပါ။
 
-1. Virtual environment ကို activate လုပ်ပြီးရင် default `python` command က virtual environment ဖန်တီးတဲ့ Python version ကို run လုပ်ပါမယ်။ Version ကိုစစ်ဖို့ အောက်ပါ command ကို run လုပ်ပါ:
+1. virtual environment ကို အသက်သွင်းပြီးနောက်၊ မူလ `python` command သည် virtual environment ကို ဖန်တီးရန် အသုံးပြုခဲ့သော Python version ကို လုပ်ဆောင်မည်ဖြစ်သည်။ version ကို စစ်ဆေးရန် အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
     ```sh
     python --version
     ```
 
-    Output က အောက်ပါအတိုင်းဖြစ်နိုင်ပါတယ်:
+    ရလဒ်သည် အောက်ပါအတိုင်း ဆင်တူပါလိမ့်မည်-
 
     ```output
     (.venv) ➜  nightlight-server python --version
     Python 3.9.1
     ```
 
-    > 💁 Python version က မတူနိုင်ပါတယ်။ Version 3.6 သို့မဟုတ်အထက်ရှိရင် အဆင်ပြေပါတယ်။ မရှိရင် folder ကို delete လုပ်ပြီး Python ရဲ့ version အသစ်ကို install လုပ်ပါ။
+    > 💁 လက်ရှိ ပံ့ပိုးပေးနေသော Python version ကို အသုံးပြုပါ။ Paho-MQTT 2 အတွက် Python 3.7 သို့မဟုတ် ပိုသစ်သော version လိုအပ်သည်။ သင့် Python version အလွန်ဟောင်းနေပါက ပံ့ပိုးပေးထားသော version ကို install လုပ်ပြီး ဤ virtual environment ကို ပြန်ဖန်တီးပါ။
 
-1. [Paho-MQTT](https://pypi.org/project/paho-mqtt/) ဆိုတဲ့ popular MQTT library ကို install လုပ်ဖို့ အောက်ပါ commands ကို run လုပ်ပါ:
+1. အောက်ပါ command များကို လုပ်ဆောင်၍ [Paho-MQTT](https://pypi.org/project/paho-mqtt/)အတွက် pip package ကို install လုပ်ပါ။ ၎င်းသည် လူသုံးများသော MQTT library တစ်ခုဖြစ်သည်။
 
     ```sh
-    pip install paho-mqtt
+    pip install "paho-mqtt>=2.1,<3"
     ```
 
-    Pip package က virtual environment ထဲမှာပဲ install လုပ်မှာဖြစ်ပြီး အပြင်မှာအသုံးပြုလို့မရပါဘူး။
+    ဤ pip package ကို virtual environment ထဲတွင်သာ install လုပ်မည်ဖြစ်ပြီး၊ ၎င်းအပြင်ဘက်တွင် အသုံးပြုနိုင်မည်မဟုတ်ပါ။
 
-#### Server code ကိုရေးပါ
+#### server code ကို ရေးသားပါ
 
-Python language ကိုအသုံးပြုပြီး server code ကိုရေးပါ။
+ယခုအခါ server code ကို Python ဖြင့် ရေးသားနိုင်ပါပြီ။
 
-##### Task - Server code ကိုရေးပါ
+##### လုပ်ငန်း - server code ကို ရေးသားရန်
 
-Server code ကိုရေးပါ။
+server code ကို ရေးသားပါ။
 
-1. Virtual environment ထဲမှာ terminal သို့မဟုတ် command line မှာ အောက်ပါ command ကို run လုပ်ပြီး `app.py` ဆိုတဲ့ Python file ကိုဖန်တီးပါ:
+1. သင့် terminal သို့မဟုတ် command line မှ၊ virtual environment အတွင်း အောက်ပါ command ကို လုပ်ဆောင်၍ `app.py`:
 
-    * Windows မှာ run လုပ်ပါ:
+    * Windows တွင် အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
         ```cmd
         type nul > app.py
         ```
 
-    * macOS သို့မဟုတ် Linux မှာ run လုပ်ပါ:
+    * macOS သို့မဟုတ် Linux တွင် အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
         ```cmd
         touch app.py
         ```
 
-1. Current folder ကို VS Code မှာ open လုပ်ပါ:
+1. လက်ရှိ folder ကို VS Code တွင် ဖွင့်ပါ-
 
     ```sh
     code .
     ```
 
-1. VS Code launch လုပ်တဲ့အခါ Python virtual environment ကို activate လုပ်ပါမယ်။ Status bar ရဲ့အောက်ခြေမှာပြပါမယ်:
+1. VS Code စတင်ဖွင့်သောအခါ Python virtual environment ကို အသက်သွင်းမည်ဖြစ်သည်။ ၎င်းကို အောက်ခြေရှိ status bar တွင် ပြသမည်ဖြစ်သည်-
 
-    ![VS Code showing the selected virtual environment](../../../../../translated_images/my/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![ရွေးချယ်ထားသော virtual environment ကို ပြသနေသည့် VS Code](../../../../../translated_images/my/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. VS Code Terminal က already running ဖြစ်နေတဲ့အခါ virtual environment activate မဖြစ်နိုင်ပါဘူး။ Terminal ကို **Kill the active terminal instance** button ကိုအသုံးပြုပြီးပိတ်ပါ:
+1. VS Code စတင်ချိန်တွင် VS Code Terminal ကို ဖွင့်ထားပြီးသားဖြစ်ပါက ၎င်းတွင် virtual environment ကို အသက်သွင်းထားမည်မဟုတ်ပါ။ အလွယ်ဆုံးနည်းမှာ **လက်ရှိ terminal instance ကို ပိတ်ရန်** ခလုတ်ကို အသုံးပြုခြင်းဖြစ်သည်-
 
-    ![VS Code Kill the active terminal instance button](../../../../../translated_images/my/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![လက်ရှိ terminal instance ကို ပိတ်ရန် VS Code ခလုတ်](../../../../../translated_images/my/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. VS Code Terminal အသစ်ကို *Terminal -> New Terminal* ကိုရွေးချယ်ပါ သို့မဟုတ် `` CTRL+` `` ကိုနှိပ်ပါ။ Terminal အသစ်က virtual environment ကို load လုပ်ပါမယ်။ Prompt မှာ virtual environment (`.venv`) ရဲ့နာမည်ကိုလည်းပြပါမယ်:
+1. ကို ရွေးချယ်ခြင်းဖြင့် VS Code Terminal အသစ်တစ်ခုကို ဖွင့်ပါ *Terminal -> New Terminal ကို ရွေးချယ်ပါ၊ သို့မဟုတ် `` CTRL+` ``ကို နှိပ်ပါ။ Terminal အသစ်သည် virtual environment ကို ဖွင့်ပေးမည်ဖြစ်ပြီး၊ ၎င်းကို အသက်သွင်းရန် command ကို terminal တွင် ပြသမည်ဖြစ်သည်။ virtual environment ၏ အမည် (`.venv`) ကိုလည်း prompt တွင် ပြသမည်ဖြစ်သည်-
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. VS Code explorer မှ `app.py` file ကို open လုပ်ပြီး အောက်ပါ code ကိုထည့်ပါ:
+1. VS Code explorer မှ `app.py` file ကို ဖွင့်ပြီး အောက်ပါ code ကို ထည့်ပါ-
 
     ```python
     import json
@@ -266,7 +286,7 @@ Server code ကိုရေးပါ။
     client_telemetry_topic = id + '/telemetry'
     client_name = id + 'nightlight_server'
     
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -282,25 +302,25 @@ Server code ကိုရေးပါ။
         time.sleep(2)
     ```
 
-    Line 6 မှာ `<ID>` ကို device code ဖန်တီးတဲ့အခါအသုံးပြုတဲ့ unique ID နဲ့အစားထိုးပါ။
+    အစား `<ID>` ကို သင့် device code ဖန်တီးစဉ် အသုံးပြုခဲ့သော unique ID ဖြင့် အစားထိုးပါ။
 
-    ⚠️ ဒီ ID ဟာ device မှာအသုံးပြုတဲ့ ID နဲ့တူရမယ်။ မတူရင် server code က subscription သို့မဟုတ် publish လုပ်တဲ့ topic မှာမရောက်ပါဘူး။
+    ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
-    ဒီ code က unique name ရဲ့ MQTT client ကိုဖန်တီးပြီး *test.mosquitto.org* broker ကို connect လုပ်ပါတယ်။ Background thread မှာ messages တွေကို listen လုပ်တဲ့ processing loop ကိုစတင်ပါတယ်။
+    This code creates an MQTT client with a unique name using Paho's version 2 callback API, and connects to the *test.mosquitto.org* broker. The `client_id` keyword keeps the client name separate from the callback API version. It then starts a processing loop that runs on a background thread listening for messages on any subscribed topics.
 
-    Client က telemetry topic မှာ messages တွေကို subscribe လုပ်ပြီး message ရောက်တဲ့အခါမှာ function တစ်ခုကို call လုပ်ပါတယ်။ Telemetry message ရောက်တဲ့အခါ `handle_telemetry` function ကို call လုပ်ပြီး console မှာ message ကို print လုပ်ပါတယ်။
+    The client then subscribes to messages on the telemetry topic, and defines a function that is called when a message is received. When a telemetry message is received, the `handle_telemetry` function is called, printing the message received to the console.
 
-    နောက်ဆုံးမှာ infinite loop တစ်ခုက application ကို run လုပ်နေစေပါတယ်။ MQTT client က background thread မှာ messages တွေကို listen လုပ်နေပြီး main application run လုပ်နေသ zolang as application run လုပ်နေပါတယ်။
+    Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
-1. VS Code terminal မှာ Python app ကို run လုပ်ဖို့ အောက်ပါ command ကို run လုပ်ပါ:
+1. VS Code terminal မှ အောက်ပါ command ကို လုပ်ဆောင်၍ သင်၏ Python app ကို စတင်ပါ-
 
     ```sh
     python app.py
     ```
 
-    App က IoT device မှ messages တွေကို listen လုပ်ပါမယ်။
+    app သည် IoT device မှလာသော message များကို လက်ခံရန် စတင်စောင့်ဆိုင်းပါလိမ့်မည်။
 
-1. Device ကို run လုပ်ပြီး telemetry messages တွေကိုပို့ပါ။ Physical device သို့မဟုတ် virtual device ရဲ့ light levels ကို adjust လုပ်ပါ။ Messages တွေကို terminal မှာ print လုပ်ပါမယ်:
+1. သင့် device သည် လည်ပတ်နေပြီး telemetry message များ ပို့နေကြောင်း သေချာပါစေ။ သင့် ရုပ်ပိုင်းဆိုင်ရာ သို့မဟုတ် virtual device က သိရှိသည့် အလင်းရောင်အဆင့်ကို ပြောင်းလဲကြည့်ပါ။ လက်ခံရရှိသော message များကို terminal တွင် ပြသမည်ဖြစ်သည်။
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -308,55 +328,55 @@ Server code ကိုရေးပါ။
     Message received: {'light': 400}
     ```
 
-    Nightlight virtual environment ထဲမှာရှိတဲ့ app.py file ကို run လုပ်ထားရမယ်။ Nightlight-server virtual environment ထဲမှာရှိတဲ့ app.py file က messages တွေကို receive လုပ်နိုင်ဖို့အတွက်ပါ။
+    nightlight virtual environment ရှိ app.py file သည် လည်ပတ်နေရမည်ဖြစ်ပြီး၊ သို့မှသာ nightlight-server virtual environment ရှိ app.py file က ပို့လိုက်သော message များကို လက်ခံနိုင်မည်ဖြစ်သည်။
 
-> 💁 ဒီ code ကို [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) folder မှာတွေ့နိုင်ပါတယ်။
+> 💁 ဤ code ကို [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) folder ထဲတွင် ရှာတွေ့နိုင်သည်။
 
-### Telemetry ကိုဘယ်နှစ်ကြိမ်ပို့သင့်လဲ?
+### telemetry ကို ဘယ်လောက်မကြာခဏ ပို့သင့်သလဲ။
 
-Telemetry ကိုဘယ်နှစ်ကြိမ် measure လုပ်ပြီး data ကိုပို့သင့်လဲဆိုတာအရေးကြီးပါတယ်။ အဖြေက - အခြေအနေအပေါ်မူတည်ပါတယ်။ Measurement frequency ပိုများရင် data changes ကိုပိုမြန်မြန်တုံ့ပြန်နိုင်ပေမယ့် power, bandwidth, data volume, cloud resources စတာတွေကိုပိုအသုံးပြုရပါတယ်။ Measurement frequency ကို balance လုပ်ဖို့လိုပါတယ်။
+telemetry နှင့်ပတ်သက်၍ အရေးကြီးသော စဉ်းစားရမည့်အချက်တစ်ခုမှာ data ကို ဘယ်လောက်မကြာခဏ တိုင်းတာပြီး ပို့သင့်သလဲ ဆိုခြင်းဖြစ်သည်။ အဖြေမှာ အခြေအနေပေါ် မူတည်သည်။ မကြာခဏ တိုင်းတာပါက တိုင်းတာချက်ပြောင်းလဲမှုများကို ပိုမြန်မြန် တုံ့ပြန်နိုင်သော်လည်း ပါဝါနှင့် bandwidth ပိုသုံးရမည်၊ data ပိုထုတ်လုပ်မည်ဖြစ်ပြီး ၎င်းကို စီမံရန် cloud resource ပိုလိုအပ်မည်ဖြစ်သည်။ လုံလောက်အောင် မကြာခဏ တိုင်းတာရမည်ဖြစ်သော်လည်း အလွန်အကျွံ မဖြစ်သင့်ပါ။
 
-Thermostat အတွက်တော့ အချိန်အနည်းငယ်တစ်ကြိမ် measure လုပ်တာလုံလောက်ပါတယ်။ Temperature မကြာခဏမပြောင်းလဲလို့ပါ။ တစ်နေ့တစ်ကြိမ်ပဲ measure လုပ်ရင်တော့ နေ့ဘက်မှာ temperature ပြောင်းလဲမှုကိုမသိနိုင်ပါဘူး။ တစ်စက္ကန့်တစ်ကြိမ် measure လုပ်ရင်တော့ data duplication များပြီး bandwidth နဲ့ power ကိုအလွန်အကျွံအသုံးပြုနိုင်ပါတယ်။
+အပူချိန်သည် မကြာခဏ ပြောင်းလဲလေ့မရှိသောကြောင့် thermostat အတွက် မိနစ်အနည်းငယ်တစ်ကြိမ် တိုင်းတာခြင်းသည် လုံလောက်သည်ထက်ပင် ပိုနိုင်သည်။ တစ်နေ့တစ်ကြိမ်သာ တိုင်းတာပါက နေသာသောနေ့လယ်ခင်းတွင် ညအချိန်အပူချိန်အတွက် အိမ်ကို အပူပေးမိနိုင်သည်။ တစ်စက္ကန့်တစ်ကြိမ် တိုင်းတာပါက အသုံးပြုသူ၏ အင်တာနက်အမြန်နှုန်းနှင့် bandwidth ကို ထိခိုက်စေမည့် မလိုအပ်သော ထပ်နေသည့် အပူချိန်တိုင်းတာချက် ထောင်ပေါင်းများစွာ ရရှိမည်ဖြစ်ပြီး (bandwidth အကန့်အသတ်ရှိသော အစီအစဉ်များ အသုံးပြုသူများအတွက် ပြဿနာတစ်ခုဖြစ်စေကာ)ပါဝါပိုသုံးမည်ဖြစ်ပြီး၊ အဝေးမှ အာရုံခံကိရိယာကဲ့သို့ ဘက်ထရီသုံး စက်များအတွက် ပြဿနာဖြစ်စေနိုင်သည်။ ထို့အပြင် ၎င်းတို့ကို စီမံဆောင်ရွက်ခြင်းနှင့် သိမ်းဆည်းခြင်းအတွက် ဝန်ဆောင်မှုပေးသူ၏ cloud computing အရင်းအမြစ် ကုန်ကျစရိတ်ကိုလည်း တိုးစေမည်ဖြစ်သည်။
 
-Factory machinery monitoring အတွက်တော့ တစ်စက္ကန့်မှာအကြိမ်များများ measure လုပ်ဖို့လိုအပ်နိုင်ပါတယ်။ Machinery fail ဖြစ်ရင် အလွန်ကြီးမားတဲ့ဆိုးကျိုးတွေဖြစ်နိုင်လို့ bandwidth ကိုအလွန်အကျွံအသုံးပြုရင်တောင် measurement accuracy ကိုအရေးထားရပါတယ်။
+စက်ရုံရှိ စက်ယန္တရားတစ်ခုကို စောင့်ကြည့်နေပြီး ၎င်းပျက်ကွက်ပါက ကြီးမားသော ပျက်စီးဆုံးရှုံးမှုနှင့် ဝင်ငွေ ဒေါ်လာသန်းပေါင်းများစွာ ဆုံးရှုံးနိုင်ပါက တစ်စက္ကန့်အတွင်း အကြိမ်များစွာ တိုင်းတာရန် လိုအပ်နိုင်သည်။ စက်တစ်လုံး မပျက်မီ ရပ်တန့်ပြုပြင်ရန် လိုအပ်ကြောင်း ဖော်ပြသည့် telemetry ကို လွတ်သွားခြင်းထက် bandwidth ဖြုန်းတီးခြင်းက ပိုကောင်းသည်။
 
-> 💁 ဒီအခြေအနေမှာ edge device ကိုအသုံးပြုပြီး telemetry ကို process လုပ်ဖို့စဉ်းစားနိုင်ပါတယ်။
+> 💁 ဤအခြေအနေတွင် အင်တာနက်အပေါ် မှီခိုမှုကို လျှော့ချရန် telemetry ကို ဦးစွာစီမံဆောင်ရွက်မည့် edge device တစ်ခု ထားရှိရန် စဉ်းစားနိုင်သည်။
 
-### Connectivity ပျောက်ဆုံးမှု
+### ချိတ်ဆက်မှု ပြတ်တောက်ခြင်း
 
-Internet connection မရရှိတဲ့အခါ IoT device က data ကိုပျောက်ဆုံးသွားသင့်လား၊ connectivity ပြန်ရရှိတဲ့အခါထိ data ကိုသိမ်းထားသင့်လားဆိုတာအရေးကြီးပါတယ်။
+အင်တာနက်ချိတ်ဆက်မှုများသည် ယုံကြည်စိတ်ချရမှု မရှိနိုင်ဘဲ၊ ပြတ်တောက်မှုများ မကြာခဏ ဖြစ်ပေါ်တတ်သည်။ ဤအခြေအနေတွင် IoT device က ဘာလုပ်သင့်သလဲ။ Data ကို ဆုံးရှုံးစေသင့်သလား၊ သို့မဟုတ် ချိတ်ဆက်မှု ပြန်လည်ရရှိသည်အထိ သိမ်းထားသင့်သလား။ ထပ်မံ၍ အဖြေမှာ အခြေအနေပေါ် မူတည်သည်။
 
-Thermostat အတွက်တော့ data ကိုပျောက်ဆုံးသွားနိုင်ပါတယ်။ အခု temperature measurement ကသာအရေးကြီးပါတယ်။
+Thermostat အတွက် အပူချိန်တိုင်းတာချက်အသစ် ရရှိသည်နှင့် အချက်အလက်ဟောင်းကို စွန့်ပစ်နိုင်သည်။ အပူချိန်သည် ယခု 19°C ဖြစ်နေပါက မိနစ် ၂၀ ခန့်က 20.5°C ဖြစ်ခဲ့သည်ကို အပူပေးစနစ်က အရေးမစိုက်ပါ။ အပူပေးစနစ်ကို ဖွင့်ရမည် သို့မဟုတ် ပိတ်ရမည်ကို ဆုံးဖြတ်ပေးသည်မှာ လက်ရှိအပူချိန်ဖြစ်သည်။
 
-Machinery monitoring အတွက်တော့ data ကိုသိမ်းထားသင့်ပါတယ်။ Trend analysis သို့မဟုတ် anomaly detection အတွက် data အားလုံးကိုလိုအပ်နိုင်ပါတယ်။
+စက်ယန္တရားများအတွက်မူ အထူးသဖြင့် လမ်းကြောင်းပြောင်းလဲမှုများကို ရှာဖွေရန် အသုံးပြုပါက data ကို သိမ်းထားလိုပေမည်။ သတ်မှတ်ထားသော အချိန်ကာလတစ်ခုအတွင်းရှိ data များကို ကြည့်ရှုခြင်းဖြင့် data stream များတွင် မူမမှန်မှုများကို ရှာဖွေနိုင်သော machine learning model များ ရှိသည် (ဥပမာ နောက်ဆုံးတစ်နာရီအတွင်းရှိ data များကို) ကြည့်ရှုပြီး မူမမှန်သော data များကို ရှာဖွေနိုင်သည်။ ဤနည်းကို ခန့်မှန်းပြုပြင်ထိန်းသိမ်းမှုအတွက် မကြာခဏ အသုံးပြုပြီး၊ တစ်စုံတစ်ခု မကြာမီ ပျက်စီးနိုင်သည့် လက္ခဏာများကို ရှာဖွေကာ ထိုသို့မဖြစ်မီ ပြုပြင်ခြင်း သို့မဟုတ် အစားထိုးခြင်း ပြုလုပ်နိုင်သည်။ စက်တစ်လုံး၏ telemetry အချက်အလက်အားလုံးကို ပို့စေလိုပါက မူမမှန်မှု စစ်ဆေးရေးအတွက် စီမံဆောင်ရွက်နိုင်ရန် IoT device ချိတ်ဆက်မှု ပြန်ရသည်နှင့် အင်တာနက်ပြတ်တောက်နေစဉ် ထုတ်လုပ်ခဲ့သည့် telemetry အားလုံးကို ပို့ပေးမည်ဖြစ်သည်။
 
-IoT device designers တွေက Internet outage ဖြစ်တဲ့အခါ device ကိုအသုံးပြုနိုင်ဖို့စဉ်းစားသင့်ပါတယ်။ Smart thermostat က cloud service မရရှိတဲ့အခါမှာတောင် heating control ကိုအနည်းငယ်လုပ်နိုင်ဖို့လိုပါတယ်။
+IoT device ဒီဇိုင်နာများသည် အင်တာနက်ပြတ်တောက်မှု သို့မဟုတ် တည်နေရာကြောင့် signal ပျောက်ဆုံးမှု ဖြစ်ချိန်တွင် IoT device ကို အသုံးပြုနိုင်သေးမလားဆိုသည်ကိုလည်း စဉ်းစားသင့်သည်။ ပြတ်တောက်မှုကြောင့် cloud သို့ telemetry မပို့နိုင်ပါက smart thermostat သည် အပူပေးမှုကို ထိန်းချုပ်ရန် ကန့်သတ်ထားသော ဆုံးဖြတ်ချက်အချို့ကို ပြုလုပ်နိုင်သင့်သည်။
 
-[![Underground မှာ cell reception မရှိလို့ upgrade လုပ်တဲ့အခါ bricked ဖြစ်သွားတဲ့ Ferrari](../../../../../translated_images/my/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![အောက်မြေအောက်တွင် ဆဲလ်ဖုန်းလိုင်း မမိသည့်နေရာ၌ အဆင့်မြှင့်တင်ရန် ကြိုးစားခဲ့သောကြောင့် ပျက်စီးသွားသည့် Ferrari](../../../../../translated_images/my/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-MQTT က loss of connectivity ကို handle လုပ်ဖို့ device နဲ့ server code က message delivery ကို ensure လုပ်ဖို့လိုပါတယ်။ Reply topic မှာ reply messages တွေကိုပို့ဖို့လိုအပ်ပါတယ်။ Message မရောက်ရင် queue ထဲမှာထားပြီးနောက်ပိုင်း replay လုပ်နိုင်ဖို့လိုပါတယ်။
+MQTT ကို အသုံးပြု၍ ချိတ်ဆက်မှုပြတ်တောက်မှုကို ကိုင်တွယ်ရန် လိုအပ်ပါက message များကို ပို့ဆောင်နိုင်ရေးအတွက် device နှင့် server code တို့က တာဝန်ယူရမည်ဖြစ်သည်။ ဥပမာ၊ ပို့လိုက်သော message အားလုံးကို reply topic ပေါ်ရှိ နောက်ထပ် message များဖြင့် ပြန်လည်ဖြေကြားရန် သတ်မှတ်နိုင်ပြီး၊ ပြန်ကြားချက်မရပါက နောက်မှ ပြန်ပို့နိုင်ရန် message များကို ကိုယ်တိုင် queue ထဲတွင် ထားနိုင်သည်။
 
-## Commands
+## Command များ
 
-Commands ဆိုတာ cloud က device ကိုပို့တဲ့ message တွေဖြစ်ပြီး device ကိုတစ်ခုခုလုပ်ဖို့အမိန့်ပေးပါတယ်။ အများအားဖြင့် actuator ကို output ပေးဖို့အမိန့်ပေးတာဖြစ်ပါတယ်။ Device ကို reboot လုပ်ဖို့ သို့မဟုတ် telemetry data ပိုပေးဖို့အမိန့်ပေးနိုင်ပါတယ်။
+Command များသည် device တစ်ခုခု လုပ်ဆောင်စေရန် cloud မှ device သို့ ပို့သော message များဖြစ်သည်။ အများအားဖြင့် actuator တစ်ခုမှ output တစ်မျိုးမျိုး ထုတ်ပေးစေရန် ဖြစ်သော်လည်း reboot လုပ်ရန် သို့မဟုတ် telemetry အပိုဆောင်း စုဆောင်းပြီး command ကို တုံ့ပြန်ရန် ပေးပို့ရန်ကဲ့သို့ device ကိုယ်တိုင်အတွက် ညွှန်ကြားချက်လည်း ဖြစ်နိုင်သည်။
 
-![Internet connected thermostat receiving a command to turn on the heating](../../../../../translated_images/my/commands.d6c06bbbb3a02cce.webp)
+![အပူပေးစနစ်ကို ဖွင့်ရန် command လက်ခံရရှိနေသည့် အင်တာနက်ချိတ်ဆက်ထားသော thermostat](../../../../../translated_images/my/commands.d6c06bbbb3a02cce.webp)
 
-Thermostat က cloud service ကနေ heating ကိုဖွင့်ဖို့ command ကိုရရှိနိုင်ပါတယ်။ Sensor data အပေါ်မူတည်ပြီး cloud service က heating ကိုဖွင့်ဖို့ဆုံးဖြတ်နိုင်ပါတယ်။
+Thermostat သည် အပူပေးစနစ်ကို ဖွင့်ရန် cloud မှ command လက်ခံရရှိနိုင်သည်။ Sensor အားလုံးမှရရှိသော telemetry data များအပေါ် အခြေခံ၍ cloud service က အပူပေးစနစ်ကို ဖွင့်သင့်သည်ဟု ဆုံးဖြတ်ပါက သက်ဆိုင်ရာ command ကို ပို့ပေးမည်ဖြစ်သည်။
 
-### MQTT broker ကို command ပို့ပါ
+### MQTT broker သို့ command များ ပို့ပါ
 
-Internet controlled nightlight အတွက် server code က IoT device ကို light control လုပ်ဖို့ command ပို့ပါမယ်။
+အင်တာနက်မှ ထိန်းချုပ်သည့် ကျွန်ုပ်တို့၏ nightlight အတွက် နောက်တစ်ဆင့်မှာ အာရုံခံရရှိသော အလင်းရောင်အဆင့်ပေါ် မူတည်၍ မီးကို ထိန်းချုပ်ရန် server code မှ IoT device သို့ command ပြန်ပို့ခြင်းဖြစ်သည်။
 
-1. Server code ကို VS Code မှာ open လုပ်ပါ
+1. VS Code တွင် server code ကို ဖွင့်ပါ
 
-1. `client_telemetry_topic` ကို define လုပ်တဲ့နေရာမှာ အောက်ပါ line ကိုထည့်ပါ:
+1. အောက်ပါစာကြောင်းကို `client_telemetry_topic` ၏ ကြေညာချက်နောက်တွင် ထည့်၍ command များပို့မည့် topic ကို သတ်မှတ်ပါ-
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. `handle_telemetry` function ရဲ့အဆုံးမှာ အောက်ပါ code ကိုထည့်ပါ:
+1. အောက်ပါ code ကို `handle_telemetry` function ၏ အဆုံးတွင် ထည့်ပါ-
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -365,11 +385,11 @@ Internet controlled nightlight အတွက် server code က IoT device ကိ
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    ဒီ code က command topic ကို JSON message ပို့ပါတယ်။ Light level 300 ထက်နည်းရင် `led_on` ကို true ပို့ပြီး LED ကိုဖွင့်ဖို့အမိန့်ပေးပါတယ်။
+    ဤနည်းဖြင့် `led_on` တန်ဖိုးကို true သို့မဟုတ် false အဖြစ် သတ်မှတ်ထားသည့် JSON message ကို command topic သို့ ပို့သည်။ အလင်းရောင်သည် 300 ထက်နည်းပါက true ကို ပို့ပြီး LED ကို ဖွင့်ရန် device ကို ညွှန်ကြားမည်ဖြစ်သည်။
 
-1. Code ကိုအရင်လို run လုပ်ပါ
+1. ယခင်အတိုင်း code ကို လုပ်ဆောင်ပါ
 
-1. Physical device သို့မဟုတ် virtual device ရဲ့ light levels ကို adjust လုပ်ပါ။ Messages တွေကို terminal မှာ print လုပ်ပြီး commands တွေကိုပို့ပါမယ်:
+1. သင့် ရုပ်ပိုင်းဆိုင်ရာ သို့မဟုတ် virtual device က သိရှိသည့် အလင်းရောင်အဆင့်ကို ပြောင်းလဲကြည့်ပါ။ လက်ခံရရှိသော message များနှင့် ပို့နေသော command များကို terminal တွင် ရေးသားပြသမည်ဖြစ်သည်-
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -379,61 +399,64 @@ Internet controlled nightlight အတွက် server code က IoT device ကိ
     Sending message: {'led_on': False}
     ```
 
-> 💁 Telemetry နဲ့ commands ကို single topic တစ်ခုစီမှာပို့ပါတယ်။ Devices များစွာရဲ့ telemetry messages တွေကို single telemetry topic မှာပေါင်းစည်းပြီး commands messages တွေကို single commands topic မှာပေါင်းစည်းပါတယ်။ Specific device ကို command ပို့ဖို့ unique device id နဲ့ topics များစွာကိုအသုံးပြုနိုင်ပါတယ်။
+> 💁 telemetry နှင့် command များကို တစ်ခုစီသော topic တစ်ခုတည်းပေါ်တွင် ပို့နေသည်။ ဆိုလိုသည်မှာ device အများအပြားမှ telemetry များသည် တူညီသော telemetry topic ပေါ်တွင် ပေါ်လာမည်ဖြစ်ပြီး၊ device အများအပြားထံသို့ ပို့သော command များသည်လည်း တူညီသော commands topic ပေါ်တွင် ပေါ်လာမည်ဖြစ်သည်။ သီးခြား device တစ်ခုထံ command ပို့လိုပါက device ID တစ်ခုစီဖြင့် အမည်ပေးထားသော topic အများအပြားကို အသုံးပြုနိုင်သည်၊ ဥပမာ `/commands/device1`, `/commands/device2`။ ထိုသို့ပြုလုပ်ပါက device တစ်ခုသည် ၎င်းအတွက်သာ ရည်ရွယ်သော message များကို နားထောင်နိုင်မည်ဖြစ်သည်။
 
-> 💁 ဒီ code ကို [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) folder မှာတွေ့နိုင်ပါတယ်။
+> 💁 ဤ code ကို [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) folder ထဲတွင် ရှာတွေ့နိုင်သည်။
 
-### IoT device မှာ commands ကို handle လုပ်ပါ
+### IoT device ပေါ်ရှိ command များကို ကိုင်တွယ်ပါ
 
-Server ကနေ commands ပို့ပြီးရင် IoT device မှာ code ထည့်ပြီး LED ကို control လုပ်ပါ။
+ယခုအခါ server မှ command များ ပို့နေပြီဖြစ်သောကြောင့် ၎င်းတို့ကို ကိုင်တွယ်ပြီး LED ကို ထိန်းချုပ်ရန် IoT device တွင် code ထည့်နိုင်ပါပြီ။
 
-MQTT broker မှာ commands ကို listen လုပ်ဖို့အောက်ပါ steps တွေကိုလိုက်နာပါ:
+MQTT broker မှ command များကို နားထောင်ရန် သက်ဆိုင်ရာ အောက်ပါအဆင့်ကို လိုက်နာပါ-
 
 * [Arduino - Wio Terminal](wio-terminal-commands.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-commands.md)
+* [တစ်ဘုတ်တည်းသုံး ကွန်ပျူတာ - Raspberry Pi/Virtual IoT device](single-board-computer-commands.md)
 
-Code ကိုရေးပြီး run လုပ်ပြီးရင် light levels ကိုပြောင်းလဲပါ။ Server နဲ့ device ရဲ့ output ကိုကြည့်ပြီး LED ရဲ့ပြောင်းလဲမှုကိုကြည့်ပါ။
+ဤ code ကို ရေးသားပြီး လုပ်ဆောင်နေသည်နှင့် အလင်းရောင်အဆင့်ကို ပြောင်းလဲစမ်းသပ်ကြည့်ပါ။ အလင်းရောင်အဆင့်ကို ပြောင်းလဲစဉ် server နှင့် device မှ output များကို ကြည့်ရှုပြီး LED ကိုလည်း စောင့်ကြည့်ပါ။
 
-### Connectivity ပျောက်ဆုံးမှု
+### ချိတ်ဆက်မှု ပြတ်တောက်ခြင်း
 
-Cloud service က offline ဖြစ်နေတဲ့ IoT device ကို command ပို့ဖို့လိုအပ်တဲ့အခါမှာဘာလုပ်သင့်လဲ? အဖြေက - အခြေအနေအပေါ်မူတည်ပါတယ်။
+အော့ဖ်လိုင်းဖြစ်နေသော IoT device တစ်ခုထံ command ပို့ရန်လိုအပ်ပါက cloud service က ဘာလုပ်သင့်သလဲ။ ထပ်မံ၍ အဖြေမှာ အခြေအနေပေါ် မူတည်သည်။
 
-Command အသစ်က command အဟောင်းကို override လုပ်နိုင်ရင် command အဟောင်းကိုပျောက်ဆုံးသွားနိုင်ပါတယ်။ Cloud service က heating ကိုဖွင့်ဖို့ command ပို့ပြီးနောက် heating ကိုပိတ်ဖို့ command ပို့ရင် heating ကိုဖွင့်ဖို့ command ကိုပျောက်ဆုံးသွားနိုင်ပါတယ်။
+နောက်ဆုံး command က ယခင် command ကို အစားထိုးပါက အရင် command များကို လျစ်လျူရှုနိုင်သည်။ Cloud service က အပူပေးစနစ်ကို ဖွင့်ရန် command ပို့ပြီးနောက် ပိတ်ရန် command ပို့ပါက ဖွင့်ရန် command ကို လျစ်လျူရှုပြီး ပြန်မပို့ဘဲ နေနိုင်သည်။
 
-Commands တွေကို sequence အတိုင်း process လုပ်ဖို့လိုအပ်ရင် connectivity ပြန်ရရှိတဲ့အခါမှာ sequence အတိုင်းပို့ဖို့လိုပါတယ်။
+စက်ရုပ်လက်တံကို အပေါ်သို့ရွှေ့ပြီးနောက် ညှပ်ကို ပိတ်ရန်ကဲ့သို့ command များကို အစဉ်လိုက် စီမံဆောင်ရွက်ရမည်ဆိုပါက ချိတ်ဆက်မှု ပြန်လည်ရရှိသောအခါ ၎င်းတို့ကို အစဉ်လိုက် ပို့ရမည်ဖြစ်သည်။
 
-✅ Device သို့မဟုတ် server code က MQTT မှာ commands တွေကို sequence အတိုင်းပို့ပြီး handle လုပ်ဖို့ဘယ်လို ensure လုပ်နိုင်မလဲ?
+✅ လိုအပ်ပါက MQTT မှတစ်ဆင့် command များကို အစဉ်လိုက် အမြဲပို့ပြီး ကိုင်တွယ်ကြောင်း device သို့မဟုတ် server code က မည်သို့ သေချာစေနိုင်သနည်း။
 
 ---
 
-## 🚀 Challenge
+## 🚀 စိန်ခေါ်မှု
 
-နောက်ဆုံးသုံးခုသော lessons တွေမှာ သင့်အိမ်၊ ကျောင်း သို့မဟုတ်အလုပ်နေရာမှာရှိတဲ့ IoT devices တွေကို list လုပ်ပြီး microcontrollers သို့မဟုတ် single-board computers အပေါ်မူတည်ပြီး sensor နဲ့ actuator တွေကိုအသုံးပြုနည်းကိုစဉ်းစားပါ။
-ဒီစက်ပစ္စည်းတွေကို သုံးပြီး သူတို့ပို့နေတဲ့ သတင်းစကားတွေ၊ သို့မဟုတ် လက်ခံနေတဲ့ သတင်းစကားတွေကို စဉ်းစားကြည့်ပါ။ သူတို့က ဘယ်လို telemetry ပို့နေမလဲ။ သူတို့ ဘယ်လို သတင်းစကားတွေ သို့မဟုတ် အမိန့်တွေ လက်ခံနိုင်မလဲ။ သူတို့ လုံခြုံတယ်လို့ သင်ထင်ပါသလား။
+ပြီးခဲ့သည့် သင်ခန်းစာသုံးခု၏ စိန်ခေါ်မှုမှာ သင့်အိမ်၊ ကျောင်း သို့မဟုတ် လုပ်ငန်းခွင်တွင်ရှိသော IoT device များကို တတ်နိုင်သမျှ စာရင်းပြုစုရန်၊ ၎င်းတို့ကို microcontroller များ သို့မဟုတ် တစ်ဘုတ်တည်းသုံး ကွန်ပျူတာများဖြင့် တည်ဆောက်ထားသလား၊ သို့မဟုတ် နှစ်မျိုးပေါင်းစပ်ထားသလား ဆုံးဖြတ်ရန်နှင့် ၎င်းတို့တွင် မည်သည့် sensor နှင့် actuator များ အသုံးပြုထားသည်ကို စဉ်းစားရန် ဖြစ်သည်။
 
-## မျှဝေပြီးနောက် စစ်ဆေးမေးခွန်း
+ဤ device များအတွက် ၎င်းတို့ ပို့နိုင်သော သို့မဟုတ် လက်ခံနိုင်သော message များကို စဉ်းစားပါ။ ၎င်းတို့က မည်သည့် telemetry ကို ပို့သနည်း။ မည်သည့် message သို့မဟုတ် command များကို လက်ခံနိုင်သနည်း။ ၎င်းတို့သည် လုံခြုံသည်ဟု သင်ထင်ပါသလား။
 
-[မျှဝေပြီးနောက် စစ်ဆေးမေးခွန်း](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
+## သင်ခန်းစာပြီးနောက် ဖြေဆိုရန် မေးခွန်းများ
+
+[သင်ခန်းစာပြီးနောက် ဖြေဆိုရန် မေးခွန်းများ](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
 
 ## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-[MQTT Wikipedia စာမျက်နှာ](https://wikipedia.org/wiki/MQTT) တွင် MQTT အကြောင်း ပိုမိုဖတ်ရှုပါ။
+MQTT အကြောင်းကို [MQTT Wikipedia စာမျက်နှာတွင် ပိုမိုဖတ်ရှုပါ](https://wikipedia.org/wiki/MQTT).
 
-[Mosquitto](https://www.mosquitto.org) ကို သုံးပြီး MQTT broker ကို ကိုယ်တိုင် စမ်းသပ်လုပ်ဆောင်ကြည့်ပါ၊ ထို့နောက် သင့် IoT စက်ပစ္စည်းနှင့် server code မှာ ချိတ်ဆက်ကြည့်ပါ။
+MQTT broker တစ်ခုကို ကိုယ်တိုင် run ကြည့်ရန် [Mosquitto](https://www.mosquitto.org) ကို အသုံးပြုပြီး သင်၏ IoT စက်နှင့် server code မှ ၎င်းထံသို့ ချိတ်ဆက်ပါ။
 
-> 💁 အကြံပြုချက် - Mosquitto က ပုံမှန်အားဖြင့် anonymous connections (username နဲ့ password မလိုဘဲ ချိတ်ဆက်ခြင်း) မခွင့်ပြုဘူး၊ နောက်ထပ် Mosquitto ရှိတဲ့ ကွန်ပျူတာအပြင်ဘက်ကနေ ချိတ်ဆက်တာလည်း မခွင့်ပြုဘူး။
-> ဒီအရာကို [`mosquitto.conf` config file](https://www.mosquitto.org/man/mosquitto-conf-5.html) နဲ့ အောက်ပါအတိုင်း ပြင်ဆင်နိုင်ပါတယ်။
+> 💁 အကြံပြုချက် - ပုံမှန်အားဖြင့် Mosquitto သည် အမည်မဖော်ဘဲ ချိတ်ဆက်မှုများကို ခွင့်မပြုပါ (ဆိုလိုသည်မှာ အသုံးပြုသူအမည်နှင့် စကားဝှက်မပါဘဲ ချိတ်ဆက်ခြင်းဖြစ်သည်)၊ ထို့အပြင် ၎င်းလည်ပတ်နေသော ကွန်ပျူတာပြင်ပမှ ချိတ်ဆက်မှုများကိုလည်း ခွင့်မပြုပါ။
+> အောက်ပါအချက်များပါဝင်သော [`mosquitto.conf` config file](https://www.mosquitto.org/man/mosquitto-conf-5.html) တစ်ခုကို အသုံးပြု၍ ဤပြဿနာကို ဖြေရှင်းနိုင်သည်-
 >
 > ```sh
 > listener 1883 0.0.0.0
 > allow_anonymous true
 > ```
 
-## လုပ်ငန်းတာဝန်
+## တာဝန်ပေးချက်
 
-[MQTT ကို အခြားဆက်သွယ်ရေး ပရိုတိုကောများနှင့် နှိုင်းယှဉ်ပါ](assignment.md)
+[MQTT ကို အခြားဆက်သွယ်ရေး protocol များနှင့် နှိုင်းယှဉ်ပြီး ကွဲပြားချက်များကို ဆွေးနွေးပါ](assignment.md)
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူရင်းဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် ရှုလေ့လာသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှု ဝန်ဆောင်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

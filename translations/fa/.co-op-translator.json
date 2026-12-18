@@ -96,8 +96,8 @@
     "language_code": "fa"
   },
   "1-getting-started/lessons/4-connect-internet/README.md": {
-    "original_hash": "71b5040e0b3472f1c0949c9b55f224c0",
-    "translation_date": "2025-08-25T21:57:31+00:00",
+    "original_hash": "77e0b2d8c1647be8c576ffaf5eb166a8",
+    "translation_date": "2026-12-11T03:39:31+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/README.md",
     "language_code": "fa"
   },
@@ -114,8 +114,8 @@
     "language_code": "fa"
   },
   "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md": {
-    "original_hash": "90fb93446e03c38f3c0e4009c2471906",
-    "translation_date": "2025-08-25T21:59:59+00:00",
+    "original_hash": "9a4bc3820e040b85f0df051270d7f456",
+    "translation_date": "2026-12-11T03:37:34+00:00",
     "source_file": "1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md",
     "language_code": "fa"
   },
@@ -738,8 +738,8 @@
     "language_code": "fa"
   },
   "README.md": {
-    "original_hash": "29027fa73b2c0eec9a3b01a48641c199",
-    "translation_date": "2026-04-24T14:40:53+00:00",
+    "original_hash": "0477287b32fd60fdfda3df752788c0d2",
+    "translation_date": "2026-12-11T03:36:07+00:00",
     "source_file": "README.md",
     "language_code": "fa"
   },
@@ -761,19 +761,6 @@
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "fa"
   },
-  "__translation_failures__": {
-    "README.md": {
-      "original_hash": "a647ad21599afb1c31211b21a6b354b4",
-      "source_file": "README.md",
-      "language_code": "fa",
-      "failure_date": "2026-12-10T01:30:02+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' did not safely preserve protected placeholders (preserved 118 of 118 protected placeholders; first mismatch is @@LINK_DESTINATION_20@@ on source line 22).",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "attributions.md": {
     "original_hash": "4506d33bbda7acc0ab20980172687090",
     "translation_date": "2025-08-25T20:35:35+00:00",
@@ -793,8 +780,8 @@
     "language_code": "fa"
   },
   "docs/troubleshooting.md": {
-    "original_hash": "271dcd720357806934b2f0d94e19410e",
-    "translation_date": "2026-01-05T17:45:53+00:00",
+    "original_hash": "a0442f72716dcaecf6ce14e26619fe5b",
+    "translation_date": "2026-12-11T03:36:57+00:00",
     "source_file": "docs/troubleshooting.md",
     "language_code": "fa"
   },
@@ -811,8 +798,8 @@
     "language_code": "fa"
   },
   "images/README.md": {
-    "original_hash": "50abd54997afa7e7a3fc7019379e49e3",
-    "translation_date": "2025-08-25T20:43:14+00:00",
+    "original_hash": "2c9cb9e67e901e2d1820e5c083f28a26",
+    "translation_date": "2026-12-11T03:37:16+00:00",
     "source_file": "images/README.md",
     "language_code": "fa"
   },
@@ -829,8 +816,8 @@
     "language_code": "fa"
   },
   "quiz-app/README.md": {
-    "original_hash": "2a459ea9177fb0508ca96068ae1009d2",
-    "translation_date": "2025-08-25T23:11:21+00:00",
+    "original_hash": "151ab4bfb7f08e339f424ace2d9bb39d",
+    "translation_date": "2026-12-11T03:36:34+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "fa"
   },

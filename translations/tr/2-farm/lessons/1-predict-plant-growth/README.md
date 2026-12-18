@@ -1,75 +1,213 @@
-# IoT ile Bitki Büyümesini Tahmin Et
+# IoT ile bitki büyümesini tahmin edin
 
-![Bu dersin genel bir sketchnote'u](../../../../../translated_images/tr/lesson-5.42b234299279d263.webp)
+![Bu dersin çizimli notlarla özeti](../../../../../translated_images/tr/lesson-5.42b234299279d263.webp)
 
-> Sketchnote [Nitya Narasimhan](https://github.com/nitya) tarafından hazırlanmıştır. Daha büyük bir versiyon için görsele tıklayın.
+> Çizimli notlar: [Nitya Narasimhan](https://github.com/nitya). Daha büyük sürümünü görmek için görsele tıklayın.
 
-## Ders Öncesi Test
+## Ders öncesi sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
+[Ders öncesi sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Giriş
 
-Bitkilerin büyümesi için belirli şeylere ihtiyaç vardır - su, karbondioksit, besinler, ışık ve ısı. Bu derste, hava sıcaklığını ölçerek bitkilerin büyüme ve olgunlaşma oranlarını nasıl hesaplayacağınızı öğreneceksiniz.
+Bitkilerin büyümek için su, karbondioksit, besin maddeleri, ışık ve ısı gibi belirli şeylere ihtiyacı vardır. Bu derste hava sıcaklığını ölçerek bitkilerin büyüme ve olgunlaşma hızlarını nasıl hesaplayacağınızı öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Dijital tarım](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Tarımda sıcaklık neden önemlidir?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Ortam sıcaklığını ölçme](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Büyüme dereceleri (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Sıcaklık sensörü verilerini kullanarak GDD hesaplama](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Dijital tarım](#digital-agriculture)
+* [Tarımda sıcaklık neden önemlidir?](#why-is-temperature-important-when-farming)
+* [Ortam sıcaklığını ölçme](#measure-ambient-temperature)
+* [Büyüme derece günleri (BDG)](#growing-degree-days)
+* [Sıcaklık sensörü verilerini kullanarak BDG hesaplama](#calculate-gdd-using-temperature-sensor-data)
 
-## Dijital Tarım
+## Dijital tarım
 
-Dijital Tarım, tarımda veri toplama, depolama ve analiz etme yöntemlerini dönüştürmektedir. Şu anda Dünya Ekonomik Forumu tarafından 'Dördüncü Sanayi Devrimi' olarak adlandırılan bir dönemdeyiz ve dijital tarımın yükselişi 'Dördüncü Tarım Devrimi' veya 'Tarım 4.0' olarak adlandırılmaktadır.
+Dijital Tarım, tarımdan veri toplamak, depolamak ve analiz etmek için araçlar kullanarak tarım yapma biçimimizi dönüştürüyor. Şu anda Dünya Ekonomik Forumu'nun 'Dördüncü Sanayi Devrimi' olarak tanımladığı bir dönemdeyiz ve dijital tarımın yükselişi 'Dördüncü Tarım Devrimi' veya 'Tarım 4.0' olarak adlandırılıyor.
 
-> 🎓 Dijital Tarım terimi, 'tarım değer zinciri'ni de içerir, yani çiftlikten sofraya kadar olan tüm süreci kapsar. Bu, gıda taşınırken ve işlenirken ürün kalitesinin izlenmesini, depo ve e-ticaret sistemlerini, hatta traktör kiralama uygulamalarını bile içerir!
+> 🎓 Dijital Tarım terimi, tarladan sofraya kadar olan tüm yolculuk olan 'tarım değer zincirinin' tamamını da kapsar. Ürünler taşınırken ve işlenirken kalitesinin izlenmesini, depo ve e-ticaret sistemlerini, hatta traktör kiralama uygulamalarını içerir!
 
-Bu değişiklikler, çiftçilerin verimi artırmasına, daha az gübre ve pestisit kullanmasına ve suyu daha verimli kullanmasına olanak tanır. Sensörler ve diğer cihazlar, öncelikle daha zengin ülkelerde kullanılsa da, fiyatlarının düşmesiyle birlikte gelişmekte olan ülkelerde de daha erişilebilir hale gelmektedir.
+Bu değişiklikler çiftçilerin verimi artırmasını, daha az gübre ve böcek ilacı kullanmasını ve suyu daha verimli kullanmasını sağlar. Öncelikli olarak daha zengin ülkelerde kullanılsalar da sensörlerin ve diğer cihazların fiyatı yavaş yavaş düşüyor ve gelişmekte olan ülkelerde daha erişilebilir hâle geliyor.
 
-Dijital tarımın sağladığı bazı teknikler şunlardır:
+Dijital tarımın olanak sağladığı bazı teknikler şunlardır:
 
-* Sıcaklık ölçümü - Sıcaklık ölçümü, çiftçilerin bitki büyümesini ve olgunlaşmasını tahmin etmesine olanak tanır.
-* Otomatik sulama - Toprak nemini ölçerek ve toprak çok kuru olduğunda sulama sistemlerini açarak zamanlı sulama yerine daha verimli bir yöntem sunar. Zamanlı sulama, sıcak ve kuru bir dönemde bitkilerin yeterince sulanmamasına veya yağmur sırasında fazla sulanmasına neden olabilir. Çiftçiler, yalnızca toprağın ihtiyaç duyduğu zaman sulama yaparak su kullanımını optimize edebilir.
-* Zararlı kontrolü - Çiftçiler, otomatik robotlar veya dronlar üzerindeki kameraları kullanarak zararlıları kontrol edebilir ve yalnızca ihtiyaç duyulan yerlere pestisit uygulayarak pestisit kullanımını ve yerel su kaynaklarına pestisit akışını azaltabilir.
+* Sıcaklık ölçümü - sıcaklığı ölçmek, çiftçilerin bitki büyümesini ve olgunlaşmasını tahmin etmesini sağlar.
+* Otomatik sulama - toprağın nemini ölçerek, zaman ayarlı sulama yerine toprak fazla kuruduğunda sulama sistemlerini çalıştırma. Zaman ayarlı sulama, sıcak ve kurak bir dönemde ürünlerin yeterince sulanmamasına veya yağmur sırasında fazla sulanmasına yol açabilir. Çiftçiler yalnızca toprağın ihtiyaç duyduğu zaman sulama yaparak su kullanımını en iyi hâle getirebilir.
+* Zararlı kontrolü - çiftçiler zararlıları kontrol etmek için otomatik robotlara veya dronlara kameralar takabilir, ardından yalnızca gerekli yerlerde böcek ilacı uygulayarak kullanılan böcek ilacı miktarını ve yerel su kaynaklarına karışan böcek ilacı akışını azaltabilir.
 
-✅ Araştırma yapın. Tarım verimini artırmak için kullanılan diğer teknikler nelerdir?
+✅ Araştırma yapın. Tarımsal verimi artırmak için başka hangi teknikler kullanılıyor?
 
-> 🎓 'Hassas Tarım' terimi, tarlaları veya tarlaların belirli bölümlerini gözlemleme, ölçme ve bunlara yanıt verme sürecini tanımlar. Bu, su, besin ve zararlı seviyelerini ölçmeyi ve yalnızca bir tarlanın küçük bir bölümünü sulamak gibi doğru yanıtlar vermeyi içerir.
+> 🎓 'Hassas Tarım' terimi, ürünleri tarla bazında, hatta tarlanın belirli bölümlerinde gözlemleme, ölçme ve bunlara göre hareket etme yöntemini tanımlamak için kullanılır. Bu yöntem; su, besin maddesi ve zararlı düzeylerini ölçmeyi ve örneğin tarlanın yalnızca küçük bir bölümünü sulamak gibi, ölçümlere uygun şekilde karşılık vermeyi kapsar.
 
-## Tarımda Sıcaklık Neden Önemlidir?
+## Tarımda sıcaklık neden önemlidir?
 
-Bitkiler hakkında öğrenirken, çoğu öğrenci su, ışık, karbondioksit ve besinlerin gerekliliğini öğrenir. Ancak bitkilerin büyümesi için sıcaklığa da ihtiyaç vardır - bu nedenle bitkiler sıcaklık arttıkça ilkbaharda çiçek açar, kar çiçekleri veya nergisler kısa bir sıcak dönem nedeniyle erken filizlenebilir ve seralar bitkilerin büyümesini hızlandırmada oldukça etkilidir.
+Bitkileri öğrenirken çoğu öğrenciye suyun, ışığın, karbondioksitin (CO<sub>2</sub>) ve besin maddelerinin gerekliliği öğretilir. Bitkilerin büyümek için sıcaklığa da ihtiyacı vardır. Sıcaklık yükseldiği için bitkiler ilkbaharda çiçek açar; kardelenler veya nergisler kısa bir sıcak dönemin ardından erken filizlenebilir ve seralar bitkilerin büyümesini sağlamakta çok başarılıdır.
 
-> 🎓 Seralar ve sıcak evler benzer bir işlev görür, ancak önemli bir farkla. Sıcak evler yapay olarak ısıtılır ve çiftçilerin sıcaklıkları daha hassas bir şekilde kontrol etmelerine olanak tanır, seralar ise güneşe bağlıdır ve genellikle yalnızca ısıyı dışarı atmak için pencereler veya diğer açıklıklarla kontrol edilir.
+> 🎓 Seralar ve ısıtmalı seralar benzer işlev görür, ancak aralarında önemli bir fark vardır. Isıtmalı seralar yapay olarak ısıtılır ve çiftçilerin sıcaklıkları daha hassas biçimde kontrol etmesini sağlar. Seralar ise ısınmak için güneşten yararlanır ve genellikle ısıyı dışarı çıkarmak için yalnızca pencereler veya başka açıklıklar kullanılır.
 
-Bitkilerin büyümesi için günlük ortalama sıcaklıklara dayalı bir taban veya minimum sıcaklık, optimum sıcaklık ve maksimum sıcaklık vardır.
+Bitkilerin günlük ortalama sıcaklıklara bağlı olarak bir taban veya minimum sıcaklığı, optimum sıcaklığı ve maksimum sıcaklığı vardır.
 
-* Taban sıcaklık - Bir bitkinin büyümesi için gereken minimum günlük ortalama sıcaklıktır.
-* Optimum sıcaklık - En fazla büyüme için en iyi günlük ortalama sıcaklıktır.
-* Maksimum sıcaklık - Bir bitkinin dayanabileceği maksimum sıcaklıktır. Bu sıcaklığın üzerinde bitki, suyu korumak ve hayatta kalmak için büyümesini durdurur.
+* Taban sıcaklığı - bir bitkinin büyümesi için gereken minimum günlük ortalama sıcaklıktır.
+* Optimum sıcaklık - en fazla büyümeyi sağlayan en uygun günlük ortalama sıcaklıktır.
+* Maksimum sıcaklık - bir bitkinin dayanabileceği en yüksek sıcaklıktır. Bu sıcaklığın üzerinde bitki, suyu korumak ve hayatta kalmak için büyümesini durdurur.
 
-> 💁 Bunlar, günlük ve gece sıcaklıklarının ortalaması alınarak elde edilen ortalama sıcaklıklardır. Bitkilerin daha verimli fotosentez yapabilmesi ve geceleri enerji tasarrufu yapabilmesi için gündüz ve gece farklı sıcaklıklara ihtiyaçları vardır.
+> 💁 Bunlar, gündüz ve gece sıcaklıklarının ortalaması alınarak hesaplanan ortalama sıcaklıklardır. Bitkilerin daha verimli fotosentez yapması ve geceleri enerji tasarrufu sağlaması için gündüz ve gece farklı sıcaklıklara da ihtiyacı vardır.
 
-Her bitki türünün taban, optimum ve maksimum sıcaklık değerleri farklıdır. Bu nedenle bazı bitkiler sıcak ülkelerde, bazıları ise soğuk ülkelerde daha iyi yetişir.
+Her bitki türünün taban, optimum ve maksimum sıcaklık değerleri farklıdır. Bu nedenle bazı bitkiler sıcak ülkelerde, bazıları ise daha soğuk ülkelerde iyi yetişir.
 
-✅ Araştırma yapın. Bahçenizde, okulunuzda veya yerel parkınızda bulunan herhangi bir bitki için taban sıcaklığını bulabilir misiniz?
+✅ Araştırma yapın. Bahçenizde, okulunuzda veya yerel parkta bulunan bitkiler için taban sıcaklığını bulup bulamayacağınıza bakın.
 
-![Büyüme oranının sıcaklık arttıkça arttığını, ardından sıcaklık çok yükseldiğinde düştüğünü gösteren bir grafik](../../../../../translated_images/tr/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Sıcaklık arttıkça yükselen, sonra sıcaklık çok yükseldiğinde düşen büyüme hızını gösteren bir grafik](../../../../../translated_images/tr/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Yukarıdaki grafik, büyüme oranı ile sıcaklık arasındaki ilişkiyi gösteren bir örnek grafiktir. Taban sıcaklığa kadar büyüme olmaz. Büyüme oranı, optimum sıcaklığa kadar artar, ardından bu zirveye ulaştıktan sonra düşer. 
+Yukarıdaki grafik, sıcaklığa bağlı örnek bir büyüme hızını gösteriyor. Taban sıcaklığına kadar büyüme olmaz. Büyüme hızı optimum sıcaklığa kadar artar, ardından bu zirveye ulaştıktan sonra düşer. Maksimum sıcaklıkta büyüme durur.
 
-Bu grafiğin şekli, bitki türüne göre değişir. Bazılarında optimum sıcaklığın üzerinde daha keskin düşüşler olurken, bazılarında tabandan optima kadar daha yavaş artışlar görülür.
+Bu grafiğin şekli bitki türüne göre değişir. Bazı türlerde optimum sıcaklığın üzerindeki düşüş daha keskindir; bazılarında ise taban sıcaklığından optimum sıcaklığa doğru artış daha yavaştır.
 
-> 💁 Bir çiftçinin en iyi büyümeyi elde edebilmesi için, yetiştirdiği bitkiler için bu üç sıcaklık değerini ve grafiğin şeklini bilmesi gerekir.
+> 💁 Bir çiftçinin en iyi büyümeyi elde edebilmesi için üç sıcaklık değerini bilmesi ve yetiştirdiği bitkilerin grafiklerinin şeklini anlaması gerekir.
 
-Eğer bir çiftçi sıcaklığı kontrol edebiliyorsa, örneğin ticari bir sıcak evde, bitkileri için en uygun sıcaklığı ayarlayabilir. Örneğin, domates yetiştiren bir ticari sıcak evde sıcaklık, gündüz 25°C ve gece 20°C civarında ayarlanır.
+Bir çiftçi, örneğin ticari bir ısıtmalı serada sıcaklığı kontrol edebiliyorsa bitkileri için en uygun koşulları sağlayabilir. Örneğin domates yetiştiren ticari bir ısıtmalı serada, en hızlı büyümeyi sağlamak için sıcaklık gündüz yaklaşık 25°C, gece ise 20°C olarak ayarlanır.
 
-> 🍅 Bu sıcaklıklar, yapay ışıklar, gübreler ve kontrollü CO
-Bu kod, CSV dosyasını açar ve sonuna yeni bir satır ekler. Satır, insan tarafından okunabilir bir formatta biçimlendirilmiş mevcut tarih ve saat ile IoT cihazından alınan sıcaklığı içerir. Veriler, [ISO 8601 formatında](https://wikipedia.org/wiki/ISO_8601) zaman dilimiyle birlikte, ancak mikro saniyeler olmadan saklanır.
+> 🍅 Bu sıcaklıkları yapay ışıklar, gübreler ve kontrollü CO<sub>2</sub> düzeyleriyle birleştiren ticari üreticiler, yıl boyunca bitki yetiştirip hasat edebilir.
 
-1. IoT cihazınızın veri gönderdiğinden emin olarak bu kodu daha önceki gibi çalıştırın. Aynı klasörde `temperature.csv` adlı bir CSV dosyası oluşturulacaktır. Dosyayı görüntülediğinizde tarih/saat ve sıcaklık ölçümlerini göreceksiniz:
+## Ortam sıcaklığını ölçme
+
+Ortam sıcaklığını ölçmek için IoT cihazlarıyla sıcaklık sensörleri kullanılabilir.
+
+### Görev - sıcaklığı ölçme
+
+IoT cihazınızı kullanarak sıcaklıkları izlemek için ilgili kılavuzu izleyin:
+
+* [Arduino - Wio Terminal](wio-terminal-temp.md)
+* [Tek kartlı bilgisayar - Raspberry Pi](pi-temp.md)
+* [Tek kartlı bilgisayar - Sanal cihaz](virtual-device-temp.md)
+
+## Büyüme derece günleri
+
+Büyüme derece günleri (büyüme derece birimleri olarak da bilinir) sıcaklığa dayalı olarak bitki büyümesini ölçmenin bir yoludur. Bir bitkinin yeterli suya, besin maddelerine ve CO<sub>2</sub>sahip olduğu varsayıldığında, büyüme hızını sıcaklık belirler.
+
+Büyüme derece günleri (BDG), bitkinin taban sıcaklığının üzerindeki günlük santigrat cinsinden ortalama sıcaklık olarak hesaplanır. Her bitkinin büyümek, çiçek açmak veya ürün vermek ve olgunlaşmak için belirli bir BDG değerine ihtiyacı vardır. Günlük BDG ne kadar yüksek olursa bitki o kadar hızlı büyür.
+
+> 🇺🇸 Amerikalılar büyüme derece günlerini Fahrenheit kullanarak da hesaplayabilir. 5 BDG<sup>C</sup> (santigrat cinsinden büyüme derece gününe) 9 BDG<sup>F</sup> (Fahrenheit cinsinden büyüme derece gününe).
+
+eşittir. BDG için formülün tamamı biraz karmaşıktır, ancak iyi bir yaklaşık değer olarak sıklıkla kullanılan basitleştirilmiş bir denklem vardır:
+
+![BDG = T maks + T min bölü 2, eksi T taban](../../../../../translated_images/tr/gdd-calculation.79b3660f9c5757aa.webp)
+
+* **BDG** - büyüme derece günlerinin sayısıdır
+* **T<sub>maks</sub>** - günlük maksimum sıcaklığın santigrat derece cinsinden değeridir
+* **T<sub>min</sub>** - günlük minimum sıcaklığın santigrat derece cinsinden değeridir
+* **T<sub>taban</sub>** - bitkinin taban sıcaklığının santigrat derece cinsinden değeridir
+
+> 💁 T<sub>maks</sub> 30°C'nin üzerinde olduğunda veya T<sub>min</sub> T<sub>taban</sub>değerinin altında olduğunda bunu hesaba katan farklı yöntemler vardır, ancak şimdilik bunları göz ardı edeceğiz.
+
+### Örnek - Mısır/Mısır 🌽
+
+Çeşidine bağlı olarak mısır (veya maize) olgunlaşmak için 800 ila 2.700 BDG'ye ve 10°C taban sıcaklığına ihtiyaç duyar.
+
+Taban sıcaklığının üzerindeki ilk günde aşağıdaki sıcaklıklar ölçüldü:
+
+| Ölçüm | Sıcaklık °C |
+| :---------- | :-----: |
+| Maksimum     | 16      |
+| Minimum     | 12      |
+
+Bu sayıları hesaplamamıza yerleştirirsek:
+
+* T<sub>maks</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>taban</sub> = 10
+
+Şu hesaplama elde edilir:
+
+![BDG = 16 + 12 bölü 2, eksi 10; sonuç 4](../../../../../translated_images/tr/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+
+Mısır o gün 4 BDG aldı. Olgunlaşmak için 800 BDG gününe ihtiyaç duyan bir mısır çeşidini varsayarsak, olgunlaşması için 796 BDG daha gerekir.
+
+✅ Araştırma yapın. Bahçenizde, okulunuzda veya yerel parkta bulunan bitkilerin olgunlaşması ya da ürün vermesi için gereken BDG sayısını bulup bulamayacağınıza bakın.
+
+## Sıcaklık sensörü verilerini kullanarak BDG hesaplama
+
+Bitkiler sabit tarihlerde büyümez. Örneğin, bir tohum ekip bitkinin tam 100 gün sonra meyve vereceğini bilemezsiniz. Bunun yerine çiftçi olarak bir bitkinin büyümesinin ne kadar süreceğine dair kabaca bir fikir edinebilir, ardından ürünlerin ne zaman hazır olduğunu görmek için her gün kontrol edebilirsiniz.
+
+Bu durum büyük bir çiftlikte iş gücü üzerinde büyük bir etki yaratır ve çiftçinin beklenmedik biçimde erkenden hazır olan ürünleri kaçırma riskini doğurur. Çiftçi, sıcaklıkları ölçerek bitkinin aldığı BDG'yi hesaplayabilir ve böylece yalnızca olgunlaşma zamanının yaklaştığı dönemlerde kontrol yapabilir.
+
+Bir çiftçi, IoT cihazı kullanarak sıcaklık verilerini toplayıp bitkiler olgunlaşmaya yaklaştığında otomatik olarak bildirim alabilir. Bunun için tipik bir mimaride IoT cihazları sıcaklığı ölçer ve ardından MQTT gibi bir yöntem kullanarak bu telemetri verilerini İnternet üzerinden yayımlar. Sunucu kodu bu verileri dinler ve bir veritabanı gibi bir yere kaydeder. Böylece veriler daha sonra analiz edilebilir; örneğin her gün BDG'yi hesaplayan, o ana kadar her ürün için biriken BDG'yi toplayan ve bitki olgunlaşmaya yaklaştığında uyarı veren bir gece işi çalıştırılabilir.
+
+![Telemetri verileri bir sunucuya gönderilir ve ardından bir veritabanına kaydedilir](../../../../../translated_images/tr/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+
+Sunucu kodu, ek bilgiler ekleyerek verileri zenginleştirebilir. Örneğin IoT cihazı, hangi cihaz olduğunu belirtmek için bir tanımlayıcı yayımlayabilir; sunucu kodu da bunu kullanarak cihazın konumunu ve hangi ürünleri izlediğini bulabilir. Ayrıca bazı IoT cihazlarında doğru zamanı izlemek için gerekli donanım bulunmadığından veya İnternet üzerinden geçerli zamanı okumak için ek kod gerektiğinden, mevcut saat gibi temel veriler de eklenebilir.
+
+✅ Sizce farklı tarlaların sıcaklıkları neden farklı olabilir?
+
+### Görev - sıcaklık bilgilerini yayımlama
+
+IoT cihazınızı kullanarak MQTT üzerinden sıcaklık verilerini yayımlamak ve daha sonra analiz edebilmek için ilgili kılavuzu izleyin:
+
+* [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
+* [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer-temp-publish.md)
+
+### Görev - sıcaklık bilgilerini yakalama ve depolama
+
+IoT cihazı telemetri yayımlamaya başladığında sunucu kodu bu verilere abone olacak ve verileri depolayacak şekilde yazılabilir. Sunucu kodu, verileri bir veritabanına kaydetmek yerine Virgülle Ayrılmış Değerler (CSV) dosyasına kaydedecek. CSV dosyaları verileri metin olarak satırlar hâlinde depolar; her değer virgülle ayrılır ve her kayıt yeni bir satırda yer alır. Verileri dosya olarak kaydetmek için kullanışlı, insanlar tarafından okunabilir ve yaygın biçimde desteklenen bir yöntemdir.
+
+CSV dosyasında iki sütun bulunacak: *date* ve *temperature*. date *date* sütunu, sunucunun mesajı aldığı geçerli tarih ve saat olarak ayarlanır; *temperature* ise telemetri mesajından gelir.
+
+1. Telemetriye abone olacak sunucu kodunu oluşturmak için 4. dersteki adımları tekrarlayın. Komut yayımlamak için kod eklemeniz gerekmez.
+
+    Bunun için izlenecek adımlar şunlardır:
+
+    * Bir Python Sanal Ortamı yapılandırıp etkinleştirme
+
+    * paho-mqtt pip paketini yükleme
+
+    * Telemetri konusuna yayımlanan MQTT mesajlarını dinleyecek kodu yazma
+
+      > ⚠️ Gerekirse telemetri almak üzere bir Python uygulaması oluşturma konusunda [4. dersteki talimatlara başvurabilirsiniz](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+
+    Bu proje için klasöre bir ad verin `temperature-sensor-server`.
+
+1. öğesinin `client_name` bu projeyi yansıttığından emin olun:
+
+    ```cpp
+    client_name = id + 'temperature_sensor_server'
+    ```
+
+1. Mevcut içe aktarma ifadelerinin altına, dosyanın en üstüne aşağıdaki içe aktarma ifadelerini ekleyin:
+
+    ```python
+    from os import path
+    import csv
+    from datetime import datetime
+    ```
+
+    Bu ifadeler; dosyaları okumak için bir kitaplık, CSV dosyalarıyla etkileşim kurmak için bir kitaplık ve tarihler ile saatlerle çalışmaya yardımcı olacak bir kitaplık içe aktarır.
+
+1. Aşağıdaki kodu `handle_telemetry` işlevinden önce ekleyin:
+
+    ```python
+    temperature_file_name = 'temperature.csv'
+    fieldnames = ['date', 'temperature']
+    
+    if not path.exists(temperature_file_name):
+        with open(temperature_file_name, mode='w') as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+            writer.writeheader()
+    ```
+
+    Bu kod, yazılacak dosyanın adı ve CSV dosyasının sütun başlıklarının adları için bazı sabitler tanımlar. CSV dosyasının ilk satırında geleneksel olarak virgülle ayrılmış sütun başlıkları bulunur.
+
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
+
+1. Aşağıdaki kodu `handle_telemetry` işlevinin sonuna ekleyin:
+
+    ```python
+    with open(temperature_file_name, mode='a') as temperature_file:        
+        temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
+        temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
+    ```
+
+    Bu kod CSV dosyasını açar ve sonuna yeni bir satır ekler. Satırda, okunabilir biçimde biçimlendirilmiş geçerli tarih ve saat ile IoT cihazından alınan sıcaklık bulunur. Veriler [ISO 8601 biçiminde](https://wikipedia.org/wiki/ISO_8601) saat dilimiyle, ancak mikrosaniyeler olmadan saklanır.
+
+1. IoT cihazınızın veri gönderdiğinden emin olarak bu kodu öncekiyle aynı şekilde çalıştırın. Adı `temperature.csv` olan bir CSV dosyası aynı klasörde oluşturulur. Dosyayı açarsanız tarih/saatlerini ve sıcaklık ölçümlerini görürsünüz:
 
     ```output
     date,temperature
@@ -78,61 +216,62 @@ Bu kod, CSV dosyasını açar ve sonuna yeni bir satır ekler. Satır, insan tar
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Veri toplamak için bu kodu bir süre çalıştırın. İdeal olarak, GDD hesaplamaları için yeterli veri toplamak adına bunu bir gün boyunca çalıştırmalısınız.
+1. Verileri yakalamak için bu kodu bir süre çalıştırın. GDD hesaplamaları için yeterli veri toplamak amacıyla bunu ideal olarak tam bir gün boyunca çalıştırmalısınız.
 
-    
-> 💁 Sanal IoT Cihazı kullanıyorsanız, rastgele kutucuğunu işaretleyin ve sıcaklık değeri her döndüğünde aynı sıcaklığı almamak için bir aralık belirleyin.
-    ![Rastgele kutucuğunu işaretleyin ve bir aralık belirleyin](../../../../../translated_images/tr/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+    > 💁 Sanal IoT Cihazı kullanıyorsanız, her sıcaklık değeri istendiğinde aynı sıcaklığı almamak için rastgele seçeneğini işaretleyin ve bir aralık belirleyin.
+    ![Rastgele seçeneğini işaretleyin ve bir aralık belirleyin](../../../../../translated_images/tr/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
 
-    > 💁 Bunu bir gün boyunca çalıştırmak istiyorsanız, sunucu kodunuzun çalıştığı bilgisayarın uyku moduna geçmeyeceğinden emin olmalısınız. Bunun için güç ayarlarınızı değiştirebilir veya [bu sistemi aktif tutan Python scripti](https://github.com/jaqsparow/keep-system-active) gibi bir şey çalıştırabilirsiniz.
+    > 💁 Bunu tam bir gün boyunca çalıştırmak istiyorsanız, güç ayarlarını değiştirerek veya şu tür bir şey çalıştırarak sunucu kodunuzun çalıştığı bilgisayarın uyku moduna geçmeyeceğinden emin olmanız gerekir: [bu, sistemi etkin tutan Python betiği](https://github.com/jaqsparow/keep-system-active).
     
 > 💁 Bu kodu [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) klasöründe bulabilirsiniz.
 
-### Görev - Saklanan verileri kullanarak GDD hesaplama
+### Görev - saklanan verileri kullanarak GDD'yi hesaplama
 
-Sunucu sıcaklık verilerini topladıktan sonra, bir bitki için GDD hesaplanabilir.
+Sunucu sıcaklık verilerini kaydettikten sonra bir bitkinin GDD değeri hesaplanabilir.
 
-Bunu manuel olarak yapmak için adımlar:
+Bunu elle yapmak için izlenecek adımlar:
 
-1. Bitki için temel sıcaklığı bulun. Örneğin, çilekler için temel sıcaklık 10°C'dir.
+1. Bitki için taban sıcaklığı bulun. Örneğin, çilekler için taban sıcaklık 10°C'dir.
 
-1. `temperature.csv` dosyasından günün en yüksek ve en düşük sıcaklıklarını bulun.
+1. dosyasından `temperature.csv`, günün en yüksek ve en düşük sıcaklıklarını bulun
 
-1. Daha önce verilen GDD hesaplamasını kullanarak GDD'yi hesaplayın.
+1. GDD'yi hesaplamak için daha önce verilen GDD hesaplamasını kullanın
 
 Örneğin, günün en yüksek sıcaklığı 25°C ve en düşük sıcaklığı 12°C ise:
 
-![GDD = 25 + 12 bölü 2, ardından sonuçtan 10 çıkarılarak 8.5 elde edilir](../../../../../translated_images/tr/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = 25 ile 12'yi toplayıp ikiye bölün; ardından sonuçtan 10 çıkarın. Sonuç 8,5 olur](../../../../../translated_images/tr/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Bu nedenle çilekler **8.5** GDD almıştır. Çileklerin meyve vermesi için yaklaşık 250 GDD'ye ihtiyacı vardır, yani biraz daha zaman var.
+Dolayısıyla çilekler **8.5** GDD almıştır. Çileklerin meyve vermesi için yaklaşık 250 GDD gerekir; yani daha epey zaman var.
 
 ---
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Bitkilerin büyümesi için sadece sıcaklık yeterli değildir. Başka hangi şeylere ihtiyaç vardır?
+Bitkilerin büyümesi için ısıdan fazlası gerekir. Başka nelere ihtiyaç vardır?
 
-Bunlar için, bunları ölçebilecek sensörler var mı? Bu seviyeleri kontrol etmek için aktüatörler ne durumda? Bitki büyümesini optimize etmek için bir veya daha fazla IoT cihazını nasıl bir araya getirirsiniz?
+Bunları ölçebilecek sensörler olup olmadığını araştırın. Bu değerleri kontrol etmek için kullanılabilecek aktüatörler neler olabilir? Bitki büyümesini en iyi duruma getirmek için bir veya daha fazla IoT cihazını nasıl bir araya getirirdiniz?
 
-## Ders Sonrası Test
+## Ders sonrası sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
+[Ders sonrası sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-* [Dijital Tarım Wikipedia sayfasında](https://wikipedia.org/wiki/Digital_agriculture) dijital tarım hakkında daha fazla okuyun. Ayrıca [Hassas Tarım Wikipedia sayfasında](https://wikipedia.org/wiki/Precision_agriculture) hassas tarım hakkında daha fazla bilgi edinin.
-* Tam büyüme derecesi günleri hesaplaması burada verilen basitleştirilmiş olandan daha karmaşıktır. Daha karmaşık denklem ve temel sıcaklığın altındaki sıcaklıklarla nasıl başa çıkılacağı hakkında daha fazla bilgi için [Büyüme Derecesi Günü Wikipedia sayfasını](https://wikipedia.org/wiki/Growing_degree-day) okuyun.
-* Gelecekte yiyecek kıt olabilir, eğer hala aynı tarım yöntemlerini kullanmaya devam edersek. Bu konuda [Geleceğin Yüksek Teknoloji Çiftlikleri YouTube videosunda](https://www.youtube.com/watch?v=KIEOuKD9KX8) yüksek teknoloji tarım teknikleri hakkında daha fazla bilgi edinin.
+* Dijital tarım hakkında daha fazla bilgi için [Dijital Tarım Wikipedia sayfasını](https://wikipedia.org/wiki/Digital_agriculture)okuyun. Ayrıca hassas tarım hakkında daha fazla bilgi için [Hassas Tarım Wikipedia sayfasını](https://wikipedia.org/wiki/Precision_agriculture).
+* Büyüme derece-günlerinin tam hesabı burada verilen basitleştirilmiş hesaptan daha karmaşıktır. Daha karmaşık denklem ve taban sıcaklığının altındaki sıcaklıklarla nasıl başa çıkılacağı hakkında daha fazla bilgi için [Büyüme Derece-Günü Wikipedia sayfasını](https://wikipedia.org/wiki/Growing_degree-day).
+* Çiftçilikte hâlâ aynı yöntemleri kullansak bile gelecekte gıda kıtlığı yaşanabilir. Bu [YouTube'daki Geleceğin Yüksek Teknolojili Çiftlikleri videosunda](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Ödev
 
-[Jupyter Notebook kullanarak GDD verilerini görselleştirin](assignment.md)
+[Jupyter Notebook kullanarak GDD verilerini görselleştirme](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,118 +1,64 @@
 # Kvizi
 
-Ti kvizi so predhodni in zaključni kvizi za učni načrt IoT za začetnike na https://aka.ms/iot-beginners
+To so kvizi pred predavanjem in po njem za [IoT za začetnike](https://aka.ms/iot-beginners). Aplikacija uporablja Vue 3, Vue Router 4 in Vue I18n 11, za razvojne in produkcijske gradnje pa Vite.
+
+Vprašanja za kviz so vključena iz `src/assets/translations`. Pri urejanju vprašanj ohranite njihovo obstoječo obliko JSON; besedilo vprašanj je prikazano kot navadno besedilo, ne kot HTML ali izrazi za prevajanje.
 
 ## Nastavitev projekta
 
-```
-npm install
+Namestite Node.js 22.12 ali novejšo različico iz veje Node 22 oziroma Node 24 ali novejšo. V mapi `quiz-app` namestite točno tiste različice, ki so zapisane v datoteki zaklepa:
+
+```sh
+npm ci
 ```
 
-### Kompilacija in samodejno osveževanje za razvoj
+Zaženite razvojni strežnik in nato odprite URL localhost, izpisan v terminalu:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompilacija in minimizacija za produkcijo
+Razvojni strežnik se veže na `127.0.0.1`. Strežnik naj bo dostopen samo lokalno: ni namenjen produkciji in ne sme biti izpostavljen internetu.
 
-```
+## Gradnja in preverjanje
+
+Zgradite statične produkcijske datoteke v `dist`, nato pa z ESLintom preverite izvorno kodo:
+
+```sh
 npm run build
-```
-
-### Preverjanje kode in odpravljanje napak
-
-```
 npm run lint
 ```
 
-### Prilagoditev konfiguracije
+Če želite lokalno preizkusiti produkcijsko gradnjo, zaženite `npm run preview`. Tako razvojni kot predogledni ukazi so namenjeni samo lokalni uporabi.
 
-Glej [Referenca konfiguracije](https://cli.vuejs.org/config/).
+Regresijski testi v brskalniku pokrivajo vse štiri podprte jezike, odgovore na kviz in dokončanje kviza, navigacijo ter nepodprte vnose za jezik. Ko zgoraj zgradite aplikacijo za kviz, iz korenske mape repozitorija zaženite te ukaze, da namestite odvisnosti za teste in brskalnik, nato pa zaženite teste:
 
-Zasluge: Zahvala za izvirno različico te aplikacije za kvize: https://github.com/arpan45/simple-quiz-vue
-
-
-## Namestitev na Azure
-
-Tukaj je korak-po-korak vodič, ki vam bo pomagal začeti:
-
-1. Forkajte GitHub repozitorij
-Poskrbite, da je koda vaše statične spletne aplikacije v vašem GitHub repozitoriju. Forkajte ta repozitorij.
-
-2. Ustvarite Azure Static Web App
-- Ustvarite [Azure račun](http://azure.microsoft.com)
-- Pojdite na [Azure portal](https://portal.azure.com) 
-- Kliknite na “Create a resource” in poiščite “Static Web App”.
-- Kliknite “Create”.
-
-3. Konfigurirajte Static Web App
-- Osnovno: Naročnina: Izberite svojo Azure naročnino.
-- Skupina virov: Ustvarite novo skupino virov ali uporabite obstoječo.
-- Ime: Dajte ime svoji statični spletni aplikaciji.
-- Regija: Izberite regijo, ki je najbližje vašim uporabnikom.
-
-- #### Podrobnosti o namestitvi:
-- Vir: Izberite “GitHub”.
-- GitHub račun: Avtorizirajte Azure za dostop do vašega GitHub računa.
-- Organizacija: Izberite svojo GitHub organizacijo.
-- Repozitorij: Izberite repozitorij, ki vsebuje vašo statično spletno aplikacijo.
-- Branch: Izberite branch, iz katerega želite namestiti.
-
-- #### Podrobnosti o gradnji:
-- Prednastavitve gradnje: Izberite okvir, na katerem je vaša aplikacija zgrajena (npr. React, Angular, Vue itd.).
-- Lokacija aplikacije: Določite mapo, ki vsebuje kodo vaše aplikacije (npr. / če je v korenu).
-- Lokacija API-ja: Če imate API, določite njegovo lokacijo (neobvezno).
-- Lokacija izhoda: Določite mapo, kjer je generiran izhod gradnje (npr. build ali dist).
-
-4. Pregled in ustvarjanje
-Preglejte svoje nastavitve in kliknite “Create”. Azure bo nastavil potrebne vire in ustvaril GitHub Actions delovni tok v vašem repozitoriju.
-
-5. GitHub Actions delovni tok
-Azure bo samodejno ustvaril GitHub Actions datoteko delovnega toka v vašem repozitoriju (.github/workflows/azure-static-web-apps-<ime>.yml). Ta delovni tok bo upravljal proces gradnje in namestitve.
-
-6. Spremljanje namestitve
-Pojdite na zavihek “Actions” v vašem GitHub repozitoriju.
-Videti bi morali delovni tok v teku. Ta delovni tok bo zgradil in namestil vašo statično spletno aplikacijo na Azure.
-Ko se delovni tok zaključi, bo vaša aplikacija na voljo na dodeljenem Azure URL-ju.
-
-### Primer datoteke delovnega toka
-
-Tukaj je primer, kako bi lahko izgledala datoteka delovnega toka GitHub Actions:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Dodatni viri
-- [Dokumentacija Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Dokumentacija GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+## Objava v Azure
+
+Objavite vsebino mape `quiz-app/dist`, ne izvornega drevesa ali razvojnega strežnika. V [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), povežite svojo razvejitev in uporabite te nastavitve gradnje:
+
+| Nastavitev | Vrednost |
+| --- | --- |
+| Lokacija aplikacije | `quiz-app` |
+| Lokacija API-ja | Pustite prazno |
+| Lokacija izhodnih datotek | `dist` |
+| Node.js | Različica, ki jo podpira `package.json` |
+
+Dovolite, da Azure ustvari potek dela za objavo, in shranite žeton za objavo kot skrivnost GitHub Actions. Žetona nikoli ne vključite v izvorno kodo.
+
+Priložena datoteka `public/staticwebapp.config.json` preusmerja odjemalske poti, kot je `/quiz/1` v `index.html`, tako da osveževanje URL-ja kviza deluje. Druge storitve za gostovanje statičnih vsebin potrebujejo enako nadomestno pot za zgodovino. Za objavo v podmapi nastavite možnost Vite `base` v `vite.config.mjs`; usmerjevalnik to osnovno pot uporabi samodejno.
+
+Zasluge: temelji na [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

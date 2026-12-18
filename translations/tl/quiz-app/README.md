@@ -1,118 +1,64 @@
 # Mga Pagsusulit
 
-Ang mga pagsusulit na ito ay pre- at post-lecture quizzes para sa kurikulum ng IoT for Beginners sa https://aka.ms/iot-beginners
+Ito ang mga pagsusulit bago at pagkatapos ng lektura para sa [IoT for Beginners](https://aka.ms/iot-beginners). Ginagamit ng app ang Vue 3, Vue Router 4 at Vue I18n 11, at Vite para sa development at mga production build.
 
-## Pag-setup ng Proyekto
+Pinagsama-sama ang mga tanong sa pagsusulit mula sa `src/assets/translations`. Panatilihin ang dati nilang JSON format kapag nag-e-edit ng mga tanong; ipinapakita ang teksto ng tanong bilang plain text, hindi bilang HTML o mga expression ng translation message.
 
+## Pagse-set up ng proyekto
+
+I-install ang Node.js 22.12 o mas bago sa linya ng Node 22, o ang Node 24 o mas bago. Mula sa `quiz-app` folder, i-install ang mga eksaktong bersyong nakatala sa lockfile:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Nagko-compile at nagre-reload para sa development
+Simulan ang development server, pagkatapos ay buksan ang URL ng localhost na naka-print sa terminal mo:
 
-```
+```sh
 npm run serve
 ```
 
-### Nagko-compile at nagmi-minify para sa production
+Nakatali ang development server sa `127.0.0.1`. Panatilihin itong lokal: hindi ito production server at hindi ito dapat ilantad sa Internet.
 
-```
+## Pagbuo at pagsusuri
+
+Buuin ang mga static na production file sa `dist`, pagkatapos ay suriin ang source gamit ang ESLint:
+
+```sh
 npm run build
-```
-
-### Nagli-lint at nag-aayos ng mga file
-
-```
 npm run lint
 ```
 
-### I-customize ang configuration
+Para subukan nang lokal ang production build, patakbuhin ang `npm run preview`. Para lamang sa lokal na paggamit ang mga command para sa development at preview.
 
-Tingnan ang [Configuration Reference](https://cli.vuejs.org/config/).
+Saklaw ng mga browser regression test ang lahat ng apat na sinusuportahang lokal, mga sagot sa pagsusulit at pagkumpleto nito, navigation, at mga hindi sinusuportahang input ng lokal. Pagkatapos buuin ang quiz app sa itaas, patakbuhin ang mga command na ito mula sa root ng repository para i-install ang mga dependency at browser na kailangan ng mga test, at pagkatapos ay patakbuhin ang mga test:
 
-Credits: Salamat sa orihinal na bersyon ng app na ito para sa pagsusulit: https://github.com/arpan45/simple-quiz-vue
-
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## Pag-deploy sa Azure
 
-Narito ang isang step-by-step na gabay para makapagsimula:
+I-deploy ang mga laman ng `quiz-app/dist`, hindi ang source tree o development server. Sa [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), ikonekta ang fork mo at gamitin ang mga setting na ito para sa build:
 
-1. I-fork ang isang GitHub Repository  
-Siguraduhing nasa iyong GitHub repository ang static web app code mo. I-fork ang repository na ito.
+| Setting | Halaga |
+| --- | --- |
+| Lokasyon ng app | `quiz-app` |
+| Lokasyon ng API | Iwanang blangko |
+| Lokasyon ng output | `dist` |
+| Node.js | Isang bersyong sinusuportahan ng `package.json` |
 
-2. Gumawa ng Azure Static Web App  
-- Gumawa ng [Azure account](http://azure.microsoft.com)  
-- Pumunta sa [Azure portal](https://portal.azure.com)  
-- I-click ang “Create a resource” at hanapin ang “Static Web App”.  
-- I-click ang “Create”.
+Hayaang buuin ng Azure ang deployment workflow at itago ang deployment token nito bilang GitHub Actions secret. Huwag kailanman ilagay ang token sa source code.
 
-3. I-configure ang Static Web App  
-- Basics: Subscription: Piliin ang iyong Azure subscription.  
-- Resource Group: Gumawa ng bagong resource group o gumamit ng umiiral na.  
-- Name: Magbigay ng pangalan para sa iyong static web app.  
-- Region: Piliin ang rehiyon na pinakamalapit sa iyong mga user.
+Kasamang `public/staticwebapp.config.json` nagre-rewrite ng mga ruta sa client-side gaya ng `/quiz/1` patungong `index.html`, kaya gagana ang pag-refresh ng URL ng quiz. Kailangan din ng ibang static host ang kaparehong history fallback. Para mag-deploy sa ilalim ng subdirectory, itakda ang `base` opsyon sa `vite.config.mjs`; awtomatikong ginagamit ng router ang base na iyon.
 
-- #### Deployment Details:  
-- Source: Piliin ang “GitHub”.  
-- GitHub Account: I-authorize ang Azure na ma-access ang iyong GitHub account.  
-- Organization: Piliin ang iyong GitHub organization.  
-- Repository: Piliin ang repository na naglalaman ng iyong static web app.  
-- Branch: Piliin ang branch na gusto mong i-deploy.
-
-- #### Build Details:  
-- Build Presets: Piliin ang framework na ginamit sa iyong app (hal., React, Angular, Vue, atbp.).  
-- App Location: Tukuyin ang folder na naglalaman ng iyong app code (hal., / kung nasa root ito).  
-- API Location: Kung may API ka, tukuyin ang lokasyon nito (opsyonal).  
-- Output Location: Tukuyin ang folder kung saan nabuo ang build output (hal., build o dist).
-
-4. Review at Create  
-I-review ang iyong mga setting at i-click ang “Create”. Ise-set up ng Azure ang mga kinakailangang resources at gagawa ng GitHub Actions workflow sa iyong repository.
-
-5. GitHub Actions Workflow  
-Awtomatikong gagawa ang Azure ng GitHub Actions workflow file sa iyong repository (.github/workflows/azure-static-web-apps-<name>.yml). Ang workflow na ito ang magha-handle ng build at deployment process.
-
-6. I-monitor ang Deployment  
-Pumunta sa “Actions” tab sa iyong GitHub repository.  
-Makikita mo ang isang workflow na tumatakbo. Ang workflow na ito ang magbuo at magde-deploy ng iyong static web app sa Azure.  
-Kapag natapos na ang workflow, live na ang iyong app sa ibinigay na Azure URL.
-
-### Halimbawa ng Workflow File
-
-Narito ang isang halimbawa ng GitHub Actions workflow file:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Karagdagang Resources  
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+Mga kredito: Batay sa [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

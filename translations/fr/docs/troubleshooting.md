@@ -1,89 +1,117 @@
-# Guide de dépannage pour Raspberry Pi
+# Guide de dépannage du Raspberry Pi
 
-Ce guide fournit des solutions aux problèmes courants rencontrés lors de l'exécution de projets IoT sur des appareils Raspberry Pi.  
-Il est conçu pour les débutants suivant le programme IoT-For-Beginners, mais est également utile pour le développement général sur Pi.
+Ce guide propose des solutions aux problèmes courants rencontrés lors de l’exécution de projets IoT sur des appareils Raspberry Pi.  
+Il est conçu pour les débutants qui suivent le programme IoT-For-Beginners, mais il est également utile pour le développement général sur Pi.
 
 ---
 
-## 1. Erreurs d'installation et de dépendances
+## 1. Erreurs d’installation et de dépendances
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
 Cela se produit lorsque les modules Python requis ne sont pas installés.
 
-**Correction**
+**Solution:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Autorisation refusée lors de l’exécution de scripts
+Souvent dû à l’accès au GPIO, à I2C ou au matériel système sans privilèges élevés.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Solution rapide:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Solution recommandée (évite d’utiliser `sudo` à chaque fois):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI ne fonctionne pas
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Ajouter l’utilisateur au groupe GPIO :
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / périphériques SPI non détectés
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Activer les interfaces :
+   ```bash
+   sudo raspi-config
+   ```
+   → **Options d’interface**
+   
+   → **Activer I2C** / **Activer SPI**
+2. Vérifier si le périphérique I2C apparaît :
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Caméra / Problèmes vidéo
+❗ Caméra non détectée ou qui ne démarre pas
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Activer l’interface de la caméra :
+   ```bash
+   sudo raspi-config
+   ```
+   → **Options d’interface** → **Caméra** → **Activer**
+2. Redémarrer le système :
+   ```bash
+   sudo reboot
+   ```
+3. Vérifier si la caméra est visible :
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Problèmes de connectivité
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Problème                          | Solution                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Connexion SSH refusée           | `sudo raspi-config → Interface Options → SSH` |
+| Appareil introuvable sur le réseau    | Vérifier l’adresse IP avec : `hostname -I`                 |
+| Wi-Fi lent / connexion instable | Privilégier la bande 2,4 GHz, mettre à jour le système d’exploitation                |
+| Impossible d’accéder au Pi sans écran ni clavier     | Ajouter `ssh` fichier à la partition de démarrage              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Problèmes de performances
 
-Close unused applications
+### ❗ Le Raspberry Pi est lent / saccadé
 
-Reduce background services
+Fermer les applications inutilisées
 
-Use Lite OS if no desktop needed
+Réduire les services en arrière-plan
 
-Ensure sufficient power supply (5V/3A or better)
+Utiliser Lite OS si aucun environnement de bureau n’est nécessaire
 
-Check CPU load:
-top
-htop
+S’assurer que l’alimentation est suffisante (5 V/3 A ou plus)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Vérifier le processeur / Charge mémoire:** 
+  ```bash
+  top
+  htop
+  ```
+* **Problèmes de stockage:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un traducteur humain. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

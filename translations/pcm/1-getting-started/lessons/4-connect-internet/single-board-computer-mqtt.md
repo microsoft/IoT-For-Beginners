@@ -1,44 +1,44 @@
-# Control your nightlight for Internet - Virtual IoT Hardware and Raspberry Pi
+# Control your nightlight through the Internet - Virtual IoT Hardware and Raspberry Pi
 
-Di IoT device go need code wey go fit connect wit *test.mosquitto.org* using MQTT to send telemetry values wit di light sensor reading, and receive commands to control di LED.
+Dem need code the IoT device to communicate with *test.mosquitto.org* using MQTT to send telemetry values wey get the light sensor reading, and receive commands to control the LED.
 
-For dis part of di lesson, you go connect your Raspberry Pi or virtual IoT device to one MQTT broker.
+For this part of the lesson, you go connect your Raspberry Pi or virtual IoT device to an MQTT broker.
 
-## Install di MQTT client package
+## Install the MQTT client package
 
-To fit communicate wit di MQTT broker, you go need install one MQTT library pip package either for your Pi, or for your virtual environment if you dey use virtual device.
+To communicate with the MQTT broker, you need to install an MQTT library pip package for your Pi, or inside your virtual environment if na virtual device you dey use.
 
 ### Task
 
-Install di pip package
+Install the pip package
 
-1. Open di nightlight project for VS Code.
+1. Open the nightlight project for VS Code.
 
-1. If you dey use virtual IoT device, make sure say di terminal dey run di virtual environment. If you dey use Raspberry Pi, you no go dey use virtual environment.
+1. If na virtual IoT device you dey use, make sure say terminal dey run the virtual environment. If na Raspberry Pi you dey use, you no go use virtual environment.
 
-1. Run dis command to install di MQTT pip package:
+1. Run this command to install the MQTT pip package:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
-## Code di device
+## Code the device
 
-Di device don ready to code.
+The device don ready for coding.
 
 ### Task
 
-Write di device code.
+Write the device code.
 
-1. Add dis import for di top of di `app.py` file:
+1. Add this import for the top of the `app.py` file:
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    Di `paho.mqtt.client` library go allow your app to communicate wit MQTT.
+    The `paho.mqtt.client` library dey allow your app to communicate through MQTT.
 
-1. Add dis code after di definitions of di light sensor and LED:
+1. Add this code after the definitions for the light sensor and LED:
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ Write di device code.
     client_name = id + 'nightlight_client'
     ```
 
-    Replace `<ID>` wit one unique ID wey go be di name of dis device client, and later for di topics wey dis device dey publish and subscribe to. Di *test.mosquitto.org* broker na public and e dey used by many people, including other students wey dey work on dis assignment. To get unique MQTT client name and topic names go make sure say your code no go clash wit anybody own. You go also need dis ID when you dey create di server code later for dis assignment.
+    Replace `<ID>` with one unique ID wey go serve as this device client name, and later for the topics wey this device dey publish and subscribe to. The *test.mosquitto.org* broker na public one wey plenty people dey use, including other students wey dey do this assignment. If your MQTT client name and topic names dey unique, e go make sure say your code no go clash with anybody else own. You go also need this ID when you dey create the server code later for this assignment.
 
-    > 💁 You fit use one website like [GUIDGen](https://www.guidgen.com) to generate one unique ID.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    Di `client_name` na unique name for dis MQTT client for di broker.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Add dis code below dis new code to create one MQTT client object and connect to di MQTT broker:
+1. Add this code under this new code to create an MQTT client object and connect to the MQTT broker:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Write di device code.
     print("MQTT connected!")
     ```
 
-    Dis code dey create di client object, connect to di public MQTT broker, and e dey start one processing loop wey dey run for background thread dey listen for messages for any subscribed topics.
+    This code dey create the client object using Paho version 2 callback API, with `client_id` set to your unique client name. E dey connect to the public MQTT broker and start processing loop wey dey run for background thread, dey listen for messages on any topics wey e subscribe to. Paho 2 need Python 3.7 or newer; use Python version wey dem still dey support.
 
-1. Run di code di same way wey you run di code from di previous part of di assignment. If you dey use virtual IoT device, make sure say di CounterFit app dey run and di light sensor and LED don dey created for di correct pins.
+1. Run the code the same way wey you run the code for the previous part of the assignment. If na virtual IoT device you dey use, make sure say the CounterFit app dey run and dem don create the light sensor and LED for the correct pins.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,13 +74,13 @@ Write di device code.
     Light level: 0
     ```
 
-> 💁 You fit find dis code for di [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) folder or di [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) folder.
+> 💁 You fit find this code for the [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) folder or for the [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) folder.
 
-😀 You don successfully connect your device to one MQTT broker.
+😀 You don successfully connect your device to an MQTT broker.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automatic translation fit get mistake or no dey 100% correct. Di original docu for di language wey dem write am first na di main correct one. For important information, e go beta make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
