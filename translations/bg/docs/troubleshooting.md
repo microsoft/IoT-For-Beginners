@@ -1,89 +1,117 @@
-# Ръководство за Отстраняване на Проблеми с Raspberry Pi
+# Ръководство за отстраняване на проблеми с Raspberry Pi
 
-Това ръководство предлага решения за често срещани проблеми при работа с IoT проекти на устройства Raspberry Pi.  
-То е предназначено за начинаещи, следващи учебната програма IoT-For-Beginners, но е полезно и за общо разработване с Pi.
+Това ръководство предлага решения на често срещани проблеми при изпълнение на IoT проекти на устройства Raspberry Pi.  
+Предназначено е за начинаещи, които следват учебната програма IoT-For-Beginners, но е полезно и за обща разработка за Pi.
 
 ---
 
-## 1. Грешки при Инсталиране и Зависимости
+## 1. Грешки при инсталиране и зависимости
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
 Това се случва, когато необходимите Python модули не са инсталирани.
 
-**Решение**
+**Решение:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Няма разрешение при изпълнение на скриптове
+Често се дължи на достъп до GPIO, I2C или системния хардуер без повишени привилегии.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Бързо решение:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Препоръчително решение (избягва използването на `sudo` всеки път):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI не работи
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Добавете потребителя към групата GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI устройствата не се откриват
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Активирайте интерфейсите:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Опции за интерфейси**
+   
+   → **Активирайте I2C** / **Активирайте SPI**
+2. Проверете дали устройството I2C се показва:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Камера / Проблеми с видеото
+❗ Камерата не се открива или не успява да се стартира
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Активирайте интерфейса на камерата:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Опции за интерфейси** → **Камера** → **Активирайте**
+2. Рестартирайте системата:
+   ```bash
+   sudo reboot
+   ```
+3. Проверете дали камерата се вижда:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Проблеми със свързването
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Проблем                          | Решение                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH връзката е отказана           | `sudo raspi-config → Interface Options → SSH` |
+| Устройството не се показва в мрежата    | Проверете IP адреса с: `hostname -I`                 |
+| Бавен Wi-Fi / нестабилна връзка | Предпочитайте честотната лента 2,4 GHz, актуализирайте операционната система                |
+| Няма достъп до Pi без графичен интерфейс     | Добавете `ssh` файл в дяла за зареждане              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Проблеми с производителността
 
-Close unused applications
+### ❗ Raspberry Pi работи бавно / засича
 
-Reduce background services
+Затворете неизползваните приложения
 
-Use Lite OS if no desktop needed
+Намалете броя на фоновите услуги
 
-Ensure sufficient power supply (5V/3A or better)
+Използвайте Lite OS, ако не е необходима работна среда
 
-Check CPU load:
-top
-htop
+Осигурете достатъчно захранване (5 V/3 A или повече)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Проверете натоварването на процесора / натоварването на паметта:** 
+  ```bash
+  top
+  htop
+  ```
+* **проблеми с хранилището:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Отказ от отговорност**:  
-Този документ е преведен с помощта на AI услуга за превод [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля, имайте предвид, че автоматизирани преводи могат да съдържат грешки или неточности. Оригиналният документ на неговия език трябва да се счита за авторитетния източник. За критична информация се препоръчва професионален човешки превод. Не носим отговорност за недоразумения или неправилни тълкувания, произтичащи от използването на този превод.
+**Отказ от отговорност**:
+Този документ е преведен с помощта на AI преводачески услуга [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля имайте предвид, че автоматизираните преводи могат да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за каквито и да е недоразумения или неправилни тълкувания, произтичащи от използването на този превод.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

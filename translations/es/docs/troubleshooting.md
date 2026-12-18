@@ -1,89 +1,117 @@
 # Guía de solución de problemas de Raspberry Pi
 
-Esta guía proporciona soluciones a problemas comunes encontrados al ejecutar proyectos IoT en dispositivos Raspberry Pi.  
-Está diseñada para principiantes que siguen el currículo IoT-For-Beginners, pero también es útil para el desarrollo general de Pi.
+Esta guía ofrece soluciones a problemas comunes que se encuentran al ejecutar proyectos de IoT en dispositivos Raspberry Pi.  
+Está diseñada para principiantes que siguen el plan de estudios IoT-For-Beginners, pero también es útil para el desarrollo general en Pi.
 
 ---
 
 ## 1. Errores de instalación y dependencias
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Esto sucede cuando los módulos de Python requeridos no están instalados.
+Esto ocurre cuando los módulos de Python necesarios no están instalados.
 
-**Solución**
+**Solución:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Permiso denegado al ejecutar scripts
+A menudo se debe a que se accede a GPIO, I2C o al hardware del sistema sin privilegios elevados.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Solución rápida:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Solución recomendada (evita tener que usar `sudo` cada vez):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI no funciona
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Añade el usuario al grupo GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / No se detectan los dispositivos SPI
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Activa las interfaces:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Opciones de interfaz**
+   
+   → **Activar I2C** / **Activar SPI**
+2. Comprueba si aparece el dispositivo I2C:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Cámara / Problemas de vídeo
+❗ No se detecta la cámara o no se inicia
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Activa la interfaz de la cámara:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Opciones de interfaz** → **Cámara** → **Activar**
+2. Reinicia el sistema:
+   ```bash
+   sudo reboot
+   ```
+3. Comprueba si la cámara está visible:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Problemas de conectividad
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Problema                          | Solución                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| Se rechaza la conexión SSH           | `sudo raspi-config → Interface Options → SSH` |
+| El dispositivo no aparece en la red    | Comprueba la IP con: `hostname -I`                 |
+| Wi-Fi lento / conexión inestable | Prefiere la banda de 2,4 GHz y actualiza el sistema operativo                |
+| No se puede acceder a la Pi sin monitor ni teclado     | Añade el `ssh` archivo a la partición de arranque              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Problemas de rendimiento
 
-Close unused applications
+### ❗ Raspberry Pi lenta / con retrasos
 
-Reduce background services
+Cierra las aplicaciones que no uses
 
-Use Lite OS if no desktop needed
+Reduce los servicios en segundo plano
 
-Ensure sufficient power supply (5V/3A or better)
+Usa Lite OS si no necesitas un entorno de escritorio
 
-Check CPU load:
-top
-htop
+Asegúrate de que la fuente de alimentación sea suficiente (5 V/3 A o más)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Comprueba la carga de la CPU / y la memoria:** 
+  ```bash
+  top
+  htop
+  ```
+* **Problemas de almacenamiento:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional humana. No nos responsabilizamos de malentendidos o interpretaciones erróneas que puedan derivarse del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

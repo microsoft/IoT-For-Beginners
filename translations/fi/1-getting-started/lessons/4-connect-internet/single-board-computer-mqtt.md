@@ -1,25 +1,25 @@
-# Ohjaa yövaloa Internetin kautta - Virtuaalinen IoT-laitteisto ja Raspberry Pi
+# Ohjaa yövaloa Internetin kautta – virtuaalinen IoT-laitteisto ja Raspberry Pi
 
-IoT-laitteen täytyy olla ohjelmoitu kommunikoimaan *test.mosquitto.org*-palvelimen kanssa käyttäen MQTT-protokollaa, jotta se voi lähettää telemetriatietoja valosensorin lukemista ja vastaanottaa komentoja LED-valon ohjaamiseen.
+IoT-laite on ohjelmoitava viestimään palvelimen *test.mosquitto.org* kanssa MQTT:n avulla: se lähettää telemetria-arvoja valotunnistimen lukemasta ja vastaanottaa komentoja LEDin ohjaamiseen.
 
-Tässä oppitunnin osassa yhdistät Raspberry Pi -laitteesi tai virtuaalisen IoT-laitteesi MQTT-välityspalvelimeen.
+Tässä oppitunnin osassa yhdistät Raspberry Pi -laitteesi tai virtuaalisen IoT-laitteesi MQTT-välittäjään.
 
 ## Asenna MQTT-asiakasohjelman paketti
 
-Jotta voit kommunikoida MQTT-välityspalvelimen kanssa, sinun täytyy asentaa MQTT-kirjaston pip-paketti joko Pi-laitteellesi tai virtuaaliseen ympäristöön, jos käytät virtuaalista laitetta.
+Jotta voit viestiä MQTT-välittäjän kanssa, sinun on asennettava MQTT-kirjaston pip-paketti joko Raspberry Pi -laitteeseesi tai virtuaaliympäristöösi, jos käytät virtuaalista laitetta.
 
 ### Tehtävä
 
 Asenna pip-paketti
 
-1. Avaa yövaloprojekti VS Code -ohjelmassa.
+1. Avaa yövaloprojekti VS Codessa.
 
-1. Jos käytät virtuaalista IoT-laitetta, varmista, että terminaali käyttää virtuaalista ympäristöä. Jos käytät Raspberry Pi -laitetta, et käytä virtuaalista ympäristöä.
+1. Jos käytät virtuaalista IoT-laitetta, varmista, että pääte käyttää virtuaaliympäristöä. Jos käytät Raspberry Pi -laitetta, et käytä virtuaaliympäristöä.
 
-1. Suorita seuraava komento asentaaksesi MQTT-pip-paketin:
+1. Asenna MQTT:n pip-paketti suorittamalla seuraava komento:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
 ## Ohjelmoi laite
@@ -30,15 +30,15 @@ Laite on valmis ohjelmoitavaksi.
 
 Kirjoita laitteen koodi.
 
-1. Lisää seuraava tuonti `app.py`-tiedoston alkuun:
+1. Lisää seuraava import-lauseke tiedoston `app.py` :
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    `paho.mqtt.client`-kirjasto mahdollistaa sovelluksesi kommunikoimisen MQTT:n kautta.
+    Moduuli `paho.mqtt.client` mahdollistaa sovelluksesi viestimisen MQTT:n kautta.
 
-1. Lisää seuraava koodi valosensorin ja LED-valon määrittelyjen jälkeen:
+1. Lisää seuraava koodi valotunnistimen ja LEDin määritysten jälkeen:
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ Kirjoita laitteen koodi.
     client_name = id + 'nightlight_client'
     ```
 
-    Korvaa `<ID>` ainutlaatuisella tunnisteella, jota käytetään tämän laitteen asiakasohjelman nimenä ja myöhemmin aiheissa, joita tämä laite julkaisee ja tilaa. *test.mosquitto.org*-välityspalvelin on julkinen ja sitä käyttää moni, mukaan lukien muut opiskelijat, jotka työskentelevät tämän tehtävän parissa. Ainutlaatuinen MQTT-asiakasohjelman nimi ja aiheiden nimet varmistavat, ettei koodisi aiheuta ristiriitoja muiden kanssa. Tarvitset myös tämän tunnisteen, kun luot palvelinkoodin myöhemmin tässä tehtävässä.
+    Korvaa `<ID>` yksilöllisellä tunnuksella, jota käytetään tämän laitteen asiakasnimenä ja myöhemmin laitteen julkaisujen ja tilausten aiheissa. Välittäjä *test.mosquitto.org* on julkinen, ja sitä käyttävät monet ihmiset, myös muut tätä tehtävää suorittavat opiskelijat. Yksilöllinen MQTT-asiakasnimi ja aiheiden nimet varmistavat, ettei koodisi ole ristiriidassa muiden koodin kanssa. Tarvitset tätä tunnusta myös luodessasi palvelinkoodia myöhemmin tässä tehtävässä.
 
-    > 💁 Voit käyttää verkkosivustoa kuten [GUIDGen](https://www.guidgen.com) luodaksesi ainutlaatuisen tunnisteen.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `client_name` on ainutlaatuinen nimi tälle MQTT-asiakasohjelmalle välityspalvelimessa.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Lisää seuraava koodi tämän uuden koodin alle luodaksesi MQTT-asiakasohjelmaobjektin ja yhdistääksesi MQTT-välityspalvelimeen:
+1. Lisää tämän uuden koodin alle seuraava koodi, joka luo MQTT-asiakasolion ja yhdistää sen MQTT-välittäjään:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Kirjoita laitteen koodi.
     print("MQTT connected!")
     ```
 
-    Tämä koodi luo asiakasobjektin, yhdistää julkiseen MQTT-välityspalvelimeen ja käynnistää käsittelysilmukan, joka pyörii taustasäikeessä kuunnellen viestejä kaikista tilatuista aiheista.
+    Tämä koodi luo asiakasolion käyttäen Pahon version 2 callback-rajapintaa, jolloin `client_id` asetukseksi määritetään yksilöllinen asiakasnimesi. Se yhdistää asiakkaan julkiseen MQTT-välittäjään ja käynnistää taustasäikeessä toimivan käsittelysilmukan, joka kuuntelee viestejä kaikissa aiheissa, joihin on tilattu. Paho 2 vaatii Python 3.7:n tai uudemman version; käytä tällä hetkellä tuettua Python-versiota.
 
-1. Suorita koodi samalla tavalla kuin suoritat koodin edellisessä tehtävän osassa. Jos käytät virtuaalista IoT-laitetta, varmista, että CounterFit-sovellus on käynnissä ja valosensori sekä LED-valo on luotu oikeille pinneille.
+1. Suorita koodi samalla tavalla kuin edellisen tehtävän osan koodi. Jos käytät virtuaalista IoT-laitetta, varmista, että CounterFit-sovellus on käynnissä ja että valotunnistin ja LED on luotu oikeisiin pinneihin.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,11 +74,13 @@ Kirjoita laitteen koodi.
     Light level: 0
     ```
 
-> 💁 Löydät tämän koodin [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device)-kansiosta tai [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) tai kansiosta [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) -kansiosta.
 
-😀 Olet onnistuneesti yhdistänyt laitteesi MQTT-välityspalvelimeen.
+😀 Laitteesi on nyt yhdistetty MQTT-välittäjään.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

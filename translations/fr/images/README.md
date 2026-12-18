@@ -1,10 +1,14 @@
 # Images
 
-Les images dans le dossier [icons](../../../images/icons) proviennent de [Noun Project](https://thenounproject.com) et nécessitent une attribution. Chaque image indique l'attribution requise. Ces images doivent être utilisées pour tout diagramme qui en a besoin afin de maintenir une cohérence visuelle.
+Certains schémas utilisent des icônes du [Noun Project](https://thenounproject.com). Leurs créateurs et les crédits sont répertoriés dans [Attributions des images](../attributions.md). Il n’y a pas de répertoire distinct `icons` dans ce dépôt ; utilisez le fichier existant [Diagrams.sketch](../../../images/Diagrams.sketch) comme document de référence pour obtenir des images cohérentes, et conservez les crédits requis lorsque vous réutilisez une icône.
 
-Le fichier [Diagrams.sketch](../../../images/Diagrams.sketch) est un document [Sketch](https://www.sketch.com) contenant tous les diagrammes utilisés dans les leçons et projets. Si vous participez à une traduction, veuillez également traduire ces éléments en copiant et en mettant à jour le document, ou en fournissant une liste des mots à traduire sous forme d'une issue sur GitHub.
+Le [Diagrams.sketch](../../../images/Diagrams.sketch) est un fichier [Sketch](https://www.sketch.com) contenant tous les schémas utilisés dans les leçons et les projets. Si vous participez à une traduction, veuillez également traduire ces schémas, soit en copiant et en mettant à jour le document, soit en fournissant la liste des mots à traduire dans un problème GitHub.
 
-Le reste des images est utilisé tout au long des leçons et projets.
+Les autres images sont utilisées dans les leçons et les projets.
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

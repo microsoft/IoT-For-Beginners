@@ -1,119 +1,64 @@
 # Kuiz
 
-Kuiz-kuiz ini adalah kuiz sebelum dan selepas kuliah untuk kurikulum IoT untuk Pemula di https://aka.ms/iot-beginners
+Ini ialah kuiz sebelum dan selepas kuliah untuk [IoT for Beginners](https://aka.ms/iot-beginners). Aplikasi ini menggunakan Vue 3, Vue Router 4 dan Vue I18n 11, dengan Vite untuk pembangunan dan binaan produksi.
 
-## Tetapan Projek
+Soalan kuiz digabungkan daripada `src/assets/translations`. Kekalkan format JSON sedia ada semasa mengedit soalan; teks soalan dipaparkan sebagai teks biasa, bukan HTML atau ungkapan mesej terjemahan.
 
+## Persediaan projek
+
+Pasang Node.js 22.12 atau yang lebih baharu dalam siri Node 22, atau Node 24 atau yang lebih baharu. Dari folder `quiz-app` , pasang versi tepat yang direkodkan dalam fail kunci:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompilasi dan muat semula secara langsung untuk pembangunan
+Mulakan pelayan pembangunan, kemudian buka URL localhost yang dipaparkan dalam terminal anda:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompilasi dan kecilkan untuk pengeluaran
+Pelayan pembangunan terikat pada `127.0.0.1`. Pastikan ia setempat: ini bukan pelayan produksi dan tidak sepatutnya didedahkan kepada Internet.
 
-```
+## Bina dan semak
+
+Bina fail produksi statik dalam `dist`, kemudian semak kod sumber dengan ESLint:
+
+```sh
 npm run build
-```
-
-### Lakukan lint dan perbaiki fail
-
-```
 npm run lint
 ```
 
-### Sesuaikan konfigurasi
+Untuk mencuba binaan produksi secara setempat, jalankan `npm run preview`. Kedua-dua arahan pembangunan dan pratonton hanya untuk kegunaan setempat.
 
-Lihat [Rujukan Konfigurasi](https://cli.vuejs.org/config/).
+Ujian regresi pelayar meliputi keempat-empat lokal yang disokong, jawapan dan penyelesaian kuiz, navigasi serta input lokal yang tidak disokong. Selepas membina aplikasi kuiz di atas, jalankan arahan ini dari akar repositori untuk memasang kebergantungan dan pelayar ujian, kemudian jalankan ujian:
 
-Kredit: Terima kasih kepada versi asal aplikasi kuiz ini: https://github.com/arpan45/simple-quiz-vue
-
-
-## Melancarkan ke Azure
-
-Berikut adalah panduan langkah demi langkah untuk membantu anda bermula:
-
-1. Fork Repositori GitHub  
-Pastikan kod aplikasi web statik anda berada dalam repositori GitHub anda. Fork repositori ini.
-
-2. Cipta Aplikasi Web Statik Azure  
-- Cipta akaun [Azure](http://azure.microsoft.com)  
-- Pergi ke [portal Azure](https://portal.azure.com)  
-- Klik “Create a resource” dan cari “Static Web App”.  
-- Klik “Create”.  
-
-3. Konfigurasikan Aplikasi Web Statik  
-- Asas:  
-  - Langganan: Pilih langganan Azure anda.  
-  - Kumpulan Sumber: Cipta kumpulan sumber baru atau gunakan yang sedia ada.  
-  - Nama: Berikan nama untuk aplikasi web statik anda.  
-  - Wilayah: Pilih wilayah yang paling dekat dengan pengguna anda.  
-
-- #### Butiran Penghantaran:  
-  - Sumber: Pilih “GitHub”.  
-  - Akaun GitHub: Benarkan Azure mengakses akaun GitHub anda.  
-  - Organisasi: Pilih organisasi GitHub anda.  
-  - Repositori: Pilih repositori yang mengandungi aplikasi web statik anda.  
-  - Cawangan: Pilih cawangan yang anda ingin gunakan untuk penghantaran.  
-
-- #### Butiran Binaan:  
-  - Preset Binaan: Pilih rangka kerja yang digunakan oleh aplikasi anda (contohnya, React, Angular, Vue, dll.).  
-  - Lokasi Aplikasi: Nyatakan folder yang mengandungi kod aplikasi anda (contohnya, / jika berada di root).  
-  - Lokasi API: Jika anda mempunyai API, nyatakan lokasinya (pilihan).  
-  - Lokasi Output: Nyatakan folder di mana output binaan dihasilkan (contohnya, build atau dist).  
-
-4. Semak dan Cipta  
-Semak tetapan anda dan klik “Create”. Azure akan menyediakan sumber yang diperlukan dan mencipta fail aliran kerja GitHub Actions dalam repositori anda.
-
-5. Aliran Kerja GitHub Actions  
-Azure akan secara automatik mencipta fail aliran kerja GitHub Actions dalam repositori anda (.github/workflows/azure-static-web-apps-<name>.yml). Fail ini akan mengendalikan proses binaan dan penghantaran.
-
-6. Pantau Penghantaran  
-Pergi ke tab “Actions” dalam repositori GitHub anda.  
-Anda sepatutnya melihat aliran kerja sedang berjalan. Aliran kerja ini akan membina dan menghantar aplikasi web statik anda ke Azure.  
-Setelah aliran kerja selesai, aplikasi anda akan tersedia secara langsung di URL Azure yang disediakan.
-
-### Contoh Fail Aliran Kerja
-
-Berikut adalah contoh bagaimana fail aliran kerja GitHub Actions mungkin kelihatan:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Sumber Tambahan
-- [Dokumentasi Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Dokumentasi GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Melaksanakan ke Azure
+
+Laksanakan kandungan `quiz-app/dist`, bukan pepohon sumber atau pelayan pembangunan. Dalam [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), sambungkan fork anda dan gunakan tetapan binaan ini:
+
+| Tetapan | Nilai |
+| --- | --- |
+| Lokasi aplikasi | `quiz-app` |
+| Lokasi API | Biarkan kosong |
+| Lokasi output | `dist` |
+| Node.js | Versi yang disokong oleh `package.json` |
+
+Biarkan Azure menjana aliran kerja pelaksanaan dan simpan token pelaksanaannya sebagai rahsia GitHub Actions. Jangan sekali-kali meletakkan token itu dalam kod sumber.
+
+Fail `public/staticwebapp.config.json` yang disertakan menghala semula laluan sisi klien seperti `/quiz/1` kepada `index.html`, supaya memuat semula URL kuiz berfungsi. Hos statik lain memerlukan sandaran sejarah yang sama. Untuk melaksanakan di bawah subdirektori, tetapkan pilihan Vite `base` dalam `vite.config.mjs`; penghala menggunakan asas itu secara automatik.
+
+Penghargaan: Berdasarkan [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

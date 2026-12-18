@@ -1,42 +1,42 @@
-# Contrôlez votre veilleuse via Internet - Matériel IoT virtuel et Raspberry Pi
+# Contrôler votre veilleuse sur Internet - Matériel IoT virtuel et Raspberry Pi
 
-L'appareil IoT doit être programmé pour communiquer avec *test.mosquitto.org* en utilisant MQTT afin d'envoyer des valeurs de télémétrie avec la lecture du capteur de lumière, et recevoir des commandes pour contrôler la LED.
+L’appareil IoT doit être programmé pour communiquer avec *test.mosquitto.org* à l’aide de MQTT, afin d’envoyer des valeurs de télémétrie correspondant à la mesure du capteur de lumière et de recevoir des commandes pour contrôler la LED.
 
-Dans cette partie de la leçon, vous allez connecter votre Raspberry Pi ou appareil IoT virtuel à un broker MQTT.
+Dans cette partie du cours, vous allez connecter votre Raspberry Pi ou votre appareil IoT virtuel à un broker MQTT.
 
-## Installer le package client MQTT
+## Installer le paquet client MQTT
 
-Pour communiquer avec le broker MQTT, vous devez installer une bibliothèque MQTT via un package pip, soit sur votre Pi, soit dans votre environnement virtuel si vous utilisez un appareil virtuel.
+Pour communiquer avec le broker MQTT, vous devez installer un paquet de bibliothèque MQTT avec pip, soit sur votre Pi, soit dans votre environnement virtuel si vous utilisez un appareil virtuel.
 
 ### Tâche
 
-Installez le package pip
+Installer le paquet pip
 
 1. Ouvrez le projet de veilleuse dans VS Code.
 
-1. Si vous utilisez un appareil IoT virtuel, assurez-vous que le terminal exécute l'environnement virtuel. Si vous utilisez un Raspberry Pi, vous n'utiliserez pas d'environnement virtuel.
+1. Si vous utilisez un appareil IoT virtuel, assurez-vous que le terminal utilise l’environnement virtuel. Si vous utilisez un Raspberry Pi, vous n’utiliserez pas d’environnement virtuel.
 
-1. Exécutez la commande suivante pour installer le package pip MQTT :
+1. Exécutez la commande suivante pour installer le paquet pip MQTT :
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
-## Programmer l'appareil
+## Programmer l’appareil
 
-L'appareil est prêt à être programmé.
+L’appareil est prêt à être programmé.
 
 ### Tâche
 
-Écrivez le code de l'appareil.
+Écrivez le code de l’appareil.
 
-1. Ajoutez l'import suivant en haut du fichier `app.py` :
+1. Ajoutez l’importation suivante au début du `app.py` fichier :
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    La bibliothèque `paho.mqtt.client` permet à votre application de communiquer via MQTT.
+    La `paho.mqtt.client` bibliothèque permet à votre application de communiquer via MQTT.
 
 1. Ajoutez le code suivant après les définitions du capteur de lumière et de la LED :
 
@@ -46,16 +46,16 @@ L'appareil est prêt à être programmé.
     client_name = id + 'nightlight_client'
     ```
 
-    Remplacez `<ID>` par un identifiant unique qui sera utilisé comme nom de ce client appareil, et plus tard pour les topics que cet appareil publie et auxquels il s'abonne. Le broker *test.mosquitto.org* est public et utilisé par de nombreuses personnes, y compris d'autres étudiants travaillant sur cet exercice. Avoir un nom de client MQTT et des noms de topics uniques garantit que votre code ne sera pas en conflit avec celui des autres. Vous aurez également besoin de cet identifiant lorsque vous créerez le code serveur plus tard dans cet exercice.
+    Remplacez `<ID>` par un ID unique qui servira de nom au client de cet appareil, puis aux sujets auxquels l’appareil publiera et auxquels il s’abonnera. Le broker *test.mosquitto.org* est public et utilisé par de nombreuses personnes, notamment d’autres élèves qui réalisent cet exercice. L’utilisation d’un nom de client MQTT et de noms de sujets uniques garantit que votre code n’entrera pas en conflit avec celui des autres. Vous aurez également besoin de cet ID pour créer le code du serveur plus loin dans cet exercice.
 
-    > 💁 Vous pouvez utiliser un site web comme [GUIDGen](https://www.guidgen.com) pour générer un identifiant unique.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    Le `client_name` est un nom unique pour ce client MQTT sur le broker.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Ajoutez le code suivant sous ce nouveau code pour créer un objet client MQTT et se connecter au broker MQTT :
+1. Ajoutez le code suivant sous ce nouveau code afin de créer un objet client MQTT et de le connecter au broker MQTT :
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ L'appareil est prêt à être programmé.
     print("MQTT connected!")
     ```
 
-    Ce code crée l'objet client, se connecte au broker MQTT public, et démarre une boucle de traitement qui s'exécute dans un thread en arrière-plan, écoutant les messages sur tous les topics abonnés.
+    Ce code crée l’objet client à l’aide de l’API de rappel de Paho version 2, avec `client_id` défini sur le nom unique de votre client. Il se connecte au broker MQTT public et démarre une boucle de traitement qui s’exécute dans un thread d’arrière-plan et écoute les messages sur tous les sujets auxquels l’appareil est abonné. Paho 2 nécessite Python 3.7 ou une version ultérieure ; utilisez une version de Python actuellement prise en charge.
 
-1. Exécutez le code de la même manière que vous avez exécuté le code de la partie précédente de l'exercice. Si vous utilisez un appareil IoT virtuel, assurez-vous que l'application CounterFit est en cours d'exécution et que le capteur de lumière et la LED ont été créés sur les broches correctes.
+1. Exécutez le code de la même manière que vous l’avez fait dans la partie précédente de l’exercice. Si vous utilisez un appareil IoT virtuel, assurez-vous que l’application CounterFit est en cours d’exécution et que le capteur de lumière et la LED ont été créés sur les bonnes broches.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,9 +74,13 @@ L'appareil est prêt à être programmé.
     Light level: 0
     ```
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) ou le dossier [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi).
+> 💁 Vous trouverez ce code dans le dossier [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) ou dans le dossier [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Vous avez connecté avec succès votre appareil à un broker MQTT.
+😀 Vous avez connecté votre appareil à un broker MQTT avec succès.
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

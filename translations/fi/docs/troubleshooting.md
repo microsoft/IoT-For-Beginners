@@ -1,89 +1,117 @@
-# Raspberry Pi Vianetsintäopas
+# Raspberry Pi -vianmääritysopas
 
-Tämä opas tarjoaa ratkaisuja yleisiin ongelmiin, joita esiintyy IoT-projekteja ajettaessa Raspberry Pi -laitteilla.  
-Se on suunnattu aloittelijoille, jotka seuraavat IoT-For-Beginners-kurssia, mutta on hyödyllinen myös yleiseen Pi-kehitykseen.
+Tämä opas tarjoaa ratkaisuja yleisiin ongelmiin, joita esiintyy IoT-projekteja suoritettaessa Raspberry Pi -laitteilla.  
+Se on suunniteltu IoT-For-Beginners-opetusohjelmaa seuraaville aloittelijoille, mutta siitä on hyötyä myös yleisessä Pi-kehityksessä.
 
 ---
 
 ## 1. Asennus- ja riippuvuusvirheet
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Tämä tapahtuu, kun tarvittavia Python-moduuleja ei ole asennettu.
+Näin käy, kun tarvittavia Python-moduuleja ei ole asennettu.
 
-**Korjaus**
+**Korjaus:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Käyttö estetty komentosarjoja suoritettaessa
+Syynä on usein GPIO:n, I2C:n tai järjestelmälaitteiston käyttäminen ilman korotettuja käyttöoikeuksia.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Nopea korjaus:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Suositeltu korjaus (välttää `sudo` joka kerta):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI ei toimi
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Lisää käyttäjä GPIO-ryhmään:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI-laitteita ei tunnisteta
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Ota rajapinnat käyttöön:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Rajapinta-asetukset**
+   
+   → **Ota I2C käyttöön** / **Ota SPI käyttöön**
+2. Tarkista, näkyykö I2C-laite:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Video-ongelmat
+❗ Kameraa ei tunnisteta tai se ei käynnisty
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Ota kamerarajapinta käyttöön:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Rajapinta-asetukset** → **Kamera** → **Ota käyttöön**
+2. Käynnistä järjestelmä uudelleen:
+   ```bash
+   sudo reboot
+   ```
+3. Tarkista, näkyykö kamera:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / Yhteysongelmat
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Ongelma                          | Korjaus                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH-yhteys estetty           | `sudo raspi-config → Interface Options → SSH` |
+| Laitetta ei näy verkossa    | Tarkista IP-osoite komennolla: `hostname -I`                 |
+| Hidas Wi-Fi / epävakaa yhteys | Suosi 2,4 GHz:n taajuusaluetta ja päivitä käyttöjärjestelmä                |
+| Pi:tä ei voi käyttää ilman näyttöä     | Lisää `ssh` tiedosto käynnistysosioon              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Suorituskykyongelmat
 
-Close unused applications
+### ❗ Raspberry Pi toimii hitaasti / nykivä
 
-Reduce background services
+Sulje käyttämättömät sovellukset
 
-Use Lite OS if no desktop needed
+Vähennä taustapalveluita
 
-Ensure sufficient power supply (5V/3A or better)
+Käytä Lite-käyttöjärjestelmää, jos työpöytää ei tarvita
 
-Check CPU load:
-top
-htop
+Varmista, että virtalähde on riittävä (5 V/3 A tai enemmän)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **Tarkista suorittimen / ja muistin kuormitus:** 
+  ```bash
+  top
+  htop
+  ```
+* **Tallennusongelmat:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen omalla kielellä on virallinen lähde. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa mahdollisista väärinymmärryksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

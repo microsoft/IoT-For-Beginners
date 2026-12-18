@@ -1,89 +1,117 @@
-# ரச்பெரி பை பிரச்சனைகளுக்கான வழிகாட்டி
+# Raspberry Pi பிழைத்திருத்த வழிகாட்டி
 
-இந்த வழிகாட்டி ரச்பெரி பை சாதனங்களில் ஐஓடி திட்டங்களை இயக்கும் போது ஏற்படும் பொதுவான பிரச்சனைகள் மற்றும் அவற்றுக்கான தீர்வுகளை வழங்குகிறது.  
-இது ஐஓடி-பிக்னர்ஸ் பாடத்திட்டத்தை பின்பற்றும் ஆரம்ப நிலை பயனாளர்களுக்காக வடிவமைக்கப்பட்டது, ஆனால் பொதுவான பை வளர்ச்சிக்கு கூட பயனுள்ளதாக உள்ளது.
+இந்த வழிகாட்டி Raspberry Pi சாதனங்களில் IoT திட்டங்களை இயக்கும்போது ஏற்படும் பொதுவான சிக்கல்களுக்கான தீர்வுகளை வழங்குகிறது.  
+இது IoT-For-Beginners பாடத்திட்டத்தைப் பின்பற்றும் தொடக்கநிலையாளர்களுக்காக வடிவமைக்கப்பட்டுள்ளது; பொதுவான Pi மேம்பாட்டிற்கும் இது பயனுள்ளதாகும்.
 
 ---
 
-## 1. நிறுவல் மற்றும் சார்பு பிழைகள்
+## 1. நிறுவல் மற்றும் சார்பு தொகுப்பு பிழைகள்
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-தேவைப்படும் பைத்தான் தொகுதிகள் நிறுவப்படாத போது இது ஏற்படுகிறது.
+தேவையான Python தொகுதிகள் நிறுவப்படாதபோது இது நிகழ்கிறது.
 
-**தீர்வு**
+**தீர்வு:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ஸ்கிரிப்டுகளை இயக்கும்போது அனுமதி மறுக்கப்பட்டது
+GPIO, I2C அல்லது கணினி வன்பொருளை உயர்ந்த சலுகைகள் இன்றி அணுகுவதால் இது பெரும்பாலும் ஏற்படுகிறது.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**விரைவான தீர்வு:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**பரிந்துரைக்கப்படும் தீர்வு (பயன்படுத்துவதைத் தவிர்க்கிறது `sudo` ஒவ்வொரு முறையும்):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI செயல்படவில்லை
+
+### ❗ `RuntimeError: No access to GPIO`
+
+பயனரை GPIO குழுவில் சேர்க்கவும்:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI சாதனங்கள் கண்டறியப்படவில்லை
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. இடைமுகங்களை இயக்கவும்:
+   ```bash
+   sudo raspi-config
+   ```
+   → **இடைமுக விருப்பங்கள்**
+   
+   → **I2C-ஐ இயக்கவும்** / **SPI-ஐ இயக்கவும்**
+2. I2C சாதனம் தோன்றுகிறதா எனச் சரிபார்க்கவும்:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. கேமரா / வீடியோ சிக்கல்கள்
+❗ கேமரா கண்டறியப்படவில்லை அல்லது தொடங்கவில்லை
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. கேமரா இடைமுகத்தை இயக்கவும்:
+   ```bash
+   sudo raspi-config
+   ```
+   → **இடைமுக விருப்பங்கள்** → **கேமரா** → **இயக்கு**
+2. கணினியை மறுதொடக்கம் செய்யவும்:
+   ```bash
+   sudo reboot
+   ```
+3. கேமரா தெரிவதைக் சரிபார்க்கவும்:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / இணைப்புச் சிக்கல்கள்
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| சிக்கல்                          | தீர்வு                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH இணைப்பு மறுக்கப்பட்டது           | `sudo raspi-config → Interface Options → SSH` |
+| சாதனம் பிணையத்தில் தெரியவில்லை    | இதைக் கொண்டு IP முகவரியைச் சரிபார்க்கவும்: `hostname -I`                 |
+| மெதுவான Wi-Fi / நிலையற்ற இணைப்பு | 2.4 GHz அலைவரிசையைப் பயன்படுத்தவும், OS-ஐப் புதுப்பிக்கவும்                |
+| திரையில்லா முறையில் Pi-ஐ அணுக முடியவில்லை     | சேர்க்கவும் `ssh` கோப்பை boot பகிர்வில்              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. செயல்திறன் சிக்கல்கள்
 
-Close unused applications
+### ❗ Raspberry Pi மெதுவாக இயங்குகிறது / தாமதமாகச் செயல்படுகிறது
 
-Reduce background services
+பயன்படுத்தாத பயன்பாடுகளை மூடவும்
 
-Use Lite OS if no desktop needed
+பின்னணி சேவைகளைக் குறைக்கவும்
 
-Ensure sufficient power supply (5V/3A or better)
+டெஸ்க்டாப் தேவையில்லை என்றால் Lite OS-ஐப் பயன்படுத்தவும்
 
-Check CPU load:
-top
-htop
+போதுமான மின்சாரம் வழங்கப்படுவதை உறுதிசெய்யவும் (5V/3A அல்லது அதற்கு மேல்)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU பயன்பாட்டைச் சரிபார்க்கவும் / நினைவகப் பயன்பாடு:** 
+  ```bash
+  top
+  htop
+  ```
+* **சேமிப்பகச் சிக்கல்கள்:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**பாதுகாப்புத்தகவல்**:  
-இந்தக் கடிதம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்கு முயன்றாலும், தானாக நடைபெறும் மொழிபெயர்ப்பில் பிழைகள் அல்லது தவறான தகவல்கள் இருக்க வாய்ப்பு உள்ளது என்பதை கவனிக்கவும். தாய்மொழியில் உள்ள மூலக் கடிதத்தையே அதிகாரப்பூர்வமான ஆதாரமாக கருதவேண்டும். முக்கியமான தகவலுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பை பரிந்துரைக்கிறோம். இந்த மொழிபெயர்ப்பின் பயன்பாட்டால் ஏற்படும் ஏதாவது தவறறிதல்கள் அல்லது புரிதல்தவறுகளுக்கு நாங்கள் பொறுப்பல்ல அல்ல.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

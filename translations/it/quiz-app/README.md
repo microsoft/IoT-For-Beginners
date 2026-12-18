@@ -1,117 +1,64 @@
 # Quiz
 
-Questi quiz sono i quiz pre e post-lezione per il curriculum IoT for Beginners disponibile su https://aka.ms/iot-beginners
+Questi sono i quiz pre e post lezione per [IoT for Beginners](https://aka.ms/iot-beginners). L'app usa Vue 3, Vue Router 4 e Vue I18n 11, con Vite per le build di sviluppo e produzione.
+
+Le domande dei quiz sono raccolte in `src/assets/translations`. Quando modifichi le domande, mantieni il formato JSON esistente; il testo delle domande viene visualizzato come testo normale, non come HTML o espressioni di messaggi di traduzione.
 
 ## Configurazione del progetto
 
-```
-npm install
+Installa Node.js 22.12 o versioni successive della linea Node 22, oppure Node 24 o versioni successive. Dalla `quiz-app` cartella, installa le versioni esatte indicate nel file di lock:
+
+```sh
+npm ci
 ```
 
-### Compilazione e ricaricamento automatico per lo sviluppo
+Avvia il server di sviluppo, quindi apri l'URL localhost visualizzato nel terminale:
 
-```
+```sh
 npm run serve
 ```
 
-### Compilazione e minimizzazione per la produzione
+Il server di sviluppo è in ascolto su `127.0.0.1`. Usalo solo in locale: non è un server di produzione e non deve essere esposto a Internet.
 
-```
+## Build e verifiche
+
+Crea i file statici di produzione in `dist`, quindi controlla il codice sorgente con ESLint:
+
+```sh
 npm run build
-```
-
-### Analisi e correzione dei file
-
-```
 npm run lint
 ```
 
-### Personalizza la configurazione
+Per provare localmente la build di produzione, esegui `npm run preview`. Sia i comandi di sviluppo sia quelli di anteprima sono solo per uso locale.
 
-Consulta [Riferimento alla configurazione](https://cli.vuejs.org/config/).
+I test di regressione del browser coprono tutte e quattro le lingue supportate, le risposte e il completamento dei quiz, la navigazione e gli input di lingua non supportati. Dopo aver compilato l'app dei quiz descritta sopra, esegui questi comandi dalla radice del repository per installare le dipendenze e il browser necessari per i test, quindi avvia i test:
 
-Crediti: Grazie alla versione originale di questa app per quiz: https://github.com/arpan45/simple-quiz-vue
-
-
-## Distribuzione su Azure
-
-Ecco una guida passo-passo per aiutarti a iniziare:
-
-1. Fork del repository GitHub  
-Assicurati che il codice della tua app web statica sia nel tuo repository GitHub. Fai un fork di questo repository.
-
-2. Crea un'app web statica su Azure  
-- Crea un [account Azure](http://azure.microsoft.com)  
-- Vai al [portale Azure](https://portal.azure.com)  
-- Clicca su "Crea una risorsa" e cerca "App Web Statica".  
-- Clicca su "Crea".  
-
-3. Configura l'app web statica  
-- **Informazioni di base**:  
-  - **Sottoscrizione**: Seleziona la tua sottoscrizione Azure.  
-  - **Gruppo di risorse**: Crea un nuovo gruppo di risorse o utilizza uno esistente.  
-  - **Nome**: Fornisci un nome per la tua app web statica.  
-  - **Regione**: Scegli la regione più vicina ai tuoi utenti.  
-
-- #### Dettagli di distribuzione:  
-  - **Origine**: Seleziona "GitHub".  
-  - **Account GitHub**: Autorizza Azure ad accedere al tuo account GitHub.  
-  - **Organizzazione**: Seleziona la tua organizzazione GitHub.  
-  - **Repository**: Scegli il repository che contiene la tua app web statica.  
-  - **Branch**: Seleziona il branch da cui vuoi distribuire.  
-
-- #### Dettagli di build:  
-  - **Preset di build**: Scegli il framework con cui è costruita la tua app (es. React, Angular, Vue, ecc.).  
-  - **Posizione dell'app**: Specifica la cartella che contiene il codice della tua app (es. / se si trova nella radice).  
-  - **Posizione dell'API**: Se hai un'API, specifica la sua posizione (opzionale).  
-  - **Posizione dell'output**: Specifica la cartella in cui viene generato l'output della build (es. build o dist).  
-
-4. Rivedi e crea  
-Rivedi le tue impostazioni e clicca su "Crea". Azure configurerà le risorse necessarie e creerà un workflow GitHub Actions nel tuo repository.
-
-5. Workflow GitHub Actions  
-Azure creerà automaticamente un file di workflow GitHub Actions nel tuo repository (.github/workflows/azure-static-web-apps-<name>.yml). Questo workflow gestirà il processo di build e distribuzione.
-
-6. Monitora la distribuzione  
-Vai alla scheda "Actions" nel tuo repository GitHub.  
-Dovresti vedere un workflow in esecuzione. Questo workflow costruirà e distribuirà la tua app web statica su Azure.  
-Una volta completato il workflow, la tua app sarà online all'URL fornito da Azure.
-
-### Esempio di file Workflow
-
-Ecco un esempio di come potrebbe apparire il file di workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
 ```
 
-### Risorse aggiuntive  
-- [Documentazione Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentazione GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+## Distribuzione in Azure
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+Distribuisci il contenuto di `quiz-app/dist`, non l'albero dei sorgenti né il server di sviluppo. In [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), collega il tuo fork e usa queste impostazioni di build:
+
+| Impostazione | Valore |
+| --- | --- |
+| Percorso dell'app | `quiz-app` |
+| Percorso API | Lascia vuoto |
+| Percorso di output | `dist` |
+| Node.js | Una versione supportata da `package.json` |
+
+Lascia che Azure generi il flusso di lavoro di distribuzione e memorizzi il token di distribuzione come secret di GitHub Actions. Non inserire mai il token nel codice sorgente.
+
+Il file `public/staticwebapp.config.json` riscrive le route lato client, come `/quiz/1` in `index.html`, così è possibile aggiornare una pagina del quiz senza errori. Gli altri host statici richiedono lo stesso fallback della cronologia. Per distribuire in una sottocartella, imposta l'opzione `base` in `vite.config.mjs`; il router usa automaticamente questa base.
+
+Crediti: basato su [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

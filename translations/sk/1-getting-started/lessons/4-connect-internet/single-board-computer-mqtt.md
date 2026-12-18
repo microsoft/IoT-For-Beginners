@@ -1,25 +1,25 @@
-# Ovládajte svoje nočné svetlo cez internet - Virtuálny IoT hardvér a Raspberry Pi
+# Ovládajte nočné svetlo cez internet – virtuálny hardvér IoT a Raspberry Pi
 
-IoT zariadenie musí byť naprogramované tak, aby komunikovalo s *test.mosquitto.org* pomocou MQTT na odosielanie telemetrických hodnôt zo snímača svetla a prijímanie príkazov na ovládanie LED diódy.
+Zariadenie IoT treba naprogramovať tak, aby komunikovalo so serverom *test.mosquitto.org* pomocou MQTT na odosielanie telemetrických hodnôt s údajmi zo svetelného senzora a prijímanie príkazov na ovládanie LED diódy.
 
-V tejto časti lekcie pripojíte svoj Raspberry Pi alebo virtuálne IoT zariadenie k MQTT brokerovi.
+V tejto časti lekcie pripojíte Raspberry Pi alebo virtuálne zariadenie IoT k sprostredkovateľovi MQTT.
 
-## Inštalácia balíka MQTT klienta
+## Inštalácia balíka klienta MQTT
 
-Na komunikáciu s MQTT brokerom je potrebné nainštalovať knižnicu MQTT cez pip, buď na vašom Raspberry Pi, alebo vo virtuálnom prostredí, ak používate virtuálne zariadenie.
+Ak chcete komunikovať so sprostredkovateľom MQTT, musíte nainštalovať knižnicu MQTT ako balík pip buď do svojho Pi, alebo do virtuálneho prostredia, ak používate virtuálne zariadenie.
 
 ### Úloha
 
-Nainštalujte pip balík
+Nainštalujte balík pip
 
 1. Otvorte projekt nočného svetla vo VS Code.
 
-1. Ak používate virtuálne IoT zariadenie, uistite sa, že terminál beží vo virtuálnom prostredí. Ak používate Raspberry Pi, virtuálne prostredie používať nebudete.
+1. Ak používate virtuálne zariadenie IoT, uistite sa, že terminál používa virtuálne prostredie. Ak používate Raspberry Pi, virtuálne prostredie používať nebudete.
 
-1. Spustite nasledujúci príkaz na inštaláciu MQTT pip balíka:
+1. Spustite nasledujúci príkaz na inštaláciu balíka MQTT pip:
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
 ## Naprogramujte zariadenie
@@ -28,9 +28,9 @@ Zariadenie je pripravené na programovanie.
 
 ### Úloha
 
-Napíšte kód pre zariadenie.
+Napíšte kód zariadenia.
 
-1. Pridajte nasledujúci import na začiatok súboru `app.py`:
+1. Pridajte nasledujúci import na začiatok súboru `app.py` súboru:
 
     ```python
     import paho.mqtt.client as mqtt
@@ -38,7 +38,7 @@ Napíšte kód pre zariadenie.
 
     Knižnica `paho.mqtt.client` umožňuje vašej aplikácii komunikovať cez MQTT.
 
-1. Pridajte nasledujúci kód za definície snímača svetla a LED diódy:
+1. Pridajte nasledujúci kód za definície svetelného senzora a LED diódy:
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ Napíšte kód pre zariadenie.
     client_name = id + 'nightlight_client'
     ```
 
-    Nahraďte `<ID>` jedinečným ID, ktoré bude použité ako názov tohto klienta zariadenia a neskôr pre témy, ktoré toto zariadenie publikuje a odoberá. Broker *test.mosquitto.org* je verejný a používa ho veľa ľudí, vrátane iných študentov pracujúcich na tejto úlohe. Použitie jedinečného názvu MQTT klienta a názvov tém zabezpečí, že váš kód nebude kolidovať s kódom niekoho iného. Toto ID budete potrebovať aj pri vytváraní serverového kódu neskôr v tejto úlohe.
+    Nahraďte `<ID>` jedinečným ID, ktoré sa použije ako názov klienta tohto zariadenia a neskôr aj pre témy, do ktorých toto zariadenie publikuje a odoberá ich. Sprostredkovateľ *test.mosquitto.org* je verejný a používa ho veľa ľudí vrátane ďalších študentov, ktorí pracujú na tomto zadaní. Jedinečný názov klienta MQTT a názvy tém zabezpečia, že váš kód nebude kolidovať s kódom nikoho iného. Toto ID budete potrebovať aj pri vytváraní kódu servera v neskoršej časti tohto zadania.
 
-    > 💁 Môžete použiť webovú stránku ako [GUIDGen](https://www.guidgen.com) na vygenerovanie jedinečného ID.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `client_name` je jedinečný názov pre tohto MQTT klienta na brokeri.
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Pridajte nasledujúci kód pod tento nový kód na vytvorenie objektu MQTT klienta a pripojenie k MQTT brokerovi:
+1. Pridajte pod tento nový kód nasledujúci kód, ktorý vytvorí objekt klienta MQTT a pripojí sa k sprostredkovateľovi MQTT:
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ Napíšte kód pre zariadenie.
     print("MQTT connected!")
     ```
 
-    Tento kód vytvára objekt klienta, pripája sa k verejnému MQTT brokerovi a spúšťa spracovávaciu slučku, ktorá beží na pozadí v samostatnom vlákne a počúva správy na všetkých odoberaných témach.
+    Tento kód vytvorí objekt klienta pomocou rozhrania API spätných volaní verzie 2 knižnice Paho, pričom parameter `client_id` je nastavený na váš jedinečný názov klienta. Pripojí sa k verejnému sprostredkovateľovi MQTT a spustí spracovateľskú slučku, ktorá beží vo vlákne na pozadí a počúva správy vo všetkých odoberaných témach. Paho 2 vyžaduje Python 3.7 alebo novší; použite aktuálne podporovanú verziu Pythonu.
 
-1. Spustite kód rovnakým spôsobom, ako ste spustili kód z predchádzajúcej časti úlohy. Ak používate virtuálne IoT zariadenie, uistite sa, že aplikácia CounterFit beží a že snímač svetla a LED dióda boli vytvorené na správnych pinoch.
+1. Spustite kód rovnako ako kód z predchádzajúcej časti zadania. Ak používate virtuálne zariadenie IoT, uistite sa, že aplikácia CounterFit je spustená a svetelný senzor aj LED dióda sú vytvorené na správnych pinoch.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,11 +74,13 @@ Napíšte kód pre zariadenie.
     Light level: 0
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) alebo v priečinku [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi).
+> 💁 Tento kód nájdete v priečinku [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) alebo v priečinku [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Úspešne ste pripojili svoje zariadenie k MQTT brokerovi.
+😀 Úspešne ste pripojili svoje zariadenie k sprostredkovateľovi MQTT.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

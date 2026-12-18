@@ -1,44 +1,44 @@
-# インターネットでナイトライトを制御する - 仮想IoTハードウェアとRaspberry Pi
+# インターネット経由でナイトライトを制御する - 仮想IoTハードウェアとRaspberry Pi
 
-IoTデバイスは、MQTTを使用して*test.mosquitto.org*と通信し、光センサーの読み取り値を含むテレメトリ値を送信し、LEDを制御するコマンドを受信するようにコード化する必要があります。
+IoTデバイスは、 *test.mosquitto.org* を使用してMQTTで通信し、光センサーの読み取り値をテレメトリ値として送信するとともに、LEDを制御するコマンドを受信する必要があります。
 
-このレッスンのこの部分では、Raspberry Piまたは仮想IoTデバイスをMQTTブローカーに接続します。
+このレッスンでは、Raspberry Piまたは仮想IoTデバイスをMQTTブローカーに接続します。
 
 ## MQTTクライアントパッケージをインストールする
 
-MQTTブローカーと通信するために、Pi上または仮想デバイスを使用している場合は仮想環境内でMQTTライブラリのpipパッケージをインストールする必要があります。
+MQTTブローカーと通信するには、Pi上、または仮想デバイスを使用している場合は仮想環境に、MQTTライブラリのpipパッケージをインストールする必要があります。
 
 ### タスク
 
 pipパッケージをインストールする
 
-1. VS Codeでナイトライトプロジェクトを開きます。
+1. VS Codeでナイトライトのプロジェクトを開きます。
 
-1. 仮想IoTデバイスを使用している場合は、ターミナルが仮想環境を実行していることを確認してください。Raspberry Piを使用している場合は仮想環境を使用しません。
+1. 仮想IoTデバイスを使用している場合は、ターミナルで仮想環境が実行されていることを確認します。Raspberry Piを使用している場合は、仮想環境は使用しません。
 
-1. 次のコマンドを実行してMQTTのpipパッケージをインストールします:
+1. 次のコマンドを実行して、MQTTのpipパッケージをインストールします。
 
     ```sh
-    pip3 install paho-mqtt
+    pip3 install "paho-mqtt>=2.1,<3"
     ```
 
-## デバイスをコード化する
+## デバイスのコードを作成する
 
-デバイスのコード化準備が整いました。
+デバイスのコードを作成する準備ができました。
 
 ### タスク
 
-デバイスコードを書く
+デバイスのコードを記述します。
 
-1. `app.py`ファイルの先頭に次のインポートを追加します:
+1. 次のインポート文を `app.py` ファイルの先頭に追加します。
 
     ```python
     import paho.mqtt.client as mqtt
     ```
 
-    `paho.mqtt.client`ライブラリは、アプリがMQTTを介して通信することを可能にします。
+    この `paho.mqtt.client` ライブラリを使うと、アプリでMQTT通信ができます。
 
-1. 光センサーとLEDの定義の後に次のコードを追加します:
+1. 光センサーとLEDの定義の後に、次のコードを追加します。
 
     ```python
     id = '<ID>'
@@ -46,16 +46,16 @@ pipパッケージをインストールする
     client_name = id + 'nightlight_client'
     ```
 
-    `<ID>`を、このデバイスクライアントの名前として使用されるユニークなIDに置き換えてください。このIDは後で、このデバイスが公開および購読するトピックにも使用されます。*test.mosquitto.org*ブローカーは公開されており、多くの人々、特にこの課題に取り組んでいる他の学生によって使用されています。ユニークなMQTTクライアント名とトピック名を持つことで、コードが他の人と衝突することを防ぎます。このIDは後でサーバーコードを作成する際にも必要になります。
+    次の値 `<ID>` を、このデバイスのクライアント名として使用する一意のIDに置き換えます。このIDは、後でこのデバイスがパブリッシュおよびサブスクライブするトピックにも使用します。 *test.mosquitto.org* ブローカーは公開されており、この課題に取り組んでいる他の学生を含む多くの人が使用しています。一意のMQTTクライアント名とトピック名を使うことで、他の人のコードと競合しないようにできます。この課題の後半でサーバーコードを作成するときにも、このIDが必要になります。
 
-    > 💁 [GUIDGen](https://www.guidgen.com)のようなウェブサイトを使用してユニークなIDを生成することができます。
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `client_name`は、このMQTTクライアントのブローカー上でのユニークな名前です。
+    The `client_name` is a unique name for this MQTT client on the broker.
 
-1. 次のコードをこの新しいコードの下に追加して、MQTTクライアントオブジェクトを作成し、MQTTブローカーに接続します:
+1. この新しいコードの下に次のコードを追加して、MQTTクライアントオブジェクトを作成し、MQTTブローカーに接続します。
 
     ```python
-    mqtt_client = mqtt.Client(client_name)
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
     mqtt_client.connect('test.mosquitto.org')
     
     mqtt_client.loop_start()
@@ -63,9 +63,9 @@ pipパッケージをインストールする
     print("MQTT connected!")
     ```
 
-    このコードはクライアントオブジェクトを作成し、公開MQTTブローカーに接続し、バックグラウンドスレッドで実行される処理ループを開始して、購読しているトピックのメッセージをリスニングします。
+    このコードは、Pahoのバージョン2コールバックAPIを使用してクライアントオブジェクトを作成し、 `client_id` に一意のクライアント名を設定します。公開MQTTブローカーに接続し、バックグラウンドスレッドで実行される処理ループを開始して、サブスクライブしているトピックのメッセージを待ち受けます。Paho 2にはPython 3.7以降が必要です。現在サポートされているPythonのバージョンを使用してください。
 
-1. 前の課題のコードを実行したのと同じ方法でコードを実行します。仮想IoTデバイスを使用している場合は、CounterFitアプリが実行されており、光センサーとLEDが正しいピンに作成されていることを確認してください。
+1. 課題の前のパートのコードを実行したときと同じ方法で、このコードを実行します。仮想IoTデバイスを使用している場合は、CounterFitアプリが実行中で、光センサーとLEDが正しいピンに作成されていることを確認してください。
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,9 +74,13 @@ pipパッケージをインストールする
     Light level: 0
     ```
 
-> 💁 このコードは[code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device)フォルダーまたは[code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi)フォルダーにあります。
+> このコードは、 [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) フォルダー、または [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) フォルダーにあります。
 
-😀 デバイスをMQTTブローカーに正常に接続しました。
+😀 デバイスをMQTTブローカーに正常に接続できました。
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確さが含まれる可能性があります。元の言語で記載された原文が正式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤訳について、当社は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
-# Raspberry Pi Fehlerbehebungsanleitung
+# Leitfaden zur Fehlerbehebung bei Raspberry Pi
 
-Dieser Leitfaden bietet Lösungen für häufig auftretende Probleme bei der Ausführung von IoT-Projekten auf Raspberry Pi Geräten.  
-Er ist für Anfänger des IoT-For-Beginners Curriculums gedacht, ist aber auch für die allgemeine Pi-Entwicklung nützlich.
+Dieser Leitfaden bietet Lösungen für häufige Probleme beim Ausführen von IoT-Projekten auf Raspberry-Pi-Geräten.  
+Er richtet sich an Anfänger, die dem Lehrplan IoT-For-Beginners folgen, eignet sich aber auch für die allgemeine Entwicklung mit dem Pi.
 
 ---
 
-## 1. Installations- & Abhängigkeitsfehler
+## 1. Installations- und Abhängigkeitsfehler
 
-### ❗ `ModuleNotFoundError: Kein Modul namens 'xyz'`
-Dies tritt auf, wenn erforderliche Python-Module nicht installiert sind.
+### ❗ `ModuleNotFoundError: No module named 'xyz'`
+Dies geschieht, wenn erforderliche Python-Module nicht installiert sind.
 
-**Lösung**
+**Lösung:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ Beim Ausführen von Skripten wird der Zugriff verweigert
+Wird häufig dadurch verursacht, dass ohne erhöhte Berechtigungen auf GPIO, I2C oder Systemhardware zugegriffen wird.
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**Schnelle Lösung:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**Empfohlene Lösung (vermeidet die Verwendung von `sudo` jedes Mal):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI funktioniert nicht
+
+### ❗ `RuntimeError: No access to GPIO`
+
+Benutzer zur GPIO-Gruppe hinzufügen:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ I2C / SPI-Geräte werden nicht erkannt
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. Schnittstellen aktivieren:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Schnittstellenoptionen**
+   
+   → **I2C aktivieren** / **SPI aktivieren**
+2. Prüfen, ob das I2C-Gerät angezeigt wird:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. Kamera / Videoprobleme
+❗ Kamera wird nicht erkannt oder lässt sich nicht starten
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. Kameraschnittstelle aktivieren:
+   ```bash
+   sudo raspi-config
+   ```
+   → **Schnittstellenoptionen** → **Kamera** → **Aktivieren**
+2. System neu starten:
+   ```bash
+   sudo reboot
+   ```
+3. Prüfen, ob die Kamera sichtbar ist:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. WLAN / SSH / Verbindungsprobleme
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| Problem                          | Lösung                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| SSH-Verbindung abgelehnt           | `sudo raspi-config → Interface Options → SSH` |
+| Gerät wird im Netzwerk nicht angezeigt    | IP-Adresse prüfen mit: `hostname -I`                 |
+| Langsames WLAN / instabile Verbindung | 2,4-GHz-Band bevorzugen, Betriebssystem aktualisieren                |
+| Pi kann nicht ohne Bildschirm aufgerufen werden     | Füge die `ssh` Datei zur Boot-Partition hinzu              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. Leistungsprobleme
 
-Close unused applications
+### ❗ Raspberry Pi läuft langsam / ruckelig
 
-Reduce background services
+Nicht verwendete Anwendungen schließen
 
-Use Lite OS if no desktop needed
+Hintergrunddienste reduzieren
 
-Ensure sufficient power supply (5V/3A or better)
+Lite OS verwenden, wenn keine Desktop-Umgebung benötigt wird
 
-Check CPU load:
-top
-htop
+Für eine ausreichende Stromversorgung sorgen (5 V/3 A oder mehr)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **CPU-Auslastung prüfen / Speicherauslastung:** 
+  ```bash
+  top
+  htop
+  ```
+* **Speicherprobleme:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir um Genauigkeit bemüht sind, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache ist als maßgebliche Quelle zu betrachten. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die durch die Nutzung dieser Übersetzung entstehen.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,89 +1,117 @@
-# Raspberry Pi Troubleshooting Guide
+# คู่มือแก้ไขปัญหา Raspberry Pi
 
-This guide provides solutions to common issues encountered while running IoT projects on Raspberry Pi devices.  
-It is designed for beginners following the IoT-For-Beginners curriculum, but is also useful for general Pi development.
+คู่มือนี้ให้แนวทางแก้ไขปัญหาทั่วไปที่พบขณะใช้งานโปรเจกต์ IoT บนอุปกรณ์ Raspberry Pi  
+ออกแบบมาสำหรับผู้เริ่มต้นที่เรียนตามหลักสูตร IoT-For-Beginners แต่ยังมีประโยชน์สำหรับการพัฒนา Pi ทั่วไปด้วย
 
 ---
 
-## 1. Installation & Dependency Errors
+## 1. ข้อผิดพลาดในการติดตั้งและการพึ่งพา
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-เหตุการณ์นี้เกิดขึ้นเมื่อโมดูล Python ที่จำเป็นไม่ได้ถูกติดตั้ง
+ปัญหานี้เกิดขึ้นเมื่อไม่ได้ติดตั้งโมดูล Python ที่จำเป็น
 
-**แก้ไข**
+**วิธีแก้ไข:**
 ```bash
 pip3 install <module_name>
+```
 
- Permission denied when running scripts
+### ❗ ถูกปฏิเสธการอนุญาตเมื่อเรียกใช้สคริปต์
+มักเกิดจากการเข้าถึง GPIO, I2C หรือฮาร์ดแวร์ระบบโดยไม่มีสิทธิ์ระดับสูง
 
-Often caused by accessing GPIO, I2C or system hardware without elevated privileges.
-Quick fix:
+**วิธีแก้ไขด่วน:**
+```bash
 sudo python3 script.py
+```
 
-Recommended fix (no sudo needed every time):
-sudo usermod -aG gpio,i2c,spi $USER
+**วิธีแก้ไขที่แนะนำ (หลีกเลี่ยงการใช้ `sudo` ทุกครั้ง):**
+```bash
+sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
+```
 
-2. GPIO / I2C / SPI Not Working
-❗ RuntimeError: No access to GPIO
+---
 
-Add user to GPIO group:
-sudo usermod -aG gpio $USER
+## 2. GPIO / I2C / SPI ไม่ทำงาน
+
+### ❗ `RuntimeError: No access to GPIO`
+
+เพิ่มผู้ใช้ลงในกลุ่ม GPIO:
+```bash
+sudo usermod -aG gpio \$USER
 sudo reboot
+```
 
-❗ I2C / SPI devices not detected
+❗ อุปกรณ์ I2C / ไม่พบอุปกรณ์ SPI
 
-Enable interfaces:
-sudo raspi-config
-→ Interface Options
-→ Enable I2C / Enable SPI
+1. เปิดใช้งานอินเทอร์เฟซ:
+   ```bash
+   sudo raspi-config
+   ```
+   → **ตัวเลือกอินเทอร์เฟซ**
+   
+   → **เปิดใช้งาน I2C** / **เปิดใช้งาน SPI**
+2. ตรวจสอบว่าอุปกรณ์ I2C ปรากฏขึ้นหรือไม่:
+   ```bash
+   i2cdetect -y 1
+   ```
 
-Check if I2C device appears:
-i2cdetect -y 1
+---
 
-3. Camera / Video Issues
-❗ Camera not detected or fails to start
+## 3. ปัญหา / เกี่ยวกับกล้องและวิดีโอ
+❗ ตรวจไม่พบกล้องหรือกล้องไม่เริ่มทำงาน
 
-Enable camera interface:
-sudo raspi-config
-→ Interface Options → Camera → Enable
-sudo reboot
+1. เปิดใช้งานอินเทอร์เฟซกล้อง:
+   ```bash
+   sudo raspi-config
+   ```
+   → **ตัวเลือกอินเทอร์เฟซ** → **กล้อง** → **เปิดใช้งาน**
+2. รีบูตระบบ:
+   ```bash
+   sudo reboot
+   ```
+3. ตรวจสอบว่ามองเห็นกล้องหรือไม่:
+   ```bash
+   vcgencmd get_camera
+   ```
 
-Check if camera is visible:
-vcgencmd get_camera
+4. Wi-Fi / SSH / ปัญหาการเชื่อมต่อ
 
-4. Wi-Fi / SSH / Connectivity Problems
-| Problem                          | Fix                                           |
+| ปัญหา                          | วิธีแก้ไข                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH connection refused           | `sudo raspi-config → Interface Options → SSH` |
-| Device not showing on network    | Check IP using: `hostname -I`                 |
-| Slow Wi-Fi / unstable connection | Prefer 2.4 GHz band, update OS                |
-| Unable to access Pi headless     | Add `ssh` file to boot partition              |
+| ปฏิเสธการเชื่อมต่อ SSH           | `sudo raspi-config → Interface Options → SSH` |
+| ไม่พบอุปกรณ์บนเครือข่าย    | ตรวจสอบ IP โดยใช้: `hostname -I`                 |
+| Wi-Fi ช้า / การเชื่อมต่อไม่เสถียร | เลือกใช้ย่านความถี่ 2.4 GHz และอัปเดต OS                |
+| ไม่สามารถเข้าถึง Pi แบบ headless ได้     | เพิ่ม `ssh` ไฟล์ลงในพาร์ติชันบูต              |
 
+---
 
-5. Performance Issues
-Raspberry Pi running slow / laggy
+## 5. ปัญหาด้านประสิทธิภาพ
 
-Close unused applications
+### ❗ Raspberry Pi ทำงานช้า / และกระตุก
 
-Reduce background services
+ปิดแอปพลิเคชันที่ไม่ได้ใช้งาน
 
-Use Lite OS if no desktop needed
+ลดบริการที่ทำงานอยู่เบื้องหลัง
 
-Ensure sufficient power supply (5V/3A or better)
+ใช้ Lite OS หากไม่จำเป็นต้องใช้เดสก์ท็อป
 
-Check CPU load:
-top
-htop
+ตรวจสอบว่าแหล่งจ่ายไฟมีกำลังเพียงพอ (5V/3A ขึ้นไป)
 
-Storage issues:
-sudo apt autoremove
-sudo apt clean
-df -h
+* **ตรวจสอบ CPU / การใช้หน่วยความจำ:** 
+  ```bash
+  top
+  htop
+  ```
+* **ปัญหาเกี่ยวกับพื้นที่จัดเก็บข้อมูล:**
+  ```bash
+  sudo apt autoremove
+  sudo apt clean
+  df -h
+  ```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษาอัตโนมัติ [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้มีความถูกต้อง โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความคลาดเคลื่อน เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลโดยนักแปลมืออาชีพ เราจะไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดขึ้นจากการใช้การแปลนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

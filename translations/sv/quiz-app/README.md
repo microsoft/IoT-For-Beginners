@@ -1,119 +1,64 @@
-# Quizzer
+# Quiz
 
-Dessa quizzer är för- och efterföreläsningsquizzer för IoT för nybörjare-kursen på https://aka.ms/iot-beginners
+Det här är för- och efterföreläsningsquizzen för [IoT for Beginners](https://aka.ms/iot-beginners). Appen använder Vue 3, Vue Router 4 och Vue I18n 11, med Vite för utveckling och produktionsbyggen.
 
-## Projektinställning
+Quizfrågorna paketeras från `src/assets/translations`. Behåll deras befintliga JSON-format när du redigerar frågor; frågetexten visas som vanlig text, inte som HTML eller uttryck för översättningsmeddelanden.
 
+## Projektkonfiguration
+
+Installera Node.js 22.12 eller senare på Node 22-grenen, eller Node 24 eller senare. I `quiz-app` -mappen installerar du de exakta versionerna som anges i låsfilen:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompilerar och laddar om för utveckling
+Starta utvecklingsservern och öppna sedan localhost-URL:en som visas i terminalen:
 
-```
+```sh
 npm run serve
 ```
 
-### Kompilerar och minimerar för produktion
+Utvecklingsservern lyssnar på `127.0.0.1`. Håll den lokal: den är inte en produktionsserver och ska inte exponeras mot internet.
 
-```
+## Bygg och kontrollera
+
+Bygg statiska produktionsfiler i `dist`, kontrollera sedan källkoden med ESLint:
+
+```sh
 npm run build
-```
-
-### Lintar och fixar filer
-
-```
 npm run lint
 ```
 
-### Anpassa konfiguration
+Kör följande för att testa produktionsbygget lokalt: `npm run preview`. Både utvecklings- och förhandsvisningskommandona är endast avsedda att köras lokalt.
 
-Se [Konfigurationsreferens](https://cli.vuejs.org/config/).
+Webbläsarregressionstesterna omfattar alla fyra språk som stöds, quizsvar och slutförande, navigering samt indata med språk som inte stöds. När du har byggt quizappen ovan kör du dessa kommandon från arkivets rot för att installera testberoendena och webbläsaren och sedan köra testerna:
 
-Krediter: Tack till den ursprungliga versionen av denna quizapp: https://github.com/arpan45/simple-quiz-vue
-
+```sh
+npm ci
+npx playwright install chromium
+npm run test:quiz
+```
 
 ## Distribuera till Azure
 
-Här är en steg-för-steg-guide för att hjälpa dig komma igång:
+Distribuera innehållet i `quiz-app/dist`, inte källkodsträdet eller utvecklingsservern. I [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), anslut din fork och använd dessa bygginställningar:
 
-1. Forka ett GitHub-repository  
-Se till att din statiska webbappkod finns i ditt GitHub-repository. Forka detta repository.
+| Inställning | Värde |
+| --- | --- |
+| Appens plats | `quiz-app` |
+| API-plats | Lämna tomt |
+| Utdataplats | `dist` |
+| Node.js | En version som stöds av `package.json` |
 
-2. Skapa en Azure Static Web App  
-- Skapa ett [Azure-konto](http://azure.microsoft.com)  
-- Gå till [Azure-portalen](https://portal.azure.com)  
-- Klicka på "Skapa en resurs" och sök efter "Static Web App".  
-- Klicka på "Skapa".  
+Låt Azure generera distributionsarbetsflödet och lagra distributionstoken som en GitHub Actions-hemlighet. Lägg aldrig token i källkoden.
 
-3. Konfigurera den statiska webbappen  
-- Grundläggande:  
-  - Prenumeration: Välj din Azure-prenumeration.  
-  - Resursgrupp: Skapa en ny resursgrupp eller använd en befintlig.  
-  - Namn: Ange ett namn för din statiska webbapp.  
-  - Region: Välj den region som är närmast dina användare.  
+Den medföljande `public/staticwebapp.config.json` skriver om klientrutter, till exempel `/quiz/1` till `index.html`, så att det fungerar att uppdatera en quiz-URL. Andra statiska värdtjänster behöver samma historikreservlösning. Om du vill distribuera under en underkatalog anger du Vites `base` alternativ i `vite.config.mjs`; routern använder automatiskt den basen.
 
-- #### Distributionsdetaljer:  
-  - Källa: Välj "GitHub".  
-  - GitHub-konto: Auktorisera Azure att få åtkomst till ditt GitHub-konto.  
-  - Organisation: Välj din GitHub-organisation.  
-  - Repository: Välj det repository som innehåller din statiska webbapp.  
-  - Gren: Välj den gren du vill distribuera från.  
-
-- #### Byggdetaljer:  
-  - Byggförinställningar: Välj det ramverk din app är byggd med (t.ex. React, Angular, Vue, etc.).  
-  - Appens plats: Ange mappen som innehåller din appkod (t.ex. / om den är i roten).  
-  - API-plats: Om du har en API, ange dess plats (valfritt).  
-  - Utdata-plats: Ange mappen där byggutdata genereras (t.ex. build eller dist).  
-
-4. Granska och skapa  
-Granska dina inställningar och klicka på "Skapa". Azure kommer att ställa in de nödvändiga resurserna och skapa ett GitHub Actions-arbetsflöde i ditt repository.  
-
-5. GitHub Actions-arbetsflöde  
-Azure kommer automatiskt att skapa en GitHub Actions-arbetsflödesfil i ditt repository (.github/workflows/azure-static-web-apps-<name>.yml). Detta arbetsflöde hanterar bygg- och distributionsprocessen.  
-
-6. Övervaka distributionen  
-Gå till fliken "Actions" i ditt GitHub-repository.  
-Du bör se ett arbetsflöde som körs. Detta arbetsflöde kommer att bygga och distribuera din statiska webbapp till Azure.  
-När arbetsflödet är klart kommer din app att vara live på den angivna Azure-URL:en.  
-
-### Exempel på arbetsflödesfil
-
-Här är ett exempel på hur GitHub Actions-arbetsflödesfilen kan se ut:  
-name: Azure Static Web Apps CI/CD  
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" #App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Ytterligare resurser  
-- [Azure Static Web Apps-dokumentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions-dokumentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+Tack till: Baserat på [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som kan uppstå vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
