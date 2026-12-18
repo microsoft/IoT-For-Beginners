@@ -23,8 +23,8 @@ In this lesson you will learn about geofences - defined geospatial regions such 
 In this lesson we'll cover:
 
 * [What are geofences](#what-are-geofences)
-* [Define a geofence](#defining-a-geofence)
-* [Test points against a geofence](#testing-points-against-a-geofence)
+* [Define a geofence](#define-a-geofence)
+* [Test points against a geofence](#test-points-against-a-geofence)
 * [Use geofences from serverless code](#use-geofences-from-serverless-code)
 
 > 🗑 This is the last lesson in this project, so after completing this lesson and the assignment, don't forget to clean up your cloud services. You will need the services to complete the assignment, so make sure to complete that first.
