@@ -1,32 +1,32 @@
-# 設定計時器 - 虛擬 IoT 硬件與 Raspberry Pi
+# 設定計時器 - 虛擬 IoT 硬件及 Raspberry Pi
 
-在本課程的這部分，你將調用無伺服器代碼來理解語音，並根據結果在虛擬 IoT 設備或 Raspberry Pi 上設定計時器。
+在本課程的這部分，你會呼叫無伺服器程式碼來理解語音，並根據結果在虛擬 IoT 裝置或 Raspberry Pi 上設定計時器。
 
 ## 設定計時器
 
-從語音轉文字調用返回的文本需要發送到無伺服器代碼，通過 LUIS 處理，獲取計時器的秒數。這個秒數可以用來設定計時器。
+語音轉文字呼叫傳回的文字，需要傳送至無伺服器程式碼，並透過 LUIS 處理，以取得計時器的秒數。這個秒數可用來設定計時器。
 
-可以使用 Python 的 `threading.Timer` 類來設定計時器。這個類需要一個延遲時間和一個函數，延遲時間過後，該函數將被執行。
+可以使用 Python `threading.Timer` 類別設定計時器。此類別會接收延遲時間和函數，延遲時間過後便會執行該函數。
 
-### 任務 - 將文本發送到無伺服器函數
+### 工作 - 將文字傳送至無伺服器函數
 
-1. 在 VS Code 中打開 `smart-timer` 項目，並確保如果你使用的是虛擬 IoT 設備，終端中已加載虛擬環境。
+1. 在 VS Code 中開啟 `smart-timer` 專案；如果你使用虛擬 IoT 裝置，請確保終端機已載入虛擬環境。
 
-1. 在 `process_text` 函數上方，聲明一個名為 `get_timer_time` 的函數，用於調用你創建的 REST 端點：
+1. 在 `process_text` 函數上方，宣告一個名為 `get_timer_time` 的函數，用來呼叫你建立的 REST 端點：
 
     ```python
     def get_timer_time(text):
     ```
 
-1. 在此函數中添加以下代碼來定義要調用的 URL：
+1. 在此函數中加入以下程式碼，以定義要呼叫的 URL：
 
     ```python
     url = '<URL>'
     ```
 
-    將 `<URL>` 替換為你在上一課中構建的 REST 端點的 URL，可以是你電腦上的本地 URL 或雲端的 URL。
+    將 `<URL>` 替換為你在上一課建立的 REST 端點 URL，可以是電腦上的端點，也可以是雲端中的端點。
 
-1. 添加以下代碼，將文本作為 JSON 屬性傳遞給調用：
+1. 加入以下程式碼，將文字設為以 JSON 格式傳遞至呼叫的屬性：
 
     ```python
     body = {
@@ -36,7 +36,7 @@
     response = requests.post(url, json=body)
     ```
 
-1. 在此之下，從響應的有效載荷中檢索 `seconds`，如果調用失敗則返回 0：
+1. 在這之下，從回應承載中取得 `seconds` ；如果呼叫失敗，則傳回 0：
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@
     return payload['seconds']
     ```
 
-    成功的 HTTP 調用會返回 200 範圍內的狀態碼，而你的無伺服器代碼在文本被處理並識別為設定計時器意圖時會返回 200。
+    成功的 HTTP 呼叫會傳回 200 範圍內的狀態碼；如果文字已處理並識別為「設定計時器」意圖，你的無伺服器程式碼便會傳回 200。
 
-### 任務 - 在後台線程中設定計時器
+### 工作 - 在線程背景中設定計時器
 
-1. 在文件頂部添加以下導入語句以導入 Python 的 threading 庫：
+1. 在檔案頂部加入以下 import 陳述式，以匯入 threading Python 程式庫：
 
     ```python
     import threading
     ```
 
-1. 在 `process_text` 函數上方，添加一個函數來播報響應。目前這個函數只會將文本寫入控制台，但在本課程稍後部分，這將用於語音播報。
+1. 在 `process_text` 函數上方，加入一個用來說出回應的函數。目前它只會將內容寫到主控台，但在本課程稍後的部分，它會說出文字。
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. 在此之下，添加一個函數，該函數將由計時器調用以宣布計時器完成：
+1. 在這之下加入一個函數，讓計時器完成時呼叫，以作出提示：
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@
         say(announcement)
     ```
 
-    該函數接收計時器的分鐘數和秒數，並構建一個句子來宣布計時器完成。它會檢查分鐘數和秒數，並僅在有數值時才包括該時間單位。例如，如果分鐘數為 0，則消息中只包括秒數。這個句子隨後被發送到 `say` 函數。
+    此函數會接收計時器的分鐘和秒數，並組成一句表示計時器已完成的句子。它會檢查分鐘和秒數，只在時間單位有數值時才加入該單位。例如，如果分鐘數是 0，訊息便只會包含秒數。然後會將這句話傳送至 `say` 函數。
 
-1. 在此之下，添加以下 `create_timer` 函數來創建計時器：
+1. 在這之下，加入以下 `create_timer` 函數以建立計時器：
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    該函數接收命令中發送的計時器總秒數，並將其轉換為分鐘數和秒數。然後，它使用總秒數創建並啟動一個計時器對象，傳遞 `announce_timer` 函數和包含分鐘數與秒數的列表。當計時器到期時，它將調用 `announce_timer` 函數，並將該列表的內容作為參數傳遞——列表的第一項作為 `minutes` 參數，第二項作為 `seconds` 參數。
+    此函數會接收命令中傳入的計時器總秒數，並將其轉換為分鐘和秒數。然後，它會使用總秒數建立並啟動計時器物件，並傳入 `announce_timer` 函數，以及包含分鐘和秒數的清單。計時器到期時，會呼叫 `announce_timer` 函數，並將清單中的內容作為參數傳入，因此清單中的第一個項目會作為 `minutes` 參數傳入，第二個項目則作為 `seconds` 參數傳入。
 
-1. 在 `create_timer` 函數的末尾，添加一些代碼來構建一條消息，向用戶播報計時器正在啟動：
+1. 在 `create_timer` 函數的結尾，加入一些程式碼，組成一則要向使用者說出的訊息，提示計時器正在開始：
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@
     say(announcement)
     ```
 
-    同樣，這只包括有數值的時間單位。這個句子隨後被發送到 `say` 函數。
+    同樣地，這只會包含有數值的時間單位。然後會將這句話傳送至 `say` 函數。
 
-1. 在 `process_text` 函數的末尾添加以下內容，從文本中獲取計時器的時間，然後創建計時器：
+1. 在 `process_text` 函數的結尾加入以下內容，從文字中取得計時器時間，然後建立計時器：
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@
         create_timer(seconds)
     ```
 
-    只有當秒數大於 0 時，計時器才會被創建。
+    只有在秒數大於 0 時，才會建立計時器。
 
-1. 運行應用程序，並確保函數應用程序也在運行。設定一些計時器，輸出將顯示計時器被設定，並在到期時顯示：
+1. 執行應用程式，並確保函數應用程式也正在執行。設定幾個計時器，輸出會顯示計時器已設定，並在計時器到期時顯示提示：
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 你可以在 [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) 或 [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) 文件夾中找到這段代碼。
+> 💁 你可以在 [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) 或 [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) 資料夾中找到這段程式碼。
 
-😀 你的計時器程序成功了！
+😀 你的計時器程式成功運作！!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

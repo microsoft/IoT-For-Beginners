@@ -1,36 +1,36 @@
-# 通過網路控制夜燈 - 虛擬物聯網硬體與樹莓派
+# 透過網際網路控制夜燈 - 虛擬 IoT 硬體與 Raspberry Pi
 
-在本課程的這部分，你將從樹莓派或虛擬物聯網設備向 MQTT broker 發送光線強度的遙測數據。
+在本課程的這個部分，您將從 Raspberry Pi 或虛擬 IoT 裝置傳送包含光照強度的遙測資料至 MQTT 訊息代理程式。
 
-## 發佈遙測數據
+## 發布遙測資料
 
-下一步是建立一個包含遙測數據的 JSON 文件並將其發送到 MQTT broker。
+下一步是建立包含遙測資料的 JSON 文件，並將其傳送至 MQTT 訊息代理程式。
 
-### 任務
+### 工作
 
-將遙測數據發佈到 MQTT broker。
+將遙測資料發布至 MQTT 訊息代理程式。
 
-1. 在 VS Code 中打開夜燈專案。
+1. 在 VS Code 中開啟夜燈專案。
 
-1. 如果你使用的是虛擬物聯網設備，請確保終端正在運行虛擬環境。如果你使用的是樹莓派，則不需要使用虛擬環境。
+1. 如果您使用虛擬 IoT 裝置，請確認終端機正在執行虛擬環境。如果您使用 Raspberry Pi，則不會使用虛擬環境。
 
-1. 在 `app.py` 文件的頂部添加以下導入：
+1. 在 `app.py` 檔案頂端加入以下匯入：
 
     ```python
     import json
     ```
 
-    `json` 庫用於將遙測數據編碼為 JSON 文件。
+    此 `json` 程式庫用於將遙測資料編碼為 JSON 文件。
 
-1. 在 `client_name` 宣告之後添加以下內容：
+1. 在 `client_name` 宣告後加入以下內容：
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    `client_telemetry_topic` 是設備將光線強度發佈到的 MQTT 主題。
+    此 `client_telemetry_topic` 是裝置用來發布光照強度的 MQTT 主題。
 
-1. 用以下內容替換文件末尾的 `while True:` 迴圈：
+1. 將 `while True:` 檔案結尾的迴圈內容替換為以下內容：
 
     ```python
     while True:
@@ -44,9 +44,9 @@
         time.sleep(5)
     ```
 
-    此程式碼將光線強度打包成 JSON 文件並發佈到 MQTT broker。然後它會休眠以減少訊息發送的頻率。
+    此程式碼會將光照強度封裝為 JSON 文件，並發布至 MQTT 訊息代理程式。接著會暫停，以降低傳送訊息的頻率。
 
-1. 以與作業上一部分相同的方式運行程式碼。如果你使用的是虛擬物聯網設備，請確保 CounterFit 應用正在運行，並且光線感測器和 LED 已在正確的引腳上建立。
+1. 按照上一個作業部分的相同方式執行程式碼。如果您使用虛擬 IoT 裝置，請確認 CounterFit 應用程式正在執行，而且光線感測器和 LED 已建立在正確的接腳上。
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,9 +55,13 @@
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 你可以在 [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) 資料夾或 [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) 資料夾中找到此程式碼。
+> 💁 您可以在 [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) 資料夾或 [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) 資料夾中找到這段程式碼。
 
-😀 你已成功從設備發送遙測數據。
+😀 您已成功從裝置傳送遙測資料。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,26 @@
-# 從您的 IoT 裝置計算庫存 - Wio Terminal
+# 從 IoT 裝置計算庫存 - Wio Terminal
 
-結合預測結果及其邊界框可以用來計算影像中的庫存。
+結合預測結果及其邊界框，即可計算影像中的庫存數量。
 
 ## 計算庫存
 
-![4罐番茄醬，每罐周圍都有邊界框](../../../../../translated_images/zh-TW/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 罐番茄糊，每罐周圍都有邊界框](../../../../../translated_images/zh-TW/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-在上圖中，邊界框有些許重疊。如果這種重疊更大，則邊界框可能表示同一個物件。為了正確計算物件數量，您需要忽略具有顯著重疊的框。
+在上方的影像中，邊界框有些微重疊。如果重疊範圍大得多，這些邊界框可能代表同一個物件。若要正確計算物件數量，必須忽略重疊範圍顯著的邊界框。
 
-### 任務 - 忽略重疊計算庫存
+### 任務 - 計算庫存並忽略重疊
 
-1. 如果尚未開啟您的 `stock-counter` 專案，請將其打開。
+1. 開啟你的 `stock-counter` 專案（如果尚未開啟）。
 
-1. 在 `processPredictions` 函數上方，新增以下程式碼：
+1. 在 `processPredictions` 函式上方加入以下程式碼：
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    此程式碼定義了邊界框被視為同一物件之前允許的重疊百分比。0.20 表示 20% 的重疊。
+    這會定義邊界框被視為同一個物件前允許的重疊百分比。0.20 表示允許 20% 的重疊。
 
-1. 在此程式碼下方，並在 `processPredictions` 函數上方，新增以下程式碼以計算兩個矩形之間的重疊：
+1. 在這段程式碼下方，並位於 `processPredictions` 函式上方，加入以下程式碼來計算兩個矩形的重疊範圍：
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@
     }
     ```
 
-    此程式碼定義了一個 `Point` 結構來儲存影像上的點，以及一個 `Rect` 結構來使用左上角和右下角座標定義矩形。接著定義了一個 `area` 函數，該函數使用左上角和右下角座標計算矩形的面積。
+    這段程式碼定義了 `Point` 結構，用來儲存影像上的點，以及一個 `Rect` 結構，利用左上角和右下角座標來定義矩形。接著，它會定義一個 `area` 函式，根據左上角和右下角座標計算矩形的面積。
 
-    接著定義了一個 `overlappingArea` 函數，該函數計算兩個矩形的重疊面積。如果它們不重疊，則返回 0。
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. 在 `overlappingArea` 函數下方，宣告一個函數以將邊界框轉換為 `Rect`：
+1. 在 `overlappingArea` 函式下方，宣告一個函式，將邊界框轉換為 `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@
     }
     ```
 
-    此函數從物件檢測器的預測中提取邊界框，並使用邊界框上的值定義矩形。右側是由左側加上寬度計算得出。底部是由頂部加上高度計算得出。
+    這會取得物件偵測器傳回的一個預測結果，擷取邊界框，並使用邊界框中的值來定義矩形。右側座標是以左側座標加上寬度計算得出。底部座標則是以頂部座標加上高度計算得出。
 
-1. 需要將預測結果彼此比較，如果兩個預測結果的重疊超過閾值，則需要刪除其中一個。重疊閾值是一個百分比，因此需要乘以最小邊界框的大小，以檢查重疊是否超過邊界框的給定百分比，而不是整個影像的百分比。首先，刪除 `processPredictions` 函數的內容。
+1. 必須比較各個預測結果；如果兩個預測結果的重疊範圍超過閾值，就必須刪除其中一個。重疊閾值是百分比，因此必須乘以較小邊界框的面積，以確認重疊範圍是否超過該邊界框指定的百分比，而非整張影像指定的百分比。首先，刪除 `processPredictions` 函式中的內容。
 
-1. 在空的 `processPredictions` 函數中新增以下程式碼：
+1. 將以下內容加入空白的 `processPredictions` 函式中：
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@
     }
     ```
 
-    此程式碼宣告了一個向量，用於儲存不重疊的預測結果。接著迴圈遍歷所有預測結果，從邊界框建立一個 `Rect`。
+    這段程式碼會宣告一個向量，用來儲存沒有重疊的預測結果。接著，它會逐一巡覽所有預測結果，並根據邊界框建立一個 `Rect` 。
 
-    接著此程式碼迴圈遍歷剩餘的預測結果，從當前預測結果之後的那一個開始。這樣可以避免重複比較預測結果——一旦 1 和 2 已經比較過，就不需要再比較 2 和 1，只需比較 2 和 3、4 等。
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    對於每一對預測結果，計算重疊面積。接著將其與最小邊界框的面積進行比較——如果重疊超過最小邊界框的閾值百分比，則該預測結果被標記為未通過。如果在比較所有重疊後，該預測結果通過檢查，則將其新增到 `passed_predictions` 集合中。
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 這是一種非常簡單的方式來移除重疊，只移除重疊對中的第一個。在生產環境的程式碼中，您可能需要加入更多邏輯，例如考慮多個物件之間的重疊，或者一個邊界框是否被另一個邊界框包含。
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. 在此之後，新增以下程式碼以將通過的預測結果的詳細資訊發送到序列監視器：
+1. 接著，加入以下程式碼，將通過檢查的預測結果詳細資料傳送到序列監控視窗：
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@
     }
     ```
 
-    此程式碼迴圈遍歷通過的預測結果，並將其詳細資訊列印到序列監視器。
+    這段程式碼會逐一巡覽通過檢查的預測結果，並將其詳細資料印出到序列監控視窗。
 
-1. 在此下方，新增程式碼以將計算出的物件數量列印到序列監視器：
+1. 在這段程式碼下方，加入程式碼，將計算出的物件數量印出到序列監控視窗：
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@
     Serial.println(" stock items.");
     ```
 
-    然後可以將此資訊發送到 IoT 服務，以在庫存水平低時發出警報。
+    之後即可將這些資料傳送至 IoT 服務，以便在庫存不足時發出警示。
 
-1. 上傳並執行您的程式碼。將相機對準架子上的物件，並按下 C 按鈕。嘗試調整 `overlap_threshold` 值，查看預測結果被忽略的情況。
+1. 上傳並執行程式碼。將相機對準架上的物件，然後按下 C 按鈕。試著調整 `overlap_threshold` 值，看看哪些預測結果會被忽略。
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@
     Counted 4 stock items.
     ```
 
-> 💁 您可以在 [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 您的庫存計數程式成功了！
+😀 你的庫存計數程式成功了!
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

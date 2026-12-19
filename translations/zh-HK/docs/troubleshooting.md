@@ -1,29 +1,29 @@
 # Raspberry Pi 疑難排解指南
 
 本指南提供在 Raspberry Pi 裝置上執行 IoT 專案時常見問題的解決方法。  
-本指南專為跟隨 IoT-For-Beginners 課程的初學者而設，亦適用於一般 Raspberry Pi 開發。
+本指南專為跟隨 IoT-For-Beginners 課程的初學者而設，但亦適用於一般 Raspberry Pi 開發。
 
 ---
 
 ## 1. 安裝及相依性錯誤
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-當所需的 Python 模組尚未安裝時，便會出現此問題。
+如果未有安裝所需的 Python 模組，便會出現這個問題。
 
 **修正方法:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ 執行指令碼時出現 Permission denied
-通常是由於在沒有提升權限的情況下存取 GPIO、I2C 或系統硬件所致。
+### ❗ 執行指令碼時出現權限被拒
+通常是因為沒有提升權限便存取 GPIO、I2C 或系統硬件。
 
 **快速修正方法:**
 ```bash
 sudo python3 script.py
 ```
 
-**建議修正方法 (毋須每次都使用 `sudo` 即可):**
+**建議修正方法 (無需 `sudo` 每次都使用):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / 未能偵測到 SPI 裝置
+❗ I2C / 未偵測到 SPI 裝置
 
 1. 啟用介面：
    ```bash
@@ -57,37 +57,37 @@ sudo reboot
 
 ---
 
-## 3. 攝影機 / 影片問題
-❗ 未能偵測到攝影機或無法啟動
+## 3. 相機 / 影片問題
+❗ 偵測不到相機或無法啟動
 
-1. 啟用攝影機介面：
+1. 啟用相機介面：
    ```bash
    sudo raspi-config
    ```
-   → <strong>介面選項</strong> → <strong>攝影機</strong> → <strong>啟用</strong>
+   → <strong>介面選項</strong> → <strong>相機</strong> → <strong>啟用</strong>
 2. 重新啟動系統：
    ```bash
    sudo reboot
    ```
-3. 檢查是否能偵測到攝影機：
+3. 檢查是否看得到相機：
    ```bash
    vcgencmd get_camera
    ```
 
 4. Wi-Fi / SSH / 連線問題
 
-| 問題                          | 解決方法                                           |
+| 問題                          | 修正方法                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH 連線被拒絕           | `sudo raspi-config → Interface Options → SSH` |
-| 網絡上看不到裝置    | 使用以下方法查看 IP： `hostname -I`                 |
+| SSH 連線被拒           | `sudo raspi-config → Interface Options → SSH` |
+| 網絡上找不到裝置    | 使用以下指令檢查 IP： `hostname -I`                 |
 | Wi-Fi 速度慢 / 連線不穩定 | 優先使用 2.4 GHz 頻段，並更新作業系統                |
-| 無法以無螢幕方式存取 Pi     | 新增 `ssh` 檔案至開機分割區              |
+| 無法以無螢幕模式存取 Pi     | 新增 `ssh` 檔案至 boot 分割區              |
 
 ---
 
 ## 5. 效能問題
 
-### ❗ Raspberry Pi 執行緩慢 / 反應遲緩
+### ❗ Raspberry Pi 運行緩慢 / 反應遲緩
 
 關閉未使用的應用程式
 

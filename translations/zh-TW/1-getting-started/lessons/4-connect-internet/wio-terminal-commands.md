@@ -1,32 +1,32 @@
-# 通過互聯網控制你的夜燈 - Wio Terminal
+# 透過網際網路控制夜燈 - Wio Terminal
 
-在本課程的這部分，你將訂閱從 MQTT broker 發送到 Wio Terminal 的指令。
+在本課程的這個部分，您將訂閱從 MQTT broker 傳送至 Wio Terminal 的指令。
 
 ## 訂閱指令
 
-下一步是訂閱從 MQTT broker 發送的指令，並對其作出回應。
+下一步是訂閱從 MQTT broker 傳送的指令，並對指令做出回應。
 
-### 任務
+### 工作
 
 訂閱指令。
 
-1. 在 VS Code 中打開夜燈項目。
+1. 在 VS Code 中開啟夜燈專案。
 
-1. 在 `config.h` 文件的底部添加以下代碼，以定義指令的主題名稱：
+1. 在 `config.h` 檔案的底部新增以下程式碼，以定義指令的主題名稱：
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` 是設備訂閱以接收 LED 指令的主題。
+    此 `SERVER_COMMAND_TOPIC` 是裝置將訂閱以接收 LED 指令的主題。
 
-1. 在 `reconnectMQTTClient` 函數的末尾添加以下行，以便在 MQTT 客戶端重新連接時訂閱指令主題：
+1. 在 `reconnectMQTTClient` 函式的結尾新增以下程式碼，以便在 MQTT 用戶端重新連線時訂閱指令主題：
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. 在 `reconnectMQTTClient` 函數下方添加以下代碼。
+1. 在 `reconnectMQTTClient` 函式下方新增以下程式碼。
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,29 +54,33 @@
     }
     ```
 
-    此函數將作為 MQTT 客戶端在接收到來自服務器的消息時調用的回調函數。
+    當 MQTT 用戶端從伺服器收到訊息時，會呼叫這個函式作為回呼函式。
 
-    消息以無符號 8 位整數數組的形式接收，因此需要轉換為字符數組才能作為文本處理。
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    消息包含一個 JSON 文檔，並使用 ArduinoJson 庫進行解碼。讀取 JSON 文檔中的 `led_on` 屬性，根據其值來控制 LED 的開啟或關閉。
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. 在 `createMQTTClient` 函數中添加以下代碼：
+1. 在 `createMQTTClient` 函式中新增以下程式碼：
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    此代碼將 `clientCallback` 設置為在接收到來自 MQTT broker 的消息時調用的回調函數。
+    這段程式碼會將 `clientCallback` 設為從 MQTT broker 收到訊息時要呼叫的回呼函式。
 
-    > 💁 `clientCallback` 處理程序會針對所有訂閱的主題被調用。如果你之後編寫的代碼需要監聽多個主題，可以通過回調函數中傳遞的 `topic` 參數獲取消息所屬的主題。
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. 將代碼上傳到你的 Wio Terminal，並使用串行監視器查看發送到 MQTT broker 的光線水平。
+1. 將程式碼上傳至 Wio Terminal，並使用序列監控視窗查看傳送至 MQTT broker 的光線亮度。
 
-1. 調整物理或虛擬設備檢測到的光線水平。你將在終端中看到消息被接收和指令被發送的情況。根據光線水平，LED 也會被開啟或關閉。
+1. 調整實體或虛擬裝置偵測到的光線亮度。您會看到終端機中收到的訊息和傳送的指令。您也會看到 LED 依據光線亮度亮起或熄滅。
 
-> 💁 你可以在 [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) 文件夾中找到這段代碼。
+> 💁 您可以在 [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 恭喜！你已成功編寫代碼，使你的設備能夠響應來自 MQTT broker 的指令。
+😀 您已成功編寫裝置程式，使其能夠回應 MQTT broker 傳送的指令。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

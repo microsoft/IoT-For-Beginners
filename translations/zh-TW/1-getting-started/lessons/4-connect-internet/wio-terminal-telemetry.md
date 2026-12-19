@@ -1,50 +1,50 @@
-# 通過網絡控制夜燈 - Wio Terminal
+# 透過網際網路控制夜燈 - Wio Terminal
 
-在本課程的這部分，您將通過 MQTT broker 從 Wio Terminal 發送光線強度的遙測數據。
+在本課程的這個部分，您將把 Wio Terminal 的光照程度遙測資料傳送至 MQTT 訊息代理程式。
 
-## 安裝 JSON Arduino 庫
+## 安裝 JSON Arduino 程式庫
 
-使用 JSON 是通過 MQTT 發送消息的一種流行方式。有一個 Arduino 的 JSON 庫，可以讓讀取和寫入 JSON 文檔變得更加簡單。
+使用 JSON 傳送 MQTT 訊息是一種常見的方式。Arduino 有一個 JSON 程式庫，能讓讀取和寫入 JSON 文件更容易。
 
 ### 任務
 
-安裝 Arduino JSON 庫。
+安裝 Arduino JSON 程式庫。
 
-1. 在 VS Code 中打開夜燈項目。
+1. 在 VS Code 中開啟夜燈專案。
 
-1. 在 `platformio.ini` 文件的 `lib_deps` 列表中添加以下額外的一行：
+1. 將下列內容新增為 `lib_deps` 清單中的一行 `platformio.ini` 檔案：
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    這將導入 [ArduinoJson](https://arduinojson.org)，一個 Arduino 的 JSON 庫。
+    這會匯入 [ArduinoJson](https://arduinojson.org)，這是一個 Arduino JSON 程式庫。
 
-## 發佈遙測數據
+## 發布遙測資料
 
-下一步是創建一個包含遙測數據的 JSON 文檔並將其發送到 MQTT broker。
+下一步是建立包含遙測資料的 JSON 文件，並將它傳送至 MQTT 訊息代理程式。
 
-### 任務 - 發佈遙測數據
+### 任務 - 發布遙測資料
 
-將遙測數據發佈到 MQTT broker。
+將遙測資料發布至 MQTT 訊息代理程式。
 
-1. 在 `config.h` 文件的底部添加以下代碼，以定義 MQTT broker 的遙測主題名稱：
+1. 將下列程式碼新增至 `config.h` 檔案的底部，以定義 MQTT 訊息代理程式的遙測主題名稱：
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` 是設備將用來發佈光線強度的主題。
+    這個 `CLIENT_TELEMETRY_TOPIC` 是裝置將光照程度發布至的主題。
 
-1. 打開 `main.cpp` 文件
+1. 開啟 `main.cpp` 檔案
 
-1. 在文件頂部添加以下 `#include` 指令：
+1. 新增下列 `#include` 指示詞至檔案頂端：
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. 在 `loop` 函數內，緊接著 `delay` 之前添加以下代碼：
+1. 在 `loop` 函式中，緊接在 `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    此代碼讀取光線強度，並使用 ArduinoJson 創建一個包含該強度的 JSON 文檔。然後將其序列化為字符串，並通過 MQTT 客戶端發佈到遙測 MQTT 主題。
+    這段程式碼會讀取光照程度，並使用 ArduinoJson 建立包含此程度的 JSON 文件。接著，它會將文件序列化為字串，並由 MQTT 用戶端發布至遙測 MQTT 主題。
 
-1. 將代碼上傳到您的 Wio Terminal，並使用串行監視器查看光線強度數據被發送到 MQTT broker。
+1. 將程式碼上傳至 Wio Terminal，並使用序列埠監控視窗查看傳送至 MQTT 訊息代理程式的光照程度。
 
     ```output
     Connecting to WiFi..
@@ -74,9 +74,13 @@
     Sending telemetry {"light":583}
     ```
 
-> 💁 您可以在 [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) 文件夾中找到此代碼。
+> 💁 您可以在 [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 您已成功從設備發送遙測數據。
+😀 您已成功從裝置傳送遙測資料。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用本翻譯而引起的任何誤解或誤釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

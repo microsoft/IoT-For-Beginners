@@ -1,26 +1,26 @@
-# 通過互聯網控制你的夜燈 - Wio Terminal
+# 透過互聯網控制夜燈 - Wio Terminal
 
-物聯網設備需要編寫程式碼，使用 MQTT 與 *test.mosquitto.org* 通訊，發送光感測器讀取的遙測值，並接收控制 LED 的指令。
+IoT 裝置需要編寫程式，以便與 *test.mosquitto.org* 使用 MQTT 傳送包含光線感應器讀數的遙測值，並接收控制 LED 的指令。
 
-在本課程的這部分，你將把 Wio Terminal 連接到 MQTT broker。
+在本課程的這個部分，你將把 Wio Terminal 連接至 MQTT 訊息代理程式。
 
-## 安裝 WiFi 和 MQTT Arduino 函式庫
+## 安裝 WiFi 和 MQTT Arduino 程式庫
 
-為了與 MQTT broker 通訊，你需要安裝一些 Arduino 函式庫，使用 Wio Terminal 的 WiFi 晶片並與 MQTT 通訊。在開發 Arduino 設備時，你可以使用大量的函式庫，這些函式庫包含開源程式碼並實現了多種功能。Seeed 提供了 Wio Terminal 的函式庫，允許其通過 WiFi 通訊。其他開發者也發布了與 MQTT broker 通訊的函式庫，你將使用這些函式庫與你的設備進行互動。
+要與 MQTT 訊息代理程式通訊，你需要安裝一些 Arduino 程式庫，以使用 Wio Terminal 中的 WiFi 晶片並透過 MQTT 通訊。開發 Arduino 裝置時，你可以使用各式各樣的程式庫，它們包含開放原始碼，並實現大量功能。Seeed 發佈了適用於 Wio Terminal 的程式庫，讓它可以透過 WiFi 通訊。其他開發者也發佈了可與 MQTT 訊息代理程式通訊的程式庫，你將在裝置上使用這些程式庫。
 
-這些函式庫以原始碼形式提供，可以自動導入到 PlatformIO 並編譯到你的設備中。這樣，Arduino 函式庫可以在任何支援 Arduino 框架的設備上運行，前提是該設備具有函式庫所需的特定硬體。一些函式庫，例如 Seeed WiFi 函式庫，是針對特定硬體的。
+這些程式庫以原始碼形式提供，可自動匯入 PlatformIO，並為你的裝置編譯。這樣一來，Arduino 程式庫就能用於任何支援 Arduino 架構的裝置，前提是該裝置具備程式庫所需的特定硬件。有些程式庫（例如 Seeed WiFi 程式庫）只適用於特定硬件。
 
-函式庫可以全域安裝並在需要時編譯，也可以安裝到特定專案中。在這次作業中，函式庫將安裝到專案中。
+程式庫可以全域安裝，並在需要時編譯；也可以安裝到特定專案中。對於這項作業，程式庫將安裝到專案中。
 
-✅ 你可以在 [PlatformIO 函式庫文檔](https://docs.platformio.org/en/latest/librarymanager/index.html) 中了解更多有關函式庫管理以及如何查找和安裝函式庫的資訊。
+✅ 你可以在以下文件中進一步了解程式庫管理，以及如何尋找和安裝程式庫： [PlatformIO 程式庫文件](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### 任務 - 安裝 WiFi 和 MQTT Arduino 函式庫
+### 任務 - 安裝 WiFi 和 MQTT Arduino 程式庫
 
-安裝 Arduino 函式庫。
+安裝 Arduino 程式庫。
 
-1. 在 VS Code 中打開夜燈專案。
+1. 在 VS Code 中開啟夜燈專案。
 
-1. 在 `platformio.ini` 文件的末尾添加以下內容：
+1. 在以下檔案的末尾加入下列內容： `platformio.ini` 檔案：
 
     ```ini
     lib_deps =
@@ -31,33 +31,33 @@
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    這將導入 Seeed WiFi 函式庫。`@ <number>` 語法指的是函式庫的特定版本號。
+    這會匯入 Seeed WiFi 程式庫。 `@ <number>` 語法表示指定程式庫的特定版本號碼。
 
-    > 💁 你可以移除 `@ <number>` 以始終使用最新版本的函式庫，但不能保證後續版本能與下面的程式碼正常運行。此處的程式碼已使用該版本的函式庫進行測試。
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    這就是添加函式庫所需的全部操作。下次 PlatformIO 編譯專案時，它將下載這些函式庫的原始碼並編譯到你的專案中。
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. 在 `lib_deps` 中添加以下內容：
+1. 在以下檔案中加入下列內容： `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    這將導入 [PubSubClient](https://github.com/knolleary/pubsubclient)，一個 Arduino MQTT 客戶端。
+    這會匯入 [PubSubClient](https://github.com/knolleary/pubsubclient)，一個 Arduino MQTT 用戶端
 
-## 連接到 WiFi
+## 連接至 WiFi
 
-現在可以將 Wio Terminal 連接到 WiFi。
+現在可以將 Wio Terminal 連接至 WiFi。
 
-### 任務 - 連接到 WiFi
+### 任務 - 連接至 WiFi
 
-將 Wio Terminal 連接到 WiFi。
+將 Wio Terminal 連接至 WiFi。
 
-1. 在 `src` 資料夾中建立一個名為 `config.h` 的新文件。你可以通過選擇 `src` 資料夾或其中的 `main.cpp` 文件，然後在資源管理器中選擇 **新文件** 按鈕來完成。當你的游標位於資源管理器上時，該按鈕才會出現。
+1. 在以下資料夾中建立新檔案： `src` 資料夾，並命名為 `config.h`。你可以選取 `src` 資料夾，或其中的 `main.cpp` 檔案，然後在檔案總管中選取 <strong>新增檔案</strong> 按鈕。只有當游標移至檔案總管上方時，這個按鈕才會顯示。
 
-    ![新文件按鈕](../../../../../translated_images/zh-MO/vscode-new-file-button.182702340fe6723c.webp)
+    ![新增檔案按鈕](../../../../../translated_images/zh-MO/vscode-new-file-button.182702340fe6723c.webp)
 
-1. 在此文件中添加以下程式碼以定義 WiFi 憑據的常數：
+1. 在此檔案中加入以下程式碼，以定義 WiFi 憑證常數：
 
     ```cpp
     #pragma once
@@ -73,9 +73,9 @@
 
     將 `<SSID>` 替換為你的 WiFi SSID。將 `<PASSWORD>` 替換為你的 WiFi 密碼。
 
-1. 打開 `main.cpp` 文件。
+1. 開啟 `main.cpp` 檔案
 
-1. 在文件頂部添加以下 `#include` 指令：
+1. 在檔案頂部加入以下 `#include` 指示：
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@
     #include "config.h"
     ```
 
-    這將包含你之前添加的函式庫的標頭文件以及配置標頭文件。這些標頭文件是必需的，用於告訴 PlatformIO 導入函式庫中的程式碼。如果未顯式包含這些標頭文件，某些程式碼將不會被編譯，並且你會遇到編譯器錯誤。
+    這會引入你先前加入的程式庫標頭檔，以及設定標頭檔。這些標頭檔可讓 PlatformIO 知道要引入程式庫中的程式碼。若未明確引入這些標頭檔，部分程式碼將不會被編譯，並會出現編譯器錯誤。
 
-1. 在 `setup` 函數上方添加以下程式碼：
+1. 在以下內容上方加入下列程式碼： `setup` 函式：
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@
     }
     ```
 
-    此程式碼在設備未連接到 WiFi 時進行迴圈，並嘗試使用配置標頭文件中的 SSID 和密碼進行連接。
+    當裝置尚未連接至 WiFi 時，這段程式碼會持續執行迴圈，並使用設定標頭檔中的 SSID 和密碼嘗試連接。
 
-1. 在 `setup` 函數底部，配置引腳後，調用此函數。
+1. 在以下函式的底部加入對此函式的呼叫： `setup` 函式，在設定好各個接腳之後。
 
     ```cpp
     connectWiFi();
     ```
 
-1. 將此程式碼上傳到你的設備以檢查 WiFi 連接是否正常。你應該能在序列監視器中看到以下內容。
+1. 將這段程式碼上載至裝置，檢查 WiFi 連線是否正常。你應該會在序列監視器中看到以下內容。
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,15 +124,15 @@
     Connected!
     ```
 
-## 連接到 MQTT
+## 連接至 MQTT
 
-Wio Terminal 連接到 WiFi 後，可以連接到 MQTT broker。
+Wio Terminal 連接至 WiFi 後，就可以連接至 MQTT 訊息代理程式。
 
-### 任務 - 連接到 MQTT
+### 任務 - 連接至 MQTT
 
-連接到 MQTT broker。
+連接至 MQTT 訊息代理程式。
 
-1. 在 `config.h` 文件底部添加以下程式碼，以定義 MQTT broker 的連接詳細資訊：
+1. 在以下檔案的底部加入下列程式碼，以定義 MQTT 訊息代理程式的連線詳細資料： `config.h` 檔案，以定義 MQTT 訊息代理程式的連線詳細資料：
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ Wio Terminal 連接到 WiFi 後，可以連接到 MQTT broker。
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    將 `<ID>` 替換為用作此設備客戶端名稱的唯一 ID，稍後用於此設備發布和訂閱的主題。*test.mosquitto.org* broker 是公共的，許多人都在使用，包括其他完成此作業的學生。擁有唯一的 MQTT 客戶端名稱和主題名稱可以確保你的程式碼不會與其他人的程式碼衝突。稍後在此作業中建立伺服器程式碼時，你也需要此 ID。
+    將 `<ID>` 替換為唯一 ID，這個 ID 將用作此裝置用戶端的名稱，之後也會用於此裝置發佈和訂閱的主題。 *test.mosquitto.org* 訊息代理程式是公開的，很多人都會使用，包括其他正在完成這項作業的學生。使用唯一的 MQTT 用戶端名稱和主題名稱，可確保你的程式碼不會與其他人的衝突。稍後在這項作業中建立伺服器程式碼時，也會用到這個 ID。
 
-    > 💁 你可以使用像 [GUIDGen](https://www.guidgen.com) 這樣的網站生成唯一 ID。
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` 是 MQTT broker 的 URL。
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` 是此 MQTT 客戶端在 broker 上的唯一名稱。
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. 打開 `main.cpp` 文件，並在 `connectWiFi` 函數下方、`setup` 函數上方添加以下程式碼：
+1. 開啟 `main.cpp` 檔案，並在以下函式下方加入下列程式碼： `connectWiFi` 函式上方，以及 `setup` 函式：
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    此程式碼使用 Wio Terminal WiFi 函式庫建立 WiFi 客戶端，並使用它建立 MQTT 客戶端。
+    這段程式碼使用 Wio Terminal WiFI 程式庫建立 WiFi 用戶端，並以此建立 MQTT 用戶端。
 
-1. 在此程式碼下方添加以下內容：
+1. 在這段程式碼下方加入以下內容：
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,11 +183,11 @@ Wio Terminal 連接到 WiFi 後，可以連接到 MQTT broker。
     }
     ```
 
-    此函數測試與 MQTT broker 的連接，並在未連接時重新連接。它會在未連接時進行迴圈，並嘗試使用配置標頭文件中定義的唯一客戶端名稱進行連接。
+    此函式會測試與 MQTT 訊息代理程式的連線，並在未連接時重新連接。只要尚未連接，它就會不斷執行迴圈，並使用設定標頭檔中定義的唯一用戶端名稱嘗試連接。
 
-    如果連接失敗，5 秒後重試。
+    If the connection fails, it retries after 5 seconds.
 
-1. 在 `reconnectMQTTClient` 函數下方添加以下程式碼：
+1. 在以下函式下方加入下列程式碼： `reconnectMQTTClient` 函式：
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ Wio Terminal 連接到 WiFi 後，可以連接到 MQTT broker。
     }
     ```
 
-    此程式碼為客戶端設置 MQTT broker，並設置接收到訊息時的回調函數。然後嘗試連接到 broker。
+    這段程式碼會為用戶端設定 MQTT 訊息代理程式，並設定收到訊息時的回呼函式，然後嘗試連接至訊息代理程式。
 
-1. 在 WiFi 連接後，在 `setup` 函數中調用 `createMQTTClient` 函數。
+1. 呼叫 `createMQTTClient` 函式，並在 `setup` 函式中於 WiFi 連接後執行。
 
-1. 用以下程式碼替換整個 `loop` 函數：
+1. 將整個 `loop` 函式替換為以下內容：
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Wio Terminal 連接到 WiFi 後，可以連接到 MQTT broker。
     }
     ```
 
-    此程式碼首先重新連接到 MQTT broker。這些連接很容易中斷，因此定期檢查並在必要時重新連接是值得的。然後調用 MQTT 客戶端的 `loop` 方法，處理任何在訂閱主題上接收到的訊息。此應用程式是單執行緒的，因此訊息無法在背景執行緒上接收，因此需要在主執行緒上分配時間來處理任何等待的網路連接訊息。
+    這段程式碼首先會重新連接至 MQTT 訊息代理程式。這些連線很容易中斷，因此值得定期檢查，並在有需要時重新連接。然後，它會呼叫 MQTT 用戶端上的 `loop` 方法，處理訂閱主題上收到的訊息。這個應用程式採用單執行緒，因此無法在背景執行緒中接收訊息；因此需要在主執行緒中安排時間，以處理網絡連線上等候中的訊息。
 
-    最後，2 秒的延遲確保光線水平不會發送得太頻繁，並減少設備的功耗。
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. 將程式碼上傳到你的 Wio Terminal，並使用序列監視器查看設備連接到 WiFi 和 MQTT。
+1. 將程式碼上載至 Wio Terminal，並使用序列監視器查看裝置連接至 WiFi 和 MQTT 的情況。
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Wio Terminal 連接到 WiFi 後，可以連接到 MQTT broker。
     Attempting MQTT connection...connected
     ```
 
-> 💁 你可以在 [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) 資料夾中找到此程式碼。
+> 💁 你可以在以下位置找到這段程式碼： [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) 資料夾。
 
-😀 你已成功將設備連接到 MQTT broker。
+😀 你已成功將裝置連接至 MQTT 訊息代理程式。
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

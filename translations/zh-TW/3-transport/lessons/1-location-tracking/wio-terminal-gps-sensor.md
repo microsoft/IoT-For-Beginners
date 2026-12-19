@@ -1,60 +1,60 @@
-# 讀取 GPS 數據 - Wio Terminal
+# 讀取 GPS 資料 - Wio Terminal
 
-在本課程中，您將為 Wio Terminal 添加一個 GPS 感測器，並從中讀取數據。
+在本課程的這個部分，您將在 Wio Terminal 上新增 GPS 感測器，並讀取其數值。
 
 ## 硬體
 
-Wio Terminal 需要一個 GPS 感測器。
+Wio Terminal 需要 GPS 感測器。
 
-您將使用的感測器是 [Grove GPS Air530 感測器](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)。此感測器可以連接到多個 GPS 系統，以快速且精確地定位。該感測器由兩部分組成——感測器的核心電子元件，以及通過細線連接的外部天線，用於接收來自衛星的無線電波。
+您將使用的感測器是 [Grove GPS Air530 感測器](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)。這款感測器可連接多個 GPS 系統，快速且精確地定位。感測器由兩個部分組成：感測器的核心電子元件，以及透過細線連接的外接天線，用來接收衛星的無線電波。
 
-這是一個 UART 感測器，因此它通過 UART 傳輸 GPS 數據。
+這是 UART 感測器，因此會透過 UART 傳送 GPS 資料。
 
 ### 連接 GPS 感測器
 
-Grove GPS 感測器可以連接到 Wio Terminal。
+Grove GPS 感測器可以連接至 Wio Terminal。
 
 #### 任務 - 連接 GPS 感測器
 
 連接 GPS 感測器。
 
-![一個 Grove GPS 感測器](../../../../../translated_images/zh-TW/grove-gps-sensor.247943bf69b03f0d.webp)
+![Grove GPS 感測器](../../../../../translated_images/zh-TW/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. 將 Grove 線纜的一端插入 GPS 感測器上的插槽。它只能以一種方式插入。
+1. 將 Grove 連接線的一端插入 GPS 感測器上的插槽。這個插頭只有一個方向可以插入。
 
-1. 在 Wio Terminal 未連接到電腦或其他電源的情況下，將 Grove 線纜的另一端連接到 Wio Terminal 左側的 Grove 插槽（面向螢幕時）。這是靠近電源按鈕的插槽。
+1. 請先將 Wio Terminal 與電腦或其他電源供應器斷開，再將 Grove 連接線的另一端接到 Wio Terminal 左側的 Grove 插槽（面向螢幕時）。這是最靠近電源按鈕的插槽。
 
-    ![Grove GPS 感測器連接到左側插槽](../../../../../translated_images/zh-TW/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Grove GPS 感測器已連接至左側插槽](../../../../../translated_images/zh-TW/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. 將 GPS 感測器放置在附帶的天線可以看到天空的位置——理想情況下靠近窗戶或在室外。天線周圍沒有障礙物時，信號會更清晰。
+1. 擺放 GPS 感測器，讓連接的天線可以看到天空，最好放在開啟的窗戶旁或室外。天線前方沒有遮擋物時，會更容易接收到清晰的訊號。
 
-1. 現在可以將 Wio Terminal 連接到您的電腦。
+1. 現在可以將 Wio Terminal 連接到電腦。
 
-1. GPS 感測器有兩個 LED 指示燈——藍色 LED 在傳輸數據時閃爍，綠色 LED 在接收來自衛星的數據時每秒閃爍一次。當您啟動 Wio Terminal 時，確保藍色 LED 正在閃爍。幾分鐘後，綠色 LED 會開始閃爍——如果沒有，您可能需要重新調整天線的位置。
+1. GPS 感測器有 2 個 LED：藍色 LED 在傳送資料時會閃爍，綠色 LED 則會在接收衛星資料時每秒閃爍一次。啟動 Wio Terminal 時，請確認藍色 LED 正在閃爍。幾分鐘後，綠色 LED 會開始閃爍；如果沒有，您可能需要重新調整天線的位置。
 
-## 編程 GPS 感測器
+## 編寫 GPS 感測器程式
 
-現在可以為 Wio Terminal 編寫程式，以使用連接的 GPS 感測器。
+現在可以編寫 Wio Terminal 程式，以使用連接的 GPS 感測器。
 
-### 任務 - 編程 GPS 感測器
+### 任務 - 編寫 GPS 感測器程式
 
-為設備編寫程式。
+為裝置編寫程式。
 
-1. 使用 PlatformIO 創建一個全新的 Wio Terminal 專案。將此專案命名為 `gps-sensor`。在 `setup` 函數中添加程式碼以配置串列埠。
+1. 使用 PlatformIO 建立全新的 Wio Terminal 專案。將此專案命名為 `gps-sensor`。在 `setup` 函式中新增程式碼，以設定序列埠。
 
-1. 在 `main.cpp` 文件的頂部添加以下 include 指令。這將包含一個用於配置左側 Grove 埠為 UART 的標頭文件。
+1. 在 `main.cpp` 檔案的開頭新增以下 include 指示詞。這會引入一個標頭檔，其中包含設定左側 Grove 連接埠為 UART 的函式。
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. 在此之下，添加以下程式碼行以聲明一個與 UART 埠的串列埠連接：
+1. 在這段程式碼下方，新增以下程式碼行，宣告與 UART 連接埠的序列埠連線：
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. 您需要添加一些程式碼，將一些內部信號處理程序重定向到此串列埠。在 `Serial3` 聲明的下方添加以下程式碼：
+1. 您需要新增一些程式碼，將部分內部訊號處理常式重新導向至此序列埠。在 `Serial3` 宣告下方新增以下程式碼：
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Grove GPS 感測器可以連接到 Wio Terminal。
     }
     ```
 
-1. 在 `setup` 函數中，`Serial` 埠配置的下方，使用以下程式碼配置 UART 串列埠：
+1. 在 `setup` 函式中，位於設定 `Serial` 連接埠的程式碼下方，使用以下程式碼設定 UART 序列埠：
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Grove GPS 感測器可以連接到 Wio Terminal。
     delay(1000);
     ```
 
-1. 在 `setup` 函數中的此程式碼下方，添加以下程式碼以將 Grove 引腳連接到串列埠：
+1. 在 `setup` 函式中的這段程式碼下方，新增以下程式碼，將 Grove 接腳連接至序列埠：
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. 在 `loop` 函數之前，添加以下函數以將 GPS 數據發送到串列監視器：
+1. 在 `loop` 函式之前新增以下函式，將 GPS 資料傳送至序列監控視窗：
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Grove GPS 感測器可以連接到 Wio Terminal。
     }
     ```
 
-1. 在 `loop` 函數中，添加以下程式碼以從 UART 串列埠讀取數據並將輸出打印到串列監視器：
+1. 在 `loop` 函式中，新增以下程式碼，從 UART 序列埠讀取資料並將輸出內容印出至序列監控視窗：
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Grove GPS 感測器可以連接到 Wio Terminal。
     delay(1000);
     ```
 
-    此程式碼從 UART 串列埠讀取數據。`readStringUntil` 函數會讀取直到終止符（在此情況下為換行符）的內容。這將讀取整個 NMEA 語句（NMEA 語句以換行符結尾）。只要可以從 UART 串列埠讀取數據，就會讀取數據並通過 `printGPSData` 函數發送到串列監視器。一旦無法再讀取數據，`loop` 將延遲 1 秒（1,000 毫秒）。
+    這段程式碼會從 UART 序列埠讀取資料。 `readStringUntil` 函式會讀取資料，直到遇到終止字元為止；在此例中，終止字元是換行字元。這會讀取一整句 NMEA 語句 (NMEA 語句以換行字元作為終止符)。只要 UART 序列埠還有資料可讀取，就會讀取資料，並透過 `printGPSData` 函式傳送至序列監控視窗。讀取不到更多資料後， `loop` 會延遲 1 秒 (1,000 毫秒).
 
-1. 編譯並將程式碼上傳到 Wio Terminal。
+1. 建置程式碼並上傳至 Wio Terminal。
 
-1. 上傳完成後，您可以使用串列監視器監控 GPS 數據。
+1. 上傳完成後，您可以使用序列監控視窗監看 GPS 資料。
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,9 +135,13 @@ Grove GPS 感測器可以連接到 Wio Terminal。
     $BDGSV,1,1,00*68
     ```
 
-> 💁 您可以在 [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) 資料夾中找到此程式碼。
+> 💁 您可以在 [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 您的 GPS 感測器程式成功了！
+😀 您的 GPS 感測器程式已成功執行!
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對於因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
 # 語音轉文字 - Raspberry Pi
 
-在這部分課程中，你將撰寫程式碼，使用語音服務將錄製的音頻中的語音轉換為文字。
+在本課程的這個部分，你將編寫程式碼，使用語音服務將擷取的音訊中的語音轉換為文字。
 
-## 將音頻發送到語音服務
+## 將音訊傳送至語音服務
 
-可以使用 REST API 將音頻發送到語音服務。要使用語音服務，首先需要請求一個存取權杖，然後使用該權杖訪問 REST API。這些存取權杖每 10 分鐘會過期，因此你的程式碼應該定期請求它們，以確保它們始終是最新的。
+你可以使用 REST API 將音訊傳送至語音服務。要使用語音服務，你首先需要要求取得存取權杖，然後使用該權杖存取 REST API。這些存取權杖會在 10 分鐘後過期，因此你的程式碼應定期要求取得新權杖，確保權杖一直是最新的。
 
-### 任務 - 獲取存取權杖
+### 任務 - 取得存取權杖
 
-1. 在你的 Raspberry Pi 上打開 `smart-timer` 專案。
+1. 開啟 `smart-timer` 你 Pi 上的專案。
 
-1. 刪除 `play_audio` 函數。由於你不需要智能計時器重複你所說的內容，因此不再需要這個函數。
+1. 移除 `play_audio` 函式。這已不再需要，因為你不希望智慧計時器重複播放你所說的內容。
 
-1. 在 `app.py` 檔案的頂部新增以下匯入：
+1. 在 `app.py` 檔案頂部加入以下匯入項目：
 
     ```python
     import requests
     ```
 
-1. 在 `while True` 迴圈上方新增以下程式碼，來宣告語音服務的一些設定：
+1. 在 `while True` 迴圈上方加入以下程式碼，宣告語音服務的一些設定：
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@
     language = '<language>'
     ```
 
-    將 `<key>` 替換為你的語音服務資源的 API 金鑰。將 `<location>` 替換為你創建語音服務資源時使用的位置。
+    將 `<key>` 替換為語音服務資源的 API 金鑰。將 `<location>` 替換為你建立語音服務資源時使用的位置。
 
-    將 `<language>` 替換為你將使用的語言的地區名稱，例如英語使用 `en-GB`，粵語使用 `zn-HK`。你可以在 [Microsoft Docs 的語言和語音支持文件](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) 中找到支持的語言及其地區名稱的列表。
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. 在這段程式碼下方，新增以下函數以獲取存取權杖：
+1. 在此下方，加入以下函式以取得存取權杖：
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@
         return str(response.text)
     ```
 
-    這會調用一個權杖發行端點，將 API 金鑰作為標頭傳遞。此調用返回一個存取權杖，可用於調用語音服務。
+    這會呼叫發出權杖的端點，並將 API 金鑰作為標頭傳遞。此呼叫會傳回可用來呼叫語音服務的存取權杖。
 
-1. 在這段程式碼下方，宣告一個函數，使用 REST API 將錄製的音頻中的語音轉換為文字：
+1. 在此下方，宣告一個函式，使用 REST API 將擷取的音訊中的語音轉換為文字：
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. 在這個函數內，設置 REST API 的 URL 和標頭：
+1. 在此函式內，設定 REST API URL 和標頭：
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@
     }
     ```
 
-    這會使用語音服務資源的位置構建一個 URL。然後使用 `get_access_token` 函數獲取的存取權杖填充標頭，並添加用於錄製音頻的採樣率。最後，定義一些參數，這些參數將與 URL 一起傳遞，包含音頻中的語言。
+    這會使用語音服務資源的位置建構 URL。然後會在標頭中填入來自 `get_access_token` 函式的存取權杖，以及用於擷取音訊的取樣率。最後，它會定義一些要隨 URL 傳遞的參數，其中包含音訊中的語言。
 
-1. 在這段程式碼下方，新增以下程式碼以調用 REST API 並獲取返回的文字：
+1. 在此下方，加入以下程式碼以呼叫 REST API 並取得文字：
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@
         return ''
     ```
 
-    這會調用 URL，並解碼響應中返回的 JSON 值。響應中的 `RecognitionStatus` 值指示是否成功將語音提取為文字。如果該值為 `Success`，則函數返回文字，否則返回空字串。
+    這會呼叫 URL，並解碼回應中傳回的 JSON 值。回應中的 `RecognitionStatus` 值表示呼叫是否成功將語音轉換為文字，而如果此值是 `Success` ，函式便會傳回文字，否則會傳回空字串。
 
-1. 在 `while True:` 迴圈上方，定義一個函數來處理語音轉文字服務返回的文字。這個函數目前只會將文字打印到控制台。
+1. 在 `while True:` 迴圈上方，定義一個函式來處理語音轉文字服務傳回的文字。此函式目前只會將文字列印到主控台。
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. 最後，在 `while True` 迴圈中，將 `play_audio` 的調用替換為 `convert_speech_to_text` 函數的調用，並將文字傳遞給 `process_text` 函數：
+1. 最後，將對 `play_audio` 在 `while True` 迴圈中的呼叫，替換為對 `convert_speech_to_text` 函式的呼叫，並將文字傳遞至 `process_text` 函式：
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. 運行程式碼。按下按鈕並對著麥克風說話。完成後鬆開按鈕，音頻將被轉換為文字並打印到控制台。
+1. 執行程式碼。按下按鈕並對着咪高峰說話。完成後放開按鈕，音訊便會轉換為文字並列印到主控台。
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@
     Welcome to IoT for beginners.
     ```
 
-    嘗試不同類型的句子，以及一些發音相同但意思不同的句子。例如，如果你使用英語，說 "I want to buy two bananas and an apple too"，並注意它如何根據單詞的上下文正確使用 to、two 和 too，而不僅僅是根據發音。
+    試試不同類型的句子，也試試包含發音相同但意思不同的字詞的句子。例如，如果你以英語交談，請說「I want to buy two bananas and an apple too」，並留意系統如何根據字詞的上下文，而不只是發音，選用正確的 to、two 和 too。
 
-> 💁 你可以在 [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) 資料夾中找到這段程式碼。
+> 💁 你可以在 [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) 資料夾中找到此程式碼。
 
-😀 你的語音轉文字程式成功了！
+😀 你的語音轉文字程式已成功執行!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,8 +1,10 @@
-# 捕捉音訊 - 虛擬物聯網裝置
+# 擷取音訊 - 虛擬 IoT 裝置
 
-在本課程稍後的部分，您將使用的 Python 函式庫能將語音轉換為文字，這些函式庫在 Windows、macOS 和 Linux 上內建了音訊捕捉功能。您在這裡無需執行任何操作。
+你稍後在本課中將使用的 Python 程式庫，已內置適用於 Windows、macOS 和 Linux 的音訊擷取功能。你在這裏無需進行任何操作。
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

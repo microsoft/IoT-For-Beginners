@@ -1,69 +1,69 @@
-# 讀取 GPS 數據 - 虛擬物聯網硬件
+# 讀取 GPS 數據 - 虛擬 IoT 硬件
 
-在本課程中，你將為虛擬物聯網設備添加一個 GPS 感測器，並從中讀取數據。
+在本課程的這部分，你會在虛擬 IoT 裝置加入 GPS 感應器，並讀取它的數值。
 
 ## 虛擬硬件
 
-虛擬物聯網設備將使用一個模擬的 GPS 感測器，該感測器可通過 UART 串口訪問。
+虛擬 IoT 裝置會使用模擬 GPS 感應器，並透過序列埠以 UART 存取。
 
-實體的 GPS 感測器會有一個天線，用來接收來自 GPS 衛星的電波，並將 GPS 信號轉換為 GPS 數據。虛擬版本則模擬這一過程，允許你設置緯度和經度、發送原始 NMEA 句子，或者上傳包含多個位置的 GPX 文件，這些位置可以依次返回。
+實體 GPS 感應器會使用天線接收 GPS 衛星發出的無線電波，並將 GPS 訊號轉換成 GPS 數據。虛擬版本則透過允許你設定緯度和經度、傳送原始 NMEA 句子，或上載包含多個位置的 GPX 檔案（可依次傳回各個位置）來模擬這個過程。
 
-> 🎓 NMEA 句子將在本課程後續部分進行講解
+> 🎓 NMEA 句子會在本課程稍後介紹
 
-### 在 CounterFit 中添加感測器
+### 將感應器加入 CounterFit
 
-要使用虛擬 GPS 感測器，你需要在 CounterFit 應用中添加一個。
+要使用虛擬 GPS 感應器，你需要在 CounterFit 應用程式加入一個感應器
 
-#### 任務 - 在 CounterFit 中添加感測器
+#### 任務 - 將感應器加入 CounterFit
 
-在 CounterFit 應用中添加 GPS 感測器。
+將 GPS 感應器加入 CounterFit 應用程式。
 
-1. 在你的電腦上創建一個名為 `gps-sensor` 的新 Python 應用，並在其中建立一個名為 `app.py` 的文件和一個 Python 虛擬環境，然後添加 CounterFit 的 pip 套件。
+1. 在電腦上建立一個新的 Python 應用程式，並放在名為 `gps-sensor` 的資料夾中，當中只有一個名為 `app.py` 的檔案，並建立 Python 虛擬環境，然後加入 CounterFit pip 套件。
 
-    > ⚠️ 如果需要，你可以參考[第 1 課中創建和設置 CounterFit Python 項目的指導](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md)。
+    > ⚠️ 如有需要，你可以參考 [第 1 課中建立和設定 CounterFit Python 專案的指示](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. 安裝額外的 Pip 套件，以便安裝一個 CounterFit shim，該 shim 可以通過串口與基於 UART 的感測器通信。確保你是在啟動了虛擬環境的終端中進行安裝。
+1. 安裝另一個 Pip 套件，以安裝可透過序列連線與 UART 感應器通訊的 CounterFit shim。請確保在已啟用虛擬環境的終端機中安裝。
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. 確保 CounterFit 網頁應用正在運行。
+1. 確保 CounterFit 網頁應用程式正在執行
 
-1. 創建一個 GPS 感測器：
+1. 建立 GPS 感應器：
 
-    1. 在 *Sensors* 面板的 *Create sensor* 框中，展開 *Sensor type* 下拉框並選擇 *UART GPS*。
+    1. 在 <em>建立感應器</em> 方格中，於 <em>感應器</em> 窗格選擇 <em>感應器類型</em> 方格，然後選取 *UART GPS*.
 
-    1. 保持 *Port* 設置為 */dev/ttyAMA0*。
+    1. 將 <em>連接埠</em> 保持設定為 */dev/ttyAMA0*
 
-    1. 點擊 **Add** 按鈕，在 `/dev/ttyAMA0` 端口上創建 GPS 感測器。
+    1. 選取 <strong>新增</strong> 按鈕，在連接埠 `/dev/ttyAMA0`
 
-    ![GPS 感測器設置](../../../../../translated_images/zh-HK/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
+    ![上的 GPS 感應器設定](../../../../../translated_images/zh-HK/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    GPS 感測器將被創建並顯示在感測器列表中。
+    GPS 感應器會建立並顯示在感應器清單中。
 
-    ![已創建的 GPS 感測器](../../../../../translated_images/zh-HK/counterfit-gps-sensor.3fbb15af0a536756.webp)
+    ![已建立的 GPS 感應器](../../../../../translated_images/zh-HK/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## 編程 GPS 感測器
+## 編寫 GPS 感應器程式
 
-現在可以為虛擬物聯網設備編程以使用虛擬 GPS 感測器。
+現在可以編寫虛擬 IoT 裝置程式，以使用虛擬 GPS 感應器。
 
-### 任務 - 編程 GPS 感測器
+### 任務 - 編寫 GPS 感應器程式
 
-編程 GPS 感測器應用。
+編寫 GPS 感應器應用程式。
 
-1. 確保 `gps-sensor` 應用已在 VS Code 中打開。
+1. 確保 `gps-sensor` 應用程式已在 VS Code 中開啟
 
-1. 打開 `app.py` 文件。
+1. 開啟 `app.py` 檔案
 
-1. 在 `app.py` 文件的頂部添加以下代碼，以連接應用到 CounterFit：
+1. 在 `app.py` 的頂部加入以下程式碼，將應用程式連接至 CounterFit：
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. 在其下方添加以下代碼以導入一些需要的庫，包括 CounterFit 串口庫：
+1. 在這段程式碼下方加入以下程式碼，以匯入所需的程式庫，包括 CounterFit 序列埠的程式庫：
 
     ```python
     import time
@@ -72,9 +72,9 @@
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    此代碼從 `counterfit_shims_serial` Pip 套件中導入 `serial` 模塊。然後連接到 `/dev/ttyAMA0` 串口——這是虛擬 GPS 感測器用於其 UART 端口的地址。
+    此程式碼會從 `serial` 模組匯入 `counterfit_shims_serial` Pip 套件。然後連接至 `/dev/ttyAMA0` 序列埠 - 這是虛擬 GPS 感應器用於 UART 連接埠的序列埠位址。
 
-1. 在其下方添加以下代碼以從串口讀取數據並將值打印到控制台：
+1. 在這段程式碼下方加入以下程式碼，從序列埠讀取資料並在主控台輸出數值：
 
     ```python
     def print_gps_data(line):
@@ -90,46 +90,48 @@
         time.sleep(1)
     ```
 
-    定義了一個名為 `print_gps_data` 的函數，用於將傳入的行打印到控制台。
+    名為 `print_gps_data` 的函式會將傳入的文字行輸出到主控台。
 
-    接著代碼進行無限循環，在每次循環中從串口讀取多行文本。它會為每行調用 `print_gps_data` 函數。
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    在所有數據讀取完成後，循環會休眠 1 秒，然後再次嘗試。
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. 運行此代碼，確保使用與 CounterFit 應用運行的終端不同的終端，以便 CounterFit 應用保持運行。
+1. 執行此程式碼時，請使用與執行 CounterFit 應用程式不同的終端機，讓 CounterFit 應用程式繼續執行。
 
-1. 從 CounterFit 應用中更改 GPS 感測器的值。你可以通過以下方式之一進行操作：
+1. 在 CounterFit 應用程式中，變更 GPS 感應器的數值。你可以透過以下其中一種方式進行：
 
-    * 將 **Source** 設置為 `Lat/Lon`，並設置明確的緯度、經度以及用於獲取 GPS 定位的衛星數量。此值僅會發送一次，因此勾選 **Repeat** 框以使數據每秒重複發送。
+    * 將 <strong>來源</strong> 設定為 `Lat/Lon`，並明確設定緯度、經度和用於取得 GPS 定位的衛星數目。此數值只會傳送一次，因此請勾選 <strong>重複</strong> 方格，讓資料每秒重複傳送。
 
-      ![選擇緯度和經度的 GPS 感測器](../../../../../translated_images/zh-HK/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![已選取緯度和經度的 GPS 感應器](../../../../../translated_images/zh-HK/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * 將 **Source** 設置為 `NMEA`，並在文本框中添加一些 NMEA 句子。所有這些值都會被發送，每個新的 GGA（位置修正）句子可以在 1 秒延遲後被讀取。
+    * 將 <strong>來源</strong> 設定為 `NMEA` ，並在文字方格中加入一些 NMEA 句子。所有數值都會傳送，每個新的 GGA 位置定位 (句子) 都會在延遲 1 秒後才可讀取。
 
-      ![設置 NMEA 句子的 GPS 感測器](../../../../../translated_images/zh-HK/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
+      ![已設定 NMEA 句子的 GPS 感應器](../../../../../translated_images/zh-HK/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      你可以使用像 [nmeagen.org](https://www.nmeagen.org) 這樣的工具通過在地圖上繪製來生成這些句子。這些值僅會發送一次，因此勾選 **Repeat** 框以使數據在全部發送後每秒重複一次。
+      你可以使用例如 [nmeagen.org](https://www.nmeagen.org) 這類工具，在地圖上繪製路線來產生這些句子。這些數值只會傳送一次，因此請勾選 <strong>重複</strong> 方格，讓資料在全部傳送完畢一秒後再次傳送。
 
-    * 將 **Source** 設置為 GPX 文件，並上傳一個包含軌跡位置的 GPX 文件。你可以從一些流行的地圖和徒步網站（如 [AllTrails](https://www.alltrails.com/)）下載 GPX 文件。這些文件包含多個 GPS 位置作為軌跡，GPS 感測器將以 1 秒間隔返回每個新位置。
+    * 將 <strong>來源</strong> 設定為 GPX 檔案，並上載包含路線位置的 GPX 檔案。你可以從多個熱門地圖和遠足網站下載 GPX 檔案，例如 [AllTrails](https://www.alltrails.com/)。這些檔案會將多個 GPS 位置記錄成路線，而 GPS 感應器會每隔 1 秒傳回一個新位置。
 
-      ![設置 GPX 文件的 GPS 感測器](../../../../../translated_images/zh-HK/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
+      ![已設定 GPX 檔案的 GPS 感應器](../../../../../translated_images/zh-HK/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      這些值僅會發送一次，因此勾選 **Repeat** 框以使數據在全部發送後每秒重複一次。
+      這些數值只會傳送一次，因此請勾選 <strong>重複</strong> 方格，讓資料在全部傳送完畢一秒後再次傳送。
 
-    配置好 GPS 設置後，選擇 **Set** 按鈕以將這些值提交到感測器。
+    設定好 GPS 後，選取 <strong>設定</strong> 按鈕，將這些數值套用至感應器。
 
-1. 你將看到來自 GPS 感測器的原始輸出，類似以下內容：
+1. 你會看到 GPS 感應器的原始輸出，內容大約如下：
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 你可以在 [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) 文件夾中找到此代碼。
+> 💁 你可以在以下位置找到此程式碼： [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) 資料夾。
 
-😀 你的 GPS 感測器程式成功了！
+😀 你的 GPS 感應器程式成功運作！!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

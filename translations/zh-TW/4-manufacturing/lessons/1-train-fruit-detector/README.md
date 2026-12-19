@@ -1,12 +1,12 @@
-# 訓練水果品質檢測器
+# 訓練水果品質偵測器
 
-![本課程概述的手繪筆記](../../../../../translated_images/zh-TW/lesson-15.843d21afdc6fb2bb.webp)
+![本課程的手繪筆記概覽](../../../../../translated_images/zh-TW/lesson-15.843d21afdc6fb2bb.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大版本。
+> 手繪筆記作者： [Nitya Narasimhan](https://github.com/nitya)。點擊圖片可檢視較大版本。
 
-此影片概述了 Azure Custom Vision 服務，這是本課程中將介紹的服務。
+這部影片概覽 Azure Custom Vision 服務，這項服務將在本課程中介紹。
 
-[![Custom Vision – 機器學習變得簡單 | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision－讓機器學習變簡單 | Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
 > 🎥 點擊上方圖片觀看影片
 
@@ -16,95 +16,95 @@
 
 ## 簡介
 
-人工智慧 (AI) 和機器學習 (ML) 的快速發展為現代開發者提供了廣泛的能力。ML 模型可以被訓練來識別影像中的不同事物，包括未成熟的水果，這可以用於物聯網 (IoT) 設備中，幫助在收穫或工廠及倉庫加工過程中進行產品分類。
+人工智慧的近期興起 (AI) 與機器學習 (ML) 為現今的開發人員提供了各式各樣的功能。機器學習模型可以訓練成辨識影像中的不同事物，包括未成熟的水果；這項技術可用於 IoT 裝置，協助在採收時或工廠、倉庫的處理過程中分類農產品。
 
-在本課程中，您將學習影像分類——使用 ML 模型來區分不同事物的影像。您將學習如何訓練影像分類器，以區分品質良好的水果和品質不佳的水果，例如未成熟、過熟、碰傷或腐爛的水果。
+在本課程中，您將了解影像分類，也就是運用機器學習模型區分不同事物的影像。您將學習如何訓練影像分類器，辨識品質良好的水果，以及品質不佳的水果，例如尚未成熟、過熟、瘀傷或腐爛的水果。
 
-本課程將涵蓋以下內容：
+本課程將介紹：
 
-* [使用 AI 和 ML 進行食品分類](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [透過機器學習進行影像分類](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [訓練影像分類器](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [測試您的影像分類器](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [重新訓練您的影像分類器](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [運用 AI 和機器學習分類食物](#using-ai-and-ml-to-sort-food)
+* [透過機器學習進行影像分類](#image-classification-via-machine-learning)
+* [訓練影像分類器](#train-an-image-classifier)
+* [測試影像分類器](#test-your-image-classifier)
+* [重新訓練影像分類器](#retrain-your-image-classifier)
 
-## 使用 AI 和 ML 進行食品分類
+## 運用 AI 和機器學習分類食物
 
-養活全球人口是一項艱鉅的任務，尤其是在以所有人都能負擔得起的價格提供食物的情況下。勞動力成本是其中最大的支出之一，因此農民越來越多地轉向自動化和物聯網等工具來降低勞動力成本。手工收割勞動強度大（且通常是非常辛苦的工作），在富裕國家正逐漸被機械取代。儘管使用機械收割降低了成本，但也有一個缺點——無法在收割時對食品進行分類。
+養活全球人口並不容易，尤其還要讓所有人都能以負擔得起的價格取得食物。人力是最大的成本之一，因此農民日益採用自動化和 IoT 等工具來降低人力成本。人工採收相當耗費人力 (而且往往是非常吃力的工作)，因此正逐漸由機械取代，特別是在較富裕的國家。使用機械採收雖然可以節省成本，但也有缺點：採收時無法分類食物。
 
-並非所有作物都能均勻成熟。例如，番茄在大多數果實準備收割時，藤上可能仍有一些未成熟的綠色果實。雖然提前收割這些果實是一種浪費，但對農民來說，使用機械收割所有果實並在後期處理未成熟的果實更便宜、更方便。
+並非所有作物都會同時成熟。以番茄為例，藤蔓上可能還有一些青綠色的果實，而大多數番茄已經可以採收。雖然提早採收這些果實很浪費，但對農民來說，使用機械一次採收所有果實，再於之後處理掉未成熟的農產品，反而更便宜也更容易。
 
-✅ 看看您附近農場或花園中正在生長的不同水果或蔬菜，或者商店中的水果或蔬菜。它們是否都成熟一致，還是您能看到成熟度的差異？
+✅ 不妨看看附近農場或自家菜園裡種植的水果或蔬菜，或是商店裡販售的水果蔬菜：它們的成熟度都一樣嗎？還是有所不同？
 
-自動化收割的興起將產品分類從收割階段移到了工廠。食品會在長長的輸送帶上運輸，人工團隊挑選出不符合品質標準的產品。儘管使用機械收割降低了成本，但人工分類食品仍然需要付出成本。
+自動化採收的興起，讓農產品的分類工作從採收現場轉移到工廠。食物會沿著長長的輸送帶移動，由一群人檢查農產品，挑出不符合品質標準的部分。機械讓採收成本降低了，但人工分類食物仍然需要成本。
 
-![如果檢測到紅色番茄，它會繼續前進。如果檢測到綠色番茄，則會被槓桿推入廢料箱](../../../../../translated_images/zh-TW/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![如果偵測到紅色番茄，就會讓它繼續前進，不受干擾。如果偵測到青綠色番茄，槓桿就會把它撥進廢棄物箱](../../../../../translated_images/zh-TW/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-下一步的演進是使用機器進行分類，這些機器可以內建於收割機中或位於加工廠內。第一代這些機器使用光學感測器檢測顏色，並控制執行器將綠色番茄推入廢料箱，使用槓桿或氣流將紅色番茄留在輸送帶網絡上繼續前進。
+下一步的演進是使用機器分類，這些機器可以安裝在採收機上，也可以設置在加工廠。第一代機器使用光學感測器偵測顏色，並控制致動器利用槓桿或氣流將青綠色番茄推進廢棄物箱，讓紅色番茄繼續沿著輸送帶網絡前進。
 
-在這段影片中，當番茄從一條輸送帶掉落到另一條輸送帶時，綠色番茄被檢測到並用槓桿推入廢料箱。
+在這部影片中，番茄從一條輸送帶落到另一條輸送帶時，機器會偵測青綠色番茄，並用槓桿將它們撥進箱子。
 
-✅ 在工廠或田地中，光學感測器需要什麼條件才能正常工作？
+✅ 在工廠或田地中，需要具備哪些條件，光學感測器才能正常運作？
 
-最新一代的分類機器利用 AI 和 ML，使用訓練模型來區分品質良好的產品和品質不佳的產品，不僅僅是通過顏色差異（如綠色番茄與紅色番茄），還包括外觀上的微妙差異，例如疾病或碰傷。
+這些分類機器的最新演進運用了 AI 和機器學習，使用經過訓練的模型來區分品質良好和不佳的農產品。模型不只會根據番茄青綠或紅色等明顯的顏色差異來判斷，也能辨識外觀上較細微的差異，從而發現病害或瘀傷。
 
 ## 透過機器學習進行影像分類
 
-傳統編程是將數據與算法結合，並生成輸出。例如，在上一個項目中，您使用 GPS 坐標和地理圍欄，應用 Azure Maps 提供的算法，並獲得該點是否在地理圍欄內或外的結果。輸入更多數據，您就能獲得更多輸出。
+傳統程式設計是將資料交給演算法處理，再取得輸出結果。舉例來說，在上一個專案中，您使用 GPS 座標和地理圍欄，套用 Azure Maps 提供的演算法，並取得該座標點位於地理圍欄內或外的結果。輸入更多資料，就會得到更多輸出。
 
-![傳統開發使用輸入和算法生成輸出。機器學習使用輸入和輸出數據訓練模型，該模型可以使用新輸入數據生成新輸出](../../../../../translated_images/zh-TW/traditional-vs-ml.5c20c169621fa539.webp)
+![傳統開發會將輸入資料交給演算法，並產生輸出結果。機器學習則使用輸入和輸出資料來訓練模型，而模型可以接收新的輸入資料，產生新的輸出結果](../../../../../translated_images/zh-TW/traditional-vs-ml.5c20c169621fa539.webp)
 
-機器學習則顛覆了這一過程——您從數據和已知輸出開始，機器學習算法從數據中學習。然後，您可以使用這個訓練好的算法（稱為 *機器學習模型* 或 *模型*），輸入新數據並獲得新輸出。
+機器學習則反其道而行：您從資料和已知的輸出結果開始，讓機器學習演算法從資料中學習。接著，您可以使用這個訓練完成的演算法，也就是所謂的 <em>機器學習模型</em> 或 <em>模型</em>, 輸入新資料，並取得新的輸出結果。
 
-> 🎓 機器學習算法從數據中學習的過程稱為 *訓練*。輸入和已知輸出稱為 *訓練數據*。
+> 🎓 機器學習演算法從資料中學習的過程稱為 <em>訓練</em>. 輸入資料和已知的輸出結果稱為 <em>訓練資料</em>.
 
-例如，您可以提供數百萬張未成熟香蕉的圖片作為輸入訓練數據，並將訓練輸出設為 `未成熟`，同時提供數百萬張成熟香蕉的圖片作為訓練數據，輸出設為 `成熟`。ML 算法將基於這些數據創建一個模型。然後，您可以將一張新的香蕉圖片提供給這個模型，它將預測該香蕉是成熟還是未成熟。
+舉例來說，您可以將數百萬張未成熟香蕉的圖片作為訓練輸入資料，並將訓練輸出設定為 `unripe`；再將數百萬張成熟香蕉的圖片作為訓練資料，並將輸出設定為 `ripe`。接著，機器學習演算法會根據這些資料建立模型。然後，您將一張新的香蕉圖片交給模型，模型就會預測這張圖片中的香蕉是成熟還是未成熟。
 
-> 🎓 ML 模型的結果稱為 *預測*
+> 🎓 機器學習模型的結果稱為 <em>預測</em>
 
-![兩根香蕉，一根成熟的香蕉預測為 99.7% 成熟，0.3% 未成熟；另一根未成熟的香蕉預測為 1.4% 成熟，98.6% 未成熟](../../../../../translated_images/zh-TW/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![兩根香蕉：一根預測為成熟的機率是 99.7%、未成熟的機率是 0.3%；另一根預測為成熟的機率是 1.4%、未成熟的機率是 98.6%](../../../../../translated_images/zh-TW/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML 模型不會給出二元答案，而是提供概率。例如，模型可能會給出一張香蕉的圖片，預測 `成熟` 的概率為 99.7%，`未成熟` 的概率為 0.3%。您的代碼將選擇最佳預測並判斷該香蕉是成熟的。
+機器學習模型不會給出二元答案，而是提供機率。舉例來說，模型收到一張香蕉圖片後，可能會預測香蕉成熟的機率是 `ripe` 99.7%，未成熟的機率是 `unripe` 0.3%。接著，您的程式會選擇機率最高的預測結果，並判定香蕉已經成熟。
 
-用於檢測影像的 ML 模型稱為 *影像分類器*——它接收標記的影像，並根據這些標記分類新影像。
+用來偵測這類影像的機器學習模型稱為 <em>影像分類器</em> 它會接收已標記的影像，再根據這些標籤為新影像分類。
 
-> 💁 這是一種簡化的說法，還有許多其他訓練模型的方法，不一定需要標記的輸出，例如無監督學習。如果您想了解更多關於 ML 的知識，請查看 [ML 初學者課程，一個包含 24 篇課程的機器學習課程](https://aka.ms/ML-beginners)。
+> 💁 這是簡化過的說明；訓練模型還有許多其他方法，不一定都需要已標記的輸出，例如非監督式學習。若想進一步了解機器學習，請參閱 [機器學習入門：一套共 24 堂課的機器學習課程](https://aka.ms/ML-beginners).
 
 ## 訓練影像分類器
 
-要成功訓練影像分類器，您需要數百萬張影像。然而，事實證明，一旦您擁有一個基於數百萬或數十億張各種影像訓練的影像分類器，您可以重複使用它並通過少量影像重新訓練它，並獲得良好的結果，這個過程稱為 *遷移學習*。
+若要成功訓練影像分類器，需要數百萬張影像。事實上，當您擁有一個使用數百萬或數十億張各類影像訓練完成的影像分類器後，就可以重複使用它，並透過稱為 <em>遷移式學習</em>.
 
-> 🎓 遷移學習是指將現有 ML 模型的學習成果轉移到基於新數據的新模型中。
+> 🎓 遷移式學習是將現有機器學習模型所學到的內容，轉移到根據新資料建立的新模型中。
 
-一旦影像分類器已經針對各種影像進行訓練，它的內部就能很好地識別形狀、顏色和模式。遷移學習允許模型利用它已經學會的影像部分識別能力，來識別新影像。
+影像分類器經過多種類影像的訓練後，其內部結構就能有效辨識形狀、顏色和模式。遷移式學習讓模型運用已學會的影像組成元素辨識能力，來辨識新的影像。
 
-![一旦能識別形狀，它們可以以不同的配置組成船或貓](../../../../../translated_images/zh-TW/shapes-to-images.1a309f0ea88dd66f.webp)
+![一旦能辨識各種形狀，就能透過不同的排列組合，拼出船或貓](../../../../../translated_images/zh-TW/shapes-to-images.1a309f0ea88dd66f.webp)
 
-您可以將其類比為兒童的形狀書籍，一旦您能識別半圓形、矩形和三角形，您就能根據這些形狀的配置識別帆船或貓。影像分類器可以識別形狀，而遷移學習則教它什麼樣的組合構成帆船或貓——或者成熟的香蕉。
+您可以把這想成兒童的形狀圖鑑：認得半圓形、長方形和三角形後，就能根據這些形狀的排列方式辨識帆船或貓。影像分類器能辨識形狀，而遷移式學習則教它哪些形狀組合代表船、貓或成熟的香蕉。
 
-有許多工具可以幫助您完成這項工作，包括基於雲的服務，這些服務可以幫助您訓練模型，然後通過 Web API 使用它。
+有許多工具可以協助您完成這項工作，包括雲端服務，能協助您訓練模型，並透過 Web API 使用模型。
 
-> 💁 訓練這些模型需要大量的計算能力，通常通過圖形處理單元 (GPU) 實現。與 Xbox 上讓遊戲畫面看起來令人驚嘆的專用硬件相同，GPU 也可以用於訓練機器學習模型。通過使用雲端，您可以租用強大計算機的 GPU 訓練模型，只需支付您需要的時間。
+> 💁 訓練這些模型需要大量運算能力，通常會使用圖形處理器，也就是 GPU。讓 Xbox 遊戲畫面如此精美的專用硬體，也能用來訓練機器學習模型。使用雲端服務，您可以租用配備 GPU 的高效能電腦來訓練模型，只在需要的時間使用所需的運算能力。
 
 ## Custom Vision
 
-Custom Vision 是一種基於雲的工具，用於訓練影像分類器。它允許您僅使用少量影像訓練分類器。您可以通過 Web 入口、Web API 或 SDK 上傳影像，並為每張影像提供 *標籤*，以標記該影像的分類。然後，您可以訓練模型並測試其性能。一旦您對模型感到滿意，您可以發布版本，通過 Web API 或 SDK 訪問它。
+Custom Vision 是一項以雲端為基礎的影像分類器訓練工具。您只需少量影像就能訓練分類器。您可以透過 Web 入口網站、Web API 或 SDK 上傳影像，並為每張影像加上 <em>標籤</em> 指出該影像的分類。接著，您可以訓練模型並測試其效能。對模型感到滿意後，就可以發佈模型版本，並透過 Web API 或 SDK 存取。
 
 ![Azure Custom Vision 標誌](../../../../../translated_images/zh-TW/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 您可以僅使用每個分類 5 張影像訓練 Custom Vision 模型，但影像越多效果越好。至少 30 張影像可以獲得更好的結果。
+> 💁 每個分類只要 5 張影像就能訓練自訂視覺模型，但影像越多越好。至少使用 30 張影像，效果會更佳。
 
-Custom Vision 是 Microsoft 提供的一系列 AI 工具的一部分，稱為 Cognitive Services。這些 AI 工具可以在不需要任何訓練或僅需少量訓練的情況下使用，包括語音識別和翻譯、語言理解和影像分析。這些工具在 Azure 中提供免費層。
+Custom Vision 是 Microsoft 多種 AI 工具之一，這些工具統稱為 Cognitive Services。部分工具不需訓練即可使用，部分則只需要少量訓練。工具包括語音辨識與翻譯、語言理解和影像分析。這些服務在 Azure 上提供免費層級。
 
-> 💁 免費層足以創建模型、訓練模型，然後用於開發工作。您可以在 [Microsoft Docs 上的 Custom Vision 限制和配額頁面](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn) 閱讀免費層的限制。
+> 💁 免費層級已足以建立模型、訓練模型，並用於開發工作。您可以在下列頁面查看免費層級的使用限制： [Microsoft 文件中的 Custom Vision 限制與配額頁面](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### 任務 - 創建 Cognitive Services 資源
+### 工作－建立認知服務資源
 
-要使用 Custom Vision，您需要使用 Azure CLI 在 Azure 中創建兩個 Cognitive Services 資源，一個用於 Custom Vision 訓練，另一個用於 Custom Vision 預測。
+若要使用 Custom Vision，您首先需要在 Azure 中使用 Azure CLI 建立兩個認知服務資源，一個用於 Custom Vision 訓練，另一個用於 Custom Vision 預測。
 
-1. 為此項目創建一個名為 `fruit-quality-detector` 的資源群組。
+1. 為此專案建立名為 `fruit-quality-detector`
 
-1. 使用以下命令創建一個免費的 Custom Vision 訓練資源：
+1. 的資源群組。使用下列命令建立免費的 Custom Vision 訓練資源：
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Custom Vision 是 Microsoft 提供的一系列 AI 工具的一部分，稱為 Co
                                         --location <location>
     ```
 
-    將 `<location>` 替換為您創建資源群組時使用的位置。
+    將 `<location>` 替換為建立資源群組時所使用的位置。
 
-    這將在您的資源群組中創建一個 Custom Vision 訓練資源。它將被命名為 `fruit-quality-detector-training`，並使用 `F0` sku，即免費層。`--yes` 選項表示您同意 Cognitive Services 的條款和條件。
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 如果您已經有一個使用任何 Cognitive Services 的免費帳戶，請使用 `S0` sku。
+> 💁 如果您已使用任何認知服務建立免費帳戶，請使用 `S0` sku。
 
-1. 使用以下命令創建一個免費的 Custom Vision 預測資源：
+1. 使用下列命令建立免費的 Custom Vision 預測資源：
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,102 +132,108 @@ Custom Vision 是 Microsoft 提供的一系列 AI 工具的一部分，稱為 Co
                                         --location <location>
     ```
 
-    將 `<location>` 替換為您創建資源群組時使用的位置。
+    將 `<location>` 替換為建立資源群組時所使用的位置。
 
-    這將在您的資源群組中創建一個 Custom Vision 預測資源。它將被命名為 `fruit-quality-detector-prediction`，並使用 `F0` sku，即免費層。`--yes` 選項表示您同意 Cognitive Services 的條款和條件。
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### 任務 - 創建影像分類器項目
+### 工作－建立影像分類器專案
 
-1. 打開 [CustomVision.ai](https://customvision.ai) 的 Custom Vision 入口，並使用您 Azure 帳戶的 Microsoft 帳戶登錄。
+1. 前往 Custom Vision 入口網站 [CustomVision.ai](https://customvision.ai)，並使用您 Azure 帳戶所用的 Microsoft 帳戶登入。
 
-1. 按照 Microsoft Docs 上 [建立分類器快速入門的創建新項目部分](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) 創建新的 Custom Vision 項目。UI 可能會更改，這些文檔始終是最新的參考。
+1. 依照 Microsoft 文件快速入門指南中「建立分類器」的 [「建立新專案」一節](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) 建立新的 Custom Vision 專案。使用者介面可能會變更，而這些文件永遠是最新的參考資料。
 
-    將您的項目命名為 `fruit-quality-detector`。
+    將專案命名為 `fruit-quality-detector`.
 
-    創建項目時，請確保使用您之前創建的 `fruit-quality-detector-training` 資源。使用 *分類* 項目類型、*多類別* 分類類型以及 *食品* 領域。
+    建立專案時，請務必使用先前建立的 `fruit-quality-detector-training` 資源。請選擇 <em>分類</em> 專案類型、 <em>多類別</em> 分類類型，以及 <em>食物</em> 網域。
 
-    ![Custom Vision 項目的設置，名稱設為 fruit-quality-detector，無描述，資源設為 fruit-quality-detector-training，項目類型設為分類，分類類型設為多類別，領域設為食品](../../../../../translated_images/zh-TW/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Custom Vision 專案設定：名稱設為 fruit-quality-detector，沒有描述，資源設為 fruit-quality-detector-training，專案類型設為分類，分類類型設為多類別，網域設為食物](../../../../../translated_images/zh-TW/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ 花些時間探索您的影像分類器的 Custom Vision UI。
+✅ 花點時間探索影像分類器的 Custom Vision 使用者介面。
 
-### 任務 - 訓練您的影像分類器項目
+### 工作－訓練影像分類器專案
 
-要訓練影像分類器，您需要多張水果的圖片，包括品質良好和品質不佳的水果，並標記為良好和不良，例如成熟和過熟的香蕉。
-💁 這些分類器可以用來分類任何東西的圖片，所以如果你手邊沒有不同品質的水果，你可以使用兩種不同類型的水果，或者貓和狗！
-理想情況下，每張照片應該只包含水果，背景要保持一致或有多種背景。確保背景中沒有任何與成熟或未成熟水果相關的特定元素。
+若要訓練影像分類器，您需要多張品質良好和不佳的水果圖片，並將它們標記為良好或不佳，例如成熟和過熟的香蕉。
 
-> 💁 非常重要的是，背景或與標籤分類無關的特定物品不應出現在照片中，否則分類器可能會根據背景進行分類。有一個皮膚癌分類器曾經用正常和癌症痣的照片進行訓練，而癌症痣的照片中都放置了尺子來測量大小。結果分類器幾乎100%準確地識別了照片中的尺子，而不是癌症痣。
+> 💁 這些分類器可以分類任何事物的影像，所以如果您手邊沒有品質各異的水果，可以改用兩種不同的水果，或是貓和狗。!
 
-影像分類器以非常低的解析度運行。例如，Custom Vision可以處理最大10240x10240的訓練和預測影像，但模型實際上是在227x227的影像上進行訓練和運行。較大的影像會縮小到這個尺寸，因此請確保您要分類的物品在影像中占據較大的部分，否則在分類器使用的小影像中可能會太小。
+理想情況下，每張圖片都應只包含水果，並使用一致的背景，或涵蓋各種不同背景。請確保背景中沒有任何與水果成熟或未成熟狀態有關的特定事物。
 
-1. 收集分類器所需的照片。每個標籤至少需要5張照片來訓練分類器，但越多越好。此外，還需要一些額外的照片來測試分類器。這些照片應該是同一物品的不同照片。例如：
+> 💁 請勿使用特定背景，或使用與各標籤所分類事物無關的特定物品，否則分類器可能只根據背景進行分類。曾有一個用來偵測皮膚癌的分類器，它使用正常和癌變的痣進行訓練，而癌變的痣旁邊都放著用來測量大小的尺。結果發現，分類器幾乎能以 100% 的準確率辨識圖片中的尺，而非癌變的痣。
 
-    * 使用2根成熟的香蕉，從不同角度拍攝每根香蕉的幾張照片，至少拍攝7張（5張用於訓練，2張用於測試），但最好更多。
+影像分類器會以非常低的解析度執行。例如，Custom Vision 可接受最高 10240x10240 的訓練和預測影像，但會以 227x227 的影像訓練及執行模型。較大的影像會縮小至這個尺寸，因此請確保要分類的物體在影像中占很大一部分，否則在分類器使用的較小影像中可能會太小。
 
-        ![2根不同香蕉的照片](../../../../../translated_images/zh-TW/banana-training-images.530eb203346d73bc.webp)
+1. 為分類器收集圖片。你至少需要為每個標籤準備 5 張圖片來訓練分類器，但越多越好。你還需要另外準備幾張圖片來測試分類器。這些圖片都應該是同一物體的不同影像。例如：
 
-    * 使用2根未成熟的香蕉重複相同的過程。
+    * 使用 2 根熟香蕉，從幾個不同角度各拍一些照片，至少拍 7 張 (5 張用於訓練，2 張用於測試)，但理想情況下應該更多。
 
-    您應該至少有10張訓練照片，其中至少5張成熟、5張未成熟，還有4張測試照片，2張成熟、2張未成熟。您的照片應該是png或jpeg格式，大小小於6MB。如果您使用iPhone拍攝，可能會生成高解析度的HEIC格式照片，因此需要進行轉換並可能縮小尺寸。照片越多越好，並且成熟和未成熟的數量應該相近。
+        ![2 根不同香蕉的照片](../../../../../translated_images/zh-TW/banana-training-images.530eb203346d73bc.webp)
 
-    如果您沒有成熟和未成熟的水果，可以使用不同的水果，或者任何您手邊的兩個物品。您也可以在[images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images)文件夾中找到一些成熟和未成熟香蕉的示例照片供您使用。
+    * 使用 2 根未熟香蕉重複相同的步驟
 
-1. 按照[Microsoft文檔中建立分類器快速入門的上傳和標記影像部分](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images)的指引，上傳您的訓練影像。將成熟的水果標記為`ripe`，未成熟的水果標記為`unripe`。
+    你應該至少有 10 張訓練影像，其中至少 5 張熟香蕉、5 張未熟香蕉；以及 4 張測試影像，其中 2 張熟香蕉、2 張未熟香蕉。影像應為 png 或 jpeg 格式，且小於 6MB。例如，如果你使用 iPhone 拍攝，影像可能是高解析度的 HEIC 格式，因此需要轉換，並可能需要縮小。影像越多越好，而且熟香蕉和未熟香蕉的數量應該相近。
 
-    ![上傳成熟和未成熟香蕉照片的對話框](../../../../../translated_images/zh-TW/image-upload-bananas.0751639f3815e0ec.webp)
+    如果你沒有熟果和未熟果，可以使用不同的水果，或任何手邊有的兩種物品。你也可以在以下資料夾中找到一些範例影像： [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) 資料夾中有熟香蕉和未熟香蕉的圖片可供使用。
 
-1. 按照[Microsoft文檔中建立分類器快速入門的訓練分類器部分](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier)的指引，使用您上傳的影像訓練影像分類器。
+1. 依照 [Microsoft 文件中建置分類器快速入門的上傳及標記影像一節](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) 上傳訓練影像。將熟果標記為 `ripe`，未熟果則標記為 `unripe`.
 
-    您將可以選擇訓練類型。選擇**快速訓練**。
+    ![顯示上傳熟香蕉和未熟香蕉圖片的上傳對話方塊](../../../../../translated_images/zh-TW/image-upload-bananas.0751639f3815e0ec.webp)
 
-分類器將開始訓練。訓練完成需要幾分鐘。
+1. 依照 [Microsoft 文件中建置分類器快速入門的訓練分類器一節](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) 使用你上傳的影像訓練影像分類器。
 
-> 🍌 如果您在分類器訓練期間決定吃掉您的水果，請確保您已經準備好足夠的測試影像！
+    系統會讓你選擇訓練類型。請選取 <strong>快速訓練</strong>.
 
-## 測試您的影像分類器
+接著分類器就會開始訓練。訓練需要幾分鐘才能完成。
 
-一旦您的分類器訓練完成，您可以通過提供新的影像來測試它的分類能力。
+> 🍌 如果你決定在分類器訓練期間吃掉水果，請先確認有足夠的影像可供測試!
 
-### 任務 - 測試您的影像分類器
+## 測試影像分類器
 
-1. 按照[Microsoft文檔中測試模型的指引](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model)，使用您之前準備的測試影像測試您的影像分類器，而不是使用訓練影像。
+分類器訓練完成後，你可以提供一張新的影像來測試分類器。
 
-    ![一根未成熟香蕉被預測為未成熟，概率為98.9%，成熟概率為1.1%](../../../../../translated_images/zh-TW/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+### 任務－測試影像分類器
 
-1. 嘗試使用您所有的測試影像並觀察概率。
+1. 依照 [Microsoft 文件中的測試模型文件](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) 測試影像分類器。請使用先前建立的測試影像，而不是用於訓練的影像。
 
-## 重新訓練您的影像分類器
+    ![一根未熟香蕉被預測為未熟，機率為 98.9%；被預測為熟，機率為 1.1%](../../../../../translated_images/zh-TW/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-當您測試分類器時，它可能不會給出您期望的結果。影像分類器使用機器學習根據影像中的特定特徵來預測影像是否符合某個標籤的概率。它並不理解影像中的內容——它不知道什麼是香蕉，也不理解什麼使香蕉成為香蕉而不是船。您可以通過使用分類器錯誤的影像重新訓練來改進分類器。
+1. 嘗試使用所有可取得的測試影像，並觀察預測機率。
 
-每次使用快速測試選項進行預測時，影像和結果都會被存儲。您可以使用這些影像重新訓練您的模型。
+## 重新訓練影像分類器
 
-### 任務 - 重新訓練您的影像分類器
+測試分類器時，結果可能不如預期。影像分類器使用機器學習，根據影像中特定特徵符合特定標籤的機率，來預測影像中的內容。它並不了解影像中的內容——它不知道香蕉是什麼，也不理解香蕉為什麼是香蕉而不是船。你可以使用分類器判斷錯誤的影像重新訓練，藉此改善分類器。
 
-1. 按照[Microsoft文檔中使用預測影像進行訓練的指引](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training)，使用每張影像的正確標籤重新訓練您的模型。
+每次使用快速測試選項進行預測時，影像和結果都會儲存下來。你可以使用這些影像重新訓練模型。
 
-1. 一旦您的模型重新訓練完成，請使用新的影像進行測試。
+### 任務－重新訓練影像分類器
+
+1. 依照 [Microsoft 文件中使用預測影像進行訓練的文件](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) 使用每張影像的正確標籤重新訓練模型。
+
+1. 模型重新訓練完成後，請使用新的影像進行測試。
 
 ---
 
 ## 🚀 挑戰
 
-如果您使用一張草莓的照片測試一個訓練過香蕉的模型，或者使用一張充氣香蕉的照片、一個穿香蕉服的人、甚至是像《辛普森一家》中的黃色卡通人物的照片，您認為會發生什麼？
+你認為，如果使用以香蕉訓練的模型，輸入草莓圖片、充氣香蕉圖片、穿著香蕉裝的人物圖片，甚至是《辛普森家庭》中的黃色卡通人物圖片，會發生什麼事？
 
-試試看，看看預測結果如何。您可以使用[Bing影像搜索](https://www.bing.com/images/trending)找到可以嘗試的影像。
+試試看，看看預測結果如何。你可以使用以下工具尋找圖片來測試： [Bing 圖片搜尋](https://www.bing.com/images/trending).
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## 回顧與自學
+## 複習與自學
 
-* 當您訓練分類器時，您會看到*Precision*、*Recall*和*AP*的值，這些值用來評估所建立的模型。請閱讀[Microsoft文檔中建立分類器快速入門的評估分類器部分](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)，了解這些值的含義。
-* 閱讀[Microsoft文檔中如何改進您的Custom Vision模型](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)的內容，了解如何改進您的分類器。
+<em> 訓練分類器時，你會看到以下數值： </em>精確率<em>, </em>召回率<em>, 和 </em>AP* 這些數值可用來評估建立的模型。請使用以下資源了解這些數值： [Microsoft 文件中建置分類器快速入門的評估分類器一節](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* 請參閱以下內容，了解如何改善分類器： [Microsoft 文件中如何改善 Custom Vision 模型](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## 作業
 
-[為多種水果和蔬菜訓練您的分類器](assignment.md)
+[訓練分類器辨識多種水果和蔬菜](assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

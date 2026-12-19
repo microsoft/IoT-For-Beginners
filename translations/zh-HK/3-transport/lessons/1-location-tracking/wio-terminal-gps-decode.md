@@ -1,37 +1,37 @@
-# 解碼 GPS 數據 - Wio Terminal
+# 解碼 GPS 資料 - Wio Terminal
 
-在這部分課程中，你將解碼從 Wio Terminal 的 GPS 感測器讀取的 NMEA 訊息，並提取緯度和經度。
+在本課程的這部分，你會解碼 Wio Terminal 從 GPS 感測器讀取的 NMEA 訊息，並擷取緯度和經度。
 
-## 解碼 GPS 數據
+## 解碼 GPS 資料
 
-一旦從序列埠讀取到原始的 NMEA 數據，就可以使用開源的 NMEA 函式庫進行解碼。
+從序列埠讀取原始 NMEA 資料後，可以使用開源 NMEA 程式庫進行解碼。
 
-### 任務 - 解碼 GPS 數據
+### 任務 - 解碼 GPS 資料
 
-編寫程式讓裝置解碼 GPS 數據。
+編寫程式，讓裝置解碼 GPS 資料。
 
-1. 如果尚未開啟，請打開 `gps-sensor` 應用程式專案。
+1. 開啟 `gps-sensor` 應用程式專案（如果尚未開啟）
 
-1. 在專案的 `platformio.ini` 檔案中，新增 [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) 函式庫的依賴項目。這個函式庫包含解碼 NMEA 數據的程式碼。
+1. 新增 [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) 程式庫的相依項目至專案的 `platformio.ini` 檔案。此程式庫包含用於解碼 NMEA 資料的程式碼。
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. 在 `main.cpp` 中，新增一行包含 TinyGPSPlus 函式庫的指令：
+1. 在 `main.cpp`中加入 TinyGPSPlus 程式庫的 include 指示詞：
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. 在 `Serial3` 宣告的下方，宣告一個 TinyGPSPlus 物件來處理 NMEA 訊息：
+1. 在 `Serial3`的宣告下方，宣告一個 TinyGPSPlus 物件以處理 NMEA 句子：
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. 將 `printGPSData` 函式的內容更改為以下內容：
+1. 將 `printGPSData` 函式的內容變更如下：
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@
     }
     ```
 
-    這段程式碼會從 UART 序列埠讀取下一個字元並傳入 `gps` NMEA 解碼器。每讀取一個字元後，它會檢查解碼器是否已讀取到有效的訊息，然後檢查是否已讀取到有效的位置。如果位置有效，它會將位置資料和參與定位的衛星數量一起傳送到序列監控器。
+    此程式碼會從 UART 序列埠讀取下一個字元，並存入 `gps` NMEA 解碼器。每讀取一個字元後，程式會檢查解碼器是否已讀取有效句子，然後再檢查是否已讀取有效位置。如果位置有效，程式便會將位置連同用於此次定位的衛星數目一併傳送至序列監控視窗。
 
-1. 編譯並上傳程式碼到 Wio Terminal。
+1. 建置程式碼並上載至 Wio Terminal。
 
-1. 上傳完成後，你可以使用序列監控器來監控 GPS 位置數據。
+1. 上載完成後，你可以使用序列監控視窗查看 GPS 位置資料。
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 你可以在 [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) 資料夾中找到這段程式碼。
+> 💁 你可以在 [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) 資料夾中找到此程式碼。
 
-😀 你的 GPS 感測器程式成功解碼數據了！
+😀 你的 GPS 感測器程式已成功解碼資料!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
 # 圖片
 
-部分圖表使用來自 [Noun Project](https://thenounproject.com)的圖示。其創作者與來源標註列於 [圖片來源標註](../attributions.md)。沒有另外的 `icons` 資料夾；請使用現有的 [Diagrams.sketch](../../../images/Diagrams.sketch) 文件作為統一圖像風格的起點，並在重複使用圖示時保留必要的來源標註。
+有些圖表使用來自 [Noun Project](https://thenounproject.com)的圖示。圖示的創作者及出處列於 [圖片來源標註](../attributions.md)。此儲存庫中沒有獨立的 `icons` 資料夾；請以現有的 [Diagrams.sketch](../../../images/Diagrams.sketch) 文件為起點，製作風格一致的圖片，並在重複使用圖示時保留必要的出處標註。
 
-這個 [Diagrams.sketch](../../../images/Diagrams.sketch) 檔案是一份 [Sketch](https://www.sketch.com) 文件，包含課程和專案中使用的所有圖表。如果您參與翻譯，也請一併翻譯這些圖表：複製並更新文件，或在 GitHub issue 中提供需要翻譯的文字清單。
+這個 [Diagrams.sketch](../../../images/Diagrams.sketch) 檔案是 [Sketch](https://www.sketch.com) 文件，包含課程與專案中使用的所有圖表。如果您參與翻譯，也請一併翻譯這些圖表：您可以複製並更新文件，或是在 GitHub issue 中列出需要翻譯的文字。
 
-其餘圖片則用於課程和專案各處。
+其餘圖片則用於各個課程與專案中。
 
 ---
 

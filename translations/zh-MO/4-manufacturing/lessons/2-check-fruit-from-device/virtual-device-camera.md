@@ -1,74 +1,74 @@
-# 捕捉影像 - 虛擬物聯網硬體
+# 擷取影像 - 虛擬 IoT 硬件
 
-在本課程中，您將為虛擬物聯網設備添加一個相機感測器，並從中讀取影像。
+在本課程的這部分，你會在虛擬 IoT 裝置中加入相機感測器，並從中讀取影像。
 
-## 硬體
+## 硬件
 
-虛擬物聯網設備將使用模擬相機，該相機可以傳送檔案中的影像或來自您的網路攝影機的影像。
+虛擬 IoT 裝置會使用模擬相機，傳送來自檔案或網絡攝影機的影像。
 
-### 在 CounterFit 中添加相機
+### 在 CounterFit 中加入相機
 
-要使用虛擬相機，您需要在 CounterFit 應用程式中添加一個。
+要使用虛擬相機，你需要在 CounterFit 應用程式中加入一個相機
 
-#### 任務 - 在 CounterFit 中添加相機
+#### 任務 - 在 CounterFit 中加入相機
 
-在 CounterFit 應用程式中添加相機。
+在 CounterFit 應用程式中加入相機。
 
-1. 在您的電腦上建立一個名為 `fruit-quality-detector` 的資料夾，並在其中建立一個名為 `app.py` 的 Python 應用程式，設置 Python 虛擬環境，並添加 CounterFit 的 pip 套件。
+1. 在電腦上建立一個新的 Python 應用程式，並放在名為 `fruit-quality-detector` 的資料夾中，當中只包含一個名為 `app.py` 的檔案和一個 Python 虛擬環境，然後加入 CounterFit pip 套件。
 
-    > ⚠️ 如果需要，您可以參考[第 1 課中建立和設置 CounterFit Python 專案的指導](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md)。
+    > ⚠️ 如有需要，你可以參考 [第 1 課中建立及設定 CounterFit Python 專案的指示](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. 安裝額外的 Pip 套件，以安裝一個 CounterFit shim，該 shim 可以通過模擬部分 [Picamera Pip 套件](https://pypi.org/project/picamera/) 與相機感測器進行通信。請確保您是在啟動虛擬環境的終端中進行安裝。
+1. 安裝額外的 Pip 套件，以安裝可透過模擬部分 [Picamera Pip 套件](https://pypi.org/project/picamera/)來與相機感測器通訊的 CounterFit shim。請確保在已啟用虛擬環境的終端機中安裝此套件。
 
     ```sh
     pip install counterfit-shims-picamera
     ```
 
-1. 確保 CounterFit 網頁應用程式正在運行。
+1. 確保 CounterFit 網頁應用程式正在執行
 
-1. 創建相機：
+1. 建立相機：
 
-    1. 在 *Sensors* 面板的 *Create sensor* 框中，展開 *Sensor type* 下拉框並選擇 *Camera*。
+    1. 在 <em>建立感測器</em> 方格中，於 <em>感測器</em> 窗格中，展開 <em>感測器類型</em> 方格並選擇 <em>相機</em>.
 
-    1. 將 *Name* 設置為 `Picamera`。
+    1. 將 <em>名稱</em> 設為 `Picamera`
 
-    1. 選擇 **Add** 按鈕以創建相機。
+    1. 選擇 <strong>加入</strong> 按鈕以建立相機
 
-    ![相機設置](../../../../../translated_images/zh-MO/counterfit-create-camera.a5de97f59c0bd3cb.webp)
+    ![相機設定](../../../../../translated_images/zh-MO/counterfit-create-camera.a5de97f59c0bd3cb.webp)
 
-    相機將被創建並顯示在感測器列表中。
+    相機會建立並顯示在感測器清單中。
 
-    ![創建的相機](../../../../../translated_images/zh-MO/counterfit-camera.001ec52194c8ee5d.webp)
+    ![已建立的相機](../../../../../translated_images/zh-MO/counterfit-camera.001ec52194c8ee5d.webp)
 
-## 編程相機
+## 編寫相機程式
 
-現在可以編程虛擬物聯網設備以使用虛擬相機。
+現在可以為虛擬 IoT 裝置編寫程式，讓它使用虛擬相機。
 
-### 任務 - 編程相機
+### 任務 - 為相機編寫程式
 
-編程設備。
+為裝置編寫程式。
 
-1. 確保 `fruit-quality-detector` 應用程式已在 VS Code 中打開。
+1. 確保 `fruit-quality-detector` 應用程式已在 VS Code 中開啟
 
-1. 打開 `app.py` 文件。
+1. 開啟 `app.py` 檔案
 
-1. 在 `app.py` 文件的頂部添加以下程式碼，以連接應用程式到 CounterFit：
+1. 在 `app.py` 的頂部加入以下程式碼，將應用程式連接至 CounterFit：
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. 在您的 `app.py` 文件中添加以下程式碼：
+1. 在你的 `app.py` 檔案中加入以下程式碼：
 
     ```python
     import io
     from counterfit_shims_picamera import PiCamera
     ```
 
-    此程式碼導入了一些需要的庫，包括來自 counterfit_shims_picamera 庫的 `PiCamera` 類。
+    此程式碼會匯入所需的程式庫，包括 `PiCamera` 程式庫中的 counterfit_shims_picamera 類別。
 
-1. 在此程式碼下方添加以下程式碼以初始化相機：
+1. 在下方加入以下程式碼，以初始化相機：
 
     ```python
     camera = PiCamera()
@@ -76,11 +76,11 @@
     camera.rotation = 0
     ```
 
-    此程式碼創建了一個 PiCamera 對象，並將解析度設置為 640x480。雖然支持更高的解析度，但影像分類器僅處理更小的影像（227x227），因此無需捕捉和傳送更大的影像。
+    此程式碼會建立 PiCamera 物件，並將解像度設為 640x480。雖然支援更高的解像度，但影像分類器使用的影像小得多，只有 (227x227) 因此無需擷取及傳送較大的影像。
 
-    `camera.rotation = 0` 行設置影像的旋轉角度（以度為單位）。如果需要旋轉來自網路攝影機或檔案的影像，請根據需要設置。例如，如果您希望將網路攝影機中橫向模式的香蕉影像更改為縱向模式，請設置 `camera.rotation = 90`。
+    The `camera.rotation = 0` line sets the rotation of the image in degrees. If you need to rotate the image from the webcam or the file, set this as appropriate. For example, if you want to change the image of a banana on a webcam in landscape mode to be portrait, set `camera.rotation = 90`.
 
-1. 在此程式碼下方添加以下程式碼以捕捉影像為二進制數據：
+1. 在下方加入以下程式碼，以二進制資料形式擷取影像：
 
     ```python
     image = io.BytesIO()
@@ -88,30 +88,32 @@
     image.seek(0)
     ```
 
-    此程式碼創建了一個 `BytesIO` 對象來存儲二進制數據。影像以 JPEG 文件的形式從相機讀取並存儲在此對象中。該對象有一個位置指示器，用於指示數據中的位置，以便需要時可以將更多數據寫入末尾，因此 `image.seek(0)` 行將此位置移回起始位置，以便稍後可以讀取所有數據。
+    此程式碼會建立一個 `BytesIO` 物件，用來儲存二進制資料。影像會以 JPEG 檔案格式從相機讀取，並儲存在此物件中。此物件設有位置指示器，用來記錄目前在資料中的位置，以便在需要時將更多資料寫到末尾，因此 `image.seek(0)` 這一行會將此位置移回開頭，以便稍後讀取所有資料。
 
-1. 在此程式碼下方添加以下程式碼以將影像保存到文件：
+1. 在下方加入以下程式碼，將影像儲存至檔案：
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    此程式碼打開一個名為 `image.jpg` 的文件進行寫入，然後從 `BytesIO` 對象中讀取所有數據並將其寫入文件。
+    此程式碼會開啟名為 `image.jpg` 的檔案以供寫入，然後讀取 `BytesIO` 物件中的所有資料並寫入檔案。
 
-    > 💁 您可以直接將影像捕捉到文件，而不是使用 `BytesIO` 對象，只需將文件名傳遞給 `camera.capture` 調用即可。使用 `BytesIO` 對象的原因是稍後在本課程中，您可以將影像傳送到您的影像分類器。
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. 配置 CounterFit 中相機將捕捉的影像。您可以將 *Source* 設置為 *File*，然後上傳影像文件，或者將 *Source* 設置為 *WebCam*，影像將從您的網路攝影機捕捉。選擇影像或網路攝影機後，請確保選擇 **Set** 按鈕。
+1. 設定 CounterFit 中相機要擷取的影像。你可以將 <em>來源</em> 設為 <em>檔案</em>, ，然後上載影像檔；也可以將 <em>來源</em> 設為 <em>網絡攝影機</em>, ，然後從你的網絡攝影機擷取影像。選好圖片或網絡攝影機後，請確保按下 <strong>設定</strong> 按鈕。
 
-    ![CounterFit 中設置檔案為影像來源，以及網路攝影機顯示一個人手持香蕉的預覽](../../../../../translated_images/zh-MO/counterfit-camera-options.eb3bd5150a8e7dff.webp)
+    ![CounterFit 已將檔案設為影像來源，並設定網絡攝影機顯示一個人手持香蕉的預覽畫面](../../../../../translated_images/zh-MO/counterfit-camera-options.eb3bd5150a8e7dff.webp)
 
-1. 影像將被捕捉並保存為 `image.jpg`，位於當前資料夾中。您將在 VS Code 的檔案瀏覽器中看到此文件。選擇該文件以查看影像。如果需要旋轉，請根據需要更新 `camera.rotation = 0` 行並重新拍攝影像。
+1. 擷取的影像會儲存為 `image.jpg` ，並放在目前的資料夾中。你會在 VS Code 檔案總管中看到此檔案。選取檔案即可檢視影像。如需旋轉影像，請按需要更新 `camera.rotation = 0` 這一行，然後再拍攝一張照片。
 
-> 💁 您可以在 [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) 資料夾中找到此程式碼。
 
-😀 您的相機程式成功了！
+😀 相機程式已成功執行!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

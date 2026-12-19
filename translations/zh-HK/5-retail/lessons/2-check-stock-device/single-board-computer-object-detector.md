@@ -1,31 +1,31 @@
-# 從物聯網設備調用物件檢測器 - 虛擬物聯網硬件與樹莓派
+# 從 IoT 裝置呼叫物件偵測器 - 虛擬 IoT 硬件及 Raspberry Pi
 
-當你的物件檢測器已經發布後，就可以從你的物聯網設備中使用它。
+發佈物件偵測器後，便可以從 IoT 裝置使用它。
 
-## 複製影像分類器專案
+## 複製圖像分類器專案
 
-你的庫存檢測器大部分內容與你在之前課程中創建的影像分類器相同。
+庫存偵測器的大部分內容，與你在之前課堂建立的圖像分類器相同。
 
-### 任務 - 複製影像分類器專案
+### 任務 - 複製圖像分類器專案
 
-1. 建立一個名為 `stock-counter` 的資料夾，如果你使用的是虛擬物聯網設備，則在你的電腦上建立；如果你使用的是樹莓派，則在樹莓派上建立。如果你使用的是虛擬物聯網設備，請確保設置虛擬環境。
+1. 建立一個名為 `stock-counter` 的資料夾；如果你使用虛擬 IoT 裝置，請在電腦上建立，如果你使用 Raspberry Pi，則在 Raspberry Pi 上建立。如果你使用虛擬 IoT 裝置，請確保已設定虛擬環境。
 
-1. 設置相機硬件。
+1. 設定相機硬件。
 
-    * 如果你使用的是樹莓派，你需要安裝 PiCamera。你可能還需要將相機固定在一個位置，例如，將電纜掛在盒子或罐子上，或者用雙面膠將相機固定在盒子上。
-    * 如果你使用的是虛擬物聯網設備，你需要安裝 CounterFit 和 CounterFit PyCamera shim。如果你打算使用靜態影像，請捕捉一些你的物件檢測器尚未見過的影像；如果你打算使用網絡攝像頭，請確保它的位置能夠看到你要檢測的庫存。
+    * 如果你使用 Raspberry Pi，便需要安裝 PiCamera。你可能亦想將相機固定在一個位置，例如把纜線掛在盒子或罐子上，或用雙面膠紙將相機固定在盒子上。
+    * 如果你使用虛擬 IoT 裝置，便需要安裝 CounterFit 和 CounterFit PyCamera shim。如果你打算使用靜態圖像，請拍攝一些物件偵測器尚未見過的圖像；如果你打算使用網絡攝影機，請確保其位置能拍攝到你要偵測的庫存。
 
-1. 複製 [製造專案第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) 中的步驟，從相機捕捉影像。
+1. 重複 [製造專案第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) 中的步驟，從相機擷取圖像。
 
-1. 複製 [製造專案第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) 中的步驟，調用影像分類器。大部分代碼將被重用來檢測物件。
+1. 重複 [製造專案第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) 中的步驟，呼叫圖像分類器。這段程式碼的大部分都會重用於物件偵測。
 
-## 將代碼從分類器更改為影像檢測器
+## 將程式碼由分類器改為圖像偵測器
 
-用於分類影像的代碼與用於檢測物件的代碼非常相似。主要區別在於調用 Custom Vision SDK 的方法以及調用的結果。
+用來分類圖像的程式碼，與用來偵測物件的程式碼非常相似。主要分別在於呼叫 Custom Vision SDK 的方法，以及呼叫的結果。
 
-### 任務 - 將代碼從分類器更改為影像檢測器
+### 任務 - 將程式碼由分類器改為圖像偵測器
 
-1. 刪除分類影像並處理預測的三行代碼：
+1. 刪除用來分類圖像和處理預測結果的三行程式碼：
 
     ```python
     results = predictor.classify_image(project_id, iteration_name, image)
@@ -34,9 +34,9 @@
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    刪除這三行代碼。
+    移除這三行。
 
-1. 添加以下代碼來檢測影像中的物件：
+1. 加入以下程式碼，以偵測圖像中的物件：
 
     ```python
     results = predictor.detect_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    此代碼調用預測器的 `detect_image` 方法來運行物件檢測器。然後收集所有高於閾值的預測，並將它們打印到控制台。
+    這段程式碼會呼叫 `detect_image` 預測器上的方法來執行物件偵測器。然後，它會收集所有機率高於閾值的預測結果，並將它們輸出到主控台。
 
-    與影像分類器每個標籤僅返回一個結果不同，物件檢測器會返回多個結果，因此需要過濾掉任何低概率的結果。
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. 運行此代碼，它將捕捉一張影像，將其發送到物件檢測器，並打印出檢測到的物件。如果你使用的是虛擬物聯網設備，請確保在 CounterFit 中設置了適當的影像，或者選擇了網絡攝像頭。如果你使用的是樹莓派，請確保你的相機對準了架子上的物件。
+1. 執行這段程式碼後，它會擷取圖像並傳送到物件偵測器，然後輸出偵測到的物件。如果你使用虛擬 IoT 裝置，請確保已在 CounterFit 中設定合適的圖像，或已選取網絡攝影機。如果你使用 Raspberry Pi，請確保相機正對着架子上的物件。
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,17 +63,19 @@
     tomato paste:   32.80%
     ```
 
-    > 💁 你可能需要調整 `threshold`（閾值）以適應你的影像。
+    > 💁 你可能需要將 `threshold` 調整為適合你圖像的數值。
 
-    你將能夠在 Custom Vision 的 **Predictions**（預測）標籤中看到拍攝的影像和這些值。
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![架子上有 4 罐番茄醬，預測結果分別為 35.8%、33.5%、25.7% 和 16.6%](../../../../../translated_images/zh-HK/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/zh-HK/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 你可以在 [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) 或 [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) 資料夾中找到此代碼。
+> 💁 你可以在 [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) 或 [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) 資料夾中找到這段程式碼。
 
-😀 你的庫存計數程式成功了！
+😀 你的庫存計算程式成功了!
 
 ---
 
-**免責聲明**：  
-此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤詮釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

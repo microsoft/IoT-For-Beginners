@@ -1,58 +1,58 @@
-# 配置您的麥克風和揚聲器 - Raspberry Pi
+# 設定麥克風和喇叭 - Raspberry Pi
 
-在本課程的這部分，您將為 Raspberry Pi 添加麥克風和揚聲器。
+在本課程的這個部分，你將為 Raspberry Pi 加上麥克風和喇叭。
 
 ## 硬體
 
-Raspberry Pi 需要一個麥克風。
+Raspberry Pi 需要麥克風。
 
-Pi 本身並未內建麥克風，您需要添加外接麥克風。有多種方式可以實現：
+Pi 沒有內建麥克風，因此你需要外接麥克風。可透過多種方式連接：
 
 * USB 麥克風
-* USB 耳機
-* USB 一體式會議麥克風
-* USB 音頻轉接器和帶 3.5mm 插孔的麥克風
+* USB 耳機麥克風
+* USB 一體式免持裝置
+* USB 音訊轉接器和 3.5mm 插孔麥克風
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 並非所有藍牙麥克風都支援 Raspberry Pi，因此如果您使用藍牙麥克風或耳機，可能會遇到配對或音頻捕捉的問題。
+> 💁 Raspberry Pi 不支援所有藍牙麥克風，因此如果你使用藍牙麥克風或耳機，配對或擷取音訊時可能會遇到問題。
 
-Raspberry Pi 配備了一個 3.5mm 耳機插孔。您可以使用它來連接耳機、耳麥或揚聲器。您也可以通過以下方式添加揚聲器：
+Raspberry Pi 配有 3.5mm 耳機插孔。你可以用它連接耳機、耳機麥克風或喇叭。你也可以透過以下方式連接喇叭：
 
-* 通過顯示器或電視的 HDMI 音頻
-* USB 揚聲器
-* USB 耳機
-* USB 一體式會議麥克風
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)，並通過 3.5mm 插孔或 JST 接口連接揚聲器
+* 透過螢幕或電視輸出的 HDMI 音訊
+* USB 喇叭
+* USB 耳機麥克風
+* USB 一體式免持裝置
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) 並透過 3.5mm 插孔或 JST 連接埠連接喇叭
 
-## 連接並配置麥克風和揚聲器
+## 連接並設定麥克風和喇叭
 
-麥克風和揚聲器需要連接並進行配置。
+需要連接並設定麥克風和喇叭。
 
-### 任務 - 連接並配置麥克風
+### 工作 - 連接並設定麥克風
 
-1. 使用適當的方法連接麥克風。例如，通過 USB 端口連接。
+1. 使用適當的方式連接麥克風。例如，透過其中一個 USB 連接埠連接。
 
-1. 如果您使用的是 ReSpeaker 2-Mics Pi HAT，可以移除 Grove 基座帽，然後將 ReSpeaker 帽安裝到其位置。
+1. 如果你使用 ReSpeaker 2-Mics Pi HAT，可以取下 Grove base hat，然後將 ReSpeaker hat 裝到原本的位置。
 
-    ![帶有 ReSpeaker 帽的 Raspberry Pi](../../../../../translated_images/zh-TW/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![裝有 ReSpeaker hat 的 Raspberry Pi](../../../../../translated_images/zh-TW/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    在本課程的後續部分，您將需要一個 Grove 按鈕，但此帽子內建了一個按鈕，因此不需要 Grove 基座帽。
+    本課稍後會用到 Grove 按鈕，但這個 hat 已內建一個，因此不需要 Grove base hat。
 
-    安裝帽子後，您需要安裝一些驅動程式。請參考 [Seeed 的入門指南](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) 了解驅動程式的安裝說明。
+    裝好 hat 後，你需要安裝一些驅動程式。請參閱 [Seeed 入門說明](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) 以取得驅動程式安裝說明。
 
-    > ⚠️ 說明中使用了 `git` 來克隆一個倉庫。如果您的 Pi 上未安裝 `git`，可以通過以下命令進行安裝：
+    > ⚠️ 說明會使用 `git` 來複製存放庫。如果你的 Pi 尚未安裝 `git` ，可以執行以下命令進行安裝：
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. 在 Pi 的終端中運行以下命令，或者通過 VS Code 和遠端 SSH 會話連接，查看已連接的麥克風信息：
+1. 在 Pi 上的終端機中，或透過 VS Code 和遠端 SSH 工作階段連線後，在終端機中執行以下命令，即可查看已連接麥克風的資訊：
 
     ```sh
     arecord -l
     ```
 
-    您將看到已連接的麥克風列表，類似如下：
+    你會看到已連接麥克風的清單。內容會類似如下：
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ Raspberry Pi 配備了一個 3.5mm 耳機插孔。您可以使用它來連接耳
       Subdevice #0: subdevice #0
     ```
 
-    假設您只有一個麥克風，則應該只看到一個條目。在 Linux 上配置麥克風可能會比較棘手，因此最好只使用一個麥克風並拔掉其他的。
+    假設你只有一支麥克風，應該只會看到一個項目。在 Linux 上設定麥克風可能很麻煩，因此最好只使用一支麥克風，並拔除其他麥克風。
 
-    記下卡號，稍後您將需要使用它。在上述輸出中，卡號為 1。
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### 任務 - 連接並配置揚聲器
+### 工作 - 連接並設定喇叭
 
-1. 使用適當的方法連接揚聲器。
+1. 使用適當的方式連接喇叭。
 
-1. 在 Pi 的終端中運行以下命令，或者通過 VS Code 和遠端 SSH 會話連接，查看已連接的揚聲器信息：
+1. 在 Pi 上的終端機中，或透過 VS Code 和遠端 SSH 工作階段連線後，在終端機中執行以下命令，即可查看已連接喇叭的資訊：
 
     ```sh
     aplay -l
     ```
 
-    您將看到已連接的揚聲器列表，類似如下：
+    你會看到已連接喇叭的清單。內容會類似如下：
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,51 +96,55 @@ Raspberry Pi 配備了一個 3.5mm 耳機插孔。您可以使用它來連接耳
       Subdevice #0: subdevice #0
     ```
 
-    您將始終看到 `card 0: Headphones`，因為這是內建的耳機插孔。如果您添加了額外的揚聲器，例如 USB 揚聲器，您也會看到它列出。
+    你一定會看到 `card 0: Headphones` ，因為這是內建的耳機插孔。如果你另外連接了喇叭，例如 USB 喇叭，也會在此列出。
 
-1. 如果您使用的是額外的揚聲器，而不是連接到內建耳機插孔的揚聲器或耳機，則需要將其配置為預設設備。為此，運行以下命令：
+1. 如果你使用的是額外的喇叭，而不是連接到內建耳機插孔的喇叭或耳機，就需要將它設為預設裝置。請執行以下命令：
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    這將在 `nano` 中打開一個配置文件，`nano` 是基於終端的文字編輯器。使用鍵盤上的箭頭鍵向下滾動，直到找到以下行：
+    這會在 `nano`中開啟設定檔，這是一個終端機文字編輯器。使用鍵盤上的方向鍵向下捲動，直到找到以下這一行：
 
     ```output
     defaults.pcm.card 0
     ```
 
-    將值從 `0` 更改為您希望使用的卡號，該卡號來自 `aplay -l` 命令的返回列表。例如，在上述輸出中，有一個名為 `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]` 的第二個聲卡，使用卡號 1。要使用此卡，我會將該行更新為：
+    將值從 `0` 變更為你想使用的音效卡編號；編號來自執行 `aplay -l`後顯示的清單。例如，上方的輸出中有第二張音效卡，名稱為 `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`，編號為 1。若要使用這張音效卡，我會將該行改為：
 
     ```output
     defaults.pcm.card 1
     ```
 
-    將此值設置為適當的卡號。您可以使用鍵盤上的箭頭鍵導航到該數字，然後像編輯普通文字文件一樣刪除並輸入新數字。
+    將此值設為適當的音效卡編號。你可以使用鍵盤上的方向鍵移至該數字，然後像編輯一般文字檔一樣刪除並輸入新的數字。
 
-1. 按 `Ctrl+x` 保存更改並關閉文件。按 `y` 保存文件，然後按 `return` 確認文件名。
+1. 按下 `Ctrl+x`即可儲存變更並關閉檔案。按下 `y` 儲存檔案，然後按下 `return` 選取檔案名稱。
 
-### 任務 - 測試麥克風和揚聲器
+### 工作 - 測試麥克風和喇叭
 
-1. 運行以下命令，通過麥克風錄製 5 秒的音頻：
+1. 執行以下命令，透過麥克風錄製 5 秒的音訊：
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    在此命令運行期間，對著麥克風發出聲音，例如說話、唱歌、打節奏、演奏樂器或其他您喜歡的方式。
+    執行此命令時，對著麥克風發出聲音，例如說話、唱歌、打節奏口技、演奏樂器，或做任何你喜歡的事。
 
-1. 5 秒後，錄音將停止。運行以下命令播放音頻：
+1. 5 秒後，錄音會停止。執行以下命令播放音訊：
 
     ```sh
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    您將聽到音頻通過揚聲器播放。根據需要調整揚聲器的輸出音量。
+    你會聽到音訊透過喇叭播放。視需要調整喇叭的輸出音量。
 
-1. 如果需要調整內建麥克風端口的音量或麥克風的增益，可以使用 `alsamixer` 工具。您可以在 [Linux alsamixer 手冊頁](https://linux.die.net/man/1/alsamixer) 上了解更多關於此工具的信息。
+1. 如果你需要調整內建麥克風連接埠的音量，或調整麥克風的增益，可以使用 `alsamixer` 工具。你可以在 [Linux alsamixer man page](https://linux.die.net/man/1/alsamixer)
 
-1. 如果播放音頻時出現錯誤，請檢查您在 `alsa.conf` 文件中設置的 `defaults.pcm.card` 是否正確。
+1. 如果播放音訊時發生錯誤，請確認你在 `defaults.pcm.card` 中設定的音效卡 `alsa.conf` 檔案。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對於因使用此翻譯而引起的任何誤解或誤讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# 捕捉影像 - Wio Terminal
+# 擷取影像 - Wio Terminal
 
-在本課程中，您將為 Wio Terminal 添加一個相機，並從中捕捉影像。
+在本課程的這個部分，您將在 Wio Terminal 上加裝相機，並使用它擷取影像。
 
 ## 硬體
 
-Wio Terminal 需要一個相機。
+Wio Terminal 需要一台相機。
 
-您將使用的相機是 [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)。這是一款基於 OV2640 影像感測器的 2 百萬像素相機。它通過 SPI 介面進行影像捕捉，並使用 I2C 配置感測器。
+您將使用的相機是 [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)。這是一台以 OV2640 影像感測器為基礎的 200 萬畫素相機。它透過 SPI 介面進行通訊以擷取影像，並使用 I<sup>2</sup>C 設定感測器。
 
 ## 連接相機
 
-ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到 SPI 和 I2C 匯流排。
+ArduCam 沒有 Grove 插座，而是透過 Wio Terminal 上的 GPIO 接腳連接 SPI 和 I<sup>2</sup>C 匯流排。
 
 ### 任務 - 連接相機
 
@@ -18,51 +18,51 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
 
 ![ArduCam 感測器](../../../../../translated_images/zh-TW/arducam.20e4e4cbb2682965.webp)
 
-1. ArduCam 底部的引腳需要連接到 Wio Terminal 的 GPIO 引腳。為了更容易找到正確的引腳，將 Wio Terminal 附帶的 GPIO 引腳貼紙貼在引腳周圍：
+1. ArduCam 底部的接腳需要連接到 Wio Terminal 上的 GPIO 接腳。為了方便找到正確的接腳，請將 Wio Terminal 隨附的 GPIO 接腳貼紙貼在接腳周圍：
 
-    ![帶有 GPIO 引腳貼紙的 Wio Terminal](../../../../../translated_images/zh-TW/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![貼有 GPIO 接腳貼紙的 Wio Terminal](../../../../../translated_images/zh-TW/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. 使用跳線，進行以下連接：
+1. 使用跳線進行以下連接：
 
-    | ArduCAM 引腳 | Wio Terminal 引腳 | 描述                                   |
-    | ------------ | ----------------- | -------------------------------------- |
-    | CS           | 24 (SPI_CS)       | SPI 芯片選擇                           |
-    | MOSI         | 19 (SPI_MOSI)     | SPI 控制器輸出，外設輸入              |
-    | MISO         | 21 (SPI_MISO)     | SPI 控制器輸入，外設輸出              |
-    | SCK          | 23 (SPI_SCLK)     | SPI 串行時鐘                          |
-    | GND          | 6 (GND)           | 地線 - 0V                             |
-    | VCC          | 4 (5V)            | 5V 電源供應                           |
-    | SDA          | 3 (I2C1_SDA)      | I2C 串行數據                          |
-    | SCL          | 5 (I2C1_SCL)      | I2C 串行時鐘                          |
+    | ArduCAM 接腳 | Wio Terminal 接腳 | 說明                             |
+    | ----------- | ---------------- | --------------------------------------- |
+    | CS          | 24 (SPI_CS)      | SPI 晶片選擇                         |
+    | MOSI        | 19 (SPI_MOSI)    | SPI 控制器輸出、周邊裝置輸入 |
+    | MISO        | 21 (SPI_MISO)    | SPI 控制器輸入、周邊裝置輸出 |
+    | SCK         | 23 (SPI_SCLK)    | SPI 序列時脈                        |
+    | GND         | 6 (GND)          | 接地 - 0V                             |
+    | VCC         | 4 (5V)           | 5V 電源供應                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C 序列資料              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C 序列時脈             |
 
-    ![使用跳線連接的 Wio Terminal 和 ArduCam](../../../../../translated_images/zh-TW/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![使用跳線將 Wio Terminal 連接到 ArduCam](../../../../../translated_images/zh-TW/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    GND 和 VCC 連接為 ArduCam 提供 5V 電源。它以 5V 運行，不同於以 3V 運行的 Grove 感測器。此電源直接來自為設備供電的 USB-C 連接。
+    GND 和 VCC 連接會為 ArduCam 提供 5V 電源。它的工作電壓為 5V，不同於工作電壓為 3V 的 Grove 感測器。此電源直接來自為裝置供電的 USB-C 連線。
 
-    > 💁 對於 SPI 連接，ArduCam 上的引腳標籤和 Wio Terminal 引腳名稱在程式碼中仍使用舊命名規則。本課程中的指示將使用新命名規則，除非程式碼中使用了引腳名稱。
+    > 💁 SPI 連線的 ArduCam 接腳標籤和程式碼中使用的 Wio Terminal 接腳名稱，仍採用舊的命名慣例。本課程的說明會使用新的命名慣例，但程式碼中的接腳名稱除外。
 
-1. 現在可以將 Wio Terminal 連接到您的電腦。
+1. 現在可以將 Wio Terminal 連接到電腦。
 
-## 程式設置以連接相機
+## 設定裝置以連接相機
 
-現在可以為 Wio Terminal 編程以使用附加的 ArduCAM 相機。
+現在可以對 Wio Terminal 進行程式設計，以使用已連接的 ArduCAM 相機。
 
-### 任務 - 程式設置以連接相機
+### 任務 - 設定裝置以連接相機
 
-1. 使用 PlatformIO 創建一個全新的 Wio Terminal 專案。將此專案命名為 `fruit-quality-detector`。在 `setup` 函數中添加程式碼以配置串口。
+1. 使用 PlatformIO 建立全新的 Wio Terminal 專案。將此專案命名為 `fruit-quality-detector`。在 `setup` 函式中加入程式碼，以設定序列埠。
 
-1. 添加程式碼以連接 WiFi，並將您的 WiFi 憑據放在名為 `config.h` 的檔案中。不要忘記將所需的庫添加到 `platformio.ini` 檔案中。
+1. 加入連接 WiFi 的程式碼，並將 WiFi 認證資料放在名為 `config.h`的檔案中。別忘了將所需的程式庫加入 `platformio.ini` 檔案。
 
-1. ArduCam 庫並未作為 Arduino 庫提供，無法直接從 `platformio.ini` 檔案中安裝。相反，您需要從其 GitHub 頁面安裝源代碼。您可以通過以下方式獲取：
+1. ArduCam 程式庫無法從 `platformio.ini` 檔案以 Arduino 程式庫的形式安裝。您需要從 GitHub 頁面取得原始碼並安裝。您可以透過以下任一方式取得：
 
-    * 從 [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git) 克隆倉庫
-    * 前往 GitHub 上的倉庫 [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) 並從 **Code** 按鈕下載代碼為 zip 檔案
+    * 從以下位置複製存放庫： [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * 前往 GitHub 上的存放庫： [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) 並從 **Code** 按鈕下載 ZIP 格式的程式碼
 
-1. 您只需要代碼中的 `ArduCAM` 資料夾。將整個資料夾複製到您的專案中的 `lib` 資料夾。
+1. 您只需要這份程式碼中的 `ArduCAM` 資料夾。將整個資料夾複製到專案中的 `lib` 資料夾。
 
-    > ⚠️ 必須複製整個資料夾，因此代碼位於 `lib/ArduCam` 中。不要僅僅將 `ArduCam` 資料夾的內容複製到 `lib` 資料夾中，而是將整個資料夾複製過去。
+    > ⚠️ 必須複製整個資料夾，讓程式碼位於 `lib/ArduCam`。請勿只將 `ArduCam` 資料夾的內容複製到 `lib` 資料夾，而是要複製整個資料夾。
 
-1. ArduCam 庫代碼適用於多種類型的相機。您想要使用的相機類型是通過編譯器標誌配置的——這使得構建的庫儘可能小，通過移除您未使用的相機的代碼。要將庫配置為 OV2640 相機，請在 `platformio.ini` 檔案的末尾添加以下內容：
+1. ArduCam 程式庫程式碼適用於多種類型的相機。您要使用的相機類型是透過編譯器旗標設定的，這樣便能移除未使用相機的程式碼，讓建置後的程式庫盡可能精簡。若要為 OV2640 相機設定程式庫，請在 `platformio.ini` 檔案末尾加入以下內容：
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
         -DOV2640_CAM
     ```
 
-    這設置了兩個編譯器標誌：
+    這會設定 2 個編譯器旗標：
 
-      * `ARDUCAM_SHIELD_V2` 告訴庫相機位於 Arduino 板上，稱為擴展板。
-      * `OV2640_CAM` 告訴庫僅包含 OV2640 相機的代碼。
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. 在 `src` 資料夾中添加一個名為 `camera.h` 的標頭檔案。此檔案將包含與相機通信的代碼。將以下代碼添加到此檔案中：
+1. 在 `src` 資料夾中新增一個標頭檔，命名為 `camera.h`。此檔案將包含與相機通訊的程式碼。將以下程式碼加入此檔案：
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
     };
     ```
 
-    這是使用 ArduCam 庫配置相機並在需要時通過 SPI 匯流排提取影像的低階代碼。此代碼非常特定於 ArduCam，因此您目前不需要擔心其工作原理。
+    這是使用 ArduCam 程式庫設定相機的低階程式碼，並在需要時透過 SPI 匯流排擷取影像。此程式碼專用於 ArduCam，因此目前不必擔心它的運作方式。
 
-1. 在 `main.cpp` 中，在其他 `include` 語句下方添加以下代碼以包含此新檔案並創建相機類的實例：
+1. 在 `main.cpp`中，於其他 `include` 陳述式下方加入以下程式碼，以引入這個新檔案並建立相機類別的執行個體：
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    這創建了一個 `Camera`，以 JPEG 格式保存影像，解析度為 640x480。雖然支持更高的解析度（最高 3280x2464），但影像分類器使用的影像尺寸要小得多（227x227），因此無需捕捉和傳送更大的影像。
+    這會建立一個 `Camera` 物件，並以 640 x 480 的解析度將影像儲存為 JPEG。雖然也支援更高的解析度 (最高可達 3280x2464)，但影像分類器使用的影像小得多 (227x227) 因此不需要擷取並傳送更大的影像。
 
-1. 在此下方添加以下代碼以定義設置相機的函數：
+1. 在下方加入以下程式碼，以定義設定相機的函式：
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
     }
     ```
 
-    此 `setupCamera` 函數首先將 SPI 芯片選擇引腳 (`PIN_SPI_SS`) 配置為高電平，使 Wio Terminal 成為 SPI 控制器。然後啟動 I2C 和 SPI 匯流排。最後，它初始化相機類，配置相機感測器設置並確保所有連接正確。
+    這個 `setupCamera` 函式會先將 SPI 晶片選擇接腳設定為高電位 (`PIN_SPI_SS`) ，使 Wio Terminal 成為 SPI 控制器。接著啟動 I<sup>2</sup>C 和 SPI 匯流排。最後初始化相機類別，設定相機感測器並確認所有接線都正確。
 
-1. 在 `setup` 函數的末尾調用此函數：
+1. 在 `setup` 函式的結尾呼叫此函式：
 
     ```cpp
     setupCamera();
     ```
 
-1. 編譯並上傳此代碼，並檢查串口監視器的輸出。如果看到 `Error setting up the camera!`，請檢查接線以確保所有電纜正確連接 ArduCam 的引腳和 Wio Terminal 的 GPIO 引腳，並且所有跳線電纜都正確插入。
+1. 建置並上傳此程式碼，然後查看序列監控視窗的輸出。如果看到 `Error setting up the camera!` ，請檢查接線，確認所有纜線都將 ArduCam 上的接腳連接到 Wio Terminal 上正確的 GPIO 接腳，並確認所有跳線都已妥善插入。
 
-## 捕捉影像
+## 擷取影像
 
-現在可以為 Wio Terminal 編程以在按下按鈕時捕捉影像。
+現在可以對 Wio Terminal 進行程式設計，讓它在按下按鈕時擷取影像。
 
-### 任務 - 捕捉影像
+### 任務 - 擷取影像
 
-1. 微控制器會不斷運行您的代碼，因此很難在不響應感測器的情況下觸發某些操作，例如拍照。Wio Terminal 有按鈕，因此可以設置相機以由其中一個按鈕觸發。將以下代碼添加到 `setup` 函數的末尾，以配置 C 按鈕（頂部的三個按鈕之一，最靠近電源開關的按鈕）。
+1. 微控制器會持續執行程式，因此若不回應感測器，就不容易觸發拍照之類的動作。Wio Terminal 配有按鈕，因此可以設定相機由其中一個按鈕觸發。將以下程式碼加到 `setup` 函式的結尾，以設定 C 按鈕 (（頂端三個按鈕之一，最靠近電源開關的那個）。).
 
-    ![最靠近電源開關的 C 按鈕](../../../../../translated_images/zh-TW/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![最靠近電源開關的頂端 C 按鈕](../../../../../translated_images/zh-TW/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    `INPUT_PULLUP` 模式本質上反轉了輸入。例如，通常按鈕在未按下時會發送低信號，按下時會發送高信號。設置為 `INPUT_PULLUP` 時，它們在未按下時發送高信號，按下時發送低信號。
+    的模式 `INPUT_PULLUP` 基本上會反轉輸入訊號。例如，按鈕通常會在未按下時傳送低電位訊號，按下時傳送高電位訊號。設定為 `INPUT_PULLUP`時，按鈕會在未按下時傳送高電位訊號，按下時傳送低電位訊號。
 
-1. 在 `loop` 函數之前添加一個空函數以響應按鈕按下：
+1. 在 `loop` 函式之前加入一個空函式，以回應按鈕按下事件：
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
     }
     ```
 
-1. 在按鈕按下時在 `loop` 方法中調用此函數：
+1. 在按鈕按下時，於 `loop` 方法中呼叫此函式：
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
     }
     ```
 
-    此鍵檢查按鈕是否被按下。如果按下，則調用 `buttonPressed` 函數，並且循環延遲 2 秒。這是為了給按鈕釋放留出時間，以免長按被註冊兩次。
+    這段程式碼會檢查按鈕是否按下。如果按下，便會呼叫 `buttonPressed` 函式，並讓迴圈延遲 2 秒。這是為了留出時間讓按鈕放開，避免長按被記錄兩次。
 
-    > 💁 Wio Terminal 上的按鈕設置為 `INPUT_PULLUP`，因此在未按下時發送高信號，按下時發送低信號。
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. 將以下代碼添加到 `buttonPressed` 函數中：
+1. 在 `buttonPressed` 函式中加入以下程式碼：
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
     }
     ```
 
-    此代碼通過調用 `startCapture` 開始相機捕捉。相機硬體不會在您請求時返回數據，而是您發送指令開始捕捉，相機會在背景中捕捉影像、轉換為 JPEG，並將其存儲在相機本地緩衝區中。然後，`captureReady` 調用檢查影像捕捉是否完成。
+    這段程式碼會呼叫 `startCapture`來開始擷取影像。相機硬體並不會在您要求時直接傳回資料，而是接收開始擷取的指令，接著在背景擷取影像、將影像轉換成 JPEG，並儲存在相機本身的本機緩衝區中。 `captureReady` 呼叫會接著檢查影像擷取是否已完成。
 
-    捕捉完成後，影像數據通過 `readImageToBuffer` 調用從相機的緩衝區複製到本地緩衝區（字節數組）。然後將緩衝區的長度發送到串口監視器。
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. 編譯並上傳此代碼，並檢查串口監視器上的輸出。每次按下 C 按鈕時，將捕捉一張影像，並在串口監視器上看到影像大小。
+1. 建置並上傳此程式碼，然後查看序列監控視窗的輸出。每次按下 C 按鈕時，都會擷取一張影像，並在序列監控視窗中看到影像大小。
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ ArduCam 沒有 Grove 插座，而是通過 Wio Terminal 的 GPIO 引腳連接到
     Image read to buffer with length 11272
     ```
 
-    不同的影像會有不同的大小。它們被壓縮為 JPEG，給定解析度的 JPEG 檔案大小取決於影像中的內容。
+    不同影像的大小會有所不同。影像會壓縮成 JPEG，而特定解析度的 JPEG 檔案大小取決於影像內容。
 
-> 💁 您可以在 [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) 資料夾中找到此代碼。
+> 💁 您可以在 [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) 資料夾中找到這份程式碼。
 
-😀 您已成功使用 Wio Terminal 捕捉影像。
+😀 您已成功使用 Wio Terminal 擷取影像。
 
-## 可選 - 使用 SD 卡驗證相機影像
+## 選擇性步驟 - 使用 SD 卡檢視相機影像
 
-查看相機捕捉的影像最簡單的方法是將它們寫入 Wio Terminal 中的 SD 卡，然後在您的電腦上查看。如果您有多餘的 microSD 卡以及電腦上的 microSD 卡插槽或適配器，請執行此步驟。
+檢視相機擷取影像最簡單的方式，是將影像寫入 Wio Terminal 中的 SD 卡，再於電腦上檢視。如果您有備用的 microSD 卡，且電腦具備 microSD 卡插槽或轉接器，請完成此步驟。
 
-Wio Terminal 僅支持最大 16GB 的 microSD 卡。如果您有更大的 SD 卡，則無法使用。
+Wio Terminal 僅支援容量不超過 16GB 的 microSD 卡。若 SD 卡容量更大，就無法使用。
 
-### 任務 - 使用 SD 卡驗證相機影像
+### 任務 - 使用 SD 卡檢視相機影像
 
-1. 使用電腦上的相關應用程式（macOS 上的 Disk Utility、Windows 上的 File Explorer 或 Linux 上的命令行工具）將 microSD 卡格式化為 FAT32 或 exFAT。
+1. 使用電腦上的適當應用程式，將 microSD 卡格式化為 FAT32 或 exFAT (macOS 上的「磁碟工具程式」、Windows 上的「檔案總管」，或 Linux 上的命令列工具)
 
-1. 將 microSD 卡插入電源開關下方的插槽。確保完全插入直到卡扣住並保持到位，您可能需要使用指甲或細工具推入。
+1. 將 microSD 卡插入電源開關正下方的插槽。將卡片完全插入，直到聽見喀一聲並固定在位置上；您可能需要用指甲或細工具推入。
 
-1. 在 `main.cpp` 檔案的頂部添加以下 include 語句：
+1. 在 `main.cpp` 檔案頂端加入以下 include 陳述式：
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. 在 `setup` 函數之前添加以下函數：
+1. 在 `setup` 函式之前加入以下函式：
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminal 僅支持最大 16GB 的 microSD 卡。如果您有更大的 SD 卡
     }
     ```
 
-    此函數使用 SPI 匯流排配置 SD 卡。
+    這會使用 SPI 匯流排設定 SD 卡。
 
-1. 在 `setup` 函數中調用此函數：
+1. 在 `setup` 函式中呼叫此函式：
 
     ```cpp
     setupSDCard();
     ```
 
-1. 在 `buttonPressed` 函數之前添加以下代碼：
+1. 在 `buttonPressed` 函式上方加入以下程式碼：
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal 僅支持最大 16GB 的 microSD 卡。如果您有更大的 SD 卡
     }
     ```
 
-    這定義了一個用於檔案計數的全域變數。此變數用於影像檔案名稱，因此可以捕捉多個影像並使用遞增的檔案名稱 - `1.jpg`、`2.jpg` 等。
+    這會為檔案計數定義一個全域變數。此變數用於影像檔名，讓您可以擷取多張影像，並以遞增的檔名儲存，例如 `1.jpg`, `2.jpg` 依此類推。
 
-    然後定義了 `saveToSDCard` 函數，該函數接收一個字節數據緩衝區及其長度。使用檔案計數創建檔案名稱，並遞增檔案計數以準備下一個檔案。然後將緩衝區中的二進制數據寫入檔案。
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. 在 `buttonPressed` 函數中調用 `saveToSDCard` 函數。此調用應位於刪除緩衝區之前：
+1. 在 `saveToSDCard` 函式中呼叫 `buttonPressed` 函式。此呼叫應該放在 <strong>之前</strong> 刪除緩衝區：
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal 僅支持最大 16GB 的 microSD 卡。如果您有更大的 SD 卡
     delete(buffer);
     ```
 
-1. 編譯並上傳此代碼，並檢查串口監視器上的輸出。每次按下 C 按鈕時，將捕捉一張影像並保存到 SD 卡。
+1. 建置並上傳此程式碼，然後查看序列監控視窗的輸出。每次按下 C 按鈕時，都會擷取影像並儲存到 SD 卡。
 
     ```output
     Connecting to WiFi..
@@ -454,11 +454,15 @@ Wio Terminal 僅支持最大 16GB 的 microSD 卡。如果您有更大的 SD 卡
     Image written to file 2.jpg
     ```
 
-1. 關閉 microSD 卡並通過稍微推入並釋放來彈出，卡片會彈出。您可能需要使用細工具執行此操作。將 microSD 卡插入您的電腦以查看影像。
+1. 關閉 microSD 卡的電源，稍微將卡片推入再放開，即可退出。您可能需要使用細工具操作。將 microSD 卡插入電腦即可檢視影像。
 
-    ![使用 ArduCam 捕捉的香蕉照片](../../../../../translated_images/zh-TW/banana-arducam.be1b32d4267a8194.webp)
-💁 相機的白平衡可能需要幾張圖片來進行自我調整。您會根據拍攝的圖片顏色注意到這一點，前幾張可能會顯得顏色不準。您可以通過修改程式碼，在 `setup` 函數中拍攝幾張被忽略的圖片來解決這個問題。
+    ![使用 ArduCam 擷取的香蕉照片](../../../../../translated_images/zh-TW/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 相機可能需要拍攝幾張影像，才能調整白平衡。從擷取影像的色彩就能看出來，前幾張的色彩可能會不太正常。您可以修改程式碼，先擷取幾張不予採用的影像來處理這個問題，方法是在 `setup` 函式中進行調整。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

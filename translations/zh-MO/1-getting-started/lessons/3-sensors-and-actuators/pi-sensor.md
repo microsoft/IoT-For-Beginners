@@ -1,63 +1,63 @@
-# 建造夜燈 - Raspberry Pi
+# 製作夜燈 - Raspberry Pi
 
-在本課程中，您將為 Raspberry Pi 添加一個光線感測器。
+在本課程的這部分，你會為 Raspberry Pi 加上光線感應器。
 
-## 硬體
+## 硬件
 
-本課程使用的感測器是**光線感測器**，它利用[光電二極管](https://wikipedia.org/wiki/Photodiode)將光轉換為電信號。這是一種類比感測器，會傳送一個介於 0 到 1,000 的整數值，表示相對的光量，但不對應於任何標準測量單位，例如 [lux](https://wikipedia.org/wiki/Lux)。
+本課程使用的感應器是 <strong>光線感應器</strong> 它使用 [光電二極管](https://wikipedia.org/wiki/Photodiode) 將光線轉換為電訊號。這是一種模擬感應器，會傳送介乎 0 至 1,000 的整數值，以表示相對光線量；該數值不對應任何標準測量單位，例如 [勒克斯](https://wikipedia.org/wiki/Lux).
 
-光線感測器是一個外部的 Grove 感測器，需要連接到 Raspberry Pi 上的 Grove Base hat。
+光線感應器是外置 Grove 感應器，需要連接到 Raspberry Pi 上的 Grove Base hat。
 
-### 連接光線感測器
+### 連接光線感應器
 
-用於檢測光線水平的 Grove 光線感測器需要連接到 Raspberry Pi。
+用來偵測光線強度的 Grove 光線感應器，需要連接到 Raspberry Pi。
 
-#### 任務 - 連接光線感測器
+#### 任務 - 連接光線感應器
 
-連接光線感測器
+連接光線感應器
 
-![Grove 光線感測器](../../../../../translated_images/zh-MO/grove-light-sensor.b8127b7c434e632d.webp)
+![一個 Grove 光線感應器](../../../../../translated_images/zh-MO/grove-light-sensor.b8127b7c434e632d.webp)
 
-1. 將 Grove 電纜的一端插入光線感測器模組上的插座。電纜只能以一種方向插入。
+1. 將 Grove 電線的一端插入光線感應器模組上的插座。電線只能以一個方向插入。
 
-1. 在 Raspberry Pi 關閉電源的情況下，將 Grove 電纜的另一端連接到 Grove Base hat 上標記為 **A0** 的類比插座。此插座位於 GPIO 引腳旁邊的一排插座中，從右數第二個。
+1. 在 Raspberry Pi 關機的情況下，將 Grove 電線的另一端連接到標示為 **A0** 的模擬插座，該插座位於連接至 Pi 的 Grove Base hat 上。這個插座是 GPIO 針腳旁那排插座中，從右數第二個。
 
-![Grove 光線感測器連接到 A0 插座](../../../../../translated_images/zh-MO/pi-light-sensor.66cc1e31fa48cd7d.webp)
+![連接到 A0 插座的 Grove 光線感應器](../../../../../translated_images/zh-MO/pi-light-sensor.66cc1e31fa48cd7d.webp)
 
-## 程式設計光線感測器
+## 編寫光線感應器程式
 
-現在可以使用 Grove 光線感測器進行程式設計。
+現在可以使用 Grove 光線感應器來編寫裝置程式。
 
-### 任務 - 程式設計光線感測器
+### 任務 - 編寫光線感應器程式
 
-程式設計裝置。
+編寫裝置程式。
 
-1. 啟動 Raspberry Pi，等待其完成啟動。
+1. 啟動 Pi，並等待它完成開機
 
-1. 在 VS Code 中打開您在本課程前一部分中建立的夜燈專案，可以直接在 Pi 上運行或使用 Remote SSH 擴展連接。
+1. 在 VS Code 中開啟你在這項作業上一部分建立的夜燈專案；你可以直接在 Pi 上執行 VS Code，或使用 Remote SSH 擴充功能連線。
 
-1. 打開 `app.py` 文件，並移除其中的所有程式碼。
+1. 開啟 `app.py` 檔案，並移除其中的所有程式碼
 
-1. 在 `app.py` 文件中添加以下程式碼以匯入所需的庫：
+1. 在 `app.py` 檔案中加入以下程式碼，以匯入所需的程式庫：
 
     ```python
     import time
     from grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    `import time` 語句匯入了 `time` 模組，稍後在本課程中會使用。
+    這個 `import time` 陳述式會匯入 `time` 模組，稍後會在這項作業中使用。
 
-    `from grove.grove_light_sensor_v1_2 import GroveLightSensor` 語句匯入了 Grove Python 庫中的 `GroveLightSensor`。此庫包含與 Grove 光線感測器互動的程式碼，並已在 Pi 設置期間全域安裝。
+    The `from grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the Grove Python libraries. This library has code to interact with a Grove light sensor, and was installed globally during the Pi setup.
 
-1. 在上述程式碼之後添加以下程式碼，以建立管理光線感測器的類別實例：
+1. 在上面的程式碼後加入以下程式碼，以建立管理光線感應器的類別實例：
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    `light_sensor = GroveLightSensor(0)` 這一行建立了一個 `GroveLightSensor` 類別的實例，並連接到 **A0** 引腳——光線感測器所連接的 Grove 類比引腳。
+    這一行 `light_sensor = GroveLightSensor(0)` 會建立 `GroveLightSensor` 類別的實例，並連接至針腳 **A0** －光線感應器所連接的 Grove 模擬針腳。
 
-1. 在上述程式碼之後添加一個無限迴圈，用於輪詢光線感測器的值並將其輸出到控制台：
+1. 在上面的程式碼後加入無限迴圈，以輪詢光線感應器的讀數並將其輸出到主控台：
 
     ```python
     while True:
@@ -65,21 +65,21 @@
         print('Light level:', light)
     ```
 
-    這將使用 `GroveLightSensor` 類別的 `light` 屬性以 0-1,023 的範圍讀取當前光線水平。此屬性從引腳讀取類比值，然後將該值輸出到控制台。
+    這會使用 `light` 類別的 `GroveLightSensor` 屬性，以 0 至 1,023 的刻度讀取目前的光線強度。此屬性會讀取針腳的模擬值，然後將該值輸出到主控台。
 
-1. 在迴圈的末尾添加一秒的短暫休眠，因為不需要持續檢查光線水平。休眠可以降低裝置的功耗。
+1. 在 `loop` 的結尾加入一秒鐘的短暫休眠，因為無須持續檢查光線強度。休眠可以降低裝置的耗電量。
 
     ```python
     time.sleep(1)
     ```
 
-1. 從 VS Code 的終端執行以下命令以運行您的 Python 應用程式：
+1. 在 VS Code 終端機中執行以下指令，以執行你的 Python 應用程式：
 
     ```sh
     python3 app.py
     ```
 
-    光線值將輸出到控制台。遮住或移開光線感測器，值將發生變化：
+    光線讀數會輸出到主控台。遮住及放開光線感應器，讀數就會改變：
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -91,11 +91,13 @@
     Light level: 290
     ```
 
-> 💁 您可以在 [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) 資料夾中找到這段程式碼。
 
-😀 為您的夜燈程式添加感測器成功了！
+😀 成功在夜燈程式中加入感應器!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

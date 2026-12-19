@@ -1,46 +1,46 @@
-# 從物聯網設備呼叫物件檢測器 - Wio Terminal
+# 從 IoT 裝置呼叫物件偵測器－Wio Terminal
 
-當你的物件檢測器已經發布後，就可以從你的物聯網設備上使用它。
+發佈物件偵測器後，便可以從 IoT 裝置使用它。
 
-## 複製影像分類器專案
+## 複製圖像分類器專案
 
-你的庫存檢測器大部分內容與你在之前課程中建立的影像分類器相同。
+你的存貨偵測器大部分內容，與你在之前課堂建立的圖像分類器相同。
 
-### 任務 - 複製影像分類器專案
+### 任務－複製圖像分類器專案
 
-1. 按照[製造專案第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera)中的步驟，將 ArduCam 連接到 Wio Terminal。
+1. 按照以下步驟，將 ArduCam 連接至 Wio Terminal： [製造業專案的第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-   你可能還需要將相機固定在一個位置，例如，將電纜掛在盒子或罐子上，或者用雙面膠將相機固定在盒子上。
+    你也可以將相機固定在同一個位置，例如將纜線掛在盒子或罐子上，或用雙面膠將相機固定在盒子上。
 
-1. 使用 PlatformIO 建立一個全新的 Wio Terminal 專案，將此專案命名為 `stock-counter`。
+1. 使用 PlatformIO 建立一個全新的 Wio Terminal 專案。將此專案命名為 `stock-counter`.
 
-1. 按照[製造專案第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device)中的步驟，從相機捕捉影像。
+1. 重複以下步驟： [製造業專案的第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) 從相機擷取圖像。
 
-1. 按照[製造專案第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device)中的步驟，呼叫影像分類器。大部分的程式碼將被重複使用來檢測物件。
+1. 重複以下步驟： [製造業專案的第 2 課](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) 呼叫圖像分類器。這段程式碼大部分會重複使用，以偵測物件。
 
-## 將程式碼從分類器改為影像檢測器
+## 將程式碼由分類器改為圖像偵測器
 
-用於分類影像的程式碼與用於檢測物件的程式碼非常相似。主要的區別在於從 Custom Vision 獲得的 URL 以及呼叫的結果。
+你用來分類圖像的程式碼，與偵測物件的程式碼非常相似。主要分別在於你從 Custom Vision 取得並呼叫的 URL，以及呼叫所傳回的結果。
 
-### 任務 - 將程式碼從分類器改為影像檢測器
+### 任務－將程式碼由分類器改為圖像偵測器
 
-1. 在 `main.cpp` 檔案的頂部新增以下 include 指令：
+1. 在 `main.cpp` 檔案的頂部加入以下 include 指示：
 
     ```cpp
     #include <vector>
     ```
 
-1. 將 `classifyImage` 函數重新命名為 `detectStock`，包括函數名稱以及在 `buttonPressed` 函數中的呼叫。
+1. 將 `classifyImage` 函數重新命名為 `detectStock`，並同時更新函數名稱及 `buttonPressed` 函數中的呼叫。
 
-1. 在 `detectStock` 函數上方，宣告一個閾值，用於過濾掉任何機率較低的檢測結果：
+1. 在 `detectStock` 函數上方，宣告一個門檻值，以篩走任何機率較低的偵測結果：
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    與影像分類器只返回每個標籤的一個結果不同，物件檢測器會返回多個結果，因此需要過濾掉任何機率較低的結果。
+    圖像分類器每個標籤只會傳回一個結果，而物件偵測器會傳回多個結果，因此需要篩走機率較低的結果。
 
-1. 在 `detectStock` 函數上方，宣告一個函數來處理預測結果：
+1. 在 `detectStock` 函數上方，宣告一個用來處理預測結果的函數：
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@
     }
     ```
 
-    這個函數會接收一個預測結果的列表，並將其輸出到序列監控器。
+    此函數會接收預測結果清單，並將它們列印至序列監視器。
 
-1. 在 `detectStock` 函數中，將迴圈處理預測結果的 `for` 迴圈內容替換為以下內容：
+1. 在 `detectStock` 函數中，將 `for` 用來遍歷預測結果的迴圈內容替換為以下程式碼：
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@
     processPredictions(passed_predictions);
     ```
 
-    這段程式碼會遍歷預測結果，將機率與閾值進行比較。所有機率高於閾值的預測結果會被加入到一個 `list` 中，並傳遞給 `processPredictions` 函數。
+    這會遍歷預測結果，並將機率與門檻值比較。所有機率高於門檻值的預測結果都會加入至 `list` ，並傳遞至 `processPredictions` 函數。
 
-1. 上傳並執行你的程式碼。將相機對準架子上的物件，然後按下 C 按鈕。你會在序列監控器中看到輸出：
+1. 上載並執行程式碼。將相機對準貨架上的物件，然後按下 C 按鈕。你會在序列監視器中看到輸出：
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@
     tomato paste:   35.16%
     ```
 
-    > 💁 你可能需要根據你的影像調整 `threshold` 到一個合適的值。
+    > 💁 你可能需要將 `threshold` 調整至適合你圖像的值。
 
-    你將能夠看到拍攝的影像，並在 Custom Vision 的 **Predictions** 標籤中看到這些值。
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![架子上有 4 罐番茄醬，檢測結果分別為 35.8%、33.5%、25.7% 和 16.6%](../../../../../translated_images/zh-HK/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/zh-HK/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 你可以在 [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) 資料夾中找到這段程式碼。
+> 💁 你可以在以下 [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) 資料夾中找到此程式碼。
 
-😀 你的庫存計數程式成功了！
+😀 你的存貨計數程式成功了!
 
 ---
 
-**免責聲明**：  
-此文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議使用專業的人工作翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤詮釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

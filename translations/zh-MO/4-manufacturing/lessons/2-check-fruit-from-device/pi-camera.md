@@ -1,83 +1,83 @@
-# 捕捉影像 - Raspberry Pi
+# 擷取影像 - Raspberry Pi
 
-在本課程中，您將為 Raspberry Pi 添加一個相機感測器，並從中讀取影像。
+本部分課程中，您將在 Raspberry Pi 上新增相機感應器，並從中讀取影像。
 
-## 硬體
+## 硬件
 
-Raspberry Pi 需要一個相機。
+Raspberry Pi 需要一部相機。
 
-您將使用的相機是 [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/)。這款相機專為 Raspberry Pi 設計，通過 Pi 上的專用連接器連接。
+您將使用的相機是 [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/)。這部相機專為 Raspberry Pi 設計，並透過 Pi 上的專用接頭連接。
 
-> 💁 這款相機使用 [Camera Serial Interface，一種由移動產業處理器接口聯盟制定的協議](https://wikipedia.org/wiki/Camera_Serial_Interface)，簡稱 MIPI-CSI。這是一種專用的影像傳輸協議。
+> 💁 這部相機使用 [Camera Serial Interface（相機序列介面），這是 Mobile Industry Processor Interface Alliance 的一種協定](https://wikipedia.org/wiki/Camera_Serial_Interface)，稱為 MIPI-CSI。這是一種專用協定，用於傳送影像
 
 ## 連接相機
 
-相機可以通過一條扁平排線連接到 Raspberry Pi。
+相機可以使用排線連接至 Raspberry Pi。
 
 ### 任務 - 連接相機
 
-![Raspberry Pi 相機](../../../../../translated_images/zh-MO/pi-camera-module.4278753c31bd6e75.webp)
+![一部 Raspberry Pi 相機](../../../../../translated_images/zh-MO/pi-camera-module.4278753c31bd6e75.webp)
 
-1. 關閉 Raspberry Pi 的電源。
+1. 關閉 Pi 電源。
 
-1. 將隨相機附帶的扁平排線連接到相機上。為此，輕輕拉動插座上的黑色塑料夾，使其稍微彈出，然後將排線滑入插座，藍色面朝遠離鏡頭的一側，金屬針腳條紋面朝鏡頭的一側。插到底後，將黑色塑料夾推回原位。
+1. 將相機隨附的排線連接至相機。做法是輕輕拉起固定座上的黑色塑膠夾扣，讓它稍微彈出，然後將排線滑入插座，藍色一面背向鏡頭，金屬接點朝向鏡頭。排線完全插入後，將黑色塑膠夾扣推回原位。
 
-    您可以在 [Raspberry Pi 相機模組入門文檔](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2) 中找到一個動畫，展示如何打開夾子並插入排線。
+    您可以在以下文件中找到示範如何開啟夾扣及插入排線的動畫： [Raspberry Pi Camera module 入門文件](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![扁平排線插入相機模組](../../../../../translated_images/zh-MO/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![插入相機模組的排線](../../../../../translated_images/zh-MO/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. 從 Raspberry Pi 上取下 Grove Base Hat。
+1. 從 Pi 移除 Grove Base Hat。
 
-1. 將扁平排線穿過 Grove Base Hat 上的相機槽。確保排線的藍色面朝向標有 **A0**、**A1** 等的類比端口。
+1. 將排線穿過 Grove Base Hat 上的相機插槽。確保排線的藍色一面朝向標示為 **A0**, **A1** 等等的模擬端口。
 
-    ![扁平排線穿過 Grove Base Hat](../../../../../translated_images/zh-MO/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![穿過 Grove Base Hat 的排線](../../../../../translated_images/zh-MO/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. 將扁平排線插入 Raspberry Pi 上的相機端口。同樣，拉起黑色塑料夾，插入排線，然後將夾子推回原位。排線的藍色面應朝向 USB 和以太網端口。
+1. 將排線插入 Pi 上的相機連接埠。再次向上拉起黑色塑膠夾扣，插入排線，然後將夾扣推回原位。排線的藍色一面應朝向 USB 和 Ethernet 連接埠。
 
-    ![扁平排線連接到 Raspberry Pi 的相機插座](../../../../../translated_images/zh-MO/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![連接至 Pi 相機插座的排線](../../../../../translated_images/zh-MO/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. 重新安裝 Grove Base Hat。
+1. 重新裝回 Grove Base Hat
 
-## 編程相機
+## 編寫相機程式
 
-現在可以使用 [PiCamera](https://pypi.org/project/picamera/) Python 庫來編程 Raspberry Pi 以使用相機。
+現在可以使用 Raspberry Pi 的 [PiCamera](https://pypi.org/project/picamera/) Python 程式庫編寫程式以使用相機。
 
 ### 任務 - 啟用舊版相機模式
 
-隨著 Raspberry Pi OS Bullseye 的發布，操作系統中內置的相機軟體發生了變化，導致 PiCamera 默認無法使用。目前正在開發一個替代方案，名為 PiCamera2，但尚未準備好使用。
+不幸的是，隨着 Raspberry Pi OS Bullseye 推出，作業系統附帶的相機軟件有所更改，這表示 PiCamera 預設不再運作。目前正在開發名為 PiCamera2 的替代方案，但尚未準備好使用。
 
-目前，您可以將 Raspberry Pi 設置為舊版相機模式，以使 PiCamera 正常工作。相機插座默認也是禁用的，但啟用舊版相機軟體會自動啟用插座。
+目前，您可以將 Pi 設為舊版相機模式，讓 PiCamera 可以運作。相機插座預設亦已停用，但開啟舊版相機軟件會自動啟用插座。
 
-1. 啟動 Raspberry Pi，等待其完成啟動。
+1. 啟動 Pi，並等待它開機
 
-1. 啟動 VS Code，可以直接在 Raspberry Pi 上操作，或者通過 Remote SSH 擴展連接。
+1. 啟動 VS Code，可以直接在 Pi 上執行，或透過 Remote SSH extension 連接。
 
-1. 在終端中執行以下命令：
+1. 在終端機執行以下指令：
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    這將切換設置以啟用舊版相機軟體，然後重新啟動 Raspberry Pi 以使設置生效。
+    這會切換設定以啟用舊版相機軟件，然後重新啟動 Pi，讓該設定生效。
 
-1. 等待 Raspberry Pi 重新啟動，然後重新啟動 VS Code。
+1. 等待 Pi 重新啟動，然後重新啟動 VS Code。
 
-### 任務 - 編程相機
+### 任務 - 編寫相機程式
 
-編程設備。
+編寫裝置程式。
 
-1. 在終端中，於 `pi` 用戶的主目錄中創建一個名為 `fruit-quality-detector` 的新資料夾。在此資料夾中創建一個名為 `app.py` 的檔案。
+1. 在終端機中，於 `pi` 使用者的主目錄建立一個名為 `fruit-quality-detector`。在此資料夾中建立一個名為 `app.py`.
 
-1. 在 VS Code 中打開此資料夾。
+1. 在 VS Code 中開啟此資料夾
 
-1. 要與相機互動，可以使用 PiCamera Python 庫。使用以下命令安裝該 Pip 套件：
+1. 要與相機互動，您可以使用 PiCamera Python 程式庫。使用以下指令安裝其 Pip 套件：
 
     ```sh
     pip3 install picamera
     ```
 
-1. 將以下代碼添加到您的 `app.py` 檔案中：
+1. 在您的 `app.py` 檔案中加入以下程式碼：
 
     ```python
     import io
@@ -85,9 +85,9 @@ Raspberry Pi 需要一個相機。
     from picamera import PiCamera
     ```
 
-    此代碼導入了一些所需的庫，包括 `PiCamera` 庫。
+    此程式碼會匯入所需的程式庫，包括 `PiCamera` 程式庫。
 
-1. 在此代碼下方添加以下代碼以初始化相機：
+1. 在下方加入以下程式碼以初始化相機：
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Raspberry Pi 需要一個相機。
     time.sleep(2)
     ```
 
-    此代碼創建了一個 PiCamera 對象，並將解析度設置為 640x480。雖然支持更高的解析度（最高可達 3280x2464），但影像分類器處理的影像尺寸要小得多（227x227），因此無需捕捉和傳輸更大的影像。
+    此程式碼會建立 PiCamera 物件，並將解像度設為 640x480。雖然支援更高的解像度 (最高可達 3280x2464)，但影像分類器使用的影像小得多 (227x227) 因此無需擷取及傳送較大的影像。
 
-    `camera.rotation = 0` 行設置影像的旋轉角度。扁平排線從相機底部進入，但如果您的相機為了更方便地對準要分類的物品而旋轉了，則可以將此行更改為相應的旋轉角度。
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![相機懸掛在飲料罐上方](../../../../../translated_images/zh-MO/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/zh-MO/pi-camera-upside-down.5376961ba3145988.webp)
 
-    例如，如果您將扁平排線懸掛在相機上方，則將旋轉角度設置為 180：
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    相機啟動需要幾秒鐘，因此需要 `time.sleep(2)`。
+    相機需要數秒才會啟動，因此 `time.sleep(2)`
 
-1. 在此代碼下方添加以下代碼以將影像捕捉為二進位數據：
+1. 在下方加入以下程式碼，以二進制資料擷取影像：
 
     ```python
     image = io.BytesIO()
@@ -119,28 +119,30 @@ Raspberry Pi 需要一個相機。
     image.seek(0)
     ```
 
-    此代碼創建了一個 `BytesIO` 對象來存儲二進位數據。影像以 JPEG 文件的形式從相機讀取並存儲在此對象中。該對象有一個位置指示器，用於指示當前數據的位置，因此 `image.seek(0)` 行將位置移回起始點，以便稍後可以讀取所有數據。
+    此程式碼會建立一個 `BytesIO` 物件來儲存二進制資料。影像會以 JPEG 檔案格式從相機讀取，並儲存在此物件中。此物件具有位置指示器，用以識別目前在資料中的位置，因此如有需要，可以將更多資料寫入結尾；因此 `image.seek(0)` 這一行會將此位置移回開頭，以便稍後讀取所有資料。
 
-1. 在此代碼下方添加以下代碼以將影像保存到文件：
+1. 在下方加入以下程式碼，將影像儲存至檔案：
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    此代碼打開一個名為 `image.jpg` 的文件進行寫入，然後從 `BytesIO` 對象中讀取所有數據並寫入該文件。
+    此程式碼會開啟名為 `image.jpg` 的檔案以供寫入，然後從 `BytesIO` 物件讀取所有資料，並將其寫入檔案。
 
-    > 💁 您可以直接將影像捕捉到文件，而不是使用 `BytesIO` 對象，只需將文件名傳遞給 `camera.capture` 調用即可。使用 `BytesIO` 對象的原因是，在本課程的後續部分，您可以將影像發送到影像分類器。
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. 將相機對準某個物體並運行此代碼。
+1. 將相機對準某個物件，然後執行此程式碼。
 
-1. 一張影像將被捕捉並保存為當前資料夾中的 `image.jpg` 文件。您可以在 VS Code 的檔案瀏覽器中看到此文件。選擇該文件以查看影像。如果需要旋轉，請根據需要更新 `camera.rotation = 0` 行，然後重新拍攝。
+1. 影像會被擷取並儲存為 `image.jpg` 於目前資料夾中。您會在 VS Code 檔案總管中看到此檔案。選取檔案以檢視影像。如需旋轉影像，請按需要更新 `camera.rotation = 0` 這一行，然後再拍攝一張照片。
 
-> 💁 您可以在 [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) 資料夾中找到此代碼。
+> 💁 您可以在 [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) 資料夾中找到此程式碼。
 
-😀 您的相機程式成功了！
+😀 您的相機程式已成功運作!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

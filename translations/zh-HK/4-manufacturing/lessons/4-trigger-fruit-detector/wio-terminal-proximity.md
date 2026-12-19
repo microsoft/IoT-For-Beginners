@@ -1,51 +1,51 @@
-# 偵測距離 - Wio Terminal
+# 偵測接近程度 - Wio Terminal
 
-在這部分課程中，你將為 Wio Terminal 添加一個距離感測器，並從中讀取距離數據。
+在本課程的這部分，你會在 Wio Terminal 上加入接近感應器，並讀取距離。
 
 ## 硬件
 
-Wio Terminal 需要一個距離感測器。
+Wio Terminal 需要一個接近感應器。
 
-你將使用的感測器是 [Grove 飛行時間距離感測器](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)。這個感測器使用雷射測距模組來偵測距離。它的測量範圍是 10mm 到 2000mm（1cm - 2m），並能相當準確地報告該範圍內的距離，超過 1000mm 的距離會報告為 8109mm。
+你會使用的感應器是 [Grove 飛行時間距離感應器](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)。這個感應器使用激光測距模組偵測距離。它的測量範圍為 10 mm 至 2000 mm (1 cm 至 2 m)，並會相當準確地回報此範圍內的數值；距離超過 1000 mm 時，則會回報為 8109 mm。
 
-雷射測距儀位於感測器的背面，也就是 Grove 插槽的對面。
+激光測距儀位於感應器背面，即與 Grove 插座相反的一面。
 
-這是一個 I²C 感測器。
+這是一個 I<sup>2</sup>C 感應器。
 
-### 連接飛行時間感測器
+### 連接飛行時間感應器
 
-Grove 飛行時間感測器可以連接到 Wio Terminal。
+Grove 飛行時間感應器可以連接到 Wio Terminal。
 
-#### 任務 - 連接飛行時間感測器
+#### 任務 - 連接飛行時間感應器
 
-連接飛行時間感測器。
+連接飛行時間感應器。
 
-![一個 Grove 飛行時間感測器](../../../../../translated_images/zh-HK/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Grove 飛行時間感應器](../../../../../translated_images/zh-HK/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. 將 Grove 線纜的一端插入飛行時間感測器上的插槽。它只能以一種方式插入。
+1. 將 Grove 線的一端插入飛行時間感應器上的插座。它只有一個方向可以插入。
 
-1. 在 Wio Terminal 未連接到電腦或其他電源的情況下，將 Grove 線纜的另一端連接到 Wio Terminal 左側的 Grove 插槽（面向螢幕時）。這是靠近電源按鈕的插槽，這是一個數位和 I²C 的組合插槽。
+1. 先拔除 Wio Terminal 與電腦或其他電源的連接，然後將 Grove 線的另一端連接到 Wio Terminal 左側的 Grove 插座（面向屏幕時）。這個插座最靠近電源按鈕。這是一個結合數碼和 I<sup>2</sup>C 的插座。
 
-![Grove 飛行時間感測器連接到左側插槽](../../../../../translated_images/zh-HK/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![已連接到左側插座的 Grove 飛行時間感應器](../../../../../translated_images/zh-HK/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. 現在可以將 Wio Terminal 連接到你的電腦。
+1. 現在可以將 Wio Terminal 連接到電腦。
 
-## 為飛行時間感測器編程
+## 編寫飛行時間感應器程式
 
-現在可以為 Wio Terminal 編寫程式來使用已連接的飛行時間感測器。
+現在可以為 Wio Terminal 編寫程式，以使用已連接的飛行時間感應器。
 
-### 任務 - 為飛行時間感測器編程
+### 任務 - 編寫飛行時間感應器程式
 
-1. 使用 PlatformIO 創建一個全新的 Wio Terminal 專案。將此專案命名為 `distance-sensor`。在 `setup` 函數中添加程式碼以配置序列埠。
+1. 使用 PlatformIO 建立一個全新的 Wio Terminal 專案。將此專案命名為 `distance-sensor`。在 `setup` 函數中加入程式碼，以設定序列埠。
 
-1. 在專案的 `platformio.ini` 文件中添加 Seeed Grove 飛行時間距離感測器庫的依賴項：
+1. 在專案的 `platformio.ini` 檔案中加入 Seeed Grove 飛行時間距離感應器程式庫的程式庫相依項目：
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. 在 `main.cpp` 中，在現有的 include 指令下方添加以下內容，以宣告一個 `Seeed_vl53l0x` 類的實例來與飛行時間感測器互動：
+1. 在 `main.cpp`中，在現有的 include 指示行下方加入以下內容，以宣告一個 `Seeed_vl53l0x` 類別的執行個體，用來與飛行時間感應器互動：
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Grove 飛行時間感測器可以連接到 Wio Terminal。
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. 在 `setup` 函數的底部添加以下內容以初始化感測器：
+1. 在 `setup` 函數的底部加入以下內容，以初始化感應器：
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. 在 `loop` 函數中，從感測器讀取一個值：
+1. 在 `loop` 函數中讀取感應器的數值：
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Grove 飛行時間感測器可以連接到 Wio Terminal。
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    此程式碼初始化了一個數據結構以讀取數據，然後將其傳遞給 `PerformSingleRangingMeasurement` 方法，該方法會填充距離測量值。
+    這段程式碼會初始化一個用來讀取資料的資料結構，然後將它傳入 `PerformSingleRangingMeasurement` 方法；距離測量值會填入其中。
 
-1. 在此之下，寫出距離測量值，然後延遲 1 秒：
+1. 在此下方輸出距離測量值，然後延遲 1 秒：
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Grove 飛行時間感測器可以連接到 Wio Terminal。
     delay(1000);
     ```
 
-1. 編譯、上傳並運行此程式碼。你將能夠通過序列監視器看到距離測量值。將物體放置在感測器附近，你將看到距離測量值：
+1. 建置、上載並執行這段程式碼。你可以在序列監視器中看到距離測量值。將物件放在感應器附近，就會看到距離測量值：
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Grove 飛行時間感測器可以連接到 Wio Terminal。
     Distance = 151 mm
     ```
 
-    測距儀位於感測器的背面，因此在測量距離時請確保使用正確的一側。
+    測距儀位於感應器背面，因此測量距離時，請確保使用正確的一面。
 
-    ![飛行時間感測器背面的測距儀對準一根香蕉](../../../../../translated_images/zh-HK/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/zh-HK/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 你可以在 [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 你的距離感測器程式成功了！
+😀 你的接近感應器程式成功了!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

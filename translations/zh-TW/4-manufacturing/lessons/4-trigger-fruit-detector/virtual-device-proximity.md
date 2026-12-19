@@ -1,65 +1,65 @@
-# 偵測接近 - 虛擬物聯網硬體
+# 偵測距離 - 虛擬 IoT 硬體
 
-在本課程中，您將為虛擬物聯網設備添加一個接近感測器，並從中讀取距離。
+在本課程的這個部分中，你將在虛擬 IoT 裝置中新增一個距離感測器，並讀取距離。
 
 ## 硬體
 
-虛擬物聯網設備將使用模擬的距離感測器。
+虛擬 IoT 裝置將使用模擬的距離感測器。
 
-在實體物聯網設備中，您會使用帶有雷射測距模組的感測器來偵測距離。
+在實體 IoT 裝置中，你會使用搭載雷射測距模組的感測器來偵測距離。
 
-### 將距離感測器添加到 CounterFit
+### 將距離感測器新增至 CounterFit
 
-要使用虛擬距離感測器，您需要在 CounterFit 應用程式中添加一個。
+若要使用虛擬距離感測器，你需要將它新增至 CounterFit 應用程式
 
-#### 任務 - 將距離感測器添加到 CounterFit
+#### 工作 - 將距離感測器新增至 CounterFit
 
-將距離感測器添加到 CounterFit 應用程式。
+將距離感測器新增至 CounterFit 應用程式。
 
-1. 在 VS Code 中打開 `fruit-quality-detector` 程式碼，並確保虛擬環境已啟動。
+1. 開啟 `fruit-quality-detector` 程式碼，並在 VS Code 中確認虛擬環境已啟用。
 
-1. 安裝額外的 Pip 套件，以安裝一個 CounterFit shim，該 shim 可以通過模擬 [rpi-vl53l0x Pip 套件](https://pypi.org/project/rpi-vl53l0x/) 與距離感測器通信。這是一個與 [VL53L0X 飛行時間距離感測器](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/) 互動的 Python 套件。確保您是在啟動虛擬環境的終端中進行安裝。
+1. 安裝額外的 Pip 套件，以安裝 CounterFit shim，透過模擬以下套件來與距離感測器通訊： [rpi-vl53l0x Pip 套件](https://pypi.org/project/rpi-vl53l0x/)，這是一個可與 [VL53L0X 飛時測距感測器](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/)互動的 Python 套件。請確認你是在已啟用虛擬環境的終端機中安裝此套件。
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. 確保 CounterFit 網頁應用程式正在運行。
+1. 確認 CounterFit 網頁應用程式正在執行
 
-1. 創建一個距離感測器：
+1. 建立距離感測器：
 
-    1. 在 *Sensors* 面板的 *Create sensor* 框中，展開 *Sensor type* 下拉框並選擇 *Distance*。
+    1. 在 <em>建立感測器</em> 方塊中的 <em>感測器</em> 窗格內，展開 <em>感測器類型</em> 方塊，並選取 <em>距離</em>.
 
-    1. 將 *Units* 保持為 `Millimeter`。
+    1. 將 <em>單位</em> 保持為 `Millimeter`
 
-    1. 此感測器是一個 I2C 感測器，因此將地址設置為 `0x29`。如果您使用的是實體 VL53L0X 感測器，它的地址會被硬編碼為此。
+    1. 這個感測器是 I<sup>2</sup>C 感測器，因此請將位址設為 `0x29`。如果你使用實體 VL53L0X 感測器，這個位址會是硬式編碼的。
 
-    1. 選擇 **Add** 按鈕以創建距離感測器。
+    1. 選取 <strong>新增</strong> 按鈕以建立距離感測器
 
-    ![距離感測器設置](../../../../../translated_images/zh-TW/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
+    ![距離感測器設定](../../../../../translated_images/zh-TW/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    距離感測器將被創建並顯示在感測器列表中。
+    距離感測器將會建立，並顯示在感測器清單中。
 
-    ![距離感測器已創建](../../../../../translated_images/zh-TW/counterfit-distance-sensor.079eefeeea0b68af.webp)
+    ![已建立的距離感測器](../../../../../translated_images/zh-TW/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
-## 程式化距離感測器
+## 編寫距離感測器程式
 
-現在可以程式化虛擬物聯網設備以使用模擬的距離感測器。
+現在可以為虛擬 IoT 裝置編寫程式，讓它使用模擬的距離感測器。
 
-### 任務 - 程式化飛行時間感測器
+### 工作 - 為飛時測距感測器編寫程式
 
-1. 在 `fruit-quality-detector` 專案中創建一個名為 `distance-sensor.py` 的新檔案。
+1. 在 `fruit-quality-detector` 專案中建立名為 `distance-sensor.py`.
 
-    > 💁 模擬多個物聯網設備的一個簡單方法是將每個設備放在不同的 Python 檔案中，然後同時運行它們。
+    > 💁 模擬多個 IoT 裝置的一個簡單方法，是將每個裝置放在不同的 Python 檔案中，然後同時執行它們。
 
-1. 使用以下程式碼啟動與 CounterFit 的連接：
+1. 使用以下程式碼連線至 CounterFit：
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. 在此程式碼下方添加以下程式碼：
+1. 在下方新增以下程式碼：
 
     ```python
     import time
@@ -67,18 +67,18 @@
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    這會導入 VL53L0X 飛行時間感測器的感測器庫 shim。
+    這會匯入 VL53L0X 飛時測距感測器的感測器程式庫 shim。
 
-1. 在此程式碼下方添加以下程式碼以訪問感測器：
+1. 在下方新增以下程式碼以存取感測器：
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    此程式碼宣告了一個距離感測器，然後啟動該感測器。
+    這段程式碼會宣告一個距離感測器，然後啟動感測器。
 
-1. 最後，添加一個無限迴圈以讀取距離：
+1. 最後，新增一個無限迴圈來讀取距離：
 
     ```python
     while True:
@@ -87,13 +87,13 @@
         time.sleep(1)
     ```
 
-    此程式碼等待感測器準備好讀取值，然後將其打印到控制台。
+    這段程式碼會等待感測器有可讀取的值，然後將它列印到主控台。
 
-1. 運行此程式碼。
+1. 執行這段程式碼。
 
-    > 💁 別忘了此檔案名為 `distance-sensor.py`！請確保通過 Python 運行此檔案，而不是 `app.py`。
+    > 💁 別忘了這個檔案名為 `distance-sensor.py`! 請務必使用 Python 執行，而不是 `app.py`.
 
-1. 您將在控制台中看到距離測量值。更改 CounterFit 中的值以查看此值的變化，或者使用隨機值。
+1. 你會看到距離測量值出現在主控台中。請在 CounterFit 中變更數值，查看測量值如何改變，或使用隨機值。
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,9 +102,13 @@
     Distance = 29 mm
     ```
 
-> 💁 您可以在 [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) 資料夾中找到這段程式碼。
 
-😀 您的接近感測器程式成功了！
+😀 你的近接感測器程式執行成功!
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

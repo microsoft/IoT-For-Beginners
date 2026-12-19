@@ -1,30 +1,34 @@
-# 給教育工作者
+# 致教育工作者
 
-您是否希望在課堂上使用這份課程？請隨意使用！
+想在您的課堂上使用這套課程嗎？歡迎!
 
-事實上，您可以直接在 GitHub 上使用 GitHub Classroom 來進行。
+事實上，您可以直接在 GitHub 中使用，只要透過 GitHub Classroom 即可。
 
-要做到這一點，請先 fork 此 repo。您需要為每個課程創建一個 repo，因此需要將每個資料夾提取到一個單獨的 repo 中。這樣，[GitHub Classroom](https://classroom.github.com/classrooms) 就能分別處理每個課程。
+若要這麼做，請複製這個存放庫。您需要為每堂課建立一個存放庫，因此必須將每個資料夾分別取出，放進不同的存放庫。如此一來， [GitHub Classroom](https://classroom.github.com/classrooms) 就能分別載入每堂課的內容。
 
-這些[完整的指導說明](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/)可以幫助您了解如何設置您的課堂。
+這些 [完整說明](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) 能讓您了解如何設定課堂。
 
-## 推薦的學習模式
+## 建議的學習模式
 
-您可以在我們的[推薦學習模式指南](recommended-learning-model.md)中了解更多有關教授此課程的建議學習模式。
+您可以在我們的 [建議的學習模式指南](recommended-learning-model.md).
 
-## 直接使用此 repo
+## 直接使用存放庫
 
-如果您希望直接使用目前的 repo，而不使用 GitHub Classroom，也可以這樣做。您需要與您的學生溝通，告訴他們一起學習哪一課。
+如果您想直接使用目前這個存放庫，不透過 GitHub Classroom，也完全可行。您需要告知學生要一起完成哪一堂課。
 
-在線上形式（如 Zoom、Teams 或其他平台）中，您可以為測驗設置分組討論室，並指導學生準備學習。然後邀請學生參加測驗，並在指定時間以 "issues" 的形式提交答案。如果您希望學生公開合作，也可以用同樣的方式進行作業。
+在線上教學時 (Zoom、Teams 或其他平台) 您可以在小組討論室中安排測驗，並指導學生，幫助他們做好學習準備。接著，請學生參加測驗，並在指定時間以「議題」提交答案。若您希望學生公開協作，也可以用相同方式處理作業。
 
-如果您更喜歡更私密的形式，可以要求您的學生逐課 fork 此課程到他們自己的 GitHub 私人 repo，並授予您訪問權限。然後他們可以私下完成測驗和作業，並通過 classroom repo 的 issues 提交給您。
+如果您偏好較私密的方式，請學生逐堂複製課程內容，將每堂課存成私有存放庫放在自己的 GitHub 帳戶中，並授予您存取權限。如此一來，他們就能私下完成測驗和作業，並透過您課堂存放庫中的議題提交給您。
 
-在線課堂有許多不同的運作方式。請告訴我們哪種方式最適合您！
+在線上課堂中，有許多方法可以實現這些做法。請告訴我們哪種方式最適合您!
 
-## 請提供您的意見！
+## 請告訴我們您的想法！!
 
-我們希望這份課程能夠滿足您和您的學生的需求。請提供您的[反饋](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u)。
+我們希望這套課程能適合您和您的學生。請提供我們 [意見回饋](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
-# 添加感應器 - Wio Terminal
+# 新增感應器 - Wio Terminal
 
-在這部分課程中，你將使用 Wio Terminal 上的光感應器。
+在本課堂的這部分，你會使用 Wio Terminal 上的光線感應器。
 
 ## 硬件
 
-本課程使用的感應器是**光感應器**，它利用[光電二極管](https://wikipedia.org/wiki/Photodiode)將光轉換為電信號。這是一個模擬感應器，會傳送一個介於 0 到 1,023 的整數值，表示相對光量，但不對應任何標準測量單位，例如 [lux](https://wikipedia.org/wiki/Lux)。
+本課堂所用的感應器是 <strong>光線感應器</strong> ，它使用 [光電二極管](https://wikipedia.org/wiki/Photodiode) 將光線轉換成電訊號。這是一種模擬感應器，會傳送介乎 0 至 1,023 的整數值，以表示相對光線量，而這些數值並不對應任何標準測量單位，例如 [勒克斯](https://wikipedia.org/wiki/Lux).
 
-光感應器內建於 Wio Terminal 中，透過背面的透明塑膠窗口可以看到。
+光線感應器內置於 Wio Terminal 中，從背面的透明塑膠窗口便可看見。
 
-![Wio Terminal 背面的光感應器](../../../../../translated_images/zh-HK/wio-light-sensor.b1f529f3c95f5165.webp)
+![Wio Terminal 背面的光線感應器](../../../../../translated_images/zh-HK/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## 編程光感應器
+## 編寫光線感應器程式
 
-現在可以編程設備以使用內建的光感應器。
+現在可以為裝置編寫程式，以使用內置的光線感應器。
 
 ### 任務
 
-編程設備。
+為裝置編寫程式。
 
-1. 在 VS Code 中打開你在前一部分作業中創建的夜燈項目。
+1. 在 VS Code 中開啟你於本作業上一部分建立的夜燈專案
 
-1. 在 `setup` 函數的底部添加以下一行：
+1. 在以下函式底部加入這一行 `setup` 函式：
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    這一行配置了用於與感應器硬件通信的引腳。
+    這一行會設定用來與感應器硬件通訊的腳位。
 
-    `WIO_LIGHT` 引腳是連接到內建光感應器的 GPIO 引腳編號。該引腳被設置為 `INPUT`，表示它連接到感應器並將從引腳讀取數據。
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. 刪除 `loop` 函數的內容。
+1. 刪除 `loop` 函式中的所有內容。
 
-1. 在現在空的 `loop` 函數中添加以下代碼。
+1. 在現在空白的 `loop` 函式中加入以下程式碼。
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@
     Serial.println(light);
     ```
 
-    此代碼從 `WIO_LIGHT` 引腳讀取模擬值。這會從內建光感應器讀取一個介於 0 到 1,023 的值。該值隨後被發送到串口，當此代碼運行時，你可以在串口監視器中讀取它。`Serial.print` 會寫入文本但不附加換行符，因此每行都會以 `Light value:` 開始，並以實際的光值結束。
+    這段程式碼會從 `WIO_LIGHT` 腳位讀取模擬值。這會從內置光線感應器讀取 0 至 1,023 的值，然後將此值傳送到序列埠，讓你在執行這段程式碼時，可於序列監視器中讀取。 `Serial.print` 會輸出文字而不在末尾加上換行符號，因此每一行都會以 `Light value:` 開頭，並以實際光線值結尾。
 
-1. 在 `loop` 的末尾添加一個一秒（1,000 毫秒）的短暫延遲，因為光線水平不需要被連續檢查。延遲可以減少設備的功耗。
+1. 在末尾加入一秒的短暫延遲 (1,000 毫秒) 在 `loop` 的末尾，因為無需持續檢查光線水平。延遲可減少裝置的耗電量。
 
     ```cpp
     delay(1000);
     ```
 
-1. 將 Wio Terminal 重新連接到你的電腦，並像之前一樣上傳新代碼。
+1. 將 Wio Terminal 重新連接到電腦，並像之前一樣上載新程式碼。
 
-1. 連接串口監視器。光值將輸出到終端。遮住或移開 Wio Terminal 背面的光感應器，值將會改變。
+1. 連接序列監視器。光線值會輸出到終端機。遮住並露出 Wio Terminal 背面的光線感應器，數值便會改變。
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@
     Light value: 344
     ```
 
-> 💁 你可以在 [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) 文件夾中找到此代碼。
+> 💁 你可以在 [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 成功將感應器添加到你的夜燈程序！
+😀 成功在夜燈程式中加入感應器！!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為具權威性的來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

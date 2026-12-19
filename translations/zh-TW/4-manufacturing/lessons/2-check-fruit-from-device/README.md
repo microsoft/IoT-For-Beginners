@@ -1,8 +1,8 @@
-# 從物聯網設備檢查水果品質
+# 從 IoT 裝置檢查水果品質
 
-![本課程的手繪筆記概述](../../../../../translated_images/zh-TW/lesson-16.215daf18b00631fb.webp)
+![本課程的手繪筆記概覽](../../../../../translated_images/zh-TW/lesson-16.215daf18b00631fb.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大的版本。
+> 手繪筆記作者： [Nitya Narasimhan](https://github.com/nitya)。按一下圖片可檢視較大版本。
 
 ## 課前測驗
 
@@ -10,152 +10,156 @@
 
 ## 簡介
 
-在上一課中，你學習了圖像分類器，以及如何訓練它來檢測好壞水果。要在物聯網應用中使用這個圖像分類器，你需要能夠使用某種相機捕捉圖像，並將該圖像發送到雲端進行分類。
+在上一堂課中，你學到了影像分類器，以及如何訓練它們來偵測好壞水果。若要在 IoT 應用程式中使用這個影像分類器，你需要能使用某種相機擷取影像，並將影像傳送到雲端進行分類。
 
-在本課中，你將學習相機感測器，以及如何使用物聯網設備捕捉圖像。你還將學習如何從物聯網設備調用圖像分類器。
+在本課程中，你將認識相機感測器，以及如何搭配 IoT 裝置使用它們來擷取影像。你也會學到如何從 IoT 裝置呼叫影像分類器。
 
-本課將涵蓋以下內容：
+本課程將涵蓋：
 
-* [相機感測器](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [使用物聯網設備捕捉圖像](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [發布你的圖像分類器](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [從物聯網設備分類圖像](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [改進模型](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [相機感測器](#camera-sensors)
+* [使用 IoT 裝置擷取影像](#capture-an-image-using-an-iot-device)
+* [發佈影像分類器](#publish-your-image-classifier)
+* [從 IoT 裝置分類影像](#classify-images-from-your-iot-device)
+* [改善模型](#Improve-the-model)
 
 ## 相機感測器
 
-相機感測器，顧名思義，是可以連接到物聯網設備的相機。它們可以拍攝靜態圖像或捕捉流媒體視頻。有些會返回原始圖像數據，其他則會將圖像數據壓縮成如 JPEG 或 PNG 的圖像文件。通常，與物聯網設備配合使用的相機比你習慣的相機要小得多，分辨率也較低，但你也可以獲得媲美高端手機的高分辨率相機。你可以選擇各種可互換鏡頭、多相機設置、紅外熱成像相機或紫外線相機。
+顧名思義，相機感測器就是可以連接到 IoT 裝置的相機。它們可以拍攝靜態影像，也可以擷取串流影片。有些會傳回原始影像資料，有些則會將影像資料壓縮成 JPEG 或 PNG 等影像檔案。通常，適用於 IoT 裝置的相機比你可能熟悉的相機小得多，解析度也低得多，不過你也能找到媲美頂級手機的高解析度相機。你可以取得各式各樣的可換式鏡頭、多相機配置、紅外線熱感相機或紫外線相機。
 
-![場景中的光線通過鏡頭並聚焦在 CMOS 感測器上](../../../../../translated_images/zh-TW/cmos-sensor.75f9cd74decb1371.webp)
+![場景中的光線穿過鏡頭，聚焦在 CMOS 感測器上](../../../../../translated_images/zh-TW/cmos-sensor.75f9cd74decb1371.webp)
 
-大多數相機感測器使用圖像感測器，其中每個像素都是一個光電二極管。鏡頭將圖像聚焦到圖像感測器上，數千或數百萬個光電二極管檢測落在每個二極管上的光線，並將其記錄為像素數據。
+大多數相機感測器都使用影像感測器，其中每個像素都是一個光電二極體。鏡頭會將影像聚焦在影像感測器上，數千或數百萬個光電二極體會偵測落在各自位置上的光線，並將其記錄為像素資料。
 
-> 💁 鏡頭會將圖像倒置，相機感測器會將圖像翻轉回正確的方向。你的眼睛也是如此——你看到的圖像在眼睛後部是倒置的，而你的大腦會將其校正。
+> 💁 鏡頭會將影像倒轉，相機感測器接著會將影像翻轉回正確方向。你的眼睛也是如此——你看到的影像會倒映在眼球後方，而你的大腦會將它校正回來。
 
-> 🎓 圖像感測器被稱為主動像素感測器（APS），最流行的 APS 類型是互補金屬氧化物半導體感測器，簡稱 CMOS。你可能聽過 CMOS 感測器這個術語用於相機感測器。
+> 🎓 影像感測器又稱為主動像素感測器 (APS)，而最常見的 APS 類型是互補式金屬氧化物半導體感測器，簡稱 CMOS。你可能聽過相機感測器使用 CMOS 感測器這個說法。
 
-相機感測器是數位感測器，通過數位數據傳輸圖像數據，通常需要使用提供通信的庫。相機使用像 SPI 這樣的協議進行連接，以便傳輸大量數據——圖像的大小遠遠超過像溫度感測器這樣的感測器返回的單一數值。
+相機感測器是數位感測器，會以數位資料形式傳送影像資料，通常會借助提供通訊功能的程式庫。相機會使用 SPI 等通訊協定連線，以便傳送大量資料——影像的資料量遠大於溫度感測器等感測器所產生的單一數值。
 
-✅ 物聯網設備在圖像大小方面有哪些限制？請考慮特別是微控制器硬體的限制。
+✅ IoT 裝置在影像大小方面有哪些限制？請特別思考微控制器硬體所受到的限制。
 
-## 使用物聯網設備捕捉圖像
+## 使用 IoT 裝置擷取影像
 
-你可以使用物聯網設備捕捉圖像進行分類。
+你可以使用 IoT 裝置擷取影像，以便進行分類。
 
-### 任務 - 使用物聯網設備捕捉圖像
+### 作業 - 使用 IoT 裝置擷取影像
 
-按照相關指南使用物聯網設備捕捉圖像：
+依照適用的指南，使用 IoT 裝置擷取影像：
 
 * [Arduino - Wio Terminal](wio-terminal-camera.md)
 * [單板電腦 - Raspberry Pi](pi-camera.md)
-* [單板電腦 - 虛擬設備](virtual-device-camera.md)
+* [單板電腦 - 虛擬裝置](virtual-device-camera.md)
 
-## 發布你的圖像分類器
+## 發佈影像分類器
 
-你在上一課中訓練了你的圖像分類器。在你能從物聯網設備使用它之前，你需要發布模型。
+你在上一堂課中訓練了影像分類器。若要從 IoT 裝置使用它，你必須先發佈模型。
 
-### 模型迭代
+### 模型反覆項目
 
-當你的模型在上一課中進行訓練時，你可能注意到 **Performance** 標籤在側邊顯示了迭代次數。當你第一次訓練模型時，你會看到 *Iteration 1*。當你使用預測圖像改進模型時，你會看到 *Iteration 2*。
+在上一堂課訓練模型時，你可能注意到 <strong>效能</strong> 索引標籤旁邊會顯示反覆項目。第一次訓練模型時，你會看到 *反覆項目 1* 在訓練過程中。使用預測影像改善模型後，你會看到 *反覆項目 2* 在訓練過程中。
 
-每次訓練模型時，你都會得到一個新的迭代版本。這是一種跟蹤基於不同數據集訓練的模型版本的方法。當你進行 **Quick Test** 時，有一個下拉選單可以用來選擇迭代版本，這樣你就可以比較多個迭代版本的結果。
+每次訓練模型時，都會產生新的反覆項目。這有助於追蹤使用不同資料集訓練的模型版本。執行 <strong>快速測試</strong>, 時，可以使用下拉式選單選取反覆項目，比較不同反覆項目的結果。
 
-當你對某個迭代版本感到滿意時，你可以將其發布，使其可以被外部應用使用。這樣，你可以有一個已發布的版本供設備使用，然後在多次迭代中改進新版本，並在滿意後發布。
+如果你對某個反覆項目感到滿意，就可以發佈它，讓外部應用程式能夠使用。如此一來，你可以讓裝置使用已發佈的版本，同時透過多個反覆項目處理新版本，等到滿意後再發佈。
 
-### 任務 - 發布迭代版本
+### 作業 - 發佈反覆項目
 
-迭代版本可以從 Custom Vision 入口網站發布。
+你可以從 Custom Vision 入口網站發佈反覆項目。
 
-1. 打開 [CustomVision.ai](https://customvision.ai) 並登入，如果尚未開啟，請打開你的 `fruit-quality-detector` 專案。
+1. 前往 [CustomVision.ai](https://customvision.ai) ，如果尚未登入，請先登入。接著開啟你的 `fruit-quality-detector` 專案。
 
-1. 從頂部選項中選擇 **Performance** 標籤。
+1. 從上方的選項中選取 <strong>效能</strong> 索引標籤
 
-1. 從側邊的 *Iterations* 列表中選擇最新的迭代版本。
+1. 從側邊的 <em>反覆項目</em> 清單中選取最新的反覆項目
 
-1. 為該迭代版本選擇 **Publish** 按鈕。
+1. 選取該反覆項目的 <strong>發佈</strong> 按鈕
 
-    ![發布按鈕](../../../../../translated_images/zh-TW/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![發佈按鈕](../../../../../translated_images/zh-TW/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. 在 *Publish Model* 對話框中，將 *Prediction resource* 設置為你在上一課中創建的 `fruit-quality-detector-prediction` 資源。保持名稱為 `Iteration2`，然後選擇 **Publish** 按鈕。
+1. 在 <em>發佈模型</em> 對話方塊中，將 <em>預測資源</em> 設為 `fruit-quality-detector-prediction` 你在上一堂課中建立的資源。名稱維持不變，並選取 `Iteration2`，然後選取 <strong>發佈</strong> 按鈕。
 
-1. 發布後，選擇 **Prediction URL** 按鈕。這將顯示預測 API 的詳細信息，你需要這些信息來從物聯網設備調用模型。下方部分標記為 *If you have an image file*，這是你需要的詳細信息。複製顯示的 URL，格式類似於：
+1. 發佈後，選取 **預測 URL** 按鈕。這會顯示預測 API 的詳細資料，你需要這些資料才能從 IoT 裝置呼叫模型。下方區段的標籤是 <em>如果你有影像檔案</em>, ，這些就是你需要的詳細資料。複製顯示的 URL，它的格式大致如下：
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    其中 `<location>` 是你創建 Custom Vision 資源時使用的位置，`<id>` 是由字母和數字組成的長 ID。
+    其中 `<location>` 是你建立 Custom Vision 資源時使用的位置，而 `<id>` 是一串由英文字母和數字組成的長 ID。
 
-    同時複製 *Prediction-Key* 值。這是一個安全密鑰，當你調用模型時必須傳遞此密鑰。只有傳遞此密鑰的應用程序才能使用模型，其他應用程序將被拒絕。
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![預測 API 對話框顯示 URL 和密鑰](../../../../../translated_images/zh-TW/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/zh-TW/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ 當新的迭代版本發布時，它會有不同的名稱。你認為如何更改物聯網設備使用的迭代版本？
+✅ 發佈新的反覆項目時，它會有不同的名稱。你認為要如何變更 IoT 裝置所使用的反覆項目？
 
-## 從物聯網設備分類圖像
+## 從 IoT 裝置分類影像
 
-現在你可以使用這些連接詳細信息從物聯網設備調用圖像分類器。
+現在，你可以使用這些連線詳細資料，從 IoT 裝置呼叫影像分類器。
 
-### 任務 - 從物聯網設備分類圖像
+### 作業 - 從 IoT 裝置分類影像
 
-按照相關指南使用物聯網設備分類圖像：
+依照適用的指南，使用 IoT 裝置分類影像：
 
 * [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [單板電腦 - Raspberry Pi/虛擬物聯網設備](single-board-computer-classify-image.md)
+* [單板電腦 - Raspberry Pi/虛擬 IoT 裝置](single-board-computer-classify-image.md)
 
-## 改進模型
+## 改善模型
 
-你可能會發現，使用連接到物聯網設備的相機時，結果與你的預期不符。預測結果可能不如使用從電腦上傳的圖像那麼準確。這是因為模型是基於不同的數據進行訓練的，而不是用於預測的數據。
+你可能會發現，使用連接到 IoT 裝置的相機時，得到的結果與預期不符。預測結果不一定像上傳電腦影像時那麼準確。這是因為模型訓練時使用的資料，與進行預測時使用的資料不同。
 
-要獲得最佳的圖像分類器結果，你需要使用與預測圖像盡可能相似的圖像來訓練模型。如果你使用手機相機捕捉訓練圖像，例如，圖像的質量、清晰度和顏色會與物聯網設備的相機不同。
+若要讓影像分類器達到最佳效果，你應使用盡可能接近預測影像的影像來訓練模型。例如，如果你使用手機相機擷取訓練影像，其影像品質、銳利度和色彩會與連接到 IoT 裝置的相機有所不同。
 
-![兩張香蕉圖片，一張是物聯網設備拍攝的低分辨率、光線差的圖片，另一張是手機拍攝的高分辨率、光線好的圖片](../../../../../translated_images/zh-TW/banana-picture-compare.174df164dc326a42.webp)
+![兩張香蕉照片：左圖是 IoT 裝置在光線不佳時拍攝的低解析度照片，右圖是手機在光線良好時拍攝的高解析度照片](../../../../../translated_images/zh-TW/banana-picture-compare.174df164dc326a42.webp)
 
-在上圖中，左邊的香蕉圖片是使用 Raspberry Pi 相機拍攝的，右邊的圖片是使用 iPhone 在相同位置拍攝的同一香蕉。可以明顯看出質量的差異——iPhone 圖片更清晰，顏色更亮，對比度更高。
+上圖左側的香蕉照片是使用 Raspberry Pi Camera 拍攝的，右側則是使用 iPhone 在相同地點拍攝的同一根香蕉。兩張照片的品質有明顯差異——iPhone 拍攝的照片更清晰，色彩更明亮，對比也更強。
 
-✅ 還有哪些因素可能導致物聯網設備捕捉的圖像預測不準確？請考慮物聯網設備可能使用的環境，哪些因素會影響捕捉的圖像？
+✅ 還有哪些因素可能導致 IoT 裝置擷取的影像產生錯誤預測？請思考 IoT 裝置可能使用的環境，以及哪些因素會影響擷取到的影像。
 
-要改進模型，你可以使用物聯網設備捕捉的圖像重新訓練模型。
+若要改善模型，你可以使用 IoT 裝置擷取的影像重新訓練模型。
 
-### 任務 - 改進模型
+### 作業 - 改善模型
 
-1. 使用物聯網設備分類多張成熟和未成熟水果的圖像。
+1. 使用 IoT 裝置分類多張成熟和未成熟水果的影像。
 
-1. 在 Custom Vision 入口網站中，使用 *Predictions* 標籤上的圖像重新訓練模型。
+1. 在 Custom Vision 入口網站中，使用 <em>預測</em> 索引標籤中的影像重新訓練模型。
 
-    > ⚠️ 如果需要，可以參考 [第一課中重新訓練分類器的指導](../1-train-fruit-detector/README.md#retrain-your-image-classifier)。
+    > ⚠️ 如有需要，請參閱 [第 1 課中重新訓練分類器的指示](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. 如果你的圖像與用於訓練的原始圖像差異很大，可以在 *Training Images* 標籤中選擇所有原始圖像並點擊 **Delete** 按鈕刪除它們。要選擇圖像，將光標移到圖像上，會出現一個勾選，點擊該勾選即可選擇或取消選擇圖像。
+1. 如果你的影像與原本用來訓練模型的影像差異很大，可以在 <em>訓練影像</em> 索引標籤中選取所有原始影像，然後選取 <strong>刪除</strong> 按鈕來刪除它們。若要選取影像，請將游標移到影像上，待勾選符號出現後，選取該符號即可選取或取消選取影像。
 
-1. 訓練模型的新迭代版本並按照上述步驟發布。
+1. 依照上述步驟訓練新的模型反覆項目並發佈。
 
-1. 更新代碼中的端點 URL，重新運行應用程序。
+1. 更新程式碼中的端點 URL，然後重新執行應用程式。
 
-1. 重複這些步驟，直到你對預測結果感到滿意。
+1. 重複這些步驟，直到你對預測結果感到滿意為止。
 
 ---
 
 ## 🚀 挑戰
 
-圖像分辨率或光線對預測有多大影響？
+影像解析度或光線對預測結果有多大的影響？
 
-嘗試在設備代碼中更改圖像分辨率，看看是否對圖像質量有影響。也嘗試更改光線。
+試著在裝置程式碼中變更影像解析度，看看影像品質是否有所不同。也試著調整光線。
 
-如果你要創建一個生產設備銷售給農場或工廠，你會如何確保它始終提供一致的結果？
+如果你要製作供農場或工廠販售的量產裝置，會如何確保它始終能提供一致的結果？
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
-## 回顧與自學
+## 複習與自學
 
-你使用入口網站訓練了你的 Custom Vision 模型。這依賴於有可用的圖像——在現實世界中，你可能無法獲得與設備相機捕捉的圖像匹配的訓練數據。你可以通過使用訓練 API 直接從設備進行訓練，使用物聯網設備捕捉的圖像訓練模型來解決這個問題。
+你透過入口網站訓練了自訂視覺模型。這需要先備妥影像，而在真實世界中，你可能無法取得符合裝置相機所擷取內容的訓練資料。你可以改用訓練 API，直接從裝置訓練模型，使用 IoT 裝置擷取的影像進行訓練。
 
-* 閱讀 [使用 Custom Vision SDK 快速入門](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python) 中的訓練 API。
+* 閱讀訓練 API 的相關資訊： [使用 Custom Vision SDK 快速入門](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
 ## 作業
 
 [回應分類結果](assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

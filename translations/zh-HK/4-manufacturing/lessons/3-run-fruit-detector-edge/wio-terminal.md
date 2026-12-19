@@ -1,42 +1,42 @@
-# 使用基於 IoT Edge 的影像分類器進行影像分類 - Wio Terminal
+# 使用 IoT Edge 型圖像分類器分類圖像 - Wio Terminal
 
-在本課程中，您將使用運行於 IoT Edge 裝置上的影像分類器。
+本課程的這部分會使用在 IoT Edge 裝置上執行的圖像分類器。
 
 ## 使用 IoT Edge 分類器
 
-IoT 裝置可以重新定向以使用 IoT Edge 影像分類器。影像分類器的 URL 是 `http://<IP address or name>/image`，將 `<IP address or name>` 替換為運行 IoT Edge 的電腦的 IP 地址或主機名稱。
+IoT 裝置可以重新導向至使用 IoT Edge 圖像分類器。圖像分類器的 URL 為 `http://<IP address or name>/image`，取代 `<IP address or name>` 為執行 IoT Edge 的電腦 IP 位址或主機名稱。
 
 ### 任務 - 使用 IoT Edge 分類器
 
-1. 如果尚未打開 `fruit-quality-detector` 應用程式專案，請將其打開。
+1. 開啟 `fruit-quality-detector` app 專案（如果尚未開啟）。
 
-1. 影像分類器作為使用 HTTP 的 REST API 運行，而非 HTTPS，因此需要使用僅支援 HTTP 呼叫的 WiFi 客戶端。這意味著不需要憑證。刪除 `config.h` 文件中的 `CERTIFICATE`。
+1. 圖像分類器以 HTTP（而非 HTTPS）透過 REST API 執行，因此呼叫需要使用只支援 HTTP 呼叫的 WiFi client。這表示不需要憑證。請刪除 `CERTIFICATE` （位於 `config.h` 檔案中）。
 
-1. 需要將 `config.h` 文件中的預測 URL 更新為新的 URL。您也可以刪除 `PREDICTION_KEY`，因為這不再需要。
+1. 中的預測 URL `config.h` 檔案需要更新為新的 URL。你亦可以刪除 `PREDICTION_KEY` ，因為並不需要。
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    將 `<URL>` 替換為您的分類器的 URL。
+    將 `<URL>` 替換為你的分類器 URL。
 
-1. 在 `main.cpp` 中，將 WiFi Client Secure 的 include 指令更改為導入標準的 HTTP 版本：
+1. 在 `main.cpp`中，將 WiFi Client Secure 的 include 指示詞改為匯入標準 HTTP 版本：
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. 將 `WiFiClient` 的宣告更改為 HTTP 版本：
+1. 將 `WiFiClient` 的宣告改為 HTTP 版本：
 
     ```cpp
     WiFiClient client;
     ```
 
-1. 找到設置 WiFi 客戶端憑證的那一行。在 `connectWiFi` 函數中，移除 `client.setCACert(CERTIFICATE);` 這一行。
+1. 找出在 WiFi client 上設定憑證的那一行。請從 `client.setCACert(CERTIFICATE);` 函式中刪除 `connectWiFi` 這一行。
 
-1. 在 `classifyImage` 函數中，移除設置預測金鑰的這一行：`httpClient.addHeader("Prediction-Key", PREDICTION_KEY);`。
+1. 在 `classifyImage` 函式中，移除 `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` 這一行；它會在標頭中設定預測金鑰。
 
-1. 上傳並運行您的程式。將相機對準一些水果，然後按下 C 按鈕。您將在序列監視器中看到輸出：
+1. 上載並執行程式碼。將鏡頭對準一些水果，然後按 C 按鈕。你會在序列埠監視器中看到輸出：
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ IoT 裝置可以重新定向以使用 IoT Edge 影像分類器。影像分類器
     unripe: 43.16%
     ```
 
-> 💁 您可以在 [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 您的水果品質分類器程式成功了！
+😀 你的水果品質分類器程式成功了!
 
 ---
 
-**免責聲明**：  
-此文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議使用專業的人類翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

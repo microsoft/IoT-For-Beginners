@@ -1,89 +1,89 @@
 # Wio Terminal
 
-[Seeed Studios 的 Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) 是一款兼容 Arduino 的微控制器，內建 WiFi 以及一些感測器和執行器，並且可以透過名為 [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html) 的硬體生態系統擴展更多感測器和執行器。
+Seeed Studios 的 [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) 是一款與 Arduino 相容的微控制器，內置 WiFi 及一些感應器和致動器，亦設有可連接更多感應器和致動器的連接埠，採用名為 [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
 ![Seeed Studios 的 Wio Terminal](../../../../../translated_images/zh-MO/wio-terminal.b8299ee16587db9a.webp)
 
-## 設置
+## 設定
 
-要使用 Wio Terminal，您需要在電腦上安裝一些免費軟體。此外，在連接 WiFi 之前，您需要更新 Wio Terminal 的韌體。
+如要使用 Wio Terminal，您需要在電腦上安裝一些免費軟件。在連接 WiFi 之前，您亦需要更新 Wio Terminal 韌體。
 
-### 任務 - 設置
+### 工作——設定
 
-安裝所需的軟體並更新韌體。
+安裝所需軟件並更新韌體。
 
-1. 安裝 Visual Studio Code (VS Code)。這是您將用來編寫 C/C++ 設備程式碼的編輯器。請參考 [VS Code 文件](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) 了解如何安裝 VS Code。
+1. 安裝 Visual Studio Code (VS Code)。這是您將用來以 C/C++ 編寫裝置程式碼的編輯器。請參閱 [VS Code 文件](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ，了解如何安裝 VS Code。
 
-    > 💁 另一個常用的 Arduino 開發 IDE 是 [Arduino IDE](https://www.arduino.cc/en/software)。如果您已熟悉此工具，可以使用它代替 VS Code 和 PlatformIO，但課程將基於使用 VS Code 的指導。
+    > 💁 另一款常用於 Arduino 開發的 IDE 是 [Arduino IDE](https://www.arduino.cc/en/software)。如果您已熟悉這個工具，可以用它代替 VS Code 和 PlatformIO，但課程中的指示將以使用 VS Code 為準。
 
-1. 安裝 VS Code 的 PlatformIO 擴展。這是 VS Code 的一個擴展，支持用 C/C++ 編程微控制器。請參考 [PlatformIO 擴展文件](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) 了解如何在 VS Code 中安裝此擴展。此擴展依賴於 Microsoft C/C++ 擴展，安裝 PlatformIO 時會自動安裝 C/C++ 擴展。
+1. 安裝 VS Code PlatformIO 擴充功能。這是 VS Code 的擴充功能，支援以 C/C++ 編寫微控制器程式。請參閱 [PlatformIO 擴充功能文件](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) ，了解如何在 VS Code 安裝此擴充功能。此擴充功能需要 Microsoft C/C++ 擴充功能才能處理 C 和 C++ 程式碼，而 C/C++ 擴充功能會在安裝 PlatformIO 時自動安裝。
 
-1. 將 Wio Terminal 連接到電腦。Wio Terminal 底部有一個 USB-C 接口，需要將其連接到電腦的 USB 接口。Wio Terminal 附帶 USB-C 到 USB-A 的線纜，但如果您的電腦只有 USB-C 接口，則需要 USB-C 線纜或 USB-A 到 USB-C 轉接器。
+1. 將 Wio Terminal 連接至電腦。Wio Terminal 底部設有 USB-C 連接埠，需將其連接至電腦的 USB 連接埠。Wio Terminal 隨附 USB-C 至 USB-A 連接線，但如果電腦只有 USB-C 連接埠，您便需要 USB-C 連接線或 USB-A 至 USB-C 轉接器。
 
-1. 按照 [Wio Terminal Wiki WiFi 概述文件](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) 中的指導設置 Wio Terminal 並更新韌體。
+1. 按照 [Wio Terminal Wiki WiFi 概覽文件](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) 中的指示設定 Wio Terminal 並更新韌體。
 
-## Hello World
+## Hello world
 
-在學習一種新的程式語言或技術時，通常會先建立一個 "Hello World" 應用程式——一個小型應用程式，輸出類似 `"Hello World"` 的文字，以確認所有工具已正確配置。
+開始學習新的程式語言或技術時，傳統上會建立一個「Hello World」應用程式——一個會輸出類似 `"Hello World"` 文字的小型應用程式，以確認所有工具都已正確設定。
 
-Wio Terminal 的 Hello World 應用程式將確保您已正確安裝 Visual Studio Code 和 PlatformIO，並設置好微控制器開發環境。
+Wio Terminal 的 Hello World 應用程式可確保您已正確安裝 Visual Studio Code 和 PlatformIO，並已為微控制器開發完成設定。
 
 ### 建立 PlatformIO 專案
 
-第一步是使用 PlatformIO 為 Wio Terminal 配置一個新專案。
+第一步是使用已設定為適用於 Wio Terminal 的 PlatformIO 建立新專案。
 
-#### 任務 - 建立 PlatformIO 專案
+#### 工作——建立 PlatformIO 專案
 
 建立 PlatformIO 專案。
 
-1. 將 Wio Terminal 連接到電腦
+1. 將 Wio Terminal 連接至電腦
 
 1. 啟動 VS Code
 
-1. 在側邊選單中找到 PlatformIO 圖標：
+1. 側邊選單列上會有 PlatformIO 圖示：
 
-    ![Platform IO 選單選項](../../../../../translated_images/zh-MO/vscode-platformio-menu.297be26b9733e5c4.webp)
+    ![PlatformIO 選單選項](../../../../../translated_images/zh-MO/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    選擇此選單項，然後選擇 *PIO Home -> Open*
+    選取此選單項目，然後選取 *PIO Home -> Open*
 
-    ![Platform IO 開啟選項](../../../../../translated_images/zh-MO/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![PlatformIO 開啟選項](../../../../../translated_images/zh-MO/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. 在歡迎畫面中，選擇 **+ New Project** 按鈕
+1. 在歡迎畫面中，選取 **+ New Project** 按鈕
 
-    ![新專案按鈕](../../../../../translated_images/zh-MO/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
+    ![新增專案按鈕](../../../../../translated_images/zh-MO/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. 在 *Project Wizard* 中配置專案：
+1. 在 *Project Wizard*:
 
-    1. 將專案命名為 `nightlight`
+    1. 中設定專案 `nightlight`
 
-    1. 在 *Board* 下拉選單中輸入 `WIO` 過濾板卡，並選擇 *Seeeduino Wio Terminal*
+    1. 為專案命名 <em>在</em> Board `WIO` 下拉式選單中輸入 *以篩選開發板，然後選取*
 
-    1. 將 *Framework* 保持為 *Arduino*
+    1. Seeeduino Wio Terminal <em>將</em> Framework <em>保留為</em>
 
-    1. 可以選擇保留 *Use default location* 勾選，或者取消勾選並選擇專案位置
+    1. Arduino <em>保留</em> Use default location
 
-    1. 選擇 **Finish** 按鈕
+    1. 核取方格為已勾選，或取消勾選並選取專案位置 <strong>選取</strong> Finish
 
-    ![完成的專案向導](../../../../../translated_images/zh-MO/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![按鈕](../../../../../translated_images/zh-MO/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO 將下載編譯 Wio Terminal 程式碼所需的組件並建立您的專案。這可能需要幾分鐘。
+    已完成的專案精靈
 
-### 探索 PlatformIO 專案
+### PlatformIO 會下載編譯 Wio Terminal 程式碼所需的元件，並建立您的專案。這可能需要幾分鐘。
 
-VS Code 的檔案總管將顯示由 PlatformIO 向導建立的多個檔案和資料夾。
+探索 PlatformIO 專案
 
-#### 資料夾
+#### VS Code 檔案總管會顯示 PlatformIO 精靈建立的多個檔案和資料夾。
 
-* `.pio` - 此資料夾包含 PlatformIO 所需的臨時數據，例如庫或編譯的程式碼。如果刪除，會自動重新建立，且不需要將其添加到源代碼控制中（例如 GitHub）。
-* `.vscode` - 此資料夾包含 PlatformIO 和 VS Code 的配置。如果刪除，會自動重新建立，且不需要將其添加到源代碼控制中。
-* `include` - 此資料夾用於添加額外庫時需要的外部標頭檔案。在這些課程中不會使用此資料夾。
-* `lib` - 此資料夾用於您希望從程式碼中調用的外部庫。在這些課程中不會使用此資料夾。
-* `src` - 此資料夾包含應用程式的主要源代碼。最初，它只包含一個檔案 - `main.cpp`。
-* `test` - 此資料夾用於放置程式碼的單元測試。
+* `.pio` 資料夾
+* `.vscode` — 此資料夾包含 PlatformIO 所需的暫存資料，例如程式庫或已編譯的程式碼。如果刪除，系統會自動重新建立；若您在 GitHub 等網站分享專案，則無需將此資料夾加入原始碼版本控制。
+* `include` — 此資料夾包含 PlatformIO 和 VS Code 使用的設定。如果刪除，系統會自動重新建立；若您在 GitHub 等網站分享專案，則無需將此資料夾加入原始碼版本控制。
+* `lib` — 此資料夾用於存放程式碼新增其他程式庫時所需的外部標頭檔。本課程不會使用此資料夾。
+* `src` — 此資料夾用於存放您想在程式碼中呼叫的外部程式庫。本課程不會使用此資料夾。 `main.cpp`.
+* `test` — 此資料夾包含應用程式的主要原始碼。起初，當中會有一個檔案——
 
-#### 檔案
+#### — 此資料夾用於存放程式碼的單元測試
 
-* `main.cpp` - 此檔案位於 `src` 資料夾中，包含應用程式的入口點。打開此檔案，內容如下：
+* `main.cpp` 檔案 `src` — 此檔案位於
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ VS Code 的檔案總管將顯示由 PlatformIO 向導建立的多個檔案和資
     }
     ```
 
-    當設備啟動時，Arduino 框架將執行一次 `setup` 函數，然後反覆執行 `loop` 函數，直到設備關閉。
+    資料夾中，包含應用程式的進入點。開啟此檔案，當中會有以下程式碼： `setup` 裝置啟動時，Arduino 框架會執行一次 `loop` 函式，然後重複執行
 
-* `.gitignore` - 此檔案列出了在將程式碼添加到 git 源代碼控制（例如上傳到 GitHub 儲存庫）時要忽略的檔案和目錄。
+* `.gitignore` 函式，直至裝置關閉。
 
-* `platformio.ini` - 此檔案包含設備和應用程式的配置。打開此檔案，內容如下：
+* `platformio.ini` — 此檔案列出加入 Git 原始碼版本控制時要忽略的檔案和目錄，例如將程式碼上載至 GitHub 儲存庫時。
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ VS Code 的檔案總管將顯示由 PlatformIO 向導建立的多個檔案和資
     framework = arduino
     ```
 
-    `[env:seeed_wio_terminal]` 部分包含 Wio Terminal 的配置。您可以有多個 `env` 部分，以便程式碼可以為多個板卡編譯。
+    — 此檔案包含裝置和應用程式的設定。開啟此檔案，當中會有以下程式碼： `[env:seeed_wio_terminal]` 此 `env` 區段包含 Wio Terminal 的設定。您可以有多個
 
-    其他值與專案向導的配置相匹配：
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` 定義 Wio Terminal 使用的硬體（基於 ATSAMD51 的微控制器）
-  * `board = seeed_wio_terminal` 定義微控制器板卡的類型（Wio Terminal）
-  * `framework = arduino` 定義此專案使用 Arduino 框架。
+  * `platform = atmelsam` 區段，讓程式碼可為多款開發板編譯。 (用以定義 Wio Terminal 使用的硬件)
+  * `board = seeed_wio_terminal` 一款以 ATSAMD51 為基礎的微控制器 (用以定義微控制器開發板的類型)
+  * `framework = arduino` Wio Terminal
 
-### 編寫 Hello World 應用程式
+### 用以定義此專案使用 Arduino 框架。
 
-現在可以開始編寫 Hello World 應用程式。
+編寫 Hello World 應用程式
 
-#### 任務 - 編寫 Hello World 應用程式
+#### 現在您已準備好編寫 Hello World 應用程式。
 
-編寫 Hello World 應用程式。
+工作——編寫 Hello World 應用程式
 
-1. 在 VS Code 中打開 `main.cpp` 檔案
+1. 編寫 Hello World 應用程式。 `main.cpp` 在 VS Code 中開啟
 
-1. 將程式碼更改為以下內容：
+1. 檔案
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ VS Code 的檔案總管將顯示由 PlatformIO 向導建立的多個檔案和資
     }
     ```
 
-    `setup` 函數初始化與串口的連接——在此情況下是用於連接 Wio Terminal 和電腦的 USB 接口。參數 `9600` 是 [波特率](https://wikipedia.org/wiki/Symbol_rate)（也稱為符號率），即每秒通過串口傳輸的數據速度（以位為單位）。此設置表示每秒傳輸 9,600 位（0 和 1）。然後它等待串口準備就緒。
+    將程式碼修改為以下內容： `setup` 此 `9600` 函式會初始化與序列埠的連線；在此例中，序列埠是用來將 Wio Terminal 連接至電腦的 USB 連接埠。參數 [是](https://wikipedia.org/wiki/Symbol_rate) (鮑率)（亦稱為符號率） (，或是資料透過序列埠傳送的速度，以每秒位元數計算。此設定代表每秒傳送 9,600 個位元) （0 和 1）的資料。接着，程式會等待序列埠就緒。
 
-    `loop` 函數將行 `Hello World!` 發送到串口，因此會顯示 `Hello World!` 字符以及一個換行符。然後它會休眠 5,000 毫秒（5 秒）。`loop` 結束後，會再次執行，並不斷重複，直到微控制器關閉。
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. 將 Wio Terminal 設置為上傳模式。每次上傳新程式碼到設備時都需要這樣做：
+1. 將 Wio Terminal 設為上載模式。每次上載新程式碼至裝置時，都需要執行此操作：
 
-    1. 快速向下拉動電源開關兩次——每次都會彈回到開啟位置。
+    1. 快速向下撥動電源開關兩次——每次撥動後，開關都會彈回開啟位置。
 
-    1. 檢查 USB 接口右側的藍色狀態 LED。它應該在閃爍。
-
-    [![如何將 Wio Terminal 設置為上傳模式的影片](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    1. 查看 USB 連接埠右側的藍色狀態 LED。它應會閃爍。
     
-    點擊上方圖片觀看操作影片。
+    [![示範如何將 Wio Terminal 設為上載模式的影片](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    
+    按一下上方圖片即可觀看示範影片。
 
-1. 編譯並上傳程式碼到 Wio Terminal
+1. 將程式碼建置並上載至 Wio Terminal
 
-    1. 打開 VS Code 命令面板
+    1. 開啟 VS Code 命令面板
 
-    1. 輸入 `PlatformIO Upload` 搜索上傳選項，並選擇 *PlatformIO: Upload*
+    1. 輸入 `PlatformIO Upload` 以搜尋上載選項，然後選取 *PlatformIO: Upload*
 
-        ![命令面板中的 PlatformIO 上傳選項](../../../../../translated_images/zh-MO/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![命令面板中的 PlatformIO 上載選項](../../../../../translated_images/zh-MO/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        如果需要，PlatformIO 將自動編譯程式碼，然後上傳。
+        如有需要，PlatformIO 會在上載前自動建置程式碼。
 
-    1. 程式碼將被編譯並上傳到 Wio Terminal
+    1. 程式碼會編譯並上載至 Wio Terminal
 
-        > 💁 如果您使用的是 macOS，可能會出現 *DISK NOT EJECTED PROPERLY* 的通知。這是因為 Wio Terminal 在閃存過程中會被掛載為磁碟，並在寫入編譯程式碼時斷開連接。您可以忽略此通知。
+        > 💁 如果您使用 macOS，畫面會顯示有關 <em>磁碟未正確退出</em> 的通知。這是因為 Wio Terminal 在燒錄過程中會掛載為磁碟，而編譯後的程式碼寫入裝置時，磁碟便會中斷連線。您可以忽略此通知。
 
-    ⚠️ 如果出現有關上傳端口不可用的錯誤，首先確保 Wio Terminal 已連接到電腦，並通過屏幕左側的開關打開，並設置為上傳模式。底部的綠燈應該亮著，藍燈應該在閃爍。如果仍然出現錯誤，快速再次向下拉動開關兩次，強制 Wio Terminal 進入上傳模式，然後重試上傳。
+    ⚠️ 如果出現上載連接埠無法使用的錯誤，請先確認 Wio Terminal 已連接至電腦，並使用螢幕左側的開關開啟電源，且已設為上載模式。底部的綠燈應會亮起，而藍燈應會閃爍。如果仍然出現錯誤，請再次快速向下撥動電源開/關兩次，強制 Wio Terminal 進入上載模式，然後再次嘗試上載。
 
-PlatformIO 提供了一個串口監視器，可以監控通過 USB 線纜從 Wio Terminal 發送的數據。這允許您監控 `Serial.println("Hello World");` 命令發送的數據。
+PlatformIO 提供 Serial Monitor，可監察透過 USB 連接線從 Wio Terminal 傳送的資料。這讓您可以監察由 `Serial.println("Hello World");` 指令傳送的資料。
 
-1. 打開 VS Code 命令面板
+1. 開啟 VS Code 命令面板
 
-1. 輸入 `PlatformIO Serial` 搜索串口監視器選項，並選擇 *PlatformIO: Serial Monitor*
+1. 輸入 `PlatformIO Serial` 以搜尋 Serial Monitor 選項，然後選取 *PlatformIO: Serial Monitor*
 
-    ![命令面板中的 PlatformIO 串口監視器選項](../../../../../translated_images/zh-MO/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![命令面板中的 PlatformIO Serial Monitor 選項](../../../../../translated_images/zh-MO/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    一個新終端將打開，串口發送的數據將流入此終端：
+    新的終端機會開啟，序列埠傳送的資料亦會串流至此終端機：
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO 提供了一個串口監視器，可以監控通過 USB 線纜從 Wio
     Hello World
     ```
 
-    每 5 秒，`Hello World` 都會打印到串口監視器。
+    `Hello World` 每隔 5 秒便會輸出至 Serial Monitor。
 
 > 💁 您可以在 [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) 資料夾中找到此程式碼。
 
-😀 恭喜！您的 'Hello World' 程式成功運行！
+😀 您的「Hello World」程式成功執行了!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

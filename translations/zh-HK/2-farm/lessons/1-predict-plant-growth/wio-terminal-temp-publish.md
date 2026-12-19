@@ -1,37 +1,37 @@
 # 發佈溫度 - Wio Terminal
 
-在這部分課程中，你將透過 MQTT 發佈由 Wio Terminal 偵測到的溫度值，以便稍後用於計算 GDD。
+在本部分課程中，你會透過 MQTT 發佈 Wio Terminal 偵測到的溫度值，以便稍後用來計算 GDD。
 
 ## 發佈溫度
 
-當溫度被讀取後，可以透過 MQTT 發佈到某些「伺服器」代碼，該代碼將讀取這些值並存儲起來，準備用於 GDD 計算。微控制器無法直接從互聯網讀取時間，也無法自帶實時時鐘來追蹤時間，設備需要被編程以執行此操作，前提是它具備必要的硬件。
+讀取溫度後，可以透過 MQTT 將其發佈至某些「伺服器」程式碼。這些程式碼會讀取並儲存數值，以備計算 GDD 時使用。微控制器通常不會從互聯網讀取時間，也不會內置實時時鐘來追蹤時間；裝置需要編寫程式來實現這些功能，前提是它具備所需的硬件。
 
-為了簡化本課程，時間不會與感測器數據一起發送，而是可以在伺服器代碼接收到消息後再添加。
+為簡化本課的內容，溫度不會與感應器資料一併傳送，而會在伺服器程式碼接收到訊息後才加上時間。
 
 ### 任務
 
-編程設備以發佈溫度數據。
+編寫裝置程式以發佈溫度資料。
 
-1. 打開 `temperature-sensor` Wio Terminal 專案
+1. 開啟 `temperature-sensor` Wio Terminal 專案
 
-1. 重複你在第 4 課中所做的步驟，連接到 MQTT 並發送遙測數據，你將使用相同的公共 Mosquitto broker。
+1. 重複第 4 課中連接 MQTT 並傳送遙測資料的步驟。你會使用相同的公開 Mosquitto broker。
 
-    這些步驟包括：
+    步驟如下：
 
-    - 在 `.ini` 文件中添加 Seeed WiFi 和 MQTT 庫
-    - 添加配置文件和連接 WiFi 的代碼
-    - 添加連接到 MQTT broker 的代碼
-    - 添加發佈遙測數據的代碼
+    - 將 Seeed WiFi 和 MQTT 程式庫新增至 `.ini` 檔案
+    - 加入設定檔及連接 WiFi 的程式碼
+    - 加入連接 MQTT broker 的程式碼
+    - 加入發佈遙測資料的程式碼
 
-    > ⚠️ 如有需要，請參考 [連接到 MQTT 的指引](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) 和 [發送遙測數據的指引](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md)（第 4 課）。
+    > ⚠️ 如有需要，請參閱第 4 課中 [連接 MQTT 的指示](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) 以及 [傳送遙測資料的指示](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) 。
 
-1. 確保 `config.h` 標頭文件中的 `CLIENT_NAME` 反映此專案：
+1. 確保 `CLIENT_NAME` 位於 `config.h` 標頭檔中的內容反映此專案：
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. 對於遙測數據，將讀取自 DHT 感測器的溫度值作為 JSON 文件中的 `temperature` 屬性發送，而不是發送光線值，通過修改 `main.cpp` 中的 `loop` 函數：
+1. 遙測資料方面，不要傳送光線值，而要在 JSON 文件中名為 `temperature` 的屬性內傳送從 DHT 感應器讀取的溫度值，方法是修改 `loop` 中的 `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. 溫度值不需要頻繁讀取——在短時間內它不會有太大變化，因此將 `loop` 函數中的 `delay` 設置為 10 分鐘：
+1. 溫度值毋須經常讀取——短時間內不會有太大變化，因此將 `delay` 在 `loop` 函式中設為 10 分鐘：
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 `delay` 函數以毫秒為單位，因此為了更容易閱讀，該值是通過計算得出的。1,000 毫秒等於 1 秒，60 秒等於 1 分鐘，因此 10 x (60 秒/分鐘) x (1000 毫秒/秒) 得出 10 分鐘的延遲。
+    > 💁 `delay` 函式以毫秒為單位接收時間，因此為方便閱讀，傳入的值是計算結果。每秒有 1,000ms，每分鐘有 60s，因此 10 x (每分鐘有 60s) x (每秒有 1000ms) 即可得出 10 分鐘的延遲。
 
-1. 將此代碼上傳到你的 Wio Terminal，並使用串口監視器查看溫度是否已成功發送到 MQTT broker。
+1. 將此程式上載至 Wio Terminal，並使用序列監視器查看傳送至 MQTT broker 的溫度。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,11 +63,13 @@
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 你可以在 [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) 文件夾中找到此代碼。
+> 💁 你可以在 [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) 資料夾中找到此程式碼。
 
-😀 恭喜你成功將溫度作為遙測數據從你的設備發佈出去！
+😀 你已成功將裝置的溫度以遙測資料形式發佈。
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為具權威性的來源。對於重要資訊，建議使用專業的人類翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# 將文字轉換為語音 - 虛擬 IoT 裝置
+# 文字轉語音 - 虛擬 IoT 裝置
 
-在這部分課程中，你將撰寫程式碼，使用語音服務將文字轉換為語音。
+本課程的這部分會編寫程式碼，使用語音服務將文字轉換為語音。
 
 ## 將文字轉換為語音
 
-在上一課中，你使用語音服務 SDK 將語音轉換為文字，現在可以使用相同的 SDK 將文字轉換回語音。在請求語音時，你需要指定使用的語音，因為語音可以由多種不同的聲音生成。
+你在上一課用來將語音轉換為文字的語音服務 SDK，也可以用來將文字轉換回語音。要求語音時，你需要提供要使用的聲線，因為可以使用多種不同的聲線來產生語音。
 
-每種語言都支援多種不同的聲音，你可以透過語音服務 SDK 獲取每種語言支援的聲音清單。
+每種語言都支援多種不同的聲線，你可以從語音服務 SDK 取得每種語言所支援聲線的清單。
 
 ### 任務 - 將文字轉換為語音
 
-1. 在 VS Code 中打開 `smart-timer` 專案，並確保終端機中已載入虛擬環境。
+1. 開啟 `smart-timer` 專案，並確保終端機已載入虛擬環境。
 
-1. 從 `azure.cognitiveservices.speech` 套件中匯入 `SpeechSynthesizer`，將其加入現有的匯入部分：
+1. 匯入 `SpeechSynthesizer` ，從 `azure.cognitiveservices.speech` 套件，並將它加入現有的匯入項目：
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. 在 `say` 函式上方，建立一個語音配置，用於語音合成器：
+1. 在 `say` 函式上方，建立一個供語音合成器使用的語音設定：
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    這裡使用了與語音辨識器相同的 API 金鑰、位置和語言。
+    這會使用與辨識器相同的 API 金鑰、位置和語言。
 
-1. 在這段程式碼下方，新增以下程式碼以獲取語音並將其設置到語音配置中：
+1. 在此下方，加入以下程式碼以取得聲線並將其設為語音設定：
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    這段程式碼會檢索所有可用的語音清單，然後找到第一個與正在使用的語言匹配的語音。
+    這會擷取所有可用聲線的清單，然後找出第一個符合所用語言的聲線。
 
-    > 💁 你可以從 [Microsoft Docs 的語言與語音支援文件](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech) 獲取完整的支援語音清單。如果你想使用特定的語音，可以移除這個函式，並將語音名稱直接硬編碼到程式中。例如：
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. 更新 `say` 函式的內容，生成回應的 SSML：
+1. 更新 `say` 函式的內容，為回應產生 SSML：
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@
     ssml += '</speak>'
     ```
 
-1. 在這段程式碼下方，停止語音辨識，播放 SSML，然後重新啟動語音辨識：
+1. 在此下方，停止語音辨識、朗讀 SSML，然後重新開始辨識：
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@
     recognizer.start_continuous_recognition()
     ```
 
-    在播放語音時停止語音辨識，這樣可以避免計時器啟動的語音被辨識為新的請求，發送到 LUIS，並可能被解讀為設定新計時器的指令。
+    朗讀文字時會停止辨識，以免系統偵測到計時器開始的公告，並將其傳送至 LUIS，甚至可能將其解讀為設定新計時器的要求。
 
-    > 💁 你可以透過註解掉停止和重新啟動辨識的程式碼來測試這個功能。設定一個計時器，你可能會發現語音回應會觸發新的計時器，導致新的語音回應，進而觸發新的計時器，如此循環不止！
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. 執行應用程式，並確保函式應用程式也在運行。設定一些計時器，你會聽到語音回應告訴你計時器已設定，當計時器完成時，還會有另一個語音回應。
+1. 執行應用程式，並確保函式應用程式也正在執行。設定幾個計時器，你會聽到語音回應表示計時器已設定，並會在計時器完成時聽到另一段語音回應。
 
 > 💁 你可以在 [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) 資料夾中找到這段程式碼。
 
-😀 你的計時器程式大功告成！
+😀 計時器程式大功告成!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

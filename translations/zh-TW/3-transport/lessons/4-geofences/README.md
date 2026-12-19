@@ -1,12 +1,12 @@
 # 地理圍欄
 
-![本課程的手繪筆記概述](../../../../../translated_images/zh-TW/lesson-14.63980c5150ae3c15.webp)
+![本課程的手繪筆記總覽](../../../../../translated_images/zh-TW/lesson-14.63980c5150ae3c15.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大版本。
+> 手繪筆記由 [Nitya Narasimhan 繪製](https://github.com/nitya)。點擊圖片可查看較大的版本。
 
-這段影片概述了地理圍欄以及如何在 Azure Maps 中使用它們，這些是本課程將涵蓋的主題：
+這部影片概述地理圍欄，以及如何在 Azure Maps 中使用地理圍欄；這些都是本課程將介紹的主題：
 
-[![Microsoft Developer IoT 節目中的 Azure Maps 地理圍欄](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Microsoft Developer IoT 節目：使用 Azure Maps 設定地理圍欄](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
 > 🎥 點擊上方圖片觀看影片
 
@@ -16,43 +16,43 @@
 
 ## 簡介
 
-在過去的三節課中，您已使用物聯網技術定位從農場運送到加工中心的卡車。您捕獲了 GPS 數據，將其發送到雲端存儲，並在地圖上進行可視化。提高供應鏈效率的下一步是當卡車即將到達加工中心時收到警報，這樣卸貨所需的工作人員就可以準備好叉車和其他設備，確保車輛一到就能快速卸貨。這樣可以減少卡車和司機的等待時間。
+在過去 3 堂課中，你使用 IoT 定位從農場將農產品運送到加工中心的卡車。你擷取了 GPS 資料，將資料傳送到雲端儲存，並在地圖上呈現。提高供應鏈效率的下一步，是在卡車即將抵達加工中心時收到警示，讓負責卸貨的工作人員能在車輛抵達時，立即準備好堆高機和其他設備。這樣一來，他們就能迅速卸貨，而你也不必付費讓卡車和司機空等。
 
-在本課程中，您將學習地理圍欄——定義的地理空間區域，例如加工中心周圍 2 公里車程範圍內的區域，以及如何測試 GPS 坐標是否在地理圍欄內或外，以便判斷您的 GPS 傳感器是否已進入或離開某個區域。
+在本課程中，你將認識地理圍欄，也就是已定義的地理空間區域，例如距離加工中心 2 分鐘車程內的範圍；並學習如何測試 GPS 座標是否位於地理圍欄內或外，以判斷 GPS 感測器是否已抵達或離開某個區域。
 
-本課程將涵蓋以下內容：
+本課程將介紹：
 
-* [什麼是地理圍欄](../../../../../3-transport/lessons/4-geofences)
-* [定義地理圍欄](../../../../../3-transport/lessons/4-geofences)
-* [測試點是否在地理圍欄內](../../../../../3-transport/lessons/4-geofences)
-* [從無伺服器代碼中使用地理圍欄](../../../../../3-transport/lessons/4-geofences)
+* [什麼是地理圍欄](#what-are-geofences)
+* [定義地理圍欄](#defining-a-geofence)
+* [測試點是否位於地理圍欄內](#testing-points-against-a-geofence)
+* [在無伺服器程式碼中使用地理圍欄](#use-geofences-from-serverless-code)
 
-> 🗑 這是本專案的最後一課，因此完成本課程和作業後，請記得清理您的雲端服務。您需要這些服務來完成作業，因此請確保先完成作業。
+> 🗑 這是本專案的最後一堂課，因此完成本課程和作業後，別忘了清除你的雲端服務。你需要這些服務才能完成作業，所以請先完成作業。
 >
-> 如有需要，請參考[清理專案指南](../../../clean-up.md)以獲取相關指示。
+> 如有需要，請參閱 [清除專案指南](../../../clean-up.md) 以瞭解如何操作。
 
 ## 什麼是地理圍欄
 
-地理圍欄是一個虛擬的邊界，用於真實世界的地理區域。地理圍欄可以是以點和半徑定義的圓形（例如建築物周圍 100 米的圓形），或者是覆蓋某個區域的多邊形，例如學校區域、城市邊界或大學或辦公園區。
+地理圍欄是現實世界地理區域的虛擬邊界。地理圍欄可以是由一個點和半徑定義的圓形 (例如以建築物為中心、直徑 100 公尺的圓形)，也可以是涵蓋特定區域的多邊形，例如學區、城市邊界、大學或辦公園區。
 
-![一些地理圍欄的例子，顯示 Microsoft 公司商店周圍的圓形地理圍欄，以及 Microsoft 西園區周圍的多邊形地理圍欄](../../../../../translated_images/zh-TW/geofence-examples.172fbc534665769f.webp)
+![地理圍欄範例：Microsoft 公司商店周圍的圓形地理圍欄，以及 Microsoft 西園區周圍的多邊形地理圍欄](../../../../../translated_images/zh-TW/geofence-examples.172fbc534665769f.webp)
 
-> 💁 您可能已經在不知情的情況下使用過地理圍欄。如果您曾使用 iOS 提醒應用程式或 Google Keep 根據位置設置提醒，那麼您就使用了地理圍欄。這些應用程式會根據提供的位置設置地理圍欄，並在您的手機進入地理圍欄時提醒您。
+> 💁 你可能已經使用過地理圍欄，只是不知道而已。如果你曾在 iOS「提醒事項」App 或 Google Keep 中，根據位置設定提醒，就表示你用過地理圍欄。這些 App 會根據指定的位置設定地理圍欄，並在手機進入地理圍欄時發出通知。
 
-以下是您可能需要知道車輛是否在地理圍欄內或外的幾個原因：
+你可能會想知道車輛位於地理圍欄內或外，原因有很多：
 
-* **卸貨準備** - 收到車輛到達現場的通知可以讓工作人員準備卸貨，減少車輛等待時間。這可以讓司機在一天內完成更多次的交付，減少等待時間。
-* **稅務合規** - 某些國家（例如紐西蘭）根據車輛重量僅在公共道路上行駛時徵收柴油車輛的道路稅。使用地理圍欄可以追蹤車輛在公共道路上行駛的里程，而不是在農場或伐木區等私人道路上行駛的里程。
-* **盜竊監控** - 如果車輛應該僅停留在某個區域（例如農場），但離開了地理圍欄，則可能是被盜。
-* **位置合規** - 工作場地、農場或工廠的某些區域可能禁止某些車輛進入，例如將運送人工肥料和農藥的車輛遠離種植有機農產品的田地。如果進入地理圍欄，則車輛處於不合規狀態，司機可以收到通知。
+* 準備卸貨 - 收到車輛已抵達現場的通知後，工作人員便能做好卸貨準備，減少車輛等候時間。如此一來，司機一天內便能完成更多配送，且不必花太多時間等候。
+* 稅務遵循 - 有些國家（例如紐西蘭）只會針對柴油車在公共道路上行駛時，依車輛重量徵收道路稅。使用地理圍欄，就能追蹤車輛在公共道路上行駛的里程，並與農場或伐木區等私人道路上的里程區分開來。
+* 監控竊盜 - 如果車輛理應只在特定區域（例如農場）內活動，卻離開了地理圍欄，就可能是遭竊。
+* 位置遵循 - 工作場所、農場或工廠的某些區域可能禁止特定車輛進入，例如不讓載運人工肥料和殺蟲劑的車輛進入種植有機農產品的田地。如果車輛進入地理圍欄，就代表它違反了規定，可以通知駕駛。
 
-✅ 您能想到其他地理圍欄的用途嗎？
+✅ 你能想到地理圍欄的其他用途嗎？
 
-Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您定義地理圍欄，然後測試某個點是否在地理圍欄內或外。
+Azure Maps 是你在上一堂課中用來呈現 GPS 資料的服務，它允許你定義地理圍欄，並測試某個點是否位於地理圍欄內或外。
 
 ## 定義地理圍欄
 
-地理圍欄使用 GeoJSON 定義，與上一課中添加到地圖上的點相同。在這種情況下，它不是包含 `Point` 值的 `FeatureCollection`，而是包含 `Polygon` 的 `FeatureCollection`。
+地理圍欄是使用 GeoJSON 定義的，與上一堂課中新增到地圖上的點相同。在此情況下，使用的不是一個 `FeatureCollection` 的 `Point` 值，而是一個 `FeatureCollection` 包含 `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
 }
 ```
 
-多邊形上的每個點都定義為一個經度和緯度的配對，並以數組的形式表示，這些點的數組設置為 `coordinates`。在上一課中的 `Point` 中，`coordinates` 是包含兩個值（緯度和經度）的數組，而在 `Polygon` 中，它是一個包含多個數組的數組，每個數組包含兩個值（經度和緯度）。
+多邊形上的每個點都以經度、緯度配對的形式定義在陣列中，而這些點會放在另一個陣列中，並將其設為 `coordinates`在 `Point` 中，上一堂課的 `coordinates` 是一個包含 2 個值（緯度和經度）的陣列，用來表示一個 `Polygon` 則是包含多個陣列的陣列，每個陣列都包含 2 個值：經度和緯度。
 
-> 💁 請記住，GeoJSON 使用 `經度, 緯度` 表示點，而不是 `緯度, 經度`
+> 💁 請記住，GeoJSON 使用 `longitude, latitude` 表示點，而不是 `latitude, longitude`
 
-多邊形的坐標數組總是比多邊形上的點數多一個，最後一個條目與第一個條目相同，用於閉合多邊形。例如，對於矩形，會有 5 個點。
+多邊形座標陣列的項目數一定比多邊形上的點多 1 個，最後一個項目會與第一個相同，以封閉多邊形。例如，矩形會有 5 個點。
 
-![一個矩形及其坐標](../../../../../translated_images/zh-TW/polygon-points.302193da381cb415.webp)
+![具有座標的矩形](../../../../../translated_images/zh-TW/polygon-points.302193da381cb415.webp)
 
-在上圖中，有一個矩形。多邊形坐標從左上角的 47,-122 開始，然後向右移動到 47,-121，再向下移動到 46,-121，然後向左移動到 46,-122，最後回到起始點 47,-122。這樣多邊形就有 5 個點——左上角、右上角、右下角、左下角，然後是左上角以閉合多邊形。
+上圖中的矩形，其多邊形座標從左上角的 47,-122 開始，接著向右移至 47,-121，再向下移至 46,-121，然後向左移至 46,-122，最後回到起點 47,-122。這個多邊形共有 5 個點：左上、右上、右下、左下，最後回到左上以封閉圖形。
 
-✅ 嘗試使用 [GeoJSON.io](https://geojson.io/) 等工具創建一個圍繞您家或學校的 GeoJSON 多邊形。
+✅ 試著在你的住家或學校周圍建立 GeoJSON 多邊形。你可以使用像是 [GeoJSON.io](https://geojson.io/).
 
-### 任務 - 定義地理圍欄
+### 工作 - 定義地理圍欄
 
-要在 Azure Maps 中使用地理圍欄，首先需要將其上傳到您的 Azure Maps 帳戶。一旦上傳，您將獲得一個唯一的 ID，您可以使用該 ID 測試某個點是否在地理圍欄內。要將地理圍欄上傳到 Azure Maps，您需要使用地圖 Web API。您可以使用名為 [curl](https://curl.se) 的工具調用 Azure Maps Web API。
+若要在 Azure Maps 中使用地理圍欄，必須先將它上傳到你的 Azure Maps 帳戶。上傳後，你會取得一個唯一識別碼，可用來測試某個點是否位於地理圍欄內。若要將地理圍欄上傳到 Azure Maps，你需要使用 Maps Web API。你可以使用名為 [curl](https://curl.se).
 
-> 🎓 Curl 是一個命令行工具，用於對 Web 端點發出請求
+> 🎓 Curl 是一種命令列工具，可用來向 Web 端點發出要求
 
-1. 如果您使用的是 Linux、macOS 或 Windows 10 的最新版本，您可能已經安裝了 curl。從終端或命令行運行以下命令進行檢查：
+1. 如果你使用 Linux、macOS 或近期版本的 Windows 10，很可能已經安裝 curl。在終端機或命令提示字元中執行下列命令來確認：
 
     ```sh
     curl --version
     ```
 
-    如果未顯示 curl 的版本信息，您需要從 [curl 下載頁面](https://curl.se/download.html) 安裝它。
+    如果沒有看到 curl 的版本資訊，就需要從 [curl 下載頁面](https://curl.se/download.html).
 
-    > 💁 如果您熟悉 Postman，您也可以選擇使用它。
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. 創建一個包含多邊形的 GeoJSON 文件。您將使用您的 GPS 傳感器測試此文件，因此請在您的當前位置周圍創建一個多邊形。您可以手動編輯上面提供的 GeoJSON 示例來創建，也可以使用 [GeoJSON.io](https://geojson.io) 等工具。
+1. 建立一個包含多邊形的 GeoJSON 檔案。你將使用 GPS 感測器進行測試，因此請在你目前所在位置周圍建立多邊形。你可以手動編輯上方提供的 GeoJSON 範例來建立，也可以使用像是 [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON 需要包含一個 `FeatureCollection`，其中包含一個 `geometry` 類型為 `Polygon` 的 `Feature`。
+    GeoJSON 必須包含一個 `FeatureCollection`，其中包含一個 `Feature` ，其 `geometry` 類型為 `Polygon`.
 
-    您**必須**在與 `geometry` 元素同一層級添加一個 `properties` 元素，並且該元素必須包含一個 `geometryId`：
+    你 <strong>務必</strong> 另外新增一個 `properties` 元素，並使它與 `geometry` 元素位於相同層級，且其中必須包含一個 `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     }
     ```
 
-    如果您使用 [GeoJSON.io](https://geojson.io)，則需要手動將此項目添加到空的 `properties` 元素中，可以在下載 JSON 文件後添加，也可以在應用程式的 JSON 編輯器中添加。
+    如果你使用 [GeoJSON.io](https://geojson.io/)，就必須手動將此項目新增至空白的 `properties` 元素中；你可以在下載 JSON 檔案後新增，也可以在 App 的 JSON 編輯器中新增。
 
-    此 `geometryId` 必須在此文件中唯一。您可以在同一 GeoJSON 文件中的 `FeatureCollection` 中上傳多個地理圍欄作為多個 `Feature`，只要每個地理圍欄具有不同的 `geometryId`。如果多邊形是從不同的文件在不同的時間上傳的，它們可以具有相同的 `geometryId`。
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. 將此文件保存為 `geofence.json`，並在終端或控制台中導航到保存位置。
+1. 將此檔案儲存為 `geofence.json`，然後在終端機或主控台中切換至檔案儲存的位置。
 
-1. 運行以下 curl 命令以創建地理圍欄：
+1. 執行下列 curl 命令來建立地理圍欄：
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
          --data @geofence.json
     ```
 
-    將 URL 中的 `<subscription_key>` 替換為您的 Azure Maps 帳戶的 API 密鑰。
+    將 `<subscription_key>` URL 中的值替換為 Azure Maps 帳戶的 API 金鑰。
 
-    該 URL 用於通過 `https://atlas.microsoft.com/mapData/upload` API 上傳地圖數據。調用包括一個 `api-version` 參數，用於指定使用哪個 Azure Maps API，這是為了允許 API 隨時間變化但保持向後兼容。上傳的數據格式設置為 `geojson`。
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    此命令將向上傳 API 發出 POST 請求，並返回一系列響應標頭，其中包括名為 `location` 的標頭。
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     content-length: 0
     ```
 
-    > 🎓 在調用 Web 端點時，您可以通過在 URL 後添加 `?`，然後以 `key=value` 的形式添加鍵值對，並用 `&` 分隔鍵值對來傳遞參數。
+    > 🎓 呼叫 Web 端點時，可以在呼叫中加入參數，方法是在後面加上 `?` ，接著加入以鍵值配對形式呈現的參數，例如 `key=value`，並以 `&`.
 
-1. Azure Maps 不會立即處理此請求，因此您需要使用 `location` 標頭中提供的 URL 檢查上傳請求是否已完成。通過向該 URL 發出 GET 請求來查看狀態。您需要在 `location` URL 的末尾添加您的訂閱密鑰，方法是添加 `&subscription-key=<subscription_key>`，並將 `<subscription_key>` 替換為您的 Azure Maps 帳戶的 API 密鑰。運行以下命令：
+1. Azure Maps 不會立即處理這項要求，因此你需要使用 `location` 標頭中提供的 URL，確認上傳要求是否已完成。向此位置發出 GET 要求即可查看狀態。你需要將訂用帳戶金鑰加到 `location` URL 的結尾，方法是在末尾加上 `&subscription-key=<subscription_key>` ，並將 `<subscription_key>` 替換為 Azure Maps 帳戶的 API 金鑰。執行下列命令：
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    將 `<location>` 替換為 `location` 標頭的值，並將 `<subscription_key>` 替換為您的 Azure Maps 帳戶的 API 密鑰。
+    將 `<location>` 替換為 `location` 標頭中的值，並將 `<subscription_key>` 替換為 Azure Maps 帳戶的 API 金鑰。
 
-1. 檢查響應中的 `status` 值。如果不是 `Succeeded`，請等待一分鐘後再試。
+1. 檢查回應中的 `status` 值。如果不是 `Succeeded`，請等一分鐘後再試一次。
 
-1. 一旦狀態返回為 `Succeeded`，查看響應中的 `resourceLocation`。這包含 GeoJSON 對象的唯一 ID（稱為 UDID）的詳細信息。UDID 是 `metadata/` 之後的值，不包括 `api-version`。例如，如果 `resourceLocation` 是：
+1. 當狀態顯示為 `Succeeded`時，查看回應中的 `resourceLocation` 。其中包含 GeoJSON 物件的唯一識別碼詳細資訊 (稱為 UDID) 。UDID 是 `metadata/`之後的值，不包含 `api-version`。例如，如果 `resourceLocation` 的值是：
 
     ```json
     {
@@ -187,69 +187,70 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     }
     ```
 
-    那麼 UDID 將是 `7c3776eb-da87-4c52-ae83-caadf980323a`。
+    那麼 UDID 就是 `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    保存此 UDID，因為您將需要它來測試地理圍欄。
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## 測試點是否在地理圍欄內
+## 測試點是否位於地理圍欄內
 
-一旦多邊形上傳到 Azure Maps，您可以測試某個點是否在地理圍欄內或外。您可以通過發出 Web API 請求，傳遞地理圍欄的 UDID，以及要測試的點的緯度和經度來完成此操作。
+將多邊形上傳到 Azure Maps 後，你就可以測試某個點是否位於地理圍欄內或外。方法是發出 Web API 要求，傳入地理圍欄的 UDID，以及要測試點的緯度和經度。
 
-在發出此請求時，您還可以傳遞一個名為 `searchBuffer` 的值。這告訴 Maps API 返回結果時的精確度。原因是 GPS 並不完全準確，有時位置可能會偏差幾米甚至更多。`searchBuffer` 的默認值為 50 米，但您可以設置 0 米到 500 米之間的值。
+提出此要求時，你也可以傳入一個稱為 `searchBuffer`的值。這會告訴 Maps API 回傳結果時應採用的精確度。這是因為 GPS 並非完全精確，位置有時可能會偏差數公尺，甚至更多。搜尋緩衝區的預設值為 50 公尺，但你可以設定 0 公尺到 500 公尺之間的值。
 
-當 API 調用返回結果時，結果的一部分是測量到地理圍欄邊緣最近點的 `distance`，如果點在地理圍欄外則為正值，若在地理圍欄內則為負值。如果此距離小於 `searchBuffer`，則返回實際距離（以米為單位），否則值為 999 或 -999。999 表示該點距地理圍欄超過 `searchBuffer`，-999 表示該點距地理圍欄內超過 `searchBuffer`。
+API 呼叫傳回結果時，其中一項資訊是 `distance` ，表示與地理圍欄邊界最近點的距離；如果點位於地理圍欄外，值為正數，位於地理圍欄內則為負數。如果此距離小於搜尋緩衝區，就會以公尺為單位傳回實際距離；否則值會是 999 或 -999。999 表示該點位於地理圍欄外，且距離超過搜尋緩衝區；-999 表示該點位於地理圍欄內，且距離超過搜尋緩衝區。
 
-![地理圍欄及其周圍 50 米的搜索緩衝區](../../../../../translated_images/zh-TW/search-buffer-and-distance.e6a79af3898183c7.webp)
+![周圍設有 50 公尺搜尋緩衝區的地理圍欄](../../../../../translated_images/zh-TW/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-在上圖中，地理圍欄有一個 50 米的搜索緩衝區。
+上圖中的地理圍欄設有 50 公尺的搜尋緩衝區。
 
-* 地理圍欄中心的一個點，遠遠在搜索緩衝區內，距離為 **-999**
-* 一個遠遠在搜索緩衝區外的點，距離為 **999**
-* 一個在地理圍欄內且在搜索緩衝區內的點，距地理圍欄 6 米，距離為 **6 米**
-* 一個在地理圍欄外且在搜索緩衝區內的點，距地理圍欄 39 米，距離為 **39 米**
+* 位於地理圍欄中心、遠在搜尋緩衝區內的點，其距離為 **-999**
+* 遠在搜尋緩衝區外的點，其距離為 **999**
+* 位於地理圍欄內且在搜尋緩衝區內、距離地理圍欄 6 公尺的點，其距離為 **6 公尺**
+* 位於地理圍欄外且在搜尋緩衝區內、距離地理圍欄 39 公尺的點，其距離為 **39 公尺**
 
-了解到地理圍欄邊緣的距離並結合其他信息（例如其他 GPS 讀數、速度和道路數據）在基於車輛位置做出決策時非常重要。
+瞭解與地理圍欄邊界的距離非常重要；在根據車輛位置做出決策時，還應將此資訊與其他資料（例如其他 GPS 讀數、速度和道路資料）結合使用。
 
-例如，假設 GPS 讀數顯示車輛沿著一條道路行駛，該道路最終與地理圍欄相鄰。如果單個 GPS 值不準確並將車輛定位在地理圍欄內，儘管沒有車輛通行的入口，那麼可以忽略該值。
+例如，假設 GPS 讀數顯示車輛沿著一條道路行駛，而這條道路最後會沿著地理圍欄旁邊延伸。如果單一 GPS 數值不準確，導致車輛被判定在地理圍欄內，儘管實際上沒有車輛通道，那麼就可以忽略這筆讀數。
 
-![GPS 路徑顯示車輛沿著 520 公路經過 Microsoft 園區，GPS 讀數沿著道路分佈，除了其中一個在園區內，位於地理圍欄內](../../../../../translated_images/zh-TW/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-在上圖中，有一個地理圍欄覆蓋了部分 Microsoft 校園。紅線顯示了一輛卡車沿著 520 行駛，圓圈表示 GPS 讀數。大多數讀數是準確的，並且位於 520 上，但有一個不準確的讀數出現在地理圍欄內。這個讀數不可能是正確的——卡車不可能突然從 520 偏離進入校園，然後再回到 520。檢查地理圍欄的程式碼需要在執行地理圍欄測試結果之前考慮之前的讀數。
+![顯示車輛沿著 520 公路經過 Microsoft 園區的 GPS 軌跡，沿路都有 GPS 定位讀數，但其中一筆位於園區內的地理圍欄中](../../../../../translated_images/zh-TW/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ 需要檢查哪些額外的數據來判斷 GPS 讀數是否可以被認為是正確的？
+在上圖中，Microsoft 園區的一部分被地理圍欄圈住。紅線表示卡車沿著 520 公路行駛，圓圈則表示 GPS 定位讀數。大多數讀數都準確地位於 520 公路上，但有一筆不準確的讀數位於地理圍欄內。這筆讀數不可能正確——卡車不可能突然從 520 公路轉進園區，接著又回到 520 公路，因為根本沒有道路可供行駛。檢查這個地理圍欄的程式碼需要將先前的讀數納入考量，再根據地理圍欄測試結果採取行動。
 
-### 任務 - 測試點是否在地理圍欄內
+✅ 若要判斷 GPS 讀數是否正確，還需要檢查哪些其他資料？
 
-1. 首先構建用於 Web API 查詢的 URL。格式如下：
+### 工作 - 測試地理圍欄中的點
+
+1. 先建構 Web API 查詢的 URL。格式如下：
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    將 `<subscription_key>` 替換為您的 Azure Maps 帳戶的 API 金鑰。
+    將 `<subscription_key>` 替換為 Azure Maps 帳戶的 API 金鑰。
 
-    將 `<UDID>` 替換為上一個任務中地理圍欄的 UDID。
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    將 `<lat>` 和 `<lon>` 替換為您想要測試的緯度和經度。
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    此 URL 使用 `https://atlas.microsoft.com/spatial/geofence/json` API 查詢使用 GeoJSON 定義的地理圍欄。它針對 `1.0` API 版本。`deviceId` 參數是必需的，應該是緯度和經度來源設備的名稱。
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    預設的搜索緩衝區是 50 米，您可以通過傳遞額外的參數 `searchBuffer=<distance>` 來更改此值，將 `<distance>` 設置為以米為單位的搜索緩衝區距離，範圍為 0 到 500。
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. 使用 curl 對此 URL 發出 GET 請求：
+1. 使用 curl 對這個 URL 發出 GET 要求：
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 如果您收到 `BadRequest` 的響應代碼，並出現以下錯誤：
+    > 💁 如果收到的回應碼是 `BadRequest`，並顯示錯誤：
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > 那麼您的 GeoJSON 缺少帶有 `geometryId` 的 `properties` 部分。您需要修復您的 GeoJSON，然後重複上述步驟重新上傳並獲取新的 UDID。
+    > 那麼你的 GeoJSON 就缺少 `properties` 區段，其中應包含 `geometryId`。你需要修正 GeoJSON，然後重複上述步驟重新上傳並取得新的 UDID。
 
-1. 響應將包含一個 `geometries` 列表，每個幾何體對應於用於創建地理圍欄的 GeoJSON 中定義的多邊形。每個幾何體有三個感興趣的字段：`distance`、`nearestLat` 和 `nearestLon`。
+1. 回應會包含一份 `geometries`清單；每個項目都對應用來建立地理圍欄的 GeoJSON 中定義的一個多邊形。每個幾何圖形都有 3 個值得注意的欄位： `distance`, `nearestLat` 和 `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     }
     ```
 
-    * `nearestLat` 和 `nearestLon` 是地理圍欄邊緣上最接近測試位置的點的緯度和經度。
+    * `nearestLat` 和 `nearestLon` 分別是地理圍欄邊緣上距離受測位置最近點的緯度和經度。
 
-    * `distance` 是測試位置到地理圍欄邊緣最近點的距離。負數表示在地理圍欄內，正數表示在外。此值將小於 50（預設搜索緩衝區）或 999。
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. 使用地理圍欄內部和外部的位置多次重複此操作。
+1. 在地理圍欄內外的不同位置重複測試多次。
 
-## 從無伺服器代碼中使用地理圍欄
+## 在無伺服器程式碼中使用地理圍欄
 
-現在，您可以為 Functions 應用新增一個觸發器，以測試 IoT Hub GPS 事件數據是否符合地理圍欄。
+現在可以在 Functions 應用程式中新增觸發程序，使用地理圍欄測試 IoT Hub GPS 事件資料。
 
-### 消費者組
+### 消費者群組
 
-正如您在之前的課程中記得的，IoT Hub 允許您重播已接收但未處理的事件。但如果多個觸發器連接會發生什麼？它如何知道哪個觸發器處理了哪些事件？
+如同你在先前課程中所學，IoT Hub 可讓你重新播放已由 Hub 接收但尚未處理的事件。但如果有多個觸發程序連線，會發生什麼事？它要如何知道哪些事件已由哪個觸發程序處理？
 
-答案是它無法知道！因此，您可以定義多個單獨的連接來讀取事件，每個連接可以管理未讀消息的重播。這些被稱為 *消費者組*。當您連接到端點時，可以指定要連接的消費者組。應用程式的每個組件將連接到不同的消費者組。
+答案是，它無法知道! 你可以改為定義多個個別連線來讀取事件，並讓每個連線各自管理未讀訊息的重新播放。這些稱為 <em>消費者群組</em>. 連線到端點時，可以指定要連線的消費者群組。應用程式中的每個元件都會連線到不同的消費者群組
 
-![一個 IoT Hub 與 3 個消費者組分發相同的消息到 3 個不同的 Functions 應用](../../../../../translated_images/zh-TW/consumer-groups.a3262e26fc27ba20.webp)
+![一個 IoT Hub 使用 3 個消費者群組，將相同訊息分發給 3 個不同的 Functions 應用程式](../../../../../translated_images/zh-TW/consumer-groups.a3262e26fc27ba20.webp)
 
-理論上，每個消費者組最多可以連接 5 個應用程式，並且它們都會在消息到達時接收消息。最佳實踐是每個消費者組僅由一個應用程式訪問，以避免重複處理消息，並確保在重新啟動時所有排隊的消息都能正確處理。例如，如果您在本地啟動了 Functions 應用並同時在雲端運行，它們都會處理消息，導致存儲帳戶中存儲的 Blob 重複。
+理論上，每個消費者群組最多可連線 5 個應用程式，而且這些應用程式都會在訊息抵達時收到訊息。最佳做法是每個消費者群組只讓一個應用程式存取，以避免重複處理訊息，並確保重新啟動時能正確處理所有佇列中的訊息。例如，如果你在本機啟動 Functions 應用程式，同時也在雲端執行它，兩者都會處理訊息，導致儲存體帳戶中存有重複的 Blob。
 
-如果您查看之前課程中創建的 IoT Hub 觸發器的 `function.json` 文件，您將在事件中心觸發器綁定部分看到消費者組：
+如果你檢視 `function.json` 檔案中先前課程建立的 IoT Hub 觸發程序，就會在事件中樞觸發程序繫結區段看到消費者群組：
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-當您創建 IoT Hub 時，系統會預設創建 `$Default` 消費者組。如果您想新增一個觸發器，可以使用新的消費者組來新增。
+建立 IoT Hub 時，會自動建立 `$Default` 消費者群組。若要新增觸發程序，可以使用新的消費者群組來新增。
 
-> 💁 在本課程中，您將使用與存儲 GPS 數據的觸發器不同的函數來測試地理圍欄。這是為了展示如何使用消費者組並分離代碼以使其更易於閱讀和理解。在生產應用程式中，您可能會以多種方式設計此功能——將兩者放在一個函數中，使用存儲帳戶上的觸發器運行函數來檢查地理圍欄，或使用多個函數。沒有“正確的方式”，這取決於您的應用程式和需求。
+> 💁 在本課程中，你會使用與儲存 GPS 資料不同的函式來測試地理圍欄。這是為了示範如何使用消費者群組，以及如何將程式碼分開以便閱讀和理解。在正式環境的應用程式中，有許多架構方式可供選擇——將兩者放在同一個函式中、使用儲存體帳戶上的觸發程序執行函式來檢查地理圍欄，或使用多個函式。沒有唯一「正確」的方式，這取決於應用程式的其他部分和你的需求。
 
-### 任務 - 創建一個新的消費者組
+### 工作 - 建立新的消費者群組
 
-1. 運行以下命令為您的 IoT Hub 創建一個名為 `geofence` 的新消費者組：
+1. 執行以下命令，為你的 IoT Hub 建立名為 `geofence` 的新消費者群組：
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    將 `<hub_name>` 替換為您用於 IoT Hub 的名稱。
+    將 `<hub_name>` 替換為你為 IoT Hub 使用的名稱。
 
-1. 如果您想查看 IoT Hub 的所有消費者組，請運行以下命令：
+1. 若要查看 IoT Hub 的所有消費者群組，請執行以下命令：
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    將 `<hub_name>` 替換為您用於 IoT Hub 的名稱。這將列出所有消費者組。
+    將 `<hub_name>` 替換為你為 IoT Hub 使用的名稱。這會列出所有消費者群組。
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     geofence  gps-sensor
     ```
 
-> 💁 當您在之前的課程中運行 IoT Hub 事件監視器時，它連接到了 `$Default` 消費者組。這就是為什麼您無法同時運行事件監視器和事件觸發器。如果您想同時運行兩者，則可以為所有 Functions 應用使用其他消費者組，並將 `$Default` 保留給事件監視器。
+> 💁 在先前的課程中執行 IoT Hub 事件監視器時，它連線到 `$Default` 消費者群組。這就是為什麼你無法同時執行事件監視器和事件觸發程序。如果你想同時執行兩者，可以讓所有函式應用程式使用其他消費者群組，並保留 `$Default` 給事件監視器使用。
 
-### 任務 - 創建一個新的 IoT Hub 觸發器
+### 工作 - 建立新的 IoT Hub 觸發程序
 
-1. 在您之前課程中創建的 `gps-trigger` Functions 應用中新增一個 IoT Hub 事件觸發器。將此函數命名為 `geofence-trigger`。
+1. 在你先前課程中建立的 `gps-trigger` 函式應用程式中新增 IoT Hub 事件觸發程序。將此函式命名為 `geofence-trigger`.
 
-    > ⚠️ 如果需要，您可以參考[項目 2，第 5 課中創建 IoT Hub 事件觸發器的指導](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger)。
+    > ⚠️ 如有需要，可以參考 [專案 2、課程 5 中建立 IoT Hub 事件觸發程序的說明](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. 在 `function.json` 文件中配置 IoT Hub 連接字串。`local.settings.json` 在 Functions 應用中的所有觸發器之間共享。
+1. 在 `function.json` 檔案中設定 IoT Hub 連接字串。 `local.settings.json` 由 Function App 中的所有觸發程序共用。
 
-1. 更新 `function.json` 文件中 `consumerGroup` 的值，以引用新的 `geofence` 消費者組：
+1. 更新 `consumerGroup` 在 `function.json` 檔案中的值，讓它參照新的 `geofence` 消費者群組：
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. 您需要在此觸發器中使用 Azure Maps 帳戶的訂閱金鑰，因此在 `local.settings.json` 文件中新增一個名為 `MAPS_KEY` 的條目。
+1. 這個觸發程序需要使用 Azure Maps 帳戶的訂用帳戶金鑰，因此請在 `local.settings.json` 檔案中新增一個名為 `MAPS_KEY`.
 
-1. 運行 Functions 應用以確保它正在連接並處理消息。之前課程中的 `iot-hub-trigger` 也將運行並將 Blob 上傳到存儲。
+1. 執行 Functions 應用程式，確認它能連線並處理訊息。先前課程中的 `iot-hub-trigger` 也會執行並將 Blob 上傳至儲存體。
 
-    > 為了避免在 Blob 存儲中重複 GPS 讀數，您可以停止在雲端運行的 Functions 應用。為此，請使用以下命令：
+    > 若要避免 GPS 讀數重複儲存於 Blob 儲存體中，可以停止目前在雲端執行的 Functions 應用程式。請使用以下命令：
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > 將 `<functions_app_name>` 替換為您用於 Functions 應用的名稱。
+    > 將 `<functions_app_name>` 替換為你為 Functions 應用程式使用的名稱。
     >
-    > 您可以稍後使用以下命令重新啟動它：
+    > 稍後可以使用以下命令重新啟動：
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > 將 `<functions_app_name>` 替換為您用於 Functions 應用的名稱。
+    > 將 `<functions_app_name>` 替換為你為 Functions 應用程式使用的名稱。
 
-### 任務 - 從觸發器測試地理圍欄
+### 工作 - 從觸發程序測試地理圍欄
 
-在本課程的早些時候，您使用 curl 查詢地理圍欄以查看某個點是否位於內部或外部。您可以從觸發器內部發出類似的 Web 請求。
+在本課程稍早的部分，你使用 curl 查詢地理圍欄，以確認某個點位於圍欄內還是外。你也可以在觸發程序內發出類似的 Web 要求。
 
-1. 要查詢地理圍欄，您需要其 UDID。在 `local.settings.json` 文件中新增一個名為 `GEOFENCE_UDID` 的條目，並填入此值。
+1. 若要查詢地理圍欄，需要它的 UDID。在 `local.settings.json` 檔案中新增一個名為 `GEOFENCE_UDID` 的項目，並填入這個值。
 
-1. 打開新觸發器 `geofence-trigger` 的 `__init__.py` 文件。
+1. 開啟新的 `__init__.py` 觸發程序中的 `geofence-trigger` 檔案。
 
-1. 在文件頂部新增以下導入：
+1. 在檔案頂端新增以下匯入項目：
 
     ```python
     import json
@@ -379,16 +380,16 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     import requests
     ```
 
-    `requests` 套件允許您發出 Web API 調用。Azure Maps 沒有 Python SDK，您需要通過 Web API 調用來從 Python 代碼中使用它。
+    這個 `requests` 套件可讓你發出 Web API 呼叫。Azure Maps 沒有 Python SDK，因此你需要發出 Web API 呼叫，才能在 Python 程式碼中使用它。
 
-1. 在 `main` 方法的開頭新增以下兩行以獲取 Maps 訂閱金鑰：
+1. 在 `main` 方法的開頭新增以下 2 行，以取得 Maps 訂用帳戶金鑰：
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. 在 `for event in events` 迴圈內，新增以下代碼以從每個事件中獲取緯度和經度：
+1. 在 `for event in events` 迴圈內新增以下程式碼，從每個事件取得緯度和經度：
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     lon = event_body['gps']['lon']
     ```
 
-    此代碼將事件主體中的 JSON 轉換為字典，然後從 `gps` 字段中提取 `lat` 和 `lon`。
+    這段程式碼會將事件本文中的 JSON 轉換成字典，接著擷取 `lat` 和 `lon` 欄位中的 `gps` 。
 
-1. 使用 `requests` 時，與使用 curl 構建長 URL 不同，您可以僅使用 URL 部分並將參數作為字典傳遞。新增以下代碼以定義要調用的 URL 並配置參數：
+1. 使用 `requests`時，不必像使用 curl 時那樣建構很長的 URL；你可以只使用 URL 部分，並以字典形式傳入參數。新增以下程式碼來定義要呼叫的 URL 並設定參數：
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,18 +414,18 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
     }
     ```
 
-    `params` 字典中的項目將與您通過 curl 調用 Web API 時使用的鍵值對匹配。
+    中的項目 `params` 字典會對應到你透過 curl 呼叫 Web API 時使用的鍵值組。
 
-1. 新增以下代碼以調用 Web API：
+1. 新增以下程式碼來呼叫 Web API：
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    這將使用參數調用 URL，並返回一個響應對象。
+    這會使用指定的參數呼叫 URL，並取得回應物件。
 
-1. 在此代碼下方新增以下代碼：
+1. 在這段程式碼下方新增以下程式碼：
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,39 +440,43 @@ Azure Maps（您在上一課中用於可視化 GPS 數據的服務）允許您�
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    此代碼假設只有一個幾何體，並從該幾何體中提取距離。然後根據距離記錄不同的消息。
+    這段程式碼假設只有 1 個幾何圖形，並從該幾何圖形擷取距離。接著會根據距離記錄不同訊息。
 
-1. 運行此代碼。您將在日誌輸出中看到 GPS 坐標是否在地理圍欄內，或者如果點在 50 米內，則顯示距離。使用基於 GPS 傳感器位置的不同地理圍欄嘗試此代碼，嘗試移動傳感器（例如通過手機的 WiFi 共享，或使用虛擬 IoT 設備上的不同坐標）以查看此變化。
+1. 執行這段程式碼。你會在記錄輸出中看到 GPS 座標位於地理圍欄內或外；如果點位於 50 公尺內，也會顯示距離。使用不同的地理圍欄測試這段程式碼，根據 GPS 感測器的位置選擇地理圍欄，並嘗試移動感測器 (例如透過手機 Wi-Fi 網路共享進行連線，或在虛擬 IoT 裝置上使用不同座標) 以觀察這些變化。
 
-1. 當您準備好時，將此代碼部署到雲端的 Functions 應用中。不要忘記部署新的應用程式設置。
+1. 準備好後，將這段程式碼部署到雲端的 Functions 應用程式。別忘了部署新的 Application Settings。
 
-    > ⚠️ 如果需要，您可以參考[項目 2，第 5 課中上傳應用程式設置的指導](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings)。
+    > ⚠️ 如有需要，可以參考 [專案 2、課程 5 中上傳 Application Settings 的說明](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ 如果需要，您可以參考[項目 2，第 5 課中部署 Functions 應用的指導](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud)。
+    > ⚠️ 如有需要，可以參考 [專案 2、課程 5 中部署 Functions 應用程式的說明](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 您可以在 [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) 文件夾中找到此代碼。
+> 💁 你可以在 [程式碼/函式](../../../../../3-transport/lessons/4-geofences/code/functions) 資料夾中找到這段程式碼。
 
 ---
 
 ## 🚀 挑戰
 
-在本課程中，您使用帶有單個多邊形的 GeoJSON 文件新增了一個地理圍欄。您可以同時上傳多個多邊形，只要它們在 `properties` 部分中具有不同的 `geometryId` 值。
+在本課程中，你使用包含單一多邊形的 GeoJSON 檔案新增了一個地理圍欄。只要多個多邊形的 `geometryId` 值在 `properties` 區段中各不相同，就可以一次上傳多個多邊形。
 
-嘗試上傳包含多個多邊形的 GeoJSON 文件，並調整您的代碼以找到 GPS 坐標最接近或位於其中的多邊形。
+試著上傳含有多個多邊形的 GeoJSON 檔案，並調整程式碼，找出 GPS 座標距離哪個多邊形最近，或位於哪個多邊形內。
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-## 回顧與自學
+## 複習與自學
 
-* 在 [Wikipedia 的地理圍欄頁面](https://en.wikipedia.org/wiki/Geo-fence) 上閱讀更多關於地理圍欄及其一些使用案例的內容。
-* 在 [Microsoft Azure Maps Spatial - Get Geofence 文檔](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn) 上閱讀更多關於 Azure Maps 地理圍欄 API 的內容。
-* 在 [Microsoft Docs 上的 Azure Event Hubs 功能和術語 - 事件消費者文檔](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers) 中閱讀更多關於消費者組的內容。
+* 在以下頁面閱讀更多地理圍欄及其一些使用案例： [維基百科上的 Geofencing 頁面](https://en.wikipedia.org/wiki/Geo-fence).
+* 在以下頁面閱讀更多 Azure Maps 地理圍欄 API 的資訊： [Microsoft Azure Maps Spatial - Get Geofence 文件](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* 在以下文件中閱讀更多關於消費者群組的資訊： [Microsoft 文件中的 Azure Event Hubs 功能與術語 - 事件取用者文件](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## 作業
 
-[使用 Twilio 發送通知](assignment.md)
+[使用 Twilio 傳送通知](assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
