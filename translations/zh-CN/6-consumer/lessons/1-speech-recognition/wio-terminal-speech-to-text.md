@@ -1,16 +1,16 @@
 # 语音转文本 - Wio Terminal
 
-在本课程的这一部分中，您将编写代码，将捕获的音频中的语音转换为文本，使用语音服务完成此任务。
+在本课的这一部分，你将编写代码，使用语音服务将录制音频中的语音转换为文本。
 
 ## 将音频发送到语音服务
 
-可以通过 REST API 将音频发送到语音服务。要使用语音服务，首先需要请求一个访问令牌，然后使用该令牌访问 REST API。这些访问令牌的有效期为10分钟，因此您的代码需要定期请求它们，以确保令牌始终是最新的。
+可以使用 REST API 将音频发送到语音服务。要使用语音服务，首先需要请求访问令牌，然后使用该令牌访问 REST API。这些访问令牌会在 10 分钟后过期，因此你的代码应定期请求令牌，以确保令牌始终是最新的。
 
 ### 任务 - 获取访问令牌
 
-1. 如果尚未打开，请打开 `smart-timer` 项目。
+1. 打开 `smart-timer` 项目（如果尚未打开）。
 
-1. 在 `platformio.ini` 文件中添加以下库依赖项，以访问 WiFi 并处理 JSON：
+1. 将以下库依赖项添加到 `platformio.ini` 文件中，以访问 WiFi 并处理 JSON：
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. 在 `config.h` 头文件中添加以下代码：
+1. 将以下代码添加到 `config.h` 头文件中：
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    将 `<SSID>` 和 `<PASSWORD>` 替换为您的 WiFi 的相关值。
+    将 `<SSID>` 和 `<PASSWORD>` 替换为适用于你的 WiFi 的相应值。
 
-    将 `<API_KEY>` 替换为您的语音服务资源的 API 密钥。将 `<LOCATION>` 替换为您创建语音服务资源时使用的位置。
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    将 `<LANGUAGE>` 替换为您将使用的语言的区域名称，例如 `en-GB` 表示英语，或 `zn-HK` 表示粤语。您可以在 [Microsoft 文档上的语言和语音支持文档](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) 中找到支持的语言及其区域名称的列表。
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    `TOKEN_URL` 常量是令牌发行者的 URL，不包含位置。稍后将与位置结合以获取完整的 URL。
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. 与连接到 Custom Vision 类似，您需要使用 HTTPS 连接来连接到令牌发行服务。在 `config.h` 的末尾添加以下代码：
+1. 与连接到 Custom Vision 一样，你需要使用 HTTPS 连接到令牌颁发服务。在 `config.h`的末尾添加以下代码：
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    这是您在连接到 Custom Vision 时使用的相同证书。
+    这是你连接到 Custom Vision 时使用的同一证书。
 
-1. 在 `main.cpp` 文件顶部添加 WiFi 头文件和配置头文件的 include 指令：
+1. 在 `main.cpp` 文件顶部添加 WiFi 头文件和配置头文件的包含指令：
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@
     #include "config.h"
     ```
 
-1. 在 `main.cpp` 中的 `setup` 函数上方添加代码以连接到 WiFi：
+1. 在 `main.cpp` 中的 `setup` 函数上方添加连接 WiFi 的代码：
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@
     }
     ```
 
-1. 在 `setup` 函数中建立串行连接后调用此函数：
+1. 在串行连接建立后，从 `setup` 函数调用此函数：
 
     ```cpp
     connectWiFi();
     ```
 
-1. 在 `src` 文件夹中创建一个新的头文件，命名为 `speech_to_text.h`。在此头文件中添加以下代码：
+1. 在 `src` 文件夹中创建一个新的头文件，名为 `speech_to_text.h`。在此头文件中添加以下代码：
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@
     SpeechToText speechToText;
     ```
 
-    这包括一些用于 HTTP 连接、配置和 `mic.h` 头文件的必要头文件，并定义了一个名为 `SpeechToText` 的类，然后声明了一个稍后可以使用的该类的实例。
+    此处包含了 HTTP 连接、配置以及 `mic.h` 头文件所需的一些头文件，并定义了一个名为 `SpeechToText`的类，然后声明该类的一个实例以供后续使用。
 
-1. 在此类的 `private` 部分添加以下两个字段：
+1. 将以下两个字段添加到此类的 `private` 部分：
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` 是一个使用 HTTPS 的 WiFi 客户端，将用于获取访问令牌。此令牌随后将存储在 `_access_token` 中。
+    这个 `_token_client` 是一个使用 HTTPS 的 WiFi Client，用于获取访问令牌。随后，此令牌将存储在 `_access_token`.
 
-1. 在 `private` 部分添加以下方法：
+1. 将以下方法添加到 `private` 部分：
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@
     }
     ```
 
-    此代码使用语音资源的位置构建令牌发行者 API 的 URL。然后创建一个 `HTTPClient` 来发起网络请求，设置它以使用配置了令牌端点证书的 WiFi 客户端。它将 API 密钥设置为调用的头信息。然后发起一个 POST 请求以获取证书，如果出现错误则重试。最后返回访问令牌。
+    此代码使用语音资源的位置构建令牌颁发方 API 的 URL。然后创建一个 `HTTPClient` 来发出 Web 请求，并将其配置为使用设置了令牌端点证书的 WiFi 客户端。它将 API 密钥设置为请求标头，然后发出 POST 请求以获取证书；如果出现错误则重试。最后返回访问令牌。
 
-1. 在 `public` 部分添加一个方法以获取访问令牌。此方法将在后续课程中用于将文本转换为语音。
+1. 在 `public` 部分中添加一个用于获取访问令牌的方法。后续课程中需要使用此方法将文本转换为语音。
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@
     }
     ```
 
-1. 在 `public` 部分添加一个 `init` 方法，用于设置令牌客户端：
+1. 在 `public` 部分中添加一个 `init` 方法来设置令牌客户端：
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@
     }
     ```
 
-    此方法在 WiFi 客户端上设置证书，然后获取访问令牌。
+    此代码在 WiFi 客户端上设置证书，然后获取访问令牌。
 
-1. 在 `main.cpp` 中，将此新头文件添加到 include 指令中：
+1. 在 `main.cpp`中，将此新头文件添加到包含指令中：
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. 在 `setup` 函数的末尾初始化 `SpeechToText` 类，在 `mic.init` 调用之后但在将 `Ready` 写入串行监视器之前：
+1. 在 `SpeechToText` 函数末尾初始化 `setup` 类，即在 `mic.init` 调用之后、将 `Ready` 写入串行监视器之前：
 
     ```cpp
     speechToText.init();
     ```
 
-### 任务 - 从闪存中读取音频
+### 任务 - 从闪存读取音频
 
-1. 在本课程的早期部分，音频已记录到闪存中。此音频需要发送到语音服务 REST API，因此需要从闪存中读取。由于音频太大，无法加载到内存缓冲区中，因此可以使用 Arduino Stream 类以小块数据的形式流式传输数据。每次调用 `read` 方法时，它都会返回流中的下一块数据。可以创建一个 Arduino 流来从闪存中读取数据。在 `src` 文件夹中创建一个名为 `flash_stream.h` 的新文件，并添加以下代码：
+1. 在本课前面的部分中，音频已录制到闪存中。需要将此音频发送到 Speech Services REST API，因此必须从闪存中读取。由于音频太大，无法将其加载到内存缓冲区中。负责发出 REST 请求的 `HTTPClient` 类可以使用 Arduino Stream 流式传输数据。Arduino Stream 是一个可以分小块加载数据的类，会在请求过程中逐块发送数据。每次调用流上的 `read` 都会返回下一个数据块。可以创建一个 Arduino 流来读取闪存。创建一个名为 `flash_stream.h` 的新文件，放在 `src` 文件夹中，并向其中添加以下代码：
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@
     };
     ```
 
-    这声明了 `FlashStream` 类，继承自 Arduino 的 `Stream` 类。这是一个抽象类——派生类必须实现一些方法后才能实例化，而这些方法在此类中定义。
+    此处声明了 `FlashStream` 类，它派生自 Arduino `Stream` 类。这是一个抽象类，其派生类必须实现若干方法后才能实例化；这些方法在此类中定义。
 
-    ✅ 在 [Arduino Stream 文档](https://www.arduino.cc/reference/en/language/functions/communication/stream/) 中了解更多关于 Arduino Streams 的信息。
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. 在 `private` 部分添加以下字段：
+1. 将以下字段添加到 `private` 部分：
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    这定义了一个临时缓冲区，用于存储从闪存中读取的数据，以及用于存储当前读取位置、当前读取地址和闪存设备的字段。
+    此处定义了一个临时缓冲区，用于存储从闪存读取的数据；还定义了若干字段，用于存储读取缓冲区时的当前位置、要读取的闪存当前地址以及闪存设备。
 
-1. 在 `private` 部分添加以下方法：
+1. 在 `private` 部分中添加以下方法：
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@
     }
     ```
 
-    此代码从当前地址的闪存中读取数据并将其存储在缓冲区中。然后递增地址，以便下一次调用读取下一块内存。缓冲区的大小基于 `HTTPClient` 一次发送到 REST API 的最大块大小。
+    此代码从当前地址读取闪存中的数据，并将数据存储在缓冲区中。随后递增地址，以便下次调用时读取下一个内存块。缓冲区的大小根据 `HTTPClient` 一次发送到 REST API 的最大数据块大小来确定。
 
-    > 💁 擦除闪存必须使用粒度大小，而读取则不需要。
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. 在此类的 `public` 部分添加一个构造函数：
+1. 在此类的 `public` 部分中添加一个构造函数：
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@
     }
     ```
 
-    此构造函数设置所有字段以从闪存块的起始位置开始读取，并将第一块数据加载到缓冲区中。
+    此构造函数会设置所有字段，使其从闪存块的起始位置开始读取，并将第一个数据块加载到缓冲区中。
 
-1. 实现 `write` 方法。此流仅用于读取数据，因此此方法可以不执行任何操作并返回 0：
+1. 实现 `write` 方法。此流只会读取数据，因此该方法不执行任何操作并返回 0：
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@
     }
     ```
 
-1. 实现 `peek` 方法。此方法返回当前位置的数据而不移动流。多次调用 `peek` 将始终返回相同的数据，只要没有从流中读取数据。
+1. 实现 `peek` 方法。此方法会返回当前位置的数据，但不会推进流的位置。只要没有从流中读取数据，多次调用 `peek` 都会返回相同的数据。
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@
     }
     ```
 
-1. 实现 `available` 方法。此方法返回流中可以读取的字节数，如果流已完成则返回 -1。对于此类，最大可用字节数不会超过 HTTPClient 的块大小。当此流用于 HTTP 客户端时，它会调用此方法以查看有多少数据可用，然后请求该数量的数据以发送到 REST API。我们不希望每块数据超过 HTTP 客户端的块大小，因此如果可用数据超过块大小，则返回块大小；如果少于块大小，则返回实际可用数据。一旦所有数据都已流式传输，则返回 -1。
+1. 实现 `available` 函数。此函数返回可从流中读取的字节数；如果流已完成，则返回 -1。对于此类，可用数据的最大量不会超过 HTTPClient 的数据块大小。此流在 HTTP 客户端中使用时，客户端会调用此函数查看有多少数据可用，然后请求相应数量的数据并将其发送到 REST API。我们不希望每个数据块都超过 HTTP 客户端的数据块大小；如果可用数据超过该大小，就返回数据块大小；如果更少，则返回实际可用的数据。所有数据都已流式传输完毕后，返回 -1。
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@
     }
     ```
 
-1. 实现 `read` 方法以返回缓冲区中的下一个字节，并递增位置。如果位置超过缓冲区大小，则用闪存中的下一块数据填充缓冲区并重置位置。
+1. 实现 `read` 方法，以返回缓冲区中的下一个字节并递增位置。如果位置超出缓冲区大小，则用闪存中的下一个数据块填充缓冲区并重置位置。
 
     ```cpp
     virtual int read()
@@ -346,7 +346,7 @@
     }
     ```
 
-1. 在 `speech_to_text.h` 头文件中，为此新头文件添加 include 指令：
+1. 在 `speech_to_text.h` 头文件中，为此新头文件添加包含指令：
 
     ```cpp
     #include "flash_stream.h"
@@ -354,7 +354,7 @@
 
 ### 任务 - 将语音转换为文本
 
-1. 可以通过将音频发送到语音服务的 REST API 来将语音转换为文本。此 REST API 使用的证书与令牌发行者不同，因此在 `config.h` 头文件中添加以下代码以定义此证书：
+1. 可以通过 REST API 将音频发送到语音服务，从而将语音转换为文本。此 REST API 使用的证书与令牌颁发方不同，因此将以下代码添加到 `config.h` 头文件中以定义此证书：
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. 在此文件中添加一个常量，用于语音 URL（不包含位置）。稍后将与位置和语言结合以获取完整的 URL。
+1. 在此文件中添加一个常量，用于保存不包含位置的语音 URL。稍后会将其与位置和语言组合起来，以获取完整 URL。
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. 在 `speech_to_text.h` 头文件中，在 `SpeechToText` 类的 `private` 部分定义一个字段，用于使用语音证书的 WiFi 客户端：
+1. 在 `speech_to_text.h` 头文件中，在 `private` 部分的 `SpeechToText` 类中定义一个使用语音证书的 WiFi Client 字段：
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. 在 `init` 方法中，在此 WiFi 客户端上设置证书：
+1. 在 `init` 方法中，在此 WiFi Client 上设置证书：
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. 在 `SpeechToText` 类的 `public` 部分添加以下代码以定义一个方法，将语音转换为文本：
+1. 将以下代码添加到 `public` 部分的 `SpeechToText` 类中，以定义一个将语音转换为文本的方法：
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@
     }
     ```
 
-1. 在此方法中添加以下代码，以使用配置了语音证书的 WiFi 客户端创建 HTTP 客户端，并使用设置了位置和语言的语音 URL：
+1. 将以下代码添加到此方法中，以使用配置了语音证书的 WiFi 客户端创建 HTTP 客户端，并使用包含位置和语言的语音 URL：
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@
     httpClient.begin(_speech_client, url);
     ```
 
-1. 在连接上设置一些头信息：
+1. 需要为连接设置一些标头：
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    这设置了授权头信息，使用访问令牌；音频格式，使用采样率；并设置客户端期望结果为 JSON 格式。
+    此代码使用访问令牌设置授权标头，使用采样率设置音频格式，并将客户端预期的结果格式设置为 JSON。
 
-1. 在此之后，添加以下代码以发起 REST API 调用：
+1. 然后添加以下代码以发出 REST API 请求：
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,7 +452,7 @@
     Serial.println("Speech sent!");
     ```
 
-    这创建了一个 `FlashStream` 并使用它将数据流式传输到 REST API。
+    此处会创建一个 `FlashStream` 并使用它将数据流式传输到 REST API。
 
 1. 在此代码下方添加以下代码：
 
@@ -483,15 +483,15 @@
     }
     ```
 
-    此代码检查响应代码。
+    此代码会检查响应代码。
 
-    如果响应代码为 200（成功代码），则检索结果，从 JSON 解码，并将 `DisplayText` 属性设置到 `text` 变量中。此属性返回语音的文本版本。
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    如果响应代码为 401，则访问令牌已过期（这些令牌仅有效10分钟）。请求一个新的访问令牌，然后再次发起调用。
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    否则，将错误发送到串行监视器，并将 `text` 保留为空。
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. 在此方法的末尾添加以下代码以关闭 HTTP 客户端并返回文本：
+1. 在此方法末尾添加以下代码，以关闭 HTTP 客户端并返回文本：
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@
     return text;
     ```
 
-1. 在 `main.cpp` 中，在 `processAudio` 函数中调用此新的 `convertSpeechToText` 方法，然后将语音日志输出到串行监视器：
+1. 在 `main.cpp` 中，在 `convertSpeechToText` 函数中调用这个新的 `processAudio` 方法，然后将语音内容输出到串行监视器：
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. 构建此代码，将其上传到您的 Wio Terminal，并通过串行监视器进行测试。当您在串行监视器中看到 `Ready` 时，按下 C 按钮（左侧靠近电源开关的按钮），然后开始说话。将捕获4秒的音频，然后将其转换为文本。
+1. 构建此代码，将其上传到 Wio Terminal，并通过串行监视器进行测试。当你在串行监视器中看到 `Ready` 时，按下 C 按钮 (即左侧、离电源开关最近的那个按钮)，然后说话。系统会录制 4 秒钟的音频，然后将其转换为文本。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,9 +525,13 @@
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 您可以在 [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) 文件夹中找到此代码。
+> 💁 你可以在 [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) 文件夹中找到此代码。
 
-😀 您的语音转文本程序成功了！
+😀 你的语音转文本程序运行成功!
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。因使用本翻译而导致的任何误解或误读，我们概不负责。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

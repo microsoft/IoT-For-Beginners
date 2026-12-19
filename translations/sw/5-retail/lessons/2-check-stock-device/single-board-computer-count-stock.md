@@ -1,22 +1,22 @@
-# Hesabu hisa kutoka kwa kifaa chako cha IoT - Vifaa vya IoT vya Kijanja na Raspberry Pi
+# Hesabu bidhaa kutoka kwenye kifaa chako cha IoT - Vifaa vya IoT vya Mtandaoni na Raspberry Pi
 
-Mchanganyiko wa utabiri na masanduku yao ya mipaka unaweza kutumika kuhesabu hisa kwenye picha.
+Mchanganyiko wa utabiri na visanduku vyake vya mipaka unaweza kutumika kuhesabu bidhaa kwenye picha
 
-## Onyesha masanduku ya mipaka
+## Onyesha visanduku vya mipaka
 
-Kama hatua ya kusaidia kutatua matatizo, unaweza si tu kuchapisha masanduku ya mipaka, lakini pia kuyachora kwenye picha iliyohifadhiwa kwenye diski wakati picha ilipokamatwa.
+Kama hatua ya kusaidia utatuzi, unaweza si tu kuchapisha visanduku vya mipaka, bali pia kuvichora kwenye picha iliyohifadhiwa kwenye diski wakati picha iliponaswa.
 
-### Kazi - chapisha masanduku ya mipaka
+### Kazi - chapisha visanduku vya mipaka
 
-1. Hakikisha mradi wa `stock-counter` umefunguliwa kwenye VS Code, na mazingira halisi yamewashwa ikiwa unatumia kifaa cha IoT cha kijanja.
+1. Hakikisha kuwa `stock-counter` mradi umefunguliwa katika VS Code, na mazingira pepe yamewashwa ikiwa unatumia kifaa pepe cha IoT.
 
-1. Badilisha kauli ya `print` kwenye kitanzi cha `for` kuwa ifuatayo ili kuchapisha masanduku ya mipaka kwenye koni:
+1. Badilisha `print` kauli katika kitanzi cha `for` kuwa ifuatayo ili kuchapisha visanduku vya mipaka kwenye dashibodi:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Endesha programu na kamera ikielekezwa kwenye hisa kwenye rafu. Masanduku ya mipaka yatachapishwa kwenye koni, na maadili ya kushoto, juu, upana na urefu kutoka 0-1.
+1. Endesha programu huku kamera ikielekezwa kwenye baadhi ya bidhaa kwenye rafu. Visanduku vya mipaka vitachapishwa kwenye dashibodi, vikiwa na thamani za kushoto, juu, upana na urefu kutoka 0 hadi 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Kama hatua ya kusaidia kutatua matatizo, unaweza si tu kuchapisha masanduku ya m
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Kazi - chora masanduku ya mipaka kwenye picha
+### Kazi - chora visanduku vya mipaka kwenye picha
 
-1. Kifurushi cha Pip [Pillow](https://pypi.org/project/Pillow/) kinaweza kutumika kuchora kwenye picha. Sakinisha kwa amri ifuatayo:
+1. Kifurushi cha Pip [Pillow](https://pypi.org/project/Pillow/) kinaweza kutumika kuchora kwenye picha. Kisakinishe kwa kutumia amri ifuatayo:
 
     ```sh
     pip3 install pillow
     ```
 
-    Ikiwa unatumia kifaa cha IoT cha kijanja, hakikisha unaendesha hii kutoka ndani ya mazingira halisi yaliyoamilishwa.
+    Ikiwa unatumia kifaa pepe cha IoT, hakikisha unaendesha amri hii ukiwa ndani ya mazingira pepe yaliyoamilishwa.
 
-1. Ongeza kauli ifuatayo ya uingizaji mwanzoni mwa faili ya `app.py`:
+1. Ongeza kauli ifuatayo ya import juu ya `app.py` faili:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Hii inaingiza msimbo unaohitajika kuhariri picha.
+    Hii huleta msimbo unaohitajika kuhariri picha.
 
-1. Ongeza msimbo ufuatao mwishoni mwa faili ya `app.py`:
+1. Ongeza msimbo ufuatao mwishoni mwa `app.py` faili:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Kama hatua ya kusaidia kutatua matatizo, unaweza si tu kuchapisha masanduku ya m
         im.save('image.jpg')
     ```
 
-    Msimbo huu unafungua picha iliyohifadhiwa awali kwa ajili ya kuhariri. Kisha unapitia utabiri ukipata masanduku ya mipaka, na unakokotoa kuratibu ya chini kulia ukitumia maadili ya masanduku ya mipaka kutoka 0-1. Haya yanabadilishwa kuwa kuratibu za picha kwa kuzidisha na kipimo husika cha picha. Kwa mfano, ikiwa thamani ya kushoto ilikuwa 0.5 kwenye picha yenye upana wa pikseli 600, hii ingebadilishwa kuwa 300 (0.5 x 600 = 300).
+    Msimbo huu hufungua picha iliyohifadhiwa awali ili kuihariri. Kisha huzunguka utabiri, kupata visanduku vya mipaka, na kukokotoa koordinati ya kona ya chini kulia kwa kutumia thamani za kisanduku cha mipaka kutoka 0 hadi 1. Kisha hizi hubadilishwa kuwa koordinati za picha kwa kuzidisha kwa kipimo husika cha picha. Kwa mfano, ikiwa thamani ya kushoto ilikuwa 0.5 kwenye picha yenye upana wa pikseli 600, ingebadilishwa kuwa 300 (0.5 x 600 = 300).
 
-    Kila sanduku la mipaka linachorwa kwenye picha kwa kutumia mstari mwekundu. Hatimaye picha iliyohaririwa inahifadhiwa, ikifunika picha ya awali.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Endesha programu na kamera ikielekezwa kwenye hisa kwenye rafu. Utaona faili ya `image.jpg` kwenye kivinjari cha VS Code, na utaweza kuichagua ili kuona masanduku ya mipaka.
+1. Endesha programu huku kamera ikielekezwa kwenye baadhi ya bidhaa kwenye rafu. Utaona faili ya `image.jpg` kwenye kichunguzi cha VS Code, na utaweza kuichagua ili kuona visanduku vya mipaka.
 
-    ![Mikebe 4 ya tomato paste na masanduku ya mipaka kuzunguka kila moja](../../../../../translated_images/sw/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![Makopo 4 ya rojo ya nyanya, kila kopo likiwa na kisanduku chake cha mipaka](../../../../../translated_images/sw/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Hesabu hisa
+## Hesabu bidhaa
 
-Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ikiwa mgongano huu ungekuwa mkubwa zaidi, basi masanduku ya mipaka yanaweza kuonyesha kitu kimoja. Ili kuhesabu vitu kwa usahihi, unahitaji kupuuza masanduku yenye mgongano mkubwa.
+Katika picha iliyoonyeshwa hapo juu, visanduku vya mipaka vina mwingiliano mdogo. Ikiwa mwingiliano huu ungekuwa mkubwa zaidi, visanduku hivyo vinaweza kuashiria kitu kilekile. Ili kuhesabu vitu kwa usahihi, unahitaji kupuuza visanduku vyenye mwingiliano mkubwa.
 
-### Kazi - hesabu hisa ukipuuza mgongano
+### Kazi - hesabu bidhaa huku ukipuuza mwingiliano
 
-1. Kifurushi cha Pip [Shapely](https://pypi.org/project/Shapely/) kinaweza kutumika kukokotoa mgongano. Ikiwa unatumia Raspberry Pi, utahitaji kusakinisha tegemezi la maktaba kwanza:
+1. Kifurushi cha Pip [Shapely](https://pypi.org/project/Shapely/) kinaweza kutumika kukokotoa sehemu ya makutano. Ikiwa unatumia Raspberry Pi, utahitaji kusakinisha kwanza utegemezi wa maktaba:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Sakinisha kifurushi cha Shapely cha Pip:
+1. Sakinisha kifurushi cha Pip cha Shapely:
 
     ```sh
     pip3 install shapely
     ```
 
-    Ikiwa unatumia kifaa cha IoT cha kijanja, hakikisha unaendesha hii kutoka ndani ya mazingira halisi yaliyoamilishwa.
+    Ikiwa unatumia kifaa pepe cha IoT, hakikisha unaendesha amri hii ukiwa ndani ya mazingira pepe yaliyoamilishwa.
 
-1. Ongeza kauli ifuatayo ya uingizaji mwanzoni mwa faili ya `app.py`:
+1. Ongeza kauli ifuatayo ya import juu ya `app.py` faili:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Hii inaingiza msimbo unaohitajika kuunda poligoni ili kukokotoa mgongano.
+    Hii huleta msimbo unaohitajika kuunda poligoni za kukokotoa mwingiliano.
 
-1. Juu ya msimbo unaochora masanduku ya mipaka, ongeza msimbo ufuatao:
+1. Juu ya msimbo unaochora visanduku vya mipaka, ongeza msimbo ufuatao:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Hii inafafanua asilimia ya mgongano inayoruhusiwa kabla ya masanduku ya mipaka kuchukuliwa kuwa kitu kimoja. 0.20 inafafanua mgongano wa 20%.
+    Hii hufafanua asilimia ya mwingiliano inayoruhusiwa kabla ya visanduku vya mipaka kuchukuliwa kuwa vinaashiria kitu kilekile. 0.20 inafafanua mwingiliano wa 20%.
 
-1. Ili kukokotoa mgongano kwa kutumia Shapely, masanduku ya mipaka yanahitaji kubadilishwa kuwa poligoni za Shapely. Ongeza kazi ifuatayo kufanya hivyo:
+1. Ili kukokotoa mwingiliano kwa kutumia Shapely, visanduku vya mipaka vinahitaji kubadilishwa kuwa poligoni za Shapely. Ongeza kazi ifuatayo ili kufanya hivyo:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Hii inaunda poligoni kwa kutumia sanduku la mipaka la utabiri.
+    Hii huunda poligoni kwa kutumia kisanduku cha mipaka cha utabiri.
 
-1. Mantiki ya kuondoa vitu vinavyogongana inahusisha kulinganisha masanduku yote ya mipaka na ikiwa jozi yoyote ya utabiri ina masanduku ya mipaka yanayogongana zaidi ya kizingiti, futa moja ya utabiri. Ili kulinganisha utabiri wote, unalinganisha utabiri wa 1 na 2, 3, 4, nk., kisha 2 na 3, 4, nk. Msimbo ufuatao unafanya hivi:
+1. Mantiki ya kuondoa vitu vinavyoingiliana inahusisha kulinganisha visanduku vyote vya mipaka na, ikiwa jozi yoyote ya utabiri ina visanduku vya mipaka vinavyoingiliana zaidi ya kizingiti, kufuta mmoja wa utabiri huo. Ili kulinganisha utabiri wote, unalinganisha utabiri wa 1 na wa 2, 3, 4, n.k., kisha wa 2 na wa 3, 4, n.k. Msimbo ufuatao hufanya hivi:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Mgongano unakokotolewa kwa kutumia njia ya Shapely `Polygon.intersection` inayorejesha poligoni yenye mgongano. Eneo linakokotolewa kutoka kwa poligoni hii. Kizingiti cha mgongano si thamani kamili, bali kinahitaji kuwa asilimia ya sanduku la mipaka, hivyo sanduku la mipaka dogo zaidi linapatikana, na kizingiti cha mgongano kinatumika kukokotoa eneo ambalo mgongano hauwezi kuzidi asilimia ya kizingiti cha mgongano cha sanduku dogo zaidi. Ikiwa mgongano unazidi hili, utabiri unawekwa alama ya kufutwa.
+    Mwingiliano hukokotolewa kwa kutumia mbinu ya `Polygon.intersection` ya Shapely, ambayo hurejesha poligoni yenye mwingiliano. Kisha eneo hukokotolewa kutoka kwenye poligoni hii. Kizingiti hiki cha mwingiliano si thamani kamili, bali kinahitaji kuwa asilimia ya kisanduku cha mipaka. Kwa hiyo, kisanduku kidogo zaidi cha mipaka hupatikana, na kizingiti cha mwingiliano hutumika kukokotoa eneo ambalo mwingiliano unaweza kuwa nalo bila kuzidi asilimia ya kizingiti cha mwingiliano cha kisanduku hicho kidogo zaidi cha mipaka. Mwingiliano ukizidi kiwango hiki, utabiri huwekewa alama ya kufutwa.
 
-    Mara utabiri unapowekwa alama ya kufutwa hauhitaji kuchunguzwa tena, hivyo kitanzi cha ndani kinavunjika ili kuchunguza utabiri unaofuata. Huwezi kufuta vitu kutoka kwenye orodha wakati unazunguka kupitia orodha hiyo, hivyo masanduku ya mipaka yanayogongana zaidi ya kizingiti yanaongezwa kwenye orodha ya `to_delete`, kisha kufutwa mwishoni.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Hatimaye idadi ya hisa inachapishwa kwenye koni. Hii inaweza kisha kutumwa kwa huduma ya IoT ili kutoa tahadhari ikiwa viwango vya hisa viko chini. Msimbo huu wote uko kabla ya masanduku ya mipaka kuchorwa, hivyo utaona utabiri wa hisa bila migongano kwenye picha zinazozalishwa.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Hii ni njia rahisi sana ya kuondoa migongano, kwa kufuta tu moja ya jozi inayogongana. Kwa msimbo wa uzalishaji, ungetaka kuweka mantiki zaidi hapa, kama vile kuzingatia migongano kati ya vitu vingi, au ikiwa sanduku moja la mipaka limejumuishwa na jingine.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Endesha programu na kamera ikielekezwa kwenye hisa kwenye rafu. Matokeo yataonyesha idadi ya masanduku ya mipaka bila migongano inayozidi kizingiti. Jaribu kurekebisha thamani ya `overlap_threshold` ili kuona utabiri ukipuuzwa.
+1. Endesha programu huku kamera ikielekezwa kwenye baadhi ya bidhaa kwenye rafu. Matokeo yataonyesha idadi ya visanduku vya mipaka visivyo na mwingiliano unaozidi kizingiti. Jaribu kurekebisha thamani ya `overlap_threshold` ili kuona utabiri ukipuuzwa.
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) au [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [msimbo-hesabu/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) au [msimbo-hesabu/kifaa-pepe-cha-iot](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Programu yako ya kuhesabu hisa imefanikiwa!
+😀 Programu yako ya kuhesabu bidhaa imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

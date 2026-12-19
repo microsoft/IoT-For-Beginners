@@ -1,22 +1,24 @@
-# Uuri sensoreid ja aktuaatoreid
+# Andurite ja täiturseadmete uurimine
 
 ## Juhised
 
-See õppetund käsitles sensoreid ja aktuaatoreid. Uuri ja kirjelda ühte sensorit ja ühte aktuaatorit, mida saab kasutada IoT arenduskomplektiga, sealhulgas:
+Selles tunnis käsitleti andureid ja täiturseadmeid. Uuri üht andurit ja üht täiturseadet, mida saab kasutada IoT arenduskomplektiga, ning kirjelda neid, käsitledes järgmist:
 
 * Mida see teeb
-* Millist elektroonikat/riistvara see sisaldab
-* Kas see on analoog- või digitaalseade
+* Elektroonika/sees kasutatav riistvara
+* Kas see on analoog- või digitaalandur
 * Millised on sisendite või mõõtmiste ühikud ja vahemik
 
-## Hindamiskriteeriumid
+## Hindamisrubriik
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-| Sensori kirjeldus | Sensor on kirjeldatud, sisaldades üksikasju kõigi nelja ülaltoodud punkti kohta. | Sensor on kirjeldatud, kuid sisaldab ainult 2-3 ülaltoodud punkti. | Sensor on kirjeldatud, kuid sisaldab ainult 1 ülaltoodud punkti. |
-| Aktuaatori kirjeldus | Aktuaator on kirjeldatud, sisaldades üksikasju kõigi nelja ülaltoodud punkti kohta. | Aktuaator on kirjeldatud, kuid sisaldab ainult 2-3 ülaltoodud punkti. | Aktuaator on kirjeldatud, kuid sisaldab ainult 1 ülaltoodud punkti. |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Anduri kirjeldus | Kirjeldas andurit, esitades üksikasjad kõigi nelja eespool loetletud jaotise kohta. | Kirjeldas andurit, kuid suutis esitada vaid 2–3 eespool loetletud jaotist. | Kirjeldas andurit, kuid suutis esitada vaid ühe eespool loetletud jaotise. |
+| Täiturseadme kirjeldus | Kirjeldas täiturseadet, esitades üksikasjad kõigi nelja eespool loetletud jaotise kohta. | Kirjeldas täiturseadet, kuid suutis esitada vaid 2–3 eespool loetletud jaotist. | Kirjeldas täiturseadet, kuid suutis esitada vaid ühe eespool loetletud jaotise. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Rozpoznávání řeči pomocí IoT zařízení
+# Rozpoznávání řeči pomocí zařízení IoT
 
-![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-21.e34de51354d6606f.webp)
+![Přehled této lekce ve formě sketchnotu](../../../../../translated_images/cs/lesson-21.e34de51354d6606f.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnot vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte větší verzi.
 
-Toto video poskytuje přehled služby Azure Speech, která bude pokryta v této lekci:
+Toto video nabízí přehled služby Azure Speech, které se budeme v této lekci věnovat:
 
-[![Jak začít používat svůj Cognitive Services Speech zdroj z YouTube kanálu Microsoft Azure](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
+[![Jak začít používat prostředek Speech ve službě Cognitive Services z kanálu Microsoft Azure na YouTube](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
 
-> 🎥 Klikněte na obrázek výše pro zhlédnutí videa
+> 🎥 Kliknutím na obrázek výše přehrajete video
 
 ## Kvíz před lekcí
 
@@ -16,158 +16,160 @@ Toto video poskytuje přehled služby Azure Speech, která bude pokryta v této 
 
 ## Úvod
 
-„Alexo, nastav časovač na 12 minut.“
+'Alexo, nastav časovač na 12 minut'
 
-„Alexo, jaký je stav časovače?“
+'Alexo, jaký je stav časovače?'
 
-„Alexo, nastav časovač na 8 minut s názvem napařit brokolici.“
+'Alexo, nastav časovač na 8 minut s názvem brokolice v páře'
 
-Chytrá zařízení se stávají stále běžnějšími. Nejen jako chytré reproduktory, jako jsou HomePods, Echos a Google Homes, ale také jako součást našich telefonů, hodinek, světel nebo termostatů.
+Chytrá zařízení jsou stále rozšířenější. Nenajdeme je jen v podobě chytrých reproduktorů, jako jsou HomePody, Echo a Google Home, ale také v našich telefonech a hodinkách, a dokonce i ve svítidlech a termostatech.
 
-> 💁 Mám doma alespoň 19 zařízení s hlasovými asistenty, a to jsou jen ta, o kterých vím!
+> 💁 Doma mám alespoň 19 zařízení s hlasovými asistenty, a to počítám jen ta, o kterých vím!
 
-Hlasové ovládání zvyšuje přístupnost tím, že umožňuje lidem s omezenou pohyblivostí interagovat se zařízeními. Ať už jde o trvalé postižení, jako je narození bez rukou, dočasné postižení, například zlomené ruce, nebo situace, kdy máte plné ruce nákupů nebo malých dětí, možnost ovládat domácnost hlasem místo rukama otevírá svět nových možností. Křik „Hej Siri, zavři garážová vrata“ při přebalování dítěte a uklidňování neposedného batolete může být malým, ale účinným zlepšením života.
+Ovládání hlasem zvyšuje přístupnost, protože lidem s omezenou pohyblivostí umožňuje komunikovat se zařízeními. Ať už jde o trvalé postižení, například vrozenou absenci paží, nebo o dočasné postižení, jako jsou zlomené ruce, případně když máte plné ruce nákupu či malých dětí, možnost ovládat domácnost hlasem místo rukama otevírá nové možnosti. Zakřičet „Hej Siri, zavři garážová vrata“ při přebalování miminka a zvládání neposedného batolete může život trochu, ale účinně zpříjemnit.
 
-Jedním z nejoblíbenějších využití hlasových asistentů je nastavování časovačů, zejména kuchyňských. Možnost nastavit více časovačů pouze hlasem je velkou pomocí v kuchyni – není třeba přerušovat hnětení těsta, míchání polévky nebo čištění rukou od náplně na knedlíky, abyste použili fyzický časovač.
+Jedním z oblíbenějších způsobů využití hlasových asistentů je nastavování časovačů, zejména těch kuchyňských. Možnost nastavit hlasem více časovačů je v kuchyni velmi užitečná – nemusíte přestat hníst těsto, míchat polévku ani si čistit ruce od náplně do knedlíků, abyste mohli použít klasický časovač.
 
-V této lekci se naučíte, jak integrovat rozpoznávání hlasu do IoT zařízení. Naučíte se o mikrofonech jako senzorech, jak zachytit zvuk z mikrofonu připojeného k IoT zařízení a jak použít AI k převodu slyšeného na text. V průběhu tohoto projektu vytvoříte chytrý kuchyňský časovač, který bude schopný nastavit časovače pomocí hlasu v několika jazycích.
+V této lekci se naučíte přidat rozpoznávání řeči do zařízení IoT. Dozvíte se o mikrofonech jako senzorech, o tom, jak zachytit zvuk z mikrofonu připojeného k zařízení IoT, a jak pomocí umělé inteligence převést slyšené zvuky na text. Ve zbytku tohoto projektu vytvoříte chytrý kuchyňský časovač, který dokáže nastavovat časovače hlasem a v několika jazycích.
 
-V této lekci se zaměříme na:
+V této lekci se budeme věnovat:
 
-* [Mikrofony](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Zachycení zvuku z vašeho IoT zařízení](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Převod řeči na text](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Konverze řeči na text](../../../../../6-consumer/lessons/1-speech-recognition)
+* [Mikrofony](#microphones)
+* [Zachytávání zvuku ze zařízení IoT](#capture-audio-from-your-iot-device)
+* [Převod řeči na text](#speech-to-text)
+* [Převod řeči na text](#convert-speech-to-text)
 
 ## Mikrofony
 
-Mikrofony jsou analogové senzory, které převádějí zvukové vlny na elektrické signály. Vibrace ve vzduchu způsobují drobné pohyby komponent mikrofonu, což vede k malým změnám elektrických signálů. Tyto změny jsou následně zesíleny, aby vytvořily elektrický výstup.
+Mikrofony jsou analogové senzory, které převádějí zvukové vlny na elektrické signály. Vibrace ve vzduchu způsobují nepatrný pohyb součástí mikrofonu, což vede k drobným změnám elektrických signálů. Tyto změny se následně zesílí a vytvoří elektrický výstup.
 
 ### Typy mikrofonů
 
-Mikrofony existují v různých typech:
+Existuje několik různých typů mikrofonů:
 
-* Dynamické – Dynamické mikrofony mají magnet připojený k pohyblivé membráně, která se pohybuje v cívce drátu a vytváří elektrický proud. To je opak většiny reproduktorů, které používají elektrický proud k pohybu magnetu v cívce drátu, čímž pohybují membránou a vytvářejí zvuk. To znamená, že reproduktory mohou být použity jako dynamické mikrofony a dynamické mikrofony jako reproduktory. V zařízeních, jako jsou interkomy, kde uživatel buď poslouchá, nebo mluví, ale ne obojí, může jedno zařízení fungovat jako reproduktor i mikrofon.
+* Dynamické – Dynamické mikrofony mají magnet připevněný k pohyblivé membráně, která se pohybuje uvnitř cívky a vytváří elektrický proud. Funguje to opačně než u většiny reproduktorů, kde elektrický proud pohybuje magnetem v cívce a ten zase membránou, která vytváří zvuk. Reproduktory tedy lze použít jako dynamické mikrofony a dynamické mikrofony jako reproduktory. V zařízeních, jako jsou interkomy, kde uživatel buď poslouchá, nebo mluví, ale nedělá obojí současně, může jedno zařízení fungovat jako reproduktor i mikrofon.
 
-    Dynamické mikrofony nepotřebují k práci napájení, elektrický signál je vytvářen výhradně mikrofonem.
+    Dynamické mikrofony ke svému fungování nepotřebují napájení; elektrický signál vzniká přímo v mikrofonu.
 
-    ![Patti Smith zpívající do mikrofonu Shure SM58 (dynamický typ kardioid)](../../../../../translated_images/cs/dynamic-mic.8babac890a2d80df.webp)
+    ![Patti Smith zpívá do mikrofonu Shure SM58 (dynamický kardioidní) mikrofon](../../../../../translated_images/cs/dynamic-mic.8babac890a2d80df.webp)
 
-* Páskové – Páskové mikrofony jsou podobné dynamickým mikrofonům, ale místo membrány mají kovovou pásku. Tato páska se pohybuje v magnetickém poli a generuje elektrický proud. Stejně jako dynamické mikrofony, páskové mikrofony nepotřebují napájení.
+* Páskové – Páskové mikrofony se podobají dynamickým mikrofonům, ale místo membrány mají kovový pásek. Tento pásek se pohybuje v magnetickém poli a vytváří elektrický proud. Stejně jako dynamické mikrofony nepotřebují ani páskové mikrofony ke svému fungování napájení.
 
-    ![Edmund Lowe, americký herec, stojící u rozhlasového mikrofonu (označeného jako (NBC) Blue Network), držící scénář, 1942](../../../../../translated_images/cs/ribbon-mic.eacc8e092c7441ca.webp)
+    ![Americký herec Edmund Lowe stojí u rozhlasového mikrofonu (označený jako (NBC) Blue Network), drží scénář, 1942](../../../../../translated_images/cs/ribbon-mic.eacc8e092c7441ca.webp)
 
-* Kondenzátorové – Kondenzátorové mikrofony mají tenkou kovovou membránu a pevnou kovovou zadní desku. Elektrický proud je aplikován na obě tyto části a jak membrána vibruje, statický náboj mezi deskami se mění a generuje signál. Kondenzátorové mikrofony potřebují napájení – nazývané *Phantom power*.
+* Kondenzátorové – Kondenzátorové mikrofony mají tenkou kovovou membránu a pevnou kovovou zadní desku. Na obě se přivádí elektrický náboj, a když membrána vibruje, mění se statický náboj mezi deskami a vzniká signál. Kondenzátorové mikrofony potřebují ke svému fungování napájení, kterému se říká *fantomové napájení*.
 
-    ![C451B malomembránový kondenzátorový mikrofon od AKG Acoustics](../../../../../translated_images/cs/condenser-mic.6f6ed5b76ca19e0e.webp)
+    ![Kondenzátorový mikrofon AKG Acoustics C451B s malou membránou](../../../../../translated_images/cs/condenser-mic.6f6ed5b76ca19e0e.webp)
 
-* MEMS – Mikroelektromechanické systémy mikrofonů, nebo MEMS, jsou mikrofony na čipu. Mají tlakově citlivou membránu vyrytou na křemíkovém čipu a fungují podobně jako kondenzátorové mikrofony. Tyto mikrofony mohou být velmi malé a integrované do obvodů.
+* MEMS – Mikrofony MEMS (mikroelektromechanické systémy) jsou mikrofony na čipu. Mají membránu citlivou na tlak, vyrytou do křemíkového čipu, a fungují podobně jako kondenzátorový mikrofon. Tyto mikrofony mohou být velmi malé a lze je integrovat do obvodů.
 
-    ![MEMS mikrofon na obvodové desce](../../../../../translated_images/cs/mems-microphone.80574019e1f5e4d9.webp)
+    ![Mikrofon MEMS na desce plošných spojů](../../../../../translated_images/cs/mems-microphone.80574019e1f5e4d9.webp)
 
-    Na obrázku výše je čip označený **LEFT**, což je MEMS mikrofon s malou membránou o šířce méně než milimetr.
+    Na obrázku výše je čip označený jako **LEFT** mikrofon MEMS s miniaturní membránou širokou méně než milimetr.
 
-✅ Udělejte si průzkum: Jaké mikrofony máte kolem sebe – buď ve svém počítači, telefonu, náhlavní soupravě nebo jiných zařízeních? Jaké typy mikrofonů to jsou?
+✅ Proveďte průzkum: Jaké mikrofony máte kolem sebe – v počítači, telefonu, náhlavní soupravě nebo jiných zařízeních? O jaký typ mikrofonů jde?
 
 ### Digitální zvuk
 
-Zvuk je analogový signál nesoucí velmi jemné informace. Aby byl tento signál převeden na digitální, musí být vzorkován tisícekrát za sekundu.
+Zvuk je analogový signál nesoucí velmi podrobné informace. Aby bylo možné tento signál převést na digitální, je třeba zvuk tisíckrát za sekundu vzorkovat.
 
-> 🎓 Vzorkování je proces převodu zvukového signálu na digitální hodnotu, která reprezentuje signál v daném okamžiku.
+> 🎓 Vzorkování je převod zvukového signálu na digitální hodnotu, která vyjadřuje signál v daném okamžiku.
 
-![Graf zobrazující signál s diskrétními body v pevných intervalech](../../../../../translated_images/cs/sampling.6f4fadb3f2d9dfe7.webp)
+![Čárový graf signálu se samostatnými body v pravidelných intervalech](../../../../../translated_images/cs/sampling.6f4fadb3f2d9dfe7.webp)
 
-Digitální zvuk je vzorkován pomocí Pulzní kódové modulace (PCM). PCM zahrnuje čtení napětí signálu a výběr nejbližší diskrétní hodnoty k tomuto napětí pomocí definované velikosti.
+Digitální zvuk se vzorkuje pomocí pulzně kódové modulace neboli PCM. PCM spočívá v odečtení napětí signálu a výběru nejbližší diskrétní hodnoty, která odpovídá tomuto napětí, podle předem určené velikosti.
 
-> 💁 PCM si můžete představit jako senzorovou verzi Pulzní šířkové modulace (PWM). PWM bylo pokryto v [lekci 3 projektu pro začátečníky](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation). PCM převádí analogový signál na digitální, PWM převádí digitální signál na analogový.
+> 💁 PCM si můžete představit jako obdobu pulzně šířkové modulace (PWM) pro senzory (O PWM jsme se učili už v [lekci 3 projektu Začínáme](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM převádí analogový signál na digitální, zatímco PWM převádí digitální signál na analogový.
 
-Například většina streamovacích hudebních služeb nabízí 16bitový nebo 24bitový zvuk. To znamená, že převádějí napětí na hodnotu, která se vejde do 16bitového nebo 24bitového celého čísla. 16bitový zvuk se vejde do rozsahu -32,768 až 32,767, 24bitový do rozsahu −8,388,608 až 8,388,607. Čím více bitů, tím blíže je vzorek tomu, co naše uši skutečně slyší.
+Většina streamovacích hudebních služeb například nabízí 16bitový nebo 24bitový zvuk. To znamená, že napětí převádějí na hodnotu, která se vejde do 16bitového nebo 24bitového celého čísla. U 16bitového zvuku se hodnota vejde do rozsahu od −32 768 do 32 767, u 24bitového zvuku do rozsahu od −8 388 608 do 8 388 607. Čím více bitů, tím blíže je vzorek tomu, co skutečně slyšíme.
 
-> 💁 Možná jste slyšeli o 8bitovém zvuku, často označovaném jako LoFi. Jedná se o zvuk vzorkovaný pouze pomocí 8 bitů, tedy -128 až 127. První počítačový zvuk byl omezen na 8 bitů kvůli hardwarovým omezením, takže se často objevuje v retro hrách.
+> 💁 Možná jste slyšeli o 8bitovém zvuku, často označovaném jako LoFi. Jde o zvuk vzorkovaný pouze pomocí 8 bitů, tedy v rozsahu od −128 do 127. První počítačový zvuk byl kvůli omezením hardwaru omezen na 8 bitů, proto se s ním často setkáte v retro hrách.
 
-Tyto vzorky jsou pořizovány tisícekrát za sekundu pomocí dobře definovaných vzorkovacích frekvencí měřených v kHz (tisíce čtení za sekundu). Streamovací hudební služby používají 48 kHz pro většinu zvuku, ale některé „bezztrátové“ zvuky používají až 96 kHz nebo dokonce 192 kHz. Čím vyšší vzorkovací frekvence, tím blíže originálu bude zvuk, až do určitého bodu. Existuje debata, zda lidé dokážou rozlišit rozdíl nad 48 kHz.
+Tyto vzorky se pořizují tisíckrát za sekundu při přesně stanovených vzorkovacích frekvencích měřených v kHz (tisíce odečtů za sekundu). Streamovací hudební služby používají u většiny zvuku frekvenci 48 kHz, ale některé bezztrátové formáty zvuku používají až 96 kHz, nebo dokonce 192 kHz. Čím vyšší je vzorkovací frekvence, tím více se zvuk blíží originálu – ovšem jen do určité míry. Vedou se spory o to, zda lidé poznají rozdíl při frekvencích vyšších než 48 kHz.
 
-✅ Udělejte si průzkum: Pokud používáte streamovací hudební službu, jakou vzorkovací frekvenci a velikost používá? Pokud používáte CD, jaká je vzorkovací frekvence a velikost zvuku na CD?
+✅ Proveďte průzkum: Pokud používáte streamovací hudební službu, jakou vzorkovací frekvenci a bitovou hloubku používá? Pokud používáte CD, jaká je vzorkovací frekvence a bitová hloubka zvuku na CD?
 
-Existuje řada různých formátů pro zvuková data. Pravděpodobně jste slyšeli o souborech mp3 – zvukových datech, která jsou komprimována, aby byla menší, aniž by ztratila kvalitu. Nezkomprimovaný zvuk je často uložen jako soubor WAV – jedná se o soubor s 44 bajty hlavičkových informací, následovaný surovými zvukovými daty. Hlavička obsahuje informace, jako je vzorkovací frekvence (například 16000 pro 16 kHz) a velikost vzorku (16 pro 16 bitů) a počet kanálů. Po hlavičce obsahuje soubor WAV surová zvuková data.
+Existuje řada různých formátů zvukových dat. Pravděpodobně znáte soubory mp3 – jde o zvuková data komprimovaná tak, aby zabrala méně místa, aniž by se ztratila kvalita. Nezkomprimovaný zvuk se často ukládá do souboru WAV – ten obsahuje 44 bajtů informací v hlavičce, za nimiž následují nezpracovaná zvuková data. Hlavička obsahuje například informace o vzorkovací frekvenci (například 16000 pro 16 kHz) a velikosti vzorku (16 pro 16bitový zvuk)i počtu kanálů. Za hlavičkou obsahuje soubor WAV nezpracovaná zvuková data.
 
-> 🎓 Kanály označují, kolik různých zvukových proudů tvoří zvuk. Například pro stereo zvuk s levým a pravým kanálem by byly 2 kanály. Pro 7.1 prostorový zvuk pro domácí kino by to bylo 8.
+> 🎓 Počet kanálů udává, kolik různých zvukových proudů tvoří zvuk. Například stereo zvuk s levým a pravým kanálem má 2 kanály. Systém prostorového zvuku 7.1 pro domácí kino má 8 kanálů.
 
 ### Velikost zvukových dat
 
-Zvuková data jsou relativně velká. Například zachycení nekomprimovaného 16bitového zvuku při 16 kHz (dostatečná kvalita pro použití s modelem převodu řeči na text) zabere 32 KB dat na každou sekundu zvuku:
+Zvuková data jsou poměrně objemná. Například záznam nezkomprimovaného 16bitového zvuku při frekvenci 16 kHz (což je dostatečná frekvence pro použití s modelem převodu řeči na text)zabere 32 kB dat za každou sekundu zvuku:
 
-* 16 bitů znamená 2 bajty na vzorek (1 bajt je 8 bitů).
-* 16 kHz je 16 000 vzorků za sekundu.
-* 16 000 x 2 bajty = 32 000 bajtů za sekundu.
+* 16 bitů znamená 2 bajty na vzorek (1 bajt má 8 bitů).
+* 16 kHz znamená 16 000 vzorků za sekundu.
+* 16 000 × 2 bajty = 32 000 bajtů za sekundu.
 
-To se může zdát jako malé množství dat, ale pokud používáte mikrokontrolér s omezenou pamětí, může to být hodně. Například Wio Terminal má 192 KB paměti, která musí uchovávat programový kód a proměnné. I kdyby byl váš programový kód velmi malý, nemohli byste zachytit více než 5 sekund zvuku.
+To se může zdát jako malé množství dat, ale pokud používáte mikrokontrolér s omezenou pamětí, může jít o velký objem. Například Wio Terminal má 192 kB paměti, do které se musí vejít také programový kód a proměnné. I kdyby byl váš programový kód nepatrný, nedokázali byste zachytit více než 5 sekund zvuku.
 
-Mikrokontroléry mohou přistupovat k dalšímu úložišti, jako jsou SD karty nebo flash paměť. Při vytváření IoT zařízení, které zachycuje zvuk, budete muset zajistit nejen to, že máte další úložiště, ale také že váš kód zapisuje zachycený zvuk z mikrofonu přímo do tohoto úložiště. Při odesílání do cloudu byste měli streamovat zvuk z úložiště do webového požadavku. Tím se vyhnete vyčerpání paměti tím, že byste se snažili držet celý blok zvukových dat v paměti najednou.
+Mikrokontroléry mohou využívat další úložiště, například karty SD nebo flash paměť. Při vytváření zařízení IoT, které zachytává zvuk, musíte zajistit nejen dostupnost dalšího úložiště, ale také to, aby váš kód zapisoval zvuk zachycený mikrofonem přímo do tohoto úložiště. Při odesílání do cloudu pak streamujte data z úložiště do webového požadavku. Vyhnete se tak nedostatku paměti, který by nastal při pokusu uchovávat celý blok zvukových dat najednou v paměti.
 
-## Zachycení zvuku z vašeho IoT zařízení
+## Zachytávání zvuku ze zařízení IoT
 
-Vaše IoT zařízení může být připojeno k mikrofonu pro zachycení zvuku, připraveného k převodu na text. Může být také připojeno k reproduktorům pro výstup zvuku. V pozdějších lekcích bude toto využito k poskytování zvukové zpětné vazby, ale je užitečné nastavit reproduktory nyní, abyste mohli otestovat mikrofon.
+Zařízení IoT můžete připojit k mikrofonu a zachytávat zvuk připravený k převodu na text. Připojit k němu můžete také reproduktory pro přehrávání zvuku. V pozdějších lekcích je využijete k poskytování zvukové zpětné vazby, ale reproduktory je užitečné zapojit už nyní, abyste mohli otestovat mikrofon.
 
 ### Úkol – konfigurace mikrofonu a reproduktorů
 
-Projděte si příslušný návod k nastavení mikrofonu a reproduktorů pro vaše IoT zařízení:
+Podle příslušného návodu nakonfigurujte mikrofon a reproduktory pro své zařízení IoT:
 
 * [Arduino – Wio Terminal](wio-terminal-microphone.md)
 * [Jednodeskový počítač – Raspberry Pi](pi-microphone.md)
-* [Jednodeskový počítač – Virtuální zařízení](virtual-device-microphone.md)
+* [Jednodeskový počítač – virtuální zařízení](virtual-device-microphone.md)
 
-### Úkol – zachycení zvuku
+### Úkol – zachytávání zvuku
 
-Projděte si příslušný návod k zachycení zvuku na vašem IoT zařízení:
+Podle příslušného návodu zachyťte zvuk pomocí svého zařízení IoT:
 
 * [Arduino – Wio Terminal](wio-terminal-audio.md)
 * [Jednodeskový počítač – Raspberry Pi](pi-audio.md)
-* [Jednodeskový počítač – Virtuální zařízení](virtual-device-audio.md)
+* [Jednodeskový počítač – virtuální zařízení](virtual-device-audio.md)
 
 ## Převod řeči na text
 
-Převod řeči na text, nebo rozpoznávání řeči, zahrnuje použití AI k převodu slov v zvukovém signálu na text.
+Převod řeči na text neboli rozpoznávání řeči využívá umělou inteligenci k převodu slov ve zvukovém signálu na text.
 
 ### Modely rozpoznávání řeči
 
-Pro převod řeči na text jsou vzorky zvukového signálu seskupeny a předány do modelu strojového učení založeného na Recurrent Neural Network (RNN). Jedná se o typ modelu strojového učení, který může použít předchozí data k rozhodnutí o příchozích datech. Například RNN může detekovat jeden blok zvukových vzorků jako zvuk „Hel“ a když obdrží další, který považuje za zvuk „lo“, může to spojit s předchozím zvukem, zjistit, že „Hello“ je platné slovo, a vybrat ho jako výsledek.
+Při převodu řeči na text se vzorky zvukového signálu seskupí a předají modelu strojového učení založenému na rekurentní neuronové síti (RNN). Jde o typ modelu strojového učení, který dokáže využít předchozí data k rozhodování o příchozích datech. RNN může například určit, že jeden blok zvukových vzorků odpovídá zvuku „Hel“. Když obdrží další blok, který vyhodnotí jako zvuk „lo“, může jej spojit s předchozím zvukem, zjistit, že „Hello“ je platné slovo, a zvolit ho jako výsledek.
 
-Modely strojového učení vždy přijímají data stejné velikosti pokaždé. Klasifikátor obrázků, který jste vytvořili v dřívější lekci, mění velikost obrázků na pevnou velikost a zpracovává je. Totéž platí pro modely řeči – musí zpracovávat zvukové bloky pevné velikosti. Modely řeči musí být schopny kombinovat výstupy z více předpovědí, aby získaly odpověď, což jim umožňuje rozlišovat mezi „Hi“ a „Highway“ nebo „flock“ a „floccinaucinihilipilification“.
+Modely strojového učení pokaždé přijímají data stejné velikosti. Klasifikátor obrázků, který jste vytvořili v dřívější lekci, obrázky změní na pevně stanovenou velikost a zpracuje je. Stejně tak modely řeči musí zpracovávat zvukové úseky pevné délky. Aby určily správný výsledek, musí umět kombinovat výstupy několika předpovědí a rozlišit například „Hi“ od „Highway“ nebo „flock“ od „floccinaucinihilipilification“.
 
-Modely řeči jsou také dostatečně pokročilé, aby pochopily kontext a mohly opravit slova, která detekují, jakmile zpracují více zvuků. Například pokud řeknete „Šel jsem do obchodu koupit dvě banány a jedno jablko také“, použili byste tři slova, která znějí stejně, ale jsou napsána odlišně – to, dvě a také. Modely řeči jsou schopny pochopit kontext a použít správný pravopis slova.
-💁 Některé služby pro rozpoznávání řeči umožňují přizpůsobení, aby lépe fungovaly v hlučném prostředí, jako jsou továrny, nebo s oborově specifickými výrazy, například chemickými názvy. Tato přizpůsobení se trénují pomocí vzorových zvukových nahrávek a jejich přepisů a fungují na principu transferového učení, stejně jako jste v předchozí lekci trénovali klasifikátor obrázků pomocí několika málo snímků.
-### Soukromí
+Modely řeči jsou také dostatečně pokročilé na to, aby rozuměly kontextu a opravovaly rozpoznaná slova podle toho, jak zpracovávají další zvuky. Když například řeknete „I went to the shops to get two bananas and an apple too“, použijete tři slova, která znějí stejně, ale píší se odlišně – „to“, „two“ a „too“. Modely řeči dokážou porozumět kontextu a zvolit správný pravopis slova.
 
-Při používání převodu řeči na text na spotřebitelském IoT zařízení je soukromí nesmírně důležité. Tato zařízení neustále poslouchají zvuk, takže jako spotřebitel nechcete, aby vše, co řeknete, bylo odesíláno do cloudu a převáděno na text. Nejenže by to spotřebovalo velkou šířku pásma internetu, ale má to také obrovské dopady na soukromí, zejména když někteří výrobci chytrých zařízení náhodně vybírají zvuk pro [lidské ověření proti generovanému textu za účelem zlepšení jejich modelu](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
+> 💁 Některé služby rozpoznávání řeči umožňují přizpůsobení, díky němuž lépe fungují v hlučném prostředí, například v továrnách, nebo rozpoznávají odborné výrazy, například názvy chemických látek. Tyto úpravy se trénují pomocí ukázkového zvuku a jeho přepisu a využívají transfer learning stejně jako klasifikátor obrázků, který jste v dřívější lekci natrénovali jen na několika obrázcích.
 
-Chcete, aby vaše chytré zařízení odesílalo zvuk do cloudu k zpracování pouze tehdy, když ho používáte, ne když slyší zvuk ve vašem domě, zvuk, který může zahrnovat soukromé schůzky nebo intimní interakce. Většina chytrých zařízení funguje na principu *probudícího slova*, klíčové fráze jako "Alexa", "Hey Siri" nebo "OK Google", která způsobí, že se zařízení 'probudí' a poslouchá, co říkáte, dokud nezaznamená pauzu ve vašem projevu, což naznačuje, že jste dokončili mluvení k zařízení.
+### Ochrana soukromí
 
-> 🎓 Detekce probouzejícího slova se také označuje jako *rozpoznávání klíčových slov* nebo *vyhledávání klíčových slov*.
+Při používání převodu řeči na text ve spotřebitelském zařízení IoT je ochrana soukromí nesmírně důležitá. Tato zařízení nepřetržitě poslouchají zvuk, takže jako uživatel nechcete, aby se všechno, co řeknete, odesílalo do cloudu a převádělo na text. To by nejen spotřebovalo velké množství internetového připojení, ale mělo by to také závažné důsledky pro ochranu soukromí, zejména když někteří výrobci chytrých zařízení náhodně vybírají zvukové záznamy, aby je [lidé porovnali s vygenerovaným textem a pomohli tak zlepšit jejich model](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
 
-Tato probouzející slova jsou detekována na zařízení, nikoli v cloudu. Tato chytrá zařízení mají malé AI modely, které běží na zařízení, poslouchají probouzející slovo a po jeho detekci začnou streamovat zvuk do cloudu k rozpoznání. Tyto modely jsou velmi specializované a poslouchají pouze probouzející slovo.
+Chcete, aby chytré zařízení odesílalo zvuk do cloudu ke zpracování pouze tehdy, když ho používáte, nikoli když zachytí zvuk ve vaší domácnosti, který může zahrnovat soukromé schůzky nebo intimní chvíle. Většina chytrých zařízení funguje tak, že čeká na *aktivovací slovo*, tedy klíčovou frázi, například „Alexa“, „Hey Siri“ nebo „OK Google“, která zařízení probudí a přiměje ho poslouchat, co říkáte, dokud nezaznamená přestávku ve vaší řeči, což znamená, že jste domluvili.
 
-> 💁 Některé technologické společnosti přidávají do svých zařízení více soukromí a provádějí část převodu řeči na text přímo na zařízení. Apple oznámil, že v rámci svých aktualizací iOS a macOS pro rok 2021 bude podporovat převod řeči na text na zařízení a bude schopen zpracovat mnoho požadavků bez nutnosti použití cloudu. To je možné díky výkonným procesorům v jejich zařízeních, které dokážou provozovat ML modely.
+> Detekce probouzecího slova se také označuje jako *detekce klíčových slov* nebo *rozpoznávání klíčových slov*.
 
-✅ Jaké podle vás jsou dopady na soukromí a etiku při ukládání zvuku odeslaného do cloudu? Měl by být tento zvuk ukládán, a pokud ano, jak? Myslíte si, že použití nahrávek pro účely vymáhání práva je dobrým kompromisem za ztrátu soukromí?
+Tato probouzecí slova se detekují přímo v zařízení, nikoli v cloudu. Tato chytrá zařízení mají malé modely AI, které běží přímo v zařízení, naslouchají probouzecímu slovu a po jeho detekování začnou streamovat zvuk do cloudu, kde se rozpozná. Tyto modely jsou velmi specializované a naslouchají pouze probouzecímu slovu.
 
-Detekce probouzejícího slova obvykle využívá techniku známou jako TinyML, což je převod ML modelů tak, aby mohly běžet na mikrokontrolérech. Tyto modely jsou malé velikosti a spotřebovávají velmi málo energie.
+> 💁 Některé technologické společnosti zvyšují ochranu soukromí svých zařízení tím, že převod řeči na text provádějí přímo v zařízení. Apple oznámil, že v rámci aktualizací iOS a macOS z roku 2021 nabídne převod řeči na text přímo v zařízení a dokáže zpracovat mnoho požadavků bez nutnosti použít cloud. Umožňují to výkonné procesory v jejich zařízeních, na kterých mohou běžet modely ML.
 
-Aby se předešlo složitosti trénování a používání modelu pro probouzející slovo, chytrý časovač, který v této lekci stavíte, bude používat tlačítko k zapnutí rozpoznávání řeči.
+✅ Jaké jsou podle vás důsledky ukládání zvuku odesílaného do cloudu pro soukromí a etiku? Měl by se tento zvuk ukládat, a pokud ano, jak? Myslíte si, že využívání nahrávek pro účely vymáhání práva je přijatelnou kompenzací za ztrátu soukromí?
 
-> 💁 Pokud chcete vyzkoušet vytvoření modelu pro detekci probouzejícího slova, který běží na Wio Terminal nebo Raspberry Pi, podívejte se na tento [návod na reagování na váš hlas od Edge Impulse](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Pokud chcete použít svůj počítač, můžete vyzkoušet [rychlý start s vlastním klíčovým slovem na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+Detekce probouzecích slov obvykle využívá techniku známou jako TinyML, tedy převod modelů ML tak, aby mohly běžet na mikrokontrolérech. Tyto modely jsou malé a jejich provoz spotřebovává jen velmi málo energie.
+
+Abyste se vyhnuli složitostem spojeným s trénováním a používáním modelu pro detekci probouzecího slova, chytrý časovač, který v této lekci sestavujete, bude k zapnutí rozpoznávání řeči používat tlačítko.
+
+> 💁 Pokud chcete zkusit vytvořit model pro detekci probouzecího slova, který poběží na zařízení Wio Terminal nebo Raspberry Pi, podívejte se na tento [tutoriál Edge Impulse o reakci na váš hlas](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Pokud k tomu chcete použít počítač, můžete vyzkoušet [rychlý průvodce Začínáme s vlastními klíčovými slovy v dokumentaci Microsoftu](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
 
 ## Převod řeči na text
 
-![Logo služeb řeči](../../../../../translated_images/cs/azure-speech-logo.a1f08c4befb0159f.webp)
+![Logo služby Speech](../../../../../translated_images/cs/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Stejně jako u klasifikace obrázků v dřívějším projektu existují předem vytvořené AI služby, které mohou převést řeč jako zvukový soubor na text. Jednou z těchto služeb je Speech Service, součást Cognitive Services, předem vytvořených AI služeb, které můžete použít ve svých aplikacích.
+Stejně jako u klasifikace obrázků v předchozím projektu existují předpřipravené služby AI, které dokážou zpracovat zvukový soubor s řečí a převést jej na text. Jednou z takových služeb je Speech Service, která je součástí Cognitive Services – předpřipravených služeb AI, jež můžete používat ve svých aplikacích.
 
-### Úkol - konfigurace AI zdroje pro řeč
+### Úkol – konfigurace prostředku AI pro řeč
 
-1. Vytvořte skupinu zdrojů pro tento projekt s názvem `smart-timer`.
+1. Vytvořte pro tento projekt skupinu prostředků s názvem `smart-timer`
 
-1. Použijte následující příkaz k vytvoření bezplatného zdroje pro řeč:
+1. Pomocí následujícího příkazu vytvořte bezplatný prostředek pro rozpoznávání řeči:
 
     ```sh
     az cognitiveservices account create --name smart-timer \
@@ -178,9 +180,9 @@ Stejně jako u klasifikace obrázků v dřívějším projektu existují předem
                                         --location <location>
     ```
 
-    Nahraďte `<location>` místem, které jste použili při vytváření skupiny zdrojů.
+    Nahraďte `<location>` umístěním, které jste použili při vytváření skupiny prostředků.
 
-1. Budete potřebovat API klíč pro přístup ke zdroji řeči z vašeho kódu. Spusťte následující příkaz pro získání klíče:
+1. K přístupu k prostředku pro rozpoznávání řeči z vašeho kódu budete potřebovat klíč API. Spuštěním následujícího příkazu klíč získáte:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer \
@@ -188,33 +190,33 @@ Stejně jako u klasifikace obrázků v dřívějším projektu existují předem
                                            --output table
     ```
 
-    Zkopírujte jeden z klíčů.
+    Zkopírujte si jeden z klíčů.
 
-### Úkol - převod řeči na text
+### Úkol – převod řeči na text
 
-Projděte si relevantní návod pro převod řeči na text na vašem IoT zařízení:
+Postupujte podle příslušného návodu na převod řeči na text ve vašem zařízení IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-speech-to-text.md)
-* [Jednodeskový počítač - Raspberry Pi](pi-speech-to-text.md)
-* [Jednodeskový počítač - Virtuální zařízení](virtual-device-speech-to-text.md)
+* [Arduino – Wio Terminal](wio-terminal-speech-to-text.md)
+* [Jednodeskový počítač – Raspberry Pi](pi-speech-to-text.md)
+* [Jednodeskový počítač – virtuální zařízení](virtual-device-speech-to-text.md)
 
 ---
 
 ## 🚀 Výzva
 
-Rozpoznávání řeči existuje již dlouho a neustále se zlepšuje. Prozkoumejte současné schopnosti a porovnejte, jak se vyvíjely v průběhu času, včetně toho, jak přesné jsou strojové přepisy ve srovnání s lidskými.
+Rozpoznávání řeči se používá už dlouho a neustále se zdokonaluje. Prozkoumejte jeho současné možnosti a porovnejte, jak se postupem času vyvíjely, včetně přesnosti strojového přepisu ve srovnání s přepisem člověkem.
 
-Co si myslíte, že přinese budoucnost rozpoznávání řeči?
+Jaká je podle vás budoucnost rozpoznávání řeči?
 
-## Kvíz po přednášce
+## Kvíz po lekci
 
-[Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
+[Kvíz po lekci](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-* Přečtěte si o různých typech mikrofonů a jak fungují v článku [jaký je rozdíl mezi dynamickými a kondenzátorovými mikrofony na Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
-* Přečtěte si více o službě řeči v Cognitive Services v [dokumentaci služby řeči na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn).
-* Přečtěte si o vyhledávání klíčových slov v [dokumentaci k rozpoznávání klíčových slov na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+* Přečtěte si o různých typech mikrofonů a jejich fungování v článku [Jaký je rozdíl mezi dynamickými a kondenzátorovými mikrofony na webu Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
+* Další informace o službě Speech v Cognitive Services najdete v [dokumentaci ke službě Speech na webu Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
+* Přečtěte si o detekci klíčových slov v [dokumentaci k rozpoznávání klíčových slov na webu Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
 
 ## Zadání
 
@@ -222,5 +224,7 @@ Co si myslíte, že přinese budoucnost rozpoznávání řeči?
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neneseme odpovědnost za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

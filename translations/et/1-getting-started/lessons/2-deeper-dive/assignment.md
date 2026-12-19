@@ -1,17 +1,19 @@
-# Võrdle ja vastanda mikrokontrollereid ja üheplaadiarvuteid
+# Võrdle mikrokontrollereid ja üheplaadiarvuteid ning too välja nende erinevused
 
 ## Juhised
 
-Selles õppetükis käsitleti mikrokontrollereid ja üheplaadiarvuteid. Loo tabel, kus võrreldakse ja vastandatakse neid, ning märgi vähemalt 2 põhjust, miks eelistada mikrokontrollerit üheplaadiarvutile, ja vähemalt 2 põhjust, miks eelistada üheplaadiarvutit mikrokontrollerile.
+Selles õppetunnis käsitleti mikrokontrollereid ja üheplaadiarvuteid. Koosta nende võrdlemiseks ja erinevuste väljatoomiseks tabel ning märgi vähemalt 2 põhjust, miks eelistaksid üheplaadiarvutile mikrokontrollerit, ja vähemalt 2 põhjust, miks eelistaksid mikrokontrollerile üheplaadiarvutit.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-| Loo tabel, kus võrreldakse mikrokontrollereid ja üheplaadiarvuteid | Loodud nimekiri mitme punktiga, mis korrektselt võrdleb ja vastandab | Loodud nimekiri ainult paari punktiga | Suudeti välja tuua ainult üks punkt või ei suudetud midagi võrrelda ja vastandada |
-| Põhjused ühe eelistamiseks teisele | Suudeti esitada 2 või enam põhjust mikrokontrollerite eelistamiseks ja 2 või enam põhjust üheplaadiarvutite eelistamiseks | Suudeti esitada ainult 1-2 põhjust mikrokontrollerite eelistamiseks ja 1-2 põhjust üheplaadiarvutite eelistamiseks | Ei suudetud esitada vähemalt 1 põhjust mikrokontrollerite või üheplaadiarvutite eelistamiseks |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Koosta tabel, milles võrdled mikrokontrollereid üheplaadiarvutitega | Koostasid loendi, milles võrdlesid ja tõid õigesti välja mitu erinevust | Koostasid loendi, milles oli vaid paar punkti | Suutsid välja tuua vaid ühe võrdluspunkti või ei suutnud ühtegi välja tuua |
+| Põhjused, miks eelistada üht teisele | Suutsid esitada vähemalt 2 põhjust mikrokontrolleri ja vähemalt 2 põhjust üheplaadiarvuti kasutamiseks | Suutsid esitada vaid 1–2 põhjust mikrokontrolleri ja 1–2 põhjust üheplaadiarvuti kasutamiseks | Ei suutnud esitada ühtegi põhjust mikrokontrolleri ega üheplaadiarvuti kasutamiseks |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

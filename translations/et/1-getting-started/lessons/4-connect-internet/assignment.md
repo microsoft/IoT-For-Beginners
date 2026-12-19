@@ -1,19 +1,21 @@
-# Võrdle ja vastanda MQTT-d teiste suhtlusprotokollidega
+# Võrdle MQTT-d teiste sideprotokollidega ja too esile nende erinevused
 
 ## Juhised
 
-Selles õppetükis käsitleti MQTT-d kui suhtlusprotokolli. On ka teisi, sealhulgas AMQP ja HTTP/HTTPS.
+Selles õppetunnis käsitleti MQTT-d sideprotokollina. On ka teisi, sealhulgas AMQP ja HTTP/HTTPS.
 
-Uuri neid mõlemaid ja võrdle/vastanda neid MQTT-ga. Mõtle energiatarbimisele, turvalisusele ja sõnumite püsivusele, kui ühendused kaovad.
+Uuri mõlemat ja võrdle/neid MQTT-ga. Mõtle energiatarbimise, turvalisuse ja sõnumite säilimise peale, kui ühendus katkeb.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-| AMQP ja MQTT võrdlus | Oskab võrrelda ja vastandada AMQP-d MQTT-ga ning käsitleb energiatarbimist, turvalisust ja sõnumite püsivust. | Oskab osaliselt võrrelda ja vastandada AMQP-d MQTT-ga ning käsitleb kahte aspekti: energiatarbimist, turvalisust või sõnumite püsivust. | Oskab osaliselt võrrelda ja vastandada AMQP-d MQTT-ga ning käsitleb ühte aspekti: energiatarbimist, turvalisust või sõnumite püsivust. |
-| HTTP/HTTPS ja MQTT võrdlus | Oskab võrrelda ja vastandada HTTP/HTTPS-i MQTT-ga ning käsitleb energiatarbimist, turvalisust ja sõnumite püsivust. | Oskab osaliselt võrrelda ja vastandada HTTP/HTTPS-i MQTT-ga ning käsitleb kahte aspekti: energiatarbimist, turvalisust või sõnumite püsivust. | Oskab osaliselt võrrelda ja vastandada HTTP/HTTPS-i MQTT-ga ning käsitleb ühte aspekti: energiatarbimist, turvalisust või sõnumite püsivust. |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| AMQP võrdlemine MQTT-ga | Suudab AMQP-d MQTT-ga võrrelda ja nende erinevusi esile tuua ning käsitleb energiatarbimist, turvalisust ja sõnumite säilimist. | Suudab AMQP-d MQTT-ga osaliselt võrrelda ja nende erinevusi esile tuua ning käsitleb kahte järgmisest: energiatarbimine, turvalisus ja sõnumite säilimine. | Suudab AMQP-d MQTT-ga osaliselt võrrelda ja nende erinevusi esile tuua ning käsitleb üht järgmistest: energiatarbimine, turvalisus ja sõnumite säilimine. |
+| HTTP võrdlemine/HTTPS-i MQTT-ga | Suudab HTTP/HTTPS-i MQTT-ga võrrelda ja nende erinevusi esile tuua ning käsitleb energiatarbimist, turvalisust ja sõnumite säilimist. | Suudab HTTP/HTTPS-i MQTT-ga osaliselt võrrelda ja nende erinevusi esile tuua ning käsitleb kahte järgmisest: energiatarbimine, turvalisus ja sõnumite säilimine. | Suudab HTTP/HTTPS-i MQTT-ga osaliselt võrrelda ja nende erinevusi esile tuua ning käsitleb üht järgmistest: energiatarbimine, turvalisus ja sõnumite säilimine. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

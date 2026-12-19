@@ -2,18 +2,20 @@
 
 ## Juhised
 
-Selles õppetükis oled seni õpetanud mudelit taimeri seadistamise mõistmiseks. Teine kasulik funktsioon on taimeri tühistamine - näiteks võib juhtuda, et leib on valmis ja saab ahjust välja võtta enne, kui taimer aegub.
+Selles õppetunnis oled seni treeninud mudelit taimeri seadistamist mõistma. Veel üks kasulik funktsioon on taimeri tühistamine – võib-olla on leib valmis ja selle saab ahjust välja võtta enne taimeri aja täitumist.
 
-Lisa oma LUIS rakendusse uus kavatsus taimeri tühistamiseks. Selle jaoks ei ole vaja mingeid entiteete, kuid on vaja mõningaid näitelauseid. Käsitle seda oma serverivabas koodis, kui see on peamine kavatsus, logides, et kavatsus tuvastati, ja tagastades sobiva vastuse.
+Lisa oma LUIS-i rakendusse uus kavatsus taimeri tühistamiseks. See ei vaja ühtegi olemit, kuid vajab mõnda näitelauset. Käsitle seda oma serverless-koodis, kui see on kõige tõenäolisem kavatsus, logides, et kavatsus tuvastati, ja tagastades sobiva vastuse.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik | Piisav | Vajab parandamist |
-| ---------- | --------- | ------ | ----------------- |
-| Lisa taimeri tühistamise kavatsus LUIS rakendusse | Kavatsus lisati ja mudel treeniti edukalt | Kavatsus lisati, kuid mudelit ei treenitud | Kavatsust ei õnnestunud lisada ega mudelit treenida |
-| Käsitle kavatsust serverivabas rakenduses | Kavatsus tuvastati peamise kavatsusena ja logiti | Kavatsus tuvastati peamise kavatsusena | Kavatsust ei õnnestunud tuvastada peamise kavatsusena |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Lisa LUIS-i rakendusse taimeri tühistamise kavatsus | Suudeti kavatsus lisada ja mudel treenida | Suudeti kavatsus lisada, kuid mudelit ei suudetud treenida | Kavatsust ei suudetud lisada ega mudelit treenida  |
+| Käsitle kavatsust serverless-rakenduses | Kavatsus suudeti tuvastada kõige tõenäolisema kavatsusena ja logida | Kavatsus suudeti tuvastada kõige tõenäolisema kavatsusena | Kavatsust ei suudetud tuvastada kõige tõenäolisema kavatsusena |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

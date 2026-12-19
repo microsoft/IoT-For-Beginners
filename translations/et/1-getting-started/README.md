@@ -1,21 +1,23 @@
-# IoT-ga alustamine
+# Asjade internetiga alustamine
 
-Selles õppekava osas tutvustatakse teile asjade internetti (IoT) ning õpite põhimõisteid, sealhulgas loote oma esimese "Tere maailm" IoT-projekti, mis ühendub pilvega. See projekt on öölamp, mis süttib, kui sensor mõõdab valguse taseme langust.
+Selles õppekava osas tutvud asjade internetiga ja õpid põhimõisteid, sealhulgas ehitad oma esimese pilvega ühendatud asjade interneti projekti „Hello World“. See projekt on öölamp, mis süttib, kui anduri mõõdetud valgustase langeb.
 
-![LED, mis on ühendatud WIO-ga, süttib ja kustub vastavalt valguse taseme muutustele](../../../images/wio-running-assignment-1-1.gif)
+![WIO-ga ühendatud LED lülitub valgustaseme muutudes sisse ja välja](../../../images/wio-running-assignment-1-1.gif)
 
 ## Teemad
 
-1. [IoT tutvustus](lessons/1-introduction-to-iot/README.md)
-1. [Sügavam sukeldumine IoT-sse](lessons/2-deeper-dive/README.md)
-1. [Suhtlemine füüsilise maailmaga sensorite ja täiturmehhanismide abil](lessons/3-sensors-and-actuators/README.md)
-1. [Ühenda oma seade internetiga](lessons/4-connect-internet/README.md)
+1. [Sissejuhatus asjade internetti](lessons/1-introduction-to-iot/README.md)
+1. [Süvenemine asjade internetti](lessons/2-deeper-dive/README.md)
+1. [Füüsilise maailmaga suhtlemine andurite ja täiturite abil](lessons/3-sensors-and-actuators/README.md)
+1. [Seadme internetti ühendamine](lessons/4-connect-internet/README.md)
 
-## Autorid
+## Tänuavaldused
 
-Kõik õppetunnid on kirjutatud ♥️-ga [Jim Bennett](https://GitHub.com/JimBobBennett) poolt.
+Kõik õppetunnid on armastusega kirjutanud [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

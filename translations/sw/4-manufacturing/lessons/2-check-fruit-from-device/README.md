@@ -1,163 +1,165 @@
-# Angalia Ubora wa Matunda Kutoka Kifaa cha IoT
+# Angalia ubora wa matunda kutoka kwenye kifaa cha IoT
 
-![Muhtasari wa somo hili kwa njia ya mchoro](../../../../../translated_images/sw/lesson-16.215daf18b00631fb.webp)
+![Muhtasari wa somo huu kwa mchoro wa maandishi](../../../../../translated_images/sw/lesson-16.215daf18b00631fb.webp)
 
-> Mchoro na [Nitya Narasimhan](https://github.com/nitya). Bonyeza picha kwa toleo kubwa.
+> Mchoro wa maandishi umetengenezwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili uone toleo kubwa zaidi.
 
-## Jaribio la Kabla ya Somo
+## Jaribio la kabla ya somo
 
 [Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Utangulizi
 
-Katika somo lililopita ulijifunza kuhusu vichanganuzi vya picha, na jinsi ya kuvifundisha kutambua matunda mazuri na mabaya. Ili kutumia kichanganuzi hiki cha picha katika programu ya IoT, unahitaji uwezo wa kunasa picha kwa kutumia aina fulani ya kamera, na kutuma picha hiyo kwenye wingu ili ichanganuliwe.
+Katika somo lililopita ulijifunza kuhusu viainishaji vya picha, na jinsi ya kuvifunza kutambua matunda mazuri na mabovu. Ili kutumia kiainishaji hiki cha picha katika programu ya IoT, unahitaji kuweza kunasa picha kwa kutumia aina fulani ya kamera, na kuituma picha hiyo kwenye wingu ili iainishwe.
 
-Katika somo hili utajifunza kuhusu vihisi vya kamera, na jinsi ya kuvitumia na kifaa cha IoT kunasa picha. Pia utajifunza jinsi ya kuita kichanganuzi cha picha kutoka kwenye kifaa chako cha IoT.
+Katika somo hili utajifunza kuhusu vitambuzi vya kamera, na jinsi ya kuvitumia pamoja na kifaa cha IoT kunasa picha. Pia utajifunza jinsi ya kuita kiainishaji cha picha kutoka kwenye kifaa chako cha IoT.
 
-Katika somo hili tutajadili:
+Katika somo hili tutashughulikia:
 
-* [Vihisi vya kamera](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Kunasa picha kwa kutumia kifaa cha IoT](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Kuchapisha kichanganuzi chako cha picha](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Kuchanganua picha kutoka kwenye kifaa chako cha IoT](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Kuboresha mfano](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Vitambuzi vya kamera](#camera-sensors)
+* [Nasa picha kwa kutumia kifaa cha IoT](#capture-an-image-using-an-iot-device)
+* [Chapisha kiainishaji chako cha picha](#publish-your-image-classifier)
+* [Ainisha picha kutoka kwenye kifaa chako cha IoT](#classify-images-from-your-iot-device)
+* [Boresha modeli](#Improve-the-model)
 
-## Vihisi vya Kamera
+## Vitambuzi vya kamera
 
-Vihisi vya kamera, kama jina linavyopendekeza, ni kamera ambazo unaweza kuunganisha kwenye kifaa chako cha IoT. Zinaweza kunasa picha za kawaida, au kurekodi video inayoendelea. Baadhi zitarudisha data ghafi ya picha, wakati nyingine zitakandamiza data hiyo kuwa faili la picha kama JPEG au PNG. Kwa kawaida, kamera zinazofanya kazi na vifaa vya IoT ni ndogo zaidi na zina azimio la chini ukilinganisha na zile ulizozoea, lakini unaweza kupata kamera zenye azimio la juu zinazolingana na simu za hali ya juu. Unaweza pia kupata lenzi zinazobadilishika, mipangilio ya kamera nyingi, kamera za joto za infraredi, au kamera za miale ya UV.
+Vitambuzi vya kamera, kama jina linavyodokeza, ni kamera unazoweza kuunganisha kwenye kifaa chako cha IoT. Zinaweza kupiga picha tuli, au kurekodi video inayoendelea. Baadhi hurudisha data ghafi ya picha, ilhali nyingine hubana data ya picha na kuihifadhi katika faili ya picha kama JPEG au PNG. Kwa kawaida, kamera zinazofanya kazi na vifaa vya IoT ni ndogo zaidi na zina mwonekano wa chini kuliko ulivyozoea, lakini unaweza kupata kamera zenye mwonekano wa juu zinazoweza kushindana na simu za hadhi ya juu. Unaweza kupata aina mbalimbali za lenzi zinazoweza kubadilishwa, mipangilio ya kamera nyingi, kamera za joto za infrared, au kamera za UV.
 
-![Mwanga kutoka eneo fulani unapita kwenye lenzi na kuelekezwa kwenye kihisi cha CMOS](../../../../../translated_images/sw/cmos-sensor.75f9cd74decb1371.webp)
+![Mwanga kutoka kwenye mandhari hupita kwenye lenzi na kuelekezwa kwenye kihisi cha CMOS](../../../../../translated_images/sw/cmos-sensor.75f9cd74decb1371.webp)
 
-Vihisi vingi vya kamera hutumia vihisi vya picha ambapo kila pikseli ni fotodiode. Lenzi huweka picha kwenye kihisi cha picha, na maelfu au mamilioni ya fotodiode hugundua mwanga unaoangukia kila moja, na kurekodi hiyo kama data ya pikseli.
+Vitambuzi vingi vya kamera hutumia vitambuzi vya picha ambavyo kila pikseli ni fotodiodi. Lenzi huelekeza picha kwenye kihisi cha picha, na maelfu au mamilioni ya fotodiodi hutambua mwanga unaoangukia kwenye kila moja na kurekodi kama data ya pikseli.
 
-> 💁 Lenzi hubadilisha picha kuwa chini juu, na kihisi cha kamera kisha hurekebisha picha hiyo kuwa sawa. Hii ni sawa na jinsi macho yako yanavyofanya kazi - kile unachokiona hugunduliwa chini juu nyuma ya jicho lako na ubongo wako hurekebisha.
+> 💁 Lenzi hugeuza picha, kisha kihisi cha kamera hugeuza picha tena ili iwe upande sahihi. Hali ni vivyo hivyo machoni mwako—unachokiona hutambuliwa kikiwa kimegeuzwa juu chini nyuma ya jicho lako, kisha ubongo wako hukisahihisha.
 
-> 🎓 Kihisi cha picha kinajulikana kama Kihisi cha Pikseli Hai (APS), na aina maarufu zaidi ya APS ni kihisi cha metali-oksidi ya semikondakta kinachosaidiana, au CMOS. Huenda umewahi kusikia neno kihisi cha CMOS kinapotajwa kwa vihisi vya kamera.
+> 🎓 Kihisi cha picha hujulikana kama Kihisi cha Pikseli Amilifu (APS), na aina maarufu zaidi ya APS ni kihisi cha semikondakta ya oksidi ya metali inayosaidiana, au CMOS. Huenda umesikia istilahi kihisi cha CMOS ikitumika kurejelea vitambuzi vya kamera.
 
-Vihisi vya kamera ni vihisi vya kidijitali, vinavyotuma data ya picha kama data ya kidijitali, kwa kawaida kwa msaada wa maktaba inayotoa mawasiliano. Kamera huunganishwa kwa kutumia itifaki kama SPI ili kuruhusu kutuma kiasi kikubwa cha data - picha ni kubwa zaidi ukilinganisha na namba moja kutoka kwa kihisi kama cha joto.
+Vitambuzi vya kamera ni vitambuzi vya kidijitali, vinavyotuma data ya picha kama data ya kidijitali, kwa kawaida kwa msaada wa maktaba inayowezesha mawasiliano. Kamera huunganishwa kwa kutumia itifaki kama SPI ili ziweze kutuma kiasi kikubwa cha data—picha ni kubwa zaidi kuliko nambari moja kutoka kwenye kihisi kama vile kihisi cha halijoto.
 
-✅ Je, ni vizuizi gani kuhusu ukubwa wa picha kwenye vifaa vya IoT? Fikiria kuhusu vikwazo hasa kwenye vifaa vya mikrokontroli.
+✅ Kuna vikwazo gani kuhusu ukubwa wa picha kwenye vifaa vya IoT? Fikiria hasa vikwazo vya maunzi ya vidhibiti vidogo.
 
-## Kunasa Picha kwa Kutumia Kifaa cha IoT
+## Nasa picha kwa kutumia kifaa cha IoT
 
-Unaweza kutumia kifaa chako cha IoT kunasa picha ili ichanganuliwe.
+Unaweza kutumia kifaa chako cha IoT kunasa picha itakayoainishwa.
 
-### Kazi - kunasa picha kwa kutumia kifaa cha IoT
+### Kazi - nasa picha kwa kutumia kifaa cha IoT
 
-Fanya kazi kupitia mwongozo husika ili kunasa picha kwa kutumia kifaa chako cha IoT:
+Fuata mwongozo unaofaa wa kunasa picha kwa kutumia kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-camera.md)
-* [Kompyuta ya bodi moja - Raspberry Pi](pi-camera.md)
-* [Kompyuta ya bodi moja - Kifaa cha Virtual](virtual-device-camera.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi](pi-camera.md)
+* [Kompyuta ya ubao mmoja - kifaa pepe](virtual-device-camera.md)
 
-## Kuchapisha Kichanganuzi Chako cha Picha
+## Chapisha kiainishaji chako cha picha
 
-Ulifundisha kichanganuzi chako cha picha katika somo lililopita. Kabla ya kukitumia kutoka kwenye kifaa chako cha IoT, unahitaji kuchapisha mfano huo.
+Ulifunza kiainishaji chako cha picha katika somo lililopita. Kabla ya kukitumia kutoka kwenye kifaa chako cha IoT, unahitaji kuchapisha modeli hiyo.
 
-### Mizunguko ya Mfano
+### Marudio ya modeli
 
-Wakati mfano wako ulipokuwa ukifundishwa katika somo lililopita, huenda uliona kwamba kichupo cha **Utendaji** kinaonyesha mizunguko upande wa kushoto. Wakati ulipofundisha mfano kwa mara ya kwanza ungeona *Mzunguko wa 1* ukiwa kwenye mafunzo. Ulipoboresha mfano kwa kutumia picha za utabiri, ungeona *Mzunguko wa 2* ukiwa kwenye mafunzo.
+Wakati modeli yako ilipokuwa ikifunzwa katika somo lililopita, huenda uligundua kuwa kichupo cha **Utendaji** kinaonyesha marudio upande wa pembeni. Ulipofunza modeli kwa mara ya kwanza, ungeona *Marudio ya 1* katika mafunzo. Ulipoboresha modeli kwa kutumia picha za utabiri, ungeona *Marudio ya 2* katika mafunzo.
 
-Kila wakati unapofundisha mfano, unapata mzunguko mpya. Hii ni njia ya kufuatilia matoleo tofauti ya mfano wako yaliyofundishwa kwa seti tofauti za data. Unapofanya **Jaribio la Haraka**, kuna menyu kunjuzi unayoweza kutumia kuchagua mzunguko, ili uweze kulinganisha matokeo katika mizunguko mingi.
+Kila unapofunza modeli, unapata marudio mapya. Hii ni njia ya kufuatilia matoleo tofauti ya modeli yako yaliyofunzwa kwa seti tofauti za data. Unapofanya **Jaribio la Haraka**, kuna menyu kunjuzi unayoweza kutumia kuchagua marudio, ili uweze kulinganisha matokeo katika marudio mengi.
 
-Unapokuwa na furaha na mzunguko fulani, unaweza kuuchapisha ili uweze kutumika kutoka kwa programu za nje. Kwa njia hii unaweza kuwa na toleo lililochapishwa linalotumiwa na vifaa vyako, kisha ufanye kazi kwenye toleo jipya kwa mizunguko mingi, kisha ulichapishe mara unapokuwa na furaha nalo.
+Ukiridhika na marudio fulani, unaweza kuyachapisha ili yaweze kutumiwa na programu za nje. Kwa njia hii unaweza kuwa na toleo lililochapishwa ambalo vifaa vyako vinatumia, kisha ufanyie kazi toleo jipya kupitia marudio kadhaa na kulichapisha ukiridhika nalo.
 
-### Kazi - kuchapisha mzunguko
+### Kazi - chapisha marudio
 
-Mizunguko huchapishwa kutoka kwenye lango la Custom Vision.
+Marudio huchapishwa kutoka kwenye tovuti ya Custom Vision.
 
-1. Fungua lango la Custom Vision kwenye [CustomVision.ai](https://customvision.ai) na ingia ikiwa hujafanya hivyo tayari. Kisha fungua mradi wako wa `fruit-quality-detector`.
+1. Fungua tovuti ya Custom Vision kwenye [CustomVision.ai](https://customvision.ai) na uingie ikiwa bado hujaifungua. Kisha fungua `fruit-quality-detector` mradi wako.
 
-1. Chagua kichupo cha **Utendaji** kutoka kwenye chaguo za juu.
+1. Chagua kichupo cha **Utendaji** kutoka kwenye chaguo zilizo juu
 
-1. Chagua mzunguko wa hivi karibuni kutoka kwenye orodha ya *Mizunguko* upande wa kushoto.
+1. Chagua marudio ya hivi karibuni kutoka kwenye orodha ya *Marudio* iliyo pembeni
 
-1. Chagua kitufe cha **Chapisha** kwa mzunguko huo.
+1. Chagua kitufe cha **Chapisha** cha marudio hayo
 
     ![Kitufe cha kuchapisha](../../../../../translated_images/sw/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. Katika kisanduku cha mazungumzo cha *Chapisha Mfano*, weka *Rasilimali ya Utabiri* kuwa rasilimali ya `fruit-quality-detector-prediction` uliyounda katika somo lililopita. Acha jina liwe `Iteration2`, na uchague kitufe cha **Chapisha**.
+1. Katika kidirisha cha *Chapisha Modeli* , weka *Rasilimali ya Utabiri* kuwa `fruit-quality-detector-prediction` rasilimali uliyounda katika somo lililopita. Acha jina kama lilivyo `Iteration2`, kisha uchague kitufe cha **Chapisha** .
 
-1. Mara baada ya kuchapishwa, chagua kitufe cha **URL ya Utabiri**. Hii itaonyesha maelezo ya API ya utabiri, na utahitaji haya ili kuita mfano kutoka kwenye kifaa chako cha IoT. Sehemu ya chini imeandikwa *Ikiwa una faili ya picha*, na haya ndiyo maelezo unayohitaji. Chukua nakala ya URL inayoonyeshwa ambayo itakuwa kama:
+1. Baada ya kuchapisha, chagua kitufe cha **URL ya Utabiri** . Hii itaonyesha maelezo ya API ya utabiri, na utayahitaji ili kuita modeli kutoka kwenye kifaa chako cha IoT. Sehemu ya chini ina lebo *Ikiwa una faili ya picha*, na haya ndiyo maelezo unayohitaji. Nakili URL inayoonyeshwa, ambayo itakuwa mfano kama huu:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Ambapo `<location>` itakuwa eneo ulilotumia wakati wa kuunda rasilimali yako ya Custom Vision, na `<id>` itakuwa kitambulisho kirefu kilichotengenezwa na herufi na namba.
+    Ambapo `<location>` patakuwa mahali ulipotumia ulipounda rasilimali yako ya custom vision, na `<id>` itakuwa kitambulisho kirefu kilichoundwa na herufi na nambari.
 
-    Pia chukua nakala ya thamani ya *Ufunguo wa Utabiri*. Huu ni ufunguo wa usalama ambao lazima upitishwe unapokuita mfano. Ni programu tu zinazopitisha ufunguo huu ndizo zinaruhusiwa kutumia mfano, programu nyingine zote zinakataliwa.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Kisanduku cha mazungumzo cha API ya utabiri kinachoonyesha URL na ufunguo](../../../../../translated_images/sw/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/sw/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Wakati mzunguko mpya unachapishwa, utakuwa na jina tofauti. Unafikiri ungewezaje kubadilisha mzunguko unaotumiwa na kifaa cha IoT?
+✅ Marudio mapya yanapochapishwa, yatakuwa na jina tofauti. Unadhani ungebadilishaje marudio yanayotumiwa na kifaa cha IoT?
 
-## Kuchanganua Picha Kutoka Kwenye Kifaa Chako cha IoT
+## Ainisha picha kutoka kwenye kifaa chako cha IoT
 
-Sasa unaweza kutumia maelezo haya ya muunganisho kuita kichanganuzi cha picha kutoka kwenye kifaa chako cha IoT.
+Sasa unaweza kutumia maelezo haya ya muunganisho kuita kiainishaji cha picha kutoka kwenye kifaa chako cha IoT.
 
-### Kazi - kuchanganua picha kutoka kwenye kifaa chako cha IoT
+### Kazi - ainisha picha kutoka kwenye kifaa chako cha IoT
 
-Fanya kazi kupitia mwongozo husika ili kuchanganua picha kwa kutumia kifaa chako cha IoT:
+Fuata mwongozo unaofaa wa kuainisha picha kwa kutumia kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [Kompyuta ya bodi moja - Raspberry Pi/Kifaa cha Virtual cha IoT](single-board-computer-classify-image.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi/Kifaa pepe cha IoT](single-board-computer-classify-image.md)
 
-## Kuboresha Mfano
+## Boresha modeli
 
-Huenda ukagundua kuwa matokeo unayopata unapoitumia kamera iliyounganishwa kwenye kifaa chako cha IoT hayalingani na matarajio yako. Utabiri si sahihi kila wakati kama unavyokuwa ukitumia picha zilizopakiwa kutoka kwenye kompyuta yako. Hii ni kwa sababu mfano ulifundishwa kwa data tofauti na ile inayotumiwa kwa utabiri.
+Huenda ukagundua kuwa matokeo unayopata unapotumia kamera iliyounganishwa kwenye kifaa chako cha IoT hayalingani na unavyotarajia. Utabiri si sahihi kila wakati kama ule unaotumia picha zilizopakiwa kutoka kwenye kompyuta yako. Hii ni kwa sababu modeli ilifunzwa kwa data tofauti na ile inayotumiwa kwa utabiri.
 
-Ili kupata matokeo bora kwa kichanganuzi cha picha, unataka kufundisha mfano kwa picha zinazofanana zaidi na picha zinazotumiwa kwa utabiri. Ikiwa ulitumia kamera ya simu yako kunasa picha za mafunzo, kwa mfano, ubora wa picha, ukali, na rangi zitakuwa tofauti na kamera iliyounganishwa kwenye kifaa cha IoT.
+Ili kupata matokeo bora zaidi kwa kiainishaji cha picha, unapaswa kufunza modeli kwa kutumia picha zinazofanana kadiri iwezekanavyo na picha zinazotumiwa kwa utabiri. Kwa mfano, ukitumia kamera ya simu yako kunasa picha za mafunzo, ubora wa picha, ukali na rangi vitatofautiana na kamera iliyounganishwa kwenye kifaa cha IoT.
 
-![Picha 2 za ndizi, moja ya azimio la chini na mwanga duni kutoka kifaa cha IoT, na nyingine ya azimio la juu na mwanga mzuri kutoka simu](../../../../../translated_images/sw/banana-picture-compare.174df164dc326a42.webp)
+![Picha mbili za ndizi: moja yenye mwonekano wa chini na mwanga hafifu kutoka kwenye kifaa cha IoT, na nyingine yenye mwonekano wa juu na mwanga mzuri kutoka kwenye simu](../../../../../translated_images/sw/banana-picture-compare.174df164dc326a42.webp)
 
-Katika picha hapo juu, picha ya ndizi upande wa kushoto ilichukuliwa kwa kutumia Kamera ya Raspberry Pi, ile ya kulia ilichukuliwa ya ndizi hiyo hiyo katika eneo lile lile kwa kutumia iPhone. Kuna tofauti kubwa ya ubora - picha ya iPhone ni kali zaidi, yenye rangi angavu na utofauti mkubwa.
+Katika picha iliyo hapo juu, picha ya ndizi iliyo kushoto ilipigwa kwa kutumia Kamera ya Raspberry Pi, na ile iliyo kulia ilipigwa ya ndizi ileile, mahali palepale, kwa kutumia iPhone. Kuna tofauti inayoonekana katika ubora—picha ya iPhone ina ukali zaidi, rangi angavu zaidi na utofauti mkubwa zaidi.
 
-✅ Ni nini kingine kinaweza kusababisha picha zinazonaswa na kifaa chako cha IoT kuwa na utabiri usio sahihi? Fikiria kuhusu mazingira ambayo kifaa cha IoT kinaweza kutumika, ni mambo gani yanaweza kuathiri picha inayonaswa?
+✅ Ni nini kingine kinachoweza kusababisha picha zinazonaswa na kifaa chako cha IoT kupata utabiri usio sahihi? Fikiria mazingira ambamo kifaa cha IoT kinaweza kutumiwa; ni mambo gani yanayoweza kuathiri picha inayonaswa?
 
-Ili kuboresha mfano, unaweza kuufundisha tena kwa kutumia picha zilizonaswa kutoka kwenye kifaa cha IoT.
+Ili kuboresha modeli, unaweza kuifunza tena kwa kutumia picha zilizonaswa kutoka kwenye kifaa cha IoT.
 
-### Kazi - kuboresha mfano
+### Kazi - boresha modeli
 
-1. Changanua picha nyingi za matunda yaliyoiva na yasiyoiva kwa kutumia kifaa chako cha IoT.
+1. Ainisha picha nyingi za matunda yaliyoiva na ambayo hayajaiva kwa kutumia kifaa chako cha IoT.
 
-1. Katika lango la Custom Vision, fundisha tena mfano kwa kutumia picha kwenye kichupo cha *Utabiri*.
+1. Katika tovuti ya Custom Vision, funza modeli tena kwa kutumia picha zilizo kwenye kichupo cha *Utabiri* .
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kufundisha tena kichanganuzi chako katika somo la 1 ikiwa inahitajika](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kufunza tena kiainishaji chako katika somo la 1 ikiwa inahitajika](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Ikiwa picha zako zinaonekana tofauti sana na zile za awali zilizotumika kufundisha, unaweza kufuta picha zote za awali kwa kuzichagua kwenye kichupo cha *Picha za Mafunzo* na kuchagua kitufe cha **Futa**. Ili kuchagua picha, peleka kipanya chako juu yake na tiki itaonekana, chagua tiki hiyo ili kuchagua au kuondoa picha.
+1. Ikiwa picha zako zinaonekana tofauti sana na zile za awali zilizotumiwa kufunza, unaweza kufuta picha zote za awali kwa kuzichagua kwenye kichupo cha *Picha za Mafunzo* na kuchagua kitufe cha **Futa** . Ili kuchagua picha, sogeza kishale chako juu yake na alama ya tiki itaonekana; chagua alama hiyo ya tiki ili kuchagua au kuondoa uteuzi wa picha.
 
-1. Fundisha mzunguko mpya wa mfano na uuchapishe kwa kutumia hatua zilizo hapo juu.
+1. Funza marudio mapya ya modeli na uyachapishe kwa kutumia hatua zilizo hapo juu.
 
-1. Sasisha URL ya mwisho katika msimbo wako, na uendeshe tena programu.
+1. Sasisha URL ya endpoint kwenye msimbo wako, kisha uendeshe programu tena.
 
-1. Rudia hatua hizi hadi uwe na furaha na matokeo ya utabiri.
+1. Rudia hatua hizi hadi uridhike na matokeo ya utabiri.
 
 ---
 
 ## 🚀 Changamoto
 
-Je, azimio la picha au mwanga linaathiri kiasi gani utabiri?
+Mwonekano wa picha au mwanga huathirije utabiri?
 
-Jaribu kubadilisha azimio la picha kwenye msimbo wa kifaa chako na uone kama linafanya tofauti kwenye ubora wa picha. Pia jaribu kubadilisha mwanga.
+Jaribu kubadilisha mwonekano wa picha kwenye msimbo wa kifaa chako na uone kama kunaleta tofauti katika ubora wa picha. Pia jaribu kubadilisha mwanga.
 
-Ikiwa ungeunda kifaa cha uzalishaji kuuza kwa mashamba au viwanda, ungehakikishaje kinatoa matokeo thabiti kila wakati?
+Ikiwa ungetengeneza kifaa cha uzalishaji cha kuuza kwa mashamba au viwanda, ungehakikishaje kinatoa matokeo thabiti kila wakati?
 
-## Jaribio la Baada ya Somo
+## Jaribio la baada ya somo
 
 [Jaribio la baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
 ## Mapitio na Kujisomea
 
-Ulifundisha mfano wako wa Custom Vision kwa kutumia lango. Hii inategemea kuwa na picha zinazopatikana - na katika ulimwengu halisi huenda usiweze kupata data ya mafunzo inayolingana na ile inayonaswa na kamera kwenye kifaa chako. Unaweza kuzunguka changamoto hii kwa kufundisha moja kwa moja kutoka kwenye kifaa chako kwa kutumia API ya mafunzo, ili kufundisha mfano kwa kutumia picha zilizonaswa kutoka kwenye kifaa chako cha IoT.
+Ulifunza modeli yako ya custom vision kwa kutumia tovuti. Hii inategemea upatikanaji wa picha—na katika ulimwengu halisi huenda usiweze kupata data ya mafunzo inayolingana na kile kinachonaswa na kamera ya kifaa chako. Unaweza kutatua hili kwa kufunza moja kwa moja kutoka kwenye kifaa chako kwa kutumia API ya mafunzo, ili kufunza modeli kwa kutumia picha zilizonaswa kutoka kwenye kifaa chako cha IoT.
 
-* Soma kuhusu API ya mafunzo katika [kuanza haraka kwa kutumia SDK ya Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+* Soma kuhusu API ya mafunzo kwenye [mwongozo wa kuanza haraka wa kutumia Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
-## Kazi
+## Kazi ya nyumbani
 
-[Itikieni matokeo ya uchanganuzi](assignment.md)
+[Jibu matokeo ya uainishaji](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

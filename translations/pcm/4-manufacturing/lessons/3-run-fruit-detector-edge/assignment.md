@@ -2,19 +2,19 @@
 
 ## Instructions
 
-No be only image classifiers fit run for edge, anytin wey dem fit package inside container fit deploy go IoT Edge device. Serverless code wey dey run as Azure Functions, like di triggers wey you don create for di earlier lessons, fit run inside containers, and so e go fit run for IoT Edge.
+No be only image classifiers you fit run for edge; anything wey you fit package inside container, you fit deploy am to IoT Edge device. You fit run serverless code as Azure Functions inside containers, like the triggers wey you create for earlier lessons, so you fit run dem for IoT Edge too.
 
-Choose one of di previous lessons and try run di Azure Functions app inside IoT Edge container. You fit find guide wey go show you how to do am using different Functions app project for dis [Tutorial: Deploy Azure Functions as IoT Edge modules on Microsoft docs](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
+Choose one of the earlier lessons and try to run the Azure Functions app inside an IoT Edge container. You fit find guide wey show how to do am with different Functions app project for the [Tutorial: How to deploy Azure Functions as IoT Edge modules for Microsoft docs](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
 
-## Rubric
+## How dem go score am
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Good enough | Needs improvement |
 | -------- | --------- | -------- | ----------------- |
-| Deploy Azure Functions app to IoT Edge | E fit deploy Azure Functions app to IoT Edge and use am with IoT device to run trigger from IoT data | E fit deploy Functions App to IoT Edge, but e no fit make di trigger fire | E no fit deploy Functions App to IoT Edge |
+| Deploy an Azure Functions app to IoT Edge | You fit deploy an Azure Functions app to IoT Edge and use am with an IoT device to run a trigger from IoT data | You fit deploy a Functions App to IoT Edge, but you no fit make the trigger run | You no fit deploy a Functions App to IoT Edge |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important mata, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

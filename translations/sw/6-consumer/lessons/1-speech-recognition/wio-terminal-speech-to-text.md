@@ -1,16 +1,16 @@
-# Hotuba kwa maandishi - Wio Terminal
+# Sauti hadi maandishi - Wio Terminal
 
-Katika sehemu hii ya somo, utaandika msimbo wa kubadilisha hotuba katika sauti iliyorekodiwa kuwa maandishi kwa kutumia huduma ya hotuba.
+Katika sehemu hii ya somo, utaandika msimbo wa kubadilisha sauti katika rekodi ya sauti kuwa maandishi kwa kutumia huduma ya utambuzi wa sauti.
 
-## Tuma sauti kwa huduma ya hotuba
+## Tuma sauti kwenye huduma ya utambuzi wa sauti
 
-Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia huduma ya hotuba, kwanza unahitaji kuomba tokeni ya ufikiaji, kisha utumie tokeni hiyo kufikia REST API. Tokeni hizi za ufikiaji zinakwisha muda baada ya dakika 10, kwa hivyo msimbo wako unapaswa kuziomba mara kwa mara ili kuhakikisha zinabaki kuwa za kisasa.
+Sauti inaweza kutumwa kwenye huduma ya utambuzi wa sauti kwa kutumia REST API. Ili kutumia huduma hii, kwanza unahitaji kuomba tokeni ya ufikiaji, kisha utumie tokeni hiyo kufikia REST API. Tokeni hizi za ufikiaji huisha muda wake baada ya dakika 10, kwa hivyo msimbo wako unapaswa kuziomba mara kwa mara ili kuhakikisha kuwa zinasasishwa kila wakati.
 
 ### Kazi - pata tokeni ya ufikiaji
 
-1. Fungua mradi wa `smart-timer` ikiwa haujafunguliwa tayari.
+1. Fungua `smart-timer` mradi ikiwa bado haujaufungua.
 
-1. Ongeza maktaba zifuatazo za utegemezi kwenye faili ya `platformio.ini` ili kufikia WiFi na kushughulikia JSON:
+1. Ongeza vitegemezi vifuatavyo vya maktaba kwenye `platformio.ini` faili ili kufikia WiFi na kushughulikia JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Ongeza msimbo ufuatao kwenye faili ya kichwa `config.h`:
+1. Ongeza msimbo ufuatao kwenye `config.h` faili ya kichwa:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Badilisha `<SSID>` na `<PASSWORD>` na maelezo husika ya WiFi yako.
+    Badilisha `<SSID>` na `<PASSWORD>` kwa thamani zinazofaa za WiFi yako.
 
-    Badilisha `<API_KEY>` na ufunguo wa API wa rasilimali yako ya huduma ya hotuba. Badilisha `<LOCATION>` na eneo ulilotumia ulipounda rasilimali ya huduma ya hotuba.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Badilisha `<LANGUAGE>` na jina la lugha unayozungumza, kwa mfano `en-GB` kwa Kiingereza, au `zn-HK` kwa Kantonese. Unaweza kupata orodha ya lugha zinazoungwa mkono na majina yao ya eneo katika [Nyaraka za msaada wa lugha na sauti kwenye Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Konstanti ya `TOKEN_URL` ni URL ya mtoaji wa tokeni bila eneo. Hii itachanganywa na eneo baadaye ili kupata URL kamili.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Kama vile kuunganishwa na Custom Vision, utahitaji kutumia muunganisho wa HTTPS kuunganishwa na huduma ya utoaji wa tokeni. Mwisho wa `config.h`, ongeza msimbo ufuatao:
+1. Kama ilivyokuwa wakati wa kuunganisha kwenye Custom Vision, utahitaji kutumia muunganisho wa HTTPS ili kuunganisha kwenye huduma inayotoa tokeni. Mwisho wa `config.h`, ongeza msimbo ufuatao:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Hii ni cheti sawa ulichotumia ulipounganishwa na Custom Vision.
+    Hii ndiyo cheti ileile uliyotumia ulipounganisha kwenye Custom Vision.
 
-1. Ongeza maelekezo ya kujumuisha faili ya kichwa ya WiFi na faili ya kichwa ya usanidi juu ya faili ya `main.cpp`:
+1. Ongeza maagizo ya kujumuisha faili ya kichwa cha WiFi na faili ya kichwa cha usanidi mwanzoni mwa `main.cpp` faili:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     #include "config.h"
     ```
 
-1. Ongeza msimbo wa kuunganishwa na WiFi katika `main.cpp` juu ya kazi ya `setup`:
+1. Ongeza msimbo wa kuunganisha kwenye WiFi katika `main.cpp` juu ya `setup` kazi:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-1. Piga kazi hii kutoka kwa kazi ya `setup` baada ya muunganisho wa serial kuanzishwa:
+1. Iite kazi hii kutoka kwenye `setup` kazi baada ya muunganisho wa mfululizo kuanzishwa:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Unda faili mpya ya kichwa katika folda ya `src` inayoitwa `speech_to_text.h`. Katika faili hii ya kichwa, ongeza msimbo ufuatao:
+1. Unda faili mpya ya kichwa katika folda ya `src` iitwayo `speech_to_text.h`. Katika faili hii ya kichwa, ongeza msimbo ufuatao:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     SpeechToText speechToText;
     ```
 
-    Hii inajumuisha baadhi ya faili muhimu za kichwa kwa muunganisho wa HTTP, usanidi na faili ya kichwa ya `mic.h`, na inafafanua darasa linaloitwa `SpeechToText`, kabla ya kutangaza mfano wa darasa hilo ambalo linaweza kutumika baadaye.
+    Hii inajumuisha baadhi ya faili muhimu za kichwa kwa muunganisho wa HTTP, usanidi na faili ya kichwa ya `mic.h` , na kufafanua darasa linaloitwa `SpeechToText`, kisha kutangaza kielelezo cha darasa hilo kitakachotumika baadaye.
 
-1. Ongeza sehemu zifuatazo 2 kwenye sehemu ya `private` ya darasa hili:
+1. Ongeza sehemu 2 zifuatazo kwenye `private` sehemu ya darasa hili:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` ni Mteja wa WiFi anayefanya kazi na HTTPS na utatumika kupata tokeni ya ufikiaji. Tokeni hii kisha itahifadhiwa katika `_access_token`.
+    Sehemu ya `_token_client` ni Mteja wa WiFi unaotumia HTTPS na utatumika kupata tokeni ya ufikiaji. Kisha tokeni hii itahifadhiwa katika `_access_token`.
 
-1. Ongeza njia ifuatayo kwenye sehemu ya `private`:
+1. Ongeza mbinu ifuatayo kwenye `private` sehemu:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-    Msimbo huu unajenga URL kwa API ya mtoaji wa tokeni kwa kutumia eneo la rasilimali ya hotuba. Kisha inaunda `HTTPClient` kufanya ombi la wavuti, ikiweka ili kutumia mteja wa WiFi uliosanidiwa na cheti cha mwisho wa tokeni. Inaweka ufunguo wa API kama kichwa cha ombi. Kisha inafanya ombi la POST kupata cheti, ikijaribu tena ikiwa kuna makosa yoyote. Hatimaye tokeni ya ufikiaji inarejeshwa.
+    Msimbo huu huunda URL ya API ya mtoa tokeni kwa kutumia eneo la rasilimali ya utambuzi wa sauti. Kisha huunda `HTTPClient` ili kutuma ombi la wavuti, na kuiweka itumie mteja wa WiFi aliyesanidiwa kwa cheti cha vituo vya tokeni. Huweka ufunguo wa API kama kichwa cha ombi. Kisha hutuma ombi la POST ili kupata cheti, na kujaribu tena iwapo kutatokea hitilafu zozote. Mwishowe tokeni ya ufikiaji hurejeshwa.
 
-1. Kwa sehemu ya `public`, ongeza njia ya kupata tokeni ya ufikiaji. Hii itahitajika katika masomo ya baadaye kubadilisha maandishi kuwa hotuba.
+1. Katika `public` sehemu, ongeza mbinu ya kupata tokeni ya ufikiaji. Hii itahitajika katika masomo yajayo ili kubadilisha maandishi kuwa sauti.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-1. Kwa sehemu ya `public`, ongeza njia ya `init` inayoseti mteja wa tokeni:
+1. Katika `public` sehemu, ongeza mbinu ya `init` inayoseti mteja wa tokeni:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-    Hii inaweka cheti kwenye mteja wa WiFi, kisha inapata tokeni ya ufikiaji.
+    Hii huweka cheti kwenye mteja wa WiFi, kisha hupata tokeni ya ufikiaji.
 
-1. Katika `main.cpp`, ongeza faili hii mpya ya kichwa kwenye maelekezo ya kujumuisha:
+1. Katika `main.cpp`, ongeza faili hii mpya ya kichwa kwenye maagizo ya kujumuisha:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Anzisha darasa la `SpeechToText` mwishoni mwa kazi ya `setup`, baada ya `mic.init` lakini kabla ya `Ready` kuandikwa kwenye monitor ya serial:
+1. Anzisha darasa la `SpeechToText` mwishoni mwa kazi ya `setup` , baada ya mwito wa `mic.init` lakini kabla ya `Ready` kuandikwa kwenye kifuatiliaji cha mfululizo:
 
     ```cpp
     speechToText.init();
     ```
 
-### Kazi - soma sauti kutoka kwa kumbukumbu ya flash
+### Kazi - soma sauti kutoka kwenye kumbukumbu ya flash
 
-1. Katika sehemu ya awali ya somo hili, sauti ilirekodiwa kwenye kumbukumbu ya flash. Sauti hii itahitaji kutumwa kwa REST API ya Huduma ya Hotuba, kwa hivyo inahitaji kusomwa kutoka kwa kumbukumbu ya flash. Haiwezi kupakiwa kwenye buffer ya ndani ya kumbukumbu kwani itakuwa kubwa sana. Darasa la `HTTPClient` linalofanya miito ya REST linaweza kutiririsha data kwa kutumia Arduino Stream - darasa linaloweza kupakia data kwa vipande vidogo, kutuma vipande hivyo kimoja kimoja kama sehemu ya ombi. Kila wakati unapopiga `read` kwenye stream inarejesha kipande kinachofuata cha data. Stream ya Arduino inaweza kuundwa inayoweza kusoma kutoka kwa kumbukumbu ya flash. Unda faili mpya inayoitwa `flash_stream.h` katika folda ya `src`, na ongeza msimbo ufuatao:
+1. Katika sehemu ya awali ya somo hili, sauti ilirekodiwa kwenye kumbukumbu ya flash. Sauti hii itahitaji kutumwa kwenye REST API ya Speech Services, kwa hivyo inahitaji kusomwa kutoka kwenye kumbukumbu ya flash. Haiwezi kupakiwa kwenye bafa ya kumbukumbu ya ndani kwa sababu itakuwa kubwa mno. Darasa la `HTTPClient` linalotuma miito ya REST linaweza kutiririsha data kwa kutumia Arduino Stream - darasa linaloweza kupakia data katika vipande vidogo na kutuma vipande hivyo kimoja baada ya kingine kama sehemu ya ombi. Kila unapoiita `read` kwenye mtiririko, hurejesha kipande kinachofuata cha data. Mtiririko wa Arduino unaweza kuundwa ili kusoma kutoka kwenye kumbukumbu ya flash. Unda faili mpya inayoitwa `flash_stream.h` katika folda ya `src` , na uongeze msimbo ufuatao ndani yake:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     };
     ```
 
-    Hii inatangaza darasa la `FlashStream`, linalotokana na darasa la Arduino `Stream`. Hili ni darasa la dhahania - madarasa yanayotokana lazima yatekeleze njia chache kabla ya darasa kuweza kuanzishwa, na njia hizi zimetekelezwa katika darasa hili.
+    Hii hutangaza darasa la `FlashStream` , linalorithi kutoka darasa la Arduino `Stream` . Hili ni darasa dhahania - madarasa yanayorithi kutoka kwake lazima yatekeleze mbinu chache kabla darasa halijaweza kuundwa, na mbinu hizi zimefafanuliwa katika darasa hili.
 
-    ✅ Soma zaidi kuhusu Streams za Arduino katika [Nyaraka za Stream za Arduino](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Ongeza sehemu zifuatazo kwenye sehemu ya `private`:
+1. Ongeza sehemu zifuatazo kwenye `private` sehemu:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Hii inafafanua buffer ya muda ya kuhifadhi data iliyosomwa kutoka kwa kumbukumbu ya flash, pamoja na sehemu za kuhifadhi nafasi ya sasa wakati wa kusoma kutoka kwa buffer, anwani ya sasa ya kusoma kutoka kwa kumbukumbu ya flash, na kifaa cha kumbukumbu ya flash.
+    Hii hufafanua bafa ya muda ya kuhifadhi data iliyosomwa kutoka kwenye kumbukumbu ya flash, pamoja na sehemu za kuhifadhi nafasi ya sasa wakati wa kusoma kutoka kwenye bafa, anwani ya sasa ya kusomea kutoka kwenye kumbukumbu ya flash, na kifaa cha kumbukumbu ya flash.
 
-1. Katika sehemu ya `private`, ongeza njia ifuatayo:
+1. Katika `private` sehemu, ongeza mbinu ifuatayo:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-    Msimbo huu unasoma kutoka kwa kumbukumbu ya flash kwenye anwani ya sasa na kuhifadhi data kwenye buffer. Kisha inaongeza anwani, kwa hivyo ombi linalofuata linasoma kipande kinachofuata cha kumbukumbu. Buffer imepangwa kulingana na kipande kikubwa zaidi ambacho `HTTPClient` kitapeleka kwa REST API kwa wakati mmoja.
+    Msimbo huu husoma data kutoka kwenye kumbukumbu ya flash katika anwani ya sasa na kuihifadhi kwenye bafa. Kisha huongeza anwani, ili mwito unaofuata usome kipande kinachofuata cha kumbukumbu. Ukubwa wa bafa huamuliwa na ukubwa wa kipande kikubwa zaidi ambacho `HTTPClient` itatuma kwenye REST API kwa wakati mmoja.
 
-    > 💁 Kufuta kumbukumbu ya flash lazima kufanywe kwa kutumia saizi ya nafaka, kusoma kwa upande mwingine hakuhitaji.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Katika sehemu ya `public` ya darasa hili, ongeza constructor:
+1. Katika `public` sehemu ya darasa hili, ongeza kijenzi:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-    Constructor hii inaseti sehemu zote kuanza kusoma kutoka mwanzo wa block ya kumbukumbu ya flash, na kupakia kipande cha kwanza cha data kwenye buffer.
+    Kijenzi hiki husanidi sehemu zote ili kuanza kusoma kuanzia mwanzo wa kizuizi cha kumbukumbu ya flash, na kupakia kipande cha kwanza cha data kwenye bafa.
 
-1. Tekeleza njia ya `write`. Stream hii itasoma tu data, kwa hivyo hii inaweza kufanya chochote na kurudisha 0:
+1. Tekeleza mbinu ya `write` . Mtiririko huu utasoma data pekee, kwa hivyo mbinu hii haihitaji kufanya chochote na inaweza kurejesha 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-1. Tekeleza njia ya `peek`. Hii inarejesha data kwenye nafasi ya sasa bila kusogeza stream mbele. Kupiga `peek` mara nyingi kutarejesha data ile ile mradi hakuna data inayosomwa kutoka kwa stream.
+1. Tekeleza mbinu ya `peek` . Hii hurejesha data iliyo katika nafasi ya sasa bila kusogeza mtiririko mbele. Kuita `peek` mara nyingi kutarejesha data ileile kila wakati mradi hakuna data iliyosomwa kutoka kwenye mtiririko.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-1. Tekeleza kazi ya `available`. Hii inarejesha ni byte ngapi zinaweza kusomwa kutoka kwa stream, au -1 ikiwa stream imekamilika. Kwa darasa hili, kiwango cha juu kinachopatikana hakitakuwa zaidi ya saizi ya kipande cha `HTTPClient`. Wakati stream hii inatumiwa katika mteja wa HTTP inaita kazi hii kuona ni data ngapi inapatikana, kisha inaomba data hiyo kutumwa kwa REST API. Hatutaki kila kipande kuwa zaidi ya saizi ya kipande cha mteja wa HTTP, kwa hivyo ikiwa zaidi ya hiyo inapatikana, saizi ya kipande inarejeshwa. Ikiwa ni kidogo, basi kinachopatikana kinarejeshwa. Mara data yote imetiririshwa, -1 inarejeshwa.
+1. Tekeleza `available` kazi. Hii hurejesha idadi ya baiti zinazoweza kusomwa kutoka kwenye mtiririko, au -1 ikiwa mtiririko umekamilika. Kwa darasa hili, kiwango cha juu kinachopatikana hakitazidi ukubwa wa kipande cha HTTPClient. Mtiririko huu unapotumiwa katika mteja wa HTTP, kazi hii huitwa ili kubaini kiasi cha data kinachopatikana, kisha kiasi hicho cha data huombwa ili kutumwa kwenye REST API. Hatutaki kila kipande kiwe kikubwa kuliko ukubwa wa kipande cha wateja wa HTTP, kwa hivyo ikiwa kinachopatikana ni zaidi ya hapo, ukubwa wa kipande hicho hurejeshwa. Ikiwa ni kidogo, kiasi kinachopatikana ndicho hurejeshwa. Baada ya data yote kutiririshwa, -1 hurejeshwa.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-1. Tekeleza njia ya `read` ili kurejesha byte inayofuata kutoka kwa buffer, ikiongeza nafasi. Ikiwa nafasi inazidi saizi ya buffer, inajaza buffer na block inayofuata kutoka kwa kumbukumbu ya flash na kuweka upya nafasi.
+1. Tekeleza mbinu ya `read` ili kurejesha baiti inayofuata kutoka kwenye bafa, huku nafasi ikiongezwa. Ikiwa nafasi itazidi ukubwa wa bafa, hujaza bafa kwa kipande kinachofuata kutoka kwenye kumbukumbu ya flash na kuweka upya nafasi.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-1. Katika faili ya kichwa ya `speech_to_text.h`, ongeza maelekezo ya kujumuisha faili hii mpya ya kichwa:
+1. Katika `speech_to_text.h` faili ya kichwa, ongeza agizo la kujumuisha faili hii mpya ya kichwa:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Kazi - badilisha hotuba kuwa maandishi
+### Kazi - badilisha sauti kuwa maandishi
 
-1. Hotuba inaweza kubadilishwa kuwa maandishi kwa kutuma sauti kwa Huduma ya Hotuba kupitia REST API. REST API hii ina cheti tofauti na mtoaji wa tokeni, kwa hivyo ongeza msimbo ufuatao kwenye faili ya kichwa ya `config.h` ili kufafanua cheti hiki:
+1. Sauti inaweza kubadilishwa kuwa maandishi kwa kutuma sauti kwenye Speech Service kupitia REST API. REST API hii ina cheti tofauti na cha mtoa tokeni, kwa hivyo ongeza msimbo ufuatao kwenye `config.h` faili ya kichwa ili kufafanua cheti hiki:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Ongeza konstanti kwenye faili hii kwa URL ya hotuba bila eneo. Hii itachanganywa na eneo na lugha baadaye ili kupata URL kamili.
+1. Ongeza thamani isiyobadilika kwenye faili hii kwa URL ya hotuba bila eneo. Hii itaunganishwa baadaye na eneo na lugha ili kupata URL kamili.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. Katika faili ya kichwa ya `speech_to_text.h`, katika sehemu ya `private` ya darasa la `SpeechToText`, fafanua sehemu ya Mteja wa WiFi inayotumia cheti cha hotuba:
+1. Katika `speech_to_text.h` faili ya kichwa, kwenye `private` sehemu ya darasa la `SpeechToText` , fafanua sehemu ya Mteja wa WiFi inayotumia cheti cha hotuba:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Katika njia ya `init`, weka cheti kwenye Mteja wa WiFi:
+1. Katika `init` mbinu, weka cheti kwenye Mteja huyu wa WiFi:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Ongeza msimbo ufuatao kwenye sehemu ya `public` ya darasa la `SpeechToText` ili kufafanua njia ya kubadilisha hotuba kuwa maandishi:
+1. Ongeza msimbo ufuatao kwenye `public` sehemu ya darasa la `SpeechToText` ili kufafanua mbinu ya kubadilisha sauti kuwa maandishi:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-1. Ongeza msimbo ufuatao kwenye njia hii ili kuunda mteja wa HTTP kwa kutumia mteja wa WiFi uliosanidiwa na cheti cha hotuba, na kutumia URL ya hotuba iliyowekwa na eneo na lugha:
+1. Ongeza msimbo ufuatao kwenye mbinu hii ili kuunda mteja wa HTTP kwa kutumia mteja wa WiFi aliyesanidiwa kwa cheti cha hotuba, na kutumia URL ya hotuba iliyowekwa kwa eneo na lugha:
 
     ```cpp
     char url[128];
@@ -439,9 +439,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Hii inaweka vichwa kwa idhini kwa kutumia tokeni ya ufikiaji, muundo wa sauti kwa kutumia kiwango cha sampuli, na inaweka kwamba mteja anatarajia matokeo kama JSON.
+    Hii huweka vichwa vya uidhinishaji kwa kutumia tokeni ya ufikiaji, umbizo la sauti kwa kutumia kiwango cha sampuli, na huweka kuwa mteja anatarajia matokeo katika umbizo la JSON.
 
-1. Baada ya hii, ongeza msimbo ufuatao kufanya ombi la REST API:
+1. Baada ya hapo, ongeza msimbo ufuatao ili kutuma ombi la REST API:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     Serial.println("Speech sent!");
     ```
 
-    Hii inaunda `FlashStream` na kuitumia kutiririsha data kwa REST API.
+    Hii huunda `FlashStream` na kuitumia kutiririsha data kwenye REST API.
 
-1. Chini ya hii, ongeza msimbo ufuatao:
+1. Chini ya hapa, ongeza msimbo ufuatao:
 
     ```cpp
     String text = "";
@@ -483,15 +483,15 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-    Msimbo huu unakagua msimbo wa majibu.
+    Msimbo huu hukagua msimbo wa jibu.
 
-    Ikiwa ni 200, msimbo wa mafanikio, basi matokeo yanapatikana, yanatolewa kutoka JSON, na mali ya `DisplayText` inawekwa kwenye variable ya `text`. Hii ni mali ambayo toleo la maandishi la hotuba linarejeshwa.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Ikiwa msimbo wa majibu ni 401, basi tokeni ya ufikiaji imekwisha muda (tokeni hizi hudumu kwa dakika 10 tu). Tokeni mpya ya ufikiaji inaombwa, na ombi linafanywa tena.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Vinginevyo, kosa linatumwa kwa monitor ya serial, na `text` inaachwa tupu.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Ongeza msimbo ufuatao mwishoni mwa njia hii ili kufunga mteja wa HTTP na kurudisha maandishi:
+1. Ongeza msimbo ufuatao mwishoni mwa mbinu hii ili kufunga mteja wa HTTP na kurejesha maandishi:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     return text;
     ```
 
-1. Katika `main.cpp` piga njia mpya ya `convertSpeechToText` katika kazi ya `processAudio`, kisha andika hotuba kwenye monitor ya serial:
+1. Katika `main.cpp` ita mbinu hii mpya ya `convertSpeechToText` katika kazi ya `processAudio` , kisha andika matokeo ya utambuzi wa sauti kwenye kifuatiliaji cha mfululizo:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Jenga msimbo huu, upakie kwenye Wio Terminal yako na ujaribu kupitia monitor ya serial. Mara tu unapoona `Ready` kwenye monitor ya serial, bonyeza kitufe cha C (kile kilicho upande wa kushoto, karibu na swichi ya nguvu), na zungumza. Sekunde 4 za sauti zitarekodiwa, kisha zitabadilishwa kuwa maandishi.
+1. Jenga msimbo huu, upakie kwenye Wio Terminal yako na ujaribu kupitia kifuatiliaji cha mfululizo. Ukiona `Ready` kwenye kifuatiliaji cha mfululizo, bonyeza kitufe cha C (kile kilicho upande wa kushoto, karibu zaidi na swichi ya kuwasha), kisha zungumza. Sauti ya sekunde 4 itarekodiwa, kisha itabadilishwa kuwa maandishi.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Programu yako ya kubadilisha hotuba kuwa maandishi imefanikiwa!
+😀 Programu yako ya kubadilisha sauti kuwa maandishi imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

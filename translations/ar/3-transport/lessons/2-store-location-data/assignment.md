@@ -1,24 +1,26 @@
-# التحقيق في ارتباطات الوظائف
+# استقصاء روابط الدوال
 
 ## التعليمات
 
-تتيح لك ارتباطات الوظائف حفظ الكتل (blobs) في تخزين الكتل عن طريق إرجاعها من وظيفة `main`. يتم تكوين حساب تخزين Azure، المجموعة، والتفاصيل الأخرى في ملف `function.json`.
+تتيح روابط الدوال لشيفرتك حفظ كائنات blob في تخزين الكائنات الثنائية الكبيرة عن طريق إرجاعها من `main` الدالة. يتم إعداد حساب Azure Storage ومجموعة التخزين والتفاصيل الأخرى في `function.json` الملف.
 
-عند العمل مع Azure أو تقنيات Microsoft الأخرى، فإن أفضل مصدر للمعلومات هو [وثائق Microsoft على docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). في هذه المهمة، ستحتاج إلى قراءة وثائق ارتباطات وظائف Azure لمعرفة كيفية إعداد ارتباط الإخراج.
+عند العمل مع Azure أو غيرها من تقنيات Microsoft، فإن أفضل مصدر للمعلومات هو [وثائق Microsoft على docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). في هذا التكليف، ستحتاج إلى قراءة وثائق روابط Azure Functions لمعرفة كيفية إعداد رابط الإخراج.
 
-بعض الصفحات التي يمكنك البدء بها هي:
+إليك بعض الصفحات التي يمكنك الاطلاع عليها للبدء:
 
-* [مفاهيم مشغلات وارتباطات وظائف Azure](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [نظرة عامة على ارتباطات تخزين الكتل لوظائف Azure](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [ارتباط إخراج تخزين الكتل لوظائف Azure](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [مفاهيم المشغّلات والروابط في Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [نظرة عامة على روابط تخزين Azure Blob في Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [رابط إخراج تخزين Azure Blob في Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
-## التقييم
+## معايير التقييم
 
-| المعايير | ممتاز | مقبول | يحتاج إلى تحسين |
-| -------- | ------- | ------- | --------------- |
-| إعداد ارتباط إخراج تخزين الكتل | تم إعداد ارتباط الإخراج بنجاح، وتم إرجاع الكتلة وتخزينها بنجاح في تخزين الكتل | تم إعداد ارتباط الإخراج أو إرجاع الكتلة ولكن لم يتم تخزينها بنجاح في تخزين الكتل | لم يتم إعداد ارتباط الإخراج |
+| المعايير | متميز | مقبول | بحاجة إلى تحسين |
+| -------- | --------- | -------- | ----------------- |
+| إعداد رابط إخراج تخزين الكائنات الثنائية الكبيرة | تمكن من إعداد رابط الإخراج وإرجاع الكائن الثنائي الكبير وتخزينه بنجاح في تخزين الكائنات الثنائية الكبيرة | تمكن من إعداد رابط الإخراج أو إرجاع الكائن الثنائي الكبير، لكنه لم يتمكن من تخزينه بنجاح في تخزين الكائنات الثنائية الكبيرة |  لم يتمكن من إعداد رابط الإخراج |
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

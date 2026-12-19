@@ -1,82 +1,82 @@
-# Bodenfeuchtigkeit messen - Virtuelle IoT-Hardware
+# Bodenfeuchtigkeit messen – Virtuelle IoT-Hardware
 
-In diesem Teil der Lektion fügen Sie Ihrem virtuellen IoT-Gerät einen kapazitiven Bodenfeuchtigkeitssensor hinzu und lesen Werte von diesem aus.
+In diesem Teil der Lektion fügst du deinem virtuellen IoT-Gerät einen kapazitiven Bodenfeuchtesensor hinzu und liest Werte von ihm aus.
 
 ## Virtuelle Hardware
 
-Das virtuelle IoT-Gerät verwendet einen simulierten Grove kapazitiven Bodenfeuchtigkeitssensor. Dies hält diese Übung identisch mit der Verwendung eines Raspberry Pi mit einem physischen Grove kapazitiven Bodenfeuchtigkeitssensor.
+Das virtuelle IoT-Gerät verwendet einen simulierten kapazitiven Grove-Bodenfeuchtesensor. Dadurch entspricht dieses Labor dem Einsatz eines Raspberry Pi mit einem physischen kapazitiven Grove-Bodenfeuchtesensor.
 
-In einem physischen IoT-Gerät wäre der Bodenfeuchtigkeitssensor ein kapazitiver Sensor, der die Bodenfeuchtigkeit misst, indem er die Kapazität des Bodens erkennt – eine Eigenschaft, die sich mit der Bodenfeuchtigkeit ändert. Mit zunehmender Bodenfeuchtigkeit sinkt die Spannung.
+Bei einem physischen IoT-Gerät wäre der Bodenfeuchtesensor ein kapazitiver Sensor, der die Bodenfeuchtigkeit misst, indem er die Kapazität des Bodens erfasst – eine Eigenschaft, die sich mit der Bodenfeuchtigkeit verändert. Wenn die Bodenfeuchtigkeit steigt, sinkt die Spannung.
 
-Dies ist ein analoger Sensor, der einen simulierten 10-Bit-ADC verwendet, um einen Wert zwischen 1 und 1.023 zu melden.
+Dies ist ein analoger Sensor, der einen simulierten 10-Bit-ADC verwendet, um einen Wert zwischen 1 und 1.023 auszugeben.
 
-### Den Bodenfeuchtigkeitssensor zu CounterFit hinzufügen
+### Den Bodenfeuchtesensor zu CounterFit hinzufügen
 
-Um einen virtuellen Bodenfeuchtigkeitssensor zu verwenden, müssen Sie ihn zur CounterFit-App hinzufügen.
+Um einen virtuellen Bodenfeuchtesensor zu verwenden, musst du ihn zur CounterFit-App hinzufügen.
 
-#### Aufgabe - Den Bodenfeuchtigkeitssensor zu CounterFit hinzufügen
+#### Aufgabe – Den Bodenfeuchtesensor zu CounterFit hinzufügen
 
-Fügen Sie den Bodenfeuchtigkeitssensor zur CounterFit-App hinzu.
+Füge den Bodenfeuchtesensor zur CounterFit-App hinzu.
 
-1. Erstellen Sie eine neue Python-App auf Ihrem Computer in einem Ordner namens `soil-moisture-sensor` mit einer einzigen Datei namens `app.py` und einer Python-virtuellen Umgebung, und fügen Sie die CounterFit-Pip-Pakete hinzu.
+1. Erstelle auf deinem Computer in einem Ordner namens `soil-moisture-sensor` eine neue Python-App mit einer einzelnen Datei namens `app.py` und einer virtuellen Python-Umgebung und füge die CounterFit-Pip-Pakete hinzu.
 
-    > ⚠️ Sie können [die Anweisungen zum Erstellen und Einrichten eines CounterFit-Python-Projekts in Lektion 1 bei Bedarf nachlesen](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Du kannst dich bei Bedarf auf [die Anleitung zum Erstellen und Einrichten eines CounterFit-Python-Projekts in Lektion 1 beziehen](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Stellen Sie sicher, dass die CounterFit-Web-App läuft.
+1. Stelle sicher, dass die CounterFit-Web-App läuft.
 
-1. Erstellen Sie einen Bodenfeuchtigkeitssensor:
+1. Erstelle einen Bodenfeuchtesensor:
 
-    1. Wählen Sie im Feld *Create sensor* im Bereich *Sensors* im Dropdown-Menü *Sensor type* die Option *Soil Moisture* aus.
+    1. Wähle im Feld *Sensor erstellen* im Bereich *Sensoren* das Dropdown-Menü des Feldes *Sensortyp* aus und wähle *Bodenfeuchtigkeit*.
 
-    1. Lassen Sie die *Units* auf *NoUnits* eingestellt.
+    1. Lass die *Einheiten* auf *NoUnits*
 
-    1. Stellen Sie sicher, dass der *Pin* auf *0* gesetzt ist.
+    1. Stelle sicher, dass der *Pin* auf *0*
 
-    1. Wählen Sie die Schaltfläche **Add**, um den *Soil Moisture*-Sensor auf Pin 0 zu erstellen.
+    1. Wähle die **Hinzufügen** Schaltfläche, um den *Bodenfeuchtigkeit* Sensor an Pin 0 zu erstellen
 
-    ![Die Einstellungen des Bodenfeuchtigkeitssensors](../../../../../translated_images/de/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
+    ![Einstellungen des Bodenfeuchtesensors](../../../../../translated_images/de/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    Der Bodenfeuchtigkeitssensor wird erstellt und erscheint in der Sensorliste.
+    Der Bodenfeuchtesensor wird erstellt und in der Sensorliste angezeigt.
 
-    ![Der erstellte Bodenfeuchtigkeitssensor](../../../../../translated_images/de/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
+    ![Der erstellte Bodenfeuchtesensor](../../../../../translated_images/de/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
-## Das Bodenfeuchtigkeitssensor-Programm schreiben
+## Die Bodenfeuchtesensor-App programmieren
 
-Das Programm für den Bodenfeuchtigkeitssensor kann nun mit den CounterFit-Sensoren geschrieben werden.
+Die Bodenfeuchtesensor-App kann jetzt mithilfe der CounterFit-Sensoren programmiert werden.
 
-### Aufgabe - Das Bodenfeuchtigkeitssensor-Programm schreiben
+### Aufgabe – Die Bodenfeuchtesensor-App programmieren
 
-Schreiben Sie das Programm für den Bodenfeuchtigkeitssensor.
+Programmiere die Bodenfeuchtesensor-App.
 
-1. Stellen Sie sicher, dass die `soil-moisture-sensor`-App in VS Code geöffnet ist.
+1. Stelle sicher, dass die `soil-moisture-sensor` App in VS Code geöffnet ist.
 
-1. Öffnen Sie die Datei `app.py`.
+1. Öffne die `app.py` Datei
 
-1. Fügen Sie den folgenden Code am Anfang von `app.py` hinzu, um die App mit CounterFit zu verbinden:
+1. Füge den folgenden Code am Anfang von `app.py` ein, um die App mit CounterFit zu verbinden:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Fügen Sie den folgenden Code in die Datei `app.py` ein, um einige erforderliche Bibliotheken zu importieren:
+1. Füge den folgenden Code zur `app.py` Datei hinzu, um einige erforderliche Bibliotheken zu importieren:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    Die Anweisung `import time` importiert das `time`-Modul, das später in dieser Aufgabe verwendet wird.
+    Die `import time` Anweisung importiert das `time` Modul, das später in dieser Aufgabe verwendet wird.
 
-    Die Anweisung `from counterfit_shims_grove.adc import ADC` importiert die `ADC`-Klasse, um mit einem virtuellen Analog-Digital-Wandler zu interagieren, der mit einem CounterFit-Sensor verbunden werden kann.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Fügen Sie den folgenden Code darunter ein, um eine Instanz der `ADC`-Klasse zu erstellen:
+1. Füge den folgenden Code darunter ein, um eine Instanz der `ADC` Klasse zu erstellen:
 
     ```python
     adc = ADC()
     ```
 
-1. Fügen Sie eine Endlosschleife hinzu, die von diesem ADC auf Pin 0 liest und das Ergebnis in die Konsole schreibt. Diese Schleife kann dann 10 Sekunden zwischen den Lesevorgängen pausieren.
+1. Füge eine Endlosschleife hinzu, die Werte von diesem ADC an Pin 0 ausliest und das Ergebnis in der Konsole ausgibt. Zwischen den Messungen kann die Schleife jeweils 10 Sekunden warten.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Schreiben Sie das Programm für den Bodenfeuchtigkeitssensor.
         time.sleep(10)
     ```
 
-1. Ändern Sie in der CounterFit-App den Wert des Bodenfeuchtigkeitssensors, der von der App gelesen wird. Sie können dies auf zwei Arten tun:
+1. Ändere in der CounterFit-App den Wert des Bodenfeuchtesensors, den die App ausliest. Dafür gibt es zwei Möglichkeiten:
 
-    * Geben Sie eine Zahl in das Feld *Value* des Bodenfeuchtigkeitssensors ein und klicken Sie auf die Schaltfläche **Set**. Die eingegebene Zahl wird der vom Sensor zurückgegebene Wert sein.
+    * Gib eine Zahl in das Feld *Wert* des Bodenfeuchtesensors ein und wähle dann die **Festlegen** Schaltfläche. Die eingegebene Zahl ist der vom Sensor zurückgegebene Wert.
 
-    * Aktivieren Sie das Kontrollkästchen *Random* und geben Sie einen *Min*- und *Max*-Wert ein, und klicken Sie dann auf die Schaltfläche **Set**. Jedes Mal, wenn der Sensor einen Wert liest, wird eine Zufallszahl zwischen *Min* und *Max* gelesen.
+    * Aktiviere das Kontrollkästchen *Zufällig* und gib einen *Mindestwert* und einen *Höchstwert* ein. Wähle dann die **Festlegen** Schaltfläche. Bei jeder Messung gibt der Sensor eine zufällige Zahl zwischen *Mindestwert* und *Höchstwert*.
 
-1. Führen Sie die Python-App aus. Sie werden die Bodenfeuchtigkeitsmessungen in der Konsole sehen. Ändern Sie den *Value*- oder die *Random*-Einstellungen, um die Werte zu ändern.
+1. Führe die Python-App aus. Die Bodenfeuchtigkeitsmesswerte werden in der Konsole angezeigt. Ändere die *Wert* oder die *Zufällig* Einstellungen, um zu sehen, wie sich der Wert ändert.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,9 +104,13 @@ Schreiben Sie das Programm für den Bodenfeuchtigkeitssensor.
     Soil Moisture: 388
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Diesen Code findest du im Ordner [Code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 Ihr Bodenfeuchtigkeitssensor-Programm war ein Erfolg!
+😀 Dein Bodenfeuchtesensor-Programm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

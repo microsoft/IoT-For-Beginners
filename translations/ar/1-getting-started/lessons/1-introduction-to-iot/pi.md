@@ -1,49 +1,49 @@
-# راسبيري باي
+# Raspberry Pi
 
-[راسبيري باي](https://raspberrypi.org) هو كمبيوتر صغير على لوحة واحدة. يمكنك إضافة أجهزة استشعار ومحركات باستخدام مجموعة واسعة من الأجهزة والنظم البيئية، وفي هذه الدروس ستستخدم نظامًا بيئيًا للأجهزة يسمى [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). ستقوم ببرمجة راسبيري باي والوصول إلى أجهزة استشعار Grove باستخدام لغة بايثون.
+إن [Raspberry Pi](https://raspberrypi.org) هو حاسوب ذو لوحة واحدة. يمكنك إضافة المستشعرات والمشغلات باستخدام مجموعة واسعة من الأجهزة والأنظمة، وفي هذه الدروس سنستخدم نظامًا للأجهزة يُسمى [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). ستبرمج Raspberry Pi وتصل إلى مستشعرات Grove باستخدام Python.
 
-![راسبيري باي 4](../../../../../translated_images/ar/raspberry-pi-4.fd4590d308c3d456.webp)
+![جهاز Raspberry Pi 4](../../../../../translated_images/ar/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## الإعداد
 
-إذا كنت تستخدم راسبيري باي كجهاز إنترنت الأشياء الخاص بك، لديك خياران - يمكنك العمل من خلال جميع هذه الدروس والبرمجة مباشرة على راسبيري باي، أو يمكنك الاتصال به عن بُعد كجهاز "بدون شاشة" والبرمجة من جهاز الكمبيوتر الخاص بك.
+إذا كنت تستخدم Raspberry Pi بوصفه جهاز إنترنت الأشياء لديك، فلديك خياران - يمكنك متابعة جميع هذه الدروس وكتابة التعليمات البرمجية مباشرةً على Raspberry Pi، أو الاتصال عن بُعد بجهاز Raspberry Pi «بلا شاشة» وكتابة التعليمات البرمجية من حاسوبك.
 
-قبل أن تبدأ، تحتاج أيضًا إلى توصيل قبعة قاعدة Grove إلى راسبيري باي.
+قبل البدء، عليك أيضًا توصيل Grove Base Hat بجهاز Raspberry Pi.
 
 ### المهمة - الإعداد
 
-قم بتثبيت قبعة قاعدة Grove على راسبيري باي وقم بتكوين الجهاز.
+ثبّت Grove Base Hat على Raspberry Pi واضبط إعداداته
 
-1. قم بتوصيل قبعة قاعدة Grove إلى راسبيري باي. المقبس الموجود على القبعة يتناسب مع جميع دبابيس GPIO على راسبيري باي، وينزلق بالكامل على الدبابيس ليجلس بثبات على القاعدة. يتم تثبيته فوق راسبيري باي، ويغطيه.
+1. وصّل Grove Base Hat بجهاز Raspberry Pi. يتناسب المقبس الموجود على اللوحة فوق جميع دبابيس GPIO في Raspberry Pi، وينزلق بالكامل فوقها ليستقر بإحكام في مكانه. توضع اللوحة فوق Raspberry Pi وتغطيه.
 
-    ![تركيب قبعة Grove](../../../../../images/pi-grove-hat-fitting.gif)
+    ![تركيب لوحة Grove](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. قرر كيف تريد برمجة راسبيري باي، وانتقل إلى القسم المناسب أدناه:
+1. حدّد الطريقة التي تريد استخدامها للبرمجة على Raspberry Pi، وانتقل إلى القسم المناسب أدناه:
 
-    * [العمل مباشرة على راسبيري باي](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [الوصول عن بُعد لبرمجة راسبيري باي](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [العمل مباشرةً على Raspberry Pi](#work-directly-on-your-pi)
+    * [الوصول عن بُعد لبرمجة Raspberry Pi](#remote-access-to-code-the-pi)
 
-### العمل مباشرة على راسبيري باي
+### العمل مباشرةً على Raspberry Pi
 
-إذا كنت ترغب في العمل مباشرة على راسبيري باي، يمكنك استخدام النسخة المكتبية من نظام تشغيل راسبيري باي وتثبيت جميع الأدوات التي تحتاجها.
+إذا كنت تريد العمل مباشرةً على Raspberry Pi، فيمكنك استخدام إصدار سطح المكتب من Raspberry Pi OS وتثبيت جميع الأدوات التي تحتاج إليها.
 
-#### المهمة - العمل مباشرة على راسبيري باي
+#### المهمة - العمل مباشرةً على Raspberry Pi
 
-قم بإعداد راسبيري باي للتطوير.
+إعداد Raspberry Pi للتطوير.
 
-1. اتبع التعليمات في [دليل إعداد راسبيري باي](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) لإعداد راسبيري باي، وتوصيله بلوحة مفاتيح/فأرة/شاشة، وربطه بشبكة WiFi أو شبكة إيثرنت، وتحديث البرامج.
+1. اتبع التعليمات الواردة في [دليل إعداد Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) لإعداد Raspberry Pi وتوصيله بلوحة مفاتيح/وفأرة/وشاشة، وتوصيله بشبكة Wi-Fi أو شبكة Ethernet، وتحديث البرنامج.
 
-لبرمجة راسبيري باي باستخدام أجهزة استشعار ومحركات Grove، ستحتاج إلى تثبيت محرر يسمح لك بكتابة كود الجهاز، بالإضافة إلى مكتبات وأدوات مختلفة تتفاعل مع أجهزة Grove.
+لبرمجة Raspberry Pi باستخدام مستشعرات Grove ومشغلاتها، ستحتاج إلى تثبيت محرر يتيح لك كتابة التعليمات البرمجية للجهاز، بالإضافة إلى مكتبات وأدوات متنوعة تتفاعل مع أجهزة Grove.
 
-1. بمجرد إعادة تشغيل راسبيري باي، قم بتشغيل الطرفية بالنقر على أيقونة **Terminal** في شريط القائمة العلوي، أو اختر *Menu -> Accessories -> Terminal*
+1. بعد إعادة تشغيل Raspberry Pi، شغّل الطرفية بالنقر على **الطرفية** في شريط القائمة العلوي، أو باختيار *القائمة -> الملحقات -> الطرفية*
 
-1. قم بتشغيل الأمر التالي لضمان تحديث نظام التشغيل والبرامج المثبتة:
+1. نفّذ الأمر التالي للتأكد من أن نظام التشغيل والبرامج المثبتة محدّثة:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. قم بتشغيل الأوامر التالية لتثبيت جميع المكتبات اللازمة لأجهزة Grove:
+1. نفّذ الأوامر التالية لتثبيت جميع المكتبات اللازمة لأجهزة Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@
     sudo raspi-config nonint do_i2c 0
     ```
 
-    يبدأ ذلك بتثبيت Git، إلى جانب Pip لتثبيت حزم بايثون.
+    يبدأ هذا بتثبيت Git، إلى جانب Pip لتثبيت حزم Python.
 
-    واحدة من الميزات القوية لبايثون هي القدرة على تثبيت [حزم Pip](https://pypi.org) - وهي حزم من الكود مكتوبة من قبل أشخاص آخرين ومنشورة على الإنترنت. يمكنك تثبيت حزمة Pip على جهاز الكمبيوتر الخاص بك بأمر واحد، ثم استخدام تلك الحزمة في الكود الخاص بك.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    تحتاج حزم بايثون الخاصة بـ Seeed Grove إلى التثبيت من المصدر. هذه الأوامر ستقوم باستنساخ المستودع الذي يحتوي على الكود المصدري لهذه الحزمة، ثم تثبيته محليًا.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 بشكل افتراضي، عندما تقوم بتثبيت حزمة، تكون متاحة في كل مكان على جهاز الكمبيوتر الخاص بك، وهذا يمكن أن يؤدي إلى مشاكل في إصدارات الحزم - مثل اعتماد تطبيق واحد على إصدار معين من الحزمة الذي يتعطل عند تثبيت إصدار جديد لتطبيق مختلف. لتجنب هذه المشكلة، يمكنك استخدام [بيئة افتراضية لبايثون](https://docs.python.org/3/library/venv.html)، وهي نسخة من بايثون في مجلد مخصص، وعندما تقوم بتثبيت حزم Pip يتم تثبيتها فقط في ذلك المجلد. لن تستخدم البيئات الافتراضية عند استخدام راسبيري باي. يقوم سكربت تثبيت Grove بتثبيت حزم بايثون الخاصة بـ Grove عالميًا، لذا إذا كنت ترغب في استخدام بيئة افتراضية، ستحتاج إلى إعداد البيئة الافتراضية ثم إعادة تثبيت حزم Grove يدويًا داخل تلك البيئة. من الأسهل استخدام الحزم العالمية، خاصةً لأن العديد من مطوري راسبيري باي يقومون بإعادة تهيئة بطاقة SD نظيفة لكل مشروع.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    أخيرًا، يتم تمكين واجهة I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. أعد تشغيل راسبيري باي إما باستخدام القائمة أو تشغيل الأمر التالي في الطرفية:
+1. أعِد تشغيل Raspberry Pi إما باستخدام القائمة أو بتنفيذ الأمر التالي في الطرفية:
 
     ```sh
     sudo reboot
     ```
 
-1. بمجرد إعادة تشغيل راسبيري باي، أعد تشغيل الطرفية وقم بتشغيل الأمر التالي لتثبيت [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - وهو المحرر الذي ستستخدمه لكتابة كود الجهاز الخاص بك بلغة بايثون.
+1. بعد إعادة تشغيل Raspberry Pi، شغّل الطرفية مجددًا ونفّذ الأمر التالي لتثبيت [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - وهو المحرر الذي ستستخدمه لكتابة التعليمات البرمجية لجهازك بلغة Python.
 
     ```sh
     sudo apt install code
     ```
 
-    بمجرد تثبيته، سيكون VS Code متاحًا من شريط القائمة العلوي.
+    بعد تثبيته، سيكون VS Code متاحًا من القائمة العلوية.
 
-    > 💁 يمكنك استخدام أي محرر أو بيئة تطوير متكاملة (IDE) لبايثون لهذه الدروس إذا كان لديك أداة مفضلة، ولكن الدروس ستقدم تعليمات بناءً على استخدام VS Code.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. قم بتثبيت Pylance. هذا هو امتداد لـ VS Code يوفر دعمًا للغة بايثون. راجع [وثائق امتداد Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) للحصول على تعليمات حول تثبيت هذا الامتداد في VS Code.
+1. ثبّت Pylance. إنه ملحق لـ VS Code يوفّر دعمًا للغة Python. راجع [وثائق ملحق Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) للاطلاع على تعليمات تثبيت هذا الملحق في VS Code.
 
-### الوصول عن بُعد لبرمجة راسبيري باي
+### الوصول عن بُعد لبرمجة Raspberry Pi
 
-بدلاً من البرمجة مباشرة على راسبيري باي، يمكن تشغيله كجهاز "بدون شاشة"، أي غير متصل بلوحة مفاتيح/فأرة/شاشة، وتكوينه وبرمجته من جهاز الكمبيوتر الخاص بك باستخدام Visual Studio Code.
+بدلًا من كتابة التعليمات البرمجية مباشرةً على Raspberry Pi، يمكنك تشغيله «بلا شاشة»، أي من دون توصيله بلوحة مفاتيح/وفأرة/وشاشة، ثم إعداده والبرمجة عليه من حاسوبك باستخدام Visual Studio Code.
 
-#### إعداد نظام تشغيل راسبيري باي
+#### إعداد نظام تشغيل Raspberry Pi
 
-لبرمجة الجهاز عن بُعد، يجب تثبيت نظام تشغيل راسبيري باي على بطاقة SD.
+للبرمجة عن بُعد، يجب تثبيت نظام تشغيل Raspberry Pi على بطاقة SD.
 
-##### المهمة - إعداد نظام تشغيل راسبيري باي
+##### المهمة - إعداد نظام تشغيل Raspberry Pi
 
-قم بإعداد نظام تشغيل راسبيري باي "بدون شاشة".
+إعداد نظام تشغيل Raspberry Pi للعمل بلا شاشة.
 
-1. قم بتنزيل **Raspberry Pi Imager** من [صفحة برامج نظام تشغيل راسبيري باي](https://www.raspberrypi.org/software/) وقم بتثبيته.
+1. نزّل **Raspberry Pi Imager** من [صفحة برامج Raspberry Pi OS](https://www.raspberrypi.org/software/) وثبّته
 
-1. أدخل بطاقة SD في جهاز الكمبيوتر الخاص بك، باستخدام محول إذا لزم الأمر.
+1. أدخل بطاقة SD في حاسوبك، واستخدم محوّلًا عند الحاجة
 
-1. قم بتشغيل Raspberry Pi Imager.
+1. شغّل Raspberry Pi Imager
 
-1. من Raspberry Pi Imager، اختر زر **CHOOSE OS**، ثم اختر *Raspberry Pi OS (Other)*، متبوعًا بـ *Raspberry Pi OS Lite (32-bit)*.
+1. في Raspberry Pi Imager، حدّد زر **CHOOSE OS** ثم اختر *Raspberry Pi OS (Other)*, ثم *Raspberry Pi OS Lite (32-bit)*
 
-    ![Raspberry Pi Imager مع اختيار Raspberry Pi OS Lite](../../../../../translated_images/ar/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager مع تحديد Raspberry Pi OS Lite](../../../../../translated_images/ar/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite هو إصدار من نظام تشغيل راسبيري باي لا يحتوي على واجهة المستخدم الرسومية أو الأدوات القائمة على واجهة المستخدم. هذه الأدوات ليست ضرورية لجهاز "بدون شاشة" وتجعل التثبيت أصغر ووقت التشغيل أسرع.
+    > 💁 Raspberry Pi OS Lite هو إصدار من Raspberry Pi OS لا يتضمن واجهة سطح المكتب أو الأدوات المعتمدة على واجهة المستخدم. لا تحتاج إليها عند استخدام Raspberry Pi بلا شاشة، كما أنها تجعل التثبيت أصغر ووقت الإقلاع أسرع.
 
-1. اختر زر **CHOOSE STORAGE**، ثم اختر بطاقة SD الخاصة بك.
+1. حدّد زر **CHOOSE STORAGE** ثم اختر بطاقة SD
 
-1. قم بتشغيل **خيارات متقدمة** بالضغط على `Ctrl+Shift+X`. تتيح هذه الخيارات بعض التكوين المسبق لنظام تشغيل راسبيري باي قبل نسخه إلى بطاقة SD.
+1. شغّل **Advanced Options** بالضغط على `Ctrl+Shift+X`. تتيح هذه الخيارات إجراء بعض الإعدادات المسبقة لنظام Raspberry Pi OS قبل كتابته على بطاقة SD.
 
-    1. قم بتحديد مربع **Enable SSH**، وقم بتعيين كلمة مرور لمستخدم `pi`. هذه هي كلمة المرور التي ستستخدمها لتسجيل الدخول إلى راسبيري باي لاحقًا.
+    1. حدّد مربع الاختيار **Enable SSH** واضبط كلمة مرور للمستخدم `pi` . ستكون هذه هي كلمة المرور التي تستخدمها لتسجيل الدخول إلى Raspberry Pi لاحقًا.
 
-    1. إذا كنت تخطط للاتصال براسبيري باي عبر WiFi، قم بتحديد مربع **Configure WiFi**، وأدخل SSID وكلمة مرور WiFi الخاصة بك، بالإضافة إلى اختيار بلد WiFi الخاص بك. لا تحتاج إلى القيام بذلك إذا كنت ستستخدم كابل إيثرنت. تأكد من أن الشبكة التي تتصل بها هي نفس الشبكة التي يتصل بها جهاز الكمبيوتر الخاص بك.
+    1. إذا كنت تخطط للاتصال بـ Raspberry Pi عبر Wi-Fi، فحدّد مربع الاختيار **Configure WiFi** وأدخل SSID لشبكة Wi-Fi وكلمة مرورها، وحدّد بلد شبكة Wi-Fi أيضًا. لا تحتاج إلى ذلك إذا كنت ستستخدم كابل Ethernet. تأكد من أن الشبكة التي تتصل بها هي الشبكة نفسها التي يتصل بها حاسوبك.
 
-    1. قم بتحديد مربع **Set locale settings**، وقم بتعيين بلدك ومنطقتك الزمنية.
+    1. حدّد مربع الاختيار **Set locale settings** واضبط بلدك ومنطقتك الزمنية
 
-    1. اختر زر **SAVE**.
+    1. حدّد زر **SAVE** ‏
 
-1. اختر زر **WRITE** لكتابة نظام التشغيل إلى بطاقة SD. إذا كنت تستخدم macOS، سيُطلب منك إدخال كلمة المرور الخاصة بك لأن الأداة الأساسية التي تكتب صور الأقراص تحتاج إلى وصول مميز.
+1. حدّد زر **WRITE** لكتابة نظام التشغيل على بطاقة SD. إذا كنت تستخدم macOS، فسيُطلب منك إدخال كلمة مرورك، لأن الأداة الأساسية التي تكتب صور الأقراص تحتاج إلى صلاحيات خاصة.
 
-سيتم كتابة نظام التشغيل إلى بطاقة SD، وبمجرد الانتهاء سيتم إخراج البطاقة بواسطة نظام التشغيل، وستتلقى إشعارًا. قم بإزالة بطاقة SD من جهاز الكمبيوتر الخاص بك، وأدخلها في راسبيري باي، وقم بتشغيل الجهاز وانتظر حوالي دقيقتين حتى يتم تشغيله بشكل صحيح.
+ستتم كتابة نظام التشغيل على بطاقة SD، وبعد اكتمال العملية سيُخرج نظام التشغيل البطاقة ويُعلمك بذلك. أخرج بطاقة SD من حاسوبك، وأدخلها في Raspberry Pi، وشغّله وانتظر نحو دقيقتين حتى يقلع على النحو الصحيح.
 
-#### الاتصال براسبيري باي
+#### الاتصال بـ Raspberry Pi
 
-الخطوة التالية هي الوصول إلى راسبيري باي عن بُعد. يمكنك القيام بذلك باستخدام `ssh`، وهو متاح على macOS، Linux والإصدارات الحديثة من Windows.
+الخطوة التالية هي الوصول إلى Raspberry Pi عن بُعد. يمكنك القيام بذلك باستخدام `ssh`، المتوفر على macOS وLinux والإصدارات الحديثة من Windows.
 
-##### المهمة - الاتصال براسبيري باي
+##### المهمة - الاتصال بـ Raspberry Pi
 
-الوصول إلى راسبيري باي عن بُعد.
+الوصول إلى Raspberry Pi عن بُعد.
 
-1. قم بتشغيل الطرفية أو موجه الأوامر، وأدخل الأمر التالي للاتصال براسبيري باي:
+1. شغّل الطرفية أو موجه الأوامر، وأدخل الأمر التالي للاتصال بـ Raspberry Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    إذا كنت تستخدم Windows بإصدار أقدم لا يحتوي على `ssh` مثبت، يمكنك استخدام OpenSSH. يمكنك العثور على تعليمات التثبيت في [وثائق تثبيت OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    إذا كنت تستخدم إصدارًا أقدم من Windows لا يتضمن `ssh` مثبّتًا، فيمكنك استخدام OpenSSH. يمكنك العثور على تعليمات التثبيت في [وثائق تثبيت OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. يجب أن يتصل هذا براسبيري باي ويطلب كلمة المرور.
+1. من المفترض أن يتصل هذا بـ Raspberry Pi ويطلب كلمة المرور.
 
-    القدرة على العثور على أجهزة الكمبيوتر على شبكتك باستخدام `<hostname>.local` هي إضافة حديثة نسبيًا إلى Linux وWindows. إذا كنت تستخدم Linux أو Windows وواجهت أي أخطاء حول عدم العثور على اسم المضيف، ستحتاج إلى تثبيت برامج إضافية لتمكين الشبكات ZeroConf (المعروفة أيضًا باسم Bonjour من Apple):
+    إن إمكانية العثور على الحواسيب في شبكتك باستخدام `<hostname>.local` إضافة حديثة نسبيًا إلى Linux وWindows. إذا كنت تستخدم Linux أو Windows وظهرت لك أخطاء تفيد بتعذر العثور على اسم المضيف، فستحتاج إلى تثبيت برامج إضافية لتمكين شبكات ZeroConf (وتُعرف أيضًا لدى Apple باسم Bonjour):
 
-    1. إذا كنت تستخدم Linux، قم بتثبيت Avahi باستخدام الأمر التالي:
+    1. إذا كنت تستخدم Linux، فثبّت Avahi باستخدام الأمر التالي:
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. إذا كنت تستخدم Windows، فإن أسهل طريقة لتمكين ZeroConf هي تثبيت [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). يمكنك أيضًا تثبيت [iTunes for Windows](https://www.apple.com/itunes/download/) للحصول على نسخة أحدث من الأداة (التي ليست متاحة بشكل مستقل).
+    1. إذا كنت تستخدم Windows، فإن أسهل طريقة لتمكين ZeroConf هي تثبيت [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). ويمكنك أيضًا تثبيت [iTunes for Windows](https://www.apple.com/itunes/download/) للحصول على إصدار أحدث من الأداة (غير المتاحة بصورة مستقلة).
 
-    > 💁 إذا لم تتمكن من الاتصال باستخدام `raspberrypi.local`، يمكنك استخدام عنوان IP الخاص براسبيري باي. راجع [وثائق عنوان IP الخاص براسبيري باي](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) للحصول على تعليمات حول عدد من الطرق للحصول على عنوان IP.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. أدخل كلمة المرور التي قمت بتعيينها في خيارات Raspberry Pi Imager المتقدمة.
+1. أدخل كلمة المرور التي عيّنتها في الخيارات المتقدمة في Raspberry Pi Imager
 
-#### تكوين البرامج على راسبيري باي
+#### إعداد البرامج على Raspberry Pi
 
-بمجرد الاتصال براسبيري باي، تحتاج إلى التأكد من تحديث نظام التشغيل، وتثبيت مكتبات وأدوات مختلفة تتفاعل مع أجهزة Grove.
+بعد الاتصال بـ Raspberry Pi، عليك التأكد من أن نظام التشغيل محدّث، وتثبيت مكتبات وأدوات متنوعة تتفاعل مع أجهزة Grove.
 
-##### المهمة - تكوين البرامج على راسبيري باي
+##### المهمة - إعداد البرامج على Raspberry Pi
 
-قم بتكوين البرامج المثبتة على راسبيري باي وتثبيت مكتبات Grove.
+اضبط برامج Raspberry Pi المثبتة وثبّت مكتبات Grove.
 
-1. من جلسة `ssh` الخاصة بك، قم بتشغيل الأمر التالي لتحديث ثم إعادة تشغيل راسبيري باي:
+1. من جلسة `ssh` ، نفّذ الأمر التالي لتحديث Raspberry Pi ثم إعادة تشغيله:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    سيتم تحديث راسبيري باي وإعادة تشغيله. ستنتهي جلسة `ssh` عند إعادة تشغيل راسبيري باي، لذا اتركه لمدة حوالي 30 ثانية ثم أعد الاتصال.
+    سيتم تحديث Raspberry Pi وإعادة تشغيله. وستنتهي جلسة `ssh` عند إعادة تشغيل Raspberry Pi، لذا انتظر نحو 30 ثانية ثم أعد الاتصال.
 
-1. من جلسة `ssh` المعاد الاتصال بها، قم بتشغيل الأوامر التالية لتثبيت جميع المكتبات اللازمة لأجهزة Grove:
+1. من جلسة `ssh` بعد إعادة الاتصال، نفّذ الأوامر التالية لتثبيت جميع المكتبات اللازمة لأجهزة Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@
     sudo raspi-config nonint do_i2c 0
     ```
 
-    يبدأ ذلك بتثبيت Git، إلى جانب Pip لتثبيت حزم بايثون.
+    يبدأ هذا بتثبيت Git، إلى جانب Pip لتثبيت حزم Python.
 
-    واحدة من الميزات القوية لبايثون هي القدرة على تثبيت [حزم Pip](https://pypi.org) - وهي حزم من الكود مكتوبة من قبل أشخاص آخرين ومنشورة على الإنترنت. يمكنك تثبيت حزمة Pip على جهاز الكمبيوتر الخاص بك بأمر واحد، ثم استخدام تلك الحزمة في الكود الخاص بك.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    تحتاج حزم بايثون الخاصة بـ Seeed Grove إلى التثبيت من المصدر. هذه الأوامر ستقوم باستنساخ المستودع الذي يحتوي على الكود المصدري لهذه الحزمة، ثم تثبيته محليًا.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 بشكل افتراضي، عندما تقوم بتثبيت حزمة، تكون متاحة في كل مكان على جهاز الكمبيوتر الخاص بك، وهذا يمكن أن يؤدي إلى مشاكل في إصدارات الحزم - مثل اعتماد تطبيق واحد على إصدار معين من الحزمة الذي يتعطل عند تثبيت إصدار جديد لتطبيق مختلف. لتجنب هذه المشكلة، يمكنك استخدام [بيئة افتراضية لبايثون](https://docs.python.org/3/library/venv.html)، وهي نسخة من بايثون في مجلد مخصص، وعندما تقوم بتثبيت حزم Pip يتم تثبيتها فقط في ذلك المجلد. لن تستخدم البيئات الافتراضية عند استخدام راسبيري باي. يقوم سكربت تثبيت Grove بتثبيت حزم بايثون الخاصة بـ Grove عالميًا، لذا إذا كنت ترغب في استخدام بيئة افتراضية، ستحتاج إلى إعداد البيئة الافتراضية ثم إعادة تثبيت حزم Grove يدويًا داخل تلك البيئة. من الأسهل استخدام الحزم العالمية، خاصةً لأن العديد من مطوري راسبيري باي يقومون بإعادة تهيئة بطاقة SD نظيفة لكل مشروع.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    أخيرًا، يتم تمكين واجهة I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. أعد تشغيل راسبيري باي عن طريق تشغيل الأمر التالي:
+1. أعِد تشغيل Raspberry Pi بتنفيذ الأمر التالي:
 
     ```sh
     sudo reboot
     ```
 
-    ستنتهي جلسة `ssh` عند إعادة تشغيل راسبيري باي. لا حاجة لإعادة الاتصال.
+    ستنتهي جلسة `ssh` عند إعادة تشغيل Raspberry Pi. لا حاجة إلى إعادة الاتصال.
 
-#### تكوين VS Code للوصول عن بُعد
+#### إعداد VS Code للوصول عن بُعد
 
-بمجرد تكوين راسبيري باي، يمكنك الاتصال به باستخدام Visual Studio Code (VS Code) من جهاز الكمبيوتر الخاص بك - وهو محرر نصوص مجاني للمطورين ستستخدمه لكتابة كود الجهاز الخاص بك بلغة بايثون.
+بعد إعداد Raspberry Pi، يمكنك الاتصال به باستخدام Visual Studio Code ((VS Code)) من حاسوبك - وهو محرر نصوص مجاني للمطورين ستستخدمه لكتابة التعليمات البرمجية لجهازك بلغة Python.
 
-##### المهمة - تكوين VS Code للوصول عن بُعد
+##### المهمة - إعداد VS Code للوصول عن بُعد
 
-قم بتثبيت البرامج المطلوبة واتصل براسبيري باي عن بُعد.
+ثبّت البرامج المطلوبة واتصل بـ Raspberry Pi عن بُعد.
 
-1. قم بتثبيت VS Code على جهاز الكمبيوتر الخاص بك باتباع [وثائق VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+1. ثبّت VS Code على حاسوبك باتباع [وثائق VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. اتبع التعليمات في [وثائق تطوير VS Code عن بُعد باستخدام SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) لتثبيت المكونات المطلوبة.
+1. اتبع التعليمات الواردة في [وثائق تطوير VS Code عن بُعد باستخدام SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) لتثبيت المكونات المطلوبة
 
-1. باتباع نفس التعليمات، قم بتوصيل VS Code براسبيري باي.
+1. اتبع التعليمات نفسها لتوصيل VS Code بـ Raspberry Pi
 
-1. بمجرد الاتصال، اتبع [إرشادات إدارة الامتدادات](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) لتثبيت امتداد [Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) عن بُعد على راسبيري باي.
+1. بعد الاتصال، اتبع تعليمات [إدارة الملحقات](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) لتثبيت [ملحق Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) عن بُعد على Raspberry Pi
 
 ## مرحبًا بالعالم
-من التقليدي عند البدء بلغة برمجة جديدة أو تقنية جديدة إنشاء تطبيق "Hello World" - وهو تطبيق صغير يعرض نصًا مثل `"Hello World"` للتأكد من أن جميع الأدوات تم إعدادها بشكل صحيح.
 
-تطبيق Hello World الخاص بـ Pi سيضمن أن لديك Python و Visual Studio Code مثبتين بشكل صحيح.
+من المعتاد عند بدء استخدام لغة برمجة أو تقنية جديدة إنشاء تطبيق «مرحبًا بالعالم» - وهو تطبيق صغير يعرض شيئًا مثل النص `"Hello World"` للتأكد من ضبط جميع الأدوات على نحو صحيح.
 
-سيكون هذا التطبيق في مجلد يسمى `nightlight`، وسيتم إعادة استخدامه مع كود مختلف في أجزاء لاحقة من هذا التمرين لبناء تطبيق nightlight.
+سيضمن تطبيق «مرحبًا بالعالم» الخاص بـ Raspberry Pi تثبيت Python وVisual Studio Code على نحو صحيح.
 
-### المهمة - hello world
+سيكون هذا التطبيق في مجلد يُسمى `nightlight`، وسيُعاد استخدامه مع تعليمات برمجية مختلفة في أجزاء لاحقة من هذه المهمة لإنشاء تطبيق الإضاءة الليلية.
 
-قم بإنشاء تطبيق Hello World.
+### المهمة - مرحبًا بالعالم
 
-1. قم بتشغيل VS Code، إما مباشرة على Pi، أو على جهاز الكمبيوتر الخاص بك متصلًا بـ Pi باستخدام امتداد Remote SSH.
+أنشئ تطبيق «مرحبًا بالعالم».
 
-1. قم بتشغيل Terminal الخاص بـ VS Code عن طريق اختيار *Terminal -> New Terminal* أو الضغط على `` CTRL+` ``. سيتم فتحه في دليل المستخدم `pi`.
+1. شغّل VS Code، إما مباشرةً على Raspberry Pi، أو على حاسوبك بعد الاتصال بـ Raspberry Pi باستخدام ملحق Remote SSH
 
-1. قم بتشغيل الأوامر التالية لإنشاء دليل للكود الخاص بك، وإنشاء ملف Python يسمى `app.py` داخل هذا الدليل:
+1. شغّل طرفية VS Code باختيار *الطرفية -> محطة طرفية جديدة، أو بالضغط على `` CTRL+` ``. `pi` ستُفتح في الدليل الرئيسي للمستخدم.
+
+1. نفّذ الأوامر التالية لإنشاء دليل لشفرتك، وإنشاء ملف Python باسم `app.py` داخل ذلك الدليل:
 
     ```sh
     mkdir nightlight
@@ -240,38 +241,40 @@
     touch app.py
     ```
 
-1. افتح هذا المجلد في VS Code عن طريق اختيار *File -> Open...* واختيار مجلد *nightlight*، ثم اختر **OK**.
+1. افتح هذا المجلد في VS Code باختيار *ملف -> فتح...* واختيار مجلد *nightlight* ثم حدّد **موافق**
 
-    ![نافذة فتح VS Code تعرض مجلد nightlight](../../../../../translated_images/ar/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![مربع حوار الفتح في VS Code، ويعرض مجلد nightlight](../../../../../translated_images/ar/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. افتح ملف `app.py` من مستكشف VS Code وأضف الكود التالي:
+1. افتح الملف `app.py` من مستكشف VS Code وأضف الشفرة التالية:
 
     ```python
     print('Hello World!')
     ```
 
-    وظيفة `print` تقوم بطباعة أي شيء يتم تمريره إليها في وحدة التحكم.
+    الدالة `print` تطبع كل ما يُمرَّر إليها في وحدة التحكم.
 
-1. من Terminal الخاص بـ VS Code، قم بتشغيل الأمر التالي لتشغيل تطبيق Python الخاص بك:
+1. من طرفية VS Code، نفّذ ما يلي لتشغيل تطبيق Python:
 
     ```sh
     python app.py
     ```
 
-    > 💁 قد تحتاج إلى استدعاء `python3` بشكل صريح لتشغيل هذا الكود إذا كان لديك Python 2 مثبتًا بالإضافة إلى Python 3 (الإصدار الأحدث). إذا كان Python 2 مثبتًا، فإن استدعاء `python` سيستخدم Python 2 بدلًا من Python 3. بشكل افتراضي، الإصدارات الأحدث من نظام تشغيل Raspberry Pi تحتوي فقط على Python 3 مثبتًا.
+    > 💁 قد تحتاج إلى استدعاء `python3` صراحةً لتشغيل هذه الشفرة إذا كان Python 2 مثبتًا بالإضافة إلى Python 3 ((أحدث إصدار)). `python` إذا كان Python2 مثبتًا لديك، فسيؤدي استدعاء ذلك إلى استخدام Python 2 بدلًا من Python 3. افتراضيًا، لا تحتوي أحدث إصدارات Raspberry Pi OS إلا على Python 3 مثبتًا.
 
-    سيظهر الإخراج التالي في وحدة التحكم:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 يمكنك العثور على هذا الكود في مجلد [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi).
+> 💁 يمكنك العثور على هذه الشفرة في [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) ، وهو مجلد.
 
-😀 لقد نجح برنامج "Hello World" الخاص بك!
+😀 نجح برنامجك «Hello World»!!
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

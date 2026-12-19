@@ -1,10 +1,10 @@
-# Control your nightlight for Internet - Virtual IoT Hardware and Raspberry Pi
+# Control your nightlight through the Internet - Virtual IoT Hardware and Raspberry Pi
 
-For dis part of di lesson, you go send telemetry wey get light levels from your Raspberry Pi or virtual IoT device go one MQTT broker.
+For dis part of di lesson, you go send telemetry wey get light levels from your Raspberry Pi or virtual IoT device go an MQTT broker.
 
 ## Publish telemetry
 
-Di next step na to create one JSON document wey get telemetry and send am go di MQTT broker.
+Di next step na to create JSON document wey get telemetry and send am go di MQTT broker.
 
 ### Task
 
@@ -12,7 +12,7 @@ Publish telemetry go di MQTT broker.
 
 1. Open di nightlight project for VS Code.
 
-1. If you dey use virtual IoT device, make sure say di terminal dey run di virtual environment. If na Raspberry Pi you dey use, you no go need virtual environment.
+1. If you dey use virtual IoT device, make sure say di terminal dey run di virtual environment. If you dey use Raspberry Pi, you no go use virtual environment.
 
 1. Add dis import for di top of di `app.py` file:
 
@@ -20,7 +20,7 @@ Publish telemetry go di MQTT broker.
     import json
     ```
 
-   Di `json` library na im dem dey use to encode di telemetry as JSON document.
+    Di `json` library dey encode di telemetry as JSON document.
 
 1. Add dis one after di `client_name` declaration:
 
@@ -28,9 +28,9 @@ Publish telemetry go di MQTT broker.
     client_telemetry_topic = id + '/telemetry'
     ```
 
-   Di `client_telemetry_topic` na di MQTT topic wey di device go dey publish di light levels put.
+    Di `client_telemetry_topic` na MQTT topic wey di device go publish light levels to.
 
-1. Change wetin dey inside di `while True:` loop for di end of di file to dis one:
+1. Replace wetin dey inside di `while True:` loop for di end of di file wit dis:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Publish telemetry go di MQTT broker.
         time.sleep(5)
     ```
 
-   Dis code go package di light level inside JSON document and publish am go di MQTT broker. E go then sleep small to reduce how often e dey send message.
+    Dis code package di light level inside JSON document and publish am go di MQTT broker. E come sleep so e go reduce how often e dey send messages.
 
-1. Run di code di same way wey you take run di code for di previous part of di assignment. If you dey use virtual IoT device, make sure say di CounterFit app dey run and di light sensor and LED don dey set for di correct pins.
+1. Run di code di same way wey you run di code from di previous part of di assignment. If you dey use virtual IoT device, make sure say di CounterFit app dey run and dem don create di light sensor and LED for di correct pins.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -62,6 +62,6 @@ Publish telemetry go di MQTT broker.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take responsibility for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

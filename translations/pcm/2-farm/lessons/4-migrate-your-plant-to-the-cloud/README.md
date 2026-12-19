@@ -1,169 +1,170 @@
-# Move Your Plant Go Di Cloud
+# Migrate your plant go cloud
 
-![A sketchnote overview of this lesson](../../../../../translated_images/lesson-8.3f21f3c11159e6a0a376351973ea5724d5de68fa23b4288853a174bed9ac48c3.pcm.jpg)
+![Sketchnote wey give overview of dis lesson](../../../../../translated_images/pcm/lesson-8.3f21f3c11159e6a0.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click di image for bigger version.
+> Sketchnote na by [Nitya Narasimhan](https://github.com/nitya). Click di image make e big pass.
 
-Dis lesson na part of di [IoT for Beginners Project 2 - Digital Agriculture series](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) wey di [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) teach.
+Dem teach dis lesson as part of di [IoT for Beginners Project 2 - Digital Agriculture series](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) wey come from [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Connect your device to di cloud wit Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Connect your device to cloud with Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Pre-lecture quiz
+## Quiz before lesson
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Quiz before lesson](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Introduction
 
-For di last lesson, you don learn how to connect your plant to one MQTT broker and control relay from server code wey dey run for your local machine. Dis one na di main idea behind internet-connected automated watering system wey dem dey use for house plants reach commercial farms.
+For di last lesson, you learn how to connect your plant to MQTT broker and control relay from some server code wey dey run for your local system. Dis na di main part of di kind internet-connected automatic watering system wey dem dey use for individual plants for house and for commercial farms.
 
-Di IoT device bin dey communicate wit public MQTT broker to show di principles, but dis no be di most reliable or secure way. For dis lesson, you go learn about di cloud and di IoT features wey public cloud services dey provide. You go also sabi how to move your plant go one of dis cloud services from di public MQTT broker.
+Di IoT device communicate with public MQTT broker to show how di main ideas work, but dis no be di most reliable or secure way. For dis lesson, you go learn about cloud and di IoT features wey public cloud services dey provide. You go also learn how to move your plant from public MQTT broker go one of dese cloud services.
 
-For dis lesson, we go talk about:
+For dis lesson, we go cover:
 
-* [Wetin be di cloud?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Create cloud subscription](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Cloud IoT services](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Create IoT service for di cloud](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Communicate wit IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Connect your device to di IoT service](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Wetin be cloud?](#what-is-the-cloud)
+* [Create cloud subscription](#create-a-cloud-subscription)
+* [Cloud IoT services](#cloud-iot-services)
+* [Create IoT service for cloud](#create-an-iot-service-in-the-cloud)
+* [Communicate with IoT Hub](#communicate-with-iot-hub)
+* [Connect your device to IoT service](#connect-your-device-to-the-iot-service)
 
-## Wetin be di cloud?
+## Wetin be cloud?
 
-Before di cloud, if company wan provide services to dia workers (like database or file storage), or to di public (like websites), dem go build and run data center. E fit be small room wey get few computers or big building wey get plenty computers. Di company go dey manage everything, like:
+Before cloud, when company wan provide services to their workers (like databases or file storage), or to di public (like websites), dem go build and run data center. E fit be one room with small number of computers, or one building with plenty computers. Di company go manage everything, including:
 
 * Buy computers
 * Maintain hardware
 * Power and cooling
 * Networking
-* Security, including di building and di software for di computers
+* Security, including securing di building and di software wey dey inside di computers
 * Install and update software
 
-Dis kind setup dey cost plenty money, need plenty skilled workers, and e dey slow to change if dem need am. For example, if online store wan prepare for busy holiday season, dem go need plan months before to buy more hardware, configure am, install am, and put di software wey go run dia sales. After di holiday season, di computers wey dem buy go just dey idle till di next busy season.
+Dis fit cost plenty money, need plenty skilled workers, and e fit take long to change when dem need am. For example, if online shop need prepare for busy holiday season, dem go need plan months before to buy more hardware, configure am, install am, and install di software wey go run their sales process. After di holiday season finish and sales drop again, dem go get computers wey dem don pay for but dey idle until di next busy season.
 
-✅ You think say dis kind setup go allow companies move fast? If online clothing shop suddenly blow because celebrity wear dia clothes, dem fit increase dia computing power quick to handle di sudden plenty orders?
+✅ You tink say dis go allow companies move fast? If online clothes shop suddenly become popular because celebrity wear their clothes, dem go fit increase their computing power quick enough to handle di sudden plenty orders?
 
-### Na another person computer
+### Another person computer
 
-People dey joke say di cloud na 'another person computer'. Di idea simple - instead of you to buy computers, you go rent another person computer. Di cloud provider go dey manage big data centers. Dem go dey responsible for di hardware, power, cooling, networking, security, updates, everything. As customer, you go just rent di computers wey you need, rent more if demand increase, and reduce am if demand drop. Dis cloud data centers dey all over di world.
+People dey joke say cloud na 'another person computer'. Di first idea simple - instead of buying computers, you rent another person computer. Another person, wey be cloud computing provider, go manage huge data centers. Dem go responsible for buying and installing di hardware, managing power and cooling, networking, building security, hardware and software updates, everything. As customer, you go rent di computers wey you need, rent more when demand suddenly increase, then reduce di number wey you rent if demand drop. Cloud data centers dey all over di world.
 
-![A Microsoft cloud data center](../../../../../translated_images/azure-region-existing.73f704604f2aa6cb9b5a49ed40e93d4fd81ae3f4e6af4a8ca504023902832f56.pcm.png)
-![A Microsoft cloud data center planned expansion](../../../../../translated_images/azure-region-planned-expansion.a5074a1e8af74f156a73552d502429e5b126ea5019274d767ecb4b9afdad442b.pcm.png)
+![One Microsoft cloud data center](../../../../../translated_images/pcm/azure-region-existing.73f704604f2aa6cb.webp)
+![Planned expansion for one Microsoft cloud data center](../../../../../translated_images/pcm/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Dis data centers fit big reach many square kilometers. Di pictures above na Microsoft cloud data center wey dem take some years ago, e show di size and di planned expansion. Di area wey dem clear for di expansion big pass 5 square kilometers.
+Dese data centers fit cover several square kilometers. Dem take di images above some years ago for one Microsoft cloud data center, and dem show di first size plus one planned expansion. Di area wey dem clear for di expansion pass 5 square kilometers.
 
-> 💁 Dis data centers dey use plenty power, some even get dia own power station. Because of di size and di investment wey di cloud providers dey put, dem dey usually dey environmentally friendly. Dem dey more efficient pass plenty small data centers, dem dey use renewable energy, and dem dey try reduce waste, save water, and plant trees to replace di ones wey dem cut down. You fit read more about how one cloud provider dey work on sustainability for di [Azure sustainability site](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Dese data centers need so much power say some of dem get their own power stations. Because dem big and cloud providers invest plenty money for dem, dem usually dey good for environment. Dem dey more efficient than plenty small data centers, dem dey run mostly on renewable energy, and cloud providers dey work hard to reduce waste, use less water, and plant forests again to make up for di ones wey dem cut down to make space for data centers. You fit read more about how one cloud provider dey work on sustainability for di [Azure sustainability site](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Do small research: Check di major clouds like [Azure from Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) or [GCP from Google](https://cloud.google.com). How many data centers dem get, and where dem dey for di world?
+✅ Do small research: Read about di major clouds like [Azure from Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) or [GCP from Google](https://cloud.google.com). How many data centers dem get, and where dem dey for di world?
 
-Using di cloud dey help companies reduce cost, and e allow dem focus on wetin dem sabi do well, while di cloud provider go handle di rest. Companies no need to rent or buy data center space, pay different providers for power and connectivity, or employ experts. Instead, dem go just dey pay one monthly bill to di cloud provider.
+Using cloud dey help companies spend less, and e allow dem focus on wetin dem sabi do best, while di provider handle cloud computing expertise. Companies no need rent or buy space for data centers again, pay different providers for connectivity and power, or employ experts. Instead, dem fit pay one monthly bill to di cloud provider make dem handle everything.
 
-Di cloud provider go use economies of scale to reduce cost, buy computers in bulk, invest in tools to make maintenance easy, and even design dia own hardware to improve dia cloud services.
+Di cloud provider fit use economies of scale to reduce costs, buy computers in bulk for cheaper prices, invest for tools wey go reduce their maintenance work, and even design and build their own hardware to improve their cloud service.
 
 ### Microsoft Azure
 
-Azure na di developer cloud wey Microsoft get, and na di cloud wey you go use for dis lessons. Di video below go give you small overview of Azure:
+Azure na Microsoft developer cloud, and na dis cloud you go use for dese lessons. Di video below give short overview of Azure:
 
-[![Overview of Azure video](../../../../../translated_images/pcm/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Azure overview video](../../../../../translated_images/pcm/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
 ## Create cloud subscription
 
-To use cloud services, you go need to sign up for subscription wit cloud provider. For dis lesson, you go sign up for Microsoft Azure subscription. If you already get Azure subscription, you fit skip dis task. Di subscription details wey we describe here dey correct as at di time wey we write am, but e fit change.
+To use cloud services, you go need sign up for subscription with cloud provider. For dis lesson, you go sign up for Microsoft Azure subscription. If you already get Azure subscription, you fit skip dis task. Di subscription details wey dey here correct as at di time dem write am, but dem fit change.
 
-> 💁 If na your school dey give you access to dis lessons, you fit already get Azure subscription. Check wit your teacher.
+> 💁 If you dey access dese lessons through your school, you fit already get Azure subscription wey you fit use. Check with your teacher.
 
-Two types of free Azure subscription dey wey you fit sign up for:
+Two different kinds of free Azure subscription dey wey you fit sign up for:
 
-* **Azure for Students** - Dis one na for students wey don reach 18 years. You no need credit card to sign up, you go use your school email address to confirm say you be student. When you sign up, you go get US$100 to spend on cloud resources, plus free services like free version of IoT service. E go last for 12 months, and you fit renew am every year wey you still be student.
+* **Azure for Students** - Na subscription wey dem design for students wey don reach 18 years and above. You no need credit card to sign up, and you go use your school email address to confirm say you be student. When you sign up, dem go give you US$100 to spend on cloud resources, plus free services, including free version of IoT service. E go last 12 months, and you fit renew am every year wey you still be student.
 
-* **Azure free subscription** - Dis one na for anybody wey no be student. You go need credit card to sign up, but dem no go charge your card, na just to confirm say you be real person, no be bot. You go get $200 credit to use for di first 30 days, plus free tiers of Azure services. After your credit finish, dem no go charge your card unless you convert to pay-as-you-go subscription.
+* **Azure free subscription** - Na subscription for anybody wey no be student. You go need credit card to sign up for di subscription, but dem no go charge your card; dem go only use am to confirm say you be real person, no be bot. Dem go give you $200 credit wey you fit use on any service for di first 30 days, plus free levels of Azure services. Once you don use all your credit, dem no go charge your card unless you change am to pay-as-you-go subscription.
 
-> 💁 Microsoft dey offer Azure for Students Starter subscription for students wey never reach 18, but as at di time wey we dey write dis, e no support IoT services.
+> 💁 Microsoft dey offer Azure for Students Starter subscription for students wey never reach 18, but as at di time dem write dis, e no support any IoT services.
 
 ### Task - sign up for free cloud subscription
 
-If you be student wey don reach 18 years, you fit sign up for Azure for Students subscription. You go need confirm wit school email address. You fit do am in two ways:
+If you be student wey don reach 18 years and above, you fit sign up for Azure for Students subscription. You go need confirm am with school email address. You fit do dis one of two ways:
 
-* Sign up for GitHub student developer pack for [education.github.com/pack](https://education.github.com/pack). Dis one go give you access to tools and offers, including GitHub and Microsoft Azure. Once you sign up for di developer pack, you fit activate di Azure for Students offer.
+* Sign up for GitHub student developer pack for [education.github.com/pack](https://education.github.com/pack). Dis one give you access to different tools and offers, including GitHub and Microsoft Azure. Once you don sign up for developer pack, you fit activate Azure for Students offer.
 
-* Sign up directly for Azure for Students account for [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Sign up direct for Azure for Students account for [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ If your school email no dey recognized, raise [issue for dis repo](https://github.com/Microsoft/IoT-For-Beginners/issues) and we go see if dem fit add am to di Azure for Students allow list.
+> ⚠️ If dem no recognize your school email address, report an [issue in dis repo](https://github.com/Microsoft/IoT-For-Beginners/issues) and we go see whether dem fit add am to Azure for Students allow list.
 
-If you no be student, or you no get valid school email, you fit sign up for Azure Free subscription.
+If you no be student, or you no get valid school email address, you fit sign up for Azure Free subscription.
 
 * Sign up for Azure Free Subscription for [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
 ## Cloud IoT services
 
-Di public test MQTT broker wey you dey use na good tool to learn, but e get some wahala if you wan use am for commercial purpose:
+Di public MQTT broker wey you don dey use for testing na useful tool when you dey learn, but e get some disadvantages if you wan use am for business:
 
-* Reliability - E be free service wey no get guarantee, dem fit off am anytime
-* Security - E dey public, so anybody fit dey listen to your telemetry or send command to control your hardware
-* Performance - E dey designed for small test messages, e no fit handle plenty messages
-* Discovery - E no get way to know di devices wey dey connected
+* Reliability - na free service wey no get any guarantee, and dem fit shut am down anytime
+* Security - anybody fit access am, so anybody fit listen to your telemetry or send commands to control your hardware
+* Performance - dem design am for only small number of test messages, so e no go manage plenty messages wey dey send
+* Discovery - no way to know which devices dey connected
 
-IoT services for di cloud dey solve dis problems. Big cloud providers dey maintain dem, dem dey invest for reliability and dey ready to fix any issue. Dem get security to stop hackers from reading your data or sending bad commands. Dem dey high performance, fit handle millions of messages every day, and dem dey scale as needed.
+IoT services for cloud dey solve dese problems. Big cloud providers dey maintain dem and invest plenty for reliability, and dem dey ready to fix any problem wey fit happen. Security dey built inside dem to stop hackers from reading your data or sending wrong commands. Dem get high performance too, and dem fit handle millions of messages every day, using cloud to increase capacity as dem need am.
 
-> 💁 Even though you go dey pay monthly fee, most cloud providers dey offer free version of dia IoT service wey get limit for di number of messages per day or devices wey fit connect. Dis free version dey enough for developers to learn. For dis lesson, you go use di free version.
+> 💁 Even though you dey pay monthly fee for dese benefits, most cloud providers dey offer free version of their IoT service, with limited number of messages per day or devices wey fit connect. Dis free version usually pass enough for developer to learn about di service. For dis lesson, you go use free version.
 
-IoT devices dey connect to cloud service either wit device SDK (library wey get code to work wit di service features) or directly wit communication protocol like MQTT or HTTP. Di device SDK dey easy because e dey handle everything for you, like wetin topics to publish or subscribe to, and how to handle security.
+IoT devices dey connect to cloud service either by using device SDK (na library wey get code to work with di service features), or direct through communication protocol like MQTT or HTTP. Device SDK usually na di easiest way because e handle everything for you, like knowing which topics to publish or subscribe to, and how to handle security.
 
-![Devices connect to a service using a device SDK. Server code also connects to the service via an SDK](../../../../../translated_images/iot-service-connectivity.7e873847921a5d6fd60d0ba3a943210194518cee0d4e362476624316443275c3.pcm.png)
+![Devices dey connect to service with device SDK. Server code dey connect to di service through SDK too](../../../../../translated_images/pcm/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Your device go dey communicate wit other parts of your application through dis service - like how you dey send telemetry and receive commands through MQTT. E dey usually use service SDK or similar library. Messages go come from your device to di service, and other parts of your application fit read dem, or send messages back to your device.
+Your device go then communicate with other parts of your application through dis service - similar to how you send telemetry and receive commands through MQTT. Usually dem dey use service SDK or similar library for dis. Messages dey come from your device go di service, where other parts of your application fit read dem, and dem fit send messages back to your device too.
 
-![Devices without a valid secret key cannot connect to the IoT service](../../../../../translated_images/iot-service-allowed-denied-connection.818b0063ac213fb84204a7229303764d9b467ca430fb822b4ac2fca267d56726.pcm.png)
+![Devices wey no get valid secret key no fit connect to IoT service](../../../../../translated_images/pcm/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Dis services dey secure by knowing di devices wey fit connect and send data, either by pre-registering di devices or giving dem secret keys or certificates to register dia self di first time dem connect. Unknown devices no fit connect, di service go reject dem and ignore dia messages.
+Dese services dey provide security by knowing all di devices wey fit connect and send data. Dem fit register di devices with di service before, or give dem secret keys or certificates wey dem fit use register themselves with di service di first time dem connect. Unknown devices no fit connect; if dem try, di service go reject di connection and ignore any messages wey dem send.
 
-✅ Do small research: Wetin be di downside of open IoT service wey any device or code fit connect? You fit find example of hackers wey don take advantage of dis?
+✅ Do small research: Wetin be di disadvantage of open IoT service wey any device or code fit connect to? You fit find specific examples of hackers wey take advantage of dis?
 
-Other parts of your application fit connect to di IoT service to know di devices wey dey connected or registered, and communicate wit dem directly or in bulk.
+Other parts of your application fit connect to IoT service, know all di devices wey connect or register, and communicate with dem direct, in bulk or one by one.
 
-> 💁 IoT services dey also get extra features, and di cloud providers get other services wey fit connect to di IoT service. For example, if you wan store all di telemetry messages wey di devices dey send for database, e dey easy to connect di service to database and stream di data.
+> 💁 IoT services dey provide other features too, and cloud providers get other services and applications wey you fit connect to di service. For example, if you wan store all di telemetry messages wey every device send for database, usually na just small number of clicks for di cloud provider configuration tool to connect di service to database and send di data there.
 
-## Create IoT service for di cloud
+## Create IoT service for cloud
 
-Now wey you don get Azure subscription, you fit sign up for IoT service. Di IoT service wey Microsoft get na Azure IoT Hub.
+Now wey you get Azure subscription, you fit sign up for IoT service. Microsoft IoT service name na Azure IoT Hub.
 
-![The Azure IoT Hub logo](../../../../../translated_images/azure-iot-hub-logo.28a19de76d0a1932464d858f7558712bcdace3e5ec69c434d482ed7ce41c3a26.pcm.png)
+![Azure IoT Hub logo](../../../../../translated_images/pcm/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-Di video below go give you small overview of Azure IoT Hub:
+Di video below give short overview of Azure IoT Hub:
 
-[![Overview of Azure IoT Hub video](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Azure IoT Hub overview video](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-> 🎥 Click di image above to watch di video
+> 🎥 Click di image above make you watch video
 
-✅ Take small time to do research and read di overview of IoT Hub for di [Microsoft IoT Hub documentation](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
-Di cloud services wey dey for Azure fit dey configure through web-based portal, or through command-line interface (CLI). For dis task, you go use CLI.
+✅ Take small time do research and read di overview of IoT hub for di [Microsoft IoT Hub documentation](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-### Task - Install di Azure CLI
+You fit configure cloud services wey Azure provide through web-based portal, or with command-line interface (CLI). For dis task, you go use CLI.
 
-To use di Azure CLI, first you go need install am for your PC or Mac.
+### Task - install Azure CLI
 
-1. Follow di instructions wey dey for [Azure CLI documentation](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) to install di CLI.
+To use Azure CLI, you first need install am for your PC or Mac.
 
-1. Di Azure CLI get plenty extensions wey dey add power to manage different Azure services. Install di IoT extension by running dis command for your command line or terminal:
+1. Follow di instructions for di [Azure CLI documentation](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) to install CLI.
+
+1. Azure CLI get plenty extensions wey add features to manage different Azure services. Install IoT extension by running dis command from your command line or terminal:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. For your command line or terminal, run dis command to log in to your Azure subscription from di Azure CLI.
+1. From your command line or terminal, run dis command to log in to your Azure subscription from Azure CLI.
 
     ```sh
     az login
     ```
 
-    One web page go open for your default browser. Log in with di account wey you use sign up for your Azure subscription. Once you don log in, you fit close di browser tab.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. If you get plenty Azure subscriptions, like di one wey your school provide, and your own Azure for Students subscription, you go need select di one wey you wan use. Run dis command to list all di subscriptions wey you fit access:
+1. Sef you get plenty Azure subscriptions, like one wey your school provide and your own Azure for Students subscription, you go need choose the one wey you wan use. Run dis command to list all the subscriptions wey you fit access:
 
     ```sh
     az account list --output table
     ```
 
-    For di output, you go see di name of each subscription plus di `SubscriptionId`.
+    For the output, you go see the name of each subscription together with im `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -173,29 +174,29 @@ To use di Azure CLI, first you go need install am for your PC or Mac.
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    To select di subscription wey you wan use, use dis command:
+    To choose the subscription wey you wan use, use dis command:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Replace `<SubscriptionId>` with di Id of di subscription wey you wan use. After you run dis command, run di command again to list your accounts. You go see di `IsDefault` column go show `True` for di subscription wey you just set.
+    Change `<SubscriptionId>` to the Id of the subscription wey you wan use. After you run dis command, run the command to list your accounts again. You go see say the `IsDefault` column go show as `True` for the subscription wey you just set.
 
-### Task - Create resource group
+### Task - create resource group
 
-Azure services, like IoT Hub instances, virtual machines, databases, or AI services, na wetin dem dey call **resources**. Every resource must dey inside **Resource Group**, wey be logical grouping of one or more resources.
+Azure services, like IoT Hub instances, virtual machines, databases, or AI services, dey called **resources**. Every resource gats dey inside one **Resource Group**, wey be logical group of one or more resources.
 
-> 💁 Resource groups dey help you manage plenty services at once. For example, when you don finish all di lessons for dis project, you fit delete di resource group, and all di resources inside go delete automatically.
+> 💁 When you use resource groups, you fit manage plenty services at once. For example, after you don finish all the lessons for dis project, you fit delete the resource group, and e go automatically delete all the resources inside am.
 
-1. Azure get plenty data centers for di world, dem dey divide dem into regions. When you wan create Azure resource or resource group, you go need specify di place wey you wan make dem dey. Run dis command to get di list of locations:
+1. Plenty Azure data centers dey around the world, and dem divide am into regions. When you create Azure resource or resource group, you gats specify where you wan make dem create am. Run dis command to get the list of locations:
 
     ```sh
     az account list-locations --output table
     ```
 
-    You go see list of locations. Di list go long.
+    You go see list of locations. The list go long.
 
-    > 💁 As at di time wey dem write dis, na 65 locations dey wey you fit deploy to.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -207,22 +208,22 @@ Azure services, like IoT Hub instances, virtual machines, databases, or AI servi
     ...
     ```
 
-    Write down di value from di `Name` column of di region wey dey near you. You fit find di regions for map for [Azure geographies page](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Write down the value from the `Name` column for the region wey dey closest to you. You fit find the regions for map on the [Azure geographies page](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Run dis command to create resource group wey dem call `soil-moisture-sensor`. Resource group names must dey unique for your subscription.
+1. Run dis command to create resource group wey dem call `soil-moisture-sensor`. Resource group names gats dey unique inside your subscription.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Replace `<location>` with di location wey you select for di previous step.
+    Change `<location>` to the location wey you choose for the previous step.
 
-### Task - Create IoT Hub
+### Task - create IoT Hub
 
-You fit now create IoT Hub resource for your resource group.
+Now you fit create IoT Hub resource inside your resource group.
 
-1. Use dis command to create your IoT hub resource:
+1. Use dis command to create your IoT Hub resource:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -231,51 +232,51 @@ You fit now create IoT Hub resource for your resource group.
                       --name <hub_name>
     ```
 
-    Replace `<hub_name>` with name for your hub. Dis name must dey globally unique - e mean say no other IoT Hub wey anybody don create fit get di same name. Dis name dey use for URL wey dey point to di hub, so e must dey unique. Use something like `soil-moisture-sensor-` plus add unique identifier for di end, like random words or your name.
+    Change `<hub_name>` to name for your hub. Dis name gats dey unique for the whole world - meaning say nobody else fit create IoT Hub with the same name. Dem dey use dis name for URL wey point to the hub, so e gats dey unique. Use something like `soil-moisture-sensor-` then add unique identifier for the end, like some random words or your name.
 
-    Di `--sku F1` option dey tell am to use free tier. Di free tier dey support 8,000 messages per day plus most of di features wey di full-price tiers get.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Different pricing levels for Azure services na wetin dem dey call tiers. Each tier get different cost and dey provide different features or data volumes.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 If you wan learn more about pricing, you fit check di [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    Di `--partition-count 2` option dey define how many streams of data di IoT Hub go support, more partitions dey reduce data blocking when plenty things dey read and write from di IoT Hub. Partitions dey outside di scope of dis lessons, but dis value need dey set to create free tier IoT Hub.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 You fit only get one free tier IoT Hub per subscription.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-Di IoT Hub go dey create. E fit take one minute or so to complete.
+Dem go create the IoT Hub. E fit take around one minute to finish.
 
 ## Communicate with IoT Hub
 
-For di previous lesson, you use MQTT and send messages back and forth for different topics, with di different topics get different purposes. Instead of send messages for different topics, IoT Hub get defined ways wey di device fit communicate with di Hub, or di Hub fit communicate with di device.
+For the previous lesson, you use MQTT and send messages go and come for different topics, and each topic get different purpose. Instead of sending messages through different topics, IoT Hub get some defined ways for the device to communicate with the Hub, or for the Hub to communicate with the device.
 
-> 💁 Di communication between IoT Hub and your device fit use MQTT, HTTPS or AMQP.
+> 💁 Under the hood, dis communication between IoT Hub and your device fit use MQTT, HTTPS or AMQP.
 
-* Device to cloud (D2C) messages - na messages wey device dey send go IoT Hub, like telemetry. Your application code fit read dem from di IoT Hub.
+* Device to cloud (D2C) messages - na messages wey device send go IoT Hub, like telemetry. Your application code fit then read dem from the IoT Hub.
 
-    > 🎓 Di IoT Hub dey use Azure service wey dem call [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). When you dey write code to read messages wey dem send to di hub, dem dey call dem events.
+    > 🎓 Under the hood, IoT Hub dey use Azure service wey dem call [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). When you write code to read messages wey dem send to the hub, dem often dey call dem events.
 
-* Cloud to device (C2D) messages - na messages wey application code dey send through IoT Hub go IoT device.
+* Cloud to device (C2D) messages - na messages wey application code send through IoT Hub go IoT device
 
-* Direct method requests - na messages wey application code dey send through IoT Hub go IoT device to request make di device do something, like control actuator. Dis messages dey need response so your application code fit know if e process am well.
+* Direct method requests - na messages wey application code send through IoT Hub go IoT device to request make the device do something, like control actuator. These messages need response so your application code go fit know whether e process dem successfully.
 
-* Device twins - na JSON documents wey dey synchronized between di device and IoT Hub, dem dey use am store settings or other properties wey di device report, or wey di IoT Hub suppose set for di device (dem dey call am desired).
+* Device twins - na JSON documents wey dey synchronized between the device and IoT Hub, and dem dey use am to store settings or other properties wey the device report, or wey IoT Hub suppose set for the device (wey dem know as desired) by the IoT Hub.
 
-IoT Hub fit store messages and direct method requests for configurable time (default na one day), so if device or application code lose connection, e fit still collect messages wey dem send while e dey offline after e reconnect. Device twins dey permanently for IoT Hub, so anytime device fit reconnect and get di latest device twin.
+IoT Hub fit store messages and direct method requests for some period wey you fit configure (and e dey one day by default), so if device or application code lose connection, e still fit collect messages wey dem send while e dey offline after e connect again. Device twins dey stay permanently for the IoT Hub, so device fit connect again any time and get the latest device twin.
 
-✅ Do some research: Read more about dis message types for [Device-to-cloud communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), and [Cloud-to-device communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) for di IoT Hub documentation.
+✅ Do small research: Read more about these message types for the [Device-to-cloud communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), and the [Cloud-to-device communications guidance](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) for the IoT Hub documentation.
 
-## Connect your device to di IoT service
+## Connect your device to the IoT service
 
-Once di hub don create, your IoT device fit connect to am. Only registered devices fit connect to service, so you go need register your device first. When you register, you go get connection string wey di device fit use connect. Dis connection string na device specific, e get information about di IoT Hub, di device, and secret key wey go allow di device connect.
+Once dem create the hub, your IoT device fit connect to am. Na registered devices only fit connect to service, so you go need register your device first. When you register am, you fit get connection string wey the device go use to connect. Dis connection string dey specific to the device, and e contain information about IoT Hub, the device, and secret key wey go allow dis device connect.
 
-> 🎓 Connection string na general term for text wey get connection details. Dem dey use am connect to IoT Hubs, databases and plenty other services. E dey usually get identifier for di service, like URL, and security information like secret key. Dem dey pass am to SDKs to connect to di service.
+> 🎓 Connection string na general name for piece of text wey contain connection details. Dem dey use am to connect to IoT Hubs, databases and plenty other services. Dem usually get identifier for the service, like URL, and security information like secret key. Dem dey pass these to SDKs to connect to the service.
 
-> ⚠️ Connection strings suppose dey secure! Security go dey explain well for future lesson.
+> ⚠️ Make sure say connection strings dey secure! Dem go explain security more for one future lesson.
 
-### Task - Register your IoT device
+### Task - register your IoT device
 
-Di IoT device fit dey register with your IoT Hub using Azure CLI.
+You fit register the IoT device with your IoT Hub using Azure CLI.
 
 1. Run dis command to register device:
 
@@ -284,11 +285,11 @@ Di IoT device fit dey register with your IoT Hub using Azure CLI.
                                       --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` with di name wey you use for your IoT Hub.
+    Change `<hub_name>` to the name wey you use for your IoT Hub.
 
-    Dis go create device wey get ID of `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. When your IoT device dey connect to your IoT Hub using SDK, e go need use connection string wey dey give URL of di hub, plus secret key. Run dis command to get di connection string:
+1. When your IoT device connect to your IoT Hub using the SDK, e need connection string wey get the hub URL, together with secret key. Run dis command to get the connection string:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -296,32 +297,32 @@ Di IoT device fit dey register with your IoT Hub using Azure CLI.
                                                       --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` with di name wey you use for your IoT Hub.
+    Change `<hub_name>` to the name wey you use for your IoT Hub.
 
-1. Keep di connection string wey show for di output because you go need am later.
+1. Save the connection string wey show for the output, because you go need am later.
 
-### Task - Connect your IoT device to di cloud
+### Task - connect your IoT device to the cloud
 
-Follow di guide wey dey relevant to connect your IoT device to di cloud:
+Follow the guide wey apply to connect your IoT device to the cloud:
 
 * [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-connect-hub.md)
 
-### Task - Monitor events
+### Task - monitor events
 
-For now, you no go update your server code. Instead, you fit use Azure CLI to monitor events wey dey come from your IoT device.
+For now, you no go update your server code. Instead, you fit use Azure CLI to monitor events from your IoT device.
 
-1. Make sure say your IoT device dey run and dey send soil moisture telemetry values.
+1. Make sure say your IoT device dey run and dey send soil moisture telemetry values
 
-1. Run dis command for your command prompt or terminal to monitor messages wey your IoT device dey send go IoT Hub:
+1. Run dis command for your command prompt or terminal to monitor messages wey dem send to your IoT Hub:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` with di name wey you use for your IoT Hub.
+    Change `<hub_name>` to the name wey you use for your IoT Hub.
 
-    You go see messages dey appear for di console output as dem dey send am from your IoT device.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -345,19 +346,19 @@ For now, you no go update your server code. Instead, you fit use Azure CLI to mo
     }
     ```
 
-    Di contents of di `payload` go match di message wey your IoT device send.
+    The contents of the `payload` go match the message wey your IoT device send.
 
-    > As at di time wey dem write dis, di `az iot` extension no dey fully work for Apple Silicon. If you dey use Apple Silicon device, you go need monitor di messages another way, like using [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Dis messages get plenty properties wey dem dey attach automatically, like di timestamp wey dem send am. Dem dey call dem *annotations*. To see all di message annotations, use dis command:
+1. Dem automatically attach plenty properties to these messages, like the time wey dem send dem. Dem dey call these *annotations*. To see all the message annotations, use dis command:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` with di name wey you use for your IoT Hub.
+    Change `<hub_name>` to the name wey you use for your IoT Hub.
 
-    You go see messages dey appear for di console output as dem dey send am from your IoT device.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -383,15 +384,15 @@ For now, you no go update your server code. Instead, you fit use Azure CLI to mo
     }
     ```
 
-    Di time values for di annotations dey for [UNIX time](https://wikipedia.org/wiki/Unix_time), wey represent di number of seconds since midnight for 1<sup>st</sup> January 1970.
+    The time values for the annotations dey in [UNIX time](https://wikipedia.org/wiki/Unix_time), wey show the number of seconds wey don pass since midnight for 1<sup>st</sup> January 1970.
 
-    Exit di event monitor when you don finish.
+    Exit the event monitor when you are done.
 
-### Task - Control your IoT device
+### Task - control your IoT device
 
-You fit also use Azure CLI to call direct methods for your IoT device.
+You fit also use Azure CLI to call direct methods on your IoT device.
 
-1. Run dis command for your command prompt or terminal to invoke di `relay_on` method for di IoT device:
+1. Run dis command for your command prompt or terminal to call the `relay_on` method for the IoT device:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -400,25 +401,25 @@ You fit also use Azure CLI to call direct methods for your IoT device.
                                     --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` with di name wey you use for your IoT Hub.
+    Change `<hub_name>` to the name wey you use for your IoT Hub.
 
-    Dis go send direct method request for di method wey `method-name` specify. Direct methods fit carry payload wey get data for di method, and you fit specify am for di `method-payload` parameter as JSON.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    You go see di relay turn on, and di output wey match from your IoT device:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Repeat di step wey dey above, but set di `--method-name` to `relay_off`. You go see di relay turn off and di output wey match from di IoT device.
+1. Do the step above again, but set the `--method-name` to `relay_off`. You go see the relay switch off and the matching output from the IoT device.
 
 ---
 
 ## 🚀 Challenge
 
-Di free tier of IoT Hub dey allow 8,000 messages per day. Di code wey you write dey send telemetry messages every 10 seconds. How many messages per day na one message every 10 seconds?
+The free tier of IoT Hub allow 8,000 messages every day. The code wey you write dey send telemetry messages every 10 seconds. How many messages e go send every day if e send one message every 10 seconds?
 
-Think about how often soil moisture measurements suppose dey send? How you fit change your code to stay within di free tier and check as often as e need but no too much? Wetin go happen if you wan add second device?
+Think about how often dem suppose send soil moisture measurements. How you fit change your code so e no go pass the free tier, and check as often as you need but no too often? Wetin if you wan add second device?
 
 ## Post-lecture quiz
 
@@ -426,10 +427,10 @@ Think about how often soil moisture measurements suppose dey send? How you fit c
 
 ## Review & Self Study
 
-Di IoT Hub SDK na open source for both Arduino and Python. For di code repos wey dey GitHub, dem get plenty samples wey dey show how to work with different IoT Hub features.
+The IoT Hub SDK na open source for both Arduino and Python. For the code repos on GitHub, plenty samples dey show how to work with different IoT Hub features.
 
-* If you dey use Wio Terminal, check di [Arduino samples for GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* If you dey use Raspberry Pi or Virtual device, make you check [Python samples for GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* If you dey use Wio Terminal, check out the [Arduino samples on GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* If you dey use Raspberry Pi or Virtual device, check out the [Python samples on GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Assignment
 
@@ -438,6 +439,6 @@ Di IoT Hub SDK na open source for both Arduino and Python. For di code repos wey
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

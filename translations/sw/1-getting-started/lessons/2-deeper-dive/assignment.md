@@ -1,17 +1,19 @@
-# Linganisha na Tofautisha Microcontrollers na Kompyuta za Bodi Moja
+# Linganisha na utofautishe vidhibiti vidogo na kompyuta za ubao mmoja
 
 ## Maelekezo
 
-Somo hili lilijadili microcontrollers na kompyuta za bodi moja. Unda jedwali linalolinganishwa na kuzitofautisha, na taja angalau sababu 2 za kutumia microcontroller badala ya kompyuta ya bodi moja, na angalau sababu 2 za kutumia kompyuta ya bodi moja badala ya microcontroller.
+Somo hili lilihusu vidhibiti vidogo na kompyuta za ubao mmoja. Tengeneza jedwali la kuvilinganisha na kuvitofautisha, na uandike angalau sababu 2 za kutumia kidhibiti kidogo badala ya kompyuta ya ubao mmoja, na angalau sababu 2 za kutumia kompyuta ya ubao mmoja badala ya kidhibiti kidogo.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Vigezo | Bora Kabisa | Inaridhisha | Inahitaji Kuboresha |
-| ------- | ----------- | ----------- | ------------------- |
-| Unda jedwali linalolinganishwa microcontrollers na kompyuta za bodi moja | Imeunda orodha yenye vipengele vingi ikilinganishwa na kutofautisha kwa usahihi | Imeunda orodha yenye vipengele vichache tu | Iliweza kuja na kipengele kimoja tu, au hakuna vipengele vya kulinganisha na kutofautisha |
-| Sababu za kutumia moja badala ya nyingine | Iliweza kutoa sababu 2 au zaidi kwa microcontrollers, na 2 au zaidi kwa kompyuta za bodi moja | Iliweza kutoa sababu 1-2 tu kwa microcontroller, na 1-2 kwa kompyuta ya bodi moja | Haikuweza kutoa sababu 1 au zaidi kwa microcontroller au kwa kompyuta ya bodi moja |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Tengeneza jedwali linalolinganisha vidhibiti vidogo na kompyuta za ubao mmoja | Alitengeneza orodha yenye vipengee kadhaa vinavyolinganisha na kutofautisha kwa usahihi | Alitengeneza orodha yenye vipengee vichache tu | Aliweza kutoa kipengee kimoja tu, au hakuweza kutoa vipengee vyovyote vya kulinganisha na kutofautisha |
+| Sababu za kuchagua kimoja badala ya kingine | Aliweza kutoa sababu 2 au zaidi za kutumia vidhibiti vidogo, na sababu 2 au zaidi za kutumia kompyuta za ubao mmoja | Aliweza kutoa sababu 1–2 tu za kutumia kidhibiti kidogo, na sababu 1–2 za kutumia kompyuta ya ubao mmoja | Hakuweza kutoa hata sababu moja ya kutumia kidhibiti kidogo au kompyuta ya ubao mmoja |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

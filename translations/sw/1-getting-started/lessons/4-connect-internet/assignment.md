@@ -1,19 +1,21 @@
-# Linganisha na tofautisha MQTT na itifaki nyingine za mawasiliano
+# Linganisha na utofautishe MQTT na itifaki nyingine za mawasiliano
 
 ## Maelekezo
 
-Somo hili lilizungumzia MQTT kama itifaki ya mawasiliano. Kuna nyingine, zikiwemo AMQP na HTTP/HTTPS.
+Somo hili lilijadili MQTT kama itifaki ya mawasiliano. Kuna nyingine, zikiwemo AMQP na HTTP/HTTPS.
 
-Fanya utafiti kuhusu hizi zote mbili na uzilinganishe/uzitofautishe na MQTT. Fikiria kuhusu matumizi ya nishati, usalama, na uthabiti wa ujumbe endapo miunganisho itakatika.
+Chunguza zote mbili na ulinganishe/uzitofautishe na MQTT. Fikiria kuhusu matumizi ya nishati, usalama na uhifadhi wa ujumbe iwapo miunganisho itakatika.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Vigezo | Bora Kabisa | Inaridhisha | Inahitaji Kuboresha |
-| ------- | ----------- | ----------- | ------------------- |
-| Linganisha AMQP na MQTT | Anaweza kulinganisha na kutofautisha AMQP na MQTT na anashughulikia nishati, usalama, na uthabiti wa ujumbe. | Anaweza kwa sehemu kulinganisha na kutofautisha AMQP na MQTT na anashughulikia viwili kati ya nishati, usalama, na uthabiti wa ujumbe. | Anaweza kwa sehemu kulinganisha na kutofautisha AMQP na MQTT na anashughulikia kimoja kati ya nishati, usalama, na uthabiti wa ujumbe. |
-| Linganisha HTTP/HTTPS na MQTT | Anaweza kulinganisha na kutofautisha HTTP/HTTPS na MQTT na anashughulikia nishati, usalama, na uthabiti wa ujumbe. | Anaweza kwa sehemu kulinganisha na kutofautisha HTTP/HTTPS na MQTT na anashughulikia viwili kati ya nishati, usalama, na uthabiti wa ujumbe. | Anaweza kwa sehemu kulinganisha na kutofautisha HTTP/HTTPS na MQTT na anashughulikia kimoja kati ya nishati, usalama, na uthabiti wa ujumbe. |
+| Kigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Linganisha AMQP na MQTT | Anaweza kulinganisha na kutofautisha AMQP na MQTT, na anashughulikia matumizi ya nishati, usalama na uhifadhi wa ujumbe. | Anaweza kwa kiasi kulinganisha na kutofautisha AMQP na MQTT, na anashughulikia vipengele viwili kati ya matumizi ya nishati, usalama na uhifadhi wa ujumbe. | Anaweza kwa kiasi kulinganisha na kutofautisha AMQP na MQTT, na anashughulikia kipengele kimoja kati ya matumizi ya nishati, usalama na uhifadhi wa ujumbe. |
+| Linganisha HTTP/HTTPS na MQTT | Anaweza kulinganisha na kutofautisha HTTP/HTTPS na MQTT, na anashughulikia matumizi ya nishati, usalama na uhifadhi wa ujumbe. | Anaweza kwa kiasi kulinganisha na kutofautisha HTTP/HTTPS na MQTT, na anashughulikia vipengele viwili kati ya matumizi ya nishati, usalama na uhifadhi wa ujumbe. | Anaweza kwa kiasi kulinganisha na kutofautisha HTTP/HTTPS na MQTT, na anashughulikia kipengele kimoja kati ya matumizi ya nishati, usalama na uhifadhi wa ujumbe. |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

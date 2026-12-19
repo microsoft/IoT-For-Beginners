@@ -1,163 +1,165 @@
-# Ellenőrizd a gyümölcs minőségét egy IoT eszközzel
+# Gyümölcsminőség ellenőrzése IoT-eszközről
 
-![Egy vázlatos áttekintés erről a leckéről](../../../../../translated_images/hu/lesson-16.215daf18b00631fb.webp)
+![Az óra vázlatos áttekintése](../../../../../translated_images/hu/lesson-16.215daf18b00631fb.webp)
 
-> Vázlat: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Vázlatábra: [Nitya Narasimhan](https://github.com/nitya). Kattintson a képre a nagyobb változat megtekintéséhez.
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Bevezetés
 
-Az előző leckében megismerkedtél a képosztályozókkal, és azzal, hogyan lehet őket betanítani jó és rossz gyümölcsök felismerésére. Ahhoz, hogy ezt a képosztályozót egy IoT alkalmazásban használd, képesnek kell lenned képet rögzíteni valamilyen kamerával, majd ezt a képet a felhőbe küldeni osztályozás céljából.
+Az előző leckében megismerkedtél a képosztályozókkal, és azzal, hogyan taníthatod be őket a jó és a rossz gyümölcs felismerésére. Ahhoz, hogy ezt a képosztályozót IoT-alkalmazásban használd, képesnek kell lenned képet készíteni valamilyen kamerával, majd a felhőbe küldeni, ahol sor kerül az osztályozására.
 
-Ebben a leckében megismerkedsz a kamerás szenzorokkal, és azzal, hogyan használhatod őket egy IoT eszközzel képek rögzítésére. Megtanulod azt is, hogyan hívhatod meg a képosztályozót az IoT eszközödről.
+Ebben a leckében megismerkedsz a kameraszenzorokkal, valamint azzal, hogyan használhatod őket IoT-eszközzel képek készítésére. Azt is megtanulod, hogyan hívhatod meg a képosztályozót az IoT-eszközödről.
 
-Ebben a leckében a következőket tárgyaljuk:
+Ebben a leckében a következőkről lesz szó:
 
-* [Kamerás szenzorok](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Kép rögzítése IoT eszközzel](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Képosztályozó publikálása](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Képek osztályozása IoT eszközről](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [A modell fejlesztése](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Kameraszenzorok](#camera-sensors)
+* [Kép készítése IoT-eszközzel](#capture-an-image-using-an-iot-device)
+* [A képosztályozó közzététele](#publish-your-image-classifier)
+* [Képek osztályozása IoT-eszközről](#classify-images-from-your-iot-device)
+* [A modell továbbfejlesztése](#Improve-the-model)
 
-## Kamerás szenzorok
+## Kameraszenzorok
 
-A kamerás szenzorok, ahogy a nevük is sugallja, olyan kamerák, amelyeket csatlakoztathatsz az IoT eszközödhöz. Ezek képesek állóképeket készíteni vagy folyamatos videót rögzíteni. Néhányuk nyers képadatokat ad vissza, míg mások tömörítik az adatokat egy képformátumba, például JPEG vagy PNG fájlba. Az IoT eszközökkel kompatibilis kamerák általában kisebbek és alacsonyabb felbontásúak, mint amit megszokhattál, de léteznek olyan nagy felbontású kamerák is, amelyek vetekednek a csúcskategóriás telefonokkal. Különféle cserélhető lencséket, többkamerás rendszereket, infravörös hőkamerákat vagy UV kamerákat is beszerezhetsz.
+Ahogy a nevük is mutatja, a kameraszenzorok olyan kamerák, amelyeket IoT-eszközhöz lehet csatlakoztatni. Állóképeket készíthetnek, vagy folyamatos videót rögzíthetnek. Némelyikük nyers képadatokat továbbít, mások pedig JPEG- vagy PNG-fájlba tömörítik azokat. Az IoT-eszközökkel használható kamerák általában jóval kisebbek és alacsonyabb felbontásúak, mint amilyenekhez valószínűleg hozzászoktál, de olyan nagy felbontású kamerák is kaphatók, amelyek felveszik a versenyt a csúcskategóriás telefonokkal. Cserélhető objektívek, többkamerás rendszerek, infravörös hőkamerák és UV-kamerák széles választéka áll rendelkezésre.
 
-![A fény egy jelenetből áthalad egy lencsén, és a CMOS szenzorra fókuszálódik](../../../../../translated_images/hu/cmos-sensor.75f9cd74decb1371.webp)
+![A jelenetből érkező fény áthalad egy objektíven, és egy CMOS-érzékelőre fókuszálódik](../../../../../translated_images/hu/cmos-sensor.75f9cd74decb1371.webp)
 
-A legtöbb kamerás szenzor képszenzorokat használ, ahol minden pixel egy fotodióda. Egy lencse fókuszálja a képet a képszenzorra, és több ezer vagy millió fotodióda érzékeli a rájuk eső fényt, majd ezt pixeladatként rögzíti.
+A legtöbb kameraszenzor olyan képérzékelőt használ, amelynek minden képpontja egy fotodióda. Az objektív a képérzékelőre fókuszálja a képet, a több ezer vagy millió fotodióda pedig érzékeli az egyes pontokra eső fényt, és képpontadatként rögzíti azt.
 
-> 💁 A lencsék megfordítják a képeket, a kamerás szenzor pedig visszafordítja azokat. Ez ugyanígy működik a szemedben is – amit látsz, az fejjel lefelé érzékelődik a szemed hátsó részén, és az agyad korrigálja.
+> 💁 Az objektívek megfordítják a képet, a kameraszenzor pedig a megfelelő irányba fordítja vissza. A szemünk is így működik: amit látunk, az a szemünk hátsó részén fejjel lefelé jelenik meg, az agyunk pedig korrigálja.
 
-> 🎓 A képszenzort Aktív Pixel Szenzornak (APS) nevezik, és a legnépszerűbb APS típus a kiegészítő fém-oxid félvezető szenzor, vagy CMOS. Lehet, hogy hallottad már a CMOS szenzor kifejezést kamerás szenzorokkal kapcsolatban.
+> 🎓 A képérzékelőt aktív képpontos érzékelőnek, vagyis (APS-nek)nevezik, az APS-ek legnépszerűbb típusa pedig a komplementer fém-oxid-félvezető érzékelő, vagyis a CMOS. A kameraszenzorok kapcsán talán már hallottad a CMOS-érzékelő kifejezést.
 
-A kamerás szenzorok digitális szenzorok, amelyek digitális adatként küldik el a képadatokat, általában egy kommunikációt biztosító könyvtár segítségével. A kamerák olyan protokollokat használnak, mint az SPI, hogy nagy mennyiségű adatot tudjanak továbbítani – a képek lényegesen nagyobbak, mint például egy hőmérséklet-érzékelő által küldött egyetlen szám.
+A kameraszenzorok digitális érzékelők, amelyek a képadatokat digitális formában továbbítják, általában egy kommunikációt biztosító könyvtár segítségével. A kamerák olyan protokollokkal csatlakoznak, mint az SPI, amelyek lehetővé teszik nagy mennyiségű adat – képek, amelyek jóval nagyobbak egy hőmérséklet-érzékelőhöz hasonló szenzor által mért egyetlen számnál – továbbítását.
 
-✅ Milyen korlátai vannak a képméretnek IoT eszközök esetében? Gondolj különösen a mikrokontroller hardverek korlátaira.
+✅ Milyen korlátok vonatkoznak a képméretre IoT-eszközök esetén? Gondolj különösen a mikrokontrolleres hardverek korlátaira.
 
-## Kép rögzítése IoT eszközzel
+## Kép készítése IoT-eszközzel
 
-Az IoT eszközöddel képes vagy képet rögzíteni, amelyet osztályozni lehet.
+IoT-eszközöddel képet készíthetsz, amelyet aztán osztályozhatsz.
 
-### Feladat – kép rögzítése IoT eszközzel
+### Feladat – kép készítése IoT-eszközzel
 
-Kövesd a megfelelő útmutatót, hogy képet rögzíts az IoT eszközöddel:
+A megfelelő útmutató segítségével készíts képet az IoT-eszközöddel:
 
-* [Arduino - Wio Terminal](wio-terminal-camera.md)
-* [Egylapkás számítógép - Raspberry Pi](pi-camera.md)
-* [Egylapkás számítógép - Virtuális eszköz](virtual-device-camera.md)
+* [Arduino – Wio Terminal](wio-terminal-camera.md)
+* [Egylapkás számítógép – Raspberry Pi](pi-camera.md)
+* [Egylapkás számítógép – virtuális eszköz](virtual-device-camera.md)
 
-## Képosztályozó publikálása
+## A képosztályozó közzététele
 
-Az előző leckében betanítottad a képosztályozódat. Mielőtt használhatnád az IoT eszközödről, publikálnod kell a modellt.
+Az előző leckében betanítottad a képosztályozót. Mielőtt használhatnád az IoT-eszközödről, közzé kell tenned a modellt.
 
-### Modell iterációk
+### Modellverziók
 
-Amikor az előző leckében a modelledet tanítottad, észrevehetted, hogy a **Teljesítmény** fülön az oldalsávon iterációk jelennek meg. Amikor először tanítottad a modellt, az *1. iteráció* volt látható. Amikor a predikciós képekkel javítottad a modellt, a *2. iteráció* jelent meg.
+Amikor az előző leckében betanítottad a modellt, észrevehetted, hogy a **Teljesítmény** lapon oldalt a modellverziók láthatók. Amikor először tanítottad be a modellt, ezt láthattad: *1. iteráció* a betanítás alatt. Amikor az előrejelzési képek használatával továbbfejlesztetted a modellt, ezt láthattad: *2. iteráció* a betanítás alatt.
 
-Minden alkalommal, amikor tanítod a modellt, egy új iteráció jön létre. Ez egy módja annak, hogy nyomon kövesd a modelled különböző verzióit, amelyeket különböző adathalmazokon tanítottál. Amikor **Gyors tesztet** végzel, egy legördülő menüben kiválaszthatod az iterációt, így összehasonlíthatod az eredményeket több iteráció között.
+Minden alkalommal, amikor betanítod a modellt, létrejön egy új iteráció. Így nyomon követheted a különböző adatkészleteken betanított modellverziókat. Amikor **gyors tesztet**, végzel, egy legördülő listából kiválaszthatod a verziót, így több iteráció eredményeit is összehasonlíthatod.
 
-Amikor elégedett vagy egy iterációval, publikálhatod, hogy külső alkalmazások is használhassák. Így lehet egy publikált verziód, amelyet az eszközeid használnak, miközben egy új verzión dolgozol több iteráción keresztül, majd azt publikálod, amikor elégedett vagy vele.
+Ha elégedett vagy egy iterációval, közzéteheted, hogy külső alkalmazásokból is használható legyen. Így az eszközeid egy közzétett verziót használhatnak, miközben több iteráción keresztül dolgozol egy új verzión, majd azt is közzéteheted, ha elégedett vagy vele.
 
-### Feladat – iteráció publikálása
+### Feladat – egy iteráció közzététele
 
-Az iterációkat a Custom Vision portálon lehet publikálni.
+Az iterációk a Custom Vision portálon tehetők közzé.
 
-1. Nyisd meg a Custom Vision portált a [CustomVision.ai](https://customvision.ai) oldalon, és jelentkezz be, ha még nem tetted meg. Ezután nyisd meg a `fruit-quality-detector` projektedet.
+1. Nyisd meg a Custom Vision portált itt: [CustomVision.ai](https://customvision.ai) és jelentkezz be, ha még nincs megnyitva. Ezután nyisd meg a `fruit-quality-detector` projektedet.
 
-1. Válaszd ki a **Teljesítmény** fület a felső menüből.
+1. Válaszd ki a felül található lehetőségek közül a **Teljesítmény** lapot
 
-1. Az oldalsávon válaszd ki a legújabb iterációt az *Iterációk* listából.
+1. Válaszd ki a legújabb iterációt az oldalsó *Iterációk* listából
 
-1. Kattints az iteráció **Publikálás** gombjára.
+1. Válaszd ki az iterációhoz tartozó **Közzététel** gombot
 
-    ![A publikálás gomb](../../../../../translated_images/hu/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![A Közzététel gomb](../../../../../translated_images/hu/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. A *Modell publikálása* párbeszédablakban állítsd be a *Predikciós erőforrást* a `fruit-quality-detector-prediction` erőforrásra, amelyet az előző leckében hoztál létre. Hagyd meg a nevet `Iteration2`-ként, majd kattints a **Publikálás** gombra.
+1. A *Modell közzététele* párbeszédpanelen állítsd be a *Előrejelzési erőforrás* értékét az előző leckében létrehozott `fruit-quality-detector-prediction` erőforrásra. Hagyd meg a nevet `Iteration2`formában, majd válaszd a **Közzététel** gombot.
 
-1. A publikálás után kattints a **Predikciós URL** gombra. Ez megjeleníti a predikciós API részleteit, amelyeket az IoT eszközödről kell majd meghívnod. Az alsó rész az *Ha van egy képfájlod* címkével van ellátva, és ezek az adatok szükségesek. Másold ki a megjelenített URL-t, amely valami ilyesmi lesz:
+1. A közzététel után válaszd ki az **Előrejelzési URL** gombot. Itt megjelennek az előrejelzési API adatai, amelyekre szükséged lesz ahhoz, hogy az IoT-eszközödről meghívd a modellt. Az alsó szakasz neve: *Ha képfájlod van*, – erre az adatra lesz szükséged. Másold ki a megjelenő URL-t, amely például így nézhet ki:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Ahol `<location>` az a hely, amelyet a Custom Vision erőforrás létrehozásakor használtál, és `<id>` egy hosszú, betűkből és számokból álló azonosító.
+    Ahol `<location>` az a hely lesz, amelyet az egyéni Vision-erőforrás létrehozásakor használtál, a `<id>` pedig egy betűkből és számokból álló hosszú azonosító lesz.
 
-    Másold ki a *Predikciós kulcs* értékét is. Ez egy biztonsági kulcs, amelyet meg kell adnod, amikor meghívod a modellt. Csak azok az alkalmazások használhatják a modellt, amelyek megadják ezt a kulcsot, minden más alkalmazás elutasításra kerül.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![A predikciós API párbeszédablak, amely az URL-t és a kulcsot mutatja](../../../../../translated_images/hu/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/hu/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Amikor egy új iterációt publikálnak, annak más neve lesz. Hogyan gondolod, hogy lehetne megváltoztatni az iterációt, amelyet egy IoT eszköz használ?
+✅ Az újonnan közzétett iteráció neve eltérő lesz. Szerinted hogyan módosíthatnád, hogy melyik iterációt használja az IoT-eszköz?
 
-## Képek osztályozása IoT eszközről
+## Képek osztályozása IoT-eszközről
 
-Most már használhatod ezeket a kapcsolati adatokat, hogy meghívd a képosztályozót az IoT eszközödről.
+Most már használhatod ezeket a kapcsolati adatokat, hogy meghívd a képosztályozót az IoT-eszközödről.
 
-### Feladat – képek osztályozása IoT eszközről
+### Feladat – képek osztályozása IoT-eszközről
 
-Kövesd a megfelelő útmutatót, hogy képeket osztályozz az IoT eszközödről:
+A megfelelő útmutató segítségével osztályozz képeket az IoT-eszközöddel:
 
-* [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [Egylapkás számítógép - Raspberry Pi/Virtuális IoT eszköz](single-board-computer-classify-image.md)
+* [Arduino – Wio Terminal](wio-terminal-classify-image.md)
+* [Egylapkás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-classify-image.md)
 
-## A modell fejlesztése
+## A modell továbbfejlesztése
 
-Előfordulhat, hogy az IoT eszközhöz csatlakoztatott kamerával készített képek eredményei nem felelnek meg az elvárásaidnak. A predikciók nem mindig olyan pontosak, mint a számítógépről feltöltött képek esetében. Ennek oka, hogy a modellt más adatokkal tanították, mint amilyeneket a predikciókhoz használnak.
+Előfordulhat, hogy az IoT-eszközödhöz csatlakoztatott kamerával kapott eredmények nem egyeznek az elvárásaiddal. Az előrejelzések nem mindig olyan pontosak, mint a számítógépről feltöltött képek esetén. Ennek oka, hogy a modellt a jelenleg előrejelzéshez használtaktól eltérő adatokon tanították be.
 
-Ahhoz, hogy a képosztályozó a legjobb eredményeket nyújtsa, olyan képekkel kell tanítani a modellt, amelyek a lehető legjobban hasonlítanak a predikciókhoz használt képekre. Ha például a telefonod kamerájával készítettél képeket a tanításhoz, a képminőség, az élesség és a színek eltérhetnek az IoT eszközhöz csatlakoztatott kamera által készített képektől.
+A képosztályozó legjobb eredményeihez olyan képeken kell betanítanod a modellt, amelyek a lehető legjobban hasonlítanak az előrejelzéshez használt képekre. Ha például a telefonod kamerájával készítettél képeket a betanításhoz, a képminőség, az élesség és a színek eltérhetnek az IoT-eszközhöz csatlakoztatott kamerával készített képekétől.
 
-![2 banán képe, az egyik alacsony felbontású és rossz megvilágítású IoT eszközről, a másik magas felbontású és jó megvilágítású telefonról](../../../../../translated_images/hu/banana-picture-compare.174df164dc326a42.webp)
+![Két banánfotó: egy IoT-eszközzel, gyenge fényviszonyok között készült, alacsony felbontású kép, valamint egy telefonnal, jó fényviszonyok között készült, nagy felbontású kép](../../../../../translated_images/hu/banana-picture-compare.174df164dc326a42.webp)
 
-A fenti képen a bal oldali banánképet egy Raspberry Pi kamerával készítették, a jobb oldalit pedig ugyanarról a banánról, ugyanazon a helyen egy iPhone-nal. Jól látható a minőségbeli különbség – az iPhone képe élesebb, élénkebb színekkel és nagyobb kontraszttal.
+A fenti képen a bal oldali banánfotó Raspberry Pi Camerával készült, a jobb oldali pedig ugyanarról a banánról, ugyanazon a helyen, iPhone-nal. Jól látható a minőségbeli különbség: az iPhone-nal készült kép élesebb, élénkebb színekkel és nagyobb kontraszttal.
 
-✅ Mi más okozhatja, hogy az IoT eszköz által rögzített képek predikciói helytelenek legyenek? Gondolj az IoT eszközök használati környezetére, milyen tényezők befolyásolhatják a rögzített képet?
+✅ Mi más okozhatja, hogy az IoT-eszközöddel rögzített képek alapján téves előrejelzések születnek? Gondolj arra, milyen környezetben használhatnak egy IoT-eszközt, és milyen tényezők befolyásolhatják a rögzített képet.
 
-A modell fejlesztéséhez újra kell tanítanod azt az IoT eszköz által rögzített képekkel.
+A modell továbbfejlesztéséhez újra betaníthatod az IoT-eszközzel rögzített képeken.
 
-### Feladat – a modell fejlesztése
+### Feladat – a modell továbbfejlesztése
 
-1. Osztályozz több képet érett és éretlen gyümölcsökről az IoT eszközöddel.
+1. Az IoT-eszközöddel osztályozz több képet érett és éretlen gyümölcsökről.
 
-1. A Custom Vision portálon tanítsd újra a modellt a *Predikciók* fülön található képekkel.
+1. A Custom Vision portálon tanítsd be újra a modellt a *Előrejelzések* lapon található képekkel.
 
-    > ⚠️ Ha szükséges, hivatkozhatsz [az 1. leckében található utasításokra a képosztályozó újratanításához](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ Szükség esetén olvasd el [az osztályozó újratanítására vonatkozó, az 1. leckében található útmutatót](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Ha a képeid nagyon eltérnek az eredetileg használt képektől, törölheted az összes eredeti képet a *Tanító képek* fülön, a képek kijelölésével és a **Törlés** gomb megnyomásával. Egy kép kijelöléséhez vidd fölé az egeret, és megjelenik egy pipa, amelyre kattintva kijelölheted vagy törölheted a kijelölést.
+1. Ha a képeid nagyon eltérnek az eredeti betanítási képektől, törölheted az összes eredeti képet: jelöld ki őket a *Betanítási képek* lapon, majd válaszd a **Törlés** gombot. Egy kép kijelöléséhez vidd fölé a kurzort, ekkor megjelenik egy pipa; a képet a pipára kattintva jelölheted ki vagy szüntetheted meg a kijelölését.
 
-1. Taníts egy új iterációt a modellből, és publikáld a fent leírt lépések szerint.
+1. Tanítsd be a modell új iterációját, és tedd közzé a fenti lépésekkel.
 
-1. Frissítsd az URL-t a kódodban, és futtasd újra az alkalmazást.
+1. Frissítsd a kódban a végpont URL-jét, majd futtasd újra az alkalmazást.
 
-1. Ismételd meg ezeket a lépéseket, amíg elégedett nem leszel a predikciók eredményeivel.
+1. Ismételd ezeket a lépéseket, amíg elégedett nem leszel az előrejelzések eredményével.
 
 ---
 
 ## 🚀 Kihívás
 
-Mennyire befolyásolja a predikciót a kép felbontása vagy a megvilágítás?
+Mennyire befolyásolja az előrejelzést a kép felbontása és a megvilágítás?
 
-Próbáld megváltoztatni a képek felbontását az eszközöd kódjában, és nézd meg, hogy ez hatással van-e a képek minőségére. Próbálj meg változtatni a megvilágításon is.
+Próbáld meg módosítani az eszköz kódjában a képek felbontását, és nézd meg, változik-e a képek minősége. A megvilágítást is próbáld meg megváltoztatni.
 
-Ha egy gyártási eszközt hoznál létre, amelyet farmokon vagy gyárakban árulnál, hogyan biztosítanád, hogy mindig következetes eredményeket adjon?
+Ha olyan készüléket fejlesztenél, amelyet mezőgazdasági üzemeknek vagy gyáraknak értékesítenél, hogyan biztosítanád, hogy mindig következetes eredményeket adjon?
 
-## Előadás utáni kvíz
+## Óra utáni kvíz
 
-[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Óra utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
 ## Áttekintés és önálló tanulás
 
-A Custom Vision portál segítségével tanítottad a modelledet. Ez feltételezi, hogy rendelkezésre állnak képek – a valóságban azonban előfordulhat, hogy nem tudsz olyan tanító adatokat szerezni, amelyek megegyeznek az eszközöd kamerája által rögzített képekkel. Ezt megkerülheted azzal, hogy közvetlenül az eszközödről tanítasz a tanító API segítségével, így az IoT eszköz által rögzített képekkel taníthatod a modellt.
+Az egyéni Vision-modellt a portálon tanítottad be. Ehhez képekre van szükség, a valóságban azonban előfordulhat, hogy nem tudsz olyan betanítási adatokat szerezni, amelyek megfelelnek az eszközöd kamerájával rögzített képeknek. Ezt úgy kerülheted meg, hogy közvetlenül az eszközödről, a betanítási API használatával tanítod be a modellt az IoT-eszközzel rögzített képeken.
 
-* Olvass utána a tanító API-nak a [Custom Vision SDK gyorsindítójában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python).
+* Olvass a betanítási API-ról itt: [a Custom Vision SDK gyors üzembe helyezési útmutatójának használata](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
 ## Feladat
 
-[Reagálj az osztályozási eredményekre](assignment.md)
+[Válaszadás az osztályozási eredményekre](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

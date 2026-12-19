@@ -1,18 +1,22 @@
-# Bau eines neuen IoT-Geräts
+# Ein neues IoT-Gerät bauen
 
 ## Anweisungen
 
-In den letzten sechs Lektionen haben Sie etwas über digitale Landwirtschaft gelernt und wie man IoT-Geräte verwendet, um Daten zu sammeln, das Pflanzenwachstum vorherzusagen und die Bewässerung basierend auf Bodenfeuchtigkeitsmessungen zu automatisieren.
+In den letzten 6 Lektionen hast du etwas über digitale Landwirtschaft gelernt und darüber, wie du IoT-Geräte nutzen kannst, um Daten zu sammeln, das Pflanzenwachstum vorherzusagen und die Bewässerung anhand von Bodenfeuchtigkeitsmessungen zu automatisieren.
 
-Nutzen Sie das Gelernte, um ein neues IoT-Gerät mit einem Sensor und einem Aktuator Ihrer Wahl zu bauen. Senden Sie Telemetriedaten an einen IoT Hub und verwenden Sie diese, um einen Aktuator über serverlosen Code zu steuern. Sie können einen Sensor und einen Aktuator verwenden, die Sie bereits in diesem oder dem vorherigen Projekt verwendet haben, oder, falls Sie andere Hardware besitzen, etwas Neues ausprobieren.
+Nutze das Gelernte, um ein neues IoT-Gerät mit einem Sensor und einem Aktor deiner Wahl zu bauen. Sende Telemetriedaten an einen IoT Hub und steuere damit über serverlosen Code einen Aktor. Du kannst einen Sensor und einen Aktor verwenden, die du in diesem oder im vorherigen Projekt bereits eingesetzt hast. Wenn du andere Hardware hast, probiere etwas Neues aus.
 
-## Bewertungskriterien
+## Bewertungsraster
 
-| Kriterium | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Programmierung eines IoT-Geräts mit Sensor und Aktuator | Ein IoT-Gerät programmiert, das mit einem Sensor und einem Aktuator funktioniert | Ein IoT-Gerät programmiert, das mit einem Sensor oder einem Aktuator funktioniert | War nicht in der Lage, ein IoT-Gerät mit einem Sensor oder einem Aktuator zu programmieren |
-| Verbindung des IoT-Geräts mit dem IoT Hub | War in der Lage, einen IoT Hub bereitzustellen, Telemetriedaten zu senden und Befehle zu empfangen | War in der Lage, einen IoT Hub bereitzustellen und entweder Telemetriedaten zu senden oder Befehle zu empfangen | War nicht in der Lage, einen IoT Hub bereitzustellen und mit einem IoT-Gerät zu kommunizieren |
-| Steuerung des Aktuators mit serverlosem Code | War in der Lage, eine Azure Function bereitzustellen, um das Gerät basierend auf Telemetrieereignissen zu steuern | War in der Lage, eine Azure Function bereitzustellen, die durch Telemetrieereignisse ausgelöst wird, aber konnte den Aktuator nicht steuern | War nicht in der Lage, eine Azure Function bereitzustellen |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Ein IoT-Gerät so programmieren, dass es einen Sensor und einen Aktor verwendet | Ein IoT-Gerät programmiert, das mit einem Sensor und einem Aktor funktioniert | Ein IoT-Gerät programmiert, das mit einem Sensor oder einem Aktor funktioniert | Konnte kein IoT-Gerät programmieren, das einen Sensor oder einen Aktor verwendet |
+| Das IoT-Gerät mit dem IoT Hub verbinden | Konnte einen IoT Hub bereitstellen, Telemetriedaten dorthin senden und Befehle von dort empfangen | Konnte einen IoT Hub bereitstellen und entweder Telemetriedaten senden oder Befehle empfangen | Konnte keinen IoT Hub bereitstellen und nicht von einem IoT-Gerät aus damit kommunizieren |
+| Den Aktor mit serverlosem Code steuern | Konnte eine Azure Function bereitstellen, die das Gerät als Reaktion auf Telemetrieereignisse steuert | Konnte eine Azure Function bereitstellen, die durch Telemetrieereignisse ausgelöst wird, aber den Aktor nicht steuern | Konnte keine Azure Function bereitstellen |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

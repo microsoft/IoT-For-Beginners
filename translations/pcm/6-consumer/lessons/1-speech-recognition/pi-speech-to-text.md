@@ -1,16 +1,16 @@
-# Speech to text - Raspberry Pi
+# Speech go text - Raspberry Pi
 
-For dis part of di lesson, you go write code wey go change di speech wey dey di audio wey you capture to text using di speech service.
+For dis part of di lesson, you go write code wey go change speech for di audio wey you record to text, using di speech service.
 
 ## Send di audio go di speech service
 
-You fit send di audio go di speech service using di REST API. To use di speech service, first you go need request access token, then use dat token take access di REST API. Dis access tokens dey expire after 10 minutes, so your code suppose dey request dem regularly to make sure say dem dey always up to date.
+You fit send di audio go di speech service using REST API. To use di speech service, first you need request access token, then use dat token to access di REST API. Dis access tokens dey expire after 10 minutes, so your code suppose dey request dem regularly to make sure say dem always dey up to date.
 
 ### Task - get access token
 
 1. Open di `smart-timer` project for your Pi.
 
-1. Comot di `play_audio` function. You no need am again because you no want make di smart timer dey repeat wetin you talk.
+1. Remove di `play_audio` function. You no need am again because you no want smart timer to repeat wetin you talk back to you.
 
 1. Add dis import for di top of di `app.py` file:
 
@@ -18,7 +18,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     import requests
     ```
 
-1. Add dis code above di `while True` loop to set some settings for di speech service:
+1. Add dis code above di `while True` loop to declare some settings for di speech service:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     language = '<language>'
     ```
 
-    Change `<key>` to di API key for your speech service resource. Change `<location>` to di location wey you use when you create di speech service resource.
+    Replace `<key>` with di API key for your speech service resource. Replace `<location>` with di location wey you use wen you create di speech service resource.
 
-    Change `<language>` to di locale name for di language wey you go dey speak, like `en-GB` for English, or `zn-HK` for Cantonese. You fit find list of di supported languages and dia locale names for di [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Under dis one, add dis function to get access token:
+1. For underneath dis, add dis function to get access token:
 
     ```python
     def get_access_token():
@@ -43,9 +43,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
         return str(response.text)
     ```
 
-    Dis one dey call di token issuing endpoint, e dey pass di API key as header. Di call go return access token wey you fit use call di speech services.
+    Dis one dey call token issuing endpoint, and e dey pass di API key as header. Dis call dey return access token wey you fit use to call di speech services.
 
-1. Under dis one, declare function wey go change di speech wey dey di audio wey you capture to text using di REST API:
+1. For underneath dis, declare function to change speech for di audio wey you record to text using REST API:
 
     ```python
     def convert_speech_to_text(buffer):
@@ -67,9 +67,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-    Dis one dey build URL using di location of di speech services resource. E go then put di headers with di access token wey come from di `get_access_token` function, plus di sample rate wey dem use capture di audio. Finally, e go define some parameters wey go follow di URL wey dey contain di language wey dey di audio.
+    Dis one dey build URL using di location of di speech services resource. E then dey put di access token from di `get_access_token` function inside di headers, together with di sample rate wey dem use to record di audio. Last, e dey define some parameters to pass wit di URL, wey get di language wey dem speak for di audio.
 
-1. Under dis one, add dis code to call di REST API and get di text back:
+1. For underneath dis, add dis code to call di REST API and get di text back:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ You fit send di audio go di speech service using di REST API. To use di speech s
         return ''
     ```
 
-    Dis one dey call di URL and decode di JSON value wey dey di response. Di `RecognitionStatus` value wey dey di response go show if di call fit change di speech to text well, and if e be `Success`, di text go return from di function, but if e no be `Success`, e go return empty string.
+    Dis one dey call di URL and decode di JSON value wey dey come inside di response. Di `RecognitionStatus` value for di response dey show whether di call fit successfully change speech to text, and if e `Success` be, di function go return di text; if no be, e go return empty string.
 
-1. Above di `while True:` loop, define function wey go process di text wey di speech to text service return. Dis function go just print di text for di console for now.
+1. Above di `while True:` loop, define function to process di text wey di speech-to-text service return. For now, dis function go just print di text for console.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Finally, change di call to `play_audio` for di `while True` loop to call di `convert_speech_to_text` function, and pass di text to di `process_text` function:
+1. Last, replace di call to `play_audio` inside di `while True` loop wit call to di `convert_speech_to_text` function, and pass di text to di `process_text` function:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Run di code. Press di button and talk for di microphone. Release di button when you don finish, and di audio go change to text and e go print for di console.
+1. Run di code. Press di button and talk into di microphone. Release di button wen you don finish, and dem go change di audio to text and print am for di console.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,15 +105,15 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     Welcome to IoT for beginners.
     ```
 
-    Try different types of sentences, plus sentences wey words dey sound alike but get different meanings. For example, if you dey speak English, talk 'I want to buy two bananas and an apple too', and notice how e go use di correct to, two and too based on di context of di word, no be just di sound.
+    Try different kinds of sentences, including sentences wey get words wey sound di same but get different meanings. For example, if you dey talk English, talk 'I want to buy two bananas and an apple too', and notice how e go use di correct to, two and too based on di context of di word, no be only how e sound.
 
-> 💁 You fit find dis code for di [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) folder.
+> 💁 You fit find dis code inside di [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) folder.
 
-😀 Your speech to text program work well!
+😀 Your speech-to-text program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

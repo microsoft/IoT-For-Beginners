@@ -1,197 +1,200 @@
-# Treeni varude detektorit
+# Treeni kaupade tuvastaja
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-19.cf6973cecadf080c.webp)
+![Selle õppetunni visuaalne kokkuvõte](../../../../../translated_images/et/lesson-19.cf6973cecadf080c.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visuaalse kokkuvõtte autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni vaatamiseks klõpsake pildil.
 
-See video annab ülevaate objektide tuvastamisest Azure Custom Vision teenuse abil, mis on selle õppetunni teema.
+See video annab ülevaate objektituvastusest Azure'i Custom Visioni teenusega, mida käsitletakse selles õppetunnis.
 
-[![Custom Vision 2 - Objektide tuvastamine lihtsaks | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 – objektituvastus lihtsalt | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil
 
-## Eel-loengu viktoriin
+## Eeltest
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Sissejuhatus
 
-Eelmises projektis kasutasite tehisintellekti, et treenida pildiklassifikaatorit – mudelit, mis suudab tuvastada, kas pilt sisaldab midagi, näiteks küpset või toorest vilja. Teine tehisintellekti mudel, mida saab piltidega kasutada, on objektide tuvastamine. Need mudelid ei klassifitseeri pilti siltide järgi, vaid on treenitud objekte ära tundma ja neid piltides leidma, tuvastades mitte ainult objekti olemasolu, vaid ka selle asukoha pildil. See võimaldab lugeda objekte piltidel.
+Eelmises projektis kasutasite tehisintellekti pildiklassifikaatori treenimiseks – see on mudel, mis suudab öelda, kas pildil on midagi, näiteks küpsed või toored viljad. Teine piltidega kasutatav tehisintellekti mudel on objektituvastaja. Need mudelid ei liigita pilti siltide järgi, vaid treenitakse objekte ära tundma ja neid piltidelt leidma. Nad ei tuvasta üksnes objekti olemasolu pildil, vaid ka selle asukoha. Nii saab piltidel olevaid objekte loendada.
 
-Selles õppetunnis õpite objektide tuvastamist, sealhulgas selle kasutamist jaemüügis. Samuti õpite, kuidas treenida objektide detektorit pilves.
+Selles õppetunnis tutvute objektituvastusega ja saate teada, kuidas seda jaekaubanduses kasutada. Samuti õpite pilves objektituvastajat treenima.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Objektide tuvastamine](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektide tuvastamine jaemüügis](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektide detektori treenimine](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektide detektori testimine](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektide detektori uuesti treenimine](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Objektituvastus](#object-detection)
+* [Objektituvastuse kasutamine jaekaubanduses](#use-object-detection-in-retail)
+* [Objektituvastaja treenimine](#train-an-object-detector)
+* [Objektituvastaja testimine](#test-your-object-detector)
+* [Objektituvastaja uuesti treenimine](#retrain-your-object-detector)
 
-## Objektide tuvastamine
+## Objektituvastus
 
-Objektide tuvastamine hõlmab objektide tuvastamist piltidel tehisintellekti abil. Erinevalt eelmises projektis treenitud pildiklassifikaatorist ei ole objektide tuvastamine seotud pildi parima sildi ennustamisega tervikuna, vaid ühe või mitme objekti leidmisega pildil.
+Objektituvastus tähendab tehisintellekti abil piltidel olevate objektide tuvastamist. Erinevalt eelmises projektis treenitud pildiklassifikaatorist ei ennusta objektituvastus tervele pildile kõige sobivamat silti, vaid leiab pildilt ühe või mitu objekti.
 
-### Objektide tuvastamine vs pildiklassifikatsioon
+### Objektituvastus ja piltide klassifitseerimine
 
-Pildiklassifikatsioon seisneb pildi tervikuna klassifitseerimises – millised on tõenäosused, et kogu pilt vastab igale sildile. Tagastatakse tõenäosused iga sildi kohta, mida mudeli treenimiseks kasutati.
+Piltide klassifitseerimine tähendab kogu pildi liigitamist – kui tõenäoline on, et pilt tervikuna vastab igale sildile. Saate iga mudeli treenimiseks kasutatud sildi kohta tõenäosuse.
 
-![Pildiklassifikatsioon india pähklite ja tomatipasta kohta](../../../../../translated_images/et/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![India pähklite ja tomatipasta piltide klassifitseerimine](../../../../../translated_images/et/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Ülaltoodud näites klassifitseeritakse kaks pilti mudeli abil, mis on treenitud klassifitseerima india pähklite karpe või tomatipasta purke. Esimene pilt on india pähklite karp ja sellel on kaks tulemust pildiklassifikaatorist:
-
-| Silt            | Tõenäosus |
-| --------------- | --------: |
-| `india pähklid` | 98.4%     |
-| `tomatipasta`   | 1.6%      |
-
-Teine pilt on tomatipasta purk ja tulemused on:
+Ülaltoodud näites liigitatakse kaks pilti mudeli abil, mida on treenitud eristama india pähklite pakendeid tomatipasta purkidest. Esimesel pildil on india pähklite pakend ja pildiklassifikaator annab kaks tulemust:
 
 | Silt            | Tõenäosus |
-| --------------- | --------: |
-| `india pähklid` | 0.7%      |
-| `tomatipasta`   | 99.3%     |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Võiksite kasutada neid väärtusi koos protsendilise lävega, et ennustada, mis pildil on. Aga mis juhtub, kui pilt sisaldab mitut tomatipasta purki või nii india pähkleid kui ka tomatipastat? Tulemused ei pruugi anda soovitud tulemust. Siin tuleb appi objektide tuvastamine.
+Teisel pildil on tomatipasta purk ja tulemused on järgmised:
 
-Objektide tuvastamine hõlmab mudeli treenimist objektide äratundmiseks. Selle asemel, et anda mudelile pilte, mis sisaldavad objekti, ja öelda, et iga pilt on üks või teine silt, tõstate esile pildi osa, mis sisaldab konkreetset objekti, ja märgistate selle. Võite märgistada ühe objekti pildil või mitu. Nii õpib mudel ära tundma, milline objekt ise välja näeb, mitte ainult millised pildid, mis objekti sisaldavad, välja näevad.
+| Silt            | Tõenäosus |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Kui kasutate seda piltide ennustamiseks, ei saa te tagasi siltide ja protsentide loendit, vaid tuvastatud objektide loendi koos nende piirdekastide ja tõenäosusega, et objekt vastab määratud sildile.
+Nende väärtuste abil saate lävendi protsendimäära põhjal ennustada, mis pildil on. Aga mis siis, kui pildil oleks mitu tomatipastapurki või nii india pähkleid kui ka tomatipastat? Tulemused ei pruugi olla sellised, nagu soovite. Siin tuleb appi objektituvastus.
 
-> 🎓 *Piirdekastid* on kastid objekti ümber.
+Objektituvastus tähendab mudeli treenimist objekte ära tundma. Selle asemel et anda mudelile objektiga pilte ja öelda, et iga pilt vastab ühele või teisele sildile, märgite pildil konkreetset objekti sisaldava ala ja lisate sellele sildi. Ühel pildil saate sildistada ühe või mitu objekti. Nii õpib mudel selgeks, milline objekt ise välja näeb, mitte ainult selle, millised näevad välja objektiga pildid.
 
-![Objektide tuvastamine india pähklite ja tomatipasta kohta](../../../../../translated_images/et/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+Kui kasutate mudelit seejärel piltide ennustamiseks, ei saa te tulemuseks siltide ja protsentide loendit, vaid tuvastatud objektide loendi koos nende piirdekastide ja tõenäosusega, et objekt vastab määratud sildile.
 
-Ülaltoodud pilt sisaldab nii india pähklite karpi kui ka kolme tomatipasta purki. Objektide detektor tuvastas india pähklid, tagastades piirdekasti, mis sisaldab india pähkleid koos protsendilise tõenäosusega, et piirdekast sisaldab objekti, antud juhul 97.6%. Objektide detektor tuvastas ka kolm tomatipasta purki ja annab kolm eraldi piirdekasti, üks iga tuvastatud purgi kohta, ning igaühel on protsendiline tõenäosus, et piirdekast sisaldab tomatipasta purki.
+> 🎓 *Piirdekastid* on objekti ümbritsevad kastid.
 
-✅ Mõelge erinevatele stsenaariumidele, kus võiksite kasutada pildipõhiseid tehisintellekti mudeleid. Millised vajaksid klassifikatsiooni ja millised objektide tuvastamist?
+![India pähklite ja tomatipasta objektituvastus](../../../../../translated_images/et/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-### Kuidas objektide tuvastamine töötab
+Ülaltoodud pildil on nii india pähklite pakend kui ka kolm tomatipastapurki. Objektituvastaja leidis india pähklid ja tagastas neid ümbritseva piirdekasti ning protsendi, mis näitab tõenäosust, et piirdekast sisaldab objekti – antud juhul 97,6%. Objektituvastaja leidis ka kolm tomatipastapurki ja tagastab iga tuvastatud purgi kohta eraldi piirdekasti, millest igaühel on protsendina esitatud tõenäosus, et piirdekast sisaldab tomatipastapurki.
 
-Objektide tuvastamine kasutab keerulisi masinõppe mudeleid. Need mudelid töötavad, jagades pildi mitmeks lahtriks ja kontrollides, kas piirdekasti keskpunkt on pildi keskpunkt, mis vastab ühele mudeli treenimiseks kasutatud pildile. Võite mõelda sellele kui pildiklassifikaatori käivitamisele pildi erinevates osades, et otsida vasteid.
+✅ Mõelge mõnele olukorrale, kus sooviksite kasutada piltidel põhinevaid tehisintellekti mudeleid. Milliste puhul oleks vaja klassifitseerimist ja milliste puhul objektituvastust?
 
-> 💁 See on drastiline lihtsustus. Objektide tuvastamiseks on palju tehnikaid, ja nende kohta saate rohkem lugeda [Wikipedia objektide tuvastamise lehelt](https://wikipedia.org/wiki/Object_detection).
+### Kuidas objektituvastus töötab
 
-Objektide tuvastamiseks on mitmeid erinevaid mudeleid. Üks eriti kuulus mudel on [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), mis on uskumatult kiire ja suudab tuvastada 20 erinevat objekti klassi, nagu inimesed, koerad, pudelid ja autod.
+Objektituvastuses kasutatakse keerukaid masinõppemudeleid. Need mudelid jagavad pildi mitmeks lahtriks ja kontrollivad seejärel, kas piirdekasti keskpunkt asub sellise pildi keskpunktis, mis vastab mõnele mudeli treenimiseks kasutatud pildile. Seda võib ette kujutada nii, nagu käivitataks pildi eri osadel vastete leidmiseks pildiklassifikaator.
 
-✅ Lugege YOLO mudeli kohta aadressil [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+> 💁 See on tugev lihtsustus. Objektituvastuseks on palju tehnikaid ja nende kohta saab lähemalt lugeda lehelt [Vikipeedia objektituvastuse leht](https://wikipedia.org/wiki/Object_detection).
 
-Objektide tuvastamise mudeleid saab uuesti treenida, kasutades ülekandeõpet, et tuvastada kohandatud objekte.
+Objektituvastuseks on mitu erinevat mudelit. Üks eriti tuntud mudel on [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), mis on väga kiire ja suudab tuvastada 20 eri objektiklassi, näiteks inimesi, koeri, pudeleid ja autosid.
 
-## Objektide tuvastamine jaemüügis
+✅ Tutvuge YOLO mudeliga aadressil [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Objektide tuvastamisel on jaemüügis mitmeid kasutusvõimalusi. Mõned neist on:
+Objektituvastusmudeleid saab ülekandeõppe abil kohandatud objektide tuvastamiseks uuesti treenida.
 
-* **Varude kontroll ja loendamine** – tuvastamine, kui riiulitel on vähe kaupa. Kui varud on liiga madalad, saab töötajatele või robotitele saata teateid riiulite täiendamiseks.
-* **Maskide tuvastamine** – poodides, kus on maskipoliitika rahvatervise sündmuste ajal, saab objektide tuvastamine tuvastada inimesi maskidega ja ilma.
-* **Automaatne arveldamine** – tuvastamine, milliseid esemeid riiulitelt võetakse, ja klientide vastav arveldamine.
-* **Ohtude tuvastamine** – tuvastamine, kui põrandal on katkiseid esemeid või lekkinud vedelikke, ja koristusmeeskondade teavitamine.
+## Objektituvastuse kasutamine jaekaubanduses
 
-✅ Tehke veidi uurimistööd: Millised on veel objektide tuvastamise kasutusvõimalused jaemüügis?
+Objektituvastusel on jaekaubanduses mitu kasutusala. Näiteks:
 
-## Objektide detektori treenimine
+* **Laoseisu kontrollimine ja kaupade loendamine** – riiulitel vähese kaubavaru tuvastamine. Kui kaupa on liiga vähe, saab töötajatele või robotitele saata teavitusi riiulite täiendamiseks.
+* **Maskide tuvastamine** – rahvatervise kriiside ajal maskikohustusega kauplustes saab objektituvastus tuvastada, millistel inimestel on mask ees ja millistel mitte.
+* **Automaatne arveldamine** – automatiseeritud kauplustes riiulitelt võetud kaupade tuvastamine ja klientidelt vastava summa küsimine.
+* **Ohtude tuvastamine** – põrandal purunenud esemete või maha läinud vedelike tuvastamine ja koristustöötajate teavitamine.
 
-Objektide detektorit saab treenida Custom Visioni abil, sarnaselt sellele, kuidas treenisite pildiklassifikaatorit.
+✅ Uurige järele: milliseid kasutusvõimalusi võiks objektituvastusel jaekaubanduses veel olla?
 
-### Ülesanne – looge objektide detektor
+## Objektituvastaja treenimine
 
-1. Looge selle projekti jaoks ressursigrupp nimega `stock-detector`.
+Objektituvastajat saab treenida Custom Visioni abil sarnaselt sellele, kuidas treenisite pildiklassifikaatorit.
 
-1. Looge tasuta Custom Vision treenimisressurss ja tasuta Custom Vision ennustusressurss `stock-detector` ressursigrupis. Nimetage need `stock-detector-training` ja `stock-detector-prediction`.
+### Ülesanne – loo objektituvastaja
 
-    > 💁 Teil võib olla ainult üks tasuta treenimis- ja ennustusressurss, seega veenduge, et olete varasemate õppetundide projekti puhastanud.
+1. Loo selle projekti jaoks ressursirühm nimega `stock-detector`
 
-    > ⚠️ Vajadusel saate viidata [juhistele treenimis- ja ennustusressursside loomiseks projektist 4, õppetund 1](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+1. Loo tasuta Custom Visioni treenimisressurss ja tasuta Custom Visioni ennustusressurss `stock-detector` ressursirühmas. Pane neile nimed `stock-detector-training` ja `stock-detector-prediction`.
 
-1. Käivitage Custom Vision portaal aadressil [CustomVision.ai](https://customvision.ai) ja logige sisse Microsofti kontoga, mida kasutasite oma Azure'i konto jaoks.
+    > 💁 Saate kasutada ainult ühte tasuta treenimis- ja ennustusressurssi, seega veenduge, et olete varasemate õppetundide projekti kustutanud.
 
-1. Järgige [Microsofti dokumentatsiooni kiirjuhendi "Objektide detektori loomine" jaotist](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project), et luua uus Custom Vision projekt. Kasutage alati kõige ajakohasemaid dokumente, kuna kasutajaliides võib muutuda.
+    > ⚠️ Vajaduse korral vaadake [projekti 4 õppetunni 1 juhiseid treenimis- ja ennustusressursside loomiseks](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+
+1. Avage Custom Visioni portaal aadressil [CustomVision.ai](https://customvision.ai)ja logige sisse sama Microsofti kontoga, mida kasutasite Azure'i konto jaoks.
+
+1. Järgige Microsofti dokumentatsiooni kiirjuhendi „Objektituvastaja loomine“ jaotist [Loo uus projekt](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) uue Custom Visioni projekti loomiseks. Kasutajaliides võib muutuda ning need juhised on alati kõige ajakohasemad.
 
     Nimetage oma projekt `stock-detector`.
 
-    Projekti loomisel veenduge, et kasutate varem loodud `stock-detector-training` ressurssi. Kasutage *Object Detection* projekti tüüpi ja *Products on Shelves* domeeni.
+    Projekti loomisel kasutage kindlasti varem loodud `stock-detector-training` ressurssi. Valige *Object Detection* projekti tüübiks ja *Products on Shelves* domeeniks.
 
-    ![Custom Vision projekti seaded, kus nimi on fruit-quality-detector, kirjeldust pole, ressurss on fruit-quality-detector-training, projekti tüüp on klassifikatsioon, klassifikatsiooni tüübid on multi class ja domeenid on food](../../../../../translated_images/et/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Custom Visioni projekti sätete kuva. Projekti nimi on fruit-quality-detector, kirjeldus puudub, ressursiks on fruit-quality-detector-training, projekti tüübiks on klassifitseerimine, klassifitseerimistüübiks mitmeklassiline ja domeeniks toit](../../../../../translated_images/et/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ *Products on Shelves* domeen on spetsiaalselt suunatud varude tuvastamiseks poe riiulitel. Lugege rohkem erinevate domeenide kohta [Microsofti dokumentatsiooni domeeni valimise jaotisest](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection).
+    ✅ Riiulitel olevate toodete domeen on mõeldud spetsiaalselt kaupluste riiulitel olevate kaupade tuvastamiseks. Lisateavet eri domeenide kohta leiate Microsofti dokumentatsiooni jaotisest [Domeeni valimine](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Võtke aega, et uurida Custom Vision kasutajaliidest oma objektide detektori jaoks.
+✅ Võtke aega, et tutvuda oma objektituvastaja Custom Visioni kasutajaliidesega.
 
-### Ülesanne – treenige oma objektide detektorit
+### Ülesanne – treeni objektituvastaja
 
-Mudeli treenimiseks vajate pilte, mis sisaldavad tuvastatavaid objekte.
+Mudeli treenimiseks vajate pilte, millel on objektid, mida soovite tuvastada.
 
-1. Koguge pilte, mis sisaldavad tuvastatavat objekti. Teil on vaja vähemalt 15 pilti, mis sisaldavad iga tuvastatavat objekti erinevatest nurkadest ja erinevates valgustingimustes, kuid mida rohkem, seda parem. See objektide detektor kasutab *Products on Shelves* domeeni, seega proovige paigutada objektid nii, nagu need oleksid poe riiulil. Teil on vaja ka mõningaid pilte mudeli testimiseks. Kui tuvastate rohkem kui ühe objekti, vajate testimiseks pilte, mis sisaldavad kõiki objekte.
+1. Koguge pilte, millel on tuvastatav objekt. Iga tuvastatava objekti kohta on vaja vähemalt 15 pilti eri nurkade alt ja erinevates valgustingimustes, kuid mida rohkem, seda parem. See objektituvastaja kasutab domeeni *Products on Shelves* seega proovige paigutada objektid nii, nagu need oleksid poe riiulil. Mudeli testimiseks vajate ka mõnda pilti. Kui tuvastate rohkem kui üht objekti, vajate testpilte, millel on kõik objektid.
 
-    > 💁 Pildid, mis sisaldavad mitut erinevat objekti, arvestatakse 15 pildi miinimumi hulka kõigi pildil olevate objektide jaoks.
+    > 💁 Mitut eri objekti sisaldavad pildid lähevad arvesse iga pildil oleva objekti 15 pildi miinimumnõude täitmisel.
 
-    Teie pildid peaksid olema png või jpeg formaadis, väiksemad kui 6MB. Kui loote need näiteks iPhone'iga, võivad need olla kõrge eraldusvõimega HEIC-pildid, mis tuleb konverteerida ja võib-olla vähendada. Mida rohkem pilte, seda parem, ja teil peaks olema sarnane arv küpseid ja tooreid objekte.
+    Pildid peavad olema PNG- või JPEG-vormingus ja väiksemad kui 6 MB. Näiteks iPhone'iga tehtud pildid võivad olla suure eraldusvõimega HEIC-pildid, mis tuleb teisendada ja võib-olla ka väiksemaks muuta. Mida rohkem pilte, seda parem; küpseid ja tooreid vilju peaks olema ligikaudu sama palju.
 
-    Mudel on mõeldud toodete jaoks riiulitel, seega proovige teha fotod objektidest riiulitel.
+    Mudel on mõeldud riiulitel olevate toodete jaoks, seega proovige pildistada objekte riiulitel.
 
-    Näidispilte, mida saate kasutada, leiate [piltide](../../../../../5-retail/lessons/1-train-stock-detector/images) kaustast, kus on india pähklid ja tomatipasta.
+    Näidispildid leiate [images](../../../../../5-retail/lessons/1-train-stock-detector/images) kaustast. Seal on india pähklite ja tomatipasta pilte, mida saate kasutada.
 
-1. Järgige [Microsofti dokumentatsiooni kiirjuhendi "Piltide üleslaadimine ja märgistamine" jaotist](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), et laadida üles oma treeningpildid. Looge asjakohased sildid sõltuvalt tuvastatavate objektide tüübist.
+1. Järgige Microsofti dokumentatsiooni kiirjuhendi „Objektituvastaja loomine“ jaotist [Piltide üleslaadimine ja sildistamine](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) treeningpiltide üleslaadimiseks. Looge asjakohased sildid olenevalt objektitüüpidest, mida soovite tuvastada.
 
-    ![Üleslaadimise dialoogid, mis näitavad küpsete ja toorete banaanipiltide üleslaadimist](../../../../../translated_images/et/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Üleslaadimisdialoogid, kus laaditakse üles küpsete ja toorete banaanide pilte](../../../../../translated_images/et/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Kui joonistate objektide piirdekaste, hoidke need tihedalt objekti ümber. Kõigi piltide kontuuride joonistamine võib võtta aega, kuid tööriist tuvastab, mida ta arvab olevat piirdekastid, muutes selle kiiremaks.
+    Objektidele piirdekaste joonistades hoidke need tihedalt ümber objekti. Kõigi piltide piiritlemine võib võtta aega, kuid tööriist tuvastab ise võimalikud piirdekastid, mis muudab töö kiiremaks.
 
-    ![Tomatipasta märgistamine](../../../../../translated_images/et/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Mõne tomatipasta pildi sildistamine](../../../../../translated_images/et/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Kui teil on iga objekti jaoks rohkem kui 15 pilti, saate treenida pärast 15 pilti ja kasutada **Suggested tags** funktsiooni. See kasutab treenitud mudelit objektide tuvastamiseks märgistamata pildil. Seejärel saate tuvastatud objektid kinnitada või tagasi lükata ja piirdekastid uuesti joonistada. See võib säästa *palju* aega.
+    > 💁 Kui teil on iga objekti kohta rohkem kui 15 pilti, võite mudeli pärast 15 pildi lisamist treenida ja seejärel kasutada funktsiooni **Soovitatud sildid** See kasutab treenitud mudelit sildistamata pildil olevate objektide tuvastamiseks. Saate tuvastatud objektid kinnitada või tagasi lükata ja piirdekastid uuesti joonistada. See võib säästa *palju* aega.
 
-1. Järgige [Microsofti dokumentatsiooni kiirjuhendi "Detektori treenimine" jaotist](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector), et treenida objektide detektorit oma märgistatud piltide põhjal.
+1. Järgige Microsofti dokumentatsiooni kiirjuhendi „Objektituvastaja loomine“ jaotist [Tuvastaja treenimine](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) objektituvastaja treenimiseks sildistatud piltidega.
 
-    Teile antakse valik treeningtüübi osas. Valige **Quick Training**.
+    Teil palutakse valida treenimistüüp. Valige **Quick Training**.
 
-Objektide detektor hakkab treenima. Treenimine võtab paar minutit.
+Seejärel treenitakse objektituvastaja. Treenimise lõpetamine võtab mõne minuti.
 
-## Testige oma objektide detektorit
+## Objektituvastaja testimine
 
-Kui teie objektide detektor on treenitud, saate seda testida, andes sellele uusi pilte, et tuvastada objekte.
+Kui objektituvastaja on treenitud, saate seda testida, andes talle uusi pilte objektide tuvastamiseks.
 
-### Ülesanne – testige oma objektide detektorit
+### Ülesanne – testi objektituvastajat
 
-1. Kasutage **Quick Test** nuppu, et üles laadida testimispildid ja kontrollida, kas objektid tuvastatakse. Kasutage varem loodud testimispilte, mitte treeningpilte.
+1. Laadige testpildid üles nupuga **Quick Test** ja kontrollige, kas objektid tuvastatakse. Kasutage varem loodud testpilte, mitte ühtegi treeninguks kasutatud pilti.
 
-    ![3 tomatipasta purki tuvastatud tõenäosustega 38%, 35.5% ja 34.6%](../../../../../translated_images/et/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![Tuvastatud on 3 tomatipastapurki tõenäosustega 38%, 35,5% ja 34,6%](../../../../../translated_images/et/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Proovige kõiki testimispilte, mis teil on, ja jälgige tõenäosusi.
+1. Proovige kõiki teile kättesaadavaid testpilte ja jälgige tõenäosusi.
 
-## Treenige oma objektide detektorit uuesti
+## Objektituvastaja uuesti treenimine
 
-Kui testite oma objektide detektorit, ei pruugi see anda oodatud tulemusi, nagu ka pildiklassifikaatoritega eelmises projektis. Saate oma objektide detektorit parandada, treenides seda uuesti piltidega, mille puhul see eksib.
+Objektituvastaja testimisel ei pruugi see anda soovitud tulemusi, nagu juhtus eelmise projekti pildiklassifikaatoritega. Objektituvastajat saab parandada, treenides seda uuesti piltidega, mille puhul see eksis.
 
-Iga kord, kui teete ennustuse kiirtesti valiku abil, salvestatakse pilt ja tulemused. Saate kasutada neid pilte oma mudeli uuesti treenimiseks.
+Iga kord, kui teete ennustuse kiirtesti abil, salvestatakse pilt ja tulemused. Neid pilte saate kasutada mudeli uuesti treenimiseks.
 
-1. Kasutage **Predictions** vahekaarti, et leida testimiseks kasutatud pildid.
+1. Kasutage vahekaarti **Predictions** et leida testimiseks kasutatud pildid
 
-1. Kinnitage kõik täpsed tuvastused, kustutage valed ja lisage puuduolevad objektid.
+1. Kinnitage õiged tuvastused, kustutage valed ja lisage puuduvad objektid.
 
 1. Treenige mudel uuesti ja testige seda uuesti.
 
 ---
 
 ## 🚀 Väljakutse
-Mis juhtub, kui kasutate objektidetektorit sarnaste välimustega esemete puhul, näiteks sama brändi tomatipasta ja hakitud tomatite purkide puhul?
 
-Kui teil on sarnase välimusega esemeid, katsetage neid, lisades nende pilte oma objektidetektorisse.
+Mis juhtuks, kui kasutaksite objektituvastajat sarnase välimusega toodete puhul, näiteks sama kaubamärgi tomatipasta- ja purustatud tomatite purkide korral?
 
-## Loengu järgne viktoriin
+Kui teil on sarnase välimusega tooteid, katsetage seda, lisades objektituvastajasse nende pilte.
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Järeltund
 
-## Ülevaade ja iseseisev õppimine
+[Järeltund](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Kui treenisite oma objektidetektorit, nägite *Täpsuse* (Precision), *Leidmise* (Recall) ja *mAP* väärtusi, mis hindavad loodud mudelit. Lugege, mida need väärtused tähendavad, kasutades [Microsofti dokumentatsiooni kiirjuhendi "Ehita objektidetektor" hindamise sektsiooni](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector).
-* Lugege rohkem objektituvastuse kohta [Wikipedia objektituvastuse lehelt](https://wikipedia.org/wiki/Object_detection).
+## Kordamine ja iseseisev õpe
 
-## Ülesanne
+* Objektituvastajat treenides nägite tõenäoliselt järgmisi väärtusi: *täpsus*, *saagis*, ja *mAP* mis hindavad loodud mudelit. Lugege nende väärtuste kohta Microsofti dokumentatsiooni kiirjuhendi „Objektituvastaja loomine“ jaotisest [Tuvastaja hindamine](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Lisateavet objektituvastuse kohta leiate [Vikipeedia objektituvastuse lehelt](https://wikipedia.org/wiki/Object_detection)
+
+## Kodutöö
 
 [Võrdle domeene](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,20 @@
-# Käivita teisi teenuseid servas
+# Käivita äärel muid teenuseid
 
 ## Juhised
 
-Servas ei saa käivitada ainult pildiklassifitseerijaid – kõike, mida saab konteinerisse pakendada, saab juurutada IoT Edge seadmesse. Serverivaba kood, mis töötab Azure Functionsina, näiteks päästikud, mida olete varasemates tundides loonud, saab konteinerites käivitada ja seega ka IoT Edge'is.
+Äärel ei saa käitada ainult pildiklassifikaatoreid – IoT Edge’i seadmesse saab juurutada kõike, mida saab konteinerisse pakendada. Serverita koodi, mis töötab Azure Functionsina, näiteks varasemates õppetundides loodud päästikuid, saab käitada konteinerites ja seega ka IoT Edge’is.
 
-Valige üks varasematest tundidest ja proovige käivitada Azure Functions rakendus IoT Edge konteineris. Juhendi, mis näitab, kuidas seda teha teise Functions rakendusprojekti abil, leiate [Õpetus: Azure Functions juurutamine IoT Edge moodulitena Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
+Vali üks varasematest õppetundidest ja proovi käitada Azure Functionsi rakendust IoT Edge’i konteineris. Juhendi selle kohta, kuidas seda teha mõne teise Functions Appi projektiga, leiad [Õpetus: Azure Functionsi juurutamine IoT Edge’i moodulitena Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-| Azure Functions rakenduse juurutamine IoT Edge'i | Suutis juurutada Azure Functions rakenduse IoT Edge'i ja kasutada seda IoT seadmega, et käivitada päästik IoT andmetest | Suutis juurutada Functions rakenduse IoT Edge'i, kuid ei suutnud päästikut käivitada | Ei suutnud juurutada Functions rakendust IoT Edge'i |
+| Kriteeriumid | Suurepärane | Piisav | Vajab täiustamist |
+| -------- | --------- | -------- | ----------------- |
+| Azure Functionsi rakenduse juurutamine IoT Edge’i | Azure Functionsi rakendus õnnestus IoT Edge’i juurutada ja kasutada seda koos IoT-seadmega, et käivitada IoT-andmete põhjal päästik | Functionsi rakendus õnnestus IoT Edge’i juurutada, kuid päästikut ei õnnestunud käivitada | Functionsi rakendust ei õnnestunud IoT Edge’i juurutada |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

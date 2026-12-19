@@ -1,40 +1,40 @@
-# Capture audio - Raspberry Pi
+# Record audio - Raspberry Pi
 
-For dis part of di lesson, you go write code wey go capture audio for your Raspberry Pi. Di audio capture go dey control by one button.
+For dis part of di lesson, you go write code to record audio for your Raspberry Pi. Button go control di audio recording.
 
 ## Hardware
 
-Raspberry Pi need one button to control di audio capture.
+Di Raspberry Pi need button to control di audio recording.
 
-Di button wey you go use na Grove button. Dis one na digital sensor wey dey turn signal on or off. Di button fit configure to send high signal wen you press am, and low wen you no press am, or low wen you press am and high wen you no press am.
+Di button wey you go use na Grove button. Na digital sensor wey dey switch signal on or off. You fit set dese buttons to send high signal when person press am, and low when dem no press am, or low when dem press am and high when dem no press am.
 
-If you dey use ReSpeaker 2-Mics Pi HAT as microphone, you no need connect button because di hat don already get button. Just move go di next section.
+If you dey use ReSpeaker 2-Mics Pi HAT as microphone, you no need connect button because dis hat don already get one. Skip go di next section.
 
 ### Connect di button
 
-Di button fit connect to di Grove base hat.
+You fit connect di button to di Grove base hat.
 
 #### Task - connect di button
 
-![A grove button](../../../../../translated_images/grove-button.a70cfbb809a8563681003250cf5b06d68cdcc68624f9e2f493d5a534ae2da1e5.pcm.png)
+![One Grove button](../../../../../translated_images/pcm/grove-button.a70cfbb809a85636.webp)
 
-1. Put one end of Grove cable inside di socket for di button module. E go only enter one way.
+1. Put one end of Grove cable inside di socket for di button module. E go enter only one way.
 
-1. Wen di Raspberry Pi dey off, connect di other end of di Grove cable to di digital socket wey dem mark **D5** for di Grove Base hat wey dey attach to di Pi. Dis socket na di second one from di left, for di row of sockets wey dey near di GPIO pins.
+1. As Raspberry Pi dey off, connect di other end of di Grove cable to di digital socket wey get mark **D5** for di Grove Base hat wey dey attached to di Pi. Dis socket na di second one from di left, for di row of sockets wey dey beside di GPIO pins.
 
-![Di grove button wey connect to socket D5](../../../../../translated_images/pi-button.c7a1a4f55943341ce1baf1057658e9a205804d4131d258e820c93f951df0abf3.pcm.png)
+![Di Grove button wey connect to socket D5](../../../../../translated_images/pcm/pi-button.c7a1a4f55943341c.webp)
 
-## Capture audio
+## Record audio
 
-You fit capture audio from di microphone using Python code.
+You fit record audio from di microphone with Python code.
 
-### Task - capture audio
+### Task - record audio
 
-1. Power di Pi and wait make e boot.
+1. Power up di Pi and wait make e boot
 
-1. Open VS Code, either directly for di Pi, or connect am through di Remote SSH extension.
+1. Open VS Code, either directly for di Pi, or connect through di Remote SSH extension.
 
-1. Di PyAudio Pip package get functions to record and play back audio. Dis package dey depend on some audio libraries wey you need install first. Run di commands wey dey below for terminal to install dem:
+1. Di PyAudio Pip package get functions to record and play audio. Dis package depend on some audio libraries wey you need install first. Run dese commands for terminal to install dem:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ You fit capture audio from di microphone using Python code.
     pip3 install pyaudio
     ```
 
-1. Create new folder wey you go call `smart-timer` and add one file wey you go call `app.py` inside di folder.
+1. Create new folder wey dem call `smart-timer` and add file wey dem call `app.py` to dis folder.
 
-1. Add di imports wey dey below to di top of dis file:
+1. Add dese imports for di top of dis file:
 
     ```python
     import io
@@ -60,59 +60,59 @@ You fit capture audio from di microphone using Python code.
     from grove.factory import Factory
     ```
 
-    Dis one dey import di `pyaudio` module, some standard Python modules to handle wave files, and di `grove.factory` module to import `Factory` wey go create button class.
+    Dis one dey import di `pyaudio` module, some standard Python modules to handle wave files, and di `grove.factory` module to import one `Factory` to create button class.
 
-1. Under dis one, add code to create Grove button.
+1. Under dis, add code to create Grove button.
 
-    If you dey use di ReSpeaker 2-Mics Pi HAT, use dis code:
+    If you dey use ReSpeaker 2-Mics Pi HAT, use dis code:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Dis one dey create button for port **D17**, di port wey di button for di ReSpeaker 2-Mics Pi HAT dey connect to. Dis button dey set to send low signal wen you press am.
+    Dis one dey create button for port **D17**, di port wey di button for ReSpeaker 2-Mics Pi HAT connect to. Dis button dey set to send low signal when person press am.
 
-    If you no dey use di ReSpeaker 2-Mics Pi HAT, and you dey use Grove button wey connect to di base hat, use dis code.
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Dis one dey create button for port **D5** wey dem set to send high signal wen you press am.
+    Dis one dey create button for port **D5** wey dem set to send high signal when person press am.
 
-1. Under dis one, create instance of di PyAudio class wey go handle audio:
+1. Under dis, create one instance of di PyAudio class to handle audio:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Declare di hardware card number for di microphone and speaker. Dis one go be di number of di card wey you find wen you run `arecord -l` and `aplay -l` earlier for dis lesson.
+1. Declare di hardware card number for di microphone and speaker. Na di number wey you find when you run `arecord -l` and `aplay -l` earlier for dis lesson.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Replace `<microphone card number>` with di number of your microphone card.
+    Change `<microphone card number>` to di number of your microphone card.
 
-    Replace `<speaker card number>` with di number of your speaker card, di same number wey you set for di `alsa.conf` file.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Under dis one, declare di sample rate wey you go use for di audio capture and playback. You fit need change dis one depending on di hardware wey you dey use.
+1. Under dis, declare di sample rate wey you go use for audio recording and playback. You fit need change am, e depend on di hardware wey you dey use.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    If you dey get sample rate errors wen you dey run dis code later, change dis value to `44100` or `16000`. Di higher di value, di better di sound quality.
+    If sample rate errors show when you run dis code later, change dis value to `44100` or `16000`. Di higher di value, di better di sound quality.
 
-1. Under dis one, create new function wey you go call `capture_audio`. Dis one go dey called to capture audio from di microphone:
+1. Under dis, create new function wey dem call `capture_audio`. Dem go call am to record audio from di microphone:
 
     ```python
     def capture_audio():
     ```
 
-1. Inside dis function, add di code wey dey below to capture di audio:
+1. Inside dis function, add dis code to record di audio:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ You fit capture audio from di microphone using Python code.
     stream.close()
     ```
 
-    Dis code dey open audio input stream using di PyAudio object. Dis stream go capture audio from di microphone at 16KHz, dey capture am inside buffers wey be 4096 bytes in size.
+    Dis code dey open audio input stream with di PyAudio object. Dis stream go record audio from di microphone for 16KHz, and e go capture am inside buffers wey each one big reach 4096 bytes.
 
-    Di code go dey loop wen di Grove button dey pressed, dey read dis 4096 byte buffers into array each time.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 You fit read more about di options wey dem pass to di `open` method for di [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Wen di button release, di stream go stop and close.
+    Once the button is released, the stream is stopped and closed.
 
-1. Add di code wey dey below to di end of dis function:
+1. Add dis code for di end of dis function:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ You fit capture audio from di microphone using Python code.
     return wav_buffer
     ```
 
-    Dis code dey create binary buffer, and dey write all di captured audio to am as [WAV file](https://wikipedia.org/wiki/WAV). Dis one na standard way to write uncompressed audio to file. Di buffer go then return.
+    Dis code dey create binary buffer, and write all di audio wey dem record inside am as one [WAV file](https://wikipedia.org/wiki/WAV). Na standard way to write uncompressed audio to file. After dat, e go return dis buffer.
 
-1. Add di `play_audio` function wey dey below to play back di audio buffer:
+1. Add dis one `play_audio` function to play di audio buffer:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ You fit capture audio from di microphone using Python code.
             stream.close()
     ```
 
-    Dis function dey open another audio stream, dis time for output - to play di audio. E dey use di same settings as di input stream. Di buffer go then open as wave file and write am to di output stream in 4096 byte chunks, dey play di audio. Di stream go then close.
+    Dis function dey open another audio stream, dis time na for output - to play di audio. E dey use di same settings as di input stream. After dat, e go open di buffer as wave file and write am to di output stream in chunks of 4096 bytes, as e dey play di audio. Den e go close di stream.
 
-1. Add di code wey dey below di `capture_audio` function to loop until di button dey pressed. Wen di button dey pressed, di audio go capture, then play.
+1. Add dis code under di `capture_audio` function to keep looping until person press di button. Once person press am, e go record di audio, den play am.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ You fit capture audio from di microphone using Python code.
         play_audio(buffer)
     ```
 
-1. Run di code. Press di button and talk inside di microphone. Release di button wen you don finish, and you go hear di recording.
+1. Run di code. Press di button and talk into di microphone. Release di button when you don finish, and you go hear di recording.
 
-    You fit get some ALSA errors wen di PyAudio instance dey created. Dis one dey happen because of di configuration for di Pi for audio devices wey you no get. You fit ignore dis errors.
+    You fit see some ALSA errors when e create di PyAudio instance. Dis one happen because of settings for audio devices wey you no get on di Pi. You fit ignore dese errors.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,21 +200,21 @@ You fit capture audio from di microphone using Python code.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    If you get dis error:
+    If you see dis error:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    then change di `rate` to either 44100 or 16000.
+    den change di `rate` to either 44100 or 16000.
 
-> 💁 You fit find dis code for di [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) folder.
+> 💁 You fit find dis code inside di [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) folder.
 
 😀 Your audio recording program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no correct well. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

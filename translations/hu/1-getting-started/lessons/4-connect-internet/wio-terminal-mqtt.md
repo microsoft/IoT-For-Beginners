@@ -1,26 +1,26 @@
-# Vezéreld az éjszakai fényedet az interneten keresztül - Wio Terminal
+# Az éjjeli fény vezérlése az interneten keresztül – Wio Terminal
 
-Az IoT eszközt úgy kell programozni, hogy az *test.mosquitto.org* szerverrel kommunikáljon MQTT segítségével, telemetriai értékeket küldjön a fényérzékelő olvasata alapján, és parancsokat fogadjon az LED vezérléséhez.
+Az IoT-eszközt úgy kell programozni, hogy kommunikáljon a *test.mosquitto.org* szerverrel: MQTT-n keresztül küldje el a fényérzékelő által mért telemetriai értékeket, és parancsokat fogadjon a LED vezérléséhez.
 
-Ebben a leckében csatlakoztatni fogod a Wio Terminalt egy MQTT brokerhez.
+A lecke ezen részében a Wio Terminalt egy MQTT-brókerhez csatlakoztatod.
 
-## Telepítsd a WiFi és MQTT Arduino könyvtárakat
+## A WiFi- és MQTT Arduino-könyvtárak telepítése
 
-Ahhoz, hogy kommunikálni tudj az MQTT brokerrel, néhány Arduino könyvtárat kell telepítened, amelyek lehetővé teszik a Wio Terminal WiFi chipjének használatát és az MQTT kommunikációt. Az Arduino eszközökhöz való fejlesztés során számos nyílt forráskódú könyvtárat használhatsz, amelyek rengeteg funkciót valósítanak meg. A Seeed kiadott könyvtárakat a Wio Terminalhoz, amelyek lehetővé teszik a WiFi kommunikációt. Más fejlesztők közzétettek könyvtárakat az MQTT brokerrel való kommunikációhoz, és ezeket fogod használni az eszközöddel.
+Az MQTT-brókerrel való kommunikációhoz telepítened kell néhány Arduino-könyvtárat, amelyekkel használhatod a Wio Terminal WiFi-chipjét, és kommunikálhatsz az MQTT-vel. Arduino-eszközök fejlesztésekor számos olyan könyvtár közül választhatsz, amelyek nyílt forráskódú kódot tartalmaznak, és sokféle funkciót valósítanak meg. A Seeed olyan könyvtárakat tesz közzé a Wio Terminalhoz, amelyek lehetővé teszik a WiFi-n keresztüli kommunikációt. Más fejlesztők MQTT-brókerekkel való kommunikációra szolgáló könyvtárakat tettek közzé; ezeket fogod használni az eszközöddel.
 
-Ezek a könyvtárak forráskódként érhetők el, amelyeket automatikusan importálhatsz a PlatformIO-ba, és lefordíthatod az eszközödre. Így az Arduino könyvtárak bármely eszközön működnek, amely támogatja az Arduino keretrendszert, feltéve, hogy az eszköz rendelkezik a könyvtár által igényelt specifikus hardverrel. Néhány könyvtár, például a Seeed WiFi könyvtárak, specifikusak bizonyos hardverekhez.
+Ezek a könyvtárak forráskódként érhetők el, amely automatikusan importálható a PlatformIO-ba, és lefordítható az eszközödhöz. Így az Arduino-könyvtárak minden olyan eszközön működnek, amely támogatja az Arduino keretrendszert, feltéve, hogy az eszköz rendelkezik a könyvtárhoz szükséges speciális hardverrel. Egyes könyvtárak, például a Seeed WiFi-könyvtárai, bizonyos hardverekre korlátozódnak.
 
-A könyvtárakat globálisan telepítheted és fordíthatod, ha szükséges, vagy egy adott projektbe. Ebben a feladatban a könyvtárakat a projektbe fogod telepíteni.
+A könyvtárak globálisan is telepíthetők, és szükség esetén lefordíthatók, vagy telepíthetők egy adott projekthez. Ehhez a feladathoz a könyvtárakat a projektbe fogod telepíteni.
 
-✅ További információt a könyvtárkezelésről, valamint arról, hogyan találhatod meg és telepítheted a könyvtárakat, a [PlatformIO könyvtár dokumentációjában](https://docs.platformio.org/en/latest/librarymanager/index.html) találhatsz.
+✅ A könyvtárkezelésről, valamint a könyvtárak kereséséről és telepítéséről bővebben a következő oldalon olvashatsz: [PlatformIO-könyvtárak dokumentációja](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Feladat - Telepítsd a WiFi és MQTT Arduino könyvtárakat
+### Feladat – a WiFi- és MQTT Arduino-könyvtárak telepítése
 
-Telepítsd az Arduino könyvtárakat.
+Telepítsd az Arduino-könyvtárakat.
 
 1. Nyisd meg a nightlight projektet a VS Code-ban.
 
-1. Add hozzá a következő sorokat a `platformio.ini` fájl végéhez:
+1. Add hozzá a következő sort a fájl végéhez: `platformio.ini` fájl:
 
     ```ini
     lib_deps =
@@ -31,33 +31,33 @@ Telepítsd az Arduino könyvtárakat.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Ez importálja a Seeed WiFi könyvtárakat. Az `@ <number>` szintaxis egy adott verziószámra utal.
+    Ez importálja a Seeed WiFi-könyvtárakat. A `@ <number>` szintaxis a könyvtár egy adott verziószámára hivatkozik.
 
-    > 💁 Az `@ <number>` eltávolításával mindig a könyvtárak legújabb verzióját használhatod, de nincs garancia arra, hogy a későbbi verziók működni fognak az alábbi kóddal. Az itt található kódot ezzel a könyvtárverzióval tesztelték.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Ez minden, amit tenned kell a könyvtárak hozzáadásához. A következő alkalommal, amikor a PlatformIO felépíti a projektet, letölti a könyvtárak forráskódját, és beépíti a projektedbe.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. Add hozzá a következő sorokat a `lib_deps`-hez:
+1. Add hozzá a következő sort a `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    Ez importálja a [PubSubClient](https://github.com/knolleary/pubsubclient) nevű Arduino MQTT klienst.
+    Ez importálja a következőt: [PubSubClient](https://github.com/knolleary/pubsubclient), egy Arduino MQTT-klienst
 
-## Csatlakozás WiFi-hez
+## Csatlakozás a WiFi-hez
 
-A Wio Terminal most már csatlakoztatható a WiFi-hez.
+A Wio Terminal most már csatlakoztatható a WiFi-hálózathoz.
 
-### Feladat - Csatlakozás WiFi-hez
+### Feladat – csatlakozás a WiFi-hez
 
-Csatlakoztasd a Wio Terminalt a WiFi-hez.
+Csatlakoztasd a Wio Terminalt a WiFi-hálózathoz.
 
-1. Hozz létre egy új fájlt a `src` mappában `config.h` néven. Ezt úgy teheted meg, hogy kijelölöd a `src` mappát, vagy a benne lévő `main.cpp` fájlt, majd az **Új fájl** gombra kattintasz az explorerben. Ez a gomb csak akkor jelenik meg, ha az egérkurzor az explorer felett van.
+1. Hozz létre egy új fájlt a `src` mappában, ennek neve legyen `config.h`. Ezt úgy teheted meg, hogy kijelölöd a `src` mappát vagy a benne lévő `main.cpp` fájlt, majd kiválasztod a **Új fájl** gombot a fájlkezelőben. Ez a gomb csak akkor jelenik meg, ha a kurzor a fájlkezelő fölött van.
 
     ![Az új fájl gomb](../../../../../translated_images/hu/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Add hozzá a következő kódot ehhez a fájlhoz, hogy meghatározd a WiFi hitelesítési adatokat:
+1. Add hozzá a következő kódot a fájlhoz a WiFi-hitelesítési adatok konstansainak megadásához:
 
     ```cpp
     #pragma once
@@ -71,11 +71,11 @@ Csatlakoztasd a Wio Terminalt a WiFi-hez.
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    Cseréld ki `<SSID>`-t a WiFi SSID-jére. Cseréld ki `<PASSWORD>`-t a WiFi jelszavára.
+    Cseréld le a következőt: `<SSID>` a WiFi-hálózatod SSID-jére. Cseréld le a következőt: `<PASSWORD>` a WiFi-jelszavadra.
 
-1. Nyisd meg a `main.cpp` fájlt.
+1. Nyisd meg a `main.cpp` fájlt
 
-1. Add hozzá a következő `#include` direktívákat a fájl tetejéhez:
+1. Add hozzá a következő `#include` direktívákat a fájl elejéhez:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Csatlakoztasd a Wio Terminalt a WiFi-hez.
     #include "config.h"
     ```
 
-    Ez tartalmazza a korábban hozzáadott könyvtárak fejlécfájljait, valamint a config fejlécfájlt. Ezek a fejlécfájlok szükségesek ahhoz, hogy a PlatformIO beépítse a könyvtárak kódját. Ha nem adod meg explicit módon ezeket a fejlécfájlokat, bizonyos kódok nem kerülnek be a fordításba, és fordítási hibákat kapsz.
+    Ez beemeli a korábban hozzáadott könyvtárak fejlécfájljait, valamint a konfigurációs fejlécfájlt. Ezekre a fejlécfájlokra azért van szükség, hogy jelezd a PlatformIO-nak, mely könyvtárak kódját kell beemelnie. Ha nem adod meg kifejezetten ezeket a fejlécfájlokat, egyes kódok nem fordulnak le, és fordítási hibákat kapsz.
 
-1. Add hozzá a következő kódot a `setup` függvény fölé:
+1. Add hozzá a következő kódot a `setup` függvény elé:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Csatlakoztasd a Wio Terminalt a WiFi-hez.
     }
     ```
 
-    Ez a kód addig ismétel, amíg az eszköz nem csatlakozik a WiFi-hez, és megpróbál csatlakozni az SSID és jelszó használatával, amelyet a config fejlécfájlban definiáltál.
+    Ez a kód addig ismétlődik, amíg az eszköz nem csatlakozik a WiFi-hálózathoz, és a konfigurációs fejlécfájlban megadott SSID és jelszó használatával próbál csatlakozni.
 
-1. Hívd meg ezt a függvényt a `setup` függvény alján, miután a pinek konfigurálva lettek.
+1. Hívd meg ezt a függvényt a `setup` függvény végén, a pinek konfigurálása után.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Töltsd fel ezt a kódot az eszközödre, hogy ellenőrizd, működik-e a WiFi kapcsolat. Ezt kell látnod a soros monitoron.
+1. Töltsd fel ezt a kódot az eszközödre, és ellenőrizd, hogy működik-e a WiFi-kapcsolat. Ezt kell látnod a soros monitoron.
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,15 +124,15 @@ Csatlakoztasd a Wio Terminalt a WiFi-hez.
     Connected!
     ```
 
-## Csatlakozás MQTT-hez
+## Csatlakozás az MQTT-hez
 
-Miután a Wio Terminal csatlakozott a WiFi-hez, csatlakozhat az MQTT brokerhez.
+Miután a Wio Terminal csatlakozott a WiFi-hálózathoz, csatlakozhat az MQTT-brókerhez.
 
-### Feladat - Csatlakozás MQTT-hez
+### Feladat – csatlakozás az MQTT-hez
 
-Csatlakoztasd az MQTT brokerhez.
+Csatlakozz az MQTT-brókerhez.
 
-1. Add hozzá a következő kódot a `config.h` fájl aljára, hogy meghatározd az MQTT broker csatlakozási adatait:
+1. Add hozzá a következő kódot a fájl végéhez az MQTT-bróker kapcsolatának adatainak megadásához: `config.h` fájlhoz az MQTT-bróker kapcsolatának adatainak megadásához:
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ Csatlakoztasd az MQTT brokerhez.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Cseréld ki `<ID>`-t egy egyedi azonosítóra, amelyet az eszköz kliens neveként fogsz használni, és később az eszköz által publikált és feliratkozott témák neveként. Az *test.mosquitto.org* broker nyilvános, és sokan használják, beleértve más diákokat is, akik ezt a feladatot végzik. Egy egyedi MQTT kliensnév és témanév biztosítja, hogy a kódod ne ütközzön másokéval. Ezt az azonosítót később a szerver kód létrehozásakor is használni fogod.
+    Cseréld le a következőt: `<ID>` egy egyedi azonosítóra, amelyet az eszköz kliensneveként, később pedig az eszköz által közzétett és figyelt témakörök nevében fogsz használni. A *test.mosquitto.org* bróker nyilvános, és sokan használják, köztük más diákok is, akik ezt a feladatot végzik. Az egyedi MQTT-kliensnév és témakörnevek biztosítják, hogy a kódod ne ütközzön másokéval. Erre az azonosítóra akkor is szükséged lesz, amikor a feladat későbbi részében létrehozod a szerverkódot.
 
-    > 💁 Használhatsz olyan weboldalt, mint például a [GUIDGen](https://www.guidgen.com), hogy generálj egy egyedi azonosítót.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    A `BROKER` az MQTT broker URL-je.
+    The `BROKER` is the URL of the MQTT broker.
 
-    A `CLIENT_NAME` az MQTT kliens egyedi neve a brokeren.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Nyisd meg a `main.cpp` fájlt, és add hozzá a következő kódot a `connectWiFi` függvény alá, a `setup` függvény fölé:
+1. Nyisd meg a `main.cpp` fájlt, és add hozzá a következő kódot a `connectWiFi` függvény után és a `setup` függvény elé:
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Ez a kód létrehoz egy WiFi klienst a Wio Terminal WiFi könyvtárak segítségével, és ezt használja egy MQTT kliens létrehozásához.
+    Ez a kód WiFi-klienst hoz létre a Wio Terminal WiFi-könyvtáraival, majd ezt használja egy MQTT-kliens létrehozásához.
 
-1. Ezután add hozzá a következőt:
+1. A kód alá add hozzá a következőket:
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,9 +183,9 @@ Csatlakoztasd az MQTT brokerhez.
     }
     ```
 
-    Ez a függvény teszteli az MQTT brokerhez való kapcsolatot, és újracsatlakozik, ha nem csatlakozott. Addig ismétel, amíg nem csatlakozik, és megpróbál csatlakozni az egyedi kliensnév használatával, amelyet a config fejlécfájlban definiáltál.
+    Ez a függvény ellenőrzi az MQTT-brókerhez való csatlakozást, és újracsatlakozik, ha a kapcsolat megszakadt. Folyamatosan ismétlődik, amíg nincs kapcsolat, és a konfigurációs fejlécfájlban megadott egyedi kliensnév használatával próbál csatlakozni.
 
-    Ha a kapcsolat sikertelen, 5 másodperc múlva újrapróbálkozik.
+    If the connection fails, it retries after 5 seconds.
 
 1. Add hozzá a következő kódot a `reconnectMQTTClient` függvény alá:
 
@@ -197,11 +197,11 @@ Csatlakoztasd az MQTT brokerhez.
     }
     ```
 
-    Ez a kód beállítja az MQTT broker címét a kliens számára, valamint beállítja a callback függvényt, amely akkor fut, amikor üzenet érkezik. Ezután megpróbál csatlakozni a brokerhez.
+    Ez a kód beállítja az MQTT-brókert a kliens számára, valamint megadja az üzenetek fogadásakor meghívandó visszahívási függvényt. Ezután megpróbál csatlakozni a brókerhez.
 
-1. Hívd meg a `createMQTTClient` függvényt a `setup` függvényben, miután a WiFi csatlakozott.
+1. Hívd meg a `createMQTTClient` függvényt a `setup` függvényben, miután létrejött a WiFi-kapcsolat.
 
-1. Cseréld ki az egész `loop` függvényt a következőre:
+1. Cseréld le a teljes `loop` függvényt a következőre:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Csatlakoztasd az MQTT brokerhez.
     }
     ```
 
-    Ez a kód először újracsatlakozik az MQTT brokerhez. Ezek a kapcsolatok könnyen megszakadhatnak, ezért érdemes rendszeresen ellenőrizni és újracsatlakozni, ha szükséges. Ezután meghívja az MQTT kliens `loop` metódusát, hogy feldolgozza azokat az üzeneteket, amelyek a feliratkozott témán érkeznek. Ez az alkalmazás egyszálú, így az üzenetek nem érkezhetnek háttérszálon, ezért időt kell szánni a fő szálon arra, hogy feldolgozza a hálózati kapcsolaton várakozó üzeneteket.
+    Ez a kód először újracsatlakozik az MQTT-brókerhez. Ezek a kapcsolatok könnyen megszakadhatnak, ezért érdemes rendszeresen ellenőrizni őket, és szükség esetén újracsatlakozni. Ezután meghívja az MQTT-kliens `loop` metódusát, amely feldolgozza a feliratkozott témakörön érkező üzeneteket. Ez az alkalmazás egyszálú, ezért az üzenetek nem fogadhatók háttérszálon; a főszálon tehát időt kell biztosítani a hálózati kapcsolaton várakozó üzenetek feldolgozására.
 
-    Végül egy 2 másodperces késleltetés biztosítja, hogy a fényerősség értékek ne legyenek túl gyakran elküldve, és csökkenti az eszköz energiafogyasztását.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Töltsd fel a kódot a Wio Terminalra, és használd a soros monitort, hogy lásd, az eszköz csatlakozik-e a WiFi-hez és az MQTT-hez.
+1. Töltsd fel a kódot a Wio Terminalra, és a soros monitoron ellenőrizd, hogy az eszköz csatlakozik-e a WiFi-hálózathoz és az MQTT-brókerhez.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Csatlakoztasd az MQTT brokerhez.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Ezt a kódot megtalálhatod a [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) mappában.
+> 💁 Ezt a kódot a következő mappában találod: [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) mappában.
 
-😀 Sikeresen csatlakoztattad az eszközödet egy MQTT brokerhez.
+😀 Sikeresen csatlakoztattad az eszközödet egy MQTT-brókerhez.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

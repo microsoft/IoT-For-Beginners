@@ -1,22 +1,22 @@
-# 从您的物联网设备统计库存 - 虚拟物联网硬件和树莓派
+# 使用物联网设备统计库存 - 虚拟物联网硬件和 Raspberry Pi
 
-结合预测结果及其边界框，可以用来统计图像中的库存。
+结合预测结果及其边界框，可以统计图像中的库存数量
 
 ## 显示边界框
 
-作为一个有用的调试步骤，您不仅可以打印出边界框，还可以将它们绘制在捕获图像时保存到磁盘的图像上。
+作为一种实用的调试步骤，你不仅可以打印边界框，还可以将它们绘制到拍摄图像时保存到磁盘的图像上。
 
 ### 任务 - 打印边界框
 
-1. 确保在 VS Code 中打开了 `stock-counter` 项目，并且如果您使用的是虚拟物联网设备，请激活虚拟环境。
+1. 确保 `stock-counter` 项目已在 VS Code 中打开；如果你使用的是虚拟物联网设备，请确保已激活虚拟环境。
 
-1. 将 `for` 循环中的 `print` 语句更改为以下内容，以将边界框打印到控制台：
+1. 将 `print` 语句 `for` 所在的循环修改为以下内容，以便将边界框打印到控制台：
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. 运行应用程序，并将摄像头对准货架上的一些库存。边界框将打印到控制台，左、上、宽度和高度的值范围为 0-1。
+1. 将摄像头对准货架上的一些库存物品并运行应用。边界框将打印到控制台，其中左侧、顶部、宽度和高度的值范围为 0 到 1。
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -28,23 +28,23 @@
 
 ### 任务 - 在图像上绘制边界框
 
-1. Pip 包 [Pillow](https://pypi.org/project/Pillow/) 可用于在图像上绘制内容。使用以下命令安装它：
+1. Pip 包 [Pillow](https://pypi.org/project/Pillow/) 可用于在图像上绘图。使用以下命令安装它：
 
     ```sh
     pip3 install pillow
     ```
 
-    如果您使用的是虚拟物联网设备，请确保在激活的虚拟环境中运行此命令。
+    如果你使用的是虚拟物联网设备，请确保在已激活的虚拟环境中运行此命令。
 
-1. 在 `app.py` 文件的顶部添加以下导入语句：
+1. 在 `app.py` 文件的顶部添加以下 import 语句：
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    这将导入编辑图像所需的代码。
+    这会导入编辑图像所需的代码。
 
-1. 在 `app.py` 文件的末尾添加以下代码：
+1. 在 `app.py` 文件末尾添加以下代码：
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@
         im.save('image.jpg')
     ```
 
-    这段代码打开之前保存的图像进行编辑。然后，它遍历预测结果，获取边界框，并使用 0-1 范围的边界框值计算右下角坐标。这些值通过乘以图像的相关维度转换为图像坐标。例如，如果左值为 0.5，而图像宽度为 600 像素，则转换为 300 (0.5 x 600 = 300)。
+    这段代码会打开之前保存的图像以进行编辑。然后，它会遍历预测结果并获取边界框，再使用边界框中范围为 0 到 1 的值计算右下角坐标。接着，将这些值乘以图像的相应尺寸，转换为图像坐标。例如，如果图像宽 600 像素，左侧值为 0.5，那么转换后就是 300 (0.5 x 600 = 300).
 
-    每个边界框都用红线绘制在图像上。最后，编辑后的图像被保存，覆盖原始图像。
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. 运行应用程序，并将摄像头对准货架上的一些库存。您将在 VS Code 的资源管理器中看到 `image.jpg` 文件，并可以选择它查看边界框。
+1. 将摄像头对准货架上的一些库存物品并运行应用。你会在 VS Code 资源管理器中看到 `image.jpg` 文件，并且可以选中它来查看边界框。
 
     ![4 罐番茄酱，每罐周围都有边界框](../../../../../translated_images/zh-CN/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## 统计库存
 
-在上图中，边界框有一些小的重叠。如果这种重叠更大，则边界框可能表示同一个对象。为了正确统计对象数量，您需要忽略具有显著重叠的边界框。
+在上图中，边界框有轻微重叠。如果重叠程度大得多，边界框可能指向同一个物体。要正确统计物体数量，需要忽略重叠显著的边界框。
 
-### 任务 - 忽略重叠统计库存
+### 任务 - 统计库存并忽略重叠
 
-1. Pip 包 [Shapely](https://pypi.org/project/Shapely/) 可用于计算交集。如果您使用的是树莓派，您需要先安装一个库依赖项：
+1. Pip 包 [Shapely](https://pypi.org/project/Shapely/) 可用于计算交集。如果你使用 Raspberry Pi，则需要先安装一个库依赖项：
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,15 +92,15 @@
     pip3 install shapely
     ```
 
-    如果您使用的是虚拟物联网设备，请确保在激活的虚拟环境中运行此命令。
+    如果你使用的是虚拟物联网设备，请确保在已激活的虚拟环境中运行此命令。
 
-1. 在 `app.py` 文件的顶部添加以下导入语句：
+1. 在 `app.py` 文件的顶部添加以下 import 语句：
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    这将导入创建多边形以计算重叠所需的代码。
+    这会导入用于创建多边形以计算重叠部分的代码。
 
 1. 在绘制边界框的代码上方，添加以下代码：
 
@@ -108,9 +108,9 @@
     overlap_threshold = 0.20
     ```
 
-    这定义了允许的重叠百分比，超过该百分比的边界框将被视为同一个对象。0.20 定义了 20% 的重叠。
+    这定义了将边界框判定为同一物体前所允许的重叠百分比。0.20 表示允许重叠 20%。
 
-1. 要使用 Shapely 计算重叠，边界框需要转换为 Shapely 多边形。添加以下函数来完成此操作：
+1. 要使用 Shapely 计算重叠，需要将边界框转换为 Shapely 多边形。添加以下函数来完成此操作：
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    这会使用预测的边界框创建一个多边形。
+    这会根据预测结果的边界框创建一个多边形。
 
-1. 删除重叠对象的逻辑涉及比较所有边界框，如果任何预测对的边界框重叠超过阈值，则删除其中一个预测。为了比较所有预测，您需要将预测 1 与 2、3、4 等进行比较，然后将预测 2 与 3、4 等进行比较。以下代码实现了这一点：
+1. 移除重叠物体的逻辑需要比较所有边界框；如果任意一对预测结果的边界框重叠超过阈值，就删除其中一个预测结果。要比较所有预测结果，可以先将预测结果 1 与 2、3、4 等进行比较，再将 2 与 3、4 等进行比较。以下代码会完成此操作：
 
     ```python
     to_delete = []
@@ -148,19 +148,23 @@
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    重叠通过 Shapely 的 `Polygon.intersection` 方法计算，该方法返回一个表示重叠的多边形。然后从该多边形计算面积。此重叠阈值不是绝对值，而是需要作为边界框的百分比，因此找到最小的边界框，并使用重叠阈值计算允许的重叠面积。如果重叠超过此值，则将该预测标记为删除。
+    重叠部分通过 Shapely 的 `Polygon.intersection` 方法计算，该方法会返回表示重叠部分的多边形。然后根据这个多边形计算面积。重叠阈值不是一个绝对值，而应是边界框面积的百分比，因此需要找出最小的边界框，并使用重叠阈值计算允许的重叠面积，使其不超过最小边界框的重叠百分比阈值。如果重叠超过该值，就会将此预测结果标记为删除。
 
-    一旦预测被标记为删除，就不需要再次检查，因此内层循环会跳出以检查下一个预测。您不能在遍历列表时删除列表中的项目，因此超过阈值的重叠边界框会被添加到 `to_delete` 列表中，然后在最后删除。
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    最后，库存数量会打印到控制台。然后可以将其发送到物联网服务，以在库存水平较低时发出警报。所有这些代码都在绘制边界框之前，因此您将在生成的图像上看到没有重叠的库存预测。
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 这是一种非常简单的去除重叠的方法，仅删除重叠对中的第一个。在生产代码中，您可能需要添加更多逻辑，例如考虑多个对象之间的重叠，或者一个边界框是否被另一个边界框包含。
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. 运行应用程序，并将摄像头对准货架上的一些库存。输出将显示超过阈值的重叠被忽略后的边界框数量。尝试调整 `overlap_threshold` 值，观察预测被忽略的情况。
+1. 将摄像头对准货架上的一些库存物品并运行应用。输出会显示未超过阈值的重叠边界框数量。尝试调整 `overlap_threshold` 值，看看哪些预测结果会被忽略。
 
-> 💁 您可以在 [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) 或 [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) 文件夹中找到此代码。
+> 💁 你可以在 [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) 或 [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) 文件夹中找到此代码。
 
-😀 您的库存统计程序成功了！
+😀 你的库存计数程序成功了!
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。我们对于因使用此翻译而引起的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

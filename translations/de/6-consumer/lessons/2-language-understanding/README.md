@@ -1,60 +1,60 @@
 # Sprache verstehen
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-22.6148ea28500d9e00.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-22.6148ea28500d9e00.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicke auf das Bild, um eine größere Version zu sehen.
 
-## Quiz vor der Vorlesung
+## Quiz vor der Lektion
 
-[Quiz vor der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Quiz vor der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Einführung
 
-In der letzten Lektion haben Sie Sprache in Text umgewandelt. Damit dies für die Programmierung eines intelligenten Timers verwendet werden kann, muss Ihr Code verstehen, was gesagt wurde. Sie könnten davon ausgehen, dass der Benutzer einen festen Satz spricht, wie „Stelle einen 3-Minuten-Timer ein“, und diesen Ausdruck analysieren, um herauszufinden, wie lange der Timer laufen soll. Dies ist jedoch nicht sehr benutzerfreundlich. Wenn ein Benutzer sagen würde: „Stelle einen Timer für 3 Minuten ein“, würden Sie oder ich verstehen, was gemeint ist, aber Ihr Code würde dies nicht tun, da er einen festen Satz erwartet.
+In der letzten Lektion hast du Sprache in Text umgewandelt. Damit dein Code dies für einen intelligenten Timer nutzen kann, muss er verstehen, was gesagt wurde. Du könntest annehmen, dass der Benutzer eine festgelegte Formulierung sagt, etwa „Stelle einen Timer auf 3 Minuten“, und diesen Ausdruck analysieren, um die gewünschte Dauer zu ermitteln. Das wäre jedoch nicht besonders benutzerfreundlich. Wenn ein Benutzer „Stelle einen Timer für 3 Minuten“ sagen würde, würden du oder ich verstehen, was gemeint ist, dein Code jedoch nicht. Er würde eine festgelegte Formulierung erwarten.
 
-Hier kommt das Sprachverständnis ins Spiel, bei dem KI-Modelle verwendet werden, um Text zu interpretieren und die benötigten Details zurückzugeben. Zum Beispiel könnte das Modell sowohl „Stelle einen 3-Minuten-Timer ein“ als auch „Stelle einen Timer für 3 Minuten ein“ verstehen und erkennen, dass ein Timer für 3 Minuten erforderlich ist.
+Hier kommt das Sprachverständnis ins Spiel: KI-Modelle interpretieren Text und liefern die benötigten Details. So können sie beispielsweise sowohl „Stelle einen Timer auf 3 Minuten“ als auch „Stelle einen Timer für 3 Minuten“ verstehen und erkennen, dass ein Timer für 3 Minuten gestellt werden soll.
 
-In dieser Lektion lernen Sie Sprachverständnismodelle kennen, wie man sie erstellt, trainiert und aus Ihrem Code verwendet.
+In dieser Lektion lernst du Sprachverständnismodelle kennen, erfährst, wie du sie erstellst und trainierst und wie du sie in deinem Code verwendest.
 
 In dieser Lektion behandeln wir:
 
-* [Sprachverständnis](../../../../../6-consumer/lessons/2-language-understanding)
-* [Ein Sprachverständnismodell erstellen](../../../../../6-consumer/lessons/2-language-understanding)
-* [Absichten und Entitäten](../../../../../6-consumer/lessons/2-language-understanding)
-* [Das Sprachverständnismodell verwenden](../../../../../6-consumer/lessons/2-language-understanding)
+* [Sprachverständnis](#language-understanding)
+* [Ein Sprachverständnismodell erstellen](#create-a-language-understanding-model)
+* [Absichten und Entitäten](#intents-and-entities)
+* [Das Sprachverständnismodell verwenden](#use-the-language-understanding-model)
 
 ## Sprachverständnis
 
-Menschen nutzen Sprache seit Hunderttausenden von Jahren zur Kommunikation. Wir kommunizieren mit Worten, Klängen oder Handlungen und verstehen, was gesagt wird – sowohl die Bedeutung der Worte, Klänge oder Handlungen als auch deren Kontext. Wir verstehen Aufrichtigkeit und Sarkasmus, wodurch dieselben Worte je nach Tonfall unterschiedliche Bedeutungen haben können.
+Menschen verwenden Sprache seit Hunderttausenden von Jahren zur Kommunikation. Wir kommunizieren mit Wörtern, Lauten oder Handlungen und verstehen das Gesagte – sowohl die Bedeutung der Wörter, Laute oder Handlungen als auch ihren Kontext. Wir erkennen Aufrichtigkeit und Sarkasmus. Dadurch können dieselben Worte je nach Tonfall unterschiedliche Bedeutungen haben.
 
-✅ Denken Sie an einige der Gespräche, die Sie kürzlich geführt haben. Wie viel von diesen Gesprächen wäre für einen Computer schwer zu verstehen, weil sie Kontext benötigen?
+✅ Denke an einige Gespräche, die du in letzter Zeit geführt hast. Wie viel davon wäre für einen Computer schwer zu verstehen, weil ihm der Kontext fehlt?
 
-Sprachverständnis, auch als natürliches Sprachverständnis bezeichnet, ist Teil eines Bereichs der künstlichen Intelligenz namens natürliche Sprachverarbeitung (oder NLP) und befasst sich mit dem Leseverständnis, also dem Versuch, die Details von Wörtern oder Sätzen zu verstehen. Wenn Sie einen Sprachassistenten wie Alexa oder Siri verwenden, haben Sie Sprachverständnisdienste genutzt. Dies sind die KI-Dienste im Hintergrund, die „Alexa, spiele das neueste Album von Taylor Swift“ in meine Tochter verwandeln, die im Wohnzimmer zu ihren Lieblingstiteln tanzt.
+Sprachverständnis, auch als natürlichsprachliches Verstehen bezeichnet, ist Teil eines Bereichs der künstlichen Intelligenz, der natürliche Sprachverarbeitung (oder NLP)genannt wird. Dabei geht es um Leseverständnis und darum, die Details von Wörtern oder Sätzen zu erfassen. Wenn du einen Sprachassistenten wie Alexa oder Siri verwendest, hast du bereits Sprachverständnisdienste genutzt. Diese KI-Dienste arbeiten im Hintergrund und wandeln „Alexa, spiele das neueste Album von Taylor Swift“ in meine Tochter um, die zu ihren Lieblingsliedern durchs Wohnzimmer tanzt.
 
-> 💁 Computer, trotz all ihrer Fortschritte, sind noch weit davon entfernt, Text wirklich zu verstehen. Wenn wir bei Computern von Sprachverständnis sprechen, meinen wir nichts, das auch nur annähernd so fortgeschritten ist wie menschliche Kommunikation. Stattdessen geht es darum, einige Wörter zu nehmen und wichtige Details zu extrahieren.
+> 💁 Trotz aller Fortschritte haben Computer noch einen weiten Weg vor sich, bis sie Texte wirklich verstehen. Wenn wir von Sprachverständnis bei Computern sprechen, meinen wir nichts, was der menschlichen Kommunikation auch nur annähernd gleichkommt. Gemeint ist vielmehr, dass einige Wörter verarbeitet und wichtige Details daraus extrahiert werden.
 
-Als Menschen verstehen wir Sprache, ohne wirklich darüber nachzudenken. Wenn ich einen anderen Menschen bitten würde, „das neueste Album von Taylor Swift zu spielen“, dann wüsste er instinktiv, was ich meine. Für einen Computer ist das schwieriger. Er müsste die Wörter, die aus Sprache in Text umgewandelt wurden, nehmen und die folgenden Informationen herausarbeiten:
+Als Menschen verstehen wir Sprache, ohne wirklich darüber nachzudenken. Wenn ich einen anderen Menschen bitten würde, „das neueste Album von Taylor Swift abzuspielen“, wüsste er instinktiv, was ich meine. Für einen Computer ist das schwieriger. Er müsste die aus Sprache in Text umgewandelten Wörter verarbeiten und die folgenden Informationen ermitteln:
 
-* Musik muss abgespielt werden
+* Musik soll abgespielt werden
 * Die Musik stammt von der Künstlerin Taylor Swift
-* Die spezifische Musik ist ein ganzes Album mit mehreren Tracks in Reihenfolge
-* Taylor Swift hat viele Alben, daher müssen diese chronologisch sortiert werden, und das zuletzt veröffentlichte ist das gewünschte
+* Bei der gewünschten Musik handelt es sich um ein ganzes Album mit mehreren Titeln in der richtigen Reihenfolge
+* Taylor Swift hat viele Alben. Sie müssen daher chronologisch sortiert werden, und gewünscht ist das zuletzt veröffentlichte Album
 
-✅ Denken Sie an einige andere Sätze, die Sie gesprochen haben, wenn Sie etwas angefordert haben, wie z. B. Kaffee bestellen oder ein Familienmitglied bitten, Ihnen etwas zu reichen. Versuchen Sie, diese in die Informationen zu zerlegen, die ein Computer extrahieren müsste, um den Satz zu verstehen.
+✅ Denke an einige andere Sätze, die du bei einer Bitte verwenden könntest, zum Beispiel beim Bestellen eines Kaffees oder wenn du ein Familienmitglied bittest, dir etwas zu reichen. Versuche, sie in die Informationen aufzuteilen, die ein Computer extrahieren müsste, um den Satz zu verstehen.
 
-Sprachverständnismodelle sind KI-Modelle, die darauf trainiert sind, bestimmte Details aus Sprache zu extrahieren, und dann für spezifische Aufgaben mithilfe von Transferlernen trainiert werden, ähnlich wie Sie ein benutzerdefiniertes Vision-Modell mit einer kleinen Menge an Bildern trainiert haben. Sie können ein Modell nehmen und es dann mit dem Text trainieren, den Sie verstehen möchten.
+Sprachverständnismodelle sind KI-Modelle, die darauf trainiert werden, bestimmte Details aus Sprache zu extrahieren. Anschließend werden sie mithilfe von Transferlernen für bestimmte Aufgaben trainiert – genauso wie du ein Custom-Vision-Modell mit einer kleinen Anzahl von Bildern trainiert hast. Du kannst ein Modell nehmen und es dann mit dem Text trainieren, den es verstehen soll.
 
 ## Ein Sprachverständnismodell erstellen
 
 ![Das LUIS-Logo](../../../../../translated_images/de/luis-logo.5cb4f3e88c020ee6.webp)
 
-Sie können Sprachverständnismodelle mit LUIS erstellen, einem Sprachverständnisdienst von Microsoft, der Teil der Cognitive Services ist.
+Mit LUIS, einem Sprachverständnisdienst von Microsoft, der zu den Cognitive Services gehört, kannst du Sprachverständnismodelle erstellen.
 
 ### Aufgabe – eine Authoring-Ressource erstellen
 
-Um LUIS zu verwenden, müssen Sie eine Authoring-Ressource erstellen.
+Um LUIS zu verwenden, musst du eine Authoring-Ressource erstellen.
 
-1. Verwenden Sie den folgenden Befehl, um eine Authoring-Ressource in Ihrer `smart-timer`-Ressourcengruppe zu erstellen:
+1. Verwende den folgenden Befehl, um eine Authoring-Ressource in deiner `smart-timer` Ressourcengruppe zu erstellen:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -65,136 +65,137 @@ Um LUIS zu verwenden, müssen Sie eine Authoring-Ressource erstellen.
                                         --location <location>
     ```
 
-    Ersetzen Sie `<location>` durch den Standort, den Sie beim Erstellen der Ressourcengruppe verwendet haben.
+    Ersetze `<location>` durch den Standort, den du beim Erstellen der Ressourcengruppe verwendet hast.
 
-    > ⚠️ LUIS ist nicht in allen Regionen verfügbar. Wenn Sie die folgende Fehlermeldung erhalten:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
     > ```
     >
-    > wählen Sie eine andere Region.
+    > Wähle eine andere Region aus.
 
-    Dadurch wird eine kostenlose LUIS-Authoring-Ressource erstellt.
+    This will create a free-tier LUIS authoring resource.
 
 ### Aufgabe – eine Sprachverständnis-App erstellen
 
-1. Öffnen Sie das LUIS-Portal unter [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) in Ihrem Browser und melden Sie sich mit demselben Konto an, das Sie für Azure verwendet haben.
+1. Öffne das LUIS-Portal unter [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) in deinem Browser und melde dich mit demselben Konto an, das du für Azure verwendet hast.
 
-1. Folgen Sie den Anweisungen im Dialogfeld, um Ihr Azure-Abonnement auszuwählen, und wählen Sie dann die `smart-timer-luis-authoring`-Ressource aus, die Sie gerade erstellt haben.
+1. Folge den Anweisungen im Dialogfeld, um dein Azure-Abonnement auszuwählen. Wähle anschließend die `smart-timer-luis-authoring` Ressource aus, die du gerade erstellt hast.
 
-1. Wählen Sie aus der Liste *Conversation apps* die Schaltfläche **New app**, um eine neue Anwendung zu erstellen. Benennen Sie die neue App `smart-timer` und setzen Sie die *Culture* auf Ihre Sprache.
+1. Wähle in der Liste *Conversation apps* die Option **New app** aus, um eine neue Anwendung zu erstellen. Gib der neuen App den Namen `smart-timer`und lege *Culture* auf deine Sprache fest.
 
-    > 💁 Es gibt ein Feld für eine Vorhersageressource. Sie können eine zweite Ressource nur für Vorhersagen erstellen, aber die kostenlose Authoring-Ressource erlaubt 1.000 Vorhersagen pro Monat, was für die Entwicklung ausreichen sollte. Sie können dieses Feld also leer lassen.
+    > 💁 Es gibt ein Feld für eine Vorhersageressource. Du kannst eine zweite Ressource ausschließlich für Vorhersagen erstellen. Die kostenlose Authoring-Ressource ermöglicht jedoch 1.000 Vorhersagen pro Monat, was für die Entwicklung ausreichen sollte. Du kannst dieses Feld daher leer lassen.
 
-1. Lesen Sie die Anleitung, die erscheint, nachdem Sie die App erstellt haben, um die Schritte zu verstehen, die Sie unternehmen müssen, um das Sprachverständnismodell zu trainieren. Schließen Sie diese Anleitung, wenn Sie fertig sind.
+1. Lies die Anleitung, die nach dem Erstellen der App angezeigt wird, um die Schritte zum Trainieren des Sprachverständnismodells kennenzulernen. Schließe die Anleitung, wenn du fertig bist.
 
 ## Absichten und Entitäten
 
-Das Sprachverständnis basiert auf *Absichten* und *Entitäten*. Absichten sind das Ziel der Worte, z. B. Musik abspielen, einen Timer einstellen oder Essen bestellen. Entitäten sind das, worauf sich die Absicht bezieht, wie das Album, die Dauer des Timers oder die Art des Essens. Jeder Satz, den das Modell interpretiert, sollte mindestens eine Absicht und optional eine oder mehrere Entitäten haben.
+Sprachverständnis basiert auf *Absichten* und *Entitäten*. Absichten beschreiben, worauf die Wörter abzielen, zum Beispiel Musik abspielen, einen Timer stellen oder Essen bestellen. Entitäten geben an, worauf sich die Absicht bezieht, etwa auf das Album, die Dauer des Timers oder die Art des Essens. Jeder Satz, den das Modell interpretiert, sollte mindestens eine Absicht und kann optional eine oder mehrere Entitäten enthalten.
 
 Einige Beispiele:
 
-| Satz                                               | Absicht           | Entitäten                                   |
-| -------------------------------------------------- | ----------------- | ------------------------------------------ |
-| „Spiele das neueste Album von Taylor Swift“        | *Musik abspielen* | *das neueste Album von Taylor Swift*       |
-| „Stelle einen 3-Minuten-Timer ein“                 | *Timer einstellen*| *3 Minuten*                                |
-| „Storniere meinen Timer“                           | *Timer stornieren*| Keine                                      |
-| „Bestelle 3 große Ananaspizzen und einen Caesar-Salat“ | *Essen bestellen* | *3 große Ananaspizzen*, *Caesar-Salat*     |
+| Satz                                            | Absicht           | Entitäten                                   |
+| --------------------------------------------------- | ---------------- | ------------------------------------------ |
+| „Spiele das neueste Album von Taylor Swift“             | *Musik abspielen*     | *das neueste Album von Taylor Swift*         |
+| „Stelle einen Timer auf 3 Minuten“                              | *Timer stellen*    | *3 Minuten*                                |
+| „Brich meinen Timer ab“                                   | *Timer abbrechen* | Keine                                       |
+| „Bestelle 3 große Ananaspizzen und einen Caesar-Salat“ | *Essen bestellen*     | *3 große Ananaspizzen*, *Caesar-Salat* |
 
-✅ Mit den Sätzen, die Sie sich zuvor überlegt haben, was wäre die Absicht und welche Entitäten wären in diesen Sätzen enthalten?
+✅ Welche Absicht und welche Entitäten haben die Sätze, an die du vorhin gedacht hast?
 
-Um LUIS zu trainieren, legen Sie zuerst die Entitäten fest. Diese können eine feste Liste von Begriffen sein oder aus dem Text gelernt werden. Zum Beispiel könnten Sie eine feste Liste von Lebensmitteln aus Ihrem Menü bereitstellen, mit Variationen (oder Synonymen) jedes Wortes, wie *Aubergine* und *Melanzani* als Variationen von *Aubergine*. LUIS hat auch vorgefertigte Entitäten, die verwendet werden können, wie Zahlen und Orte.
+Zum Trainieren von LUIS legst du zuerst die Entitäten fest. Das können eine feste Begriffsliste oder Begriffe sein, die aus dem Text gelernt werden. Du könntest beispielsweise eine feste Liste der auf deiner Speisekarte verfügbaren Gerichte mit Varianten (oder Synonymen) für jedes Wort angeben, etwa *Aubergine* und *Eierfrucht* als Varianten von *Aubergine*. LUIS bietet außerdem vordefinierte Entitäten, die verwendet werden können, etwa Zahlen und Ortsangaben.
 
-Für das Einstellen eines Timers könnten Sie eine Entität mit den vorgefertigten Zahlenentitäten für die Zeit haben und eine andere für die Einheiten, wie Minuten und Sekunden. Jede Einheit hätte mehrere Variationen, um die Singular- und Pluralformen abzudecken – wie Minute und Minuten.
+Zum Stellen eines Timers könntest du eine Entität für die Zeit mithilfe der vordefinierten Zahlenentitäten und eine weitere für die Einheiten verwenden, etwa Minuten und Sekunden. Jede Einheit kann mehrere Varianten haben, um die Singular- und Pluralformen abzudecken – zum Beispiel Minute und Minuten.
 
-Nachdem die Entitäten definiert sind, erstellen Sie Absichten. Diese werden vom Modell basierend auf Beispielsätzen gelernt, die Sie bereitstellen (bekannt als Äußerungen). Zum Beispiel könnten Sie für eine *Timer einstellen*-Absicht die folgenden Sätze bereitstellen:
+Sobald die Entitäten festgelegt sind, erstellst du Absichten. Das Modell lernt sie anhand von Beispielsätzen, die du bereitstellst (den sogenannten Äußerungen). Für eine *Timer stellen* -Absicht könntest du zum Beispiel die folgenden Sätze angeben:
 
-* `stelle einen 1-Sekunden-Timer ein`
-* `stelle einen Timer für 1 Minute und 12 Sekunden ein`
-* `stelle einen Timer für 3 Minuten ein`
-* `stelle einen 9-Minuten-30-Sekunden-Timer ein`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-Dann sagen Sie LUIS, welche Teile dieser Sätze den Entitäten zugeordnet sind:
+Anschließend gibst du LUIS an, welche Teile dieser Sätze den Entitäten entsprechen:
 
-![Der Satz „stelle einen Timer für 1 Minute und 12 Sekunden ein“, aufgeteilt in Entitäten](../../../../../translated_images/de/sentence-as-intent-entities.301401696f992259.webp)
+![Der Satz „Stelle einen Timer auf 1 Minute und 12 Sekunden“ ist in Entitäten unterteilt](../../../../../translated_images/de/sentence-as-intent-entities.301401696f992259.webp)
 
-Der Satz `stelle einen Timer für 1 Minute und 12 Sekunden ein` hat die Absicht `Timer einstellen`. Er hat auch 2 Entitäten mit jeweils 2 Werten:
+Der Satz `set a timer for 1 minute and 12 seconds` hat die Absicht `set timer`. Außerdem enthält er 2 Entitäten mit jeweils 2 Werten:
 
-|            | Zeit | Einheit |
-| ---------- | ---- | ------- |
-| 1 Minute   | 1    | Minute  |
-| 12 Sekunden| 12   | Sekunde |
+|            | Zeit | Einheit   |
+| ---------- | ---: | ------ |
+| 1 Minute   | 1    | Minute |
+| 12 Sekunden | 12   | Sekunde |
 
-Um ein gutes Modell zu trainieren, benötigen Sie eine Vielzahl unterschiedlicher Beispielsätze, um die vielen verschiedenen Möglichkeiten abzudecken, wie jemand dasselbe anfragen könnte.
+Um ein gutes Modell zu trainieren, brauchst du eine Vielzahl unterschiedlicher Beispielsätze, die die vielen Möglichkeiten abdecken, mit denen jemand dasselbe ausdrücken könnte.
 
-> 💁 Wie bei jedem KI-Modell gilt: Je mehr Daten und je genauer die Daten, die Sie zum Trainieren verwenden, desto besser wird das Modell.
+> 💁 Wie bei jedem KI-Modell gilt: Je mehr und je genauere Daten du zum Trainieren verwendest, desto besser ist das Modell.
 
-✅ Denken Sie an die verschiedenen Möglichkeiten, wie Sie dasselbe anfragen könnten und erwarten würden, dass ein Mensch es versteht.
+✅ Überlege dir verschiedene Möglichkeiten, wie du um dasselbe bitten könntest und erwarten würdest, dass ein Mensch dich versteht.
 
-### Aufgabe – Entitäten zum Sprachverständnismodell hinzufügen
+### Aufgabe – Entitäten zu den Sprachverständnismodellen hinzufügen
 
-Für den Timer müssen Sie 2 Entitäten hinzufügen – eine für die Zeiteinheit (Minuten oder Sekunden) und eine für die Anzahl der Minuten oder Sekunden.
+Für den Timer musst du 2 Entitäten hinzufügen – eine für die Zeiteinheit (Minuten oder Sekunden)und eine für die Anzahl der Minuten oder Sekunden.
 
-Anleitungen zur Verwendung des LUIS-Portals finden Sie in der [Quickstart-Dokumentation: Erstellen Sie Ihre App im LUIS-Portal auf Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+Eine Anleitung zur Verwendung des LUIS-Portals findest du in der [Dokumentation „Quickstart: Build your app in LUIS portal“ auf Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. Wählen Sie im LUIS-Portal die Registerkarte *Entities* und fügen Sie die vorgefertigte Entität *number* hinzu, indem Sie die Schaltfläche **Add prebuilt entity** auswählen und dann *number* aus der Liste auswählen.
+1. Wähle im LUIS-Portal die Registerkarte *Entities* aus und füge die vordefinierte Entität *number* hinzu, indem du die Schaltfläche **Add prebuilt entity** auswählst und anschließend *number* in der Liste auswählst.
 
-1. Erstellen Sie eine neue Entität für die Zeiteinheit mit der Schaltfläche **Create**. Benennen Sie die Entität `time unit` und setzen Sie den Typ auf *List*. Fügen Sie Werte für `minute` und `second` zur Liste der *Normalized values* hinzu und fügen Sie die Singular- und Pluralformen zur Liste der *synonyms* hinzu. Drücken Sie `return`, nachdem Sie jedes Synonym hinzugefügt haben, um es zur Liste hinzuzufügen.
+1. Erstelle mithilfe der Schaltfläche **Create** eine neue Entität für die Zeiteinheit. Nenne die Entität `time unit` und lege den Typ *List*. Füge Werte für `minute` und `second` zur Liste *Normalized values* hinzu. Ergänze die Singular- und Pluralformen in der Liste *synonyms* Drücke nach dem Hinzufügen jedes Synonyms die Eingabetaste `return` , um es der Liste hinzuzufügen.
 
     | Normalisierter Wert | Synonyme        |
-    | ------------------- | --------------- |
-    | Minute              | Minute, Minuten |
-    | Sekunde             | Sekunde, Sekunden |
+    | ---------------- | --------------- |
+    | Minute           | Minute, Minuten |
+    | Sekunde           | Sekunde, Sekunden |
 
-### Aufgabe – Absichten zum Sprachverständnismodell hinzufügen
+### Aufgabe – Absichten zu den Sprachverständnismodellen hinzufügen
 
-1. Wählen Sie auf der Registerkarte *Intents* die Schaltfläche **Create**, um eine neue Absicht zu erstellen. Benennen Sie diese Absicht `set timer`.
+1. Wähle auf der Registerkarte *Intents* die Schaltfläche **Create** aus, um eine neue Absicht zu erstellen. Nenne diese Absicht `set timer`.
 
-1. Geben Sie in den Beispielen verschiedene Möglichkeiten ein, einen Timer einzustellen, sowohl mit Minuten, Sekunden als auch mit einer Kombination aus Minuten und Sekunden. Beispiele könnten sein:
+1. Gib unter „Beispiele“ verschiedene Möglichkeiten ein, einen Timer mit Minuten, Sekunden oder einer Kombination aus Minuten und Sekunden zu stellen. Beispiele könnten sein:
 
-    * `stelle einen 1-Sekunden-Timer ein`
-    * `stelle einen 4-Minuten-Timer ein`
-    * `stelle einen vier-Minuten-sechs-Sekunden-Timer ein`
-    * `stelle einen 9-Minuten-30-Sekunden-Timer ein`
-    * `stelle einen Timer für 1 Minute und 12 Sekunden ein`
-    * `stelle einen Timer für 3 Minuten ein`
-    * `stelle einen Timer für 3 Minuten und 1 Sekunde ein`
-    * `stelle einen Timer für drei Minuten und eine Sekunde ein`
-    * `stelle einen Timer für 1 Minute und 1 Sekunde ein`
-    * `stelle einen Timer für 30 Sekunden ein`
-    * `stelle einen Timer für 1 Sekunde ein`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Mischen Sie Zahlen als Wörter und Zahlen, damit das Modell lernt, mit beiden umzugehen.
+    Verwende eine Mischung aus ausgeschriebenen Zahlen und Ziffern, damit das Modell lernt, mit beiden Formen umzugehen.
 
-1. Während Sie jedes Beispiel eingeben, wird LUIS beginnen, Entitäten zu erkennen, und wird unterstreichen und kennzeichnen, was es findet.
+1. Während du die Beispiele eingibst, beginnt LUIS, Entitäten zu erkennen, und unterstreicht und kennzeichnet alle gefundenen Entitäten.
 
     ![Die Beispiele mit den von LUIS unterstrichenen Zahlen und Zeiteinheiten](../../../../../translated_images/de/luis-intent-examples.25716580b2d2723c.webp)
 
-### Aufgabe – Modell trainieren und testen
+### Aufgabe – das Modell trainieren und testen
 
-1. Sobald die Entitäten und Absichten konfiguriert sind, können Sie das Modell mit der Schaltfläche **Train** im oberen Menü trainieren. Wählen Sie diese Schaltfläche aus, und das Modell sollte in wenigen Sekunden trainiert werden. Die Schaltfläche wird während des Trainings ausgegraut und nach Abschluss wieder aktiviert.
+1. Sobald die Entitäten und Absichten konfiguriert sind, kannst du das Modell mit der Schaltfläche **Train** im oberen Menü trainieren. Wähle diese Schaltfläche aus. Das Modell sollte in wenigen Sekunden trainiert sein. Während des Trainings ist die Schaltfläche ausgegraut und wird nach Abschluss wieder aktiviert.
 
-1. Wählen Sie die Schaltfläche **Test** im oberen Menü, um das Sprachverständnismodell zu testen. Geben Sie Text wie `stelle einen Timer für 5 Minuten und 4 Sekunden ein` ein und drücken Sie die Eingabetaste. Der Satz wird in einem Feld unter dem Textfeld angezeigt, in das Sie ihn eingegeben haben, und darunter wird die *Top-Absicht* angezeigt, oder die Absicht, die mit der höchsten Wahrscheinlichkeit erkannt wurde. Dies sollte `set timer` sein. Der Name der Absicht wird von der Wahrscheinlichkeit gefolgt, dass die erkannte Absicht die richtige ist.
+1. Wähle im oberen Menü die Schaltfläche **Test** aus, um das Sprachverständnismodell zu testen. Gib einen Text ein, zum Beispiel `set a timer for 5 minutes and 4 seconds` und drücke die Eingabetaste. Der Satz wird in einem Feld unter dem Texteingabefeld angezeigt. Darunter findest du die *Absicht mit der höchsten Bewertung*, oder die Absicht, die mit der höchsten Wahrscheinlichkeit erkannt wurde. Das sollte `set timer`sein. Auf den Namen der Absicht folgt die Wahrscheinlichkeit, dass die erkannte Absicht zutrifft.
 
-1. Wählen Sie die Option **Inspect**, um eine Aufschlüsselung der Ergebnisse zu sehen. Sie sehen die Absicht mit der höchsten Punktzahl und ihrer prozentualen Wahrscheinlichkeit sowie Listen der erkannten Entitäten.
+1. Wähle die Option **Inspect** aus, um eine Aufschlüsselung der Ergebnisse anzuzeigen. Du siehst die Absicht mit der höchsten Bewertung und ihrer prozentualen Wahrscheinlichkeit sowie Listen der erkannten Entitäten.
 
-1. Schließen Sie das *Test*-Fenster, wenn Sie mit dem Testen fertig sind.
+1. Schließe den Bereich *Test* nach dem Testen.
 
-### Aufgabe – Modell veröffentlichen
+### Aufgabe – das Modell veröffentlichen
 
-Um dieses Modell aus dem Code zu verwenden, müssen Sie es veröffentlichen. Beim Veröffentlichen aus LUIS können Sie entweder in einer Staging-Umgebung für Tests oder in einer Produktionsumgebung für eine vollständige Veröffentlichung veröffentlichen. In dieser Lektion reicht eine Staging-Umgebung aus.
+Um dieses Modell im Code zu verwenden, musst du es veröffentlichen. Beim Veröffentlichen über LUIS kannst du entweder eine Staging-Umgebung zum Testen oder eine Produktionsumgebung für eine vollständige Freigabe auswählen. Für diese Lektion reicht eine Staging-Umgebung aus.
 
-1. Wählen Sie im LUIS-Portal die Schaltfläche **Publish** im oberen Menü.
+1. Wähle im LUIS-Portal die Schaltfläche **Publish** im oberen Menü aus.
 
-1. Stellen Sie sicher, dass *Staging slot* ausgewählt ist, und wählen Sie dann **Done**. Sie sehen eine Benachrichtigung, wenn die App veröffentlicht wurde.
+1. Vergewissere dich, dass *Staging slot* ausgewählt ist, und wähle dann **Done**. Du erhältst eine Benachrichtigung, wenn die App veröffentlicht wurde.
 
-1. Sie können dies mit curl testen. Um den curl-Befehl zu erstellen, benötigen Sie drei Werte – den Endpunkt, die Anwendungs-ID (App ID) und einen API-Schlüssel. Diese können im Abschnitt **MANAGE** abgerufen werden, der im oberen Menü ausgewählt werden kann.
+1. Du kannst dies mit curl testen. Zum Erstellen des curl-Befehls benötigst du drei Werte: den Endpunkt, die Anwendungs-ID (App ID) und einen API-Schlüssel. Du findest sie auf der Registerkarte **MANAGE** die du im oberen Menü auswählen kannst.
 
-    1. Kopieren Sie aus dem Abschnitt *Settings* die App ID.
-1. Wählen Sie im Abschnitt *Azure-Ressourcen* die *Authoring Resource* aus und kopieren Sie den *Primary Key* und die *Endpoint-URL*.
+    1. Kopiere im Abschnitt *Settings* die App-ID.
 
-1. Führen Sie den folgenden Curl-Befehl in Ihrer Eingabeaufforderung oder Ihrem Terminal aus:
+    1. Wähle im Abschnitt *Azure Resources* die Option *Authoring Resource*, aus und kopiere den *Primary Key* und die *Endpoint URL*
+
+1. Führe den folgenden curl-Befehl in der Eingabeaufforderung oder im Terminal aus:
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -206,15 +207,15 @@ Um dieses Modell aus dem Code zu verwenden, müssen Sie es veröffentlichen. Bei
           --data-urlencode "query=<sentence>"
     ```
 
-    Ersetzen Sie `<endpoint url>` durch die Endpoint-URL aus dem Abschnitt *Azure-Ressourcen*.
+    Ersetze `<endpoint url>` durch die Endpoint URL aus dem Abschnitt *Azure Resources* .
 
-    Ersetzen Sie `<app id>` durch die App-ID aus dem Abschnitt *Einstellungen*.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Ersetzen Sie `<primary key>` durch den Primary Key aus dem Abschnitt *Azure-Ressourcen*.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Ersetzen Sie `<sentence>` durch den Satz, den Sie testen möchten.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. Die Ausgabe dieses Aufrufs wird ein JSON-Dokument sein, das die Abfrage, die Top-Absicht und eine Liste von Entitäten nach Typ aufschlüsselt.
+1. Das Ergebnis dieses Aufrufs ist ein JSON-Dokument mit Details zur Abfrage, zur Top-Absicht und einer nach Typ aufgeschlüsselten Liste von Entitäten.
 
     ```JSON
     {
@@ -249,23 +250,23 @@ Um dieses Modell aus dem Code zu verwenden, müssen Sie es veröffentlichen. Bei
 
     Das obige JSON stammt aus einer Abfrage mit `set a timer for 45 minutes and 12 seconds`:
 
-    * Die `set timer` war die Top-Absicht mit einer Wahrscheinlichkeit von 97 %.
-    * Zwei *number*-Entitäten wurden erkannt: `45` und `12`.
-    * Zwei *time-unit*-Entitäten wurden erkannt: `minute` und `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
-## Verwenden des Sprachverständnismodells
+## Verwenden Sie das Sprachverständnismodell
 
-Sobald das LUIS-Modell veröffentlicht ist, kann es aus dem Code aufgerufen werden. In früheren Lektionen haben Sie einen IoT Hub verwendet, um die Kommunikation mit Cloud-Diensten zu verwalten, Telemetrie zu senden und Befehle zu empfangen. Dies ist sehr asynchron – sobald Telemetrie gesendet wird, wartet Ihr Code nicht auf eine Antwort, und wenn der Cloud-Dienst nicht verfügbar ist, würden Sie es nicht bemerken.
+Nach der Veröffentlichung kann das LUIS-Modell aus Code aufgerufen werden. In früheren Lektionen haben Sie einen IoT Hub verwendet, um die Kommunikation mit Cloud-Diensten abzuwickeln, Telemetriedaten zu senden und auf Befehle zu warten. Das ist sehr asynchron – nachdem Telemetriedaten gesendet wurden, wartet Ihr Code nicht auf eine Antwort. Wenn der Cloud-Dienst nicht verfügbar ist, würden Sie es nicht bemerken.
 
-Für einen intelligenten Timer möchten wir sofort eine Antwort erhalten, damit wir dem Benutzer mitteilen können, dass ein Timer gesetzt wurde, oder ihn darauf hinweisen können, dass die Cloud-Dienste nicht verfügbar sind. Dazu wird unser IoT-Gerät direkt einen Web-Endpunkt aufrufen, anstatt sich auf einen IoT Hub zu verlassen.
+Bei einem intelligenten Timer möchten wir sofort eine Antwort erhalten, damit wir dem Benutzer mitteilen können, dass ein Timer eingestellt wurde, oder ihn darauf hinweisen können, dass die Cloud-Dienste nicht verfügbar sind. Dazu ruft unser IoT-Gerät direkt einen Webendpunkt auf, anstatt sich auf einen IoT Hub zu verlassen.
 
-Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code mit einem anderen Auslösertyp verwenden – einem HTTP-Trigger. Dadurch kann Ihre Funktions-App REST-Anfragen empfangen und darauf reagieren. Diese Funktion wird ein REST-Endpunkt sein, den Ihr Gerät aufrufen kann.
+Anstatt LUIS vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code mit einem anderen Triggertyp verwenden – einem HTTP-Trigger. So kann Ihre Funktions-App auf REST-Anfragen warten und darauf antworten. Diese Funktion ist ein REST-Endpunkt, den Ihr Gerät aufrufen kann.
 
-> 💁 Obwohl Sie LUIS direkt von Ihrem IoT-Gerät aus aufrufen können, ist es besser, etwas wie serverlosen Code zu verwenden. Auf diese Weise müssen Sie, wenn Sie die LUIS-App ändern möchten, die Sie aufrufen, beispielsweise wenn Sie ein besseres Modell trainieren oder ein Modell in einer anderen Sprache trainieren, nur Ihren Cloud-Code aktualisieren und nicht den Code auf potenziell Tausenden oder Millionen von IoT-Geräten neu bereitstellen.
+> 💁 Sie können LUIS zwar direkt von Ihrem IoT-Gerät aus aufrufen, aber es ist besser, etwas wie serverlosen Code zu verwenden. Wenn Sie die aufgerufene LUIS-App ändern möchten, zum Beispiel weil Sie ein besseres Modell oder ein Modell in einer anderen Sprache trainiert haben, müssen Sie auf diese Weise nur Ihren Cloud-Code aktualisieren und den Code nicht auf möglicherweise Tausenden oder Millionen von IoT-Geräten erneut bereitstellen.
 
 ### Aufgabe – Erstellen einer serverlosen Funktions-App
 
-1. Erstellen Sie eine Azure Functions-App namens `smart-timer-trigger` und öffnen Sie diese in VS Code.
+1. Erstellen Sie eine Azure Functions-App namens `smart-timer-trigger`, und öffnen Sie sie in VS Code
 
 1. Fügen Sie dieser App einen HTTP-Trigger namens `speech-trigger` hinzu, indem Sie den folgenden Befehl im VS Code-Terminal ausführen:
 
@@ -273,9 +274,9 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    Dadurch wird ein HTTP-Trigger namens `text-to-timer` erstellt.
+    Dadurch wird ein HTTP-Trigger namens `text-to-timer`.
 
-1. Testen Sie den HTTP-Trigger, indem Sie die Funktions-App ausführen. Wenn sie ausgeführt wird, sehen Sie den Endpunkt in der Ausgabe:
+1. erstellt. Testen Sie den HTTP-Trigger, indem Sie die Funktions-App ausführen. Wenn sie ausgeführt wird, sehen Sie den Endpunkt in der Ausgabe:
 
     ```output
     Functions:
@@ -283,7 +284,7 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Testen Sie dies, indem Sie die URL [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) in Ihrem Browser laden.
+    Testen Sie dies, indem Sie die [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL in Ihrem Browser öffnen.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
@@ -291,25 +292,25 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
 
 ### Aufgabe – Verwenden des Sprachverständnismodells
 
-1. Das SDK für LUIS ist über ein Pip-Paket verfügbar. Fügen Sie die folgende Zeile zur Datei `requirements.txt` hinzu, um die Abhängigkeit von diesem Paket hinzuzufügen:
+1. Das SDK für LUIS ist als Pip-Paket verfügbar. Fügen Sie die folgende Zeile zur `requirements.txt` Datei hinzu, um eine Abhängigkeit von diesem Paket hinzuzufügen:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Stellen Sie sicher, dass das VS Code-Terminal die virtuelle Umgebung aktiviert hat, und führen Sie den folgenden Befehl aus, um die Pip-Pakete zu installieren:
+1. Vergewissern Sie sich, dass im VS Code-Terminal die virtuelle Umgebung aktiviert ist, und führen Sie den folgenden Befehl aus, um die Pip-Pakete zu installieren:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Wenn Sie Fehler erhalten, müssen Sie möglicherweise Pip mit dem folgenden Befehl aktualisieren:
+    > 💁 Falls Fehler auftreten, müssen Sie möglicherweise pip mit folgendem Befehl aktualisieren:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Fügen Sie der Datei `local.settings.json` neue Einträge für Ihren LUIS-API-Schlüssel, die Endpoint-URL und die App-ID aus dem **MANAGE**-Tab des LUIS-Portals hinzu:
+1. Fügen Sie der `local.settings.json` Datei neue Einträge für Ihren LUIS-API-Schlüssel, die Endpunkt-URL und die App-ID aus der **VERWALTEN** Registerkarte des LUIS-Portals hinzu:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Ersetzen Sie `<endpoint url>` durch die Endpoint-URL aus dem Abschnitt *Azure-Ressourcen* des **MANAGE**-Tabs. Dies wird `https://<location>.api.cognitive.microsoft.com/` sein.
+    Ersetzen Sie `<endpoint url>` durch die Endpunkt-URL aus dem Abschnitt *Azure-Ressourcen* auf der Registerkarte **VERWALTEN** . Dies ist dann `https://<location>.api.cognitive.microsoft.com/`.
 
-    Ersetzen Sie `<app id>` durch die App-ID aus dem Abschnitt *Einstellungen* des **MANAGE**-Tabs.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Ersetzen Sie `<primary key>` durch den Primary Key aus dem Abschnitt *Azure-Ressourcen* des **MANAGE**-Tabs.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Fügen Sie die folgenden Importe zur Datei `__init__.py` hinzu:
+1. Fügen Sie die folgenden Importanweisungen zur `__init__.py` Datei hinzu:
 
     ```python
     import json
@@ -332,9 +333,9 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    Dies importiert einige Systembibliotheken sowie die Bibliotheken zur Interaktion mit LUIS.
+    Damit werden einige Systembibliotheken sowie die Bibliotheken zum Interagieren mit LUIS importiert.
 
-1. Löschen Sie den Inhalt der `main`-Methode und fügen Sie den folgenden Code hinzu:
+1. Löschen Sie den Inhalt der `main` Methode und fügen Sie den folgenden Code hinzu:
 
     ```python
     luis_key = os.environ['LUIS_KEY']
@@ -345,9 +346,9 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    Dies lädt die Werte, die Sie zur Datei `local.settings.json` für Ihre LUIS-App hinzugefügt haben, erstellt ein Anmeldeobjekt mit Ihrem API-Schlüssel und erstellt dann ein LUIS-Clientobjekt, um mit Ihrer LUIS-App zu interagieren.
+    Dadurch werden die Werte geladen, die Sie zur `local.settings.json` Datei für Ihre LUIS-App hinzugefügt haben. Anschließend wird mit Ihrem API-Schlüssel ein Anmeldeinformationsobjekt und danach ein LUIS-Clientobjekt erstellt, mit dem Sie mit Ihrer LUIS-App interagieren können.
 
-1. Dieser HTTP-Trigger wird aufgerufen, indem der zu verstehende Text als JSON übergeben wird, wobei der Text in einer Eigenschaft namens `text` enthalten ist. Der folgende Code extrahiert den Wert aus dem Body der HTTP-Anfrage und protokolliert ihn in der Konsole. Fügen Sie diesen Code zur `main`-Funktion hinzu:
+1. Dieser HTTP-Trigger wird aufgerufen und erhält den zu interpretierenden Text als JSON. Der Text befindet sich in einer Eigenschaft namens `text`. Der folgende Code extrahiert den Wert aus dem Textkörper der HTTP-Anforderung und protokolliert ihn in der Konsole. Fügen Sie diesen Code zur `main` Funktion hinzu:
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     logging.info(f'Request - {text}')
     ```
 
-1. Vorhersagen werden von LUIS angefordert, indem eine Vorhersageanfrage gesendet wird – ein JSON-Dokument, das den vorherzusagenden Text enthält. Erstellen Sie dies mit dem folgenden Code:
+1. Vorhersagen werden bei LUIS angefordert, indem eine Vorhersageanforderung gesendet wird – ein JSON-Dokument mit dem vorherzusagenden Text. Erstellen Sie diese mit folgendem Code:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. Diese Anfrage kann dann an LUIS gesendet werden, wobei der Staging-Slot verwendet wird, in den Ihre App veröffentlicht wurde:
+1. Diese Anforderung kann dann mit dem Staging-Slot, in dem Ihre App veröffentlicht wurde, an LUIS gesendet werden:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Die Vorhersageantwort enthält die Top-Absicht – die Absicht mit der höchsten Vorhersagewahrscheinlichkeit – sowie die Entitäten. Wenn die Top-Absicht `set timer` ist, können die Entitäten gelesen werden, um die benötigte Zeit für den Timer zu erhalten:
+1. Die Vorhersageantwort enthält die Top-Absicht – die Absicht mit dem höchsten Vorhersagewert – sowie die Entitäten. Wenn die Top-Absicht `set timer`ist, können die Entitäten ausgelesen werden, um die für den Timer benötigte Zeit zu ermitteln:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
         total_seconds = 0
     ```
 
-    Die `number`-Entitäten sind ein Array von Zahlen. Wenn Sie beispielsweise sagen *"Set a four minute 17 second timer."*, enthält das `number`-Array zwei Ganzzahlen – 4 und 17.
+    Die `number` Entitäten sind ein Array aus Zahlen. Wenn Sie beispielsweise sagen *"Stelle einen Timer auf vier Minuten und 17 Sekunden."*, dann enthält das `number` Array 2 Ganzzahlen – 4 und 17.
 
-    Die `time unit`-Entitäten sind ein Array von Arrays von Zeichenfolgen, wobei jede Zeiteinheit als Array von Zeichenfolgen innerhalb des Arrays enthalten ist. Wenn Sie beispielsweise sagen *"Set a four minute 17 second timer."*, enthält das `time unit`-Array zwei Arrays mit jeweils einem Wert – `['minute']` und `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    Die JSON-Version dieser Entitäten für *"Set a four minute 17 second timer."* lautet:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     }
     ```
 
-    Dieser Code definiert auch eine Zählung für die Gesamtzeit des Timers in Sekunden. Diese wird mit den Werten aus den Entitäten gefüllt.
+    Dieser Code definiert außerdem einen Zähler für die Gesamtdauer des Timers in Sekunden. Dieser wird mit den Werten aus den Entitäten befüllt.
 
-1. Die Entitäten sind nicht verknüpft, aber wir können einige Annahmen über sie treffen. Sie werden in der gesprochenen Reihenfolge sein, sodass die Position im Array verwendet werden kann, um zu bestimmen, welche Zahl zu welcher Zeiteinheit passt. Zum Beispiel:
+1. Die Entitäten sind nicht miteinander verknüpft, aber wir können einige Annahmen über sie treffen. Sie stehen in der Reihenfolge, in der sie gesprochen wurden. Daher kann anhand der Position im Array bestimmt werden, welche Zahl welcher Zeiteinheit zugeordnet ist. Zum Beispiel:
 
-    * *"Set a 30 second timer"* – dies wird eine Zahl, `30`, und eine Zeiteinheit, `second`, haben, sodass die einzelne Zahl zur einzelnen Zeiteinheit passt.
-    * *"Set a 2 minute and 30 second timer"* – dies wird zwei Zahlen, `2` und `30`, und zwei Zeiteinheiten, `minute` und `second`, haben, sodass die erste Zahl zur ersten Zeiteinheit passt (2 Minuten) und die zweite Zahl zur zweiten Zeiteinheit (30 Sekunden).
+    * *"Stelle einen Timer auf 30 Sekunden"* – dabei gibt es eine Zahl, `30`und eine Zeiteinheit, `second` sodass die einzelne Zahl der einzelnen Zeiteinheit zugeordnet wird.
+    * *"Stelle einen Timer auf 2 Minuten und 30 Sekunden"* – dabei gibt es zwei Zahlen, `2` und `30`, sowie zwei Zeiteinheiten, `minute` und `second` sodass die erste Zahl der ersten Zeiteinheit zugeordnet wird (2 Minuten)und die zweite Zahl der zweiten Zeiteinheit (30 Sekunden).
 
-    Der folgende Code ermittelt die Anzahl der Elemente in den `number`-Entitäten und verwendet diese, um das erste Element aus jedem Array zu extrahieren, dann das zweite und so weiter. Fügen Sie dies innerhalb des `if`-Blocks hinzu.
+    Der folgende Code ermittelt die Anzahl der Elemente in den Zahlenentitäten und verwendet diese, um das erste Element aus jedem Array auszulesen, dann das zweite und so weiter. Fügen Sie ihn in den `if` Block ein.
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
         time_unit = time_units[i][0]
     ```
 
-    Für *"Set a four minute 17 second timer."* wird dies zweimal durchlaufen und die folgenden Werte ergeben:
+    Bei *"Stelle einen Timer auf vier Minuten und 17 Sekunden."*, wird die Schleife zweimal durchlaufen und liefert die folgenden Werte:
 
-    | Schleifenanzahl | `number` | `time_unit` |
-    | ---------------: | -------: | ----------- |
-    | 0                | 4        | minute      |
-    | 1                | 17       | second      |
+    | loop count | `number` | `time_unit` |
+    | ---------: | -------: | ----------- |
+    | 0          | 4        | minute      |
+    | 1          | 17       | second      |
 
-1. Innerhalb dieser Schleife verwenden Sie die Zahl und die Zeiteinheit, um die Gesamtzeit für den Timer zu berechnen, indem Sie für jede Minute 60 Sekunden und die Anzahl der Sekunden für jede Sekunde hinzufügen.
+1. Verwenden Sie innerhalb dieser Schleife die Zahl und die Zeiteinheit, um die Gesamtdauer des Timers zu berechnen. Addieren Sie für jede Minute 60 Sekunden und für Sekunden jeweils die entsprechende Anzahl an Sekunden.
 
     ```python
     if time_unit == 'minute':
@@ -423,13 +424,13 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
         total_seconds += number
     ```
 
-1. Außerhalb dieser Schleife durch die Entitäten protokollieren Sie die Gesamtzeit für den Timer:
+1. Protokollieren Sie außerhalb dieser Schleife über die Entitäten die Gesamtdauer des Timers:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. Die Anzahl der Sekunden muss als HTTP-Antwort von der Funktion zurückgegeben werden. Am Ende des `if`-Blocks fügen Sie Folgendes hinzu:
+1. Die Anzahl der Sekunden muss von der Funktion als HTTP-Antwort zurückgegeben werden. Fügen Sie am Ende des `if` Blocks Folgendes hinzu:
 
     ```python
     payload = {
@@ -438,9 +439,9 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    Dieser Code erstellt eine Nutzlast, die die Gesamtanzahl der Sekunden für den Timer enthält, konvertiert sie in eine JSON-Zeichenfolge und gibt sie als HTTP-Ergebnis mit einem Statuscode von 200 zurück, was bedeutet, dass der Aufruf erfolgreich war.
+    Dieser Code erstellt eine Nutzlast mit der Gesamtanzahl der Sekunden für den Timer, wandelt sie in eine JSON-Zeichenfolge um und gibt sie als HTTP-Ergebnis mit dem Statuscode 200 zurück. Dieser bedeutet, dass der Aufruf erfolgreich war.
 
-1. Schließlich behandeln Sie außerhalb des `if`-Blocks den Fall, dass die Absicht nicht erkannt wurde, indem Sie einen Fehlercode zurückgeben:
+1. Schließlich behandeln Sie außerhalb des `if` Blocks den Fall, dass die Absicht nicht erkannt wurde, indem Sie einen Fehlercode zurückgeben:
 
     ```python
     return func.HttpResponse(status_code=404)
@@ -448,7 +449,7 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
 
     404 ist der Statuscode für *nicht gefunden*.
 
-1. Führen Sie die Funktions-App aus und testen Sie sie mit Curl.
+1. Führen Sie die Funktions-App aus und testen Sie sie mit curl.
 
     ```sh
     curl --request POST 'http://localhost:7071/api/text-to-timer' \
@@ -457,9 +458,9 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
          --data '{"text":"<text>"}'
     ```
 
-    Ersetzen Sie `<text>` durch den Text Ihrer Anfrage, beispielsweise `set a 2 minutes 27 second timer`.
+    Ersetzen Sie `<text>` durch den Text Ihrer Anfrage, zum Beispiel `set a 2 minutes 27 second timer`.
 
-    Sie werden die folgende Ausgabe von der Funktions-App sehen:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -474,7 +475,7 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    Der Curl-Aufruf wird Folgendes zurückgeben:
+    Der Aufruf von curl gibt Folgendes zurück:
 
     ```output
     HTTP/1.1 200 OK
@@ -486,26 +487,26 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
     {"seconds": 147}
     ```
 
-    Die Anzahl der Sekunden für den Timer befindet sich im Wert `"seconds"`.
+    Die Anzahl der Sekunden für den Timer steht im Wert `"seconds"` .
 
-> 💁 Sie finden diesen Code im Ordner [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions).
+> 💁 Diesen Code finden Sie im Ordner [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) .
 
-### Aufgabe – Machen Sie Ihre Funktion für Ihr IoT-Gerät verfügbar
+### Aufgabe – Ihre Funktion für Ihr IoT-Gerät verfügbar machen
 
-1. Damit Ihr IoT-Gerät Ihren REST-Endpunkt aufrufen kann, muss es die URL kennen. Als Sie ihn zuvor aufgerufen haben, haben Sie `localhost` verwendet, was eine Abkürzung ist, um REST-Endpunkte auf Ihrem lokalen Computer zu erreichen. Damit Ihr IoT-Gerät Zugriff erhält, müssen Sie entweder in die Cloud veröffentlichen oder Ihre IP-Adresse verwenden, um lokal darauf zuzugreifen.
+1. Damit Ihr IoT-Gerät Ihren REST-Endpunkt aufrufen kann, muss es dessen URL kennen. Als Sie zuvor darauf zugegriffen haben, verwendeten Sie `localhost`, eine Abkürzung für den Zugriff auf REST-Endpunkte auf Ihrem lokalen Computer. Damit Ihr IoT-Gerät darauf zugreifen kann, müssen Sie entweder in der Cloud veröffentlichen oder Ihre IP-Adresse ermitteln, um lokal darauf zuzugreifen.
 
-    > ⚠️ Wenn Sie ein Wio Terminal verwenden, ist es einfacher, die Funktions-App lokal auszuführen, da es eine Abhängigkeit von Bibliotheken gibt, die bedeuten, dass Sie die Funktions-App nicht auf die gleiche Weise bereitstellen können wie zuvor. Führen Sie die Funktions-App lokal aus und greifen Sie über die IP-Adresse Ihres Computers darauf zu. Wenn Sie in die Cloud bereitstellen möchten, werden in einer späteren Lektion Informationen dazu bereitgestellt.
+    > ⚠️ Wenn Sie ein Wio Terminal verwenden, ist es einfacher, die Funktions-App lokal auszuführen, da eine Abhängigkeit von Bibliotheken besteht, die verhindert, dass Sie die Funktions-App auf die gleiche Weise wie zuvor bereitstellen können. Führen Sie die Funktions-App lokal aus und greifen Sie über die IP-Adresse Ihres Computers darauf zu. Wenn Sie sie in der Cloud bereitstellen möchten, erfahren Sie in einer späteren Lektion, wie das geht.
 
-    * Veröffentlichen der Funktions-App – Folgen Sie den Anweisungen in früheren Lektionen, um Ihre Funktions-App in die Cloud zu veröffentlichen. Sobald sie veröffentlicht ist, lautet die URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, wobei `<APP_NAME>` der Name Ihrer Funktions-App ist. Stellen Sie sicher, dass Sie auch Ihre lokalen Einstellungen veröffentlichen.
+    * Veröffentlichen Sie die Functions-App – folgen Sie den Anweisungen aus früheren Lektionen, um Ihre Funktions-App in der Cloud zu veröffentlichen. Nach der Veröffentlichung lautet die URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, wobei `<APP_NAME>` der Name Ihrer Funktions-App ist. Achten Sie darauf, auch Ihre lokalen Einstellungen zu veröffentlichen.
 
-      Beim Arbeiten mit HTTP-Triggern sind diese standardmäßig mit einem Funktions-App-Schlüssel gesichert. Um diesen Schlüssel zu erhalten, führen Sie den folgenden Befehl aus:
+      HTTP-Trigger sind standardmäßig durch einen Schlüssel der Funktions-App gesichert. Rufen Sie den folgenden Befehl auf, um diesen Schlüssel abzurufen:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Kopieren Sie den Wert des `default`-Eintrags aus dem Abschnitt `functionKeys`.
+      Kopieren Sie den Wert des `default` Eintrags aus dem Abschnitt `functionKeys` .
 
       ```output
       {
@@ -517,47 +518,49 @@ Anstatt LUIS direkt vom IoT-Gerät aus aufzurufen, können Sie serverlosen Code 
       }
       ```
 
-      Dieser Schlüssel muss als Abfrageparameter zur URL hinzugefügt werden, sodass die endgültige URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>` lautet, wobei `<APP_NAME>` der Name Ihrer Funktions-App und `<FUNCTION_KEY>` Ihr Standard-Funktionsschlüssel ist.
+      Dieser Schlüssel muss als Abfrageparameter zur URL hinzugefügt werden. Die vollständige URL lautet dann `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, wobei `<APP_NAME>` der Name Ihrer Funktions-App ist und  `<FUNCTION_KEY>` Ihr Standardschlüssel für die Funktion ist.
 
-      > 💁 Sie können die Art der Autorisierung des HTTP-Triggers mit der Einstellung `authlevel` in der Datei `function.json` ändern. Weitere Informationen dazu finden Sie im [Konfigurationsabschnitt der Azure Functions HTTP-Trigger-Dokumentation auf Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Funktions-App lokal ausführen und über die IP-Adresse darauf zugreifen – Sie können die IP-Adresse Ihres Computers in Ihrem lokalen Netzwerk abrufen und diese verwenden, um die URL zu erstellen.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Finden Sie Ihre IP-Adresse:
+      Find your IP address:
 
-      * Unter Windows 10 folgen Sie der [Anleitung zum Finden Ihrer IP-Adresse](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Unter macOS folgen Sie der [Anleitung zum Finden Ihrer IP-Adresse auf einem Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Unter Linux folgen Sie dem Abschnitt zum Finden Ihrer privaten IP-Adresse in der [Anleitung zum Finden Ihrer IP-Adresse unter Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Sobald Sie Ihre IP-Adresse haben, können Sie auf die Funktion unter `http://` zugreifen.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-:7071/api/text-to-timer`, wobei `<IP_ADDRESS>` Ihre IP-Adresse ist, zum Beispiel `http://192.168.1.10:7071/api/text-to-timer`.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 Beachten Sie, dass Port 7071 verwendet wird, daher müssen Sie nach der IP-Adresse `:7071` hinzufügen.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-      > 💁 Dies funktioniert nur, wenn Ihr IoT-Gerät sich im selben Netzwerk wie Ihr Computer befindet.
-
-1. Testen Sie den Endpunkt, indem Sie ihn mit curl aufrufen.
+1. Testen Sie den Endpunkt, indem Sie mit curl darauf zugreifen.
 
 ---
 
 ## 🚀 Herausforderung
 
-Es gibt viele Möglichkeiten, dasselbe anzufordern, wie beispielsweise das Einstellen eines Timers. Überlegen Sie sich verschiedene Möglichkeiten, dies zu tun, und verwenden Sie diese als Beispiele in Ihrer LUIS-App. Testen Sie diese aus, um zu sehen, wie gut Ihr Modell mit unterschiedlichen Arten der Timer-Anfrage umgehen kann.
+Es gibt viele Möglichkeiten, dasselbe anzufordern, zum Beispiel einen Timer zu stellen. Überlegen Sie sich verschiedene Möglichkeiten dafür und verwenden Sie sie als Beispiele in Ihrer LUIS-App. Testen Sie diese, um zu sehen, wie gut Ihr Modell mit verschiedenen Arten umgehen kann, einen Timer anzufordern.
 
 ## Quiz nach der Vorlesung
 
 [Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## Rückblick & Selbststudium
+## Rückblick und Selbststudium
 
-* Lesen Sie mehr über LUIS und seine Fähigkeiten auf der [Language Understanding (LUIS)-Dokumentationsseite auf Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Lesen Sie mehr über Sprachverständnis auf der [Seite über natürliches Sprachverständnis auf Wikipedia](https://wikipedia.org/wiki/Natural-language_understanding)
-* Lesen Sie mehr über HTTP-Triggers in der [Azure Functions HTTP Trigger-Dokumentation auf Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* Weitere Informationen zu LUIS und seinen Funktionen finden Sie auf der Seite [Sprachverständnis ((LUIS)) in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* Weitere Informationen zum Sprachverständnis finden Sie auf der [Wikipedia-Seite zum Verständnis natürlicher Sprache](https://wikipedia.org/wiki/Natural-language_understanding)
+* Weitere Informationen zu HTTP-Triggern finden Sie in der [Dokumentation zu HTTP-Triggern in Azure Functions auf Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Aufgabe
 
 [Timer abbrechen](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

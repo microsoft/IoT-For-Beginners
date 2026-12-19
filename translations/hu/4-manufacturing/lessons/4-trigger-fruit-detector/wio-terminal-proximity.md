@@ -1,51 +1,51 @@
-# Közelség érzékelése - Wio Terminal
+# Közelség érzékelése – Wio Terminal
 
-Ebben a leckében hozzáadunk egy közelségérzékelőt a Wio Terminalhoz, és távolságot olvasunk le róla.
+A lecke ezen részében közelségérzékelőt adsz a Wio Terminalhoz, és távolságot olvasol le róla.
 
 ## Hardver
 
-A Wio Terminalhoz szükség van egy közelségérzékelőre.
+A Wio Terminalhoz közelségérzékelőre van szükség.
 
-Az érzékelő, amit használni fogsz, egy [Grove Time of Flight távolságérzékelő](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Ez az érzékelő lézeres távolságmérő modult használ a távolság érzékeléséhez. Az érzékelő 10mm-től 2000mm-ig (1cm - 2m) terjedő tartományban működik, és ezen a tartományon belül elég pontos értékeket ad, 1000mm feletti távolságokat pedig 8109mm-ként jelzi.
+Az érzékelő, amelyet használni fogsz, a [Grove Time of Flight távolságérzékelő](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Ez az érzékelő lézeres távolságmérő modullal méri a távolságot. A mérési tartománya 10 mm és 2000 mm között van (1 cm – 2 m), és ezen a tartományon belül meglehetősen pontos értékeket ad. Az 1000 mm-nél nagyobb távolságokat 8109 mm-ként jelzi.
 
-A lézeres távolságmérő az érzékelő hátoldalán található, a Grove csatlakozóval ellentétes oldalon.
+A lézeres távolságmérő az érzékelő hátoldalán, a Grove-aljzattal ellentétes oldalon található.
 
-Ez egy I2C érzékelő.
+Ez egy I<sup>2</sup>C-érzékelő.
 
-### Csatlakoztasd a Time of Flight érzékelőt
+### A time of flight érzékelő csatlakoztatása
 
-A Grove Time of Flight érzékelő csatlakoztatható a Wio Terminalhoz.
+A Grove time of flight érzékelő csatlakoztatható a Wio Terminalhoz.
 
-#### Feladat - csatlakoztasd a Time of Flight érzékelőt
+#### Feladat – a time of flight érzékelő csatlakoztatása
 
-Csatlakoztasd a Time of Flight érzékelőt.
+Csatlakoztasd a time of flight érzékelőt.
 
-![Egy Grove Time of Flight érzékelő](../../../../../translated_images/hu/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Egy Grove time of flight érzékelő](../../../../../translated_images/hu/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Dugj be egy Grove kábelt az érzékelő csatlakozójába. A kábel csak egy irányban illeszkedik.
+1. Dugd be egy Grove-kábel egyik végét a time of flight érzékelő aljzatába. Csak egyféleképpen illeszkedik.
 
-1. Amíg a Wio Terminal nincs csatlakoztatva a számítógéphez vagy más áramforráshoz, dugd be a Grove kábel másik végét a Wio Terminal bal oldali Grove csatlakozójába, ahogy a képernyőt nézed. Ez a csatlakozó van legközelebb a bekapcsológombhoz. Ez egy kombinált digitális és I2C csatlakozó.
+1. Miután leválasztottad a Wio Terminalt a számítógépről vagy más tápforrásról, csatlakoztasd a Grove-kábel másik végét a Wio Terminal bal oldali Grove-aljzatához, amikor a képernyő felől nézed. Ez az aljzat van a legközelebb a bekapcsológombhoz. Ez egy kombinált digitális és I<sup>2</sup>C-aljzat.
 
-![A Grove Time of Flight érzékelő csatlakoztatva a bal oldali csatlakozóhoz](../../../../../translated_images/hu/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![A bal oldali aljzathoz csatlakoztatott Grove time of flight érzékelő](../../../../../translated_images/hu/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Most csatlakoztathatod a Wio Terminalt a számítógéphez.
+1. Most már csatlakoztathatod a Wio Terminalt a számítógéphez.
 
-## Programozd a Time of Flight érzékelőt
+## A time of flight érzékelő programozása
 
-Most már programozhatod a Wio Terminalt, hogy használja a csatlakoztatott Time of Flight érzékelőt.
+Most már beprogramozhatod a Wio Terminalt a csatlakoztatott time of flight érzékelő használatára.
 
-### Feladat - programozd a Time of Flight érzékelőt
+### Feladat – a time of flight érzékelő programozása
 
-1. Hozz létre egy teljesen új Wio Terminal projektet a PlatformIO használatával. Nevezd el a projektet `distance-sensor`-nak. Adj hozzá kódot a `setup` függvényhez, hogy konfiguráld a soros portot.
+1. Hozz létre egy teljesen új Wio Terminal-projektet a PlatformIO használatával. Nevezd el ezt a projektet `distance-sensor`. A `setup` függvényben adj hozzá kódot a soros port konfigurálásához.
 
-1. Adj hozzá egy könyvtárfüggőséget a Seeed Grove Time of Flight távolságérzékelő könyvtárhoz a projekt `platformio.ini` fájljában:
+1. Add hozzá a projekthez a Seeed Grove time of flight távolságérzékelő könyvtárának függőségét a `platformio.ini` fájlhoz:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. A `main.cpp` fájlban add hozzá a következőt a meglévő include direktívák alá, hogy deklarálj egy példányt a `Seeed_vl53l0x` osztályból, amely az érzékelővel való interakciót végzi:
+1. A `main.cpp`fájlban, a meglévő include direktívák után add hozzá az alábbi kódot, hogy létrehozz egy példányt a `Seeed_vl53l0x` osztályból, amellyel kezelheted a time of flight érzékelőt:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Most már programozhatod a Wio Terminalt, hogy használja a csatlakoztatott Time
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Add hozzá a következőt a `setup` függvény aljára, hogy inicializáld az érzékelőt:
+1. Add hozzá az alábbi kódot a `setup` függvény végéhez az érzékelő inicializálásához:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. A `loop` függvényben olvass le egy értéket az érzékelőről:
+1. A `loop` függvényben olvass be egy értéket az érzékelőről:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Most már programozhatod a Wio Terminalt, hogy használja a csatlakoztatott Time
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Ez a kód inicializál egy adatstruktúrát, amelybe az adatokat beolvashatod, majd átadja azt a `PerformSingleRangingMeasurement` metódusnak, amely kitölti a távolságméréssel.
+    Ez a kód inicializál egy adatstruktúrát az adatok beolvasásához, majd átadja azt a `PerformSingleRangingMeasurement` metódusnak, amely feltölti a távolságméréssel.
 
-1. Ezután írd ki a távolságmérést, majd várj 1 másodpercet:
+1. Ezután írd ki a távolságmérést, majd várakozz 1 másodpercig:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Most már programozhatod a Wio Terminalt, hogy használja a csatlakoztatott Time
     delay(1000);
     ```
 
-1. Fordítsd le, töltsd fel és futtasd a kódot. A soros monitoron láthatod a távolságméréseket. Helyezz tárgyakat az érzékelő közelébe, és látni fogod a távolságmérést:
+1. Fordítsd le, töltsd fel és futtasd ezt a kódot. A soros monitoron megjelennek a távolságmérések. Helyezz tárgyakat az érzékelő közelébe, és látni fogod a mért távolságot:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Most már programozhatod a Wio Terminalt, hogy használja a csatlakoztatott Time
     Distance = 151 mm
     ```
 
-    A távolságmérő az érzékelő hátoldalán található, ezért ügyelj arra, hogy a megfelelő oldalt használd a távolság méréséhez.
+    A távolságmérő az érzékelő hátoldalán található, ezért ügyelj arra, hogy a távolság mérésekor a megfelelő oldalát használd.
 
-    ![A Time of Flight érzékelő hátoldalán lévő távolságmérő egy banánra irányítva](../../../../../translated_images/hu/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/hu/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Ezt a kódot megtalálod a [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) mappában.
+> 💁 Ezt a kódot a [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) mappában találod.
 
-😀 A közelségérzékelő programod sikeres volt!
+😀 Sikeresen elkészítetted a közelségérzékelő programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

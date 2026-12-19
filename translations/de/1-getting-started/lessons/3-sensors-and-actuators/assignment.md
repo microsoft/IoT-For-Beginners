@@ -1,20 +1,24 @@
-# Forschung zu Sensoren und Aktoren
+# Sensoren und Aktoren recherchieren
 
 ## Anweisungen
 
-Diese Lektion behandelte Sensoren und Aktoren. Recherchieren und beschreiben Sie einen Sensor und einen Aktor, die mit einem IoT-Entwicklungskit verwendet werden können, einschließlich:
+In dieser Lektion ging es um Sensoren und Aktoren. Recherchiere und beschreibe einen Sensor und einen Aktor, die mit einem IoT-Entwicklungsboard verwendet werden können, einschließlich:
 
-* Was er macht
-* Die verwendete Elektronik/Hardware
+* Was er tut
+* Die Elektronik/Hardware im Inneren
 * Ob er analog oder digital ist
-* Welche Einheiten und welchen Messbereich er hat
+* Einheiten und Bereich der Eingaben oder Messwerte
 
-## Bewertungskriterien
+## Bewertungsraster
 
-| Kriterien | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Sensor beschreiben | Beschreibt einen Sensor mit Details zu allen 4 oben genannten Punkten. | Beschreibt einen Sensor, liefert jedoch nur Details zu 2-3 der oben genannten Punkte. | Beschreibt einen Sensor, liefert jedoch nur Details zu einem der oben genannten Punkte. |
-| Aktor beschreiben | Beschreibt einen Aktor mit Details zu allen 4 oben genannten Punkten. | Beschreibt einen Aktor, liefert jedoch nur Details zu 2-3 der oben genannten Punkte. | Beschreibt einen Aktor, liefert jedoch nur Details zu einem der oben genannten Punkte. |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Beschreibe einen Sensor | Beschrieb einen Sensor und ging dabei detailliert auf alle 4 oben aufgeführten Abschnitte ein. | Beschrieb einen Sensor, konnte aber nur 2–3 der oben aufgeführten Abschnitte abdecken. | Beschrieb einen Sensor, konnte aber nur 1 der oben aufgeführten Abschnitte abdecken. |
+| Beschreibe einen Aktor | Beschrieb einen Aktor und ging dabei detailliert auf alle 4 oben aufgeführten Abschnitte ein. | Beschrieb einen Aktor, konnte aber nur 2–3 der oben aufgeführten Abschnitte abdecken. | Beschrieb einen Aktor, konnte aber nur 1 der oben aufgeführten Abschnitte abdecken. |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

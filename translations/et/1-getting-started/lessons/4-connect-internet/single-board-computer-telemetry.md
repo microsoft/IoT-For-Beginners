@@ -1,26 +1,26 @@
-# Juhi oma öölampi Interneti kaudu - Virtuaalne IoT-seade ja Raspberry Pi
+# Juhi oma öölampi Interneti kaudu – virtuaalne IoT-riistvara ja Raspberry Pi
 
-Selles õppetunni osas saadad telemeetriat valgustasemetega oma Raspberry Pi või virtuaalse IoT-seadme kaudu MQTT brokerile.
+Selles õppetüki osas saadad Raspberry Pi-st või virtuaalsest IoT-seadmest valguse taseme telemeetriat MQTT-brokerisse.
 
 ## Telemeetria avaldamine
 
-Järgmine samm on luua JSON-dokument telemeetriaga ja saata see MQTT brokerile.
+Järgmise sammuna loo JSON-dokument, mis sisaldab telemeetriat, ja saada see MQTT-brokerisse.
 
 ### Ülesanne
 
-Avalda telemeetria MQTT brokerile.
+Avalda telemeetria MQTT-brokerisse.
 
-1. Ava öölambi projekt VS Code'is.
+1. Ava öölambi projekt VS Code’is.
 
-1. Kui kasutad virtuaalset IoT-seadet, veendu, et terminalis töötab virtuaalne keskkond. Kui kasutad Raspberry Pi-d, siis virtuaalset keskkonda ei kasutata.
+1. Kui kasutad virtuaalset IoT-seadet, veendu, et terminalis töötaks virtuaalkeskkond. Kui kasutad Raspberry Pi-d, siis virtuaalkeskkonda ei kasutata.
 
-1. Lisa järgmine import `app.py` faili algusesse:
+1. Lisa järgmine import faili `app.py` algusesse:
 
     ```python
     import json
     ```
 
-   `json` teeki kasutatakse telemeetria kodeerimiseks JSON-dokumendina.
+    Teeki `json` kasutatakse telemeetria JSON-dokumendina kodeerimiseks.
 
 1. Lisa järgmine pärast `client_name` deklaratsiooni:
 
@@ -28,7 +28,7 @@ Avalda telemeetria MQTT brokerile.
     client_telemetry_topic = id + '/telemetry'
     ```
 
-   `client_telemetry_topic` on MQTT teema, kuhu seade avaldab valgustasemeid.
+    See `client_telemetry_topic` on MQTT-teema, kuhu seade valguse tasemeid avaldab.
 
 1. Asenda faili lõpus oleva `while True:` tsükli sisu järgmisega:
 
@@ -44,9 +44,9 @@ Avalda telemeetria MQTT brokerile.
         time.sleep(5)
     ```
 
-   See kood pakib valgustaseme JSON-dokumenti ja avaldab selle MQTT brokerile. Seejärel tehakse paus, et vähendada sõnumite saatmise sagedust.
+    See kood pakendab valguse taseme JSON-dokumenti ja avaldab selle MQTT-brokerisse. Seejärel teeb kood pausi, et vähendada sõnumite saatmise sagedust.
 
-1. Käivita kood samamoodi nagu eelmises ülesande osas. Kui kasutad virtuaalset IoT-seadet, veendu, et CounterFit rakendus töötab ja valgusandur ning LED on õigetele pin'idele loodud.
+1. Käivita kood samamoodi nagu ülesande eelmises osas. Kui kasutad virtuaalset IoT-seadet, veendu, et CounterFit rakendus töötaks ning valgusandur ja LED oleksid loodud õigetele viikudele.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,11 +55,13 @@ Avalda telemeetria MQTT brokerile.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Selle koodi leiad [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) kaustast või [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) kaustast.
+> 💁 Selle koodi leiad kaustast [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) või kaustast [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) .
 
-😀 Sa oled edukalt saatnud telemeetria oma seadmest.
+😀 Saatsid edukalt oma seadmest telemeetria.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

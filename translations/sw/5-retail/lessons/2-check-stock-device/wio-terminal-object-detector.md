@@ -1,46 +1,46 @@
-# Piga Kichunguzi Chako cha Vitu Kutoka Kifaa Chako cha IoT - Wio Terminal
+# Piga kigunduzi chako cha vitu kutoka kwenye kifaa chako cha IoT - Wio Terminal
 
-Baada ya kuchapisha kichunguzi chako cha vitu, unaweza kukitumia kutoka kwenye kifaa chako cha IoT.
+Baada ya kuchapisha kigunduzi chako cha vitu, kinaweza kutumiwa kutoka kwenye kifaa chako cha IoT.
 
-## Nakili Mradi wa Kichunguzi cha Picha
+## Nakili mradi wa kiainishaji picha
 
-Sehemu kubwa ya kichunguzi chako cha hisa ni sawa na kichunguzi cha picha ulichounda katika somo la awali.
+Sehemu kubwa ya kigunduzi chako cha bidhaa inafanana na kiainishaji picha ulichounda katika somo lililopita.
 
-### Kazi - nakili mradi wa kichunguzi cha picha
+### Kazi - nakili mradi wa kiainishaji picha
 
 1. Unganisha ArduCam yako na Wio Terminal yako, ukifuata hatua kutoka [somo la 2 la mradi wa utengenezaji](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-   Unaweza pia kutaka kurekebisha kamera katika nafasi moja, kwa mfano, kwa kuning'iniza kebo juu ya sanduku au kopo, au kuifunga kamera kwenye sanduku kwa kutumia mkanda wa pande mbili.
+    Unaweza pia kutaka kulifunga kamera katika nafasi moja, kwa mfano, kwa kutundika kebo juu ya sanduku au kopo, au kwa kulifunga kamera kwenye sanduku kwa kutumia tepu ya kunata pande zote mbili.
 
-1. Unda mradi mpya wa Wio Terminal ukitumia PlatformIO. Ita mradi huu `stock-counter`.
+1. Unda mradi mpya kabisa wa Wio Terminal ukitumia PlatformIO. Uite mradi huu `stock-counter`.
 
 1. Rudia hatua kutoka [somo la 2 la mradi wa utengenezaji](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) ili kunasa picha kutoka kwenye kamera.
 
-1. Rudia hatua kutoka [somo la 2 la mradi wa utengenezaji](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) ili kuita kichunguzi cha picha. Sehemu kubwa ya msimbo huu itatumika tena kugundua vitu.
+1. Rudia hatua kutoka [somo la 2 la mradi wa utengenezaji](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) ili kuita kiainishaji picha. Sehemu kubwa ya msimbo huu itatumika tena kutambua vitu.
 
-## Badilisha Msimbo Kutoka Kichunguzi cha Picha Hadi Kichunguzi cha Vitu
+## Badilisha msimbo kutoka kiainishaji hadi kigunduzi cha picha
 
-Msimbo uliotumia kuainisha picha unafanana sana na msimbo wa kugundua vitu. Tofauti kuu ni URL inayotumika ambayo uliipata kutoka Custom Vision, na matokeo ya mwito huo.
+Msimbo uliotumia kuainisha picha unafanana sana na msimbo wa kutambua vitu. Tofauti kuu ni URL inayotumiwa, uliyopata kutoka Custom Vision, na matokeo ya mwito huo.
 
-### Kazi - badilisha msimbo kutoka kichunguzi cha picha hadi kichunguzi cha vitu
+### Kazi - badilisha msimbo kutoka kiainishaji hadi kigunduzi cha picha
 
-1. Ongeza agizo lifuatalo la kujumuisha juu ya faili ya `main.cpp`:
+1. Ongeza agizo lifuatalo la include juu ya `main.cpp` faili:
 
     ```cpp
     #include <vector>
     ```
 
-1. Badilisha jina la kazi `classifyImage` kuwa `detectStock`, jina la kazi na mwito wake katika kazi ya `buttonPressed`.
+1. Badilisha jina la `classifyImage` kazi kuwa `detectStock`, jina la kazi na mwito wake ndani ya `buttonPressed` kazi.
 
-1. Juu ya kazi ya `detectStock`, tangaza kizingiti cha kuchuja matokeo yoyote yenye uwezekano mdogo:
+1. Juu ya `detectStock` kazi, tangaza kizingiti cha kuchuja utambuzi wowote wenye uwezekano mdogo:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Tofauti na kichunguzi cha picha ambacho kinarejesha matokeo moja tu kwa kila lebo, kichunguzi cha vitu kitarudisha matokeo mengi, hivyo yoyote yenye uwezekano mdogo yanapaswa kuchujwa.
+    Tofauti na kiainishaji picha ambacho hurejesha matokeo moja tu kwa kila lebo, kigunduzi cha vitu hurejesha matokeo mengi, kwa hivyo matokeo yoyote yenye uwezekano mdogo yanahitaji kuchujwa.
 
-1. Juu ya kazi ya `detectStock`, tangaza kazi ya kushughulikia utabiri:
+1. Juu ya `detectStock` kazi, tangaza kazi ya kuchakata utabiri:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Msimbo uliotumia kuainisha picha unafanana sana na msimbo wa kugundua vitu. Tofa
     }
     ```
 
-    Hii inachukua orodha ya utabiri na kuyachapisha kwenye mfuatiliaji wa serial.
+    Hii huchukua orodha ya utabiri na kuichapisha kwenye kifuatiliaji cha mfululizo.
 
-1. Katika kazi ya `detectStock`, badilisha yaliyomo kwenye kitanzi cha `for` kinachopitia utabiri kwa yafuatayo:
+1. Katika kazi ya `detectStock` badilisha maudhui ya `for` kitanzi kinachopitia utabiri kwa yafuatayo:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Msimbo uliotumia kuainisha picha unafanana sana na msimbo wa kugundua vitu. Tofa
     processPredictions(passed_predictions);
     ```
 
-    Hii inapitia utabiri, ikilinganishwa uwezekano na kizingiti. Utabiri wote wenye uwezekano wa juu kuliko kizingiti huongezwa kwenye `list` na kupitishwa kwa kazi ya `processPredictions`.
+    Hii hupitia utabiri, ikilinganisha uwezekano na kizingiti. Utabiri wote wenye uwezekano ulio juu ya kizingiti huongezwa kwenye `list` na kupitishwa kwa `processPredictions` kazi.
 
-1. Pakia na endesha msimbo wako. Elekeza kamera kwenye vitu vilivyoko kwenye rafu na bonyeza kitufe cha C. Utaona matokeo kwenye mfuatiliaji wa serial:
+1. Pakia na utekeleze msimbo wako. Elekeza kamera kwenye vitu vilivyo kwenye rafu na ubonyeze kitufe cha C. Utaona matokeo kwenye kifuatiliaji cha mfululizo:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ Msimbo uliotumia kuainisha picha unafanana sana na msimbo wa kugundua vitu. Tofa
     tomato paste:   35.16%
     ```
 
-    > 💁 Unaweza kuhitaji kurekebisha `threshold` hadi thamani inayofaa kwa picha zako.
+    > 💁 Huenda ukahitaji kurekebisha `threshold` kuwa thamani inayofaa kwa picha zako.
 
-    Utaweza kuona picha iliyopigwa, na maadili haya kwenye kichupo cha **Predictions** katika Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![Kopo 4 za tomato paste kwenye rafu na utabiri wa 4 wenye asilimia 35.8%, 33.5%, 25.7% na 16.6%](../../../../../translated_images/sw/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/sw/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) .
 
-😀 Programu yako ya kuhesabu hisa imefanikiwa!
+😀 Programu yako ya kuhesabu bidhaa imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia tafsiri ya kitaalamu ya binadamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

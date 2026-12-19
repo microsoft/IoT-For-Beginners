@@ -1,17 +1,19 @@
-# Törölje az időzítőt
+# Az időzítő leállítása
 
 ## Útmutató
 
-Az előző lecke feladatában hozzáadott egy időzítő törlése szándékot a LUIS-hoz. Ehhez a feladathoz kezelnie kell ezt a szándékot a serverless kódban, küldenie kell egy parancsot az IoT eszköznek, majd törölnie kell az időzítőt.
+Az előző lecke feladatában hozzáadtál egy időzítő leállítására szolgáló szándékot a LUIS-hoz. Ebben a feladatban ezt a szándékot kell kezelned a szerver nélküli kódban, parancsot kell küldened az IoT-eszköznek, majd le kell állítanod az időzítőt.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiváló | Megfelelő | Fejlesztésre szorul |
-| --------- | ------- | --------- | ------------------- |
-| A szándék kezelése a serverless kódban és parancs küldése | Sikerült kezelni a szándékot és parancsot küldeni az eszköznek | Sikerült kezelni a szándékot, de nem sikerült parancsot küldeni az eszköznek | Nem sikerült kezelni a szándékot |
-| Az időzítő törlése az eszközön | Sikerült fogadni a parancsot és törölni az időzítőt | Sikerült fogadni a parancsot, de nem sikerült törölni az időzítőt | Nem sikerült fogadni a parancsot |
+| Kritériumok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| A szándék kezelése a szerver nélküli kódban és parancs küldése | Sikeresen kezelte a szándékot, és parancsot küldött az eszköznek | Sikeresen kezelte a szándékot, de nem tudott parancsot küldeni az eszköznek | Nem tudta kezelni a szándékot |
+| Az időzítő leállítása az eszközön | Sikeresen fogadta a parancsot, és leállította az időzítőt | Sikeresen fogadta a parancsot, de nem állította le az időzítőt | Nem tudta fogadni a parancsot |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,42 +1,42 @@
-# Képek osztályozása IoT Edge alapú képosztályozóval - Wio Terminal
+# Kép osztályozása IoT Edge-alapú képosztályozóval – Wio Terminal
 
-Ebben a leckében az IoT Edge eszközön futó képosztályozót fogod használni.
+A lecke ezen részében az IoT Edge-eszközön futó képosztályozót fogod használni.
 
-## Az IoT Edge osztályozó használata
+## Az IoT Edge-osztályozó használata
 
-Az IoT eszközt át lehet irányítani, hogy az IoT Edge képosztályozót használja. A képosztályozó URL-je: `http://<IP cím vagy név>/image`, ahol `<IP cím vagy név>` helyére az IoT Edge-t futtató számítógép IP címe vagy hosztneve kerül.
+Az IoT-eszköz átirányítható az IoT Edge képosztályozójának használatára. A képosztályozó URL-címe `http://<IP address or name>/image`, a következőt helyettesítve `<IP address or name>` az IoT Edge-et futtató számítógép IP-címével vagy gazdagépnevével.
 
-### Feladat - az IoT Edge osztályozó használata
+### Feladat – az IoT Edge-osztályozó használata
 
-1. Nyisd meg a `fruit-quality-detector` alkalmazás projektet, ha még nincs megnyitva.
+1. Nyisd meg a `fruit-quality-detector` alkalmazásprojektet, ha még nincs megnyitva.
 
-1. A képosztályozó REST API-ként fut HTTP-n keresztül, nem HTTPS-en, ezért a híváshoz olyan WiFi kliensre van szükség, amely csak HTTP hívásokkal működik. Ez azt jelenti, hogy tanúsítványra nincs szükség. Töröld a `CERTIFICATE`-t a `config.h` fájlból.
+1. A képosztályozó REST API-ként, HTTP-t használva fut, nem HTTPS-en, ezért a híváshoz olyan Wi-Fi-klienst kell használni, amely csak HTTP-hívásokat kezel. Ez azt jelenti, hogy nincs szükség a tanúsítványra. Töröld a `CERTIFICATE` elemet a(z) `config.h` fájlból.
 
-1. A `config.h` fájlban frissíteni kell az előrejelzési URL-t az új URL-re. A `PREDICTION_KEY`-t is törölheted, mivel erre nincs szükség.
+1. A(z) `config.h` fájlban lévő előrejelzési URL-t frissíteni kell az új URL-re. A(z) `PREDICTION_KEY` is törölhető, mert nincs rá szükség.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    Cseréld ki `<URL>`-t az osztályozód URL-jére.
+    Cseréld le a(z) `<URL>` értékét az osztályozód URL-címére.
 
-1. A `main.cpp` fájlban módosítsd a WiFi Client Secure importálási direktíváját, hogy a standard HTTP verziót importálja:
+1. A(z) `main.cpp`fájlban módosítsd a WiFi Client Secure include direktíváját, hogy a szabványos HTTP-verziót importálja:
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. Módosítsd a `WiFiClient` deklarációját, hogy az HTTP verziót használja:
+1. Módosítsd a(z) `WiFiClient` deklarációját úgy, hogy a HTTP-verzió legyen:
 
     ```cpp
     WiFiClient client;
     ```
 
-1. Keresd meg azt a sort, amely beállítja a tanúsítványt a WiFi kliensen. Töröld a `client.setCACert(CERTIFICATE);` sort a `connectWiFi` függvényből.
+1. Keresd meg azt a sort, amely beállítja a tanúsítványt a Wi-Fi-klienst használva. Távolítsd el a sort: `client.setCACert(CERTIFICATE);` a(z) `connectWiFi` függvényből.
 
-1. A `classifyImage` függvényben töröld a `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` sort, amely beállítja az előrejelzési kulcsot a fejlécben.
+1. A(z) `classifyImage` függvényben távolítsd el a(z) `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` sort, amely az előrejelzési kulcsot állítja be a fejlécben.
 
-1. Töltsd fel és futtasd a kódot. Irányítsd a kamerát néhány gyümölcsre, és nyomd meg a C gombot. Az eredményt a soros monitoron fogod látni:
+1. Töltsd fel és futtasd a kódot. Irányítsd a kamerát néhány gyümölcsre, majd nyomd meg a C gombot. A kimenet megjelenik a soros monitoron:
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ Az IoT eszközt át lehet irányítani, hogy az IoT Edge képosztályozót haszn
     unripe: 43.16%
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) mappában.
+> 💁 Ezt a kódot itt találod: [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) mappa.
 
-😀 A gyümölcsminőség osztályozó programod sikeres volt!
+😀 Sikeresen elkészült a gyümölcsminőséget osztályozó programod!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

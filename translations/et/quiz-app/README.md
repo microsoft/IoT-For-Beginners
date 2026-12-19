@@ -1,37 +1,37 @@
 # Viktoriinid
 
-Need on loengueelne ja -järgne viktoriin [IoT for Beginners](https://aka.ms/iot-beginners). Rakendus kasutab Vue 3, Vue Router 4 ja Vue I18n 11 ning arenduseks ja tootmisversioonide koostamiseks Vitet.
+Need on projekti [IoT for Beginners](https://aka.ms/iot-beginners). Rakendus kasutab Vue 3, Vue Router 4 ja Vue I18n 11 ning Vite’i arenduseks ja tootmisjärkude koostamiseks.
 
-Viktoriiniküsimused laaditakse failist `src/assets/translations`. Küsimuste muutmisel säilita nende olemasolev JSON-vorming; küsimuste teksti kuvatakse lihttekstina, mitte HTML-i ega tõlkesõnumiavaldisena.
+Viktoriiniküsimused komplekteeritakse failist `src/assets/translations`. Küsimuste muutmisel säilitage nende olemasolev JSON-vorming; küsimuste tekst kuvatakse lihttekstina, mitte HTML-i ega tõlkesõnumi avaldistena.
 
 ## Projekti seadistamine
 
-Paigalda Node.js 22.12 või uuem versioon Node 22 harus või Node 24 või uuem versioon. Liigu `quiz-app` kausta ja installi lukustusfailis määratud täpsed versioonid:
+Installige Node.js 22.12 või uuem Node 22 harust või Node 24 või uuem. Kaustas `quiz-app` installige lukustusfailis kirjas olevad täpsed versioonid:
 
 ```sh
 npm ci
 ```
 
-Käivita arendusserver ja ava seejärel terminalis kuvatud localhosti URL:
+Käivitage arendusserver ja avage seejärel terminalis kuvatud localhosti URL:
 
 ```sh
 npm run serve
 ```
 
-Arendusserver seob end aadressiga `127.0.0.1`. Hoia see kohalikuna: see pole tootmisserver ja seda ei tohiks internetti avaldada.
+Arendusserver kuulab aadressil `127.0.0.1`. Hoidke see kohalikuna: see pole tootmisserver ja seda ei tohi Internetti avada.
 
-## Koostamine ja kontrollimine
+## Järk ja kontrollimine
 
-Koosta staatilised tootmisfailid kataloogi `dist`ja kontrolli seejärel lähtekoodi ESLintiga:
+Looge staatilised tootmisfailid kausta `dist`, seejärel kontrollige lähtekoodi ESLintiga:
 
 ```sh
 npm run build
 npm run lint
 ```
 
-Tootmisversiooni lokaalseks proovimiseks käivita `npm run preview`. Nii arenduse kui ka eelvaate käsud on mõeldud kasutamiseks ainult kohalikus masinas.
+Tootmisjärgu kohalikuks proovimiseks käivitage `npm run preview`. Nii arendus- kui ka eelvaatekäsklused on mõeldud kasutamiseks ainult kohalikus masinas.
 
-Brauseri regressioonitestid hõlmavad kõiki nelja toetatud lokaati, viktoriini vastuseid ja lõpetamist, navigeerimist ning mittetoetatud lokaadi sisendeid. Pärast ülaltoodud viktoriinirakenduse koostamist käivita hoidla juurkataloogis järgmised käsud, et installida testide sõltuvused ja brauser ning seejärel testid käivitada:
+Brauseri regressioonitestid hõlmavad kõiki nelja toetatud lokaati, viktoriinivastuseid ja lõpetamist, navigeerimist ning toetamata lokaadi sisendeid. Pärast ülaltoodud viktoriinirakenduse järgu loomist käivitage hoidla juurkaustast järgmised käsud testisõltuvuste ja brauseri installimiseks ning seejärel testide käivitamiseks:
 
 ```sh
 npm ci
@@ -39,20 +39,20 @@ npx playwright install chromium
 npm run test:quiz
 ```
 
-## Azure'i juurutamine
+## Azure’isse juurutamine
 
-Juuruta kataloogi `quiz-app/dist`sisu, mitte lähtekoodipuud ega arendusserverit. Ühenda [Azure Static Web Appsiga](https://learn.microsoft.com/azure/static-web-apps/getting-started)oma fork ja kasuta järgmisi koostesätteid:
+Juurutage kausta `quiz-app/dist`sisu, mitte lähtepuud ega arendusserverit. Teenuses [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), ühendage oma fork ja kasutage järgmisi järkuseadeid:
 
-| Säte | Väärtus |
+| Seade | Väärtus |
 | --- | --- |
 | Rakenduse asukoht | `quiz-app` |
-| API asukoht | Jäta tühjaks |
+| API asukoht | Jätke tühjaks |
 | Väljundi asukoht | `dist` |
 | Node.js | Versioon, mida toetab `package.json` |
 
-Lase Azure'il juurutamise töövoog luua ja salvesta juurutustõend GitHub Actionsi salaväärtusena. Ära kunagi lisa tõendit lähtekoodi.
+Laske Azure’il juurutamise töövoog luua ja salvestage juurutustoken GitHub Actionsi saladusena. Ärge kunagi lisage tokenit lähtekoodi.
 
-Kaasasolev `public/staticwebapp.config.json` suunab ümber kliendipoolsed marsruudid, näiteks `/quiz/1` aadressile `index.html`, nii et viktoriini URL-i värskendamine toimib. Teised staatilise sisu majutusteenused vajavad sama ajaloo varuümbersuunamist. Alamkataloogi juurutamiseks määra Vite'i `base` suvand failis `vite.config.mjs`; ruuter kasutab seda baasi automaatselt.
+Kaasasolev `public/staticwebapp.config.json` kirjutab kliendipoolsed marsruudid, näiteks `/quiz/1` ümber kujule `index.html`, nii et viktoriini URL-i värskendamine toimib. Teised staatilised hostid vajavad sama ajaloo varumehhanismi. Alamkataloogi juurutamiseks määrake Vite’i `base` valik failis `vite.config.mjs`; ruuter kasutab seda baasaadressi automaatselt.
 
 Tunnustus: põhineb projektil [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 

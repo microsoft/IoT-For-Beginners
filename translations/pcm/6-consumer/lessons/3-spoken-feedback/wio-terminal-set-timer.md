@@ -1,16 +1,16 @@
 # Set timer - Wio Terminal
 
-For dis part of di lesson, you go call your serverless code to sabi di speech, and set timer for your Wio Terminal based on di result.
+For dis part of di lesson, you go call your serverless code make e understand di speech, then set timer for your Wio Terminal based on di result.
 
 ## Set timer
 
-Di text wey go come back from di speech to text call need to go your serverless code make e process am with LUIS, wey go return di number of seconds for di timer. Dis number of seconds fit dey use set timer.
+Di text wey come back from di speech-to-text call need to go to your serverless code make LUIS process am and return di number of seconds for di timer. You fit use dis number of seconds to set timer.
 
-Microcontrollers no dey support multiple threads for Arduino normally, so e no get standard timer classes like di one wey you fit see when you dey code for Python or other high-level languages. Instead, you fit use timer libraries wey dey work by measuring di time wey don pass for di `loop` function, and e go call functions when di time don finish.
+Microcontrollers no get native support for multiple threads for Arduino, so no standard timer classes dey like di ones wey you fit find wen you dey code for Python or oda higher-level languages. Instead, you fit use timer libraries wey dey measure di time wey don pass inside di `loop` function, and call functions wen di time don reach.
 
-### Task - send di text go di serverless function
+### Task - send di text to di serverless function
 
-1. Open di `smart-timer` project for VS Code if e never dey open.
+1. Open di `smart-timer` project for VS Code if e never open already.
 
 1. Open di `config.h` header file and add di URL for your function app:
 
@@ -18,9 +18,9 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Change `<URL>` to di URL for your function app wey you get for di last step of di last lesson, wey dey point to di IP address of your local machine wey dey run di function app.
+    Replace `<URL>` am wit di URL for your function app wey you get for di last step of di last lesson, wey point to di IP address of your local machine wey dey run di function app.
 
-1. Create new file for di `src` folder wey you go call `language_understanding.h`. Dis one go dey use define class wey go send di speech wey dem recognize go your function app to convert am to seconds using LUIS.
+1. Create new file inside di `src` folder wey dem call `language_understanding.h`. Dem go use am to define class wey go send di recognized speech to your function app make dem convert am to seconds wit LUIS.
 
 1. Add dis one for di top of dis file:
 
@@ -37,7 +37,7 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
 
     Dis one include some header files wey you need.
 
-1. Define class wey you go call `LanguageUnderstanding`, and declare one instance of dis class:
+1. Define class wey dem call `LanguageUnderstanding`, and declare one instance of dis class:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. To call your functions app, you need declare WiFi client. Add dis one for di `private` section of di class:
+1. To call your functions app, you need to declare WiFi client. Add dis one to di `private` section of di class:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. For di `public` section, declare method wey you go call `GetTimerDuration` to call di functions app:
+1. For di `public` section, declare method wey dem call `GetTimerDuration` to call di functions app:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
     }
     ```
 
-1. For di `GetTimerDuration` method, add dis code to build di JSON wey you go send go di functions app:
+1. For di `GetTimerDuration` method, add dis code to build di JSON wey you go send to di functions app:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
     serializeJson(doc, body);
     ```
 
-    Dis one dey convert di text wey dem pass to di `GetTimerDuration` method into dis JSON:
+    Dis one convert di text wey dem pass to di `GetTimerDuration` method enter dis JSON:
 
     ```json
     {
@@ -92,7 +92,7 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Dis one dey make POST request go di functions app, dey pass di JSON body and dey get di response code.
+    Dis one make POST request to di functions app, send di JSON body and collect di response code.
 
 1. Add dis code under dis one:
 
@@ -116,7 +116,7 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
     }
     ```
 
-    Dis code dey check di response code. If e be 200 (success), di number of seconds for di timer go dey retrieve from di response body. If e no be 200, error go dey send go di serial monitor and di number of seconds go dey set to 0.
+    Dis code check di response code. If e be 200 (success), den e go collect di number of seconds for di timer from di response body. If no be so, e go send error to di serial monitor and set di number of seconds to 0.
 
 1. Add dis code for di end of dis method to close di HTTP connection and return di number of seconds:
 
@@ -138,11 +138,11 @@ Microcontrollers no dey support multiple threads for Arduino normally, so e no g
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Dis one dey convert di text from di call to di `SpeechToText` class into di number of seconds for di timer.
+    Dis one convert di text from di call to di `SpeechToText` class enter di number of seconds for di timer.
 
 ### Task - set timer
 
-Di number of seconds fit dey use set timer.
+You fit use di number of seconds to set timer.
 
 1. Add dis library dependency to di `platformio.ini` file to add library wey go set timer:
 
@@ -156,13 +156,13 @@ Di number of seconds fit dey use set timer.
     #include <arduino-timer.h>
     ```
 
-1. For di top of di `processAudio` function, add dis code:
+1. Above di `processAudio` function, add dis code:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Dis code dey declare timer wey dem call `timer`.
+    Dis code declare timer wey dem call `timer`.
 
 1. Under dis one, add dis code:
 
@@ -174,7 +174,7 @@ Di number of seconds fit dey use set timer.
     }
     ```
 
-    Dis `say` function go later convert text to speech, but for now e go just write di text wey dem pass to di serial monitor.
+    Dis `say` function go eventually convert text to speech, but for now e go only write di text wey dem pass am to di serial monitor.
 
 1. Under di `say` function, add dis code:
 
@@ -186,7 +186,7 @@ Di number of seconds fit dey use set timer.
     }
     ```
 
-    Dis na callback function wey dem go call when timer don finish. E dey pass message wey e go talk when timer don finish. Timers fit repeat, and dis one fit dey control by di return value of dis callback - dis one dey return `false`, to tell di timer make e no run again.
+    Dis na callback function wey dem go call wen timer expire. Dem go pass am message to talk wen di timer expire. Timer fit repeat, and you fit control dis wit di return value of dis callback - dis one return `false`, to tell di timer make e no run again.
 
 1. Add dis code for di end of di `processAudio` function:
 
@@ -200,9 +200,9 @@ Di number of seconds fit dey use set timer.
     int seconds = total_seconds % 60;
     ```
 
-    Dis code dey check di total number of seconds, and if e be 0, e go return from di function call so no timer go dey set. E go then convert di total number of seconds into minutes and seconds.
+    Dis code check di total number of seconds, and if e be 0, e go return from di function call so dem no go set any timer. E den convert di total number of seconds enter minutes and seconds.
 
-1. Under dis code, add dis one to create message wey e go talk when timer don start:
+1. Under dis code, add dis one to create message wey go talk wen di timer start:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Di number of seconds fit dey use set timer.
     begin_message += "timer started.";
     ```
 
-1. Under dis one, add similar code to create message wey e go talk when timer don finish:
+1. Under dis one, add similar code to create message wey go talk wen di timer don expire:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ Di number of seconds fit dey use set timer.
     end_message += "timer.";
     ```
 
-1. After dis one, talk di timer start message:
+1. After dis, talk di message say di timer don start:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ Di number of seconds fit dey use set timer.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Dis one dey trigger di timer. Di timer dey set using milliseconds, so di total number of seconds dey multiply by 1,000 to convert to milliseconds. Di `timerExpired` function dey pass as di callback, and di `end_message` dey pass as argument wey dem go pass to di callback. Dis callback only dey take `void *` arguments, so dem go convert di string well.
+    Dis one start di timer. Dem set di timer wit milliseconds, so dem multiply di total number of seconds by 1,000 to convert am to milliseconds. Di `timerExpired` function dey passed as di callback, and dem dey pass di `end_message` as argument wey go pass to di callback. Dis callback only take `void *` arguments, so dem convert di string make e fit.
 
-1. Finally, di timer need to *tick*, and dis one dey happen for di `loop` function. Add dis code for di end of di `loop` function:
+1. Last, di timer need to *tick*, and dem do dis inside di `loop` function. Add dis code for di end of di `loop` function:
 
     ```cpp
     timer.tick();
     ```
 
-1. Build dis code, upload am to your Wio Terminal and test am through di serial monitor. Once you see `Ready` for di serial monitor, press di C button (di one wey dey left-hand side, close to di power switch), and talk. 4 seconds of audio go dey capture, convert to text, then send go your function app, and timer go dey set. Make sure say your functions app dey run locally.
+1. Build dis code, upload am to your Wio Terminal and test am through di serial monitor. Once you see `Ready` for di serial monitor, press di C button (di one for di left side, wey dey nearest to di power switch), and talk. Dem go capture 4 seconds of audio, convert am to text, den send am to your function app, and set timer. Make sure say your functions app dey run locally.
 
-    You go see when di timer start, and when e finish.
+    You go see wen di timer start, and wen e end.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,13 +282,13 @@ Di number of seconds fit dey use set timer.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 You fit find dis code for di [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) folder.
+> 💁 You fit find dis code inside di [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) folder.
 
 😀 Your timer program work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,68 +1,68 @@
-# Kép rögzítése - Wio Terminal
+# Kép rögzítése – Wio Terminal
 
-A lecke ezen részében egy kamerát csatlakoztatsz a Wio Terminalhoz, és képeket készítesz vele.
+A lecke ezen részében kamerát csatlakoztat a Wio Terminalhoz, és képeket készít vele.
 
 ## Hardver
 
-A Wio Terminalhoz szükség van egy kamerára.
+A Wio Terminalhoz kamera szükséges.
 
-A kamera, amit használni fogsz, az [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Ez egy 2 megapixeles kamera, amely az OV2640 képérzékelőn alapul. SPI interfészen keresztül kommunikál a képek rögzítéséhez, és I2C-t használ az érzékelő konfigurálásához.
+A használandó kamera egy [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Ez egy 2 megapixeles, OV2640 képérzékelőn alapuló kamera. A képek rögzítéséhez SPI-interfészen keresztül kommunikál, az érzékelő beállításához pedig I<sup>2</sup>C-t használ.
 
 ## A kamera csatlakoztatása
 
-Az ArduCam nem rendelkezik Grove csatlakozóval, helyette az SPI és I2C buszokhoz csatlakozik a Wio Terminal GPIO tüskéin keresztül.
+Az ArduCamon nincs Grove-aljzat, ehelyett az SPI- és az I<sup>2</sup>C-buszhoz csatlakozik a Wio Terminal GPIO-pinjein keresztül.
 
-### Feladat - a kamera csatlakoztatása
+### Feladat – a kamera csatlakoztatása
 
-Csatlakoztasd a kamerát.
+Csatlakoztassa a kamerát.
 
 ![Egy ArduCam érzékelő](../../../../../translated_images/hu/arducam.20e4e4cbb2682965.webp)
 
-1. Az ArduCam alján található tüskéket a Wio Terminal GPIO tüskéihez kell csatlakoztatni. Hogy könnyebben megtaláld a megfelelő tüskéket, helyezd fel a Wio Terminalhoz mellékelt GPIO tüske matricát a tüskék köré:
+1. Az ArduCam alján található pineket a Wio Terminal GPIO-pinjeihez kell csatlakoztatni. A megfelelő pinek megtalálásának megkönnyítéséhez helyezze fel a Wio Terminalhoz mellékelt GPIO-pinmatricát a pinek köré:
 
-    ![A Wio Terminal a GPIO tüske matricával](../../../../../translated_images/hu/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![A Wio Terminal GPIO-pinmatricával](../../../../../translated_images/hu/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Használj jumper kábeleket az alábbi csatlakozásokhoz:
+1. Jumperkábelekkel végezze el a következő csatlakoztatásokat:
 
-    | ArduCAM tüske | Wio Terminal tüske | Leírás                                  |
-    | ------------- | ------------------- | --------------------------------------- |
-    | CS            | 24 (SPI_CS)        | SPI Chip Select                         |
-    | MOSI          | 19 (SPI_MOSI)      | SPI Vezérlő kimenet, periféria bemenet  |
-    | MISO          | 21 (SPI_MISO)      | SPI Vezérlő bemenet, periféria kimenet  |
-    | SCK           | 23 (SPI_SCLK)      | SPI Soros órajel                        |
-    | GND           | 6 (GND)            | Föld - 0V                               |
-    | VCC           | 4 (5V)             | 5V tápfeszültség                        |
-    | SDA           | 3 (I2C1_SDA)       | I2C Soros adat                          |
-    | SCL           | 5 (I2C1_SCL)       | I2C Soros órajel                        |
+    | ArduCAM-pin | Wio Terminal-pin | Leírás                             |
+    | ----------- | ---------------- | --------------------------------------- |
+    | CS          | 24 (SPI_CS)      | SPI chipkiválasztás                         |
+    | MOSI        | 19 (SPI_MOSI)    | SPI-vezérlő kimenete, periféria bemenete |
+    | MISO        | 21 (SPI_MISO)    | SPI-vezérlő bemenete, periféria kimenete |
+    | SCK         | 23 (SPI_SCLK)    | SPI-soros órajel                        |
+    | GND         | 6 (GND)          | Föld – 0 V                             |
+    | VCC         | 4 (5V)           | 5 V-os tápegység                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C soros adat              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C soros órajel             |
 
-    ![A Wio Terminal jumper kábelekkel csatlakoztatva az ArduCamhoz](../../../../../translated_images/hu/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![A Wio Terminal jumperkábelekkel csatlakoztatva az ArduCamhoz](../../../../../translated_images/hu/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    A GND és VCC csatlakozások 5V tápfeszültséget biztosítanak az ArduCam számára. Ez 5V-on működik, ellentétben a Grove érzékelőkkel, amelyek 3V-on működnek. Ez az energia közvetlenül az USB-C csatlakozóról érkezik, amely a készüléket táplálja.
+    A GND- és VCC-csatlakozások 5 V-os tápellátást biztosítanak az ArduCam számára. A Grove-érzékelőkkel ellentétben, amelyek 3 V-on működnek, ez 5 V-on működik. A tápellátás közvetlenül az eszközt tápláló USB-C-csatlakozáson keresztül érkezik.
 
-    > 💁 Az SPI csatlakozásnál az ArduCam tüske címkéi és a Wio Terminal kódban használt tüske nevei még a régi elnevezési konvenciót használják. A lecke utasításai az új elnevezési konvenciót használják, kivéve, ha a tüske nevei kódban szerepelnek.
+    > 💁 Az SPI-csatlakozáshoz az ArduCam pinjeinek címkéi és a Wio Terminal kódban használt pinnévjei még mindig a régi elnevezési konvenciót követik. A lecke utasításai az új elnevezési konvenciót használják, kivéve, ha a pinnév kódban szerepel.
 
-1. Most már csatlakoztathatod a Wio Terminalt a számítógépedhez.
+1. Most csatlakoztathatja a Wio Terminalt a számítógépéhez.
 
-## Az eszköz programozása a kamera csatlakoztatásához
+## Az eszköz programozása a kamerához való csatlakozáshoz
 
-A Wio Terminal most már programozható az ArduCAM kamera használatára.
+A Wio Terminal most már beprogramozható a csatlakoztatott ArduCAM kamera használatára.
 
-### Feladat - az eszköz programozása a kamera csatlakoztatásához
+### Feladat – az eszköz programozása a kamerához való csatlakozáshoz
 
-1. Hozz létre egy új Wio Terminal projektet a PlatformIO segítségével. Nevezd el a projektet `fruit-quality-detector` névre. Adj hozzá kódot a `setup` függvényben a soros port konfigurálásához.
+1. Hozzon létre egy teljesen új Wio Terminal-projektet a PlatformIO használatával. Nevezze el a projektet `fruit-quality-detector`. Adjon kódot a `setup` függvényhez a soros port konfigurálásához.
 
-1. Adj hozzá kódot a WiFi-hez való csatlakozáshoz, a WiFi hitelesítési adataiddal egy `config.h` nevű fájlban. Ne felejtsd el hozzáadni a szükséges könyvtárakat a `platformio.ini` fájlhoz.
+1. Adjon hozzá kódot a WiFi-hez való csatlakozáshoz; a WiFi-hitelesítő adatokat egy ilyen nevű fájlban tárolja: `config.h`. Ne felejtse el hozzáadni a szükséges könyvtárakat a `platformio.ini` fájlhoz.
 
-1. Az ArduCam könyvtár nem érhető el Arduino könyvtárként, amelyet a `platformio.ini` fájlból lehetne telepíteni. Ehelyett a GitHub oldalukról kell telepíteni forrásból. Ezt az alábbi módokon szerezheted be:
+1. Az ArduCam-könyvtár nem érhető el telepíthető Arduino-könyvtárként a `platformio.ini` fájlból. Ehelyett a GitHub-oldalról kell forrásból telepíteni. Ezt az alábbi módokon szerezheti be:
 
-    * Klónozd a repót innen: [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
-    * Látogass el a GitHub repóra: [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino), és töltsd le a kódot zip fájlként a **Code** gombra kattintva.
+    * A tároló klónozásával innen: [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * A GitHubon található tároló felkeresésével itt: [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) és a kód ZIP-fájlként való letöltésével a **Code** gombra kattintva
 
-1. Csak az `ArduCAM` mappára van szükséged ebből a kódból. Másold az egész mappát a projekted `lib` mappájába.
+1. Csak erre van szüksége: `ArduCAM` mappa ebből a kódból. Másolja a teljes mappát a projekt `lib` mappájába.
 
-    > ⚠️ Az egész mappát másold, hogy a kód a `lib/ArduCam` mappában legyen. Ne csak az `ArduCam` mappa tartalmát másold a `lib` mappába, hanem az egész mappát.
+    > ⚠️ A teljes mappát át kell másolni, hogy a kód a következő helyre kerüljön: `lib/ArduCam`. Ne csak a `ArduCam` mappa tartalmát másolja a `lib` mappába, hanem a teljes mappát másolja át.
 
-1. Az ArduCam könyvtár kódja többféle kamerához működik. A használni kívánt kamera típusát fordítási zászlókkal kell konfigurálni - ez a lehető legkisebbre csökkenti a lefordított könyvtár méretét azáltal, hogy eltávolítja a nem használt kamerákhoz tartozó kódot. Az OV2640 kamerához való konfiguráláshoz add hozzá a következőket a `platformio.ini` fájl végéhez:
+1. Az ArduCam-könyvtár kódja többféle kamerával is működik. A használni kívánt kamera típusát fordítójelzőkkel lehet beállítani – így az összeállított könyvtár a lehető legkisebb marad, mivel eltávolítja a nem használt kamerákhoz tartozó kódot. Az OV2640 kamerához való konfiguráláshoz adja hozzá a következőket a `platformio.ini` fájl végéhez:
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ A Wio Terminal most már programozható az ArduCAM kamera használatára.
         -DOV2640_CAM
     ```
 
-    Ez két fordítási zászlót állít be:
+    Ez két fordítójelzőt állít be:
 
-      * `ARDUCAM_SHIELD_V2` - ezzel jelezve a könyvtárnak, hogy a kamera egy Arduino táblán van, amit shield-nek neveznek.
-      * `OV2640_CAM` - ezzel jelezve a könyvtárnak, hogy csak az OV2640 kamerához tartozó kódot tartalmazza.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Adj hozzá egy fejlécfájlt a `src` mappába `camera.h` néven. Ez tartalmazza a kamerával való kommunikációhoz szükséges kódot. Add hozzá a következő kódot ebbe a fájlba:
+1. Adjon hozzá egy fejlécfájlt a `src` mappához, ennek neve legyen `camera.h`. Ez a kamera kommunikációjához szükséges kódot tartalmazza. Adja hozzá a következő kódot ehhez a fájlhoz:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ A Wio Terminal most már programozható az ArduCAM kamera használatára.
     };
     ```
 
-    Ez egy alacsony szintű kód, amely az ArduCam könyvtárakat használja a kamera konfigurálásához, és a képek kinyeréséhez az SPI buszon keresztül. Ez a kód nagyon specifikus az ArduCamhoz, így nem szükséges részletesen megértened, hogyan működik.
+    Ez alacsony szintű kód, amely az ArduCam-könyvtárak segítségével konfigurálja a kamerát, és szükség esetén az SPI-buszon keresztül kiolvassa a képeket. Ez a kód kifejezetten az ArduCamhoz készült, ezért egyelőre nem kell foglalkoznia a működésével.
 
-1. A `main.cpp` fájlban add hozzá a következő kódot a többi `include` utasítás alá, hogy beilleszd ezt az új fájlt, és létrehozz egy példányt a kamera osztályból:
+1. A `main.cpp`fájlban adja hozzá a következő kódot a többi `include` utasítás alá, hogy belefoglalja ezt az új fájlt, és létrehozza a kameraosztály egy példányát:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ A Wio Terminal most már programozható az ArduCAM kamera használatára.
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Ez létrehoz egy `Camera` példányt, amely a képeket JPEG formátumban menti 640x480-as felbontásban. Bár nagyobb felbontások is támogatottak (akár 3280x2464), a képosztályozó sokkal kisebb képeken (227x227) működik, így nincs szükség nagyobb képek rögzítésére és küldésére.
+    Ez létrehoz egy `Camera` JPEG-ként menti a képeket 640 × 480-as felbontásban. Bár ennél nagyobb felbontások is támogatottak (akár 3280 × 2464-ig)a képosztályozó sokkal kisebb képeken működik (227 × 227-es méretben) ezért nincs szükség nagyobb képek rögzítésére és elküldésére.
 
-1. Add hozzá a következő kódot alá, hogy definiálj egy függvényt a kamera beállításához:
+1. Adja hozzá az alábbi kódot ennek alá a kamera beállításához szükséges függvény meghatározásához:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ A Wio Terminal most már programozható az ArduCAM kamera használatára.
     }
     ```
 
-    Ez a `setupCamera` függvény azzal kezdődik, hogy az SPI chip select tüskét (`PIN_SPI_SS`) magasra állítja, így a Wio Terminal lesz az SPI vezérlő. Ezután elindítja az I2C és SPI buszokat. Végül inicializálja a kamera osztályt, amely konfigurálja a kamera érzékelő beállításait, és biztosítja, hogy minden megfelelően legyen bekötve.
+    Ez a `setupCamera` függvény az SPI chipkiválasztó pin konfigurálásával kezdődik (`PIN_SPI_SS`) magas értékűre állítva, így a Wio Terminal lesz az SPI-vezérlő. Ezután elindítja az I<sup>2</sup>C- és SPI-buszokat. Végül inicializálja a kameraosztályt, amely beállítja a kameraérzékelő beállításait, és ellenőrzi, hogy minden megfelelően van-e bekötve.
 
-1. Hívd meg ezt a függvényt a `setup` függvény végén:
+1. Hívja meg ezt a függvényt a `setup` függvény végén:
 
     ```cpp
     setupCamera();
     ```
 
-1. Fordítsd és töltsd fel ezt a kódot, majd ellenőrizd a soros monitor kimenetét. Ha azt látod, hogy `Error setting up the camera!`, akkor ellenőrizd a kábelezést, hogy minden kábel a megfelelő tüskékhez csatlakozik-e az ArduCamon és a Wio Terminalon, és hogy minden jumper kábel megfelelően van-e rögzítve.
+1. Fordítsa le és töltse fel ezt a kódot, majd ellenőrizze a soros monitor kimenetét. Ha ezt látja: `Error setting up the camera!` akkor ellenőrizze a vezetékeket, hogy az ArduCam minden kábele a megfelelő Wio Terminal GPIO-pinhez csatlakozik-e, és minden jumperkábel megfelelően illeszkedik-e.
 
 ## Kép rögzítése
 
-A Wio Terminal most már programozható úgy, hogy képet készítsen, amikor egy gombot megnyomsz.
+A Wio Terminal most már beprogramozható úgy, hogy gombnyomásra képet készítsen.
 
-### Feladat - kép rögzítése
+### Feladat – kép rögzítése
 
-1. A mikrokontrollerek folyamatosan futtatják a kódodat, így nem egyszerű olyan eseményt, mint például egy fénykép készítése, érzékelő nélkül elindítani. A Wio Terminal rendelkezik gombokkal, így a kamerát be lehet állítani úgy, hogy az egyik gomb megnyomásával aktiválódjon. Add hozzá a következő kódot a `setup` függvény végéhez, hogy konfiguráld a C gombot (a három felső gomb közül a legközelebbit a bekapcsoló kapcsolóhoz).
+1. A mikrokontrollerek folyamatosan futtatják a kódot, ezért nem könnyű például egy fénykép készítését elindítani anélkül, hogy egy érzékelőre reagálnánk. A Wio Terminalon vannak gombok, így a kamera beállítható úgy, hogy az egyik gomb indítsa el. Adja hozzá a következő kódot a `setup` függvény végéhez a C gomb konfigurálásához (a felső három gomb közül ahhoz, amelyik a legközelebb van a bekapcsológombhoz).
 
-    ![A C gomb a bekapcsoló kapcsolóhoz legközelebb](../../../../../translated_images/hu/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![A bekapcsológombhoz legközelebb eső felső C gomb](../../../../../translated_images/hu/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    Az `INPUT_PULLUP` mód lényegében megfordítja a bemenetet. Például egy gomb általában alacsony jelet küld, amikor nincs megnyomva, és magas jelet, amikor meg van nyomva. Ha `INPUT_PULLUP`-ra van állítva, akkor magas jelet küld, amikor nincs megnyomva, és alacsony jelet, amikor meg van nyomva.
+    A `INPUT_PULLUP` mód lényegében megfordítja a bemenetet. Például egy gomb általában alacsony jelet küld, amikor nincs lenyomva, és magas jelet, amikor le van nyomva. Ha `INPUT_PULLUP`értékre van állítva, akkor a gombok magas jelet küldenek, amikor nincsenek lenyomva, és alacsony jelet, amikor le vannak nyomva.
 
-1. Adj hozzá egy üres függvényt a gombnyomásra való reagáláshoz a `loop` függvény előtt:
+1. Adjon hozzá egy üres függvényt a gombnyomás kezeléséhez a `loop` függvény elé:
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ A Wio Terminal most már programozható úgy, hogy képet készítsen, amikor eg
     }
     ```
 
-1. Hívd meg ezt a függvényt a `loop` metódusban, amikor a gombot megnyomják:
+1. Hívja meg ezt a függvényt a `loop` metódusban, amikor a gombot megnyomják:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ A Wio Terminal most már programozható úgy, hogy képet készítsen, amikor eg
     }
     ```
 
-    Ez a kulcs ellenőrzi, hogy a gomb meg van-e nyomva. Ha meg van nyomva, a `buttonPressed` függvény hívódik meg, és a ciklus 2 másodpercet késleltet. Ez azért van, hogy legyen idő a gomb felengedésére, így egy hosszú nyomás nem kerül kétszer regisztrálásra.
+    Ez a kulcs azt ellenőrzi, hogy le van-e nyomva a gomb. Ha igen, meghívja a `buttonPressed` függvényt, majd a ciklus 2 másodpercre várakozik. Ez időt ad a gomb felengedésére, így egy hosszú nyomás nem vált ki két eseményt.
 
-    > 💁 A Wio Terminal gombja `INPUT_PULLUP`-ra van állítva, így magas jelet küld, amikor nincs megnyomva, és alacsony jelet, amikor meg van nyomva.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Add hozzá a következő kódot a `buttonPressed` függvényhez:
+1. Adja hozzá a következő kódot a `buttonPressed` függvényhez:
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ A Wio Terminal most már programozható úgy, hogy képet készítsen, amikor eg
     }
     ```
 
-    Ez a kód elindítja a kamera rögzítést a `startCapture` hívásával. A kamera hardver nem úgy működik, hogy az adatokat azonnal visszaadja, amikor kérjük, hanem egy utasítást küldünk a rögzítés elindítására, és a kamera a háttérben dolgozik a kép rögzítésén, JPEG formátumba konvertálásán, és a kamera helyi pufferében való tárolásán. A `captureReady` hívás ezután ellenőrzi, hogy a kép rögzítése befejeződött-e.
+    Ez a kód a kamera képrögzítését a `startCapture`függvény meghívásával indítja el. A kamera hardvere nem úgy működik, hogy kérésre visszaadja az adatokat. Ehelyett utasítást kell küldeni a rögzítés elindításához, a kamera pedig a háttérben rögzíti a képet, JPEG-formátumba alakítja, és a saját helyi pufferében tárolja. A `captureReady` hívás ezután ellenőrzi, hogy befejeződött-e a képrögzítés.
 
-    Miután a rögzítés befejeződött, a kép adatai a kamera pufferéből egy helyi pufferbe (bájtok tömbje) kerülnek a `readImageToBuffer` hívással. A puffer hossza ezután elküldésre kerül a soros monitorra.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Fordítsd és töltsd fel ezt a kódot, majd ellenőrizd a soros monitor kimenetét. Minden alkalommal, amikor megnyomod a C gombot, egy kép készül, és a kép mérete megjelenik a soros monitoron.
+1. Fordítsa le és töltse fel ezt a kódot, majd ellenőrizze a soros monitor kimenetét. A C gomb minden megnyomásakor egy kép készül, és a soros monitoron megjelenik a képméret.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ A Wio Terminal most már programozható úgy, hogy képet készítsen, amikor eg
     Image read to buffer with length 11272
     ```
 
-    Különböző képek különböző méretűek lesznek. Ezek JPEG formátumban vannak tömörítve, és egy adott felbontású JPEG fájl mérete attól függ, hogy mi van a képen.
+    A különböző képek mérete eltérő lehet. A képek JPEG-ként vannak tömörítve, és egy adott felbontású JPEG-fájl mérete attól függ, mi látható a képen.
 
-> 💁 Ezt a kódot megtalálod a [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) mappában.
+> 💁 Ezt a kódot itt találja: [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) mappa.
 
-😀 Sikeresen készítettél képeket a Wio Terminal segítségével.
+😀 Sikeresen készített képeket a Wio Terminal használatával.
 
-## Opcionális - a kamera képeinek ellenőrzése SD kártya segítségével
+## Nem kötelező – a kamera képeinek ellenőrzése SD-kártyával
 
-A legegyszerűbb módja annak, hogy megnézd a kamera által rögzített képeket, ha azokat egy SD kártyára írod a Wio Terminalban, majd a számítógépeden megtekinted. Ezt a lépést akkor végezd el, ha van egy szabad microSD kártyád és egy microSD kártya foglalat a számítógépedben, vagy egy adapter.
+A kamerával készített képek megtekintésének legegyszerűbb módja, ha egy Wio Terminalba helyezett SD-kártyára írja őket, majd a számítógépén nézi meg a képeket. Akkor végezze el ezt a lépést, ha van egy szabad microSD-kártyája, valamint microSD-kártya-olvasó aljzata vagy adaptere a számítógépéhez.
 
-A Wio Terminal csak legfeljebb 16GB méretű microSD kártyákat támogat. Ha nagyobb SD kártyád van, az nem fog működni.
+A Wio Terminal legfeljebb 16 GB-os microSD-kártyákat támogat. Ha nagyobb SD-kártyája van, az nem fog működni.
 
-### Feladat - a kamera képeinek ellenőrzése SD kártya segítségével
+### Feladat – a kamera képeinek ellenőrzése SD-kártyával
 
-1. Formázd a microSD kártyát FAT32 vagy exFAT formátumra a számítógépeden található megfelelő alkalmazásokkal (Disk Utility macOS-en, File Explorer Windows-on, vagy parancssori eszközök Linuxon).
+1. Formázza a microSD-kártyát FAT32 vagy exFAT fájlrendszerre a számítógépén található megfelelő alkalmazással (például a Lemezkezelővel macOS-en, a Fájlkezelővel Windowson vagy parancssori eszközökkel Linuxon)
 
-1. Helyezd be a microSD kártyát a bekapcsoló kapcsoló alatti foglalatba. Győződj meg róla, hogy teljesen be van tolva, amíg kattan és a helyén marad. Ehhez lehet, hogy körömmel vagy egy vékony eszközzel kell megnyomnod.
+1. Helyezze be a microSD-kártyát a bekapcsológomb alatt található aljzatba. Tolja be teljesen, amíg kattan, és a helyén marad. Előfordulhat, hogy körömmel vagy egy vékony eszközzel kell benyomnia.
 
-1. Add hozzá a következő `include` utasításokat a `main.cpp` fájl tetejére:
+1. Adja hozzá a következő include utasításokat a `main.cpp` fájl elejéhez:
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Adj hozzá a következő függvényt a `setup` függvény elé:
+1. Adja hozzá a következő függvényt a `setup` függvény elé:
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ A Wio Terminal csak legfeljebb 16GB méretű microSD kártyákat támogat. Ha na
     }
     ```
 
-    Ez az SPI busz használatával konfigurálja az SD kártyát.
+    Ez az SPI-busz használatával konfigurálja az SD-kártyát.
 
-1. Hívd meg ezt a `setup` függvényből:
+1. Hívja meg ezt a `setup` függvényből:
 
     ```cpp
     setupSDCard();
     ```
 
-1. Add hozzá a következő kódot a `buttonPressed` függvény fölé:
+1. Adja hozzá a következő kódot a `buttonPressed` függvény fölé:
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ A Wio Terminal csak legfeljebb 16GB méretű microSD kártyákat támogat. Ha na
     }
     ```
 
-    Ez egy globális változót definiál a fájlok számához. Ez a kép fájlnevekhez használatos, így több kép rögzíthető növekvő fájlnevekkel - `1.jpg`, `2.jpg` és így tovább.
+    Ez egy globális változót határoz meg a fájlszámláló számára. Ezt használja a képfájlok elnevezéséhez, így több képet is rögzíthet növekvő fájlnevekkel – `1.jpg`, `2.jpg` és így tovább.
 
-    Ezután definiálja a `saveToSDCard` függvényt, amely egy bájt adatpuffert és a puffer hosszát veszi át. Egy fájlnév jön létre a fájlszámláló segítségével, majd a fájlszámláló növekszik a következő fájlhoz. A bináris adatokat a pufferből a fájlba írja.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Hívd meg a `saveToSDCard` függvényt a `buttonPressed` függvényből. A hívásnak **a puffer törlése előtt** kell lennie:
+1. Hívja meg a `saveToSDCard` függvényt a `buttonPressed` függvényből. A hívásnak **a** puffer törlése előtt kell történnie:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ A Wio Terminal csak legfeljebb 16GB méretű microSD kártyákat támogat. Ha na
     delete(buffer);
     ```
 
-1. Fordítsd és töltsd fel ezt a kódot, majd ellenőrizd a soros monitor kimenetét. Minden alkalommal, amikor megnyomod a C gombot, egy kép készül, és elmentésre kerül az SD kártyára.
+1. Fordítsa le és töltse fel ezt a kódot, majd ellenőrizze a soros monitor kimenetét. A C gomb minden megnyomásakor egy kép készül, és az SD-kártyára mentődik.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ A Wio Terminal csak legfeljebb 16GB méretű microSD kártyákat támogat. Ha na
     Image written to file 2.jpg
     ```
 
-1. Kapcsold ki a microSD kártyát, és távolítsd el úgy, hogy kissé benyomod, majd elengeded, és ki fog ugrani. Ehhez lehet, hogy egy vékony eszközt kell használnod. Csatlakoztasd a microSD kártyát a számítógépedhez, hogy megnézd a képeket.
+1. Kapcsolja ki a Wio Terminalt, majd vegye ki a microSD-kártyát: enyhén nyomja be, majd engedje el, és a kártya kiugrik. Ehhez előfordulhat, hogy vékony eszközt kell használnia. Helyezze a microSD-kártyát a számítógépébe a képek megtekintéséhez.
 
-    ![Egy banánról készült kép az ArduCam segítségével](../../../../../translated_images/hu/banana-arducam.be1b32d4267a8194.webp)
-💁 Előfordulhat, hogy néhány kép szükséges ahhoz, hogy a kamera fehéregyensúlya beálljon. Ezt az elkészített képek színe alapján fogja észrevenni, az első néhány kép színe eltérő lehet. Ezt mindig megkerülheti úgy, hogy módosítja a kódot, hogy a `setup` függvényben néhány képet készítsen, amelyeket figyelmen kívül hagy.
+    ![Az ArduCammal készített kép egy banánról](../../../../../translated_images/hu/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Előfordulhat, hogy a kamera fehéregyensúlyának beállításához néhány képet kell készítenie. Ezt a képek színén fogja észrevenni: az első néhány kép színei eltérhetnek a megszokottól. Ezen úgy is segíthet, ha módosítja a kódot, hogy néhány képet készítsen, amelyeket a `setup` függvény figyelmen kívül hagy.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

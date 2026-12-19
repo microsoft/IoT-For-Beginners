@@ -1,24 +1,24 @@
-# Maswali ya kujipima
+# Maswali ya chemsha bongo
 
-Haya ni maswali ya kujipima kabla na baada ya mihadhara ya [IoT kwa Wanaoanza](https://aka.ms/iot-beginners). Programu hii hutumia Vue 3, Vue Router 4 na Vue I18n 11, huku Vite ikitumika kwa miundo ya usanidi na uzalishaji.
+Haya ndiyo maswali ya chemsha bongo ya kabla na baada ya mihadhara kwa [IoT kwa Wanaoanza](https://aka.ms/iot-beginners). Programu hutumia Vue 3, Vue Router 4 na Vue I18n 11, huku Vite ikitumika kwa uendelezaji na miundo ya uzalishaji.
 
-Maswali ya kujipima hujumuishwa kutoka `src/assets/translations`. Dumisha umbizo lake la JSON lililopo unapohariri maswali; maandishi ya swali huonyeshwa kama maandishi ya kawaida, si HTML au vielezi vya ujumbe wa tafsiri.
+Maswali ya chemsha bongo yamejumuishwa kutoka `src/assets/translations`. Dumisha umbizo lake la JSON lililopo unapohariri maswali; maandishi ya maswali huonyeshwa kama maandishi ya kawaida, si HTML au misemo ya ujumbe wa tafsiri.
 
 ## Usanidi wa mradi
 
-Sakinisha Node.js 22.12 au toleo jipya zaidi katika mfululizo wa Node 22, au Node 24 au toleo jipya zaidi. Kutoka kwenye `quiz-app` folda, sakinisha matoleo halisi yaliyorekodiwa kwenye faili ya lock:
+Sakinisha Node.js 22.12 au toleo jipya zaidi kwenye mfululizo wa Node 22, au Node 24 au toleo jipya zaidi. Kutoka kwenye `quiz-app` folda, sakinisha matoleo halisi yaliyorekodiwa kwenye faili ya lock:
 
 ```sh
 npm ci
 ```
 
-Anzisha seva ya usanidi, kisha fungua URL ya localhost iliyoonyeshwa kwenye terminal yako:
+Anzisha seva ya uendelezaji, kisha fungua URL ya localhost inayoonyeshwa kwenye terminal yako:
 
 ```sh
 npm run serve
 ```
 
-Seva ya usanidi hufungamanishwa na `127.0.0.1`. Iweke kwenye kompyuta yako pekee: si seva ya uzalishaji na haipaswi kuonyeshwa kwenye Intaneti.
+Seva ya uendelezaji hufungamana na `127.0.0.1`. Iweke kwenye kompyuta yako pekee: si seva ya uzalishaji na haipaswi kufichuliwa kwenye Intaneti.
 
 ## Jenga na ukague
 
@@ -29,9 +29,9 @@ npm run build
 npm run lint
 ```
 
-Ili kujaribu muundo wa uzalishaji kwenye kompyuta yako, tekeleza `npm run preview`. Amri za usanidi na za hakikisho zinaweza kutumika kwenye kompyuta yako pekee.
+Ili kujaribu muundo wa uzalishaji kwenye kompyuta yako, endesha `npm run preview`. Amri za uendelezaji na za kuhakiki hutumika kwenye kompyuta yako pekee.
 
-Majaribio ya urejeshaji wa kivinjari hufunika lugha zote nne zinazotumika, majibu na ukamilishaji wa maswali ya kujipima, urambazaji, na ingizo za lugha zisizotumika. Baada ya kujenga programu ya maswali ya kujipima hapo juu, tekeleza amri hizi kutoka kwenye mzizi wa hazina ili kusakinisha vitegemezi na kivinjari vya majaribio, kisha uendeshe majaribio:
+Majaribio ya urejeshaji wa hitilafu za kivinjari hukagua lugha zote nne zinazotumika, majibu na ukamilishaji wa chemsha bongo, urambazaji na ingizo za lugha zisizotumika. Baada ya kujenga programu ya chemsha bongo hapo juu, endesha amri hizi kutoka kwenye mzizi wa hazina ili kusakinisha vitegemezi vya majaribio na kivinjari, kisha endesha majaribio:
 
 ```sh
 npm ci
@@ -39,20 +39,20 @@ npx playwright install chromium
 npm run test:quiz
 ```
 
-## Kusambaza kwenye Azure
+## Kuweka kwenye Azure
 
-Sambaza yaliyomo kwenye `quiz-app/dist`, si mti wa msimbo chanzo au seva ya usanidi. Katika [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), unganisha fork yako na utumie mipangilio hii ya build:
+Weka yaliyomo kwenye `quiz-app/dist`, si mti wa msimbo chanzo au seva ya uendelezaji. Katika [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), unganisha fork yako na utumie mipangilio hii ya ujenzi:
 
 | Mpangilio | Thamani |
 | --- | --- |
 | Mahali pa programu | `quiz-app` |
 | Mahali pa API | Acha wazi |
 | Mahali pa matokeo | `dist` |
-| Node.js | Toleo linaloungwa mkono na `package.json` |
+| Node.js | Toleo linalotumika na `package.json` |
 
-Acha Azure itengeneze mtiririko wa kazi wa usambazaji na ihifadhi tokeni yake ya usambazaji kama siri ya GitHub Actions. Usiweke kamwe tokeni hiyo kwenye msimbo chanzo.
+Ruhusu Azure itengeneze mtiririko wa kazi wa uwekaji na ihifadhi tokeni yake ya uwekaji kama siri ya GitHub Actions. Usiweke kamwe tokeni hiyo kwenye msimbo chanzo.
 
-Faili iliyojumuishwa ya `public/staticwebapp.config.json` inaelekeza upya njia za upande wa mteja kama vile `/quiz/1` kwenda `index.html`, ili kuonyesha upya URL ya swali la kujipima kufanya kazi. Wapangishaji wengine tuli wanahitaji kutumia njia hiyo hiyo ya kurudi kwenye historia. Ili kusambaza kwenye saraka ndogo, weka chaguo la Vite la `base` katika `vite.config.mjs`; router hutumia msingi huo kiotomatiki.
+Faili iliyojumuishwa `public/staticwebapp.config.json` huelekeza upya njia za upande wa mteja kama vile `/quiz/1` hadi `index.html`, ili kuonyesha upya URL ya chemsha bongo kufanya kazi. Huduma nyingine za upangishaji tuli zinahitaji njia hiyo hiyo ya kurudi kwenye ukurasa wa historia. Ili kupeleka kwenye folda ndogo, weka `base` chaguo katika `vite.config.mjs`; kipanga njia hutumia msingi huo kiotomatiki.
 
 Shukrani: Imetokana na [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 

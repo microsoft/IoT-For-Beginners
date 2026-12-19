@@ -1,18 +1,18 @@
-# Text to speech - Raspberry Pi
+# Text go speech - Raspberry Pi
 
-For dis part of di lesson, you go write code wey go change text to speech using di speech service.
+For dis part of lesson, you go write code wey go change text to speech using speech service.
 
-## Change text to speech using di speech service
+## Change text to speech using speech service
 
-You fit send di text go di speech service using di REST API to get speech as audio file wey you fit play for your IoT device. Wen you dey request speech, you go need provide di voice wey you wan use because speech fit dey generate with different voices.
+You fit send di text go speech service using REST API make you get speech as audio file wey your IoT device fit play back. When you request speech, you need provide di voice wey you wan use, bikos dem fit generate speech with plenty different voices.
 
-Each language get different voices wey e support, and you fit make REST request to di speech service to get di list of voices wey dey available for each language.
+Each language get plenty different voices, and you fit make REST request to speech service make you get list of voices wey each language support.
 
-### Task - get voice
+### Task - get one voice
 
 1. Open di `smart-timer` project for VS Code.
 
-1. Add dis code above di `say` function to request di list of voices for one language:
+1. Add dis code above di `say` function to request list of voices for one language:
 
     ```python
     def get_voice():
@@ -32,11 +32,11 @@ Each language get different voices wey e support, and you fit make REST request 
     print(f'Using voice {voice}')
     ```
 
-    Dis code dey define one function wey dem call `get_voice` wey dey use di speech service to get list of voices. E go then find di first voice wey match di language wey you dey use.
+    Dis code define one function wey dem call `get_voice` wey dey use speech service to get list of voices. E come find di first voice wey match di language wey dem dey use.
 
-    Dis function go then dey call to store di first voice, and di voice name go show for di console. You fit request dis voice once and use di value for every call to change text to speech.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 You fit get di full list of voices wey dem support from di [Language and voice support documentation for Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you wan use one specific voice, you fit remove dis function and just put di voice name from di documentation. Example:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
@@ -44,15 +44,15 @@ Each language get different voices wey e support, and you fit make REST request 
 
 ### Task - change text to speech
 
-1. After dis, define one constant for di audio format wey you go collect from di speech services. Wen you dey request audio, you fit do am for different formats.
+1. For under dis, define one constant for di audio format wey you wan get from speech services. When you request audio, you fit choose from plenty different formats.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    Di format wey you fit use go depend on your hardware. If you dey get `Invalid sample rate` errors wen you dey play di audio, change am to another value. You fit find di list of values wey dem support for di [Text to speech REST API documentation for Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). You go need use `riff` format audio, and di values wey you fit try na `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` and `riff-48khz-16bit-mono-pcm`.
+    Di format wey you fit use depend on your hardware. If you get `Invalid sample rate` errors when you dey play di audio, change am to another value. You fit find list of values wey dem support for di [Text to speech REST API documentation for Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). You go need use `riff` audio format, and di values wey you fit try na `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` and `riff-48khz-16bit-mono-pcm`.
 
-1. After dis, declare one function wey dem call `get_speech` wey go change di text to speech using di speech service REST API:
+1. For under dis, declare one function wey dem call `get_speech` wey go change text to speech using speech service REST API:
 
     ```python
     def get_speech(text):
@@ -70,9 +70,9 @@ Each language get different voices wey e support, and you fit make REST request 
         }
     ```
 
-    Dis one dey set di headers to use one generated access token, set di content to SSML and define di audio format wey you need.
+    Dis one set di headers to use generated access token, set di content to SSML, and define di audio format wey you need.
 
-1. After dis, define di SSML wey you go send go di REST API:
+1. For under dis, define di SSML wey you go send to REST API:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,9 +82,9 @@ Each language get different voices wey e support, and you fit make REST request 
     ssml += '</speak>'
     ```
 
-    Dis SSML dey set di language and di voice wey you go use, plus di text wey you wan change.
+    Dis SSML set di language and voice wey you go use, together with di text wey you wan change.
 
-1. Finally, add code for dis function to make di REST request and return di binary audio data:
+1. Lastly, add code for dis function to make REST request and return di binary audio data:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
@@ -93,13 +93,13 @@ Each language get different voices wey e support, and you fit make REST request 
 
 ### Task - play di audio
 
-1. After di `get_speech` function, define one new function to play di audio wey di REST API call return:
+1. Under di `get_speech` function, define one new function to play di audio wey REST API call return:
 
     ```python
     def play_speech(speech):
     ```
 
-1. Di `speech` wey you pass go dis function na di binary audio data wey di REST API return. Use dis code to open am as wave file and pass am to PyAudio to play di audio:
+1. Di `speech` wey dem pass to dis function go be di binary audio data wey REST API return. Use dis code to open am as wave file and pass am to PyAudio to play di audio:
 
     ```python
     def play_speech(speech):
@@ -120,9 +120,9 @@ Each language get different voices wey e support, and you fit make REST request 
             stream.close()
     ```
 
-    Dis code dey use PyAudio stream, di same way wey e dey capture audio. Di difference na say di stream dey set as output stream, and data dey read from di audio data and e dey push go di stream.
+    Dis code dey use PyAudio stream, just like when you dey capture audio. Di difference na say dem set di stream as output stream, and dem dey read data from di audio data and push am go di stream.
 
-    Instead of hard coding di stream details like di sample rate, e dey read am from di audio data.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
 1. Change di contents of di `say` function to dis one:
 
@@ -133,9 +133,9 @@ Each language get different voices wey e support, and you fit make REST request 
 
     Dis code dey change di text to speech as binary audio data, and e dey play di audio.
 
-1. Run di app, and make sure say di function app dey run too. Set some timers, and you go hear one voice wey go talk say your timer don set, then another voice wey go talk wen di timer don finish.
+1. Run di app, and make sure say di function app dey run too. Set some timers, and you go hear spoken reply wey talk say dem don set your timer, then another spoken reply when di timer don finish.
 
-    If you dey get `Invalid sample rate` errors, change di `playback_format` as we don talk before.
+    If you get `Invalid sample rate` errors, change di `playback_format` as dem describe am above.
 
 > 💁 You fit find dis code for di [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) folder.
 
@@ -144,6 +144,6 @@ Each language get different voices wey e support, and you fit make REST request 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don bin translet wit AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am correct, abeg make you sabi say AI translet fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

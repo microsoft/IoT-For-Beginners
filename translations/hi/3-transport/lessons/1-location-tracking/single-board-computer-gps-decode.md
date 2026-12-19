@@ -1,30 +1,30 @@
-# जीपीएस डेटा डिकोड करें - वर्चुअल IoT हार्डवेयर और रास्पबेरी पाई
+# GPS डेटा डिकोड करें - Virtual IoT Hardware और Raspberry Pi
 
-इस पाठ के इस भाग में, आप रास्पबेरी पाई या वर्चुअल IoT डिवाइस द्वारा जीपीएस सेंसर से पढ़े गए NMEA संदेशों को डिकोड करेंगे और अक्षांश और देशांतर निकालेंगे।
+इस पाठ के इस भाग में, आप Raspberry Pi या Virtual IoT Device द्वारा GPS सेंसर से पढ़े गए NMEA संदेशों को डिकोड करेंगे और अक्षांश तथा देशांतर निकालेंगे।
 
-## जीपीएस डेटा डिकोड करें
+## GPS डेटा डिकोड करें
 
-एक बार जब कच्चा NMEA डेटा सीरियल पोर्ट से पढ़ लिया जाता है, तो इसे एक ओपन सोर्स NMEA लाइब्रेरी का उपयोग करके डिकोड किया जा सकता है।
+सीरियल पोर्ट से कच्चा NMEA डेटा पढ़े जाने के बाद, इसे ओपन सोर्स NMEA लाइब्रेरी का उपयोग करके डिकोड किया जा सकता है।
 
-### कार्य - जीपीएस डेटा डिकोड करें
+### कार्य - GPS डेटा डिकोड करें
 
-डिवाइस को जीपीएस डेटा डिकोड करने के लिए प्रोग्राम करें।
+GPS डेटा डिकोड करने के लिए डिवाइस को प्रोग्राम करें।
 
-1. `gps-sensor` ऐप प्रोजेक्ट खोलें, अगर यह पहले से खुला नहीं है।
+1. खोलें `gps-sensor` ऐप प्रोजेक्ट, यदि वह पहले से खुला न हो
 
-1. `pynmea2` पिप पैकेज इंस्टॉल करें। इस पैकेज में NMEA संदेशों को डिकोड करने के लिए कोड है।
+1. इंस्टॉल करें `pynmea2` Pip पैकेज। इस पैकेज में NMEA संदेशों को डिकोड करने का कोड है।
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. `app.py` फाइल में इम्पोर्ट्स में निम्नलिखित कोड जोड़ें ताकि `pynmea2` मॉड्यूल को इम्पोर्ट किया जा सके:
+1. आयातों में निम्नलिखित कोड जोड़ें `app.py` फ़ाइल, ताकि आयात किया जा सके `pynmea2` मॉड्यूल:
 
     ```python
     import pynmea2
     ```
 
-1. `print_gps_data` फंक्शन की सामग्री को निम्नलिखित कोड से बदलें:
+1. की सामग्री को बदलें `print_gps_data` फ़ंक्शन को निम्नलिखित से:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,24 +41,28 @@
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    यह कोड `pynmea2` लाइब्रेरी का उपयोग करके UART सीरियल पोर्ट से पढ़ी गई लाइन को पार्स करेगा।
+    यह कोड UART सीरियल पोर्ट से पढ़ी गई पंक्ति को पार्स करने के लिए `pynmea2` लाइब्रेरी का उपयोग करेगा।
 
-    यदि संदेश का वाक्य प्रकार `GGA` है, तो यह एक पोजीशन फिक्स संदेश है और इसे प्रोसेस किया जाएगा। अक्षांश और देशांतर मान संदेश से पढ़े जाते हैं और NMEA `(d)ddmm.mmmm` प्रारूप से दशमलव डिग्री में परिवर्तित किए जाते हैं। `dm_to_sd` फंक्शन यह रूपांतरण करता है।
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    फिर अक्षांश की दिशा की जांच की जाती है, और यदि अक्षांश दक्षिण है, तो मान को नकारात्मक संख्या में परिवर्तित किया जाता है। इसी तरह, यदि देशांतर पश्चिम है, तो इसे नकारात्मक संख्या में परिवर्तित किया जाता है।
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    अंत में, निर्देशांक को कंसोल पर प्रिंट किया जाता है, साथ ही स्थान प्राप्त करने के लिए उपयोग किए गए उपग्रहों की संख्या भी प्रिंट की जाती है।
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. कोड चलाएं। यदि आप वर्चुअल IoT डिवाइस का उपयोग कर रहे हैं, तो सुनिश्चित करें कि CounterFit ऐप चल रहा है और जीपीएस डेटा भेजा जा रहा है।
+1. कोड चलाएँ। यदि आप वर्चुअल IoT डिवाइस का उपयोग कर रहे हैं, तो सुनिश्चित करें कि CounterFit ऐप चल रहा हो और GPS डेटा भेजा जा रहा हो।
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 आप इस कोड को [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) फोल्डर में, या [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) फोल्डर में पा सकते हैं।
+> 💁 आप यह कोड यहाँ पा सकते हैं: [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) फ़ोल्डर, या [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) फ़ोल्डर।
 
-😀 आपका जीपीएस सेंसर प्रोग्राम डेटा डिकोडिंग के साथ सफल रहा!
+😀 डेटा डिकोडिंग वाला आपका GPS सेंसर प्रोग्राम सफल रहा!
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता सुनिश्चित करने का प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

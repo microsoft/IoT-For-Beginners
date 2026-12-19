@@ -1,50 +1,50 @@
 # Check fruit quality from IoT device
 
-![A sketchnote overview of this lesson](../../../../../translated_images/lesson-16.215daf18b00631fbdfd64c6fc2dc6044dff5d544288825d8076f9fb83d964c23.pcm.jpg)
+![Sketchnote wey show wetin this lesson cover](../../../../../translated_images/pcm/lesson-16.215daf18b00631fb.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click di image for bigger version.
+> Sketchnote na by [Nitya Narasimhan](https://github.com/nitya). Click the image make e big pass.
 
-## Pre-lecture quiz
+## Quiz before class
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Quiz before class](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Introduction
 
-For di last lesson, you don learn about image classifiers, and how to train dem to sabi good and bad fruit. To use dis image classifier for IoT application, you go need to fit capture image wit camera, and send di image go cloud make dem classify am.
+For the last lesson, you learn about image classifiers, and how to train dem to detect good and bad fruit. To use this image classifier for IoT application, you need fit capture image with some kind camera, and send the image go cloud make dem classify am.
 
-For dis lesson, you go learn about camera sensors, and how to use dem wit IoT device to capture image. You go also learn how to call di image classifier from your IoT device.
+For this lesson, you go learn about camera sensors, and how to use dem with IoT device to capture image. You go also learn how to call the image classifier from your IoT device.
 
-For dis lesson we go talk about:
+For this lesson we go cover:
 
-* [Camera sensors](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Capture image wit IoT device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Publish your image classifier](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Classify images from your IoT device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Improve di model](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Camera sensors](#camera-sensors)
+* [Capture image with IoT device](#capture-an-image-using-an-iot-device)
+* [Publish your image classifier](#publish-your-image-classifier)
+* [Classify images from your IoT device](#classify-images-from-your-iot-device)
+* [Improve the model](#Improve-the-model)
 
 ## Camera sensors
 
-Camera sensors na cameras wey you fit connect to your IoT device. Dem fit take still images or capture streaming video. Some go return raw image data, others go compress di image data into image file like JPEG or PNG. Normally, di cameras wey dey work wit IoT devices dey small and get lower resolution compared to wetin you dey used to, but you fit get high resolution cameras wey go match di top-end phones. You fit get different types of lenses, multiple camera setups, infra-red thermal cameras, or UV cameras.
+As the name show, camera sensors na cameras wey you fit connect to your IoT device. Dem fit take still images, or capture video wey dey stream. Some go return raw image data, while others go compress the image data enter image file like JPEG or PNG. Usually, cameras wey dey work with IoT devices dey much smaller and get lower resolution pass wetin you fit don use before, but you fit get high-resolution cameras wey fit match top-end phones. You fit get all kinds of interchangeable lenses, different camera setups, infra-red thermal cameras, or UV cameras.
 
-![Di light from scene dey pass through lens and e dey focus on CMOS sensor](../../../../../translated_images/cmos-sensor.75f9cd74decb137149a4c9ea825251a4549497d67c0ae2776159e6102bb53aa9.pcm.png)
+![Light from one scene dey pass through lens and focus on CMOS sensor](../../../../../translated_images/pcm/cmos-sensor.75f9cd74decb1371.webp)
 
-Most camera sensors dey use image sensors wey each pixel na photodiode. Lens dey focus di image onto di image sensor, and thousands or millions of photodiodes dey detect di light wey dey fall on each one, and dem dey record am as pixel data.
+Most camera sensors dey use image sensors wey each pixel na photodiode. Lens dey focus the image onto the image sensor, and thousands or millions of photodiodes dey detect the light wey fall on each one, and record am as pixel data.
 
-> 💁 Lenses dey turn image upside down, di camera sensor go then flip di image back to di correct way. Na di same thing dey happen for your eyes - wetin you dey see dey detect upside down for di back of your eye, but your brain dey correct am.
+> 💁 Lenses dey turn images upside down, then the camera sensor dey flip the image back the correct way. Na so e be for your eyes too - wetin you dey see dey detected upside down for the back of your eye, and your brain dey correct am.
 
-> 🎓 Di image sensor dey known as Active-Pixel Sensor (APS), and di most popular type of APS na complementary metal-oxide semiconductor sensor, or CMOS. You fit don hear di term CMOS sensor for camera sensors.
+> 🎓 Dem dey call the image sensor Active-Pixel Sensor (APS), and the most popular kind of APS na complementary metal-oxide semiconductor sensor, or CMOS. You fit don hear dem use the term CMOS sensor for camera sensors.
 
-Camera sensors na digital sensors, dem dey send image data as digital data, usually wit di help of library wey dey provide di communication. Cameras dey connect using protocols like SPI to allow dem send plenty data - images big pass single numbers from sensor like temperature sensor.
+Camera sensors na digital sensors; dem dey send image data as digital data, usually with help from library wey dey provide the communication. Cameras dey connect with protocols like SPI so dem fit send plenty data - images big pass single numbers from sensor like temperature sensor by far.
 
-✅ Wetin be di limitations wey dey around image size for IoT devices? Think about di constraints especially for microcontroller hardware.
+✅ Wetin be the limits wey dey affect image size for IoT devices? Think about the limits, especially for microcontroller hardware.
 
-## Capture image wit IoT device
+## Capture image with IoT device
 
-You fit use your IoT device to capture image wey dem go classify.
+You fit use your IoT device capture image make dem classify am.
 
-### Task - capture image wit IoT device
+### Task - capture image with IoT device
 
-Follow di correct guide to capture image wit your IoT device:
+Follow the guide wey concern your device to capture image with your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-camera.md)
 * [Single-board computer - Raspberry Pi](pi-camera.md)
@@ -52,106 +52,106 @@ Follow di correct guide to capture image wit your IoT device:
 
 ## Publish your image classifier
 
-You don train your image classifier for di last lesson. Before you fit use am from your IoT device, you go need to publish di model.
+You train your image classifier for the last lesson. Before you fit use am from your IoT device, you need publish the model.
 
 ### Model iterations
 
-When your model dey train for di last lesson, you fit notice say di **Performance** tab dey show iterations for di side. When you first train di model, you go see *Iteration 1* for training. When you improve di model using di prediction images, you go see *Iteration 2* for training.
+When your model dey train for the last lesson, you fit don notice say the **Performance** tab dey show iterations for one side. When you first train the model, you for don see *Iteration 1* as e dey train. When you improve the model with the prediction images, you for don see *Iteration 2* as e dey train.
 
-Every time you train di model, you go get new iteration. Dis na way to track di different versions of your model wey dem train on different data sets. When you do **Quick Test**, you go see drop-down wey you fit use to select di iteration, so you fit compare di results across multiple iterations.
+Every time you train the model, you go get new iteration. Na one way to keep track of the different versions of your model wey you train with different datasets. When you do **Quick Test**, you go see dropdown wey you fit use choose the iteration, so you fit compare the results for different iterations.
 
-When you dey happy wit one iteration, you fit publish am to make am available to use from external applications. Dis way, you fit get published version wey your devices dey use, then work on new version over multiple iterations, then publish am once you dey happy wit am.
+When you don satisfied with one iteration, you fit publish am make external applications fit use am. This way, your devices fit dey use one published version, while you dey work on new version across different iterations, then publish am when you don satisfied with am.
 
-### Task - publish iteration
+### Task - publish one iteration
 
-Iterations dey published from di Custom Vision portal.
+Dem dey publish iterations from the Custom Vision portal.
 
-1. Open di Custom Vision portal for [CustomVision.ai](https://customvision.ai) and sign in if you never open am before. Then open your `fruit-quality-detector` project.
+1. Open the Custom Vision portal for [CustomVision.ai](https://customvision.ai) and sign in if e no dey open already. Then open your `fruit-quality-detector` project.
 
-1. Select di **Performance** tab from di options for di top.
+1. Choose the **Performance** tab from the options for top
 
-1. Select di latest iteration from di *Iterations* list for di side.
+1. Choose the newest iteration from the *Iterations* list for one side
 
-1. Select di **Publish** button for di iteration.
+1. Choose the **Publish** button for the iteration
 
-    ![Di publish button](../../../../../translated_images/custom-vision-publish-button.b7174e1977b0c33b8b72d4e5b1326c779e0af196f3849d09985ee2d7d5493a39.pcm.png)
+    ![The publish button](../../../../../translated_images/pcm/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. For di *Publish Model* dialog, set di *Prediction resource* to di `fruit-quality-detector-prediction` resource wey you create for di last lesson. Leave di name as `Iteration2`, and select di **Publish** button.
+1. For the *Publish Model* dialog, set the *Prediction resource* to the `fruit-quality-detector-prediction` resource wey you create for the last lesson. Leave the name as `Iteration2`, then choose the **Publish** button.
 
-1. Once you don publish am, select di **Prediction URL** button. Dis go show details of di prediction API, and you go need dem to call di model from your IoT device. Di lower section dey labelled *If you have an image file*, and na di details you go need. Copy di URL wey dem show wey go look like:
+1. After you publish am, choose the **Prediction URL** button. E go show details about the prediction API, and you go need dem to call the model from your IoT device. Dem label the lower section *If you get image file*, and na these details you want. Copy the URL wey e show; e go look something like:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Where `<location>` go be di location wey you use when you dey create your custom vision resource, and `<id>` go be long ID wey get letters and numbers.
+    Where `<location>` na the location wey you use when you create your custom vision resource, and `<id>` na long ID wey dem make from letters and numbers.
 
-    Also copy di *Prediction-Key* value. Dis na secure key wey you go pass when you dey call di model. Only applications wey pass dis key go fit use di model, any other applications dem go reject.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Di prediction API dialog wey dey show di URL and key](../../../../../translated_images/custom-vision-prediction-key-endpoint.30c569ffd0338864f319911f052d5e9b8c5066cb0800a26dd6f7ff5713130ad8.pcm.png)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/pcm/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ When new iteration dey published, e go get different name. How you think say you go fit change di iteration wey IoT device dey use?
+✅ When dem publish new iteration, e go get different name. How you think you fit change the iteration wey IoT device dey use?
 
 ## Classify images from your IoT device
 
-You fit now use dis connection details to call di image classifier from your IoT device.
+Now you fit use these connection details to call the image classifier from your IoT device.
 
 ### Task - classify images from your IoT device
 
-Follow di correct guide to classify images using your IoT device:
+Follow the guide wey concern your device to classify images with your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-classify-image.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-classify-image.md)
 
-## Improve di model
+## Improve the model
 
-You fit notice say di results wey you dey get when you dey use di camera wey connect to your IoT device no dey match wetin you dey expect. Di predictions no dey always accurate like di images wey you upload from your computer. Dis na because di model train on different data compared to wetin dem dey use for predictions.
+You fit notice say the results wey you get when you use camera wey connect to your IoT device no match wetin you expect. The predictions no dey always accurate like when you use images wey you upload from your computer. Na because dem train the model with different data from the one dem dey use for predictions.
 
-To get better results for image classifier, you go wan train di model wit images wey dey similar to di images wey dem dey use for predictions. If you use your phone camera to capture images for training, for example, di image quality, sharpness, and color go dey different from di camera wey connect to IoT device.
+To get the best results from image classifier, you go want train the model with images wey resemble the images dem dey use for predictions as much as possible. For example, if you use your phone camera to capture images for training, the image quality, sharpness, and colour go different from camera wey connect to IoT device.
 
-![2 banana pictures, one na low resolution wit poor lighting from IoT device, di other na high resolution wit good lighting from phone](../../../../../translated_images/banana-picture-compare.174df164dc326a42cf7fb051a7497e6113c620e91552d92ca914220305d47d9a.pcm.png)
+![Two banana pictures: one get low resolution and poor lighting from IoT device, the other get high resolution and good lighting from phone](../../../../../translated_images/pcm/banana-picture-compare.174df164dc326a42.webp)
 
-For di image above, di banana picture for left na from Raspberry Pi Camera, di one for right na di same banana for di same location wey dem take wit iPhone. You go notice di difference for quality - di iPhone picture sharp, wit brighter colors and more contrast.
+For the image wey dey above, dem take the banana picture for left with Raspberry Pi Camera, while dem take the one for right of the same banana for the same place with iPhone. You fit notice the difference for quality - the iPhone picture sharp pass, get brighter colours and more contrast.
 
-✅ Wetin else fit make di images wey IoT device capture dey give wrong predictions? Think about di environment wey IoT device dey, wetin fit affect di image wey dem dey capture?
+✅ Wetin else fit make the images wey your IoT device capture get wrong predictions? Think about the kind place wey person fit use IoT device, and wetin fit affect the image wey e capture.
 
-To improve di model, you fit retrain am using di images wey IoT device capture.
+To improve the model, you fit train am again with images wey your IoT device capture.
 
-### Task - improve di model
+### Task - improve the model
 
-1. Classify plenty images of both ripe and unripe fruit using your IoT device.
+1. Use your IoT device classify plenty images of ripe and unripe fruit.
 
-1. For di Custom Vision portal, retrain di model using di images for di *Predictions* tab.
+1. For Custom Vision portal, train the model again with the images wey dey for *Predictions* tab.
 
-    > ⚠️ You fit check [di instructions for retraining your classifier for lesson 1 if you need am](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ If you need am, you fit check [the instructions for training your classifier again for lesson 1](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. If your images dey look very different from di original ones wey dem use train, you fit delete all di original images by selecting dem for di *Training Images* tab and selecting di **Delete** button. To select image, move your cursor over am and tick go appear, select di tick to select or deselect di image.
+1. If your images look very different from the original ones dem use to train, you fit delete all the original images by selecting dem for the *Training Images* tab and selecting the **Delete** button. To select image, move your cursor over am and tick go show; select the tick to select or deselect the image.
 
-1. Train new iteration of di model and publish am using di steps above.
+1. Train new iteration of the model and publish am with the steps above.
 
-1. Update di endpoint URL for your code, and re-run di app.
+1. Update the endpoint URL for your code, then run the app again.
 
-1. Repeat dis steps until you dey happy wit di results of di predictions.
+1. Repeat these steps until you don satisfied with the prediction results.
 
 ---
 
 ## 🚀 Challenge
 
-How image resolution or lighting dey affect di prediction?
+How much image resolution or lighting dey affect prediction?
 
-Try change di resolution of di images for your device code and see if e go make difference for di quality of di images. Also try change lighting.
+Try change the image resolution for your device code and check whether e change the image quality. Try change the lighting too.
 
-If you wan create production device to sell to farms or factories, how you go make sure say e dey give consistent results all di time?
+If you wan create production device to sell to farms or factories, how you go make sure say e dey give consistent results all the time?
 
-## Post-lecture quiz
+## Quiz after class
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Quiz after class](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
 ## Review & Self Study
 
-You don train your custom vision model using di portal. Dis dey depend on having images available - and for real world, you fit no fit get training data wey match wetin di camera for your device dey capture. You fit work around dis by training directly from your device using di training API, to train model wit images wey IoT device capture.
+You train your custom vision model with the portal. This one depend on having images ready - and for the real world, you fit no get training data wey match wetin your device camera dey capture. You fit work around this by training straight from your device with the training API, to train model with images wey your IoT device capture.
 
-* Read about di training API for [using di Custom Vision SDK quick start](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+* Read about the training API for the [quick start for using the Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
 ## Assignment
 
@@ -160,6 +160,6 @@ You don train your custom vision model using di portal. Dis dey depend on having
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original docu for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

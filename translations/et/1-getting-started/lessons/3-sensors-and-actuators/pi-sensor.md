@@ -1,63 +1,63 @@
-# Ehita öölamp - Raspberry Pi
+# Ehita öölamp – Raspberry Pi
 
-Selles õppetunni osas lisate oma Raspberry Pi-le valgusanduri.
+Selles tunni osas lisad Raspberry Pi-le valgusanduri.
 
 ## Riistvara
 
-Selle õppetunni andur on **valgusandur**, mis kasutab [fotodioodi](https://wikipedia.org/wiki/Photodiode), et muundada valgus elektriliseks signaaliks. Tegemist on analooganduriga, mis saadab täisarvu väärtuse vahemikus 0 kuni 1,000, näidates suhtelist valguse hulka, mis ei vasta ühelegi standardsele mõõtühikule, nagu näiteks [lux](https://wikipedia.org/wiki/Lux).
+Selles tunnis kasutatav andur on **valgusandur** , mis kasutab [fotodioodi](https://wikipedia.org/wiki/Photodiode) valguse elektrisignaaliks teisendamiseks. See on analoogandur, mis saadab täisarvulise väärtuse vahemikus 0 kuni 1000, mis näitab valguse suhtelist hulka ega vasta ühelegi standardsele mõõtühikule, näiteks [luks](https://wikipedia.org/wiki/Lux).
 
-Valgusandur on väline Grove andur ja tuleb ühendada Raspberry Pi Grove Base hat-iga.
+Valgusandur on väline Grove'i andur ja see tuleb ühendada Raspberry Pi Grove Base HAT-iga.
 
 ### Ühenda valgusandur
 
-Grove valgusandur, mida kasutatakse valguse taseme tuvastamiseks, tuleb ühendada Raspberry Pi-ga.
+Grove'i valgusandur, mida kasutatakse valgustaseme tuvastamiseks, tuleb ühendada Raspberry Pi-ga.
 
-#### Ülesanne - ühenda valgusandur
+#### Ülesanne – ühenda valgusandur
 
-Ühenda valgusandur.
+Ühenda valgusandur
 
-![Grove valgusandur](../../../../../translated_images/et/grove-light-sensor.b8127b7c434e632d.webp)
+![Grove'i valgusandur](../../../../../translated_images/et/grove-light-sensor.b8127b7c434e632d.webp)
 
-1. Sisestage Grove kaabli üks ots valgusanduri mooduli pistikusse. Kaabel läheb sisse ainult ühel viisil.
+1. Ühenda Grove'i kaabli üks ots valgusanduri mooduli pesaga. Kaabel sobib sinna ainult ühtpidi.
 
-1. Kui Raspberry Pi on välja lülitatud, ühendage Grove kaabli teine ots analoogpistikusse, mis on märgitud **A0** Grove Base hat-il, mis on Pi külge kinnitatud. See pistik asub GPIO pin-ide kõrval, teises pesas paremalt.
+1. Kui Raspberry Pi on välja lülitatud, ühenda Grove'i kaabli teine ots analoogpesaga, mille tähis on **A0** Pi külge kinnitatud Grove Base HAT-il. See pesa on GPIO viikude kõrval asuvas pesareas paremalt teine.
 
-![Grove valgusandur ühendatud pistikuga A0](../../../../../translated_images/et/pi-light-sensor.66cc1e31fa48cd7d.webp)
+![Grove'i valgusandur ühendatuna pesaga A0](../../../../../translated_images/et/pi-light-sensor.66cc1e31fa48cd7d.webp)
 
-## Programmeeri valgusandur
+## Programmi valgusandur
 
-Seadet saab nüüd programmeerida, kasutades Grove valgusandurit.
+Nüüd saab seadme Grove'i valgusanduri abil programmeerida.
 
-### Ülesanne - programmeeri valgusandur
+### Ülesanne – programmeeri valgusandur
 
-Programmeeri seade.
+Programmi seade.
 
-1. Lülitage Pi sisse ja oodake, kuni see käivitub.
+1. Lülita Pi sisse ja oota, kuni see käivitub
 
-1. Avage öölambi projekt VS Code-is, mille te lõite selle ülesande eelmises osas, kas otse Pi peal või kasutades Remote SSH laiendust.
+1. Ava eelmises ülesandeosas loodud öölambi projekt VS Code'is, mis töötab kas otse Pi-s või on ühendatud Remote SSH laienduse abil.
 
-1. Avage `app.py` fail ja eemaldage sellest kogu kood.
+1. Ava fail `app.py` ja eemalda sealt kogu kood
 
-1. Lisage `app.py` faili järgmine kood, et importida vajalikud teegid:
+1. Lisa järgmine kood `app.py` faili vajalike teekide importimiseks:
 
     ```python
     import time
     from grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-   `import time` lause impordib `time` mooduli, mida kasutatakse hiljem selles ülesandes.
+    Lause `import time` impordib `time` mooduli, mida kasutatakse hiljem selles ülesandes.
 
-   `from grove.grove_light_sensor_v1_2 import GroveLightSensor` lause impordib `GroveLightSensor` Grove Python teekidest. See teek sisaldab koodi Grove valgusanduriga suhtlemiseks ja see paigaldati ülemaailmselt Pi seadistamise ajal.
+    The `from grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the Grove Python libraries. This library has code to interact with a Grove light sensor, and was installed globally during the Pi setup.
 
-1. Lisage järgmine kood ülaltoodud koodi järel, et luua klassi instants, mis haldab valgusandurit:
+1. Lisa ülaltoodud koodi järele järgmine kood, et luua valgusandurit haldava klassi eksemplar:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-   Rida `light_sensor = GroveLightSensor(0)` loob `GroveLightSensor` klassi instantsi, mis ühendub pin-iga **A0** - analoog Grove pin-iga, kuhu valgusandur on ühendatud.
+    Rida `light_sensor = GroveLightSensor(0)` loob `GroveLightSensor` klassi eksemplari, ühendades selle viiguga **A0** – analoogse Grove'i viiguga, millega on ühendatud valgusandur.
 
-1. Lisage lõputu tsükkel ülaltoodud koodi järel, et küsida valgusanduri väärtust ja kuvada see konsoolis:
+1. Lisa ülaltoodud koodi järele lõpmatu tsükkel, mis loeb valgusanduri väärtust ja prindib selle konsooli:
 
     ```python
     while True:
@@ -65,21 +65,21 @@ Programmeeri seade.
         print('Light level:', light)
     ```
 
-   See loeb praeguse valguse taseme skaalal 0-1,023, kasutades `light` omadust `GroveLightSensor` klassis. See omadus loeb analoogväärtuse pin-ilt. See väärtus kuvatakse seejärel konsoolis.
+    See loeb praegust valgustaset skaalal 0–1023, kasutades klassi `light` atribuuti `GroveLightSensor` . See atribuut loeb viigult analoogväärtuse. Seejärel prinditakse väärtus konsooli.
 
-1. Lisage tsükli lõppu väike ühe sekundi pikkune paus, kuna valguse taset ei ole vaja pidevalt kontrollida. Paus vähendab seadme energiatarbimist.
+1. Lisa käsu `loop` lõppu lühike, ühe sekundi pikkune paus, sest valgustaset pole vaja pidevalt kontrollida. Paus vähendab seadme energiatarvet.
 
     ```python
     time.sleep(1)
     ```
 
-1. Käivitage VS Code terminalist järgmine käsk, et oma Python rakendus käivitada:
+1. Käivita Python-rakenduse käivitamiseks VS Code'i terminalis järgmine käsk:
 
     ```sh
     python3 app.py
     ```
 
-   Valgusväärtused kuvatakse konsoolis. Katke ja avage valgusandur ning väärtused muutuvad:
+    Valgusväärtused kuvatakse konsoolis. Kata valgusandur kinni ja ava see uuesti – väärtused muutuvad:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -91,11 +91,13 @@ Programmeeri seade.
     Light level: 290
     ```
 
-> 💁 Selle koodi leiate [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) kaustast.
+> 💁 Selle koodi leiad kaustast [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) .
 
-😀 Valgusanduri lisamine teie öölambi programmi oli edukas!
+😀 Öölambi programmile anduri lisamine õnnestus!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

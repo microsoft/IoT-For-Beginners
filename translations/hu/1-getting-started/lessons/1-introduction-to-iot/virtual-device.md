@@ -1,6 +1,6 @@
-# Virtuális egykártyás számítógép
+# Virtuális egylapkás számítógép
 
-Ahelyett, hogy IoT eszközt, szenzorokat és aktuátorokat vásárolnál, a számítógépedet is használhatod IoT hardver szimulálására. A [CounterFit projekt](https://github.com/CounterFit-IoT/CounterFit) lehetővé teszi, hogy helyben futtass egy alkalmazást, amely szimulálja az IoT hardvert, például szenzorokat és aktuátorokat, és hozzáférj ezekhez a helyi Python kódból, ugyanúgy, ahogy fizikai hardverrel, például Raspberry Pi-vel dolgoznál.
+IoT-eszköz és érzékelők, valamint működtetők vásárlása helyett a számítógépeddel is szimulálhatod az IoT-hardvert. A [CounterFit projekt](https://github.com/CounterFit-IoT/CounterFit) lehetővé teszi, hogy helyben futtass egy alkalmazást, amely IoT-hardvert, például érzékelőket és működtetőket szimulál, és a helyi Python-kódból hozzáférj ezekhez. A kódot ugyanúgy írhatod meg, ahogyan Raspberry Pi esetén, valódi hardver használatával tennéd.
 
 ## Beállítás
 
@@ -10,85 +10,85 @@ A CounterFit használatához néhány ingyenes szoftvert kell telepítened a sz�
 
 Telepítsd a szükséges szoftvereket.
 
-1. Telepítsd a Python-t. A legújabb Python verzió telepítéséhez lásd a [Python letöltési oldalát](https://www.python.org/downloads/).
+1. Telepítsd a Pythont. A [Python-letöltések oldalán](https://www.python.org/downloads/) találsz útmutatót a Python legújabb verziójának telepítéséhez.
 
-1. Telepítsd a Visual Studio Code-ot (VS Code). Ez lesz az editor, amelyben a virtuális eszköz kódját Pythonban írod. A telepítési útmutatóért lásd a [VS Code dokumentációját](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Telepítsd a Visual Studio Code-ot ((VS Code)). Ezt a szerkesztőt fogod használni a virtuális eszköz Python-kódjának megírásához. A [VS Code dokumentációjában](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) találsz útmutatót a VS Code telepítéséhez.
 
-    > 💁 Szabadon használhatsz bármilyen Python IDE-t vagy editort, ha van kedvenc eszközöd, de a leckék a VS Code használatára vonatkozó utasításokat tartalmaznak.
+    > 💁 Ezekhez a leckékhez bármilyen Python IDE-t vagy szerkesztőt használhatsz, ha van előnyben részesített eszközöd, de az útmutatások a VS Code használatára épülnek.
 
-1. Telepítsd a VS Code Pylance bővítményt. Ez egy VS Code bővítmény, amely Python nyelvi támogatást nyújt. A telepítési útmutatóért lásd a [Pylance bővítmény dokumentációját](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance).
+1. Telepítsd a VS Code Pylance-bővítményét. Ez a bővítmény Python-nyelvi támogatást nyújt a VS Code-hoz. A [Pylance-bővítmény dokumentációjában](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) találsz útmutatót a bővítmény VS Code-ba történő telepítéséhez.
 
-A CounterFit alkalmazás telepítésére és konfigurálására vonatkozó utasításokat a megfelelő időben, a feladat utasításai között találod, mivel ez projektalapon kerül telepítésre.
+A CounterFit alkalmazás telepítésére és beállítására vonatkozó útmutatót a feladatleírások megfelelő részében találod, mivel az alkalmazást projektenként kell telepíteni.
 
-## Hello világ
+## Helló, világ!
 
-Hagyomány, hogy egy új programozási nyelv vagy technológia elsajátításakor egy 'Hello World' alkalmazással kezdünk - egy kis alkalmazással, amely például a `"Hello World"` szöveget jeleníti meg, hogy megbizonyosodjunk arról, hogy minden eszköz megfelelően van konfigurálva.
+Új programozási nyelv vagy technológia használatának kezdetén hagyományosan létrehoznak egy „Helló, világ!” alkalmazást – egy kis alkalmazást, amely például a következő szöveget jeleníti meg `"Hello World"` annak ellenőrzésére, hogy minden eszköz megfelelően van-e beállítva.
 
-A virtuális IoT hardverhez készült Hello World alkalmazás biztosítja, hogy a Python és a Visual Studio Code helyesen legyen telepítve. Emellett csatlakozik a CounterFit-hez a virtuális IoT szenzorok és aktuátorok számára. Nem használ semmilyen hardvert, csak csatlakozik, hogy bizonyítsa, minden működik.
+A virtuális IoT-hardverhez készített „Helló, világ!” alkalmazás ellenőrzi, hogy a Python és a Visual Studio Code megfelelően van-e telepítve. Emellett csatlakozik a CounterFithez a virtuális IoT-érzékelők és -működtetők használatához. Nem használ hardvert, csak csatlakozik, hogy igazolja, minden működik.
 
-Ez az alkalmazás egy `nightlight` nevű mappában lesz, és később, a feladat további részeiben újra felhasználásra kerül a nightlight alkalmazás építéséhez.
+Az alkalmazás egy ilyen nevű mappában lesz `nightlight`, és a feladat későbbi részeiben más kóddal újra felhasználjuk az éjjeli lámpa alkalmazás elkészítéséhez.
 
-### Python virtuális környezet konfigurálása
+### Python virtuális környezet beállítása
 
-A Python egyik erőteljes funkciója a [Pip csomagok](https://pypi.org) telepítésének lehetősége - ezek olyan kódcsomagok, amelyeket mások írtak és publikáltak az interneten. Egy Pip csomagot egyetlen paranccsal telepíthetsz a számítógépedre, majd használhatod azt a kódodban. A CounterFit-hez való kommunikációhoz egy csomagot fogsz telepíteni Pip segítségével.
+A Python egyik hatékony funkciója, hogy lehetővé teszi [Pip-csomagok](https://pypi.org) telepítését – ezek mások által írt és az interneten közzétett kódcsomagok. Egyetlen paranccsal telepíthetsz Pip-csomagot a számítógépedre, majd használhatod a kódodban. A Pip segítségével telepítesz majd egy csomagot a CounterFittel való kommunikációhoz.
 
-Alapértelmezés szerint, amikor telepítesz egy csomagot, az mindenhol elérhető a számítógépeden, ami problémákat okozhat a csomagverziókkal - például egy alkalmazás egy csomag egyik verziójától függ, amely megszakad, ha egy másik alkalmazáshoz új verziót telepítesz. Ennek a problémának a megoldására használhatsz egy [Python virtuális környezetet](https://docs.python.org/3/library/venv.html), amely lényegében egy Python másolat egy dedikált mappában, és amikor Pip csomagokat telepítesz, azok csak abba a mappába kerülnek telepítésre.
+Alapértelmezés szerint a telepített csomag a számítógéped minden részéről elérhető, ami problémákhoz vezethet a csomagverziókkal – például egy alkalmazás egy olyan verziótól függ, amely egy másik alkalmazáshoz telepített újabb verzió miatt már nem működik. A probléma elkerüléséhez használhatsz egy [Python virtuális környezetet](https://docs.python.org/3/library/venv.html), amely lényegében a Python egy külön mappában található példánya; a telepített Pip-csomagok csak ebbe a mappába kerülnek.
 
-> 💁 Ha Raspberry Pi-t használsz, akkor nem állítottál be virtuális környezetet azon az eszközön a Pip csomagok kezelésére, hanem globális csomagokat használsz, mivel a Grove csomagok globálisan kerülnek telepítésre a telepítő szkript által.
+> 💁 Ha Raspberry Pi-t használsz, akkor azon nem állítottál be virtuális környezetet a Pip-csomagok kezeléséhez, hanem globális csomagokat használsz, mivel a Grove-csomagokat a telepítőszkript globálisan telepíti.
 
-#### Feladat - Python virtuális környezet konfigurálása
+#### Feladat – Python virtuális környezet beállítása
 
-Konfiguráld a Python virtuális környezetet, és telepítsd a CounterFit-hez szükséges Pip csomagokat.
+Állíts be egy Python virtuális környezetet, és telepítsd a CounterFithez szükséges Pip-csomagokat.
 
-1. A terminálodban vagy parancssorodban futtasd a következő parancsokat egy általad választott helyen, hogy létrehozz és navigálj egy új könyvtárba:
+1. A terminálban vagy parancssorban futtasd a következőt egy általad választott helyen egy új könyvtár létrehozásához és megnyitásához:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Most futtasd a következőt, hogy létrehozz egy virtuális környezetet a `.venv` mappában:
+1. Ezután futtasd a következőt egy virtuális környezet létrehozásához a `.venv` mappában
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Kifejezetten a `python3`-at kell hívnod a virtuális környezet létrehozásához, arra az esetre, ha Python 2 is telepítve van a Python 3 mellett (a legújabb verzió). Ha Python 2 telepítve van, akkor a `python` hívása Python 2-t fog használni Python 3 helyett.
+    > 💁 Kifejezetten a következőt kell meghívnod `python3` a virtuális környezet létrehozásához, arra az esetre, ha a Python 3 mellett a Python 2 is telepítve van ((a legújabb verzió)). Ha a Python 2 telepítve van, akkor a következő meghívásával `python` a Python 3 helyett a Python 2 fog elindulni
 
 1. Aktiváld a virtuális környezetet:
 
     * Windows esetén:
-        * Ha a Command Promptot vagy a Windows Terminalon keresztül a Command Promptot használod, futtasd:
+        * Ha a Parancssort vagy a Windows Terminalban megnyitott Parancssort használod, futtasd a következőt:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Ha PowerShellt használsz, futtasd:
+        * Ha PowerShellt használsz, futtasd a következőt:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Ha hibaüzenetet kapsz arról, hogy a szkriptek futtatása le van tiltva ezen a rendszeren, engedélyezned kell a szkriptek futtatását egy megfelelő végrehajtási szabályzat beállításával. Ezt úgy teheted meg, hogy rendszergazdaként indítod el a PowerShellt, majd futtatod a következő parancsot:
+            > Ha azt a hibát kapod, hogy a szkriptek futtatása le van tiltva ezen a rendszeren, engedélyezned kell a szkriptek futtatását egy megfelelő végrehajtási házirend beállításával. Ehhez rendszergazdaként indítsd el a PowerShellt, majd futtasd a következő parancsot:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Nyomj `Y`-t a megerősítéshez. Ezután indítsd újra a PowerShellt, és próbáld újra.
+            Írd be ezt: `Y` amikor a rendszer megerősítést kér. Ezután indítsd újra a PowerShellt, és próbáld meg ismét.
 
-            Ha szükséges, később visszaállíthatod ezt a végrehajtási szabályzatot. Erről többet olvashatsz a [Microsoft Docs végrehajtási szabályzatok oldalán](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * macOS vagy Linux esetén futtasd:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Ezeket a parancsokat ugyanabból a helyről kell futtatnod, ahol a virtuális környezet létrehozására vonatkozó parancsot futtattad. Soha nem kell belépned a `.venv` mappába, mindig az aktiváló parancsot és a csomagok telepítésére vagy kód futtatására vonatkozó parancsokat kell futtatnod abból a mappából, ahol a virtuális környezetet létrehoztad.
+    > 💁 Ezeket a parancsokat ugyanonnan kell futtatnod, ahonnan a virtuális környezet létrehozására szolgáló parancsot is futtattad. Soha nem kell belépned a `.venv` mappába; mindig abból a mappából futtasd az aktiváló parancsot, a csomagtelepítő parancsokat és a kódot, amelyben a virtuális környezetet létrehoztad.
 
-1. Miután a virtuális környezet aktiválva lett, az alapértelmezett `python` parancs azt a Python verziót fogja futtatni, amelyet a virtuális környezet létrehozásához használtál. Futtasd a következőt a verzió lekéréséhez:
+1. A virtuális környezet aktiválása után az alapértelmezett `python` parancs a virtuális környezet létrehozásához használt Python-verziót fogja futtatni. A verzió megjelenítéséhez futtasd a következőt:
 
     ```sh
     python --version
@@ -101,9 +101,9 @@ Konfiguráld a Python virtuális környezetet, és telepítsd a CounterFit-hez s
     Python 3.9.1
     ```
 
-    > 💁 A Python verziód eltérő lehet - amíg 3.6 vagy magasabb verziójú, minden rendben. Ha nem, töröld ezt a mappát, telepíts egy újabb Python verziót, és próbáld újra.
+    > 💁 A Python verziód eltérő lehet – amíg a 3.6-os vagy újabb verziót használod, minden rendben. Ha nem, töröld ezt a mappát, telepítsd a Python újabb verzióját, majd próbáld újra.
 
-1. Futtasd a következő parancsokat a CounterFit-hez szükséges Pip csomagok telepítéséhez. Ezek a csomagok tartalmazzák a fő CounterFit alkalmazást, valamint Grove hardverhez való shimeket. Ezek a shimek lehetővé teszik, hogy úgy írj kódot, mintha fizikai szenzorokat és aktuátorokat programoznál a Grove ökoszisztémából, de virtuális IoT eszközökhöz csatlakozva.
+1. Futtasd a következő parancsokat a CounterFithez szükséges Pip-csomagok telepítéséhez. Ezek a csomagok tartalmazzák a CounterFit fő alkalmazását, valamint a Grove-hardverhez szükséges helyettesítő modulokat. Ezekkel úgy írhatod meg a kódot, mintha a Grove ökoszisztéma valódi érzékelőit és működtetőit programoznád, miközben azok virtuális IoT-eszközökhöz csatlakoznak.
 
     ```sh
     pip install CounterFit
@@ -111,25 +111,25 @@ Konfiguráld a Python virtuális környezetet, és telepítsd a CounterFit-hez s
     pip install counterfit-shims-grove
     ```
 
-    Ezek a pip csomagok csak a virtuális környezetben lesznek telepítve, és azon kívül nem lesznek elérhetők.
+    Ezek a Pip-csomagok csak a virtuális környezetbe települnek, azon kívül nem lesznek elérhetők.
 
-### Írd meg a kódot
+### A kód megírása
 
-Miután a Python virtuális környezet készen áll, megírhatod a 'Hello World' alkalmazás kódját.
+Amint elkészült a Python virtuális környezet, megírhatod a „Helló, világ!” alkalmazás kódját
 
-#### Feladat - írd meg a kódot
+#### Feladat – a kód megírása
 
-Hozz létre egy Python alkalmazást, amely kiírja a `"Hello World"` szöveget a konzolra.
+Hozz létre egy Python-alkalmazást, amely kiírja a `"Hello World"` szöveget a konzolra.
 
-1. A terminálodban vagy parancssorodban futtasd a következőt a virtuális környezeten belül, hogy létrehozz egy `app.py` nevű Python fájlt:
+1. A terminálban vagy parancssorban futtasd a következőt a virtuális környezetben egy ilyen nevű Python-fájl létrehozásához: `app.py`:
 
-    * Windows esetén futtasd:
+    * Windows esetén futtasd ezt:
 
         ```cmd
         type nul > app.py
         ```
 
-    * macOS vagy Linux esetén futtasd:
+    * macOS vagy Linux esetén futtasd ezt:
 
         ```cmd
         touch app.py
@@ -141,96 +141,98 @@ Hozz létre egy Python alkalmazást, amely kiírja a `"Hello World"` szöveget a
     code .
     ```
 
-    > 💁 Ha a terminálod `command not found` üzenetet ad vissza macOS-en, az azt jelenti, hogy a VS Code nincs hozzáadva a PATH-hoz. A VS Code-ot hozzáadhatod a PATH-hoz a [VS Code dokumentációjának Parancssorból indítás szakaszában](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) található utasítások követésével, majd futtasd a parancsot utána. A VS Code alapértelmezés szerint hozzáadódik a PATH-hoz Windows és Linux rendszeren.
+    > 💁 Ha a terminál a következőt adja vissza: `command not found` macOS rendszeren, az azt jelenti, hogy a VS Code még nincs hozzáadva a PATH-hoz. A VS Code-ot a PATH-hoz adhatod a [VS Code dokumentációjának parancssorból történő indítással foglalkozó részében](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) található útmutatót követve, majd futtasd újra a parancsot. Windows és Linux rendszeren a VS Code alapértelmezés szerint hozzáadódik a PATH-hoz.
 
-1. Amikor a VS Code elindul, aktiválja a Python virtuális környezetet. A kiválasztott virtuális környezet megjelenik az alsó állapotsávban:
+1. A VS Code elindításakor aktiválja a Python virtuális környezetet. A kiválasztott virtuális környezet az alsó állapotsorban jelenik meg:
 
-    ![VS Code a kiválasztott virtuális környezettel](../../../../../translated_images/hu/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![A kiválasztott virtuális környezet a VS Code-ban](../../../../../translated_images/hu/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Ha a VS Code terminál már fut, amikor a VS Code elindul, akkor nem lesz aktiválva benne a virtuális környezet. A legegyszerűbb megoldás az, ha bezárod a terminált a **Kill the active terminal instance** gombbal:
+1. Ha a VS Code terminálja már fut a VS Code indításakor, abban nem lesz aktiválva a virtuális környezet. A legegyszerűbb megoldás a terminál bezárása a **Az aktív terminálpéldány bezárása** gombbal:
 
-    ![VS Code Kill the active terminal instance gomb](../../../../../translated_images/hu/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![A VS Code „Az aktív terminálpéldány bezárása” gombja](../../../../../translated_images/hu/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Megállapíthatod, hogy a terminálban aktiválva van-e a virtuális környezet, ha a terminál promptjának előtagja a virtuális környezet neve. Például lehet:
+    A terminál parancssorában megjelenő előtagból állapíthatod meg, hogy aktiválva van-e benne a virtuális környezet: a virtuális környezet neve előtagként jelenik meg. Például:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Ha nincs `.venv` előtag a prompton, akkor a virtuális környezet nincs aktiválva a terminálban.
+    Ha a parancssorban nincs előtagként `.venv` , akkor a virtuális környezet nincs aktiválva a terminálban.
 
-1. Indíts egy új VS Code terminált a *Terminal -> New Terminal* menüpont kiválasztásával, vagy a `` CTRL+` `` billentyűkombinációval. Az új terminál betölti a virtuális környezetet, és az aktiválásra vonatkozó hívás megjelenik a terminálban. A prompton is megjelenik a virtuális környezet neve (`.venv`):
+1. Indíts új VS Code-terminált a *Terminál –> Új terminál menüpont kiválasztásával vagy a `` CTRL+` ``billentyűkombináció lenyomásával. Az új terminál betölti a virtuális környezetet, és az aktiválására szolgáló parancs megjelenik a terminálban. A parancssorban is látható lesz a virtuális környezet neve (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Nyisd meg az `app.py` fájlt a VS Code explorerből, és add hozzá a következő kódot:
+1. Nyisd meg a `app.py` fájlt a VS Code Intézőjében, és add hozzá a következő kódot:
 
     ```python
     print('Hello World!')
     ```
 
-    A `print` függvény kiírja a konzolra azt, amit átadnak neki.
+    A `print` függvény kiírja a konzolra, amit átadnak neki.
 
-1. A VS Code terminálból futtasd a következőt a Python alkalmazás futtatásához:
+1. A Python-alkalmazás futtatásához futtasd a következőt a VS Code termináljából:
 
     ```sh
     python app.py
     ```
 
-    A kimenetben a következő lesz:
+    A kimenetben a következő jelenik meg:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 A 'Hello World' programod sikeres volt!
+😀 Sikeresen futtattad a „Helló, világ!” programot!
 
-### Csatlakoztasd a 'hardvert'
+### Csatlakozás a „hardverhez”
 
-Második 'Hello World' lépésként futtatni fogod a CounterFit alkalmazást, és csatlakoztatod hozzá a kódodat. Ez a virtuális megfelelője annak, hogy IoT hardvert csatlakoztatsz egy fejlesztői készlethez.
+A második „Helló, világ!” lépésként futtatni fogod a CounterFit alkalmazást, és csatlakoztatod hozzá a kódodat. Ez annak virtuális megfelelője, mintha IoT-hardvert csatlakoztatnál egy fejlesztőkészlethez.
 
-#### Feladat - csatlakoztasd a 'hardvert'
+#### Feladat – csatlakozás a „hardverhez”
 
-1. A VS Code terminálból indítsd el a CounterFit alkalmazást a következő paranccsal:
+1. Indítsd el a CounterFit alkalmazást a VS Code termináljából a következő paranccsal:
 
     ```sh
     counterfit
     ```
 
-    Az alkalmazás elindul, és megnyílik a webböngésződben:
+    Az alkalmazás elindul, és megnyílik a böngésződben:
 
-    ![A Counter Fit alkalmazás futása böngészőben](../../../../../translated_images/hu/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/hu/counterfit-first-run.433326358b669b31.webp)
 
-    *Disconnected* állapotban lesz, a jobb felső sarokban lévő LED ki lesz kapcsolva.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Add hozzá a következő kódot az `app.py` fájl tetejéhez:
+1. Add hozzá a következő kódot a fájl elejéhez `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Ez a kód importálja a `CounterFitConnection` osztályt a `counterfit_connection` modulból, amely a korábban telepített `counterfit-connection` pip csomagból származik. Ezután inicializál egy kapcsolatot a CounterFit alkalmazáshoz, amely a `127.0.0.1` címen fut, ami egy IP-cím, amelyet mindig használhatsz a helyi számítógéped eléréséhez (*localhost* néven is ismert), az 5000-es porton.
+    Ez a kód importálja a `CounterFitConnection` osztályt a `counterfit_connection` modulból, amely az előzőleg telepített `counterfit-connection` Pip-csomagból származik. Ezután kapcsolatot létesít a CounterFit alkalmazással, amely a következő címen fut `127.0.0.1`, amely egy olyan IP-cím, amellyel mindig elérheted a helyi számítógépedet (gyakran így is nevezik: *localhost*), az 5000-es porton.
 
-    > 💁 Ha más alkalmazások futnak az 5000-es porton, ezt megváltoztathatod a kódban a port frissítésével, és a CounterFit futtatásával `CounterFit --port <port_number>` paranccsal, ahol `<port_number>` helyére az általad használni kívánt portot írod.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Új VS Code terminált kell indítanod a **Create a new integrated terminal** gombbal. Ez azért szükséges, mert a CounterFit alkalmazás a jelenlegi terminálban fut.
+1. Új VS Code-terminált kell indítanod a **Új integrált terminál létrehozása** gomb kiválasztásával. Erre azért van szükség, mert a CounterFit alkalmazás az aktuális terminálban fut.
 
-    ![VS Code Create a new integrated terminal gomb](../../../../../translated_images/hu/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![A VS Code „Új integrált terminál létrehozása” gombja](../../../../../translated_images/hu/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. Ebben az új terminálban futtasd az `app.py` fájlt, ahogy korábban. A CounterFit állapota **Connected**-re változik, és a LED világítani fog.
+1. Ebben az új terminálban futtasd a `app.py` fájlt az előzőekhez hasonlóan. A CounterFit állapota a következőre változik: **Csatlakoztatva** és a LED világítani kezd.
 
-    ![Counter Fit csatlakoztatva](../../../../../translated_images/hu/counterfit-connected.ed30b46d8f79b092.webp)
+    ![A Counter Fit csatlakoztatott állapotban](../../../../../translated_images/hu/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Ezt a kódot megtalálod a [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) mappában.
+> 💁 Ezt a kódot a következő mappában találod: [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 A hardverhez való csatlakozásod sikeres volt!
+😀 Sikeresen csatlakoztál a hardverhez!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

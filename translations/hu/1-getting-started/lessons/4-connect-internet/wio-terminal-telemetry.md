@@ -1,50 +1,50 @@
-# Vezéreld az éjszakai fényedet az interneten keresztül - Wio Terminal
+# Az éjjeli lámpa vezérlése az interneten keresztül – Wio Terminal
 
-Ebben a leckében a Wio Terminal fényerősségi adatait fogod elküldeni az MQTT brokerhez.
+A lecke ezen részében fényerősségi telemetriaadatokat küldesz a Wio Terminalról az MQTT-brókernek.
 
-## Telepítsd a JSON Arduino könyvtárakat
+## A JSON Arduino-könyvtárak telepítése
 
-Az MQTT-n keresztüli üzenetküldés egyik népszerű módja a JSON használata. Van egy Arduino könyvtár a JSON-hoz, amely megkönnyíti a JSON dokumentumok olvasását és írását.
+Az MQTT-n keresztüli üzenetküldés egyik népszerű módja a JSON használata. A JSON-hoz készült Arduino-könyvtár megkönnyíti a JSON-dokumentumok olvasását és írását.
 
 ### Feladat
 
-Telepítsd az Arduino JSON könyvtárat.
+Telepítsd az Arduino JSON-könyvtárat.
 
-1. Nyisd meg a nightlight projektet a VS Code-ban.
+1. Nyisd meg az éjjeli lámpa projektet a VS Code-ban.
 
-1. Add hozzá a következő sort a `lib_deps` listához a `platformio.ini` fájlban:
+1. Add hozzá a következő sort a `lib_deps` listájához a `platformio.ini` fájlban:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Ez importálja az [ArduinoJson](https://arduinojson.org) könyvtárat, amely egy Arduino JSON könyvtár.
+    Ez importálja az [ArduinoJson](https://arduinojson.org)Arduino JSON-könyvtárat.
 
-## Telemetria küldése
+## Telemetria közzététele
 
-A következő lépés egy JSON dokumentum létrehozása a telemetria adatokkal, majd ezek elküldése az MQTT brokerhez.
+A következő lépés egy telemetriaadatokat tartalmazó JSON-dokumentum létrehozása és elküldése az MQTT-brókernek.
 
-### Feladat - telemetria küldése
+### Feladat – telemetria közzététele
 
-Küldj telemetria adatokat az MQTT brokerhez.
+Tegyél közzé telemetriaadatokat az MQTT-brókernek.
 
-1. Add hozzá a következő kódot a `config.h` fájl aljára, hogy meghatározd a telemetria témájának nevét az MQTT broker számára:
+1. Add hozzá a következő kódot a `config.h` fájl végéhez, hogy meghatározd az MQTT-bróker telemetriatémájának nevét:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    A `CLIENT_TELEMETRY_TOPIC` az a téma, amelyre az eszköz a fényerősségi adatokat fogja küldeni.
+    A `CLIENT_TELEMETRY_TOPIC` az a téma, amelyre az eszköz közzéteszi a fényerősségi adatokat.
 
-1. Nyisd meg a `main.cpp` fájlt.
+1. Nyisd meg a `main.cpp` fájlt
 
-1. Add hozzá a következő `#include` direktívát a fájl tetejére:
+1. Add hozzá a következő `#include` direktívát a fájl elejéhez:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Add hozzá a következő kódot a `loop` függvénybe, közvetlenül a `delay` előtt:
+1. Add hozzá a következő kódot a `loop` függvénybe, közvetlenül a `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Küldj telemetria adatokat az MQTT brokerhez.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Ez a kód beolvassa a fényerősséget, és létrehoz egy JSON dokumentumot az ArduinoJson segítségével, amely tartalmazza ezt az értéket. Ezután a dokumentumot sztringgé alakítja, és elküldi az MQTT kliens által a telemetria MQTT témára.
+    Ez a kód beolvassa a fényerősségi értéket, majd az ArduinoJson segítségével létrehoz egy JSON-dokumentumot, amely ezt az értéket tartalmazza. Ezután karakterlánccá alakítja, és az MQTT-kliens közzéteszi a telemetria MQTT-témáján.
 
-1. Töltsd fel a kódot a Wio Terminal eszközödre, és használd a Serial Monitor-t, hogy lásd, hogyan küldi el az eszköz a fényerősségi adatokat az MQTT brokerhez.
+1. Töltsd fel a kódot a Wio Terminalra, majd a Soros monitorral ellenőrizd, hogy a fényerősségi adatok elküldődnek-e az MQTT-brókernek.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Küldj telemetria adatokat az MQTT brokerhez.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) mappában.
+> 💁 Ezt a kódot itt találod: [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) mappában.
 
-😀 Sikeresen elküldted a telemetria adatokat az eszközödről.
+😀 Sikeresen küldtél telemetriaadatokat az eszközödről.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

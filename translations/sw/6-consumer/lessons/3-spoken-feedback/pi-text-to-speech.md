@@ -1,18 +1,18 @@
-# Maandishi hadi Sauti - Raspberry Pi
+# Maandishi hadi matamshi - Raspberry Pi
 
-Katika sehemu hii ya somo, utaandika msimbo wa kubadilisha maandishi kuwa sauti kwa kutumia huduma ya sauti.
+Katika sehemu hii ya somo, utaandika msimbo wa kubadilisha maandishi kuwa matamshi kwa kutumia huduma ya matamshi.
 
-## Badilisha maandishi kuwa sauti kwa kutumia huduma ya sauti
+## Badilisha maandishi kuwa matamshi kwa kutumia huduma ya matamshi
 
-Maandishi yanaweza kutumwa kwa huduma ya sauti kupitia REST API ili kupata sauti kama faili ya sauti ambayo inaweza kuchezwa kwenye kifaa chako cha IoT. Unapoomba sauti, unahitaji kutoa sauti ya kutumia kwani sauti inaweza kuzalishwa kwa kutumia sauti mbalimbali.
+Maandishi yanaweza kutumwa kwa huduma ya matamshi kupitia REST API ili kupata sauti kama faili inayoweza kuchezwa kwenye kifaa chako cha IoT. Unapoomba matamshi, unahitaji kubainisha sauti ya kutumia, kwa kuwa matamshi yanaweza kuzalishwa kwa sauti mbalimbali.
 
-Kila lugha inaunga mkono sauti mbalimbali, na unaweza kufanya ombi la REST dhidi ya huduma ya sauti ili kupata orodha ya sauti zinazoungwa mkono kwa kila lugha.
+Kila lugha ina sauti mbalimbali zinazoweza kutumika, na unaweza kutuma ombi la REST kwa huduma ya matamshi ili kupata orodha ya sauti zinazotumika kwa kila lugha.
 
 ### Kazi - pata sauti
 
-1. Fungua mradi wa `smart-timer` kwenye VS Code.
+1. Fungua `smart-timer` mradi katika VS Code.
 
-1. Ongeza msimbo ufuatao juu ya kazi ya `say` ili kuomba orodha ya sauti kwa lugha:
+1. Ongeza msimbo ufuatao juu ya `say` function ili kuomba orodha ya sauti za lugha:
 
     ```python
     def get_voice():
@@ -32,33 +32,33 @@ Kila lugha inaunga mkono sauti mbalimbali, na unaweza kufanya ombi la REST dhidi
     print(f'Using voice {voice}')
     ```
 
-    Msimbo huu hufafanua kazi inayoitwa `get_voice` inayotumia huduma ya sauti kupata orodha ya sauti. Kisha inatafuta sauti ya kwanza inayolingana na lugha inayotumika.
+    Msimbo huu unafafanua function inayoitwa `get_voice` ambayo hutumia huduma ya matamshi kupata orodha ya sauti. Kisha hupata sauti ya kwanza inayolingana na lugha inayotumika.
 
-    Kazi hii inaitwa ili kuhifadhi sauti ya kwanza, na jina la sauti linaonyeshwa kwenye console. Sauti hii inaweza kuombwa mara moja na thamani hiyo kutumika kwa kila ombi la kubadilisha maandishi kuwa sauti.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 Unaweza kupata orodha kamili ya sauti zinazoungwa mkono kutoka kwa [Nyaraka za msaada wa lugha na sauti kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Ikiwa unataka kutumia sauti maalum, basi unaweza kuondoa kazi hii na kuweka jina la sauti moja kwa moja kutoka kwenye nyaraka hizi. Kwa mfano:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
     > ```
 
-### Kazi - badilisha maandishi kuwa sauti
+### Kazi - badilisha maandishi kuwa matamshi
 
-1. Chini ya hii, fafanua thamani ya kudumu kwa muundo wa sauti utakaopatikana kutoka kwa huduma za sauti. Unapoomba sauti, unaweza kuifanya katika miundo mbalimbali.
+1. Hapa chini, fafanua constant ya umbizo la sauti litakalopatikana kutoka kwa huduma za matamshi. Unapoomba sauti, unaweza kuchagua kati ya umbizo mbalimbali.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    Muundo unaoweza kutumia unategemea vifaa vyako. Ikiwa unapata makosa ya `Invalid sample rate` unapoendesha sauti, badilisha hii kwa thamani nyingine. Unaweza kupata orodha ya thamani zinazoungwa mkono kwenye [Nyaraka za REST API za maandishi hadi sauti kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Utahitaji kutumia sauti ya muundo wa `riff`, na thamani za kujaribu ni `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` na `riff-48khz-16bit-mono-pcm`.
+    Umbizo unaloweza kutumia hutegemea maunzi yako. Ukipata `Invalid sample rate` makosa wakati wa kucheza sauti, badilisha thamani hii iwe nyingine. Unaweza kupata orodha ya thamani zinazotumika katika [Nyaraka za REST API ya maandishi hadi matamshi kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Utahitaji kutumia `riff` umbizo la sauti, na thamani za kujaribu ni `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` na `riff-48khz-16bit-mono-pcm`.
 
-1. Chini ya hii, tangaza kazi inayoitwa `get_speech` ambayo itabadilisha maandishi kuwa sauti kwa kutumia REST API ya huduma ya sauti:
+1. Hapa chini, tangaza function inayoitwa `get_speech` itakayobadilisha maandishi kuwa matamshi kwa kutumia REST API ya huduma ya matamshi:
 
     ```python
     def get_speech(text):
     ```
 
-1. Katika kazi ya `get_speech`, fafanua URL ya kupiga simu na vichwa vya habari vya kupitisha:
+1. Katika `get_speech` function, fafanua URL ya kupiga na vichwa vya ombi vya kutuma:
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,9 +70,9 @@ Kila lugha inaunga mkono sauti mbalimbali, na unaweza kufanya ombi la REST dhidi
         }
     ```
 
-    Hii inaweka vichwa vya habari kutumia tokeni ya ufikiaji iliyotengenezwa, kuweka maudhui kuwa SSML na kufafanua muundo wa sauti unaohitajika.
+    Hii huweka vichwa vya ombi ili kutumia tokeni ya ufikiaji iliyozalishwa, huweka maudhui kuwa SSML na kufafanua umbizo la sauti linalohitajika.
 
-1. Chini ya hii, fafanua SSML ya kutuma kwa REST API:
+1. Hapa chini, fafanua SSML ya kutuma kwa REST API:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,9 +82,9 @@ Kila lugha inaunga mkono sauti mbalimbali, na unaweza kufanya ombi la REST dhidi
     ssml += '</speak>'
     ```
 
-    SSML hii inaweka lugha na sauti ya kutumia, pamoja na maandishi ya kubadilisha.
+    SSML hii huweka lugha na sauti ya kutumia, pamoja na maandishi ya kubadilisha.
 
-1. Hatimaye, ongeza msimbo katika kazi hii kufanya ombi la REST na kurudisha data ya sauti ya binary:
+1. Hatimaye, ongeza msimbo kwenye function hii ili kutuma ombi la REST na kurejesha data ya sauti ya mfumo wa jozi:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
@@ -93,13 +93,13 @@ Kila lugha inaunga mkono sauti mbalimbali, na unaweza kufanya ombi la REST dhidi
 
 ### Kazi - cheza sauti
 
-1. Chini ya kazi ya `get_speech`, fafanua kazi mpya ya kucheza sauti iliyorejeshwa na simu ya REST API:
+1. Chini ya `get_speech` function, fafanua function mpya ya kucheza sauti iliyorejeshwa na ombi la REST API:
 
     ```python
     def play_speech(speech):
     ```
 
-1. `speech` inayopitishwa kwa kazi hii itakuwa data ya sauti ya binary iliyorejeshwa kutoka kwa REST API. Tumia msimbo ufuatao kufungua hii kama faili ya mawimbi na kuipitisha kwa PyAudio ili kucheza sauti:
+1. Data ya `speech` inayopitishwa kwenye function hii itakuwa data ya sauti ya mfumo wa jozi iliyorejeshwa kutoka kwa REST API. Tumia msimbo ufuatao kuifungua kama faili ya wave na kuipitisha kwa PyAudio ili kucheza sauti:
 
     ```python
     def play_speech(speech):
@@ -120,28 +120,30 @@ Kila lugha inaunga mkono sauti mbalimbali, na unaweza kufanya ombi la REST dhidi
             stream.close()
     ```
 
-    Msimbo huu hutumia mkondo wa PyAudio, sawa na kunasa sauti. Tofauti hapa ni kwamba mkondo umewekwa kama mkondo wa pato, na data inasomwa kutoka kwa data ya sauti na kusukumwa kwa mkondo.
+    Msimbo huu hutumia mtiririko wa PyAudio, sawa na ule wa kunasa sauti. Tofauti hapa ni kwamba mtiririko umewekwa kuwa mtiririko wa matokeo, na data husomwa kutoka kwenye data ya sauti na kutumwa kwenye mtiririko.
 
-    Badala ya kuweka maelezo ya mkondo kama kiwango cha sampuli, inasomwa kutoka kwa data ya sauti.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
-1. Badilisha yaliyomo ya kazi ya `say` na yafuatayo:
+1. Badilisha maudhui ya `say` function yawe kama ifuatavyo:
 
     ```python
     speech = get_speech(text)
     play_speech(speech)
     ```
 
-    Msimbo huu hubadilisha maandishi kuwa sauti kama data ya sauti ya binary, na kucheza sauti.
+    Msimbo huu hubadilisha maandishi kuwa data ya sauti ya mfumo wa jozi, kisha hucheza sauti hiyo.
 
-1. Endesha programu, na hakikisha programu ya kazi pia inaendesha. Weka baadhi ya vipima muda, na utasikia majibu ya sauti yakisema kwamba kipima muda chako kimewekwa, kisha jibu lingine la sauti linapokamilika.
+1. Endesha programu, na uhakikishe kuwa programu ya function pia inaendeshwa. Weka vipima muda, na utasikia jibu la sauti likisema kuwa kipima muda chako kimewekwa, kisha jibu jingine la sauti kipima muda kinapokamilika.
 
-    Ikiwa unapata makosa ya `Invalid sample rate`, badilisha `playback_format` kama ilivyoelezwa hapo juu.
+    Ukipata `Invalid sample rate` makosa, badilisha `playback_format` kama ilivyoelezwa hapo juu.
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) .
 
 😀 Programu yako ya kipima muda imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

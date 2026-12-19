@@ -1,26 +1,26 @@
-# Ovládejte svůj noční světlo přes internet - Wio Terminal
+# Ovládejte své noční světlo přes internet – Wio Terminal
 
-IoT zařízení musí být naprogramováno tak, aby komunikovalo s *test.mosquitto.org* pomocí MQTT, odesílalo telemetrické hodnoty na základě čtení světelného senzoru a přijímalo příkazy k ovládání LED.
+Zařízení IoT je třeba naprogramovat tak, aby komunikovalo se *test.mosquitto.org* a pomocí MQTT odesílalo telemetrické údaje s hodnotou naměřenou světelným senzorem a přijímalo příkazy k ovládání LED.
 
-V této části lekce připojíte svůj Wio Terminal k MQTT brokeru.
+V této části lekce připojíte svůj Wio Terminal k brokeru MQTT.
 
-## Instalace knihoven WiFi a MQTT pro Arduino
+## Nainstalujte knihovny Arduino pro Wi-Fi a MQTT
 
-Pro komunikaci s MQTT brokerem je třeba nainstalovat některé knihovny Arduino, které umožní použití WiFi čipu v zařízení Wio Terminal a komunikaci přes MQTT. Při vývoji pro zařízení Arduino můžete využít širokou škálu knihoven, které obsahují open-source kód a implementují mnoho funkcí. Seeed zveřejňuje knihovny pro Wio Terminal, které umožňují komunikaci přes WiFi. Jiní vývojáři zveřejnili knihovny pro komunikaci s MQTT brokery, které budete používat se svým zařízením.
+Ke komunikaci s brokerem MQTT je třeba nainstalovat některé knihovny Arduino, které umožní používat čip Wi-Fi ve Wio Terminalu a komunikovat přes MQTT. Při vývoji pro zařízení Arduino můžete využít širokou škálu knihoven obsahujících open-source kód, které nabízejí nespočet funkcí. Společnost Seeed vydává knihovny pro Wio Terminal, které mu umožňují komunikovat přes Wi-Fi. Jiní vývojáři vytvořili knihovny pro komunikaci s brokery MQTT; tyto knihovny budete používat ve svém zařízení.
 
-Tyto knihovny jsou poskytovány jako zdrojový kód, který lze automaticky importovat do PlatformIO a zkompilovat pro vaše zařízení. Díky tomu budou knihovny Arduino fungovat na jakémkoli zařízení podporujícím Arduino framework, za předpokladu, že zařízení má potřebný hardware pro danou knihovnu. Některé knihovny, jako například Seeed WiFi knihovny, jsou specifické pro určitý hardware.
+Tyto knihovny jsou poskytovány jako zdrojový kód, který lze automaticky importovat do PlatformIO a zkompilovat pro vaše zařízení. Knihovny Arduino tak budou fungovat na všech zařízeních podporujících framework Arduino, pokud mají potřebný specifický hardware. Některé knihovny, například knihovny Seeed WiFi, jsou určené pro konkrétní hardware.
 
-Knihovny lze instalovat globálně a kompilovat podle potřeby, nebo do konkrétního projektu. Pro tento úkol budou knihovny instalovány do projektu.
+Knihovny lze nainstalovat globálně a v případě potřeby zkompilovat, nebo je nainstalovat do konkrétního projektu. V tomto úkolu budou knihovny nainstalovány do projektu.
 
-✅ Více o správě knihoven a o tom, jak najít a nainstalovat knihovny, se dozvíte v [dokumentaci PlatformIO ke správě knihoven](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Více o správě knihoven a o tom, jak knihovny vyhledávat a instalovat, se dozvíte v [dokumentaci knihoven PlatformIO](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Úkol - instalace knihoven WiFi a MQTT pro Arduino
+### Úkol – instalace knihoven Arduino pro Wi-Fi a MQTT
 
 Nainstalujte knihovny Arduino.
 
-1. Otevřete projekt nočního světla ve VS Code.
+1. Otevřete ve VS Code projekt nočního světla.
 
-1. Přidejte následující na konec souboru `platformio.ini`:
+1. Na konec souboru `platformio.ini` přidejte následující:
 
     ```ini
     lib_deps =
@@ -31,11 +31,11 @@ Nainstalujte knihovny Arduino.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Tím se importují Seeed WiFi knihovny. Syntaxe `@ <číslo>` odkazuje na konkrétní verzi knihovny.
+    Tím se importují knihovny Seeed WiFi. Syntaxe `@ <number>` odkazuje na konkrétní číslo verze knihovny.
 
-    > 💁 Můžete odstranit `@ <číslo>` a vždy používat nejnovější verzi knihoven, ale není zaručeno, že novější verze budou fungovat s níže uvedeným kódem. Kód zde byl testován s touto verzí knihoven.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    To je vše, co je třeba udělat pro přidání knihoven. Při příštím sestavení projektu PlatformIO stáhne zdrojový kód těchto knihoven a zkompiluje jej do vašeho projektu.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
 1. Přidejte následující do `lib_deps`:
 
@@ -43,21 +43,21 @@ Nainstalujte knihovny Arduino.
     knolleary/PubSubClient @ 2.8
     ```
 
-    Tím se importuje [PubSubClient](https://github.com/knolleary/pubsubclient), klient MQTT pro Arduino.
+    Tím se importuje [PubSubClient](https://github.com/knolleary/pubsubclient), klient MQTT pro Arduino
 
-## Připojení k WiFi
+## Připojení k Wi-Fi
 
-Wio Terminal nyní může být připojen k WiFi.
+Nyní lze Wio Terminal připojit k Wi-Fi.
 
-### Úkol - připojení k WiFi
+### Úkol – připojení k Wi-Fi
 
-Připojte Wio Terminal k WiFi.
+Připojte Wio Terminal k Wi-Fi.
 
-1. Vytvořte nový soubor ve složce `src` s názvem `config.h`. Můžete to udělat tak, že vyberete složku `src` nebo soubor `main.cpp` uvnitř a kliknete na tlačítko **Nový soubor** v průzkumníku. Toto tlačítko se zobrazí pouze tehdy, když je kurzor nad průzkumníkem.
+1. Vytvořte nový soubor ve složce `src` s názvem `config.h`. Můžete to udělat tak, že vyberete `src` nebo `main.cpp` a v průzkumníku vyberete tlačítko **Nový soubor** . Toto tlačítko se zobrazí pouze tehdy, když najedete kurzorem na průzkumníka.
 
-    ![Tlačítko nového souboru](../../../../../translated_images/cs/vscode-new-file-button.182702340fe6723c.webp)
+    ![Tlačítko pro vytvoření nového souboru](../../../../../translated_images/cs/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Přidejte následující kód do tohoto souboru pro definování konstant pro vaše WiFi přihlašovací údaje:
+1. Do tohoto souboru přidejte následující kód a definujte konstanty s přihlašovacími údaji k vaší Wi-Fi:
 
     ```cpp
     #pragma once
@@ -71,11 +71,11 @@ Připojte Wio Terminal k WiFi.
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    Nahraďte `<SSID>` názvem vaší WiFi. Nahraďte `<PASSWORD>` heslem vaší WiFi.
+    Nahraďte `<SSID>` názvem SSID vaší sítě Wi-Fi. Nahraďte `<PASSWORD>` heslem k vaší síti Wi-Fi.
 
-1. Otevřete soubor `main.cpp`.
+1. Otevřete `main.cpp` soubor
 
-1. Přidejte následující direktivy `#include` na začátek souboru:
+1. Na začátek souboru přidejte následující `#include` direktivy:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Připojte Wio Terminal k WiFi.
     #include "config.h"
     ```
 
-    Tím se zahrnou hlavičkové soubory pro knihovny, které jste přidali dříve, stejně jako hlavičkový soubor config. Tyto hlavičkové soubory jsou potřebné k tomu, aby PlatformIO přineslo kód z knihoven. Bez explicitního zahrnutí těchto hlavičkových souborů nebude některý kód zkompilován a dojde k chybám kompilace.
+    Tím se zahrnou hlavičkové soubory knihoven, které jste přidali dříve, a také hlavičkový soubor s konfigurací. Tyto hlavičkové soubory jsou nutné, aby PlatformIO vědělo, že má zahrnout kód z knihoven. Pokud tyto hlavičkové soubory výslovně nezahrnete, část kódu se nezkompiluje a dojde k chybám kompilátoru.
 
-1. Přidejte následující kód nad funkci `setup`:
+1. Nad `setup` funkci přidejte následující kód:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Připojte Wio Terminal k WiFi.
     }
     ```
 
-    Tento kód se opakovaně pokouší připojit k WiFi pomocí SSID a hesla z hlavičkového souboru config, dokud není zařízení připojeno.
+    Tento kód opakuje smyčku, dokud zařízení není připojeno k Wi-Fi, a pokouší se o připojení pomocí SSID a hesla z hlavičkového konfiguračního souboru.
 
-1. Přidejte volání této funkce na konec funkce `setup`, po konfiguraci pinů.
+1. Přidejte volání této funkce na konec `setup` funkce, poté co nakonfigurujete piny.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Nahrajte tento kód do svého zařízení a zkontrolujte, zda připojení k WiFi funguje. Měli byste to vidět v sériovém monitoru.
+1. Nahrajte tento kód do zařízení a ověřte, zda připojení k Wi-Fi funguje. V sériovém monitoru byste měli vidět následující.
 
     ```output
     > Executing task: platformio device monitor <
@@ -126,13 +126,13 @@ Připojte Wio Terminal k WiFi.
 
 ## Připojení k MQTT
 
-Jakmile je Wio Terminal připojen k WiFi, může se připojit k MQTT brokeru.
+Jakmile je Wio Terminal připojen k Wi-Fi, může se připojit k brokeru MQTT.
 
-### Úkol - připojení k MQTT
+### Úkol – připojení k MQTT
 
-Připojte se k MQTT brokeru.
+Připojte se k brokeru MQTT.
 
-1. Přidejte následující kód na konec souboru `config.h` pro definování přihlašovacích údajů pro připojení k MQTT brokeru:
+1. Na konec souboru `config.h` přidejte následující kód, který definuje údaje pro připojení k brokeru MQTT:
 
     ```cpp
     // MQTT settings
@@ -142,22 +142,22 @@ Připojte se k MQTT brokeru.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Nahraďte `<ID>` unikátním ID, které bude použito jako název tohoto klienta zařízení a později pro témata, která toto zařízení publikuje a odebírá. Broker *test.mosquitto.org* je veřejný a používá ho mnoho lidí, včetně dalších studentů pracujících na tomto úkolu. Mít unikátní název MQTT klienta a názvy témat zajistí, že váš kód nebude kolidovat s kódem někoho jiného. Toto ID budete také potřebovat při vytváření serverového kódu později v tomto úkolu.
+    Nahraďte `<ID>` jedinečným ID, které bude sloužit jako název tohoto klientského zařízení a později také pro témata, do kterých zařízení publikuje a která odebírá. Broker *test.mosquitto.org* je veřejný a používá ho mnoho lidí, včetně dalších studentů, kteří pracují na tomto úkolu. Jedinečný název klienta MQTT a názvy témat zajistí, že váš kód nebude kolidovat s kódem někoho jiného. Toto ID budete potřebovat také při pozdější tvorbě kódu serveru v rámci tohoto úkolu.
 
-    > 💁 Můžete použít webovou stránku jako [GUIDGen](https://www.guidgen.com) pro generování unikátního ID.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` je URL MQTT brokeru.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` je unikátní název tohoto MQTT klienta na brokeru.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Otevřete soubor `main.cpp` a přidejte následující kód pod funkci `connectWiFi` a nad funkci `setup`:
+1. Otevřete soubor `main.cpp` a přidejte následující kód pod `connectWiFi` funkci a nad `setup` funkci:
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Tento kód vytvoří WiFi klienta pomocí knihoven WiFi pro Wio Terminal a použije ho k vytvoření MQTT klienta.
+    Tento kód vytvoří klienta Wi-Fi pomocí knihoven Wio Terminal WiFI a použije ho k vytvoření klienta MQTT.
 
 1. Pod tento kód přidejte následující:
 
@@ -183,11 +183,11 @@ Připojte se k MQTT brokeru.
     }
     ```
 
-    Tato funkce testuje připojení k MQTT brokeru a znovu se připojuje, pokud není připojeno. Opakuje se, dokud není připojeno, a pokouší se připojit pomocí unikátního názvu klienta definovaného v hlavičkovém souboru config.
+    Tato funkce otestuje připojení k brokeru MQTT a v případě odpojení se znovu připojí. Dokud není zařízení připojeno, funkce běží ve smyčce a pokouší se o připojení pomocí jedinečného názvu klienta definovaného v hlavičkovém konfiguračním souboru.
 
-    Pokud připojení selže, znovu se pokusí po 5 sekundách.
+    If the connection fails, it retries after 5 seconds.
 
-1. Přidejte následující kód pod funkci `reconnectMQTTClient`:
+1. Níže uvedený kód přidejte pod `reconnectMQTTClient` funkci:
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ Připojte se k MQTT brokeru.
     }
     ```
 
-    Tento kód nastaví MQTT broker pro klienta, stejně jako nastaví zpětné volání při přijetí zprávy. Poté se pokusí připojit k brokeru.
+    Tento kód nastaví broker MQTT pro klienta a také připraví funkci zpětného volání, která se spustí při přijetí zprávy. Poté se pokusí připojit k brokeru.
 
-1. Zavolejte funkci `createMQTTClient` ve funkci `setup` po připojení k WiFi.
+1. Zavolejte `createMQTTClient` funkci ve `setup` funkci poté, co se připojíte k Wi-Fi.
 
-1. Nahraďte celou funkci `loop` následujícím:
+1. Nahraďte celou `loop` funkci následujícím kódem:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Připojte se k MQTT brokeru.
     }
     ```
 
-    Tento kód začíná znovupřipojením k MQTT brokeru. Tato připojení mohou být snadno přerušena, takže je dobré pravidelně kontrolovat a znovu se připojit, pokud je to nutné. Poté volá metodu `loop` na MQTT klientovi, aby zpracoval všechny zprávy, které přicházejí na téma, na které je přihlášen. Tato aplikace je jedno-vláknová, takže zprávy nemohou být přijímány na pozadí, a proto je třeba na hlavním vlákně vyhradit čas na zpracování všech zpráv čekajících na síťovém připojení.
+    Tento kód nejprve obnoví připojení k brokeru MQTT. Tato připojení se mohou snadno přerušit, proto je vhodné je pravidelně kontrolovat a v případě potřeby obnovit. Poté zavolá `loop` metodu klienta MQTT, která zpracuje všechny příchozí zprávy z odebíraného tématu. Tato aplikace je jednovláknová, takže zprávy nelze přijímat na pozadí. Hlavnímu vláknu je proto potřeba vyhradit čas na zpracování zpráv čekajících na síťovém připojení.
 
-    Nakonec zpoždění 2 sekundy zajistí, že úrovně světla nejsou odesílány příliš často a snižuje spotřebu energie zařízení.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Nahrajte kód do svého Wio Terminal a použijte sériový monitor k zobrazení připojení zařízení k WiFi a MQTT.
+1. Nahrajte kód do Wio Terminalu a v sériovém monitoru sledujte, jak se zařízení připojuje k Wi-Fi a MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Připojte se k MQTT brokeru.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Tento kód najdete ve složce [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) .
 
-😀 Úspěšně jste připojili své zařízení k MQTT brokeru.
+😀 Úspěšně jste připojili zařízení k brokeru MQTT.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

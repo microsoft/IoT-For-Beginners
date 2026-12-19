@@ -1,10 +1,10 @@
 # 图像
 
-一些示意图使用来自 [Noun Project](https://thenounproject.com)的图标。其创作者和署名信息列在 [图像署名](../attributions.md)中。这里没有单独的 `icons` 文件夹；请使用现有的 [Diagrams.sketch](../../../images/Diagrams.sketch) 文档作为统一图像风格的起点，并在重复使用图标时保留所需的署名信息。
+一些图表使用取自 [Noun Project](https://thenounproject.com)的图标。其创作者和署名信息列于 [图像署名](../attributions.md)。仓库中没有单独的 `icons` 文件夹；请以现有的 [Diagrams.sketch](../../../images/Diagrams.sketch) 文档作为统一图像风格的起点，并在重复使用图标时保留所需的署名信息。
 
-这个 [Diagrams.sketch](../../../images/Diagrams.sketch) 文件是一个 [Sketch](https://www.sketch.com) 文档，包含课程和项目中使用的所有示意图。如果你参与翻译，也请通过复制并更新该文档，或在 GitHub issue 中列出需要翻译的文字，来翻译这些示意图。
+该 [Diagrams.sketch](../../../images/Diagrams.sketch) 文件是一个 [Sketch](https://www.sketch.com) 文档，其中包含课程和项目中使用的所有图表。如果您参与翻译，请也翻译这些图表：可以复制并更新该文档，也可以通过提交 GitHub issue 列出需要翻译的文字。
 
-其余图像用于课程和项目的各个部分。
+其余图像用于各课程和项目中。
 
 ---
 

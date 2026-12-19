@@ -1,51 +1,51 @@
-# 近接検知 - Wio Terminal
+# 近接を検知する - Wio Terminal
 
-このレッスンでは、Wio Terminalに近接センサーを追加し、距離を読み取る方法を学びます。
+このレッスンでは、Wio Terminal に近接センサーを追加し、そこから距離を読み取ります。
 
 ## ハードウェア
 
-Wio Terminalには近接センサーが必要です。
+Wio Terminal には近接センサーが必要です。
 
-使用するセンサーは、[Grove Time of Flight距離センサー](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)です。このセンサーはレーザー測距モジュールを使用して距離を検知します。このセンサーの測定範囲は10mmから2000mm（1cm - 2m）で、この範囲内の値をかなり正確に報告します。1000mmを超える距離は8109mmとして報告されます。
+使用するセンサーは [Grove Time of Flight 距離センサー](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)です。このセンサーはレーザー測距モジュールを使用して距離を検知します。測定範囲は 10 mm～2000 mm (1 cm～2 m)で、この範囲内の値をかなり正確に報告します。ただし、1000 mm を超える距離は 8109 mm と報告されます。
 
-レーザー測距モジュールはセンサーの背面にあり、Groveソケットの反対側に位置しています。
+レーザー測距器はセンサーの背面、Grove ソケットとは反対側にあります。
 
-これはI²Cセンサーです。
+これは I<sup>2</sup>C センサーです。
 
-### Time of Flightセンサーを接続する
+### Time of Flight センサーを接続する
 
-Grove Time of FlightセンサーはWio Terminalに接続できます。
+Grove Time of Flight センサーは Wio Terminal に接続できます。
 
-#### タスク - Time of Flightセンサーを接続する
+#### タスク - Time of Flight センサーを接続する
 
-Time of Flightセンサーを接続します。
+Time of Flight センサーを接続します。
 
-![Grove Time of Flightセンサー](../../../../../translated_images/ja/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Grove Time of Flight センサー](../../../../../translated_images/ja/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Groveケーブルの一端をTime of Flightセンサーのソケットに挿入します。ケーブルは一方向にしか挿入できません。
+1. Grove ケーブルの一端を Time of Flight センサーのソケットに差し込みます。向きは一方向にしか差し込めません。
 
-1. Wio Terminalをコンピュータや他の電源から切り離した状態で、Groveケーブルのもう一端をWio Terminalの左側のGroveソケットに接続します（画面を見たときの左側）。このソケットは電源ボタンに最も近いソケットで、デジタルとI²Cの両方に対応しています。
+1. Wio Terminal をコンピューターやその他の電源から取り外した状態で、Grove ケーブルのもう一端を、画面を見たときに左側にある Wio Terminal の Grove ソケットに接続します。このソケットは電源ボタンに最も近い位置にあります。これはデジタルと I<sup>2</sup>C を兼ねたソケットです。
 
-![左側のソケットに接続されたGrove Time of Flightセンサー](../../../../../translated_images/ja/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![左側のソケットに接続された Grove Time of Flight センサー](../../../../../translated_images/ja/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. これでWio Terminalをコンピュータに接続できます。
+1. これで Wio Terminal をコンピューターに接続できます。
 
-## Time of Flightセンサーをプログラムする
+## Time of Flight センサーをプログラムする
 
-これで、Wio Terminalに接続されたTime of Flightセンサーを使用するプログラムを作成できます。
+これで、接続した Time of Flight センサーを使用するよう Wio Terminal をプログラムできます。
 
-### タスク - Time of Flightセンサーをプログラムする
+### タスク - Time of Flight センサーをプログラムする
 
-1. PlatformIOを使用して新しいWio Terminalプロジェクトを作成します。このプロジェクトを`distance-sensor`と名付けます。`setup`関数内にシリアルポートを設定するコードを追加します。
+1. PlatformIO を使って新しい Wio Terminal プロジェクトを作成します。このプロジェクトの名前を `distance-sensor`にします。 `setup` 関数にコードを追加して、シリアルポートを設定します。
 
-1. プロジェクトの`platformio.ini`ファイルに、Seeed Grove Time of Flight距離センサーライブラリの依存関係を追加します：
+1. Seeed Grove Time of Flight 距離センサーライブラリのライブラリ依存関係を、プロジェクトの `platformio.ini` ファイルに追加します：
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. `main.cpp`で、既存のインクルードディレクティブの下に以下を追加し、Time of Flightセンサーとやり取りするための`Seeed_vl53l0x`クラスのインスタンスを宣言します：
+1. ファイル `main.cpp`で、既存の include ディレクティブの下に次を追加し、 `Seeed_vl53l0x` クラスのインスタンスを宣言して Time of Flight センサーとやり取りできるようにします：
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Time of Flightセンサーを接続します。
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. `setup`関数の末尾に以下を追加し、センサーを初期化します：
+1. の末尾に次を追加して、 `setup` 関数でセンサーを初期化します：
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. `loop`関数内でセンサーから値を読み取ります：
+1. 以下の `loop` 関数内で、センサーから値を読み取ります：
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Time of Flightセンサーを接続します。
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    このコードはデータを読み取るためのデータ構造を初期化し、それを`PerformSingleRangingMeasurement`メソッドに渡して距離測定値を取得します。
+    このコードは、データを読み込むためのデータ構造を初期化し、それを `PerformSingleRangingMeasurement` メソッドに渡します。そこに距離の測定値が格納されます。
 
-1. この下に、距離測定値を出力し、1秒間の遅延を追加します：
+1. この下に、距離の測定値を出力し、1 秒間待機するコードを記述します：
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Time of Flightセンサーを接続します。
     delay(1000);
     ```
 
-1. このコードをビルド、アップロード、実行します。シリアルモニタで距離測定値を確認できます。センサーの近くに物体を置くと、距離測定値が変化するのがわかります：
+1. このコードをビルドしてアップロードし、実行します。シリアルモニターで距離の測定値を確認できます。センサーの近くに物体を置くと、距離の測定値が表示されます：
 
     ```output
     Distance = 29 mm
@@ -90,13 +90,17 @@ Time of Flightセンサーを接続します。
     Distance = 151 mm
     ```
 
-    測距モジュールはセンサーの背面にあるため、距離を測定する際は正しい側を使用してください。
+    測距器はセンサーの背面にあるため、距離を測定するときは正しい側を使ってください。
 
-    ![バナナに向けられたTime of Flightセンサーの背面の測距モジュール](../../../../../translated_images/ja/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/ja/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 このコードは[code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal)フォルダにあります。
+> 💁 このコードは [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) フォルダーにあります。
 
-😀 近接センサーのプログラムが成功しました！
+😀 近接センサープログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

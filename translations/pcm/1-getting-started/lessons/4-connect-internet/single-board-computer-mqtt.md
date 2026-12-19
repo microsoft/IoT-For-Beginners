@@ -1,12 +1,12 @@
-# Control your nightlight through the Internet - Virtual IoT Hardware and Raspberry Pi
+# Control your nightlight through Internet - Virtual IoT Hardware and Raspberry Pi
 
-Dem need code the IoT device to communicate with *test.mosquitto.org* using MQTT to send telemetry values wey get the light sensor reading, and receive commands to control the LED.
+Dem need to code the IoT device so e fit communicate with *test.mosquitto.org* using MQTT to send telemetry values wey get light sensor reading, and receive commands to control the LED.
 
-For this part of the lesson, you go connect your Raspberry Pi or virtual IoT device to an MQTT broker.
+For dis part of the lesson, you go connect your Raspberry Pi or virtual IoT device to an MQTT broker.
 
 ## Install the MQTT client package
 
-To communicate with the MQTT broker, you need to install an MQTT library pip package for your Pi, or inside your virtual environment if na virtual device you dey use.
+To communicate with the MQTT broker, you need to install an MQTT library pip package for your Pi, or for your virtual environment if you dey use virtual device.
 
 ### Task
 
@@ -14,9 +14,9 @@ Install the pip package
 
 1. Open the nightlight project for VS Code.
 
-1. If na virtual IoT device you dey use, make sure say terminal dey run the virtual environment. If na Raspberry Pi you dey use, you no go use virtual environment.
+1. If you dey use virtual IoT device, make sure say terminal dey run the virtual environment. If you dey use Raspberry Pi, you no go use virtual environment.
 
-1. Run this command to install the MQTT pip package:
+1. Run dis command to install the MQTT pip package:
 
     ```sh
     pip3 install "paho-mqtt>=2.1,<3"
@@ -30,7 +30,7 @@ The device don ready for coding.
 
 Write the device code.
 
-1. Add this import for the top of the `app.py` file:
+1. Add dis import for the top of the `app.py` file:
 
     ```python
     import paho.mqtt.client as mqtt
@@ -38,7 +38,7 @@ Write the device code.
 
     The `paho.mqtt.client` library dey allow your app to communicate through MQTT.
 
-1. Add this code after the definitions for the light sensor and LED:
+1. Add dis code after the light sensor and LED definitions:
 
     ```python
     id = '<ID>'
@@ -46,13 +46,13 @@ Write the device code.
     client_name = id + 'nightlight_client'
     ```
 
-    Replace `<ID>` with one unique ID wey go serve as this device client name, and later for the topics wey this device dey publish and subscribe to. The *test.mosquitto.org* broker na public one wey plenty people dey use, including other students wey dey do this assignment. If your MQTT client name and topic names dey unique, e go make sure say your code no go clash with anybody else own. You go also need this ID when you dey create the server code later for this assignment.
+    Replace `<ID>` with one unique ID wey go be the name of dis device client, and later for the topics wey dis device go publish and subscribe to. The *test.mosquitto.org* broker dey public and plenty people dey use am, including other students wey dey do dis assignment. If you get unique MQTT client name and topic names, e go make sure say your code no go clash with anybody else own. You go also need dis ID when you dey create the server code later for dis assignment.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Add this code under this new code to create an MQTT client object and connect to the MQTT broker:
+1. Add dis code under dis new code to create an MQTT client object and connect to the MQTT broker:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Write the device code.
     print("MQTT connected!")
     ```
 
-    This code dey create the client object using Paho version 2 callback API, with `client_id` set to your unique client name. E dey connect to the public MQTT broker and start processing loop wey dey run for background thread, dey listen for messages on any topics wey e subscribe to. Paho 2 need Python 3.7 or newer; use Python version wey dem still dey support.
+    Dis code dey create the client object using Paho version 2 callback API, with `client_id` set to your unique client name. E connect to the public MQTT broker and start processing loop wey dey run for background thread to listen for messages on any topics wey e subscribe to. Paho 2 need Python 3.7 or newer; use Python version wey dem still dey support.
 
-1. Run the code the same way wey you run the code for the previous part of the assignment. If na virtual IoT device you dey use, make sure say the CounterFit app dey run and dem don create the light sensor and LED for the correct pins.
+1. Run the code the same way wey you run the code from the previous part of the assignment. If you dey use virtual IoT device, make sure say the CounterFit app dey run and say dem don create the light sensor and LED for the correct pins.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,7 +74,7 @@ Write the device code.
     Light level: 0
     ```
 
-> 💁 You fit find this code for the [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) folder or for the [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) folder.
+> 💁 You fit find dis code inside the [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) folder or inside the [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) folder.
 
 😀 You don successfully connect your device to an MQTT broker.
 

@@ -1,23 +1,23 @@
-# Train your classifier for plenty fruits and vegetables
+# Train your classifier for plenty different fruits and vegetables
 
-## Instructions
+## Wetin to do
 
-For dis lesson, you don train image classifier wey fit sabi di difference between ripe and unripe fruits, but na only one type of fruit you use. You fit train classifier wey go sabi plenty fruits, but how e go work well go depend on di type of fruit and di difference between ripe and unripe.
+For dis lesson, you train image classifier so e fit tell ripe fruits from unripe ones, but na only one kind of fruit you use. Dem fit train classifier to sabi plenty different fruits, and how well e go work go depend on the kind of fruit and the difference between ripe and unripe ones.
 
-For example, fruits wey dey change color when dem ripe, image classifier fit no work well reach color sensor because dem dey use grey scale images instead of full color.
+For example, for fruits wey dey change colour as dem ripen, image classifiers fit no work as well as colour sensor, because dem dey usually work with grey-scale images instead of full-colour ones.
 
-Try train your classifier with other fruits make you see how e go work, especially when di fruits resemble each other. For example, apple and tomato.
+Train your classifier with other fruits to see how well e dey work, especially when fruits look alike. For example, apples and tomatoes.
 
-## Rubric
+## How dem go mark am
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Things to check | Excellent | Okay | Need to improve |
 | -------- | --------- | -------- | ----------------- |
-| Train di classifier for plenty fruits | Fit train di classifier for plenty fruits | Fit train di classifier for one extra fruit | No fit train di classifier for more fruits |
-| Check how di classifier dey work | Fit talk correct about how di classifier dey work with different fruits | Fit observe and give advice about how e dey work | No fit talk about how di classifier dey work |
+| Train the classifier for plenty different fruits | E fit train the classifier for plenty different fruits | E fit train the classifier for one more fruit | E no fit train the classifier for more fruits |
+| Find out how well the classifier dey work | E fit talk correctly about how well the classifier work with different fruits | E fit observe and give suggestions about how well e dey work | E no fit talk about how well the classifier work |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

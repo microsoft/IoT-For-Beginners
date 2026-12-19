@@ -1,69 +1,69 @@
 # Read GPS data - Virtual IoT Hardware
 
-For dis part of di lesson, you go add GPS sensor to your virtual IoT device, and read di values wey e dey give.
+For dis lesson, you go add GPS sensor to your virtual IoT device, then read values from am.
 
 ## Virtual Hardware
 
-Di virtual IoT device go use one GPS sensor wey dem dey simulate, wey you fit access through UART via serial port.
+The virtual IoT device go use simulated GPS sensor wey you fit access through UART via serial port.
 
-Real GPS sensor dey get antenna wey dey collect radio wave from GPS satellites, and e go change di GPS signals to GPS data. Di virtual version dey simulate am by allowing you to set latitude and longitude, send raw NMEA sentences, or upload GPX file wey get plenty locations wey e fit return one by one.
+Real GPS sensor get antenna wey dey pick radio waves from GPS satellites, then change GPS signals to GPS data. The virtual version dey simulate this by letting you set latitude and longitude, send raw NMEA sentences, or upload GPX file wey get plenty locations wey e fit return one after another.
 
-> 🎓 NMEA sentences go dey explain later for dis lesson
+> 🎓 We go cover NMEA sentences later for dis lesson
 
-### Add di sensor to CounterFit
+### Add the sensor to CounterFit
 
-To use di virtual GPS sensor, you go need add am to di CounterFit app.
+To use virtual GPS sensor, you need add one to the CounterFit app
 
-#### Task - add di sensor to CounterFit
+#### Task - add the sensor to CounterFit
 
-Add di GPS sensor to di CounterFit app.
+Add the GPS sensor to the CounterFit app.
 
-1. Create new Python app for your computer inside one folder wey you go call `gps-sensor` wey get one file wey dem call `app.py` and Python virtual environment, then add di CounterFit pip packages.
+1. Create new Python app for your computer inside folder wey dem call `gps-sensor` with one file wey dem call `app.py` and Python virtual environment, then add the CounterFit pip packages.
 
-    > ⚠️ You fit check [di instructions for how to create and setup CounterFit Python project for lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ You fit check [the instructions for how to create and set up CounterFit Python project for lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Install one extra Pip package wey go install CounterFit shim wey fit work with UART sensors through serial connection. Make sure say you dey install am from terminal wey di virtual environment dey active.
+1. Install one extra Pip package wey go install CounterFit shim wey fit talk to UART-based sensors through serial connection. Make sure say you dey install am from terminal wey the virtual environment don activate.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Make sure say di CounterFit web app dey run.
+1. Make sure say the CounterFit web app dey run
 
 1. Create GPS sensor:
 
-    1. For di *Create sensor* box inside di *Sensors* pane, drop di *Sensor type* box and choose *UART GPS*.
+    1. For the *Create sensor* box for the *Sensors* pane, open the *Sensor type* box and select *UART GPS*.
 
-    1. Leave di *Port* as */dev/ttyAMA0*
+    1. Leave the *Port* set am to */dev/ttyAMA0*
 
-    1. Click di **Add** button to create di GPS sensor for port `/dev/ttyAMA0`
+    1. Select the **Add** button to create GPS sensor for port `/dev/ttyAMA0`
 
-    ![Di GPS sensor settings](../../../../../translated_images/counterfit-create-gps-sensor.6385dc9357d85ad1d47b4abb2525e7651fd498917d25eefc5a72feab09eedc70.pcm.png)
+    ![The GPS sensor settings](../../../../../translated_images/pcm/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    Di GPS sensor go dey create and e go show for di sensors list.
+    Dem go create the GPS sensor and e go show for the sensors list.
 
-    ![Di GPS sensor wey dem don create](../../../../../translated_images/counterfit-gps-sensor.3fbb15af0a5367566f2f11324ef5a6f30861cdf2b497071a5e002b7aa473550e.pcm.png)
+    ![The GPS sensor wey dem create](../../../../../translated_images/pcm/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## Program di GPS sensor
+## Program the GPS sensor
 
-Di Virtual IoT device fit now dey program to use di virtual GPS sensor.
+You fit don program the Virtual IoT device to use the virtual GPS sensor now.
 
-### Task - program di GPS sensor
+### Task - program the GPS sensor
 
-Program di GPS sensor app.
+Program the GPS sensor app.
 
-1. Make sure say di `gps-sensor` app dey open for VS Code.
+1. Make sure say the `gps-sensor` app dey open for VS Code
 
-1. Open di `app.py` file.
+1. Open the `app.py` file
 
-1. Add dis code for di top of `app.py` to connect di app to CounterFit:
+1. Add this code for the top of `app.py` to connect the app to CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Add dis code under di one wey dey above to import some libraries wey you need, including di library for di CounterFit serial port:
+1. Add this code below am to import some libraries wey you need, including the library for CounterFit serial port:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Program di GPS sensor app.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    Dis code dey import di `serial` module from di `counterfit_shims_serial` Pip package. E then connect to di `/dev/ttyAMA0` serial port - na di address of di serial port wey di virtual GPS sensor dey use for e UART port.
+    This code imports the `serial` module from the `counterfit_shims_serial` Pip package. E then connect to the `/dev/ttyAMA0` serial port - na the address of the serial port wey the virtual GPS sensor dey use for im UART port.
 
-1. Add dis code under di one wey dey above to read from di serial port and print di values for console:
+1. Add this code below am to read from the serial port and print the values for console:
 
     ```python
     def print_gps_data(line):
@@ -90,48 +90,48 @@ Program di GPS sensor app.
         time.sleep(1)
     ```
 
-    One function wey dem call `print_gps_data` dey define wey dey print di line wey dem pass give am for console.
+    Dem define function wey dem call `print_gps_data` wey dey print the line wey dem pass give am for the console.
 
-    Next, di code go dey loop forever, dey read as many lines of text as e fit from di serial port for each loop. E go call di `print_gps_data` function for each line.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    After e don read all di data, di loop go sleep for 1 second, then e go try again.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Run dis code, make sure say you dey use different terminal from di one wey di CounterFit app dey run, so dat di CounterFit app go still dey run.
+1. Run this code, and make sure say you dey use another terminal from the one wey the CounterFit app dey run inside, so the CounterFit app go continue to run.
 
-1. From di CounterFit app, change di value of di GPS sensor. You fit do am like dis:
+1. For the CounterFit app, change the value of the GPS sensor. You fit do am one of these ways:
 
-    * Set di **Source** to `Lat/Lon`, then set di latitude, longitude and di number of satellites wey dem use to get di GPS fix. Dis value go send only once, so check di **Repeat** box to make di data dey repeat every second.
+    * Set the **Source** go `Lat/Lon`, then set the exact latitude, longitude and number of satellites wey dem use to get the GPS fix. E go send this value only one time, so tick the **Repeat** box to make the data repeat every second.
 
-      ![Di GPS sensor wey dem set to lat lon](../../../../../translated_images/counterfit-gps-sensor-latlon.008c867d75464fbe7f84107cc57040df565ac07cb57d2f21db37d087d470197d.pcm.png)
+      ![The GPS sensor with lat lon selected](../../../../../translated_images/pcm/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Set di **Source** to `NMEA` and add some NMEA sentences inside di text box. All di values go dey send, with delay of 1 second before each new GGA (position fix) sentence fit dey read.
+    * Set the **Source** go `NMEA` then add some NMEA sentences inside the text box. Dem go send all these values, with 1 second delay before each new GGA (position fix) sentence fit be read.
 
-      ![Di GPS sensor wey dem set to NMEA sentences](../../../../../translated_images/counterfit-gps-sensor-nmea.c62eea442171e17e19528b051b104cfcecdc9cd18db7bc72920f29821ae63f73.pcm.png)
+      ![The GPS sensor with NMEA sentences set](../../../../../translated_images/pcm/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      You fit use tool like [nmeagen.org](https://www.nmeagen.org) to generate dis sentences by drawing for map. Dis values go send only once, so check di **Repeat** box to make di data dey repeat one second after e don send all.
+      You fit use tool like [nmeagen.org](https://www.nmeagen.org) to generate these sentences by drawing for map. Dem go send these values only one time, so tick the **Repeat** box to make the data repeat one second after dem don send everything.
 
-    * Set di **Source** to GPX file, then upload GPX file wey get track locations. You fit download GPX files from popular mapping and hiking sites like [AllTrails](https://www.alltrails.com/). Dis files dey contain plenty GPS locations as trail, and di GPS sensor go dey return each new location every 1 second.
+    * Set the **Source** to GPX file, then upload GPX file wey get track locations. You fit download GPX files from plenty popular map and hiking sites, like [AllTrails](https://www.alltrails.com/). These files get plenty GPS locations as one trail, and the GPS sensor go return each new location every 1 second.
 
-      ![Di GPS sensor wey dem set to GPX file](../../../../../translated_images/counterfit-gps-sensor-gpxfile.8310b063ce8a425ccc8ebeec8306aeac5e8e55207f007d52c6e1194432a70cd9.pcm.png)
+      ![The GPS sensor with GPX file set](../../../../../translated_images/pcm/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Dis values go send only once, so check di **Repeat** box to make di data dey repeat one second after e don send all.
+      Dem go send these values only one time, so tick the **Repeat** box to make the data repeat one second after dem don send everything.
 
-    Once you don configure di GPS settings, click di **Set** button to save di values for di sensor.
+    Once you don set up the GPS settings, select the **Set** button to save these values to the sensor.
 
-1. You go see di raw output from di GPS sensor, something like dis:
+1. You go see the raw output from the GPS sensor, something like this:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 You fit find dis code for di [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) folder.
+> 💁 You fit find this code inside the [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) folder.
 
 😀 Your GPS sensor program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say automatik transleshion fit get mistake or no dey correct well. Di original dokyument wey dey di native language na di main source wey you go fit trust. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong meaning wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

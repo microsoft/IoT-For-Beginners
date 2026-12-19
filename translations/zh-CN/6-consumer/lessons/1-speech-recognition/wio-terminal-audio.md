@@ -1,26 +1,26 @@
 # 捕获音频 - Wio Terminal
 
-在本课程的这一部分中，您将编写代码以在 Wio Terminal 上捕获音频。音频捕获将由 Wio Terminal 顶部的一个按钮控制。
+在本课的这一部分，你将编写代码，在 Wio Terminal 上捕获音频。音频捕获将由 Wio Terminal 顶部的一个按钮控制。
 
-## 编程设备以捕获音频
+## 编程配置设备以捕获音频
 
-您可以使用 C++ 代码从麦克风捕获音频。Wio Terminal 只有 192KB 的 RAM，不足以捕获超过几秒的音频。它还具有 4MB 的闪存，因此可以用来保存捕获的音频。
+你可以使用 C++ 代码通过麦克风捕获音频。Wio Terminal 只有 192KB RAM，不足以捕获超过几秒钟的音频。它还有 4MB 闪存，因此可以改用闪存，将捕获的音频保存到其中。
 
-内置麦克风捕获模拟信号，并将其转换为 Wio Terminal 可用的数字信号。在捕获音频时，数据需要在正确的时间点进行捕获——例如，要以 16KHz 捕获音频，音频需要每秒精确捕获 16,000 次，并且每次采样之间的间隔相等。与其使用代码来完成此操作，您可以使用直接内存访问控制器 (DMAC)。这是一个电路，可以从某处捕获信号并写入内存，而不会中断处理器上运行的代码。
+内置麦克风会捕获模拟信号，并将其转换为 Wio Terminal 可用的数字信号。捕获音频时，必须在正确的时间捕获数据——例如，要以 16KHz 捕获音频，就必须每秒精确捕获 16,000 次音频，并确保每个样本之间的间隔相等。你可以使用直接存储器访问控制器来完成这项工作，而不是编写代码来实现 (DMAC)。这是一个电路，可以从某处捕获信号并将其写入内存，而不会中断处理器上运行的代码。
 
-✅ 在 [Wikipedia 的直接内存访问页面](https://wikipedia.org/wiki/Direct_memory_access) 上了解更多关于 DMA 的信息。
+✅ 在 [维基百科的直接存储器访问页面](https://wikipedia.org/wiki/Direct_memory_access).
 
-![音频从麦克风进入 ADC，然后到 DMAC。DMAC 将数据写入一个缓冲区。当该缓冲区满时，数据被处理，DMAC 写入第二个缓冲区](../../../../../translated_images/zh-CN/dmac-adc-buffers.4509aee49145c90b.webp)
+![麦克风的音频会传入 ADC，然后传到 DMAC。它会将数据写入一个缓冲区。缓冲区填满后，数据会被处理，同时 DMAC 会写入第二个缓冲区](../../../../../translated_images/zh-CN/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的速率捕获 16KHz 音频。它可以将捕获的数据写入预分配的内存缓冲区，当缓冲区满时，通知您的代码进行处理。使用此内存可能会延迟音频捕获，但您可以设置多个缓冲区。DMAC 写入缓冲区 1，当缓冲区 1 满时，通知您的代码处理缓冲区 1，同时 DMAC 写入缓冲区 2。当缓冲区 2 满时，它通知您的代码，然后返回写入缓冲区 1。这样，只要您在填满一个缓冲区所需的时间内处理每个缓冲区，就不会丢失任何数据。
+DMAC 可以按固定间隔从 ADC 捕获音频，例如，为 16KHz 音频每秒捕获 16,000 次。它可以将捕获的数据写入预先分配的内存缓冲区；缓冲区填满后，就可以交由代码处理。使用这种内存可能会延迟音频捕获，但你可以设置多个缓冲区。DMAC 写入缓冲区 1；缓冲区填满后，它会通知代码处理缓冲区 1，同时 DMAC 写入缓冲区 2。缓冲区 2 填满后，它会通知代码，然后返回缓冲区 1 继续写入。这样，只要你处理每个缓冲区所需的时间少于填满一个缓冲区所需的时间，就不会丢失任何数据。
 
-每个缓冲区捕获完成后，可以将其写入闪存。写入闪存需要使用定义的地址，指定写入位置和写入大小，类似于更新内存中的字节数组。闪存具有粒度，这意味着擦除和写入操作不仅需要固定大小，还需要对齐到该大小。例如，如果粒度为 4096 字节，而您请求在地址 4200 处擦除，它可能会擦除地址 4096 到 8192 的所有数据。这意味着当您将音频数据写入闪存时，必须以正确大小的块进行写入。
+每个缓冲区捕获完成后，都可以将其写入闪存。写入闪存时，需要使用定义好的地址，指定写入位置和写入大小，这与更新内存中的字节数组类似。闪存具有粒度，因此擦除和写入操作不仅必须采用固定大小，还必须按该大小对齐。例如，如果粒度为 4096 字节，而你请求擦除地址 4200 处的数据，那么从地址 4096 到 8192 的所有数据都可能被擦除。这意味着将音频数据写入闪存时，必须按正确大小分块。
 
 ### 任务 - 配置闪存
 
-1. 使用 PlatformIO 创建一个全新的 Wio Terminal 项目。将此项目命名为 `smart-timer`。在 `setup` 函数中添加代码以配置串口。
+1. 使用 PlatformIO 创建一个全新的 Wio Terminal 项目。将此项目命名为 `smart-timer`。在 `setup` 函数中添加代码以配置串行端口。
 
-1. 在 `platformio.ini` 文件中添加以下库依赖项，以提供对闪存的访问：
+1. 将以下库依赖项添加到 `platformio.ini` 文件中，以便访问闪存：
 
     ```ini
     lib_deps =
@@ -35,7 +35,7 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD 代表串行闪存通用驱动程序，是一个设计用于所有闪存芯片的库。
+    > 🎓 SFUD 是 Serial Flash Universal Driver（串行闪存通用驱动程序）的缩写，是一个旨在适用于所有闪存芯片的库
 
 1. 在 `setup` 函数中，添加以下代码以设置闪存存储库：
 
@@ -46,9 +46,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    此代码循环直到 SFUD 库初始化完成，然后开启快速读取。内置闪存可以通过队列串行外设接口 (QSPI) 访问，这是一种 SPI 控制器，允许通过队列进行连续访问，处理器使用率最低。这使得读取和写入闪存更快。
+    这段代码会循环等待，直到 SFUD 库完成初始化，然后启用快速读取。可以通过队列式串行外设接口访问内置闪存 (QSPI)，这是一种 SPI 控制器，可通过队列实现连续访问，同时尽量减少处理器的占用。这样可以加快闪存的读写速度。
 
-1. 在 `src` 文件夹中创建一个名为 `flash_writer.h` 的新文件。
+1. 在 `src` 文件夹中创建一个新文件，命名为 `flash_writer.h`.
 
 1. 在此文件顶部添加以下内容：
 
@@ -59,9 +59,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     #include <sfud.h>
     ```
 
-    这包括一些所需的头文件，包括用于与闪存交互的 SFUD 库头文件。
+    这会包含一些必需的头文件，其中包括用于与闪存交互的 SFUD 库头文件
 
-1. 在此新头文件中定义一个名为 `FlashWriter` 的类：
+1. 在这个新头文件中定义一个名为 `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     };
     ```
 
-1. 在 `private` 部分中，添加以下代码：
+1. 的类。 `private` 在
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     const sfud_flash *_flash;
     ```
 
-    这定义了一些字段，用于在写入闪存之前存储数据的缓冲区。有一个字节数组 `_sfudBuffer` 用于写入数据，当缓冲区满时，数据会写入闪存。字段 `_sfudBufferPos` 存储当前写入缓冲区的位置，`_sfudBufferWritePos` 存储写入闪存的位置。`_flash` 是指向要写入的闪存的指针——一些微控制器有多个闪存芯片。
+    部分中添加以下代码： `_sfudBuffer`这定义了一些字段，用于在将数据写入闪存之前暂存数据。这里有一个字节数组 `_sfudBufferPos` ，用于写入数据；数组填满时，数据就会写入闪存。字段 `_sfudBufferWritePos` 存储当前要写入此缓冲区的位置，而 `_flash` 存储闪存中的写入位置。字段
 
-1. 在 `public` 部分添加以下方法以初始化此类：
+1. 是指向要写入的闪存的指针——有些微控制器有多个闪存芯片。 `public` 在
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    此方法配置 Wio Terminal 上的闪存以进行写入，并根据闪存的粒度大小设置缓冲区。这是在 `init` 方法中，而不是构造函数中，因为需要在 `setup` 函数中设置闪存后调用此方法。
+    部分添加以下方法以初始化此类： `init` 这会配置 Wio Terminal 上要写入的闪存，并根据闪存的粒度大小设置缓冲区。这是一个 `setup` 方法，而不是构造函数，因为必须在
 
-1. 在 `public` 部分添加以下代码：
+1. 函数中设置好闪存后才能调用它。 `public` 在
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    此代码定义了将字节写入闪存存储系统的方法。它通过写入内存缓冲区来工作，该缓冲区大小与闪存的粒度大小一致，当缓冲区满时，数据会写入闪存，并擦除该位置的任何现有数据。还有一个 `flushSfudBuffer` 方法，用于写入不完整的缓冲区，因为捕获的数据不会是粒度大小的整数倍，因此需要写入数据的末尾部分。
+    部分添加以下代码： `flushSfudBuffer` 这段代码定义了向闪存存储系统写入字节的方法。它会先将数据写入大小适合闪存的内存缓冲区；缓冲区填满后，便会将其写入闪存，并擦除该位置的任何现有数据。此外，还有一个
 
-    > 💁 数据末尾部分可能会写入一些额外的无用数据，但这没关系，因为只会读取所需的数据。
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### 任务 - 设置音频捕获
+### 方法，用于写入未填满的缓冲区，因为捕获的数据长度不会恰好是粒度大小的整数倍，所以需要写入数据末尾的剩余部分。
 
-1. 在 `src` 文件夹中创建一个名为 `config.h` 的新文件。
+1. 任务 - 设置音频捕获 `src` 在 `config.h`.
 
-1. 在此文件顶部添加以下内容：
+1. 文件夹中创建一个新文件，命名为
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     #define ADC_BUF_LEN 1600
     ```
 
-    此代码设置了一些音频捕获的常量。
+    在此文件顶部添加以下内容：
 
-    | 常量                  | 值    | 描述 |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | 音频的采样率。16,000 表示 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | 要捕获的音频长度。设置为 4 秒。如果需要录制更长的音频，可以增加此值。 |
-    | SAMPLES               | 64000  | 将要捕获的音频样本总数。设置为采样率 * 秒数 |
-    | BUFFER_SIZE           | 128044 | 捕获音频的缓冲区大小。音频将以 WAV 文件格式捕获，其中 44 字节为头部，128,000 字节为音频数据（每个样本为 2 字节） |
-    | ADC_BUF_LEN           | 1600   | 用于从 DMAC 捕获音频的缓冲区大小 |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 如果您发现 4 秒太短以请求计时器，可以增加 `SAMPLE_LENGTH_SECONDS` 值，所有其他值将重新计算。
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. 在 `src` 文件夹中创建一个名为 `mic.h` 的新文件。
+1. 这段代码为音频捕获设置了一些常量。 `src` 在 `mic.h`.
 
-1. 在此文件顶部添加以下内容：
+1. 文件夹中创建一个新文件，命名为
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     #include "flash_writer.h"
     ```
 
-    这包括一些所需的头文件，包括 `config.h` 和 `FlashWriter` 头文件。
+    在此文件顶部添加以下内容： `config.h` 这会包含一些必需的头文件，包括 `FlashWriter` 和
 
-1. 添加以下内容以定义一个可以从麦克风捕获的 `Mic` 类：
+1. 头文件。 `Mic` 添加以下内容，定义一个
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     Mic mic;
     ```
 
-    此类目前只有几个字段，用于跟踪录音是否已开始，以及录音是否已准备好使用。当 DMAC 设置完成后，它会持续写入内存缓冲区，因此 `_isRecording` 标志决定是否处理这些缓冲区或忽略它们。`_isRecordingReady` 标志将在捕获所需的 4 秒音频后设置。`_writer` 字段用于将音频数据保存到闪存。
+    类，使其能够从麦克风捕获音频： `_isRecording` 此类目前只有几个字段，用于跟踪录音是否已开始，以及录音是否已准备好供使用。DMAC 设置完成后，会持续向内存缓冲区写入数据，因此 `_isRecordingReady` 标志用于决定是否处理这些数据。捕获到所需的 4 秒音频后，会设置 `_writer` 标志。字段
 
-    然后声明一个全局变量，用于 `Mic` 类的实例。
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. 在 `Mic` 类的 `private` 部分添加以下代码：
+1. 用于将音频数据保存到闪存。 `private` 在 `Mic` 部分中，为
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    此代码定义了一个 `configureDmaAdc` 方法，用于配置 DMAC，将其连接到 ADC，并设置为填充两个不同的交替缓冲区 `_adc_buf_0` 和 `_adc_buf_1`。
+    类添加以下代码： `configureDmaAdc` 这段代码定义了一个 `_adc_buf_0` 方法，用于配置 DMAC，将其连接到 ADC，并设置为交替填充两个不同的缓冲区， `_adc_buf_0`.
 
-    > 💁 微控制器开发的一个缺点是与硬件交互所需代码的复杂性，因为您的代码直接与硬件交互运行在非常低的级别。这段代码比您为单板计算机或桌面计算机编写的代码更复杂，因为没有操作系统提供帮助。虽然有一些库可以简化这一过程，但仍然存在很多复杂性。
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. 在此代码下方添加以下内容：
+1. 和
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    此代码将 WAV 文件头定义为一个占用 44 字节内存的结构。它向头部写入有关音频文件速率、大小和通道数量的详细信息。然后将此头部写入闪存。
+    。
 
-1. 在此代码下方添加以下内容以声明一个方法，当音频缓冲区准备好处理时调用：
+1. 在这段代码下方添加以下代码：
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    音频缓冲区是包含来自 ADC 的音频的 16 位整数数组。ADC 返回 12 位无符号值（0-1023），因此需要将其转换为 16 位有符号值，然后转换为 2 字节以存储为原始二进制数据。
+    这段代码将 WAV 头定义为一个占用 44 字节内存的结构体。它会写入音频文件的采样率、大小和声道数等信息。随后，这个头会被写入闪存 (0-1023)在此代码下方添加以下内容，声明一个在音频缓冲区准备好处理时调用的方法：
 
-    这些字节被写入闪存缓冲区。写入从索引 44 开始——这是 WAV 文件头部写入的 44 字节偏移量。一旦捕获了所需音频长度的所有字节，剩余数据会写入闪存。
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. 在 `Mic` 类的 `public` 部分添加以下代码：
+1. 音频缓冲区是由 16 位整数构成的数组，其中包含来自 ADC 的音频数据。ADC 返回的是 12 位无符号值 `public` （0-1023） `Mic` ，因此需要将这些值转换为 16 位有符号值，然后再转换为 2 个字节，以原始二进制数据的形式存储。
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    此代码将由 DMAC 调用，以通知您的代码处理缓冲区。它检查是否有数据需要处理，并调用 `audioCallback` 方法处理相关缓冲区。
+    在 `audioCallback` 部分中，为
 
-1. 在类外部，在 `Mic mic;` 声明之后添加以下代码：
+1. 类添加以下代码： `Mic mic;` DMAC 会调用这段代码，通知你的代码处理缓冲区。它会检查是否有数据需要处理，并使用相应的缓冲区调用
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    `DMAC_1_Handler` 将由 DMAC 调用，当缓冲区准备好处理时。此函数通过名称找到，因此只需存在即可被调用。
+    方法。 `DMAC_1_Handler` 在
 
-1. 在 `Mic` 类的 `public` 部分添加以下两个方法：
+1. 声明之后，在类外添加以下代码： `public` 当缓冲区准备好处理时，DMAC 会调用 `Mic` 。系统会按名称查找此函数，因此只需定义它即可供调用。
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    `init` 方法包含初始化 `Mic` 类的代码。此方法设置麦克风引脚的正确电压，设置闪存写入器，写入 WAV 文件头部，并配置 DMAC。`reset` 方法在音频捕获并使用后重置闪存并重新写入头部。
+    在 `init` 部分中，为 `Mic` 类添加以下两个方法： `reset` 方法包含用于初始化
 
-### 任务 - 捕获音频
+### 类的代码。此方法会为 Mic 引脚设置正确的电压、设置闪存写入器、写入 WAV 文件头并配置 DMAC。音频捕获并使用完成后，
 
-1. 在 `main.cpp` 文件中，为 `mic.h` 头文件添加一个 include 指令：
+1. 方法会重置闪存并重新写入文件头。 `main.cpp` 任务 - 捕获音频 `mic.h` 在
 
     ```cpp
     #include "mic.h"
     ```
 
-1. 在 `setup` 函数中，初始化 C 按钮。当按下此按钮时，将开始音频捕获，并持续 4 秒：
+1. 文件中，为 `setup` 头文件添加一条 include 指令：
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. 在此代码下方，初始化麦克风，然后在控制台打印音频已准备好捕获：
+1. 在
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     Serial.println("Ready.");
     ```
 
-1. 在 `loop` 函数上方定义一个函数以处理捕获的音频。目前此函数不执行任何操作，但稍后在课程中它会将语音发送以转换为文本：
+1. 函数中初始化 C 按钮。按下此按钮后将开始捕获音频，并持续 4 秒： `loop` 在此代码下方初始化麦克风，然后在控制台打印音频已准备好捕获的提示：
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-1. 在 `loop` 函数中添加以下内容：
+1. 在 `loop` 函数上方定义一个函数，用于处理捕获的音频。目前此函数不执行任何操作，但在本课后续部分中，它会发送语音以便转换为文本：
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     }
     ```
 
-    此代码检查 C 按钮，如果按下并且录音尚未开始，则将 `Mic` 类的 `_isRecording` 字段设置为 true。这将导致 `Mic` 类的 `audioCallback` 方法存储音频，直到捕获了 4 秒的音频。一旦捕获了 4 秒的音频，`_isRecording` 字段将设置为 false，`_isRecordingReady` 字段将设置为 true。然后在 `loop` 函数中检查此字段，当为 true 时调用 `processAudio` 函数，然后重置 `Mic` 类。
+    将以下内容添加到 `_isRecording` 函数中： `Mic` 这段代码会检查 C 按钮；如果按下按钮且录音尚未开始，就会将 `audioCallback` 类的 `Mic` 字段设为 true。这会使 `_isRecording` 类的 `_isRecordingReady` 方法存储音频，直到捕获满 4 秒。捕获满 4 秒后， `loop` 字段会被设为 false，而 `processAudio` 字段会被设为 true。随后会在
 
-1. 构建此代码，将其上传到您的 Wio Terminal，并通过串行监视器进行测试。按下 C 按钮（左侧靠近电源开关的按钮），然后说话。将捕获 4 秒的音频。
+1. 函数中检查此字段；如果为 true，就会调用 (函数，然后重置麦克风类。)编译此代码，将其上传到 Wio Terminal，并通过串行监视器进行测试。按下 C 按钮（左侧靠近电源开关的那个按钮），然后说话。系统将捕获 4 秒音频。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,8 +530,14 @@ DMAC 可以以固定间隔从 ADC 捕获音频，例如以每秒 16,000 次的�
     Starting recording...
     Finished recording
     ```
-💁 你可以在 [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) 文件夹中找到此代码。
-😀 您的音频录制程序大获成功！
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原文档的原始语言版本为权威来源。对于关键信息，建议使用专业人工翻译。我们对因使用本翻译而引起的任何误解或误读不承担责任。
+> 💁 你可以在 [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) 文件夹中找到这段代码。
+
+😀 你的音频录制程序运行成功了!
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

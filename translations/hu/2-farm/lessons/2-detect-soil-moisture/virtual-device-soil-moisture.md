@@ -1,38 +1,38 @@
-# Talajnedvesség mérése - Virtuális IoT Hardver
+# Talajnedvesség mérése – virtuális IoT-hardver
 
-Ebben a leckében hozzáad egy kapacitív talajnedvesség-érzékelőt a virtuális IoT eszközéhez, és értékeket olvas le róla.
+A lecke ezen részében egy kapacitív talajnedvesség-érzékelőt adsz hozzá a virtuális IoT-eszközödhöz, és leolvasod az értékeit.
 
-## Virtuális Hardver
+## Virtuális hardver
 
-A virtuális IoT eszköz egy szimulált Grove kapacitív talajnedvesség-érzékelőt fog használni. Ez a labor ugyanúgy működik, mintha egy Raspberry Pi-t használnánk egy fizikai Grove kapacitív talajnedvesség-érzékelővel.
+A virtuális IoT-eszköz egy szimulált Grove kapacitív talajnedvesség-érzékelőt fog használni. Így ez a labor ugyanúgy működik, mint amikor egy fizikai Grove kapacitív talajnedvesség-érzékelővel felszerelt Raspberry Pi-t használsz.
 
-Egy fizikai IoT eszközben a talajnedvesség-érzékelő egy kapacitív érzékelő lenne, amely a talaj nedvességtartalmát méri a talaj kapacitásának érzékelésével, amely tulajdonság változik a talaj nedvességtartalmának változásával. Ahogy a talaj nedvességtartalma nő, a feszültség csökken.
+Egy fizikai IoT-eszközben a talajnedvesség-érzékelő kapacitív érzékelő lenne, amely a talaj kapacitásának érzékelésével méri a talaj nedvességtartalmát. Ez a tulajdonság a talaj nedvességtartalmának változásával együtt változik. A talaj nedvességtartalmának növekedésével a feszültség csökken.
 
-Ez egy analóg érzékelő, amely egy szimulált 10 bites ADC-t használ, hogy 1-1,023 közötti értéket adjon vissza.
+Ez egy analóg érzékelő, ezért egy szimulált 10 bites ADC-t használ az 1 és 1 023 közötti értékek jelentésére.
 
-### Talajnedvesség-érzékelő hozzáadása a CounterFithez
+### A talajnedvesség-érzékelő hozzáadása a CounterFithez
 
-Ahhoz, hogy virtuális talajnedvesség-érzékelőt használjon, hozzá kell adnia azt a CounterFit alkalmazáshoz.
+Virtuális talajnedvesség-érzékelő használatához hozzá kell adnod azt a CounterFit alkalmazáshoz.
 
-#### Feladat - Talajnedvesség-érzékelő hozzáadása a CounterFithez
+#### Feladat – A talajnedvesség-érzékelő hozzáadása a CounterFithez
 
-Adja hozzá a talajnedvesség-érzékelőt a CounterFit alkalmazáshoz.
+Add hozzá a talajnedvesség-érzékelőt a CounterFit alkalmazáshoz.
 
-1. Hozzon létre egy új Python alkalmazást a számítógépén egy `soil-moisture-sensor` nevű mappában, amely egyetlen `app.py` fájlt és egy Python virtuális környezetet tartalmaz, majd adja hozzá a CounterFit pip csomagokat.
+1. Hozz létre egy új Python-alkalmazást a számítógépeden egy ilyen nevű mappában: `soil-moisture-sensor` egy ilyen nevű fájllal: `app.py` valamint egy Python virtuális környezettel, és add hozzá a CounterFit pip-csomagokat.
 
-    > ⚠️ Ha szükséges, hivatkozhat [az első leckében található CounterFit Python projekt létrehozására és beállítására vonatkozó utasításokra](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Szükség esetén lásd [az 1. leckében található útmutatót egy CounterFit Python-projekt létrehozásáról és beállításáról](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Győződjön meg arról, hogy a CounterFit webalkalmazás fut.
+1. Győződj meg arról, hogy a CounterFit webalkalmazás fut.
 
-1. Hozzon létre egy talajnedvesség-érzékelőt:
+1. Hozz létre egy talajnedvesség-érzékelőt:
 
-    1. A *Create sensor* mezőben, a *Sensors* panelen, nyissa le a *Sensor type* mezőt, és válassza ki a *Soil Moisture* opciót.
+    1. A *Érzékelő létrehozása* mezőben, az *Érzékelők* panelen nyisd le az *Érzékelőtípus* mezőt, majd válaszd ki a *Talajnedvesség*.
 
-    1. Hagyja a *Units* beállítást *NoUnits* értéken.
+    1. Hagyd a *Mértékegységek* beállítást *Nincs mértékegység*
 
-    1. Győződjön meg arról, hogy a *Pin* értéke *0*.
+    1. Győződj meg arról, hogy a *Tű* értéke *0*
 
-    1. Válassza ki az **Add** gombot, hogy létrehozza a *Soil Moisture* érzékelőt a 0-s csatlakozón.
+    1. Válaszd ki a **Hozzáadás** gombot a *Talajnedvesség* érzékelő létrehozásához a 0-s tűn
 
     ![A talajnedvesség-érzékelő beállításai](../../../../../translated_images/hu/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
@@ -40,43 +40,43 @@ Adja hozzá a talajnedvesség-érzékelőt a CounterFit alkalmazáshoz.
 
     ![A létrehozott talajnedvesség-érzékelő](../../../../../translated_images/hu/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
-## Talajnedvesség-érzékelő alkalmazás programozása
+## A talajnedvesség-érzékelő alkalmazás programozása
 
-Most már programozhatja a talajnedvesség-érzékelő alkalmazást a CounterFit érzékelők használatával.
+A talajnedvesség-érzékelő alkalmazása most már programozható a CounterFit-érzékelők használatával.
 
-### Feladat - Talajnedvesség-érzékelő alkalmazás programozása
+### Feladat – A talajnedvesség-érzékelő alkalmazás programozása
 
-Programozza a talajnedvesség-érzékelő alkalmazást.
+Programozd a talajnedvesség-érzékelő alkalmazást.
 
-1. Győződjön meg arról, hogy a `soil-moisture-sensor` alkalmazás meg van nyitva a VS Code-ban.
+1. Győződj meg arról, hogy a `soil-moisture-sensor` alkalmazás meg van nyitva a VS Code-ban
 
-1. Nyissa meg az `app.py` fájlt.
+1. Nyisd meg a `app.py` fájlt
 
-1. Adja hozzá a következő kódot az `app.py` fájl tetejére, hogy csatlakoztassa az alkalmazást a CounterFithez:
+1. Add hozzá a következő kódot a(z) `app.py` elejéhez, hogy az alkalmazás csatlakozzon a CounterFithez:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Adja hozzá a következő kódot az `app.py` fájlhoz, hogy importálja a szükséges könyvtárakat:
+1. Add hozzá a következő kódot a(z) `app.py` fájlhoz a szükséges könyvtárak importálásához:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    Az `import time` utasítás importálja a `time` modult, amelyet később használni fogunk ebben a feladatban.
+    A `import time` utasítás importálja a `time` modult, amelyet később használunk ebben a feladatban.
 
-    A `from counterfit_shims_grove.adc import ADC` utasítás importálja az `ADC` osztályt, amely lehetővé teszi a szimulált analóg-digitális átalakítóval való interakciót, amely csatlakozhat egy CounterFit érzékelőhöz.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Adja hozzá a következő kódot az alá, hogy létrehozzon egy példányt az `ADC` osztályból:
+1. Add hozzá az alábbi kódot, hogy létrehozd a(z) `ADC` osztály egy példányát:
 
     ```python
     adc = ADC()
     ```
 
-1. Hozzon létre egy végtelen ciklust, amely olvas az ADC-ről a 0-s csatlakozón, és kiírja az eredményt a konzolra. Ez a ciklus 10 másodpercet várhat az olvasások között.
+1. Adj hozzá egy végtelen ciklust, amely a 0-s tűn lévő ADC-ről olvas, és az eredményt a konzolra írja. Ezután a ciklus az olvasások között 10 másodpercet várakozhat.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Programozza a talajnedvesség-érzékelő alkalmazást.
         time.sleep(10)
     ```
 
-1. A CounterFit alkalmazásban változtassa meg a talajnedvesség-érzékelő értékét, amelyet az alkalmazás olvasni fog. Ezt kétféleképpen teheti meg:
+1. A CounterFit alkalmazásban módosítsd az alkalmazás által leolvasandó talajnedvesség-érzékelő értékét. Ezt kétféleképpen teheted meg:
 
-    * Írjon be egy számot a talajnedvesség-érzékelő *Value* mezőjébe, majd válassza ki a **Set** gombot. Az Ön által megadott szám lesz az érzékelő által visszaadott érték.
+    * Írj be egy számot a talajnedvesség-érzékelő *Érték* mezőjébe, majd válaszd a **Beállítás** gombot. A beírt szám lesz az érzékelő által visszaadott érték.
 
-    * Jelölje be a *Random* jelölőnégyzetet, és adjon meg egy *Min* és *Max* értéket, majd válassza ki a **Set** gombot. Minden alkalommal, amikor az érzékelő értéket olvas, egy *Min* és *Max* közötti véletlenszámot fog olvasni.
+    * Jelöld be a *Véletlenszerű* jelölőnégyzetet, majd adj meg egy *Min.* és egy *Max.* értéket, aztán válaszd a **Beállítás** gombot. Az érzékelő minden leolvasáskor egy véletlenszerű számot ad vissza a következő értékek között: *Min.* és *Max.*.
 
-1. Futtassa a Python alkalmazást. Látni fogja a talajnedvesség-méréseket a konzolon. Változtassa meg a *Value* vagy a *Random* beállításokat, hogy lássa az értékek változását.
+1. Futtasd a Python-alkalmazást. A talajnedvesség-mérések megjelennek a konzolon. Módosítsd az *Érték* vagy a *Véletlenszerű* beállításokat, és figyeld meg, hogyan változik az érték.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Programozza a talajnedvesség-érzékelő alkalmazást.
     Soil Moisture: 388
     ```
 
-> 💁 Ezt a kódot megtalálja a [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) mappában.
+> 💁 Ezt a kódot a(z) [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) mappában találod.
 
-😀 A talajnedvesség-érzékelő programja sikeresen működött!
+Sikeresen elkészítetted a talajnedvesség-érzékelő programját!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

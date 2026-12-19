@@ -1,41 +1,41 @@
 # Helyadatok vizualizálása
 
-![A leckéről készült sketchnote áttekintése](../../../../../translated_images/hu/lesson-13.a259db1485021be7.webp)
+![Az óra áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Sketchnote készítője: [Nitya Narasimhan](https://github.com/nitya). A nagyobb méretű változat megtekintéséhez kattintson a képre.
 
-Ez a videó áttekintést nyújt az Azure Maps és IoT szolgáltatásról, amelyet ebben a leckében fogunk tárgyalni.
+Ez a videó áttekintést nyújt az IoT-vel használt Azure Mapsről, amely szolgáltatással ebben az órában foglalkozunk.
 
-[![Azure Maps - A Microsoft Azure vállalati helymeghatározási platformja](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps – a Microsoft Azure vállalati helymeghatározó platformja](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Kattints a fenti képre a videó megtekintéséhez
+> 🎥 Kattintson a fenti képre a videó megtekintéséhez
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Bevezetés
 
-Az előző leckében megtanultad, hogyan gyűjts GPS adatokat az érzékelőidről, és hogyan mentsd el őket a felhőbe egy tárolóba szerver nélküli kód segítségével. Most felfedezheted, hogyan lehet ezeket a pontokat megjeleníteni egy Azure térképen. Megtanulod, hogyan hozz létre térképet egy weboldalon, megismered a GeoJSON adatformátumot, és megtudod, hogyan használhatod azt az összegyűjtött GPS pontok térképen való ábrázolására.
+Az előző órán megtanultad, hogyan juttathatod el az érzékelőidtől származó GPS-adatokat a felhőbe, és hogyan mentheted őket egy tárolóba kiszolgáló nélküli kód használatával. Most megtudod, hogyan jelenítheted meg ezeket a pontokat egy Azure-térképen. Megtanulod, hogyan hozhatsz létre térképet egy weboldalon, megismered a GeoJSON-adatformátumot, és azt is, hogyan használhatod az összegyűjtött GPS-pontok térképen való ábrázolásához.
 
-Ebben a leckében az alábbiakat fogjuk tárgyalni:
+Ebben az órában a következő témákkal foglalkozunk:
 
-* [Mi az adatvizualizáció](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Térképszolgáltatások](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Azure Maps erőforrás létrehozása](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Térkép megjelenítése weboldalon](../../../../../3-transport/lessons/3-visualize-location-data)
-* [A GeoJSON formátum](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GPS adatok ábrázolása térképen GeoJSON segítségével](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Mi az adatvizualizáció?](#what-is-data-visualization)
+* [Térképszolgáltatások](#map-services)
+* [Azure Maps-erőforrás létrehozása](#create-an-azure-maps-resource)
+* [Térkép megjelenítése egy weboldalon](#show-a-map-on-a-web-page)
+* [A GeoJSON-formátum](#the-geojson-format)
+* [GPS-adatok ábrázolása térképen GeoJSON használatával](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Ez a lecke egy kis mennyiségű HTML és JavaScript használatát igényli. Ha többet szeretnél megtudni a webfejlesztésről HTML és JavaScript segítségével, nézd meg a [Webfejlesztés kezdőknek](https://github.com/microsoft/Web-Dev-For-Beginners) című anyagot.
+> 💁 Ebben az órában egy kevés HTML-t és JavaScriptet is használunk. Ha többet szeretnél megtudni a HTML-t és JavaScriptet használó webfejlesztésről, nézd meg a következőt: [Webfejlesztés kezdőknek](https://github.com/microsoft/Web-Dev-For-Beginners).
 
-## Mi az adatvizualizáció
+## Mi az adatvizualizáció?
 
-Az adatvizualizáció, ahogy a neve is sugallja, az adatok olyan módon történő megjelenítéséről szól, amely megkönnyíti az emberek számára azok megértését. Általában diagramokkal és grafikonokkal társítják, de bármilyen képi ábrázolás, amely segíti az embereket az adatok jobb megértésében és döntéshozatalban.
+Az adatvizualizáció – ahogy a neve is sugallja – az adatok olyan módon történő megjelenítését jelenti, amely megkönnyíti az emberek számára azok megértését. Általában diagramokhoz és grafikonokhoz kapcsolódik, de minden olyan képi ábrázolás ide tartozik, amely nemcsak az adatok jobb megértését segíti, hanem a döntéshozatalt is támogatja.
 
-Egy egyszerű példát véve - a farm projektnél talajnedvesség adatokat gyűjtöttél. Egy táblázat, amely az óránkénti talajnedvesség adatokat tartalmazza 2021. június 1-jén, így nézhet ki:
+Vegyünk egy egyszerű példát: a farmprojektben talajnedvesség-adatokat gyűjtöttél. A 2021. június 1-jén óránként rögzített talajnedvesség-adatok táblázata például így nézhet ki:
 
-| Dátum            | Érték   |
+| Dátum             | Mért érték |
 | ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
@@ -62,47 +62,47 @@ Egy egyszerű példát véve - a farm projektnél talajnedvesség adatokat gyűj
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Emberként ennek az adatnak a megértése nehéz lehet. Ez egy számokból álló fal, amelynek nincs jelentése. Az adatok vizualizálásának első lépéseként egy vonaldiagramon ábrázolhatjuk őket:
+Emberként nehéz lehet megérteni ezeket az adatokat. Számok sora, amelyek önmagukban nem sokat mondanak. Az adatok vizualizálásának első lépéseként ábrázolhatjuk őket egy vonaldiagramon:
 
 ![A fenti adatok vonaldiagramja](../../../../../translated_images/hu/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Ez tovább javítható egy vonal hozzáadásával, amely jelzi, hogy az automatikus öntözőrendszer bekapcsolt, amikor a talajnedvesség értéke elérte a 450-et:
+Ezt továbbfejleszthetjük egy olyan vonal hozzáadásával, amely jelzi, mikor kapcsolt be az automatikus öntözőrendszer 450-es talajnedvesség-értéknél:
 
-![Talajnedvesség vonaldiagramja egy 450-es vonallal](../../../../../translated_images/hu/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![A talajnedvesség vonaldiagramja, 450-es értéknél húzott vonallal](../../../../../translated_images/hu/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Ez a diagram gyorsan megmutatja nemcsak a talajnedvesség szintjeit, hanem azokat a pontokat is, ahol az öntözőrendszer bekapcsolt.
+Ez a diagram gyorsan megmutatja nemcsak a talaj nedvességtartalmának értékeit, hanem azt is, hogy mikor kapcsolt be az öntözőrendszer.
 
-A diagramok nem az egyetlen eszköz az adatok vizualizálására. Az időjárást követő IoT eszközök webes vagy mobilalkalmazásokban vizualizálhatják az időjárási körülményeket szimbólumokkal, például felhő szimbólummal a felhős napokra, esőfelhővel az esős napokra stb. Számos módja van az adatok vizualizálásának, sok komoly, néhány szórakoztató.
+Nem csak diagramokkal lehet adatokat vizualizálni. Az időjárást figyelő IoT-eszközök webes vagy mobilalkalmazásai például jelképekkel jeleníthetik meg az időjárási viszonyokat: felhővel a felhős napokat, esőfelhővel az esős napokat, és így tovább. Az adatok vizualizálására rengeteg módszer létezik, némelyik komoly, mások szórakoztatóak.
 
-✅ Gondolj azokra a módokra, ahogyan már láttál adatokat vizualizálva. Melyik módszer volt a legérthetőbb, és melyik segített a leggyorsabban döntést hozni?
+✅ Gondold át, milyen adatvizualizációkat láttál már. Mely módszerek voltak a legérthetőbbek, és melyek segítettek a leggyorsabban döntést hozni?
 
-A legjobb vizualizációk lehetővé teszik az emberek számára, hogy gyorsan döntéseket hozzanak. Például egy falnyi műszer, amely ipari gépek mindenféle értékeit mutatja, nehezen feldolgozható, de egy villogó piros fény, amikor valami elromlik, lehetővé teszi az ember számára, hogy döntést hozzon. Néha a legjobb vizualizáció egy villogó fény!
+A legjobb vizualizációk segítenek az embereknek gyorsan döntéseket hozni. Például egy ipari gépek mindenféle értékeit mutató mérőműszerfalat nehéz áttekinteni, egy hiba esetén felvillanó piros fény viszont lehetővé teszi, hogy az ember döntést hozzon. Néha a villogó fény a legjobb vizualizáció!
 
-GPS adatokkal dolgozva a legérthetőbb vizualizáció az lehet, ha az adatokat térképen ábrázoljuk. Egy térkép, amely például szállító teherautókat mutat, segíthet egy feldolgozóüzem dolgozóinak látni, mikor érkeznek meg a teherautók. Ha ez a térkép nemcsak a teherautók aktuális helyét mutatja, hanem információt ad a teherautó tartalmáról is, akkor az üzem dolgozói ennek megfelelően tervezhetnek - ha például egy hűtött teherautót látnak közelben, tudják, hogy helyet kell készíteniük a hűtőben.
+GPS-adatok esetén az adatok térképen történő ábrázolása lehet a legérthetőbb megjelenítési mód. Egy kézbesítő teherautókat ábrázoló térkép például segíthet a feldolgozóüzem dolgozóinak látni, mikor érkeznek meg a teherautók. Ha a térkép nemcsak a teherautók aktuális helyét mutatja, hanem azt is, hogy mit szállítanak, az üzem dolgozói ennek megfelelően tervezhetnek: ha látják, hogy egy hűtött teherautó van a közelben, előkészíthetik a helyet a hűtőben.
 
 ## Térképszolgáltatások
 
-A térképekkel való munka érdekes feladat, és sokféle térképszolgáltatás közül választhatsz, például Bing Maps, Leaflet, Open Street Maps és Google Maps. Ebben a leckében az [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) szolgáltatást fogod megismerni, és megtanulod, hogyan jelenítheted meg GPS adataidat.
+A térképekkel való munka érdekes feladat, és számos megoldás közül választhatsz, például a Bing Maps, a Leaflet, az Open Street Maps és a Google Maps közül. Ebben az órában megismered az [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) szolgáltatást, valamint azt, hogyan jelenítheti meg a GPS-adataidat.
 
-![Az Azure Maps logója](../../../../../translated_images/hu/azure-maps-logo.35d01dcfbd81fe61.webp)
+![Az Azure Maps emblémája](../../../../../translated_images/hu/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Az Azure Maps "egy gyűjteménye geospaciális szolgáltatásoknak és SDK-knak, amelyek friss térképadatokat használnak, hogy földrajzi kontextust biztosítsanak webes és mobilalkalmazások számára." A fejlesztők eszközöket kapnak gyönyörű, interaktív térképek létrehozásához, amelyek például ajánlott útvonalakat, forgalmi eseményekről szóló információkat, beltéri navigációt, keresési lehetőségeket, magassági adatokat, időjárási szolgáltatásokat és még sok mást kínálnak.
+Az Azure Maps „térinformatikai szolgáltatások és SDK-k gyűjteménye, amely naprakész térképadatokkal biztosít földrajzi kontextust webes és mobilalkalmazások számára”. A fejlesztők olyan eszközöket kapnak, amelyekkel gyönyörű, interaktív térképeket készíthetnek. Ezek például ajánlott útvonalakat jeleníthetnek meg a forgalom figyelembevételével, tájékoztatást adhatnak a forgalmi eseményekről, beltéri navigációt, keresési lehetőségeket, magassági adatokat és időjárási szolgáltatásokat biztosíthatnak, és még sok minden másra is használhatók.
 
-✅ Kísérletezz néhány [kódmintával térképekhez](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Próbálj ki néhány [térképes kódmintát](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-A térképeket megjelenítheted üres vászonként, csempékként, műholdképként, műholdképként utakkal, különböző típusú szürkeárnyalatos térképként, domborzati árnyékolással, éjszakai nézetként vagy nagy kontrasztú térképként. Valós idejű frissítéseket kaphatsz térképeiden, ha integrálod őket az [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn) szolgáltatással. Szabályozhatod térképeid viselkedését és megjelenését különböző vezérlők engedélyezésével, amelyek lehetővé teszik a térkép reagálását eseményekre, például csípésre, húzásra és kattintásra. A térképed megjelenését rétegek hozzáadásával szabályozhatod, amelyek buborékokat, vonalakat, sokszögeket, hőtérképeket és még sok mást tartalmazhatnak. Az általad választott SDK határozza meg, hogy melyik térképtípust valósítod meg.
+A térképeket megjelenítheted üres vászonként, csempékként, műholdképként, utakra illesztett műholdképként, különféle szürkeárnyalatos térképként, domborzatárnyékolással a magasság szemléltetésére, éjszakai térképként, valamint nagy kontrasztú térképként. A térképeket az [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn)szolgáltatással integrálva valós idejű frissítéseket kaphatsz. A térképek viselkedését és megjelenését különböző vezérlőkkel szabályozhatod, amelyek lehetővé teszik, hogy a térkép reagáljon például a csippentésre, húzásra és kattintásra. A térkép megjelenésének szabályozásához rétegeket adhatsz hozzá, például buborékokat, vonalakat, sokszögeket és hőtérképeket. A megvalósítandó térképstílus az SDK kiválasztásától függ.
 
-Az Azure Maps API-khoz hozzáférhetsz a [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), a [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), vagy, ha mobilalkalmazást építesz, az [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android) használatával.
+Az Azure Maps API-kat a következők segítségével érheted el: [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), továbbá a [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)segítségével, vagy – ha mobilalkalmazást fejlesztesz – az [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-Ebben a leckében a webes SDK-t fogod használni, hogy térképet rajzolj és megjelenítsd az érzékelőd GPS helyadatait.
+segítségével. Ebben az órában a webes SDK-val rajzolsz térképet, és megjeleníted rajta az érzékelőd GPS-helyzetének útvonalát.
 
-## Azure Maps erőforrás létrehozása
+## Azure Maps-erőforrás létrehozása
 
-Az első lépés egy Azure Maps fiók létrehozása.
+Első lépésként hozz létre egy Azure Maps-fiókot.
 
-### Feladat - Azure Maps erőforrás létrehozása
+### Feladat – Azure Maps-erőforrás létrehozása
 
-1. Futtasd az alábbi parancsot a Terminálodban vagy Parancssorodban, hogy létrehozz egy Azure Maps erőforrást a `gps-sensor` erőforráscsoportban:
+1. Futtasd a következő parancsot a terminálban vagy a parancssorban egy Azure Maps-erőforrás létrehozásához a következőben: `gps-sensor` erőforráscsoport:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Az első lépés egy Azure Maps fiók létrehozása.
                            --sku S1
     ```
 
-    Ez létrehoz egy `gps-sensor` nevű Azure Maps erőforrást. Az alkalmazott szint az `S1`, amely egy fizetős szint, amely számos funkciót tartalmaz, de nagylelkű mennyiségű ingyenes hívást kínál.
+    Ezzel létrejön egy Azure Maps-erőforrás, amelynek neve `gps-sensor`. A használt tarifacsomag: `S1`, amely fizetős csomag, számos funkciót tartalmaz, és nagy mennyiségű ingyenes hívást biztosít.
 
-    > 💁 Az Azure Maps használatának költségeit a [Azure Maps árképzési oldalán](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn) tekintheted meg.
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Szükséged lesz egy API kulcsra a térképerőforráshoz. Használd az alábbi parancsot ennek megszerzéséhez:
+1. Szükséged lesz egy API-kulcsra a térképerőforráshoz. A kulcs lekéréséhez használd a következő parancsot:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Az első lépés egy Azure Maps fiók létrehozása.
                               --output table
     ```
 
-    Másold ki a `PrimaryKey` értékét.
+    Másold ki a `PrimaryKey` értéket.
 
-## Térkép megjelenítése weboldalon
+## Térkép megjelenítése egy weboldalon
 
-Most megteheted a következő lépést, amely egy térkép megjelenítése egy weboldalon. Csak egy `html` fájlt fogunk használni a kis webalkalmazásodhoz; ne feledd, hogy egy éles vagy csapatkörnyezetben a webalkalmazásod valószínűleg több mozgó alkotóelemmel fog rendelkezni!
+Most megteheted a következő lépést, és megjelenítheted a térképet egy weboldalon. Mindössze egyetlen `html` fájlt használunk a kis webalkalmazáshoz; ne feledd, hogy éles vagy csapatkörnyezetben a webalkalmazásod valószínűleg több összetevőből fog állni!
 
-### Feladat - térkép megjelenítése weboldalon
+### Feladat – térkép megjelenítése egy weboldalon
 
-1. Hozz létre egy index.html nevű fájlt egy mappában a számítógépeden. Adj hozzá HTML jelölést a térképhez:
+1. Hozz létre egy index.html nevű fájlt egy tetszőleges mappában a helyi számítógépeden. Adj hozzá HTML-jelölést a térkép megjelenítéséhez:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Most megteheted a következő lépést, amely egy térkép megjelenítése egy w
     </html>
     ```
 
-    A térkép a `myMap` `div`-ben fog betöltődni. Néhány stílus lehetővé teszi, hogy az oldal szélességét és magasságát kitöltse.
+    A térkép a következőben fog betöltődni: `myMap` `div`. Néhány stílusbeállítás lehetővé teszi, hogy az oldal teljes szélességét és magasságát kitöltse.
 
-    > 🎓 A `div` egy weboldal szekciója, amely elnevezhető és stílusozható.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Az `<head>` nyitó tag alatt adj hozzá egy külső stíluslapot a térkép megjelenítésének szabályozásához, és egy külső szkriptet a Web SDK-ból a viselkedésének kezeléséhez:
+1. A nyitó `<head>` címke alá illessz be egy külső stíluslapot a térkép megjelenítésének szabályozásához, valamint egy külső szkriptet a Web SDK-ból a viselkedésének kezeléséhez:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Ez a stíluslap tartalmazza a térkép kinézetének beállításait, és a szkriptfájl tartalmazza a térkép betöltéséhez szükséges kódot. Ennek a kódnak a hozzáadása hasonló a C++ fejlécfájlok vagy Python modulok importálásához.
+    Ez a stíluslap tartalmazza a térkép megjelenésének beállításait, a szkriptfájl pedig a térkép betöltéséhez szükséges kódot. Ennek a kódnak a hozzáadása hasonló a C++ fejlécfájlok beillesztéséhez vagy a Python-modulok importálásához.
 
-1. A szkript alatt adj hozzá egy szkriptblokkot a térkép elindításához.
+1. A szkript után adj hozzá egy szkriptblokkot a térkép elindításához.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Most megteheted a következő lépést, amely egy térkép megjelenítése egy w
     </script>
     ```
 
-    Cseréld ki `<subscription_key>`-t az Azure Maps fiókod API kulcsára.
+    Cseréld le ezt: `<subscription_key>` az Azure Maps-fiókod API-kulcsára.
 
-    Ha megnyitod az `index.html` fájlt egy webböngészőben, egy térképet kell látnod, amely a Seattle környékére van fókuszálva.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Egy térkép, amely Seattle-t, egy várost Washington államban, USA-ban mutat](../../../../../translated_images/hu/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/hu/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Kísérletezz a zoom és középpont paraméterekkel, hogy megváltoztasd a térkép megjelenítését. Hozzáadhatsz különböző koordinátákat, amelyek megfelelnek az adataid szélességi és hosszúsági értékeinek, hogy újraközéppontozd a térképet.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Jobb módja a webalkalmazások helyi futtatásának, ha telepíted a [http-server](https://www.npmjs.com/package/http-server) eszközt. Ehhez szükséged lesz a [node.js](https://nodejs.org/) és [npm](https://www.npmjs.com/) telepítésére. Miután ezek az eszközök telepítve vannak, navigálj az `index.html` fájl helyére, és írd be a `http-server` parancsot. A webalkalmazás megnyílik egy helyi webszerveren [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 A webalkalmazások helyi futtatásának jobb módja, ha telepíted a következőt: [http-server](https://www.npmjs.com/package/http-server). Ehhez a következőkre lesz szükséged: [node.js](https://nodejs.org/) és [npm](https://www.npmjs.com/) telepítve kell legyenek az eszköz használata előtt. Ha már telepítetted őket, navigálj a következő helyére: `index.html` fájl, majd írd be a következőt: `http-server`. A webalkalmazás egy helyi webszerveren fog megnyílni [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
-## A GeoJSON formátum
+## A GeoJSON-formátum
 
-Most, hogy a webalkalmazásod készen áll, és a térkép megjelenik, ki kell nyerned a GPS adatokat a tárolódból, és meg kell jelenítened őket egy rétegben jelölőkkel a térkép tetején. Mielőtt ezt megtennénk, nézzük meg a [GeoJSON](https://wikipedia.org/wiki/GeoJSON) formátumot, amelyet az Azure Maps igényel.
+Most, hogy elkészült a webalkalmazásod, és megjelenik benne a térkép, ki kell nyerned a GPS-adatokat a tárfiókodból, és jelölőrétegként meg kell jelenítened őket a térképen. Mielőtt ezt megtennénk, nézzük meg a [GeoJSON](https://wikipedia.org/wiki/GeoJSON) formátumot, amelyet az Azure Maps igényel.
 
-[GeoJSON](https://geojson.org/) egy nyílt szabványú JSON specifikáció, amely különleges formázást tartalmaz, amelyet földrajzi adatok kezelésére terveztek. Megismerheted, ha mintaadatokat tesztelsz a [geojson.io](https://geojson.io) segítségével, amely szintén hasznos eszköz a GeoJSON fájlok hibakereséséhez.
+[A GeoJSON](https://geojson.org/) egy nyílt szabványú JSON-specifikáció, amelynek speciális formázása a földrajzi adatok kezelésére szolgál. A formátumról úgy tanulhatsz, hogy mintadatokat próbálsz ki a [geojson.io](https://geojson.io)oldalon, amely a GeoJSON-fájlok hibakereséséhez is hasznos eszköz.
 
-A GeoJSON mintaadatok így néznek ki:
+A GeoJSON-mintaadatok például így néznek ki:
 
 ```json
 {
@@ -217,22 +217,25 @@ A GeoJSON mintaadatok így néznek ki:
 }
 ```
 
-Különösen érdekes a `Feature` objektum, amely egy `FeatureCollection`-ben van beágyazva. Ebben az objektumban található a `geometry`, amelyben a `coordinates` jelzi a szélességi és hosszúsági értékeket.
+Különösen érdekes, hogy az adatok hogyan vannak beágyazva egy `Feature` objektumon belül. `FeatureCollection`Ebben az objektumban találhatók a `geometry` adatok, a `coordinates` pedig a földrajzi szélességet és hosszúságot jelöli.
 
-✅ Amikor GeoJSON-t építesz, figyelj a `latitude` és `longitude` sorrendjére az objektumb
-✅ Az Azure Maps támogatja a standard GeoJSON-t, valamint néhány [kibővített funkciót](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), például körök és más geometriai alakzatok rajzolását.
+✅ A GeoJSON létrehozásakor figyelj a `latitude` és a `longitude` objektumbeli sorrendjére, különben a pontok nem a megfelelő helyen jelennek meg! A GeoJSON a pontok esetében az adatokat a következő sorrendben várja: `lon,lat` nem pedig `lat,lon`.
 
-## GPS-adatok megjelenítése térképen GeoJSON segítségével
+`Geometry` különböző típusú lehet, például egyetlen pont vagy sokszög. Ebben a példában egy pontról van szó, amelynek két koordinátája a hosszúság és a szélesség.
 
-Most készen állsz arra, hogy felhasználd az előző leckében létrehozott tárhelyből származó adatokat. Emlékeztetőül: az adatok blob tárhelyen fájlok formájában vannak tárolva, így ezeket le kell kérned és feldolgoznod, hogy az Azure Maps használni tudja őket.
+✅ Az Azure Maps támogatja a szabványos GeoJSON-t, valamint néhány [továbbfejlesztett funkciót](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) is, például körök és más geometriai alakzatok rajzolását.
 
-### Feladat - tárhely konfigurálása weboldalról való eléréshez
+## GPS-adatok ábrázolása térképen GeoJSON használatával
 
-Ha hívást indítasz a tárhelyedre az adatok lekéréséhez, meglepődve tapasztalhatod, hogy hibák jelennek meg a böngésződ konzoljában. Ennek oka, hogy be kell állítanod a [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) engedélyeket a tárhelyen, hogy külső webalkalmazások hozzáférhessenek az adatokhoz.
+Most már lekérheted az előző órában létrehozott tárhelyről az adatokat. Emlékeztetőül: az adatok blobtárolóban, több fájlban vannak elmentve, ezért le kell kérned a fájlokat, majd fel kell dolgoznod őket, hogy az Azure Maps használni tudja az adatokat.
 
-> 🎓 A CORS jelentése "Cross-Origin Resource Sharing" (kereszt-domain erőforrás-megosztás), és általában biztonsági okokból explicit módon kell beállítani az Azure-ban. Ez megakadályozza, hogy nem várt webhelyek hozzáférjenek az adataidhoz.
+### Feladat – a tárhely weboldalról való elérésének beállítása
 
-1. Futtasd az alábbi parancsot a CORS engedélyezéséhez:
+Ha hívást intézel a tárhelyedhez az adatok lekéréséhez, meglepődve tapasztalhatod, hogy hibák jelennek meg a böngésződ konzoljában. Ennek az az oka, hogy engedélyeket kell beállítanod a [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) ehhez a tárhelyhez, hogy a külső webalkalmazások olvashassák az adatait.
+
+> 🎓 A CORS a „Cross-Origin Resource Sharing” rövidítése, és biztonsági okokból általában külön kell beállítani az Azure-ban. Megakadályozza, hogy olyan webhelyek férjenek hozzá az adataidhoz, amelyeknek nem szabadna.
+
+1. A CORS engedélyezéséhez futtasd a következő parancsot:
 
     ```sh
     az storage cors add --methods GET \
@@ -242,13 +245,13 @@ Ha hívást indítasz a tárhelyedre az adatok lekéréséhez, meglepődve tapas
                         --account-key <key1>
     ```
 
-    Cseréld ki `<storage_name>`-t a tárhelyfiókod nevére, és `<key1>`-et a tárhelyfiókod kulcsára.
+    Cseréld le `<storage_name>` a tárfiókod nevére. Cseréld le `<key1>` a tárfiókod kulcsára.
 
-    Ez a parancs lehetővé teszi, hogy bármely weboldal (a `*` joker karakter azt jelenti, hogy bármelyik) *GET* kérést indítson, azaz adatokat kérjen le a tárhelyfiókodból. A `--services b` azt jelenti, hogy ez a beállítás csak a blobokra vonatkozik.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Feladat - GPS-adatok betöltése a tárhelyről
+### Feladat – GPS-adatok betöltése a tárhelyről
 
-1. Cseréld ki az `init` függvény teljes tartalmát az alábbi kóddal:
+1. Cseréld le a `init` függvény teljes tartalmát a következő kódra:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -279,17 +282,17 @@ Ha hívást indítasz a tárhelyedre az adatok lekéréséhez, meglepődve tapas
     })
     ```
 
-    Cseréld ki `<storage_name>`-t a tárhelyfiókod nevére, és `<subscription_key>`-t az Azure Maps fiókod API kulcsára.
+    Cseréld le `<storage_name>` a tárfiókod nevére. Cseréld le `<subscription_key>` az Azure Maps-fiókod API-kulcsára.
 
-    Itt több dolog történik. Először a kód lekéri a GPS-adatokat a blob tárolóból egy URL végpont segítségével, amelyet a tárhelyfiókod neve alapján épít fel. Ez az URL a `gps-data`-ból kér le adatokat, jelezve, hogy az erőforrás típusa egy tároló (`restype=container`), és listázza az összes blob információit. Ez a lista nem magukat a blobokat adja vissza, hanem minden blobhoz egy URL-t, amelyet az adatok betöltésére lehet használni.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Ezt az URL-t beírhatod a böngésződbe, hogy megnézd a tárolóban lévő összes blob részleteit. Minden elemnek lesz egy `Url` tulajdonsága, amelyet szintén betölthetsz a böngésződbe, hogy megnézd a blob tartalmát.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Ezután a kód betölti az egyes blobokat, meghívva egy `loadJSON` függvényt, amelyet a következő lépésben hozunk létre. Ezután létrehozza a térképvezérlőt, és kódot ad hozzá a `ready` eseményhez. Ez az esemény akkor hívódik meg, amikor a térkép megjelenik a weboldalon.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    A `ready` esemény létrehoz egy Azure Maps adatforrást - egy tárolót, amely GeoJSON adatokat tartalmaz, amelyeket később töltünk fel. Ez az adatforrás egy buborékréteg létrehozására szolgál - azaz egy sor körre a térképen, amelyek a GeoJSON-ban szereplő pontok középpontjában helyezkednek el.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Add hozzá a `loadJSON` függvényt a szkriptblokkhoz, az `init` függvény alá:
+1. Add hozzá a `loadJSON` függvényt a szkriptblokkhoz, a `init` függvény alá:
 
     ```javascript
     var map, features;
@@ -312,20 +315,20 @@ Ha hívást indítasz a tárhelyedre az adatok lekéréséhez, meglepődve tapas
     }    
     ```
 
-    Ezt a függvényt a lekérési rutin hívja meg, hogy feldolgozza a JSON adatokat, és hosszúsági és szélességi koordinátákká alakítsa GeoJSON formátumban.
-    A feldolgozás után az adatok egy GeoJSON `Feature` részeként kerülnek beállításra. A térkép inicializálódik, és kis buborékok jelennek meg az adatok által kirajzolt útvonal mentén:
+    Ezt a függvényt a fetch rutin hívja meg, hogy feldolgozza a JSON-adatokat, és GeoJSON formátumban olvasható hosszúsági és szélességi koordinátákká alakítsa őket.
+    A feldolgozás után az adatok egy geoJSON `Feature`. részeként lesznek beállítva. A térkép inicializálódik, és kis buborékok jelennek meg az adatok által ábrázolt útvonal mentén:
 
-1. Töltsd be a HTML oldalt a böngésződbe. A térkép betöltődik, majd a GPS-adatok a tárhelyről betöltődnek, és megjelennek a térképen.
+1. Töltsd be a HTML-oldalt a böngésződben. Betölti a térképet, majd betölti az összes GPS-adatot a tárhelyről, és megjeleníti őket a térképen.
 
-    ![A Saint Edward State Park térképe Seattle közelében, körökkel az útvonal mentén a park szélén](../../../../../translated_images/hu/map-path.896832e72dc696ff.webp)
+    ![A Seattle közelében található Saint Edward State Park térképe, amelyen körök jelölik a park szélén húzódó útvonalat](../../../../../translated_images/hu/map-path.896832e72dc696ff.webp)
 
-> 💁 Ezt a kódot megtalálod a [code](../../../../../3-transport/lessons/3-visualize-location-data/code) mappában.
+> 💁 Ezt a kódot a [kód](../../../../../3-transport/lessons/3-visualize-location-data/code) mappában találod.
 
 ---
 
 ## 🚀 Kihívás
 
-Jó dolog statikus adatokat megjeleníteni térképen jelölőkkel. Tudod-e továbbfejleszteni ezt a webalkalmazást úgy, hogy animációt adj hozzá, és az útvonalat idővel megjelenítsd a timestampelt JSON fájlok alapján? Itt van néhány [minta](https://azuremapscodesamples.azurewebsites.net/) az animációk használatáról térképeken.
+Hasznos, ha statikus adatokat tudunk jelölőként megjeleníteni egy térképen. Ki tudod egészíteni ezt a webalkalmazást animációval, hogy az időbélyeggel ellátott JSON-fájlok segítségével megjelenítsd a jelölők útvonalát az idő múlásával? Íme [néhány példa](https://azuremapscodesamples.azurewebsites.net/) a térképeken történő animáció használatára.
 
 ## Előadás utáni kvíz
 
@@ -333,10 +336,10 @@ Jó dolog statikus adatokat megjeleníteni térképen jelölőkkel. Tudod-e tov�
 
 ## Áttekintés és önálló tanulás
 
-Az Azure Maps különösen hasznos IoT eszközökkel való munkához.
+Az Azure Maps különösen hasznos IoT-eszközökkel való munkához.
 
-* Kutass néhány felhasználási módot az [Azure Maps dokumentációban a Microsoft Docs-on](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Mélyítsd el tudásodat a térképkészítésről és útvonalpontokról az [Azure Maps első útvonaltervező alkalmazásának létrehozása önálló tanulási modulban a Microsoft Learn-en](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Nézz utána, mire használható az [Azure Maps a Microsoft Docs dokumentációjában](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Bővítsd a térképkészítéssel és az útvonalpontokkal kapcsolatos ismereteidet a [Azure Maps használatával történő első útvonaltervező alkalmazás létrehozásáról szóló, önállóan elvégezhető Microsoft Learn-modullal](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Feladat
 
@@ -344,5 +347,7 @@ Az Azure Maps különösen hasznos IoT eszközökkel való munkához.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

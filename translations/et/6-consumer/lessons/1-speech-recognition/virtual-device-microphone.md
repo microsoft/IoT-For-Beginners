@@ -1,17 +1,19 @@
-# Konfigureeri oma mikrofon ja kõlarid - Virtuaalne IoT riistvara
+# Mikrofoni ja kõlarite seadistamine – virtuaalne IoT-riistvara
 
-Virtuaalne IoT riistvara kasutab mikrofon ja kõlareid, mis on ühendatud sinu arvutiga.
+Virtuaalne IoT-riistvara kasutab teie arvutiga ühendatud mikrofoni ja kõlareid.
 
-Kui sinu arvutil pole sisseehitatud mikrofoni ja kõlareid, pead need ühendama, kasutades endale sobivat riistvara, näiteks:
+Kui teie arvutil pole sisseehitatud mikrofoni ja kõlareid, peate need ühendama enda valitud riistvara abil, näiteks:
 
-* USB mikrofon
-* USB kõlarid
-* Kõlarid, mis on integreeritud monitori ja ühendatud HDMI kaudu
+* USB-mikrofon
+* USB-kõlarid
+* HDMI kaudu ühendatud monitori sisseehitatud kõlarid
 * Bluetooth-peakomplekt
 
-Vaata oma riistvara tootja juhiseid, et paigaldada ja konfigureerida see riistvara.
+Riistvara paigaldamise ja seadistamise juhised leiate selle tootja juhendist.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

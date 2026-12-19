@@ -1,10 +1,10 @@
-# Control your nightlight for Internet - Wio Terminal
+# Control ya nightlight ova di Internet - Wio Terminal
 
-For dis part of di lesson, you go send telemetry wey get light levels from your Wio Terminal go di MQTT broker.
+For dis part of di lesson, you go send telemetry wey get light levels from ya Wio Terminal go di MQTT broker.
 
 ## Install di JSON Arduino libraries
 
-One popular way wey people dey use send message for MQTT na JSON. Arduino get one library for JSON wey dey make am easy to read and write JSON documents.
+One popular way to send messages ova MQTT na to use JSON. One Arduino library dey for JSON wey dey make am easier to read and write JSON documents.
 
 ### Task
 
@@ -12,29 +12,29 @@ Install di Arduino JSON library.
 
 1. Open di nightlight project for VS Code.
 
-1. Add dis one line join di `lib_deps` list for di `platformio.ini` file:
+1. Add dis as one extra line to di `lib_deps` list inside di `platformio.ini` file:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Dis one go import [ArduinoJson](https://arduinojson.org), wey be Arduino JSON library.
+    Dis one import [ArduinoJson](https://arduinojson.org), one Arduino JSON library.
 
 ## Publish telemetry
 
-Di next step na to create one JSON document wey get telemetry and send am go di MQTT broker.
+Di next step na to create one JSON document wey get telemetry, then send am go di MQTT broker.
 
 ### Task - publish telemetry
 
 Publish telemetry go di MQTT broker.
 
-1. Add dis code for di bottom of di `config.h` file to define di telemetry topic name for di MQTT broker:
+1. Add dis code for di bottom of di `config.h` file to set di telemetry topic name for di MQTT broker:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    Di `CLIENT_TELEMETRY_TOPIC` na di topic wey di device go dey use publish light levels.
+    Di `CLIENT_TELEMETRY_TOPIC` na di topic wey di device go publish light levels to.
 
 1. Open di `main.cpp` file
 
@@ -61,9 +61,9 @@ Publish telemetry go di MQTT broker.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Dis code go read di light level, create one JSON document wey get di light level using ArduinoJson. Di document go then serialize to string and publish am for di telemetry MQTT topic by di MQTT client.
+    Dis code dey read di light level, then e dey create one JSON document with ArduinoJson wey contain dis level. After dat, e turn am to one string and di MQTT client publish am for di telemetry MQTT topic.
 
-1. Upload di code go your Wio Terminal, and use di Serial Monitor to see di light levels wey dem dey send go di MQTT broker.
+1. Upload di code go ya Wio Terminal, then use di Serial Monitor to see di light levels wey dey go di MQTT broker.
 
     ```output
     Connecting to WiFi..
@@ -76,11 +76,11 @@ Publish telemetry go di MQTT broker.
 
 > 💁 You fit find dis code for di [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) folder.
 
-😀 You don successfully send telemetry from your device.
+😀 You don successfully send telemetry from ya device.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey for di native language na di main source wey you go trust. For important mata, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

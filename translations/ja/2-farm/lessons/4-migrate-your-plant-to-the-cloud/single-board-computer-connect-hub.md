@@ -1,44 +1,44 @@
-# IoTデバイスをクラウドに接続する - 仮想IoTハードウェアとRaspberry Pi
+# IoT デバイスをクラウドに接続する - 仮想 IoT ハードウェアと Raspberry Pi
 
-このレッスンのこの部分では、仮想IoTデバイスまたはRaspberry PiをIoT Hubに接続し、テレメトリを送信し、コマンドを受信します。
+このレッスンでは、仮想 IoT デバイスまたは Raspberry Pi を IoT Hub に接続して、テレメトリを送信し、コマンドを受信します。
 
-## デバイスをIoT Hubに接続する
+## デバイスを IoT Hub に接続する
 
-次のステップは、デバイスをIoT Hubに接続することです。
+次の手順では、デバイスを IoT Hub に接続します。
 
-### タスク - IoT Hubに接続する
+### タスク - IoT Hub に接続する
 
-1. VS Codeで`soil-moisture-sensor`フォルダーを開きます。仮想IoTデバイスを使用している場合は、ターミナルで仮想環境が実行されていることを確認してください。
+1. VS Code で `soil-moisture-sensor` フォルダーを開きます。仮想 IoT デバイスを使用する場合は、ターミナルで仮想環境が実行されていることを確認してください。
 
-1. いくつかの追加のPipパッケージをインストールします:
+1. 追加の Pip パッケージをインストールします。
 
     ```sh
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device`は、IoT Hubと通信するためのライブラリです。
+    `azure-iot-device` は、IoT Hub と通信するためのライブラリです。
 
-1. 以下のインポートを既存のインポートの下にある`app.py`ファイルの冒頭に追加します:
+1. 既存のインポートの下にある `app.py` ファイルの先頭に、次のインポートを追加します。
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    このコードは、IoT Hubと通信するためのSDKをインポートします。
+    このコードは、IoT Hub と通信するための SDK をインポートします。
 
-1. `import paho.mqtt.client as mqtt`の行を削除します。このライブラリはもう必要ありません。MQTTコード全体を削除し、トピック名、`mqtt_client`を使用するコード、および`handle_command`を含むすべてを削除します。ただし、`while True:`ループは保持し、このループ内の`mqtt_client.publish`行だけを削除してください。
+1. 次の `import paho.mqtt.client as mqtt` 行を削除します。このライブラリはもう必要ありません。トピック名を含むすべての MQTT コード、 `mqtt_client` を使用するコード、そして `handle_command`を使用するコードを削除します。 `while True:` ループは残し、 `mqtt_client.publish` 行だけをこのループから削除してください。
 
-1. インポート文の下に以下のコードを追加します:
+1. インポート文の下に、次のコードを追加します。
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    `<connection string>`を、このレッスンの前半で取得したデバイスの接続文字列に置き換えてください。
+    を、 `<connection string>` このレッスンの前半でデバイス用に取得した接続文字列に置き換えます。
 
-    > 💁 これは最善の方法ではありません。接続文字列はソースコードに保存すべきではありません。ソースコード管理にチェックインされ、誰でも見つけることができる可能性があります。ここでは簡単さを優先してこの方法を使用しています。理想的には、環境変数や[`python-dotenv`](https://pypi.org/project/python-dotenv/)のようなツールを使用するべきです。これについては次のレッスンで詳しく学びます。
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. このコードの下に、IoT Hubと通信できるデバイスクライアントオブジェクトを作成し、接続するための以下のコードを追加します:
+1. このコードの下に、IoT Hub と通信できるデバイス クライアント オブジェクトを作成して接続するため、次のコードを追加します。
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@
     print('Connected')
     ```
 
-1. このコードを実行します。デバイスが接続されるのが確認できます。
+1. このコードを実行します。デバイスが接続されることを確認できます。
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -59,26 +59,26 @@
 
 ## テレメトリを送信する
 
-デバイスが接続されたので、MQTTブローカーではなくIoT Hubにテレメトリを送信できます。
+デバイスが接続されたので、MQTT ブローカーの代わりに IoT Hub にテレメトリを送信できます。
 
 ### タスク - テレメトリを送信する
 
-1. `while True`ループ内のスリープの直前に以下のコードを追加します:
+1. 次のコードを `while True` ループ内の sleep の直前に追加します。
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    このコードは、土壌湿度の読み取り値をJSON文字列として含むIoT Hubの`Message`を作成し、デバイスからクラウドへのメッセージとしてIoT Hubに送信します。
+    このコードは、土壌水分の読み取り値を JSON 文字列として含む IoT Hub `Message` を作成し、デバイスからクラウドへのメッセージとして IoT Hub に送信します。
 
 ## コマンドを処理する
 
-デバイスは、リレーを制御するためにサーバーコードから送信されるコマンドを処理する必要があります。これは直接メソッドリクエストとして送信されます。
+デバイスは、リレーを制御するためにサーバー コードから送信されるコマンドを処理する必要があります。これはダイレクト メソッド リクエストとして送信されます。
 
-## タスク - 直接メソッドリクエストを処理する
+## タスク - ダイレクト メソッド リクエストを処理する
 
-1. `while True`ループの前に以下のコードを追加します:
+1. 次のコードを `while True` ループの前に追加します。
 
     ```python
     def handle_method_request(request):
@@ -90,30 +90,34 @@
             relay.off()    
     ```
 
-    このコードは、IoT Hubから直接メソッドが呼び出されたときに呼び出される`handle_method_request`メソッドを定義します。各直接メソッドには名前があり、このコードはリレーをオンにする`relay_on`メソッドとリレーをオフにする`relay_off`メソッドを期待します。
+    これは、IoT Hub からダイレクト メソッドが呼び出されたときに実行されるメソッド `handle_method_request`を定義します。各ダイレクト メソッドには名前があり、このコードは `relay_on` でリレーをオンにし、 `relay_off` でリレーをオフにするメソッドを想定しています。
 
-    > 💁 これを単一の直接メソッドリクエストとして実装し、リクエストオブジェクトから利用可能なペイロードでリレーの希望する状態を渡すこともできます。
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. 直接メソッドには、呼び出し元のコードに処理されたことを伝える応答が必要です。`handle_method_request`関数の最後に以下のコードを追加して、リクエストへの応答を作成します:
+1. ダイレクト メソッドでは、呼び出し元のコードに処理されたことを知らせる応答が必要です。リクエストへの応答を作成するため、 `handle_method_request` 関数の最後に次のコードを追加します。
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    このコードは、HTTPステータスコード200を持つ直接メソッドリクエストへの応答を送信し、これをIoT Hubに返します。
+    このコードは、HTTP ステータス コード 200 を含む応答をダイレクト メソッド リクエストに返し、IoT Hub に送信します。
 
-1. この関数定義の下に以下のコードを追加します:
+1. この関数定義の下に、次のコードを追加します。
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    このコードは、直接メソッドが呼び出されたときにIoT Hubクライアントが`handle_method_request`関数を呼び出すように指示します。
+    このコードは、ダイレクト メソッドが呼び出されたときに IoT Hub クライアントが `handle_method_request` 関数を呼び出すようにします。
 
-> 💁 このコードは[code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi)または[code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device)フォルダーにあります。
+> 💁 このコードは、 [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) または [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) フォルダーにあります。
 
-😀 土壌湿度センサーのプログラムがIoT Hubに接続されました！
+😀 土壌水分センサーのプログラムが IoT Hub に接続されました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

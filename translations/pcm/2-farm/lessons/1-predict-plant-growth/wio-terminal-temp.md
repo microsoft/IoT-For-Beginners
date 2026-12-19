@@ -1,42 +1,42 @@
-# Measure temperature - Wio Terminal
+# Pimo tempechà - Wio Terminal
 
-For dis part of di lesson, you go add temperature sensor to your Wio Terminal, and read di temperature values wey e dey give.
+For dis part of di lesson, you go add temperature sensor to your Wio Terminal, then read temperature values from am.
 
 ## Hardware
 
-Di Wio Terminal need temperature sensor.
+Wio Terminal need temperature sensor.
 
-Di sensor wey you go use na [DHT11 humidity and temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), wey combine 2 sensors inside one package. E dey popular well well, and plenty sensors wey dem dey sell for market dey combine temperature, humidity, and sometimes atmospheric pressure. Di temperature sensor na negative temperature coefficient (NTC) thermistor, wey mean say di resistance go reduce as di temperature dey increase.
+Di sensor wey you go use na [DHT11 humidity and temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), wey combine 2 sensors for one package. Dis one dey popular well-well, and plenty sensors wey dem dey sell combine temperature, humidity and sometimes atmospheric pressure. Di temperature sensor part na negative temperature coefficient (NTC) thermistor, wey be thermistor wey resistance dey reduce as temperature dey increase.
 
-Dis sensor na digital sensor, so e get onboard ADC wey go create digital signal wey get di temperature and humidity data wey di microcontroller fit read.
+Na digital sensor, so e get ADC inside wey dey create digital signal wey carry temperature and humidity data wey microcontroller fit read.
 
 ### Connect di temperature sensor
 
-Di Grove temperature sensor fit connect to di Wio Terminal digital port.
+You fit connect di Grove temperature sensor to di digital port for Wio Terminal.
 
 #### Task - connect di temperature sensor
 
 Connect di temperature sensor.
 
-![A grove temperature sensor](../../../../../translated_images/grove-dht11.07f8eafceee170043efbb53e1d15722bd4e00fbaa9ff74290b57e9f66eb82c17.pcm.png)
+![One Grove temperature sensor](../../../../../translated_images/pcm/grove-dht11.07f8eafceee17004.webp)
 
-1. Put one end of di Grove cable inside di socket for di humidity and temperature sensor. E go only enter one way.
+1. Put one end of Grove cable inside di socket for di humidity and temperature sensor. E go enter only one way.
 
-1. Make sure say di Wio Terminal no dey connect to your computer or any power supply, then connect di other end of di Grove cable to di right-hand side Grove socket for di Wio Terminal as you dey look di screen. Dis socket na di one wey far pass di power button.
+1. As Wio Terminal no dey connected to your computer or any other power supply, connect di other end of di Grove cable to di Grove socket for di right-hand side of Wio Terminal as you dey face di screen. Na di socket wey dey farthest from di power button.
 
-![Di grove temperature sensor wey dem connect to di right hand socket](../../../../../translated_images/pcm/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Di Grove temperature sensor wey dem connect to di socket for right side](../../../../../translated_images/pcm/wio-temperature-sensor.2934928f38c7f79a.webp)
 
 ## Program di temperature sensor
 
-Di Wio Terminal fit now dey programmed to use di temperature sensor wey you don attach.
+You fit program Wio Terminal now to use di temperature sensor wey you don connect.
 
-### Task program di temperature sensor
+### Task: program di temperature sensor
 
 Program di device.
 
-1. Create new Wio Terminal project using PlatformIO. Call di project `temperature-sensor`. Add code for di `setup` function to configure di serial port.
+1. Create brand-new Wio Terminal project with PlatformIO. Call dis project `temperature-sensor`. Add code inside di `setup` function to configure di serial port.
 
-    > ⚠️ You fit check [di instructions for how to create PlatformIO project for project 1, lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ You fit check [di instructions to create PlatformIO project for project 1, lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
 1. Add library dependency for di Seeed Grove Humidity and Temperature sensor library to di project `platformio.ini` file:
 
@@ -45,26 +45,26 @@ Program di device.
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ You fit check [di instructions for how to add libraries to PlatformIO project for project 1, lesson 4 if you need am](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ You fit check [di instructions to add libraries to PlatformIO project for project 1, lesson 4 if you need am](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Add di following `#include` directives to di top of di file, under di existing `#include <Arduino.h>`:
+1. Add di following `#include` directives for di top of di file, under di ones wey dey there already `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Dis one go import di files wey you need to interact with di sensor. Di `DHT.h` header file get di code for di sensor itself, and di `SPI.h` header go make sure say di code wey you need to talk to di sensor go dey linked when di app dey compiled.
+    Dis code import files wey you need to work with di sensor. Di `DHT.h` header file get di code for di sensor itself, and if you add di `SPI.h` header, e go make sure say di code wey you need to communicate with di sensor dey linked in when dem compile di app.
 
-1. Before di `setup` function, declare di DHT sensor:
+1. Before di`setup` function, declare di DHT sensor:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Dis one go declare one instance of di `DHT` class wey dey manage di **D**igital **H**umidity and **T**emperature sensor. E dey connected to port `D0`, di right-hand-side Grove socket for di Wio Terminal. Di second parameter go tell di code say di sensor wey you dey use na *DHT11* sensor - di library wey you dey use dey support other types of dis sensor.
+    Dis one dey declare one instance of di `DHT` class wey dey manage di **D**igital **H**umidity and **T**emperature sensor. Dem connect am to port `D0`, di Grove socket for di right-hand side of Wio Terminal. Di second parameter dey tell di code which sensor dem dey use, wey be di *DHT11* sensor - di library wey you dey use support other versions of dis sensor too.
 
-1. For di `setup` function, add code to set up di serial connection:
+1. Inside di `setup` function, add code to set up di serial connection:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Program di device.
     }
     ```
 
-1. For di end of di `setup` function, after di last `delay`, add one call to start di DHT sensor:
+1. For di end of di `setup` function, after di last `delay`, add call to start di DHT sensor:
 
     ```cpp
     dht.begin();
     ```
 
-1. For di `loop` function, add code to call di sensor and print di temperature to di serial port:
+1. Inside di `loop` function, add code to call di sensor and print di temperature to di serial port:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Program di device.
     }
     ```
 
-    Dis code go declare one empty array of 2 floats, and e go pass am to di call to `readTempAndHumidity` for di `DHT` instance. Dis call go put 2 values inside di array - di humidity go enter di 0th item for di array (remember say for C++ arrays, e dey 0-based, so di 0th item na di 'first' item for di array), and di temperature go enter di 1st item.
+    Dis code dey declare empty array wey get 2 floats, then e pass am to di call to `readTempAndHumidity` for di `DHT` instance. Dis call dey put 2 values inside di array - humidity go inside di 0th item for di array (remember say for C++ arrays start from 0, so di 0th item na di 'first' item for di array), and temperature go inside di 1st item.
 
-    Di temperature go dey read from di 1st item for di array, and e go print am to di serial port.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Di temperature dey read for Celsius. For Americans, to change am to Fahrenheit, divide di Celsius value wey you read by 5, then multiply am by 9, then add 32. For example, temperature reading of 20°C go be ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Build and upload di code to di Wio Terminal.
+1. Build di code and upload am to Wio Terminal.
 
-    > ⚠️ You fit check [di instructions for how to create PlatformIO project for project 1, lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ You fit check [di instructions to create PlatformIO project for project 1, lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Once you don upload am, you fit dey monitor di temperature using di serial monitor:
+1. After you upload am, you fit check di temperature with di serial monitor:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,13 +124,13 @@ Program di device.
     Temperature: 24.00°C
     ```
 
-> 💁 You fit find dis code for di [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) folder.
+> 💁 You fit find dis code inside di [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) folder.
 
 😀 Your temperature sensor program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automatic translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

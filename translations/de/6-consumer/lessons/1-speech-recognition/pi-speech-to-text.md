@@ -1,24 +1,24 @@
-# Sprache zu Text - Raspberry Pi
+# Sprache-zu-Text – Raspberry Pi
 
-In diesem Teil der Lektion schreiben Sie Code, um Sprache aus dem aufgenommenen Audio in Text umzuwandeln, indem Sie den Sprachdienst verwenden.
+In diesem Teil der Lektion schreibst du Code, der Sprache in der aufgenommenen Audiodatei mithilfe des Spracherkennungsdienstes in Text umwandelt.
 
-## Senden Sie das Audio an den Sprachdienst
+## Audio an den Spracherkennungsdienst senden
 
-Das Audio kann über die REST-API an den Sprachdienst gesendet werden. Um den Sprachdienst zu nutzen, müssen Sie zunächst ein Zugriffstoken anfordern und dieses dann verwenden, um auf die REST-API zuzugreifen. Diese Zugriffstoken laufen nach 10 Minuten ab, daher sollte Ihr Code sie regelmäßig anfordern, um sicherzustellen, dass sie immer aktuell sind.
+Das Audio kann mithilfe der REST-API an den Spracherkennungsdienst gesendet werden. Um den Spracherkennungsdienst zu verwenden, musst du zunächst ein Zugriffstoken anfordern und dieses Token dann für den Zugriff auf die REST-API verwenden. Diese Zugriffstoken laufen nach 10 Minuten ab. Daher sollte dein Code sie regelmäßig anfordern, damit sie immer aktuell sind.
 
-### Aufgabe - Zugriffstoken abrufen
+### Aufgabe – Zugriffstoken abrufen
 
-1. Öffnen Sie das Projekt `smart-timer` auf Ihrem Raspberry Pi.
+1. Öffne das `smart-timer` Projekt auf deinem Pi.
 
-1. Entfernen Sie die Funktion `play_audio`. Diese wird nicht mehr benötigt, da Sie nicht möchten, dass der Smart Timer Ihnen das Gesagte wiederholt.
+1. Entferne die `play_audio` Funktion. Sie wird nicht mehr benötigt, da du keinen intelligenten Timer möchtest, der wiederholt, was du gesagt hast.
 
-1. Fügen Sie die folgende Import-Anweisung oben in die Datei `app.py` ein:
+1. Füge den folgenden Import am Anfang der `app.py` Datei hinzu:
 
     ```python
     import requests
     ```
 
-1. Fügen Sie den folgenden Code oberhalb der Schleife `while True` ein, um einige Einstellungen für den Sprachdienst zu deklarieren:
+1. Füge den folgenden Code oberhalb der `while True` Schleife hinzu, um einige Einstellungen für den Spracherkennungsdienst zu deklarieren:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Das Audio kann über die REST-API an den Sprachdienst gesendet werden. Um den Sp
     language = '<language>'
     ```
 
-    Ersetzen Sie `<key>` durch den API-Schlüssel für Ihre Sprachdienst-Ressource. Ersetzen Sie `<location>` durch den Standort, den Sie bei der Erstellung der Sprachdienst-Ressource verwendet haben.
+    Ersetze `<key>` durch den API-Schlüssel für deine Spracherkennungsdienst-Ressource. Ersetze `<location>` durch den Standort, den du beim Erstellen der Spracherkennungsdienst-Ressource verwendet hast.
 
-    Ersetzen Sie `<language>` durch den Gebietsschema-Namen der Sprache, in der Sie sprechen werden, z. B. `en-GB` für Englisch oder `zn-HK` für Kantonesisch. Eine Liste der unterstützten Sprachen und ihrer Gebietsschema-Namen finden Sie in der [Dokumentation zur Sprach- und Stimmenunterstützung auf Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Fügen Sie darunter die folgende Funktion ein, um ein Zugriffstoken zu erhalten:
+1. Füge darunter die folgende Funktion hinzu, um ein Zugriffstoken abzurufen:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Das Audio kann über die REST-API an den Sprachdienst gesendet werden. Um den Sp
         return str(response.text)
     ```
 
-    Diese Funktion ruft einen Token-Ausgabe-Endpunkt auf und übergibt den API-Schlüssel als Header. Der Endpunkt gibt ein Zugriffstoken zurück, das verwendet werden kann, um die Sprachdienste aufzurufen.
+    Hier wird ein Token-Ausgabe-Endpunkt aufgerufen und der API-Schlüssel als Header übergeben. Dieser Aufruf gibt ein Zugriffstoken zurück, mit dem die Spracherkennungsdienste aufgerufen werden können.
 
-1. Deklarieren Sie darunter eine Funktion, um Sprache aus dem aufgenommenen Audio mithilfe der REST-API in Text umzuwandeln:
+1. Deklariere darunter eine Funktion, die mithilfe der REST-API Sprache in der aufgenommenen Audiodatei in Text umwandelt:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Richten Sie innerhalb dieser Funktion die REST-API-URL und die Header ein:
+1. Richte in dieser Funktion die URL und die Header der REST-API ein:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Das Audio kann über die REST-API an den Sprachdienst gesendet werden. Um den Sp
     }
     ```
 
-    Diese Funktion erstellt eine URL basierend auf dem Standort der Sprachdienst-Ressource. Anschließend werden die Header mit dem Zugriffstoken aus der Funktion `get_access_token` sowie der Abtastrate des aufgenommenen Audios gefüllt. Schließlich werden einige Parameter definiert, die mit der URL übergeben werden und die Sprache des Audios enthalten.
+    Hier wird eine URL anhand des Standorts der Spracherkennungsdienst-Ressource erstellt. Anschließend werden die Header mit dem Zugriffstoken aus der `get_access_token` Funktion sowie der Abtastrate gefüllt, mit der das Audio aufgenommen wurde. Schließlich werden einige Parameter definiert, die zusammen mit der URL übergeben werden und die Sprache im Audio angeben.
 
-1. Fügen Sie darunter den folgenden Code ein, um die REST-API aufzurufen und den Text zurückzubekommen:
+1. Füge darunter den folgenden Code hinzu, um die REST-API aufzurufen und den Text zurückzuerhalten:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Das Audio kann über die REST-API an den Sprachdienst gesendet werden. Um den Sp
         return ''
     ```
 
-    Diese Funktion ruft die URL auf und dekodiert den JSON-Wert, der in der Antwort enthalten ist. Der Wert `RecognitionStatus` in der Antwort zeigt an, ob die Umwandlung von Sprache in Text erfolgreich war. Wenn dieser Wert `Success` ist, wird der Text aus der Funktion zurückgegeben, andernfalls wird ein leerer String zurückgegeben.
+    Hier wird die URL aufgerufen und der JSON-Wert decodiert, der in der Antwort enthalten ist. Der `RecognitionStatus` Wert in der Antwort gibt an, ob der Aufruf Sprache erfolgreich in Text umwandeln konnte. Wenn dies `Success` der Fall ist, wird der Text von der Funktion zurückgegeben. Andernfalls wird eine leere Zeichenfolge zurückgegeben.
 
-1. Definieren Sie oberhalb der Schleife `while True:` eine Funktion, um den Text zu verarbeiten, der vom Sprachdienst zurückgegeben wird. Diese Funktion wird den Text vorerst nur in der Konsole ausgeben.
+1. Deklariere oberhalb der `while True:` Schleife eine Funktion, die den vom Sprache-zu-Text-Dienst zurückgegebenen Text verarbeitet. Diese Funktion gibt den Text vorerst einfach auf der Konsole aus.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Ersetzen Sie schließlich den Aufruf von `play_audio` in der Schleife `while True` durch einen Aufruf der Funktion `convert_speech_to_text`, wobei der Text an die Funktion `process_text` übergeben wird:
+1. Ersetze schließlich den Aufruf von `play_audio` in der `while True` Schleife durch einen Aufruf der `convert_speech_to_text` Funktion und übergib den Text an die `process_text` Funktion:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Führen Sie den Code aus. Drücken Sie die Taste und sprechen Sie ins Mikrofon. Lassen Sie die Taste los, wenn Sie fertig sind, und das Audio wird in Text umgewandelt und in der Konsole ausgegeben.
+1. Führe den Code aus. Drücke die Taste und sprich ins Mikrofon. Lass die Taste los, wenn du fertig bist. Das Audio wird dann in Text umgewandelt und auf der Konsole ausgegeben.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,11 +105,15 @@ Das Audio kann über die REST-API an den Sprachdienst gesendet werden. Um den Sp
     Welcome to IoT for beginners.
     ```
 
-    Probieren Sie verschiedene Arten von Sätzen aus, einschließlich Sätzen, bei denen Wörter gleich klingen, aber unterschiedliche Bedeutungen haben. Wenn Sie beispielsweise auf Englisch sprechen, sagen Sie: „I want to buy two bananas and an apple too“ und bemerken Sie, wie der Dienst das korrekte „to“, „two“ und „too“ basierend auf dem Kontext des Wortes verwendet, nicht nur basierend auf seinem Klang.
+    Probiere verschiedene Arten von Sätzen aus, darunter auch Sätze mit Wörtern, die gleich klingen, aber unterschiedliche Bedeutungen haben. Wenn du beispielsweise Englisch sprichst, sage „I want to buy two bananas and an apple too“ und achte darauf, wie je nach Kontext des Wortes das passende „to“, „two“ oder „too“ verwendet wird und nicht nur anhand des Klangs.
 
-> 💁 Sie finden diesen Code im Ordner [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Du findest diesen Code im [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) Ordner.
 
-😀 Ihr Sprache-zu-Text-Programm war ein Erfolg!
+😀 Dein Sprache-zu-Text-Programm hat erfolgreich funktioniert!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

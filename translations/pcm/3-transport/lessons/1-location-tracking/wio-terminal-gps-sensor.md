@@ -1,60 +1,60 @@
 # Read GPS data - Wio Terminal
 
-For dis part of di lesson, you go add GPS sensor to your Wio Terminal, and read di values wey e dey give.
+For this part of the lesson, you go add GPS sensor to your Wio Terminal, then read di values wey e dey send.
 
 ## Hardware
 
-Di Wio Terminal go need GPS sensor.
+Wio Terminal need GPS sensor.
 
-Di sensor wey you go use na [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Dis sensor fit connect to plenty GPS systems to give quick and correct location. Di sensor get two parts - di main electronics of di sensor, and one external antenna wey dem connect with thin wire to catch di radio waves from di satellites.
+Di sensor wey you go use na [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Dis sensor fit connect to plenty GPS systems so e go get fast and accurate location. Di sensor get 2 parts - di main electronics and one outside antenna wey thin wire connect to am, to pick radio waves from satellites.
 
-Dis na UART sensor, so e dey send GPS data through UART.
+Na UART sensor be dis, so e dey send GPS data through UART.
 
 ### Connect di GPS sensor
 
-You fit connect di Grove GPS sensor to di Wio Terminal.
+You fit connect di Grove GPS sensor to Wio Terminal.
 
 #### Task - connect di GPS sensor
 
 Connect di GPS sensor.
 
-![A grove GPS sensor](../../../../../translated_images/grove-gps-sensor.247943bf69b03f0d1820ef6ed10c587f9b650e8db55b936851c92412180bd3e2.pcm.png)
+![One Grove GPS sensor](../../../../../translated_images/pcm/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Put one end of di Grove cable for di socket wey dey di GPS sensor. E go only enter one way.
+1. Put one end of Grove cable inside di socket for di GPS sensor. E go enter only for one direction.
 
-1. Make sure say di Wio Terminal no dey connect to your computer or any power source, then connect di other end of di Grove cable to di left-hand side Grove socket for di Wio Terminal as you dey look di screen. Na di socket wey near di power button.
+1. Make sure say Wio Terminal no connect to your computer or any oda power supply, then connect di other end of di Grove cable to di Grove socket for di left side of Wio Terminal as you dey face di screen. Na di socket wey dey near di power button pass.
 
-    ![The grove GPS sensor connected to the left hand socket](../../../../../translated_images/pcm/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Di Grove GPS sensor don connect to di socket for di left side](../../../../../translated_images/pcm/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Arrange di GPS sensor so di antenna wey dey attach fit see di sky well - e go better if e dey near open window or outside. E go easy to get clear signal if nothing dey block di antenna.
+1. Position di GPS sensor so di antenna wey dey attached to am fit see sky - e better make you put am near open window or outside. E go easier for di sensor to get clear signal if nothing dey block di antenna.
 
-1. Now, you fit connect di Wio Terminal to your computer.
+1. You fit connect Wio Terminal to your computer now.
 
-1. Di GPS sensor get 2 LEDs - one blue LED wey dey blink when e dey send data, and one green LED wey dey blink every second when e dey receive data from satellites. Make sure say di blue LED dey blink when you power di Wio Terminal. After some minutes, di green LED go start to blink - if e no blink, you fit need adjust di antenna position.
+1. Di GPS sensor get 2 LEDs - blue LED wey dey flash when e dey send data, and green LED wey dey flash every second when e dey receive data from satellites. Make sure say di blue LED dey flash when you power on Wio Terminal. After some minutes, di green LED go flash - if e no flash, you fit need reposition di antenna.
 
 ## Program di GPS sensor
 
-Now, you fit program di Wio Terminal to use di GPS sensor wey you don connect.
+You fit program Wio Terminal now to use di GPS sensor wey you don attach.
 
 ### Task - program di GPS sensor
 
 Program di device.
 
-1. Create new Wio Terminal project with PlatformIO. Name di project `gps-sensor`. Add code for di `setup` function to configure di serial port.
+1. Create brand-new Wio Terminal project with PlatformIO. Call di project `gps-sensor`. Add code inside di `setup` function to set up di serial port.
 
-1. Add dis include directive for di top of di `main.cpp` file. E go include one header file wey get functions to configure di left-hand Grove port for UART.
+1. Add dis include directive for di top of di `main.cpp` file. Dis go include header file wey get functions to set up di Grove port for di left side for UART.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. After dis one, add dis line of code to declare one serial port connection to di UART port:
+1. Under dis, add dis line of code to declare serial port connection to di UART port:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. You go need add some code to redirect some internal signal handlers to dis serial port. Add dis code below di `Serial3` declaration:
+1. You need add some code to redirect some internal signal handlers go this serial port. Add dis code under di `Serial3` declaration:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Program di device.
     }
     ```
 
-1. For di `setup` function, after di `Serial` port configuration, configure di UART serial port with dis code:
+1. Inside di `setup` function under di place wey di `Serial` port dey configured, set up di UART serial port with dis code:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Program di device.
     delay(1000);
     ```
 
-1. After dis code for di `setup` function, add dis code to connect di Grove pin to di serial port:
+1. Under dis code inside di `setup` function, add dis code to connect di Grove pin to di serial port:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Add dis function before di `loop` function to send di GPS data go di serial monitor:
+1. Add dis function before di `loop` function to send GPS data go di serial monitor:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Program di device.
     }
     ```
 
-1. For di `loop` function, add dis code to read from di UART serial port and print di output go di serial monitor:
+1. Inside di `loop` function, add dis code to read from di UART serial port and print di output for di serial monitor:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Program di device.
     delay(1000);
     ```
 
-    Dis code dey read from di UART serial port. Di `readStringUntil` function dey read until e see one terminator character, for dis case na new line. E go read one whole NMEA sentence (NMEA sentences dey end with new line character). As data dey available for di UART serial port, e go dey read am and send am go di serial monitor through di `printGPSData` function. Once data no dey again, di `loop` go delay for 1 second (1,000ms).
+    Dis code dey read from di UART serial port. Di `readStringUntil` function dey read reach terminator character, for dis case, na new line. Dis go read one complete NMEA sentence (New line character dey end NMEA sentences). As long as e still dey possible to read data from di UART serial port, e go read am and send am go serial monitor through di `printGPSData` function. Once e no fit read any more data, di `loop` dey wait for 1 second (1,000ms).
 
-1. Build and upload di code go di Wio Terminal.
+1. Build and upload di code go Wio Terminal.
 
-1. Once you don upload am, you fit monitor di GPS data with di serial monitor.
+1. After you don upload am, you fit monitor di GPS data with serial monitor.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,13 +135,13 @@ Program di device.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 You fit find dis code for di [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) folder.
+> 💁 You fit find dis code inside di [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) folder.
 
 😀 Your GPS sensor program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg sabi say transle-shon wey machine do fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make professional human transle-shon dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

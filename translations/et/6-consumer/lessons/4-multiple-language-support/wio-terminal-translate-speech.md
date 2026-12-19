@@ -1,33 +1,33 @@
-# Tõlgi kõne - Wio Terminal
+# Kõne tõlkimine – Wio Terminal
 
-Selles õppetunni osas kirjutad koodi, et tõlkida teksti kasutades tõlketeenust.
+Selles õppetunni osas kirjutad koodi teksti tõlkimiseks tõlketeenuse abil.
 
-## Teksti teisendamine kõneks tõlketeenuse abil
+## Teisenda tekst kõneks tõlketeenuse abil
 
-Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator teenust, et tõlkida kõneteksti teenuse poolt genereeritud teksti ja räägitud vastuse teksti. Sellel teenusel on REST API, mida saab kasutada teksti tõlkimiseks, kuid lihtsuse huvides pakitakse see funktsioonirakendusesse teise HTTP-triggeri abil.
+Kõneteenuse REST API ei toeta otsest tõlkimist. Selle asemel saad kasutada Translatori teenust, et tõlkida kõnetuvastusteenuse loodud teksti ja suulise vastuse teksti. Sellel teenusel on REST API, mida saad kasutada teksti tõlkimiseks, kuid kasutamise lihtsustamiseks lisame selle funktsioonirakendusse teise HTTP-päästikuna.
 
-### Ülesanne - loo serverivaba funktsioon teksti tõlkimiseks
+### Ülesanne – loo serverivaba funktsioon teksti tõlkimiseks
 
-1. Ava oma `smart-timer-trigger` projekt VS Code'is ja ava terminal, veendudes, et virtuaalne keskkond on aktiveeritud. Kui ei ole, sulge ja loo terminal uuesti.
+1. Ava oma `smart-timer-trigger` projekt VS Code'is ja ava terminal, veendudes, et virtuaalkeskkond on aktiveeritud. Kui see pole nii, sulge terminal ja loo uus.
 
-1. Ava fail `local.settings.json` ja lisa tõlketeenuse API võtme ja asukoha seaded:
+1. Ava fail `local.settings.json` ja lisa Translatori API-võtme ja asukoha sätted:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Asenda `<key>` oma tõlketeenuse ressursi API võtmega. Asenda `<location>` asukohaga, mida kasutasid tõlketeenuse ressursi loomisel.
+    Asenda `<key>` oma Translatori teenuse ressursi API-võtmega. Asenda `<location>` asukohaga, mida kasutasid Translatori teenuse ressursi loomisel.
 
-1. Lisa sellele rakendusele uus HTTP-trigger nimega `translate-text`, kasutades järgmist käsku VS Code terminalis funktsioonirakenduse projekti juurkataloogis:
+1. Lisa sellele rakendusele uus HTTP-päästik nimega `translate-text` kasutades järgmist käsku, mille käivitad VS Code'i terminalis funktsioonirakenduse projekti juurkaustas:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    See loob HTTP-triggeri nimega `translate-text`.
+    See loob HTTP-päästiku nimega `translate-text`.
 
-1. Asenda `translate-text` kausta `__init__.py` faili sisu järgmisega:
+1. Asenda faili `__init__.py` faili sisu `translate-text` kaustas järgmisega:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    See kood eraldab teksti ja keeled HTTP-päringust. Seejärel tehakse päring tõlketeenuse REST API-le, edastades keeled URL-i parameetritena ja tõlgitava teksti päringu kehas. Lõpuks tagastatakse tõlge.
+    See kood eraldab HTTP-päringust teksti ja keeled. Seejärel saadab kood päringu Translatori REST API-le, edastades keeled URL-i parameetritena ja tõlgitava teksti päringu sisuna. Lõpuks tagastatakse tõlge.
 
-1. Käivita oma funktsioonirakendus lokaalselt. Saad seda testida tööriistaga nagu curl samamoodi, nagu testisid `text-to-timer` HTTP-triggerit. Veendu, et edastad tõlgitava teksti ja keeled JSON-kehas:
+1. Käivita funktsioonirakendus kohalikult. Seejärel saad seda kutsuda näiteks curl-i abil samamoodi, nagu testisid oma `text-to-timer` HTTP-päästikut. Lisa kindlasti tõlgitav tekst ja keeled JSON-sisuna:
 
     ```json
     {
@@ -80,53 +80,53 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
     }
     ```
 
-    See näide tõlgib *Définir une minuterie de 30 secondes* prantsuse keelest USA inglise keelde. Tagastatakse *Set a 30-second timer*.
+    See näide tõlgib teksti *Définir une minuterie de 30 secondes* prantsuse keelest USA inglise keelde. Tulemuseks on *Set a 30-second timer*.
 
-> 💁 Selle koodi leiad kaustast [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> Selle koodi leiad [koodi/funktsioonide](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) kaustast.
 
-### Ülesanne - kasuta tõlkefunktsiooni teksti tõlkimiseks
+### Ülesanne – kasuta teksti tõlkimiseks tõlkefunktsiooni
 
 1. Ava `smart-timer` projekt VS Code'is, kui see pole juba avatud.
 
-1. Sinu nutikas taimeril on määratud 2 keelt - serveri keel, mida kasutati LUIS-i treenimiseks (sama keelt kasutatakse ka kasutajale räägitavate sõnumite koostamiseks), ja kasutaja räägitav keel. Uuenda `LANGUAGE` konstant `config.h` päisefailis, et see vastaks keelele, mida kasutaja räägib, ja lisa uus konstant nimega `SERVER_LANGUAGE` LUIS-i treenimiseks kasutatud keele jaoks:
+1. Sinu nutikal taimeril on määratud kaks keelt – LUIS-i treenimiseks kasutatud serveri keel (sama keelt kasutatakse ka kasutajale öeldavate sõnumite koostamiseks)ning kasutaja räägitav keel. Määra `LANGUAGE` konstant failis `config.h` päisefailis kasutaja räägitavaks keeleks ja lisa uus konstant nimega `SERVER_LANGUAGE` LUIS-i treenimiseks kasutatud keele jaoks:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Asenda `<user language>` keele lokaadi nimega, milles räägid, näiteks `fr-FR` prantsuse keele jaoks või `zn-HK` kantoni keele jaoks.
+    Asenda `<user language>` keelega, milles räägid, näiteks `fr-FR` prantsuse keele puhul või `zn-HK` kantoni keele puhul.
 
-    Asenda `<server language>` LUIS-i treenimiseks kasutatud keele lokaadi nimega.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Saad toetatud keelte ja nende lokaadi nimede loendi [Microsofti dokumentatsioonist keele ja hääle toe kohta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Kui sa ei räägi mitut keelt, saad kasutada teenuseid nagu [Bing Translate](https://www.bing.com/translator) või [Google Translate](https://translate.google.com), et tõlkida oma eelistatud keelest valitud keelde. Need teenused saavad mängida ka tõlgitud teksti heli.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Näiteks, kui treenid LUIS-i inglise keeles, kuid soovid kasutada prantsuse keelt kasutaja keeleks, saad tõlkida lauseid nagu "set a 2 minute and 27 second timer" inglise keelest prantsuse keelde Bing Translate'i abil ja seejärel kasutada **Kuula tõlget** nuppu, et rääkida tõlge mikrofoni.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Kuula tõlget nupp Bing Translate'is](../../../../../translated_images/et/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/et/bing-translate.348aa796d6efe2a9.webp)
 
-1. Lisa tõlketeenuse API võti ja asukoht `SPEECH_LOCATION` alla:
+1. Lisa Translatori API-võti ja asukoht allpool `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Asenda `<KEY>` oma tõlketeenuse ressursi API võtmega. Asenda `<LOCATION>` asukohaga, mida kasutasid tõlketeenuse ressursi loomisel.
+    Asenda `<KEY>` oma Translatori teenuse ressursi API-võtmega. Asenda `<LOCATION>` asukohaga, mida kasutasid Translatori teenuse ressursi loomisel.
 
-1. Lisa tõlketeenuse triggeri URL `VOICE_URL` alla:
+1. Lisa Translatori päästiku URL allpool `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Asenda `<URL>` `translate-text` HTTP-triggeri URL-iga oma funktsioonirakenduses. See on sama, mis `TEXT_TO_TIMER_FUNCTION_URL` väärtus, välja arvatud funktsiooni nimi, mis on `translate-text` asemel `text-to-timer`.
+    Asenda `<URL>` aadressiga, mis viitab `translate-text` HTTP-päästikule sinu funktsioonirakenduses. See on sama mis väärtus `TEXT_TO_TIMER_FUNCTION_URL`, kuid funktsiooni nimeks on `translate-text` mitte `text-to-timer`.
 
-1. Lisa uus fail `src` kausta nimega `text_translator.h`.
+1. Lisa uus fail kausta `src` nimega `text_translator.h`.
 
-1. See uus `text_translator.h` päisefail sisaldab klassi teksti tõlkimiseks. Lisa sellele failile järgmine, et klassi deklareerida:
+1. See uus `text_translator.h` päisefail sisaldab teksti tõlkivat klassi. Lisa selle faili klassi deklareerimiseks järgmine kood:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
     TextTranslator textTranslator;
     ```
 
-    See deklareerib `TextTranslator` klassi koos selle klassi instantsiga. Klassil on üks väli WiFi kliendi jaoks.
+    See deklareerib `TextTranslator` klassi koos selle klassi eksemplariga. Klassil on üks väli WiFi-kliendi jaoks.
 
-1. Lisa selle klassi `public` sektsiooni meetod teksti tõlkimiseks:
+1. Lisa selle klassi `public` ossa teksti tõlkiv meetod:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
     }
     ```
 
-    See meetod võtab keele, millest tõlkida, ja keele, millesse tõlkida. Kõne käsitlemisel tõlgitakse kõne kasutaja keelest LUIS-i serveri keelde ja vastuste andmisel tõlgitakse LUIS-i serveri keelest kasutaja keelde.
+    See meetod võtab lähtekeele ja sihtkeele. Kõne töötlemisel tõlgitakse kõne kasutaja keelest LUIS-i serveri keelde; vastuste andmisel tõlgitakse tekst LUIS-i serveri keelest kasutaja keelde.
 
-1. Lisa sellele meetodile kood JSON-keha koostamiseks, mis sisaldab tõlgitavat teksti ja keeli:
+1. Lisa sellesse meetodisse kood, mis koostab JSON-sisu tõlgitava teksti ja keeltega:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
     Serial.print(to_language);
     ```
 
-1. Selle alla lisa järgmine kood keha serverivaba funktsioonirakendusse saatmiseks:
+1. Lisa selle alla järgmine kood, et saata sisu serverivabale funktsioonirakendusele:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Järgmiseks lisa kood vastuse saamiseks:
+1. Seejärel lisa kood vastuse saamiseks:
 
     ```cpp
     String translated_text = "";
@@ -214,17 +214,17 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
     return translated_text;
     ```
 
-### Ülesanne - tõlgi tuvastatud kõne ja vastused
+### Ülesanne – tõlgi tuvastatud kõne ja vastused
 
 1. Ava `main.cpp` fail.
 
-1. Lisa faili algusesse include direktiiv `TextTranslator` klassi päisefaili jaoks:
+1. Lisa faili algusesse include-direktiiv klassi päisefaili jaoks: `TextTranslator` klass
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Tekst, mida öeldakse, kui taimer on seadistatud või aegub, tuleb tõlkida. Selleks lisa järgmine `say` funktsiooni esimese reana:
+1. Taimeri seadmisel või aegumisel öeldav tekst tuleb tõlkida. Selleks lisa järgmine kood `say` funktsiooni esimeseks reaks:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
@@ -232,16 +232,16 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
 
     See tõlgib teksti kasutaja keelde.
 
-1. `processAudio` funktsioonis saadakse tekst salvestatud helist `String text = speechToText.convertSpeechToText();` käsuga. Pärast seda käsku tõlgi tekst:
+1. Funktsioonis `processAudio` saadakse tekst salvestatud helist, kasutades `String text = speechToText.convertSpeechToText();` kutset. Tõlgi tekst pärast seda kutset:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    See tõlgib teksti kasutaja keelest serveri kasutatavasse keelde.
+    See tõlgib teksti kasutaja keelest serveris kasutatavasse keelde.
 
-1. Koosta see kood, laadi see oma Wio Terminali ja testi seda läbi seeriamonitori. Kui näed seeriamonitoris `Ready`, vajuta C nuppu (vasakpoolne nupp, mis on kõige lähemal toitelülitile) ja räägi. Veendu, et sinu funktsioonirakendus töötab, ja küsi taimerit kasutaja keeles, kas rääkides ise selles keeles või kasutades tõlketeenuse rakendust.
+1. Koosta see kood, laadi see oma Wio Terminali üles ja testi jadamonitori kaudu. Kui näed jadamonitoris teksti `Ready` , vajuta nuppu C (vasakpoolset nuppu, mis asub toitelülitile kõige lähemal)ja räägi. Veendu, et funktsioonirakendus töötab, ning küsi kasutaja keeles taimerit, rääkides ise selles keeles või kasutades tõlkerakendust.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ Kõneteenuse REST API ei toeta otseseid tõlkeid, kuid saad kasutada Translator 
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Selle koodi leiad kaustast [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> Selle koodi leiad [koodi/Wio Terminali](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) kaustast.
 
-😀 Sinu mitmekeelne taimeriprogramm oli edukas!
+😀 Sinu mitmekeelne taimeriprogramm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,19 +1,21 @@
-# Törölje az időzítőt
+# Időzítő leállítása
 
-## Útmutató
+## Utasítások
 
-Eddig ebben a leckében megtanítottad a modellt arra, hogyan állítson be egy időzítőt. Egy másik hasznos funkció az időzítő törlése - például ha a kenyér elkészült, és kiveheted a sütőből, mielőtt az időzítő lejárna.
+A lecke során eddig betanítottál egy modellt az időzítő beállításának megértésére. Egy másik hasznos funkció az időzítő leállítása – lehet, hogy elkészült a kenyered, és kiveheted a sütőből, mielőtt lejár az időzítő.
 
-Adj hozzá egy új szándékot a LUIS alkalmazásodhoz az időzítő törléséhez. Ehhez nem lesz szükség entitásokra, de néhány példamondatra igen. Kezeld ezt a szerver nélküli kódodban, ha ez a legvalószínűbb szándék, naplózva, hogy a szándékot felismerte, és egy megfelelő választ visszaadva.
+Adj hozzá egy új szándékot a LUIS-alkalmazásodhoz az időzítő leállításához. Nem lesz szüksége entitásokra, de példamondatokra igen. Kezeld ezt a szerver nélküli kódodban, ha ez a legfontosabb szándék; naplózd, hogy a rendszer felismerte a szándékot, és adj vissza egy megfelelő választ.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiváló | Megfelelő | Fejlesztésre szorul |
-| --------- | ------- | --------- | ------------------- |
-| Az időzítő törlésére szolgáló szándék hozzáadása a LUIS alkalmazáshoz | Sikerült hozzáadni a szándékot és betanítani a modellt | Sikerült hozzáadni a szándékot, de nem sikerült betanítani a modellt | Nem sikerült hozzáadni a szándékot és betanítani a modellt |
-| A szándék kezelése a szerver nélküli alkalmazásban | Sikerült felismerni a szándékot, mint a legvalószínűbb szándékot, és naplózni azt | Sikerült felismerni a szándékot, mint a legvalószínűbb szándékot | Nem sikerült felismerni a szándékot, mint a legvalószínűbb szándékot |
+| Kritériumok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| Az időzítő leállítására vonatkozó szándék hozzáadása a LUIS-alkalmazáshoz | Sikeresen hozzáadta a szándékot, és betanította a modellt | Sikeresen hozzáadta a szándékot, de nem tudta betanítani a modellt | Nem tudta hozzáadni a szándékot és betanítani a modellt  |
+| A szándék kezelése a szerver nélküli alkalmazásban | Sikeresen felismerte a szándékot legfontosabb szándékként, és naplózta azt | Sikeresen felismerte a szándékot legfontosabb szándékként | Nem tudta felismerni a szándékot legfontosabb szándékként |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

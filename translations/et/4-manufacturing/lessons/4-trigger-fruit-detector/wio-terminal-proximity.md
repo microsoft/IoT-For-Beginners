@@ -1,51 +1,51 @@
-# Tuvasta lähedus - Wio Terminal
+# Tuvasta lähedus – Wio Terminal
 
-Selles õppetüki osas lisad oma Wio Terminalile lähedusanduri ja loed selle abil kaugust.
+Selles õppetüki osas lisate oma Wio Terminalile lähedusanduri ja loete sellelt kaugusnäitu.
 
 ## Riistvara
 
 Wio Terminal vajab lähedusandurit.
 
-Andur, mida kasutad, on [Grove Time of Flight kaugusandur](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). See andur kasutab kauguse tuvastamiseks laserit. Anduri ulatus on 10 mm kuni 2000 mm (1 cm - 2 m) ja see annab selle vahemiku väärtusi üsna täpselt, kusjuures kaugused üle 1000 mm raporteeritakse kui 8109 mm.
+Kasutatav andur on [Grove'i lennuaja kaugusandur](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). See andur kasutab kauguse mõõtmiseks laserkaugusmõõtemoodulit. Anduri mõõteulatus on 10 mm kuni 2000 mm (1 cm – 2 m), ja see annab selles vahemikus üsna täpseid näite. Üle 1000 mm kaugused kuvatakse väärtusena 8109 mm.
 
-Laserkaugusmõõtja asub anduri tagaküljel, vastasküljel Grove-pistikule.
+Laserkaugusmõõtur asub anduri tagaküljel, Grove'i pesaga vastasküljel.
 
-Tegemist on I<sup>2</sup>C anduriga.
+See on I<sup>2</sup>C-andur.
 
-### Ühenda Time of Flight andur
+### Ühendage lennuaja andur
 
-Grove Time of Flight anduri saab ühendada Wio Terminaliga.
+Grove'i lennuaja anduri saab ühendada Wio Terminaliga.
 
-#### Ülesanne - ühenda Time of Flight andur
+#### Ülesanne – ühendage lennuaja andur
 
-Ühenda Time of Flight andur.
+Ühendage lennuaja andur.
 
-![Grove Time of Flight andur](../../../../../translated_images/et/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Grove'i lennuaja andur](../../../../../translated_images/et/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Sisesta ühe Grove-kaabli ots Time of Flight anduri pistikusse. See läheb sisse ainult ühes suunas.
+1. Ühendage Grove'i kaabli üks ots lennuaja anduri pessa. Seda saab ühendada ainult ühtpidi.
 
-1. Kui Wio Terminal ei ole arvutiga või muu toiteallikaga ühendatud, ühenda Grove-kaabli teine ots Wio Terminali vasakpoolse Grove-pistikuga, kui vaatad ekraani poole. See on pistik, mis asub toitenupule kõige lähemal. See on kombineeritud digitaalne ja I<sup>2</sup>C pistik.
+1. Kui Wio Terminal pole arvuti ega muu toiteallikaga ühendatud, ühendage Grove'i kaabli teine ots Wio Terminali vasakul küljel asuvasse Grove'i pessa, kui vaatate ekraani. See on toitenupule lähim pesa. See on kombineeritud digitaal- ja I<sup>2</sup>C-pesa.
 
-![Grove Time of Flight andur ühendatud vasakpoolse pistikuga](../../../../../translated_images/et/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Vasakusse pessa ühendatud Grove'i lennuaja andur](../../../../../translated_images/et/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Nüüd saad ühendada Wio Terminali oma arvutiga.
+1. Nüüd saate Wio Terminali arvutiga ühendada.
 
-## Programmeeri Time of Flight andur
+## Programmeerige lennuaja andur
 
-Nüüd saab Wio Terminali programmeerida kasutama ühendatud Time of Flight andurit.
+Nüüd saab Wio Terminali programmeerida ühendatud lennuaja andurit kasutama.
 
-### Ülesanne - programmeeri Time of Flight andur
+### Ülesanne – programmeerige lennuaja andur
 
-1. Loo uus Wio Terminali projekt, kasutades PlatformIO-d. Nimeta see projekt `distance-sensor`. Lisa kood `setup` funktsiooni, et seadistada jadaport.
+1. Looge PlatformIO abil täiesti uus Wio Terminali projekt. Nimetage projekt `distance-sensor`. Lisage kood `setup` funktsiooni, et seadistada jadaport.
 
-1. Lisa projekti `platformio.ini` faili sõltuvus Seeed Grove Time of Flight kaugusanduri teegist:
+1. Lisage projekti sõltuvus Seeedi Grove'i lennuaja kaugusanduri teegist `platformio.ini` faili:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. Lisa `main.cpp` faili olemasolevate include-direktiivide alla järgmine kood, et deklareerida `Seeed_vl53l0x` klassi eksemplar, mis suhtleb Time of Flight anduriga:
+1. Failis `main.cpp`, lisage olemasolevate include-direktiivide alla järgmine kood, et deklareerida `Seeed_vl53l0x` klassi eksemplar, mille abil lennuaja anduriga suhelda:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Nüüd saab Wio Terminali programmeerida kasutama ühendatud Time of Flight andu
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Lisa järgmine kood `setup` funktsiooni lõppu, et andur initsialiseerida:
+1. Lisage järgmine kood `setup` funktsiooni lõppu, et andur lähtestada:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. Lisa `loop` funktsiooni kood, mis loeb andurilt väärtuse:
+1. Funktsioonis `loop` lugege andurilt väärtus:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Nüüd saab Wio Terminali programmeerida kasutama ühendatud Time of Flight andu
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    See kood initsialiseerib andmestruktuuri, kuhu andmed loetakse, ja edastab selle `PerformSingleRangingMeasurement` meetodile, kus see täidetakse kaugusmõõtmise andmetega.
+    See kood lähtestab andmete lugemiseks andmestruktuuri ja edastab selle seejärel `PerformSingleRangingMeasurement` meetodile, mis täidab selle kaugusmõõtmise tulemusega.
 
-1. Kirjuta selle alla kaugusmõõtmise väärtus ja lisa 1-sekundiline viivitus:
+1. Kirjutage selle alla kaugusmõõtmise tulemus ja oodake seejärel 1 sekund:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Nüüd saab Wio Terminali programmeerida kasutama ühendatud Time of Flight andu
     delay(1000);
     ```
 
-1. Koosta, laadi üles ja käivita see kood. Saad vaadata kaugusmõõtmisi jadamonitoris. Aseta objektid anduri lähedale ja näed kaugusmõõtmist:
+1. Koostage kood, laadige see üles ja käivitage. Jadamonitori abil näete kaugusnäite. Asetage esemed anduri lähedale ja näete kaugusnäitu:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Nüüd saab Wio Terminali programmeerida kasutama ühendatud Time of Flight andu
     Distance = 151 mm
     ```
 
-    Kaugusmõõtja asub anduri tagaküljel, seega veendu, et kasutad õiget külge kauguse mõõtmiseks.
+    Kaugusmõõtur asub anduri tagaküljel, seega kasutage kauguse mõõtmisel kindlasti õiget poolt.
 
-    ![Kaugusmõõtja Time of Flight anduri tagaküljel, suunatud banaani poole](../../../../../translated_images/et/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/et/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Selle koodi leiad kaustast [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Selle koodi leiate [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) kaustast.
 
-😀 Sinu lähedusanduri programm õnnestus suurepäraselt!
+😀 Teie lähedusanduri programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,182 +1,184 @@
-# Kontrolli laoseisu IoT-seadmest
+# Varude kontrollimine asjade interneti seadmega
 
-![Selle õppetunni visandmärkmete ülevaade](../../../../../translated_images/et/lesson-20.0211df9551a8abb3.webp)
+![Selle õppetunni ülevaade visandina](../../../../../translated_images/et/lesson-20.0211df9551a8abb3.webp)
 
-> Visandmärkmed: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visandi autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni vaatamiseks klõpsake pilti.
 
-## Eelloengu viktoriin
+## Loengueelne viktoriin
 
-[Eelloengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Loengueelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis õppisite objektituvastuse erinevaid kasutusviise jaemüügis. Samuti õppisite, kuidas treenida objektidetektorit laoseisu tuvastamiseks. Selles õppetunnis õpite, kuidas kasutada oma IoT-seadmest objektidetektorit laoseisu loendamiseks.
+Eelmises õppetunnis õppisite, kuidas objektituvastust jaemüügis kasutada. Samuti õppisite, kuidas treenida objektituvastit varude tuvastamiseks. Selles õppetunnis saate teada, kuidas kasutada objektituvastit asjade interneti seadmes varude loendamiseks.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Laoseisu loendamine](../../../../../5-retail/lessons/2-check-stock-device)
-* [Kutsu oma objektidetektorit IoT-seadmest](../../../../../5-retail/lessons/2-check-stock-device)
-* [Piiravad kastid](../../../../../5-retail/lessons/2-check-stock-device)
-* [Mudeli uuesti treenimine](../../../../../5-retail/lessons/2-check-stock-device)
-* [Laoseisu loendamine](../../../../../5-retail/lessons/2-check-stock-device)
+* [Varude loendamine](#stock-counting)
+* [Objektituvastile helistamine asjade interneti seadmest](#call-your-object-detector-from-your-iot-device)
+* [Piirdekastid](#bounding-boxes)
+* [Mudel uuesti treenimine](#retrain-the-model)
+* [Varude loendamine](#count-stock)
 
-> 🗑 See on selle projekti viimane õppetund, nii et pärast õppetunni ja ülesande lõpetamist ärge unustage pilveteenuseid puhastada. Teenuseid on vaja ülesande täitmiseks, seega veenduge, et teete selle kõigepealt ära.
+> 🗑 See on selle projekti viimane õppetund. Seega ärge unustage pärast õppetunni ja ülesande läbimist oma pilveteenuseid koristada. Ülesande täitmiseks läheb neid teenuseid vaja, nii et tehke ülesanne kindlasti kõigepealt ära.
 >
-> Vajadusel vaadake juhiseid [projekti puhastamise juhendist](../../../clean-up.md).
+> Vajaduse korral järgige juhiseid juhendist [projekti koristamise kohta](../../../clean-up.md) .
 
-## Laoseisu loendamine
+## Varude loendamine
 
-Objektidetektoreid saab kasutada laoseisu kontrollimiseks, kas loendades laoseisu või veendudes, et laoseis on seal, kus see peaks olema. Kaameratega IoT-seadmeid saab paigutada kogu kauplusesse, et jälgida laoseisu, alustades kuumadest kohtadest, kus esemete täiendamine on oluline, näiteks piirkondades, kus hoitakse väikest arvu kõrge väärtusega esemeid.
+Objektituvastit saab kasutada varude kontrollimiseks: loendada kaupa või tagada, et kaup oleks seal, kus see peaks olema. Kaameratega asjade interneti seadmeid saab paigaldada kogu kauplusesse varude jälgimiseks, alustades kriitilistest kohtadest, kus on oluline kaupa juurde panna, näiteks aladest, kus hoitakse väikeses koguses kalleid tooteid.
 
-Näiteks, kui kaamera on suunatud riiulitele, mis mahutavad 8 purki tomatipastat, ja objektidetektor tuvastab ainult 7 purki, siis üks on puudu ja vajab täiendamist.
+Näiteks kui kaamera on suunatud riiulile, kuhu mahub 8 tomatipüree purki, ja objektituvasti tuvastab ainult 7 purki, siis üks purk puudub ja riiulile tuleb kaupa juurde panna.
 
-![7 purki tomatipastat riiulil, 4 ülemisel real, 3 alumisel](../../../../../translated_images/et/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![Riiulil 7 tomatipüree purki, ülemisel riiulitasandil 4 ja nende peal 3](../../../../../translated_images/et/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Ülaltoodud pildil on objektidetektor tuvastanud 7 purki tomatipastat riiulil, mis mahutab 8 purki. IoT-seade ei saa mitte ainult saata teavitust täiendamise vajadusest, vaid võib anda ka vihje puuduva eseme asukoha kohta, mis on oluline, kui kasutate riiulite täiendamiseks roboteid.
+Ülaloleval pildil on objektituvasti tuvastanud riiulil 7 tomatipüree purki, kuigi sinna mahub 8 purki. Asjade interneti seade saab lisaks teavitusele kauba lisamise vajaduse kohta näidata ka puuduva toote asukohta. See on oluline teave, kui kasutate riiulite täitmiseks roboteid.
 
-> 💁 Sõltuvalt kauplusest ja eseme populaarsusest ei pruugi täiendamine toimuda, kui ainult üks purk on puudu. Teil oleks vaja algoritmi, mis määrab, millal täiendamine toimub, lähtudes teie toodetest, klientidest ja muudest kriteeriumidest.
+> 💁 Olenevalt kauplusest ja toote populaarsusest ei pruugita riiulit täita, kui puudu on ainult üks purk. Peate koostama algoritmi, mis määrab täitmise vajaduse toodete, klientide ja muude kriteeriumide põhjal.
 
-✅ Millistes muudes olukordades võiksid kombineerida objektituvastust ja roboteid?
+✅ Millistes muudes olukordades saaksite ühendada objektituvastuse ja robotid?
 
-Mõnikord võib riiulitel olla vale laoseis. See võib olla inimlik eksitus täiendamisel või klientide otsuse muutmine ostu osas ja eseme tagasipanek esimesse saadaval olevasse kohta. Kui tegemist on mitte rikneva esemega, näiteks konserveeritud kaupadega, on see tülikas. Kui tegemist on rikneva esemega, näiteks külmutatud või jahutatud kaupadega, võib see tähendada, et toodet ei saa enam müüa, kuna võib olla võimatu kindlaks teha, kui kaua ese oli sügavkülmast väljas.
+Mõnikord võib riiulil olla vale kaup. See võib juhtuda inimliku eksimuse tõttu riiuli täitmisel või siis, kui klient muudab ostu osas meelt ja paneb toote tagasi esimesse ettejuhtuvasse kohta. Kui tegemist on mitterikneva kaubaga, näiteks konservidega, on see lihtsalt tüütu. Kui aga tegu on kiirestirikneva kaubaga, näiteks külmutatud või jahutatud toodetega, võib see tähendada, et toodet ei saa enam müüa, sest võib olla võimatu kindlaks teha, kui kaua see sügavkülmast väljas oli.
 
-Objektituvastust saab kasutada ootamatute esemete tuvastamiseks, teavitades taas inimest või robotit, et ese tagastataks niipea, kui see tuvastatakse.
+Objektituvastuse abil saab tuvastada ootamatuid esemeid ning anda inimesele või robotile märku, et ese tuleb kohe pärast tuvastamist tagasi viia.
 
-![Tomatipasta riiulil eksinud purk beebimaisi](../../../../../translated_images/et/stock-rogue-corn.be1f3ada8c457854.webp)
+![Tomatipüree riiulil ekslikult olev maisipurk](../../../../../translated_images/et/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Ülaltoodud pildil on tomatipasta riiulile pandud beebimaisi purk. Objektidetektor on selle tuvastanud, võimaldades IoT-seadmel teavitada inimest või robotit, et purk tagastataks õigesse asukohta.
+Ülaloleval pildil on maisipurk pandud tomatipüree kõrvale riiulile. Objektituvasti on selle tuvastanud, võimaldades asjade interneti seadmel anda inimesele või robotile märku, et purk tuleb õigesse kohta tagasi viia.
 
-## Kutsu oma objektidetektorit IoT-seadmest
+## Objektituvastile helistamine asjade interneti seadmest
 
-Eelmises õppetunnis treenitud objektidetektorit saab kutsuda IoT-seadmest.
+Eelmises õppetunnis treenitud objektituvastit saab kasutada asjade interneti seadmest.
 
-### Ülesanne - avalda oma objektidetektori iteratsioon
+### Ülesanne – avaldage objektituvasti iteratsioon
 
-Iteratsioone avaldatakse Custom Vision portaalist.
+Iteratsioone avaldatakse Custom Visioni portaalis.
 
-1. Käivitage Custom Vision portaal aadressil [CustomVision.ai](https://customvision.ai) ja logige sisse, kui te pole seda juba avanud. Seejärel avage oma `stock-detector` projekt.
+1. Avage Custom Visioni portaal aadressil [CustomVision.ai](https://customvision.ai) ja logige sisse, kui te pole seda juba teinud. Seejärel avage oma `stock-detector` projekt.
 
-1. Valige ülemistest valikutest **Performance** vahekaart.
+1. Valige **Jõudlus** vahekaart ülaosas olevate valikute hulgast
 
-1. Valige külgmenüüst *Iterations* loendist viimane iteratsioon.
+1. Valige külje peal olevast loendist *Iteratsioonid* uusim iteratsioon
 
-1. Valige iteratsiooni **Publish** nupp.
+1. Valige iteratsiooni juures nupp **Avalda** iteratsiooni jaoks
 
-    ![Avaldamise nupp](../../../../../translated_images/et/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Avaldamisnupp](../../../../../translated_images/et/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. *Publish Model* dialoogis määrake *Prediction resource* väärtuseks `stock-detector-prediction` ressurss, mille lõite eelmises õppetunnis. Jätke nimi `Iteration2` ja valige **Publish** nupp.
+1. Valige dialoogis *Mudeli avaldamine* seadistage *ennustusressursiks* see `stock-detector-prediction` ressurss, mille lõite eelmises õppetunnis. Jätke nimeks `Iteration2`ja valige nupp **Avalda** .
 
-1. Kui iteratsioon on avaldatud, valige **Prediction URL** nupp. See kuvab ennustuse API üksikasjad, mida vajate mudeli kutsumiseks IoT-seadmest. Alumine osa on märgistatud *If you have an image file*, ja see on vajalik teave. Kopeerige kuvatud URL, mis näeb välja umbes selline:
+1. Kui avaldamine on lõppenud, valige nupp **Ennustuse URL** . Kuvatakse ennustuse API üksikasjad, mida vajate mudelile asjade interneti seadmest helistamiseks. Alumise jaotise nimi on *Kui teil on pildifail*, ja need on vajalikud üksikasjad. Kopeerige kuvatav URL, mis näeb välja umbes selline:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Kus `<location>` on asukoht, mida kasutasite oma Custom Vision ressursi loomisel, ja `<id>` on pikk ID, mis koosneb tähtedest ja numbritest.
+    Kus `<location>` on asukoht, mida kasutasite kohandatud nägemisressursi loomisel, ja `<id>` on pikk tähtedest ja numbritest koosnev ID.
 
-    Samuti kopeerige *Prediction-Key* väärtus. See on turvaline võti, mida peate mudeli kutsumisel edastama. Ainult rakendused, mis edastavad selle võtme, saavad mudelit kasutada, kõik muud rakendused lükatakse tagasi.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Ennustuse API dialoog, mis näitab URL-i ja võtit](../../../../../translated_images/et/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/et/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Kui uus iteratsioon avaldatakse, on sellel erinev nimi. Kuidas arvate, et saaksite muuta iteratsiooni, mida IoT-seade kasutab?
+✅ Uue iteratsiooni avaldamisel saab see teise nime. Kuidas saaksite muuta iteratsiooni, mida asjade interneti seade kasutab?
 
-### Ülesanne - kutsu oma objektidetektorit IoT-seadmest
+### Ülesanne – kasutage objektituvastit asjade interneti seadmest
 
-Järgige allolevat asjakohast juhendit, et kasutada objektidetektorit oma IoT-seadmest:
+Järgige allolevat sobivat juhendit, et kasutada objektituvastit asjade interneti seadmest:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Üheplaadi arvuti - Raspberry Pi/virtuaalne seade](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne seade](single-board-computer-object-detector.md)
 
-## Piiravad kastid
+## Piirdekastid
 
-Kui kasutate objektidetektorit, saate tagasi mitte ainult tuvastatud objektid koos nende siltide ja tõenäosustega, vaid ka objektide piiravad kastid. Need määratlevad, kus objektidetektor tuvastas objekti antud tõenäosusega.
+Objektituvasti tagastab lisaks tuvastatud objektidele, nende siltidele ja tõenäosustele ka objektide piirdekastid. Need näitavad, kus objektituvasti objekti tuvastas, ning millise tõenäosusega.
 
-> 💁 Piirav kast on kast, mis määratleb ala, mis sisaldab tuvastatud objekti, kast, mis määratleb objekti piiri.
+> 💁 Piirdekast on kast, mis märgib tuvastatud objekti sisaldava ala ehk objekti piirjooned.
 
-Ennustuse tulemused **Predictions** vahekaardil Custom Visionis näitavad piiravaid kaste pildil, mis saadeti ennustamiseks.
+Ennustuse tulemused vahekaardil **Ennustused** on Custom Visionis näidatud ennustamiseks saadetud pildile joonistatud piirdekastidena.
 
-![4 purki tomatipastat riiulil koos ennustustega 4 tuvastuse kohta: 35.8%, 33.5%, 25.7% ja 16.6%](../../../../../translated_images/et/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![Riiulil 4 tomatipüree purki, mille nelja tuvastuse ennustused on 35,8%, 33,5%, 25,7% ja 16,6%](../../../../../translated_images/et/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Ülaltoodud pildil tuvastati 4 purki tomatipastat. Tulemuste osas on iga tuvastatud objekti jaoks pildile lisatud punane ruut, mis näitab pildi piiravat kasti.
+Ülaloleval pildil tuvastati 4 tomatipüree purki. Tulemuses on iga tuvastatud objekti ümber joonistatud punane ruut, mis näitab selle objekti piirdekasti.
 
-✅ Avage ennustused Custom Visionis ja vaadake piiravaid kaste.
+✅ Avage Custom Visionis ennustused ja vaadake piirdekaste.
 
-Piiravad kastid määratletakse 4 väärtusega - top, left, height ja width. Need väärtused on skaalal 0-1, mis esindavad positsioone pildi suuruse protsendina. Alguspunkt (0,0 positsioon) on pildi vasak ülemine nurk, seega top väärtus on kaugus ülevalt ja piirava kasti põhi on top pluss height.
+Piirdekast määratakse 4 väärtusega: ülemine serv, vasak serv, kõrgus ja laius. Need väärtused on skaalal 0–1 ning näitavad asukohta protsendina pildi suurusest. Alguspunkt ((asukoht 0,0)) asub pildi ülemises vasakus nurgas, seega näitab ülemise serva väärtus kaugust pildi ülaosast ning piirdekasti alumine serv asub ülemisest servast kõrguse võrra allpool.
 
-![Piirav kast tomatipasta purgi ümber](../../../../../translated_images/et/bounding-box.1420a7ea0d3d15f7.webp)
+![Tomatipüree purgi ümber olev piirdekast](../../../../../translated_images/et/bounding-box.1420a7ea0d3d15f7.webp)
 
-Ülaltoodud pilt on 600 pikslit lai ja 800 pikslit kõrge. Piirav kast algab 320 pikslit allpool, andes top koordinaadiks 0.4 (800 x 0.4 = 320). Vasakult algab piirav kast 240 pikslit üle, andes left koordinaadiks 0.4 (600 x 0.4 = 240). Piirava kasti kõrgus on 240 pikslit, andes height väärtuseks 0.3 (800 x 0.3 = 240). Piirava kasti laius on 120 pikslit, andes width väärtuseks 0.2 (600 x 0.2 = 120).
+Ülaloleva pildi laius on 600 pikslit ja kõrgus 800 pikslit. Piirdekast algab 320 pikslit ülaltpoolt, seega on ülemise serva koordinaat 0,4 (800 × 0,4 = 320). Vasakult alustades algab piirdekast 240 piksli kaugusel, seega on vasaku serva koordinaat 0,4 (600 × 0,4 = 240). Piirdekasti kõrgus on 240 pikslit, seega on kõrguse väärtus 0,3 (800 × 0,3 = 240). Piirdekasti laius on 120 pikslit, seega on laiuse väärtus 0,2 (600 × 0,2 = 120).
 
 | Koordinaat | Väärtus |
 | ---------- | ----: |
-| Top        | 0.4   |
-| Left       | 0.4   |
-| Height     | 0.3   |
-| Width      | 0.2   |
+| Ülemine serv        | 0.4   |
+| Vasak serv       | 0.4   |
+| Kõrgus     | 0.3   |
+| Laius      | 0.2   |
 
-Protsendiväärtuste kasutamine skaalal 0-1 tähendab, et olenemata pildi suurusest algab piirav kast 0.4 kaugusel ülevalt ja vasakult ning on 0.3 kõrgusest ja 0.2 laiusest.
+Protsentväärtuste kasutamine skaalal 0–1 tähendab, et olenemata pildi suurusest algab piirdekast 0,4 kaugusel vasakust servast ja ülevalt ning selle kõrgus on 0,3 ja laius 0,2 pildi vastavast mõõtmest.
 
-Piiravaid kaste saab kasutada koos tõenäosustega, et hinnata, kui täpne tuvastus on. Näiteks võib objektidetektor tuvastada mitu objekti, mis kattuvad, näiteks tuvastades ühe purgi teise sees. Teie kood võiks vaadata piiravaid kaste, mõista, et see on võimatu, ja ignoreerida kõiki objekte, millel on märkimisväärne kattumine teiste objektidega.
+Tuvastuse täpsuse hindamiseks saate kasutada piirdekaste koos tõenäosustega. Näiteks võib objektituvasti tuvastada mitu kattuvat objekti, näiteks tuvastada ühe purgi teise sees. Teie kood saab piirdekaste uurida, mõista, et see on võimatu, ja eirata objekte, mis teiste objektidega märkimisväärselt kattuvad.
 
-![Kaks piiravat kasti kattuvad tomatipasta purgiga](../../../../../translated_images/et/overlap-object-detection.d431e03cae75072a.webp)
+![Kaks kattuvat piirdekasti tomatipüree purgi ümber](../../../../../translated_images/et/overlap-object-detection.d431e03cae75072a.webp)
 
-Ülaltoodud näites näitab üks piirav kast ennustatud tomatipasta purki tõenäosusega 78.3%. Teine piirav kast on veidi väiksem ja asub esimese piirava kasti sees tõenäosusega 64.3%. Teie kood võib kontrollida piiravaid kaste, näha, et need kattuvad täielikult, ja ignoreerida madalama tõenäosusega tuvastust, kuna pole võimalik, et üks purk on teise sees.
+Ülaltoodud näites tähistas üks piirdekast tomatipüree purki, mille ennustuse tõenäosus oli 78,3%. Teine piirdekast on veidi väiksem ja asub esimese sees, selle tõenäosus on 64,3%. Kood saab piirdekaste kontrollida, näha, et need kattuvad täielikult, ning väiksema tõenäosusega tuvastuse eirata, sest üks purk ei saa olla teise sees.
 
-✅ Kas suudate mõelda olukorrale, kus on õigustatud tuvastada üks objekt teise sees?
+✅ Kas suudate mõelda olukorrale, kus ühe objekti tuvastamine teise objekti sees on põhjendatud?
 
-## Mudeli uuesti treenimine
+## Mudel uuesti treenimine
 
-Nagu pildiklassifikaatori puhul, saate oma mudelit uuesti treenida, kasutades IoT-seadmest kogutud andmeid. Nende reaalse maailma andmete kasutamine tagab, et teie mudel töötab hästi, kui seda kasutatakse IoT-seadmest.
+Nagu pildiklassifikaatori puhul, saate mudelit uuesti treenida asjade interneti seadmega jäädvustatud andmete abil. Nende pärismaailma andmete kasutamine tagab, et mudel töötab asjade interneti seadmes hästi.
 
-Erinevalt pildiklassifikaatorist ei saa te lihtsalt pilti sildistada. Selle asemel peate üle vaatama iga mudeli tuvastatud piirava kasti. Kui kast on vale asja ümber, tuleb see kustutada, kui see on vales kohas, tuleb seda kohandada.
+Erinevalt pildiklassifikaatorist ei saa te lihtsalt pilti sildistada. Selle asemel peate üle vaatama kõik mudeli tuvastatud piirdekastid. Kui kast on vale objekti ümber, tuleb see kustutada; kui see asub vales kohas, tuleb seda kohandada.
 
-### Ülesanne - mudeli uuesti treenimine
+### Ülesanne – treenige mudel uuesti
 
-1. Veenduge, et olete IoT-seadmest kogunud mitmesuguseid pilte.
+1. Jäädvustage asjade interneti seadmega kindlasti mitmesuguseid pilte.
 
-1. **Predictions** vahekaardilt valige pilt. Näete punaseid kaste, mis näitavad tuvastatud objektide piiravaid kaste.
+1. Valige vahekaardil **Ennustused** pilt. Näete punaseid kaste, mis tähistavad tuvastatud objektide piirdekaste.
 
-1. Töötage läbi iga piirav kast. Valige see kõigepealt ja näete hüpikakent, mis näitab silti. Kasutage piirava kasti nurkades olevaid käepidemeid, et vajadusel suurust kohandada. Kui silt on vale, eemaldage see **X** nupuga ja lisage õige silt. Kui piirav kast ei sisalda objekti, kustutage see prügikasti nupuga.
+1. Vaadake kõik piirdekastid ükshaaval läbi. Valige esmalt kast ning näete hüpikakent sildiga. Vajaduse korral kasutage piirdekasti nurkades olevaid pidemeid suuruse muutmiseks. Kui silt on vale, eemaldage see nupuga **X** ja lisage õige silt. Kui piirdekast ei sisalda objekti, kustutage see prügikasti nupuga.
 
-1. Sulgege redaktor, kui olete valmis, ja pilt liigub **Predictions** vahekaardilt **Training Images** vahekaardile. Korrake protsessi kõigi ennustuste puhul.
+1. Kui olete lõpetanud, sulgege redaktor. Pilt liigub vahekaardilt **Ennustused** vahekaardile **Treeningpildid** . Korrake seda kõigi ennustuste puhul.
 
-1. Kasutage **Train** nuppu, et oma mudelit uuesti treenida. Kui see on treenitud, avaldage iteratsioon ja värskendage oma IoT-seadet, et kasutada uue iteratsiooni URL-i.
+1. Kasutage nuppu **Treenimine** mudeli uuesti treenimiseks. Kui treenimine on lõppenud, avaldage iteratsioon ja uuendage asjade interneti seadet, et see kasutaks uue iteratsiooni URL-i.
 
-1. Paigaldage oma kood uuesti ja testige oma IoT-seadet.
+1. Juurutage kood uuesti ja katsetage asjade interneti seadet.
 
-## Laoseisu loendamine
+## Varude loendamine
 
-Kombineerides tuvastatud objektide arvu ja piiravaid kaste, saate loendada laoseisu riiulil.
+Tuvastatud objektide arvu ja piirdekastide abil saate riiulil olevat kaupa loendada.
 
-### Ülesanne - laoseisu loendamine
+### Ülesanne – loendage varusid
 
-Järgige allolevat asjakohast juhendit, et loendada laoseisu, kasutades IoT-seadmest objektidetektori tulemusi:
+Järgige allolevat sobivat juhendit, et loendada kaupa asjade interneti seadme objektituvasti tulemuste põhjal:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Üheplaadi arvuti - Raspberry Pi/virtuaalne seade](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne seade](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Väljakutse
 
-Kas suudate tuvastada vale laoseisu? Treenige oma mudelit mitme objekti peal, seejärel värskendage oma rakendust, et teavitada teid, kui tuvastatakse vale laoseis.
+Kas suudate tuvastada vale kauba? Treenige mudelit mitme objektiga ja muutke seejärel rakendust, et see annaks märku vale kauba tuvastamisel.
 
-Võib-olla viige see veelgi kaugemale ja tuvastage kõrvuti asetsev laoseis samal riiulil ning vaadake, kas midagi on valesse kohta pandud, määratledes piiravate kastide piirid.
+Võite minna veelgi kaugemale ning tuvastada samal riiulil kõrvuti paiknevaid kaupu ja piirdekastidele piirangud seades kontrollida, kas midagi on pandud valesse kohta.
 
-## Järelloengu viktoriin
+## Loengujärgne viktoriin
 
-[Järelloengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Ülevaade ja iseseisev õppimine
+## Ülevaade ja iseseisev õpe
 
-* Lisateave, kuidas arhitektuurida otsast lõpuni laoseisu tuvastamise süsteemi, leiate [Microsoft Docs'i juhendist "Out of stock detection at the edge"](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn).
-* Õppige muid viise, kuidas luua otsast lõpuni jaemüügilahendusi, kombineerides erinevaid IoT- ja pilveteenuseid, vaadates [YouTube'i videot "Behind the scenes of a retail solution - Hands On!"](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Lisateavet otsast lõpuni varude tuvastamise süsteemi arhitektuuri kohta leiate juhendist [Microsoft Docsi lahendusmuster „Laost otsas toodete tuvastamine ääreseadmes“](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Vaadake videot, et tutvuda teiste võimalustega luua mitmesuguseid asjade interneti ja pilveteenuseid ühendavaid otsast lõpuni jaemüügilahendusi: [Jaemüügilahenduse telgitagused – praktiline juhend! YouTube'i video](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Ülesanne
 
-[Kasutage oma objektidetektorit servas](assignment.md)
+[Kasutage ääreseadmes oma objektituvastit](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

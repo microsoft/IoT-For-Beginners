@@ -1,46 +1,46 @@
-# Rufen Sie Ihren Objektdetektor von Ihrem IoT-Gerät aus - Wio Terminal
+# Rufen Sie Ihren Objektdetektor von Ihrem IoT-Gerät aus auf – Wio Terminal
 
 Sobald Ihr Objektdetektor veröffentlicht wurde, kann er von Ihrem IoT-Gerät aus verwendet werden.
 
-## Kopieren Sie das Bildklassifizierungsprojekt
+## Das Bildklassifizierungsprojekt kopieren
 
-Der Großteil Ihres Lagerdetektors ist identisch mit dem Bildklassifizierer, den Sie in einer vorherigen Lektion erstellt haben.
+Der Großteil Ihres Bestandsdetektors ist identisch mit dem Bildklassifizierer, den Sie in einer früheren Lektion erstellt haben.
 
-### Aufgabe - Kopieren Sie das Bildklassifizierungsprojekt
+### Aufgabe – das Bildklassifizierungsprojekt kopieren
 
-1. Verbinden Sie Ihre ArduCam mit Ihrem Wio Terminal, indem Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera) befolgen.
+1. Verbinden Sie Ihre ArduCam mit Ihrem Wio Terminal und befolgen Sie dabei die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Sie könnten die Kamera auch in einer festen Position befestigen, zum Beispiel, indem Sie das Kabel über eine Schachtel oder Dose hängen oder die Kamera mit doppelseitigem Klebeband an einer Schachtel befestigen.
+    Vielleicht möchten Sie die Kamera auch an einer festen Position befestigen, zum Beispiel indem Sie das Kabel über eine Schachtel oder Dose hängen oder die Kamera mit doppelseitigem Klebeband an einer Schachtel befestigen.
 
-1. Erstellen Sie ein brandneues Wio Terminal-Projekt mit PlatformIO. Nennen Sie dieses Projekt `stock-counter`.
+1. Erstellen Sie mit PlatformIO ein völlig neues Wio-Terminal-Projekt. Nennen Sie dieses Projekt `stock-counter`.
 
-1. Wiederholen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device), um Bilder mit der Kamera aufzunehmen.
+1. Führen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) erneut aus, um Bilder mit der Kamera aufzunehmen.
 
-1. Wiederholen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device), um den Bildklassifizierer aufzurufen. Der Großteil dieses Codes wird wiederverwendet, um Objekte zu erkennen.
+1. Führen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) erneut aus, um den Bildklassifizierer aufzurufen. Der Großteil dieses Codes wird wiederverwendet, um Objekte zu erkennen.
 
-## Ändern Sie den Code von einem Klassifizierer zu einem Objektdetektor
+## Den Code von einem Klassifizierer zu einem Bilddetektor ändern
 
-Der Code, den Sie verwendet haben, um Bilder zu klassifizieren, ist sehr ähnlich zu dem Code, der Objekte erkennt. Der Hauptunterschied ist die URL, die Sie von Custom Vision erhalten haben, und die Ergebnisse des Aufrufs.
+Der Code, den Sie zur Klassifizierung von Bildern verwendet haben, ist dem Code zur Erkennung von Objekten sehr ähnlich. Der Hauptunterschied liegt in der URL, die aufgerufen wird und die Sie von Custom Vision erhalten haben, sowie in den Ergebnissen des Aufrufs.
 
-### Aufgabe - Ändern Sie den Code von einem Klassifizierer zu einem Objektdetektor
+### Aufgabe – den Code von einem Klassifizierer zu einem Bilddetektor ändern
 
-1. Fügen Sie die folgende Include-Direktive oben in die Datei `main.cpp` ein:
+1. Fügen Sie die folgende Include-Direktive am Anfang der `main.cpp` Datei hinzu:
 
     ```cpp
     #include <vector>
     ```
 
-1. Benennen Sie die Funktion `classifyImage` in `detectStock` um, sowohl den Namen der Funktion als auch den Aufruf in der Funktion `buttonPressed`.
+1. Benennen Sie die `classifyImage` Funktion um in `detectStock`, sowohl den Namen der Funktion als auch den Aufruf in der `buttonPressed` Funktion.
 
-1. Deklarieren Sie oberhalb der Funktion `detectStock` eine Schwelle, um alle Erkennungen mit einer niedrigen Wahrscheinlichkeit herauszufiltern:
+1. Deklarieren Sie oberhalb der `detectStock` Funktion einen Schwellenwert, um Erkennungen mit einer niedrigen Wahrscheinlichkeit herauszufiltern:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Im Gegensatz zu einem Bildklassifizierer, der nur ein Ergebnis pro Tag zurückgibt, liefert der Objektdetektor mehrere Ergebnisse. Daher müssen alle mit einer niedrigen Wahrscheinlichkeit herausgefiltert werden.
+    Anders als ein Bildklassifizierer, der nur ein Ergebnis pro Tag zurückgibt, liefert der Objektdetektor mehrere Ergebnisse. Daher müssen alle Ergebnisse mit einer niedrigen Wahrscheinlichkeit herausgefiltert werden.
 
-1. Deklarieren Sie oberhalb der Funktion `detectStock` eine Funktion, um die Vorhersagen zu verarbeiten:
+1. Deklarieren Sie oberhalb der `detectStock` Funktion eine Funktion zur Verarbeitung der Vorhersagen:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Der Code, den Sie verwendet haben, um Bilder zu klassifizieren, ist sehr ähnlic
     }
     ```
 
-    Diese Funktion nimmt eine Liste von Vorhersagen und gibt sie im seriellen Monitor aus.
+    Diese Funktion übernimmt eine Liste mit Vorhersagen und gibt sie auf dem seriellen Monitor aus.
 
-1. Ersetzen Sie in der Funktion `detectStock` den Inhalt der `for`-Schleife, die durch die Vorhersagen iteriert, mit folgendem:
+1. Ersetzen Sie in der `detectStock` Funktion den Inhalt der `for` Schleife, die die Vorhersagen durchläuft, durch Folgendes:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Der Code, den Sie verwendet haben, um Bilder zu klassifizieren, ist sehr ähnlic
     processPredictions(passed_predictions);
     ```
 
-    Diese Schleife durchläuft die Vorhersagen und vergleicht die Wahrscheinlichkeit mit der Schwelle. Alle Vorhersagen, die eine höhere Wahrscheinlichkeit als die Schwelle haben, werden zu einer `list` hinzugefügt und an die Funktion `processPredictions` übergeben.
+    Diese Schleife durchläuft die Vorhersagen und vergleicht die Wahrscheinlichkeit mit dem Schwellenwert. Alle Vorhersagen mit einer Wahrscheinlichkeit über dem Schwellenwert werden einer `list` hinzugefügt und an die `processPredictions` Funktion übergeben.
 
-1. Laden Sie Ihren Code hoch und führen Sie ihn aus. Richten Sie die Kamera auf Objekte in einem Regal und drücken Sie die C-Taste. Sie werden die Ausgabe im seriellen Monitor sehen:
+1. Laden Sie den Code hoch und führen Sie ihn aus. Richten Sie die Kamera auf Objekte in einem Regal und drücken Sie die C-Taste. Die Ausgabe wird auf dem seriellen Monitor angezeigt:
 
     ```output
     Connecting to WiFi..
@@ -91,15 +91,19 @@ Der Code, den Sie verwendet haben, um Bilder zu klassifizieren, ist sehr ähnlic
     tomato paste:   35.16%
     ```
 
-    > 💁 Möglicherweise müssen Sie die `threshold` auf einen geeigneten Wert für Ihre Bilder anpassen.
+    > 💁 Möglicherweise müssen Sie den `threshold` auf einen für Ihre Bilder geeigneten Wert einstellen.
 
-    Sie können das aufgenommene Bild und diese Werte im **Predictions**-Tab in Custom Vision sehen.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 Dosen Tomatenmark auf einem Regal mit Vorhersagen für die 4 Erkennungen von 35,8 %, 33,5 %, 25,7 % und 16,6 %](../../../../../translated_images/de/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/de/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Sie finden diesen Code im Ordner [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Sie finden diesen Code im [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) Ordner.
 
-😀 Ihr Lagerzählprogramm war ein Erfolg!
+😀 Ihr Programm zum Zählen des Lagerbestands war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,71 +1,71 @@
-# Bodenfeuchtigkeit messen - Raspberry Pi
+# Bodenfeuchtigkeit messen – Raspberry Pi
 
-In diesem Teil der Lektion fügen Sie Ihrem Raspberry Pi einen kapazitiven Bodenfeuchtigkeitssensor hinzu und lesen Werte von diesem aus.
+In diesem Teil der Lektion fügst du deinem Raspberry Pi einen kapazitiven Bodenfeuchtesensor hinzu und liest Messwerte von ihm aus.
 
 ## Hardware
 
-Der Raspberry Pi benötigt einen kapazitiven Bodenfeuchtigkeitssensor.
+Der Raspberry Pi benötigt einen kapazitiven Bodenfeuchtesensor.
 
-Der Sensor, den Sie verwenden, ist ein [Kapazitiver Bodenfeuchtigkeitssensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), der die Bodenfeuchtigkeit misst, indem er die Kapazität des Bodens erkennt – eine Eigenschaft, die sich mit der Bodenfeuchtigkeit ändert. Mit zunehmender Bodenfeuchtigkeit sinkt die Spannung.
+Der Sensor, den du verwenden wirst, ist ein [Kapazitiver Bodenfeuchtesensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), der die Bodenfeuchtigkeit misst, indem er die Kapazität des Bodens erfasst – eine Eigenschaft, die sich mit der Bodenfeuchtigkeit verändert. Je höher die Bodenfeuchtigkeit, desto niedriger die Spannung.
 
-Dies ist ein analoger Sensor, der einen analogen Pin verwendet und den 10-Bit-ADC im Grove Base Hat auf dem Raspberry Pi nutzt, um die Spannung in ein digitales Signal von 1 bis 1.023 umzuwandeln. Dieses Signal wird dann über die GPIO-Pins des Raspberry Pi per I²C übertragen.
+Dies ist ein analoger Sensor und benötigt daher einen analogen Pin. Der 10-Bit-ADC auf dem Grove Base Hat des Pi wandelt die Spannung in ein digitales Signal von 1 bis 1.023 um. Dieses wird anschließend über I<sup>2</sup>C über die GPIO-Pins des Pi übertragen.
 
-### Den Bodenfeuchtigkeitssensor anschließen
+### Den Bodenfeuchtesensor anschließen
 
-Der Grove-Bodenfeuchtigkeitssensor kann an den Raspberry Pi angeschlossen werden.
+Der Grove-Bodenfeuchtesensor kann an den Raspberry Pi angeschlossen werden.
 
-#### Aufgabe - Bodenfeuchtigkeitssensor anschließen
+#### Aufgabe – den Bodenfeuchtesensor anschließen
 
-Schließen Sie den Bodenfeuchtigkeitssensor an.
+Schließe den Bodenfeuchtesensor an.
 
-![Ein Grove-Bodenfeuchtigkeitssensor](../../../../../translated_images/de/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Ein Grove-Bodenfeuchtesensor](../../../../../translated_images/de/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse des Bodenfeuchtigkeitssensors. Es passt nur in einer Richtung.
+1. Stecke ein Ende eines Grove-Kabels in die Buchse des Bodenfeuchtesensors. Es lässt sich nur in einer Richtung einstecken.
 
-1. Schalten Sie den Raspberry Pi aus und verbinden Sie das andere Ende des Grove-Kabels mit der analogen Buchse, die mit **A0** auf dem Grove Base Hat des Raspberry Pi markiert ist. Diese Buchse befindet sich in der zweiten Position von rechts in der Reihe der Buchsen neben den GPIO-Pins.
+1. Schalte den Raspberry Pi aus und verbinde das andere Ende des Grove-Kabels mit der analogen Buchse mit der Beschriftung **A0** auf dem am Pi angeschlossenen Grove Base Hat. Diese Buchse ist die zweite von rechts in der Buchsenreihe neben den GPIO-Pins.
 
-![Der Grove-Bodenfeuchtigkeitssensor, angeschlossen an die A0-Buchse](../../../../../translated_images/de/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
+![Der Grove-Bodenfeuchtesensor ist mit der Buchse A0 verbunden](../../../../../translated_images/de/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
 
-1. Stecken Sie den Bodenfeuchtigkeitssensor in die Erde. Der Sensor hat eine Markierung für die maximale Einstecktiefe – eine weiße Linie quer über den Sensor. Stecken Sie den Sensor bis zu dieser Linie, aber nicht darüber hinaus, in die Erde.
+1. Stecke den Bodenfeuchtesensor in die Erde. Er hat eine „Markierung für die maximale Einstecktiefe“ – eine weiße Linie quer über den Sensor. Stecke den Sensor bis zu dieser Linie, aber nicht darüber hinaus, in die Erde.
 
-![Der Grove-Bodenfeuchtigkeitssensor in der Erde](../../../../../translated_images/de/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Der Grove-Bodenfeuchtesensor in der Erde](../../../../../translated_images/de/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-## Den Bodenfeuchtigkeitssensor programmieren
+## Den Bodenfeuchtesensor programmieren
 
-Der Raspberry Pi kann nun programmiert werden, um den angeschlossenen Bodenfeuchtigkeitssensor zu verwenden.
+Nun kann der Raspberry Pi so programmiert werden, dass er den angeschlossenen Bodenfeuchtesensor verwendet.
 
-### Aufgabe - Bodenfeuchtigkeitssensor programmieren
+### Aufgabe – den Bodenfeuchtesensor programmieren
 
-Programmieren Sie das Gerät.
+Programmiere das Gerät.
 
-1. Schalten Sie den Raspberry Pi ein und warten Sie, bis er hochgefahren ist.
+1. Schalte den Pi ein und warte, bis er hochgefahren ist.
 
-1. Starten Sie VS Code, entweder direkt auf dem Raspberry Pi oder über die Remote-SSH-Erweiterung.
+1. Starte VS Code direkt auf dem Pi oder verbinde dich über die Erweiterung Remote SSH.
 
-    > ⚠️ Sie können [die Anweisungen zum Einrichten und Starten von VS Code in Nightlight - Lektion 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md) bei Bedarf nachlesen.
+    > ⚠️ Bei Bedarf kannst du auf [die Anweisungen zum Einrichten und Starten von VS Code in nightlight – Lektion 1 zurückgreifen](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Erstellen Sie im Terminal einen neuen Ordner im Home-Verzeichnis des Benutzers `pi` mit dem Namen `soil-moisture-sensor`. Erstellen Sie in diesem Ordner eine Datei mit dem Namen `app.py`.
+1. Erstelle im Terminal einen neuen Ordner im `pi` Benutzer-Homeverzeichnis mit dem Namen `soil-moisture-sensor`. Erstelle in diesem Ordner eine Datei namens `app.py`.
 
-1. Öffnen Sie diesen Ordner in VS Code.
+1. Öffne diesen Ordner in VS Code.
 
-1. Fügen Sie der Datei `app.py` den folgenden Code hinzu, um die benötigten Bibliotheken zu importieren:
+1. Füge den folgenden Code zur `app.py` Datei hinzu, um einige benötigte Bibliotheken zu importieren:
 
     ```python
     import time
     from grove.adc import ADC
     ```
 
-    Die Anweisung `import time` importiert das Modul `time`, das später in dieser Aufgabe verwendet wird.
+    Die `import time` Anweisung importiert das `time` Modul, das später in dieser Aufgabe verwendet wird.
 
-    Die Anweisung `from grove.adc import ADC` importiert den `ADC` aus den Grove-Python-Bibliotheken. Diese Bibliothek enthält Code, um mit dem Analog-Digital-Wandler auf dem Pi Base Hat zu interagieren und Spannungen von analogen Sensoren auszulesen.
+    The `from grove.adc import ADC` statement imports the `ADC` from the Grove Python libraries. This library has code to interact with the analog to digital converter on the Pi base hat and read voltages from analog sensors.
 
-1. Fügen Sie den folgenden Code hinzu, um eine Instanz der Klasse `ADC` zu erstellen:
+1. Füge darunter den folgenden Code hinzu, um eine Instanz der `ADC` Klasse zu erstellen:
 
     ```python
     adc = ADC()
     ```
 
-1. Fügen Sie eine Endlosschleife hinzu, die den ADC am A0-Pin ausliest und das Ergebnis in die Konsole schreibt. Diese Schleife kann dann zwischen den Messungen 10 Sekunden pausieren.
+1. Füge eine Endlosschleife hinzu, die Daten von diesem ADC am Pin A0 ausliest und das Ergebnis in der Konsole ausgibt. Zwischen den Lesevorgängen kann die Schleife jeweils 10 Sekunden warten.
 
     ```python
     while True:
@@ -75,7 +75,7 @@ Programmieren Sie das Gerät.
         time.sleep(10)
     ```
 
-1. Führen Sie die Python-App aus. Sie sehen die Bodenfeuchtigkeitsmessungen in der Konsole. Geben Sie etwas Wasser in die Erde oder entfernen Sie den Sensor aus der Erde und beobachten Sie, wie sich der Wert ändert.
+1. Führe die Python-App aus. Die Messwerte der Bodenfeuchtigkeit werden in der Konsole ausgegeben. Gib etwas Wasser zur Erde oder nimm den Sensor aus der Erde und beobachte, wie sich der Wert verändert.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -87,11 +87,15 @@ Programmieren Sie das Gerät.
     Soil Moisture: 388
     ```
 
-    Im obigen Beispielausgang können Sie sehen, wie die Spannung sinkt, wenn Wasser hinzugefügt wird.
+    In der obigen Beispielausgabe siehst du, wie die Spannung sinkt, wenn Wasser hinzugefügt wird.
 
-> 💁 Sie finden diesen Code im Ordner [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi).
+> 💁 Diesen Code findest du im [Code/Pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) Ordner.
 
-😀 Ihr Programm für den Bodenfeuchtigkeitssensor war erfolgreich!
+😀 Dein Programm für den Bodenfeuchtesensor war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,26 @@
-# Count stock from your IoT device - Wio Terminal
+# Count stock wit your IoT device - Wio Terminal
 
-Combination of di predictions and dia bounding boxes fit help count stock wey dey inside one image.
+You fit use predictions together wit their bounding boxes to count stock for one image.
 
 ## Count stock
 
-![4 cans of tomato paste with bounding boxes around each can](../../../../../translated_images/pcm/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 tins of tomato paste, each tin get one bounding box around am](../../../../../translated_images/pcm/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-For di image wey dey up, di bounding boxes get small overlap. If di overlap big well well, di bounding boxes fit mean say na di same object. To count di objects correct, you go need ignore boxes wey get big overlap.
+For the image wey dem show above, the bounding boxes overlap small. If dem overlap plenty pass dis, the bounding boxes fit dey point to the same object. To count the objects well, you need ignore boxes wey overlap plenty.
 
-### Task - count stock ignoring overlap
+### Task - count stock and ignore overlap
 
-1. Open your `stock-counter` project if e never open.
+1. Open your `stock-counter` project if you never open am yet.
 
-1. For di top of di `processPredictions` function, add dis code:
+1. For top of the `processPredictions` function, add dis code:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Dis one dey define di percentage overlap wey go dey allowed before di bounding boxes go mean say na di same object. 0.20 mean say na 20% overlap.
+    Dis one set the percentage overlap wey dem go allow before dem count the bounding boxes as the same object. 0.20 mean say dem overlap by 20%.
 
-1. After dis one, and for di top of di `processPredictions` function, add dis code to calculate di overlap between two rectangles:
+1. Under dis, and before the `processPredictions` function, add dis code to calculate the overlap between two rectangles:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ For di image wey dey up, di bounding boxes get small overlap. If di overlap big 
     }
     ```
 
-    Dis code dey define one `Point` struct to store points for di image, and one `Rect` struct to define rectangle using top left and bottom right coordinate. E then define one `area` function wey dey calculate di area of rectangle from top left and bottom right coordinate.
+    Dis code define one `Point` struct to store points for the image, and one `Rect` struct to define rectangle with top-left and bottom-right coordinates. E come define one `area` function wey calculate the area of rectangle from top-left and bottom-right coordinates.
 
-    Next, e define one `overlappingArea` function wey dey calculate di overlapping area of 2 rectangles. If dem no overlap, e go return 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. For di bottom of di `overlappingArea` function, declare one function to convert bounding box to `Rect`:
+1. Under the `overlappingArea` function, declare one function to change a bounding box to a `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ For di image wey dey up, di bounding boxes get small overlap. If di overlap big 
     }
     ```
 
-    Dis one dey take prediction from di object detector, e dey extract di bounding box and use di values for di bounding box to define rectangle. Di right side dey calculated from di left plus di width. Di bottom dey calculated as di top plus di height.
+    Dis one take prediction from the object detector, bring out the bounding box, and use the values for the bounding box to define rectangle. E calculate the right side from the left plus the width. E calculate the bottom as the top plus the height.
 
-1. Di predictions go need compare each other, and if 2 predictions get overlap wey pass di threshold, one of dem go need delete. Di overlap threshold na percentage, so e go need multiply by di size of di smallest bounding box to check say di overlap pass di given percentage of di bounding box, no be di given percentage of di whole image. Start by deleting di content of di `processPredictions` function.
+1. Dem need compare the predictions wit one another, and if 2 predictions overlap pass the threshold, dem need delete one of dem. The overlap threshold na percentage, so dem need multiply am by the size of the smallest bounding box to check say the overlap pass the given percentage of the bounding box, no be the given percentage of the whole image. Start by deleting wetin dey inside the `processPredictions` function.
 
-1. Add dis one to di empty `processPredictions` function:
+1. Add dis to the empty `processPredictions` function:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ For di image wey dey up, di bounding boxes get small overlap. If di overlap big 
     }
     ```
 
-    Dis code dey declare one vector to store di predictions wey no overlap. E then dey loop through all di predictions, dey create one `Rect` from di bounding box.
+    Dis code declare one vector to store the predictions wey no overlap. E come go through all the predictions and create one `Rect` from the bounding box.
 
-    Next, dis code dey loop through di remaining predictions, dey start from di one wey dey after di current prediction. Dis one dey stop predictions from dey compare more than once - once 1 and 2 don compare, e no need to compare 2 with 1 again, only with 3, 4, etc.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    For each pair of predictions, di overlapping area go dey calculated. Dis one go then dey compare to di area of di smallest bounding box - if di overlap pass di threshold percentage of di smallest bounding box, di prediction go mark as no pass. If after comparing all di overlap, di prediction pass di checks, e go add am to di `passed_predictions` collection.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Dis na very simple way to remove overlaps, e just dey remove di first one for di overlapping pair. For production code, you go wan put more logic for here, like to consider di overlaps between plenty objects, or if one bounding box dey inside another.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. After dis one, add dis code to send details of di passed predictions to di serial monitor:
+1. After dis, add dis code to send details of the predictions wey pass to the serial monitor:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ For di image wey dey up, di bounding boxes get small overlap. If di overlap big 
     }
     ```
 
-    Dis code dey loop through di passed predictions and dey print dia details to di serial monitor.
+    Dis code go through the predictions wey pass and print their details for the serial monitor.
 
-1. For di bottom of dis one, add code to print di number of counted items to di serial monitor:
+1. Under dis, add code to print the number of items wey dem count for the serial monitor:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ For di image wey dey up, di bounding boxes get small overlap. If di overlap big 
     Serial.println(" stock items.");
     ```
 
-    Dis one fit then dey send am to one IoT service to alert if di stock levels dey low.
+    After dat, dem fit send dis to one IoT service to give alert if stock levels low.
 
-1. Upload and run your code. Point di camera to objects wey dey for shelf and press di C button. Try adjust di `overlap_threshold` value to see predictions wey dem dey ignore.
+1. Upload and run your code. Point the camera at objects for one shelf and press the C button. Try changing the `overlap_threshold` value to see which predictions dem ignore.
 
     ```output
     Connecting to WiFi..
@@ -162,13 +162,13 @@ For di image wey dey up, di bounding boxes get small overlap. If di overlap big 
     Counted 4 stock items.
     ```
 
-> 💁 You fit find dis code for di [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) folder.
+> 💁 You fit find dis code for the [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) folder.
 
 😀 Your stock counter program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important mata, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

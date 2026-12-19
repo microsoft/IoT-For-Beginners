@@ -1,20 +1,20 @@
-# Klassifizieren eines Bildes - Wio Terminal
+# Ein Bild klassifizieren – Wio Terminal
 
-In diesem Abschnitt der Lektion senden Sie das von der Kamera aufgenommene Bild an den Custom Vision-Dienst, um es zu klassifizieren.
+In diesem Teil der Lektion sendest du das von der Kamera aufgenommene Bild an den Custom Vision-Dienst, um es klassifizieren zu lassen.
 
-## Klassifizieren eines Bildes
+## Ein Bild klassifizieren
 
-Der Custom Vision-Dienst verfügt über eine REST-API, die Sie vom Wio Terminal aus aufrufen können, um Bilder zu klassifizieren. Diese REST-API wird über eine HTTPS-Verbindung - eine sichere HTTP-Verbindung - aufgerufen.
+Der Custom Vision-Dienst verfügt über eine REST-API, die du vom Wio Terminal aus aufrufen kannst, um Bilder zu klassifizieren. Auf diese REST-API wird über eine HTTPS-Verbindung zugegriffen – eine sichere HTTP-Verbindung.
 
-Beim Interagieren mit HTTPS-Endpunkten muss der Client-Code das öffentliche Schlüsselzertifikat vom Server anfordern, auf den zugegriffen wird, und dieses verwenden, um den gesendeten Datenverkehr zu verschlüsseln. Ihr Webbrowser erledigt dies automatisch, Mikrocontroller jedoch nicht. Sie müssen dieses Zertifikat manuell anfordern und verwenden, um eine sichere Verbindung zur REST-API herzustellen. Diese Zertifikate ändern sich nicht, sodass sie einmalig in Ihrer Anwendung fest codiert werden können.
+Bei der Kommunikation mit HTTPS-Endpunkten muss der Clientcode das öffentliche Schlüsselzertifikat vom angesprochenen Server anfordern und dieses verwenden, um den übertragenen Datenverkehr zu verschlüsseln. Dein Webbrowser erledigt das automatisch, Mikrocontroller jedoch nicht. Du musst dieses Zertifikat manuell anfordern und damit eine sichere Verbindung zur REST-API herstellen. Diese Zertifikate ändern sich nicht. Sobald du also ein Zertifikat hast, kannst du es fest in deiner Anwendung hinterlegen.
 
-Diese Zertifikate enthalten öffentliche Schlüssel und müssen nicht geheim gehalten werden. Sie können sie in Ihrem Quellcode verwenden und öffentlich auf Plattformen wie GitHub teilen.
+Diese Zertifikate enthalten öffentliche Schlüssel und müssen nicht geheim gehalten werden. Du kannst sie in deinem Quellcode verwenden und öffentlich teilen, zum Beispiel auf GitHub.
 
-### Aufgabe - SSL-Client einrichten
+### Aufgabe – einen SSL-Client einrichten
 
-1. Öffnen Sie das Projekt der App `fruit-quality-detector`, falls es noch nicht geöffnet ist.
+1. Öffne das `fruit-quality-detector` app-Projekt, falls es nicht bereits geöffnet ist.
 
-1. Öffnen Sie die Header-Datei `config.h` und fügen Sie Folgendes hinzu:
+1. Öffne die `config.h` Header-Datei und füge Folgendes hinzu:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ Diese Zertifikate enthalten öffentliche Schlüssel und müssen nicht geheim geh
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Dies ist das *Microsoft Azure DigiCert Global Root G2-Zertifikat* - eines der Zertifikate, die weltweit von vielen Azure-Diensten verwendet werden.
+    Dies ist das *Microsoft Azure DigiCert Global Root G2-Zertifikat* – eines der Zertifikate, die von vielen Azure-Diensten weltweit verwendet werden.
 
-    > 💁 Um zu sehen, dass dies das zu verwendende Zertifikat ist, führen Sie den folgenden Befehl auf macOS oder Linux aus. Wenn Sie Windows verwenden, können Sie diesen Befehl mit dem [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) ausführen:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Die Ausgabe listet das DigiCert Global Root G2-Zertifikat auf.
+    > Die Ausgabe führt das DigiCert Global Root G2-Zertifikat auf.
 
-1. Öffnen Sie `main.cpp` und fügen Sie die folgende Include-Direktive hinzu:
+1. Öffne `main.cpp` und füge die folgende Include-Direktive hinzu:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Deklarieren Sie unter den Include-Direktiven eine Instanz von `WifiClientSecure`:
+1. Deklariere unter den Include-Direktiven eine Instanz von `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Diese Klasse enthält Code, um mit Web-Endpunkten über HTTPS zu kommunizieren.
+    Diese Klasse enthält Code für die Kommunikation mit Webendpunkten über HTTPS.
 
-1. Legen Sie in der Methode `connectWiFi` fest, dass `WifiClientSecure` das DigiCert Global Root G2-Zertifikat verwenden soll:
+1. Setze in der Methode `connectWiFi` den WiFiClientSecure so, dass er das DigiCert Global Root G2-Zertifikat verwendet:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Aufgabe - Bild klassifizieren
+### Aufgabe – ein Bild klassifizieren
 
-1. Fügen Sie der Liste `lib_deps` in der Datei `platformio.ini` die folgende zusätzliche Zeile hinzu:
+1. Füge die folgende Zeile als zusätzliche Zeile zur `lib_deps` Liste in der `platformio.ini` Datei hinzu:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Dies importiert [ArduinoJson](https://arduinojson.org), eine Arduino-JSON-Bibliothek, die verwendet wird, um die JSON-Antwort der REST-API zu dekodieren.
+    Damit wird [ArduinoJson](https://arduinojson.org)importiert, eine Arduino-JSON-Bibliothek, mit der die JSON-Antwort der REST-API decodiert wird.
 
-1. Fügen Sie in `config.h` Konstanten für die Vorhersage-URL und den Schlüssel des Custom Vision-Dienstes hinzu:
+1. Füge in `config.h`Konstanten für die Vorhersage-URL und den Schlüssel des Custom Vision-Dienstes hinzu:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Ersetzen Sie `<PREDICTION_URL>` durch die Vorhersage-URL von Custom Vision. Ersetzen Sie `<PREDICTION_KEY>` durch den Vorhersageschlüssel.
+    Ersetze `<PREDICTION_URL>` durch die Vorhersage-URL von Custom Vision. Ersetze `<PREDICTION_KEY>` durch den Vorhersageschlüssel.
 
-1. Fügen Sie in `main.cpp` eine Include-Direktive für die ArduinoJson-Bibliothek hinzu:
+1. Füge in `main.cpp`eine Include-Direktive für die ArduinoJson-Bibliothek hinzu:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Fügen Sie die folgende Funktion in `main.cpp` oberhalb der Funktion `buttonPressed` hinzu:
+1. Füge die folgende Funktion zu `main.cpp`hinzu, oberhalb der `buttonPressed` Funktion.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Diese Zertifikate enthalten öffentliche Schlüssel und müssen nicht geheim geh
     }
     ```
 
-    Dieser Code beginnt mit der Deklaration eines `HTTPClient` - einer Klasse, die Methoden zum Interagieren mit REST-APIs enthält. Anschließend verbindet er den Client mit der Vorhersage-URL unter Verwendung der `WiFiClientSecure`-Instanz, die mit dem öffentlichen Schlüssel von Azure eingerichtet wurde.
+    Dieser Code beginnt mit der Deklaration eines `HTTPClient` – einer Klasse mit Methoden für die Interaktion mit REST-APIs. Anschließend verbindet er den Client mithilfe der `WiFiClientSecure` Instanz, die mit dem öffentlichen Azure-Schlüssel eingerichtet wurde, mit der Vorhersage-URL.
 
-    Sobald die Verbindung hergestellt ist, sendet er Header - Informationen über die bevorstehende Anfrage, die gegen die REST-API gestellt wird. Der Header `Content-Type` gibt an, dass der API-Aufruf rohe Binärdaten sendet, und der Header `Prediction-Key` übermittelt den Custom Vision-Vorhersageschlüssel.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Anschließend wird eine POST-Anfrage an den HTTP-Client gesendet, wobei ein Byte-Array hochgeladen wird. Dieses enthält das JPEG-Bild, das von der Kamera aufgenommen wurde, wenn diese Funktion aufgerufen wird.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST-Anfragen dienen dazu, Daten zu senden und eine Antwort zu erhalten. Es gibt andere Anfragearten wie GET-Anfragen, die Daten abrufen. GET-Anfragen werden von Ihrem Webbrowser verwendet, um Webseiten zu laden.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Die POST-Anfrage gibt einen Antwortstatuscode zurück. Diese sind gut definierte Werte, wobei 200 **OK** bedeutet - die POST-Anfrage war erfolgreich.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Sie können alle Antwortstatuscodes auf der [Liste der HTTP-Statuscodes-Seite auf Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes) einsehen.
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Wenn ein 200 zurückgegeben wird, wird das Ergebnis vom HTTP-Client gelesen. Dies ist eine Textantwort der REST-API mit den Ergebnissen der Vorhersage als JSON-Dokument. Das JSON hat folgendes Format:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Diese Zertifikate enthalten öffentliche Schlüssel und müssen nicht geheim geh
     }
     ```
 
-    Der wichtige Teil hier ist das `predictions`-Array. Dieses enthält die Vorhersagen, mit einem Eintrag für jedes Tag, der den Tag-Namen und die Wahrscheinlichkeit enthält. Die zurückgegebenen Wahrscheinlichkeiten sind Gleitkommazahlen von 0-1, wobei 0 einer 0%-Chance entspricht, das Tag zu treffen, und 1 einer 100%-Chance.
+    Der wichtige Teil ist hier das `predictions` Array. Es enthält die Vorhersagen, wobei jeder Eintrag für ein Tag den Tagnamen und die Wahrscheinlichkeit enthält. Die zurückgegebenen Wahrscheinlichkeiten sind Fließkommazahlen zwischen 0 und 1. Dabei entspricht 0 einer Wahrscheinlichkeit von 0 %, dass das Tag zutrifft, und 1 einer Wahrscheinlichkeit von 100 %.
 
-    > 💁 Bildklassifikatoren geben die Prozentsätze für alle verwendeten Tags zurück. Jedes Tag hat eine Wahrscheinlichkeit, dass das Bild diesem Tag entspricht.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Dieses JSON wird dekodiert, und die Wahrscheinlichkeiten für jedes Tag werden an den seriellen Monitor gesendet.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Ersetzen Sie in der Funktion `buttonPressed` entweder den Code, der auf die SD-Karte speichert, durch einen Aufruf von `classifyImage`, oder fügen Sie ihn nach dem Schreiben des Bildes hinzu, aber **vor** dem Löschen des Puffers:
+1. Ersetze in der `buttonPressed` Funktion entweder den Code, der auf der SD-Karte speichert, durch einen Aufruf von `classifyImage`oder füge diesen nach dem Schreiben des Bildes hinzu, aber **bevor** der Puffer gelöscht wird:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Wenn Sie den Code ersetzen, der auf die SD-Karte speichert, können Sie Ihren Code bereinigen, indem Sie die Funktionen `setupSDCard` und `saveToSDCard` entfernen.
+    > 💁 Wenn du den Code zum Speichern auf der SD-Karte ersetzt, kannst du deinen Code bereinigen und die Funktionen `setupSDCard` und `saveToSDCard` entfernen.
 
-1. Laden Sie Ihren Code hoch und führen Sie ihn aus. Richten Sie die Kamera auf ein Stück Obst und drücken Sie die C-Taste. Sie sehen die Ausgabe im seriellen Monitor:
+1. Lade deinen Code hoch und führe ihn aus. Richte die Kamera auf etwas Obst und drücke die C-Taste. Die Ausgabe wird im seriellen Monitor angezeigt:
 
     ```output
     Connecting to WiFi..
@@ -206,13 +206,17 @@ Diese Zertifikate enthalten öffentliche Schlüssel und müssen nicht geheim geh
     unripe: 43.16%
     ```
 
-    Sie können das aufgenommene Bild und diese Werte im **Predictions**-Tab in Custom Vision sehen.
+    Das aufgenommene Bild und diese Werte kannst du im Tab **Vorhersagen** in Custom Vision sehen.
 
-    ![Eine Banane in Custom Vision, vorhergesagt als reif mit 56,8% und unreif mit 43,1%](../../../../../translated_images/de/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/de/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Sie finden diesen Code im Ordner [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Diesen Code findest du im Ordner [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Ihr Programm zur Klassifikation der Obstqualität war ein Erfolg!
+😀 Dein Programm zur Klassifizierung der Fruchtqualität war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

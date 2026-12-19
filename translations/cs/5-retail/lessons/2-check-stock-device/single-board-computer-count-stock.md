@@ -1,22 +1,22 @@
-# Počítání zásob z vašeho IoT zařízení - Virtuální IoT hardware a Raspberry Pi
+# Počítání zásob ze zařízení IoT – virtuální hardware IoT a Raspberry Pi
 
-Kombinace predikcí a jejich ohraničujících rámečků může být použita k počítání zásob na obrázku.
+K počítání zásob na obrázku lze použít kombinaci predikcí a jejich ohraničujících rámečků
 
 ## Zobrazení ohraničujících rámečků
 
-Jako užitečný krok při ladění můžete nejen vytisknout ohraničující rámečky, ale také je nakreslit na obrázek, který byl uložen na disk při zachycení snímku.
+Jako užitečný krok při ladění můžete ohraničující rámečky nejen vypsat, ale také je vykreslit na obrázek uložený na disk při pořízení snímku.
 
-### Úkol - vytiskněte ohraničující rámečky
+### Úkol – vypsání ohraničujících rámečků
 
-1. Ujistěte se, že projekt `stock-counter` je otevřený ve VS Code a že je aktivováno virtuální prostředí, pokud používáte virtuální IoT zařízení.
+1. Ujistěte se, že je `stock-counter` projekt otevřený ve VS Code a že je aktivované virtuální prostředí, pokud používáte virtuální zařízení IoT.
 
-1. Změňte příkaz `print` v cyklu `for` na následující, aby se ohraničující rámečky vytiskly do konzole:
+1. Změňte `print` příkaz v `for` cyklu na následující, abyste vypsali ohraničující rámečky do konzole:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Spusťte aplikaci s kamerou namířenou na nějaké zásoby na polici. Ohraničující rámečky budou vytištěny do konzole s hodnotami left, top, width a height v rozmezí 0-1.
+1. Spusťte aplikaci a namiřte kameru na zboží na polici. Ohraničující rámečky se vypíšou do konzole. Hodnoty levé strany, horní strany, šířky a výšky budou v rozsahu 0–1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Jako užitečný krok při ladění můžete nejen vytisknout ohraničující r�
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Úkol - nakreslete ohraničující rámečky na obrázek
+### Úkol – vykreslení ohraničujících rámečků na obrázku
 
-1. Balíček Pip [Pillow](https://pypi.org/project/Pillow/) lze použít k úpravě obrázků. Nainstalujte jej pomocí následujícího příkazu:
+1. Balíček Pip [Pillow](https://pypi.org/project/Pillow/) lze použít ke kreslení do obrázků. Nainstalujte jej pomocí následujícího příkazu:
 
     ```sh
     pip3 install pillow
     ```
 
-    Pokud používáte virtuální IoT zařízení, ujistěte se, že tento příkaz spouštíte v aktivovaném virtuálním prostředí.
+    Pokud používáte virtuální zařízení IoT, nezapomeňte tento příkaz spustit v aktivovaném virtuálním prostředí.
 
-1. Přidejte následující import na začátek souboru `app.py`:
+1. Na začátek souboru `app.py` přidejte následující příkaz import:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Tento import načte kód potřebný k úpravě obrázku.
+    Tím se naimportuje kód potřebný k úpravě obrázku.
 
-1. Přidejte následující kód na konec souboru `app.py`:
+1. Na konec souboru `app.py` přidejte následující kód:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Jako užitečný krok při ladění můžete nejen vytisknout ohraničující r�
         im.save('image.jpg')
     ```
 
-    Tento kód otevře obrázek, který byl dříve uložen, pro úpravy. Poté prochází predikce, získává ohraničující rámečky a vypočítává pravý dolní roh pomocí hodnot ohraničujícího rámečku v rozmezí 0-1. Tyto hodnoty jsou poté převedeny na souřadnice obrázku vynásobením příslušným rozměrem obrázku. Například pokud hodnota left byla 0.5 na obrázku širokém 600 pixelů, převedlo by se to na 300 (0.5 x 600 = 300).
+    Tento kód otevře dříve uložený obrázek k úpravám. Poté prochází predikce, získává ohraničující rámečky a pomocí hodnot rámečku v rozsahu 0–1 vypočítává souřadnice pravého dolního rohu. Ty se pak převedou na souřadnice obrázku vynásobením příslušným rozměrem obrázku. Například pokud by hodnota levé strany byla 0.5 a obrázek měl šířku 600 pixelů, převedla by se na 300 (0.5 x 600 = 300).
 
-    Každý ohraničující rámeček je nakreslen na obrázek červenou čarou. Nakonec je upravený obrázek uložen, přepisující původní obrázek.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Spusťte aplikaci s kamerou namířenou na nějaké zásoby na polici. V průzkumníku VS Code uvidíte soubor `image.jpg` a budete jej moci otevřít a zobrazit ohraničující rámečky.
+1. Spusťte aplikaci a namiřte kameru na zboží na polici. V průzkumníku VS Code uvidíte soubor `image.jpg` a budete ho moct vybrat a zobrazit si ohraničující rámečky.
 
-    ![4 plechovky rajčatového protlaku s ohraničujícími rámečky kolem každé plechovky](../../../../../translated_images/cs/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 plechovky rajčatového protlaku, každá s ohraničujícím rámečkem](../../../../../translated_images/cs/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Počítání zásob
 
-Na výše uvedeném obrázku mají ohraničující rámečky malý překryv. Pokud by tento překryv byl mnohem větší, mohly by ohraničující rámečky označovat stejný objekt. Aby bylo možné správně spočítat objekty, je třeba ignorovat rámečky s významným překryvem.
+Na obrázku výše se ohraničující rámečky mírně překrývají. Pokud by se překrývaly mnohem více, mohly by označovat tentýž objekt. Aby se objekty spočítaly správně, je třeba ignorovat rámečky, které se výrazně překrývají.
 
-### Úkol - počítání zásob s ignorováním překryvu
+### Úkol – počítání zásob bez překrývajících se rámečků
 
-1. Balíček Pip [Shapely](https://pypi.org/project/Shapely/) lze použít k výpočtu průniku. Pokud používáte Raspberry Pi, budete muset nejprve nainstalovat knihovní závislost:
+1. Balíček Pip [Shapely](https://pypi.org/project/Shapely/) lze použít k výpočtu průniku. Pokud používáte Raspberry Pi, nejprve budete muset nainstalovat závislou knihovnu:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Nainstalujte balíček Shapely pomocí Pip:
+1. Nainstalujte balíček Shapely pro Pip:
 
     ```sh
     pip3 install shapely
     ```
 
-    Pokud používáte virtuální IoT zařízení, ujistěte se, že tento příkaz spouštíte v aktivovaném virtuálním prostředí.
+    Pokud používáte virtuální zařízení IoT, nezapomeňte tento příkaz spustit v aktivovaném virtuálním prostředí.
 
-1. Přidejte následující import na začátek souboru `app.py`:
+1. Na začátek souboru `app.py` přidejte následující příkaz import:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Tento import načte kód potřebný k vytvoření polygonů pro výpočet překryvu.
+    Tím se naimportuje kód potřebný k vytváření polygonů pro výpočet překryvu.
 
-1. Nad kód, který kreslí ohraničující rámečky, přidejte následující kód:
+1. Nad kód, který vykresluje ohraničující rámečky, přidejte následující kód:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Tento kód definuje procento překryvu, které je povoleno, než jsou ohraničující rámečky považovány za stejný objekt. 0.20 definuje 20% překryv.
+    Tím se určí povolená míra překryvu, při jejímž překročení se ohraničující rámečky považují za označení téhož objektu. Hodnota 0.20 odpovídá překryvu 20 %.
 
-1. Aby bylo možné vypočítat překryv pomocí Shapely, je třeba ohraničující rámečky převést na polygony Shapely. Přidejte následující funkci, která to provede:
+1. Aby bylo možné vypočítat překryv pomocí Shapely, je třeba převést ohraničující rámečky na polygony Shapely. Přidejte následující funkci:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Na výše uvedeném obrázku mají ohraničující rámečky malý překryv. Pok
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Tato funkce vytvoří polygon pomocí ohraničujícího rámečku predikce.
+    Tím se vytvoří polygon z ohraničujícího rámečku predikce.
 
-1. Logika pro odstranění překrývajících se objektů zahrnuje porovnání všech ohraničujících rámečků. Pokud se jakékoliv dvojice predikcí překrývají více než je povolený práh, jedna z predikcí se odstraní. Pro porovnání všech predikcí porovnáte predikci 1 s 2, 3, 4 atd., poté 2 s 3, 4 atd. Následující kód to provádí:
+1. Logika odstraňování překrývajících se objektů spočívá v porovnání všech ohraničujících rámečků. Pokud se rámečky některé dvojice predikcí překrývají více, než dovoluje prahová hodnota, jedna z predikcí se odstraní. Při porovnávání všech predikcí porovnáte predikci 1 s predikcemi 2, 3, 4 atd., potom predikci 2 s predikcemi 3, 4 atd. Následující kód to provede:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Na výše uvedeném obrázku mají ohraničující rámečky malý překryv. Pok
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Překryv se vypočítá pomocí metody Shapely `Polygon.intersection`, která vrací polygon s překryvem. Z tohoto polygonu se poté vypočítá plocha. Tento práh překryvu není absolutní hodnota, ale musí být procentem ohraničujícího rámečku, takže se najde nejmenší ohraničující rámeček a práh překryvu se použije k výpočtu plochy, kterou může překryv mít, aby nepřekročil procentuální práh překryvu nejmenšího ohraničujícího rámečku. Pokud překryv tento práh překročí, predikce je označena k odstranění.
+    Překryv se vypočítá pomocí metody Shapely `Polygon.intersection` která vrací polygon představující překryv. Z tohoto polygonu se pak vypočítá plocha. Prahová hodnota překryvu není absolutní hodnota, ale musí představovat procento ohraničujícího rámečku. Proto se najde nejmenší ohraničující rámeček a pomocí prahové hodnoty překryvu se vypočítá plocha, kterou překryv nesmí překročit, aby nebyla překročena povolená procentní míra překryvu nejmenšího rámečku. Pokud je tato hodnota překročena, predikce se označí k odstranění.
 
-    Jakmile je predikce označena k odstranění, není třeba ji znovu kontrolovat, takže vnitřní smyčka se přeruší a přejde na další predikci. Nemůžete mazat položky ze seznamu během jeho iterace, takže ohraničující rámečky, které překračují práh překryvu, jsou přidány do seznamu `to_delete` a poté na konci odstraněny.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Nakonec se počet zásob vytiskne do konzole. Tento počet by pak mohl být odeslán do IoT služby, aby upozornil na nízké zásoby. Veškerý tento kód je před kreslením ohraničujících rámečků, takže na vygenerovaných obrázcích uvidíte predikce zásob bez překryvů.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Toto je velmi jednoduchý způsob, jak odstranit překryvy, pouze odstraněním prvního z překrývající se dvojice. Pro produkční kód byste chtěli přidat více logiky, například zohlednit překryvy mezi více objekty nebo pokud je jeden ohraničující rámeček obsažen v jiném.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Spusťte aplikaci s kamerou namířenou na nějaké zásoby na polici. Výstup bude indikovat počet ohraničujících rámečků bez překryvů, které překračují práh. Zkuste upravit hodnotu `overlap_threshold`, abyste viděli, jak jsou predikce ignorovány.
+1. Spusťte aplikaci a namiřte kameru na zboží na polici. Výstup zobrazí počet ohraničujících rámečků, které se nepřekrývají více, než dovoluje prahová hodnota. Zkuste upravit hodnotu `overlap_threshold` a sledujte, které predikce budou ignorovány.
 
-> 💁 Tento kód najdete ve složce [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) nebo [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Tento kód najdete ve složce [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) nebo [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Váš program na počítání zásob byl úspěšný!
+😀 Váš program na počítání zásob funguje!!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

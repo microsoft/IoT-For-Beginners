@@ -2,17 +2,19 @@
 
 ## Maelekezo
 
-Sio tu vichanganuzi vya picha vinavyoweza kuendeshwa kwenye edge, chochote kinachoweza kufungashwa kwenye kontena kinaweza kupelekwa kwenye kifaa cha IoT Edge. Nambari isiyo na seva inayotumika kama Azure Functions, kama vile vichochezi ulivyounda katika masomo ya awali, inaweza kuendeshwa kwenye kontena, na hivyo basi kwenye IoT Edge.
+Si vichanganuzi vya picha pekee vinavyoweza kuendeshwa kwenye edge; chochote kinachoweza kufungwa kwenye kontena kinaweza kusambazwa kwenye kifaa cha IoT Edge. Msimbo usiohitaji seva unaoendeshwa kama Azure Functions, kama vile vichochezi ulivyounda katika masomo yaliyotangulia, unaweza kuendeshwa kwenye kontena na hivyo kwenye IoT Edge.
 
-Chagua moja ya masomo ya awali na ujaribu kuendesha programu ya Azure Functions kwenye kontena la IoT Edge. Unaweza kupata mwongozo unaoonyesha jinsi ya kufanya hivi kwa kutumia mradi tofauti wa programu ya Functions katika [Mafunzo: Peleka Azure Functions kama moduli za IoT Edge kwenye nyaraka za Microsoft](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
+Chagua mojawapo ya masomo yaliyotangulia na ujaribu kuendesha programu ya Azure Functions kwenye kontena la IoT Edge. Unaweza kupata mwongozo unaoonyesha jinsi ya kufanya hivi ukitumia mradi tofauti wa programu ya Functions katika [Mafunzo: Sambaza Azure Functions kama moduli za IoT Edge kwenye Microsoft docs](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
 
-## Rubric
+## Vigezo vya tathmini
 
-| Vigezo | Bora Zaidi | Inaridhisha | Inahitaji Kuboresha |
-| ------- | ---------- | ----------- | ------------------- |
-| Peleka programu ya Azure Functions kwenye IoT Edge | Aliweza kupeleka programu ya Azure Functions kwenye IoT Edge na kuitumia na kifaa cha IoT kuendesha kichochezi kutoka kwa data ya IoT | Aliweza kupeleka programu ya Functions kwenye IoT Edge, lakini hakuweza kufanya kichochezi kifanye kazi | Hakuweza kupeleka programu ya Functions kwenye IoT Edge |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Sambaza programu ya Azure Functions kwenye IoT Edge | Aliweza kusambaza programu ya Azure Functions kwenye IoT Edge na kuitumia pamoja na kifaa cha IoT kuendesha kichochezi kutoka kwa data ya IoT | Aliweza kusambaza programu ya Functions kwenye IoT Edge, lakini hakuweza kufanya kichochezi kiwashe | Hakuweza kusambaza programu ya Functions kwenye IoT Edge |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,25 +1,27 @@
-# Jaekaubandus - IoT kasutamine laoseisude haldamiseks
+# Jaemüük – IoT kasutamine laoseisu haldamiseks
 
-Viimane etapp enne, kui toit jõuab tarbijateni, on jaekaubandus - turud, köögiviljapoed, supermarketid ja kauplused, mis müüvad tooteid tarbijatele. Need kauplused soovivad tagada, et riiulitel oleks alati tooteid, mida tarbijad näha ja osta saaksid.
+Toidu viimane etapp enne tarbijateni jõudmist on jaemüük – turud, juurviljapoed, supermarketid ja kauplused, kus müüakse tooteid tarbijatele. Need kauplused soovivad tagada, et riiulitel oleks tarbijatele vaatamiseks ja ostmiseks tooteid.
 
-Üks kõige käsitsi tehtavamaid ja aeganõudvamaid ülesandeid toidupoodides, eriti suurtes supermarketites, on tagada, et riiulid oleksid täidetud. See tähendab üksikute riiulite kontrollimist, et veenduda, et tühimikud on täidetud laoruumidest toodud toodetega.
+Toidupoodides, eriti suurtes supermarketites, on üks kõige rohkem käsitsitööd ja aega nõudvaid ülesandeid riiulite täitmise tagamine. Selleks kontrollitakse iga riiulit, et täita kõik tühjad kohad laoruumidest toodud kaupadega.
 
-IoT saab siin abiks olla, kasutades IoT-seadmetel töötavaid tehisintellekti mudeleid, mis loevad laoseisu, kasutades masinõppemudeleid, mis ei klassifitseeri ainult pilte, vaid suudavad tuvastada üksikuid objekte ja neid kokku lugeda.
+IoT saab selles aidata: IoT-seadmetes töötavad tehisintellekti mudelid loendavad kaupa, kasutades masinõppemudeleid, mis mitte ainult ei klassifitseeri pilte, vaid suudavad tuvastada ka üksikuid objekte ja neid loendada.
 
-Nendes kahes õppetükis õpid, kuidas treenida pildipõhiseid tehisintellekti mudeleid laoseisu lugemiseks ja neid mudeleid IoT-seadmetel käivitama.
+Nendes kahes õppetunnis õpid treenima pildipõhiseid tehisintellekti mudeleid kauba loendamiseks ning käivitama neid IoT-seadmetes.
 
-> 💁 Need õppetunnid kasutavad mõningaid pilveressursse. Kui sa ei lõpeta kõiki selle projekti õppetunde, siis veendu, et oled [oma projekti puhastanud](../clean-up.md).
+> 💁 Nendes õppetundides kasutatakse pilveressursse. Kui sa ei läbi kõiki selle projekti õppetunde, siis veendu, et [puhastad oma projekti](../clean-up.md).
 
 ## Teemad
 
-1. [Laoseisu tuvastaja treenimine](./lessons/1-train-stock-detector/README.md)
+1. [Kaubatuvastaja treenimine](./lessons/1-train-stock-detector/README.md)
 1. [Laoseisu kontrollimine IoT-seadmest](./lessons/2-check-stock-device/README.md)
 
 ## Autorid
 
-Kõik õppetunnid on kirjutatud ♥️-ga [Jim Bennett](https://GitHub.com/JimBobBennett) poolt.
+Kõik õppetunnid kirjutas ♥️-ga [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

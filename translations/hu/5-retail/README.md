@@ -1,19 +1,19 @@
-# Kiskereskedelem - IoT használata készletszintek kezelésére
+# Kiskereskedelem – az IoT használata a készletszintek kezelésére
 
-A takarmány fogyasztókhoz való eljutásának utolsó állomása a kiskereskedelem - a piacok, zöldségesek, szupermarketek és boltok, amelyek termékeket árulnak a vásárlóknak. Ezek az üzletek biztosítani szeretnék, hogy a polcokon legyenek termékek, amelyeket a vásárlók láthatnak és megvásárolhatnak.
+Az élelmiszerek fogyasztókhoz jutása előtti utolsó állomás a kiskereskedelem: a piacok, zöldségesek, szupermarketek és üzletek, ahol a fogyasztók élelmiszereket vásárolhatnak. Ezek az üzletek szeretnék biztosítani, hogy a polcokon legyenek olyan termékek, amelyeket a fogyasztók megtekinthetnek és megvásárolhatnak.
 
-Az élelmiszerboltokban, különösen a nagy szupermarketekben, az egyik leginkább kézi és időigényes feladat az, hogy a polcokat feltöltsék. Az egyes polcok ellenőrzése annak érdekében, hogy az üres helyeket a raktárból származó termékekkel töltsék fel.
+Az élelmiszerüzletekben – különösen a nagy szupermarketekben – az egyik leginkább kézi munkát és időt igénylő feladat annak biztosítása, hogy a polcok fel legyenek töltve. Minden egyes polcot ellenőrizni kell, hogy a hiányzó termékeket pótolják a raktárból.
 
-Az IoT ebben segíthet, AI modellek futtatásával IoT eszközökön, amelyek képesek megszámolni a készletet, olyan gépi tanulási modellek használatával, amelyek nemcsak képeket osztályoznak, hanem egyedi tárgyakat is felismernek és megszámolnak.
+Az IoT ebben is segíthet: az IoT-eszközökön futó MI-modellek megszámolhatják a készleten lévő termékeket olyan gépi tanulási modellek segítségével, amelyek nemcsak osztályozzák a képeket, hanem az egyes tárgyakat is felismerik és megszámolják.
 
-Ebben a 2 leckében megtanulhatod, hogyan kell képalapú AI modelleket tanítani a készlet számlálására, és hogyan futtathatod ezeket a modelleket IoT eszközökön.
+Ebben a két leckében megtanulod, hogyan taníts be képeken alapuló MI-modelleket a készleten lévő termékek megszámolására, és hogyan futtasd ezeket a modelleket IoT-eszközökön.
 
-> 💁 Ezek a leckék néhány felhőalapú erőforrást fognak használni. Ha nem fejezed be az összes leckét ebben a projektben, győződj meg róla, hogy [takarítsd el a projektedet](../clean-up.md).
+> 💁 Ezekben a leckékben néhány felhő-erőforrást fogsz használni. Ha nem végzed el a projekt összes leckéjét, ne felejtsd el [eltávolítani a projekted erőforrásait](../clean-up.md).
 
-## Témák
+## Témakörök
 
-1. [Készletérzékelő tanítása](./lessons/1-train-stock-detector/README.md)
-1. [Készlet ellenőrzése IoT eszközről](./lessons/2-check-stock-device/README.md)
+1. [Készletfelismerő betanítása](./lessons/1-train-stock-detector/README.md)
+1. [Készlet ellenőrzése IoT-eszközről](./lessons/2-check-stock-device/README.md)
 
 ## Köszönetnyilvánítás
 
@@ -21,5 +21,7 @@ Az összes leckét ♥️-val írta [Jim Bennett](https://GitHub.com/JimBobBenne
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

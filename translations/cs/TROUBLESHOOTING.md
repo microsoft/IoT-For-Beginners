@@ -1,33 +1,33 @@
 # Průvodce řešením problémů
 
-Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem IoT pro začátečníky. Problémy jsou uspořádány podle kategorií pro snadnou orientaci.
+Tento průvodce vám pomůže řešit běžné problémy při práci s učební osnovou IoT pro začátečníky. Pro snadnější orientaci jsou problémy rozděleny do kategorií.
 
 ## Obsah
 
-- [Problémy s instalací](../..)
-  - [Instalace Pythonu](../..)
-  - [VS Code a rozšíření](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Knihovny Grove](../..)
-- [Hardwarové problémy](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Virtuální zařízení (CounterFit)](../..)
-- [Problémy s připojením](../..)
-  - [Připojení k WiFi](../..)
-  - [Cloudové služby](../..)
-  - [MQTT](../..)
-- [Problémy se senzory a akčními členy](../..)
-  - [Senzory Grove](../..)
-  - [Kamera](../..)
-  - [Mikrofon a reproduktor](../..)
-- [Problémy s vývojovým prostředím](../..)
-  - [VS Code](../..)
-  - [Virtuální prostředí Pythonu](../..)
-  - [Závislosti](../..)
-- [Problémy s výkonem](../..)
-- [Běžné chybové zprávy](../..)
-- [Jak získat pomoc](../..)
+- [Problémy s instalací](#installation-issues)
+  - [Instalace Pythonu](#python-installation)
+  - [VS Code a rozšíření](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Knihovny Grove](#grove-libraries)
+- [Problémy s hardwarem](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [Virtuální zařízení (CounterFit)](#virtual-device-counterfit)
+- [Problémy s připojením](#connectivity-issues)
+  - [Připojení k Wi-Fi](#wifi-connection)
+  - [Cloudové služby](#cloud-services)
+  - [MQTT](#mqtt)
+- [Problémy se senzory a akčními členy](#sensor-and-actuator-issues)
+  - [Senzory Grove](#grove-sensors)
+  - [Kamera](#camera)
+  - [Mikrofon a reproduktor](#microphone-and-speaker)
+- [Problémy s vývojovým prostředím](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Virtuální prostředí Pythonu](#python-virtual-environments)
+  - [Závislosti](#dependencies)
+- [Problémy s výkonem](#performance-issues)
+- [Běžné chybové zprávy](#common-error-messages)
+- [Kde hledat pomoc](#getting-help)
 
 ---
 
@@ -36,59 +36,59 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
 ### Instalace Pythonu
 
 #### Problém: Verze Pythonu je příliš stará
-**Chyba:** `Je potřeba Python 3.6 nebo vyšší`
+**Chyba:** `Python 3.6 or higher is required`
 
 **Řešení:**
-1. Stáhněte si nejnovější Python 3 z [python.org](https://www.python.org/downloads/)
-2. Při instalaci na Windows zaškrtněte „Add Python to PATH“
+1. Stáhněte si nejnovější verzi Pythonu 3 ze stránky [python.org](https://www.python.org/downloads/)
+2. Při instalaci ve Windows zaškrtněte „Add Python to PATH“
 3. Ověřte instalaci:
    ```bash
    python3 --version
    ```
 
-#### Problém: Více verzí Pythonu způsobuje konflikty
-**Příznaky:** Spustí se špatná verze Pythonu, balíčky se instalují na špatné místo
+#### Problém: Konflikty způsobené více verzemi Pythonu
+**Příznaky:** Spustí se nesprávná verze Pythonu, balíčky se instalují do nesprávného umístění
 
 **Řešení:**
-- **Windows:** Použijte `py -3` místo `python` pro explicitní zavolání Pythonu 3
-- **macOS/Linux:** Použijte `python3` místo `python`
-- Vždy vytvářejte a používejte virtuální prostředí pro projekty
+- **Windows:** Používejte `py -3` místo `python` pro explicitní spuštění Pythonu 3
+- **macOS/Linux:** Používejte `python3` místo `python`
+- Pro projekty vždy vytvářejte a používejte virtuální prostředí
 
 #### Problém: Příkaz pip nebyl nalezen
-**Chyba:** `'pip' není rozpoznán jako interní nebo externí příkaz`
+**Chyba:** `'pip' is not recognized as an internal or external command`
 
 **Řešení:**
-1. Zkuste místo `pip` použít `pip3`
+1. Zkuste použít `pip3` místo `pip`
 2. Nebo použijte `python -m pip` nebo `python3 -m pip`
-3. Ujistěte se, že je Python přidán do PATH (přeinstalujte Python a zaškrtněte tuto volbu)
+3. Ujistěte se, že je Python přidán do PATH (přeinstalujte Python a zaškrtněte příslušnou možnost)
 
 ### VS Code a rozšíření
 
 #### Problém: Rozšíření Pylance nefunguje
-**Příznaky:** Nevidíte IntelliSense pro Python, dokončování kódu nebo kontrolu typů
+**Příznaky:** Nefunguje IntelliSense pro Python, doplňování kódu ani kontrola typů
 
 **Řešení:**
-1. Otevřete Command Palette ve VS Code (`Ctrl+Shift+P` nebo `Cmd+Shift+P`)
-2. Spusťte „Python: Select Interpreter“
-3. Vyberte správný Python interpreter (virtuální prostředí, pokud používáte)
-4. Restartujte okno VS Code
+1. Otevřete paletu příkazů VS Code (`Ctrl+Shift+P` nebo `Cmd+Shift+P`)
+2. Spusťte příkaz „Python: Select Interpreter“
+3. Vyberte správný interpret Pythonu (virtuální prostředí, pokud nějaké používáte)
+4. Znovu načtěte okno VS Code
 
-#### Problém: VS Code nerozpoznává virtuální prostředí
-**Příznaky:** Vybrán nesprávný Python interpreter
+#### Problém: VS Code nerozpozná virtuální prostředí
+**Příznaky:** Je vybrán nesprávný interpret Pythonu
 
 **Řešení:**
-1. Ujistěte se, že jste ve terminálu aktivovali virtuální prostředí
-2. Otevřete Command Palette a spusťte „Python: Select Interpreter“
-3. Vyberte interpreter z adresáře `.venv`
-4. Zkontrolujte, zda stavový řádek (vlevo dole) zobrazuje správnou verzi Pythonu
+1. Ujistěte se, že jste v terminálu aktivovali virtuální prostředí
+2. Otevřete paletu příkazů a spusťte příkaz „Python: Select Interpreter“
+3. Vyberte interpret ze složky `.venv` složky
+4. Zkontrolujte stavový řádek (vlevo dole) a ujistěte se, že zobrazuje správnou verzi Pythonu
 
 ### PlatformIO (Wio Terminal)
 
-#### Problém: Instalace PlatformIO selhává
-**Chyba:** Různé chyby během instalace PlatformIO
+#### Problém: Instalace PlatformIO se nezdaří
+**Chyba:** Při instalaci PlatformIO dochází k různým chybám
 
 **Řešení:**
-1. Ujistěte se, že máte aktuální VS Code
+1. Ujistěte se, že je VS Code aktuální
 2. Nejprve nainstalujte rozšíření C/C++
 3. Po instalaci PlatformIO restartujte VS Code
 4. Zkontrolujte připojení k internetu (PlatformIO stahuje velké soubory)
@@ -97,19 +97,19 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
 **Příznaky:** Nelze nahrát kód do Wio Terminal
 
 **Řešení:**
-1. Vyzkoušejte jiný USB kabel (některé kabely slouží jen k nabíjení)
-2. Zkontrolujte Správce zařízení (Windows) nebo příkaz `ls /dev/tty*` (macOS/Linux)
-3. Nainstalujte nebo aktualizujte USB ovladače
-4. Zkuste jiné USB porty
-5. Posuňte dvakrát rychle vypínač napájení na Wio Terminalu pro vstup do bootloaderu
+1. Zkuste jiný kabel USB (Některé kabely slouží pouze k nabíjení)
+2. Zkontrolujte Správce zařízení (Windows) nebo `ls /dev/tty*` (macOS/Linux)
+3. Nainstalujte nebo aktualizujte ovladače USB
+4. Zkuste jiný port USB
+5. Rychlým dvojitým posunutím vypínače na Wio Terminal přejděte do režimu zavaděče
 
 #### Problém: Chyby při kompilaci v PlatformIO
 **Chyba:** `fatal error: Arduino.h: No such file or directory`
 
 **Řešení:**
-1. Smažte složku `.pio` ve svém projektu
-2. Spusťte „PlatformIO: Rebuild“ z Command Palette
-3. Ujistěte se, že `platformio.ini` obsahuje správnou konfiguraci desky:
+1. Odstraňte složku `.pio` ve svém projektu
+2. V paletě příkazů spusťte příkaz „PlatformIO: Rebuild“
+3. Ujistěte se, že `platformio.ini` má správnou konfiguraci desky:
    ```ini
    [env:seeed_wio_terminal]
    platform = atmelsam
@@ -119,150 +119,150 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
 
 ### Knihovny Grove
 
-#### Problém: Import knihovny Grove na Raspberry Pi selhává
+#### Problém: Import knihovny Grove na Raspberry Pi se nezdaří
 **Chyba:** `ModuleNotFoundError: No module named 'grove'`
 
 **Řešení:**
-1. Přeinstalujte knihovny Grove:
+1. Znovu nainstalujte knihovny Grove:
    ```bash
    cd ~
    git clone https://github.com/Seeed-Studio/grove.py
    cd grove.py
    sudo pip3 install .
    ```
-2. Pokud používáte virtuální prostředí, možná je potřeba knihovny nainstalovat globálně nebo zkopírovat
-3. Ověřte, zda je I2C povoleno: `sudo raspi-config nonint do_i2c 0`
+2. Pokud používáte virtuální prostředí, možná bude nutné nainstalovat knihovny globálně nebo je zkopírovat
+3. Ověřte, že je povoleno rozhraní I2C: `sudo raspi-config nonint do_i2c 0`
 
-#### Problém: Senzor Grove není detekován
+#### Problém: Senzor Grove nebyl rozpoznán
 **Chyba:** `IOError: [Errno 121] Remote I/O error`
 
 **Řešení:**
-1. Zkontrolujte fyzická připojení (ujistěte se, že je Grove kabel plně zasunut)
-2. Ujistěte se, že je senzor připojen do správného portu (analogový, digitální, I2C, UART)
-3. Spusťte `i2cdetect -y 1` a ověřte, zda se zařízení zobrazuje na I2C sběrnici
-4. Vyzkoušejte jiný Grove kabel
-5. Ujistěte se, že Grove Base Hat je správně usazený na pinech GPIO Raspberry Pi
+1. Zkontrolujte fyzické připojení (ujistěte se, že je kabel Grove zcela zasunutý)
+2. Ověřte, zda je senzor připojen ke správnému portu (analogový, digitální, I2C, UART)
+3. Spusťte `i2cdetect -y 1` a ověřte, zda se zařízení objeví na sběrnici I2C
+4. Zkuste jiný kabel Grove
+5. Ujistěte se, že je Grove Base Hat správně nasazen na pinech GPIO Raspberry Pi
 
 ---
 
-## Hardwarové problémy
+## Problémy s hardwarem
 
 ### Raspberry Pi
 
-#### Problém: Raspberry Pi nenabootuje
-**Příznaky:** Žádný obraz, NIC nesvítí nebo duhová obrazovka
+#### Problém: Raspberry Pi se nespustí
+**Příznaky:** Žádný obraz, žádná aktivita LED ani duhová obrazovka
 
 **Řešení:**
-1. **Zkontrolujte zdroj napájení:** Použijte oficiální 5V 3A USB-C napájecí adaptér pro Pi 4
-2. **Problémy se SD kartou:** 
-   - Naformátujte SD kartu a znovu nainstalujte Raspberry Pi OS
-   - Vyzkoušejte jinou SD kartu (doporučené značky)
-   - Ujistěte se, že je SD karta správně vložena
-3. **Zkontrolujte HDMI připojení:** Vyzkoušejte oba HDMI porty na Pi 4, použijte HDMI port blíže k napájení
+1. **Zkontrolujte napájecí zdroj:** Pro Pi 4 použijte oficiální napájecí zdroj USB-C 5 V, 3 A
+2. **Problémy s kartou SD:** 
+   - Naformátujte kartu SD a znovu nainstalujte Raspberry Pi OS
+   - Zkuste jinou kartu SD (používejte doporučené značky)
+   - Ujistěte se, že je karta SD správně vložená
+3. **Zkontrolujte připojení HDMI:** Vyzkoušejte oba porty HDMI na Pi 4; použijte port HDMI nejblíže napájení
 
-#### Problém: Nelze se připojit přes SSH k Raspberry Pi
-**Příznaky:** Připojení odmítnuto nebo časový limit
+#### Problém: Nelze se připojit k Raspberry Pi přes SSH
+**Příznaky:** Připojení odmítnuto nebo vypršel časový limit
 
 **Řešení:**
-1. Povolit SSH:
-   - Při vytváření SD karty s Raspberry Pi Imagerem nastavte SSH v rozšířených možnostech
-   - Nebo na bootovací oddíl vytvořte prázdný soubor `ssh` (bez přípony)
-2. Najděte IP adresu Pi:
-   - Zkontrolujte připojená zařízení v routeru
-   - Použijte `ping raspberrypi.local` (pokud mDNS funguje)
-   - Použijte nástroje pro skenování sítě jako `nmap` nebo Angry IP Scanner
+1. Povolte SSH:
+   - Při zápisu obrazu na kartu SD pomocí Raspberry Pi Imager nakonfigurujte SSH v pokročilých možnostech
+   - Nebo vytvořte prázdný soubor s názvem `ssh` (bez přípony) v zaváděcím oddílu
+2. Zjistěte IP adresu Pi:
+   - Zkontrolujte připojená zařízení ve směrovači
+   - Použijte `ping raspberrypi.local` (pokud funguje mDNS)
+   - Použijte nástroje pro skenování sítě, například `nmap` nebo Angry IP Scanner
 3. Zkontrolujte síť:
-   - Pi musí být ve stejné síti jako váš počítač
-   - Vyzkoušejte připojení přes ethernet místo WiFi
-4. Ověřte uživatelské jméno/heslo (výchozí: uživatel `pi`, heslo `raspberry`)
+   - Ujistěte se, že je Pi ve stejné síti jako váš počítač
+   - Zkuste místo Wi-Fi připojení přes Ethernet
+4. Ověřte uživatelské jméno/heslo (výchozí: uživatelské jméno `pi`, heslo `raspberry`)
 
-#### Problém: Grove Base Hat není rozpoznán
+#### Problém: Grove Base Hat nebyl rozpoznán
 **Příznaky:** Senzory nefungují, chyby I2C
 
 **Řešení:**
-1. Ujistěte se, že Base Hat je správně nasazen na všechny piny GPIO
-2. Zkontrolujte, zda nejsou na Pi nebo Base Hat ohnuté piny
-3. Povolit I2C rozhraní:
+1. Ujistěte se, že je Base Hat správně nasazen na všech pinech GPIO
+2. Zkontrolujte, zda nejsou ohnuté piny na Pi nebo Base Hat
+3. Povolte rozhraní I2C:
    ```bash
    sudo raspi-config nonint do_i2c 0
    sudo reboot
    ```
-4. Ověřte funkčnost I2C: `i2cdetect -y 1`
+4. Ověřte, že I2C funguje: `i2cdetect -y 1`
 
 #### Problém: Raspberry Pi běží pomalu
-**Příznaky:** Zpoždění uživatelského rozhraní, pomalá odezva
+**Příznaky:** Pomalé uživatelské rozhraní, pomalá odezva
 
 **Řešení:**
-1. Zkontrolujte rychlost SD karty (doporučujeme třídu 10 nebo rychlejší, případně SSD přes USB)
-2. Uvolněte místo na disku: příkaz `df -h`, smažte nepotřebné soubory
-3. Snížit paměť GPU v `raspi-config`, pokud nepoužíváte kameru nebo intenzivně displej
-4. Zavřete zbytečné aplikace
-5. Zvažte upgrade na Pi 4 s více pamětí RAM, pokud používáte Pi 3 nebo starší
+1. Zkontrolujte rychlost karty SD (použijte kartu třídy 10 nebo vyšší, případně SSD připojené přes USB)
+2. Uvolněte místo na disku: `df -h` pro kontrolu odstraňte nepotřebné soubory
+3. Snižte velikost paměti GPU v `raspi-config` pokud nepoužíváte kameru/ani náročně nezobrazujete obraz
+4. Zavřete nepotřebné aplikace
+5. Pokud používáte Pi 3 nebo starší model, zvažte upgrade na Pi 4 s větší pamětí RAM
 
 ### Wio Terminal
 
-#### Problém: Obrazovka Wio Terminalu zůstává prázdná
-**Příznaky:** Žádný výstup na displej po nahrání kódu
+#### Problém: Obrazovka Wio Terminal zůstává prázdná
+**Příznaky:** Po nahrání kódu se nezobrazuje žádný obraz
 
 **Řešení:**
-1. Zkontrolujte, zda kód inicializuje displej (knihovna TFT_eSPI)
-2. Aktualizujte firmware Wio Terminalu z [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
-3. Přidejte inicializační kód displeje:
+1. Zkontrolujte, zda kód inicializuje displej (TFT_eSPI knihovna)
+2. Aktualizujte firmware Wio Terminal ze stránky [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
+3. Přidejte kód pro inicializaci displeje:
    ```cpp
    #include <TFT_eSPI.h>
    TFT_eSPI tft;
    tft.begin();
    tft.fillScreen(TFT_BLACK);
    ```
-4. Vyzkoušejte nahrát ukázkový sketch z PlatformIO pro test hardware
+4. Nahrajte ukázkový program z PlatformIO a otestujte hardware
 
-#### Problém: WiFi na Wio Terminalu nefunguje
-**Příznaky:** Nelze se připojit k WiFi, chyby sítě
-
-**Řešení:**
-1. **Aktualizujte WiFi firmware:** Postupujte podle [návodu na aktualizaci WiFi firmware Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
-2. **Zkontrolujte přihlašovací údaje WiFi:** Ujistěte se, že SSID a heslo jsou správné
-3. **WiFi pásmo:** Wio Terminal podporuje pouze 2,4 GHz WiFi (ne 5 GHz)
-4. **Síla signálu:** Přesuňte zařízení blíže k routeru
-5. **Nastavení routeru:** Některé podnikové/WPA-Enterprise sítě nemusí fungovat
-
-#### Problém: Wio Terminal není rozpoznán počítačem
-**Příznaky:** USB zařízení není detekováno
+#### Problém: Wi-Fi na Wio Terminal nefunguje
+**Příznaky:** Nelze se připojit k Wi-Fi, chyby sítě
 
 **Řešení:**
-1. **Vyzkoušejte jiný USB kabel:** Použijte datový kabel, ne pouze nabíjecí kabel
-2. **Vstup do režimu bootloaderu:** Posuňte vypínač napájení dolů dvakrát rychle
-   - Modrá LED by měla pulzovat, zařízení se objeví jako "Arduino" ve Správci zařízení
+1. **Aktualizujte firmware Wi-Fi:** Postupujte podle pokynů v [průvodci aktualizací firmwaru Wi-Fi pro Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
+2. **Zkontrolujte přihlašovací údaje k Wi-Fi:** Ujistěte se, že jsou SSID a heslo správné
+3. **Pásmo Wi-Fi:** Wio Terminal podporuje pouze Wi-Fi 2,4 GHz (nikoli 5 GHz)
+4. **Síla signálu:** Přesuňte se blíže ke směrovači
+5. **Nastavení směrovače:** Některé podnikové sítě/WPA-Enterprise nemusí fungovat
+
+#### Problém: Počítač nerozpozná Wio Terminal
+**Příznaky:** Zařízení USB nebylo rozpoznáno
+
+**Řešení:**
+1. **Zkuste jiný kabel USB:** Použijte datový kabel, nikoli kabel určený pouze k nabíjení
+2. **Přejděte do režimu zavaděče:** Rychle dvakrát posuňte vypínač dolů
+   - Modrá LED by měla pulzovat a zařízení by se mělo ve Správci zařízení zobrazit jako „Arduino“
 3. **Nainstalujte ovladače (Windows):**
-   - Stáhněte a nainstalujte [Seeed USB ovladač](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
-4. **Vyzkoušejte jiný USB port:** Vyhněte se USB hubům, použijte přímé připojení
-5. **Aktualizujte ovladače USB systému**
+   - Stáhněte a nainstalujte [ovladač USB Seeed](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
+4. **Zkuste jiný port USB:** Nepoužívejte rozbočovače USB, připojte zařízení přímo
+5. **Aktualizujte systémové ovladače USB**
 
-#### Problém: Senzory na Wio Terminalu nefungují
-**Příznaky:** Grove senzory nečtou data
+#### Problém: Senzory na Wio Terminal nefungují
+**Příznaky:** Senzory Grove nečtou data
 
 **Řešení:**
-1. Zkontrolujte připojení Grove kabelů
-2. Ujistěte se, že používáte správný Grove port (levý nebo pravý)
-3. Zahrňte správné knihovny pro senzor
+1. Zkontrolujte připojení kabelů Grove
+2. Ověřte, zda používáte správný port Grove (levý nebo pravý)
+3. Přidejte správné knihovny pro senzor
 4. Zkontrolujte požadavky senzoru na napájení
 5. Otestujte senzor pomocí ukázkového kódu z knihovny
 
 ### Virtuální zařízení (CounterFit)
 
 #### Problém: Aplikace CounterFit se nespustí
-**Chyba:** Různé chyby Pythonu při spuštění CounterFit
+**Chyba:** Při spouštění CounterFit dochází k různým chybám Pythonu
 
 **Řešení:**
-1. Ujistěte se, že máte aktivované virtuální prostředí
-2. Nainstalujte nebo přeinstalujte CounterFit:
+1. Ujistěte se, že je aktivováno virtuální prostředí
+2. Nainstalujte/nebo znovu nainstalujte CounterFit:
    ```bash
    pip install CounterFit
    ```
-3. Zkontrolujte, že port 5000 není již používán:
+3. Zkontrolujte, zda port 5000 již není používán:
    - Windows: `netstat -ano | findstr :5000`
    - macOS/Linux: `lsof -i :5000`
-4. Ukončete proces, který port 5000 používá, nebo použijte jiný port:
+4. Ukončete proces používající port 5000 nebo použijte jiný port:
    ```bash
    counterfit --port 5001
    ```
@@ -271,156 +271,157 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
 **Chyba:** Připojení odmítnuto nebo vypršel časový limit
 
 **Řešení:**
-1. Ověřte, že CounterFit běží: Otevřete prohlížeč na adrese `http://127.0.0.1:5000`
-2. Zkontrolujte, zda URL připojení v kódu odpovídá adrese CounterFit
-3. Ujistěte se, že firewall neblokuje připojení
-4. Zkuste restartovat jak aplikaci CounterFit, tak váš kód
+1. Ověřte, že CounterFit běží: Otevřete v prohlížeči adresu `http://127.0.0.1:5000`
+2. Zkontrolujte, zda adresa připojení v kódu odpovídá adrese CounterFit
+3. Ujistěte se, že připojení neblokuje firewall
+4. Zkuste restartovat aplikaci CounterFit i svůj kód
 
-#### Problém: Senzory se nezobrazují v CounterFit
+#### Problém: Senzory se v CounterFit nezobrazují
 **Příznaky:** Vytvořené senzory se nezobrazují v uživatelském rozhraní CounterFit
 
 **Řešení:**
-1. Vytvořte senzory v uživatelském rozhraní CounterFit před spuštěním kódu
-2. Aktualizujte stránku v prohlížeči
-3. Zkontrolujte, zda typ senzoru odpovídá tomu, co kód očekává
-4. Vymažte cache prohlížeče
+1. Před spuštěním kódu vytvořte senzory v uživatelském rozhraní CounterFit
+2. Obnovte stránku v prohlížeči
+3. Zkontrolujte, zda typ senzoru odpovídá tomu, co očekává kód
+4. Vymažte mezipaměť prohlížeče
 
 ---
 
 ## Problémy s připojením
 
-### Připojení k WiFi
+### Připojení k Wi-Fi
 
-#### Problém: Zařízení se nemůže připojit k WiFi
-**Příznaky:** Časový limit připojení, selhání autentifikace
-
-**Řešení:**
-1. **Zkontrolujte SSID a heslo:** Ověřte správnost přihlašovacích údajů
-2. **WiFi pásmo:** Většina IoT zařízení podporuje pouze 2,4 GHz (nikoli 5 GHz)
-3. **Nastavení routeru:**
-   - Vypněte izolaci AP, pokud je zapnutá
-   - Používejte zabezpečení WPA2-PSK (vyhněte se WPA3, WEP nebo otevřeným sítím)
-   - Ujistěte se, že je povolen DHCP
-4. **Skryté sítě:** Pokud je SSID skryto, může být potřeba jej explicitně nastavit
-5. **Síla signálu:** Přesuňte zařízení blíže k routeru
-6. **Rušení:** Jiné zařízení, mikrovlnné trouby nebo zdi mohou rušit signál
-
-#### Problém: Připojení k WiFi často padá
-**Příznaky:** Přerušované spoje
+#### Problém: Zařízení se nemůže připojit k Wi-Fi
+**Příznaky:** Vypršel časový limit připojení, ověření se nezdařilo
 
 **Řešení:**
-1. Zkontrolujte stabilitu routeru a případně ho restartujte
+1. **Zkontrolujte SSID a heslo:** Ověřte, že jsou přihlašovací údaje správné
+2. **Pásmo Wi-Fi:** Většina zařízení IoT podporuje pouze pásmo 2,4 GHz (nikoli 5 GHz)
+3. **Nastavení směrovače:**
+   - Pokud je povolena izolace přístupových bodů, vypněte ji
+   - Použijte zabezpečení WPA2-PSK (vyhněte se WPA3, WEP a otevřeným sítím)
+   - Ujistěte se, že je povoleno DHCP
+4. **Skryté sítě:** Pokud je SSID skryté, bude možná nutné nakonfigurovat ho ručně
+5. **Síla signálu:** Přesuňte zařízení blíže ke směrovači
+6. **Rušení:** Jiná zařízení, mikrovlnné trouby nebo zdi mohou způsobovat rušení
+
+#### Problém: Připojení k Wi-Fi často vypadává
+**Příznaky:** Připojení je přerušované
+
+**Řešení:**
+1. Zkontrolujte stabilitu směrovače a zvažte jeho restartování
 2. Aktualizujte firmware zařízení
-3. Použijte statickou IP místo DHCP
-4. Snižte vzdálenost od routeru nebo přidejte WiFi extender
-5. Zkontrolujte rušení jinými zařízeními
-6. Ověřte dostatečné napájení (zejména pro Raspberry Pi)
+3. Použijte statickou IP adresu místo DHCP
+4. Zkraťte vzdálenost od směrovače nebo přidejte opakovač Wi-Fi
+5. Zkontrolujte rušení od jiných zařízení
+6. Ověřte, zda je napájecí zdroj dostatečně výkonný (zejména u Raspberry Pi)
 
 ### Cloudové služby
 
 #### Problém: Nelze se připojit k Azure IoT Hub
-**Chyba:** Selhání autentifikace, odmítnutí připojení
+**Chyba:** Ověření se nezdařilo, připojení bylo odmítnuto
 
 **Řešení:**
 1. **Ověřte přihlašovací údaje:**
-   - Zkontrolujte správnost připojovacího řetězce
-   - Ujistěte se, že v řetězci nejsou mezery nebo nové řádky
-2. **Zkontrolujte registraci zařízení:** Zařízení musí být zaregistrováno v IoT Hubu
-3. **Firewall/proxy:** Povolit odchozí MQTT (port 8883) nebo HTTPS (port 443)
-4. **Region IoT Hubu:** Ujistěte se, že IoT Hub běží a není v jiné oblasti, což by mohlo způsobovat latenci
-5. **Limit kvóty:** Zkontrolujte, zda nejsou překročeny limity bezplatné úrovně
-6. **Test připojení:**
+   - Zkontrolujte, zda je připojovací řetězec správný
+   - Ujistěte se, že připojovací řetězec neobsahuje žádné nadbytečné mezery ani zalomení řádků
+2. **Zkontrolujte registraci zařízení:** Zařízení musí být zaregistrováno v IoT Hub
+3. **Firewall/proxy:** Ujistěte se, že je povolen odchozí provoz MQTT (port 8883) nebo HTTPS (port 443) je povolen
+4. **Oblast IoT Hub:** Ujistěte se, že IoT Hub běží a není v jiné oblasti, která by způsobovala zpoždění
+5. **Limity kvóty:** Zkontrolujte, zda nebyly překročeny limity bezplatné úrovně
+6. **Otestujte připojení:**
    ```bash
    az iot hub device-identity show-connection-string --hub-name YourIoTHub --device-id YourDevice
    ```
 
 #### Problém: Azure Functions se nespouštějí
-**Příznaky:** Zprávy odeslány, ale funkce se neprovede
+**Příznaky:** Zprávy byly odeslány, ale funkce se nespustí
 
 **Řešení:**
-1. Zkontrolujte, že Function App běží (není zastavená)
-2. Ověřte připojovací řetězec v nastavení Function App
-3. Podívejte se do logů funkcí v Azure Portalu
-4. Ujistěte se, že je správně nakonfigurován kompatibilní konec Event Hubu
-5. Ověřte formát zpráv, zda odpovídá očekávání funkce
-6. Zkontrolujte plán služby Function App (spotřeba vs. dedikovaný)
+1. Zkontrolujte, zda aplikace Function App běží (není zastavená)
+2. Ověřte připojovací řetězec v nastavení aplikace Function App
+3. Zkontrolujte protokoly funkcí na webu Azure Portal
+4. Ujistěte se, že je správně nakonfigurován koncový bod kompatibilní s Event Hub
+5. Ověřte, zda formát zprávy odpovídá očekáváním funkce
+6. Zkontrolujte plán služby Function App (spotřební vs. vyhrazený)
 
 ### MQTT
-#### Problém: Selhání připojení MQTT
-**Chyba:** Připojení odmítnuto, selhání autentizace
+
+#### Problém: Připojení MQTT se nezdaří
+**Chyba:** Připojení odmítnuto, ověření se nezdařilo
 
 **Řešení:**
-1. **Adresa brokeru:** Ověřte, že URL/IP brokeru je správná
-2. **Port:** Zkontrolujte číslo portu (1883 pro nešifrované, 8883 pro TLS)
-3. **Autentizace:** Ověřte uživatelské jméno/heslo, pokud je vyžadováno
-4. **TLS/SSL:** Ujistěte se, že certifikáty jsou platné a důvěryhodné
-5. **Firewall:** Zkontrolujte, zda port není blokován
-6. **Test s MQTT klientem:** Použijte MQTT Explorer nebo mosquitto_pub/sub pro testování
+1. **Adresa brokeru:** Ověřte adresu URL brokeru/IP adresa je správná
+2. **Port:** Zkontrolujte číslo portu (1883 pro nešifrované připojení, 8883 pro TLS)
+3. **Ověřování:** Ověřte uživatelské jméno/heslo, pokud je vyžadováno
+4. **TLS/SSL:** Zajistěte, aby byly certifikáty platné a důvěryhodné
+5. **Brána firewall:** Zkontrolujte, zda port není blokován
+6. **Testování pomocí klienta MQTT:** K testování použijte MQTT Explorer nebo mosquitto_pub/sub
 
-#### Problém: MQTT zprávy nejsou přijaty
-**Příznaky:** Zprávy jsou publikovány, ale nejsou přijímány odběrateli
+#### Problém: Zprávy MQTT se nepřijímají
+**Příznaky:** Zprávy jsou publikovány, ale odběratelé je nepřijímají
 
 **Řešení:**
-1. **Názvy témat:** Ověřte, že téma odběratele přesně odpovídá tématu vydavatele
+1. **Názvy témat:** Ověřte, zda téma odběratele přesně odpovídá tématu vydavatele
 2. **Úroveň QoS:** Zkuste QoS 1 nebo 2 místo 0
-3. **Wildcardy:** Zkontrolujte správné použití zástupných znaků témat (`+` pro jednu úroveň, `#` pro více úrovní)
-4. **Uložené zprávy:** Vydavatel může nastavit příznak retain pro uchování poslední zprávy
-5. **Časování připojení:** Ujistěte se, že odběratel se připojuje před publikováním zpráv
+3. **Zástupné znaky:** Zkontrolujte, zda se zástupné znaky v tématech používají správně (`+` pro jednu úroveň, `#` pro více úrovní)
+4. **Uchovávané zprávy:** Vydavatel může nastavit příznak retain, aby se uchovávala poslední zpráva
+5. **Načasování připojení:** Zajistěte, aby se odběratel připojil před publikováním zpráv
 
 ---
 
-## Problémy se senzory a pohony
+## Problémy se senzory a akčními členy
 
-### Grove senzory
+### Senzory Grove
 
 #### Problém: Senzor vrací nesprávné hodnoty
-**Příznaky:** Naměřené hodnoty jsou 0, -1 nebo nesmyslné
+**Příznaky:** Naměřené hodnoty jsou 0, -1 nebo nedávají smysl
 
 **Řešení:**
-1. **Zkontrolujte připojení:** Ujistěte se, že je senzor správně připojen
-2. **Správný port:** Ověřte, že senzor je ve správném typu portu:
-   - Analogové senzory → Analogové porty (A0, A2, A4)
-   - Digitální senzory → Digitální porty (D5, D16, D18, atd.)
-   - I2C senzory → I2C porty
-3. **Kalibrace:** Některé senzory vyžadují kalibraci (vlhkost půdy, světlo)
-4. **Restart napájení:** Odpojte a znovu připojte senzor
-5. **Datasheet senzoru:** Zkontrolujte specifikace a požadavky senzoru
+1. **Zkontrolujte připojení:** Zajistěte, aby byl senzor správně připojen
+2. **Správný port:** Ověřte, že je senzor připojen ke správnému typu portu:
+   - Analogové senzory → analogové porty (A0, A2, A4)
+   - Digitální senzory → digitální porty (D5, D16, D18 atd.)
+   - Senzory I2C → porty I2C
+3. **Kalibrace:** Některé senzory je třeba kalibrovat (vlhkost půdy, světlo)
+4. **Vypnutí a zapnutí napájení:** Odpojte a znovu připojte senzor
+5. **Datový list senzoru:** Zkontrolujte specifikace a požadavky senzoru
 
-#### Problém: Kapacitní senzor vlhkosti půdy stále ukazuje mokro
-**Příznaky:** Senzor měří vysokou vlhkost i při suchu
-
-**Řešení:**
-1. **Vyžaduje kalibraci:** Půdní senzory vyžadují kalibraci:
-   - Přečíst hodnotu na vzduchu (suchý základ)
-   - Přečíst hodnotu ve vodě (mokrá hodnota)
-   - Naměřené hodnoty mapovat mezi těmito hodnotami
-2. **Zkontrolujte povlak senzoru:** Senzory vlhkosti mohou degradovat, pokud je povlak poškozen
-3. **Umístění:** Ujistěte se, že senzor je zcela zasunut do půdy
-
-#### Problém: Nesprávné hodnoty teploty/vlhkosti
-**Příznaky:** DHT11/DHT22 ukazuje špatnou teplotu nebo vlhkost
+#### Problém: Kapacitní senzor vlhkosti půdy stále ukazuje mokrou půdu
+**Příznaky:** Senzor ukazuje vysokou vlhkost, i když je půda suchá
 
 **Řešení:**
-1. **Umístění senzoru:** Vyhněte se přímému slunečnímu svitu, zdrojům tepla nebo průvanu
-2. **Doba zahřátí:** Nechte senzor 2 sekundy po zapnutí před čtením
-3. **Frekvence čtení:** DHT senzory potřebují čas mezi čteními (minimálně 2 sekundy)
-4. **Kontrola kondenzace:** Kondenzace může ovlivnit naměřené hodnoty
+1. **Je nutná kalibrace:** Senzory půdy je třeba kalibrovat:
+   - Naměřte hodnotu na vzduchu (suchá referenční hodnota)
+   - Naměřte hodnotu ve vodě (mokrá referenční hodnota)
+   - Naměřené hodnoty v tomto rozsahu převádějte
+2. **Zkontrolujte povrchovou vrstvu senzoru:** Senzory vlhkosti se mohou poškodit, pokud se naruší jejich povrchová vrstva
+3. **Umístění:** Zajistěte, aby byl senzor zcela zasunutý do půdy
+
+#### Problém: Nesprávné hodnoty/senzoru teploty a vlhkosti
+**Příznaky:** DHT11/DHT22 ukazuje nesprávnou teplotu nebo vlhkost
+
+**Řešení:**
+1. **Umístění senzoru:** Chraňte senzor před přímým slunečním světlem, zdroji tepla a prouděním vzduchu
+2. **Doba zahřívání:** Po zapnutí napájení počkejte před odečtem 2 sekundy
+3. **Četnost odečtů:** Senzory DHT potřebují mezi odečty čas (alespoň 2 sekundy)
+4. **Zkontrolujte, zda nedochází ke kondenzaci:** Může ovlivnit naměřené hodnoty
 5. **Kvalita senzoru:** DHT11 je méně přesný než DHT22
 
 ### Kamera
 
-#### Problém: Kamera není detekována na Raspberry Pi
+#### Problém: Kamera není na Raspberry Pi rozpoznána
 **Chyba:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
 
 **Řešení:**
-1. **Povolit rozhraní kamery:**
+1. **Povolte rozhraní kamery:**
    ```bash
    sudo raspi-config
    ```
    Přejděte do Interface Options → Camera → Enable
-2. **Zkontrolujte plochý kabel:** Ujistěte se, že je kabel kamery správně zapojen
-   - Modrá strana směřuje k USB portům u Pi Zero
-   - Modrá strana směřuje od USB portů u Pi 4
+2. **Zkontrolujte plochý kabel:** Zajistěte, aby byl kabel kamery správně zasunutý
+   - Modrá strana směřuje k portům USB u Pi Zero
+   - Modrá strana směřuje od portů USB u Pi 4
 3. **Aktualizujte firmware:**
    ```bash
    sudo apt update
@@ -432,35 +433,35 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
    raspistill -o test.jpg
    ```
 
-#### Problém: Obrázky z kamery jsou špatné kvality
-**Příznaky:** Rozmazané, tmavé nebo vybledlé obrázky
+#### Problém: Kvalita snímků z kamery je nízká
+**Příznaky:** Rozmazané, tmavé nebo přeexponované snímky
 
 **Řešení:**
-1. **Zaostření:** Sundejte ochrannou fólii z čočky, nastavte ostření pokud je možné
+1. **Zaostření:** Odstraňte ochrannou fólii z objektivu a případně upravte zaostření
 2. **Osvětlení:** Zajistěte dostatečné osvětlení
-3. **Nastavení kamery:** Upravte expozici, ISO, vyvážení bílé v kódu
-4. **Stabilita:** Udržujte kameru stabilní, použijte stativ pokud je potřeba
+3. **Nastavení kamery:** V kódu upravte expozici, ISO a vyvážení bílé
+4. **Stabilita:** Udržujte kameru v klidu, v případě potřeby použijte stativ
 5. **Rozlišení:** Nepřekračujte maximální rozlišení kamery
 
 ### Mikrofon a reproduktor
 
-#### Problém: Žádný zvukový vstup/výstup
-**Příznaky:** Mikrofon nahrává, reproduktor nepřehrává
+#### Problém: Žádný zvukový vstup/ani výstup
+**Příznaky:** Mikrofon nenahrává, reproduktor nepřehrává zvuk
 
 **Řešení:**
-1. **Zkontrolujte připojení:** Ověřte správné připojení audio zařízení
-2. **Test hardwaru:**
+1. **Zkontrolujte připojení:** Ověřte, zda jsou zvuková zařízení správně připojena
+2. **Otestujte hardware:**
    - Reproduktor: `speaker-test -t wav -c 2`
-   - Mikrofon: `arecord -l` pro seznam, `arecord test.wav` pro záznam
+   - Mikrofon: `arecord -l` pro vypsání, `arecord test.wav` pro nahrávání
 3. **Nastavení hlasitosti:** Zkontrolujte a upravte hlasitost:
    ```bash
    alsamixer
    ```
-4. **Vyberte audio zařízení:** Určete správné zařízení v kódu
-5. **Problémy s ovladači:** Aktualizujte ALSA nebo přeinstalujte audio ovladače
+4. **Vyberte zvukové zařízení:** V kódu zadejte správné zvukové zařízení
+5. **Problémy s ovladači:** Aktualizujte ALSA nebo znovu nainstalujte zvukové ovladače
 
-#### Problém: ReSpeaker hat nefunguje
-**Příznaky:** Audio zařízení není detekováno
+#### Problém: HAT ReSpeaker nefunguje
+**Příznaky:** Zvukové zařízení nebylo rozpoznáno
 
 **Řešení:**
 1. **Nainstalujte ovladače:**
@@ -470,9 +471,9 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
    sudo ./install.sh
    sudo reboot
    ```
-2. **Zkontrolujte instalaci:** `arecord -l` by měl zobrazit ReSpeaker
-3. **Aktualizujte firmware:** Některé verze Pi OS vyžadují aktualizaci ovladačů
-4. **Kontrola upevnění:** Zajistěte správné připojení hatu k pinům GPIO
+2. **Zkontrolujte instalaci:** `arecord -l` by měl být uveden ReSpeaker
+3. **Aktualizujte firmware:** Některé verze operačního systému Pi vyžadují aktualizaci ovladačů
+4. **Zkontrolujte usazení:** Zajistěte, aby byl HAT správně připojen ke kolíkům GPIO
 
 ---
 
@@ -481,36 +482,36 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
 ### VS Code
 
 #### Problém: Terminál automaticky neaktivuje virtuální prostředí
-**Příznaky:** Terminál se otevře, ale venv není aktivován
+**Příznaky:** Terminál se otevře, ale venv není aktivní
 
 **Řešení:**
-1. **Nastavte Python interpreter:** Command Palette → "Python: Select Interpreter" → vyberte venv
-2. **Restartujte VS Code** po výběru interpreteru
-3. **Zkontrolujte nastavení:** V `settings.json` přidejte:
+1. **Nastavte interpret Pythonu:** Command Palette → „Python: Select Interpreter“ → Vyberte venv
+2. **Restartujte VS Code** po výběru interpretu
+3. **Zkontrolujte nastavení:** Do `settings.json`přidejte:
    ```json
    "python.terminal.activateEnvironment": true
    ```
 
-#### Problém: Kód na zařízení neběží
-**Příznaky:** Kód se spustí, ale na zařízení se nic neděje
+#### Problém: Kód se v zařízení nespouští
+**Příznaky:** Kód se spustí, ale v zařízení se nic neděje
 
 **Řešení:**
 1. **Ověřte, že je kód uložen** (zkontrolujte tečku na kartě souboru)
-2. **Zkontrolujte běžící Python:** `which python` nebo `where python`
-3. **Pro Wio Terminal:** Ujistěte se, že kód je nahrán přes PlatformIO (klikněte na tlačítko upload)
-4. **Pro Raspberry Pi:** Přihlaste se přes SSH do Pi a spusťte kód tam
-5. **Zkontrolujte výstupní okno** na chyby
+2. **Zkontrolujte, který Python se spouští:** `which python` nebo `where python`
+3. **Pro Wio Terminal:** Zajistěte, aby byl kód nahrán prostřednictvím PlatformIO (klikněte na tlačítko nahrávání)
+4. **Pro Raspberry Pi:** Připojte se k Pi přes SSH a spusťte kód přímo tam
+5. **Zkontrolujte výstupní okno** a ověřte, zda neobsahuje chyby
 
-#### Problém: IntelliSense nezobrazuje funkce knihoven
-**Příznaky:** Autocomplete pro importované moduly nefunguje
+#### Problém: IntelliSense nezobrazuje funkce knihovny
+**Příznaky:** Žádné automatické doplňování importovaných modulů
 
 **Řešení:**
-1. Ujistěte se, že knihovna je nainstalovaná v aktuálním prostředí
-2. Obnovte okno VS Code
-3. Zkontrolujte správnost Python interpreteru
-4. Nainstalujte typové nápovědy, pokud jsou dostupné: `pip install types-<název_knihovny>`
+1. Zajistěte, aby byla knihovna nainstalována v aktuálním prostředí
+2. Znovu načtěte okno VS Code
+3. Zkontrolujte, zda je vybrán správný interpret Pythonu
+4. Pokud jsou dostupné, nainstalujte soubory se stuby typů: `pip install types-<library-name>`
 
-### Python virtuální prostředí
+### Virtuální prostředí Pythonu
 
 #### Problém: Nelze vytvořit virtuální prostředí
 **Chyba:** `The virtual environment was not created successfully`
@@ -518,25 +519,25 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
 **Řešení:**
 1. **Nainstalujte modul venv:**
    - Ubuntu/Debian: `sudo apt install python3-venv`
-   - macOS: Mělo by být součástí instalace Pythonu
-   - Windows: Přeinstalujte Python se všemi komponenty
-2. **Zkontrolujte instalaci Pythonu:** Ověřte správnou instalaci
-3. **Použijte plnou cestu:** Zkuste `python3 -m venv .venv` s explicitním voláním python3
+   - macOS: Měl by být součástí Pythonu
+   - Windows: Znovu nainstalujte Python se všemi komponentami
+2. **Zkontrolujte instalaci Pythonu:** Ověřte, zda je Python správně nainstalován
+3. **Použijte úplnou cestu:** Zkuste `python3 -m venv .venv` s explicitním voláním python3
 
-#### Problém: Balíčky nainstalovány na špatném místě
-**Příznaky:** Import vyvolává chybu po instalaci balíčku
+#### Problém: Balíčky jsou nainstalovány na nesprávném místě
+**Příznaky:** Po instalaci balíčku se zobrazí chyba importu
 
 **Řešení:**
-1. **Ověřte aktivaci venv:** Příkazový řádek by měl ukazovat `(.venv)`
-2. **Zkontrolujte umístění pip:** `which pip` by měl ukazovat na `.venv/bin/pip`
-3. **Přeinstalujte v rámci venv:** Aktivujte venv a spusťte `pip install <balíček>`
+1. **Ověřte, zda je aktivováno venv:** V příkazovém řádku by se mělo zobrazit `(.venv)`
+2. **Zkontrolujte umístění pip:** `which pip` by měl odkazovat na `.venv/bin/pip`
+3. **Znovu nainstalujte do venv:** Aktivujte venv a potom `pip install <package>`
 4. **Nepoužívejte sudo s pip** ve virtuálním prostředí
 
-#### Problém: Virtuální prostředí není přenosné
-**Příznaky:** Venv nefunguje po přesunu nebo na jiném počítači
+#### Problém: Virtuální prostředí nelze přenášet
+**Příznaky:** Venv po přesunutí nebo na jiném počítači nefunguje
 
 **Řešení:**
-1. **Nepřesouvejte venv:** Smažte a znovu vytvořte v novém umístění
+1. **Nepřesouvejte venv:** Odstraňte ho a vytvořte znovu v novém umístění
 2. **Použijte requirements.txt:**
    ```bash
    pip freeze > requirements.txt
@@ -545,13 +546,13 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
 3. **Znovu vytvořte venv:**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate  # nebo activate.bat na Windows
+   source .venv/bin/activate  # or activate.bat on Windows
    pip install -r requirements.txt
    ```
 
 ### Závislosti
 
-#### Problém: Selhání instalace balíčku
+#### Problém: Instalace balíčku se nezdaří
 **Chyba:** Různé chyby pip během instalace
 
 **Řešení:**
@@ -563,117 +564,117 @@ Tento průvodce vám pomůže vyřešit běžné problémy při práci s kurzem 
    - Ubuntu/Debian: `sudo apt install build-essential python3-dev`
    - macOS: `xcode-select --install`
    - Windows: Nainstalujte Visual Studio Build Tools
-3. **Zkontrolujte internetové připojení**
-4. **Zkuste jiný index balíčků:** `pip install --index-url https://pypi.org/simple/ <balíček>`
-5. **Nainstalujte konkrétní verzi:** `pip install <balíček>==<verze>`
+3. **Zkontrolujte připojení k internetu**
+4. **Zkuste jiný index balíčků:** `pip install --index-url https://pypi.org/simple/ <package>`
+5. **Nainstalujte konkrétní verzi:** `pip install <package>==<version>`
 
 #### Problém: Konflikty závislostí
 **Chyba:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
 
 **Řešení:**
-1. **Používejte nové virtuální prostředí** pro každý projekt
-2. **Aktualizujte balíčky:** `pip install --upgrade <balíček>`
-3. **Zkontrolujte požadavky:** Použijte `pip check` k nalezení konfliktů
-4. **Nainstalujte kompatibilní verze:** Určete verze v rozsahu v requirements.txt
+1. **Použijte nové virtuální prostředí** pro každý projekt
+2. **Aktualizujte balíčky:** `pip install --upgrade <package>`
+3. **Zkontrolujte požadavky:** Použijte `pip check` k vyhledání konfliktů
+4. **Nainstalujte kompatibilní verze:** V souboru requirements.txt zadejte rozsahy verzí
 
 ---
 
 ## Problémy s výkonem
 
-### Problém: Kód běží pomalu
-**Příznaky:** Zpoždění, časová omezení, neodpovídající chování
+### Problém: Kód se spouští pomalu
+**Příznaky:** Zpoždění, vypršení časového limitu, nereagující chování
 
 **Řešení:**
-1. **Snižte frekvenci čtení senzorů:** Nečtěte senzory příliš často
-2. **Optimalizujte smyčky:** Vyhněte se zbytečnému čekání, použijte sleep() nebo zpoždění
+1. **Snižte četnost odečtů ze senzorů:** Neodečítejte hodnoty ze senzorů příliš často
+2. **Optimalizujte smyčky:** Vyhněte se aktivnímu čekání, použijte sleep() nebo prodlevy
 3. **Problémy s pamětí:**
-   - Zavřete zbytečné programy
-   - Uvolněte místo na disku
+   - Ukončete nepotřebné aplikace
+   - Uvolněte místo v úložišti
    - Sledujte pomocí `top` nebo `htop` na Pi
-4. **Rychlost SD karty:** Použijte rychlejší SD kartu nebo SSD pro Raspberry Pi
-5. **Síťové zpoždění:** Používejte asynchronní operace pro volání přes síť
+4. **Rychlost karty SD:** Pro Raspberry Pi použijte rychlejší kartu SD nebo SSD
+5. **Síťová zpoždění:** Pro síťová volání použijte asynchronní operace
 
-### Problém: Chyby vyčerpání paměti
+### Problém: Chyby z nedostatku paměti
 **Chyba:** `MemoryError` nebo zamrznutí systému
 
 **Řešení:**
 1. **Pro Raspberry Pi:**
-   - Zavřete zbytečné aplikace
-   - Zvýšte velikost swapu
-   - Použijte lehčí OS (Lite verze)
-   - Upgradujte RAM (Pi 4 má varianty 2/4/8GB)
+   - Ukončete nepotřebné aplikace
+   - Zvětšete odkládací prostor
+   - Použijte odlehčený operační systém (verze Lite)
+   - Rozšiřte RAM (Pi 4 má varianty s 2/4/a 8 GB)
 2. **Pro Wio Terminal:**
-   - Snižte velikost bufferů
+   - Zmenšete velikost vyrovnávacích pamětí
    - Používejte menší obrázky
-   - Optimalizujte práci s řetězci
-   - Kontrolujte úniky paměti (nezpřístupněná paměť)
+   - Optimalizujte používání řetězců
+   - Zkontrolujte úniky paměti (paměť, která se neuvolňuje)
 
 ### Problém: Ztráta nebo poškození dat
 **Příznaky:** Chybějící zprávy, poškozené soubory
 
 **Řešení:**
-1. **Problémy se SD kartou:**
-   - Používejte kvalitní SD karty (vyhněte se levným/napodobeninám)
-   - Pravidelné zálohy
-   - Bezpečné vypínání (nevypínejte bezprostředně odpojením napájení)
-2. **Přetečení bufferu:** Zvyšte velikost bufferů v kódu
-3. **Spolehlivost sítě:** Implementujte logiku opakování a ošetření chyb
-4. **Kvalita služby:** Používejte QoS MQTT 1 nebo 2 pro důležité zprávy
+1. **Problémy s kartou SD:**
+   - Používejte kvalitní karty SD (vyhýbejte se levným/padělkům)
+   - Pravidelně zálohujte
+   - Bezpečné vypnutí (neodpojujte napájení)
+2. **Přetečení vyrovnávací paměti:** Zvětšete velikost vyrovnávacích pamětí v kódu
+3. **Spolehlivost sítě:** Implementujte logiku opakování pokusů a ošetření chyb
+4. **Kvalita služby:** Pro důležité zprávy použijte MQTT QoS 1 nebo 2
 
 ---
 
-## Běžné chybové hlášky
+## Běžné chybové zprávy
 
 ### `ModuleNotFoundError: No module named 'X'`
-**Příčina:** Balíček není nainstalován nebo virtuální prostředí není aktivováno
+**Příčina:** Balíček není nainstalován nebo není aktivováno virtuální prostředí
 
 **Řešení:**
 ```bash
 pip install X
 ```
-Nejprve aktivujte virtuální prostředí.
+Nejprve ověřte, že je aktivováno virtuální prostředí.
 
-### `Permission denied` na Linux/macOS
-**Příčina:** Potřeba vyšších oprávnění nebo problém s právy souboru
+### `Permission denied` v Linuxu/macOS
+**Příčina:** Jsou vyžadována zvýšená oprávnění nebo jde o problém s oprávněními k souboru
 
 **Řešení:**
 - Pro systémové operace: Použijte `sudo`
 - Pro pip: NEPOUŽÍVEJTE sudo s venv, nejprve aktivujte venv
-- Pro sériový port: Přidejte uživatele do skupiny dialout: `sudo usermod -a -G dialout $USER`, poté odhlaste a přihlaste
+- Pro sériový port: Přidejte uživatele do skupiny dialout: `sudo usermod -a -G dialout $USER`, pak se odhlaste/a přihlaste
 
 ### `OSError: [Errno 98] Address already in use`
-**Příčina:** Port je již používán jiným procesem
+**Příčina:** Port již používá jiný proces
 
 **Řešení:**
-1. Najděte proces používající port: `lsof -i :<port>` nebo `netstat -ano | findstr :<port>`
-2. Zastavte proces nebo použijte jiný port v kódu
+1. Najděte proces, který používá port: `lsof -i :<port>` nebo `netstat -ano | findstr :<port>`
+2. Ukončete proces nebo v kódu použijte jiný port
 
 ### `SSL: CERTIFICATE_VERIFY_FAILED`
-**Příčina:** Selhání ověření SSL certifikátu
+**Příčina:** Ověření certifikátu SSL se nezdařilo
 
 **Řešení:**
 1. Aktualizujte certifikáty: `pip install --upgrade certifi`
-2. Zkontrolujte správný systémový čas: `date`
-3. Pouze pro vývoj (ne produkci): Vypněte ověřování v kódu
+2. Zkontrolujte, zda je systémový čas správný: `date`
+3. Pouze pro vývoj (ne pro produkční prostředí): Vypněte ověřování v kódu
 
 ### `IndentationError: unexpected indent`
-**Příčina:** Problémy s odsazením v Pythonu (smíchání tabulátorů a mezer)
+**Příčina:** Problémy s odsazením v Pythonu (kombinace tabulátorů/a mezer)
 
 **Řešení:**
-1. Používejte konzistentní odsazení (4 mezery jsou standard v Pythonu)
-2. Nastavte editor na používání mezer místo tabulátorů
+1. Používejte jednotné odsazení (4 mezery jsou standardem Pythonu)
+2. Nastavte editor tak, aby místo tabulátorů používal mezery
 3. VS Code: Nastavte `"editor.insertSpaces": true` a `"editor.tabSize": 4`
 
 ### `UnicodeDecodeError` nebo `UnicodeEncodeError`
-**Příčina:** Problémy se znakovou sadou/kódováním
+**Příčina:** Problémy s kódováním znaků
 
 **Řešení:**
 ```python
-# Při čtení souborů
+# When reading files
 with open('file.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# Při zápisu souborů
+# When writing files
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
@@ -682,71 +683,71 @@ with open('file.txt', 'w', encoding='utf-8') as f:
 
 ## Získání pomoci
 
-Pokud jste vyzkoušeli tyto kroky pro řešení problémů a stále máte potíže:
+Pokud jste vyzkoušeli tyto kroky při řešení problémů a potíže přetrvávají:
 
 ### 1. Zkontrolujte dostupné zdroje
-- **Dokumentace:** Prohlédněte si [README](README.md) a instrukce lekce
-- **Průvodce hardwarem:** Podívejte se na [hardware.md](hardware.md) pro informace o hardwaru
-- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) pro komponenty Grove
+- **Dokumentace:** Projděte si [README](README.md) a pokyny k lekci
+- **Hardwarové příručky:** Podívejte se do souboru [hardware.md](hardware.md) s informacemi ke konkrétnímu hardwaru
+- **Wiki Seeed Studio:** [Wiki Seeed Studio](https://wiki.seeedstudio.com/) s informacemi o komponentách Grove
 
 ### 2. Vyhledejte podobné problémy
-- **GitHub Issues:** Vyhledejte [existující problémy](https://github.com/microsoft/IoT-For-Beginners/issues)
-- **Stack Overflow:** Vyhledejte chybové hlášky
-- **Fóra zařízení:** Zkontrolujte fóra Raspberry Pi nebo Arduino
+- **Problémy na GitHubu:** Vyhledejte [existující problémy](https://github.com/microsoft/IoT-For-Beginners/issues)
+- **Stack Overflow:** Vyhledejte chybové zprávy
+- **Fóra zařízení:** Podívejte se na fóra Raspberry Pi nebo Arduino
 
-### 3. Vytvořte GitHub Issue
+### 3. Vytvořte problém na GitHubu
 Pokud řešení nenajdete:
-1. Jděte na [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
-2. Klikněte na "New Issue"
+1. Přejděte na [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
+2. Klikněte na „New Issue“
 3. Uveďte:
    - Jasný popis problému
-   - Kroky k reprodukci
-   - Chybové zprávy (plný text)
-   - Verze hardwaru/software
-   - Co jste již vyzkoušeli
+   - Postup pro reprodukci
+   - Chybové zprávy (úplné znění)
+   - verze hardwaru/a softwaru
+   - Co jste už vyzkoušeli
    - Snímky obrazovky, pokud jsou relevantní
 
 ### 4. Připojte se ke komunitě
 - **Discord:** [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
 - **Microsoft Learn:** [Microsoft Learn IoT](https://docs.microsoft.com/learn/browse/?products=azure-iot)
 
-### 5. Poskytněte kvalitní hlášení chyb
-Kvalitní hlášení chyb obsahuje:
-- **Prostředí:** OS, verze Pythonu, použité zařízení
-- **Kroky k reprodukci:** Přesné kroky, které způsobují problém
+### 5. Poskytujte kvalitní hlášení chyb
+Kvalitní hlášení chyby obsahuje:
+- **Prostředí:** Operační systém, verzi Pythonu, použitý hardware
+- **Postup pro reprodukci:** Přesné kroky, které problém způsobí
 - **Očekávané chování:** Co by se mělo stát
-- **Skutečné chování:** Co se ve skutečnosti děje
-- **Chybové zprávy:** Kompletní text chyby, ne screenshoty
-- **Kód:** Minimální příklad kódu, který problém reprodukuje
+- **Skutečné chování:** Co se skutečně stane
+- **Chybové zprávy:** Úplné znění chyby, nikoli snímky obrazovky
+- **Kód:** Minimální ukázka kódu, která reprodukuje problém
 
 ---
 
-## Tipy pro prevenci
+## Tipy, jak problémům předcházet
 
 ### Obecné osvědčené postupy
-1. **Zálohujte:** Pravidelné zálohy fungujících SD karet/kódu
-2. **Dokumentujte změny:** Poznamenejte, co funguje, v komentářích
-3. **Verzovací systém:** Používejte git pro sledování změn v kódu
-4. **Testujte postupně:** Testujte malé změny před jejich sloučením
-5. **Čtěte chybové zprávy:** Často přesně řeknou, co je špatně
-6. **Pravidelně aktualizujte:** Udržujte software/firmware aktuální
-7. **Používejte kvalitní komponenty:** Vyhněte se levným kabelům/zdrojům napájení
-8. **Stabilní napájení:** Používejte vhodný napájecí zdroj (zejména u Pi)
+1. **Vytvářejte zálohy:** Pravidelně zálohujte funkční SD karty/kód
+2. **Dokumentujte změny:** Poznamenejte si v komentářích, co funguje
+3. **Správa verzí:** Ke sledování změn v kódu používejte git
+4. **Testujte postupně:** Než změny zkombinujete, otestujte je po malých částech
+5. **Čtěte chybová hlášení:** Často přesně napoví, co je špatně
+6. **Pravidelně aktualizujte:** Udržujte software/a firmware aktuální
+7. **Používejte kvalitní součástky:** Vyhněte se levným kabelům/napájecím zdrojům
+8. **Zajistěte stabilní napájení:** Používejte vhodný napájecí zdroj (zejména pro Pi)
 
-### Vývojový pracovní postup
-1. **Začněte jednoduše:** Začněte s příkladem kódu, který funguje
-2. **Jedna změna najednou:** Snazší najít, co způsobí chybu
-3. **Často testujte:** Objevíte chyby brzy
-4. **Udržujte pořádek:** Logicky organizujte soubory a kód
-5. **Komentujte kód:** Budoucí vy to ocení
+### Pracovní postup při vývoji
+1. **Začněte jednoduše:** Začněte funkčním ukázkovým kódem
+2. **Provádějte vždy jen jednu změnu:** Snáze zjistíte, co způsobilo problém
+3. **Testujte často:** Včas odhalíte problémy
+4. **Udržujte pořádek:** Logicky uspořádejte soubory a kód
+5. **Komentujte kód:** Vaše budoucí já to ocení
 
 ---
 
-*Tento průvodce řešením problémů je udržován komunitou. Pokud najdete řešení problému, které zde není uvedeno, zvážte prosím [přispění](CONTRIBUTING.md), abyste pomohli ostatním!*
+*Tento průvodce řešením problémů spravuje komunita. Pokud najdete řešení problému, který zde není uveden, zvažte prosím možnost [přispět](CONTRIBUTING.md) a pomoci tak ostatním!*
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za závazný zdroj. Pro zásadní informace se doporučuje profesionální lidský překlad. Nebereme na sebe odpovědnost za jakékoliv nedorozumění nebo chybné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

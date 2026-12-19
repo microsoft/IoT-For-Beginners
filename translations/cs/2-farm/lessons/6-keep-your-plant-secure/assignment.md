@@ -1,20 +1,22 @@
-# Vytvoření nového IoT zařízení
+# Sestavte nové zařízení IoT
 
-## Instrukce
+## Pokyny
 
-Během posledních 6 lekcí jste se naučili o digitálním zemědělství a o tom, jak používat IoT zařízení ke sběru dat pro předpověď růstu rostlin a automatizaci zavlažování na základě měření vlhkosti půdy.
+Během posledních 6 lekcí jste se seznámili s digitálním zemědělstvím a s tím, jak používat zařízení IoT ke sběru dat pro předvídání růstu rostlin a automatizaci zavlažování na základě měření vlhkosti půdy.
 
-Využijte to, co jste se naučili, k vytvoření nového IoT zařízení s použitím senzoru a aktuátoru dle vašeho výběru. Odesílejte telemetrii do IoT Hubu a použijte ji k ovládání aktuátoru prostřednictvím bezserverového kódu. Můžete použít senzor a aktuátor, které jste již použili v tomto nebo předchozím projektu, nebo pokud máte jiný hardware, vyzkoušejte něco nového.
+Využijte své dosavadní znalosti a sestavte nové zařízení IoT pomocí senzoru a akčního členu podle vlastního výběru. Odesílejte telemetrii do služby IoT Hub a pomocí bezserverového kódu na jejím základě ovládejte akční člen. Můžete použít senzor a akční člen, které jste již použili v tomto nebo předchozím projektu, nebo vyzkoušet něco nového, pokud máte k dispozici jiný hardware.
 
 ## Hodnoticí kritéria
 
-| Kritérium | Vynikající | Dostatečné | Potřebuje zlepšení |
-| --------- | ---------- | ---------- | ------------------ |
-| Naprogramovat IoT zařízení pro použití senzoru a aktuátoru | Naprogramováno IoT zařízení, které funguje se senzorem i aktuátorem | Naprogramováno IoT zařízení, které funguje se senzorem nebo aktuátorem | Nepodařilo se naprogramovat IoT zařízení pro použití senzoru nebo aktuátoru |
-| Připojit IoT zařízení k IoT Hubu | Podařilo se nasadit IoT Hub, odesílat do něj telemetrii a přijímat z něj příkazy | Podařilo se nasadit IoT Hub a buď odesílat telemetrii, nebo přijímat příkazy | Nepodařilo se nasadit IoT Hub a komunikovat s ním z IoT zařízení |
-| Ovládat aktuátor pomocí bezserverového kódu | Podařilo se nasadit Azure Function pro ovládání zařízení spouštěnou telemetrickými událostmi | Podařilo se nasadit Azure Function spouštěnou telemetrickými událostmi, ale nepodařilo se ovládat aktuátor | Nepodařilo se nasadit Azure Function |
+| Kritéria | Vynikající | Dostatečné | Vyžaduje zlepšení |
+| -------- | --------- | -------- | ----------------- |
+| Naprogramovat zařízení IoT tak, aby používalo senzor a akční člen | Naprogramoval(a) zařízení IoT, které funguje se senzorem a akčním členem | Naprogramoval(a) zařízení IoT, které funguje se senzorem nebo akčním členem | Nepodařilo se naprogramovat zařízení IoT tak, aby používalo senzor nebo akční člen |
+| Připojit zařízení IoT ke službě IoT Hub | Podařilo se nasadit službu IoT Hub, odesílat do ní telemetrii a přijímat z ní příkazy | Podařilo se nasadit službu IoT Hub a buď do ní odesílat telemetrii, nebo z ní přijímat příkazy | Nepodařilo se nasadit službu IoT Hub ani komunikovat s ní ze zařízení IoT |
+| Ovládat akční člen pomocí bezserverového kódu | Podařilo se nasadit Azure Function, která ovládá zařízení na základě událostí telemetrie | Podařilo se nasadit Azure Function spouštěnou událostmi telemetrie, ale nepodařilo se ovládat akční člen | Nepodařilo se nasadit Azure Function |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

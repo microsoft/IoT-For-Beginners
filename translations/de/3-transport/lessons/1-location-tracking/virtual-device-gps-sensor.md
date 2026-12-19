@@ -1,69 +1,69 @@
-# GPS-Daten lesen - Virtuelle IoT-Hardware
+# GPS-Daten lesen – Virtuelle IoT-Hardware
 
-In diesem Teil der Lektion fügen Sie Ihrem virtuellen IoT-Gerät einen GPS-Sensor hinzu und lesen Werte daraus aus.
+In diesem Teil der Lektion fügst du deinem virtuellen IoT-Gerät einen GPS-Sensor hinzu und liest Werte von ihm aus.
 
 ## Virtuelle Hardware
 
-Das virtuelle IoT-Gerät verwendet einen simulierten GPS-Sensor, der über UART über eine serielle Schnittstelle zugänglich ist.
+Das virtuelle IoT-Gerät verwendet einen simulierten GPS-Sensor, auf den über UART über einen seriellen Anschluss zugegriffen werden kann.
 
-Ein physischer GPS-Sensor verfügt über eine Antenne, um Radiowellen von GPS-Satelliten zu empfangen und die GPS-Signale in GPS-Daten umzuwandeln. Die virtuelle Version simuliert dies, indem sie Ihnen erlaubt, entweder eine Breite und Länge festzulegen, rohe NMEA-Sätze zu senden oder eine GPX-Datei mit mehreren Standorten hochzuladen, die nacheinander zurückgegeben werden können.
+Ein physischer GPS-Sensor verfügt über eine Antenne, die Funkwellen von GPS-Satelliten empfängt und die GPS-Signale in GPS-Daten umwandelt. Die virtuelle Version simuliert dies, indem du entweder einen Breiten- und Längengrad festlegen, rohe NMEA-Sätze senden oder eine GPX-Datei mit mehreren Orten hochladen kannst, die nacheinander zurückgegeben werden können.
 
 > 🎓 NMEA-Sätze werden später in dieser Lektion behandelt
 
-### Sensor zu CounterFit hinzufügen
+### Den Sensor zu CounterFit hinzufügen
 
-Um einen virtuellen GPS-Sensor zu verwenden, müssen Sie einen in der CounterFit-App hinzufügen.
+Um einen virtuellen GPS-Sensor zu verwenden, musst du einen zur CounterFit-App hinzufügen
 
-#### Aufgabe - Sensor zu CounterFit hinzufügen
+#### Aufgabe – den Sensor zu CounterFit hinzufügen
 
-Fügen Sie den GPS-Sensor zur CounterFit-App hinzu.
+Füge den GPS-Sensor zur CounterFit-App hinzu.
 
-1. Erstellen Sie eine neue Python-App auf Ihrem Computer in einem Ordner namens `gps-sensor` mit einer einzigen Datei namens `app.py` und einer Python-virtuellen Umgebung, und fügen Sie die CounterFit-Pip-Pakete hinzu.
+1. Erstelle auf deinem Computer in einem Ordner namens `gps-sensor` eine neue Python-App mit einer einzelnen Datei namens `app.py` und einer virtuellen Python-Umgebung und füge die CounterFit-Pip-Pakete hinzu.
 
-    > ⚠️ Sie können [die Anweisungen zum Erstellen und Einrichten eines CounterFit-Python-Projekts in Lektion 1 bei Bedarf nachlesen](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Bei Bedarf kannst du auf [die Anleitung zum Erstellen und Einrichten eines CounterFit-Python-Projekts in Lektion 1 zurückgreifen](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Installieren Sie ein zusätzliches Pip-Paket, um einen CounterFit-Shim zu installieren, der mit UART-basierten Sensoren über eine serielle Verbindung kommunizieren kann. Stellen Sie sicher, dass Sie dies von einem Terminal mit aktivierter virtueller Umgebung aus installieren.
+1. Installiere ein zusätzliches Pip-Paket, um einen CounterFit-Shim zu installieren, der über eine serielle Verbindung mit UART-basierten Sensoren kommunizieren kann. Achte darauf, dass du die Installation in einem Terminal mit aktivierter virtueller Umgebung ausführst.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Stellen Sie sicher, dass die CounterFit-Web-App läuft.
+1. Stelle sicher, dass die CounterFit-Web-App ausgeführt wird
 
-1. Erstellen Sie einen GPS-Sensor:
+1. Erstelle einen GPS-Sensor:
 
-    1. Wählen Sie im Feld *Sensor erstellen* im Bereich *Sensoren* im Dropdown-Menü *Sensortyp* die Option *UART GPS* aus.
+    1. Wähle im Feld *Sensor erstellen* im Bereich *Sensoren* das Dropdown-Menü des Felds *Sensortyp* und wähle *UART GPS*.
 
-    1. Lassen Sie den *Port* auf */dev/ttyAMA0* eingestellt.
+    1. Lass den *Anschluss* auf */dev/ttyAMA0*
 
-    1. Wählen Sie die Schaltfläche **Hinzufügen**, um den GPS-Sensor auf Port `/dev/ttyAMA0` zu erstellen.
+    1. Wähle die **Hinzufügen** Schaltfläche, um den GPS-Sensor am Anschluss `/dev/ttyAMA0`
 
-    ![Die GPS-Sensoreinstellungen](../../../../../translated_images/de/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
+    ![Einstellungen des GPS-Sensors](../../../../../translated_images/de/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    Der GPS-Sensor wird erstellt und erscheint in der Sensorenliste.
+    Der GPS-Sensor wird erstellt und in der Sensorliste angezeigt.
 
     ![Der erstellte GPS-Sensor](../../../../../translated_images/de/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## GPS-Sensor programmieren
+## Den GPS-Sensor programmieren
 
-Das virtuelle IoT-Gerät kann nun so programmiert werden, dass es den virtuellen GPS-Sensor verwendet.
+Das virtuelle IoT-Gerät kann jetzt so programmiert werden, dass es den virtuellen GPS-Sensor verwendet.
 
-### Aufgabe - GPS-Sensor programmieren
+### Aufgabe – den GPS-Sensor programmieren
 
-Programmieren Sie die GPS-Sensor-App.
+Programmiere die GPS-Sensor-App.
 
-1. Stellen Sie sicher, dass die `gps-sensor`-App in VS Code geöffnet ist.
+1. Stelle sicher, dass die `gps-sensor` App in VS Code geöffnet ist
 
-1. Öffnen Sie die Datei `app.py`.
+1. Öffne die `app.py` Datei
 
-1. Fügen Sie den folgenden Code oben in `app.py` ein, um die App mit CounterFit zu verbinden:
+1. Füge den folgenden Code oben in `app.py` ein, um die App mit CounterFit zu verbinden:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Fügen Sie den folgenden Code darunter ein, um einige benötigte Bibliotheken zu importieren, einschließlich der Bibliothek für die CounterFit-Serielle Schnittstelle:
+1. Füge den folgenden Code darunter ein, um einige benötigte Bibliotheken zu importieren, darunter die Bibliothek für den CounterFit-Serial-Port:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Programmieren Sie die GPS-Sensor-App.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    Dieser Code importiert das `serial`-Modul aus dem `counterfit_shims_serial`-Pip-Paket. Es verbindet sich dann mit der seriellen Schnittstelle `/dev/ttyAMA0` – dies ist die Adresse der seriellen Schnittstelle, die der virtuelle GPS-Sensor für seinen UART-Port verwendet.
+    Dieser Code importiert das Modul `serial` aus dem `counterfit_shims_serial` Pip-Paket. Anschließend stellt er eine Verbindung zum seriellen Anschluss her `/dev/ttyAMA0` – dies ist die Adresse des seriellen Anschlusses, den der virtuelle GPS-Sensor für seinen UART-Anschluss verwendet.
 
-1. Fügen Sie den folgenden Code darunter ein, um von der seriellen Schnittstelle zu lesen und die Werte in der Konsole auszugeben:
+1. Füge den folgenden Code darunter ein, um Daten vom seriellen Anschluss zu lesen und die Werte auf der Konsole auszugeben:
 
     ```python
     def print_gps_data(line):
@@ -90,44 +90,48 @@ Programmieren Sie die GPS-Sensor-App.
         time.sleep(1)
     ```
 
-    Eine Funktion namens `print_gps_data` wird definiert, die die übergebene Zeile in der Konsole ausgibt.
+    Eine Funktion namens `print_gps_data` wird definiert, die die übergebene Zeile auf der Konsole ausgibt.
 
-    Anschließend wird eine Endlosschleife gestartet, die in jeder Iteration so viele Textzeilen wie möglich von der seriellen Schnittstelle liest. Für jede Zeile wird die Funktion `print_gps_data` aufgerufen.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Nachdem alle Daten gelesen wurden, schläft die Schleife 1 Sekunde lang und versucht es dann erneut.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Führen Sie diesen Code aus und stellen Sie sicher, dass Sie ein anderes Terminal verwenden als das, in dem die CounterFit-App läuft, damit die CounterFit-App weiterhin ausgeführt wird.
+1. Führe diesen Code aus. Achte dabei darauf, ein anderes Terminal als das zu verwenden, in dem die CounterFit-App ausgeführt wird, damit die CounterFit-App weiterläuft.
 
-1. Ändern Sie in der CounterFit-App den Wert des GPS-Sensors. Sie können dies auf eine der folgenden Arten tun:
+1. Ändere in der CounterFit-App den Wert des GPS-Sensors. Dazu kannst du eine der folgenden Möglichkeiten verwenden:
 
-    * Setzen Sie die **Quelle** auf `Lat/Lon` und geben Sie eine explizite Breite, Länge und die Anzahl der Satelliten ein, die für die GPS-Fixierung verwendet werden. Dieser Wert wird nur einmal gesendet, daher aktivieren Sie das Kontrollkästchen **Wiederholen**, damit die Daten jede Sekunde wiederholt werden.
+    * Stelle die **Quelle** auf `Lat/Lon`ein und gib einen konkreten Breiten- und Längengrad sowie die Anzahl der Satelliten an, die zur GPS-Ortung verwendet werden. Dieser Wert wird nur einmal gesendet. Aktiviere daher das Kontrollkästchen **Wiederholen** , damit die Daten jede Sekunde erneut gesendet werden.
 
-      ![Der GPS-Sensor mit ausgewähltem Lat/Lon](../../../../../translated_images/de/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![GPS-Sensor mit ausgewählter Option für Breiten- und Längengrad](../../../../../translated_images/de/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Setzen Sie die **Quelle** auf `NMEA` und fügen Sie einige NMEA-Sätze in das Textfeld ein. Alle diese Werte werden gesendet, wobei eine Verzögerung von 1 Sekunde vor jedem neuen GGA-(Positionsfixierungs-)Satz besteht.
+    * Stelle die **Quelle** auf `NMEA` ein und füge einige NMEA-Sätze in das Textfeld ein. Alle diese Werte werden gesendet, wobei vor jedem neuen GGA-Satz eine Verzögerung von einer Sekunde liegt (Positionsbestimmung) der gelesen werden kann.
 
-      ![Der GPS-Sensor mit NMEA-Sätzen](../../../../../translated_images/de/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
+      ![GPS-Sensor mit festgelegten NMEA-Sätzen](../../../../../translated_images/de/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      Sie können ein Tool wie [nmeagen.org](https://www.nmeagen.org) verwenden, um diese Sätze zu generieren, indem Sie auf einer Karte zeichnen. Diese Werte werden nur einmal gesendet, daher aktivieren Sie das Kontrollkästchen **Wiederholen**, damit die Daten eine Sekunde nach dem Senden aller Werte wiederholt werden.
+      Du kannst ein Tool wie [nmeagen.org](https://www.nmeagen.org) verwenden, um diese Sätze durch Zeichnen auf einer Karte zu erzeugen. Diese Werte werden nur einmal gesendet. Aktiviere daher das Kontrollkästchen **Wiederholen** , damit die Daten eine Sekunde nach dem vollständigen Senden erneut gesendet werden.
 
-    * Setzen Sie die **Quelle** auf GPX-Datei und laden Sie eine GPX-Datei mit Streckenpositionen hoch. Sie können GPX-Dateien von einer Reihe beliebter Karten- und Wanderseiten wie [AllTrails](https://www.alltrails.com/) herunterladen. Diese Dateien enthalten mehrere GPS-Positionen als Route, und der GPS-Sensor gibt jede neue Position in Intervallen von 1 Sekunde zurück.
+    * Stelle die **Quelle** auf GPX-Datei ein und lade eine GPX-Datei mit Track-Positionen hoch. Du kannst GPX-Dateien von zahlreichen beliebten Karten- und Wander-Websites herunterladen, zum Beispiel von [AllTrails](https://www.alltrails.com/). Diese Dateien enthalten mehrere GPS-Positionen entlang einer Route, und der GPS-Sensor gibt alle 1 Sekunde die jeweils nächste Position zurück.
 
-      ![Der GPS-Sensor mit einer GPX-Datei](../../../../../translated_images/de/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
+      ![GPS-Sensor mit festgelegter GPX-Datei](../../../../../translated_images/de/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Diese Werte werden nur einmal gesendet, daher aktivieren Sie das Kontrollkästchen **Wiederholen**, damit die Daten eine Sekunde nach dem Senden aller Werte wiederholt werden.
+      Diese Werte werden nur einmal gesendet. Aktiviere daher das Kontrollkästchen **Wiederholen** , damit die Daten eine Sekunde nach dem vollständigen Senden erneut gesendet werden.
 
-    Sobald Sie die GPS-Einstellungen konfiguriert haben, wählen Sie die Schaltfläche **Setzen**, um diese Werte dem Sensor zuzuweisen.
+    Nachdem du die GPS-Einstellungen konfiguriert hast, wähle die **Festlegen** Schaltfläche, um diese Werte für den Sensor zu übernehmen.
 
-1. Sie sehen die Rohdaten des GPS-Sensors, etwa so:
+1. Du siehst die Rohdaten des GPS-Sensors, ungefähr wie im folgenden Beispiel:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device).
+> 💁 Du findest diesen Code im Ordner [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) .
 
-😀 Ihr GPS-Sensorprogramm war ein Erfolg!
+😀 Dein GPS-Sensorprogramm funktioniert!!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

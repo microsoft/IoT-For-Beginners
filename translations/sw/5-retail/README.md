@@ -1,25 +1,27 @@
-# Rejareja - kutumia IoT kusimamia viwango vya hisa
+# Rejareja - kutumia IoT kusimamia viwango vya bidhaa
 
-Hatua ya mwisho ya chakula kabla ya kufikia watumiaji ni rejareja - masoko, wauzaji wa mboga, maduka makubwa na maduka yanayouza bidhaa kwa watumiaji. Maduka haya yanataka kuhakikisha kuwa yana bidhaa kwenye rafu kwa watumiaji kuona na kununua.
+Hatua ya mwisho ya bidhaa kabla ya kuwafikia watumiaji ni rejareja—masoko, wauzaji wa mboga, maduka makubwa na maduka yanayouza bidhaa kwa watumiaji. Maduka haya yanataka kuhakikisha kuwa bidhaa ziko kwenye rafu ili watumiaji wazione na wanunue.
 
-Moja ya kazi za mikono zinazochukua muda mwingi katika maduka ya chakula, hasa maduka makubwa, ni kuhakikisha rafu zimejaa. Kukagua rafu moja moja ili kuhakikisha mapengo yoyote yamejazwa na bidhaa kutoka vyumba vya kuhifadhi.
+Mojawapo ya kazi zinazofanywa kwa mikono na zinazochukua muda mwingi katika maduka ya vyakula, hasa maduka makubwa, ni kuhakikisha kuwa rafu zina bidhaa. Rafu moja baada ya nyingine hukaguliwa ili kuhakikisha kuwa nafasi zilizo wazi zinajazwa kwa bidhaa kutoka kwenye vyumba vya kuhifadhia bidhaa.
 
-IoT inaweza kusaidia katika hili, kwa kutumia mifano ya AI inayofanya kazi kwenye vifaa vya IoT kuhesabu hisa, kwa kutumia mifano ya kujifunza kwa mashine ambayo haifanyi tu uainishaji wa picha, lakini inaweza kugundua vitu vya kibinafsi na kuhesabu.
+IoT inaweza kusaidia katika hili kwa kutumia miundo ya AI inayoendeshwa kwenye vifaa vya IoT kuhesabu bidhaa zilizopo. Miundo hii ya machine learning haibainishi tu picha, bali inaweza kutambua vitu mahususi na kuvihesabu.
 
-Katika masomo haya 2 utajifunza jinsi ya kufundisha mifano ya AI inayotegemea picha kuhesabu hisa, na kuendesha mifano hii kwenye vifaa vya IoT.
+Katika masomo haya 2, utajifunza jinsi ya kufundisha miundo ya AI inayotumia picha ili kuhesabu bidhaa zilizopo, na kuendesha miundo hii kwenye vifaa vya IoT.
 
-> 💁 Masomo haya yatatumia baadhi ya rasilimali za wingu. Ikiwa hutamaliza masomo yote katika mradi huu, hakikisha unafanya [usafi wa mradi wako](../clean-up.md).
+> 💁 Masomo haya yatatumia baadhi ya rasilimali za wingu. Ikiwa hutakamilisha masomo yote katika mradi huu, hakikisha [unasafisha mradi wako](../clean-up.md).
 
 ## Mada
 
-1. [Fundisha kifaa cha kugundua hisa](./lessons/1-train-stock-detector/README.md)
-1. [Kagua hisa kutoka kifaa cha IoT](./lessons/2-check-stock-device/README.md)
+1. [Fundisha kitambua bidhaa zilizopo](./lessons/1-train-stock-detector/README.md)
+1. [Kagua bidhaa zilizopo kutoka kwenye kifaa cha IoT](./lessons/2-check-stock-device/README.md)
 
-## Shukrani
+## Wachangiaji
 
 Masomo yote yaliandikwa kwa ♥️ na [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

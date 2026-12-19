@@ -1,46 +1,46 @@
 # Call your object detector from your IoT device - Wio Terminal
 
-Wen you don publish your object detector, you fit use am from your IoT device.
+Once dem don publish your object detector, you fit use am from your IoT device.
 
-## Copy di image classifier project
+## Copy the image classifier project
 
-Most of di stock detector na di same as di image classifier wey you don create for one previous lesson.
+Most part of your stock detector na the same as the image classifier wey you create for one earlier lesson.
 
-### Task - copy di image classifier project
+### Task - copy the image classifier project
 
-1. Connect your ArduCam to your Wio Terminal, follow di steps wey dey for [lesson 2 of di manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Connect your ArduCam to your Wio Terminal, follow the steps from [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    You fit wan fix di camera for one position, like hang di cable for top box or can, or use double-sided tape take fix di camera to one box.
+    You fit also want make the camera stay one position, for example, hang the cable over one box or tin, or use double-sided tape hold the camera to one box.
 
-1. Create new Wio Terminal project with PlatformIO. Give di project name `stock-counter`.
+1. Create one brand-new Wio Terminal project with PlatformIO. Call this project `stock-counter`.
 
-1. Follow di steps wey dey for [lesson 2 of di manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) to capture images from di camera.
+1. Repeat the steps from [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) to capture images from the camera.
 
-1. Follow di steps wey dey for [lesson 2 of di manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) to call di image classifier. Most of di code go dey reused to detect objects.
+1. Repeat the steps from [lesson 2 of the manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) to call the image classifier. You go reuse most of this code to detect objects.
 
-## Change di code from classifier to image detector
+## Change the code from classifier to image detector
 
-Di code wey you use to classify images dey almost di same as di code to detect objects. Di main difference na di URL wey you get from Custom Vision, and di results wey di call go return.
+The code wey you use classify images dey very similar to the code to detect objects. The main difference na the URL wey you call, wey you get from Custom Vision, and the results of the call.
 
-### Task - change di code from classifier to image detector
+### Task - change the code from classifier to image detector
 
-1. Add dis include directive for di top of di `main.cpp` file:
+1. Add the following include directive for the top of the `main.cpp` file:
 
     ```cpp
     #include <vector>
     ```
 
-1. Change di name of di `classifyImage` function to `detectStock`, both di name of di function and di call for di `buttonPressed` function.
+1. Rename the `classifyImage` function to `detectStock`, both the function name and the call inside the `buttonPressed` function.
 
-1. For di top of di `detectStock` function, declare one threshold to remove any detections wey get low probability:
+1. Above the `detectStock` function, declare one threshold to filter out any detections wey get low probability:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Unlike image classifier wey dey return only one result per tag, di object detector go return plenty results, so any wey get low probability need to dey filtered out.
+    Unlike image classifier wey dey return only one result for each tag, the object detector go return plenty results, so you need filter out any wey get low probability.
 
-1. For di top of di `detectStock` function, declare one function to process di predictions:
+1. Above the `detectStock` function, declare one function to process the predictions:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Di code wey you use to classify images dey almost di same as di code to detect o
     }
     ```
 
-    Dis one go take list of predictions and print dem for di serial monitor.
+    This one dey take list of predictions and print dem for the serial monitor.
 
-1. For di `detectStock` function, replace di contents of di `for` loop wey dey loop through di predictions with dis:
+1. Inside the `detectStock` function, replace wetin dey inside the `for` loop wey dey loop through the predictions with this:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Di code wey you use to classify images dey almost di same as di code to detect o
     processPredictions(passed_predictions);
     ```
 
-    Dis one go loop through di predictions, compare di probability to di threshold. All predictions wey get probability wey high pass di threshold go dey added to one `list` and go dey passed to di `processPredictions` function.
+    This one dey loop through the predictions and compare the probability with the threshold. E go add all predictions wey get probability higher than the threshold to one `list` and pass am to the `processPredictions` function.
 
-1. Upload and run your code. Point di camera to objects wey dey for shelf and press di C button. You go see di output for di serial monitor:
+1. Upload and run your code. Point the camera to objects for shelf and press the C button. You go see the output for the serial monitor:
 
     ```output
     Connecting to WiFi..
@@ -91,19 +91,19 @@ Di code wey you use to classify images dey almost di same as di code to detect o
     tomato paste:   35.16%
     ```
 
-    > 💁 You fit need adjust di `threshold` to better value for your images.
+    > 💁 You fit need adjust the `threshold` to one value wey go suit your images.
 
-    You go fit see di image wey dem take, and dis values for di **Predictions** tab for Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 cans of tomato paste for shelf with predictions for di 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/custom-vision-stock-prediction.942266ab1bcca3410ecdf23643b9f5f570cfab2345235074e24c51f285777613.pcm.png)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/pcm/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 You fit find dis code for di [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) folder.
+> 💁 You fit find this code for the [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) folder.
 
-😀 Your stock counter program work well!
+😀 Your stock counter program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

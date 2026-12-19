@@ -1,22 +1,22 @@
-# Számold meg a készletet IoT eszközöddel - Virtuális IoT hardver és Raspberry Pi
+# Készletszámlálás az IoT-eszközödről – Virtuális IoT-hardver és Raspberry Pi
 
-Az előrejelzések és a hozzájuk tartozó határoló dobozok kombinációja felhasználható a készlet megszámlálására egy képen.
+Az előrejelzések és a hozzájuk tartozó határolókeretek kombinációjával megszámolható a képen látható készlet
 
-## Határoló dobozok megjelenítése
+## Határolókeretek megjelenítése
 
-Egy hasznos hibakeresési lépésként nemcsak kiírhatod a határoló dobozokat, hanem rá is rajzolhatod azokat a képre, amelyet a rendszer a kép rögzítésekor mentett el.
+Hasznos hibakeresési lépésként nemcsak kiírhatod a határolókereteket, hanem rá is rajzolhatod őket a lemezre mentett képre, amely a kép rögzítésekor készült.
 
-### Feladat - határoló dobozok kiírása
+### Feladat – a határolókeretek kiíratása
 
-1. Győződj meg arról, hogy a `stock-counter` projekt meg van nyitva a VS Code-ban, és ha virtuális IoT eszközt használsz, a virtuális környezet aktiválva van.
+1. Győződjön meg róla, hogy a `stock-counter` projekt meg van nyitva a VS Code-ban, és a virtuális környezet aktiválva van, ha virtuális IoT-eszközt használ.
 
-1. Módosítsd a `for` ciklusban található `print` utasítást az alábbira, hogy a határoló dobozokat a konzolra írd ki:
+1. Módosítsa a `print` utasítást a `for` ciklusban az alábbira, hogy a határolókeretek kiíródjanak a konzolra:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Futtasd az alkalmazást úgy, hogy a kamera egy polcon lévő készletre mutat. A határoló dobozok kiírásra kerülnek a konzolra, a bal, felső, szélesség és magasság értékekkel 0 és 1 között.
+1. Futtassa az alkalmazást úgy, hogy a kamera egy polcon lévő készletre mutasson. A határolókeretek kiíródnak a konzolra, a bal, felső, szélesség- és magasságértékek pedig 0 és 1 közé esnek.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Egy hasznos hibakeresési lépésként nemcsak kiírhatod a határoló dobozokat
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Feladat - határoló dobozok rajzolása a képre
+### Feladat – határolókeretek rajzolása a képre
 
-1. A [Pillow](https://pypi.org/project/Pillow/) Pip csomag használható képek szerkesztésére. Telepítsd a következő paranccsal:
+1. A Pip [Pillow](https://pypi.org/project/Pillow/) csomag használható képek rajzolására. Telepítse a következő paranccsal:
 
     ```sh
     pip3 install pillow
     ```
 
-    Ha virtuális IoT eszközt használsz, győződj meg róla, hogy ezt az aktivált virtuális környezetben futtatod.
+    Ha virtuális IoT-eszközt használ, ne felejtse el ezt az aktivált virtuális környezeten belül futtatni.
 
-1. Add hozzá a következő import utasítást az `app.py` fájl tetejéhez:
+1. Adja hozzá a következő importutasítást a `app.py` fájl elejéhez:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Ez a kód szükséges a kép szerkesztéséhez.
+    Ez importálja a kép szerkesztéséhez szükséges kódot.
 
-1. Add hozzá a következő kódot az `app.py` fájl végéhez:
+1. Adja hozzá a következő kódot a `app.py` fájl végéhez:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Egy hasznos hibakeresési lépésként nemcsak kiírhatod a határoló dobozokat
         im.save('image.jpg')
     ```
 
-    Ez a kód megnyitja a korábban mentett képet szerkesztésre. Ezután végigmegy az előrejelzéseken, lekéri a határoló dobozokat, és kiszámítja az alsó jobb koordinátát a 0-1 közötti határoló doboz értékek alapján. Ezeket az értékeket a kép megfelelő dimenziójával szorozva alakítja át képi koordinátákká. Például, ha a bal érték 0,5 egy 600 pixel széles képen, akkor ez 300-ra alakul (0,5 x 600 = 300).
+    Ez a kód megnyitja szerkesztésre a korábban elmentett képet. Ezután végigmegy az előrejelzéseken, lekéri a határolókereteket, és a 0 és 1 közötti határolókeret-értékekkel kiszámítja a jobb alsó koordinátát. Ezeket ezután a kép megfelelő méretével megszorozva képpont-koordinátákká alakítja. Például, ha a bal oldali érték 0,5 egy 600 képpont széles képen, akkor ez 300-ra alakul (0,5 × 600 = 300).
 
-    Minden határoló doboz piros vonallal kerül a képre. Végül a szerkesztett kép mentésre kerül, felülírva az eredeti képet.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Futtasd az alkalmazást úgy, hogy a kamera egy polcon lévő készletre mutat. A VS Code fájlkezelőjében megjelenik az `image.jpg` fájl, amelyet kiválasztva láthatod a határoló dobozokat.
+1. Futtassa az alkalmazást úgy, hogy a kamera egy polcon lévő készletre mutasson. A VS Code Intézőjében megjelenik a `image.jpg` fájl, és kijelölve megtekintheti rajta a határolókereteket.
 
-    ![4 paradicsompüré konzerv, mindegyik körül határoló dobozokkal](../../../../../translated_images/hu/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 paradicsompürés konzerv, mindegyik körül határolókerettel](../../../../../translated_images/hu/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Készlet megszámlálása
+## Készletszámlálás
 
-A fent látható képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés sokkal nagyobb lenne, akkor a határoló dobozok ugyanarra az objektumra utalhatnának. Az objektumok helyes megszámlálásához figyelmen kívül kell hagyni azokat a dobozokat, amelyek jelentős átfedéssel rendelkeznek.
+A fent látható képen a határolókeretek kissé átfedik egymást. Ha ez az átfedés sokkal nagyobb lenne, akkor a határolókeretek ugyanazt az objektumot jelezhetnék. Az objektumok helyes megszámlálásához figyelmen kívül kell hagynia a jelentősen átfedő kereteket.
 
-### Feladat - készlet megszámlálása átfedések figyelmen kívül hagyásával
+### Feladat – készletszámlálás az átfedések figyelmen kívül hagyásával
 
-1. A [Shapely](https://pypi.org/project/Shapely/) Pip csomag használható az átfedések kiszámítására. Ha Raspberry Pi-t használsz, először telepítened kell egy könyvtárfüggőséget:
+1. A Pip [Shapely](https://pypi.org/project/Shapely/) csomag használható a metszet kiszámítására. Raspberry Pi használata esetén először telepítenie kell egy függőségi könyvtárat:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Telepítsd a Shapely Pip csomagot:
+1. Telepítse a Shapely Pip-csomagot:
 
     ```sh
     pip3 install shapely
     ```
 
-    Ha virtuális IoT eszközt használsz, győződj meg róla, hogy ezt az aktivált virtuális környezetben futtatod.
+    Ha virtuális IoT-eszközt használ, ne felejtse el ezt az aktivált virtuális környezeten belül futtatni.
 
-1. Add hozzá a következő import utasítást az `app.py` fájl tetejéhez:
+1. Adja hozzá a következő importutasítást a `app.py` fájl elejéhez:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Ez a kód szükséges a poligonok létrehozásához az átfedések kiszámításához.
+    Ez importálja az átfedés kiszámításához szükséges sokszögek létrehozásához szükséges kódot.
 
-1. Add hozzá a következő kódot a határoló dobozok rajzolása előtti részhez:
+1. A határolókereteket rajzoló kód elé illessze be a következő kódot:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Ez meghatározza az átfedési százalékot, amelyet a határoló dobozok ugyanazon objektumnak tekintése előtt megengedett. A 0,20 érték 20%-os átfedést jelent.
+    Ez határozza meg az engedélyezett átfedés mértékét százalékban, amely felett a határolókereteket ugyanannak az objektumnak tekintjük. A 0.20 érték 20%-os átfedést jelent.
 
-1. Az átfedés kiszámításához a Shapely segítségével a határoló dobozokat Shapely poligonokká kell alakítani. Add hozzá a következő függvényt ehhez:
+1. Az átfedés Shapely segítségével történő kiszámításához a határolókereteket Shapely-sokszögekké kell alakítani. Adja hozzá a következő függvényt:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ A fent látható képen a határoló dobozok kissé átfedik egymást. Ha ez az 
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Ez egy poligont hoz létre egy előrejelzés határoló dobozából.
+    Ez az előrejelzés határolókeretéből sokszöget hoz létre.
 
-1. Az átfedő objektumok eltávolításának logikája az összes határoló doboz összehasonlítását jelenti. Ha bármelyik előrejelzési pár határoló dobozai az átfedési küszöbértéket meghaladják, az egyik előrejelzést törölni kell. Az összes előrejelzés összehasonlításához az 1. előrejelzést összehasonlítjuk a 2., 3., 4., stb.-vel, majd a 2.-at a 3., 4., stb.-vel. Az alábbi kód ezt végzi el:
+1. Az egymást átfedő objektumok eltávolításának logikája összehasonlítja az összes határolókeretet, és ha valamelyik előrejelzéspár határolókerete az előre meghatározott értéknél jobban átfedi egymást, törli az egyik előrejelzést. Az összes előrejelzés összehasonlításához az 1. előrejelzést összehasonlítja a 2.-kal, a 3.-kal, a 4.-kel és így tovább, majd a 2.-at a 3.-kal, a 4.-kel és így tovább. Ezt a következő kód végzi:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ A fent látható képen a határoló dobozok kissé átfedik egymást. Ha ez az 
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Az átfedést a Shapely `Polygon.intersection` metódusa számítja ki, amely visszaad egy poligont, amely az átfedést tartalmazza. Az átfedés területe ezután ebből a poligonból kerül kiszámításra. Ez az átfedési küszöb nem abszolút érték, hanem a határoló doboz százalékában kell kifejezni, ezért a legkisebb határoló doboz kerül meghatározásra, és az átfedési küszöb alapján kiszámítjuk, hogy mekkora terület lehet az átfedés, hogy ne haladja meg a legkisebb határoló doboz százalékos átfedési küszöbét. Ha az átfedés ezt meghaladja, az előrejelzés törlésre kerül.
+    Az átfedést a Shapely `Polygon.intersection` metódusával számítjuk ki, amely egy, az átfedést lefedő sokszöget ad vissza. Ezután ennek a sokszögnek a területét számítjuk ki. Ez az átfedési küszöb nem abszolút érték, hanem a határolókeret százalékában kell megadni, ezért megkeressük a legkisebb határolókeretet, és az átfedési küszöb alapján kiszámítjuk, mekkora lehet az átfedő terület úgy, hogy ne lépje túl a legkisebb határolókeretre vonatkozó átfedési százalékot. Ha az átfedés ezt meghaladja, az előrejelzést törlésre jelöljük.
 
-    Miután egy előrejelzés törlésre került, azt már nem kell újra ellenőrizni, így a belső ciklus kilép, hogy a következő előrejelzést ellenőrizze. Nem lehet elemeket törölni egy listából, miközben azon iterálunk, ezért az átfedési küszöböt meghaladó határoló dobozok hozzáadódnak a `to_delete` listához, majd a végén törlésre kerülnek.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Végül a készlet száma kiírásra kerül a konzolra. Ezután ez az adat elküldhető egy IoT szolgáltatásnak, hogy figyelmeztessen, ha a készletszint alacsony. Mindez a kód a határoló dobozok rajzolása előtt van, így a generált képeken az átfedések nélküli készlet-előrejelzéseket fogod látni.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Ez egy nagyon egyszerű módszer az átfedések eltávolítására, amely egyszerűen eltávolítja az elsőt egy átfedő párból. Produkciós kód esetén érdemes lenne több logikát beépíteni, például figyelembe venni az átfedéseket több objektum között, vagy ha egy határoló doboz egy másikban található.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Futtasd az alkalmazást úgy, hogy a kamera egy polcon lévő készletre mutat. A kimenet jelezni fogja az átfedési küszöböt meghaladó átfedések nélküli határoló dobozok számát. Próbáld meg módosítani az `overlap_threshold` értékét, hogy lásd, hogyan hagyja figyelmen kívül az előrejelzéseket.
+1. Futtassa az alkalmazást úgy, hogy a kamera egy polcon lévő készletre mutasson. A kimenet jelzi, hány olyan határolókeret van, amely nem fedi át a másikat a küszöbértéknél nagyobb mértékben. Próbálja módosítani a `overlap_threshold` értéket, hogy lássa, mely előrejelzéseket hagyja figyelmen kívül a rendszer.
 
-> 💁 Ezt a kódot megtalálod a [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) vagy a [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) mappában.
+> 💁 Ezt a kódot megtalálja a [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) vagy a [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) mappában.
 
-😀 A készletszámláló programod sikeres volt!
+😀 Sikeresen elkészítette a készletszámláló programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

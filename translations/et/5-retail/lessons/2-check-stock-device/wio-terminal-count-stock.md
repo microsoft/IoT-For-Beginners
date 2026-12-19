@@ -1,16 +1,16 @@
-# Loenda varusid oma IoT-seadmest - Wio Terminal
+# Laoseisu loendamine IoT-seadmest – Wio Terminal
 
-Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamiseks pildil.
+Ennustuste ja nende piirdekastide kombinatsiooni abil saab pildil olevaid kaupu loendada.
 
-## Varude loendamine
+## Laoseisu loendamine
 
-![4 tomatipasta purki, mille ümber on piirdekastid](../../../../../translated_images/et/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 tomatipüreepurki, iga purgi ümber piirdekast](../../../../../translated_images/et/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Ülaltoodud pildil on piirdekastid veidi kattuvad. Kui see kattumine oleks palju suurem, siis võivad piirdekastid viidata samale objektile. Objektide korrektseks loendamiseks tuleb ignoreerida kaste, mille kattumine on märkimisväärne.
+Ülaloleval pildil kattuvad piirdekastid vähesel määral. Kui kattuvus oleks palju suurem, võiksid piirdekastid tähistada sama objekti. Objektide õigeks loendamiseks tuleb märkimisväärselt kattuvad kastid eirata.
 
-### Ülesanne - loenda varusid ignoreerides kattumist
+### Ülesanne – loenda laoseisu kattuvust arvestamata
 
-1. Ava oma `stock-counter` projekt, kui see pole juba avatud.
+1. Ava `stock-counter` oma projekt, kui see pole juba avatud.
 
 1. Lisa `processPredictions` funktsiooni kohale järgmine kood:
 
@@ -18,9 +18,9 @@ Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamise
     const float overlap_threshold = 0.20f;
     ```
 
-    See määratleb protsentuaalse kattumise, mille korral piirdekastid loetakse samaks objektiks. 0.20 määratleb 20% kattumise.
+    See määrab kattuvuse lubatud protsendi, mille ületamisel käsitletakse piirdekaste sama objektina. 0.20 tähendab 20% kattuvust.
 
-1. Selle alla ja `processPredictions` funktsiooni kohale lisa järgmine kood, et arvutada kahe ristküliku kattuvus:
+1. Lisa selle alla ja `processPredictions` funktsiooni kohale järgmine kood kahe ristküliku kattuvuse arvutamiseks:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamise
     }
     ```
 
-    See kood määratleb `Point` struktuuri, et salvestada punkte pildil, ja `Rect` struktuuri, et määratleda ristkülik, kasutades ülemist vasakut ja alumist paremat koordinaati. Seejärel määratleb see `area` funktsiooni, mis arvutab ristküliku pindala ülemise vasaku ja alumise parema koordinaadi põhjal.
+    See kood määratleb `Point` struktuuri pildi punktide salvestamiseks ning `Rect` struktuuri ristküliku määratlemiseks ülemise vasaku ja alumise parema koordinaadi abil. Seejärel määratleb see `area` funktsiooni, mis arvutab ristküliku pindala ülemise vasaku ja alumise parema koordinaadi põhjal.
 
-    Järgmisena määratleb see `overlappingArea` funktsiooni, mis arvutab kahe ristküliku kattuva ala. Kui need ei kattu, tagastab see 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Lisa `overlappingArea` funktsiooni alla funktsioon, mis teisendab piirdekasti `Rect`-iks:
+1. Deklareeri `overlappingArea` funktsiooni alla funktsioon, mis teisendab piirdekasti tüübiks: `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,9 +76,9 @@ Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamise
     }
     ```
 
-    See võtab objekti detektori ennustuse, eraldab piirdekasti ja kasutab piirdekasti väärtusi ristküliku määratlemiseks. Parempoolne külg arvutatakse vasakust küljest pluss laius. Alumine külg arvutatakse ülemisest küljest pluss kõrgus.
+    See võtab objektituvastilt ennustuse, eraldab piirdekasti ja kasutab selle väärtusi ristküliku määratlemiseks. Parempoolne külg arvutatakse vasakule küljele laiuse liitmise teel. Alumine külg arvutatakse ülemisele küljele kõrguse liitmise teel.
 
-1. Ennustusi tuleb omavahel võrrelda, ja kui kahel ennustusel on kattumine, mis ületab läve, tuleb üks neist kustutada. Kattumise lävi on protsent, seega tuleb see korrutada väikseima piirdekasti suurusega, et kontrollida, kas kattumine ületab antud protsendi piirdekastist, mitte kogu pildist. Alusta `processPredictions` funktsiooni sisu kustutamisega.
+1. Ennustusi tuleb omavahel võrrelda ja kui kahe ennustuse kattuvus ületab läve, tuleb üks neist kustutada. Kattuvuse lävi on protsent, seega tuleb see korrutada väikseima piirdekasti pindalaga, et kontrollida, kas kattuvus ületab piirdekasti etteantud protsenti, mitte kogu pildi etteantud protsenti. Alusta sisu kustutamisest `processPredictions` funktsioonist.
 
 1. Lisa tühja `processPredictions` funktsiooni järgmine kood:
 
@@ -113,15 +113,15 @@ Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamise
     }
     ```
 
-    See kood määratleb vektori, kuhu salvestatakse ennustused, mis ei kattu. Seejärel tsüklitakse läbi kõik ennustused, luues piirdekastist `Rect`.
+    See kood deklareerib kattumatute ennustuste salvestamiseks vektori. Seejärel läbib see kõik ennustused ja loob `Rect` piirdekasti põhjal.
 
-    Järgmisena tsüklitakse läbi ülejäänud ennustused, alustades praeguse ennustuse järgmisest. See väldib ennustuste korduvat võrdlemist - kui 1 ja 2 on võrreldud, pole vaja võrrelda 2 ja 1, ainult 3, 4 jne.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Iga ennustuste paari puhul arvutatakse kattuv ala. Seda võrreldakse väikseima piirdekasti pindalaga - kui kattumine ületab väikseima piirdekasti antud protsendi, märgitakse ennustus mitte läbituks. Kui pärast kõigi kattumiste võrdlemist ennustus läbib kontrollid, lisatakse see `passed_predictions` kogusse.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 See on väga lihtsustatud viis kattumiste eemaldamiseks, lihtsalt eemaldades esimese kattuva paari. Tootmiskoodis tuleks siia lisada rohkem loogikat, näiteks arvestada mitme objekti kattumisi või kui üks piirdekast sisaldub teises.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Pärast seda lisa järgmine kood, et saata läbitud ennustuste üksikasjad seeriamonitorile:
+1. Seejärel lisa järgmine kood, et saata läbinud ennustuste üksikasjad jadamonitorile:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamise
     }
     ```
 
-    See kood tsüklitab läbi läbitud ennustused ja prindib nende üksikasjad seeriamonitorile.
+    See kood läbib läbinud ennustused ja prindib nende üksikasjad jadamonitorile.
 
-1. Selle alla lisa kood, et prindida loendatud esemete arv seeriamonitorile:
+1. Lisa selle alla kood, mis prindib loendatud esemete arvu jadamonitorile:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamise
     Serial.println(" stock items.");
     ```
 
-    See võiks seejärel saata IoT-teenusele teate, kui varude tase on madal.
+    Seejärel saaks selle saata IoT-teenusele, et anda märku, kui laoseis on väike.
 
-1. Laadi üles ja käivita oma kood. Suuna kaamera riiulil olevatele objektidele ja vajuta C-nuppu. Proovi muuta `overlap_threshold` väärtust, et näha, kuidas ennustusi ignoreeritakse.
+1. Laadi kood üles ja käivita. Suuna kaamera riiulil olevatele objektidele ning vajuta nuppu C. Proovi muuta `overlap_threshold` väärtust, et näha, milliseid ennustusi eiratakse.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamise
     Counted 4 stock items.
     ```
 
-> 💁 Selle koodi leiad kaustast [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Selle koodi leiad kaustast [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) kaustast.
 
-😀 Sinu varude loendamise programm oli edukas!
+😀 Sinu laoseisu loendamise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

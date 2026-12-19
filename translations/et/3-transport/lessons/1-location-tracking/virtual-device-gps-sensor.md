@@ -1,69 +1,69 @@
-# Loe GPS-andmeid - Virtuaalne IoT-riistvara
+# GPS-andmete lugemine – virtuaalne IoT-riistvara
 
-Selles õppetunni osas lisate oma virtuaalsele IoT-seadmele GPS-anduri ja loete selle väärtusi.
+Selles õppetunni osas lisad oma virtuaalsele IoT-seadmele GPS-anduri ja loed sellelt väärtusi.
 
 ## Virtuaalne riistvara
 
-Virtuaalne IoT-seade kasutab simuleeritud GPS-andurit, mis on juurdepääsetav UART-i kaudu seeriapordi abil.
+Virtuaalne IoT-seade kasutab simuleeritud GPS-andurit, millele pääseb ligi jadapordi kaudu UART-i abil.
 
-Füüsilisel GPS-anduril on antenn, mis võtab vastu raadiosignaale GPS-satelliitidelt ja teisendab GPS-signaalid GPS-andmeteks. Virtuaalne versioon simuleerib seda, võimaldades teil kas määrata laius- ja pikkuskraadi, saata toor-NMEA lauseid või üles laadida GPX-faili mitme asukohaga, mida saab järjestikku tagastada.
+Füüsilisel GPS-anduril on antenn, mis püüab kinni GPS-satelliitide raadiolained ja teisendab GPS-signaalid GPS-andmeteks. Virtuaalne versioon simuleerib seda, võimaldades määrata laius- ja pikkuskraadi, saata töötlemata NMEA-lauseid või laadida üles mitme asukohaga GPX-faili, mille asukohad tagastatakse järjestikku.
 
-> 🎓 NMEA lauseid käsitletakse hiljem selles õppetunnis
+> 🎓 NMEA-lauseid käsitletakse hiljem selles õppetunnis
 
-### Lisage andur CounterFit-i
+### Anduri lisamine CounterFiti
 
-Virtuaalse GPS-anduri kasutamiseks peate selle CounterFit rakendusse lisama.
+Virtuaalse GPS-anduri kasutamiseks tuleb see CounterFiti rakendusse lisada
 
-#### Ülesanne - lisage andur CounterFit-i
+#### Ülesanne – lisa andur CounterFiti
 
-Lisage GPS-andur CounterFit rakendusse.
+Lisa GPS-andur CounterFiti rakendusse.
 
-1. Looge oma arvutis uus Python-rakendus kaustas `gps-sensor`, millel on üks fail nimega `app.py` ja Python-i virtuaalne keskkond, ning lisage CounterFit pip-paketid.
+1. Loo arvutis uus Pythoni rakendus kausta nimega `gps-sensor` ja ühe failiga nimega `app.py` ning Pythoni virtuaalkeskkonnaga, ja lisa CounterFiti Pipi paketid.
 
-    > ⚠️ Vajadusel saate viidata [juhistele CounterFit Python-projekti loomise ja seadistamise kohta õppetunnis 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Vajaduse korral vaata [1. õppetunni juhiseid CounterFiti Pythoni projekti loomiseks ja seadistamiseks](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Installige täiendav Pip-pakett, et paigaldada CounterFit shim, mis suudab suhelda UART-põhiste anduritega seeriapordi kaudu. Veenduge, et installite selle terminalist, kus virtuaalne keskkond on aktiveeritud.
+1. Paigalda täiendav Pipi pakett, et lisada CounterFiti vahendusmoodul, mis saab jadühenduse kaudu suhelda UART-põhiste anduritega. Paigalda see terminalis, kus virtuaalkeskkond on aktiveeritud.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Veenduge, et CounterFit veebirakendus töötab.
+1. Veendu, et CounterFiti veebirakendus töötab
 
-1. Looge GPS-andur:
+1. Loo GPS-andur:
 
-    1. *Sensors* paneelil *Create sensor* kastis avage *Sensor type* rippmenüü ja valige *UART GPS*.
+    1. Jaotises *Loo andur* asuvas kastis *Andurid* rippmenüüst *Anduri tüüp* vali *UART GPS*.
 
-    1. Jätke *Port* väärtuseks */dev/ttyAMA0*.
+    1. Jäta *Port* väärtuseks */dev/ttyAMA0*
 
-    1. Valige **Add** nupp, et luua GPS-andur pordil `/dev/ttyAMA0`.
+    1. Klõpsa nuppu **Lisa** GPS-anduri loomiseks pordis `/dev/ttyAMA0`
 
-    ![GPS-anduri seaded](../../../../../translated_images/et/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
+    ![GPS-anduri sätted](../../../../../translated_images/et/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    GPS-andur luuakse ja ilmub andurite loendisse.
+    GPS-andur luuakse ja see ilmub andurite loendisse.
 
     ![Loodud GPS-andur](../../../../../translated_images/et/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## Programmeerige GPS-andur
+## GPS-anduri programmeerimine
 
-Virtuaalne IoT-seade saab nüüd programmeerida virtuaalset GPS-andurit kasutama.
+Virtuaalse IoT-seadme saab nüüd programmeerida virtuaalset GPS-andurit kasutama.
 
-### Ülesanne - programmeerige GPS-andur
+### Ülesanne – programmeeri GPS-andur
 
-Programmeeri GPS-anduri rakendus.
+Programmeerige GPS-anduri rakendus.
 
-1. Veenduge, et `gps-sensor` rakendus on VS Code'is avatud.
+1. Veendu, et `gps-sensor` rakendus on VS Code'is avatud
 
-1. Avage `app.py` fail.
+1. Ava fail `app.py` fail
 
-1. Lisage `app.py` faili algusesse järgmine kood, et ühendada rakendus CounterFit-iga:
+1. Lisa järgmine kood faili `app.py` ülaossa, et ühendada rakendus CounterFitiga:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Lisage sellele alla järgmine kood, et importida vajalikud teegid, sealhulgas CounterFit seeriapordi teek:
+1. Lisa selle järele järgmine kood vajalike teekide, sealhulgas CounterFiti jadapordi teegi importimiseks:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Programmeeri GPS-anduri rakendus.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    See kood impordib `serial` mooduli `counterfit_shims_serial` Pip-paketist. Seejärel ühendatakse `/dev/ttyAMA0` seeriapordiga - see on seeriapordi aadress, mida virtuaalne GPS-andur kasutab oma UART-pordi jaoks.
+    See kood impordib mooduli `serial` Pipi paketist `counterfit_shims_serial` . Seejärel loob see ühenduse jadapordiga `/dev/ttyAMA0` – see on virtuaalse GPS-anduri UART-pordi jaoks kasutatav jadapordi aadress.
 
-1. Lisage sellele alla järgmine kood, et lugeda seeriapordist ja kuvada väärtused konsoolis:
+1. Lisa selle järele järgmine kood jadapordist lugemiseks ja väärtuste konsooli väljastamiseks:
 
     ```python
     def print_gps_data(line):
@@ -90,46 +90,48 @@ Programmeeri GPS-anduri rakendus.
         time.sleep(1)
     ```
 
-    Defineeritakse funktsioon `print_gps_data`, mis kuvab konsoolis edasiantud rea.
+    Määratletakse funktsioon nimega `print_gps_data` , mis väljastab sellele edastatud rea konsooli.
 
-    Seejärel kood tsüklib lõputult, lugedes igas tsüklis seeriapordist nii palju tekstiridu kui võimalik. Iga rea jaoks kutsutakse `print_gps_data` funktsiooni.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Pärast kõigi andmete lugemist tsükkel magab 1 sekundi ja proovib uuesti.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Käivitage see kood, veendudes, et kasutate teist terminali kui see, kus CounterFit rakendus töötab, et CounterFit rakendus jääks tööle.
+1. Käivita see kood teises terminalis kui CounterFiti rakendus, et CounterFiti rakendus saaks edasi töötada.
 
-1. CounterFit rakenduses muutke GPS-anduri väärtust. Seda saab teha ühel järgmistest viisidest:
+1. Muuda CounterFiti rakenduses GPS-anduri väärtust. Seda saab teha ühel järgmistest viisidest:
 
-    * Määrake **Source** väärtuseks `Lat/Lon` ja määrake konkreetne laiuskraad, pikkuskraad ja satelliitide arv, mida GPS-fiksi saamiseks kasutatakse. See väärtus saadetakse ainult üks kord, seega kontrollige **Repeat** kasti, et andmed korduksid iga sekundi järel.
+    * Määra **Allikas** väärtuseks `Lat/Lon`, seejärel määra konkreetsed laius- ja pikkuskraadid ning GPS-positsiooni määramiseks kasutatavate satelliitide arv. See väärtus saadetakse ainult üks kord, seega märgi ruut **Korda** , et andmeid saadetaks igal sekundil uuesti.
 
-      ![GPS-andur, millel on valitud lat lon](../../../../../translated_images/et/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![GPS-andur, kus on valitud laius- ja pikkuskraad](../../../../../translated_images/et/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Määrake **Source** väärtuseks `NMEA` ja lisage mõned NMEA laused tekstikasti. Kõik need väärtused saadetakse, kusjuures iga uue GGA (asukoha fikseerimise) lause lugemise vahel on 1-sekundiline viivitus.
+    * Määra **Allikas** väärtuseks `NMEA` ja lisa tekstikasti mõned NMEA-laused. Kõik need väärtused saadetakse, kusjuures enne iga uut GGA-positsiooni (fikseerimise) lauset saab lugeda, ootab rakendus 1 sekundi.
 
-      ![GPS-andur, millel on määratud NMEA laused](../../../../../translated_images/et/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
+      ![GPS-andur, millele on määratud NMEA-laused](../../../../../translated_images/et/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      Võite kasutada tööriista nagu [nmeagen.org](https://www.nmeagen.org), et genereerida neid lauseid kaardil joonistades. Need väärtused saadetakse ainult üks kord, seega kontrollige **Repeat** kasti, et andmed korduksid üks sekund pärast nende kõigi saatmist.
+      Nende lausete genereerimiseks saad kasutada näiteks tööriista [nmeagen.org](https://www.nmeagen.org) ja joonistada kaardile. Need väärtused saadetakse ainult üks kord, seega märgi ruut **Korda** , et andmeid saadetaks uuesti üks sekund pärast nende kõigi saatmist.
 
-    * Määrake **Source** väärtuseks GPX-fail ja laadige üles GPX-fail rajakohtadega. GPX-faile saab alla laadida mitmetelt populaarsetelt kaardistamis- ja matkamissaitidelt, nagu [AllTrails](https://www.alltrails.com/). Need failid sisaldavad mitmeid GPS-asukohti rajana ja GPS-andur tagastab iga uue asukoha 1-sekundiliste intervallidega.
+    * Määra **Allikas** väärtuseks GPX-fail ja laadi üles GPX-fail, mis sisaldab raja asukohti. GPX-faile saab alla laadida mitmelt tuntud kaardi- ja matkarajalt, näiteks saidilt [AllTrails](https://www.alltrails.com/). Need failid sisaldavad raja mitut GPS-asukohta ning GPS-andur tagastab iga järgmise asukoha 1-sekundiliste vahedega.
 
-      ![GPS-andur, millel on määratud GPX-fail](../../../../../translated_images/et/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
+      ![GPS-andur, millele on määratud GPX-fail](../../../../../translated_images/et/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Need väärtused saadetakse ainult üks kord, seega kontrollige **Repeat** kasti, et andmed korduksid üks sekund pärast nende kõigi saatmist.
+      Need väärtused saadetakse ainult üks kord, seega märgi ruut **Korda** , et andmeid saadetaks uuesti üks sekund pärast nende kõigi saatmist.
 
-    Kui olete GPS-seaded konfigureerinud, valige **Set** nupp, et need väärtused andurile kinnitada.
+    Kui oled GPS-i sätted konfigureerinud, vali nupp **Määra** nende väärtuste andurile rakendamiseks.
 
-1. Näete GPS-anduri toorväljundit, mis näeb välja umbes selline:
+1. Näed GPS-anduri töötlemata väljundit, mis näeb välja umbes selline:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 Selle koodi leiate [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) kaustast.
+> 💁 Selle koodi leiad kaustast [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) .
 
-😀 Teie GPS-anduri programm oli edukas!
+😀 GPS-anduri programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

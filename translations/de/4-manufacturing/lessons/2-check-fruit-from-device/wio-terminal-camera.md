@@ -1,68 +1,68 @@
-# Ein Bild aufnehmen - Wio Terminal
+# Ein Bild aufnehmen – Wio Terminal
 
-In diesem Teil der Lektion fügen Sie Ihrem Wio Terminal eine Kamera hinzu und nehmen Bilder damit auf.
+In diesem Teil der Lektion fügst du deinem Wio Terminal eine Kamera hinzu und nimmst damit Bilder auf.
 
 ## Hardware
 
 Das Wio Terminal benötigt eine Kamera.
 
-Die Kamera, die Sie verwenden werden, ist eine [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Dies ist eine 2-Megapixel-Kamera, die auf dem OV2640-Bildsensor basiert. Sie kommuniziert über eine SPI-Schnittstelle, um Bilder aufzunehmen, und verwendet I2C, um den Sensor zu konfigurieren.
+Die Kamera, die du verwenden wirst, ist eine [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Diese 2-Megapixel-Kamera basiert auf dem Bildsensor OV2640. Sie kommuniziert über eine SPI-Schnittstelle, um Bilder aufzunehmen, und verwendet I<sup>2</sup>C zur Konfiguration des Sensors.
 
-## Kamera anschließen
+## Die Kamera anschließen
 
-Die ArduCam hat keinen Grove-Anschluss, sondern wird über die GPIO-Pins des Wio Terminals sowohl mit den SPI- als auch den I2C-Bussen verbunden.
+Die ArduCam hat keine Grove-Buchse, sondern wird sowohl mit dem SPI- als auch mit dem I<sup>2</sup>C-Bus über die GPIO-Pins des Wio Terminal verbunden.
 
-### Aufgabe - Kamera anschließen
+### Aufgabe – die Kamera anschließen
 
-Schließen Sie die Kamera an.
+Schließe die Kamera an.
 
 ![Ein ArduCam-Sensor](../../../../../translated_images/de/arducam.20e4e4cbb2682965.webp)
 
-1. Die Pins an der Unterseite der ArduCam müssen mit den GPIO-Pins des Wio Terminals verbunden werden. Um die richtigen Pins leichter zu finden, befestigen Sie den GPIO-Pin-Aufkleber, der mit dem Wio Terminal geliefert wird, um die Pins:
+1. Die Pins an der Unterseite der ArduCam müssen mit den GPIO-Pins des Wio Terminal verbunden werden. Damit du die richtigen Pins leichter findest, befestige den GPIO-Pin-Aufkleber, der mit dem Wio Terminal geliefert wird, um die Pins herum:
 
     ![Das Wio Terminal mit dem GPIO-Pin-Aufkleber](../../../../../translated_images/de/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Verwenden Sie Jumperkabel, um die folgenden Verbindungen herzustellen:
+1. Stelle mit Überbrückungskabeln die folgenden Verbindungen her:
 
-    | ArduCAM-Pin | Wio Terminal-Pin | Beschreibung                            |
+    | ArduCAM-Pin | Wio-Terminal-Pin | Beschreibung                             |
     | ----------- | ---------------- | --------------------------------------- |
-    | CS          | 24 (SPI_CS)      | SPI Chip Select                         |
-    | MOSI        | 19 (SPI_MOSI)    | SPI Controller Output, Peripheral Input |
-    | MISO        | 21 (SPI_MISO)    | SPI Controller Input, Peripheral Output |
-    | SCK         | 23 (SPI_SCLK)    | SPI Serial Clock                        |
-    | GND         | 6 (GND)          | Masse - 0V                              |
-    | VCC         | 4 (5V)           | 5V Stromversorgung                      |
-    | SDA         | 3 (I2C1_SDA)     | I2C Serial Data                         |
-    | SCL         | 5 (I2C1_SCL)     | I2C Serial Clock                        |
+    | CS          | 24 (SPI_CS)      | SPI-Chipauswahl                         |
+    | MOSI        | 19 (SPI_MOSI)    | SPI-Controller-Ausgang, Peripheriegerät-Eingang |
+    | MISO        | 21 (SPI_MISO)    | SPI-Controller-Eingang, Peripheriegerät-Ausgang |
+    | SCK         | 23 (SPI_SCLK)    | SPI-Takt                        |
+    | GND         | 6 (GND)          | Masse – 0 V                             |
+    | VCC         | 4 (5V)           | 5-V-Stromversorgung                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C-Seriendaten              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C-Serientakt             |
 
-    ![Das Wio Terminal mit der ArduCam verbunden durch Jumperkabel](../../../../../translated_images/de/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![Das Wio Terminal ist mit Überbrückungskabeln an die ArduCam angeschlossen](../../../../../translated_images/de/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    Die GND- und VCC-Verbindungen liefern eine 5V-Stromversorgung an die ArduCam. Sie läuft mit 5V, im Gegensatz zu Grove-Sensoren, die mit 3V betrieben werden. Diese Stromversorgung kommt direkt von der USB-C-Verbindung, die das Gerät mit Strom versorgt.
+    Die GND- und VCC-Verbindungen versorgen die ArduCam mit 5 V. Sie arbeitet mit 5 V, anders als Grove-Sensoren, die mit 3 V betrieben werden. Die Stromversorgung erfolgt direkt über den USB-C-Anschluss, über den das Gerät mit Strom versorgt wird.
 
-    > 💁 Für die SPI-Verbindung verwenden die Pin-Beschriftungen auf der ArduCam und die in Code verwendeten Wio Terminal-Pinnamen noch die alte Namenskonvention. Die Anweisungen in dieser Lektion verwenden die neue Namenskonvention, außer wenn die Pinnamen im Code verwendet werden.
+    > 💁 Für die SPI-Verbindung verwenden die Pin-Beschriftungen auf der ArduCam und die im Code verwendeten Namen der Wio-Terminal-Pins weiterhin die alte Namenskonvention. In dieser Lektion wird die neue Namenskonvention verwendet, außer wenn die Pin-Namen im Code vorkommen.
 
-1. Sie können das Wio Terminal jetzt mit Ihrem Computer verbinden.
+1. Jetzt kannst du das Wio Terminal mit deinem Computer verbinden.
 
-## Gerät programmieren, um die Kamera zu verbinden
+## Das Gerät für die Verbindung mit der Kamera programmieren
 
 Das Wio Terminal kann jetzt so programmiert werden, dass es die angeschlossene ArduCAM-Kamera verwendet.
 
-### Aufgabe - Gerät programmieren, um die Kamera zu verbinden
+### Aufgabe – das Gerät für die Verbindung mit der Kamera programmieren
 
-1. Erstellen Sie ein brandneues Wio Terminal-Projekt mit PlatformIO. Nennen Sie dieses Projekt `fruit-quality-detector`. Fügen Sie Code in die `setup`-Funktion ein, um die serielle Schnittstelle zu konfigurieren.
+1. Erstelle mit PlatformIO ein ganz neues Wio-Terminal-Projekt. Nenne dieses Projekt `fruit-quality-detector`. Füge Code in die `setup` Funktion ein, um den seriellen Anschluss zu konfigurieren.
 
-1. Fügen Sie Code hinzu, um eine Verbindung zu WiFi herzustellen, mit Ihren WiFi-Zugangsdaten in einer Datei namens `config.h`. Vergessen Sie nicht, die erforderlichen Bibliotheken in die Datei `platformio.ini` aufzunehmen.
+1. Füge Code für die Verbindung mit WLAN hinzu und trage deine WLAN-Zugangsdaten in eine Datei namens `config.h`ein. Vergiss nicht, die erforderlichen Bibliotheken zur Datei `platformio.ini` hinzuzufügen.
 
-1. Die ArduCam-Bibliothek ist nicht als Arduino-Bibliothek verfügbar, die über die Datei `platformio.ini` installiert werden kann. Stattdessen muss sie aus dem Quellcode von ihrer GitHub-Seite installiert werden. Sie können dies entweder tun, indem Sie:
+1. Die ArduCam-Bibliothek ist nicht als Arduino-Bibliothek verfügbar, die sich aus der Datei `platformio.ini` installieren lässt. Stattdessen muss sie aus dem Quellcode auf der GitHub-Seite des Projekts installiert werden. Du kannst sie auf eine der folgenden Arten beziehen:
 
-    * Das Repository von [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git) klonen
-    * Zur GitHub-Seite des Repos unter [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) gehen und den Code als ZIP-Datei über die **Code**-Schaltfläche herunterladen
+    * Das Repository von [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * klonen oder das Repository auf GitHub unter [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) aufrufen und den Code über die Schaltfläche **Code** als ZIP-Datei herunterladen
 
-1. Sie benötigen nur den Ordner `ArduCAM` aus diesem Code. Kopieren Sie den gesamten Ordner in den `lib`-Ordner Ihres Projekts.
+1. Du benötigst nur den Ordner `ArduCAM` aus diesem Code. Kopiere den gesamten Ordner in den Ordner `lib` deines Projekts.
 
-    > ⚠️ Der gesamte Ordner muss kopiert werden, sodass der Code in `lib/ArduCam` liegt. Kopieren Sie nicht nur den Inhalt des Ordners `ArduCam` in den `lib`-Ordner, sondern den gesamten Ordner.
+    > ⚠️ Der gesamte Ordner muss kopiert werden, sodass der Code in `lib/ArduCam`liegt. Kopiere nicht nur den Inhalt des Ordners `ArduCam` in den Ordner `lib` , sondern kopiere den gesamten Ordner.
 
-1. Der Code der ArduCam-Bibliothek funktioniert für mehrere Kameratypen. Der Kameratyp, den Sie verwenden möchten, wird mit Compiler-Flags konfiguriert – dies hält die Bibliothek so klein wie möglich, indem Code für Kameras entfernt wird, die Sie nicht verwenden. Um die Bibliothek für die OV2640-Kamera zu konfigurieren, fügen Sie Folgendes am Ende der Datei `platformio.ini` hinzu:
+1. Der ArduCam-Bibliothekscode funktioniert mit verschiedenen Kameratypen. Der gewünschte Kameratyp wird über Compiler-Flags festgelegt. Dadurch bleibt die erstellte Bibliothek so klein wie möglich, da der Code für nicht verwendete Kameras entfernt wird. Um die Bibliothek für die Kamera OV2640 zu konfigurieren, füge Folgendes am Ende der Datei `platformio.ini` ein:
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es die angeschlossene A
         -DOV2640_CAM
     ```
 
-    Dies setzt zwei Compiler-Flags:
+    Dadurch werden zwei Compiler-Flags festgelegt:
 
-      * `ARDUCAM_SHIELD_V2`, um der Bibliothek mitzuteilen, dass die Kamera auf einem Arduino-Board (Shield) ist.
-      * `OV2640_CAM`, um der Bibliothek mitzuteilen, dass nur Code für die OV2640-Kamera enthalten sein soll.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Fügen Sie eine Header-Datei in den Ordner `src` ein, die `camera.h` heißt. Diese Datei enthält Code, um mit der Kamera zu kommunizieren. Fügen Sie den folgenden Code in diese Datei ein:
+1. Füge im Ordner `src` eine Header-Datei namens `camera.h`hinzu. Sie enthält Code für die Kommunikation mit der Kamera. Füge den folgenden Code in diese Datei ein:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es die angeschlossene A
     };
     ```
 
-    Dies ist Low-Level-Code, der die Kamera mit den ArduCam-Bibliotheken konfiguriert und die Bilder bei Bedarf über den SPI-Bus extrahiert. Dieser Code ist sehr spezifisch für die ArduCam, sodass Sie sich an dieser Stelle keine Gedanken darüber machen müssen, wie er funktioniert.
+    Dies ist Low-Level-Code, der die Kamera mithilfe der ArduCam-Bibliotheken konfiguriert und bei Bedarf Bilder über den SPI-Bus ausliest. Dieser Code ist ganz speziell auf die ArduCam zugeschnitten, daher musst du dir zunächst keine Gedanken darüber machen, wie er funktioniert.
 
-1. Fügen Sie in `main.cpp` den folgenden Code unter den anderen `include`-Anweisungen ein, um diese neue Datei einzubinden und eine Instanz der Kamera-Klasse zu erstellen:
+1. Füge in `main.cpp`den folgenden Code unterhalb der anderen `include` Anweisungen ein, um diese neue Datei einzubinden und eine Instanz der Kameraklasse zu erstellen:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es die angeschlossene A
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Dies erstellt eine `Camera`, die die Bilder als JPEGs mit einer Auflösung von 640 x 480 speichert. Obwohl höhere Auflösungen unterstützt werden (bis zu 3280x2464), arbeitet der Bildklassifikator mit viel kleineren Bildern (227x227), sodass es nicht notwendig ist, größere Bilder aufzunehmen und zu senden.
+    Dadurch wird ein `Camera` erstellt, das Bilder als JPEGs mit einer Auflösung von 640 × 480 speichert. Obwohl höhere Auflösungen unterstützt werden, (bis zu 3280 × 2464,)funktioniert der Bildklassifikator mit viel kleineren Bildern (von 227 × 227) Pixeln, daher müssen keine größeren Bilder aufgenommen und übertragen werden.
 
-1. Fügen Sie den folgenden Code darunter ein, um eine Funktion zur Einrichtung der Kamera zu definieren:
+1. Füge darunter den folgenden Code ein, um eine Funktion zur Einrichtung der Kamera zu definieren:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es die angeschlossene A
     }
     ```
 
-    Diese Funktion `setupCamera` beginnt damit, den SPI-Chip-Select-Pin (`PIN_SPI_SS`) als hoch zu konfigurieren, wodurch das Wio Terminal zum SPI-Controller wird. Anschließend werden die I2C- und SPI-Busse gestartet. Schließlich initialisiert sie die Kamera-Klasse, die die Kamera-Sensoreinstellungen konfiguriert und sicherstellt, dass alles korrekt verdrahtet ist.
+    Diese `setupCamera` Funktion beginnt damit, den SPI-Chipauswahl-Pin zu konfigurieren (`PIN_SPI_SS`) und auf High zu setzen, wodurch das Wio Terminal zum SPI-Controller wird. Anschließend startet sie die I<sup>2</sup>C- und SPI-Busse. Zum Schluss initialisiert sie die Kameraklasse, die die Einstellungen des Kamerasensors konfiguriert und sicherstellt, dass alles korrekt angeschlossen ist.
 
-1. Rufen Sie diese Funktion am Ende der `setup`-Funktion auf:
+1. Rufe diese Funktion am Ende der `setup` Funktion auf:
 
     ```cpp
     setupCamera();
     ```
 
-1. Bauen und laden Sie diesen Code hoch und überprüfen Sie die Ausgabe im seriellen Monitor. Wenn Sie `Error setting up the camera!` sehen, überprüfen Sie die Verkabelung, um sicherzustellen, dass alle Kabel die richtigen Pins auf der ArduCam mit den richtigen GPIO-Pins auf dem Wio Terminal verbinden und alle Jumperkabel korrekt sitzen.
+1. Erstelle und lade diesen Code hoch und überprüfe die Ausgabe im seriellen Monitor. Wenn du `Error setting up the camera!` siehst, überprüfe die Verkabelung, um sicherzustellen, dass alle Kabel die richtigen ArduCam-Pins mit den richtigen GPIO-Pins des Wio Terminal verbinden und alle Überbrückungskabel richtig eingesteckt sind.
 
 ## Ein Bild aufnehmen
 
-Das Wio Terminal kann jetzt so programmiert werden, dass ein Bild aufgenommen wird, wenn eine Taste gedrückt wird.
+Das Wio Terminal kann jetzt so programmiert werden, dass es bei einem Tastendruck ein Bild aufnimmt.
 
-### Aufgabe - Ein Bild aufnehmen
+### Aufgabe – ein Bild aufnehmen
 
-1. Mikrocontroller führen Ihren Code kontinuierlich aus, daher ist es nicht einfach, etwas wie das Aufnehmen eines Fotos auszulösen, ohne auf einen Sensor zu reagieren. Das Wio Terminal hat Tasten, sodass die Kamera so eingerichtet werden kann, dass sie durch eine der Tasten ausgelöst wird. Fügen Sie den folgenden Code am Ende der `setup`-Funktion hinzu, um die C-Taste (eine der drei Tasten oben, diejenige, die dem Netzschalter am nächsten ist) zu konfigurieren.
+1. Mikrocontroller führen deinen Code fortlaufend aus. Daher lässt sich eine Aktion wie das Aufnehmen eines Fotos nicht einfach auslösen, ohne auf einen Sensor zu reagieren. Das Wio Terminal verfügt über Tasten, sodass die Kamera so eingerichtet werden kann, dass eine dieser Tasten sie auslöst. Füge den folgenden Code am Ende der `setup` Funktion ein, um die C-Taste zu konfigurieren ((eine der drei Tasten oben, diejenige, die dem Ein-/Ausschalter am nächsten liegt).).
 
-    ![Die C-Taste oben, die dem Netzschalter am nächsten ist](../../../../../translated_images/de/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![Die C-Taste oben, die dem Ein-/Ausschalter am nächsten liegt](../../../../../translated_images/de/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    Der Modus `INPUT_PULLUP` invertiert im Wesentlichen ein Eingangssignal. Zum Beispiel würde eine Taste normalerweise ein niedriges Signal senden, wenn sie nicht gedrückt wird, und ein hohes Signal, wenn sie gedrückt wird. Wenn sie auf `INPUT_PULLUP` gesetzt ist, sendet sie ein hohes Signal, wenn sie nicht gedrückt wird, und ein niedriges Signal, wenn sie gedrückt wird.
+    Der Modus `INPUT_PULLUP` kehrt eine Eingabe im Wesentlichen um. Normalerweise würde eine Taste beispielsweise bei Nichtbetätigung ein Low-Signal und bei Betätigung ein High-Signal senden. Wenn sie auf `INPUT_PULLUP`gesetzt ist, sendet sie bei Nichtbetätigung ein High-Signal und bei Betätigung ein Low-Signal.
 
-1. Fügen Sie vor der `loop`-Funktion eine leere Funktion hinzu, um auf das Drücken der Taste zu reagieren:
+1. Füge vor der `loop` Funktion eine leere Funktion ein, die auf den Tastendruck reagiert:
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Das Wio Terminal kann jetzt so programmiert werden, dass ein Bild aufgenommen wi
     }
     ```
 
-1. Rufen Sie diese Funktion in der `loop`-Methode auf, wenn die Taste gedrückt wird:
+1. Rufe diese Funktion in der `loop` Methode auf, wenn die Taste gedrückt wird:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Das Wio Terminal kann jetzt so programmiert werden, dass ein Bild aufgenommen wi
     }
     ```
 
-    Dieser Code prüft, ob die Taste gedrückt ist. Wenn sie gedrückt ist, wird die Funktion `buttonPressed` aufgerufen, und die Schleife verzögert sich um 2 Sekunden. Dies gibt Zeit, damit die Taste losgelassen wird, sodass ein langer Tastendruck nicht zweimal registriert wird.
+    Diese Prüfung stellt fest, ob die Taste gedrückt ist. Wenn sie gedrückt ist, wird die `buttonPressed` Funktion aufgerufen und die Schleife 2 Sekunden lang angehalten. So kann die Taste losgelassen werden, damit ein langer Tastendruck nicht zweimal erkannt wird.
 
-    > 💁 Die Taste am Wio Terminal ist auf `INPUT_PULLUP` gesetzt, sodass sie ein hohes Signal sendet, wenn sie nicht gedrückt wird, und ein niedriges Signal, wenn sie gedrückt wird.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Fügen Sie der Funktion `buttonPressed` den folgenden Code hinzu:
+1. Füge den folgenden Code in die `buttonPressed` Funktion ein:
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Das Wio Terminal kann jetzt so programmiert werden, dass ein Bild aufgenommen wi
     }
     ```
 
-    Dieser Code startet die Bildaufnahme, indem er `startCapture` aufruft. Die Kamera-Hardware funktioniert nicht, indem sie die Daten zurückgibt, wenn Sie sie anfordern. Stattdessen senden Sie eine Anweisung, um die Aufnahme zu starten, und die Kamera arbeitet im Hintergrund, um das Bild aufzunehmen, es in ein JPEG zu konvertieren und es in einem lokalen Puffer auf der Kamera selbst zu speichern. Der Aufruf `captureReady` prüft dann, ob die Bildaufnahme abgeschlossen ist.
+    Dieser Code startet die Aufnahme mit der Kamera, indem er `startCapture`aufruft. Die Kamerahardware gibt die Daten nicht einfach zurück, wenn du sie anforderst. Stattdessen sendest du eine Anweisung zum Starten der Aufnahme. Die Kamera nimmt das Bild dann im Hintergrund auf, konvertiert es in ein JPEG und speichert es in einem lokalen Puffer in der Kamera. Der Aufruf `captureReady` prüft anschließend, ob die Bildaufnahme abgeschlossen ist.
 
-    Sobald die Aufnahme abgeschlossen ist, werden die Bilddaten mit dem Aufruf `readImageToBuffer` aus dem Puffer der Kamera in einen lokalen Puffer (ein Byte-Array) kopiert. Die Länge des Puffers wird dann an den seriellen Monitor gesendet.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Bauen und laden Sie diesen Code hoch und überprüfen Sie die Ausgabe im seriellen Monitor. Jedes Mal, wenn Sie die C-Taste drücken, wird ein Bild aufgenommen, und Sie sehen die Bildgröße, die an den seriellen Monitor gesendet wird.
+1. Erstelle und lade diesen Code hoch und überprüfe die Ausgabe im seriellen Monitor. Jedes Mal, wenn du die C-Taste drückst, wird ein Bild aufgenommen und die Bildgröße im seriellen Monitor angezeigt.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Das Wio Terminal kann jetzt so programmiert werden, dass ein Bild aufgenommen wi
     Image read to buffer with length 11272
     ```
 
-    Unterschiedliche Bilder haben unterschiedliche Größen. Sie werden als JPEGs komprimiert, und die Größe einer JPEG-Datei für eine bestimmte Auflösung hängt davon ab, was im Bild enthalten ist.
+    Die Größe der Bilder ist unterschiedlich. Sie werden als JPEGs komprimiert, und die Größe einer JPEG-Datei mit einer bestimmten Auflösung hängt davon ab, was auf dem Bild zu sehen ist.
 
-> 💁 Sie finden diesen Code im Ordner [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal).
+> 💁 Diesen Code findest du im Ordner [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
-😀 Sie haben erfolgreich Bilder mit Ihrem Wio Terminal aufgenommen.
+😀 Du hast mit deinem Wio Terminal erfolgreich Bilder aufgenommen.
 
-## Optional - Kamera-Bilder mit einer SD-Karte überprüfen
+## Optional – die Kamerabilder mithilfe einer SD-Karte überprüfen
 
-Der einfachste Weg, die von der Kamera aufgenommenen Bilder zu sehen, besteht darin, sie auf eine SD-Karte im Wio Terminal zu schreiben und sie dann auf Ihrem Computer anzusehen. Führen Sie diesen Schritt aus, wenn Sie eine freie microSD-Karte und einen microSD-Kartensteckplatz in Ihrem Computer oder einen Adapter haben.
+Am einfachsten kannst du die aufgenommenen Bilder ansehen, indem du sie auf einer SD-Karte im Wio Terminal speicherst und anschließend auf deinem Computer ansiehst. Führe diesen Schritt aus, wenn du eine freie microSD-Karte und einen microSD-Kartensteckplatz an deinem Computer oder einen Adapter hast.
 
-Das Wio Terminal unterstützt nur microSD-Karten mit einer Größe von bis zu 16 GB. Wenn Sie eine größere SD-Karte haben, funktioniert sie nicht.
+Das Wio Terminal unterstützt nur microSD-Karten mit einer Kapazität von bis zu 16 GB. Eine größere SD-Karte funktioniert nicht.
 
-### Aufgabe - Kamera-Bilder mit einer SD-Karte überprüfen
+### Aufgabe – die Kamerabilder mithilfe einer SD-Karte überprüfen
 
-1. Formatieren Sie eine microSD-Karte als FAT32 oder exFAT mit den entsprechenden Anwendungen auf Ihrem Computer (Festplattendienstprogramm auf macOS, Datei-Explorer auf Windows oder mit Befehlszeilentools unter Linux).
+1. Formatiere eine microSD-Karte mit den entsprechenden Anwendungen auf deinem Computer als FAT32 oder exFAT ((Festplattendienstprogramm unter macOS, Datei-Explorer unter Windows oder Befehlszeilenwerkzeuge unter Linux).)
 
-1. Legen Sie die microSD-Karte in den Steckplatz direkt unter dem Netzschalter ein. Stellen Sie sicher, dass sie vollständig eingesteckt ist, bis sie einrastet und an Ort und Stelle bleibt. Möglicherweise müssen Sie sie mit einem Fingernagel oder einem dünnen Werkzeug hineindrücken.
+1. Stecke die microSD-Karte in den Steckplatz direkt unter dem Ein-/Ausschalter. Schiebe sie ganz hinein, bis sie einrastet und an ihrem Platz bleibt. Möglicherweise musst du sie mit einem Fingernagel oder einem dünnen Werkzeug hineindrücken.
 
-1. Fügen Sie die folgenden Include-Anweisungen oben in der Datei `main.cpp` hinzu:
+1. Füge am Anfang der Datei `main.cpp` die folgenden Include-Anweisungen ein:
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Fügen Sie die folgende Funktion vor der `setup`-Funktion hinzu:
+1. Füge vor der `setup` Funktion die folgende Funktion ein:
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Das Wio Terminal unterstützt nur microSD-Karten mit einer Größe von bis zu 16
     }
     ```
 
-    Diese Funktion konfiguriert die SD-Karte über den SPI-Bus.
+    Dadurch wird die SD-Karte über den SPI-Bus konfiguriert.
 
-1. Rufen Sie diese Funktion aus der `setup`-Funktion auf:
+1. Rufe diese Funktion in der `setup` Funktion auf:
 
     ```cpp
     setupSDCard();
     ```
 
-1. Fügen Sie den folgenden Code oberhalb der Funktion `buttonPressed` hinzu:
+1. Füge den folgenden Code oberhalb der `buttonPressed` Funktion ein:
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Das Wio Terminal unterstützt nur microSD-Karten mit einer Größe von bis zu 16
     }
     ```
 
-    Dies definiert eine globale Variable für eine Dateizählung. Diese wird für die Bilddateinamen verwendet, sodass mehrere Bilder mit aufsteigenden Dateinamen aufgenommen werden können – `1.jpg`, `2.jpg` und so weiter.
+    Dadurch wird eine globale Variable für die Dateianzahl definiert. Sie wird für die Bilddateinamen verwendet, damit mehrere Bilder mit fortlaufend nummerierten Dateinamen aufgenommen werden können – `1.jpg`, `2.jpg` und so weiter.
 
-    Anschließend wird die Funktion `saveToSDCard` definiert, die einen Puffer mit Byte-Daten und die Länge des Puffers übernimmt. Ein Dateiname wird mit der Dateizählung erstellt, und die Dateizählung wird für die nächste Datei inkrementiert. Die Binärdaten aus dem Puffer werden dann in die Datei geschrieben.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Rufen Sie die Funktion `saveToSDCard` aus der Funktion `buttonPressed` auf. Der Aufruf sollte **vor** dem Löschen des Puffers erfolgen:
+1. Rufe die Funktion `saveToSDCard` in der Funktion `buttonPressed` auf. Der Aufruf muss **vor** dem Löschen des Puffers erfolgen:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Das Wio Terminal unterstützt nur microSD-Karten mit einer Größe von bis zu 16
     delete(buffer);
     ```
 
-1. Bauen und laden Sie diesen Code hoch und überprüfen Sie die Ausgabe im seriellen Monitor. Jedes Mal, wenn Sie die C-Taste drücken, wird ein Bild aufgenommen und auf der SD-Karte gespeichert.
+1. Erstelle und lade diesen Code hoch und überprüfe die Ausgabe im seriellen Monitor. Jedes Mal, wenn du die C-Taste drückst, wird ein Bild aufgenommen und auf der SD-Karte gespeichert.
 
     ```output
     Connecting to WiFi..
@@ -454,11 +454,15 @@ Das Wio Terminal unterstützt nur microSD-Karten mit einer Größe von bis zu 16
     Image written to file 2.jpg
     ```
 
-1. Schalten Sie das Gerät aus und entfernen Sie die microSD-Karte, indem Sie sie leicht hineindrücken und loslassen. Sie wird herausspringen. Möglicherweise müssen Sie ein dünnes Werkzeug verwenden, um dies zu tun. Stecken Sie die microSD-Karte in Ihren Computer, um die Bilder anzusehen.
+1. Schalte die microSD-Karte aus und wirf sie aus, indem du sie leicht hineindrückst und wieder loslässt. Sie springt dann heraus. Möglicherweise musst du dafür ein dünnes Werkzeug verwenden. Stecke die microSD-Karte in deinen Computer, um die Bilder anzusehen.
 
-    ![Ein Bild einer Banane, aufgenommen mit der ArduCam](../../../../../translated_images/de/banana-arducam.be1b32d4267a8194.webp)
-💁 Es kann einige Bilder dauern, bis sich der Weißabgleich der Kamera selbst eingestellt hat. Dies werden Sie anhand der Farbe der aufgenommenen Bilder bemerken, die ersten paar könnten farblich abweichen. Sie können dies umgehen, indem Sie den Code so ändern, dass einige Bilder aufgenommen werden, die in der `setup`-Funktion ignoriert werden.
+    ![Ein mit der ArduCam aufgenommenes Bild einer Banane](../../../../../translated_images/de/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Es kann einige Bilder dauern, bis sich der Weißabgleich der Kamera angepasst hat. Du erkennst das an den Farben der aufgenommenen Bilder; die ersten Bilder können farblich ungewöhnlich aussehen. Du kannst dies umgehen, indem du den Code so änderst, dass zunächst einige Bilder aufgenommen und in der `setup` Funktion ignoriert werden.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,36 @@
-# Steuern Sie Ihr Nachtlicht über das Internet - Virtuelle IoT-Hardware und Raspberry Pi
+# Steuere dein Nachtlicht über das Internet – virtuelle IoT-Hardware und Raspberry Pi
 
-In diesem Teil der Lektion senden Sie Telemetriedaten mit Lichtwerten von Ihrem Raspberry Pi oder virtuellen IoT-Gerät an einen MQTT-Broker.
+In diesem Teil der Lektion sendest du Telemetriedaten mit Lichtwerten von deinem Raspberry Pi oder virtuellen IoT-Gerät an einen MQTT-Broker.
 
-## Telemetrie veröffentlichen
+## Telemetriedaten veröffentlichen
 
-Der nächste Schritt besteht darin, ein JSON-Dokument mit Telemetriedaten zu erstellen und an den MQTT-Broker zu senden.
+Im nächsten Schritt erstellst du ein JSON-Dokument mit Telemetriedaten und sendest es an den MQTT-Broker.
 
 ### Aufgabe
 
-Veröffentlichen Sie Telemetriedaten auf dem MQTT-Broker.
+Veröffentliche Telemetriedaten auf dem MQTT-Broker.
 
-1. Öffnen Sie das Nachtlicht-Projekt in VS Code.
+1. Öffne das Nachtlichtprojekt in VS Code.
 
-1. Wenn Sie ein virtuelles IoT-Gerät verwenden, stellen Sie sicher, dass das Terminal die virtuelle Umgebung ausführt. Wenn Sie einen Raspberry Pi verwenden, benötigen Sie keine virtuelle Umgebung.
+1. Wenn du ein virtuelles IoT-Gerät verwendest, stelle sicher, dass das Terminal in der virtuellen Umgebung ausgeführt wird. Wenn du einen Raspberry Pi verwendest, nutzt du keine virtuelle Umgebung.
 
-1. Fügen Sie die folgende Import-Anweisung am Anfang der Datei `app.py` hinzu:
+1. Füge den folgenden Import am Anfang der `app.py` Datei hinzu:
 
     ```python
     import json
     ```
 
-    Die Bibliothek `json` wird verwendet, um die Telemetriedaten als JSON-Dokument zu kodieren.
+    Die `json` Bibliothek wird verwendet, um die Telemetriedaten als JSON-Dokument zu kodieren.
 
-1. Fügen Sie das Folgende nach der Deklaration von `client_name` hinzu:
+1. Füge Folgendes nach der `client_name` Deklaration hinzu:
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    Das `client_telemetry_topic` ist das MQTT-Topic, auf dem das Gerät die Lichtwerte veröffentlichen wird.
+    Das `client_telemetry_topic` ist das MQTT-Thema, auf dem das Gerät die Lichtwerte veröffentlichen wird.
 
-1. Ersetzen Sie den Inhalt der Schleife `while True:` am Ende der Datei durch Folgendes:
+1. Ersetze den Inhalt der `while True:` Schleife am Ende der Datei durch Folgendes:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Veröffentlichen Sie Telemetriedaten auf dem MQTT-Broker.
         time.sleep(5)
     ```
 
-    Dieser Code verpackt den Lichtwert in ein JSON-Dokument und veröffentlicht ihn auf dem MQTT-Broker. Anschließend wird eine Pause eingelegt, um die Häufigkeit der gesendeten Nachrichten zu reduzieren.
+    Dieser Code verpackt den Lichtwert in ein JSON-Dokument und veröffentlicht es auf dem MQTT-Broker. Anschließend wartet er, um die Häufigkeit zu verringern, mit der Nachrichten gesendet werden.
 
-1. Führen Sie den Code auf die gleiche Weise aus wie den Code aus dem vorherigen Teil der Aufgabe. Wenn Sie ein virtuelles IoT-Gerät verwenden, stellen Sie sicher, dass die CounterFit-App läuft und der Lichtsensor sowie die LED an den richtigen Pins erstellt wurden.
+1. Führe den Code genauso aus wie den Code aus dem vorherigen Teil der Aufgabe. Wenn du ein virtuelles IoT-Gerät verwendest, stelle sicher, dass die CounterFit-App ausgeführt wird und der Lichtsensor und die LED an den richtigen Pins eingerichtet wurden.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,9 +55,13 @@ Veröffentlichen Sie Telemetriedaten auf dem MQTT-Broker.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) oder im Ordner [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi).
+> 💁 Diesen Code findest du im [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) Ordner oder im [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) Ordner.
 
-😀 Sie haben erfolgreich Telemetriedaten von Ihrem Gerät gesendet.
+😀 Du hast erfolgreich Telemetriedaten von deinem Gerät gesendet.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

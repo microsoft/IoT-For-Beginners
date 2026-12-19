@@ -1,186 +1,188 @@
-# Linda mmea wako dhidi ya hatari
+# Linda mmea wako
 
-![Muhtasari wa somo hili kwa njia ya sketchnote](../../../../../translated_images/sw/lesson-10.829c86b80b9403bb.webp)
+![Muhtasari wa somo hili kwa michoro](../../../../../translated_images/sw/lesson-10.829c86b80b9403bb.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Michoro ya somo imetengenezwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili kuona toleo kubwa zaidi.
 
-## Maswali ya awali ya somo
+## Jaribio la kabla ya somo
 
-[Maswali ya awali ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Utangulizi
 
-Katika masomo ya awali, umeunda kifaa cha IoT cha kufuatilia unyevu wa udongo na kukiunganisha na wingu. Lakini vipi ikiwa wadukuzi wanaofanya kazi kwa mkulima mpinzani watafanikiwa kudhibiti vifaa vyako vya IoT? Vipi ikiwa watatuma data ya unyevu wa udongo isiyo sahihi ili mimea yako isipate maji, au kuwasha mfumo wako wa kumwagilia maji kila wakati, na kusababisha mimea yako kufa kwa maji mengi huku ukipoteza pesa nyingi kwa gharama ya maji?
+Katika masomo machache yaliyopita umetengeneza kifaa cha IoT cha kufuatilia udongo na kukiunganisha kwenye wingu. Lakini vipi ikiwa wadukuzi wanaofanya kazi kwa ajili ya mkulima hasimu wataweza kudhibiti vifaa vyako vya IoT? Vipi ikiwa watatuma vipimo vya juu vya unyevu wa udongo ili mimea yako isiweze kumwagiliwa kamwe, au kuwasha mfumo wako wa umwagiliaji muda wote na kuua mimea yako kwa kumwagilia kupita kiasi huku ukitumia pesa nyingi sana kununua maji?
 
-Katika somo hili, utajifunza jinsi ya kulinda vifaa vya IoT. Kwa kuwa hili ni somo la mwisho kwa mradi huu, pia utajifunza jinsi ya kusafisha rasilimali zako za wingu, kupunguza gharama zozote zinazoweza kutokea.
+Katika somo hili utajifunza kuhusu kulinda vifaa vya IoT. Kwa kuwa hili ndilo somo la mwisho la mradi huu, pia utajifunza jinsi ya kusafisha rasilimali zako za wingu, na hivyo kupunguza gharama zinazoweza kutokea.
 
-Katika somo hili tutashughulikia:
+Katika somo hili tutazungumzia:
 
-* [Kwa nini unahitaji kulinda vifaa vya IoT?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Kriptografia](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Linda vifaa vyako vya IoT](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Tengeneza na tumia cheti cha X.509](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Kwa nini unahitaji kulinda vifaa vya IoT?](#why-do-you-need-to-secure-iot-devices)
+* [Kriptografia](#cryptography)
+* [Linda vifaa vyako vya IoT](#secure-your-iot-devices)
+* [Tengeneza na utumie cheti cha X.509](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Hili ni somo la mwisho katika mradi huu, kwa hivyo baada ya kukamilisha somo hili na kazi, usisahau kusafisha huduma zako za wingu. Utahitaji huduma hizo kukamilisha kazi, kwa hivyo hakikisha unamaliza hiyo kwanza.
+> 🗑 Hili ndilo somo la mwisho katika mradi huu, kwa hivyo baada ya kukamilisha somo hili na kazi ya mazoezi, usisahau kusafisha huduma zako za wingu. Utahitaji huduma hizo ili kukamilisha kazi ya mazoezi, kwa hivyo hakikisha unakamilisha hilo kwanza.
 >
-> Rejelea [mwongozo wa kusafisha mradi wako](../../../clean-up.md) ikiwa unahitaji maelekezo ya jinsi ya kufanya hivyo.
+> Tazama [mwongozo wa kusafisha mradi wako](../../../clean-up.md) ikiwa unahitaji maelekezo ya jinsi ya kufanya hivyo.
 
 ## Kwa nini unahitaji kulinda vifaa vya IoT?
 
-Usalama wa IoT unahusisha kuhakikisha kuwa ni vifaa vilivyotarajiwa pekee vinavyoweza kuunganishwa na huduma yako ya wingu ya IoT na kutuma data, na ni huduma yako ya wingu pekee inayoweza kutuma amri kwa vifaa vyako. Data ya IoT inaweza pia kuwa ya kibinafsi, ikiwa ni pamoja na data ya matibabu au ya siri, kwa hivyo programu yako yote inahitaji kuzingatia usalama ili kuzuia data hii kuvuja.
+Usalama wa IoT unahusisha kuhakikisha kuwa ni vifaa vinavyotarajiwa pekee vinavyoweza kuunganishwa kwenye huduma yako ya IoT ya wingu na kutuma data ya telemetry, na kuwa ni huduma yako ya wingu pekee inayoweza kutuma amri kwa vifaa vyako. Data ya IoT inaweza pia kuwa ya kibinafsi, ikijumuisha data ya matibabu au ya faragha, kwa hivyo programu yako yote inahitaji kuzingatia usalama ili kuzuia data hii kuvuja.
 
-Ikiwa programu yako ya IoT haina usalama, kuna hatari kadhaa:
+Ikiwa programu yako ya IoT si salama, kuna hatari kadhaa:
 
-* Kifaa bandia kinaweza kutuma data isiyo sahihi, na kusababisha programu yako kujibu vibaya. Kwa mfano, kinaweza kutuma data ya unyevu wa udongo ya juu kila wakati, na kusababisha mfumo wako wa kumwagilia maji usiwashwe na mimea yako kufa kwa ukosefu wa maji.
-* Watumiaji wasioidhinishwa wanaweza kusoma data kutoka kwa vifaa vya IoT ikiwa ni pamoja na data ya kibinafsi au muhimu kwa biashara.
-* Wadukuzi wanaweza kutuma amri za kudhibiti kifaa kwa njia ambayo inaweza kusababisha uharibifu kwa kifaa au vifaa vilivyounganishwa.
-* Kwa kuunganishwa na kifaa cha IoT, wadukuzi wanaweza kutumia hii kupata mitandao ya ziada na kupata mifumo ya kibinafsi.
-* Watumiaji wenye nia mbaya wanaweza kupata data ya kibinafsi na kuitumia kwa vitisho.
+* Kifaa bandia kinaweza kutuma data isiyo sahihi na kusababisha programu yako kuitikia vibaya. Kwa mfano, kinaweza kutuma vipimo vya juu vya unyevu wa udongo kila wakati, na hivyo mfumo wako wa umwagiliaji usiwashwe kamwe na mimea yako kufa kwa kukosa maji
+* Watumiaji wasioidhinishwa wanaweza kusoma data kutoka kwenye vifaa vya IoT, ikijumuisha data ya kibinafsi au muhimu kwa biashara
+* Wadukuzi wanaweza kutuma amri za kudhibiti kifaa kwa njia inayoweza kusababisha uharibifu wa kifaa au maunzi yaliyounganishwa nacho
+* Kwa kuunganishwa kwenye kifaa cha IoT, wadukuzi wanaweza kutumia kifaa hicho kufikia mitandao mingine na kuingia kwenye mifumo ya faragha
+* Watumiaji hasidi wanaweza kufikia data ya kibinafsi na kuitumia kwa ajili ya vitisho vya kulazimisha watu kutoa fedha
 
-Hizi ni hali halisi za ulimwengu, na hutokea mara kwa mara. Baadhi ya mifano ilitolewa katika masomo ya awali, lakini hapa kuna mingine:
+Haya ni matukio halisi yanayotokea kila wakati. Baadhi ya mifano ilitajwa katika masomo yaliyotangulia, lakini hii hapa ni mingine:
 
-* Mnamo 2018, wadukuzi walitumia sehemu ya WiFi isiyo salama kwenye thermostat ya tanki la samaki kupata mtandao wa kasino na kuiba data. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* Mnamo 2016, Mirai Botnet ilizindua shambulio la kukataa huduma dhidi ya Dyn, mtoa huduma wa mtandao, na kusababisha sehemu kubwa za mtandao kushindwa kufanya kazi. Botnet hii ilitumia programu hasidi kuunganishwa na vifaa vya IoT kama DVRs na kamera zilizotumia majina ya mtumiaji na nywila za kawaida. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys ilikuwa na hifadhidata ya watumiaji wa vifaa vyao vya CloudPets iliyokuwa wazi kwa umma kwenye mtandao. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava ilionyesha njia za wakimbiaji, ikiruhusu watu wageni kuona mahali unapoishi. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* Mwaka wa 2018, wadukuzi walitumia sehemu ya wazi ya ufikiaji wa WiFi kwenye kidhibiti cha halijoto cha tangi la samaki ili kupata ufikiaji wa mtandao wa kasino na kuiba data. [The Hacker News - Kasino yadukuliwa kupitia kipimajoto cha tangi la samaki kilichounganishwa kwenye Intaneti](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* Mwaka wa 2016, botnet ya Mirai ilianzisha shambulio la kunyima huduma dhidi ya Dyn, mtoa huduma wa Intaneti, na kusababisha sehemu kubwa ya Intaneti kutofanya kazi. Botnet hii ilitumia programu hasidi kuunganisha kwenye vifaa vya IoT kama vile DVR na kamera zilizotumia majina ya watumiaji na manenosiri chaguomsingi, kisha ikaanzisha shambulio hilo. [The Guardian - Wataalamu wasema shambulio la DDoS lililovuruga Intaneti lilikuwa kubwa zaidi katika historia](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spiral Toys ilikuwa na hifadhidata ya watumiaji wa vinyago vyake vya CloudPets vilivyounganishwa, ambayo iliwekwa wazi kwa umma kupitia Intaneti. [Troy Hunt - Data kutoka kwa dubu wa CloudPets waliounganishwa ilivuja na kutumiwa kudai fidia, na kufichua ujumbe wa sauti wa watoto](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava iliweka alama kwa wakimbiaji uliowapita na kuonyesha njia zao, na kuwawezesha watu usiowajua kuona kwa urahisi mahali unapoishi. [Kim Komando - Programu ya mazoezi ya viungo inaweza kumwelekeza mtu usiyemjua moja kwa moja nyumbani kwako — badilisha mipangilio hii](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Fanya utafiti: Tafuta mifano zaidi ya udukuzi wa IoT na uvujaji wa data ya IoT, hasa kwa vitu vya kibinafsi kama mswaki au mizani iliyounganishwa na mtandao. Fikiria athari za udukuzi huu kwa wahanga au wateja.
+✅ Fanya utafiti: Tafuta mifano zaidi ya udukuzi wa IoT na ukiukaji wa data ya IoT, hasa kuhusu vifaa vya kibinafsi kama miswaki au mizani iliyounganishwa kwenye Intaneti. Fikiria jinsi udukuzi huu unavyoweza kuwaathiri waathiriwa au wateja.
 
-> 💁 Usalama ni mada kubwa, na somo hili litagusia tu baadhi ya misingi ya kuunganisha kifaa chako na wingu. Mada nyingine ambazo hazitashughulikiwa ni pamoja na ufuatiliaji wa mabadiliko ya data wakati wa usafirishaji, udukuzi wa vifaa moja kwa moja, au mabadiliko ya usanidi wa vifaa. Udukuzi wa IoT ni tishio kubwa, na zana kama [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) zimeundwa. Zana hizi ni sawa na programu za kuzuia virusi na usalama unazoweza kuwa nazo kwenye kompyuta yako, lakini zimetengenezwa kwa vifaa vidogo vya IoT vyenye nguvu ndogo.
+> 💁 Usalama ni mada pana sana, na somo hili litagusia tu baadhi ya misingi ya kuunganisha kifaa chako kwenye wingu. Mada nyingine ambazo hazitajadiliwa ni pamoja na kufuatilia mabadiliko ya data inapokuwa safarini, kudukua vifaa moja kwa moja, au kubadilisha usanidi wa vifaa. Udukuzi wa IoT ni tishio kubwa sana hivi kwamba zana kama [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) zimetengenezwa. Zana hizi zinafanana na zana za kuzuia virusi na usalama ambazo huenda unazo kwenye kompyuta yako, lakini zimeundwa kwa ajili ya vifaa vidogo vya IoT vyenye nguvu ndogo.
 
 ## Kriptografia
 
-Wakati kifaa kinaunganishwa na huduma ya IoT, kinatumia kitambulisho kutambua chenyewe. Tatizo ni kwamba kitambulisho hiki kinaweza kuigwa - mdukuzi anaweza kuunda kifaa cha uharibifu kinachotumia kitambulisho sawa na kifaa halisi lakini kinatuma data ya uongo.
+Kifaa kinapounganishwa kwenye huduma ya IoT, hutumia kitambulisho kujitambulisha. Tatizo ni kwamba kitambulisho hiki kinaweza kunakiliwa — mdukuzi anaweza kusanidi kifaa hasidi kinachotumia kitambulisho kilekile kama kifaa halisi lakini kikituma data ya uongo.
 
-![Vifaa halali na vya uharibifu vinaweza kutumia kitambulisho sawa kutuma data](../../../../../translated_images/sw/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Vifaa halali na hasidi vinaweza kutumia kitambulisho kilekile kutuma data ya telemetry](../../../../../translated_images/sw/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Njia ya kuzuia hili ni kubadilisha data inayotumwa kuwa muundo usiosomeka, kwa kutumia thamani fulani inayojulikana tu na kifaa na wingu. Mchakato huu unaitwa *usimbaji fiche*, na thamani inayotumika kusimba data inaitwa *ufunguo wa usimbaji fiche*.
+Njia ya kukabiliana na hili ni kubadilisha data inayotumwa kuwa muundo uliochanganywa, kwa kutumia thamani fulani inayojulikana na kifaa na wingu pekee ili kuichanganya data. Mchakato huu huitwa *usimbaji fiche*, na thamani inayotumiwa kusimba data huitwa *ufunguo wa usimbaji fiche*.
 
-![Ikiwa usimbaji fiche unatumika, basi ujumbe uliofichwa pekee ndio utakubaliwa, wengine watakataliwa](../../../../../translated_images/sw/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Ikiwa usimbaji fiche unatumiwa, ujumbe uliosimbwa tu ndio utakubaliwa; mingine itakataliwa](../../../../../translated_images/sw/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Huduma ya wingu inaweza kubadilisha data kuwa muundo unaosomeka tena, kwa kutumia mchakato unaoitwa *ufutaji fiche*, kwa kutumia ufunguo wa usimbaji fiche sawa, au *ufunguo wa ufutaji fiche*. Ikiwa ujumbe uliofichwa hauwezi kufutwa fiche na ufunguo, kifaa kimevamiwa na ujumbe unakataliwa.
+Kisha huduma ya wingu inaweza kubadilisha data hiyo tena kuwa muundo unaosomeka, kwa kutumia mchakato unaoitwa *usimbuaji*, kwa kutumia ufunguo uleule wa usimbaji fiche, au *ufunguo wa usimbuaji*. Ikiwa ujumbe uliosimbwa hauwezi kufumbuliwa kwa kutumia ufunguo huo, kifaa kimedukuliwa na ujumbe hukataliwa.
 
-Mbinu ya kufanya usimbaji fiche na ufutaji fiche inaitwa *kriptografia*.
+Mbinu ya kufanya usimbaji fiche na usimbuaji huitwa *kriptografia*.
 
 ### Kriptografia ya awali
 
-Aina za kwanza za kriptografia zilikuwa mbinu za kubadilisha herufi, ambazo zilitumika zaidi ya miaka 3,500 iliyopita. Mbinu hizi zilihusisha kubadilisha herufi moja na nyingine. Kwa mfano, [Caesar cipher](https://wikipedia.org/wiki/Caesar_cipher) ilihusisha kusogeza alfabeti kwa idadi fulani ya nafasi, ambapo mtumaji wa ujumbe uliofichwa na mpokeaji waliokusudiwa pekee walijua idadi ya nafasi za kusogeza.
+Aina za awali zaidi za kriptografia zilikuwa misimbo ya kubadilisha herufi, iliyoanzia miaka 3,500 iliyopita. Misimbo ya kubadilisha herufi huhusisha kubadilisha herufi moja na nyingine. Kwa mfano, [msimbo wa Kaisari](https://wikipedia.org/wiki/Caesar_cipher) unahusisha kusogeza alfabeti kwa kiasi kilichobainishwa, huku ni mtumaji wa ujumbe uliosimbwa na mpokeaji aliyekusudiwa pekee wanaojua herufi ngapi zinapaswa kusogezwa.
 
-[Mbinu ya Vigenère cipher](https://wikipedia.org/wiki/Vigenère_cipher) ilichukua hatua zaidi kwa kutumia maneno kuficha maandishi, ili kila herufi katika maandishi ya awali isogezwe kwa idadi tofauti ya nafasi, badala ya kusogeza kwa idadi sawa kila wakati.
+Msimbo wa [Vigenère](https://wikipedia.org/wiki/Vigenère_cipher) uliendeleza zaidi mbinu hii kwa kutumia maneno kusimba maandishi, ili kila herufi katika maandishi ya awali isogezwe kwa kiasi tofauti, badala ya kusogeza herufi kwa idadi ileile kila mara.
 
-Kriptografia ilitumika kwa madhumuni mbalimbali, kama kulinda mapishi ya glasi ya mfinyanzi huko Mesopotamia ya kale, kuandika barua za mapenzi za siri nchini India, au kuweka uchawi wa Misri ya kale kuwa siri.
+Kriptografia ilitumika kwa madhumuni mengi tofauti, kama vile kulinda kichocheo cha glaze ya ufinyanzi katika Mesopotamia ya kale, kuandika barua za siri za mapenzi nchini India, au kuweka siri za maneno ya kichawi ya Misri ya kale.
 
 ### Kriptografia ya kisasa
 
-Kriptografia ya kisasa ni ya hali ya juu zaidi, na kufanya iwe vigumu kuvunjwa kuliko mbinu za awali. Kriptografia ya kisasa hutumia hesabu ngumu kusimba data kwa funguo nyingi sana zinazowezekana, na kufanya mashambulio ya nguvu ya moja kwa moja kuwa magumu.
+Kriptografia ya kisasa imeendelea sana, na kuifanya iwe ngumu zaidi kuvunja kuliko mbinu za awali. Kriptografia ya kisasa hutumia hisabati changamani kusimba data kwa idadi kubwa sana ya funguo zinazowezekana kiasi kwamba mashambulizi ya kutumia nguvu ghafi hayawezekani.
 
-Kriptografia hutumika kwa njia nyingi za mawasiliano salama. Ikiwa unasoma ukurasa huu kwenye GitHub, unaweza kugundua kuwa anwani ya tovuti inaanza na *HTTPS*, ikimaanisha kuwa mawasiliano kati ya kivinjari chako na seva za GitHub yamefichwa. Ikiwa mtu angeweza kusoma trafiki ya mtandao kati ya kivinjari chako na GitHub, hawangeweza kusoma data hiyo kwa kuwa imefichwa. Kompyuta yako inaweza hata kuficha data yote kwenye diski yake kuu ili ikiwa mtu ataiba, asiweze kusoma data yako bila nywila yako.
+Kriptografia hutumika kwa njia nyingi tofauti kwa ajili ya mawasiliano salama. Ikiwa unasoma ukurasa huu kwenye GitHub, huenda utaona kuwa anwani ya tovuti inaanza na *HTTPS*, ikimaanisha kuwa mawasiliano kati ya kivinjari chako na seva za wavuti za GitHub yamesimbwa kwa njia fiche. Ikiwa mtu angeweza kusoma trafiki ya Intaneti inayopita kati ya kivinjari chako na GitHub, hangeweza kusoma data hiyo kwa kuwa imesimbwa kwa njia fiche. Kompyuta yako inaweza hata kusimba data yote kwenye diski kuu kwa njia fiche ili mtu akiiba asiweze kusoma data yako yoyote bila nenosiri lako.
 
-> 🎓 HTTPS inasimama kwa HyperText Transfer Protocol **Secure**
+> 🎓 HTTPS ni kifupi cha HyperText Transfer Protocol **Salama**
 
-Kwa bahati mbaya, si kila kitu ni salama. Vifaa vingine havina usalama, vingine vinalindwa kwa funguo rahisi kuvunjwa, au wakati mwingine hata vifaa vyote vya aina moja vinatumia ufunguo sawa. Kumekuwa na matukio ya vifaa vya IoT vya kibinafsi sana ambavyo vyote vina nywila sawa ya kuunganishwa kupitia WiFi au Bluetooth. Ikiwa unaweza kuunganishwa na kifaa chako, unaweza kuunganishwa na kifaa cha mtu mwingine. Mara tu unapounganishwa, unaweza kufikia data ya kibinafsi sana, au kudhibiti kifaa chao.
+Kwa bahati mbaya, si kila kitu kiko salama. Baadhi ya vifaa havina usalama wowote, vingine hulindwa kwa kutumia funguo ambazo ni rahisi kuvunja, na wakati mwingine vifaa vyote vya aina moja hutumia ufunguo uleule. Kumekuwa na taarifa kuhusu vifaa vya IoT vya faragha sana ambavyo vyote vina nenosiri lilelile la kuunganishwa navyo kupitia WiFi au Bluetooth. Ikiwa unaweza kuunganishwa kwenye kifaa chako mwenyewe, unaweza kuunganishwa kwenye kifaa cha mtu mwingine. Ukishaunganishwa unaweza kufikia data ya faragha sana, au kudhibiti kifaa chake.
 
 > 💁 Licha ya ugumu wa kriptografia ya kisasa na madai kwamba kuvunja usimbaji fiche kunaweza kuchukua mabilioni ya miaka, kuibuka kwa kompyuta za quantum kumeleta uwezekano wa kuvunja usimbaji fiche wote unaojulikana kwa muda mfupi sana!
 
-### Funguo za usimbaji fiche za symmetri na asymmetri
+### Funguo linganifu na zisizolingana
 
-Usimbaji fiche unakuja kwa aina mbili - symmetri na asymmetri.
+Usimbaji fiche una aina mbili — linganifu na usiolingana.
 
-**Symmetri** hutumia ufunguo sawa kusimba na kufuta data. Mtumaji na mpokeaji wote wanahitaji kujua ufunguo sawa. Hii ni aina isiyo salama zaidi, kwa kuwa ufunguo unahitaji kushirikiwa kwa namna fulani. Ili mtumaji kutuma ujumbe uliofichwa kwa mpokeaji, mtumaji anaweza kwanza kuhitaji kutuma ufunguo kwa mpokeaji.
+**Usimbaji fiche linganifu** hutumia ufunguo uleule kusimba na kusimbua data. Mtumaji na mpokeaji wote wanahitaji kujua ufunguo uleule. Hii ndiyo aina isiyo salama zaidi, kwa sababu ufunguo lazima ushirikishwe kwa njia fulani. Ili mtumaji atume ujumbe uliosimbwa kwa mpokeaji, huenda akalazimika kwanza kumtumia mpokeaji ufunguo.
 
-![Usimbaji fiche wa symmetri hutumia ufunguo sawa kusimba na kufuta ujumbe](../../../../../translated_images/sw/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Usimbaji fiche kwa ufunguo linganifu hutumia ufunguo uleule kusimba na kusimbua ujumbe](../../../../../translated_images/sw/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Ikiwa ufunguo utaibiwa wakati wa usafirishaji, au mtumaji au mpokeaji atavamiwa na ufunguo ukapatikana, usimbaji fiche unaweza kuvunjwa.
+Ikiwa ufunguo utaibiwa wakati wa kutumwa, au mtumaji au mpokeaji akidukuliwa na ufunguo kupatikana, usimbaji fiche unaweza kuvunjwa.
 
-![Usimbaji fiche wa symmetri ni salama tu ikiwa mdukuzi hajapata ufunguo - ikiwa hivyo, wanaweza kuingilia na kufuta ujumbe](../../../../../translated_images/sw/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Usimbaji fiche kwa ufunguo linganifu huwa salama tu ikiwa mdukuzi hapati ufunguo — akiupata, anaweza kunasa na kusimbua ujumbe](../../../../../translated_images/sw/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Asymmetri** hutumia funguo 2 - ufunguo wa kusimba na ufunguo wa kufuta, unaojulikana kama jozi ya funguo ya umma/binafsi. Ufunguo wa umma hutumika kusimba ujumbe, lakini hauwezi kutumika kufuta, na ufunguo wa binafsi hutumika kufuta ujumbe lakini hauwezi kutumika kusimba.
+**Usimbaji fiche usiolingana** hutumia funguo 2 — ufunguo wa usimbaji fiche na ufunguo wa usimbuaji, unaojulikana kama ufunguo wa umma na/ufunguo wa faragha. Ufunguo wa umma hutumika kusimba ujumbe, lakini hauwezi kutumika kuusimbua; ufunguo wa faragha hutumika kusimbua ujumbe, lakini hauwezi kutumika kuusimba.
 
-![Usimbaji fiche wa asymmetri hutumia ufunguo tofauti kusimba na kufuta. Ufunguo wa kusimba hutumwa kwa watumaji wa ujumbe ili waweze kusimba ujumbe kabla ya kuutuma kwa mpokeaji anayemiliki funguo](../../../../../translated_images/sw/send-message-asymmetric.7abe327c62615b8c.webp)
+![Usimbaji fiche usiolingana hutumia funguo tofauti kusimba na kusimbua. Ufunguo wa usimbaji fiche hutumwa kwa watumaji wote wa ujumbe ili waweze kusimba ujumbe kabla ya kuutuma kwa mpokeaji anayemiliki funguo hizo](../../../../../translated_images/sw/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Mpokeaji hushiriki ufunguo wake wa umma, na mtumaji hutumia huu kusimba ujumbe. Mara tu ujumbe unapotumwa, mpokeaji hufuta kwa kutumia ufunguo wake wa binafsi. Usimbaji fiche wa asymmetri ni salama zaidi kwa kuwa ufunguo wa binafsi unahifadhiwa na mpokeaji na haujawahi kushirikiwa. Mtu yeyote anaweza kuwa na ufunguo wa umma kwa kuwa unaweza kutumika tu kusimba ujumbe.
+Mpokeaji hushiriki ufunguo wake wa umma, na mtumaji hutumia ufunguo huo kusimba ujumbe. Ujumbe ukishatumwa, mpokeaji huusimbua kwa kutumia ufunguo wake wa faragha. Usimbaji fiche usiolingana ni salama zaidi kwa sababu ufunguo wa faragha huwekwa kuwa siri na mpokeaji na haushirikishwi kamwe. Mtu yeyote anaweza kuwa na ufunguo wa umma kwa kuwa unaweza kutumika kusimba ujumbe pekee.
 
-Usimbaji fiche wa symmetri ni wa haraka zaidi kuliko wa asymmetri, lakini wa asymmetri ni salama zaidi. Mifumo mingine itatumia zote mbili - kutumia usimbaji fiche wa asymmetri kusimba na kushiriki ufunguo wa symmetri, kisha kutumia ufunguo wa symmetri kusimba data yote. Hii inafanya iwe salama zaidi kushiriki ufunguo wa symmetri kati ya mtumaji na mpokeaji, na haraka wakati wa kusimba na kufuta data.
+Usimbaji fiche linganifu una kasi zaidi kuliko usimbaji fiche usiolingana, ilhali usimbaji fiche usiolingana ni salama zaidi. Baadhi ya mifumo hutumia yote mawili — hutumia usimbaji fiche usiolingana kusimba na kushiriki ufunguo linganifu, kisha hutumia ufunguo linganifu kusimba data yote. Hii hufanya kushiriki ufunguo linganifu kati ya mtumaji na mpokeaji kuwa salama zaidi, na huongeza kasi ya kusimba na kusimbua data.
 
 ## Linda vifaa vyako vya IoT
 
-Vifaa vya IoT vinaweza kulindwa kwa kutumia usimbaji fiche wa symmetri au asymmetri. Symmetri ni rahisi, lakini si salama sana.
+Vifaa vya IoT vinaweza kulindwa kwa kutumia usimbaji fiche linganifu au usiolingana. Usimbaji fiche linganifu ni rahisi zaidi, lakini si salama sana.
 
-### Funguo za symmetri
+### Funguo linganifu
 
-Wakati uliweka kifaa chako cha IoT kuingiliana na IoT Hub, ulitumia mnyororo wa muunganisho. Mfano wa mnyororo wa muunganisho ni:
+Uliposakinisha kifaa chako cha IoT ili kiwasiliane na IoT Hub, ulitumia mfuatano wa muunganisho. Mfano wa mfuatano wa muunganisho ni:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Mnyororo huu wa muunganisho unajumuisha sehemu tatu zilizotenganishwa na semi-colons, ambapo kila sehemu ni ufunguo na thamani:
+Mfuatano huu wa muunganisho una sehemu tatu zilizotenganishwa kwa alama za nusukoloni, na kila sehemu ina ufunguo na thamani:
 
 | Ufunguo | Thamani | Maelezo |
 | --- | ----- | ----------- |
 | HostName | `soil-moisture-sensor.azure-devices.net` | URL ya IoT Hub |
 | DeviceId | `soil-moisture-sensor` | Kitambulisho cha kipekee cha kifaa |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Ufunguo wa symmetri unaojulikana na kifaa na IoT Hub |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Ufunguo linganifu unaojulikana na kifaa na IoT Hub |
 
-Sehemu ya mwisho ya mnyororo huu wa muunganisho, `SharedAccessKey`, ni ufunguo wa symmetri unaojulikana na kifaa na IoT Hub. Ufunguo huu haujawahi kutumwa kutoka kwa kifaa kwenda kwa wingu, au kutoka kwa wingu kwenda kwa kifaa. Badala yake, hutumika kusimba data inayotumwa au kupokelewa.
+Sehemu ya mwisho ya mfuatano huu wa muunganisho, `SharedAccessKey`, ni ufunguo linganifu unaojulikana na kifaa na IoT Hub. Ufunguo huu hautumwi kamwe kutoka kwenye kifaa kwenda kwenye wingu, wala kutoka kwenye wingu kwenda kwenye kifaa. Badala yake, hutumika kusimba data inayotumwa au kupokewa.
 
-✅ Fanya jaribio. Unadhani nini kitatokea ikiwa utabadilisha sehemu ya `SharedAccessKey` ya mnyororo wa muunganisho wakati wa kuunganisha kifaa chako cha IoT? Jaribu.
+✅ Fanya jaribio. Unadhani nini kitatokea ukibadilisha sehemu ya `SharedAccessKey` ya mfuatano wa muunganisho unapounganisha kifaa chako cha IoT? Jaribu uone.
 
-Wakati kifaa kinajaribu kuunganishwa kwa mara ya kwanza, kinatuma tokeni ya ufikiaji wa pamoja (SAS) inayojumuisha URL ya IoT Hub, muda wa kumalizika kwa tokeni ya ufikiaji (kawaida ni siku 1 kutoka wakati wa sasa), na saini. Saini hii inajumuisha URL na muda wa kumalizika muda wake uliosimbwa kwa ufunguo wa ufikiaji wa pamoja kutoka kwa mnyororo wa muunganisho.
+Kifaa kinapojaribu kuunganishwa kwa mara ya kwanza, hutuma sahihi ya ufikiaji ya pamoja (SAS) tokeni inayojumuisha URL ya IoT Hub, muhuri wa muda ambao sahihi ya ufikiaji itaisha muda wake (kwa kawaida siku 1 kutoka wakati wa sasa), na sahihi. Sahihi hii inajumuisha URL na muda wa kuisha vilivyosimbwa kwa kutumia ufunguo wa ufikiaji wa pamoja kutoka kwenye mfuatano wa muunganisho.
 
-IoT Hub hufuta saini hii kwa ufunguo wa ufikiaji wa pamoja, na ikiwa thamani iliyofutwa inalingana na URL na muda wa kumalizika, kifaa kinaruhusiwa kuunganishwa. Pia inathibitisha kuwa wakati wa sasa ni kabla ya muda wa kumalizika, ili kuzuia kifaa cha uharibifu kukamata tokeni ya SAS ya kifaa halisi na kuitumia.
+IoT Hub hufumbua sahihi hii kwa kutumia ufunguo wa ufikiaji wa pamoja, na ikiwa thamani iliyofumbuliwa inalingana na URL na muda wa kuisha, kifaa kinaruhusiwa kuunganishwa. Pia huthibitisha kuwa wakati wa sasa ni kabla ya muda wa kuisha, ili kuzuia kifaa hasidi kunasa tokeni ya SAS ya kifaa halisi na kuitumia.
 
-Hii ni njia nzuri ya kuthibitisha kuwa mtumaji ni kifaa sahihi. Kwa kutuma data inayojulikana katika muundo wa wazi na uliofichwa, seva inaweza kuthibitisha kifaa kwa kuhakikisha kuwa inapofuta data iliyofichwa, matokeo yanalingana na toleo la wazi lililotumwa. Ikiwa inalingana, basi mtumaji na mpokeaji wana ufunguo sawa wa usimbaji fiche wa symmetri.
-💁 Kwa sababu ya muda wa kuisha, kifaa chako cha IoT kinahitaji kujua muda sahihi, ambao kwa kawaida husomwa kutoka kwa [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Ikiwa muda si sahihi, muunganisho utashindwa.
-Baada ya muunganisho, data zote zinazotumwa kwa IoT Hub kutoka kwa kifaa, au kwa kifaa kutoka kwa IoT Hub, zitakuwa zimefichwa kwa kutumia ufunguo wa ufikiaji wa pamoja.
+Hii ni njia bora ya kuthibitisha kuwa mtumaji ndiye kifaa sahihi. Kwa kutuma data fulani inayojulikana katika hali iliyofumbuliwa na iliyosimbwa, seva inaweza kuthibitisha kifaa kwa kuhakikisha kuwa inapofumbua data iliyosimbwa, matokeo yanalingana na toleo lililofumbuliwa lililotumwa. Ikiwa zinalingana, basi mtumaji na mpokeaji wote wana ufunguo uleule wa usimbaji fiche linganifu.
 
-✅ Unadhani nini kitatokea ikiwa vifaa vingi vitatumia mnyororo wa muunganisho mmoja?
+> 💁 Kwa sababu ya muda wa kuisha, kifaa chako cha IoT kinahitaji kujua wakati sahihi, ambao kwa kawaida husomwa kutoka kwenye seva ya [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) . Ikiwa wakati si sahihi, muunganisho hautafaulu.
 
-> 💁 Ni tabia mbaya ya usalama kuhifadhi ufunguo huu kwenye msimbo. Ikiwa mdukuzi atapata msimbo wako wa chanzo, anaweza kupata ufunguo wako. Pia ni ngumu zaidi wakati wa kutoa msimbo kwani utahitaji kuandaa upya msimbo kwa kila kifaa na ufunguo uliosasishwa. Ni bora kupakia ufunguo huu kutoka kwa moduli ya usalama wa vifaa - chipu kwenye kifaa cha IoT inayohifadhi thamani zilizofichwa ambazo zinaweza kusomwa na msimbo wako.
+Baada ya kuunganishwa, data yote inayotumwa kutoka kwenye kifaa kwenda kwenye IoT Hub, au kutoka kwenye IoT Hub kwenda kwenye kifaa, itasimbwa kwa kutumia ufunguo wa ufikiaji wa pamoja.
+
+✅ Unadhani nini kitatokea ikiwa vifaa vingi vitashiriki mfuatano uleule wa muunganisho?
+
+> 💁 Ni desturi mbaya ya usalama kuhifadhi ufunguo huu kwenye msimbo. Mdukuzi akipata msimbo wako wa chanzo, anaweza kupata ufunguo wako. Pia ni vigumu zaidi unapotoa msimbo, kwani utahitaji kuusanidi upya kwa ufunguo uliosasishwa kwa kila kifaa. Ni bora kupakia ufunguo huu kutoka kwenye moduli ya usalama wa maunzi — chipu kwenye kifaa cha IoT inayohifadhi thamani zilizosimbwa kwa njia fiche ambazo msimbo wako unaweza kusoma.
 >
-> Wakati wa kujifunza IoT mara nyingi ni rahisi kuweka ufunguo kwenye msimbo, kama ulivyofanya katika somo la awali, lakini lazima uhakikishe kuwa ufunguo huu haujawekwa kwenye udhibiti wa msimbo wa chanzo wa umma.
+> Unapojifunza IoT, mara nyingi ni rahisi kuweka ufunguo kwenye msimbo, kama ulivyofanya katika somo lililotangulia, lakini lazima uhakikishe kuwa ufunguo huu hauwekwi kwenye mfumo wa umma wa kudhibiti msimbo wa chanzo.
 
-Vifaa vina funguo 2, na mnyororo wa muunganisho unaolingana 2. Hii inaruhusu kuzungusha funguo - yaani kubadilisha kutoka kwa ufunguo mmoja hadi mwingine ikiwa wa kwanza utaharibika, na kuunda upya ufunguo wa kwanza.
+Vifaa vina funguo 2 na mifuatano 2 ya muunganisho inayolingana. Hii hukuwezesha kubadilisha funguo — yaani, kubadili kutoka ufunguo mmoja hadi mwingine ikiwa wa kwanza utaathiriwa, na kutengeneza upya ufunguo wa kwanza.
 
 ### Vyeti vya X.509
 
-Unapotumia usimbaji fiche usio wa kawaida na jozi ya funguo ya umma/binafsi, unahitaji kutoa ufunguo wako wa umma kwa yeyote anayependa kukutumia data. Tatizo ni, mpokeaji wa ufunguo wako anawezaje kuwa na uhakika kuwa ni ufunguo wako wa umma, si wa mtu mwingine anayejifanya kuwa wewe? Badala ya kutoa ufunguo, unaweza badala yake kutoa ufunguo wako wa umma ndani ya cheti ambacho kimehakikishwa na mhusika wa tatu anayeaminika, kinachoitwa cheti cha X.509.
+Unapotumia usimbaji fiche usiolingana wenye/jozi ya funguo ya umma na ya faragha, unahitaji kumpa ufunguo wako wa umma mtu yeyote anayetaka kukutumia data. Tatizo ni hili: mpokeaji wa ufunguo wako anawezaje kuwa na uhakika kuwa kweli ni ufunguo wako wa umma, na si mtu mwingine anayejifanya kuwa wewe? Badala ya kutoa ufunguo, unaweza kutoa ufunguo wako wa umma ndani ya cheti ambacho kimethibitishwa na mhusika mwingine anayeaminika, kinachoitwa cheti cha X.509.
 
-Vyeti vya X.509 ni hati za kidijitali zinazojumuisha sehemu ya ufunguo wa umma wa jozi ya funguo ya umma/binafsi. Kwa kawaida hutolewa na mojawapo ya mashirika yanayoaminika yanayoitwa [Mamlaka ya Vyeti](https://wikipedia.org/wiki/Certificate_authority) (CAs), na kusainiwa kidijitali na CA kuonyesha kuwa ufunguo ni halali na unatoka kwako. Unakiamini cheti na kwamba ufunguo wa umma unatoka kwa yule cheti kinavyosema unatoka, kwa sababu unakiamini CA, sawa na jinsi unavyoweza kuamini pasipoti au leseni ya kuendesha gari kwa sababu unakiamini nchi inayotoa. Vyeti vinagharimu pesa, kwa hivyo unaweza pia 'kujitia saini mwenyewe', yaani kuunda cheti mwenyewe ambacho kimesainiwa na wewe, kwa madhumuni ya majaribio.
+Vyeti vya X.509 ni hati za kidijitali zilizo na sehemu ya ufunguo wa umma ya/jozi ya funguo ya umma na ya faragha. Kwa kawaida hutolewa na mojawapo ya mashirika kadhaa yanayoaminika yanayoitwa [mamlaka za uthibitishaji](https://wikipedia.org/wiki/Certificate_authority) (CA), na kutiwa saini kidijitali na CA ili kuonyesha kuwa ufunguo ni halali na unatoka kwako. Unakiamini cheti na unaamini kuwa ufunguo wa umma ni wa mtu ambaye cheti kinasema ni wake, kwa sababu unaamini CA, sawa na jinsi unavyoweza kuamini pasipoti au leseni ya udereva kwa sababu unaamini nchi iliyoitoa. Vyeti hugharimu pesa, kwa hiyo unaweza pia 'kujisainia', yaani, kujitengenezea cheti ambacho umekisaini mwenyewe kwa madhumuni ya majaribio.
 
-> 💁 Usitumie cheti kilichosainiwa mwenyewe kwa toleo la uzalishaji.
+> 💁 Hupaswi kamwe kutumia cheti kilichojisainiwa mwenyewe katika toleo la matumizi halisi.
 
-Vyeti hivi vina sehemu kadhaa ndani yake, ikiwa ni pamoja na ni nani ufunguo wa umma unatoka, maelezo ya CA iliyotoa, muda wa uhalali wake, na ufunguo wa umma wenyewe. Kabla ya kutumia cheti, ni tabia nzuri kuhakiki kwa kuangalia kuwa kimesainiwa na CA ya awali.
+Vyeti hivi vina sehemu kadhaa, zikiwemo taarifa za mmiliki wa ufunguo wa umma, maelezo ya CA iliyokitoa, muda wa uhalali wake na ufunguo wa umma wenyewe. Kabla ya kutumia cheti, ni desturi nzuri kukithibitisha kwa kuangalia kuwa kilisainiwa na CA asili.
 
-✅ Unaweza kusoma orodha kamili ya sehemu za cheti katika [Mafunzo ya Microsoft ya Kuelewa Vyeti vya Funguo vya Umma vya X.509](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
+✅ Unaweza kusoma orodha kamili ya sehemu za cheti katika mafunzo ya [Microsoft ya Kuelewa Vyeti vya Ufunguo wa Umma vya X.509](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-Unapotumia vyeti vya X.509, mtumaji na mpokeaji wote watakuwa na funguo zao za umma na binafsi, pamoja na vyeti vya X.509 vinavyobeba funguo za umma. Kisha wanabadilishana vyeti vya X.509 kwa namna fulani, wakitumia funguo za umma za kila mmoja kuficha data wanayotuma, na funguo zao binafsi kufungua data wanayopokea.
+Unapotumia vyeti vya X.509, mtumaji na mpokeaji wote watakuwa na funguo zao za umma na za faragha, pamoja na vyeti vyao vya X.509 vilivyo na ufunguo wa umma. Kisha hubadilishana vyeti vya X.509 kwa namna fulani, wakitumia funguo za umma za kila mmoja kusimba kwa njia fiche data wanayotuma, na funguo zao za faragha kufumbua data wanayopokea.
 
-![Badala ya kushiriki ufunguo wa umma, unaweza kushiriki cheti. Mtumiaji wa cheti anaweza kuthibitisha kuwa kinatoka kwako kwa kuangalia na mamlaka ya cheti iliyokisaini.](../../../../../translated_images/sw/send-message-certificate.9cc576ac1e46b76e.webp)
+![Badala ya kushiriki ufunguo wa umma, unaweza kushiriki cheti. Mtumiaji wa cheti anaweza kuthibitisha kuwa kimetoka kwako kwa kuwasiliana na mamlaka ya vyeti iliyokisaini.](../../../../../translated_images/sw/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Faida kubwa ya kutumia vyeti vya X.509 ni kwamba vinaweza kushirikiwa kati ya vifaa. Unaweza kuunda cheti kimoja, kukipakia kwenye IoT Hub, na kutumia hiki kwa vifaa vyote vyako. Kila kifaa kinahitaji tu kujua ufunguo binafsi kufungua ujumbe kinachopokea kutoka IoT Hub.
+Faida moja kubwa ya kutumia vyeti vya X.509 ni kwamba vinaweza kushirikiwa kati ya vifaa. Unaweza kuunda cheti kimoja, kukipakia kwenye IoT Hub na kukitumia kwa vifaa vyako vyote. Kisha kila kifaa kinahitaji tu kujua ufunguo wa faragha ili kufumbua ujumbe kinachopokea kutoka IoT Hub.
 
-Cheti kinachotumiwa na kifaa chako kuficha ujumbe kinachotuma kwa IoT Hub kinachapishwa na Microsoft. Ni cheti sawa ambacho huduma nyingi za Azure zinatumia, na mara nyingine kimejengwa ndani ya SDKs.
+Cheti kinachotumiwa na kifaa chako kusimba kwa njia fiche ujumbe kinachotuma kwa IoT Hub hutolewa na Microsoft. Ni cheti kilekile kinachotumiwa na huduma nyingi za Azure, na wakati mwingine hujengwa ndani ya SDK
 
-> 💁 Kumbuka, ufunguo wa umma ni wa umma tu - wa Azure unaweza kutumika tu kuficha data inayotumwa kwa Azure, si kufungua, kwa hivyo unaweza kushirikiwa kila mahali, ikiwa ni pamoja na kwenye msimbo wa chanzo. Kwa mfano, unaweza kuiona kwenye [Msimbo wa Chanzo wa Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Kumbuka, ufunguo wa umma ni wa umma tu. Ufunguo wa umma wa Azure unaweza kutumika tu kusimba kwa njia fiche data inayotumwa kwa Azure, si kuifumbua, kwa hiyo unaweza kushirikiwa kila mahali, ikiwemo ndani ya msimbo wa chanzo. Kwa mfano, unaweza kuuona katika msimbo wa [chanzo wa Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Kuna msamiati mwingi na vyeti vya X.509. Unaweza kusoma maana ya baadhi ya maneno unayoweza kukutana nayo katika [Mwongozo wa Layman wa Msamiati wa Vyeti vya X.509](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
+✅ Kuna istilahi nyingi za kitaalamu zinazohusiana na vyeti vya X.509. Unaweza kusoma ufafanuzi wa baadhi ya istilahi unazoweza kukutana nazo katika [Mwongozo rahisi wa istilahi za vyeti vya X.509](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## Tengeneza na tumia cheti cha X.509
+## Tengeneza na utumie cheti cha X.509
 
 Hatua za kutengeneza cheti cha X.509 ni:
 
-1. Tengeneza jozi ya funguo ya umma/binafsi. Mojawapo ya algorithmi zinazotumika sana kutengeneza jozi ya funguo ya umma/binafsi inaitwa [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
+1. Unda jozi ya funguo ya umma na/ya faragha. Mojawapo ya algoriti zinazotumiwa sana kutengeneza jozi ya funguo ya umma/na ya faragha inaitwa [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Wasilisha ufunguo wa umma na data inayohusiana kwa kusainiwa, ama na CA, au kwa kujitia saini mwenyewe.
+1. Wasilisha ufunguo wa umma pamoja na data husika ili usainiwe, ama na CA au kwa kujisainia mwenyewe
 
-Azure CLI ina amri za kutengeneza utambulisho mpya wa kifaa katika IoT Hub, na kutengeneza moja kwa moja jozi ya funguo ya umma/binafsi na cheti kilichosainiwa mwenyewe.
+Azure CLI ina amri za kuunda utambulisho mpya wa kifaa katika IoT Hub, na kutengeneza kiotomatiki jozi ya funguo ya umma/na ya faragha na kuunda cheti kilichojisainiwa mwenyewe.
 
-> 💁 Ikiwa unataka kuona hatua kwa undani, badala ya kutumia Azure CLI, unaweza kuipata katika [Mafunzo ya Kutumia OpenSSL kutengeneza vyeti vilivyosainiwa mwenyewe katika nyaraka za Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
+> 💁 Ikiwa ungependa kuona hatua hizo kwa kina badala ya kutumia Azure CLI, unaweza kuzipata katika mafunzo ya [Kutumia OpenSSL kuunda vyeti vilivyojisainiwa mwenyewe katika nyaraka za Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Kazi - tengeneza utambulisho wa kifaa kwa kutumia cheti cha X.509
+### Kazi - unda utambulisho wa kifaa kwa kutumia cheti cha X.509
 
-1. Endesha amri ifuatayo kusajili utambulisho mpya wa kifaa, ukitengeneza moja kwa moja funguo na vyeti:
+1. Tekeleza amri ifuatayo ili kusajili utambulisho mpya wa kifaa, huku funguo na vyeti vikitengenezwa kiotomatiki:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -189,48 +191,50 @@ Azure CLI ina amri za kutengeneza utambulisho mpya wa kifaa katika IoT Hub, na k
                                       --hub-name <hub_name>
     ```
 
-    Badilisha `<hub_name>` na jina ulilotumia kwa IoT Hub yako.
+    Badilisha `<hub_name>` kwa jina ulilotumia kwa IoT Hub yako.
 
-    Hii itatengeneza kifaa chenye ID ya `soil-moisture-sensor-x509` ili kutofautisha na utambulisho wa kifaa ulichotengeneza katika somo la mwisho. Amri hii pia itatengeneza faili 2 katika saraka ya sasa:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - faili hii ina ufunguo binafsi wa kifaa.
-    * `soil-moisture-sensor-x509-cert.pem` - hii ni faili ya cheti cha X.509 cha kifaa.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Weka faili hizi salama! Faili ya ufunguo binafsi haipaswi kuwekwa kwenye udhibiti wa msimbo wa chanzo wa umma.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
 ### Kazi - tumia cheti cha X.509 katika msimbo wa kifaa chako
 
-Fanya kazi kupitia mwongozo husika kuunganisha kifaa chako cha IoT na wingu kwa kutumia cheti cha X.509:
+Fuata mwongozo husika ili kuunganisha kifaa chako cha IoT kwenye wingu kwa kutumia cheti cha X.509:
 
 * [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Kompyuta ya bodi moja - Raspberry Pi/Kifaa cha IoT cha Virtual](single-board-computer-x509.md)
+* [Kompyuta ya bodi moja - Raspberry Pi/Kifaa pepe cha IoT](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Changamoto
 
-Kuna njia nyingi za kutengeneza, kusimamia na kufuta huduma za Azure kama vile Vikundi vya Rasilimali na IoT Hubs. Njia moja ni [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - kiolesura cha wavuti kinachokupa GUI ya kusimamia huduma zako za Azure.
+Kuna njia nyingi za kuunda, kudhibiti na kufuta huduma za Azure kama vile Resource Groups na IoT Hubs. Njia moja ni kutumia [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - kiolesura cha wavuti chenye GUI ya kudhibiti huduma zako za Azure.
 
-Nenda kwenye [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) na uchunguze portal. Angalia kama unaweza kutengeneza IoT Hub kwa kutumia portal, kisha uifute.
+Nenda kwenye [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) na uchunguze portal hiyo. Jaribu kuona kama unaweza kuunda IoT Hub kupitia portal hiyo, kisha uifute.
 
-**Kidokezo** - unapotengeneza huduma kupitia portal, huhitaji kutengeneza Kikundi cha Rasilimali mapema, moja inaweza kutengenezwa wakati unapotengeneza huduma. Hakikisha unafuta baada ya kumaliza!
+**Dokezo** - unapounda huduma kupitia portal, huhitaji kuunda Resource Group mapema; unaweza kuunda moja wakati wa kuunda huduma. Hakikisha umeifuta ukimaliza!
 
-Unaweza kupata nyaraka nyingi, mafunzo na miongozo kuhusu Azure Portal katika [Nyaraka za Azure Portal](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Unaweza kupata nyaraka, mafunzo na miongozo mingi kuhusu Azure Portal katika [nyaraka za Azure portal](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
 ## Jaribio la baada ya somo
 
 [Jaribio la baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Mapitio na Kujisomea
+## Marudio na kujisomea
 
-* Soma historia ya usimbaji fiche kwenye [Ukurasa wa Historia ya Usimbaji Fiche kwenye Wikipedia](https://wikipedia.org/wiki/History_of_cryptography).
-* Soma kuhusu vyeti vya X.509 kwenye [Ukurasa wa X.509 kwenye Wikipedia](https://wikipedia.org/wiki/X.509).
+* Soma kuhusu historia ya kriptografia kwenye [ukurasa wa Historia ya kriptografia kwenye Wikipedia](https://wikipedia.org/wiki/History_of_cryptography).
+* Soma kuhusu vyeti vya X.509 kwenye [ukurasa wa X.509 kwenye Wikipedia](https://wikipedia.org/wiki/X.509).
 
-## Kazi ya Nyumbani
+## Kazi ya nyumbani
 
-[Tengeneza kifaa kipya cha IoT](assignment.md)
+[Jenga kifaa kipya cha IoT](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

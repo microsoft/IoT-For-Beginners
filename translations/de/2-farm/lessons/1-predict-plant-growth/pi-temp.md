@@ -1,44 +1,44 @@
-# Temperatur messen - Raspberry Pi
+# Temperatur messen – Raspberry Pi
 
-In diesem Teil der Lektion fügen Sie Ihrem Raspberry Pi einen Temperatursensor hinzu.
+In diesem Teil der Lektion fügst du deinem Raspberry Pi einen Temperatursensor hinzu.
 
 ## Hardware
 
-Der Sensor, den Sie verwenden werden, ist ein [DHT11 Feuchtigkeits- und Temperatursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), der zwei Sensoren in einem Gehäuse kombiniert. Dieser Sensor ist recht beliebt, und es gibt viele kommerziell erhältliche Sensoren, die Temperatur, Feuchtigkeit und manchmal auch den Luftdruck messen können. Die Temperaturkomponente des Sensors ist ein Thermistor mit negativem Temperaturkoeffizienten (NTC), ein Thermistor, bei dem der Widerstand mit steigender Temperatur abnimmt.
+Der Sensor, den du verwenden wirst, ist ein [DHT11-Feuchtigkeits- und Temperatursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), der zwei Sensoren in einem Gehäuse vereint. Diese Sensoren sind recht beliebt; viele kommerziell erhältliche Sensoren kombinieren Temperatur, Luftfeuchtigkeit und manchmal auch den Luftdruck. Die Temperaturkomponente ist ein negativer Temperaturkoeffizient- (NTC) Thermistor, also ein Thermistor, dessen Widerstand mit steigender Temperatur abnimmt.
 
-Es handelt sich um einen digitalen Sensor, der über einen integrierten ADC (Analog-Digital-Wandler) verfügt, um ein digitales Signal zu erzeugen, das die Temperatur- und Feuchtigkeitsdaten enthält, die der Mikrocontroller auslesen kann.
+Dies ist ein digitaler Sensor und verfügt daher über einen integrierten ADC, der ein digitales Signal mit Temperatur- und Luftfeuchtigkeitsdaten erzeugt, die der Mikrocontroller auslesen kann.
 
-### Temperatursensor anschließen
+### Den Temperatursensor anschließen
 
-Der Grove-Temperatursensor kann mit dem Raspberry Pi verbunden werden.
+Der Grove-Temperatursensor kann an den Raspberry Pi angeschlossen werden.
 
 #### Aufgabe
 
-Schließen Sie den Temperatursensor an.
+Den Temperatursensor anschließen
 
 ![Ein Grove-Temperatursensor](../../../../../translated_images/de/grove-dht11.07f8eafceee17004.webp)
 
-1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse des Feuchtigkeits- und Temperatursensors. Es passt nur in einer Richtung.
+1. Stecke ein Ende eines Grove-Kabels in die Buchse am Feuchtigkeits- und Temperatursensor. Es passt nur in einer Richtung hinein.
 
-1. Schalten Sie den Raspberry Pi aus und verbinden Sie das andere Ende des Grove-Kabels mit der digitalen Buchse, die mit **D5** auf dem Grove Base Hat des Pi markiert ist. Diese Buchse ist die zweite von links in der Reihe der Buchsen neben den GPIO-Pins.
+1. Schließe bei ausgeschaltetem Raspberry Pi das andere Ende des Grove-Kabels an die digitale Buchse mit der Kennzeichnung **D5** auf dem am Pi befestigten Grove Base Hat an. Diese Buchse ist die zweite von links in der Reihe neben den GPIO-Pins.
 
-![Der Grove-Temperatursensor ist mit der Buchse A0 verbunden](../../../../../translated_images/de/pi-temperature-sensor.3ff82fff672c8e56.webp)
+![Der Grove-Temperatursensor ist an Buchse A0 angeschlossen](../../../../../translated_images/de/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Temperatursensor programmieren
+## Den Temperatursensor programmieren
 
-Das Gerät kann nun programmiert werden, um den angeschlossenen Temperatursensor zu verwenden.
+Das Gerät kann jetzt so programmiert werden, dass es den angeschlossenen Temperatursensor verwendet.
 
 ### Aufgabe
 
-Programmieren Sie das Gerät.
+Programmiere das Gerät.
 
-1. Schalten Sie den Pi ein und warten Sie, bis er hochgefahren ist.
+1. Schalte den Pi ein und warte, bis er gestartet ist
 
-1. Starten Sie VS Code, entweder direkt auf dem Pi oder über die Remote SSH-Erweiterung.
+1. Starte VS Code entweder direkt auf dem Pi oder stelle über die Erweiterung Remote SSH eine Verbindung her.
 
-    > ⚠️ Sie können [die Anweisungen zum Einrichten und Starten von VS Code in Lektion 1 bei Bedarf nachlesen](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Bei Bedarf findest du [die Anleitung zum Einrichten und Starten von VS Code in Lektion 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Erstellen Sie im Terminal einen neuen Ordner im Home-Verzeichnis des Benutzers `pi` mit dem Namen `temperature-sensor`. Erstellen Sie in diesem Ordner eine Datei mit dem Namen `app.py`:
+1. Erstelle im Terminal einen neuen Ordner im `pi` Home-Verzeichnis des Benutzers mit dem Namen `temperature-sensor`. Erstelle in diesem Ordner eine Datei mit dem Namen `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Programmieren Sie das Gerät.
     touch app.py
     ```
 
-1. Öffnen Sie diesen Ordner in VS Code.
+1. Öffne diesen Ordner in VS Code
 
-1. Um den Feuchtigkeits- und Temperatursensor zu verwenden, muss ein zusätzliches Pip-Paket installiert werden. Führen Sie im Terminal von VS Code den folgenden Befehl aus, um dieses Pip-Paket auf dem Pi zu installieren:
+1. Um den Temperatur- und Luftfeuchtigkeitssensor zu verwenden, muss ein zusätzliches Pip-Paket installiert werden. Führe im Terminal von VS Code den folgenden Befehl aus, um dieses Pip-Paket auf dem Pi zu installieren:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Fügen Sie der Datei `app.py` den folgenden Code hinzu, um die erforderlichen Bibliotheken zu importieren:
+1. Füge den folgenden Code in die `app.py` -Datei ein, um die erforderlichen Bibliotheken zu importieren:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    Die Anweisung `from seeed_dht import DHT` importiert die `DHT`-Sensor-Klasse, um mit einem Grove-Temperatursensor aus dem Modul `seeed_dht` zu interagieren.
+    Die `from seeed_dht import DHT` -Anweisung importiert die `DHT` Sensor-Klasse zur Verwendung eines Grove-Temperatursensors aus dem `seeed_dht` -Modul.
 
-1. Fügen Sie nach dem obigen Code den folgenden Code hinzu, um eine Instanz der Klasse zu erstellen, die den Temperatursensor verwaltet:
+1. Füge den folgenden Code nach dem obigen Code ein, um eine Instanz der Klasse zu erstellen, die den Temperatursensor verwaltet:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Dies deklariert eine Instanz der `DHT`-Klasse, die den **D**igitalen **H**umidity- und **T**emperature-Sensor verwaltet. Der erste Parameter gibt an, dass der verwendete Sensor der *DHT11*-Sensor ist – die Bibliothek, die Sie verwenden, unterstützt andere Varianten dieses Sensors. Der zweite Parameter gibt an, dass der Sensor mit dem digitalen Port `D5` auf dem Grove Base Hat verbunden ist.
+    Damit wird eine Instanz der `DHT` -Klasse erstellt, die den **D**igital **H**umidity- und **T**emperature-Sensor verwaltet. Der erste Parameter gibt an, dass der verwendete Sensor ein *DHT11* -Sensor ist – die verwendete Bibliothek unterstützt auch andere Varianten dieses Sensors. Der zweite Parameter gibt an, dass der Sensor mit dem digitalen Anschluss `D5` am Grove Base Hat verbunden ist.
 
-    > ✅ Denken Sie daran, dass alle Buchsen eindeutige Pin-Nummern haben. Pins 0, 2, 4 und 6 sind analoge Pins, Pins 5, 16, 18, 22, 24 und 26 sind digitale Pins.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Fügen Sie nach dem obigen Code eine Endlosschleife hinzu, um den Wert des Temperatursensors abzufragen und ihn in der Konsole auszugeben:
+1. Füge nach dem obigen Code eine Endlosschleife hinzu, die den Wert des Temperatursensors abfragt und in der Konsole ausgibt:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Programmieren Sie das Gerät.
         print(f'Temperature {temp}°C')
     ```
 
-    Der Aufruf von `sensor.read()` gibt ein Tupel mit Feuchtigkeits- und Temperaturwerten zurück. Sie benötigen nur den Temperaturwert, daher wird die Feuchtigkeit ignoriert. Der Temperaturwert wird dann in der Konsole ausgegeben.
+    Der Aufruf von `sensor.read()` gibt ein Tupel mit Luftfeuchtigkeit und Temperatur zurück. Du benötigst nur den Temperaturwert, daher wird die Luftfeuchtigkeit ignoriert. Anschließend wird der Temperaturwert in der Konsole ausgegeben.
 
-1. Fügen Sie am Ende der Schleife eine kurze Pause von zehn Sekunden hinzu, da die Temperaturwerte nicht kontinuierlich überprüft werden müssen. Eine Pause reduziert den Stromverbrauch des Geräts.
+1. Füge am Ende der `loop` eine kurze Pause von zehn Sekunden ein, da die Temperatur nicht ständig überprüft werden muss. Eine Pause verringert den Stromverbrauch des Geräts.
 
     ```python
     time.sleep(10)
     ```
 
-1. Führen Sie im VS Code Terminal den folgenden Befehl aus, um Ihre Python-App auszuführen:
+1. Führe im VS-Code-Terminal Folgendes aus, um deine Python-App zu starten:
 
     ```sh
     python3 app.py
     ```
 
-    Sie sollten sehen, wie Temperaturwerte in der Konsole ausgegeben werden. Verwenden Sie etwas, um den Sensor zu erwärmen, z. B. indem Sie Ihren Daumen darauf drücken oder einen Ventilator verwenden, um zu sehen, wie sich die Werte ändern:
+    In der Konsole sollten Temperaturwerte ausgegeben werden. Erwärme den Sensor, indem du zum Beispiel deinen Daumen darauf legst oder einen Ventilator verwendest, und beobachte, wie sich die Werte ändern:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,9 +106,13 @@ Programmieren Sie das Gerät.
     Temperature 32°C
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Diesen Code findest du im [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) -Ordner.
 
-😀 Ihr Programm für den Temperatursensor war ein Erfolg!
+😀 Dein Temperatursensorprogramm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

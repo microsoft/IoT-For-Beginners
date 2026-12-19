@@ -1,8 +1,10 @@
-# Használja az X.509 tanúsítványt az eszközkódjában - Wio Terminal
+# Az X.509-tanúsítvány használata az eszköz kódjában – Wio Terminal
 
-A dokumentum írásának idején az Azure Arduino SDK nem támogatja az X.509 tanúsítványokat. Ha szeretne kísérletezni az X.509 tanúsítványokkal, tekintse meg a [Virtuális IoT eszközre vonatkozó utasításokat a Python SDK használatával](single-board-computer-x509.md).
+A cikk írásakor az Azure Arduino SDK még nem támogatja az X.509-tanúsítványokat. Ha szeretnél kísérletezni az X.509-tanúsítványokkal, az alábbi útmutatóhoz fordulhatsz: [Virtuális IoT-eszközre vonatkozó útmutató a Python SDK használatával](single-board-computer-x509.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,22 @@
-# Ehita uus IoT-seade
+# Loo uus IoT-seade
 
 ## Juhised
 
-Viimase kuue õppetunni jooksul olete õppinud digitaalse põllumajanduse kohta ja kuidas kasutada IoT-seadmeid andmete kogumiseks, et ennustada taimede kasvu ning automatiseerida kastmist mullaniiskuse näitude põhjal.
+Viimase 6 õppetunni jooksul oled õppinud tundma digitaalset põllumajandust ja seda, kuidas kasutada IoT-seadmeid andmete kogumiseks, et ennustada taimede kasvu ja automatiseerida kastmist mulla niiskusnäitude põhjal.
 
-Kasutage oma õpitut, et ehitada uus IoT-seade, mis kasutab teie valitud sensorit ja aktuaatorit. Saatke telemeetria IoT Hubi ja kasutage seda aktuaatori juhtimiseks serverivaba koodi abil. Võite kasutada sensorit ja aktuaatorit, mida olete juba kasutanud selles või eelmises projektis, või kui teil on muud riistvara, proovige midagi uut.
+Kasuta õpitut, et luua uus IoT-seade, kasutades enda valitud andurit ja täiturseadet. Saada telemeetria IoT Hubi ja kasuta seda täiturseadme juhtimiseks serverita koodi abil. Võid kasutada selles või eelmises projektis juba kasutatud andurit ja täiturseadet või proovida midagi uut, kui sul on muud riistvara.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik | Piisav | Vajab parandamist |
-| ---------- | --------- | ------ | ----------------- |
-| IoT-seadme kodeerimine, et kasutada sensorit ja aktuaatorit | Kodeeritud IoT-seade, mis töötab sensori ja aktuaatoriga | Kodeeritud IoT-seade, mis töötab sensori või aktuaatoriga | Ei suutnud kodeerida IoT-seadet, mis kasutaks sensorit või aktuaatorit |
-| IoT-seadme ühendamine IoT Hubiga | Suutis juurutada IoT Hubi, saata sellele telemeetriat ja vastu võtta käske | Suutis juurutada IoT Hubi ja kas saata telemeetriat või vastu võtta käske | Ei suutnud juurutada IoT Hubi ega suhelda sellega IoT-seadmest |
-| Aktuaatori juhtimine serverivaba koodi abil | Suutis juurutada Azure Functioni, et juhtida seadet telemeetria sündmuste põhjal | Suutis juurutada Azure Functioni, mis käivitub telemeetria sündmuste põhjal, kuid ei suutnud aktuaatorit juhtida | Ei suutnud juurutada Azure Functioni |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| IoT-seadme programmeerimine anduri ja täiturseadme kasutamiseks | Programmeeris IoT-seadme, mis töötab anduri ja täiturseadmega | Programmeeris IoT-seadme, mis töötab anduri või täiturseadmega | Ei suutnud programmeerida IoT-seadet anduri või täiturseadme kasutamiseks |
+| IoT-seadme ühendamine IoT Hubiga | Suutsid juurutada IoT Hubi, saata sinna telemeetriat ja võtta sealt vastu käske | Suutsid juurutada IoT Hubi ning kas saata telemeetriat või võtta vastu käske | Ei suutnud juurutada IoT Hubi ega IoT-seadmest sellega suhelda |
+| Täiturseadme juhtimine serverita koodi abil | Suutsid juurutada Azure Functioni, mis juhib seadet telemeetriasündmuste käivitamisel | Suutsid juurutada telemeetriasündmuste käivitamisel töötava Azure Functioni, kuid ei suutnud täiturseadet juhtida | Ei suutnud Azure Functioni juurutada |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

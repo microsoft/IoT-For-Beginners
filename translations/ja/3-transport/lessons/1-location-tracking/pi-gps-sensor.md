@@ -1,14 +1,14 @@
 # GPSデータを読み取る - Raspberry Pi
 
-このレッスンでは、Raspberry PiにGPSセンサーを追加し、その値を読み取ります。
+このレッスンでは、Raspberry PiにGPSセンサーを追加し、そこから値を読み取ります。
 
 ## ハードウェア
 
 Raspberry PiにはGPSセンサーが必要です。
 
-使用するセンサーは[Grove GPS Air530センサー](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)です。このセンサーは複数のGPSシステムに接続でき、迅速かつ正確な位置情報を取得できます。センサーは2つの部分で構成されており、センサーのコア電子部品と、薄いワイヤーで接続された外部アンテナがあります。このアンテナは衛星からの電波を受信します。
+使用するセンサーは [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)です。このセンサーは複数のGPSシステムに接続できるため、高速かつ正確に位置を特定できます。センサーは2つの部分で構成されています。センサーの中核となる電子回路と、衛星からの電波を受信するため、細いワイヤーで接続された外部アンテナです。
 
-このセンサーはUARTセンサーであり、UARTを介してGPSデータを送信します。
+これはUARTセンサーなので、GPSデータをUART経由で送信します。
 
 ## GPSセンサーを接続する
 
@@ -20,41 +20,41 @@ GPSセンサーを接続します。
 
 ![Grove GPSセンサー](../../../../../translated_images/ja/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Groveケーブルの片方の端をGPSセンサーのソケットに差し込みます。ケーブルは一方向にしか差し込めません。
+1. Groveケーブルの一方の端をGPSセンサーのソケットに差し込みます。向きは一方向にしか入りません。
 
-1. Raspberry Piの電源を切った状態で、Groveケーブルのもう片方の端を、Piに取り付けられたGrove Base Hatの**UART**と記されたUARTソケットに接続します。このソケットはSDカードスロットに近い側の中央列にあり、USBポートやイーサネットソケットの反対側に位置しています。
+1. Raspberry Piの電源を切った状態で、Groveケーブルのもう一方の端を、次の表示があるUARTソケットに接続します： **UART** Piに取り付けたGrove Base hat上のソケットです。このソケットは中央の列にあり、SDカードスロットに近い側、USBポートやイーサネットソケットとは反対側にあります。
 
     ![UARTソケットに接続されたGrove GPSセンサー](../../../../../translated_images/ja/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. GPSセンサーを配置し、接続されたアンテナが空を見渡せる位置に置きます。理想的には窓の近くや屋外に置くと良いです。アンテナに障害物がない方が信号を受信しやすくなります。
+1. 取り付けたアンテナが空を見通せるようにGPSセンサーを配置します。できれば、開いた窓のそばか屋外に設置してください。アンテナの前に障害物がないほうが、より明瞭な信号を受信できます。
 
 ## GPSセンサーをプログラムする
 
-Raspberry Piをプログラムして、接続されたGPSセンサーを使用できるようにします。
+これで、Raspberry Piから接続したGPSセンサーを使えるようプログラムできます。
 
 ### タスク - GPSセンサーをプログラムする
 
 デバイスをプログラムします。
 
-1. Piの電源を入れ、起動を待ちます。
+1. Piの電源を入れ、起動するまで待ちます
 
-1. GPSセンサーには2つのLEDがあります。青いLEDはデータが送信されると点滅し、緑のLEDは衛星からデータを受信すると毎秒点滅します。Piの電源を入れた際に青いLEDが点滅していることを確認してください。数分後に緑のLEDが点滅します。点滅しない場合はアンテナの位置を調整する必要があるかもしれません。
+1. GPSセンサーには2つのLEDがあります。データの送信時に点滅する青色のLEDと、衛星からデータを受信しているときに毎秒点滅する緑色のLEDです。Piの電源を入れたときに、青色のLEDが点滅していることを確認してください。数分後に緑色のLEDが点滅します。点滅しない場合は、アンテナの位置を変えてみてください。
 
-1. VS Codeを起動します。Pi上で直接起動するか、Remote SSH拡張機能を使用して接続します。
+1. Pi上で直接、またはRemote SSH拡張機能を使って接続し、VS Codeを起動します。
 
-    > ⚠️ 必要に応じて、[レッスン1でのVS Codeのセットアップと起動手順](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md)を参照してください。
+    > ⚠️ 必要に応じて、 [レッスン1のVS Codeのセットアップと起動手順を参照してください](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Bluetoothをサポートする新しいバージョンのRaspberry Piでは、Bluetoothに使用されるシリアルポートとGrove UARTポートに使用されるシリアルポートが競合します。この問題を解決するには、以下の手順を実行してください：
+1. Bluetoothに対応する新しいバージョンのRaspberry Piでは、Bluetooth用のシリアルポートとGrove UARTポート用のシリアルポートが競合します。これを解決するには、次の手順を実行します：
 
-    1. VS Codeのターミナルから、以下のコマンドを使用して`nano`という組み込みのターミナルテキストエディタで`/boot/config.txt`ファイルを編集します：
+    1. VS Codeのターミナルから、 `/boot/config.txt` ファイルを `nano`を使って編集します。これは組み込みのターミナル用テキストエディターです。次のコマンドを実行してください：
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > このファイルは`sudo`権限（管理者権限）で編集する必要があるため、VS Codeでは編集できません。VS Codeはこの権限で実行されません。
+        > このファイルは、 `sudo` 権限で編集する必要があるため、VS Codeでは編集できません。VS Codeはこの権限で実行されません。
 
-    1. カーソルキーを使用してファイルの末尾に移動し、以下のコードをコピーして末尾に貼り付けます：
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,53 +62,53 @@ Raspberry Piをプログラムして、接続されたGPSセンサーを使用�
         enable_uart=1
         ```
 
-        通常のキーボードショートカットを使用して貼り付けます（Windows、Linux、Raspberry Pi OSでは`Ctrl+v`、macOSでは`Cmd+v`）。
+        お使いのデバイスで通常使用するキーボードショートカットを使って貼り付けできます (`Ctrl+v` （Windows、Linux、Raspberry Pi OSでは `Cmd+v` 、macOSでは).
 
-    1. `Ctrl+x`を押してファイルを保存し、nanoを終了します。変更したバッファを保存するか尋ねられたら`y`を押し、`enter`を押して`/boot/config.txt`を上書きすることを確認します。
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > 間違えた場合は保存せずに終了し、これらの手順を繰り返してください。
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. 以下のコマンドを使用して`/boot/cmdline.txt`ファイルをnanoで編集します：
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. このファイルにはスペースで区切られたキー/値ペアがいくつか含まれています。キー`console`に関連するキー/値ペアを削除してください。それらは以下のように見える可能性があります：
+    1. このファイルには、スペースで区切られた複数の/と/の組があります。キー `console`に対応するキーと値の組をすべて削除してください。おそらく次のようになっています：
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        カーソルキーを使用してこれらのエントリに移動し、通常の`del`または`backspace`キーを使用して削除します。
+        カーソルキーでこれらの項目に移動し、通常の `del` または `backspace` キーで削除できます。
 
-        例えば、元のファイルが以下のようになっている場合：
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        新しいバージョンは以下のようになります：
+        変更後の内容は次のようになります：
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. 上記の手順に従ってこのファイルを保存し、nanoを終了します。
+    1. 上記の手順に従って、このファイルを保存してnanoを終了します
 
-    1. Piを再起動し、再起動後にVS Codeに再接続します。
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. ターミナルから、`pi`ユーザーのホームディレクトリに`gps-sensor`という新しいフォルダを作成します。このフォルダ内に`app.py`というファイルを作成します。
+1. ターミナルから、 `pi` ユーザーのホームディレクトリ内にある `gps-sensor`という名前のフォルダーを作成します。このフォルダー内に、という名前のファイルを作成します `app.py`.
 
-1. このフォルダをVS Codeで開きます。
+1. このフォルダーをVS Codeで開きます
 
-1. GPSモジュールはUARTデータをシリアルポート経由で送信します。Pythonコードからシリアルポートと通信するために`pyserial` Pipパッケージをインストールします：
+1. GPSモジュールはUARTデータをシリアルポート経由で送信します。Pythonコードからシリアルポートと通信するには、 `pyserial` というPipパッケージをインストールします：
 
     ```sh
     pip3 install pyserial
     ```
 
-1. 以下のコードを`app.py`ファイルに追加します：
+1. 次のコードを `app.py` ファイルに追加します：
 
     ```python
     import time
@@ -131,15 +131,15 @@ Raspberry Piをプログラムして、接続されたGPSセンサーを使用�
         time.sleep(1)
     ```
 
-    このコードは`pyserial` Pipパッケージから`serial`モジュールをインポートします。その後、Grove Pi Base HatがUARTポートに使用するシリアルポートのアドレスである`/dev/ttyAMA0`に接続します。そして、このシリアル接続から既存のデータをクリアします。
+    このコードは `serial` モジュールを `pyserial` Pipパッケージからインポートします。次に `/dev/ttyAMA0` シリアルポートに接続します。これは、Grove Pi Base HatがUARTポートに使用するシリアルポートのアドレスです。その後、このシリアル接続に残っているデータをすべて消去します。
 
-    次に、`print_gps_data`という関数が定義され、渡された行をコンソールに出力します。
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    その後、コードは永遠にループし、各ループでシリアルポートから可能な限り多くのテキスト行を読み取ります。そして、各行に対して`print_gps_data`関数を呼び出します。
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    すべてのデータが読み取られた後、ループは1秒間スリープし、再度試行します。
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. このコードを実行します。GPSセンサーからの生の出力が以下のように表示されます：
+1. このコードを実行します。次のようなGPSセンサーからの生データが表示されます：
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Raspberry Piをプログラムして、接続されたGPSセンサーを使用�
     $BDGSV,1,1,00*68
     ```
 
-    > コードを停止して再起動する際に以下のエラーが発生した場合、`try - except`ブロックをwhileループに追加してください。
+    > コードを停止して再起動するときに次のいずれかのエラーが発生した場合は、 `try - except` ブロックをwhileループに追加してください。
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,9 +174,13 @@ Raspberry Piをプログラムして、接続されたGPSセンサーを使用�
     time.sleep(1)
     ```
 
-> 💁 このコードは[code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi)フォルダにあります。
+> このコードは [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) フォルダーにあります。
 
-😀 GPSセンサーのプログラムが成功しました！
+😀 GPSセンサープログラムは正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

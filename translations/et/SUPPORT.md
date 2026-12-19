@@ -1,16 +1,18 @@
 # Tugi
 
-## Kuidas esitada probleeme ja saada abi  
+## Kuidas probleemidest teatada ja abi saada  
 
-Selle projekti jaoks kasutatakse GitHub Issues, et jälgida vigu ja funktsioonisoove. Enne uue probleemi esitamist otsige olemasolevate probleemide hulgast, et vältida duplikaate. Uue probleemi korral esitage oma viga või funktsioonisoov uue probleemina.
+See projekt kasutab vigade ja funktsioonitaotluste jälgimiseks GitHub Issuesit. Enne uue probleemi esitamist otsige olemasolevate probleemide seast, et vältida duplikaate. Uue probleemi korral esitage veateade või funktsioonitaotlus uue probleemina.
 
-Abi ja küsimuste korral selle projekti kasutamise kohta võtke meiega ühendust, tõstes esile probleemi selles repos.
+Abi ja küsimuste korral selle projekti kasutamise kohta võtke meiega ühendust, esitades selles repositooriumis probleemi.
 
 ## Microsofti tugipoliitika  
 
-Selle **PROJEKTI või TOOTE** tugi on piiratud ülaltoodud ressurssidega.
+Selle **PROJEKTI või TOOTE** tugi piirdub eespool loetletud ressurssidega.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

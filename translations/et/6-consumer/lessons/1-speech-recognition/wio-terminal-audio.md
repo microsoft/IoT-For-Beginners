@@ -1,24 +1,24 @@
-# Heli salvestamine - Wio Terminal
+# Heli jäädvustamine – Wio Terminal
 
-Selles õppetüki osas kirjutad koodi, et salvestada heli oma Wio Terminaliga. Heli salvestamist juhitakse ühe Wio Terminali ülemise nupu abil.
+Selles õppetunni osas kirjutad koodi heli jäädvustamiseks Wio Terminalis. Heli jäädvustamist juhitakse ühe Wio Terminali ülaosas oleva nupuga.
 
-## Programmeeri seade heli salvestamiseks
+## Seadme programmeerimine heli jäädvustamiseks
 
-Heli saab mikrofonist salvestada C++ koodi abil. Wio Terminalil on ainult 192KB RAM-i, mis ei ole piisav rohkem kui paari sekundi heli salvestamiseks. Sellel on aga 4MB välkmälu, mida saab selle asemel kasutada, salvestades heli välkmällu.
+Heli saab mikrofonist jäädvustada C++-koodi abil. Wio Terminalil on ainult 192 KB RAM-i, millest ei piisa rohkem kui paari sekundi heli jäädvustamiseks. Sellel on ka 4 MB välkmälu, mida saab selle asemel kasutada, salvestades jäädvustatud heli välkmällu.
 
-Sisseehitatud mikrofon salvestab analoogsignaali, mis muundatakse digitaalseks signaaliks, mida Wio Terminal saab kasutada. Heli salvestamisel tuleb andmed salvestada õigel ajal - näiteks 16 kHz heli salvestamiseks tuleb heli salvestada täpselt 16 000 korda sekundis, võrdsete intervallidega iga proovi vahel. Selle asemel, et lasta oma koodil seda teha, saad kasutada otsemälujuurdepääsu kontrollerit (DMAC). See on vooluring, mis suudab signaali kuskilt kinni püüda ja kirjutada mällu, ilma et see katkestaks protsessoril töötavat koodi.
+Sisseehitatud mikrofon jäädvustab analoogsignaali, mis teisendatakse digitaalsignaaliks, mida Wio Terminal saab kasutada. Heli jäädvustamisel tuleb andmed salvestada õigel ajal – näiteks 16 kHz heli jäädvustamiseks tuleb heli salvestada täpselt 16 000 korda sekundis, nii et iga näidu vahele jääks võrdne ajavahemik. Selle asemel et lasta seda teha oma koodil, saad kasutada otsest mälupöörduse kontrollerit (DMAC). See on vooluahel, mis saab jäädvustada signaali kusagilt ja kirjutada selle mällu, katkestamata protsessoris töötava koodi täitmist.
 
-✅ Loe rohkem DMA kohta [Wikipedia otsemälujuurdepääsu lehelt](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Loe DMA kohta lisaks [Wikipedia otsese mälupöörduse lehelt](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Heli mikrofonist läheb ADC-sse ja seejärel DMAC-i. See kirjutab ühte puhvrit. Kui see puhver on täis, töödeldakse seda ja DMAC kirjutab teise puhvri](../../../../../translated_images/et/dmac-adc-buffers.4509aee49145c90b.webp)
+![Mikrofonist tulev heli suunatakse ADC-sse ja seejärel DMAC-i. Andmed kirjutatakse ühte puhvrisse. Kui puhver saab täis, töödeldakse seda ja DMAC kirjutab andmed teise puhvrisse](../../../../../translated_images/et/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC suudab salvestada heli ADC-st kindlate intervallidega, näiteks 16 000 korda sekundis 16 kHz heli jaoks. See saab kirjutada need salvestatud andmed eelnevalt eraldatud mälupuhvrisse ja kui see on täis, teeb see andmed koodile kättesaadavaks töötlemiseks. Selle mälu kasutamine võib heli salvestamist edasi lükata, kuid saad seadistada mitu puhvrit. DMAC kirjutab puhvrit 1, siis kui see on täis, teavitab see sinu koodi puhvri 1 töötlemiseks, samal ajal kui DMAC kirjutab puhvrit 2. Kui puhver 2 on täis, teavitab see sinu koodi ja läheb tagasi puhvri 1 kirjutamisele. Nii kaua, kui töötled iga puhvrit kiiremini, kui kulub ühe täitmiseks, ei kaota sa andmeid.
+DMAC saab ADC-st heli fikseeritud ajavahemike järel jäädvustada, näiteks 16 kHz heli puhul 16 000 korda sekundis. Jäädvustatud andmed saab kirjutada eelnevalt eraldatud mälupuhvrisse. Kui puhver saab täis, tehakse see sinu koodile töötlemiseks kättesaadavaks. Selle mälu kasutamine võib heli jäädvustamist aeglustada, kuid saad seadistada mitu puhvrit. DMAC kirjutab puhvrisse 1 ja kui see täis saab, annab sinu koodile teada, et puhver 1 tuleb läbi töödelda, samal ajal kui DMAC kirjutab puhvrisse 2. Kui puhver 2 saab täis, annab see sinu koodile teada ja alustab uuesti puhvrisse 1 kirjutamist. Nii ei lähe andmed kaotsi, kui töötled iga puhvri läbi kiiremini, kui selle täitmine aega võtab.
 
-Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tuleb kirjutada määratud aadressidele, täpsustades, kuhu ja kui palju kirjutada, sarnaselt baitide massiivi värskendamisele mälus. Välkmälul on granulaarsus, mis tähendab, et kustutamis- ja kirjutamistoimingud sõltuvad mitte ainult kindlast suurusest, vaid ka selle suurusega joondamisest. Näiteks kui granulaarsus on 4096 baiti ja sa taotled kustutamist aadressil 4200, võib see kustutada kõik andmed aadresside 4096 kuni 8192 vahel. See tähendab, et kui kirjutad helisalvestuse andmeid välkmällu, peab see olema õige suurusega tükkidena.
+Kui puhver on täis saanud, saab selle andmed välkmällu kirjutada. Välkmällu kirjutamisel tuleb kasutada kindlaksmääratud aadresse, täpsustades, kuhu ja kui palju andmeid kirjutada, sarnaselt mälus olevate baitide massiivi uuendamisele. Välkmällul on kindel detailsusaste, mis tähendab, et kustutamis- ja kirjutamistoimingud peavad olema etteantud suurusega ning selle suurusega joondatud. Näiteks kui detailsusaste on 4096 baiti ja taotled kustutamist aadressil 4200, võidakse kustutada kõik andmed aadresside 4096–8192 vahel. See tähendab, et heliandmed tuleb välkmällu kirjutada õige suurusega tükkidena.
 
-### Ülesanne - konfigureeri välkmälu
+### Ülesanne – välkmälu seadistamine
 
-1. Loo uus Wio Terminali projekt, kasutades PlatformIO-d. Nimeta see projekt `smart-timer`. Lisa kood `setup` funktsiooni, et konfigureerida seeriaport.
+1. Loo PlatformIO abil täiesti uus Wio Terminali projekt. Pane projektile nimeks `smart-timer`. Lisa kood `setup` funktsiooni, et seadistada jadaport.
 
 1. Lisa järgmised teegisõltuvused `platformio.ini` faili, et saada juurdepääs välkmälule:
 
@@ -28,16 +28,16 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Ava `main.cpp` fail ja lisa järgmine include-direktiiv välkmälu teegi jaoks faili algusesse:
+1. Ava `main.cpp` fail ja lisa faili algusesse välkmälu teegi järgmine include-direktiiv:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD tähistab Serial Flash Universal Driver-it, mis on loodud töötama kõigi välkmälu kiipidega.
+    > 🎓 SFUD on lühend sõnadest Serial Flash Universal Driver. See on teek, mis on loodud töötama kõigi välkmälukiipidega
 
-1. Lisa `setup` funktsiooni järgmine kood, et seadistada välkmälu teek:
+1. Lisa `setup` funktsiooni järgmine kood, et välkmälu teek seadistada:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    See tsükkel töötab seni, kuni SFUD teek on initsialiseeritud, seejärel lülitatakse sisse kiire lugemine. Sisseehitatud välkmälu saab kasutada Queued Serial Peripheral Interface (QSPI) abil, mis on teatud tüüpi SPI kontroller, mis võimaldab pidevat juurdepääsu järjekorra kaudu minimaalse protsessori kasutusega. See muudab välkmälu lugemise ja kirjutamise kiiremaks.
+    See tsükkel kordub, kuni SFUD teek on lähtestatud, ja seejärel lülitab sisse kiirlugemise. Sisseehitatud välkmälule pääseb ligi jadaliidese järjekorra kaudu (QSPI), SPI-kontrolleri tüüp, mis võimaldab järjekorra kaudu pidevat juurdepääsu, kasutades protsessorit minimaalselt. See kiirendab välkmälu lugemist ja kirjutamist.
 
-1. Loo uus fail `src` kausta nimega `flash_writer.h`.
+1. Loo uus fail kausta `src` nimega `flash_writer.h`.
 
-1. Lisa faili algusesse järgmine:
+1. Lisa selle faili algusesse järgmine kood:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     #include <sfud.h>
     ```
 
-    See sisaldab vajalikke päisefaile, sealhulgas SFUD teegi päisefaili, et suhelda välkmäluga.
+    See kaasab mõned vajalikud päisefailid, sealhulgas SFUD teegi päisefaili välkmäluga suhtlemiseks
 
-1. Defineeri selles uues päisefailis klass nimega `FlashWriter`:
+1. Määra selles uues päisefailis klass nimega `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     };
     ```
 
-1. Lisa `private` sektsiooni järgmine kood:
+1. Lisa `private` jaotisesse järgmine kood:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     const sfud_flash *_flash;
     ```
 
-    See määratleb mõned väljad puhvri jaoks, mida kasutatakse andmete salvestamiseks enne nende kirjutamist välkmällu. Seal on baitide massiiv `_sfudBuffer`, kuhu andmeid kirjutatakse, ja kui see on täis, kirjutatakse andmed välkmällu. Väli `_sfudBufferPos` salvestab praeguse asukoha, kuhu sellesse puhvrit kirjutada, ja `_sfudBufferWritePos` salvestab asukoha välkmälus, kuhu kirjutada. `_flash` on osuti välkmälule, kuhu kirjutada - mõnel mikrokontrolleril on mitu välkmälu kiipi.
+    See määratleb mõned väljad puhvrile, mida kasutatakse andmete salvestamiseks enne nende välkmällu kirjutamist. Andmebaitide massiiv `_sfudBuffer`on koht, kuhu andmed kirjutatakse. Kui see saab täis, kirjutatakse andmed välkmällu. Väli `_sfudBufferPos` salvestab praeguse kirjutamiskoha selles puhvris ja `_sfudBufferWritePos` salvestab välkmälus asukoha, kuhu kirjutada. `_flash` on osuti välkmälule, kuhu kirjutada – mõnel mikrokontrolleril on mitu välkmälukiipi.
 
-1. Lisa järgmine meetod `public` sektsiooni, et seda klassi initsialiseerida:
+1. Lisa klassi `public` jaotisesse järgmine meetod selle lähtestamiseks:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    See konfigureerib Wio Terminali välkmälu kirjutamiseks ja seadistab puhvri vastavalt välkmälu granulaarsusele. See on `init` meetodis, mitte konstruktoris, kuna see tuleb kutsuda pärast välkmälu seadistamist `setup` funktsioonis.
+    See seadistab Wio Terminali välkmälu kirjutamiseks ning määrab puhvrid välkmälu detailsusastme järgi. See toimub `init` meetodis, mitte konstruktoris, kuna see tuleb välja kutsuda pärast välkmälu seadistamist `setup` funktsioonis.
 
-1. Lisa järgmine kood `public` sektsiooni:
+1. Lisa järgmine kood `public` jaotisesse:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    See kood määratleb meetodid baitide kirjutamiseks välkmälu süsteemi. See töötab, kirjutades mälupuhvrisse, mis on välkmälu jaoks õige suurusega, ja kui see on täis, kirjutatakse see välkmällu, kustutades kõik olemasolevad andmed selles asukohas. Samuti on olemas meetod `flushSfudBuffer`, et kirjutada mittetäielik puhver, kuna salvestatud andmed ei ole täpselt granulaarsuse kordne, nii et andmete lõpposa tuleb kirjutada.
+    See kood määratleb meetodid baitide kirjutamiseks välkmälusüsteemi. Andmed kirjutatakse kõigepealt õigesse mõõtu mälupuhvrisse ja kui see saab täis, kirjutatakse selle sisu välkmällu, kustutades samas asukohas olevad varasemad andmed. Lisaks on olemas meetod `flushSfudBuffer` osalise puhvri kirjutamiseks, sest jäädvustatud andmete maht ei ole välkmälu detailsusastme täiskordne ja seetõttu tuleb andmete lõpuosa samuti kirjutada.
 
-    > 💁 Andmete lõpposa kirjutab täiendavaid soovimatuid andmeid, kuid see on okei, kuna loetakse ainult vajalikke andmeid.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Ülesanne - heli salvestamise seadistamine
+### Ülesanne – heli jäädvustamise seadistamine
 
-1. Loo uus fail `src` kausta nimega `config.h`.
+1. Loo uus fail kausta `src` nimega `config.h`.
 
-1. Lisa faili algusesse järgmine:
+1. Lisa selle faili algusesse järgmine kood:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     #define ADC_BUF_LEN 1600
     ```
 
-    See kood määratleb mõned konstandid heli salvestamiseks.
+    See kood määrab mõned heli jäädvustamiseks vajalikud konstandid.
 
-    | Konstandid            | Väärtus | Kirjeldus |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Heli näidissagedus. 16 000 on 16 kHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Salvestatava heli pikkus. See on seatud 4 sekundile. Pikema heli salvestamiseks suurenda seda väärtust. |
-    | SAMPLES               | 64000  | Salvestatavate helinäidiste koguarv. Määratud näidissagedus * sekundite arv |
-    | BUFFER_SIZE           | 128044 | Heli puhvri suurus salvestamiseks. Heli salvestatakse WAV-failina, mis on 44 baiti päist ja 128 000 baiti helidatat (iga näidis on 2 baiti) |
-    | ADC_BUF_LEN           | 1600   | Puhvrite suurus, mida kasutatakse heli salvestamiseks DMAC-iga |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Kui leiad, et 4 sekundit on taimeri taotlemiseks liiga lühike, saad suurendada väärtust `SAMPLE_LENGTH_SECONDS` ja kõik teised väärtused arvutatakse ümber.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Loo uus fail `src` kausta nimega `mic.h`.
+1. Loo uus fail kausta `src` nimega `mic.h`.
 
-1. Lisa faili algusesse järgmine:
+1. Lisa selle faili algusesse järgmine kood:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     #include "flash_writer.h"
     ```
 
-    See sisaldab vajalikke päisefaile, sealhulgas `config.h` ja `FlashWriter` päisefaile.
+    See kaasab mõned vajalikud päisefailid, sealhulgas `config.h` ja `FlashWriter` päisefailid.
 
-1. Lisa järgmine, et defineerida `Mic` klass, mis suudab mikrofonist salvestada:
+1. Lisa järgmine kood, et määratleda `Mic` klass, mis saab mikrofonist heli jäädvustada:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     Mic mic;
     ```
 
-    Sellel klassil on praegu ainult paar välja, et jälgida, kas salvestamine on alanud ja kas salvestus on valmis kasutamiseks. Kui DMAC on seadistatud, kirjutab see pidevalt mälupuhvritesse, seega `_isRecording` lipp määrab, kas neid tuleks töödelda või ignoreerida. `_isRecordingReady` lipp seatakse, kui vajalikud 4 sekundit heli on salvestatud. Väli `_writer` kasutatakse helisalvestuse andmete salvestamiseks välkmällu.
+    Praegu on selles klassis ainult paar välja, mis jälgivad, kas salvestamine on alanud ja kas salvestis on kasutamiseks valmis. Kui DMAC on seadistatud, kirjutab see pidevalt andmeid mälupuhvritesse, seega `_isRecording` lipp määrab, kas neid tuleb töödelda või eirata. `_isRecordingReady` lipp seatakse siis, kui vajalikud 4 sekundit heli on jäädvustatud. `_writer` välja kasutatakse heliandmete välkmällu salvestamiseks.
 
-    Seejärel deklareeritakse globaalne muutuja `Mic` klassi eksemplari jaoks.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Lisa järgmine kood `private` sektsiooni `Mic` klassis:
+1. Lisa järgmine kood `private` jaotisesse `Mic` klassis:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    See kood määratleb meetodi `configureDmaAdc`, mis konfigureerib DMAC-i, ühendades selle ADC-ga ja seades selle täitma kahte erinevat vahelduvat puhvrit, `_adc_buf_0` ja `_adc_buf_1`.
+    See kood määratleb `configureDmaAdc` meetodi, mis seadistab DMAC-i, ühendab selle ADC-ga ja paneb selle täitma kahte vaheldumisi kasutatavat puhvrit: `_adc_buf_0` ja `_adc_buf_0`.
 
-    > 💁 Üks mikrokontrolleri arenduse puudusi on riistvaraga suhtlemiseks vajaliku koodi keerukus, kuna sinu kood töötab väga madalal tasemel, suheldes otse riistvaraga. See kood on keerulisem kui see, mida kirjutaksid üheplaadiarvuti või lauaarvuti jaoks, kuna puudub operatsioonisüsteem, mis aitaks. Siiski on saadaval mõned teegid, mis võivad seda lihtsustada, kuid keerukus jääb.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Lisa selle koodi alla järgmine:
+1. Lisa selle alla järgmine kood:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    See kood määratleb WAV-päise struktuurina, mis võtab 44 baiti mälu. See kirjutab sinna üksikasjad helifaili sageduse, suuruse ja kanalite arvu kohta. See päis kirjutatakse seejärel välkmällu.
+    See kood määratleb WAV-päise struktuurina, mis võtab mälus enda alla 44 baiti. Sinna kirjutatakse teave helifaili sageduse, suuruse ja kanalite arvu kohta. See päis kirjutatakse seejärel välkmällu
 
-1. Selle koodi alla lisa järgmine, et deklareerida meetod, mida kutsutakse, kui helipuhvrid on töötlemiseks valmis:
+1. Lisa selle koodi alla järgmine kood, et deklareerida meetod, mida kutsutakse välja siis, kui helipuhvrid on töötlemiseks valmis:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    Helipuhvrid on 16-bitiste täisarvude massiivid, mis sisaldavad ADC-st saadud heli. ADC tagastab 12-bitised allkirjastamata väärtused (0-1023), seega tuleb need teisendada 16-bitisteks allkirjastatud väärtusteks ja seejärel teisendada kaheks baitiks, et neid saaks salvestada toorandmetena.
+    Helipuhvrid on 16-bitiste täisarvude massiivid, mis sisaldavad ADC-st saadud heli. ADC tagastab 12-bitiseid märgita väärtusi (0-1023), seega tuleb need teisendada 16-bitisteks märgiga väärtusteks ja seejärel kaheks baidiks, et neid toorandmetena salvestada.
 
-    Need baidid kirjutatakse välkmälu puhvritesse. Kirjutamine algab indeksist 44 - see on nihe 44 baidist, mis kirjutati WAV-faili päisena. Kui kõik vajalikud helipikkuse andmed on salvestatud, kirjutatakse ülejäänud andmed välkmällu.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Lisa `Mic` klassi `public` sektsiooni järgmine kood:
+1. Lisa `public` klassi `Mic` jaotisesse järgmine kood:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    See kood kutsutakse DMAC-i poolt, et öelda sinu koodile puhvrite töötlemiseks. See kontrollib, kas on andmeid töötlemiseks, ja kutsub `audioCallback` meetodit vastava puhvri jaoks.
+    DMAC kutsub selle koodi välja, et anda sinu koodile teada, et puhvreid tuleb töödelda. See kontrollib, kas töötlemist vajavad andmed on olemas, ja kutsub välja meetodi `audioCallback` koos vastava puhvriga.
 
-1. Klassi väliselt, pärast `Mic mic;` deklaratsiooni, lisa järgmine kood:
+1. Lisa väljaspool klassi, pärast deklaratsiooni `Mic mic;` järgmine kood:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    `DMAC_1_Handler` kutsutakse DMAC-i poolt, kui puhvrite töötlemiseks on valmis. See funktsioon leitakse nime järgi, seega peab see lihtsalt olemas olema, et seda saaks kutsuda.
+    DMAC kutsub välja `DMAC_1_Handler` siis, kui puhvrid on töötlemiseks valmis. See funktsioon leitakse nime järgi, nii et selle väljakutsumiseks peab see lihtsalt olemas olema.
 
-1. Lisa järgmised kaks meetodit `Mic` klassi `public` sektsiooni:
+1. Lisa järgmised kaks meetodit `public` klassi `Mic` jaotisesse:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    `init` meetod sisaldab koodi `Mic` klassi initsialiseerimiseks. See meetod seab mikrofoni pinni jaoks õige pinge, seadistab välkmälu kirjutaja, kirjutab WAV-faili päise ja konfigureerib DMAC-i. `reset` meetod lähtestab välkmälu ja kirjutab päise uuesti pärast seda, kui heli on salvestatud ja kasutatud.
+    Meetod `init` sisaldab koodi `Mic` klassi lähtestamiseks. See meetod seab mikrofoni viigule õige pinge, seadistab välkmälu kirjutaja, kirjutab WAV-faili päise ja seadistab DMAC-i. Meetod `reset` lähtestab välkmälu ja kirjutab päise uuesti pärast heli jäädvustamist ja kasutamist.
 
-### Ülesanne - heli salvestamine
+### Ülesanne – heli jäädvustamine
 
-1. Lisa `main.cpp` faili include-direktiiv `mic.h` päisefaili jaoks:
+1. Lisa faili `main.cpp` include-direktiiv `mic.h` päisefaili jaoks:
 
     ```cpp
     #include "mic.h"
     ```
 
-1. Lisa `setup` funktsiooni C-nupu initsialiseerimine. Heli salvestamine algab, kui seda nuppu vajutatakse, ja kestab 4 sekundit:
+1. Funktsioonis `setup` lähtesta C-nupp. Heli jäädvustamine algab selle nupu vajutamisel ja kestab 4 sekundit:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Lisa selle alla mikrofoni initsialiseerimine, seejärel prindi konsoolile teade, et heli on valmis salvestamiseks:
+1. Lähtesta selle all mikrofon ja väljasta seejärel konsooli teade, et heli on jäädvustamiseks valmis:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     Serial.println("Ready.");
     ```
 
-1. Lisa `loop` funktsiooni kohale funktsiooni deklaratsioon salvestatud heli töötlemiseks. Praegu see ei tee midagi, kuid hiljem selles õppetükis saadab see kõne teksti teisendamiseks:
+1. Määra funktsiooni `loop` kohale jäädvustatud heli töötlemiseks funktsioon. Praegu ei tee see midagi, kuid hiljem selles õppetunnis saadetakse selle abil kõne tekstiks teisendamiseks:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-1. Lisa järgmine kood `loop` funktsiooni:
+1. Lisa funktsiooni `loop` järgmine kood:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     }
     ```
 
-    See kood kontrollib C-nuppu ja kui see on vajutatud ning salvestamine pole veel alanud, siis seatakse `Mic` klassi `_isRecording` väli väärtusele true. See põhjustab `Mic` klassi `audioCallback` meetodi salvestama heli, kuni 4 sekundit on salvestatud. Kui 4 sekundit heli on salvestatud, seatakse `_isRecording` väli väärtusele false ja `_isRecordingReady` väli väärtusele true. Seda kontrollitakse seejärel `loop` funktsioonis ja kui see on true, kutsutakse `processAudio` funktsiooni, seejärel lähtestatakse `mic` klass.
+    See kood kontrollib C-nuppu. Kui nuppu vajutatakse ja salvestamine pole alanud, seatakse klassi `_isRecording` väli `Mic` väärtuseks true. Selle tulemusel salvestab klassi `audioCallback` meetod `Mic` heli, kuni 4 sekundit on jäädvustatud. Kui 4 sekundit heli on jäädvustatud, seatakse väli `_isRecording` väärtuseks false ja väli `_isRecordingReady` väärtuseks true. Seejärel kontrollitakse seda funktsioonis `loop` ja kui see on true, kutsutakse välja funktsioon `processAudio` , misjärel lähtestatakse mikrofoni klass.
 
-1. Koosta see kood, laadi see oma Wio Terminali ja testi seda seeriamonitori kaudu. Vajuta C-nuppu (vasakpoolne nupp, mis on kõige lähemal toitelülitile) ja räägi. Salvestatakse 4 sekundit heli.
+1. Koosta see kood, laadi see oma Wio Terminali üles ja katseta seda jadapordi monitori kaudu. Vajuta C-nuppu (vasakul pool olevat nuppu, toitelülitile kõige lähemal)ja räägi. Jäädvustatakse 4 sekundit heli.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -531,11 +531,13 @@ Kui iga puhver on salvestatud, saab selle kirjutada välkmällu. Välkmälu tule
     Finished recording
     ```
 
-> 💁 Selle koodi leiad kaustast [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
+> 💁 Selle koodi leiad [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) kaustast.
 
 😀 Sinu helisalvestusprogramm õnnestus!
 
 ---
 
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tuleneda selle tõlke kasutamisest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,18 @@
-# Unganisha kifaa chako cha IoT na wingu - Wio Terminal
+# Unganisha kifaa chako cha IoT kwenye wingu - Wio Terminal
 
-Katika sehemu hii ya somo, utaunganisha Wio Terminal yako na IoT Hub yako, ili kutuma data za telemetry na kupokea amri.
+Katika sehemu hii ya somo, utaunganisha Wio Terminal yako kwenye IoT Hub yako ili kutuma data za telemetry na kupokea amri.
 
-## Unganisha kifaa chako na IoT Hub
+## Unganisha kifaa chako kwenye IoT Hub
 
-Hatua inayofuata ni kuunganisha kifaa chako na IoT Hub.
+Hatua inayofuata ni kuunganisha kifaa chako kwenye IoT Hub.
 
-### Kazi - unganisha na IoT Hub
+### Kazi - kuunganisha kwenye IoT Hub
 
-1. Fungua mradi wa `soil-moisture-sensor` kwenye VS Code.
+1. Fungua `soil-moisture-sensor` mradi katika VS Code
 
-1. Fungua faili ya `platformio.ini`. Ondoa utegemezi wa maktaba ya `knolleary/PubSubClient`. Hii ilitumika kuunganishwa na broker ya umma ya MQTT, na haihitajiki kuunganishwa na IoT Hub.
+1. Fungua `platformio.ini` faili. Ondoa utegemezi wa `knolleary/PubSubClient` maktaba. Hii ilitumika kuunganisha kwenye wakala wa umma wa MQTT, na haihitajiki ili kuunganisha kwenye IoT Hub.
 
-1. Ongeza utegemezi wa maktaba zifuatazo:
+1. Ongeza vitegemezi vifuatavyo vya maktaba:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,27 +23,27 @@ Hatua inayofuata ni kuunganisha kifaa chako na IoT Hub.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    Maktaba ya `Seeed Arduino RTC` inatoa msimbo wa kuingiliana na saa ya wakati halisi kwenye Wio Terminal, inayotumika kufuatilia muda. Maktaba zilizobaki zinakuruhusu kifaa chako cha IoT kuunganishwa na IoT Hub.
+    Maktaba ya `Seeed Arduino RTC` hutoa msimbo wa kuingiliana na saa ya wakati halisi katika Wio Terminal, inayotumika kufuatilia muda. Maktaba zilizosalia huruhusu kifaa chako cha IoT kuunganishwa kwenye IoT Hub.
 
-1. Ongeza yafuatayo chini ya faili ya `platformio.ini`:
+1. Ongeza yafuatayo mwishoni mwa `platformio.ini` faili:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Hii inaweka bendera ya mkusanyaji inayohitajika wakati wa kukusanya msimbo wa Arduino IoT Hub.
+    Hii huweka alama ya mkusanyaji inayohitajika wakati wa kukusanya msimbo wa Arduino IoT Hub.
 
-1. Fungua faili ya kichwa `config.h`. Ondoa mipangilio yote ya MQTT na ongeza thamani ya kudumu kwa mnyororo wa muunganisho wa kifaa:
+1. Fungua `config.h` faili ya kichwa. Ondoa mipangilio yote ya MQTT na uongeze thamani ifuatayo isiyobadilika ya mfuatano wa muunganisho wa kifaa:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Badilisha `<connection string>` na mnyororo wa muunganisho wa kifaa chako uliyonakili awali.
+    Badilisha `<connection string>` kwa mfuatano wa muunganisho wa kifaa chako uliounakili awali.
 
-1. Muunganisho na IoT Hub hutumia tokeni inayotegemea muda. Hii inamaanisha kifaa cha IoT kinahitaji kujua muda wa sasa. Tofauti na mifumo ya uendeshaji kama Windows, macOS au Linux, microcontrollers hazisawazishi muda wa sasa moja kwa moja kupitia mtandao. Hii inamaanisha unahitaji kuongeza msimbo wa kupata muda wa sasa kutoka kwa [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Baada ya muda kupatikana, unaweza kuhifadhiwa kwenye saa ya wakati halisi kwenye Wio Terminal, kuruhusu muda sahihi kuombwa baadaye, mradi kifaa hakipotezi nguvu. Ongeza faili mpya inayoitwa `ntp.h` na msimbo ufuatao:
+1. Muunganisho wa IoT Hub hutumia tokeni inayotegemea muda. Hii ina maana kwamba kifaa cha IoT kinahitaji kujua saa ya sasa. Tofauti na mifumo ya uendeshaji kama Windows, macOS au Linux, vidhibiti vidogo havisawazishi saa ya sasa kiotomatiki kupitia Intaneti. Hii ina maana kwamba utahitaji kuongeza msimbo wa kupata saa ya sasa kutoka kwa seva ya [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) Mara tu muda unapopatikana, unaweza kuhifadhiwa katika saa ya wakati halisi ya Wio Terminal, ili kuruhusu muda sahihi kuombwa baadaye, mradi kifaa kisipoteze umeme. Ongeza faili mpya inayoitwa `ntp.h` yenye msimbo ufuatao:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Hatua inayofuata ni kuunganisha kifaa chako na IoT Hub.
     }
     ```
 
-    Maelezo ya msimbo huu yako nje ya wigo wa somo hili. Inafafanua kazi inayoitwa `initTime` inayopata muda wa sasa kutoka kwa NTP server na kuutumia kuweka saa kwenye Wio Terminal.
+    Maelezo ya msimbo huu yako nje ya wigo wa somo hili. Unafafanua kitendakazi kinachoitwa `initTime` kinachopata saa ya sasa kutoka kwa seva ya NTP na kuitumia kuweka saa ya Wio Terminal.
 
-1. Fungua faili ya `main.cpp` na ondoa msimbo wote wa MQTT, ikijumuisha faili ya kichwa `PubSubClient.h`, tangazo la kigezo cha `PubSubClient`, mbinu za `reconnectMQTTClient` na `createMQTTClient`, na miito yoyote kwa vigezo na mbinu hizi. Faili hii inapaswa kuwa na msimbo wa kuunganishwa na WiFi, kupata unyevu wa udongo na kuunda hati ya JSON nayo pekee.
+1. Fungua `main.cpp` faili na uondoe msimbo wote wa MQTT, ikijumuisha faili ya kichwa ya `PubSubClient.h` , tamko la kigezo cha `PubSubClient` , `reconnectMQTTClient` na `createMQTTClient` mbinu, pamoja na miito yoyote ya vigezo na mbinu hizi. Faili hii inapaswa kuwa na msimbo wa kuunganisha kwenye WiFi, kupata unyevu wa udongo na kuunda hati ya JSON yenye data hiyo pekee.
 
-1. Ongeza maagizo yafuatayo ya `#include` juu ya faili ya `main.cpp` ili kujumuisha faili za kichwa kwa maktaba za IoT Hub, na kwa kuweka muda:
+1. Ongeza `#include` maelekezo yafuatayo mwanzoni mwa `main.cpp` faili ili kujumuisha faili za kichwa za maktaba za IoT Hub, na za kuweka muda:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ Hatua inayofuata ni kuunganisha kifaa chako na IoT Hub.
     #include "ntp.h"
     ```
 
-1. Ongeza mwito ufuatao mwishoni mwa kazi ya `setup` ili kuweka muda wa sasa:
+1. Ongeza mwito ufuatao mwishoni mwa `setup` kitendakazi ili kuweka saa ya sasa:
 
     ```cpp
     initTime();
     ```
 
-1. Ongeza tangazo la kigezo kifuatacho juu ya faili, chini tu ya maagizo ya kujumuisha:
+1. Ongeza tamko lifuatalo la kigezo mwanzoni mwa faili, mara tu chini ya maelekezo ya include:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Hii inatangaza `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, kigezo cha muunganisho na IoT Hub.
+    Hii hutangaza `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, kishikio cha muunganisho kwenye IoT Hub.
 
-1. Chini ya hii, ongeza msimbo ufuatao:
+1. Chini ya hapa, ongeza msimbo ufuatao:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ Hatua inayofuata ni kuunganisha kifaa chako na IoT Hub.
     }
     ```
 
-    Hii inatangaza kazi ya callback ambayo itaitwa wakati muunganisho na IoT Hub unabadilisha hali, kama kuunganishwa au kukatwa. Hali inatumwa kwenye bandari ya serial.
+    Hii hutangaza kitendakazi cha callback kitakachoitwa hali ya muunganisho kwenye IoT Hub inapobadilika, kama vile kuunganishwa au kukatika. Hali hiyo hutumwa kwenye mlango wa mfululizo.
 
-1. Chini ya hii, ongeza kazi ya kuunganishwa na IoT Hub:
+1. Chini ya hapa, ongeza kitendakazi cha kuunganisha kwenye IoT Hub:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ Hatua inayofuata ni kuunganisha kifaa chako na IoT Hub.
     }
     ```
 
-    Msimbo huu unaanzisha msimbo wa maktaba ya IoT Hub, kisha unaunda muunganisho kwa kutumia mnyororo wa muunganisho kwenye faili ya kichwa ya `config.h`. Muunganisho huu unategemea MQTT. Ikiwa muunganisho unashindwa, hii inatumwa kwenye bandari ya serial - ikiwa utaona hili kwenye matokeo, angalia mnyororo wa muunganisho. Hatimaye callback ya hali ya muunganisho inasanidiwa.
+    Msimbo huu huanzisha msimbo wa maktaba ya IoT Hub, kisha huunda muunganisho kwa kutumia mfuatano wa muunganisho katika faili ya kichwa ya `config.h` . Muunganisho huu hutumia MQTT. Muunganisho ukishindwa, taarifa hiyo hutumwa kwenye mlango wa mfululizo - ukiona hili kwenye matokeo, kagua mfuatano wa muunganisho. Hatimaye, callback ya hali ya muunganisho husanidiwa.
 
-1. Ita kazi hii kwenye kazi ya `setup` chini ya mwito wa `initTime`:
+1. Iite kitendakazi hiki katika `setup` kitendakazi kilicho chini ya mwito wa `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Kama ilivyo kwa mteja wa MQTT, msimbo huu unakimbia kwenye thread moja hivyo unahitaji muda wa kushughulikia ujumbe unaotumwa na hub, na unaotumwa kwa hub. Ongeza yafuatayo juu ya kazi ya `loop` ili kufanya hivi:
+1. Kama ilivyo kwa mteja wa MQTT, msimbo huu huendeshwa kwenye uzi mmoja, kwa hiyo unahitaji muda wa kuchakata ujumbe unaotumwa na hub na unaotumwa kwenye hub. Ongeza yafuatayo mwanzoni mwa `loop` kitendakazi ili kufanya hivyo:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Jenga na pakia msimbo huu. Utaona muunganisho kwenye monitor ya serial:
+1. Tengeneza na upakie msimbo huu. Utaona muunganisho katika kifuatiliaji cha mfululizo:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Hatua inayofuata ni kuunganisha kifaa chako na IoT Hub.
     The device client is connected to iothub
     ```
 
-    Katika matokeo unaweza kuona muda wa NTP ukipatikana, ukifuatiwa na mteja wa kifaa kuunganishwa. Inaweza kuchukua sekunde chache kuunganishwa, hivyo unaweza kuona unyevu wa udongo kwenye matokeo wakati kifaa kinaunganishwa.
+    Katika matokeo unaweza kuona muda wa NTP ukipatikana, kisha mteja wa kifaa akiunganisha. Kuunganisha kunaweza kuchukua sekunde chache, kwa hiyo unaweza kuona unyevu wa udongo katika matokeo wakati kifaa kinaendelea kuunganisha.
 
-    > 💁 Unaweza kubadilisha muda wa UNIX wa NTP kuwa toleo linalosomeka zaidi kwa kutumia tovuti kama [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
-## Tuma telemetry
+## Tuma data za telemetry
 
-Sasa kifaa chako kimeunganishwa, unaweza kutuma telemetry kwa IoT Hub badala ya broker ya MQTT.
+Sasa kwa kuwa kifaa chako kimeunganishwa, unaweza kutuma data za telemetry kwenye IoT Hub badala ya wakala wa MQTT.
 
-### Kazi - tuma telemetry
+### Kazi - kutuma data za telemetry
 
-1. Ongeza kazi ifuatayo juu ya kazi ya `setup`:
+1. Ongeza kitendakazi kifuatacho juu ya `setup` kitendakazi:
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,9 +200,9 @@ Sasa kifaa chako kimeunganishwa, unaweza kutuma telemetry kwa IoT Hub badala ya 
     }
     ```
 
-    Msimbo huu unaunda ujumbe wa IoT Hub kutoka kwa kamba iliyopitishwa kama parameter, unautuma kwa hub, kisha unasafisha kitu cha ujumbe.
+    Msimbo huu huunda ujumbe wa IoT Hub kutoka kwa mfuatano uliopitishwa kama kigezo, kuutuma kwenye hub, kisha kusafisha kipengee cha ujumbe.
 
-1. Ita msimbo huu kwenye kazi ya `loop`, mara tu baada ya mstari ambapo telemetry inatumwa kwenye bandari ya serial:
+1. Iite msimbo huu katika `loop` kitendakazi, mara tu baada ya mstari unaotuma data za telemetry kwenye mlango wa mfululizo:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Sasa kifaa chako kimeunganishwa, unaweza kutuma telemetry kwa IoT Hub badala ya 
 
 ## Shughulikia amri
 
-Kifaa chako kinahitaji kushughulikia amri kutoka kwa msimbo wa seva ili kudhibiti relay. Hii inatumwa kama ombi la moja kwa moja la mbinu.
+Kifaa chako kinahitaji kushughulikia amri kutoka kwa msimbo wa seva ili kudhibiti relay. Amri hii hutumwa kama ombi la mbinu ya moja kwa moja.
 
-## Kazi - shughulikia ombi la moja kwa moja la mbinu
+## Kazi - kushughulikia ombi la mbinu ya moja kwa moja
 
-1. Ongeza msimbo ufuatao kabla ya kazi ya `connectIoTHub`:
+1. Ongeza msimbo ufuatao kabla ya `connectIoTHub` kitendakazi:
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Kifaa chako kinahitaji kushughulikia amri kutoka kwa msimbo wa seva ili kudhibit
     }
     ```
 
-    Msimbo huu unafafanua kazi ya callback ambayo maktaba ya IoT Hub inaweza kuita inapopokea ombi la moja kwa moja la mbinu. Mbinu inayotakiwa inatumwa kwenye parameter ya `method_name`. Kazi hii inachapisha mbinu iliyoitwa kwenye bandari ya serial, kisha inawasha au inazima relay kulingana na jina la mbinu.
+    Msimbo huu hufafanua mbinu ya callback ambayo maktaba ya IoT Hub inaweza kuiita inapopokea ombi la mbinu ya moja kwa moja. Mbinu iliyoombwa hutumwa katika kigezo cha `method_name` . Kitendakazi hiki huchapisha mbinu iliyoitwa kwenye mlango wa mfululizo, kisha huwasha au kuzima relay kulingana na jina la mbinu.
 
-    > 💁 Hii pia inaweza kutekelezwa katika ombi moja la moja kwa moja la mbinu, kwa kupitisha hali inayotakiwa ya relay kwenye payload inayoweza kupitishwa na ombi la mbinu na kupatikana kutoka kwa parameter ya `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Ongeza msimbo ufuatao mwishoni mwa kazi ya `directMethodCallback`:
+1. Ongeza msimbo ufuatao mwishoni mwa `directMethodCallback` kitendakazi:
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Kifaa chako kinahitaji kushughulikia amri kutoka kwa msimbo wa seva ili kudhibit
     return IOTHUB_CLIENT_OK;
     ```
 
-    Maombi ya moja kwa moja ya mbinu yanahitaji majibu, na majibu yako katika sehemu mbili - jibu kama maandishi, na msimbo wa kurudi. Msimbo huu utaunda matokeo kama hati ya JSON ifuatayo:
+    Maombi ya mbinu ya moja kwa moja yanahitaji jibu, na jibu lina sehemu mbili - jibu kama maandishi na msimbo wa kurudisha. Msimbo huu utaunda matokeo kama hati ifuatayo ya JSON:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Kifaa chako kinahitaji kushughulikia amri kutoka kwa msimbo wa seva ili kudhibit
     }
     ```
 
-    Hii kisha inanakiliwa kwenye parameter ya `response`, na ukubwa wa jibu hili unawekwa kwenye parameter ya `response_size`. Msimbo huu kisha unarudisha `IOTHUB_CLIENT_OK` kuonyesha mbinu ilishughulikiwa kwa usahihi.
+    Kisha hii hunakiliwa kwenye kigezo cha `response` , na ukubwa wa jibu hili huwekwa katika kigezo cha `response_size` . Kisha msimbo huu hurejesha `IOTHUB_CLIENT_OK` kuonyesha kuwa mbinu imeshughulikiwa ipasavyo.
 
-1. Unganisha callback kwa kuongeza yafuatayo mwishoni mwa kazi ya `connectIoTHub`:
+1. Unganisha callback kwa kuongeza yafuatayo mwishoni mwa `connectIoTHub` kitendakazi:
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Kazi ya `loop` itaita kazi ya `IoTHubDeviceClient_LL_DoWork` kushughulikia matukio yanayotumwa na IoT Hub. Hii inaitwa kila sekunde 10 kutokana na `delay`, ikimaanisha mbinu za moja kwa moja zinashughulikiwa kila sekunde 10 tu. Ili kufanya hii kuwa bora zaidi, kuchelewesha kwa sekunde 10 kunaweza kutekelezwa kama kuchelewesha kwa muda mfupi zaidi, kwa kuita `IoTHubDeviceClient_LL_DoWork` kila wakati. Ili kufanya hivi, ongeza msimbo ufuatao juu ya kazi ya `loop`:
+1. Kitendakazi cha `loop` kitaita kitendakazi cha `IoTHubDeviceClient_LL_DoWork` ili kuchakata matukio yaliyotumwa na IoT Hub. Hiki huitwa kila baada ya sekunde 10 pekee kwa sababu ya `delay`, kumaanisha kwamba mbinu za moja kwa moja huchakatwa kila baada ya sekunde 10 pekee. Ili kufanya hili liwe na ufanisi zaidi, ucheleweshaji wa sekunde 10 unaweza kugawanywa katika ucheleweshaji mfupi zaidi, huku ukiita `IoTHubDeviceClient_LL_DoWork` kila mara. Ili kufanya hivi, ongeza msimbo ufuatao juu ya `loop` kitendakazi:
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Kifaa chako kinahitaji kushughulikia amri kutoka kwa msimbo wa seva ili kudhibit
     }
     ```
 
-    Msimbo huu utarudia mara kwa mara, ukipiga `IoTHubDeviceClient_LL_DoWork` na kuchelewesha kwa 100ms kila wakati. Itafanya hivi mara nyingi kama inavyohitajika kuchelewesha kwa muda uliotolewa kwenye parameter ya `delay_time`. Hii inamaanisha kifaa kinangoja kwa muda wa juu zaidi wa 100ms kushughulikia maombi ya moja kwa moja ya mbinu.
+    Msimbo huu utarudia mzunguko, ukiita `IoTHubDeviceClient_LL_DoWork` na kuchelewesha kwa milisekunde 100 kila mara. Utafanya hivi mara nyingi inavyohitajika ili kuchelewesha kwa muda uliowekwa katika kigezo cha  `delay_time` . Hii ina maana kwamba kifaa kitasubiri kwa muda usiozidi milisekunde 100 ili kuchakata maombi ya mbinu za moja kwa moja.
 
-1. Katika kazi ya `loop`, ondoa mwito wa `IoTHubDeviceClient_LL_DoWork`, na badilisha mwito wa `delay(10000)` na yafuatayo ili kuita kazi hii mpya:
+1. Katika kitendakazi cha `loop` , ondoa mwito wa `IoTHubDeviceClient_LL_DoWork`, na ubadilishe mwito wa `delay(10000)` kwa yafuatayo ili kuita kitendakazi hiki kipya:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Unaweza kupata msimbo huu katika folda ya [msimbo ya/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) .
 
-😀 Programu yako ya sensor ya unyevu wa udongo imeunganishwa na IoT Hub yako!
+😀 Programu yako ya kitambuzi cha unyevu wa udongo imeunganishwa kwenye IoT Hub yako!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

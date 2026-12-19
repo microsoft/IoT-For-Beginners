@@ -1,113 +1,113 @@
-# Poe asukohaandmed
+# Asukohaandmete salvestamine
 
-![Selle õppetunni visandmärkmete ülevaade](../../../../../translated_images/et/lesson-12.ca7f53039712a3ec.webp)
+![Selle õppetunni visuaalne kokkuvõte](../../../../../translated_images/et/lesson-12.ca7f53039712a3ec.webp)
 
-> Visandmärkmed: [Nitya Narasimhan](https://github.com/nitya). Klõpsake pildil, et näha suuremat versiooni.
+> Visuaalsed märkmed, autor: [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pilti.
 
-## Eelloengu viktoriin
+## Loengueelne test
 
-[Eelloengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Loengueelne test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis õppisite, kuidas kasutada GPS-andurit asukohaandmete kogumiseks. Selleks, et visualiseerida toiduga koormatud veoauto asukohta ja selle teekonda, tuleb andmed saata pilves asuvasse IoT-teenusesse ja seejärel kusagil salvestada.
+Eelmises õppetunnis õppisite, kuidas GPS-anduri abil asukohaandmeid koguda. Et nende andmete abil visualiseerida toidukoormaga veoki asukohta ja teekonda, tuleb need saata pilves asuvasse asjade interneti teenusesse ning seejärel kuhugi salvestada.
 
-Selles õppetunnis õpite erinevaid viise IoT-andmete salvestamiseks ning kuidas salvestada andmeid oma IoT-teenusest serverivaba koodi abil.
+Selles õppetunnis tutvute asjade interneti andmete salvestamise eri viisidega ning õpite serverita koodi abil salvestama asjade interneti teenusest saadud andmeid.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Struktureeritud ja struktureerimata andmed](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS-andmete saatmine IoT Hubi](../../../../../3-transport/lessons/2-store-location-data)
-* [Kuumad, soojad ja külmad teed](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS-sündmuste käsitlemine serverivaba koodi abil](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure Storage Accounts](../../../../../3-transport/lessons/2-store-location-data)
-* [Serverivaba koodi ühendamine salvestusega](../../../../../3-transport/lessons/2-store-location-data)
+* [Struktureeritud ja struktureerimata andmed](#structured-and-unstructured-data)
+* [GPS-andmete saatmine IoT Hubi](#send-gps-data-to-an-iot-hub)
+* [Kuumad, soojad ja külmad rajad](#hot-warm-and-cold-paths)
+* [GPS-sündmuste käsitlemine serverita koodi abil](#handle-gps-events-using-serverless-code)
+* [Azure'i salvestuskontod](#azure-storage-accounts)
+* [Serverita koodi ühendamine salvestusruumiga](#connect-your-serverless-code-to-storage)
 
 ## Struktureeritud ja struktureerimata andmed
 
-Arvutisüsteemid töötlevad andmeid, mis võivad olla väga erineva kuju ja suurusega. Need võivad ulatuda üksikutest numbritest suurte tekstimahudeni, videote ja piltideni ning IoT-andmeteni. Andmed jagunevad tavaliselt kahte kategooriasse - *struktureeritud* andmed ja *struktureerimata* andmed.
+Arvutisüsteemid töötlevad andmeid ning andmeid leidub kõikvõimaliku kuju ja suurusega: üksikutest arvudest suurte tekstikogumite, videote, piltide ja asjade interneti andmeteni. Andmed jagunevad tavaliselt kahte kategooriasse: *struktureeritud* andmed ja *struktureerimata* andmed.
 
-* **Struktureeritud andmed** on hästi määratletud, jäiga struktuuriga andmed, mis tavaliselt vastavad tabelitele ja nendevahelistele seostele. Näiteks inimese andmed, sealhulgas nimi, sünniaeg ja aadress.
+* **Struktureeritud andmed** on kindla ja jäiga struktuuriga andmed, mille struktuur ei muutu ning mis vastavad tavaliselt seostega andmetabelitele. Näiteks inimese andmed, sealhulgas nimi, sünniaeg ja aadress.
 
-* **Struktureerimata andmed** on andmed, millel puudub hästi määratletud, jäik struktuur ja mis võivad sageli struktuuri muuta. Näiteks dokumendid, nagu kirjutatud tekstid või arvutustabelid.
+* **Struktureerimata andmed** on kindla ja jäiga struktuurita andmed, sealhulgas andmed, mille struktuur võib sageli muutuda. Näiteks dokumendid, nagu tekstidokumendid või arvutustabelid.
 
-✅ Uurige: Kas oskate mõelda veel mõnele näitele struktureeritud ja struktureerimata andmetest?
+✅ Uurige: kas oskate tuua veel näiteid struktureeritud ja struktureerimata andmete kohta?
 
-> 💁 On olemas ka poolstruktureeritud andmed, mis on struktureeritud, kuid ei sobi fikseeritud tabelitesse.
+> 💁 Olemas on ka poolstruktureeritud andmed: need on struktureeritud, kuid ei sobitu fikseeritud andmetabelitesse.
 
-IoT-andmeid peetakse tavaliselt struktureerimata andmeteks.
+Asjade interneti andmeid peetakse tavaliselt struktureerimata andmeteks.
 
-Kujutage ette, et lisate IoT-seadmeid suure kommertsfarmi sõidukiparki. Võiksite kasutada erinevaid seadmeid erinevat tüüpi sõidukite jaoks. Näiteks:
+Kujutage ette, et lisate suure äritalu sõidukiparki asjade interneti seadmeid. Võib-olla soovite kasutada eri tüüpi sõidukite jaoks erinevaid seadmeid. Näiteks:
 
-* Põllutöömasinate, nagu traktorite puhul, soovite GPS-andmeid, et tagada nende töö õigetel põldudel.
-* Toiduainete ladudesse transportivate veokite puhul soovite GPS-andmeid, samuti kiiruse ja kiirenduse andmeid, et tagada ohutu sõitmine, ning juhi identiteedi ja tööaja andmeid, et järgida kohalikke tööseadusi.
-* Külmutusveokite puhul soovite ka temperatuuriandmeid, et tagada toiduainete säilimine õiges temperatuuris.
+* Põllutöömasinate, näiteks traktorite puhul soovite GPS-andmeid, et veenduda nende töötamises õigel põllul.
+* Ladudesse toitu vedavate tarneveokite puhul soovite lisaks GPS-andmetele ka kiiruse- ja kiirendusandmeid, et veenduda juhi ohutus sõidustiilis, samuti juhi identiteedi ja sõidu alustamise/ja lõpetamise andmeid, et veenduda tööaja kohta kehtivate kohalike seaduste järgimises.
+* Külmutusveokite puhul soovite ka temperatuuriandmeid, et veenduda, et toit ei lähe teel olles liiga soojaks ega külmaks ega rikne.
 
-Need andmed võivad pidevalt muutuda. Näiteks, kui IoT-seade asub veoki kabiinis, võivad saadetavad andmed muutuda vastavalt haagise tüübile, näiteks saates temperatuuriandmeid ainult külmutushaagise kasutamisel.
+Need andmed võivad pidevalt muutuda. Näiteks kui asjade interneti seade asub veoki kabiinis, võivad saadetavad andmed muutuda haagise vahetamisel. Näiteks saadetakse temperatuuriandmeid ainult külmutushaagise kasutamisel.
 
-✅ Milliseid muid IoT-andmeid võiks koguda? Mõelge veokite koormatele ja hooldusandmetele.
+✅ Milliseid muid asjade interneti andmeid võiks koguda? Mõelge sellele, millist lasti veokid võivad vedada, ning ka hooldusandmetele.
 
-Need andmed varieeruvad sõidukiti, kuid kõik saadetakse samasse IoT-teenusesse töötlemiseks. IoT-teenus peab suutma töödelda neid struktureerimata andmeid, salvestades neid viisil, mis võimaldab otsingut või analüüsi, kuid töötab erinevate andmestruktuuridega.
+Need andmed erinevad sõidukiti, kuid kõik saadetakse töötlemiseks samasse asjade interneti teenusesse. Teenus peab suutma neid struktureerimata andmeid töödelda ja salvestada nii, et neid saaks otsida või analüüsida, kuid toetama samal ajal andmete erinevaid struktuure.
 
-### SQL vs NoSQL salvestus
+### SQL- ja NoSQL-salvestusruum
 
-Andmebaasid on teenused, mis võimaldavad andmeid salvestada ja päringuid teha. Andmebaasid jagunevad kahte tüüpi - SQL ja NoSQL.
+Andmebaasid on teenused, mis võimaldavad andmeid salvestada ja päringuid teha. Andmebaase on kahte tüüpi: SQL- ja NoSQL-andmebaasid.
 
-#### SQL andmebaasid
+#### SQL-andmebaasid
 
-Esimesed andmebaasid olid relatsioonilised andmebaasid (RDBMS), mida tuntakse ka SQL-andmebaasidena, kuna need kasutavad struktureeritud päringukeelt (SQL) andmete lisamiseks, eemaldamiseks, uuendamiseks või pärimiseks. Need andmebaasid koosnevad skeemist - hästi määratletud tabelite kogumist, mis sarnanevad arvutustabelitega. Iga tabel sisaldab mitmeid nimega veerge. Andmete sisestamisel lisate tabelisse rea, pannes väärtused veergudesse. See hoiab andmed väga jäigas struktuuris - kuigi veerge võib jätta tühjaks, tuleb uue veeru lisamiseks andmebaasi muuta, täites olemasolevate ridade väärtused. Need andmebaasid on relatsioonilised - üks tabel võib olla seotud teisega.
+Esimesed andmebaasid olid relatsioonilised andmebaasihaldussüsteemid (RDBMS), ehk relatsiooniandmebaasid. Neid nimetatakse ka SQL-andmebaasideks struktureeritud päringukeele järgi (SQL) , mida kasutatakse nendega andmete lisamiseks, eemaldamiseks, uuendamiseks või päringute tegemiseks. Need andmebaasid koosnevad skeemist ehk täpselt määratletud andmetabelite kogumist, mis sarnaneb arvutustabeliga. Igal tabelil on mitu nimega veergu. Andmete lisamisel lisate tabelisse rea ja sisestate väärtused igasse veergu. Nii püsivad andmed väga jäigas struktuuris. Veerge võib küll tühjaks jätta, kuid uue veeru lisamiseks tuleb seda teha andmebaasis ja määrata väärtused olemasolevatele ridadele. Need andmebaasid on relatsioonilised, sest ühel tabelil võib olla seos teise tabeliga.
 
-![Relatsiooniline andmebaas, kus kasutajate tabeli ID on seotud ostude tabeli kasutaja ID veeruga ja toodete tabeli ID on seotud ostude tabeli toote ID veeruga](../../../../../translated_images/et/sql-database.be160f12bfccefd3.webp)
+![Relatsiooniandmebaas, kus tabeli User ID on seotud tabeli purchases veeruga user ID ning tabeli products ID tabeli purchases veeruga product ID](../../../../../translated_images/et/sql-database.be160f12bfccefd3.webp)
 
-Näiteks, kui salvestate kasutaja isiklikke andmeid tabelisse, oleks igal kasutajal mingi sisemine unikaalne ID, mida kasutatakse tabelis, mis sisaldab kasutaja nime ja aadressi. Kui soovite salvestada selle kasutaja kohta muid andmeid, näiteks tema oste, teises tabelis, oleks uues tabelis üks veerg selle kasutaja ID jaoks. Kui otsite kasutajat, saate tema ID abil hankida isiklikud andmed ühest tabelist ja ostud teisest.
+Näiteks kui salvestaksite tabelisse kasutaja isikuandmed, oleks igal kasutajal mingi sisemine kordumatu ID, mida kasutatakse reas kasutaja nime ja aadressi sisaldavas tabelis. Kui sooviksite salvestada teises tabelis ka muid selle kasutaja andmeid, näiteks tema ostud, lisaksite uude tabelisse veeru kasutaja ID jaoks. Kasutaja otsimisel saate ID abil ühest tabelist tema isikuandmed ja teisest tabelist tema ostud.
 
-SQL-andmebaasid sobivad ideaalselt struktureeritud andmete salvestamiseks ja tagamiseks, et andmed vastavad skeemile.
+SQL-andmebaasid sobivad suurepäraselt struktureeritud andmete salvestamiseks ja olukordadeks, kus soovite tagada andmete vastavuse skeemile.
 
-✅ Kui te pole varem SQL-i kasutanud, võtke hetk, et lugeda selle kohta [SQL-i lehelt Wikipedias](https://wikipedia.org/wiki/SQL).
+✅ Kui te pole varem SQL-i kasutanud, lugege selle kohta [SQL-i Vikipeedia lehelt](https://wikipedia.org/wiki/SQL).
 
-Mõned tuntud SQL-andmebaasid on Microsoft SQL Server, MySQL ja PostgreSQL.
+Tuntud SQL-andmebaaside hulka kuuluvad Microsoft SQL Server, MySQL ja PostgreSQL.
 
-✅ Uurige: Lugege mõne neist SQL-andmebaasidest ja nende võimalustest.
+✅ Uurige: tutvuge mõne nimetatud SQL-andmebaasi ja selle võimalustega.
 
-#### NoSQL andmebaasid
+#### NoSQL-andmebaasid
 
-NoSQL-andmebaasid on nimetatud NoSQL-iks, kuna neil puudub SQL-andmebaaside jäik struktuur. Neid tuntakse ka dokumentide andmebaasidena, kuna need suudavad salvestada struktureerimata andmeid, näiteks dokumente.
+NoSQL-andmebaase nimetatakse nii, sest neil puudub SQL-andmebaaside jäik struktuur. Neid nimetatakse ka dokumendiandmebaasideks, sest neis saab salvestada struktureerimata andmeid, näiteks dokumente.
 
-> 💁 Hoolimata nende nimest, võimaldavad mõned NoSQL-andmebaasid kasutada SQL-i andmete pärimiseks.
+> 💁 Vaatamata nimele võimaldavad mõned NoSQL-andmebaasid andmetest päringute tegemiseks kasutada SQL-i.
 
-![Dokumendid kaustades NoSQL-andmebaasis](../../../../../translated_images/et/noqsl-database.62d24ccf5b73f60d.webp)
+![NoSQL-andmebaasi kaustades olevad dokumendid](../../../../../translated_images/et/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL-andmebaasidel puudub eelnevalt määratletud skeem, mis piiraks andmete salvestamist; selle asemel saate sisestada mis tahes struktureerimata andmeid, tavaliselt JSON-dokumentidena. Need dokumendid saab korraldada kaustadesse, sarnaselt failidele teie arvutis. Iga dokument võib sisaldada erinevaid välju võrreldes teiste dokumentidega - näiteks kui salvestate IoT-andmeid oma farmisõidukitest, võivad mõned sisaldada kiirendus- ja kiirusandmeid, teised aga haagise temperatuuriandmeid. Kui lisate uue veokitüübi, näiteks sisseehitatud kaaludega veoki, mis jälgib veetava toodangu kaalu, võib teie IoT-seade lisada selle uue välja ja see salvestatakse ilma andmebaasi muutmata.
+NoSQL-andmebaasidel pole eelnevalt määratletud skeemi, mis piiraks andmete salvestamist. Selle asemel saab lisada mis tahes struktureerimata andmeid, tavaliselt JSON-dokumentidena. Neid dokumente saab korraldada kaustadesse, nagu arvutis olevaid faile. Igal dokumendil võivad olla teistest dokumentidest erinevad väljad. Näiteks kui salvestaksite andmeid oma talu sõidukite asjade interneti seadmetest, võivad mõnel dokumendil olla kiirendusmõõturi ja kiiruse väljad, teistel aga haagise temperatuuri väli. Kui lisaksite uut tüüpi veoki, näiteks sisseehitatud kaaludega veoki veetava saaduse massi jälgimiseks, saaks asjade interneti seade lisada selle uue välja ning selle saaks salvestada ilma andmebaasi muutmata.
 
-Mõned tuntud NoSQL-andmebaasid on Azure CosmosDB, MongoDB ja CouchDB.
+Tuntud NoSQL-andmebaaside hulka kuuluvad Azure CosmosDB, MongoDB ja CouchDB.
 
-✅ Uurige: Lugege mõne neist NoSQL-andmebaasidest ja nende võimalustest.
+✅ Uurige: tutvuge mõne nimetatud NoSQL-andmebaasi ja selle võimalustega.
 
-Selles õppetunnis kasutate NoSQL-salvestust IoT-andmete salvestamiseks.
+Selles õppetunnis kasutate asjade interneti andmete salvestamiseks NoSQL-salvestusruumi.
 
 ## GPS-andmete saatmine IoT Hubi
 
-Eelmises õppetunnis kogusite GPS-andmeid GPS-andurilt, mis oli ühendatud teie IoT-seadmega. IoT-andmete pilves salvestamiseks peate need saatma IoT-teenusesse. Jällegi kasutate Azure IoT Hubi, sama IoT-pilveteenust, mida kasutasite eelmises projektis.
+Eelmises õppetunnis kogusite asjade interneti seadmega ühendatud GPS-andurilt GPS-andmeid. Nende asjade interneti andmete pilve salvestamiseks peate need saatma asjade interneti teenusesse. Kasutate taas Azure IoT Hubi – sama asjade interneti pilveteenust, mida kasutasite eelmises projektis.
 
-![GPS-telemeetria saatmine IoT-seadmest IoT Hubi](../../../../../translated_images/et/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![GPS-telemeetria saatmine asjade interneti seadmest IoT Hubi](../../../../../translated_images/et/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Ülesanne - GPS-andmete saatmine IoT Hubi
+### Ülesanne – GPS-andmete saatmine IoT Hubi
 
-1. Looge uus IoT Hub, kasutades tasuta taset.
+1. Looge tasuta paketiga uus IoT Hub.
 
-    > ⚠️ Vajadusel saate viidata [juhistele IoT Hubi loomiseks projektist 2, õppetund 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud).
+    > ⚠️ Vajaduse korral võite vaadata [juhiseid IoT Hubi loomiseks projekti 2 õppetunnis 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) .
 
-    Looge uus ressursigrupp. Nimetage uus ressursigrupp `gps-sensor` ja uus IoT Hub unikaalse nimega, mis põhineb `gps-sensor`-il, näiteks `gps-sensor-<teie nimi>`.
+    Looge uus ressursirühm. Pange uuele ressursirühmale nimeks `gps-sensor`ja uuele IoT Hubile kordumatu nimi, mis põhineb nimel `gps-sensor`, näiteks `gps-sensor-<your name>`.
 
-    > 💁 Kui teil on endiselt IoT Hub eelmisest projektist, saate seda uuesti kasutada. Pidage meeles kasutada selle IoT Hubi nime ja ressursigrupi nime, milles see asub, kui loote muid teenuseid.
+    > 💁 Kui teil on eelmise projekti IoT Hub veel alles, võite seda uuesti kasutada. Teiste teenuste loomisel kasutage kindlasti selle IoT Hubi nime ja selle ressursirühma nime, kuhu see kuulub.
 
-1. Lisage IoT Hubi uus seade. Nimetage see seade `gps-sensor`. Hankige seadme ühenduse string.
+1. Lisage IoT Hubi uus seade. Pange seadmele nimeks `gps-sensor`. Hankige seadme ühendusstring.
 
-1. Uuendage oma seadme koodi, et saata GPS-andmed uude IoT Hubi, kasutades eelmises etapis saadud seadme ühenduse stringi.
+1. Uuendage seadme koodi, et see saadaks GPS-andmed uude IoT Hubi, kasutades eelmises etapis saadud seadme ühendusstringi.
 
-    > ⚠️ Vajadusel saate viidata [juhistele seadme ühendamiseks IoT-teenusega projektist 2, õppetund 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service).
+    > ⚠️ Vajaduse korral võite vaadata [juhiseid seadme ühendamiseks IoT-ga projekti 2 õppetunnis 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) .
 
-1. Saatke GPS-andmed JSON-vormingus järgmiselt:
+1. Saatke GPS-andmed JSON-vormingus, kasutades järgmist vormingut:
 
     ```json
     {
@@ -119,9 +119,9 @@ Eelmises õppetunnis kogusite GPS-andmeid GPS-andurilt, mis oli ühendatud teie 
     }
     ```
 
-1. Saatke GPS-andmeid iga minut, et mitte ületada oma igapäevast sõnumite limiiti.
+1. Saatke GPS-andmeid iga minut, et te ei kasutaks ära oma päevast sõnumikvooti.
 
-Kui kasutate Wio Terminali, pidage meeles lisada kõik vajalikud teegid ja seadistada aeg NTP-serveri abil. Teie kood peab samuti tagama, et see on lugenud kõik andmed jadapordist enne GPS-asukoha saatmist, kasutades eelmise õppetunni olemasolevat koodi. Kasutage JSON-dokumendi koostamiseks järgmist koodi:
+Kui kasutate Wio Terminali, lisage kindlasti kõik vajalikud teegid ja seadke kellaaeg NTP-serveri abil. Enne GPS-asukoha saatmist peab kood lugema jadapordist kõik andmed, kasutades eelmise õppetunni olemasolevat koodi. Kasutage JSON-dokumendi koostamiseks järgmist koodi:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Kui kasutate virtuaalset IoT-seadet, pidage meeles installida kõik vajalikud teegid virtuaalse keskkonna abil.
+Kui kasutate virtuaalset asjade interneti seadet, installige kindlasti kõik vajalikud teegid virtuaalkeskkonna abil.
 
-Nii Raspberry Pi kui ka virtuaalse IoT-seadme puhul kasutage eelmise õppetunni olemasolevat koodi, et saada laius- ja pikkuskraadi väärtused, ning saatke need õiges JSON-vormingus järgmise koodiga:
+Nii Raspberry Pi kui ka virtuaalse asjade interneti seadme puhul kasutage laius- ja pikkuskraadi saamiseks eelmise õppetunni olemasolevat koodi ning saatke need seejärel õiges JSON-vormingus järgmise koodiga:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,103 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Selle koodi leiate kaustast [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) või [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device).
+> 💁 Selle koodi leiate kaustast [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) või [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Käivitage oma seadme kood ja veenduge, et sõnumid voolavad IoT Hubi, kasutades CLI käsku `az iot hub monitor-events`.
+Käivitage seadme kood ja veenduge, et sõnumid jõuavad IoT Hubi, kasutades `az iot hub monitor-events` CLI-käsku.
 
-## Kuumad, soojad ja külmad teed
+## Kuumad, soojad ja külmad rajad
 
-IoT-seadmest pilve voolavaid andmeid ei töödelda alati reaalajas. Mõned andmed vajavad reaalajas töötlemist, teised andmed võivad olla töödeldud lühikese aja jooksul ja teised andmed võivad olla töödeldud palju hiljem. Andmete voolu erinevatesse teenustesse, mis töötlevad andmeid erinevatel aegadel, nimetatakse kuumadeks, soojadeks ja külmadeks teedeks.
+Asjade interneti seadmest pilve liikuvat teavet ei töödelda alati reaalajas. Osa andmeid tuleb töödelda reaalajas, teisi saab töödelda veidi hiljem ning veel teisi palju hiljem. Andmete liikumist eri aegadel andmeid töötlevatesse teenustesse nimetatakse kuumaks, soojaks ja külmaks rajaks.
 
-### Kuum tee
+### Kuum rada
 
-Kuum tee viitab andmetele, mida tuleb töödelda reaalajas või peaaegu reaalajas. Kuuma tee andmeid kasutaksite hoiatuste jaoks, näiteks teavitused, et sõiduk läheneb depoole või et külmutusveoki temperatuur on liiga kõrge.
+Kuum rada tähistab andmeid, mida tuleb töödelda reaalajas või peaaegu reaalajas. Kuuma raja andmeid kasutatakse hoiatuste jaoks, näiteks teavitamaks, et sõiduk läheneb depoole või et külmutusveoki temperatuur on liiga kõrge.
 
-Kuuma tee andmete kasutamiseks reageeriks teie kood sündmustele kohe, kui need teie pilveteenustesse jõuavad.
+Kuuma raja andmete kasutamiseks reageerib teie kood sündmustele kohe, kui pilveteenused need kätte saavad.
 
-### Soe tee
+### Soe rada
 
-Soe tee viitab andmetele, mida saab töödelda lühikese aja jooksul pärast vastuvõtmist, näiteks aruandluseks või lühiajalisteks analüüsideks. Sooja tee andmeid kasutaksite igapäevaste aruannete jaoks sõiduki läbisõidu kohta, kasutades eelmise päeva andmeid.
+Soe rada tähistab andmeid, mida saab töödelda veidi aega pärast nende saabumist, näiteks aruannete või lühiajalise analüüsi jaoks. Sooja raja andmeid kasutaksite sõidukite läbisõidu päevaaruannete koostamiseks, kasutades eelmisel päeval kogutud andmeid.
 
-Sooja tee andmed salvestatakse kohe pärast pilveteenusesse jõudmist mingisugusesse kiiresti ligipääsetavasse salvestusse.
+Sooja raja andmed salvestatakse pärast pilveteenusesse saabumist mingit tüüpi kiiresti juurdepääsetavasse salvestusruumi.
 
-### Külm tee
+### Külm rada
 
-Külm tee viitab ajaloolistele andmetele, mis salvestatakse pikaajaliselt ja mida saab töödelda vajadusel. Näiteks võiksite kasutada külma tee andmeid, et saada aastaaruandeid sõidukite läbisõidu kohta või analüüsida marsruute, et leida kõige optimaalsem marsruut kütusekulude vähendamiseks.
+Külm rada tähistab ajaloolisi andmeid, mida säilitatakse pikaajaliselt ja töödeldakse vajaduse korral. Näiteks võite külma raja abil koostada sõidukite aastase läbisõidu aruande või analüüsida marsruute, et leida kütusekulude vähendamiseks kõige optimaalsem marsruut.
 
-Külma tee andmed salvestatakse andmeladudesse - andmebaasidesse, mis on mõeldud suurte muutumatute andmemahtude salvestamiseks ja mida saab kiiresti ja lihtsalt pärida. Tavaliselt oleks teie pilverakenduses regulaarne töö, mis käivituks iga päev, nädal või kuu, et liigutada andmeid sooja tee salvestusest andmelattu.
+Külma raja andmed salvestatakse andmelaodesse – need on andmebaasid, mis on mõeldud suurte, kunagi muutumatute andmehulkade salvestamiseks ning mille andmetest saab kiiresti ja hõlpsalt päringuid teha. Tavaliselt käivitub teie pilverakenduses korrapärane töö kindlal ajal iga päev, nädal või kuu, et teisaldada andmed sooja raja salvestusruumist andmelattu.
 
-✅ Mõelge andmetele, mida olete seni nendes õppetundides kogunud. Kas need on kuuma, sooja või külma tee andmed?
+✅ Mõelge nende õppetundide jooksul seni kogutud andmetele. Kas need kuuluvad kuuma, sooja või külma raja juurde?
 
-## GPS-sündmuste käsitlemine serverivaba koodi abil
+## GPS-sündmuste käsitlemine serverita koodi abil
 
-Kui andmed voolavad teie IoT Hubi, saate kirjutada serverivaba koodi, et kuulata sündmusi, mis avaldatakse Event-Hubiga ühilduval lõpp-punktil. See on soe tee - need andmed salvestatakse ja neid kasutatakse järgmises õppetunnis teekonna aruandluseks.
+Kui andmed liiguvad IoT Hubi, saate kirjutada serverita koodi, mis kuulab Event Hubiga ühilduvasse lõpp-punkti avaldatud sündmusi. See on soe rada: need andmed salvestatakse ja neid kasutatakse järgmises õppetunnis teekonna kohta aruannete koostamiseks.
 
-![GPS-telemeetria saatmine IoT-seadmest IoT Hubi, seejärel Azure Functionsisse sündmuste huba päästiku kaudu](../../../../../translated_images/et/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![GPS-telemeetria saatmine asjade interneti seadmest IoT Hubi ja sealt sündmuskeskuse päästiku kaudu Azure Functionsi](../../../../../translated_images/et/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Ülesanne - GPS-sündmuste käsitlemine serverivaba koodi abil
+### Ülesanne – GPS-sündmuste käsitlemine serverita koodi abil
 
-1. Looge Azure Functions rakendus, kasutades Azure Functions CLI-d. Kasutage Python runtime'i ja looge see kausta nimega `gps-trigger`, kasutades sama nime ka Functions App projekti nimeks. Veenduge, et loote selle jaoks virtuaalse keskkonna.
+1. Looge Azure Functions CLI abil Azure Functionsi rakendus. Kasutage Pythoni käituskeskkonda ja looge rakendus kausta nimega `gps-trigger`ning kasutage sama nime Functions Appi projekti nimena. Looge kindlasti selle jaoks virtuaalkeskkond.
 
-    > ⚠️ Vajadusel saate viidata [juhistele Azure Functions projekti loomiseks projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application).
+    > ⚠️ Vajaduse korral võite vaadata [juhiseid Azure Functionsi projekti loomiseks projekti 2 õppetunnis 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) .
 
-1. Lisage IoT Hubi sündmuste päästik, mis kasutab IoT Hubi Event Hubiga ühilduvat lõpp-punkti.
-> ⚠️ Võid vajadusel viidata [juhistele IoT Hubi sündmuse käivitaja loomiseks projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+1. Lisage IoT Hubi sündmusepäästik, mis kasutab IoT Hubi Event Hubiga ühilduvat lõpp-punkti.
 
-1. Määra Event Hubi ühilduva lõpp-punkti ühenduse string `local.settings.json` failis ja kasuta selle kirje võtit `function.json` failis.
+    > ⚠️ Vajaduse korral võite vaadata [juhiseid IoT Hubi sündmusepäästiku loomiseks projekti 2 õppetunnis 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) .
 
-1. Kasuta Azurite rakendust kohaliku salvestuse emulaatorina.
+1. Määrake Event Hubiga ühilduva lõpp-punkti ühendusstring failis `local.settings.json` ning kasutage selle kirje võtit failis `function.json` .
 
-1. Käivita oma funktsioonirakendus, et veenduda, et see saab sündmusi sinu GPS-seadmest. Veendu, et sinu IoT-seade töötab ja saadab GPS-andmeid.
+1. Kasutage kohaliku salvestuse emulaatorina Azurite'i rakendust.
+
+1. Käivitage oma Functionsi rakendus ja veenduge, et see võtab vastu teie GPS-seadmest tulevaid sündmusi. Veenduge, et asjade interneti seade samuti töötab ja saadab GPS-andmeid.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Azure'i salvestuskontod
+## Azure’i salvestuskontod
 
-![Azure Storage logo](../../../../../translated_images/et/azure-storage-logo.605c0f602c640d48.webp)
+![Azure’i salvestusruumi logo](../../../../../translated_images/et/azure-storage-logo.605c0f602c640d48.webp)
 
-Azure'i salvestuskontod on üldotstarbeline salvestusteenus, mis võimaldab andmeid salvestada mitmel erineval viisil. Sa saad andmeid salvestada blobidena, järjekordades, tabelites või failidena – ja seda kõike samaaegselt.
+Azure Storage Accounts on üldotstarbeline salvestusteenus, mis võimaldab andmeid salvestada mitmel erineval viisil. Andmeid saab salvestada blobidena, järjekordades, tabelites või failidena – ja kõiki neid korraga.
 
-### Blob-salvestus
+### Blob-salvestusruum
 
-Sõna *Blob* tähendab binaarseid suuri objekte, kuid on muutunud terminiks igasuguse struktureerimata andmete kohta. Blob-salvestusse saab salvestada igasuguseid andmeid, alates IoT-andmeid sisaldavatest JSON-dokumentidest kuni piltide ja filmifailideni. Blob-salvestusel on *konteinerite* kontseptsioon – nimelised "ämbrid", kuhu saab andmeid salvestada, sarnaselt relatsioonilise andmebaasi tabelitele. Need konteinerid võivad sisaldada ühte või mitut kausta blobide salvestamiseks ning iga kaust võib sisaldada teisi kaustu, sarnaselt failide salvestamisele arvuti kõvakettal.
+Sõna *Blob* tähendab binaarseid suuri objekte, kuid sellest on saanud igasuguste struktureerimata andmete nimetus. Blob-salvestusruumi saab salvestada mis tahes andmeid, alates IoT-andmeid sisaldavatest JSON-dokumentidest kuni pildi- ja videofailideni. Blob-salvestusruumis kasutatakse *konteinereid*, ehk nimetatud ämbreid, kuhu saab andmeid salvestada. Need sarnanevad relatsioonilise andmebaasi tabelitega. Konteinerites võib olla üks või mitu kausta blobide salvestamiseks ning igas kaustas võib olla omakorda kaustu, nagu failide salvestamisel arvuti kõvakettale.
 
-Selles õppetunnis kasutad blob-salvestust IoT-andmete salvestamiseks.
+Selles õppetükis kasutad IoT-andmete salvestamiseks blob-salvestusruumi.
 
-✅ Tee veidi uurimistööd: Loe [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn) kohta.
+✅ Uuri lähemalt: loe [Azure Blob Storage’i kohta](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Tabelisalvestus
+### Tabelisalvestusruum
 
-Tabelisalvestus võimaldab salvestada poolstruktureeritud andmeid. Tabelisalvestus on tegelikult NoSQL-andmebaas, mis ei nõua ette määratud tabelite komplekti, kuid on mõeldud andmete salvestamiseks ühes või mitmes tabelis, kus iga rida määratletakse unikaalsete võtmetega.
+Tabelisalvestusruum võimaldab salvestada poolstruktureeritud andmeid. Tabelisalvestusruum on tegelikult NoSQL-andmebaas, seega ei pea tabelite kogumit ette määrama. See on aga loodud andmete salvestamiseks ühte või mitmesse tabelisse, kus iga rea määratleb kordumatu võti.
 
-✅ Tee veidi uurimistööd: Loe [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn) kohta.
+✅ Uuri lähemalt: loe [Azure Table Storage’i kohta](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Järjekordade salvestus
+### Järjekorrasalvestusruum
 
-Järjekordade salvestus võimaldab salvestada kuni 64KB suuruseid sõnumeid järjekorda. Sa saad lisada sõnumeid järjekorra lõppu ja lugeda neid järjekorra algusest. Järjekorrad salvestavad sõnumeid määramata ajaks, kuni salvestusruumi jätkub, võimaldades sõnumeid pikaajaliselt säilitada ja lugeda neid vajadusel. Näiteks, kui soovid igakuist tööülesannet GPS-andmete töötlemiseks, võid lisada andmeid järjekorda iga päev kuu jooksul ja seejärel kuu lõpus kõik sõnumid korraga töödelda.
+Järjekorras saab salvestada kuni 64 KB suurusi sõnumeid. Sõnumeid saab järjekorra lõppu lisada ja selle algusest lugeda. Järjekorrad säilitavad sõnumeid määramata aja, kuni salvestusruumis jagub ruumi. Nii saab sõnumeid pikka aega talletada ja neid vajaduse korral lugeda. Näiteks kui soovid käivitada igakuise töö GPS-andmete töötlemiseks, saad lisada andmed kuu jooksul iga päev järjekorda ning kuu lõpus kõik sõnumid järjekorrast töödelda.
 
-✅ Tee veidi uurimistööd: Loe [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn) kohta.
+✅ Uuri lähemalt: loe [Azure Queue Storage’i kohta](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### Failisalvestus
+### Failisalvestusruum
 
-Failisalvestus tähendab failide salvestamist pilves, kus rakendused või seadmed saavad ühenduda tööstusstandardite protokollide abil. Sa saad kirjutada faile failisalvestusse ja seejärel monteerida selle draivina oma arvutis või Macis.
+Failisalvestusruum tähendab failide talletamist pilves. Mis tahes rakendused või seadmed saavad sellega ühenduda tööstusharu standardprotokolle kasutades. Faile saab failisalvestusruumi kirjutada ja seejärel arvutis või Macis kettana ühendada.
 
-✅ Tee veidi uurimistööd: Loe [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn) kohta.
+✅ Uuri lähemalt: loe [Azure File Storage’i kohta](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Ühenda oma serverivaba kood salvestusega
+## Serverita koodi ühendamine salvestusruumiga
 
-Sinu funktsioonirakendus peab nüüd ühenduma blob-salvestusega, et salvestada IoT Hubi sõnumeid. Selleks on kaks võimalust:
+Nüüd peab sinu funktsioonirakendus IoT Hubist pärinevate sõnumite salvestamiseks looma ühenduse blob-salvestusruumiga. Selleks on kaks võimalust:
 
-* Funktsiooni koodi sees, ühenduda blob-salvestusega kasutades blob-salvestuse Python SDK-d ja kirjutada andmed blobidena.
-* Kasutada väljundfunktsiooni sidumist, et siduda funktsiooni tagastusväärtus blob-salvestusega ja salvestada blob automaatselt.
+* Ühenda funktsiooni koodis blob-salvestusruumiga, kasutades blob-salvestusruumi Python SDK-d, ja kirjuta andmed blobidena
+* Kasuta väljundfunktsiooni sidumist, et siduda funktsiooni tagastusväärtus blob-salvestusruumiga ja lasta blob automaatselt salvestada
 
-Selles õppetunnis kasutad Python SDK-d, et näha, kuidas blob-salvestusega suhelda.
+Selles õppetükis kasutad Python SDK-d, et näha, kuidas blob-salvestusruumiga töötada.
 
-![GPS-telemeetria saatmine IoT-seadmest IoT Hubi, seejärel Azure Functionsisse sündmuse käivitaja kaudu ja lõpuks salvestamine blob-salvestusse](../../../../../translated_images/et/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![GPS-telemeetria saatmine IoT-seadmest IoT Hubi, sealt sündmuskeskuse päästiku kaudu Azure Functionsisse ja seejärel blob-salvestusruumi salvestamine](../../../../../translated_images/et/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Andmed salvestatakse JSON-blobina järgmises formaadis:
+Andmed salvestatakse JSON-blobina järgmises vormingus:
 
 ```json
 {
@@ -249,42 +250,42 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
 }
 ```
 
-### Ülesanne - ühenda oma serverivaba kood salvestusega
+### Ülesanne – serverita koodi ühendamine salvestusruumiga
 
-1. Loo Azure'i salvestuskonto. Nimi võiks olla midagi sellist nagu `gps<su nimi>`.
+1. Loo Azure’i salvestuskonto. Pane sellele näiteks nimi `gps<your name>`.
 
-    > ⚠️ Võid vajadusel viidata [juhistele salvestuskonto loomiseks projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Vajaduse korral vaata [salvestuskonto loomise juhiseid projekti 2 õppetükist 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  .
 
-    Kui sul on eelmise projekti salvestuskonto alles, võid seda uuesti kasutada.
+    Kui sul on eelmisest projektist veel salvestuskonto alles, saad seda uuesti kasutada.
 
-    > 💁 Sa saad kasutada sama salvestuskontot, et hiljem selles õppetunnis oma Azure Functions rakendus juurutada.
+    > 💁 Sama salvestuskontot saad kasutada ka Azure Functions rakenduse juurutamiseks hiljem selles õppetükis.
 
-1. Käivita järgmine käsk, et saada salvestuskonto ühenduse string:
+1. Käivita salvestuskonto ühendusstringi hankimiseks järgmine käsk:
 
     ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-    Asenda `<storage_name>` salvestuskonto nimega, mille lõid eelmises etapis.
+    Asenda `<storage_name>` eelmises etapis loodud salvestuskonto nimega.
 
-1. Lisa uus kirje `local.settings.json` failis oma salvestuskonto ühenduse stringi jaoks, kasutades eelmise sammu väärtust. Nimi võiks olla `STORAGE_CONNECTION_STRING`.
+1. Lisa `local.settings.json` faili salvestuskonto ühendusstringi jaoks uus kirje, kasutades eelmises etapis saadud väärtust. Pane sellele nimeks `STORAGE_CONNECTION_STRING`
 
-1. Lisa järgmine `requirements.txt` faili, et paigaldada Azure'i salvestuse Pip-paketid:
+1. Lisa järgmine `requirements.txt` faili Azure’i salvestusruumi Pipi pakettide installimiseks:
 
     ```sh
     azure-storage-blob
     ```
 
-    Paigalda paketid sellest failist oma virtuaalsesse keskkonda.
+    Installi selle faili paketid oma virtuaalkeskkonda.
 
-    > Kui saad vea, uuenda oma Pip-versioon virtuaalses keskkonnas viimasele versioonile järgmise käsuga ja proovi uuesti:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Lisa `iot-hub-trigger` kausta `__init__.py` faili järgmised import-lauseid:
+1. Lisa `__init__.py` faili `iot-hub-trigger`järgmised import-laused:
 
     ```python
     import json
@@ -293,11 +294,11 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    `json` süsteemimoodulit kasutatakse JSON-i lugemiseks ja kirjutamiseks, `os` süsteemimoodulit kasutatakse ühenduse stringi lugemiseks, `uuid` süsteemimoodulit kasutatakse GPS-lugemise unikaalse ID loomiseks.
+    Moodulit `json` kasutatakse JSON-i lugemiseks ja kirjutamiseks, moodulit `os` ühendusstringi lugemiseks ning moodulit `uuid` GPS-näidu kordumatu ID loomiseks.
 
-    `azure.storage.blob` pakett sisaldab Python SDK-d blob-salvestusega töötamiseks.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Lisa enne `main` meetodit järgmine abifunktsioon:
+1. Enne meetodit `main` lisa järgmine abifunktsioon:
 
     ```python
     def get_or_create_container(name):
@@ -311,31 +312,31 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    Python blob SDK-l ei ole abimeetodit konteineri loomiseks, kui seda ei eksisteeri. See kood laadib ühenduse stringi `local.settings.json` failist (või rakenduse seadistustest, kui see on pilve juurutatud), seejärel loob `BlobServiceClient` klassi, et suhelda blob-salvestuskontoga. Seejärel otsib see kõigi blob-salvestuskonto konteinerite hulgast, kas leidub konteiner antud nimega – kui leiab, tagastab see `ContainerClient` klassi, mis saab konteineriga suhelda, et luua blobid. Kui ei leia, luuakse uus konteiner ja tagastatakse kliendi klass uue konteineri jaoks.
+    Python Blob SDK-l pole abimeetodit, millega luua konteiner, kui seda pole olemas. See kood laadib ühendusstringi failist `local.settings.json` või rakenduse sätetest ((kui rakendus on pilve juurutatud))ja loob seejärel sellest klassi `BlobServiceClient` , mille abil saab blob-salvestuskontoga suhelda. Seejärel käib kood läbi kõik salvestuskonto konteinerid ja otsib etteantud nimega konteinerit. Kui see leitakse, tagastatakse klassi eksemplar `ContainerClient` , mille abil saab konteineriga suhelda ja blobe luua. Kui konteinerit ei leita, luuakse see ning tagastatakse uue konteineri klient.
 
-    Kui uus konteiner luuakse, antakse avalik juurdepääs konteineris olevate blobide päringuteks. Seda kasutatakse järgmises õppetunnis GPS-andmete visualiseerimiseks kaardil.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Erinevalt mulla niiskusest, tahame selle koodiga salvestada iga sündmuse, seega lisa järgmine kood `for event in events:` tsükli sees `main` funktsioonis, logimise lause all:
+1. Erinevalt mulla niiskuse mõõtmisest soovime selle koodiga salvestada iga sündmuse, seega lisa järgmine kood `for event in events:` tsükli sisse `main` funktsioonis, pärast lauset `logging` :
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    See kood võtab seadme ID sündmuse metaandmetest ja kasutab seda blob-nime loomiseks. Blobid saab salvestada kaustadesse ja seadme ID-d kasutatakse kausta nimeks, nii et iga seadme GPS-sündmused salvestatakse ühte kausta. Blob-nimi koosneb sellest kaustast, millele järgneb dokumendi nimi, eraldatud kaldkriipsudega, sarnaselt Linuxi ja macOS-i radadele (sarnane ka Windowsile, kuid Windows kasutab tagurpidi kaldkriipsusid). Dokumendi nimi on unikaalne ID, mis on genereeritud Python `uuid` mooduli abil, failitüübiga `json`.
+    See kood hangib sündmuse metaandmetest seadme ID ja kasutab seda blobi nime loomiseks. Blobe saab salvestada kaustadesse ning seadme ID-d kasutatakse kausta nimena, nii et iga seadme kõik GPS-sündmused asuvad ühes kaustas. Blobi nimi koosneb sellest kaustast ja dokumendi nimest, mis on eraldatud kaldkriipsudega, nagu Linuxi ja macOS-i failiteedes (ning ka Windowsis, kuigi Windows kasutab kaldkriipse teises suunas). Dokumendi nimi on kordumatu ID, mille loob Pythoni `uuid` moodul, ja failitüüp on `json`.
 
-    Näiteks seadme ID `gps-sensor` puhul võib blob-nimi olla `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Lisa järgmine kood selle alla:
+1. Lisa selle alla järgmine kood:
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    See kood võtab konteineri kliendi `get_or_create_container` abiklassi abil ja seejärel blob-kliendi objekti blob-nime abil. Need blob-kliendid võivad viidata olemasolevatele blobidele või, nagu antud juhul, uutele blobidele.
+    See kood hangib konteineri kliendi, kasutades `get_or_create_container` abiklassi, ja seejärel hangib blobi nime põhjal blobi kliendi objekti. Need blobi kliendid võivad viidata olemasolevatele blobidele või, nagu siin, uuele blobile.
 
-1. Lisa järgmine kood pärast seda:
+1. Lisa selle järele järgmine kood:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -346,20 +347,20 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
     }
     ```
 
-    See koostab blob-sisu, mis kirjutatakse blob-salvestusse. See on JSON-dokument, mis sisaldab seadme ID-d, aega, millal telemeetria IoT Hubi saadeti, ja GPS-koordinaate telemeetriast.
+    Sellega koostatakse blob-salvestusruumi kirjutatava blobi sisu. See on JSON-dokument, mis sisaldab seadme ID-d, telemeetria IoT Hubi saatmise aega ja telemeetriast pärinevaid GPS-koordinaate.
 
-    > 💁 Oluline on kasutada sõnumi järjekorda pandud aega, mitte praegust aega, et saada sõnumi saatmise aeg. Sõnum võib hubis oodata, kuni Functions rakendus tööle hakkab.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Lisa järgmine kood selle alla:
+1. Lisa selle koodi alla järgmine:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    See kood logib, et blob on kirjutamisel koos selle detailidega, ja seejärel laadib blob-sisu uue blobina üles.
+    See kood logib blobi üksikasjad vahetult enne selle kirjutamist ja laadib seejärel blobi sisu uue blobi sisuna üles.
 
-1. Käivita Functions rakendus. Näed, kuidas blobid kirjutatakse kõigi GPS-sündmuste jaoks väljundis:
+1. Käivita Functions rakendus. Väljundis näed, kuidas kõigi GPS-sündmuste jaoks blobe kirjutatakse:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -367,15 +368,15 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Veendu, et IoT Hubi sündmuste monitor ei tööta samal ajal.
+    > 💁 Veendu, et sa ei käivita samal ajal IoT Hubi sündmuste jälgimise tööriista.
 
-> 💁 Selle koodi leiad [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) kaustast.
+> 💁 Selle koodi leiad kaustast [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Ülesanne - kontrolli üleslaaditud blobisid
+### Ülesanne – üles laaditud blobide kontrollimine
 
-1. Blobide vaatamiseks saad kasutada kas [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), tasuta tööriista, mis võimaldab salvestuskontosid vaadata ja hallata, või CLI-d.
+1. Loodud blobide vaatamiseks saad kasutada kas tööriista [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), mis on tasuta tööriist salvestuskontode vaatamiseks ja haldamiseks, või käsurida.
 
-    1. CLI kasutamiseks vajad esmalt konto võtit. Käivita järgmine käsk, et saada see võti:
+    1. Käsurea kasutamiseks vajad esmalt kontovõtit. Käivita võtme hankimiseks järgmine käsk:
 
         ```sh
         az storage account keys list --output table \
@@ -384,9 +385,9 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
 
         Asenda `<storage_name>` salvestuskonto nimega.
 
-        Kopeeri `key1` väärtus.
+        Copy the value of `key1`.
 
-    1. Käivita järgmine käsk, et loetleda konteineri blobid:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -395,9 +396,9 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
                              --account-key <key1>
         ```
 
-        Asenda `<storage_name>` salvestuskonto nimega ja `<key1>` väärtusega, mille kopeerisid eelmisest sammust.
+        Asenda `<storage_name>` salvestuskonto nimega ja `<key1>` väärtusega `key1` , mille kopeerisid eelmises etapis.
 
-        See loetleb kõik konteineri blobid:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -408,7 +409,7 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-    1. Laadi üks blob alla järgmise käsuga:
+    1. Laadi üks blobidest alla järgmise käsuga:
 
         ```sh
         az storage blob download --container-name gps-data \
@@ -418,56 +419,58 @@ Andmed salvestatakse JSON-blobina järgmises formaadis:
                                  --file <file_name>
         ```
 
-        Asenda `<storage_name>` salvestuskonto nimega ja `<key1>` väärtusega, mille kopeerisid eelmisest sammust.
+        Asenda `<storage_name>` salvestuskonto nimega ja `<key1>` väärtusega `key1` , mille kopeerisid eelmises etapis.
 
-        Asenda `<blob_name>` täisnimega `Name` veerust eelmise sammu väljundis, sealhulgas kausta nimega. Asenda `<file_name>` kohaliku faili nimega, kuhu blob salvestada.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Kui blob on alla laaditud, saad avada JSON-faili VS Code'is ja näed blobis GPS-asukoha detaile:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Ülesanne - juuruta oma Functions rakendus pilve
+### Ülesanne – Functions rakenduse pilve juurutamine
 
-Kui sinu Functions rakendus töötab, saad selle pilve juurutada.
+Nüüd, kui sinu funktsioonirakendus töötab, saad selle pilve juurutada.
 
-1. Loo uus Azure Functions rakendus, kasutades salvestuskontot, mille lõid varem. Nimi võiks olla midagi sellist nagu `gps-sensor-` ja lisa lõppu unikaalne identifikaator, näiteks juhuslikud sõnad või sinu nimi.
+1. Loo uus Azure Functions rakendus, kasutades varem loodud salvestuskontot. Pane sellele näiteks nimi `gps-sensor-` ja lisa lõppu kordumatu tunnus, näiteks juhuslikke sõnu või oma nimi.
 
-    > ⚠️ Võid vajadusel viidata [juhistele Functions rakenduse loomiseks projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Vajaduse korral vaata [Functions rakenduse loomise juhiseid projekti 2 õppetükist 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) .
 
-1. Laadi `IOT_HUB_CONNECTION_STRING` ja `STORAGE_CONNECTION_STRING` väärtused rakenduse seadistustesse.
+1. Laadi üles väärtused `IOT_HUB_CONNECTION_STRING` ja `STORAGE_CONNECTION_STRING` rakenduse sätetesse
 
-    > ⚠️ Võid vajadusel viidata [juhistele rakenduse seadistuste üleslaadimiseks projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Vajaduse korral vaata [rakenduse sätete üleslaadimise juhiseid projekti 2 õppetükist 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) .
 
 1. Juuruta oma kohalik Functions rakendus pilve.
 
-    > ⚠️ Võid vajadusel viidata [juhistele Functions rakenduse juurutamiseks projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Vajaduse korral vaata [Functions rakenduse juurutamise juhiseid projekti 2 õppetükist 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) .
 
 ---
 
 ## 🚀 Väljakutse
 
-GPS-andmed ei ole täpsed ja tuvastatud asukohad võivad olla mõne meetri võrra nihkes, eriti tunnelites ja kõrgete hoonete piirkonnas.
+GPS-andmed ei ole täiesti täpsed ning tuvastatud asukoht võib eksida mõne meetri võrra või rohkemgi, eriti tunnelites ja kõrghoonetega piirkondades.
 
-Mõtle, kuidas satelliitnavigatsioon võiks seda probleemi lahendada? Milliseid andmeid sinu sat-nav omab, mis võimaldaks paremaid ennustusi sinu asukoha kohta?
+Mõtle, kuidas satelliitnavigatsioon sellest üle saab. Millised andmed on sinu navigatsiooniseadmel, et see saaks sinu asukohta täpsemalt ennustada?
 
-## Loengu järgne viktoriin
+## Loengujärgne viktoriin
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-* Loe struktureeritud andmete kohta [Wikipedia andmemudeli lehelt](https://wikipedia.org/wiki/Data_model).
-* Loe poolstruktureeritud andmete kohta [Wikipedia poolstruktureeritud andmete lehelt](https://wikipedia.org/wiki/Semi-structured_data).
-* Loe struktureerimata andmete kohta [Wikipedia struktureerimata andmete lehelt](https://wikipedia.org/wiki/Unstructured_data).
-* Lisateavet Azure Storage'i ja erinevate salvestustüüpide kohta leiate [Azure Storage'i dokumentatsioonist](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Loe struktureeritud andmete kohta [Wikipedias andmemudeli lehel](https://wikipedia.org/wiki/Data_model)
+* Loe poolstruktureeritud andmete kohta [Wikipedias poolstruktureeritud andmete lehel](https://wikipedia.org/wiki/Semi-structured_data)
+* Loe struktureerimata andmete kohta [Wikipedias struktureerimata andmete lehel](https://wikipedia.org/wiki/Unstructured_data)
+* Loe Azure Storage’i ja eri salvestustüüpide kohta lisaks [Azure Storage’i dokumentatsioonist](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
-## Ülesanne
+## Kodutöö
 
-[Uurige funktsiooni sidumisi](assignment.md)
+[Uuri funktsioonide sidumisi](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

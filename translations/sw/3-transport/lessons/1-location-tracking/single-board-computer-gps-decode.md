@@ -1,30 +1,30 @@
-# Kufasiri Data za GPS - Vifaa vya IoT vya Kijumlisha na Raspberry Pi
+# Kuchanganua data ya GPS - Vifaa vya Virtual IoT na Raspberry Pi
 
-Katika sehemu hii ya somo, utafasiri jumbe za NMEA zilizosomeka kutoka kwa kihisi cha GPS na Raspberry Pi au Kifaa cha IoT cha Kijumlisha, na kutoa latitudo na longitudo.
+Katika sehemu hii ya somo, utachanganua ujumbe wa NMEA uliosomwa kutoka kwa kihisi cha GPS na Raspberry Pi au Kifaa cha Virtual IoT, na kutoa latitudo na longitudo.
 
-## Kufasiri Data za GPS
+## Kuchanganua data ya GPS
 
-Baada ya data ghafi ya NMEA kusomwa kutoka kwenye bandari ya serial, inaweza kufasiriwa kwa kutumia maktaba ya NMEA ya chanzo huria.
+Baada ya data ghafi ya NMEA kusomwa kutoka kwenye mlango wa serial, inaweza kuchanganuliwa kwa kutumia maktaba huria ya NMEA.
 
-### Kazi - kufasiri data za GPS
+### Kazi - kuchanganua data ya GPS
 
-Programu kifaa ili kufasiri data za GPS.
+Panga kifaa kuchanganua data ya GPS.
 
-1. Fungua mradi wa programu ya `gps-sensor` ikiwa haujafunguliwa tayari.
+1. Fungua `gps-sensor` mradi wa programu ikiwa bado haujafunguliwa
 
-1. Sakinisha kifurushi cha Pip `pynmea2`. Kifurushi hiki kina msimbo wa kufasiri jumbe za NMEA.
+1. Sakinisha `pynmea2` kifurushi cha Pip. Kifurushi hiki kina msimbo wa kuchanganua ujumbe wa NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Ongeza msimbo ufuatao kwenye sehemu ya imports katika faili ya `app.py` ili kuingiza moduli ya `pynmea2`:
+1. Ongeza msimbo ufuatao kwenye maagizo ya import katika faili ya `app.py` ili kuingiza `pynmea2` moduli:
 
     ```python
     import pynmea2
     ```
 
-1. Badilisha yaliyomo kwenye kazi ya `print_gps_data` na yafuatayo:
+1. Badilisha yaliyomo ndani ya `print_gps_data` kazi kwa yafuatayo:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@ Programu kifaa ili kufasiri data za GPS.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Msimbo huu utatumia maktaba ya `pynmea2` kuchanganua mstari uliochukuliwa kutoka kwenye bandari ya serial ya UART.
+    Msimbo huu utatumia maktaba ya `pynmea2` kuchanganua mstari uliosomwa kutoka kwenye mlango wa serial wa UART.
 
-    Ikiwa aina ya sentensi ya ujumbe ni `GGA`, basi huu ni ujumbe wa kurekebisha nafasi, na unachakatwa. Thamani za latitudo na longitudo zinasomwa kutoka kwenye ujumbe na kubadilishwa kuwa digrii za desimali kutoka kwenye muundo wa NMEA `(d)ddmm.mmmm`. Kazi ya `dm_to_sd` hufanya ubadilishaji huu.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Mwelekeo wa latitudo unakaguliwa, na ikiwa latitudo iko kusini, basi thamani inabadilishwa kuwa namba hasi. Vivyo hivyo kwa longitudo, ikiwa iko magharibi basi inabadilishwa kuwa namba hasi.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Hatimaye, kuratibu zinachapishwa kwenye koni, pamoja na idadi ya setilaiti zilizotumika kupata eneo.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Endesha msimbo. Ikiwa unatumia kifaa cha IoT cha kijumlisha, hakikisha programu ya CounterFit inaendeshwa na data ya GPS inatumwa.
+1. Endesha msimbo. Ikiwa unatumia kifaa cha Virtual IoT, hakikisha programu ya CounterFit inaendeshwa na data ya GPS inatumwa.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device), au folda ya [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) folda, au katika folda ya [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) folda.
 
-😀 Programu yako ya kihisi cha GPS yenye kufasiri data imefanikiwa!
+😀 Programu yako ya kihisi cha GPS yenye uchanganuzi wa data imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

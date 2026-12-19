@@ -1,44 +1,44 @@
-# Csatlakoztassa IoT eszközét a felhőhöz - Virtuális IoT hardver és Raspberry Pi
+# Csatlakoztasd IoT-eszközödet a felhőhöz – virtuális IoT-hardver és Raspberry Pi
 
-A lecke ezen részében csatlakoztatni fogja virtuális IoT eszközét vagy Raspberry Pi-jét az IoT Hubhoz, hogy telemetriát küldjön és parancsokat fogadjon.
+A lecke ezen részében csatlakoztatod virtuális IoT-eszközödet vagy Raspberry Pi-eszközödet az IoT Hubhoz, hogy telemetriai adatokat küldj és parancsokat fogadj.
 
-## Csatlakoztassa eszközét az IoT Hubhoz
+## Eszköz csatlakoztatása az IoT Hubhoz
 
 A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
 
-### Feladat - csatlakozás az IoT Hubhoz
+### Feladat – csatlakozás az IoT Hubhoz
 
-1. Nyissa meg a `soil-moisture-sensor` mappát a VS Code-ban. Győződjön meg arról, hogy a virtuális környezet fut a terminálban, ha virtuális IoT eszközt használ.
+1. Nyisd meg a `soil-moisture-sensor` mappát a VS Code-ban. Ha virtuális IoT-eszközt használsz, győződj meg arról, hogy a virtuális környezet fut a terminálban.
 
-1. Telepítsen néhány további Pip csomagot:
+1. Telepíts néhány további pip-csomagot:
 
     ```sh
     pip3 install azure-iot-device
     ```
 
-    Az `azure-iot-device` egy könyvtár, amely lehetővé teszi az IoT Hubbal való kommunikációt.
+    `azure-iot-device` egy könyvtár az IoT Hubbal való kommunikációhoz.
 
-1. Adja hozzá a következő importokat az `app.py` fájl tetejére, a meglévő importok alá:
+1. Add hozzá a következő importokat a `app.py` fájl tetejéhez, a meglévő importok alá:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    Ez a kód importálja az SDK-t az IoT Hubbal való kommunikációhoz.
+    Ez a kód importálja az IoT Hubbal való kommunikációhoz szükséges SDK-t.
 
-1. Távolítsa el az `import paho.mqtt.client as mqtt` sort, mivel erre a könyvtárra már nincs szükség. Távolítsa el az összes MQTT kódot, beleértve a témaneveket, az összes kódot, amely a `mqtt_client`-et használja, és a `handle_command`-ot. Tartsa meg a `while True:` ciklust, csak törölje a `mqtt_client.publish` sort ebből a ciklusból.
+1. Távolítsd el a `import paho.mqtt.client as mqtt` sort, mivel erre a könyvtárra már nincs szükség. Távolítsd el az összes MQTT-kódot, beleértve a témaneveket, a(z) `mqtt_client` és a `handle_command`. Tartsd meg a `while True:` ciklust, csak töröld a `mqtt_client.publish` sort ebből a ciklusból.
 
-1. Adja hozzá a következő kódot az import utasítások alá:
+1. Add hozzá a következő kódot az importutasítások alá:
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    Cserélje ki a `<connection string>` helyére azt a kapcsolat karakterláncot, amelyet korábban a lecke során az eszközhöz lekért.
+    Cseréld le a `<connection string>` értékét arra a kapcsolati karakterláncra, amelyet korábban, a lecke során lekértél az eszközhöz.
 
-    > 💁 Ez nem a legjobb gyakorlat. A kapcsolat karakterláncokat soha nem szabad a forráskódban tárolni, mivel ezek bekerülhetnek a verziókezelésbe, és bárki megtalálhatja őket. Itt az egyszerűség kedvéért tesszük ezt. Ideális esetben környezeti változót és egy olyan eszközt kellene használni, mint a [`python-dotenv`](https://pypi.org/project/python-dotenv/). Erről többet fog tanulni egy következő leckében.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. E kód alá adja hozzá a következőt, hogy létrehozzon egy eszköz kliens objektumot, amely képes kommunikálni az IoT Hubbal, és csatlakoztassa azt:
+1. A kód alá add hozzá a következő részt egy olyan eszköz-ügyfélobjektum létrehozásához, amely képes kommunikálni az IoT Hubbal, majd csatlakozni hozzá:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     print('Connected')
     ```
 
-1. Futtassa ezt a kódot. Látni fogja, hogy az eszköz csatlakozik.
+1. Futtasd ezt a kódot. Látni fogod, hogy az eszköz csatlakozik.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -57,28 +57,28 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     Soil moisture: 379
     ```
 
-## Telemetria küldése
+## Telemetriai adatok küldése
 
-Most, hogy az eszköz csatlakozott, telemetriát küldhet az IoT Hubnak az MQTT broker helyett.
+Most, hogy az eszköz csatlakozott, telemetriai adatokat küldhetsz az IoT Hubnak az MQTT-közvetítő helyett.
 
-### Feladat - telemetria küldése
+### Feladat – telemetriai adatok küldése
 
-1. Adja hozzá a következő kódot a `while True` ciklusba, közvetlenül az alvás előtt:
+1. Add hozzá a következő kódot a `while True` ciklusba, közvetlenül az alvási utasítás elé:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    Ez a kód létrehoz egy IoT Hub `Message`-t, amely a talajnedvesség-értéket JSON karakterláncként tartalmazza, majd ezt eszköz-felhő üzenetként elküldi az IoT Hubnak.
+    Ez a kód létrehoz egy IoT Hub `Message` -üzenetet, amely JSON-karakterláncként tartalmazza a talaj nedvességtartalmának értékét, majd eszközről felhőbe küldött üzenetként továbbítja azt az IoT Hubnak.
 
 ## Parancsok kezelése
 
-Az eszköznek kezelnie kell egy parancsot a szerver kódjától, hogy vezérelje a relét. Ez közvetlen metódus kérésként kerül elküldésre.
+Az eszköznek kezelnie kell a kiszolgálókódtól érkező, a relét vezérlő parancsot. Ez közvetlen metódushívásként érkezik.
 
-## Feladat - közvetlen metódus kérés kezelése
+## Feladat – közvetlen metódushívás kezelése
 
-1. Adja hozzá a következő kódot a `while True` ciklus elé:
+1. Add hozzá a következő kódot a `while True` ciklus elé:
 
     ```python
     def handle_method_request(request):
@@ -90,32 +90,34 @@ Az eszköznek kezelnie kell egy parancsot a szerver kódjától, hogy vezérelje
             relay.off()    
     ```
 
-    Ez definiál egy metódust, `handle_method_request`, amelyet akkor hívnak meg, amikor az IoT Hub közvetlen metódust hív meg. Minden közvetlen metódusnak van egy neve, és ez a kód egy `relay_on` nevű metódust vár, amely bekapcsolja a relét, valamint egy `relay_off` nevű metódust, amely kikapcsolja azt.
+    Ez egy metódust definiál, `handle_method_request`, amelyet az IoT Hub hív meg, amikor közvetlen metódushívás érkezik. Minden közvetlen metódusnak van neve, és ez a kód egy olyan metódust vár, amelynek neve `relay_on` bekapcsolja a relét, a(z) `relay_off` pedig kikapcsolja a relét.
 
-    > 💁 Ez egyetlen közvetlen metódus kérésben is megvalósítható, amely a relé kívánt állapotát egy payloadban adja át, amelyet a metódus kéréshez lehet csatolni, és amely elérhető a `request` objektumból.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. A közvetlen metódusok válaszra van szükségük, hogy jelezzék a hívó kódnak, hogy kezelték őket. Adja hozzá a következő kódot a `handle_method_request` függvény végéhez, hogy választ hozzon létre a kérésre:
+1. A közvetlen metódusoknak választ kell adniuk, hogy jelezzék a hívó kódnak, hogy a kérés feldolgozása megtörtént. Add hozzá a következő kódot a(z) `handle_method_request` függvény végéhez, hogy választ hozz létre a kérésre:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    Ez a kód válaszol a közvetlen metódus kérésre egy 200-as HTTP státuszkóddal, és visszaküldi ezt az IoT Hubnak.
+    Ez a kód 200-as HTTP-állapotkóddal válaszol a közvetlen metódushívásra, majd visszaküldi a választ az IoT Hubnak.
 
-1. Adja hozzá a következő kódot a függvény definíciója alá:
+1. Add hozzá a következő kódot a függvénydefiníció alá:
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    Ez a kód azt mondja az IoT Hub kliensnek, hogy hívja meg a `handle_method_request` függvényt, amikor egy közvetlen metódust hívnak meg.
+    Ez a kód arra utasítja az IoT Hub-ügyfelet, hogy hívja meg a(z) `handle_method_request` függvényt, amikor közvetlen metódushívás érkezik.
 
-> 💁 Ezt a kódot megtalálja a [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) vagy [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) mappában.
+> 💁 Ezt a kódot a(z) [kód/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) vagy a(z) [kód/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) mappában találod.
 
-😀 A talajnedvesség-érzékelő programja csatlakozott az IoT Hubhoz!
+😀 A talajnedvesség-érzékelő programod csatlakozott az IoT Hubhoz!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

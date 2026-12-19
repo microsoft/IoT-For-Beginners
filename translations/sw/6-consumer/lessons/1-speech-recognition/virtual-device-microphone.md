@@ -1,17 +1,19 @@
-# Sanidi kipaza sauti chako na spika - Vifaa vya IoT vya Kijumlishi
+# Sanidi maikrofoni na spika zako - Vifaa pepe vya IoT
 
-Vifaa vya IoT vya kijumlishi vitatumia kipaza sauti na spika zilizounganishwa kwenye kompyuta yako.
+Vifaa pepe vya IoT vitatumia maikrofoni na spika zilizounganishwa kwenye kompyuta yako.
 
-Ikiwa kompyuta yako haina kipaza sauti na spika zilizojengwa ndani, utahitaji kuziunganisha ukitumia vifaa unavyopendelea, kama vile:
+Ikiwa kompyuta yako haina maikrofoni na spika zilizojengewa ndani, utahitaji kuziunganisha kwa kutumia maunzi unayochagua, kama vile:
 
-* Kipaza sauti cha USB  
-* Spika za USB  
-* Spika zilizojengwa ndani ya kioo chako na zimeunganishwa kupitia HDMI  
-* Headset ya Bluetooth  
+* Maikrofoni ya USB
+* Spika za USB
+* Spika zilizojengewa ndani ya kifuatiliaji chako na zilizounganishwa kupitia HDMI
+* Kifaa cha sauti cha Bluetooth
 
-Rejelea maelekezo ya mtengenezaji wa vifaa vyako ili kusakinisha na kusanidi vifaa hivi.
+Tazama maagizo ya watengenezaji wa maunzi yako kuhusu jinsi ya kusakinisha na kusanidi maunzi haya.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

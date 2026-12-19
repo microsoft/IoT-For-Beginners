@@ -1,14 +1,14 @@
 # Build nightlight - Wio Terminal
 
-For dis part of di lesson, you go add LED to your Wio Terminal and use am to make nightlight.
+For dis lesson, you go add LED to your Wio Terminal and use am make nightlight.
 
 ## Hardware
 
-Di nightlight need actuator now.
+The nightlight need actuator now.
 
-Di actuator na **LED**, na [light-emitting diode](https://wikipedia.org/wiki/Light-emitting_diode) wey dey shine light when current pass through am. E be digital actuator wey get 2 states, on and off. If you send value of 1, e go turn di LED on, and 0 go turn am off. Dis one na external Grove actuator wey need to connect to di Wio Terminal.
+The actuator na **LED**, one [light-emitting diode](https://wikipedia.org/wiki/Light-emitting_diode) wey dey shine light when current dey pass through am. Na digital actuator wey get 2 states: on and off. If you send value of 1, LED go turn on, and 0 go turn am off. Na external Grove actuator, and you need connect am to the Wio Terminal.
 
-Di nightlight logic for pseudo-code be:
+The nightlight logic for pseudo-code be:
 
 ```output
 Check the light level.
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### Connect di LED
+### Connect the LED
 
-Di Grove LED na module wey get different LEDs, so you fit choose di color wey you like.
+The Grove LED come as module wey get different LEDs, so you fit choose the color wey you like.
 
-#### Task - connect di LED
+#### Task - connect the LED
 
-Connect di LED.
+Connect the LED.
 
-![A grove LED](../../../../../translated_images/grove-led.6c853be93f473cf2c439cfc74bb1064732b22251a83cedf66e62f783f9cc1a79.pcm.png)
+![One Grove LED](../../../../../translated_images/pcm/grove-led.6c853be93f473cf2.webp)
 
-1. Choose di LED wey you like and put di legs inside di two holes for di LED module.
+1. Choose the LED wey you like pass, then put the legs inside the two holes for the LED module.
 
-    LEDs na light-emitting diodes, and diodes na electronic device wey fit carry current only one way. Dis mean say di LED need to connect di correct way, if not e no go work.
+    LEDs na light-emitting diodes, and diodes na electronic devices wey current fit pass through only one direction. This mean say you gats connect the LED the correct way, if not e no go work.
 
-    One leg of di LED na di positive pin, di other one na di negative pin. Di LED no dey perfectly round, e dey small flat for one side. Di small flat side na di negative pin. When you dey connect di LED to di module, make sure say di pin wey dey di round side connect to di socket wey dem mark **+** for di outside of di module, and di flat side connect to di socket wey dey close to di middle of di module.
+    One leg of the LED na the positive pin, and the other one na the negative pin. The LED no round finish, and one side dey a bit flatter. The side wey flatter small na the negative pin. When you connect the LED to the module, make sure say the pin wey dey by the rounded side connect to the socket wey get mark **+** for the outside of the module, and the flatter side connect to the socket wey near the middle of the module.
 
-1. Di LED module get spin button wey fit control di brightness. Turn am all di way up first by rotating am anti-clockwise as e fit go using small Phillips head screwdriver.
+1. The LED module get spin button wey you fit use control how bright e go shine. First, turn am reach the highest level by rotating am anticlockwise as far as e fit go, using small Phillips-head screwdriver.
 
-1. Put one end of Grove cable inside di socket for di LED module. E go only enter one way.
+1. Put one end of Grove cable inside the socket for the LED module. E fit enter only one way.
 
-1. Make sure say di Wio Terminal no connect to your computer or any power supply, then connect di other end of di Grove cable to di right-hand side Grove socket for di Wio Terminal as you dey look di screen. Dis socket na di one wey far pass di power button.
+1. Make sure say the Wio Terminal no connect to your computer or any other power supply, then connect the other end of the Grove cable to the right-side Grove socket on the Wio Terminal as you dey look the screen. Na the socket wey farthest from the power button.
 
-    > 💁 Di right-hand Grove socket fit work with analog or digital sensors and actuators. Di left-hand socket na for I<sup>2</sup>C and digital sensors and actuators only. I<sup>2</sup>C go dey explain for later lesson.
+    > 💁 You fit use the right-side Grove socket with analog or digital sensors and actuators. The left-side socket na for I<sup>2</sup>C and digital sensors and actuators only. I<sup>2</sup>Dem go cover C for one later lesson.
 
-![Di grove LED wey connect to di right hand socket](../../../../../translated_images/pcm/wio-led.265a1897e72d7f21.webp)
+![The Grove LED wey connect to the right-side socket](../../../../../translated_images/pcm/wio-led.265a1897e72d7f21.webp)
 
-## Program di nightlight
+## Program the nightlight
 
-Now you fit program di nightlight using di built-in light sensor and di Grove LED.
+You fit program the nightlight now, using the built-in light sensor and the Grove LED.
 
-### Task - program di nightlight
+### Task - program the nightlight
 
-Program di nightlight.
+Program the nightlight.
 
-1. Open di nightlight project for VS Code wey you create for di last part of dis assignment.
+1. Open the nightlight project wey you create for the previous part of this assignment inside VS Code
 
-1. Add dis line to di bottom of di `setup` function:
+1. Add this line for the bottom of the `setup` function:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Dis line dey configure di pin wey dem dey use to communicate with di LED through di Grove port.
+    This line set up the pin wey dey communicate with the LED through the Grove port.
 
-    Di `D0` pin na di digital pin for di right-hand Grove socket. Dis pin dey set to `OUTPUT`, meaning e dey connect to actuator and data go dey write to di pin.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Add dis code immediately before di `delay` for di loop function:
+1. Add this code just before the `delay` inside the loop function:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Program di nightlight.
     }
     ```
 
-    Dis code dey check di `light` value. If e dey less than 300, e go send `HIGH` value to di `D0` digital pin. Dis `HIGH` na value of 1, e go turn di LED on. If di light dey 300 or more, e go send `LOW` value of 0 to di pin, e go turn di LED off.
+    This code check the `light` value. If e less than 300, e send `HIGH` value to the `D0` digital pin. This `HIGH` na value of 1, wey turn on the LED. If the light value reach 300 or pass am, e send value of `LOW` 0 to the pin, wey turn off the LED.
 
-    > 💁 When you dey send digital values to actuators, LOW value na 0v, and HIGH value na di max voltage for di device. For di Wio Terminal, di HIGH voltage na 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Connect di Wio Terminal back to your computer, and upload di new code like you do before.
+1. Connect the Wio Terminal back to your computer, then upload the new code the same way you do before.
 
-1. Connect di Serial Monitor. Di light values go dey show for di terminal.
+1. Connect the Serial Monitor. E go show light values for the terminal.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,17 +101,17 @@ Program di nightlight.
     Light value: 344
     ```
 
-1. Cover and uncover di light sensor. You go notice say di LED go light up if di light level dey 300 or less, and e go off when di light level dey more than 300.
+1. Cover and uncover the light sensor. Check how the LED go turn on if the light level na 300 or lower, and turn off when the light level pass 300.
 
-![Di LED wey connect to di WIO dey turn on and off as di light level dey change](../../../../../images/wio-running-assignment-1-1.gif)
+![The LED wey connect to the WIO dey turn on and off as the light level change](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 You fit find dis code for di [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) folder.
+> 💁 You fit find this code inside the [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) folder.
 
 😀 Your nightlight program work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey im native language na di main source wey you go trust. For important mata, e better make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

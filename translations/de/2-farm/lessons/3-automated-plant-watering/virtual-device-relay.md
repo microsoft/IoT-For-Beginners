@@ -1,66 +1,66 @@
-# Steuerung eines Relais - Virtuelle IoT-Hardware
+# Ein Relais steuern – Virtuelle IoT-Hardware
 
-In diesem Teil der Lektion fügen Sie Ihrem virtuellen IoT-Gerät zusätzlich zum Bodenfeuchtigkeitssensor ein Relais hinzu und steuern es basierend auf dem Bodenfeuchtigkeitswert.
+In diesem Teil der Lektion fügen Sie Ihrem virtuellen IoT-Gerät zusätzlich zum Bodenfeuchtigkeitssensor ein Relais hinzu und steuern es anhand des Bodenfeuchtigkeitswerts.
 
 ## Virtuelle Hardware
 
-Das virtuelle IoT-Gerät wird ein simuliertes Grove-Relais verwenden. Dies hält das Labor identisch mit der Verwendung eines Raspberry Pi mit einem physischen Grove-Relais.
+Das virtuelle IoT-Gerät verwendet ein simuliertes Grove-Relais. Dadurch entspricht dieses Labor der Verwendung eines Raspberry Pi mit einem physischen Grove-Relais.
 
-Bei einem physischen IoT-Gerät wäre das Relais ein normalerweise offenes Relais (das bedeutet, dass der Ausgangskreis offen oder getrennt ist, wenn kein Signal an das Relais gesendet wird). Ein solches Relais kann Ausgangskreise bis zu 250V und 10A handhaben.
+Bei einem physischen IoT-Gerät wäre das Relais ein Schließer (Das bedeutet, dass der Ausgangsstromkreis geöffnet, also getrennt ist, wenn kein Signal an das Relais gesendet wird). Ein solches Relais kann Ausgangsstromkreise mit bis zu 250 V und 10 A schalten.
 
-### Relais zu CounterFit hinzufügen
+### Das Relais zu CounterFit hinzufügen
 
-Um ein virtuelles Relais zu verwenden, müssen Sie es zur CounterFit-App hinzufügen.
+Um ein virtuelles Relais zu verwenden, müssen Sie es zur CounterFit-App hinzufügen
 
 #### Aufgabe
 
 Fügen Sie das Relais zur CounterFit-App hinzu.
 
-1. Öffnen Sie das `soil-moisture-sensor`-Projekt aus der letzten Lektion in VS Code, falls es noch nicht geöffnet ist. Sie werden dieses Projekt erweitern.
+1. Öffnen Sie das `soil-moisture-sensor` Projekt aus der vorherigen Lektion in VS Code, falls es nicht bereits geöffnet ist. Sie werden dieses Projekt erweitern.
 
-1. Stellen Sie sicher, dass die CounterFit-Web-App läuft.
+1. Stellen Sie sicher, dass die CounterFit-Web-App ausgeführt wird
 
 1. Erstellen Sie ein Relais:
 
-    1. Wählen Sie im Feld *Create actuator* im Bereich *Actuators* im Dropdown-Menü *Actuator type* die Option *Relay* aus.
+    1. Wählen Sie im Feld *Create actuator* im Bereich *Actuators* das Dropdown-Menü *Actuator type* aus und wählen Sie *Relay*.
 
-    1. Setzen Sie den *Pin* auf *5*.
+    1. Legen Sie den *Pin* auf *5*
 
-    1. Wählen Sie die Schaltfläche **Add**, um das Relais auf Pin 5 zu erstellen.
+    1. Wählen Sie die Schaltfläche **Add** aus, um das Relais an Pin 5 zu erstellen
 
     ![Die Relais-Einstellungen](../../../../../translated_images/de/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Das Relais wird erstellt und erscheint in der Aktuatorenliste.
+    Das Relais wird erstellt und in der Aktorenliste angezeigt.
 
     ![Das erstellte Relais](../../../../../translated_images/de/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
-## Relais programmieren
+## Das Relais programmieren
 
-Die Bodenfeuchtigkeitssensor-App kann jetzt so programmiert werden, dass sie das virtuelle Relais verwendet.
+Die App für den Bodenfeuchtigkeitssensor kann nun so programmiert werden, dass sie das virtuelle Relais verwendet.
 
 ### Aufgabe
 
 Programmieren Sie das virtuelle Gerät.
 
-1. Öffnen Sie das `soil-moisture-sensor`-Projekt aus der letzten Lektion in VS Code, falls es noch nicht geöffnet ist. Sie werden dieses Projekt erweitern.
+1. Öffnen Sie das `soil-moisture-sensor` Projekt aus der vorherigen Lektion in VS Code, falls es nicht bereits geöffnet ist. Sie werden dieses Projekt erweitern.
 
-1. Fügen Sie den folgenden Code unter den bestehenden Imports in die Datei `app.py` ein:
+1. Fügen Sie den folgenden Code in die `app.py` Datei unterhalb der vorhandenen Imports ein:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Diese Anweisung importiert das `GroveRelay` aus den Grove Python Shim-Bibliotheken, um mit dem virtuellen Grove-Relais zu interagieren.
+    Diese Anweisung importiert das `GroveRelay` aus den Grove-Python-Shim-Bibliotheken, um mit dem virtuellen Grove-Relais zu interagieren.
 
-1. Fügen Sie den folgenden Code unter der Deklaration der `ADC`-Klasse ein, um eine `GroveRelay`-Instanz zu erstellen:
+1. Fügen Sie den folgenden Code unterhalb der Deklaration der `ADC` Klasse ein, um eine `GroveRelay` Instanz zu erstellen:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Dies erstellt ein Relais, das Pin **5** verwendet, den Pin, an den Sie das Relais angeschlossen haben.
+    Damit wird ein Relais an Pin **5**, erstellt, also an dem Pin, an den Sie das Relais angeschlossen haben.
 
-1. Um zu testen, ob das Relais funktioniert, fügen Sie Folgendes in die `while True:`-Schleife ein:
+1. Um zu testen, ob das Relais funktioniert, fügen Sie den folgenden Code zur `while True:` Schleife hinzu:
 
     ```python
     relay.on()
@@ -70,19 +70,19 @@ Programmieren Sie das virtuelle Gerät.
 
     Der Code schaltet das Relais ein, wartet 0,5 Sekunden und schaltet es dann wieder aus.
 
-1. Führen Sie die Python-App aus. Das Relais wird alle 10 Sekunden ein- und ausgeschaltet, mit einer halben Sekunde Verzögerung zwischen Ein- und Ausschalten. Sie werden sehen, wie das virtuelle Relais in der CounterFit-App geschlossen und geöffnet wird, wenn das Relais ein- und ausgeschaltet wird.
+1. Führen Sie die Python-App aus. Das Relais wird alle 10 Sekunden ein- und ausgeschaltet, mit einer halben Sekunde Verzögerung zwischen dem Ein- und Ausschalten. In der CounterFit-App sehen Sie, wie das virtuelle Relais schließt und öffnet, wenn es ein- und ausgeschaltet wird.
 
-    ![Das virtuelle Relais schaltet sich ein und aus](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Das virtuelle Relais wird ein- und ausgeschaltet](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Relais basierend auf Bodenfeuchtigkeit steuern
+## Das Relais anhand der Bodenfeuchtigkeit steuern
 
-Jetzt, da das Relais funktioniert, kann es basierend auf den Bodenfeuchtigkeitswerten gesteuert werden.
+Nachdem das Relais nun funktioniert, kann es abhängig von den Messwerten der Bodenfeuchtigkeit gesteuert werden.
 
 ### Aufgabe
 
 Steuern Sie das Relais.
 
-1. Löschen Sie die 3 Codezeilen, die Sie hinzugefügt haben, um das Relais zu testen. Ersetzen Sie sie durch den folgenden Code an derselben Stelle:
+1. Löschen Sie die drei Codezeilen, die Sie zum Testen des Relais hinzugefügt haben. Ersetzen Sie sie durch den folgenden Code:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Steuern Sie das Relais.
         relay.off()
     ```
 
-    Dieser Code überprüft den Bodenfeuchtigkeitswert vom Bodenfeuchtigkeitssensor. Wenn er über 450 liegt, wird das Relais eingeschaltet, und wenn er unter 450 fällt, wird es ausgeschaltet.
+    Dieser Code prüft den Bodenfeuchtigkeitswert des Bodenfeuchtigkeitssensors. Liegt er über 450, schaltet der Code das Relais ein; fällt er unter 450, schaltet er es aus.
 
-    > 💁 Denken Sie daran: Der kapazitive Bodenfeuchtigkeitssensor liest niedrigere Werte, je mehr Feuchtigkeit im Boden vorhanden ist, und umgekehrt.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Führen Sie die Python-App aus. Sie werden sehen, wie das Relais je nach Bodenfeuchtigkeitswerten ein- oder ausgeschaltet wird. Ändern Sie die *Value*- oder *Random*-Einstellungen des Bodenfeuchtigkeitssensors, um den Wert zu ändern.
+1. Führen Sie die Python-App aus. Je nach Bodenfeuchtigkeitswert wird das Relais ein- oder ausgeschaltet. Ändern Sie den *Wert* oder die *Zufalls* einstellungen des Bodenfeuchtigkeitssensors, um zu sehen, wie sich der Wert ändert.
 
     ```output
     Soil Moisture: 638
@@ -108,9 +108,13 @@ Steuern Sie das Relais.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 Diesen Code finden Sie im Ordner [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Ihr Programm zur Steuerung eines virtuellen Bodenfeuchtigkeitssensors mit einem Relais war ein Erfolg!
+😀 Ihr Programm, in dem der virtuelle Bodenfeuchtigkeitssensor ein Relais steuert, funktioniert!!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

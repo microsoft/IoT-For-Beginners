@@ -1,20 +1,20 @@
-# क्यामेराबाट लिइएको तस्बिर वर्गीकरण गर्नुहोस् - Wio Terminal
+# तस्बिर वर्गीकरण गर्नुहोस् - Wio Terminal
 
-यस पाठको यस भागमा, तपाईं क्यामेराले लिएको तस्बिरलाई Custom Vision सेवामा पठाएर वर्गीकरण गर्नुहुनेछ।
+यस पाठको यस भागमा, तपाईं क्यामेराले खिचेको तस्बिरलाई वर्गीकरण गर्न Custom Vision सेवामा पठाउनुहुनेछ।
 
 ## तस्बिर वर्गीकरण गर्नुहोस्
 
-Custom Vision सेवामा REST API छ, जसलाई Wio Terminal बाट तस्बिर वर्गीकरण गर्न कल गर्न सकिन्छ। यो REST API HTTPS कनेक्शनमार्फत पहुँच गरिन्छ - सुरक्षित HTTP कनेक्शन।
+Custom Vision सेवामा REST API छ, जसलाई Wio Terminal बाट तस्बिर वर्गीकरण गर्न प्रयोग गर्न सकिन्छ। यो REST API HTTPS जडानमार्फत पहुँच गरिन्छ — यो सुरक्षित HTTP जडान हो।
 
-HTTPS अन्तर्क्रियामा, क्लाइन्ट कोडले पहुँच गरिरहेको सर्भरबाट सार्वजनिक किज सर्टिफिकेट अनुरोध गर्नुपर्छ, र त्यसलाई प्रयोग गरेर पठाइएको ट्राफिकलाई इन्क्रिप्ट गर्नुपर्छ। तपाईंको वेब ब्राउजरले यो स्वचालित रूपमा गर्छ, तर माइक्रोकन्ट्रोलरले गर्दैन। तपाईंले यो सर्टिफिकेट म्यानुअली अनुरोध गर्नुपर्छ र यसलाई REST API सँग सुरक्षित कनेक्शन बनाउन प्रयोग गर्नुपर्छ। यी सर्टिफिकेटहरू परिवर्तन हुँदैनन्, त्यसैले एकपटक तपाईंले सर्टिफिकेट प्राप्त गरेपछि, यसलाई तपाईंको एप्लिकेसनमा हार्ड कोड गर्न सकिन्छ।
+HTTPS एन्डपोइन्टहरूसँग काम गर्दा, क्लाइन्ट कोडले पहुँच गरिरहेको सर्भरबाट सार्वजनिक कुञ्जी प्रमाणपत्र माग्नुपर्छ र पठाउने ट्राफिक इन्क्रिप्ट गर्न त्यसलाई प्रयोग गर्नुपर्छ। तपाईंको वेब ब्राउजरले यो काम आफैँ गर्छ, तर माइक्रोकन्ट्रोलरहरूले गर्दैनन्। तपाईंले यो प्रमाणपत्र म्यानुअल रूपमा मागेर REST API मा सुरक्षित जडान बनाउन प्रयोग गर्नुपर्नेछ। यी प्रमाणपत्रहरू परिवर्तन हुँदैनन्, त्यसैले एकपटक प्रमाणपत्र पाएपछि, यसलाई आफ्नो अनुप्रयोगमा हार्डकोड गर्न सकिन्छ।
 
-यी सर्टिफिकेटहरूमा सार्वजनिक किजहरू हुन्छन्, र सुरक्षित राख्न आवश्यक छैन। तपाईंले यसलाई आफ्नो सोर्स कोडमा प्रयोग गर्न सक्नुहुन्छ र GitHub जस्ता सार्वजनिक स्थानहरूमा साझा गर्न सक्नुहुन्छ।
+यी प्रमाणपत्रहरूमा सार्वजनिक कुञ्जीहरू हुन्छन् र तिनलाई सुरक्षित राख्न आवश्यक पर्दैन। तपाईंले तिनलाई आफ्नो स्रोत कोडमा प्रयोग गर्न र GitHub जस्ता ठाउँहरूमा सार्वजनिक रूपमा साझा गर्न सक्नुहुन्छ।
 
 ### कार्य - SSL क्लाइन्ट सेटअप गर्नुहोस्
 
-1. यदि `fruit-quality-detector` एप प्रोजेक्ट खुला छैन भने यसलाई खोल्नुहोस्।
+1. खोल्नुहोस् `fruit-quality-detector` यदि पहिले नै खुला छैन भने app प्रोजेक्ट।
 
-1. `config.h` हेडर फाइल खोल्नुहोस्, र निम्न थप्नुहोस्:
+1. खोल्नुहोस् `config.h` हेडर फाइल र निम्न सामग्री थप्नुहोस्:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,31 +54,31 @@ HTTPS अन्तर्क्रियामा, क्लाइन्ट क�
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    यो *Microsoft Azure DigiCert Global Root G2 certificate* हो - यो धेरै Azure सेवाहरूले विश्वव्यापी रूपमा प्रयोग गर्ने सर्टिफिकेट हो।
+    यो *Microsoft Azure DigiCert Global Root G2 प्रमाणपत्र* हो — यो विश्वभरका धेरै Azure सेवाहरूले प्रयोग गर्ने प्रमाणपत्रहरूमध्ये एउटा हो।
 
-    > 💁 यो सर्टिफिकेट प्रयोग गर्नुपर्ने हो भनेर हेर्नका लागि, macOS वा Linux मा निम्न कमाण्ड चलाउनुहोस्। यदि तपाईं Windows प्रयोग गर्दै हुनुहुन्छ भने, तपाईं यो कमाण्ड [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) प्रयोग गरेर चलाउन सक्नुहुन्छ:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > आउटपुटले DigiCert Global Root G2 सर्टिफिकेट सूचीबद्ध गर्नेछ।
+    > आउटपुटमा DigiCert Global Root G2 प्रमाणपत्र देखिनेछ।
 
-1. `main.cpp` खोल्नुहोस् र निम्न इनक्लुड डाइरेक्टिभ थप्नुहोस्:
+1. खोल्नुहोस् `main.cpp` र निम्न include निर्देशन थप्नुहोस्:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. इनक्लुड डाइरेक्टिभहरू तल, `WifiClientSecure` को एक इन्स्ट्यान्स घोषणा गर्नुहोस्:
+1. include निर्देशनहरूमुनि, यसको एउटा instance घोषणा गर्नुहोस् `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    यो क्लासमा HTTPS मार्फत वेब अन्तर्क्रियासँग संवाद गर्न कोड हुन्छ।
+    यो क्लासमा HTTPS मार्फत वेब एन्डपोइन्टहरूसँग सञ्चार गर्ने कोड हुन्छ।
 
-1. `connectWiFi` मेथडमा, WiFiClientSecure लाई DigiCert Global Root G2 सर्टिफिकेट प्रयोग गर्न सेट गर्नुहोस्:
+1. यसको `connectWiFi` विधिमा, WiFiClientSecure लाई DigiCert Global Root G2 प्रमाणपत्र प्रयोग गर्ने गरी सेट गर्नुहोस्:
 
     ```cpp
     client.setCACert(CERTIFICATE);
@@ -86,30 +86,30 @@ HTTPS अन्तर्क्रियामा, क्लाइन्ट क�
 
 ### कार्य - तस्बिर वर्गीकरण गर्नुहोस्
 
-1. `platformio.ini` फाइलको `lib_deps` सूचीमा निम्न थप्नुहोस्:
+1. निम्नलाई `lib_deps` सूचीमा अतिरिक्त पङ्क्तिका रूपमा `platformio.ini` फाइलमा थप्नुहोस्:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    यसले [ArduinoJson](https://arduinojson.org), एक Arduino JSON लाइब्रेरी आयात गर्छ, र REST API बाट JSON प्रतिक्रिया डिकोड गर्न प्रयोग गरिनेछ।
+    यसले आयात गर्छ [ArduinoJson](https://arduinojson.org), Arduino JSON लाइब्रेरी, जसलाई REST API बाट आएको JSON प्रतिक्रियालाई डिकोड गर्न प्रयोग गरिनेछ।
 
-1. `config.h` मा, Custom Vision सेवाबाट प्रिडिक्शन URL र Key का लागि कन्स्ट्यान्टहरू थप्नुहोस्:
+1. यसमा `config.h`Custom Vision सेवाबाट प्राप्त पूर्वानुमान URL र Key का लागि स्थिराङ्कहरू थप्नुहोस्:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` लाई Custom Vision बाट प्रिडिक्शन URL ले प्रतिस्थापन गर्नुहोस्। `<PREDICTION_KEY>` लाई प्रिडिक्शन कीले प्रतिस्थापन गर्नुहोस्।
+    लाई बदल्नुहोस् `<PREDICTION_URL>` Custom Vision को पूर्वानुमान URL ले। लाई बदल्नुहोस् `<PREDICTION_KEY>` पूर्वानुमान कुञ्जीले।
 
-1. `main.cpp` मा ArduinoJson लाइब्रेरीको लागि इनक्लुड डाइरेक्टिभ थप्नुहोस्:
+1. यसमा `main.cpp`ArduinoJson लाइब्रेरीका लागि include निर्देशन थप्नुहोस्:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp` मा, `buttonPressed` फंक्शनभन्दा माथि निम्न फंक्शन थप्नुहोस्:
+1. निम्न फङ्सन थप्नुहोस् `main.cpp`मा, `buttonPressed` फङ्सनभन्दा माथि।
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPS अन्तर्क्रियामा, क्लाइन्ट क�
     }
     ```
 
-    यो कोडले `HTTPClient` घोषणा गरेर सुरु गर्छ - यो क्लासमा REST API सँग अन्तर्क्रिया गर्न मेथडहरू हुन्छन्। त्यसपछि क्लाइन्टलाई Azure सार्वजनिक किजको साथ सेटअप गरिएको `WiFiClientSecure` इन्स्ट्यान्स प्रयोग गरेर प्रिडिक्शन URL सँग जडान गर्छ।
+    यो कोडले सुरुमा एउटा `HTTPClient` घोषणा गर्छ — यो REST API सँग अन्तरक्रिया गर्ने विधिहरू भएको क्लास हो। त्यसपछि यसले क्लाइन्टलाई पूर्वानुमान URL मा जडान गर्छ, र `WiFiClientSecure` Azure सार्वजनिक कुञ्जीसहित सेटअप गरिएको instance प्रयोग गर्छ।
 
-    जडान भएपछि, यो हेडरहरू पठाउँछ - REST API विरुद्ध गरिने अनुरोधको बारेमा जानकारी। `Content-Type` हेडरले API कलले कच्चा बाइनरी डाटा पठाउने संकेत गर्छ, `Prediction-Key` हेडरले Custom Vision प्रिडिक्शन की पास गर्छ।
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    त्यसपछि HTTP क्लाइन्टमा POST अनुरोध गरिन्छ, जसले बाइट एरे अपलोड गर्छ। यो क्यामेराबाट लिइएको JPEG तस्बिर समावेश गर्नेछ जब यो फंक्शन कल गरिन्छ।
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST अनुरोध डाटा पठाउन र प्रतिक्रिया प्राप्त गर्नका लागि हो। अन्य अनुरोध प्रकारहरू जस्तै GET अनुरोधहरू डाटा प्राप्त गर्नका लागि प्रयोग गरिन्छ। GET अनुरोधहरू तपाईंको वेब ब्राउजरले वेब पेज लोड गर्न प्रयोग गर्छ।
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST अनुरोधले प्रतिक्रिया स्टाटस कोड फर्काउँछ। यी राम्रोसँग परिभाषित मानहरू हुन्, जहाँ 200 को अर्थ **OK** हो - POST अनुरोध सफल भयो।
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 तपाईं सबै प्रतिक्रिया स्टाटस कोडहरू [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes) मा हेर्न सक्नुहुन्छ।
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    यदि 200 फर्काइन्छ भने, परिणाम HTTP क्लाइन्टबाट पढिन्छ। यो REST API बाट JSON डकुमेन्टको रूपमा प्रिडिक्शनको साथ टेक्स्ट प्रतिक्रिया हो। JSON निम्न स्वरूपमा हुन्छ:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPS अन्तर्क्रियामा, क्लाइन्ट क�
     }
     ```
 
-    यहाँ महत्त्वपूर्ण भाग `predictions` एरे हो। यसमा प्रिडिक्शनहरू समावेश छन्, प्रत्येक ट्यागको लागि एक प्रविष्टि ट्याग नाम र सम्भाव्यता सहित। फर्काइएका सम्भाव्यता 0-1 बीचका फ्लोटिङ पोइन्ट नम्बरहरू हुन्, जहाँ 0 को अर्थ 0% सम्भाव्यता र 1 को अर्थ 100% सम्भाव्यता हो।
+    यहाँको महत्त्वपूर्ण भाग `predictions` एरे हो। यसमा पूर्वानुमानहरू हुन्छन्; प्रत्येक ट्यागका लागि एउटा प्रविष्टिमा ट्यागको नाम र सम्भाव्यता हुन्छ। फर्काइएका सम्भाव्यताहरू 0-1 बीचका फ्लोटिङ-पोइन्ट सङ्ख्या हुन्। 0 भनेको ट्यागसँग मेल खाने सम्भावना 0% र 1 भनेको 100% हो।
 
-    > 💁 इमेज क्लासिफायरहरूले प्रयोग गरिएका सबै ट्यागहरूको प्रतिशत फर्काउँछन्। प्रत्येक ट्यागसँग तस्बिरले उक्त ट्यागसँग मेल खाने सम्भाव्यता हुन्छ।
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    यो JSON डिकोड गरिन्छ, र प्रत्येक ट्यागको सम्भाव्यता सिरियल मोनिटरमा पठाइन्छ।
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` फंक्शनमा, SD कार्डमा बचत गर्ने कोडलाई `classifyImage` कलले प्रतिस्थापन गर्नुहोस्, वा तस्बिर लेखिएको भए पनि **बफर मेटाउनु अघि** यसलाई थप्नुहोस्:
+1. यसको `buttonPressed` फङ्सनमा, SD कार्डमा बचत गर्ने कोडलाई यसको कलले बदल्नुहोस् `classifyImage`वा तस्बिर लेखिसकेपछि थप्नुहोस्, तर **भन्दा पहिले** बफर मेटाइन्छ:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 यदि तपाईं SD कार्डमा बचत गर्ने कोड प्रतिस्थापन गर्नुहुन्छ भने, तपाईं आफ्नो कोड सफा गर्न `setupSDCard` र `saveToSDCard` फंक्शनहरू हटाउन सक्नुहुन्छ।
+    > 💁 यदि तपाईंले SD कार्डमा बचत गर्ने कोड बदल्नुभयो भने, तपाईंले `setupSDCard` र `saveToSDCard` फङ्सनहरू हटाएर आफ्नो कोड सफा गर्न सक्नुहुन्छ।
 
-1. आफ्नो कोड अपलोड र चलाउनुहोस्। क्यामेरालाई केही फलफूलतर्फ सोझ्याउनुहोस् र C बटन थिच्नुहोस्। तपाईं सिरियल मोनिटरमा आउटपुट देख्नुहुनेछ:
+1. आफ्नो कोड अपलोड गरेर चलाउनुहोस्। क्यामेरालाई केही फलतर्फ तेर्स्याउनुहोस् र C बटन थिच्नुहोस्। सिरियल मनिटरमा आउटपुट देख्नुहुनेछ:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ HTTPS अन्तर्क्रियामा, क्लाइन्ट क�
     unripe: 43.16%
     ```
 
-    तपाईंले लिएको तस्बिर र यी मानहरू Custom Vision को **Predictions** ट्याबमा देख्न सक्नुहुन्छ।
+    खिचिएको तस्बिर र यी मानहरू **पूर्वानुमानहरू** ट्याबमा Custom Vision भित्र देख्न सक्नुहुनेछ।
 
-    ![Custom Vision मा एउटा केरा, 56.8% मा पाको र 43.1% मा अपाको भनेर प्रिडिक्ट गरिएको](../../../../../translated_images/ne/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ne/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 तपाईं यो कोड [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) फोल्डरमा पाउन सक्नुहुन्छ।
+> 💁 तपाईंले यो कोड [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) फोल्डरमा फेला पार्न सक्नुहुन्छ।
 
-😀 तपाईंको फलफूल गुणस्तर वर्गीकरण कार्यक्रम सफल भयो!
+😀 तपाईंको फलको गुणस्तर वर्गीकरण गर्ने कार्यक्रम सफल भयो!
 
 ---
 
-**अस्वीकरण**:  
-यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको छ। हामी शुद्धताको लागि प्रयास गर्छौं, तर कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादहरूमा त्रुटि वा अशुद्धता हुन सक्छ। यसको मूल भाषा मा रहेको मूल दस्तावेज़लाई आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीको लागि, व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न हुने कुनै पनि गलतफहमी वा गलत व्याख्याको लागि हामी जिम्मेवार हुने छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,74 +1,74 @@
-# 画像をキャプチャする - 仮想IoTハードウェア
+# 画像をキャプチャする - Virtual IoT Hardware
 
-このレッスンでは、仮想IoTデバイスにカメラセンサーを追加し、画像を読み取る方法を学びます。
+このレッスンのパートでは、仮想IoTデバイスにカメラセンサーを追加し、画像を読み取ります。
 
 ## ハードウェア
 
-仮想IoTデバイスは、ファイルからの画像またはウェブカメラからの画像を送信するシミュレートされたカメラを使用します。
+仮想IoTデバイスでは、ファイルまたはWebカメラからの画像を送信するシミュレートされたカメラを使用します。
 
 ### CounterFitにカメラを追加する
 
-仮想カメラを使用するには、CounterFitアプリにカメラを追加する必要があります。
+仮想カメラを使用するには、CounterFitアプリにカメラを追加する必要があります
 
 #### タスク - CounterFitにカメラを追加する
 
 CounterFitアプリにカメラを追加します。
 
-1. `fruit-quality-detector`というフォルダーに`app.py`という単一のファイルを持つ新しいPythonアプリを作成し、Python仮想環境を設定して、CounterFitのpipパッケージを追加します。
+1. コンピューター上の、という名前のフォルダーに新しいPythonアプリを作成します `fruit-quality-detector` という名前のファイルを1つだけ含めます `app.py` Python仮想環境を作成し、CounterFitのpipパッケージを追加します。
 
-    > ⚠️ 必要に応じて、[レッスン1でのCounterFit Pythonプロジェクトの作成と設定に関する手順](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md)を参照してください。
+    > ⚠️ 必要に応じて、 [レッスン1のCounterFit Pythonプロジェクトの作成とセットアップに関する手順を参照してください](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. 追加のPipパッケージをインストールして、Cameraセンサーと通信できるCounterFit shimをインストールします。このshimは、一部の[Picamera Pipパッケージ](https://pypi.org/project/picamera/)をシミュレートします。仮想環境が有効化されたターミナルからインストールしてください。
+1. センサーの一部をシミュレートしてカメラセンサーと通信するCounterFit shimをインストールするため、追加のPipパッケージをインストールします [Picamera Pipパッケージ](https://pypi.org/project/picamera/)。仮想環境を有効にした状態で、ターミナルからインストールしてください。
 
     ```sh
     pip install counterfit-shims-picamera
     ```
 
-1. CounterFitウェブアプリが実行中であることを確認します。
+1. CounterFit Webアプリが実行中であることを確認します
 
-1. カメラを作成します：
+1. カメラを作成します:
 
-    1. *Sensors*ペインの*Create sensor*ボックスで、*Sensor type*ボックスをドロップダウンし、*Camera*を選択します。
+    1. の中で <em>センサーを作成</em> ボックスを、 <em>センサー</em> ペインで開き、 <em>センサータイプ</em> ボックスから <em>カメラ</em>.
 
-    1. *Name*を`Picamera`に設定します。
+    1. を設定します <em>名前</em> を次のように設定します `Picamera`
 
-    1. **Add**ボタンを選択してカメラを作成します。
+    1. を選択します <strong>追加</strong> ボタンをクリックしてカメラを作成します
 
-    ![カメラ設定](../../../../../translated_images/ja/counterfit-create-camera.a5de97f59c0bd3cb.webp)
+    ![カメラの設定](../../../../../translated_images/ja/counterfit-create-camera.a5de97f59c0bd3cb.webp)
 
-    カメラが作成され、センサーリストに表示されます。
+    カメラが作成され、センサー一覧に表示されます。
 
     ![作成されたカメラ](../../../../../translated_images/ja/counterfit-camera.001ec52194c8ee5d.webp)
 
 ## カメラをプログラムする
 
-仮想IoTデバイスは、仮想カメラを使用するようにプログラムできます。
+これで、仮想IoTデバイスをプログラムして仮想カメラを使用できます。
 
 ### タスク - カメラをプログラムする
 
 デバイスをプログラムします。
 
-1. `fruit-quality-detector`アプリがVS Codeで開かれていることを確認します。
+1. が `fruit-quality-detector` VS Codeで開いていることを確認します
 
-1. `app.py`ファイルを開きます。
+1. を開きます `app.py` ファイル
 
-1. CounterFitにアプリを接続するために、以下のコードを`app.py`の先頭に追加します：
+1. アプリをCounterFitに接続するため、次のコードを先頭に追加します: `app.py` 次のコードを追加します:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. 以下のコードを`app.py`ファイルに追加します：
+1. 次のコードを `app.py` ファイルに追加します:
 
     ```python
     import io
     from counterfit_shims_picamera import PiCamera
     ```
 
-    このコードは、必要なライブラリをインポートし、counterfit_shims_picameraライブラリの`PiCamera`クラスを含みます。
+    このコードは、必要なライブラリをいくつかインポートします。その中には `PiCamera` クラスも含まれます。これは counterfit_shims_picamera ライブラリに含まれています。
 
-1. カメラを初期化するために、以下のコードを追加します：
+1. カメラを初期化するため、次のコードをその下に追加します:
 
     ```python
     camera = PiCamera()
@@ -76,11 +76,11 @@ CounterFitアプリにカメラを追加します。
     camera.rotation = 0
     ```
 
-    このコードは、PiCameraオブジェクトを作成し、解像度を640x480に設定します。より高い解像度もサポートされていますが、画像分類器ははるかに小さい画像（227x227）で動作するため、大きな画像をキャプチャして送信する必要はありません。
+    このコードはPiCameraオブジェクトを作成し、解像度を640x480に設定します。より高い解像度にも対応していますが、画像分類器が扱う画像ははるかに小さいため (227x227) 大きな画像をキャプチャして送信する必要はありません。
 
-    `camera.rotation = 0`行は、画像の回転を度単位で設定します。ウェブカメラやファイルからの画像を回転させる必要がある場合は、適切に設定してください。例えば、横向きのウェブカメラで撮影したバナナの画像を縦向きに変更したい場合は、`camera.rotation = 90`に設定します。
+    The `camera.rotation = 0` line sets the rotation of the image in degrees. If you need to rotate the image from the webcam or the file, set this as appropriate. For example, if you want to change the image of a banana on a webcam in landscape mode to be portrait, set `camera.rotation = 90`.
 
-1. 画像をバイナリデータとしてキャプチャするために、以下のコードを追加します：
+1. 画像をバイナリデータとしてキャプチャするため、次のコードをその下に追加します:
 
     ```python
     image = io.BytesIO()
@@ -88,28 +88,32 @@ CounterFitアプリにカメラを追加します。
     image.seek(0)
     ```
 
-    このコードは、バイナリデータを格納するための`BytesIO`オブジェクトを作成します。画像はカメラからJPEGファイルとして読み取られ、このオブジェクトに格納されます。このオブジェクトには、データのどこにいるかを示す位置インジケーターがあり、必要に応じてデータを末尾に書き込むことができます。そのため、`image.seek(0)`行は、この位置を先頭に戻し、後で全データを読み取れるようにします。
+    このコードは、 `BytesIO` バイナリデータを格納するオブジェクトを作成します。画像はカメラからJPEGファイルとして読み取られ、このオブジェクトに格納されます。このオブジェクトには、データ内の現在位置を示す位置インジケーターがあります。必要に応じて末尾にデータを追加できるようにするため、 `image.seek(0)` 行で位置を先頭に戻し、後でデータ全体を読み取れるようにします。
 
-1. 以下のコードを追加して、画像をファイルに保存します：
+1. その下に、画像をファイルに保存するため、次のコードを追加します:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    このコードは、`image.jpg`という名前のファイルを開き、`BytesIO`オブジェクトからすべてのデータを読み取り、それをファイルに書き込みます。
+    このコードは、 `image.jpg` という名前のファイルを書き込み用に開き、 `BytesIO` オブジェクトからすべてのデータを読み取って、ファイルに書き込みます。
 
-    > 💁 画像を直接ファイルにキャプチャすることもできます。その場合は、`camera.capture`呼び出しにファイル名を渡します。このレッスンの後半で画像を画像分類器に送信するために、`BytesIO`オブジェクトを使用しています。
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. CounterFitでカメラがキャプチャする画像を設定します。*Source*を*File*に設定して画像ファイルをアップロードするか、*Source*を*WebCam*に設定してウェブカメラから画像をキャプチャします。画像を選択するかウェブカメラを選択した後、**Set**ボタンを必ず選択してください。
+1. CounterFitのカメラがキャプチャする画像を設定します。 <em>ソース</em> を <em>ファイル</em>, に設定して画像ファイルをアップロードするか、 <em>ソース</em> を *Webカメラ*, に設定すると、Webカメラから画像がキャプチャされます。画像を選択するかWebカメラを選択した後、 <strong>設定</strong> ボタンを選択してください。
 
-    ![CounterFitで画像ソースをファイルに設定し、ウェブカメラでバナナを持つ人を表示しているプレビュー](../../../../../translated_images/ja/counterfit-camera-options.eb3bd5150a8e7dff.webp)
+    ![画像ソースにファイルを設定し、Webカメラには人物がバナナを持っている様子がプレビュー表示されているCounterFit](../../../../../translated_images/ja/counterfit-camera-options.eb3bd5150a8e7dff.webp)
 
-1. 画像がキャプチャされ、現在のフォルダーに`image.jpg`として保存されます。このファイルはVS Codeのエクスプローラーに表示されます。ファイルを選択して画像を確認してください。回転が必要な場合は、`camera.rotation = 0`行を適切に更新し、再度撮影してください。
+1. 画像がキャプチャされ、現在のフォルダーに `image.jpg` として保存されます。このファイルはVS Codeのエクスプローラーで確認できます。ファイルを選択すると画像を表示できます。回転が必要な場合は、 `camera.rotation = 0` 行を適宜更新して、もう一度撮影してください。
 
-> 💁 このコードは[code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device)フォルダーにあります。
+> 💁 このコードは [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) フォルダーにあります。
 
-😀 カメラプログラムが成功しました！
+😀 カメラのプログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

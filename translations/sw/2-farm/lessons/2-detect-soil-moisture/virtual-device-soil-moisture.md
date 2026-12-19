@@ -1,56 +1,56 @@
-# Pima unyevu wa udongo - Vifaa vya IoT vya Kijumlisha
+# Pima unyevunyevu wa udongo - Vifaa pepe vya IoT
 
-Katika sehemu hii ya somo, utaongeza kihisi cha unyevu wa udongo cha capacitive kwenye kifaa chako cha IoT cha kijumlisha, na kusoma thamani kutoka kwake.
+Katika sehemu hii ya somo, utaongeza kitambuzi cha unyevunyevu wa udongo chenye uwezo wa kupima kapasitansi kwenye kifaa chako pepe cha IoT, na kusoma thamani kutoka kwake.
 
-## Vifaa vya Kijumlisha
+## Vifaa pepe
 
-Kifaa cha IoT cha kijumlisha kitatumia kihisi cha unyevu wa udongo cha capacitive cha Grove kilichosimuliwa. Hii inafanya maabara hii kuwa sawa na kutumia Raspberry Pi na kihisi cha unyevu wa udongo cha capacitive cha Grove cha kimwili.
+Kifaa pepe cha IoT kitatumia kitambuzi kilichoigwa cha Grove cha unyevunyevu wa udongo chenye uwezo wa kupima kapasitansi. Hii inafanya maabara hii iwe sawa na kutumia Raspberry Pi yenye kitambuzi halisi cha Grove cha unyevunyevu wa udongo chenye uwezo wa kupima kapasitansi.
 
-Katika kifaa cha IoT cha kimwili, kihisi cha unyevu wa udongo kingekuwa kihisi cha capacitive kinachopima unyevu wa udongo kwa kugundua uwezo wa udongo, mali inayobadilika kadri unyevu wa udongo unavyobadilika. Kadri unyevu wa udongo unavyoongezeka, ndivyo voltage inavyopungua.
+Katika kifaa halisi cha IoT, kitambuzi cha unyevunyevu wa udongo kingekuwa kitambuzi chenye uwezo wa kupima kapasitansi, ambacho hupima unyevunyevu wa udongo kwa kutambua kapasitansi ya udongo, sifa inayobadilika kadiri unyevunyevu wa udongo unavyobadilika. Kadiri unyevunyevu wa udongo unavyoongezeka, volteji hupungua.
 
-Hiki ni kihisi cha analogi, kwa hivyo kinatumia ADC ya biti 10 iliyosimuliwa kuripoti thamani kutoka 1-1,023.
+Hiki ni kitambuzi cha analogi, kwa hivyo hutumia ADC ya biti 10 iliyoigwa ili kuripoti thamani kati ya 1 na 1,023.
 
-### Ongeza kihisi cha unyevu wa udongo kwenye CounterFit
+### Ongeza kitambuzi cha unyevunyevu wa udongo kwenye CounterFit
 
-Ili kutumia kihisi cha unyevu wa udongo cha kijumlisha, unahitaji kukiongeza kwenye programu ya CounterFit.
+Ili kutumia kitambuzi pepe cha unyevunyevu wa udongo, unahitaji kukiongeza kwenye programu ya CounterFit
 
-#### Kazi - Ongeza kihisi cha unyevu wa udongo kwenye CounterFit
+#### Kazi - Ongeza kitambuzi cha unyevunyevu wa udongo kwenye CounterFit
 
-Ongeza kihisi cha unyevu wa udongo kwenye programu ya CounterFit.
+Ongeza kitambuzi cha unyevunyevu wa udongo kwenye programu ya CounterFit.
 
-1. Unda programu mpya ya Python kwenye kompyuta yako ndani ya folda inayoitwa `soil-moisture-sensor` yenye faili moja inayoitwa `app.py` na mazingira ya kijumlisha ya Python, na ongeza vifurushi vya pip vya CounterFit.
+1. Unda programu mpya ya Python kwenye kompyuta yako katika folda inayoitwa `soil-moisture-sensor` yenye faili moja inayoitwa `app.py` na mazingira pepe ya Python, kisha ongeza vifurushi vya pip vya CounterFit.
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda na kusanidi mradi wa Python wa CounterFit katika somo la 1 ikiwa inahitajika](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda na kusanidi mradi wa Python wa CounterFit katika somo la 1 ikihitajika](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Hakikisha programu ya wavuti ya CounterFit inaendelea kufanya kazi.
+1. Hakikisha programu ya wavuti ya CounterFit inaendeshwa
 
-1. Unda kihisi cha unyevu wa udongo:
+1. Unda kitambuzi cha unyevunyevu wa udongo:
 
-    1. Katika kisanduku cha *Create sensor* kwenye paneli ya *Sensors*, shusha kisanduku cha *Sensor type* na uchague *Soil Moisture*.
+    1. Katika kisanduku cha *Unda kitambuzi* cha *vifaa vya kupimia, fungua orodha kunjuzi ya kisanduku cha* Aina ya kitambuzi *na uchague* kisanduku cha *Unyevunyevu wa Udongo*.
 
-    1. Acha *Units* ziwekwe kwa *NoUnits*.
+    1. Acha *Vitengo* vikiwa vimewekwa kuwa *NoUnits*
 
-    1. Hakikisha *Pin* imewekwa kwa *0*.
+    1. Hakikisha *Pini* imewekwa kuwa *0*
 
-    1. Chagua kitufe cha **Add** kuunda kihisi cha *Soil Moisture* kwenye Pin 0.
+    1. Chagua kitufe cha **Ongeza** ili kuunda kitambuzi cha *Unyevunyevu wa Udongo* kwenye Pini 0
 
-    ![Mipangilio ya kihisi cha unyevu wa udongo](../../../../../translated_images/sw/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
+    ![Mipangilio ya kitambuzi cha unyevunyevu wa udongo](../../../../../translated_images/sw/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    Kihisi cha unyevu wa udongo kitaundwa na kitaonekana kwenye orodha ya vihisi.
+    Kitambuzi cha unyevunyevu wa udongo kitaundwa na kuonekana kwenye orodha ya vitambuzi.
 
-    ![Kihisi cha unyevu wa udongo kimeundwa](../../../../../translated_images/sw/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
+    ![Kitambuzi cha unyevunyevu wa udongo kilichoundwa](../../../../../translated_images/sw/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
-## Programu ya kihisi cha unyevu wa udongo
+## Panga programu ya kitambuzi cha unyevunyevu wa udongo
 
-Sasa programu ya kihisi cha unyevu wa udongo inaweza kuandikwa kwa kutumia vihisi vya CounterFit.
+Sasa programu ya kitambuzi cha unyevunyevu wa udongo inaweza kupangwa kwa kutumia vitambuzi vya CounterFit.
 
-### Kazi - andika programu ya kihisi cha unyevu wa udongo
+### Kazi - Panga programu ya kitambuzi cha unyevunyevu wa udongo
 
-Andika programu ya kihisi cha unyevu wa udongo.
+Panga programu ya kitambuzi cha unyevunyevu wa udongo.
 
-1. Hakikisha programu ya `soil-moisture-sensor` imefunguliwa kwenye VS Code.
+1. Hakikisha `soil-moisture-sensor` programu imefunguliwa katika VS Code
 
-1. Fungua faili ya `app.py`.
+1. Fungua faili ya `app.py` faili
 
 1. Ongeza msimbo ufuatao juu ya `app.py` ili kuunganisha programu na CounterFit:
 
@@ -59,24 +59,24 @@ Andika programu ya kihisi cha unyevu wa udongo.
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Ongeza msimbo ufuatao kwenye faili ya `app.py` ili kuingiza maktaba zinazohitajika:
+1. Ongeza msimbo ufuatao kwenye faili ya `app.py` ili kuleta maktaba zinazohitajika:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    Kauli ya `import time` inaingiza moduli ya `time` ambayo itatumika baadaye katika kazi hii.
+    Taarifa ya `import time` huleta darasa la `time` moduli itakayotumika baadaye katika kazi hii.
 
-    Kauli ya `from counterfit_shims_grove.adc import ADC` inaingiza darasa la `ADC` ili kuingiliana na kigeuzi cha analogi hadi dijitali cha kijumlisha kinachoweza kuunganishwa na kihisi cha CounterFit.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Ongeza msimbo ufuatao chini ya hii ili kuunda mfano wa darasa la `ADC`:
+1. Ongeza msimbo ufuatao hapa chini ili kuunda mfano wa darasa la `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Ongeza kitanzi kisicho na mwisho kinachosoma kutoka kwa ADC kwenye pini 0 na kuandika matokeo kwenye koni. Kitanzi hiki kinaweza kulala kwa sekunde 10 kati ya usomaji.
+1. Ongeza kitanzi kisicho na kikomo kinachosoma kutoka kwenye ADC hii kwenye pini ya 0 na kuandika matokeo kwenye dashibodi. Kisha kitanzi hiki kinaweza kusubiri sekunde 10 kati ya usomaji.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Andika programu ya kihisi cha unyevu wa udongo.
         time.sleep(10)
     ```
 
-1. Kutoka kwenye programu ya CounterFit, badilisha thamani ya kihisi cha unyevu wa udongo ambayo itasomwa na programu. Unaweza kufanya hivi kwa njia mbili:
+1. Kutoka kwenye programu ya CounterFit, badilisha thamani ya kitambuzi cha unyevunyevu wa udongo itakayosomwa na programu. Unaweza kufanya hivi kwa mojawapo ya njia mbili:
 
-    * Weka namba kwenye kisanduku cha *Value* cha kihisi cha unyevu wa udongo, kisha chagua kitufe cha **Set**. Namba unayoingiza itakuwa thamani inayorudishwa na kihisi.
+    * Weka nambari kwenye kisanduku cha *Thamani* cha kitambuzi cha unyevunyevu wa udongo, kisha uchague kitufe cha **Weka** . Nambari utakayoweka ndiyo thamani itakayorejeshwa na kitambuzi.
 
-    * Angalia kisanduku cha *Random*, na weka thamani ya *Min* na *Max*, kisha chagua kitufe cha **Set**. Kila wakati kihisi kinasoma thamani, kitasoma namba ya bahati nasibu kati ya *Min* na *Max*.
+    * Weka alama kwenye kisanduku cha kuteua cha *Nasibu* , kisha weka thamani ya *Kima cha chini* na *Kima cha juu* , kisha uchague kitufe cha **Weka** . Kila wakati kitambuzi kinaposoma thamani, kitasoma nambari nasibu kati ya *Kima cha chini* na *Kima cha juu*.
 
-1. Endesha programu ya Python. Utaona vipimo vya unyevu wa udongo vikiandikwa kwenye koni. Badilisha mipangilio ya *Value* au *Random* ili kuona thamani ikibadilika.
+1. Endesha programu ya Python. Utaona vipimo vya unyevunyevu wa udongo vikiandikwa kwenye dashibodi. Badilisha mipangilio ya *Thamani* au ya *Nasibu* ili kuona thamani ikibadilika.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Andika programu ya kihisi cha unyevu wa udongo.
     Soil Moisture: 388
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Unaweza kupata msimbo huu katika folda ya [msimbo/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 Programu yako ya kihisi cha unyevu wa udongo imefanikiwa!
+😀 Programu yako ya kitambuzi cha unyevunyevu wa udongo imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

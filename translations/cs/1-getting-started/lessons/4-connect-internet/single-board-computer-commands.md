@@ -1,6 +1,6 @@
-# Ovládejte noční světlo přes internet - Virtuální IoT hardware a Raspberry Pi
+# Ovládejte noční světlo přes internet – virtuální hardware IoT a Raspberry Pi
 
-V této části lekce se naučíte, jak se přihlásit k odběru příkazů odesílaných z MQTT brokeru do vašeho Raspberry Pi nebo virtuálního IoT zařízení.
+V této části lekce se přihlásíte k odběru příkazů odesílaných z MQTT brokeru do zařízení Raspberry Pi nebo virtuálního zařízení IoT.
 
 ## Přihlášení k odběru příkazů
 
@@ -12,7 +12,7 @@ Přihlaste se k odběru příkazů.
 
 1. Otevřete projekt nočního světla ve VS Code.
 
-1. Pokud používáte virtuální IoT zařízení, ujistěte se, že terminál běží ve virtuálním prostředí. Pokud používáte Raspberry Pi, virtuální prostředí používat nebudete.
+1. Pokud používáte virtuální zařízení IoT, ujistěte se, že terminál spouští virtuální prostředí. Pokud používáte Raspberry Pi, virtuální prostředí používat nebudete.
 
 1. Přidejte následující kód za definice `client_telemetry_topic`:
 
@@ -20,9 +20,9 @@ Přihlaste se k odběru příkazů.
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` je MQTT téma, na které se zařízení přihlásí k odběru, aby přijímalo příkazy pro LED.
+    Téma `server_command_topic` je téma MQTT, ke kterému se zařízení přihlásí, aby přijímalo příkazy pro LED.
 
-1. Přidejte následující kód těsně nad hlavní smyčku, za řádek `mqtt_client.loop_start()`:
+1. Přidejte následující kód těsně před hlavní smyčku, za řádek `mqtt_client.loop_start()` :
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Přihlaste se k odběru příkazů.
     mqtt_client.on_message = handle_command
     ```
 
-    Tento kód definuje funkci `handle_command`, která čte zprávu jako JSON dokument a hledá hodnotu vlastnosti `led_on`. Pokud je nastavena na `True`, LED se zapne, jinak se vypne.
+    Tento kód definuje funkci `handle_command`, která načte zprávu jako dokument JSON a vyhledá hodnotu `led_on` vlastnosti. Pokud je nastavena na `True` LED se zapne, jinak se vypne.
 
-    MQTT klient se přihlásí k odběru tématu, na které server bude odesílat zprávy, a nastaví funkci `handle_command`, která se zavolá při přijetí zprávy.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Obsluha `on_message` je volána pro všechna témata, ke kterým jste přihlášeni. Pokud později napíšete kód, který naslouchá více tématům, můžete získat téma, na které byla zpráva odeslána, z objektu `message` předaného do obslužné funkce.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Spusťte kód stejným způsobem, jako jste spustili kód z předchozí části úkolu. Pokud používáte virtuální IoT zařízení, ujistěte se, že aplikace CounterFit běží a že světelný senzor a LED byly vytvořeny na správných pinech.
+1. Spusťte kód stejným způsobem jako kód z předchozí části úkolu. Pokud používáte virtuální zařízení IoT, ujistěte se, že je spuštěná aplikace CounterFit a že byly na správných pinech vytvořeny světelný senzor a LED.
 
-1. Upravte úroveň světla detekovanou vaším fyzickým nebo virtuálním zařízením. Zprávy, které jsou přijímány, a příkazy, které jsou odesílány, budou zapsány do terminálu. LED se také zapne a vypne v závislosti na úrovni světla.
+1. Upravte úroveň osvětlení detekovanou fyzickým nebo virtuálním zařízením. Přijímané zprávy a odesílané příkazy se budou zobrazovat v terminálu. LED se také bude zapínat a vypínat podle úrovně osvětlení.
 
-> 💁 Tento kód najdete ve složce [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) nebo ve složce [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> 💁 Tento kód najdete ve složce [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) nebo ve složce [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Úspěšně jste naprogramovali své zařízení tak, aby reagovalo na příkazy z MQTT brokeru.
+😀 Úspěšně jste naprogramovali zařízení tak, aby reagovalo na příkazy z MQTT brokeru.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

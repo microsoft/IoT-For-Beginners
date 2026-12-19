@@ -1,20 +1,20 @@
-# Classify Image - Wio Terminal
+# Classify one image - Wio Terminal
 
-For dis part of di lesson, you go send di image wey di camera capture go di Custom Vision service to classify am.
+For dis part of di lesson, you go send di image wey di camera capture go di Custom Vision service make e classify am.
 
-## Classify Image
+## Classify one image
 
-Di Custom Vision service get REST API wey you fit call from Wio Terminal to classify images. Dis REST API dey work through HTTPS connection - na secure HTTP connection.
+Di Custom Vision service get one REST API wey you fit call from di Wio Terminal to classify images. Dem dey access dis REST API through HTTPS connection - one secure HTTP connection.
 
-When you dey interact with HTTPS endpoints, di client code go need request di public key certificate from di server wey e dey access, and use am encrypt di traffic wey e dey send. Your web browser dey do dis one automatically, but microcontrollers no dey do am. You go need request dis certificate manually and use am create secure connection to di REST API. Dis certificates no dey change, so once you don get di certificate, you fit hard code am for your application.
+When you dey interact wit HTTPS endpoints, di client code need to request di public key certificate from di server wey e dey access, then use am encrypt di traffic wey e dey send. Your web browser dey do dis automatically, but microcontrollers no dey do am. You go need request dis certificate by hand and use am create secure connection to di REST API. Dis certificates no dey change, so once you get certificate, you fit hard-code am inside your application.
 
-Dis certificates get public keys, and no need to dey hide dem. You fit use dem for your source code and share dem publicly for places like GitHub.
+Dis certificates get public keys inside, and no need make you keep dem secure. You fit use dem for your source code and share dem publicly for places like GitHub.
 
-### Task - Set up SSL client
+### Task - set up one SSL client
 
-1. Open di `fruit-quality-detector` app project if e never dey open.
+1. Open di `fruit-quality-detector` app project if e never open already.
 
-1. Open di `config.h` header file, and add dis one:
+1. Open di `config.h` header file, then add dis one:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,17 +54,17 @@ Dis certificates get public keys, and no need to dey hide dem. You fit use dem f
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Dis na *Microsoft Azure DigiCert Global Root G2 certificate* - e be one of di certificates wey many Azure services dey use globally.
+    Dis na di *Microsoft Azure DigiCert Global Root G2 certificate* - na one of di certificates wey plenty Azure services dey use for everywhere.
 
-    > 💁 To confirm say na dis certificate you go use, run dis command for macOS or Linux. If you dey use Windows, you fit run dis command with [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Di output go show di DigiCert Global Root G2 certificate.
+    > Di output go list di DigiCert Global Root G2 certificate.
 
-1. Open `main.cpp` and add dis include directive:
+1. Open `main.cpp` then add dis include directive:
 
     ```cpp
     #include <WiFiClientSecure.h>
@@ -76,34 +76,34 @@ Dis certificates get public keys, and no need to dey hide dem. You fit use dem f
     WiFiClientSecure client;
     ```
 
-    Dis class get code wey dey help communicate with web endpoints through HTTPS.
+    Dis class get code wey dey communicate wit web endpoints through HTTPS.
 
-1. For di `connectWiFi` method, set di WiFiClientSecure to use di DigiCert Global Root G2 certificate:
+1. For di `connectWiFi` method, set di WiFiClientSecure make e use di DigiCert Global Root G2 certificate:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Task - Classify Image
+### Task - classify one image
 
-1. Add dis one as extra line for di `lib_deps` list for di `platformio.ini` file:
+1. Add dis one as extra line to di `lib_deps` list wey dey inside di `platformio.ini` file:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Dis one go import [ArduinoJson](https://arduinojson.org), one Arduino JSON library, wey go help decode di JSON response from di REST API.
+    Dis dey import [ArduinoJson](https://arduinojson.org), one Arduino JSON library, and dem go use am decode di JSON response from di REST API.
 
-1. For `config.h`, add constants for di prediction URL and Key from di Custom Vision service:
+1. Inside `config.h`, add constants for di prediction URL and Key from di Custom Vision service:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Replace `<PREDICTION_URL>` with di prediction URL from Custom Vision. Replace `<PREDICTION_KEY>` with di prediction key.
+    Change `<PREDICTION_URL>` to di prediction URL from Custom Vision. Change `<PREDICTION_KEY>` to di prediction key.
 
-1. For `main.cpp`, add include directive for di ArduinoJson library:
+1. Inside `main.cpp`, add one include directive for di ArduinoJson library:
 
     ```cpp
     #include <ArduinoJSON.h>
@@ -146,19 +146,19 @@ Dis certificates get public keys, and no need to dey hide dem. You fit use dem f
     }
     ```
 
-    Dis code go first declare one `HTTPClient` - one class wey get methods to interact with REST APIs. E go then connect di client to di prediction URL using di `WiFiClientSecure` instance wey you don set up with di Azure public key.
+    Dis code start by declaring one `HTTPClient` - one class wey get methods to interact wit REST APIs. E come connect di client to di prediction URL using di `WiFiClientSecure` instance wey dem set up wit di Azure public key.
 
-    Once e don connect, e go send headers - information about di request wey e go make against di REST API. Di `Content-Type` header dey show say di API call go send raw binary data, di `Prediction-Key` header dey pass di Custom Vision prediction key.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Next, e go make POST request to di HTTP client, upload one byte array. Dis one go contain di JPEG image wey di camera capture when dis function dey called.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST request na for sending data and getting response. Other request types dey like GET requests wey dey retrieve data. GET requests na wetin your web browser dey use load web pages.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Di POST request go return response status code. Dis codes get well-defined values, with 200 meaning **OK** - di POST request work well.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 You fit see all di response status codes for [List of HTTP status codes page for Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    If 200 dey return, di result go dey read from di HTTP client. Dis na text response from di REST API with di prediction results as JSON document. Di JSON dey like dis:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,19 +181,19 @@ Dis certificates get public keys, and no need to dey hide dem. You fit use dem f
     }
     ```
 
-    Di important part na di `predictions` array. Dis one get di predictions, with one entry for each tag wey get di tag name and di probability. Di probabilities wey dey return na floating point numbers from 0-1, with 0 meaning 0% chance say e match di tag, and 1 meaning 100% chance.
+    Di important part for here na di `predictions` array. Dis get di predictions, wit one entry for each tag wey get di tag name and probability. Di probabilities wey e return na floating-point numbers from 0-1, where 0 mean say di chance to match di tag na 0%, and 1 mean say di chance na 100%.
 
-    > 💁 Image classifiers dey return di percentages for all tags wey dem use. Each tag go get probability say di image match dat tag.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Dis JSON go decode, and di probabilities for each tag go dey send to di serial monitor.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. For di `buttonPressed` function, either replace di code wey dey save to di SD card with call to `classifyImage`, or add am after di image don write, but **before** di buffer dey delete:
+1. Inside di `buttonPressed` function, either replace di code wey dey save to di SD card wit call to `classifyImage`, or add am after di image don write, but **bifo** dem delete di buffer:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 If you replace di code wey dey save to di SD card, you fit clean up your code remove di `setupSDCard` and `saveToSDCard` functions.
+    > 💁 If you replace di code wey dey save to di SD card, you fit clean up your code by removing di `setupSDCard` and `saveToSDCard` functions.
 
 1. Upload and run your code. Point di camera to some fruit and press di C button. You go see di output for di serial monitor:
 
@@ -208,15 +208,15 @@ Dis certificates get public keys, and no need to dey hide dem. You fit use dem f
 
     You go fit see di image wey dem take, and dis values for di **Predictions** tab for Custom Vision.
 
-    ![Banana for custom vision wey predict ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/custom-vision-banana-prediction.30cdff4e1d72db5d9a0be0193790a47c2b387da034e12dc1314dd57ca2131b59.pcm.png)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/pcm/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 You fit find dis code for [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) folder.
+> 💁 You fit find dis code inside di [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) folder.
 
-😀 Your fruit quality classifier program don work well!
+😀 Your fruit quality classifier program don succeed!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say machine transleshion fit get mistake or no dey correct well. Di original dokyument wey dey di native language na di main source wey you go fit trust. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong interpretashon wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,71 +1,71 @@
-# Jenga taa ya usiku - Vifaa vya IoT vya Kijumla
+# Jenga taa ya usiku - Vifaa pepe vya IoT
 
-Katika sehemu hii ya somo, utaongeza kihisi cha mwanga kwenye kifaa chako cha IoT cha kijumla.
+Katika sehemu hii ya somo, utaongeza kihisi cha mwanga kwenye kifaa chako pepe cha IoT.
 
-## Vifaa vya Kijumla
+## Vifaa pepe
 
-Taa ya usiku inahitaji kihisi kimoja, kilichoundwa katika programu ya CounterFit.
+Taa ya usiku inahitaji kihisi kimoja, kitakachoundwa katika programu ya CounterFit.
 
-Kihisi ni **kihisi cha mwanga**. Katika kifaa halisi cha IoT, kingekuwa [photodiode](https://wikipedia.org/wiki/Photodiode) kinachobadilisha mwanga kuwa ishara ya umeme. Vihisi vya mwanga ni vihisi vya analogi vinavyotuma thamani ya nambari nzima inayoonyesha kiasi cha mwanga, ambacho hakilingani na kipimo chochote cha kawaida kama [lux](https://wikipedia.org/wiki/Lux).
+Kihisi hicho ni **kihisi cha mwanga**. Katika kifaa halisi cha IoT, kingekuwa [fotodiodi](https://wikipedia.org/wiki/Photodiode) inayobadilisha mwanga kuwa ishara ya umeme. Vihisi vya mwanga ni vihisi vya analojia vinavyotuma thamani kamili inayoonyesha kiasi cha mwanga kwa kulinganisha, ambayo haihusiani na kitengo chochote cha kawaida cha kipimo kama vile [lux](https://wikipedia.org/wiki/Lux).
 
 ### Ongeza vihisi kwenye CounterFit
 
-Ili kutumia kihisi cha mwanga cha kijumla, unahitaji kukiongeza kwenye programu ya CounterFit.
+Ili kutumia kihisi pepe cha mwanga, unahitaji kukiongeza kwenye programu ya CounterFit
 
 #### Kazi - ongeza vihisi kwenye CounterFit
 
 Ongeza kihisi cha mwanga kwenye programu ya CounterFit.
 
-1. Hakikisha programu ya wavuti ya CounterFit inaendelea kutoka sehemu ya awali ya kazi hii. Ikiwa haijaanza, ianzishe.
+1. Hakikisha programu ya wavuti ya CounterFit inaendeshwa kutoka sehemu iliyotangulia ya kazi hii. Ikiwa sivyo, iwashe.
 
 1. Unda kihisi cha mwanga:
 
-    1. Katika kisanduku cha *Create sensor* kwenye paneli ya *Sensors*, shusha kisanduku cha *Sensor type* na uchague *Light*.
+    1. Katika kisanduku cha *Unda kihisi* kwenye kidirisha cha *Vihisi* , fungua menyu kunjuzi ya kisanduku cha *Aina ya kihisi* na uchague *Mwanga*.
 
-    1. Acha *Units* zikiwa zimewekwa kwa *NoUnits*.
+    1. Acha *Vitengo* ikiwa *HakunaVitengo*
 
-    1. Hakikisha *Pin* imewekwa kwa *0*.
+    1. Hakikisha *Pini* imewekwa kuwa *0*
 
-    1. Chagua kitufe cha **Add** ili kuunda kihisi cha mwanga kwenye Pin 0.
+    1. Chagua kitufe cha **Ongeza** ili kuunda kihisi cha mwanga kwenye Pini 0
 
     ![Mipangilio ya kihisi cha mwanga](../../../../../translated_images/sw/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
 
-    Kihisi cha mwanga kitatengenezwa na kuonekana kwenye orodha ya vihisi.
+    Kihisi cha mwanga kitaundwa na kuonekana kwenye orodha ya vihisi.
 
     ![Kihisi cha mwanga kilichoundwa](../../../../../translated_images/sw/counterfit-light-sensor.5d0f5584df56b90f.webp)
 
-## Programu ya kihisi cha mwanga
+## Panga kihisi cha mwanga
 
-Sasa kifaa kinaweza kupangwa kutumia kihisi cha mwanga kilichojengwa ndani.
+Kifaa sasa kinaweza kupangiwa programu ili kutumia kihisi cha mwanga kilichojengewa ndani.
 
 ### Kazi - panga kihisi cha mwanga
 
 Panga kifaa.
 
-1. Fungua mradi wa taa ya usiku katika VS Code uliounda katika sehemu ya awali ya kazi hii. Zima na unda upya terminal ili kuhakikisha inafanya kazi kwa kutumia mazingira ya kijumla ikiwa ni lazima.
+1. Fungua mradi wa nightlight katika VS Code uliouunda katika sehemu iliyotangulia ya kazi hii. Funga na uunde upya terminal ili kuhakikisha inaendeshwa kwa kutumia mazingira pepe ikihitajika.
 
-1. Fungua faili `app.py`.
+1. Fungua `app.py` faili
 
-1. Ongeza msimbo ufuatao juu ya faili `app.py` pamoja na kauli nyingine za `import` ili kuunganisha maktaba zinazohitajika:
+1. Ongeza msimbo ufuatao juu ya `app.py` faili pamoja na sehemu nyingine za `import` taarifa za kuunganisha ili kuleta baadhi ya maktaba zinazohitajika:
 
     ```python
     import time
     from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    Kauli ya `import time` inaingiza moduli ya Python `time` ambayo itatumika baadaye katika kazi hii.
+    Taarifa ya `import time` huleta moduli ya Python `time` ambayo itatumika baadaye katika kazi hii.
 
-    Kauli ya `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` inaingiza `GroveLightSensor` kutoka maktaba za Python za CounterFit Grove shim. Maktaba hii ina msimbo wa kuingiliana na kihisi cha mwanga kilichoundwa katika programu ya CounterFit.
+    The `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the CounterFit Grove shim Python libraries. This library has code to interact with a light sensor created in the CounterFit app.
 
-1. Ongeza msimbo ufuatao chini ya faili ili kuunda matukio ya madarasa yanayosimamia kihisi cha mwanga:
+1. Ongeza msimbo ufuatao chini ya faili ili kuunda mifano ya madarasa yanayosimamia kihisi cha mwanga:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    Mstari `light_sensor = GroveLightSensor(0)` unaunda tukio la darasa la `GroveLightSensor` linalounganishwa na pin **0** - pin ya CounterFit Grove ambayo kihisi cha mwanga kimeunganishwa.
+    Mstari `light_sensor = GroveLightSensor(0)` huunda mfano wa darasa la `GroveLightSensor` linalounganishwa na pini **0** - pini ya CounterFit Grove ambayo kihisi cha mwanga kimeunganishwa nayo.
 
-1. Ongeza kitanzi kisicho na mwisho baada ya msimbo hapo juu ili kuchunguza thamani ya kihisi cha mwanga na kuitoa kwenye koni:
+1. Ongeza kitanzi kisicho na kikomo baada ya msimbo ulio juu ili kusoma thamani ya kihisi cha mwanga na kuichapisha kwenye dashibodi:
 
     ```python
     while True:
@@ -73,29 +73,29 @@ Panga kifaa.
         print('Light level:', light)
     ```
 
-    Hii itasoma kiwango cha mwanga cha sasa kwa kutumia mali ya `light` ya darasa la `GroveLightSensor`. Mali hii inasoma thamani ya analogi kutoka kwa pin. Thamani hii kisha inachapishwa kwenye koni.
+    Hii itasoma kiwango cha sasa cha mwanga kwa kutumia sifa ya `light` ya darasa la `GroveLightSensor` . Sifa hii husoma thamani ya analojia kutoka kwenye pini. Kisha thamani hii huchapishwa kwenye dashibodi.
 
-1. Ongeza muda mfupi wa sekunde moja mwishoni mwa kitanzi cha `while` kwani viwango vya mwanga havihitaji kuchunguzwa kila wakati. Muda wa kulala unapunguza matumizi ya nguvu ya kifaa.
+1. Ongeza kusubiri kwa muda mfupi wa sekunde moja mwishoni mwa `while` kitanzi kwa kuwa viwango vya mwanga havihitaji kukaguliwa mfululizo. Kusubiri hupunguza matumizi ya nishati ya kifaa.
 
     ```python
     time.sleep(1)
     ```
 
-1. Kutoka kwa Terminal ya VS Code, endesha yafuatayo ili kuendesha programu yako ya Python:
+1. Kutoka kwenye Terminal ya VS Code, endesha yafuatayo ili kuendesha programu yako ya Python:
 
     ```sh
     python3 app.py
     ```
 
-    Thamani za mwanga zitatolewa kwenye koni. Awali thamani hii itakuwa 0.
+    Thamani za mwanga zitatolewa kwenye dashibodi. Mwanzoni thamani hii itakuwa 0.
 
-1. Kutoka kwa programu ya CounterFit, badilisha thamani ya kihisi cha mwanga ambayo itasomwa na programu. Unaweza kufanya hivi kwa njia mbili:
+1. Kutoka kwenye programu ya CounterFit, badilisha thamani ya kihisi cha mwanga itakayosomwa na programu. Unaweza kufanya hivi kwa mojawapo ya njia mbili:
 
-    * Ingiza nambari kwenye kisanduku cha *Value* cha kihisi cha mwanga, kisha chagua kitufe cha **Set**. Nambari unayoingiza itakuwa thamani inayorejeshwa na kihisi.
+    * Weka nambari kwenye kisanduku cha *Thamani* cha kihisi cha mwanga, kisha uchague kitufe cha **Weka** . Nambari utakayoweka ndiyo thamani itakayoletwa na kihisi.
 
-    * Angalia kisanduku cha *Random*, na ingiza thamani ya *Min* na *Max*, kisha chagua kitufe cha **Set**. Kila wakati kihisi kinasoma thamani, kitasoma nambari ya nasibu kati ya *Min* na *Max*.
+    * Teua kisanduku cha kuteua cha *Nasibu* , na uweke *Kima cha chini* na *Kima cha juu* , kisha uchague kitufe cha **Weka** . Kila wakati kihisi kinaposoma thamani, kitasoma nambari nasibu kati ya *Kima cha chini* na *Kima cha juu*.
 
-    Thamani unazoweka zitatolewa kwenye koni. Badilisha *Value* au mipangilio ya *Random* ili kufanya thamani ibadilike.
+    Thamani ulizoweka zitatolewa kwenye dashibodi. Badilisha mipangilio ya *Thamani* au *Nasibu* ili kufanya thamani ibadilike.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -105,11 +105,13 @@ Panga kifaa.
     Light level: 253
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) .
 
 😀 Programu yako ya taa ya usiku imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

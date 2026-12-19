@@ -1,51 +1,51 @@
-# Detekce blízkosti - Wio Terminal
+# Detekce blízkosti – Wio Terminal
 
-V této části lekce přidáte k Wio Terminalu senzor blízkosti a budete z něj číst vzdálenost.
+V této části lekce přidáte k zařízení Wio Terminal snímač blízkosti a budete z něj odečítat vzdálenost.
 
 ## Hardware
 
-Wio Terminal potřebuje senzor blízkosti.
+Wio Terminal potřebuje snímač blízkosti.
 
-Senzor, který použijete, je [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Tento senzor využívá laserový modul pro měření vzdálenosti. Má rozsah od 10 mm do 2000 mm (1 cm - 2 m) a v tomto rozsahu poskytuje poměrně přesné hodnoty. Vzdálenosti nad 1000 mm jsou hlášeny jako 8109 mm.
+Snímač, který použijete, je [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Tento snímač využívá laserový modul pro měření vzdálenosti. Jeho rozsah je 10 mm až 2000 mm (1 cm–2 m), a hodnoty v tomto rozsahu měří poměrně přesně. Vzdálenosti nad 1000 mm hlásí jako 8109 mm.
 
-Laserový dálkoměr se nachází na zadní straně senzoru, na opačné straně než Grove konektor.
+Laserový dálkoměr je na zadní straně snímače, tedy na opačné straně než konektor Grove.
 
-Toto je I²C senzor.
+Jedná se o snímač<sup>2</sup>I²C.
 
-### Připojení senzoru Time of Flight
+### Připojení snímače Time of Flight
 
-Grove senzor Time of Flight lze připojit k Wio Terminalu.
+Snímač Grove Time of Flight lze připojit k zařízení Wio Terminal.
 
-#### Úkol - připojte senzor Time of Flight
+#### Úkol – připojení snímače Time of Flight
 
-Připojte senzor Time of Flight.
+Připojte snímač Time of Flight.
 
-![Grove senzor Time of Flight](../../../../../translated_images/cs/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Snímač Grove Time of Flight](../../../../../translated_images/cs/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Zasuňte jeden konec Grove kabelu do konektoru na senzoru Time of Flight. Kabel lze zasunout pouze jedním způsobem.
+1. Zasuňte jeden konec kabelu Grove do konektoru na snímači Time of Flight. Lze jej zasunout pouze jedním směrem.
 
-1. S Wio Terminalem odpojeným od počítače nebo jiného zdroje napájení připojte druhý konec Grove kabelu do levého Grove konektoru na Wio Terminalu, když se díváte na obrazovku. Tento konektor je nejblíže k tlačítku napájení. Jedná se o kombinovaný digitální a I²C konektor.
+1. Když je zařízení Wio Terminal odpojené od počítače nebo jiného zdroje napájení, připojte druhý konec kabelu Grove do levého konektoru Grove na zařízení Wio Terminal, pokud se díváte na obrazovku. Jde o konektor nejblíže tlačítku napájení. Jedná se o kombinovaný digitální konektor<sup>2</sup>I²C.
 
-![Grove senzor Time of Flight připojený k levému konektoru](../../../../../translated_images/cs/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Snímač Grove Time of Flight připojený k levému konektoru](../../../../../translated_images/cs/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Nyní můžete připojit Wio Terminal k počítači.
+1. Nyní můžete zařízení Wio Terminal připojit k počítači.
 
-## Naprogramování senzoru Time of Flight
+## Programování snímače Time of Flight
 
-Wio Terminal nyní může být naprogramován pro použití připojeného senzoru Time of Flight.
+Zařízení Wio Terminal lze nyní naprogramovat tak, aby používalo připojený snímač Time of Flight.
 
-### Úkol - naprogramujte senzor Time of Flight
+### Úkol – naprogramování snímače Time of Flight
 
-1. Vytvořte nový projekt pro Wio Terminal pomocí PlatformIO. Nazvěte tento projekt `distance-sensor`. Přidejte do funkce `setup` kód pro konfiguraci sériového portu.
+1. Vytvořte zcela nový projekt Wio Terminal pomocí PlatformIO. Pojmenujte tento projekt `distance-sensor`. Přidejte kód do `setup` funkce, která nakonfiguruje sériový port.
 
-1. Přidejte závislost na knihovnu Seeed Grove Time of Flight Distance Sensor do souboru `platformio.ini` projektu:
+1. Přidejte do projektového `platformio.ini` souboru závislost na knihovně Seeed Grove time of flight distance sensor:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. V souboru `main.cpp` přidejte následující řádek pod stávající direktivy `include`, abyste deklarovali instanci třídy `Seeed_vl53l0x` pro práci se senzorem Time of Flight:
+1. V souboru `main.cpp`přidejte pod stávající direktivy include následující kód, kterým deklarujete instanci třídy `Seeed_vl53l0x` pro práci se snímačem Time of Flight:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Wio Terminal nyní může být naprogramován pro použití připojeného senzor
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Přidejte následující kód na konec funkce `setup` pro inicializaci senzoru:
+1. Na konec funkce `setup` přidejte následující kód pro inicializaci snímače:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. Ve funkci `loop` přečtěte hodnotu ze senzoru:
+1. Ve funkci `loop` načtěte hodnotu ze snímače:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Wio Terminal nyní může být naprogramován pro použití připojeného senzor
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Tento kód inicializuje datovou strukturu pro čtení dat, poté ji předá metodě `PerformSingleRangingMeasurement`, která ji naplní naměřenou vzdáleností.
+    Tento kód inicializuje datovou strukturu pro načtení dat a poté ji předá metodě `PerformSingleRangingMeasurement` , která ji naplní naměřenou vzdáleností.
 
-1. Pod tento kód zapište naměřenou vzdálenost a poté nastavte zpoždění na 1 sekundu:
+1. Pod tento kód vypište naměřenou vzdálenost a poté počkejte 1 sekundu:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Wio Terminal nyní může být naprogramován pro použití připojeného senzor
     delay(1000);
     ```
 
-1. Sestavte, nahrajte a spusťte tento kód. Na sériovém monitoru budete moci vidět naměřené vzdálenosti. Umístěte objekty blízko senzoru a uvidíte naměřené hodnoty vzdálenosti:
+1. Sestavte, nahrajte a spusťte tento kód. Naměřené vzdálenosti uvidíte v sériovém monitoru. Umístěte předměty poblíž snímače a zobrazí se naměřená vzdálenost:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Wio Terminal nyní může být naprogramován pro použití připojeného senzor
     Distance = 151 mm
     ```
 
-    Dálkoměr se nachází na zadní straně senzoru, takže při měření vzdálenosti používejte správnou stranu.
+    Laserový dálkoměr je na zadní straně snímače, proto při měření vzdálenosti použijte správnou stranu.
 
-    ![Dálkoměr na zadní straně senzoru Time of Flight mířící na banán](../../../../../translated_images/cs/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/cs/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Tento kód najdete ve složce [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) .
 
-😀 Program pro váš senzor blízkosti byl úspěšný!
+😀 Program snímače blízkosti se úspěšně podařilo vytvořit!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

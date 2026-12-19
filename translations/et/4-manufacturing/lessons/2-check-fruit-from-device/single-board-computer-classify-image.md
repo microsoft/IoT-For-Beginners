@@ -1,40 +1,40 @@
-# Klassifitseeri pilt - Virtuaalne IoT riistvara ja Raspberry Pi
+# Klassifitseeri pilt – virtuaalne IoT-riistvara ja Raspberry Pi
 
-Selles õppetunni osas saadad kaameraga tehtud pildi Custom Vision teenusele, et see klassifitseerida.
+Selles õppetunni osas saadad kaameraga jäädvustatud pildi Custom Visioni teenusele klassifitseerimiseks.
 
-## Piltide saatmine Custom Vision teenusele
+## Piltide saatmine Custom Visionisse
 
-Custom Vision teenusel on Python SDK, mida saab kasutada piltide klassifitseerimiseks.
+Custom Visioni teenusel on Pythoni SDK, mille abil saad pilte klassifitseerida.
 
-### Ülesanne - piltide saatmine Custom Vision teenusele
+### Ülesanne – saada pildid Custom Visionisse
 
-1. Ava `fruit-quality-detector` kaust VS Code'is. Kui kasutad virtuaalset IoT seadet, veendu, et virtuaalne keskkond töötab terminalis.
+1. Ava `fruit-quality-detector` kaust VS Code'is. Kui kasutad virtuaalset IoT-seadet, veendu, et virtuaalkeskkond töötab terminalis.
 
-1. Python SDK piltide saatmiseks Custom Vision teenusele on saadaval Pip paketina. Paigalda see järgmise käsuga:
+1. Piltide Custom Visionisse saatmiseks mõeldud Pythoni SDK on saadaval Pipi paketina. Paigalda see järgmise käsuga:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Lisa järgmised import-lauseid `app.py` faili algusesse:
+1. Lisa järgmised impordilaused faili `app.py` algusesse:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    See toob sisse mõned moodulid Custom Vision teekidest: ühe autentimiseks ennustusvõtmega ja teise ennustusklientide klassi jaoks, mis saab Custom Vision teenust kutsuda.
+    See lisab Custom Visioni teekidest mõned moodulid: ühe ennustusvõtmega autentimiseks ja teise ennustusklassi jaoks, mille klient saab Custom Visioni kutsuda.
 
-1. Lisa järgmine kood faili lõppu:
+1. Lisa faili lõppu järgmine kood:
 
     ```python
     prediction_url = '<prediction_url>'
     prediction_key = '<prediction key>'
     ```
 
-    Asenda `<prediction_url>` URL-iga, mille kopeerisid varem *Prediction URL* dialoogist. Asenda `<prediction key>` ennustusvõtmega, mille kopeerisid samast dialoogist.
+    Asenda `<prediction_url>` URL-iga, mille kopeerisid *Prediction URL* dialoogist selle õppetunni varasemast osast. Asenda `<prediction key>` samas dialoogis kopeeritud ennustusvõtmega.
 
-1. Ennustus-URL, mille *Prediction URL* dialoog pakkus, on mõeldud REST-lõpppunkti otsekutsumiseks. Python SDK kasutab URL-i osi erinevates kohtades. Lisa järgmine kood, et jagada URL vajalikeks osadeks:
+1. Ennustus-URL-i, mille andis *Prediction URL* dialoog, on mõeldud kasutamiseks REST-lõpp-punkti otse kutsumisel. Pythoni SDK kasutab URL-i osi eri kohtades. Lisa järgmine kood, et eraldada sellest URL-ist vajalikud osad:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,38 +43,38 @@ Custom Vision teenusel on Python SDK, mida saab kasutada piltide klassifitseerim
     iteration_name = parts[9]
     ```
 
-    See jagab URL-i, eraldades `https://<location>.api.cognitive.microsoft.com` lõpp-punkti, projekti ID ja avaldatud iteratsiooni nime.
+    See tükeldab URL-i ja eraldab lõpp-punkti `https://<location>.api.cognitive.microsoft.com`, projekti ID ja avaldatud iteratsiooni nime.
 
-1. Loo ennustaja objekt, et teha ennustus järgmise koodiga:
+1. Loo ennustuse tegemiseks ennustaja objekt järgmise koodiga:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` kasutab ennustusvõtit. Neid kasutatakse ennustusklientide objekti loomiseks, mis osutab lõpp-punktile.
+    Need `prediction_credentials` kapseldavad ennustusvõtme. Seejärel kasutatakse neid ennustusklient-objekti loomiseks, mis osutab lõpp-punktile.
 
-1. Saada pilt Custom Vision teenusele järgmise koodiga:
+1. Saada pilt Custom Visionisse järgmise koodiga:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    See kerib pildi tagasi algusesse ja saadab selle ennustusklientidele.
+    See kerib pildi tagasi algusesse ja saadab selle seejärel ennustusklient-objektile.
 
-1. Lõpuks näita tulemusi järgmise koodiga:
+1. Lõpuks kuva tulemused järgmise koodiga:
 
     ```python
     for prediction in results.predictions:
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    See käib läbi kõik tagastatud ennustused ja kuvab need terminalis. Tagastatud tõenäosused on ujukomaarvud vahemikus 0-1, kus 0 tähendab 0% tõenäosust, et pilt vastab sildile, ja 1 tähendab 100% tõenäosust.
+    See käib läbi kõik tagastatud ennustused ja kuvab need terminalis. Tagastatud tõenäosused on ujukomaarvud vahemikus 0–1: 0 tähendab, et silt ei sobi üldse, ja 1, et silt sobib 100% tõenäosusega.
 
-    > 💁 Pildiklassifikaatorid tagastavad protsendid kõigi kasutatud siltide kohta. Iga sildi puhul on tõenäosus, et pilt vastab sellele sildile.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Käivita oma kood, suunates kaamera mõnele puuviljale, sobivale pildikomplektile või puuviljale, mis on nähtav veebikaameral, kui kasutad virtuaalset IoT riistvara. Näed väljundit konsoolis:
+1. Käivita kood nii, et kaamera oleks suunatud mõnele puuviljale, sobivale pildikomplektile või virtuaalse IoT-riistvara kasutamisel veebikaameras nähtavatele puuviljadele. Väljund kuvatakse konsoolis:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@ Custom Vision teenusel on Python SDK, mida saab kasutada piltide klassifitseerim
     unripe: 43.16%
     ```
 
-    Saad näha tehtud pilti ja neid väärtusi **Predictions** vahekaardil Custom Vision teenuses.
+    Näed jäädvustatud pilti ja neid väärtusi vahekaardil **Ennustused** Custom Visionis.
 
-    ![Banaan Custom Vision teenuses, ennustatud küps 56.8% ja toore 43.1%](../../../../../translated_images/et/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/et/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Selle koodi leiad [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) või [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) kaustast.
+> 💁 Selle koodi leiad kaustast [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) või [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) kaustast.
 
-😀 Sinu puuvilja kvaliteedi klassifikaatori programm oli edukas!
+😀 Sinu puuviljade kvaliteedi klassifitseerimise programm töötas edukalt.!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

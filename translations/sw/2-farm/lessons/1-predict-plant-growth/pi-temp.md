@@ -1,44 +1,44 @@
-# Pima joto - Raspberry Pi
+# Pima halijoto - Raspberry Pi
 
-Katika sehemu hii ya somo, utaongeza kihisi cha joto kwenye Raspberry Pi yako.
+Katika sehemu hii ya somo, utaongeza kihisi cha halijoto kwenye Raspberry Pi yako.
 
 ## Vifaa
 
-Kihisi utakachotumia ni [DHT11 humidity and temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kinachochanganya vihisi viwili katika kifurushi kimoja. Hiki ni kifaa maarufu, na kuna vihisi vingi vinavyopatikana kibiashara vinavyounganisha joto, unyevunyevu, na wakati mwingine shinikizo la anga. Sehemu ya kihisi cha joto ni thermistor ya negative temperature coefficient (NTC), thermistor ambapo upinzani hupungua kadri joto linavyoongezeka.
+Kihisi utakachotumia ni [kihisi cha unyevu na halijoto cha DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kinachounganisha vihisi 2 katika kifurushi kimoja. Hiki ni maarufu sana, na kuna vihisi kadhaa vinavyopatikana kibiashara vinavyochanganya halijoto, unyevu na wakati mwingine shinikizo la angahewa. Kipengele cha kihisi cha halijoto ni kipingamizi cha mgawo hasi wa halijoto (NTC) thermistor, kipingamizi cha aina ya thermistor ambacho upinzani wake hupungua kadiri halijoto inavyoongezeka.
 
-Hiki ni kihisi cha kidijitali, kwa hivyo kina ADC ya ndani inayounda ishara ya kidijitali inayobeba data ya joto na unyevunyevu ambayo microcontroller inaweza kusoma.
+Hiki ni kihisi cha dijitali, kwa hivyo kina ADC iliyojengewa ndani ili kuunda ishara ya dijitali yenye data ya halijoto na unyevu ambayo kidhibiti kidogo kinaweza kusoma.
 
-### Unganisha kihisi cha joto
+### Unganisha kihisi cha halijoto
 
-Kihisi cha joto cha Grove kinaweza kuunganishwa na Raspberry Pi.
+Kihisi cha halijoto cha Grove kinaweza kuunganishwa kwenye Raspberry Pi.
 
 #### Kazi
 
-Unganisha kihisi cha joto
+Unganisha kihisi cha halijoto
 
-![Kihisi cha joto cha Grove](../../../../../translated_images/sw/grove-dht11.07f8eafceee17004.webp)
+![Kihisi cha halijoto cha Grove](../../../../../translated_images/sw/grove-dht11.07f8eafceee17004.webp)
 
-1. Ingiza mwisho mmoja wa kebo ya Grove kwenye soketi ya kihisi cha unyevunyevu na joto. Itaingia kwa njia moja tu.
+1. Chomeka ncha moja ya kebo ya Grove kwenye tundu la kihisi cha unyevu na halijoto. Kebo itaingia kwa mwelekeo mmoja tu.
 
-1. Ukiwa na Raspberry Pi imezimwa, unganisha mwisho mwingine wa kebo ya Grove kwenye soketi ya kidijitali iliyoandikwa **D5** kwenye Grove Base hat iliyounganishwa na Pi. Soketi hii ni ya pili kutoka kushoto, kwenye safu ya soketi karibu na pini za GPIO.
+1. Raspberry Pi ikiwa imezimwa, unganisha ncha nyingine ya kebo ya Grove kwenye tundu la dijitali lililoandikwa **D5** kwenye Grove Base hat iliyounganishwa kwenye Pi. Tundu hili ni la pili kutoka kushoto, kwenye safu ya matundu iliyo karibu na pini za GPIO.
 
-![Kihisi cha joto cha Grove kimeunganishwa kwenye soketi A0](../../../../../translated_images/sw/pi-temperature-sensor.3ff82fff672c8e56.webp)
+![Kihisi cha halijoto cha Grove kilichounganishwa kwenye tundu A0](../../../../../translated_images/sw/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Programu ya kihisi cha joto
+## Panga kihisi cha halijoto
 
-Kifaa sasa kinaweza kupangwa kutumia kihisi cha joto kilichounganishwa.
+Sasa kifaa kinaweza kupangiwa kutumia kihisi cha halijoto kilichounganishwa.
 
 ### Kazi
 
 Panga kifaa.
 
-1. Washa Pi na subiri ianze
+1. Washa Pi na usubiri iwake
 
-1. Fungua VS Code, moja kwa moja kwenye Pi, au unganisha kupitia kiendelezi cha Remote SSH.
+1. Fungua VS Code, moja kwa moja kwenye Pi au kwa kuunganisha kupitia kiendelezi cha Remote SSH.
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kusanidi na kufungua VS Code katika somo la 1 ikiwa unahitaji](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kusanidi na kufungua VS Code katika somo la 1 ikihitajika](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Kutoka kwenye terminal, unda folda mpya kwenye saraka ya nyumbani ya mtumiaji `pi` inayoitwa `temperature-sensor`. Unda faili katika folda hii inayoitwa `app.py`:
+1. Kutoka kwenye terminal, unda folda mpya katika `pi` saraka ya nyumbani ya mtumiaji iitwayo `temperature-sensor`. Unda faili katika folda hii inayoitwa `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Panga kifaa.
     touch app.py
     ```
 
-1. Fungua folda hii kwenye VS Code
+1. Fungua folda hii katika VS Code
 
-1. Ili kutumia kihisi cha joto na unyevunyevu, pakiti ya ziada ya Pip inahitaji kusanikishwa. Kutoka kwenye Terminal ndani ya VS Code, endesha amri ifuatayo kusanikisha pakiti hii ya Pip kwenye Pi:
+1. Ili kutumia kihisi cha halijoto na unyevu, kifurushi cha ziada cha Pip kinahitaji kusakinishwa. Kutoka kwenye Terminal katika VS Code, endesha amri ifuatayo ili kusakinisha kifurushi hiki cha Pip kwenye Pi:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Ongeza msimbo ufuatao kwenye faili `app.py` ili kuingiza maktaba zinazohitajika:
+1. Ongeza msimbo ufuatao kwenye `app.py` faili ili kuleta maktaba zinazohitajika:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    Kauli `from seeed_dht import DHT` inaingiza darasa la `DHT` ili kuingiliana na kihisi cha joto cha Grove kutoka kwenye moduli ya `seeed_dht`.
+    Taarifa ya `from seeed_dht import DHT` inaingiza darasa la kihisi cha `DHT` ili kuwasiliana na kihisi cha halijoto cha Grove kutoka kwenye moduli ya `seeed_dht` .
 
-1. Ongeza msimbo ufuatao baada ya msimbo hapo juu ili kuunda mfano wa darasa linalosimamia kihisi cha joto:
+1. Ongeza msimbo ufuatao baada ya msimbo ulio hapo juu ili kuunda mfano wa darasa linalodhibiti kihisi cha halijoto:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Hii inatangaza mfano wa darasa la `DHT` linalosimamia kihisi cha **D**igital **H**umidity na **T**emperature. Kigezo cha kwanza kinaambia msimbo kuwa kihisi kinachotumika ni kihisi cha *DHT11* - maktaba unayotumia inaunga mkono aina nyingine za kihisi hiki. Kigezo cha pili kinaambia msimbo kuwa kihisi kimeunganishwa kwenye soketi ya kidijitali `D5` kwenye Grove base hat.
+    Hii inatangaza mfano wa darasa la `DHT` linalodhibiti kihisi cha **D**igital **H**umidity and **T**emperature. Kigezo cha kwanza kinaeleza kwenye msimbo kwamba kihisi kinachotumika ni *DHT11* sensor - maktaba unayotumia inasaidia aina nyingine za kihisi hiki. Kigezo cha pili kinaeleza kwenye msimbo kwamba kihisi kimeunganishwa kwenye tundu la dijitali `D5` kwenye Grove base hat.
 
-    > ✅ Kumbuka, soketi zote zina namba za kipekee za pini. Pini 0, 2, 4, na 6 ni pini za analogi, pini 5, 16, 18, 22, 24, na 26 ni pini za kidijitali.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Ongeza kitanzi kisicho na mwisho baada ya msimbo hapo juu ili kuchukua thamani ya kihisi cha joto na kuitoa kwenye koni:
+1. Ongeza kitanzi kisicho na mwisho baada ya msimbo ulio hapo juu ili kusoma thamani ya kihisi cha halijoto na kuichapisha kwenye dashibodi:
 
     ```python
     while True:
@@ -81,9 +81,9 @@ Panga kifaa.
         print(f'Temperature {temp}°C')
     ```
 
-    Simu ya `sensor.read()` inarejesha tuple ya unyevunyevu na joto. Unahitaji tu thamani ya joto, kwa hivyo unyevunyevu unapuuzwa. Thamani ya joto kisha inachapishwa kwenye koni.
+    Wito wa `sensor.read()` hurejesha jozi ya thamani za unyevu na halijoto. Unahitaji tu thamani ya halijoto, kwa hivyo thamani ya unyevu hupuuzwa. Kisha thamani ya halijoto huchapishwa kwenye dashibodi.
 
-1. Ongeza muda mfupi wa sekunde kumi mwishoni mwa `loop` kwani viwango vya joto havihitaji kuchunguzwa kila wakati. Muda wa kulala unapunguza matumizi ya nguvu ya kifaa.
+1. Ongeza muda mfupi wa kusubiri wa sekunde kumi mwishoni mwa `loop` kwa kuwa viwango vya halijoto havihitaji kukaguliwa kila wakati. Muda wa kusubiri hupunguza matumizi ya nishati ya kifaa.
 
     ```python
     time.sleep(10)
@@ -95,7 +95,7 @@ Panga kifaa.
     python3 app.py
     ```
 
-    Unapaswa kuona thamani za joto zikitolewa kwenye koni. Tumia kitu kupasha kihisi moto, kama vile kubonyeza kidole gumba juu yake, au kutumia feni kuona thamani zikibadilika:
+    Unapaswa kuona thamani za halijoto zikionyeshwa kwenye dashibodi. Tumia kitu kupasha kihisi joto, kama vile kukibonyeza kwa kidole gumba au kutumia feni, ili kuona thamani zikibadilika:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,11 +106,13 @@ Panga kifaa.
     Temperature 32°C
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) .
 
-😀 Programu yako ya kihisi cha joto imefanikiwa!
+😀 Programu yako ya kihisi cha halijoto imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

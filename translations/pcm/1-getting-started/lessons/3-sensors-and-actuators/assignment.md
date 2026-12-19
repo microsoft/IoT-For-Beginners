@@ -1,24 +1,24 @@
-# Research sensors and actuators
+# Do research on sensors and actuators
 
 ## Instructions
 
-Dis lesson talk about sensors and actuators. Make research and describe one sensor and one actuator wey fit work with IoT dev kit, include:
+Dis lesson don cover sensors and actuators. Do research and describe one sensor and one actuator wey fit work wit an IoT dev kit, include:
 
 * Wetin e dey do
-* Di electronics/hardware wey dey inside
-* E be analog or digital
-* Wetin be di units and range of inputs or measurements
+* Di electronics/hardware wey dem use inside
+* E be analog or digital?
+* Wetin be di units and range of di inputs or measurements?
 
 ## Rubric
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | E okay | Need improvement |
 | -------- | --------- | -------- | ----------------- |
-| Describe a sensor | Describe di sensor well with details for all 4 sections wey dey above. | Describe di sensor, but fit only provide 2-3 of di sections wey dey above | Describe di sensor, but fit only provide 1 of di sections wey dey above |
-| Describe an actuator | Describe di actuator well with details for all 4 sections wey dey above. | Describe di actuator, but fit only provide 2-3 of di sections wey dey above | Describe di actuator, but fit only provide 1 of di sections wey dey above |
+| Describe one sensor | Describe one sensor and include details for all 4 sections wey dem list above. | Describe one sensor, but only provide details for 2–3 of di sections above | Describe one sensor, but only provide details for 1 of di sections above |
+| Describe one actuator | Describe one actuator and include details for all 4 sections wey dem list above. | Describe one actuator, but only provide details for 2–3 of di sections above | Describe one actuator, but only provide details for 1 of di sections above |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

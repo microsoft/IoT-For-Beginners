@@ -1,12 +1,12 @@
-# Měření teploty - Raspberry Pi
+# Měření teploty – Raspberry Pi
 
 V této části lekce přidáte k Raspberry Pi teplotní senzor.
 
 ## Hardware
 
-Senzor, který použijete, je [DHT11 senzor vlhkosti a teploty](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), který kombinuje 2 senzory v jednom balení. Tento senzor je poměrně populární a existuje mnoho komerčně dostupných senzorů, které kombinují měření teploty, vlhkosti a někdy i atmosférického tlaku. Komponenta pro měření teploty je termistor s negativním teplotním koeficientem (NTC), což je termistor, jehož odpor klesá s rostoucí teplotou.
+Senzor, který budete používat, je [senzor vlhkosti a teploty DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), který kombinuje 2 senzory v jednom pouzdře. Je poměrně oblíbený; na trhu je řada senzorů kombinujících teplotu, vlhkost a někdy i atmosférický tlak. Součástí teplotního senzoru je termistor s negativním teplotním koeficientem (NTC) – termistor, jehož odpor se s rostoucí teplotou snižuje.
 
-Jedná se o digitální senzor, který má vestavěný ADC (analogově-digitální převodník) pro vytvoření digitálního signálu obsahujícího data o teplotě a vlhkosti, která může mikrořadič číst.
+Jde o digitální senzor, takže má vestavěný ADC, který vytváří digitální signál s údaji o teplotě a vlhkosti, jež může mikrokontrolér číst.
 
 ### Připojení teplotního senzoru
 
@@ -14,31 +14,31 @@ Teplotní senzor Grove lze připojit k Raspberry Pi.
 
 #### Úkol
 
-Připojte teplotní senzor.
+Připojte teplotní senzor
 
 ![Teplotní senzor Grove](../../../../../translated_images/cs/grove-dht11.07f8eafceee17004.webp)
 
-1. Zasuňte jeden konec kabelu Grove do konektoru na senzoru vlhkosti a teploty. Kabel lze zasunout pouze jedním směrem.
+1. Zasuňte jeden konec kabelu Grove do konektoru na senzoru vlhkosti a teploty. Lze jej zasunout pouze jedním směrem.
 
-1. S vypnutým Raspberry Pi připojte druhý konec kabelu Grove do digitálního konektoru označeného **D5** na Grove Base hat připojeném k Pi. Tento konektor je druhý zleva v řadě konektorů vedle GPIO pinů.
+1. Když je Raspberry Pi vypnuté, připojte druhý konec kabelu Grove k digitálnímu konektoru označenému **D5** na Grove Base HAT připojeném k Pi. Tento konektor je druhý zleva v řadě konektorů vedle pinů GPIO.
 
 ![Teplotní senzor Grove připojený ke konektoru A0](../../../../../translated_images/cs/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Naprogramování teplotního senzoru
+## Programování teplotního senzoru
 
-Zařízení nyní může být naprogramováno pro použití připojeného teplotního senzoru.
+Nyní lze zařízení naprogramovat tak, aby používalo připojený teplotní senzor.
 
 ### Úkol
 
 Naprogramujte zařízení.
 
-1. Zapněte Pi a počkejte, až se spustí.
+1. Zapněte Pi a počkejte, než se spustí
 
-1. Spusťte VS Code, buď přímo na Pi, nebo se připojte pomocí rozšíření Remote SSH.
+1. Spusťte VS Code přímo na Pi nebo se připojte pomocí rozšíření Remote SSH.
 
-    > ⚠️ Pokud potřebujete, můžete se podívat na [instrukce pro nastavení a spuštění VS Code v lekci 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k nastavení a spuštění VS Code v lekci 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Z terminálu vytvořte novou složku v domovském adresáři uživatele `pi` s názvem `temperature-sensor`. V této složce vytvořte soubor s názvem `app.py`:
+1. V terminálu vytvořte novou složku v `pi` domovském adresáři uživatele s názvem `temperature-sensor`. V této složce vytvořte soubor s názvem `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Naprogramujte zařízení.
     touch app.py
     ```
 
-1. Otevřete tuto složku ve VS Code.
+1. Otevřete tuto složku ve VS Code
 
-1. Pro použití senzoru vlhkosti a teploty je třeba nainstalovat další balíček Pip. Z terminálu ve VS Code spusťte následující příkaz pro instalaci tohoto balíčku na Pi:
+1. K použití senzoru teploty a vlhkosti je třeba nainstalovat další balíček Pip. V terminálu ve VS Code spusťte následující příkaz, kterým tento balíček Pip nainstalujete do Pi:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Přidejte následující kód do souboru `app.py` pro import potřebných knihoven:
+1. Přidejte do souboru `app.py` následující kód, který naimportuje potřebné knihovny:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    Příkaz `from seeed_dht import DHT` importuje třídu `DHT` pro interakci se senzorem teploty Grove z modulu `seeed_dht`.
+    Příkaz `from seeed_dht import DHT` naimportuje `DHT` třídu senzoru pro práci s teplotním senzorem Grove z modulu `seeed_dht` .
 
-1. Přidejte následující kód za výše uvedený kód pro vytvoření instance třídy, která spravuje teplotní senzor:
+1. Přidejte za výše uvedený kód následující kód a vytvořte instanci třídy, která spravuje teplotní senzor:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Tento kód deklaruje instanci třídy `DHT`, která spravuje **D**igitální **H**umidity a **T**emperature senzor. První parametr říká kódu, že použitý senzor je *DHT11* - knihovna, kterou používáte, podporuje i jiné varianty tohoto senzoru. Druhý parametr říká kódu, že senzor je připojen k digitálnímu portu `D5` na Grove Base hat.
+    Tím se deklaruje instance třídy `DHT` která spravuje senzor **D**igitální **H**lhosti a **T**eploty. První parametr určuje, že použitým senzorem je *DHT11* – knihovna, kterou používáte, podporuje i další varianty tohoto senzoru. Druhý parametr určuje, že je senzor připojen k digitálnímu portu `D5` na Grove Base HAT.
 
-    > ✅ Pamatujte, že všechny konektory mají unikátní čísla pinů. Piny 0, 2, 4 a 6 jsou analogové piny, piny 5, 16, 18, 22, 24 a 26 jsou digitální piny.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Přidejte nekonečnou smyčku za výše uvedený kód pro čtení hodnoty teplotního senzoru a její výpis do konzole:
+1. Za výše uvedený kód přidejte nekonečnou smyčku, která bude zjišťovat hodnotu teplotního senzoru a vypisovat ji do konzole:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Naprogramujte zařízení.
         print(f'Temperature {temp}°C')
     ```
 
-    Volání `sensor.read()` vrací dvojici hodnot vlhkosti a teploty. Potřebujete pouze hodnotu teploty, takže vlhkost je ignorována. Hodnota teploty je poté vypsána do konzole.
+    Volání `sensor.read()` vrací n-tici s vlhkostí a teplotou. Potřebujete pouze hodnotu teploty, takže údaj o vlhkosti se ignoruje. Hodnota teploty se poté vypíše do konzole.
 
-1. Přidejte krátkou pauzu deset sekund na konci `loop`, protože úroveň teploty není třeba kontrolovat nepřetržitě. Pauza snižuje spotřebu energie zařízení.
+1. Na konec příkazu `loop` přidejte krátkou desetisekundovou prodlevu, protože teplotu není nutné kontrolovat nepřetržitě. Prodleva snižuje spotřebu energie zařízení.
 
     ```python
     time.sleep(10)
     ```
 
-1. Z terminálu ve VS Code spusťte následující příkaz pro spuštění vaší Python aplikace:
+1. V terminálu VS Code spusťte svou aplikaci Python tímto příkazem:
 
     ```sh
     python3 app.py
     ```
 
-    Měli byste vidět hodnoty teploty vypisované do konzole. Použijte něco k zahřátí senzoru, například přitisknutí palce na něj nebo použití ventilátoru, abyste viděli změny hodnot:
+    V konzoli by se měly zobrazovat hodnoty teploty. Zahřejte senzor, například na něj přitiskněte palec nebo na něj namiřte ventilátor, a sledujte, jak se hodnoty mění:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,11 +106,13 @@ Naprogramujte zařízení.
     Temperature 32°C
     ```
 
-> 💁 Tento kód najdete ve složce [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Tento kód najdete ve složce [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) .
 
-😀 Vaše programování teplotního senzoru bylo úspěšné!
+😀 Program pro teplotní senzor úspěšně funguje!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

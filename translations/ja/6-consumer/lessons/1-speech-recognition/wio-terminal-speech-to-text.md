@@ -1,16 +1,16 @@
 # 音声からテキストへ - Wio Terminal
 
-このレッスンのこの部分では、音声サービスを使用してキャプチャした音声をテキストに変換するコードを書きます。
+このレッスンでは、音声サービスを使って、録音した音声をテキストに変換するコードを書きます。
 
 ## 音声を音声サービスに送信する
 
-音声はREST APIを使用して音声サービスに送信できます。音声サービスを使用するには、まずアクセストークンをリクエストし、そのトークンを使用してREST APIにアクセスする必要があります。これらのアクセストークンは10分後に期限切れになるため、コードは定期的にトークンをリクエストして、常に最新の状態を保つ必要があります。
+音声はREST APIを使って音声サービスに送信できます。音声サービスを使用するには、まずアクセストークンをリクエストし、そのトークンを使ってREST APIにアクセスする必要があります。アクセストークンの有効期限は10分なので、常に最新の状態を保てるよう、コードから定期的にリクエストしてください。
 
 ### タスク - アクセストークンを取得する
 
-1. `smart-timer`プロジェクトを開いていない場合は開きます。
+1. まだ開いていない場合は、次の `smart-timer` プロジェクトを開きます。
 
-1. WiFiにアクセスし、JSONを処理するために、以下のライブラリ依存関係を`platformio.ini`ファイルに追加します：
+1. WiFiへのアクセスとJSONの処理に必要な次のライブラリ依存関係を、 `platformio.ini` ファイルに追加します。
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. 以下のコードを`config.h`ヘッダーファイルに追加します：
+1. 次のコードを `config.h` ヘッダーファイルに追加します。
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    `<SSID>`と`<PASSWORD>`をWiFiの関連する値に置き換えます。
+    お使いのWiFiに応じた値で、 `<SSID>` と `<PASSWORD>` を置き換えます。
 
-    `<API_KEY>`を音声サービスリソースのAPIキーに置き換えます。`<LOCATION>`を音声サービスリソースを作成した際に使用した場所に置き換えます。
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    `<LANGUAGE>`を話す言語のロケール名に置き換えます。例えば、英語の場合は`en-GB`、広東語の場合は`zn-HK`です。サポートされている言語とそのロケール名のリストは、[Microsoft Docsの言語と音声サポートのドキュメント](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text)で確認できます。
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    `TOKEN_URL`定数は、ロケーションを含まないトークン発行者のURLです。これは後でロケーションと組み合わせて完全なURLを取得します。
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Custom Visionに接続する場合と同様に、トークン発行サービスに接続するにはHTTPS接続を使用する必要があります。`config.h`の末尾に以下のコードを追加します：
+1. Custom Visionへの接続と同様に、トークン発行サービスへの接続にはHTTPS接続を使用する必要があります。 `config.h`の末尾に、次のコードを追加します。
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    これは、Custom Visionに接続する際に使用したのと同じ証明書です。
+    これは、Custom Visionへの接続時に使用したものと同じ証明書です。
 
-1. `main.cpp`ファイルの先頭にWiFiヘッダーファイルとconfigヘッダーファイルのインクルードを追加します：
+1. WiFiヘッダーファイルと設定ヘッダーファイルのインクルードを、 `main.cpp` ファイルの先頭に追加します。
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@
     #include "config.h"
     ```
 
-1. `main.cpp`の`setup`関数の上にWiFiに接続するコードを追加します：
+1. WiFiに接続するコードを `main.cpp` の `setup` 関数の前に追加します。
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@
     }
     ```
 
-1. シリアル接続が確立された後、`setup`関数からこの関数を呼び出します：
+1. シリアル接続が確立した後、 `setup` 関数からこの関数を呼び出します。
 
     ```cpp
     connectWiFi();
     ```
 
-1. `src`フォルダに`speech_to_text.h`という新しいヘッダーファイルを作成します。このヘッダーファイルに以下のコードを追加します：
+1. 次のフォルダーに新しいヘッダーファイルを作成します。 `src` という名前にします。 `speech_to_text.h`このヘッダーファイルに、次のコードを追加します。
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@
     SpeechToText speechToText;
     ```
 
-    これには、HTTP接続、設定、`mic.h`ヘッダーファイルに必要なヘッダーファイルが含まれ、`SpeechToText`というクラスを定義し、後で使用できるそのクラスのインスタンスを宣言します。
+    このコードでは、HTTP接続、設定、および `mic.h` ヘッダーファイルに必要なヘッダーファイルをインクルードし、 `SpeechToText`というクラスを定義した後、後で使用できるようそのクラスのインスタンスを宣言します。
 
-1. このクラスの`private`セクションに以下の2つのフィールドを追加します：
+1. このクラスの `private` セクションに次の2つのフィールドを追加します。
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client`はHTTPSを使用するWiFiクライアントで、アクセストークンを取得するために使用されます。このトークンは`_access_token`に保存されます。
+    は、HTTPSを使用するWiFi Clientで、アクセストークンの取得に使用します。このトークンはその後、 `_token_client` に保存されます。 `_access_token`.
 
-1. `private`セクションに以下のメソッドを追加します：
+1. 次のメソッドを `private` セクションに追加します。
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@
     }
     ```
 
-    このコードは、音声リソースのロケーションを使用してトークン発行者APIのURLを構築します。その後、トークンエンドポイント証明書で設定されたWiFiクライアントを使用してWebリクエストを行うための`HTTPClient`を作成します。APIキーを呼び出しのヘッダーとして設定します。その後、証明書を取得するためにPOSTリクエストを行い、エラーが発生した場合は再試行します。最後にアクセストークンが返されます。
+    このコードは、音声リソースのロケーションを使って、トークン発行APIのURLを組み立てます。続いて、Webリクエストを行うための `HTTPClient` を作成し、トークンエンドポイントの証明書を設定したWiFiクライアントを使用するよう設定します。呼び出しのヘッダーにAPIキーを設定し、証明書を取得するためのPOSTリクエストを行います。エラーが発生した場合は再試行します。最後にアクセストークンを返します。
 
-1. `public`セクションにアクセストークンを取得するメソッドを追加します。このメソッドは、後のレッスンでテキストを音声に変換する際に必要になります。
+1. の `public` セクションに、アクセストークンを取得するメソッドを追加します。後のレッスンでテキストを音声に変換する際に必要になります。
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@
     }
     ```
 
-1. `public`セクションにトークンクライアントを設定する`init`メソッドを追加します：
+1. の `public` セクションに、トークンクライアントを設定する `init` メソッドを追加します。
 
     ```cpp
     void init()
@@ -199,15 +199,15 @@
     }
     ```
 
-    これにより、WiFiクライアントに証明書が設定され、アクセストークンが取得されます。
+    このコードはWiFiクライアントに証明書を設定し、その後アクセストークンを取得します。
 
-1. `main.cpp`にこの新しいヘッダーファイルをインクルードディレクティブに追加します：
+1. では、 `main.cpp`にこの新しいヘッダーファイルをインクルードするディレクティブとして追加します。
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. `setup`関数の最後に、`mic.init`呼び出しの後、シリアルモニターに`Ready`が書き込まれる前に`SpeechToText`クラスを初期化します：
+1. の `SpeechToText` クラスを、 `setup` 関数の最後で初期化します。 `mic.init` の呼び出しの後、 `Ready` がシリアルモニターに書き込まれる前に追加します。
 
     ```cpp
     speechToText.init();
@@ -215,7 +215,7 @@
 
 ### タスク - フラッシュメモリから音声を読み取る
 
-1. このレッスンの以前の部分で、音声はフラッシュメモリに記録されました。この音声をSpeech Services REST APIに送信する必要があるため、フラッシュメモリから読み取る必要があります。音声をメモリ内バッファにロードすることはできません。サイズが大きすぎるためです。REST呼び出しを行う`HTTPClient`クラスは、Arduino Streamを使用してデータをストリームできます。Streamはデータを小さなチャンクでロードし、1回のリクエストで1つのチャンクを送信します。`read`を呼び出すたびに、次のデータブロックが返されます。Arduino Streamを作成してフラッシュメモリから読み取ることができます。`src`フォルダに`flash_stream.h`という新しいファイルを作成し、以下のコードを追加します：
+1. このレッスンの前半では、音声をフラッシュメモリに録音しました。この音声はSpeech Services REST APIに送信する必要があるため、フラッシュメモリから読み取る必要があります。サイズが大きすぎるため、メモリ内バッファーに読み込むことはできません。REST呼び出しを行う `HTTPClient` クラスでは、Arduino Streamを使ってデータをストリーミングできます。Arduino Streamは、データを小さなチャンクに分けて読み込み、リクエストの一部として一度に1つずつ送信できるクラスです。ストリームで `read` を呼び出すたびに、次のデータブロックが返されます。フラッシュメモリから読み取るArduino Streamを作成できます。新しいファイル `flash_stream.h` を `src` フォルダーに作成し、次のコードを追加します。
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@
     };
     ```
 
-    これにより、Arduinoの`Stream`クラスから派生した`FlashStream`クラスが宣言されます。このクラスは抽象クラスであり、派生クラスはインスタンス化される前にいくつかのメソッドを実装する必要があります。これらのメソッドはこのクラスで定義されています。
+    このコードは `FlashStream` クラスを宣言し、Arduinoの `Stream` クラスを継承します。これは抽象クラスです。派生クラスをインスタンス化するには、いくつかのメソッドを実装する必要があり、それらのメソッドはこのクラスで定義します。
 
-    ✅ Arduino Streamsについて詳しくは、[Arduino Streamのドキュメント](https://www.arduino.cc/reference/en/language/functions/communication/stream/)をご覧ください。
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. `private`セクションに以下のフィールドを追加します：
+1. 次のフィールドを `private` セクションに追加します。
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    これにより、フラッシュメモリから読み取ったデータを一時的に保存するバッファ、バッファから読み取る現在の位置、フラッシュメモリから読み取る現在のアドレス、およびフラッシュメモリデバイスが定義されます。
+    これは、フラッシュメモリから読み取ったデータを保存する一時バッファーと、バッファーから読み取る際の現在位置、フラッシュメモリから読み取る現在のアドレス、およびフラッシュメモリデバイスを格納するフィールドを定義します。
 
-1. `private`セクションに以下のメソッドを追加します：
+1. の `private` セクションに、次のメソッドを追加します。
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@
     }
     ```
 
-    このコードは、現在のアドレスでフラッシュメモリから読み取り、データをバッファに保存します。その後、次回の呼び出しで次のメモリブロックを読み取るようにアドレスをインクリメントします。バッファのサイズは、HTTPClientが一度にREST APIに送信する最大チャンクに基づいています。
+    このコードは、現在のアドレスからフラッシュメモリを読み取り、データをバッファーに保存します。次の呼び出しで次のメモリブロックを読み取るよう、アドレスをインクリメントします。バッファーのサイズは、 `HTTPClient` が一度にREST APIに送信する最大チャンクサイズに基づいています。
 
-    > 💁 フラッシュメモリを消去するにはグレインサイズを使用する必要がありますが、読み取りはその限りではありません。
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. このクラスの`public`セクションにコンストラクタを追加します：
+1. このクラスの `public` セクションに、コンストラクターを追加します。
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@
     }
     ```
 
-    このコンストラクタは、フラッシュメモリブロックの先頭から読み取りを開始するようにすべてのフィールドを設定し、最初のデータチャンクをバッファにロードします。
+    このコンストラクターは、フラッシュメモリブロックの先頭から読み取りを開始するようすべてのフィールドを設定し、最初のデータチャンクをバッファーに読み込みます。
 
-1. `write`メソッドを実装します。このストリームはデータを読み取るだけなので、何もせずに0を返します：
+1. メソッドを実装します。このストリームはデータの読み取り専用なので、何もせずに0を返します。 `write` ：
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@
     }
     ```
 
-1. `peek`メソッドを実装します。これは現在の位置のデータを返し、ストリームを進めません。`peek`を複数回呼び出しても、ストリームからデータが読み取られない限り、常に同じデータが返されます。
+1. メソッドを実装します。このメソッドは、ストリームの位置を進めずに現在位置のデータを返します。 `peek` を複数回呼び出しても、ストリームからデータを読み取らない限り、常に同じデータが返されます。 `peek` を
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@
     }
     ```
 
-1. `available`関数を実装します。これはストリームから読み取れるバイト数を返します。ストリームが完了した場合は-1を返します。このクラスでは、利用可能な最大値はHTTPClientのチャンクサイズを超えることはありません。このストリームがHTTPクライアントで使用されると、HTTPクライアントはこの関数を呼び出して利用可能なデータ量を確認し、その量のデータをREST APIに送信します。各チャンクがHTTPクライアントのチャンクサイズを超えないようにするため、利用可能なデータがそれ以上の場合はチャンクサイズを返します。それ以下の場合は利用可能なデータ量を返します。すべてのデータがストリームされた後は-1を返します。
+1. 関数を実装します。この関数は、ストリームから読み取り可能なバイト数を返します。ストリームが完了している場合は-1を返します。このクラスで取得できる最大値は、HTTPClientのチャンクサイズ以下です。このストリームをHTTPクライアントで使用すると、この関数を呼び出して利用可能なデータ量を確認し、その量のデータをリクエストしてREST APIに送信します。各チャンクがHTTPクライアントのチャンクサイズを超えないようにします。利用可能なデータがそれより多ければチャンクサイズを返し、少なければ利用可能なデータ量を返します。すべてのデータがストリーミングされると、-1を返します。 `available` の
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@
     }
     ```
 
-1. `read`メソッドを実装して、バッファから次のバイトを返し、位置をインクリメントします。位置がバッファのサイズを超えた場合、フラッシュメモリから次のブロックをバッファに読み込み、位置をリセットします。
+1. メソッドを実装します。バッファーから次のバイトを返し、位置をインクリメントします。位置がバッファーのサイズを超えた場合は、フラッシュメモリから次のブロックをバッファーに読み込み、位置をリセットします。 `read` を
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@
     }
     ```
 
-1. `speech_to_text.h`ヘッダーファイルに、この新しいヘッダーファイルのインクルードディレクティブを追加します：
+1. ヘッダーファイルに追加し、この新しいヘッダーファイルをインクルードするディレクティブを記述します。 `speech_to_text.h` タスク - 音声をテキストに変換する
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### タスク - 音声をテキストに変換する
+### 音声は、REST API経由でSpeech Serviceに送信することでテキストに変換できます。このREST APIの証明書はトークン発行サービスのものとは異なるため、証明書を定義する次のコードを
 
-1. 音声はREST APIを介して音声サービスに送信することでテキストに変換できます。このREST APIはトークン発行者とは異なる証明書を持っているため、以下のコードを`config.h`ヘッダーファイルに追加してこの証明書を定義します：
+1. ヘッダーファイルに追加します。 `config.h` このファイルに、ロケーションを含まない音声URLの定数を追加します。これにロケーションと言語を組み合わせて、完全なURLを後で作成します。
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. このファイルにロケーションを含まない音声URLの定数を追加します。これは後でロケーションと言語と組み合わせて完全なURLを取得します。
+1. の
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. `speech_to_text.h`ヘッダーファイルの`SpeechToText`クラスの`private`セクションに、音声証明書を使用するWiFiクライアントのフィールドを定義します：
+1. ヘッダーファイルで、 `speech_to_text.h` の `private` セクションにある `SpeechToText` クラスに、音声証明書を使用するWiFi Clientのフィールドを定義します。
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. `init`メソッドで、このWiFiクライアントに証明書を設定します：
+1. の `init` メソッドで、このWiFi Clientに証明書を設定します。
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. `SpeechToText`クラスの`public`セクションに、音声をテキストに変換するメソッドを定義する以下のコードを追加します：
+1. 次のコードを `public` の `SpeechToText` クラスのセクションに追加し、音声をテキストに変換するメソッドを定義します。
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@
     }
     ```
 
-1. このメソッドに、音声証明書で設定されたWiFiクライアントを使用し、ロケーションと言語で設定された音声URLを使用してHTTPクライアントを作成する以下のコードを追加します：
+1. このメソッドに次のコードを追加します。音声証明書を設定したWiFiクライアントを使用するHTTPクライアントを作成し、ロケーションと言語を設定した音声URLを使用します。
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@
     httpClient.begin(_speech_client, url);
     ```
 
-1. 接続にいくつかのヘッダーを設定する必要があります：
+1. 接続にはいくつかのヘッダーを設定する必要があります。
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    これにより、アクセストークンを使用した認証、サンプルレートを使用した音声フォーマット、およびクライアントが結果をJSONとして期待していることが設定されます。
+    これは、アクセストークンを使った認証、サンプルレートを使った音声形式のヘッダーを設定し、クライアントがJSON形式で結果を受け取ることを指定します。
 
-1. この後、REST API呼び出しを行う以下のコードを追加します：
+1. 続いて、次のコードを追加してREST APIを呼び出します。
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@
     Serial.println("Speech sent!");
     ```
 
-    これにより、`FlashStream`が作成され、REST APIにデータをストリームするために使用されます。
+    これにより、 `FlashStream` を作成し、これを使ってデータをREST APIにストリーミングします。
 
-1. この下に以下のコードを追加します：
+1. その下に、次のコードを追加します。
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@
 
     このコードはレスポンスコードを確認します。
 
-    コードが200（成功の場合）の場合、結果が取得され、JSONからデコードされ、`DisplayText`プロパティが`text`変数に設定されます。これは音声のテキストバージョンが返されるプロパティです。
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    レスポンスコードが401の場合、アクセストークンが期限切れになっています（これらのトークンは10分間のみ有効です）。新しいアクセストークンがリクエストされ、再度呼び出しが行われます。
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    それ以外の場合、エラーがシリアルモニターに送信され、`text`は空白のままです。
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. このメソッドの最後に以下のコードを追加してHTTPクライアントを閉じ、テキストを返します：
+1. このメソッドの最後に次のコードを追加して、HTTPクライアントを閉じ、テキストを返します。
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@
     return text;
     ```
 
-1. `main.cpp`で、この新しい`convertSpeechToText`メソッドを`processAudio`関数内で呼び出し、シリアルモニターに音声をログ出力します：
+1. では、 `main.cpp` この新しい `convertSpeechToText` メソッドを `processAudio` 関数で呼び出し、音声をシリアルモニターに出力します。
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. このコードをビルドし、Wio Terminalにアップロードして、シリアルモニターでテストします。シリアルモニターに`Ready`と表示されたら、Cボタン（左側で電源スイッチに最も近いボタン）を押して話します。4秒間の音声がキャプチャされ、テキストに変換されます。
+1. このコードをビルドしてWio Terminalにアップロードし、シリアルモニターでテストします。シリアルモニターに `Ready` と表示されたら、Cボタン（ (電源スイッチに最も近い左側のボタン)）を押して話してください。4秒間録音した後、テキストに変換されます。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,9 +525,13 @@
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 このコードは[code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal)フォルダにあります。
+> 💁 このコードは、 [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) フォルダーにあります。
 
-😀 音声からテキストへのプログラムが成功しました！
+😀 音声からテキストへの変換プログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

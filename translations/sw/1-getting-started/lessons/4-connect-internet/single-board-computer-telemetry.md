@@ -1,36 +1,36 @@
-# Dhibiti taa yako ya usiku kupitia Mtandao - Vifaa vya IoT vya Kawaida na Raspberry Pi
+# Dhibiti taa yako ya usiku kupitia Intaneti - Vifaa pepe vya IoT na Raspberry Pi
 
-Katika sehemu hii ya somo, utatuma data ya telemetry na viwango vya mwanga kutoka kwa Raspberry Pi yako au kifaa cha IoT cha kawaida kwenda kwa broker wa MQTT.
+Katika sehemu hii ya somo, utatuma telemetria yenye viwango vya mwanga kutoka kwa Raspberry Pi yako au kifaa pepe cha IoT hadi kwa broker ya MQTT.
 
-## Tuma telemetry
+## Chapisha telemetria
 
-Hatua inayofuata ni kuunda hati ya JSON yenye data ya telemetry na kuituma kwa broker wa MQTT.
+Hatua inayofuata ni kuunda hati ya JSON yenye telemetria na kuituma kwa broker ya MQTT.
 
-### Kazi
+### Jukumu
 
-Tuma telemetry kwa broker wa MQTT.
+Chapisha telemetria kwa broker ya MQTT.
 
 1. Fungua mradi wa taa ya usiku katika VS Code.
 
-1. Ikiwa unatumia kifaa cha IoT cha kawaida, hakikisha terminal inaendesha mazingira ya kawaida. Ikiwa unatumia Raspberry Pi hautatumia mazingira ya kawaida.
+1. Ikiwa unatumia kifaa pepe cha IoT, hakikisha kwamba terminali inaendesha mazingira pepe. Ikiwa unatumia Raspberry Pi, hutatumia mazingira pepe.
 
-1. Ongeza uingizaji ufuatao juu ya faili ya `app.py`:
+1. Ongeza uagizaji ufuatao mwanzoni mwa `app.py` faili:
 
     ```python
     import json
     ```
 
-    Maktaba ya `json` inatumika kufunga data ya telemetry kama hati ya JSON.
+    Maktaba ya `json` hutumika kusimba telemetria kama hati ya JSON.
 
-1. Ongeza yafuatayo baada ya tamko la `client_name`:
+1. Ongeza yafuatayo baada ya tamko la `client_name` :
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    `client_telemetry_topic` ni mada ya MQTT ambayo kifaa kitachapisha viwango vya mwanga.
+    Mada ya MQTT ya `client_telemetry_topic` ndiyo kifaa kitakachotumia kuchapisha viwango vya mwanga.
 
-1. Badilisha yaliyomo ndani ya kitanzi cha `while True:` mwishoni mwa faili na yafuatayo:
+1. Badilisha yaliyomo kwenye `while True:` kitanzi kilicho mwishoni mwa faili kwa yafuatayo:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Tuma telemetry kwa broker wa MQTT.
         time.sleep(5)
     ```
 
-    Msimbo huu unafunga kiwango cha mwanga ndani ya hati ya JSON na kuichapisha kwa broker wa MQTT. Kisha unasubiri ili kupunguza marudio ya kutuma ujumbe.
+    Msimbo huu huweka kiwango cha mwanga katika hati ya JSON na kuichapisha kwa broker ya MQTT. Kisha husitisha kwa muda ili kupunguza marudio ya kutuma ujumbe.
 
-1. Endesha msimbo kwa njia sawa na ulivyoendesha msimbo kutoka sehemu ya awali ya kazi. Ikiwa unatumia kifaa cha IoT cha kawaida, hakikisha programu ya CounterFit inaendesha na sensor ya mwanga na LED zimeundwa kwenye pini sahihi.
+1. Endesha msimbo kwa njia ileile uliyotumia kuendesha msimbo wa sehemu iliyotangulia ya zoezi. Ikiwa unatumia kifaa pepe cha IoT, hakikisha kwamba programu ya CounterFit inaendeshwa na kwamba kitambuzi cha mwanga na LED vimeundwa kwenye pini sahihi.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,11 +55,13 @@ Tuma telemetry kwa broker wa MQTT.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) au folda ya [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) au katika folda ya [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) .
 
-😀 Umefanikiwa kutuma data ya telemetry kutoka kwa kifaa chako.
+😀 Umefanikiwa kutuma telemetria kutoka kwenye kifaa chako.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

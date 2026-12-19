@@ -1,110 +1,110 @@
-# Treeni puuviljade kvaliteedi tuvastajat
+# Treeni puuviljade kvaliteedi tuvastaja
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-15.843d21afdc6fb2bb.webp)
+![Selle õppetunni ülevaade sketšina](../../../../../translated_images/et/lesson-15.843d21afdc6fb2bb.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Sketši autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni vaatamiseks klõpsake pilti.
 
-See video annab ülevaate Azure Custom Vision teenusest, mida käsitletakse selles õppetunnis.
+See video annab ülevaate Azure Custom Visioni teenusest, mida käsitletakse selles õppetunnis.
 
-[![Custom Vision – Masinõpe lihtsaks tehtud | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – masinõpe lihtsalt ja hõlpsalt | Xamarini saade](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil
 
-## Eel-loengu viktoriin
+## Õppetunni eelne viktoriin
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Õppetunni eelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Sissejuhatus
 
-Tehisintellekti (AI) ja masinõppe (ML) hiljutine tõus pakub tänapäeva arendajatele laia valikut võimalusi. ML-mudeleid saab treenida, et tuvastada erinevaid asju piltidel, sealhulgas tooreid puuvilju, ja seda saab kasutada IoT-seadmetes, et aidata saaki sorteerida kas koristamise ajal või töötlemisel tehastes või ladudes.
+Tehisintellekti hiljutine esiletõus (TI) ja masinõpe (MÕ) pakuvad tänapäeva arendajatele mitmesuguseid võimalusi. Masinõppemudeleid saab treenida piltidel eri asju ära tundma, sealhulgas küpsemata puuvilju. Seda saab kasutada asjade interneti seadmetes, et aidata saadusi sortida kas saagikoristuse ajal või tehastes ja ladudes töötlemise käigus.
 
-Selles õppetunnis õpid pildiklassifikatsiooni - ML-mudelite kasutamist erinevate objektide piltide eristamiseks. Õpid, kuidas treenida pildiklassifikaatorit, et eristada head ja halba puuvilja, olgu see siis liiga toore, üleküpsenud, muljutud või mädanenud.
+Selles õppetunnis saad teada piltide klassifitseerimisest ehk masinõppemudelite kasutamisest eri asjade piltide eristamiseks. Õpid treenima pildiklassifikaatorit, mis eristab häid puuvilju halbadest – olgu need toored, üleküpsenud, muljutud või mädanenud.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [AI ja ML kasutamine toidu sorteerimiseks](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Pildiklassifikatsioon masinõppe abil](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Pildiklassifikaatori treenimine](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Pildiklassifikaatori testimine](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Pildiklassifikaatori uuesti treenimine](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Tehisintellekti ja masinõppe kasutamine toidu sortimiseks](#using-ai-and-ml-to-sort-food)
+* [Piltide klassifitseerimine masinõppe abil](#image-classification-via-machine-learning)
+* [Pildiklassifikaatori treenimine](#train-an-image-classifier)
+* [Pildiklassifikaatori testimine](#test-your-image-classifier)
+* [Pildiklassifikaatori ümberõpetamine](#retrain-your-image-classifier)
 
-## AI ja ML kasutamine toidu sorteerimiseks
+## Tehisintellekti ja masinõppe kasutamine toidu sortimiseks
 
-Maailma rahvastiku toitmine on keeruline, eriti hinnaga, mis teeb toidu kõigile taskukohaseks. Üks suurimaid kulusid on tööjõud, mistõttu pöörduvad põllumehed üha enam automatiseerimise ja IoT-tööriistade poole, et vähendada tööjõukulusid. Käsitsi koristamine on töömahukas (ja sageli füüsiliselt kurnav töö) ning seda asendatakse masinatega, eriti rikkamates riikides. Kuigi masinate kasutamine koristamiseks on odavam, on sellel ka miinus - võime sorteerida toitu koristamise ajal.
+Maailma rahvastiku toitmine on keeruline, eriti sellise hinnaga, et toit oleks kõigile taskukohane. Üks suurimaid kulusid on tööjõud, mistõttu kasutavad põllumehed tööjõukulude vähendamiseks üha enam automatiseerimist ja asjade interneti vahendeid. Käsitsi koristamine nõuab palju tööd (ja on sageli ränkraske töö), mistõttu asendavad seda masinad, eriti jõukamates riikides. Masinatega koristamine vähendab kulusid, kuid sellel on ka miinus – saagi sortimine koristamise ajal muutub keeruliseks.
 
-Kõik saagid ei küpse ühtlaselt. Näiteks tomatitel võib viinapuul olla veel rohelisi vilju, kui enamik on koristamiseks valmis. Kuigi nende varajane koristamine on raiskamine, on põllumehele odavam ja lihtsam koristada kõik masinatega ja hiljem toored viljad ära visata.
+Kõik põllukultuurid ei küpse ühtlaselt. Näiteks võib tomatitaimedel olla veel rohelisi vilju, kuigi enamik on saagikoristuseks valmis. Kuigi nende varajane koristamine läheks raisku, on põllumehel odavam ja lihtsam masinatega kõik korraga ära korjata ning toored saadused hiljem kõrvale heita.
 
-✅ Vaata erinevaid puuvilju või köögivilju, kas sinu koduaias, põldudel või poodides. Kas need on kõik ühesuguse küpsusastmega või näed variatsioone?
+✅ Vaadake eri puu- ja köögivilju, mis kasvavad teie lähedal põllul või aias või mida müüakse poes. Kas need on kõik sama küpsusastmega või märkate erinevusi?
 
-Automatiseeritud koristamise tõus viis toodangu sorteerimise koristamisest tehasesse. Toit liikus pikkadel konveierlintidel, kus meeskonnad korjasid toodangust välja kõik, mis ei vastanud kvaliteedistandarditele. Kuigi koristamine oli masinate abil odavam, oli toidu käsitsi sorteerimine endiselt kulukas.
+Automaatsete koristusmasinate kasutuselevõtt viis saaduste sortimise põllult tehasesse. Toit liikus pikkadel konveierlintidel ning töötajate rühmad korjasid saadusi läbi ja eemaldasid kõik, mis ei vastanud nõutavale kvaliteedistandardile. Masinate abil muutus koristamine odavamaks, kuid toidu käsitsi sortimine oli endiselt kulukas.
 
-![Kui tuvastatakse punane tomat, jätkab see oma teekonda. Kui tuvastatakse roheline tomat, lükatakse see kangi abil jäätmekasti.](../../../../../translated_images/et/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Kui tuvastatakse punane tomat, jätkab see takistamatult liikumist. Kui tuvastatakse roheline tomat, lükkab hoob selle jäätmenõusse](../../../../../translated_images/et/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Järgmine arenguetapp oli masinate kasutamine sorteerimiseks, kas koristusmasinates või töötlemisettevõtetes. Esimese põlvkonna masinad kasutasid optilisi sensoreid värvide tuvastamiseks, juhtides aktuaatoreid, mis lükkasid rohelised tomatid kangide või õhupuhangutega jäätmekasti, jättes punased tomatid konveierlintide võrgustikul edasi liikuma.
+Järgmise arenguetapina hakati sortimiseks kasutama masinaid, mis olid kas koristusmasina sisse ehitatud või asusid töötlemisettevõtetes. Nende masinate esimene põlvkond kasutas värvide tuvastamiseks optilisi andureid, mis juhtisid ajameid: hoobade või õhupahvakute abil lükati rohelised tomatid jäätmenõusse, punased aga jäeti mööda konveierilintide süsteemi edasi liikuma.
 
-Selles videos tuvastatakse tomatite kukkumisel ühelt konveierilt teisele rohelised tomatid ja lükatakse kangide abil jäätmekasti.
+Selles videos tuvastatakse rohelised tomatid, kui need ühelt konveierilindilt teisele kukuvad, ning lükatakse hoobade abil nõusse.
 
-✅ Millised tingimused peaksid olema tehases või põllul, et need optilised sensorid töötaksid korrektselt?
+✅ Milliseid tingimusi oleks vaja tehases või põllul, et need optilised andurid õigesti töötaksid?
 
-Viimased arengud sorteerimismasinate valdkonnas kasutavad AI-d ja ML-i, kasutades mudeleid, mis on treenitud eristama head toodangut halvast, mitte ainult ilmsete värvierinevuste, nagu rohelised tomatid vs punased, vaid ka peenemate välimuse erinevuste järgi, mis võivad viidata haigustele või muljumistele.
+Nende sortimismasinate uusimad versioonid kasutavad tehisintellekti ja masinõpet ning mudeleid, mis on treenitud eristama häid saadusi halbadest. Need ei arvesta üksnes ilmseid värvierinevusi, näiteks rohelisi ja punaseid tomateid, vaid ka peenemaid välimuserinevusi, mis võivad viidata haigusele või muljumisele.
 
-## Pildiklassifikatsioon masinõppe abil
+## Piltide klassifitseerimine masinõppe abil
 
-Traditsiooniline programmeerimine seisneb andmete võtmises, algoritmi rakendamises ja väljundi saamisel. Näiteks eelmises projektis kasutasid sa GPS-koordinaate ja geopiiret, rakendasid Azure Mapsi pakutud algoritmi ja said tulemuseks, kas punkt oli geopiire sees või väljas. Sisestad rohkem andmeid, saad rohkem väljundeid.
+Traditsioonilise programmeerimise korral võtad andmed, rakendad neile algoritmi ja saad tulemuse. Näiteks võtsid eelmises projektis GPS-koordinaadid ja geopiirde, rakendasid Azure Mapsi pakutud algoritmi ning said teada, kas punkt asus geopiirde sees või väljas. Sisestad rohkem andmeid ja saad rohkem tulemusi.
 
-![Traditsiooniline arendus võtab sisendi ja algoritmi ning annab väljundi. Masinõpe kasutab sisend- ja väljundandmeid mudeli treenimiseks, ning see mudel saab kasutada uusi sisendandmeid uue väljundi genereerimiseks.](../../../../../translated_images/et/traditional-vs-ml.5c20c169621fa539.webp)
+![Traditsioonilise arenduse korral annad sisendiks andmed ja algoritmi ning saad väljundid. Masinõppe puhul kasutatakse sisend- ja väljundandmeid mudeli treenimiseks ning mudel saab uute sisendandmete põhjal genereerida uusi väljundeid](../../../../../translated_images/et/traditional-vs-ml.5c20c169621fa539.webp)
 
-Masinõpe pöörab selle ümber - alustad andmetest ja teadaolevatest väljunditest ning masinõppe algoritm õpib andmetest. Seejärel saad kasutada treenitud algoritmi, mida nimetatakse *masinõppe mudeliks* või *mudeliks*, sisestada uusi andmeid ja saada uusi väljundeid.
+Masinõpe pöörab selle protsessi ümber – alustad andmetest ja teadaolevatest väljunditest ning masinõppe algoritm õpib andmete põhjal. Seejärel saad võtta selle treenitud algoritmi, mida nimetatakse *masinõppemudeliks* või *mudeliks*, ning sisestada uusi andmeid, et saada uusi väljundeid.
 
-> 🎓 Masinõppe algoritmi õppimisprotsessi andmetest nimetatakse *treenimiseks*. Sisendid ja teadaolevad väljundid on *treeningandmed*.
+> 🎓 Protsessi, mille käigus masinõppe algoritm andmete põhjal õpib, nimetatakse *treenimiseks*. Sisendeid ja teadaolevaid väljundeid nimetatakse *treeningandmeteks*.
 
-Näiteks võid anda mudelile miljoneid pilte toorestest banaanidest sisendtreeningandmetena, kus treeningväljundiks on `toore`, ja miljoneid küpsete banaanide pilte treeningandmetena, kus väljundiks on `küps`. ML-algoritm loob selle põhjal mudeli. Seejärel annad mudelile uue pildi banaanist ja see ennustab, kas uus pilt on küps või toore banaan.
+Näiteks võiksid anda mudelile sisendiks miljoneid pilte küpsemata banaanidest ning määrata treeningväljundiks `unripe`, samuti miljoneid pilte küpsetest banaanidest ja määrata väljundiks `ripe`. Seejärel loob masinõppe algoritm nende andmete põhjal mudeli. Annad mudelile uue banaanipildi ning see ennustab, kas banaan on küps või küpsemata.
 
-> 🎓 ML-mudelite tulemusi nimetatakse *ennustusteks*.
+> 🎓 Masinõppemudelite tulemusi nimetatakse *ennustusteks*
 
-![2 banaani, küps banaan ennustusega 99.7% küps, 0.3% toore, ja toore banaan ennustusega 1.4% küps, 98.6% toore.](../../../../../translated_images/et/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Kaks banaani: ühe puhul ennustab mudel küpsuseks 99,7% ja tooreks olekuks 0,3%; teise puhul ennustab see küpsuseks 1,4% ja tooreks olekuks 98,6%](../../../../../translated_images/et/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML-mudelid ei anna binaarset vastust, vaid tõenäosusi. Näiteks võib mudelile anda pildi banaanist ja see ennustab `küps` 99.7% ja `toore` 0.3%. Sinu kood valib parima ennustuse ja otsustab, et banaan on küps.
+Masinõppemudelid ei anna binaarset vastust, vaid tõenäosusi. Näiteks võib mudelile anda banaanipildi ja see ennustab, et banaan on `ripe` tõenäosusega 99,7% ning `unripe` tõenäosusega 0,3%. Seejärel valib sinu kood kõige tõenäolisema ennustuse ja otsustab, et banaan on küps.
 
-ML-mudelit, mida kasutatakse selliste piltide tuvastamiseks, nimetatakse *pildiklassifikaatoriks* - sellele antakse märgistatud pildid ja see klassifitseerib uusi pilte nende märgiste põhjal.
+Sellist masinõppemudelit, mida kasutatakse piltide tuvastamiseks, nimetatakse *pildiklassifikaatoriks* – sellele antakse märgenditega pildid ning see klassifitseerib nende märgendite põhjal uusi pilte.
 
-> 💁 See on lihtsustatud selgitus ja on palju teisi viise mudelite treenimiseks, mis ei vaja alati märgistatud väljundeid, näiteks juhendamata õppimine. Kui soovid ML-ist rohkem teada saada, vaata [ML algajatele, 24 õppetunni õppekava masinõppest](https://aka.ms/ML-beginners).
+> 💁 See on lihtsustus ning mudelite treenimiseks on palju muid viise, mille puhul pole alati vaja märgendatud väljundeid, näiteks juhendamata õpe. Kui soovid masinõppe kohta rohkem teada saada, tutvu kursusega [Masinõpe algajatele: 24 õppetunnist koosnev masinõppe õppekava](https://aka.ms/ML-beginners).
 
 ## Pildiklassifikaatori treenimine
 
-Eduka pildiklassifikaatori treenimiseks on vaja miljoneid pilte. Selgub, et kui sul on pildiklassifikaator, mis on treenitud miljonite või miljardite erinevate piltide põhjal, saad seda uuesti kasutada ja uuesti treenida väikese pildikomplektiga ning saavutada suurepäraseid tulemusi, kasutades protsessi, mida nimetatakse *ülekandeõppeks*.
+Pildiklassifikaatori edukaks treenimiseks on vaja miljoneid pilte. Kui pildiklassifikaator on kord miljonite või miljardite eri piltidega treenitud, saab seda uuesti kasutada ja väikese pildikogumiga ümber treenida, saavutades häid tulemusi. Seda protsessi nimetatakse *ülekandeõppeks*.
 
-> 🎓 Ülekandeõpe on protsess, kus olemasoleva ML-mudeli õpe kantakse üle uuele mudelile, mis põhineb uutel andmetel.
+> 🎓 Ülekandeõppe puhul kantakse olemasoleva masinõppemudeli õpitut üle uude mudelisse, mis põhineb uutel andmetel.
 
-Kui pildiklassifikaator on treenitud laia valiku piltide jaoks, on selle sisemised mehhanismid suurepärased kujundite, värvide ja mustrite tuvastamisel. Ülekandeõpe võimaldab mudelil kasutada juba õpitud kujundite tuvastamist ja rakendada seda uute piltide tuvastamiseks.
+Kui pildiklassifikaator on treenitud paljude eri piltidega, oskab see suurepäraselt kujundeid, värve ja mustreid ära tunda. Ülekandeõpe võimaldab mudelil kasutada seda, mida ta on juba õppinud piltide osade äratundmise kohta, ja rakendada seda uute piltide äratundmisel.
 
-![Kui suudad tuvastada kujundeid, saab neid paigutada erinevatesse konfiguratsioonidesse, et moodustada paat või kass.](../../../../../translated_images/et/shapes-to-images.1a309f0ea88dd66f.webp)
+![Kui oskad kujundeid ära tunda, saab neid paigutada eri kombinatsioonidesse, et moodustada paat või kass](../../../../../translated_images/et/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Seda võib võrrelda laste kujundiraamatutega, kus kui suudad tuvastada poolringi, ristküliku ja kolmnurga, suudad tuvastada purjepaadi või kassi sõltuvalt nende kujundite konfiguratsioonist. Pildiklassifikaator suudab tuvastada kujundeid ja ülekandeõpe õpetab sellele, milline kombinatsioon moodustab paadi või kassi - või küpse banaani.
+Seda võib võrrelda lastele mõeldud kujundiraamatutega: kui oskad ära tunda poolringi, ristküliku ja kolmnurga, suudad nende paigutuse järgi ära tunda purjeka või kassi. Pildiklassifikaator tunneb kujundid ära ning ülekandeõpe õpetab talle, milline kujundite kombinatsioon moodustab paadi või kassi – või küpse banaani.
 
-Selleks on olemas lai valik tööriistu, sealhulgas pilvepõhised teenused, mis aitavad sul mudelit treenida ja seejärel kasutada seda veebipõhiste API-de kaudu.
+Selleks on palju abivahendeid, sealhulgas pilvepõhised teenused, mis aitavad mudelit treenida ja seejärel veebiliideste kaudu kasutada.
 
-> 💁 Nende mudelite treenimine nõuab palju arvutusvõimsust, tavaliselt graafikaprotsessorite (GPU-de) abil. Sama spetsiaalne riistvara, mis teeb Xboxi mängud visuaalselt hämmastavaks, saab kasutada ka masinõppe mudelite treenimiseks. Pilve kasutades saad rentida aega võimsatel arvutitel, millel on GPU-d, et treenida neid mudeleid, saades vajaliku arvutusvõimsuse ainult ajaks, mil seda vajad.
+> 💁 Nende mudelite treenimine nõuab palju arvutusvõimsust, mida pakuvad tavaliselt graafikaprotsessorid ehk GPU-d. Sama spetsiaalne riistvara, tänu millele näevad Xboxi mängud suurepärased välja, sobib ka masinõppemudelite treenimiseks. Pilve kasutades saad rentida GPU-dega võimsaid arvuteid ja treenida mudeleid vajaliku arvutusvõimsusega täpselt nii kaua, kui seda vajad.
 
 ## Custom Vision
 
-Custom Vision on pilvepõhine tööriist pildiklassifikaatorite treenimiseks. See võimaldab treenida klassifikaatorit, kasutades ainult väikest hulka pilte. Sa saad pilte üles laadida veebipõhise portaali, veebipõhise API või SDK kaudu, andes igale pildile *märgise*, mis klassifitseerib selle pildi. Seejärel treenid mudelit ja testid seda, et näha, kui hästi see toimib. Kui oled mudeliga rahul, saad avaldada selle versioone, mida saab kasutada veebipõhise API või SDK kaudu.
+Custom Vision on pilvepõhine tööriist pildiklassifikaatorite treenimiseks. See võimaldab treenida klassifikaatorit vaid väikese hulga piltide abil. Saad pilte üles laadida veebiportaali, veebi-API või SDK kaudu ning määrata igale pildile *märgendi* mis kirjeldab selle pildi klassifikatsiooni. Seejärel treenid mudelit ja katsetad, kui hästi see töötab. Kui oled mudeliga rahul, saad selle versioonid avaldada, et neile saaks ligi veebi-API või SDK kaudu.
 
-![Azure Custom Vision logo](../../../../../translated_images/et/custom-vision-logo.d3d4e7c8a87ec9da.webp)
+![Azure Custom Visioni logo](../../../../../translated_images/et/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Custom Vision mudelit saab treenida vaid 5 pildiga klassifikatsiooni kohta, kuid rohkem on parem. Saad paremaid tulemusi vähemalt 30 pildiga.
+> 💁 Custom Visioni mudeli saab treenida kõigest viie pildiga ühe klassifikatsiooni kohta, kuid rohkem pilte annab parema tulemuse. Paremaid tulemusi saab vähemalt 30 pildiga.
 
-Custom Vision on osa Microsofti AI-tööriistade valikust, mida nimetatakse Cognitive Services. Need on AI-tööriistad, mida saab kasutada kas ilma treenimiseta või väikese treenimisega. Need hõlmavad kõnetuvastust ja tõlkimist, keele mõistmist ja pildianalüüsi. Need on saadaval tasuta tasemega teenustena Azure'is.
+Custom Vision kuulub Microsofti tehisintellekti tööriistade komplekti, mille nimi on Cognitive Services. Neid tehisintellekti tööriistu saab kasutada kas ilma treenimiseta või väikese treeningumahuga. Nende hulka kuuluvad kõnetuvastus ja tõlkimine, keele mõistmine ning pildianalüüs. Need on Azure'is saadaval teenustena, millel on tasuta kasutustase.
 
-> 💁 Tasuta tase on enam kui piisav mudeli loomiseks, treenimiseks ja arendustööks kasutamiseks. Tasuta taseme piirangute kohta saad lugeda [Custom Vision piirangute ja kvootide lehelt Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Tasuta kasutustasemest piisab mudeli loomiseks, treenimiseks ja arendustöös kasutamiseks. Tasuta kasutustaseme piirangute kohta saad lugeda lehelt [Custom Visioni piirangud ja kvoodid Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Ülesanne - loo Cognitive Services ressurss
+### Ülesanne – kognitiivteenuste ressursi loomine
 
-Custom Visioni kasutamiseks pead esmalt looma Azure'is kaks Cognitive Services ressurssi Azure CLI abil, ühe Custom Vision treenimiseks ja teise Custom Vision ennustamiseks.
+Custom Visioni kasutamiseks pead esmalt Azure'is Azure CLI abil looma kaks kognitiivteenuste ressurssi: ühe Custom Visioni treenimiseks ja teise Custom Visioni ennustamiseks.
 
-1. Loo selle projekti jaoks Resource Group nimega `fruit-quality-detector`.
+1. Loo selle projekti jaoks ressursirühm nimega `fruit-quality-detector`
 
-1. Kasuta järgmist käsku, et luua tasuta Custom Vision treenimisressurss:
+1. Kasuta tasuta Custom Visioni treeningressursi loomiseks järgmist käsku:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Custom Visioni kasutamiseks pead esmalt looma Azure'is kaks Cognitive Services r
                                         --location <location>
     ```
 
-    Asenda `<location>` asukohaga, mida kasutasid Resource Groupi loomisel.
+    Asenda `<location>` asukohaga, mida kasutasid ressursirühma loomisel.
 
-    See loob Resource Groupis Custom Vision treenimisressursi. Selle nimi on `fruit-quality-detector-training` ja see kasutab `F0` SKU-d, mis on tasuta tase. `--yes` valik tähendab, et nõustud Cognitive Services tingimustega.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Kasuta `S0` SKU-d, kui sul on juba tasuta konto, mis kasutab mõnda Cognitive Services teenust.
+> 💁 Kasuta väärtust `S0` sku, kui sul on juba mõne Cognitive Servicesi teenuse tasuta konto.
 
-1. Kasuta järgmist käsku, et luua tasuta Custom Vision ennustamisressurss:
+1. Kasuta tasuta Custom Visioni ennustusressursi loomiseks järgmist käsku:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,80 +132,81 @@ Custom Visioni kasutamiseks pead esmalt looma Azure'is kaks Cognitive Services r
                                         --location <location>
     ```
 
-    Asenda `<location>` asukohaga, mida kasutasid Resource Groupi loomisel.
+    Asenda `<location>` asukohaga, mida kasutasid ressursirühma loomisel.
 
-    See loob Resource Groupis Custom Vision ennustamisressursi. Selle nimi on `fruit-quality-detector-prediction` ja see kasutab `F0` SKU-d, mis on tasuta tase. `--yes` valik tähendab, et nõustud Cognitive Services tingimustega.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Ülesanne - loo pildiklassifikaatori projekt
+### Ülesanne – pildiklassifikaatori projekti loomine
 
-1. Ava Custom Vision portaal aadressil [CustomVision.ai](https://customvision.ai) ja logi sisse Microsofti kontoga, mida kasutasid Azure'i konto jaoks.
+1. Ava Custom Visioni portaal aadressil [CustomVision.ai](https://customvision.ai)ja logi sisse sama Microsofti kontoga, mida kasutasid Azure'i konto jaoks.
 
-1. Järgi [Microsofti dokumentatsiooni juhendit pildiklassifikaatori loomise kiirjuhendi jaotises "Loo uus projekt"](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project), et luua uus Custom Vision projekt. Kasutajaliides võib muutuda ja need dokumendid on alati kõige ajakohasem viide.
+1. Järgi Microsofti dokumentatsiooni kiirjuhendi [jaotist „Uue projekti loomine“ juhendis „Klassifikaatori loomine“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) uue Custom Visioni projekti loomiseks. Kasutajaliides võib muutuda ning dokumentatsioon on alati kõige ajakohasem teabeallikas.
 
     Nimeta oma projekt `fruit-quality-detector`.
 
-    Projekti loomisel kasuta kindlasti varem loodud `fruit-quality-detector-training` ressurssi. Kasuta *Classification* projekti tüüpi, *Multiclass* klassifikatsiooni tüüpi ja *Food* domeeni.
+    Projekti loomisel kasuta kindlasti `fruit-quality-detector-training` varem loodud ressurssi. Vali *klassifitseerimise* projektitüüp, *mitmeklassiline* klassifitseerimistüüp ja *toidu* valdkond.
 
-    ![Custom Vision projekti seaded, kus nimi on fruit-quality-detector, kirjeldust pole, ressurss on fruit-quality-detector-training, projekti tüüp on classification, klassifikatsiooni tüüp on multi class ja domeen on food.](../../../../../translated_images/et/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Custom Visioni projekti sätted: nimeks on fruit-quality-detector, kirjeldus puudub, ressursiks on fruit-quality-detector-training, projektitüübiks on klassifitseerimine, klassifitseerimistüübiks mitmeklassiline ja valdkonnaks toit](../../../../../translated_images/et/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Võta aega, et uurida Custom Vision kasutajaliidest oma pildiklassifikaatori jaoks.
+✅ Võta veidi aega ja uuri oma pildiklassifikaatori jaoks Custom Visioni kasutajaliidest.
 
-### Ülesanne - treeni oma pildiklassifikaatori projekt
+### Ülesanne – pildiklassifikaatori projekti treenimine
 
-Pildiklassifikaatori treenimiseks on sul vaja mitmeid pilte puuviljadest, nii head kui halva kvaliteediga, mida märgistada headeks ja halbadeks, näiteks küps ja üleküpsenud banaan.
+Pildiklassifikaatori treenimiseks vajad mitut hea ja halva kvaliteediga puuviljade pilti, millele saad lisada märgendid „hea“ ja „halb“, näiteks küpse ja üleküpsenud banaani pildid.
 
-> 💁 Need klassifikaatorid suudavad klassifitseerida pilte kõigest, nii et kui sul pole erineva kvaliteediga puuvilju käepärast, võid kasutada kahte erinevat tüüpi puuvilju või kasse ja koeri!
+> 💁 Need klassifikaatorid suudavad klassifitseerida pilte kõigest, nii et kui sul pole käepärast eri kvaliteediga puuvilju, võid kasutada kaht eri liiki puuvilju või kasse ja koeri!
 
-Ideaalis peaks iga pilt olema ainult puuviljast, kas ühtlase taustaga või mitmekesise taustaga. Veendu, et taustal pole midagi, mis oleks spetsiifiline küpsete vs toorete puuviljade jaoks.
-> 💁 Oluline on, et iga sildi jaoks ei oleks konkreetseid taustu ega konkreetseid esemeid, mis pole seotud klassifitseeritava objektiga, vastasel juhul võib klassifikaator lihtsalt klassifitseerida tausta põhjal. Näiteks oli nahavähi klassifikaator, mida treeniti nii normaalsete kui ka vähkkasvajate sünnimärkide põhjal, kusjuures vähkkasvajate sünnimärkide kõrval olid alati joonlauad, et mõõta nende suurust. Selgus, et klassifikaator oli peaaegu 100% täpne joonlaudade tuvastamisel piltidel, mitte vähkkasvajate sünnimärkide tuvastamisel.
+Ideaalis peaks igal pildil olema ainult puuvili ning kas ühtlane taust või väga erinevad taustad. Veendu, et taustal poleks midagi, mis on omane ainult küpsetele või tooretele puuviljadele.
 
-Pildiklassifikaatorid töötavad väga madala resolutsiooniga. Näiteks Custom Vision suudab treenimiseks ja ennustamiseks kasutada pilte kuni 10240x10240, kuid treenib ja käitab mudelit piltidega suuruses 227x227. Suuremad pildid vähendatakse sellele suurusele, seega veendu, et klassifitseeritav objekt võtaks pildil suure osa, vastasel juhul võib see väiksemas pildis klassifikaatori jaoks liiga väike olla.
+> 💁 Oluline on vältida kindlaid taustu või esemeid, mis pole iga märgendi puhul klassifitseeritava asjaga seotud. Vastasel juhul võib klassifikaator teha otsuse ainult tausta põhjal. Üks nahavähi klassifikaator treeniti nii, et piltidel olid nii tavalised kui ka vähkkasvajalised sünnimärgid, kuid vähkkasvajaliste sünnimärkide kõrval olid alati mõõtmiseks joonlauad. Selgus, et klassifikaator tuvastas piltidel peaaegu 100% täpsusega joonlaudu, mitte vähkkasvajalisi sünnimärke.
 
-1. Kogu pilte oma klassifikaatori jaoks. Sul on vaja vähemalt 5 pilti iga sildi jaoks, et klassifikaatorit treenida, kuid mida rohkem, seda parem. Sul on vaja ka mõningaid lisapilte klassifikaatori testimiseks. Need pildid peaksid olema sama objekti erinevad pildid. Näiteks:
+Pildiklassifikaatorid töötavad väga väikese eraldusvõimega. Näiteks Custom Vision saab treenimiseks ja ennustamiseks vastu võtta kuni 10240x10240 suuruseid pilte, kuid treenib mudeli ja töötab 227x227 suuruste piltidega. Suuremad pildid vähendatakse selle suuruseni, seega veendu, et klassifitseeritav objekt moodustaks pildist suure osa, vastasel juhul võib see klassifikaatori kasutataval väiksemal pildil liiga väikeseks jääda.
 
-    * Kasutades 2 küpset banaani, tee mõlemast mõned pildid erinevate nurkade alt, tehes vähemalt 7 pilti (5 treenimiseks, 2 testimiseks), kuid ideaalis rohkem.
+1. Kogu klassifikaatori jaoks pilte. Klassifikaatori treenimiseks on iga sildi kohta vaja vähemalt 5 pilti, kuid mida rohkem, seda parem. Klassifikaatori testimiseks läheb vaja ka veel mõnda pilti. Kõik need pildid peaksid olema sama asja erinevad pildid. Näiteks:
+
+    * Tee 2 küpsest banaanist mõlemast mõne eri nurga alt pilte, võttes vähemalt 7 pilti (5 treenimiseks, 2 testimiseks), kuid parem oleks rohkem.
 
         ![Fotod kahest erinevast banaanist](../../../../../translated_images/et/banana-training-images.530eb203346d73bc.webp)
 
-    * Korda sama protsessi 2 toore banaaniga.
+    * Korda sama protsessi 2 küpsemata banaaniga
 
-    Sul peaks olema vähemalt 10 treeningpilti, vähemalt 5 küpset ja 5 toorest, ning 4 testimispilti, 2 küpset ja 2 toorest. Pildid peaksid olema png- või jpeg-formaadis, väiksemad kui 6MB. Kui teed need näiteks iPhone'iga, võivad need olla kõrge resolutsiooniga HEIC-pildid, mis tuleb konverteerida ja võib-olla ka vähendada. Mida rohkem pilte, seda parem, ja küpsete ja toorete piltide arv peaks olema sarnane.
+    Sul peaks olema vähemalt 10 treeningpilti, neist vähemalt 5 küpsetest ja 5 küpsemata banaanidest, ning 4 testpilti: 2 küpsest ja 2 küpsemata banaanist. Pildid peaksid olema png- või jpeg-vormingus ja väiksemad kui 6 MB. Näiteks iPhone'iga tehtud pildid võivad olla suure eraldusvõimega HEIC-pildid, mistõttu tuleb need teisendada ja võib-olla ka väiksemaks teha. Mida rohkem pilte, seda parem, ning küpseid ja küpsemata banaane peaks olema umbes ühepalju.
 
-    Kui sul pole nii küpseid kui ka tooreid vilju, võid kasutada erinevaid vilju või mis tahes kahte objekti, mis sul saadaval on. Samuti leiad näidispilte [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) kaustast küpsete ja toorete banaanide kohta, mida saad kasutada.
+    Kui sul pole nii küpseid kui ka küpsemata puuvilju, võid kasutada eri puuvilju või mis tahes kahte käepärast eset. Mõned näidispildid leiad ka kaustast [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) , kus on küpsete ja küpsemata banaanide pildid, mida saad kasutada.
 
-1. Järgi [piltide üleslaadimise ja sildistamise juhiseid Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), et laadida üles oma treeningpildid. Sildista küpsed viljad kui `ripe` ja toored viljad kui `unripe`.
+1. Järgi [Microsofti dokumentatsiooni klassifikaatori loomise kiirjuhendi jaotist „Piltide üleslaadimine ja sildistamine“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) treeningpiltide üleslaadimiseks. Märgista küpsed puuviljad sildiga `ripe`ja küpsemata puuviljad sildiga `unripe`.
 
-    ![Üleslaadimise dialoogid, mis näitavad küpsete ja toorete banaanipiltide üleslaadimist](../../../../../translated_images/et/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Üleslaadimisdialoogid, kus laaditakse üles küpsete ja küpsemata banaanide pilte](../../../../../translated_images/et/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Järgi [klassifikaatori treenimise juhiseid Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier), et treenida pildiklassifikaatorit oma üleslaaditud piltidega.
+1. Järgi [Microsofti dokumentatsiooni klassifikaatori loomise kiirjuhendi jaotist „Klassifikaatori treenimine“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) et treenida üleslaaditud piltide põhjal pildiklassifikaatorit.
 
-    Sul on võimalus valida treeningtüüp. Vali **Quick Training**.
+    Sulle pakutakse treeningu tüübi valikut. Vali **Quick Training**.
 
-Klassifikaator hakkab treenima. Treeningu lõpetamine võtab paar minutit.
+Seejärel klassifikaator treenib. Treeningu lõpuleviimine võtab mõne minuti.
 
-> 🍌 Kui otsustad treeningu ajal oma vilju süüa, veendu, et sul oleks piisavalt pilte testimiseks!
+> 🍌 Kui otsustad puuviljad klassifikaatori treenimise ajal ära süüa, veendu esmalt, et sul oleks testimiseks piisavalt pilte!
 
-## Testi oma pildiklassifikaatorit
+## Pildiklassifikaatori testimine
 
-Kui klassifikaator on treenitud, saad seda testida, andes sellele uue pildi klassifitseerimiseks.
+Kui klassifikaator on treenitud, saad seda testida, andes sellele uue pildi, mida klassifitseerida.
 
-### Ülesanne - testi oma pildiklassifikaatorit
+### Ülesanne – testi pildiklassifikaatorit
 
-1. Järgi [oma mudeli testimise juhiseid Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model), et testida oma pildiklassifikaatorit. Kasuta testimispilte, mille varem tegid, mitte treeningpilte.
+1. Järgi [Microsofti dokumentatsiooni jaotist „Mudeli testimine“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) pildiklassifikaatori testimiseks. Kasuta varem loodud testpilte, mitte treeninguks kasutatud pilte.
 
-    ![Toore banaani ennustus: tõenäosus 98.9% toore, 1.1% küpse](../../../../../translated_images/et/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Küpsetamata banaan, mille puhul ennustati 98,9% tõenäosusega, et see on küpsemata, ja 1,1% tõenäosusega, et see on küps](../../../../../translated_images/et/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Proovi kõiki testimispilte, mis sul on, ja jälgi tõenäosusi.
+1. Proovi kõiki testpilte, millele ligi pääsed, ja jälgi tõenäosusi.
 
-## Treeni oma pildiklassifikaatorit uuesti
+## Treeni pildiklassifikaator uuesti
 
-Kui testid oma klassifikaatorit, ei pruugi see anda oodatud tulemusi. Pildiklassifikaatorid kasutavad masinõpet, et teha ennustusi selle kohta, mis pildil on, tuginedes tõenäosustele, et teatud pildi omadused vastavad konkreetsele sildile. See ei mõista, mis pildil on – see ei tea, mis on banaan ega mõista, mis teeb banaanist banaani, mitte paadi. Saad oma klassifikaatorit parandada, treenides seda uuesti piltidega, mille puhul see eksib.
+Klassifikaatorit testides ei pruugi see anda oodatud tulemusi. Pildiklassifikaatorid kasutavad masinõpet, et ennustada pildil olevat, lähtudes tõenäosustest, et pildi teatavad tunnused vastavad kindlale sildile. See ei mõista, mis pildil on – see ei tea, mis on banaan, ega saa aru, mille poolest banaan erineb paadist. Klassifikaatorit saab parandada, treenides seda uuesti piltidega, mille puhul see eksib.
 
-Iga kord, kui teed ennustuse kiirtesti valiku abil, salvestatakse pilt ja tulemused. Saad neid pilte kasutada oma mudeli uuesti treenimiseks.
+Iga kord, kui teed kiirtesti abil ennustuse, salvestatakse pilt ja tulemused. Saad neid pilte kasutada mudeli uuesti treenimiseks.
 
-### Ülesanne - treeni oma pildiklassifikaatorit uuesti
+### Ülesanne – treeni pildiklassifikaator uuesti
 
-1. Järgi [ennustatud pildi treeninguks kasutamise juhiseid Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training), et treenida oma mudelit uuesti, kasutades iga pildi jaoks õiget silti.
+1. Järgi [Microsofti dokumentatsiooni jaotist „Ennustatud pildi kasutamine treenimiseks“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) mudeli uuesti treenimiseks, kasutades iga pildi puhul õiget silti.
 
 1. Kui mudel on uuesti treenitud, testi seda uute piltidega.
 
@@ -213,24 +214,26 @@ Iga kord, kui teed ennustuse kiirtesti valiku abil, salvestatakse pilt ja tulemu
 
 ## 🚀 Väljakutse
 
-Mis sa arvad, mis juhtuks, kui kasutaksid mudeliga, mis on treenitud banaanide peal, pilti maasikast, täispuhutavast banaanist, inimesest banaanikostüümis või isegi kollasest multifilmitegelasest, näiteks Simpsonitest?
+Mis sa arvad, mis juhtuks, kui kasutaksid banaanidega treenitud mudelil maasika pilti, täispuhutava banaani pilti, banaanikostüümis inimest või isegi kollast multifilmitegelast, näiteks kedagi Simpsonitest?
 
-Proovi järele ja vaata, millised ennustused tulevad. Saad katsetamiseks pilte otsida [Bingi pildiotsingust](https://www.bing.com/images/trending).
+Proovi järele ja vaata, millised on ennustused. Proovimiseks sobivaid pilte leiad [Bingi pildiotsingu abil](https://www.bing.com/images/trending).
 
-## Loengu-järgne viktoriin
+## Loengu lõpu viktoriin
 
-[Loengu-järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
+[Loengu lõpu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-* Kui treenisid oma klassifikaatorit, nägid *Precision*, *Recall* ja *AP* väärtusi, mis hindavad loodud mudelit. Loe, mida need väärtused tähendavad, kasutades [klassifikaatori hindamise juhiseid Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier).
-* Loe, kuidas oma klassifikaatorit parandada, kasutades [Custom Vision mudeli parandamise juhiseid Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn).
+* Klassifikaatorit treenides nägid tõenäoliselt väärtusi näitajatele *täpsus*, *saagis*, ja *AP* mis hindavad loodud mudelit. Loe nende näitajate kohta [Microsofti dokumentatsiooni klassifikaatori loomise kiirjuhendi jaotisest „Klassifikaatori hindamine“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Loe, kuidas klassifikaatorit parandada, jaotisest [Microsofti dokumentatsiooni jaotisest „Custom Visioni mudeli parandamine“](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
-## Ülesanne
+## Kodutöö
 
-[Treeni oma klassifikaatorit mitme vilja ja köögivilja jaoks](assignment.md)
+[Treeni klassifikaator mitme puu- ja köögivilja jaoks](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

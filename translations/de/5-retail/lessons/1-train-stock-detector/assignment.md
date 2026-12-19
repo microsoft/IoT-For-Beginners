@@ -1,17 +1,21 @@
-# Vergleiche Domänen
+# Domänen vergleichen
 
-## Anweisungen
+## Anleitung
 
-Beim Erstellen Ihres Objekterkennungsmodells hatten Sie die Wahl zwischen mehreren Domänen. Vergleichen Sie, wie gut sie für Ihren Lagerbestand-Detektor funktionieren, und beschreiben Sie, welche bessere Ergebnisse liefert.
+Als Sie Ihren Objektdetektor erstellt haben, konnten Sie aus mehreren Domänen wählen. Vergleichen Sie, wie gut sie für Ihren Bestandsdetektor funktionieren, und beschreiben Sie, welche bessere Ergebnisse liefert.
 
-Um die Domäne zu ändern, wählen Sie die **Einstellungen**-Schaltfläche im oberen Menü, wählen Sie eine neue Domäne aus, klicken Sie auf die **Änderungen speichern**-Schaltfläche und trainieren Sie das Modell erneut. Stellen Sie sicher, dass Sie mit der neuen Iteration des Modells testen, das mit der neuen Domäne trainiert wurde.
+Um die Domäne zu ändern, wählen Sie die **Einstellungen** Schaltfläche im oberen Menü, wählen Sie eine neue Domäne aus und wählen Sie die **Änderungen speichern** Schaltfläche. Trainieren Sie dann das Modell erneut. Testen Sie unbedingt mit der neuen Iteration des mit der neuen Domäne trainierten Modells.
 
 ## Bewertungskriterien
 
-| Kriterien | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Modell mit einer anderen Domäne trainieren | Konnte die Domäne ändern und das Modell erneut trainieren | Konnte die Domäne ändern und das Modell erneut trainieren | Konnte die Domäne nicht ändern oder das Modell nicht erneut trainieren |
-| Modell testen und Ergebnisse vergleichen | Konnte das Modell mit verschiedenen Domänen testen, Ergebnisse vergleichen und beschreiben, welche besser ist | Konnte das Modell mit verschiedenen Domänen testen, war jedoch nicht in der Lage, die Ergebnisse zu vergleichen und zu beschreiben, welche besser ist | Konnte das Modell mit verschiedenen Domänen nicht testen |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Das Modell mit einer anderen Domäne trainieren | Die Domäne konnte geändert und das Modell erneut trainiert werden | Die Domäne konnte geändert und das Modell erneut trainiert werden | Die Domäne konnte nicht geändert oder das Modell nicht erneut trainiert werden |
+| Das Modell testen und die Ergebnisse vergleichen | Das Modell konnte mit verschiedenen Domänen getestet, die Ergebnisse verglichen und beschrieben werden, welche Domäne besser ist | Das Modell konnte mit verschiedenen Domänen getestet werden, aber die Ergebnisse konnten nicht verglichen und es konnte nicht beschrieben werden, welche Domäne besser ist | Das Modell konnte nicht mit verschiedenen Domänen getestet werden |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

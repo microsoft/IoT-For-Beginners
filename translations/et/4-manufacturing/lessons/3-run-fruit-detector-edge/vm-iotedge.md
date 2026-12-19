@@ -1,12 +1,12 @@
-# Loo IoT Edge'iga töötav virtuaalmasin
+# Loo virtuaalmasin, kus töötab IoT Edge
 
-Azure'is saad luua virtuaalmasina - pilves asuva arvuti, mida saad konfigureerida vastavalt oma vajadustele ja millele saad paigaldada oma tarkvara.
+Azure'is saad luua virtuaalmasina ehk pilves asuva arvuti, mida saad konfigureerida just nii, nagu soovid, ja kus saad käitada oma tarkvara.
 
-> 💁 Virtuaalmasinate kohta saad rohkem lugeda [Virtuaalmasinate lehelt Wikipedias](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Virtuaalmasinate kohta saad rohkem lugeda [Wikipedia virtuaalmasinate lehelt](https://wikipedia.org/wiki/Virtual_machine).
 
-## Ülesanne - Seadista IoT Edge virtuaalmasin
+## Ülesanne – IoT Edge'i virtuaalmasina seadistamine
 
-1. Käivita järgmine käsk, et luua virtuaalmasin, millel on Azure IoT Edge juba eelinstallitud:
+1. Käivita järgmine käsk, et luua virtuaalmasin, kuhu Azure IoT Edge on juba eelinstallitud:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ Azure'is saad luua virtuaalmasina - pilves asuva arvuti, mida saad konfigureerid
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Asenda `<vm_name>` virtuaalmasina nimega. See peab olema globaalselt unikaalne, seega kasuta midagi sellist nagu `fruit-quality-detector-vm-` koos oma nime või mõne muu väärtusega lõpus.
+    Asenda `<vm_name>` selle virtuaalmasina nimega. Nimi peab olema kogu maailmas kordumatu, seega kasuta näiteks `fruit-quality-detector-vm-` ja lisa lõppu oma nimi või mõni muu väärtus.
 
-    Asenda `<username>` ja `<password>` kasutajanime ja parooliga, mida kasutatakse virtuaalmasinasse sisselogimiseks. Need peavad olema suhteliselt turvalised, seega ei saa kasutada näiteks admin/password kombinatsiooni.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Asenda `<connection_string>` oma `fruit-quality-detector-edge` IoT Edge seadme ühenduse stringiga.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    See käsk loob virtuaalmasina, mis on konfigureeritud kui `DS1 v2` virtuaalmasin. Need kategooriad näitavad, kui võimas masin on ja seega, kui palju see maksab. Sellel virtuaalmasinal on 1 CPU ja 3.5GB RAM-i.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Praeguseid virtuaalmasinate hindu saad vaadata [Azure virtuaalmasinate hinnakirjast](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn).
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Kui virtuaalmasin on loodud, paigaldatakse IoT Edge runtime automaatselt ja konfigureeritakse ühendus sinu IoT Hub'iga kui `fruit-quality-detector-edge` seade.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Sul on vaja kas virtuaalmasina IP-aadressi või DNS-nime, et sellelt pildiklassifikaatorit kasutada. Käivita järgmine käsk, et seda saada:
+1. Pildiklassifikaatori käivitamiseks vajad virtuaalmasina IP-aadressi või DNS-nime. Selle hankimiseks käivita järgmine käsk:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Azure'is saad luua virtuaalmasina - pilves asuva arvuti, mida saad konfigureerid
                --show-details
     ```
 
-    Kopeeri kas `PublicIps` väli või `Fqdns` väli.
+    Jäta meelde kas `PublicIps` välja väärtus või `Fqdns` välja väärtus.
 
-1. Virtuaalmasinad maksavad raha. Kirjutamise hetkel maksab DS1 virtuaalmasin umbes $0.06 tunnis. Kulude vähendamiseks peaksid virtuaalmasina välja lülitama, kui sa seda ei kasuta, ja projekti lõppedes selle kustutama.
+1. Virtuaalmasinad on tasulised. Selle teksti kirjutamise ajal maksab DS1 virtuaalmasin umbes $0,06 tunnis. Kulude vähendamiseks peaksid virtuaalmasina kasutamise lõppedes selle välja lülitama ning pärast projekti lõpetamist kustutama.
 
-    Sa saad konfigureerida oma virtuaalmasina automaatselt iga päev kindlal ajal välja lülituma. See tähendab, et kui unustad selle välja lülitada, ei arvestata sulle rohkem kui automaatse väljalülitamiseni kulunud aega. Kasuta järgmist käsku, et seda seadistada:
+    Saad seadistada virtuaalmasina iga päev kindlal ajal automaatselt välja lülituma. Nii ei pea sa muretsema, kui unustad selle ise välja lülitada – tasu võetakse vaid automaatse väljalülitamiseni kulunud aja eest. Kasuta selle seadistamiseks järgmist käsku:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -53,18 +53,18 @@ Azure'is saad luua virtuaalmasina - pilves asuva arvuti, mida saad konfigureerid
 
     Asenda `<vm_name>` oma virtuaalmasina nimega.
 
-    Asenda `<shutdown_time_utc>` UTC ajaga, millal soovid virtuaalmasina välja lülitada, kasutades 4 numbrit kujul HHMM. Näiteks, kui soovid välja lülitada keskööl UTC aja järgi, seadista see `0000`. USA lääneranniku kella 19:30 jaoks kasutaksid `0230` (kella 19:30 läänerannikul vastab UTC aja järgi kella 2:30-le).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Sinu pildiklassifikaator töötab sellel edge-seadmel, kuulates porti 80 (standardne HTTP port). Vaikimisi on virtuaalmasinate sissetulevad pordid blokeeritud, seega pead lubama porti 80. Pordid lubatakse võrgu turvagruppides, seega esmalt pead teadma oma virtuaalmasina võrgu turvagrupi nime, mille leiad järgmise käsuga:
+1. Sinu pildiklassifikaator töötab selles servaseadmes ja kuulab pordil 80 (standardsel HTTP-pordil). Vaikimisi on virtuaalmasinate sissetulevad pordid blokeeritud, seega pead avama pordi 80. Porte saab avada võrguturberühmades, nii et kõigepealt pead teadma oma virtuaalmasina võrguturberühma nime. Selle leiad järgmise käsuga:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Kopeeri `Name` väli.
+    Kopeeri välja `Name` väärtus.
 
-1. Käivita järgmine käsk, et lisada reegel võrgu turvagruppi, mis avab porti 80:
+1. Pordi 80 avamiseks võrguturberühmas lisa järgmise käsuga reegel:
 
     ```sh
     az network nsg rule create \
@@ -76,11 +76,11 @@ Azure'is saad luua virtuaalmasina - pilves asuva arvuti, mida saad konfigureerid
                         --nsg-name <nsg name>
     ```
 
-    Asenda `<nsg name>` võrgu turvagrupi nimega eelmisest sammust.
+    Asenda `<nsg name>` eelmises etapis leitud võrguturberühma nimega.
 
-### Ülesanne - halda oma virtuaalmasinat kulude vähendamiseks
+### Ülesanne – halda virtuaalmasinat kulude vähendamiseks
 
-1. Kui sa oma virtuaalmasinat ei kasuta, peaksid selle välja lülitama. Virtuaalmasina väljalülitamiseks kasuta järgmist käsku:
+1. Kui sa virtuaalmasinat ei kasuta, peaksid selle välja lülitama. Virtuaalmasina väljalülitamiseks kasuta järgmist käsku:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
@@ -89,7 +89,7 @@ Azure'is saad luua virtuaalmasina - pilves asuva arvuti, mida saad konfigureerid
 
     Asenda `<vm_name>` oma virtuaalmasina nimega.
 
-    > 💁 On olemas käsk `az vm stop`, mis peatab virtuaalmasina, kuid hoiab arvuti endiselt sulle eraldatuna, mistõttu maksad ikkagi nagu see töötaks.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
 1. Virtuaalmasina taaskäivitamiseks kasuta järgmist käsku:
 
@@ -102,5 +102,7 @@ Azure'is saad luua virtuaalmasina - pilves asuva arvuti, mida saad konfigureerid
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

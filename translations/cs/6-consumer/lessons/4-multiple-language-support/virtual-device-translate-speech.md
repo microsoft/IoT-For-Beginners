@@ -1,16 +1,16 @@
-# Překlad řeči - Virtuální IoT zařízení
+# Překlad řeči – Virtual IoT Device
 
-V této části lekce napíšete kód pro překlad řeči při převodu na text pomocí služby pro rozpoznávání řeči, poté přeložíte text pomocí služby Translator a nakonec vygenerujete mluvenou odpověď.
+V této části lekce napíšete kód, který přeloží řeč při převodu na text pomocí služby Speech a poté přeloží text pomocí služby Translator, než vytvoří mluvenou odpověď.
 
-## Použití služby pro rozpoznávání řeči k překladu řeči
+## Překlad řeči pomocí služby Speech
 
-Služba pro rozpoznávání řeči dokáže nejen převést řeč na text ve stejném jazyce, ale také přeložit výstup do jiných jazyků.
+Služba Speech dokáže řeč nejen převést na text ve stejném jazyce, ale také přeložit výstup do jiných jazyků.
 
-### Úkol - použití služby pro rozpoznávání řeči k překladu řeči
+### Úkol – překlad řeči pomocí služby Speech
 
-1. Otevřete projekt `smart-timer` ve VS Code a ujistěte se, že je v terminálu načten virtuální prostředí.
+1. Otevřete `smart-timer` projekt ve VS Code a ujistěte se, že je v terminálu načtené virtuální prostředí.
 
-1. Přidejte následující příkazy pro import pod stávající importy:
+1. Pod stávající importy přidejte následující příkazy import:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Služba pro rozpoznávání řeči dokáže nejen převést řeč na text ve ste
     import requests
     ```
 
-    Tímto se importují třídy používané pro překlad řeči a knihovna `requests`, která bude později v této lekci použita pro volání služby Translator.
+    Tím se naimportují třídy používané k překladu řeči a také `requests` knihovna, která se později v této lekci použije k volání služby Translator.
 
-1. Váš chytrý časovač bude mít nastaveny 2 jazyky - jazyk serveru, který byl použit pro trénování LUIS (stejný jazyk se také používá pro vytváření zpráv určených k mluvení s uživatelem), a jazyk, kterým mluví uživatel. Aktualizujte proměnnou `language` na jazyk, kterým bude uživatel mluvit, a přidejte novou proměnnou `server_language` pro jazyk použitý k trénování LUIS:
+1. Váš chytrý časovač bude mít nastavené 2 jazyky – jazyk serveru, který byl použit k trénování LUIS ((stejný jazyk se také používá k vytváření zpráv, které se mají uživateli předčítat)), a jazyk, kterým mluví uživatel. Aktualizujte `language` proměnnou tak, aby určovala jazyk, kterým bude uživatel mluvit, a přidejte novou proměnnou s názvem `server_language` pro jazyk použitý k trénování LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Nahraďte `<user language>` názvem místního nastavení jazyka, kterým budete mluvit, například `fr-FR` pro francouzštinu nebo `zn-HK` pro kantonštinu.
+    Nahraďte `<user language>` názvem locale jazyka, kterým budete mluvit, například `fr-FR` pro francouzštinu nebo `zn-HK` pro kantonštinu.
 
-    Nahraďte `<server language>` názvem místního nastavení jazyka použitého k trénování LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Seznam podporovaných jazyků a jejich názvů místních nastavení najdete v [dokumentaci o podpoře jazyků a hlasů na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Pokud nemluvíte více jazyky, můžete použít službu jako [Bing Translate](https://www.bing.com/translator) nebo [Google Translate](https://translate.google.com) k překladu z vašeho preferovaného jazyka do jiného jazyka. Tyto služby pak mohou přehrát audio přeloženého textu. Uvědomte si, že rozpoznávač řeči může ignorovat některý zvukový výstup z vašeho zařízení, takže možná budete potřebovat další zařízení pro přehrání přeloženého textu.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Například pokud trénujete LUIS v angličtině, ale chcete použít francouzštinu jako uživatelský jazyk, můžete věty jako „nastav časovač na 2 minuty a 27 sekund“ přeložit z angličtiny do francouzštiny pomocí Bing Translate, a poté použít tlačítko **Poslechnout překlad** k vyslovení překladu do mikrofonu.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Tlačítko Poslechnout překlad na Bing Translate](../../../../../translated_images/cs/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/cs/bing-translate.348aa796d6efe2a9.webp)
 
-1. Nahraďte deklarace `recognizer_config` a `recognizer` následujícím:
+1. Nahraďte `recognizer_config` a `recognizer` deklarace následujícím kódem:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Služba pro rozpoznávání řeči dokáže nejen převést řeč na text ve ste
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Tímto se vytvoří konfigurační nastavení pro překlad, které rozpozná řeč v uživatelském jazyce a vytvoří překlady v uživatelském a serverovém jazyce. Poté se použije tento konfigurátor k vytvoření překladového rozpoznávače - rozpoznávače řeči, který dokáže přeložit výstup rozpoznávání řeči do více jazyků.
+    Tím se vytvoří konfigurace překladu, která rozpoznává řeč v jazyce uživatele a vytváří překlady v jazyce uživatele a serveru. Poté se pomocí této konfigurace vytvoří překladač – rozpoznávač řeči, který dokáže převést výstup rozpoznávání řeči do několika jazyků.
 
-    > 💁 Původní jazyk musí být uveden v `target_languages`, jinak nebudete mít žádné překlady.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Aktualizujte funkci `recognized`, nahraďte celý obsah funkce následujícím:
+1. Aktualizujte `recognized` funkci tak, že nahradíte celý její obsah následujícím kódem:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Služba pro rozpoznávání řeči dokáže nejen převést řeč na text ve ste
             device_client.send_message(message)
     ```
 
-    Tento kód kontroluje, zda byla událost rozpoznání spuštěna kvůli překladu řeči (tato událost může být spuštěna i v jiných případech, například když je řeč rozpoznána, ale není přeložena). Pokud byla řeč přeložena, najde překlad ve slovníku `args.result.translations`, který odpovídá serverovému jazyku.
+    Tento kód kontroluje, zda byla událost rozpoznání vyvolána překladem řeči (tato událost se může vyvolat i jindy, například když je řeč rozpoznána, ale není přeložena). Pokud byla řeč přeložena, vyhledá překlad ve slovníku `args.result.translations` odpovídající jazyku serveru.
 
-    Slovník `args.result.translations` je klíčován podle jazykové části nastavení místního jazyka, nikoli podle celého nastavení. Například pokud požádáte o překlad do `fr-FR` pro francouzštinu, slovník bude obsahovat položku pro `fr`, nikoli `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Přeložený text je poté odeslán do IoT Hubu.
+    The translated text is then sent to the IoT Hub.
 
-1. Spusťte tento kód pro testování překladů. Ujistěte se, že vaše funkční aplikace běží, a požádejte o časovač v uživatelském jazyce, buď mluvením tímto jazykem, nebo použitím překladové aplikace.
+1. Spusťte tento kód a otestujte překlady. Ujistěte se, že aplikace funkcí běží, a požádejte o nastavení časovače v jazyce uživatele – buď v tomto jazyce mluvte sami, nebo použijte překladovou aplikaci.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -84,19 +84,19 @@ Služba pro rozpoznávání řeči dokáže nejen převést řeč na text ve ste
 
 ## Překlad textu pomocí služby Translator
 
-Služba pro rozpoznávání řeči nepodporuje překlad textu zpět na řeč, místo toho můžete použít službu Translator k překladu textu. Tato služba má REST API, které můžete použít k překladu textu.
+Služba Speech nepodporuje překlad textu zpět na řeč. K překladu textu můžete místo toho použít službu Translator. Tato služba má REST API, které můžete k překladu textu použít.
 
-### Úkol - použití zdroje Translator k překladu textu
+### Úkol – překlad textu pomocí prostředku Translator
 
-1. Přidejte klíč API pro Translator pod `speech_api_key`:
+1. Pod `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Nahraďte `<key>` klíčem API pro váš zdroj služby Translator.
+    přidejte klíč API služby Translator. `<key>` Nahraďte
 
-1. Nad funkcí `say` definujte funkci `translate_text`, která přeloží text ze serverového jazyka do uživatelského jazyka:
+1. Nad `say` funkcí definujte funkci `translate_text` která přeloží text z jazyka serveru do jazyka uživatele:
 
     ```python
     def translate_text(text):
@@ -114,9 +114,9 @@ Služba pro rozpoznávání řeči nepodporuje překlad textu zpět na řeč, m�
     }
     ```
 
-    URL pro toto API není specifické pro lokalitu, místo toho je lokalita předána jako hlavička. Klíč API je použit přímo, takže na rozdíl od služby pro rozpoznávání řeči není potřeba získat přístupový token z API pro vydávání tokenů.
+    URL tohoto API není závislé na umístění; umístění se místo toho předává v hlavičce. Klíč API se používá přímo, takže na rozdíl od služby Speech není nutné získávat přístupový token z rozhraní API pro vydávání tokenů.
 
-1. Pod tímto definujte parametry a tělo pro volání:
+1. Níže definujte parametry a tělo požadavku:
 
     ```python
     params = {
@@ -129,9 +129,9 @@ Služba pro rozpoznávání řeči nepodporuje překlad textu zpět na řeč, m�
     }]
     ```
 
-    `params` definuje parametry, které se předají volání API, a předává jazyky `from` a `to`. Toto volání přeloží text z jazyka `from` do jazyka `to`.
+    Objekt `params` určuje parametry předávané při volání API, včetně jazyků, ze kterého a do kterého se překládá. Toto volání přeloží text z jazyka `from` do jazyka `to` .
 
-    `body` obsahuje text k překladu. Jedná se o pole, protože v jednom volání lze přeložit více bloků textu.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
 1. Proveďte volání REST API a získejte odpověď:
 
@@ -139,7 +139,7 @@ Služba pro rozpoznávání řeči nepodporuje překlad textu zpět na řeč, m�
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Odpověď, která se vrátí, je JSON pole s jednou položkou, která obsahuje překlady. Tato položka má pole pro překlady všech položek předaných v těle.
+    Vrácená odpověď je pole JSON s jednou položkou obsahující překlady. Tato položka obsahuje pole s překlady všech položek předaných v těle požadavku.
 
     ```json
     [
@@ -154,13 +154,13 @@ Služba pro rozpoznávání řeči nepodporuje překlad textu zpět na řeč, m�
     ]
     ```
 
-1. Vraťte vlastnost `text` z prvního překladu z první položky v poli:
+1. Vraťte vlastnost `test` z prvního překladu první položky v poli:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Aktualizujte funkci `say`, aby přeložila text k vyslovení před generováním SSML:
+1. Aktualizujte funkci `say` tak, aby přeložila text, který se má říkat, ještě před vytvořením SSML:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Služba pro rozpoznávání řeči nepodporuje překlad textu zpět na řeč, m�
     print('Translated:', text)
     ```
 
-    Tento kód také vypíše původní a přeložené verze textu do konzole.
+    Tento kód také vypíše původní a přeloženou verzi textu do konzole.
 
-1. Spusťte svůj kód. Ujistěte se, že vaše funkční aplikace běží, a požádejte o časovač v uživatelském jazyce, buď mluvením tímto jazykem, nebo použitím překladové aplikace.
+1. Spusťte kód. Ujistěte se, že aplikace funkcí běží, a požádejte o nastavení časovače v jazyce uživatele – buď v tomto jazyce mluvte sami, nebo použijte překladovou aplikaci.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Služba pro rozpoznávání řeči nepodporuje překlad textu zpět na řeč, m�
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Kvůli různým způsobům vyjadřování v různých jazycích můžete získat překlady, které se mírně liší od příkladů, které jste poskytli LUIS. Pokud je to tento případ, přidejte více příkladů do LUIS, znovu trénujte a poté model znovu publikujte.
+    > 💁 Vzhledem k tomu, že se v různých jazycích používají odlišné způsoby vyjadřování, mohou se vaše překlady mírně lišit od příkladů, které jste zadali do LUIS. Pokud k tomu dojde, přidejte do LUIS další příklady, model znovu natrénujte a poté jej znovu publikujte.
 
-> 💁 Tento kód najdete ve složce [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 Tento kód najdete ve složce [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) .
 
-😀 Váš vícejazyčný program časovače byl úspěšný!
+😀 Váš program vícejazyčného časovače funguje správně!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

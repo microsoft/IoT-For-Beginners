@@ -1,40 +1,40 @@
-# Klassifizieren eines Bildes - Virtuelle IoT-Hardware und Raspberry Pi
+# Bild klassifizieren – Virtuelle IoT-Hardware und Raspberry Pi
 
-In diesem Teil der Lektion senden Sie das vom Kamera erfasste Bild an den Custom Vision-Dienst, um es zu klassifizieren.
+In diesem Teil der Lektion sendest du das von der Kamera aufgenommene Bild an den Custom-Vision-Dienst, um es zu klassifizieren.
 
 ## Bilder an Custom Vision senden
 
-Der Custom Vision-Dienst verfügt über ein Python-SDK, das Sie zur Klassifizierung von Bildern verwenden können.
+Der Custom-Vision-Dienst verfügt über ein Python-SDK, mit dem du Bilder klassifizieren kannst.
 
-### Aufgabe - Bilder an Custom Vision senden
+### Aufgabe – Bilder an Custom Vision senden
 
-1. Öffnen Sie den Ordner `fruit-quality-detector` in VS Code. Wenn Sie ein virtuelles IoT-Gerät verwenden, stellen Sie sicher, dass die virtuelle Umgebung im Terminal läuft.
+1. Öffne den `fruit-quality-detector` Ordner in VS Code. Wenn du ein virtuelles IoT-Gerät verwendest, stelle sicher, dass die virtuelle Umgebung im Terminal läuft.
 
-1. Das Python-SDK zum Senden von Bildern an Custom Vision ist als Pip-Paket verfügbar. Installieren Sie es mit folgendem Befehl:
+1. Das Python-SDK zum Senden von Bildern an Custom Vision ist als Pip-Paket verfügbar. Installiere es mit dem folgenden Befehl:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Fügen Sie die folgenden Import-Anweisungen am Anfang der Datei `app.py` hinzu:
+1. Füge die folgenden Import-Anweisungen am Anfang der `app.py` Datei hinzu:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    Damit werden einige Module aus den Custom Vision-Bibliotheken eingebunden, eines zur Authentifizierung mit dem Prediction Key und eines, um eine Prediction-Client-Klasse bereitzustellen, die Custom Vision aufrufen kann.
+    Damit werden einige Module aus den Custom-Vision-Bibliotheken eingebunden: eines zur Authentifizierung mit dem Vorhersageschlüssel und eines, das eine Prediction-Client-Klasse bereitstellt, mit der Custom Vision aufgerufen werden kann.
 
-1. Fügen Sie den folgenden Code am Ende der Datei hinzu:
+1. Füge den folgenden Code am Ende der Datei hinzu:
 
     ```python
     prediction_url = '<prediction_url>'
     prediction_key = '<prediction key>'
     ```
 
-    Ersetzen Sie `<prediction_url>` durch die URL, die Sie zuvor im Dialogfeld *Prediction URL* kopiert haben. Ersetzen Sie `<prediction key>` durch den Prediction Key, den Sie aus demselben Dialogfeld kopiert haben.
+    Ersetze `<prediction_url>` durch die URL, die du aus dem *Dialog „Vorhersage-URL“* weiter oben in dieser Lektion kopiert hast. Ersetze `<prediction key>` durch den Vorhersageschlüssel, den du aus demselben Dialog kopiert hast.
 
-1. Die Prediction-URL, die im Dialogfeld *Prediction URL* bereitgestellt wurde, ist so konzipiert, dass sie direkt beim Aufruf des REST-Endpunkts verwendet wird. Das Python-SDK verwendet Teile der URL an verschiedenen Stellen. Fügen Sie den folgenden Code hinzu, um diese URL in die benötigten Teile aufzuteilen:
+1. Die Vorhersage-URL, die im *Dialog „Vorhersage-URL“* angegeben wurde, ist für den direkten Aufruf des REST-Endpunkts vorgesehen. Das Python-SDK verwendet Teile der URL an verschiedenen Stellen. Füge den folgenden Code hinzu, um diese URL in die benötigten Teile aufzuteilen:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,38 +43,38 @@ Der Custom Vision-Dienst verfügt über ein Python-SDK, das Sie zur Klassifizier
     iteration_name = parts[9]
     ```
 
-    Dies teilt die URL auf und extrahiert den Endpunkt `https://<location>.api.cognitive.microsoft.com`, die Projekt-ID und den Namen der veröffentlichten Iteration.
+    Dadurch wird die URL aufgeteilt und der Endpunkt von `https://<location>.api.cognitive.microsoft.com`, die Projekt-ID und der Name der veröffentlichten Iteration extrahiert.
 
-1. Erstellen Sie ein Predictor-Objekt, um die Vorhersage mit folgendem Code durchzuführen:
+1. Erstelle mit folgendem Code ein Predictor-Objekt, um die Vorhersage durchzuführen:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    Die `prediction_credentials` umschließen den Prediction Key. Diese werden dann verwendet, um ein Prediction-Client-Objekt zu erstellen, das auf den Endpunkt zeigt.
+    Die `prediction_credentials` umschließen den Vorhersageschlüssel. Diese werden anschließend verwendet, um ein Prediction-Client-Objekt zu erstellen, das auf den Endpunkt verweist.
 
-1. Senden Sie das Bild mit folgendem Code an Custom Vision:
+1. Sende das Bild mit folgendem Code an Custom Vision:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    Dies spult das Bild zurück zum Anfang und sendet es dann an den Prediction-Client.
+    Dadurch wird das Bild an den Anfang zurückgespult und anschließend an den Prediction-Client gesendet.
 
-1. Zeigen Sie schließlich die Ergebnisse mit folgendem Code an:
+1. Zeige schließlich mit folgendem Code die Ergebnisse an:
 
     ```python
     for prediction in results.predictions:
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Dies durchläuft alle zurückgegebenen Vorhersagen und zeigt sie im Terminal an. Die zurückgegebenen Wahrscheinlichkeiten sind Gleitkommazahlen von 0 bis 1, wobei 0 einer 0%igen Übereinstimmung mit dem Tag entspricht und 1 einer 100%igen Übereinstimmung.
+    Dadurch werden alle zurückgegebenen Vorhersagen durchlaufen und im Terminal angezeigt. Die zurückgegebenen Wahrscheinlichkeiten sind Fließkommazahlen zwischen 0 und 1. Dabei steht 0 für eine Übereinstimmungswahrscheinlichkeit von 0 % und 1 für eine Wahrscheinlichkeit von 100 %, dass das Tag zutrifft.
 
-    > 💁 Bildklassifizierer geben die Prozentsätze für alle verwendeten Tags zurück. Jedes Tag hat eine Wahrscheinlichkeit, dass das Bild diesem Tag entspricht.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Führen Sie Ihren Code aus, während Ihre Kamera auf ein Stück Obst, ein geeignetes Bildset oder Obst, das auf Ihrer Webcam sichtbar ist (bei Verwendung virtueller IoT-Hardware), gerichtet ist. Sie sehen die Ausgabe in der Konsole:
+1. Führe deinen Code aus und richte deine Kamera auf Obst oder eine geeignete Bildersammlung. Wenn du virtuelle IoT-Hardware verwendest, kannst du auch Obst vor deiner Webcam zeigen. Die Ausgabe wird in der Konsole angezeigt:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,13 +82,17 @@ Der Custom Vision-Dienst verfügt über ein Python-SDK, das Sie zur Klassifizier
     unripe: 43.16%
     ```
 
-    Sie können das aufgenommene Bild sehen und diese Werte im **Predictions**-Tab in Custom Vision einsehen.
+    Du kannst das aufgenommene Bild und diese Werte auf der **Vorhersagen** -Registerkarte in Custom Vision sehen.
 
-    ![Eine Banane in Custom Vision, vorhergesagt als reif mit 56,8% und unreif mit 43,1%](../../../../../translated_images/de/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/de/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Sie finden diesen Code im Ordner [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) oder [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device).
+> 💁 Diesen Code findest du im [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) oder [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) Ordner.
 
-😀 Ihr Programm zur Klassifizierung der Obstqualität war ein Erfolg!
+😀 Dein Programm zur Klassifizierung der Obstqualität war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

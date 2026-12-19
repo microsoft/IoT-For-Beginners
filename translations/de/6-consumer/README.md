@@ -1,25 +1,29 @@
-# Consumer IoT - Baue einen intelligenten Sprachassistenten
+# Consumer-IoT – Einen intelligenten Sprachassistenten entwickeln
 
-Das Essen wurde angebaut, zu einer Verarbeitungsanlage transportiert, auf Qualität geprüft, im Laden verkauft und jetzt ist es Zeit zu kochen! Eines der wichtigsten Utensilien in jeder Küche ist ein Timer. Ursprünglich waren diese Sanduhren – dein Essen war fertig, wenn der gesamte Sand in die untere Kammer gerieselt war. Danach wurden sie mechanisch, dann elektrisch.
+Die Lebensmittel wurden angebaut, zu einer Verarbeitungsanlage transportiert, nach Qualität sortiert und im Laden verkauft – und jetzt ist es Zeit zu kochen! Eines der wichtigsten Dinge in jeder Küche ist ein Timer. Früher waren das Sanduhren – das Essen war gar, wenn der ganze Sand in die untere Kammer gerieselt war. Danach kamen mechanische und schließlich elektrische Timer.
 
-Die neuesten Versionen sind jetzt Teil unserer smarten Geräte. In Küchen auf der ganzen Welt hört man Köche rufen: „Hey Siri – stelle einen 10-Minuten-Timer“ oder „Alexa – lösche meinen Brottimer“. Du musst nicht mehr zurück in die Küche gehen, um den Timer zu überprüfen – das kannst du von deinem Handy aus oder mit einem Ruf quer durch den Raum erledigen.
+Die neuesten Entwicklungen sind nun Teil unserer intelligenten Geräte. In Küchen auf der ganzen Welt hört man Köche rufen: „Hey Siri – stelle einen Timer auf 10 Minuten“ oder „Alexa – brich meinen Brot-Timer ab“. Du musst nicht mehr zurück in die Küche gehen, um nach dem Timer zu sehen. Du kannst das von deinem Smartphone aus erledigen oder einfach durch den Raum rufen.
 
-In diesen 4 Lektionen lernst du, wie man einen intelligenten Timer baut, der KI verwendet, um deine Stimme zu erkennen, zu verstehen, was du möchtest, und dir Informationen über deinen Timer zurückzugeben. Außerdem wirst du Unterstützung für mehrere Sprachen hinzufügen.
+In diesen vier Lektionen lernst du, wie du einen intelligenten Timer entwickelst, der mithilfe von KI deine Stimme erkennt, versteht, worum du bittest, und dir Informationen zu deinem Timer gibt. Außerdem fügst du Unterstützung für mehrere Sprachen hinzu.
 
-> ⚠️ Die Arbeit mit Sprach- und Mikrofon-Daten benötigt viel Speicher, was bedeutet, dass es leicht ist, die Grenzen von Mikrocontrollern zu erreichen. Das Projekt hier umgeht diese Probleme, aber sei dir bewusst, dass die Wio Terminal-Labore komplex sind und möglicherweise mehr Zeit benötigen als andere Labore in diesem Lehrplan.
+> ⚠️ Die Arbeit mit Sprach- und Mikrofondaten benötigt viel Speicher, sodass bei Mikrocontrollern schnell Grenzen erreicht werden. Das Projekt hier umgeht diese Probleme. Beachte jedoch, dass die Wio-Terminal-Labs komplex sind und mehr Zeit in Anspruch nehmen können als andere Labs in diesem Lehrplan.
 
-> 💁 Diese Lektionen verwenden einige Cloud-Ressourcen. Wenn du nicht alle Lektionen in diesem Projekt abschließt, stelle sicher, dass du [dein Projekt bereinigst](../clean-up.md).
+> 💁 Für diese Lektionen werden einige Cloud-Ressourcen verwendet. Wenn du nicht alle Lektionen dieses Projekts abschließt, solltest du unbedingt [dein Projekt aufräumen](../clean-up.md).
 
 ## Themen
 
-1. [Sprache mit einem IoT-Gerät erkennen](./lessons/1-speech-recognition/README.md)
+1. [Spracherkennung mit einem IoT-Gerät](./lessons/1-speech-recognition/README.md)
 1. [Sprache verstehen](./lessons/2-language-understanding/README.md)
-1. [Einen Timer einstellen und gesprochene Rückmeldungen geben](./lessons/3-spoken-feedback/README.md)
-1. [Unterstützung für mehrere Sprachen hinzufügen](./lessons/4-multiple-language-support/README.md)
+1. [Einen Timer einstellen und eine gesprochene Rückmeldung geben](./lessons/3-spoken-feedback/README.md)
+1. [Mehrere Sprachen unterstützen](./lessons/4-multiple-language-support/README.md)
 
-## Credits
+## Danksagungen
 
 Alle Lektionen wurden mit ♥️ geschrieben von [Jim Bennett](https://GitHub.com/JimBobBennett)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

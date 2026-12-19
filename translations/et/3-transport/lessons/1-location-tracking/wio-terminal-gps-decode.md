@@ -1,37 +1,37 @@
-# GPS-andmete dekodeerimine - Wio Terminal
+# GPS-andmete dekodeerimine – Wio Terminal
 
-Selles õppetunni osas dekodeerid NMEA sõnumeid, mida Wio Terminali GPS-sensor loeb, ja eraldad laius- ja pikkuskraadi.
+Selles õppetunni osas dekodeerid Wio Terminali abil GPS-andurist loetud NMEA-sõnumid ning eraldad laius- ja pikkuskraadi.
 
 ## GPS-andmete dekodeerimine
 
-Kui toored NMEA andmed on jadapordist loetud, saab neid dekodeerida avatud lähtekoodiga NMEA teegi abil.
+Kui töötlemata NMEA-andmed on jadapordist loetud, saab need dekodeerida avatud lähtekoodiga NMEA-teegi abil.
 
-### Ülesanne - GPS-andmete dekodeerimine
+### Ülesanne – GPS-andmete dekodeerimine
 
-Programmeerige seade GPS-andmete dekodeerimiseks.
+Programmeerige seade GPS-andmeid dekodeerima.
 
-1. Ava `gps-sensor` rakenduse projekt, kui see pole juba avatud.
+1. Ava `gps-sensor` rakenduse projekt, kui see pole juba avatud
 
-1. Lisa projekti `platformio.ini` faili teegisõltuvus [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) teegile. See teek sisaldab koodi NMEA andmete dekodeerimiseks.
+1. Lisa teegi [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) sõltuvus projekti `platformio.ini` faili. Selles teegis on NMEA-andmete dekodeerimiseks vajalik kood.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. Lisa `main.cpp` failis TinyGPSPlus teegi jaoks include direktiiv:
+1. Failis `main.cpp`, lisa TinyGPSPlus-teegi kaasamisdirektiiv:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Deklareerige `Serial3` deklaratsiooni all TinyGPSPlus objekt NMEA lausetega töötamiseks:
+1. Muutuja `Serial3`deklaratsiooni järele lisa NMEA-lausete töötlemiseks TinyGPSPlus-objekt:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Muuda `printGPSData` funktsiooni sisu järgnevaks:
+1. Muuda `printGPSData` funktsiooni sisu järgmiseks:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,9 +48,9 @@ Programmeerige seade GPS-andmete dekodeerimiseks.
     }
     ```
 
-   See kood loeb UART jadapordist järgmise tähemärgi `gps` NMEA dekooderisse. Pärast iga tähemärki kontrollib see, kas dekooder on lugenud kehtiva lause, ja seejärel, kas see on lugenud kehtiva asukoha. Kui asukoht on kehtiv, saadab see selle jadamonitorile koos satelliitide arvuga, mis sellele fikseerimisele kaasa aitasid.
+    See kood loeb UART-jadapordist järgmise märgi `gps` NMEA-dekoodrisse. Pärast iga märki kontrollib see, kas dekooder on lugenud kehtiva lause, ja seejärel, kas see on lugenud kehtiva asukoha. Kui asukoht on kehtiv, saadab see selle jadamonitorile koos satelliitide arvuga, mis asukohamäärangus osalesid.
 
-1. Koosta ja laadi kood Wio Terminali.
+1. Koosta kood ja laadi see Wio Terminali üles.
 
 1. Pärast üleslaadimist saad GPS-i asukohaandmeid jälgida jadamonitori abil.
 
@@ -66,9 +66,11 @@ Programmeerige seade GPS-andmete dekodeerimiseks.
 
 > 💁 Selle koodi leiad [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) kaustast.
 
-😀 Sinu GPS-sensori programm andmete dekodeerimisega oli edukas!
+😀 GPS-anduri programm koos andmete dekodeerimisega töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

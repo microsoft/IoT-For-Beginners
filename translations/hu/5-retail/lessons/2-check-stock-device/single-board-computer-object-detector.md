@@ -1,31 +1,31 @@
-# Hívd meg az objektumdetektorodat az IoT eszközödről - Virtuális IoT hardver és Raspberry Pi
+# Az objektumdetektor meghívása az IoT-eszközödről – virtuális IoT-hardver és Raspberry Pi
 
-Miután az objektumdetektorod publikálva lett, használhatod az IoT eszközödről.
+Miután közzétetted az objektumdetektort, használhatod az IoT-eszközödről.
 
-## Másold le a képosztályozó projektet
+## A képosztályozó projekt másolása
 
-Az árukészlet-detektorod nagy része megegyezik azzal a képosztályozóval, amit egy korábbi leckében készítettél.
+A készletdetektorod nagy része megegyezik azzal a képosztályozóval, amelyet egy korábbi leckében készítettél.
 
-### Feladat - másold le a képosztályozó projektet
+### Feladat – a képosztályozó projekt másolása
 
-1. Hozz létre egy `stock-counter` nevű mappát a számítógépeden, ha virtuális IoT eszközt használsz, vagy a Raspberry Pi-n. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy beállítottál egy virtuális környezetet.
+1. Hozz létre egy mappát `stock-counter` néven a számítógépeden, ha virtuális IoT-eszközt használsz, vagy a Raspberry Pi-eszközödön. Ha virtuális IoT-eszközt használsz, állíts be egy virtuális környezetet.
 
-1. Állítsd be a kamera hardvert.
+1. Állítsd be a kamera hardverét.
 
-    * Ha Raspberry Pi-t használsz, szereld fel a PiCamera-t. Érdemes lehet a kamerát egy fix pozícióba rögzíteni, például úgy, hogy a kábelt egy doboz vagy konzerv fölé akasztod, vagy a kamerát kétoldalas ragasztószalaggal egy dobozhoz rögzíted.
-    * Ha virtuális IoT eszközt használsz, telepítened kell a CounterFit-et és a CounterFit PyCamera shim-et. Ha állóképeket fogsz használni, készíts néhány olyan képet, amit az objektumdetektorod még nem látott. Ha webkamerát használsz, győződj meg róla, hogy úgy van elhelyezve, hogy lássa az észlelni kívánt árukészletet.
+    * Ha Raspberry Pi-eszközt használsz, csatlakoztatnod kell a PiCamera modult. A kamerát egy helyben is rögzítheted, például úgy, hogy a kábelét átdobod egy dobozon vagy konzervdobozon, vagy kétoldalas ragasztószalaggal egy dobozhoz rögzíted.
+    * Ha virtuális IoT-eszközt használsz, telepítened kell a CounterFit alkalmazást és a CounterFit PyCamera shimet. Ha állóképeket használsz, készíts néhány olyan képet, amelyet az objektumdetektorod még nem látott. Ha webkamerát használsz, helyezd el úgy, hogy lássa az észlelni kívánt készletet.
 
 1. Ismételd meg a [gyártási projekt 2. leckéjének](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) lépéseit, hogy képeket rögzíts a kamerával.
 
-1. Ismételd meg a [gyártási projekt 2. leckéjének](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) lépéseit, hogy meghívd a képosztályozót. Ennek a kódnak a nagy része újrahasznosítható az objektumok észleléséhez.
+1. Ismételd meg a [gyártási projekt 2. leckéjének](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) lépéseit a képosztályozó meghívásához. A kód nagy részét újra felhasználhatod az objektumok észleléséhez.
 
-## Módosítsd a kódot osztályozóról objektumdetektorra
+## A kód átalakítása osztályozóból képfelismerővé
 
-A képek osztályozására használt kód nagyon hasonló az objektumok észlelésére használt kódhoz. A fő különbség a Custom Vision SDK-n meghívott metódusban és a hívás eredményeiben rejlik.
+A képek osztályozására használt kód nagyon hasonlít az objektumok észlelésére szolgáló kódhoz. A fő különbség a Custom Vision SDK-n meghívott metódusban és a hívás eredményében van.
 
-### Feladat - módosítsd a kódot osztályozóról objektumdetektorra
+### Feladat – a kód átalakítása osztályozóból képfelismerővé
 
-1. Töröld ki azt a három kódsort, amely a képet osztályozza és feldolgozza az előrejelzéseket:
+1. Töröld a képet osztályozó és a becsléseket feldolgozó három kódsort:
 
     ```python
     results = predictor.classify_image(project_id, iteration_name, image)
@@ -36,7 +36,7 @@ A képek osztályozására használt kód nagyon hasonló az objektumok észlel�
 
     Távolítsd el ezt a három sort.
 
-1. Add hozzá a következő kódot, hogy objektumokat észlelj a képen:
+1. Add hozzá a következő kódot a képen látható objektumok észleléséhez:
 
     ```python
     results = predictor.detect_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@ A képek osztályozására használt kód nagyon hasonló az objektumok észlel�
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Ez a kód a `detect_image` metódust hívja meg a prediktoron, hogy futtassa az objektumdetektort. Ezután összegyűjti az összes előrejelzést, amely egy küszöbérték felett van, és kiírja őket a konzolra.
+    Ez a kód meghívja a `detect_image` metódust az előrejelzőn az objektumdetektor futtatásához. Ezután összegyűjti az összes olyan becslést, amelynek valószínűsége meghalad egy küszöbértéket, majd kiírja őket a konzolra.
 
-    Ellentétben a képosztályozóval, amely csak egy eredményt ad vissza címkénként, az objektumdetektor több eredményt is visszaad, így az alacsony valószínűségűeket ki kell szűrni.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Futtasd a kódot, amely rögzít egy képet, elküldi az objektumdetektornak, és kiírja az észlelt objektumokat. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy megfelelő kép van beállítva a CounterFit-ben, vagy a webkamerád ki van választva. Ha Raspberry Pi-t használsz, győződj meg róla, hogy a kamerád a polcon lévő tárgyakra irányul.
+1. Futtasd ezt a kódot: rögzít egy képet, elküldi az objektumdetektornak, majd kiírja az észlelt objektumokat. Ha virtuális IoT-eszközt használsz, győződj meg arról, hogy a CounterFitben megfelelő kép van beállítva, vagy hogy a webkamerád van kiválasztva. Ha Raspberry Pi-eszközt használsz, irányítsd a kamerát a polcon lévő tárgyakra.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,17 +63,19 @@ A képek osztályozására használt kód nagyon hasonló az objektumok észlel�
     tomato paste:   32.80%
     ```
 
-    > 💁 Lehet, hogy a `threshold` értékét a képeidhez megfelelő szintre kell állítanod.
+    > 💁 Lehet, hogy módosítanod kell a `threshold` értéket, hogy megfeleljen a képeidnek.
 
-    Meg fogod tudni nézni a készített képet, és ezeket az értékeket a **Predictions** fülön a Custom Vision-ben.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 paradicsompüré konzerv egy polcon, az észlelések előrejelzéseivel: 35.8%, 33.5%, 25.7% és 16.6%](../../../../../translated_images/hu/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/hu/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Ezt a kódot megtalálod a [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) vagy a [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) mappában.
+> 💁 Ezt a kódot a [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) vagy a [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) mappában találod.
 
-😀 Az árukészlet-számláló programod sikeres volt!
+😀 Sikeresen elkészítetted a készletszámláló programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

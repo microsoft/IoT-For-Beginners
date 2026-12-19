@@ -1,10 +1,10 @@
 # Pildid
 
-Mõned diagrammid kasutavad ikoone saidilt [Noun Project](https://thenounproject.com). Nende loojad ja autoriviited on loetletud jaotises [Piltide autoriviited](../attributions.md). Eraldi `icons` kausta selles hoidlas pole; kasuta olemasolevat [Diagrams.sketch](../../../images/Diagrams.sketch) dokumenti järjepideva visuaalse stiili lähtekohana ning ikooni taaskasutamisel säilita nõutud autoriviited.
+Mõnes diagrammis kasutatakse ikoone saidilt [Noun Project](https://thenounproject.com). Nende loojad ja viited on loetletud lehel [Piltide autorite andmed](../attributions.md). Eraldi `icons` kausta selles hoidlas pole; kasutage olemasolevat [Diagrams.sketch](../../../images/Diagrams.sketch) dokumenti ühtse pildikeele lähtepunktina ning säilitage ikooni taaskasutamisel nõutud viited.
 
-Fail [Diagrams.sketch](../../../images/Diagrams.sketch) on [Sketchi](https://www.sketch.com) dokument, mis sisaldab kõiki õppetundides ja projektides kasutatavaid diagramme. Kui osaled tõlkimises, tõlgi ka need, kopeerides ja ajakohastades dokumenti või esitades GitHubi probleemina tõlkimist vajavate sõnade loendi.
+Fail [Diagrams.sketch](../../../images/Diagrams.sketch) on [Sketchi](https://www.sketch.com) dokument, mis sisaldab kõiki õppetundides ja projektides kasutatavaid diagramme. Kui osalete tõlkimises, tõlkige ka need, kopeerides ja värskendades dokumenti või esitades GitHubi probleemina loendi sõnadest, mis vajavad tõlkimist.
 
-Ülejäänud pilte kasutatakse õppetundides ja projektides.
+Ülejäänud pilte kasutatakse õppetundides ja projektides läbivalt.
 
 ---
 

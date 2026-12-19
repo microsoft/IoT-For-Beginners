@@ -1,30 +1,30 @@
-# GPS-adatok dekódolása - Virtuális IoT Hardver és Raspberry Pi
+# GPS-adatok dekódolása – Virtuális IoT-hardver és Raspberry Pi
 
-Ebben a leckében az NMEA üzeneteket fogod dekódolni, amelyeket a GPS-érzékelő olvas be a Raspberry Pi vagy a Virtuális IoT Eszköz segítségével, és kinyered a szélességi és hosszúsági adatokat.
+A lecke ezen részében dekódolod a Raspberry Pi vagy a virtuális IoT-eszköz által a GPS-érzékelőről beolvasott NMEA-üzeneteket, és kinyered belőlük a szélességi és hosszúsági koordinátákat.
 
 ## GPS-adatok dekódolása
 
-Miután a nyers NMEA adatokat beolvastad a soros portból, egy nyílt forráskódú NMEA könyvtár segítségével dekódolhatod azokat.
+Miután a nyers NMEA-adatokat beolvastad a soros portról, egy nyílt forráskódú NMEA-könyvtárral dekódolhatod őket.
 
-### Feladat - GPS-adatok dekódolása
+### Feladat – GPS-adatok dekódolása
 
-Programozd be az eszközt, hogy dekódolja a GPS-adatokat.
+Programozd be az eszközt a GPS-adatok dekódolására.
 
-1. Nyisd meg a `gps-sensor` alkalmazás projektet, ha még nincs megnyitva.
+1. Nyisd meg a `gps-sensor` alkalmazásprojektet, ha még nincs megnyitva
 
-1. Telepítsd a `pynmea2` Pip csomagot. Ez a csomag tartalmazza az NMEA üzenetek dekódolásához szükséges kódot.
+1. Telepítsd a `pynmea2` Pip-csomagot. Ez a csomag az NMEA-üzenetek dekódolásához szükséges kódot tartalmazza.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Add hozzá a következő kódot az `app.py` fájl importjaihoz, hogy importáld a `pynmea2` modult:
+1. Add hozzá a következő kódot az importokhoz a `app.py` fájlban, hogy importáld a(z) `pynmea2` modult:
 
     ```python
     import pynmea2
     ```
 
-1. Cseréld le a `print_gps_data` függvény tartalmát a következőre:
+1. Cseréld le a(z) `print_gps_data` függvény tartalmát a következőre:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@ Programozd be az eszközt, hogy dekódolja a GPS-adatokat.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Ez a kód a `pynmea2` könyvtárat használja az UART soros portból beolvasott sor elemzésére.
+    Ez a kód a `pynmea2` könyvtárat használja a UART soros portról beolvasott sor feldolgozásához.
 
-    Ha az üzenet mondattípusa `GGA`, akkor ez egy pozíciófix üzenet, amelyet feldolgozunk. Az üzenetből kiolvassuk a szélességi és hosszúsági értékeket, és átalakítjuk azokat tizedes fokokra az NMEA `(d)ddmm.mmmm` formátumából. Ezt az átalakítást a `dm_to_sd` függvény végzi el.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Ezután ellenőrizzük a szélesség irányát, és ha a szélesség déli, akkor az értéket negatív számra alakítjuk. Ugyanez történik a hosszúsággal is: ha nyugati, akkor negatív számra konvertáljuk.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Végül a koordinátákat kiírjuk a konzolra, valamint a helymeghatározáshoz használt műholdak számát is.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Futtasd a kódot. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy a CounterFit alkalmazás fut, és a GPS-adatok küldése aktív.
+1. Futtasd a kódot. Ha virtuális IoT-eszközt használsz, ellenőrizd, hogy fut-e a CounterFit alkalmazás, és érkeznek-e a GPS-adatok.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) mappában, vagy a [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) mappában.
+> 💁 Ezt a kódot a(z) [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) mappában, vagy a(z) [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) mappában találod.
 
-😀 A GPS-érzékelő programod az adatok dekódolásával sikeresen működött!
+😀 Sikeresen megírtad a GPS-érzékelő adatdekódolást végző programját!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

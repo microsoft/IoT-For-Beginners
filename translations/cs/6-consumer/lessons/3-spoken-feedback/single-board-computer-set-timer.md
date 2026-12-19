@@ -1,32 +1,32 @@
-# Nastavení časovače - Virtuální IoT zařízení a Raspberry Pi
+# Nastavení časovače – virtuální hardware IoT a Raspberry Pi
 
-V této části lekce zavoláte svůj serverless kód, abyste porozuměli řeči, a nastavíte časovač na svém virtuálním IoT zařízení nebo Raspberry Pi na základě výsledků.
+V této části lekce zavoláte svůj bezserverový kód, aby porozuměl řeči, a na základě výsledků nastavíte časovač ve svém virtuálním zařízení IoT nebo na Raspberry Pi.
 
 ## Nastavení časovače
 
-Text, který se vrátí z volání převodu řeči na text, musí být odeslán do vašeho serverless kódu, aby byl zpracován pomocí LUIS, který vrátí počet sekund pro časovač. Tento počet sekund může být použit k nastavení časovače.
+Text získaný voláním převodu řeči na text je třeba odeslat do bezserverového kódu ke zpracování pomocí LUIS. Ten vrátí počet sekund pro časovač. Tento počet sekund lze použít k nastavení časovače.
 
-Časovače lze nastavit pomocí třídy Python `threading.Timer`. Tato třída přijímá dobu zpoždění a funkci, která se po uplynutí doby zpoždění vykoná.
+Časovače lze nastavovat pomocí třídy Pythonu `threading.Timer` . Tato třída přijímá dobu prodlevy a funkci. Po uplynutí prodlevy se funkce spustí.
 
-### Úkol - odeslání textu do serverless funkce
+### Úkol – odeslání textu do bezserverové funkce
 
-1. Otevřete projekt `smart-timer` ve VS Code a ujistěte se, že je v terminálu načteno virtuální prostředí, pokud používáte virtuální IoT zařízení.
+1. Otevřete `smart-timer` projekt ve VS Code a pokud používáte virtuální zařízení IoT, ověřte, že je v terminálu načtené virtuální prostředí.
 
-1. Nad funkcí `process_text` deklarujte funkci nazvanou `get_timer_time`, která bude volat REST endpoint, který jste vytvořili:
+1. Nad `process_text` funkcí deklarujte funkci s názvem `get_timer_time` pro volání vytvořeného koncového bodu REST:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Přidejte do této funkce následující kód, který definuje URL pro volání:
+1. Do této funkce přidejte následující kód, který určí adresu URL pro volání:
 
     ```python
     url = '<URL>'
     ```
 
-    Nahraďte `<URL>` URL adresou vašeho REST endpointu, který jste vytvořili v předchozí lekci, buď na svém počítači, nebo v cloudu.
+    Nahraďte `<URL>` adresou URL koncového bodu REST, který jste vytvořili v minulé lekci, ať už na svém počítači, nebo v cloudu.
 
-1. Přidejte následující kód, který nastaví text jako vlastnost předanou jako JSON při volání:
+1. Přidejte následující kód, který nastaví text jako vlastnost předávanou volání ve formátu JSON:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Text, který se vrátí z volání převodu řeči na text, musí být odeslán 
     response = requests.post(url, json=body)
     ```
 
-1. Pod tímto kódem získejte `seconds` z odpovědi payloadu, přičemž vraťte 0, pokud volání selhalo:
+1. Pod tímto řádkem načtěte `seconds` z dat odpovědi. Pokud volání selže, vraťte hodnotu 0:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Text, který se vrátí z volání převodu řeči na text, musí být odeslán 
     return payload['seconds']
     ```
 
-    Úspěšná HTTP volání vracejí status kód v rozmezí 200, a váš serverless kód vrací 200, pokud byl text zpracován a rozpoznán jako záměr nastavení časovače.
+    Úspěšná volání HTTP vracejí stavový kód v rozsahu 200 a váš bezserverový kód vrátí 200, pokud byl text zpracován a rozpoznán jako záměr nastavit časovač.
 
-### Úkol - nastavení časovače na pozadí
+### Úkol – nastavení časovače ve vlákně na pozadí
 
-1. Přidejte následující import na začátek souboru, abyste importovali knihovnu Python `threading`:
+1. Na začátek souboru přidejte následující příkaz importu knihovny Pythonu threading:
 
     ```python
     import threading
     ```
 
-1. Nad funkcí `process_text` přidejte funkci pro mluvení odpovědi. Prozatím bude pouze zapisovat do konzole, ale později v této lekci bude text mluvený.
+1. Nad `process_text` funkcí přidejte funkci, která bude mluvit. Zatím bude pouze zapisovat do konzole, ale později v této lekci bude text také předčítat.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Pod tímto kódem přidejte funkci, která bude volána časovačem, aby oznámila, že časovač skončil:
+1. Pod ni přidejte funkci, kterou zavolá časovač, aby oznámila, že časovač skončil:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Text, který se vrátí z volání převodu řeči na text, musí být odeslán 
         say(announcement)
     ```
 
-    Tato funkce přijímá počet minut a sekund pro časovač a sestavuje větu, která oznamuje, že časovač skončil. Zkontroluje počet minut a sekund a zahrne pouze ty jednotky času, které mají hodnotu. Například pokud je počet minut 0, zahrnou se pouze sekundy. Tato věta je poté odeslána do funkce `say`.
+    Tato funkce přijímá počet minut a sekund časovače a sestaví větu oznamující, že časovač skončil. Zkontroluje počet minut a sekund a zahrne pouze časové jednotky, které mají nenulovou hodnotu. Pokud je například počet minut 0, zpráva bude obsahovat pouze sekundy. Tato věta se pak předá `say` funkci.
 
-1. Pod tímto kódem přidejte následující funkci `create_timer` pro vytvoření časovače:
+1. Pod ni přidejte následující `create_timer` funkci pro vytvoření časovače:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Text, který se vrátí z volání převodu řeči na text, musí být odeslán 
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Tato funkce přijímá celkový počet sekund pro časovač, který bude odeslán v příkazu, a převádí je na minuty a sekundy. Poté vytvoří a spustí objekt časovače pomocí celkového počtu sekund, přičemž předá funkci `announce_timer` a seznam obsahující minuty a sekundy. Když časovač vyprší, zavolá funkci `announce_timer` a předá obsah tohoto seznamu jako parametry - první položka v seznamu se předá jako parametr `minutes` a druhá položka jako parametr `seconds`.
+    Tato funkce přijímá celkový počet sekund časovače předaný v příkazu a převádí jej na minuty a sekundy. Poté vytvoří a spustí objekt časovače s celkovým počtem sekund a předá mu `announce_timer` funkci a seznam obsahující minuty a sekundy. Po uplynutí času zavolá funkci `announce_timer` a předá obsah tohoto seznamu jako parametry – první položka seznamu se tedy předá jako `minutes` parametr a druhá položka jako `seconds` parametr.
 
-1. Na konec funkce `create_timer` přidejte kód, který sestaví zprávu, která bude uživateli oznámena, že časovač začíná:
+1. Na konec `create_timer` funkce přidejte kód, který sestaví zprávu pro uživatele oznamující spuštění časovače:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Text, který se vrátí z volání převodu řeči na text, musí být odeslán 
     say(announcement)
     ```
 
-    Opět zahrnuje pouze jednotky času, které mají hodnotu. Tato věta je poté odeslána do funkce `say`.
+    I zde je zahrnuta pouze časová jednotka s nenulovou hodnotou. Tato věta se pak předá `say` funkci.
 
-1. Na konec funkce `process_text` přidejte následující kód, který získá čas pro časovač z textu a poté vytvoří časovač:
+1. Na konec `process_text` funkce přidejte následující kód, který získá z textu čas pro časovač a poté časovač vytvoří:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ Text, který se vrátí z volání převodu řeči na text, musí být odeslán 
         create_timer(seconds)
     ```
 
-    Časovač se vytvoří pouze tehdy, pokud je počet sekund větší než 0.
+    Časovač se vytvoří pouze tehdy, když je počet sekund větší než 0.
 
-1. Spusťte aplikaci a ujistěte se, že funkce aplikace také běží. Nastavte několik časovačů a výstup ukáže, že časovač byl nastaven, a poté ukáže, kdy vyprší:
+1. Spusťte aplikaci a ověřte, že běží také aplikace funkce. Nastavte několik časovačů. Ve výstupu se zobrazí nastavení časovače a poté jeho uplynutí:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Text, který se vrátí z volání převodu řeči na text, musí být odeslán 
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Tento kód najdete ve složce [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) nebo [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Tento kód najdete ve složce [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) nebo [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) složce.
 
-😀 Váš program pro časovač byl úspěšný!
+😀 Program časovače funguje správně!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

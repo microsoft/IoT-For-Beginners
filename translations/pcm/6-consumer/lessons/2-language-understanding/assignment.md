@@ -1,21 +1,21 @@
-# Cancel di timer
+# Cancel timer
 
-## Instructions
+## Wetin to do
 
-For dis lesson wey you don dey do, you don train model wey sabi how to set timer. Another beta feature na how to cancel timer - maybe di bread don ready and you fit commot am from oven before di timer finish.
+So far for dis lesson, you don train one model make e sabi how to set timer. Another useful feature na to cancel timer - maybe your bread don ready and you fit comot am from oven before timer finish.
 
-Add new intent for your LUIS app to cancel di timer. E no go need any entities, but e go need some example sentences. Handle am for your serverless code if e be di top intent, log say di intent don dey recognized and return correct response.
+Add one new intent to your LUIS app to cancel timer. E no go need any entities, but e go need some example sentences. Handle dis for your serverless code if na the top intent, log say the intent don recognize and return one correct response.
 
-## Rubric
+## Marking guide
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Okay | Need improvement |
 | -------- | --------- | -------- | ----------------- |
-| Add di cancel timer intent to di LUIS app | Fit add di intent and train di model well | Fit add di intent but no fit train di model | No fit add di intent and train di model |
-| Handle di intent for di serverless app | Fit detect di intent as di top intent and log am | Fit detect di intent as di top intent | No fit detect di intent as di top intent |
+| Add the cancel timer intent to the LUIS app | E fit add the intent and train the model | E fit add the intent but no fit train the model | E no fit add the intent and train the model  |
+| Handle the intent for the serverless app | E fit detect the intent as the top intent and log am | E fit detect the intent as the top intent | E no fit detect the intent as the top intent |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

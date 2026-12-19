@@ -1,36 +1,36 @@
-# Vezéreld az éjszakai fényedet az interneten keresztül - Virtuális IoT eszköz és Raspberry Pi
+# Az éjjeli fény interneten keresztüli vezérlése – virtuális IoT-hardver és Raspberry Pi
 
-A lecke ezen részében telemetriát fogsz küldeni a fényerősségi szintekről a Raspberry Pi vagy virtuális IoT eszközödről egy MQTT brokerhez.
+A lecke ezen részében fényerősség-adatokat küldesz telemetriaként a Raspberry Pi-edről vagy virtuális IoT-eszközödről egy MQTT-közvetítőnek.
 
-## Telemetria küldése
+## Telemetria közzététele
 
-A következő lépés egy JSON dokumentum létrehozása telemetriával, majd annak elküldése az MQTT brokerhez.
+A következő lépés egy JSON-dokumentum létrehozása a telemetriai adatokkal, majd annak elküldése az MQTT-közvetítőnek.
 
 ### Feladat
 
-Telemetria küldése az MQTT brokerhez.
+Telemetria közzététele az MQTT-közvetítőnek.
 
-1. Nyisd meg az éjszakai fény projektet a VS Code-ban.
+1. Nyisd meg az éjjeli fény projektjét a VS Code-ban.
 
-1. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy a terminálban a virtuális környezet fut. Ha Raspberry Pi-t használsz, akkor nem fogsz virtuális környezetet használni.
+1. Ha virtuális IoT-eszközt használsz, győződj meg róla, hogy a terminálban fut a virtuális környezet. Ha Raspberry Pi-t használsz, nem fogsz virtuális környezetet használni.
 
-1. Add hozzá a következő importot az `app.py` fájl tetejéhez:
+1. Add hozzá a következő importálást a `app.py` fájl elejéhez:
 
     ```python
     import json
     ```
 
-    A `json` könyvtárat arra használjuk, hogy a telemetriát JSON dokumentummá kódoljuk.
+    A `json` könyvtár a telemetria JSON-dokumentummá kódolására szolgál.
 
-1. Add hozzá a következőt a `client_name` deklaráció után:
+1. Add hozzá a következőt az `client_name` deklaráció után:
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    A `client_telemetry_topic` az az MQTT téma, amelyre az eszköz a fényerősségi szinteket fogja publikálni.
+    A `client_telemetry_topic` az az MQTT-téma, amelyre az eszköz közzéteszi a fényerősség értékeit.
 
-1. Cseréld le a fájl végén található `while True:` ciklus tartalmát a következőre:
+1. Cseréld le a `while True:` fájl végén található ciklus tartalmát a következőre:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Telemetria küldése az MQTT brokerhez.
         time.sleep(5)
     ```
 
-    Ez a kód becsomagolja a fényerősségi szintet egy JSON dokumentumba, majd elküldi az MQTT brokerhez. Ezután szünetet tart, hogy csökkentse az üzenetek küldésének gyakoriságát.
+    Ez a kód JSON-dokumentumba csomagolja a fényerősség értékét, és közzéteszi az MQTT-közvetítőn. Ezután várakozik, hogy ritkábban küldjön üzeneteket.
 
-1. Futtasd a kódot ugyanúgy, ahogy a feladat előző részében futtattad. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy a CounterFit alkalmazás fut, és a fényérzékelő és LED a megfelelő lábakon lett létrehozva.
+1. Futtasd a kódot ugyanúgy, ahogy a feladat előző részében futtattad. Ha virtuális IoT-eszközt használsz, győződj meg róla, hogy a CounterFit alkalmazás fut, és a fényérzékelő, valamint a LED a megfelelő pineken van létrehozva.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,11 +55,13 @@ Telemetria küldése az MQTT brokerhez.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Ezt a kódot megtalálhatod a [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) mappában vagy a [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) mappában.
+> 💁 Ezt a kódot a [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) mappában vagy a [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) mappában találod.
 
 😀 Sikeresen küldtél telemetriát az eszközödről.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

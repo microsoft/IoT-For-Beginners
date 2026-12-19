@@ -1,39 +1,39 @@
-# Visualize location data
+# Show location data
 
-![A sketchnote overview of this lesson](../../../../../translated_images/lesson-13.a259db1485021be7d7c72e90842fbe0ab977529e8684c179b5fb1ea75e92b3ef.pcm.jpg)
+![Sketch-note wey give overview of dis lesson](../../../../../translated_images/pcm/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click di image for bigger version.
+> Sketch-note na by [Nitya Narasimhan](https://github.com/nitya). Click di image make e big pass.
 
-Dis video dey show overview of Azure Maps wit IoT, one service wey we go talk about for dis lesson.
+Dis video dey give overview of Azure Maps with IoT, wey be service wey we go cover for dis lesson.
 
 [![Azure Maps - The Microsoft Azure Enterprise Location Platform](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Click di image above to watch di video
+> 🎥 Click di image wey dey up to watch di video
 
-## Pre-lecture quiz
+## Quiz before lesson
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Quiz before lesson](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Introduction
 
-For di last lesson, you don learn how to collect GPS data from your sensors and save am for di cloud inside storage container using serverless code. Now, you go learn how to show di points for Azure map. You go sabi how to create map for web page, learn about GeoJSON data format and how to use am plot all di GPS points wey you collect for your map.
+For di last lesson, you learn how to collect GPS data from your sensors and save am to cloud for storage container using serverless code. Now you go learn how to show dose points for Azure map. You go learn how to create map for web page, learn about di GeoJSON data format and how to use am plot all di GPS points wey you collect for your map.
 
-For dis lesson we go talk about:
+For dis lesson we go cover:
 
-* [Wetin be data visualization](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Map services](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Create Azure Maps resource](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Show map for web page](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Di GeoJSON format](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Plot GPS data for Map using GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Wetin data visualization mean](#what-is-data-visualization)
+* [Map services](#map-services)
+* [Create Azure Maps resource](#create-an-azure-maps-resource)
+* [Show map for web page](#show-a-map-on-a-web-page)
+* [Di GeoJSON format](#the-geojson-format)
+* [Plot GPS data for Map using GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Dis lesson go need small HTML and JavaScript. If you wan sabi more about web development using HTML and JavaScript, check [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Dis lesson go involve small HTML and JavaScript. If you wan learn more about web development using HTML and JavaScript, check out [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
 
-## Wetin be data visualization
+## Wetin data visualization mean
 
-Data visualization na di way wey people dey use show data so e go easy for humans to understand. E dey usually involve charts and graphs, but e fit be any way wey dem dey use pictures represent data to help humans understand di data well and make better decisions.
+Data visualization, as di name show, na to show data in ways wey go make am easier for people to understand. E dey usually connect with charts and graphs, but na any way to show data with pictures wey fit help people no only understand di data better, but also make decisions.
 
-Make we use one simple example - for di farm project, you collect soil moisture readings. Table of soil moisture data wey dem collect every hour for 1st June 2021 fit look like dis:
+Make we use simple example - for di farm project before, you collect soil moisture readings. Table wey show soil moisture data wey dem collect every hour on 1st June 2021 fit look like dis:
 
 | Date             | Reading |
 | ---------------- | ------: |
@@ -62,47 +62,47 @@ Make we use one simple example - for di farm project, you collect soil moisture 
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-As human, to understand dis data fit hard. E be like wall of numbers wey no get meaning. Di first step to visualize dis data na to plot am for line chart:
+As person, e fit hard to understand dis data. Na plenty numbers wey no get meaning. As first step to show dis data, we fit plot am for line chart:
 
-![A line chart of the above data](../../../../../translated_images/chart-soil-moisture.fd6d9d0cdc0b5f75e78038ecb8945dfc84b38851359de99d84b16e3336d6d7c2.pcm.png)
+![Line chart of di data wey dey up](../../../../../translated_images/pcm/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-We fit make am better by adding one line wey go show when di automated watering system turn on for soil moisture reading of 450:
+We fit make am better by adding line to show when di automatic watering system turn on as soil moisture reading reach 450:
 
-![A line chart of soil moisture with a line at 450](../../../../../translated_images/chart-soil-moisture-relay.fbb391236d34a64d0abf1df396e9197e0a24df14150620b9cc820a64a55c9326.pcm.png)
+![Line chart of soil moisture with line for 450](../../../../../translated_images/pcm/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Dis chart dey show quick quick wetin di soil moisture levels be, and di points wey di watering system turn on.
+Dis chart quick show not only wetin di soil moisture levels be, but also di points wey di watering system turn on.
 
-Charts no be di only way to visualize data. IoT devices wey dey track weather fit get web apps or mobile apps wey dey show weather conditions using symbols, like cloud symbol for cloudy days, rain cloud for rainy days and so on. Plenty ways dey to visualize data, some serious, some dey fun.
+Charts no be di only way to show data. IoT devices wey dey track weather fit get web apps or mobile apps wey dey show weather conditions with symbols, like cloud symbol for cloudy days, rain cloud for rainy days, and so on. Plenty different ways dey to show data; some serious, and some fun.
 
-✅ Think about di ways wey you don see data dey visualized. Which method clear pass and help you make decisions fast?
+✅ Think about ways wey you don see people show data. Which methods dey clearest and don help you make decisions quickest?
 
-Di best visualizations na di one wey dey help humans make decisions quick. For example, if you get wall of gauges wey dey show plenty readings from industrial machines, e go hard to process, but if you get flashing red light when something spoil, e go help human make decision. Sometimes di best visualization na flashing light!
+Di best ways to show data dey help people make decisions quickly. For example, e hard to understand wall full of gauges wey dey show all kinds of readings from industrial machines, but red light wey dey flash when something go wrong dey help person make decision. Sometimes, di best way to show am na with light wey dey flash!
 
-When you dey work with GPS data, di clearest visualization fit be to plot di data for map. Map wey dey show delivery trucks fit help workers for processing plant see when trucks go arrive. If di map dey show more than just pictures of trucks for their current locations, but dey give idea of wetin dey inside di truck, di workers for di plant fit plan well - if dem see refrigerated truck dey near, dem go sabi say make dem prepare space for fridge.
+When you dey work with GPS data, di clearest way to show am fit be to plot di data for map. For example, map wey show delivery trucks fit help workers for processing plant see when trucks go arrive. If di map no only show pictures of trucks for where dem dey now, but also give idea of wetin dey inside each truck, workers for di plant fit plan well - if dem see refrigerated truck wey dey near, dem go know say dem suppose prepare space for fridge.
 
 ## Map services
 
-To work with maps dey interesting, and plenty options dey like Bing Maps, Leaflet, Open Street Maps, and Google Maps. For dis lesson, you go learn about [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) and how e fit show your GPS data.
+Working with maps na interesting work, and plenty options dey, like Bing Maps, Leaflet, Open Street Maps, and Google Maps. For dis lesson, you go learn about [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) and how e fit show your GPS data.
 
-![The Azure Maps logo](../../../../../translated_images/azure-maps-logo.35d01dcfbd81fe6140e94257aaa1538f785a58c91576d14e0ebe7a2f6c694b99.pcm.png)
+![Azure Maps logo](../../../../../translated_images/pcm/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps na "collection of geospatial services and SDKs wey dey use fresh mapping data to provide geographic context to web and mobile applications." Developers dey get tools to create fine, interactive maps wey fit do things like recommend traffic routes, give info about traffic incidents, indoor navigation, search capabilities, elevation info, weather services and more.
+Azure Maps na “collection of geospatial services and SDKs wey dey use fresh mapping data to provide geographic context for web and mobile applications.” Developers get tools to create fine, interactive maps wey fit do things like suggest traffic routes, give information about traffic incidents, indoor navigation, search features, elevation information, weather services, and more.
 
 ✅ Try some [mapping code samples](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-You fit show di maps as blank canvas, tiles, satellite images, satellite images with roads on top, different types of grayscale maps, maps wey dey show elevation, night view maps, and high contrast map. You fit get real-time updates for your maps if you connect am with [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). You fit control di behavior and look of your maps by enabling controls wey go allow di map react to events like pinch, drag, and click. To control di look of your map, you fit add layers wey include bubbles, lines, polygons, heat maps, and more. Di style of map wey you go use depend on di SDK wey you choose.
+You fit show maps as empty canvas, tiles, satellite images, satellite images with roads on top, different kinds of grayscale maps, maps with shaded relief to show elevation, night-view maps, and high-contrast map. You fit get real-time updates for your maps by connecting dem with [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). You fit control how your maps dey work and look by turning on different controls wey go make di map respond to things like pinch, drag, and click. To control how your map look, you fit add layers wey get bubbles, lines, polygons, heat maps, and more. Di map style wey you choose go depend on your SDK.
 
-You fit access Azure Maps APIs by using di [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), di [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), or, if you dey build mobile app, di [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+You fit use Azure Maps APIs through its [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), its [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), or, if you dey build mobile app, its [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-For dis lesson, you go use di web SDK to draw map and show your sensor GPS location path.
+For dis lesson, you go use di web SDK draw map and show di path of your sensor’s GPS location.
 
 ## Create Azure Maps resource
 
-Di first step na to create Azure Maps account.
+Your first step na to create Azure Maps account.
 
 ### Task - create Azure Maps resource
 
-1. Run dis command for your Terminal or Command Prompt to create Azure Maps resource for your `gps-sensor` resource group:
+1. Run dis command from your Terminal or Command Prompt to create Azure Maps resource for your `gps-sensor` resource group:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,9 +111,9 @@ Di first step na to create Azure Maps account.
                            --sku S1
     ```
 
-    Dis go create Azure Maps resource wey dem call `gps-sensor`. Di tier wey dem dey use na `S1`, wey be paid tier wey get plenty features, but e get generous amount of free calls.
+    Dis one go create Azure Maps resource wey dem call `gps-sensor`. Di tier wey dem dey use na `S1`, na paid tier wey get plenty features, but e also include plenty calls wey you fit make free.
 
-    > 💁 To see di cost of using Azure Maps, check di [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 1. You go need API key for di maps resource. Use dis command to get di key:
 
@@ -127,11 +127,11 @@ Di first step na to create Azure Maps account.
 
 ## Show map for web page
 
-Now you fit take di next step wey be to show your map for web page. We go use just one `html` file for your small web app; remember say for production or team environment, your web app go get more moving parts!
+Now you fit take di next step, wey be to show your map for web page. We go use just one `html` file for your small web app; remember say for production or team environment, your web app most likely go get more moving parts!
 
 ### Task - show map for web page
 
-1. Create file wey dem call index.html for one folder for your local computer. Add HTML markup to hold map:
+1. Create file wey dem call index.html for any folder for your local computer. Add HTML markup wey go hold a map:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Now you fit take di next step wey be to show your map for web page. We go use ju
     </html>
     ```
 
-    Di map go load for di `myMap` `div`. Small styles go allow am cover di width and height of di page.
+    Di map go load inside di `myMap` `div`. Some styles go make am cover di page width and height.
 
-    > 🎓 `div` na section of web page wey fit get name and style.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Under di opening `<head>` tag, add external style sheet to control di map display, and external script from di Web SDK to manage di behavior:
+1. Under di opening `<head>` tag, add external style sheet to control how di map dey show, and external script from di Web SDK to control how e dey work:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Dis style sheet get di settings for how di map go look, and di script file get code to load di map. To add dis code dey similar to how you dey include C++ header files or import Python modules.
+    Dis style sheet get di settings for how di map go look, and di script file get code wey go load di map. Adding dis code dey similar to including C++ header files or importing Python modules.
 
-1. Under di script, add script block to launch di map.
+1. Under dat script, add script block to start di map.
 
     ```javascript
     <script type='text/javascript'>
@@ -183,19 +183,19 @@ Now you fit take di next step wey be to show your map for web page. We go use ju
 
     Replace `<subscription_key>` with di API key for your Azure Maps account.
 
-    If you open your `index.html` page for web browser, you go see map wey don load, and e go dey focus for Seattle area.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/map-image.8fb2c53eb23ef39c1c0a4410a5282e879b3b452b707eb066ff04c5488d3d72b7.pcm.png)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/pcm/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Try di zoom and center parameters to change how your map go show. You fit add different coordinates wey match your data latitude and longitude to re-center di map.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Better way to work with web apps locally na to install [http-server](https://www.npmjs.com/package/http-server). You go need [node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) installed before you fit use dis tool. Once you don install di tools, you fit go di location of your `index.html` file and type `http-server`. Di web app go open for local webserver [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Better way to work with web apps locally na to install [http-server](https://www.npmjs.com/package/http-server). You go need [node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) installed before you use dis tool. Once you don install dose tools, you fit go to di place wey your `index.html` file dey and type `http-server`. Di web app go open for local webserver [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## Di GeoJSON format
 
-Now wey you don set your web app wey dey show map, you need to collect GPS data from your storage account and show am for layer of markers on top di map. Before we do dat, make we look di [GeoJSON](https://wikipedia.org/wiki/GeoJSON) format wey Azure Maps dey need.
+Now wey your web app dey ready and di map dey show, you need to collect GPS data from your storage account and show am as marker layer on top di map. Before we do dat, make we look di [GeoJSON](https://wikipedia.org/wiki/GeoJSON) format wey Azure Maps need.
 
-[GeoJSON](https://geojson.org/) na open standard JSON specification wey get special formatting wey dey handle geographic-specific data. You fit learn about am by testing sample data using [geojson.io](https://geojson.io), wey also dey useful to debug GeoJSON files.
+[GeoJSON](https://geojson.org/) na open standard JSON specification with special formatting wey dem design to handle geographic-specific data. You fit learn about am by testing sample data with [geojson.io](https://geojson.io), wey also be useful tool to debug GeoJSON files.
 
 Sample GeoJSON data dey look like dis:
 
@@ -217,22 +217,23 @@ Sample GeoJSON data dey look like dis:
 }
 ```
 
-Di important part na how di data dey nested as `Feature` inside `FeatureCollection`. Inside dat object, you go see `geometry` wey get `coordinates` wey dey show latitude and longitude.
+Wetin dey especially interesting na how di data dey nested as a `Feature` inside a `FeatureCollection`. Inside dat object you fit find `geometry` with di `coordinates` showing latitude and longitude.
 
-✅ When you dey build your geoJSON, make sure say you check di order of `latitude` and `longitude` for di object, or your points no go show for where dem suppose dey! GeoJSON dey expect data for di order `lon,lat` for points, no be `lat,lon`.
-`Geometry` fit get different kain types, like one single point or polygon. For dis example, e be point wey get two coordinates wey dem don specify, longitude and latitude.
+✅ When you dey build your geoJSON, pay attention to di order of `latitude` and `longitude` inside di object, or your points no go show for di correct places! GeoJSON expect point data to follow dis order `lon,lat` for points, no be `lat,lon`.
 
-✅ Azure Maps dey support standard GeoJSON plus some [better features](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) wey include ability to draw circles and other geometries.
+`Geometry` fit get different types, like one point or polygon. For dis example, na point with two coordinates wey dem specify: longitude and latitude.
+
+✅ Azure Maps dey support standard GeoJSON plus some [extra features](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) including di ability to draw circles and other shapes.
 
 ## Plot GPS data for Map using GeoJSON
 
-Now you don ready to use data wey dey inside the storage wey you build for the last lesson. Make I remind you, e dey store as plenty files for blob storage so you go need collect the files and arrange am so say Azure Maps fit use the data.
+Now you don ready to use data from di storage wey you build for di previous lesson. As reminder, dem store am as several files for blob storage, so you go need to collect di files and parse dem so Azure Maps fit use di data.
 
-### Task - configure storage make e fit dey accessed from web page
+### Task - set up storage make web page fit access am
 
-If you try call your storage to collect the data, you fit surprise say error go dey show for your browser console. Na because you need set permission for [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) for dis storage so say external web apps fit read the data.
+If yu call your storage make e fetch data, e fit surprise yu wen yu see errors for your browser console. Na so because yu need set permission for [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) for dis storage make external web apps fit read im data.
 
-> 🎓 CORS mean "Cross-Origin Resource Sharing" and e dey usually need make you set am for Azure for security reasons. E dey stop sites wey you no expect from accessing your data.
+> 🎓 CORS mean "Cross-Origin Resource Sharing" and most times, yu need set am by yourself for Azure for security. E dey stop sites wey yu no expect from accessing your data.
 
 1. Run dis command to enable CORS:
 
@@ -244,13 +245,13 @@ If you try call your storage to collect the data, you fit surprise say error go 
                         --account-key <key1>
     ```
 
-    Change `<storage_name>` to the name of your storage account. Change `<key1>` to the account key for your storage account.
+    Replace `<storage_name>` with the name of your storage account. Replace `<key1>` with the account key for your storage account.
 
-    Dis command go allow any website (the wildcard `*` mean any) to make *GET* request, wey be say collect data, from your storage account. The `--services b` mean make e only apply dis setting for blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Task - load the GPS data from storage
+### Task - load GPS data from storage
 
-1. Change the whole content of the `init` function with dis code:
+1. Replace all the content inside the `init` function with dis code:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,15 +282,15 @@ If you try call your storage to collect the data, you fit surprise say error go 
     })
     ```
 
-    Change `<storage_name>` to the name of your storage account. Change `<subscription_key>` to the API key for your Azure Maps account.
+    Replace `<storage_name>` with the name of your storage account. Replace `<subscription_key>` with the API key for your Azure Maps account.
 
-    Plenty things dey happen for here. First, the code dey collect your GPS data from your blob container using one URL endpoint wey dem build with your storage account name. Dis URL dey collect from `gps-data`, wey show say the resource type na container (`restype=container`), and e dey list information about all the blobs. Dis list no go return the blobs themselves, but e go return URL for each blob wey fit dey used to load the blob data.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 You fit put dis URL for your browser to see details of all the blobs wey dey your container. Each item go get `Url` property wey you fit also load for your browser to see the content of the blob.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Dis code go then load each blob, dey call one `loadJSON` function, wey you go create next. E go then create the map control, and add code to the `ready` event. Dis event dey called when the map don show for the web page.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    The ready event go create one Azure Maps data source - one container wey get GeoJSON data wey dem go later put data inside. Dis data source go then dey used to create one bubble layer - wey be set of circles for the map wey dey center for each point for the GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
 1. Add the `loadJSON` function to your script block, under the `init` function:
 
@@ -314,31 +315,31 @@ If you try call your storage to collect the data, you fit surprise say error go 
     }    
     ```
 
-    Dis function dey called by the fetch routine to arrange the JSON data and change am so say e fit dey read as longitude and latitude coordinates as geoJSON.
-    Once dem don arrange am, the data go dey set as part of geoJSON `Feature`. The map go dey initialized and small bubbles go show for the path wey your data dey plot:
+    Na this function the fetch routine dey call to go through the JSON data and convert am so e fit read the longitude and latitude coordinates as geoJSON.
+    After e don parse am, dem set the data as part of one geoJSON `Feature`. The map go start, and small bubbles go show along the path wey your data dey plot:
 
-1. Load the HTML page for your browser. E go load the map, then e go load all the GPS data from storage and plot am for the map.
+1. Open the HTML page for your browser. E go load the map, then load all the GPS data from storage and plot am for the map.
 
-    ![A map of Saint Edward State Park near Seattle, with circles showing a path around the edge of the park](../../../../../translated_images/map-path.896832e72dc696ffe20650e4051027d4855442d955f93fdbb80bb417ca8a406f.pcm.png)
+    ![Map of Saint Edward State Park near Seattle, with circles wey dey show one path around the edge of the park](../../../../../translated_images/pcm/map-path.896832e72dc696ff.webp)
 
-> 💁 You fit find dis code for the [code](../../../../../3-transport/lessons/3-visualize-location-data/code) folder.
+> 💁 You fit find this code inside the [code](../../../../../3-transport/lessons/3-visualize-location-data/code) folder.
 
 ---
 
 ## 🚀 Challenge
 
-E sweet to fit show static data for map as markers. You fit try improve dis web app to add animation and show the path of the markers over time, using the timestamped json files? Here be [some samples](https://azuremapscodesamples.azurewebsites.net/) of how to use animation inside maps.
+E good say person fit show static data for map as markers. You fit improve this web app make e add animation and show how the markers dey move over time, using the timestamped json files? Here get [some samples](https://azuremapscodesamples.azurewebsites.net/) wey show how to use animation inside maps.
 
-## Post-lecture quiz
+## Quiz after lecture
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Quiz after lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Review & Self Study
+## Review and Self Study
 
-Azure Maps dey very useful for working with IoT devices.
+Azure Maps dey especially useful for working with IoT devices.
 
-* Check some of the uses for the [Azure Maps documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Learn more about map making and waypoints with the [create your first route finding app with Azure Maps self-guided learning module on Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Research some of the ways dem dey use am for the [Azure Maps documentation for Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Improve wetin you sabi about making maps and waypoints with the [create your first route finding app with Azure Maps self-guided learning module for Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Assignment
 
@@ -347,6 +348,6 @@ Azure Maps dey very useful for working with IoT devices.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am correct, abeg sabi say AI translet fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make professional human translet am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

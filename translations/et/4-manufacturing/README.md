@@ -1,29 +1,31 @@
-# Tootmine ja töötlemine – IoT kasutamine toidu töötlemise parandamiseks
+# Tootmine ja töötlemine – IoT kasutamine toidu töötlemise täiustamiseks
 
-Kui toit jõuab keskusesse või töötlemistehasesse, ei saadeta seda alati otse supermarketitesse. Sageli läbib toit mitmeid töötlemisetappe, näiteks kvaliteedi järgi sorteerimist. See oli varem käsitsi tehtav protsess – see algas põllul, kus korjajad valisid ainult küpsed viljad, ja tehases liikusid viljad konveierilindil, kus töötajad eemaldasid käsitsi muljutud või riknenud viljad. Kuna olen ise kooliajal suvetööna maasikaid korjanud ja sorteerinud, võin kinnitada, et see pole just meeldiv töö.
+Kui toit jõuab keskusesse või töötlemistehasesse, ei saadeta seda alati lihtsalt supermarketitesse. Sageli läbib toit mitu töötlemisetappi, näiteks sorteeritakse kvaliteedi järgi. Varem tehti seda käsitsi: põllul korjasid korjajad ainult küpseid vilju, seejärel liikusid viljad tehases konveierilindil ja töötajad eemaldasid käsitsi kõik muljutud või riknenud viljad. Olen ise koolivaheaegadel suvetööna maasikaid korjanud ja sorteerinud ning võin kinnitada, et see pole just meeldiv töö.
 
-Kaasaegsemad süsteemid kasutavad sorteerimiseks IoT-d. Ühed varasemad seadmed, nagu [Weco](https://wecotek.com) sorteerijad, kasutavad optilisi sensoreid, et tuvastada toodangu kvaliteeti, näiteks roheliste tomatite tagasilükkamiseks. Neid saab kasutada nii farmides saagikoristuse ajal kui ka töötlemistehastes.
+Nüüdisaegsemates lahendustes kasutatakse sorteerimiseks IoT-d. Mõned kõige varasemad seadmed, näiteks ettevõtte [Weco](https://wecotek.com) sorteerijad, kasutavad saagi kvaliteedi tuvastamiseks optilisi andureid ja praagivad näiteks rohelised tomatid välja. Neid saab kasutada nii põllul kombainides kui ka töötlemistehastes.
 
-Kuna tehisintellekt (AI) ja masinõpe (ML) arenevad, muutuvad need masinad veelgi arenenumaks, kasutades ML-mudeleid, mis on treenitud eristama vilju ja võõrkehi, nagu kivid, mustus või putukad. Neid mudeleid saab treenida ka viljade kvaliteedi tuvastamiseks, mitte ainult muljutud viljade, vaid ka haiguste või muude saagiprobleemide varajaseks avastamiseks.
+Tehisintellekti (AI) ja masinõppe (ML)arenedes muutuvad need masinad üha keerukamaks ning kasutavad masinõppemudeleid, mida on treenitud eristama vilju võõrkehadest, näiteks kividest, mullast või putukatest. Neid mudeleid saab treenida ka viljade kvaliteeti tuvastama: mitte ainult muljutud vilju, vaid ka haigusi või muid saagiprobleeme varases staadiumis.
 
-> 🎓 Termin *ML mudel* viitab masinõppe tarkvara treenimise tulemile andmekogumi põhjal. Näiteks saab treenida ML-mudelit eristama küpseid ja tooreid tomateid ning seejärel kasutada mudelit uute piltide analüüsimiseks, et näha, kas tomatid on küpsed või mitte.
+> 🎓 Mõiste *ML-mudel* tähistab masinõppetarkvara andmestikul treenimise tulemust. Näiteks saab ML-mudelit treenida eristama küpseid ja tooreid tomateid ning seejärel kasutada mudelit uutel piltidel, et kontrollida, kas tomatid on küpsed.
 
-Nendes 4 õppetunnis õpid, kuidas treenida pildipõhiseid AI-mudeleid viljade kvaliteedi tuvastamiseks, kuidas neid IoT-seadmes kasutada ja kuidas neid käitada lokaalselt – see tähendab IoT-seadmes, mitte pilves.
+Nendes neljas õppetunnis õpid treenima piltidel põhinevaid tehisintellekti mudeleid viljade kvaliteedi tuvastamiseks, kasutama neid IoT-seadmes ning käivitama neid servseadmes – see tähendab IoT-seadmes, mitte pilves.
 
-> 💁 Nendes õppetundides kasutatakse mõningaid pilveressursse. Kui sa ei lõpeta kõiki selle projekti õppetunde, veendu, et [koristad oma projekti](../clean-up.md).
+> 💁 Nendes õppetundides kasutatakse mõningaid pilveressursse. Kui sa ei läbi kõiki selle projekti õppetunde, siis veendu, et [puhastad oma projekti](../clean-up.md).
 
 ## Teemad
 
-1. [Treeni viljade kvaliteedi tuvastajat](./lessons/1-train-fruit-detector/README.md)
-1. [Kontrolli viljade kvaliteeti IoT-seadmest](./lessons/2-check-fruit-from-device/README.md)
-1. [Käivita viljade tuvastaja lokaalselt](./lessons/3-run-fruit-detector-edge/README.md)
-1. [Käivita viljade kvaliteedi tuvastamine sensorilt](./lessons/4-trigger-fruit-detector/README.md)
+1. [Treenige viljade kvaliteedi tuvastajat](./lessons/1-train-fruit-detector/README.md)
+1. [Kontrollige viljade kvaliteeti IoT-seadmega](./lessons/2-check-fruit-from-device/README.md)
+1. [Käivitage viljade tuvastaja servseadmes](./lessons/3-run-fruit-detector-edge/README.md)
+1. [Käivitage viljade kvaliteedi tuvastamine anduri abil](./lessons/4-trigger-fruit-detector/README.md)
 
 ## Autorid
 
-Kõik õppetunnid on kirjutatud ♥️ poolt [Jen Fox](https://github.com/jenfoxbot) ja [Jim Bennett](https://GitHub.com/JimBobBennett)
+Kõik õppetunnid on armastusega kirjutanud [Jen Fox](https://github.com/jenfoxbot) ja [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

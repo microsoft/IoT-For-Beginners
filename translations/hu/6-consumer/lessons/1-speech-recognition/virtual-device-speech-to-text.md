@@ -1,35 +1,35 @@
-# Beszéd szöveggé alakítása - Virtuális IoT eszköz
+# Beszédből szöveg – virtuális IoT-eszköz
 
-Ebben a leckében kódot fogsz írni, amely a mikrofonod által rögzített beszédet szöveggé alakítja a beszédfelismerő szolgáltatás segítségével.
+A lecke ezen részében olyan kódot írsz, amely a mikrofonoddal rögzített beszédet szöveggé alakítja a beszédszolgáltatás segítségével.
 
-## Beszéd szöveggé alakítása
+## Beszéd átalakítása szöveggé
 
-Windows, Linux és macOS rendszereken a beszédfelismerő szolgáltatások Python SDK-ja használható arra, hogy a mikrofonodat figyelje, és az észlelt beszédet szöveggé alakítsa. Folyamatosan figyeli az audio szinteket, és akkor küldi el a beszédet szöveggé alakításra, amikor az audio szint csökken, például egy beszédblokk végén.
+Windows, Linux és macOS rendszeren a Speech Services Python SDK-val figyelheted a mikrofonodat, és az észlelt beszédet szöveggé alakíthatod. A rendszer folyamatosan figyel, észleli a hangerő szintjét, majd akkor küldi el a beszédet szöveggé alakításra, amikor a hangerő lecsökken, például egy beszédblokk végén.
 
-### Feladat - beszéd szöveggé alakítása
+### Feladat – beszéd átalakítása szöveggé
 
-1. Hozz létre egy új Python alkalmazást a számítógépeden egy `smart-timer` nevű mappában, amely egyetlen `app.py` fájlt és egy Python virtuális környezetet tartalmaz.
+1. Hozz létre egy új Python-alkalmazást a számítógépeden egy `smart-timer` nevű mappában, egyetlen `app.py` nevű fájllal és egy Python virtuális környezettel.
 
-1. Telepítsd a beszédfelismerő szolgáltatásokhoz szükséges Pip csomagot. Győződj meg róla, hogy ezt egy olyan terminálból telepíted, amelyben a virtuális környezet aktiválva van.
+1. Telepítsd a Speech Services Pip-csomagját. Ügyelj arra, hogy a telepítést olyan terminálból végezd, amelyben aktiváltad a virtuális környezetet.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Ha a következő hibát kapod:
+    > ⚠️ Ha a következő hibaüzenetet kapod:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Frissítened kell a Pip-et. Ezt az alábbi parancs segítségével teheted meg, majd próbáld meg újra telepíteni a csomagot:
+    > Frissítened kell a Pipet. Futtasd a következő parancsot, majd próbáld meg újra telepíteni a csomagot.
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Add hozzá a következő importokat az `app.py` fájlhoz:
+1. Add hozzá a következő importokat a `app.py` fájlhoz:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Windows, Linux és macOS rendszereken a beszédfelismerő szolgáltatások Pytho
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Ezek olyan osztályokat importálnak, amelyek a beszédfelismeréshez szükségesek.
+    Ezekkel importálhatók a beszédfelismeréshez használt osztályok.
 
-1. Add hozzá a következő kódot a konfiguráció deklarálásához:
+1. Add hozzá a következő kódot néhány beállítás megadásához:
 
     ```python
     speech_api_key = '<key>'
@@ -51,11 +51,11 @@ Windows, Linux és macOS rendszereken a beszédfelismerő szolgáltatások Pytho
                                      speech_recognition_language=language)
     ```
 
-    Cseréld ki a `<key>` helyére a beszédfelismerő szolgáltatás API kulcsát. Cseréld ki a `<location>` helyére azt a helyet, amelyet a beszédfelismerő szolgáltatás erőforrás létrehozásakor használtál.
+    Cseréld le a `<key>` részt a beszédszolgáltatásod API-kulcsára. Cseréld le a `<location>` részt arra a helyre, amelyet a beszédszolgáltatás-erőforrás létrehozásakor használtál.
 
-    Cseréld ki a `<language>` helyére azt a nyelvi helyet, amelyen beszélni fogsz, például `en-GB` angolhoz vagy `zn-HK` kantonihoz. A támogatott nyelvek és nyelvi helyek listáját megtalálhatod a [Microsoft dokumentációjában a nyelv- és hangtámogatásról](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Ez a konfiguráció egy `SpeechConfig` objektumot hoz létre, amelyet a beszédfelismerő szolgáltatások konfigurálására használnak.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
 1. Add hozzá a következő kódot egy beszédfelismerő létrehozásához:
 
@@ -63,7 +63,7 @@ Windows, Linux és macOS rendszereken a beszédfelismerő szolgáltatások Pytho
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. A beszédfelismerő egy háttérszálon fut, amely figyeli az audio jeleket, és az észlelt beszédet szöveggé alakítja. A szöveget egy visszahívási funkcióval érheted el - egy olyan funkcióval, amelyet definiálsz és átadsz a felismerőnek. Minden alkalommal, amikor beszédet észlel, a visszahívás meghívásra kerül. Add hozzá a következő kódot egy visszahívás definiálásához, és add át ezt a visszahívást a felismerőnek, valamint definiálj egy funkciót a szöveg feldolgozására, amely kiírja azt a konzolra:
+1. A beszédfelismerő egy háttérszálon fut, figyeli a hangot, és a benne hallható beszédet szöveggé alakítja. A szöveget egy visszahívási függvény segítségével kérheted le: ezt a függvényt te határozod meg, és átadod a felismerőnek. A visszahívás minden alkalommal lefut, amikor a rendszer beszédet észlel. Add hozzá a következő kódot a visszahívás meghatározásához és a felismerőnek való átadásához, valamint egy függvény létrehozásához, amely feldolgozza a szöveget, és kiírja a konzolra:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Windows, Linux és macOS rendszereken a beszédfelismerő szolgáltatások Pytho
     recognizer.recognized.connect(recognized)
     ```
 
-1. A felismerő csak akkor kezd el figyelni, amikor kifejezetten elindítod. Add hozzá a következő kódot a felismerés elindításához. Ez a háttérben fut, így az alkalmazásodnak egy végtelen ciklust is tartalmaznia kell, amely alvó állapotban tartja az alkalmazást.
+1. A felismerő csak akkor kezd figyelni, ha ezt kifejezetten elindítod. Add hozzá a következő kódot a felismerés elindításához. Ez a háttérben fut, ezért az alkalmazás futva tartásához egy végtelen ciklusra is szükséged lesz, amely várakozik.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Windows, Linux és macOS rendszereken a beszédfelismerő szolgáltatások Pytho
         time.sleep(1)
     ```
 
-1. Futtasd az alkalmazást. Beszélj a mikrofonba, és az audio szöveggé alakítva megjelenik a konzolon.
+1. Futtasd ezt az alkalmazást. Beszélj a mikrofonodba, és a szöveggé alakított hang a konzolra íródik ki.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Windows, Linux és macOS rendszereken a beszédfelismerő szolgáltatások Pytho
     Welcome to IoT for beginners.
     ```
 
-    Próbálj ki különböző típusú mondatokat, valamint olyan mondatokat, amelyekben azonos hangzású, de eltérő jelentésű szavak szerepelnek. Például, ha angolul beszélsz, mondj olyat, hogy "I want to buy two bananas and an apple too", és figyeld meg, hogyan használja a megfelelő "to", "two" és "too" szavakat a szó kontextusa alapján, nem csak a hangzása alapján.
+    Próbálj ki különböző típusú mondatokat, köztük olyanokat is, amelyekben a szavak hangzása azonos, de a jelentésük eltér. Ha például angolul beszélsz, mondd ezt: 'I want to buy two bananas and an apple too', és figyeld meg, hogyan választja ki a szövegkörnyezet alapján a megfelelő to, two és too alakot, nem csupán a hangzásuk alapján.
 
-> 💁 Ezt a kódot megtalálhatod a [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) mappában.
+> 💁 Ezt a kódot megtalálod a [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) mappában.
 
-😀 A beszéd szöveggé alakító programod sikeres volt!
+😀 Sikeresen elkészítetted a beszédet szöveggé alakító programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# 인터넷을 통해 야간 조명 제어하기 - 가상 IoT 하드웨어 및 Raspberry Pi
+# 인터넷으로 야간 조명 제어하기 - 가상 IoT 하드웨어 및 Raspberry Pi
 
-IoT 장치는 *test.mosquitto.org* 와 통신하도록 MQTT를 사용해 조도 센서 값을 원격 측정 데이터로 보내고 LED를 제어하는 명령을 받아야 합니다.
+IoT 장치는 다음과 통신하도록 코딩해야 합니다 *test.mosquitto.org* MQTT를 사용해 조도 센서 측정값을 원격 분석 데이터로 보내고, LED를 제어하는 명령을 받아야 합니다.
 
-이 수업의 이 부분에서는 Raspberry Pi 또는 가상 IoT 장치를 MQTT 브로커에 연결합니다.
+이 단원에서는 Raspberry Pi 또는 가상 IoT 장치를 MQTT 브로커에 연결합니다.
 
 ## MQTT 클라이언트 패키지 설치
 
-MQTT 브로커와 통신하려면 Pi에 MQTT 라이브러리 pip 패키지를 설치하거나, 가상 장치를 사용하는 경우 가상 환경에 설치해야 합니다.
+MQTT 브로커와 통신하려면 Pi에, 또는 가상 장치를 사용하는 경우 가상 환경에 MQTT 라이브러리 pip 패키지를 설치해야 합니다.
 
 ### 작업
 
@@ -16,7 +16,7 @@ pip 패키지 설치
 
 1. 가상 IoT 장치를 사용하는 경우 터미널에서 가상 환경이 실행 중인지 확인합니다. Raspberry Pi를 사용하는 경우에는 가상 환경을 사용하지 않습니다.
 
-1. 다음 명령을 실행하여 MQTT pip 패키지를 설치합니다:
+1. 다음 명령을 실행해 MQTT pip 패키지를 설치합니다:
 
     ```sh
     pip3 install "paho-mqtt>=2.1,<3"
@@ -38,7 +38,7 @@ pip 패키지 설치
 
     이 `paho.mqtt.client` 라이브러리를 사용하면 앱이 MQTT를 통해 통신할 수 있습니다.
 
-1. 조도 센서와 LED의 정의 다음에 다음 코드를 추가합니다:
+1. 조도 센서 및 LED 정의 다음에 아래 코드를 추가합니다:
 
     ```python
     id = '<ID>'
@@ -46,13 +46,13 @@ pip 패키지 설치
     client_name = id + 'nightlight_client'
     ```
 
-    다음 `<ID>` 를 이 장치 클라이언트의 이름으로 사용할 고유 ID로 바꾸고, 이후 이 장치가 게시하고 구독하는 토픽에도 사용합니다. *test.mosquitto.org* 브로커는 공개되어 있으며, 이 과제를 진행하는 다른 학생을 포함해 많은 사람이 사용합니다. 고유한 MQTT 클라이언트 이름과 토픽 이름을 사용하면 다른 사람의 코드와 충돌하지 않습니다. 또한 이 과제의 뒷부분에서 서버 코드를 작성할 때도 이 ID가 필요합니다.
+    다음의 `<ID>` 을 이 장치 클라이언트의 이름으로 사용할 고유 ID로 바꾸고, 나중에 이 장치가 게시하고 구독하는 토픽에도 사용합니다. test.mosquitto.org *test.mosquitto.org* 브로커는 공개되어 있으며 이 과제를 수행 중인 다른 학생을 비롯해 많은 사람이 사용합니다. 고유한 MQTT 클라이언트 이름과 토픽 이름을 사용하면 다른 사람의 코드와 충돌하지 않습니다. 이 과제의 뒷부분에서 서버 코드를 작성할 때도 이 ID가 필요합니다.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. 이 새 코드 아래에 다음 코드를 추가하여 MQTT 클라이언트 객체를 만들고 MQTT 브로커에 연결합니다:
+1. 새 코드 아래에 다음 코드를 추가해 MQTT 클라이언트 객체를 만들고 MQTT 브로커에 연결합니다:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ pip 패키지 설치
     print("MQTT connected!")
     ```
 
-    이 코드는 Paho의 버전 2 콜백 API를 사용해 클라이언트 객체를 생성하며, `client_id` 을 고유한 클라이언트 이름으로 설정합니다. 공개 MQTT 브로커에 연결하고, 구독 중인 토픽의 메시지를 수신 대기하는 처리 루프를 백그라운드 스레드에서 시작합니다. Paho 2를 사용하려면 Python 3.7 이상이 필요하므로 현재 지원되는 Python 버전을 사용하세요.
+    이 코드는 Paho의 버전 2 콜백 API를 사용해 클라이언트 객체를 만들고, `client_id` 을 고유한 클라이언트 이름으로 설정합니다. 공개 MQTT 브로커에 연결하고 백그라운드 스레드에서 처리 루프를 시작해 구독 중인 토픽의 메시지를 수신합니다. Paho 2를 사용하려면 Python 3.7 이상이 필요합니다. 현재 지원되는 Python 버전을 사용하세요.
 
-1. 과제의 이전 부분에서 코드를 실행한 것과 같은 방식으로 코드를 실행합니다. 가상 IoT 장치를 사용하는 경우 CounterFit 앱이 실행 중이고 조도 센서와 LED가 올바른 핀에 생성되었는지 확인하세요.
+1. 과제의 이전 부분에서 실행했던 것과 같은 방식으로 코드를 실행합니다. 가상 IoT 장치를 사용하는 경우 CounterFit 앱이 실행 중이고 조도 센서와 LED가 올바른 핀에 생성되어 있는지 확인합니다.
 
     ```output
     (.venv) ➜  nightlight python app.py 

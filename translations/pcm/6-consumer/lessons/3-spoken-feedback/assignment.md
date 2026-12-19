@@ -1,19 +1,19 @@
-# Cancel di timer
+# Cancel timer
 
 ## Instructions
 
-For di assignment wey you do for di last lesson, you add cancel timer intent to LUIS. For dis assignment, you go need handle dis intent for di serverless code, send command to di IoT device, then cancel di timer.
+For assignment for di last lesson, you add cancel timer intent to LUIS. For dis assignment, you need handle dis intent for di serverless code, send command go di IoT device, then cancel di timer.
 
 ## Rubric
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Okay | Need Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Handle di intent for serverless code and send command | Fit handle di intent and send command to di device | Fit handle di intent but no fit send di command to di device | No fit handle di intent |
-| Cancel di timer for di device | Fit receive di command and cancel di timer | Fit receive di command but no fit cancel di timer | No fit receive di command |
+| Handle di intent for serverless code and send command | E fit handle di intent and send command go di device | E fit handle di intent but e no fit send di command go di device | E no fit handle di intent |
+| Cancel di timer for di device | E fit receive di command and cancel di timer | E fit receive di command but e no fit cancel di timer | E no fit receive di command |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

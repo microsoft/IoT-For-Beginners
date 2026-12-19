@@ -1,66 +1,66 @@
-# Kudhibiti relay - Vifaa vya IoT vya Kijumla
+# Dhibiti relay - Vifaa pepe vya IoT
 
-Katika sehemu hii ya somo, utaongeza relay kwenye kifaa chako cha IoT cha kijumla pamoja na sensa ya unyevu wa udongo, na kuikontrol kulingana na kiwango cha unyevu wa udongo.
+Katika sehemu hii ya somo, utaongeza relay kwenye kifaa chako pepe cha IoT pamoja na kihisi cha unyevu wa udongo, kisha uidhibiti kulingana na kiwango cha unyevu wa udongo.
 
-## Vifaa vya Kijumla
+## Vifaa pepe
 
-Kifaa cha IoT cha kijumla kitatumia relay ya Grove iliyosimuliwa. Hii inafanya maabara hii kuwa sawa na kutumia Raspberry Pi na relay halisi ya Grove.
+Kifaa pepe cha IoT kitatumia relay ya Grove iliyoigwa. Hii inafanya maabara hii iwe sawa na kutumia Raspberry Pi yenye relay halisi ya Grove.
 
-Katika kifaa halisi cha IoT, relay ingekuwa relay ya kawaida-iliyofunguliwa (ikimaanisha mzunguko wa pato uko wazi, au haujaunganishwa wakati hakuna ishara inayotumwa kwa relay). Relay kama hii inaweza kushughulikia mizunguko ya pato hadi 250V na 10A.
+Katika kifaa halisi cha IoT, relay ingekuwa relay ambayo kwa kawaida huwa wazi (yaani saketi ya kutoa matokeo huwa wazi, au haijaunganishwa wakati hakuna ishara inayotumwa kwenye relay). Relay ya aina hii inaweza kushughulikia saketi za kutoa matokeo za hadi 250V na 10A.
 
 ### Ongeza relay kwenye CounterFit
 
-Ili kutumia relay ya kijumla, unahitaji kuiongeza kwenye programu ya CounterFit.
+Ili kutumia relay pepe, unahitaji kuiongeza kwenye programu ya CounterFit
 
 #### Kazi
 
 Ongeza relay kwenye programu ya CounterFit.
 
-1. Fungua mradi wa `soil-moisture-sensor` kutoka somo la mwisho kwenye VS Code ikiwa haujafunguliwa tayari. Utaongeza kwenye mradi huu.
+1. Fungua `soil-moisture-sensor` mradi wa somo lililopita katika VS Code ikiwa bado haujafunguliwa. Utaongeza vitu kwenye mradi huu.
 
-1. Hakikisha programu ya wavuti ya CounterFit inaendelea kufanya kazi.
+1. Hakikisha programu ya wavuti ya CounterFit inaendeshwa
 
 1. Unda relay:
 
-    1. Katika kisanduku cha *Create actuator* kwenye paneli ya *Actuators*, shusha kisanduku cha *Actuator type* na uchague *Relay*.
+    1. Katika kisanduku cha *Unda kitendaji* kilicho kwenye kidirisha cha *Vitendaji* shusha menyu ya kisanduku cha *Aina ya kitendaji* na uchague *Relay*.
 
-    1. Weka *Pin* kuwa *5*.
+    1. Weka *Pini* kuwa *5*
 
-    1. Chagua kitufe cha **Add** ili kuunda relay kwenye Pin 5.
+    1. Chagua kitufe cha **Ongeza** ili kuunda relay kwenye Pini 5
 
     ![Mipangilio ya relay](../../../../../translated_images/sw/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Relay itaundwa na itaonekana kwenye orodha ya actuators.
+    Relay itaundwa na kuonekana kwenye orodha ya vitendaji.
 
     ![Relay iliyoundwa](../../../../../translated_images/sw/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
-## Programu ya relay
+## Panga relay
 
-Sasa programu ya sensa ya unyevu wa udongo inaweza kupangwa kutumia relay ya kijumla.
+Sasa programu ya kihisi cha unyevu wa udongo inaweza kupangwa kutumia relay pepe.
 
 ### Kazi
 
-Panga kifaa cha kijumla.
+Panga kifaa pepe.
 
-1. Fungua mradi wa `soil-moisture-sensor` kutoka somo la mwisho kwenye VS Code ikiwa haujafunguliwa tayari. Utaongeza kwenye mradi huu.
+1. Fungua `soil-moisture-sensor` mradi wa somo lililopita katika VS Code ikiwa bado haujafunguliwa. Utaongeza vitu kwenye mradi huu.
 
-1. Ongeza msimbo ufuatao kwenye faili ya `app.py` chini ya uingizaji uliopo:
+1. Ongeza msimbo ufuatao kwenye faili ya `app.py` iliyo chini ya uingizaji uliopo:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Kauli hii inaingiza `GroveRelay` kutoka maktaba za Grove Python shim ili kuingiliana na relay ya Grove ya kijumla.
+    Kauli hii huleta `GroveRelay` kutoka kwenye maktaba za Grove Python shim ili kuwasiliana na relay pepe ya Grove.
 
-1. Ongeza msimbo ufuatao chini ya tamko la darasa la `ADC` ili kuunda mfano wa `GroveRelay`:
+1. Ongeza msimbo ufuatao chini ya tangazo la `ADC` darasa ili kuunda mfano wa `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Hii inaunda relay kwa kutumia pin **5**, pin ambayo uliunganisha relay.
+    Hii huunda relay kwa kutumia pini **5**, , ambayo ndiyo pini uliyounganisha relay nayo.
 
-1. Ili kujaribu kama relay inafanya kazi, ongeza yafuatayo kwenye kitanzi cha `while True:`:
+1. Ili kujaribu kama relay inafanya kazi, ongeza msimbo ufuatao kwenye `while True:` kitanzi:
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Panga kifaa cha kijumla.
     relay.off()
     ```
 
-    Msimbo unawasha relay, unasubiri sekunde 0.5, kisha unazima relay.
+    Msimbo huu huwasha relay, husubiri sekunde 0.5, kisha huizima.
 
-1. Endesha programu ya Python. Relay itawashwa na kuzimwa kila sekunde 10, na kuchelewa kwa nusu sekunde kati ya kuwasha na kuzima. Utaona relay ya kijumla kwenye programu ya CounterFit ikifunga na kufungua kadri relay inavyowashwa na kuzimwa.
+1. Endesha programu ya Python. Relay itawaka na kuzima kila baada ya sekunde 10, ikiwa na ucheleweshaji wa nusu sekunde kati ya kuwaka na kuzima. Utaona relay pepe kwenye programu ya CounterFit ikifunga na kufungua relay inapowashwa na kuzimwa.
 
-    ![Relay ya kijumla ikiwashwa na kuzimwa](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Relay pepe ikiwaka na kuzimika](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Kudhibiti relay kutoka kwa unyevu wa udongo
+## Dhibiti relay kutokana na unyevu wa udongo
 
-Sasa relay inafanya kazi, inaweza kudhibitiwa kulingana na usomaji wa unyevu wa udongo.
+Sasa kwa kuwa relay inafanya kazi, inaweza kudhibitiwa kulingana na vipimo vya unyevu wa udongo.
 
 ### Kazi
 
 Dhibiti relay.
 
-1. Futa mistari 3 ya msimbo ambayo uliyongeza kujaribu relay. Badilisha na msimbo ufuatao mahali pake:
+1. Futa mistari 3 ya msimbo uliyoongeza ili kujaribu relay. Badala yake, iweke msimbo ufuatao:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Dhibiti relay.
         relay.off()
     ```
 
-    Msimbo huu unakagua kiwango cha unyevu wa udongo kutoka sensa ya unyevu wa udongo. Ikiwa ni juu ya 450, inawasha relay, na kuizima ikiwa inashuka chini ya 450.
+    Msimbo huu hukagua kiwango cha unyevu wa udongo kutoka kwenye kihisi cha unyevu wa udongo. Ikiwa kiwango hicho kinazidi 450, huwasha relay; huizima kiwango kinaposhuka chini ya 450.
 
-    > 💁 Kumbuka sensa ya unyevu wa udongo ya capacitive inasoma kwamba kiwango cha unyevu wa udongo kinapokuwa chini, kuna unyevu zaidi kwenye udongo na kinyume chake.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Endesha programu ya Python. Utaona relay ikiwashwa au kuzimwa kulingana na viwango vya unyevu wa udongo. Badilisha *Value* au mipangilio ya *Random* ya sensa ya unyevu wa udongo ili kuona thamani ikibadilika.
+1. Endesha programu ya Python. Utaona relay ikiwaka au kuzimika kulingana na viwango vya unyevu wa udongo. Badilisha *Thamani* au mipangilio ya *Nasibu* ya kihisi cha unyevu wa udongo ili kuona thamani ikibadilika.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Dhibiti relay.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Programu yako ya sensa ya unyevu wa udongo ya kijumla inayodhibiti relay imefanikiwa!
+😀 Programu yako pepe inayotumia kihisi cha unyevu wa udongo kudhibiti relay imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

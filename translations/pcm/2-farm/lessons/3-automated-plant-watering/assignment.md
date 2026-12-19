@@ -1,24 +1,24 @@
-# Make Watering System Work Better
+# Build cycle wey go make watering work better
 
-## Wetin You Go Do
+## Instructions
 
-Dis lesson show how you fit take control relay wit sensor data, and di relay fit control pump wey go dey water farm. For one soil wey dem don measure, if pump dey run for fixed time, e go always affect di soil moisture di same way. Dis mean say you fit sabi how many seconds of water wey go match one kind drop for soil moisture reading. Wit dis data, you fit build one better irrigation system.
+Dis lesson show how to control relay with sensor data, and how dat relay fit control pump for irrigation system. For one defined area of soil, if pump run for fixed time, e suppose always get the same effect on how wet the soil be. Dis mean say you fit estimate how many seconds of irrigation go match one particular drop for soil moisture reading. Use dis data build irrigation system wey you fit control better.
 
-For dis assignment, you go calculate how long di pump go run to make soil moisture rise reach di level wey you want.
+For dis assignment, you go calculate how long pump suppose run for one particular increase for soil moisture.
 
-> ⚠️ If you dey use virtual IoT hardware, you fit follow dis process, but you go dey simulate di result by manually dey increase di soil moisture reading by fixed amount every second wey di relay dey on.
+> ⚠️ If you dey use virtual IoT hardware, you fit go through dis process, but simulate the results by manually increasing the soil moisture reading by one fixed amount for every second wey relay dey on.
 
-1. Start wit dry soil. Measure di soil moisture.
+1. Start with dry soil. Measure how wet the soil be.
 
-1. Add fixed amount of water, either by running di pump for 1 second or by pouring fixed amount of water.
+1. Add one fixed amount of water, either by running pump for 1 second or by pouring in one fixed amount.
 
-    > Di pump suppose dey run for constant rate, so every second wey di pump dey run, e go dey supply di same amount of water.
+    > Pump suppose always run at one steady rate, so e suppose supply the same amount of water for every second wey e run.
 
-1. Wait make di soil moisture level balance, then take di reading.
+1. Wait make the soil moisture level stabilize, then take reading.
 
-1. Repeat dis process many times and make table for di results. Example of di table dey below.
+1. Repeat dis plenty times and make table of the results. Example of dis table dey below.
 
-    | Total Pump time | Soil Moisture | Decrease |
+    | Total pump time | Soil moisture | Decrease |
     | --- | --: | -: |
     | Dry | 643 |  0 |
     | 1s  | 621 | 22 |
@@ -28,20 +28,20 @@ For dis assignment, you go calculate how long di pump go run to make soil moistu
     | 5s  | 539 | 21 |
     | 6s  | 521 | 18 |
 
-1. Calculate di average increase for soil moisture per second of water. For di example above, every second of water dey reduce di reading by average of 20.3.
+1. Work out the average increase for soil moisture for every second of water. For the example above, every second of water reduce the reading by average of 20.3.
 
-1. Use dis data to make di server code work better, make di pump dey run for di time wey go make soil moisture reach di level wey you need.
+1. Use dis data make your server code work better, by running the pump for the time wey e need to make soil moisture reach the level wey you need.
 
-## How Dem Go Mark Am
+## Rubric
 
-| Criteria | Better Work | Okay Work | E Need Better Work |
+| Criteria | Excellent | Good enough | Needs improvement |
 | -------- | --------- | -------- | ----------------- |
-| Capture soil moisture data | Fit capture many readings after adding fixed amount of water | Fit capture some readings wit fixed amount of water | Fit only capture one or two readings, or no fit use fixed amount of water |
-| Adjust di server code | Fit calculate average decrease for soil moisture reading and update di server code to use am | Fit calculate average decrease, but no fit update di server code, or no fit calculate di average well, but use di value to update di server code well | No fit calculate di average, or no fit update di server code |
+| Collect soil moisture data | Fit collect plenty readings after adding fixed amounts of water | Fit collect some readings with fixed amounts of water | Fit collect only one or two readings, or e no fit use fixed amounts of water |
+| Calibrate the server code | Fit calculate the average decrease for soil moisture reading and update the server code to use am | Fit calculate the average decrease, but no fit update the server code; or no fit calculate the average correctly, but use the value to update the server code correctly | No fit calculate the average or update the server code |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am accurate, abeg make you sabi say transle-shon wey machine do fit get mistake or no dey correct well. Di original dokyument for di language wey dem write am first na di one wey you go take as di correct one. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Szöveg beszéddé alakítása - Wio Terminal
+# Szövegfelolvasás – Wio Terminal
 
-Ebben a leckében a szöveget beszéddé alakítjuk, hogy hangos visszajelzést kapjunk.
+A lecke ezen részében a szöveget beszéddé alakítod, hogy hangos visszajelzést adhass.
 
-## Szöveg beszéddé alakítása
+## Szövegfelolvasás
 
-Az előző leckében használt beszédszolgáltatások SDK, amelyet a beszéd szöveggé alakítására használtunk, lehetővé teszi a szöveg visszaalakítását beszéddé.
+A beszédszolgáltatások SDK-ja, amelyet az előző leckében a beszéd szöveggé alakítására használtál, a szöveg beszéddé alakítására is használható.
 
 ## Hangok listájának lekérése
 
-Amikor beszédet kérünk, meg kell adnunk a használni kívánt hangot, mivel a beszéd különböző hangokkal generálható. Minden nyelvhez többféle hang érhető el, és a beszédszolgáltatások SDK segítségével lekérhetjük az egyes nyelvekhez támogatott hangok listáját. Itt lépnek előtérbe a mikrokontrollerek korlátai - a beszédszolgáltatások által támogatott hangok listájának lekérése egy több mint 77KB méretű JSON dokumentum, amely túl nagy ahhoz, hogy a Wio Terminal feldolgozza. A cikk írásakor a teljes lista 215 hangot tartalmaz, mindegyik egy JSON dokumentumban van definiálva, például az alábbi módon:
+Beszéd kérésekor meg kell adnod, hogy melyik hangot szeretnéd használni, mivel a beszéd sokféle hangon előállítható. Minden nyelvhez többféle hang érhető el, és az egyes nyelvek támogatott hangjainak listáját a beszédszolgáltatások SDK-jából kérheted le. Itt kerülnek előtérbe a mikrokontrollerek korlátai: a szövegfelolvasó szolgáltatások által támogatott hangok listájának lekérése egy több mint 77 KB méretű JSON-dokumentumot eredményez, amely túl nagy ahhoz, hogy a Wio Terminal feldolgozza. A szöveg írásakor a teljes lista 215 hangot tartalmaz, és mindegyiket egy ilyen JSON-dokumentum határozza meg:
 
 ```json
 {
@@ -33,32 +33,32 @@ Amikor beszédet kérünk, meg kell adnunk a használni kívánt hangot, mivel a
 }
 ```
 
-Ez a JSON az **Aria** hanghoz tartozik, amely több hangstílussal rendelkezik. A szöveg beszéddé alakításához csak a rövid név szükséges, `en-US-AriaNeural`.
+Ez a JSON a **Aria** hanghoz tartozik, amely többféle hangstílussal rendelkezik. A szöveg beszéddé alakításához mindössze a rövid névre van szükség, `en-US-AriaNeural`.
 
-Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokontrolleren, további szerver nélküli kódot kell írnunk, hogy lekérjük az általunk használt nyelvhez tartozó hangok listáját, és ezt a Wio Terminalról hívjuk meg. A kódunk ezután kiválaszthat egy megfelelő hangot a listából, például az elsőt, amit talál.
+Ahelyett, hogy a teljes listát letöltenéd és dekódolnád a mikrokontrollereden, további szerver nélküli kódot kell írnod, amely lekéri az általad használt nyelv hangjainak listáját; ezt a Wio Terminalról hívhatod meg. A kódod ezután kiválaszthat egy megfelelő hangot a listából, például az elsőt, amelyet talál.
 
-### Feladat - szerver nélküli funkció létrehozása a hangok listájának lekéréséhez
+### Feladat – szerver nélküli függvény létrehozása a hangok listájának lekéréséhez
 
-1. Nyisd meg a `smart-timer-trigger` projektet a VS Code-ban, és nyisd meg a terminált, ügyelve arra, hogy a virtuális környezet aktiválva legyen. Ha nem, állítsd le és hozd létre újra a terminált.
+1. Nyisd meg a `smart-timer-trigger` projektet a VS Code-ban, majd nyisd meg a terminált úgy, hogy a virtuális környezet aktív legyen. Ha nem aktív, zárd be, majd nyisd meg újra a terminált.
 
-1. Nyisd meg a `local.settings.json` fájlt, és adj hozzá beállításokat a beszéd API kulcsához és helyéhez:
+1. Nyisd meg a `local.settings.json` fájlt, és add hozzá a beszéd-API kulcsának és régiójának beállításait:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Cseréld ki `<key>`-t a beszédszolgáltatás erőforrásának API kulcsára. Cseréld ki `<location>`-t arra a helyre, amelyet a beszédszolgáltatás erőforrás létrehozásakor használtál.
+    Cseréld le a `<key>` részt a beszédszolgáltatás-erőforrásod API-kulcsára. Cseréld le a `<location>` részt arra a régióra, amelyet a beszédszolgáltatás-erőforrás létrehozásakor használtál.
 
-1. Adj hozzá egy új HTTP trigger-t az alkalmazáshoz `get-voices` néven az alábbi parancs segítségével a VS Code termináljában, a funkciók alkalmazás projekt gyökérmappájában:
+1. Adj hozzá egy új HTTP-triggerelésű függvényt az alkalmazáshoz ezzel a névvel: `get-voices` Ehhez futtasd a következő parancsot a VS Code termináljából, a functions app projekt gyökérmappájában:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Ez létrehoz egy `get-voices` nevű HTTP trigger-t.
+    Ez létrehoz egy ilyen nevű HTTP-triggerelésű függvényt: `get-voices`.
 
-1. Cseréld ki a `get-voices` mappában található `__init__.py` fájl tartalmát az alábbiakra:
+1. Cseréld le a `__init__.py` mappában található `get-voices` fájl tartalmát a következőre:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Ez a kód HTTP kérést küld az endpointnak a hangok lekéréséhez. A hangok listája egy nagy JSON blokk, amely az összes nyelvhez tartozó hangokat tartalmazza, így a kérésben megadott nyelvhez tartozó hangok kiszűrésre kerülnek, majd a rövid név kinyerésre és JSON listaként visszaküldésre kerül. A rövid név az érték, amely szükséges a szöveg beszéddé alakításához, így csak ez az érték kerül visszaküldésre.
+    Ez a kód HTTP-kérést küld a végpontra a hangok lekéréséhez. A hangok listája egy nagy JSON-blokk, amely minden nyelv hangjait tartalmazza, ezért a kérés törzsében megadott nyelv hangjait szűri ki, majd kinyeri a rövid neveket, és JSON-listaként adja vissza őket. A rövid név szükséges a szöveg beszéddé alakításához, ezért csak ezt az értéket adja vissza.
 
-    > 💁 A szűrőt szükség szerint módosíthatod, hogy csak azokat a hangokat válaszd ki, amelyeket szeretnél.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Ez csökkenti az adatok méretét 77KB-ról (a cikk írásakor) egy sokkal kisebb JSON dokumentumra. Például az amerikai hangok esetében ez 408 bájt.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Futtasd az alkalmazás funkcióit helyben. Ezután egy olyan eszközzel, mint a curl, meghívhatod ezt ugyanúgy, ahogy a `text-to-timer` HTTP trigger-t tesztelted. Ügyelj arra, hogy a nyelvet JSON testként add meg:
+1. Futtasd helyben a függvényalkalmazást. Ezután egy olyan eszközzel, mint a curl, ugyanúgy meghívhatod, ahogyan a `text-to-timer` HTTP-triggerelésű függvényt tesztelted. Ne felejtsd el JSON-törzsként átadni a nyelvet:
 
     ```json
     {
@@ -103,25 +103,25 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
     }
     ```
 
-    Cseréld ki `<language>`-t a nyelvedre, például `en-GB` vagy `zh-CN`.
+    Cseréld le a `<language>` részt a nyelvedre, például erre: `en-GB`, vagy erre: `zh-CN`.
 
-> 💁 Ezt a kódot megtalálhatod a [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) mappában.
+> 💁 Ezt a kódot a [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) mappában találod.
 
-### Feladat - hang lekérése a Wio Terminalról
+### Feladat – a hang lekérése a Wio Terminalról
 
 1. Nyisd meg a `smart-timer` projektet a VS Code-ban, ha még nincs megnyitva.
 
-1. Nyisd meg a `config.h` fejlécfájlt, és add hozzá az alkalmazás funkció URL-jét:
+1. Nyisd meg a `config.h` fejlécfájlt, és add hozzá a függvényalkalmazás URL-címét:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Cseréld ki `<URL>`-t a `get-voices` HTTP trigger URL-jére az alkalmazás funkcióban. Ez ugyanaz lesz, mint a `TEXT_TO_TIMER_FUNCTION_URL` értéke, kivéve, hogy a funkció neve `get-voices` lesz `text-to-timer` helyett.
+    Cseréld le a `<URL>` részt a függvényalkalmazás `get-voices` HTTP-triggerelésű függvényének URL-címére. Ez ugyanaz lesz, mint a `TEXT_TO_TIMER_FUNCTION_URL`értéke, azzal a különbséggel, hogy a függvény neve `get-voices` helyett `text-to-timer`.
 
-1. Hozz létre egy új fájlt a `src` mappában `text_to_speech.h` néven. Ez arra szolgál, hogy definiáljunk egy osztályt a szöveg beszéddé alakításához.
+1. Hozz létre egy új fájlt a `src` mappában, ezzel a névvel: `text_to_speech.h`. Ebben definiálsz majd egy osztályt a szöveg beszéddé alakításához.
 
-1. Add hozzá az alábbi include direktívákat az új `text_to_speech.h` fájl tetejéhez:
+1. Add hozzá a következő include-direktívákat az új `text_to_speech.h` fájl elejéhez:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
     #include "speech_to_text.h"
     ```
 
-1. Add hozzá az alábbi kódot, hogy deklaráld a `TextToSpeech` osztályt, valamint egy példányt, amelyet az alkalmazás többi részében használhatsz:
+1. Az alábbi kódot illeszd be ezek után az `TextToSpeech` osztály deklarálásához, valamint egy példány létrehozásához, amelyet az alkalmazás többi részében használhatsz:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
     TextToSpeech textToSpeech;
     ```
 
-1. Az alkalmazás funkció meghívásához deklarálnod kell egy WiFi klienst. Add hozzá az alábbiakat az osztály `private` szekciójához:
+1. A függvényalkalmazás meghívásához deklarálnod kell egy WiFi-klienst. Add hozzá a következőt az osztály `private` szakaszához:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. A `private` szekcióban adj hozzá egy mezőt a kiválasztott hanghoz:
+1. A `private` szakaszban adj hozzá egy mezőt a kiválasztott hang tárolásához:
 
     ```cpp
     String _voice;
     ```
 
-1. A `public` szekcióhoz adj hozzá egy `init` függvényt, amely lekéri az első hangot:
+1. A `public` szakaszhoz adj hozzá egy `init` függvényt, amely lekéri az első hangot:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
     }
     ```
 
-1. A hangok lekéréséhez egy JSON dokumentumot kell küldeni az alkalmazás funkciónak a nyelvvel. Add hozzá az alábbi kódot az `init` függvényhez, hogy létrehozd ezt a JSON dokumentumot:
+1. A hangok lekéréséhez egy, a nyelvet tartalmazó JSON-dokumentumot kell elküldeni a függvényalkalmazásnak. Add hozzá a következő kódot a `init` függvényhez a JSON-dokumentum létrehozásához:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
     serializeJson(doc, body);
     ```
 
-1. Ezután hozz létre egy `HTTPClient`-et, majd használd ezt az alkalmazás funkció meghívására a hangok lekéréséhez, a JSON dokumentumot küldve:
+1. Ezután hozz létre egy `HTTPClient`objektumot, majd használd a függvényalkalmazás meghívására és a hangok lekérésére; ehhez küldd el a JSON-dokumentumot:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Ezután adj hozzá kódot a válaszkód ellenőrzéséhez, és ha az 200 (sikeres), akkor a hangok listáját kinyerjük, és az elsőt választjuk ki a listából:
+1. Ezután add hozzá a választ ellenőrző kódot, és ha a válaszkód 200, (sikeres)akkor nyerd ki a hangok listáját, és kérd le belőle az első hangot:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
     }
     ```
 
-1. Ezután zárd le a HTTP kliens kapcsolatot:
+1. Ezután zárd le a HTTP-klienskapcsolatot:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Nyisd meg a `main.cpp` fájlt, és add hozzá az alábbi include direktívát a tetejére, hogy beilleszd ezt az új fejlécfájlt:
+1. Nyisd meg a `main.cpp` fájlt, és add hozzá a következő include-direktívát az elejéhez az új fejlécfájl beemeléséhez:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. A `setup` függvényben, a `speechToText.init();` hívás alatt add hozzá az alábbiakat a `TextToSpeech` osztály inicializálásához:
+1. A `setup` függvényben, a `speechToText.init();`hívás alatt add hozzá a következőt az `TextToSpeech` osztály inicializálásához:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Fordítsd le a kódot, töltsd fel a Wio Terminalra, és teszteld a soros monitoron keresztül. Ügyelj arra, hogy az alkalmazás funkció fut.
+1. Fordítsd le ezt a kódot, töltsd fel a Wio Terminalra, majd teszteld a soros monitoron keresztül. Győződj meg róla, hogy a függvényalkalmazás fut.
 
-    Látni fogod az alkalmazás funkció által visszaküldött elérhető hangok listáját, valamint a kiválasztott hangot.
+    A függvényalkalmazás által visszaadott elérhető hangok listája és a kiválasztott hang jelenik meg.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -250,46 +250,46 @@ Ahelyett, hogy letöltenénk és dekódolnánk ezt az egész listát a mikrokont
 
 ## Szöveg beszéddé alakítása
 
-Miután van egy használható hang, azzal a szöveg beszéddé alakítható. Ugyanazok a memória korlátok érvényesek a beszéd szöveggé alakításánál, mint a szöveg beszéddé alakításánál, ezért a beszédet SD kártyára kell írni, hogy lejátszható legyen a ReSpeaker-en keresztül.
+Miután kiválasztottál egy használható hangot, azzal a szöveget beszéddé alakíthatod. A hangoknál tapasztalt memóriakorlátok a beszéd szöveggé alakításakor is érvényesek, ezért a beszédet egy SD-kártyára kell írnod, hogy a ReSpeakeren lejátszható legyen.
 
-> 💁 A projekt korábbi leckéiben flash memóriát használtál a mikrofonról rögzített beszéd tárolására. Ebben a leckében SD kártyát használunk, mivel könnyebb hangot lejátszani róla a Seeed audio könyvtárak segítségével.
+> 💁 A projekt korábbi leckéiben a mikrofon által rögzített beszéd tárolására flashmemóriát használtál. Ez a lecke SD-kártyát használ, mivel a Seeed hangkönyvtáraival egyszerűbb róla hangot lejátszani.
 
-Van egy másik korlát is, amelyet figyelembe kell venni: a beszédszolgáltatás által biztosított audio adatok és a Wio Terminal által támogatott formátumok. A teljes számítógépekkel ellentétben a mikrokontrollerek audio könyvtárai nagyon korlátozottak lehetnek az általuk támogatott audio formátumokban. Például a Seeed Arduino Audio könyvtár, amely hangot tud lejátszani a ReSpeaker-en keresztül, csak 44.1KHz mintavételi frekvenciájú hangot támogat. Az Azure beszédszolgáltatások számos formátumban tudnak hangot biztosítani, de egyikük sem használja ezt a mintavételi frekvenciát, csak 8KHz, 16KHz, 24KHz és 48KHz érhető el. Ez azt jelenti, hogy a hangot újra kell mintavételezni 44.1KHz-re, ami több erőforrást igényelne, mint amennyit a Wio Terminal biztosítani tud, különösen memóriát.
+Egy másik korlátot is figyelembe kell venni: a beszédszolgáltatás által biztosított hangadatokat és a Wio Terminal által támogatott formátumokat. A teljes értékű számítógépekkel ellentétben a mikrokontrollerek hangkönyvtárai által támogatott hangformátumok köre nagyon korlátozott lehet. A ReSpeakeren hangot lejátszó Seeed Arduino Audio könyvtár például csak 44,1 kHz-es mintavételezési frekvenciájú hangot támogat. Az Azure beszédszolgáltatásai többféle formátumú hangot tudnak biztosítani, de egyik sem ezt a mintavételezési frekvenciát használja: csak 8 kHz-es, 16 kHz-es, 24 kHz-es és 48 kHz-es hang érhető el. Ez azt jelenti, hogy a hangot 44,1 kHz-re kell újramintavételezni, ami több erőforrást igényelne, mint amennyivel a Wio Terminal rendelkezik, különösen memória tekintetében.
 
-Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot használni, különösen, ha az adatokat webes híváson keresztül kapjuk. A Wio Terminal meghívhat egy szerver nélküli funkciót, amely átadja az átalakítandó szöveget, és a szerver nélküli funkció nemcsak a beszédszolgáltatást hívhatja meg a szöveg beszéddé alakításához, hanem újra mintavételezheti a hangot a szükséges mintavételi frekvenciára. Ezután visszaküldheti a hangot olyan formában, amelyet a Wio Terminal az SD kártyára menthet, és lejátszhat a ReSpeaker-en keresztül.
+Az ilyen adatfeldolgozási feladatokhoz gyakran jobb szerver nélküli kódot használni, különösen akkor, ha az adatokat webes hívással szerzed be. A Wio Terminal meghívhat egy szerver nélküli függvényt, és átadhatja neki az átalakítandó szöveget; a szerver nélküli függvény pedig meghívhatja a beszédszolgáltatást a szöveg beszéddé alakításához, valamint újramintavételezheti a hangot a szükséges mintavételezési frekvenciára. Ezután olyan formában adhatja vissza a hangot, amelyet a Wio Terminal az SD-kártyára menthet és a ReSpeakeren lejátszhat.
 
-### Feladat - szerver nélküli funkció létrehozása a szöveg beszéddé alakításához
+### Feladat – szerver nélküli függvény létrehozása a szöveg beszéddé alakításához
 
-1. Nyisd meg a `smart-timer-trigger` projektet a VS Code-ban, és nyisd meg a terminált, ügyelve arra, hogy a virtuális környezet aktiválva legyen. Ha nem, állítsd le és hozd létre újra a terminált.
+1. Nyisd meg a `smart-timer-trigger` projektet a VS Code-ban, majd nyisd meg a terminált úgy, hogy a virtuális környezet aktív legyen. Ha nem aktív, zárd be, majd nyisd meg újra a terminált.
 
-1. Adj hozzá egy új HTTP trigger-t az alkalmazáshoz `text-to-speech` néven az alábbi parancs segítségével a VS Code termináljában, a funkciók alkalmazás projekt gyökérmappájában:
+1. Adj hozzá egy új HTTP-triggerelésű függvényt az alkalmazáshoz ezzel a névvel: `text-to-speech` Ehhez futtasd a következő parancsot a VS Code termináljából, a functions app projekt gyökérmappájában:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Ez létrehoz egy `text-to-speech` nevű HTTP trigger-t.
+    Ez létrehoz egy ilyen nevű HTTP-triggerelésű függvényt: `text-to-speech`.
 
-1. A [librosa](https://librosa.org) Pip csomag rendelkezik funkciókkal a hang újra mintavételezéséhez, ezért add hozzá ezt a `requirements.txt` fájlhoz:
+1. A [librosa](https://librosa.org) Pip-csomag függvényeket tartalmaz a hang újramintavételezéséhez, ezért add hozzá ezt a `requirements.txt` fájlhoz:
 
     ```sh
     librosa
     ```
 
-    Miután ezt hozzáadtad, telepítsd a Pip csomagokat az alábbi parancs segítségével a VS Code termináljában:
+    Miután ezt hozzáadtad, telepítsd a Pip-csomagokat a következő parancs futtatásával a VS Code termináljából:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Ha Linuxot használsz, beleértve a Raspberry Pi OS-t, előfordulhat, hogy telepítened kell a `libsndfile`-t az alábbi parancs segítségével:
+    > ⚠️ Linux, például Raspberry Pi OS használata esetén előfordulhat, hogy telepítened kell a következőt: `libsndfile` a következő paranccsal:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. A szöveg beszéddé alakításához nem használhatod közvetlenül a beszéd API kulcsot, hanem hozzáférési tokent kell kérned, az API kulcsot használva a hozzáférési token kérés hitelesítéséhez. Nyisd meg a `text-to-speech` mappában található `__init__.py` fájlt, és cseréld ki az összes kódot az alábbiakra:
+1. A szöveg beszéddé alakításához nem használhatod közvetlenül a beszéd-API kulcsát; helyette hozzáférési tokent kell kérned, és az API-kulccsal kell hitelesítened a token kérését. Nyisd meg a `__init__.py` fájlt a `text-to-speech` mappából, és cseréld le benne az összes kódot a következőre:
 
     ```python
     import io
@@ -313,9 +313,9 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
         return str(response.text)
     ```
 
-    Ez konstansokat definiál a beállításokból olvasott hely és beszéd kulcs számára. Ezután definiálja a `get_access_token` függvényt, amely hozzáférési tokent kér a beszédszolgáltatáshoz.
+    Ez definiálja a beállításokból beolvasandó régió és beszédkulcs konstansait. Ezután definiálja a `get_access_token` függvényt, amely hozzáférési tokent kér a beszédszolgáltatáshoz.
 
-1. Ez alatt a kód alatt add hozzá az alábbiakat:
+1. A kód alá add hozzá a következőt:
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Ez definiálja a szöveget beszéddé alakító HTTP trigger-t. Kinyeri az átalakítandó szöveget, a nyelvet és a hangot a kérés JSON testéből, SSML-t épít a beszéd kéréséhez, majd meghívja a megfelelő REST API-t, amelyet a hozzáférési tokennel hitelesít. Ez a REST API hívás 16 bites, 48KHz mono WAV fájl formátumban kódolt hangot ad vissza, amelyet a `playback_format` értéke határoz meg, amelyet a REST API hívásnak küldünk.
+    Ez definiálja a szöveget beszéddé alakító HTTP-triggerelésű függvényt. Kinyeri a kéréshez beállított JSON-törzsből az átalakítandó szöveget, a nyelvet és a hangot, összeállít egy SSML-kérést a beszéd előállításához, majd a hozzáférési tokennel hitelesítve meghívja a megfelelő REST API-t. A REST API hívása 16 bites, 48 kHz-es, monó WAV-fájlként kódolt hangot ad vissza; ezt a formátumot a `playback_format`érték határozza meg, amelyet a REST API-hívásnak küldünk.
 
-    Ezután a `librosa` újra mintavételezi a hangot 48KHz-ről 44.1KHz-re, majd ezt a hangot egy bináris pufferbe menti, amelyet visszaküld.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Futtasd az alkalmazás funkcióit helyben, vagy telepítsd a felhőbe. Ezután egy olyan eszközzel, mint a curl, meghívhatod ezt ugyanúgy, ahogy a `text-to-timer` HTTP trigger-t tesztelted. Ügyelj arra, hogy a nyelvet, hangot és szöveget JSON testként add meg:
+1. Futtasd helyben a függvényalkalmazást, vagy telepítsd a felhőbe. Ezután egy olyan eszközzel, mint a curl, ugyanúgy meghívhatod, ahogyan a `text-to-timer` HTTP-triggerelésű függvényt tesztelted. Ne felejtsd el JSON-törzsként átadni a nyelvet, a hangot és a szöveget:
 
     ```json
     {
@@ -366,9 +366,9 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
     }
     ```
 
-    Cseréld ki `<language>`-t a nyelvedre, például `en-GB` vagy `zh-CN`. Cseréld ki `<voice>`-t a használni kívánt hangra. Cseréld ki `<text>`-et az átalakítandó szövegre. Az outputot fájlba mentheted, és lejátszhatod bármely WAV fájlokat lejátszó audio lejátszóval.
+    Cseréld le a `<language>` részt a nyelvedre, például erre: `en-GB`, vagy erre: `zh-CN`. Cseréld le a `<voice>` részt a használni kívánt hangra. Cseréld le a `<text>` részt a beszéddé alakítandó szövegre. A kimenetet fájlba mentheted, és bármely WAV-fájlok lejátszására alkalmas hanglejátszóval meghallgathatod.
 
-    Például, ha az "Hello" szöveget szeretnéd beszéddé alakítani amerikai angol nyelven a Jenny Neural hanggal, az alkalmazás funkció helyi futtatásával az alábbi curl parancsot használhatod:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
          }'
     ```
 
-    Ez a hangot a `hello.wav` fájlba menti az aktuális könyvtárban.
+    Ez a hangot az aktuális könyvtárban található `hello.wav` fájlba menti.
 
-> 💁 Ezt a kódot megtalálhatod a [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) mappában.
+> 💁 Ezt a kódot a [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) mappában találod.
 
-### Feladat - beszéd lekérése a Wio Terminalról
+### Feladat – a beszéd lekérése a Wio Terminalra
 
 1. Nyisd meg a `smart-timer` projektet a VS Code-ban, ha még nincs megnyitva.
 
-1. Nyisd meg a `config.h` fejlécfájlt, és add hozzá az alkalmazás funkció URL-jét:
+1. Nyisd meg a `config.h` fejlécfájlt, és add hozzá a függvényalkalmazás URL-címét:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Cseréld ki `<URL>`-t a `text-to-speech` HTTP trigger URL-jére az alkalmazás funkcióban. Ez ugyanaz lesz, mint a `TEXT_TO_TIMER_FUNCTION_URL` értéke, kivéve, hogy a funkció neve `text-to-speech` lesz `text-to-timer` helyett.
+    Cseréld le a `<URL>` részt a függvényalkalmazás `text-to-speech` HTTP-triggerelésű függvényének URL-címére. Ez ugyanaz lesz, mint a `TEXT_TO_TIMER_FUNCTION_URL`értéke, azzal a különbséggel, hogy a függvény neve `text-to-speech` helyett `text-to-timer`.
 
-1. Nyisd meg a `text_to_speech.h` fejlécfájlt, és add hozzá az alábbi metódust a `TextToSpeech` osztály `public` szekciójához:
+1. Nyisd meg a `text_to_speech.h` fejlécfájlt, és add hozzá a következő metódust a `public` szakaszához, a `TextToSpeech` osztályban:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
     }
     ```
 
-1. A `convertTextToSpeech` metódushoz add hozzá az alábbi kódot, hogy létrehozd a JSON-t, amelyet az alkalmazás funkciónak küldesz:
+1. A `convertTextToSpeech` metódushoz add hozzá a következő kódot a függvényalkalmazásnak elküldendő JSON létrehozásához:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
     serializeJson(doc, body);
     ```
 
-    Ez a nyelvet, hangot és szöveget írja a JSON dokumentumba, majd sorosítja azt egy sztringgé.
+    Ez beírja a nyelvet, a hangot és a szöveget a JSON-dokumentumba, majd karakterlánccá alakítja.
 
-1. Ez alatt add hozzá az alábbi kódot az alkalmazás funkció meghívásához:
+1. Ez alá add hozzá a következő kódot a függvényalkalmazás meghívásához:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Ez létrehoz egy HTTPClient-et, majd POST kérést küld a JSON dokumentummal a szöveget beszéddé alakító HTTP trigger-nek.
+    Ez létrehoz egy HTTPClientet, majd a JSON-dokumentum használatával POST-kérést küld a szövegfelolvasó HTTP-triggerelésű függvénynek.
 
-1. Ha a hívás sikeres, az alkalmazás funkció által visszaküldött nyers bináris adatokat egy fájlba lehet streamelni az SD kártyán. Add hozzá az alábbi kódot ennek végrehajtásához:
+1. Ha a hívás sikeres, a függvényalkalmazástól kapott nyers bináris adatok egy SD-kártyán lévő fájlba továbbíthatók. Ehhez add hozzá a következő kódot:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,26 +446,35 @@ Amikor ilyen adatokat kell manipulálni, gyakran jobb szerver nélküli kódot h
     }
     ```
 
-    Ez a kód ellenőrzi a választ, és ha az 200 (sikeres), a bináris adatokat az SD kártya gyökérkönyvtárában
-```cpp
+    Ez a kód ellenőrzi a választ, és ha az értéke 200, (sikeres)akkor a bináris adatokat az SD-kártya gyökérkönyvtárában található, következő nevű fájlba továbbítja: `SPEECH.WAV`.
+
+1. A metódus végén zárd le a HTTP-kapcsolatot:
+
+    ```cpp
+    httpClient.end();
+    ```
+
+1. A kimondandó szöveg most már hanggá alakítható. A `main.cpp` fájlba illeszd be a következő sort a `say` függvény végére, amely a kimondandó szöveget hanggá alakítja:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Feladat - hang lejátszása a Wio Terminal eszközön
+### Feladat – hang lejátszása a Wio Terminalon
 
 **Hamarosan**
 
-## Funkcióalkalmazás telepítése a felhőbe
+## A függvényalkalmazás üzembe helyezése a felhőben
 
-Azért futtatjuk a funkcióalkalmazást helyben, mert a `librosa` Pip csomagnak Linuxon van egy függősége egy olyan könyvtárra, amely alapértelmezetten nincs telepítve, és telepíteni kell, mielőtt a funkcióalkalmazás futtatható lenne. A funkcióalkalmazások szervermentesek - nincsenek olyan szerverek, amelyeket saját magad kezelhetnél, így nincs lehetőség előzetesen telepíteni ezt a könyvtárat.
+A függvényalkalmazás helyi futtatásának oka, hogy a `librosa` Linuxon használt Pip-csomag olyan könyvtártól függ, amely alapértelmezés szerint nincs telepítve, ezért a függvényalkalmazás futtatása előtt telepíteni kell. A függvényalkalmazások kiszolgáló nélküli alkalmazások – nincs olyan kiszolgáló, amelyet saját magad kezelhetnél, így ezt a könyvtárat sem lehet előre telepíteni.
 
-A megoldás az, hogy a funkcióalkalmazást egy Docker konténer segítségével telepítjük. Ezt a konténert a felhő indítja el, amikor új példányt kell létrehozni a funkcióalkalmazásból (például amikor a kereslet meghaladja a rendelkezésre álló erőforrásokat, vagy ha a funkcióalkalmazás egy ideje nem volt használatban és leállt).
+Ehelyett úgy oldható meg, ha a függvényalkalmazást Docker-konténer használatával helyezed üzembe. A felhő akkor helyezi üzembe ezt a konténert, amikor új példányt kell indítania a függvényalkalmazásból (például amikor a kereslet meghaladja a rendelkezésre álló erőforrásokat, vagy ha a függvényalkalmazást egy ideje nem használták, ezért leállítják).
 
-Az utasításokat a funkcióalkalmazás létrehozásához és Docker segítségével történő telepítéséhez megtalálhatod a [Linuxon egyedi konténer használatával funkció létrehozása dokumentációban a Microsoft Docs oldalán](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+A függvényalkalmazás beállítására és Docker használatával történő üzembe helyezésére vonatkozó útmutatót a [Függvény létrehozása Linuxon egyéni konténer használatával című, Microsoft Docs-dokumentációban találod](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Miután ez telepítve lett, átviheted a Wio Terminal kódodat, hogy hozzáférjen ehhez a funkcióhoz:
+Az üzembe helyezés után módosíthatod a Wio Terminal kódját, hogy elérje ezt a függvényt:
 
-1. Add hozzá az Azure Functions tanúsítványt a `config.h` fájlhoz:
+1. Add hozzá az Azure Functions tanúsítványát a `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -502,11 +511,11 @@ Miután ez telepítve lett, átviheted a Wio Terminal kódodat, hogy hozzáférj
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Módosítsd az összes `<WiFiClient.h>` hivatkozást `<WiFiClientSecure.h>`-re.
+1. Módosítsd az összes olyan include utasítást, amelyben `<WiFiClient.h>` szerepel, erre: `<WiFiClientSecure.h>`.
 
-1. Módosítsd az összes `WiFiClient` mezőt `WiFiClientSecure`-re.
+1. Módosítsd az összes `WiFiClient` mezőt erre: `WiFiClientSecure`.
 
-1. Minden olyan osztályban, amelynek van `WiFiClientSecure` mezője, adj hozzá egy konstruktort, és állítsd be a tanúsítványt ebben a konstruktorban:
+1. Minden olyan osztályban, amelynek van egy `WiFiClientSecure` mezője, adj hozzá egy konstruktort, és állítsd be a tanúsítványt ebben a konstruktorban:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -514,5 +523,7 @@ Miután ez telepítve lett, átviheted a Wio Terminal kódodat, hogy hozzáférj
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

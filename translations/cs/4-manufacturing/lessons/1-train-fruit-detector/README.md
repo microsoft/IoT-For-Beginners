@@ -1,14 +1,14 @@
-# Trénink detektoru kvality ovoce
+# Natrénujte detektor kvality ovoce
 
 ![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-15.843d21afdc6fb2bb.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte jeho větší verzi.
 
-Toto video poskytuje přehled služby Azure Custom Vision, která bude pokryta v této lekci.
+Toto video poskytuje přehled služby Azure Custom Vision, které se budeme věnovat v této lekci.
 
-[![Custom Vision – Strojové učení snadno | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – strojové učení snadno | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Klikněte na obrázek výše pro zhlédnutí videa
+> 🎥 Kliknutím na obrázek výše přehrajete video
 
 ## Kvíz před lekcí
 
@@ -16,95 +16,95 @@ Toto video poskytuje přehled služby Azure Custom Vision, která bude pokryta v
 
 ## Úvod
 
-Nedávný rozmach umělé inteligence (AI) a strojového učení (ML) poskytuje dnešním vývojářům širokou škálu možností. Modely strojového učení mohou být trénovány k rozpoznávání různých objektů na obrázcích, včetně nezralého ovoce, což lze využít v IoT zařízeních k třídění plodin buď během sklizně, nebo při zpracování v továrnách či skladech.
+Nedávný vzestup umělé inteligence (AI) a strojového učení (ML) přináší dnešním vývojářům širokou škálu možností. Modely ML lze trénovat k rozpoznávání různých věcí na obrázcích, včetně nezralého ovoce. Toho lze využít v zařízeních IoT k třídění plodin při sklizni nebo při zpracování v továrnách či skladech.
 
-V této lekci se naučíte o klasifikaci obrázků – použití modelů strojového učení k rozlišení mezi obrázky různých objektů. Naučíte se, jak trénovat klasifikátor obrázků, aby rozlišoval mezi dobrým a špatným ovocem, ať už nezralým, přezrálým, poškozeným nebo zkaženým.
+V této lekci se seznámíte s klasifikací obrázků – využitím modelů ML k rozlišování obrázků různých věcí. Naučíte se trénovat klasifikátor obrázků tak, aby rozlišoval mezi kvalitním a nekvalitním ovocem, ať už nedozrálým, přezrálým, otlučeným nebo shnilým.
 
-V této lekci se zaměříme na:
+V této lekci se budeme věnovat těmto tématům:
 
-* [Použití AI a ML k třídění potravin](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Klasifikace obrázků pomocí strojového učení](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Trénink klasifikátoru obrázků](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Testování vašeho klasifikátoru obrázků](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Přeškolení vašeho klasifikátoru obrázků](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Použití AI a ML k třídění potravin](#using-ai-and-ml-to-sort-food)
+* [Klasifikace obrázků pomocí strojového učení](#image-classification-via-machine-learning)
+* [Natrénování klasifikátoru obrázků](#train-an-image-classifier)
+* [Otestování klasifikátoru obrázků](#test-your-image-classifier)
+* [Opětovné natrénování klasifikátoru obrázků](#retrain-your-image-classifier)
 
 ## Použití AI a ML k třídění potravin
 
-Nakrmit celosvětovou populaci je obtížné, zejména za cenu, která činí potraviny dostupné pro všechny. Jedním z největších nákladů je pracovní síla, a proto se farmáři stále více obracejí k automatizaci a nástrojům, jako je IoT, aby snížili náklady na práci. Ruční sklizeň je náročná na práci (a často fyzicky vyčerpávající), a proto je nahrazována stroji, zejména v bohatších zemích. Přestože použití strojů ke sklizni snižuje náklady, má to nevýhodu – schopnost třídit potraviny během sklizně.
+Uživit světovou populaci je obtížné, zvlášť za cenu, díky níž jsou potraviny dostupné všem. Jednou z největších nákladových položek je práce, a proto se zemědělci stále častěji obracejí k automatizaci a nástrojům, jako je IoT, aby snížili náklady na pracovní sílu. Ruční sklizeň je náročná na pracovní sílu (a často velmi namáhavá práce), kterou nahrazují stroje, zejména v bohatších zemích. Používání strojů ke sklizni sice šetří náklady, má však i nevýhodu – potraviny nelze snadno třídit přímo při sklizni.
 
-Ne všechny plodiny dozrávají rovnoměrně. Například rajčata mohou mít na keři stále zelené plody, i když většina je připravena ke sklizni. Přestože je plýtváním sklízet je příliš brzy, je pro farmáře levnější a jednodušší sklidit vše pomocí strojů a později vyřadit nezralé plody.
+Ne všechny plodiny dozrávají rovnoměrně. Například na keřích rajčat mohou být stále zelené plody, i když je většina připravena ke sklizni. Sklidit je předčasně je sice plýtvání, pro zemědělce je však levnější a snazší sklidit vše pomocí strojů a nezralé plody později vyřadit.
 
-✅ Podívejte se na různé druhy ovoce nebo zeleniny, ať už rostoucí na farmách, ve vaší zahradě nebo v obchodech. Jsou všechny stejně zralé, nebo vidíte rozdíly?
+✅ Prohlédněte si různé druhy ovoce nebo zeleniny, které rostou poblíž vás na farmách či na zahradě, nebo v obchodech. Jsou všechny stejně zralé, nebo vidíte rozdíly?
 
-Rozmach automatizované sklizně přesunul třídění plodin ze sklizně do továren. Potraviny se pohybovaly na dlouhých dopravníkových pásech, kde týmy lidí vybíraly plodiny, které neodpovídaly požadovaným kvalitativním standardům. Sklizeň byla díky strojům levnější, ale stále zde byly náklady na ruční třídění potravin.
+S rozvojem automatizované sklizně se třídění plodin přesunulo ze sklizně do továren. Potraviny putovaly po dlouhých dopravníkových pásech a týmy lidí je přebíraly a odstraňovaly vše, co nesplňovalo požadované normy kvality. Díky strojům byla sklizeň levnější, ruční třídění potravin však stále něco stálo.
 
-![Pokud je detekováno červené rajče, pokračuje na pásu. Pokud je detekováno zelené rajče, páka ho odhodí do odpadního koše.](../../../../../translated_images/cs/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Pokud je rozpoznáno červené rajče, pokračuje bez přerušení dál. Pokud je rozpoznáno zelené rajče, páka ho odkloní do odpadního koše](../../../../../translated_images/cs/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Další evolucí bylo použití strojů k třídění, buď zabudovaných do sklízecích strojů, nebo v zpracovatelských závodech. První generace těchto strojů používala optické senzory k detekci barev, ovládající akční členy, které zelená rajčata odhazovaly do odpadního koše pomocí pák nebo proudů vzduchu, zatímco červená rajčata pokračovala na síti dopravníkových pásů.
+Dalším krokem bylo použití třídicích strojů, které byly buď zabudovány do sklízecího stroje, nebo umístěny v závodech na zpracování plodin. První generace těchto strojů používala optické senzory k rozpoznávání barev a ovládala mechanismy, které pomocí pák nebo proudů vzduchu odkláněly zelená rajčata do odpadního koše, zatímco červená pokračovala po síti dopravníkových pásů.
 
-V tomto videu, když rajčata padají z jednoho dopravníkového pásu na druhý, zelená rajčata jsou detekována a odhozena do koše pomocí pák.
+V tomto videu padají rajčata z jednoho dopravníkového pásu na druhý. Zelená rajčata se rozpoznají a pomocí pák se odkloní do koše.
 
-✅ Jaké podmínky byste potřebovali v továrně nebo na poli, aby tyto optické senzory správně fungovaly?
+✅ Jaké podmínky by musely být v továrně nebo na poli, aby tyto optické senzory fungovaly správně?
 
-Nejnovější evoluce těchto třídicích strojů využívají AI a ML, používají modely trénované k rozlišení dobrých plodin od špatných, nejen podle zjevných barevných rozdílů, jako jsou zelená rajčata vs. červená, ale také podle jemnějších rozdílů ve vzhledu, které mohou naznačovat nemoc nebo poškození.
+Nejnovější generace těchto třídicích strojů využívají AI a ML a modely natrénované k rozlišování kvalitních a nekvalitních plodin nejen podle zjevných barevných rozdílů, například mezi zelenými a červenými rajčaty, ale také podle jemnějších rozdílů ve vzhledu, které mohou ukazovat na chorobu nebo otlučení.
 
 ## Klasifikace obrázků pomocí strojového učení
 
-Tradiční programování spočívá v tom, že vezmete data, aplikujete na ně algoritmus a získáte výstup. Například v posledním projektu jste vzali GPS souřadnice a geofenci, aplikovali algoritmus poskytovaný Azure Maps a získali výsledek, zda bod je uvnitř nebo vně geofence. Zadáte více dat, získáte více výstupů.
+Při tradičním programování vezmete data, použijete na ně algoritmus a získáte výstup. V předchozím projektu jste například vzali souřadnice GPS a geozónu, použili algoritmus poskytovaný službou Azure Maps a získali výsledek, který určoval, zda se bod nachází uvnitř geozóny, nebo mimo ni. Zadáte více dat a získáte více výstupů.
 
-![Tradiční vývoj bere vstup a algoritmus a dává výstup. Strojové učení používá vstupní a výstupní data k trénování modelu, a tento model může brát nová vstupní data k vytvoření nových výstupů.](../../../../../translated_images/cs/traditional-vs-ml.5c20c169621fa539.webp)
+![Tradiční vývoj zpracovává vstupní data pomocí algoritmu a vytváří výstup. Strojové učení používá vstupní a výstupní data k natrénování modelu, který pak může z nových vstupních dat vytvářet nové výstupy](../../../../../translated_images/cs/traditional-vs-ml.5c20c169621fa539.webp)
 
-Strojové učení to obrací – začínáte s daty a známými výstupy a algoritmus strojového učení se z dat učí. Poté můžete vzít tento trénovaný algoritmus, nazývaný *model strojového učení* nebo *model*, a zadat nová data a získat nové výstupy.
+Strojové učení tento postup obrací – začínáte s daty a známými výstupy a algoritmus strojového učení se z dat učí. Poté můžete vzít tento natrénovaný algoritmus, který se nazývá *model strojového učení* nebo *model*, a zadávat mu nová data, ze kterých získáte nové výstupy.
 
-> 🎓 Proces, při kterém se algoritmus strojového učení učí z dat, se nazývá *trénink*. Vstupy a známé výstupy se nazývají *trénovací data*.
+> 🎓 Proces, při kterém se algoritmus strojového učení učí z dat, se nazývá *trénování*. Vstupy a známé výstupy se nazývají *trénovací data*.
 
-Například můžete modelu poskytnout miliony obrázků nezralých banánů jako vstupní trénovací data, s trénovacím výstupem nastaveným na `nezralý`, a miliony obrázků zralých banánů jako trénovací data s výstupem nastaveným na `zralý`. Algoritmus ML poté vytvoří model na základě těchto dat. Poté tomuto modelu poskytnete nový obrázek banánu a on předpoví, zda je nový obrázek zralý nebo nezralý.
+Například můžete modelu jako vstupní trénovací data zadat miliony obrázků nezralých banánů a výstup trénování nastavit na `unripe`, a miliony obrázků zralých banánů jako trénovací data s výstupem nastaveným na `ripe`. Algoritmus ML pak na základě těchto dat vytvoří model. Poté mu zadáte nový obrázek banánu a model předpoví, zda je na obrázku zralý, nebo nezralý banán.
 
-> 🎓 Výsledky modelů ML se nazývají *predikce*.
+> 🎓 Výsledky modelů ML se nazývají *predikce*
 
-![2 banány, jeden zralý s predikcí 99,7 % zralý, 0,3 % nezralý, a jeden nezralý s predikcí 1,4 % zralý, 98,6 % nezralý.](../../../../../translated_images/cs/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![2 banány: jeden zralý s predikcí 99,7 % zralý a 0,3 % nezralý, druhý nezralý s predikcí 1,4 % zralý a 98,6 % nezralý](../../../../../translated_images/cs/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-Modely ML neposkytují binární odpověď, místo toho poskytují pravděpodobnosti. Například model může dostat obrázek banánu a předpovědět `zralý` s 99,7 % a `nezralý` s 0,3 %. Váš kód poté vybere nejlepší predikci a rozhodne, že banán je zralý.
+Modely ML neposkytují binární odpověď, ale pravděpodobnosti. Model může například dostat obrázek banánu a předpovědět `ripe` s pravděpodobností 99,7 % a `unripe` s pravděpodobností 0,3 %. Váš kód pak vybere nejpravděpodobnější predikci a určí, že je banán zralý.
 
-Model ML používaný k detekci obrázků, jako je tento, se nazývá *klasifikátor obrázků* – je mu poskytnuto označené obrázky a poté klasifikuje nové obrázky na základě těchto označení.
+Model ML používaný k rozpoznávání takových obrázků se nazývá *klasifikátor obrázků* – dostane označené obrázky a podle těchto štítků pak klasifikuje nové obrázky.
 
-> 💁 Toto je zjednodušení a existuje mnoho dalších způsobů, jak trénovat modely, které ne vždy potřebují označené výstupy, například neřízené učení. Pokud se chcete dozvědět více o ML, podívejte se na [ML pro začátečníky, 24lekční kurz o strojovém učení](https://aka.ms/ML-beginners).
+> 💁 Jde o zjednodušené vysvětlení. Existuje mnoho dalších způsobů trénování modelů, které nevyžadují označené výstupy, například učení bez učitele. Pokud se chcete o ML dozvědět více, podívejte se na kurz [ML pro začátečníky, který zahrnuje 24 lekcí o strojovém učení](https://aka.ms/ML-beginners).
 
-## Trénink klasifikátoru obrázků
+## Natrénování klasifikátoru obrázků
 
-Pro úspěšný trénink klasifikátoru obrázků potřebujete miliony obrázků. Jak se ukazuje, jakmile máte klasifikátor obrázků trénovaný na milionech nebo miliardách různých obrázků, můžete ho znovu použít a přeškolit pomocí malé sady obrázků a dosáhnout skvělých výsledků pomocí procesu nazývaného *transfer learning*.
+K úspěšnému natrénování klasifikátoru obrázků potřebujete miliony obrázků. Jakmile však máte klasifikátor obrázků natrénovaný na milionech nebo miliardách různorodých obrázků, můžete ho znovu použít a dotrénovat pomocí malé sady obrázků s dobrými výsledky. Tento postup se nazývá *transfer learning*.
 
-> 🎓 Transfer learning je proces, při kterém přenesete znalosti z existujícího modelu ML na nový model na základě nových dat.
+> 🎓 Při transfer learningu přenesete poznatky z existujícího modelu ML do nového modelu natrénovaného na nových datech.
 
-Jakmile je klasifikátor obrázků trénován na širokou škálu obrázků, jeho vnitřní mechanismy jsou skvělé v rozpoznávání tvarů, barev a vzorů. Transfer learning umožňuje modelu využít to, co se již naučil při rozpoznávání částí obrázků, a použít to k rozpoznávání nových obrázků.
+Jakmile je klasifikátor obrázků natrénován na široké škále obrázků, dokáže skvěle rozpoznávat tvary, barvy a vzory. Transfer learning umožňuje využít to, co se model už naučil při rozpoznávání částí obrázků, k rozpoznávání nových obrázků.
 
-![Jakmile rozpoznáte tvary, mohou být uspořádány do různých konfigurací, aby vytvořily loď nebo kočku.](../../../../../translated_images/cs/shapes-to-images.1a309f0ea88dd66f.webp)
+![Jakmile dokážete rozpoznávat tvary, můžete je skládat do různých uspořádání a vytvořit z nich loď nebo kočku](../../../../../translated_images/cs/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Můžete si to představit jako dětské knížky s tvary, kde jakmile rozpoznáte půlkruh, obdélník a trojúhelník, můžete rozpoznat plachetnici nebo kočku v závislosti na konfiguraci těchto tvarů. Klasifikátor obrázků dokáže rozpoznat tvary a transfer learning ho naučí, jaká kombinace tvoří loď nebo kočku – nebo zralý banán.
+Můžete si to představit jako dětské knížky s tvary: jakmile rozpoznáte půlkruh, obdélník a trojúhelník, dokážete podle jejich uspořádání poznat plachetnici nebo kočku. Klasifikátor obrázků rozpoznává tvary a transfer learning ho naučí, jaká kombinace tvoří loď, kočku nebo zralý banán.
 
-Existuje široká škála nástrojů, které vám s tím mohou pomoci, včetně cloudových služeb, které vám umožní trénovat váš model a poté ho používat prostřednictvím webových API.
+Existuje celá řada nástrojů, které vám s tím pomohou, včetně cloudových služeb, jež vám umožní model natrénovat a poté ho používat prostřednictvím webových rozhraní API.
 
-> 💁 Trénink těchto modelů vyžaduje hodně výpočetního výkonu, obvykle prostřednictvím grafických procesorů (GPU). Stejný specializovaný hardware, který dělá hry na vašem Xboxu úžasnými, může být také použit k trénování modelů strojového učení. Použitím cloudu si můžete pronajmout čas na výkonných počítačích s GPU pro trénink těchto modelů, získat přístup k potřebnému výpočetnímu výkonu jen na dobu, kdy ho potřebujete.
+> 💁 Trénování těchto modelů vyžaduje velký výpočetní výkon, obvykle zajišťovaný grafickými procesorovými jednotkami (GPU). Stejný specializovaný hardware, díky kterému vypadají hry na konzoli Xbox úžasně, lze využít i k trénování modelů strojového učení. Díky cloudu si můžete pronajmout výkonné počítače s GPU a trénovat na nich tyto modely. K potřebnému výpočetnímu výkonu tak získáte přístup jen na dobu, po kterou ho potřebujete.
 
 ## Custom Vision
 
-Custom Vision je cloudový nástroj pro trénink klasifikátorů obrázků. Umožňuje vám trénovat klasifikátor pomocí pouze malého počtu obrázků. Obrázky můžete nahrávat prostřednictvím webového portálu, webového API nebo SDK, přičemž každému obrázku přiřadíte *tag*, který představuje klasifikaci daného obrázku. Poté model vytrénujete a otestujete, jak dobře funguje. Jakmile jste s modelem spokojeni, můžete publikovat jeho verze, které lze přistupovat prostřednictvím webového API nebo SDK.
+Custom Vision je cloudový nástroj pro trénování klasifikátorů obrázků. Umožňuje natrénovat klasifikátor s využitím pouhého malého počtu obrázků. Obrázky můžete nahrávat prostřednictvím webového portálu, webového rozhraní API nebo sady SDK a každému obrázku přiřadit *štítek* určující jeho klasifikaci. Model pak natrénujete a otestujete, abyste zjistili, jak dobře funguje. Jakmile budete s modelem spokojeni, můžete publikovat jeho verze, ke kterým lze přistupovat prostřednictvím webového rozhraní API nebo sady SDK.
 
 ![Logo Azure Custom Vision](../../../../../translated_images/cs/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Model Custom Vision můžete trénovat s pouhými 5 obrázky na klasifikaci, ale více je lepší. Lepších výsledků dosáhnete s alespoň 30 obrázky.
+> 💁 Model Custom Vision lze natrénovat už s pouhými 5 obrázky na každou klasifikaci, ale více obrázků je lepší. Lepších výsledků dosáhnete alespoň s 30 obrázky.
 
-Custom Vision je součástí řady AI nástrojů od Microsoftu nazývaných Cognitive Services. Tyto AI nástroje lze používat buď bez jakéhokoliv tréninku, nebo s malým množstvím tréninku. Zahrnují rozpoznávání a překlad řeči, porozumění jazyku a analýzu obrázků. Jsou dostupné s bezplatnou úrovní jako služby v Azure.
+Custom Vision je součástí sady nástrojů AI od společnosti Microsoft s názvem Cognitive Services. Tyto nástroje AI lze používat bez jakéhokoli trénování nebo po krátkém natrénování. Patří mezi ně rozpoznávání a překlad řeči, porozumění jazyku a analýza obrázků. V Azure jsou dostupné jako služby s bezplatnou úrovní.
 
-> 💁 Bezplatná úroveň je více než dostatečná pro vytvoření modelu, jeho trénink a následné použití pro vývojové práce. O omezeních bezplatné úrovně si můžete přečíst na [stránce Omezení a kvóty Custom Vision na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Bezplatná úroveň je více než dostačující k vytvoření a natrénování modelu a jeho následnému použití při vývoji. Omezení bezplatné úrovně najdete na stránce [Omezení a kvóty služby Custom Vision v dokumentaci Microsoftu](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Úkol – vytvoření zdroje kognitivních služeb
+### Úloha – vytvoření prostředku Cognitive Services
 
-Pro použití Custom Vision musíte nejprve vytvořit dva zdroje kognitivních služeb v Azure pomocí Azure CLI, jeden pro trénink Custom Vision a druhý pro predikci Custom Vision.
+Abyste mohli používat Custom Vision, musíte nejprve v Azure vytvořit dva prostředky Cognitive Services pomocí Azure CLI: jeden pro trénování Custom Vision a druhý pro jeho predikce.
 
-1. Vytvořte skupinu prostředků pro tento projekt s názvem `fruit-quality-detector`.
+1. Vytvořte pro tento projekt skupinu prostředků s názvem `fruit-quality-detector`
 
-1. Použijte následující příkaz k vytvoření bezplatného zdroje pro trénink Custom Vision:
+1. Pomocí následujícího příkazu vytvořte bezplatný prostředek pro trénování Custom Vision:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -117,11 +117,11 @@ Pro použití Custom Vision musíte nejprve vytvořit dva zdroje kognitivních s
 
     Nahraďte `<location>` umístěním, které jste použili při vytváření skupiny prostředků.
 
-    Tím vytvoříte zdroj pro trénink Custom Vision ve vaší skupině prostředků. Bude se jmenovat `fruit-quality-detector-training` a bude používat SKU `F0`, což je bezplatná úroveň. Možnost `--yes` znamená, že souhlasíte s podmínkami a pravidly kognitivních služeb.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Použijte SKU `S0`, pokud již máte bezplatný účet využívající některou z kognitivních služeb.
+> 💁 Použijte `S0` sku, pokud už máte bezplatný účet využívající některou ze služeb Cognitive Services.
 
-1. Použijte následující příkaz k vytvoření bezplatného zdroje pro predikci Custom Vision:
+1. Pomocí následujícího příkazu vytvořte bezplatný prostředek pro predikce Custom Vision:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -134,102 +134,106 @@ Pro použití Custom Vision musíte nejprve vytvořit dva zdroje kognitivních s
 
     Nahraďte `<location>` umístěním, které jste použili při vytváření skupiny prostředků.
 
-    Tím vytvoříte zdroj pro predikci Custom Vision ve vaší skupině prostředků. Bude se jmenovat `fruit-quality-detector-prediction` a bude používat SKU `F0`, což je bezplatná úroveň. Možnost `--yes` znamená, že souhlasíte s podmínkami a pravidly kognitivních služeb.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Úkol – vytvoření projektu klasifikátoru obrázků
+### Úloha – vytvoření projektu klasifikátoru obrázků
 
-1. Spusťte portál Custom Vision na [CustomVision.ai](https://customvision.ai) a přihlaste se pomocí účtu Microsoft, který jste použili pro váš účet Azure.
+1. Otevřete portál Custom Vision na adrese [CustomVision.ai](https://customvision.ai)a přihlaste se pomocí účtu Microsoft, který jste použili pro svůj účet Azure.
 
-1. Postupujte podle [sekce vytvoření nového projektu v rychlém startu na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) pro vytvoření nového projektu Custom Vision. Uživatelské rozhraní se může měnit a tyto dokumenty jsou vždy nejaktuálnějším referenčním zdrojem.
+1. Postupujte podle části [Vytvoření nového projektu v části rychlý start pro tvorbu klasifikátoru v dokumentaci Microsoftu](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) a vytvořte nový projekt Custom Vision. Uživatelské rozhraní se může změnit; tato dokumentace je vždy nejaktuálnější referencí.
 
-    Pojmenujte svůj projekt `fruit-quality-detector`.
+    Pojmenujte projekt `fruit-quality-detector`.
 
-    Při vytváření projektu se ujistěte, že používáte zdroj `fruit-quality-detector-training`, který jste vytvořili dříve. Použijte typ projektu *Classification*, typ klasifikace *Multiclass* a doménu *Food*.
+    Při vytváření projektu nezapomeňte použít `fruit-quality-detector-training` který jste vytvořili dříve. Použijte typ projektu *Klasifikace* , typ klasifikace *Více tříd* a klasifikaci *Potraviny* .
 
-    ![Nastavení projektu Custom Vision s názvem fruit-quality-detector, bez popisu, zdrojem nastaveným na fruit-quality-detector-training, typem projektu nastaveným na classification, typem klasifikace na multi class a doménou na food.](../../../../../translated_images/cs/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Nastavení projektu Custom Vision s názvem fruit-quality-detector, bez popisu, s prostředkem fruit-quality-detector-training, typem projektu Klasifikace, typem klasifikace Více tříd a doménou Potraviny](../../../../../translated_images/cs/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Věnujte nějaký čas prozkoumání uživatelského rozhraní Custom Vision pro váš klasifikátor obrázků.
+✅ Věnujte chvíli prozkoumání uživatelského rozhraní Custom Vision pro svůj klasifikátor obrázků.
 
-### Úkol – trénink vašeho projektu klasifikátoru obrázků
+### Úloha – natrénování projektu klasifikátoru obrázků
 
-Pro trénink klasifikátoru obrázků budete potřebovat více obrázků ovoce, jak dobré, tak špatné kvality, které označíte jako dobré a špatné, například zralý a přezrálý banán.
-💁 Tyto klasifikátory dokážou klasifikovat obrázky čehokoli, takže pokud nemáte po ruce ovoce různé kvality, můžete použít dva různé druhy ovoce, nebo třeba kočky a psy!
-Ideálně by na každém obrázku měl být pouze samotný plod, buď s jednotným pozadím, nebo s různorodým pozadím. Ujistěte se, že na pozadí není nic, co by bylo specifické pro zralé nebo nezralé plody.
+K natrénování klasifikátoru obrázků budete potřebovat několik obrázků ovoce dobré i špatné kvality, které označíte jako dobré a špatné, například obrázek zralého a přezrálého banánu.
 
-> 💁 Je důležité nemít specifická pozadí nebo předměty, které nesouvisí s klasifikovaným objektem pro každý štítek, jinak může klasifikátor klasifikovat pouze na základě pozadí. Například existoval klasifikátor pro rakovinu kůže, který byl trénován na znaménkách, normálních i rakovinných, přičemž u rakovinných byly vždy pravítka pro měření velikosti. Ukázalo se, že klasifikátor byl téměř 100% přesný při identifikaci pravítek na obrázcích, nikoli rakovinných znamének.
+> 💁 Tyto klasifikátory dokážou klasifikovat obrázky čehokoli. Pokud zrovna nemáte po ruce ovoce různé kvality, můžete použít dva různé druhy ovoce nebo kočky a psy!
 
-Klasifikátory obrázků pracují s velmi nízkým rozlišením. Například Custom Vision může přijímat trénovací a predikční obrázky až do velikosti 10240x10240, ale model trénuje a spouští na obrázcích o rozměrech 227x227. Větší obrázky jsou zmenšeny na tuto velikost, takže se ujistěte, že klasifikovaný objekt zabírá velkou část obrázku, jinak může být příliš malý na zmenšeném obrázku používaném klasifikátorem.
+V ideálním případě by měl být na každém obrázku pouze daný druh ovoce, a to buď na jednotném pozadí, nebo na široké škále různých pozadí. Zajistěte, aby na pozadí nebylo nic, co by se vztahovalo pouze ke zralému nebo nezralému ovoci.
 
-1. Shromážděte obrázky pro svůj klasifikátor. Budete potřebovat alespoň 5 obrázků pro každý štítek, abyste klasifikátor natrénovali, ale čím více, tím lépe. Budete také potřebovat několik dalších obrázků pro testování klasifikátoru. Tyto obrázky by měly být různé obrázky stejného objektu. Například:
+> 💁 Je důležité, aby pozadí ani konkrétní předměty na obrázcích nebyly specifické pro daný štítek a nesouvisely s klasifikovanou věcí. Jinak může klasifikátor rozhodovat pouze podle pozadí. Jeden klasifikátor rakoviny kůže byl natrénován na běžných i rakovinných mateřských znaménkách, přičemž u všech rakovinných znamének bylo pravítko pro měření jejich velikosti. Ukázalo se, že klasifikátor s téměř stoprocentní přesností rozpoznával na obrázcích pravítka, nikoli rakovinná znaménka.
 
-    * Použijte 2 zralé banány, vyfoťte každý z nich z několika různých úhlů, pořiďte alespoň 7 obrázků (5 pro trénink, 2 pro testování), ale ideálně více.
+Klasifikátory obrázků pracují s velmi nízkým rozlišením. Například Custom Vision dokáže přijímat trénovací a predikční obrázky o velikosti až 10240x10240, ale model trénuje a spouští na obrázcích o velikosti 227x227. Větší obrázky se zmenší na tuto velikost, proto zajistěte, aby klasifikovaná věc zabírala velkou část obrázku; jinak může být na menším obrázku používaném klasifikátorem příliš malá.
+
+1. Shromážděte obrázky pro svůj klasifikátor. K jeho natrénování budete potřebovat alespoň 5 obrázků pro každý štítek, ale čím více, tím lépe. Budete také potřebovat několik dalších obrázků pro otestování klasifikátoru. Všechny tyto obrázky by měly zobrazovat různé snímky stejné věci. Například:
+
+    * Pořiďte několik snímků každého ze 2 zralých banánů z různých úhlů, alespoň 7 snímků (5 pro trénování, 2 pro testování), ideálně ale více.
 
         ![Fotografie 2 různých banánů](../../../../../translated_images/cs/banana-training-images.530eb203346d73bc.webp)
 
-    * Opakujte stejný proces s 2 nezralými banány.
+    * Stejný postup zopakujte se 2 nezralými banány
 
-    Měli byste mít alespoň 10 trénovacích obrázků, z nichž alespoň 5 zralých a 5 nezralých, a 4 testovací obrázky, 2 zralé, 2 nezralé. Vaše obrázky by měly být ve formátu png nebo jpeg, menší než 6 MB. Pokud je například vytvoříte pomocí iPhonu, mohou být ve vysokém rozlišení ve formátu HEIC, takže je bude třeba převést a případně zmenšit. Čím více obrázků, tím lépe, a měli byste mít podobný počet zralých a nezralých.
+    Měli byste mít alespoň 10 trénovacích obrázků, nejméně 5 zralých a 5 nezralých, a 4 testovací obrázky, 2 zralé a 2 nezralé. Obrázky by měly být ve formátu png nebo jpeg a menší než 6 MB. Pokud je například pořídíte iPhonem, mohou mít vysoké rozlišení a formát HEIC, takže je bude třeba převést a případně zmenšit. Čím více obrázků, tím lépe, a měli byste mít podobný počet zralých a nezralých.
 
-    Pokud nemáte jak zralé, tak nezralé plody, můžete použít různé druhy ovoce nebo jakékoli dva dostupné objekty. Můžete také najít příkladové obrázky ve složce [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) zralých a nezralých banánů, které můžete použít.
+    Pokud nemáte zralé i nezralé ovoce, můžete použít různé druhy ovoce nebo jakékoli dva předměty, které máte k dispozici. Několik ukázkových obrázků najdete také ve složce [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) obsahující zralé a nezralé banány, které můžete použít.
 
-1. Postupujte podle [sekce nahrání a označení obrázků v rychlém startu pro vytvoření klasifikátoru na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) a nahrajte své trénovací obrázky. Označte zralé ovoce jako `ripe` a nezralé ovoce jako `unripe`.
+1. Postupujte podle pokynů v části [nahrání a označení obrázků v rychlém úvodu k vytvoření klasifikátoru v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) a nahrajte své trénovací obrázky. Zralé ovoce označte jako `ripe`, a nezralé ovoce označte jako `unripe`.
 
-    ![Dialogy nahrávání ukazující nahrávání obrázků zralých a nezralých banánů](../../../../../translated_images/cs/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Dialogová okna nahrávání zobrazující nahrávání obrázků zralých a nezralých banánů](../../../../../translated_images/cs/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Postupujte podle [sekce trénování klasifikátoru v rychlém startu pro vytvoření klasifikátoru na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) a natrénujte klasifikátor obrázků na svých nahraných obrázcích.
+1. Postupujte podle pokynů v části [trénování klasifikátoru v rychlém úvodu k vytvoření klasifikátoru v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) a natrénujte klasifikátor obrázků na nahraných obrázcích.
 
-    Budete mít na výběr typ trénování. Vyberte **Quick Training**.
+    Zobrazí se nabídka typu trénování. Vyberte možnost **Rychlé trénování**.
 
-Klasifikátor se poté začne trénovat. Trénování bude trvat několik minut.
+Klasifikátor se poté začne trénovat. Dokončení trénování potrvá několik minut.
 
-> 🍌 Pokud se rozhodnete sníst své ovoce během trénování klasifikátoru, ujistěte se, že máte nejprve dostatek obrázků pro testování!
+> 🍌 Pokud se rozhodnete sníst ovoce během trénování klasifikátoru, nejprve se ujistěte, že máte dostatek obrázků pro testování!
 
-## Otestujte svůj klasifikátor obrázků
+## Otestování klasifikátoru obrázků
 
-Jakmile je váš klasifikátor natrénován, můžete jej otestovat tím, že mu poskytnete nový obrázek k klasifikaci.
+Jakmile bude klasifikátor natrénován, můžete ho otestovat zadáním nového obrázku ke klasifikaci.
 
-### Úkol - otestujte svůj klasifikátor obrázků
+### Úkol – otestujte klasifikátor obrázků
 
-1. Postupujte podle [dokumentace testování modelu na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) a otestujte svůj klasifikátor obrázků. Použijte testovací obrázky, které jste vytvořili dříve, nikoli žádné z obrázků, které jste použili pro trénování.
+1. Postupujte podle pokynů v části [testování modelu v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) a otestujte svůj klasifikátor obrázků. Použijte testovací obrázky, které jste vytvořili dříve, nikoli obrázky použité k trénování.
 
-    ![Nezralý banán předpovězen jako nezralý s pravděpodobností 98,9 %, zralý s pravděpodobností 1,1 %](../../../../../translated_images/cs/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Nezralý banán byl vyhodnocen jako nezralý s pravděpodobností 98,9 % a jako zralý s pravděpodobností 1,1 %](../../../../../translated_images/cs/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
 1. Vyzkoušejte všechny testovací obrázky, které máte k dispozici, a sledujte pravděpodobnosti.
 
-## Znovu natrénujte svůj klasifikátor obrázků
+## Přetrénování klasifikátoru obrázků
 
-Když testujete svůj klasifikátor, může se stát, že nedosáhnete očekávaných výsledků. Klasifikátory obrázků používají strojové učení k předpovědím o tom, co je na obrázku, na základě pravděpodobností, že určité rysy obrázku odpovídají určitému štítku. Nerozumí tomu, co je na obrázku - neví, co je banán, ani nerozumí tomu, co dělá banán banánem místo lodí. Svůj klasifikátor můžete zlepšit jeho opětovným trénováním s obrázky, které klasifikátor vyhodnotil špatně.
+Při testování nemusí klasifikátor poskytovat očekávané výsledky. Klasifikátory obrázků používají strojové učení k předpovídání toho, co je na obrázku, a to na základě pravděpodobnosti, že určité vlastnosti obrázku odpovídají konkrétnímu štítku. Klasifikátor nerozumí tomu, co je na obrázku – neví, co je banán, ani nechápe, čím se banán liší od lodi. Klasifikátor můžete vylepšit tím, že ho znovu natrénujete na obrázcích, které klasifikoval nesprávně.
 
-Pokaždé, když provedete předpověď pomocí možnosti rychlého testu, obrázek a výsledky se uloží. Tyto obrázky můžete použít k opětovnému trénování svého modelu.
+Pokaždé, když vytvoříte predikci pomocí možnosti rychlého testu, uloží se obrázek i výsledky. Tyto obrázky můžete použít k přetrénování modelu.
 
-### Úkol - znovu natrénujte svůj klasifikátor obrázků
+### Úkol – přetrénujte klasifikátor obrázků
 
-1. Postupujte podle [dokumentace použití předpovězeného obrázku pro trénování na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) a znovu natrénujte svůj model, přičemž použijte správný štítek pro každý obrázek.
+1. Postupujte podle pokynů v části [použití predikovaného obrázku k trénování v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) a přetrénujte model se správným štítkem pro každý obrázek.
 
-1. Jakmile je váš model znovu natrénován, otestujte jej na nových obrázcích.
+1. Po přetrénování modelu ho otestujte na nových obrázcích.
 
 ---
 
 ## 🚀 Výzva
 
-Co si myslíte, že by se stalo, kdybyste použili obrázek jahody s modelem natrénovaným na banány, nebo obrázek nafukovacího banánu, nebo člověka v kostýmu banánu, nebo dokonce žlutou kreslenou postavičku, například někoho ze Simpsonových?
+Co myslíte, že by se stalo, kdybyste použili obrázek jahody s modelem natrénovaným na banánech, obrázek nafukovacího banánu, člověka v banánovém kostýmu, nebo dokonce žlutou kreslenou postavičku, například některou z postav ze Simpsonových?
 
-Vyzkoušejte to a podívejte se na předpovědi. Obrázky k vyzkoušení můžete najít pomocí [Bing Image search](https://www.bing.com/images/trending).
+Vyzkoušejte to a podívejte se na predikce. Obrázky k vyzkoušení najdete pomocí [Vyhledávání obrázků Bing](https://www.bing.com/images/trending).
 
-## Kvíz po přednášce
+## Kvíz po lekci
 
-[Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
+[Kvíz po lekci](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-* Když jste trénovali svůj klasifikátor, viděli jste hodnoty *Precision*, *Recall* a *AP*, které hodnotí vytvořený model. Přečtěte si, co tyto hodnoty znamenají, pomocí [sekce hodnocení klasifikátoru v rychlém startu pro vytvoření klasifikátoru na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
-* Přečtěte si, jak zlepšit svůj klasifikátor z [jak zlepšit svůj model Custom Vision na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
+* Při trénování klasifikátoru jste pravděpodobně viděli hodnoty pro *přesnost*, *úplnost*, a *AP* které hodnotí vytvořený model. Přečtěte si, co tyto hodnoty znamenají, v části [vyhodnocení klasifikátoru v rychlém úvodu k vytvoření klasifikátoru v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Přečtěte si, jak vylepšit klasifikátor, v části [jak vylepšit model Custom Vision v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Zadání
 
-[Natrénujte svůj klasifikátor pro více druhů ovoce a zeleniny](assignment.md)
+[Natrénujte klasifikátor pro více druhů ovoce a zeleniny](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

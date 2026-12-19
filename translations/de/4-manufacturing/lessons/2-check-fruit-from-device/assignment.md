@@ -1,16 +1,20 @@
-# Reagieren auf Klassifikationsergebnisse
+# Auf Klassifizierungsergebnisse reagieren
 
-## Anweisungen
+## Anleitung
 
-Ihr Gerät hat Bilder klassifiziert und verfügt über die Werte für die Vorhersagen. Ihr Gerät könnte diese Informationen nutzen, um etwas zu tun – es könnte sie an IoT Hub senden, damit andere Systeme sie verarbeiten, oder es könnte einen Aktuator wie eine LED steuern, die aufleuchtet, wenn die Frucht unreif ist.
+Dein Gerät hat Bilder klassifiziert und verfügt über die Vorhersagewerte. Dein Gerät kann diese Informationen verwenden, um etwas zu tun – es könnte sie zur Verarbeitung durch andere Systeme an IoT Hub senden oder einen Aktor steuern, beispielsweise eine LED einschalten, wenn die Frucht unreif ist.
 
-Fügen Sie Ihrem Gerät Code hinzu, um auf eine von Ihnen gewählte Weise zu reagieren – entweder Daten an einen IoT Hub senden, einen Aktuator steuern oder beides kombinieren und Daten an einen IoT Hub senden, der mit serverlosem Code bestimmt, ob die Frucht reif ist oder nicht, und einen Befehl zurücksendet, um einen Aktuator zu steuern.
+Füge deinem Gerät Code hinzu, damit es auf eine von dir gewählte Weise reagiert – entweder indem es Daten an IoT Hub sendet, einen Aktor steuert oder beides kombiniert und Daten an IoT Hub sendet, wo serverloser Code bestimmt, ob die Frucht reif ist, und einen Befehl zur Steuerung eines Aktors zurücksendet.
 
 ## Bewertungskriterien
 
-| Kriterium | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Reaktion auf Vorhersagen | War in der Lage, eine Reaktion auf Vorhersagen zu implementieren, die bei Vorhersagen mit demselben Wert konsistent funktioniert. | War in der Lage, eine Reaktion zu implementieren, die nicht von den Vorhersagen abhängt, wie z. B. das bloße Senden von Rohdaten an einen IoT Hub. | War nicht in der Lage, das Gerät so zu programmieren, dass es auf die Vorhersagen reagiert. |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Auf Vorhersagen reagieren | Es wurde eine Reaktion auf Vorhersagen implementiert, die bei Vorhersagen mit demselben Wert zuverlässig funktioniert. | Es wurde eine Reaktion implementiert, die nicht von den Vorhersagen abhängt, beispielsweise das bloße Senden von Rohdaten an IoT Hub. | Das Gerät konnte nicht so programmiert werden, dass es auf die Vorhersagen reagiert. |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

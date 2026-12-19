@@ -1,16 +1,16 @@
 # 음성을 텍스트로 변환 - Wio Terminal
 
-이 수업의 이 부분에서는 음성 서비스를 사용하여 캡처된 오디오의 음성을 텍스트로 변환하는 코드를 작성합니다.
+이 단원에서는 음성 서비스를 사용해 캡처한 오디오의 음성을 텍스트로 변환하는 코드를 작성합니다.
 
 ## 음성을 음성 서비스로 전송하기
 
-오디오는 REST API를 사용하여 음성 서비스로 전송할 수 있습니다. 음성 서비스를 사용하려면 먼저 액세스 토큰을 요청한 후 해당 토큰을 사용하여 REST API에 액세스해야 합니다. 이러한 액세스 토큰은 10분 후에 만료되므로 항상 최신 상태를 유지하기 위해 정기적으로 토큰을 요청해야 합니다.
+REST API를 사용해 오디오를 음성 서비스로 전송할 수 있습니다. 음성 서비스를 사용하려면 먼저 액세스 토큰을 요청한 다음, 해당 토큰으로 REST API에 액세스해야 합니다. 이 액세스 토큰은 10분 후에 만료되므로 항상 최신 상태를 유지하도록 코드에서 정기적으로 토큰을 요청해야 합니다.
 
 ### 작업 - 액세스 토큰 가져오기
 
-1. `smart-timer` 프로젝트를 열지 않았다면 열어주세요.
+1. 다음 항목을 엽니다. `smart-timer` 아직 열려 있지 않다면 프로젝트를 엽니다.
 
-1. `platformio.ini` 파일에 WiFi에 액세스하고 JSON을 처리하기 위한 다음 라이브러리 종속성을 추가하세요:
+1. WiFi에 액세스하고 JSON을 처리할 다음 라이브러리 종속성을 `platformio.ini` 파일에 추가합니다.
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. `config.h` 헤더 파일에 다음 코드를 추가하세요:
+1. 다음 코드를 `config.h` 헤더 파일에 추가합니다.
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    `<SSID>`와 `<PASSWORD>`를 WiFi에 대한 관련 값으로 바꿉니다.
+    다음 값을 `<SSID>` 및 `<PASSWORD>` WiFi에 맞는 값으로 바꿉니다.
 
-    `<API_KEY>`를 음성 서비스 리소스에 대한 API 키로 바꿉니다. `<LOCATION>`을 음성 서비스 리소스를 생성할 때 사용한 위치로 바꿉니다.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    `<LANGUAGE>`를 사용할 언어의 로케일 이름으로 바꿉니다. 예를 들어 영어의 경우 `en-GB`, 광둥어의 경우 `zn-HK`를 사용합니다. 지원되는 언어와 로케일 이름 목록은 [Microsoft 문서의 언어 및 음성 지원 문서](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text)에서 확인할 수 있습니다.
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    `TOKEN_URL` 상수는 위치를 제외한 토큰 발급자의 URL입니다. 이는 나중에 위치와 결합하여 전체 URL을 생성합니다.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Custom Vision에 연결하는 것과 마찬가지로, 토큰 발급 서비스에 연결하려면 HTTPS 연결을 사용해야 합니다. `config.h` 끝에 다음 코드를 추가하세요:
+1. Custom Vision에 연결할 때와 마찬가지로 토큰 발급 서비스에 연결하려면 HTTPS 연결을 사용해야 합니다. 끝에 `config.h`다음 코드를 추가합니다.
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    이는 Custom Vision에 연결할 때 사용한 것과 동일한 인증서입니다.
+    Custom Vision에 연결할 때 사용한 것과 동일한 인증서입니다.
 
-1. `main.cpp` 파일 상단에 WiFi 헤더 파일과 config 헤더 파일을 포함하세요:
+1. WiFi 헤더 파일과 config 헤더 파일의 include를 `main.cpp` 파일 맨 위에 추가합니다.
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@
     #include "config.h"
     ```
 
-1. `setup` 함수 위에 `main.cpp`에 WiFi에 연결하는 코드를 추가하세요:
+1. WiFi에 연결하는 코드를 `main.cpp` 위의 `setup` 함수에 추가합니다.
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@
     }
     ```
 
-1. 직렬 연결이 설정된 후 `setup` 함수에서 이 함수를 호출하세요:
+1. 직렬 연결이 설정된 후 `setup` 함수에서 이 함수를 호출합니다.
 
     ```cpp
     connectWiFi();
     ```
 
-1. `src` 폴더에 `speech_to_text.h`라는 새 헤더 파일을 생성하세요. 이 헤더 파일에 다음 코드를 추가하세요:
+1. 다음 폴더에 새 헤더 파일을 만들고 `src` 라는 이름을 지정합니다. `speech_to_text.h`이 헤더 파일에 다음 코드를 추가합니다.
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@
     SpeechToText speechToText;
     ```
 
-    이는 HTTP 연결, 구성 및 `mic.h` 헤더 파일에 필요한 헤더 파일을 포함하며, `SpeechToText`라는 클래스를 정의한 후 나중에 사용할 수 있는 해당 클래스의 인스턴스를 선언합니다.
+    여기에는 HTTP 연결과 구성을 위한 필수 헤더 파일 및 `mic.h` 헤더 파일이 포함되어 있으며, `SpeechToText`이라는 클래스를 정의한 다음 나중에 사용할 수 있도록 해당 클래스의 인스턴스를 선언합니다.
 
-1. 이 클래스의 `private` 섹션에 다음 두 필드를 추가하세요:
+1. 이 클래스의 `private` 섹션에 다음 필드 두 개를 추가합니다.
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client`는 HTTPS를 사용하는 WiFi 클라이언트로, 액세스 토큰을 가져오는 데 사용됩니다. 이 토큰은 `_access_token`에 저장됩니다.
+    은(는) HTTPS를 사용하는 WiFi 클라이언트이며 액세스 토큰을 가져오는 데 사용됩니다. 그런 다음 이 토큰은 `_token_client` 에 저장됩니다. `_access_token`.
 
-1. `private` 섹션에 다음 메서드를 추가하세요:
+1. 다음 메서드를 `private` 섹션에 추가합니다.
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@
     }
     ```
 
-    이 코드는 음성 리소스의 위치를 사용하여 토큰 발급 API의 URL을 생성합니다. 그런 다음 인증서를 사용하여 구성된 WiFi 클라이언트를 사용하여 웹 요청을 수행하는 `HTTPClient`를 생성합니다. API 키를 호출 헤더로 설정합니다. 그런 다음 인증서를 가져오기 위해 POST 요청을 수행하며, 오류가 발생하면 재시도합니다. 마지막으로 액세스 토큰이 반환됩니다.
+    이 코드는 음성 리소스의 위치를 사용해 토큰 발급자 API의 URL을 만듭니다. 그런 다음 웹 요청을 수행할 `HTTPClient` 를 생성하고, 토큰 엔드포인트 인증서로 구성된 WiFi 클라이언트를 사용하도록 설정합니다. 호출의 헤더로 API 키를 설정합니다. 그런 다음 인증서를 가져오기 위해 POST 요청을 보내고, 오류가 발생하면 재시도합니다. 마지막으로 액세스 토큰을 반환합니다.
 
-1. `public` 섹션에 액세스 토큰을 가져오는 메서드를 추가하세요. 이는 이후 수업에서 텍스트를 음성으로 변환하는 데 필요합니다.
+1. 의 `public` 섹션에 액세스 토큰을 가져오는 메서드를 추가합니다. 이후 단원에서 텍스트를 음성으로 변환할 때 이 메서드가 필요합니다.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@
     }
     ```
 
-1. `public` 섹션에 토큰 클라이언트를 설정하는 `init` 메서드를 추가하세요:
+1. 의 `public` 섹션에 토큰 클라이언트를 설정하는 `init` 메서드를 추가합니다.
 
     ```cpp
     void init()
@@ -199,15 +199,15 @@
     }
     ```
 
-    이는 WiFi 클라이언트에 인증서를 설정한 후 액세스 토큰을 가져옵니다.
+    이 코드는 WiFi 클라이언트에 인증서를 설정한 다음 액세스 토큰을 가져옵니다.
 
-1. `main.cpp`에 이 새 헤더 파일을 포함 지시문에 추가하세요:
+1. 에서 `main.cpp`이 새 헤더 파일을 include 지시문에 추가합니다.
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. `setup` 함수 끝에서 `mic.init` 호출 후 직렬 모니터에 `Ready`가 쓰여지기 전에 `SpeechToText` 클래스를 초기화하세요:
+1. 클래스를 `SpeechToText` 함수의 끝부분에서 초기화합니다. 단, `setup` 호출 이후이면서 `mic.init` 가 직렬 모니터에 기록되기 전이어야 합니다. `Ready` 직렬 모니터에 기록됩니다.
 
     ```cpp
     speechToText.init();
@@ -215,7 +215,7 @@
 
 ### 작업 - 플래시 메모리에서 오디오 읽기
 
-1. 이전 수업에서 오디오는 플래시 메모리에 기록되었습니다. 이 오디오는 Speech Services REST API로 전송되어야 하므로 플래시 메모리에서 읽어야 합니다. 메모리 내 버퍼에 로드할 수 없으므로 너무 큽니다. REST 호출을 수행하는 `HTTPClient` 클래스는 Arduino Stream을 사용하여 데이터를 스트리밍할 수 있습니다. 이는 데이터를 작은 청크로 로드하여 요청의 일부로 한 번에 하나씩 전송할 수 있는 클래스입니다. 스트림에서 `read`를 호출할 때마다 다음 데이터 블록이 반환됩니다. Arduino 스트림을 생성하여 플래시 메모리에서 데이터를 읽을 수 있습니다. `src` 폴더에 `flash_stream.h`라는 새 파일을 생성하고 다음 코드를 추가하세요:
+1. 이 단원의 앞부분에서 오디오를 플래시 메모리에 녹음했습니다. 이 오디오는 Speech Services REST API로 전송해야 하므로 플래시 메모리에서 읽어야 합니다. 크기가 너무 커서 메모리 내 버퍼에 로드할 수 없습니다. REST 호출을 수행하는 `HTTPClient` 클래스는 Arduino Stream을 사용해 데이터를 스트리밍할 수 있습니다. Arduino Stream은 데이터를 작은 청크 단위로 불러와 요청의 일부로 한 번에 하나씩 전송하는 클래스입니다. 스트림에서 `read` 을(를) 호출할 때마다 다음 데이터 블록이 반환됩니다. 플래시 메모리에서 읽을 수 있는 Arduino 스트림을 만들 수 있습니다. 다음 이름의 새 파일을 `flash_stream.h` 폴더에 만들고 `src` 다음 코드를 추가합니다.
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@
     };
     ```
 
-    이는 Arduino `Stream` 클래스를 상속받는 `FlashStream` 클래스를 선언합니다. 이는 추상 클래스이며, 파생 클래스는 인스턴스화되기 전에 몇 가지 메서드를 구현해야 하며, 이러한 메서드는 이 클래스에서 정의됩니다.
+    이 코드는 `FlashStream` 클래스를 선언하며, Arduino `Stream` 클래스를 상속합니다. 이 클래스는 추상 클래스이므로 인스턴스를 만들려면 파생 클래스에서 몇 가지 메서드를 구현해야 합니다. 이 클래스에서는 해당 메서드를 정의합니다.
 
-    ✅ Arduino Streams에 대한 자세한 내용은 [Arduino Stream 문서](https://www.arduino.cc/reference/en/language/functions/communication/stream/)를 참조하세요.
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. `private` 섹션에 다음 필드를 추가하세요:
+1. 다음 필드를 `private` 섹션에 추가합니다.
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    이는 플래시 메모리에서 읽은 데이터를 저장하기 위한 임시 버퍼와 플래시 메모리에서 읽을 현재 주소 및 플래시 메모리 장치를 저장하기 위한 필드를 정의합니다.
+    이 코드는 플래시 메모리에서 읽은 데이터를 저장할 임시 버퍼와 함께, 버퍼를 읽을 때의 현재 위치, 플래시 메모리에서 읽을 현재 주소, 플래시 메모리 장치를 저장할 필드를 정의합니다.
 
-1. `private` 섹션에 다음 메서드를 추가하세요:
+1. 의 `private` 섹션에 다음 메서드를 추가합니다.
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@
     }
     ```
 
-    이 코드는 현재 주소에서 플래시 메모리를 읽고 데이터를 버퍼에 저장합니다. 그런 다음 주소를 증가시켜 다음 호출이 메모리의 다음 블록을 읽습니다. 버퍼는 REST API에 한 번에 전송할 HTTPClient의 가장 큰 청크 크기를 기준으로 크기가 설정됩니다.
+    이 코드는 현재 주소의 플래시 메모리에서 데이터를 읽어 버퍼에 저장합니다. 그런 다음 주소를 증가시켜 다음 호출에서 다음 메모리 블록을 읽도록 합니다. 버퍼 크기는 `HTTPClient` 가 REST API로 한 번에 전송하는 최대 청크 크기에 맞춰 정해집니다.
 
-    > 💁 플래시 메모리를 지우는 작업은 그레인 크기를 사용해야 하지만, 읽는 작업은 그렇지 않습니다.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. 이 클래스의 `public` 섹션에 생성자를 추가하세요:
+1. 이 클래스의 `public` 섹션에 생성자를 추가합니다.
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@
     }
     ```
 
-    이 생성자는 플래시 메모리 블록의 시작부터 읽기를 시작하도록 모든 필드를 설정하고 첫 번째 데이터 청크를 버퍼에 로드합니다.
+    이 생성자는 플래시 메모리 블록의 시작 부분부터 읽도록 모든 필드를 설정하고, 첫 번째 데이터 청크를 버퍼에 로드합니다.
 
-1. `write` 메서드를 구현하세요. 이 스트림은 데이터만 읽으므로 아무 작업도 수행하지 않고 0을 반환할 수 있습니다:
+1. 메서드를 구현합니다. 이 스트림은 데이터만 읽으므로 아무 작업도 하지 않고 0을 반환하면 됩니다. `write` 다음과 같이 구현합니다.
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@
     }
     ```
 
-1. `peek` 메서드를 구현하세요. 이는 스트림을 이동하지 않고 현재 위치의 데이터를 반환합니다. 스트림에서 데이터를 읽지 않는 한 `peek`를 여러 번 호출해도 항상 동일한 데이터를 반환합니다.
+1. 메서드를 구현합니다. 이 메서드는 스트림을 이동시키지 않고 현재 위치의 데이터를 반환합니다. 이 메서드를 `peek` 여러 번 호출해도 스트림에서 데이터를 읽지 않는 한 항상 같은 데이터가 반환됩니다. `peek` 합니다.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@
     }
     ```
 
-1. `available` 함수를 구현하세요. 이는 스트림에서 읽을 수 있는 바이트 수를 반환하거나 스트림이 완료되면 -1을 반환합니다. 이 클래스의 경우 최대 사용 가능 크기는 HTTPClient의 청크 크기를 초과하지 않습니다. 이 스트림이 HTTP 클라이언트에서 사용되면 HTTP 클라이언트는 이 함수를 호출하여 사용 가능한 데이터 양을 확인한 다음 해당 데이터를 요청하여 REST API로 전송합니다. 각 청크가 HTTP 클라이언트의 청크 크기를 초과하지 않도록 해야 하므로 사용 가능한 데이터가 청크 크기보다 많으면 청크 크기가 반환됩니다. 적으면 사용 가능한 데이터가 반환됩니다. 모든 데이터가 스트리밍되면 -1이 반환됩니다.
+1. 함수를 구현합니다. 이 함수는 스트림에서 읽을 수 있는 바이트 수를 반환하거나, 스트림이 끝났으면 -1을 반환합니다. 이 클래스에서 사용 가능한 최대 데이터는 HTTPClient의 청크 크기를 넘지 않습니다. 이 스트림을 HTTP 클라이언트에서 사용하면, 클라이언트는 이 함수를 호출해 사용 가능한 데이터의 양을 확인한 다음 해당 양의 데이터를 요청해 REST API로 전송합니다. 각 청크가 HTTP 클라이언트의 청크 크기를 초과하지 않도록 합니다. 사용 가능한 데이터가 그보다 많으면 청크 크기를 반환하고, 적으면 사용 가능한 데이터의 양을 반환합니다. 모든 데이터가 스트리밍되면 -1을 반환합니다. `available` 합니다.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@
     }
     ```
 
-1. `read` 메서드를 구현하여 버퍼에서 다음 바이트를 반환하고 위치를 증가시킵니다. 위치가 버퍼 크기를 초과하면 플래시 메모리에서 다음 블록으로 버퍼를 채우고 위치를 재설정합니다.
+1. 메서드를 구현해 버퍼의 다음 바이트를 반환하고 위치를 증가시킵니다. 위치가 버퍼 크기를 초과하면 플래시 메모리의 다음 블록으로 버퍼를 채우고 위치를 초기화합니다. `read` 다음과 같이 구현합니다.
 
     ```cpp
     virtual int read()
@@ -346,7 +346,7 @@
     }
     ```
 
-1. `speech_to_text.h` 헤더 파일에 이 새 헤더 파일에 대한 포함 지시문을 추가하세요:
+1. 의 `speech_to_text.h` 헤더 파일에 새 헤더 파일을 위한 include 지시문을 추가합니다.
 
     ```cpp
     #include "flash_stream.h"
@@ -354,7 +354,7 @@
 
 ### 작업 - 음성을 텍스트로 변환하기
 
-1. 음성은 REST API를 통해 음성 서비스로 오디오를 전송하여 텍스트로 변환할 수 있습니다. 이 REST API는 토큰 발급자와 다른 인증서를 사용하므로 `config.h` 헤더 파일에 다음 코드를 추가하여 이 인증서를 정의하세요:
+1. REST API를 통해 음성 서비스로 오디오를 전송하면 음성을 텍스트로 변환할 수 있습니다. 이 REST API는 토큰 발급자와 인증서가 다르므로 다음 코드를 `config.h` 헤더 파일에 추가해 이 인증서를 정의합니다.
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. 이 파일에 위치를 제외한 음성 URL에 대한 상수를 추가하세요. 이는 나중에 위치와 언어와 결합하여 전체 URL을 생성합니다.
+1. 위치가 없는 음성 URL을 위한 상수를 이 파일에 추가합니다. 나중에 위치 및 언어와 결합해 전체 URL을 만듭니다.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. `speech_to_text.h` 헤더 파일에서 `SpeechToText` 클래스의 `private` 섹션에 음성 인증서를 사용하는 WiFi 클라이언트에 대한 필드를 정의하세요:
+1. 의 `speech_to_text.h` 헤더 파일에서 `private` 섹션에 있는 `SpeechToText` 클래스에 음성 인증서를 사용하는 WiFi 클라이언트 필드를 정의합니다.
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. `init` 메서드에서 이 WiFi 클라이언트에 인증서를 설정하세요:
+1. 의 `init` 메서드에서 이 WiFi 클라이언트에 인증서를 설정합니다.
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. `SpeechToText` 클래스의 `public` 섹션에 음성을 텍스트로 변환하는 메서드를 정의하는 다음 코드를 추가하세요:
+1. 다음 코드를 `public` 클래스의 `SpeechToText` 섹션에 추가해 음성을 텍스트로 변환하는 메서드를 정의합니다.
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@
     }
     ```
 
-1. 이 메서드에 음성 인증서로 구성된 WiFi 클라이언트를 사용하여 HTTP 클라이언트를 생성하고 위치와 언어로 설정된 음성 URL을 사용하는 다음 코드를 추가하세요:
+1. 이 메서드에 다음 코드를 추가해 음성 인증서로 구성된 WiFi 클라이언트를 사용하는 HTTP 클라이언트를 만들고, 위치와 언어를 설정한 음성 URL을 사용합니다.
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@
     httpClient.begin(_speech_client, url);
     ```
 
-1. 연결에 대한 몇 가지 헤더를 설정해야 합니다:
+1. 연결에 몇 가지 헤더를 설정해야 합니다.
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    이는 액세스 토큰을 사용한 인증, 샘플 속도를 사용한 오디오 형식, 클라이언트가 결과를 JSON으로 기대한다는 설정을 헤더로 설정합니다.
+    이 코드는 액세스 토큰을 사용한 인증 헤더와 샘플링 속도를 사용한 오디오 형식 헤더를 설정하고, 클라이언트가 결과를 JSON으로 받도록 지정합니다.
 
-1. 이 후 REST API 호출을 수행하는 다음 코드를 추가하세요:
+1. 그다음 다음 코드를 추가해 REST API를 호출합니다.
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@
     Serial.println("Speech sent!");
     ```
 
-    이는 `FlashStream`을 생성하고 이를 사용하여 데이터를 REST API로 스트리밍합니다.
+    이 코드는 `FlashStream` 를 생성하고 이를 사용해 REST API로 데이터를 스트리밍합니다.
 
-1. 아래에 다음 코드를 추가하세요:
+1. 그 아래에 다음 코드를 추가합니다.
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@
 
     이 코드는 응답 코드를 확인합니다.
 
-    응답 코드가 성공을 나타내는 200인 경우 결과를 가져와 JSON에서 디코딩하고 `DisplayText` 속성을 `text` 변수에 설정합니다. 이 속성은 음성의 텍스트 버전이 반환되는 속성입니다.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    응답 코드가 401인 경우 액세스 토큰이 만료된 것입니다(이 토큰은 10분 동안만 유효). 새 액세스 토큰을 요청하고 호출을 다시 수행합니다.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    그렇지 않으면 직렬 모니터에 오류를 보내고 `text`는 비어 있는 상태로 유지됩니다.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. 이 메서드 끝에 HTTP 클라이언트를 닫고 텍스트를 반환하는 다음 코드를 추가하세요:
+1. 이 메서드의 끝에 다음 코드를 추가해 HTTP 클라이언트를 닫고 텍스트를 반환합니다.
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@
     return text;
     ```
 
-1. `main.cpp`에서 새 `convertSpeechToText` 메서드를 `processAudio` 함수에서 호출한 후 직렬 모니터에 음성을 로그로 출력하세요:
+1. 에서 `main.cpp` 이 새 `convertSpeechToText` 메서드를 `processAudio` 함수에서 호출한 다음 음성을 직렬 모니터에 출력합니다.
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. 이 코드를 빌드하고 Wio Terminal에 업로드한 후 직렬 모니터를 통해 테스트하세요. 직렬 모니터에서 `Ready`를 확인한 후 C 버튼(왼쪽에 있는 버튼, 전원 스위치에 가장 가까운 버튼)을 누르고 말하세요. 4초 동안 오디오가 캡처된 후 텍스트로 변환됩니다.
+1. 이 코드를 빌드하고 Wio Terminal에 업로드한 뒤 직렬 모니터에서 테스트합니다. 직렬 모니터에 `Ready` 가 표시되면 C 버튼을 누르고 (전원 스위치에 가장 가까운 왼쪽 버튼입니다)말합니다. 오디오가 4초 동안 캡처된 다음 텍스트로 변환됩니다.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -527,7 +527,11 @@
 
 > 💁 이 코드는 [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) 폴더에서 찾을 수 있습니다.
 
-😀 음성을 텍스트로 변환하는 프로그램이 성공적으로 완료되었습니다!
+😀 음성을 텍스트로 변환하는 프로그램이 성공적으로 작동했습니다.!
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있지만, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

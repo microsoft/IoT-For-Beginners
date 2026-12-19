@@ -1,23 +1,25 @@
-# Vytvořte detektor kvality ovoce
+# Sestavte detektor kvality ovoce
 
 ## Pokyny
 
-Vytvořte detektor kvality ovoce!
+Sestavte detektor kvality ovoce!
 
-Využijte vše, co jste se dosud naučili, a sestavte prototyp detektoru kvality ovoce. Spusťte klasifikaci obrazu na základě blízkosti pomocí AI modelu běžícího na edge zařízení, uložte výsledky klasifikace do úložiště a ovládejte LED diodu na základě zralosti ovoce.
+Využijte vše, co jste se dosud naučili, a sestavte prototyp detektoru kvality ovoce. Spouštějte klasifikaci obrázků na základě vzdálenosti pomocí modelu AI běžícího na okrajovém zařízení, ukládejte výsledky klasifikace do úložiště a ovládejte LED podle zralosti ovoce.
 
-Měli byste být schopni to sestavit pomocí kódu, který jste napsali ve všech předchozích lekcích.
+Měli byste být schopni vše sestavit s využitím kódu, který jste napsali v dosavadních lekcích.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající | Dostatečné | Potřebuje zlepšení |
-| -------- | ---------- | ---------- | ------------------ |
-| Nastavení všech služeb | Byl schopen nastavit IoT Hub, aplikaci Azure Functions a úložiště Azure | Byl schopen nastavit IoT Hub, ale ne aplikaci Azure Functions nebo úložiště Azure | Nebyl schopen nastavit žádné internetové IoT služby |
-| Monitorování blízkosti a odesílání dat do IoT Hub, pokud je objekt blíže než předem definovaná vzdálenost, a spuštění kamery pomocí příkazu | Byl schopen měřit vzdálenost a odeslat zprávu do IoT Hub, když byl objekt dostatečně blízko, a odeslat příkaz ke spuštění kamery | Byl schopen měřit blízkost a odeslat data do IoT Hub, ale nebyl schopen odeslat příkaz ke spuštění kamery | Nebyl schopen měřit vzdálenost a odeslat zprávu do IoT Hub ani spustit příkaz |
-| Zachycení obrazu, jeho klasifikace a odeslání výsledků do IoT Hub | Byl schopen zachytit obraz, klasifikovat jej pomocí edge zařízení a odeslat výsledky do IoT Hub | Byl schopen klasifikovat obraz, ale ne pomocí edge zařízení, nebo nebyl schopen odeslat výsledky do IoT Hub | Nebyl schopen klasifikovat obraz |
-| Zapnutí nebo vypnutí LED diody v závislosti na výsledcích klasifikace pomocí příkazu odeslaného do zařízení | Byl schopen zapnout LED diodu pomocí příkazu, pokud bylo ovoce nezralé | Byl schopen odeslat příkaz do zařízení, ale ne ovládat LED diodu | Nebyl schopen odeslat příkaz k ovládání LED diody |
+| Kritéria | Vynikající | Dostačující | Je třeba zlepšit |
+| -------- | --------- | -------- | ----------------- |
+| Nakonfigurujte všechny služby | Podařilo se nastavit IoT Hub, aplikaci Azure Functions a Azure Storage | Podařilo se nastavit IoT Hub, ale nikoli aplikaci Azure Functions ani Azure Storage | Nepodařilo se nastavit žádné internetové služby IoT |
+| Sledujte vzdálenost a odešlete data do IoT Hub, pokud je objekt blíže než předem stanovená vzdálenost, a příkazem spusťte kameru | Podařilo se změřit vzdálenost a odeslat zprávu do IoT Hub, když byl objekt dostatečně blízko, a odeslat příkaz ke spuštění kamery | Podařilo se měřit vzdálenost a odesílat data do IoT Hub, ale nepodařilo se odeslat příkaz kameře | Nepodařilo se změřit vzdálenost a odeslat zprávu do IoT Hub ani spustit příkaz  |
+| Pořiďte snímek, klasifikujte jej a odešlete výsledky do IoT Hub | Podařilo se pořídit snímek, klasifikovat jej pomocí zařízení na okraji sítě a odeslat výsledky do IoT Hub | Podařilo se klasifikovat snímek, ale ne pomocí zařízení na okraji sítě, nebo se nepodařilo odeslat výsledky do IoT Hub | Nepodařilo se klasifikovat snímek |
+| Zapněte nebo vypněte LED podle výsledků klasifikace pomocí příkazu odeslaného zařízení | Podařilo se zapnout LED příkazem, pokud bylo ovoce nezralé | Podařilo se odeslat příkaz zařízení, ale nikoli ovládat LED | Nepodařilo se odeslat příkaz k ovládání LED |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

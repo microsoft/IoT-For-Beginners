@@ -1,40 +1,40 @@
-# Audio aufnehmen - Raspberry Pi
+# Audio aufnehmen – Raspberry Pi
 
-In diesem Teil der Lektion schreiben Sie Code, um Audio auf Ihrem Raspberry Pi aufzunehmen. Die Audioaufnahme wird durch einen Knopf gesteuert.
+In diesem Teil der Lektion schreiben Sie Code, um Audio auf Ihrem Raspberry Pi aufzunehmen. Die Audioaufnahme wird über eine Taste gesteuert.
 
 ## Hardware
 
-Der Raspberry Pi benötigt einen Knopf, um die Audioaufnahme zu steuern.
+Der Raspberry Pi benötigt eine Taste, um die Audioaufnahme zu steuern.
 
-Der Knopf, den Sie verwenden werden, ist ein Grove-Knopf. Dies ist ein digitaler Sensor, der ein Signal ein- oder ausschaltet. Diese Knöpfe können so konfiguriert werden, dass sie ein hohes Signal senden, wenn der Knopf gedrückt wird, und ein niedriges Signal, wenn er nicht gedrückt wird, oder umgekehrt.
+Die Taste, die Sie verwenden, ist eine Grove-Taste. Dabei handelt es sich um einen digitalen Sensor, der ein Signal ein- oder ausschaltet. Diese Tasten können so konfiguriert werden, dass sie ein High-Signal senden, wenn die Taste gedrückt wird, und andernfalls ein Low-Signal – oder umgekehrt: ein Low-Signal beim Drücken und ein High-Signal, wenn sie nicht gedrückt wird.
 
-Wenn Sie ein ReSpeaker 2-Mics Pi HAT als Mikrofon verwenden, müssen Sie keinen Knopf anschließen, da dieses HAT bereits einen eingebauten Knopf hat. Überspringen Sie diesen Abschnitt und fahren Sie mit dem nächsten fort.
+Wenn Sie ein ReSpeaker 2-Mics Pi HAT als Mikrofon verwenden, müssen Sie keine Taste anschließen, da dieses HAT bereits eine Taste besitzt. Fahren Sie mit dem nächsten Abschnitt fort.
 
-### Den Knopf anschließen
+### Taste anschließen
 
-Der Knopf kann an das Grove Base Hat angeschlossen werden.
+Die Taste kann an das Grove Base HAT angeschlossen werden.
 
-#### Aufgabe - Knopf anschließen
+#### Aufgabe – Taste anschließen
 
-![Ein Grove-Knopf](../../../../../translated_images/de/grove-button.a70cfbb809a85636.webp)
+![Eine Grove-Taste](../../../../../translated_images/de/grove-button.a70cfbb809a85636.webp)
 
-1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse des Knopfmoduls. Es passt nur in einer Richtung hinein.
+1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse am Tastenmodul. Es lässt sich nur in einer Richtung einstecken.
 
-1. Schalten Sie den Raspberry Pi aus und verbinden Sie das andere Ende des Grove-Kabels mit der digitalen Buchse, die mit **D5** auf dem Grove Base Hat am Pi markiert ist. Diese Buchse ist die zweite von links in der Reihe der Buchsen neben den GPIO-Pins.
+1. Schalten Sie den Raspberry Pi aus und verbinden Sie das andere Ende des Grove-Kabels mit der digitalen Buchse, die mit **D5** gekennzeichnet ist, auf dem am Pi angeschlossenen Grove Base HAT. Diese Buchse ist die zweite von links in der Buchsenreihe neben den GPIO-Pins.
 
-![Der Grove-Knopf, angeschlossen an Buchse D5](../../../../../translated_images/de/pi-button.c7a1a4f55943341c.webp)
+![Die Grove-Taste ist mit der Buchse D5 verbunden](../../../../../translated_images/de/pi-button.c7a1a4f55943341c.webp)
 
 ## Audio aufnehmen
 
-Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
+Sie können mit Python-Code Audio vom Mikrofon aufnehmen.
 
-### Aufgabe - Audio aufnehmen
+### Aufgabe – Audio aufnehmen
 
 1. Schalten Sie den Pi ein und warten Sie, bis er hochgefahren ist.
 
-1. Starten Sie VS Code, entweder direkt auf dem Pi oder über die Remote SSH-Erweiterung.
+1. Starten Sie VS Code entweder direkt auf dem Pi oder stellen Sie über die Erweiterung Remote SSH eine Verbindung her.
 
-1. Das PyAudio-Pip-Paket enthält Funktionen, um Audio aufzunehmen und wiederzugeben. Dieses Paket benötigt einige Audiobibliotheken, die zuerst installiert werden müssen. Führen Sie die folgenden Befehle im Terminal aus, um diese zu installieren:
+1. Das PyAudio-Pip-Paket enthält Funktionen zum Aufnehmen und Wiedergeben von Audio. Dieses Paket hängt von einigen Audiobibliotheken ab, die zuerst installiert werden müssen. Führen Sie die folgenden Befehle im Terminal aus, um sie zu installieren:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
     pip3 install pyaudio
     ```
 
-1. Erstellen Sie einen neuen Ordner namens `smart-timer` und fügen Sie eine Datei namens `app.py` zu diesem Ordner hinzu.
+1. Erstellen Sie einen neuen Ordner namens `smart-timer` und fügen Sie eine Datei namens `app.py` in diesen Ordner ein.
 
-1. Fügen Sie die folgenden Importe am Anfang dieser Datei hinzu:
+1. Fügen Sie am Anfang dieser Datei die folgenden Imports ein:
 
     ```python
     import io
@@ -60,26 +60,26 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
     from grove.factory import Factory
     ```
 
-    Dies importiert das `pyaudio`-Modul, einige Standard-Python-Module zur Verarbeitung von WAV-Dateien und das `grove.factory`-Modul, um eine `Factory` für die Erstellung einer Knopfklasse zu importieren.
+    Damit wird das `pyaudio` Modul sowie einige standardmäßige Python-Module zur Verarbeitung von Wave-Dateien und das `grove.factory` Modul zum Importieren einer `Factory` importiert, um eine Tastenklasse zu erstellen.
 
-1. Fügen Sie darunter Code hinzu, um einen Grove-Knopf zu erstellen.
+1. Fügen Sie darunter Code hinzu, um eine Grove-Taste zu erstellen.
 
-    Wenn Sie das ReSpeaker 2-Mics Pi HAT verwenden, verwenden Sie den folgenden Code:
+    Wenn Sie das ReSpeaker 2-Mics Pi HAT verwenden, nutzen Sie den folgenden Code:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Dies erstellt einen Knopf an Port **D17**, dem Port, an den der Knopf des ReSpeaker 2-Mics Pi HAT angeschlossen ist. Dieser Knopf ist so eingestellt, dass er ein niedriges Signal sendet, wenn er gedrückt wird.
+    Damit wird eine Taste am Port **D17**, erstellt, an den die Taste des ReSpeaker 2-Mics Pi HAT angeschlossen ist. Diese Taste ist so eingestellt, dass sie beim Drücken ein Low-Signal sendet.
 
-    Wenn Sie das ReSpeaker 2-Mics Pi HAT nicht verwenden und stattdessen einen Grove-Knopf am Base Hat angeschlossen haben, verwenden Sie diesen Code:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Dies erstellt einen Knopf an Port **D5**, der so eingestellt ist, dass er ein hohes Signal sendet, wenn er gedrückt wird.
+    Damit wird eine Taste am Port **D5** erstellt, die so eingestellt ist, dass sie beim Drücken ein High-Signal sendet.
 
 1. Erstellen Sie darunter eine Instanz der PyAudio-Klasse, um Audio zu verarbeiten:
 
@@ -87,7 +87,7 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
     audio = pyaudio.PyAudio()
     ```
 
-1. Deklarieren Sie die Hardware-Kartennummer für das Mikrofon und den Lautsprecher. Dies ist die Nummer der Karte, die Sie zuvor durch Ausführen von `arecord -l` und `aplay -l` gefunden haben.
+1. Geben Sie die Hardware-Kartennummer für das Mikrofon und den Lautsprecher an. Das ist die Nummer der Karte, die Sie zuvor in dieser Lektion durch Ausführen von `arecord -l` und `aplay -l` ermittelt haben.
 
     ```python
     microphone_card_number = <microphone card number>
@@ -96,15 +96,15 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
 
     Ersetzen Sie `<microphone card number>` durch die Nummer Ihrer Mikrofonkarte.
 
-    Ersetzen Sie `<speaker card number>` durch die Nummer Ihrer Lautsprecherkarte, dieselbe Nummer, die Sie in der `alsa.conf`-Datei festgelegt haben.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Deklarieren Sie darunter die Abtastrate, die für die Audioaufnahme und -wiedergabe verwendet werden soll. Sie müssen diese möglicherweise je nach verwendeter Hardware ändern.
+1. Geben Sie darunter die Abtastrate für die Audioaufnahme und -wiedergabe an. Je nach verwendeter Hardware müssen Sie diesen Wert möglicherweise ändern.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Wenn Sie später beim Ausführen dieses Codes Abtastratenfehler erhalten, ändern Sie diesen Wert auf `44100` oder `16000`. Je höher der Wert, desto besser die Klangqualität.
+    Wenn beim späteren Ausführen dieses Codes Fehler bezüglich der Abtastrate auftreten, ändern Sie diesen Wert in `44100` oder `16000`. Je höher der Wert ist, desto besser ist die Klangqualität.
 
 1. Erstellen Sie darunter eine neue Funktion namens `capture_audio`. Diese wird aufgerufen, um Audio vom Mikrofon aufzunehmen:
 
@@ -112,7 +112,7 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
     def capture_audio():
     ```
 
-1. Fügen Sie innerhalb dieser Funktion den folgenden Code hinzu, um das Audio aufzunehmen:
+1. Fügen Sie innerhalb dieser Funktion den folgenden Code ein, um Audio aufzunehmen:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
     stream.close()
     ```
 
-    Dieser Code öffnet einen Audioeingabestream mit dem PyAudio-Objekt. Dieser Stream nimmt Audio vom Mikrofon mit 16 kHz auf und speichert es in Puffern von jeweils 4096 Bytes.
+    Dieser Code öffnet mithilfe des PyAudio-Objekts einen Audio-Eingabestream. Über diesen Stream wird Audio mit 16 kHz vom Mikrofon aufgenommen und in Puffern mit einer Größe von 4096 Byte erfasst.
 
-    Der Code läuft in einer Schleife, solange der Grove-Knopf gedrückt wird, und liest diese 4096-Byte-Puffer jedes Mal in ein Array ein.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Weitere Informationen zu den Optionen, die an die `open`-Methode übergeben werden, finden Sie in der [PyAudio-Dokumentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Sobald der Knopf losgelassen wird, wird der Stream gestoppt und geschlossen.
+    Once the button is released, the stream is stopped and closed.
 
-1. Fügen Sie am Ende dieser Funktion den folgenden Code hinzu:
+1. Fügen Sie am Ende dieser Funktion den folgenden Code ein:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
     return wav_buffer
     ```
 
-    Dieser Code erstellt einen binären Puffer und schreibt alle aufgenommenen Audiodaten als [WAV-Datei](https://wikipedia.org/wiki/WAV). Dies ist eine Standardmethode, um unkomprimiertes Audio in eine Datei zu schreiben. Dieser Puffer wird dann zurückgegeben.
+    Dieser Code erstellt einen binären Puffer und schreibt das gesamte aufgenommene Audio als [WAV-Datei](https://wikipedia.org/wiki/WAV). Dies ist eine gängige Methode, unkomprimiertes Audio in eine Datei zu schreiben. Anschließend wird dieser Puffer zurückgegeben.
 
-1. Fügen Sie die folgende Funktion `play_audio` hinzu, um den Audiopuffer wiederzugeben:
+1. Fügen Sie die folgende `play_audio` Funktion hinzu, um den Audiopuffer wiederzugeben:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
             stream.close()
     ```
 
-    Diese Funktion öffnet einen weiteren Audiostream, diesmal für die Ausgabe - um das Audio abzuspielen. Sie verwendet dieselben Einstellungen wie der Eingabestream. Der Puffer wird dann als WAV-Datei geöffnet und in 4096-Byte-Stücken in den Ausgabestream geschrieben, um das Audio abzuspielen. Der Stream wird anschließend geschlossen.
+    Diese Funktion öffnet einen weiteren Audiostream, diesmal zur Ausgabe und Wiedergabe des Audios. Dabei werden dieselben Einstellungen wie für den Eingabestream verwendet. Anschließend wird der Puffer als Wave-Datei geöffnet und in 4096-Byte-Blöcken in den Ausgabestream geschrieben, wodurch das Audio wiedergegeben wird. Danach wird der Stream geschlossen.
 
-1. Fügen Sie den folgenden Code unterhalb der Funktion `capture_audio` hinzu, um in einer Schleife zu laufen, bis der Knopf gedrückt wird. Sobald der Knopf gedrückt wird, wird das Audio aufgenommen und anschließend abgespielt.
+1. Fügen Sie den folgenden Code unterhalb der `capture_audio` Funktion ein, um so lange eine Schleife auszuführen, bis die Taste gedrückt wird. Sobald die Taste gedrückt wird, wird Audio aufgenommen und anschließend wiedergegeben.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
         play_audio(buffer)
     ```
 
-1. Führen Sie den Code aus. Drücken Sie den Knopf und sprechen Sie in das Mikrofon. Lassen Sie den Knopf los, wenn Sie fertig sind, und Sie hören die Aufnahme.
+1. Führen Sie den Code aus. Drücken Sie die Taste und sprechen Sie ins Mikrofon. Lassen Sie die Taste los, wenn Sie fertig sind. Anschließend hören Sie die Aufnahme.
 
-    Sie können einige ALSA-Fehler erhalten, wenn die PyAudio-Instanz erstellt wird. Dies liegt an der Konfiguration des Pi für Audiogeräte, die Sie nicht haben. Sie können diese Fehler ignorieren.
+    Beim Erstellen der PyAudio-Instanz können einige ALSA-Fehler auftreten. Diese sind auf die Audiogerätekonfiguration des Pi für Geräte zurückzuführen, die Sie nicht besitzen. Sie können diese Fehler ignorieren.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,17 +200,21 @@ Sie können Audio vom Mikrofon mit Python-Code aufnehmen.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    Wenn Sie den folgenden Fehler erhalten:
+    Wenn der folgende Fehler auftritt:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    ändern Sie die `rate` entweder auf 44100 oder 16000.
+    ändern Sie dann den Wert von `rate` entweder in 44100 oder in 16000.
 
-> 💁 Sie finden diesen Code im Ordner [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi).
+> 💁 Diesen Code finden Sie im [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) -Ordner.
 
-😀 Ihr Audiorekorder-Programm war ein Erfolg!
+😀 Ihr Audiorecording-Programm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

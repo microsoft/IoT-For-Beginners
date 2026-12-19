@@ -1,14 +1,14 @@
-# Geofencing
+# Geozóny
 
-![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-14.63980c5150ae3c15.webp)
+![Náčrtový přehled této lekce](../../../../../translated_images/cs/lesson-14.63980c5150ae3c15.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Náčrt vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte větší verzi.
 
-Toto video poskytuje přehled o geofencích a jejich využití v Azure Maps, což jsou témata, která budou pokryta v této lekci:
+Toto video přináší přehled geozón a jejich použití v Azure Maps. Těmto tématům se budeme věnovat v této lekci:
 
-[![Geofencing s Azure Maps z Microsoft Developer IoT show](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Geofencing s Azure Maps v pořadu Microsoft Developer IoT](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Klikněte na obrázek výše pro zhlédnutí videa
+> 🎥 Kliknutím na obrázek výše přehrajete video
 
 ## Kvíz před lekcí
 
@@ -16,43 +16,43 @@ Toto video poskytuje přehled o geofencích a jejich využití v Azure Maps, co�
 
 ## Úvod
 
-V posledních třech lekcích jste použili IoT k lokalizaci nákladních vozů přepravujících vaše produkty z farmy do zpracovatelského centra. Zaznamenali jste GPS data, odeslali je do cloudu k uložení a zobrazili je na mapě. Dalším krokem ke zvýšení efektivity vašeho dodavatelského řetězce je získání upozornění, když se nákladní vůz blíží ke zpracovatelskému centru, aby tým potřebný k vykládce mohl být připraven s vysokozdvižnými vozíky a dalším vybavením ihned po příjezdu vozidla. Tímto způsobem mohou rychle vyložit náklad a vy nebudete platit za čekání nákladního vozu a řidiče.
+V posledních 3 lekcích jste pomocí IoT sledovali nákladní vozy převážející vaši úrodu z farmy do zpracovatelského střediska. Zachytili jste data GPS, odeslali je do cloudu k uložení a zobrazili je na mapě. Dalším krokem ke zvýšení efektivity dodavatelského řetězce je dostávat upozornění, když se nákladní vůz blíží ke zpracovatelskému středisku, aby se pracovníci potřební k vykládce mohli připravit s vysokozdvižnými vozíky a dalším vybavením ještě před příjezdem vozidla. Díky tomu mohou náklad rychle vyložit a vy nemusíte platit za čekání nákladního vozu a řidiče.
 
-V této lekci se naučíte o geofencích – definovaných geospaceálních oblastech, jako je například oblast v dosahu 2 km jízdy od zpracovatelského centra, a jak testovat, zda GPS souřadnice jsou uvnitř nebo vně geofence, abyste mohli zjistit, zda váš GPS senzor dorazil nebo opustil určitou oblast.
+V této lekci se seznámíte s geozónami – vymezenými geografickými oblastmi, například oblastí, do které lze dojet do 2 minut od zpracovatelského střediska – a zjistíte, jak ověřit, zda se souřadnice GPS nacházejí uvnitř, nebo vně geozóny. Díky tomu poznáte, zda váš snímač GPS do oblasti dorazil, nebo ji opustil.
 
-V této lekci se zaměříme na:
+V této lekci se budeme věnovat těmto tématům:
 
-* [Co jsou geofences](../../../../../3-transport/lessons/4-geofences)
-* [Definování geofence](../../../../../3-transport/lessons/4-geofences)
-* [Testování bodů vůči geofence](../../../../../3-transport/lessons/4-geofences)
-* [Použití geofencí ze serverless kódu](../../../../../3-transport/lessons/4-geofences)
+* [Co jsou geozóny](#what-are-geofences)
+* [Definování geozóny](#defining-a-geofence)
+* [Ověření bodů vůči geozóně](#testing-points-against-a-geofence)
+* [Použití geozón v bezserverovém kódu](#use-geofences-from-serverless-code)
 
-> 🗑 Toto je poslední lekce v tomto projektu, takže po dokončení této lekce a úkolu nezapomeňte vyčistit své cloudové služby. Budete je potřebovat k dokončení úkolu, takže se ujistěte, že nejprve úkol dokončíte.
+> 🗑 Toto je poslední lekce v tomto projektu, takže po jejím dokončení a splnění úkolu nezapomeňte odstranit cloudové služby. K dokončení úkolu je budete potřebovat, proto ho nejprve dokončete.
 >
-> Pokud potřebujete, podívejte se na [průvodce vyčištěním projektu](../../../clean-up.md) pro pokyny, jak to udělat.
+> V případě potřeby postupujte podle pokynů v příručce [k vyčištění projektu](../../../clean-up.md) .
 
-## Co jsou geofences
+## Co jsou geozóny
 
-Geofence je virtuální obvod pro geografickou oblast v reálném světě. Geofences mohou být kruhy definované jako bod a poloměr (například kruh o průměru 100 m kolem budovy) nebo polygon pokrývající oblast, jako je školní zóna, hranice města nebo univerzitní či kancelářský kampus.
+Geozóna je virtuální hranice skutečné geografické oblasti. Může mít podobu kružnice určené bodem a poloměrem (například kružnice o průměru 100 m kolem budovy)nebo mnohoúhelníku pokrývajícího oblast, jako je školní zóna, hranice města nebo areál univerzity či kanceláří.
 
-![Několik příkladů geofencí ukazujících kruhovou geofence kolem obchodu Microsoft a polygonovou geofence kolem západního kampusu Microsoft](../../../../../translated_images/cs/geofence-examples.172fbc534665769f.webp)
+![Příklady geozón: kruhová geozóna kolem firemního obchodu Microsoft a mnohoúhelníková geozóna kolem západního areálu Microsoftu](../../../../../translated_images/cs/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Možná jste již používali geofences, aniž byste o tom věděli. Pokud jste nastavili připomínku pomocí aplikace iOS Reminders nebo Google Keep na základě polohy, použili jste geofence. Tyto aplikace nastaví geofence na základě zadané polohy a upozorní vás, když váš telefon vstoupí do geofence.
+> 💁 Je možné, že jste geozóny už používali, aniž byste o tom věděli. Pokud jste si v aplikaci Připomínky pro iOS nebo Google Keep nastavili připomenutí podle polohy, použili jste geozónu. Tyto aplikace vytvoří geozónu kolem zadaného místa a upozorní vás, když do ní telefon vstoupí.
 
-Existuje mnoho důvodů, proč byste chtěli vědět, že vozidlo je uvnitř nebo vně geofence:
+Existuje mnoho důvodů, proč byste chtěli vědět, zda se vozidlo nachází uvnitř, nebo vně geozóny:
 
-* Příprava na vykládku – získání oznámení, že vozidlo dorazilo na místo, umožňuje týmu být připraven na vykládku vozidla, čímž se snižuje čekací doba vozidla. To může umožnit řidiči provést více dodávek za den s menší čekací dobou.
-* Daňová compliance – některé země, jako například Nový Zéland, účtují silniční daně za dieselová vozidla na základě hmotnosti vozidla při jízdě pouze po veřejných komunikacích. Použití geofencí umožňuje sledovat ujeté kilometry na veřejných komunikacích oproti soukromým cestám na místech, jako jsou farmy nebo oblasti těžby dřeva.
-* Monitorování krádeží – pokud by vozidlo mělo zůstat pouze v určité oblasti, například na farmě, a opustí geofence, mohlo být ukradeno.
-* Compliance s polohou – některé části pracovního místa, farmy nebo továrny mohou být nepřístupné pro určitá vozidla, například udržování vozidel přepravujících umělá hnojiva a pesticidy mimo pole s organickými produkty. Pokud je geofence vstoupena, vozidlo je mimo compliance a řidič může být upozorněn.
+* Příprava na vykládku – upozornění, že vozidlo dorazilo na místo, umožní pracovníkům připravit se na jeho vyložení a zkrátit dobu čekání. Řidič tak může za den uskutečnit více dodávek a méně čekat.
+* Dodržování daňových předpisů – některé země, například Nový Zéland, vybírají silniční daň za dieselová vozidla podle jejich hmotnosti, ale pouze při jízdě po veřejných komunikacích. Pomocí geozón můžete sledovat vzdálenost ujetou po veřejných komunikacích na rozdíl od soukromých cest v areálech, jako jsou farmy nebo těžební oblasti.
+* Sledování krádeží – pokud má vozidlo zůstat pouze v určité oblasti, například na farmě, a opustí geozónu, mohlo být odcizeno.
+* Dodržování pravidel pro pohyb v areálu – některé části pracoviště, farmy nebo továrny mohou být pro určitá vozidla nepřístupné. Například vozidla převážející umělá hnojiva a pesticidy mohou mít zakázán vjezd na pole, kde se pěstují bioprodukty. Pokud vozidlo vjede do takové geozóny, porušuje pravidla a řidiče lze upozornit.
 
-✅ Dokážete si představit další využití geofencí?
+✅ Napadají vás další způsoby využití geozón?
 
-Azure Maps, služba, kterou jste použili v předchozí lekci k vizualizaci GPS dat, vám umožňuje definovat geofences a poté testovat, zda bod je uvnitř nebo vně geofence.
+Azure Maps, služba, kterou jste v minulé lekci použili k vizualizaci dat GPS, umožňuje definovat geozóny a následně ověřit, zda se bod nachází uvnitř, nebo vně geozóny.
 
-## Definování geofence
+## Definování geozóny
 
-Geofences jsou definovány pomocí GeoJSON, stejně jako body, které byly přidány na mapu v předchozí lekci. V tomto případě místo `FeatureCollection` bodů obsahuje `FeatureCollection` s `Polygon`.
+Geozóny se definují pomocí GeoJSON stejně jako body přidané do mapy v předchozí lekci. V tomto případě místo toho, aby šlo o `FeatureCollection` z `Point` hodnot, jde o `FeatureCollection` obsahující `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geofences jsou definovány pomocí GeoJSON, stejně jako body, které byly přid
 }
 ```
 
-Každý bod na polygonu je definován jako dvojice zeměpisné délky a šířky v poli, a tyto body jsou v poli, které je nastaveno jako `coordinates`. V `Point` v předchozí lekci bylo `coordinates` pole obsahující 2 hodnoty, zeměpisnou šířku a délku, pro `Polygon` je to pole polí obsahující 2 hodnoty, zeměpisnou délku a šířku.
+Každý bod mnohoúhelníku je definován jako dvojice zeměpisné délky a šířky v poli a tyto body jsou uloženy v poli, které je nastaveno jako `coordinates`V objektu `Point` z minulé lekce byl prvek `coordinates` pole obsahující 2 hodnoty, zeměpisnou šířku a délku; u prvku `Polygon` jde o pole polí obsahujících 2 hodnoty, zeměpisnou délku a šířku.
 
-> 💁 Pamatujte, GeoJSON používá `zeměpisná délka, zeměpisná šířka` pro body, nikoli `zeměpisná šířka, zeměpisná délka`
+> 💁 Nezapomeňte, že GeoJSON používá pro body `longitude, latitude` , nikoli `latitude, longitude`
 
-Pole souřadnic polygonu vždy obsahuje o 1 více záznamů než počet bodů na polygonu, přičemž poslední záznam je stejný jako první, čímž se polygon uzavírá. Například pro obdélník by bylo 5 bodů.
+Pole souřadnic mnohoúhelníku vždy obsahuje o jednu položku více, než kolik má mnohoúhelník bodů. Poslední položka je stejná jako první, čímž se mnohoúhelník uzavře. Obdélník by například měl 5 bodů.
 
 ![Obdélník se souřadnicemi](../../../../../translated_images/cs/polygon-points.302193da381cb415.webp)
 
-Na obrázku výše je obdélník. Souřadnice polygonu začínají vlevo nahoře na 47,-122, poté se posunou doprava na 47,-121, poté dolů na 46,-121, poté doleva na 46,-122, a nakonec zpět na výchozí bod na 47,-122. To dává polygonu 5 bodů – vlevo nahoře, vpravo nahoře, vpravo dole, vlevo dole a nakonec vlevo nahoře pro uzavření.
+Na obrázku výše je obdélník. Souřadnice mnohoúhelníku začínají vlevo nahoře na hodnotě 47,-122, pokračují doprava na 47,-121, potom dolů na 46,-121, dále doleva na 46,-122 a nakonec zpět nahoru do výchozího bodu 47,-122. Mnohoúhelník tak má 5 bodů: levý horní, pravý horní, pravý dolní, levý dolní a znovu levý horní, kterým se uzavírá.
 
-✅ Zkuste vytvořit GeoJSON polygon kolem vašeho domova nebo školy. Použijte nástroj jako [GeoJSON.io](https://geojson.io/).
+✅ Zkuste vytvořit mnohoúhelník GeoJSON kolem svého domova nebo školy. Použijte nástroj, jako je [GeoJSON.io](https://geojson.io/).
 
-### Úkol – definování geofence
+### Úkol – definování geozóny
 
-Aby bylo možné použít geofence v Azure Maps, musí být nejprve nahrána do vašeho účtu Azure Maps. Po nahrání získáte jedinečné ID, které můžete použít k testování bodu vůči geofence. K nahrání geofencí do Azure Maps je potřeba použít webové API map. Můžete volat webové API Azure Maps pomocí nástroje nazvaného [curl](https://curl.se).
+Abyste mohli geozónu používat v Azure Maps, musíte ji nejprve nahrát do svého účtu Azure Maps. Po nahrání získáte jedinečné ID, které můžete použít k ověření bodu vůči geozóně. K nahrání geozón do Azure Maps je třeba použít webové rozhraní API Maps. Volání webového rozhraní API Azure Maps můžete provést pomocí nástroje [curl](https://curl.se).
 
-> 🎓 Curl je nástroj příkazového řádku pro provádění požadavků na webové koncové body
+> 🎓 Curl je nástroj příkazového řádku pro odesílání požadavků webovým koncovým bodům
 
-1. Pokud používáte Linux, macOS nebo novější verzi Windows 10, pravděpodobně již máte curl nainstalovaný. Spusťte následující příkaz z vašeho terminálu nebo příkazového řádku pro ověření:
+1. Pokud používáte Linux, macOS nebo novější verzi Windows 10, pravděpodobně už máte curl nainstalovaný. Ověřte to spuštěním následujícího příkazu v terminálu nebo příkazovém řádku:
 
     ```sh
     curl --version
     ```
 
-    Pokud nevidíte informace o verzi curl, budete jej muset nainstalovat ze [stránky ke stažení curl](https://curl.se/download.html).
+    Pokud se nezobrazí informace o verzi curl, budete si ho muset nainstalovat ze stránky [pro stažení curl](https://curl.se/download.html).
 
-    > 💁 Pokud máte zkušenosti s Postmanem, můžete jej použít místo toho, pokud preferujete.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Vytvořte GeoJSON soubor obsahující polygon. Budete jej testovat pomocí vašeho GPS senzoru, takže vytvořte polygon kolem vaší aktuální polohy. Můžete jej vytvořit ručně úpravou příkladu GeoJSON uvedeného výše nebo použít nástroj jako [GeoJSON.io](https://geojson.io/).
+1. Vytvořte soubor GeoJSON obsahující mnohoúhelník. Budete ho testovat pomocí snímače GPS, proto vytvořte mnohoúhelník kolem své aktuální polohy. Můžete ho vytvořit ručně úpravou výše uvedeného příkladu GeoJSON nebo použít nástroj, jako je [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON musí obsahovat `FeatureCollection`, obsahující `Feature` s `geometry` typu `Polygon`.
+    GeoJSON musí obsahovat prvek `FeatureCollection`obsahující prvek `Feature` s prvkem `geometry` typu `Polygon`.
 
-    Musíte také přidat prvek `properties` na stejné úrovni jako prvek `geometry`, a tento musí obsahovat `geometryId`:
+    Je **NUTNÉ** také přidat prvek `properties` na stejné úrovni jako prvek `geometry` a ten musí obsahovat prvek `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Aby bylo možné použít geofence v Azure Maps, musí být nejprve nahrána do 
     }
     ```
 
-    Pokud použijete [GeoJSON.io](https://geojson.io/), budete muset tento prvek ručně přidat do prázdného prvku `properties`, buď po stažení JSON souboru, nebo v JSON editoru v aplikaci.
+    Pokud použijete [GeoJSON.io](https://geojson.io/), budete muset tuto položku ručně přidat do prázdného prvku `properties` buď po stažení souboru JSON, nebo v editoru JSON v aplikaci.
 
-    Tento `geometryId` musí být v tomto souboru jedinečný. Můžete nahrát více geofencí jako více `Features` v `FeatureCollection` ve stejném GeoJSON souboru, pokud má každá z nich jiný `geometryId`. Polygony mohou mít stejný `geometryId`, pokud jsou nahrány z jiného souboru v jiném čase.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Uložte tento soubor jako `geofence.json` a přejděte do místa, kde je uložen, ve vašem terminálu nebo konzoli.
+1. Uložte tento soubor jako `geofence.json`a v terminálu nebo konzoli přejděte do umístění, kam jste ho uložili.
 
-1. Spusťte následující příkaz curl pro vytvoření GeoFence:
+1. Spuštěním následujícího příkazu curl vytvořte geozónu:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ Aby bylo možné použít geofence v Azure Maps, musí být nejprve nahrána do 
          --data @geofence.json
     ```
 
-    Nahraďte `<subscription_key>` v URL klíčem API pro váš účet Azure Maps.
+    V adrese URL nahraďte `<subscription_key>` klíčem API svého účtu Azure Maps.
 
-    URL se používá k nahrání mapových dat prostřednictvím API `https://atlas.microsoft.com/mapData/upload`. Volání zahrnuje parametr `api-version` pro specifikaci, kterou verzi API Azure Maps použít, což umožňuje API měnit se v průběhu času, ale zachovat zpětnou kompatibilitu. Formát dat, která jsou nahrána, je nastaven na `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    Tento příkaz provede POST požadavek na API pro nahrání a vrátí seznam hlaviček odpovědi, který zahrnuje hlavičku nazvanou `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Aby bylo možné použít geofence v Azure Maps, musí být nejprve nahrána do 
     content-length: 0
     ```
 
-    > 🎓 Při volání webového koncového bodu můžete předat parametry volání přidáním `?` následovaného dvojicemi klíč-hodnota jako `key=value`, oddělenými znakem `&`.
+    > 🎓 Při volání webového koncového bodu můžete předat parametry tak, že k volání přidáte `?` a za něj uvedete dvojice klíč-hodnota, například `key=value`, přičemž jednotlivé dvojice klíč-hodnota oddělíte znakem `&`.
 
-1. Azure Maps tento požadavek nezpracovává okamžitě, takže budete muset zkontrolovat, zda požadavek na nahrání byl dokončen, pomocí URL uvedené v hlavičce `location`. Proveďte GET požadavek na tuto URL pro zjištění stavu. Budete muset přidat váš klíč předplatného na konec URL `location` přidáním `&subscription-key=<subscription_key>` na konec, nahrazením `<subscription_key>` klíčem API pro váš účet Azure Maps. Spusťte následující příkaz:
+1. Azure Maps požadavek nezpracuje okamžitě, takže je třeba ověřit, zda bylo nahrávání dokončeno, a to pomocí adresy URL uvedené v hlavičce `location` . Na tuto adresu odešlete požadavek GET a zjistěte stav. Na konec adresy `location` URL je třeba přidat `&subscription-key=<subscription_key>` a nahradit `<subscription_key>` klíčem API svého účtu Azure Maps. Spusťte následující příkaz:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Nahraďte `<location>` hodnotou hlavičky `location` a `<subscription_key>` klíčem API pro váš účet Azure Maps.
+    Nahraďte `<location>` hodnotou hlavičky `location` a `<subscription_key>` klíčem API svého účtu Azure Maps.
 
 1. Zkontrolujte hodnotu `status` v odpovědi. Pokud není `Succeeded`, počkejte minutu a zkuste to znovu.
 
-1. Jakmile se stav vrátí jako `Succeeded`, podívejte se na `resourceLocation` z odpovědi. Tento obsahuje podrobnosti o jedinečném ID (známém jako UDID) pro GeoJSON objekt. UDID je hodnota za `metadata/`, a nezahrnuje `api-version`. Například pokud `resourceLocation` bylo:
+1. Jakmile bude stav `Succeeded`, podívejte se na `resourceLocation` z odpovědi. Obsahuje podrobnosti o jedinečném ID (známém jako UDID) objektu GeoJSON. UDID je hodnota za `metadata/`, bez samotného `api-version`. Pokud například `resourceLocation` mělo hodnotu:
 
     ```json
     {
@@ -189,37 +189,38 @@ Aby bylo možné použít geofence v Azure Maps, musí být nejprve nahrána do 
 
     Pak by UDID bylo `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Uchovejte si kopii tohoto UDID, protože jej budete potřebovat k testování geofence.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Testování bodů vůči geofence
+## Ověření bodů vůči geozóně
 
-Jakmile byl polygon nahrán do Azure Maps, můžete testovat bod, zda je uvnitř nebo vně geofence. Uděláte to provedením požadavku na webové API, předáním UDID geofence a zeměpisné šířky a délky bodu k testování.
+Po nahrání mnohoúhelníku do Azure Maps můžete ověřit, zda se bod nachází uvnitř, nebo vně geozóny. Provedete to odesláním požadavku webovému rozhraní API, ve kterém předáte UDID geozóny a zeměpisnou šířku a délku testovaného bodu.
 
-Při provádění tohoto požadavku můžete také předat hodnotu nazvanou `searchBuffer`. Tato hodnota určuje, jak přesné má být vrácení výsledků. Důvodem je, že GPS není dokonale přesné a někdy mohou být polohy odchýlené o metry nebo více. Výchozí hodnota pro search buffer je 50 m, ale můžete nastavit hodnoty od 0 m do 500 m.
+Při tomto požadavku můžete předat také hodnotu nazvanou `searchBuffer`. Ta určuje, jak přesné mají být výsledky vrácené rozhraním Maps API. Důvodem je, že GPS není dokonale přesné a poloha se někdy může lišit o několik metrů i více. Výchozí hodnota vyhledávacího pásma je 50 m, lze ji však nastavit na hodnotu od 0 m do 500 m.
 
-Když jsou výsledky vráceny z volání API, jedna z částí výsledku je `distance`, měřená k nejbližšímu bodu na okraji geofence, s kladnou hodnotou, pokud je bod vně geofence, a zápornou, pokud je uvnitř geofence. Pokud je tato vzdálenost menší než search buffer, skutečná vzdálenost je vrácena v metrech, jinak je hodnota 999 nebo -999. 999 znamená, že bod je vně geofence o více než search buffer, -999 znamená, že je uvnitř geofence o více než search buffer.
+Jednou z částí výsledku vráceného voláním API je `distance` vzdálenost k nejbližšímu bodu na hranici geozóny. Pokud se bod nachází vně geozóny, je hodnota kladná; pokud uvnitř, je záporná. Je-li tato vzdálenost menší než vyhledávací pásmo, vrátí se skutečná vzdálenost v metrech. Jinak je hodnota 999 nebo -999. Hodnota 999 znamená, že bod leží vně geozóny dále než ve vzdálenosti vyhledávacího pásma; hodnota -999 znamená, že leží uvnitř geozóny dále než ve vzdálenosti vyhledávacího pásma.
 
-![Geofence s 50m search buffer kolem ní](../../../../../translated_images/cs/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Geozóna s vyhledávacím pásmem 50 m kolem ní](../../../../../translated_images/cs/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Na obrázku výše má geofence 50m search buffer.
+Na obrázku výše má geozóna vyhledávací pásmo 50 m.
 
-* Bod uprostřed geofence, dobře uvnitř search buffer, má vzdálenost **-999**
-* Bod dobře vně search buffer má vzdálenost **999**
-* Bod uvnitř geofence a uvnitř search buffer, 6m od geofence, má vzdálenost **6m**
-* Bod vně geofence a uvnitř search buffer, 39m od geofence, má vzdálenost **39m**
+* Bod ve středu geozóny, tedy hluboko uvnitř vyhledávacího pásma, má vzdálenost **-999**
+* Bod ležící daleko za hranicí vyhledávacího pásma má vzdálenost **999**
+* Bod uvnitř geozóny a zároveň ve vyhledávacím pásmu, 6 m od hranice geozóny, má vzdálenost **6 m**
+* Bod vně geozóny, ale ve vyhledávacím pásmu, 39 m od hranice geozóny, má vzdálenost **39 m**
 
-Je důležité znát vzdálenost k okraji geofence a kombinovat ji s dalšími informacemi, jako jsou jiné GPS záznamy, rychlost a silniční data při rozhodování na základě polohy vozidla.
+Při rozhodování na základě polohy vozidla je důležité znát vzdálenost od hranice geozóny a kombinovat tyto informace s dalšími údaji, například s dalšími měřeními GPS, rychlostí a daty o silnicích.
 
-Například si představte GPS záznamy ukazující, že vozidlo jelo po silnici, která končí vedle geofence. Pokud jediná GPS hodnota není přesná a umístí vozidlo uvnitř geofence, přestože tam není žádný přístup pro vozidla, může být ignorována.
+Představte si například, že měření GPS ukazují, že vozidlo jede po silnici, která vede podél geozóny. Pokud je jedna hodnota GPS nepřesná a umístí vozidlo dovnitř geozóny, přestože do ní nevede žádná cesta pro vozidla, lze tuto hodnotu ignorovat.
 
-![GPS stopa ukazující vozidlo projíždějící kolem kampusu Microsoft na 520, s GPS záznamy podél silnice kromě jednoho na kampusu, uvnitř geofence](../../../../../translated_images/cs/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-Na obrázku je geofence pokrývající část kampusu Microsoftu. Červená čára ukazuje trasu nákladního vozu jedoucího po dálnici 520, s kruhy označujícími GPS záznamy. Většina záznamů je přesná a odpovídá trase po dálnici 520, ale jeden nepřesný záznam se nachází uvnitř geofence. Tento záznam nemůže být správný – neexistují žádné silnice, po kterých by se nákladní vůz mohl náhle odchýlit z dálnice 520 na kampus a poté se vrátit zpět na dálnici 520. Kód, který kontroluje tuto geofence, bude muset vzít v úvahu předchozí záznamy, než začne jednat na základě výsledků testu geofence.
+![Trasa GPS zobrazující vozidlo projíždějící kolem kampusu Microsoftu po dálnici 520, se záznamy GPS podél silnice kromě jednoho v areálu, uvnitř geofence](../../../../../translated_images/cs/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Jaké další údaje byste potřebovali zkontrolovat, abyste zjistili, zda lze GPS záznam považovat za správný?
+Na obrázku výše je geofence přes část kampusu Microsoftu. Červená čára znázorňuje nákladní vůz jedoucí po dálnici 520, kruhy označují záznamy GPS. Většina z nich je přesná a leží podél dálnice 520, jeden nepřesný záznam se nachází uvnitř geofence. Tento záznam nemůže být správný – nejsou tu žádné silnice, po kterých by nákladní vůz mohl náhle odbočit z dálnice 520 do areálu a pak se vrátit na dálnici 520. Kód, který tuto geofence kontroluje, bude muset před zpracováním výsledků testu geofence zohlednit předchozí záznamy.
 
-### Úkol – testování bodů proti geofence
+✅ Jaká další data byste potřebovali zkontrolovat, abyste zjistili, zda lze záznam GPS považovat za správný?
 
-1. Začněte vytvořením URL pro dotaz na webové API. Formát je:
+### Úloha – testování bodů vůči geofence
+
+1. Nejprve sestavte adresu URL pro dotaz webového rozhraní API. Formát je:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
@@ -227,29 +228,29 @@ Na obrázku je geofence pokrývající část kampusu Microsoftu. Červená čá
 
     Nahraďte `<subscription_key>` klíčem API pro váš účet Azure Maps.
 
-    Nahraďte `<UDID>` UDID geofence z předchozího úkolu.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Nahraďte `<lat>` a `<lon>` zeměpisnou šířkou a délkou, které chcete otestovat.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Toto URL používá API `https://atlas.microsoft.com/spatial/geofence/json` k dotazování na geofence definovanou pomocí GeoJSON. Cílí na verzi API `1.0`. Parametr `deviceId` je povinný a měl by být názvem zařízení, ze kterého pochází zeměpisná šířka a délka.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Výchozí vyhledávací buffer je 50 m, a můžete jej změnit přidáním dalšího parametru `searchBuffer=<distance>`, kde `<distance>` nastavíte na vzdálenost vyhledávacího bufferu v metrech, od 0 do 500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Použijte curl k provedení GET požadavku na toto URL:
+1. Pomocí curl odešlete na tuto adresu URL požadavek GET:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Pokud obdržíte odpověď s kódem `BadRequest` a chybou:
+    > 💁 Pokud obdržíte kód odpovědi `BadRequest`, s chybou:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > pak vašemu GeoJSON chybí sekce `properties` s `geometryId`. Budete muset upravit svůj GeoJSON, poté zopakovat výše uvedené kroky, znovu nahrát a získat nové UDID.
+    > pak ve vašem GeoJSON chybí oddíl `properties` s položkou `geometryId`. Budete muset GeoJSON opravit a pak zopakovat výše uvedené kroky, znovu ho nahrát a získat nové UDID.
 
-1. Odpověď bude obsahovat seznam `geometries`, jednu pro každý polygon definovaný v GeoJSON použitý k vytvoření geofence. Každá geometrie má 3 zajímavá pole: `distance`, `nearestLat` a `nearestLon`.
+1. Odpověď bude obsahovat seznam `geometries`, jednu pro každý mnohoúhelník definovaný v GeoJSON použitém k vytvoření geofence. Každá geometrie má 3 důležitá pole, `distance`, `nearestLat` a `nearestLon`.
 
     ```output
     {
@@ -268,39 +269,39 @@ Na obrázku je geofence pokrývající část kampusu Microsoftu. Červená čá
     }
     ```
 
-    * `nearestLat` a `nearestLon` jsou zeměpisná šířka a délka bodu na okraji geofence, který je nejblíže testované poloze.
+    * `nearestLat` a `nearestLon` jsou zeměpisná šířka a délka bodu na hranici geofence, který je nejblíže testované poloze.
 
-    * `distance` je vzdálenost od testované polohy k nejbližšímu bodu na okraji geofence. Záporná čísla znamenají uvnitř geofence, kladná venku. Tato hodnota bude menší než 50 (výchozí vyhledávací buffer) nebo 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Opakujte tento proces několikrát s polohami uvnitř i vně geofence.
+1. Opakujte tento postup několikrát pro polohy uvnitř i vně geofence.
 
-## Použití geofence ze serverless kódu
+## Použití geofence v bezserverovém kódu
 
-Nyní můžete přidat nový trigger do vaší Functions aplikace, který bude testovat data GPS událostí z IoT Hub proti geofence.
+Do aplikace Functions teď můžete přidat nový trigger a testovat data událostí GPS z IoT Hubu vůči geofence.
 
-### Consumer groups
+### Skupiny příjemců
 
-Jak si pamatujete z předchozích lekcí, IoT Hub umožňuje přehrávat události, které byly přijaty hubem, ale nebyly zpracovány. Co se ale stane, pokud se připojí více triggerů? Jak bude vědět, který z nich zpracoval které události?
+Jak si jistě pamatujete z předchozích lekcí, IoT Hub umožňuje znovu přehrát události, které hub přijal, ale které nebyly zpracovány. Co se ale stane, když se připojí více triggerů? Jak pozná, který z nich zpracoval které události?
 
-Odpověď je, že to nemůže! Místo toho můžete definovat více samostatných připojení pro čtení událostí, a každé z nich může spravovat přehrávání nepřečtených zpráv. Tyto se nazývají *consumer groups*. Když se připojíte k endpointu, můžete specifikovat, ke které consumer group se chcete připojit. Každá komponenta vaší aplikace se připojí k jiné consumer group.
+Odpověď zní, že to nedokáže! Místo toho můžete definovat několik samostatných připojení pro čtení událostí a každé z nich může spravovat opakované přehrání nepřečtených zpráv. Tato připojení se nazývají *skupiny příjemců*. Při připojení ke koncovému bodu můžete určit, ke které skupině příjemců se chcete připojit. Každá součást aplikace se připojí k jiné skupině příjemců
 
-![Jeden IoT Hub se 3 consumer groups distribuující stejné zprávy do 3 různých Functions aplikací](../../../../../translated_images/cs/consumer-groups.a3262e26fc27ba20.webp)
+![Jeden IoT Hub se 3 skupinami příjemců, které distribuují stejné zprávy do 3 různých aplikací Functions](../../../../../translated_images/cs/consumer-groups.a3262e26fc27ba20.webp)
 
-Teoreticky se může ke každé consumer group připojit až 5 aplikací, a všechny obdrží zprávy, když dorazí. Nejlepší praxí je mít pouze jednu aplikaci přistupující ke každé consumer group, aby se zabránilo duplicitnímu zpracování zpráv a zajistilo, že při restartování budou všechny zařazené zprávy správně zpracovány. Například pokud spustíte svou Functions aplikaci lokálně i v cloudu, obě budou zpracovávat zprávy, což povede k duplicitním blobům uloženým v úložišti.
+Teoreticky se ke každé skupině příjemců může připojit až 5 aplikací a všechny budou dostávat příchozí zprávy. Doporučuje se, aby ke každé skupině příjemců měla přístup pouze jedna aplikace. Předejdete tak duplicitnímu zpracování zpráv a zajistíte, že se po restartování správně zpracují všechny zprávy ve frontě. Pokud byste například spustili aplikaci Functions místně a zároveň ji provozovali v cloudu, zprávy by zpracovávaly obě aplikace, což by vedlo k duplicitním objektům blob uloženým v účtu úložiště.
 
-Pokud zkontrolujete soubor `function.json` pro IoT Hub trigger, který jste vytvořili v dřívější lekci, uvidíte consumer group v sekci vazby triggeru event hubu:
+Pokud se podíváte do souboru `function.json` pro trigger IoT Hubu, který jste vytvořili v dřívější lekci, uvidíte skupinu příjemců v části vazby triggeru event hubu:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Když vytvoříte IoT Hub, získáte výchozí consumer group `$Default`. Pokud chcete přidat další trigger, můžete to udělat pomocí nové consumer group.
+Když vytvoříte IoT Hub, ve výchozím nastavení získáte `$Default` skupinu příjemců. Pokud chcete přidat další trigger, můžete ho přidat pomocí nové skupiny příjemců.
 
-> 💁 V této lekci použijete jinou funkci k testování geofence než tu, která se používá k ukládání GPS dat. To má ukázat, jak používat consumer groups a oddělit kód, aby byl snazší na čtení a pochopení. V produkční aplikaci existuje mnoho způsobů, jak to můžete navrhnout – umístění obou do jedné funkce, použití triggeru na úložišti k spuštění funkce pro kontrolu geofence, nebo použití více funkcí. Neexistuje „správný způsob“, záleží na zbytku vaší aplikace a vašich potřebách.
+> 💁 V této lekci použijete k testování geofence jinou funkci, než jaká se používá k ukládání dat GPS. Ukážeme si tak použití skupin příjemců a oddělení kódu, aby se snáze četl a chápal. V produkční aplikaci můžete její architekturu navrhnout mnoha způsoby – umístit obě činnosti do jedné funkce, použít trigger účtu úložiště ke spuštění funkce, která geofence ověří, nebo použít více funkcí. Neexistuje jediný „správný způsob“; záleží na zbytku aplikace a vašich potřebách.
 
-### Úkol – vytvoření nové consumer group
+### Úloha – vytvoření nové skupiny příjemců
 
-1. Spusťte následující příkaz k vytvoření nové consumer group nazvané `geofence` pro váš IoT Hub:
+1. Spuštěním následujícího příkazu vytvořte pro svůj IoT Hub novou skupinu příjemců s názvem `geofence` :
 
     ```sh
     az iot hub consumer-group create --name geofence \
@@ -309,14 +310,14 @@ Když vytvoříte IoT Hub, získáte výchozí consumer group `$Default`. Pokud 
 
     Nahraďte `<hub_name>` názvem, který jste použili pro svůj IoT Hub.
 
-1. Pokud chcete vidět všechny consumer groups pro IoT Hub, spusťte následující příkaz:
+1. Pokud chcete zobrazit všechny skupiny příjemců pro IoT Hub, spusťte následující příkaz:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvem, který jste použili pro svůj IoT Hub. Tento příkaz zobrazí všechny consumer groups.
+    Nahraďte `<hub_name>` názvem, který jste použili pro svůj IoT Hub. Zobrazí se tak všechny skupiny příjemců.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Když vytvoříte IoT Hub, získáte výchozí consumer group `$Default`. Pokud 
     geofence  gps-sensor
     ```
 
-> 💁 Když jste v dřívější lekci spustili monitor událostí IoT Hub, připojil se k výchozí consumer group `$Default`. Proto nemůžete spustit monitor událostí a trigger událostí současně. Pokud chcete spustit obojí, můžete použít jiné consumer groups pro všechny vaše Functions aplikace a ponechat `$Default` pro monitor událostí.
+> 💁 Když jste v dřívější lekci spustili monitor událostí IoT Hubu, připojil se ke skupině příjemců `$Default` . Proto nelze současně spustit monitor událostí a trigger událostí. Pokud chcete spustit obojí, můžete pro všechny aplikace Functions použít jiné skupiny příjemců a skupinu `$Default` ponechat monitoru událostí.
 
-### Úkol – vytvoření nového IoT Hub triggeru
+### Úloha – vytvoření nového triggeru IoT Hubu
 
-1. Přidejte nový trigger událostí IoT Hub do vaší aplikace `gps-trigger`, kterou jste vytvořili v dřívější lekci. Nazvěte tuto funkci `geofence-trigger`.
+1. Přidejte do aplikace Functions nový trigger událostí IoT Hubu `gps-trigger` , kterou jste vytvořili v dřívější lekci. Tuto funkci pojmenujte `geofence-trigger`.
 
-    > ⚠️ Můžete se odkazovat na [instrukce pro vytvoření triggeru událostí IoT Hub z projektu 2, lekce 5, pokud je to potřeba](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ V případě potřeby si můžete projít [pokyny k vytvoření triggeru událostí IoT Hubu z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Nakonfigurujte připojovací řetězec IoT Hub v souboru `function.json`. Soubor `local.settings.json` je sdílen mezi všemi triggery v aplikaci Functions.
+1. Nakonfigurujte připojovací řetězec IoT Hubu v souboru `function.json` . Hodnota `local.settings.json` se sdílí mezi všemi triggery v aplikaci Functions.
 
-1. Aktualizujte hodnotu `consumerGroup` v souboru `function.json`, aby odkazovala na novou consumer group `geofence`:
+1. Aktualizujte hodnotu položky `consumerGroup` v souboru `function.json` tak, aby odkazovala na novou `geofence` skupinu příjemců:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Budete potřebovat klíč předplatného pro váš účet Azure Maps v tomto triggeru, takže přidejte nový záznam do souboru `local.settings.json` nazvaný `MAPS_KEY`.
+1. V tomto triggeru budete muset použít klíč předplatného svého účtu Azure Maps, proto přidejte do souboru `local.settings.json` novou položku s názvem `MAPS_KEY`.
 
-1. Spusťte aplikaci Functions, abyste se ujistili, že se připojuje a zpracovává zprávy. Trigger `iot-hub-trigger` z dřívější lekce bude také běžet a nahrávat blob do úložiště.
+1. Spusťte aplikaci Functions a ověřte, že se připojuje a zpracovává zprávy. Spustí se také `iot-hub-trigger` z dřívější lekce a nahraje objekty blob do úložiště.
 
-    > Aby se zabránilo duplicitním GPS záznamům v blob úložišti, můžete zastavit aplikaci Functions, kterou máte spuštěnou v cloudu. K tomu použijte následující příkaz:
+    > Chcete-li zabránit duplicitním záznamům GPS v úložišti blobů, můžete zastavit aplikaci Functions spuštěnou v cloudu. Provedete to následujícím příkazem:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Nahraďte `<functions_app_name>` názvem, který jste použili pro svou Functions aplikaci.
+    > Nahraďte `<functions_app_name>` názvem, který jste použili pro svou aplikaci Functions.
     >
-    > Později ji můžete znovu spustit pomocí následujícího příkazu:
+    > Později ji můžete znovu spustit následujícím příkazem:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Nahraďte `<functions_app_name>` názvem, který jste použili pro svou Functions aplikaci.
+    > Nahraďte `<functions_app_name>` názvem, který jste použili pro svou aplikaci Functions.
 
-### Úkol – testování geofence z triggeru
+### Úloha – testování geofence z triggeru
 
-Dříve v této lekci jste použili curl k dotazování na geofence, abyste zjistili, zda se bod nachází uvnitř nebo vně. Podobný webový požadavek můžete provést z vašeho triggeru.
+Dříve v této lekci jste pomocí curl zadali dotaz na geofence a zjistili, zda se bod nachází uvnitř, nebo vně. Podobný webový požadavek můžete vytvořit i přímo ve svém triggeru.
 
-1. Pro dotazování na geofence potřebujete její UDID. Přidejte nový záznam do souboru `local.settings.json` nazvaný `GEOFENCE_UDID` s touto hodnotou.
+1. K zadání dotazu na geofence potřebujete její UDID. Přidejte do souboru `local.settings.json` novou položku s názvem `GEOFENCE_UDID` a nastavte její hodnotu.
 
-1. Otevřete soubor `__init__.py` z nového triggeru `geofence-trigger`.
+1. Otevřete soubor `__init__.py` z nového triggeru `geofence-trigger` .
 
-1. Přidejte následující import na začátek souboru:
+1. Na začátek souboru přidejte následující import:
 
     ```python
     import json
@@ -379,16 +380,16 @@ Dříve v této lekci jste použili curl k dotazování na geofence, abyste zjis
     import requests
     ```
 
-    Balíček `requests` umožňuje provádět webové API požadavky. Azure Maps nemá Python SDK, takže musíte provádět webové API požadavky, abyste jej mohli používat z Python kódu.
+    Balíček `requests` umožňuje provádět volání webového rozhraní API. Azure Maps nemá sadu SDK pro Python, takže pro jeho použití z kódu Pythonu musíte provádět volání webového rozhraní API.
 
-1. Přidejte následující 2 řádky na začátek metody `main`, abyste získali klíč předplatného Maps:
+1. Na začátek metody `main` přidejte následující 2 řádky, které načtou klíč předplatného Maps:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Uvnitř smyčky `for event in events` přidejte následující kód pro získání zeměpisné šířky a délky z každé události:
+1. Uvnitř smyčky `for event in events` přidejte následující kód, který z každé události získá zeměpisnou šířku a délku:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Dříve v této lekci jste použili curl k dotazování na geofence, abyste zjis
     lon = event_body['gps']['lon']
     ```
 
-    Tento kód převádí JSON z těla události na slovník a poté extrahuje `lat` a `lon` z pole `gps`.
+    Tento kód převede JSON z těla události na slovník a pak z něj získá hodnoty `lat` a `lon` z pole `gps` .
 
-1. Při použití `requests`, místo sestavování dlouhého URL, jak jste to dělali s curl, můžete použít pouze část URL a předat parametry jako slovník. Přidejte následující kód pro definování URL k volání a konfiguraci parametrů:
+1. Při použití `requests`, namísto sestavování dlouhé adresy URL jako pomocí curl můžete použít pouze část s adresou URL a předat parametry jako slovník. Přidejte následující kód, který definuje adresu URL pro volání a nastaví parametry:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,18 +414,18 @@ Dříve v této lekci jste použili curl k dotazování na geofence, abyste zjis
     }
     ```
 
-    Položky ve slovníku `params` budou odpovídat klíčovým hodnotám, které jste použili při volání webového API přes curl.
+    Položky ve slovníku `params` budou odpovídat dvojicím klíč–hodnota, které jste použili při volání webového rozhraní API přes curl.
 
-1. Přidejte následující řádky kódu pro volání webového API:
+1. Přidejte následující řádky kódu pro volání webového rozhraní API:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    Toto volá URL s parametry a získává zpět objekt odpovědi.
+    Tento kód zavolá adresu URL s parametry a získá objekt odpovědi.
 
-1. Přidejte následující kód pod tento:
+1. Pod tento kód přidejte následující:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,41 +440,43 @@ Dříve v této lekci jste použili curl k dotazování na geofence, abyste zjis
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Tento kód předpokládá jednu geometrickou oblast a extrahuje vzdálenost z této jediné oblasti. Poté zapisuje různé zprávy na základě vzdálenosti.
+    Tento kód předpokládá jednu geometrii a z ní získá vzdálenost. Poté zaznamená různé zprávy podle vzdálenosti.
 
-1. Spusťte tento kód. V logovacím výstupu uvidíte, zda GPS souřadnice jsou uvnitř nebo vně geofence, s uvedením vzdálenosti, pokud je bod do 50 m. Vyzkoušejte tento kód s různými geofence na základě polohy vašeho GPS senzoru, zkuste senzor přesunout (například připojený k WiFi z mobilního telefonu nebo s různými souřadnicemi na virtuálním IoT zařízení), abyste viděli změny.
+1. Spusťte tento kód. Ve výstupu protokolování uvidíte, zda jsou souřadnice GPS uvnitř, nebo vně geofence, a pokud je bod ve vzdálenosti do 50 m, zobrazí se i vzdálenost. Vyzkoušejte tento kód s různými geofence podle polohy vašeho senzoru GPS a zkuste senzor přesunout (například připojený k Wi-Fi mobilního telefonu, případně použijte jiné souřadnice virtuálního zařízení IoT) a sledujte, jak se výsledek změní.
 
-1. Až budete připraveni, nasadte tento kód do vaší Functions aplikace v cloudu. Nezapomeňte nasadit nové nastavení aplikace.
+1. Až budete připraveni, nasaďte tento kód do aplikace Functions v cloudu. Nezapomeňte nasadit nová nastavení aplikace.
 
-    > ⚠️ Můžete se odkazovat na [instrukce pro nahrání nastavení aplikace z projektu 2, lekce 5, pokud je to potřeba](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ V případě potřeby si můžete projít [pokyny k nahrání nastavení aplikace z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Můžete se odkazovat na [instrukce pro nasazení vaší Functions aplikace z projektu 2, lekce 5, pokud je to potřeba](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ V případě potřeby si můžete projít [pokyny k nasazení aplikace Functions z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Tento kód najdete ve složce [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions).
+> 💁 Tento kód najdete ve složce [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) .
 
 ---
 
 ## 🚀 Výzva
 
-V této lekci jste přidali jednu geofence pomocí GeoJSON souboru s jedním polygonem. Můžete nahrát více polygonů najednou, pokud mají různé hodnoty `geometryId` v sekci `properties`.
+V této lekci jste přidali jednu geofence pomocí souboru GeoJSON s jediným mnohoúhelníkem. Můžete nahrát více mnohoúhelníků najednou, pokud mají různé `geometryId` hodnoty v oddílu `properties` .
 
-Zkuste nahrát GeoJSON soubor s více polygonů a upravte svůj kód tak, aby zjistil, ke kterému polygonu jsou GPS souřadnice nejblíže nebo uvnitř.
+Zkuste nahrát soubor GeoJSON s více mnohoúhelníky a upravte kód tak, aby zjistil, ke kterému mnohoúhelníku jsou souřadnice GPS nejblíže nebo ve kterém se nacházejí.
 
-## Kvíz po přednášce
+## Kvíz po lekci
 
-[Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+[Kvíz po lekci](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-* Přečtěte si více o geofence a některých jejich případech použití na [stránce Geofencing na Wikipedii](https://en.wikipedia.org/wiki/Geo-fence).
-* Přečtěte si více o geofencing API Azure Maps na [dokumentaci Microsoft Azure Maps Spatial - Get Geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Přečtěte si více o consumer groups v [dokumentaci Microsoftu o funkcích a terminologii v Azure Event Hubs - Event consumers](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Přečtěte si více o geofence a některých možnostech jejich využití na stránce [Geofencing na Wikipedii](https://en.wikipedia.org/wiki/Geo-fence).
+* Přečtěte si více o rozhraní API Azure Maps pro geofencing v dokumentaci [Microsoft Azure Maps Spatial – získání geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Přečtěte si více o skupinách příjemců v dokumentaci [Funkce a terminologie v Azure Event Hubs – příjemci událostí na webu Microsoft Docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Zadání
 
-[Posílání oznámení pomocí Twilio](assignment.md)
+[Odesílání oznámení pomocí Twilio](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

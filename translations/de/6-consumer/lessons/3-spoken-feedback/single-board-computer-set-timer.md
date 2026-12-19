@@ -1,24 +1,24 @@
-# Einen Timer einstellen - Virtuelle IoT-Hardware und Raspberry Pi
+# Timer einstellen – Virtuelle IoT-Hardware und Raspberry Pi
 
-In diesem Teil der Lektion rufst du deinen serverlosen Code auf, um die Sprache zu verstehen, und stellst basierend auf den Ergebnissen einen Timer auf deinem virtuellen IoT-Gerät oder Raspberry Pi ein.
+In diesem Teil der Lektion rufst du deinen serverlosen Code auf, um die Sprache zu verstehen und anhand der Ergebnisse einen Timer auf deinem virtuellen IoT-Gerät oder Raspberry Pi einzustellen.
 
-## Einen Timer einstellen
+## Timer einstellen
 
-Der Text, der aus dem Sprach-zu-Text-Aufruf zurückkommt, muss an deinen serverlosen Code gesendet werden, um von LUIS verarbeitet zu werden. Dabei wird die Anzahl der Sekunden für den Timer zurückgegeben. Diese Anzahl an Sekunden kann verwendet werden, um einen Timer einzustellen.
+Der Text, der vom Aufruf der Sprach-zu-Text-Funktion zurückkommt, muss zur Verarbeitung durch LUIS an deinen serverlosen Code gesendet werden. Dieser liefert die Anzahl der Sekunden für den Timer zurück. Mit dieser Sekundenanzahl lässt sich ein Timer einstellen.
 
-Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese Klasse nimmt eine Verzögerungszeit und eine Funktion entgegen, und nach Ablauf der Verzögerungszeit wird die Funktion ausgeführt.
+Timer lassen sich mithilfe der Python `threading.Timer` -Klasse einstellen. Diese Klasse übernimmt eine Verzögerungszeit und eine Funktion. Nach Ablauf der Verzögerungszeit wird die Funktion ausgeführt.
 
-### Aufgabe - Den Text an die serverlose Funktion senden
+### Aufgabe – Text an die serverlose Funktion senden
 
-1. Öffne das Projekt `smart-timer` in VS Code und stelle sicher, dass die virtuelle Umgebung im Terminal geladen ist, falls du ein virtuelles IoT-Gerät verwendest.
+1. Öffne das `smart-timer` -Projekt in VS Code und stelle sicher, dass das virtuelle Environment im Terminal geladen ist, wenn du ein virtuelles IoT-Gerät verwendest.
 
-1. Deklariere oberhalb der Funktion `process_text` eine Funktion namens `get_timer_time`, um den REST-Endpunkt aufzurufen, den du erstellt hast:
+1. Oberhalb der `process_text` -Funktion deklarierst du eine Funktion namens `get_timer_time` , die den von dir erstellten REST-Endpunkt aufruft:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Füge dieser Funktion den folgenden Code hinzu, um die URL zu definieren, die aufgerufen werden soll:
+1. Füge dieser Funktion den folgenden Code hinzu, um die aufzurufende URL festzulegen:
 
     ```python
     url = '<URL>'
@@ -26,7 +26,7 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
 
     Ersetze `<URL>` durch die URL deines REST-Endpunkts, den du in der letzten Lektion entweder auf deinem Computer oder in der Cloud erstellt hast.
 
-1. Füge den folgenden Code hinzu, um den Text als Eigenschaft festzulegen, die als JSON an den Aufruf übergeben wird:
+1. Füge den folgenden Code hinzu, um den Text als JSON-Eigenschaft an den Aufruf zu übergeben:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
     response = requests.post(url, json=body)
     ```
 
-1. Hole darunter die `seconds` aus der Antwort-Payload und gib 0 zurück, falls der Aufruf fehlgeschlagen ist:
+1. Rufe darunter den `seconds` aus der Antwortnutzlast ab und gib 0 zurück, wenn der Aufruf fehlgeschlagen ist:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
     return payload['seconds']
     ```
 
-    Erfolgreiche HTTP-Aufrufe geben einen Statuscode im Bereich 200 zurück, und dein serverloser Code gibt 200 zurück, wenn der Text verarbeitet und als Timer-Intent erkannt wurde.
+    Erfolgreiche HTTP-Aufrufe geben einen Statuscode im 200er-Bereich zurück. Dein serverloser Code gibt den Statuscode 200 zurück, wenn der Text verarbeitet und als Absicht „Timer einstellen“ erkannt wurde.
 
-### Aufgabe - Einen Timer in einem Hintergrund-Thread einstellen
+### Aufgabe – Timer in einem Hintergrundthread einstellen
 
-1. Füge die folgende Import-Anweisung am Anfang der Datei hinzu, um die Python-Bibliothek `threading` zu importieren:
+1. Füge oben in der Datei die folgende Importanweisung hinzu, um die Python-Bibliothek für Threading zu importieren:
 
     ```python
     import threading
     ```
 
-1. Füge oberhalb der Funktion `process_text` eine Funktion hinzu, um eine Antwort auszugeben. Diese wird vorerst nur in die Konsole schreiben, später in dieser Lektion wird sie den Text sprechen.
+1. Oberhalb der `process_text` -Funktion fügst du eine Funktion hinzu, die eine Antwort ausgibt. Vorerst schreibt sie nur in die Konsole, aber später in dieser Lektion wird sie den Text aussprechen.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Füge darunter eine Funktion hinzu, die vom Timer aufgerufen wird, um anzukündigen, dass der Timer abgelaufen ist:
+1. Füge darunter eine Funktion hinzu, die von einem Timer aufgerufen wird, um anzukündigen, dass der Timer abgelaufen ist:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
         say(announcement)
     ```
 
-    Diese Funktion nimmt die Anzahl der Minuten und Sekunden für den Timer und erstellt einen Satz, der besagt, dass der Timer abgelaufen ist. Sie überprüft die Anzahl der Minuten und Sekunden und schließt jede Zeiteinheit nur ein, wenn sie einen Wert hat. Zum Beispiel, wenn die Anzahl der Minuten 0 ist, werden nur die Sekunden in die Nachricht aufgenommen. Dieser Satz wird dann an die Funktion `say` gesendet.
+    Diese Funktion übernimmt die Anzahl der Minuten und Sekunden des Timers und erstellt einen Satz, der ankündigt, dass der Timer abgelaufen ist. Sie prüft die Anzahl der Minuten und Sekunden und nimmt jede Zeiteinheit nur dann auf, wenn dafür ein Wert vorhanden ist. Ist die Anzahl der Minuten beispielsweise 0, werden in der Nachricht nur Sekunden angegeben. Dieser Satz wird dann an die `say` -Funktion gesendet.
 
-1. Füge darunter die folgende Funktion `create_timer` hinzu, um einen Timer zu erstellen:
+1. Füge darunter die folgende `create_timer` -Funktion hinzu, um einen Timer zu erstellen:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Diese Funktion nimmt die Gesamtanzahl der Sekunden für den Timer, die im Befehl übergeben werden, und konvertiert diese in Minuten und Sekunden. Anschließend erstellt und startet sie ein Timer-Objekt mit der Gesamtanzahl der Sekunden, wobei die Funktion `announce_timer` und eine Liste mit den Minuten und Sekunden übergeben werden. Wenn der Timer abläuft, wird die Funktion `announce_timer` aufgerufen und der Inhalt dieser Liste als Parameter übergeben - das erste Element der Liste wird als Parameter `minutes` und das zweite Element als Parameter `seconds` übergeben.
+    Diese Funktion übernimmt die Gesamtzahl der Sekunden für den Timer, die im Befehl übergeben wird, und wandelt sie in Minuten und Sekunden um. Anschließend erstellt und startet sie ein Timer-Objekt mit der Gesamtzahl der Sekunden und übergibt dabei die `announce_timer` -Funktion sowie eine Liste mit den Minuten und Sekunden. Wenn der Timer abläuft, ruft er die `announce_timer` -Funktion auf und übergibt den Inhalt dieser Liste als Parameter – das erste Element der Liste wird also als `minutes` -Parameter und das zweite Element als `seconds` -Parameter übergeben.
 
-1. Füge am Ende der Funktion `create_timer` Code hinzu, um eine Nachricht zu erstellen, die dem Benutzer mitteilt, dass der Timer gestartet wird:
+1. Füge am Ende der `create_timer` -Funktion Code hinzu, um eine Nachricht zu erstellen, die dem Benutzer ankündigt, dass der Timer gestartet wird:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
     say(announcement)
     ```
 
-    Auch hier wird nur die Zeiteinheit einbezogen, die einen Wert hat. Dieser Satz wird dann an die Funktion `say` gesendet.
+    Auch hier wird nur die Zeiteinheit mit einem Wert angegeben. Dieser Satz wird dann an die `say` -Funktion gesendet.
 
-1. Füge am Ende der Funktion `process_text` Folgendes hinzu, um die Zeit für den Timer aus dem Text zu erhalten und dann den Timer zu erstellen:
+1. Füge am Ende der `process_text` -Funktion Folgendes hinzu, um die Timerdauer aus dem Text abzurufen und anschließend den Timer zu erstellen:
 
     ```python
     seconds = get_timer_time(text)
@@ -112,7 +112,7 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
 
     Der Timer wird nur erstellt, wenn die Anzahl der Sekunden größer als 0 ist.
 
-1. Führe die App aus und stelle sicher, dass die Funktions-App ebenfalls läuft. Stelle einige Timer ein, und die Ausgabe zeigt, dass der Timer eingestellt wurde und dann anzeigt, wenn er abläuft:
+1. Führe die App aus und stelle sicher, dass auch die Function-App läuft. Stelle einige Timer ein. Die Ausgabe zeigt dann, dass der Timer eingestellt wurde, und anschließend, wann er abläuft:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,9 +121,13 @@ Timer können mit der Python-Klasse `threading.Timer` eingestellt werden. Diese 
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Du findest diesen Code im Ordner [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) oder [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Diesen Code findest du im Ordner [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) oder im Ordner [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) .
 
-😀 Dein Timer-Programm war ein Erfolg!
+😀 Dein Timerprogramm war erfolgreich!!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

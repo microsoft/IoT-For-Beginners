@@ -1,42 +1,42 @@
 # Detect proximity - Wio Terminal
 
-For dis part of di lesson, you go add proximity sensor to your Wio Terminal, and read di distance wey e dey measure.
+For dis part of di lesson, you go add proximity sensor to your Wio Terminal, and read distance from am.
 
 ## Hardware
 
-Di Wio Terminal need one proximity sensor.
+Wio Terminal need proximity sensor.
 
-Di sensor wey you go use na [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Dis sensor dey use laser ranging module to measure distance. E fit measure distance from 10mm to 2000mm (1cm - 2m), and e dey report di values for dat range well well, but if di distance pass 1000mm, e go report am as 8109mm.
+Di sensor wey you go use na [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Dis sensor dey use laser ranging module to detect distance. E fit detect from 10mm reach 2000mm (1cm - 2m), and e go report values for dat range well well accurately, but e go report distances wey pass 1000mm as 8109mm.
 
-Di laser rangefinder dey for di back of di sensor, di opposite side to di Grove socket.
+Di laser rangefinder dey for back of di sensor, opposite side from di Grove socket.
 
 Dis na I<sup>2</sup>C sensor.
 
 ### Connect di time of flight sensor
 
-Di Grove time of flight sensor fit connect to di Wio Terminal.
+You fit connect di Grove time of flight sensor to di Wio Terminal.
 
 #### Task - connect di time of flight sensor
 
 Connect di time of flight sensor.
 
-![A grove time of flight sensor](../../../../../translated_images/grove-time-of-flight-sensor.d82ff2165bfded9f485de54d8d07195a6270a602696825fca19f629ddfe94e86.pcm.png)
+![One Grove time of flight sensor](../../../../../translated_images/pcm/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Put one end of di Grove cable inside di socket for di time of flight sensor. E go only fit enter one way.
+1. Put one end of Grove cable inside di socket for di time of flight sensor. E go enter only one way.
 
-1. Make sure say di Wio Terminal no dey connect to your computer or any power supply, then connect di other end of di Grove cable to di left-hand side Grove socket for di Wio Terminal as you dey look di screen. Dis socket dey near di power button. E be combined digital and I<sup>2</sup>C socket.
+1. Make sure say Wio Terminal no connect to your computer or any oda power supply, then connect di oda end of di Grove cable to di Grove socket for di left side of Wio Terminal as you dey face di screen. Na di socket wey dey closest to di power button. Dis na combined digital and I<sup>2</sup>C socket.
 
-![Di grove time of flight sensor wey dem connect to di left hand socket](../../../../../translated_images/pcm/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Di Grove time of flight sensor wey connect to di socket for left side](../../../../../translated_images/pcm/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Now, you fit connect di Wio Terminal to your computer.
+1. You fit connect di Wio Terminal to your computer now.
 
 ## Program di time of flight sensor
 
-Di Wio Terminal don ready to program make e use di time of flight sensor wey you connect.
+You fit program di Wio Terminal now to use di time of flight sensor wey you don connect.
 
 ### Task - program di time of flight sensor
 
-1. Create new Wio Terminal project with PlatformIO. Name di project `distance-sensor`. Add code for di `setup` function to configure di serial port.
+1. Create brand-new Wio Terminal project wit PlatformIO. Call dis project `distance-sensor`. Add code inside di `setup` function to configure di serial port.
 
 1. Add library dependency for di Seeed Grove time of flight distance sensor library to di project `platformio.ini` file:
 
@@ -45,7 +45,7 @@ Di Wio Terminal don ready to program make e use di time of flight sensor wey you
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. For `main.cpp`, add dis code under di existing include directives to declare one instance of di `Seeed_vl53l0x` class wey go interact with di time of flight sensor:
+1. Inside `main.cpp`, add di following below di include directives wey dey there already to declare one instance of di `Seeed_vl53l0x` class to interact wit di time of flight sensor:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Di Wio Terminal don ready to program make e use di time of flight sensor wey you
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Add dis code to di bottom of di `setup` function to initialize di sensor:
+1. Add di following to di bottom of di `setup` function to initialize di sensor:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. For di `loop` function, read one value from di sensor:
+1. Inside di `loop` function, read one value from di sensor:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Di Wio Terminal don ready to program make e use di time of flight sensor wey you
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Dis code dey initialize one data structure to read data inside, then e go pass am into di `PerformSingleRangingMeasurement` method wey go populate am with di distance measurement.
+    Dis code dey initialize data structure wey e go read data enter, then e pass am to di `PerformSingleRangingMeasurement` method wey go put di distance measurement inside am.
 
-1. After dis one, write di distance measurement, then delay for 1 second:
+1. Write out di distance measurement below dis, then wait for 1 second:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Di Wio Terminal don ready to program make e use di time of flight sensor wey you
     delay(1000);
     ```
 
-1. Build, upload and run dis code. You go fit see di distance measurements for di serial monitor. Put objects near di sensor and you go see di distance measurement:
+1. Build, upload and run dis code. You go fit see distance measurements wit di serial monitor. Put objects near di sensor and you go see di distance measurement:
 
     ```output
     Distance = 29 mm
@@ -90,17 +90,17 @@ Di Wio Terminal don ready to program make e use di time of flight sensor wey you
     Distance = 151 mm
     ```
 
-    Di rangefinder dey for di back of di sensor, so make sure say you use di correct side when you dey measure distance.
+    Di rangefinder dey for back of di sensor, so make sure say you use di correct side when you dey measure distance.
 
-    ![Di rangefinder for di back of di time of flight sensor wey dey point at one banana](../../../../../translated_images/pcm/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/pcm/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 You fit find dis code for di [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) folder.
+> 💁 You fit find dis code inside di [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) folder.
 
-😀 Your proximity sensor program don work well!
+😀 Your proximity sensor program don work successfully!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg no forget say automatic translation fit get mistake or no correct well. Di original docu for di language wey dem write am first na di main correct one. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,20 @@
-# Tambua picha - Wio Terminal
+# Kuainisha picha - Wio Terminal
 
-Katika sehemu hii ya somo, utatuma picha iliyokamatwa na kamera kwa huduma ya Custom Vision ili kuitambua.
+Katika sehemu hii ya somo, utatuma picha iliyonaswa na kamera kwenye huduma ya Custom Vision ili kuainisha picha hiyo.
 
-## Tambua picha
+## Kuainisha picha
 
-Huduma ya Custom Vision ina API ya REST unayoweza kuitumia kutoka kwa Wio Terminal kutambua picha. API hii ya REST inapatikana kupitia muunganisho wa HTTPS - muunganisho salama wa HTTP.
+Huduma ya Custom Vision ina REST API unayoweza kupiga simu kutoka kwa Wio Terminal ili kuainisha picha. REST API hii hufikiwa kupitia muunganisho wa HTTPS - muunganisho salama wa HTTP.
 
-Unaposhirikiana na sehemu za mwisho za HTTPS, msimbo wa mteja unahitaji kuomba cheti cha ufunguo wa umma kutoka kwa seva inayofikiwa, na kutumia cheti hicho kusimba trafiki inayotumwa. Kivinjari chako cha wavuti hufanya hili kiotomatiki, lakini microcontrollers hazifanyi hivyo. Utahitaji kuomba cheti hiki mwenyewe na kukitumia kuunda muunganisho salama kwa API ya REST. Vyeti hivi havibadiliki, kwa hivyo mara unapokuwa na cheti, kinaweza kuwekwa moja kwa moja kwenye programu yako.
+Unapotumia miisho ya HTTPS, msimbo wa mteja unahitaji kuomba cheti cha ufunguo wa umma kutoka kwa seva inayofikiwa, kisha kukitumia kusimba trafiki inayotuma. Kivinjari chako hufanya hivi kiotomatiki, lakini vidhibiti vidogo havifanyi hivyo. Utahitaji kuomba cheti hiki mwenyewe na kukitumia kuunda muunganisho salama wa REST API. Vyeti hivi havibadiliki, kwa hivyo ukishapata cheti, unaweza kukiweka moja kwa moja kwenye programu yako.
 
-Vyeti hivi vina funguo za umma, na havihitaji kuhifadhiwa kwa usalama. Unaweza kuvitumia katika msimbo wako wa chanzo na kuvishiriki hadharani kwenye maeneo kama GitHub.
+Vyeti hivi vina funguo za umma, na havihitaji kuwekwa salama. Unaweza kuvitumia katika msimbo wako wa chanzo na kuvishiriki hadharani katika sehemu kama GitHub.
 
-### Kazi - weka mteja wa SSL
+### Kazi - sanidi mteja wa SSL
 
-1. Fungua mradi wa programu ya `fruit-quality-detector` ikiwa haujafunguliwa tayari.
+1. Fungua `fruit-quality-detector` mradi wa app ikiwa bado haujafunguliwa.
 
-1. Fungua faili ya kichwa `config.h`, na ongeza yafuatayo:
+1. Fungua `config.h` faili ya kichwa, na uongeze yafuatayo:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ Vyeti hivi vina funguo za umma, na havihitaji kuhifadhiwa kwa usalama. Unaweza k
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Hii ni *Microsoft Azure DigiCert Global Root G2 certificate* - ni moja ya vyeti vinavyotumiwa na huduma nyingi za Azure duniani.
+    Hiki ni cheti cha *Microsoft Azure DigiCert Global Root G2* - ni mojawapo ya vyeti vinavyotumiwa na huduma nyingi za Azure duniani kote.
 
-    > 💁 Ili kuona kwamba hiki ndicho cheti cha kutumia, endesha amri ifuatayo kwenye macOS au Linux. Ikiwa unatumia Windows, unaweza kuendesha amri hii ukitumia [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Matokeo yatataja cheti cha DigiCert Global Root G2.
+    > Matokeo yataorodhesha cheti cha DigiCert Global Root G2.
 
-1. Fungua `main.cpp` na ongeza agizo la kujumuisha:
+1. Fungua `main.cpp` na uongeze agizo lifuatalo la include:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Chini ya maagizo ya kujumuisha, tangaza mfano wa `WifiClientSecure`:
+1. Chini ya maagizo ya include, tangaza mfano wa `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Darasa hili lina msimbo wa kuwasiliana na sehemu za mwisho za wavuti kupitia HTTPS.
+    Darasa hili lina msimbo wa kuwasiliana na miisho ya wavuti kupitia HTTPS.
 
-1. Katika njia ya `connectWiFi`, weka WiFiClientSecure kutumia cheti cha DigiCert Global Root G2:
+1. Katika mbinu ya `connectWiFi` , sanidi WiFiClientSecure itumie cheti cha DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Kazi - tambua picha
+### Kazi - ainisha picha
 
-1. Ongeza mstari ufuatao kama mstari wa ziada kwenye orodha ya `lib_deps` katika faili ya `platformio.ini`:
+1. Ongeza yafuatayo kama mstari wa ziada kwenye orodha ya `lib_deps` katika faili ya `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Hii inaingiza [ArduinoJson](https://arduinojson.org), maktaba ya JSON ya Arduino, na itatumika kufafanua majibu ya JSON kutoka kwa API ya REST.
+    Hii huingiza [ArduinoJson](https://arduinojson.org), maktaba ya JSON ya Arduino, itakayotumiwa kufasiri jibu la JSON kutoka kwa REST API.
 
-1. Katika `config.h`, ongeza vigezo vya URL ya utabiri na Key kutoka kwa huduma ya Custom Vision:
+1. Katika `config.h`, ongeza vibadilishi vya kudumu vya URL ya utabiri na Ufunguo kutoka kwa huduma ya Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Badilisha `<PREDICTION_URL>` na URL ya utabiri kutoka Custom Vision. Badilisha `<PREDICTION_KEY>` na ufunguo wa utabiri.
+    Badilisha `<PREDICTION_URL>` kwa URL ya utabiri kutoka Custom Vision. Badilisha `<PREDICTION_KEY>` kwa ufunguo wa utabiri.
 
-1. Katika `main.cpp`, ongeza agizo la kujumuisha maktaba ya ArduinoJson:
+1. Katika `main.cpp`, ongeza agizo la include la maktaba ya ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Ongeza kazi ifuatayo kwa `main.cpp`, juu ya kazi ya `buttonPressed`.
+1. Ongeza chaguo la kukokotoa lifuatalo kwenye `main.cpp`, juu ya chaguo la kukokotoa la `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Vyeti hivi vina funguo za umma, na havihitaji kuhifadhiwa kwa usalama. Unaweza k
     }
     ```
 
-    Msimbo huu huanza kwa kutangaza `HTTPClient` - darasa linalo na mbinu za kushirikiana na API za REST. Kisha linaunganisha mteja na URL ya utabiri ukitumia mfano wa `WiFiClientSecure` uliowekwa na ufunguo wa umma wa Azure.
+    Msimbo huu huanza kwa kutangaza `HTTPClient` - darasa lenye mbinu za kuingiliana na REST API. Kisha huunganisha mteja kwenye URL ya utabiri kwa kutumia mfano wa `WiFiClientSecure` uliowekwa kwa kutumia ufunguo wa umma wa Azure.
 
-    Mara baada ya kuunganishwa, hutuma vichwa - taarifa kuhusu ombi linalokuja ambalo litatolewa dhidi ya API ya REST. Kichwa cha `Content-Type` kinaonyesha kwamba ombi la API litatuma data ya binary ghafi, kichwa cha `Prediction-Key` kinapitisha ufunguo wa utabiri wa Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Kisha ombi la POST linatolewa kwa mteja wa HTTP, likipakia safu ya byte. Hii itakuwa na picha ya JPEG iliyokamatwa kutoka kwa kamera wakati kazi hii inaitwa.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 Ombi la POST linakusudiwa kutuma data, na kupata majibu. Kuna aina nyingine za maombi kama maombi ya GET ambayo hupata data. Maombi ya GET hutumiwa na kivinjari chako cha wavuti kupakia kurasa za wavuti.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Ombi la POST linarejesha msimbo wa hali ya majibu. Hizi ni thamani zilizoainishwa vizuri, na 200 ikimaanisha **OK** - ombi la POST lilifanikiwa.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Unaweza kuona misimbo yote ya hali ya majibu katika [Ukurasa wa Orodha ya Msimbo wa Hali ya HTTP kwenye Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Ikiwa 200 inarejeshwa, matokeo yanasomwa kutoka kwa mteja wa HTTP. Hii ni majibu ya maandishi kutoka kwa API ya REST na matokeo ya utabiri kama hati ya JSON. JSON iko katika muundo ufuatao:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Vyeti hivi vina funguo za umma, na havihitaji kuhifadhiwa kwa usalama. Unaweza k
     }
     ```
 
-    Sehemu muhimu hapa ni safu ya `predictions`. Hii ina utabiri, na ingizo moja kwa kila tagi likiwa na jina la tagi na uwezekano. Uwezekano uliorejeshwa ni nambari za pointi za kuelea kutoka 0-1, na 0 ikiwa na nafasi ya 0% ya kulingana na tagi, na 1 ikiwa na nafasi ya 100%.
+    Sehemu muhimu hapa ni safu ya `predictions` . Hii ina utabiri, ikiwa na kipengee kimoja kwa kila lebo chenye jina la lebo na uwezekano. Uwezekano unaorejeshwa ni nambari za desimali kati ya 0-1, ambapo 0 ni uwezekano wa 0% wa kulingana na lebo, na 1 ni uwezekano wa 100%.
 
-    > 💁 Watabiri wa picha watarudisha asilimia kwa tagi zote ambazo zimetumika. Kila tagi itakuwa na uwezekano kwamba picha inalingana na tagi hiyo.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    JSON hii inafafanuliwa, na uwezekano kwa kila tagi unatumwa kwa monitor ya serial.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Katika kazi ya `buttonPressed`, badilisha msimbo unaohifadhi kwenye kadi ya SD na wito kwa `classifyImage`, au ongeza baada ya picha kuandikwa, lakini **kabla** ya buffer kufutwa:
+1. Katika chaguo la kukokotoa la `buttonPressed` , badilisha msimbo unaohifadhi kwenye kadi ya SD kwa mwito wa `classifyImage`, au uiongeze baada ya picha kuandikwa, lakini **kabla ya** kufuta bafa:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Ikiwa unabadilisha msimbo unaohifadhi kwenye kadi ya SD unaweza kusafisha msimbo wako kwa kuondoa kazi za `setupSDCard` na `saveToSDCard`.
+    > 💁 Ukibadilisha msimbo unaohifadhi kwenye kadi ya SD, unaweza kurahisisha msimbo wako kwa kuondoa chaguo za kukokotoa za `setupSDCard` na `saveToSDCard` .
 
-1. Pakia na endesha msimbo wako. Elekeza kamera kwenye matunda na bonyeza kitufe cha C. Utaona matokeo kwenye monitor ya serial:
+1. Pakia na uendeshe msimbo wako. Elekeza kamera kwenye baadhi ya matunda na ubonyeze kitufe cha C. Utaona matokeo kwenye kifuatiliaji cha mfululizo:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Vyeti hivi vina funguo za umma, na havihitaji kuhifadhiwa kwa usalama. Unaweza k
     unripe: 43.16%
     ```
 
-    Utaweza kuona picha iliyochukuliwa, na maadili haya katika kichupo cha **Predictions** kwenye Custom Vision.
+    Utaweza kuona picha iliyopigwa na thamani hizi katika kichupo cha **Utabiri** katika Custom Vision.
 
-    ![Ndizi katika Custom Vision iliyotabiriwa kuwa imeiva kwa 56.8% na haijaiva kwa 43.1%](../../../../../translated_images/sw/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/sw/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Programu yako ya kutambua ubora wa matunda imefanikiwa!
+😀 Programu yako ya kuainisha ubora wa matunda imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

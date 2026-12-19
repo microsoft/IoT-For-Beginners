@@ -1,40 +1,40 @@
-# Zachycení zvuku - Raspberry Pi
+# Záznam zvuku – Raspberry Pi
 
-V této části lekce napíšete kód pro zachycení zvuku na vašem Raspberry Pi. Zachycení zvuku bude ovládáno tlačítkem.
+V této části lekce napíšete kód pro záznam zvuku na Raspberry Pi. Záznam zvuku bude ovládán tlačítkem.
 
 ## Hardware
 
-Raspberry Pi potřebuje tlačítko pro ovládání zachycení zvuku.
+Raspberry Pi potřebuje tlačítko pro ovládání záznamu zvuku.
 
-Tlačítko, které použijete, je Grove tlačítko. Jedná se o digitální senzor, který zapíná nebo vypíná signál. Tato tlačítka lze nakonfigurovat tak, aby posílala vysoký signál, když je tlačítko stisknuto, a nízký, když není, nebo naopak nízký při stisknutí a vysoký, když není stisknuto.
+Použijete tlačítko Grove. Jedná se o digitální senzor, který zapíná nebo vypíná signál. Tato tlačítka lze nastavit tak, aby při stisknutí odesílala vysoký signál a při uvolnění nízký, nebo naopak nízký při stisknutí a vysoký při uvolnění.
 
-Pokud používáte mikrofon ReSpeaker 2-Mics Pi HAT, není třeba připojovat tlačítko, protože tento HAT již jedno tlačítko obsahuje. Přeskočte na další sekci.
+Pokud jako mikrofon používáte ReSpeaker 2-Mics Pi HAT, tlačítko není třeba připojovat, protože tento HAT už jedno obsahuje. Přejděte k další části.
 
 ### Připojení tlačítka
 
 Tlačítko lze připojit k základní desce Grove.
 
-#### Úkol - připojte tlačítko
+#### Úkol – připojte tlačítko
 
-![Grove tlačítko](../../../../../translated_images/cs/grove-button.a70cfbb809a85636.webp)
+![Tlačítko Grove](../../../../../translated_images/cs/grove-button.a70cfbb809a85636.webp)
 
-1. Zasuňte jeden konec Grove kabelu do konektoru na modulu tlačítka. Kabel lze zasunout pouze jedním způsobem.
+1. Zasuňte jeden konec kabelu Grove do konektoru na modulu tlačítka. Lze jej zasunout pouze jedním směrem.
 
-1. S vypnutým Raspberry Pi připojte druhý konec Grove kabelu do digitálního konektoru označeného **D5** na základní desce Grove připojené k Pi. Tento konektor je druhý zleva v řadě konektorů vedle GPIO pinů.
+1. Vypněte Raspberry Pi a připojte druhý konec kabelu Grove k digitálnímu konektoru označenému **D5** na základní desce Grove připojené k Pi. Tento konektor je druhý zleva v řadě konektorů vedle pinů GPIO.
 
-![Grove tlačítko připojené ke konektoru D5](../../../../../translated_images/cs/pi-button.c7a1a4f55943341c.webp)
+![Tlačítko Grove připojené ke konektoru D5](../../../../../translated_images/cs/pi-button.c7a1a4f55943341c.webp)
 
-## Zachycení zvuku
+## Záznam zvuku
 
-Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
+Zvuk z mikrofonu můžete zaznamenávat pomocí kódu v Pythonu.
 
-### Úkol - zachyťte zvuk
+### Úkol – zaznamenejte zvuk
 
-1. Zapněte Pi a počkejte, až se spustí.
+1. Zapněte Pi a počkejte, než se spustí
 
-1. Spusťte VS Code, buď přímo na Pi, nebo se připojte pomocí rozšíření Remote SSH.
+1. Spusťte VS Code přímo na Pi nebo se připojte pomocí rozšíření Remote SSH.
 
-1. Balíček PyAudio pro Pip obsahuje funkce pro nahrávání a přehrávání zvuku. Tento balíček závisí na některých zvukových knihovnách, které je třeba nejprve nainstalovat. Spusťte následující příkazy v terminálu pro jejich instalaci:
+1. Balíček PyAudio pro Pip obsahuje funkce pro nahrávání a přehrávání zvuku. Tento balíček závisí na některých zvukových knihovnách, které je třeba nejprve nainstalovat. Nainstalujte je spuštěním následujících příkazů v terminálu:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
     pip3 install pyaudio
     ```
 
-1. Vytvořte novou složku s názvem `smart-timer` a přidejte do této složky soubor s názvem `app.py`.
+1. Vytvořte novou složku s názvem `smart-timer` a přidejte do ní soubor s názvem `app.py` .
 
-1. Přidejte následující importy na začátek tohoto souboru:
+1. Na začátek tohoto souboru přidejte následující importy:
 
     ```python
     import io
@@ -60,9 +60,9 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
     from grove.factory import Factory
     ```
 
-    Tím se importuje modul `pyaudio`, některé standardní Python moduly pro práci se soubory WAV a modul `grove.factory` pro import třídy `Factory` k vytvoření třídy tlačítka.
+    Tím se importuje modul `pyaudio` , několik standardních modulů Pythonu pro práci se soubory wave a modul `grove.factory` pro import objektu `Factory` a vytvoření třídy tlačítka.
 
-1. Pod tímto kódem přidejte kód pro vytvoření Grove tlačítka.
+1. Pod tento kód přidejte kód pro vytvoření tlačítka Grove.
 
     Pokud používáte ReSpeaker 2-Mics Pi HAT, použijte následující kód:
 
@@ -71,48 +71,48 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Tím se vytvoří tlačítko na portu **D17**, což je port, ke kterému je připojeno tlačítko na ReSpeaker 2-Mics Pi HAT. Toto tlačítko je nastaveno tak, aby posílalo nízký signál při stisknutí.
+    Tím se vytvoří tlačítko na portu **D17**, , ke kterému je připojeno tlačítko na ReSpeaker 2-Mics Pi HAT. Toto tlačítko je nastaveno tak, aby při stisknutí odesílalo nízký signál.
 
-    Pokud nepoužíváte ReSpeaker 2-Mics Pi HAT a používáte Grove tlačítko připojené k základní desce, použijte tento kód:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Tím se vytvoří tlačítko na portu **D5**, které je nastaveno tak, aby posílalo vysoký signál při stisknutí.
+    Tím se vytvoří tlačítko na portu **D5** , které je nastaveno tak, aby při stisknutí odesílalo vysoký signál.
 
-1. Pod tímto kódem vytvořte instanci třídy PyAudio pro práci se zvukem:
+1. Pod tento kód vytvořte instanci třídy PyAudio pro práci se zvukem:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Deklarujte číslo hardwarové karty pro mikrofon a reproduktor. Toto bude číslo karty, které jste zjistili spuštěním příkazů `arecord -l` a `aplay -l` dříve v této lekci.
+1. Deklarujte číslo hardwarové karty pro mikrofon a reproduktor. Bude to číslo karty, které jste zjistili spuštěním příkazu `arecord -l` a `aplay -l` dříve v této lekci.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Nahraďte `<microphone card number>` číslem karty vašeho mikrofonu.
+    Nahraďte `<microphone card number>` číslem karty mikrofonů.
 
-    Nahraďte `<speaker card number>` číslem karty vašeho reproduktoru, stejným číslem, které jste nastavili v souboru `alsa.conf`.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Pod tímto kódem deklarujte vzorkovací frekvenci pro zachycení a přehrávání zvuku. Možná budete muset tuto hodnotu změnit v závislosti na použitém hardwaru.
+1. Pod tento kód deklarujte vzorkovací frekvenci pro záznam a přehrávání zvuku. V závislosti na používaném hardwaru ji možná budete muset změnit.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Pokud při spuštění tohoto kódu později obdržíte chyby vzorkovací frekvence, změňte tuto hodnotu na `44100` nebo `16000`. Čím vyšší hodnota, tím lepší kvalita zvuku.
+    Pokud se při pozdějším spuštění tohoto kódu objeví chyby vzorkovací frekvence, změňte tuto hodnotu na `44100` nebo `16000`. Čím vyšší je tato hodnota, tím lepší je kvalita zvuku.
 
-1. Pod tímto kódem vytvořte novou funkci s názvem `capture_audio`. Tato funkce bude volána pro zachycení zvuku z mikrofonu:
+1. Pod tento kód vytvořte novou funkci s názvem `capture_audio`. Tato funkce bude sloužit k záznamu zvuku z mikrofonu:
 
     ```python
     def capture_audio():
     ```
 
-1. Uvnitř této funkce přidejte následující kód pro zachycení zvuku:
+1. Do této funkce přidejte následující kód pro záznam zvuku:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,13 +131,13 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
     stream.close()
     ```
 
-    Tento kód otevře zvukový vstupní stream pomocí objektu PyAudio. Tento stream bude zachytávat zvuk z mikrofonu při 16 kHz, přičemž bude zachytávat data v blocích o velikosti 4096 bajtů.
+    Tento kód otevře pomocí objektu PyAudio vstupní zvukový proud. Proud bude zaznamenávat zvuk z mikrofonu se vzorkovací frekvencí 16 kHz a ukládat jej do vyrovnávacích pamětí o velikosti 4096 bajtů.
 
-    Kód poté opakovaně čte tyto 4096 bajtové bloky do pole, dokud je stisknuto Grove tlačítko.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Více o možnostech předávaných metodě `open` si můžete přečíst v [dokumentaci PyAudio](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Jakmile je tlačítko uvolněno, stream se zastaví a zavře.
+    Once the button is released, the stream is stopped and closed.
 
 1. Na konec této funkce přidejte následující kód:
 
@@ -153,9 +153,9 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
     return wav_buffer
     ```
 
-    Tento kód vytvoří binární buffer a zapíše do něj veškerý zachycený zvuk jako [WAV soubor](https://wikipedia.org/wiki/WAV). Jedná se o standardní způsob zápisu nekomprimovaného zvuku do souboru. Tento buffer je poté vrácen.
+    Tento kód vytvoří binární vyrovnávací paměť a zapíše do ní veškerý zaznamenaný zvuk jako soubor [WAV](https://wikipedia.org/wiki/WAV). Jde o standardní způsob zápisu nekomprimovaného zvuku do souboru. Tato vyrovnávací paměť se pak vrátí.
 
-1. Přidejte následující funkci `play_audio` pro přehrání zvukového bufferu:
+1. Přidejte následující `play_audio` funkci pro přehrání zvukové vyrovnávací paměti:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
             stream.close()
     ```
 
-    Tato funkce otevře další zvukový stream, tentokrát pro výstup - přehrání zvuku. Používá stejná nastavení jako vstupní stream. Buffer je poté otevřen jako WAV soubor a zapisován do výstupního streamu v blocích o velikosti 4096 bajtů, čímž se přehrává zvuk. Stream je poté uzavřen.
+    Tato funkce otevře další zvukový proud, tentokrát výstupní, pro přehrávání zvuku. Používá stejné nastavení jako vstupní proud. Vyrovnávací paměť se pak otevře jako soubor wave a zapíše se do výstupního proudu po 4096 bajtech, čímž se zvuk přehraje. Proud se poté zavře.
 
-1. Pod funkci `capture_audio` přidejte následující kód, který bude opakovaně čekat, dokud nebude stisknuto tlačítko. Jakmile je tlačítko stisknuto, zvuk se zachytí a poté přehraje.
+1. Pod funkci `capture_audio` přidejte následující kód, který bude čekat na stisknutí tlačítka. Po jeho stisknutí se zaznamená zvuk a následně se přehraje.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
         play_audio(buffer)
     ```
 
-1. Spusťte kód. Stiskněte tlačítko a mluvte do mikrofonu. Uvolněte tlačítko, až budete hotovi, a uslyšíte nahrávku.
+1. Spusťte kód. Stiskněte tlačítko a mluvte do mikrofonu. Až budete hotovi, tlačítko uvolněte a uslyšíte nahrávku.
 
-    Můžete obdržet některé chyby ALSA při vytváření instance PyAudio. Tyto chyby jsou způsobeny konfigurací na Pi pro zvuková zařízení, která nemáte. Tyto chyby můžete ignorovat.
+    Při vytváření instance PyAudio se mohou zobrazit chyby ALSA. Způsobuje je konfigurace zvukových zařízení v Pi pro zařízení, která nemáte. Tyto chyby můžete ignorovat.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,7 +200,7 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    Pokud obdržíte následující chybu:
+    Pokud se zobrazí následující chyba:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
@@ -208,11 +208,13 @@ Zvuk z mikrofonu můžete zachytit pomocí Python kódu.
 
     změňte hodnotu `rate` na 44100 nebo 16000.
 
-> 💁 Tento kód najdete ve složce [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi).
+> 💁 Tento kód najdete ve složce [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
-😀 Váš program pro nahrávání zvuku byl úspěšný!
+😀 Váš program pro záznam zvuku úspěšně funguje!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

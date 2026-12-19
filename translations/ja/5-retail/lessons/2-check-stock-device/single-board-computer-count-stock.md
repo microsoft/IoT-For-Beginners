@@ -1,22 +1,22 @@
-# IoTデバイスで在庫をカウントする - 仮想IoTハードウェアとRaspberry Pi
+# IoT デバイスから在庫数を数える - 仮想 IoT ハードウェアと Raspberry Pi
 
-予測結果とそのバウンディングボックスを組み合わせることで、画像内の在庫をカウントすることができます。
+予測結果とそのバウンディングボックスを組み合わせると、画像内の在庫数を数えられます
 
 ## バウンディングボックスを表示する
 
-デバッグの一環として、バウンディングボックスをコンソールに出力するだけでなく、画像に描画することもできます。画像はキャプチャ時にディスクに保存されます。
+デバッグに役立つ手順として、バウンディングボックスを表示するだけでなく、画像を撮影したときにディスクに保存された画像上に描画することもできます。
 
-### タスク - バウンディングボックスを出力する
+### タスク - バウンディングボックスを表示する
 
-1. VS Codeで`stock-counter`プロジェクトを開き、仮想IoTデバイスを使用している場合は仮想環境を有効化してください。
+1. 必ず `stock-counter` プロジェクトを VS Code で開き、仮想 IoT デバイスを使用している場合は仮想環境を有効にしてください。
 
-1. `for`ループ内の`print`文を以下のように変更して、バウンディングボックスをコンソールに出力してください：
+1. 次のように `print` 文を `for` ループ内で変更して、バウンディングボックスをコンソールに表示します。
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. カメラを棚の在庫に向けてアプリを実行してください。バウンディングボックスがコンソールに出力され、左、上、幅、高さの値が0-1の範囲で表示されます。
+1. カメラを棚の在庫に向けてアプリを実行します。バウンディングボックスがコンソールに表示されます。左、上、幅、高さの値は 0～1 の範囲です。
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -28,23 +28,23 @@
 
 ### タスク - 画像にバウンディングボックスを描画する
 
-1. Pipパッケージ[Pillow](https://pypi.org/project/Pillow/)を使用して画像に描画できます。以下のコマンドでインストールしてください：
+1. Pip パッケージの [Pillow](https://pypi.org/project/Pillow/) を使うと画像に描画できます。次のコマンドでインストールしてください。
 
     ```sh
     pip3 install pillow
     ```
 
-    仮想IoTデバイスを使用している場合は、仮想環境を有効化した状態でこのコマンドを実行してください。
+    仮想 IoT デバイスを使用している場合は、有効化した仮想環境内でこのコマンドを実行してください。
 
-1. `app.py`ファイルの冒頭に以下のインポート文を追加してください：
+1. 次のインポート文を `app.py` ファイルの先頭に追加します。
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    これにより、画像編集に必要なコードがインポートされます。
+    これにより、画像を編集するために必要なコードがインポートされます。
 
-1. `app.py`ファイルの末尾に以下のコードを追加してください：
+1. 次のコードを `app.py` ファイルの末尾に追加します。
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,35 +66,35 @@
         im.save('image.jpg')
     ```
 
-    このコードは、以前保存された画像を編集用に開きます。その後、予測結果をループしてバウンディングボックスを取得し、0-1の値を使用して右下の座標を計算します。これらの値は画像の寸法に基づいて画像座標に変換されます。例えば、幅600ピクセルの画像で左の値が0.5の場合、300に変換されます（0.5 x 600 = 300）。
+    このコードは、先ほど保存した画像を開いて編集します。次に予測結果をループ処理してバウンディングボックスを取得し、ボックスの値（0～1）を使って右下の座標を計算します。その後、画像の該当する寸法を掛けて、画像上の座標に変換します。たとえば、幅 600 ピクセルの画像で左の値が 0.5 の場合、300 に変換されます。 (0.5 x 600 = 300).
 
-    各バウンディングボックスは赤い線で画像に描画されます。最後に編集された画像が保存され、元の画像を上書きします。
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. カメラを棚の在庫に向けてアプリを実行してください。VS Codeのエクスプローラーで`image.jpg`ファイルが表示され、バウンディングボックスを確認できます。
+1. カメラを棚の在庫に向けてアプリを実行します。VS Code のエクスプローラーに `image.jpg` ファイルが表示され、それを選択するとバウンディングボックスを確認できます。
 
-    ![4つのトマトペースト缶にバウンディングボックスが描かれている](../../../../../translated_images/ja/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![各缶の周囲にバウンディングボックスが描画されたトマトペーストの缶 4 個](../../../../../translated_images/ja/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## 在庫をカウントする
+## 在庫数を数える
 
-上記の画像では、バウンディングボックスが少し重なっています。もしこの重なりが大きい場合、バウンディングボックスが同じオブジェクトを示している可能性があります。正確にオブジェクトをカウントするには、重なりが大きいボックスを無視する必要があります。
+上の画像では、バウンディングボックスがわずかに重なっています。この重なりがずっと大きい場合、複数のバウンディングボックスが同じ物体を示している可能性があります。物体を正しく数えるには、大きく重なっているボックスを無視する必要があります。
 
-### タスク - 重なりを無視して在庫をカウントする
+### タスク - 重なりを無視して在庫数を数える
 
-1. Pipパッケージ[Shapely](https://pypi.org/project/Shapely/)を使用して交差を計算できます。Raspberry Piを使用している場合は、まずライブラリ依存関係をインストールしてください：
+1. Pip パッケージの [Shapely](https://pypi.org/project/Shapely/) を使うと交差部分を計算できます。Raspberry Pi を使用する場合は、最初にライブラリの依存関係をインストールする必要があります。
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Shapely Pipパッケージをインストールしてください：
+1. Shapely Pip パッケージをインストールします。
 
     ```sh
     pip3 install shapely
     ```
 
-    仮想IoTデバイスを使用している場合は、仮想環境を有効化した状態でこのコマンドを実行してください。
+    仮想 IoT デバイスを使用している場合は、有効化した仮想環境内でこのコマンドを実行してください。
 
-1. `app.py`ファイルの冒頭に以下のインポート文を追加してください：
+1. 次のインポート文を `app.py` ファイルの先頭に追加します。
 
     ```python
     from shapely.geometry import Polygon
@@ -102,15 +102,15 @@
 
     これにより、重なりを計算するためのポリゴンを作成するコードがインポートされます。
 
-1. バウンディングボックスを描画するコードの上に以下のコードを追加してください：
+1. バウンディングボックスを描画するコードの前に、次のコードを追加します。
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    これにより、バウンディングボックスが同じオブジェクトと見なされる前の許容重なり率が定義されます。0.20は20%の重なりを意味します。
+    これにより、バウンディングボックスが同じ物体と見なされるまでに許容される重なりの割合を定義します。0.20 は 20% の重なりを表します。
 
-1. Shapelyを使用して重なりを計算するには、バウンディングボックスをShapelyポリゴンに変換する必要があります。以下の関数を追加してください：
+1. Shapely を使って重なりを計算するには、バウンディングボックスを Shapely のポリゴンに変換する必要があります。次の関数を追加して変換します。
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    この関数は予測結果のバウンディングボックスを使用してポリゴンを作成します。
+    これにより、予測結果のバウンディングボックスを使ってポリゴンを作成します。
 
-1. 重なりを削除するロジックは、すべてのバウンディングボックスを比較し、予測結果のペアが許容重なり率を超える場合、1つの予測結果を削除することです。以下のコードはこれを実現します：
+1. 重なった物体を取り除くには、すべてのバウンディングボックスを比較し、予測結果のペアのいずれかで重なりがしきい値を超えていたら、予測結果の一方を削除します。すべての予測結果を比較するには、予測結果 1 を 2、3、4 などと比較し、次に 2 を 3、4 などと比較します。次のコードでこれを行います。
 
     ```python
     to_delete = []
@@ -148,19 +148,23 @@
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    重なりはShapelyの`Polygon.intersection`メソッドを使用して計算され、重なり部分のポリゴンが返されます。このポリゴンの面積が計算されます。この重なり閾値は絶対値ではなく、最小のバウンディングボックスの割合として計算されます。重なりがこの割合を超える場合、予測結果は削除対象としてマークされます。
+    重なりは Shapely の `Polygon.intersection` メソッドを使って計算します。このメソッドは、重なり部分を表すポリゴンを返します。次に、このポリゴンから面積を計算します。この重なりのしきい値は絶対値ではなく、バウンディングボックスに対する割合である必要があります。そのため、最も小さいバウンディングボックスを見つけ、重なりのしきい値を使って、重なりの割合がそのボックスに対するしきい値を超えない面積を算出します。重なりがこれを超えると、予測結果は削除対象としてマークされます。
 
-    削除対象としてマークされた予測結果は再度チェックする必要がないため、内側のループは次の予測結果をチェックするために終了します。リストを反復処理中に項目を削除することはできないため、重なりが閾値を超えるバウンディングボックスは`to_delete`リストに追加され、最後に削除されます。
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    最後に在庫数がコンソールに出力されます。この情報は、在庫が少ない場合にIoTサービスに通知するために使用できます。このコードはバウンディングボックスを描画する前に実行されるため、生成された画像には重なりのない在庫予測が表示されます。
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 この方法は非常に単純で、重なりのあるペアの最初の1つを削除するだけです。実際のコードでは、複数のオブジェクト間の重なりを考慮したり、1つのバウンディングボックスが別のバウンディングボックスに含まれている場合を考慮するなど、より高度なロジックを追加する必要があります。
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. カメラを棚の在庫に向けてアプリを実行してください。出力には閾値を超える重なりのないバウンディングボックスの数が表示されます。`overlap_threshold`値を調整して、予測結果が無視される様子を確認してください。
+1. カメラを棚の在庫に向けてアプリを実行します。出力には、しきい値を超える重なりのないバウンディングボックスの数が表示されます。 `overlap_threshold` の値を調整して、予測結果が無視される様子を確認してください。
 
-> 💁 このコードは[code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi)または[code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device)フォルダーにあります。
+> このコードは [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) または [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) フォルダーにあります。
 
-😀 あなたの在庫カウンタープログラムは成功しました！
+😀 在庫カウンタープログラムが完成しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があることをご承知おきください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳をお勧めします。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

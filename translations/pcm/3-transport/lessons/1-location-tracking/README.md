@@ -1,141 +1,142 @@
-# Location tracking
+# Tracking location
 
-![A sketchnote overview of this lesson](../../../../../translated_images/lesson-11.9fddbac4b664c6d50ab7ac9bb32f1fc3f945f03760e72f7f43938073762fb017.pcm.jpg)
+![Sketchnote wey show overview of dis lesson](../../../../../translated_images/pcm/lesson-11.9fddbac4b664c6d5.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click the image for a larger version.
+> Na [Nitya Narasimhan](https://github.com/nitya). Klik di image to see am bigger.
 
-## Pre-lecture quiz
+## Quiz before lesson
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Quiz before lesson](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Introduction
 
-Di main process wey dey carry food from farmer go consumer na to load di boxes of produce for trucks, ships, airplanes, or other transport vehicles, den deliver di food go somewhere - either directly to di customer, or to central hub or warehouse for processing. Di whole process from farm to consumer na wetin dem dey call *supply chain*. Di video wey dey below from Arizona State University's W. P. Carey School of Business go explain di idea of supply chain and how dem dey manage am well well.
+Di main process to carry food from farmer go consumer na to load boxes of farm produce for trucks, ships, airplanes, or other commercial transport vehicles, then deliver di food somewhere — either straight to customer, or to central hub or warehouse for processing. Di whole process from farm reach consumer dey part of process wey dem dey call *supply chain*. Di video below from W. P. Carey School of Business for Arizona State University dey explain di idea of supply chain and how dem dey manage am, with more details.
 
-[![What is Supply Chain Management? A video from Arizona State University's W. P. Carey School of Business](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Wetin be Supply Chain Management? Video from W. P. Carey School of Business for Arizona State University](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
-> 🎥 Click di image above to watch di video
+> 🎥 Klik di image wey dey above to watch video
 
-If you add IoT devices, e fit help your supply chain well well, make you sabi where items dey, plan transport and goods handling better, and quick quick solve problems.
+To add IoT devices fit make your supply chain work much better, so you fit manage where items dey, plan transport and how dem handle goods better, and respond to problems faster.
 
-If you dey manage fleet of vehicles like trucks, e go good make you sabi where each vehicle dey at any time. Vehicles fit get GPS sensors wey dey send their location go IoT systems, so di owners fit know where di vehicle dey, di route wey e don pass, and when e go reach di destination. Most vehicles dey operate outside WiFi coverage, so dem dey use cellular networks to send dis kind data. Sometimes di GPS sensor dey inside more complex IoT devices like electronic log books. Dis devices dey track how long di truck don dey transit to make sure say di drivers dey follow di local laws for working hours.
+When you dey manage plenty vehicles like trucks, e dey helpful to know where each vehicle dey at any time. Dem fit put GPS sensors for vehicles wey dey send dia location go IoT systems, so owners fit know exactly where dem dey, see di route wey dem don take, and know when dem go reach dia destination. Most vehicles dey operate for places wey WiFi no cover, so dem dey use cellular networks to send dis kind data. Sometimes dem dey build di GPS sensor inside more complex IoT devices like electronic log books. These devices dey track how long truck don dey on di road to make sure say drivers dey follow local laws about working hours.
 
-For dis lesson, you go learn how to track vehicle location using Global Positioning System (GPS) sensor.
+For dis lesson, you go learn how to track vehicle location with Global Positioning System (GPS) sensor.
 
-For dis lesson we go talk about:
+For dis lesson, we go cover:
 
-* [Connected vehicles](../../../../../3-transport/lessons/1-location-tracking)
-* [Geospatial coordinates](../../../../../3-transport/lessons/1-location-tracking)
-* [Global Positioning Systems (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [Read GPS sensor data](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS data](../../../../../3-transport/lessons/1-location-tracking)
-* [Decode GPS sensor data](../../../../../3-transport/lessons/1-location-tracking)
+* [Vehicles wey dey connected](#connected-vehicles)
+* [Geospatial coordinates](#geospatial-coordinates)
+* [Global Positioning Systems (GPS)](#global-positioning-systems-gps)
+* [Read GPS sensor data](#read-gps-sensor-data)
+* [NMEA GPS data](#nmea-gps-data)
+* [Decode GPS sensor data](#decode-gps-sensor-data)
 
-## Connected vehicles
+## Vehicles wey dey connected
 
-IoT dey change di way wey goods dey transport by creating fleets of *connected vehicles*. Dis vehicles dey connect to central IT systems wey dey report information about their location and other sensor data. If you get fleet of connected vehicles, e get plenty benefits:
+IoT dey change how dem dey transport goods by creating fleets of *vehicles wey dey connected*. These vehicles dey connected to central IT systems wey dey report information about dia location and other sensor data. Fleet of vehicles wey dey connected get plenty benefits:
 
-* Location tracking - you fit know where vehicle dey at any time, so you fit:
+* Tracking location — you fit know exactly where vehicle dey anytime, so you fit:
 
-  * Get alerts when vehicle wan reach destination so crew go prepare to unload
-  * Locate stolen vehicles
-  * Combine location and route data with traffic problems to re-route vehicles for middle journey
-  * Follow tax law. Some countries dey charge vehicles for di mileage wey dem drive for public roads (like [New Zealand's RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), so if you sabi when vehicle dey public roads vs private roads, e go easy to calculate tax wey dem go pay.
-  * Know where to send maintenance crew if vehicle break down
+  * Get alert when vehicle dey near to reach destination, so you fit prepare team to unload am
+  * Find stolen vehicles
+  * Join location and route data with traffic problems to allow you change vehicle route while e dey on journey
+  * Follow tax rules. Some countries dey charge vehicles based on how many miles dem drive for public roads (like [New Zealand's RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), so if you know when vehicle dey on public roads versus private roads, e go easier to calculate tax wey you owe.
+  * Know where to send maintenance team if vehicle break down
 
-* Driver telemetry - make sure say drivers dey follow speed limits, corner well, brake early and drive safe. Connected vehicles fit get cameras wey dey record incidents. Dis fit link to insurance, give reduced rates for good drivers.
+* Driver telemetry — being able to make sure say drivers dey follow speed limits, dey turn corners at correct speeds, dey brake early and well, and dey drive safely. Vehicles wey dey connected fit get cameras too to record incidents. Dem fit connect dis to insurance, so good drivers go pay lower rates.
 
-* Driver hours compliance - make sure say drivers dey drive only di hours wey law allow based on di time dem turn engine on and off.
+* Driver hours compliance — make sure say drivers drive only for di hours wey law allow, based on when dem start and stop di engine.
 
-You fit combine dis benefits - for example, combine driver hours compliance with location tracking to re-route drivers if dem no fit reach destination within di allowed driving hours. You fit also combine am with other vehicle-specific telemetry, like temperature data from temperature-controlled trucks, to re-route vehicles if di current route go make goods no dey at di right temperature.
+Dem fit join these benefits together — for example, join driver hours compliance with location tracking to change drivers’ route if dem no fit reach dia destination within di driving hours wey law allow. Dem fit also join dis with other vehicle-specific telemetry, like temperature data from trucks wey dey control temperature, so dem fit change vehicle route if di current route go make e impossible to keep goods at di right temperature.
 
-> 🎓 Logistics na di process of transporting goods from one place go another, like from farm go supermarket through one or more warehouses. Farmer go pack boxes of tomatoes, load am for truck, deliver am go central warehouse, and put am for second truck wey fit carry mixture of different types of produce wey dem go deliver go supermarket.
+> 🎓 Logistics na di process of carrying goods from one place go another, like from farm go supermarket through one or more warehouses. Farmer dey pack boxes of tomatoes wey dem load onto truck and carry go central warehouse, then dem put am for another truck wey fit carry different kinds of farm produce wey dem go deliver to supermarket.
 
-Di main thing for vehicle tracking na GPS - sensors wey fit know their location anywhere for Earth. For dis lesson, you go learn how to use GPS sensor, starting with how to define location for Earth.
+GPS na di main part of vehicle tracking — sensors wey fit know exactly where dem dey anywhere for Earth. For dis lesson, you go learn how to use GPS sensor, starting with how to describe location for Earth.
 
 ## Geospatial coordinates
 
-Geospatial coordinates dey used to define points for Earth's surface, like how coordinates dey used to draw pixel for computer screen or position stitches for cross stitch. For one point, you go get pair of coordinates. For example, Microsoft Campus for Redmond, Washington, USA dey for 47.6423109, -122.1390293.
+Dem dey use geospatial coordinates to describe points for surface of Earth, like how coordinates fit help draw one pixel for computer screen or position stitches for cross stitch. For one point, you get pair of coordinates. For example, Microsoft Campus for Redmond, Washington, USA dey for 47.6423109, -122.1390293.
 
 ### Latitude and longitude
 
-Di Earth na sphere - three-dimensional circle. Because of dis, points dey defined by dividing am into 360 degrees, di same way wey circle geometry dey. Latitude dey measure di number of degrees north to south, longitude dey measure di number of degrees east to west.
+Earth be sphere — circle wey get three dimensions. Because of dis, dem dey describe points by dividing am into 360 degrees, same as how circles dey work for geometry. Latitude dey measure how many degrees north to south, while longitude dey measure how many degrees east to west.
 
-> 💁 Nobody sabi di original reason why circles dey divided into 360 degrees. Di [degree (angle) page for Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) dey explain some possible reasons.
+> 💁 Nobody really know di original reason why dem dey divide circles into 360 degrees. Di [degree (angle) page for Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) talk about some possible reasons.
 
-![Lines of latitude from 90° at the North Pole, 45° halfway between the North Pole and the equator, 0° at the equator, -45° halfway between the equator and the South Pole, and -90° at the South Pole](../../../../../translated_images/latitude-lines.11d8d91dfb2014a57437272d7db7fd6607243098e8685f06e0c5f1ec984cb7eb.pcm.png)
+![Lines of latitude from 90° for North Pole, 45° halfway between North Pole and equator, 0° for equator, -45° halfway between equator and South Pole, and -90° for South Pole](../../../../../translated_images/pcm/latitude-lines.11d8d91dfb2014a5.webp)
 
-Latitude dey measured using lines wey dey circle di Earth and run parallel to di equator, dividing di Northern and Southern Hemispheres into 90° each. Di equator dey 0°, di North Pole dey 90°, also known as 90° North, and di South Pole dey -90°, or 90° South.
+Dem dey measure latitude with lines wey circle Earth and run parallel to equator, dividing Northern and Southern Hemispheres into 90° each. Equator dey for 0°, North Pole na 90°, wey dem also dey call 90° North, and South Pole dey for -90°, or 90° South.
 
-Longitude dey measured as di number of degrees wey dem measure east and west. Di 0° origin of longitude na di *Prime Meridian*, wey dem define for 1884 as line wey dey go from North to South Pole wey pass through di [British Royal Observatory for Greenwich, England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+Dem dey measure longitude by counting degrees east and west. Dem dey call di 0° starting point for longitude di *Prime Meridian*, and dem define am for 1884 as line wey run from North Pole go South Pole through di [British Royal Observatory for Greenwich, England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Lines of longitude that go from -180° to the west of the Prime Meridian, to 0° on the Prime Meridian, to 180° east of the Prime Meridian](../../../../../translated_images/longitude-meridians.ab4ef1c91c064586b0185a3c8d39e585903696c6a7d28c098a93a629cddb5d20.pcm.png)
+![Lines of longitude wey run from -180° west of Prime Meridian, go 0° for Prime Meridian, reach 180° east of Prime Meridian](../../../../../translated_images/pcm/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 Meridian na imaginary straight line wey dey go from North Pole to South Pole, form semicircle.
+> 🎓 Meridian na imaginary straight line wey dey run from North Pole go South Pole and form half circle.
 
-To measure di longitude of one point, you go measure di number of degrees round di equator from di Prime Meridian go one meridian wey pass through di point. Longitude dey go from -180°, or 180° West, through 0° for di Prime Meridian, go 180°, or 180° East. 180° and -180° dey refer to di same point, di antimeridian or 180th meridian. Dis na meridian wey dey opposite side of di Earth from di Prime Meridian.
+To measure longitude for one point, you go count how many degrees around equator from Prime Meridian reach one meridian wey pass through dat point. Longitude dey start from -180°, or 180° West, pass through 0° for Prime Meridian, reach 180°, or 180° East. 180° and -180° mean di same point, wey dem dey call antimeridian or 180th meridian. Dis meridian dey di opposite side of Earth from Prime Meridian.
 
-> 💁 Di antimeridian no be di same as di International Date Line, wey dey almost di same position, but no be straight line and e dey change to fit geo-political boundaries.
+> 💁 No mix up antimeridian with International Date Line. Dem dey roughly for di same place, but International Date Line no be straight line and e dey change direction to fit around geo-political boundaries.
 
-✅ Do some research: Try find di latitude and longitude of where you dey now.
+✅ Do small research: Try find latitude and longitude of where you dey now.
 
-### Degrees, minutes and seconds vs decimal degrees
+### Degrees, minutes and seconds versus decimal degrees
 
-Traditionally, dem dey measure degrees of latitude and longitude using sexagesimal numbering, or base-60, numbering system wey Ancient Babylonians use wey first measure and record time and distance. You dey use sexagesimal everyday without even knowing - dividing hours into 60 minutes and minutes into 60 seconds.
+Traditionally, dem dey measure latitude and longitude degrees with sexagesimal numbering, or base-60, wey be number system Ancient Babylonians use when dem first measure and record time and distance. You probably dey use sexagesimal every day without even knowing — you dey divide hours into 60 minutes and minutes into 60 seconds.
 
-Longitude and latitude dey measured in degrees, minutes and seconds, with one minute being 1/60 of a degree, and 1 second being 1/60 minute.
+Dem dey measure longitude and latitude in degrees, minutes and seconds, and one minute na 1/60 of one degree, and one second na 1/60 minutes.
 
-For example, for di equator:
+For example, for equator:
 
 * 1° of latitude na **111.3 kilometers**
-* 1 minute of latitude na 111.3/60 = **1.855 kilometers**
-* 1 second of latitude na 1.855/60 = **0.031 kilometers**
+* One minute of latitude na 111.3/60 = **1.855 kilometers**
+* One second of latitude na 1.855/60 = **0.031 kilometers**
 
-Di symbol for minute na single quote, for second na double quote. 2 degrees, 17 minutes, and 43 seconds for example, go be 2°17'43". Parts of seconds dey given as decimals, for example half second na 0°0'0.5".
+Dem dey use one single quote mark for minute and double quote mark for second. For example, dem go write 2 degrees, 17 minutes, and 43 seconds as 2°17'43". Dem dey write parts of seconds as decimals; for example, half a second na 0°0'0.5".
 
-Computers no dey work for base-60, so dis coordinates dey given as decimal degrees when using GPS data for most computer systems. For example, 2°17'43" na 2.295277. Di degree symbol dey usually omitted.
+Computers no dey work with base-60, so when most computer systems dey use GPS data, dem dey show these coordinates as decimal degrees. For example, 2°17'43" na 2.295277. Dem usually no dey include degree symbol.
 
-Coordinates for one point dey always given as `latitude, longitude`, so di example wey we talk before of Microsoft Campus for 47.6423109,-122.117198 get:
+Dem dey always write coordinates for one point as `latitude, longitude`, so di earlier example of Microsoft Campus at 47.6423109,-122.117198 get:
 
-* Latitude of 47.6423109 (47.6423109 degrees north of di equator)
-* Longitude of -122.1390293 (122.1390293 degrees west of di Prime Meridian).
+* Latitude of 47.6423109 (47.6423109 degrees north of equator)
+* Longitude of -122.1390293 (122.1390293 degrees west of Prime Meridian).
 
-![The Microsoft Campus at 47.6423109,-122.117198](../../../../../translated_images/microsoft-gps-location-world.a321d481b010f6adfcca139b2ba0adc53b79f58a540495b8e2ce7f779ea64bfe.pcm.png)
+![Microsoft Campus at 47.6423109,-122.117198](../../../../../translated_images/pcm/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
 ## Global Positioning Systems (GPS)
 
-GPS systems dey use plenty satellites wey dey orbit di Earth to locate your position. You don probably use GPS systems without even knowing - to find your location for mapping app for your phone like Apple Maps or Google Maps, or to see where your ride dey for ride hailing app like Uber or Lyft, or when you dey use satellite navigation (sat-nav) for your car.
+GPS systems dey use plenty satellites wey dey orbit Earth to find your position. You don probably use GPS systems without knowing — to find where you dey on map app for your phone like Apple Maps or Google Maps, to see where your ride dey for ride-hailing app like Uber or Lyft, or when you dey use satellite navigation (sat-nav) for your car.
 
-> 🎓 Di satellites for 'satellite navigation' na GPS satellites!
+> 🎓 Di satellites for satellite navigation na GPS satellites!
 
-GPS systems dey work by having plenty satellites wey dey send signal with each satellite current position, and accurate timestamp. Dis signals dey sent over radio waves and di antenna for GPS sensor dey detect am. GPS sensor go detect di signals, and using di current time measure how long e take for di signal to reach di sensor from di satellite. Because di speed of radio waves dey constant, di GPS sensor fit use di timestamp wey dem send to calculate how far di sensor dey from di satellite. By combining di data from at least 3 satellites with di positions wey dem send, di GPS sensor fit pinpoint di location for Earth.
+GPS systems dey work because plenty satellites dey send signal with each satellite’s current position and accurate timestamp. Dem dey send these signals through radio waves, and antenna inside GPS sensor dey detect dem. GPS sensor go detect these signals, then use di current time to measure how long signal take to reach di sensor from satellite. Because radio waves dey move at constant speed, GPS sensor fit use di timestamp wey dem send to calculate how far di sensor dey from satellite. When e combine data and positions from at least 3 satellites, GPS sensor fit know exactly where e dey for Earth.
 
-> 💁 GPS sensors dey need antennas to detect radio waves. Di antennas wey dem build into trucks and cars wey get on-board GPS dey positioned to get better signal, usually for windshield or roof. If you dey use separate GPS system, like smartphone or IoT device, you need make sure say di antenna wey dem build into di GPS system or phone get clear view of di sky, like mounting am for windshield.
+> 💁 GPS sensors need antennas to detect radio waves. Antennas wey dem build into trucks and cars with GPS inside dey position to get good signal, usually for windshield or roof. If you dey use separate GPS system, like smartphone or IoT device, make sure say antenna wey dem build into di GPS system or phone get clear view of sky, for example by mounting am for your windshield.
 
-![By knowing the distance from the sensor to multiple satellites, the location be calculated](../../../../../translated_images/gps-satellites.04acf1148fe25fbf1586bc2e8ba698e8d79b79a50c36824b38417dd13372b90f.pcm.png)
+![When you know di distance from sensor reach plenty satellites, you fit calculate di location](../../../../../translated_images/pcm/gps-satellites.04acf1148fe25fbf.webp)
 
-GPS satellites dey circle di Earth, no dey fixed point above di sensor, so location data dey include altitude above sea level as well as latitude and longitude.
+GPS satellites dey circle Earth, dem no dey stay for one fixed point above sensor, so location data include height above sea level as well as latitude and longitude.
 
-Before, GPS get limitation for accuracy wey US military enforce, wey limit accuracy to around 5 meters. Dem remove dis limitation for 2000, so accuracy fit reach 30 centimeters. But to get dis accuracy no dey always possible because interference fit dey affect di signals.
+Before, US military put limits on GPS accuracy, so e no fit pass around 5 meters. Dem remove dis limit for 2000, so accuracy fit reach 30 centimeters. E no always possible to get dis level of accuracy because signals fit get interference.
 
-✅ If you get smart phone, open di mapping app and check how accurate your location dey. E fit take small time for your phone to detect plenty satellites to get more accurate location.
+✅ If you get smartphone, open map app and see how accurate your location dey. E fit take small time before your phone detect plenty satellites and get more accurate location.
 
-> 💁 Di satellites get atomic clocks wey dey very accurate, but dem dey drift by 38 microseconds (0.0000038 seconds) per day compared to atomic clocks for Earth, because time dey slow down as speed dey increase as Einstein predict for special and general relativity - di satellites dey travel faster than di Earth's rotation. Dis drift don prove di predictions of special and general relativity, and dem dey adjust am for di design of GPS systems. Time dey literally run slower for GPS satellite.
+> 💁 Di satellites get atomic clocks wey dey very accurate, but dem dey run behind by 38 microseconds (0.0000038 seconds) per day compared with atomic clocks for Earth. Dis happen because time dey slow down as speed increase, just as Einstein’s special and general relativity theories predict — satellites dey travel faster than Earth dey rotate. Dem don use dis difference to prove predictions of special and general relativity, and GPS system design get adjustment for am. Time really dey run slower for GPS satellite.
 
-Plenty countries and political unions like US, Russia, Japan, India, EU, and China don develop and deploy GPS systems. Modern GPS sensors fit connect to most of dis systems to get faster and more accurate fixes.
+Plenty countries and political unions don develop and launch GPS systems, including US, Russia, Japan, India, EU, and China. Modern GPS sensor fit connect to most of these systems to get faster and more accurate location readings.
 
-> 🎓 Di groups of satellites for each deployment dey called constellations.
+> 🎓 Dem dey call groups of satellites wey each system launch constellations.
 
 ## Read GPS sensor data
 
-Most GPS sensors dey send GPS data over UART.
+Most GPS sensors dey send GPS data through UART.
 
-> ⚠️ UART na wetin we cover for [project 2, lesson 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). If you need am, check dat lesson again.
+> ⚠️ Dem don cover UART for [project 2, lesson 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Go back to dat lesson if you need am.
 
 You fit use GPS sensor for your IoT device to get GPS data.
 
-### Task - connect a GPS sensor and read GPS data
-Make you follow di guide wey dey show how you go fit read GPS data wit your IoT device:
+### Task — connect GPS sensor and read GPS data
+
+Follow di correct guide to read GPS data with your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
 * [Single-board computer - Raspberry Pi](pi-gps-sensor.md)
@@ -143,41 +144,41 @@ Make you follow di guide wey dey show how you go fit read GPS data wit your IoT 
 
 ## NMEA GPS data
 
-When you run your code, you go see wetin fit look like jargons for di output. But na standard GPS data be dat, and e get meaning.
+Wen yu run ya code, yu for don see wetin fit look like nonsense for di output. Dis na actually standard GPS data, and every part get im own meaning.
 
-GPS sensors dey send data using NMEA messages, wey dey follow di NMEA 0183 standard. NMEA na short for [National Marine Electronics Association](https://www.nmea.org), one trade organization for US wey dey set standard for communication between marine electronics.
+GPS sensors dey send data wit NMEA messages, wey dey use di NMEA 0183 standard. NMEA na short form for di [National Marine Electronics Association](https://www.nmea.org), na US trade organization wey dey set standard for communication between marine electronics.
 
-> 💁 Dis standard na proprietary and e dey sell for at least US$2,000, but enough information about am dey public domain so dat most of di standard don dey reverse engineer and e fit dey use for open source and other non-commercial code.
+> 💁 Dis standard na proprietary, and dem dey sell am for at least US$2,000, but enough information about am dey for public domain, so dem don reverse-engineer most of di standard, and people fit use am for open-source and oda non-commercial code.
 
-Di messages na text-based. Each message dey consist of one *sentence* wey dey start wit `$` character, followed by 2 characters wey dey show di source of di message (like GP for di US GPS system, GN for GLONASS, di Russian GPS system), and 3 characters wey dey show di type of message. Di rest of di message na fields wey comma dey separate, and e dey end wit new line character.
+Dis messages na text-based. Each message get one *sentence* wey dey start wit one `$` character, followed by 2 characters wey show where di message come from (for example, GP for di US GPS system, GN for GLONASS, di Russian GPS system), and 3 characters wey show di kind of message. Di rest of di message na fields wey commas separate, and e end wit new line character.
 
-Some types of messages wey you fit receive na:
+Some kinds of messages wey fit come na:
 
 | Type | Description |
 | ---- | ----------- |
-| GGA | GPS Fix Data, wey include latitude, longitude, and altitude of di GPS sensor, plus di number of satellites wey dey view to calculate di fix. |
-| ZDA | Di current date and time, plus di local time zone |
-| GSV | Details of di satellites wey dey view - di satellites wey GPS sensor fit detect signal from |
+| GGA | GPS Fix Data, wey include latitude, longitude, and altitude of di GPS sensor, plus how many satellites dey for view to calculate dis fix. |
+| ZDA | Di current date and time, including di local time zone |
+| GSV | Details of di satellites wey dey for view - na di satellites wey di GPS sensor fit detect signal from |
 
-> 💁 GPS data dey include time stamps, so your IoT device fit collect di time if e need am from GPS sensor, instead of to depend on NTP server or internal real-time clock.
+> 💁 GPS data get timestamps, so if your IoT device need time, e fit get am from GPS sensor instead of depending on NTP server or internal real-time clock.
 
-Di GGA message dey include di current location using `(dd)dmm.mmmm` format, plus one single character wey dey show direction. Di `d` for di format na degrees, di `m` na minutes, wit seconds as decimals of minutes. For example, 2°17'43" go be 217.716666667 - 2 degrees, 17.716666667 minutes.
+Di GGA message get di current location using di `(dd)dmm.mmmm` format, plus one character wey show direction. Di `d` for di format na degrees, and di `m` na minutes, wey get seconds as decimal minutes. For example, 2°17'43" go be 217.716666667 - 2 degrees, 17.716666667 minutes.
 
-Di direction character fit be `N` or `S` for latitude to show north or south, and `E` or `W` for longitude to show east or west. For example, latitude of 2°17'43" go get direction character `N`, -2°17'43" go get direction character `S`.
+Di direction character fit be `N` or `S` for latitude, to show north or south, and `E` or `W` for longitude, to show east or west. For example, latitude of 2°17'43" go get direction character of `N`, while -2°17'43" go get direction character of `S`.
 
 For example - di NMEA sentence `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Di latitude part na `4738.538654,N`, wey go convert to 47.6423109 for decimal degrees. `4738.538654` na 47.6423109, and di direction na `N` (north), so e be positive latitude.
+* Di latitude part na `4738.538654,N`, wey dey change am to 47.6423109 for decimal degrees. `4738.538654` na 47.6423109, and di direction na `N` (north), so na positive latitude.
 
-* Di longitude part na `12208.341758,W`, wey go convert to -122.1390293 for decimal degrees. `12208.341758` na 122.1390293°, and di direction na `W` (west), so e be negative longitude.
+* Di longitude part na `12208.341758,W`, wey dey change am to -122.1390293 for decimal degrees. `12208.341758` na 122.1390293°, and di direction na `W` (west), so na negative longitude.
 
 ## Decode GPS sensor data
 
-Instead of to use di raw NMEA data, e better make you decode am into format wey go dey more useful. Plenty open-source libraries dey wey fit help you extract useful data from di raw NMEA messages.
+Instead of using di raw NMEA data, e better make yu decode am into format wey dey more useful. Plenty open-source libraries dey wey yu fit use to help extract useful data from di raw NMEA messages.
 
 ### Task - decode GPS sensor data
 
-Follow di guide wey dey show how you go fit decode GPS sensor data wit your IoT device:
+Follow di guide wey concern am to decode GPS sensor data wit your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-gps-decode.md)
@@ -186,7 +187,7 @@ Follow di guide wey dey show how you go fit decode GPS sensor data wit your IoT 
 
 ## 🚀 Challenge
 
-Try write your own NMEA decoder! Instead of to depend on third party libraries to decode NMEA sentences, you fit write your own decoder to extract latitude and longitude from NMEA sentences?
+Write your own NMEA decoder! Instead of depending on third-party libraries to decode NMEA sentences, yu fit write your own decoder to extract latitude and longitude from NMEA sentences?
 
 ## Post-lecture quiz
 
@@ -194,17 +195,17 @@ Try write your own NMEA decoder! Instead of to depend on third party libraries t
 
 ## Review & Self Study
 
-* Read more about Geospatial Coordinates for di [Geographic coordinate system page for Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Learn about di Prime Meridians for other celestial bodies apart from Earth for di [Prime Meridian page for Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
-* Research di different GPS systems wey dey from different world governments and political unions like EU, Japan, Russia, India and US.
+* Read more about Geospatial Coordinates for di [Geographic coordinate system page on Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Read about Prime Meridians for other celestial bodies apart from Earth for di [Prime Meridian page on Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Research di different GPS systems wey different world governments and political unions dey use, like EU, Japan, Russia, India, and US.
 
 ## Assignment
 
-[Investigate other GPS data](assignment.md)
+[Investigate oda GPS data](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main source wey you go trust. For important mata, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
