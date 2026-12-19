@@ -1,46 +1,48 @@
-# Vyčištění vašeho projektu
+# Vyčištění projektu
 
-Po dokončení každého projektu je dobré smazat vaše cloudové zdroje.
+Po dokončení každého projektu je vhodné odstranit cloudové prostředky.
 
-V lekcích pro každý projekt jste mohli vytvořit některé z následujících:
+V lekcích k jednotlivým projektům jste možná vytvořili některé z následujících prostředků:
 
-* Skupina prostředků
+* Skupinu prostředků
 * IoT Hub
-* Registrace IoT zařízení
+* Registrace zařízení IoT
 * Účet úložiště
-* Aplikace Functions
+* Aplikaci Functions
 * Účet Azure Maps
 * Projekt Custom Vision
-* Registr Azure Container
-* Zdroje kognitivních služeb
+* Azure Container Registry
+* Prostředek služby Cognitive Services
 
-Většina těchto zdrojů nebude mít žádné náklady – buď jsou zcela zdarma, nebo používáte bezplatnou úroveň. U služeb, které vyžadují placenou úroveň, jste je pravděpodobně používali na úrovni zahrnuté v bezplatném limitu, nebo vás stály jen pár centů.
+Většina těchto prostředků nebude nic stát – buď jsou zcela zdarma, nebo využíváte bezplatnou úroveň. U služeb, které vyžadují placenou úroveň, jste je používali v rozsahu zahrnutém v bezplatném limitu, případně vás budou stát jen několik centů.
 
-I přes relativně nízké náklady se vyplatí tyto zdroje po dokončení smazat. Například můžete mít pouze jeden IoT Hub využívající bezplatnou úroveň, takže pokud chcete vytvořit další, budete muset použít placenou úroveň.
+I přes poměrně nízké náklady se vyplatí tyto prostředky po dokončení odstranit. Například můžete mít v bezplatné úrovni jen jeden IoT Hub, takže pokud chcete vytvořit další, budete muset použít placenou úroveň.
 
-Všechny vaše služby byly vytvořeny uvnitř skupin prostředků, což usnadňuje jejich správu. Můžete smazat celou skupinu prostředků, a tím se smažou všechny služby v této skupině.
+Všechny vaše služby byly vytvořeny ve skupinách prostředků, což usnadňuje jejich správu. Skupinu prostředků můžete odstranit a spolu s ní se odstraní i všechny služby v této skupině.
 
-Pro smazání skupiny prostředků spusťte následující příkaz ve svém terminálu nebo příkazovém řádku:
+Skupinu prostředků odstraníte spuštěním následujícího příkazu v terminálu nebo příkazovém řádku:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Nahraďte `<resource-group-name>` názvem skupiny prostředků, o kterou máte zájem.
+Nahraďte `<resource-group-name>` názvem skupiny prostředků, kterou chcete odstranit.
 
-Zobrazí se potvrzení:
+Zobrazí se potvrzovací výzva:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Zadejte `y` pro potvrzení a smazání skupiny prostředků.
+Zadejte `y` pro potvrzení a odstranění skupiny prostředků.
 
-Smazání všech služeb bude chvíli trvat.
+Odstranění všech služeb chvíli potrvá.
 
-> 💁 Více informací o mazání skupin prostředků si můžete přečíst v [dokumentaci Azure Resource Manager o mazání skupin prostředků a zdrojů na Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 Další informace o odstraňování skupin prostředků najdete v dokumentaci k [odstraňování skupin prostředků a prostředků Azure Resource Manageru na webu Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

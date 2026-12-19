@@ -1,66 +1,66 @@
-# Relé vezérlése - Virtuális IoT hardver
+# Relé vezérlése – Virtuális IoT-hardver
 
-A lecke ezen részében egy relét fogsz hozzáadni a virtuális IoT eszközödhöz a talajnedvesség-érzékelő mellett, és a talajnedvesség szintje alapján vezérled azt.
+A lecke ezen részében a talajnedvesség-érzékelő mellett egy relét is hozzáad a virtuális IoT-eszközéhez, és a talaj nedvességtartalma alapján vezérli azt.
 
 ## Virtuális hardver
 
-A virtuális IoT eszköz egy szimulált Grove relét fog használni. Ez a labor ugyanúgy működik, mintha egy Raspberry Pi-t használnál fizikai Grove relével.
+A virtuális IoT-eszköz egy szimulált Grove relét fog használni. Így ez a labor ugyanúgy működik, mint egy fizikai Grove relével felszerelt Raspberry Pi esetén.
 
-Egy fizikai IoT eszközben a relé egy alapállapotban nyitott relé lenne (ami azt jelenti, hogy a kimeneti áramkör nyitott, vagyis nincs összekapcsolva, ha nem érkezik jel a reléhez). Egy ilyen relé akár 250V és 10A kimeneti áramköröket is képes kezelni.
+Egy fizikai IoT-eszközben a relé alaphelyzetben nyitott relé lenne (ami azt jelenti, hogy a kimeneti áramkör nyitott, vagyis nincs csatlakoztatva, amikor nem érkezik jel a reléhez). Egy ilyen relé akár 250 V-os és 10 A-es kimeneti áramköröket is képes kezelni.
 
-### Relé hozzáadása a CounterFit-hez
+### A relé hozzáadása a CounterFit alkalmazáshoz
 
-Ahhoz, hogy virtuális relét használj, hozzá kell adnod azt a CounterFit alkalmazáshoz.
+Virtuális relé használatához hozzá kell adnia azt a CounterFit alkalmazáshoz
 
 #### Feladat
 
-Add hozzá a relét a CounterFit alkalmazáshoz.
+Adja hozzá a relét a CounterFit alkalmazáshoz.
 
-1. Nyisd meg a `soil-moisture-sensor` projektet az előző leckéből a VS Code-ban, ha még nincs megnyitva. Ehhez a projekthez fogsz hozzáadni.
+1. Nyissa meg a `soil-moisture-sensor` az előző leckéből származó projektet a VS Code-ban, ha még nincs megnyitva. Ehhez a projekthez fog hozzáadni.
 
-1. Győződj meg róla, hogy a CounterFit webalkalmazás fut.
+1. Győződjön meg arról, hogy a CounterFit webalkalmazás fut
 
-1. Hozz létre egy relét:
+1. Hozzon létre egy relét:
 
-    1. Az *Actuators* panel *Create actuator* mezőjében nyisd le az *Actuator type* mezőt, és válaszd ki a *Relay* opciót.
+    1. A *Működtető létrehozása* mezőben, a *Működtetők* panelen nyissa le a *Működtető típusa* mezőt, és válassza ki a *Relé*.
 
-    1. Állítsd a *Pin* értékét *5*-re.
+    1. Állítsa a *Érintkező* értékét erre: *5*
 
-    1. Kattints az **Add** gombra, hogy létrehozd a relét az 5-ös lábon.
+    1. Válassza a **Hozzáadás** gombot a relé létrehozásához az 5-ös érintkezőn
 
     ![A relé beállításai](../../../../../translated_images/hu/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    A relé létrejön, és megjelenik az aktuátorok listájában.
+    A relé létrejön, és megjelenik a működtetők listájában.
 
     ![A létrehozott relé](../../../../../translated_images/hu/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
 ## A relé programozása
 
-Most már programozhatod a talajnedvesség-érzékelő alkalmazást, hogy használja a virtuális relét.
+A talajnedvesség-érzékelő alkalmazása most már beprogramozható a virtuális relé használatára.
 
 ### Feladat
 
-Programozd a virtuális eszközt.
+Programozza be a virtuális eszközt.
 
-1. Nyisd meg a `soil-moisture-sensor` projektet az előző leckéből a VS Code-ban, ha még nincs megnyitva. Ehhez a projekthez fogsz hozzáadni.
+1. Nyissa meg a `soil-moisture-sensor` az előző leckéből származó projektet a VS Code-ban, ha még nincs megnyitva. Ehhez a projekthez fog hozzáadni.
 
-1. Add hozzá a következő kódot az `app.py` fájlhoz a meglévő importok alá:
+1. Adja hozzá a következő kódot a `app.py` fájlhoz, a meglévő importálások alá:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Ez az utasítás importálja a `GroveRelay` osztályt a Grove Python shim könyvtárakból, hogy kapcsolatba léphess a virtuális Grove relével.
+    Ez az utasítás importálja a `GroveRelay` elemet a Grove Python shim-könyvtárakból, hogy kapcsolatba léphessen a virtuális Grove relével.
 
-1. Add hozzá a következő kódot az `ADC` osztály deklarációja alá, hogy létrehozz egy `GroveRelay` példányt:
+1. Adja hozzá a következő kódot a `ADC` osztály deklarációja alá egy `GroveRelay` példány létrehozásához:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Ez létrehoz egy relét az **5-ös** lábon, amelyhez a relét csatlakoztattad.
+    Ez a kód egy relét hoz létre a következő érintkező használatával: **5**, ahhoz az érintkezőhöz, amelyhez a relét csatlakoztatta.
 
-1. Annak teszteléséhez, hogy a relé működik-e, add hozzá a következő kódot a `while True:` ciklusba:
+1. Annak teszteléséhez, hogy működik-e a relé, adja hozzá a következőt a `while True:` ciklushoz:
 
     ```python
     relay.on()
@@ -70,19 +70,19 @@ Programozd a virtuális eszközt.
 
     A kód bekapcsolja a relét, vár 0,5 másodpercet, majd kikapcsolja.
 
-1. Futtasd a Python alkalmazást. A relé 10 másodpercenként be- és kikapcsol, fél másodperces késleltetéssel a be- és kikapcsolás között. A CounterFit alkalmazásban látni fogod, ahogy a virtuális relé záródik és nyílik, amikor a relé be- és kikapcsol.
+1. Futtassa a Python-alkalmazást. A relé 10 másodpercenként be- és kikapcsol, a be- és kikapcsolás között fél másodperc késleltetéssel. A CounterFit alkalmazásban láthatja, ahogy a virtuális relé zár és nyit a relé be- és kikapcsolásakor.
 
     ![A virtuális relé be- és kikapcsolása](../../../../../images/virtual-relay-turn-on-off.gif)
 
 ## A relé vezérlése a talajnedvesség alapján
 
-Most, hogy a relé működik, vezérelheted azt a talajnedvesség-érzékelő mérései alapján.
+Most, hogy működik a relé, a talajnedvesség-értékekre reagálva vezérelhető.
 
 ### Feladat
 
-Vezéreld a relét.
+Vezérelje a relét.
 
-1. Töröld a 3 sort, amelyet a relé teszteléséhez adtál hozzá. Helyettesítsd őket a következő kóddal:
+1. Törölje a relé teszteléséhez hozzáadott 3 kódsort. Helyettesítse őket a következő kóddal:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Vezéreld a relét.
         relay.off()
     ```
 
-    Ez a kód ellenőrzi a talajnedvesség-érzékelő által mért szintet. Ha az 450 fölé emelkedik, bekapcsolja a relét, és kikapcsolja, ha 450 alá csökken.
+    Ez a kód ellenőrzi a talajnedvesség-érzékelő talajnedvesség-értékét. Ha az érték nagyobb 450-nél, bekapcsolja a relét; ha 450 alá csökken, kikapcsolja.
 
-    > 💁 Ne feledd, hogy a kapacitív talajnedvesség-érzékelőnél minél alacsonyabb az érték, annál több nedvesség van a talajban, és fordítva.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Futtasd a Python alkalmazást. Látni fogod, hogy a relé be- vagy kikapcsol a talajnedvesség szintjétől függően. Módosítsd a talajnedvesség-érzékelő *Value* vagy *Random* beállításait, hogy lásd az érték változását.
+1. Futtassa a Python-alkalmazást. Látni fogja, hogy a relé a talaj nedvességtartalmától függően be- vagy kikapcsol. Módosítsa az érzékelő *Érték* vagy *Véletlenszerű* beállításait, hogy lássa az érték változását.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Vezéreld a relét.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) mappában.
+> 💁 Ezt a kódot a következő helyen találja: [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) mappában.
 
-😀 A virtuális talajnedvesség-érzékelővel vezérelt relé programod sikeres volt!
+😀 Sikeresen elkészítette a relét vezérlő virtuális talajnedvesség-érzékelő programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

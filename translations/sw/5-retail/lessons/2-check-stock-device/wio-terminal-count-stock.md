@@ -1,26 +1,26 @@
-# Hesabu Hisa Kutoka Kifaa chako cha IoT - Wio Terminal
+# Hesabu bidhaa kutoka kwenye kifaa chako cha IoT - Wio Terminal
 
-Mchanganyiko wa utabiri na masanduku yao ya mipaka unaweza kutumika kuhesabu hisa kwenye picha.
+Mchanganyiko wa utabiri na visanduku vyake vya mipaka unaweza kutumiwa kuhesabu bidhaa kwenye picha.
 
-## Hesabu Hisa
+## Hesabu bidhaa
 
-![Mikebe 4 ya tomato paste ikiwa na masanduku ya mipaka kuzunguka kila kebe](../../../../../translated_images/sw/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![Makopo 4 ya tomato paste, kila kopo likiwa limezungushiwa kisanduku cha mipaka](../../../../../translated_images/sw/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ikiwa mgongano huu ungekuwa mkubwa zaidi, basi masanduku ya mipaka yanaweza kuonyesha kitu kimoja. Ili kuhesabu vitu kwa usahihi, unahitaji kupuuza masanduku yenye mgongano mkubwa.
+Katika picha iliyoonyeshwa hapo juu, visanduku vya mipaka vinapishana kidogo. Ikiwa mwingiliano huu ungekuwa mkubwa zaidi, huenda visanduku vya mipaka vingeonyesha kitu kilekile. Ili kuhesabu vitu kwa usahihi, unahitaji kupuuza visanduku vinavyopishana kwa kiasi kikubwa.
 
-### Kazi - hesabu hisa ukipuuza mgongano
+### Kazi - hesabu bidhaa huku ukipuuza mwingiliano
 
-1. Fungua mradi wako wa `stock-counter` ikiwa haujafunguliwa tayari.
+1. Fungua `stock-counter` mradi wako ikiwa bado haujaufungua.
 
-1. Juu ya kazi ya `processPredictions`, ongeza msimbo ufuatao:
+1. Juu ya `processPredictions` ongeza msimbo ufuatao:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Hii inafafanua asilimia ya mgongano inayoruhusiwa kabla ya masanduku ya mipaka kuchukuliwa kama kitu kimoja. 0.20 inafafanua mgongano wa asilimia 20.
+    Hii inafafanua asilimia ya mwingiliano inayoruhusiwa kabla ya visanduku vya mipaka kuhesabiwa kuwa kitu kilekile. 0.20 inafafanua mwingiliano wa 20%.
 
-1. Chini ya hii, na juu ya kazi ya `processPredictions`, ongeza msimbo ufuatao ili kuhesabu mgongano kati ya miraba miwili:
+1. Chini ya hapa, na juu ya `processPredictions` ongeza msimbo ufuatao ili kukokotoa mwingiliano kati ya mistatili miwili:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
     }
     ```
 
-    Msimbo huu unafafanua `Point` struct kuhifadhi pointi kwenye picha, na `Rect` struct kufafanua mstatili kwa kutumia kona ya juu kushoto na kona ya chini kulia. Kisha inafafanua kazi ya `area` inayohesabu eneo la mstatili kutoka kona ya juu kushoto na kona ya chini kulia.
+    Msimbo huu unafafanua muundo wa `Point` wa kuhifadhi pointi kwenye picha, na muundo wa `Rect` wa kufafanua mstatili kwa kutumia koordinati ya juu kushoto na ya chini kulia. Kisha unafafanua chaguo la kukokotoa `area` linalokokotoa eneo la mstatili kutokana na koordinati ya juu kushoto na ya chini kulia.
 
-    Kisha inafafanua kazi ya `overlappingArea` inayohesabu eneo la mgongano wa miraba miwili. Ikiwa hazigongani, inarudisha 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Chini ya kazi ya `overlappingArea`, tangaza kazi ya kubadilisha sanduku la mipaka kuwa `Rect`:
+1. Chini ya `overlappingArea` chaguo la kukokotoa, tangaza chaguo la kukokotoa la kubadilisha kisanduku cha mipaka kuwa `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
     }
     ```
 
-    Hii inachukua utabiri kutoka kwa kigunduzi cha vitu, inatoa sanduku la mipaka na kutumia thamani kwenye sanduku la mipaka kufafanua mstatili. Upande wa kulia unahesabiwa kutoka kushoto pamoja na upana. Chini inahesabiwa kama juu pamoja na urefu.
+    Hii huchukua utabiri kutoka kwa kitambuzi cha vitu, hutoa kisanduku cha mipaka na kutumia thamani zilizo kwenye kisanduku cha mipaka kufafanua mstatili. Upande wa kulia hukokotolewa kwa kujumlisha upande wa kushoto na upana. Chini hukokotolewa kwa kujumlisha juu na urefu.
 
-1. Utabiri unahitaji kulinganishwa kati yao, na ikiwa utabiri 2 una mgongano zaidi ya kizingiti, moja kati yao inapaswa kufutwa. Kizingiti cha mgongano ni asilimia, kwa hivyo kinahitaji kuzidishwa na ukubwa wa sanduku la mipaka dogo zaidi ili kuhakikisha kuwa mgongano unazidi asilimia iliyotolewa ya sanduku la mipaka, si asilimia iliyotolewa ya picha nzima. Anza kwa kufuta yaliyomo kwenye kazi ya `processPredictions`.
+1. Utabiri unahitaji kulinganishwa na mwingine, na ikiwa utabiri 2 una mwingiliano unaozidi kiwango cha juu, mmoja wao unahitaji kufutwa. Kiwango cha juu cha mwingiliano ni asilimia, kwa hiyo kinahitaji kuzidishwa kwa ukubwa wa kisanduku cha mipaka kilicho kidogo zaidi ili kuthibitisha kwamba mwingiliano unazidi asilimia iliyotolewa ya kisanduku cha mipaka, wala si asilimia iliyotolewa ya picha nzima. Anza kwa kufuta yaliyomo kwenye `processPredictions` chaguo la kukokotoa.
 
-1. Ongeza yafuatayo kwenye kazi tupu ya `processPredictions`:
+1. Ongeza yafuatayo kwenye `processPredictions` chaguo tupu la kukokotoa:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
     }
     ```
 
-    Msimbo huu unatangaza vector kuhifadhi utabiri ambao haugongani. Kisha inazunguka kupitia utabiri wote, ikitengeneza `Rect` kutoka kwa sanduku la mipaka.
+    Msimbo huu hutangaza vekta ya kuhifadhi utabiri ambao hauingiliani. Kisha huzunguka kwenye utabiri wote na kuunda `Rect` kutokana na kisanduku cha mipaka.
 
-    Kisha msimbo huu unazunguka kupitia utabiri uliobaki, kuanzia ule baada ya utabiri wa sasa. Hii inazuia utabiri kulinganishwa zaidi ya mara moja - mara baada ya 1 na 2 kulinganishwa, hakuna haja ya kulinganisha 2 na 1, bali na 3, 4, nk.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Kwa kila jozi la utabiri, eneo la mgongano linahesabiwa. Hii kisha inalinganishwa na eneo la sanduku la mipaka dogo zaidi - ikiwa mgongano unazidi asilimia ya kizingiti cha sanduku la mipaka dogo zaidi, utabiri unawekwa alama kama haujapita. Ikiwa baada ya kulinganisha mgongano wote, utabiri unapita ukaguzi, unaongezwa kwenye mkusanyiko wa `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Hii ni njia rahisi sana ya kuondoa migongano, kwa kufuta tu ya kwanza kwenye jozi inayogongana. Kwa msimbo wa uzalishaji, ungetaka kuweka mantiki zaidi hapa, kama kuzingatia migongano kati ya vitu vingi, au ikiwa sanduku moja la mipaka limejumuishwa na jingine.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Baada ya hii, ongeza msimbo ufuatao kutuma maelezo ya utabiri uliopitishwa kwenye serial monitor:
+1. Baada ya hapo, ongeza msimbo ufuatao ili kutuma maelezo ya utabiri uliofaulu kwenye kifuatiliaji cha mfululizo:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
     }
     ```
 
-    Msimbo huu unazunguka kupitia utabiri uliopitishwa na kuchapisha maelezo yao kwenye serial monitor.
+    Msimbo huu huzunguka kwenye utabiri uliofaulu na kuchapisha maelezo yake kwenye kifuatiliaji cha mfululizo.
 
-1. Chini ya hii, ongeza msimbo wa kuchapisha idadi ya vitu vilivyohesabiwa kwenye serial monitor:
+1. Chini ya hapa, ongeza msimbo wa kuchapisha idadi ya vitu vilivyohesabiwa kwenye kifuatiliaji cha mfululizo:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
     Serial.println(" stock items.");
     ```
 
-    Hii inaweza kisha kutumwa kwa huduma ya IoT ili kutoa tahadhari ikiwa viwango vya hisa viko chini.
+    Kisha hii inaweza kutumwa kwenye huduma ya IoT ili kutoa tahadhari ikiwa viwango vya bidhaa vinapungua.
 
-1. Pakia na endesha msimbo wako. Elekeza kamera kwenye vitu kwenye rafu na bonyeza kitufe cha C. Jaribu kurekebisha thamani ya `overlap_threshold` ili kuona utabiri ukipuuzwa.
+1. Pakia na endesha msimbo wako. Elekeza kamera kwenye vitu vilivyo kwenye rafu na ubonyeze kitufe cha C. Jaribu kurekebisha thamani ya `overlap_threshold` ili kuona utabiri ukipuuzwa.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Kwenye picha iliyoonyeshwa hapo juu, masanduku ya mipaka yana mgongano mdogo. Ik
     Counted 4 stock items.
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> Unaweza kupata msimbo huu kwenye folda ya [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Programu yako ya kuhesabu hisa imefanikiwa!
+😀 Programu yako ya kuhesabu bidhaa imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

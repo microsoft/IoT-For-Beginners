@@ -1,68 +1,68 @@
-# Měření teploty - Wio Terminal
+# Měření teploty – Wio Terminal
 
-V této části lekce přidáte k Wio Terminalu teplotní senzor a budete z něj číst hodnoty teploty.
+V této části lekce připojíte k zařízení Wio Terminal teplotní senzor a budete z něj číst hodnoty teploty.
 
 ## Hardware
 
-Wio Terminal potřebuje teplotní senzor.
+Zařízení Wio Terminal potřebuje teplotní senzor.
 
-Senzor, který použijete, je [DHT11 senzor vlhkosti a teploty](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), který kombinuje 2 senzory v jednom balení. Tento senzor je poměrně populární a existuje mnoho komerčně dostupných senzorů, které kombinují měření teploty, vlhkosti a někdy i atmosférického tlaku. Komponenta pro měření teploty je termistor s negativním teplotním koeficientem (NTC), což je termistor, jehož odpor klesá s rostoucí teplotou.
+Použijete senzor [vlhkosti a teploty DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), který kombinuje 2 senzory v jednom pouzdře. Je poměrně rozšířený a na trhu je k dispozici řada senzorů kombinujících měření teploty, vlhkosti a někdy i atmosférického tlaku. Součástí teplotního senzoru je termistor se záporným teplotním koeficientem (NTC) , což je termistor, jehož odpor se s rostoucí teplotou snižuje.
 
-Jedná se o digitální senzor, takže má vestavěný ADC, který vytváří digitální signál obsahující data o teplotě a vlhkosti, která může mikrořadič číst.
+Jde o digitální senzor, který má vestavěný ADC vytvářející digitální signál s údaji o teplotě a vlhkosti, které může mikrokontrolér číst.
 
 ### Připojení teplotního senzoru
 
-Grove teplotní senzor lze připojit k digitálnímu portu Wio Terminalu.
+Teplotní senzor Grove lze připojit k digitálnímu portu zařízení Wio Terminal.
 
-#### Úkol - připojte teplotní senzor
+#### Úkol – připojení teplotního senzoru
 
 Připojte teplotní senzor.
 
-![Grove teplotní senzor](../../../../../translated_images/cs/grove-dht11.07f8eafceee17004.webp)
+![Teplotní senzor Grove](../../../../../translated_images/cs/grove-dht11.07f8eafceee17004.webp)
 
-1. Zasuňte jeden konec Grove kabelu do konektoru na senzoru vlhkosti a teploty. Kabel lze zasunout pouze jedním směrem.
+1. Jeden konec kabelu Grove zapojte do konektoru na senzoru vlhkosti a teploty. Lze jej zapojit pouze jedním směrem.
 
-1. S Wio Terminalem odpojeným od počítače nebo jiného zdroje napájení připojte druhý konec Grove kabelu do pravého Grove konektoru na Wio Terminalu, když se díváte na obrazovku. Jedná se o konektor nejdále od tlačítka napájení.
+1. Když je zařízení Wio Terminal odpojené od počítače nebo jiného zdroje napájení, připojte druhý konec kabelu Grove ke konektoru Grove na pravé straně zařízení Wio Terminal, když se díváte na obrazovku. Jde o konektor nejvzdálenější od tlačítka napájení.
 
-![Grove teplotní senzor připojený k pravému konektoru](../../../../../translated_images/cs/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Teplotní senzor Grove připojený k pravému konektoru](../../../../../translated_images/cs/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Naprogramování teplotního senzoru
+## Programování teplotního senzoru
 
-Wio Terminal nyní může být naprogramován tak, aby používal připojený teplotní senzor.
+Nyní lze zařízení Wio Terminal naprogramovat tak, aby používalo připojený teplotní senzor.
 
-### Úkol - naprogramujte teplotní senzor
+### Úkol: naprogramování teplotního senzoru
 
 Naprogramujte zařízení.
 
-1. Vytvořte zcela nový projekt pro Wio Terminal pomocí PlatformIO. Nazvěte tento projekt `temperature-sensor`. Přidejte kód do funkce `setup` pro konfiguraci sériového portu.
+1. Vytvořte zcela nový projekt Wio Terminal v PlatformIO. Projekt pojmenujte `temperature-sensor`. Přidejte kód do funkce `setup` pro nastavení sériového portu.
 
-    > ⚠️ Můžete se podívat na [instrukce pro vytvoření projektu v PlatformIO v projektu 1, lekci 1, pokud je to potřeba](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k vytvoření projektu PlatformIO v projektu 1, lekci 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Přidejte závislost na knihovnu Seeed Grove Humidity and Temperature sensor do souboru `platformio.ini` projektu:
+1. Přidejte do projektu závislost na knihovně Seeed Grove Humidity and Temperature pro soubor `platformio.ini` :
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Můžete se podívat na [instrukce pro přidání knihoven do projektu v PlatformIO v projektu 1, lekci 4, pokud je to potřeba](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k přidání knihoven do projektu PlatformIO v projektu 1, lekci 4](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Přidejte následující direktivy `#include` na začátek souboru, pod existující `#include <Arduino.h>`:
+1. Přidejte následující `#include` direktivy na začátek souboru pod stávající `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Tyto direktivy importují soubory potřebné pro interakci se senzorem. Hlavičkový soubor `DHT.h` obsahuje kód pro samotný senzor a přidání hlavičkového souboru `SPI.h` zajistí, že kód potřebný pro komunikaci se senzorem bude zahrnut při kompilaci aplikace.
+    Tím se importují soubory potřebné pro komunikaci se senzorem. Hlavičkový soubor `DHT.h` obsahuje samotný kód senzoru a přidáním hlavičkového souboru `SPI.h` zajistíte propojení kódu potřebného ke komunikaci se senzorem při kompilaci aplikace.
 
-1. Před funkcí `setup` deklarujte senzor DHT:
+1. Před funkci`setup` deklarujte senzor DHT:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Tímto deklarujete instanci třídy `DHT`, která spravuje **D**igitální **H**umidity a **T**emperature senzor. Tento senzor je připojen k portu `D0`, což je pravý Grove konektor na Wio Terminalu. Druhý parametr říká kódu, že použitý senzor je *DHT11* - knihovna, kterou používáte, podporuje i jiné varianty tohoto senzoru.
+    Tím se deklaruje instance třídy `DHT` spravující senzor **D**igitální **H**umidita a **T**eplota. Senzor je připojen k portu `D0`, tedy ke konektoru Grove na pravé straně zařízení Wio Terminal. Druhý parametr určuje, že se používá senzor *DHT11* – knihovna, kterou používáte, podporuje i další varianty tohoto senzoru.
 
 1. Ve funkci `setup` přidejte kód pro nastavení sériového připojení:
 
@@ -78,13 +78,13 @@ Naprogramujte zařízení.
     }
     ```
 
-1. Na konci funkce `setup`, po posledním `delay`, přidejte volání pro spuštění senzoru DHT:
+1. Na konec funkce `setup` za poslední `delay`přidejte volání, které spustí senzor DHT:
 
     ```cpp
     dht.begin();
     ```
 
-1. Ve funkci `loop` přidejte kód pro volání senzoru a tisk teploty na sériový port:
+1. Do funkce `loop` přidejte kód, který zavolá senzor a vypíše teplotu na sériový port:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Naprogramujte zařízení.
     }
     ```
 
-    Tento kód deklaruje prázdné pole o velikosti 2 floatů a předává ho volání `readTempAndHumidity` na instanci `DHT`. Toto volání naplní pole dvěma hodnotami - vlhkost se uloží do 0. položky pole (pamatujte, že v C++ jsou pole indexována od 0, takže 0. položka je 'první' položka pole) a teplota se uloží do 1. položky.
+    Tento kód deklaruje prázdné pole se 2 hodnotami typu float a předá ho volání funkce `readTempAndHumidity` instance `DHT` . Toto volání naplní pole 2 hodnotami – vlhkost se uloží na pozici 0 v poli (Pamatujte, že pole v C++ jsou indexována od 0, takže položka s indexem 0 je „první“ položkou v poli)a teplota se uloží na pozici 1.
 
-    Teplota se přečte z 1. položky pole a vytiskne na sériový port.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Teplota se čte v Celsiích. Pro Američany, pokud chcete převést tuto hodnotu na Fahrenheit, vydělte hodnotu v Celsiích 5, poté vynásobte 9 a přidejte 32. Například teplotní hodnota 20°C se převede na ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Zkompilujte a nahrajte kód do Wio Terminalu.
+1. Sestavte kód a nahrajte ho do zařízení Wio Terminal.
 
-    > ⚠️ Můžete se podívat na [instrukce pro vytvoření projektu v PlatformIO v projektu 1, lekci 1, pokud je to potřeba](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k vytvoření projektu PlatformIO v projektu 1, lekci 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Po nahrání můžete sledovat teplotu pomocí sériového monitoru:
+1. Po nahrání můžete teplotu sledovat pomocí sériového monitoru:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Naprogramujte zařízení.
     Temperature: 24.00°C
     ```
 
-> 💁 Tento kód najdete ve složce [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Program pro váš teplotní senzor byl úspěšný!
+😀 Program pro teplotní senzor se vám podařilo úspěšně vytvořit!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

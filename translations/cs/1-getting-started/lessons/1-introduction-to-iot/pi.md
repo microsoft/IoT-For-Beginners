@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) je jednodeskový počítač. Můžete k němu připojit senzory a akční členy pomocí široké škály zařízení a ekosystémů. Pro tyto lekce budete používat hardwarový ekosystém nazvaný [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Raspberry Pi budete programovat a přistupovat k senzorům Grove pomocí Pythonu.
+Počítač [Raspberry Pi](https://raspberrypi.org) je jednodeskový počítač. Pomocí široké škály zařízení a ekosystémů můžete přidávat senzory a akční členy; v těchto lekcích budeme používat hardwarový ekosystém nazvaný [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Svůj Pi budete programovat a k senzorům Grove přistupovat pomocí Pythonu.
 
 ![Raspberry Pi 4](../../../../../translated_images/cs/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## Nastavení
 
-Pokud používáte Raspberry Pi jako své IoT zařízení, máte dvě možnosti – můžete projít všechny tyto lekce a programovat přímo na Pi, nebo se můžete připojit vzdáleně k „bezhlavému“ Pi a programovat z vašeho počítače.
+Pokud jako hardware pro IoT používáte Raspberry Pi, máte dvě možnosti – můžete projít všechny tyto lekce a programovat přímo na Pi, nebo se k němu můžete vzdáleně připojit jako k „bezobrazovkovému“ Pi a programovat z počítače.
 
-Než začnete, musíte také připojit Grove Base Hat k vašemu Pi.
+Než začnete, je také třeba připojit k Pi desku Grove Base Hat.
 
-### Úkol - nastavení
+### Úkol – nastavení
 
-Nainstalujte Grove Base Hat na vaše Pi a nakonfigurujte Pi.
+Nainstalujte na Pi desku Grove Base Hat a nakonfigurujte Pi
 
-1. Připojte Grove Base Hat k vašemu Pi. Zásuvka na hatu se nasazuje na všechny GPIO piny na Pi a zasune se až dolů, aby pevně seděla na základně. Hat zakrývá Pi.
+1. Připojte desku Grove Base Hat k Pi. Konektor na desce přesně pasuje na všechny piny GPIO na Pi. Nasuňte desku až na doraz, aby pevně dosedla. Nasazuje se na Pi a zakrývá ho.
 
-    ![Nasazení Grove hat](../../../../../images/pi-grove-hat-fitting.gif)
+    ![Nasazení desky Grove Hat](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. Rozhodněte se, jak chcete programovat své Pi, a přejděte do příslušné sekce níže:
+1. Rozhodněte se, jak chcete Pi programovat, a přejděte k příslušné části níže:
 
-    * [Práce přímo na vašem Pi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Vzdálený přístup k programování Pi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [Pracujte přímo na Pi](#work-directly-on-your-pi)
+    * [Vzdálený přístup k programování Pi](#remote-access-to-code-the-pi)
 
-### Práce přímo na vašem Pi
+### Práce přímo na Pi
 
-Pokud chcete pracovat přímo na vašem Pi, můžete použít desktopovou verzi Raspberry Pi OS a nainstalovat všechny potřebné nástroje.
+Pokud chcete pracovat přímo na Pi, můžete použít desktopovou verzi Raspberry Pi OS a nainstalovat všechny potřebné nástroje.
 
-#### Úkol - práce přímo na vašem Pi
+#### Úkol – práce přímo na Pi
 
-Připravte své Pi pro vývoj.
+Připravte Pi pro vývoj.
 
-1. Postupujte podle pokynů v [průvodci nastavením Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) pro nastavení vašeho Pi, připojení klávesnice/myši/monitoru, připojení k WiFi nebo ethernetové síti a aktualizaci softwaru.
+1. Postupujte podle pokynů v [průvodci nastavením Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) a nastavte Pi, připojte k němu klávesnici/myš/monitor, připojte ho k síti Wi-Fi nebo Ethernet a aktualizujte software.
 
-Pro programování Pi pomocí senzorů a akčních členů Grove budete potřebovat nainstalovat editor pro psaní kódu zařízení a různé knihovny a nástroje pro interakci s hardwarem Grove.
+Chcete-li programovat Pi pomocí senzorů a akčních členů Grove, budete muset nainstalovat editor, ve kterém budete moci psát kód pro zařízení, a různé knihovny a nástroje pro práci s hardwarem Grove.
 
-1. Po restartování Pi spusťte Terminál kliknutím na ikonu **Terminal** v horní liště menu nebo zvolte *Menu -> Accessories -> Terminal*.
+1. Po restartování Pi spusťte Terminál kliknutím na ikonu **Terminál** v horní liště nabídek nebo výběrem položky *Nabídka –> Příslušenství –> Terminál*
 
-1. Spusťte následující příkaz, abyste zajistili, že OS a nainstalovaný software jsou aktuální:
+1. Spusťte následující příkaz, abyste se ujistili, že jsou operační systém a nainstalovaný software aktuální:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Spusťte následující příkazy pro instalaci všech potřebných knihoven pro hardware Grove:
+1. Spusťte následující příkazy a nainstalujte všechny potřebné knihovny pro hardware Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@ Pro programování Pi pomocí senzorů a akčních členů Grove budete potřebo
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Tím se nejprve nainstaluje Git spolu s Pipem pro instalaci Python balíčků.
+    Nejprve se nainstaluje Git a také Pip, pomocí kterého se instalují balíčky Pythonu.
 
-    Jednou z výhod Pythonu je možnost instalace [Pip balíčků](https://pypi.org) – což jsou balíčky kódu napsané jinými lidmi a publikované na internetu. Pip balíček můžete nainstalovat na svůj počítač jedním příkazem a poté jej použít ve svém kódu.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Python balíčky Seeed Grove je třeba nainstalovat ze zdrojového kódu. Tyto příkazy naklonují repozitář obsahující zdrojový kód tohoto balíčku a poté jej nainstalují lokálně.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Ve výchozím nastavení, když nainstalujete balíček, je dostupný všude na vašem počítači, což může vést k problémům s verzemi balíčků – například jedna aplikace závisí na jedné verzi balíčku, která přestane fungovat, když nainstalujete novou verzi pro jinou aplikaci. Pro řešení tohoto problému můžete použít [Python virtuální prostředí](https://docs.python.org/3/library/venv.html), což je v podstatě kopie Pythonu v dedikované složce, a když instalujete Pip balíčky, instalují se pouze do této složky. Virtuální prostředí však nebudete používat na vašem Pi. Instalační skript Grove nainstaluje Python balíčky Grove globálně, takže pokud byste chtěli použít virtuální prostředí, museli byste jej nastavit a poté ručně znovu nainstalovat balíčky Grove uvnitř tohoto prostředí. Je jednodušší používat globální balíčky, zvláště protože mnoho vývojářů Pi pro každý projekt znovu flashuje čistou SD kartu.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Nakonec to povolí rozhraní I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Restartujte Pi buď pomocí menu, nebo spuštěním následujícího příkazu v Terminálu:
+1. Restartujte Pi buď pomocí nabídky, nebo spuštěním následujícího příkazu v Terminálu:
 
     ```sh
     sudo reboot
     ```
 
-1. Po restartování Pi znovu spusťte Terminál a spusťte následující příkaz pro instalaci [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) – to je editor, který budete používat pro psaní kódu zařízení v Pythonu.
+1. Po restartování Pi znovu spusťte Terminál a následujícím příkazem nainstalujte [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) – tento editor budete používat k psaní kódu pro zařízení v Pythonu.
 
     ```sh
     sudo apt install code
     ```
 
-    Po instalaci bude VS Code dostupný z horního menu.
+    Po instalaci bude VS Code dostupný v horní nabídce.
 
-    > 💁 Můžete použít jakýkoliv Python IDE nebo editor, pokud máte oblíbený nástroj, ale lekce budou obsahovat pokyny založené na použití VS Code.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Nainstalujte Pylance. Jedná se o rozšíření pro VS Code, které poskytuje podporu pro Python. Podívejte se na [dokumentaci k rozšíření Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) pro pokyny k instalaci tohoto rozšíření ve VS Code.
+1. Nainstalujte Pylance. Jedná se o rozšíření pro VS Code, které poskytuje podporu jazyka Python. Pokyny k instalaci tohoto rozšíření ve VS Code najdete v [dokumentaci k rozšíření Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
 ### Vzdálený přístup k programování Pi
 
-Místo programování přímo na Pi může běžet „bezhlavě“, tedy bez připojení klávesnice/myši/monitoru, a můžete jej konfigurovat a programovat z vašeho počítače pomocí Visual Studio Code.
+Místo přímého programování na Pi může Pi běžet „bezobrazovkově“, tedy bez připojené klávesnice/a myši/ani monitoru; nakonfigurovat a programovat ho pak můžete ze svého počítače pomocí Visual Studio Code.
 
-#### Nastavení Pi OS
+#### Nastavení operačního systému Pi
 
-Pro vzdálené programování je třeba nainstalovat Pi OS na SD kartu.
+Chcete-li programovat vzdáleně, je třeba nainstalovat operační systém Pi na SD kartu.
 
-##### Úkol - nastavení Pi OS
+##### Úkol – nastavení operačního systému Pi
 
-Nastavte bezhlavý Pi OS.
+Nastavte bezobrazovkový operační systém Pi.
 
-1. Stáhněte si **Raspberry Pi Imager** z [stránky se softwarem Raspberry Pi OS](https://www.raspberrypi.org/software/) a nainstalujte jej.
+1. Stáhněte si **Raspberry Pi Imager** ze stránky se softwarem pro [Raspberry Pi OS](https://www.raspberrypi.org/software/) a nainstalujte ho
 
-1. Vložte SD kartu do vašeho počítače, případně použijte adaptér.
+1. Vložte do počítače SD kartu, v případě potřeby použijte adaptér
 
-1. Spusťte Raspberry Pi Imager.
+1. Spusťte Raspberry Pi Imager
 
-1. V Raspberry Pi Imageru vyberte tlačítko **CHOOSE OS**, poté zvolte *Raspberry Pi OS (Other)* a následně *Raspberry Pi OS Lite (32-bit)*.
+1. V aplikaci Raspberry Pi Imager vyberte tlačítko **CHOOSE OS** a poté vyberte *Raspberry Pi OS (Other)*, a následně *Raspberry Pi OS Lite (32-bit)*
 
     ![Raspberry Pi Imager s vybraným Raspberry Pi OS Lite](../../../../../translated_images/cs/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite je verze Raspberry Pi OS, která neobsahuje desktopové uživatelské rozhraní ani nástroje založené na UI. Ty nejsou potřeba pro bezhlavé Pi a instalace je díky tomu menší a rychlejší.
+    > 💁 Raspberry Pi OS Lite je verze systému Raspberry Pi OS bez desktopového uživatelského rozhraní a nástrojů, které jsou na něm založené. Pro bezobrazovkové Pi nejsou potřeba, takže instalace je menší a systém se rychleji spouští.
 
-1. Vyberte tlačítko **CHOOSE STORAGE** a zvolte svou SD kartu.
+1. Vyberte tlačítko **CHOOSE STORAGE** a poté vyberte svou SD kartu
 
-1. Spusťte **Advanced Options** stisknutím `Ctrl+Shift+X`. Tyto možnosti umožňují předkonfiguraci Raspberry Pi OS před jeho nahráním na SD kartu.
+1. Otevřete **Advanced Options** stisknutím `Ctrl+Shift+X`. Tyto možnosti umožňují předem nakonfigurovat některá nastavení systému Raspberry Pi OS ještě před jeho nahráním na SD kartu.
 
-    1. Zaškrtněte políčko **Enable SSH** a nastavte heslo pro uživatele `pi`. Toto heslo budete později používat pro přihlášení k Pi.
+    1. Zaškrtněte políčko **Enable SSH** a nastavte heslo pro `pi` uživatele. Toto heslo použijete později k přihlášení k Pi.
 
-    1. Pokud plánujete připojení k Pi přes WiFi, zaškrtněte políčko **Configure WiFi** a zadejte svůj WiFi SSID a heslo, stejně jako zvolte svou WiFi zemi. Toto není potřeba, pokud budete používat ethernetový kabel. Ujistěte se, že síť, ke které se připojujete, je stejná jako ta, na které je váš počítač.
+    1. Pokud se plánujete připojovat k Pi přes Wi-Fi, zaškrtněte políčko **Configure WiFi** a zadejte SSID a heslo své Wi-Fi sítě a vyberte zemi. Pokud budete používat ethernetový kabel, není třeba to dělat. Ujistěte se, že se připojujete ke stejné síti jako váš počítač.
 
-    1. Zaškrtněte políčko **Set locale settings** a nastavte svou zemi a časové pásmo.
+    1. Zaškrtněte políčko **Set locale settings** a nastavte svou zemi a časové pásmo
 
-    1. Zvolte tlačítko **SAVE**.
+    1. Vyberte tlačítko **SAVE** tlačítko
 
-1. Zvolte tlačítko **WRITE** pro nahrání OS na SD kartu. Pokud používáte macOS, budete požádáni o zadání hesla, protože nástroj pro zápis diskových obrazů vyžaduje privilegovaný přístup.
+1. Vyberte tlačítko **WRITE** a zapište operační systém na SD kartu. Pokud používáte macOS, budete požádáni o zadání hesla, protože nástroj pro zápis obrazů disků potřebuje oprávnění správce.
 
-OS bude nahrán na SD kartu a po dokončení bude karta vysunuta operačním systémem a budete upozorněni. Vyjměte SD kartu z počítače, vložte ji do Pi, zapněte Pi a počkejte přibližně 2 minuty, než se správně spustí.
+Operační systém se zapíše na SD kartu. Po dokončení ji operační systém vysune a zobrazí se upozornění. Vyjměte SD kartu z počítače, vložte ji do Pi, zapněte Pi a počkejte asi 2 minuty, než se řádně spustí.
 
 #### Připojení k Pi
 
-Dalším krokem je vzdálený přístup k Pi. To můžete provést pomocí `ssh`, který je dostupný na macOS, Linuxu a novějších verzích Windows.
+Dalším krokem je vzdálený přístup k Pi. Můžete k tomu použít `ssh`, který je dostupný v macOS, Linuxu a novějších verzích Windows.
 
-##### Úkol - připojení k Pi
+##### Úkol – připojení k Pi
 
-Vzdálený přístup k Pi.
+Získejte vzdálený přístup k Pi.
 
-1. Spusťte Terminál nebo Příkazový řádek a zadejte následující příkaz pro připojení k Pi:
+1. Spusťte Terminál nebo příkazový řádek a zadejte následující příkaz pro připojení k Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    Pokud používáte starší verzi Windows, která nemá `ssh` nainstalovaný, můžete použít OpenSSH. Pokyny k instalaci najdete v [dokumentaci k instalaci OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    Pokud používáte starší verzi Windows, která neobsahuje `ssh` , můžete použít OpenSSH. Pokyny k instalaci najdete v [dokumentaci k instalaci OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. Tento příkaz by vás měl připojit k vašemu Pi a vyžádat si heslo.
+1. Tím byste se měli připojit k Pi a zobrazí se výzva k zadání hesla.
 
-    Možnost najít počítače ve vaší síti pomocí `<hostname>.local` je poměrně nová funkce v Linuxu a Windows. Pokud používáte Linux nebo Windows a zobrazí se vám chyby o nenalezení hostitele, budete muset nainstalovat další software pro povolení ZeroConf sítě (také označované Apple jako Bonjour):
+    Možnost vyhledávat počítače v síti pomocí `<hostname>.local` je v Linuxu a Windows poměrně nová. Pokud používáte Linux nebo Windows a zobrazí se chyba, že název hostitele nebyl nalezen, budete muset nainstalovat další software, který umožní síťování ZeroConf (nazývané společností Apple také Bonjour):
 
-    1. Pokud používáte Linux, nainstalujte Avahi pomocí následujícího příkazu:
+    1. Pokud používáte Linux, nainstalujte Avahi následujícím příkazem:
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. Pokud používáte Windows, nejjednodušší způsob, jak povolit ZeroConf, je nainstalovat [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Můžete také nainstalovat [iTunes for Windows](https://www.apple.com/itunes/download/), abyste získali novější verzi nástroje (která není dostupná samostatně).
+    1. Pokud používáte Windows, nejjednodušší způsob, jak povolit ZeroConf, je nainstalovat [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Můžete také nainstalovat [iTunes for Windows](https://www.apple.com/itunes/download/) a získat tak novější verzi nástroje (který není k dispozici samostatně).
 
-    > 💁 Pokud se nemůžete připojit pomocí `raspberrypi.local`, můžete použít IP adresu vašeho Pi. Podívejte se na [dokumentaci k IP adrese Raspberry Pi](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) pro pokyny k několika způsobům, jak získat IP adresu.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Zadejte heslo, které jste nastavili v Advanced Options Raspberry Pi Imageru.
+1. Zadejte heslo, které jste nastavili v nabídce Advanced Options aplikace Raspberry Pi Imager
 
 #### Konfigurace softwaru na Pi
 
-Jakmile jste připojeni k Pi, musíte zajistit, že OS je aktuální, a nainstalovat různé knihovny a nástroje pro interakci s hardwarem Grove.
+Po připojení k Pi je třeba zajistit, aby byl operační systém aktuální, a nainstalovat různé knihovny a nástroje pro práci s hardwarem Grove.
 
-##### Úkol - konfigurace softwaru na Pi
+##### Úkol – konfigurace softwaru na Pi
 
-Nakonfigurujte nainstalovaný software Pi a nainstalujte knihovny Grove.
+Nakonfigurujte nainstalovaný software na Pi a nainstalujte knihovny Grove.
 
-1. Z vaší `ssh` relace spusťte následující příkaz pro aktualizaci a poté restartování Pi:
+1. Ve své relaci `ssh` spusťte následující příkaz, který aktualizuje Pi a poté ho restartuje:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi bude aktualizováno a restartováno. `ssh` relace skončí, když se Pi restartuje, takže počkejte přibližně 30 sekund a poté se znovu připojte.
+    Pi se aktualizuje a restartuje. Po restartování Pi se relace `ssh` ukončí, počkejte proto asi 30 sekund a pak se znovu připojte.
 
-1. Znovu připojené `ssh` relace spusťte následující příkazy pro instalaci všech potřebných knihoven pro hardware Grove:
+1. V znovu připojené relaci `ssh` spusťte následující příkazy a nainstalujte všechny potřebné knihovny pro hardware Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,15 +183,15 @@ Nakonfigurujte nainstalovaný software Pi a nainstalujte knihovny Grove.
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Tím se nejprve nainstaluje Git spolu s Pipem pro instalaci Python balíčků.
+    Nejprve se nainstaluje Git a také Pip, pomocí kterého se instalují balíčky Pythonu.
 
-    Jednou z výhod Pythonu je možnost instalace [Pip balíčků](https://pypi.org) – což jsou balíčky kódu napsané jinými lidmi a publikované na internetu. Pip balíček můžete nainstalovat na svůj počítač jedním příkazem a poté jej použít ve svém kódu.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Python balíčky Seeed Grove je třeba nainstalovat ze zdrojového kódu. Tyto příkazy naklonují repozitář obsahující zdrojový kód tohoto balíčku a poté jej nainstalují lokálně.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Ve výchozím nastavení, když nainstalujete balíček, je dostupný všude na vašem počítači, což může vést k problémům s verzemi balíčků – například jedna aplikace závisí na jedné verzi balíčku, která přestane fungovat, když nainstalujete novou verzi pro jinou aplikaci. Pro řešení tohoto problému můžete použít [Python virtuální prostředí](https://docs.python.org/3/library/venv.html), což je v podstatě kopie Pythonu v dedikované složce, a když instalujete Pip balíčky, instalují se pouze do této složky. Virtuální prostředí však nebudete používat na vašem Pi. Instalační skript Grove nainstaluje Python balíčky Grove globálně, takže pokud byste chtěli použít virtuální prostředí, museli byste jej nastavit a poté ručně znovu nainstalovat balíčky Grove uvnitř tohoto prostředí. Je jednodušší používat globální balíčky, zvláště protože mnoho vývojářů Pi pro každý projekt znovu flashuje čistou SD kartu.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Nakonec to povolí rozhraní I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
 1. Restartujte Pi spuštěním následujícího příkazu:
 
@@ -199,40 +199,41 @@ Nakonfigurujte nainstalovaný software Pi a nainstalujte knihovny Grove.
     sudo reboot
     ```
 
-    `ssh` relace skončí, když se Pi restartuje. Není potřeba se znovu připojovat.
+    Relace `ssh` se po restartování Pi ukončí. Není třeba se znovu připojovat.
 
 #### Konfigurace VS Code pro vzdálený přístup
 
-Jakmile je Pi nakonfigurováno, můžete se k němu připojit pomocí Visual Studio Code (VS Code) z vašeho počítače – jedná se o bezplatný textový editor pro vývojáře, který budete používat pro psaní kódu zařízení v Pythonu.
+Po nakonfigurování Pi se k němu můžete připojit ze svého počítače pomocí Visual Studio Code (VS Code) . Jedná se o bezplatný textový editor pro vývojáře, který budete používat k psaní kódu pro zařízení v Pythonu.
 
-##### Úkol - konfigurace VS Code pro vzdálený přístup
+##### Úkol – konfigurace VS Code pro vzdálený přístup
 
-Nainstalujte potřebný software a připojte se vzdáleně k vašemu Pi.
+Nainstalujte potřebný software a vzdáleně se připojte k Pi.
 
-1. Nainstalujte VS Code na váš počítač podle [dokumentace VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Nainstalujte VS Code do počítače podle pokynů v [dokumentaci k VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. Postupujte podle pokynů v [dokumentaci k vzdálenému vývoji pomocí SSH ve VS Code](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) pro instalaci potřebných komponent.
+1. Postupujte podle pokynů v [dokumentaci k vývoji na dálku ve VS Code pomocí SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) a nainstalujte potřebné komponenty
 
-1. Podle stejných pokynů připojte VS Code k Pi.
+1. Podle stejných pokynů připojte VS Code k Pi
 
-1. Jakmile jste připojeni, postupujte podle [pokynů pro správu rozšíření](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) a nainstalujte [rozšíření Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) vzdáleně na Pi.
+1. Po připojení postupujte podle pokynů pro [správu rozšíření](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) a nainstalujte [rozšíření Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) vzdáleně na Pi
 
 ## Hello world
-Je tradiční, když začínáte s novým programovacím jazykem nebo technologií, vytvořit aplikaci 'Hello World' – malou aplikaci, která vypíše něco jako text `"Hello World"`, aby se ukázalo, že všechny nástroje jsou správně nastavené.
 
-Aplikace Hello World pro Pi zajistí, že máte správně nainstalovaný Python a Visual Studio Code.
+Při seznamování s novým programovacím jazykem nebo technologií je zvykem vytvořit aplikaci „Hello World“ – malou aplikaci, která vypíše například text `"Hello World"` a ověří tak, že jsou všechny nástroje správně nakonfigurovány.
 
-Tato aplikace bude umístěna ve složce `nightlight` a bude znovu použita s různým kódem v pozdějších částech tohoto úkolu k vytvoření aplikace nočního světla.
+Aplikace Hello World pro Pi ověří, že máte správně nainstalované Python a Visual Studio Code.
 
-### Úkol - hello world
+Tato aplikace bude ve složce nazvané `nightlight`, která se v dalších částech tohoto zadání znovu použije s jiným kódem k vytvoření nočního světla.
+
+### Úkol – Hello World
 
 Vytvořte aplikaci Hello World.
 
-1. Spusťte VS Code, buď přímo na Pi, nebo na svém počítači a připojte se k Pi pomocí rozšíření Remote SSH.
+1. Spusťte VS Code přímo na Pi, nebo na počítači připojeném k Pi pomocí rozšíření Remote SSH
 
-1. Spusťte terminál VS Code výběrem *Terminal -> New Terminal* nebo stisknutím `` CTRL+` ``. Terminál se otevře v domovském adresáři uživatele `pi`.
+1. Spusťte terminál VS Code výběrem *Terminál –> Nový terminál nebo stisknutím `` CTRL+` ``. `pi` Otevře se v domovském adresáři uživatele.
 
-1. Spusťte následující příkazy pro vytvoření adresáře pro váš kód a vytvoření Python souboru s názvem `app.py` uvnitř tohoto adresáře:
+1. Spuštěním následujících příkazů vytvořte adresář pro svůj kód a soubor Pythonu s názvem `app.py` uvnitř tohoto adresáře:
 
     ```sh
     mkdir nightlight
@@ -240,38 +241,40 @@ Vytvořte aplikaci Hello World.
     touch app.py
     ```
 
-1. Otevřete tuto složku ve VS Code výběrem *File -> Open...* a výběrem složky *nightlight*, poté zvolte **OK**.
+1. Otevřete tuto složku ve VS Code výběrem *Soubor –> Otevřít...* a vyberte složku *nightlight* a poté vyberte **OK**
 
-    ![Dialogové okno VS Code ukazující složku nightlight](../../../../../translated_images/cs/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![Dialogové okno pro otevření souboru ve VS Code se složkou nightlight](../../../../../translated_images/cs/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. Otevřete soubor `app.py` z průzkumníka VS Code a přidejte následující kód:
+1. Otevřete `app.py` soubor v průzkumníku VS Code a přidejte následující kód:
 
     ```python
     print('Hello World!')
     ```
 
-    Funkce `print` vypíše do konzole vše, co jí předáte.
+    Funkce `print` vypíše do konzole cokoli, co jí předáte.
 
-1. Z terminálu VS Code spusťte následující příkaz pro spuštění vaší Python aplikace:
+1. V terminálu VS Code spusťte následující příkaz, kterým spustíte aplikaci Python:
 
     ```sh
     python app.py
     ```
 
-    > 💁 Možná budete muset explicitně použít `python3` k spuštění tohoto kódu, pokud máte nainstalovaný Python 2 vedle Pythonu 3 (nejnovější verze). Pokud máte nainstalovaný Python 2, pak příkaz `python` spustí Python 2 místo Pythonu 3. Ve výchozím nastavení mají nejnovější verze Raspberry Pi OS pouze nainstalovaný Python 3.
+    > 💁 Možná budete muset explicitně zavolat `python3` pro spuštění tohoto kódu, pokud máte vedle Pythonu 3 nainstalovaný také Python 2 (nejnovější verze). Pokud máte nainstalovaný Python 2 a zavoláte `python` použije se Python 2 namísto Pythonu 3. Ve výchozím nastavení mají nejnovější verze Raspberry Pi OS nainstalovaný pouze Python 3.
 
-    V terminálu se objeví následující výstup:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 Tento kód najdete ve složce [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi).
+> 💁 Tento kód najdete ve složce [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) složce.
 
-😀 Vaše 'Hello World' aplikace byla úspěšná!
+😀 Váš program „Hello World“ úspěšně fungoval!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

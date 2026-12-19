@@ -1,10 +1,10 @@
 # Képek
 
-Egyes diagramok ikonokat használnak innen: [Noun Project](https://thenounproject.com). Az alkotók és a forrásmegjelölések a következő oldalon vannak felsorolva: [Képek forrásmegjelölései](../attributions.md). Ebben a tárolóban nincs külön `icons` mappa; a meglévő [Diagrams.sketch](../../../images/Diagrams.sketch) dokumentumot használja kiindulópontként az egységes képi megjelenéshez, és ikonok újbóli felhasználásakor őrizze meg a szükséges forrásmegjelöléseket.
+Egyes diagramok a [Noun Project](https://thenounproject.com)ikonjait használják. Alkotóik és a forrásmegjelölések a következő oldalon találhatók: [Képek forrásmegjelölései](../attributions.md). Ebben a tárolóban nincs külön `icons` mappa; a következetes képi megjelenés érdekében használd a meglévő [Diagrams.sketch](../../../images/Diagrams.sketch) dokumentumot kiindulópontként, és ikonok újbóli felhasználásakor őrizd meg a kötelező forrásmegjelöléseket.
 
-A [Diagrams.sketch](../../../images/Diagrams.sketch) fájl egy [Sketch](https://www.sketch.com) dokumentum, amely az órákban és projektekben használt összes diagramot tartalmazza. Ha fordításban vesz részt, kérjük, ezeket is fordítsa le: ehhez másolja le és frissítse a dokumentumot, vagy GitHub-issue-ként adja meg a lefordítandó szavak listáját.
+A [Diagrams.sketch](../../../images/Diagrams.sketch) fájl egy [Sketch](https://www.sketch.com) dokumentum, amely tartalmazza a leckékben és projektekben használt összes diagramot. Ha fordításban veszel részt, kérjük, ezeket is fordítsd le a dokumentum másolásával és frissítésével, vagy GitHub-issue-ban add meg a lefordítandó szavak listáját.
 
-A többi kép az órákban és projektekben szerepel.
+A többi képet a leckékben és projektekben használjuk.
 
 ---
 

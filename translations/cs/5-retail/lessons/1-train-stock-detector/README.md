@@ -1,14 +1,14 @@
-# Trénujte detektor zásob
+# Natrénujte detektor zásob
 
-![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-19.cf6973cecadf080c.webp)
+![Přehled lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnote vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte jeho větší verzi.
 
-Toto video poskytuje přehled o detekci objektů pomocí služby Azure Custom Vision, která bude pokryta v této lekci.
+Toto video přináší přehled detekce objektů pomocí služby Azure Custom Vision, které se budeme věnovat v této lekci.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 – snadná detekce objektů | Pořad Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Klikněte na obrázek výše pro zhlédnutí videa
+> 🎥 Kliknutím na obrázek výše přehrajete video
 
 ## Kvíz před lekcí
 
@@ -16,172 +16,185 @@ Toto video poskytuje přehled o detekci objektů pomocí služby Azure Custom Vi
 
 ## Úvod
 
-V předchozím projektu jste použili AI k vytvoření klasifikátoru obrázků – modelu, který dokáže určit, zda obrázek obsahuje něco, například zralé nebo nezralé ovoce. Dalším typem AI modelu, který lze použít s obrázky, je detekce objektů. Tyto modely neklasifikují obrázek podle štítků, ale jsou trénovány na rozpoznávání objektů a dokážou je najít na obrázcích. Nejenže detekují, že objekt je na obrázku přítomen, ale také určují, kde se na obrázku nachází. To umožňuje počítat objekty na obrázcích.
+V předchozím projektu jste pomocí AI natrénovali klasifikátor obrázků – model, který dokáže určit, zda obrázek obsahuje něco, například zralé nebo nezralé ovoce. Dalším typem modelu AI, který lze použít s obrázky, je detektor objektů. Tyto modely neklasifikují obrázek podle značek; místo toho se trénují k rozpoznávání objektů a dokážou je v obrázcích najít. Nejenže zjistí, že se objekt na obrázku nachází, ale také určí, kde přesně je. Díky tomu můžete objekty v obrázcích počítat.
 
-V této lekci se naučíte o detekci objektů, včetně toho, jak ji lze využít v maloobchodě. Také se naučíte, jak trénovat detektor objektů v cloudu.
+V této lekci se dozvíte o detekci objektů, včetně toho, jak ji lze využít v maloobchodě. Také se naučíte natrénovat detektor objektů v cloudu.
 
-V této lekci se zaměříme na:
+V této lekci se budeme věnovat těmto tématům:
 
-* [Detekce objektů](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Použití detekce objektů v maloobchodě](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Trénování detektoru objektů](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Testování vašeho detektoru objektů](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Opětovné trénování vašeho detektoru objektů](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Detekce objektů](#object-detection)
+* [Využití detekce objektů v maloobchodě](#use-object-detection-in-retail)
+* [Natrénování detektoru objektů](#train-an-object-detector)
+* [Testování detektoru objektů](#test-your-object-detector)
+* [Opětovné natrénování detektoru objektů](#retrain-your-object-detector)
 
 ## Detekce objektů
 
-Detekce objektů zahrnuje rozpoznávání objektů na obrázcích pomocí AI. Na rozdíl od klasifikátoru obrázků, který jste trénovali v posledním projektu, detekce objektů není o předpovídání nejlepšího štítku pro celý obrázek, ale o nalezení jednoho nebo více objektů na obrázku.
+Detekce objektů spočívá v rozpoznávání objektů na obrázcích pomocí AI. Na rozdíl od klasifikátoru obrázků, který jste natrénovali v minulém projektu, nejde při detekci objektů o předpověď nejlepší značky pro celý obrázek, ale o nalezení jednoho nebo více objektů na obrázku.
 
-### Detekce objektů vs klasifikace obrázků
+### Detekce objektů a klasifikace obrázků
 
-Klasifikace obrázků se zaměřuje na klasifikaci celého obrázku – jaké jsou pravděpodobnosti, že celý obrázek odpovídá každému štítku. Získáte zpět pravděpodobnosti pro každý štítek použitý při trénování modelu.
+Klasifikace obrázků spočívá v klasifikaci celého obrázku – určuje pravděpodobnost, že celý obrázek odpovídá jednotlivým značkám. Získáte pravděpodobnosti pro každou značku použitou k natrénování modelu.
 
 ![Klasifikace obrázků kešu ořechů a rajčatového protlaku](../../../../../translated_images/cs/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-V příkladu výše jsou dva obrázky klasifikovány pomocí modelu trénovaného na klasifikaci kelímků kešu ořechů nebo plechovek rajčatového protlaku. První obrázek je kelímek kešu ořechů a má dva výsledky z klasifikátoru obrázků:
+Ve výše uvedeném příkladu jsou dva obrázky klasifikovány pomocí modelu natrénovaného k rozpoznávání nádob s kešu ořechy nebo plechovek rajčatového protlaku. Na prvním obrázku je nádoba s kešu ořechy a klasifikátor obrázků pro ni vrátil dva výsledky:
 
-| Štítek         | Pravděpodobnost |
-| -------------- | --------------: |
-| `kešu ořechy`  | 98.4%           |
-| `rajčatový protlak` | 1.6%       |
+| Značka            | Pravděpodobnost |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Druhý obrázek je plechovka rajčatového protlaku a výsledky jsou:
+Na druhém obrázku je plechovka rajčatového protlaku a výsledky jsou následující:
 
-| Štítek         | Pravděpodobnost |
-| -------------- | --------------: |
-| `kešu ořechy`  | 0.7%            |
-| `rajčatový protlak` | 99.3%       |
+| Značka            | Pravděpodobnost |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Tyto hodnoty byste mohli použít s prahovou procentní hodnotou k předpovědi, co je na obrázku. Ale co když obrázek obsahuje více plechovek rajčatového protlaku nebo jak kešu ořechy, tak rajčatový protlak? Výsledky by pravděpodobně nedaly to, co chcete. Zde přichází na řadu detekce objektů.
+Tyto hodnoty byste mohli použít spolu s prahovou hodnotou v procentech k předpovědi toho, co se na obrázku nachází. Co když ale obrázek obsahuje několik plechovek rajčatového protlaku nebo kešu ořechy i rajčatový protlak? Výsledky by pravděpodobně neodpovídaly tomu, co potřebujete. Právě v takovém případě se uplatní detekce objektů.
 
-Detekce objektů zahrnuje trénování modelu na rozpoznávání objektů. Místo toho, abyste mu dali obrázky obsahující objekt a řekli mu, že každý obrázek je jeden štítek nebo jiný, zvýrazníte část obrázku, která obsahuje konkrétní objekt, a označíte ji. Můžete označit jeden objekt na obrázku nebo více. Tímto způsobem se model naučí, jak objekt sám vypadá, nejen jak vypadají obrázky, které objekt obsahují.
+Detekce objektů spočívá v natrénování modelu k rozpoznávání objektů. Místo toho, abyste mu poskytli obrázky obsahující objekt a řekli mu, že každý obrázek patří k jedné nebo druhé značce, označíte část obrázku, která obsahuje konkrétní objekt, a přiřadíte jí značku. Na obrázku můžete označit jeden objekt nebo více objektů. Model se tak naučí, jak vypadá samotný objekt, nejen jak vypadají obrázky, které jej obsahují.
 
-Když jej pak použijete k předpovědi obrázků, místo seznamu štítků a procent získáte seznam detekovaných objektů, jejich ohraničující rámeček a pravděpodobnost, že objekt odpovídá přiřazenému štítku.
+Když pak model použijete k předpovídání obsahu obrázků, místo seznamu značek a procentních hodnot dostanete seznam rozpoznaných objektů, jejich ohraničující rámečky a pravděpodobnost, že objekt odpovídá přiřazené značce.
 
 > 🎓 *Ohraničující rámečky* jsou rámečky kolem objektu.
 
-![Detekce objektů kešu ořechů a rajčatového protlaku](../../../../../translated_images/cs/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Detekce objektů na kešu ořeších a rajčatovém protlaku](../../../../../translated_images/cs/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Obrázek výše obsahuje jak kelímek kešu ořechů, tak tři plechovky rajčatového protlaku. Detektor objektů detekoval kešu ořechy, vrací ohraničující rámeček, který obsahuje kešu ořechy, s procentní pravděpodobností, že ohraničující rámeček obsahuje objekt, v tomto případě 97.6%. Detektor objektů také detekoval tři plechovky rajčatového protlaku a poskytuje tři samostatné ohraničující rámečky, jeden pro každou detekovanou plechovku, a každá má procentní pravděpodobnost, že ohraničující rámeček obsahuje plechovku rajčatového protlaku.
+Výše uvedený obrázek obsahuje nádobu s kešu ořechy a tři plechovky rajčatového protlaku. Detektor objektů rozpoznal kešu ořechy a vrátil ohraničující rámeček, který je obklopuje, spolu s procentuální pravděpodobností, že rámeček obsahuje daný objekt – v tomto případě 97,6 %. Detektor objektů také rozpoznal tři plechovky rajčatového protlaku a poskytl tři samostatné ohraničující rámečky, jeden pro každou rozpoznanou plechovku. U každého z nich je uvedena procentuální pravděpodobnost, že rámeček obsahuje plechovku rajčatového protlaku.
 
-✅ Zamyslete se nad různými scénáři, pro které byste mohli chtít použít AI modely založené na obrázcích. Které by potřebovaly klasifikaci a které detekci objektů?
+✅ Zamyslete se nad různými scénáři, ve kterých byste chtěli používat modely AI pracující s obrázky. Které by vyžadovaly klasifikaci a které detekci objektů?
 
 ### Jak funguje detekce objektů
 
-Detekce objektů používá složité ML modely. Tyto modely fungují tak, že rozdělí obrázek na více buněk, poté zkontrolují, zda střed ohraničujícího rámečku odpovídá středu obrázku, který odpovídá jednomu z obrázků použitých při trénování modelu. Můžete si to představit jako spuštění klasifikátoru obrázků na různých částech obrázku, aby se hledaly shody.
+Detekce objektů využívá komplexní modely strojového učení. Tyto modely rozdělí obrázek na mnoho buněk a pak kontrolují, zda střed ohraničujícího rámečku odpovídá středu obrázku, který se shoduje s některým z obrázků použitých k natrénování modelu. Můžete si to představit jako spouštění klasifikátoru obrázků na různých částech obrázku a hledání shod.
 
-> 💁 Toto je drastické zjednodušení. Existuje mnoho technik pro detekci objektů a více o nich si můžete přečíst na [stránce Detekce objektů na Wikipedii](https://wikipedia.org/wiki/Object_detection).
+> 💁 Jde o značné zjednodušení. Existuje mnoho technik detekce objektů a více se o nich dočtete na stránce [Detekce objektů na Wikipedii](https://wikipedia.org/wiki/Object_detection).
 
-Existuje řada různých modelů, které mohou provádět detekci objektů. Jeden obzvláště známý model je [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), který je neuvěřitelně rychlý a dokáže detekovat 20 různých tříd objektů, jako jsou lidé, psi, lahve a auta.
+Existuje řada různých modelů, které dokážou detekovat objekty. Jedním zvlášť známým modelem je [YOLO (You Only Look Once (Podíváš se jen jednou))](https://pjreddie.com/darknet/yolo/), který je mimořádně rychlý a dokáže rozpoznat 20 různých tříd objektů, například lidi, psy, lahve a auta.
 
-✅ Přečtěte si o modelu YOLO na [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Přečtěte si o modelu YOLO na webu [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Modely detekce objektů mohou být pře-trénovány pomocí transferového učení k detekci vlastních objektů.
+Modely pro detekci objektů lze znovu natrénovat pomocí přenosového učení, aby rozpoznávaly vlastní objekty.
 
-## Použití detekce objektů v maloobchodě
+## Využití detekce objektů v maloobchodě
 
-Detekce objektů má mnoho využití v maloobchodě. Některé zahrnují:
+Detekce objektů má v maloobchodě řadu využití. Patří mezi ně:
 
-* **Kontrola zásob a počítání** – rozpoznání, kdy je na regálech málo zásob. Pokud je zásob příliš málo, mohou být zaslány upozornění zaměstnancům nebo robotům, aby regály doplnili.
-* **Detekce roušek** – v obchodech s politikou nošení roušek během veřejných zdravotních událostí může detekce objektů rozpoznat lidi s rouškami a bez nich.
-* **Automatizované účtování** – detekce položek odebraných z regálů v automatizovaných obchodech a správné účtování zákazníkům.
-* **Detekce nebezpečí** – rozpoznání rozbitých položek na podlaze nebo rozlitých tekutin, upozornění úklidových týmů.
+* **Kontrola a počítání zásob** – rozpoznání, když na regálech docházejí zásoby. Pokud je zásob příliš málo, lze odeslat upozornění zaměstnancům nebo robotům, aby regály doplnili.
+* **Detekce roušek** – v obchodech, kde se během událostí ohrožujících veřejné zdraví vyžaduje nošení roušek, dokáže detekce objektů rozpoznat lidi s rouškami i bez nich.
+* **Automatizované účtování** – rozpoznání zboží odebraného z regálů v automatizovaných obchodech a odpovídající naúčtování zákazníkům.
+* **Detekce nebezpečí** – rozpoznání rozbitých předmětů na podlaze nebo rozlitých tekutin a upozornění úklidové služby.
 
-✅ Proveďte výzkum: Jaké jsou další případy použití detekce objektů v maloobchodě?
+✅ Proveďte průzkum: Jaká další využití může mít detekce objektů v maloobchodě?
 
-## Trénování detektoru objektů
+## Natrénujte detektor objektů
 
-Detektor objektů můžete trénovat pomocí Custom Vision, podobně jako jste trénovali klasifikátor obrázků.
+Detektor objektů můžete natrénovat pomocí Custom Vision podobným způsobem, jakým jste natrénovali klasifikátor obrázků.
 
 ### Úkol – vytvořte detektor objektů
 
-1. Vytvořte skupinu prostředků pro tento projekt s názvem `stock-detector`.
+1. Vytvořte pro tento projekt skupinu prostředků s názvem `stock-detector`
 
-1. Vytvořte bezplatný trénovací prostředek Custom Vision a bezplatný predikční prostředek Custom Vision ve skupině prostředků `stock-detector`. Pojmenujte je `stock-detector-training` a `stock-detector-prediction`.
+1. Vytvořte bezplatný prostředek pro trénování Custom Vision a bezplatný prostředek pro predikci Custom Vision ve skupině prostředků. Pojmenujte je `stock-detector` Názvy prostředků: `stock-detector-training` a `stock-detector-prediction`.
 
-    > 💁 Můžete mít pouze jeden bezplatný trénovací a predikční prostředek, takže se ujistěte, že jste vyčistili svůj projekt z předchozích lekcí.
+    > 💁 Můžete mít pouze jeden bezplatný prostředek pro trénování a jeden pro predikci, takže nezapomeňte odstranit prostředky z dřívějších lekcí.
 
-    > ⚠️ Můžete se odkazovat na [pokyny pro vytvoření trénovacích a predikčních prostředků z projektu 4, lekce 1, pokud je to potřeba](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ V případě potřeby můžete využít [pokyny k vytvoření prostředků pro trénování a predikci z projektu 4, lekce 1](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Spusťte portál Custom Vision na [CustomVision.ai](https://customvision.ai) a přihlaste se pomocí účtu Microsoft, který jste použili pro svůj Azure účet.
+1. Otevřete portál Custom Vision na adrese [CustomVision.ai](https://customvision.ai)a přihlaste se pomocí účtu Microsoft, který jste použili pro svůj účet Azure.
 
-1. Postupujte podle [sekce Vytvoření nového projektu v rychlém startu Vytvoření detektoru objektů na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) pro vytvoření nového projektu Custom Vision. Uživatelské rozhraní se může měnit a tyto dokumenty jsou vždy nejaktuálnější referencí.
+1. Postupujte podle části [Vytvoření nového projektu v rychlém průvodci Vytvoření detektoru objektů v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) a vytvořte nový projekt Custom Vision. Uživatelské rozhraní se může změnit a tato dokumentace je vždy nejaktuálnějším zdrojem informací.
 
-    Pojmenujte svůj projekt `stock-detector`.
+    Projekt pojmenujte `stock-detector`.
 
-    Při vytváření projektu se ujistěte, že používáte trénovací prostředek `stock-detector-training`, který jste vytvořili dříve. Použijte typ projektu *Detekce objektů* a doménu *Produkty na regálech*.
+    Při vytváření projektu nezapomeňte použít prostředek `stock-detector-training` vytvořený dříve. Jako typ projektu zvolte *Detekce objektů* a jako doménu vyberte *Produkty na regálech* .
 
-    ![Nastavení projektu Custom Vision s názvem nastaveným na fruit-quality-detector, bez popisu, prostředek nastavený na fruit-quality-detector-training, typ projektu nastavený na klasifikaci, typy klasifikace nastavené na multi class a domény nastavené na food](../../../../../translated_images/cs/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Nastavení projektu Custom Vision s názvem fruit-quality-detector, bez popisu, s prostředkem fruit-quality-detector-training, typem projektu klasifikace, typem klasifikace s více třídami a doménou potravin](../../../../../translated_images/cs/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Doména produktů na regálech je specificky zaměřena na detekci zásob na regálech v obchodech. Přečtěte si více o různých doménách v [dokumentaci Výběr domény na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ Doména produktů na regálech je speciálně určena k detekci zásob na obchodních regálech. Více informací o různých doménách najdete v dokumentaci [Výběr domény v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Věnujte nějaký čas prozkoumání uživatelského rozhraní Custom Vision pro váš detektor objektů.
+✅ Věnujte nějaký čas prozkoumání uživatelského rozhraní Custom Vision pro svůj detektor objektů.
 
-### Úkol – trénujte svůj detektor objektů
+### Úkol – natrénujte detektor objektů
 
-K trénování modelu budete potřebovat sadu obrázků obsahujících objekty, které chcete detekovat.
+K natrénování modelu budete potřebovat sadu obrázků obsahujících objekty, které chcete detekovat.
 
-1. Shromážděte obrázky obsahující objekt k detekci. Budete potřebovat alespoň 15 obrázků obsahujících každý objekt k detekci z různých úhlů a za různých světelných podmínek, ale čím více, tím lépe. Tento detektor objektů používá doménu *Produkty na regálech*, takže se pokuste nastavit objekty, jako by byly na regálu v obchodě. Budete také potřebovat několik obrázků k testování modelu. Pokud detekujete více než jeden objekt, budete chtít některé testovací obrázky, které obsahují všechny objekty.
+1. Shromážděte obrázky obsahující objekt, který chcete detekovat. Pro každý objekt budete potřebovat alespoň 15 obrázků z různých úhlů a za různých světelných podmínek; čím více, tím lépe. Tento detektor objektů používá doménu *Produkty na regálech* , proto se pokuste objekty naaranžovat, jako by byly na obchodním regálu. Budete také potřebovat několik obrázků k otestování modelu. Pokud detekujete více než jeden objekt, budete potřebovat testovací obrázky, které obsahují všechny objekty.
 
-    > 💁 Obrázky s více různými objekty se počítají do minimálního počtu 15 obrázků pro všechny objekty na obrázku.
+    > 💁 Obrázky s několika různými objekty se započítávají do minimálního počtu 15 obrázků pro každý objekt, který se na nich nachází.
 
-    Vaše obrázky by měly být ve formátu png nebo jpeg, menší než 6 MB. Pokud je vytvoříte například pomocí iPhonu, mohou být ve vysokém rozlišení ve formátu HEIC, takže je bude potřeba převést a možná zmenšit. Čím více obrázků, tím lépe, a měli byste mít podobný počet zralých a nezralých.
+    Obrázky by měly být ve formátu PNG nebo JPEG a menší než 6 MB. Pokud je například pořídíte iPhonem, mohou mít vysoké rozlišení a formát HEIC, takže je bude třeba převést a případně zmenšit. Čím více obrázků, tím lépe; měli byste mít podobný počet zralých a nezralých plodů.
 
-    Model je navržen pro produkty na regálech, takže se pokuste pořídit fotografie objektů na regálech.
+    Model je určený pro produkty na regálech, proto se pokuste pořídit fotografie objektů na regálech.
 
-    Některé příkladové obrázky, které můžete použít, najdete ve složce [images](../../../../../5-retail/lessons/1-train-stock-detector/images) kešu ořechů a rajčatového protlaku, které můžete použít.
+    Ukázkové obrázky, které můžete použít, najdete ve složce [images](../../../../../5-retail/lessons/1-train-stock-detector/images) obsahující kešu ořechy a rajčatový protlak.
 
-1. Postupujte podle [sekce Nahrání a označení obrázků v rychlém startu Vytvoření detektoru objektů na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) pro nahrání vašich trénovacích obrázků. Vytvořte relevantní štítky podle typů objektů, které chcete detekovat.
+1. Postupujte podle části [Nahrávání a označování obrázků v rychlém průvodci Vytvoření detektoru objektů v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) a nahrajte trénovací obrázky. Podle typů objektů, které chcete detekovat, vytvořte odpovídající značky.
 
-    ![Dialogy nahrávání ukazující nahrávání obrázků zralých a nezralých banánů](../../../../../translated_images/cs/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Dialogová okna pro nahrávání zobrazující nahrávání obrázků zralých a nezralých banánů](../../../../../translated_images/cs/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Když kreslíte ohraničující rámečky pro objekty, udržujte je těsně kolem objektu. Může to chvíli trvat, než označíte všechny obrázky, ale nástroj detekuje, co považuje za ohraničující rámečky, což proces urychlí.
+    Při kreslení ohraničujících rámečků kolem objektů je umístěte těsně kolem objektu. Označení všech obrázků může chvíli trvat, nástroj ale sám rozpozná, kde by podle něj měly ohraničující rámečky být, a celý proces tak urychlí.
 
     ![Označování rajčatového protlaku](../../../../../translated_images/cs/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Pokud máte více než 15 obrázků pro každý objekt, můžete trénovat po 15 a poté použít funkci **Navržené štítky**. Tato funkce použije trénovaný model k detekci objektů na neoznačených obrázcích. Poté můžete potvrdit detekované objekty nebo odmítnout a znovu nakreslit ohraničující rámečky. To může ušetřit *hodně* času.
+    > 💁 Pokud máte pro každý objekt více než 15 obrázků, můžete model natrénovat už po 15 obrázcích a potom použít funkci **Navrhované značky** . Ta použije natrénovaný model k rozpoznání objektů na neoznačeném obrázku. Rozpoznané objekty pak můžete potvrdit, nebo je odmítnout a ohraničující rámečky nakreslit znovu. Může vám to ušetřit *spoustu* času.
 
-1. Postupujte podle [sekce Trénování detektoru v rychlém startu Vytvoření detektoru objektů na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) pro trénování detektoru objektů na vašich označených obrázcích.
+1. Postupujte podle části [Trénování detektoru v rychlém průvodci Vytvoření detektoru objektů v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) a natrénujte detektor objektů pomocí označených obrázků.
 
-    Budete mít na výběr typ trénování. Vyberte **Rychlé trénování**.
+    Budete si moci vybrat typ trénování. Vyberte možnost **Rychlé trénování**.
 
-Detektor objektů se poté začne trénovat. Trénování bude trvat několik minut.
+Detektor objektů se následně natrénuje. Dokončení trénování potrvá několik minut.
 
-## Testování vašeho detektoru objektů
+## Otestujte detektor objektů
 
-Jakmile je váš detektor objektů natrénován, můžete jej otestovat tím, že mu poskytnete nové obrázky k detekci objektů.
+Po natrénování detektoru objektů ho můžete otestovat pomocí nových obrázků, na kterých má objekty rozpoznat.
 
-### Úkol – otestujte svůj detektor objektů
+### Úkol – otestujte detektor objektů
 
-1. Použijte tlačítko **Rychlý test** k nahrání testovacích obrázků a ověření, že objekty jsou detekovány. Použijte testovací obrázky, které jste vytvořili dříve, ne žádné z obrázků, které jste použili pro trénování.
+1. Pomocí tlačítka **Rychlý test** nahrajte testovací obrázky a ověřte, zda jsou objekty rozpoznány. Použijte testovací obrázky, které jste vytvořili dříve, nikoli obrázky použité k trénování.
 
-    ![Detekovány 3 plechovky rajčatového protlaku s pravděpodobnostmi 38%, 35.5% a 34.6%](../../../../../translated_images/cs/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![Rozpoznané 3 plechovky rajčatového protlaku s pravděpodobnostmi 38 %, 35,5 % a 34,6 %](../../../../../translated_images/cs/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Vyzkoušejte všechny testovací obrázky, které máte k dispozici, a pozorujte pravděpodobnosti.
+1. Vyzkoušejte všechny testovací obrázky, které máte k dispozici, a sledujte pravděpodobnosti.
 
-## Opětovné trénování vašeho detektoru objektů
+## Znovu natrénujte detektor objektů
 
-Když testujete svůj detektor objektů, nemusí dávat očekávané výsledky, stejně jako u klasifikátorů obrázků v předchozím projektu. Svůj detektor objektů můžete zlepšit jeho opětovným trénováním s obrázky, které se mu nepovedly.
+Při testování detektoru objektů nemusí být výsledky podle vašich očekávání, stejně jako u klasifikátorů obrázků v předchozím projektu. Detektor objektů můžete vylepšit opětovným natrénováním pomocí obrázků, u kterých se spletl.
 
-Pokaždé, když provedete predikci pomocí možnosti rychlého testu, obrázek a výsledky se uloží. Tyto obrázky můžete použít k opětovnému trénování svého modelu.
+Pokaždé, když provedete předpověď pomocí možnosti rychlého testu, uloží se obrázek i výsledky. Tyto obrázky můžete použít k opětovnému natrénování modelu.
 
-1. Použijte kartu **Predikce** k nalezení obrázků, které jste použili pro testování.
+1. Na kartě **Predikce** vyhledejte obrázky, které jste použili k testování
 
-1. Potvrďte jakékoli přesné detekce, smažte nesprávné a přidejte chybějící objekty.
+1. Potvrďte správné detekce, nesprávné odstraňte a přidejte všechny chybějící objekty.
 
-1. Opětovně trénujte a znovu otest
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
-
-## Přehled a samostudium
-
-* Když jste trénovali svůj detektor objektů, viděli jste hodnoty *Precision*, *Recall* a *mAP*, které hodnotí vytvořený model. Přečtěte si, co tyto hodnoty znamenají, pomocí [sekce Vyhodnocení detektoru v rychlém startu Vytvoření detektoru objektů na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Přečtěte si více o detekci objektů na [stránce Detekce objektů na Wikipedii](https://wikipedia.org/wiki/Object_detection)
-
-## Zadání
-
-[Porovnejte domény](assignment.md)
+1. Model znovu natrénujte a otestujte.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+## 🚀 Výzva
+
+Co by se stalo, kdybyste detektor objektů použili na podobně vypadající položky, například na plechovky stejné značky s rajčatovým protlakem a krájenými rajčaty?
+
+Pokud máte nějaké podobně vypadající položky, vyzkoušejte detektor objektů tak, že do něj přidáte jejich obrázky.
+
+## Kvíz po lekci
+
+[Kvíz po lekci](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+
+## Opakování a samostudium
+
+* Při trénování detektoru objektů jste měli možnost vidět hodnoty *Přesnost*, *Úplnost*, a *mAP* které hodnotí vytvořený model. Přečtěte si o tom, co tyto hodnoty znamenají, v části [Vyhodnocení detektoru v rychlém průvodci Vytvoření detektoru objektů v dokumentaci Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Další informace o detekci objektů najdete na stránce [Detekce objektů na Wikipedii](https://wikipedia.org/wiki/Object_detection)
+
+## Zadání
+
+[Porovnání domén](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

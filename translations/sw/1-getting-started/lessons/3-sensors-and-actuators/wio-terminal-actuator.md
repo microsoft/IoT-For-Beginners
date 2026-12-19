@@ -1,14 +1,14 @@
-# Jenga taa ya usiku - Wio Terminal
+# Tengeneza taa ya usiku - Wio Terminal
 
-Katika sehemu hii ya somo, utaongeza LED kwenye Wio Terminal yako na kuitumia kuunda taa ya usiku.
+Katika sehemu hii ya somo, utaongeza LED kwenye Wio Terminal yako na kuitumia kutengeneza taa ya usiku.
 
-## Vifaa vya Kifaa
+## Vifaa
 
-Taa ya usiku sasa inahitaji kifaa cha kutenda.
+Taa ya usiku sasa inahitaji kiendeshi.
 
-Kifaa cha kutenda ni **LED**, [diode inayotoa mwanga](https://wikipedia.org/wiki/Light-emitting_diode) ambayo hutoa mwanga wakati umeme unapita kupitia. Hii ni kifaa cha kutenda cha kidijitali ambacho kina hali mbili, kuwashwa na kuzimwa. Kutuma thamani ya 1 huwasha LED, na 0 huzima. Hii ni kifaa cha nje cha Grove na inahitaji kuunganishwa na Wio Terminal.
+Kiendeshi ni **LED**, yaani [diode inayotoa mwanga](https://wikipedia.org/wiki/Light-emitting_diode) inayotoa mwanga mkondo wa umeme unapopita ndani yake. Hiki ni kiendeshi cha dijitali chenye hali 2, kuwaka na kuzimika. Kutuma thamani ya 1 huwasha LED, na 0 huizima. Hiki ni kiendeshi cha nje cha Grove na kinahitaji kuunganishwa kwenye Wio Terminal.
 
-Mantiki ya taa ya usiku kwa pseudo-code ni:
+Mantiki ya taa ya usiku katika msimbo bandia ni:
 
 ```output
 Check the light level.
@@ -20,7 +20,7 @@ Otherwise
 
 ### Unganisha LED
 
-LED ya Grove inakuja kama moduli yenye chaguo la LEDs, ikikuruhusu kuchagua rangi.
+LED ya Grove huja kama moduli yenye chaguo la LED, hivyo unaweza kuchagua rangi.
 
 #### Kazi - unganisha LED
 
@@ -28,41 +28,41 @@ Unganisha LED.
 
 ![LED ya Grove](../../../../../translated_images/sw/grove-led.6c853be93f473cf2.webp)
 
-1. Chagua LED unayopenda na ingiza miguu yake kwenye mashimo mawili kwenye moduli ya LED.
+1. Chagua LED unayoipenda na uingize miguu yake kwenye mashimo mawili ya moduli ya LED.
 
-    LEDs ni diodes zinazotoa mwanga, na diodes ni vifaa vya kielektroniki vinavyoweza kubeba umeme kwa njia moja tu. Hii inamaanisha LED inahitaji kuunganishwa kwa njia sahihi, vinginevyo haitafanya kazi.
+    LED ni diode zinazotoa mwanga, na diode ni vifaa vya kielektroniki vinavyoweza kupitisha mkondo wa umeme upande mmoja tu. Hii inamaanisha LED lazima iunganishwe ikiwa imeelekezwa upande sahihi, la sivyo haitafanya kazi.
 
-    Moja ya miguu ya LED ni pini ya chanya, nyingine ni pini ya hasi. LED si mviringo kikamilifu, na ni bapa kidogo upande mmoja. Upande ulio bapa kidogo ni pini ya hasi. Unapounganisha LED kwenye moduli, hakikisha pini iliyo karibu na upande wa mviringo imeunganishwa na soketi iliyoandikwa **+** upande wa nje wa moduli, na upande ulio bapa umeunganishwa na soketi iliyo karibu na katikati ya moduli.
+    Mguu mmoja wa LED ni pini chanya, na mwingine ni pini hasi. LED haina umbo la duara kamili, na imebapa kidogo upande mmoja. Upande uliobapa kidogo ni pini hasi. Unapounganisha LED kwenye moduli, hakikisha pini iliyo upande wa mviringo imeunganishwa kwenye soketi iliyoandikwa **+** iliyo upande wa nje wa moduli, na upande uliobapa umeunganishwa kwenye soketi iliyo karibu zaidi na katikati ya moduli.
 
-1. Moduli ya LED ina kitufe cha kuzungusha kinachokuruhusu kudhibiti mwangaza. Zungusha kitufe hiki hadi mwisho kwa kuzungusha kinyume na saa kadri inavyoweza kwa kutumia bisibisi ndogo ya kichwa cha Phillips.
+1. Moduli ya LED ina kitufe cha kuzungusha kinachokuwezesha kudhibiti mwangaza. Kizungushe hadi mwisho ili kuanza, kwa kukizungusha kinyume na saa kadiri kinavyoweza kwenda ukitumia bisibisi ndogo ya kichwa cha Phillips.
 
-1. Ingiza mwisho mmoja wa kebo ya Grove kwenye soketi ya moduli ya LED. Itaingia kwa njia moja tu.
+1. Ingiza ncha moja ya kebo ya Grove kwenye soketi iliyo kwenye moduli ya LED. Inaweza kuingizwa kwa mwelekeo mmoja tu.
 
-1. Ukiwa na Wio Terminal imekatwa kutoka kwa kompyuta yako au chanzo kingine cha nguvu, unganisha mwisho mwingine wa kebo ya Grove kwenye soketi ya Grove ya upande wa kulia kwenye Wio Terminal ukiangalia skrini. Hii ni soketi iliyo mbali zaidi na kitufe cha nguvu.
+1. Wio Terminal ikiwa haijaunganishwa kwenye kompyuta yako au chanzo kingine cha umeme, unganisha ncha nyingine ya kebo ya Grove kwenye soketi ya Grove iliyo upande wa kulia wa Wio Terminal, unapotazama skrini. Hii ndiyo soketi iliyo mbali zaidi na kitufe cha kuwasha.
 
-    > 💁 Soketi ya Grove ya upande wa kulia inaweza kutumika na sensa za analogi au kidijitali na vifaa vya kutenda. Soketi ya upande wa kushoto ni kwa sensa za analogi pekee. C itafundishwa katika somo la baadaye.
+    > 💁 Soketi ya Grove ya kulia inaweza kutumiwa na vihisi na viendeshi vya analojia au dijitali. Soketi ya kushoto ni ya I<sup>2</sup>C na vihisi na viendeshi vya dijitali pekee. I<sup>2</sup>C itafundishwa katika somo la baadaye.
 
-![LED ya Grove imeunganishwa na soketi ya upande wa kulia](../../../../../translated_images/sw/wio-led.265a1897e72d7f21.webp)
+![LED ya Grove ikiwa imeunganishwa kwenye soketi ya kulia](../../../../../translated_images/sw/wio-led.265a1897e72d7f21.webp)
 
-## Programu ya taa ya usiku
+## Panga programu ya taa ya usiku
 
-Taa ya usiku sasa inaweza kupangwa kwa kutumia sensa ya mwanga iliyojengwa ndani na LED ya Grove.
+Sasa taa ya usiku inaweza kupangiwa programu kwa kutumia kihisi cha mwanga kilichojengewa ndani na LED ya Grove.
 
-### Kazi - panga taa ya usiku
+### Kazi - panga programu ya taa ya usiku
 
-Panga taa ya usiku.
+Panga programu ya taa ya usiku.
 
-1. Fungua mradi wa taa ya usiku katika VS Code uliouunda katika sehemu ya awali ya kazi hii.
+1. Fungua katika VS Code mradi wa taa ya usiku uliouunda katika sehemu iliyotangulia ya kazi hii
 
-1. Ongeza mstari ufuatao chini ya kazi ya `setup`:
+1. Ongeza mstari ufuatao mwishoni mwa `setup` kazi:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Mstari huu unasanidi pini inayotumika kuwasiliana na LED kupitia Grove port.
+    Mstari huu husanidi pini inayotumiwa kuwasiliana na LED kupitia mlango wa Grove.
 
-    Pini ya `D0` ni pini ya kidijitali kwa soketi ya Grove ya upande wa kulia. Pini hii imewekwa kuwa `OUTPUT`, ikimaanisha inaunganishwa na kifaa cha kutenda na data itaandikwa kwenye pini.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
 1. Ongeza msimbo ufuatao mara moja kabla ya `delay` katika kazi ya loop:
 
@@ -77,11 +77,11 @@ Panga taa ya usiku.
     }
     ```
 
-    Msimbo huu unakagua thamani ya `light`. Ikiwa thamani hii ni chini ya 300, inatuma thamani ya `HIGH` kwenye pini ya kidijitali ya `D0`. Thamani hii ya `HIGH` ni 1, inayowasha LED. Ikiwa mwanga ni mkubwa au sawa na 300, thamani ya `LOW` ya 0 inatumwa kwenye pini, ikizima LED.
+    Msimbo huu hukagua thamani ya `light` thamani. Ikiwa hii ni chini ya 300, hutuma thamani ya `HIGH` kwenye pini ya `D0` dijitali. Hii `HIGH` ni thamani ya 1, inayowasha LED. Ikiwa mwanga ni mkubwa kuliko au sawa na 300, thamani ya `LOW` 0 hutumwa kwenye pini, na kuizima LED.
 
-    > 💁 Unapotuma thamani za kidijitali kwa vifaa vya kutenda, thamani ya LOW ni 0v, na thamani ya HIGH ni voltage ya juu kwa kifaa. Kwa Wio Terminal, voltage ya HIGH ni 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Unganisha tena Wio Terminal kwenye kompyuta yako, na pakia msimbo mpya kama ulivyofanya awali.
+1. Unganisha tena Wio Terminal kwenye kompyuta yako, na upakie msimbo mpya kama ulivyofanya awali.
 
 1. Unganisha Serial Monitor. Thamani za mwanga zitaonyeshwa kwenye terminal.
 
@@ -101,15 +101,17 @@ Panga taa ya usiku.
     Light value: 344
     ```
 
-1. Funika na kufunua sensa ya mwanga. Angalia jinsi LED inavyowaka ikiwa kiwango cha mwanga ni 300 au chini, na kuzima wakati kiwango cha mwanga ni zaidi ya 300.
+1. Funika na ufunue kihisi cha mwanga. Angalia jinsi LED itakavyowaka ikiwa kiwango cha mwanga ni 300 au chini, na kuzimika kiwango cha mwanga kinapozidi 300.
 
-![LED iliyounganishwa na WIO ikiwaka na kuzima kadri kiwango cha mwanga kinavyobadilika](../../../../../images/wio-running-assignment-1-1.gif)
+![LED iliyounganishwa kwenye Wio Terminal ikiwaka na kuzimika kadiri kiwango cha mwanga kinavyobadilika](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal).
+> 💁 Unaweza kupata msimbo huu kwenye [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) folda.
 
-😀 Programu yako ya taa ya usiku imefanikiwa!
+😀 Umefanikiwa kutengeneza programu yako ya taa ya usiku!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya kibinadamu ya kitaalamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,74 +1,74 @@
-# Zachycení obrázku - Virtuální IoT hardware
+# Pořízení snímku – virtuální hardware IoT
 
-V této části lekce přidáte kamerový senzor do svého virtuálního IoT zařízení a budete z něj číst obrázky.
+V této části lekce přidáte do svého virtuálního zařízení IoT snímač kamery a budete z něj číst obrázky.
 
 ## Hardware
 
-Virtuální IoT zařízení bude používat simulovanou kameru, která posílá buď obrázky ze souborů, nebo z vaší webové kamery.
+Virtuální zařízení IoT bude používat simulovanou kameru, která posílá buď obrázky ze souborů, nebo z webové kamery.
 
 ### Přidání kamery do CounterFit
 
-Pro použití virtuální kamery je potřeba ji přidat do aplikace CounterFit.
+Abyste mohli používat virtuální kameru, musíte ji přidat do aplikace CounterFit.
 
-#### Úkol - přidání kamery do CounterFit
+#### Úkol – přidání kamery do CounterFit
 
 Přidejte kameru do aplikace CounterFit.
 
-1. Vytvořte novou Python aplikaci na svém počítači ve složce nazvané `fruit-quality-detector` s jediným souborem nazvaným `app.py` a Python virtuálním prostředím, a přidejte CounterFit pip balíčky.
+1. Vytvořte v počítači novou aplikaci Python ve složce s názvem `fruit-quality-detector` s jediným souborem s názvem `app.py` a virtuálním prostředím Pythonu a přidejte balíčky CounterFit pip.
 
-    > ⚠️ Můžete se podívat na [instrukce pro vytvoření a nastavení CounterFit Python projektu v lekci 1, pokud je to potřeba](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k vytvoření a nastavení projektu CounterFit Python v lekci 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Nainstalujte další Pip balíček, který přidá CounterFit shim, jenž dokáže komunikovat s kamerovými senzory simulací některých funkcí [Picamera Pip balíčku](https://pypi.org/project/picamera/). Ujistěte se, že instalaci provádíte z terminálu s aktivovaným virtuálním prostředím.
+1. Nainstalujte další balíček Pip, který přidá shim CounterFit umožňující komunikaci se snímači kamer jejich simulací pomocí některých funkcí balíčku Pip [Picamera](https://pypi.org/project/picamera/). Instalaci proveďte v terminálu s aktivovaným virtuálním prostředím.
 
     ```sh
     pip install counterfit-shims-picamera
     ```
 
-1. Ujistěte se, že webová aplikace CounterFit běží.
+1. Ujistěte se, že webová aplikace CounterFit běží
 
 1. Vytvořte kameru:
 
-    1. V poli *Create sensor* v panelu *Sensors* rozbalte pole *Sensor type* a vyberte *Camera*.
+    1. V poli *Vytvořit snímač* na panelu *Snímače* rozbalte pole *Typ snímače* a vyberte možnost *Kamera*.
 
-    1. Nastavte *Name* na `Picamera`.
+    1. Nastavte *Název* na `Picamera`
 
-    1. Vyberte tlačítko **Add** pro vytvoření kamery.
+    1. Vyberte tlačítko **Přidat** a vytvořte kameru
 
     ![Nastavení kamery](../../../../../translated_images/cs/counterfit-create-camera.a5de97f59c0bd3cb.webp)
 
-    Kamera bude vytvořena a objeví se v seznamu senzorů.
+    Kamera se vytvoří a zobrazí se v seznamu snímačů.
 
     ![Vytvořená kamera](../../../../../translated_images/cs/counterfit-camera.001ec52194c8ee5d.webp)
 
 ## Programování kamery
 
-Virtuální IoT zařízení nyní může být naprogramováno pro použití virtuální kamery.
+Virtuální zařízení IoT lze nyní naprogramovat tak, aby používalo virtuální kameru.
 
-### Úkol - programování kamery
+### Úkol – naprogramování kamery
 
 Naprogramujte zařízení.
 
-1. Ujistěte se, že aplikace `fruit-quality-detector` je otevřená ve VS Code.
+1. Ujistěte se, že je aplikace `fruit-quality-detector` otevřená ve VS Code
 
-1. Otevřete soubor `app.py`.
+1. Otevřete soubor `app.py` soubor
 
-1. Přidejte následující kód na začátek souboru `app.py` pro připojení aplikace k CounterFit:
+1. Přidejte následující kód na začátek souboru `app.py` a připojte aplikaci k CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Přidejte následující kód do souboru `app.py`:
+1. Přidejte následující kód do souboru `app.py` :
 
     ```python
     import io
     from counterfit_shims_picamera import PiCamera
     ```
 
-    Tento kód importuje některé potřebné knihovny, včetně třídy `PiCamera` z knihovny counterfit_shims_picamera.
+    Tento kód importuje některé potřebné knihovny, včetně třídy `PiCamera` z knihovny counterfit_shims_picamera .
 
-1. Přidejte následující kód pod tento pro inicializaci kamery:
+1. Přidejte pod tento kód následující kód pro inicializaci kamery:
 
     ```python
     camera = PiCamera()
@@ -76,11 +76,11 @@ Naprogramujte zařízení.
     camera.rotation = 0
     ```
 
-    Tento kód vytvoří objekt PiCamera, nastaví rozlišení na 640x480. Ačkoliv jsou podporována vyšší rozlišení, klasifikátor obrázků pracuje s mnohem menšími obrázky (227x227), takže není potřeba zachytávat a posílat větší obrázky.
+    Tento kód vytvoří objekt PiCamera a nastaví rozlišení na 640x480. Přestože jsou podporována vyšší rozlišení, klasifikátor obrázků pracuje s mnohem menšími obrázky (227x227) takže není třeba pořizovat a odesílat větší obrázky.
 
-    Řádek `camera.rotation = 0` nastavuje rotaci obrázku ve stupních. Pokud potřebujete otočit obrázek z webové kamery nebo souboru, nastavte tuto hodnotu podle potřeby. Například pokud chcete změnit obrázek banánu na webové kameře v režimu na šířku na režim na výšku, nastavte `camera.rotation = 90`.
+    The `camera.rotation = 0` line sets the rotation of the image in degrees. If you need to rotate the image from the webcam or the file, set this as appropriate. For example, if you want to change the image of a banana on a webcam in landscape mode to be portrait, set `camera.rotation = 90`.
 
-1. Přidejte následující kód pod tento pro zachycení obrázku jako binárních dat:
+1. Přidejte pod tento kód následující kód pro zachycení obrázku jako binárních dat:
 
     ```python
     image = io.BytesIO()
@@ -88,30 +88,32 @@ Naprogramujte zařízení.
     image.seek(0)
     ```
 
-    Tento kód vytvoří objekt `BytesIO` pro uložení binárních dat. Obrázek je přečten z kamery jako JPEG soubor a uložen do tohoto objektu. Tento objekt má ukazatel pozice, který určuje, kde se nachází v datech, aby bylo možné přidávat další data na konec, pokud je to potřeba, takže řádek `image.seek(0)` posune tento ukazatel zpět na začátek, aby bylo možné později přečíst všechna data.
+    Tento kód vytvoří objekt `BytesIO` pro uložení binárních dat. Obrázek se načte z kamery jako soubor JPEG a uloží se do tohoto objektu. Tento objekt má ukazatel pozice, který určuje, kde se v datech nachází, aby bylo možné v případě potřeby zapisovat další data na konec. Řádek `image.seek(0)` proto přesune tuto pozici zpět na začátek, aby bylo možné později přečíst všechna data.
 
-1. Pod tento kód přidejte následující pro uložení obrázku do souboru:
+1. Níže přidejte následující kód, který uloží obrázek do souboru:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Tento kód otevře soubor nazvaný `image.jpg` pro zápis, poté přečte všechna data z objektu `BytesIO` a zapíše je do souboru.
+    Tento kód otevře soubor s názvem `image.jpg` pro zápis, poté přečte všechna data z objektu `BytesIO` a zapíše je do souboru.
 
-    > 💁 Obrázek můžete zachytit přímo do souboru místo objektu `BytesIO` předáním názvu souboru do volání `camera.capture`. Důvodem použití objektu `BytesIO` je, že později v této lekci můžete obrázek poslat do svého klasifikátoru obrázků.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Nakonfigurujte obrázek, který kamera v CounterFit zachytí. Můžete buď nastavit *Source* na *File*, poté nahrát obrázkový soubor, nebo nastavit *Source* na *WebCam*, a obrázky budou zachyceny z vaší webové kamery. Ujistěte se, že po výběru obrázku nebo webové kamery stisknete tlačítko **Set**.
+1. Nakonfigurujte obrázek, který kamera v CounterFit pořídí. Můžete nastavit *Zdroj* na *Soubor*, a pak nahrát soubor s obrázkem, nebo nastavit *Zdroj* na *WebCam*, a obrázky se budou pořizovat z webové kamery. Po výběru obrázku nebo webové kamery nezapomeňte kliknout na tlačítko **Nastavit** .
 
-    ![CounterFit s nastaveným souborem jako zdrojem obrázku a webovou kamerou zobrazující osobu držící banán v náhledu webové kamery](../../../../../translated_images/cs/counterfit-camera-options.eb3bd5150a8e7dff.webp)
+    ![CounterFit se souborem nastaveným jako zdroj obrázku a webovou kamerou, jejíž náhled zobrazuje osobu držící banán](../../../../../translated_images/cs/counterfit-camera-options.eb3bd5150a8e7dff.webp)
 
-1. Obrázek bude zachycen a uložen jako `image.jpg` v aktuální složce. Tento soubor uvidíte v průzkumníku VS Code. Vyberte soubor pro zobrazení obrázku. Pokud je potřeba rotace, upravte řádek `camera.rotation = 0` podle potřeby a pořiďte další snímek.
+1. Obrázek se pořídí a uloží jako soubor `image.jpg` v aktuální složce. Tento soubor uvidíte v průzkumníku VS Code. Výběrem souboru zobrazíte obrázek. Pokud je potřeba obrázek otočit, podle potřeby upravte řádek `camera.rotation = 0` a pořiďte další snímek.
 
-> 💁 Tento kód najdete ve složce [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device).
+> 💁 Tento kód najdete ve složce [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) .
 
-😀 Programování kamery bylo úspěšné!
+😀 Program kamery úspěšně funguje!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

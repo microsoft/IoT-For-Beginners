@@ -1,18 +1,18 @@
-# Kép osztályozása - Wio Terminal
+# Kép osztályozása – Wio Terminal
 
-Ebben a leckében a kamerával rögzített képet elküldöd a Custom Vision szolgáltatásnak, hogy osztályozza azt.
+A lecke ezen részében elküldöd a kamera által rögzített képet a Custom Vision szolgáltatásnak osztályozásra.
 
 ## Kép osztályozása
 
-A Custom Vision szolgáltatás rendelkezik egy REST API-val, amelyet a Wio Terminal segítségével hívhatsz meg képek osztályozására. Ez a REST API HTTPS kapcsolaton keresztül érhető el - egy biztonságos HTTP kapcsolat.
+A Custom Vision szolgáltatásnak van egy REST API-ja, amelyet a Wio Terminalról hívhatsz meg képek osztályozására. Ez a REST API HTTPS-kapcsolaton keresztül érhető el – ez egy biztonságos HTTP-kapcsolat.
 
-Amikor HTTPS végpontokkal kommunikálsz, a kliens kódnak kérnie kell a nyilvános kulcs tanúsítványt az elérni kívánt szervertől, és ezt használva titkosítja a küldött adatokat. A webböngésződ ezt automatikusan elvégzi, de a mikrokontrollerek nem. Neked manuálisan kell kérned ezt a tanúsítványt, és használni azt a REST API-val való biztonságos kapcsolat létrehozásához. Ezek a tanúsítványok nem változnak, így ha egyszer megszerezted, beépítheted az alkalmazásodba.
+HTTPS-végpontok használatakor az ügyfélkódnak le kell kérnie az elérni kívánt szerver nyilvános kulcsú tanúsítványát, majd ezt kell használnia az általa küldött forgalom titkosításához. A webböngésződ ezt automatikusan elvégzi, a mikrokontrollerek azonban nem. Ezt a tanúsítványt manuálisan kell lekérned, majd biztonságos kapcsolatot kell létrehoznod vele a REST API-hoz. Ezek a tanúsítványok nem változnak, így ha már rendelkezel egy tanúsítvánnyal, azt keménykódolhatod az alkalmazásodban.
 
-Ezek a tanúsítványok nyilvános kulcsokat tartalmaznak, és nem szükséges őket titokban tartani. Használhatod őket a forráskódodban, és nyilvánosan megoszthatod például GitHubon.
+Ezek a tanúsítványok nyilvános kulcsokat tartalmaznak, és nem kell őket biztonságban tartani. Használhatod őket a forráskódodban, és nyilvánosan megoszthatod olyan helyeken, mint a GitHub.
 
-### Feladat - SSL kliens beállítása
+### Feladat – SSL-ügyfél beállítása
 
-1. Nyisd meg a `fruit-quality-detector` alkalmazás projektet, ha még nem tetted meg.
+1. Nyisd meg a `fruit-quality-detector` app projektet, ha még nincs megnyitva.
 
 1. Nyisd meg a `config.h` fejlécfájlt, és add hozzá a következőt:
 
@@ -54,15 +54,15 @@ Ezek a tanúsítványok nyilvános kulcsokat tartalmaznak, és nem szükséges �
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Ez a *Microsoft Azure DigiCert Global Root G2 tanúsítvány* - ez az egyik tanúsítvány, amelyet számos Azure szolgáltatás használ világszerte.
+    Ez a *Microsoft Azure DigiCert Global Root G2 tanúsítvány* – ez egyike azoknak a tanúsítványoknak, amelyeket világszerte számos Azure-szolgáltatás használ.
 
-    > 💁 Annak ellenőrzéséhez, hogy ez a megfelelő tanúsítvány, futtasd a következő parancsot macOS-en vagy Linuxon. Ha Windows-t használsz, a parancsot a [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) segítségével futtathatod:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > A kimenet listázni fogja a DigiCert Global Root G2 tanúsítványt.
+    > A kimenet felsorolja a DigiCert Global Root G2 tanúsítványt.
 
 1. Nyisd meg a `main.cpp` fájlt, és add hozzá a következő include direktívát:
 
@@ -70,46 +70,46 @@ Ezek a tanúsítványok nyilvános kulcsokat tartalmaznak, és nem szükséges �
     #include <WiFiClientSecure.h>
     ```
 
-1. Az include direktívák alatt deklarálj egy `WifiClientSecure` példányt:
+1. Az include direktívák alatt deklarálj egy példányt ebből: `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Ez az osztály tartalmazza a kódot, amely lehetővé teszi a HTTPS végpontokkal való kommunikációt.
+    Ez az osztály HTTPS-en keresztül webes végpontokkal való kommunikációhoz tartalmaz kódot.
 
-1. A `connectWiFi` metódusban állítsd be, hogy a WiFiClientSecure használja a DigiCert Global Root G2 tanúsítványt:
+1. A `connectWiFi` metódusban állítsd be, hogy a WiFiClientSecure a DigiCert Global Root G2 tanúsítványt használja:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Feladat - kép osztályozása
+### Feladat – kép osztályozása
 
-1. Add hozzá a következőt a `lib_deps` listához a `platformio.ini` fájlban:
+1. Add hozzá a következőt új sorként a `lib_deps` listához a `platformio.ini` fájlban:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Ez importálja az [ArduinoJson](https://arduinojson.org) könyvtárat, amely egy Arduino JSON könyvtár, és a REST API válaszának dekódolására lesz használva.
+    Ez importálja a [ArduinoJson](https://arduinojson.org)könyvtárat, egy Arduino JSON-könyvtárat, amelyet a REST API JSON-válaszának dekódolására fogsz használni.
 
-1. A `config.h` fájlban adj hozzá konstansokat a Custom Vision szolgáltatás előrejelzési URL-jéhez és kulcsához:
+1. A `config.h`fájlban add meg a Custom Vision szolgáltatás előrejelzési URL-jét és kulcsát tartalmazó konstansokat:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Cseréld ki `<PREDICTION_URL>`-t a Custom Vision előrejelzési URL-jére. Cseréld ki `<PREDICTION_KEY>`-t az előrejelzési kulcsra.
+    Cseréld le ezt: `<PREDICTION_URL>` a Custom Vision előrejelzési URL-jére. Cseréld le ezt: `<PREDICTION_KEY>` az előrejelzési kulcsra.
 
-1. A `main.cpp` fájlban adj hozzá egy include direktívát az ArduinoJson könyvtárhoz:
+1. A `main.cpp`fájlban adj hozzá egy include direktívát az ArduinoJson könyvtárhoz:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Add hozzá a következő függvényt a `main.cpp` fájlhoz, a `buttonPressed` függvény fölé:
+1. Add hozzá a következő függvényt a `main.cpp`fájlhoz, a `buttonPressed` függvény elé.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Ezek a tanúsítványok nyilvános kulcsokat tartalmaznak, és nem szükséges �
     }
     ```
 
-    Ez a kód egy `HTTPClient`-et deklarál - egy osztályt, amely REST API-kal való interakcióhoz szükséges metódusokat tartalmaz. Ezután a kliens csatlakozik az előrejelzési URL-hez a korábban beállított `WiFiClientSecure` példány segítségével.
+    Ez a kód először deklarál egy `HTTPClient` osztályt, amely a REST API-kkal való interakcióhoz szükséges metódusokat tartalmazza. Ezután az ügyfelet a `WiFiClientSecure` példány használatával csatlakoztatja az előrejelzési URL-hez; ezt az Azure nyilvános kulcsával állítottuk be.
 
-    Miután csatlakozott, fejlécet küld - információt a közelgő REST API kérésről. A `Content-Type` fejléc jelzi, hogy a kérés nyers bináris adatokat fog küldeni, a `Prediction-Key` fejléc pedig átadja a Custom Vision előrejelzési kulcsot.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Ezután egy POST kérés kerül elküldésre az HTTP kliensnek, amely feltölt egy bájttömböt. Ez tartalmazza a kamerával rögzített JPEG képet, amikor a függvényt meghívják.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 A POST kérés adatküldésre és válasz fogadására szolgál. Vannak más kérés típusok, például GET kérés, amely adatokat kér le. A GET kéréseket a webböngésződ használja weboldalak betöltésére.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    A POST kérés egy válasz státuszkódot ad vissza. Ezek jól definiált értékek, ahol a 200 azt jelenti, hogy **OK** - a POST kérés sikeres volt.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Az összes válasz státuszkódot megtalálhatod a [HTTP státuszkódok listája Wikipedia oldalon](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Ha 200-as kódot kapunk, az eredményt kiolvassuk az HTTP kliensből. Ez egy szöveges válasz a REST API-tól, amely tartalmazza az előrejelzés eredményeit JSON dokumentum formájában. A JSON a következő formátumú:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Ezek a tanúsítványok nyilvános kulcsokat tartalmaznak, és nem szükséges �
     }
     ```
 
-    A fontos rész itt a `predictions` tömb. Ez tartalmazza az előrejelzéseket, minden címkéhez egy bejegyzést a címke nevével és a valószínűséggel. A visszaadott valószínűségek lebegőpontos számok 0-1 között, ahol 0 azt jelenti, hogy 0% az esélye a címkének, és 1 azt jelenti, hogy 100% az esélye.
+    Itt a legfontosabb rész a `predictions` tömb. Ez tartalmazza az előrejelzéseket: minden címkéhez egy bejegyzés tartozik, amely tartalmazza a címke nevét és valószínűségét. A visszaadott valószínűségek 0 és 1 közötti lebegőpontos számok; a 0 azt jelenti, hogy 0% az esélye a címkével való egyezésnek, az 1 pedig azt, hogy 100%.
 
-    > 💁 A képosztályozók visszaadják az összes címke százalékos értékét, amelyet használtak. Minden címkéhez tartozik egy valószínűség, hogy a kép megfelel-e annak.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Ez a JSON dekódolásra kerül, és a címkék valószínűségei a soros monitorra kerülnek.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. A `buttonPressed` függvényben cseréld ki az SD kártyára mentést végző kódot egy `classifyImage` hívásra, vagy add hozzá az SD kártyára írás után, de **mielőtt** a puffer törlésre kerül:
+1. A `buttonPressed` függvényben vagy cseréld le az SD-kártyára mentő kódot a `classifyImage`függvény meghívására, vagy add hozzá a kép mentése után, de **mielőtt** törlöd a puffert:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Ha lecseréled az SD kártyára mentést végző kódot, akkor megtisztíthatod a kódodat, eltávolítva a `setupSDCard` és `saveToSDCard` függvényeket.
+    > 💁 Ha lecseréled az SD-kártyára mentő kódot, egyszerűsítheted a kódot az alábbi függvények `setupSDCard` és `saveToSDCard` eltávolításával.
 
-1. Töltsd fel és futtasd a kódot. Irányítsd a kamerát néhány gyümölcsre, és nyomd meg a C gombot. Az eredményt látni fogod a soros monitoron:
+1. Töltsd fel és futtasd a kódot. Irányítsd a kamerát valamilyen gyümölcsre, és nyomd meg a C gombot. A kimenetet a soros monitoron láthatod:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Ezek a tanúsítványok nyilvános kulcsokat tartalmaznak, és nem szükséges �
     unripe: 43.16%
     ```
 
-    Látni fogod a készített képet, és ezeket az értékeket a Custom Vision **Predictions** fülén.
+    Az elkészült képet, valamint ezeket az értékeket a Custom Vision **Predictions** lapján láthatod.
 
-    ![Egy banán a Custom Vision-ben, érettként 56.8%-os, éretlenként 43.1%-os előrejelzéssel](../../../../../translated_images/hu/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/hu/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Ezt a kódot megtalálhatod a [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) mappában.
+> Ezt a kódot a [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) mappában találod.
 
-😀 A gyümölcsminőség osztályozó programod sikeres volt!
+😀 Sikeresen elkészítetted a gyümölcsminőséget osztályozó programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,52 +1,54 @@
-# Kalibráld az érzékelődet
+# Kalibráld az érzékelőt
 
-## Útmutató
+## Utasítások
 
-Ebben a leckében talajnedvesség-érzékelővel gyűjtöttél adatokat, amelyeket 0-1023 közötti értékek formájában mértél. Ahhoz, hogy ezeket valódi talajnedvesség-értékekké alakítsd, kalibrálnod kell az érzékelőt. Ezt úgy teheted meg, hogy talajmintákból veszel leolvasásokat, majd kiszámítod a gravimetrikus talajnedvesség-tartalmat ezekből a mintákból.
+Ebben a leckében talajnedvesség-érzékelővel mértél értékeket 0–1023-as tartományban. Ahhoz, hogy ezeket tényleges talajnedvesség-értékekké alakítsd, kalibrálnod kell az érzékelőt. Ehhez talajmintákon kell méréseket végezned, majd ezekből a mintákból ki kell számítanod a gravimetrikus talajnedvesség-tartalmat.
 
-Ezeket a lépéseket többször meg kell ismételned, hogy elegendő adatot gyűjts, minden alkalommal különböző nedvességtartalmú talajjal.
+Ezeket a lépéseket többször is meg kell ismételned, hogy megkapd a szükséges mérési értékeket; minden alkalommal más nedvességtartalmú talajjal dolgozz.
 
-1. Vegyél egy talajnedvesség-leolvasást a talajnedvesség-érzékelővel. Jegyezd fel ezt az értéket.
+1. Mérd meg a talaj nedvességét a talajnedvesség-érzékelővel. Jegyezd fel a mért értéket.
 
-1. Vegyél egy mintát a talajból, és mérd meg a súlyát. Jegyezd fel ezt a súlyt.
+1. Vegyél egy talajmintát, és mérd meg a tömegét. Jegyezd fel ezt az értéket.
 
-1. Szárítsd ki a talajt – egy meleg sütőben 110°C-on (230°F) néhány órán keresztül a legjobb módszer, de megteheted ezt napfényben, vagy helyezheted meleg, száraz helyre, amíg a talaj teljesen száraz nem lesz. A talajnak porhanyósnak és laza szerkezetűnek kell lennie.
+1. Szárítsd meg a talajt – erre a legjobb módszer, ha meleg sütőbe teszed (230°F-os) sütőbe néhány órára. Ezt napfényben is megteheted, vagy meleg, száraz helyre teheted, amíg a talaj teljesen meg nem szárad. Porhanyósnak és laza szerkezetűnek kell lennie.
 
-    > 💁 Laboratóriumban a legpontosabb eredmények érdekében 48-72 órán keresztül szárítanád a talajt sütőben. Ha az iskoládban vannak szárítósütők, nézd meg, hogy használhatod-e ezeket hosszabb szárításra. Minél hosszabb ideig szárítod, annál szárazabb lesz a minta, és annál pontosabbak lesznek az eredmények.
+    > 💁 Laboratóriumban a legpontosabb eredmény érdekében 48–72 órán át szárítanád sütőben. Ha van szárítósütő az iskolában, nézd meg, használhatod-e hosszabb ideig tartó szárításra. Minél tovább szárad a minta, annál szárazabb lesz, és annál pontosabb eredményt kapsz.
 
-1. Mérd meg újra a talaj súlyát.
+1. Mérd meg újra a talaj tömegét.
 
-    > 🔥 Ha sütőben szárítottad, győződj meg róla, hogy először lehűlt!
+    > 🔥 Ha sütőben szárítottad, először várd meg, amíg lehűl!
 
-A gravimetrikus talajnedvesség-tartalom kiszámítása:
+A gravimetrikus talajnedvességet a következőképpen számítjuk ki:
 
-![A talajnedvesség % kiszámítása: nedves súly mínusz száraz súly, osztva száraz súllyal, szorozva 100-zal](../../../../../translated_images/hu/gsm-calculation.6da38c6201eec14e.webp)
+![talajnedvesség % = (nedves tömeg − száraz tömeg) / száraz tömeg × 100](../../../../../translated_images/hu/gsm-calculation.6da38c6201eec14e.webp)
 
-* W - a nedves talaj súlya  
-* W - a száraz talaj súlya  
+* W<sub>nedves</sub> – a nedves talaj tömege
+* W<sub>száraz</sub> – a száraz talaj tömege
 
-Például, ha van egy talajmintád, amely nedvesen 212g, szárazon pedig 197g.
+Például tegyük fel, hogy van egy 212 g tömegű nedves és 197 g tömegű száraz talajmintád.
 
-![A kitöltött számítás](../../../../../translated_images/hu/gsm-calculation-example.99f9803b4f29e976.webp)
+![A számítás kitöltve](../../../../../translated_images/hu/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W = 212g  
-* W = 197g  
-* 212 - 197 = 15  
-* 15 / 197 = 0.076  
-* 0.076 * 100 = 7.6%  
+* W<sub>nedves</sub> = 212 g
+* W<sub>száraz</sub> = 197 g
+* 212 - 197 = 15
+* 15 / 197 = 0.076
+* 0.076 * 100 = 7.6%
 
-Ebben a példában a talaj gravimetrikus talajnedvessége 7.6%.
+Ebben a példában a talaj gravimetrikus nedvességtartalma 7,6%.
 
-Miután legalább 3 mintához gyűjtöttél adatokat, készíts egy grafikonon talajnedvesség %-ot a talajnedvesség-érzékelő leolvasásaihoz, és illessz egy legjobban illeszkedő vonalat a pontokhoz. Ezután ezt használhatod arra, hogy egy adott érzékelő-leolvasásból kiszámítsd a gravimetrikus talajnedvesség-tartalmat, a vonalról leolvasva az értéket.
+Ha már legalább 3 mintáról vannak mérési adataid, készíts grafikont a talajnedvesség százalékos értékéről a talajnedvesség-érzékelő leolvasott értékének függvényében, majd illessz egy egyenest a pontokra. Ezután az egyenesről leolvasott érték segítségével kiszámíthatod egy adott érzékelő-leolvasáshoz tartozó gravimetrikus talajnedvesség-tartalmat.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiváló | Megfelelő | Fejlesztésre szorul |
-| --------- | ------- | --------- | ------------------- |
-| Kalibrációs adatok gyűjtése | Legalább 3 kalibrációs mintát rögzít | Legalább 2 kalibrációs mintát rögzít | Legalább 1 kalibrációs mintát rögzít |
-| Kalibrált leolvasás készítése | Sikeresen elkészíti a kalibrációs grafikont, leolvasást végez az érzékelővel, és átalakítja gravimetrikus talajnedvesség-tartalommá | Sikeresen elkészíti a kalibrációs grafikont | Nem tudja elkészíteni a grafikont |
+| Szempontok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| Kalibrációs adatok gyűjtése | Legalább 3 kalibrációs minta mérése | Legalább 2 kalibrációs minta mérése |Legalább 1 kalibrációs minta mérése |
+| Kalibrált mérés végzése | A kalibrációs grafikon sikeres elkészítése, mérés az érzékelővel, majd az érték átváltása gravimetrikus talajnedvesség-tartalomra | A kalibrációs grafikon sikeres elkészítése | Nem tudja elkészíteni a grafikont |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

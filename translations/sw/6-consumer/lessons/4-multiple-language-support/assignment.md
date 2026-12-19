@@ -1,22 +1,24 @@
-# Jenga Kifaa cha Kutafsiri Lugha Zote
+# Jenga kitafsiri cha lugha zote
 
 ## Maelekezo
 
-Kifaa cha kutafsiri lugha zote ni kifaa kinachoweza kutafsiri kati ya lugha mbalimbali, kikiruhusu watu wanaozungumza lugha tofauti kuwasiliana. Tumia kile ulichojifunza katika masomo ya awali kujenga kifaa cha kutafsiri lugha zote ukitumia vifaa viwili vya IoT.
+Kitafsiri cha lugha zote ni kifaa kinachoweza kutafsiri kati ya lugha nyingi, na kuwawezesha watu wanaozungumza lugha tofauti kuwasiliana. Tumia yale uliyojifunza katika masomo machache yaliyopita kujenga kitafsiri cha lugha zote kwa kutumia vifaa 2 vya IoT.
 
-> Ikiwa huna vifaa viwili, fuata hatua katika masomo ya awali ili kusanidi kifaa cha IoT cha virtual kama mojawapo ya vifaa vya IoT.
+> Ikiwa huna vifaa 2, fuata hatua katika masomo machache yaliyotangulia ili kusanidi kifaa pepe cha IoT kama kimojawapo cha vifaa vya IoT.
 
-Unapaswa kusanidi kifaa kimoja kwa lugha moja, na kingine kwa lugha nyingine. Kila kifaa kinapaswa kupokea sauti, kuibadilisha kuwa maandishi, kuituma kwa kifaa kingine kupitia IoT Hub na programu ya Functions, kisha kuitafsiri na kucheza sauti iliyotafsiriwa.
+Unapaswa kusanidi kifaa kimoja kwa lugha moja, na kifaa kingine kwa lugha tofauti. Kila kifaa kinapaswa kupokea matamshi, kuyabadilisha kuwa maandishi, kuyatuma kwa kifaa kingine kupitia IoT Hub na programu ya Functions, kisha kuyatafsiri na kucheza sauti ya matamshi yaliyotafsiriwa.
 
-> 💁 Kidokezo: Unapotuma sauti kutoka kifaa kimoja kwenda kingine, tuma pia lugha ambayo sauti hiyo iko ndani yake, ili iwe rahisi kutafsiri. Unaweza hata kufanya kila kifaa kijisajili kwa kutumia IoT Hub na programu ya Functions kwanza, kikitoa lugha wanayounga mkono ili ihifadhiwe kwenye Azure Storage. Kisha unaweza kutumia programu ya Functions kufanya tafsiri, ukituma maandishi yaliyotafsiriwa kwa kifaa cha IoT.
+> 💁 Kidokezo: Unapotuma matamshi kutoka kifaa kimoja hadi kingine, tuma pia lugha ambayo matamshi hayo yametolewa, ili kurahisisha tafsiri. Unaweza hata kufanya kila kifaa kijisajili kwanza kwa kutumia IoT Hub na programu ya Functions, na kutuma lugha zinazoungwa mkono ili zihifadhiwe kwenye Azure Storage. Kisha unaweza kutumia programu ya Functions kufanya tafsiri na kutuma maandishi yaliyotafsiriwa kwenye kifaa cha IoT.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Kigezo | Kiwango cha Juu | Cha Kutosha | Kinahitaji Kuboresha |
-| ------- | --------------- | ----------- | -------------------- |
-| Jenga kifaa cha kutafsiri lugha zote | Aliweza kujenga kifaa cha kutafsiri lugha zote, kikibadilisha sauti iliyogunduliwa na kifaa kimoja kuwa sauti inayochezwa na kifaa kingine kwa lugha tofauti | Aliweza kufanya baadhi ya vipengele kufanya kazi, kama vile kunasa sauti, au kutafsiri, lakini hakuweza kujenga suluhisho la mwisho hadi mwisho | Hakuweza kujenga sehemu yoyote ya kifaa cha kutafsiri lugha zote |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Kuunda kitafsiri cha lugha zote | Aliweza kujenga kitafsiri cha lugha zote, na kubadilisha matamshi yaliyotambuliwa na kifaa kimoja kuwa matamshi yanayochezwa na kifaa kingine kwa lugha tofauti | Aliweza kufanya baadhi ya vipengele vifanye kazi, kama vile kunasa matamshi au kutafsiri, lakini hakuweza kujenga suluhisho kamili kutoka mwanzo hadi mwisho | Hakuweza kujenga sehemu yoyote ya kitafsiri cha lugha zote kinachofanya kazi |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

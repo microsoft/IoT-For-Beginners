@@ -1,18 +1,20 @@
-# Kujibu Matokeo ya Uainishaji
+# Jibu matokeo ya uainishaji
 
 ## Maelekezo
 
-Kifaa chako kimeainisha picha na kina thamani za utabiri. Kifaa chako kinaweza kutumia taarifa hii kufanya jambo fulani - kinaweza kuituma kwa IoT Hub kwa ajili ya kuchakatwa na mifumo mingine, au kinaweza kudhibiti kifaa kama vile LED kuwaka wakati tunda halijakomaa.
+Kifaa chako kimeainisha picha na kina thamani za utabiri. Kifaa chako kinaweza kutumia maelezo haya kufanya jambo fulani—kinaweza kuyatuma kwa IoT Hub ili yashughulikiwe na mifumo mingine, au kudhibiti kitendaji kama vile LED ili iwake wakati tunda halijaiva.
 
-Ongeza msimbo kwenye kifaa chako ili kijibu kwa njia unayochagua - ama kutuma data kwa IoT Hub, kudhibiti kifaa, au kuchanganya vyote viwili na kutuma data kwa IoT Hub pamoja na msimbo wa serverless unaoamua kama tunda limekomaa au la na kutuma amri ya kudhibiti kifaa.
+Ongeza msimbo kwenye kifaa chako ili kijibu kwa njia utakayochagua—ama kutuma data kwa IoT Hub, kudhibiti kitendaji, au kuchanganya yote mawili na kutuma data kwa IoT Hub pamoja na msimbo usio na seva unaobaini ikiwa tunda limeiva au la na kutuma amri ya kudhibiti kitendaji.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Kigezo | Bora Zaidi | Inaridhisha | Inahitaji Kuboreshwa |
-| ------- | ---------- | ----------- | -------------------- |
-| Kujibu utabiri | Aliweza kutekeleza majibu kwa utabiri ambayo hufanya kazi kwa uthabiti na utabiri wa thamani sawa. | Aliweza kutekeleza majibu ambayo hayategemei utabiri, kama vile kutuma data ghafi kwa IoT Hub. | Hakuweza kuandaa kifaa kujibu utabiri. |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Jibu utabiri | Umeweza kutekeleza jibu la utabiri linalofanya kazi kwa uthabiti kwa utabiri wenye thamani sawa. | Umeweza kutekeleza jibu lisilotegemea utabiri, kama vile kutuma tu data ghafi kwa IoT Hub | Umeshindwa kupanga kifaa kijibu utabiri |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya mtafsiri wa kibinadamu mtaalamu. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

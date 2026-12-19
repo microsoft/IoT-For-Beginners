@@ -1,141 +1,142 @@
-# Kuchochea Utambuzi wa Ubora wa Matunda Kutoka kwa Kihisi
+# Anzisha utambuzi wa ubora wa matunda kwa kutumia kihisi
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-18.92c32ed1d354caa5.webp)
+![Muhtasari wa somo hili kwa michoro ya sketchnote](../../../../../translated_images/sw/lesson-18.92c32ed1d354caa5.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Sketchnote imechorwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili kuona toleo kubwa zaidi.
 
-## Jaribio la Kabla ya Somo
+## Jaribio la kabla ya somo
 
 [Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Utangulizi
 
-Programu ya IoT si kifaa kimoja tu kinachokusanya data na kuituma kwenye wingu, mara nyingi ni vifaa vingi vinavyofanya kazi pamoja kukusanya data kutoka kwa ulimwengu wa kimwili kwa kutumia vihisi, kufanya maamuzi kulingana na data hiyo, na kuingiliana tena na ulimwengu wa kimwili kupitia aktueta au vielelezo.
+Programu ya IoT si kifaa kimoja tu kinachokusanya data na kuituma kwenye wingu; mara nyingi huwa na vifaa vingi vinavyofanya kazi pamoja kukusanya data kutoka ulimwengu halisi kwa kutumia vihisi, kufanya maamuzi kutokana na data hiyo, na kuingiliana tena na ulimwengu halisi kupitia viamilishi au maonyesho ya kuona.
 
-Katika somo hili, utajifunza zaidi kuhusu kubuni programu changamano za IoT, kuingiza vihisi vingi, huduma nyingi za wingu za kuchambua na kuhifadhi data, na kuonyesha majibu kupitia aktueta. Utajifunza jinsi ya kubuni mfano wa mfumo wa kudhibiti ubora wa matunda, ikiwa ni pamoja na kutumia vihisi vya ukaribu kuchochea programu ya IoT, na jinsi usanifu wa mfano huu unavyoweza kuwa.
+Katika somo hili utajifunza zaidi kuhusu kubuni usanifu wa programu changamano za IoT, kwa kujumuisha vihisi vingi na huduma nyingi za wingu za kuchanganua na kuhifadhi data, na kuonyesha majibu kupitia kiamilishi. Utajifunza jinsi ya kubuni mfano wa mfumo wa kudhibiti ubora wa matunda, ikijumuisha kutumia vihisi vya ukaribu kuanzisha programu ya IoT na jinsi usanifu wa mfano huu utakavyokuwa.
 
-Katika somo hili tutashughulikia:
+Katika somo hili tutajadili:
 
-* [Kubuni programu changamano za IoT](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Kubuni mfumo wa kudhibiti ubora wa matunda](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Kuchochea ukaguzi wa ubora wa matunda kutoka kwa kihisi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Data inayotumika kwa kigunduzi cha ubora wa matunda](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Kutumia vifaa vya watengenezaji kuiga vifaa vingi vya IoT](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Kuhamia kwenye uzalishaji](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Kubuni usanifu wa programu changamano za IoT](#architect-complex-iot-applications)
+* [Kubuni mfumo wa kudhibiti ubora wa matunda](#design-a-fruit-quality-control-system)
+* [Kuanzisha ukaguzi wa ubora wa matunda kwa kutumia kihisi](#trigger-fruit-quality-checking-from-a-sensor)
+* [Data inayotumiwa na kigunduzi cha ubora wa matunda](#data-used-for-a-fruit-quality-detector)
+* [Kutumia vifaa vya wasanidi programu kuiga vifaa vingi vya IoT](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Kuelekea uzalishaji](#moving-to-production)
 
-> 🗑 Hili ni somo la mwisho katika mradi huu, kwa hivyo baada ya kukamilisha somo hili na kazi, usisahau kusafisha huduma zako za wingu. Utahitaji huduma hizo kukamilisha kazi, kwa hivyo hakikisha unakamilisha hiyo kwanza.
+> 🗑 Hili ndilo somo la mwisho katika mradi huu, kwa hivyo baada ya kukamilisha somo hili na kazi, usisahau kusafisha huduma zako za wingu. Utahitaji huduma hizo ili kukamilisha kazi, kwa hivyo hakikisha umeikamilisha kwanza.
 >
-> Rejelea [mwongozo wa kusafisha mradi wako](../../../clean-up.md) ikiwa ni lazima kwa maelekezo ya jinsi ya kufanya hivyo.
+> Rejelea [mwongozo wa kusafisha mradi wako](../../../clean-up.md) ikiwa unahitaji maelekezo ya jinsi ya kufanya hivi.
 
-## Kubuni Programu Changamano za IoT
+## Kubuni usanifu wa programu changamano za IoT
 
-Programu za IoT zinaundwa na vipengele vingi. Hii inajumuisha vitu mbalimbali, na huduma mbalimbali za mtandao.
+Programu za IoT zinaundwa na vipengele vingi. Hivi vinajumuisha vitu mbalimbali na huduma mbalimbali za intaneti.
 
-Programu za IoT zinaweza kuelezewa kama *vitu* (vifaa) vinavyotuma data inayozalisha *ufahamu*. Huu *ufahamu* huzalisha *vitendo* vya kuboresha biashara au mchakato. Mfano ni injini (kitu) inayotuma data ya joto. Data hii hutumika kutathmini kama injini inafanya kazi kama inavyotarajiwa (ufahamu). Ufahamu hutumika kipaumbele kupanga ratiba ya matengenezo ya injini (kitendo).
+Programu za IoT zinaweza kuelezwa kama *vitu* (vifaa) vinavyotuma data inayozalisha *maarifa*. Maarifa haya *maarifa* huzalisha *hatua* za kuboresha biashara au mchakato. Kwa mfano, injini (kitu hicho) hutuma data ya halijoto. Data hii hutumiwa kutathmini ikiwa injini inafanya kazi inavyotarajiwa (maarifa). Maarifa haya hutumiwa kupanga kwa makini ratiba ya matengenezo ya injini (hatua).
 
-* Vitu tofauti hukusanya vipande tofauti vya data.
-* Huduma za IoT hutoa ufahamu juu ya data hiyo, wakati mwingine zikiiongezea data kutoka vyanzo vya ziada.
-* Ufahamu huu husababisha vitendo, ikiwa ni pamoja na kudhibiti aktueta kwenye vifaa, au kuonyesha data.
+* Vitu mbalimbali hukusanya aina mbalimbali za data.
+* Huduma za IoT hupata maarifa kutokana na data hiyo, na wakati mwingine huiboresha kwa kuongeza data kutoka vyanzo vingine.
+* Maarifa haya huongoza hatua, ikiwemo kudhibiti viamilishi katika vifaa au kuonyesha data kwa njia ya kuona.
 
-### Usanifu wa Marejeleo wa IoT
+### Usanifu rejea wa IoT
 
-![Usanifu wa marejeleo wa IoT](../../../../../translated_images/sw/iot-reference-architecture.2278b98b55c6d4e8.webp)
+![Usanifu rejea wa IoT](../../../../../translated_images/sw/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-Mchoro hapo juu unaonyesha usanifu wa marejeleo wa IoT.
+Mchoro ulio hapo juu unaonyesha usanifu rejea wa IoT.
 
-> 🎓 *Usanifu wa marejeleo* ni mfano wa usanifu unaoweza kutumia kama rejeleo unapobuni mifumo mipya. Katika kesi hii, ikiwa unajenga mfumo mpya wa IoT unaweza kufuata usanifu wa marejeleo, ukibadilisha vifaa na huduma zako inapofaa.
+> 🎓 Usanifu *rejea* ni mfano wa usanifu unaoweza kuutumia kama marejeo unapobuni mifumo mipya. Katika hali hii, ikiwa unaunda mfumo mpya wa IoT, unaweza kufuata usanifu rejea na kubadilisha vifaa na huduma zake kwa vyako inapofaa.
 
-* **Vitu** ni vifaa vinavyokusanya data kutoka kwa vihisi, labda vikishirikiana na huduma za ukingo kutafsiri data hiyo, kama vile vichanganuzi vya picha kutafsiri data ya picha. Data kutoka kwa vifaa hutumwa kwa huduma ya IoT.
-* **Ufahamu** hutoka kwa programu zisizo na seva, au kutoka kwa uchambuzi unaofanywa kwenye data iliyohifadhiwa.
-* **Vitendo** vinaweza kuwa amri zinazotumwa kwa vifaa, au vielelezo vya data vinavyoruhusu binadamu kufanya maamuzi.
+* **Vitu** ni vifaa vinavyokusanya data kutoka kwa vihisi, na huenda vikashirikiana na huduma za ukingo kutafsiri data hiyo, kama vile viainishaji picha vinavyotafsiri data ya picha. Data kutoka kwenye vifaa hutumwa kwa huduma ya IoT.
+* **Maarifa** hutokana na programu zisizo na seva au uchanganuzi unaofanywa kwa data iliyohifadhiwa.
+* **Hatua** zinaweza kuwa amri zinazotumwa kwa vifaa au uonyeshaji wa data unaowawezesha watu kufanya maamuzi.
 
-![Usanifu wa marejeleo wa IoT](../../../../../translated_images/sw/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Usanifu rejea wa IoT](../../../../../translated_images/sw/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Mchoro hapo juu unaonyesha baadhi ya vipengele na huduma zilizoshughulikiwa hadi sasa katika masomo haya na jinsi zinavyounganishwa katika usanifu wa marejeleo wa IoT.
+Mchoro ulio hapo juu unaonyesha baadhi ya vipengele na huduma zilizojadiliwa katika masomo haya kufikia sasa, na jinsi zinavyounganishwa katika usanifu rejea wa IoT.
 
-* **Vitu** - umeandika msimbo wa kifaa kukusanya data kutoka kwa vihisi, na kuchanganua picha kwa kutumia Custom Vision inayofanya kazi wingu na kwenye kifaa cha ukingo. Data hii ilitumwa kwa IoT Hub.
-* **Ufahamu** - umetumia Azure Functions kujibu ujumbe uliotumwa kwa IoT Hub, na kuhifadhi data kwa uchambuzi wa baadaye katika Azure Storage.
-* **Vitendo** - umedhibiti aktueta kulingana na maamuzi yaliyofanywa kwenye wingu na amri zilizotumwa kwa vifaa, na umeonyesha data kwa kutumia Azure Maps.
+* **Vitu** - umeandika msimbo wa kifaa ili kukusanya data kutoka kwa vihisi na kuchanganua picha kwa kutumia Custom Vision inayoendeshwa kwenye wingu na kwenye kifaa cha ukingo. Data hii ilitumwa kwa IoT Hub.
+* **Maarifa** - umetumia Azure Functions kujibu ujumbe uliotumwa kwa IoT Hub, na kuhifadhi data kwa ajili ya uchanganuzi wa baadaye katika Azure Storage.
+* **Hatua** - umedhibiti viamilishi kulingana na maamuzi yaliyofanywa kwenye wingu na amri zilizotumwa kwa vifaa, na umeonyesha data kwa kutumia Azure Maps.
 
-✅ Fikiria kuhusu vifaa vingine vya IoT ulivyotumia, kama vile vifaa vya nyumbani vya kisasa. Ni vitu gani, ufahamu gani, na vitendo gani vinahusika katika kifaa hicho na programu yake?
 
-Mfumo huu unaweza kupanuliwa kuwa mkubwa au mdogo kadri unavyohitaji, kwa kuongeza vifaa zaidi na huduma zaidi.
+✅ Fikiria kuhusu vifaa vingine vya IoT ulivyotumia, kama vile vifaa mahiri vya nyumbani. Ni vitu, maarifa na hatua gani vinavyohusika katika kifaa hicho na programu yake?
 
-### Data na Usalama
+Muundo huu unaweza kupanuliwa kwa ukubwa wowote unaohitaji, kwa kuongeza vifaa na huduma zaidi.
 
-Unapobainisha usanifu wa mfumo wako, unahitaji kuzingatia mara kwa mara data na usalama.
+### Data na usalama
 
-* Je, kifaa chako kinatuma na kupokea data gani?
-* Data hiyo inapaswa kulindwa na kuhifadhiwa vipi?
+Unapobainisha usanifu wa mfumo wako, unahitaji kuzingatia data na usalama kila wakati.
+
+* Kifaa chako hutuma na kupokea data gani?
+* Data hiyo inapaswa kulindwa na kuhifadhiwa salama vipi?
 * Ufikiaji wa kifaa na huduma ya wingu unapaswa kudhibitiwa vipi?
 
-✅ Fikiria kuhusu usalama wa data wa vifaa vyovyote vya IoT unavyomiliki. Ni kiasi gani cha data hiyo ni ya kibinafsi na inapaswa kubaki faragha, wakati wa kusafirishwa au inapohifadhiwa? Ni data gani haipaswi kuhifadhiwa?
+✅ Fikiria kuhusu usalama wa data ya vifaa vyovyote vya IoT ulivyonavyo. Ni kiasi gani cha data hiyo ni cha kibinafsi na kinapaswa kuwa siri, iwe kinapotumwa au kinapohifadhiwa? Ni data gani ambayo haipaswi kuhifadhiwa?
 
-## Kubuni Mfumo wa Kudhibiti Ubora wa Matunda
+## Kubuni mfumo wa kudhibiti ubora wa matunda
 
-Sasa hebu tuchukue wazo hili la vitu, ufahamu, na vitendo na tulitumie kwa kigunduzi chetu cha ubora wa matunda kubuni programu kubwa ya mwisho hadi mwisho.
+Sasa tuchukue wazo hili la vitu, maarifa na hatua, tulitumie kwa kigunduzi chetu cha ubora wa matunda na tubuni programu kubwa ya kuanzia mwanzo hadi mwisho.
 
-Fikiria umepewa kazi ya kujenga kigunduzi cha ubora wa matunda kitakachotumika katika kiwanda cha usindikaji. Matunda husafiri kwenye mfumo wa mkanda wa kusafirisha ambapo kwa sasa wafanyakazi hutumia muda kukagua matunda kwa mkono na kuondoa matunda yasiyoiva yanapowasili. Ili kupunguza gharama, mmiliki wa kiwanda anataka mfumo wa kiotomatiki.
+Fikiria kuwa umepewa jukumu la kujenga kigunduzi cha ubora wa matunda kitakachotumiwa katika kiwanda cha kusindika mazao. Matunda husafirishwa kwenye mfumo wa mkanda wa kusafirisha, ambapo kwa sasa wafanyakazi hutumia muda kuyakagua kwa mkono na kuondoa matunda yoyote ambayo hayajaiva yanapowasili. Ili kupunguza gharama, mmiliki wa kiwanda anataka mfumo wa kiotomatiki.
 
-✅ Moja ya mwelekeo unaoibuka na kuongezeka kwa IoT (na teknolojia kwa ujumla) ni kwamba kazi za mikono zinabadilishwa na mashine. Fanya utafiti: Ni kazi ngapi zinakadiriwa kupotea kwa sababu ya IoT? Ni kazi ngapi mpya zitaundwa kwa ajili ya kutengeneza vifaa vya IoT?
+✅ Mojawapo ya mielekeo inayoambatana na kuongezeka kwa matumizi ya IoT (na teknolojia kwa ujumla) ni kwamba kazi za mikono zinachukuliwa na mashine. Fanya utafiti: Inakadiriwa kuwa IoT itasababisha upotevu wa ajira ngapi? Ni ajira ngapi mpya zitaundwa kwa kujenga vifaa vya IoT?
 
-Unahitaji kujenga mfumo ambapo matunda hugunduliwa yanapowasili kwenye mkanda wa kusafirisha, kisha yanapigwa picha na kukaguliwa kwa kutumia mfano wa AI unaoendeshwa kwenye ukingo. Matokeo kisha hutumwa kwenye wingu kuhifadhiwa, na ikiwa matunda hayajaiva, taarifa hutolewa ili matunda yasiyoiva yaondolewe.
+Unahitaji kujenga mfumo unaotambua matunda yanapowasili kwenye mkanda wa kusafirisha, kisha kuyapiga picha na kuyakagua kwa kutumia modeli ya AI inayoendeshwa kwenye ukingo. Matokeo hutumwa kwenye wingu ili yahifadhiwe, na ikiwa tunda halijaiva, arifa hutolewa ili liweze kuondolewa.
 
 |   |   |
 | - | - |
-| **Vitu** | Kigunduzi cha matunda yanayowasili kwenye mkanda wa kusafirisha<br>Kamera ya kupiga picha na kuainisha matunda<br>Kifaa cha ukingo kinachoendesha kigunduzi<br>Kifaa cha kutoa taarifa ya matunda yasiyoiva |
-| **Ufahamu** | Kuamua kukagua ukomavu wa matunda<br>Kuhifadhi matokeo ya uainishaji wa ukomavu<br>Kubaini kama kuna haja ya kutoa taarifa kuhusu matunda yasiyoiva |
-| **Vitendo** | Kutuma amri kwa kifaa kupiga picha ya matunda na kuyakagua kwa kigunduzi cha picha<br>Kutuma amri kwa kifaa kutoa taarifa kwamba matunda hayajaiva |
+| **Vitu** | Kigunduzi cha matunda yanayowasili kwenye mkanda wa kusafirisha<br>Kamera ya kupiga picha za matunda na kuyaainisha<br>Kifaa cha ukingo kinachoendesha kiainishaji<br>Kifaa cha kutoa arifa kuhusu matunda ambayo hayajaiva |
+| **Maarifa** | Kuamua kukagua kiwango cha kuiva kwa tunda<br>Kuhifadhi matokeo ya uainishaji wa kiwango cha kuiva<br>Kuamua kama kuna haja ya kutoa arifa kuhusu matunda ambayo hayajaiva |
+| **Hatua** | Kutuma amri kwa kifaa ili kipige picha ya tunda na kulikagua kwa kutumia kiainishaji picha<br>Kutuma amri kwa kifaa ili kitoe arifa kwamba tunda halijaiva |
 
-### Kutengeneza Mfano wa Programu Yako
+### Kutengeneza mfano wa programu yako
 
-![Usanifu wa marejeleo wa IoT kwa ukaguzi wa ubora wa matunda](../../../../../translated_images/sw/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
+![Usanifu rejea wa IoT wa kukagua ubora wa matunda](../../../../../translated_images/sw/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-Mchoro hapo juu unaonyesha usanifu wa marejeleo kwa programu hii ya mfano.
+Mchoro ulio hapo juu unaonyesha usanifu rejea wa mfano huu wa programu.
 
-* Kifaa cha IoT chenye kihisi cha ukaribu hugundua kuwasili kwa matunda. Hii hutuma ujumbe kwenye wingu kusema matunda yamegunduliwa.
-* Programu isiyo na seva kwenye wingu hutuma amri kwa kifaa kingine kupiga picha na kuainisha picha hiyo.
-* Kifaa cha IoT chenye kamera hupiga picha na kuituma kwa kigunduzi cha picha kinachoendeshwa kwenye ukingo. Matokeo kisha hutumwa kwenye wingu.
-* Programu isiyo na seva kwenye wingu huhifadhi taarifa hii kwa uchambuzi wa baadaye ili kuona asilimia ya matunda yasiyoiva. Ikiwa matunda hayajaiva, hutuma amri kwa kifaa kingine cha IoT kutoa taarifa kwa wafanyakazi wa kiwanda kupitia LED.
+* Kifaa cha IoT chenye kihisi cha ukaribu hutambua kuwasili kwa tunda. Kifaa hiki hutuma ujumbe kwenye wingu kuarifu kwamba tunda limetambuliwa.
+* Programu isiyo na seva kwenye wingu hutuma amri kwa kifaa kingine ili kipige picha na kuainisha picha hiyo.
+* Kifaa cha IoT chenye kamera hupiga picha na kuituma kwa kiainishaji picha kinachoendeshwa kwenye ukingo. Kisha matokeo hutumwa kwenye wingu.
+* Programu isiyo na seva kwenye wingu huhifadhi maelezo haya ili yachanganuliwe baadaye na kubaini asilimia ya matunda ambayo hayajaiva. Ikiwa tunda halijaiva, hutuma amri kwa kifaa kingine cha IoT ili kitoe arifa kwa wafanyakazi wa kiwanda kupitia LED.
 
-> 💁 Programu hii yote ya IoT inaweza kutekelezwa kama kifaa kimoja, chenye mantiki yote ya kuanzisha uainishaji wa picha na kudhibiti LED iliyojengwa ndani. Inaweza kutumia IoT Hub tu kufuatilia idadi ya matunda yasiyoiva yaliyogunduliwa na kusanidi kifaa. Katika somo hili, imepanuliwa kuonyesha dhana za programu kubwa za IoT.
+> 💁 Programu hii yote ya IoT inaweza kutekelezwa kwenye kifaa kimoja, huku mantiki yote ya kuanzisha uainishaji wa picha na kudhibiti LED ikiwa ndani yake. Inaweza kutumia IoT Hub kufuatilia tu idadi ya matunda ambayo hayajaiva yaliyotambuliwa na kusanidi kifaa. Katika somo hili, programu imepanuliwa ili kuonyesha dhana za programu kubwa za IoT.
 
-Kwa mfano, utatekeleza yote haya kwenye kifaa kimoja. Ikiwa unatumia kidhibiti mdogo, basi utatumia kifaa tofauti cha ukingo kuendesha kigunduzi cha picha. Tayari umejifunza vitu vingi utakavyohitaji ili kuweza kujenga hii.
+Kwa mfano huu, utatekeleza yote haya kwenye kifaa kimoja. Ikiwa unatumia kidhibiti kidogo, utatumia kifaa tofauti cha ukingo kuendesha kiainishaji picha. Tayari umejifunza mambo mengi utakayohitaji ili uweze kujenga mfumo huu.
 
-## Kuchochea Ukaguzi wa Ubora wa Matunda Kutoka kwa Kihisi
+## Kuanzisha ukaguzi wa ubora wa matunda kwa kutumia kihisi
 
-Kifaa cha IoT kinahitaji aina fulani ya kichocheo kuonyesha wakati matunda yako tayari kuainishwa. Kichocheo kimoja kwa hili litakuwa kupima wakati matunda yako katika eneo sahihi kwenye mkanda wa kusafirisha kwa kupima umbali hadi kwenye kihisi.
+Kifaa cha IoT kinahitaji aina fulani ya kichochezi kinachoonyesha wakati matunda yako tayari kuainishwa. Njia mojawapo ya kuchochea hili ni kupima wakati tunda liko mahali panapofaa kwenye mkanda wa kusafirisha, kwa kupima umbali wake kutoka kwenye kihisi.
 
-![Vihisi vya ukaribu hutuma miale ya leza kwa vitu kama ndizi na kupima muda wa miale kurudi](../../../../../translated_images/sw/proximity-sensor.f5cd752c77fb62fe.webp)
+![Vihisi vya ukaribu hutuma miale ya leza kuelekea vitu kama ndizi na kupima muda unaochukua hadi mwale urudishwe](../../../../../translated_images/sw/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Vihisi vya ukaribu vinaweza kutumika kupima umbali kutoka kwa kihisi hadi kwenye kitu. Kwa kawaida hutuma miale ya mionzi ya sumakuumeme kama vile miale ya leza au mwanga wa infraredi, kisha kugundua mionzi hiyo ikirudi kutoka kwenye kitu. Muda kati ya miale ya leza kutumwa na ishara kurudi unaweza kutumika kuhesabu umbali hadi kwenye kihisi.
+Vihisi vya ukaribu vinaweza kutumika kupima umbali kutoka kwenye kihisi hadi kwenye kitu. Kwa kawaida hutuma mwale wa mionzi ya sumakuumeme kama vile mwale wa leza au mwanga wa infraredi, kisha hutambua mionzi inayoakisiwa kutoka kwenye kitu. Muda kati ya kutumwa kwa mwale wa leza na kurudi kwa ishara unaweza kutumiwa kukokotoa umbali kutoka kwenye kihisi.
 
-> 💁 Huenda umewahi kutumia vihisi vya ukaribu bila hata kujua. Simu nyingi za mkononi huzima skrini unapoiweka sikioni ili kuzuia kugusa kwa bahati mbaya na sikio lako, na hii hufanya kazi kwa kutumia kihisi cha ukaribu, kugundua kitu kilicho karibu na skrini wakati wa simu na kuzima uwezo wa kugusa hadi simu iwe umbali fulani.
+> 💁 Huenda umetumia vihisi vya ukaribu bila hata kujua. Simu nyingi mahiri huzima skrini unapoiweka karibu na sikio ili kukuzuia kukatisha simu kimakosa kwa sikio lako. Hili hufanywa kwa kutumia kihisi cha ukaribu, kinachotambua kitu kilicho karibu na skrini wakati wa simu na kuzima uwezo wa kugusa hadi simu iwe umbali fulani.
 
-### Kazi - Kuchochea Utambuzi wa Ubora wa Matunda Kutoka kwa Kihisi cha Umbali
+### Kazi - anzisha utambuzi wa ubora wa matunda kwa kutumia kihisi cha umbali
 
-Fanya kazi kupitia mwongozo husika kutumia kihisi cha ukaribu kugundua kitu kwa kutumia kifaa chako cha IoT:
+Fuata mwongozo husika ili kutumia kihisi cha ukaribu kutambua kitu kwa kutumia kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-proximity.md)
 * [Kompyuta ya bodi moja - Raspberry Pi](pi-proximity.md)
-* [Kompyuta ya bodi moja - Kifaa cha kawaida](virtual-device-proximity.md)
+* [Kompyuta ya bodi moja - kifaa pepe](virtual-device-proximity.md)
 
-## Data Inayotumika kwa Kigunduzi cha Ubora wa Matunda
+## Data inayotumiwa na kigunduzi cha ubora wa matunda
 
-Mfano wa kigunduzi cha matunda una vipengele vingi vinavyowasiliana.
+Kigunduzi cha mfano cha matunda kina vipengele vingi vinavyowasiliana.
 
 ![Vipengele vinavyowasiliana](../../../../../translated_images/sw/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Kihisi cha ukaribu kinachopima umbali hadi kwenye tunda na kutuma hii kwa IoT Hub
-* Amri ya kudhibiti kamera inayotoka kwa IoT Hub kwenda kwenye kifaa cha kamera
+* Kihisi cha ukaribu kinachopima umbali hadi kwenye tunda na kutuma kipimo hicho kwa IoT Hub
+* Amri ya kudhibiti kamera inayotoka IoT Hub kwenda kwenye kifaa cha kamera
 * Matokeo ya uainishaji wa picha yanayotumwa kwa IoT Hub
-* Amri ya kudhibiti LED kutoa taarifa wakati matunda hayajaiva inayotumwa kutoka kwa IoT Hub kwenda kwenye kifaa chenye LED
+* Amri ya kudhibiti LED ili kutoa arifa tunda lisipoiva, inayotumwa kutoka IoT Hub kwenda kwenye kifaa chenye LED
 
 Ni vyema kufafanua muundo wa ujumbe huu mapema, kabla ya kujenga programu.
 
-> 💁 Karibu kila msanidi programu mwenye uzoefu amewahi wakati fulani katika kazi yake kutumia saa, siku au hata wiki kufuatilia hitilafu zilizotokana na tofauti katika data inayotumwa ikilinganishwa na kile kinachotarajiwa.
+> 💁 Takriban kila msanidi programu mwenye uzoefu ametumia saa, siku au hata wiki katika kipindi fulani cha kazi yake kufuatilia hitilafu zinazosababishwa na tofauti kati ya data inayotumwa na data inayotarajiwa.
 
-Kwa mfano - ikiwa unatumia data ya joto, ungefafanuaje JSON? Unaweza kuwa na uwanja unaoitwa `temperature`, au unaweza kutumia kifupi cha kawaida `temp`.
+Kwa mfano - ikiwa unatuma maelezo ya halijoto, ungefafanuaje JSON? Unaweza kuwa na sehemu inayoitwa `temperature`, au utumie kifupisho cha kawaida `temp`.
 
 ```json
 {
@@ -151,74 +152,78 @@ ikilinganishwa na:
 }
 ```
 
-Pia unapaswa kuzingatia vitengo - je, joto liko katika °C au °F? Ikiwa unapima joto kwa kutumia kifaa cha mtumiaji na wanabadilisha vitengo vya kuonyesha, unahitaji kuhakikisha vitengo vinavyotumwa kwenye wingu vinabaki thabiti.
+Pia unapaswa kuzingatia vipimo - je, halijoto imeonyeshwa kwa °C au °F? Ikiwa unapima halijoto kwa kutumia kifaa cha matumizi ya kawaida na mtumiaji akabadilisha vipimo vinavyoonyeshwa, unahitaji kuhakikisha kuwa vipimo vinavyotumwa kwenye wingu vinabaki vilevile.
 
-✅ Fanya utafiti: Jinsi gani matatizo ya vitengo yalisababisha ajali ya $125 milioni ya Mars Climate Orbiter?
+✅ Fanya utafiti: Matatizo ya vipimo yalisababishaje $125 million Mars Climate Orbiter kuanguka?
 
-Fikiria kuhusu data inayotumwa kwa kigunduzi cha ubora wa matunda. Ungefafanuaje kila ujumbe? Ungechanganua data wapi na kufanya maamuzi kuhusu data gani ya kutuma?
+Fikiria kuhusu data inayotumwa kwa ajili ya kigunduzi cha ubora wa matunda. Utafafanuaje kila ujumbe? Utachanganua data wapi na kufanya maamuzi kuhusu data ya kutuma?
 
-Kwa mfano - kuchochea uainishaji wa picha kwa kutumia kihisi cha ukaribu. Kifaa cha IoT hupima umbali, lakini uamuzi unafanywa wapi? Je, kifaa kinaamua kwamba tunda liko karibu vya kutosha na kutuma ujumbe kuambia IoT Hub kuchochea uainishaji? Au kinatuma vipimo vya ukaribu na kuacha IoT Hub kuamua?
+Kwa mfano - kuanzisha uainishaji wa picha kwa kutumia kihisi cha ukaribu. Kifaa cha IoT hupima umbali, lakini uamuzi hufanywa wapi? Je, kifaa huamua kwamba tunda liko karibu vya kutosha na kutuma ujumbe kuiambia IoT Hub ianzishe uainishaji? Au hutuma vipimo vya ukaribu na kuiacha IoT Hub iamue?
 
-Jibu la maswali kama haya ni - inategemea. Kila kesi ya matumizi ni tofauti, ndiyo sababu kama msanidi programu wa IoT unahitaji kuelewa mfumo unaojenga, jinsi unavyotumika, na data inayogunduliwa.
+Jibu la maswali kama haya ni - inategemea. Kila matumizi ni tofauti, ndiyo maana ukiwa msanidi programu wa IoT unahitaji kuelewa mfumo unaoujenga, jinsi unavyotumiwa na data inayotambuliwa.
 
 * Ikiwa uamuzi unafanywa na IoT Hub, unahitaji kutuma vipimo vingi vya umbali.
-* Ukitumwa ujumbe mwingi, huongeza gharama ya IoT Hub, na kiasi cha data kinachotumika na vifaa vyako vya IoT (hasa katika kiwanda chenye vifaa mamilioni). Pia inaweza kupunguza kasi ya kifaa chako.
-* Ikiwa unafanya uamuzi kwenye kifaa, utahitaji kutoa njia ya kusanidi kifaa ili kurekebisha mashine.
+* Ukituma ujumbe mwingi sana, gharama ya IoT Hub na kiasi cha kipimo data kinachohitajika na vifaa vyako vya IoT vitaongezeka (hasa katika kiwanda chenye vifaa milioni). Pia inaweza kupunguza kasi ya kifaa chako.
+* Ukifanya uamuzi kwenye kifaa, utahitaji kutoa njia ya kusanidi kifaa ili kurekebisha mashine kwa usahihi.
 
-## Kutumia Vifaa vya Watengenezaji Kuiga Vifaa Vingi vya IoT
+## Kutumia vifaa vya wasanidi programu kuiga vifaa vingi vya IoT
 
-Ili kujenga mfano wako, utahitaji kifaa chako cha IoT kitende kama vifaa vingi, kikituma telemetri na kujibu amri.
+Ili kujenga mfano wako, utahitaji kifaa chako cha ukuzaji cha IoT kifanye kazi kama vifaa vingi, kikituma data ya telemetry na kujibu amri.
 
-### Kuiga Vifaa Vingi vya IoT kwenye Raspberry Pi au Vifaa vya Kawaida vya IoT
+### Kuiga vifaa vingi vya IoT kwenye Raspberry Pi au maunzi pepe ya IoT
 
-Unapotumia kompyuta ya bodi moja kama Raspberry Pi, unaweza kuendesha programu nyingi kwa wakati mmoja. Hii inamaanisha unaweza kuiga vifaa vingi vya IoT kwa kuunda programu nyingi, moja kwa kila 'kifaa cha IoT'. Kwa mfano, unaweza kutekeleza kila kifaa kama faili tofauti ya Python na kuziendesha kwenye vikao tofauti vya terminal.
-> 💁 Fahamu kuwa vifaa vingine havitafanya kazi ikiwa vinatumiwa na programu nyingi zinazoendesha kwa wakati mmoja.
-### Kusimulia vifaa vingi kwenye microcontroller
+Unapotumia kompyuta ya bodi moja kama Raspberry Pi, unaweza kuendesha programu nyingi kwa wakati mmoja. Hii inamaanisha unaweza kuiga vifaa vingi vya IoT kwa kuunda programu nyingi, moja kwa kila 'kifaa cha IoT'. Kwa mfano, unaweza kutekeleza kila kifaa kama faili tofauti ya Python na kuziendesha katika vipindi tofauti vya terminal.
 
-Microcontrollers ni changamani zaidi kusimulia vifaa vingi. Tofauti na kompyuta za bodi moja, huwezi kuendesha programu nyingi kwa wakati mmoja; unahitaji kujumuisha mantiki yote ya vifaa tofauti vya IoT katika programu moja.
+> 💁 Kumbuka kwamba baadhi ya maunzi hayatafanya kazi yakitumiwa na programu nyingi zinazoendeshwa kwa wakati mmoja.
 
-Baadhi ya mapendekezo ya kufanya mchakato huu kuwa rahisi ni:
+### Kuiga vifaa vingi kwenye kidhibiti kidogo
 
-* Unda darasa moja au zaidi kwa kila kifaa cha IoT - kwa mfano, madarasa yanayoitwa `DistanceSensor`, `ClassifierCamera`, `LEDController`. Kila moja linaweza kuwa na mbinu zake za `setup` na `loop` zinazoitwa na kazi kuu za `setup` na `loop`.
-* Shughulikia amri katika sehemu moja, na uzielekeze kwenye darasa la kifaa husika inapohitajika.
-* Katika kazi kuu ya `loop`, utahitaji kuzingatia muda wa kila kifaa tofauti. Kwa mfano, ikiwa una darasa moja la kifaa linalohitaji kuchakata kila sekunde 10, na lingine linalohitaji kuchakata kila sekunde 1, basi katika kazi kuu ya `loop` tumia kuchelewesha kwa sekunde 1. Kila mwito wa `loop` husababisha msimbo husika kwa kifaa kinachohitaji kuchakata kila sekunde, na tumia kaunta kuhesabu kila mwito wa `loop`, ukichakata kifaa kingine wakati kaunta inafikia 10 (na kuanzisha upya kaunta baada ya hapo).
+Ni changamano zaidi kuiga vifaa vingi kwa kutumia vidhibiti vidogo. Tofauti na kompyuta za bodi moja, huwezi kuendesha programu nyingi kwa wakati mmoja; unapaswa kujumuisha mantiki yote ya vifaa tofauti vya IoT katika programu moja.
+
+Baadhi ya mapendekezo ya kurahisisha mchakato huu ni:
+
+* Unda klasi moja au zaidi kwa kila kifaa cha IoT — kwa mfano, klasi zinazoitwa `DistanceSensor`, `ClassifierCamera`, `LEDController`. Kila moja inaweza kuwa na `setup` na `loop` mbinu zinazoitwa na `setup` kuu na `loop` vitendaji.
+* Shughulikia amri mahali pamoja, kisha zielekeze kwenye klasi husika ya kifaa inapohitajika.
+* Katika `loop` kitendaji, utahitaji kuzingatia muda wa kila kifaa tofauti. Kwa mfano, ikiwa una klasi moja ya kifaa inayohitaji kuchakata kila sekunde 10, na nyingine inayohitaji kuchakata kila sekunde 1, basi katika `loop` kitendaji tumia muda wa kusubiri wa sekunde 1. Kila `loop` mwito huanzisha msimbo husika kwa kifaa kinachohitaji kuchakata kila sekunde, na utumie kihesabu kuhesabu kila mzunguko, kisha uchakate kifaa kingine kihesabu kinapofikia 10 (na baada ya hapo uweke upya kihesabu).
 
 ## Kuhamia kwenye uzalishaji
 
-Mfano wa awali utakuwa msingi wa mfumo wa mwisho wa uzalishaji. Baadhi ya tofauti unazoweza kuona unapohamia kwenye uzalishaji ni:
+Mfano huo utakuwa msingi wa mfumo wa mwisho wa uzalishaji. Baadhi ya tofauti utakazokutana nazo unapohamia kwenye uzalishaji ni:
 
-* Vipengele vilivyoboreshwa - kutumia vifaa vilivyoundwa kustahimili kelele, joto, mtetemo, na msongo wa kiwanda.
-* Kutumia mawasiliano ya ndani - baadhi ya vipengele vitawasiliana moja kwa moja, kuepuka kuruka hadi kwenye wingu, na kutuma data kwenye wingu tu kwa ajili ya kuhifadhi. Jinsi hii inavyofanyika inategemea usanidi wa kiwanda, iwe kwa mawasiliano ya moja kwa moja, au kwa kuendesha sehemu ya huduma ya IoT kwenye ukingo kwa kutumia kifaa cha lango.
-* Chaguo za usanidi - kila kiwanda na matumizi ni tofauti, kwa hivyo vifaa vitahitaji kuwa vinaweza kusanidiwa. Kwa mfano, kihisi cha ukaribu kinaweza kuhitaji kugundua matunda tofauti kwa umbali tofauti. Badala ya kuweka umbali wa kuchochea uainishaji moja kwa moja kwenye msimbo, ungependa hii iweze kusanidiwa kupitia wingu, kwa mfano kwa kutumia device twin.
-* Kuondoa matunda kiotomatiki - badala ya LED kuashiria kwamba tunda halijakomaa, vifaa vya kiotomatiki vingeyaondoa.
+* Vipengele imara — kutumia maunzi yaliyoundwa kustahimili kelele, joto, mtetemo na mikazo ya kiwanda.
+* Kutumia mawasiliano ya ndani — baadhi ya vipengele vitawasiliana moja kwa moja, hivyo kuepuka kupitia wingu na kutuma data kwenye wingu kwa ajili ya kuhifadhi pekee. Jinsi jambo hili linavyofanyika hutegemea usanidi wa kiwanda; mawasiliano yanaweza kuwa ya moja kwa moja, au sehemu ya huduma ya IoT ikaendeshwa kwenye ukingo wa mtandao kwa kutumia kifaa cha lango.
+* Chaguo za usanidi — kila kiwanda na matumizi yake ni tofauti, kwa hiyo maunzi yanahitaji kusanidiwa. Kwa mfano, kihisi cha ukaribu kinaweza kuhitaji kutambua matunda tofauti katika umbali tofauti. Badala ya kuweka umbali wa kuanzisha uainishaji moja kwa moja kwenye msimbo, ungependa uweze kusanidiwa kupitia wingu, kwa mfano kwa kutumia pacha ya kifaa
+* Uondoaji wa matunda kiotomatiki — badala ya LED kutoa arifa kwamba tunda halijaiva, vifaa vya kiotomatiki vitaliondoa.
 
-✅ Fanya utafiti: Ni kwa njia gani nyingine vifaa vya uzalishaji vinatofautiana na vifaa vya watengenezaji?
+✅ Fanya utafiti: Vifaa vya uzalishaji vinatofautianaje na vifaa vya wasanidi programu kwa njia nyingine?
 
 ---
 
 ## 🚀 Changamoto
 
-Katika somo hili umejifunza baadhi ya dhana unazohitaji kujua kuhusu jinsi ya kubuni mfumo wa IoT. Kumbuka miradi ya awali. Je, inafaa vipi kwenye usanifu wa marejeo ulioonyeshwa hapo juu?
+Katika somo hili umejifunza baadhi ya dhana unazohitaji kujua kuhusu jinsi ya kubuni usanifu wa mfumo wa IoT. Fikiria miradi iliyotangulia. Je, inalinganaje na usanifu wa marejeo ulioonyeshwa hapo juu?
 
-Chagua moja ya miradi ya awali na fikiria muundo wa suluhisho tata zaidi linalounganisha uwezo mbalimbali zaidi ya yale yaliyoshughulikiwa kwenye miradi. Chora usanifu na fikiria vifaa vyote na huduma unazohitaji.
+Chagua mojawapo ya miradi iliyofanywa kufikia sasa, kisha fikiria muundo wa suluhisho changamano zaidi linalounganisha uwezo mbalimbali zaidi ya yale yaliyojumuishwa kwenye miradi. Chora usanifu huo na ufikirie vifaa na huduma zote utakazohitaji.
 
-Kwa mfano - kifaa cha kufuatilia gari kinachochanganya GPS na vihisi vya kufuatilia mambo kama joto kwenye lori lenye friji, nyakati za kuwasha na kuzima injini, na utambulisho wa dereva. Ni vifaa gani vinahusika, huduma gani zinahusika, data gani inatumwa, na masuala gani ya usalama na faragha yanapaswa kuzingatiwa?
+Kwa mfano — kifaa cha kufuatilia magari kinachounganisha GPS na vihisi ili kufuatilia mambo kama vile halijoto ndani ya lori la friji, muda ambao injini huwasha na kuzima, na utambulisho wa dereva. Ni vifaa gani vinavyohusika, ni huduma gani zinazohusika, ni data gani inayotumwa, na ni mambo gani ya usalama na faragha yanayopaswa kuzingatiwa?
 
-## Jaribio baada ya somo
+## Jaribio la baada ya mhadhara
 
-[Jaribio baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
+[Jaribio la baada ya mhadhara](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
 ## Mapitio na Kujisomea
 
-* Soma zaidi kuhusu usanifu wa IoT kwenye [hati za usanifu wa marejeo ya Azure IoT kwenye Microsoft docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Soma zaidi kuhusu device twins kwenye [uelewa na matumizi ya device twins katika hati za IoT Hub kwenye Microsoft docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Soma kuhusu OPC-UA, itifaki ya mawasiliano ya mashine kwa mashine inayotumika katika otomatiki ya viwanda kwenye [ukurasa wa OPC-UA kwenye Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Soma zaidi kuhusu usanifu wa IoT katika [hati za usanifu wa marejeo wa Azure IoT kwenye Microsoft Docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Soma zaidi kuhusu mapacha wa vifaa katika [hati za kuelewa na kutumia mapacha wa vifaa katika IoT Hub kwenye Microsoft Docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Soma kuhusu OPC-UA, itifaki ya mawasiliano ya mashine kwa mashine inayotumiwa katika otomatiki za viwandani, kwenye [ukurasa wa OPC-UA kwenye Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
-## Kazi
+## Kazi ya kufanya
 
-[Jenga kifaa cha kugundua ubora wa matunda](assignment.md)
+[Tengeneza kigunduzi cha ubora wa matunda](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

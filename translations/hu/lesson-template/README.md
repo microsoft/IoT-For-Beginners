@@ -1,56 +1,58 @@
-# [Lecke Témája]
+# [Lesson Topic]
 
-![Videó beágyazása itt](../../../lesson-template/video-url)
+![Ágyazz be ide egy videót](../../../lesson-template/video-url)
 
-## [Előzetes kvíz](../../../lesson-template/quiz-url)
+## [Előadás előtti kvíz](../../../lesson-template/quiz-url)
 
-[Leírás arról, hogy mit fogunk tanulni]
+[Describe what we will learn]
 
 ### Bevezetés
 
-Ismertetés arról, hogy mit fogunk lefedni
+Írd le, mi kerül feldolgozásra
 
-> Jegyzetek
+> Megjegyzések
 
 ### Előfeltétel
 
-Milyen lépéseket kellett volna már elvégezni a lecke előtt?
+Milyen lépéseket kellett volna elvégezni a lecke előtt?
 
-### Felkészülés
+### Előkészület
 
-Előkészítő lépések a lecke megkezdéséhez
+A lecke megkezdéséhez szükséges előkészítő lépések
 
 ---
 
-[Lépjünk végig a tartalmon blokkokban]
+[Step through content in blocks]
 
-## [Téma 1]
+## [Topic 1]
 
 ### Feladat:
 
-Dolgozzatok együtt, hogy fokozatosan fejlesszétek a kódbázist, és építsétek meg a projektet közös kóddal:
+Dolgozzatok együtt a kódbázis fokozatos továbbfejlesztésén, hogy megosztott kóddal építsétek fel a projektet:
 
 ```html
 code blocks
 ```
 
-✅ Tudásellenőrzés - használd ki ezt a pillanatot, hogy nyitott kérdésekkel bővítsd a diákok ismereteit
+✅ Tudásellenőrzés – használd ezt a pillanatot arra, hogy nyitott kérdésekkel bővítsd a tanulók tudását
 
-## [Téma 2]
+## [Topic 2]
 
-## [Téma 3]
+## [Topic 3]
 
-🚀 Kihívás: Adj egy kihívást a diákoknak, hogy közösen dolgozzanak az órán a projekt fejlesztésén
+🚀 Kihívás: Adj meg egy kihívást, amelyen a tanulók együtt dolgozhatnak az órán a projekt továbbfejlesztéséért
 
-Opcionális: adj egy képernyőképet a befejezett lecke felhasználói felületéről, ha releváns
+Opcionális: adj hozzá képernyőképet a lecke elkészült felületéről, ha megfelelő
 
-## [Utólagos kvíz](../../../lesson-template/quiz-url)
+## [Előadás utáni kvíz](../../../lesson-template/quiz-url)
 
-## Áttekintés és Önálló Tanulás
+## Ismétlés és önálló tanulás
 
-**Feladat leadási határideje [HH/ÉÉ]**: [Feladat Neve](assignment.md)
+**Beadandó határideje [MM/YY]**: [Feladat neve](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

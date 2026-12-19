@@ -1,26 +1,26 @@
-# Weka Kipaswidi - Wio Terminal
+# Weka kipima muda - Wio Terminal
 
-Katika sehemu hii ya somo, utaita msimbo wako wa serverless ili kuelewa sauti, na kuweka kipaswidi kwenye Wio Terminal yako kulingana na matokeo.
+Katika sehemu hii ya somo, utaita msimbo wako usio na seva ili kuelewa matamshi, kisha utaweka kipima muda kwenye Wio Terminal yako kulingana na matokeo.
 
-## Weka Kipaswidi
+## Weka kipima muda
 
-Maandishi yanayorudi kutoka kwenye simu ya sauti hadi maandishi yanahitaji kutumwa kwa msimbo wako wa serverless ili kushughulikiwa na LUIS, na kurudisha idadi ya sekunde za kipaswidi. Idadi hii ya sekunde inaweza kutumika kuweka kipaswidi.
+Maandishi yanayorejeshwa na ombi la kubadilisha matamshi kuwa maandishi yanahitaji kutumwa kwa msimbo wako usio na seva ili yashughulikiwe na LUIS, ambayo itarejesha idadi ya sekunde za kipima muda. Idadi hii ya sekunde inaweza kutumiwa kuweka kipima muda.
 
-Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduino, kwa hivyo hakuna madarasa ya kawaida ya kipaswidi kama unavyoweza kupata unapopanga kwa Python au lugha nyingine za kiwango cha juu. Badala yake, unaweza kutumia maktaba za kipaswidi zinazofanya kazi kwa kupima muda uliopita katika kazi ya `loop`, na kuita kazi fulani wakati muda unamalizika.
+Vidhibiti vidogo havina usaidizi wa ndani wa nyuzi nyingi katika Arduino, kwa hiyo hakuna madarasa ya kawaida ya vipima muda kama yale unayoweza kupata unapopanga kwa kutumia Python au lugha nyingine za kiwango cha juu. Badala yake, unaweza kutumia maktaba za vipima muda zinazofanya kazi kwa kupima muda uliopita katika `loop` kazi, na kuita kazi muda unapoisha.
 
-### Kazi - tuma maandishi kwa kazi ya serverless
+### Kazi - tuma maandishi kwenye kazi isiyo na seva
 
-1. Fungua mradi wa `smart-timer` kwenye VS Code ikiwa haujafunguliwa tayari.
+1. Fungua `smart-timer` mradi katika VS Code ikiwa bado haujaufungua.
 
-1. Fungua faili ya kichwa `config.h` na ongeza URL ya programu yako ya kazi:
+1. Fungua `config.h` faili ya kichwa na uongeze URL ya programu yako ya Function:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Badilisha `<URL>` na URL ya programu yako ya kazi uliyoipata katika hatua ya mwisho ya somo lililopita, ikielekeza kwenye anwani ya IP ya mashine yako ya ndani inayotumia programu ya kazi.
+    Badilisha `<URL>` kwa URL ya programu yako ya Function uliyopata katika hatua ya mwisho ya somo lililopita, ukielekeza kwenye anwani ya IP ya mashine yako ya ndani inayoendesha programu ya Function.
 
-1. Unda faili mpya kwenye folda ya `src` inayoitwa `language_understanding.h`. Hii itatumika kufafanua darasa la kutuma sauti iliyotambuliwa kwa programu yako ya kazi ili kubadilishwa kuwa sekunde kwa kutumia LUIS.
+1. Unda faili mpya katika folda ya `src` inayoitwa `language_understanding.h`. Faili hii itatumika kufafanua darasa la kutuma matamshi yaliyotambuliwa kwenye programu yako ya Function ili yabadilishwe kuwa sekunde kwa kutumia LUIS.
 
 1. Ongeza yafuatayo juu ya faili hii:
 
@@ -37,7 +37,7 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
 
     Hii inajumuisha baadhi ya faili za kichwa zinazohitajika.
 
-1. Fafanua darasa linaloitwa `LanguageUnderstanding`, na tangaza mfano wa darasa hili:
+1. Fafanua darasa linaloitwa `LanguageUnderstanding`, na utangaze mfano wa darasa hili:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Ili kuita programu yako ya kazi, unahitaji kutangaza mteja wa WiFi. Ongeza yafuatayo kwenye sehemu ya `private` ya darasa:
+1. Ili kuita programu yako ya Function, unahitaji kutangaza kiteja cha WiFi. Ongeza yafuatayo kwenye sehemu ya `private` ya darasa:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Katika sehemu ya `public`, tangaza njia inayoitwa `GetTimerDuration` ili kuita programu ya kazi:
+1. Katika sehemu ya `public` , tangaza mbinu inayoitwa `GetTimerDuration` ya kuita programu ya Function:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
     }
     ```
 
-1. Katika njia ya `GetTimerDuration`, ongeza msimbo ufuatao ili kujenga JSON ya kutumwa kwa programu ya kazi:
+1. Katika mbinu ya `GetTimerDuration` , ongeza msimbo ufuatao ili kuunda JSON itakayotumwa kwenye programu ya Function:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
     serializeJson(doc, body);
     ```
 
-    Hii inabadilisha maandishi yaliyopitishwa kwa njia ya `GetTimerDuration` kuwa JSON ifuatayo:
+    Hii inabadilisha maandishi yaliyopitishwa kwenye mbinu ya `GetTimerDuration` kuwa JSON ifuatayo:
 
     ```json
     {
@@ -81,9 +81,9 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
     }
     ```
 
-    ambapo `<text>` ni maandishi yaliyopitishwa kwa kazi.
+    ambapo `<text>` ni maandishi yaliyopitishwa kwenye kazi.
 
-1. Chini ya hii, ongeza msimbo ufuatao ili kufanya simu ya programu ya kazi:
+1. Chini ya haya, ongeza msimbo ufuatao ili kuita programu ya Function:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Hii inafanya ombi la POST kwa programu ya kazi, ikipitisha mwili wa JSON na kupata msimbo wa majibu.
+    Hii hutuma ombi la POST kwenye programu ya Function, ikipitisha mwili wa JSON na kupata msimbo wa jibu.
 
-1. Ongeza msimbo ufuatao chini ya hii:
+1. Ongeza msimbo ufuatao chini ya haya:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
     }
     ```
 
-    Msimbo huu unakagua msimbo wa majibu. Ikiwa ni 200 (mafanikio), basi idadi ya sekunde za kipaswidi inapatikana kutoka kwa mwili wa majibu. Vinginevyo, kosa linatumwa kwa mfuatiliaji wa serial na idadi ya sekunde inakuwa 0.
+    Msimbo huu hukagua msimbo wa jibu. Ikiwa ni 200 (mafanikio), basi idadi ya sekunde za kipima muda hupatikana kutoka kwenye mwili wa jibu. Vinginevyo, hitilafu hutumwa kwenye kifuatiliaji cha mfululizo na idadi ya sekunde huwekwa kuwa 0.
 
-1. Ongeza msimbo ufuatao mwishoni mwa njia hii ili kufunga muunganisho wa HTTP na kurudisha idadi ya sekunde:
+1. Ongeza msimbo ufuatao mwishoni mwa mbinu hii ili kufunga muunganisho wa HTTP na kurejesha idadi ya sekunde:
 
     ```cpp
     httpClient.end();
@@ -126,45 +126,45 @@ Microcontrollers hazina msaada wa asili kwa nyuzi nyingi (threads) katika Arduin
     return seconds;
     ```
 
-1. Katika faili ya `main.cpp`, jumuisha kichwa hiki kipya:
+1. Katika faili ya `main.cpp` , jumuisha kichwa hiki kipya:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Mwishoni mwa kazi ya `processAudio`, ita njia ya `GetTimerDuration` ili kupata muda wa kipaswidi:
+1. Mwishoni mwa kazi ya `processAudio` , ita mbinu ya `GetTimerDuration` kupata muda wa kipima muda:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Hii inabadilisha maandishi kutoka kwenye simu ya darasa la `SpeechToText` kuwa idadi ya sekunde za kipaswidi.
+    Hii hubadilisha maandishi kutoka kwenye ombi la `SpeechToText` kuwa idadi ya sekunde za kipima muda.
 
-### Kazi - weka kipaswidi
+### Kazi - weka kipima muda
 
-Idadi ya sekunde inaweza kutumika kuweka kipaswidi.
+Idadi ya sekunde inaweza kutumiwa kuweka kipima muda.
 
-1. Ongeza utegemezi wa maktaba ifuatayo kwenye faili ya `platformio.ini` ili kuongeza maktaba ya kuweka kipaswidi:
+1. Ongeza tegemezi lifuatalo la maktaba kwenye faili ya `platformio.ini` ili kuongeza maktaba ya kuweka kipima muda:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Ongeza maagizo ya kujumuisha maktaba hii kwenye faili ya `main.cpp`:
+1. Ongeza agizo la include la maktaba hii kwenye faili ya `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Juu ya kazi ya `processAudio`, ongeza msimbo ufuatao:
+1. Juu ya kazi ya `processAudio` , ongeza msimbo ufuatao:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Msimbo huu unatangaza kipaswidi kinachoitwa `timer`.
+    Msimbo huu hutangaza kipima muda kinachoitwa `timer`.
 
-1. Chini ya hii, ongeza msimbo ufuatao:
+1. Chini ya haya, ongeza msimbo ufuatao:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Idadi ya sekunde inaweza kutumika kuweka kipaswidi.
     }
     ```
 
-    Kazi hii ya `say` hatimaye itabadilisha maandishi kuwa sauti, lakini kwa sasa itaandika tu maandishi yaliyopitishwa kwenye mfuatiliaji wa serial.
+    Kazi hii ya `say` hatimaye itabadilisha maandishi kuwa matamshi, lakini kwa sasa itaandika tu maandishi yaliyopitishwa kwenye kifuatiliaji cha mfululizo.
 
-1. Chini ya kazi ya `say`, ongeza msimbo ufuatao:
+1. Chini ya kazi ya `say` , ongeza msimbo ufuatao:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Idadi ya sekunde inaweza kutumika kuweka kipaswidi.
     }
     ```
 
-    Hii ni kazi ya callback ambayo itaitwa wakati kipaswidi kinamalizika. Inapokea ujumbe wa kusema wakati kipaswidi kinamalizika. Vipaswidi vinaweza kurudia, na hii inaweza kudhibitiwa na thamani ya kurudi ya callback hii - hii inarudisha `false`, kuambia kipaswidi kisirudie tena.
+    Hii ni kazi ya kurudisha wito ambayo itaitwa kipima muda kinapoisha. Inapitishwa ujumbe wa kusema kipima muda kinapoisha. Vipima muda vinaweza kurudiwa, na hili linaweza kudhibitiwa kwa thamani ya kurudisha ya kazi hii ya kurudisha wito - inarejesha `false`, ili kukiarifu kipima muda kisifanye kazi tena.
 
-1. Ongeza msimbo ufuatao mwishoni mwa kazi ya `processAudio`:
+1. Ongeza msimbo ufuatao mwishoni mwa kazi ya `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Idadi ya sekunde inaweza kutumika kuweka kipaswidi.
     int seconds = total_seconds % 60;
     ```
 
-    Msimbo huu unakagua jumla ya idadi ya sekunde, na ikiwa ni 0, inarudi kutoka kwenye simu ya kazi ili hakuna vipaswidi vinavyowekwa. Kisha inabadilisha jumla ya idadi ya sekunde kuwa dakika na sekunde.
+    Msimbo huu hukagua jumla ya sekunde, na ikiwa ni 0, hurudi kutoka kwenye mwito wa kazi ili vipima muda visiwekwe. Kisha hubadilisha jumla ya sekunde kuwa dakika na sekunde.
 
-1. Chini ya msimbo huu, ongeza yafuatayo ili kuunda ujumbe wa kusema wakati kipaswidi kinaanza:
+1. Chini ya msimbo huu, ongeza yafuatayo ili kuunda ujumbe wa kusema kipima muda kimeanzishwa:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Idadi ya sekunde inaweza kutumika kuweka kipaswidi.
     begin_message += "timer started.";
     ```
 
-1. Chini ya hii, ongeza msimbo sawa ili kuunda ujumbe wa kusema wakati kipaswidi kimeisha:
+1. Chini ya haya, ongeza msimbo unaofanana ili kuunda ujumbe wa kusema kipima muda kimeisha:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Idadi ya sekunde inaweza kutumika kuweka kipaswidi.
     end_message += "timer.";
     ```
 
-1. Baada ya hii, sema ujumbe wa kuanza kipaswidi:
+1. Baada ya haya, sema ujumbe wa kipima muda kuanza:
 
     ```cpp
     say(begin_message);
     ```
 
-1. Mwishoni mwa kazi hii, anzisha kipaswidi:
+1. Mwishoni mwa kazi hii, anzisha kipima muda:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Hii inachochea kipaswidi. Kipaswidi kimewekwa kwa kutumia milisekunde, kwa hivyo jumla ya idadi ya sekunde inazidishwa na 1,000 kubadilisha kuwa milisekunde. Kazi ya `timerExpired` inapewa kama callback, na `end_message` inapewa kama hoja ya kupitisha kwa callback. Callback hii inachukua tu hoja za `void *`, kwa hivyo kamba inabadilishwa ipasavyo.
+    Hii huwasha kipima muda. Kipima muda huwekwa kwa kutumia milisekunde, kwa hiyo jumla ya sekunde huzidishwa kwa 1,000 ili zibadilishwe kuwa milisekunde. Kazi ya `timerExpired` hupitishwa kama kazi ya kurudisha wito, na `end_message` hupitishwa kama hoja ya kupitisha kwenye kazi ya kurudisha wito. Kazi hii ya kurudisha wito huchukua hoja `void *` pekee, kwa hiyo mfuatano wa herufi hubadilishwa ipasavyo.
 
-1. Hatimaye, kipaswidi kinahitaji *kutikisa*, na hii inafanywa katika kazi ya `loop`. Ongeza msimbo ufuatao mwishoni mwa kazi ya `loop`:
+1. Hatimaye, kipima muda kinahitaji *kupiga tiki*, na hili hufanywa katika kazi ya `loop` . Ongeza msimbo ufuatao mwishoni mwa kazi ya `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Jenga msimbo huu, pakia kwenye Wio Terminal yako na ujaribu kupitia mfuatiliaji wa serial. Mara tu unapoona `Ready` kwenye mfuatiliaji wa serial, bonyeza kitufe cha C (kile kilicho upande wa kushoto, karibu na swichi ya nguvu), na uzungumze. Sekunde 4 za sauti zitakamatwa, kubadilishwa kuwa maandishi, kisha kutumwa kwa programu yako ya kazi, na kipaswidi kitawekwa. Hakikisha programu yako ya kazi inafanya kazi kwa ndani.
+1. Jenga msimbo huu, pakia kwenye Wio Terminal yako na ujaribu kupitia kifuatiliaji cha mfululizo. Ukiona `Ready` kwenye kifuatiliaji cha mfululizo, bonyeza kitufe cha C (kile kilicho upande wa kushoto, karibu zaidi na swichi ya kuwasha/kuzima), kisha zungumza. Sauti ya sekunde 4 itanasa, itabadilishwa kuwa maandishi, kisha itatumwa kwenye programu yako ya Function, na kipima muda kitawekwa. Hakikisha programu yako ya Function inaendeshwa ndani ya mashine yako.
 
-    Utaona wakati kipaswidi kinaanza, na wakati kinamalizika.
+    Utaona kipima muda kinapoanza na kinapoisha.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Idadi ya sekunde inaweza kutumika kuweka kipaswidi.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Programu yako ya kipaswidi imefanikiwa!
+😀 Programu yako ya kipima muda imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

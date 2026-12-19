@@ -1,110 +1,110 @@
-# Gyümölcsminőség-ellenőrző betanítása
+# Gyümölcsminőség-érzékelő betanítása
 
-![A lecke áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-15.843d21afdc6fb2bb.webp)
+![Az óra áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-15.843d21afdc6fb2bb.webp)
 
-> Sketchnote készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> A sketchnote készítője: [Nitya Narasimhan](https://github.com/nitya). Kattintson a képre a nagyobb változat megtekintéséhez.
 
-Ez a videó bemutatja az Azure Custom Vision szolgáltatást, amelyet ebben a leckében fogunk tárgyalni.
+Ez a videó áttekintést nyújt az Azure Custom Vision szolgáltatásról, amelyről ebben az órában lesz szó.
 
-[![Custom Vision – Könnyen használható gépi tanulás | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – a gépi tanulás egyszerűen | A Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Kattints a fenti képre a videó megtekintéséhez
+> 🎥 Kattintson a fenti képre a videó megtekintéséhez
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Bevezetés
 
-A mesterséges intelligencia (AI) és a gépi tanulás (ML) közelmúltbeli fejlődése számos új lehetőséget kínál a mai fejlesztők számára. Az ML modellek képesek felismerni különböző dolgokat képeken, például éretlen gyümölcsöket, és ezeket az IoT eszközökben lehet használni a termények válogatására, akár a betakarítás során, akár a gyárakban vagy raktárakban történő feldolgozás közben.
+A mesterséges intelligencia (AI) és a gépi tanulás (ML) közelmúltbeli térnyerése számos lehetőséget kínál a mai fejlesztőknek. Az ML-modellek betaníthatók arra, hogy különféle dolgokat ismerjenek fel a képeken, például az éretlen gyümölcsöket. Ez IoT-eszközökben is felhasználható a termények válogatására a betakarítás vagy a gyárakban, illetve raktárakban történő feldolgozás során.
 
-Ebben a leckében megismerkedsz a képosztályozással – az ML modellek használatával különböző dolgok képeinek megkülönböztetésére. Megtanulod, hogyan lehet betanítani egy képosztályozót, amely megkülönbözteti a jó minőségű gyümölcsöket a rosszaktól, például az éretlen, túlérett, sérült vagy rothadt gyümölcsöktől.
+Ebben az órában a képosztályozásról tanulhatsz: arról, hogyan különböztethetők meg ML-modellek segítségével a különféle dolgokat ábrázoló képek. Megtanulod, hogyan taníthatsz be egy képosztályozót arra, hogy megkülönböztesse a jó minőségű gyümölcsöt a rossz minőségűtől, például az éretlen, túlérett, zúzódott vagy rothadt gyümölcsöt.
 
-A lecke során az alábbi témákat érintjük:
+Ebben az órában a következőkről lesz szó:
 
-* [AI és ML használata az élelmiszerek válogatására](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Képosztályozás gépi tanulással](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Képosztályozó betanítása](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Képosztályozó tesztelése](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Képosztályozó újratanítása](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Élelmiszerek válogatása AI és ML segítségével](#using-ai-and-ml-to-sort-food)
+* [Képosztályozás gépi tanulással](#image-classification-via-machine-learning)
+* [Képosztályozó betanítása](#train-an-image-classifier)
+* [A képosztályozó tesztelése](#test-your-image-classifier)
+* [A képosztályozó újbóli betanítása](#retrain-your-image-classifier)
 
-## AI és ML használata az élelmiszerek válogatására
+## Élelmiszerek válogatása AI és ML segítségével
 
-A világ népességének élelmezése nehéz feladat, különösen olyan áron, amely mindenki számára megfizethető. Az egyik legnagyobb költség a munkaerő, ezért a gazdák egyre inkább az automatizálás és az IoT eszközök felé fordulnak, hogy csökkentsék a munkaerőköltségeket. A kézi betakarítás munkaigényes (és gyakran hátfájást okozó munka), ezért különösen a gazdagabb országokban gépekkel helyettesítik. Bár a gépi betakarítás költséghatékonyabb, van egy hátránya – a termény válogatásának képessége a betakarítás során.
+Nehéz feladat a világ népességének élelmezése, különösen olyan áron, amely mindenki számára megfizethetővé teszi az élelmiszereket. Az egyik legnagyobb költség a munkaerő, ezért a gazdák egyre inkább az automatizáláshoz és az olyan eszközökhöz, mint az IoT, fordulnak a munkaerőköltségek csökkentése érdekében. A kézi betakarítás munkaigényes (és gyakran embert próbáló munka), amelyet gépek váltanak fel, különösen a gazdagabb országokban. A gépi betakarítás költségmegtakarítása ellenére van egy hátránya: a termények betakarítás közbeni válogatásának lehetősége.
 
-Nem minden termény érik egyenletesen. Például a paradicsom esetében előfordulhat, hogy néhány zöld gyümölcs még a tőkén van, amikor a többség már érett. Bár ezek korai betakarítása pazarlás, a gazdák számára olcsóbb és egyszerűbb mindent géppel betakarítani, majd később kidobni az éretlen termést.
+Nem minden termény érik be egyenletesen. A paradicsom például akkor is teremhet még zöld gyümölcsöket, amikor a többség már készen áll a betakarításra. Bár pazarlás ilyen korán betakarítani őket, a gazdának olcsóbb és egyszerűbb mindent géppel leszednie, majd később kidobnia az éretlen terményeket.
 
-✅ Nézz meg különböző gyümölcsöket vagy zöldségeket, akár a környékeden lévő farmokon, a kertedben, vagy a boltokban. Mind egyforma érettségűek, vagy látsz eltéréseket?
+✅ Nézz meg néhány gyümölcsöt vagy zöldséget, akár a közeledben lévő gazdaságokban vagy a kertedben növőket, akár egy üzletben kaphatókat. Mindegyik ugyanolyan érett, vagy látsz különbségeket?
 
-Az automatizált betakarítás elterjedésével a termény válogatása a betakarítás helyett a gyárakba került. Az élelmiszerek hosszú szállítószalagokon haladtak, ahol emberek csoportjai válogatták ki a nem megfelelő minőségű terményeket. Bár a gépi betakarítás olcsóbbá tette a folyamatot, az élelmiszerek kézi válogatása továbbra is költséges volt.
+Az automatizált betakarítás térnyerésével a termények válogatása a betakarítás helyéről a gyárba került át. Az élelmiszer hosszú szállítószalagokon haladt, ahol emberek csapatai válogatták át a terményeket, és eltávolítottak mindent, ami nem felelt meg az előírt minőségi követelményeknek. A gépeknek köszönhetően olcsóbb lett a betakarítás, de az élelmiszerek kézi válogatása továbbra is költségekkel járt.
 
-![Ha egy piros paradicsomot észlelnek, az zavartalanul folytatja útját. Ha egy zöld paradicsomot észlelnek, egy kar vagy levegőfúvóka egy hulladéktartályba löki.](../../../../../translated_images/hu/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Ha a rendszer piros paradicsomot észlel, az zavartalanul halad tovább. Ha zöld paradicsomot észlel, egy kar a hulladékgyűjtőbe löki](../../../../../translated_images/hu/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-A következő fejlődési lépés az volt, hogy gépeket használtak a válogatásra, akár a betakarítógépbe építve, akár a feldolgozóüzemekben. Az első generációs gépek optikai érzékelőket használtak a színek felismerésére, és karok vagy levegőfúvókák segítségével a zöld paradicsomokat egy hulladéktartályba lökték, míg a piros paradicsomok zavartalanul folytatták útjukat a szállítószalagokon.
+A következő fejlődési lépés a válogatógépek használata volt, amelyeket vagy a betakarítógépbe építettek be, vagy a feldolgozóüzemekben használtak. Ezeknek a gépeknek az első generációja optikai érzékelőkkel észlelte a színeket, és működtetőelemek vezérlésével karokkal vagy légfúvással a hulladékgyűjtőbe tolta a zöld paradicsomokat, a pirosakat pedig továbbengedte a szállítószalagok hálózatán.
 
-Ebben a videóban, ahogy a paradicsomok egyik szállítószalagról a másikra esnek, a zöld paradicsomokat érzékelik, és karok segítségével egy tartályba lövik.
+Ebben a videóban a paradicsomok egyik szállítószalagról a másikra esnek, a rendszer pedig észleli a zöld paradicsomokat, és karokkal egy gyűjtőbe löki őket.
 
-✅ Milyen feltételek szükségesek egy gyárban vagy a szántóföldön ahhoz, hogy ezek az optikai érzékelők megfelelően működjenek?
+✅ Milyen körülményekre lenne szükség egy gyárban vagy egy mezőn ahhoz, hogy ezek az optikai érzékelők megfelelően működjenek?
 
-A legújabb válogatógépek az AI és az ML előnyeit használják ki, olyan modelleket alkalmazva, amelyek képesek megkülönböztetni a jó minőségű terményeket a rosszaktól, nemcsak az olyan nyilvánvaló színbeli különbségek alapján, mint a zöld és piros paradicsom, hanem az olyan finomabb megjelenésbeli eltérések alapján is, amelyek betegséget vagy sérülést jelezhetnek.
+A válogatógépek legújabb változatai kihasználják az AI és az ML előnyeit: olyan modelleket használnak, amelyeket arra tanítottak be, hogy megkülönböztessék a jó minőségű terményeket a rosszaktól. Nem csupán az olyan nyilvánvaló színbeli különbségekre támaszkodnak, mint a zöld és piros paradicsom közötti eltérés, hanem a betegségre vagy zúzódásra utaló, finomabb megjelenésbeli különbségekre is.
 
 ## Képosztályozás gépi tanulással
 
-A hagyományos programozás során adatokat adsz meg, alkalmazol egy algoritmust, és eredményt kapsz. Például az előző projektben GPS koordinátákat és egy geokerítést adtál meg, alkalmaztál egy algoritmust, amelyet az Azure Maps biztosított, és eredményként megkaptad, hogy a pont a geokerítésen belül vagy kívül van. Több adatot adsz meg, több eredményt kapsz.
+A hagyományos programozás során adatokat veszünk, algoritmust alkalmazunk rájuk, majd eredményt kapunk. Például az előző projektben GPS-koordinátákat és egy geokerítést vettél, alkalmaztad az Azure Maps által biztosított algoritmust, majd eredményül azt kaptad, hogy a pont a geokerítésen belül vagy kívül van-e. Több adatot adsz meg, és több eredményt kapsz.
 
-![A hagyományos fejlesztés bemenetet és algoritmust használ, hogy eredményt adjon. A gépi tanulás bemenetet és ismert eredményeket használ egy modell betanításához, amely új bemenetekből új eredményeket generál.](../../../../../translated_images/hu/traditional-vs-ml.5c20c169621fa539.webp)
+![A hagyományos fejlesztés bemenetet és egy algoritmust használ, majd kimenetet ad. A gépi tanulás bemeneti és kimeneti adatokat használ egy modell betanításához, ez a modell pedig új bemeneti adatokból új kimeneteket tud előállítani](../../../../../translated_images/hu/traditional-vs-ml.5c20c169621fa539.webp)
 
-A gépi tanulás ezt megfordítja – az adatokkal és az ismert eredményekkel kezded, és a gépi tanulási algoritmus az adatokból tanul. Ezután a betanított algoritmust, amelyet *gépi tanulási modellnek* vagy egyszerűen *modellnek* nevezünk, új adatokkal használhatod, hogy új eredményeket kapj.
+A gépi tanulás megfordítja ezt a folyamatot: ismert kimenetekkel rendelkező adatokkal kezdünk, és a gépi tanulási algoritmus tanul az adatokból. Ezután foghatod ezt a betanított algoritmust, amelyet *gépi tanulási modellnek* vagy *modellnek*, nevezünk, megadhatsz neki új adatokat, és új kimenetet kaphatsz.
 
-> 🎓 A gépi tanulási algoritmus adatból való tanulási folyamata a *betanítás*. A bemenetek és az ismert eredmények a *betanítási adatok*.
+> 🎓 A gépi tanulási algoritmus adatfeldolgozás közbeni tanulási folyamatát *betanításnak*. nevezzük. A bemeneteket és az ismert kimeneteket *tanítóadatoknak*.
 
-Például adhatsz egy modellnek milliónyi képet éretlen banánokról bemeneti adatként, a betanítási eredményt pedig `éretlen`-re állítod, és milliónyi képet érett banánokról, az eredményt `érett`-re állítva. Az ML algoritmus ezután egy modellt hoz létre ezek alapján. Ezután adhatsz a modellnek egy új képet egy banánról, és az megjósolja, hogy az új kép érett vagy éretlen banánt ábrázol.
+Például bemenetként több millió éretlen banánt ábrázoló képet adhatsz a modellnek tanítóadatként, a betanítási kimenetet pedig erre állíthatod be `unripe`-ra, emellett több millió érett banánról készült képet is megadhatsz tanítóadatként, a kimenetet pedig erre állíthatod be `ripe`-ra. Az ML-algoritmus ezután létrehoz egy modellt ezek alapján az adatok alapján. Ezután adsz a modellnek egy új képet egy banánról, és az megjósolja, hogy az új képen érett vagy éretlen banán látható-e.
 
-> 🎓 Az ML modellek eredményeit *előrejelzéseknek* nevezzük.
+> 🎓 Az ML-modellek eredményeit *előrejelzéseknek*
 
-![2 banán: egy érett, amelyre az előrejelzés 99,7% érett és 0,3% éretlen, és egy éretlen, amelyre az előrejelzés 1,4% érett és 98,6% éretlen.](../../../../../translated_images/hu/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Két banán: az egyik érett, az előrejelzés szerint 99,7%-ban érett és 0,3%-ban éretlen; a másik éretlen, az előrejelzés szerint 1,4%-ban érett és 98,6%-ban éretlen](../../../../../translated_images/hu/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-Az ML modellek nem adnak bináris választ, hanem valószínűségeket. Például egy modell kaphat egy képet egy banánról, és előrejelzést adhat `érett` 99,7%-kal és `éretlen` 0,3%-kal. A kódod ezután kiválasztja a legjobb előrejelzést, és eldönti, hogy a banán érett.
+Az ML-modellek nem bináris választ adnak, hanem valószínűségeket. Például egy modellnek megadhatunk egy banánról készült képet, és azt jelezheti előre, hogy a banán `ripe` 99,7%-os valószínűséggel érett, `unripe` és 0,3%-os valószínűséggel éretlen. A kódod ezután kiválasztja a legvalószínűbb előrejelzést, és úgy dönt, hogy a banán érett.
 
-Az ilyen képek felismerésére használt ML modellt *képosztályozónak* nevezzük – címkézett képeket kap, majd ezek alapján osztályozza az új képeket.
+Az ilyen képek felismerésére használt ML-modellt *képosztályozónak* nevezzük. A modell címkékkel ellátott képeket kap, majd ezek alapján osztályozza az új képeket.
 
-> 💁 Ez egy leegyszerűsítés, és számos más módja is van a modellek betanításának, amelyek nem mindig igényelnek címkézett eredményeket, például a felügyelet nélküli tanulás. Ha többet szeretnél megtudni az ML-ről, nézd meg a [ML kezdőknek, egy 24 leckés tananyagot a gépi tanulásról](https://aka.ms/ML-beginners).
+> 💁 Ez leegyszerűsítés; a modellek betanítására számos más módszer is létezik, amelyekhez nem mindig kellenek címkézett kimenetek, ilyen például a felügyelet nélküli tanulás. Ha többet szeretnél megtudni az ML-ről, nézd meg ezt: [ML for beginners – 24 leckéből álló tanterv a gépi tanulásról](https://aka.ms/ML-beginners).
 
 ## Képosztályozó betanítása
 
-Egy képosztályozó sikeres betanításához milliónyi képre van szükség. Azonban, ha már van egy képosztályozód, amelyet milliónyi vagy milliárdnyi különféle képen betanítottak, újra felhasználhatod és újra betaníthatod egy kisebb képkészlettel, hogy nagyszerű eredményeket érj el, egy *transzfer tanulásnak* nevezett folyamat segítségével.
+Egy képosztályozó sikeres betanításához több millió képre van szükség. Kiderült azonban, hogy ha már betanítottál egy képosztályozót több millió vagy milliárd különféle képen, újra felhasználhatod, és kevés képpel is újra betaníthatod, így kiváló eredményeket érhetsz el. Ezt a folyamatot *transzfertanulásnak*.
 
-> 🎓 A transzfer tanulás azt jelenti, hogy egy meglévő ML modell tanulását átvisszük egy új modellre az új adatok alapján.
+> 🎓 A transzfertanulás során egy meglévő ML-modell tanulását visszük át egy új, új adatok alapján létrehozott modellbe.
 
-Ha egy képosztályozót már betanítottak különféle képek széles skáláján, a belső mechanizmusai kiválóan felismerik az alakzatokat, színeket és mintázatokat. A transzfer tanulás lehetővé teszi, hogy a modell az eddig megtanultakat felhasználja új képek felismerésére.
+Ha egy képosztályozót sokféle képen betanítottak, a belső működése kiválóan alkalmassá teszi alakzatok, színek és mintázatok felismerésére. A transzfertanulás lehetővé teszi, hogy a modell felhasználja mindazt, amit a képek egyes részeinek felismeréséről már megtanult, és ezt új képek felismerésére alkalmazza.
 
-![Ha egyszer felismered az alakzatokat, különböző konfigurációkban felismerheted például egy hajót vagy egy macskát.](../../../../../translated_images/hu/shapes-to-images.1a309f0ea88dd66f.webp)
+![Ha már fel tudsz ismerni alakzatokat, különféle elrendezésben hajót vagy macskát alkothatnak](../../../../../translated_images/hu/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Ezt úgy képzelheted el, mint a gyerekek alakzatokat tanító könyveit, ahol ha egyszer felismered a félkört, a téglalapot és a háromszöget, felismerheted egy vitorlás hajót vagy egy macskát az alakzatok elrendezése alapján. A képosztályozó felismeri az alakzatokat, a transzfer tanulás pedig megtanítja, hogy melyik kombináció mit jelent – például egy érett banánt.
+Ezt úgy képzelheted el, mint a gyerekeknek szóló alakzatfelismerő könyveket: ha már felismered a félkört, a téglalapot és a háromszöget, ezek elrendezésétől függően felismerhetsz egy vitorlást vagy egy macskát. A képosztályozó felismeri az alakzatokat, a transzfertanulás pedig megtanítja neki, milyen kombinációból lesz hajó, macska vagy érett banán.
 
-Számos eszköz áll rendelkezésre, amelyek segítenek ebben, beleértve a felhőalapú szolgáltatásokat, amelyek segítenek a modell betanításában, majd webes API-kon keresztül történő használatában.
+Számos eszköz segíthet ebben, köztük olyan felhőalapú szolgáltatások, amelyekkel betaníthatod a modelledet, majd webes API-kon keresztül használhatod.
 
-> 💁 A modellek betanítása rengeteg számítógépes erőforrást igényel, általában grafikus feldolgozó egységeket (GPU-kat). Ugyanaz a speciális hardver, amely az Xbox játékaidat lenyűgözővé teszi, a gépi tanulási modellek betanítására is használható. A felhő használatával bérelhetsz időt nagy teljesítményű számítógépeken, amelyek GPU-kat használnak, így csak annyi számítási kapacitást veszel igénybe, amennyire szükséged van.
+> 💁 Ezeknek a modelleknek a betanítása rengeteg számítási kapacitást igényel, amelyet általában grafikus feldolgozóegységek, azaz GPU-k biztosítanak. Ugyanaz a speciális hardver, amelynek köszönhetően az Xbox-játékok látványosak, gépi tanulási modellek betanítására is használható. A felhő segítségével GPU-val felszerelt, nagy teljesítményű számítógépeket bérelhetsz a modellek betanításához, így csak arra az időre férhetsz hozzá a szükséges számítási kapacitáshoz, ameddig szükséged van rá.
 
 ## Custom Vision
 
-A Custom Vision egy felhőalapú eszköz képosztályozók betanítására. Lehetővé teszi, hogy egy osztályozót kis számú képpel betaníts. A képeket egy webes portálon, webes API-n vagy SDK-n keresztül töltheted fel, és minden képhez egy *címkét* adhatsz, amely az adott kép osztályozását jelöli. Ezután betaníthatod a modellt, és tesztelheted, hogy mennyire jól teljesít. Ha elégedett vagy a modellel, közzéteheted annak verzióit, amelyeket webes API-n vagy SDK-n keresztül érhetsz el.
+A Custom Vision egy felhőalapú eszköz képosztályozók betanításához. Mindössze néhány kép segítségével is betaníthatsz vele egy osztályozót. A képeket feltöltheted webes portálon, webes API-n vagy SDK-n keresztül, és mindegyikhez hozzárendelhetsz egy *címkét* , amely megadja az adott kép osztályát. Ezután betaníthatod a modellt, majd tesztelheted, hogy milyen jól teljesít. Ha elégedett vagy a modellel, közzéteheted annak olyan verzióit, amelyek webes API-n vagy SDK-n keresztül érhetők el.
 
-![Az Azure Custom Vision logója](../../../../../translated_images/hu/custom-vision-logo.d3d4e7c8a87ec9da.webp)
+![Az Azure Custom Vision emblémája](../../../../../translated_images/hu/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Egy Custom Vision modellt akár 5 kép osztályonkénti használatával is betaníthatsz, de a több jobb. Legalább 30 képpel jobb eredményeket érhetsz el.
+> 💁 Egy egyéni Custom Vision-modellt akár osztályonként mindössze 5 képpel is betaníthatsz, de több képpel jobb eredményt érhetsz el. Legalább 30 kép használatával még jobb eredményeket kaphatsz.
 
-A Custom Vision a Microsoft kognitív szolgáltatásainak része. Ezek olyan AI eszközök, amelyek vagy betanítás nélkül, vagy kis mennyiségű betanítással használhatók. Ide tartozik a beszédfelismerés és fordítás, a nyelvértés és a képelemzés. Ezek az Azure-ban ingyenes szinten is elérhetők.
+A Custom Vision a Microsoft Cognitive Services néven ismert AI-eszközeinek része. Ezek az AI-eszközök betanítás nélkül vagy kevés betanítással is használhatók. A szolgáltatások között beszédfelismerés és -fordítás, nyelvi értelmezés és képelemzés is található. Ezek Azure-szolgáltatásként ingyenes csomaggal is elérhetők.
 
-> 💁 Az ingyenes szint bőven elegendő egy modell létrehozásához, betanításához, majd fejlesztési munkákhoz való használatához. Az ingyenes szint korlátairól a [Custom Vision korlátok és kvóták oldalán olvashatsz a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Az ingyenes csomag bőven elegendő egy modell létrehozásához és betanításához, majd fejlesztési célú használatához. Az ingyenes csomag korlátairól itt olvashatsz: [Custom Vision-korlátok és kvóták – Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Feladat – kognitív szolgáltatási erőforrás létrehozása
+### Feladat – Cognitive Services-erőforrás létrehozása
 
-A Custom Vision használatához először két kognitív szolgáltatási erőforrást kell létrehoznod az Azure-ban az Azure CLI segítségével: egyet a Custom Vision betanításhoz, egyet pedig az előrejelzéshez.
+A Custom Vision használatához először két Cognitive Services-erőforrást kell létrehoznod az Azure-ban az Azure CLI segítségével: egyet a Custom Vision betanításához, egyet pedig a Custom Vision-előrejelzéshez.
 
-1. Hozz létre egy erőforráscsoportot ehhez a projekthez `fruit-quality-detector` néven.
+1. Hozz létre egy erőforráscsoportot ehhez a projekthez a következő néven: `fruit-quality-detector`
 
-1. Használd az alábbi parancsot egy ingyenes Custom Vision betanítási erőforrás létrehozásához:
+1. Az alábbi paranccsal hozz létre egy ingyenes Custom Vision-betanítási erőforrást:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ A Custom Vision használatához először két kognitív szolgáltatási erőfor
                                         --location <location>
     ```
 
-    Cseréld ki a `<location>` helyet arra a helyre, amelyet az erőforráscsoport létrehozásakor használtál.
+    Cseréld le a `<location>` részt arra a régióra, amelyet az erőforráscsoport létrehozásakor használtál.
 
-    Ez létrehoz egy Custom Vision betanítási erőforrást az erőforráscsoportodban. Az erőforrás neve `fruit-quality-detector-training` lesz, és az `F0` SKU-t használja, amely az ingyenes szint. A `--yes` opció azt jelenti, hogy elfogadod a kognitív szolgáltatások feltételeit.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Használd az `S0` SKU-t, ha már van egy ingyenes fiókod, amely bármelyik kognitív szolgáltatást használja.
+> 💁 Használd a `S0` SKU-t, ha már van egy ingyenes fiókod valamelyik Cognitive Services-szolgáltatáshoz.
 
-1. Használd az alábbi parancsot egy ingyenes Custom Vision előrejelzési erőforrás létrehozásához:
+1. Az alábbi paranccsal hozz létre egy ingyenes Custom Vision-előrejelzési erőforrást:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,81 +132,91 @@ A Custom Vision használatához először két kognitív szolgáltatási erőfor
                                         --location <location>
     ```
 
-    Cseréld ki a `<location>` helyet arra a helyre, amelyet az erőforráscsoport létrehozásakor használtál.
+    Cseréld le a `<location>` részt arra a régióra, amelyet az erőforráscsoport létrehozásakor használtál.
 
-    Ez létrehoz egy Custom Vision előrejelzési erőforrást az erőforráscsoportodban. Az erőforrás neve `fruit-quality-detector-prediction` lesz, és az `F0` SKU-t használja, amely az ingyenes szint. A `--yes` opció azt jelenti, hogy elfogadod a kognitív szolgáltatások feltételeit.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Feladat – képosztályozó projekt létrehozása
+### Feladat – képosztályozó-projekt létrehozása
 
-1. Nyisd meg a Custom Vision portált a [CustomVision.ai](https://customvision.ai) oldalon, és jelentkezz be az Azure-fiókodhoz tartozó Microsoft-fiókkal.
+1. Nyisd meg a Custom Vision portált ezen a címen: [CustomVision.ai](https://customvision.ai), majd jelentkezz be az Azure-fiókodhoz használt Microsoft-fiókkal.
 
-1. Kövesd a [Microsoft dokumentációjában található osztályozó gyorsindítás új projekt létrehozására vonatkozó szakaszát](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project), hogy létrehozz egy új Custom Vision projektet. A felhasználói felület változhat, ezért ezek a dokumentumok mindig a legfrissebb referenciát jelentik.
+1. Kövesd az útmutató [új projekt létrehozása című részét a Microsoft Docs osztályozó létrehozásáról szóló rövid útmutatójában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) , és hozz létre egy új Custom Vision-projektet. A felhasználói felület változhat, ezért ez a dokumentáció mindig a legfrissebb tájékoztatás.
 
-    Nevezd el a projektedet `fruit-quality-detector`-nek.
+    A projekt neve legyen `fruit-quality-detector`.
 
-    A projekt létrehozásakor győződj meg róla, hogy az előzőleg létrehozott `fruit-quality-detector-training` erőforrást használod. Használj *
-💁 Ezek a klasszifikátorok bármilyen képet képesek osztályozni, így ha nincs kéznél különböző minőségű gyümölcs, használhatsz két különböző típusú gyümölcsöt, vagy akár macskákat és kutyákat!
-Ideális esetben minden képen csak a gyümölcs legyen látható, vagy egységes háttérrel, vagy különböző hátterekkel. Ügyelj arra, hogy a háttérben ne legyen semmi, ami a gyümölcs érett vagy éretlen állapotához kapcsolódik.
+    A projekt létrehozásakor ügyelj arra, hogy a korábban létrehozott `fruit-quality-detector-training` erőforrást használd. Válaszd a *Classification* projekttípust, a *Multiclass* osztályozási típust, valamint a *Food* domaint.
 
-> 💁 Fontos, hogy ne legyenek specifikus hátterek vagy olyan tárgyak, amelyek nem kapcsolódnak az adott címkéhez, különben az osztályozó a háttér alapján dönthet. Volt egy bőrrákos osztályozó, amelyet normál és rákos anyajegyek képeivel tanítottak. A rákos anyajegyek mellett mindig volt egy vonalzó, amely a méretet mérte. Kiderült, hogy az osztályozó szinte 100%-os pontossággal azonosította a vonalzót a képeken, nem pedig a rákos anyajegyeket.
+    ![A Custom Vision-projekt beállításai: a projekt neve fruit-quality-detector, nincs leírás, az erőforrás fruit-quality-detector-training, a projekttípus classification, az osztályozási típus multiclass, a domain pedig food](../../../../../translated_images/hu/custom-vision-create-project.cf46325b92d8b131.webp)
 
-Az osztályozók nagyon alacsony felbontáson futnak. Például a Custom Vision akár 10240x10240 méretű képeket is képes feldolgozni, de a modell 227x227 méretű képeken tanul és fut. A nagyobb képeket erre a méretre zsugorítja, ezért ügyelj arra, hogy az osztályozni kívánt tárgy a kép nagy részét kitöltse, különben túl kicsi lehet az osztályozó által használt kisebb képen.
+✅ Szánj egy kis időt a képosztályozó Custom Vision-felületének felfedezésére.
 
-1. Gyűjts képeket az osztályozódhoz. Legalább 5 képre lesz szükséged minden címkéhez az osztályozó betanításához, de minél több, annál jobb. Ezen kívül néhány további képre lesz szükséged az osztályozó teszteléséhez. Ezeknek a képeknek ugyanarról a dologról kell készülnie, de különböző képeknek kell lenniük. Például:
+### Feladat – képosztályozó-projekt betanítása
 
-    * Használj 2 érett banánt, és készíts róluk néhány képet különböző szögekből, legalább 7 képet (5 a tanításhoz, 2 a teszteléshez), de ideális esetben többet.
+Egy képosztályozó betanításához több gyümölcsről készült képre lesz szükséged, jó és rossz minőségűekre egyaránt, amelyeket jóként és rosszként címkézhetsz, például egy érett és egy túlérett banán képére.
+
+> 💁 Ezek az osztályozók bármilyen képet osztályozhatnak, ezért ha nincs kéznél különböző minőségű gyümölcs, használhatsz kétféle gyümölcsöt vagy macskákat és kutyákat!
+
+Ideális esetben minden képen csak a gyümölcs szerepeljen, egységes háttérrel vagy sokféle háttérrel. Ügyelj arra, hogy a háttérben ne legyen semmi, ami kifejezetten az érett vagy éretlen gyümölcsre jellemző.
+
+> 💁 Fontos, hogy ne legyenek olyan meghatározott hátterek vagy tárgyak, amelyek nem kapcsolódnak az adott címke szerinti osztályozáshoz, különben az osztályozó esetleg a háttér alapján végez osztályozást. Egy bőrrákot felismerő osztályozót normál és rákos anyajegyek képein tanítottak be, de a rákosak mindegyike mellett vonalzó volt a méret megmérésére. Kiderült, hogy az osztályozó csaknem 100%-os pontossággal ismerte fel a képeken a vonalzókat, nem pedig a rákos anyajegyeket.
+
+A képosztályozók nagyon alacsony felbontású képeken működnek. A Custom Vision például legfeljebb 10240x10240 képpontos tanító- és előrejelzési képeket tud fogadni, de a modellt 227x227 képpontos képeken tanítja és futtatja. A nagyobb képeket erre a méretre kicsinyíti, ezért ügyelj arra, hogy az osztályozni kívánt dolog a kép nagy részét elfoglalja, különben túl kicsi lehet az osztályozó által használt kisebb képen.
+
+1. Gyűjts képeket az osztályozódhoz. Az osztályozó betanításához címkénként legalább 5 képre lesz szükséged, de minél több van, annál jobb. Az osztályozó teszteléséhez néhány további képre is szükséged lesz. Ezek mind ugyanarról a dologról készült, különböző képek legyenek. Például:
+
+    * Készíts legalább 7 képet 2 érett banánról, mindkettőről néhány különböző szögből (5-öt a tanításhoz, 2-t a teszteléshez), de ideális esetben ennél többet.
 
         ![Képek 2 különböző banánról](../../../../../translated_images/hu/banana-training-images.530eb203346d73bc.webp)
 
-    * Ismételd meg ugyanezt a folyamatot 2 éretlen banánnal.
+    * Ismételd meg ugyanezt a folyamatot 2 éretlen banánnal
 
-    Legalább 10 tanítóképednek kell lennie, legalább 5 érett és 5 éretlen, valamint 4 tesztképednek, 2 érett és 2 éretlen. A képeknek png vagy jpeg formátumúaknak kell lenniük, és 6 MB-nál kisebbeknek. Ha például iPhone-nal készíted őket, akkor lehet, hogy nagy felbontású HEIC képek lesznek, amelyeket át kell alakítani és esetleg le kell kicsinyíteni. Minél több kép, annál jobb, és hasonló számú érett és éretlen képed legyen.
+    Legalább 10 tanítóképnek kell lennie, legalább 5 érett és 5 éretlen banánnal, továbbá 4 tesztképnek, 2 érett és 2 éretlen banánról. A képek PNG vagy JPEG formátumúak legyenek, és méretük ne haladja meg a 6 MB-ot. Ha például iPhone-nal készíted őket, nagy felbontású HEIC-képek lehetnek, ezért át kell alakítanod, és esetleg le is kell kicsinyítened őket. Minél több kép van, annál jobb, és az érett, illetve éretlen banánokról készült képek száma legyen nagyjából azonos.
 
-    Ha nincs mind érett, mind éretlen gyümölcsöd, használhatsz különböző gyümölcsöket, vagy bármilyen két tárgyat, ami elérhető. Példaképeket is találhatsz az [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) mappában érett és éretlen banánokról, amelyeket használhatsz.
+    Ha nincs érett és éretlen gyümölcsöd is, használhatsz különböző gyümölcsöket vagy bármilyen két elérhető tárgyat. Példaképeket is találhatsz az [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) mappában, ahol érett és éretlen banánokról készült képek vannak, amelyeket felhasználhatsz.
 
-1. Kövesd a [képek feltöltése és címkézése szakaszt a Microsoft dokumentációjában az osztályozó gyorsindítójában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), hogy feltöltsd a tanítóképeidet. Címkézd az érett gyümölcsöt `ripe`-ként, az éretlent pedig `unripe`-ként.
+1. Kövesd a [képek feltöltése és címkézése című részt a Microsoft dokumentációjának osztályozó létrehozásáról szóló rövid útmutatójában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) a tanítóképek feltöltéséhez. Az érett gyümölcsöket címkézd így: `ripe`, az éretlen gyümölcsöket pedig így: `unripe`.
 
-    ![A feltöltési párbeszédablakok, amelyek érett és éretlen banánképek feltöltését mutatják](../../../../../translated_images/hu/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Az érett és éretlen banánokról készült képek feltöltését bemutató párbeszédpanelek](../../../../../translated_images/hu/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Kövesd a [osztályozó betanítása szakaszt a Microsoft dokumentációjában az osztályozó gyorsindítójában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier), hogy betanítsd az osztályozót a feltöltött képekkel.
+1. Kövesd a [az osztályozó betanítása című részt a Microsoft dokumentációjának osztályozó létrehozásáról szóló rövid útmutatójában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) az osztályozó feltöltött képekkel való betanításához.
 
-    A betanítási típus kiválasztásakor válaszd a **Gyors betanítás** opciót.
+    A rendszer felkínálja a tanítás típusának kiválasztását. Válaszd a **Quick Training**.
 
-Az osztályozó ezután elkezdi a tanulást. A betanítás néhány percet vesz igénybe.
+Ezután az osztályozó betanítása elindul. A folyamat befejezése néhány percet vesz igénybe.
 
-> 🍌 Ha úgy döntesz, hogy megeszed a gyümölcsöt, amíg az osztályozó tanul, győződj meg róla, hogy van elég képed a teszteléshez!
+> 🍌 Ha úgy döntesz, hogy megeszed a gyümölcseidet, miközben az osztályozó betanítása folyik, előbb győződj meg róla, hogy elegendő tesztképed van!
 
-## Teszteld az osztályozódat
+## A képosztályozó tesztelése
 
-Miután az osztályozó betanult, tesztelheted egy új képpel, hogy osztályozza.
+Miután az osztályozó betanítása befejeződött, tesztelheted úgy, hogy egy új képet adsz meg neki osztályozásra.
 
-### Feladat - teszteld az osztályozódat
+### Feladat – teszteld a képosztályozódat
 
-1. Kövesd a [modell tesztelése szakaszt a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model), hogy teszteld az osztályozódat. Használd azokat a tesztképeket, amelyeket korábban készítettél, ne azokat, amelyeket a tanításhoz használtál.
+1. Kövesd a [a modell teszteléséről szóló dokumentációt a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) a képosztályozó teszteléséhez. A korábban létrehozott tesztképeket használd, ne azokat, amelyeket a betanításhoz használtál.
 
-    ![Egy éretlen banán, amelyet 98,9%-os valószínűséggel éretlennek, és 1,1%-os valószínűséggel érettnek osztályozott](../../../../../translated_images/hu/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Egy éretlen banánt éretlenként jósolt meg, 98,9%-os valószínűséggel; az érettként való besorolás valószínűsége 1,1%](../../../../../translated_images/hu/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Próbáld ki az összes tesztképet, amelyhez hozzáférsz, és figyeld meg a valószínűségeket.
+1. Próbáld ki az összes rendelkezésedre álló tesztképet, és figyeld meg a valószínűségeket.
 
-## Tanítsd újra az osztályozódat
+## A képosztályozó újbóli betanítása
 
-Amikor teszteled az osztályozódat, előfordulhat, hogy nem a várt eredményeket kapod. Az osztályozók gépi tanulást használnak, hogy előrejelzéseket készítsenek arról, mi van egy képen, a kép bizonyos jellemzői alapján, amelyek valószínűleg megfelelnek egy adott címkének. Nem érti, mi van a képen - nem tudja, mi az a banán, és nem érti, mi teszi a banánt banánná, nem pedig hajóvá. Az osztályozódat javíthatod, ha újratanítod olyan képekkel, amelyeket rosszul osztályozott.
+Az osztályozó tesztelésekor előfordulhat, hogy nem a várt eredményeket kapod. A képosztályozók gépi tanulással jósolják meg, mi látható egy képen. Ehhez annak valószínűségeit veszik alapul, hogy a kép bizonyos jellemzői megfelelnek-e egy adott címkének. Nem értik, mi látható a képen – nem tudják, mi az a banán, és azt sem értik, mitől banán egy banán, nem pedig csónak. Az osztályozó teljesítményét javíthatod azzal, ha újra betanítod azokon a képeken, amelyeket rosszul osztályozott.
 
-Minden alkalommal, amikor előrejelzést készítesz a gyors teszt opcióval, a kép és az eredmények elmentésre kerülnek. Ezeket a képeket felhasználhatod a modell újratanítására.
+Valahányszor előrejelzést készítesz a gyors tesztelési lehetőséggel, a rendszer eltárolja a képet és az eredményeket. Ezeket a képeket felhasználhatod a modell újbóli betanításához.
 
-### Feladat - tanítsd újra az osztályozódat
+### Feladat – tanítsd be újra a képosztályozódat
 
-1. Kövesd a [prediktált képek használata a tanításhoz szakaszt a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training), hogy újratanítsd a modelledet, a helyes címkét használva minden képhez.
+1. Kövesd a [az előrejelzett kép felhasználása a betanításhoz című dokumentációt a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) a modell újbóli betanításához, minden képhez a megfelelő címkét használva.
 
-1. Miután a modelledet újratanítottad, teszteld új képeken.
+1. A modell újbóli betanítása után teszteld új képekkel.
 
 ---
 
 ## 🚀 Kihívás
 
-Mit gondolsz, mi történne, ha egy eper képét használnád egy banánokra betanított modellel, vagy egy felfújható banán képét, vagy egy banánjelmezbe öltözött ember képét, vagy akár egy sárga rajzfilmfigurát, például valakit a Simpson családból?
+Szerinted mi történne, ha banánokon betanított modellt használnál egy eperről, egy felfújható banánról, egy banánjelmezbe öltözött emberről vagy akár egy sárga rajzfilmfiguráról, például a Simpson család egyik szereplőjéről készült képpel?
 
-Próbáld ki, és nézd meg, mik az előrejelzések. Képeket találhatsz a próbához a [Bing képkereső](https://www.bing.com/images/trending) segítségével.
+Próbáld ki, és nézd meg, milyen előrejelzéseket ad. Kipróbálható képeket a [Bing képkeresővel](https://www.bing.com/images/trending).
 
 ## Előadás utáni kvíz
 
@@ -214,14 +224,16 @@ Próbáld ki, és nézd meg, mik az előrejelzések. Képeket találhatsz a pró
 
 ## Áttekintés és önálló tanulás
 
-* Amikor betanítottad az osztályozódat, láthattál értékeket a *Pontosság*, *Visszahívás* és *AP* mutatókra, amelyek értékelik a létrehozott modellt. Olvass utána, mik ezek az értékek a [osztályozó értékelése szakaszban az osztályozó gyorsindítójában a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
-* Olvass utána, hogyan javíthatod az osztályozódat a [Custom Vision modell javítása szakaszban a Microsoft dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
+* Az osztályozó betanításakor a következő értékeket láthattad: *Precizitás*, *Visszahívás*, és *AP* amelyek a létrehozott modellt jellemzik. Olvass utána ezeknek az értékeknek a Microsoft dokumentációjának osztályozó létrehozásáról szóló rövid útmutatójában, az [az osztályozó értékelése című részben](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Olvass utána, hogyan javíthatod az osztályozódat a Microsoft dokumentációjának [a Custom Vision-modell javításáról szóló részében](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Feladat
 
-[Tanítsd az osztályozódat több gyümölcsre és zöldségre](assignment.md)
+[Tanítsd be az osztályozódat többféle gyümölcs és zöldség felismerésére](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

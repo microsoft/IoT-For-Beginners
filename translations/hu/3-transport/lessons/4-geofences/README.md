@@ -1,58 +1,58 @@
 # Geokerítések
 
-![A lecke vázlatos áttekintése](../../../../../translated_images/hu/lesson-14.63980c5150ae3c15.webp)
+![Az óra áttekintése vázlatrajzon](../../../../../translated_images/hu/lesson-14.63980c5150ae3c15.webp)
 
-> Vázlatrajz: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> A vázlatrajz készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-Ez a videó bemutatja a geokerítések működését és azok használatát az Azure Maps-ben, amelyekről ebben a leckében lesz szó:
+Ez a videó áttekintést nyújt a geokerítésekről és azok Azure Mapsben való használatáról; ezekkel a témákkal foglalkozunk ebben az órában:
 
-[![Geokerítések az Azure Maps segítségével a Microsoft Developer IoT show-ból](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Geokerítések az Azure Maps használatával – a Microsoft Developer IoT műsorából](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
 > 🎥 Kattints a fenti képre a videó megtekintéséhez
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Bevezetés
 
-Az elmúlt három leckében az IoT segítségével nyomon követted a teherautókat, amelyek a farmodról a feldolgozóközpontba szállítják a termékeidet. GPS-adatokat gyűjtöttél, elküldted azokat a felhőbe tárolásra, és megjelenítetted egy térképen. A következő lépés az ellátási láncod hatékonyságának növelésében az, hogy értesítést kapj, amikor egy teherautó közeledik a feldolgozóközponthoz, hogy a kirakodáshoz szükséges személyzet készen álljon targoncákkal és egyéb eszközökkel, amint a jármű megérkezik. Így gyorsan kirakodhatnak, és nem kell fizetned a teherautó és a sofőr várakozásáért.
+Az elmúlt 3 leckében IoT segítségével követted nyomon azokat a teherautókat, amelyek a terményeidet a gazdaságodból egy feldolgozóközpontba szállítják. GPS-adatokat gyűjtöttél, elküldted őket a felhőbe tárolásra, majd megjelenítetted egy térképen. Az ellátási lánc hatékonyságának növeléséhez a következő lépés az, hogy értesítést kapj, amikor egy teherautó hamarosan megérkezik a feldolgozóközpontba, így a kirakodáshoz szükséges személyzet targoncákkal és egyéb felszereléssel felkészülhet a jármű érkezésére. Így gyorsan kirakodhatják az árut, és nem kell fizetned azért, hogy a teherautó és a sofőr várakozzon.
 
-Ebben a leckében megismered a geokerítéseket – meghatározott földrajzi régiókat, például egy feldolgozóközpont 2 km-es körzetét –, és azt, hogyan tesztelheted, hogy a GPS-koordináták egy geokerítésen belül vagy kívül vannak-e, hogy láthasd, a GPS-érzékelőd megérkezett-e egy területre vagy elhagyta azt.
+Ebben a leckében a geokerítésekről tanulsz: ezek meghatározott földrajzi területek, például egy feldolgozóközponttól 2 percnyi autóútra lévő terület. Azt is megtanulod, hogyan ellenőrizd, hogy a GPS-koordináták egy geokerítésen belül vagy kívül vannak-e, így megállapíthatod, hogy a GPS-érzékelőd megérkezett-e egy területre, vagy elhagyta azt.
 
 Ebben a leckében a következőkről lesz szó:
 
-* [Mik azok a geokerítések](../../../../../3-transport/lessons/4-geofences)
-* [Geokerítés meghatározása](../../../../../3-transport/lessons/4-geofences)
-* [Pontok tesztelése egy geokerítés ellen](../../../../../3-transport/lessons/4-geofences)
-* [Geokerítések használata szerver nélküli kódból](../../../../../3-transport/lessons/4-geofences)
+* [Mik azok a geokerítések?](#what-are-geofences)
+* [Geokerítés meghatározása](#defining-a-geofence)
+* [Pontok ellenőrzése geokerítéshez viszonyítva](#testing-points-against-a-geofence)
+* [Geokerítések használata kiszolgáló nélküli kódból](#use-geofences-from-serverless-code)
 
-> 🗑 Ez a projekt utolsó leckéje, ezért a lecke és a feladat befejezése után ne felejtsd el törölni a felhőszolgáltatásaidat. A feladat elvégzéséhez szükséged lesz ezekre a szolgáltatásokra, ezért először győződj meg róla, hogy befejezted a feladatot.
+> 🗑 Ez a projekt utolsó leckéje, ezért a lecke és a feladat elvégzése után ne felejtsd el törölni a felhőszolgáltatásaidat. A feladat elvégzéséhez szükséged lesz ezekre a szolgáltatásokra, ezért előbb mindenképpen végezd el a feladatot.
 >
-> Ha szükséges, olvasd el [a projekt törlésének útmutatóját](../../../clean-up.md) az utasításokért.
+> Ha szükséges, olvasd el [a projekt tisztításáról szóló útmutatót](../../../clean-up.md) a művelet végrehajtására vonatkozó utasításokért.
 
-## Mik azok a geokerítések
+## Mik azok a geokerítések?
 
-A geokerítés egy virtuális határ egy valós földrajzi régió körül. A geokerítések lehetnek körök, amelyeket egy pont és egy sugár határoz meg (például egy 100 méter széles kör egy épület körül), vagy poligonok, amelyek egy területet fednek le, például egy iskolaövezetet, városhatárt, egyetemi vagy irodai kampuszt.
+A geokerítés egy valós földrajzi terület virtuális határa. A geokerítések lehetnek egy ponttal és sugárral meghatározott körök (például egy épület körüli, 100 m széles kör)vagy egy területet lefedő sokszögek, például egy iskolai övezet, egy város határa vagy egy egyetemi vagy irodai kampusz.
 
-![Néhány geokerítés példa, amely egy kör alakú geokerítést mutat a Microsoft vállalati boltja körül, és egy poligon geokerítést a Microsoft nyugati kampusza körül](../../../../../translated_images/hu/geofence-examples.172fbc534665769f.webp)
+![Geokerítési példák: kör alakú geokerítés a Microsoft vállalati boltja körül, valamint sokszög alakú geokerítés a Microsoft nyugati kampusza körül](../../../../../translated_images/hu/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Lehet, hogy már használtál geokerítéseket anélkül, hogy tudtál volna róla. Ha például az iOS emlékeztetők alkalmazásában vagy a Google Keepben helyalapú emlékeztetőt állítottál be, akkor geokerítést használtál. Ezek az alkalmazások a megadott hely alapján geokerítést állítanak fel, és értesítenek, amikor a telefonod belép a geokerítésbe.
+> 💁 Lehet, hogy már használtál geokerítést anélkül, hogy tudtál volna róla. Ha hely alapján állítottál be emlékeztetőt az iOS Emlékeztetők alkalmazásában vagy a Google Keepben, akkor már használtál geokerítést. Ezek az alkalmazások a megadott hely alapján geokerítést hoznak létre, és értesítenek, amikor a telefonod belép a geokerítés területére.
 
-Számos oka lehet annak, hogy miért szeretnéd tudni, hogy egy jármű egy geokerítésen belül vagy kívül van:
+Számos oka lehet annak, hogy tudni szeretnéd, egy jármű egy geokerítésen belül vagy kívül tartózkodik-e:
 
-* Kirakodás előkészítése – ha értesítést kapsz arról, hogy egy jármű megérkezett a helyszínre, a személyzet felkészülhet a jármű kirakodására, csökkentve a jármű várakozási idejét. Ez lehetővé teszi, hogy a sofőr kevesebb várakozási idővel több szállítást végezzen egy nap alatt.
-* Adózási megfelelés – egyes országok, például Új-Zéland, az útdíjakat csak a közutakon megtett távolság alapján számítják ki dízeljárművek esetében. A geokerítések használatával nyomon követheted a közutakon megtett távolságot a magánutakon, például farmokon vagy fakitermelő területeken megtett távolsággal szemben.
-* Lopásfigyelés – ha egy járműnek csak egy bizonyos területen, például egy farmon belül kellene maradnia, és elhagyja a geokerítést, akkor lehet, hogy ellopták.
-* Helyszíni megfelelés – egy munkaterület, farm vagy gyár bizonyos részei bizonyos járművek számára tiltottak lehetnek, például a műtrágyát és növényvédő szereket szállító járműveket távol kell tartani a bioélelmiszert termelő mezőktől. Ha egy geokerítésbe belépnek, akkor a jármű megszegi a szabályokat, és a sofőrt értesíteni lehet.
+* Felkészülés a kirakodásra – ha értesítést kapsz arról, hogy egy jármű megérkezett a telephelyre, a személyzet felkészülhet a kirakodásra, így csökken a jármű várakozási ideje. Így a sofőr kevesebb várakozással több kiszállítást teljesíthet egy nap alatt.
+* Adózási megfelelőség – egyes országokban, például Új-Zélandon, a dízelüzemű járművek után a közutakon való közlekedés során az adott jármű tömege alapján kell útdíjat fizetni. A geokerítések segítségével nyomon követheted a közutakon megtett távolságot, elkülönítve a magánutakon, például gazdaságokban vagy fakitermelési területeken megtett távolságtól.
+* Lopásfigyelés – ha egy járműnek csak egy adott területen, például egy gazdaságban szabad tartózkodnia, és elhagyja a geokerítést, akkor lehet, hogy ellopták.
+* Helyszíni előírások betartása – egy munkaterület, gazdaság vagy gyár egyes részei tiltottak lehetnek bizonyos járművek számára. Például a műtrágyát és növényvédő szereket szállító járműveket távol kell tartani az ökológiai terményeket termesztő földektől. Ha egy jármű belép egy geokerítéssel védett területre, akkor nem tartja be az előírásokat, és értesíteni lehet a sofőrt.
 
-✅ Tudsz más felhasználási módokat kitalálni a geokerítésekre?
+✅ Eszedbe jut más felhasználási módja a geokerítéseknek?
 
-Az Azure Maps, amelyet az előző leckében használtál a GPS-adatok megjelenítésére, lehetővé teszi geokerítések meghatározását, majd annak tesztelését, hogy egy pont a geokerítésen belül vagy kívül van-e.
+Az Azure Maps szolgáltatás, amelyet az előző leckében a GPS-adatok megjelenítésére használtál, lehetővé teszi geokerítések meghatározását, majd annak ellenőrzését, hogy egy pont a geokerítésen belül vagy kívül van-e.
 
 ## Geokerítés meghatározása
 
-A geokerítéseket GeoJSON formátumban határozzuk meg, ugyanúgy, mint az előző leckében a térképre felvett pontokat. Ebben az esetben azonban nem `Point` értékekből álló `FeatureCollection`, hanem egy `Polygon`-t tartalmazó `FeatureCollection`.
+A geokerítéseket GeoJSON használatával határozzuk meg, ugyanúgy, mint az előző leckében a térképhez hozzáadott pontokat. Ebben az esetben ahelyett, hogy egy `FeatureCollection` típusú `Point` értékekből állna, ez egy `FeatureCollection` objektum, amely egy `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ A geokerítéseket GeoJSON formátumban határozzuk meg, ugyanúgy, mint az elő
 }
 ```
 
-A poligon minden pontját egy hosszúsági és szélességi párként definiáljuk egy tömbben, és ezek a pontok egy tömbben vannak, amelyet `coordinates`-ként állítunk be. Az előző leckében a `Point` esetében a `coordinates` egy két értéket tartalmazó tömb volt (szélesség és hosszúság), míg a `Polygon` esetében ez egy tömbök tömbje, amely két értéket tartalmaz (hosszúság, szélesség).
+A sokszög minden pontját egy tömbben megadott hosszúsági és szélességi fokpár határozza meg, ezek a pontok pedig egy tömbben szerepelnek, amely a következőként van beállítva: `coordinates`Egy `Point` az előző leckéből a `coordinates` egy tömb volt, amely 2 értéket, a szélességi és a hosszúsági fokot tartalmazta egy `Polygon` esetén ez egy tömbökből álló tömb, amely 2 értéket tartalmaz: hosszúsági és szélességi fokot.
 
-> 💁 Ne feledd, hogy a GeoJSON a pontok esetében `hosszúság, szélesség` sorrendet használ, nem pedig `szélesség, hosszúság` sorrendet.
+> 💁 Ne feledd, hogy a GeoJSON a pontokhoz `longitude, latitude` használ, nem pedig `latitude, longitude`
 
-A poligon koordináták tömbje mindig egy bejegyzéssel több, mint a poligon pontjainak száma, az utolsó bejegyzés megegyezik az elsővel, lezárva a poligont. Például egy téglalap esetében 5 pont lenne.
+A sokszög koordinátatömbje mindig eggyel több elemet tartalmaz, mint a sokszög pontjainak száma: az utolsó elem megegyezik az elsővel, így zárja le a sokszöget. Egy téglalap esetén például 5 pont szerepelne.
 
-![Egy téglalap koordinátákkal](../../../../../translated_images/hu/polygon-points.302193da381cb415.webp)
+![Téglalap koordinátákkal](../../../../../translated_images/hu/polygon-points.302193da381cb415.webp)
 
-A fenti képen egy téglalap látható. A poligon koordináták a bal felső sarokban kezdődnek 47,-122-nél, majd jobbra haladnak 47,-121-hez, majd lefelé 46,-121-hez, majd balra 46,-122-höz, végül vissza az indulóponthoz 47,-122-nél. Ez 5 pontot ad a poligonnak – bal felső, jobb felső, jobb alsó, bal alsó, majd bal felső a lezáráshoz.
+A fenti képen egy téglalap látható. A sokszög koordinátái a bal felső pontból indulnak (47,-122), majd jobbra haladnak a (47,-121) ponthoz, utána lefelé a (46,-121) ponthoz, majd jobbra a (46,-122) ponthoz, végül vissza a kezdőponthoz (47,-122). Így a sokszögnek 5 pontja van: bal felső, jobb felső, jobb alsó, bal alsó, majd ismét a bal felső pont a sokszög lezárásához.
 
-✅ Próbálj meg egy GeoJSON poligont létrehozni az otthonod vagy az iskolád körül. Használj egy eszközt, például a [GeoJSON.io](https://geojson.io/) oldalt.
+✅ Próbálj GeoJSON-sokszöget létrehozni az otthonod vagy az iskolád körül. Használj például egy olyan eszközt, mint a [GeoJSON.io](https://geojson.io/).
 
 ### Feladat – geokerítés meghatározása
 
-Ahhoz, hogy egy geokerítést használni tudj az Azure Maps-ben, először fel kell töltened azt az Azure Maps fiókodba. A feltöltés után kapsz egy egyedi azonosítót, amelyet használhatsz a pont tesztelésére a geokerítés ellen. A geokerítések feltöltéséhez az Azure Maps-be a térképek webes API-ját kell használnod. Az Azure Maps webes API-ját egy [curl](https://curl.se) nevű eszközzel hívhatod meg.
+Ahhoz, hogy geokerítést használj az Azure Mapsben, először fel kell töltened az Azure Maps-fiókodba. A feltöltés után kapsz egy egyedi azonosítót, amellyel ellenőrizheted, hogy egy pont a geokerítésen belül van-e. A geokerítések Azure Mapsbe való feltöltéséhez a térképszolgáltatás webes API-ját kell használnod. Az Azure Maps webes API-ját egy [curl](https://curl.se).
 
-> 🎓 A Curl egy parancssori eszköz, amely lehetővé teszi webes végpontok elérését.
+> 🎓 A Curl egy parancssori eszköz, amellyel webes végpontokhoz intézhetsz kéréseket
 
-1. Ha Linuxot, macOS-t vagy egy újabb Windows 10 verziót használsz, valószínűleg már telepítve van a curl. Futtasd a következő parancsot a terminálban vagy a parancssorban az ellenőrzéshez:
+1. Ha Linuxot, macOS-t vagy a Windows 10 egy újabb verzióját használod, valószínűleg már telepítve van a curl. Ellenőrzésként futtasd a következő parancsot a terminálban vagy parancssorban:
 
     ```sh
     curl --version
     ```
 
-    Ha nem látsz verzióinformációt a curl-ről, akkor telepítened kell azt a [curl letöltési oldaláról](https://curl.se/download.html).
+    Ha nem jelennek meg a curl verziójára vonatkozó információk, telepítened kell a [curl letöltési oldaláról](https://curl.se/download.html).
 
-    > 💁 Ha jártas vagy a Postman használatában, akkor azt is használhatod, ha úgy jobban tetszik.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Hozz létre egy GeoJSON fájlt, amely tartalmaz egy poligont. Ezt a GPS-érzékelőddel fogod tesztelni, ezért hozz létre egy poligont az aktuális helyed körül. Ezt manuálisan is megteheted az alábbi GeoJSON példa szerkesztésével, vagy használhatsz egy eszközt, például a [GeoJSON.io](https://geojson.io/) oldalt.
+1. Hozz létre egy sokszöget tartalmazó GeoJSON-fájlt. Ezt a GPS-érzékelőd segítségével fogod tesztelni, ezért rajzolj sokszöget az aktuális tartózkodási helyed köré. Létrehozhatod kézzel a fenti GeoJSON-példa szerkesztésével, vagy használhatsz egy olyan eszközt, mint a [GeoJSON.io](https://geojson.io/).
 
-    A GeoJSON-nak tartalmaznia kell egy `FeatureCollection`-t, amely egy `Feature`-t tartalmaz `geometry`-vel, amelynek típusa `Polygon`.
+    A GeoJSON-nak tartalmaznia kell egy `FeatureCollection`objektumot, amely egy `Feature` típusú `geometry` elemet tartalmaz `Polygon`.
 
-    **KÖTELEZŐ** továbbá hozzáadni egy `properties` elemet ugyanarra a szintre, mint a `geometry` elem, és ennek tartalmaznia kell egy `geometryId`-t:
+    Feltétlenül **KELL** hozzáadnod egy `properties` elemet is, a `geometry` elemmel azonos szinten; ennek egy `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Ahhoz, hogy egy geokerítést használni tudj az Azure Maps-ben, először fel k
     }
     ```
 
-    Ha a [GeoJSON.io](https://geojson.io/) oldalt használod, akkor manuálisan kell hozzáadnod ezt az elemet az üres `properties` elemhez, akár a JSON fájl letöltése után, akár az alkalmazás JSON szerkesztőjében.
+    Ha a [GeoJSON.io](https://geojson.io/)eszközt használod, akkor ezt az elemet kézzel kell hozzáadnod az üres `properties` elemhez, vagy a JSON-fájl letöltése után, vagy az alkalmazás JSON-szerkesztőjében.
 
-    Ez a `geometryId` egyedi kell, hogy legyen ebben a fájlban. Több geokerítést is feltölthetsz több `Feature`-ként ugyanabban a `FeatureCollection`-ben, amennyiben mindegyiknek különböző `geometryId`-ja van. A poligonoknak lehet ugyanaz a `geometryId`-juk, ha külön fájlból, külön időben töltik fel őket.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Mentse el ezt a fájlt `geofence.json` néven, és navigálj oda, ahol elmentetted a terminálban vagy konzolban.
+1. Mentsd el ezt a fájlt a következő néven: `geofence.json`, majd navigálj a terminálban vagy konzolban arra a helyre, ahová mentetted.
 
-1. Futtasd a következő curl parancsot a GeoFence létrehozásához:
+1. Futtasd a következő curl-parancsot a GeoFence létrehozásához:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ Ahhoz, hogy egy geokerítést használni tudj az Azure Maps-ben, először fel k
          --data @geofence.json
     ```
 
-    Cseréld ki a `<subscription_key>` értéket az Azure Maps fiókod API kulcsára.
+    Cseréld le a `<subscription_key>` részt az URL-ben az Azure Maps-fiókod API-kulcsára.
 
-    Az URL-t a térképadatok feltöltésére használják a `https://atlas.microsoft.com/mapData/upload` API-n keresztül. A hívás tartalmaz egy `api-version` paramétert, amely meghatározza, hogy melyik Azure Maps API-t használja, ez lehetővé teszi az API időbeli változását, miközben fenntartja a visszafelé kompatibilitást. A feltöltött adatformátum `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    Ez a POST kérést futtatja a feltöltési API-ra, és visszaad egy válaszfejlécek listáját, amely tartalmaz egy `location` nevű fejlécet.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Ahhoz, hogy egy geokerítést használni tudj az Azure Maps-ben, először fel k
     content-length: 0
     ```
 
-    > 🎓 Webes végpont hívásakor paramétereket adhatsz a híváshoz úgy, hogy a `?` után kulcs-érték párokat adsz meg `kulcs=érték` formátumban, az egyes kulcs-érték párokat `&` jellel elválasztva.
+    > 🎓 Webes végpont meghívásakor paramétereket adhatsz át a hívásnak egy `?` hozzáadásával, amelyet kulcs-érték párok követnek `key=value`; a kulcs-érték párokat `&`.
 
-1. Az Azure Maps nem dolgozza fel az adatokat azonnal, ezért ellenőrizned kell, hogy a feltöltési kérés befejeződött-e a `location` fejlécben megadott URL használatával. Küldj egy GET kérést erre a helyre az állapot ellenőrzéséhez. Az `location` URL végére hozzá kell adnod az előfizetési kulcsodat úgy, hogy `&subscription-key=<subscription_key>`-et adsz hozzá, ahol `<subscription_key>` az Azure Maps fiókod API kulcsa. Futtasd a következő parancsot:
+1. elválasztva. Az Azure Maps nem dolgozza fel azonnal a kérést, ezért ellenőrizned kell, hogy befejeződött-e a feltöltési kérés: ehhez használd a `location` fejlécben megadott URL-t. Küldj GET-kérést erre a címre az állapot ellenőrzéséhez. Az előfizetési kulcsot a `location` URL végéhez kell hozzáadnod a `&subscription-key=<subscription_key>` hozzáfűzésével, és a `<subscription_key>` részt az Azure Maps-fiókod API-kulcsára kell cserélned. Futtasd a következő parancsot:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Cseréld ki a `<location>` értéket a `location` fejléc értékére, és `<subscription_key>`-t az Azure Maps fiókod API kulcsára.
+    Cseréld le a `<location>` részt a `location` fejléc értékére, a `<subscription_key>` részt pedig az Azure Maps-fiókod API-kulcsára.
 
-1. Ellenőrizd a válaszban a `status` értékét. Ha nem `Succeeded`, várj egy percet, majd próbáld újra.
+1. Ellenőrizd a válaszban a `status` értékét. Ha nem `Succeeded`értékű, várj egy percet, majd próbáld újra.
 
-1. Amint az állapot `Succeeded` értéket ad vissza, nézd meg a válaszban a `resourceLocation` értékét. Ez tartalmazza a GeoJSON objektum egyedi azonosítójának (UDID) részleteit. Az UDID a `metadata/` után található érték, az `api-version` nélkül. Például, ha a `resourceLocation`:
+1. Ha az állapot `Succeeded`értékkel tér vissza, nézd meg a válasz `resourceLocation` részét. Ez tartalmazza a GeoJSON-objektum egyedi azonosítójára vonatkozó adatokat, amelyet (UDID-nek neveznek) . Az UDID a `metadata/`utáni érték, a `api-version`nélkül. Például, ha a `resourceLocation` értéke ez volt:
 
     ```json
     {
@@ -187,67 +187,70 @@ Ahhoz, hogy egy geokerítést használni tudj az Azure Maps-ben, először fel k
     }
     ```
 
-    Akkor az UDID `7c3776eb-da87-4c52-ae83-caadf980323a` lenne.
+    akkor az UDID a következő lenne: `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Jegyezd fel ezt az UDID-t, mert szükséged lesz rá a geokerítés teszteléséhez.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Pontok tesztelése egy geokerítés ellen
+## Pontok ellenőrzése geokerítéshez viszonyítva
 
-Miután a poligont feltöltötted az Azure Maps-be, tesztelheted, hogy egy pont a geokerítésen belül vagy kívül van-e. Ezt úgy teheted meg, hogy egy webes API kérést küldesz, amelyben megadod a geokerítés UDID-ját, valamint a tesztelendő pont szélességi és hosszúsági koordinátáit.
+Miután feltöltötted a sokszöget az Azure Mapsbe, ellenőrizhetsz egy pontot, hogy a geokerítésen belül vagy kívül van-e. Ehhez webes API-kérést kell küldened, amelyben megadod a geokerítés UDID-jét, valamint az ellenőrizni kívánt pont szélességi és hosszúsági fokát.
 
-A kérés során megadhatsz egy `searchBuffer` nevű értéket is. Ez azt határozza meg, hogy az API milyen pontossággal térjen vissza eredményekkel. Ennek oka, hogy a GPS nem tökéletesen pontos, és néha a helyek méterekkel vagy még többel is eltérhetnek. Az alapértelmezett keresési puffer 50 méter, de 0 és 500 méter közötti értékeket is beállíthatsz.
+A kérés elküldésekor egy úgynevezett `searchBuffer`értéket is átadhatsz. Ez határozza meg, milyen pontossággal adja vissza az eredményeket a Maps API. Erre azért van szükség, mert a GPS nem teljesen pontos, és a helyadatok néha akár több méterrel is eltérhetnek. A keresési puffer alapértelmezett értéke 50 m, de 0 m és 500 m közötti értéket is beállíthatsz.
 
-Az API hívás eredményei között szerepel egy `distance` nevű érték, amely a geokerítés széléhez legközelebbi pont távolságát méri. Ez pozitív érték, ha a pont a geokerítésen kívül van, és negatív, ha a geokerítésen belül van. Ha ez a távolság kisebb, mint a keresési puffer, akkor az aktuális távolság méterben kerül visszaadásra, különben az érték 999 vagy -999. A 999 azt jelenti, hogy a pont a geokerítésen kívül van a keresési pufferen túl, a -999 pedig azt, hogy a pont a geokerítésen belül van a keresési pufferen túl.
+Az API-hívás eredményének egyik része egy `distance` érték, amelyet a geokerítés széléhez legközelebbi pontig mérnek: pozitív, ha a pont a geokerítésen kívül van, és negatív, ha belül. Ha ez a távolság kisebb a keresési puffernél, akkor a tényleges távolságot kapod meg méterben; ellenkező esetben az érték 999 vagy -999. A 999 azt jelenti, hogy a pont a keresési puffernél messzebb van a geokerítésen kívül, a -999 pedig azt, hogy a keresési puffernél messzebb van a geokerítésen belül.
 
-![Egy geokerítés 50 méteres keresési pufferrel](../../../../../translated_images/hu/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Geokerítés 50 m-es keresési pufferrel](../../../../../translated_images/hu/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-A fenti képen a geokerítésnek 50 méteres keresési puffere van.
+A fenti képen a geokerítés körül 50 m-es keresési puffer látható.
 
-* Egy pont a geokerítés közepén, jóval a keresési pufferen belül, távolsága **-999**
-* Egy pont jóval a keresési pufferen kívül, távolsága **999**
-* Egy pont a geokerítésen belül és a keresési pufferen belül, 6 méterre a geokerítéstől, távolsága **6m**
-* Egy pont a geokerítésen kívül és a keresési pufferen belül, 39 méterre a geokerítéstől, távolsága **39m**
+* A geokerítés közepén, a keresési pufferen belül jóval elhelyezkedő pont távolságértéke **-999**
+* A keresési puffertől jóval távolabb lévő pont távolságértéke **999**
+* A geokerítésen belüli, a keresési pufferen belül 6 m-re lévő pont távolságértéke **6 m**
+* A geokerítésen kívüli, a keresési pufferen belül 39 m-re lévő pont távolságértéke **39 m**
 
-Fontos ismerni a geokerítés széléhez mért távolságot, és ezt más információkkal, például más GPS-olvasatokkal, sebességgel és úti adatokkal kombinálni, amikor döntéseket hozol egy jármű helyzete alapján.
+Fontos ismerni a geokerítés szélétől mért távolságot, és ezt más információkkal – például további GPS-adatokkal, a sebességgel és az úthálózat adataival – együtt figyelembe venni, amikor a jármű helyzete alapján hozunk döntéseket.
 
-Például képzeld el, hogy a GPS
-A fenti képen egy geokerítés látható a Microsoft campus egy részén. A piros vonal egy teherautó útját mutatja az 520-as úton, körökkel jelölve a GPS-leolvasásokat. A legtöbb leolvasás pontos és az 520-as úton van, de van egy pontatlan leolvasás a geokerítésen belül. Ez a leolvasás nem lehet helyes – nincsenek utak, amelyek lehetővé tennék, hogy a teherautó hirtelen letérjen az 520-as útról a campusra, majd visszatérjen az 520-as útra. A geokerítést ellenőrző kódnak figyelembe kell vennie az előző leolvasásokat, mielőtt a geokerítés teszt eredményei alapján cselekedne.
+Képzeld el például, hogy a GPS-adatok szerint egy jármű egy olyan úton halad, amely a geokerítés mellett fut. Ha egyetlen pontatlan GPS-adat a geokerítésen belülre helyezi a járművet, annak ellenére, hogy nincs oda vezető út, akkor figyelmen kívül lehet hagyni.
 
-✅ Milyen további adatokat lenne szükséges ellenőrizni, hogy megállapítsuk, egy GPS-leolvasás helyesnek tekinthető-e?
+![GPS-nyomvonal, amelyen egy jármű a 520-as úton elhalad a Microsoft kampusza mellett; az úton rögzített GPS-adatok közül egy kivételével mind a geokerítésen kívül található](../../../../../translated_images/hu/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-### Feladat - pontok tesztelése geokerítés ellen
+A fenti képen a Microsoft kampuszának egy részét geokerítés veszi körül. A piros vonal egy teherautó útját mutatja a 520-as úton, a körök pedig a GPS-adatokat jelölik. Ezek többsége pontosan, a 520-as út mentén jelenik meg, de egy pontatlan adat a geokerítésen belül található. Ez az adat nem lehet helyes – nincsenek olyan utak, amelyeken a teherautó hirtelen letérhetne a 520-as útról a kampuszra, majd visszatérhetne a 520-as útra. A geokerítést ellenőrző kódnak a geokerítés tesztjének eredménye alapján történő műveletvégzés előtt figyelembe kell vennie a korábbi adatokat.
 
-1. Kezdje azzal, hogy összeállítja a webes API lekérdezés URL-jét. A formátum:
+✅ Milyen további adatokat kellene ellenőrizned annak megállapításához, hogy egy GPS-adat helyesnek tekinthető-e?
+
+### Feladat – pontok tesztelése geokerítéssel
+
+1. Kezdd a webes API-lekérdezés URL-jének összeállításával. A formátum a következő:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    Cserélje ki `<subscription_key>`-t az Azure Maps fiókjához tartozó API kulcsra.
+    Cseréld le a következőre: `<subscription_key>` az Azure Maps-fiókod API-kulcsa.
 
-    Cserélje ki `<UDID>`-t az előző feladatból származó geokerítés UDID-jére.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Cserélje ki `<lat>` és `<lon>`-t a tesztelni kívánt szélességi és hosszúsági fokra.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Ez az URL a `https://atlas.microsoft.com/spatial/geofence/json` API-t használja egy GeoJSON-nal definiált geokerítés lekérdezésére. Az `1.0` API verziót célozza meg. A `deviceId` paraméter kötelező, és annak az eszköznek a neve kell legyen, amelyből a szélességi és hosszúsági fok származik.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Az alapértelmezett keresési puffer 50 m, és ezt megváltoztathatja egy további `searchBuffer=<distance>` paraméter megadásával, ahol `<distance>` a keresési puffer távolsága méterben, 0-tól 500-ig.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Használja a curl-t, hogy GET kérést küldjön az URL-re:
+1. A curl használatával küldj GET-kérést erre az URL-re:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Ha `BadRequest` válaszkódot kap, az alábbi hibával:
+    > 💁 Ha a válaszkód `BadRequest`, a hibaüzenet pedig ez:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > akkor a GeoJSON fájlból hiányzik a `properties` szekció a `geometryId`-vel. Javítsa ki a GeoJSON fájlt, majd ismételje meg a fenti lépéseket, hogy új UDID-t kapjon.
+    > akkor a GeoJSON-ból hiányzik a `properties` szakasz a `geometryId`. Javítsd ki a GeoJSON-t, majd ismételd meg a fenti lépéseket az újbóli feltöltéshez és egy új UDID lekéréséhez.
 
-1. A válasz tartalmazni fog egy `geometries` listát, amelyben minden poligon szerepel, amelyet a geokerítés létrehozásához használt GeoJSON definiált. Minden geometria három érdekes mezőt tartalmaz: `distance`, `nearestLat` és `nearestLon`.
+1. A válasz egy `geometries`listát tartalmaz, egyet a geokerítés létrehozásához használt GeoJSON-ban megadott minden egyes sokszöghez. Minden geometriának 3 fontos mezője van: `distance`, `nearestLat` és `nearestLon`.
 
     ```output
     {
@@ -266,55 +269,55 @@ A fenti képen egy geokerítés látható a Microsoft campus egy részén. A pir
     }
     ```
 
-    * A `nearestLat` és `nearestLon` a geokerítés szélének azon pontjának szélességi és hosszúsági foka, amely a legközelebb van a tesztelt helyhez.
+    * `nearestLat` valamint `nearestLon` a tesztelt helyhez legközelebb eső, a geokerítés szélén található pont szélességi és hosszúsági koordinátái.
 
-    * A `distance` a tesztelt hely és a geokerítés szélének legközelebbi pontja közötti távolság. Negatív számok a geokerítésen belül, pozitív számok kívül. Ez az érték kevesebb lesz, mint 50 (az alapértelmezett keresési puffer), vagy 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Ismételje meg ezt többször, különböző helyekkel a geokerítésen belül és kívül.
+1. Ismételd meg ezt többször a geokerítésen belüli és kívüli helyekkel.
 
-## Geokerítések használata szerver nélküli kódból
+## Geokerítések használata kiszolgáló nélküli kódból
 
-Most hozzáadhat egy új trigger-t a Functions alkalmazásához, hogy a geokerítést tesztelje az IoT Hub GPS eseményadataival szemben.
+Most már hozzáadhatsz egy új eseményindítót a Functions-alkalmazásodhoz, amely a geokerítés alapján ellenőrzi az IoT Hub GPS-eseményadatait.
 
 ### Fogyasztói csoportok
 
-Ahogy az előző leckékből emlékezhet, az IoT Hub lehetővé teszi, hogy újra lejátsza azokat az eseményeket, amelyeket a hub fogadott, de még nem dolgozott fel. De mi történik, ha több trigger csatlakozik? Hogyan tudja, melyik dolgozta fel az eseményeket?
+Ahogy a korábbi leckékből emlékezhetsz, az IoT Hub lehetővé teszi a központ által már fogadott, de még fel nem dolgozott események újbóli lejátszását. De mi történik, ha több eseményindító csatlakozik? Honnan tudja, hogy mely eseményeket dolgozta fel az egyes eseményindítók?
 
-A válasz az, hogy nem tudja! Ehelyett több különálló kapcsolatot definiálhat az események olvasására, és mindegyik kezelheti az olvasatlan üzenetek újrajátszását. Ezeket *fogyasztói csoportoknak* nevezzük. Amikor csatlakozik az endpointhoz, megadhatja, melyik fogyasztói csoporthoz kíván csatlakozni. Az alkalmazás minden komponense más fogyasztói csoporthoz csatlakozik.
+A válasz az, hogy ezt nem tudja! Ehelyett több külön kapcsolatot is meghatározhatsz az események beolvasásához, és mindegyik kezelheti az olvasatlan üzenetek újbóli lejátszását. Ezeket *fogyasztói csoportoknak*. nevezzük. A végponthoz való csatlakozáskor megadhatod, hogy melyik fogyasztói csoporthoz szeretnél csatlakozni. Az alkalmazás minden összetevője más-más fogyasztói csoporthoz csatlakozik
 
-![Egy IoT Hub 3 fogyasztói csoporttal, amelyek ugyanazokat az üzeneteket osztják szét 3 különböző Functions alkalmazásnak](../../../../../translated_images/hu/consumer-groups.a3262e26fc27ba20.webp)
+![Egy IoT Hub, amely 3 fogyasztói csoporton keresztül ugyanazokat az üzeneteket juttatja el 3 különböző Functions-alkalmazásnak](../../../../../translated_images/hu/consumer-groups.a3262e26fc27ba20.webp)
 
-Elméletileg akár 5 alkalmazás is csatlakozhat minden fogyasztói csoporthoz, és mindegyik üzeneteket kap, amikor azok megérkeznek. A legjobb gyakorlat az, hogy minden fogyasztói csoporthoz csak egy alkalmazás férjen hozzá, hogy elkerülje az üzenetek duplikált feldolgozását, és biztosítsa, hogy újraindításkor minden sorban álló üzenet helyesen legyen feldolgozva. Például, ha a Functions alkalmazását helyben indítja el, miközben a felhőben is fut, mindkettő feldolgozná az üzeneteket, ami duplikált blobokat eredményezne a tárhelyfiókban.
+Elméletileg minden fogyasztói csoporthoz legfeljebb 5 alkalmazás csatlakozhat, és az üzenetek érkezésekor mindegyik megkapja őket. Ajánlott, hogy minden fogyasztói csoporthoz csak egyetlen alkalmazás férjen hozzá, így elkerülhető az üzenetek többszöri feldolgozása, és az újraindítás után az összes sorban álló üzenet megfelelően feldolgozható. Ha például a Functions-alkalmazásodat helyben is elindítod, miközben a felhőben is fut, mindkettő feldolgozza az üzeneteket, ami duplikált blobok tárolásához vezet a tárfiókban.
 
-Ha megnézi az IoT Hub triggerhez létrehozott `function.json` fájlt egy korábbi leckében, látni fogja a fogyasztói csoportot az esemény hub trigger kötési szekciójában:
+Ha megnézed az `function.json` IoT Hub-eseményindítóhoz tartozó fájlt, amelyet egy korábbi leckében hoztál létre, az eseményközpont eseményindítójának kötési szakaszában látni fogod a fogyasztói csoportot:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Amikor létrehoz egy IoT Hubot, automatikusan létrejön a `$Default` fogyasztói csoport. Ha új trigger-t szeretne hozzáadni, ezt egy új fogyasztói csoport használatával teheti meg.
+IoT Hub létrehozásakor alapértelmezés szerint létrejön a `$Default` fogyasztói csoport. Ha további eseményindítót szeretnél hozzáadni, egy új fogyasztói csoport használatával teheted meg.
 
-> 💁 Ebben a leckében egy másik funkciót fog használni a geokerítés tesztelésére, mint amit a GPS adatok tárolására használt. Ez azért van, hogy bemutassa, hogyan lehet fogyasztói csoportokat használni, és elkülöníteni a kódot, hogy könnyebben olvasható és érthető legyen. Egy éles alkalmazásban számos módon lehet ezt megtervezni – mindkettőt egy funkcióban elhelyezni, egy trigger-t használni a tárhelyfiókon, hogy futtasson egy funkciót a geokerítés ellenőrzésére, vagy több funkciót használni. Nincs "helyes út", ez az alkalmazás többi részétől és az igényektől függ.
+> 💁 Ebben a leckében az IoT Hub-tól kapott GPS-adatok tárolására használtól eltérő függvényt fogsz használni a geokerítés teszteléséhez. Ezzel azt mutatjuk be, hogyan használhatók a fogyasztói csoportok, és hogyan választható szét a kód, hogy könnyebb legyen elolvasni és megérteni. Egy éles alkalmazás felépítésére sokféle lehetőség van – mindkét feladat elvégezhető egy függvényben, a tárfiókon beállítható egy eseményindító, amely egy függvényt futtat a geokerítés ellenőrzéséhez, vagy több függvény is használható. Nincs egyetlen „helyes módszer”; ez az alkalmazás többi részétől és az igényeidtől függ.
 
-### Feladat - új fogyasztói csoport létrehozása
+### Feladat – új fogyasztói csoport létrehozása
 
-1. Futtassa az alábbi parancsot, hogy létrehozzon egy új fogyasztói csoportot `geofence` néven az IoT Hubhoz:
+1. Futtasd a következő parancsot egy új fogyasztói csoport létrehozásához, amelynek neve `geofence` az IoT Hubhoz:
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    Cserélje ki `<hub_name>`-t az IoT Hubhoz használt névre.
+    Cseréld le a következőre: `<hub_name>` az IoT Hub létrehozásakor megadott név.
 
-1. Ha látni szeretné az IoT Hub összes fogyasztói csoportját, futtassa az alábbi parancsot:
+1. Ha meg szeretnéd tekinteni egy IoT Hub összes fogyasztói csoportját, futtasd a következő parancsot:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Cserélje ki `<hub_name>`-t az IoT Hubhoz használt névre. Ez felsorolja az összes fogyasztói csoportot.
+    Cseréld le a következőre: `<hub_name>` az IoT Hub létrehozásakor megadott név. Ez felsorolja az összes fogyasztói csoportot.
 
     ```output
     Name      ResourceGroup
@@ -323,53 +326,53 @@ Amikor létrehoz egy IoT Hubot, automatikusan létrejön a `$Default` fogyasztó
     geofence  gps-sensor
     ```
 
-> 💁 Amikor az IoT Hub eseménymonitorját futtatta egy korábbi leckében, az a `$Default` fogyasztói csoporthoz csatlakozott. Ezért nem tudja futtatni az eseménymonitor és az esemény trigger-t egyszerre. Ha mindkettőt futtatni szeretné, akkor más fogyasztói csoportokat használhat az összes Functions alkalmazáshoz, és megtarthatja a `$Default`-ot az eseménymonitorhoz.
+> 💁 Amikor egy korábbi leckében futtattad az IoT Hub eseményfigyelőjét, az a `$Default` fogyasztói csoporthoz csatlakozott. Ezért nem futtathatod egyszerre az eseményfigyelőt és egy eseményindítót. Ha mindkettőt futtatni szeretnéd, az összes Functions-alkalmazásodhoz használhatsz más fogyasztói csoportokat, és a `$Default` csoportot hagyd meg az eseményfigyelő számára.
 
-### Feladat - új IoT Hub trigger létrehozása
+### Feladat – új IoT Hub-eseményindító létrehozása
 
-1. Adjon hozzá egy új IoT Hub esemény trigger-t a korábbi leckében létrehozott `gps-trigger` Functions alkalmazáshoz. Nevezze el ezt a funkciót `geofence-trigger`-nek.
+1. Adj hozzá egy új IoT Hub-eseményindítót ahhoz a `gps-trigger` Functions-alkalmazáshoz, amelyet egy korábbi leckében hoztál létre. A függvény neve legyen `geofence-trigger`.
 
-    > ⚠️ Ha szükséges, hivatkozhat [a projekt 2, 5. leckéjében található IoT Hub esemény trigger létrehozására vonatkozó utasításokra](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Szükség esetén lásd [a projekt 2. részének 5. leckéjében az IoT Hub-eseményindító létrehozására vonatkozó útmutatót](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Konfigurálja az IoT Hub kapcsolat karakterláncát a `function.json` fájlban. A `local.settings.json` megosztott az összes trigger között a Functions alkalmazásban.
+1. Állítsd be az IoT Hub kapcsolati karakterláncát a `function.json` fájlban. A `local.settings.json` értéket a Function App összes eseményindítója használja.
 
-1. Frissítse a `consumerGroup` értékét a `function.json` fájlban, hogy az új `geofence` fogyasztói csoportra hivatkozzon:
+1. Módosítsd a `consumerGroup` értékét a `function.json` fájlban, hogy az új `geofence` fogyasztói csoportra hivatkozzon:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Szüksége lesz az Azure Maps fiókjához tartozó előfizetési kulcsra ebben a triggerben, ezért adjon hozzá egy új bejegyzést a `local.settings.json` fájlhoz `MAPS_KEY` néven.
+1. Ebben az eseményindítóban az Azure Maps-fiókod előfizetési kulcsát kell használnod, ezért adj hozzá egy új bejegyzést a `local.settings.json` nevű fájlhoz `MAPS_KEY`.
 
-1. Futtassa a Functions alkalmazást, hogy megbizonyosodjon arról, hogy csatlakozik és feldolgozza az üzeneteket. Az előző leckéből származó `iot-hub-trigger` is futni fog, és blobokat tölt fel a tárhelyre.
+1. Futtasd a Functions-alkalmazást, hogy ellenőrizd a csatlakozást és az üzenetek feldolgozását. A korábbi leckéből származó `iot-hub-trigger` is futni fog, és blobokat tölt fel a tárhelyre.
 
-    > Az ismétlődő GPS-leolvasások elkerülése érdekében leállíthatja a felhőben futó Functions alkalmazást. Ehhez használja az alábbi parancsot:
+    > A duplikált GPS-adatok blobtárolóba kerülésének elkerülése érdekében leállíthatod a felhőben futó Functions-alkalmazást. Ehhez használd a következő parancsot:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Cserélje ki `<functions_app_name>`-t a Functions alkalmazásához használt névre.
+    > Cseréld le a következőre: `<functions_app_name>` a Functions-alkalmazás létrehozásakor megadott név.
     >
-    > Később újraindíthatja az alábbi parancs segítségével:
+    > Később a következő paranccsal indíthatod újra:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Cserélje ki `<functions_app_name>`-t a Functions alkalmazásához használt névre.
+    > Cseréld le a következőre: `<functions_app_name>` a Functions-alkalmazás létrehozásakor megadott név.
 
-### Feladat - geokerítés tesztelése a triggerből
+### Feladat – a geokerítés tesztelése az eseményindítóból
 
-Korábban ebben a leckében curl-t használt a geokerítés lekérdezésére, hogy megállapítsa, egy pont belül vagy kívül található-e. Hasonló webes kérést tehet a triggerből.
+A lecke korábbi részében curl használatával kérdeztél le egy geokerítést, hogy megállapítsd, egy pont azon belül vagy kívül található-e. Hasonló webes kérést az eseményindítón belülről is küldhetsz.
 
-1. A geokerítés lekérdezéséhez szüksége van az UDID-jére. Adjon hozzá egy új bejegyzést a `local.settings.json` fájlhoz `GEOFENCE_UDID` néven ezzel az értékkel.
+1. A geokerítés lekérdezéséhez szükséged lesz az UDID-jére. Adj hozzá egy új bejegyzést a `local.settings.json` nevű fájlhoz `GEOFENCE_UDID` ezzel az értékkel.
 
-1. Nyissa meg az új `geofence-trigger` trigger `__init__.py` fájlját.
+1. Nyisd meg az új `__init__.py` fájlját a `geofence-trigger` eseményindítóból.
 
-1. Adja hozzá az alábbi importot a fájl tetejéhez:
+1. Add hozzá a következő importálást a fájl elejéhez:
 
     ```python
     import json
@@ -377,16 +380,16 @@ Korábban ebben a leckében curl-t használt a geokerítés lekérdezésére, ho
     import requests
     ```
 
-    A `requests` csomag lehetővé teszi webes API hívások végrehajtását. Az Azure Maps nem rendelkezik Python SDK-val, ezért webes API hívásokat kell végrehajtania Python kódból.
+    A `requests` csomaggal webes API-hívásokat végezhetsz. Az Azure Mapsnek nincs Python SDK-ja, ezért a Python-kódból való használatához webes API-hívásokat kell végezned.
 
-1. Adja hozzá az alábbi 2 sort a `main` metódus elejéhez, hogy megszerezze a Maps előfizetési kulcsot:
+1. Add hozzá a következő 2 sort a `main` metódus elejéhez, hogy lekérd a Maps előfizetési kulcsát:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Az `for event in events` cikluson belül adja hozzá az alábbiakat, hogy megszerezze a szélességi és hosszúsági fokot minden eseményből:
+1. A `for event in events` ciklusban add hozzá a következő kódot, hogy minden eseményből kinyerd a szélességi és hosszúsági koordinátákat:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -394,9 +397,9 @@ Korábban ebben a leckében curl-t használt a geokerítés lekérdezésére, ho
     lon = event_body['gps']['lon']
     ```
 
-    Ez a kód átalakítja az esemény törzsét JSON-ból szótárrá, majd kinyeri a `lat` és `lon` értékeket a `gps` mezőből.
+    Ez a kód az esemény törzsében lévő JSON-t szótárrá alakítja, majd kinyeri a `lat` és a `lon` értékét a `gps` mezőből.
 
-1. A `requests` használatakor, ahelyett hogy egy hosszú URL-t építene fel, ahogy curl-lel tette, csak az URL részt használhatja, és a paramétereket szótárként adhatja át. Adja hozzá az alábbi kódot az URL meghívásához és a paraméterek konfigurálásához:
+1. Ha a `requests`használod, ahelyett hogy a curlhez hasonlóan egy hosszú URL-t állítanál össze, elegendő csak az URL-részt megadnod, a paramétereket pedig szótárként átadnod. Add hozzá a következő kódot a meghívandó URL megadásához és a paraméterek beállításához:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -411,18 +414,18 @@ Korábban ebben a leckében curl-t használt a geokerítés lekérdezésére, ho
     }
     ```
 
-    A `params` szótár elemei megfelelnek azoknak a kulcs-érték pároknak, amelyeket a webes API curl-lel történő meghívásakor használt.
+    A `params` szótár elemei megfelelnek azoknak a kulcs-érték pároknak, amelyeket a webes API curl-lel történő meghívásakor használtál.
 
-1. Adja hozzá az alábbi sorokat a webes API meghívásához:
+1. Add hozzá a következő kódsorokat a webes API meghívásához:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    Ez meghívja az URL-t a paraméterekkel, és visszakap egy válasz objektumot.
+    Ez a paraméterekkel együtt meghívja az URL-t, és egy válaszobjektumot ad vissza.
 
-1. Adja hozzá az alábbi kódot ez alá:
+1. Add hozzá az alábbi kódot ez után:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -437,41 +440,43 @@ Korábban ebben a leckében curl-t használt a geokerítés lekérdezésére, ho
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Ez a kód feltételezi, hogy 1 geometria van, és kinyeri a távolságot abból az egyetlen geometriából. Ezután különböző üzeneteket naplóz a távolság alapján.
+    Ez a kód egyetlen geometriát feltételez, és abból az egy geometriából nyeri ki a távolságot. Ezután a távolságtól függően különböző üzeneteket naplóz.
 
-1. Futtassa ezt a kódot. A naplózási kimenetben látni fogja, hogy a GPS koordináták a geokerítésen belül vagy kívül vannak-e, és ha 50 m-en belül vannak, akkor a távolságot is. Próbálja ki ezt a kódot különböző geokerítésekkel a GPS érzékelő helye alapján, próbálja meg mozgatni az érzékelőt (például mobiltelefon WiFi-jéhez csatlakoztatva, vagy különböző koordinátákkal a virtuális IoT eszközön), hogy lássa a változást.
+1. Futtasd ezt a kódot. A naplóban látni fogod, hogy a GPS-koordináták a geokerítésen belül vagy kívül vannak-e; ha a pont 50 méteren belül található, a távolság is megjelenik. Próbáld ki a kódot különböző, a GPS-érzékelőd helye alapján kiválasztott geokerítésekkel, és próbáld meg mozgatni az érzékelőt (például egy mobiltelefon Wi-Fi-kapcsolatához kötve, vagy a virtuális IoT-eszközön különböző koordinátákat megadva) hogy lásd a változást.
 
-1. Ha készen áll, telepítse ezt a kódot a Functions alkalmazásába a felhőben. Ne felejtse el telepíteni az új alkalmazásbeállításokat.
+1. Ha készen állsz, telepítsd ezt a kódot a felhőben futó Functions-alkalmazásodba. Ne felejtsd el telepíteni az új alkalmazásbeállításokat sem.
 
-    > ⚠️ Ha szükséges, hivatkozhat [a projekt 2, 5. leckéjében található alkalmazásbeállítások feltöltésére vonatkozó utasításokra](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Szükség esetén lásd [a projekt 2. részének 5. leckéjében az alkalmazásbeállítások feltöltésére vonatkozó útmutatót](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Ha szükséges, hivatkozhat [a projekt 2, 5. leckéjében található Functions alkalmazás felhőbe történő telepítésére vonatkozó utasításokra](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Szükség esetén lásd [a projekt 2. részének 5. leckéjében a Functions-alkalmazás telepítésére vonatkozó útmutatót](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Ezt a kódot megtalálhatja a [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) mappában.
+> 💁 Ezt a kódot itt találod: [kód/függvények](../../../../../3-transport/lessons/4-geofences/code/functions) mappa.
 
 ---
 
 ## 🚀 Kihívás
 
-Ebben a leckében egy geokerítést adott hozzá egy GeoJSON fájl segítségével, amely egyetlen poligont tartalmazott. Több poligont is feltölthet egyszerre, amennyiben a `properties` szekcióban különböző `geometryId` értékekkel rendelkeznek.
+Ebben a leckében egyetlen sokszöget tartalmazó GeoJSON-fájllal adtál hozzá egy geokerítést. Egyszerre több sokszöget is feltölthetsz, ha eltérő `geometryId` értékeket adsz meg a `properties` szakaszban.
 
-Próbáljon meg feltölteni egy GeoJSON fájlt több poligonnal, és módosítsa a kódját, hogy megtalálja, melyik poligonhoz van legközelebb vagy melyikben található a GPS koordináta.
+Próbálj meg több sokszöget tartalmazó GeoJSON-fájlt feltölteni, és módosítsd a kódot úgy, hogy megkeresse, melyik sokszöghöz vannak a legközelebb a GPS-koordináták, vagy melyikben helyezkednek el.
 
-## Utólagos kvíz
+## Lecke utáni kvíz
 
-[Utólagos kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+[Lecke utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-* Olvasson többet a geokerítésekről és azok felhasználási eseteiről a [Geokerítés oldalán a Wikipédián](https://en.wikipedia.org/wiki/Geo-fence).
-* Olvasson többet az Azure Maps geokerítés API-ról a [Microsoft Azure Maps Spatial - Get Geofence dokumentációban](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Olvasson többet a fogyasztói csoportokról az [Azure Event Hubs funkciók és terminológia - Eseményfogyasztók dokumentációban a Microsoft Docs-on](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Olvass többet a geokerítésekről és néhány felhasználási esetükről a [Wikipédia geokerítésekről szóló oldalán](https://en.wikipedia.org/wiki/Geo-fence).
+* Olvass többet az Azure Maps geokerítés API-járól az [Azure Maps Spatial – Geokerítés lekérése dokumentációban](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Olvass többet a fogyasztói csoportokról a [Microsoft dokumentációjának „Funkciók és terminológia az Azure Event Hubsban – Eseményfogyasztók” című részében](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Feladat
 
-[Értesítések küldése Twilio segítségével](assignment.md)
+[Értesítések küldése a Twilio használatával](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,29 @@
 # Průvodce řešením problémů s Raspberry Pi
 
-Tento průvodce nabízí řešení běžných problémů, se kterými se můžete setkat při spouštění projektů IoT na zařízeních Raspberry Pi.  
-Je určen začátečníkům, kteří postupují podle učebních materiálů IoT-For-Beginners, ale hodí se také pro obecný vývoj na Pi.
+Tento průvodce nabízí řešení běžných problémů, se kterými se můžete setkat při provozování projektů IoT na zařízeních Raspberry Pi.  
+Je určen začátečníkům, kteří postupují podle kurikula IoT-For-Beginners, ale hodí se také pro obecný vývoj na Raspberry Pi.
 
 ---
 
 ## 1. Chyby při instalaci a závislostech
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-K tomu dochází, když nejsou nainstalovány požadované moduly Pythonu.
+K tomu dochází, když nejsou nainstalované potřebné moduly Pythonu.
 
 **Řešení:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ Při spouštění skriptů je přístup odepřen
-Často k tomu dochází při přístupu ke GPIO, I2C nebo systémovému hardwaru bez zvýšených oprávnění.
+### ❗ Při spouštění skriptů se zobrazí „Přístup odepřen“
+Často je to způsobeno přístupem ke GPIO, I2C nebo systémovému hardwaru bez zvýšených oprávnění.
 
 **Rychlé řešení:**
 ```bash
 sudo python3 script.py
 ```
 
-**Doporučené řešení (vyhne se používání `sudo` pokaždé):**
+**Doporučené řešení ((vyhnete se použití `sudo` pokaždé)):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ Zařízení I2C / Zařízení SPI nebyla rozpoznána
+❗ I2C / Zařízení SPI nebyla rozpoznána
 
 1. Povolte rozhraní:
    ```bash
@@ -78,10 +78,10 @@ sudo reboot
 
 | Problém                          | Řešení                                           |
 | -------------------------------- | --------------------------------------------- |
-| Připojení SSH bylo odmítnuto           | `sudo raspi-config → Interface Options → SSH` |
-| Zařízení se nezobrazuje v síti    | Zkontrolujte IP adresu pomocí: `hostname -I`                 |
-| Pomalá Wi-Fi / nestabilní připojení | Upřednostněte pásmo 2,4 GHz a aktualizujte OS                |
-| Nelze přistupovat k Pi bez monitoru a klávesnice     | Přidejte `ssh` soubor do zaváděcího oddílu              |
+| Připojení SSH odmítnuto           | `sudo raspi-config → Interface Options → SSH` |
+| Zařízení se v síti nezobrazuje    | Zkontrolujte IP adresu pomocí: `hostname -I`                 |
+| Pomalé Wi-Fi / nestabilní připojení | Upřednostněte pásmo 2,4 GHz, aktualizujte operační systém                |
+| Nelze přistupovat k Raspberry Pi bez monitoru a klávesnice     | Přidejte `ssh` soubor do spouštěcího oddílu              |
 
 ---
 
@@ -95,7 +95,7 @@ Omezte služby běžící na pozadí
 
 Pokud nepotřebujete grafické prostředí, použijte Lite OS
 
-Zajistěte dostatečný napájecí zdroj (5 V/3 A nebo více)
+Zajistěte dostatečné napájení (5V/3A nebo více)
 
 * **Zkontrolujte vytížení procesoru / a paměti:** 
   ```bash

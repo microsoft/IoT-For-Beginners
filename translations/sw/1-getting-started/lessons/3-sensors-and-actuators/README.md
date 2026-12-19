@@ -1,58 +1,58 @@
-# Kuingiliana na Ulimwengu wa Kifaa kwa Vihisi na Vichochezi
+# Kuingiliana na ulimwengu halisi kwa kutumia vihisi na viendeshaji
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-3.cc3b7b4cd646de59.webp)
+![Muhtasari wa somo huu kwa michoro na maandishi](../../../../../translated_images/sw/lesson-3.cc3b7b4cd646de59.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Michoro ya somo imechorwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili kuona toleo kubwa zaidi.
 
-Somo hili lilifundishwa kama sehemu ya [Hello IoT series](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) kutoka [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Somo lilifundishwa kupitia video mbili - somo la saa moja, na saa moja ya maswali na majibu kwa undani zaidi kuhusu sehemu za somo na kujibu maswali.
+Somo hili lilifundishwa kama sehemu ya mfululizo wa [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) kutoka [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Somo hili lilifundishwa katika video 2: somo la saa 1, na kipindi cha maswali na majibu cha saa 1 kilichochunguza kwa undani zaidi sehemu za somo na kujibu maswali.
 
-[![Somo la 3: Kuingiliana na Ulimwengu wa Kifaa kwa Vihisi na Vichochezi](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![Somo la 3: Kuingiliana na Ulimwengu Halisi kwa Kutumia Vihisi na Viendeshaji](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Somo la 3: Kuingiliana na Ulimwengu wa Kifaa kwa Vihisi na Vichochezi - Maswali na Majibu](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Somo la 3: Kuingiliana na Ulimwengu Halisi kwa Kutumia Vihisi na Viendeshaji - Kipindi cha maswali na majibu](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
-> 🎥 Bofya picha zilizo juu kutazama video
+> 🎥 Bofya picha zilizo hapo juu ili kutazama video
 
-## Jaribio la Kabla ya Somo
+## Jaribio la kabla ya somo
 
-[Jaribio la Kabla ya Somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
+[Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
 
 ## Utangulizi
 
-Somo hili linaanzisha dhana mbili muhimu kwa kifaa chako cha IoT - vihisi na vichochezi. Pia utapata uzoefu wa vitendo na vyote viwili, ukiongeza kihisi cha mwanga kwenye mradi wako wa IoT, kisha ukiongeza LED inayodhibitiwa na viwango vya mwanga, kwa ufanisi ukijenga taa ya usiku.
+Somo hili linatanguliza dhana mbili muhimu kwa kifaa chako cha IoT — vihisi na viendeshaji. Pia utavitumia vyote viwili kwa vitendo, kwa kuongeza kihisi cha mwanga kwenye mradi wako wa IoT, kisha kuongeza LED inayodhibitiwa na viwango vya mwanga, na hivyo kujenga taa ya usiku.
 
 Katika somo hili tutashughulikia:
 
-* [Vihisi ni nini?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Kutumia kihisi](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Aina za vihisi](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Vichochezi ni nini?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Kutumia kichochezi](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Aina za vichochezi](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Vihisi ni nini?](#what-are-sensors)
+* [Kutumia kihisi](#use-a-sensor)
+* [Aina za vihisi](#sensor-types)
+* [Viendeshaji ni nini?](#what-are-actuators)
+* [Kutumia kiendeshaji](#use-an-actuator)
+* [Aina za viendeshaji](#actuator-types)
 
 ## Vihisi ni nini?
 
-Vihisi ni vifaa vya maunzi vinavyotambua ulimwengu wa kifaa - yaani vinapima mali moja au zaidi zinazowazunguka na kutuma taarifa kwa kifaa cha IoT. Vihisi vinajumuisha anuwai kubwa ya vifaa kwa kuwa kuna mambo mengi yanayoweza kupimwa, kuanzia mali za asili kama joto la hewa hadi mwingiliano wa kimwili kama harakati.
+Vihisi ni vifaa vya maunzi vinavyohisi ulimwengu halisi — yaani, hupima sifa moja au zaidi katika mazingira yake na kutuma taarifa hizo kwa kifaa cha IoT. Vihisi vinajumuisha aina nyingi sana za vifaa kwa sababu kuna vitu vingi vinavyoweza kupimwa, kuanzia sifa za asili kama vile halijoto ya hewa hadi mwingiliano wa kimwili kama vile mwendo.
 
-Baadhi ya vihisi vya kawaida ni:
+Baadhi ya vihisi vinavyotumika kwa kawaida ni:
 
-* Vihisi vya joto - vinatambua joto la hewa au joto la kitu ambacho vimezama ndani yake. Kwa watengenezaji na wabunifu, mara nyingi vihisi hivi vinachanganywa na vihisi vya shinikizo la hewa na unyevunyevu katika kihisi kimoja.
-* Vitufe - vinatambua wakati vimebonyezwa.
-* Vihisi vya mwanga - vinatambua viwango vya mwanga na vinaweza kuwa kwa rangi maalum, mwanga wa UV, mwanga wa IR, au mwanga wa kawaida unaoonekana.
-* Kamera - vinatambua mwakilishi wa kuona wa ulimwengu kwa kuchukua picha au kutiririsha video.
-* Vihisi vya kasi - vinatambua harakati katika mwelekeo mbalimbali.
-* Maikrofoni - vinatambua sauti, iwe viwango vya sauti vya jumla au sauti ya mwelekeo.
+* Vihisi vya halijoto — hivi hutambua halijoto ya hewa au halijoto ya kitu kilichozamishwa ndani yake. Kwa wapenda shughuli za kielektroniki na wasanidi programu, mara nyingi huunganishwa na vihisi vya shinikizo la hewa na unyevunyevu katika kihisi kimoja.
+* Vibonye — hivi hutambua vinapobonyezwa.
+* Vihisi vya mwanga — hivi hutambua viwango vya mwanga na vinaweza kuwa vya rangi maalum, mwanga wa UV, mwanga wa IR, au mwanga unaoonekana kwa ujumla.
+* Kamera — hizi huhisi uwakilishi wa kuona wa ulimwengu kwa kupiga picha au kutiririsha video.
+* Vipima kasi — hivi huhisi mwendo katika mielekeo mingi.
+* Maikrofoni — hizi huhisi sauti, iwe kiwango cha jumla cha sauti au sauti ya mwelekeo maalum.
 
-✅ Fanya utafiti. Kifaa chako cha simu kina vihisi gani?
+✅ Fanya utafiti. Simu yako ina vihisi gani?
 
-Vihisi vyote vina sifa moja ya pamoja - vinabadilisha kile vinachotambua kuwa ishara ya umeme ambayo inaweza kufasiriwa na kifaa cha IoT. Jinsi ishara hii ya umeme inavyofasiriwa inategemea kihisi, pamoja na itifaki ya mawasiliano inayotumika kuwasiliana na kifaa cha IoT.
+Vihisi vyote vina jambo moja linalofanana — hubadilisha chochote wanachohisi kuwa ishara ya umeme inayoweza kufasiriwa na kifaa cha IoT. Jinsi ishara hii ya umeme inavyofasiriwa hutegemea kihisi, pamoja na itifaki ya mawasiliano inayotumiwa kuwasiliana na kifaa cha IoT.
 
 ## Kutumia kihisi
 
-Fuata mwongozo husika hapa chini ili kuongeza kihisi kwenye kifaa chako cha IoT:
+Fuata mwongozo unaofaa hapa chini ili kuongeza kihisi kwenye kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Kompyuta ya bodi moja - Raspberry Pi](pi-sensor.md)
-* [Kompyuta ya bodi moja - Kifaa cha mtandaoni](virtual-device-sensor.md)
+* [Kompyuta yenye ubao mmoja - Raspberry Pi](pi-sensor.md)
+* [Kompyuta yenye ubao mmoja - Kifaa pepe](virtual-device-sensor.md)
 
 ## Aina za vihisi
 
@@ -60,162 +60,165 @@ Vihisi ni vya analogi au dijitali.
 
 ### Vihisi vya analogi
 
-Baadhi ya vihisi vya msingi zaidi ni vya analogi. Vihisi hivi hupokea voltage kutoka kwa kifaa cha IoT, vipengele vya kihisi vinarekebisha voltage hiyo, na voltage inayorudishwa kutoka kwa kihisi inapimwa ili kutoa thamani ya kihisi.
+Baadhi ya vihisi vya msingi zaidi ni vihisi vya analogi. Vihisi hivi hupokea volti kutoka kwenye kifaa cha IoT, vipengele vya kihisi hubadilisha volti hii, na volti inayorejeshwa kutoka kwenye kihisi hupimwa ili kupata thamani ya kihisi.
 
-> 🎓 Voltage ni kipimo cha nguvu ya kusukuma umeme kutoka sehemu moja hadi nyingine, kama vile kutoka kwa terminal chanya ya betri hadi terminal hasi. Kwa mfano, betri ya kawaida ya AA ni 1.5V (V ni alama ya volts) na inaweza kusukuma umeme kwa nguvu ya 1.5V kutoka terminal yake chanya hadi terminal yake hasi. Vifaa tofauti vya umeme vinahitaji voltage tofauti ili kufanya kazi, kwa mfano, LED inaweza kuwaka kwa voltage kati ya 2-3V, lakini balbu ya mwanga ya 100W ingehitaji 240V. Unaweza kusoma zaidi kuhusu voltage kwenye [ukurasa wa Voltage wa Wikipedia](https://wikipedia.org/wiki/Voltage).
+> 🎓 Volti ni kipimo cha msukumo unaohitajika kusogeza umeme kutoka sehemu moja hadi nyingine, kama vile kutoka kwenye ncha chanya ya betri hadi ncha hasi. Kwa mfano, betri ya kawaida ya AA ina 1.5V (V ni alama ya volti) na inaweza kusukuma umeme kwa nguvu ya 1.5V kutoka kwenye ncha yake chanya hadi ncha yake hasi. Vifaa tofauti vya umeme huhitaji volti tofauti ili kufanya kazi; kwa mfano, LED inaweza kuwaka kwa volti kati ya 2-3V, lakini balbu ya filamenti ya 100W itahitaji 240V. Unaweza kusoma zaidi kuhusu volti kwenye [ukurasa wa Volti kwenye Wikipedia](https://wikipedia.org/wiki/Voltage).
 
-Mfano mmoja wa hili ni potentiometer. Hii ni kidhibiti unachoweza kuzungusha kati ya nafasi mbili na kihisi kinapima mzunguko.
+Mfano mmoja wa hili ni kipima-potensha. Hiki ni kitufe cha mzunguko unachoweza kuzungusha kati ya nafasi mbili, na kihisi hupima mzunguko huo.
 
-![Potentiometer iliyowekwa katikati ikitumwa volts 5 ikirudisha volts 3.8](../../../../../translated_images/sw/potentiometer.35a348b9ce22f6ec.webp)
+![Kipima-potensha kikiwa katika nafasi ya katikati, kinapokea volti 5 na kurudisha volti 3.8](../../../../../translated_images/sw/potentiometer.35a348b9ce22f6ec.webp)
 
-Kifaa cha IoT kitatoa ishara ya umeme kwa potentiometer kwa voltage, kama vile volts 5 (5V). Potentiometer inaporekebishwa inabadilisha voltage inayotoka upande mwingine. Fikiria una potentiometer iliyoandikwa kama kidhibiti kinachokwenda kutoka 0 hadi [11](https://wikipedia.org/wiki/Up_to_eleven), kama kidhibiti cha sauti kwenye amplifier. Wakati potentiometer iko katika nafasi ya kuzimwa kabisa (0) basi 0V (volts 0) itatoka. Wakati iko katika nafasi ya kuwashwa kabisa (11), 5V (volts 5) itatoka.
+Kifaa cha IoT kitatuma ishara ya umeme yenye volti fulani kwa kipima-potensha, kama vile volti 5 (5V). Kipima-potensha kinaporekebishwa, hubadilisha volti inayotoka upande mwingine. Fikiria kipima-potensha chenye alama za kipiga inayotoka 0 hadi [11](https://wikipedia.org/wiki/Up_to_eleven), kama vile kidhibiti sauti kwenye kikuza sauti. Kipima-potensha kinapokuwa kimezimwa kabisa (0) basi 0V (volti 0) itatoka. Kinapokuwa kimewashwa kabisa (11), 5V (volti 5) itatoka.
 
-> 🎓 Hii ni rahisi sana, na unaweza kusoma zaidi kuhusu potentiometer na resistors zinazobadilika kwenye [ukurasa wa Wikipedia wa potentiometer](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 Huu ni ufafanuzi uliorahisishwa kupita kiasi; unaweza kusoma zaidi kuhusu vipima-potensha na vipingamizi vinavyobadilika kwenye [ukurasa wa kipima-potensha kwenye Wikipedia](https://wikipedia.org/wiki/Potentiometer).
 
-Voltage inayotoka kwenye kihisi kisha inasomwa na kifaa cha IoT, na kifaa kinaweza kuitikia. Kulingana na kihisi, voltage hii inaweza kuwa thamani ya kiholela au inaweza kuhusiana na kipimo cha kawaida. Kwa mfano, kihisi cha joto cha analogi kinachotegemea [thermistor](https://wikipedia.org/wiki/Thermistor) hubadilisha upinzani wake kulingana na joto. Voltage inayotoka inaweza kisha kubadilishwa kuwa joto katika Kelvin, na kwa hiyo kuwa °C au °F, kwa mahesabu katika msimbo.
+Kisha volti inayotoka kwenye kihisi husomwa na kifaa cha IoT, na kifaa hicho kinaweza kuitikia. Kulingana na kihisi, volti hii inaweza kuwa thamani isiyo na kipimo maalum au inaweza kuwakilisha kipimo sanifu. Kwa mfano, kihisi cha halijoto cha analogi kinachotegemea [kipinga-joto](https://wikipedia.org/wiki/Thermistor) hubadilisha ukinzani wake kulingana na halijoto. Kisha volti ya matokeo inaweza kubadilishwa kuwa halijoto katika Kelvin, na vilevile kuwa °C au °F, kupitia hesabu kwenye msimbo.
 
-✅ Unadhani nini kinatokea ikiwa kihisi kitarudisha voltage ya juu kuliko ile iliyotumwa (kwa mfano inayotoka kwa chanzo cha umeme cha nje)? ⛔️ USIJARIBU hili.
+✅ Unafikiri nini hutokea ikiwa kihisi kitarudisha volti ya juu kuliko ile iliyotumwa (kwa mfano, ikiwa imetoka kwenye chanzo cha nje cha umeme)? ⛔️ USIJARIBU kufanya hivi.
 
-#### Ubadilishaji wa analogi kuwa dijitali
+#### Ubadilishaji wa analogi hadi dijitali
 
-Vifaa vya IoT ni dijitali - haviwezi kufanya kazi na thamani za analogi, vinafanya kazi tu na 0 na 1. Hii inamaanisha kuwa thamani za kihisi za analogi zinahitaji kubadilishwa kuwa ishara ya dijitali kabla ya kusindika. Vifaa vingi vya IoT vina ubadilishaji wa analogi kuwa dijitali (ADCs) ili kubadilisha pembejeo za analogi kuwa uwakilishi wa dijitali wa thamani zao. Vihisi vinaweza pia kufanya kazi na ADCs kupitia bodi ya kiunganishi. Kwa mfano, katika mfumo wa Seeed Grove na Raspberry Pi, vihisi vya analogi vinaunganishwa na bandari maalum kwenye 'hat' inayokaa juu ya Pi iliyounganishwa na pini za GPIO za Pi, na hat hii ina ADC ya kubadilisha voltage kuwa ishara ya dijitali inayoweza kutumwa kutoka kwa pini za GPIO za Pi.
+Vifaa vya IoT ni vya dijitali — haviwezi kufanya kazi na thamani za analogi; hufanya kazi tu na 0 na 1. Hii ina maana kwamba thamani za kihisi cha analogi zinahitaji kubadilishwa kuwa ishara ya dijitali kabla hazijachakatwa. Vifaa vingi vya IoT vina vigeuzi vya analogi hadi dijitali (ADCs) kwa ajili ya kubadilisha ingizo za analogi kuwa uwakilishi wa thamani zake za dijitali. Vihisi pia vinaweza kufanya kazi na ADC kupitia ubao wa kiunganishi. Kwa mfano, katika mfumo wa Seeed Grove wenye Raspberry Pi, vihisi vya analogi huunganishwa kwenye milango maalum kwenye 'hat' inayokaa juu ya Pi na kuunganishwa kwenye pini za GPIO za Pi; hat hii ina ADC ya kubadilisha volti kuwa ishara ya dijitali inayoweza kutumwa kutoka kwenye pini za GPIO za Pi.
 
-Fikiria una kihisi cha mwanga cha analogi kilichounganishwa na kifaa cha IoT kinachotumia 3.3V na kinarejesha thamani ya 1V. Hii 1V haina maana yoyote katika ulimwengu wa dijitali, kwa hivyo inahitaji kubadilishwa. Voltage itabadilishwa kuwa thamani ya analogi kwa kutumia kipimo kulingana na kifaa na kihisi. Mfano mmoja ni kihisi cha mwanga cha Seeed Grove ambacho kinatoa thamani kutoka 0 hadi 1,023. Kwa kihisi hiki kinachotumia 3.3V, matokeo ya 1V yatakuwa thamani ya 300. Kifaa cha IoT hakiwezi kushughulikia 300 kama thamani ya analogi, kwa hivyo thamani itabadilishwa kuwa `0000000100101100`, uwakilishi wa binary wa 300 na hat ya Grove. Hii kisha itasindika na kifaa cha IoT.
+Fikiria una kihisi cha mwanga cha analogi kilichounganishwa kwenye kifaa cha IoT kinachotumia 3.3V na kutoa thamani ya 1V. 1V hii haina maana katika ulimwengu wa dijitali, kwa hiyo inahitaji kubadilishwa. Volti itabadilishwa kuwa thamani ya analogi kwa kutumia skeli inayotegemea kifaa na kihisi. Mfano mmoja ni kihisi cha mwanga cha Seeed Grove kinachotoa thamani kuanzia 0 hadi 1,023. Kwa kihisi hiki kinachotumia 3.3V, matokeo ya 1V yatakuwa thamani ya 300. Kifaa cha IoT hakiwezi kushughulikia 300 kama thamani ya analogi, kwa hiyo thamani hiyo ingebadilishwa kuwa `0000000100101100`, uwakilishi wa mfumo wa jozi wa 300 na Grove hat. Kisha kifaa cha IoT kingechakata thamani hiyo.
 
-✅ Ikiwa hujui binary, basi fanya utafiti kidogo kujifunza jinsi nambari zinavyowakilishwa na 0 na 1. [Somo la utangulizi wa binary la BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) ni mahali pazuri pa kuanzia.
+✅ Ikiwa hujui mfumo wa jozi, basi fanya utafiti kidogo ili ujifunze jinsi nambari zinavyowakilishwa kwa kutumia 0 na 1. Somo la utangulizi la [BBC Bitesize kuhusu mfumo wa jozi](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) ni mahali pazuri pa kuanzia.
 
-Kwa mtazamo wa usimbaji, yote haya kwa kawaida hushughulikiwa na maktaba zinazokuja na vihisi, kwa hivyo huhitaji kuwa na wasiwasi kuhusu ubadilishaji huu mwenyewe. Kwa kihisi cha mwanga cha Grove unaweza kutumia maktaba ya Python na kuita mali ya `light`, au kutumia maktaba ya Arduino na kuita `analogRead` kupata thamani ya 300.
+Kwa upande wa upangaji programu, kwa kawaida haya yote hushughulikiwa na maktaba zinazokuja pamoja na vihisi, kwa hiyo huhitaji kuwa na wasiwasi kuhusu ubadilishaji huu mwenyewe. Kwa kihisi cha mwanga cha Grove ungetumia maktaba ya Python na kuita `light` sifa, au kutumia maktaba ya Arduino na kuita `analogRead` ili kupata thamani ya 300.
 
 ### Vihisi vya dijitali
 
-Vihisi vya dijitali, kama vile vya analogi, hutambua ulimwengu wa kifaa kwa kutumia mabadiliko ya voltage ya umeme. Tofauti ni kwamba vinatoa ishara ya dijitali, ama kwa kupima hali mbili tu au kwa kutumia ADC iliyojengwa ndani. Vihisi vya dijitali vinazidi kuwa vya kawaida ili kuepuka hitaji la kutumia ADC ama kwenye bodi ya kiunganishi au kwenye kifaa cha IoT chenyewe.
+Vihisi vya dijitali, kama vihisi vya analogi, hutambua ulimwengu unaovizunguka kwa kutumia mabadiliko ya volti ya umeme. Tofauti ni kwamba hutoa ishara ya dijitali, ama kwa kupima hali mbili pekee au kwa kutumia ADC iliyojengewa ndani. Vihisi vya dijitali vinazidi kuwa vya kawaida ili kuepuka hitaji la kutumia ADC kwenye ubao wa kiunganishi au ndani ya kifaa cha IoT chenyewe.
 
 Kihisi rahisi zaidi cha dijitali ni kitufe au swichi. Hiki ni kihisi chenye hali mbili, kuwashwa au kuzimwa.
 
-![Kitufe kinatumwa volts 5. Wakati hakijabonyezwa kinarejesha volts 0, wakati kimebonyezwa kinarejesha volts 5](../../../../../translated_images/sw/button.eadb560b77ac45e5.webp)
+![Kitufe kinapokea volti 5. Kisipobonyezwa, hurudisha volti 0; kikibonyezwa, hurudisha volti 5](../../../../../translated_images/sw/button.eadb560b77ac45e5.webp)
 
-Pini kwenye vifaa vya IoT kama pini za GPIO zinaweza kupima ishara hii moja kwa moja kama 0 au 1. Ikiwa voltage iliyotumwa ni sawa na voltage iliyorejeshwa, thamani inayosomwa ni 1, vinginevyo thamani inayosomwa ni 0. Hakuna haja ya kubadilisha ishara, inaweza kuwa 1 au 0 tu.
+Pini kwenye vifaa vya IoT, kama vile pini za GPIO, zinaweza kupima ishara hii moja kwa moja kama 0 au 1. Ikiwa volti iliyotumwa ni sawa na volti iliyorejeshwa, thamani inayosomwa ni 1; vinginevyo thamani inayosomwa ni 0. Hakuna haja ya kubadilisha ishara; inaweza kuwa 1 au 0 pekee.
 
-> 💁 Voltage kamwe si sahihi hasa kwa kuwa vipengele katika kihisi vitakuwa na upinzani fulani, kwa hivyo kwa kawaida kuna uvumilivu. Kwa mfano, pini za GPIO kwenye Raspberry Pi hufanya kazi kwa 3.3V, na husoma ishara ya kurudi juu ya 1.8V kama 1, chini ya 1.8V kama 0.
+> 💁 Volti si sahihi kamwe kikamilifu, hasa kwa sababu vipengele vya kihisi vitakuwa na ukinzani fulani, kwa hiyo kwa kawaida kuna kiwango cha tofauti kinachokubalika. Kwa mfano, pini za GPIO kwenye Raspberry Pi hufanya kazi kwa 3.3V na husoma ishara inayorejeshwa iliyo juu ya 1.8V kama 1, na iliyo chini ya 1.8V kama 0.
 
-* 3.3V inaingia kwenye kitufe. Kitufe kimezimwa kwa hivyo 0V inatoka, ikitoa thamani ya 0
-* 3.3V inaingia kwenye kitufe. Kitufe kimewashwa kwa hivyo 3.3V inatoka, ikitoa thamani ya 1
+* 3.3V huingia kwenye kitufe. Kitufe kimezimwa, kwa hiyo 0V hutoka na kutoa thamani ya 0
+* 3.3V huingia kwenye kitufe. Kitufe kimewashwa, kwa hiyo 3.3V hutoka na kutoa thamani ya 1
 
-Vihisi vya dijitali vya hali ya juu zaidi husoma thamani za analogi, kisha kuzibadilisha kwa kutumia ADC zilizojengwa ndani kuwa ishara za dijitali. Kwa mfano, kihisi cha joto cha dijitali bado kitatumia thermocouple kwa njia sawa na kihisi cha analogi, na bado kitapima mabadiliko ya voltage yanayosababishwa na upinzani wa thermocouple kwa joto la sasa. Badala ya kurudisha thamani ya analogi na kutegemea kifaa au bodi ya kiunganishi kubadilisha kuwa ishara ya dijitali, ADC iliyojengwa ndani ya kihisi itabadilisha thamani na kuituma kama mfululizo wa 0 na 1 kwa kifaa cha IoT. 0 na 1 hizi zitatumwa kwa njia sawa na ishara ya dijitali kwa kitufe ambapo 1 ni voltage kamili na 0 ni 0V.
+Vihisi vya dijitali vya hali ya juu zaidi husoma thamani za analogi, kisha huzibadilisha kuwa ishara za dijitali kwa kutumia ADC zilizojengewa ndani. Kwa mfano, kihisi cha halijoto cha dijitali bado kitatumia thermocouple kwa njia ileile kama kihisi cha analogi, na bado kitapima mabadiliko ya volti yanayosababishwa na ukinzani wa thermocouple katika halijoto ya sasa. Badala ya kutoa thamani ya analogi na kutegemea kifaa au ubao wa kiunganishi kuibadilisha kuwa ishara ya dijitali, ADC iliyojengewa ndani ya kihisi itabadilisha thamani hiyo na kuituma kama mfululizo wa 0 na 1 kwa kifaa cha IoT. 0 na 1 hizi hutumwa kwa njia ileile kama ishara ya dijitali ya kitufe, ambapo 1 ni volti kamili na 0 ni 0v.
 
-![Kihisi cha joto cha dijitali kinachobadilisha usomaji wa analogi kuwa data ya binary na 0 kama volts 0 na 1 kama volts 5 kabla ya kuituma kwa kifaa cha IoT](../../../../../translated_images/sw/temperature-as-digital.85004491b977bae1.webp)
+![Kihisi cha halijoto cha dijitali kikibadilisha usomaji wa analogi kuwa data ya mfumo wa jozi, ambapo 0 ni volti 0 na 1 ni volti 5, kabla ya kuituma kwenye kifaa cha IoT](../../../../../translated_images/sw/temperature-as-digital.85004491b977bae1.webp)
 
-Kutuma data ya dijitali kunaruhusu vihisi kuwa vya hali ya juu zaidi na kutuma data ya kina zaidi, hata data iliyosimbwa kwa vihisi salama. Mfano mmoja ni kamera. Hiki ni kihisi kinachokamata picha na kuituma kama data ya dijitali inayojumuisha picha hiyo, kwa kawaida katika muundo uliobanwa kama JPEG, kusomwa na kifaa cha IoT. Inaweza hata kutiririsha video kwa kukamata picha na kutuma ama picha kamili fremu kwa fremu au mkondo wa video uliobanwa.
+Kutuma data ya dijitali huruhusu vihisi kuwa changamano zaidi na kutuma data yenye maelezo zaidi, hata data iliyosimbwa kwa njia fiche kwa ajili ya vihisi salama. Mfano mmoja ni kamera. Hiki ni kihisi kinachonasa picha na kuituma kama data ya dijitali iliyo na picha hiyo, kwa kawaida katika umbizo lililobanwa kama JPEG, ili isomwe na kifaa cha IoT. Kinaweza hata kutiririsha video kwa kunasa picha na kutuma ama fremu nzima ya picha moja baada ya nyingine au mtiririko wa video uliobanwa.
 
-## Vichochezi ni nini?
+## Viendeshaji ni nini?
 
-Vichochezi ni kinyume cha vihisi - vinabadilisha ishara ya umeme kutoka kwa kifaa chako cha IoT kuwa mwingiliano na ulimwengu wa kifaa kama vile kutoa mwanga au sauti, au kuendesha motor.
+Viendeshaji ni kinyume cha vihisi — hubadilisha ishara ya umeme kutoka kwenye kifaa chako cha IoT kuwa mwingiliano na ulimwengu halisi, kama vile kutoa mwanga au sauti, au kusogeza mota.
 
-Baadhi ya vichochezi vya kawaida ni:
+Baadhi ya viendeshaji vinavyotumika kwa kawaida ni:
 
-* LED - vinatoa mwanga wakati vinawashwa
-* Spika - vinatoa sauti kulingana na ishara inayotumwa kwao, kuanzia buzzer ya msingi hadi spika ya sauti inayoweza kucheza muziki
-* Motor ya hatua - vinabadilisha ishara kuwa kiasi fulani cha mzunguko, kama vile kuzungusha kidhibiti kwa digrii 90°
-* Relay - hizi ni swichi zinazoweza kuwashwa au kuzimwa na ishara ya umeme. Zinaruhusu voltage ndogo kutoka kwa kifaa cha IoT kuwasha voltage kubwa.
-* Skrini - hizi ni vichochezi vya hali ya juu zaidi na huonyesha taarifa kwenye onyesho lenye sehemu nyingi. Skrini zinatofautiana kutoka kwa maonyesho rahisi ya LED hadi monitor za video zenye azimio la juu.
+* LED — hizi hutoa mwanga zinapowashwa
+* Spika — hizi hutoa sauti kulingana na ishara inayotumwa kwazo, kuanzia kipiga kengele cha msingi hadi spika ya sauti inayoweza kucheza muziki
+* Mota ya hatua — hizi hubadilisha ishara kuwa mzunguko wa kiasi maalum, kama vile kuzungusha kipiga kwa 90°
+* Relay — hizi ni swichi zinazoweza kuwashwa au kuzimwa kwa ishara ya umeme. Huruhusu volti ndogo kutoka kwenye kifaa cha IoT kuwasha volti kubwa zaidi.
+* Skrini — hizi ni viendeshaji changamano zaidi vinavyoonyesha taarifa kwenye skrini yenye sehemu nyingi. Skrini hutofautiana kuanzia skrini rahisi za LED hadi vifuatiliaji vya video vyenye ubora wa juu.
 
-✅ Fanya utafiti. Kifaa chako cha simu kina vichochezi gani?
+✅ Fanya utafiti. Simu yako ina viendeshaji gani?
 
-## Kutumia kichochezi
+## Kutumia kiendeshaji
 
-Fuata mwongozo husika hapa chini ili kuongeza kichochezi kwenye kifaa chako cha IoT, kinachodhibitiwa na kihisi, ili kujenga taa ya usiku ya IoT. Itakusanya viwango vya mwanga kutoka kwa kihisi cha mwanga, na kutumia kichochezi kwa njia ya LED kutoa mwanga wakati kiwango cha mwanga kilichotambuliwa ni kidogo sana.
+Fuata mwongozo unaofaa hapa chini ili kuongeza kiendeshaji kwenye kifaa chako cha IoT, kinachodhibitiwa na kihisi, na kujenga taa ya usiku ya IoT. Kitatambua viwango vya mwanga kwa kutumia kihisi cha mwanga, na kutumia kiendeshaji cha aina ya LED kutoa mwanga wakati kiwango cha mwanga kilichotambuliwa kiko chini sana.
 
-![Chati ya mtiririko wa kazi ikionyesha viwango vya mwanga vikisomwa na kukaguliwa, na LED ikidhibitiwa](../../../../../translated_images/sw/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Chati ya mtiririko ya kazi inayoonyesha viwango vya mwanga vikisomwa na kukaguliwa, na LED ikidhibitiwa](../../../../../translated_images/sw/assignment-1-flow.7552a51acb1a5ec8.webp)
 
 * [Arduino - Wio Terminal](wio-terminal-actuator.md)
-* [Kompyuta ya bodi moja - Raspberry Pi](pi-actuator.md)
-* [Kompyuta ya bodi moja - Kifaa cha mtandaoni](virtual-device-actuator.md)
+* [Kompyuta yenye ubao mmoja - Raspberry Pi](pi-actuator.md)
+* [Kompyuta yenye ubao mmoja - Kifaa pepe](virtual-device-actuator.md)
 
-## Aina za vichochezi
+## Aina za viendeshaji
 
-Kama vihisi, vichochezi ni vya analogi au dijitali.
+Kama vihisi, viendeshaji ni vya analogi au dijitali.
 
-### Vichochezi vya analogi
+### Viendeshaji vya analogi
 
-Vichochezi vya analogi huchukua ishara ya analogi na kuibadilisha kuwa aina fulani ya mwingiliano, ambapo mwingiliano hubadilika kulingana na voltage inayotolewa.
+Viendeshaji vya analogi hupokea ishara ya analogi na kuibadilisha kuwa aina fulani ya mwingiliano, ambapo mwingiliano hubadilika kulingana na volti inayotolewa.
 
-Mfano mmoja ni taa inayoweza kupunguzwa mwanga, kama zile unazoweza kuwa nazo nyumbani kwako. Kiasi cha voltage kinachotolewa kwa taa huamua jinsi inavyong'aa.
-![Taa inayozimika kwa voltage ya chini na kung'aa kwa voltage ya juu](../../../../../translated_images/sw/dimmable-light.9ceffeb195dec1a8.webp)
+Mfano mmoja ni taa inayoweza kupunguzwa mwangaza, kama zile unazoweza kuwa nazo nyumbani. Kiasi cha volti kinachotolewa kwenye taa huamua jinsi inavyong'aa.
 
-Kama ilivyo kwa sensa, kifaa halisi cha IoT hufanya kazi kwa ishara za kidijitali, si za analogi. Hii inamaanisha ili kutuma ishara ya analogi, kifaa cha IoT kinahitaji kigeuzi cha kidijitali kwenda analogi (DAC), aidha moja kwa moja kwenye kifaa cha IoT, au kwenye bodi ya kiunganishi. Hii itabadilisha 0s na 1s kutoka kwa kifaa cha IoT kuwa voltage ya analogi ambayo actuator inaweza kutumia.
+![Taa ikiwa na mwanga hafifu kwa volti ya chini na ikiwa angavu zaidi kwa volti ya juu](../../../../../translated_images/sw/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Unadhani nini kitatokea ikiwa kifaa cha IoT kitatoa voltage ya juu zaidi kuliko ile ambayo actuator inaweza kushughulikia?  
-⛔️ USIJARIBU hili.
+Kama ilivyo kwa vihisi, kifaa halisi cha IoT hufanya kazi kwa mawimbi ya kidijitali, si ya analogi. Hii inamaanisha kwamba ili kutuma mawimbi ya analogi, kifaa cha IoT kinahitaji kigeuzi cha kidijitali hadi analogi (DAC), ama ndani ya kifaa cha IoT chenyewe au kwenye bodi ya kiunganishi. Hiki hubadilisha 0 na 1 kutoka kwenye kifaa cha IoT kuwa volti ya analogi ambayo kitendaji kinaweza kutumia.
 
-#### Modulation ya Upana wa Mapigo
+✅ Unafikiri nini hutokea ikiwa kifaa cha IoT kitatuma volti iliyo juu kuliko ile ambayo kitendaji kinaweza kustahimili?
+⛔️ USIJARIBU kufanya jaribio hili.
 
-Njia nyingine ya kubadilisha ishara za kidijitali kutoka kwa kifaa cha IoT kuwa ishara ya analogi ni modulation ya upana wa mapigo (PWM). Hii inahusisha kutuma mapigo mafupi ya kidijitali mengi ambayo hufanya kazi kana kwamba ni ishara ya analogi.
+#### Modulishaji wa Upana wa Mpigo
 
-Kwa mfano, unaweza kutumia PWM kudhibiti kasi ya motor.
+Chaguo jingine la kubadilisha mawimbi ya kidijitali kutoka kwenye kifaa cha IoT kuwa mawimbi ya analogi ni modulishaji wa upana wa mpigo. Hii huhusisha kutuma mipigo mingi mifupi ya kidijitali inayofanya kazi kana kwamba ni mawimbi ya analogi.
 
-Fikiria unadhibiti motor yenye usambazaji wa 5V. Unatuma pigo fupi kwa motor yako, ukibadilisha voltage kuwa ya juu (5V) kwa sekunde mbili ya mia (0.02s). Katika muda huo motor yako inaweza kuzunguka sehemu moja ya kumi ya mzunguko, au 36°. Ishara kisha inasimama kwa sekunde mbili ya mia (0.02s), ikituma ishara ya chini (0V). Kila mzunguko wa kuwasha kisha kuzima hudumu 0.04s. Mzunguko kisha unarudiwa.
+Kwa mfano, unaweza kutumia PWM kudhibiti kasi ya mota.
 
-![Modulation ya upana wa mapigo ikizungusha motor kwa RPM 150](../../../../../translated_images/sw/pwm-motor-150rpm.83347ac04ca38482.webp)
+Wazia kwamba unadhibiti mota inayotumia usambazaji wa umeme wa 5V. Unatuma mpigo mfupi kwenye mota yako, ukiweka volti juu (5V) kwa mia mbili ya sekunde (0.02s). Katika muda huo mota yako inaweza kuzunguka sehemu moja ya kumi ya mzunguko, au 36°. Kisha mawimbi husitishwa kwa mia mbili ya sekunde (0.02s), huku likituma mawimbi ya chini (0V). Kila mzunguko wa kuwasha kisha kuzima hudumu 0.04s. Kisha mzunguko huo hujirudia.
 
-Hii inamaanisha kwa sekunde moja unakuwa na mapigo 25 ya 5V ya 0.02s yanayozungusha motor, kila moja ikifuatiwa na pause ya 0.02s ya 0V ambayo haizungushi motor. Kila pigo huzungusha motor sehemu moja ya kumi ya mzunguko, ikimaanisha motor inakamilisha mizunguko 2.5 kwa sekunde. Umetumia ishara ya kidijitali kuzungusha motor kwa mizunguko 2.5 kwa sekunde, au 150 [mizunguko kwa dakika](https://wikipedia.org/wiki/Revolutions_per_minute) (kipimo kisicho rasmi cha kasi ya mzunguko).
+![Mzunguko wa mota kwa kutumia modulishaji wa upana wa mpigo, kwa 150 RPM](../../../../../translated_images/sw/pwm-motor-150rpm.83347ac04ca38482.webp)
+
+Hii inamaanisha kwamba kwa sekunde moja unapata mipigo 25 ya 5V, kila mmoja ukiwa na urefu wa 0.02s, inayozungusha mota; kila mpigo hufuatwa na kusitishwa kwa 0.02s kwa 0V, ambapo mota haizunguki. Kila mpigo huzungusha mota sehemu moja ya kumi ya mzunguko, kwa hiyo mota hukamilisha mizunguko 2.5 kwa sekunde. Umetumia mawimbi ya kidijitali kuzungusha mota kwa mizunguko 2.5 kwa sekunde, au 150 [mizunguko kwa dakika](https://wikipedia.org/wiki/Revolutions_per_minute) (kipimo kisicho sanifu cha kasi ya mzunguko).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Wakati ishara ya PWM iko juu kwa nusu ya muda, na chini kwa nusu ya muda inajulikana kama [mzunguko wa wajibu wa 50%](https://wikipedia.org/wiki/Duty_cycle). Mizunguko ya wajibu hupimwa kama asilimia ya muda ambao ishara iko katika hali ya juu ikilinganishwa na hali ya chini.
+> 🎓 Mawimbi ya PWM yanapowashwa kwa nusu ya muda na kuzimwa kwa nusu nyingine, huitwa [mzunguko wa kazi wa 50%](https://wikipedia.org/wiki/Duty_cycle). Mizunguko ya kazi hupimwa kwa asilimia ya muda ambao mawimbi huwa katika hali ya kuwashwa ikilinganishwa na hali ya kuzimwa.
 
-![Modulation ya upana wa mapigo ikizungusha motor kwa RPM 75](../../../../../translated_images/sw/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Mzunguko wa mota kwa kutumia modulishaji wa upana wa mpigo, kwa 75 RPM](../../../../../translated_images/sw/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Unaweza kubadilisha kasi ya motor kwa kubadilisha ukubwa wa mapigo. Kwa mfano, kwa motor ile ile unaweza kuweka muda wa mzunguko ule ule wa 0.04s, na pigo la juu likipunguzwa nusu hadi 0.01s, na pause ya chini ikiongezeka hadi 0.03s. Unakuwa na idadi ile ile ya mapigo kwa sekunde (25), lakini kila pigo la juu ni nusu ya urefu. Pigo la nusu urefu huzungusha motor sehemu moja ya ishirini ya mzunguko, na kwa mapigo 25 kwa sekunde itakamilisha mizunguko 1.25 kwa sekunde au 75rpm. Kwa kubadilisha kasi ya mapigo ya ishara ya kidijitali umepunguza kasi ya motor ya analogi kwa nusu.
+Unaweza kubadilisha kasi ya mota kwa kubadilisha urefu wa mipigo. Kwa mfano, kwa mota hiyo hiyo unaweza kudumisha muda uleule wa mzunguko wa 0.04s, huku ukipunguza mpigo wa kuwashwa hadi 0.01s na kuongeza mpigo wa kuzimwa hadi 0.03s. Idadi ya mipigo kwa sekunde inabaki ileile (25), lakini kila mpigo wa kuwashwa unakuwa na nusu ya urefu. Mpigo wenye nusu ya urefu huzungusha mota sehemu moja ya ishirini ya mzunguko, na kwa mipigo 25 kwa sekunde, mota itakamilisha mizunguko 1.25 kwa sekunde au 75rpm. Kwa kubadilisha kasi ya mpigo wa mawimbi ya kidijitali, umepunguza kasi ya mota ya analogi kwa nusu.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Je, ungewezaje kuweka mzunguko wa motor kuwa laini, hasa kwa kasi ya chini? Je, ungetumia idadi ndogo ya mapigo marefu na pause ndefu au mapigo mafupi sana na pause fupi sana?
+✅ Ungefanyaje ili kuzunguka kwa mota kuwe laini, hasa kwa kasi ndogo? Je, ungetumia mipigo michache mirefu yenye vipindi virefu vya kusitisha, au mipigo mingi mifupi sana yenye vipindi vifupi sana vya kusitisha?
 
-> 💁 Baadhi ya sensa pia hutumia PWM kubadilisha ishara za analogi kuwa za kidijitali.
+> 💁 Baadhi ya vihisi pia hutumia PWM kubadilisha mawimbi ya analogi kuwa mawimbi ya kidijitali.
 
-> 🎓 Unaweza kusoma zaidi kuhusu modulation ya upana wa mapigo kwenye [ukurasa wa Wikipedia wa modulation ya upana wa mapigo](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 🎓 Unaweza kusoma zaidi kuhusu modulishaji wa upana wa mpigo kwenye [ukurasa wa modulishaji wa upana wa mpigo wa Wikipedia](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Actuators za Kidijitali
+### Vitendaji vya kidijitali
 
-Actuators za kidijitali, kama sensa za kidijitali, huwa na hali mbili zinazodhibitiwa na voltage ya juu au ya chini au zina DAC iliyojengwa ndani hivyo zinaweza kubadilisha ishara ya kidijitali kuwa ya analogi.
+Vitendaji vya kidijitali, kama vihisi vya kidijitali, ama huwa na hali mbili zinazodhibitiwa na volti ya juu au ya chini, au huwa na DAC iliyojengewa ndani ili viweze kubadilisha mawimbi ya kidijitali kuwa ya analogi.
 
-Actuator moja rahisi ya kidijitali ni LED. Wakati kifaa kinatuma ishara ya kidijitali ya 1, voltage ya juu inatumwa ambayo huwasha LED. Wakati ishara ya kidijitali ya 0 inatumwa, voltage hushuka hadi 0V na LED huzimika.
+Kitendaji kimoja rahisi cha kidijitali ni LED. Kifaa kinapotuma mawimbi ya kidijitali ya 1, volti ya juu hutumwa na kuwasha LED. Mawimbi ya kidijitali ya 0 yanapotumwa, volti hushuka hadi 0V na LED huzimika.
 
-![LED imezimwa kwa 0 volts na imewashwa kwa 5V](../../../../../translated_images/sw/led.ec6d94f66676a174.webp)
+![LED huzimika kwa volti 0 na kuwaka kwa 5V](../../../../../translated_images/sw/led.ec6d94f66676a174.webp)
 
-✅ Ni actuators gani nyingine rahisi zenye hali mbili unaweza kufikiria? Mfano mmoja ni solenoid, ambayo ni sumaku ya umeme inayoweza kuanzishwa kufanya mambo kama kusogeza bolt ya mlango kufunga/kufungua mlango.
+✅ Ni vitendaji gani vingine rahisi vyenye hali mbili unavyoweza kufikiria? Mfano mmoja ni solenoidi, ambayo ni sumaku-umeme inayoweza kuwashwa ili kufanya mambo kama kusogeza komeo la mlango ili kuufunga/au kuufungua mlango.
 
-Actuators za kidijitali za hali ya juu zaidi, kama skrini, zinahitaji data ya kidijitali kutumwa kwa fomati fulani. Kwa kawaida huja na maktaba zinazorahisisha kutuma data sahihi ya kuzidhibiti.
+Vitendaji vya kidijitali vya hali ya juu zaidi, kama vile skrini, huhitaji data ya kidijitali kutumwa katika miundo maalum. Kwa kawaida huja na maktaba zinazorahisisha kutuma data sahihi ili kuvidhibiti.
 
 ---
 
 ## 🚀 Changamoto
 
-Changamoto katika masomo mawili yaliyopita ilikuwa kuorodhesha vifaa vingi vya IoT unavyoweza ambavyo vipo nyumbani kwako, shuleni au kazini na kuamua kama vimejengwa kuzunguka microcontrollers au kompyuta za bodi moja, au hata mchanganyiko wa vyote viwili.
+Changamoto katika masomo mawili yaliyopita ilikuwa kuorodhesha vifaa vingi vya IoT uwezavyo vilivyo nyumbani, shuleni au kazini kwako na kubaini kama vimejengwa kwa kutumia vidhibiti vidogo au kompyuta za bodi moja, au hata mchanganyiko wa vyote viwili.
 
-Kwa kila kifaa ulichoorodhesha, ni sensa na actuators gani vimeunganishwa navyo? Ni nini kusudi la kila sensa na actuator iliyounganishwa na vifaa hivi?
+Kwa kila kifaa ulichoorodhesha, kimeunganishwa na vihisi na vitendaji gani? Kila kihisi na kitendaji kilichounganishwa na vifaa hivi kina madhumuni gani?
 
-## Jaribio la Baada ya Somo
+## Jaribio la baada ya somo
 
-[Jaribio la Baada ya Somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Jaribio la baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
 ## Mapitio na Kujisomea
 
-* Soma kuhusu umeme na mizunguko kwenye [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).  
-* Soma kuhusu aina tofauti za sensa za joto kwenye [Mwongozo wa Sensa za Joto wa Seeed Studios](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)  
-* Soma kuhusu LEDs kwenye [ukurasa wa Wikipedia wa LED](https://wikipedia.org/wiki/Light-emitting_diode)  
+* Soma kuhusu umeme na saketi kwenye [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Soma kuhusu aina tofauti za vihisi joto kwenye mwongozo wa [vihisi joto wa Seeed Studios](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Soma kuhusu LED kwenye [ukurasa wa LED wa Wikipedia](https://wikipedia.org/wiki/Light-emitting_diode)
 
-## Kazi ya Nyumbani
+## Kazi ya nyumbani
 
-[Chunguza sensa na actuators](assignment.md)  
+[Fanya utafiti kuhusu vihisi na vitendaji](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

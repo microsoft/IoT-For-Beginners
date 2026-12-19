@@ -1,61 +1,61 @@
-# Kompyuta ya bodi moja ya mtandaoni
+# Kompyuta pepe ya bodi moja
 
-Badala ya kununua kifaa cha IoT pamoja na sensa na aktueta, unaweza kutumia kompyuta yako kuiga vifaa vya IoT. Mradi wa [CounterFit](https://github.com/CounterFit-IoT/CounterFit) unakuruhusu kuendesha programu kwa ndani inayofanya kazi kama vifaa vya IoT kama sensa na aktueta, na kufikia sensa na aktueta kutoka kwa msimbo wa Python wa ndani ulioandikwa kwa njia sawa na msimbo ambao ungeandika kwenye Raspberry Pi ukitumia vifaa halisi.
+Badala ya kununua kifaa cha IoT pamoja na vihisi na viamilishi, unaweza kutumia kompyuta yako kuiga maunzi ya IoT. Mradi wa [CounterFit](https://github.com/CounterFit-IoT/CounterFit) hukuwezesha kuendesha programu ndani ya kompyuta yako inayoiga maunzi ya IoT kama vile vihisi na viamilishi, na kufikia vihisi na viamilishi hivyo kupitia msimbo wa Python wa ndani ulioandikwa kwa namna ileile ambayo ungetumia kuandika msimbo kwa Raspberry Pi inayotumia maunzi halisi.
 
 ## Usanidi
 
-Ili kutumia CounterFit, utahitaji kusakinisha programu fulani ya bure kwenye kompyuta yako.
+Ili kutumia CounterFit, utahitaji kusakinisha programu zisizolipishwa kwenye kompyuta yako.
 
-### Kazi
+### Jukumu
 
 Sakinisha programu inayohitajika.
 
-1. Sakinisha Python. Rejelea [ukurasa wa upakuaji wa Python](https://www.python.org/downloads/) kwa maelekezo ya kusakinisha toleo jipya la Python.
+1. Sakinisha Python. Rejelea [ukurasa wa upakuaji wa Python](https://www.python.org/downloads/) kwa maagizo ya kusakinisha toleo jipya zaidi la Python.
 
-1. Sakinisha Visual Studio Code (VS Code). Hii ni mhariri utakaotumia kuandika msimbo wa kifaa chako cha mtandaoni kwa Python. Rejelea [hati ya VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) kwa maelekezo ya kusakinisha VS Code.
+1. Sakinisha Visual Studio Code (VS Code). Hiki ndicho kihariri utakachotumia kuandika msimbo wa kifaa chako pepe katika Python. Rejelea [nyaraka za VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) kwa maagizo ya kusakinisha VS Code.
 
-    > 💁 Una uhuru wa kutumia IDE au mhariri wowote wa Python kwa masomo haya ikiwa una zana unayopendelea, lakini masomo yatatoa maelekezo kulingana na kutumia VS Code.
+    > 💁 Unaweza kutumia IDE au kihariri chochote cha Python kwa masomo haya ikiwa una zana unayoipendelea, lakini maagizo ya masomo haya yatatokana na matumizi ya VS Code.
 
-1. Sakinisha kiendelezi cha VS Code Pylance. Hiki ni kiendelezi cha VS Code kinachotoa msaada wa lugha ya Python. Rejelea [hati ya kiendelezi cha Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) kwa maelekezo ya kusakinisha kiendelezi hiki kwenye VS Code.
+1. Sakinisha kiendelezi cha VS Code cha Pylance. Hiki ni kiendelezi cha VS Code kinachotoa usaidizi wa lugha ya Python. Rejelea [nyaraka za kiendelezi cha Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) kwa maagizo ya kusakinisha kiendelezi hiki katika VS Code.
 
-Maelekezo ya kusakinisha na kusanidi programu ya CounterFit yatatolewa wakati unaofaa katika maelekezo ya kazi kwani inasakinishwa kwa msingi wa mradi.
+Maagizo ya kusakinisha na kusanidi programu ya CounterFit yatatolewa wakati husika katika maagizo ya kazi, kwa kuwa husakinishwa kwa kila mradi tofauti.
 
-## Hello World
+## Hujambo ulimwengu
 
-Ni jadi kuanza na lugha mpya ya programu au teknolojia kwa kuunda programu ya 'Hello World' - programu ndogo inayochapisha maandishi kama `"Hello World"` ili kuonyesha kuwa zana zote zimesanidiwa kwa usahihi.
+Ni desturi unapoanza kutumia lugha mpya ya programu au teknolojia mpya kuunda programu ya 'Hello World'—programu ndogo inayotoa kitu kama maandishi `"Hello World"` ili kuonyesha kwamba zana zote zimesanidiwa ipasavyo.
 
-Programu ya Hello World kwa vifaa vya IoT vya mtandaoni itahakikisha kuwa Python na Visual Studio Code zimesakinishwa kwa usahihi. Pia itaunganishwa na CounterFit kwa sensa na aktueta za mtandaoni. Haitatumia vifaa vyovyote, itajiunganisha tu kuthibitisha kila kitu kinafanya kazi.
+Programu ya Hello World ya maunzi pepe ya IoT itahakikisha kwamba Python na Visual Studio Code zimesakinishwa ipasavyo. Pia itaunganishwa na CounterFit kwa ajili ya vihisi na viamilishi pepe vya IoT. Haitatumia maunzi yoyote; itaunganishwa tu ili kuthibitisha kwamba kila kitu kinafanya kazi.
 
-Programu hii itakuwa kwenye folda inayoitwa `nightlight`, na itatumika tena na msimbo tofauti katika sehemu za baadaye za kazi hii ili kujenga programu ya taa ya usiku.
+Programu hii itakuwa kwenye folda inayoitwa `nightlight`, na itatumika tena pamoja na msimbo tofauti katika sehemu zijazo za kazi hii ili kuunda programu ya taa ya usiku.
 
-### Sanidi mazingira ya mtandaoni ya Python
+### Sanidi mazingira pepe ya Python
 
-Moja ya vipengele vyenye nguvu vya Python ni uwezo wa kusakinisha [pakiti za Pip](https://pypi.org) - hizi ni pakiti za msimbo zilizoandikwa na watu wengine na kuchapishwa mtandaoni. Unaweza kusakinisha pakiti ya Pip kwenye kompyuta yako kwa amri moja, kisha kutumia pakiti hiyo kwenye msimbo wako. Utatumia Pip kusakinisha pakiti ya kuzungumza na CounterFit.
+Mojawapo ya vipengele muhimu vya Python ni uwezo wa kusakinisha [vifurushi vya Pip](https://pypi.org) —hivi ni vifurushi vya msimbo vilivyoandikwa na watu wengine na kuchapishwa kwenye Intaneti. Unaweza kusakinisha kifurushi cha Pip kwenye kompyuta yako kwa amri moja, kisha ukakitumia katika msimbo wako. Utatumia Pip kusakinisha kifurushi cha kuwasiliana na CounterFit.
 
-Kwa chaguo-msingi, unapoweka pakiti, inapatikana kila mahali kwenye kompyuta yako, na hii inaweza kusababisha matatizo na matoleo ya pakiti - kama programu moja kutegemea toleo moja la pakiti ambalo linavunjika unapoweka toleo jipya kwa programu tofauti. Ili kuepuka tatizo hili, unaweza kutumia [mazingira ya mtandaoni ya Python](https://docs.python.org/3/library/venv.html), kimsingi nakala ya Python kwenye folda maalum, na unapoweka pakiti za Pip zinapatikana tu kwenye folda hiyo.
+Kwa chaguomsingi, unaposakinisha kifurushi kinapatikana kila mahali kwenye kompyuta yako, na hili linaweza kusababisha matatizo ya matoleo ya vifurushi—kwa mfano, programu moja kutegemea toleo fulani la kifurushi ambalo huharibika unaposakinisha toleo jipya kwa ajili ya programu tofauti. Ili kuepuka tatizo hili, unaweza kutumia [mazingira pepe ya Python](https://docs.python.org/3/library/venv.html), ambayo kimsingi ni nakala ya Python katika folda maalumu. Unaposakinisha vifurushi vya Pip, husakinishwa kwenye folda hiyo pekee.
 
-> 💁 Ikiwa unatumia Raspberry Pi basi hukusakinisha mazingira ya mtandaoni kwenye kifaa hicho kudhibiti pakiti za Pip, badala yake unatumia pakiti za kimataifa, kwani pakiti za Grove zimesakinishwa kimataifa na hati ya usakinishaji.
+> 💁 Ikiwa unatumia Raspberry Pi, hukukusanidi mazingira pepe kwenye kifaa hicho ili kudhibiti vifurushi vya Pip; badala yake, unatumia vifurushi vya kimataifa kwa kuwa vifurushi vya Grove husakinishwa kimataifa na hati ya usakinishaji.
 
-#### Kazi - sanidi mazingira ya mtandaoni ya Python
+#### Jukumu - sanidi mazingira pepe ya Python
 
-Sanidi mazingira ya mtandaoni ya Python na usakinishe pakiti za Pip kwa CounterFit.
+Sanidi mazingira pepe ya Python na usakinishe vifurushi vya Pip vya CounterFit.
 
-1. Kutoka kwa terminal au mstari wa amri, endesha yafuatayo mahali unapotaka kuunda na kuingia kwenye saraka mpya:
+1. Kutoka kwenye terminal au mstari wa amri, endesha yafuatayo katika eneo lolote unalopenda ili kuunda na kuingia kwenye saraka mpya:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Sasa endesha yafuatayo kuunda mazingira ya mtandaoni kwenye folda ya `.venv`:
+1. Sasa endesha yafuatayo ili kuunda mazingira pepe kwenye folda ya `.venv` folda
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Unahitaji kuita waziwazi `python3` kuunda mazingira ya mtandaoni iwapo una Python 2 iliyosakinishwa pamoja na Python 3 (toleo jipya). Ikiwa una Python 2 iliyosakinishwa basi kuita `python` kutatumia Python 2 badala ya Python 3.
+    > 💁 Unahitaji kuita waziwazi `python3` ili kuunda mazingira pepe, iwapo tu una Python 2 iliyosakinishwa pamoja na Python 3 (toleo jipya zaidi). Ikiwa umesakinisha Python2, kuita `python` kutatumia Python 2 badala ya Python 3
 
-1. Washa mazingira ya mtandaoni:
+1. Washa mazingira pepe:
 
     * Kwenye Windows:
         * Ikiwa unatumia Command Prompt, au Command Prompt kupitia Windows Terminal, endesha:
@@ -70,25 +70,25 @@ Sanidi mazingira ya mtandaoni ya Python na usakinishe pakiti za Pip kwa CounterF
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Ikiwa unapata hitilafu kuhusu kuendesha hati zilizozuiwa kwenye mfumo huu, utahitaji kuwezesha kuendesha hati kwa kuweka sera ya utekelezaji inayofaa. Unaweza kufanya hivyo kwa kuzindua PowerShell kama msimamizi, kisha kuendesha amri ifuatayo:
+            > Ukipata hitilafu inayosema kuwa uendeshaji wa hati umezimwa kwenye mfumo huu, utahitaji kuwezesha uendeshaji wa hati kwa kuweka sera inayofaa ya utekelezaji. Unaweza kufanya hivi kwa kuzindua PowerShell kama msimamizi, kisha kuendesha amri ifuatayo:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Ingiza `Y` unapoulizwa kuthibitisha. Kisha zindua tena PowerShell na jaribu tena.
+            Ingiza `Y` unapoombwa kuthibitisha. Kisha uzindue tena PowerShell na ujaribu tena.
 
-            Unaweza kuweka upya sera hii ya utekelezaji baadaye ikiwa inahitajika. Unaweza kusoma zaidi kuhusu hili kwenye [ukurasa wa sera za utekelezaji kwenye Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * Kwenye macOS au Linux, endesha:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Amri hizi zinapaswa kuendeshwa kutoka mahali ulipoendesha amri ya kuunda mazingira ya mtandaoni. Hautahitaji kamwe kuingia kwenye folda ya `.venv`, unapaswa kila wakati kuendesha amri ya kuwasha na amri zozote za kusakinisha pakiti au kuendesha msimbo kutoka kwenye folda uliyokuwa ukiunda mazingira ya mtandaoni.
+    > 💁 Amri hizi zinapaswa kuendeshwa kutoka eneo lilelile uliloendeshea amri ya kuunda mazingira pepe. Huhitaji kamwe kuingia kwenye folda ya `.venv` ; unapaswa kuendesha amri ya kuwasha mazingira na amri zozote za kusakinisha vifurushi au kuendesha msimbo ukiwa kwenye folda uliyokuwa humo ulipounda mazingira pepe.
 
-1. Mara tu mazingira ya mtandaoni yamewashwa, amri ya chaguo-msingi `python` itaendesha toleo la Python lililotumika kuunda mazingira ya mtandaoni. Endesha yafuatayo kupata toleo:
+1. Baada ya mazingira pepe kuwashwa, amri ya `python` chaguomsingi itaendesha toleo la Python lililotumika kuunda mazingira pepe. Endesha yafuatayo ili kupata toleo:
 
     ```sh
     python --version
@@ -101,9 +101,9 @@ Sanidi mazingira ya mtandaoni ya Python na usakinishe pakiti za Pip kwa CounterF
     Python 3.9.1
     ```
 
-    > 💁 Toleo lako la Python linaweza kuwa tofauti - mradi ni toleo la 3.6 au zaidi uko sawa. Ikiwa sivyo, futa folda hii, sakinisha toleo jipya la Python na jaribu tena.
+    > 💁 Toleo lako la Python linaweza kuwa tofauti—mradi tu ni toleo la 3.6 au la juu zaidi, uko sawa. Ikiwa sivyo, futa folda hii, sakinisha toleo jipya zaidi la Python na ujaribu tena.
 
-1. Endesha amri zifuatazo kusakinisha pakiti za Pip kwa CounterFit. Pakiti hizi zinajumuisha programu kuu ya CounterFit pamoja na shims za vifaa vya Grove. Shims hizi zinakuruhusu kuandika msimbo kana kwamba unaprogramu ukitumia sensa na aktueta halisi kutoka kwa ekosistimu ya Grove lakini zimeunganishwa na vifaa vya IoT vya mtandaoni.
+1. Endesha amri zifuatazo ili kusakinisha vifurushi vya Pip vya CounterFit. Vifurushi hivi vinajumuisha programu kuu ya CounterFit pamoja na viunganishi vya maunzi ya Grove. Viunganishi hivi vinakuwezesha kuandika msimbo kana kwamba unapanga programu kwa kutumia vihisi na viamilishi halisi vya mfumo wa Grove, lakini vikiwa vimeunganishwa na vifaa pepe vya IoT.
 
     ```sh
     pip install CounterFit
@@ -111,19 +111,19 @@ Sanidi mazingira ya mtandaoni ya Python na usakinishe pakiti za Pip kwa CounterF
     pip install counterfit-shims-grove
     ```
 
-    Pakiti hizi za Pip zitasakinishwa tu kwenye mazingira ya mtandaoni, na hazitapatikana nje ya mazingira haya.
+    Vifurushi hivi vya pip vitasakinishwa katika mazingira pepe pekee, na havitapatikana nje ya mazingira hayo.
 
 ### Andika msimbo
 
-Mara tu mazingira ya mtandaoni ya Python yameandaliwa, unaweza kuandika msimbo wa programu ya 'Hello World'.
+Mazingira pepe ya Python yakishakuwa tayari, unaweza kuandika msimbo wa programu ya 'Hello World'
 
-#### Kazi - andika msimbo
+#### Jukumu - andika msimbo
 
-Unda programu ya Python kuchapisha `"Hello World"` kwenye koni.
+Unda programu ya Python itakayochapisha `"Hello World"` kwenye dashibodi.
 
-1. Kutoka kwa terminal au mstari wa amri, endesha yafuatayo ndani ya mazingira ya mtandaoni kuunda faili ya Python inayoitwa `app.py`:
+1. Kutoka kwenye terminal au mstari wa amri, endesha yafuatayo ndani ya mazingira pepe ili kuunda faili ya Python inayoitwa `app.py`:
 
-    * Kutoka Windows endesha:
+    * Kwenye Windows, endesha:
 
         ```cmd
         type nul > app.py
@@ -135,102 +135,104 @@ Unda programu ya Python kuchapisha `"Hello World"` kwenye koni.
         touch app.py
         ```
 
-1. Fungua folda ya sasa kwenye VS Code:
+1. Fungua folda ya sasa katika VS Code:
 
     ```sh
     code .
     ```
 
-    > 💁 Ikiwa terminal yako inarudisha `command not found` kwenye macOS inamaanisha VS Code haijaongezwa kwenye PATH yako. Unaweza kuongeza VS Code kwenye PATH yako kwa kufuata maelekezo katika [sehemu ya kuzindua kutoka mstari wa amri kwenye hati ya VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) na endesha amri baadaye. VS Code imewekwa kwenye PATH yako kwa chaguo-msingi kwenye Windows na Linux.
+    > 💁 Ikiwa terminal yako itarudisha `command not found` kwenye macOS, inamaanisha kuwa VS Code haijaongezwa kwenye PATH yako. Unaweza kuongeza VS Code kwenye PATH yako kwa kufuata maagizo yaliyo katika sehemu ya [Kuzindua kutoka kwenye mstari wa amri ya nyaraka za VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) na kuendesha amri hiyo baadaye. Kwa chaguomsingi, VS Code huongezwa kwenye PATH yako kwenye Windows na Linux.
 
-1. Wakati VS Code inazinduliwa, itawasha mazingira ya mtandaoni ya Python. Mazingira ya mtandaoni yaliyochaguliwa yataonekana kwenye upau wa hali ya chini:
+1. VS Code inapozinduliwa, itawasha mazingira pepe ya Python. Mazingira pepe yaliyochaguliwa yataonekana kwenye upau wa hali ulio chini:
 
-    ![VS Code ikionyesha mazingira ya mtandaoni yaliyochaguliwa](../../../../../translated_images/sw/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code ikionyesha mazingira pepe yaliyochaguliwa](../../../../../translated_images/sw/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Ikiwa terminal ya VS Code tayari inaendesha wakati VS Code inapoanza, haitakuwa na mazingira ya mtandaoni yaliyoamilishwa ndani yake. Jambo rahisi kufanya ni kuua terminal kwa kutumia kitufe cha **Kill the active terminal instance**:
+1. Ikiwa Terminal ya VS Code ilikuwa tayari inaendeshwa VS Code ilipoanza, mazingira pepe hayatakuwa yamewashwa ndani yake. Njia rahisi zaidi ni kufunga terminal kwa kutumia kitufe cha **Kufunga tukio la terminal linalotumika** :
 
-    ![Kitufe cha VS Code Kill the active terminal instance](../../../../../translated_images/sw/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Kitufe cha VS Code cha kufunga tukio la terminal linalotumika](../../../../../translated_images/sw/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Unaweza kujua ikiwa terminal ina mazingira ya mtandaoni yaliyoamilishwa kwani jina la mazingira ya mtandaoni litakuwa kiambishi awali kwenye prompt ya terminal. Kwa mfano, inaweza kuwa:
+    Unaweza kujua ikiwa mazingira pepe yamewashwa kwenye terminal kwa kuona jina la mazingira pepe likiwa kiambishi awali kwenye kidokezo cha terminal. Kwa mfano, kinaweza kuwa:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Ikiwa huna `.venv` kama kiambishi awali kwenye prompt, mazingira ya mtandaoni hayajaamilishwa kwenye terminal.
+    Ikiwa huna `.venv` kama kiambishi awali kwenye kidokezo, mazingira pepe hayajawashwa kwenye terminal.
 
-1. Zindua terminal mpya ya VS Code kwa kuchagua *Terminal -> New Terminal*, au kubonyeza `` CTRL+` ``. Terminal mpya itapakia mazingira ya mtandaoni, na wito wa kuamilisha hii utaonekana kwenye terminal. Prompt pia itakuwa na jina la mazingira ya mtandaoni (`.venv`):
+1. Fungua Terminal mpya ya VS Code kwa kuchagua *Terminal -> New Terminal, au kubonyeza `` CTRL+` ``. Terminal mpya itapakia mazingira pepe, na amri ya kuyawezesha itaonekana kwenye terminal. Jina la mazingira pepe pia litaonekana kwenye kidokezo (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Fungua faili ya `app.py` kutoka kwa kivinjari cha VS Code na ongeza msimbo ufuatao:
+1. Fungua faili ya `app.py` kutoka kwenye kichunguzi cha VS Code na uongeze msimbo ufuatao:
 
     ```python
     print('Hello World!')
     ```
 
-    Kazi ya `print` inachapisha chochote kinachopitishwa kwake kwenye koni.
+    Kitendakazi cha `print` huchapisha kwenye dashibodi chochote kinachopitishwa kwake.
 
-1. Kutoka kwa terminal ya VS Code, endesha yafuatayo kuendesha programu yako ya Python:
+1. Kutoka kwenye terminal ya VS Code, endesha yafuatayo ili kuendesha programu yako ya Python:
 
     ```sh
     python app.py
     ```
 
-    Yafuatayo yatakuwa kwenye matokeo:
+    Yafuatayo yataonekana kwenye matokeo:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 Programu yako ya 'Hello World' imefanikiwa!
+😀 Programu yako ya 'Hello World' imefaulu!
 
-### Unganisha 'vifaa'
+### Unganisha 'maunzi'
 
-Kama hatua ya pili ya 'Hello World', utaendesha programu ya CounterFit na kuunganisha msimbo wako nayo. Hii ni sawa na kuunganisha vifaa vya IoT kwenye kifaa cha maendeleo.
+Kama hatua ya pili ya 'Hello World', utaendesha programu ya CounterFit na kuunganisha msimbo wako nayo. Hii ni sawa na kuunganisha maunzi ya IoT kwenye kifaa cha kutengenezea programu.
 
-#### Kazi - unganisha 'vifaa'
+#### Jukumu - unganisha 'maunzi'
 
-1. Kutoka kwa terminal ya VS Code, zindua programu ya CounterFit kwa amri ifuatayo:
+1. Kutoka kwenye terminal ya VS Code, anzisha programu ya CounterFit kwa amri ifuatayo:
 
     ```sh
     counterfit
     ```
 
-    Programu itaanza kuendesha na kufunguka kwenye kivinjari chako cha mtandao:
+    Programu itaanza kufanya kazi na kufunguka kwenye kivinjari chako cha wavuti:
 
-    ![Programu ya CounterFit ikifanya kazi kwenye kivinjari](../../../../../translated_images/sw/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/sw/counterfit-first-run.433326358b669b31.webp)
 
-    Itakuwa imewekwa alama kama *Disconnected*, na LED kwenye kona ya juu-kulia imezimwa.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Ongeza msimbo ufuatao juu ya `app.py`:
+1. Ongeza msimbo ufuatao juu kabisa ya `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Msimbo huu unaleta darasa la `CounterFitConnection` kutoka kwa moduli ya `counterfit_connection`, ambayo inatoka kwa pakiti ya pip ya `counterfit-connection` uliyosakinisha awali. Kisha inaanzisha muunganisho na programu ya CounterFit inayofanya kazi kwenye `127.0.0.1`, ambayo ni anwani ya IP unayoweza kutumia kila wakati kufikia kompyuta yako ya ndani (inayojulikana kama *localhost*), kwenye bandari 5000.
+    Msimbo huu huleta `CounterFitConnection` darasa kutoka kwenye moduli ya `counterfit_connection` , inayotoka kwenye kifurushi cha `counterfit-connection` pip ulichosakinisha awali. Kisha huanzisha muunganisho na programu ya CounterFit inayoendeshwa kwenye `127.0.0.1`, ambayo ni anwani ya IP unayoweza kutumia kila wakati kufikia kompyuta yako ya ndani (ambayo mara nyingi huitwa *localhost*), kwenye lango la 5000.
 
-    > 💁 Ikiwa una programu nyingine zinazofanya kazi kwenye bandari 5000, unaweza kubadilisha hii kwa kusasisha bandari kwenye msimbo, na kuendesha CounterFit ukitumia `CounterFit --port <port_number>`, ukibadilisha `<port_number>` na bandari unayotaka kutumia.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Utahitaji kuzindua terminal mpya ya VS Code kwa kuchagua kitufe cha **Create a new integrated terminal**. Hii ni kwa sababu programu ya CounterFit inaendesha kwenye terminal ya sasa.
+1. Utahitaji kufungua terminal mpya ya VS Code kwa kuchagua kitufe cha **Unda terminal mpya iliyounganishwa** . Hii ni kwa sababu programu ya CounterFit inaendeshwa kwenye terminal ya sasa.
 
-    ![Kitufe cha VS Code Create a new integrated terminal](../../../../../translated_images/sw/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![Kitufe cha VS Code cha kuunda terminal mpya iliyounganishwa](../../../../../translated_images/sw/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. Katika terminal hii mpya, endesha faili ya `app.py` kama awali. Hali ya CounterFit itabadilika kuwa **Connected** na LED itawaka.
+1. Katika terminal hii mpya, endesha faili ya `app.py` kama hapo awali. Hali ya CounterFit itabadilika na kuwa **Imeunganishwa** na LED itawaka.
 
-    ![CounterFit ikionyesha kama imeunganishwa](../../../../../translated_images/sw/counterfit-connected.ed30b46d8f79b092.webp)
+    ![Counter Fit ikionyesha kuwa imeunganishwa](../../../../../translated_images/sw/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Unaweza kupata msimbo huu kwenye [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) folda.
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Muunganisho wako na vifaa umefanikiwa!
+😀 Muunganisho wako kwenye maunzi umefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

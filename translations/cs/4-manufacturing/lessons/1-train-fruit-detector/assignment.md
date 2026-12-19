@@ -1,21 +1,23 @@
-# Vytrénujte svůj klasifikátor pro více druhů ovoce a zeleniny
+# Natrénujte klasifikátor pro více druhů ovoce a zeleniny
 
 ## Pokyny
 
-V této lekci jste vytrénovali klasifikátor obrázků, aby dokázal rozlišit mezi zralým a nezralým ovocem, ale pouze u jednoho druhu ovoce. Klasifikátor lze vytrénovat tak, aby rozpoznával více druhů ovoce, s různou mírou úspěšnosti v závislosti na typu ovoce a rozdílu mezi zralým a nezralým stavem.
+V této lekci jste natrénovali obrazový klasifikátor, aby rozlišoval mezi zralým a nezralým ovocem, ale pouze u jednoho druhu. Klasifikátor lze natrénovat k rozpoznávání více druhů ovoce; úspěšnost se však může lišit podle druhu ovoce a rozdílů mezi zralým a nezralým ovocem.
 
-Například u ovoce, které mění barvu při dozrávání, mohou být klasifikátory obrázků méně účinné než barevné senzory, protože obvykle pracují s obrázky v odstínech šedi místo plnobarevných.
+Například u ovoce, které při dozrávání mění barvu, mohou být obrazové klasifikátory méně účinné než barevný senzor, protože obvykle pracují s obrázky v odstínech šedi, nikoli v plných barvách.
 
-Vytrénujte svůj klasifikátor s jinými druhy ovoce, abyste zjistili, jak dobře funguje, zvláště když ovoce vypadá podobně. Například jablka a rajčata.
+Natrénujte klasifikátor i na jiných druzích ovoce a zjistěte, jak dobře funguje, zejména u ovoce, které vypadá podobně. Například u jablek a rajčat.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající | Přiměřené | Vyžaduje zlepšení |
-| -------- | ---------- | --------- | ----------------- |
-| Vytrénování klasifikátoru pro více druhů ovoce | Dokázal vytrénovat klasifikátor pro více druhů ovoce | Dokázal vytrénovat klasifikátor pro jeden další druh ovoce | Nedokázal vytrénovat klasifikátor pro více druhů ovoce |
-| Určení, jak dobře klasifikátor funguje | Dokázal správně komentovat, jak dobře klasifikátor fungoval s různými druhy ovoce | Dokázal pozorovat a nabídnout návrhy, jak dobře fungoval | Nedokázal komentovat, jak dobře klasifikátor fungoval |
+| Kritéria | Vynikající | Dostačující | Vyžaduje zlepšení |
+| -------- | --------- | -------- | ----------------- |
+| Natrénovat klasifikátor pro více druhů ovoce | Dokázal/a natrénovat klasifikátor pro více druhů ovoce | Dokázal/a natrénovat klasifikátor pro jeden další druh ovoce | Nedokázal/a natrénovat klasifikátor pro další druhy ovoce |
+| Určit, jak dobře klasifikátor funguje | Dokázal/a správně popsat, jak dobře klasifikátor fungoval u různých druhů ovoce | Dokázal/a pozorovat a nabídnout návrhy, jak dobře klasifikátor fungoval | Nedokázal/a popsat, jak dobře klasifikátor fungoval |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

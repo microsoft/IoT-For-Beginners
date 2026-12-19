@@ -1,68 +1,68 @@
-# Zachycení obrázku - Wio Terminal
+# Pořízení snímku – Wio Terminal
 
-V této části lekce přidáte ke svému Wio Terminalu kameru a budete z ní zachycovat obrázky.
+V této části lekce připojíte ke svému zařízení Wio Terminal kameru a pořídíte s ní snímky.
 
 ## Hardware
 
-Wio Terminal potřebuje kameru.
+Zařízení Wio Terminal potřebuje kameru.
 
-Použitá kamera je [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Jedná se o 2megapixelovou kameru založenou na obrazovém senzoru OV2640. Komunikuje přes SPI rozhraní pro zachycení obrázků a používá I2C pro konfiguraci senzoru.
+Kamera, kterou budete používat, je [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Jde o dvoumegapixelovou kameru založenou na obrazovém snímači OV2640. Ke snímání obrazu komunikuje přes rozhraní SPI a ke konfiguraci snímače používá I<sup>2</sup>C.
 
 ## Připojení kamery
 
-ArduCam nemá Grove konektor, místo toho se připojuje k SPI a I2C sběrnicím přes GPIO piny na Wio Terminalu.
+Kamera ArduCam nemá konektor Grove, ale připojuje se ke sběrnicím SPI i I<sup>2</sup>C přes piny GPIO zařízení Wio Terminal.
 
-### Úkol - připojení kamery
+### Úkol – připojení kamery
 
 Připojte kameru.
 
-![Senzor ArduCam](../../../../../translated_images/cs/arducam.20e4e4cbb2682965.webp)
+![Snímač ArduCam](../../../../../translated_images/cs/arducam.20e4e4cbb2682965.webp)
 
-1. Piny na spodní straně ArduCam musí být připojeny k GPIO pinům na Wio Terminalu. Aby bylo snazší najít správné piny, připevněte kolem pinů nálepku GPIO pinů, která je součástí Wio Terminalu:
+1. Piny na spodní straně zařízení ArduCam je třeba připojit k pinům GPIO zařízení Wio Terminal. Abyste snáze našli správné piny, připevněte kolem pinů štítek s označením pinů GPIO dodaný se zařízením Wio Terminal:
 
-    ![Wio Terminal s nálepkou GPIO pinů](../../../../../translated_images/cs/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![Wio Terminal se štítkem s označením pinů GPIO](../../../../../translated_images/cs/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Pomocí propojovacích vodičů proveďte následující připojení:
+1. Propojte následující piny pomocí propojovacích vodičů:
 
-    | Pin ArduCAM | Pin Wio Terminal | Popis                                   |
+    | Pin ArduCAM | Pin Wio Terminal | Popis                             |
     | ----------- | ---------------- | --------------------------------------- |
-    | CS          | 24 (SPI_CS)      | SPI Chip Select                         |
-    | MOSI        | 19 (SPI_MOSI)    | SPI Controller Output, Peripheral Input |
-    | MISO        | 21 (SPI_MISO)    | SPI Controller Input, Peripheral Output |
-    | SCK         | 23 (SPI_SCLK)    | SPI Serial Clock                        |
-    | GND         | 6 (GND)          | Zem - 0V                                |
-    | VCC         | 4 (5V)           | Napájení 5V                             |
-    | SDA         | 3 (I2C1_SDA)     | I2C Serial Data                         |
-    | SCL         | 5 (I2C1_SCL)     | I2C Serial Clock                        |
+    | CS          | 24 (SPI_CS)      | Výběr čipu SPI                         |
+    | MOSI        | 19 (SPI_MOSI)    | Výstup řadiče SPI, vstup periferního zařízení |
+    | MISO        | 21 (SPI_MISO)    | Vstup řadiče SPI, výstup periferního zařízení |
+    | SCK         | 23 (SPI_SCLK)    | Sériový takt SPI                        |
+    | GND         | 6 (GND)          | Zem – 0 V                             |
+    | VCC         | 4 (5V)           | Napájecí zdroj 5 V                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C sériová data              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C sériový takt             |
 
-    ![Wio Terminal připojený k ArduCam pomocí propojovacích vodičů](../../../../../translated_images/cs/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![Wio Terminal připojený k zařízení ArduCam pomocí propojovacích vodičů](../../../../../translated_images/cs/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    Připojení GND a VCC poskytuje napájení 5V pro ArduCam. Kamera běží na 5V, na rozdíl od Grove senzorů, které běží na 3V. Toto napájení pochází přímo z USB-C připojení, které napájí zařízení.
+    Připojení GND a VCC napájí zařízení ArduCam napětím 5 V. Na rozdíl od snímačů Grove, které pracují při napětí 3 V, pracuje při napětí 5 V. Toto napájení pochází přímo z připojení USB-C, které napájí zařízení.
 
-    > 💁 Pro SPI připojení stále používají štítky pinů na ArduCam a názvy pinů Wio Terminalu v kódu starší konvenci pojmenování. Instrukce v této lekci budou používat novou konvenci pojmenování, kromě případů, kdy jsou názvy pinů použity v kódu.
+    > 💁 U připojení SPI se na označeních pinů zařízení ArduCam i na názvech pinů zařízení Wio Terminal používaných v kódu stále používá starší konvence pojmenování. Pokyny v této lekci používají novou konvenci pojmenování, s výjimkou názvů pinů použitých v kódu.
 
-1. Nyní můžete připojit Wio Terminal k vašemu počítači.
+1. Nyní můžete zařízení Wio Terminal připojit k počítači.
 
 ## Naprogramování zařízení pro připojení ke kameře
 
-Wio Terminal nyní může být naprogramován tak, aby používal připojenou kameru ArduCAM.
+Zařízení Wio Terminal lze nyní naprogramovat pro použití připojené kamery ArduCAM.
 
-### Úkol - naprogramování zařízení pro připojení ke kameře
+### Úkol – naprogramování zařízení pro připojení ke kameře
 
-1. Vytvořte nový projekt Wio Terminal pomocí PlatformIO. Nazvěte tento projekt `fruit-quality-detector`. Přidejte kód do funkce `setup` pro konfiguraci sériového portu.
+1. Vytvořte nový projekt pro Wio Terminal pomocí PlatformIO. Nazvěte tento projekt `fruit-quality-detector`. Přidejte kód do funkce `setup` a nakonfigurujte sériový port.
 
-1. Přidejte kód pro připojení k WiFi, s vašimi WiFi přihlašovacími údaji v souboru `config.h`. Nezapomeňte přidat požadované knihovny do souboru `platformio.ini`.
+1. Přidejte kód pro připojení k Wi-Fi a uložte přihlašovací údaje k Wi-Fi do souboru s názvem `config.h`. Nezapomeňte do souboru `platformio.ini` přidat požadované knihovny.
 
-1. Knihovna ArduCam není dostupná jako Arduino knihovna, kterou lze nainstalovat ze souboru `platformio.ini`. Místo toho ji bude potřeba nainstalovat ze zdroje z jejich GitHub stránky. Můžete ji získat buď:
+1. Knihovna ArduCam není dostupná jako knihovna Arduino, kterou lze nainstalovat ze souboru `platformio.ini` . Místo toho je třeba ji nainstalovat ze zdrojového kódu na stránce GitHub. Získat ji můžete jedním z následujících způsobů:
 
-    * Klonováním repozitáře z [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
-    * Navštívením repozitáře na GitHubu na [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) a stažením kódu jako zip z tlačítka **Code**
+    * Naklonováním repozitáře z adresy [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * Přejděte do repozitáře na GitHubu na adrese [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) a stáhněte kód jako archiv ZIP pomocí tlačítka **Code** .
 
-1. Potřebujete pouze složku `ArduCAM` z tohoto kódu. Zkopírujte celou složku do složky `lib` ve vašem projektu.
+1. Potřebujete pouze složku `ArduCAM` z tohoto kódu. Zkopírujte celou složku do složky `lib` ve svém projektu.
 
-    > ⚠️ Celá složka musí být zkopírována, takže kód bude v `lib/ArduCam`. Nekopírujte pouze obsah složky `ArduCam` do složky `lib`, zkopírujte celou složku.
+    > ⚠️ Je třeba zkopírovat celou složku, aby se kód nacházel v `lib/ArduCam`. Nekopírujte pouze obsah složky `ArduCam` do složky `lib` , zkopírujte celou složku.
 
-1. Kód knihovny ArduCam funguje pro více typů kamer. Typ kamery, kterou chcete použít, je konfigurován pomocí kompilátorových příznaků - tím se udržuje velikost knihovny co nejmenší odstraněním kódu pro kamery, které nepoužíváte. Pro konfiguraci knihovny pro kameru OV2640 přidejte následující na konec souboru `platformio.ini`:
+1. Kód knihovny ArduCam funguje s několika typy kamer. Typ kamery, kterou chcete používat, se konfiguruje pomocí příznaků kompilátoru – díky tomu bude sestavená knihovna co nejmenší, protože se odstraní kód pro kamery, které nepoužíváte. Chcete-li knihovnu nakonfigurovat pro kameru OV2640, přidejte na konec souboru `platformio.ini` následující:
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Wio Terminal nyní může být naprogramován tak, aby používal připojenou ka
         -DOV2640_CAM
     ```
 
-    Toto nastavuje 2 kompilátorové příznaky:
+    Tím nastavíte dva příznaky kompilátoru:
 
-      * `ARDUCAM_SHIELD_V2` pro informování knihovny, že kamera je na Arduino desce, známé jako shield.
-      * `OV2640_CAM` pro informování knihovny, aby zahrnula pouze kód pro kameru OV2640.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Přidejte hlavičkový soubor do složky `src` nazvaný `camera.h`. Tento soubor bude obsahovat kód pro komunikaci s kamerou. Přidejte do tohoto souboru následující kód:
+1. Do složky `src` přidejte hlavičkový soubor s názvem `camera.h`. Bude obsahovat kód pro komunikaci s kamerou. Přidejte do tohoto souboru následující kód:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Wio Terminal nyní může být naprogramován tak, aby používal připojenou ka
     };
     ```
 
-    Toto je nízkoúrovňový kód, který konfiguruje kameru pomocí knihoven ArduCam a extrahuje obrázky, když je to potřeba, pomocí SPI sběrnice. Tento kód je velmi specifický pro ArduCam, takže se nemusíte starat o to, jak funguje.
+    Jde o nízkoúrovňový kód, který pomocí knihoven ArduCam konfiguruje kameru a v případě potřeby načítá snímky přes sběrnici SPI. Tento kód je specifický pro zařízení ArduCam, takže se zatím nemusíte zabývat tím, jak funguje.
 
-1. V `main.cpp` přidejte následující kód pod ostatní `include` příkazy pro zahrnutí tohoto nového souboru a vytvoření instance třídy kamery:
+1. Do souboru `main.cpp`přidejte následující kód pod ostatní příkazy `include` a zahrňte tak tento nový soubor a vytvořte instanci třídy kamery:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Wio Terminal nyní může být naprogramován tak, aby používal připojenou ka
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Toto vytvoří `Camera`, která ukládá obrázky jako JPEGy v rozlišení 640 x 480. Ačkoli jsou podporována vyšší rozlišení (až 3280x2464), klasifikátor obrázků pracuje na mnohem menších obrázcích (227x227), takže není potřeba zachytávat a odesílat větší obrázky.
+    Tím se vytvoří `Camera` pro ukládání snímků jako JPEG v rozlišení 640 × 480. Podporována jsou i vyšší rozlišení (až do 3280 × 2464), ale klasifikátor obrazu pracuje s mnohem menšími snímky (227 × 227) , takže není třeba pořizovat ani odesílat větší snímky.
 
-1. Přidejte následující kód pod tento pro definování funkce pro nastavení kamery:
+1. Níže přidejte následující kód pro definování funkce, která nastaví kameru:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Wio Terminal nyní může být naprogramován tak, aby používal připojenou ka
     }
     ```
 
-    Funkce `setupCamera` začíná konfigurací SPI chip select pinu (`PIN_SPI_SS`) jako vysokého, čímž se Wio Terminal stává SPI kontrolérem. Poté spustí I2C a SPI sběrnice. Nakonec inicializuje třídu kamery, která konfiguruje nastavení senzoru kamery a zajišťuje, že vše je správně zapojeno.
+    Tato `setupCamera` funkce nejprve nakonfiguruje pin výběru čipu SPI (`PIN_SPI_SS`) jako vysoký a nastaví tak zařízení Wio Terminal jako řadič SPI. Poté spustí sběrnice I<sup>2</sup>C a SPI. Nakonec inicializuje třídu kamery, která nakonfiguruje nastavení snímače kamery a ověří, že je vše správně zapojeno.
 
-1. Zavolejte tuto funkci na konci funkce `setup`:
+1. Zavolejte tuto funkci na konci funkce `setup` :
 
     ```cpp
     setupCamera();
     ```
 
-1. Sestavte a nahrajte tento kód a zkontrolujte výstup ze sériového monitoru. Pokud uvidíte `Error setting up the camera!`, zkontrolujte zapojení, aby bylo zajištěno, že všechny kabely spojují správné piny na ArduCam se správnými GPIO piny na Wio Terminalu a všechny propojovací kabely jsou správně usazeny.
+1. Sestavte a nahrajte tento kód a zkontrolujte výstup v sériovém monitoru. Pokud uvidíte `Error setting up the camera!` , zkontrolujte zapojení a ověřte, že jsou všechny kabely připojeny ke správným pinům ArduCam a správným pinům GPIO zařízení Wio Terminal a že jsou všechny propojovací vodiče správně zasunuté.
 
-## Zachycení obrázku
+## Pořízení snímku
 
-Wio Terminal nyní může být naprogramován tak, aby zachytil obrázek, když je stisknuto tlačítko.
+Zařízení Wio Terminal lze nyní naprogramovat tak, aby při stisknutí tlačítka pořídilo snímek.
 
-### Úkol - zachycení obrázku
+### Úkol – pořízení snímku
 
-1. Mikrokontroléry spouštějí váš kód nepřetržitě, takže není snadné spustit něco jako pořízení fotografie bez reakce na senzor. Wio Terminal má tlačítka, takže kamera může být nastavena tak, aby byla spuštěna jedním z tlačítek. Přidejte následující kód na konec funkce `setup` pro konfiguraci tlačítka C (jednoho ze tří tlačítek nahoře, toho nejblíže k vypínači).
+1. Mikrokontroléry spouštějí váš kód nepřetržitě, takže bez reakce na snímač není snadné spustit například pořízení fotografie. Zařízení Wio Terminal má tlačítka, a kameru tak lze nastavit tak, aby ji spouštělo jedno z nich. Přidejte na konec funkce `setup` následující kód pro konfiguraci tlačítka C (jednoho ze tří tlačítek nahoře, toho nejblíže vypínači).
 
-    ![Tlačítko C nahoře nejblíže k vypínači](../../../../../translated_images/cs/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![Tlačítko C nahoře, nejblíže vypínači](../../../../../translated_images/cs/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    Režim `INPUT_PULLUP` v podstatě invertuje vstup. Například normálně by tlačítko posílalo nízký signál, když není stisknuto, a vysoký signál, když je stisknuto. Když je nastaveno na `INPUT_PULLUP`, posílá vysoký signál, když není stisknuto, a nízký signál, když je stisknuto.
+    Režim `INPUT_PULLUP` v podstatě invertuje vstup. Například tlačítko obvykle vysílá nízký signál, když není stisknuté, a vysoký signál, když je stisknuté. Při nastavení na `INPUT_PULLUP`vysílá vysoký signál, když není stisknuté, a nízký signál, když je stisknuté.
 
-1. Před funkcí `loop` přidejte prázdnou funkci pro reakci na stisknutí tlačítka:
+1. Před funkci `loop` přidejte prázdnou funkci, která bude reagovat na stisknutí tlačítka:
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Wio Terminal nyní může být naprogramován tak, aby zachytil obrázek, když 
     }
     ```
 
-1. Zavolejte tuto funkci ve funkci `loop`, když je tlačítko stisknuto:
+1. Tuto funkci zavolejte v metodě `loop` po stisknutí tlačítka:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Wio Terminal nyní může být naprogramován tak, aby zachytil obrázek, když 
     }
     ```
 
-    Tento klíč kontroluje, zda je tlačítko stisknuto. Pokud je stisknuto, je zavolána funkce `buttonPressed` a smyčka se zpozdí o 2 sekundy. Toto je pro umožnění času na uvolnění tlačítka, aby dlouhý stisk nebyl zaregistrován dvakrát.
+    Tento klíč kontroluje, zda je tlačítko stisknuté. Pokud ano, zavolá se funkce `buttonPressed` a smyčka se na 2 sekundy pozastaví. Tím se získá čas na uvolnění tlačítka, aby se dlouhé stisknutí nezaznamenalo dvakrát.
 
-    > 💁 Tlačítko na Wio Terminalu je nastaveno na `INPUT_PULLUP`, takže posílá vysoký signál, když není stisknuto, a nízký signál, když je stisknuto.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Přidejte následující kód do funkce `buttonPressed`:
+1. Do funkce `buttonPressed` přidejte následující kód:
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Wio Terminal nyní může být naprogramován tak, aby zachytil obrázek, když 
     }
     ```
 
-    Tento kód zahájí zachycení kamery voláním `startCapture`. Hardware kamery nefunguje tak, že vrací data, když je požadujete, místo toho pošlete instrukci k zahájení zachycení a kamera bude pracovat na pozadí na zachycení obrázku, jeho převodu na JPEG a uložení do lokálního bufferu na samotné kameře. Volání `captureReady` poté zkontroluje, zda zachycení obrázku skončilo.
+    Tento kód zahájí snímání kamery voláním funkce `startCapture`. Hardware kamery nevrací data na požádání. Místo toho odešlete příkaz k zahájení snímání a kamera na pozadí pořídí snímek, převede jej do formátu JPEG a uloží do místní vyrovnávací paměti přímo v kameře. Volání funkce `captureReady` pak kontroluje, zda bylo snímání dokončeno.
 
-    Jakmile zachycení skončí, data obrázku jsou zkopírována z bufferu na kameře do lokálního bufferu (pole bajtů) pomocí volání `readImageToBuffer`. Délka bufferu je poté odeslána na sériový monitor.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Sestavte a nahrajte tento kód a zkontrolujte výstup na sériovém monitoru. Pokaždé, když stisknete tlačítko C, bude zachycen obrázek a uvidíte velikost obrázku odeslanou na sériový monitor.
+1. Sestavte a nahrajte tento kód a zkontrolujte výstup na sériovém monitoru. Při každém stisknutí tlačítka C se pořídí snímek a na sériovém monitoru se zobrazí jeho velikost.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Wio Terminal nyní může být naprogramován tak, aby zachytil obrázek, když 
     Image read to buffer with length 11272
     ```
 
-    Různé obrázky budou mít různé velikosti. Jsou komprimovány jako JPEGy a velikost souboru JPEG pro dané rozlišení závisí na tom, co je na obrázku.
+    Velikost jednotlivých snímků se liší. Snímky se komprimují jako JPEG a velikost souboru JPEG při daném rozlišení závisí na obsahu snímku.
 
-> 💁 Tento kód najdete ve složce [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
-😀 Úspěšně jste zachytili obrázky pomocí svého Wio Terminalu.
+😀 Úspěšně jste pořídili snímky pomocí zařízení Wio Terminal.
 
-## Volitelné - ověření obrázků z kamery pomocí SD karty
+## Volitelné – ověření snímků z kamery pomocí karty SD
 
-Nejjednodušší způsob, jak zobrazit obrázky zachycené kamerou, je zapsat je na SD kartu ve Wio Terminalu a poté je zobrazit na vašem počítači. Proveďte tento krok, pokud máte volnou microSD kartu a microSD slot ve vašem počítači nebo adaptér.
+Nejjednodušší způsob, jak si prohlédnout snímky pořízené kamerou, je uložit je na kartu SD ve zařízení Wio Terminal a poté si je prohlédnout v počítači. Tento krok proveďte, pokud máte náhradní kartu microSD a v počítači slot pro kartu microSD nebo adaptér.
 
-Wio Terminal podporuje pouze microSD karty o velikosti až 16GB. Pokud máte větší SD kartu, nebude fungovat.
+Zařízení Wio Terminal podporuje pouze karty microSD s kapacitou nejvýše 16 GB. Větší karta SD nebude fungovat.
 
-### Úkol - ověření obrázků z kamery pomocí SD karty
+### Úkol – ověření snímků z kamery pomocí karty SD
 
-1. Naformátujte microSD kartu jako FAT32 nebo exFAT pomocí příslušných aplikací na vašem počítači (Disk Utility na macOS, File Explorer na Windows nebo pomocí příkazových nástrojů v Linuxu).
+1. Naformátujte kartu microSD na FAT32 nebo exFAT pomocí příslušných aplikací v počítači (Disková utilita v macOS, Průzkumník souborů ve Windows nebo nástroje příkazového řádku v Linuxu)
 
-1. Vložte microSD kartu do slotu těsně pod vypínačem. Ujistěte se, že je zcela zasunutá, dokud nezaklapne a zůstane na místě, možná ji budete muset zatlačit pomocí nehtu nebo tenkého nástroje.
+1. Vložte kartu microSD do slotu těsně pod vypínačem. Zatlačte ji úplně dovnitř, dokud nezacvakne a nezůstane na místě. Možná ji budete muset zatlačit nehtem nebo tenkým nástrojem.
 
-1. Přidejte následující příkazy `include` na začátek souboru `main.cpp`:
+1. Na začátek souboru `main.cpp` přidejte následující příkazy include:
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Před funkcí `setup` přidejte následující funkci:
+1. Před funkci `setup` přidejte následující funkci:
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminal podporuje pouze microSD karty o velikosti až 16GB. Pokud máte vě
     }
     ```
 
-    Tato funkce konfiguruje SD kartu pomocí SPI sběrnice.
+    Tím se nakonfiguruje karta SD pomocí sběrnice SPI.
 
-1. Zavolejte tuto funkci z funkce `setup`:
+1. Zavolejte tuto funkci z funkce `setup` :
 
     ```cpp
     setupSDCard();
     ```
 
-1. Přidejte následující kód nad funkci `buttonPressed`:
+1. Nad funkci `buttonPressed` přidejte následující kód:
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal podporuje pouze microSD karty o velikosti až 16GB. Pokud máte vě
     }
     ```
 
-    Toto definuje globální proměnnou pro počet souborů. Tato proměnná se používá pro názvy souborů obrázků, takže může být zachyceno více obrázků s postupně se zvyšujícími názvy souborů - `1.jpg`, `2.jpg` a tak dále.
+    Tím se definuje globální proměnná pro počet souborů. Použije se v názvech souborů se snímky, aby bylo možné pořizovat více snímků s postupně se měnícími názvy souborů – `1.jpg`, `2.jpg` a tak dále.
 
-    Poté definuje funkci `saveToSDCard`, která přijímá buffer dat bajtů a délku bufferu. Vytvoří se název souboru pomocí počtu souborů a počet souborů se zvýší, aby byl připraven na další soubor. Binární data z bufferu jsou poté zapsána do souboru.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Zavolejte funkci `saveToSDCard` z funkce `buttonPressed`. Volání by mělo být **předtím**, než je buffer smazán:
+1. Zavolejte funkci `saveToSDCard` z funkce `buttonPressed` . Volání musí být **před** uvolněním vyrovnávací paměti:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal podporuje pouze microSD karty o velikosti až 16GB. Pokud máte vě
     delete(buffer);
     ```
 
-1. Sestavte a nahrajte tento kód a zkontrolujte výstup na sériovém monitoru. Pokaždé, když stisknete tlačítko C, bude zachycen obrázek a uložen na SD kartu.
+1. Sestavte a nahrajte tento kód a zkontrolujte výstup na sériovém monitoru. Při každém stisknutí tlačítka C se pořídí snímek a uloží na kartu SD.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ Wio Terminal podporuje pouze microSD karty o velikosti až 16GB. Pokud máte vě
     Image written to file 2.jpg
     ```
 
-1. Vypněte microSD kartu a vysuňte ji mírným zatlačením a uvolněním, a karta vyskočí. Možná budete potřebovat tenký nástroj, abyste to udělali. Připojte microSD kartu k vašemu počítači, abyste si mohli prohlédnout obrázky.
+1. Vypněte napájení karty microSD a vysuňte ji tak, že ji mírně zatlačíte a uvolníte; karta vyskočí. Možná k tomu budete potřebovat tenký nástroj. Vložte kartu microSD do počítače a prohlédněte si snímky.
 
-    ![Obrázek banánu zachycený pomocí ArduCam](../../../../../translated_images/cs/banana-arducam.be1b32d4267a8194.webp)
-💁 Může trvat několik snímků, než se vyvážení bílé kamery samo upraví. Všimnete si toho podle barvy zachycených snímků, první několik může vypadat barevně nesprávně. Vždy to můžete obejít změnou kódu tak, aby zachytil několik snímků, které jsou ignorovány ve funkci `setup`.
+    ![Snímek banánu pořízený zařízením ArduCam](../../../../../translated_images/cs/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Může trvat několik snímků, než se vyvážení bílé kamery samo upraví. Poznáte to podle barev pořízených snímků; první mohou mít nesprávné barvy. Lze to snadno obejít úpravou kódu tak, aby pořídil několik snímků, které se ve funkci `setup` ignorují.
 
 ---
 
-**Upozornění**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

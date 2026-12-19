@@ -1,164 +1,170 @@
-# Migráld a növényedet a felhőbe
+# Költöztesd a növényedet a felhőbe
 
-![A leckéről készült sketchnote áttekintése](../../../../../translated_images/hu/lesson-8.3f21f3c11159e6a0.webp)
+![Az óra vázlatos áttekintése](../../../../../translated_images/hu/lesson-8.3f21f3c11159e6a0.webp)
 
-> Sketchnote készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> A vázlatot készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-Ez a lecke a [IoT for Beginners Project 2 - Digital Agriculture sorozat](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) részeként került bemutatásra a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) keretében.
+Ezt az órát a következő program részeként tartottuk: [IoT for Beginners Project 2 - Digital Agriculture sorozat](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![Csatlakoztasd az eszközödet a felhőhöz az Azure IoT Hub segítségével](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Bevezetés
 
-Az előző leckében megtanultad, hogyan csatlakoztasd a növényedet egy MQTT brokerhez, és hogyan irányíts egy relét egy helyben futó szerver kód segítségével. Ez képezi az alapját annak a fajta internetkapcsolattal rendelkező automatizált öntözőrendszernek, amelyet otthoni növényektől egészen a kereskedelmi farmokig használnak.
+Az előző órán megtanultad, hogyan csatlakoztasd a növényedet egy MQTT-brókerhez, és hogyan vezérelj egy relét helyben futó szerverkódból. Ez alkotja az otthoni egyedi növényektől a kereskedelmi farmokig használt, internethez csatlakozó automatikus öntözőrendszerek alapját.
 
-Az IoT eszköz egy nyilvános MQTT brokerrel kommunikált, hogy bemutassa az alapelveket, de ez nem a legmegbízhatóbb vagy legbiztonságosabb megoldás. Ebben a leckében megismerkedsz a felhővel és a nyilvános felhőszolgáltatások által nyújtott IoT lehetőségekkel. Megtanulod, hogyan migráld a növényedet egy ilyen felhőszolgáltatásra a nyilvános MQTT broker helyett.
+Az IoT-eszköz egy nyilvános MQTT-brókerrel kommunikált az alapelvek bemutatására, de ez nem a legmegbízhatóbb vagy legbiztonságosabb megoldás. Ebben az órában megismerkedsz a felhővel és a nyilvános felhőszolgáltatások által nyújtott IoT-képességekkel. Azt is megtanulod, hogyan helyezd át a növényedet a nyilvános MQTT-brókerről ezek egyikére a felhőszolgáltatások közül.
 
-Ebben a leckében az alábbiakat fogjuk áttekinteni:
+Ebben az órában a következőkről lesz szó:
 
-* [Mi az a felhő?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Felhő előfizetés létrehozása](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Felhő IoT szolgáltatások](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [IoT szolgáltatás létrehozása a felhőben](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Kommunikáció az IoT Hubbal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Eszköz csatlakoztatása az IoT szolgáltatáshoz](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Mi a felhő?](#what-is-the-cloud)
+* [Felhő-előfizetés létrehozása](#create-a-cloud-subscription)
+* [Felhőalapú IoT-szolgáltatások](#cloud-iot-services)
+* [IoT-szolgáltatás létrehozása a felhőben](#create-an-iot-service-in-the-cloud)
+* [Kommunikáció az IoT Hubbal](#communicate-with-iot-hub)
+* [Az eszköz csatlakoztatása az IoT-szolgáltatáshoz](#connect-your-device-to-the-iot-service)
 
-## Mi az a felhő?
+## Mi a felhő?
 
-A felhő előtt, amikor egy vállalat szolgáltatásokat akart nyújtani az alkalmazottainak (például adatbázisokat vagy fájltárolást), vagy a nyilvánosságnak (például weboldalakat), adatközpontot épített és üzemeltetett. Ez lehetett egy kis szobányi számítógép, vagy egy épület tele számítógépekkel. A vállalat mindent maga kezelt, beleértve:
+A felhő megjelenése előtt, amikor egy vállalat szolgáltatásokat akart nyújtani alkalmazottainak (például adatbázisokat vagy fájltárolást), vagy a nyilvánosságnak (például webhelyeket), saját adatközpontot épített és üzemeltetett. Ez a néhány számítógépet tartalmazó helyiségtől a sok számítógépet befogadó épületekig terjedhetett. A vállalat mindent maga kezelt, többek között a következőket:
 
-* Számítógépek vásárlása
-* Hardver karbantartása
+* Számítógépek beszerzése
+* Hardverkarbantartás
 * Áramellátás és hűtés
-* Hálózatkezelés
-* Biztonság, beleértve az épület és a számítógépek szoftverének védelmét
-* Szoftver telepítése és frissítése
+* Hálózatépítés
+* Biztonság, beleértve az épület és a számítógépeken futó szoftverek védelmét
+* Szoftverek telepítése és frissítése
 
-Ez nagyon drága lehetett, széles körű szakértelmet igényelt, és lassú volt a változtatások végrehajtásában. Például, ha egy online áruháznak fel kellett készülnie egy forgalmas ünnepi szezonra, hónapokkal előre kellett terveznie, hogy több hardvert vásároljon, konfigurálja, telepítse, és telepítse a szoftvert az értékesítési folyamatok futtatásához. Az ünnepi szezon után, amikor az értékesítés visszaesett, a megvásárolt számítógépek kihasználatlanul álltak a következő forgalmas időszakig.
+Ez nagyon drága lehetett, sokféle képzett alkalmazottat igényelt, és szükség esetén nagyon lassan lehetett változtatni rajta. Például ha egy webáruháznak fel kellett készülnie a mozgalmas ünnepi időszakra, hónapokkal előre kellett terveznie, hogy további hardvert vásároljon, konfigurálja, telepítse, majd telepítse az értékesítési folyamatait működtető szoftvert. Amikor az ünnepi időszak véget ért, és az eladások visszaestek, a már kifizetett számítógépek kihasználatlanul álltak a következő mozgalmas időszakig.
 
-✅ Gondolod, hogy ez lehetővé tette a vállalatok számára, hogy gyorsan reagáljanak? Ha egy online ruházati kiskereskedő hirtelen népszerűvé válik, mert egy híresség az ő ruháit viseli, képesek lennének elég gyorsan növelni a számítástechnikai kapacitásukat, hogy támogassák a hirtelen megnövekedett rendeléseket?
+✅ Szerinted ez lehetővé tenné a vállalatok számára, hogy gyorsan reagáljanak? Ha egy online ruházati üzlet hirtelen népszerűvé válna, mert egy hírességet az ő ruháikban láttak, elég gyorsan tudnák növelni a számítási kapacitásukat ahhoz, hogy kezeljék a megrendelések hirtelen megugró számát?
 
 ### Valaki más számítógépe
 
-A felhőt gyakran viccesen "valaki más számítógépének" nevezik. Az alapötlet egyszerű volt - a számítógépek vásárlása helyett bérelj valaki más számítógépét. Valaki más, egy felhőszolgáltató, hatalmas adatközpontokat üzemeltetne. Ők felelnének a hardver vásárlásáért és telepítéséért, az áramellátásért és hűtésért, a hálózatért, az épület biztonságáért, a hardver és szoftver frissítésekért, mindenért. Ügyfélként bérelhetnéd a szükséges számítógépeket, bérelhetnél többet, amikor a kereslet megugrik, majd csökkenthetnéd a bérlést, ha a kereslet visszaesik. Ezek az adatközpontok világszerte megtalálhatók.
+A felhőt gyakran tréfásan úgy emlegetik, hogy „valaki más számítógépe”. A kezdeti ötlet egyszerű volt: számítógépek vásárlása helyett bérelj valaki mástól egyet. Valaki más, egy felhőszolgáltató, hatalmas adatközpontokat üzemeltetne. Ők felelnének a hardver beszerzéséért és telepítéséért, az áramellátásért és a hűtésért, a hálózatépítésért, az épület biztonságáért, a hardver- és szoftverfrissítésekért, vagyis mindenért. Ügyfélként kibérelnéd a szükséges számítógépeket, a kereslet növekedésekor többet bérelnél, majd a kereslet csökkenésekor kevesebbet. Ezek a felhőalapú adatközpontok a világ minden táján megtalálhatók.
 
-![Egy Microsoft felhő adatközpont](../../../../../translated_images/hu/azure-region-existing.73f704604f2aa6cb.webp)
-![Egy Microsoft felhő adatközpont tervezett bővítése](../../../../../translated_images/hu/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Egy Microsoft-felhőadatközpont](../../../../../translated_images/hu/azure-region-existing.73f704604f2aa6cb.webp)
+![Egy Microsoft-felhőadatközpont tervezett bővítése](../../../../../translated_images/hu/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Ezek az adatközpontok akár több négyzetkilométeresek is lehetnek. A fenti képek néhány évvel ezelőtt készültek egy Microsoft felhő adatközpontban, és az eredeti méretet, valamint a tervezett bővítést mutatják. A bővítéshez előkészített terület több mint 5 négyzetkilométer.
+Ezek az adatközpontok több négyzetkilométeresek is lehetnek. A fenti képek néhány éve készültek egy Microsoft-felhőadatközpontban, és a kezdeti méretet, valamint a tervezett bővítést mutatják. A bővítéshez megtisztított terület több mint 5 négyzetkilométer.
 
-> 💁 Ezek az adatközpontok olyan nagy mennyiségű energiát igényelnek, hogy néhánynak saját erőműve van. Méretük és a felhőszolgáltatók befektetései miatt általában nagyon környezetbarátak. Hatékonyabbak, mint sok kis adatközpont, főként megújuló energiával működnek, és a felhőszolgáltatók keményen dolgoznak a hulladék csökkentésén, a vízhasználat minimalizálásán, és az erdők újratelepítésén, hogy pótolják azokat, amelyeket az adatközpontok építéséhez kivágtak. További információt arról, hogyan dolgozik egy felhőszolgáltató a fenntarthatóság érdekében, az [Azure fenntarthatósági oldalán](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn) találhatsz.
+> 💁 Ezek az adatközpontok annyi energiát igényelnek, hogy némelyiküknek saját erőműve van. Méretük és a felhőszolgáltatók által eszközölt beruházások miatt általában nagyon környezetbarátak. Hatékonyabbak sok kis adatközpontnál, többnyire megújuló energiával működnek, a felhőszolgáltatók pedig keményen dolgoznak a hulladék csökkentésén, a vízfelhasználás mérséklésén és az adatközpontok építéséhez kivágott erdők pótlásán. További információt arról, hogyan dolgozik egy felhőszolgáltató a fenntarthatóságért, az [Azure fenntarthatósági webhelyén](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Kutass egy kicsit: Olvass utána a nagyobb felhőszolgáltatóknak, mint például [Microsoft Azure](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) vagy [Google GCP](https://cloud.google.com). Hány adatközpontjuk van, és hol találhatók a világban?
+✅ Nézz utána: Olvass a legnagyobb felhőszolgáltatókról, például az [Microsoft Azure-ról](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) vagy a [Google GCP-jéről](https://cloud.google.com). Hány adatközpontjuk van, és hol találhatók a világban?
 
-A felhő használata csökkenti a vállalatok költségeit, és lehetővé teszi számukra, hogy arra koncentráljanak, amit a legjobban csinálnak, miközben a felhőszolgáltató kezeli a számítástechnikai szakértelmet. A vállalatoknak már nem kell adatközpont helyet bérelniük vagy vásárolniuk, különböző szolgáltatókat fizetniük a kapcsolatokért és az áramért, vagy szakértőket alkalmazniuk. Ehelyett egyetlen havi számlát fizethetnek a felhőszolgáltatónak, hogy mindenről gondoskodjanak.
+A felhő használata csökkenti a vállalatok költségeit, és lehetővé teszi számukra, hogy arra összpontosítsanak, amiben a legjobbak, miközben a felhőalapú számítástechnikai szaktudást a szolgáltatóra bízzák. A vállalatoknak többé nem kell adatközponti helyiséget bérelniük vagy vásárolniuk, különböző szolgáltatóknak fizetniük a hálózati kapcsolatért és az áramért, vagy szakértőket alkalmazniuk. Ehelyett egyetlen havi számlát fizethetnek a felhőszolgáltatónak, amely mindenről gondoskodik.
 
-A felhőszolgáltató pedig a méretgazdaságosságot kihasználva csökkentheti a költségeket, nagy mennyiségben vásárolhat számítógépeket alacsonyabb áron, befektethet eszközökbe a karbantartási munka csökkentése érdekében, sőt saját hardvert is tervezhet és építhet, hogy javítsa a felhőszolgáltatást.
+A felhőszolgáltató ezután méretgazdaságossággal csökkentheti a költségeket: olcsóbban vásárolhat számítógépeket nagy tételben, eszközökbe fektethet a karbantartási feladatok csökkentéséért, sőt akár saját hardvert is tervezhet és építhet a felhőszolgáltatás továbbfejlesztéséhez.
 
 ### Microsoft Azure
 
-Az Azure a Microsoft fejlesztői felhője, és ez az a felhő, amelyet ezekben a leckékben használni fogsz. Az alábbi videó rövid áttekintést nyújt az Azure-ról:
+Az Azure a Microsoft fejlesztőknek szánt felhőplatformja, és ezt fogod használni ezekben az órákban. Az alábbi videó rövid áttekintést ad az Azure-ról:
 
-[![Azure áttekintő videó](../../../../../translated_images/hu/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Az Azure áttekintése – videó](../../../../../translated_images/hu/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
-## Felhő előfizetés létrehozása
+## Felhő-előfizetés létrehozása
 
-Ahhoz, hogy szolgáltatásokat használj a felhőben, elő kell fizetned egy felhőszolgáltatónál. Ebben a leckében egy Microsoft Azure előfizetést fogsz létrehozni. Ha már van Azure előfizetésed, kihagyhatod ezt a feladatot. Az itt leírt előfizetési részletek az írás idején érvényesek, de változhatnak.
+A felhőben elérhető szolgáltatások használatához elő kell fizetned egy felhőszolgáltatónál. Ebben az órában Microsoft Azure-előfizetést fogsz regisztrálni. Ha már van Azure-előfizetésed, kihagyhatod ezt a feladatot. Az itt ismertetett előfizetési részletek a cikk írásakor érvényesek, de változhatnak.
 
-> 💁 Ha ezeket a leckéket az iskoládon keresztül éred el, lehet, hogy már van elérhető Azure előfizetésed. Ellenőrizd a tanároddal.
+> 💁 Ha az órákat az iskoládon keresztül éred el, lehet, hogy már van Azure-előfizetésed. Érdeklődj a tanárodnál.
 
-Két különböző típusú ingyenes Azure előfizetésre lehet jelentkezni:
+Kétféle ingyenes Azure-előfizetésre regisztrálhatsz:
 
-* **Azure for Students** - Ez egy 18 év feletti diákok számára tervezett előfizetés. Nem szükséges hitelkártya a regisztrációhoz, és az iskolai e-mail címeddel igazolhatod, hogy diák vagy. Regisztrációkor 100 USD-t kapsz, amit felhőforrásokra költhetsz, valamint ingyenes szolgáltatásokat, beleértve egy IoT szolgáltatás ingyenes verzióját. Ez 12 hónapig tart, és minden évben megújítható, amíg diák maradsz.
+* **Azure for Students** – Ez egy 18 éven felüli diákoknak szánt előfizetés. A regisztrációhoz nincs szükség bankkártyára, és az iskolai e-mail-címeddel igazolhatod, hogy diák vagy. A regisztráció után US$100 dollárt költhetsz felhő-erőforrásokra, emellett ingyenes szolgáltatásokat is kapsz, többek között egy IoT-szolgáltatás ingyenes változatát. Az előfizetés 12 hónapig érvényes, és minden évben megújíthatod, amíg diák vagy.
 
-* **Azure ingyenes előfizetés** - Ez bárki számára elérhető, aki nem diák. Hitelkártyára lesz szükséged a regisztrációhoz, de a kártyádat nem terhelik meg, csak arra használják, hogy igazolják, valódi ember vagy, nem pedig bot. Az első 30 napban 200 USD kreditet kapsz, amit bármely szolgáltatásra felhasználhatsz, valamint az Azure szolgáltatások ingyenes szintjeit. Miután a kredited elfogyott, a kártyádat nem terhelik meg, hacsak nem váltasz fizetős előfizetésre.
+* **Azure ingyenes előfizetés** – Ez egy nem diákoknak szóló előfizetés. A regisztrációhoz bankkártyára van szükség, de nem terhelik meg a kártyádat; csak annak ellenőrzésére használják, hogy valódi ember vagy, nem pedig robot. Kapsz $200 dollárnyi kreditet, amelyet az első 30 napban bármely szolgáltatásra felhasználhatsz, valamint hozzáférést az Azure-szolgáltatások ingyenes szintjeihez. Ha elfogyott a kredited, nem terhelik meg a kártyádat, kivéve, ha használatalapú fizetésre váltasz.
 
-> 💁 A Microsoft kínál egy Azure for Students Starter előfizetést 18 év alatti diákok számára, de az írás idején ez nem támogatja az IoT szolgáltatásokat.
+> 💁 A Microsoft az Azure for Students Starter előfizetést is kínálja 18 év alatti diákoknak, de a cikk írásakor ez nem támogatott IoT-szolgáltatásokat.
 
-### Feladat - ingyenes felhő előfizetés létrehozása
+### Feladat – regisztrálj egy ingyenes felhő-előfizetésre
 
-Ha 18 év feletti diák vagy, akkor regisztrálhatsz egy Azure for Students előfizetésre. Ehhez iskolai e-mail címmel kell igazolnod magad. Ezt kétféleképpen teheted meg:
+Ha 18 éves vagy idősebb diák vagy, regisztrálhatsz Azure for Students-előfizetésre. Ehhez igazolnod kell magad egy iskolai e-mail-címmel. Ezt kétféleképpen teheted meg:
 
-* Regisztrálj a GitHub diákfejlesztői csomagra a [education.github.com/pack](https://education.github.com/pack) oldalon. Ez számos eszközhöz és ajánlathoz biztosít hozzáférést, beleértve a GitHubot és a Microsoft Azure-t. Miután regisztráltál a fejlesztői csomagra, aktiválhatod az Azure for Students ajánlatot.
+* Regisztrálj a GitHub diákfejlesztői csomagjára itt: [education.github.com/pack](https://education.github.com/pack). Így számos eszközhöz és ajánlathoz férhetsz hozzá, többek között a GitHubhoz és a Microsoft Azure-hoz. Miután regisztráltál a fejlesztői csomagra, aktiválhatod az Azure for Students ajánlatot.
 
-* Regisztrálj közvetlenül egy Azure for Students fiókra a [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn) oldalon.
+* Regisztrálj közvetlenül Azure for Students-fiókra itt: [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Ha az iskolai e-mail címedet nem ismerik fel, nyiss egy [hibajegyet ebben a repóban](https://github.com/Microsoft/IoT-For-Beginners/issues), és megnézzük, hogy hozzáadható-e az Azure for Students engedélyezési listájához.
+> ⚠️ Ha a rendszer nem ismeri fel az iskolai e-mail-címedet, nyiss egy [hibajegyet ebben a repóban](https://github.com/Microsoft/IoT-For-Beginners/issues) és megpróbáljuk felvetetni az Azure for Students engedélyezési listájára.
 
-Ha nem vagy diák, vagy nincs érvényes iskolai e-mail címed, akkor regisztrálhatsz egy Azure ingyenes előfizetésre.
+Ha nem vagy diák, vagy nincs érvényes iskolai e-mail-címed, regisztrálhatsz egy ingyenes Azure-előfizetésre.
 
-* Regisztrálj egy Azure ingyenes előfizetésre a [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn) oldalon.
+* Regisztrálj egy ingyenes Azure-előfizetésre itt: [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
-## Felhő IoT szolgáltatások
+## Felhőalapú IoT-szolgáltatások
 
-A nyilvános teszt MQTT broker, amelyet eddig használtál, nagyszerű eszköz tanuláshoz, de számos hátránya van, ha kereskedelmi környezetben szeretnéd használni:
+A nyilvános tesztelési MQTT-bróker, amelyet eddig használtál, kiváló tanulási eszköz, de kereskedelmi környezetben számos hátránya van:
 
-* Megbízhatóság - ez egy ingyenes szolgáltatás, amely nem garantált, és bármikor leállítható
-* Biztonság - nyilvános, így bárki hallgathatja a telemetriádat, vagy parancsokat küldhet az eszközeid irányítására
-* Teljesítmény - csak néhány tesztüzenetre tervezték, így nem bírná el a nagy mennyiségű üzenetküldést
-* Felfedezés - nincs mód arra, hogy megtudd, milyen eszközök vannak csatlakoztatva
+* Megbízhatóság – ingyenes szolgáltatás, amelyre nincs garancia, és bármikor leállítható
+* Biztonság – nyilvános, így bárki lehallgathatja a telemetriádat vagy parancsokat küldhet a hardvered vezérlésére
+* Teljesítmény – csupán néhány tesztüzenet kezelésére tervezték, ezért nem tudna megbirkózni nagy mennyiségű üzenet küldésével
+* Eszközfelderítés – nem lehet tudni, milyen eszközök csatlakoznak
 
-A felhő IoT szolgáltatások megoldják ezeket a problémákat. Ezeket nagy felhőszolgáltatók tartják fenn, akik jelentős összegeket fektetnek a megbízhatóságba, és készen állnak arra, hogy megoldják az esetleges problémákat. Beépített biztonsággal rendelkeznek, hogy megakadályozzák a hackerek adatlopását vagy hamis parancsok küldését. Emellett nagy teljesítményűek, képesek napi több millió üzenetet kezelni, és a felhő segítségével szükség szerint skálázódnak.
+A felhőalapú IoT-szolgáltatások megoldják ezeket a problémákat. Nagy felhőszolgáltatók tartják karban őket, amelyek sokat fektetnek a megbízhatóságba, és készen állnak a felmerülő problémák elhárítására. Beépített biztonsági funkcióik megakadályozzák, hogy a hackerek elolvassák az adataidat vagy illetéktelen parancsokat küldjenek. Emellett nagy teljesítményűek, naponta sok millió üzenet kezelésére képesek, és a felhőt kihasználva szükség szerint méretezhetők.
 
-> 💁 Bár ezekért a szolgáltatásokért havi díjat kell fizetni, a legtöbb felhőszolgáltató kínál egy ingyenes verziót az IoT szolgáltatásából, amely korlátozott számú napi üzenetet vagy csatlakoztatható eszközt engedélyez. Ez az ingyenes verzió általában bőven elegendő egy fejlesztő számára, hogy megismerje a szolgáltatást. Ebben a leckében az ingyenes verziót fogod használni.
+> 💁 Bár ezekért az előnyökért havi díjat kell fizetned, a legtöbb felhőszolgáltató korlátozott napi üzenetszámot vagy csatlakoztatható eszközszámot biztosító, ingyenes IoT-szolgáltatást is kínál. Ez az ingyenes változat általában bőven elegendő ahhoz, hogy egy fejlesztő megismerkedjen a szolgáltatással. Ebben az órában egy ingyenes változatot fogsz használni.
 
-Az IoT eszközök egy felhőszolgáltatáshoz csatlakoznak, vagy egy eszköz SDK (egy könyvtár, amely kódot biztosít a szolgáltatás funkcióinak használatához), vagy közvetlenül egy kommunikációs protokoll, például MQTT vagy HTTP segítségével. Az eszköz SDK általában a legegyszerűbb út, mivel mindent kezel, például tudja, milyen témákra kell publikálni vagy feliratkozni, és hogyan kell kezelni a biztonságot.
+Az IoT-eszközök egy eszköz-SDK használatával csatlakoznak egy felhőszolgáltatáshoz (a szolgáltatás funkcióinak használatához szükséges kódot biztosító könyvtárral), vagy közvetlenül egy kommunikációs protokoll, például az MQTT vagy a HTTP segítségével. Az eszköz-SDK használata általában a legegyszerűbb megoldás, mert mindenről gondoskodik, például arról, hogy milyen témakörökre kell közzétenni vagy feliratkozni, illetve hogyan kell kezelni a biztonságot.
 
-![Az eszközök egy eszköz SDK segítségével csatlakoznak a szolgáltatáshoz. A szerver kód szintén egy SDK-n keresztül csatlakozik a szolgáltatáshoz](../../../../../translated_images/hu/iot-service-connectivity.7e873847921a5d6f.webp)
+![Az eszközök egy eszköz-SDK segítségével csatlakoznak a szolgáltatáshoz. A szerverkód szintén egy SDK-n keresztül kapcsolódik a szolgáltatáshoz](../../../../../translated_images/hu/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Az eszközöd ezután az alkalmazásod más részeivel kommunikál ezen a szolgáltatáson keresztül - hasonlóan ahhoz, ahogy telemetriát küldtél és parancsokat fogadtál az MQTT-n keresztül. Ez általában egy szolgáltatás SDK vagy egy hasonló könyvtár segítségével történik. Az üzenetek az eszközödről a szolgáltatáshoz érkeznek, ahol az alkalmazásod más komponensei elolvashatják őket, majd üzeneteket küldhetnek vissza az eszközödre.
+Az eszközöd ezután ezen a szolgáltatáson keresztül kommunikál az alkalmazásod más részeivel – hasonlóan ahhoz, ahogy MQTT-n keresztül telemetriát küldtél és parancsokat fogadtál. Ehhez általában egy szolgáltatás-SDK-t vagy hasonló könyvtárat használnak. Az üzenetek az eszközödről érkeznek a szolgáltatáshoz, ahol az alkalmazásod más összetevői elolvashatják őket, majd üzeneteket küldhetnek vissza az eszközödre.
 
-![Az érvényes titkos kulccsal nem rendelkező eszközök nem tudnak csatlakozni az IoT szolgáltatáshoz](../../../../../translated_images/hu/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Érvényes titkos kulcs nélkül az eszközök nem tudnak csatlakozni az IoT-szolgáltatáshoz](../../../../../translated_images/hu/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Ezek a szolgáltatások biztonságot valósítanak meg azáltal, hogy ismerik az összes eszközt, amely csatlakozhat és adatokat küldhet, akár úgy, hogy az eszközöket előzetesen regisztrálják a szolgáltatásban, akár úgy, hogy az eszközök titkos kulcsokat vagy tanúsítványokat kapnak, amelyeket az első csatlakozáskor használhatnak a szolgáltatásba való reg
-💁 Az IoT-szolgáltatások további képességeket is megvalósítanak, és a felhőszolgáltatók további szolgáltatásokat és alkalmazásokat kínálnak, amelyek csatlakoztathatók a szolgáltatáshoz. Például, ha az összes eszköz által küldött telemetriai üzeneteket egy adatbázisban szeretné tárolni, általában csak néhány kattintás szükséges a felhőszolgáltató konfigurációs eszközében, hogy a szolgáltatást csatlakoztassa az adatbázishoz, és az adatokat oda továbbítsa.
-## Hozz létre egy IoT szolgáltatást a felhőben
+Ezek a szolgáltatások úgy valósítják meg a biztonságot, hogy nyilvántartják az összes csatlakozni és adatot küldeni képes eszközt. Ehhez előzetesen regisztrálják az eszközöket a szolgáltatásban, vagy titkos kulcsokat, illetve tanúsítványokat adnak nekik, amelyekkel első csatlakozásukkor regisztrálhatják magukat. Az ismeretlen eszközök nem tudnak csatlakozni: ha megpróbálják, a szolgáltatás elutasítja a kapcsolatot, és figyelmen kívül hagyja az általuk küldött üzeneteket.
 
-Most, hogy van Azure-előfizetésed, regisztrálhatsz egy IoT szolgáltatásra. A Microsoft IoT szolgáltatása az Azure IoT Hub.
+✅ Nézz utána: Mi a hátránya egy nyílt IoT-szolgáltatásnak, amelyhez bármilyen eszköz vagy kód csatlakozhat? Találsz konkrét példákat arra, hogy hackerek kihasználták ezt?
+
+Az alkalmazásod más összetevői csatlakozhatnak az IoT-szolgáltatáshoz, tájékozódhatnak az összes csatlakoztatott vagy regisztrált eszközről, és közvetlenül, egyenként vagy csoportosan kommunikálhatnak velük.
+
+> 💁 Az IoT-szolgáltatások további képességeket is kínálnak, a felhőszolgáltatóknak pedig vannak olyan további szolgáltatásaik és alkalmazásaik, amelyek összekapcsolhatók velük. Ha például az összes eszköz által küldött telemetriai üzenetet adatbázisban szeretnéd tárolni, általában csak néhány kattintásra van szükség a felhőszolgáltató konfigurációs eszközében ahhoz, hogy összekapcsold a szolgáltatást egy adatbázissal, és továbbítsd az adatokat.
+
+## IoT-szolgáltatás létrehozása a felhőben
+
+Most, hogy már van Azure-előfizetésed, regisztrálhatsz egy IoT-szolgáltatásra. A Microsoft IoT-szolgáltatását Azure IoT Hubnak hívják.
 
 ![Az Azure IoT Hub logója](../../../../../translated_images/hu/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-Az alábbi videó rövid áttekintést nyújt az Azure IoT Hubról:
+Az alábbi videó rövid áttekintést ad az Azure IoT Hubról:
 
-[![Azure IoT Hub áttekintő videó](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Az Azure IoT Hub áttekintése – videó](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
 > 🎥 Kattints a fenti képre a videó megtekintéséhez
 
-✅ Szánj egy kis időt kutatásra, és olvasd el az IoT Hub áttekintését a [Microsoft IoT Hub dokumentációjában](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+✅ Szánj egy kis időt a tájékozódásra, és olvasd el az IoT Hub áttekintését a [Microsoft IoT Hub dokumentációjában](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Az Azure-ban elérhető felhőszolgáltatások konfigurálhatók egy webes portálon keresztül vagy egy parancssori felületen (CLI) keresztül. Ehhez a feladathoz a CLI-t fogod használni.
+Az Azure-ban elérhető felhőszolgáltatások egy webes portálon vagy parancssori felületen keresztül konfigurálhatók (CLI). Ehhez a feladathoz a CLI-t fogod használni.
 
-### Feladat - Telepítsd az Azure CLI-t
+### Feladat – az Azure CLI telepítése
 
-Az Azure CLI használatához először telepítened kell a PC-dre vagy Mac-edre.
+Az Azure CLI használatához először telepíteni kell a PC-dre vagy Mac gépedre.
 
 1. Kövesd az [Azure CLI dokumentációjában](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) található utasításokat a CLI telepítéséhez.
 
-1. Az Azure CLI számos bővítményt támogat, amelyek lehetővé teszik az Azure szolgáltatások széles körének kezelését. Telepítsd az IoT bővítményt az alábbi parancs futtatásával a parancssorban vagy terminálban:
+1. Az Azure CLI számos bővítményt támogat, amelyek további lehetőségeket biztosítanak az Azure-szolgáltatások széles körének kezeléséhez. Telepítsd az IoT-bővítményt az alábbi parancs parancssorból vagy terminálból történő futtatásával:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. A parancssorban vagy terminálban futtasd az alábbi parancsot, hogy bejelentkezz az Azure-előfizetésedbe az Azure CLI-n keresztül.
+1. Futtasd a következő parancsot a parancssorban vagy a terminálban, hogy bejelentkezz az Azure CLI-ből az Azure-előfizetésedbe.
 
     ```sh
     az login
     ```
 
-    Egy weboldal fog megnyílni az alapértelmezett böngésződben. Jelentkezz be azzal a fiókkal, amelyet az Azure-előfizetésedhez használtál. Miután bejelentkeztél, bezárhatod a böngészőlapot.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Ha több Azure-előfizetésed van, például egy iskolai előfizetés és egy saját Azure for Students előfizetés, ki kell választanod, melyiket szeretnéd használni. Futtasd az alábbi parancsot, hogy listázd az összes előfizetést, amelyhez hozzáférsz:
+1. Ha több Azure-előfizetése van, például egy iskola által biztosított és a saját Azure for Students-előfizetése, ki kell választania, melyiket szeretné használni. Az alábbi paranccsal listázhatja az összes előfizetést, amelyhez hozzáférése van:
 
     ```sh
     az account list --output table
     ```
 
-    A kimenetben látni fogod az egyes előfizetések nevét és `SubscriptionId`-ját.
+    A kimenetben minden előfizetés nevét is látni fogja, valamint a hozzá tartozó `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -168,29 +174,29 @@ Az Azure CLI használatához először telepítened kell a PC-dre vagy Mac-edre.
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Az előfizetés kiválasztásához, amelyet használni szeretnél, használd az alábbi parancsot:
+    A használni kívánt előfizetés kiválasztásához futtassa a következő parancsot:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Cseréld ki `<SubscriptionId>`-t az előfizetés azonosítójára, amelyet használni szeretnél. A parancs futtatása után futtasd újra a parancsot az előfizetések listázásához. Látni fogod, hogy az `IsDefault` oszlop `True` értéket kap az általad beállított előfizetésnél.
+    Cserélje le a `<SubscriptionId>` értéket a használni kívánt előfizetés azonosítójára. A parancs futtatása után futtassa újra a fiókok listázására szolgáló parancsot. Látni fogja, hogy az `IsDefault` oszlop értéke `True` lesz az imént beállított előfizetésnél.
 
-### Feladat - Hozz létre egy erőforráscsoportot
+### Feladat – erőforráscsoport létrehozása
 
-Az Azure szolgáltatásokat, például IoT Hub példányokat, virtuális gépeket, adatbázisokat vagy AI szolgáltatásokat **erőforrásoknak** nevezzük. Minden erőforrásnak egy **erőforráscsoportban** kell lennie, amely egy vagy több erőforrás logikai csoportosítása.
+Az Azure-szolgáltatásokat, például az IoT Hub-példányokat, virtuális gépeket, adatbázisokat vagy AI-szolgáltatásokat **erőforrásoknak nevezik**. Minden erőforrásnak egy **erőforráscsoportban**, kell lennie, amely egy vagy több erőforrás logikai csoportosítása.
 
-> 💁 Az erőforráscsoportok használatával egyszerre több szolgáltatást is kezelhetsz. Például, miután befejezted az összes leckét ehhez a projekthez, törölheted az erőforráscsoportot, és az összes benne lévő erőforrás automatikusan törlődik.
+> 💁 Az erőforráscsoportok használatával egyszerre több szolgáltatást is kezelhet. Ha például befejezte a projekt összes leckéjét, törölheti az erőforráscsoportot, és a benne lévő összes erőforrás automatikusan törlődik.
 
-1. Az Azure adatközpontjai világszerte több régióra vannak felosztva. Amikor létrehozol egy Azure erőforrást vagy erőforráscsoportot, meg kell adnod, hogy hol szeretnéd létrehozni. Futtasd az alábbi parancsot a helyszínek listájának lekéréséhez:
+1. Világszerte több Azure-adatközpont is található, régiókra osztva. Azure-erőforrás vagy -erőforráscsoport létrehozásakor meg kell adnia, hogy hol jöjjön létre. A helyek listájának lekéréséhez futtassa a következő parancsot:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Látni fogsz egy helyszínlistát. Ez a lista hosszú lesz.
+    Megjelenik a helyek listája. Ez a lista hosszú lesz.
 
-    > 💁 A cikk írásakor 65 helyszín érhető el.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -202,22 +208,22 @@ Az Azure szolgáltatásokat, például IoT Hub példányokat, virtuális gépeke
     ...
     ```
 
-    Jegyezd fel a régióhoz legközelebb eső `Name` oszlop értékét. A régiókat térképen megtalálhatod az [Azure geográfiai oldalán](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Jegyezze fel a legközelebbi régió `Name` oszlopában szereplő értéket. A régiókat térképen is megtekintheti az [Azure földrajzi régiói oldalon](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Futtasd az alábbi parancsot egy `soil-moisture-sensor` nevű erőforráscsoport létrehozásához. Az erőforráscsoport neveinek egyedinek kell lenniük az előfizetésedben.
+1. Futtassa a következő parancsot a következő nevű erőforráscsoport létrehozásához: `soil-moisture-sensor`. Az erőforráscsoportok nevének egyedinek kell lennie az előfizetésén belül.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Cseréld ki `<location>`-t az előző lépésben kiválasztott helyszínre.
+    Cserélje le a `<location>` értéket az előző lépésben kiválasztott helyre.
 
-### Feladat - Hozz létre egy IoT Hubot
+### Feladat – IoT Hub létrehozása
 
-Most létrehozhatsz egy IoT Hub erőforrást az erőforráscsoportodban.
+Most már létrehozhat egy IoT Hub-erőforrást az erőforráscsoportjában.
 
-1. Használd az alábbi parancsot az IoT Hub erőforrás létrehozásához:
+1. Az IoT Hub-erőforrás létrehozásához használja a következő parancsot:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -226,64 +232,64 @@ Most létrehozhatsz egy IoT Hub erőforrást az erőforráscsoportodban.
                       --name <hub_name>
     ```
 
-    Cseréld ki `<hub_name>`-t az IoT Hub nevére. Ennek a névnek globálisan egyedinek kell lennie - azaz senki más nem hozhat létre ugyanilyen nevű IoT Hubot. Ez a név egy URL-ben szerepel, amely az IoT Hubra mutat, ezért kell egyedinek lennie. Használj például `soil-moisture-sensor-` nevet, és adj hozzá egy egyedi azonosítót, például véletlenszerű szavakat vagy a nevedet.
+    Cserélje le a `<hub_name>` értéket az IoT Hub nevére. Ennek a névnek globálisan egyedinek kell lennie, vagyis senki más által létrehozott IoT Hub sem viselheti ugyanezt a nevet. A nevet a Hubra mutató URL-cím is tartalmazza, ezért egyedinek kell lennie. Használjon például egy ilyesmit: `soil-moisture-sensor-` és fűzzön hozzá egy egyedi azonosítót, például néhány véletlenszerű szót vagy a nevét.
 
-    Az `--sku F1` opció azt jelzi, hogy ingyenes szintet használ. Az ingyenes szint napi 8,000 üzenetet támogat, valamint a teljes árú szintek legtöbb funkcióját.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Az Azure szolgáltatások különböző árazási szintjeit szinteknek nevezzük. Minden szintnek különböző költségei vannak, és különböző funkciókat vagy adatvolumeneket biztosít.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Ha többet szeretnél megtudni az árazásról, nézd meg az [Azure IoT Hub árazási útmutatót](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    Az `--partition-count 2` opció meghatározza, hogy az IoT Hub hány adatfolyamot támogat. Több partíció csökkenti az adatblokkolást, amikor több eszköz olvas és ír az IoT Hubba. A partíciók kívül esnek ezeknek a leckéknek a hatókörén, de ezt az értéket be kell állítani az ingyenes szintű IoT Hub létrehozásához.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Egy előfizetésben csak egy ingyenes szintű IoT Hub lehet.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-Az IoT Hub létrejön. Ez egy percet vagy többet is igénybe vehet.
+Létrejön az IoT Hub. Ez körülbelül egy percet is igénybe vehet.
 
 ## Kommunikáció az IoT Hubbal
 
-Az előző leckében MQTT-t használtál, és üzeneteket küldtél különböző témákra, amelyeknek különböző céljaik voltak. Az IoT Hubban nem különböző témákra küldesz üzeneteket, hanem meghatározott módokon kommunikál az eszköz a Hubbal, vagy a Hub az eszközzel.
+Az előző leckében MQTT-t használt, és különböző témakörökben küldött üzeneteket oda-vissza; az egyes témaköröknek eltérő rendeltetésük volt. Ahelyett, hogy különböző témakörökön keresztül küldené az üzeneteket, az IoT Hub számos előre meghatározott kommunikációs módot biztosít az eszköz és a Hub, illetve a Hub és az eszköz között.
 
 > 💁 A háttérben az IoT Hub és az eszköz közötti kommunikáció MQTT-t, HTTPS-t vagy AMQP-t használhat.
 
-* Eszköz-felhő (D2C) üzenetek - ezek az üzenetek az eszközről az IoT Hubba küldött üzenetek, például telemetria. Ezeket az alkalmazáskód olvashatja ki az IoT Hubból.
+* Eszközről a felhőbe (D2C) üzenetek – ezek az eszközről az IoT Hubba küldött üzenetek, például a telemetriai adatok. Az alkalmazáskód ezután kiolvashatja őket az IoT Hubból.
 
-    > 🎓 A háttérben az IoT Hub egy Azure szolgáltatást használ, amelyet [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn) néven ismerünk. Amikor kódot írsz az IoT Hubba küldött üzenetek olvasására, ezeket gyakran eseményeknek nevezik.
+    > 🎓 A háttérben az IoT Hub egy [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn)nevű Azure-szolgáltatást használ. Amikor kódot ír a Hubnak küldött üzenetek olvasásához, ezeket gyakran eseményeknek nevezik.
 
-* Felhő-eszköz (C2D) üzenetek - ezek az üzenetek az alkalmazáskódból, egy IoT Hubon keresztül az IoT eszközre küldött üzenetek.
+* Felhőből az eszközre (C2D) üzenetek – ezeket az alkalmazáskód küldi egy IoT Hubon keresztül egy IoT-eszköznek.
 
-* Közvetlen módszerhívások - ezek az üzenetek az alkalmazáskódból, egy IoT Hubon keresztül az IoT eszközre küldött üzenetek, amelyek arra kérik az eszközt, hogy tegyen valamit, például vezéreljen egy aktuátort. Ezek az üzenetek választ igényelnek, hogy az alkalmazáskód megállapíthassa, sikeresen feldolgozták-e.
+* Közvetlen metódushívások – az alkalmazáskód ezeket egy IoT Hubon keresztül küldi egy IoT-eszköznek, hogy az eszköz végrehajtson valamilyen műveletet, például vezéreljen egy beavatkozót. Ezekre az üzenetekre válasz szükséges, hogy az alkalmazáskód megállapíthassa, sikeresen feldolgozták-e őket.
 
-* Eszköz ikrek - ezek JSON dokumentumok, amelyeket az eszköz és az IoT Hub között szinkronizálnak, és beállításokat vagy más tulajdonságokat tárolnak, amelyeket az eszköz jelentett, vagy amelyeket az IoT Hubnak kell beállítania az eszközön (ezeket kívánt tulajdonságoknak nevezik).
+* Eszközikerrekordok – ezek olyan JSON-dokumentumok, amelyeket az eszköz és az IoT Hub szinkronban tart; beállítások vagy egyéb tulajdonságok tárolására szolgálnak, amelyeket az eszköz jelent, vagy amelyeket az IoT Hub (kívántként) határoz meg az eszközön.
 
-Az IoT Hub üzeneteket és közvetlen módszerhívásokat tárolhat egy konfigurálható időtartamig (alapértelmezés szerint egy napig), így ha egy eszköz vagy alkalmazáskód elveszíti a kapcsolatot, akkor is visszanyerheti az offline állapotban küldött üzeneteket, miután újra csatlakozik. Az eszköz ikrek tartósan az IoT Hubban maradnak, így bármikor újra csatlakozhat egy eszköz, és megkaphatja az eszköz ikrek legfrissebb állapotát.
+Az IoT Hub beállítható ideig tárolhatja az üzeneteket és a közvetlen metódushívásokat (alapértelmezés szerint egy napig), így ha egy eszköz vagy alkalmazáskód elveszíti a kapcsolatot, a visszakapcsolódás után akkor is lekérheti az offline állapotban küldött üzeneteket. Az eszközikerrekordokat az IoT Hub állandóan megőrzi, ezért az eszköz bármikor újracsatlakozhat, és lekérheti a legfrissebb eszközikerrekordot.
 
-✅ Kutass egy kicsit: Olvass többet ezekről az üzenettípusokról a [Device-to-cloud kommunikációs útmutatóban](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), és a [Cloud-to-device kommunikációs útmutatóban](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) az IoT Hub dokumentációjában.
+✅ Nézzen utána: Olvasson többet ezekről az üzenettípusokról az IoT Hub dokumentációjának [az eszközről a felhőbe irányuló kommunikációról szóló útmutatójában](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn)és a [felhőből az eszközre irányuló kommunikációról szóló útmutatójában](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) .
 
-## Csatlakoztasd az eszközödet az IoT szolgáltatáshoz
+## Eszköz csatlakoztatása az IoT-szolgáltatáshoz
 
-Miután létrejött a Hub, az IoT eszközöd csatlakozhat hozzá. Csak regisztrált eszközök csatlakozhatnak a szolgáltatáshoz, ezért először regisztrálnod kell az eszközödet. A regisztráció során visszakaphatsz egy kapcsolati karakterláncot, amelyet az eszköz használhat a csatlakozáshoz. Ez a kapcsolati karakterlánc eszközspecifikus, és tartalmazza az IoT Hub, az eszköz adatait, valamint egy titkos kulcsot, amely lehetővé teszi az eszköz számára a csatlakozást.
+A Hub létrehozása után az IoT-eszköz csatlakozhat hozzá. Csak regisztrált eszközök csatlakozhatnak a szolgáltatáshoz, ezért először regisztrálnia kell az eszközt. A regisztráció során egy kapcsolati karakterláncot kap, amellyel az eszköz csatlakozhat. Ez a karakterlánc az adott eszközre vonatkozik, és információkat tartalmaz az IoT Hubról, az eszközről, valamint egy titkos kulcsot, amely lehetővé teszi az eszköz csatlakozását.
 
-> 🎓 A kapcsolati karakterlánc egy általános kifejezés egy szövegrészre, amely tartalmazza a kapcsolati adatokat. Ezeket IoT Hubokhoz, adatbázisokhoz és sok más szolgáltatáshoz való csatlakozáskor használják. Általában tartalmaznak egy azonosítót a szolgáltatáshoz, például egy URL-t, és biztonsági információkat, például egy titkos kulcsot. Ezeket SDK-khoz adják át a szolgáltatáshoz való csatlakozáshoz.
+> 🎓 A kapcsolati karakterlánc olyan szövegrész általános elnevezése, amely kapcsolódási adatokat tartalmaz. Ilyet IoT Hubokhoz, adatbázisokhoz és sok más szolgáltatáshoz való csatlakozáskor használnak. Általában a szolgáltatás azonosítójából, például egy URL-címből, valamint biztonsági információból, például egy titkos kulcsból áll. Ezeket az SDK-knak adják át a szolgáltatáshoz való csatlakozáshoz.
 
-> ⚠️ A kapcsolati karakterláncokat biztonságban kell tartani! A biztonságról részletesebben egy későbbi leckében lesz szó.
+> ⚠️ A kapcsolati karakterláncokat biztonságosan kell kezelni! A biztonsággal egy későbbi leckében részletesebben foglalkozunk.
 
-### Feladat - Regisztráld az IoT eszközödet
+### Feladat – IoT-eszköz regisztrálása
 
-Az IoT eszköz regisztrálható az IoT Hubban az Azure CLI használatával.
+Az IoT-eszköz az Azure CLI használatával regisztrálható az IoT Hubban.
 
-1. Futtasd az alábbi parancsot az eszköz regisztrálásához:
+1. Eszköz regisztrálásához futtassa a következő parancsot:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    Cseréld ki `<hub_name>`-t az IoT Hub nevére, amelyet használtál.
+    Cserélje le a `<hub_name>` értéket az IoT Hubhoz használt névre.
 
-    Ez létrehoz egy eszközt `soil-moisture-sensor` azonosítóval.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Amikor az IoT eszközöd az SDK használatával csatlakozik az IoT Hubhoz, egy kapcsolati karakterláncot kell használnia, amely megadja a Hub URL-jét, valamint egy titkos kulcsot. Futtasd az alábbi parancsot a kapcsolati karakterlánc lekéréséhez:
+1. Amikor az IoT-eszköz az SDK használatával csatlakozik az IoT Hubhoz, olyan kapcsolati karakterláncot kell használnia, amely tartalmazza a Hub URL-címét és egy titkos kulcsot. A kapcsolati karakterlánc lekéréséhez futtassa a következő parancsot:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -291,32 +297,32 @@ Az IoT eszköz regisztrálható az IoT Hubban az Azure CLI használatával.
                                                       --hub-name <hub_name>
     ```
 
-    Cseréld ki `<hub_name>`-t az IoT Hub nevére, amelyet használtál.
+    Cserélje le a `<hub_name>` értéket az IoT Hubhoz használt névre.
 
-1. Tárold el a kimenetben megjelenő kapcsolati karakterláncot, mert később szükséged lesz rá.
+1. Mentse el a kimenetben megjelenő kapcsolati karakterláncot, mert később szüksége lesz rá.
 
-### Feladat - Csatlakoztasd az IoT eszközödet a felhőhöz
+### Feladat – IoT-eszköz csatlakoztatása a felhőhöz
 
-Dolgozd végig a megfelelő útmutatót, hogy csatlakoztasd az IoT eszközödet a felhőhöz:
+Kövesse a megfelelő útmutatót az IoT-eszköz felhőhöz csatlakoztatásához:
 
-* [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Egylapkás számítógép - Raspberry Pi/Virtual IoT eszköz](single-board-computer-connect-hub.md)
+* [Arduino – Wio Terminal](wio-terminal-connect-hub.md)
+* [Egylapkás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-connect-hub.md)
 
-### Feladat - Események figyelése
+### Feladat – események figyelése
 
-Egyelőre nem fogod frissíteni a szerverkódodat. Ehelyett az Azure CLI-t használhatod az IoT eszközödről érkező események figyelésére.
+Egyelőre nem módosítja a kiszolgáló kódját. Ehelyett az Azure CLI használatával figyelheti az IoT-eszközről érkező eseményeket.
 
-1. Győződj meg róla, hogy az IoT eszközöd fut, és küldi a talajnedvesség telemetriai értékeket.
+1. Győződjön meg arról, hogy az IoT-eszköz működik, és talajnedvesség-telemetriai értékeket küld.
 
-1. Futtasd az alábbi parancsot a parancssorban vagy terminálban, hogy figyeld az IoT Hubba küldött üzeneteket:
+1. Az IoT Hubnak küldött üzenetek figyeléséhez futtassa a következő parancsot a parancssorban vagy a terminálban:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Cseréld ki `<hub_name>`-t az IoT Hub nevére, amelyet használtál.
+    Cserélje le a `<hub_name>` értéket az IoT Hubhoz használt névre.
 
-    Látni fogod, hogy üzenetek jelennek meg a konzol kimenetében, ahogy az IoT eszközöd küldi őket.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -340,19 +346,19 @@ Egyelőre nem fogod frissíteni a szerverkódodat. Ehelyett az Azure CLI-t haszn
     }
     ```
 
-    A `payload` tartalma megegyezik az IoT eszközöd által küldött üzenettel.
+    A `payload` tartalma megegyezik az IoT-eszköz által küldött üzenettel.
 
-    > A cikk írásakor az `az iot` bővítmény nem működik teljesen Apple Silicon eszközökön. Ha Apple Silicon eszközt használsz, más módon kell figyelned az üzeneteket, például az [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging) használatával.
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Ezek az üzenetek automatikusan számos tulajdonságot kapnak, például az időbélyeget, amikor elküldték őket. Ezeket *annotációknak* nevezzük. Az összes üzenet annotáció megtekintéséhez használd az alábbi parancsot:
+1. Ezekhez az üzenetekhez automatikusan több tulajdonság is társul, például a küldésük időbélyege. Ezeket *annotációknak*. nevezik. Az összes üzenetannotáció megtekintéséhez használja a következő parancsot:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Cseréld ki `<hub_name>`-t az IoT Hub nevére, amelyet használtál.
+    Cserélje le a `<hub_name>` értéket az IoT Hubhoz használt névre.
 
-    Látni fogod, hogy üzenetek jelennek meg a konzol kimenetében, ahogy az IoT eszközöd küldi őket.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -378,15 +384,15 @@ Egyelőre nem fogod frissíteni a szerverkódodat. Ehelyett az Azure CLI-t haszn
     }
     ```
 
-    Az annotációkban szereplő időértékek [UNIX idő](https://wikipedia.org/wiki/Unix_time) formátumban vannak, amely az 1970. január 1-jén éjfél óta eltelt másodpercek számát jelenti.
+    Az annotációk időértékei [UNIX-időben](https://wikipedia.org/wiki/Unix_time)vannak megadva, és az 1970. január 1-jei éjfél óta eltelt másodpercek számát jelentik.<sup>-jén</sup> 1970. január 1-jén.
 
-    Lépj ki az eseményfigyelőből, amikor végeztél.
+    Exit the event monitor when you are done.
 
-### Feladat - Az IoT eszközöd vezérlése
+### Feladat – IoT-eszköz vezérlése
 
-Az Azure CLI-t használhatod arra is, hogy közvetlen módszereket hívj meg az IoT eszközödön.
+Az Azure CLI használatával közvetlen metódushívásokat is kezdeményezhet az IoT-eszközön.
 
-1. Futtasd az alábbi parancsot a parancssorban vagy terminálban, hogy meghívd az `relay_on` módszert az IoT eszközön:
+1. A parancssorban vagy a terminálban futtassa a következő parancsot az IoT-eszközön lévő `relay_on` metódus meghívásához:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -395,44 +401,44 @@ Az Azure CLI-t használhatod arra is, hogy közvetlen módszereket hívj meg az 
                                     --hub-name <hub_name>
     ```
 
-    Cseréld ki `
-<hub_name>
-` az iot hub invoke-device-method --hub-name <iot-hub-name> --device-id <device-id> --method-name relay_on --method-payload '{}' ` parancsot, ahol `<iot-hub-name>` helyére az IoT Hub nevét írd, amit használsz.
+    Cserélje le a `<hub_name>` értéket az IoT Hubhoz használt névre.
 
-Ez egy közvetlen metódushívást küld a `method-name` paraméterben megadott metódusra. A közvetlen metódusokhoz tartozhat egy payload, amely adatokat tartalmaz a metódus számára, és ezt JSON formátumban lehet megadni a `method-payload` paraméterben.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-Látni fogod, hogy a relé bekapcsol, és az IoT eszközöd megfelelő kimenetet ad:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
-```output
+    ```output
     Direct method received -  relay_on
     ```
 
-1. Ismételd meg a fenti lépést, de állítsd a `--method-name` paramétert `relay_off` értékre. Látni fogod, hogy a relé kikapcsol, és az IoT eszköz megfelelő kimenetet ad.
+1. Ismételje meg az előző lépést, de állítsa a `--method-name` értékét erre: `relay_off`. Ekkor a relé kikapcsol, és megjelenik az IoT-eszköz megfelelő kimenete.
 
 ---
 
 ## 🚀 Kihívás
 
-Az IoT Hub ingyenes csomagja napi 8,000 üzenetet engedélyez. Az általad írt kód 10 másodpercenként küld telemetriai üzeneteket. Hány üzenetet jelent ez naponta, ha 10 másodpercenként küldesz egyet?
+Az IoT Hub ingyenes csomagja napi 8000 üzenetet engedélyez. Az Ön által írt kód 10 másodpercenként küld telemetriai üzenetet. Hány üzenet érkezik egy nap alatt, ha 10 másodpercenként küld egyet?
 
-Gondold át, milyen gyakran kellene a talajnedvesség-méréseket elküldeni? Hogyan tudnád módosítani a kódodat, hogy az ingyenes csomagon belül maradj, és olyan gyakran ellenőrizz, amennyire szükséges, de ne túl gyakran? Mi lenne, ha egy második eszközt is hozzáadnál?
+Gondolja át, milyen gyakran kell talajnedvesség-méréseket küldeni. Hogyan módosíthatja a kódot, hogy az ingyenes csomag korlátain belül maradjon, és a szükséges gyakorisággal, de ne túl gyakran ellenőrizzen? Mi lenne, ha egy második eszközt is hozzáadna?
 
-## Előadás utáni kvíz
+## Lecke utáni kvíz
 
-[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Lecke utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
 ## Áttekintés és önálló tanulás
 
-Az IoT Hub SDK nyílt forráskódú mind Arduino, mind Python esetében. A GitHub kód-repozitóriumokban számos példa található, amelyek bemutatják, hogyan lehet különböző IoT Hub funkciókkal dolgozni.
+Az IoT Hub SDK Arduino és Python esetén is nyílt forráskódú. A GitHubon található kódtárakban számos példa mutatja be, hogyan használhatók az IoT Hub különböző funkciói.
 
-* Ha Wio Terminalt használsz, nézd meg az [Arduino példákat a GitHubon](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Ha Raspberry Pi-t vagy virtuális eszközt használsz, nézd meg a [Python példákat a GitHubon](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Ha Wio Terminalt használ, tekintse meg az [Arduino-példákat a GitHubon](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Ha Raspberry Pi-t vagy virtuális eszközt használ, tekintse meg a [Python-példákat a GitHubon](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Feladat
 
-[Tanulj a felhőszolgáltatásokról](assignment.md)
+[Ismerje meg a felhőszolgáltatásokat](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

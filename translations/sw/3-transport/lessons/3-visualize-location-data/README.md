@@ -1,41 +1,41 @@
-# Kuonyesha data ya eneo
+# Taswira ya data ya eneo
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-13.a259db1485021be7.webp)
+![Muhtasari wa somo hili kwa mchoro](../../../../../translated_images/sw/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Mchoro wa muhtasari umetengenezwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili kuona toleo kubwa zaidi.
 
-Video hii inatoa muhtasari wa Azure Maps na IoT, huduma ambayo itajadiliwa katika somo hili.
+Video hii inatoa muhtasari wa Azure Maps pamoja na IoT, huduma itakayozungumziwa katika somo hili.
 
-[![Azure Maps - Jukwaa la Eneo la Microsoft Azure Enterprise](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps - Jukwaa la Mahali la Biashara la Microsoft Azure](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Bofya picha hapo juu kutazama video
+> 🎥 Bofya picha iliyo hapo juu ili kutazama video
 
-## Jaribio la awali la somo
+## Jaribio la kabla ya somo
 
-[Jaribio la awali la somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Utangulizi
 
-Katika somo lililopita ulijifunza jinsi ya kupata data ya GPS kutoka kwa sensa zako na kuihifadhi kwenye wingu katika kontena la kuhifadhi kwa kutumia msimbo usio na seva. Sasa utagundua jinsi ya kuonyesha alama hizo kwenye ramani ya Azure. Utajifunza jinsi ya kuunda ramani kwenye ukurasa wa wavuti, kujifunza kuhusu muundo wa data wa GeoJSON na jinsi ya kuutumia kuonyesha alama zote za GPS zilizokusanywa kwenye ramani yako.
+Katika somo lililopita ulijifunza jinsi ya kupata data ya GPS kutoka kwenye vihisi vyako na kuihifadhi kwenye wingu katika kontena la hifadhi kwa kutumia msimbo usiohitaji seva. Sasa utajifunza jinsi ya kuonyesha pointi hizo kwenye ramani ya Azure. Utajifunza jinsi ya kuunda ramani kwenye ukurasa wa wavuti, kuhusu umbizo la data la GeoJSON na jinsi ya kulitumia kupanga pointi zote za GPS zilizonaswa kwenye ramani yako.
 
-Katika somo hili tutajadili:
+Katika somo hili tutashughulikia:
 
-* [Data visualization ni nini](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Huduma za ramani](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Kuunda rasilimali ya Azure Maps](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Kuonyesha ramani kwenye ukurasa wa wavuti](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Muundo wa GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Kuonyesha data ya GPS kwenye ramani kwa kutumia GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Taswira ya data ni nini](#what-is-data-visualization)
+* [Huduma za ramani](#map-services)
+* [Unda rasilimali ya Azure Maps](#create-an-azure-maps-resource)
+* [Onyesha ramani kwenye ukurasa wa wavuti](#show-a-map-on-a-web-page)
+* [Umbizo la GeoJSON](#the-geojson-format)
+* [Panga data ya GPS kwenye ramani kwa kutumia GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Somo hili litahusisha kiasi kidogo cha HTML na JavaScript. Ikiwa ungependa kujifunza zaidi kuhusu maendeleo ya wavuti kwa kutumia HTML na JavaScript, angalia [Maendeleo ya wavuti kwa wanaoanza](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Somo hili litahusisha kiasi kidogo cha HTML na JavaScript. Ikiwa ungependa kujifunza zaidi kuhusu uundaji wa wavuti kwa kutumia HTML na JavaScript, angalia [Uundaji wa wavuti kwa wanaoanza](https://github.com/microsoft/Web-Dev-For-Beginners).
 
-## Data visualization ni nini
+## Taswira ya data ni nini
 
-Data visualization, kama jina linavyopendekeza, ni kuhusu kuonyesha data kwa njia zinazofanya iwe rahisi kwa binadamu kuelewa. Kwa kawaida inahusishwa na chati na grafu, lakini ni njia yoyote ya kuwakilisha data kwa picha ili kusaidia binadamu sio tu kuelewa data vizuri, bali pia kufanya maamuzi.
+Taswira ya data, kama jina linavyodokeza, ni kuonyesha data kwa njia zinazorahisisha wanadamu kuielewa. Kwa kawaida huhusishwa na chati na grafu, lakini ni njia yoyote ya kuwakilisha data kwa picha ili kuwasaidia wanadamu kuielewa vyema na kufanya maamuzi.
 
-Kwa mfano rahisi - katika mradi wa shamba ulirekodi vipimo vya unyevu wa udongo. Jedwali la data ya unyevu wa udongo iliyorekodiwa kila saa kwa tarehe 1 Juni 2021 linaweza kuwa kama ifuatavyo:
+Kwa mfano rahisi, katika mradi wa shamba ulirekodi vipimo vya unyevunyevu wa udongo. Jedwali la data ya unyevunyevu wa udongo iliyorekodiwa kila saa tarehe 1 Juni 2021 linaweza kuwa kama lifuatalo:
 
-| Tarehe           | Usomaji |
+| Tarehe             | Kipimo |
 | ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
@@ -62,47 +62,47 @@ Kwa mfano rahisi - katika mradi wa shamba ulirekodi vipimo vya unyevu wa udongo.
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Kwa binadamu, kuelewa data hiyo inaweza kuwa ngumu. Ni ukuta wa namba bila maana yoyote. Kama hatua ya kwanza ya kuonyesha data hii, inaweza kuchorwa kwenye chati ya mstari:
+Kama binadamu, inaweza kuwa vigumu kuelewa data hiyo. Ni safu ya nambari zisizo na maana yoyote. Hatua ya kwanza ya kuonyesha data hii inaweza kuwa kuipanga kwenye chati ya mstari:
 
-![Chati ya mstari wa data hapo juu](../../../../../translated_images/sw/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Chati ya mstari ya data iliyo hapo juu](../../../../../translated_images/sw/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Hii inaweza kuboreshwa zaidi kwa kuongeza mstari unaoonyesha wakati mfumo wa kumwagilia kiotomatiki ulipoanzishwa kwenye usomaji wa unyevu wa udongo wa 450:
+Hili linaweza kuboreshwa zaidi kwa kuongeza mstari unaoonyesha wakati mfumo wa umwagiliaji wa kiotomatiki ulipowashwa, wakati kipimo cha unyevunyevu wa udongo kilikuwa 450:
 
-![Chati ya mstari wa unyevu wa udongo na mstari kwenye 450](../../../../../translated_images/sw/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Chati ya mstari ya unyevunyevu wa udongo yenye mstari kwenye 450](../../../../../translated_images/sw/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Chati hii inaonyesha haraka sio tu viwango vya unyevu wa udongo vilivyokuwa, lakini pia alama ambapo mfumo wa kumwagilia ulianzishwa.
+Chati hii inaonyesha haraka viwango vya unyevunyevu wa udongo vilivyokuwepo na sehemu ambazo mfumo wa umwagiliaji uliwashwa.
 
-Chati sio zana pekee ya kuonyesha data. Vifaa vya IoT vinavyofuatilia hali ya hewa vinaweza kuwa na programu za wavuti au simu zinazowakilisha hali ya hewa kwa kutumia alama, kama alama ya wingu kwa siku za mawingu, wingu la mvua kwa siku za mvua na kadhalika. Kuna njia nyingi za kuonyesha data, nyingi zikiwa za kitaalamu, nyingine za kufurahisha.
+Chati si kifaa pekee cha kuonyesha data. Vifaa vya IoT vinavyofuatilia hali ya hewa vinaweza kuwa na programu za wavuti au simu zinazoonyesha hali ya hewa kwa kutumia alama, kama vile alama ya wingu kwa siku zenye mawingu, wingu la mvua kwa siku za mvua na kadhalika. Kuna njia nyingi sana za kuonyesha data; baadhi ni za dhati na nyingine ni za kufurahisha.
 
-✅ Fikiria kuhusu njia ambazo umewahi kuona data ikionyeshwa. Ni njia zipi zilikuwa wazi zaidi na zilikuruhusu kufanya maamuzi haraka zaidi?
+✅ Fikiria njia ambazo umewahi kuona data ikionyeshwa. Ni mbinu zipi zilikuwa wazi zaidi na zilikusaidia kufanya maamuzi kwa haraka zaidi?
 
-Uwakilishi bora wa data unaruhusu binadamu kufanya maamuzi haraka. Kwa mfano, kuwa na ukuta wa vipimo vinavyoonyesha kila aina ya usomaji kutoka kwa mashine za viwandani ni ngumu kuchakata, lakini taa nyekundu inayowaka wakati kitu kinakwenda vibaya inaruhusu binadamu kufanya uamuzi. Wakati mwingine uwakilishi bora wa data ni taa inayowaka!
+Taswira bora zaidi huwasaidia wanadamu kufanya maamuzi haraka. Kwa mfano, safu ya vipimo inayoonyesha kila aina ya usomaji kutoka kwa mashine za viwandani ni ngumu kuchanganua, lakini taa nyekundu inayowaka kitu kinapoharibika humwezesha mtu kufanya uamuzi. Wakati mwingine taswira bora zaidi ni taa inayowaka!
 
-Unapofanya kazi na data ya GPS, uwakilishi wa wazi zaidi unaweza kuwa kuonyesha data hiyo kwenye ramani. Ramani inayoonyesha malori ya usafirishaji kwa mfano, inaweza kusaidia wafanyakazi katika kiwanda cha usindikaji kuona wakati malori yatakapofika. Ikiwa ramani hii inaonyesha zaidi ya picha za malori katika maeneo yao ya sasa, lakini inatoa wazo la yaliyomo ndani ya lori, basi wafanyakazi katika kiwanda wanaweza kupanga ipasavyo - ikiwa wanaona lori la friji liko karibu wanajua kuandaa nafasi kwenye friji.
+Unapofanya kazi na data ya GPS, njia iliyo wazi zaidi ya kuionyesha inaweza kuwa kuiweka kwenye ramani. Kwa mfano, ramani inayoonyesha malori ya kusafirisha bidhaa inaweza kuwasaidia wafanyakazi kwenye kiwanda cha uchakataji kuona malori yatakapowasili. Ikiwa ramani hii haionyeshi tu picha za malori katika maeneo yalipo sasa, bali pia inatoa wazo la vilivyomo ndani ya lori, wafanyakazi kiwandani wanaweza kupanga ipasavyo—wakiona lori la friji liko karibu, watajua kuwa wanapaswa kuandaa nafasi kwenye friji.
 
 ## Huduma za ramani
 
-Kufanya kazi na ramani ni zoezi la kuvutia, na kuna nyingi za kuchagua kama Bing Maps, Leaflet, Open Street Maps, na Google Maps. Katika somo hili, utajifunza kuhusu [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) na jinsi zinavyoweza kuonyesha data yako ya GPS.
+Kufanya kazi na ramani ni zoezi la kuvutia, na kuna huduma nyingi za kuchagua kama Bing Maps, Leaflet, Open Street Maps na Google Maps. Katika somo hili, utajifunza kuhusu [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) na jinsi inavyoweza kuonyesha data yako ya GPS.
 
 ![Nembo ya Azure Maps](../../../../../translated_images/sw/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps ni "mkusanyiko wa huduma za kijiografia na SDK zinazotumia data mpya ya ramani kutoa muktadha wa kijiografia kwa programu za wavuti na simu." Watengenezaji wanapewa zana za kuunda ramani nzuri, za kuingiliana ambazo zinaweza kufanya mambo kama kutoa njia za trafiki zilizopendekezwa, kutoa taarifa kuhusu matukio ya trafiki, urambazaji wa ndani, uwezo wa kutafuta, taarifa za mwinuko, huduma za hali ya hewa na zaidi.
+Azure Maps ni “mkusanyiko wa huduma za kijiografia na SDK zinazotumia data mpya ya ramani kutoa muktadha wa kijiografia kwa programu za wavuti na simu.” Wasanidi programu hupewa zana za kuunda ramani nzuri na shirikishi zinazoweza kufanya mambo kama vile kutoa njia zinazopendekezwa za magari, kutoa taarifa kuhusu matukio ya barabarani, urambazaji wa ndani ya majengo, uwezo wa kutafuta, taarifa za mwinuko, huduma za hali ya hewa na mengineyo.
 
 ✅ Jaribu baadhi ya [mifano ya msimbo wa ramani](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Unaweza kuonyesha ramani kama turubai tupu, vigae, picha za setilaiti, picha za setilaiti na barabara zilizowekwa juu, aina mbalimbali za ramani za kijivu, ramani zilizo na kivuli cha mwinuko, ramani za mtazamo wa usiku, na ramani ya mwonekano wa juu. Unaweza kupata masasisho ya wakati halisi kwenye ramani zako kwa kuzichanganya na [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Unaweza kudhibiti tabia na mwonekano wa ramani zako kwa kuwezesha vidhibiti mbalimbali kuruhusu ramani kuguswa na matukio kama kubana, kuvuta, na kubofya. Ili kudhibiti mwonekano wa ramani yako, unaweza kuongeza tabaka zinazojumuisha viputo, mistari, poligoni, ramani za joto, na zaidi. Ni mtindo gani wa ramani unayotekeleza inategemea chaguo lako la SDK.
+Unaweza kuonyesha ramani kama sehemu tupu, vigae, picha za setilaiti, picha za setilaiti zenye barabara zilizowekwa juu yake, aina mbalimbali za ramani za rangi za kijivu, ramani zenye vivuli vinavyoonyesha mwinuko, ramani za mwonekano wa usiku na ramani zenye utofauti mkubwa wa rangi. Unaweza kupata masasisho ya wakati halisi kwenye ramani zako kwa kuziunganisha na [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Unaweza kudhibiti tabia na mwonekano wa ramani zako kwa kuwezesha vidhibiti mbalimbali vinavyoiruhusu ramani kuitikia matukio kama vile kubana, kuburuta na kubofya. Ili kudhibiti mwonekano wa ramani yako, unaweza kuongeza tabaka zinazojumuisha viputo, mistari, poligoni, ramani za joto na mengineyo. Mtindo wa ramani utakaochagua kutekeleza hutegemea SDK utakayochagua.
 
-Unaweza kufikia API za Azure Maps kwa kutumia [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), au, ikiwa unajenga programu ya simu, [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Unaweza kufikia API za Azure Maps kwa kutumia [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)yake, au ikiwa unatengeneza programu ya simu, [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-Katika somo hili, utatumia Web SDK kuchora ramani na kuonyesha njia ya eneo la GPS la sensa yako.
+Katika somo hili, utatumia Web SDK kuchora ramani na kuonyesha njia ya eneo la GPS la kihisi chako.
 
-## Kuunda rasilimali ya Azure Maps
+## Unda rasilimali ya Azure Maps
 
 Hatua yako ya kwanza ni kuunda akaunti ya Azure Maps.
 
-### Kazi - kuunda rasilimali ya Azure Maps
+### Kazi - unda rasilimali ya Azure Maps
 
-1. Endesha amri ifuatayo kutoka kwa Terminal au Command Prompt kuunda rasilimali ya Azure Maps katika kikundi chako cha rasilimali `gps-sensor`:
+1. Tekeleza amri ifuatayo kutoka kwenye Kituo chako au Kidokezo cha Amri ili kuunda rasilimali ya Azure Maps katika `gps-sensor` kikundi chako cha rasilimali:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Hatua yako ya kwanza ni kuunda akaunti ya Azure Maps.
                            --sku S1
     ```
 
-    Hii itaunda rasilimali ya Azure Maps inayoitwa `gps-sensor`. Kiwango kinachotumika ni `S1`, ambacho ni kiwango cha kulipia kinachojumuisha vipengele mbalimbali, lakini kwa idadi kubwa ya miito bila malipo.
+    Hii itaunda rasilimali ya Azure Maps inayoitwa `gps-sensor`. Daraja linalotumika ni `S1`, ambalo ni daraja la kulipia linalojumuisha vipengele mbalimbali, lakini pia idadi kubwa ya miito ya huduma bila malipo.
 
-    > 💁 Ili kuona gharama ya kutumia Azure Maps, angalia [ukurasa wa bei wa Azure Maps](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Utahitaji funguo ya API kwa rasilimali ya ramani. Tumia amri ifuatayo kupata funguo hii:
+1. Utahitaji ufunguo wa API kwa rasilimali ya ramani. Tumia amri ifuatayo kupata ufunguo huu:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Hatua yako ya kwanza ni kuunda akaunti ya Azure Maps.
                               --output table
     ```
 
-    Chukua nakala ya thamani ya `PrimaryKey`.
+    Nakili thamani ya `PrimaryKey` .
 
-## Kuonyesha ramani kwenye ukurasa wa wavuti
+## Onyesha ramani kwenye ukurasa wa wavuti
 
-Sasa unaweza kuchukua hatua inayofuata ambayo ni kuonyesha ramani yako kwenye ukurasa wa wavuti. Tutatumia faili moja tu ya `html` kwa programu yako ndogo ya wavuti; kumbuka kwamba katika mazingira ya uzalishaji au timu, programu yako ya wavuti itakuwa na sehemu nyingi zaidi zinazohusika!
+Sasa unaweza kuchukua hatua inayofuata, ambayo ni kuonyesha ramani yako kwenye ukurasa wa wavuti. Tutatumia `html` faili moja tu kwa programu yako ndogo ya wavuti; kumbuka kuwa katika mazingira ya uzalishaji au ya timu, programu yako ya wavuti huenda ikawa na sehemu nyingi zaidi!
 
-### Kazi - kuonyesha ramani kwenye ukurasa wa wavuti
+### Kazi - onyesha ramani kwenye ukurasa wa wavuti
 
-1. Unda faili inayoitwa index.html katika folda mahali fulani kwenye kompyuta yako ya ndani. Ongeza markup ya HTML kushikilia ramani:
+1. Unda faili inayoitwa index.html kwenye folda fulani kwenye kompyuta yako ya ndani. Ongeza alama za HTML za kuweka ramani:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Sasa unaweza kuchukua hatua inayofuata ambayo ni kuonyesha ramani yako kwenye uk
     </html>
     ```
 
-    Ramani itapakia katika `div` ya `myMap`. Mitindo michache inaruhusu iweze kufunika upana na urefu wa ukurasa.
+    Ramani itapakiwa ndani ya `myMap` `div`. Mitindo michache huiruhusu kujaza upana na urefu wa ukurasa.
 
-    > 🎓 `div` ni sehemu ya ukurasa wa wavuti ambayo inaweza kupewa jina na kupangwa.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Chini ya tagi ya kufungua `<head>`, ongeza karatasi ya mitindo ya nje kudhibiti mwonekano wa ramani, na script ya nje kutoka Web SDK kudhibiti tabia yake:
+1. Chini ya `<head>` tagu ya kufungua, ongeza laha ya mtindo ya nje ili kudhibiti mwonekano wa ramani, na hati ya nje kutoka kwa Web SDK ili kudhibiti tabia yake:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Karatasi hii ya mitindo ina mipangilio ya jinsi ramani inavyoonekana, na faili ya script ina msimbo wa kupakia ramani. Kuongeza msimbo huu ni sawa na kujumuisha faili za kichwa za C++ au kuingiza moduli za Python.
+    Laha hii ya mtindo ina mipangilio ya mwonekano wa ramani, na faili ya hati ina msimbo wa kupakia ramani. Kuongeza msimbo huu ni sawa na kujumuisha faili za kichwa za C++ au kuingiza moduli za Python.
 
-1. Chini ya script hiyo, ongeza block ya script kuzindua ramani.
+1. Chini ya hati hiyo, ongeza kizuizi cha hati ili kuwasha ramani.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Sasa unaweza kuchukua hatua inayofuata ambayo ni kuonyesha ramani yako kwenye uk
     </script>
     ```
 
-    Badilisha `<subscription_key>` na funguo ya API ya akaunti yako ya Azure Maps.
+    Badilisha `<subscription_key>` kwa ufunguo wa API wa akaunti yako ya Azure Maps.
 
-    Ikiwa utafungua faili yako ya `index.html` kwenye kivinjari cha wavuti, unapaswa kuona ramani ikipakiwa, na ikilenga eneo la Seattle.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Ramani inayoonyesha Seattle, mji katika Jimbo la Washington, Marekani](../../../../../translated_images/sw/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/sw/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Jaribu vigezo vya zoom na center kubadilisha mwonekano wa ramani yako. Unaweza kuongeza viwianishi tofauti vinavyolingana na latitudo na longitudo ya data yako ili kuhamisha ramani.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Njia bora ya kufanya kazi na programu za wavuti kwa ndani ni kusakinisha [http-server](https://www.npmjs.com/package/http-server). Utahitaji [node.js](https://nodejs.org/) na [npm](https://www.npmjs.com/) kusakinishwa kabla ya kutumia zana hii. Mara baada ya zana hizo kusakinishwa, unaweza kwenda kwenye eneo la faili yako ya `index.html` na kuandika `http-server`. Programu ya wavuti itafunguka kwenye seva ya wavuti ya ndani [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Njia bora zaidi ya kufanya kazi na programu za wavuti kwenye kompyuta yako ni kusakinisha [http-server](https://www.npmjs.com/package/http-server). Utahitaji [node.js](https://nodejs.org/) na [npm](https://www.npmjs.com/) visakinishe kabla ya kutumia zana hii. Baada ya kusakinisha zana hizo, unaweza kwenda kwenye eneo la `index.html` faili yako na kuandika `http-server`. Programu ya wavuti itafunguka kwenye seva ya wavuti ya ndani [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
-## Muundo wa GeoJSON
+## Umbizo la GeoJSON
 
-Sasa kwa kuwa programu yako ya wavuti iko tayari na ramani inaonyeshwa, unahitaji kutoa data ya GPS kutoka kwa akaunti yako ya kuhifadhi na kuionyesha katika tabaka la alama juu ya ramani. Kabla ya kufanya hivyo, hebu tuangalie muundo wa [GeoJSON](https://wikipedia.org/wiki/GeoJSON) unaohitajika na Azure Maps.
+Sasa kwa kuwa programu yako ya wavuti iko tayari na ramani inaonyeshwa, unahitaji kutoa data ya GPS kutoka kwenye akaunti yako ya hifadhi na kuionyesha kama tabaka la alama juu ya ramani. Kabla ya kufanya hivyo, hebu tuangalie umbizo la [GeoJSON](https://wikipedia.org/wiki/GeoJSON) linalohitajika na Azure Maps.
 
-[GeoJSON](https://geojson.org/) ni kiwango cha wazi cha JSON kilicho na muundo maalum ulioundwa kushughulikia data maalum ya kijiografia. Unaweza kujifunza kuhusu GeoJSON kwa kujaribu data ya sampuli kwa kutumia [geojson.io](https://geojson.io), ambayo pia ni zana muhimu ya kutatua matatizo ya faili za GeoJSON.
+[GeoJSON](https://geojson.org/) ni vipimo vya JSON vilivyo wazi vyenye umbizo maalum lililoundwa kushughulikia data mahususi ya kijiografia. Unaweza kujifunza kuzihusu kwa kujaribu data za mfano kwa kutumia [geojson.io](https://geojson.io), ambacho pia ni zana muhimu ya kutatua hitilafu kwenye faili za GeoJSON.
 
-Data ya sampuli ya GeoJSON inaonekana kama hii:
+Data ya mfano ya GeoJSON inaonekana hivi:
 
 ```json
 {
@@ -217,24 +217,25 @@ Data ya sampuli ya GeoJSON inaonekana kama hii:
 }
 ```
 
-Kinachovutia zaidi ni jinsi data inavyopangwa kama `Feature` ndani ya `FeatureCollection`. Ndani ya kitu hicho kuna `geometry` na `coordinates` zinazoonyesha latitudo na longitudo.
+Jambo la kuvutia hasa ni jinsi data ilivyopangiliwa ndani ya `Feature` ndani ya `FeatureCollection`. Ndani ya kitu hicho unaweza kupata `geometry` pamoja na `coordinates` inayoonyesha latitudo na longitudo.
 
-✅ Unapojenga GeoJSON yako, zingatia mpangilio wa `latitude` na `longitude` katika kitu, au alama zako hazitaonekana mahali zinapopaswa! GeoJSON inatarajia data katika mpangilio wa `lon,lat` kwa alama, sio `lat,lon`.
+✅ Unapotengeneza GeoJSON yako, zingatia mpangilio wa `latitude` na `longitude` katika kitu hicho, la sivyo pointi zako hazitaonekana mahali panapofaa! GeoJSON inatarajia data ya pointi kwa mpangilio wa `lon,lat` , si `lat,lon`.
 
-`Geometry` inaweza kuwa na aina tofauti, kama alama moja au poligoni. Katika mfano huu, ni alama yenye viwianishi viwili vilivyobainishwa, longitudo, na latitudo.
-✅ Azure Maps inaunga mkono GeoJSON ya kawaida pamoja na baadhi ya [vipengele vilivyoboreshwa](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) ikiwa ni pamoja na uwezo wa kuchora miduara na maumbo mengine ya kijiometri.
+`Geometry` inaweza kuwa na aina tofauti, kama vile pointi moja au poligoni. Katika mfano huu, ni pointi yenye koordinati mbili zilizobainishwa: longitudo na latitudo.
 
-## Onyesha data ya GPS kwenye Ramani kwa kutumia GeoJSON
+✅ Azure Maps inasaidia GeoJSON ya kawaida pamoja na baadhi ya [vipengele vilivyoboreshwa](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) ikiwemo uwezo wa kuchora duara na maumbo mengine ya kijiometri.
 
-Sasa uko tayari kutumia data kutoka kwenye hifadhi uliyotengeneza katika somo lililopita. Kama ukumbusho, data hiyo imehifadhiwa kama faili kadhaa kwenye hifadhi ya blob, kwa hivyo utahitaji kufikia faili hizo na kuzichanganua ili Azure Maps iweze kutumia data hiyo.
+## Panga data ya GPS kwenye ramani kwa kutumia GeoJSON
 
-### Kazi - sanidi hifadhi ili ipatikane kutoka kwenye ukurasa wa wavuti
+Sasa uko tayari kutumia data kutoka kwenye hifadhi uliyojenga katika somo lililopita. Kwa kukukumbusha, data hiyo imehifadhiwa kama faili kadhaa kwenye hifadhi ya blob, kwa hiyo utahitaji kupata faili hizo na kuzichanganua ili Azure Maps iweze kutumia data hiyo.
 
-Ukifanya ombi kwa hifadhi yako ili kufikia data, unaweza kushangaa kuona makosa yakitokea kwenye console ya kivinjari chako. Hii ni kwa sababu unahitaji kuweka ruhusa za [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) kwenye hifadhi hii ili kuruhusu programu za wavuti za nje kusoma data yake.
+### Kazi - sanidi hifadhi ili iweze kufikiwa kutoka kwenye ukurasa wa wavuti
 
-> 🎓 CORS inasimama kwa "Cross-Origin Resource Sharing" na mara nyingi inahitaji kuwekwa wazi katika Azure kwa sababu za usalama. Inazuia tovuti ambazo haujatarajia kufikia data yako.
+Ukiita hifadhi yako ili kupata data, unaweza kushangaa kuona hitilafu zikitokea kwenye dashibodi ya kivinjari chako. Hiyo ni kwa sababu unahitaji kuweka ruhusa za [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) kwenye hifadhi hii ili kuruhusu programu za wavuti za nje kusoma data yake.
 
-1. Endesha amri ifuatayo ili kuwezesha CORS:
+> 🎓 CORS ni kifupi cha “Cross-Origin Resource Sharing” (ushiriki wa rasilimali kati ya asili tofauti), na kwa kawaida inahitaji kusanidiwa waziwazi katika Azure kwa sababu za usalama. Huzuia tovuti ambazo huzitarajii kufikia data yako.
+
+1. Tekeleza amri ifuatayo ili kuwezesha CORS:
 
     ```sh
     az storage cors add --methods GET \
@@ -244,13 +245,13 @@ Ukifanya ombi kwa hifadhi yako ili kufikia data, unaweza kushangaa kuona makosa 
                         --account-key <key1>
     ```
 
-    Badilisha `<storage_name>` na jina la akaunti yako ya hifadhi. Badilisha `<key1>` na ufunguo wa akaunti ya hifadhi yako.
+    Badilisha `<storage_name>` kwa jina la akaunti yako ya hifadhi. Badilisha `<key1>` kwa ufunguo wa akaunti yako ya hifadhi.
 
-    Amri hii inaruhusu tovuti yoyote (alama ya nyota `*` inamaanisha yoyote) kufanya ombi la *GET*, yaani kupata data, kutoka kwenye akaunti yako ya hifadhi. `--services b` inamaanisha tumia mpangilio huu tu kwa blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Kazi - pakia data ya GPS kutoka hifadhi
+### Jukumu - pakia data ya GPS kutoka kwenye hifadhi
 
-1. Badilisha maudhui yote ya kazi ya `init` na msimbo ufuatao:
+1. Badilisha maudhui yote ya `init` kazi kwa kutumia msimbo ufuatao:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Ukifanya ombi kwa hifadhi yako ili kufikia data, unaweza kushangaa kuona makosa 
     })
     ```
 
-    Badilisha `<storage_name>` na jina la akaunti yako ya hifadhi. Badilisha `<subscription_key>` na ufunguo wa API wa akaunti yako ya Azure Maps.
+    Badilisha `<storage_name>` kwa jina la akaunti yako ya hifadhi. Badilisha `<subscription_key>` kwa ufunguo wa API wa akaunti yako ya Azure Maps.
 
-    Kuna mambo kadhaa yanayotokea hapa. Kwanza, msimbo unachukua data yako ya GPS kutoka kwenye kontena la blob kwa kutumia URL iliyojengwa kwa kutumia jina la akaunti yako ya hifadhi. URL hii inachukua kutoka `gps-data`, ikionyesha aina ya rasilimali ni kontena (`restype=container`), na inaorodhesha taarifa kuhusu blobs zote. Orodha hii haitarudisha blobs zenyewe, lakini itarudisha URL kwa kila blob ambayo inaweza kutumika kupakia data ya blob.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Unaweza kuweka URL hii kwenye kivinjari chako ili kuona maelezo ya blobs zote kwenye kontena lako. Kila kipengele kitakuwa na mali ya `Url` ambayo unaweza pia kupakia kwenye kivinjari chako ili kuona maudhui ya blob.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Msimbo huu kisha unapakia kila blob, ukipiga kazi ya `loadJSON`, ambayo itaundwa baadaye. Kisha inaunda udhibiti wa ramani, na inaongeza msimbo kwenye tukio la `ready`. Tukio hili linaitwa wakati ramani inaonyeshwa kwenye ukurasa wa wavuti.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Tukio la ready linaunda chanzo cha data cha Azure Maps - kontena linalobeba data ya GeoJSON ambayo itajazwa baadaye. Chanzo cha data hiki kisha kinatumika kuunda safu ya bubbles - yaani seti ya miduara kwenye ramani iliyowekwa katikati ya kila nukta kwenye GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Ongeza kazi ya `loadJSON` kwenye sehemu ya script, chini ya kazi ya `init`:
+1. Ongeza kazi ya `loadJSON` kwenye kizuizi chako cha hati, chini ya kazi ya `init` :
 
     ```javascript
     var map, features;
@@ -314,37 +315,39 @@ Ukifanya ombi kwa hifadhi yako ili kufikia data, unaweza kushangaa kuona makosa 
     }    
     ```
 
-    Kazi hii inaitwa na utaratibu wa fetch ili kuchanganua data ya JSON na kuibadilisha ili isomwe kama kuratibu za longitudo na latitudo kama geoJSON. 
-    Baada ya kuchanganuliwa, data inakuwa sehemu ya kipengele cha geoJSON `Feature`. Ramani itaanzishwa na miduara midogo itaonekana kuzunguka njia ambayo data yako inaonyesha:
+    Kazi hii huitwa na utaratibu wa fetch ili kuchanganua data ya JSON na kuibadilisha iweze kusomwa kama viwianishi vya longitudo na latitudo katika geoJSON.
+    Baada ya kuchanganuliwa, data huwekwa kama sehemu ya geoJSON `Feature`. Ramani itaanzishwa na viputo vidogo vitaonekana kando ya njia inayochorwa na data yako:
 
-1. Pakia ukurasa wa HTML kwenye kivinjari chako. Utapakia ramani, kisha utapakia data yote ya GPS kutoka hifadhi na kuonyesha kwenye ramani.
+1. Fungua ukurasa wa HTML kwenye kivinjari chako. Utapakia ramani, kisha upakie data yote ya GPS kutoka kwenye hifadhi na kuichora kwenye ramani.
 
-    ![Ramani ya Saint Edward State Park karibu na Seattle, na miduara inayoonyesha njia kuzunguka ukingo wa hifadhi](../../../../../translated_images/sw/map-path.896832e72dc696ff.webp)
+    ![Ramani ya Hifadhi ya Jimbo la Saint Edward karibu na Seattle, yenye miduara inayoonyesha njia kuzunguka ukingo wa hifadhi](../../../../../translated_images/sw/map-path.896832e72dc696ff.webp)
 
-> 💁 Unaweza kupata msimbo huu kwenye [code](../../../../../3-transport/lessons/3-visualize-location-data/code) folda.
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [msimbo](../../../../../3-transport/lessons/3-visualize-location-data/code) .
 
 ---
 
 ## 🚀 Changamoto
 
-Ni vizuri kuonyesha data tuli kwenye ramani kama alama. Je, unaweza kuboresha programu hii ya wavuti ili kuongeza uhuishaji na kuonyesha njia ya alama kwa muda, kwa kutumia faili za json zilizo na timestamp? Hapa kuna [baadhi ya mifano](https://azuremapscodesamples.azurewebsites.net/) ya kutumia uhuishaji ndani ya ramani.
+Ni vizuri kuweza kuonyesha data tuli kwenye ramani kama alama. Je, unaweza kuboresha programu hii ya wavuti ili kuongeza uhuishaji na kuonyesha njia ya alama kadiri muda unavyopita, kwa kutumia faili za json zilizo na mihuri ya muda? Hii hapa ni [baadhi ya mifano](https://azuremapscodesamples.azurewebsites.net/) ya kutumia uhuishaji kwenye ramani.
 
-## Maswali ya baada ya somo
+## Jaribio la baada ya somo
 
-[Maswali ya baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Jaribio la baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Mapitio na Kujifunza Mwenyewe
+## Mapitio na Kujisomea
 
-Azure Maps ni muhimu sana kwa kufanya kazi na vifaa vya IoT.
+Azure Maps ni muhimu hasa kwa kufanya kazi na vifaa vya IoT.
 
-* Tafiti baadhi ya matumizi katika [Azure Maps documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Kuza ujuzi wako wa kutengeneza ramani na njia kwa kutumia [create your first route finding app with Azure Maps self-guided learning module on Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Chunguza baadhi ya matumizi katika [hati za Azure Maps kwenye Microsoft Docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Panua maarifa yako kuhusu uundaji wa ramani na vituo vya njia kwa kutumia [moduli ya kujisomea ya kuunda programu yako ya kwanza ya kutafuta njia kwa kutumia Azure Maps kwenye Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-## Kazi
+## Kazi ya nyumbani
 
-[Weka programu yako](assignment.md)
+[Sambaza programu yako](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

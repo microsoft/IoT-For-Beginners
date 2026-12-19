@@ -1,20 +1,20 @@
-# [Téma lekce]
+# [Lesson Topic]
 
-![Vložit video zde](../../../lesson-template/video-url)
+![Sem vložte video](../../../lesson-template/video-url)
 
 ## [Kvíz před přednáškou](../../../lesson-template/quiz-url)
 
-[Popište, co se naučíme]
+[Describe what we will learn]
 
 ### Úvod
 
-Popište, co bude zahrnuto
+Popište, čemu se budeme věnovat
 
 > Poznámky
 
 ### Předpoklady
 
-Jaké kroky by měly být splněny před touto lekcí?
+Jaké kroky měly být dokončeny před touto lekcí?
 
 ### Příprava
 
@@ -22,35 +22,37 @@ Přípravné kroky k zahájení této lekce
 
 ---
 
-[Projděte obsah v blocích]
+[Step through content in blocks]
 
-## [Téma 1]
+## [Topic 1]
 
 ### Úkol:
 
-Spolupracujte na postupném vylepšování svého kódu, abyste vytvořili projekt se sdíleným kódem:
+Společně postupně vylepšujte svou kódovou základnu a vytvořte projekt se sdíleným kódem:
 
 ```html
 code blocks
 ```
 
-✅ Kontrola znalostí - využijte tento okamžik k rozšíření znalostí studentů pomocí otevřených otázek
+✅ Ověření znalostí – využijte tuto chvíli k prohloubení znalostí studentů pomocí otevřených otázek
 
-## [Téma 2]
+## [Topic 2]
 
-## [Téma 3]
+## [Topic 3]
 
-🚀 Výzva: Přidejte výzvu, na které studenti mohou společně pracovat ve třídě, aby vylepšili projekt
+🚀 Výzva: Přidejte výzvu, na které mohou studenti během výuky společně pracovat a vylepšit tak projekt
 
-Volitelné: přidejte snímek obrazovky dokončeného uživatelského rozhraní lekce, pokud je to vhodné
+Volitelné: V případě potřeby přidejte snímek obrazovky uživatelského rozhraní dokončené lekce
 
 ## [Kvíz po přednášce](../../../lesson-template/quiz-url)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-**Úkol k odevzdání [MM/RR]**: [Název úkolu](assignment.md)
+**Termín odevzdání úkolu [MM/YY]**: [Název úkolu](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

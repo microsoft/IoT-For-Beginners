@@ -1,18 +1,18 @@
-# Relé vezérlése - Raspberry Pi
+# Relé vezérlése – Raspberry Pi
 
-A lecke ezen részében egy relét fogsz hozzáadni a Raspberry Pi-hez a talajnedvesség-érzékelő mellett, és a talajnedvesség szintje alapján vezérelni azt.
+A lecke ezen részében a talajnedvesség-érzékelő mellett egy relét is csatlakoztatsz a Raspberry Pihez, és a talaj nedvességszintje alapján fogod vezérelni.
 
 ## Hardver
 
-A Raspberry Pi-hez szükség van egy relére.
+A Raspberry Pihez egy relére van szükség.
 
-Az általad használt relé egy [Grove relé](https://www.seeedstudio.com/Grove-Relay.html), egy normálisan nyitott relé (ami azt jelenti, hogy a kimeneti áramkör nyitott, vagyis nincs összekapcsolva, amikor nincs jel küldve a relének), amely akár 250V és 10A kimeneti áramköröket is képes kezelni.
+A használandó relé egy [Grove relé](https://www.seeedstudio.com/Grove-Relay.html), egy alaphelyzetben nyitott relé (ami azt jelenti, hogy a kimeneti áramkör nyitott, vagyis nincs csatlakoztatva, amikor a relé nem kap jelet) , és akár 250 V-os, 10 A-es kimeneti áramkörök kezelésére is alkalmas.
 
-Ez egy digitális működtető, tehát a Grove Base Hat digitális csatlakozójához kell csatlakoztatni.
+Ez egy digitális működtetőelem, ezért a Grove Base Haton található egyik digitális érintkezőhöz csatlakozik.
 
-### Csatlakoztasd a relét
+### A relé csatlakoztatása
 
-A Grove relé csatlakoztatható a Raspberry Pi-hez.
+A Grove relé csatlakoztatható a Raspberry Pihez.
 
 #### Feladat
 
@@ -20,43 +20,43 @@ Csatlakoztasd a relét.
 
 ![Egy Grove relé](../../../../../translated_images/hu/grove-relay.d426958ca210fbd0.webp)
 
-1. Dugj be egy Grove kábelt a relé aljzatába. Csak egyféleképpen illeszkedik.
+1. Dugd be egy Grove-kábel egyik végét a relén található aljzatba. Csak egyféleképpen illeszthető be.
 
-1. Kapcsold ki a Raspberry Pi-t, majd csatlakoztasd a Grove kábel másik végét a **D5** jelzésű digitális aljzathoz a Pi-hez csatlakoztatott Grove Base Hat-on. Ez az aljzat a második balról, a GPIO csatlakozók melletti aljzatsoron. Hagyd a talajnedvesség-érzékelőt az **A0** aljzathoz csatlakoztatva.
+1. Kikapcsolt Raspberry Pi mellett csatlakoztasd a Grove-kábel másik végét a **D5** jelzésű digitális aljzathoz a Pihez csatlakoztatott Grove Base Haton. Ez az aljzat a GPIO-tüskék melletti aljzatsorban balról a második. Hagyd a talajnedvesség-érzékelőt a **A0** aljzathoz csatlakoztatva.
 
-![A Grove relé a D5 aljzathoz csatlakoztatva, és a talajnedvesség-érzékelő az A0 aljzathoz csatlakoztatva](../../../../../translated_images/hu/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
+![A D5 aljzathoz csatlakoztatott Grove relé és az A0 aljzathoz csatlakoztatott talajnedvesség-érzékelő](../../../../../translated_images/hu/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
 
-1. Helyezd a talajnedvesség-érzékelőt a talajba, ha az előző leckéből még nem tetted meg.
+1. Szúrd a talajnedvesség-érzékelőt a földbe, ha az előző lecke óta még nem tetted meg.
 
-## Programozd a relét
+## A relé programozása
 
-Most már programozhatod a Raspberry Pi-t, hogy használja a csatlakoztatott relét.
+Most már programozhatod a Raspberry Pi-t a csatlakoztatott relé használatára.
 
 ### Feladat
 
-Programozd az eszközt.
+Programozd be az eszközt.
 
 1. Kapcsold be a Pi-t, és várd meg, amíg elindul.
 
 1. Nyisd meg a `soil-moisture-sensor` projektet az előző leckéből a VS Code-ban, ha még nincs megnyitva. Ehhez a projekthez fogsz hozzáadni.
 
-1. Add hozzá a következő kódot az `app.py` fájlhoz a meglévő importok alá:
+1. Add hozzá a következő kódot a `app.py` fájlhoz, a meglévő importálások alá:
 
     ```python
     from grove.grove_relay import GroveRelay
     ```
 
-    Ez az utasítás importálja a `GroveRelay`-t a Grove Python könyvtárakból, hogy kapcsolatba léphess a Grove relével.
+    Ez az utasítás importálja a `GroveRelay` elemet a Grove Python-könyvtárakból, hogy kapcsolatba léphessen a Grove relével.
 
-1. Add hozzá a következő kódot az `ADC` osztály deklarációja alá, hogy létrehozz egy `GroveRelay` példányt:
+1. Add hozzá a következő kódot a `ADC` osztály deklarációja alá egy `GroveRelay` példány létrehozásához:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Ez létrehoz egy relét a **D5** csatlakozón, amelyhez a relét csatlakoztattad.
+    Ez a kód egy relét hoz létre a következő érintkező használatával: **D5**, amely az a digitális érintkező, amelyhez a relét csatlakoztattad.
 
-1. Hogy teszteld, működik-e a relé, add hozzá a következőt a `while True:` ciklushoz:
+1. A relé működésének teszteléséhez add hozzá a következő kódot a `while True:` ciklushoz:
 
     ```python
     relay.on()
@@ -64,21 +64,21 @@ Programozd az eszközt.
     relay.off()
     ```
 
-    A kód bekapcsolja a relét, vár 0,5 másodpercet, majd kikapcsolja a relét.
+    A kód bekapcsolja a relét, vár 0,5 másodpercet, majd kikapcsolja.
 
-1. Futtasd a Python alkalmazást. A relé 10 másodpercenként be- és kikapcsol, fél másodperces késleltetéssel a bekapcsolás és kikapcsolás között. Hallani fogod, ahogy a relé bekapcsol, majd kikapcsol. A Grove panelen egy LED világít, amikor a relé be van kapcsolva, majd kialszik, amikor kikapcsol.
+1. Futtasd a Python-alkalmazást. A relé 10 másodpercenként be- és kikapcsol, a be- és kikapcsolás között fél másodperces szünettel. Hallani fogod, ahogy a relé bekapcsol, majd kikapcsol. A Grove kártyán lévő LED világít, amikor a relé be van kapcsolva, majd kialszik, amikor a relé kikapcsol.
 
     ![A relé be- és kikapcsolása](../../../../../images/relay-turn-on-off.gif)
 
-## A relé vezérlése a talajnedvesség alapján
+## A relé vezérlése a talaj nedvessége alapján
 
-Most, hogy a relé működik, vezérelheted a talajnedvesség-érzékelő olvasásai alapján.
+Most, hogy a relé működik, a talajnedvesség-értékek alapján vezérelheted.
 
 ### Feladat
 
 Vezéreld a relét.
 
-1. Töröld a relé tesztelésére hozzáadott 3 sor kódot. Helyettesítsd őket a következő kóddal:
+1. Töröld a relé teszteléséhez hozzáadott 3 kódsort. Cseréld le őket a következő kódra:
 
     ```python
     if soil_moisture > 450:
@@ -89,11 +89,11 @@ Vezéreld a relét.
         relay.off()
     ```
 
-    Ez a kód ellenőrzi a talajnedvesség-érzékelő által mért talajnedvesség szintjét. Ha az érték 450 fölött van, bekapcsolja a relét, és kikapcsolja, amikor az 450 alá csökken.
+    Ez a kód lekéri a talajnedvesség-érzékelő által mért nedvességszintet. Ha az érték meghaladja a 450-et, bekapcsolja a relét, majd kikapcsolja, amikor az érték 450 alá csökken.
 
-    > 💁 Ne feledd, hogy a kapacitív talajnedvesség-érzékelő olvasásai szerint minél alacsonyabb a talajnedvesség szintje, annál nedvesebb a talaj, és fordítva.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Futtasd a Python alkalmazást. Látni fogod, hogy a relé be- vagy kikapcsol a talajnedvesség szintjétől függően. Próbáld ki száraz talajban, majd adj hozzá vizet.
+1. Futtasd a Python-alkalmazást. A talaj nedvességszintjétől függően a relé be- vagy kikapcsol. Próbáld ki száraz talajban, majd adj hozzá vizet.
 
     ```output
     Soil Moisture: 638
@@ -104,11 +104,13 @@ Vezéreld a relét.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) mappában.
+> 💁 Ezt a kódot a [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) mappában találod.
 
-😀 Sikeresen elkészítetted a talajnedvesség-érzékelőt vezérlő relé programot!
+😀 Sikeresen elkészítetted a talajnedvesség-érzékelővel vezérelt reléprogramot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

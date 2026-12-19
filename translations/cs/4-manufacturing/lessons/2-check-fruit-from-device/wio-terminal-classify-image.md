@@ -1,20 +1,20 @@
-# Klasifikace obrázku - Wio Terminal
+# Klasifikace obrázku – Wio Terminal
 
-V této části lekce pošlete obrázek zachycený kamerou do služby Custom Vision, aby byl klasifikován.
+V této části lekce odešlete obrázek pořízený kamerou do služby Custom Vision, která jej klasifikuje.
 
 ## Klasifikace obrázku
 
-Služba Custom Vision má REST API, které můžete volat z Wio Terminalu pro klasifikaci obrázků. Toto REST API je přístupné přes HTTPS připojení - zabezpečené HTTP připojení.
+Služba Custom Vision má REST API, které můžete volat z Wio Terminalu a klasifikovat pomocí něj obrázky. K tomuto REST API se přistupuje prostřednictvím připojení HTTPS – zabezpečeného připojení HTTP.
 
-Při komunikaci s HTTPS endpointy musí klientský kód požádat server, ke kterému se připojuje, o veřejný certifikát a použít jej k šifrování odesílaného provozu. Váš webový prohlížeč to dělá automaticky, ale mikrokontroléry ne. Certifikát budete muset získat ručně a použít jej k vytvoření zabezpečeného připojení k REST API. Tyto certifikáty se nemění, takže jakmile máte certifikát, můžete jej pevně zakódovat do své aplikace.
+Při komunikaci s koncovými body HTTPS musí klientský kód požádat server, ke kterému se připojuje, o certifikát veřejného klíče a použít jej k šifrování odesílaného provozu. Váš webový prohlížeč to provádí automaticky, mikrokontroléry však ne. Tento certifikát si budete muset vyžádat ručně a použít jej k vytvoření zabezpečeného připojení k REST API. Tyto certifikáty se nemění, takže jakmile certifikát získáte, můžete jej pevně zakódovat do aplikace.
 
-Certifikáty obsahují veřejné klíče a není nutné je uchovávat v tajnosti. Můžete je použít ve svém zdrojovém kódu a sdílet je veřejně na místech, jako je GitHub.
+Tyto certifikáty obsahují veřejné klíče a není nutné je uchovávat v tajnosti. Můžete je použít ve zdrojovém kódu a sdílet je veřejně, například na GitHubu.
 
-### Úkol - nastavení SSL klienta
+### Úkol – nastavení klienta SSL
 
-1. Otevřete projekt aplikace `fruit-quality-detector`, pokud již není otevřený.
+1. Otevřete `fruit-quality-detector` projekt app, pokud už není otevřený.
 
-1. Otevřete hlavičkový soubor `config.h` a přidejte následující:
+1. Otevřete `config.h` soubor hlavičky a přidejte následující:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ Certifikáty obsahují veřejné klíče a není nutné je uchovávat v tajnosti
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Toto je *Microsoft Azure DigiCert Global Root G2 certifikát* - jeden z certifikátů používaných mnoha službami Azure po celém světě.
+    Jde o certifikát *Microsoft Azure DigiCert Global Root G2* – je to jeden z certifikátů, které používá mnoho služeb Azure po celém světě.
 
-    > 💁 Abyste viděli, že toto je certifikát, který je třeba použít, spusťte následující příkaz na macOS nebo Linuxu. Pokud používáte Windows, můžete tento příkaz spustit pomocí [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Výstup zobrazí certifikát DigiCert Global Root G2.
+    > Ve výstupu bude uveden certifikát DigiCert Global Root G2.
 
-1. Otevřete `main.cpp` a přidejte následující direktivu pro zahrnutí:
+1. Otevřete `main.cpp` a přidejte následující direktivu include:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Pod direktivami pro zahrnutí deklarujte instanci `WifiClientSecure`:
+1. Pod direktivami include deklarujte instanci třídy `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Tato třída obsahuje kód pro komunikaci s webovými endpointy přes HTTPS.
+    Tato třída obsahuje kód pro komunikaci s webovými koncovými body prostřednictvím HTTPS.
 
-1. V metodě `connectWiFi` nastavte `WifiClientSecure`, aby používal certifikát DigiCert Global Root G2:
+1. V metodě `connectWiFi` nastavte WiFiClientSecure tak, aby používal certifikát DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Úkol - klasifikace obrázku
+### Úkol – klasifikace obrázku
 
-1. Přidejte následující jako další řádek do seznamu `lib_deps` v souboru `platformio.ini`:
+1. Přidejte následující řádek jako další položku do `lib_deps` seznamu v souboru `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Tím se importuje [ArduinoJson](https://arduinojson.org), knihovna JSON pro Arduino, která bude použita k dekódování JSON odpovědi z REST API.
+    Tím se importuje knihovna [ArduinoJson](https://arduinojson.org), knihovna Arduino pro práci s JSON, která se použije k dekódování odpovědi JSON z REST API.
 
-1. V `config.h` přidejte konstanty pro URL predikce a klíč ze služby Custom Vision:
+1. V souboru `config.h`přidejte konstanty pro adresu URL predikce a klíč ze služby Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Nahraďte `<PREDICTION_URL>` URL predikce ze služby Custom Vision. Nahraďte `<PREDICTION_KEY>` klíčem predikce.
+    Nahraďte `<PREDICTION_URL>` adresou URL predikce ze služby Custom Vision. Nahraďte `<PREDICTION_KEY>` klíčem predikce.
 
-1. V `main.cpp` přidejte direktivu pro zahrnutí knihovny ArduinoJson:
+1. V souboru `main.cpp`přidejte direktivu include pro knihovnu ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Přidejte následující funkci do `main.cpp`, nad funkci `buttonPressed`.
+1. Přidejte do souboru `main.cpp`následující funkci, před funkci `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Certifikáty obsahují veřejné klíče a není nutné je uchovávat v tajnosti
     }
     ```
 
-    Tento kód začíná deklarací `HTTPClient` - třídy, která obsahuje metody pro interakci s REST API. Poté připojí klienta k URL predikce pomocí instance `WiFiClientSecure`, která byla nastavena s veřejným klíčem Azure.
+    Tento kód začíná deklarací třídy `HTTPClient` – třídy obsahující metody pro práci s REST API. Poté připojí klienta k adrese URL predikce pomocí instance `WiFiClientSecure` nastavené s veřejným klíčem Azure.
 
-    Jakmile je připojen, odešle hlavičky - informace o nadcházejícím požadavku, který bude proveden proti REST API. Hlavička `Content-Type` označuje, že API volání odešle surová binární data, hlavička `Prediction-Key` předává klíč predikce ze služby Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Poté je na HTTP klienta odeslán požadavek POST, který nahrává pole bajtů. Toto pole bude obsahovat JPEG obrázek zachycený kamerou, když je tato funkce volána.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 Požadavky POST jsou určeny pro odesílání dat a získání odpovědi. Existují i jiné typy požadavků, jako například GET požadavky, které získávají data. GET požadavky používá váš webový prohlížeč k načítání webových stránek.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Požadavek POST vrátí stavový kód odpovědi. Tyto kódy jsou dobře definované hodnoty, přičemž 200 znamená **OK** - požadavek POST byl úspěšný.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Všechny stavové kódy odpovědí najdete na [stránce seznamu HTTP stavových kódů na Wikipedii](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Pokud je vrácena hodnota 200, výsledek je přečten z HTTP klienta. Jedná se o textovou odpověď z REST API s výsledky predikce jako JSON dokument. JSON má následující formát:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Certifikáty obsahují veřejné klíče a není nutné je uchovávat v tajnosti
     }
     ```
 
-    Důležitou částí je pole `predictions`. Obsahuje predikce, přičemž každý záznam obsahuje název tagu a pravděpodobnost. Pravděpodobnosti jsou vráceny jako desetinná čísla od 0 do 1, přičemž 0 znamená 0% šanci na shodu s tagem a 1 znamená 100% šanci.
+    Důležitou částí je zde pole `predictions` . Obsahuje predikce, přičemž každý záznam odpovídá jedné značce a obsahuje její název a pravděpodobnost. Vrácené pravděpodobnosti jsou čísla s plovoucí desetinnou čárkou od 0 do 1, kde 0 znamená 0% pravděpodobnost shody se značkou a 1 znamená 100% pravděpodobnost.
 
-    > 💁 Klasifikátory obrázků vrátí procenta pro všechny tagy, které byly použity. Každý tag bude mít pravděpodobnost, že obrázek odpovídá danému tagu.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Tento JSON je dekódován a pravděpodobnosti pro každý tag jsou odeslány do sériového monitoru.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Ve funkci `buttonPressed` buď nahraďte kód, který ukládá na SD kartu, voláním `classifyImage`, nebo jej přidejte po zápisu obrázku, ale **před** odstraněním bufferu:
+1. Ve funkci `buttonPressed` nahraďte kód, který ukládá data na kartu SD, voláním funkce `classifyImage`, případně ji přidejte za zápis obrázku, ale **před** odstraněním vyrovnávací paměti:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Pokud nahradíte kód, který ukládá na SD kartu, můžete svůj kód vyčistit odstraněním funkcí `setupSDCard` a `saveToSDCard`.
+    > 💁 Pokud nahradíte kód, který ukládá data na kartu SD, můžete kód zjednodušit a odstranit funkce `setupSDCard` a `saveToSDCard` .
 
-1. Nahrajte a spusťte svůj kód. Namířte kameru na nějaké ovoce a stiskněte tlačítko C. Výstup uvidíte v sériovém monitoru:
+1. Nahrajte a spusťte kód. Namiřte kameru na nějaké ovoce a stiskněte tlačítko C. Výstup uvidíte v sériovém monitoru:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Certifikáty obsahují veřejné klíče a není nutné je uchovávat v tajnosti
     unripe: 43.16%
     ```
 
-    Budete schopni vidět obrázek, který byl pořízen, a tyto hodnoty na záložce **Predictions** ve službě Custom Vision.
+    Pořízený obrázek a tyto hodnoty uvidíte na kartě **Predictions** ve službě Custom Vision.
 
-    ![Banán v Custom Vision předpovězený jako zralý na 56.8% a nezralý na 43.1%](../../../../../translated_images/cs/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/cs/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Tento kód najdete ve složce [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Váš program pro klasifikaci kvality ovoce byl úspěšný!
+😀 Váš program pro klasifikaci kvality ovoce funguje správně!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

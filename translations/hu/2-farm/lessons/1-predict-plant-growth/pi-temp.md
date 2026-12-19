@@ -1,44 +1,44 @@
-# Hőmérséklet mérése - Raspberry Pi
+# Hőmérséklet mérése – Raspberry Pi
 
-A lecke ezen részében egy hőmérséklet-érzékelőt fogsz hozzáadni a Raspberry Pi-hoz.
+A lecke ezen részében hőmérséklet-érzékelőt csatlakoztatsz a Raspberry Pihez.
 
 ## Hardver
 
-Az érzékelő, amit használni fogsz, egy [DHT11 páratartalom- és hőmérséklet-érzékelő](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), amely két érzékelőt kombinál egy csomagban. Ez egy meglehetősen népszerű érzékelő, és számos kereskedelmi forgalomban kapható változata létezik, amelyek hőmérsékletet, páratartalmat és néha légnyomást is mérnek. A hőmérséklet-érzékelő komponens egy negatív hőmérsékleti együtthatójú (NTC) termisztor, amelynek ellenállása csökken, ahogy a hőmérséklet növekszik.
+A használandó érzékelő egy [DHT11 páratartalom- és hőmérséklet-érzékelő](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), amely két érzékelőt egyesít egyetlen csomagban. Ez meglehetősen népszerű megoldás; számos kereskedelmi forgalomban kapható érzékelő egyesíti a hőmérséklet, a páratartalom, esetenként pedig a légköri nyomás mérését. A hőmérséklet-érzékelő egy negatív hőmérsékleti együtthatójú (NTC) termisztor, vagyis olyan termisztor, amelynek ellenállása a hőmérséklet emelkedésével csökken.
 
-Ez egy digitális érzékelő, így rendelkezik egy beépített ADC-vel, amely digitális jelet hoz létre a hőmérséklet- és páratartalom-adatokkal, amelyeket a mikrokontroller olvasni tud.
+Ez digitális érzékelő, ezért beépített ADC-vel rendelkezik, amely a hőmérséklet- és páratartalom-adatokat tartalmazó digitális jelet állít elő, amelyet a mikrokontroller le tud olvasni.
 
-### Csatlakoztasd a hőmérséklet-érzékelőt
+### A hőmérséklet-érzékelő csatlakoztatása
 
-A Grove hőmérséklet-érzékelő csatlakoztatható a Raspberry Pi-hoz.
+A Grove hőmérséklet-érzékelő csatlakoztatható a Raspberry Pihez.
 
 #### Feladat
 
-Csatlakoztasd a hőmérséklet-érzékelőt.
+Csatlakoztasd a hőmérséklet-érzékelőt
 
 ![Egy Grove hőmérséklet-érzékelő](../../../../../translated_images/hu/grove-dht11.07f8eafceee17004.webp)
 
-1. Illeszd be a Grove kábel egyik végét a páratartalom- és hőmérséklet-érzékelő aljzatába. Csak egyféleképpen illeszkedik.
+1. Dugd be a Grove-kábel egyik végét a páratartalom- és hőmérséklet-érzékelő aljzatába. Csak egyféleképpen illeszthető be.
 
-1. Kapcsold ki a Raspberry Pi-t, majd csatlakoztasd a Grove kábel másik végét a Grove Base hat-on található **D5** jelzésű digitális aljzathoz, amely a Pi-hoz van csatlakoztatva. Ez az aljzat a második balról, a GPIO tüskék melletti aljzatsoron.
+1. Kikapcsolt Raspberry Pi mellett csatlakoztasd a Grove-kábel másik végét a digitális aljzatba, amelynek jelölése **D5** és a Pihez csatlakoztatott Grove Base haton található. Ez az aljzat a balról második, a GPIO-tüskék melletti aljzatsorban.
 
 ![A Grove hőmérséklet-érzékelő az A0 aljzathoz csatlakoztatva](../../../../../translated_images/hu/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Programozd a hőmérséklet-érzékelőt
+## A hőmérséklet-érzékelő programozása
 
-Most már programozhatod az eszközt, hogy használja a csatlakoztatott hőmérséklet-érzékelőt.
+Most már beprogramozhatod az eszközt a csatlakoztatott hőmérséklet-érzékelő használatára.
 
 ### Feladat
 
-Programozd az eszközt.
+Programozd be az eszközt.
 
-1. Kapcsold be a Pi-t, és várd meg, amíg elindul.
+1. Kapcsold be a Pi-t, és várd meg, amíg elindul
 
-1. Indítsd el a VS Code-ot, akár közvetlenül a Pi-n, akár a Remote SSH bővítményen keresztül csatlakozva.
+1. Indítsd el a VS Code-ot közvetlenül a Pi-n, vagy csatlakozz a Remote SSH bővítményen keresztül.
 
-    > ⚠️ Ha szükséges, hivatkozhatsz [az 1. leckében található beállítási és indítási útmutatóra](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Szükség esetén lásd [az 1. leckében található útmutatót a VS Code beállításához és elindításához](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. A terminálból hozz létre egy új mappát a `pi` felhasználó otthoni könyvtárában `temperature-sensor` néven. Hozz létre egy fájlt ebben a mappában `app.py` néven:
+1. A terminálból hozz létre egy új mappát a `pi` felhasználó saját könyvtárában, ezen a néven `temperature-sensor`. Hozz létre ebben a mappában egy fájlt a következő néven `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Programozd az eszközt.
     touch app.py
     ```
 
-1. Nyisd meg ezt a mappát a VS Code-ban.
+1. Nyisd meg ezt a mappát a VS Code-ban
 
-1. A hőmérséklet- és páratartalom-érzékelő használatához egy további Pip csomagot kell telepíteni. A VS Code termináljából futtasd az alábbi parancsot, hogy telepítsd ezt a Pip csomagot a Pi-ra:
+1. A hőmérséklet- és páratartalom-érzékelő használatához egy további Pip-csomagot kell telepíteni. A VS Code termináljából futtasd a következő parancsot a Pip-csomag Pi-re telepítéséhez:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Add hozzá a következő kódot az `app.py` fájlhoz a szükséges könyvtárak importálásához:
+1. Add hozzá a következő kódot a `app.py` fájlhoz a szükséges könyvtárak importálásához:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    A `from seeed_dht import DHT` utasítás importálja a `DHT` érzékelő osztályt, amely lehetővé teszi a Grove hőmérséklet-érzékelővel való interakciót a `seeed_dht` modulból.
+    Az `from seeed_dht import DHT` utasítás importálja a `DHT` érzékelőosztályt a Grove hőmérséklet-érzékelő kezeléséhez a `seeed_dht` modulból.
 
-1. Add hozzá a következő kódot az előző kód után, hogy létrehozz egy példányt az érzékelőt kezelő osztályból:
+1. A fenti kód után add hozzá a következő kódot az osztály egy példányának létrehozásához, amely kezeli a hőmérséklet-érzékelőt:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Ez létrehoz egy példányt a `DHT` osztályból, amely a **D**igitális **H**umidity és **T**emperature érzékelőt kezeli. Az első paraméter megadja, hogy a használt érzékelő a *DHT11* típusú - a használt könyvtár más változatokat is támogat. A második paraméter megadja, hogy az érzékelő a Grove base hat `D5` digitális portjához van csatlakoztatva.
+    Ez létrehoz egy példányt a `DHT` osztályból, amely a **Digit**ális **P**áratartalom és **Hő**mérséklet-érzékelőt kezeli. Az első paraméter azt adja meg a kódnak, hogy a használt érzékelő a *DHT11* érzékelő – a használt könyvtár az érzékelő más változatait is támogatja. A második paraméter azt adja meg a kódnak, hogy az érzékelő a Grove Base hat digitális portjára csatlakozik: `D5` -ra.
 
-    > ✅ Ne feledd, minden aljzatnak egyedi tűszáma van. A 0, 2, 4 és 6 tűk analóg tűk, az 5, 16, 18, 22, 24 és 26 tűk digitális tűk.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Adj hozzá egy végtelen ciklust az előző kód után, hogy lekérdezd a hőmérséklet-érzékelő értékét, és kiírd a konzolra:
+1. A fenti kód után adj hozzá egy végtelen ciklust, amely lekéri a hőmérséklet-érzékelő értékét, és kiírja a konzolra:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Programozd az eszközt.
         print(f'Temperature {temp}°C')
     ```
 
-    A `sensor.read()` hívás egy páratartalom- és hőmérsékletértékeket tartalmazó tuple-t ad vissza. Csak a hőmérsékletértékre van szükséged, így a páratartalom figyelmen kívül marad. A hőmérsékletérték ezután kiírásra kerül a konzolra.
+    A `sensor.read()` hívás egy páratartalomból és hőmérsékletből álló tuple-t ad vissza. Csak a hőmérséklet értékére van szükséged, ezért a páratartalom értékét figyelmen kívül hagyjuk. Ezután a hőmérséklet értéke kiíródik a konzolra.
 
-1. Adj hozzá egy rövid, tíz másodperces várakozást a ciklus végén, mivel a hőmérsékleti szinteket nem szükséges folyamatosan ellenőrizni. A várakozás csökkenti az eszköz energiafogyasztását.
+1. A `loop` végére tegyél egy rövid, tíz másodperces várakozást, mivel nem szükséges folyamatosan ellenőrizni a hőmérsékletet. A várakozás csökkenti az eszköz energiafogyasztását.
 
     ```python
     time.sleep(10)
     ```
 
-1. A VS Code termináljából futtasd az alábbi parancsot a Python alkalmazásod futtatásához:
+1. A Python-alkalmazás futtatásához futtasd a következőt a VS Code termináljából:
 
     ```sh
     python3 app.py
     ```
 
-    A konzolon hőmérsékleti értékeket kell látnod. Használj valamit az érzékelő felmelegítésére, például nyomd rá az ujjad, vagy használj egy ventilátort, hogy lásd az értékek változását:
+    A konzolban meg kell jelenniük a hőmérsékleti értékeknek. Melegítsd fel valamivel az érzékelőt – például nyomd rá a hüvelykujjad, vagy használj ventilátort –, és figyeld meg, hogyan változnak az értékek:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,11 +106,13 @@ Programozd az eszközt.
     Temperature 32°C
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) mappában.
+> 💁 Ezt a kódot a következő mappában találod: [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) mappa.
 
-😀 A hőmérséklet-érzékelő programod sikeresen működik!
+😀 Sikeresen elkészítetted a hőmérséklet-érzékelő programját!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

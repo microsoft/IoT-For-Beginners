@@ -1,60 +1,60 @@
 # Porozumění jazyku
 
-![Přehled lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-22.6148ea28500d9e00.webp)
+![Přehled lekce ve formě sketchnotu](../../../../../translated_images/cs/lesson-22.6148ea28500d9e00.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnot vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte větší verzi.
 
-## Kvíz před přednáškou
+## Kvíz před lekcí
 
-[Kvíz před přednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Kvíz před lekcí](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Úvod
 
-V minulé lekci jste převáděli řeč na text. Aby bylo možné tento výstup použít k naprogramování chytrého časovače, váš kód bude muset pochopit, co bylo řečeno. Můžete předpokládat, že uživatel vysloví pevnou frázi, například „Nastav časovač na 3 minuty“, a tuto frázi analyzovat, abyste zjistili, jak dlouho má časovač běžet. To však není příliš uživatelsky přívětivé. Pokud by uživatel řekl „Nastav časovač na 3 minuty“, vy nebo já bychom pochopili, co tím myslí, ale váš kód by to nepochopil, protože by očekával pevnou frázi.
+V minulé lekci jste převedli řeč na text. Aby bylo možné tento text použít k naprogramování chytrého časovače, váš kód bude muset rozumět tomu, co bylo řečeno. Mohli byste předpokládat, že uživatel vysloví pevně danou frázi, například „Nastav časovač na 3 minuty“, a tuto frázi zpracovat, abyste zjistili, na jak dlouho má být časovač nastaven. To ale není příliš uživatelsky přívětivé. Kdyby uživatel řekl „Nastav časovač na 3 minuty“, vy nebo já bychom pochopili, co tím myslí, ale váš kód ne. Očekával by totiž pevně danou frázi.
 
-Tady přichází na řadu porozumění jazyku, které využívá AI modely k interpretaci textu a vrácení potřebných detailů. Například dokáže pochopit jak „Nastav časovač na 3 minuty“, tak „Nastav časovač na 3 minuty“ a rozpoznat, že je potřeba nastavit časovač na 3 minuty.
+Právě zde přichází na řadu porozumění jazyku: pomocí modelů umělé inteligence interpretuje text a vrací potřebné informace. Dokáže například porozumět tomu, že jak „Nastav časovač na 3 minuty“, tak „Nastav časovač na 3 minuty“ znamenají, že je potřeba nastavit časovač na 3 minuty.
 
-V této lekci se naučíte o modelech pro porozumění jazyku, jak je vytvořit, trénovat a používat ve svém kódu.
+V této lekci se seznámíte s modely pro porozumění jazyku, naučíte se je vytvářet, trénovat a používat ve svém kódu.
 
-V této lekci se zaměříme na:
+V této lekci probereme:
 
-* [Porozumění jazyku](../../../../../6-consumer/lessons/2-language-understanding)
-* [Vytvoření modelu pro porozumění jazyku](../../../../../6-consumer/lessons/2-language-understanding)
-* [Záměry a entity](../../../../../6-consumer/lessons/2-language-understanding)
-* [Použití modelu pro porozumění jazyku](../../../../../6-consumer/lessons/2-language-understanding)
+* [Porozumění jazyku](#language-understanding)
+* [Vytvoření modelu pro porozumění jazyku](#create-a-language-understanding-model)
+* [Záměry a entity](#intents-and-entities)
+* [Použití modelu pro porozumění jazyku](#use-the-language-understanding-model)
 
 ## Porozumění jazyku
 
-Lidé používají jazyk ke komunikaci stovky tisíc let. Komunikujeme slovy, zvuky nebo činy a rozumíme tomu, co je řečeno – nejen významu slov, zvuků nebo činů, ale také jejich kontextu. Rozumíme upřímnosti a sarkasmu, což umožňuje, aby stejná slova znamenala různé věci v závislosti na tónu hlasu.
+Lidé používají jazyk ke komunikaci už stovky tisíc let. Komunikujeme slovy, zvuky nebo gesty a rozumíme tomu, co bylo řečeno – nejen významu slov, zvuků nebo gest, ale také jejich kontextu. Rozpoznáme upřímnost i sarkasmus, takže stejná slova mohou v závislosti na tónu hlasu znamenat různé věci.
 
-✅ Zamyslete se nad některými nedávnými konverzacemi, které jste vedli. Kolik z těchto rozhovorů by bylo pro počítač obtížné pochopit, protože by potřeboval kontext?
+✅ Zamyslete se nad některými rozhovory, které jste v poslední době vedli. Kterým jejich částem by počítač těžko porozuměl, protože potřebují kontext?
 
-Porozumění jazyku, také nazývané porozumění přirozenému jazyku, je součástí oblasti umělé inteligence zvané zpracování přirozeného jazyka (NLP) a zabývá se čtením a porozuměním textu, snahou pochopit detaily slov nebo vět. Pokud používáte hlasového asistenta, jako je Alexa nebo Siri, už jste využili služby pro porozumění jazyku. Tyto služby jsou v pozadí a převádějí například „Alexo, přehraj nejnovější album od Taylor Swift“ na mou dceru tančící v obýváku na své oblíbené písničky.
+Porozumění jazyku, nazývané také porozumění přirozenému jazyku, je součástí oboru umělé inteligence zvaného zpracování přirozeného jazyka (neboli NLP), které se zabývá porozuměním textu a snahou pochopit podrobnosti ve slovech nebo větách. Pokud používáte hlasového asistenta, například Alexu nebo Siri, už jste služby pro porozumění jazyku použili. Jde o služby umělé inteligence pracující na pozadí, které převádějí pokyn „Alexo, přehraj nejnovější album od Taylor Swift“ na tančící dceru v obývacím pokoji, která si užívá své oblíbené písničky.
 
-> 💁 Počítače, navzdory všem svým pokrokům, mají stále daleko k tomu, aby skutečně rozuměly textu. Když mluvíme o porozumění jazyku u počítačů, nemáme na mysli nic, co by se blížilo lidské komunikaci. Mluvíme o schopnosti vzít slova a extrahovat klíčové detaily.
+> 💁 Počítače mají i přes veškerý pokrok stále před sebou dlouhou cestu, než budou skutečně rozumět textu. Když mluvíme o porozumění jazyku počítači, nemáme na mysli nic, co by se byť jen blížilo pokročilosti lidské komunikace. Máme na mysli extrakci klíčových informací z několika slov.
 
-Jako lidé rozumíme jazyku, aniž bychom o tom museli přemýšlet. Pokud bych požádal jiného člověka, aby „přehrál nejnovější album od Taylor Swift“, instinktivně by věděl, co mám na mysli. Pro počítač je to však složitější. Musel by vzít slova, která byla převedena z řeči na text, a zjistit následující informace:
+Jako lidé rozumíme jazyku, aniž bychom o tom museli přemýšlet. Kdybych požádal jiného člověka, aby „přehrál nejnovější album od Taylor Swift“, instinktivně by věděl, co tím myslím. Pro počítač je to těžší. Musel by vzít slova převedená z řeči na text a zjistit z nich následující informace:
 
-* Je potřeba přehrát hudbu
-* Hudba je od umělce Taylor Swift
-* Konkrétní hudba je celé album s více skladbami v pořadí
-* Taylor Swift má mnoho alb, takže je potřeba je seřadit chronologicky a vybrat to nejnovější
+* Je třeba přehrát hudbu
+* Hudbu vytvořila umělkyně Taylor Swift
+* Jde o celé album tvořené několika skladbami v určitém pořadí
+* Taylor Swift má mnoho alb, takže je třeba je seřadit chronologicky a vybrat to, které vyšlo nejnověji
 
-✅ Zamyslete se nad dalšími větami, které jste řekli při zadávání požadavků, například při objednávání kávy nebo žádosti o podání něčeho od člena rodiny. Zkuste je rozdělit na informace, které by počítač musel extrahovat, aby větě porozuměl.
+✅ Vzpomeňte si na další věty, které jste řekli při zadávání požadavků, například při objednávání kávy nebo při prosbě, aby vám někdo z rodiny něco podal. Zkuste je rozdělit na informace, které by počítač musel získat, aby větě porozuměl.
 
-Modely pro porozumění jazyku jsou AI modely, které jsou trénovány na extrakci určitých detailů z jazyka a poté jsou trénovány pro specifické úkoly pomocí transferového učení, podobně jako jste trénovali model Custom Vision s malou sadou obrázků. Můžete vzít model a poté ho trénovat pomocí textu, kterému chcete, aby rozuměl.
+Modely pro porozumění jazyku jsou modely umělé inteligence natrénované k extrakci určitých informací z jazyka. Poté se pomocí transferového učení trénují pro konkrétní úlohy, podobně jako jste natrénovali model Custom Vision pomocí malé sady obrázků. Můžete vzít model a natrénovat ho na textu, kterému chcete, aby rozuměl.
 
 ## Vytvoření modelu pro porozumění jazyku
 
 ![Logo LUIS](../../../../../translated_images/cs/luis-logo.5cb4f3e88c020ee6.webp)
 
-Modely pro porozumění jazyku můžete vytvářet pomocí LUIS, služby pro porozumění jazyku od Microsoftu, která je součástí Cognitive Services.
+Modely pro porozumění jazyku můžete vytvořit pomocí služby LUIS od společnosti Microsoft, která je součástí Cognitive Services.
 
-### Úkol – vytvoření autorizačního prostředku
+### Úkol – vytvoření prostředku pro tvorbu
 
-Pro použití LUIS musíte vytvořit autorizační prostředek.
+Abyste mohli používat LUIS, musíte vytvořit prostředek pro tvorbu.
 
-1. Použijte následující příkaz k vytvoření autorizačního prostředku ve vaší skupině prostředků `smart-timer`:
+1. Pomocí následujícího příkazu vytvořte prostředek pro tvorbu ve své `smart-timer` skupině prostředků:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -67,134 +67,135 @@ Pro použití LUIS musíte vytvořit autorizační prostředek.
 
     Nahraďte `<location>` umístěním, které jste použili při vytváření skupiny prostředků.
 
-    > ⚠️ LUIS není dostupný ve všech regionech, takže pokud obdržíte následující chybu:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
     > ```
     >
-    > vyberte jiný region.
+    > vyberte jinou oblast.
 
-    Tím vytvoříte bezplatný autorizační prostředek LUIS.
+    This will create a free-tier LUIS authoring resource.
 
 ### Úkol – vytvoření aplikace pro porozumění jazyku
 
-1. Otevřete portál LUIS na [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) ve svém prohlížeči a přihlaste se pomocí stejného účtu, který používáte pro Azure.
+1. Otevřete portál LUIS na adrese [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) v prohlížeči a přihlaste se pomocí stejného účtu, který jste používali pro Azure.
 
-1. Postupujte podle pokynů v dialogovém okně a vyberte své předplatné Azure, poté vyberte prostředek `smart-timer-luis-authoring`, který jste právě vytvořili.
+1. Podle pokynů v dialogovém okně vyberte své předplatné Azure a potom vyberte `smart-timer-luis-authoring` prostředek, který jste právě vytvořili.
 
-1. Z nabídky *Conversation apps* vyberte tlačítko **New app** pro vytvoření nové aplikace. Pojmenujte novou aplikaci `smart-timer` a nastavte *Culture* na svůj jazyk.
+1. V seznamu *Konverzační aplikace* vyberte **Nová aplikace** a vytvořte novou aplikaci. Novou aplikaci pojmenujte `smart-timer`a jako *jazyk* nastavte svůj jazyk.
 
-    > 💁 Existuje pole pro predikční prostředek. Můžete vytvořit druhý prostředek pouze pro predikci, ale bezplatný autorizační prostředek umožňuje 1 000 predikcí měsíčně, což by mělo být pro vývoj dostatečné, takže toto pole můžete nechat prázdné.
+    > 💁 K dispozici je pole pro predikční prostředek. Můžete vytvořit druhý prostředek určený pouze pro predikce, ale bezplatný prostředek pro tvorbu umožňuje 1 000 predikcí měsíčně, což by mělo pro vývoj stačit, takže toto pole můžete nechat prázdné.
 
-1. Projděte si průvodce, který se zobrazí po vytvoření aplikace, abyste pochopili kroky potřebné k trénování modelu pro porozumění jazyku. Po přečtení průvodce jej zavřete.
+1. Prostudujte si příručku, která se zobrazí po vytvoření aplikace, abyste se seznámili s kroky potřebnými k natrénování modelu pro porozumění jazyku. Až skončíte, příručku zavřete.
 
 ## Záměry a entity
 
-Porozumění jazyku je založeno na *záměrech* a *entitách*. Záměry představují, co je úmyslem slov, například přehrání hudby, nastavení časovače nebo objednání jídla. Entity představují, na co se záměr vztahuje, například album, délka časovače nebo typ jídla. Každá věta, kterou model interpretuje, by měla mít alespoň jeden záměr a volitelně jednu nebo více entit.
+Porozumění jazyku je založeno na *záměrech* a *entitách*. Záměry vyjadřují, čeho se slova týkají, například přehrávání hudby, nastavení časovače nebo objednání jídla. Entity označují, k čemu se záměr vztahuje, například album, délku časovače nebo druh jídla. Každá věta interpretovaná modelem by měla mít alespoň jeden záměr a případně jednu nebo více entit.
 
 Několik příkladů:
 
-| Věta                                              | Záměr            | Entity                                    |
-| ------------------------------------------------- | ---------------- | ----------------------------------------- |
-| „Přehraj nejnovější album od Taylor Swift“        | *přehrát hudbu*  | *nejnovější album od Taylor Swift*        |
-| „Nastav časovač na 3 minuty“                      | *nastavit časovač* | *3 minuty*                               |
-| „Zruš můj časovač“                                | *zrušit časovač* | Žádné                                    |
-| „Objednej 3 velké pizzy s ananasem a caesar salát“| *objednat jídlo* | *3 velké pizzy s ananasem*, *caesar salát* |
+| Věta                                            | Záměr           | Entity                                   |
+| --------------------------------------------------- | ---------------- | ------------------------------------------ |
+| „Přehraj nejnovější album od Taylor Swift“             | *přehrát hudbu*     | *nejnovější album od Taylor Swift*         |
+| „Nastav časovač na 3 minuty“                              | *nastavit časovač*    | *3 minuty*                                |
+| „Zruš můj časovač“                                   | *zrušit časovač* | Žádné                                       |
+| „Objednej 3 velké pizzy s ananasem a salát Caesar“ | *objednat jídlo*     | *3 velké pizzy s ananasem*, *salát Caesar* |
 
-✅ U vět, které jste si dříve promysleli, jaký by byl záměr a jaké entity by v nich byly?
+✅ Jaký by byl záměr vět, na které jste mysleli před chvílí, a jaké entity by v nich byly?
 
-Pro trénování LUIS nejprve nastavíte entity. Ty mohou být pevně daným seznamem termínů nebo se mohou učit z textu. Například můžete poskytnout pevný seznam jídel dostupných na vašem menu s variantami (nebo synonymy) každého slova, například *lilek* a *baklažán* jako varianty *baklažánu*. LUIS také obsahuje předem připravené entity, které lze použít, například čísla a lokace.
+Při trénování LUIS nejprve nastavíte entity. Mohou to být pevně dané seznamy výrazů nebo se mohou naučit z textu. Můžete například zadat pevně daný seznam jídel z nabídky spolu s variantami (nebo synonymy) každého slova, například *lilek* a *baklažán* jako varianty výrazu *baklažán*. LUIS má také předdefinované entity, které lze použít, například čísla a místa.
 
-Pro nastavení časovače byste mohli mít jednu entitu využívající předem připravené entity pro čísla (čas) a druhou pro jednotky, jako jsou minuty a sekundy. Každá jednotka by měla více variant, aby pokryla jednotné i množné číslo – například minuta a minuty.
+Pro nastavení časovače můžete použít jednu entitu založenou na předdefinovaných entitách čísel pro čas a další pro jednotky, například minuty a sekundy. Každá jednotka může mít několik variant, které pokrývají jednotné i množné číslo – například minuta a minuty.
 
-Jakmile jsou entity definovány, vytvoříte záměry. Ty se model učí na základě příkladových vět, které poskytnete (tzv. *utterances*). Například pro záměr *nastavit časovač* byste mohli poskytnout následující věty:
+Po definování entit vytvoříte záměry. Model se je učí na základě ukázkových vět, které zadáte (známých jako výpovědi). Například pro záměr *nastavit časovač* můžete zadat následující věty:
 
-* `nastav časovač na 1 sekundu`
-* `nastav časovač na 1 minutu a 12 sekund`
-* `nastav časovač na 3 minuty`
-* `nastav časovač na 9 minut a 30 sekund`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-Poté LUISu označíte, které části těchto vět odpovídají entitám:
+Potom LUIS sdělíte, které části těchto vět odpovídají entitám:
 
 ![Věta „nastav časovač na 1 minutu a 12 sekund“ rozdělená na entity](../../../../../translated_images/cs/sentence-as-intent-entities.301401696f992259.webp)
 
-Věta `nastav časovač na 1 minutu a 12 sekund` má záměr `nastavit časovač`. Obsahuje také 2 entity, každou se 2 hodnotami:
+Věta `set a timer for 1 minute and 12 seconds` má záměr `set timer`. Obsahuje také 2 entity, z nichž každá má 2 hodnoty:
 
 |            | čas | jednotka   |
-| ---------- | ---: | ---------- |
-| 1 minuta   | 1    | minuta     |
-| 12 sekund  | 12   | sekunda    |
+| ---------- | ---: | ------ |
+| 1 minuta   | 1    | minuta |
+| 12 sekund | 12   | sekunda |
 
-Pro trénování kvalitního modelu potřebujete různé příkladové věty, které pokryjí mnoho různých způsobů, jak by někdo mohl požádat o totéž.
+Abyste natrénovali kvalitní model, potřebujete různé ukázkové věty, které pokryjí mnoho různých způsobů, jakými mohou lidé požádat o totéž.
 
-> 💁 Stejně jako u jakéhokoliv AI modelu platí, že čím více dat a čím přesnější data použijete pro trénování, tím lepší bude model.
+> 💁 Stejně jako u každého modelu umělé inteligence platí, že čím více dat použijete k trénování a čím jsou přesnější, tím lepší bude model.
 
-✅ Zamyslete se nad různými způsoby, jak byste mohli požádat o totéž a očekávali, že tomu člověk porozumí.
+✅ Zamyslete se nad různými způsoby, jakými můžete požádat o totéž a očekávat, že vám člověk porozumí.
 
-### Úkol – přidání entit do modelu pro porozumění jazyku
+### Úkol – přidání entit do modelů pro porozumění jazyku
 
-Pro časovač potřebujete přidat 2 entity – jednu pro jednotku času (minuty nebo sekundy) a jednu pro počet minut nebo sekund.
+Pro časovač je třeba přidat 2 entity – jednu pro časovou jednotku (minuty nebo sekundy)a druhou pro počet minut nebo sekund.
 
-Pokyny pro použití portálu LUIS najdete v [dokumentaci Quickstart: Build your app in LUIS portal na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+Pokyny k používání portálu LUIS najdete v dokumentaci [Rychlý start: Sestavení aplikace na portálu LUIS na webu Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. Na portálu LUIS vyberte kartu *Entities* a přidejte předem připravenou entitu *number* pomocí tlačítka **Add prebuilt entity**, poté vyberte *number* ze seznamu.
+1. Na portálu LUIS vyberte kartu *Entity* a přidejte předdefinovanou entitu *číslo* výběrem tlačítka **Přidat předdefinovanou entitu** a následným výběrem položky *číslo* ze seznamu.
 
-1. Vytvořte novou entitu pro jednotku času pomocí tlačítka **Create**. Pojmenujte entitu `time unit` a nastavte typ na *List*. Přidejte hodnoty `minute` a `second` do seznamu *Normalized values* a přidejte jednotné i množné formy do seznamu *synonyms*. Po přidání každého synonyma stiskněte `return`, aby se přidalo do seznamu.
+1. Pomocí tlačítka **Vytvořit** vytvořte novou entitu pro časovou jednotku. Pojmenujte ji `time unit` a nastavte její typ na *Seznam*. Přidejte hodnoty pro `minute` a `second` do seznamu *normalizovaných hodnot* a do seznamu *synonym* Po přidání každého synonyma stiskněte `return` a přidejte ho do seznamu.
 
     | Normalizovaná hodnota | Synonyma        |
-    | ---------------------- | --------------- |
-    | minuta                | minuta, minuty  |
-    | sekunda               | sekunda, sekundy|
+    | ---------------- | --------------- |
+    | minuta           | minuta, minuty |
+    | sekunda           | sekunda, sekundy |
 
-### Úkol – přidání záměrů do modelu pro porozumění jazyku
+### Úkol – přidání záměrů do modelů pro porozumění jazyku
 
-1. Na kartě *Intents* vyberte tlačítko **Create** pro vytvoření nového záměru. Pojmenujte tento záměr `set timer`.
+1. Na kartě *Záměry* vyberte tlačítko **Vytvořit** a vytvořte nový záměr. Pojmenujte tento záměr `set timer`.
 
-1. Do příkladů zadejte různé způsoby, jak nastavit časovač, a to jak s minutami, sekundami, tak kombinací minut a sekund. Příklady mohou být:
+1. V příkladech zadejte různé způsoby nastavení časovače pomocí minut, sekund i kombinace minut a sekund. Příklady mohou být:
 
-    * `nastav časovač na 1 sekundu`
-    * `nastav časovač na 4 minuty`
-    * `nastav časovač na čtyři minuty a šest sekund`
-    * `nastav časovač na 9 minut a 30 sekund`
-    * `nastav časovač na 1 minutu a 12 sekund`
-    * `nastav časovač na 3 minuty`
-    * `nastav časovač na 3 minuty a 1 sekundu`
-    * `nastav časovač na tři minuty a jednu sekundu`
-    * `nastav časovač na 1 minutu a 1 sekundu`
-    * `nastav časovač na 30 sekund`
-    * `nastav časovač na 1 sekundu`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Kombinujte čísla jako slova i číslice, aby se model naučil pracovat s oběma formami.
+    Střídejte číselné zápisy a čísla vyjádřená slovy, aby se model naučil pracovat s oběma variantami.
 
-1. Jakmile zadáte každý příklad, LUIS začne detekovat entity a podtrhne a označí ty, které najde.
+1. Při zadávání každého příkladu začne LUIS rozpoznávat entity a podtrhne a označí všechny, které najde.
 
-    ![Příklady s podtrženými čísly a jednotkami času detekovanými LUIS](../../../../../translated_images/cs/luis-intent-examples.25716580b2d2723c.webp)
+    ![Příklady s čísly a časovými jednotkami podtrženými službou LUIS](../../../../../translated_images/cs/luis-intent-examples.25716580b2d2723c.webp)
 
 ### Úkol – trénování a testování modelu
 
-1. Jakmile jsou entity a záměry nakonfigurovány, můžete model trénovat pomocí tlačítka **Train** v horním menu. Vyberte toto tlačítko a model by se měl během několika sekund natrénovat. Tlačítko bude během trénování šedé a po dokončení bude znovu aktivní.
+1. Po nastavení entit a záměrů můžete model natrénovat pomocí tlačítka **Trénovat** v horní nabídce. Klikněte na toto tlačítko a model by se měl natrénovat během několika sekund. Během trénování bude tlačítko zašedlé a po dokončení se znovu aktivuje.
 
-1. Vyberte tlačítko **Test** v horním menu pro testování modelu pro porozumění jazyku. Zadejte text, například `nastav časovač na 5 minut a 4 sekundy`, a stiskněte Enter. Věta se zobrazí v rámečku pod textovým polem, do kterého jste ji zadali, a pod tím bude *top intent*, tedy záměr, který byl detekován s nejvyšší pravděpodobností. Tento záměr by měl být `set timer`. Název záměru bude následován pravděpodobností, že detekovaný záměr je správný.
+1. V horní nabídce vyberte tlačítko **Testovat** a otestujte model pro porozumění jazyku. Zadejte text, například `set a timer for 5 minutes and 4 seconds` a stiskněte Enter. Věta se zobrazí v poli pod textovým polem, do kterého jste ji zadali, a pod ní bude uveden *hlavní záměr*, neboli záměr rozpoznaný s nejvyšší pravděpodobností. Měl by to být záměr `set timer`. Za názvem záměru bude uvedena pravděpodobnost, že rozpoznaný záměr je správný.
 
-1. Vyberte možnost **Inspect**, abyste viděli podrobný rozbor výsledků. Uvidíte záměr s nejvyšším skóre a jeho procentuální pravděpodobnost spolu se seznamy detekovaných entit.
+1. Výběrem možnosti **Zkontrolovat** zobrazíte podrobné výsledky. Uvidíte záměr s nejvyšším skóre a jeho procentuální pravděpodobnost spolu se seznamy rozpoznaných entit.
 
-1. Po dokončení testování zavřete panel *Test*.
+1. Po dokončení testování zavřete podokno *Testovat* .
 
 ### Úkol – publikování modelu
 
-Abyste mohli tento model používat z kódu, musíte jej publikovat. Při publikování z LUIS můžete publikovat buď do testovacího prostředí (staging), nebo do produkčního prostředí (production). Pro tuto lekci je testovací prostředí dostačující.
+Chcete-li tento model používat v kódu, musíte ho publikovat. Při publikování z LUIS můžete zvolit testovací prostředí pro ověřování nebo produkční prostředí pro plné nasazení. V této lekci postačí testovací prostředí.
 
-1. Na portálu LUIS vyberte tlačítko **Publish** v horním menu.
+1. Na portálu LUIS vyberte tlačítko **Publikovat** v horní nabídce.
 
-1. Ujistěte se, že je vybrána možnost *Staging slot*, a poté vyberte **Done**. Po publikování aplikace se zobrazí oznámení.
+1. Ujistěte se, že je vybraná možnost *testovací slot* a potom vyberte **Hotovo**. Po publikování aplikace se zobrazí oznámení.
 
-1. Můžete to otestovat pomocí curl. Pro sestavení příkazu curl potřebujete tři hodnoty – endpoint, ID aplikace (App ID) a API klíč. Tyto hodnoty najdete na kartě **MANAGE**, kterou můžete vybrat z horního menu.
+1. Můžete ji otestovat pomocí nástroje curl. K sestavení příkazu curl potřebujete tři hodnoty – koncový bod, ID aplikace (ID aplikace) a klíč rozhraní API. Tyto údaje jsou dostupné na kartě **SPRAVOVAT** kterou lze vybrat v horní nabídce.
 
-    1. Z části *Settings* zkopírujte App ID.
-1. V sekci *Azure Resources* vyberte *Authoring Resource* a zkopírujte *Primary Key* a *Endpoint URL*.
+    1. V části *Nastavení* zkopírujte ID aplikace.
 
-1. Spusťte následující příkaz curl ve svém příkazovém řádku nebo terminálu:
+    1. V části *Prostředky Azure* vyberte *Prostředek pro tvorbu*, a zkopírujte *Primární klíč* a *URL koncového bodu*
+
+1. V příkazovém řádku nebo terminálu spusťte následující příkaz curl:
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -206,15 +207,15 @@ Abyste mohli tento model používat z kódu, musíte jej publikovat. Při publik
           --data-urlencode "query=<sentence>"
     ```
 
-    Nahraďte `<endpoint url>` hodnotou Endpoint URL ze sekce *Azure Resources*.
+    Nahraďte `<endpoint url>` adresou URL koncového bodu z části *Prostředky Azure* . از
 
-    Nahraďte `<app id>` hodnotou App ID ze sekce *Settings*.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Nahraďte `<primary key>` hodnotou Primary Key ze sekce *Azure Resources*.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Nahraďte `<sentence>` větou, kterou chcete otestovat.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. Výstup tohoto volání bude JSON dokument, který obsahuje podrobnosti o dotazu, nejpravděpodobnější záměr a seznam entit rozdělených podle typu.
+1. Výstupem tohoto volání bude dokument JSON s podrobnostmi o dotazu, hlavním záměru a seznamem entit rozdělených podle typu.
 
     ```JSON
     {
@@ -247,35 +248,35 @@ Abyste mohli tento model používat z kódu, musíte jej publikovat. Při publik
     }
     ```
 
-    Výše uvedený JSON pochází z dotazu „nastav časovač na 45 minut a 12 sekund“:
+    Výše uvedený JSON pochází z dotazu pomocí `set a timer for 45 minutes and 12 seconds`:
 
-    * `set timer` byl nejpravděpodobnější záměr s pravděpodobností 97 %.
-    * Byly detekovány dvě entity typu *number*, `45` a `12`.
-    * Byly detekovány dvě entity typu *time-unit*, `minute` a `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
 ## Použití modelu porozumění jazyku
 
-Jakmile je model LUIS publikován, může být volán z kódu. V předchozích lekcích jste používali IoT Hub pro komunikaci s cloudovými službami, odesílání telemetrie a přijímání příkazů. Tento proces je velmi asynchronní – jakmile je telemetrie odeslána, váš kód nečeká na odpověď, a pokud je cloudová služba nedostupná, nebudete o tom vědět.
+Po publikování lze model LUIS volat z kódu. V předchozích lekcích jste používali IoT Hub ke komunikaci s cloudovými službami, odesílání telemetrie a naslouchání příkazům. Tento způsob je velmi asynchronní – jakmile odešlete telemetrii, váš kód nečeká na odpověď, a pokud cloudová služba nefunguje, nedozvíte se to.
 
-Pro chytrý časovač chceme okamžitou odpověď, abychom mohli uživateli sdělit, že časovač byl nastaven, nebo ho upozornit, že cloudové služby nejsou dostupné. K tomu bude naše IoT zařízení volat webový endpoint přímo, místo spoléhání na IoT Hub.
+U chytrého časovače chceme odpověď ihned, abychom mohli uživateli sdělit, že je časovač nastaven, nebo ho upozornit, že cloudové služby nejsou dostupné. Za tímto účelem bude naše zařízení IoT volat přímo webový koncový bod, místo aby se spoléhalo na IoT Hub.
 
-Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jiným typem triggeru – HTTP trigger. To umožní vaší funkci naslouchat REST požadavkům a reagovat na ně. Tato funkce bude REST endpoint, který vaše zařízení může volat.
+Místo volání LUIS ze zařízení IoT můžete použít bezserverový kód s jiným typem triggeru – HTTP triggerem. Ten umožňuje vaší aplikaci Functions naslouchat požadavkům REST a odpovídat na ně. Tato funkce bude koncovým bodem REST, který může vaše zařízení volat.
 
-> 💁 Ačkoliv můžete volat LUIS přímo z IoT zařízení, je lepší použít něco jako serverless kód. Tímto způsobem, když budete chtít změnit LUIS aplikaci, kterou voláte, například když vytrénujete lepší model nebo model v jiném jazyce, stačí aktualizovat váš cloudový kód, místo přeinstalace kódu na potenciálně tisíce nebo miliony IoT zařízení.
+> 💁 I když můžete LUIS volat přímo ze zařízení IoT, je lepší použít něco jako bezserverový kód. Když pak budete chtít změnit aplikaci LUIS, kterou voláte – například když natrénujete lepší model nebo model v jiném jazyce –, stačí aktualizovat kód v cloudu, místo abyste museli znovu nasazovat kód do potenciálně tisíců či milionů zařízení IoT.
 
-### Úkol – vytvoření serverless funkce
+### Úkol – vytvoření aplikace bezserverových funkcí
 
-1. Vytvořte Azure Functions aplikaci nazvanou `smart-timer-trigger` a otevřete ji ve VS Code.
+1. Vytvořte aplikaci Azure Functions s názvem `smart-timer-trigger`a otevřete ji ve VS Code
 
-1. Přidejte HTTP trigger do této aplikace nazvaný `speech-trigger` pomocí následujícího příkazu v terminálu VS Code:
+1. Přidejte do této aplikace HTTP trigger s názvem `speech-trigger` pomocí následujícího příkazu v terminálu VS Code:
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    Tím se vytvoří HTTP trigger nazvaný `text-to-timer`.
+    Tím se vytvoří HTTP trigger s názvem `text-to-timer`.
 
-1. Otestujte HTTP trigger spuštěním aplikace funkcí. Po spuštění uvidíte endpoint uvedený ve výstupu:
+1. Otestujte HTTP trigger spuštěním aplikace Functions. Po jejím spuštění uvidíte ve výstupu uvedený koncový bod:
 
     ```output
     Functions:
@@ -283,7 +284,7 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Otestujte to načtením URL [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) ve vašem prohlížeči.
+    Otestujte to načtením [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) adresy URL v prohlížeči.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
@@ -291,25 +292,25 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
 
 ### Úkol – použití modelu porozumění jazyku
 
-1. SDK pro LUIS je dostupné prostřednictvím balíčku Pip. Přidejte následující řádek do souboru `requirements.txt`, abyste přidali závislost na tomto balíčku:
+1. Sada SDK pro LUIS je dostupná jako balíček Pip. Přidejte do souboru `requirements.txt` následující řádek, který přidá závislost na tomto balíčku:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Ujistěte se, že terminál VS Code má aktivované virtuální prostředí, a spusťte následující příkaz pro instalaci balíčků Pip:
+1. Zkontrolujte, že je v terminálu VS Code aktivní virtuální prostředí, a instalaci balíčků Pip spusťte následujícím příkazem:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Pokud narazíte na chyby, možná budete muset aktualizovat pip pomocí následujícího příkazu:
+    > 💁 Pokud se zobrazí chyby, možná budete muset aktualizovat pip pomocí následujícího příkazu:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Přidejte nové položky do souboru `local.settings.json` pro váš LUIS API Key, Endpoint URL a App ID ze záložky **MANAGE** portálu LUIS:
+1. Přidejte do souboru `local.settings.json` nové položky pro klíč rozhraní API LUIS, adresu URL koncového bodu a ID aplikace z karty **SPRAVOVAT** na portálu LUIS:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Nahraďte `<endpoint url>` hodnotou Endpoint URL ze sekce *Azure Resources* záložky **MANAGE**. Toto bude `https://<location>.api.cognitive.microsoft.com/`.
+    Nahraďte `<endpoint url>` adresou URL koncového bodu z části *Prostředky Azure* na kartě **SPRAVOVAT** . Bude to `https://<location>.api.cognitive.microsoft.com/`.
 
-    Nahraďte `<app id>` hodnotou App ID ze sekce *Settings* záložky **MANAGE**.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Nahraďte `<primary key>` hodnotou Primary Key ze sekce *Azure Resources* záložky **MANAGE**.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Přidejte následující importy do souboru `__init__.py`:
+1. Do souboru `__init__.py` přidejte následující importy:
 
     ```python
     import json
@@ -332,9 +333,9 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    Tím se importují některé systémové knihovny, stejně jako knihovny pro interakci s LUIS.
+    Tím se importují některé systémové knihovny i knihovny pro komunikaci s LUIS.
 
-1. Smažte obsah metody `main` a přidejte následující kód:
+1. Odstraňte obsah metody `main` a přidejte následující kód:
 
     ```python
     luis_key = os.environ['LUIS_KEY']
@@ -345,9 +346,9 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    Tento kód načte hodnoty, které jste přidali do souboru `local.settings.json` pro vaši LUIS aplikaci, vytvoří objekt credentials s vaším API klíčem a poté vytvoří LUIS klientský objekt pro interakci s vaší LUIS aplikací.
+    Tím se načtou hodnoty, které jste přidali do souboru `local.settings.json` pro svou aplikaci LUIS, vytvoří se objekt přihlašovacích údajů s klíčem rozhraní API a poté objekt klienta LUIS pro komunikaci s vaší aplikací LUIS.
 
-1. Tento HTTP trigger bude volán s textem k porozumění jako JSON, kde text bude v atributu `text`. Následující kód extrahuje hodnotu z těla HTTP požadavku a zapíše ji do konzole. Přidejte tento kód do funkce `main`:
+1. Tento HTTP trigger se zavolá s textem, kterému má porozumět, předaným jako JSON. Text bude ve vlastnosti nazvané `text`. Následující kód získá hodnotu z těla požadavku HTTP a zapíše ji do konzole. Přidejte tento kód do funkce `main` :
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     logging.info(f'Request - {text}')
     ```
 
-1. Predikce jsou požadovány od LUIS odesláním požadavku na predikci – JSON dokumentu obsahujícího text k predikci. Vytvořte tento požadavek následujícím kódem:
+1. O predikce se v LUIS žádá odesláním požadavku na predikci – dokumentu JSON obsahujícího text, pro který se má predikce provést. Vytvořte jej pomocí následujícího kódu:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. Tento požadavek může být poté odeslán do LUIS, pomocí staging slotu, do kterého byla vaše aplikace publikována:
+1. Tento požadavek lze poté odeslat do LUIS pomocí přípravného prostředí, do kterého byla aplikace publikována:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Odpověď na predikci obsahuje nejpravděpodobnější záměr – záměr s nejvyšším skóre predikce, spolu s entitami. Pokud je nejpravděpodobnější záměr `set timer`, pak lze entity přečíst pro získání času potřebného pro časovač:
+1. Odpověď s predikcí obsahuje hlavní záměr – záměr s nejvyšším skóre predikce – a také entity. Pokud je hlavním záměrem `set timer`, lze z entit zjistit dobu potřebnou pro časovač:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
         total_seconds = 0
     ```
 
-    Entity typu `number` budou pole čísel. Například pokud řeknete *„Nastav čtyřminutový časovač na 17 sekund“*, pak pole `number` bude obsahovat 2 celá čísla – 4 a 17.
+    Entity `number` budou pole čísel. Například pokud řeknete *"Nastav časovač na čtyři minuty a 17 sekund."*, pak pole `number` bude obsahovat dvě celá čísla – 4 a 17.
 
-    Entity typu `time unit` budou pole polí řetězců, kde každá časová jednotka bude pole řetězců uvnitř pole. Například pokud řeknete *„Nastav čtyřminutový časovač na 17 sekund“*, pak pole `time unit` bude obsahovat 2 pole s jednou hodnotou každé – `['minute']` a `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    JSON verze těchto entit pro *„Nastav čtyřminutový časovač na 17 sekund“* je:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     }
     ```
 
-    Tento kód také definuje proměnnou pro celkový čas časovače v sekundách. Tato proměnná bude naplněna hodnotami z entit.
+    Tento kód také definuje proměnnou pro celkovou dobu časovače v sekundách. Její hodnota se nastaví podle hodnot z entit.
 
-1. Entity nejsou propojené, ale můžeme udělat některé předpoklady o jejich pořadí. Budou v pořadí, v jakém byly vysloveny, takže pozice v poli může být použita k určení, které číslo odpovídá které časové jednotce. Například:
+1. Entity nejsou vzájemně propojené, ale můžeme vycházet z několika předpokladů. Budou uvedeny v pořadí, v jakém byly vysloveny, takže podle pozice v poli lze určit, které číslo odpovídá které časové jednotce. Například:
 
-    * *„Nastav třicetisekundový časovač“* – bude mít jedno číslo, `30`, a jednu časovou jednotku, `second`, takže jediné číslo bude odpovídat jediné časové jednotce.
-    * *„Nastav dvouminutový a třicetisekundový časovač“* – bude mít dvě čísla, `2` a `30`, a dvě časové jednotky, `minute` a `second`, takže první číslo bude pro první časovou jednotku (2 minuty) a druhé číslo pro druhou časovou jednotku (30 sekund).
+    * *"Nastav časovač na 30 sekund"* – bude obsahovat jedno číslo, `30`a jednu časovou jednotku, `second` takže jediné číslo bude odpovídat jediné časové jednotce.
+    * *"Nastav časovač na 2 minuty a 30 sekund"* – bude obsahovat dvě čísla, `2` a `30`a dvě časové jednotky, `minute` a `second` takže první číslo bude odpovídat první časové jednotce (2 minutám), a druhé číslo druhé časové jednotce (30 sekundám).
 
-    Následující kód získá počet položek v entitách typu number a použije to k extrakci první položky z každého pole, poté druhé a tak dále. Přidejte tento kód do bloku `if`.
+    Následující kód zjistí počet položek v entitách čísel a pomocí něj získá první položku z každého pole, potom druhou a tak dále. Přidejte jej dovnitř bloku `if` .
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
         time_unit = time_units[i][0]
     ```
 
-    Pro *„Nastav čtyřminutový časovač na 17 sekund“* bude tento cyklus probíhat dvakrát, což dá následující hodnoty:
+    Pro výrok *"Nastav časovač na čtyři minuty a 17 sekund."*, se smyčka provede dvakrát a vytvoří následující hodnoty:
 
-    | počet cyklů | `number` | `time_unit` |
-    | -----------: | -------: | ----------- |
-    | 0            | 4        | minute      |
-    | 1            | 17       | second      |
+    | loop count | `number` | `time_unit` |
+    | ---------: | -------: | ----------- |
+    | 0          | 4        | minute      |
+    | 1          | 17       | second      |
 
-1. Uvnitř tohoto cyklu použijte číslo a časovou jednotku k výpočtu celkového času pro časovač, přičemž přidáte 60 sekund za každou minutu a počet sekund za každé sekundy.
+1. Uvnitř této smyčky použijte číslo a časovou jednotku k výpočtu celkové doby časovače: za každou minutu přičtěte 60 sekund a za sekundy přičtěte příslušný počet sekund.
 
     ```python
     if time_unit == 'minute':
@@ -423,13 +424,13 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
         total_seconds += number
     ```
 
-1. Mimo tento cyklus přes entity zapište celkový čas pro časovač:
+1. Mimo tuto smyčku procházející entity zaznamenejte celkovou dobu časovače:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. Počet sekund musí být vrácen z funkce jako HTTP odpověď. Na konci bloku `if` přidejte následující:
+1. Počet sekund je třeba vrátit z funkce jako odpověď HTTP. Na konec bloku `if` přidejte následující kód:
 
     ```python
     payload = {
@@ -438,17 +439,17 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    Tento kód vytvoří payload obsahující celkový počet sekund pro časovač, převede ho na JSON řetězec a vrátí ho jako HTTP výsledek se status kódem 200, což znamená, že volání bylo úspěšné.
+    Tento kód vytvoří datovou část obsahující celkový počet sekund časovače, převede ji na řetězec JSON a vrátí ji jako výsledek HTTP se stavovým kódem 200, který znamená, že volání proběhlo úspěšně.
 
-1. Nakonec, mimo blok `if`, ošetřete případ, kdy záměr nebyl rozpoznán, vrácením chybového kódu:
+1. Nakonec mimo blok `if` ošetřete situaci, kdy záměr nebyl rozpoznán, a vraťte chybový kód:
 
     ```python
     return func.HttpResponse(status_code=404)
     ```
 
-    404 je status kód pro *not found*.
+    Kód 404 je stavový kód pro *nenalezeno*.
 
-1. Spusťte aplikaci funkcí a otestujte ji pomocí curl.
+1. Spusťte aplikaci Functions a otestujte ji pomocí curl.
 
     ```sh
     curl --request POST 'http://localhost:7071/api/text-to-timer' \
@@ -457,9 +458,9 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
          --data '{"text":"<text>"}'
     ```
 
-    Nahraďte `<text>` textem vašeho požadavku, například `nastav dvouminutový a 27sekundový časovač`.
+    Nahraďte `<text>` textem svého požadavku, například `set a 2 minutes 27 second timer`.
 
-    Uvidíte následující výstup z aplikace funkcí:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -474,7 +475,7 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    Volání curl vrátí následující:
+    Volání curl vrátí následující výstup:
 
     ```output
     HTTP/1.1 200 OK
@@ -486,26 +487,26 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
     {"seconds": 147}
     ```
 
-    Počet sekund pro časovač je v hodnotě `"seconds"`.
+    Počet sekund časovače je uveden v hodnotě `"seconds"` .
 
-> 💁 Tento kód najdete ve složce [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions).
+> 💁 Tento kód najdete ve složce [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) .
 
-### Úkol – zpřístupnění vaší funkce IoT zařízení
+### Úkol – zpřístupnění funkce zařízení IoT
 
-1. Aby vaše IoT zařízení mohlo volat váš REST endpoint, bude potřebovat znát URL. Když jste k němu přistupovali dříve, použili jste `localhost`, což je zkratka pro přístup k REST endpointům na vašem lokálním počítači. Abyste umožnili přístup IoT zařízení, musíte buď publikovat do cloudu, nebo získat IP adresu pro lokální přístup.
+1. Aby vaše zařízení IoT mohlo volat koncový bod REST, musí znát jeho adresu URL. Když jste k němu přistupovali dříve, použili jste `localhost`, což je zkratka pro přístup ke koncovým bodům REST na místním počítači. Aby k němu mělo přístup vaše zařízení IoT, musíte aplikaci buď publikovat do cloudu, nebo zjistit svou IP adresu a zpřístupnit ji místně.
 
-    > ⚠️ Pokud používáte Wio Terminal, je jednodušší spustit aplikaci funkcí lokálně, protože existuje závislost na knihovnách, která znamená, že nemůžete aplikaci funkcí nasadit stejným způsobem jako dříve. Spusťte aplikaci funkcí lokálně a přistupujte k ní přes IP adresu vašeho počítače. Pokud chcete nasadit do cloudu, informace o tom budou poskytnuty v pozdější lekci.
+    > ⚠️ Pokud používáte Wio Terminal, je jednodušší spustit aplikaci Functions místně, protože závisí na knihovnách, kvůli kterým ji nelze nasadit stejným způsobem jako dříve. Spusťte aplikaci Functions místně a přistupujte k ní prostřednictvím IP adresy svého počítače. Pokud ji chcete nasadit do cloudu, informace o tom, jak postupovat, najdete v některé z pozdějších lekcí.
 
-    * Publikujte aplikaci funkcí – postupujte podle pokynů z předchozích lekcí pro publikování vaší aplikace funkcí do cloudu. Po publikování bude URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, kde `<APP_NAME>` bude název vaší aplikace funkcí. Ujistěte se, že také publikujete vaše lokální nastavení.
+    * Publikujte aplikaci Functions – podle pokynů z předchozích lekcí publikujte aplikaci Functions do cloudu. Po publikování bude adresa URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, kde `<APP_NAME>` bude název vaší aplikace Functions. Nezapomeňte také publikovat místní nastavení.
 
-      Při práci s HTTP triggery jsou tyto ve výchozím nastavení zabezpečeny klíčem aplikace funkcí. Pro získání tohoto klíče spusťte následující příkaz:
+      Při práci s HTTP triggery jsou ve výchozím nastavení zabezpečeny klíčem aplikace Functions. Tento klíč získáte spuštěním následujícího příkazu:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Zkopírujte hodnotu položky `default` ze sekce `functionKeys`.
+      Zkopírujte hodnotu položky `default` ze sekce `functionKeys` .
 
       ```output
       {
@@ -517,49 +518,49 @@ Namísto volání LUIS z IoT zařízení můžete použít serverless kód s jin
       }
       ```
 
-      Tento klíč bude potřeba přidat jako query parametr do URL, takže finální URL bude `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, kde `<APP_NAME>` bude název vaší aplikace funkcí a `<FUNCTION_KEY>` bude váš výchozí klíč funkce.
+      Tento klíč je třeba přidat do adresy URL jako parametr dotazu, takže výsledná adresa URL bude `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, kde `<APP_NAME>` bude název vaší aplikace Functions a  `<FUNCTION_KEY>` bude váš výchozí klíč funkce.
 
-      > 💁 Můžete změnit typ autorizace HTTP triggeru pomocí nastavení `authlevel` v souboru `function.json`. Více o tom si můžete přečíst v [konfigurační sekci dokumentace Azure Functions HTTP trigger na Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Spusťte aplikaci funkcí lokálně a přistupujte k ní pomocí IP adresy – můžete získat IP adresu vašeho počítače na lokální síti a použít ji k vytvoření URL.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Najděte vaši IP adresu:
+      Find your IP address:
 
-      * Na Windows 10 postupujte podle [návodu na nalezení IP adresy](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Na macOS postupujte podle [návodu na nalezení IP adresy na Macu](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Na Linuxu postupujte podle sekce o nalezení privátní IP adresy v [návodu na nalezení IP adresy v Linuxu](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Jakmile máte IP adresu, budete schopni přistupovat k funkci na `http://`.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-:7071/api/text-to-timer`, kde `<IP_ADDRESS>` bude vaše IP adresa, například `http://192.168.1.10:7071/api/text-to-timer`.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 Upozornění: Používá se port 7071, takže za IP adresou budete muset přidat `:7071`.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-      > 💁 Toto bude fungovat pouze v případě, že vaše IoT zařízení je na stejné síti jako váš počítač.
-
-1. Otestujte endpoint pomocí curl.
+1. Otestujte koncový bod tak, že k němu přistoupíte pomocí curl.
 
 ---
 
 ## 🚀 Výzva
 
-Existuje mnoho způsobů, jak požádat o stejnou věc, například nastavení časovače. Přemýšlejte o různých způsobech, jak to udělat, a použijte je jako příklady ve své aplikaci LUIS. Otestujte je, abyste zjistili, jak dobře váš model zvládá různé způsoby požadavků na časovač.
+Stejnou věc lze požadovat mnoha způsoby, například nastavením časovače. Zamyslete se nad různými způsoby, jak toho dosáhnout, a použijte je jako příklady ve své aplikaci LUIS. Vyzkoušejte je a zjistěte, jak dobře si váš model poradí s různými způsoby požadavku na nastavení časovače.
 
 ## Kvíz po přednášce
 
 [Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-* Přečtěte si více o LUIS a jeho schopnostech na [stránce dokumentace Language Understanding (LUIS) na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Přečtěte si více o porozumění jazyku na [stránce o porozumění přirozenému jazyku na Wikipedii](https://wikipedia.org/wiki/Natural-language_understanding)
-* Přečtěte si více o HTTP triggerech v [dokumentaci Azure Functions HTTP trigger na Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* Více o LUIS a jeho možnostech najdete v dokumentaci [Porozumění jazyku (LUIS) na webu Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* Více o porozumění jazyku se dozvíte na stránce [porozumění přirozenému jazyku na Wikipedii](https://wikipedia.org/wiki/Natural-language_understanding)
+* Další informace o HTTP triggerech najdete v [dokumentaci k HTTP triggerům Azure Functions na webu Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Zadání
 
-[Zrušit časovač](assignment.md)
+[Zrušte časovač](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

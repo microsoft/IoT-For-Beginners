@@ -1,49 +1,49 @@
-# Hőmérséklet közzététele - Virtuális IoT Hardver és Raspberry Pi
+# Hőmérséklet közzététele – Virtuális IoT-hardver és Raspberry Pi
 
-Ebben a leckében a Raspberry Pi vagy Virtuális IoT Eszköz által érzékelt hőmérsékleti értékeket fogod közzétenni MQTT-n keresztül, hogy később felhasználhatók legyenek a GDD kiszámításához.
+A lecke ezen részében MQTT-n keresztül közzéteszed a Raspberry Pi vagy a virtuális IoT-eszköz által mért hőmérsékleti értékeket, hogy később felhasználhasd őket a GDD kiszámításához.
 
-## Hőmérséklet közzététele
+## A hőmérséklet közzététele
 
-Miután a hőmérsékletet kiolvastad, közzéteheted MQTT-n keresztül egy 'szerver' kód számára, amely elolvassa az értékeket és eltárolja őket, hogy később felhasználhatók legyenek a GDD számításához.
+Miután leolvastad a hőmérsékletet, MQTT-n keresztül közzéteheted néhány „szerveroldali” kód számára, amely beolvassa és eltárolja az értékeket, hogy később felhasználhatók legyenek a GDD kiszámításához.
 
-### Feladat - hőmérséklet közzététele
+### Feladat – a hőmérséklet közzététele
 
-Programozd az eszközt, hogy közzétegye a hőmérsékleti adatokat.
+Programozd be az eszközt a hőmérsékleti adatok közzétételére.
 
-1. Nyisd meg a `temperature-sensor` alkalmazás projektet, ha még nincs megnyitva.
+1. Nyisd meg a `temperature-sensor` alkalmazásprojektet, ha még nincs megnyitva
 
-1. Ismételd meg azokat a lépéseket, amelyeket a 4. leckében végeztél az MQTT-hez való csatlakozáshoz és a telemetria küldéséhez. Ugyanazt a nyilvános Mosquitto brókert fogod használni.
+1. Ismételd meg a 4. leckében elvégzett lépéseket az MQTT-hez való csatlakozáshoz és a telemetria küldéséhez. Ugyanazt a nyilvános Mosquitto-üzenetközvetítőt fogod használni.
 
-    A lépések a következők:
+    Ehhez a következő lépéseket kell elvégezni:
 
-    - Add hozzá az MQTT pip csomagot
-    - Add hozzá a kódot az MQTT brókerhez való csatlakozáshoz
-    - Add hozzá a kódot a telemetria közzétételéhez
+    - Add hozzá az MQTT pip-csomagot
+    - Add hozzá az MQTT-üzenetközvetítőhöz való csatlakozáshoz szükséges kódot
+    - Add hozzá a telemetria közzétételéhez szükséges kódot
 
-    > ⚠️ Tekintsd meg az [MQTT-hez való csatlakozásra vonatkozó utasításokat](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) és a [telemetria küldésére vonatkozó utasításokat](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) a 4. leckéből, ha szükséges.
+    > ⚠️ Szükség esetén tekintsd meg a [az MQTT-hez való csatlakozásra vonatkozó utasításokat](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) és a [telemetria küldésére vonatkozó utasításokat](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) a 4. leckéből.
 
-1. Győződj meg róla, hogy a `client_name` tükrözi ennek a projektnek a nevét:
+1. Győződj meg róla, hogy a `client_name` az adott projekt nevét tükrözi:
 
     ```python
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. A telemetria esetében a fényérték helyett a DHT szenzorból kiolvasott hőmérsékleti értéket küldd el egy `temperature` nevű tulajdonságban a JSON dokumentumban:
+1. A telemetria esetében a fényerőérték küldése helyett a DHT-érzékelőről leolvasott hőmérsékleti értéket küldd el a JSON-dokumentum egy `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. A hőmérsékleti értéket nem szükséges gyakran kiolvasni - rövid idő alatt nem változik jelentősen, ezért állítsd a `time.sleep` értékét 10 percre:
+1. A hőmérsékleti értéket nem kell túl gyakran leolvasni – rövid idő alatt nem változik sokat, ezért állítsd be a `time.sleep` értékét 10 percre:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 A `sleep` függvény másodpercekben veszi az időt, ezért az érték könnyebb olvashatósága érdekében egy számítás eredményeként van megadva. 60 másodperc egy percben, tehát 10 x (60 másodperc egy percben) 10 perces késleltetést ad.
+    > 💁 A `sleep` függvény másodpercben várja az időt, ezért az érték könnyebb leolvashatósága érdekében egy számítás eredményeként adjuk át. Egy perc 60 másodperc, ezért 10 × (60 másodperc egy percben) 10 perces késleltetést eredményez.
 
-1. Futtasd a kódot ugyanúgy, ahogy a feladat előző részében futtattad. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy a CounterFit alkalmazás fut, és a páratartalom- és hőmérsékletérzékelők a megfelelő lábakon lettek létrehozva.
+1. Futtasd a kódot ugyanúgy, ahogy a feladat előző részében futtattad. Ha virtuális IoT-eszközt használsz, győződj meg róla, hogy a CounterFit alkalmazás fut, és a páratartalom- és hőmérséklet-érzékelők a megfelelő pineken vannak létrehozva.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Programozd az eszközt, hogy közzétegye a hőmérsékleti adatokat.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) mappában vagy a [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) mappában.
+> 💁 Ezt a kódot megtalálod a [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) mappában, vagy a [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) mappában.
 
-😀 Sikeresen közzétetted a hőmérsékletet telemetria formájában az eszközödről.
+😀 Sikeresen közzétetted az eszközödről a hőmérsékletet telemetriaként.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

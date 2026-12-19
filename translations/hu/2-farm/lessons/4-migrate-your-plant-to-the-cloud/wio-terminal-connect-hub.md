@@ -1,18 +1,18 @@
-# Csatlakoztassa IoT-eszközét a felhőhöz - Wio Terminal
+# IoT-eszköz csatlakoztatása a felhőhöz – Wio Terminal
 
-Ebben a leckében csatlakoztatni fogja Wio Terminal eszközét az IoT Hubhoz, hogy telemetriát küldjön és parancsokat fogadjon.
+A lecke ezen részében csatlakoztatod a Wio Terminalt az IoT Hubhoz, hogy telemetriai adatokat küldj és parancsokat fogadj.
 
-## Csatlakoztassa eszközét az IoT Hubhoz
+## Eszköz csatlakoztatása az IoT Hubhoz
 
 A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
 
-### Feladat - csatlakozás az IoT Hubhoz
+### Feladat – csatlakozás az IoT Hubhoz
 
-1. Nyissa meg a `soil-moisture-sensor` projektet a VS Code-ban.
+1. Nyisd meg a `soil-moisture-sensor` projektet a VS Code-ban
 
-1. Nyissa meg a `platformio.ini` fájlt. Távolítsa el a `knolleary/PubSubClient` könyvtárfüggőséget. Ezt a nyilvános MQTT brokerhez való csatlakozáshoz használták, de az IoT Hubhoz való csatlakozáshoz nincs rá szükség.
+1. Nyisd meg a `platformio.ini` fájlt. Távolítsd el a `knolleary/PubSubClient` könyvtárfüggőséget. Ezt a nyilvános MQTT-brókerhez való csatlakozáshoz használtuk, az IoT Hubhoz való csatlakozáshoz viszont nincs rá szükség.
 
-1. Adja hozzá a következő könyvtárfüggőségeket:
+1. Add hozzá a következő könyvtárfüggőségeket:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,27 +23,27 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    A `Seeed Arduino RTC` könyvtár kódot biztosít a Wio Terminal valós idejű órájának kezeléséhez, amely az idő nyomon követésére szolgál. A többi könyvtár lehetővé teszi az IoT eszköz számára, hogy csatlakozzon az IoT Hubhoz.
+    A `Seeed Arduino RTC` könyvtár kódot biztosít a Wio Terminal valós idejű órájával való együttműködéshez, amely az idő nyomon követésére szolgál. A többi könyvtár lehetővé teszi az IoT-eszköz számára az IoT Hubhoz való csatlakozást.
 
-1. Adja hozzá a következő sort a `platformio.ini` fájl aljára:
+1. Add hozzá a következőt a `platformio.ini` fájl végéhez:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Ez egy fordítóflaget állít be, amely szükséges az Arduino IoT Hub kód fordításakor.
+    Ez beállítja az Arduino IoT Hub kódjának fordításához szükséges fordítójelzőt.
 
-1. Nyissa meg a `config.h` fejlécfájlt. Távolítsa el az összes MQTT beállítást, és adja hozzá a következő állandót az eszközkapcsolati karakterlánchoz:
+1. Nyisd meg a `config.h` fejlécfájlt. Távolítsd el az összes MQTT-beállítást, és add hozzá a következő konstansot az eszköz kapcsolati karakterláncához:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Cserélje ki a `<connection string>` helyére az eszközkapcsolati karakterláncot, amelyet korábban másolt.
+    Cseréld le a `<connection string>` részt az eszközöd kapcsolati karakterláncára, amelyet korábban másoltál ki.
 
-1. Az IoT Hubhoz való csatlakozás időalapú tokent használ. Ez azt jelenti, hogy az IoT eszköznek ismernie kell az aktuális időt. Az olyan operációs rendszerekkel ellentétben, mint a Windows, macOS vagy Linux, a mikrokontrollerek nem szinkronizálják automatikusan az aktuális időt az interneten keresztül. Ezért kódot kell hozzáadnia, hogy az aktuális időt egy [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) szerverről lekérje. Miután az időt lekérte, azt el lehet tárolni a Wio Terminal valós idejű órájában, így később is lekérhető a helyes idő, feltéve, hogy az eszköz nem veszít áramot. Hozzon létre egy új fájlt `ntp.h` néven a következő kóddal:
+1. Az IoT Hubhoz való csatlakozás időalapú tokent használ. Ez azt jelenti, hogy az IoT-eszköznek ismernie kell az aktuális időt. A Windows, macOS vagy Linux operációs rendszerektől eltérően a mikrokontrollerek nem szinkronizálják automatikusan az aktuális időt az interneten keresztül. Ezért olyan [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) kiszolgálóról kell lekérned az aktuális időt. Miután lekérted, eltárolhatod a Wio Terminal valós idejű órájában, így később is lekérhető a pontos idő, feltéve, hogy az eszköz nem veszti el a tápellátását. Hozz létre egy új fájlt a következő néven: `ntp.h` a következő kóddal:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     }
     ```
 
-    Ennek a kódnak a részletei nem tartoznak a lecke hatókörébe. Ez egy `initTime` nevű függvényt definiál, amely az aktuális időt egy NTP szerverről lekéri, és beállítja a Wio Terminal óráján.
+    A kód részletei kívül esnek ennek a leckének a keretein. Egy `initTime` nevű függvényt definiál, amely lekéri az aktuális időt egy NTP-kiszolgálóról, és beállítja vele a Wio Terminal óráját.
 
-1. Nyissa meg a `main.cpp` fájlt, és távolítsa el az összes MQTT kódot, beleértve a `PubSubClient.h` fejlécfájlt, a `PubSubClient` változó deklarációját, a `reconnectMQTTClient` és `createMQTTClient` metódusokat, valamint az ezekre a változókra és metódusokra történő hivatkozásokat. Ez a fájl csak a WiFi-hez való csatlakozáshoz, a talajnedvesség lekéréséhez és egy JSON dokumentum létrehozásához szükséges kódot tartalmazza.
+1. Nyisd meg a `main.cpp` fájlt, és távolítsd el az összes MQTT-kódot, beleértve a `PubSubClient.h` fejlécfájlt, a `PubSubClient` változó deklarációját, a `reconnectMQTTClient` és a `createMQTTClient` metódusokat, valamint az ezekre a változókra és metódusokra mutató összes hivatkozást. Ebben a fájlban csak a Wi-Fi-hez való csatlakozáshoz, a talajnedvesség lekéréséhez és az azt tartalmazó JSON-dokumentum létrehozásához szükséges kód maradjon.
 
-1. Adja hozzá a következő `#include` direktívákat a `main.cpp` fájl tetejére az IoT Hub könyvtárak és az idő beállításához szükséges fejlécfájlok beillesztéséhez:
+1. Add hozzá a következő `#include` direktívákat a `main.cpp` fájl elejéhez, hogy felvedd az IoT Hub könyvtárainak fejlécfájljait, valamint az idő beállításához szükséges fejlécfájlt:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     #include "ntp.h"
     ```
 
-1. Adja hozzá a következő hívást a `setup` függvény végéhez az aktuális idő beállításához:
+1. Add hozzá a következő hívást a `setup` függvény végéhez az aktuális idő beállításához:
 
     ```cpp
     initTime();
     ```
 
-1. Adja hozzá a következő változódeklarációt a fájl tetejére, közvetlenül az include direktívák alá:
+1. Add hozzá a következő változódeklarációt a fájl elejéhez, közvetlenül az include direktívák után:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Ez egy `IOTHUB_DEVICE_CLIENT_LL_HANDLE`-t deklarál, amely az IoT Hubhoz való kapcsolat kezelésére szolgál.
+    Ez deklarál egy `IOTHUB_DEVICE_CLIENT_LL_HANDLE`-t, amely az IoT Hubhoz való csatlakozás fogantyúja.
 
-1. Ezután adja hozzá a következő kódot:
+1. Ez alá add hozzá a következő kódot:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     }
     ```
 
-    Ez egy visszahívási függvényt deklarál, amelyet akkor hívnak meg, amikor az IoT Hubhoz való kapcsolat állapota megváltozik, például csatlakozáskor vagy bontáskor. Az állapotot a soros porton keresztül küldi el.
+    Ez egy visszahívási függvényt deklarál, amely akkor hívódik meg, amikor megváltozik az IoT Hubhoz való csatlakozás állapota, például csatlakozáskor vagy lecsatlakozáskor. Az állapotot a soros portra küldi.
 
-1. Ezután adjon hozzá egy függvényt az IoT Hubhoz való csatlakozáshoz:
+1. Ez alá adj hozzá egy függvényt az IoT Hubhoz való csatlakozáshoz:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     }
     ```
 
-    Ez a kód inicializálja az IoT Hub könyvtár kódját, majd létrehoz egy kapcsolatot a `config.h` fejlécfájlban található kapcsolati karakterlánc segítségével. Ez a kapcsolat MQTT alapú. Ha a kapcsolat sikertelen, ezt a soros porton keresztül jelzi - ha ezt látja a kimenetben, ellenőrizze a kapcsolati karakterláncot. Végül beállítja a kapcsolat állapotának visszahívását.
+    Ez a kód inicializálja az IoT Hub könyvtárának kódját, majd kapcsolatot hoz létre a `config.h` fejlécfájlban megadott kapcsolati karakterlánc használatával. Ez a kapcsolat MQTT-alapú. Ha a kapcsolat meghiúsul, erről üzenet kerül a soros portra – ha ezt látod a kimenetben, ellenőrizd a kapcsolati karakterláncot. Végül beállítja a kapcsolat állapotát kezelő visszahívást.
 
-1. Hívja meg ezt a függvényt a `setup` függvényben az `initTime` hívása után:
+1. Hívd meg ezt a függvényt a `setup` függvényben, a `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Az MQTT klienshez hasonlóan ez a kód is egyetlen szálon fut, ezért időre van szüksége az üzenetek feldolgozásához, amelyeket a hub küld és fogad. Adja hozzá a következőt a `loop` függvény tetejéhez ennek érdekében:
+1. hívás alatt `loop` függvény elejéhez, hogy ezt megvalósítsd:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Fordítsa le és töltse fel ezt a kódot. A soros monitoron látni fogja a kapcsolatot:
+1. Fordítsd le és töltsd fel ezt a kódot. A soros monitoron láthatod a csatlakozást:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ A következő lépés az eszköz csatlakoztatása az IoT Hubhoz.
     The device client is connected to iothub
     ```
 
-    A kimenetben láthatja az NTP idő lekérését, majd az eszköz kliens csatlakozását. A csatlakozás néhány másodpercet igénybe vehet, így előfordulhat, hogy a talajnedvességet látja a kimenetben, miközben az eszköz csatlakozik.
+    A kimenetben láthatod az NTP-idő lekérését, majd az eszköz kliensének csatlakozását. A csatlakozás eltarthat néhány másodpercig, ezért előfordulhat, hogy az eszköz csatlakozása közben is megjelenik a talajnedvesség értéke a kimenetben.
 
-    > 💁 Az NTP UNIX idejét olvashatóbb formátumra konvertálhatja egy olyan weboldal segítségével, mint például [unixtimestamp.com](https://www.unixtimestamp.com).
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## Telemetria küldése
 
-Most, hogy az eszköz csatlakozott, telemetriát küldhet az IoT Hubhoz az MQTT broker helyett.
+Most, hogy az eszköz csatlakozott, az MQTT-bróker helyett az IoT Hubnak küldhetsz telemetriai adatokat.
 
-### Feladat - telemetria küldése
+### Feladat – telemetria küldése
 
-1. Adja hozzá a következő függvényt a `setup` függvény fölé:
+1. Add hozzá a következő függvényt a `setup` függvény fölé:
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,9 +200,9 @@ Most, hogy az eszköz csatlakozott, telemetriát küldhet az IoT Hubhoz az MQTT 
     }
     ```
 
-    Ez a kód létrehoz egy IoT Hub üzenetet egy paraméterként átadott szövegből, elküldi a hubnak, majd felszabadítja az üzenet objektumot.
+    Ez a kód egy paraméterként átadott karakterláncból IoT Hub-üzenetet hoz létre, elküldi azt a hubnak, majd felszabadítja az üzenetobjektumot.
 
-1. Hívja meg ezt a kódot a `loop` függvényben, közvetlenül azután, hogy a telemetria a soros portra kerül:
+1. Hívd meg ezt a kódot a `loop` függvényben, közvetlenül azután a sor után, amely a telemetriát a soros portra küldi:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Most, hogy az eszköz csatlakozott, telemetriát küldhet az IoT Hubhoz az MQTT 
 
 ## Parancsok kezelése
 
-Az eszköznek képesnek kell lennie egy szerver kódból érkező parancs kezelésére a relé vezérléséhez. Ezt közvetlen metóduskérésként küldik.
+Az eszközödnek kezelnie kell egy, a szerverkódtól érkező parancsot, amely a relét vezérli. Ez közvetlen metóduskérésként érkezik.
 
-### Feladat - közvetlen metóduskérés kezelése
+## Feladat – közvetlen metóduskérés kezelése
 
-1. Adja hozzá a következő kódot a `connectIoTHub` függvény elé:
+1. Add hozzá a következő kódot a `connectIoTHub` függvény elé:
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Az eszköznek képesnek kell lennie egy szerver kódból érkező parancs kezel�
     }
     ```
 
-    Ez a kód egy visszahívási metódust definiál, amelyet az IoT Hub könyvtár hívhat meg, amikor közvetlen metóduskérést kap. A kért metódust a `method_name` paraméter tartalmazza. Ez a függvény kiírja a hívott metódust a soros portra, majd a metódus nevének megfelelően be- vagy kikapcsolja a relét.
+    Ez a kód egy visszahívási metódust definiál, amelyet az IoT Hub könyvtára hívhat meg, amikor közvetlen metóduskérést kap. A kért metódust a `method_name` paraméter adja meg. Ez a függvény kiírja a meghívott metódust a soros portra, majd a metódus nevétől függően be- vagy kikapcsolja a relét.
 
-    > 💁 Ezt egyetlen közvetlen metóduskérésként is meg lehetne valósítani, amely a relé kívánt állapotát egy olyan payloadban adja át, amely a metóduskéréssel együtt küldhető, és a `payload` paraméterből elérhető.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Adja hozzá a következő kódot a `directMethodCallback` függvény végéhez:
+1. Add hozzá a következő kódot a `directMethodCallback` függvény végéhez:
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Az eszköznek képesnek kell lennie egy szerver kódból érkező parancs kezel�
     return IOTHUB_CLIENT_OK;
     ```
 
-    A közvetlen metóduskérésekhez válasz szükséges, amely két részből áll - egy szöveges válaszból és egy visszatérési kódból. Ez a kód a következő JSON dokumentumként hoz létre egy eredményt:
+    A közvetlen metóduskérésekre választ kell küldeni, amely két részből áll: egy szöveges válaszból és egy visszatérési kódból. Ez a kód létrehoz egy eredményt a következő JSON-dokumentum formájában:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Az eszköznek képesnek kell lennie egy szerver kódból érkező parancs kezel�
     }
     ```
 
-    Ezután ezt bemásolja a `response` paraméterbe, és beállítja a válasz méretét a `response_size` paraméterben. Ez a kód végül `IOTHUB_CLIENT_OK` értéket ad vissza, jelezve, hogy a metódust helyesen kezelték.
+    Ezt a rendszer ezután a `response` paraméterbe másolja, és a válasz méretét a `response_size` paraméterben állítja be. Ez a kód ezután a `IOTHUB_CLIENT_OK` értéket adja vissza annak jelzésére, hogy a metódus kezelése sikeres volt.
 
-1. Kösse össze a visszahívást a következő kód hozzáadásával a `connectIoTHub` függvény végéhez:
+1. A visszahívás bekötéséhez add hozzá a következőt a `connectIoTHub` függvény végéhez:
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. A `loop` függvény az `IoTHubDeviceClient_LL_DoWork` függvényt hívja az IoT Hub által küldött események feldolgozására. Ez azonban csak 10 másodpercenként történik a `delay` miatt, ami azt jelenti, hogy a közvetlen metódusok csak 10 másodpercenként kerülnek feldolgozásra. Ennek hatékonyabbá tétele érdekében a 10 másodperces késleltetést több rövidebb késleltetésként lehet megvalósítani, minden alkalommal meghívva az `IoTHubDeviceClient_LL_DoWork` függvényt. Ehhez adja hozzá a következő kódot a `loop` függvény elé:
+1. A `loop` függvény meghívja a `IoTHubDeviceClient_LL_DoWork` függvényt az IoT Hubtól érkező események feldolgozásához. A `delay`miatt ez csak 10 másodpercenként történik meg, ami azt jelenti, hogy a közvetlen metódusok feldolgozására is csak 10 másodpercenként kerül sor. A hatékonyabb működés érdekében a 10 másodperces késleltetés sok rövidebb késleltetésre bontható, minden alkalommal meghívva a `IoTHubDeviceClient_LL_DoWork` függvényt a `loop` függvény elé illeszd be:
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Az eszköznek képesnek kell lennie egy szerver kódból érkező parancs kezel�
     }
     ```
 
-    Ez a kód ismételten hívja az `IoTHubDeviceClient_LL_DoWork` függvényt, és minden alkalommal 100 ms-ot késleltet. Ezt annyiszor ismétli, ahányszor szükséges a `delay_time` paraméterben megadott idő késleltetéséhez. Ez azt jelenti, hogy az eszköz legfeljebb 100 ms-ot vár a közvetlen metóduskérések feldolgozására.
+    Ez a kód ismétlődően ciklust futtat, meghívja a `IoTHubDeviceClient_LL_DoWork` függvényt, majd minden alkalommal 100 ms-os késleltetést tart. Ezt annyiszor teszi meg, ahányszor az  `delay_time` paraméterben megadott időtartamú késleltetéshez szükséges. Ez azt jelenti, hogy az eszköz legfeljebb 100 ms-ot vár a közvetlen metóduskérések feldolgozására.
 
-1. A `loop` függvényben távolítsa el az `IoTHubDeviceClient_LL_DoWork` hívását, és cserélje le a `delay(10000)` hívást a következőre, hogy az új függvényt hívja meg:
+1. A `loop` függvényben távolítsd el a `IoTHubDeviceClient_LL_DoWork`hívást, és cseréld le a `delay(10000)` hívást a következőre, hogy az új függvény hívódjon meg:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Ezt a kódot megtalálja a [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) mappában.
+> 💁 Ezt a kódot a következő mappában találod: [kód/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) mappájában.
 
-😀 A talajnedvesség-érzékelő programja most már csatlakozik az IoT Hubhoz!
+😀 A talajnedvesség-érzékelő programod csatlakozott az IoT Hubhoz!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

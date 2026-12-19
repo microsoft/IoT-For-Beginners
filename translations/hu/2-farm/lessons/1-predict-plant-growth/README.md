@@ -2,7 +2,7 @@
 
 ![Az óra vázlatos áttekintése](../../../../../translated_images/hu/lesson-5.42b234299279d263.webp)
 
-> Vázlat: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
+> Az ábrát készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
 ## Óra előtti kvíz
 
@@ -10,67 +10,67 @@
 
 ## Bevezetés
 
-A növények növekedéséhez bizonyos dolgokra van szükség: vízre, szén-dioxidra, tápanyagokra, fényre és melegre. Ebben az órában megtanulod, hogyan számíthatod ki a növények növekedési és érési ütemét a levegő hőmérsékletének mérésével.
+A növényeknek bizonyos dolgokra van szükségük a növekedéshez: vízre, szén-dioxidra, tápanyagokra, fényre és melegre. Ezen az órán megtanulod, hogyan számíthatod ki a növények növekedési és érési ütemét a levegő hőmérsékletének mérésével.
 
-Ebben az órában a következőkről lesz szó:
+Ezen az órán a következőkről lesz szó:
 
 * [Digitális mezőgazdaság](#digital-agriculture)
 * [Miért fontos a hőmérséklet a gazdálkodásban?](#why-is-temperature-important-when-farming)
-* [A környezeti hőmérséklet mérése](#measure-ambient-temperature)
+* [Környezeti hőmérséklet mérése](#measure-ambient-temperature)
 * [Növekedési foknapok (GDD)](#growing-degree-days)
 * [A GDD kiszámítása hőmérséklet-érzékelő adatai alapján](#calculate-gdd-using-temperature-sensor-data)
 
 ## Digitális mezőgazdaság
 
-A digitális mezőgazdaság átalakítja a gazdálkodást: olyan eszközöket használ, amelyek adatokat gyűjtenek, tárolnak és elemeznek a gazdálkodásról. Jelenleg a Világgazdasági Fórum által „negyedik ipari forradalomnak” nevezett időszakban vagyunk, a digitális mezőgazdaság térnyerését pedig „negyedik mezőgazdasági forradalomnak”, vagyis „Mezőgazdaság 4.0”-nak nevezték el.
+A digitális mezőgazdaság átalakítja a gazdálkodást: olyan eszközöket használ, amelyek adatokat gyűjtenek, tárolnak és elemeznek a mezőgazdaságból. Jelenleg a Világgazdasági Fórum által „negyedik ipari forradalomnak” nevezett időszakban élünk, a digitális mezőgazdaság térnyerését pedig „negyedik mezőgazdasági forradalomnak”, azaz „Mezőgazdaság 4.0”-nak nevezték el.
 
-> 🎓 A digitális mezőgazdaság kifejezés a teljes „mezőgazdasági értékláncot” is magában foglalja, vagyis a farmtól az asztalig tartó teljes folyamatot. Ide tartozik a termények minőségének nyomon követése a szállítás és feldolgozás során, a raktári és e-kereskedelmi rendszerek, sőt még a traktorbérlő alkalmazások is!
+> 🎓 A digitális mezőgazdaság fogalma a teljes „agrár-élelmiszeripari értékláncot” is magában foglalja, vagyis a gazdaságtól az asztalig tartó teljes folyamatot. Ide tartozik a termény minőségének nyomon követése a szállítás és feldolgozás során, a raktározási és e-kereskedelmi rendszerek, sőt még a traktorkölcsönző alkalmazások is!
 
-Ezek a változások lehetővé teszik a gazdák számára, hogy növeljék a terméshozamot, kevesebb műtrágyát és növényvédő szert használjanak, valamint hatékonyabban öntözzék a földeket. Bár elsősorban a gazdagabb országokban használják őket, az érzékelők és más eszközök ára fokozatosan csökken, így a fejlődő országokban is egyre könnyebben elérhetővé válnak.
+Ezek a változások lehetővé teszik a gazdálkodók számára, hogy növeljék a terméshozamot, kevesebb műtrágyát és növényvédő szert használjanak, valamint hatékonyabban öntözzenek. Bár elsősorban a gazdagabb országokban alkalmazzák őket, az érzékelők és más eszközök ára fokozatosan csökken, így a fejlődő országokban is egyre elérhetőbbé válnak.
 
-A digitális mezőgazdaság által lehetővé tett technikák közé tartozik:
+A digitális mezőgazdaság által lehetővé tett módszerek közé tartoznak:
 
-* Hőmérsékletmérés – a hőmérséklet mérése lehetővé teszi a gazdák számára a növények növekedésének és érésének előrejelzését.
-* Automatizált öntözés – a talaj nedvességtartalmának mérése és az öntözőrendszer bekapcsolása, amikor a talaj túl száraz, nem pedig időzített öntözés. Az időzített öntözés miatt a növények kevés vizet kaphatnak egy forró, száraz időszakban, vagy túl sokat esős időben. Ha csak akkor öntöznek, amikor a talajnak szüksége van rá, a gazdák optimalizálhatják a vízfelhasználást.
-* Kártevők elleni védekezés – a gazdák automatizált robotokra vagy drónokra szerelt kamerákkal ellenőrizhetik a kártevőket, majd csak ott alkalmazhatnak növényvédő szert, ahol szükséges. Így csökkenthető a felhasznált növényvédő szerek mennyisége és a helyi vízkészletekbe jutó szer mennyisége.
+* Hőmérsékletmérés – a hőmérséklet mérésével a gazdálkodók előre jelezhetik a növények növekedését és érését.
+* Automatizált öntözés – a talaj nedvességtartalmának mérése és az öntözőrendszer bekapcsolása, amikor a talaj túl száraz, ahelyett, hogy időzítve öntöznénk. Az időzített öntözés miatt a növények túl kevés vizet kaphatnak egy forró, száraz időszakban, vagy túlöntözhetők eső idején. Ha csak akkor öntöznek, amikor a talajnak szüksége van rá, a gazdálkodók optimalizálhatják a vízfelhasználást.
+* Kártevők elleni védekezés – a gazdálkodók automatizált robotokra vagy drónokra szerelt kamerákkal ellenőrizhetik a kártevőket, majd csak ott alkalmazhatnak növényvédő szereket, ahol szükséges. Így csökkenthető a felhasznált növényvédő szerek mennyisége és a helyi vízkészletekbe jutó vegyszermennyiség.
 
-✅ Nézz utána! Milyen más technikákkal növelhető a mezőgazdasági terméshozam?
+✅ Nézz utána! Milyen más módszerekkel növelik a mezőgazdasági terméshozamot?
 
-> 🎓 A „precíziós mezőgazdaság” kifejezés azt jelenti, hogy a növényeket táblánként, vagy akár egy tábla egyes részein figyelik meg, mérik és kezelik. Ez magában foglalja a víz-, tápanyag- és kártevőszintek mérését, valamint a pontos beavatkozást, például egy tábla kis részének öntözését.
+> 🎓 A „precíziós mezőgazdaság” kifejezés a növények megfigyelését, mérését és az ezek alapján történő beavatkozást jelenti táblánként, sőt akár egy-egy tábla különböző részein is. Ide tartozik a víz-, tápanyag- és kártevőszintek mérése, valamint a pontos beavatkozás, például a tábla egy kis részének öntözése.
 
 ## Miért fontos a hőmérséklet a gazdálkodásban?
 
-A növényekről tanulva a legtöbb diák azt tanulja meg, hogy vízre, fényre, szén-dioxidra (CO<sub>2</sub>) és tápanyagokra van szükségük. A növényeknek a növekedéshez melegre is szükségük van – ezért virágoznak tavasszal, amikor emelkedik a hőmérséklet, ezért bújhatnak elő a hóvirágok vagy a nárciszok egy rövid meleg időszak hatására, és ezért segítik olyan jól a növények növekedését a fűtött üvegházak és melegházak.
+A növényekről tanulva a legtöbb diák megtanulja, hogy vízre, fényre, szén-dioxidra (CO<sub>2</sub>) és tápanyagokra van szükségük. A növényeknek a növekedéshez melegre is szükségük van – ezért virágoznak tavasszal a hőmérséklet emelkedésével, ezért bújhatnak elő korán a hóvirágok vagy a nárciszok egy rövid meleg időszak hatására, és ezért olyan hatékonyak a melegágyak és az üvegházak a növénytermesztésben.
 
-> 🎓 A melegházak és az üvegházak hasonló célt szolgálnak, de van köztük egy fontos különbség. A melegházakat mesterségesen fűtik, így a gazdák pontosabban szabályozhatják a hőmérsékletet; az üvegházak a Nap melegére támaszkodnak, és általában csak ablakokkal vagy más nyílásokkal lehet kiengedni a hőt.
+> 🎓 A melegágyak és az üvegházak hasonló célt szolgálnak, de van egy fontos különbség köztük. A melegágyakban mesterségesen fűtenek, így a gazdálkodók pontosabban szabályozhatják a hőmérsékletet. Az üvegházak a nap melegét használják, és általában csak az ablakokkal vagy más nyílásokkal lehet kiengedni a meleget.
 
-A növényeknek van egy alap- vagy minimális hőmérsékletük, egy optimális hőmérsékletük és egy maximális hőmérsékletük, amelyeket a napi átlaghőmérséklet alapján határoznak meg.
+A növényeknek van egy alap- vagy minimális hőmérsékletük, egy optimális hőmérsékletük és egy maximális hőmérsékletük, amelyek mindegyike a napi átlaghőmérsékleten alapul.
 
 * Alaphőmérséklet – a növény növekedéséhez szükséges minimális napi átlaghőmérséklet.
-* Optimális hőmérséklet – az a legkedvezőbb napi átlaghőmérséklet, amely mellett a legnagyobb növekedés érhető el.
-* Maximális hőmérséklet – ez az a legmagasabb hőmérséklet, amelyet a növény elvisel. E fölött a növény leállítja a növekedését, hogy megőrizze a vizet és életben maradjon.
+* Optimális hőmérséklet – az a legmegfelelőbb napi átlaghőmérséklet, amely mellett a legnagyobb a növekedés.
+* Maximális hőmérséklet – az a legmagasabb hőmérséklet, amelyet a növény elvisel. E fölött a növény leállítja a növekedését, hogy vizet takarítson meg és életben maradjon.
 
-> 💁 Ezek átlaghőmérsékletek, amelyeket a nappali és éjszakai hőmérsékletek átlagából számítanak. A növényeknek nappal és éjszaka eltérő hőmérsékletre is szükségük van ahhoz, hogy hatékonyabban fotoszintetizáljanak, és éjszaka energiát takarítsanak meg.
+> 💁 Ezek átlaghőmérsékletek, amelyeket a nappali és éjszakai hőmérséklet átlagolásával számítanak ki. A növényeknek nappal és éjszaka eltérő hőmérsékletre is szükségük van ahhoz, hogy hatékonyabban fotoszintetizáljanak, és éjszaka energiát takarítsanak meg.
 
-Minden növényfajnak más az alap-, az optimális és a maximális hőmérséklete. Ezért vannak olyan növények, amelyek a forró, mások pedig a hidegebb országokban fejlődnek jól.
+Minden növényfajnak más az alap-, az optimális és a maximális hőmérséklete. Ezért virulnak egyes növények a forró, mások pedig a hidegebb országokban.
 
-✅ Nézz utána! Próbáld meg kideríteni a kertedben, az iskoládban vagy a közeli parkban található növények alaphőmérsékletét.
+✅ Nézz utána! Próbáld megkeresni a kertedben, az iskoládban vagy a helyi parkban található növények alaphőmérsékletét.
 
 ![Grafikon, amelyen a növekedési ütem a hőmérséklet emelkedésével nő, majd a túl magas hőmérséklet hatására csökken](../../../../../translated_images/hu/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-A fenti grafikon a növekedési ütem és a hőmérséklet közötti kapcsolat egy példáját mutatja. Az alaphőmérsékletig nincs növekedés. A növekedési ütem az optimális hőmérséklet eléréséig emelkedik, majd a csúcs után csökken. A maximális hőmérsékletnél a növekedés leáll.
+A fenti grafikon a növekedési ütem és a hőmérséklet közötti kapcsolat egy példáját mutatja. Az alaphőmérséklet alatt nincs növekedés. A növekedési ütem az optimális hőmérsékletig emelkedik, majd a csúcs elérése után csökken. A maximális hőmérsékleten a növekedés leáll.
 
-A grafikon alakja növényfajonként változik. Egyes növényeknél az optimális hőmérséklet fölött meredekebben csökken a növekedés, másoknál pedig lassabban emelkedik az alaphőmérséklettől az optimális hőmérsékletig.
+A grafikon alakja növényfajonként eltér. Egyeseknél az optimális hőmérséklet fölött meredekebb a csökkenés, másoknál pedig lassabb az emelkedés az alap- és az optimális hőmérséklet között.
 
-> 💁 Ahhoz, hogy a gazda a lehető legjobb növekedést érje el, ismernie kell a három hőmérsékleti értéket, és értenie kell az általa termesztett növényekre jellemző grafikonok alakját.
+> 💁 Ahhoz, hogy a gazdálkodó a lehető legjobb növekedést érje el, ismernie kell a három hőmérsékleti értéket, és értenie kell az általa termesztett növények grafikonjainak alakját.
 
-Ha a gazda szabályozni tudja a hőmérsékletet, például egy kereskedelmi melegházban, akkor a növényei igényeihez igazíthatja azt. Egy paradicsomot termesztő kereskedelmi melegházban például nappal körülbelül 25 °C-ra, éjszaka pedig 20 °C-ra állítják a hőmérsékletet a leggyorsabb növekedés érdekében.
+Ha a gazdálkodó szabályozni tudja a hőmérsékletet, például egy kereskedelmi melegágyban, optimalizálhatja a körülményeket a növényei számára. Egy paradicsomot termesztő kereskedelmi melegágyban például nappal körülbelül 25 °C-ra, éjszaka pedig 20 °C-ra állítják a hőmérsékletet a leggyorsabb növekedés érdekében.
 
-> 🍅 Ha ezeket a hőmérsékleteket mesterséges fénnyel, műtrágyával és szabályozott CO<sub>2</sub> -szinttel kombinálják, a kereskedelmi termesztők egész évben termeszthetnek és betakaríthatnak.
+> 🍅 E hőmérsékletek mesterséges megvilágítással, műtrágyákkal és szabályozott CO<sub>2</sub> -szinttel való kombinálásával a kereskedelmi termesztők egész évben nevelhetnek és betakaríthatnak növényeket.
 
-## A környezeti hőmérséklet mérése
+## Környezeti hőmérséklet mérése
 
-A környezeti hőmérséklet IoT-eszközökhöz csatlakoztatott hőmérséklet-érzékelőkkel mérhető.
+A környezeti hőmérséklet mérésére hőmérséklet-érzékelők használhatók IoT-eszközökkel.
 
 ### Feladat – hőmérséklet mérése
 
@@ -82,76 +82,76 @@ A hőmérséklet IoT-eszközzel történő megfigyeléséhez végezd el a megfel
 
 ## Növekedési foknapok
 
-A növekedési foknapok (más néven növekedési fokegységek) a növények hőmérsékleten alapuló növekedésének mérésére szolgálnak. Ha feltételezzük, hogy a növénynek elegendő víz, tápanyag és CO<sub>2</sub>áll rendelkezésére, akkor a hőmérséklet határozza meg a növekedési ütemet.
+A növekedési foknapok (más néven növekedési hőegységek) a növények hőmérséklet alapján történő növekedésének mérésére szolgálnak. Ha feltételezzük, hogy a növénynek elegendő víz, tápanyag és CO<sub>2</sub>áll rendelkezésére, a növekedési ütemet a hőmérséklet határozza meg.
 
-A növekedési foknapokat (GDD) naponta számítják ki: az adott nap Celsius-fokban mért átlaghőmérsékletéből levonják a növény alaphőmérsékletét. Minden növénynek meghatározott számú GDD-re van szüksége a növekedéshez, virágzáshoz vagy a termés beéréséhez. Minél több GDD gyűlik össze naponta, annál gyorsabban nő a növény.
+A növekedési foknapokat (GDD) naponta számítják ki: az adott nap Celsius-fokban mért átlaghőmérsékletéből kivonják a növény alaphőmérsékletét, feltéve, hogy az átlaghőmérséklet meghaladja azt. Minden növénynek meghatározott számú GDD-re van szüksége a növekedéshez, a virágzáshoz, a termésképzéshez és a termés beéréséhez. Minél több GDD gyűlik össze naponta, annál gyorsabban nő a növény.
 
-> 🇺🇸 Az amerikaiak a növekedési foknapokat Fahrenheit-fokban is kiszámíthatják. 5 GDD<sup>C</sup> (Celsius-fokban számított növekedési foknap) 9 GDD-nek felel meg<sup>F</sup> (Fahrenheit-fokban számított növekedési foknap).
+> 🇺🇸 Az amerikaiak Fahrenheit-fokkal is kiszámíthatják a növekedési foknapokat. 5 GDD<sup>C</sup> (Celsius-fokban számított növekedési foknap) 9 GDD-nek felel meg<sup>F</sup> (Fahrenheit-fokban számított növekedési foknap).
 
-A GDD teljes képlete kissé bonyolult, de van egy egyszerűsített egyenlet, amelyet gyakran jó közelítésként használnak:
+A GDD teljes képlete kissé bonyolult, de létezik egy egyszerűsített egyenlet, amelyet gyakran jó közelítésként használnak:
 
-![GDD = a T max és T min összegének fele, mínusz T base](../../../../../translated_images/hu/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = (T max + T min) osztva 2-vel, majd kivonva belőle T base](../../../../../translated_images/hu/gdd-calculation.79b3660f9c5757aa.webp)
 
 * **GDD** – a növekedési foknapok száma
-* **T<sub>max</sub>** – a napi maximum-hőmérséklet Celsius-fokban
-* **T<sub>min</sub>** – a napi minimum-hőmérséklet Celsius-fokban
+* **T<sub>max</sub>** – a napi maximális hőmérséklet Celsius-fokban
+* **T<sub>min</sub>** – a napi minimális hőmérséklet Celsius-fokban
 * **T<sub>base</sub>** – a növény alaphőmérséklete Celsius-fokban
 
-> 💁 Léteznek olyan változatok, amelyek figyelembe veszik a T<sub>max</sub> 30 °C feletti vagy a T<sub>min</sub> T<sub>base</sub>alatti értékeit, de ezeket most figyelmen kívül hagyjuk.
+> 💁 A képletnek vannak olyan változatai is, amelyek figyelembe veszik, ha T<sub>max</sub> 30 °C fölött van, vagy T<sub>min</sub> T<sub>base</sub>alatt van, de ezeket most figyelmen kívül hagyjuk.
 
 ### Példa – kukorica/Kukorica 🌽
 
-A kukorica fajtától függően (vagyis a tengeri) 800–2700 GDD-re van szüksége az éréshez, az alaphőmérséklete pedig 10 °C.
+A kukorica fajtától függően (vagyis a tengeri) 800–2700 GDD-t igényel az éréshez, az alaphőmérséklete pedig 10 °C.
 
-Az alaphőmérséklet fölötti első napon a következő hőmérsékleteket mérték:
+Az alaphőmérsékletet meghaladó első napon a következő hőmérsékleteket mérték:
 
-| Mérés | Hőm. °C |
+| Mérés | Hőmérséklet °C |
 | :---------- | :-----: |
 | Maximum     | 16      |
 | Minimum     | 12      |
 
-Ezeket az értékeket behelyettesítve a számításba:
+Helyettesítsük be ezeket az értékeket a számításba:
 
 * T<sub>max</sub> = 16
 * T<sub>min</sub> = 12
 * T<sub>base</sub> = 10
 
-A számítás eredménye:
+Így a következő számítást kapjuk:
 
-![GDD = a 16 és 12 összegének fele, mínusz 10, vagyis 4](../../../../../translated_images/hu/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = (16 + 12) osztva 2-vel, majd kivonva belőle 10-et; az eredmény 4](../../../../../translated_images/hu/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-A kukorica ezen a napon 4 GDD-t gyűjtött. Ha egy olyan kukoricafajtát feltételezünk, amelynek 800 GDD-re van szüksége az éréshez, akkor még 796 GDD-t kell gyűjtenie az érésig.
+A kukorica ezen a napon 4 GDD-t kapott. Ha olyan kukoricafajtát veszünk, amelynek 800 GDD-napra van szüksége az éréshez, akkor még 796 GDD-re lesz szüksége az érésig.
 
-✅ Nézz utána! Próbáld meg kideríteni, hogy a kertedben, az iskoládban vagy a közeli parkban található növényeknek hány GDD-re van szükségük az éréshez vagy a terméshozáshoz.
+✅ Nézz utána! Próbáld megkeresni a kertedben, az iskoládban vagy a helyi parkban található növények éréséhez vagy terméshozásához szükséges GDD-értéket.
 
 ## A GDD kiszámítása hőmérséklet-érzékelő adatai alapján
 
-A növények nem rögzített időpontok szerint nőnek – például nem ültethetsz el egy magot azzal a biztos tudattal, hogy a növény pontosan 100 nap múlva teremni fog. Gazdaként viszont megbecsülheted, mennyi idő alatt nő meg egy növény, majd naponta ellenőrizheted, hogy beérett-e a termés.
+A növények nem meghatározott dátumok szerint nőnek – például nem ültethetsz el egy magot úgy, hogy biztosan tudd, pontosan 100 nap múlva terem majd a növény. Gazdálkodóként ehelyett nagyjából megbecsülheted, mennyi idő alatt nő meg egy növény, majd naponta ellenőrizheted, hogy beérett-e a termés.
 
-Ez egy nagy gazdaságban jelentős többletmunkát jelent, ráadásul fennáll annak a veszélye, hogy a gazda nem veszi észre azokat a terményeket, amelyek a vártnál korábban beérnek. A hőmérséklet mérésével a gazda kiszámíthatja, hány GDD-t gyűjtött össze a növény, így csak a várható éréshez közeledve kell ellenőriznie a termést.
+Ez egy nagy gazdaságban jelentős többletmunkát jelent, és fennáll a veszélye, hogy a gazdálkodó nem veszi észre, ha a termés váratlanul korán beérik. A hőmérséklet mérésével kiszámítható, hogy a növény mennyi GDD-t kapott, így csak a várható érés közeledtével kell ellenőrizni.
 
-Egy IoT-eszközzel gyűjtött hőmérsékleti adatok segítségével a gazda automatikus értesítést kaphat arról, amikor a növények közel állnak az éréshez. Ennek tipikus felépítése az, hogy az IoT-eszközök mérik a hőmérsékletet, majd MQTT-hez hasonló protokollal, az interneten keresztül közzéteszik a telemetriai adatokat. Ezután a szerverkód fogadja ezeket az adatokat, és elmenti valahová, például egy adatbázisba. Így az adatok később elemezhetők, például egy éjszakai feladat kiszámíthatja az aznapi GDD-t, összegezheti az egyes termények addigi GDD-értékét, és riasztást küldhet, ha egy növény közel áll az éréshez.
+Egy IoT-eszközzel gyűjtött hőmérsékleti adatok alapján a gazdálkodó automatikus értesítést kaphat, amikor a növények közel járnak az éréshez. Ennek egy tipikus felépítése, hogy az IoT-eszközök mérik a hőmérsékletet, majd MQTT-hez hasonló megoldással közzéteszik ezeket a telemetriai adatokat az interneten. Ezután a szerveroldali kód figyeli és elmenti az adatokat valahová, például egy adatbázisba. Így az adatok később elemezhetők, például egy éjszakai feladat kiszámíthatja az aznapi GDD-t, összesítheti az egyes növények addig felhalmozott GDD-értékét, és riasztást küldhet, ha valamelyik növény közel jár az éréshez.
 
-![A telemetriai adatok egy szerverre kerülnek, majd egy adatbázisba mentik őket](../../../../../translated_images/hu/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![A telemetriai adatok egy szerverre kerülnek, majd adatbázisba mentődnek](../../../../../translated_images/hu/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-A szerverkód további információk hozzáadásával is kiegészítheti az adatokat. Például az IoT-eszköz közzétehet egy azonosítót, amely jelzi, melyik eszközről van szó; a szerverkód pedig ennek alapján megkeresheti az eszköz helyét, és azt, hogy milyen terményeket figyel. Alapvető adatokat, például az aktuális időt is hozzáadhatja, mivel egyes IoT-eszközök nem rendelkeznek a pontos idő követéséhez szükséges hardverrel, vagy az interneten keresztüli időlekéréshez további kódra van szükségük.
+A szerveroldali kód további információkkal is kiegészítheti az adatokat. Az IoT-eszköz például közzétehet egy azonosítót, amely jelzi, melyik eszközről van szó. A szerveroldali kód ez alapján megkeresheti az eszköz helyét és az általa megfigyelt növényeket. Alapadatokat, például az aktuális időt is hozzáadhatja, mivel egyes IoT-eszközök nem rendelkeznek a pontos idő nyomon követéséhez szükséges hardverrel, vagy további kód kell ahhoz, hogy az internetről lekérjék az aktuális időt.
 
-✅ Szerinted miért lehet különböző a hőmérséklet az egyes földeken?
+✅ Szerinted miért lehet eltérő a hőmérséklet a különböző földeken?
 
 ### Feladat – hőmérsékleti adatok közzététele
 
-Végezd el a megfelelő útmutató lépéseit, hogy IoT-eszközöddel MQTT-n keresztül közzétehesd a hőmérsékleti adatokat későbbi elemzésre:
+Az IoT-eszközöddel MQTT-n keresztül történő hőmérsékletiadat-közzétételhez és későbbi elemzésükhöz végezd el a megfelelő útmutató lépéseit:
 
 * [Arduino – Wio Terminal](wio-terminal-temp-publish.md)
 * [Egykártyás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-temp-publish.md)
 
 ### Feladat – a hőmérsékleti adatok rögzítése és tárolása
 
-Miután az IoT-eszköz közzéteszi a telemetriai adatokat, megírható az ezeket fogadó és tároló szerverkód. Adatbázis helyett a szerverkód egy vesszővel elválasztott értékeket tartalmazó (CSV) fájlba menti az adatokat. A CSV-fájlok az adatokat szöveges sorokként tárolják, az értékeket vessző választja el egymástól, és minden rekord új sorba kerül. Kényelmes, ember által olvasható, széles körben támogatott fájlformátumot biztosítanak az adatok mentéséhez.
+Miután az IoT-eszköz telemetriai adatokat tesz közzé, megírható a szerveroldali kód, amely feliratkozik ezekre az adatokra és eltárolja őket. Adatbázis helyett a szerveroldali kód vesszővel elválasztott értékeket tartalmazó (CSV) fájlba menti az adatokat. A CSV-fájlok szövegként, sorokba rendezve tárolják az értékeket. Az egyes értékeket vessző választja el, minden rekord pedig új sorba kerül. Kényelmes, ember által olvasható és széles körben támogatott módját jelentik az adatok fájlba mentésének.
 
-A CSV-fájlnak két oszlopa lesz: *dátum* és *hőmérséklet*. A *dátum* oszlopba az üzenet szerver általi fogadásának aktuális dátuma és időpontja kerül, a *hőmérséklet* pedig a telemetriai üzenetből származik.
+A CSV-fájl két oszlopot tartalmaz: *date* és *temperature*. A *date* oszlopba az üzenet szerver általi fogadásának aktuális dátuma és időpontja kerül, a *temperature* pedig a telemetriai üzenetből származik.
 
-1. Ismételd meg a 4. óra lépéseit a telemetriai adatokat fogadó szerverkód létrehozásához. Nem kell kódot hozzáadnod parancsok közzétételéhez.
+1. Ismételd meg a 4. lecke lépéseit, hogy létrehozd a telemetriai adatokra feliratkozó szerveroldali kódot. Nem kell hozzáadnod parancsok közzétételére szolgáló kódot.
 
     A lépések a következők:
 
@@ -161,17 +161,17 @@ A CSV-fájlnak két oszlopa lesz: *dátum* és *hőmérséklet*. A *dátum* oszl
 
     * Kód írása a telemetriai témakörben közzétett MQTT-üzenetek figyelésére
 
-      > ⚠️ Szükség esetén hivatkozhatsz [a 4. óra útmutatójára, amely bemutatja, hogyan készíthetsz Python-alkalmazást telemetria fogadására](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ Szükség esetén megnézheted [a 4. leckében található útmutatót egy telemetriai adatokat fogadó Python-alkalmazás létrehozásáról](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
-    Nevezd el a projekt mappáját `temperature-sensor-server`.
+    Nevezd el a mappát ennek a projektnek a nevével: `temperature-sensor-server`.
 
-1. Győződj meg róla, hogy a `client_name` a projektet tükrözi:
+1. Ellenőrizd, hogy a `client_name` megfelel-e ennek a projektnek:
 
     ```cpp
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Add hozzá a következő importokat a fájl elejéhez, a meglévő importok alá:
+1. Add hozzá a következő importutasításokat a fájl elejéhez, a meglévő importutasítások alá:
 
     ```python
     from os import path
@@ -179,7 +179,7 @@ A CSV-fájlnak két oszlopa lesz: *dátum* és *hőmérséklet*. A *dátum* oszl
     from datetime import datetime
     ```
 
-    Ez egy fájlolvasó könyvtárat, a CSV-fájlok kezeléséhez szükséges könyvtárat, valamint a dátumok és időpontok kezelését segítő könyvtárat importál.
+    Ezzel egy fájlok olvasására szolgáló könyvtárat, egy CSV-fájlok kezelésére szolgáló könyvtárat, valamint dátumok és időpontok kezelését segítő könyvtárat importálsz.
 
 1. Add hozzá a következő kódot a `handle_telemetry` függvény elé:
 
@@ -193,11 +193,11 @@ A CSV-fájlnak két oszlopa lesz: *dátum* és *hőmérséklet*. A *dátum* oszl
             writer.writeheader()
     ```
 
-    Ez a kód néhány állandót határoz meg: a kiírandó fájl nevét és a CSV-fájl oszlopfejléceinek nevét. A CSV-fájlok első sora hagyományosan vesszővel elválasztott oszlopfejléceket tartalmaz.
+    Ez a kód néhány állandót definiál a kiírandó fájl nevéhez és a CSV-fájl oszlopfejléceihez. A CSV-fájl első sora hagyományosan vesszővel elválasztott oszlopfejléceket tartalmaz.
 
     The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Add hozzá a következő kódot a `handle_telemetry` függvény végéhez:
+1. Adja hozzá a következő kódot a(z) `handle_telemetry` függvény végéhez:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
@@ -205,9 +205,9 @@ A CSV-fájlnak két oszlopa lesz: *dátum* és *hőmérséklet*. A *dátum* oszl
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
 
-    A kód megnyitja a CSV-fájlt, majd egy új sort fűz a végéhez. A sor az aktuális dátumot és időt ember által olvasható formátumban, majd az IoT-eszközről kapott hőmérsékletet tartalmazza. Az adatokat [ISO 8601-formátumban](https://wikipedia.org/wiki/ISO_8601) tárolja, az időzónával, de mikroszekundumok nélkül.
+    Ez a kód megnyitja a CSV-fájlt, majd egy új sort fűz a végéhez. A sor az aktuális dátumot és időt ember által olvasható formátumban, majd az IoT-eszköztől kapott hőmérsékletet tartalmazza. Az adatok [ISO 8601 formátumban](https://wikipedia.org/wiki/ISO_8601) kerülnek tárolásra, időzónával, de mikroszekundumok nélkül.
 
-1. Futtasd ezt a kódot az előzőekhez hasonlóan, és ügyelj arra, hogy az IoT-eszközöd adatokat küldjön. Egy `temperature.csv` nevű CSV-fájl ugyanabban a mappában jön létre. Ha megnyitod, dátum/időpontokat és hőmérséklet-méréseket láthatsz:
+1. Futtassa ezt a kódot ugyanúgy, mint korábban, és győződjön meg arról, hogy az IoT-eszköz adatokat küld. Egy `temperature.csv` nevű CSV-fájl jön létre ugyanabban a mappában. Ha megnyitja, dátumokat, időpontokat/és hőmérsékleti méréseket fog látni:
 
     ```output
     date,temperature
@@ -216,44 +216,44 @@ A CSV-fájlnak két oszlopa lesz: *dátum* és *hőmérséklet*. A *dátum* oszl
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Futtasd ezt a kódot egy ideig az adatok rögzítéséhez. Ideális esetben egy teljes napig futtasd, hogy elegendő adat gyűljön össze a GDD kiszámításához.
+1. Futtassa ezt a kódot egy ideig az adatok rögzítéséhez. Ideális esetben egy teljes napon át futtassa, hogy elegendő adat gyűljön össze a GDD kiszámításához.
 
-    > 💁 Ha a Virtual IoT Device-ot használod, jelöld be a véletlenszerű érték jelölőnégyzetet, és állíts be egy tartományt, hogy ne mindig ugyanazt a hőmérsékletet kapd vissza.
-    ![Jelöld be a véletlenszerű érték jelölőnégyzetet, és állíts be egy tartományt](../../../../../translated_images/hu/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+    > 💁 Ha virtuális IoT-eszközt használ, jelölje be a véletlenszerű értékek jelölőnégyzetet, és állítson be egy tartományt, hogy ne mindig ugyanazt a hőmérsékletet kapja vissza.
+    ![Jelölje be a véletlenszerű értékek jelölőnégyzetet, és állítson be egy tartományt](../../../../../translated_images/hu/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
 
-    > 💁 Ha egy teljes napig szeretnéd futtatni a programot, gondoskodnod kell arról, hogy a szerverkódot futtató számítógép ne menjen alvó módba. Ehhez módosíthatod az energiagazdálkodási beállításokat, vagy futtathatsz például egy [rendszerébresztő Python-szkriptet](https://github.com/jaqsparow/keep-system-active).
+    > 💁 Ha ezt egy teljes napon át szeretné futtatni, győződjön meg róla, hogy a szerverkódot futtató számítógép nem fog alvó módba lépni. Ehhez módosítsa az energiagazdálkodási beállításokat, vagy futtasson például egy [ilyen, a rendszert aktívan tartó Python-szkriptet](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Ezt a kódot a [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) mappában találod.
+> 💁 Ezt a kódot a következő mappában találja: [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) mappa.
 
 ### Feladat – GDD kiszámítása a tárolt adatok alapján
 
 Miután a szerver hőmérsékleti adatokat rögzített, kiszámítható a növény GDD-értéke.
 
-A manuális számítás lépései a következők:
+A kézi számítás lépései a következők:
 
-1. Keresd meg a növény alap-hőmérsékletét. Például az eper esetében ez 10 °C.
+1. Keresse meg a növény alap-hőmérsékletét. Például az eper esetében az alap-hőmérséklet 10 °C.
 
-1. A `temperature.csv`alapján keresd meg a nap legmagasabb és legalacsonyabb hőmérsékletét
+1. A `temperature.csv`alapján keresse meg az adott nap legmagasabb és legalacsonyabb hőmérsékletét
 
-1. A korábban megadott GDD-számítással számítsd ki a GDD-értéket
+1. A korábban bemutatott GDD-számítással számítsa ki a GDD-értéket
 
-Például, ha a nap legmagasabb hőmérséklete 25 °C, a legalacsonyabb pedig 12 °C:
+Például, ha a napi legmagasabb hőmérséklet 25 °C, a legalacsonyabb pedig 12 °C:
 
-![GDD = (25 + 12) osztva 2-vel, majd az eredményből vonj ki 10-et; így 8,5-öt kapsz](../../../../../translated_images/hu/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![A GDD = (25 + 12) osztva 2-vel, majd az eredményből 10-et kivonva 8,5-öt kapunk](../../../../../translated_images/hu/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Ezért az eper **8.5** GDD-t kapott. Az epernek körülbelül 250 GDD-re van szüksége a terméshozáshoz, tehát még várni kell egy ideig.
+Ennek megfelelően az eper **8.5** GDD-t kapott. Az epernek körülbelül 250 GDD-re van szüksége a terméshez, tehát még várni kell egy ideig.
 
 ---
 
 ## 🚀 Kihívás
 
-A növények növekedéséhez a hőn kívül másra is szükség van. Mik ezek?
+A növények növekedéséhez nemcsak melegre van szükség. Mi minden más szükséges még?
 
-Nézz utána, vannak-e olyan érzékelők, amelyek ezeket mérni tudják. És milyen beavatkozókkal lehetne szabályozni ezeket az értékeket? Hogyan állítanál össze egy vagy több IoT-eszközt a növények növekedésének optimalizálására?
+Keresse meg, hogy ezek mérésére léteznek-e érzékelők. Mi a helyzet az ezeket a szinteket szabályozó beavatkozókkal? Hogyan állítana össze egy vagy több IoT-eszközt a növények növekedésének optimalizálására?
 
 ## Előadás utáni kvíz
 
@@ -261,13 +261,13 @@ Nézz utána, vannak-e olyan érzékelők, amelyek ezeket mérni tudják. És mi
 
 ## Áttekintés és önálló tanulás
 
-* Olvass többet a digitális mezőgazdaságról a [Digitális mezőgazdaság Wikipédia-oldalán](https://wikipedia.org/wiki/Digital_agriculture). Olvass többet a precíziós mezőgazdaságról is a [Precíziós mezőgazdaság Wikipédia-oldalán](https://wikipedia.org/wiki/Precision_agriculture).
-* A növekedési foknapok teljes számítása összetettebb az itt bemutatott egyszerűsített változatnál. A bonyolultabb képletről és az alapérték alatti hőmérsékletek kezeléséről a [Növekedési foknapok Wikipédia-oldalán](https://wikipedia.org/wiki/Growing_degree-day).
-* A jövőben élelmiszerhiány léphet fel, ha továbbra is a jelenlegi mezőgazdasági módszereket használjuk. Tudj meg többet a csúcstechnológiás gazdálkodási módszerekről ebben a [YouTube-videóban a jövő csúcstechnológiás farmjairól](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Olvasson többet a digitális mezőgazdaságról a [digitális mezőgazdaságról szóló Wikipédia-oldalon](https://wikipedia.org/wiki/Digital_agriculture). Olvasson többet a precíziós mezőgazdaságról is a következő oldalon: [precíziós mezőgazdaságról szóló Wikipédia-oldal](https://wikipedia.org/wiki/Precision_agriculture).
+* A növekedési foknapok teljes számítása bonyolultabb az itt bemutatott egyszerűsített változatnál. Olvasson többet a bonyolultabb képletről, valamint arról, hogyan kell kezelni az alapérték alatti hőmérsékleteket a következő oldalon: [Növekedési foknapok – Wikipédia](https://wikipedia.org/wiki/Growing_degree-day).
+* A jövőben élelmiszerhiány alakulhat ki, még akkor is, ha továbbra is ugyanazokat a mezőgazdasági módszereket alkalmazzuk. Tudjon meg többet a csúcstechnológiás gazdálkodási módszerekről ebben a [a jövő csúcstechnológiás farmjairól szóló YouTube-videóban](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Feladat
 
-[A GDD-adatok megjelenítése Jupyter Notebook segítségével](assignment.md)
+[GDD-adatok megjelenítése Jupyter Notebook használatával](assignment.md)
 
 ---
 

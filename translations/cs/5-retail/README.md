@@ -1,25 +1,27 @@
-# Maloobchod - využití IoT k řízení úrovní zásob
+# Maloobchod – využití IoT ke správě skladových zásob
 
-Poslední etapou, než se krmivo dostane ke spotřebitelům, je maloobchod – trhy, zelinářství, supermarkety a obchody, které prodávají produkty spotřebitelům. Tyto obchody chtějí zajistit, aby měly na regálech zboží, které si zákazníci mohou prohlédnout a koupit.
+Poslední fází cesty potravin k zákazníkům je maloobchod – tržiště, prodejny zeleniny, supermarkety a obchody, které prodávají produkty spotřebitelům. Tyto obchody chtějí mít jistotu, že mají produkty vystavené v regálech, aby si jich zákazníci všimli a mohli si je koupit.
 
-Jedním z nejvíce manuálních a časově náročných úkolů v potravinových obchodech, zejména ve velkých supermarketech, je zajištění, že regály jsou doplněny. Kontrola jednotlivých regálů, aby se zajistilo, že mezery jsou vyplněny zbožím ze skladů.
+Jedním z nejvíce manuálních a časově náročných úkolů v prodejnách potravin, zejména ve velkých supermarketech, je zajištění plných regálů. Je třeba kontrolovat jednotlivé regály a doplňovat případná prázdná místa produkty ze skladů.
 
-IoT může s tímto úkolem pomoci, a to pomocí AI modelů běžících na IoT zařízeních, které počítají zásoby. Tyto modely strojového učení nejen klasifikují obrázky, ale dokážou také detekovat jednotlivé objekty a počítat je.
+IoT s tím může pomoci: na zařízeních IoT poběží modely AI, které budou počítat zásoby. Využijí modely strojového učení, které obrázky nejen klasifikují, ale dokážou rozpoznat a spočítat jednotlivé objekty.
 
-V těchto 2 lekcích se naučíte, jak trénovat AI modely založené na obrázcích pro počítání zásob a jak tyto modely spouštět na IoT zařízeních.
+V těchto 2 lekcích se naučíte trénovat modely AI založené na obrázcích, které počítají zásoby, a spouštět tyto modely na zařízeních IoT.
 
-> 💁 Tyto lekce využijí některé cloudové zdroje. Pokud nedokončíte všechny lekce v tomto projektu, nezapomeňte [vyčistit svůj projekt](../clean-up.md).
+> 💁 V těchto lekcích budete využívat některé cloudové prostředky. Pokud nedokončíte všechny lekce v tomto projektu, nezapomeňte [uklidit svůj projekt](../clean-up.md).
 
 ## Témata
 
-1. [Trénink detektoru zásob](./lessons/1-train-stock-detector/README.md)
-1. [Kontrola zásob z IoT zařízení](./lessons/2-check-stock-device/README.md)
+1. [Natrénujte detektor zásob](./lessons/1-train-stock-detector/README.md)
+1. [Zkontrolujte zásoby ze zařízení IoT](./lessons/2-check-stock-device/README.md)
 
 ## Poděkování
 
-Všechny lekce byly napsány s ♥️ od [Jim Bennett](https://GitHub.com/JimBobBennett)
+Všechny lekce napsal s ♥️ [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

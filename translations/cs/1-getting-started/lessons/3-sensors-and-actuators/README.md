@@ -1,16 +1,16 @@
 # Interakce s fyzickým světem pomocí senzorů a akčních členů
 
-![Přehled lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-3.cc3b7b4cd646de59.webp)
+![Přehled této lekce ve formě sketchnotu](../../../../../translated_images/cs/lesson-3.cc3b7b4cd646de59.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnot vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte jeho větší verzi.
 
-Tato lekce byla součástí série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) od [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekce byla rozdělena do dvou videí - hodinové lekce a hodinové konzultace, kde se podrobněji probíraly části lekce a odpovídalo se na otázky.
+Tato lekce byla součástí série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) pořádané [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekce byla rozdělena do dvou videí – hodinové lekce a hodinových konzultačních hodin, během nichž jsme se podrobněji věnovali některým částem lekce a odpovídali na otázky.
 
 [![Lekce 3: Interakce s fyzickým světem pomocí senzorů a akčních členů](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Lekce 3: Interakce s fyzickým světem pomocí senzorů a akčních členů - Konzultace](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Lekce 3: Interakce s fyzickým světem pomocí senzorů a akčních členů – konzultační hodiny](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
-> 🎥 Klikněte na obrázky výše pro zhlédnutí videí
+> 🎥 Kliknutím na obrázky výše přehrajete videa
 
 ## Kvíz před lekcí
 
@@ -18,204 +18,207 @@ Tato lekce byla součástí série [Hello IoT](https://youtube.com/playlist?list
 
 ## Úvod
 
-Tato lekce vás seznámí se dvěma důležitými koncepty pro vaše IoT zařízení - senzory a akčními členy. Prakticky si je vyzkoušíte, přidáte světelný senzor do svého IoT projektu a poté přidáte LED diodu, která bude ovládána úrovní světla, čímž vytvoříte noční světlo.
+V této lekci se seznámíte se dvěma důležitými součástmi zařízení IoT – senzory a akčními členy. Vyzkoušíte si práci s oběma: do svého projektu IoT přidáte světelný senzor a poté LED diodu ovládanou podle úrovně osvětlení, čímž vytvoříte noční světlo.
 
-V této lekci se budeme zabývat:
+V této lekci se budeme věnovat těmto tématům:
 
-* [Co jsou senzory?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Použití senzoru](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Typy senzorů](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Co jsou akční členy?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Použití akčního členu](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Typy akčních členů](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Co jsou senzory?](#what-are-sensors)
+* [Použití senzoru](#use-a-sensor)
+* [Typy senzorů](#sensor-types)
+* [Co jsou akční členy?](#what-are-actuators)
+* [Použití akčního členu](#use-an-actuator)
+* [Typy akčních členů](#actuator-types)
 
 ## Co jsou senzory?
 
-Senzory jsou hardwarová zařízení, která snímají fyzický svět - měří jednu nebo více vlastností svého okolí a posílají informace do IoT zařízení. Existuje obrovské množství senzorů, protože je možné měřit mnoho různých věcí, od přírodních vlastností, jako je teplota vzduchu, až po fyzické interakce, jako je pohyb.
+Senzory jsou hardwarová zařízení, která vnímají fyzický svět – měří jednu nebo více jeho vlastností a předávají informace zařízení IoT. Existuje obrovské množství senzorů, protože lze měřit mnoho různých věcí – od přírodních vlastností, jako je teplota vzduchu, až po fyzické interakce, jako je pohyb.
 
 Mezi běžné senzory patří:
 
-* Teplotní senzory - měří teplotu vzduchu nebo teplotu prostředí, ve kterém se nacházejí. Pro hobby projekty a vývojáře jsou často kombinovány s měřením tlaku vzduchu a vlhkosti v jednom senzoru.
-* Tlačítka - detekují, kdy jsou stisknuta.
-* Světelné senzory - detekují úroveň světla a mohou být zaměřeny na konkrétní barvy, UV světlo, IR světlo nebo obecné viditelné světlo.
-* Kamery - snímají vizuální reprezentaci světa prostřednictvím fotografií nebo streamování videa.
-* Akcelerometry - detekují pohyb v několika směrech.
-* Mikrofony - snímají zvuk, buď obecnou úroveň zvuku, nebo směrový zvuk.
+* Teplotní senzory – snímají teplotu vzduchu nebo teplotu prostředí, do kterého jsou ponořené. Pro nadšence a vývojáře bývají často kombinované se senzorem tlaku vzduchu a vlhkosti v jediném zařízení.
+* Tlačítka – zaznamenávají, když jsou stisknuta.
+* Světelné senzory – detekují úroveň osvětlení a mohou snímat konkrétní barvy, UV záření, IR záření nebo obecně viditelné světlo.
+* Kamery – snímají obraz světa tím, že pořizují fotografie nebo streamují video.
+* Akcelerometry – snímají pohyb v několika směrech.
+* Mikrofony – snímají zvuk, ať už obecnou úroveň hlasitosti, nebo směrový zvuk.
 
-✅ Udělejte si průzkum. Jaké senzory má váš telefon?
+✅ Proveďte průzkum. Jaké senzory má váš telefon?
 
-Všechny senzory mají jedno společné - převádějí to, co snímají, na elektrický signál, který může být interpretován IoT zařízením. Jak je tento elektrický signál interpretován, závisí na senzoru a také na komunikačním protokolu, který se používá k přenosu dat do IoT zařízení.
+Všechny senzory mají jedno společné – převádějí to, co snímají, na elektrický signál, který lze interpretovat zařízením IoT. Způsob interpretace tohoto elektrického signálu závisí na senzoru i na komunikačním protokolu používaném pro komunikaci se zařízením IoT.
 
 ## Použití senzoru
 
-Postupujte podle příslušného návodu níže a přidejte senzor do svého IoT zařízení:
+Podle příslušného návodu níže přidejte do svého zařízení IoT senzor:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Jednodeskový počítač - Raspberry Pi](pi-sensor.md)
-* [Jednodeskový počítač - Virtuální zařízení](virtual-device-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-sensor.md)
+* [Jednodeskový počítač – Raspberry Pi](pi-sensor.md)
+* [Jednodeskový počítač – virtuální zařízení](virtual-device-sensor.md)
 
 ## Typy senzorů
 
-Senzory mohou být buď analogové, nebo digitální.
+Senzory jsou buď analogové, nebo digitální.
 
 ### Analogové senzory
 
-Některé z nejzákladnějších senzorů jsou analogové. Tyto senzory přijímají napětí z IoT zařízení, senzorové komponenty toto napětí upravují a napětí, které senzor vrací, je měřeno pro získání hodnoty senzoru.
+Mezi nejjednodušší senzory patří analogové senzory. Zařízení IoT do těchto senzorů přivádí napětí, součástky senzoru toto napětí upraví a napětí vrácené senzorem se změří, aby bylo možné určit hodnotu senzoru.
 
-> 🎓 Napětí je měřítkem toho, jak velký "tah" je potřeba k přenosu elektřiny z jednoho místa na druhé, například z kladného pólu baterie na záporný pól. Například standardní AA baterie má 1,5V (V je symbol pro volty) a může tlačit elektřinu silou 1,5V z kladného pólu na záporný. Různé elektrické komponenty vyžadují různá napětí, například LED dioda může svítit při napětí mezi 2-3V, ale 100W žárovka by potřebovala 240V. Více o napětí si můžete přečíst na [stránce o napětí na Wikipedii](https://wikipedia.org/wiki/Voltage).
+> 🎓 Napětí vyjadřuje, jak velká síla působí na přesun elektřiny z jednoho místa na druhé, například z kladného pólu baterie na záporný. Například běžná baterie AA má napětí 1,5 V (V je značka pro volty) a dokáže tlačit elektřinu silou 1,5 V od kladného pólu k zápornému. Různá elektrická zařízení vyžadují ke své činnosti různá napětí. Například LED dioda může svítit při napětí 2–3 V, ale žárovka s vláknem o příkonu 100 W potřebuje 240 V. Více informací o napětí najdete na stránce [o napětí na Wikipedii](https://wikipedia.org/wiki/Voltage).
 
-Jedním z příkladů je potenciometr. Jedná se o otočný knoflík, který můžete otáčet mezi dvěma polohami, a senzor měří úhel otočení.
+Příkladem je potenciometr. Jde o otočný ovladač, který lze otáčet mezi dvěma polohami; senzor měří jeho natočení.
 
-![Potenciometr nastavený na střední hodnotu, přijímá 5 voltů a vrací 3,8 voltů](../../../../../translated_images/cs/potentiometer.35a348b9ce22f6ec.webp)
+![Potenciometr nastavený do střední polohy: při vstupním napětí 5 voltů vrací 3,8 voltu](../../../../../translated_images/cs/potentiometer.35a348b9ce22f6ec.webp)
 
-IoT zařízení pošle elektrický signál do potenciometru s napětím, například 5 voltů (5V). Jakmile je potenciometr nastaven, mění napětí, které vychází na druhé straně. Představte si potenciometr označený jako knoflík, který jde od 0 do [11](https://wikipedia.org/wiki/Up_to_eleven), například jako ovladač hlasitosti na zesilovači. Když je potenciometr v poloze úplně vypnuto (0), vychází 0V (0 voltů). Když je v poloze úplně zapnuto (11), vychází 5V (5 voltů).
+Zařízení IoT vyšle do potenciometru elektrický signál o určitém napětí, například 5 voltů (5 V). Při nastavování potenciometru se mění napětí na jeho výstupu. Představte si potenciometr v podobě ovladače se stupnicí od 0 do [11](https://wikipedia.org/wiki/Up_to_eleven), například knoflík hlasitosti na zesilovači. Když je potenciometr úplně vypnutý, (0) pak bude výstupní napětí 0 V (0 voltů) Když je úplně zapnutý, (11), bude výstupní napětí 5 V (5 voltů) .
 
-> 🎓 Toto je zjednodušení, více o potenciometrech a proměnných odporech si můžete přečíst na [stránce o potenciometrech na Wikipedii](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 Jde o zjednodušené vysvětlení. Více informací o potenciometrech a proměnných rezistorech najdete na [stránce Wikipedie věnované potenciometrům](https://wikipedia.org/wiki/Potentiometer).
 
-Napětí, které vychází ze senzoru, je poté čteno IoT zařízením a zařízení na něj může reagovat. V závislosti na senzoru může být toto napětí libovolná hodnota nebo může odpovídat standardní jednotce. Například analogový teplotní senzor založený na [termistoru](https://wikipedia.org/wiki/Thermistor) mění svůj odpor v závislosti na teplotě. Výstupní napětí může být poté převedeno na teplotu v Kelvinech a odpovídajícím způsobem na °C nebo °F pomocí výpočtů v kódu.
+Napětí na výstupu senzoru pak přečte zařízení IoT, které na něj může reagovat. Podle senzoru může být toto napětí libovolnou hodnotou nebo může odpovídat standardní jednotce. Například analogový teplotní senzor založený na součástce [termistor](https://wikipedia.org/wiki/Thermistor) mění svůj odpor v závislosti na teplotě. Výstupní napětí pak lze pomocí výpočtů v kódu převést na teplotu v kelvinech, a následně také na °C nebo °F.
 
-✅ Co si myslíte, že se stane, pokud senzor vrátí vyšší napětí, než bylo odesláno (například z externího zdroje napájení)? ⛔️ NEZKOUŠEJTE to.
+✅ Co myslíte, že se stane, pokud senzor vrátí vyšší napětí, než jaké do něj bylo přivedeno (například z externího napájecího zdroje)? ⛔️ NEZKOUŠEJTE to.
 
-#### Převod z analogu na digitál
+#### Převod analogového signálu na digitální
 
-IoT zařízení jsou digitální - nemohou pracovat s analogovými hodnotami, pouze s 0 a 1. To znamená, že analogové hodnoty senzorů musí být převedeny na digitální signál, než mohou být zpracovány. Mnoho IoT zařízení má převodníky z analogu na digitál (ADC), které převádějí analogové vstupy na digitální reprezentace jejich hodnot. Senzory mohou také pracovat s ADC prostřednictvím připojovací desky. Například v ekosystému Seeed Grove s Raspberry Pi se analogové senzory připojují ke specifickým portům na 'hat', který sedí na Pi a je připojen k GPIO pinům Pi. Tento hat má ADC, který převádí napětí na digitální signál, který může být odeslán z GPIO pinů Pi.
+Zařízení IoT jsou digitální – nedokážou pracovat s analogovými hodnotami, pracují pouze s nulami a jedničkami. Hodnoty z analogových senzorů je proto před zpracováním nutné převést na digitální signál. Mnoho zařízení IoT obsahuje analogově-digitální převodníky (ADC) , které převádějí analogové vstupy na digitální reprezentaci jejich hodnot. Senzory mohou s ADC pracovat také prostřednictvím propojovací desky. Například v ekosystému Seeed Grove s Raspberry Pi se analogové senzory připojují ke konkrétním portům na přídavné desce („hat“), která se nasadí na Pi a připojí k jeho pinům GPIO. Tato deska obsahuje ADC, který převede napětí na digitální signál, jenž lze odeslat přes piny GPIO zařízení Pi.
 
-Představte si, že máte analogový světelný senzor připojený k IoT zařízení, které používá 3,3V a vrací hodnotu 1V. Tento 1V nemá v digitálním světě žádný význam, takže musí být převeden. Napětí bude převedeno na analogovou hodnotu pomocí stupnice v závislosti na zařízení a senzoru. Jedním z příkladů je světelný senzor Seeed Grove, který vrací hodnoty od 0 do 1 023. Pro tento senzor běžící na 3,3V by výstup 1V odpovídal hodnotě 300. IoT zařízení nemůže pracovat s hodnotou 300 jako s analogovou hodnotou, takže hodnota by byla převedena na `0000000100101100`, což je binární reprezentace čísla 300 vytvořená Grove hatem. Tato hodnota by pak byla zpracována IoT zařízením.
+Představte si, že máte k zařízení IoT používajícímu napětí 3,3 V připojený analogový světelný senzor, který vrací hodnotu 1 V. Tato hodnota 1 V nemá v digitálním světě žádný význam, a proto ji musíme převést. Napětí se převede na analogovou hodnotu pomocí stupnice, která závisí na zařízení a senzoru. Příkladem je světelný senzor Seeed Grove, který poskytuje hodnoty od 0 do 1 023. U tohoto senzoru napájeného napětím 3,3 V odpovídá výstup 1 V hodnotě 300. Zařízení IoT nedokáže zpracovat hodnotu 300 jako analogovou hodnotu, takže ji deska Grove převede na `0000000100101100`, binární reprezentaci čísla 300. Zařízení IoT ji pak zpracuje.
 
-✅ Pokud neznáte binární soustavu, udělejte si malý průzkum a zjistěte, jak jsou čísla reprezentována pomocí 0 a 1. [Úvod do binární soustavy na BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) je skvělým místem, kde začít.
+✅ Pokud neznáte binární soustavu, trochu si o ní zjistěte a naučte se, jak se čísla zapisují pomocí nul a jedniček. Dobrým začátkem je lekce [BBC Bitesize, která představuje binární soustavu](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) .
 
-Z pohledu programování je toto obvykle řešeno knihovnami, které jsou dodávány se senzory, takže se o tento převod nemusíte starat sami. Pro světelný senzor Grove byste použili Python knihovnu a zavolali vlastnost `light`, nebo použili Arduino knihovnu a zavolali `analogRead` pro získání hodnoty 300.
+Z pohledu programování se o to obvykle starají knihovny dodávané se senzory, takže se tímto převodem nemusíte zabývat. Pro světelný senzor Grove použijete knihovnu Pythonu a zavoláte `light` vlastnost, nebo použijete knihovnu Arduino a zavoláte `analogRead` , abyste získali hodnotu 300.
 
 ### Digitální senzory
 
-Digitální senzory, stejně jako analogové senzory, detekují svět kolem sebe pomocí změn elektrického napětí. Rozdíl je v tom, že vracejí digitální signál, buď měřením pouze dvou stavů, nebo použitím vestavěného ADC. Digitální senzory jsou stále běžnější, aby se předešlo nutnosti používat ADC buď na připojovací desce, nebo přímo na IoT zařízení.
+Digitální senzory podobně jako analogové snímají okolní svět pomocí změn elektrického napětí. Rozdíl je v tom, že vysílají digitální signál – buď měří pouze dva stavy, nebo využívají vestavěný ADC. Digitální senzory jsou stále běžnější, protože odpadá potřeba používat ADC v propojovací desce nebo přímo v zařízení IoT.
 
-Nejjednodušším digitálním senzorem je tlačítko nebo spínač. Jedná se o senzor se dvěma stavy, zapnuto nebo vypnuto.
+Nejjednodušším digitálním senzorem je tlačítko nebo spínač. Jde o senzor se dvěma stavy: zapnuto a vypnuto.
 
-![Tlačítko přijímá 5 voltů. Když není stisknuto, vrací 0 voltů, když je stisknuto, vrací 5 voltů](../../../../../translated_images/cs/button.eadb560b77ac45e5.webp)
+![Do tlačítka se přivádí 5 voltů. Když není stisknuté, vrací 0 voltů; když je stisknuté, vrací 5 voltů](../../../../../translated_images/cs/button.eadb560b77ac45e5.webp)
 
-Piny na IoT zařízeních, jako jsou GPIO piny, mohou tento signál přímo měřit jako 0 nebo 1. Pokud je napětí odeslané stejné jako napětí vrácené, hodnota je 1, jinak je hodnota 0. Není potřeba signál převádět, může být pouze 1 nebo 0.
+Piny zařízení IoT, například piny GPIO, mohou tento signál přímo změřit jako 0 nebo 1. Pokud je přivedené napětí stejné jako vrácené napětí, načtená hodnota je 1, jinak je 0. Signál není třeba převádět; může mít pouze hodnotu 1 nebo 0.
 
-> 💁 Napětí nikdy není přesné, zejména protože komponenty v senzoru mají určitý odpor, takže obvykle existuje tolerance. Například GPIO piny na Raspberry Pi pracují na 3,3V a čtou návratový signál nad 1,8V jako 1, pod 1,8V jako 0.
+> 💁 Napětí nikdy nejsou zcela přesná, zejména proto, že součástky v senzoru mají určitý odpor, takže se obvykle počítá s tolerancí. Například piny GPIO na Raspberry Pi pracují s napětím 3,3 V a vrácený signál nad 1,8 V vyhodnotí jako 1, zatímco signál pod 1,8 V jako 0.
 
-* 3,3V jde do tlačítka. Tlačítko je vypnuté, takže vychází 0V, což dává hodnotu 0.
-* 3,3V jde do tlačítka. Tlačítko je zapnuté, takže vychází 3,3V, což dává hodnotu 1.
+* Do tlačítka vstupuje 3,3 V. Tlačítko je vypnuté, takže na výstupu je 0 V a výsledná hodnota je 0
+* Do tlačítka vstupuje 3,3 V. Tlačítko je zapnuté, takže na výstupu jsou 3,3 V a výsledná hodnota je 1
 
-Pokročilejší digitální senzory čtou analogové hodnoty a poté je převádějí pomocí vestavěných ADC na digitální signály. Například digitální teplotní senzor stále používá termočlánek stejným způsobem jako analogový senzor a stále měří změnu napětí způsobenou odporem termočlánku při aktuální teplotě. Místo vrácení analogové hodnoty a spoléhání se na zařízení nebo připojovací desku pro převod na digitální signál, vestavěný ADC v senzoru hodnotu převede a odešle ji jako sérii 0 a 1 do IoT zařízení. Tyto 0 a 1 jsou odesílány stejným způsobem jako digitální signál pro tlačítko, kde 1 znamená plné napětí a 0 znamená 0V.
+Pokročilejší digitální senzory snímají analogové hodnoty a poté je pomocí integrovaných ADC převádějí na digitální signály. Například digitální teplotní senzor stále používá termočlánek stejně jako analogový senzor a stále měří změnu napětí způsobenou odporem termočlánku při aktuální teplotě. Namísto toho, aby vracel analogovou hodnotu a spoléhal se na převod zařízení nebo propojovací desky na digitální signál, provede převod ADC integrovaný přímo v senzoru a odešle zařízení IoT řadu nul a jedniček. Tyto nuly a jedničky se odesílají stejně jako digitální signál z tlačítka: hodnota 1 odpovídá plnému napětí a hodnota 0 napětí 0 V.
 
-![Digitální teplotní senzor převádí analogové čtení na binární data s 0 jako 0 voltů a 1 jako 5 voltů před odesláním do IoT zařízení](../../../../../translated_images/cs/temperature-as-digital.85004491b977bae1.webp)
+![Digitální teplotní senzor převádí analogové měření na binární data, kde 0 odpovídá 0 voltům a 1 odpovídá 5 voltům, a poté je odesílá do zařízení IoT](../../../../../translated_images/cs/temperature-as-digital.85004491b977bae1.webp)
 
-Odesílání digitálních dat umožňuje senzorům být složitější a odesílat podrobnější data, dokonce i šifrovaná data pro bezpečné senzory. Jedním z příkladů je kamera. Jedná se o senzor, který zachycuje obraz a odesílá jej jako digitální data obsahující tento obraz, obvykle v komprimovaném formátu, jako je JPEG, aby jej mohlo číst IoT zařízení. Může dokonce streamovat video zachycením obrazů a odesíláním buď kompletního obrazu snímek po snímku, nebo komprimovaného video streamu.
+Odesílání digitálních dat umožňuje vytvářet složitější senzory a posílat podrobnější údaje, včetně šifrovaných dat pro zabezpečené senzory. Příkladem je kamera. Jde o senzor, který zachytí obraz a odešle jej jako digitální data, obvykle v komprimovaném formátu, například JPEG, aby jej zařízení IoT mohlo zpracovat. Kamera může také streamovat video: snímá obrazy a odesílá buď celý obraz po jednotlivých snímcích, nebo komprimovaný videosignál.
 
 ## Co jsou akční členy?
 
-Akční členy jsou opakem senzorů - převádějí elektrický signál z vašeho IoT zařízení na interakci s fyzickým světem, jako je vyzařování světla nebo zvuku, nebo pohyb motoru.
+Akční členy jsou opakem senzorů – převádějí elektrický signál ze zařízení IoT na interakci s fyzickým světem, například na vyzařování světla či zvuku nebo na pohyb motoru.
 
 Mezi běžné akční členy patří:
 
-* LED - vyzařují světlo, když jsou zapnuté.
-* Reproduktor - vyzařují zvuk na základě signálu, od jednoduchého bzučáku po reproduktor, který může přehrávat hudbu.
-* Krokový motor - převádí signál na definované množství rotace, například otočení knoflíku o 90°.
-* Relé - jedná se o spínače, které lze zapnout nebo vypnout elektrickým signálem. Umožňují malé napětí z IoT zařízení zapnout větší napětí.
-* Obrazovky - jedná se o složitější akční členy, které zobrazují informace na více segmentovém displeji. Obrazovky se liší od jednoduchých LED displejů po vysokorozlišení video monitory.
+* LED diody – po zapnutí vyzařují světlo
+* Reproduktor – vydává zvuk podle přijatého signálu, od jednoduchého bzučáku až po reproduktor, který přehrává hudbu
+* Krokový motor – převádí signál na přesně určený úhel otočení, například otočení ovladače o 90°
+* Relé – spínače, které lze zapnout nebo vypnout elektrickým signálem. Umožňují nízkým napětím ze zařízení IoT zapínat vyšší napětí.
+* Obrazovky – složitější akční členy, které zobrazují informace na vícesegmentovém displeji. Mohou to být jednoduché LED displeje i monitory s vysokým rozlišením pro zobrazování videa.
 
-✅ Udělejte si průzkum. Jaké akční členy má váš telefon?
+✅ Proveďte průzkum. Jaké akční členy má váš telefon?
 
 ## Použití akčního členu
 
-Postupujte podle příslušného návodu níže a přidejte akční člen do svého IoT zařízení, který bude ovládán senzorem, abyste vytvořili IoT noční světlo. Bude shromažďovat úrovně světla ze světelného senzoru a používat akční člen ve formě LED diody k vyzařování světla, když je detekovaná úroveň světla příliš nízká.
+Podle příslušného návodu níže přidejte do svého zařízení IoT akční člen ovládaný senzorem a vytvořte noční světlo IoT. Zařízení bude snímat úroveň osvětlení světelným senzorem a pomocí LED diody bude vyzařovat světlo, když bude zjištěná úroveň osvětlení příliš nízká.
 
-![Diagram úkolu ukazující čtení a kontrolu úrovní světla a ovládání LED](../../../../../translated_images/cs/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Vývojový diagram úlohy znázorňující snímání a vyhodnocování úrovně osvětlení a zapínání LED diody](../../../../../translated_images/cs/assignment-1-flow.7552a51acb1a5ec8.webp)
 
-* [Arduino - Wio Terminal](wio-terminal-actuator.md)
-* [Jednodeskový počítač - Raspberry Pi](pi-actuator.md)
-* [Jednodeskový počítač - Virtuální zařízení](virtual-device-actuator.md)
+* [Arduino – Wio Terminal](wio-terminal-actuator.md)
+* [Jednodeskový počítač – Raspberry Pi](pi-actuator.md)
+* [Jednodeskový počítač – virtuální zařízení](virtual-device-actuator.md)
 
 ## Typy akčních členů
 
-Stejně jako senzory, akční členy mohou být buď analogové, nebo digitální.
+Stejně jako senzory jsou i akční členy analogové nebo digitální.
 
 ### Analogové akční členy
 
-Analogové akční členy přijímají analogový signál a převádějí jej na nějakou formu interakce, kde se interakce mění na základě dodaného napětí.
+Analogové akční členy přijímají analogový signál a převádějí jej na určitý druh interakce, která se mění podle dodávaného napětí.
 
-Jedním z příkladů je stmívatelné světlo, například to, které můžete mít doma. Množství dodaného napětí určuje, jak jasně svítí.
-![Světlo ztlumené při nízkém napětí a jasnější při vyšším napětí](../../../../../translated_images/cs/dimmable-light.9ceffeb195dec1a8.webp)
+Příkladem je stmívatelné světlo, jaké můžete mít doma. Jeho jas závisí na velikosti napětí dodávaného do světla.
 
-Stejně jako u senzorů, skutečné IoT zařízení pracuje s digitálními signály, nikoli analogovými. To znamená, že k odeslání analogového signálu potřebuje IoT zařízení převodník z digitálního na analogový signál (DAC), buď přímo na IoT zařízení, nebo na připojovací desce. Ten převede 0 a 1 z IoT zařízení na analogové napětí, které může aktuátor využít.
+![Světlo svítící tlumeně při nízkém napětí a jasněji při vyšším napětí](../../../../../translated_images/cs/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Co si myslíte, že se stane, pokud IoT zařízení pošle vyšší napětí, než aktuátor zvládne?
+Stejně jako senzory pracuje i samotné zařízení IoT s digitálními, nikoli analogovými signály. To znamená, že k odeslání analogového signálu potřebuje zařízení IoT digitálně-analogový převodník (DAC), buď přímo v zařízení IoT, nebo na připojovací desce. Ten převede nuly a jedničky ze zařízení IoT na analogové napětí, které může akční člen využít.
+
+✅ Co myslíte, že se stane, když zařízení IoT vyšle vyšší napětí, než akční člen zvládne?
 ⛔️ NEZKOUŠEJTE to.
 
 #### Pulzně šířková modulace
 
-Další možností, jak převést digitální signály z IoT zařízení na analogový signál, je pulzně šířková modulace (PWM). Ta zahrnuje odesílání mnoha krátkých digitálních impulsů, které se chovají jako analogový signál.
+Další možností, jak převést digitální signály ze zařízení IoT na analogový signál, je pulzně šířková modulace. Spočívá ve vysílání mnoha krátkých digitálních impulzů, které působí jako analogový signál.
 
-Například pomocí PWM můžete ovládat rychlost motoru.
+Například pomocí PWM můžete řídit rychlost motoru.
 
-Představte si, že ovládáte motor s napájením 5V. Pošlete krátký impuls do motoru, přepnete napětí na vysoké (5V) na dvě setiny sekundy (0,02s). Během této doby se motor může otočit o jednu desetinu otáčky, tedy o 36°. Signál se poté na dvě setiny sekundy (0,02s) přeruší, čímž se odešle nízký signál (0V). Každý cyklus zapnutí a vypnutí trvá 0,04s. Cyklus se poté opakuje.
+Představte si, že řídíte motor napájený napětím 5V. Odešlete motoru krátký impulz a přepnete napětí na vysokou úroveň (5V) na dvě setiny sekundy (0.02s). Za tu dobu se motor může otočit o desetinu otáčky, tedy o 36°. Signál se pak na dvě setiny sekundy pozastaví (0.02s), přičemž se vyšle signál nízké úrovně (0V). Každý cyklus zapnutí a vypnutí trvá 0.04s. Poté se cyklus opakuje.
 
-![Pulzně šířková modulace otáčení motoru při 150 otáčkách za minutu](../../../../../translated_images/cs/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Otáčení motoru pomocí pulzně šířkové modulace při 150 ot/min](../../../../../translated_images/cs/pwm-motor-150rpm.83347ac04ca38482.webp)
 
-To znamená, že za jednu sekundu máte 25 impulsů 5V o délce 0,02s, které otáčejí motorem, každý následovaný 0,02s pauzou 0V, kdy se motor neotáčí. Každý impuls otočí motor o jednu desetinu otáčky, což znamená, že motor dokončí 2,5 otáčky za sekundu. Použili jste digitální signál k otáčení motoru rychlostí 2,5 otáčky za sekundu, tedy 150 [otáček za minutu](https://wikipedia.org/wiki/Revolutions_per_minute) (nestandardní měření rychlosti otáčení).
+To znamená, že za jednu sekundu vyšlete 25 impulzů o napětí 5V a délce 0.02s, které otáčejí motorem, přičemž po každém následuje pauza 0.02s s napětím 0V, během níž se motor neotáčí. Každý impulz otočí motor o desetinu otáčky, takže motor vykoná 2.5 otáčky za sekundu, tedy 150 [otáček za minutu](https://wikipedia.org/wiki/Revolutions_per_minute) (nestandardní jednotka rotační rychlosti).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Když je PWM signál zapnutý polovinu času a vypnutý polovinu času, označuje se to jako [50% pracovní cyklus](https://wikipedia.org/wiki/Duty_cycle). Pracovní cykly se měří jako procento času, kdy je signál ve stavu zapnuto ve srovnání se stavem vypnuto.
+> 🎓 Když je signál PWM polovinu času zapnutý a polovinu času vypnutý, označuje se to jako [střída 50 %](https://wikipedia.org/wiki/Duty_cycle). Střída se udává jako procento času, po které je signál v zapnutém stavu, v rámci celého cyklu.
 
-![Pulzně šířková modulace otáčení motoru při 75 otáčkách za minutu](../../../../../translated_images/cs/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Otáčení motoru pomocí pulzně šířkové modulace při 75 ot/min](../../../../../translated_images/cs/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Rychlost motoru můžete změnit změnou délky impulsů. Například u stejného motoru můžete zachovat stejnou délku cyklu 0,04s, přičemž délku zapnutého impulsu zkrátíte na polovinu (0,01s) a délku vypnutého impulsu prodloužíte na 0,03s. Počet impulsů za sekundu (25) zůstává stejný, ale každý zapnutý impuls je poloviční. Poloviční impuls otočí motor o jednu dvacetinu otáčky, a při 25 impulsech za sekundu motor dokončí 1,25 otáčky za sekundu, tedy 75 otáček za minutu. Změnou délky impulsů digitálního signálu jste snížili rychlost analogového motoru na polovinu.
+Rychlost motoru můžete změnit úpravou délky impulzů. Například u stejného motoru můžete zachovat dobu cyklu 0.04s, zkrátit zapínací impulz na 0.01s a prodloužit vypínací impulz na 0.03s. Počet impulzů za sekundu zůstane stejný (25), ale každý zapínací impulz bude poloviční délky. Impulz poloviční délky otočí motorem pouze o dvacetinu otáčky a při 25 impulzech za sekundu motor vykoná 1.25 otáčky za sekundu, tedy 75 ot/min. Změnou frekvence impulzů digitálního signálu jste snížili rychlost analogového motoru na polovinu.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Jak byste zajistili plynulé otáčení motoru, zejména při nízkých rychlostech? Použili byste malý počet dlouhých impulsů s dlouhými pauzami, nebo mnoho velmi krátkých impulsů s velmi krátkými pauzami?
+✅ Jak byste zajistili plynulé otáčení motoru, zejména při nízkých rychlostech? Použili byste malý počet dlouhých impulzů s dlouhými pauzami, nebo mnoho velmi krátkých impulzů s velmi krátkými pauzami?
 
 > 💁 Některé senzory také používají PWM k převodu analogových signálů na digitální.
 
-> 🎓 Více o pulzně šířkové modulaci si můžete přečíst na [stránce o PWM na Wikipedii](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 🎓 Více o pulzně šířkové modulaci si můžete přečíst na [stránce Wikipedie o pulzně šířkové modulaci](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Digitální aktuátory
+### Digitální akční členy
 
-Digitální aktuátory, stejně jako digitální senzory, mají buď dva stavy ovládané vysokým nebo nízkým napětím, nebo mají vestavěný DAC, který dokáže převést digitální signál na analogový.
+Digitální akční členy mají podobně jako digitální senzory buď dva stavy, které se řídí vysokým nebo nízkým napětím, nebo vestavěný DAC, který umožňuje převést digitální signál na analogový.
 
-Jednoduchým digitálním aktuátorem je LED dioda. Když zařízení pošle digitální signál 1, odešle se vysoké napětí, které LED diodu rozsvítí. Když se pošle digitální signál 0, napětí klesne na 0V a LED dioda se vypne.
+Jednoduchým digitálním akčním členem je LED. Když zařízení vyšle digitální signál 1, přivede se vysoké napětí a LED se rozsvítí. Když vyšle digitální signál 0, napětí klesne na 0V a LED zhasne.
 
-![LED dioda je vypnutá při 0 voltech a zapnutá při 5V](../../../../../translated_images/cs/led.ec6d94f66676a174.webp)
+![LED nesvítí při napětí 0 voltů a svítí při 5V](../../../../../translated_images/cs/led.ec6d94f66676a174.webp)
 
-✅ Jaké další jednoduché dvoustavové aktuátory vás napadají? Jedním příkladem je solenoid, což je elektromagnet, který lze aktivovat k provádění úkonů, jako je pohyb závory dveří při zamykání/odemykání.
+✅ Jaké další jednoduché dvoustavové akční členy vás napadají? Jedním z příkladů je solenoid, tedy elektromagnet, který lze aktivovat například k pohybu dveřní závory při/zamykání nebo odemykání dveří.
 
-Pokročilejší digitální aktuátory, jako jsou obrazovky, vyžadují, aby digitální data byla odesílána v určitých formátech. Obvykle jsou dodávány s knihovnami, které usnadňují odesílání správných dat pro jejich ovládání.
+Pokročilejší digitální akční členy, například displeje, vyžadují, aby se jim digitální data posílala v určitých formátech. Obvykle se dodávají s knihovnami, které usnadňují odesílání správných dat potřebných k jejich ovládání.
 
 ---
 
 ## 🚀 Výzva
 
-Výzva v posledních dvou lekcích byla sepsat co nejvíce IoT zařízení, která máte doma, ve škole nebo na pracovišti, a rozhodnout, zda jsou postavena na mikrokontrolérech, jednodeskových počítačích nebo dokonce na jejich kombinaci.
+Úkolem v předchozích dvou lekcích bylo sepsat co nejvíce zařízení IoT, která máte doma, ve škole nebo na pracovišti, a určit, zda jsou založena na mikrokontrolérech, jednodeskových počítačích, nebo na kombinaci obojího.
 
-U každého zařízení, které jste uvedli, jaké senzory a aktuátory jsou k němu připojeny? Jaký je účel každého senzoru a aktuátoru připojeného k těmto zařízením?
+Ke kterým senzorům a akčním členům je připojeno každé zařízení, které jste uvedli? K čemu slouží jednotlivé senzory a akční členy připojené k těmto zařízením?
 
-## Kvíz po přednášce
+## Kvíz po lekci
 
-[Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Kvíz po lekci](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-* Přečtěte si o elektřině a obvodech na [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
-* Přečtěte si o různých typech teplotních senzorů v [průvodci teplotními senzory od Seeed Studios](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
-* Přečtěte si o LED diodách na [stránce o LED diodách na Wikipedii](https://wikipedia.org/wiki/Light-emitting_diode)
+* Přečtěte si o elektřině a elektrických obvodech na webu [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Přečtěte si o různých typech teplotních senzorů v průvodci od [Seeed Studios o teplotních senzorech](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Přečtěte si o LED na stránce [Wikipedie věnované LED](https://wikipedia.org/wiki/Light-emitting_diode)
 
-## Úkol
+## Zadání
 
-[Prozkoumejte senzory a aktuátory](assignment.md)
+[Prozkoumejte senzory a akční členy](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nenese odpovědnost za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

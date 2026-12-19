@@ -1,50 +1,50 @@
-# Dhibiti taa yako ya usiku kupitia Mtandao - Wio Terminal
+# Dhibiti taa yako ya usiku kupitia Intaneti - Wio Terminal
 
-Katika sehemu hii ya somo, utatuma data ya telemetry yenye viwango vya mwanga kutoka kwa Wio Terminal yako kwenda kwa MQTT broker.
+Katika sehemu hii ya somo, utatuma telemetry yenye viwango vya mwanga kutoka kwenye Wio Terminal yako hadi kwa broker ya MQTT.
 
 ## Sakinisha maktaba za JSON za Arduino
 
-Njia maarufu ya kutuma ujumbe kupitia MQTT ni kutumia JSON. Kuna maktaba ya Arduino kwa JSON ambayo inarahisisha kusoma na kuandika hati za JSON.
+Njia maarufu ya kutuma ujumbe kupitia MQTT ni kutumia JSON. Kuna maktaba ya Arduino ya JSON inayorahisisha kusoma na kuandika hati za JSON.
 
 ### Kazi
 
 Sakinisha maktaba ya Arduino JSON.
 
-1. Fungua mradi wa nightlight katika VS Code.
+1. Fungua mradi wa taa ya usiku katika VS Code.
 
-1. Ongeza mstari ufuatao kama mstari wa ziada kwenye orodha ya `lib_deps` katika faili ya `platformio.ini`:
+1. Ongeza yafuatayo kama mstari wa ziada kwenye `lib_deps` orodha katika `platformio.ini` faili:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Hii inaingiza [ArduinoJson](https://arduinojson.org), maktaba ya JSON ya Arduino.
+    Hii huingiza [ArduinoJson](https://arduinojson.org), maktaba ya Arduino ya JSON.
 
-## Tuma telemetry
+## Chapisha telemetry
 
-Hatua inayofuata ni kuunda hati ya JSON yenye telemetry na kuituma kwa MQTT broker.
+Hatua inayofuata ni kuunda hati ya JSON yenye telemetry na kuituma kwa broker ya MQTT.
 
-### Kazi - tuma telemetry
+### Kazi - chapisha telemetry
 
-Tuma telemetry kwa MQTT broker.
+Chapisha telemetry kwa broker ya MQTT.
 
-1. Ongeza msimbo ufuatao chini ya faili ya `config.h` ili kufafanua jina la mada ya telemetry kwa MQTT broker:
+1. Ongeza msimbo ufuatao chini ya `config.h` faili ili kufafanua jina la mada ya telemetry kwa broker ya MQTT:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` ni mada ambayo kifaa kitachapisha viwango vya mwanga.
+    Kigezo `CLIENT_TELEMETRY_TOPIC` ndicho mada ambayo kifaa kitachapishia viwango vya mwanga.
 
-1. Fungua faili ya `main.cpp`
+1. Fungua `main.cpp` faili
 
-1. Ongeza agizo la `#include` lifuatalo juu ya faili:
+1. Ongeza yafuatayo `#include` agizo mwanzoni mwa faili:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Ongeza msimbo ufuatao ndani ya kazi ya `loop`, kabla tu ya `delay`:
+1. Ongeza msimbo ufuatao ndani ya `loop` kitendakazi, kabla tu ya `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Tuma telemetry kwa MQTT broker.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Msimbo huu unasoma kiwango cha mwanga, na kuunda hati ya JSON kwa kutumia ArduinoJson inayojumuisha kiwango hiki. Hati hii kisha inabadilishwa kuwa kamba na kuchapishwa kwenye mada ya telemetry ya MQTT na mteja wa MQTT.
+    Msimbo huu husoma kiwango cha mwanga na kuunda hati ya JSON kwa kutumia ArduinoJson iliyo na kiwango hicho. Kisha hati hii husawazishwa kuwa mfuatano wa herufi na kuchapishwa kwenye mada ya MQTT ya telemetry na mteja wa MQTT.
 
-1. Pakia msimbo kwenye Wio Terminal yako, na tumia Serial Monitor kuona viwango vya mwanga vinavyotumwa kwa MQTT broker.
+1. Pakia msimbo kwenye Wio Terminal yako, kisha utumie Serial Monitor kuona viwango vya mwanga vinavyotumwa kwa broker ya MQTT.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Tuma telemetry kwa MQTT broker.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
-😀 Umefanikiwa kutuma telemetry kutoka kwa kifaa chako.
+😀 Umefanikiwa kutuma telemetry kutoka kwenye kifaa chako.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

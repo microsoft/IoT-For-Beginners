@@ -1,12 +1,12 @@
-# Dhibiti taa yako ya usiku kupitia Intaneti - Vifaa pepe vya IoT na Raspberry Pi
+# Dhibiti taa yako ya usiku kupitia Intaneti - Vifaa vya IoT pepe na Raspberry Pi
 
-Kifaa cha IoT kinahitaji kuandikiwa msimbo ili kiwasiliane na *test.mosquitto.org* kwa kutumia MQTT kutuma thamani za telemetry zenye usomaji wa kihisi cha mwanga, na kupokea amri za kudhibiti LED.
+Kifaa cha IoT kinahitaji kupangwa ili kiwasiliane na *test.mosquitto.org* kwa kutumia MQTT kutuma thamani za telemetry zenye usomaji wa kitambuzi cha mwanga, na kupokea amri za kudhibiti LED.
 
-Katika sehemu hii ya somo, utaunganisha Raspberry Pi yako au kifaa pepe cha IoT na wakala wa MQTT.
+Katika sehemu hii ya somo, utaunganisha Raspberry Pi yako au kifaa pepe cha IoT kwenye broker ya MQTT.
 
 ## Sakinisha kifurushi cha mteja wa MQTT
 
-Ili kuwasiliana na wakala wa MQTT, unahitaji kusakinisha kifurushi cha maktaba ya MQTT cha pip kwenye Pi yako, au katika mazingira pepe ikiwa unatumia kifaa pepe.
+Ili kuwasiliana na broker ya MQTT, unahitaji kusakinisha kifurushi cha maktaba ya MQTT cha pip kwenye Pi yako, au katika mazingira pepe ikiwa unatumia kifaa pepe.
 
 ### Kazi
 
@@ -14,7 +14,7 @@ Sakinisha kifurushi cha pip
 
 1. Fungua mradi wa taa ya usiku katika VS Code.
 
-1. Ikiwa unatumia kifaa pepe cha IoT, hakikisha kwamba terminal inaendesha mazingira pepe. Ikiwa unatumia Raspberry Pi, hutatumia mazingira pepe.
+1. Ikiwa unatumia kifaa pepe cha IoT, hakikisha terminal inaendesha mazingira pepe. Ikiwa unatumia Raspberry Pi, hutatumia mazingira pepe.
 
 1. Tekeleza amri ifuatayo ili kusakinisha kifurushi cha MQTT cha pip:
 
@@ -22,15 +22,15 @@ Sakinisha kifurushi cha pip
     pip3 install "paho-mqtt>=2.1,<3"
     ```
 
-## Andika msimbo wa kifaa
+## Panga msimbo wa kifaa
 
-Kifaa kiko tayari kuandikiwa msimbo.
+Kifaa kiko tayari kupangiwa msimbo.
 
 ### Kazi
 
 Andika msimbo wa kifaa.
 
-1. Ongeza kauli ifuatayo ya import juu ya `app.py` faili:
+1. Ongeza import ifuatayo juu ya `app.py` faili:
 
     ```python
     import paho.mqtt.client as mqtt
@@ -38,7 +38,7 @@ Andika msimbo wa kifaa.
 
     Maktaba ya `paho.mqtt.client` huruhusu programu yako kuwasiliana kupitia MQTT.
 
-1. Ongeza msimbo ufuatao baada ya ufafanuzi wa kihisi cha mwanga na LED:
+1. Ongeza msimbo ufuatao baada ya ufafanuzi wa kitambuzi cha mwanga na LED:
 
     ```python
     id = '<ID>'
@@ -46,13 +46,13 @@ Andika msimbo wa kifaa.
     client_name = id + 'nightlight_client'
     ```
 
-    Badilisha `<ID>` kwa kitambulisho cha kipekee kitakachotumika kama jina la mteja wa kifaa hiki, na baadaye kwa mada ambazo kifaa hiki huchapisha na kujisajili. Wakala wa *test.mosquitto.org* ni wa umma na hutumiwa na watu wengi, wakiwemo wanafunzi wengine wanaofanya kazi kwenye zoezi hili. Kutumia jina la kipekee la mteja wa MQTT na majina ya mada ya kipekee huhakikisha kwamba msimbo wako hautagongana na wa mtu mwingine. Utahitaji pia kitambulisho hiki unapounda msimbo wa seva baadaye katika zoezi hili.
+    Badilisha `<ID>` kwa kitambulisho cha kipekee kitakachotumika kama jina la mteja wa kifaa hiki, na baadaye kwa mada ambazo kifaa hiki huchapisha na kujisajili kupokea. Broker ya *test.mosquitto.org* ni ya umma na hutumiwa na watu wengi, wakiwemo wanafunzi wengine wanaofanya kazi ya zoezi hili. Kutumia jina la kipekee la mteja wa MQTT na majina ya mada ya kipekee huhakikisha kuwa msimbo wako hautagongana na wa mtu mwingine. Utahitaji pia kitambulisho hiki unapounda msimbo wa seva baadaye katika zoezi hili.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Ongeza msimbo ufuatao chini ya msimbo huu mpya ili kuunda kifaa cha mteja wa MQTT na kuunganisha kwenye wakala wa MQTT:
+1. Ongeza msimbo ufuatao chini ya msimbo huu mpya ili kuunda kipengee cha mteja wa MQTT na kuunganisha kwenye broker ya MQTT:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Andika msimbo wa kifaa.
     print("MQTT connected!")
     ```
 
-    Msimbo huu huunda kifaa cha mteja kwa kutumia API ya callback ya toleo la 2 la Paho, huku `client_id` ikiwa imewekwa kuwa jina lako la kipekee la mteja. Huunganisha kwenye wakala wa MQTT wa umma na kuanzisha mzunguko wa uchakataji unaoendeshwa kwenye uzi wa usuli, ukisikiliza ujumbe kwenye mada zozote ambazo umejisajili. Paho 2 inahitaji Python 3.7 au toleo jipya zaidi; tumia toleo la Python ambalo bado linaungwa mkono.
+    Msimbo huu huunda kipengee cha mteja kwa kutumia API ya toleo la 2 la Paho ya callback, huku `client_id` ikiwa imewekwa kuwa jina la kipekee la mteja wako. Huunganisha kwenye broker ya MQTT ya umma na kuanzisha kitanzi cha uchakataji kinachoendesha katika thread ya usuli na kusikiliza ujumbe kwenye mada zozote ulizojisajili kupokea. Paho 2 inahitaji Python 3.7 au toleo jipya zaidi; tumia toleo la Python ambalo bado linatumika.
 
-1. Endesha msimbo kwa njia ileile uliyotumia kuendesha msimbo wa sehemu iliyotangulia ya zoezi hili. Ikiwa unatumia kifaa pepe cha IoT, hakikisha kwamba programu ya CounterFit inaendeshwa na kwamba kihisi cha mwanga na LED vimeundwa kwenye pini sahihi.
+1. Tekeleza msimbo kwa njia ileile uliyotumia kutekeleza msimbo katika sehemu iliyotangulia ya zoezi hili. Ikiwa unatumia kifaa pepe cha IoT, hakikisha programu ya CounterFit inaendeshwa na kitambuzi cha mwanga pamoja na LED vimeundwa kwenye pini sahihi.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,9 +74,9 @@ Andika msimbo wa kifaa.
     Light level: 0
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) au katika folda ya [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
+> Unaweza kupata msimbo huu katika folda ya [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) au folda ya [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Umefanikiwa kuunganisha kifaa chako kwenye wakala wa MQTT.
+😀 Umefanikiwa kuunganisha kifaa chako kwenye broker ya MQTT.
 
 ---
 

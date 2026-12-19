@@ -1,8 +1,8 @@
-# Ukládání dat o poloze
+# Ukládání údajů o poloze
 
 ![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-12.ca7f53039712a3ec.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnote vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte větší verzi.
 
 ## Kvíz před lekcí
 
@@ -10,104 +10,104 @@
 
 ## Úvod
 
-V minulé lekci jste se naučili, jak používat GPS senzor k zachycení dat o poloze. Aby bylo možné tato data vizualizovat, například polohu nákladního vozu s potravinami a jeho cestu, je potřeba je odeslat do IoT služby v cloudu a následně někde uložit.
+V minulé lekci jste se naučili používat senzor GPS k zachycení údajů o poloze. Aby bylo možné tato data použít k vizualizaci polohy nákladního vozu naloženého potravinami a jeho trasy, je třeba je odeslat do cloudové služby IoT a někam uložit.
 
-V této lekci se naučíte různé způsoby ukládání IoT dat a jak ukládat data z vaší IoT služby pomocí serverless kódu.
+V této lekci se seznámíte s různými způsoby ukládání dat IoT a naučíte se ukládat data ze své služby IoT pomocí bezserverového kódu.
 
-V této lekci se zaměříme na:
+V této lekci probereme:
 
-* [Strukturovaná a nestrukturovaná data](../../../../../3-transport/lessons/2-store-location-data)
-* [Odesílání GPS dat do IoT Hubu](../../../../../3-transport/lessons/2-store-location-data)
-* [Horké, teplé a studené cesty](../../../../../3-transport/lessons/2-store-location-data)
-* [Zpracování GPS událostí pomocí serverless kódu](../../../../../3-transport/lessons/2-store-location-data)
-* [Účty Azure Storage](../../../../../3-transport/lessons/2-store-location-data)
-* [Propojení serverless kódu s úložištěm](../../../../../3-transport/lessons/2-store-location-data)
+* [Strukturovaná a nestrukturovaná data](#structured-and-unstructured-data)
+* [Odesílání dat GPS do služby IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Horké, teplé a studené datové cesty](#hot-warm-and-cold-paths)
+* [Zpracování událostí GPS pomocí bezserverového kódu](#handle-gps-events-using-serverless-code)
+* [Účty služby Azure Storage](#azure-storage-accounts)
+* [Propojení bezserverového kódu s úložištěm](#connect-your-serverless-code-to-storage)
 
 ## Strukturovaná a nestrukturovaná data
 
-Počítačové systémy pracují s daty, která mohou mít různé podoby. Mohou to být jednoduchá čísla, velké množství textu, videa, obrázky nebo IoT data. Data lze obvykle rozdělit do dvou kategorií - *strukturovaná* data a *nestrukturovaná* data.
+Počítačové systémy pracují s daty, která mohou mít nejrůznější podobu a velikost. Mohou to být jednotlivá čísla, velké objemy textu, videa a obrázky nebo data IoT. Data lze obvykle rozdělit do jedné ze dvou kategorií – *strukturovaná* data a *nestrukturovaná* data.
 
-* **Strukturovaná data** jsou data s dobře definovanou, pevnou strukturou, která se nemění, a obvykle odpovídají tabulkám dat s vazbami. Příkladem mohou být údaje o osobě, jako je jméno, datum narození a adresa.
+* **Strukturovaná data** jsou data s přesně definovanou, pevnou strukturou, která se nemění a obvykle odpovídají tabulkám s daty ve vzájemných vztazích. Příkladem jsou osobní údaje člověka, například jméno, datum narození a adresa.
 
-* **Nestrukturovaná data** jsou data bez pevné, dobře definované struktury, která se může často měnit. Příkladem mohou být dokumenty, jako jsou textové dokumenty nebo tabulky.
+* **Nestrukturovaná data** jsou data bez přesně definované, pevné struktury, včetně dat, jejichž struktura se může často měnit. Příkladem jsou dokumenty, například textové dokumenty nebo tabulky.
 
-✅ Udělejte si průzkum: Napadnou vás další příklady strukturovaných a nestrukturovaných dat?
+✅ Proveďte průzkum: Napadají vás další příklady strukturovaných a nestrukturovaných dat?
 
-> 💁 Existují také polostrukturovaná data, která mají strukturu, ale neodpovídají pevným tabulkám dat.
+> 💁 Existují také částečně strukturovaná data, která sice mají strukturu, ale nehodí se do pevných datových tabulek
 
-IoT data jsou obvykle považována za nestrukturovaná data.
+Data IoT se obvykle považují za nestrukturovaná data.
 
-Představte si, že přidáváte IoT zařízení do flotily vozidel velké komerční farmy. Můžete chtít použít různá zařízení pro různé typy vozidel. Například:
+Představte si, že do vozového parku velké komerční farmy přidáváte zařízení IoT. Pro různé typy vozidel můžete chtít použít různá zařízení. Například:
 
-* U zemědělských vozidel, jako jsou traktory, chcete GPS data, abyste zajistili, že pracují na správných polích.
-* U nákladních vozů přepravujících potraviny do skladů chcete GPS data, ale také údaje o rychlosti a zrychlení, abyste zajistili bezpečnou jízdu, a údaje o identitě řidiče a začátku/konce jízdy, abyste zajistili dodržování místních zákonů o pracovní době.
-* U chladírenských vozů chcete také údaje o teplotě, abyste zajistili, že potraviny během přepravy nezteplají nebo nezmrznou.
+* U zemědělských vozidel, jako jsou traktory, potřebujete údaje GPS, abyste měli jistotu, že pracují na správných polích
+* U dodávkových nákladních vozů přepravujících potraviny do skladů potřebujete kromě údajů GPS také údaje o rychlosti a zrychlení, abyste se ujistili, že řidič jede bezpečně, a údaje o identitě řidiče a začátku/a konci jízdy, abyste ověřili dodržování místních zákonů týkajících se pracovní doby
+* U chladírenských nákladních vozů potřebujete také údaje o teplotě, abyste měli jistotu, že se potraviny během přepravy příliš nezahřejí ani neochladí a nezkazí
 
-Tato data se mohou neustále měnit. Například pokud je IoT zařízení v kabině nákladního vozu, může se data, která odesílá, měnit podle připojeného přívěsu, například odesílat údaje o teplotě pouze tehdy, když je připojen chladírenský přívěs.
+Tato data se mohou neustále měnit. Pokud je například zařízení IoT v kabině nákladního vozu, data, která odesílá, se mohou měnit podle toho, jaký přívěs je připojen. Údaje o teplotě může například odesílat pouze tehdy, když se používá chladírenský přívěs.
 
-✅ Jaká další IoT data by mohla být zachycena? Přemýšlejte o typech nákladů, které mohou nákladní vozy přepravovat, a o datech údržby.
+✅ Jaká další data IoT by se mohla zaznamenávat? Zamyslete se nad tím, jaké náklady mohou nákladní vozy převážet, i nad údaji o údržbě.
 
-Tato data se liší podle vozidla, ale všechna jsou odesílána do stejné IoT služby ke zpracování. IoT služba musí být schopna zpracovat tato nestrukturovaná data, uložit je způsobem, který umožňuje jejich vyhledávání nebo analýzu, a zároveň pracovat s různými strukturami těchto dat.
+Tato data se u jednotlivých vozidel liší, ale všechna se odesílají do stejné služby IoT ke zpracování. Služba IoT musí být schopna tato nestrukturovaná data zpracovat a uložit tak, aby je bylo možné vyhledávat nebo analyzovat a zároveň pracovat s různými strukturami dat.
 
-### SQL vs NoSQL úložiště
+### Úložiště SQL a NoSQL
 
-Databáze jsou služby, které umožňují ukládat a dotazovat se na data. Databáze se dělí na dva typy - SQL a NoSQL.
+Databáze jsou služby, které umožňují ukládat a dotazovat data. Databáze se dělí na dva typy – SQL a NoSQL
 
-#### SQL databáze
+#### Databáze SQL
 
-První databáze byly relační databázové systémy (RDBMS), známé také jako SQL databáze podle jazyka Structured Query Language (SQL), který se používá k interakci s nimi pro přidávání, odstraňování, aktualizaci nebo dotazování na data. Tyto databáze mají schéma - dobře definovanou sadu tabulek dat, podobnou tabulce v Excelu. Každá tabulka má více pojmenovaných sloupců. Při vkládání dat přidáváte řádek do tabulky a vkládáte hodnoty do jednotlivých sloupců. To udržuje data v pevné struktuře - i když můžete nechat sloupce prázdné, pokud chcete přidat nový sloupec, musíte to udělat v databázi a vyplnit hodnoty pro stávající řádky. Tyto databáze jsou relační - jedna tabulka může mít vztah k jiné.
+První databáze byly systémy pro správu relačních databází (RDBMS), neboli relační databáze. Označují se také jako databáze SQL podle jazyka Structured Query Language (SQL) používaného k jejich ovládání při přidávání, odebírání, aktualizaci nebo dotazování dat. Tyto databáze se skládají ze schématu – přesně definované sady datových tabulek podobných tabulkovému procesoru. Každá tabulka má několik pojmenovaných sloupců. Při vkládání dat přidáte do tabulky řádek a do jednotlivých sloupců zadáte hodnoty. Data tak mají velmi pevnou strukturu – sloupce sice můžete nechat prázdné, ale chcete-li přidat nový sloupec, musíte to provést v databázi a doplnit hodnoty pro stávající řádky. Tyto databáze jsou relační, protože jedna tabulka může být ve vztahu k jiné.
 
-![Relační databáze s ID tabulky uživatelů, které se vztahuje k ID uživatele ve sloupci tabulky nákupů, a ID tabulky produktů, které se vztahuje k ID produktu v tabulce nákupů](../../../../../translated_images/cs/sql-database.be160f12bfccefd3.webp)
+![Relační databáze, ve které ID tabulky User souvisí se sloupcem ID uživatele v tabulce purchases a ID tabulky products souvisí s ID produktu v tabulce purchases](../../../../../translated_images/cs/sql-database.be160f12bfccefd3.webp)
 
-Například pokud byste ukládali osobní údaje uživatelů do tabulky, měli byste pro každého uživatele nějaké interní jedinečné ID, které se používá v řádku tabulky obsahující jméno a adresu uživatele. Pokud byste pak chtěli uložit další údaje o tomto uživateli, například jeho nákupy, do jiné tabulky, měli byste v nové tabulce jeden sloupec pro ID tohoto uživatele. Při vyhledávání uživatele můžete použít jeho ID k získání osobních údajů z jedné tabulky a jeho nákupů z jiné.
+Pokud byste například uložili osobní údaje uživatelů do tabulky, měli byste pro každého uživatele nějaké interní jedinečné ID, které by bylo uvedeno v řádku tabulky obsahující jeho jméno a adresu. Kdybyste pak chtěli do jiné tabulky uložit další údaje o tomto uživateli, například jeho nákupy, přidali byste do nové tabulky sloupec s ID daného uživatele. Při vyhledání uživatele můžete jeho ID použít k získání osobních údajů z jedné tabulky a nákupů z jiné.
 
-SQL databáze jsou ideální pro ukládání strukturovaných dat a pro situace, kdy chcete zajistit, že data odpovídají vašemu schématu.
+Databáze SQL jsou ideální pro ukládání strukturovaných dat a pro situace, kdy chcete zajistit, aby data odpovídala vašemu schématu.
 
-✅ Pokud jste SQL ještě nepoužívali, věnujte chvíli přečtení [stránky o SQL na Wikipedii](https://wikipedia.org/wiki/SQL).
+✅ Pokud jste SQL dosud nepoužívali, věnujte chvíli tomu, abyste si o něm něco přečetli na stránce [SQL na Wikipedii](https://wikipedia.org/wiki/SQL).
 
-Mezi známé SQL databáze patří Microsoft SQL Server, MySQL a PostgreSQL.
+Mezi známé databáze SQL patří Microsoft SQL Server, MySQL a PostgreSQL.
 
-✅ Udělejte si průzkum: Přečtěte si o některých z těchto SQL databází a jejich schopnostech.
+✅ Proveďte průzkum: Přečtěte si o některých z těchto databází SQL a jejich možnostech.
 
-#### NoSQL databáze
+#### Databáze NoSQL
 
-NoSQL databáze se nazývají NoSQL, protože nemají stejnou pevnou strukturu jako SQL databáze. Jsou také známé jako dokumentové databáze, protože mohou ukládat nestrukturovaná data, jako jsou dokumenty.
+Databáze NoSQL se tak nazývají proto, že nemají stejně pevnou strukturu jako databáze SQL. Říká se jim také dokumentové databáze, protože mohou ukládat nestrukturovaná data, například dokumenty.
 
-> 💁 Navzdory svému názvu některé NoSQL databáze umožňují používat SQL k dotazování na data.
+> 💁 Navzdory svému názvu umožňují některé databáze NoSQL používat k dotazování na data SQL.
 
-![Dokumenty ve složkách v NoSQL databázi](../../../../../translated_images/cs/noqsl-database.62d24ccf5b73f60d.webp)
+![Dokumenty ve složkách v databázi NoSQL](../../../../../translated_images/cs/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL databáze nemají předem definované schéma, které by omezovalo způsob ukládání dat. Můžete do nich vkládat jakákoli nestrukturovaná data, obvykle ve formátu JSON. Tyto dokumenty mohou být organizovány do složek, podobně jako soubory na vašem počítači. Každý dokument může mít jiné pole než ostatní dokumenty - například pokud byste ukládali IoT data z vašich zemědělských vozidel, některá mohou mít pole pro data z akcelerometru a rychlosti, jiná mohou mít pole pro teplotu v přívěsu. Pokud byste přidali nový typ nákladního vozu, například s vestavěnými váhami pro sledování hmotnosti přepravovaného zboží, vaše IoT zařízení by mohlo přidat toto nové pole a mohlo by být uloženo bez jakýchkoli změn v databázi.
+Databáze NoSQL nemají předem definované schéma, které by omezovalo způsob ukládání dat. Místo toho do nich můžete vkládat libovolná nestrukturovaná data, obvykle ve formě dokumentů JSON. Tyto dokumenty lze uspořádat do složek podobně jako soubory v počítači. Každý dokument může obsahovat jiná pole než ostatní dokumenty – pokud byste například ukládali data IoT ze zemědělských vozidel, některá mohou obsahovat pole pro údaje z akcelerometru a o rychlosti, zatímco jiná mohou obsahovat pole s teplotou v přívěsu. Pokud byste přidali nový typ nákladního vozu, například vůz s vestavěnou váhou pro sledování hmotnosti převážených plodin, vaše zařízení IoT by mohlo přidat toto nové pole a data by bylo možné uložit bez jakýchkoli změn databáze.
 
-Mezi známé NoSQL databáze patří Azure CosmosDB, MongoDB a CouchDB.
+Mezi známé databáze NoSQL patří Azure CosmosDB, MongoDB a CouchDB.
 
-✅ Udělejte si průzkum: Přečtěte si o některých z těchto NoSQL databází a jejich schopnostech.
+✅ Proveďte průzkum: Přečtěte si o některých z těchto databází NoSQL a jejich možnostech.
 
-V této lekci budete používat NoSQL úložiště pro ukládání IoT dat.
+V této lekci budete k ukládání dat IoT používat úložiště NoSQL.
 
-## Odesílání GPS dat do IoT Hubu
+## Odesílání dat GPS do služby IoT Hub
 
-V minulé lekci jste zachytili GPS data z GPS senzoru připojeného k vašemu IoT zařízení. Aby bylo možné tato IoT data uložit v cloudu, je potřeba je odeslat do IoT služby. Opět budete používat Azure IoT Hub, stejnou IoT cloudovou službu, kterou jste použili v předchozím projektu.
+V minulé lekci jste zachytili data GPS ze senzoru GPS připojeného k vašemu zařízení IoT. Chcete-li tato data IoT uložit v cloudu, musíte je odeslat do služby IoT. Opět budete používat Azure IoT Hub, stejnou cloudovou službu IoT, kterou jste použili v předchozím projektu.
 
-![Odesílání GPS telemetrie z IoT zařízení do IoT Hubu](../../../../../translated_images/cs/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![Odesílání telemetrických dat GPS ze zařízení IoT do služby IoT Hub](../../../../../translated_images/cs/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Úkol - odesílání GPS dat do IoT Hubu
+### Úkol – odeslání dat GPS do služby IoT Hub
 
-1. Vytvořte nový IoT Hub pomocí bezplatné verze.
+1. Vytvořte nový IoT Hub v rámci bezplatné úrovně.
 
-    > ⚠️ Můžete se odkazovat na [pokyny pro vytvoření IoT Hubu z projektu 2, lekce 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud), pokud je to potřeba.
+    > ⚠️ V případě potřeby můžete použít [pokyny k vytvoření služby IoT Hub z projektu 2, lekce 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) .
 
-    Nezapomeňte vytvořit novou Resource Group. Pojmenujte novou Resource Group `gps-sensor` a nový IoT Hub unikátním názvem založeným na `gps-sensor`, například `gps-sensor-<vaše jméno>`.
+    Nezapomeňte vytvořit novou skupinu prostředků. Novou skupinu prostředků pojmenujte `gps-sensor`, a novému IoT Hubu přidělte jedinečný název založený na `gps-sensor`například `gps-sensor-<your name>`.
 
-    > 💁 Pokud stále máte svůj IoT Hub z předchozího projektu, můžete jej znovu použít. Nezapomeňte použít název tohoto IoT Hubu a Resource Group, ve které se nachází, při vytváření dalších služeb.
+    > 💁 Pokud stále máte IoT Hub z předchozího projektu, můžete ho znovu použít. Při vytváření dalších služeb nezapomeňte použít název tohoto IoT Hubu a skupiny prostředků, ve které se nachází.
 
-1. Přidejte nové zařízení do IoT Hubu. Pojmenujte toto zařízení `gps-sensor`. Získejte připojovací řetězec pro zařízení.
+1. Přidejte do IoT Hubu nové zařízení. Pojmenujte ho `gps-sensor`. Získejte připojovací řetězec zařízení.
 
-1. Aktualizujte kód svého zařízení tak, aby odesílal GPS data do nového IoT Hubu pomocí připojovacího řetězce zařízení z předchozího kroku.
+1. Aktualizujte kód zařízení tak, aby odesílal data GPS do nového IoT Hubu. Použijte připojovací řetězec zařízení z předchozího kroku.
 
-    > ⚠️ Můžete se odkazovat na [pokyny pro připojení vašeho zařízení k IoT z projektu 2, lekce 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service), pokud je to potřeba.
+    > ⚠️ V případě potřeby můžete použít [pokyny k připojení zařízení k IoT z projektu 2, lekce 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) .
 
-1. Při odesílání GPS dat je odesílejte ve formátu JSON následujícím způsobem:
+1. Data GPS odesílejte ve formátu JSON podle následujícího vzoru:
 
     ```json
     {
@@ -119,9 +119,9 @@ V minulé lekci jste zachytili GPS data z GPS senzoru připojeného k vašemu Io
     }
     ```
 
-1. Odesílejte GPS data každou minutu, abyste nevyčerpali svůj denní limit zpráv.
+1. Data GPS odesílejte každou minutu, abyste nevyčerpali denní limit zpráv.
 
-Pokud používáte Wio Terminal, nezapomeňte přidat všechny potřebné knihovny a nastavit čas pomocí NTP serveru. Váš kód také musí zajistit, že přečte všechna data ze sériového portu před odesláním GPS polohy, pomocí stávajícího kódu z minulé lekce. Použijte následující kód pro vytvoření JSON dokumentu:
+Pokud používáte Wio Terminal, nezapomeňte přidat všechny potřebné knihovny a nastavit čas pomocí serveru NTP. Váš kód také musí před odesláním polohy GPS zajistit načtení všech dat ze sériového portu; použijte přitom stávající kód z minulé lekce. K sestavení dokumentu JSON použijte následující kód:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Pokud používáte virtuální IoT zařízení, nezapomeňte nainstalovat všechny potřebné knihovny pomocí virtuálního prostředí.
+Pokud používáte virtuální zařízení IoT, nezapomeňte pomocí virtuálního prostředí nainstalovat všechny potřebné knihovny.
 
-Pro Raspberry Pi i virtuální IoT zařízení použijte stávající kód z minulé lekce k získání hodnot zeměpisné šířky a délky a poté je odešlete ve správném formátu JSON pomocí následujícího kódu:
+V případě Raspberry Pi i virtuálního zařízení IoT použijte stávající kód z minulé lekce k získání hodnot zeměpisné šířky a délky a poté je odešlete ve správném formátu JSON pomocí následujícího kódu:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,53 +139,55 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Tento kód najdete ve složce [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) nebo [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device).
+> 💁 Tento kód najdete ve složce [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) nebo [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Spusťte kód svého zařízení a ujistěte se, že zprávy proudí do IoT Hubu pomocí příkazu CLI `az iot hub monitor-events`.
+Spusťte kód zařízení a pomocí příkazu `az iot hub monitor-events` CLI ověřte, že do služby IoT Hub přicházejí zprávy.
 
-## Horké, teplé a studené cesty
+## Horké, teplé a studené datové cesty
 
-Data, která proudí z IoT zařízení do cloudu, nejsou vždy zpracovávána v reálném čase. Některá data je potřeba zpracovat okamžitě, jiná mohou být zpracována o něco později a další mohou být zpracována až mnohem později. Tok dat do různých služeb, které data zpracovávají v různých časech, se označuje jako horké, teplé a studené cesty.
+Data proudící ze zařízení IoT do cloudu se ne vždy zpracovávají v reálném čase. Některá data je třeba zpracovat v reálném čase, jiná lze zpracovat o něco později a další lze zpracovat mnohem později. Tok dat do různých služeb, které je zpracovávají v různou dobu, se označuje jako horká, teplá a studená datová cesta.
 
 ### Horká cesta
 
-Horká cesta se týká dat, která je potřeba zpracovat v reálném čase nebo téměř v reálném čase. Horká data byste použili například pro upozornění, že se vozidlo blíží k depu, nebo že teplota v chladírenském voze je příliš vysoká.
+Horká cesta se týká dat, která je třeba zpracovat v reálném čase nebo téměř v reálném čase. Horká data se používají například pro upozornění, že se vozidlo blíží k depu nebo že je teplota v chladírenském nákladním voze příliš vysoká.
 
-Pro použití horkých dat by váš kód reagoval na události ihned po jejich přijetí cloudovými službami.
+Při práci s daty horké cesty by váš kód reagoval na události, jakmile je cloudové služby přijmou.
 
 ### Teplá cesta
 
-Teplá cesta se týká dat, která mohou být zpracována krátce po přijetí, například pro reporty nebo krátkodobé analýzy. Teplá data byste použili například pro denní reporty o ujetých kilometrech vozidel, využívající data z předchozího dne.
+Teplá cesta se týká dat, která lze zpracovat krátce po jejich přijetí, například pro tvorbu sestav nebo krátkodobou analýzu. Data teplé cesty můžete použít pro denní přehledy ujeté vzdálenosti vozidel na základě dat shromážděných předchozí den.
 
-Teplá data jsou uložena ihned po přijetí cloudovou službou v nějakém typu úložiště, které lze rychle přistupovat.
+Data teplé cesty se po přijetí cloudovou službou ukládají do nějakého typu úložiště, ke kterému lze rychle přistupovat.
 
 ### Studená cesta
 
-Studená cesta se týká historických dat, která jsou ukládána dlouhodobě a mohou být zpracována kdykoli. Například byste mohli použít studená data pro roční reporty o ujetých kilometrech vozidel nebo pro analýzu tras za účelem nalezení nejoptimálnější trasy pro snížení nákladů na palivo.
+Studená cesta se týká historických dat, která se ukládají dlouhodobě a zpracovávají podle potřeby. Studenou cestu můžete například využít k vytváření ročních přehledů ujeté vzdálenosti vozidel nebo k analýze tras a hledání nejvhodnější trasy pro snížení nákladů na palivo.
 
-Studená data jsou ukládána v datových skladech - databázích navržených pro ukládání velkého množství dat, která se nikdy nemění a lze je rychle a snadno dotazovat. Obvykle byste měli pravidelnou úlohu ve své cloudové aplikaci, která by běžela v pravidelných intervalech (denně, týdně nebo měsíčně) a přesouvala data z teplého úložiště do datového skladu.
+Data studené cesty se ukládají do datových skladů – databází určených k ukládání velkého množství dat, která se nikdy nezmění a lze je rychle a snadno dotazovat. V cloudové aplikaci obvykle nastavíte pravidelnou úlohu, která se spustí každý den, týden nebo měsíc a přesune data z úložiště teplé cesty do datového skladu.
 
-✅ Přemýšlejte o datech, která jste dosud v těchto lekcích zachytili. Jsou to horká, teplá nebo studená data?
+✅ Zamyslete se nad daty, která jste dosud v těchto lekcích zachytili. Patří na horkou, teplou, nebo studenou datovou cestu?
 
-## Zpracování GPS událostí pomocí serverless kódu
+## Zpracování událostí GPS pomocí bezserverového kódu
 
-Jakmile data proudí do vašeho IoT Hubu, můžete napsat serverless kód, který bude naslouchat událostem publikovaným na Event-Hub kompatibilním endpointu. Toto je teplá cesta - tato data budou uložena a použita v další lekci pro reportování cesty.
+Jakmile data začnou proudit do vašeho IoT Hubu, můžete napsat bezserverový kód, který bude naslouchat událostem publikovaným do koncového bodu kompatibilního s Event Hubem. Jde o teplou cestu – tato data se uloží a použijí v následující lekci k sestavení přehledu o trase.
 
-![Odesílání GPS telemetrie z IoT zařízení do IoT Hubu a poté do Azure Functions pomocí triggeru Event Hub](../../../../../translated_images/cs/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![Odesílání telemetrických dat GPS ze zařízení IoT do služby IoT Hub a následně do Azure Functions pomocí aktivační události Event Hub](../../../../../translated_images/cs/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Úkol - zpracování GPS událostí pomocí serverless kódu
+### Úkol – zpracování událostí GPS pomocí bezserverového kódu
 
-1. Vytvořte aplikaci Azure Functions pomocí Azure Functions CLI. Použijte runtime Python a vytvořte ji ve složce `gps-trigger`, přičemž použijte stejný název pro projekt aplikace Functions. Ujistěte se, že vytvoříte virtuální prostředí pro použití.
-> ⚠️ Můžete se odkazovat na [instrukce pro vytvoření projektu Azure Functions z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application), pokud to bude potřeba.
-1. Přidejte trigger události IoT Hub, který využívá kompatibilní endpoint Event Hubu IoT Hubu.
+1. Pomocí rozhraní příkazového řádku Azure Functions vytvořte aplikaci Azure Functions. Použijte běhové prostředí Python a vytvořte ji ve složce s názvem `gps-trigger`. Pro projekt Functions App použijte stejný název. Nezapomeňte pro něj vytvořit virtuální prostředí.
 
-    > ⚠️ Pokud potřebujete, můžete se podívat na [instrukce pro vytvoření triggeru události IoT Hub z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ V případě potřeby můžete použít [pokyny k vytvoření projektu Azure Functions z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) .
 
-1. Nastavte připojovací řetězec kompatibilního endpointu Event Hubu v souboru `local.settings.json` a použijte klíč pro tento záznam v souboru `function.json`.
+1. Přidejte aktivační událost IoT Hub, která používá koncový bod IoT Hubu kompatibilní s Event Hubem.
 
-1. Použijte aplikaci Azurite jako lokální emulátor úložiště.
+    > ⚠️ V případě potřeby můžete použít [pokyny k vytvoření aktivační události IoT Hub z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) .
 
-1. Spusťte aplikaci funkcí, abyste ověřili, že přijímá události z vašeho GPS zařízení. Ujistěte se, že vaše IoT zařízení také běží a odesílá GPS data.
+1. Nastavte připojovací řetězec koncového bodu kompatibilního s Event Hubem v souboru `local.settings.json` a použijte klíč této položky v souboru `function.json` .
+
+1. Jako místní emulátor úložiště použijte aplikaci Azurite
+
+1. Spusťte aplikaci Functions a ověřte, že přijímá události ze zařízení GPS. Zkontrolujte také, že je vaše zařízení IoT spuštěné a odesílá data GPS.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
@@ -195,46 +197,46 @@ Jakmile data proudí do vašeho IoT Hubu, můžete napsat serverless kód, kter�
 
 ![Logo Azure Storage](../../../../../translated_images/cs/azure-storage-logo.605c0f602c640d48.webp)
 
-Účty Azure Storage jsou univerzální službou úložiště, která umožňuje ukládat data různými způsoby. Data můžete ukládat jako blob, do front, do tabulek nebo jako soubory, a to vše současně.
+Azure Storage je univerzální služba úložiště, která dokáže ukládat data různými způsoby. Data můžete ukládat jako objekty blob, do front, tabulek nebo jako soubory, a to vše současně.
 
-### Blob úložiště
+### Úložiště objektů blob
 
-Slovo *Blob* znamená binární velké objekty, ale stalo se termínem pro jakákoli nestrukturovaná data. V blob úložišti můžete ukládat jakákoli data, od JSON dokumentů obsahujících IoT data až po obrazové a filmové soubory. Blob úložiště má koncept *kontejnerů*, pojmenovaných "bucketů", do kterých můžete ukládat data, podobně jako tabulky v relační databázi. Tyto kontejnery mohou obsahovat jednu nebo více složek pro ukládání blobů, a každá složka může obsahovat další složky, podobně jako jsou soubory ukládány na pevný disk vašeho počítače.
+Slovo *Blob* znamená velké binární objekty, ale stalo se označením pro jakákoli nestrukturovaná data. V úložišti objektů blob můžete ukládat jakákoli data, od dokumentů JSON obsahujících data IoT až po obrázky a videosoubory. Úložiště objektů blob používá pojem *kontejnery*, pojmenované oddíly, do kterých můžete ukládat data, podobně jako tabulky v relační databázi. Tyto kontejnery mohou obsahovat jednu nebo více složek pro ukládání objektů blob a každá složka může obsahovat další složky, podobně jako se soubory ukládají na pevný disk počítače.
 
-V této lekci budete používat blob úložiště k ukládání IoT dat.
+V této lekci použijete úložiště objektů blob k ukládání dat IoT.
 
-✅ Udělejte si průzkum: Přečtěte si o [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Zjistěte si více: Přečtěte si o [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Tabulkové úložiště
+### Úložiště tabulek
 
-Tabulkové úložiště umožňuje ukládat polostrukturovaná data. Tabulkové úložiště je ve skutečnosti NoSQL databáze, takže nevyžaduje předem definovanou sadu tabulek, ale je navrženo pro ukládání dat do jedné nebo více tabulek s unikátními klíči pro definování každého řádku.
+Úložiště tabulek umožňuje ukládat částečně strukturovaná data. Ve skutečnosti jde o databázi NoSQL, takže nevyžaduje předem definovanou sadu tabulek, ale je navrženo pro ukládání dat do jedné nebo více tabulek, přičemž jedinečné klíče určují jednotlivé řádky.
 
-✅ Udělejte si průzkum: Přečtěte si o [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Zjistěte si více: Přečtěte si o [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Frontové úložiště
+### Úložiště front
 
-Frontové úložiště umožňuje ukládat zprávy o velikosti až 64 KB do fronty. Zprávy můžete přidávat na konec fronty a číst je z jejího začátku. Fronty ukládají zprávy neomezeně dlouho, pokud je stále k dispozici úložný prostor, což umožňuje dlouhodobé ukládání zpráv, které lze číst, když je to potřeba. Například pokud chcete spustit měsíční úlohu na zpracování GPS dat, můžete je každý den přidávat do fronty a na konci měsíce zpracovat všechny zprávy z fronty.
+Úložiště front umožňuje ukládat do fronty zprávy o velikosti až 64 kB. Zprávy můžete přidávat na konec fronty a číst je z jejího začátku. Zprávy se ve frontách ukládají neomezeně dlouho, dokud je k dispozici místo, takže je lze uchovávat dlouhodobě a přečíst, až budou potřeba. Pokud byste například chtěli jednou měsíčně zpracovat data GPS, můžete je každý den po dobu jednoho měsíce přidávat do fronty a na konci měsíce zpracovat všechny zprávy ve frontě.
 
-✅ Udělejte si průzkum: Přečtěte si o [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Zjistěte si více: Přečtěte si o [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### Souborové úložiště
+### Úložiště souborů
 
-Souborové úložiště umožňuje ukládání souborů v cloudu, ke kterým se mohou připojit aplikace nebo zařízení pomocí standardních průmyslových protokolů. Soubory můžete zapisovat do souborového úložiště a poté je připojit jako disk na vašem PC nebo Macu.
+Úložiště souborů slouží k ukládání souborů v cloudu. Jakékoli aplikace nebo zařízení se k němu mohou připojit pomocí standardních průmyslových protokolů. Soubory můžete do úložiště zapisovat a pak ho připojit jako jednotku v počítači PC nebo Mac.
 
-✅ Udělejte si průzkum: Přečtěte si o [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Zjistěte si více: Přečtěte si o [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Připojení serverless kódu k úložišti
+## Připojení bezserverového kódu k úložišti
 
-Vaše aplikace funkcí nyní potřebuje připojit blob úložiště, aby mohla ukládat zprávy z IoT Hubu. Existují dva způsoby, jak to udělat:
+Aplikace funkcí se nyní musí připojit k úložišti objektů blob, aby ukládala zprávy z IoT Hubu. Lze to provést dvěma způsoby:
 
-* Uvnitř kódu funkce připojte blob úložiště pomocí Python SDK pro blob úložiště a zapisujte data jako blob.
-* Použijte výstupní vazbu funkce k propojení návratové hodnoty funkce s blob úložištěm a automaticky uložit blob.
+* Připojit se z kódu funkce k úložišti objektů blob pomocí sady Python SDK pro úložiště objektů blob a zapisovat data jako objekty blob
+* Použít výstupní vazbu funkce, která propojí návratovou hodnotu funkce s úložištěm objektů blob a automaticky do něj uloží objekt blob
 
-V této lekci použijete Python SDK, abyste viděli, jak pracovat s blob úložištěm.
+V této lekci použijete sadu Python SDK a ukážete si, jak pracovat s úložištěm objektů blob.
 
-![Odesílání GPS telemetrie z IoT zařízení do IoT Hubu, poté do Azure Functions přes trigger Event Hubu, a následné ukládání do blob úložiště](../../../../../translated_images/cs/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![Odesílání telemetrie GPS ze zařízení IoT do IoT Hubu, odtud do Azure Functions prostřednictvím spouštěče centra událostí a následné ukládání do úložiště objektů blob](../../../../../translated_images/cs/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Data budou uložena jako JSON blob s následujícím formátem:
+Data se uloží jako objekt blob ve formátu JSON s následující strukturou:
 
 ```json
 {
@@ -248,17 +250,17 @@ Data budou uložena jako JSON blob s následujícím formátem:
 }
 ```
 
-### Úkol - připojení serverless kódu k úložišti
+### Úkol – připojte bezserverový kód k úložišti
 
-1. Vytvořte účet Azure Storage. Pojmenujte ho například `gps<vaše jméno>`.
+1. Vytvořte účet Azure Storage. Pojmenujte ho například `gps<your name>`.
 
-    > ⚠️ Pokud potřebujete, můžete se podívat na [instrukce pro vytvoření účtu úložiště z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k vytvoření účtu úložiště z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  .
 
-    Pokud máte účet úložiště z předchozího projektu, můžete ho znovu použít.
+    Pokud vám z předchozího projektu zůstal účet úložiště, můžete ho znovu použít.
 
-    > 💁 Budete moci použít stejný účet úložiště k nasazení vaší aplikace Azure Functions později v této lekci.
+    > 💁 Stejný účet úložiště můžete později v této lekci použít také k nasazení aplikace Azure Functions.
 
-1. Spusťte následující příkaz pro získání připojovacího řetězce pro účet úložiště:
+1. Spuštěním následujícího příkazu získáte připojovací řetězec účtu úložiště:
 
     ```sh
     az storage account show-connection-string --output table \
@@ -267,23 +269,23 @@ Data budou uložena jako JSON blob s následujícím formátem:
 
     Nahraďte `<storage_name>` názvem účtu úložiště, který jste vytvořili v předchozím kroku.
 
-1. Přidejte nový záznam do souboru `local.settings.json` pro připojovací řetězec vašeho účtu úložiště, pomocí hodnoty z předchozího kroku. Pojmenujte ho `STORAGE_CONNECTION_STRING`.
+1. Přidejte nový záznam do souboru `local.settings.json` pro připojovací řetězec účtu úložiště a použijte hodnotu z předchozího kroku. Pojmenujte ho `STORAGE_CONNECTION_STRING`
 
-1. Přidejte následující do souboru `requirements.txt`, abyste nainstalovali balíčky Azure storage Pip:
+1. Do souboru `requirements.txt` přidejte následující řádek, který nainstaluje balíčky Pip pro Azure Storage:
 
     ```sh
     azure-storage-blob
     ```
 
-    Nainstalujte balíčky z tohoto souboru ve vašem virtuálním prostředí.
+    Nainstalujte balíčky z tohoto souboru do virtuálního prostředí.
 
-    > Pokud narazíte na chybu, aktualizujte verzi Pip ve vašem virtuálním prostředí na nejnovější verzi pomocí následujícího příkazu a zkuste to znovu:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. V souboru `__init__.py` pro `iot-hub-trigger` přidejte následující importovací příkazy:
+1. Do souboru `__init__.py` pro `iot-hub-trigger`přidejte následující příkazy importu:
 
     ```python
     import json
@@ -292,11 +294,11 @@ Data budou uložena jako JSON blob s následujícím formátem:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    Modul `json` bude použit pro čtení a zápis JSON, modul `os` bude použit pro čtení připojovacího řetězce, modul `uuid` bude použit pro generování unikátního ID pro GPS záznam.
+    Modul `json` system se použije ke čtení a zápisu JSON, modul `os` system se použije ke čtení připojovacího řetězce a modul `uuid` system se použije k vygenerování jedinečného ID pro záznam GPS.
 
-    Balíček `azure.storage.blob` obsahuje Python SDK pro práci s blob úložištěm.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Před metodou `main` přidejte následující pomocnou funkci:
+1. Před metodu `main` přidejte následující pomocnou funkci:
 
     ```python
     def get_or_create_container(name):
@@ -310,31 +312,31 @@ Data budou uložena jako JSON blob s následujícím formátem:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    Python blob SDK nemá pomocnou metodu pro vytvoření kontejneru, pokud neexistuje. Tento kód načte připojovací řetězec ze souboru `local.settings.json` (nebo z Application Settings po nasazení do cloudu), poté vytvoří třídu `BlobServiceClient` pro interakci s účtem blob úložiště. Následně prochází všechny kontejnery účtu blob úložiště, hledá jeden s poskytnutým názvem - pokud ho najde, vrátí třídu `ContainerClient`, která může interagovat s kontejnerem pro vytvoření blobů. Pokud ho nenajde, kontejner je vytvořen a klient pro nový kontejner je vrácen.
+    Python SDK pro objekty blob nemá pomocnou metodu pro vytvoření kontejneru, pokud neexistuje. Tento kód načte připojovací řetězec ze souboru `local.settings.json` nebo z nastavení aplikace po nasazení do cloudu (.)a poté vytvoří třídu `BlobServiceClient` pro práci s účtem úložiště objektů blob. Pak projde všechny kontejnery účtu úložiště objektů blob a hledá kontejner se zadaným názvem. Pokud ho najde, vrátí třídu `ContainerClient` která umožňuje pracovat s kontejnerem a vytvářet objekty blob. Pokud ho nenajde, vytvoří kontejner a vrátí klienta nového kontejneru.
 
-    Když je nový kontejner vytvořen, je mu udělen veřejný přístup pro dotazování blobů v kontejneru. To bude použito v další lekci pro vizualizaci GPS dat na mapě.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Na rozdíl od vlhkosti půdy chceme s tímto kódem uložit každou událost, takže přidejte následující kód uvnitř smyčky `for event in events:` v metodě `main`, pod příkazem `logging`:
+1. Na rozdíl od dat o vlhkosti půdy chceme tímto kódem ukládat každou událost, proto přidejte následující kód do smyčky `for event in events:` funkce `main` pod příkaz `logging` :
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    Tento kód získá ID zařízení z metadat události a poté ho použije k vytvoření názvu blobu. Bloby mohou být ukládány do složek, a ID zařízení bude použito jako název složky, takže každé zařízení bude mít všechny své GPS události v jedné složce. Název blobu je tato složka, následovaná názvem dokumentu, oddělená lomítky, podobně jako cesty v Linuxu a macOS (podobně i ve Windows, ale Windows používá zpětná lomítka). Název dokumentu je unikátní ID generované pomocí modulu Python `uuid`, s typem souboru `json`.
+    Tento kód získá ID zařízení z metadat události a použije ho k vytvoření názvu objektu blob. Objekty blob lze ukládat do složek a ID zařízení se použije jako název složky, takže každé zařízení bude mít všechny své události GPS v jedné složce. Název objektu blob tvoří tato složka a za ní název dokumentu, oddělené lomítky, podobně jako cesty v Linuxu a macOS (a také ve Windows, kde se však používají zpětná lomítka). Název dokumentu je jedinečné ID vygenerované pomocí modulu Pythonu `uuid` s typem souboru `json`.
 
-    Například pro ID zařízení `gps-sensor` může být název blobu `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Přidejte následující kód pod tento:
+1. Níže přidejte následující kód:
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    Tento kód získá klienta kontejneru pomocí pomocné třídy `get_or_create_container` a poté získá objekt klienta blobu pomocí názvu blobu. Tito klienti blobů mohou odkazovat na existující bloby, nebo jako v tomto případě, na nové bloby.
+    Tento kód získá klienta kontejneru pomocí pomocné třídy `get_or_create_container` a poté pomocí názvu objektu blob získá objekt klienta objektu blob. Tito klienti objektů blob mohou odkazovat na existující objekty blob nebo, jako v tomto případě, na nový objekt blob.
 
-1. Přidejte následující kód po tomto:
+1. Poté přidejte následující kód:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -345,20 +347,20 @@ Data budou uložena jako JSON blob s následujícím formátem:
     }
     ```
 
-    Tento kód vytvoří tělo blobu, které bude zapsáno do blob úložiště. Jedná se o JSON dokument obsahující ID zařízení, čas, kdy byla telemetrie odeslána do IoT Hubu, a GPS souřadnice z telemetrie.
+    Tím se vytvoří tělo objektu blob, které se zapíše do úložiště objektů blob. Jde o dokument JSON obsahující ID zařízení, čas odeslání telemetrie do IoT Hubu a souřadnice GPS z telemetrie.
 
-    > 💁 Je důležité použít čas zařazení zprávy místo aktuálního času, abyste získali čas, kdy byla zpráva odeslána. Může být na hubu nějakou dobu, než bude vyzvednuta, pokud aplikace funkcí neběží.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Přidejte následující pod tento kód:
+1. Pod tento kód přidejte následující:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    Tento kód zaznamená, že blob bude zapsán s jeho detaily, poté nahraje tělo blobu jako obsah nového blobu.
+    Tento kód zaznamená, že se chystá zápis objektu blob, včetně jeho podrobností, a poté nahraje tělo objektu blob jako obsah nového objektu blob.
 
-1. Spusťte aplikaci funkcí. Uvidíte, že bloby jsou zapisovány pro všechny GPS události ve výstupu:
+1. Spusťte aplikaci Functions. Ve výstupu uvidíte zápisy objektů blob pro všechny události GPS:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -366,15 +368,15 @@ Data budou uložena jako JSON blob s následujícím formátem:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Ujistěte se, že současně neběží monitor událostí IoT Hubu.
+    > 💁 Ujistěte se, že současně nespouštíte monitor událostí IoT Hubu.
 
-> 💁 Tento kód najdete ve složce [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions).
+> 💁 Tento kód najdete ve složce [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Úkol - ověření nahraných blobů
+### Úkol – ověření nahraných objektů blob
 
-1. Pro zobrazení vytvořených blobů můžete použít buď [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), bezplatný nástroj, který umožňuje zobrazit a spravovat vaše účty úložiště, nebo CLI.
+1. Vytvořené objekty blob můžete zobrazit pomocí nástroje [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), bezplatného nástroje pro prohlížení a správu účtů úložiště, nebo z příkazového řádku.
 
-    1. Pro použití CLI budete nejprve potřebovat klíč účtu. Spusťte následující příkaz pro získání tohoto klíče:
+    1. Chcete-li použít příkazový řádek, nejprve budete potřebovat klíč účtu. Spuštěním následujícího příkazu tento klíč získáte:
 
         ```sh
         az storage account keys list --output table \
@@ -383,9 +385,9 @@ Data budou uložena jako JSON blob s následujícím formátem:
 
         Nahraďte `<storage_name>` názvem účtu úložiště.
 
-        Zkopírujte hodnotu `key1`.
+        Copy the value of `key1`.
 
-    1. Spusťte následující příkaz pro vypsání blobů v kontejneru:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -394,9 +396,9 @@ Data budou uložena jako JSON blob s následujícím formátem:
                              --account-key <key1>
         ```
 
-        Nahraďte `<storage_name>` názvem účtu úložiště a `<key1>` hodnotou `key1`, kterou jste zkopírovali v předchozím kroku.
+        Nahraďte `<storage_name>` názvem účtu úložiště a `<key1>` hodnotou `key1` zkopírovanou v posledním kroku.
 
-        Tento příkaz vypíše všechny bloby v kontejneru:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -407,7 +409,7 @@ Data budou uložena jako JSON blob s následujícím formátem:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-    1. Stáhněte jeden z blobů pomocí následujícího příkazu:
+    1. Jeden z objektů blob stáhněte pomocí následujícího příkazu:
 
         ```sh
         az storage blob download --container-name gps-data \
@@ -417,54 +419,58 @@ Data budou uložena jako JSON blob s následujícím formátem:
                                  --file <file_name>
         ```
 
-        Nahraďte `<storage_name>` názvem účtu úložiště a `<key1>` hodnotou `key1`, kterou jste zkopírovali v předchozím kroku.
+        Nahraďte `<storage_name>` názvem účtu úložiště a `<key1>` hodnotou `key1` zkopírovanou v předchozím kroku.
 
-        Nahraďte `<blob_name>` plným názvem ze sloupce `Name` výstupu z předchozího kroku, včetně názvu složky. Nahraďte `<file_name>` názvem lokálního souboru, do kterého chcete blob uložit.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Po stažení můžete otevřít JSON soubor ve VS Code a uvidíte blob obsahující detaily GPS polohy:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Úkol - nasazení vaší aplikace funkcí do cloudu
+### Úkol – nasaďte aplikaci Functions do cloudu
 
-Nyní, když vaše aplikace funkcí funguje, ji můžete nasadit do cloudu.
+Aplikace Functions nyní funguje, takže ji můžete nasadit do cloudu.
 
-1. Vytvořte novou aplikaci Azure Functions, pomocí účtu úložiště, který jste vytvořili dříve. Pojmenujte ji například `gps-sensor-` a přidejte unikátní identifikátor na konec, například nějaká náhodná slova nebo vaše jméno.
+1. Vytvořte novou aplikaci Azure Functions s použitím účtu úložiště, který jste vytvořili dříve. Pojmenujte ji například `gps-sensor-` a na konec přidejte jedinečný identifikátor, například několik náhodných slov nebo své jméno.
 
-    > ⚠️ Pokud potřebujete, můžete se podívat na [instrukce pro vytvoření aplikace funkcí z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k vytvoření aplikace Functions z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) .
 
-1. Nahrajte hodnoty `IOT_HUB_CONNECTION_STRING` a `STORAGE_CONNECTION_STRING` do Application Settings.
+1. Nahrajte hodnoty `IOT_HUB_CONNECTION_STRING` a `STORAGE_CONNECTION_STRING` do nastavení aplikace
 
-    > ⚠️ Pokud potřebujete, můžete se podívat na [instrukce pro nahrání Application Settings z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k nahrání nastavení aplikace z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) .
 
-1. Nasazte vaši lokální aplikaci funkcí do cloudu.
-> ⚠️ Můžete se odkazovat na [instrukce pro nasazení vaší aplikace Functions z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud), pokud to bude potřeba.
+1. Nasaďte místní aplikaci Functions do cloudu.
+
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k nasazení aplikace Functions z projektu 2, lekce 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) .
+
 ---
 
 ## 🚀 Výzva
 
-GPS data nejsou dokonale přesná a detekované polohy mohou být posunuté o několik metrů, nebo i více, zejména v tunelech a oblastech s vysokými budovami.
+Data GPS nejsou dokonale přesná a zjištěné polohy se mohou lišit o několik metrů, případně i více, zejména v tunelech a oblastech s vysokými budovami.
 
-Přemýšlejte o tom, jak by satelitní navigace mohla tento problém překonat. Jaké údaje má váš satelitní navigační systém, které by mu umožnily lépe předpovědět vaši polohu?
+Zamyslete se nad tím, jak by se s tím mohla satelitní navigace vypořádat. Jaká data má vaše navigační zařízení k dispozici, aby mohlo lépe odhadnout vaši polohu?
 
 ## Kvíz po přednášce
 
 [Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-* Přečtěte si o strukturovaných datech na [stránce o datovém modelu na Wikipedii](https://wikipedia.org/wiki/Data_model)
-* Přečtěte si o polostrukturovaných datech na [stránce o polostrukturovaných datech na Wikipedii](https://wikipedia.org/wiki/Semi-structured_data)
-* Přečtěte si o nestrukturovaných datech na [stránce o nestrukturovaných datech na Wikipedii](https://wikipedia.org/wiki/Unstructured_data)
-* Přečtěte si více o Azure Storage a různých typech úložišť v [dokumentaci Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Přečtěte si o strukturovaných datech na stránce [Datový model na Wikipedii](https://wikipedia.org/wiki/Data_model)
+* Přečtěte si o částečně strukturovaných datech na stránce [Částečně strukturovaná data na Wikipedii](https://wikipedia.org/wiki/Semi-structured_data)
+* Přečtěte si o nestrukturovaných datech na stránce [Nestrukturovaná data na Wikipedii](https://wikipedia.org/wiki/Unstructured_data)
+* Další informace o Azure Storage a různých typech úložišť najdete v [dokumentaci Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
-## Úkol
+## Zadání
 
 [Prozkoumejte vazby funkcí](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

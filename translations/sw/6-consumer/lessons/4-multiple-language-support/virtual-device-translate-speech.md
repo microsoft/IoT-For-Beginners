@@ -1,16 +1,16 @@
-# Tafsiri Hotuba - Kifaa Pepe cha IoT
+# Tafsiri matamshi - Kifaa Pepe cha IoT
 
-Katika sehemu hii ya somo, utaandika msimbo wa kutafsiri hotuba wakati wa kuibadilisha kuwa maandishi kwa kutumia huduma ya hotuba, kisha kutafsiri maandishi kwa kutumia huduma ya Translator kabla ya kutoa majibu kwa sauti.
+Katika sehemu hii ya somo, utaandika msimbo wa kutafsiri matamshi unapoyabadilisha kuwa maandishi kwa kutumia huduma ya matamshi, kisha kutafsiri maandishi kwa kutumia huduma ya Translator kabla ya kutoa jibu la kusemwa.
 
-## Tumia huduma ya hotuba kutafsiri hotuba
+## Tumia huduma ya matamshi kutafsiri matamshi
 
-Huduma ya hotuba inaweza kuchukua hotuba na sio tu kuibadilisha kuwa maandishi kwa lugha ile ile, bali pia kutafsiri matokeo hayo kwa lugha nyingine.
+Huduma ya matamshi inaweza kupokea matamshi na si kuyabadilisha tu kuwa maandishi katika lugha ileile, bali pia kutafsiri matokeo kwenda katika lugha nyingine.
 
-### Kazi - tumia huduma ya hotuba kutafsiri hotuba
+### Jukumu - tumia huduma ya matamshi kutafsiri matamshi
 
-1. Fungua mradi wa `smart-timer` kwenye VS Code, na hakikisha mazingira pepe yamewashwa kwenye terminal.
+1. Fungua `smart-timer` mradi katika VS Code, na uhakikishe kuwa mazingira pepe yamewashwa kwenye terminal.
 
-1. Ongeza kauli zifuatazo za uingizaji chini ya uingizaji uliopo:
+1. Ongeza kauli zifuatazo za kuagiza chini ya zilizoagizwa tayari:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Huduma ya hotuba inaweza kuchukua hotuba na sio tu kuibadilisha kuwa maandishi k
     import requests
     ```
 
-    Hii inaingiza madarasa yanayotumika kutafsiri hotuba, na maktaba ya `requests` ambayo itatumika kufanya simu kwa huduma ya Translator baadaye katika somo hili.
+    Hii inaagiza madarasa yanayotumiwa kutafsiri matamshi, na maktaba ya `requests` ambayo itatumika kuita huduma ya Translator baadaye katika somo hili.
 
-1. Kipima muda chako cha smart kitakuwa na lugha 2 zilizowekwa - lugha ya seva iliyotumika kufundisha LUIS (lugha hiyo hiyo pia hutumika kujenga ujumbe wa kuzungumza na mtumiaji), na lugha inayozungumzwa na mtumiaji. Sasisha kigezo cha `language` kuwa lugha itakayozungumzwa na mtumiaji, na ongeza kigezo kipya kinachoitwa `server_language` kwa lugha iliyotumika kufundisha LUIS:
+1. Kipima muda chako mahiri kitakuwa na lugha 2 zilizowekwa - lugha ya seva iliyotumiwa kufunza LUIS (lugha hiyo hiyo pia hutumiwa kuunda ujumbe wa kumsemesha mtumiaji), na lugha anayozungumza mtumiaji. Sasisha kigezo cha `language` kiwe lugha ambayo mtumiaji atazungumza, na uongeze kigezo kipya kinachoitwa `server_language` kwa lugha iliyotumiwa kufunza LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Badilisha `<user language>` na jina la eneo la lugha utakayozungumza, kwa mfano `fr-FR` kwa Kifaransa, au `zn-HK` kwa Kantonese.
+    Badilisha `<user language>` kwa jina la eneo la lugha utakayozungumza, kwa mfano `fr-FR` kwa Kifaransa, au `zn-HK` kwa Kikantoni.
 
-    Badilisha `<server language>` na jina la eneo la lugha iliyotumika kufundisha LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Unaweza kupata orodha ya lugha zinazoungwa mkono na majina yao ya eneo katika [Nyaraka za msaada wa lugha na sauti kwenye Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ikiwa huzungumzi lugha nyingi, unaweza kutumia huduma kama [Bing Translate](https://www.bing.com/translator) au [Google Translate](https://translate.google.com) kutafsiri kutoka lugha unayopendelea kwenda lugha unayochagua. Huduma hizi zinaweza pia kucheza sauti ya maandishi yaliyotafsiriwa. Kumbuka kuwa kitambuzi cha hotuba kitaepuza baadhi ya sauti zinazotoka kwenye kifaa chako, kwa hivyo unaweza kuhitaji kutumia kifaa kingine kucheza maandishi yaliyotafsiriwa.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Kwa mfano, ikiwa umefundisha LUIS kwa Kiingereza, lakini unataka kutumia Kifaransa kama lugha ya mtumiaji, unaweza kutafsiri sentensi kama "set a 2 minute and 27 second timer" kutoka Kiingereza kwenda Kifaransa kwa kutumia Bing Translate, kisha tumia kitufe cha **Listen translation** kuzungumza tafsiri hiyo kwenye kipaza sauti chako.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Kitufe cha kusikiliza tafsiri kwenye Bing Translate](../../../../../translated_images/sw/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sw/bing-translate.348aa796d6efe2a9.webp)
 
-1. Badilisha matamko ya `recognizer_config` na `recognizer` na yafuatayo:
+1. Badilisha matamko ya `recognizer_config` na `recognizer` kwa yafuatayo:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Huduma ya hotuba inaweza kuchukua hotuba na sio tu kuibadilisha kuwa maandishi k
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Hii inaunda usanidi wa tafsiri kutambua hotuba kwa lugha ya mtumiaji, na kuunda tafsiri kwa lugha ya mtumiaji na lugha ya seva. Kisha inatumia usanidi huu kuunda kitambuzi cha tafsiri - kitambuzi cha hotuba kinachoweza kutafsiri matokeo ya utambuzi wa hotuba kwa lugha nyingi.
+    Hii huunda usanidi wa tafsiri ili kutambua matamshi katika lugha ya mtumiaji na kuunda tafsiri katika lugha za mtumiaji na seva. Kisha hutumia usanidi huu kuunda kitambua tafsiri - kitambua matamshi kinachoweza kutafsiri matokeo ya utambuzi wa matamshi katika lugha nyingi.
 
-    > 💁 Lugha ya asili inahitaji kuelezwa katika `target_languages`, vinginevyo hutapata tafsiri yoyote.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Sasisha kazi ya `recognized`, ukibadilisha yaliyomo yote ya kazi hiyo na yafuatayo:
+1. Sasisha `recognized` function, ukibadilisha maudhui yote ya function kwa yafuatayo:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Huduma ya hotuba inaweza kuchukua hotuba na sio tu kuibadilisha kuwa maandishi k
             device_client.send_message(message)
     ```
 
-    Msimbo huu unakagua kuona kama tukio lililotambuliwa lilizinduliwa kwa sababu hotuba ilitafsiriwa (tukio hili linaweza kuzinduliwa nyakati nyingine, kama wakati hotuba inapotambuliwa lakini haikutafsiriwa). Ikiwa hotuba ilitafsiriwa, inapata tafsiri katika kamusi ya `args.result.translations` inayolingana na lugha ya seva.
+    Msimbo huu hukagua ikiwa tukio la kutambua limetokea kwa sababu matamshi yalitafsiriwa (tukio hili linaweza kutokea nyakati nyingine, kama vile matamshi yanapotambuliwa lakini hayajatafsiriwa). Ikiwa matamshi yalitafsiriwa, hupata tafsiri katika kamusi ya `args.result.translations` inayolingana na lugha ya seva.
 
-    Kamusi ya `args.result.translations` inatumia sehemu ya lugha ya mpangilio wa eneo, si mpangilio mzima. Kwa mfano, ikiwa unaomba tafsiri kwa `fr-FR` kwa Kifaransa, kamusi itakuwa na kipengele kwa `fr`, si `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Maandishi yaliyotafsiriwa kisha yanatumwa kwa IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Endesha msimbo huu kujaribu tafsiri. Hakikisha programu yako ya kazi inafanya kazi, na omba kipima muda kwa lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe, au kwa kutumia programu ya tafsiri.
+1. Endesha msimbo huu ili kujaribu tafsiri. Hakikisha programu yako ya function inafanya kazi, kisha omba kipima muda katika lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe au kwa kutumia programu ya tafsiri.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -84,25 +84,25 @@ Huduma ya hotuba inaweza kuchukua hotuba na sio tu kuibadilisha kuwa maandishi k
 
 ## Tafsiri maandishi kwa kutumia huduma ya Translator
 
-Huduma ya hotuba haiungi mkono tafsiri ya maandishi kurudi kuwa hotuba, badala yake unaweza kutumia huduma ya Translator kutafsiri maandishi. Huduma hii ina REST API unayoweza kutumia kutafsiri maandishi.
+Huduma ya matamshi haitumii kutafsiri maandishi na kuyabadilisha tena kuwa matamshi; badala yake, unaweza kutumia huduma ya Translator kutafsiri maandishi. Huduma hii ina REST API unayoweza kutumia kutafsiri maandishi.
 
-### Kazi - tumia rasilimali ya Translator kutafsiri maandishi
+### Jukumu - tumia rasilimali ya Translator kutafsiri maandishi
 
-1. Ongeza ufunguo wa API wa Translator chini ya `speech_api_key`:
+1. Ongeza ufunguo wa API ya Translator chini ya `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Badilisha `<key>` na ufunguo wa API wa rasilimali yako ya huduma ya Translator.
+    Badilisha `<key>` kwa ufunguo wa API wa rasilimali yako ya huduma ya Translator.
 
-1. Juu ya kazi ya `say`, fafanua kazi ya `translate_text` ambayo itatafsiri maandishi kutoka lugha ya seva kwenda lugha ya mtumiaji:
+1. Juu ya `say` function, fafanua `translate_text` function itakayotafsiri maandishi kutoka lugha ya seva kwenda lugha ya mtumiaji:
 
     ```python
     def translate_text(text):
     ```
 
-1. Ndani ya kazi hii, fafanua URL na vichwa vya REST API:
+1. Ndani ya function hii, fafanua URL na vichwa vya ombi la REST API:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Huduma ya hotuba haiungi mkono tafsiri ya maandishi kurudi kuwa hotuba, badala y
     }
     ```
 
-    URL ya API hii si maalum kwa eneo, badala yake eneo linapitiwa kama kichwa. Ufunguo wa API unatumika moja kwa moja, kwa hivyo tofauti na huduma ya hotuba, hakuna haja ya kupata tokeni ya ufikiaji kutoka kwa API ya mtoaji wa tokeni.
+    URL ya API hii haitegemei eneo; badala yake, eneo hutumwa kama kichwa. Ufunguo wa API hutumiwa moja kwa moja, kwa hiyo tofauti na huduma ya matamshi, hakuna haja ya kupata tokeni ya ufikiaji kutoka kwa API ya mtoaji wa tokeni.
 
-1. Chini ya hii fafanua vigezo na mwili wa simu:
+1. Chini ya hili, fafanua vigezo na mwili wa ombi:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Huduma ya hotuba haiungi mkono tafsiri ya maandishi kurudi kuwa hotuba, badala y
     }]
     ```
 
-    `params` inafafanua vigezo vya kupitisha kwa simu ya API, ikipitia lugha ya kutoka na ya kwenda. Simu hii itatafsiri maandishi katika lugha ya `from` kwenda lugha ya `to`.
+    Kigezo cha `params` hufafanua vigezo vya kutuma kwenye ombi la API, ikituma lugha za chanzo na lengwa. Ombi hili litatafsiri maandishi katika lugha ya `from` kwenda katika lugha ya `to` .
 
-    `body` ina maandishi ya kutafsiri. Hii ni safu, kwani vitalu vingi vya maandishi vinaweza kutafsiriwa katika simu moja.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Fanya simu kwa REST API, na upate majibu:
+1. Tuma ombi kwenye REST API, na upate jibu:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Jibu linalorudi ni safu ya JSON, na kipengele kimoja kinachobeba tafsiri. Kipengele hiki kina safu ya tafsiri za vitu vyote vilivyopitishwa kwenye mwili.
+    Jibu linalorejeshwa ni safu ya JSON, yenye kipengee kimoja ambacho kina tafsiri. Kipengee hiki kina safu ya tafsiri za vipengee vyote vilivyotumwa kwenye mwili wa ombi.
 
     ```json
     [
@@ -154,13 +154,13 @@ Huduma ya hotuba haiungi mkono tafsiri ya maandishi kurudi kuwa hotuba, badala y
     ]
     ```
 
-1. Rudisha mali ya `text` kutoka tafsiri ya kwanza kutoka kipengele cha kwanza kwenye safu:
+1. Rejesha `test` sifa kutoka kwa tafsiri ya kwanza katika kipengee cha kwanza cha safu:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Sasisha kazi ya `say` kutafsiri maandishi ya kusema kabla ya SSML kuzalishwa:
+1. Sasisha `say` function ili kutafsiri maandishi yatakayosemwa kabla ya SSML kuzalishwa:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Huduma ya hotuba haiungi mkono tafsiri ya maandishi kurudi kuwa hotuba, badala y
     print('Translated:', text)
     ```
 
-    Msimbo huu pia unachapisha matoleo ya asili na yaliyotafsiriwa ya maandishi kwenye console.
+    Msimbo huu pia huchapisha matoleo asilia na yaliyotafsiriwa ya maandishi kwenye koni.
 
-1. Endesha msimbo wako. Hakikisha programu yako ya kazi inafanya kazi, na omba kipima muda kwa lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe, au kwa kutumia programu ya tafsiri.
+1. Endesha msimbo wako. Hakikisha programu yako ya function inafanya kazi, kisha omba kipima muda katika lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe au kwa kutumia programu ya tafsiri.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Huduma ya hotuba haiungi mkono tafsiri ya maandishi kurudi kuwa hotuba, badala y
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Kutokana na njia tofauti za kusema kitu katika lugha tofauti, unaweza kupata tafsiri ambazo ni tofauti kidogo na mifano uliyotoa kwa LUIS. Ikiwa ni hivyo, ongeza mifano zaidi kwa LUIS, fundisha tena kisha chapisha tena mfano huo.
+    > 💁 Kwa sababu ya tofauti za namna ya kusema jambo katika lugha mbalimbali, unaweza kupata tafsiri zinazotofautiana kidogo na mifano uliyompa LUIS. Hili likitokea, ongeza mifano zaidi kwenye LUIS, funza upya kisha uchapishe tena modeli.
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 Unaweza kupata msimbo huu katika folda ya [msimbo/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) .
 
-😀 Programu yako ya kipima muda cha lugha nyingi imefanikiwa!
+😀 Programu yako ya kipima muda cha lugha nyingi imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

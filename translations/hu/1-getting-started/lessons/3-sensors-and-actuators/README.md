@@ -1,58 +1,58 @@
-# Érzékelők és működtetők használata a fizikai világban
+# Kapcsolódás a fizikai világhoz érzékelőkkel és beavatkozókkal
 
-![A lecke vázlatos áttekintése](../../../../../translated_images/hu/lesson-3.cc3b7b4cd646de59.webp)
+![Az óra vázlatos áttekintése](../../../../../translated_images/hu/lesson-3.cc3b7b4cd646de59.webp)
 
-> Vázlatrajz: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> A vázlatot készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-Ez a lecke a [Hello IoT sorozat](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) részeként került bemutatásra a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) keretében. A lecke két videóból állt: egy 1 órás tanórából és egy 1 órás konzultációból, amely mélyebben foglalkozott a lecke egyes részeivel és válaszolt a kérdésekre.
+Ezt az órát a [Hello IoT sorozat](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) részeként tartották a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)keretében. Az óra két videóból állt: egy 1 órás órából, majd egy 1 órás fogadóórából, amely mélyebben foglalkozott az óra egyes részeivel és megválaszolta a kérdéseket.
 
-[![3. lecke: Érzékelők és működtetők használata a fizikai világban](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![3. óra: Kapcsolódás a fizikai világhoz érzékelőkkel és beavatkozókkal](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![3. lecke: Érzékelők és működtetők használata a fizikai világban - Konzultáció](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![3. óra: Kapcsolódás a fizikai világhoz érzékelőkkel és beavatkozókkal – fogadóóra](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
-> 🎥 Kattints a fenti képekre a videók megtekintéséhez
+> 🎥 A videók megtekintéséhez kattints a fenti képekre
 
-## Előzetes kvíz
+## Óra előtti kvíz
 
-[Előzetes kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
 
 ## Bevezetés
 
-Ez a lecke két fontos fogalmat mutat be az IoT eszközökkel kapcsolatban: az érzékelőket és a működtetőket. Gyakorlatban is kipróbálhatod őket: hozzáadsz egy fényérzékelőt az IoT projektedhez, majd egy LED-et, amelyet a fényerősség szabályoz, így gyakorlatilag egy éjszakai fényt építesz.
+Ez az óra bemutatja az IoT-eszközök két fontos fogalmát: az érzékelőket és a beavatkozókat. Gyakorlatban is kipróbálhatod mindkettőt: fényérzékelőt adsz az IoT-projektedhez, majd egy, a fényerő által vezérelt LED-et is hozzáadsz, így egy éjjeli lámpát építesz.
 
-A lecke során az alábbiakat tárgyaljuk:
+Ebben az órában a következőkről lesz szó:
 
-* [Mik azok az érzékelők?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Érzékelő használata](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Érzékelőtípusok](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Mik azok a működtetők?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Működtető használata](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Működtetőtípusok](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Mik azok az érzékelők?](#what-are-sensors)
+* [Érzékelő használata](#use-a-sensor)
+* [Érzékelőtípusok](#sensor-types)
+* [Mik azok a beavatkozók?](#what-are-actuators)
+* [Beavatkozó használata](#use-an-actuator)
+* [Beavatkozótípusok](#actuator-types)
 
 ## Mik azok az érzékelők?
 
-Az érzékelők olyan hardvereszközök, amelyek érzékelik a fizikai világot – vagyis mérik a környezetük egy vagy több tulajdonságát, és továbbítják az információt egy IoT eszköznek. Az érzékelők széles skálán mozognak, mivel rengeteg dolgot lehet mérni, a természetes tulajdonságoktól, mint például a levegő hőmérséklete, egészen a fizikai interakciókig, mint például a mozgás.
+Az érzékelők olyan hardvereszközök, amelyek érzékelik a fizikai világot – vagyis a környezetük egy vagy több tulajdonságát mérik, majd elküldik az információt egy IoT-eszköznek. Az érzékelők igen sokfélék lehetnek, mivel rengeteg mindent lehet mérni: a természetes tulajdonságoktól, például a levegő hőmérsékletétől kezdve a fizikai kölcsönhatásokig, például a mozgásig.
 
 Néhány gyakori érzékelő:
 
-* Hőmérsékletérzékelők – ezek érzékelik a levegő hőmérsékletét vagy azt, amelybe belemerítik őket. Hobbi célokra és fejlesztők számára ezek gyakran egyetlen érzékelőben kombinálják a légnyomást és a páratartalmat.
-* Gombok – ezek érzékelik, ha megnyomták őket.
-* Fényérzékelők – ezek érzékelik a fényerősséget, és lehetnek specifikus színekre, UV fényre, infravörös fényre vagy általános látható fényre érzékenyek.
-* Kamerák – ezek vizuális reprezentációt érzékelnek a világról, például fényképek készítésével vagy videó streamelésével.
-* Gyorsulásmérők – ezek több irányú mozgást érzékelnek.
-* Mikrofonok – ezek hangot érzékelnek, akár általános hangerőszintet, akár irányított hangot.
+* Hőmérséklet-érzékelők – ezek a levegő vagy annak az anyagnak a hőmérsékletét érzékelik, amelybe belemerítik őket. A hobbifelhasználók és fejlesztők gyakran olyan érzékelőt használnak, amely a légnyomást és a páratartalmat is méri.
+* Gombok – érzékelik, ha megnyomják őket.
+* Fényérzékelők – a fényerősséget érzékelik, lehetnek adott színre, UV-fényre, infravörös fényre vagy általános látható fényre érzékenyek.
+* Kamerák – fénykép készítésével vagy videó közvetítésével érzékelik a világ vizuális megjelenését.
+* Gyorsulásmérők – több irányban érzékelik a mozgást.
+* Mikrofonok – a hangot érzékelik, akár az általános hangerőt, akár az irányított hangot.
 
-✅ Kutass egy kicsit! Milyen érzékelők vannak a telefonodban?
+✅ Nézz utána! Milyen érzékelők vannak a telefonodban?
 
-Minden érzékelőben közös, hogy amit érzékelnek, azt elektromos jellé alakítják, amelyet egy IoT eszköz értelmezni tud. Az, hogy ez az elektromos jel hogyan kerül értelmezésre, az érzékelőtől és az IoT eszközzel való kommunikációs protokolltól függ.
+Minden érzékelőben közös, hogy az általa érzékelt jelenséget elektromos jellé alakítja, amelyet egy IoT-eszköz értelmezni tud. Az elektromos jel értelmezése az érzékelőtől, valamint az IoT-eszközzel való kommunikációhoz használt protokolltól függ.
 
 ## Érzékelő használata
 
-Kövesd az alábbi útmutatók egyikét, hogy érzékelőt adj az IoT eszközödhöz:
+Az alábbi útmutató segítségével adj érzékelőt az IoT-eszközödhöz:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Egylapkás számítógép - Raspberry Pi](pi-sensor.md)
-* [Egylapkás számítógép - Virtuális eszköz](virtual-device-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-sensor.md)
+* [Egykártyás számítógép – Raspberry Pi](pi-sensor.md)
+* [Egykártyás számítógép – virtuális eszköz](virtual-device-sensor.md)
 
 ## Érzékelőtípusok
 
@@ -60,144 +60,165 @@ Az érzékelők lehetnek analógok vagy digitálisak.
 
 ### Analóg érzékelők
 
-A legegyszerűbb érzékelők közé tartoznak az analóg érzékelők. Ezek az érzékelők feszültséget kapnak az IoT eszköztől, az érzékelő komponensei módosítják ezt a feszültséget, és az érzékelő által visszaküldött feszültséget mérik az érzékelő értékének meghatározásához.
+A legegyszerűbb érzékelők közé tartoznak az analóg érzékelők. Ezek az érzékelők feszültséget kapnak az IoT-eszköztől, az érzékelő alkatrészei módosítják ezt a feszültséget, majd a visszatérő feszültséget megmérve meghatározható az érzékelő értéke.
 
-> 🎓 A feszültség azt méri, hogy mekkora "nyomás" van az elektromosság egyik helyről a másikra történő mozgatására, például egy elem pozitív pólusától a negatív pólusáig. Például egy szabványos AA elem 1,5V (a V a volt jele), és 1,5V erővel képes elektromosságot mozgatni a pozitív pólusától a negatív pólusáig. Különböző elektromos hardverek különböző feszültségeket igényelnek a működéshez, például egy LED 2-3V között világít, de egy 100W-os izzólámpa 240V-ot igényel. További információt a feszültségről a [Feszültség Wikipedia oldalán](https://wikipedia.org/wiki/Voltage) találhatsz.
+> 🎓 A feszültség azt méri, mekkora erő mozgatja az elektromosságot egyik helyről a másikra, például egy elem pozitív pólusától a negatív pólusáig. Egy szabványos AA elem például 1,5 V-os (A V a volt jele) és 1,5 V erősségű elektromos áramot képes hajtani a pozitív pólusától a negatív pólusáig. A különböző elektromos eszközök működéséhez eltérő feszültségre van szükség: egy LED például 2–3 V mellett világíthat, míg egy 100 W-os izzószálas izzóhoz 240 V kell. A feszültségről többet olvashatsz a [feszültségről szóló Wikipédia-oldalon](https://wikipedia.org/wiki/Voltage).
 
-Egy példa erre a potenciométer. Ez egy forgatható tárcsa, amelyet két pozíció között lehet elforgatni, és az érzékelő méri a forgást.
+Erre példa a potenciométer. Ez egy tekerőgomb, amelyet két állás között lehet elforgatni; az érzékelő pedig méri az elfordulást.
 
-![Egy potenciométer középső állásban, amely 5 voltot kap, és 3,8 voltot ad vissza](../../../../../translated_images/hu/potentiometer.35a348b9ce22f6ec.webp)
+![Egy középállásba tekert potenciométer, amely 5 voltot kap, és 3,8 voltot ad vissza](../../../../../translated_images/hu/potentiometer.35a348b9ce22f6ec.webp)
 
-Az IoT eszköz elektromos jelet küld a potenciométernek egy adott feszültségen, például 5 volton (5V). Ahogy a potenciométert állítod, az megváltoztatja a másik oldalon kijövő feszültséget. Képzeld el, hogy van egy potenciométered, amelyet egy 0-tól [11-ig](https://wikipedia.org/wiki/Up_to_eleven) terjedő skálán jelöltek, például egy hangerőszabályzó gombot egy erősítőn. Amikor a potenciométer teljesen kikapcsolt állásban van (0), akkor 0V (0 volt) jön ki. Amikor teljesen bekapcsolt állásban van (11), akkor 5V (5 volt) jön ki.
+Az IoT-eszköz adott feszültségű elektromos jelet küld a potenciométernek, például (5 V-ot). A potenciométer beállításával megváltozik a másik oldalán kilépő feszültség. Képzeld el, hogy a potenciométer egy olyan gomb, amelynek skálája 0-tól [11](https://wikipedia.org/wiki/Up_to_eleven)-ig tart, például egy erősítő hangerőszabályzója. Ha a potenciométer teljesen ki van kapcsolva, (0) akkor 0 V (0 volt) jön ki belőle. Ha teljesen be van kapcsolva, (11), 5 V (5 volt) jön ki belőle.
 
-> 🎓 Ez egy leegyszerűsítés, további információt a potenciométerekről és a változó ellenállásokról a [potenciométer Wikipedia oldalán](https://wikipedia.org/wiki/Potentiometer) találhatsz.
+> 🎓 Ez leegyszerűsített magyarázat; a potenciométerekről és a változtatható ellenállásokról többet olvashatsz a [potenciométer Wikipédia-oldalán](https://wikipedia.org/wiki/Potentiometer).
 
-Az érzékelőből kijövő feszültséget az IoT eszköz olvassa, és az eszköz reagálhat rá. Az érzékelőtől függően ez a feszültség lehet tetszőleges érték, vagy egy szabványos mértékegységhez rendelhető. Például egy analóg hőmérsékletérzékelő, amely egy [termisztorra](https://wikipedia.org/wiki/Thermistor) alapul, az ellenállását a hőmérséklet függvényében változtatja. A kimeneti feszültség kódban végzett számításokkal átalakítható Kelvin, illetve ennek megfelelően °C vagy °F hőmérsékletté.
+Az érzékelőből kilépő feszültséget ezután az IoT-eszköz olvassa be, és reagálhat rá. Az érzékelőtől függően ez a feszültség lehet tetszőleges érték, vagy megfeleltethető egy szabványos mértékegységnek. Például egy [termisztorra](https://wikipedia.org/wiki/Thermistor) épülő analóg hőmérséklet-érzékelő ellenállása a hőmérséklettől függően változik. A kimeneti feszültség kódban végzett számításokkal kelvinné, majd ennek megfelelően °C-ra vagy °F-ra alakítható.
 
-✅ Mit gondolsz, mi történik, ha az érzékelő magasabb feszültséget ad vissza, mint amit kapott (például egy külső áramforrásból)? ⛔️ NE próbáld ki!
+✅ Szerinted mi történik, ha az érzékelő a bemenetinél nagyobb feszültséget ad vissza, (például egy külső tápegységből érkező feszültség miatt)? ⛔️ NE próbáld ki.
 
 #### Analóg-digitális átalakítás
 
-Az IoT eszközök digitálisak – nem tudnak analóg értékekkel dolgozni, csak 0-kat és 1-eket értenek. Ez azt jelenti, hogy az analóg érzékelő értékeket digitális jellé kell alakítani, mielőtt feldolgozhatók lennének. Sok IoT eszköz rendelkezik analóg-digitális átalakítóval (ADC), amely az analóg bemeneteket digitális értékekké alakítja. Az érzékelők ADC-kkel is működhetnek egy csatlakozópanelen keresztül. Például a Seeed Grove ökoszisztémában egy Raspberry Pi-vel az analóg érzékelők egy 'hat'-hoz csatlakoznak, amely a Pi GPIO tüskéire van kötve, és ez a hat végzi az analóg értékek digitális jellé alakítását.
+Az IoT-eszközök digitálisak – nem tudnak analóg értékekkel dolgozni, csak 0-val és 1-gyel. Ez azt jelenti, hogy az analóg érzékelők értékeit feldolgozás előtt digitális jellé kell alakítani. Sok IoT-eszköz rendelkezik analóg-digitális átalakítóval, (ADC-vel,) amely az analóg bemeneteket digitális értékekké alakítja. Az érzékelők csatlakozópanel segítségével is használhatnak ADC-t. A Seeed Grove ökoszisztémában például a Raspberry Pihez csatlakozó analóg érzékelők a Pi GPIO-tüskéihez kapcsolódó „kalap” meghatározott portjaihoz csatlakoznak, és ez a kalap ADC-t tartalmaz, amely a feszültséget digitális jellé alakítja, majd a Pi GPIO-tüskéin keresztül továbbítja.
 
-Képzeld el, hogy van egy analóg fényérzékelőd, amely egy 3,3V-os IoT eszközhöz van csatlakoztatva, és 1V-ot ad vissza. Ez az 1V a digitális világban nem jelent semmit, ezért át kell alakítani. A feszültséget egy skála alapján analóg értékké alakítják az eszköz és az érzékelő függvényében. Például a Seeed Grove fényérzékelő 0-tól 1,023-ig terjedő értékeket ad vissza. Ennél az érzékelőnél, amely 3,3V-on működik, egy 1V-os kimenet 300-as értéket jelentene. Az IoT eszköz nem tud 300-at analóg értékként kezelni, ezért a Grove hat ezt az értéket `0000000100101100`-ra, a 300 bináris reprezentációjára alakítja. Ezt az értéket az IoT eszköz dolgozza fel.
+Képzeld el, hogy egy 3,3 V-ot használó IoT-eszközhöz analóg fényérzékelő csatlakozik, amely 1 V-os értéket ad vissza. Ennek az 1 V-nak nincs jelentése a digitális világban, ezért át kell alakítani. A feszültséget az eszköztől és az érzékelőtől függő skála alapján alakítják át analóg értékké. Erre példa a Seeed Grove fényérzékelő, amely 0 és 1023 közötti értékeket ad ki. A 3,3 V-ról működő érzékelőnél az 1 V-os kimenet 300-as értéknek felel meg. Az IoT-eszköz nem tudja a 300-at analóg értékként kezelni, ezért ezt az értéket átalakítják `0000000100101100`-re, a Grove-kalap pedig a 300 bináris reprezentációját állítja elő. Ezt dolgozza fel az IoT-eszköz.
 
-✅ Ha nem ismered a bináris számokat, kutass egy kicsit, hogy megtudd, hogyan ábrázolják a számokat 0-k és 1-ek segítségével. A [BBC Bitesize bináris számok bevezető leckéje](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) egy remek kiindulópont.
+✅ Ha nem ismered a bináris számrendszert, nézz utána röviden, hogyan ábrázolják a számokat 0-k és 1-esek segítségével. A [BBC Bitesize bináris számrendszert bemutató leckéje](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) remek kiindulópont.
 
-Kódolási szempontból mindezt általában az érzékelőkkel érkező könyvtárak kezelik, így neked nem kell ezzel a konverzióval foglalkoznod. A Grove fényérzékelő esetében például a Python könyvtárat használva a `light` tulajdonságot hívhatod meg, vagy az Arduino könyvtárat használva az `analogRead`-ot, hogy megkapd a 300-as értéket.
+A kódolás szempontjából mindezt általában az érzékelőkhöz mellékelt könyvtárak kezelik, így az átalakítással nem kell foglalkoznod. A Grove fényérzékelőhöz a Python-könyvtárat használnád, és meghívnád a `light` tulajdonságot, vagy az Arduino-könyvtárat használnád, és meghívnád a `analogRead` függvényt, hogy 300-as értéket kapj.
 
 ### Digitális érzékelők
 
-A digitális érzékelők, az analóg érzékelőkhöz hasonlóan, az elektromos feszültség változásait érzékelik. A különbség az, hogy digitális jelet adnak ki, akár csak két állapotot mérve, akár beépített ADC-t használva. A digitális érzékelők egyre gyakoribbak, hogy elkerüljék az ADC használatát akár egy csatlakozópanelen, akár magán az IoT eszközön.
+A digitális érzékelők az analóg érzékelőkhöz hasonlóan az elektromos feszültség változásait használva érzékelik a körülöttük lévő világot. A különbség az, hogy digitális jelet adnak ki: vagy csak két állapotot mérnek, vagy beépített ADC-t használnak. A digitális érzékelők egyre elterjedtebbek, mert így nincs szükség ADC-re sem a csatlakozópanelen, sem magán az IoT-eszközön.
 
-A legegyszerűbb digitális érzékelő egy gomb vagy kapcsoló. Ez egy olyan érzékelő, amelynek két állapota van: be vagy ki.
+A legegyszerűbb digitális érzékelő egy gomb vagy kapcsoló. Ennek az érzékelőnek két állapota van: be vagy ki.
 
-![Egy gomb 5 voltot kap. Ha nincs lenyomva, 0 voltot ad vissza, ha lenyomva van, 5 voltot ad vissza](../../../../../translated_images/hu/button.eadb560b77ac45e5.webp)
+![A gomb 5 voltot kap. Felengedett állapotban 0 voltot ad vissza, lenyomva pedig 5 voltot.](../../../../../translated_images/hu/button.eadb560b77ac45e5.webp)
 
-Az IoT eszközök, például a GPIO tüskék, közvetlenül mérhetik ezt a jelet 0-ként vagy 1-ként. Ha a küldött feszültség megegyezik a visszaküldött feszültséggel, az olvasott érték 1, különben az olvasott érték 0. Nincs szükség a jel átalakítására, az csak 1 vagy 0 lehet.
+Az IoT-eszközök érintkezői, például a GPIO-tüskék, közvetlenül 0-ként vagy 1-ként tudják mérni ezt a jelet. Ha a küldött feszültség megegyezik a visszakapott feszültséggel, a beolvasott érték 1, ellenkező esetben 0. A jelet nem kell átalakítani: csak 1 vagy 0 lehet.
 
-> 💁 A feszültségek soha nem pontosak, különösen, mivel az érzékelő alkatrészei némi ellenállással rendelkeznek, ezért általában van egy tűrés. Például a Raspberry Pi GPIO tüskéi 3,3V-on működnek, és a 1,8V feletti visszajelzést 1-nek, az 1,8V alatti visszajelzést 0-nak olvassák.
+> 💁 A feszültségek sosem teljesen pontosak, különösen azért, mert az érzékelő alkatrészei némi ellenállást fejtenek ki, ezért általában van egy tűréshatár. A Raspberry Pi GPIO-tüskéi például 3,3 V-on működnek, és az 1,8 V feletti visszatérő jelet 1-ként, az 1,8 V alatti értéket pedig 0-ként olvassák be.
 
-* 3,3V megy a gombba. A gomb ki van kapcsolva, így 0V jön ki, ami 0 értéket ad.
-* 3,3V megy a gombba. A gomb be van kapcsolva, így 3,3V jön ki, ami 1 értéket ad.
+* A gomb 3,3 V-ot kap. A gomb ki van kapcsolva, ezért 0 V jön ki belőle, így az érték 0.
+* A gomb 3,3 V-ot kap. A gomb be van kapcsolva, ezért 3,3 V jön ki belőle, így az érték 1.
 
-Fejlettebb digitális érzékelők analóg értékeket olvasnak, majd beépített ADC-kkel digitális jelekké alakítják azokat. Például egy digitális hőmérsékletérzékelő továbbra is használ egy hőelemet, ugyanúgy, mint egy analóg érzékelő, és továbbra is méri a hőelem ellenállásának változását az aktuális hőmérsékleten. Ahelyett, hogy analóg értéket adna vissza, és az eszközre vagy a csatlakozópanelre bízná a digitális jellé alakítást, az érzékelőbe épített ADC átalakítja az értéket, és 0-k és 1-ek sorozataként küldi el az IoT eszköznek. Ezek a 0-k és 1-ek ugyanúgy kerülnek továbbításra, mint egy gomb digitális jele, ahol az 1 a teljes feszültséget, a 0 pedig a 0V-ot jelenti.
+A fejlettebb digitális érzékelők analóg értékeket olvasnak be, majd a beépített ADC-kkel digitális jelekké alakítják őket. Például egy digitális hőmérséklet-érzékelő ugyanúgy hőelemet használ, mint az analóg érzékelő, és továbbra is a hőelem ellenállásának az aktuális hőmérséklet által okozott változását méri. Ahelyett, hogy analóg értéket adna vissza, és az eszközre vagy a csatlakozópanelre bízná a digitális jellé alakítást, az érzékelőbe épített ADC alakítja át az értéket, majd nullák és egyesek sorozataként küldi el az IoT-eszköznek. Ezeket a nullákat és egyeseket ugyanúgy küldi el, mint a gomb digitális jelét: az 1 a teljes feszültséget, a 0 pedig a 0 V-ot jelenti.
 
-![Egy digitális hőmérsékletérzékelő, amely egy analóg értéket bináris adatokra alakít, ahol 0 a 0 voltot, 1 az 5 voltot jelenti, mielőtt elküldi az IoT eszköznek](../../../../../translated_images/hu/temperature-as-digital.85004491b977bae1.webp)
+![Digitális hőmérséklet-érzékelő, amely az analóg mérést bináris adatokká alakítja: a 0 érték 0 voltot, az 1 érték 5 voltot jelent, mielőtt az adatot elküldi az IoT-eszköznek](../../../../../translated_images/hu/temperature-as-digital.85004491b977bae1.webp)
 
-A digitális adatok küldése lehetővé teszi, hogy az érzékelők bonyolultabbá váljanak, és részletesebb adatokat, akár titkosított adatokat is küldjenek biztonságos érzékelők esetén. Egy példa erre egy kamera. Ez egy olyan érzékelő, amely képet rögzít, és digitális adatként küldi el az IoT eszköznek, általában tömörített formátumban, például JPEG-ben. Akár videót is streamelhet, képkockánként teljes képet vagy tömörített videófolyamot küldve.
+A digitális adatok küldésével az érzékelők összetettebbé válhatnak, és részletesebb adatokat küldhetnek, sőt biztonságos érzékelők esetén titkosított adatokat is. Erre példa a kamera. Ez az érzékelő képet rögzít, majd képadatokat tartalmazó digitális adatként küldi el, általában tömörített formátumban, például JPEG-ként, hogy az IoT-eszköz beolvashassa. Akár videót is közvetíthet: képeket rögzít, és vagy képkockánként elküldi a teljes képet, vagy tömörített videófolyamot továbbít.
 
-## Mik azok a működtetők?
+## Mik azok a beavatkozók?
 
-A működtetők az érzékelők ellentétei – egy IoT eszköz elektromos jelét alakítják át a fizikai világgal való interakcióvá, például fény vagy hang kibocsátására, vagy egy motor mozgatására.
+A beavatkozók az érzékelők ellentétei: az IoT-eszköz elektromos jelét a fizikai világgal való kölcsönhatássá alakítják, például fényt vagy hangot bocsátanak ki, illetve motort mozgatnak.
 
-Néhány gyakori működtető:
+Néhány gyakori beavatkozó:
 
-* LED – ezek fényt bocsátanak ki, amikor bekapcsolják őket.
-* Hangszóró – ezek hangot bocsátanak ki a nekik küldött jel alapján, az egyszerű csipogótól a zenét lejátszó hangszóróig.
-* Lépésmotor – ezek egy meghatározott forgási szöget hajtanak végre, például egy tárcsa 90°-os elforgatását.
-* Relé – ezek kapcsolók, amelyeket elektromos jellel lehet be- vagy kikapcsolni. Lehetővé teszik, hogy egy IoT eszköz kis feszültsége nagyobb feszültségeket kapcsoljon be.
-* Képernyők – ezek összetettebb működtetők, amelyek több szegmensű kijelzőn jelenítenek meg információkat. A képernyők az egyszerű LED kijelzőktől a nagy felbontású videómonitorokig terjednek.
+* LED – bekapcsoláskor fényt bocsát ki
+* Hangszóró – a neki küldött jel alapján hangot bocsát ki: az egyszerű berregőtől a zenét lejátszani képes hangszóróig sokféle lehet
+* Léptetőmotor – a jelet meghatározott mértékű elfordulássá alakítja, például 90°-kal elfordít egy gombot
+* Relé – elektromos jellel be- vagy kikapcsolható kapcsoló. Lehetővé teszi, hogy az IoT-eszköz kis feszültsége nagyobb feszültséget kapcsoljon be.
+* Kijelzők – összetettebb beavatkozók, amelyek több szegmenses kijelzőn jelenítenek meg információkat. Az egyszerű LED-kijelzőktől a nagy felbontású videomonitorokig sokféle kijelző létezik.
 
-✅ Kutass egy kicsit! Milyen működtetők vannak a telefonodban?
+✅ Nézz utána! Milyen beavatkozók vannak a telefonodban?
 
-## Működt
-![Egy fény alacsony feszültségen halványan, magasabb feszültségen pedig fényesen világít](../../../../../translated_images/hu/dimmable-light.9ceffeb195dec1a8.webp)
+## Beavatkozó használata
 
-Akárcsak az érzékelők esetében, a tényleges IoT eszköz digitális jelekkel működik, nem analóg jelekkel. Ez azt jelenti, hogy analóg jel küldéséhez az IoT eszköznek szüksége van egy digitális-analóg átalakítóra (DAC), amely lehet közvetlenül az IoT eszközön vagy egy csatlakozópanelen. Ez átalakítja az IoT eszköz 0 és 1 értékeit olyan analóg feszültséggé, amelyet az aktuátor használni tud.
+Az alábbi útmutató segítségével adj a szenzor által vezérelt beavatkozót az IoT-eszközödhöz, hogy IoT-éjjeli lámpát építs. A fényérzékelővel méri a fényerősséget, majd egy LED-et használó beavatkozóval fényt bocsát ki, ha az érzékelt fényerő túl alacsony.
 
-✅ Mit gondolsz, mi történik, ha az IoT eszköz magasabb feszültséget küld, mint amit az aktuátor kezelni tud?
-⛔️ NE próbáld ki ezt.
+![A feladat folyamatábrája: a fényerősséget leolvassuk és ellenőrizzük, majd a LED-et vezéreljük](../../../../../translated_images/hu/assignment-1-flow.7552a51acb1a5ec8.webp)
+
+* [Arduino – Wio Terminal](wio-terminal-actuator.md)
+* [Egykártyás számítógép – Raspberry Pi](pi-actuator.md)
+* [Egykártyás számítógép – virtuális eszköz](virtual-device-actuator.md)
+
+## Beavatkozótípusok
+
+Az érzékelőkhöz hasonlóan a beavatkozók is lehetnek analógok vagy digitálisak.
+
+### Analóg beavatkozók
+
+Az analóg beavatkozók analóg jelet fogadnak, majd valamilyen kölcsönhatássá alakítják; a kölcsönhatás a kapott feszültség függvényében változik.
+
+Példa erre a szabályozható fényerejű lámpa, amilyen talán az otthonodban is van. A lámpának adott feszültség határozza meg, milyen erősen világít.
+
+![Alacsonyabb feszültséggel halványabbra, magasabb feszültséggel fényesebbre állított lámpa](../../../../../translated_images/hu/dimmable-light.9ceffeb195dec1a8.webp)
+
+A szenzorokhoz hasonlóan a tényleges IoT-eszköz digitális jelekkel működik, nem analógokkal. Ez azt jelenti, hogy analóg jel küldéséhez az IoT-eszköznek digitális-analóg átalakítóra van szüksége (DAC), akár közvetlenül az IoT-eszközön, akár egy csatlakozókártyán. Ez alakítja át az IoT-eszköz 0-it és 1-eseit olyan analóg feszültséggé, amelyet a beavatkozó használni tud.
+
+✅ Szerinted mi történik, ha az IoT-eszköz az által elviselhetőnél nagyobb feszültséget küld a beavatkozónak?
+⛔️ NE próbáld ki.
 
 #### Impulzusszélesség-moduláció
 
-Egy másik lehetőség az IoT eszköz digitális jeleinek analóg jellé alakítására az impulzusszélesség-moduláció (PWM). Ez rövid digitális impulzusok küldését jelenti, amelyek úgy viselkednek, mintha analóg jelek lennének.
+Az IoT-eszköz digitális jeleinek analóg jellé alakítására egy másik lehetőség az impulzusszélesség-moduláció. Ennek során sok rövid digitális impulzust küldünk, amelyek úgy viselkednek, mintha analóg jelek lennének.
 
-Például PWM segítségével vezérelheted egy motor sebességét.
+Például a PWM-mel szabályozhatod egy motor sebességét.
 
-Képzeld el, hogy egy motort vezérlesz 5V-os táppal. Rövid impulzust küldesz a motorodnak, amely 0,02 másodpercre (0,02s) magas feszültségre (5V) kapcsol. Ez idő alatt a motor egy tized fordulatot, azaz 36°-ot tesz meg. Ezután a jel szünetel 0,02 másodpercre (0,02s), alacsony jelet (0V) küldve. Minden be- és kikapcsolási ciklus 0,04 másodpercig tart. A ciklus ismétlődik.
+Képzeld el, hogy egy 5V-os tápegységgel működő motort vezérlesz. Rövid impulzust küldesz a motornak, és a feszültséget magas szintre kapcsolod (5V) két századmásodpercre (0.02s). Ezalatt a motor egy fordulat tizedét, azaz 36°-ot tud elfordulni. Ezután a jel két századmásodpercre szünetel (0.02s), és alacsony szintű jelet küld (0V). Egy be- és kikapcsolási ciklus 0.04s-ig tart. Ezután a ciklus ismétlődik.
 
-![Impulzusszélesség-modulációval egy motor forgása 150 RPM sebességgel](../../../../../translated_images/hu/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Egy motor forgása impulzusszélesség-modulációval, 150 RPM fordulatszámon](../../../../../translated_images/hu/pwm-motor-150rpm.83347ac04ca38482.webp)
 
-Ez azt jelenti, hogy egy másodperc alatt 25 darab 0,02 másodperces 5V-os impulzust küldesz a motor forgatására, amelyeket 0,02 másodperces 0V-os szünet követ, amikor a motor nem forog. Minden impulzus egy tized fordulatot eredményez, így a motor másodpercenként 2,5 fordulatot tesz meg. Digitális jelet használtál arra, hogy a motort másodpercenként 2,5 fordulatra, vagy 150 [fordulat/perc](https://wikipedia.org/wiki/Revolutions_per_minute) sebességre állítsd (egy nem szabványos forgási sebesség mértékegység).
+Ez azt jelenti, hogy egy másodperc alatt 25 darab, 0.02s időtartamú 5V-os impulzust küldesz, amelyek elforgatják a motort; mindegyiket egy 0.02s-os, 0V-os szünet követi, amely alatt a motor nem forog. Minden impulzus a motor egytized fordulatát eredményezi, tehát a motor másodpercenként 2,5 fordulatot tesz meg. Digitális jelet használtál arra, hogy a motort másodpercenként 2,5 fordulattal, azaz 150 [fordulat/perc](https://wikipedia.org/wiki/Revolutions_per_minute) (a forgási sebesség nem szabványos mértékegysége).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Amikor egy PWM jel az idő felében be van kapcsolva, a másik felében pedig ki, azt [50%-os kitöltési tényezőnek](https://wikipedia.org/wiki/Duty_cycle) nevezzük. A kitöltési tényezőt az idő százalékában mérik, amely alatt a jel be van kapcsolva a kikapcsolt állapothoz képest.
+> 🎓 Ha a PWM-jel az idő felében bekapcsolt, a másik felében pedig kikapcsolt állapotban van, azt [50%-os kitöltési tényezőnek](https://wikipedia.org/wiki/Duty_cycle)nevezzük. A kitöltési tényezőt annak százalékos arányaként adjuk meg, hogy a jel mennyi időt tölt bekapcsolt állapotban a kikapcsolt állapotban töltött időhöz képest.
 
-![Impulzusszélesség-modulációval egy motor forgása 75 RPM sebességgel](../../../../../translated_images/hu/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Egy motor forgása impulzusszélesség-modulációval, 75 RPM fordulatszámon](../../../../../translated_images/hu/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-A motor sebességét az impulzusok méretének változtatásával tudod szabályozni. Például ugyanazzal a motorral megtarthatod a ciklusidőt 0,04 másodpercen, miközben a bekapcsolási impulzust felére csökkented, 0,01 másodpercre, és a kikapcsolási impulzust 0,03 másodpercre növeled. Ugyanannyi impulzus van másodpercenként (25), de minden bekapcsolási impulzus fele olyan hosszú. Egy fele hosszú impulzus csak egy huszad fordulatot eredményez, és 25 impulzus másodpercenként 1,25 fordulatot, vagy 75 RPM-et eredményez. A digitális jel impulzussebességének változtatásával felére csökkentetted az analóg motor sebességét.
+Az impulzusok hosszának megváltoztatásával módosíthatod a motor sebességét. Például ugyanazzal a motorral megtarthatod a 0.04s-os ciklusidőt, miközben a bekapcsolt impulzust 0.01s-ra rövidíted, a kikapcsolt impulzust pedig 0.03s-ra növeled. Másodpercenként ugyanannyi impulzusod lesz (25), de mindegyik bekapcsolt impulzus fele olyan hosszú. Egy fele olyan hosszú impulzus csak a fordulat huszadrészével forgatja el a motort, így másodpercenként 25 impulzussal a motor másodpercenként 1,25 fordulatot tesz meg, vagyis 75rpm-es sebességgel forog. A digitális jel impulzusainak sebességét módosítva megfelezted az analóg motor sebességét.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Hogyan tartanád a motor forgását egyenletesen, különösen alacsony sebességnél? Hosszú impulzusok kis számát használnád hosszú szünetekkel, vagy sok nagyon rövid impulzust nagyon rövid szünetekkel?
+✅ Hogyan tudnád egyenletesen tartani a motor forgását, különösen alacsony sebességnél? Kevés, hosszú impulzust használnál hosszú szünetekkel, vagy sok nagyon rövid impulzust nagyon rövid szünetekkel?
 
-> 💁 Néhány érzékelő is PWM-et használ az analóg jelek digitális jelekké alakítására.
+> 💁 Egyes szenzorok szintén PWM-et használnak az analóg jelek digitális jelekké alakításához.
 
-> 🎓 További információt az impulzusszélesség-modulációról a [Wikipedia PWM oldalán](https://wikipedia.org/wiki/Pulse-width_modulation) olvashatsz.
+> 🎓 Az impulzusszélesség-modulációról bővebben olvashatsz az [impulzusszélesség-modulációról szóló Wikipédia-oldalon](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Digitális aktuátorok
+### Digitális beavatkozók
 
-A digitális aktuátorok, akárcsak a digitális érzékelők, vagy két állapotban működnek, amelyeket magas vagy alacsony feszültség vezérel, vagy beépített DAC-kal rendelkeznek, így képesek a digitális jelet analóggá alakítani.
+A digitális szenzorokhoz hasonlóan a digitális beavatkozóknak vagy két állapotuk van, amelyeket magas vagy alacsony feszültség vezérel, vagy beépített DAC-tal rendelkeznek, így képesek a digitális jelet analóggá alakítani.
 
-Egy egyszerű digitális aktuátor például egy LED. Amikor az eszköz digitális 1 jelet küld, magas feszültséget küld, amely bekapcsolja a LED-et. Amikor digitális 0 jelet küld, a feszültség 0V-ra csökken, és a LED kikapcsol.
+Az egyik egyszerű digitális beavatkozó a LED. Amikor az eszköz 1-es digitális jelet küld, magas feszültség érkezik, amely világítani kezdi a LED-et. Amikor 0-s digitális jelet küld, a feszültség 0V-ra csökken, és a LED kialszik.
 
-![Egy LED 0 voltnál kikapcsolva, 5V-nál bekapcsolva](../../../../../translated_images/hu/led.ec6d94f66676a174.webp)
+![A LED 0 voltnál ki-, 5V-nál pedig bekapcsolt állapotban van](../../../../../translated_images/hu/led.ec6d94f66676a174.webp)
 
-✅ Milyen más egyszerű, kétállapotú aktuátorokat tudsz elképzelni? Egy példa lehet egy szolenoid, amely egy elektromágnes, amely aktiválható például egy ajtózár reteszének mozgatására, az ajtó nyitására/zárására.
+✅ Milyen más egyszerű, kétállapotú beavatkozók jutnak eszedbe? Ilyen például a mágnesszelep, vagyis egy elektromágnes, amely aktiválható például egy ajtóretesz/zárására vagy kinyitására.
 
-A fejlettebb digitális aktuátorok, mint például a képernyők, megkövetelik, hogy a digitális adatokat bizonyos formátumokban küldjék. Általában könyvtárakkal érkeznek, amelyek megkönnyítik a megfelelő adatok küldését a vezérlésükhöz.
+A fejlettebb digitális beavatkozók, például a kijelzők esetében az adatokat meghatározott formátumban kell elküldeni. Általában könyvtárak is tartoznak hozzájuk, amelyek megkönnyítik a vezérlésükhöz szükséges megfelelő adatok küldését.
 
 ---
 
 ## 🚀 Kihívás
 
-Az előző két leckében az volt a kihívás, hogy sorold fel az otthonodban, iskoládban vagy munkahelyeden található IoT eszközöket, és döntsd el, hogy mikrovezérlőkre vagy egykártyás számítógépekre épülnek-e, vagy esetleg mindkettő keverékére.
+Az előző két lecke kihívása az volt, hogy sorolj fel minél több IoT-eszközt, amelyek az otthonodban, az iskoládban vagy a munkahelyeden találhatók, majd döntsd el, hogy mikrokontrollerekre, egylapkás számítógépekre vagy akár ezek keverékére épülnek-e.
 
-Minden felsorolt eszköznél milyen érzékelők és aktuátorok vannak hozzájuk csatlakoztatva? Mi a célja az ezekhez az eszközökhöz csatlakoztatott érzékelőknek és aktuátoroknak?
+Az általad felsorolt eszközök mindegyikéhez milyen szenzorok és beavatkozók csatlakoznak? Mi a hozzájuk csatlakozó egyes szenzorok és beavatkozók rendeltetése?
 
-## Utólagos kvíz
+## Lecke utáni kvíz
 
-[Utólagos kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Lecke utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-* Olvass az elektromosságról és áramkörökről a [ThingLearn](http://thinglearn.jenlooper.com/curriculum/) oldalon.
-* Olvass a különböző típusú hőmérséklet-érzékelőkről a [Seeed Studios Temperature Sensors guide](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/) oldalon.
-* Olvass a LED-ekről a [Wikipedia LED oldalán](https://wikipedia.org/wiki/Light-emitting_diode).
+* Olvass az elektromosságról és az áramkörökről a [ThingLearn oldalán](http://thinglearn.jenlooper.com/curriculum/).
+* Olvass a különböző hőmérséklet-érzékelőkről a [Seeed Studios hőmérséklet-érzékelőkről szóló útmutatójában](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Olvass a LED-ekről a [LED-ekről szóló Wikipédia-oldalon](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Feladat
 
-[Érzékelők és aktuátorok kutatása](assignment.md)
+[Kutass a szenzorok és a beavatkozók után](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,18 @@
-# Kupiga picha - Raspberry Pi
+# Piga picha - Raspberry Pi
 
-Katika sehemu hii ya somo, utaongeza kihisi cha kamera kwenye Raspberry Pi yako, na kusoma picha kutoka kwake.
+Katika sehemu hii ya somo, utaongeza kihisi cha kamera kwenye Raspberry Pi yako, na kusoma picha kutoka humo.
 
 ## Vifaa
 
 Raspberry Pi inahitaji kamera.
 
-Kamera utakayotumia ni [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). Kamera hii imetengenezwa kufanya kazi na Raspberry Pi na inaunganishwa kupitia kiunganishi maalum kwenye Pi.
+Kamera utakayotumia ni [Moduli ya Kamera ya Raspberry Pi](https://www.raspberrypi.org/products/camera-module-v2/). Kamera hii imeundwa kufanya kazi na Raspberry Pi na huunganishwa kupitia kiunganishi maalum kwenye Pi.
 
-> 💁 Kamera hii hutumia [Camera Serial Interface, itifaki kutoka Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), inayojulikana kama MIPI-CSI. Hii ni itifaki maalum ya kutuma picha.
+> 💁 Kamera hii hutumia [Kiolesura cha Mfululizo cha Kamera, itifaki ya Muungano wa Kiolesura cha Kichakataji cha Sekta ya Simu](https://wikipedia.org/wiki/Camera_Serial_Interface), inayojulikana kama MIPI-CSI. Hii ni itifaki maalum ya kutuma picha
 
 ## Unganisha kamera
 
-Kamera inaweza kuunganishwa na Raspberry Pi kwa kutumia kebo ya ribbon.
+Kamera inaweza kuunganishwa kwenye Raspberry Pi kwa kutumia kebo bapa.
 
 ### Kazi - unganisha kamera
 
@@ -20,64 +20,64 @@ Kamera inaweza kuunganishwa na Raspberry Pi kwa kutumia kebo ya ribbon.
 
 1. Zima Pi.
 
-1. Unganisha kebo ya ribbon inayokuja na kamera kwenye kamera. Ili kufanya hivyo, vuta kwa upole kipande cha plastiki cheusi kwenye kishikiliaji ili kitoke kidogo, kisha telezesha kebo kwenye soketi, upande wa bluu ukiwa mbali na lenzi, na vipande vya pini za chuma vikiwa karibu na lenzi. Mara kebo itakapokuwa ndani kabisa, sukuma kipande cha plastiki cheusi kurudi mahali pake.
+1. Unganisha kebo bapa iliyokuja na kamera kwenye kamera. Ili kufanya hivyo, vuta kwa upole klipu ya plastiki nyeusi kwenye kishikiliaji ili itoke kidogo, kisha telezesha kebo ndani ya tundu, upande wa bluu ukiwa umeelekea upande mwingine wa lenzi, na mistari ya pini za chuma ikiwa imeelekea kwenye lenzi. Ikishaingia kabisa, sukuma klipu ya plastiki nyeusi irudi mahali pake.
 
-    Unaweza kupata uhuishaji unaoonyesha jinsi ya kufungua kipande na kuingiza kebo kwenye [Raspberry Pi Getting Started with the Camera module documentation](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
+    Unaweza kupata uhuishaji unaoonyesha jinsi ya kufungua klipu na kuingiza kebo katika nyaraka za [Mwongozo wa Kuanza na Moduli ya Kamera ya Raspberry Pi](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![Kebo ya ribbon imeingizwa kwenye moduli ya kamera](../../../../../translated_images/sw/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![Kebo bapa ikiwa imeingizwa kwenye moduli ya kamera](../../../../../translated_images/sw/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Ondoa Grove Base Hat kutoka Pi.
+1. Ondoa Grove Base Hat kutoka kwenye Pi.
 
-1. Pitisha kebo ya ribbon kupitia nafasi ya kamera kwenye Grove Base Hat. Hakikisha upande wa bluu wa kebo unakabili bandari za analog zilizoandikwa **A0**, **A1** nk.
+1. Pitisha kebo bapa kwenye nafasi ya kamera kwenye Grove Base Hat. Hakikisha upande wa bluu wa kebo umeelekea kwenye milango ya analogi iliyoandikwa **A0**, **A1** n.k.
 
-    ![Kebo ya ribbon ikipitia Grove Base Hat](../../../../../translated_images/sw/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Kebo bapa ikipita kwenye Grove Base Hat](../../../../../translated_images/sw/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. Ingiza kebo ya ribbon kwenye soketi ya kamera kwenye Pi. Tena, vuta kipande cha plastiki cheusi juu, ingiza kebo, kisha sukuma kipande kurudi mahali pake. Upande wa bluu wa kebo unapaswa kuelekea bandari za USB na ethernet.
+1. Ingiza kebo bapa kwenye mlango wa kamera kwenye Pi. Tena, inua klipu ya plastiki nyeusi, ingiza kebo, kisha sukuma klipu irudi ndani. Upande wa bluu wa kebo unapaswa kuelekea kwenye milango ya USB na ethaneti.
 
-    ![Kebo ya ribbon imeunganishwa kwenye soketi ya kamera kwenye Pi](../../../../../translated_images/sw/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![Kebo bapa ikiwa imeunganishwa kwenye tundu la kamera kwenye Pi](../../../../../translated_images/sw/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Rudisha Grove Base Hat.
+1. Rudisha Grove Base Hat mahali pake
 
-## Programu ya kamera
+## Panga kamera
 
-Raspberry Pi sasa inaweza kupangwa kutumia kamera kwa kutumia maktaba ya Python ya [PiCamera](https://pypi.org/project/picamera/).
+Sasa Raspberry Pi inaweza kupangiwa kutumia kamera kwa kutumia maktaba ya Python ya [PiCamera](https://pypi.org/project/picamera/) .
 
-### Kazi - wezesha hali ya kamera ya urithi
+### Kazi - washa hali ya kamera ya zamani
 
-Kwa bahati mbaya, na kutolewa kwa Raspberry Pi OS Bullseye, programu ya kamera iliyokuja na OS ilibadilika, ikimaanisha kwa default PiCamera haifanyi kazi tena. Kuna mbadala unaotengenezwa, unaoitwa PiCamera2, lakini bado haujawa tayari kutumika.
+Kwa bahati mbaya, kutolewa kwa Raspberry Pi OS Bullseye kulibadilisha programu ya kamera iliyokuja na mfumo wa uendeshaji, na hivyo PiCamera haifanyi kazi tena kwa chaguomsingi. Kuna mbadala unaotengenezwa, unaoitwa PiCamera2, lakini bado hauko tayari kutumiwa.
 
-Kwa sasa, unaweza kuweka Pi yako katika hali ya kamera ya urithi ili kuruhusu PiCamera kufanya kazi. Soketi ya kamera pia imezimwa kwa default, lakini kuwasha programu ya kamera ya urithi kunawezesha soketi moja kwa moja.
+Kwa sasa, unaweza kuweka Pi yako katika hali ya kamera ya zamani ili PiCamera ifanye kazi. Tundu la kamera pia limezimwa kwa chaguomsingi, lakini kuwasha programu ya kamera ya zamani kuliwasha tundu hilo kiotomatiki.
 
-1. Washa Pi na subiri ianze.
+1. Washa Pi na usubiri iwake
 
-1. Fungua VS Code, ama moja kwa moja kwenye Pi, au unganisha kupitia kiendelezi cha Remote SSH.
+1. Fungua VS Code moja kwa moja kwenye Pi, au uunganishe kupitia kiendelezi cha Remote SSH.
 
-1. Endesha amri zifuatazo kutoka kwa terminal yako:
+1. Tekeleza amri zifuatazo kutoka kwenye terminal yako:
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    Hii itabadilisha mpangilio kuwezesha programu ya kamera ya urithi, kisha kuanzisha upya Pi ili mpangilio huo uanze kutumika.
+    Hii itabadilisha mpangilio ili kuwezesha programu ya kamera ya zamani, kisha itawasha upya Pi ili mabadiliko hayo yaanze kutumika.
 
-1. Subiri Pi ianzishe upya, kisha fungua tena VS Code.
+1. Subiri Pi iwake upya, kisha ufungue tena VS Code.
 
-### Kazi - programu ya kamera
+### Kazi - panga kamera
 
 Panga kifaa.
 
-1. Kutoka kwa terminal, tengeneza folda mpya kwenye saraka ya nyumbani ya mtumiaji `pi` inayoitwa `fruit-quality-detector`. Tengeneza faili katika folda hii inayoitwa `app.py`.
+1. Kutoka kwenye terminal, unda folda mpya katika `pi` saraka ya nyumbani ya mtumiaji inayoitwa `fruit-quality-detector`. Unda faili katika folda hii inayoitwa `app.py`.
 
-1. Fungua folda hii kwenye VS Code.
+1. Fungua folda hii katika VS Code
 
-1. Ili kuingiliana na kamera, unaweza kutumia maktaba ya Python ya PiCamera. Sakinisha kifurushi cha Pip kwa amri ifuatayo:
+1. Ili kuwasiliana na kamera, unaweza kutumia maktaba ya Python ya PiCamera. Sakinisha kifurushi cha Pip kwa amri ifuatayo:
 
     ```sh
     pip3 install picamera
     ```
 
-1. Ongeza msimbo ufuatao kwenye faili yako ya `app.py`:
+1. Ongeza msimbo ufuatao kwenye faili yako ya `app.py` :
 
     ```python
     import io
@@ -85,9 +85,9 @@ Panga kifaa.
     from picamera import PiCamera
     ```
 
-    Msimbo huu huingiza baadhi ya maktaba zinazohitajika, ikiwa ni pamoja na maktaba ya `PiCamera`.
+    Msimbo huu huleta baadhi ya maktaba zinazohitajika, ikijumuisha maktaba ya `PiCamera` .
 
-1. Ongeza msimbo ufuatao chini ya hii ili kuanzisha kamera:
+1. Ongeza msimbo ufuatao hapa chini ili kuwasha kamera:
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Panga kifaa.
     time.sleep(2)
     ```
 
-    Msimbo huu huunda kitu cha PiCamera, huweka azimio kuwa 640x480. Ingawa azimio la juu zaidi linaungwa mkono (hadi 3280x2464), kielekezi cha picha hufanya kazi kwenye picha ndogo zaidi (227x227) kwa hivyo hakuna haja ya kunasa na kutuma picha kubwa zaidi.
+    Msimbo huu huunda kitu cha PiCamera na kuweka mwonekano kuwa 640x480. Ingawa miwonekano ya juu zaidi inatumika (hadi 3280x2464), kiainishaji picha hufanya kazi kwa picha ndogo zaidi (227x227) kwa hiyo hakuna haja ya kupiga na kutuma picha kubwa zaidi.
 
-    Mstari wa `camera.rotation = 0` huweka mzunguko wa picha. Kebo ya ribbon huingia chini ya kamera, lakini ikiwa kamera yako imezungushwa ili kuruhusu iwe rahisi kuelekea kipengee unachotaka kuainisha, basi unaweza kubadilisha mstari huu kwa idadi ya digrii za mzunguko.
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![Kamera ikining'inia juu ya kopo la kinywaji](../../../../../translated_images/sw/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/sw/pi-camera-upside-down.5376961ba3145988.webp)
 
-    Kwa mfano, ikiwa utaweka kebo ya ribbon juu ya kitu ili iwe juu ya kamera, basi weka mzunguko kuwa 180:
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    Kamera huchukua sekunde chache kuanza, kwa hivyo mstari wa `time.sleep(2)`.
+    Kamera huchukua sekunde chache kuanza, kwa hiyo `time.sleep(2)`
 
-1. Ongeza msimbo ufuatao chini ya hii ili kunasa picha kama data ya binary:
+1. Ongeza msimbo ufuatao hapa chini ili kupiga picha kama data ya mfumo wa jozi:
 
     ```python
     image = io.BytesIO()
@@ -119,28 +119,30 @@ Panga kifaa.
     image.seek(0)
     ```
 
-    Msimbo huu huunda kitu cha `BytesIO` kuhifadhi data ya binary. Picha inasomwa kutoka kwa kamera kama faili ya JPEG na kuhifadhiwa katika kitu hiki. Kitu hiki kina kiashiria cha nafasi ili kujua kilipo katika data ili data zaidi iweze kuandikwa mwishoni ikiwa inahitajika, kwa hivyo mstari wa `image.seek(0)` husogeza nafasi hii kurudi mwanzo ili data yote iweze kusomwa baadaye.
+    Msimbo huu huunda kitu cha `BytesIO` cha kuhifadhi data ya mfumo wa jozi. Picha husomwa kutoka kwenye kamera kama faili ya JPEG na kuhifadhiwa kwenye kitu hiki. Kitu hiki kina kiashiria cha nafasi kinachoonyesha kilipo ndani ya data, ili data zaidi iweze kuandikwa mwishoni ikihitajika. Kwa hiyo, mstari wa `image.seek(0)` hurejesha nafasi hii mwanzoni ili data yote iweze kusomwa baadaye.
 
-1. Chini ya hii, ongeza yafuatayo ili kuhifadhi picha kwenye faili:
+1. Chini ya hapo, ongeza yafuatayo ili kuhifadhi picha kwenye faili:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Msimbo huu hufungua faili inayoitwa `image.jpg` kwa kuandika, kisha husoma data yote kutoka kwa kitu cha `BytesIO` na kuiandika kwenye faili.
+    Msimbo huu hufungua faili inayoitwa `image.jpg` kwa ajili ya kuandikiwa, kisha husoma data yote kutoka kwenye kitu cha `BytesIO` na kuiandika kwenye faili.
 
-    > 💁 Unaweza kunasa picha moja kwa moja kwenye faili badala ya kitu cha `BytesIO` kwa kupitisha jina la faili kwenye wito wa `camera.capture`. Sababu ya kutumia kitu cha `BytesIO` ni ili baadaye katika somo hili uweze kutuma picha kwa kielekezi chako cha picha.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Elekeza kamera kwenye kitu na endesha msimbo huu.
+1. Elekeza kamera kwenye kitu fulani na utekeleze msimbo huu.
 
-1. Picha itanaswa na kuhifadhiwa kama `image.jpg` katika folda ya sasa. Utaona faili hii katika kivinjari cha VS Code. Chagua faili ili kuona picha. Ikiwa inahitaji mzunguko, sasisha mstari wa `camera.rotation = 0` kama inavyohitajika na piga picha nyingine.
+1. Picha itapigwa na kuhifadhiwa kama `image.jpg` katika folda ya sasa. Utaiona faili hii kwenye kichunguzi cha VS Code. Chagua faili ili kuona picha. Ikiwa inahitaji kuzungushwa, sasisha mstari wa `camera.rotation = 0` kama inavyohitajika na upige picha nyingine.
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) .
 
 😀 Programu yako ya kamera imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

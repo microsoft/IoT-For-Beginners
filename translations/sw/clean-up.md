@@ -2,7 +2,7 @@
 
 Baada ya kukamilisha kila mradi, ni vizuri kufuta rasilimali zako za wingu.
 
-Katika masomo ya kila mradi, huenda ulitengeneza baadhi ya yafuatayo:
+Katika masomo ya kila mradi, huenda uliunda baadhi ya vitu vifuatavyo:
 
 * Kikundi cha Rasilimali
 * IoT Hub
@@ -10,37 +10,39 @@ Katika masomo ya kila mradi, huenda ulitengeneza baadhi ya yafuatayo:
 * Akaunti ya Hifadhi
 * Programu ya Functions
 * Akaunti ya Azure Maps
-* Mradi wa maono maalum
-* Usajili wa Kontena la Azure
-* Rasilimali ya huduma za kognitivi
+* Mradi wa Custom Vision
+* Azure Container Registry
+* Rasilimali ya Cognitive Services
 
-Rasilimali nyingi kati ya hizi hazitakuwa na gharama - aidha ni bure kabisa, au unatumia kiwango cha bure. Kwa huduma zinazohitaji kiwango cha kulipia, huenda ulikuwa unazitumia kwa kiwango kilichojumuishwa katika posho ya bure, au zitagharimu senti chache tu.
+Nyingi za rasilimali hizi hazina gharama — ama ni za bure kabisa, au unatumia kiwango cha bure. Kwa huduma zinazohitaji kiwango cha kulipia, utakuwa umezitumia kwa kiwango kinachojumuishwa kwenye posho ya bure, au zitakugharimu senti chache tu.
 
-Hata kwa gharama ndogo kiasi, ni vyema kufuta rasilimali hizi unapomaliza. Kwa mfano, unaweza kuwa na IoT Hub moja tu inayotumia kiwango cha bure, kwa hivyo ukitaka kutengeneza nyingine utahitaji kutumia kiwango cha kulipia.
+Hata kwa gharama hizi zilizo chini kiasi, ni vyema kufuta rasilimali hizi unapomaliza kuzitumia. Kwa mfano, unaweza kuwa na IoT Hub moja tu inayotumia kiwango cha bure, kwa hivyo ukitaka kuunda nyingine utahitaji kutumia kiwango cha kulipia.
 
-Huduma zako zote zilitengenezwa ndani ya Vikundi vya Rasilimali, na hili hufanya iwe rahisi kusimamia. Unaweza kufuta Kikundi cha Rasilimali, na huduma zote ndani ya Kikundi hicho cha Rasilimali zitafutwa pamoja nacho.
+Huduma zako zote ziliundwa ndani ya Vikundi vya Rasilimali, na hii hurahisisha usimamizi. Unaweza kufuta Kikundi cha Rasilimali, na huduma zote zilizo ndani ya Kikundi hicho cha Rasilimali zitafutwa pamoja nacho.
 
-Ili kufuta Kikundi cha Rasilimali, endesha amri ifuatayo kwenye terminal au command prompt yako:
+Ili kufuta Kikundi cha Rasilimali, tekeleza amri ifuatayo kwenye terminal au kidokezo cha amri:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Badilisha `<resource-group-name>` na jina la Kikundi cha Rasilimali unalovutiwa nacho.
+Badilisha `<resource-group-name>` na jina la Kikundi cha Rasilimali unachotaka.
 
-Uthibitisho utaonekana:
+Ujumbe wa kuthibitisha utaonekana:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Ingiza `y` kuthibitisha na kufuta Kikundi cha Rasilimali.
+Ingiza `y` ili kuthibitisha na kufuta Kikundi cha Rasilimali.
 
 Itachukua muda kufuta huduma zote.
 
-> 💁 Unaweza kusoma zaidi kuhusu kufuta vikundi vya rasilimali kwenye [Nyaraka za Microsoft Docs kuhusu kufuta vikundi vya rasilimali na rasilimali za Azure Resource Manager](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 Unaweza kusoma zaidi kuhusu kufuta vikundi vya rasilimali kwenye [Nyaraka za Azure Resource Manager kuhusu kufuta vikundi vya rasilimali na rasilimali kwenye Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

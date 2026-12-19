@@ -1,14 +1,14 @@
-# Építs egy éjjeli fényt - Raspberry Pi
+# Éjszakai fény készítése – Raspberry Pi
 
-Ebben a leckében hozzáadsz egy LED-et a Raspberry Pi-hez, és éjjeli fényt készítesz belőle.
+A lecke ezen részében egy LED-et csatlakoztatsz a Raspberry Pi-hez, és éjszakai fényt készítesz vele.
 
 ## Hardver
 
-Az éjjeli fényhez most egy működtető elemre van szükség.
+Az éjszakai fényhez most már egy működtetőre is szükség van.
 
-A működtető elem egy **LED**, egy [fénykibocsátó dióda](https://wikipedia.org/wiki/Light-emitting_diode), amely világít, amikor áram folyik rajta keresztül. Ez egy digitális működtető elem, amelynek két állapota van: be és ki. Az 1-es érték bekapcsolja a LED-et, a 0 pedig kikapcsolja. A LED egy külső Grove működtető elem, amelyet a Raspberry Pi-hez csatlakoztatott Grove Base hat-hoz kell csatlakoztatni.
+A működtető egy **LED**, olyan [fénykibocsátó dióda,](https://wikipedia.org/wiki/Light-emitting_diode) amely áram hatására fényt bocsát ki. Ez egy digitális működtető, amelynek 2 állapota van: be- és kikapcsolt. Az 1 érték elküldése bekapcsolja a LED-et, a 0 értéké pedig kikapcsolja. A LED egy külső Grove működtető, amelyet a Raspberry Pi-hez csatlakoztatott Grove Base hathez kell csatlakoztatni.
 
-Az éjjeli fény logikája pszeudokódban:
+Az éjszakai fény működése pszeudokódban:
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Csatlakoztasd a LED-et
+### A LED csatlakoztatása
 
-A Grove LED egy modul formájában érkezik, amely több LED-et tartalmaz, így kiválaszthatod a színt.
+A Grove LED egy modul része, amelyhez többféle LED tartozik, így kiválaszthatod a kívánt színt.
 
-#### Feladat - csatlakoztasd a LED-et
+#### Feladat – a LED csatlakoztatása
 
 Csatlakoztasd a LED-et.
 
 ![Egy Grove LED](../../../../../translated_images/hu/grove-led.6c853be93f473cf2.webp)
 
-1. Válaszd ki a kedvenc LED-edet, és helyezd be a lábait a LED modul két lyukába.
+1. Válaszd ki a kedvenc LED-edet, és illeszd a lábait a LED-modul két furatába.
 
-    A LED-ek fénykibocsátó diódák, és a diódák olyan elektronikai eszközök, amelyek csak egy irányban tudnak áramot vezetni. Ez azt jelenti, hogy a LED-et megfelelően kell csatlakoztatni, különben nem fog működni.
+    A LED-ek fénykibocsátó diódák, a diódák pedig olyan elektronikus eszközök, amelyekben az áram csak egy irányba folyhat. Ez azt jelenti, hogy a LED-et a megfelelő irányban kell csatlakoztatni, különben nem fog működni.
 
-    A LED egyik lába a pozitív csatlakozó, a másik a negatív csatlakozó. A LED nem teljesen kerek, az egyik oldala kissé laposabb. A kissé laposabb oldal a negatív csatlakozó. Amikor a LED-et a modulhoz csatlakoztatod, győződj meg róla, hogy a kerekebb oldalhoz tartozó láb a modul külső részén lévő **+** jelzésű aljzathoz van csatlakoztatva, a laposabb oldal pedig a modul közepéhez közelebb eső aljzathoz.
+    A LED egyik lába a pozitív, a másik a negatív érintkező. A LED nem teljesen kerek, az egyik oldala kissé laposabb. A laposabb oldal a negatív érintkező. Amikor csatlakoztatod a LED-et a modulhoz, ügyelj rá, hogy a lekerekített oldal melletti érintkezőt a következő jelölésű aljzathoz csatlakoztasd: **+** a modul külső szélén, a laposabb oldali érintkezőt pedig a modul közepe felőli aljzathoz.
 
-1. A LED modulnak van egy forgatható gombja, amely lehetővé teszi a fényerő szabályozását. Kezdetben tekerd teljesen fel, az óramutató járásával ellentétes irányba forgatva, ameddig csak lehet, egy kis csillagcsavarhúzóval.
+1. A LED-modulon van egy fényerő-szabályozó gomb. Kezdetben állítsd a fényerőt a maximumra: egy kis csillagcsavarhúzóval forgasd el ütközésig az óramutató járásával ellentétes irányba.
 
-1. Helyezd be a Grove kábel egyik végét a LED modul aljzatába. Csak egy irányban illeszkedik.
+1. Dugd a Grove-kábel egyik végét a LED-modul aljzatába. Csak egyféleképpen lehet bedugni.
 
-1. Kapcsold ki a Raspberry Pi-t, és csatlakoztasd a Grove kábel másik végét a Grove Base hat-on lévő **D5** jelzésű digitális aljzathoz, amely a Pi-hez van csatlakoztatva. Ez az aljzat a második balról, a GPIO csatlakozók melletti aljzatsoron.
+1. Kikapcsolt Raspberry Pi mellett csatlakoztasd a Grove-kábel másik végét a következő jelölésű digitális aljzathoz: **D5** a Pi-re csatlakoztatott Grove Base haten. Ez a balról számított második aljzat a GPIO-tüskék melletti aljzatsorban.
 
-![A Grove LED csatlakoztatva a D5 aljzathoz](../../../../../translated_images/hu/pi-led.97f1d474981dc35d.webp)
+![A Grove LED a D5 aljzathoz csatlakoztatva](../../../../../translated_images/hu/pi-led.97f1d474981dc35d.webp)
 
-## Programozd az éjjeli fényt
+## Az éjszakai fény programozása
 
-Az éjjeli fényt most már programozhatod a Grove fényérzékelő és a Grove LED segítségével.
+Az éjszakai fény most már programozható a Grove fényérzékelő és a Grove LED segítségével.
 
-### Feladat - programozd az éjjeli fényt
+### Feladat – az éjszakai fény programozása
 
-Programozd az éjjeli fényt.
+Programozd az éjszakai fényt.
 
 1. Kapcsold be a Pi-t, és várd meg, amíg elindul.
 
-1. Nyisd meg az éjjeli fény projektet a VS Code-ban, amelyet a feladat előző részében hoztál létre, akár közvetlenül a Pi-n futtatva, akár a Remote SSH bővítmény segítségével csatlakozva.
+1. Nyisd meg a feladat előző részében létrehozott éjszakai fény projektet a VS Code-ban. Ezt a Pi-n közvetlenül futtatva vagy a Remote SSH bővítménnyel csatlakozva is megteheted.
 
-1. Add hozzá a következő kódot az `app.py` fájlhoz, hogy importálj egy szükséges könyvtárat. Ezt a többi `import` sor alá kell hozzáadni.
+1. Add hozzá a következő kódot a `app.py` fájlhoz, hogy importáld a szükséges könyvtárat. Ezt a fájl tetejére, a többi `import` sor alá kell beilleszteni.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    A `from grove.grove_led import GroveLed` utasítás importálja a `GroveLed`-et a Grove Python könyvtárakból. Ez a könyvtár tartalmazza a Grove LED kezeléséhez szükséges kódot.
+    A `from grove.grove_led import GroveLed` utasítás importálja a Grove Python-könyvtárakból a `GroveLed` modult. Ez a könyvtár a Grove LED vezérléséhez szükséges kódot tartalmazza.
 
-1. Add hozzá a következő kódot a `light_sensor` deklaráció után, hogy létrehozz egy példányt a LED-et kezelő osztályból:
+1. Add hozzá a következő kódot a `light_sensor` deklaráció után, hogy létrehozd a LED-et kezelő osztály egy példányát:
 
     ```python
     led = GroveLed(5)
     ```
 
-    A `led = GroveLed(5)` sor létrehoz egy példányt a `GroveLed` osztályból, amely a **D5** csatlakozóhoz kapcsolódik - a digitális Grove csatlakozóhoz, amelyhez a LED csatlakozik.
+    A sor `led = GroveLed(5)` létrehozza a `GroveLed` osztály egy példányát, amely a **D5** tüskéhez csatlakozik – ez az a digitális Grove-tüske, amelyhez a LED kapcsolódik.
 
-    > 💁 Minden aljzatnak egyedi csatlakozószáma van. A 0, 2, 4 és 6 csatlakozók analóg csatlakozók, az 5, 16, 18, 22, 24 és 26 csatlakozók digitális csatlakozók.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Adj hozzá egy ellenőrzést a `while` cikluson belül, a `time.sleep` előtt, hogy ellenőrizd a fény szintjét, és kapcsolja be vagy ki a LED-et:
+1. Adj hozzá egy ellenőrzést a `while` cikluson belül, még a `time.sleep` előtt, amely ellenőrzi a fényerősséget, és be- vagy kikapcsolja a LED-et:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Programozd az éjjeli fényt.
         led.off()
     ```
 
-    Ez a kód ellenőrzi a `light` értéket. Ha ez kisebb, mint 300, akkor meghívja a `GroveLed` osztály `on` metódusát, amely egy digitális 1-es értéket küld a LED-nek, bekapcsolva azt. Ha a fény értéke nagyobb vagy egyenlő 300-zal, akkor meghívja az `off` metódust, amely egy digitális 0 értéket küld a LED-nek, kikapcsolva azt.
+    Ez a kód ellenőrzi a `light` értéket. Ha ez 300-nál kisebb, meghívja a `on` metódust a `GroveLed` osztályból, amely 1-es digitális értéket küld a LED-nek, és bekapcsolja azt. Ha a fényérték legalább 300, meghívja a `off` metódust, amely 0-s digitális értéket küld a LED-nek, és kikapcsolja azt.
 
-    > 💁 Ennek a kódnak ugyanazon a szinten kell behúzva lennie, mint a `print('Light level:', light)` sor, hogy a while cikluson belül legyen!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Digitális értékek küldésekor a működtető elemeknek a 0 érték 0V, az 1 érték pedig az eszköz maximális feszültsége. A Raspberry Pi esetében a Grove érzékelőkkel és működtető elemekkel az 1 feszültsége 3.3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. A VS Code termináljában futtasd a következőt, hogy elindítsd a Python alkalmazásodat:
+1. A Python-alkalmazás futtatásához írd be a következő parancsot a VS Code termináljába:
 
     ```sh
     python3 app.py
     ```
 
-    A fény értékek megjelennek a konzolon.
+    A fényértékek megjelennek a konzolon.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,17 +105,19 @@ Programozd az éjjeli fényt.
     Light level: 290
     ```
 
-1. Takarj le és fedj fel a fényérzékelőt. Figyeld meg, hogy a LED világít, ha a fény szintje 300 vagy kevesebb, és kikapcsol, ha a fény szintje nagyobb, mint 300.
+1. Takard le, majd tedd szabaddá a fényérzékelőt. Figyeld meg, hogy a LED akkor világít, ha a fényerősség legfeljebb 300, és akkor alszik ki, ha a fényerősség nagyobb 300-nál.
 
-    > 💁 Ha a LED nem kapcsol be, győződj meg róla, hogy megfelelően van csatlakoztatva, és a forgatható gomb teljesen fel van tekerve.
+    > 💁 Ha a LED nem kapcsol be, ellenőrizd, hogy a megfelelő irányban csatlakozik-e, és a fényerő-szabályozó gomb maximumra van-e állítva.
 
-![A LED csatlakoztatva a Pi-hez, bekapcsol és kikapcsol a fény szintjének változásával](../../../../../images/pi-running-assignment-1-1.gif)
+![A Pi-hez csatlakoztatott LED be- és kikapcsol, ahogy változik a fényerősség](../../../../../images/pi-running-assignment-1-1.gif)
 
 > 💁 Ezt a kódot megtalálod a [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) mappában.
 
-😀 Az éjjeli fény programod sikeres volt!
+😀 Sikeresen elkészítetted az éjszakai fény programját!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

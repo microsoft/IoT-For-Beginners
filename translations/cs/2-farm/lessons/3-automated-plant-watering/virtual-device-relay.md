@@ -1,66 +1,66 @@
-# Ovládání relé - Virtuální IoT zařízení
+# Ovládání relé – virtuální hardware IoT
 
-V této části lekce přidáte k vašemu virtuálnímu IoT zařízení relé, kromě senzoru vlhkosti půdy, a budete ho ovládat na základě úrovně vlhkosti půdy.
+V této části lekce přidáte do svého virtuálního zařízení IoT kromě senzoru vlhkosti půdy také relé a budete ho ovládat podle úrovně vlhkosti půdy.
 
 ## Virtuální hardware
 
-Virtuální IoT zařízení bude používat simulované Grove relé. To udržuje tento lab stejný jako při použití Raspberry Pi s fyzickým Grove relé.
+Virtuální zařízení IoT bude používat simulované relé Grove. Díky tomu bude tato laboratorní úloha stejná jako při použití Raspberry Pi s fyzickým relé Grove.
 
-U fyzického IoT zařízení by relé bylo normálně otevřené relé (to znamená, že výstupní obvod je otevřený nebo odpojený, pokud není reléti poslán signál). Takové relé může zvládnout výstupní obvody až do 250V a 10A.
+U fyzického zařízení IoT by relé bylo normálně rozepnuté relé (což znamená, že výstupní obvod je otevřený neboli odpojený, pokud do relé není vyslán žádný signál). Takové relé zvládne výstupní obvody až do 250 V a 10 A.
 
 ### Přidání relé do CounterFit
 
-Pro použití virtuálního relé je potřeba ho přidat do aplikace CounterFit.
+Abyste mohli použít virtuální relé, musíte ho přidat do aplikace CounterFit
 
 #### Úkol
 
 Přidejte relé do aplikace CounterFit.
 
-1. Otevřete projekt `soil-moisture-sensor` z minulé lekce ve VS Code, pokud již není otevřený. Budete do tohoto projektu přidávat.
+1. Otevřete `soil-moisture-sensor` projekt z předchozí lekce ve VS Code, pokud už není otevřený. Budete do tohoto projektu přidávat.
 
-1. Ujistěte se, že webová aplikace CounterFit běží.
+1. Ujistěte se, že webová aplikace CounterFit běží
 
 1. Vytvořte relé:
 
-    1. V poli *Create actuator* v panelu *Actuators* rozbalte pole *Actuator type* a vyberte *Relay*.
+    1. V poli *Vytvořit akční člen* v panelu *Akční členy* rozbalte pole *Typ akčního členu* a vyberte možnost *Relé*.
 
-    1. Nastavte *Pin* na *5*.
+    1. Nastavte *Pin* na hodnotu *5*
 
-    1. Klikněte na tlačítko **Add**, abyste vytvořili relé na pinu 5.
+    1. Vyberte tlačítko **Přidat** a vytvořte relé na pinu 5
 
     ![Nastavení relé](../../../../../translated_images/cs/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Relé bude vytvořeno a objeví se v seznamu aktuátorů.
+    Relé bude vytvořeno a zobrazí se v seznamu akčních členů.
 
     ![Vytvořené relé](../../../../../translated_images/cs/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
-## Naprogramování relé
+## Programování relé
 
-Aplikace senzoru vlhkosti půdy nyní může být naprogramována k použití virtuálního relé.
+Aplikaci senzoru vlhkosti půdy lze nyní naprogramovat tak, aby používala virtuální relé.
 
 ### Úkol
 
 Naprogramujte virtuální zařízení.
 
-1. Otevřete projekt `soil-moisture-sensor` z minulé lekce ve VS Code, pokud již není otevřený. Budete do tohoto projektu přidávat.
+1. Otevřete `soil-moisture-sensor` projekt z předchozí lekce ve VS Code, pokud už není otevřený. Budete do tohoto projektu přidávat.
 
-1. Přidejte následující kód do souboru `app.py` pod existující importy:
+1. Přidejte následující kód do `app.py` souboru pod stávající importy:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Tento příkaz importuje `GroveRelay` z knihoven Grove Python shim pro interakci s virtuálním Grove relé.
+    Tento příkaz importuje `GroveRelay` z knihoven Grove Python shim pro komunikaci s virtuálním relé Grove.
 
-1. Přidejte následující kód pod deklaraci třídy `ADC`, abyste vytvořili instanci `GroveRelay`:
+1. Přidejte následující kód pod deklaraci třídy `ADC` a vytvořte instanci `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Tímto vytvoříte relé na pinu **5**, na který jste relé připojili.
+    Vytvoří se tak relé, které používá pin **5**, , ke kterému jste relé připojili.
 
-1. Pro otestování, že relé funguje, přidejte následující kód do smyčky `while True:`:
+1. Chcete-li ověřit, že relé funguje, přidejte následující kód do `while True:` :
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Naprogramujte virtuální zařízení.
     relay.off()
     ```
 
-    Kód zapne relé, počká 0,5 sekundy, a poté relé vypne.
+    Kód zapne relé, počká 0,5 sekundy a potom ho vypne.
 
-1. Spusťte Python aplikaci. Relé se bude zapínat a vypínat každých 10 sekund, s půlsekundovou prodlevou mezi zapnutím a vypnutím. Uvidíte, jak se virtuální relé v aplikaci CounterFit zavírá a otevírá, když se relé zapíná a vypíná.
+1. Spusťte aplikaci Python. Relé se každých 10 sekund zapne a vypne, přičemž mezi zapnutím a vypnutím uplyne půl sekundy. V aplikaci CounterFit uvidíte, jak se virtuální relé při zapnutí a vypnutí zavírá a otevírá.
 
-    ![Virtuální relé se zapíná a vypíná](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Zapínání a vypínání virtuálního relé](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Ovládání relé na základě vlhkosti půdy
+## Ovládání relé podle vlhkosti půdy
 
-Nyní, když relé funguje, může být ovládáno na základě odečtů vlhkosti půdy.
+Nyní, když relé funguje, lze ho ovládat podle naměřené vlhkosti půdy.
 
 ### Úkol
 
 Ovládejte relé.
 
-1. Smažte 3 řádky kódu, které jste přidali pro testování relé. Nahraďte je následujícím kódem:
+1. Odstraňte 3 řádky kódu, které jste přidali při testování relé. Nahraďte je následujícím kódem:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Ovládejte relé.
         relay.off()
     ```
 
-    Tento kód kontroluje úroveň vlhkosti půdy ze senzoru vlhkosti půdy. Pokud je nad 450, zapne relé, a pokud klesne pod 450, relé vypne.
+    Tento kód kontroluje úroveň vlhkosti půdy naměřenou senzorem. Pokud je vyšší než 450, zapne relé; pokud klesne pod 450, vypne ho.
 
-    > 💁 Pamatujte, že kapacitní senzor vlhkosti půdy čte: čím nižší je úroveň vlhkosti půdy, tím více vlhkosti je v půdě, a naopak.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Spusťte Python aplikaci. Uvidíte, jak se relé zapíná nebo vypíná v závislosti na úrovních vlhkosti půdy. Změňte *Value* nebo *Random* nastavení senzoru vlhkosti půdy, abyste viděli změnu hodnoty.
+1. Spusťte aplikaci Python. Uvidíte, že se relé zapíná nebo vypíná podle úrovně vlhkosti půdy. Změňte nastavení *Hodnota* nebo *Náhodné* senzoru vlhkosti půdy a sledujte, jak se hodnota mění.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Ovládejte relé.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Tento kód najdete ve složce [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 Tento kód najdete ve složce [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Vaše virtuální aplikace senzoru vlhkosti půdy ovládající relé byla úspěšná!
+😀 Program, ve kterém váš virtuální senzor vlhkosti půdy ovládá relé, úspěšně funguje.!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nenese odpovědnost za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

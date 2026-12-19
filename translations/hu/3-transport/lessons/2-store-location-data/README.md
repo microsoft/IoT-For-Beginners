@@ -1,113 +1,113 @@
-# Tárolja a helyadatokat
+# Helyadatok tárolása
 
-![A leckéről készült vázlatrajz](../../../../../translated_images/hu/lesson-12.ca7f53039712a3ec.webp)
+![Az óra vázlatos áttekintése](../../../../../translated_images/hu/lesson-12.ca7f53039712a3ec.webp)
 
-> Vázlatrajz: [Nitya Narasimhan](https://github.com/nitya). Kattintson a képre a nagyobb verzióért.
+> A vázlat készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Bevezetés
 
-Az előző leckében megtanulta, hogyan használjon GPS-érzékelőt helyadatok rögzítésére. Ahhoz, hogy ezeket az adatokat felhasználhassa egy élelmiszerrel megrakott teherautó helyének és útvonalának megjelenítésére, azokat egy IoT-szolgáltatásba kell küldeni a felhőben, majd valahol tárolni.
+Az előző leckében megtanultad, hogyan rögzíthetsz helyadatokat GPS-érzékelővel. Ahhoz, hogy ezeket az adatokat egy élelmiszert szállító teherautó helyzetének és útjának megjelenítésére használd, el kell küldened őket egy felhőbeli IoT-szolgáltatásnak, majd valahol tárolnod kell őket.
 
-Ebben a leckében megismeri az IoT-adatok tárolásának különböző módjait, és megtanulja, hogyan tárolja az adatokat az IoT-szolgáltatásból szerver nélküli kód használatával.
+Ebben a leckében megismered az IoT-adatok tárolásának különböző módjait, és azt is megtanulod, hogyan tárolhatsz adatokat az IoT-szolgáltatásodból kiszolgáló nélküli kód segítségével.
 
-A lecke témái:
+Ebben a leckében a következőkről lesz szó:
 
-* [Strukturált és strukturálatlan adatok](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS-adatok küldése egy IoT Hubba](../../../../../3-transport/lessons/2-store-location-data)
-* [Forró, meleg és hideg útvonalak](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS-események kezelése szerver nélküli kóddal](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure Storage-fiókok](../../../../../3-transport/lessons/2-store-location-data)
-* [Kapcsolja össze szerver nélküli kódját a tárolással](../../../../../3-transport/lessons/2-store-location-data)
+* [Strukturált és strukturálatlan adatok](#structured-and-unstructured-data)
+* [GPS-adatok küldése egy IoT Hubnak](#send-gps-data-to-an-iot-hub)
+* [Forró, meleg és hideg adatfeldolgozási útvonalak](#hot-warm-and-cold-paths)
+* [GPS-események kezelése kiszolgáló nélküli kóddal](#handle-gps-events-using-serverless-code)
+* [Azure Storage-fiókok](#azure-storage-accounts)
+* [A kiszolgáló nélküli kód csatlakoztatása a tárhelyhez](#connect-your-serverless-code-to-storage)
 
 ## Strukturált és strukturálatlan adatok
 
-A számítógépes rendszerek adatokat kezelnek, amelyek különböző formákban és méretekben érkeznek. Ezek lehetnek egyszerű számok, nagy mennyiségű szöveg, videók és képek, valamint IoT-adatok. Az adatokat általában két kategóriába sorolhatjuk: *strukturált* adatok és *strukturálatlan* adatok.
+A számítógépes rendszerek adatokkal dolgoznak, ezek pedig sokféle formában és méretben fordulhatnak elő. Az egyszerű számoktól kezdve a nagy mennyiségű szövegen, videókon és képeken át egészen az IoT-adatokig sokféle adattal találkozhatunk. Az adatokat általában két kategóriába sorolhatjuk: *strukturált* adatok és *strukturálatlan* adatok.
 
-* **Strukturált adatok**: Jól definiált, merev szerkezettel rendelkező adatok, amelyek nem változnak, és általában táblázatokhoz kapcsolódnak. Példa erre egy személy adatai, például neve, születési dátuma és címe.
+* **Strukturált adat** az olyan adat, amelynek jól meghatározott, merev szerkezete van, amely nem változik, és általában táblázatos, egymással kapcsolatban álló adatok formájában jelenik meg. Ilyen például egy személy neve, születési dátuma és címe.
 
-* **Strukturálatlan adatok**: Jól definiált, merev szerkezettel nem rendelkező adatok, amelyek szerkezete gyakran változhat. Példa erre dokumentumok, például írott szövegek vagy táblázatok.
+* **Strukturálatlan adat** az olyan adat, amelynek nincs jól meghatározott, merev szerkezete, ideértve a gyakran változó szerkezetű adatokat is. Ilyenek például a dokumentumok, például az írott anyagok vagy a táblázatok.
 
-✅ Kutatás: Tudna más példákat mondani strukturált és strukturálatlan adatokra?
+✅ Nézz utána: Eszedbe jutnak további példák strukturált és strukturálatlan adatokra?
 
-> 💁 Léteznek félig strukturált adatok is, amelyek strukturáltak, de nem illeszkednek fix táblázatokba.
+> 💁 Léteznek félig strukturált adatok is: ezek strukturáltak, de nem illeszkednek rögzített adattáblákba
 
-Az IoT-adatokat általában strukturálatlan adatoknak tekintjük.
+Az IoT-adatokat általában strukturálatlan adatnak tekintjük.
 
-Képzelje el, hogy IoT-eszközöket ad hozzá egy nagy kereskedelmi farm járműflottájához. Különböző típusú járművekhez különböző eszközöket szeretne használni. Például:
+Képzeld el, hogy egy nagy kereskedelmi gazdaság járműflottájához IoT-eszközöket adsz hozzá. Előfordulhat, hogy különböző járműtípusokhoz különböző eszközöket szeretnél használni. Például:
 
-* Mezőgazdasági járművek, például traktorok esetében GPS-adatokra van szükség, hogy biztosítsa, hogy a megfelelő földeken dolgoznak.
-* Élelmiszert raktárakba szállító teherautók esetében GPS-adatokra, valamint sebesség- és gyorsulási adatokra van szükség, hogy biztosítsa a biztonságos vezetést, valamint a vezető azonosítására és a munkaidőre vonatkozó adatokra a helyi törvények betartása érdekében.
-* Hűtött teherautók esetében hőmérsékleti adatokra van szükség, hogy az élelmiszer ne melegedjen túl vagy hűljön le túlságosan, és ne romoljon meg szállítás közben.
+* A mezőgazdasági járművek, például a traktorok esetében GPS-adatokra van szükség annak ellenőrzésére, hogy a megfelelő földeken dolgoznak-e
+* Az élelmiszert raktárakba szállító teherautóknál a GPS-adatok mellett sebesség- és gyorsulási adatokra is szükség van annak ellenőrzésére, hogy a sofőr biztonságosan vezet-e, valamint a vezető azonosítójára és a munkaidő kezdetére és/végére vonatkozó adatokra a helyi munkaidő-szabályok betartásának ellenőrzéséhez
+* A hűtőkamionoknál hőmérsékleti adatokra is szükség van annak biztosításához, hogy az élelmiszer ne melegedjen vagy hűljön túl, és ne romoljon meg szállítás közben
 
-Ezek az adatok folyamatosan változhatnak. Például, ha az IoT-eszköz egy teherautó fülkéjében van, akkor az általa küldött adatok változhatnak, ahogy a pótkocsi változik, például csak hőmérsékleti adatokat küld, ha hűtött pótkocsit használnak.
+Ezek az adatok folyamatosan változhatnak. Ha például az IoT-eszköz egy teherautó fülkéjében van, az általa küldött adatok a pótkocsi cseréjével is változhatnak. Például csak akkor küldhet hőmérsékleti adatokat, ha hűtött pótkocsit használnak.
 
-✅ Milyen más IoT-adatokat lehetne rögzíteni? Gondoljon a teherautók által szállított rakományokra, valamint a karbantartási adatokra.
+✅ Milyen más IoT-adatokat lehetne még rögzíteni? Gondolj arra, milyen rakományt szállíthatnak a teherautók, valamint a karbantartási adatokra is.
 
-Ezek az adatok járművenként változnak, de mind ugyanabba az IoT-szolgáltatásba kerülnek feldolgozásra. Az IoT-szolgáltatásnak képesnek kell lennie feldolgozni ezeket a strukturálatlan adatokat, olyan módon tárolva őket, amely lehetővé teszi a keresést vagy elemzést, de az adatok különböző szerkezeteivel is működik.
+Ezek az adatok járművenként eltérnek, de mind ugyanahhoz az IoT-szolgáltatáshoz kerülnek feldolgozásra. Az IoT-szolgáltatásnak képesnek kell lennie a strukturálatlan adatok feldolgozására és olyan tárolására, amely lehetővé teszi a keresést vagy az elemzést, miközben a különböző adatszerkezeteket is kezeli.
 
-### SQL vs NoSQL tárolás
+### SQL- és NoSQL-tárhely
 
-Az adatbázisok olyan szolgáltatások, amelyek lehetővé teszik az adatok tárolását és lekérdezését. Az adatbázisok két típusba sorolhatók: SQL és NoSQL.
+Az adatbázisok olyan szolgáltatások, amelyek lehetővé teszik az adatok tárolását és lekérdezését. Az adatbázisoknak két típusa van: SQL és NoSQL.
 
-#### SQL adatbázisok
+#### SQL-adatbázisok
 
-Az első adatbázisok Relációs Adatbázis-kezelő Rendszerek (RDBMS) voltak, vagy relációs adatbázisok. Ezeket SQL adatbázisoknak is nevezik, az általuk használt Structured Query Language (SQL) után, amelyet az adatok hozzáadására, eltávolítására, frissítésére vagy lekérdezésére használnak. Ezek az adatbázisok egy sémából állnak - egy jól definiált táblázatkészletből, hasonlóan egy táblázathoz. Minden táblázatnak több elnevezett oszlopa van. Amikor adatokat ad hozzá, egy sort ad a táblázathoz, értékeket helyezve az oszlopokba. Ez az adatokat nagyon merev szerkezetben tartja - bár az oszlopokat üresen hagyhatja, ha új oszlopot szeretne hozzáadni, azt az adatbázisban kell megtennie, az értékeket kitöltve a meglévő sorokhoz. Ezek az adatbázisok relációsak - azaz egy táblázat kapcsolatban állhat egy másikkal.
+Az első adatbázisok a relációs adatbázis-kezelő rendszerek (RDBMS), vagyis relációs adatbázisok voltak. A strukturált lekérdezési nyelvük után SQL-adatbázisoknak is nevezik őket: (SQL) nyelvvel lehet velük adatokat hozzáadni, törölni, frissíteni vagy lekérdezni. Ezek az adatbázisok egy sémából, vagyis jól meghatározott adattáblákból állnak, hasonlóan egy táblázathoz. Minden táblázatnak több elnevezett oszlopa van. Adat beszúrásakor egy sort adsz a táblázathoz, és értékeket helyezel el az egyes oszlopokban. Így az adatok nagyon merev szerkezetben maradnak. Az oszlopokat üresen hagyhatod, de ha új oszlopot szeretnél hozzáadni, ezt az adatbázisban kell megtenned, és értékeket kell megadnod a meglévő sorokhoz. Ezek az adatbázisok relációsak, vagyis az egyik táblázat kapcsolatban állhat egy másikkal.
 
-![Egy relációs adatbázis, ahol a Felhasználó táblázat ID-ja kapcsolódik a vásárlások táblázat felhasználói ID oszlopához, és a termékek táblázat ID-ja kapcsolódik a vásárlások táblázat termék ID oszlopához](../../../../../translated_images/hu/sql-database.be160f12bfccefd3.webp)
+![Relációs adatbázis, amelyben a User tábla ID mezője a purchases tábla user ID oszlopához, a products tábla ID mezője pedig a purchases tábla product ID oszlopához kapcsolódik](../../../../../translated_images/hu/sql-database.be160f12bfccefd3.webp)
 
-Például, ha egy felhasználó személyes adatait tárolja egy táblázatban, akkor valamilyen belső egyedi ID-t használna felhasználónként, amelyet egy sorban tárolna egy táblázatban, amely tartalmazza a felhasználó nevét és címét. Ha további adatokat szeretne tárolni a felhasználóról, például a vásárlásait, egy másik táblázatban, akkor az új táblázatban lenne egy oszlop a felhasználó ID-jéhez. Amikor egy felhasználót keres, az ID-jét használhatja, hogy megszerezze személyes adatait az egyik táblázatból, és vásárlásait egy másikból.
+Ha például egy táblázatban tárolod a felhasználók személyes adatait, minden felhasználóhoz tartozik egy egyedi belső azonosító, amely a felhasználó nevét és címét tartalmazó táblázat egyik sorában szerepel. Ha egy másik táblázatban további adatokat, például a vásárlásait is tárolni szeretnéd, az új táblázatban létrehozol egy oszlopot a felhasználó azonosítójának. Ha megkeresel egy felhasználót, az azonosítójával lekérheted az egyik táblázatból a személyes adatait, a másikból pedig a vásárlásait.
 
-Az SQL adatbázisok ideálisak strukturált adatok tárolására, és amikor biztosítani szeretné, hogy az adatok megfeleljenek a sémának.
+Az SQL-adatbázisok ideálisak strukturált adatok tárolására, illetve akkor, ha biztosítani szeretnéd, hogy az adatok megfeleljenek a sémának.
 
-✅ Ha még nem használt SQL-t, szánjon egy pillanatot arra, hogy olvasson róla a [SQL Wikipedia oldalán](https://wikipedia.org/wiki/SQL).
+✅ Ha még nem használtál SQL-t, szánj egy kis időt arra, hogy olvass róla a [Wikipédia SQL-oldalán](https://wikipedia.org/wiki/SQL).
 
-Néhány ismert SQL adatbázis: Microsoft SQL Server, MySQL és PostgreSQL.
+Néhány jól ismert SQL-adatbázis a Microsoft SQL Server, a MySQL és a PostgreSQL.
 
-✅ Kutatás: Olvasson ezekről az SQL adatbázisokról és képességeikről.
+✅ Nézz utána: Olvass ezekről az SQL-adatbázisokról és a képességeikről.
 
-#### NoSQL adatbázisok
+#### NoSQL-adatbázis
 
-A NoSQL adatbázisokat azért nevezik NoSQL-nek, mert nem rendelkeznek az SQL adatbázisok merev szerkezetével. Dokumentumadatbázisoknak is nevezik őket, mivel strukturálatlan adatokat, például dokumentumokat tudnak tárolni.
+A NoSQL-adatbázisokat azért nevezik NoSQL-nek, mert nincs olyan merev szerkezetük, mint az SQL-adatbázisoknak. Dokumentum-adatbázisoknak is nevezik őket, mivel strukturálatlan adatokat, például dokumentumokat is tárolhatnak.
 
-> 💁 A nevük ellenére néhány NoSQL adatbázis lehetővé teszi az SQL használatát az adatok lekérdezésére.
+> 💁 A nevük ellenére egyes NoSQL-adatbázisok lehetővé teszik, hogy SQL segítségével kérdezd le az adatokat.
 
-![Dokumentumok mappákban egy NoSQL adatbázisban](../../../../../translated_images/hu/noqsl-database.62d24ccf5b73f60d.webp)
+![Dokumentumok mappákban egy NoSQL-adatbázisban](../../../../../translated_images/hu/noqsl-database.62d24ccf5b73f60d.webp)
 
-A NoSQL adatbázisoknak nincs előre definiált sémája, amely korlátozná az adatok tárolását, ehelyett bármilyen strukturálatlan adatot beilleszthet, általában JSON dokumentumok formájában. Ezek a dokumentumok mappákba szervezhetők, hasonlóan a számítógépen lévő fájlokhoz. Minden dokumentum különböző mezőkkel rendelkezhet, mint más dokumentumok - például, ha a farmjárművekből származó IoT-adatokat tárolná, néhány dokumentum tartalmazhat gyorsulásmérő és sebességadatokat, mások pedig a pótkocsi hőmérsékletét. Ha új teherautótípust adna hozzá, például olyat, amely beépített mérlegekkel rendelkezik a szállított termékek súlyának nyomon követésére, akkor az IoT-eszköz hozzáadhatná ezt az új mezőt, és azt tárolhatná anélkül, hogy változtatásokat kellene végezni az adatbázison.
+A NoSQL-adatbázisoknak nincs előre meghatározott sémájuk, amely korlátozná az adattárolást, ezért bármilyen strukturálatlan adat beszúrható, általában JSON-dokumentumok használatával. Ezek a dokumentumok mappákba rendezhetők, hasonlóan a számítógépeden lévő fájlokhoz. Az egyes dokumentumok mezői eltérhetnek. Ha például a gazdaság járműveiről származó IoT-adatokat tárolnál, egyes dokumentumokban lehetnek gyorsulásmérőre és sebességre vonatkozó mezők, másokban pedig a pótkocsi hőmérsékletét rögzítő mezők. Ha új teherautótípust adnál a flottához, például beépített mérleggel felszerelt járművet a szállított termény súlyának követésére, az IoT-eszközöd hozzáadhatná ezt az új mezőt, és az adatbázis módosítása nélkül is tárolható lenne.
 
-Néhány ismert NoSQL adatbázis: Azure CosmosDB, MongoDB és CouchDB.
+Néhány jól ismert NoSQL-adatbázis az Azure CosmosDB, a MongoDB és a CouchDB.
 
-✅ Kutatás: Olvasson ezekről a NoSQL adatbázisokról és képességeikről.
+✅ Nézz utána: Olvass ezekről a NoSQL-adatbázisokról és a képességeikről.
 
-Ebben a leckében NoSQL tárolást fog használni IoT-adatok tárolására.
+Ebben a leckében NoSQL-tárhelyet fogsz használni az IoT-adatok tárolására.
 
-## GPS-adatok küldése egy IoT Hubba
+## GPS-adatok küldése egy IoT Hubnak
 
-Az előző leckében GPS-adatokat rögzített egy IoT-eszközhöz csatlakoztatott GPS-érzékelőből. Ahhoz, hogy ezeket az IoT-adatokat a felhőben tárolhassa, el kell küldenie őket egy IoT-szolgáltatásba. Ismét az Azure IoT Hubot fogja használni, ugyanazt az IoT-felhőszolgáltatást, amelyet az előző projektben használt.
+Az előző leckében GPS-érzékelővel rögzítettél GPS-adatokat az IoT-eszközödön. Ahhoz, hogy ezeket az IoT-adatokat a felhőben tárold, el kell küldened őket egy IoT-szolgáltatásnak. Ismét az Azure IoT Hubot fogod használni, ugyanazt az IoT-felhőszolgáltatást, amelyet az előző projektben is használtál.
 
-![GPS telemetria küldése egy IoT-eszközről az IoT Hubba](../../../../../translated_images/hu/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![GPS-telemetria küldése IoT-eszközről az IoT Hubnak](../../../../../translated_images/hu/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Feladat - GPS-adatok küldése egy IoT Hubba
+### Feladat – GPS-adatok küldése egy IoT Hubnak
 
-1. Hozzon létre egy új IoT Hubot az ingyenes szint használatával.
+1. Hozz létre egy új IoT Hubot az ingyenes csomag használatával.
 
-    > ⚠️ Ha szükséges, hivatkozhat a [2. projekt, 4. lecke IoT Hub létrehozására vonatkozó utasításaira](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud).
+    > ⚠️ Hivatkozhatsz a következőre: [útmutató IoT Hub létrehozásához a 2. projekt 4. leckéjében](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) ha szükséges.
 
-    Ne felejtse el létrehozni egy új Erőforráscsoportot. Nevezze el az új Erőforráscsoportot `gps-sensor`-nak, és az új IoT Hubot egyedi névvel `gps-sensor` alapján, például `gps-sensor-<az ön neve>`.
+    Nevezd el az új erőforráscsoportot `gps-sensor`, az új IoT Hubnak pedig adj egyedi nevet, amely a(z) `gps-sensor`alapján készül, például `gps-sensor-<your name>`.
 
-    > 💁 Ha még mindig megvan az IoT Hubja az előző projektből, újra felhasználhatja. Ne felejtse el használni ennek az IoT Hubnak a nevét és az Erőforráscsoportot, amelyben található, amikor más szolgáltatásokat hoz létre.
+    > 💁 Ha még megvan az előző projektben létrehozott IoT Hubod, újra felhasználhatod. Más szolgáltatások létrehozásakor ügyelj arra, hogy ennek az IoT Hubnak és az erőforráscsoportjának a nevét használd.
 
-1. Adjon hozzá egy új eszközt az IoT Hubhoz. Nevezze el ezt az eszközt `gps-sensor`-nak. Szerezze meg az eszköz kapcsolati karakterláncát.
+1. Adj hozzá egy új eszközt az IoT Hubhoz. Nevezd el az eszközt így: `gps-sensor`. Keresd meg az eszköz kapcsolati karakterláncát.
 
-1. Frissítse az eszköz kódját, hogy az új IoT Hubba küldje a GPS-adatokat az előző lépésben kapott kapcsolati karakterlánc használatával.
+1. Frissítsd az eszköz kódját, hogy az előző lépésben kapott eszközkapcsolati karakterlánccal elküldje a GPS-adatokat az új IoT Hubnak.
 
-    > ⚠️ Ha szükséges, hivatkozhat a [2. projekt, 4. lecke eszköz csatlakoztatására vonatkozó utasításaira](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service).
+    > ⚠️ Hivatkozhatsz a következőre: [útmutató az eszköz IoT-hoz való csatlakoztatásához a 2. projekt 4. leckéjében](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) ha szükséges.
 
-1. Amikor a GPS-adatokat küldi, JSON formátumban tegye a következőképpen:
+1. A GPS-adatokat a következő formátumú JSON-ként küldd el:
 
     ```json
     {
@@ -119,9 +119,9 @@ Az előző leckében GPS-adatokat rögzített egy IoT-eszközhöz csatlakoztatot
     }
     ```
 
-1. Küldjön GPS-adatokat percenként, hogy ne használja el a napi üzenetkeretét.
+1. Percenként küldj GPS-adatokat, hogy ne használd fel a napi üzenetkeretedet.
 
-Ha Wio Terminalt használ, ne felejtse el hozzáadni az összes szükséges könyvtárat, és állítsa be az időt egy NTP-szerver segítségével. A kódjának biztosítania kell, hogy az összes adatot beolvassa a soros portból, mielőtt elküldi a GPS-helyet, az előző lecke meglévő kódját használva. Használja a következő kódot a JSON dokumentum létrehozásához:
+Ha Wio Terminalt használsz, ne felejtsd el hozzáadni az összes szükséges könyvtárat, és beállítani az időt egy NTP-kiszolgáló használatával. A kódodnak az előző leckéből származó meglévő kód használatával azt is biztosítania kell, hogy a GPS-helyzet elküldése előtt beolvassa a soros portról érkező összes adatot. A JSON-dokumentum létrehozásához használd a következő kódot:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Ha virtuális IoT-eszközt használ, ne felejtse el telepíteni az összes szükséges könyvtárat egy virtuális környezet használatával.
+Ha virtuális IoT-eszközt használsz, ne felejtsd el telepíteni az összes szükséges könyvtárat virtuális környezet használatával.
 
-Mind a Raspberry Pi, mind a virtuális IoT-eszköz esetében használja az előző lecke meglévő kódját a szélességi és hosszúsági értékek megszerzéséhez, majd küldje el őket a megfelelő JSON formátumban a következő kóddal:
+A Raspberry Pi és a virtuális IoT-eszköz esetében is használd az előző leckéből származó meglévő kódot a szélességi és hosszúsági értékek lekéréséhez, majd küldd el őket a megfelelő JSON-formátumban a következő kóddal:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,92 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Ezt a kódot megtalálja a [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) vagy [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) mappában.
+> 💁 Ezt a kódot a következő helyen találod: [kód/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [kód/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) vagy [kód/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) mappa.
 
-Futtassa az eszköz kódját, és győződjön meg róla, hogy az üzenetek az IoT Hubba áramlanak az `az iot hub monitor-events` CLI parancs használatával.
+Futtasd az eszköz kódját, és ellenőrizd, hogy az üzenetek beérkeznek-e az IoT Hubba a következő használatával: `az iot hub monitor-events` CLI-parancs.
 
-## Forró, meleg és hideg útvonalak
+## Forró, meleg és hideg adatfeldolgozási útvonalak
 
-Az IoT-eszközből a felhőbe áramló adatokat nem mindig dolgozzák fel valós időben. Egyes adatok valós időben történő feldolgozást igényelnek, más adatok rövid időn belül feldolgozhatók, míg más adatok sokkal később kerülnek feldolgozásra. Az adatok különböző szolgáltatásokba történő áramlását, amelyek különböző időpontokban dolgozzák fel az adatokat, forró, meleg és hideg útvonalaknak nevezzük.
+Az IoT-eszközről a felhőbe áramló adatok feldolgozása nem mindig valós időben történik. Egyes adatokat valós időben kell feldolgozni, mások feldolgozhatók röviddel később, megint mások pedig csak jóval később. Az adatokat különböző időpontokban feldolgozó szolgáltatásokhoz továbbító adatáramlást forró, meleg és hideg útvonalaknak nevezzük.
 
 ### Forró útvonal
 
-A forró útvonal olyan adatokra utal, amelyeket valós időben vagy közel valós időben kell feldolgozni. Forró útvonal adatokat használna például riasztásokhoz, például amikor egy jármű közeledik egy raktárhoz, vagy amikor a hűtött teherautó hőmérséklete túl magas.
+A forró útvonal olyan adatokra vonatkozik, amelyeket valós időben vagy közel valós időben kell feldolgozni. Ilyen adatokat riasztásokhoz használhatsz, például annak jelzésére, hogy egy jármű közeledik a telephelyhez, vagy hogy túl magas a hőmérséklet egy hűtőkamionban.
 
-A forró útvonal adatok használatához a kódja azonnal reagálna az eseményekre, amint azokat a felhőszolgáltatások megkapják.
+A forró útvonal adatainak felhasználásához a kódodnak azonnal reagálnia kell a felhőszolgáltatásokhoz beérkező eseményekre.
 
 ### Meleg útvonal
 
-A meleg útvonal olyan adatokra utal, amelyeket röviddel a beérkezés után lehet feldolgozni, például jelentésekhez vagy rövid távú elemzésekhez. Meleg útvonal adatokat használna például napi jelentésekhez a járművek futásteljesítményéről, az előző nap összegyűjtött adatok alapján.
+A meleg útvonal olyan adatokra vonatkozik, amelyek a beérkezésük után rövid idővel is feldolgozhatók, például jelentéskészítés vagy rövid távú elemzés céljából. A meleg útvonal adatait a járművek napi futásteljesítményéről szóló jelentésekhez használhatod, az előző nap gyűjtött adatok alapján.
 
-A meleg útvonal adatok tárolásra kerülnek, amint a felhőszolgáltatás megkapja őket, valamilyen gyorsan elérhető tárolóban.
+A meleg útvonal adatait a felhőszolgáltatás a beérkezésük után olyan tárhelyre menti, amely gyorsan elérhető.
 
 ### Hideg útvonal
 
-A hideg útvonal történelmi adatokra utal, amelyek hosszú távú tárolásra kerülnek, és bármikor feldolgozhatók. Például a hideg útvonalat használhatná éves futásteljesítmény-jelentések készítésére a járművekről, vagy útvonalak elemzésére az üzemanyagköltségek csökkentésére legoptimálisabb útvonalak megtalálásához.
+A hideg útvonal történeti adatokra vonatkozik: ezek hosszú távú tárolásra kerülnek, és szükség szerint dolgozhatók fel. A hideg útvonalat például a járművek éves futásteljesítményéről szóló jelentések elkészítésére vagy az üzemanyagköltség csökkentését célzó, legoptimálisabb útvonalat kereső elemzések futtatására használhatod.
 
-A hideg útvonal adatok adatközpontokban kerülnek tárolásra - olyan adatbázisokban, amelyek nagy mennyiségű adat tárolására vannak tervezve, amelyek soha nem változnak, és gyorsan és könnyen lekérdezhetők. Általában rendszeres feladatot futtatna a felhőalkalmazásában, amely rendszeres időközönként, például naponta, hetente vagy havonta áthelyezi az adatokat a meleg útvonal tárolásából az adatközpontba.
+A hideg útvonal adatait adattárházakban tárolják. Ezek olyan adatbázisok, amelyeket nagy mennyiségű, soha nem változó adat tárolására terveztek, és amelyekben gyorsan és egyszerűen lehet lekérdezéseket futtatni. A felhőalkalmazásodban általában egy rendszeresen, naponta, hetente vagy havonta futó feladat helyezi át az adatokat a meleg útvonal tárhelyéről az adattárházba.
 
-✅ Gondolja át az eddig rögzített adatokat ezekben a leckékben. Ezek forró, meleg vagy hideg útvonal adatok
-> ⚠️ Az [Azure Functions projekt létrehozására vonatkozó utasításokat a 2. projekt, 5. lecke](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) alatt találod, ha szükséges.
-1. Adj hozzá egy IoT Hub eseményindítót, amely az IoT Hub Event Hub kompatibilis végpontját használja.
+✅ Gondold át, milyen adatokat rögzítettél eddig ezekben a leckékben. Forró, meleg vagy hideg útvonalhoz tartoznak?
 
-   > ⚠️ Ha szükséges, hivatkozhatsz az [IoT Hub eseményindító létrehozására vonatkozó utasításokra a 2. projekt 5. leckéjéből](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+## GPS-események kezelése kiszolgáló nélküli kóddal
 
-1. Állítsd be az Event Hub kompatibilis végpont kapcsolat karakterláncát a `local.settings.json` fájlban, és használd ennek a bejegyzésnek a kulcsát a `function.json` fájlban.
+Amint az adatok beérkeznek az IoT Hubba, írhatunk kiszolgáló nélküli kódot, amely figyeli az Event Hub-kompatibilis végpontra közzétett eseményeket. Ez a meleg útvonal: ezeket az adatokat tároljuk, majd a következő leckében az útvonalról szóló jelentés készítéséhez használjuk fel.
 
-1. Használd az Azurite alkalmazást helyi tároló emulátorként.
+![GPS-telemetria küldése IoT-eszközről az IoT Hubnak, majd onnan az Azure Functionsnek Event Hub-triggeren keresztül](../../../../../translated_images/hu/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-1. Futtasd a Functions alkalmazásodat, hogy megbizonyosodj arról, hogy fogadja az eseményeket a GPS eszközödről. Győződj meg arról is, hogy az IoT eszközöd fut és küldi a GPS adatokat.
+### Feladat – GPS-események kezelése kiszolgáló nélküli kóddal
 
-   ```output
+1. Hozz létre egy Azure Functions-alkalmazást az Azure Functions CLI használatával. Használd a Python-futtatókörnyezetet, és egy `gps-trigger`nevű mappában hozd létre. A Functions-alkalmazás projektnevének is ugyanezt a nevet add meg. Ügyelj arra, hogy virtuális környezetet is létrehozz hozzá.
+
+    > ⚠️ Hivatkozhatsz a következőre: [útmutató Azure Functions-projekt létrehozásához a 2. projekt 5. leckéjében](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) ha szükséges.
+
+1. Adj hozzá egy IoT Hub-eseménytriggert, amely az IoT Hub Event Hub-kompatibilis végpontját használja.
+
+    > ⚠️ Hivatkozhatsz a következőre: [útmutató IoT Hub-eseménytrigger létrehozásához a 2. projekt 5. leckéjében](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) ha szükséges.
+
+1. Állítsd be az Event Hub-kompatibilis végpont kapcsolati karakterláncát ebben a `local.settings.json` fájlban, a bejegyzéshez tartozó kulcsot pedig használd a `function.json` fájlban.
+
+1. Helyi tárhelyemulátorként használd az Azurite alkalmazást
+
+1. Futtasd a Functions-alkalmazást, és ellenőrizd, hogy fogadja-e a GPS-eszközödtől érkező eseményeket. Győződj meg róla, hogy az IoT-eszközöd is fut, és küldi a GPS-adatokat.
+
+    ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
 ## Azure Storage-fiókok
 
-![Az Azure Storage logója](../../../../../translated_images/hu/azure-storage-logo.605c0f602c640d48.webp)
+![Az Azure Storage emblémája](../../../../../translated_images/hu/azure-storage-logo.605c0f602c640d48.webp)
 
-Az Azure Storage-fiókok egy általános célú tárolási szolgáltatás, amely különböző módokon képes adatokat tárolni. Tárolhatsz adatokat blobokként, sorokban, táblákban vagy fájlokként, akár egyszerre is.
+Az Azure Storage egy általános célú tárolási szolgáltatás, amely sokféle módon képes adatokat tárolni. Az adatokat blobokként, üzenetsorokban, táblákban vagy fájlokként is tárolhatja, akár egyszerre mindegyik formában.
 
-### Blob tárolás
+### Blobtárolás
 
-A *Blob* szó bináris nagy objektumokat jelent, de mára bármilyen strukturálatlan adat megnevezésére használják. Blob tárolásban bármilyen adatot tárolhatsz, például IoT adatokat tartalmazó JSON dokumentumokat, képeket vagy filmfájlokat. A blob tárolás tartalmazza a *konténerek* fogalmát, amelyek elnevezett tárolók, hasonlóan az adatbázisok tábláihoz. Ezek a konténerek tartalmazhatnak egy vagy több mappát a blobok tárolására, és minden mappa tartalmazhat további mappákat, hasonlóan ahhoz, ahogy a fájlok a számítógéped merevlemezén tárolódnak.
+A *Blob* szó a bináris nagyméretű objektumok rövidítése, de mára bármilyen strukturálatlan adat megnevezésére használatos. Bármilyen adatot tárolhat blobtárolóban, az IoT-adatokat tartalmazó JSON-dokumentumoktól a kép- és videófájlokig. A blobtárolás a *tárolók*, fogalmát használja; ezek olyan elnevezett gyűjtők, amelyekben adatokat tárolhat, hasonlóan egy relációs adatbázis tábláihoz. Ezek a tárolók egy vagy több mappát tartalmazhatnak a blobok tárolására, és mindegyik mappa további mappákat is tartalmazhat, hasonlóan a számítógép merevlemezén tárolt fájlokhoz.
 
-Ebben a leckében blob tárolást fogsz használni IoT adatok tárolására.
+Ebben a leckében blobtárolót fog használni az IoT-adatok tárolására.
 
-✅ Kutass egy kicsit: Olvass az [Azure Blob Storage-ról](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn).
+✅ Végezzen kutatást: olvasson utána a következőnek: [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Tábla tárolás
+### Táblatárolás
 
-A tábla tárolás lehetővé teszi félig strukturált adatok tárolását. A tábla tárolás valójában egy NoSQL adatbázis, így nem igényel előre meghatározott táblakészletet, de úgy van kialakítva, hogy egy vagy több táblában tárolja az adatokat, egyedi kulcsokkal az egyes sorok meghatározásához.
+A táblatárolás lehetővé teszi félig strukturált adatok tárolását. A táblatárolás valójában egy NoSQL-adatbázis, ezért nem szükséges előre meghatározni a táblák készletét, de úgy tervezték, hogy egy vagy több táblában tároljon adatokat, és egyedi kulcsokkal azonosítsa a sorokat.
 
-✅ Kutass egy kicsit: Olvass az [Azure Table Storage-ról](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn).
+✅ Végezzen kutatást: olvasson utána a következőnek: [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Sor tárolás
+### Üzenetsortárolás
 
-A sor tárolás lehetővé teszi legfeljebb 64 KB méretű üzenetek tárolását egy sorban. Üzeneteket adhatsz hozzá a sor végéhez, és olvashatod ki őket az elejéről. A sorok határozatlan ideig tárolják az üzeneteket, amíg van tárhely, így lehetővé teszik az üzenetek hosszú távú tárolását, majd szükség esetén kiolvasását. Például, ha havi munkát szeretnél futtatni GPS adatok feldolgozására, minden nap hozzáadhatod az adatokat a sorhoz, majd a hónap végén feldolgozhatod az összes üzenetet.
+Az üzenetsortárolás lehetővé teszi legfeljebb 64 KB méretű üzenetek tárolását egy üzenetsorban. Üzeneteket adhat a sor végéhez, és a sor elejéről olvashatja le őket. Az üzenetsorok korlátlan ideig tárolják az üzeneteket, amíg van elegendő tárhely, így hosszú távon is megőrizhetők, majd szükség esetén kiolvashatók. Ha például havonta szeretne GPS-adatokat feldolgozó feladatot futtatni, egy hónapon keresztül minden nap hozzáadhatja az adatokat egy üzenetsorhoz, majd a hónap végén feldolgozhatja az összes üzenetet.
 
-✅ Kutass egy kicsit: Olvass az [Azure Queue Storage-ról](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn).
+✅ Végezzen kutatást: olvasson utána a következőnek: [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### Fájl tárolás
+### Fájltárolás
 
-A fájl tárolás lehetővé teszi fájlok tárolását a felhőben, amelyhez bármilyen alkalmazás vagy eszköz csatlakozhat ipari szabvány protokollok használatával. Fájlokat írhatsz a fájl tárolásba, majd meghajtóként csatolhatod azokat a PC-dhez vagy Mac-edhez.
+A fájltárolás fájlok felhőbeli tárolását jelenti, amelyekhez bármilyen alkalmazás vagy eszköz csatlakozhat az iparági szabványos protokollok használatával. Fájlokat írhat a fájltárolóba, majd meghajtóként csatlakoztathatja a PC-jén vagy Macjén.
 
-✅ Kutass egy kicsit: Olvass az [Azure File Storage-ról](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn).
+✅ Végezzen kutatást: olvasson utána a következőnek: [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Kapcsold össze a szerver nélküli kódodat a tárolással
+## Kapcsolja össze a kiszolgáló nélküli kódot a tárolóval
 
-A Functions alkalmazásodnak most csatlakoznia kell a blob tároláshoz, hogy tárolja az IoT Hub üzeneteit. Két módon teheted ezt meg:
+A függvényalkalmazásnak most csatlakoznia kell a blobtárolóhoz, hogy tárolja az IoT Hubtól érkező üzeneteket. Ezt kétféleképpen teheti meg:
 
-* A funkció kódjában csatlakozz a blob tároláshoz a blob tárolás Python SDK használatával, és írd az adatokat blobként.
-* Használj egy kimeneti funkció kötést, hogy a funkció visszatérési értékét blob tároláshoz kösd, és a blob automatikusan mentésre kerüljön.
+* A függvény kódjában csatlakozzon a blobtárolóhoz a blobtároló Python SDK-jával, és írja az adatokat blobokként
+* Használjon kimeneti függvénykötést a függvény visszatérési értékének blobtárolóhoz kötésére, így a blob automatikusan mentésre kerül
 
-Ebben a leckében a Python SDK-t fogod használni, hogy megtanuld, hogyan lehet interakcióba lépni a blob tárolással.
+Ebben a leckében a Python SDK segítségével ismerkedik meg a blobtároló használatával.
 
-![GPS telemetria küldése egy IoT eszközről az IoT Hubba, majd Azure Functions-be egy eseményindító segítségével, végül mentés blob tárolásba](../../../../../translated_images/hu/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![GPS-telemetria küldése IoT-eszközről az IoT Hubba, majd Azure Functionsbe egy eseményközpont-eseményindítón keresztül, végül mentés blobtárolóba](../../../../../translated_images/hu/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Az adatok JSON blobként lesznek mentve a következő formátumban:
+Az adatok JSON-blobként lesznek mentve, a következő formátumban:
 
 ```json
 {
@@ -238,57 +250,57 @@ Az adatok JSON blobként lesznek mentve a következő formátumban:
 }
 ```
 
-### Feladat - Kapcsold össze a szerver nélküli kódodat a tárolással
+### Feladat – a kiszolgáló nélküli kód csatlakoztatása a tárolóhoz
 
-1. Hozz létre egy Azure Storage-fiókot. Nevezd el például `gps<neved>` formátumban.
+1. Hozzon létre egy Azure Storage-fiókot. Adjon neki például ilyen nevet: `gps<your name>`.
 
-   > ⚠️ Ha szükséges, hivatkozhatsz az [Azure Storage-fiók létrehozására vonatkozó utasításokra a 2. projekt 5. leckéjéből](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Szükség esetén hivatkozhat a [2. projekt 5. leckéjében található, tárfiók létrehozására vonatkozó útmutatóra](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  .
 
-   Ha van még tároló fiókod az előző projektből, újra felhasználhatod azt.
+    Ha az előző projektből még megvan a tárfiókja, újra felhasználhatja.
 
-   > 💁 Ugyanazt a tároló fiókot fogod tudni használni az Azure Functions alkalmazásod későbbi telepítéséhez ebben a leckében.
+    > 💁 Ugyanezt a tárfiókot használhatja az Azure Functions-alkalmazás későbbi, ebben a leckében történő üzembe helyezéséhez is.
 
-1. Futtasd a következő parancsot, hogy megszerezd a tároló fiók kapcsolat karakterláncát:
+1. Futtassa a következő parancsot a tárfiók kapcsolati karakterláncának lekéréséhez:
 
-   ```sh
+    ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-   Cseréld le `<storage_name>`-t a tároló fiók nevére, amelyet az előző lépésben hoztál létre.
+    Cserélje le a `<storage_name>` helyére az előző lépésben létrehozott tárfiók nevét.
 
-1. Adj hozzá egy új bejegyzést a `local.settings.json` fájlhoz a tároló fiók kapcsolat karakterláncához, az előző lépésben kapott értéket használva. Nevezd el `STORAGE_CONNECTION_STRING`-nek.
+1. Adjon hozzá egy új bejegyzést a `local.settings.json` fájlhoz a tárfiók kapcsolati karakterláncával, az előző lépésben kapott értéket használva. A neve legyen `STORAGE_CONNECTION_STRING`
 
-1. Add hozzá a következőket a `requirements.txt` fájlhoz az Azure tárolási Pip csomagok telepítéséhez:
+1. Adja hozzá a következőket a `requirements.txt` fájlhoz az Azure Storage Pip-csomagok telepítéséhez:
 
-   ```sh
+    ```sh
     azure-storage-blob
     ```
 
-   Telepítsd a csomagokat ebből a fájlból a virtuális környezetedben.
+    Telepítse a fájlban felsorolt csomagokat a virtuális környezetbe.
 
-   > Ha hibát kapsz, frissítsd a Pip verzióját a virtuális környezetedben a legújabb verzióra a következő parancs segítségével, majd próbáld újra:
-   >
-   > ```sh
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
+    >
+    > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Az `iot-hub-trigger` mappában található `__init__.py` fájlban add hozzá a következő import utasításokat:
+1. A(z) `__init__.py` fájlban, a(z `iot-hub-trigger`esetében adja hozzá a következő importálási utasításokat:
 
-   ```python
+    ```python
     import json
     import os
     import uuid
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-   A `json` rendszer modul JSON olvasására és írására lesz használva, az `os` rendszer modul a kapcsolat karakterlánc olvasására, az `uuid` rendszer modul pedig egyedi azonosítók generálására a GPS adatokhoz.
+    A(z) `json` system modullal lehet majd JSON-t olvasni és írni, a(z) `os` system modullal lehet majd beolvasni a kapcsolati karakterláncot, a(z) `uuid` system modullal pedig egyedi azonosítót lehet majd létrehozni a GPS-adathoz.
 
-   Az `azure.storage.blob` csomag tartalmazza a Python SDK-t a blob tárolás kezeléséhez.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. A `main` metódus előtt add hozzá a következő segédfüggvényt:
+1. A(z) `main` metódus elé illessze be a következő segédfüggvényt:
 
-   ```python
+    ```python
     def get_or_create_container(name):
         connection_str = os.environ['STORAGE_CONNECTION_STRING']
         blob_service_client = BlobServiceClient.from_connection_string(connection_str)
@@ -300,33 +312,33 @@ Az adatok JSON blobként lesznek mentve a következő formátumban:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-   A Python blob SDK nem tartalmaz segédfüggvényt konténer létrehozására, ha az nem létezik. Ez a kód betölti a kapcsolat karakterláncot a `local.settings.json` fájlból (vagy az Alkalmazás Beállításokból, ha a felhőbe van telepítve), majd létrehoz egy `BlobServiceClient` osztályt, hogy interakcióba lépjen a blob tároló fiókkal. Ezután végigmegy a blob tároló fiók összes konténerén, és ha talál egyet a megadott névvel, visszaad egy `ContainerClient` osztályt, amely interakcióba léphet a konténerrel a blobok létrehozásához. Ha nem talál ilyet, akkor létrehozza a konténert, és visszaadja az új konténer kliensét.
+    A Python blob SDK nem rendelkezik segédmetódussal olyan tároló létrehozásához, amely még nem létezik. Ez a kód beolvassa a kapcsolati karakterláncot a(z) `local.settings.json` fájlból (vagy felhőbeli üzembe helyezés esetén az Application Settingsből), majd létrehoz egy `BlobServiceClient` osztályt, amellyel kommunikálhat a blobtároló-fiókkal. Ezután végiglépked a blobtároló-fiók összes tárolóján, és megkeresi a megadott nevűt. Ha megtalálja, egy olyan `ContainerClient` osztályt ad vissza, amellyel kommunikálhat a tárolóval blobok létrehozásához. Ha nem talál ilyet, létrehozza a tárolót, és visszaadja az új tároló ügyfélobjektumát.
 
-   Amikor az új konténer létrejön, nyilvános hozzáférést kap a konténer blobjainak lekérdezéséhez. Ezt a következő leckében fogod használni a GPS adatok térképen való megjelenítéséhez.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. A talajnedvességgel ellentétben ebben a kódban minden eseményt tárolni szeretnénk, ezért add hozzá a következő kódot a `for event in events:` ciklusban a `main` függvényben, a `logging` utasítás alá:
+1. A talajnedvességgel ellentétben ezzel a kóddal minden eseményt tárolni szeretnénk, ezért adja hozzá a következő kódot a(z) `for event in events:` ciklusba, a(z) `main` függvényben, a(z) `logging` utasítás alá:
 
-   ```python
+    ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-   Ez a kód az esemény metaadataiból megszerzi az eszköz azonosítóját, majd ezt használja a blob név létrehozásához. A blobok mappákban tárolhatók, és az eszköz azonosítója lesz a mappa neve, így minden eszköz összes GPS eseménye egy mappában lesz. A blob neve ez a mappa, amelyet egy dokumentumnév követ, előrejelző perjelekkel elválasztva, hasonlóan a Linux és macOS útvonalakhoz (hasonlóan a Windows-hoz is, de a Windows visszaperjeleket használ). A dokumentumnév egyedi azonosító, amelyet a Python `uuid` modul generál, a fájltípus pedig `json`.
+    Ez a kód kiolvassa az eszközazonosítót az esemény metaadataiból, majd ezt használja egy blobnév létrehozásához. A blobok mappákban tárolhatók, és az eszközazonosító lesz a mappa neve, így minden eszköz összes GPS-eseménye egyetlen mappába kerül. A blob neve a mappanévből és egy dokumentumnévből áll, amelyeket perjel választ el egymástól, a Linux és a macOS elérési útjaihoz hasonlóan (és a Windowshoz hasonlóan, bár a Windows fordított perjelet használ). A dokumentumnév a Python `uuid` moduljával előállított egyedi azonosító, a fájltípus pedig `json`.
 
-   Például a `gps-sensor` eszköz azonosító esetén a blob neve lehet `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Add hozzá a következő kódot ez alá:
+1. Adja hozzá az alábbi kódot ez után:
 
-   ```python
+    ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-   Ez a kód megszerzi a konténer klienst a `get_or_create_container` segédosztály segítségével, majd egy blob kliens objektumot hoz létre a blob név használatával. Ezek a blob kliensek hivatkozhatnak meglévő blobokra, vagy mint ebben az esetben, új blobokra.
+    Ez a kód a(z) `get_or_create_container` segédosztály segítségével lekéri a tároló ügyfélobjektumát, majd a blobnév használatával létrehoz egy blobügyfél-objektumot. Ezek a blobügyfél-objektumok meglévő blobokra vagy – ahogy ebben az esetben – új blobokra hivatkozhatnak.
 
-1. Add hozzá a következő kódot ezután:
+1. Adja hozzá a következő kódot ez után:
 
-   ```python
+    ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
     blob_body = {
         'device_id' : device_id,
@@ -335,60 +347,60 @@ Az adatok JSON blobként lesznek mentve a következő formátumban:
     }
     ```
 
-   Ez felépíti a blob tartalmát, amelyet blob tárolásba fog írni. Ez egy JSON dokumentum, amely tartalmazza az eszköz azonosítóját, az időt, amikor a telemetria az IoT Hubba került, és a telemetria GPS koordinátáit.
+    Ez állítja össze a blobtörzset, amelyet a rendszer a blobtárolóba ír. Ez egy JSON-dokumentum, amely tartalmazza az eszközazonosítót, azt az időpontot, amikor a telemetria az IoT Hubba érkezett, valamint a telemetriából származó GPS-koordinátákat.
 
-   > 💁 Fontos, hogy az üzenet sorba állítási idejét használd, ne az aktuális időt, hogy megkapd az üzenet küldésének idejét. Az üzenet egy ideig az IoT Hubban várakozhat, mielőtt a Functions App feldolgozza.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Add hozzá a következőt ez alá:
+1. Adja hozzá a következő kódot ez alá:
 
-   ```python
+    ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-   Ez a kód naplózza, hogy egy blob írása fog történni a részleteivel, majd feltölti a blob tartalmát az új blob tartalmaként.
+    Ez a kód naplózza, hogy egy blob hamarosan írásra kerül, a részleteivel együtt, majd feltölti a blob törzsét az új blob tartalmaként.
 
-1. Futtasd a Functions alkalmazást. Látni fogod, hogy blobok íródnak az összes GPS eseményhez a kimenetben:
+1. Futtassa a Functions-alkalmazást. A kimenetben láthatja, hogy minden GPS-eseményhez blobok íródnak:
 
-   ```output
+    ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
     ...
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-   > 💁 Győződj meg arról, hogy nem fut az IoT Hub eseménymonitor egyidejűleg.
+    > 💁 Ügyeljen rá, hogy közben ne fusson az IoT Hub eseményfigyelője.
 
-> 💁 Ezt a kódot megtalálod a [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) mappában.
+> 💁 Ezt a kódot megtalálja a következő helyen: [kód/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) mappa.
 
-### Feladat - Ellenőrizd a feltöltött blobokat
+### Feladat – a feltöltött blobok ellenőrzése
 
-1. A létrehozott blobok megtekintéséhez használhatod az [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn) alkalmazást, amely egy ingyenes eszköz a tároló fiókok megtekintésére és kezelésére, vagy a CLI-t.
+1. A létrehozott blobokat a következővel tekintheti meg: [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), egy ingyenes eszközzel, amellyel megtekintheti és kezelheti a tárfiókokat; vagy használhatja a parancssori felületet.
 
-   1. A CLI használatához először szükséged lesz egy fiókkulcsra. Futtasd a következő parancsot a kulcs megszerzéséhez:
+    1. A parancssori felület használatához először szüksége lesz egy fiókkulcsra. Futtassa a következő parancsot a kulcs lekéréséhez:
 
-      ```sh
+        ```sh
         az storage account keys list --output table \
                                      --account-name <storage_name>
         ```
 
-      Cseréld le `<storage_name>`-t a tároló fiók nevére.
+        Cserélje le a `<storage_name>` helyére a tárfiók nevét.
 
-      Másold ki a `key1` értékét.
+        Copy the value of `key1`.
 
-   1. Futtasd a következő parancsot a konténerben lévő blobok listázásához:
+    1. Run the following command to list the blobs in the container:
 
-      ```sh
+        ```sh
         az storage blob list --container-name gps-data \
                              --output table \
                              --account-name <storage_name> \
                              --account-key <key1>
         ```
 
-      Cseréld le `<storage_name>`-t a tároló fiók nevére, és `<key1>`-t a korábban kimásolt `key1` értékére.
+        Cserélje le a `<storage_name>` helyére a tárfiók nevét, a(z) `<key1>` helyére pedig a(z) `key1` értékét, amelyet az előző lépésben másolt ki.
 
-      Ez kilistázza az összes blobot a konténerben:
+        This will list out all the blobs in the container:
 
-      ```output
+        ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
         ----------------------------------------------------  -----------  -----------  --------  ------------------------  -------------------------  ----------
         gps-sensor/1810d55e-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:27+00:00
@@ -397,9 +409,9 @@ Az adatok JSON blobként lesznek mentve a következő formátumban:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-   1. Tölts le egy blobot a következő parancs segítségével:
+    1. Töltsön le egy blobot a következő paranccsal:
 
-      ```sh
+        ```sh
         az storage blob download --container-name gps-data \
                                  --account-name <storage_name> \
                                  --account-key <key1> \
@@ -407,52 +419,58 @@ Az adatok JSON blobként lesznek mentve a következő formátumban:
                                  --file <file_name>
         ```
 
-      Cseréld le `<storage_name>`-t a tároló fiók nevére, `<key1>`-t a korábban kimásolt `key1` értékére.
+        Cserélje le a `<storage_name>` helyére a tárfiók nevét, a(z) `<key1>` helyére pedig a(z) `key1` értékét, amelyet egy korábbi lépésben másolt ki.
 
-      Cseréld le `<blob_name>`-t a `Name` oszlop teljes nevére az előző lépés kimenetében, beleértve a mappa nevét. Cseréld le `<file_name>`-t egy helyi fájl nevére, ahová a blobot menteni szeretnéd.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-   Miután letöltötted, megnyithatod a JSON fájlt a VS Code-ban, és látni fogod a blobot, amely tartalmazza a GPS helyadatokat:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
-   ```json
+    ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Feladat - Telepítsd a Functions alkalmazásodat a felhőbe
+### Feladat – a Functions-alkalmazás üzembe helyezése a felhőben
 
-Most, hogy a Functions alkalmazásod működik, telepítheted a felhőbe.
+Most, hogy a függvényalkalmazás működik, üzembe helyezheti a felhőben.
 
-1. Hozz létre egy új Azure Functions alkalmazást, a korábban létrehozott tároló fiókot használva. Nevezd el például `gps-sensor-` formátumban, és adj hozzá egy egyedi azonosítót, például néhány véletlenszerű szót vagy a nevedet.
+1. Hozzon létre egy új Azure Functions-alkalmazást a korábban létrehozott tárfiók használatával. Adjon neki például ilyen nevet: `gps-sensor-` és egészítse ki egy egyedi azonosítóval, például néhány véletlenszerű szóval vagy a nevével.
 
-   > ⚠️ Ha szükséges, hivatkozhatsz az [Azure Functions alkalmazás létrehozására vonatkozó utasításokra a 2. projekt 5. leckéjéből](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Szükség esetén hivatkozhat a [2. projekt 5. leckéjében található, Functions-alkalmazás létrehozására vonatkozó útmutatóra](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) .
 
-1. Töltsd fel az `IOT_HUB_CONNECTION_STRING` és `STORAGE_CONNECTION_STRING` értékeket az Alkalmazás Beállításokhoz.
+1. Töltse fel a(z) `IOT_HUB_CONNECTION_STRING` és a(z) `STORAGE_CONNECTION_STRING` értékeket az Application Settingsbe.
 
-   > ⚠️ Ha szükséges, hivatkozhatsz az [Alkalmazás Beállítások feltöltésére vonatkozó utasításokra a 2. projekt 5. leckéjéből](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Szükség esetén hivatkozhat a [2. projekt 5. leckéjében található, Application Settings feltöltésére vonatkozó útmutatóra](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) .
 
-1. Telepítsd a helyi Functions alkalmazásodat a felhőbe.
-> ⚠️ Szükség esetén hivatkozhatsz a [2. projekt, 5. lecke útmutatójára a Functions alkalmazás telepítéséhez](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
-## 🚀 Kihívás
+1. Telepítse a helyi Functions-alkalmazást a felhőbe.
 
-A GPS adatok nem tökéletesen pontosak, és az érzékelt helyek néhány méterrel, vagy akár többel is eltérhetnek, különösen alagutakban és magas épületek környékén.
-
-Gondolkodj el azon, hogyan tudná a műholdas navigáció ezt kiküszöbölni! Milyen adatok állnak rendelkezésére a navigációs rendszerednek, amelyek segítségével pontosabb helymeghatározást tudna végezni?
-
-## Előadás utáni kvíz
-
-[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
-
-## Áttekintés és önálló tanulás
-
-* Olvass a strukturált adatokról a [Wikipedia adatmodell oldalán](https://wikipedia.org/wiki/Data_model)
-* Olvass a félig strukturált adatokról a [Wikipedia félig strukturált adat oldalán](https://wikipedia.org/wiki/Semi-structured_data)
-* Olvass a strukturálatlan adatokról a [Wikipedia strukturálatlan adat oldalán](https://wikipedia.org/wiki/Unstructured_data)
-* Tudj meg többet az Azure Storage-ról és a különböző tárolási típusokról az [Azure Storage dokumentációban](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
-
-## Feladat
-
-[Vizsgáld meg a függvénykapcsolatokat](assignment.md)
+    > ⚠️ Szükség esetén hivatkozhat a [2. projekt 5. leckéjében található, Functions-alkalmazás üzembe helyezésére vonatkozó útmutatóra](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) .
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+## 🚀 Kihívás
+
+A GPS-adatok nem teljesen pontosak, és a meghatározott helyek több méterrel is eltérhetnek a valóságtól, különösen alagutakban és magas épületekkel teli területeken.
+
+Gondolja végig, hogyan tudná ezt a műholdas navigáció kiküszöbölni. Milyen adatokkal rendelkezik a navigációs rendszere, amelyek segítségével pontosabban becsülheti meg az Ön helyzetét?
+
+## Lecke utáni kvíz
+
+[Lecke utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+
+## Áttekintés és önálló tanulás
+
+* Olvasson a strukturált adatokról a következőn: [Adatmodell oldal a Wikipédián](https://wikipedia.org/wiki/Data_model)
+* Olvasson a félig strukturált adatokról a következőn: [Félig strukturált adatok oldal a Wikipédián](https://wikipedia.org/wiki/Semi-structured_data)
+* Olvasson a strukturálatlan adatokról a következőn: [Strukturálatlan adatok oldal a Wikipédián](https://wikipedia.org/wiki/Unstructured_data)
+* Olvasson többet az Azure Storage-ról és a különböző tárolási típusokról a következőben: [Azure Storage dokumentáció](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+
+## Feladat
+
+[A függvénykötések vizsgálata](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

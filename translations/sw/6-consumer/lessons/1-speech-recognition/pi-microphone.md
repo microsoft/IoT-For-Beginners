@@ -1,58 +1,58 @@
-# Sanidi kipaza sauti na spika - Raspberry Pi
+# Sanidi maikrofoni na spika zako - Raspberry Pi
 
-Katika sehemu hii ya somo, utaongeza kipaza sauti na spika kwenye Raspberry Pi yako.
+Katika sehemu hii ya somo, utaongeza maikrofoni na spika kwenye Raspberry Pi yako.
 
 ## Vifaa
 
-Raspberry Pi inahitaji kipaza sauti.
+Raspberry Pi inahitaji maikrofoni.
 
-Pi haina kipaza sauti kilichojengwa ndani, utahitaji kuongeza kipaza sauti cha nje. Kuna njia kadhaa za kufanya hivyo:
+Pi haina maikrofoni iliyojengewa ndani, kwa hivyo utahitaji kuongeza maikrofoni ya nje. Kuna njia kadhaa za kufanya hivyo:
 
-* Kipaza sauti cha USB  
-* Headset ya USB  
-* Spika ya USB yenye kipaza sauti  
-* Adapta ya sauti ya USB na kipaza sauti chenye jack ya 3.5mm  
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)  
+* Maikrofoni ya USB
+* Vifaa vya sauti vya USB
+* Spika ya mkutano ya USB ya kifaa kimoja
+* Adapta ya sauti ya USB na maikrofoni yenye jaketi ya 3.5mm
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Vipaza sauti vya Bluetooth havina msaada kamili kwenye Raspberry Pi, kwa hivyo ikiwa una kipaza sauti au headset ya Bluetooth, unaweza kukumbana na changamoto za kuunganisha au kurekodi sauti.
+> 💁 Si maikrofoni zote za Bluetooth zinazotumika kwenye Raspberry Pi, kwa hivyo ikiwa una maikrofoni au vifaa vya sauti vya Bluetooth, huenda ukakumbana na matatizo ya kuoanisha au kunasa sauti.
 
-Raspberry Pi ina jack ya headphone ya 3.5mm. Unaweza kutumia hii kuunganisha headphones, headset au spika. Pia unaweza kuongeza spika kwa kutumia:
+Raspberry Pi huja na jaketi ya vipokea sauti ya 3.5mm. Unaweza kulitumia kuunganisha vipokea sauti, kifaa cha sauti au spika. Pia unaweza kuongeza spika kwa kutumia:
 
-* Sauti ya HDMI kupitia monitor au TV  
-* Spika za USB  
-* Headset ya USB  
-* Spika ya USB yenye kipaza sauti  
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) na spika iliyounganishwa, ama kupitia jack ya 3.5mm au port ya JST  
+* Sauti ya HDMI kupitia kifuatiliaji au runinga
+* Spika za USB
+* Vifaa vya sauti vya USB
+* Spika ya mkutano ya USB ya kifaa kimoja
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) iliyo na spika iliyounganishwa, ama kwenye jaketi ya 3.5mm au kwenye mlango wa JST
 
-## Unganisha na sanidi kipaza sauti na spika
+## Unganisha na usanidi maikrofoni na spika
 
-Kipaza sauti na spika vinahitaji kuunganishwa na kusanidiwa.
+Maikrofoni na spika zinahitaji kuunganishwa na kusanidiwa.
 
-### Kazi - Unganisha na sanidi kipaza sauti
+### Kazi - unganisha na usanidi maikrofoni
 
-1. Unganisha kipaza sauti kwa kutumia njia inayofaa. Kwa mfano, unganisha kupitia moja ya port za USB.
+1. Unganisha maikrofoni kwa kutumia njia inayofaa. Kwa mfano, iunganishe kupitia mojawapo ya milango ya USB.
 
-1. Ikiwa unatumia ReSpeaker 2-Mics Pi HAT, unaweza kuondoa Grove base hat, kisha kuweka ReSpeaker hat mahali pake.
+1. Ikiwa unatumia ReSpeaker 2-Mics Pi HAT, unaweza kuondoa Grove base hat, kisha uweke ReSpeaker hat mahali pake.
 
-    ![Raspberry Pi na ReSpeaker hat](../../../../../translated_images/sw/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![Raspberry Pi yenye ReSpeaker hat](../../../../../translated_images/sw/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    Utahitaji kitufe cha Grove baadaye katika somo hili, lakini kimoja kimejengwa ndani ya hat hii, kwa hivyo Grove base hat haitahitajika.
+    Utahitaji kitufe cha Grove baadaye katika somo hili, lakini kitufe kimoja kimejengewa ndani ya hat hii, kwa hivyo Grove base hat haihitajiki.
 
-    Mara hat inapowekwa, utahitaji kusakinisha madereva. Rejelea [maelekezo ya kuanza ya Seeed](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) kwa maelekezo ya usakinishaji wa madereva.
+    Baada ya hat kuwekwa, utahitaji kusakinisha viendeshi. Rejelea [maelekezo ya kuanza ya Seeed](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) kwa maelekezo ya kusakinisha viendeshi.
 
-    > ⚠️ Maelekezo yanatumia `git` kuiga hifadhi. Ikiwa huna `git` iliyosakinishwa kwenye Pi yako, unaweza kuisakinisha kwa kuendesha amri ifuatayo:
+    > ⚠️ Maelekezo yanatumia `git` kuiga hazina. Ikiwa huna `git` iliyosakinishwa kwenye Pi yako, unaweza kuisakinisha kwa kutekeleza amri ifuatayo:
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. Endesha amri ifuatayo kwenye Terminal yako, ama kwenye Pi, au ukiwa umeunganishwa kwa kutumia VS Code na session ya mbali ya SSH ili kuona taarifa kuhusu kipaza sauti kilichounganishwa:
+1. Tekeleza amri ifuatayo katika Kituo chako cha Amri, kwenye Pi au ukiwa umeunganishwa kupitia VS Code na kipindi cha mbali cha SSH, ili kuona maelezo kuhusu maikrofoni iliyounganishwa:
 
     ```sh
     arecord -l
     ```
 
-    Utaona orodha ya vipaza sauti vilivyounganishwa. Itakuwa kitu kama ifuatavyo:
+    Utaona orodha ya maikrofoni zilizounganishwa. Itaonekana kama ifuatavyo:
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ Kipaza sauti na spika vinahitaji kuunganishwa na kusanidiwa.
       Subdevice #0: subdevice #0
     ```
 
-    Ukizingatia una kipaza sauti kimoja tu, unapaswa kuona kiingilio kimoja tu. Usanidi wa vipaza sauti unaweza kuwa mgumu kwenye Linux, kwa hivyo ni rahisi kutumia kipaza sauti kimoja tu na kuondoa vingine.
+    Tukichukulia kuwa una maikrofoni moja tu, unapaswa kuona ingizo moja pekee. Kusanidi maikrofoni kunaweza kuwa kugumu kwenye Linux, kwa hivyo ni rahisi zaidi kutumia maikrofoni moja tu na kuchomoa nyingine zozote.
 
-    Kumbuka namba ya kadi, kwani utahitaji hii baadaye. Katika matokeo hapo juu, namba ya kadi ni 1.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Kazi - Unganisha na sanidi spika
+### Kazi - unganisha na usanidi spika
 
 1. Unganisha spika kwa kutumia njia inayofaa.
 
-1. Endesha amri ifuatayo kwenye Terminal yako, ama kwenye Pi, au ukiwa umeunganishwa kwa kutumia VS Code na session ya mbali ya SSH ili kuona taarifa kuhusu spika zilizounganishwa:
+1. Tekeleza amri ifuatayo katika Kituo chako cha Amri, kwenye Pi au ukiwa umeunganishwa kupitia VS Code na kipindi cha mbali cha SSH, ili kuona maelezo kuhusu spika zilizounganishwa:
 
     ```sh
     aplay -l
     ```
 
-    Utaona orodha ya spika zilizounganishwa. Itakuwa kitu kama ifuatavyo:
+    Utaona orodha ya spika zilizounganishwa. Itaonekana kama ifuatavyo:
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,53 +96,55 @@ Kipaza sauti na spika vinahitaji kuunganishwa na kusanidiwa.
       Subdevice #0: subdevice #0
     ```
 
-    Daima utaona `card 0: Headphones` kwani hii ni jack ya headphone iliyojengwa ndani. Ikiwa umeongeza spika za ziada, kama spika ya USB, utaona hii pia kwenye orodha.
+    Utaona kila wakati `card 0: Headphones` kwa kuwa hii ndiyo jaketi ya vipokea sauti iliyojengewa ndani. Ikiwa umeongeza spika nyingine, kama vile spika ya USB, utaiona pia ikiwa imeorodheshwa.
 
-1. Ikiwa unatumia spika ya ziada, na si spika au headphones zilizounganishwa kwenye jack ya headphone iliyojengwa ndani, unahitaji kuisanidi kama chaguo-msingi. Ili kufanya hivyo, endesha amri ifuatayo:
+1. Ikiwa unatumia spika ya ziada, badala ya spika au vipokea sauti vilivyounganishwa kwenye jaketi ya vipokea sauti iliyojengewa ndani, unahitaji kuiweka kuwa chaguomsingi. Ili kufanya hivyo, tekeleza amri ifuatayo:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    Hii itafungua faili ya usanidi kwenye `nano`, mhariri wa maandishi unaotegemea terminal. Shuka chini kwa kutumia funguo za mshale kwenye kibodi yako hadi uone mstari ufuatao:
+    Hii itafungua faili ya usanidi katika `nano`, kihariri cha maandishi kinachotumia Kituo cha Amri. Sogeza chini kwa kutumia vitufe vya mishale kwenye kibodi yako hadi upate mstari ufuatao:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Badilisha thamani kutoka `0` hadi namba ya kadi unayotaka kutumia kutoka kwenye orodha iliyotolewa na wito wa `aplay -l`. Kwa mfano, katika matokeo hapo juu kuna kadi ya pili ya sauti inayoitwa `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, ikitumia kadi 1. Ili kutumia hii, ningesasisha mstari kuwa:
+    Badilisha thamani kutoka `0` hadi nambari ya kadi unayotaka kutumia kutoka kwenye orodha iliyorudishwa na mwito wa `aplay -l`. Kwa mfano, kwenye matokeo yaliyo hapo juu kuna kadi ya pili ya sauti inayoitwa `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, inayotumia kadi nambari 1. Ili kuitumia, ningesasisha mstari uwe:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Weka thamani hii kwa namba sahihi ya kadi. Unaweza kuhamia kwenye namba kwa kutumia funguo za mshale kwenye kibodi yako, kisha kufuta na kuandika namba mpya kama kawaida unavyohariri faili za maandishi.
+    Weka thamani hii iwe nambari ya kadi inayofaa. Unaweza kuelekeza kishale kwenye nambari kwa kutumia vitufe vya mishale kwenye kibodi yako, kisha uifute na uandike nambari mpya kama kawaida unapohariri faili za maandishi.
 
-1. Hifadhi mabadiliko na funga faili kwa kubonyeza `Ctrl+x`. Bonyeza `y` kuhifadhi faili, kisha `return` kuchagua jina la faili.
+1. Hifadhi mabadiliko na ufunge faili kwa kubonyeza `Ctrl+x`. Bonyeza `y` ili kuhifadhi faili, kisha `return` ili kuchagua jina la faili.
 
-### Kazi - Jaribu kipaza sauti na spika
+### Kazi - jaribu maikrofoni na spika
 
-1. Endesha amri ifuatayo kurekodi sekunde 5 za sauti kupitia kipaza sauti:
+1. Tekeleza amri ifuatayo ili kurekodi sekunde 5 za sauti kupitia maikrofoni:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    Wakati amri hii inaendelea, toa sauti kwenye kipaza sauti kama vile kuzungumza, kuimba, beat boxing, kucheza ala au chochote unachopenda.
+    Wakati amri hii inaendeshwa, toa sauti kwenye maikrofoni, kwa mfano kwa kuzungumza, kuimba, kupiga beatbox, kucheza ala ya muziki au kufanya jambo lolote unalopenda.
 
-1. Baada ya sekunde 5, kurekodi kutasimama. Endesha amri ifuatayo kucheza sauti:
+1. Baada ya sekunde 5, kurekodi kutakoma. Tekeleza amri ifuatayo ili kucheza sauti hiyo:
 
     ```sh
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    Utasikia sauti ikichezwa kupitia spika. Rekebisha sauti ya spika yako kama inavyohitajika.
+    Utasikia sauti ikichezwa kupitia spika. Rekebisha sauti ya spika yako inavyohitajika.
 
-1. Ikiwa unahitaji kurekebisha sauti ya port ya kipaza sauti iliyojengwa ndani, au kurekebisha gain ya kipaza sauti, unaweza kutumia zana ya `alsamixer`. Unaweza kusoma zaidi kuhusu zana hii kwenye [ukurasa wa Linux alsamixer man](https://linux.die.net/man/1/alsamixer).
+1. Ikiwa unahitaji kurekebisha sauti ya mlango wa maikrofoni iliyojengewa ndani, au kurekebisha ukuzaji wa maikrofoni, unaweza kutumia `alsamixer` zana. Unaweza kusoma zaidi kuhusu zana hii kwenye [ukurasa wa mwongozo wa Linux alsamixer](https://linux.die.net/man/1/alsamixer)
 
-1. Ikiwa unapata makosa wakati wa kucheza sauti, angalia kadi uliyoweka kama `defaults.pcm.card` kwenye faili ya `alsa.conf`.
+1. Ukipata hitilafu unapocheza sauti, angalia kadi uliyoiweka kuwa `defaults.pcm.card` katika faili ya `alsa.conf` .
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

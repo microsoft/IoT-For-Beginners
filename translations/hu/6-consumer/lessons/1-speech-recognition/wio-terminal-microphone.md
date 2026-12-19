@@ -1,80 +1,82 @@
-# Mikrofon és hangszórók konfigurálása - Wio Terminal
+# Mikrofon és hangszórók beállítása – Wio Terminal
 
-Ebben a leckében hozzáadod a hangszórókat a Wio Terminalhoz. A Wio Terminal már rendelkezik beépített mikrofonnal, amelyet beszéd rögzítésére használhatsz.
+A lecke ezen részében mikrofont és hangszórókat ad hozzá a Wio Terminalhoz. A Wio Terminal beépített mikrofonnal rendelkezik, amely beszéd rögzítésére használható.
 
 ## Hardver
 
-A Wio Terminal már rendelkezik beépített mikrofonnal, amelyet hangfelvételhez és beszédfelismeréshez használhatsz.
+A Wio Terminal beépített mikrofonnal rendelkezik, amely beszédfelismeréshez használható hang rögzítésére.
 
 ![A Wio Terminal mikrofonja](../../../../../translated_images/hu/wio-mic.3f8c843dbe8ad917.webp)
 
-Hangszóró hozzáadásához használhatod a [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) eszközt. Ez egy külső panel, amely 2 MEMS mikrofont, hangszóró csatlakozót és fejhallgató aljzatot tartalmaz.
+Hangszóró hozzáadásához használhatja a [ReSpeaker 2-Mics Pi Hat kiegészítőt](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html). Ez egy külső bővítőkártya, amely 2 MEMS mikrofont, valamint hangszórócsatlakozót és fejhallgató-csatlakozót tartalmaz.
 
-![A ReSpeaker 2-Mics Pi Hat](../../../../../translated_images/hu/respeaker.f5d19d1c6b14ab16.webp)
+![A ReSpeaker 2-Mics Pi Hat kiegészítő](../../../../../translated_images/hu/respeaker.f5d19d1c6b14ab16.webp)
 
-Szükséged lesz fejhallgatóra, 3.5mm jack csatlakozós hangszóróra, vagy JST csatlakozós hangszóróra, például a [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html) típusra.
+Szüksége lesz fejhallgatóra, 3,5 mm-es csatlakozóval rendelkező hangszóróra vagy JST-csatlakozós hangszóróra, például erre: [Mono Enclosed Speaker – 2 W, 6 ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
 
-A ReSpeaker 2-Mics Pi Hat csatlakoztatásához 40 pin-to-pin (férfi-férfi) jumper kábelekre lesz szükséged.
+A ReSpeaker 2-Mics Pi Hat csatlakoztatásához 40 tűs, apa-apa (más néven dugó-dugó) jumperkábelre lesz szüksége.
 
-> 💁 Ha jártas vagy a forrasztásban, használhatod a [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) adaptert a ReSpeaker csatlakoztatásához.
+> 💁 Ha magabiztosan forraszt, használhatja a [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal adapterkártyát](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) a ReSpeaker csatlakoztatásához.
 
-Ezen kívül szükséged lesz egy SD kártyára, amelyet hangfelvétel letöltésére és lejátszására használhatsz. A Wio Terminal csak 16GB méretig támogatja az SD kártyákat, és ezeknek FAT32 vagy exFAT formátumúaknak kell lenniük.
+Szüksége lesz továbbá egy SD-kártyára a hang letöltéséhez és lejátszásához. A Wio Terminal legfeljebb 16 GB-os SD-kártyákat támogat, és ezeket FAT32 vagy exFAT fájlrendszerrel kell formázni.
 
-### Feladat - csatlakoztasd a ReSpeaker Pi Hat-et
+### Feladat – a ReSpeaker Pi Hat csatlakoztatása
 
-1. Kapcsold ki a Wio Terminalt, majd csatlakoztasd a ReSpeaker 2-Mics Pi Hat-et a Wio Terminalhoz a jumper kábelek és a GPIO csatlakozók segítségével, amelyek a Wio Terminal hátoldalán találhatók:
+1. Kikapcsolt Wio Terminal mellett csatlakoztassa a ReSpeaker 2-Mics Pi Hat kiegészítőt a Wio Terminalhoz az áthidaló kábelekkel és a Wio Terminal hátulján található GPIO-aljzatokkal:
 
-    A csatlakozókat így kell összekötni:
+    A tüskéket így kell csatlakoztatni:
 
-    ![Pin diagram](../../../../../translated_images/hu/wio-respeaker-wiring-0.767f80aa65081038.webp)
+    ![Tüskekiosztási ábra](../../../../../translated_images/hu/wio-respeaker-wiring-0.767f80aa65081038.webp)
 
-1. Helyezd el a ReSpeakert és a Wio Terminalt úgy, hogy a GPIO csatlakozók felfelé nézzenek, és bal oldalon legyenek.
+1. Helyezze el úgy a ReSpeaker és a Wio Terminal eszközt, hogy a GPIO-aljzatok felfelé és balra nézzenek.
 
-1. Kezdd a ReSpeaker GPIO csatlakozójának bal felső sarkában lévő aljzattal. Csatlakoztass egy pin-to-pin jumper kábelt a ReSpeaker bal felső aljzatából a Wio Terminal bal felső aljzatába.
+1. Kezdje a ReSpeaker GPIO-aljzatának bal felső csatlakozójánál. Csatlakoztasson egy apa-apa jumperkábelt a ReSpeaker bal felső csatlakozójától a Wio Terminal bal felső csatlakozójáig.
 
-1. Ismételd meg ezt az egész bal oldali GPIO csatlakozónál. Ügyelj arra, hogy a csatlakozók szorosan illeszkedjenek.
+1. Ismételje meg ezt a bal oldali GPIO-aljzatok mentén végig. Ügyeljen arra, hogy a tüskék szorosan illeszkedjenek.
 
-    ![A ReSpeaker bal oldali csatlakozói összekötve a Wio Terminal bal oldali csatlakozóival](../../../../../translated_images/hu/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
+    ![ReSpeaker, amelynek bal oldali tüskéi vezetékekkel a Wio Terminal bal oldali tüskéihez csatlakoznak](../../../../../translated_images/hu/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
 
-    ![A ReSpeaker bal oldali csatlakozói összekötve a Wio Terminal bal oldali csatlakozóival](../../../../../translated_images/hu/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
+    ![ReSpeaker, amelynek bal oldali tüskéi vezetékekkel a Wio Terminal bal oldali tüskéihez csatlakoznak](../../../../../translated_images/hu/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
 
-    > 💁 Ha a jumper kábelek szalagban vannak összekötve, tartsd őket együtt - így könnyebb biztosítani, hogy minden kábelt sorrendben csatlakoztattál.
+    > 💁 Ha az áthidaló kábelek szalagkábelként össze vannak fogva, hagyja őket együtt – így könnyebb biztosítani, hogy minden kábelt a megfelelő sorrendben csatlakoztasson.
 
-1. Ismételd meg a folyamatot a ReSpeaker és a Wio Terminal jobb oldali GPIO csatlakozóival. Ezeket a kábeleket az előzőleg csatlakoztatott kábelek körül kell vezetni.
+1. Ismételje meg a folyamatot a ReSpeaker és a Wio Terminal jobb oldali GPIO-aljzataival. Ezeket a kábeleket a már csatlakoztatott kábelek körül kell elvezetni.
 
-    ![A ReSpeaker jobb oldali csatlakozói összekötve a Wio Terminal jobb oldali csatlakozóival](../../../../../translated_images/hu/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
+    ![ReSpeaker, amelynek jobb oldali tüskéi vezetékekkel a Wio Terminal jobb oldali tüskéihez csatlakoznak](../../../../../translated_images/hu/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
 
-    ![A ReSpeaker jobb oldali csatlakozói összekötve a Wio Terminal jobb oldali csatlakozóival](../../../../../translated_images/hu/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
+    ![ReSpeaker, amelynek jobb oldali tüskéi vezetékekkel a Wio Terminal jobb oldali tüskéihez csatlakoznak](../../../../../translated_images/hu/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
 
-    > 💁 Ha a jumper kábelek szalagban vannak összekötve, oszd őket két szalagra. Vezesd őket az előző kábelek két oldalán.
+    > 💁 Ha az áthidaló kábelek szalagkábelként össze vannak fogva, válassza szét őket két szalagkábelkötegre. Vezesse el az egyiket a meglévő kábelek egyik, a másikat pedig a másik oldalán.
 
-    > 💁 Használhatsz ragasztószalagot, hogy a csatlakozókat egy blokkban rögzítsd, így megakadályozhatod, hogy a csatlakozók kicsússzanak, miközben mindet csatlakoztatod.
+    > 💁 Ragasztószalaggal egy tömbben tarthatja a tüskéket, így segíthet megelőzni, hogy csatlakoztatás közben bármelyik kicsússzon.
     >
-    > ![A csatlakozók rögzítése szalaggal](../../../../../translated_images/hu/wio-respeaker-wiring-5.af117c20acf622f3.webp)
+    > ![Ragasztószalaggal rögzített tüskék](../../../../../translated_images/hu/wio-respeaker-wiring-5.af117c20acf622f3.webp)
 
-1. Csatlakoztatnod kell egy hangszórót.
+1. Hangszórót is csatlakoztatnia kell.
 
-    * Ha JST kábellel rendelkező hangszórót használsz, csatlakoztasd a JST porthoz a ReSpeakeren.
+    * Ha JST-kábellel rendelkező hangszórót használ, csatlakoztassa a ReSpeaker JST-portjához.
 
-      ![JST kábellel csatlakoztatott hangszóró a ReSpeakerhez](../../../../../translated_images/hu/respeaker-jst-speaker.a441d177809df945.webp)
+      ![JST-kábellel a ReSpeakerhez csatlakoztatott hangszóró](../../../../../translated_images/hu/respeaker-jst-speaker.a441d177809df945.webp)
 
-    * Ha 3.5mm jack csatlakozós hangszórót vagy fejhallgatót használsz, dugd be a 3.5mm jack aljzatba.
+    * Ha 3,5 mm-es csatlakozóval rendelkező hangszórót vagy fejhallgatót használ, dugja be a 3,5 mm-es aljzatba.
 
-      ![3.5mm jack csatlakozón keresztül csatlakoztatott hangszóró a ReSpeakerhez](../../../../../translated_images/hu/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
+      ![A ReSpeakerhez a 3,5 mm-es aljzaton keresztül csatlakoztatott hangszóró](../../../../../translated_images/hu/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
 
-### Feladat - az SD kártya előkészítése
+### Feladat – az SD-kártya előkészítése
 
-1. Csatlakoztasd az SD kártyát a számítógépedhez, külső olvasót használva, ha nincs SD kártyahelyed.
+1. Csatlakoztassa az SD-kártyát a számítógépéhez; ha nincs SD-kártya-nyílása, használjon külső kártyaolvasót.
 
-1. Formázd az SD kártyát a számítógéped megfelelő eszközével, ügyelve arra, hogy FAT32 vagy exFAT fájlrendszert használj.
+1. Formázza meg az SD-kártyát a számítógépén található megfelelő eszközzel, és ügyeljen arra, hogy FAT32 vagy exFAT fájlrendszert használjon.
 
-1. Helyezd be az SD kártyát a Wio Terminal bal oldalán, a bekapcsoló gomb alatt található SD kártyahelyre. Győződj meg róla, hogy a kártya teljesen be van helyezve és kattan - ehhez szükséged lehet egy vékony eszközre vagy egy másik SD kártyára, hogy teljesen benyomd.
+1. Helyezze be az SD-kártyát a Wio Terminal bal oldalán, közvetlenül a bekapcsológomb alatt található SD-kártya-nyílásba. Ügyeljen arra, hogy teljesen benyomja, amíg kattanást nem hall – ehhez szüksége lehet egy vékony eszközre vagy egy másik SD-kártyára.
 
-    ![Az SD kártya behelyezése az SD kártyahelyre a bekapcsoló gomb alatt](../../../../../translated_images/hu/wio-sd-card.acdcbe322fa4ee7f.webp)
+    ![Az SD-kártya behelyezése a bekapcsológomb alatti SD-kártya-nyílásba](../../../../../translated_images/hu/wio-sd-card.acdcbe322fa4ee7f.webp)
 
-    > 💁 Az SD kártya eltávolításához enyhén nyomd be, és ki fog ugrani. Ehhez vékony eszközre lesz szükséged, például egy lapos fejű csavarhúzóra vagy egy másik SD kártyára.
+    > 💁 Az SD-kártya kiadásához kissé be kell nyomnia, ezután kiugrik. Ehhez egy vékony eszközre lesz szüksége, például lapos fejű csavarhúzóra vagy egy másik SD-kártyára.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

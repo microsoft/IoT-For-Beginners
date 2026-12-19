@@ -1,83 +1,83 @@
-# Zachycení obrázku - Raspberry Pi
+# Pořízení snímku – Raspberry Pi
 
-V této části lekce přidáte k Raspberry Pi kamerový senzor a budete z něj číst obrázky.
+V této části lekce přidáte k Raspberry Pi senzor fotoaparátu a budete z něj načítat snímky.
 
 ## Hardware
 
-Raspberry Pi potřebuje kameru.
+Raspberry Pi potřebuje fotoaparát.
 
-Kamera, kterou použijete, je [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). Tato kamera je navržena pro práci s Raspberry Pi a připojuje se přes speciální konektor na Pi.
+Fotoaparát, který budete používat, je [modul fotoaparátu Raspberry Pi](https://www.raspberrypi.org/products/camera-module-v2/). Tento fotoaparát je určen pro Raspberry Pi a připojuje se pomocí vyhrazeného konektoru na Pi.
 
-> 💁 Tato kamera využívá [Camera Serial Interface, protokol od Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), známý jako MIPI-CSI. Jedná se o speciální protokol pro přenos obrázků.
+> 💁 Tento fotoaparát používá [Camera Serial Interface, protokol od Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), známý jako MIPI-CSI. Jde o vyhrazený protokol pro přenos snímků
 
-## Připojení kamery
+## Připojení fotoaparátu
 
-Kamera se k Raspberry Pi připojuje pomocí plochého kabelu.
+Fotoaparát lze k Raspberry Pi připojit pomocí plochého kabelu.
 
-### Úkol - připojte kameru
+### Úkol – připojte fotoaparát
 
-![Kamera Raspberry Pi](../../../../../translated_images/cs/pi-camera-module.4278753c31bd6e75.webp)
+![Fotoaparát Raspberry Pi](../../../../../translated_images/cs/pi-camera-module.4278753c31bd6e75.webp)
 
-1. Vypněte Raspberry Pi.
+1. Vypněte Pi.
 
-1. Připojte plochý kabel, který je součástí kamery, ke kameře. Jemně zatáhněte za černý plastový klip v držáku, aby se trochu vysunul, poté zasuňte kabel do konektoru tak, aby modrá strana směřovala od objektivu a kovové kontakty směrem k objektivu. Jakmile je kabel zcela zasunutý, zatlačte černý plastový klip zpět na místo.
+1. Připojte k fotoaparátu plochý kabel, který je jeho součástí. Jemně zatáhněte za černou plastovou západku v držáku, aby se trochu vysunula, a potom zasuňte kabel do konektoru tak, aby modrá strana směřovala od objektivu a kovové kontakty k objektivu. Až bude kabel zcela zasunutý, zatlačte černou plastovou západku zpět na místo.
 
-    Animaci, jak otevřít klip a vložit kabel, najdete v [dokumentaci Raspberry Pi Getting Started with the Camera module](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
+    Animaci znázorňující otevření západky a zasunutí kabelu najdete v dokumentaci [Začínáme s modulem fotoaparátu Raspberry Pi](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![Plochý kabel zasunutý do kamerového modulu](../../../../../translated_images/cs/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![Plochý kabel zasunutý do modulu fotoaparátu](../../../../../translated_images/cs/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Odstraňte Grove Base Hat z Raspberry Pi.
+1. Sejměte z Pi desku Grove Base Hat.
 
-1. Provlékněte plochý kabel otvorem pro kameru v Grove Base Hat. Ujistěte se, že modrá strana kabelu směřuje k analogovým portům označeným **A0**, **A1** atd.
+1. Protáhněte plochý kabel otvorem pro fotoaparát v desce Grove Base Hat. Ujistěte se, že modrá strana kabelu směřuje k analogovým portům označeným **A0**, **A1** atd.
 
-    ![Plochý kabel procházející Grove Base Hat](../../../../../translated_images/cs/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Plochý kabel protažený deskou Grove Base Hat](../../../../../translated_images/cs/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. Zasuňte plochý kabel do kamerového portu na Raspberry Pi. Opět vytáhněte černý plastový klip nahoru, vložte kabel a poté klip zatlačte zpět. Modrá strana kabelu by měla směřovat k USB a ethernetovým portům.
+1. Zasuňte plochý kabel do portu fotoaparátu na Pi. Znovu vytáhněte černou plastovou západku, zasuňte kabel a zatlačte západku zpět na místo. Modrá strana kabelu by měla směřovat k portům USB a Ethernet.
 
-    ![Plochý kabel připojený ke kamerovému portu na Raspberry Pi](../../../../../translated_images/cs/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![Plochý kabel připojený ke konektoru fotoaparátu na Pi](../../../../../translated_images/cs/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Nasaďte zpět Grove Base Hat.
+1. Nasaďte zpět desku Grove Base Hat
 
-## Programování kamery
+## Programování fotoaparátu
 
-Raspberry Pi nyní můžete naprogramovat pro použití kamery pomocí Python knihovny [PiCamera](https://pypi.org/project/picamera/).
+Raspberry Pi lze nyní naprogramovat tak, aby používalo fotoaparát, pomocí knihovny [PiCamera](https://pypi.org/project/picamera/) pro Python.
 
-### Úkol - povolení režimu starší kamery
+### Úkol – povolte režim staršího fotoaparátu
 
-Bohužel s vydáním Raspberry Pi OS Bullseye se změnil kamerový software, který je součástí systému, což znamená, že PiCamera již ve výchozím nastavení nefunguje. Pracuje se na náhradě s názvem PiCamera2, ale ta zatím není připravena k použití.
+Bohužel se s vydáním systému Raspberry Pi OS Bullseye změnil software fotoaparátu dodávaný s operačním systémem, takže PiCamera ve výchozím nastavení přestala fungovat. Připravuje se náhrada s názvem PiCamera2, ale zatím není připravena k použití.
 
-Prozatím můžete přepnout Raspberry Pi do režimu starší kamery, aby PiCamera fungovala. Kamerový port je také ve výchozím nastavení deaktivován, ale zapnutí staršího kamerového softwaru automaticky povolí port.
+Prozatím můžete na svém Pi nastavit režim staršího fotoaparátu, aby PiCamera fungovala. Konektor fotoaparátu je také ve výchozím nastavení zakázán, ale zapnutí softwaru staršího fotoaparátu jej automaticky povolí.
 
-1. Zapněte Raspberry Pi a počkejte, až se spustí.
+1. Zapněte Pi a počkejte, než se spustí.
 
-1. Spusťte VS Code, buď přímo na Raspberry Pi, nebo se připojte pomocí rozšíření Remote SSH.
+1. Spusťte VS Code přímo na Pi nebo se připojte pomocí rozšíření Remote SSH.
 
-1. Spusťte následující příkazy v terminálu:
+1. V terminálu spusťte následující příkazy:
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    Tento příkaz přepne nastavení pro povolení staršího kamerového softwaru a poté restartuje Raspberry Pi, aby se změna projevila.
+    Tím se přepne nastavení, které povolí software staršího fotoaparátu, a poté se Pi restartuje, aby se změna nastavení projevila.
 
-1. Počkejte, až se Raspberry Pi restartuje, a znovu spusťte VS Code.
+1. Počkejte, až se Pi restartuje, a znovu spusťte VS Code.
 
-### Úkol - naprogramujte kameru
+### Úkol – naprogramujte fotoaparát
 
 Naprogramujte zařízení.
 
-1. V terminálu vytvořte novou složku v domovském adresáři uživatele `pi` s názvem `fruit-quality-detector`. V této složce vytvořte soubor s názvem `app.py`.
+1. V terminálu vytvořte novou složku v `pi` domovském adresáři uživatele s názvem `fruit-quality-detector`. V této složce vytvořte soubor s názvem `app.py`.
 
 1. Otevřete tuto složku ve VS Code.
 
-1. Pro práci s kamerou použijte Python knihovnu PiCamera. Nainstalujte balíček Pip pro tuto knihovnu následujícím příkazem:
+1. K práci s fotoaparátem můžete použít knihovnu PiCamera pro Python. Nainstalujte její balíček Pip pomocí následujícího příkazu:
 
     ```sh
     pip3 install picamera
     ```
 
-1. Přidejte následující kód do souboru `app.py`:
+1. Přidejte do svého souboru `app.py` následující kód:
 
     ```python
     import io
@@ -85,9 +85,9 @@ Naprogramujte zařízení.
     from picamera import PiCamera
     ```
 
-    Tento kód importuje potřebné knihovny, včetně knihovny `PiCamera`.
+    Tento kód importuje některé potřebné knihovny, včetně `PiCamera` knihovny.
 
-1. Pod tento kód přidejte následující kód pro inicializaci kamery:
+1. Níže přidejte následující kód, který inicializuje fotoaparát:
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Naprogramujte zařízení.
     time.sleep(2)
     ```
 
-    Tento kód vytvoří objekt PiCamera a nastaví rozlišení na 640x480. I když jsou podporována vyšší rozlišení (až 3280x2464), klasifikátor obrázků pracuje s mnohem menšími obrázky (227x227), takže není potřeba zachytávat a odesílat větší obrázky.
+    Tento kód vytvoří objekt PiCamera a nastaví rozlišení na 640x480. Podporována jsou sice i vyšší rozlišení (až do 3280x2464), ale klasifikátor obrázků pracuje s mnohem menšími obrázky (227x227) není tedy třeba pořizovat a odesílat větší obrázky.
 
-    Řádek `camera.rotation = 0` nastavuje rotaci obrázku. Plochý kabel vychází ze spodní části kamery, ale pokud je vaše kamera otočena, aby lépe mířila na objekt, který chcete klasifikovat, můžete tento řádek změnit na počet stupňů rotace.
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![Kamera zavěšená nad plechovkou nápoje](../../../../../translated_images/cs/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/cs/pi-camera-upside-down.5376961ba3145988.webp)
 
-    Například pokud zavěsíte plochý kabel nad něco tak, že je nahoře kamery, nastavte rotaci na 180:
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    Kamera potřebuje několik sekund na spuštění, proto je zde řádek `time.sleep(2)`.
+    Spuštění fotoaparátu trvá několik sekund, proto `time.sleep(2)`
 
-1. Pod tento kód přidejte následující kód pro zachycení obrázku jako binárních dat:
+1. Níže přidejte následující kód, který pořídí snímek jako binární data:
 
     ```python
     image = io.BytesIO()
@@ -119,28 +119,30 @@ Naprogramujte zařízení.
     image.seek(0)
     ```
 
-    Tento kód vytvoří objekt `BytesIO` pro uložení binárních dat. Obrázek je přečten z kamery jako soubor JPEG a uložen do tohoto objektu. Objekt má ukazatel pozice, který určuje, kde se v datech nachází, takže řádek `image.seek(0)` posune tento ukazatel zpět na začátek, aby bylo možné později přečíst všechna data.
+    Tento kód vytvoří objekt `BytesIO` pro ukládání binárních dat. Snímek se z fotoaparátu načte jako soubor JPEG a uloží do tohoto objektu. Objekt obsahuje ukazatel pozice, který určuje, kde se v datech nachází, aby bylo možné v případě potřeby zapisovat další data na konec. Proto `image.seek(0)` řádek přesune tuto pozici zpět na začátek, aby bylo možné později načíst všechna data.
 
-1. Pod tento kód přidejte následující kód pro uložení obrázku do souboru:
+1. Níže přidejte následující kód, který uloží snímek do souboru:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Tento kód otevře soubor s názvem `image.jpg` pro zápis, poté přečte všechna data z objektu `BytesIO` a zapíše je do souboru.
+    Tento kód otevře soubor s názvem `image.jpg` pro zápis, poté načte všechna data z objektu `BytesIO` a zapíše je do souboru.
 
-    > 💁 Obrázek můžete zachytit přímo do souboru místo objektu `BytesIO` předáním názvu souboru volání `camera.capture`. Důvodem použití objektu `BytesIO` je, že později v této lekci můžete obrázek odeslat do svého klasifikátoru obrázků.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Namiřte kameru na něco a spusťte tento kód.
+1. Namiřte fotoaparát na nějaký předmět a spusťte tento kód.
 
-1. Obrázek bude zachycen a uložen jako `image.jpg` v aktuální složce. Tento soubor uvidíte v průzkumníku VS Code. Vyberte soubor pro zobrazení obrázku. Pokud je potřeba rotace, upravte řádek `camera.rotation = 0` podle potřeby a pořiďte další snímek.
+1. Pořídí se snímek a uloží se jako `image.jpg` v aktuální složce. Tento soubor uvidíte v průzkumníku VS Code. Kliknutím na soubor zobrazíte snímek. Pokud je třeba jej otočit, podle potřeby upravte `camera.rotation = 0` řádek a pořiďte další snímek.
 
-> 💁 Tento kód najdete ve složce [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi).
+> 💁 Tento kód najdete ve složce [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) .
 
-😀 Programování kamery bylo úspěšné!
+😀 Program pro fotoaparát funguje!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

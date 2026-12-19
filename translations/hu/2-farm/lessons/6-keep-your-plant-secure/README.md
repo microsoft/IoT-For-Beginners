@@ -1,178 +1,188 @@
-# Tartsd biztonságban a növényedet
+# Gondoskodj a növényeid biztonságáról
 
-![A lecke vázlatos áttekintése](../../../../../translated_images/hu/lesson-10.829c86b80b9403bb.webp)
+![Az lecke áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-10.829c86b80b9403bb.webp)
 
-> Vázlatrajz: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Sketchnote készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-## Előadás előtti kvíz
+## Lecke előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Lecke előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Bevezetés
 
-Az utóbbi leckékben létrehoztál egy talajfigyelő IoT eszközt, és csatlakoztattad a felhőhöz. De mi történik, ha egy rivális gazda által felbérelt hackerek átveszik az irányítást az IoT eszközeid felett? Mi van, ha hamis magas talajnedvesség-értékeket küldenek, így a növényeid sosem kapnak vizet, vagy folyamatosan működtetik az öntözőrendszert, ami túlöntözéssel elpusztítja a növényeidet, és jelentős vízköltségeket okoz?
+Az elmúlt néhány leckében létrehoztál egy talajfigyelő IoT-eszközt, és csatlakoztattad a felhőhöz. De mi történne, ha egy rivális gazdának dolgozó hackerek átvennék az irányítást az IoT-eszközeid felett? Mi lenne, ha magas talajnedvesség-értékeket küldenének, hogy a növényeid soha ne kapjanak vizet, vagy bekapcsolnák az öntözőrendszeredet, amely így folyamatosan működne, megölné a növényeidet a túlöntözés miatt, és egy kisebb vagyonba kerülne a víz?
 
-Ebben a leckében megtanulod, hogyan biztosítsd az IoT eszközeidet. Mivel ez az utolsó lecke ebben a projektben, megtanulod azt is, hogyan tisztítsd meg a felhőalapú erőforrásaidat, csökkentve a potenciális költségeket.
+Ebben a leckében megtanulod, hogyan biztosíthatod az IoT-eszközök biztonságát. Mivel ez a projekt utolsó leckéje, azt is megtanulod, hogyan takaríthatod el a felhő-erőforrásaidat, ezzel csökkentve a lehetséges költségeket.
 
-Ebben a leckében az alábbiakat fogjuk áttekinteni:
+Ebben a leckében a következőket vesszük át:
 
-* [Miért van szükség az IoT eszközök biztonságára?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Kriptográfia](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [IoT eszközök biztonságának megteremtése](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [X.509 tanúsítvány létrehozása és használata](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Miért kell biztosítani az IoT-eszközök biztonságát?](#why-do-you-need-to-secure-iot-devices)
+* [Kriptográfia](#cryptography)
+* [Biztosítsd az IoT-eszközeid védelmét](#secure-your-iot-devices)
+* [X.509-tanúsítvány létrehozása és használata](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Ez az utolsó lecke ebben a projektben, ezért a lecke és a feladat elvégzése után ne felejtsd el megtisztítani a felhőszolgáltatásaidat. A szolgáltatásokra szükséged lesz a feladat befejezéséhez, ezért győződj meg róla, hogy először azt teljesíted.
+> 🗑 Ez a projekt utolsó leckéje, ezért a lecke és a feladat befejezése után ne felejtsd el eltávolítani a felhőszolgáltatásaidat. A feladat elvégzéséhez szükséged lesz a szolgáltatásokra, ezért először azt végezd el.
 >
-> Ha szükséges, nézd meg [a projekt tisztítási útmutatóját](../../../clean-up.md) az utasításokért.
+> Szükség esetén tekintsd meg [a projekt eltávolításáról szóló útmutatót](../../../clean-up.md) az erre vonatkozó utasításokért.
 
-## Miért van szükség az IoT eszközök biztonságára?
+## Miért kell biztosítani az IoT-eszközök biztonságát?
 
-Az IoT biztonság azt jelenti, hogy csak a várt eszközök csatlakozhatnak a felhőalapú IoT szolgáltatásodhoz, és küldhetnek telemetriát, valamint csak a felhőszolgáltatásod küldhet parancsokat az eszközeidnek. Az IoT adatok személyesek is lehetnek, például orvosi vagy intim adatok, ezért az egész alkalmazásnak figyelembe kell vennie a biztonságot, hogy megakadályozza az adatok kiszivárgását.
+Az IoT biztonságának része annak biztosítása, hogy csak az elvárt eszközök csatlakozhassanak a felhőbeli IoT-szolgáltatásodhoz és küldhessenek neki telemetriai adatokat, valamint hogy csak a felhőszolgáltatásod küldhessen parancsokat az eszközeidnek. Az IoT-adatok személyesek is lehetnek, például orvosi vagy intim adatok, ezért az adatszivárgás megakadályozása érdekében a teljes alkalmazásod biztonságát figyelembe kell venned.
 
-Ha az IoT alkalmazásod nem biztonságos, számos kockázatot rejt magában:
+Ha az IoT-alkalmazásod nem biztonságos, számos kockázatnak teszed ki magad:
 
-* Egy hamis eszköz helytelen adatokat küldhet, ami miatt az alkalmazásod helytelenül reagál. Például folyamatosan magas talajnedvesség-értékeket küldhet, így az öntözőrendszer sosem kapcsol be, és a növényeid kiszáradnak.
-* Jogosulatlan felhasználók hozzáférhetnek az IoT eszközök adataihoz, beleértve személyes vagy üzleti szempontból kritikus adatokat.
-* Hackerek parancsokat küldhetnek, hogy az eszközt olyan módon irányítsák, ami kárt okozhat az eszközben vagy a kapcsolódó hardverben.
-* Az IoT eszközhöz csatlakozva a hackerek további hálózatokhoz férhetnek hozzá, hogy privát rendszerekhez jussanak.
-* Rosszindulatú felhasználók hozzáférhetnek személyes adatokhoz, és zsarolásra használhatják azokat.
+* Egy hamis eszköz hibás adatokat küldhet, aminek következtében az alkalmazásod helytelenül reagálhat. Például folyamatosan magas talajnedvesség-értékeket küldhet, így az öntözőrendszered soha nem kapcsol be, és a növényeid vízhiány miatt elpusztulnak
+* Illetéktelen felhasználók hozzáférhetnek az IoT-eszközök adataihoz, beleértve a személyes vagy üzletileg kritikus adatokat is
+* A hackerek olyan parancsokat küldhetnek, amelyekkel úgy irányíthatnak egy eszközt, hogy az kárt tegyen magában vagy a csatlakoztatott hardverben
+* Az IoT-eszközhöz csatlakozva a hackerek további hálózatokhoz férhetnek hozzá, és így privát rendszereket érhetnek el
+* A rosszindulatú felhasználók személyes adatokhoz férhetnek hozzá, és zsarolásra használhatják fel azokat
 
-Ezek valós életbeli forgatókönyvek, és gyakran előfordulnak. Néhány példát már korábbi leckékben bemutattunk, de itt van néhány további:
+Ezek valós helyzetek, és folyamatosan előfordulnak. Néhány példát már említettünk a korábbi leckékben, de itt van még néhány:
 
-* 2018-ban hackerek egy halak tartályának termosztátján keresztül, amely nyitott WiFi hozzáférési pontot használt, hozzáfértek egy kaszinó hálózatához, hogy adatokat lopjanak. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* 2016-ban a Mirai Botnet szolgáltatásmegtagadási támadást indított a Dyn ellen, amely egy internetes szolgáltató, és ezzel nagy részeit bénította meg az internetnek. Ez a botnet DVR-eket és kamerákat használt, amelyek alapértelmezett felhasználóneveket és jelszavakat használtak, és innen indította a támadást. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* A Spiral Toys nyilvánosan elérhetővé tette a CloudPets kapcsolt játékok felhasználóinak adatbázisát az interneten. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* A Strava megjelölte a futókat, akiket elhaladtál, és megmutatta az útvonalaikat, lehetővé téve idegenek számára, hogy gyakorlatilag lássák, hol laksz. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* 2018-ban hackerek egy akváriumi termosztátor nyitott Wi-Fi-hozzáférési pontját használva jutottak be egy kaszinó hálózatába, hogy adatokat lopjanak. [The Hacker News – Hackerek egy internetre csatlakoztatott akváriumi hőmérőn keresztül törtek be egy kaszinóba](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* 2016-ban a Mirai botnet szolgáltatásmegtagadási támadást indított a Dyn internet-szolgáltató ellen, és ezzel az internet jelentős részét leállította. A botnet kártevő segítségével csatlakozott olyan IoT-eszközökhöz, például DVR-ekhez és kamerákhoz, amelyek alapértelmezett felhasználóneveket és jelszavakat használtak, majd ezekről indította a támadást. [The Guardian – Szakértők szerint a DDoS-támadás, amely megbénította az internetet, a maga nemében a történelem legnagyobbika volt](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* A Spiral Toys nyilvánosan elérhetővé tett az interneten egy adatbázist a CloudPets hálózatra csatlakoztatott játékainak felhasználóiról. [Troy Hunt – Kiszivárogtak és váltságdíjért követelték a csatlakoztatott CloudPets plüssmackók adatait, köztük a gyerekek hangüzeneteit](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* A Strava megjelölte azokat a futókat, akik mellett elfutottál, és megjelenítette az útvonalaikat, így az idegenek gyakorlatilag láthatták, hol laksz. [Kim Komndo – Egy fitneszalkalmazás akár egyenesen az otthonodhoz is vezethet egy idegent – módosítsd ezt a beállítást](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Kutatás: Keress további példákat IoT hackekre és IoT adatok megsértésére, különösen személyes tárgyakkal, mint például internethez kapcsolt fogkefék vagy mérlegek. Gondold át, milyen hatással lehetnek ezek a hackek az áldozatokra vagy ügyfelekre.
+✅ Járj utána: Keress további példákat IoT-eszközök feltörésére és IoT-adatok kiszivárgására, különösen olyan személyes tárgyak esetében, mint az internetre csatlakoztatott fogkefék vagy mérlegek. Gondold át, milyen hatással lehetnek ezek a támadások az áldozatokra vagy az ügyfelekre.
 
-> 💁 A biztonság hatalmas téma, és ez a lecke csak az alapokat érinti az eszközök felhőhöz való csatlakozásával kapcsolatban. Nem foglalkozunk olyan témákkal, mint az adatok változásának figyelése átvitel közben, eszközök közvetlen hackelése, vagy eszközkonfigurációk módosítása. Az IoT hackelés olyan fenyegetés, hogy olyan eszközöket fejlesztettek ki, mint az [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn). Ezek az eszközök hasonlóak a számítógépen található vírusirtó és biztonsági eszközökhöz, csak kifejezetten kis, alacsony teljesítményű IoT eszközökre tervezve.
+> 💁 A biztonság hatalmas téma, és ez a lecke csak az eszközök felhőhöz csatlakoztatásának néhány alapvető kérdését érinti. Nem foglalkozunk többek között az átvitel közbeni adatváltozások figyelésével, az eszközök közvetlen feltörésével és az eszközkonfigurációk módosításával. Az IoT-eszközök feltörése akkora fenyegetés, hogy olyan eszközöket fejlesztettek ki, mint a [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) Ezek az eszközök hasonlóak a számítógépeden használható vírusirtó és biztonsági eszközökhöz, csak kis teljesítményű, alacsony energiafogyasztású IoT-eszközökhöz készültek.
 
 ## Kriptográfia
 
-Amikor egy eszköz csatlakozik egy IoT szolgáltatáshoz, egy azonosítót használ, hogy azonosítsa magát. A probléma az, hogy ez az azonosító klónozható - egy hacker beállíthat egy rosszindulatú eszközt, amely ugyanazt az azonosítót használja, mint egy valódi eszköz, de hamis adatokat küld.
+Amikor egy eszköz csatlakozik egy IoT-szolgáltatáshoz, egy azonosítóval azonosítja magát. A probléma az, hogy ezt az azonosítót le lehet másolni – egy hacker beállíthat egy rosszindulatú eszközt, amely ugyanazt az azonosítót használja, mint egy valódi eszköz, de hamis adatokat küld.
 
-![Mind a valódi, mind a rosszindulatú eszköz ugyanazt az azonosítót használhatja telemetria küldésére](../../../../../translated_images/hu/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![A valódi és a rosszindulatú eszközök ugyanazt az azonosítót használhatják telemetriai adatok küldésére](../../../../../translated_images/hu/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-A megoldás az, hogy az elküldött adatokat egy kódolt formátumba alakítjuk, egy olyan érték segítségével, amelyet csak az eszköz és a felhő ismer. Ezt a folyamatot *titkosításnak* nevezzük, és az adat titkosításához használt értéket *titkosítási kulcsnak* hívjuk.
+Ezt úgy lehet megakadályozni, hogy az elküldött adatokat összekuszált formátumúvá alakítjuk egy olyan értékkel, amelyet csak az eszköz és a felhő ismer. Ezt a folyamatot úgy nevezik, hogy *titkosítás*, az adat titkosításához használt értéket pedig így nevezik: *titkosítási kulcs*.
 
-![Ha titkosítást használunk, akkor csak a titkosított üzeneteket fogadják el, a többit elutasítják](../../../../../translated_images/hu/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Titkosítás használatakor csak a titkosított üzeneteket fogadják el, a többit elutasítják](../../../../../translated_images/hu/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-A felhőszolgáltatás ezután visszaalakítja az adatokat olvasható formátumba, egy *dekódolási kulcs* segítségével. Ha a titkosított üzenetet nem lehet dekódolni a kulccsal, az eszközt feltörték, és az üzenetet elutasítják.
+A felhőszolgáltatás ezután vissza tudja alakítani az adatokat olvasható formátumúvá egy úgynevezett folyamat segítségével: *visszafejtés*, ehhez vagy ugyanazt a titkosítási kulcsot használja, vagy egy *visszafejtési kulcsot*. Ha az üzenetet nem lehet visszafejteni a kulccsal, akkor feltörték az eszközt, és az üzenetet elutasítják.
 
-A titkosítás és dekódolás technikáját *kriptográfiának* nevezzük.
+A titkosítás és a visszafejtés módszerét így nevezik: *kriptográfia*.
 
 ### Korai kriptográfia
 
-A legkorábbi kriptográfiai módszerek helyettesítési kódok voltak, amelyek 3500 évre nyúlnak vissza. A helyettesítési kódok egy betűt helyettesítenek egy másikkal. Például a [Caesar-kód](https://wikipedia.org/wiki/Caesar_cipher) az ábécét egy meghatározott mennyiséggel eltolja, és csak az üzenet küldője és a címzett tudja, hány betűt kell eltolni.
+A kriptográfia legkorábbi formái a helyettesítéses titkosítások voltak, amelyek 3500 évvel ezelőttre nyúlnak vissza. A helyettesítéses titkosítás során egy betűt egy másikkal helyettesítenek. Például a [Caesar-rejtjel](https://wikipedia.org/wiki/Caesar_cipher) az ábécé meghatározott mértékű eltolásával működik; a titkosított üzenet feladója és címzettje tudja csak, hány betűvel kell eltolni az ábécét.
 
-A [Vigenère-kód](https://wikipedia.org/wiki/Vigenère_cipher) továbbfejlesztette ezt, szavakat használva a szöveg titkosítására, így az eredeti szöveg minden betűjét más mennyiséggel tolta el, nem mindig ugyanazzal a számmal.
+A [Vigenère-rejtjel](https://wikipedia.org/wiki/Vigenère_cipher) ezt továbbfejlesztve szavakkal titkosítja a szöveget, így az eredeti szöveg minden betűje más mértékben tolódik el, nem pedig mindig ugyanannyi betűvel.
 
-A kriptográfiát széles körben használták különböző célokra, például egy fazekas máz receptjének védelmére az ókori Mezopotámiában, titkos szerelmes levelek írására Indiában, vagy ókori egyiptomi mágikus varázslatok titokban tartására.
+A kriptográfiát sokféle célra használták: például a fazekasmáz receptjének védelmére az ókori Mezopotámiában, titkos szerelmes üzenetek írására Indiában, vagy az ókori egyiptomi varázsigék titokban tartására.
 
 ### Modern kriptográfia
 
-A modern kriptográfia sokkal fejlettebb, és nehezebb feltörni, mint a korai módszereket. A modern kriptográfia bonyolult matematikát használ az adatok titkosítására, amely túl sok lehetséges kulcsot tartalmaz ahhoz, hogy erőszakos támadásokkal feltörhető legyen.
+A modern kriptográfia sokkal fejlettebb, ezért nehezebb feltörni, mint a korai módszereket. Bonyolult matematikai módszerekkel titkosítja az adatokat, és annyi lehetséges kulcsot használ, hogy a nyers erővel végrehajtott támadások kivitelezhetetlenné válnak.
 
-A kriptográfiát számos módon használják biztonságos kommunikációhoz. Ha ezt az oldalt a GitHubon olvasod, észreveheted, hogy a weboldal címe *HTTPS*-sel kezdődik, ami azt jelenti, hogy a böngésződ és a GitHub webszerverei közötti kommunikáció titkosított. Ha valaki képes lenne olvasni az internetes forgalmat a böngésződ és a GitHub között, nem tudná elolvasni az adatokat, mivel azok titkosítva vannak. A számítógéped akár az összes adatot is titkosíthatja a merevlemezeden, így ha valaki ellopja, nem tudja elolvasni az adataidat a jelszavad nélkül.
+A kriptográfiát sokféleképpen alkalmazzák a biztonságos kommunikáció érdekében. Ha ezt az oldalt a GitHubon olvasod, észreveheted, hogy a webhely címe így kezdődik: *HTTPS*, ez azt jelenti, hogy titkosított a kommunikáció a böngésződ és a GitHub webszerverei között. Ha valaki képes lenne elolvasni a böngésződ és a GitHub között áramló internetes forgalmat, akkor sem tudná elolvasni az adatokat, mert azok titkosítva vannak. Lehet, hogy a számítógéped még a merevlemezen lévő összes adatot is titkosítja, így ha valaki ellopja, jelszó nélkül nem tudja elolvasni az adataidat.
 
-> 🎓 A HTTPS jelentése HyperText Transfer Protocol **Secure**
+> 🎓 A HTTPS a HyperText Transfer Protocol **Secure**
 
-Sajnos nem minden biztonságos. Néhány eszköz nem rendelkezik biztonsággal, mások könnyen feltörhető kulcsokat használnak, vagy néha az összes azonos típusú eszköz ugyanazt a kulcsot használja. Voltak olyan esetek, amikor nagyon személyes IoT eszközök mind ugyanazt a jelszót használták a WiFi vagy Bluetooth kapcsolathoz. Ha csatlakozhatsz a saját eszközödhöz, csatlakozhatsz másokéhoz is. Miután csatlakoztál, hozzáférhetsz nagyon privát adatokhoz, vagy irányíthatod az eszközüket.
+Sajnos nem minden biztonságos. Egyes eszközök egyáltalán nem rendelkeznek védelemmel, másokat könnyen feltörhető kulcsokkal védenek, és előfordul, hogy az azonos típusú eszközök mind ugyanazt a kulcsot használják. Beszámoltak olyan, kifejezetten személyes IoT-eszközökről, amelyekhez mind ugyanazzal a jelszóval lehet csatlakozni Wi-Fi-n vagy Bluetoothon keresztül. Ha a saját eszközödhöz csatlakozni tudsz, akkor más eszközéhez is csatlakozhatsz. A csatlakozás után hozzáférhetsz bizalmas adatokhoz, vagy átveheted az irányítást valaki más eszköze felett.
 
-> 💁 A modern kriptográfia bonyolultsága és az állítások ellenére, hogy a titkosítás feltörése milliárd éveket vehet igénybe, a kvantumszámítógépek megjelenése lehetővé tette, hogy az összes ismert titkosítást nagyon rövid idő alatt feltörjék!
+> 💁 A modern kriptográfia összetettsége és az az állítás ellenére, hogy a titkosítás feltörése akár több milliárd évig is tarthat, a kvantumszámítógépek térnyerése felvetette annak lehetőségét, hogy az összes ismert titkosítási módszert nagyon rövid idő alatt feltörjék!
 
 ### Szimmetrikus és aszimmetrikus kulcsok
 
-A titkosításnak két típusa van - szimmetrikus és aszimmetrikus.
+A titkosításnak két típusa van: szimmetrikus és aszimmetrikus.
 
-**Szimmetrikus** titkosítás ugyanazt a kulcsot használja az adatok titkosítására és dekódolására. Mind a küldőnek, mind a fogadónak ismernie kell ugyanazt a kulcsot. Ez a legkevésbé biztonságos típus, mivel a kulcsot valahogy meg kell osztani. Ahhoz, hogy a küldő titkosított üzenetet küldjön a címzettnek, először el kell küldenie a címzettnek a kulcsot.
+**Szimmetrikus** titkosítás esetén ugyanazt a kulcsot használják az adatok titkosítására és visszafejtésére. A feladónak és a címzettnek is ismernie kell ugyanazt a kulcsot. Ez a legkevésbé biztonságos típus, mert a kulcsot valahogyan meg kell osztani. Ahhoz, hogy a feladó titkosított üzenetet küldjön a címzettnek, előfordulhat, hogy előbb el kell küldenie neki a kulcsot.
 
-![A szimmetrikus kulcs titkosítás ugyanazt a kulcsot használja az üzenet titkosítására és dekódolására](../../../../../translated_images/hu/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![A szimmetrikus kulcsú titkosítás ugyanazt a kulcsot használja az üzenet titkosítására és visszafejtésére](../../../../../translated_images/hu/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Ha a kulcsot ellopják az átvitel során, vagy a küldőt vagy a címzettet feltörik, és megtalálják a kulcsot, a titkosítás feltörhető.
+Ha a kulcsot az átvitel során ellopják, vagy feltörik a feladót vagy a címzettet, és megtalálják a kulcsot, akkor a titkosítás feltörhető.
 
-![A szimmetrikus kulcs titkosítás csak akkor biztonságos, ha a hacker nem szerzi meg a kulcsot - ha igen, elfoghatja és dekódolhatja az üzenetet](../../../../../translated_images/hu/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![A szimmetrikus kulcsú titkosítás csak akkor biztonságos, ha a hacker nem jut hozzá a kulcshoz – ellenkező esetben elfoghatja és visszafejtheti az üzenetet](../../../../../translated_images/hu/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Aszimmetrikus** titkosítás 2 kulcsot használ - egy titkosítási kulcsot és egy dekódolási kulcsot, amelyeket nyilvános/privát kulcspárnak nevezünk. A nyilvános kulcsot az üzenet titkosítására használják, de nem lehet vele dekódolni, a privát kulcsot az üzenet dekódolására használják, de nem lehet vele titkosítani.
+**Aszimmetrikus** titkosítás esetén két kulcsot használnak: egy titkosítási és egy visszafejtési kulcsot, amelyeket úgynevezett nyilvános//privát kulcspárként emlegetnek. Az üzenet titkosítására a nyilvános kulcs szolgál, de visszafejteni nem lehet vele; a privát kulccsal visszafejthető az üzenet, titkosítani viszont nem lehet vele.
 
-![Az aszimmetrikus titkosítás különböző kulcsot használ az üzenet titkosítására és dekódolására. A titkosítási kulcsot elküldik az üzenetküldőknek, hogy titkosítsák az üzenetet, mielőtt elküldik a címzettnek, aki birtokolja a kulcsokat](../../../../../translated_images/hu/send-message-asymmetric.7abe327c62615b8c.webp)
+![Az aszimmetrikus titkosítás különböző kulcsot használ az adatok titkosítására és visszafejtésére. A titkosítási kulcsot elküldik az üzenetek feladóinak, akik így titkosíthatják az üzenetet, mielőtt elküldik annak a címzettnek, akinél a kulcsok vannak](../../../../../translated_images/hu/send-message-asymmetric.7abe327c62615b8c.webp)
 
-A címzett megosztja a nyilvános kulcsát, és a küldő ezt használja az üzenet titkosítására. Miután az üzenetet elküldték, a címzett a privát kulcsával dekódolja azt. Az aszimmetrikus titkosítás biztonságosabb, mivel a privát kulcsot a címzett titokban tartja, és sosem osztja meg. Bárki megkaphatja a nyilvános kulcsot, mivel az csak üzenetek titkosítására használható.
+A címzett megosztja a nyilvános kulcsát, a feladó pedig ezt használja az üzenet titkosítására. Az üzenet elküldése után a címzett a privát kulcsával fejti vissza. Az aszimmetrikus titkosítás biztonságosabb, mert a címzett titokban tartja a privát kulcsot, és soha nem osztja meg. A nyilvános kulcsot bárki megkaphatja, mivel csak üzenetek titkosítására használható.
 
-A szimmetrikus titkosítás gyorsabb, mint az aszimmetrikus, az aszimmetrikus viszont biztonságosabb. Néhány rendszer mindkettőt használja - az aszimmetrikus titkosítást használja a szimmetrikus kulcs titkosítására és megosztására, majd a szimmetrikus kulcsot használja az összes adat titkosítására. Ez biztonságosabbá teszi a szimmetrikus kulcs megosztását a küldő és a címzett között, és gyorsabbá az adatok titkosítását és dekódolását.
+A szimmetrikus titkosítás gyorsabb az aszimmetrikusnál, az aszimmetrikus viszont biztonságosabb. Egyes rendszerek mindkettőt használják: az aszimmetrikus titkosítással titkosítják és osztják meg a szimmetrikus kulcsot, majd a szimmetrikus kulccsal titkosítják az összes adatot. Így biztonságosabban osztható meg a szimmetrikus kulcs a feladó és a címzett között, az adatok titkosítása és visszafejtése pedig gyorsabb.
 
-## IoT eszközök biztonságának megteremtése
+## Biztosítsd az IoT-eszközeid védelmét
 
-Az IoT eszközök szimmetrikus vagy aszimmetrikus titkosítással biztosíthatók. A szimmetrikus egyszerűbb, de kevésbé biztonságos.
+Az IoT-eszközök szimmetrikus vagy aszimmetrikus titkosítással biztosíthatók. A szimmetrikus titkosítás egyszerűbb, de kevésbé biztonságos.
 
 ### Szimmetrikus kulcsok
 
-Amikor beállítottad az IoT eszközödet, hogy kapcsolatba lépjen az IoT Hubbal, egy kapcsolati karakterláncot használtál. Egy példa kapcsolati karakterlánc:
+Amikor beállítottad az IoT-eszközödet az IoT Hubbal való kommunikációra, egy kapcsolati karakterláncot használtál. Íme egy példa kapcsolati karakterláncra:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Ez a kapcsolati karakterlánc három részből áll, amelyeket pontosvessző választ el, és minden rész egy kulcs és egy érték:
+Ez a kapcsolati karakterlánc három, pontosvesszővel elválasztott részből áll, és minden rész egy kulcsból és egy értékből tevődik össze:
 
 | Kulcs | Érték | Leírás |
 | --- | ----- | ----------- |
-| HostName | `soil-moisture-sensor.azure-devices.net` | Az IoT Hub URL-je |
+| HostName | `soil-moisture-sensor.azure-devices.net` | Az IoT Hub URL-címe |
 | DeviceId | `soil-moisture-sensor` | Az eszköz egyedi azonosítója |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Egy szimmetrikus kulcs, amelyet az eszköz és az IoT Hub ismer |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Az eszköz és az IoT Hub által ismert szimmetrikus kulcs |
 
-A kapcsolati karakterlánc utolsó része, a `SharedAccessKey`, az a szimmetrikus kulcs, amelyet az eszköz és az IoT Hub ismer. Ez a kulcs sosem kerül elküldésre az eszk
-💁 Az IoT eszközödnek pontos időre van szüksége a lejárati idő miatt, amit általában egy [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) szerverről olvas be. Ha az idő nem pontos, a kapcsolat sikertelen lesz.
-Miután a kapcsolat létrejött, az IoT Hub és az eszköz között küldött összes adat titkosítva lesz a megosztott hozzáférési kulccsal.
+A kapcsolati karakterlánc utolsó része, a `SharedAccessKey`, a szimmetrikus kulcs, amelyet az eszköz és az IoT Hub is ismer. Ezt a kulcsot soha nem küldik el az eszközről a felhőbe, illetve a felhőből az eszközre. Ehelyett az elküldött vagy fogadott adatok titkosítására használják.
 
-✅ Mit gondolsz, mi történik, ha több eszköz ugyanazt a kapcsolatkarakterláncot használja?
+✅ Kísérletezz: Szerinted mi történik, ha megváltoztatod a `SharedAccessKey` részt a kapcsolati karakterláncban, amikor csatlakoztatod az IoT-eszközödet? Próbáld ki.
 
-> 💁 Nem jó biztonsági gyakorlat a kulcsot a kódban tárolni. Ha egy hacker hozzáfér a forráskódodhoz, megszerezheti a kulcsot. Emellett nehezebb a kód kiadása is, mivel minden eszközhöz újra kellene fordítani a kódot egy frissített kulccsal. Jobb megoldás, ha ezt a kulcsot egy hardveres biztonsági modulból töltöd be – egy olyan chipből az IoT eszközön, amely titkosított értékeket tárol, és amelyeket a kódod el tud olvasni.
+Amikor az eszköz először próbál csatlakozni, egy megosztott hozzáférési aláírást küld (SAS) tokent, amely az IoT Hub URL-címéből, az aláírás lejáratának időpontját jelző időbélyegből (ez általában az aktuális időponttól számított 1 nap)és egy aláírásból áll. Ez az aláírás a kapcsolati karakterláncban szereplő megosztott hozzáférési kulccsal titkosított URL-címet és lejárati időt tartalmazza.
+
+Az IoT Hub a megosztott hozzáférési kulccsal visszafejti ezt az aláírást, és ha a visszafejtett érték megegyezik az URL-címmel és a lejárati idővel, engedélyezi az eszköz csatlakozását. Azt is ellenőrzi, hogy az aktuális időpont megelőzi-e a lejárati időt, így megakadályozza, hogy egy rosszindulatú eszköz megszerezze egy valódi eszköz SAS-tokenjét, és felhasználja azt.
+
+Ez elegáns módja annak, hogy ellenőrizzük, valóban a megfelelő eszköz küldte-e az adatokat. Ha ugyanazt az ismert adatot visszafejtett és titkosított formában is elküldjük, a szerver úgy ellenőrizheti az eszközt, hogy megnézi: a titkosított adat visszafejtésekor kapott eredmény megegyezik-e az elküldött visszafejtett változattal. Ha igen, akkor a feladó és a címzett ugyanazzal a szimmetrikus titkosítási kulccsal rendelkezik.
+
+> 💁 A lejárati idő miatt az IoT-eszközödnek ismernie kell a pontos időt, amelyet általában egy [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) szervertől kér le. Ha az idő nem pontos, a kapcsolat meghiúsul.
+
+A csatlakozás után az eszköz és az IoT Hub között mindkét irányban küldött összes adatot a megosztott hozzáférési kulccsal titkosítják.
+
+✅ Szerinted mi történik, ha több eszköz ugyanazt a kapcsolati karakterláncot használja?
+
+> 💁 Rossz biztonsági gyakorlat ezt a kulcsot a kódban tárolni. Ha egy hacker hozzáfér a forráskódodhoz, a kulcsodat is megszerezheti. A kód kiadása is nehezebb így, mivel minden eszközhöz újra kellene fordítanod a kódot a frissített kulccsal. Jobb, ha ezt a kulcsot egy hardveres biztonsági modulból töltöd be – ez egy IoT-eszközben lévő chip, amely titkosított értékeket tárol, és amelyeket a kódod be tud olvasni.
 >
-> Az IoT tanulása során gyakran egyszerűbb a kulcsot a kódban elhelyezni, ahogy azt egy korábbi leckében tetted, de biztosítanod kell, hogy ez a kulcs ne kerüljön nyilvános forráskód-kezelésbe.
+> Az IoT tanulásakor gyakran egyszerűbb a kulcsot a kódba tenni, ahogyan egy korábbi leckében tetted, de ügyelj arra, hogy ez a kulcs ne kerüljön be nyilvános forráskód-kezelő rendszerbe.
 
-Az eszközöknek 2 kulcsuk és 2 hozzájuk tartozó kapcsolatkarakterláncuk van. Ez lehetővé teszi a kulcsok forgatását – azaz az egyik kulcsról a másikra való váltást, ha az első kompromittálódik, és az első kulcs újragenerálását.
+Az eszközöknek 2 kulcsuk és 2 hozzájuk tartozó kapcsolati karakterláncuk van. Ez lehetővé teszi a kulcsok váltását – vagyis az egyik kulcsról a másikra való átállást, ha az első kompromittálódik, majd az első kulcs újragenerálását.
 
-### X.509 tanúsítványok
+### X.509-tanúsítványok
 
-Amikor nyilvános/magánkulcs párral végzett aszimmetrikus titkosítást használsz, a nyilvános kulcsodat el kell juttatnod bárkinek, aki adatot szeretne küldeni neked. A probléma az, hogy a kulcs címzettje hogyan lehet biztos abban, hogy az valóban a te nyilvános kulcsod, és nem valaki másé, aki téged próbál megjátszani? Ahelyett, hogy egy kulcsot adnál meg, megadhatod a nyilvános kulcsodat egy olyan tanúsítványban, amelyet egy megbízható harmadik fél, az úgynevezett X.509 tanúsítvány, hitelesített.
+Ha aszimmetrikus titkosítást használsz nyilvános/privát kulcspárral, meg kell adnod a nyilvános kulcsodat mindenkinek, aki adatot akar küldeni neked. A probléma az, hogy a címzett honnan tudhatja biztosan, hogy a kulcs valóban a te nyilvános kulcsod, és nem valaki másé, aki téged próbál megszemélyesíteni? Kulcs megadása helyett a nyilvános kulcsodat egy megbízható harmadik fél által ellenőrzött tanúsítványban is megadhatod; ezt X.509-tanúsítványnak nevezik.
 
-Az X.509 tanúsítványok digitális dokumentumok, amelyek tartalmazzák a nyilvános/magánkulcs pár nyilvános kulcs részét. Ezeket általában egy megbízható szervezet, az úgynevezett [tanúsítványkiadó hatóságok](https://wikipedia.org/wiki/Certificate_authority) (CA-k) bocsátják ki, és a CA digitálisan aláírja őket, hogy jelezze, a kulcs érvényes és tőled származik. A tanúsítványban és abban, hogy a nyilvános kulcs attól származik, akitől a tanúsítvány állítja, hogy származik, azért bízol, mert bízol a CA-ban, hasonlóan ahhoz, ahogy egy útlevélben vagy jogosítványban bízol, mert bízol az azt kiállító országban. A tanúsítványok pénzbe kerülnek, de lehetőség van „önaláírásra” is, azaz saját magad által aláírt tanúsítvány létrehozására tesztelési célokra.
+Az X.509-tanúsítványok olyan digitális dokumentumok, amelyek a nyilvános/privát kulcspár nyilvános kulcsát tartalmazzák. Ezeket általában a megbízható szervezetek egyikének állítják ki, amelyeket [hitelesítésszolgáltatóknak](https://wikipedia.org/wiki/Certificate_authority) (HSZ-eknek)nevezünk; a hitelesítésszolgáltató digitális aláírással jelzi, hogy a kulcs érvényes, és tőled származik. Megbízol a tanúsítványban, és abban, hogy a nyilvános kulcs attól származik, akit a tanúsítvány megjelöl, mert megbízol a hitelesítésszolgáltatóban – hasonlóan ahhoz, ahogyan az útlevélben vagy a jogosítványban is megbízol, mert megbízol az azt kiállító országban. A tanúsítványok pénzbe kerülnek, ezért saját magad is aláírhatod őket, vagyis tesztelési célból létrehozhatsz egy saját magad által aláírt tanúsítványt.
 
-> 💁 Soha ne használj önaláírt tanúsítványt egy éles kiadásban.
+> 💁 Éles kiadásban soha ne használj önaláírt tanúsítványt.
 
-Ezek a tanúsítványok számos mezőt tartalmaznak, például hogy kitől származik a nyilvános kulcs, a tanúsítványkiadó hatóság adatait, aki kiállította, meddig érvényes, és magát a nyilvános kulcsot. Mielőtt egy tanúsítványt használnál, jó gyakorlat ellenőrizni, hogy az eredeti CA írta-e alá.
+Ezek a tanúsítványok számos mezőt tartalmaznak, többek között azt, hogy kitől származik a nyilvános kulcs, a kiállító hitelesítésszolgáltató adatait, az érvényességi időt és magát a nyilvános kulcsot. A tanúsítvány használata előtt ajánlott ellenőrizni, hogy az eredeti hitelesítésszolgáltató írta-e alá.
 
-✅ A tanúsítvány mezőinek teljes listáját elolvashatod a [Microsoft Understanding X.509 Public Key Certificates oktatóanyagában](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields).
+✅ A tanúsítvány mezőinek teljes listáját elolvashatod a következőben: [A Microsoft útmutatója az X.509 nyilvános kulcsú tanúsítványok megértéséhez](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-X.509 tanúsítványok használatakor mind a küldőnek, mind a címzettnek megvan a saját nyilvános és magánkulcsa, valamint mindkettőjüknek van X.509 tanúsítványa, amely tartalmazza a nyilvános kulcsot. Ezután valamilyen módon kicserélik az X.509 tanúsítványaikat, egymás nyilvános kulcsait használva titkosítják az általuk küldött adatokat, és a saját magánkulcsukkal dekódolják a kapott adatokat.
+X.509-tanúsítványok használatakor a feladónak és a címzettnek is saját nyilvános és privát kulcsa van, valamint mindkettőjük rendelkezik a nyilvános kulcsot tartalmazó X.509-tanúsítvánnyal. Ezután valamilyen módon kicserélik az X.509-tanúsítványokat, egymás nyilvános kulcsát használják az általuk küldött adatok titkosítására, a saját privát kulcsukat pedig a kapott adatok visszafejtésére.
 
-![A nyilvános kulcs megosztása helyett megoszthatsz egy tanúsítványt. A tanúsítvány használója ellenőrizheti, hogy az tőled származik-e, a tanúsítványt aláíró tanúsítványkiadó hatóságnál.](../../../../../translated_images/hu/send-message-certificate.9cc576ac1e46b76e.webp)
+![Nyilvános kulcs megosztása helyett tanúsítványt is megoszthatsz. A tanúsítvány használója úgy ellenőrizheti, hogy az tőled származik, hogy egyeztet az azt aláíró hitelesítésszolgáltatóval.](../../../../../translated_images/hu/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Az X.509 tanúsítványok egyik nagy előnye, hogy megoszthatók az eszközök között. Létrehozhatsz egy tanúsítványt, feltöltheted az IoT Hubba, és ezt használhatod az összes eszközödhöz. Minden eszköznek csak a magánkulcsot kell ismernie, hogy dekódolhassa az IoT Hubtól kapott üzeneteket.
+Az X.509-tanúsítványok használatának egyik nagy előnye, hogy megoszthatók az eszközök között. Létrehozhatsz egy tanúsítványt, feltöltheted az IoT Hubba, és használhatod az összes eszközödhöz. Ezután minden eszköznek csak a privát kulcsot kell ismernie ahhoz, hogy visszafejtse az IoT Hubble-től kapott üzeneteket.
 
-Az eszköz által az IoT Hubnak küldött üzenetek titkosítására használt tanúsítványt a Microsoft bocsátja ki. Ez ugyanaz a tanúsítvány, amelyet számos Azure-szolgáltatás használ, és néha be van építve az SDK-kba.
+Az eszköz által az IoT Hubba küldött üzenetek titkosításához használt tanúsítványt a Microsoft teszi közzé. Sok Azure-szolgáltatás ugyanezt a tanúsítványt használja, és olykor az SDK-kba is be van építve.
 
-> 💁 Ne feledd, a nyilvános kulcs éppen az – nyilvános. Az Azure nyilvános kulcsa csak az Azure-nak küldött adatok titkosítására használható, nem azok dekódolására, így bárhol megosztható, beleértve a forráskódot is. Például megtekintheted a [Azure IoT C SDK forráskódjában](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Ne feledd, a nyilvános kulcs valóban nyilvános. Az Azure nyilvános kulcsa csak az Azure-ba küldött adatok titkosítására használható, visszafejtésre nem, ezért bárhol megosztható, akár a forráskódban is. Például itt láthatod: [Azure IoT C SDK forráskódja](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Az X.509 tanúsítványokkal kapcsolatban sok szakkifejezés létezik. Elolvashatod néhány gyakran előforduló kifejezés definícióját a [The layman’s guide to X.509 certificate jargon](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn) című cikkben.
+✅ Az X.509-tanúsítványokkal kapcsolatban sok a szakzsargon. Néhány kifejezés magyarázatát, amelyekkel találkozhatsz, itt olvashatod: [Közérthető útmutató az X.509-tanúsítványok szakzsargonjához](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## X.509 tanúsítvány létrehozása és használata
+## X.509-tanúsítvány létrehozása és használata
 
-Az X.509 tanúsítvány létrehozásának lépései:
+Az X.509-tanúsítvány létrehozásának lépései:
 
-1. Hozz létre egy nyilvános/magánkulcs párt. Az egyik legszélesebb körben használt algoritmus a nyilvános/magánkulcs pár létrehozására a [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem)) (RSA).
+1. Hozz létre egy nyilvános/privát kulcspárt. A nyilvános/privát kulcspár létrehozására használt egyik legelterjedtebb algoritmus neve [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Nyújtsd be a nyilvános kulcsot a kapcsolódó adatokkal aláírásra, akár egy CA által, akár önaláírással.
+1. Küldd el a nyilvános kulcsot a hozzá tartozó adatokkal együtt aláírásra egy hitelesítésszolgáltatónak, vagy írd alá saját magad.
 
-Az Azure CLI parancsokat biztosít új eszközazonosság létrehozására az IoT Hubban, valamint a nyilvános/magánkulcs pár automatikus generálására és egy önaláírt tanúsítvány létrehozására.
+Az Azure CLI parancsokkal új eszközidentitást hozhat létre az IoT Hubban, és automatikusan létrehozza a nyilvános/privát kulcspárt, valamint egy önaláírt tanúsítványt.
 
-> 💁 Ha részletesen szeretnéd látni a lépéseket az Azure CLI használata helyett, megtalálod a [Microsoft IoT Hub dokumentációjában az OpenSSL használatával történő önaláírt tanúsítványok létrehozásáról szóló oktatóanyagban](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn).
+> 💁 Ha részletesen szeretnéd látni a lépéseket az Azure CLI használata helyett, megtalálod őket a következőben: [Az OpenSSL használata önaláírt tanúsítványok létrehozásához – oktatóanyag a Microsoft IoT Hub dokumentációjában](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Feladat – eszközazonosság létrehozása X.509 tanúsítvánnyal
+### Feladat – eszközidentitás létrehozása X.509-tanúsítvánnyal
 
-1. Futtasd az alábbi parancsot egy új eszközazonosság regisztrálásához, amely automatikusan generálja a kulcsokat és a tanúsítványokat:
+1. Futtasd a következő parancsot az új eszközidentitás regisztrálásához; a kulcsok és tanúsítványok automatikusan létrejönnek:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -181,48 +191,50 @@ Az Azure CLI parancsokat biztosít új eszközazonosság létrehozására az IoT
                                       --hub-name <hub_name>
     ```
 
-    Cseréld ki a `<hub_name>` helyére az IoT Hub nevére, amelyet használsz.
+    Cseréld le a `<hub_name>` részt az IoT Hubodhoz használt névre.
 
-    Ez létrehoz egy `soil-moisture-sensor-x509` azonosítójú eszközt, hogy megkülönböztesd a korábbi leckében létrehozott eszközazonosságtól. Ez a parancs két fájlt is létrehoz az aktuális könyvtárban:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` – ez a fájl tartalmazza az eszköz magánkulcsát.
-    * `soil-moisture-sensor-x509-cert.pem` – ez az eszköz X.509 tanúsítványfájlja.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Tartsd ezeket a fájlokat biztonságban! A magánkulcs fájlt nem szabad nyilvános forráskód-kezelésbe feltölteni.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Feladat – az X.509 tanúsítvány használata az eszközkódodban
+### Feladat – az X.509-tanúsítvány használata az eszköz kódjában
 
-Dolgozd végig a megfelelő útmutatót, hogy az IoT eszközödet az X.509 tanúsítvány használatával csatlakoztasd a felhőhöz:
+Az X.509-tanúsítvánnyal történő felhőkapcsolódáshoz kövesd az eszközödre vonatkozó útmutatót:
 
-* [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Egylapkás számítógép - Raspberry Pi/Virtual IoT device](single-board-computer-x509.md)
+* [Arduino – Wio Terminal](wio-terminal-x509.md)
+* [Egylapkás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Kihívás
 
-Számos módja van az Azure-szolgáltatások, például az Erőforráscsoportok és az IoT Hubok létrehozásának, kezelésének és törlésének. Az egyik lehetőség az [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – egy webalapú felület, amely grafikus kezelőfelületet biztosít az Azure-szolgáltatások kezeléséhez.
+Az Azure-szolgáltatások, például az erőforráscsoportok és az IoT Hubok létrehozására, kezelésére és törlésére többféle módszer is létezik. Az egyik ilyen az [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – egy webalapú felület, amely grafikus felhasználói felületet biztosít az Azure-szolgáltatások kezeléséhez.
 
-Látogass el a [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) oldalra, és ismerkedj meg a portállal. Nézd meg, hogy tudsz-e létrehozni egy IoT Hubot a portálon keresztül, majd töröld azt.
+Nyisd meg a [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) oldalt, és fedezd fel a portált. Próbálj meg létrehozni egy IoT Hubot a portál használatával, majd töröld.
 
-**Tipp** – amikor a portálon keresztül hozol létre szolgáltatásokat, nem szükséges előre létrehozni egy Erőforráscsoportot, egyet létrehozhatsz a szolgáltatás létrehozásakor. Ügyelj arra, hogy töröld, amikor végeztél!
+**Tipp** – amikor szolgáltatásokat hozol létre a portálon, nem kell előre létrehoznod egy erőforráscsoportot, mert a szolgáltatás létrehozásakor is létrehozható. Ne felejtsd el törölni, amikor végeztél!!
 
-Rengeteg dokumentációt, oktatóanyagot és útmutatót találhatsz az Azure Portalról az [Azure Portal dokumentációjában](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Az Azure Portalról számos dokumentációt, oktatóanyagot és útmutatót találsz a következőben: [Azure Portal dokumentációja](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Utólagos kvíz
+## Lecke utáni kvíz
 
-[Utólagos kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Lecke utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
 ## Áttekintés és önálló tanulás
 
-* Olvass utána a kriptográfia történetének a [Kriptográfia története Wikipedia oldalon](https://wikipedia.org/wiki/History_of_cryptography).
-* Olvass utána az X.509 tanúsítványoknak az [X.509 Wikipedia oldalon](https://wikipedia.org/wiki/X.509).
+* Olvass a kriptográfia történetéről a [kriptográfia történetéről szóló Wikipédia-oldalon](https://wikipedia.org/wiki/History_of_cryptography).
+* Olvass az X.509-tanúsítványokról az [X.509-ről szóló Wikipédia-oldalon](https://wikipedia.org/wiki/X.509).
 
 ## Feladat
 
-[Építs egy új IoT eszközt](assignment.md)
+[Építs egy új IoT-eszközt](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

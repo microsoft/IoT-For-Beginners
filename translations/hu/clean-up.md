@@ -1,46 +1,48 @@
-# Tisztítsd meg a projektedet
+# A projekt tisztítása
 
-Miután befejeztél egy projektet, érdemes törölni a felhőalapú erőforrásokat.
+Miután befejezett egy projektet, érdemes törölni a felhőbeli erőforrásait.
 
-Az egyes projektek leckéiben valószínűleg létrehoztál néhányat az alábbiak közül:
+Az egyes projektek leckéi során létrehozhatta az alábbiak valamelyikét:
 
-* Egy erőforráscsoportot
-* Egy IoT Hubot
-* IoT eszközregisztrációkat
-* Egy tárfiókot
-* Egy Functions Appot
-* Egy Azure Maps fiókot
-* Egy egyedi látás projektet
-* Egy Azure Container Registryt
-* Egy kognitív szolgáltatások erőforrást
+* Egy erőforráscsoport
+* Egy IoT Hub
+* IoT-eszközök regisztrációi
+* Egy Storage-fiók
+* Egy Functions-alkalmazás
+* Egy Azure Maps-fiók
+* Egy Custom Vision-projekt
+* Egy Azure Container Registry
+* Egy Cognitive Services-erőforrás
 
-Ezek közül a legtöbb erőforrás nem jár költséggel – vagy teljesen ingyenesek, vagy az ingyenes szintet használod. Azoknál a szolgáltatásoknál, amelyek fizetős szintet igényelnek, valószínűleg olyan szinten használtad őket, amely az ingyenes keretbe tartozik, vagy csak néhány centbe kerül.
+Ezen erőforrások többsége nem jár költséggel – vagy teljesen ingyenes, vagy az ingyenes csomagot használja. A fizetős csomagot igénylő szolgáltatásokat az ingyenes keretbe tartozó mértékben használta, vagy csak néhány centbe kerülnek.
 
-Még a viszonylag alacsony költségek mellett is érdemes törölni ezeket az erőforrásokat, amikor végeztél. Például csak egy IoT Hubot használhatsz az ingyenes szinten, így ha egy másikat szeretnél létrehozni, fizetős szintet kell használnod.
+A viszonylag alacsony költségek ellenére érdemes törölni ezeket az erőforrásokat, amikor már nincs rájuk szüksége. Például az ingyenes csomaggal csak egy IoT Hubot használhat, ezért ha egy másikat szeretne létrehozni, fizetős csomagot kell igénybe vennie.
 
-Minden szolgáltatásodat erőforráscsoportokban hoztad létre, ami megkönnyíti a kezelést. Törölheted az erőforráscsoportot, és az abban lévő összes szolgáltatás vele együtt törlődik.
+Minden szolgáltatása erőforráscsoportokban jött létre, ami megkönnyíti a kezelésüket. Törölheti az erőforráscsoportot, és vele együtt az abban található összes szolgáltatást is.
 
-Az erőforráscsoport törléséhez futtasd az alábbi parancsot a terminálodban vagy parancssorodban:
+Az erőforráscsoport törléséhez futtassa a következő parancsot a terminálban vagy a parancssorban:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Cseréld ki `<resource-group-name>`-t az általad érintett erőforráscsoport nevére.
+Cserélje le `<resource-group-name>` az Ön által törölni kívánt erőforráscsoport nevére.
 
-Egy megerősítés fog megjelenni:
+Egy megerősítést kérő üzenet jelenik meg:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Írd be, hogy `y`, hogy megerősítsd és töröld az erőforráscsoportot.
+Írja be `y` a megerősítéshez és az erőforráscsoport törléséhez.
 
-Eltarthat egy ideig, amíg az összes szolgáltatás törlődik.
+Az összes szolgáltatás törlése eltarthat egy ideig.
 
-> 💁 További információt az erőforráscsoportok törléséről az [Azure Resource Manager erőforráscsoport és erőforrás törlés dokumentációjában találhatsz a Microsoft Docs oldalán](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli).
+> 💁 További információt az erőforráscsoportok törléséről az alábbi dokumentációban talál: [Az Azure Resource Manager erőforráscsoportjainak és erőforrásainak törléséről szóló dokumentáció a Microsoft Docs webhelyén](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

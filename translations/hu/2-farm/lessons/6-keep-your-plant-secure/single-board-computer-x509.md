@@ -1,62 +1,64 @@
-# Használja az X.509 tanúsítványt az eszközkódjában - Virtuális IoT Hardver és Raspberry Pi
+# Az X.509-tanúsítvány használata az eszköz kódjában – virtuális IoT-hardver és Raspberry Pi
 
-Ebben a leckében csatlakoztatni fogja virtuális IoT eszközét vagy Raspberry Pi-jét az IoT Hubhoz egy X.509 tanúsítvány segítségével.
+A lecke ezen részében az X.509-tanúsítvány használatával csatlakoztatod a virtuális IoT-eszközödet vagy a Raspberry Pi-t az IoT Hubhoz.
 
-## Csatlakoztassa eszközét az IoT Hubhoz
+## Eszköz csatlakoztatása az IoT Hubhoz
 
-A következő lépés az, hogy eszközét X.509 tanúsítványokkal csatlakoztassa az IoT Hubhoz.
+A következő lépés az eszköz csatlakoztatása az IoT Hubhoz az X.509-tanúsítványok használatával.
 
-### Feladat - csatlakozás az IoT Hubhoz
+### Feladat – csatlakozás az IoT Hubhoz
 
-1. Másolja a kulcs- és tanúsítványfájlokat az IoT eszközkódot tartalmazó mappába. Ha Raspberry Pi-t használ a VS Code Remote SSH-n keresztül, és a kulcsokat a PC-jén vagy Mac-jén hozta létre, egyszerűen húzza át a fájlokat a VS Code felfedezőjébe, hogy átmásolja őket.
+1. Másold a kulcs- és tanúsítványfájlokat abba a mappába, amely az IoT-eszköz kódját tartalmazza. Ha Raspberry Pi-t használsz a VS Code Remote SSH-n keresztül, és a kulcsokat a PC-den vagy Maceden hoztad létre, a fájlokat a VS Code Intézőjébe húzva másolhatod át.
 
-1. Nyissa meg az `app.py` fájlt.
+1. Nyisd meg a `app.py` fájlt
 
-1. Az X.509 tanúsítvánnyal való csatlakozáshoz szüksége lesz az IoT Hub hosztnevére és az X.509 tanúsítványra. Kezdje azzal, hogy létrehoz egy változót, amely tartalmazza a hosztnevet, az alábbi kód hozzáadásával, mielőtt a device client létrejön:
+1. Az X.509-tanúsítvánnyal való csatlakozáshoz szükséged lesz az IoT Hub állomásnevére és az X.509-tanúsítványra. Először hozz létre egy, az állomásnevet tartalmazó változót az alábbi kód hozzáadásával, még az eszközklienst létrehozó kód előtt:
 
     ```python
     host_name = "<host_name>"
     ```
 
-    Cserélje le a `<host_name>` helyére az IoT Hub hosztnevét. Ezt a `connection_string` `HostName` szakaszában találhatja meg. Ez az IoT Hub neve lesz, amely `.azure-devices.net` végződéssel zárul.
+    Cseréld le a `<host_name>` részt az IoT Hub állomásnevére. Ezt a `HostName` szakaszban találod a `connection_string`fájlban. Ez az IoT Hub neve lesz, amelynek végződése `.azure-devices.net`
 
-1. Ezután deklaráljon egy változót az eszközazonosítóval:
+1. Ez alá deklarálj egy változót az eszközazonosítóval:
 
     ```python
     device_id = "soil-moisture-sensor-x509"
     ```
 
-1. Szüksége lesz az `X509` osztály egy példányára, amely tartalmazza az X.509 fájlokat. Adja hozzá az `X509`-et az `azure.iot.device` modulból importált osztályok listájához:
+1. Szükséged lesz egy `X509` osztály egy példányára, amely tartalmazza az X.509-fájlokat. Add hozzá a `X509` elemet a `azure.iot.device` modulból importált osztályok listájához:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse, X509
     ```
 
-1. Hozzon létre egy `X509` osztálypéldányt a tanúsítvány- és kulcsfájlok használatával, az alábbi kód hozzáadásával a `host_name` deklaráció alá:
+1. Hozz létre egy `X509` osztálypéldányt a tanúsítvány- és kulcsfájljaid használatával. Add hozzá ezt a kódot a `host_name` deklaráció alá:
 
     ```python
     x509 = X509("./soil-moisture-sensor-x509-cert.pem", "./soil-moisture-sensor-x509-key.pem")
     ```
 
-    Ez létrehozza az `X509` osztályt a korábban létrehozott `soil-moisture-sensor-x509-cert.pem` és `soil-moisture-sensor-x509-key.pem` fájlok használatával.
+    Ez létrehozza a `X509` osztályt a korábban létrehozott `soil-moisture-sensor-x509-cert.pem` és `soil-moisture-sensor-x509-key.pem` fájlok használatával.
 
-1. Cserélje le azt a kódsort, amely a `device_client`-et egy connection string alapján hozza létre, az alábbira:
+1. Cseréld le a `device_client` kapcsolati karakterláncból történő létrehozását végző kódsort az alábbiakra:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_x509_certificate(x509, host_name, device_id)
     ```
 
-    Ez X.509 tanúsítványt fog használni a connection string helyett.
+    Ez a kapcsolati karakterlánc helyett az X.509-tanúsítvánnyal csatlakozik.
+    
+1. Töröld a sort, amely a `connection_string` változót tartalmazza.
 
-1. Törölje a `connection_string` változót tartalmazó sort.
+1. Futtasd a kódot. Figyeld az IoT Hubnak küldött üzeneteket, és küldj közvetlen metódushívásokat a korábbiak szerint. Látni fogod, hogy az eszköz csatlakozik, talajnedvesség-méréseket küld, valamint közvetlen metódushívásokat fogad.
 
-1. Futtassa a kódját. Figyelje az IoT Hubhoz küldött üzeneteket, és küldjön közvetlen metóduskéréseket, ahogy korábban is. Látni fogja, hogy az eszköz csatlakozik, és talajnedvesség-értékeket küld, valamint fogadja a közvetlen metóduskéréseket.
+> 💁 Ezt a kódot a [code/pi](../../../../../2-farm/lessons/6-keep-your-plant-secure/code/pi) vagy a [code/virtual-device](../../../../../2-farm/lessons/6-keep-your-plant-secure/code/virtual-device) mappában találod.
 
-> 💁 Ezt a kódot megtalálja a [code/pi](../../../../../2-farm/lessons/6-keep-your-plant-secure/code/pi) vagy [code/virtual-device](../../../../../2-farm/lessons/6-keep-your-plant-secure/code/virtual-device) mappában.
-
-😀 A talajnedvesség-érzékelő programja X.509 tanúsítvány segítségével csatlakozik az IoT Hubhoz!
+😀 A talajnedvesség-érzékelő programod X.509-tanúsítvánnyal csatlakozik az IoT Hubhoz!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

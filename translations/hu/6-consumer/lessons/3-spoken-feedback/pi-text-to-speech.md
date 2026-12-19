@@ -1,18 +1,18 @@
-# Szöveg beszéddé alakítása - Raspberry Pi
+# Szövegfelolvasás – Raspberry Pi
 
-Ebben a leckében kódot fogsz írni, amely a szöveget beszéddé alakítja a beszédszolgáltatás segítségével.
+A lecke ezen részében kódot írsz, amellyel a beszédszolgáltatás segítségével szöveget alakítasz beszéddé.
 
-## Szöveg beszéddé alakítása a beszédszolgáltatás használatával
+## Szövegfelolvasás a beszédszolgáltatással
 
-A szöveget a REST API segítségével lehet elküldeni a beszédszolgáltatásnak, hogy hangfájlként visszakapjuk, amelyet lejátszhatunk az IoT eszközünkön. A beszéd kéréséhez meg kell adni a hangot, amelyet használni szeretnénk, mivel a beszéd különböző hangokkal generálható.
+A szöveget a REST API-n keresztül küldheted el a beszédszolgáltatásnak, hogy a rendszer hangfájlként adja vissza. Ezt a hangfájlt lejátszhatod az IoT-eszközödön. A beszéd kérésekor meg kell adnod a használni kívánt hangot, mivel a beszéd számos különböző hangon állítható elő.
 
-Minden nyelvhez különböző hangok állnak rendelkezésre, és REST kérést küldhetünk a beszédszolgáltatásnak, hogy megkapjuk az adott nyelvhez támogatott hangok listáját.
+Minden nyelvhez több különböző hang tartozik, és a beszédszolgáltatás REST API-ján keresztül lekérheted az adott nyelvhez tartozó támogatott hangok listáját.
 
-### Feladat - hang kiválasztása
+### Feladat – hang lekérése
 
 1. Nyisd meg a `smart-timer` projektet a VS Code-ban.
 
-1. Add hozzá az alábbi kódot a `say` függvény fölé, hogy lekérd egy nyelv hangjainak listáját:
+1. Add hozzá az alábbi kódot a(z) `say` függvény elé, hogy lekérd egy nyelv hangjainak listáját:
 
     ```python
     def get_voice():
@@ -32,33 +32,33 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és REST kérést k
     print(f'Using voice {voice}')
     ```
 
-    Ez a kód egy `get_voice` nevű függvényt definiál, amely a beszédszolgáltatást használja a hangok listájának lekérésére. Ezután megkeresi az első hangot, amely megfelel az aktuálisan használt nyelvnek.
+    Ez a kód meghatároz egy `get_voice` nevű függvényt, amely a beszédszolgáltatással lekéri a hangok listáját. Ezután megkeresi az első olyan hangot, amely megfelel a használt nyelvnek.
 
-    Ez a függvény meghívásra kerül, hogy elmentse az első hangot, és a hang neve kiírásra kerül a konzolra. Ezt a hangot egyszer kérhetjük le, és az értéket minden szöveg beszéddé alakítási hívásnál használhatjuk.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 A támogatott hangok teljes listáját megtalálhatod a [Microsoft Docs nyelv- és hangtámogatási dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Ha egy konkrét hangot szeretnél használni, akkor eltávolíthatod ezt a függvényt, és a dokumentációból származó hangnevet hard code-olhatod. Például:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
     > ```
 
-### Feladat - szöveg beszéddé alakítása
+### Feladat – szövegfelolvasás
 
-1. Ezután definiálj egy konstansot az audio formátumhoz, amelyet a beszédszolgáltatástól szeretnél lekérni. Az audio különböző formátumokban kérhető.
+1. Ez alá határozz meg egy konstans értéket a beszédszolgáltatástól lekérendő hangformátumhoz. Hang kérésekor számos különböző formátum közül választhatsz.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    Az alkalmazható formátum a hardveredtől függ. Ha `Invalid sample rate` hibát kapsz az audio lejátszásakor, akkor változtasd meg ezt egy másik értékre. A támogatott értékek listáját megtalálhatod a [Text to speech REST API dokumentációjában a Microsoft Docs-on](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). `riff` formátumú audio-t kell használnod, és az értékek, amelyeket kipróbálhatsz: `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` és `riff-48khz-16bit-mono-pcm`.
+    A használható formátum a hardveredtől függ. Ha `Invalid sample rate` hibákat tapasztalsz a hang lejátszásakor, módosítsd ezt egy másik értékre. A támogatott értékek listáját a [Microsoft Docs szövegfelolvasási REST API-dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs)találod. A `riff` formátumú hangot kell használnod; próbáld ki a következő értékeket: `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` és `riff-48khz-16bit-mono-pcm`.
 
-1. Ezután deklarálj egy `get_speech` nevű függvényt, amely a szöveget beszéddé alakítja a beszédszolgáltatás REST API-jának használatával:
+1. Ez alá deklarálj egy `get_speech` nevű függvényt, amely a beszédszolgáltatás REST API-jával szöveget alakít beszéddé:
 
     ```python
     def get_speech(text):
     ```
 
-1. A `get_speech` függvényben definiáld az URL-t, amelyet hívni kell, és a fejléceket, amelyeket át kell adni:
+1. A(z) `get_speech` függvényben határozd meg a meghívandó URL-t és az átadandó fejléceket:
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,9 +70,9 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és REST kérést k
         }
     ```
 
-    Ez beállítja a fejléceket egy generált hozzáférési token használatára, meghatározza az SSML tartalmat, és definiálja a szükséges audio formátumot.
+    Ez a kód úgy állítja be a fejléceket, hogy azok egy létrehozott hozzáférési tokent használjanak, a tartalom SSML legyen, és meg legyen adva a szükséges hangformátum.
 
-1. Ezután definiáld az SSML-t, amelyet a REST API-nak küldesz:
+1. Ez alá határozd meg a REST API-nak küldendő SSML-t:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,24 +82,24 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és REST kérést k
     ssml += '</speak>'
     ```
 
-    Ez az SSML beállítja a nyelvet és a hangot, amelyet használni szeretnél, valamint a szöveget, amelyet át kell alakítani.
+    Ez az SSML megadja a használandó nyelvet és hangot, valamint a beszéddé alakítandó szöveget.
 
-1. Végül adj hozzá kódot ebben a függvényben, hogy végrehajtsa a REST kérést, és visszaadja a bináris audio adatokat:
+1. Végül adj hozzá kódot ebbe a függvénybe, amely végrehajtja a REST-kérést, majd visszaadja a bináris hangadatokat:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
     return io.BytesIO(response.content)
     ```
 
-### Feladat - az audio lejátszása
+### Feladat – hang lejátszása
 
-1. A `get_speech` függvény alatt definiálj egy új függvényt az audio lejátszására, amelyet a REST API hívás visszaadott:
+1. A(z) `get_speech` függvény alá hozz létre egy új függvényt, amely lejátssza a REST API-hívás által visszaadott hangot:
 
     ```python
     def play_speech(speech):
     ```
 
-1. A `speech`, amelyet ennek a függvénynek átadsz, a REST API által visszaadott bináris audio adat lesz. Használd az alábbi kódot, hogy megnyisd ezt hullámfájlként, és átadd PyAudio-nak az audio lejátszásához:
+1. A(z) `speech` értéke, amelyet ennek a függvénynek átadsz, a REST API által visszaadott bináris hangadat lesz. A következő kóddal nyisd meg hullámfájlként, majd add át a PyAudio-nak lejátszásra:
 
     ```python
     def play_speech(speech):
@@ -120,28 +120,30 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és REST kérést k
             stream.close()
     ```
 
-    Ez a kód PyAudio stream-et használ, ugyanúgy, mint az audio rögzítésnél. A különbség itt az, hogy a stream kimeneti stream-ként van beállítva, és az audio adatból olvasott adatokat továbbítja a stream-nek.
+    Ez a kód egy PyAudio-adatfolyamot használ, ugyanúgy, mint hang rögzítésekor. A különbség az, hogy itt az adatfolyam kimeneti adatfolyamként van beállítva, a hangadatokból beolvasott adatok pedig az adatfolyamba kerülnek.
 
-    Ahelyett, hogy a stream részleteit, például a mintavételi frekvenciát hard code-olnánk, az audio adatból olvassuk ki.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
-1. Cseréld ki a `say` függvény tartalmát az alábbiakra:
+1. Cseréld le a(z) `say` függvény tartalmát a következőre:
 
     ```python
     speech = get_speech(text)
     play_speech(speech)
     ```
 
-    Ez a kód a szöveget bináris audio adatként alakítja át, és lejátsza az audio-t.
+    Ez a kód bináris hangadatokká alakítja a szöveget, majd lejátssza a hangot.
 
-1. Futtasd az alkalmazást, és győződj meg róla, hogy a funkcióalkalmazás is fut. Állíts be néhány időzítőt, és hallani fogsz egy beszédes választ, amely közli, hogy az időzítőd beállításra került, majd egy másik beszédes választ, amikor az időzítő lejár.
+1. Futtasd az alkalmazást, és ellenőrizd, hogy a függvényalkalmazás is fut-e. Állíts be néhány időzítőt: egy beszédhangú válaszban hallani fogod, hogy beállította az időzítőt, majd egy újabb válaszban azt, amikor az időzítő lejár.
 
-    Ha `Invalid sample rate` hibát kapsz, változtasd meg a `playback_format`-ot a fent leírtak szerint.
+    Ha `Invalid sample rate` hibákat tapasztalsz, módosítsd a(z) `playback_format` értékét a fent leírtak szerint.
 
-> 💁 Ezt a kódot megtalálhatod a [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) mappában.
+> 💁 Ezt a kódot a(z) [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) mappában találod.
 
-😀 Az időzítő programod sikeres volt!
+😀 Sikeresen elkészítetted az időzítőprogramot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

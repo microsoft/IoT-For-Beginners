@@ -1,46 +1,48 @@
-# Ajánlott tanulási modell
+# Javasolt tanulási modell
 
-A leghatékonyabb tanulási eredmények érdekében **egy „Fordított Modell” megközelítést ajánlunk**, hasonlóan a tudományos laborokhoz: a diákok az órák alatt projekteken dolgoznak, lehetőséget kapnak megbeszélésekre, kérdésekre és válaszokra, valamint projektsegítségre, míg az előadásokat önállóan, előzetes olvasmányként végzik el.
+A leghatékonyabb tanulási eredmények érdekében **a „fordított modell” megközelítést javasoljuk** a természettudományos laborokhoz hasonlóan: a diákok az órákon projekteken dolgoznak, és lehetőségük van megbeszélésre, kérdések feltevésére és projektmunkájukhoz segítséget kérni, az előadás jellegű tananyagot pedig önállóan, az órák előtt dolgozzák fel.
 
-## Miért a Fordított Tanulás?
+## Miért a fordított tanulás?
 
-1. Ez az oktatási módszer különböző tanulási módokat von be – vizuális, auditív, gyakorlati, problémamegoldó stb.[[1]](../..)
-2. A fordított osztálytermek növelik a fókuszt, az elkötelezettséget, a motivációt, az önállóságot, a tudásmegtartást és a kommunikációt (tanár-diák és diák-diák között egyaránt).[[2,3]](../..)
-3. Oktatóként több időt tölthetnek a nehézségekkel küzdő diákokkal, miközben a haladóbb tanulók szabadon dolgozhatnak előre.[[4]](../..)
+1. Ez az oktatási forma különböző tanulási módszereket von be – például vizuális, auditív, gyakorlati és problémamegoldó módszereket.[[1]](#references)
+2. A fordított tantermi oktatásról kimutatták, hogy növeli a figyelmet, az elköteleződést, a motivációt, az önállóságot, az ismeretek megőrzését és a kommunikációt (mind a tanár és a diákok, mind a diákok egymás közötti kommunikációját).[[2,3]](#references)
+3. Oktatóként több időt szánhatsz a nehézségekkel küzdő diákokra, miközben a haladóbb tanulóknak szabadságot adhatsz az előrehaladásra.[[4]](#references)
 
-Azt is javasoljuk, hogy az oktatók vegyék fel a **„Társfacilitátor”** szerepét, aki a diákokkal együtt tanul, és támogatja őket, miközben saját érdeklődésük és meglátásaik által vezérelt kérdéseken és felfedezéseken dolgoznak.
+Azt is javasoljuk az oktatóknak, hogy vállalják a **“társsegítő"** szerepét: tanuljanak együtt a diákokkal, és támogassák őket, miközben saját érdeklődésük és meglátásaik nyomán kérdéseket vizsgálnak és fedeznek fel.
 
-Nincs „helyes módja” annak, hogy valamit csináljunk. Időnként nem lesz minden válasz a kezünkben. Lehet, hogy néhány diák nem jut el az összes projekten. Az Ön célja az, hogy segítse a diákokat abban, hogy természetes módon találjanak megoldásokat, amelyek talán játékosabbak, együttműködőbbek vagy önállóbbak, mint amit eredetileg vártak.
+Itt nincs egyetlen „helyes módja” a dolgoknak. Előfordulhat, hogy nem tudsz minden kérdésre válaszolni. Lehet, hogy néhány diák nem jut el az összes projekt végéig. A célod az, hogy segíts a diákoknak önállóan rátalálni olyan problémamegoldási módokra, amelyek játékosabbak, együttműködésen alapulóak vagy önállóbbak lehetnek annál, mint amire eredetileg számítottak.
 
-## Hasznos facilitálási tippek:
+## Hasznos tippek a foglalkozás vezetéséhez:
 
-* Gondolja át, mit vesz észre, tegyen fel kérdéseket, és tegyen megfigyeléseket.
-* Használjon olyan kifejezéseket, mint „Észrevettem…” és „Kíváncsi vagyok…”
-* Kösse össze a nehézségekkel küzdő diákokat azokkal, akik már találtak megoldásokat.
-* Mutasson rá alkotóelemekre és részekre, vagy tegyen javaslatokat különböző dolgokra, amelyeket kipróbálhatnak, ha egy diák elakad. Kérje meg a diákot, hogy változtasson egy dolgot egyszerre, és figyelje meg, mi történik.
-* Ismerje el a frusztrációt, és értékelje az erőfeszítést.
-* Kerülje el, hogy a diákok helyett építsen vagy kódoljon, kivéve, ha fizikai segítségre van szükségük.
+* Gondold át, mit veszel észre, tegyél fel kérdéseket, és oszd meg a megfigyeléseidet.
+* Használj olyan fordulatokat, mint például: „Azt veszem észre…” és „Azon tűnődöm…”
+* Kapcsold össze a nehézségekkel küzdő diákokat azokkal, akik már találtak megoldást.
+* Mutass rá az alkatrészekre és részekre, vagy javasolj más kipróbálható dolgokat, ha egy diák elakad. Kérd meg, hogy egyszerre csak egy dolgon változtasson, és figyelje meg, mi történik.
+* Ismerd el a frusztrációt, és méltányold az erőfeszítést.
+* Ne építs és ne programozz a diákok helyett, kivéve, ha fizikai segítségre van szükségük.
 
-## Példák facilitálási nyelvezetre:
+## Példamondatok a foglalkozás vezetéséhez:
 
 * „Kérdezz meg két másik embert, mielőtt engem kérdezel.”
-* „Próbálj még két percet ezzel foglalkozni…”
-* „Próbáljunk meg egy kis szünetet tartani ettől. Talán segíthetnél más diákoknak az elektromos csatlakozásokkal, mivel ezt már megoldottad?”
-* „Kíváncsi vagyok, hogy más diák is találkozott-e ugyanezzel a problémával. Nézzük meg!”
-* „Nagyon elkötelezetten dolgoztál ezen, és megoldottad! Küldhetnék másokat hozzád, hogy segíts nekik ebben?”
-* „Ez furcsa, nekem sem tűnik logikusnak. Talán megkérdezhetnénk egy másik diákot, vagy ha rájössz, megosztanád az osztállyal?”
+* „Próbálkozz még két percig…”
+* „Tartsunk egy kis szünetet. Talán segíthetnél más diákoknak az elektromos csatlakozásokkal, hiszen azt már sikerült megoldanod?”
+* „Azon tűnődöm, vajon más diáknak is ugyanez volt-e a problémája. Nézzük meg!"
+* „Nagyon kitartóan dolgoztál ezen, és sikerült megoldanod! Elküldhetek hozzád másokat is, ha segítségre van szükségük?”
+* „Ez furcsa, nekem sem tűnik logikusnak. Talán megkérdezhetnénk egy másik diákot, vagy ha rájössz a megoldásra, megosztanád az osztállyal?”
 
 ## Hivatkozások
 
-[1] [An empirical study on the effectiveness of College English Reading classroom teaching in the flipped classroom paradigm (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Hozzáférés: 2021.04.21.
+[1] [Empirikus tanulmány a főiskolai angol olvasásórák hatékonyságáról a fordított osztálytermi modellben (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Hozzáférés dátuma: 4/21/21.
 
-[2] [Flipped Classroom adapted to the ARCS Model of Motivation and applied to a Physics Course (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Hozzáférés: 2021.04.21.
+[2] [A fordított osztályterem adaptálása az ARCS motivációs modellhez és alkalmazása egy fizika kurzuson (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Hozzáférés dátuma: 4/21/21.
 
-[3] [How Does Flipping Classroom Foster the STEM Education: A Case Study of the FPD Model | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Hozzáférés: 2021.04.21.
+[3] [Hogyan segíti elő a fordított osztályterem a STEM-oktatást? Esettanulmány az FPD-modellről | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Hozzáférés dátuma: 4/21/21
 
-[4] [An Introduction to Flipped Learning | Lesley University](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Hozzáférés: 2021.04.21.
+[4] [Bevezetés a fordított tanulásba | Lesley University](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Hozzáférés dátuma: 4/21/21.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

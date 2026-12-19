@@ -1,23 +1,25 @@
-# Értesítések küldése Twilio segítségével
+# Értesítések küldése Twilio használatával
 
-## Útmutató
+## Utasítások
 
-A kódodban eddig csak a geokerítéshez mért távolságot naplóztad. Ebben a feladatban értesítést kell hozzáadnod, akár szöveges üzenet, akár e-mail formájában, amikor a GPS koordináták a geokerítésen belül vannak.
+Eddig a kódban csak a geokerítésig mért távolságot naplóztad. Ebben a feladatban értesítést kell hozzáadnod – szöveges üzenetet vagy e-mailt –, amely akkor érkezik, amikor a GPS-koordináták a geokerítésen belül vannak.
 
-Az Azure Functions számos lehetőséget kínál a kötéshez, beleértve harmadik fél szolgáltatásait, például a Twilio-t, egy kommunikációs platformot.
+Az Azure Functions számos kötési lehetőséget kínál, többek között harmadik féltől származó szolgáltatásokhoz, például a Twilióhoz, egy kommunikációs platformhoz.
 
-* Regisztrálj egy ingyenes fiókot a [Twilio.com](https://www.twilio.com) oldalon.
-* Olvasd el az Azure Functions Twilio SMS kötéséről szóló dokumentációt a [Microsoft docs Twilio binding for Azure Functions oldalán](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Olvasd el az Azure Functions Twilio SendGrid kötéséről szóló dokumentációt e-mailek küldéséhez a [Microsoft docs Azure Functions SendGrid bindings oldalán](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Add hozzá a kötést a Functions alkalmazásodhoz, hogy értesítést kapj a GPS koordinátákról, amelyek a geokerítésen belül vagy kívül vannak - de ne mindkettőről.
+* Regisztrálj egy ingyenes fiókot a következő oldalon: [Twilio.com](https://www.twilio.com)
+* Olvasd el az Azure Functions Twilio SMS-hez való kötéséről szóló dokumentációt a következő oldalon: [A Microsoft dokumentációjának Twilio-kötésekről szóló oldala az Azure Functions szolgáltatáshoz](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Olvasd el az Azure Functions Twilio SendGridhez való kötéséről, e-mailek küldéséhez szóló dokumentációt a következő oldalon: [A Microsoft dokumentációjának SendGrid-kötésekről szóló oldala az Azure Functions szolgáltatáshoz](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Add hozzá a kötést a Functions-alkalmazásodhoz, hogy értesítést kapj, amikor a GPS-koordináták a geokerítésen belül vagy kívül vannak – de ne mindkét esetben.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiemelkedő | Megfelelő | Fejlesztésre szorul |
-| --------- | ---------- | --------- | ------------------- |
-| A funkciók kötéseinek konfigurálása és e-mail vagy SMS fogadása | Sikeresen konfigurálta a funkciók kötéseit, és kapott e-mailt vagy SMS-t, amikor a koordináták a geokerítésen belül vagy kívül voltak, de nem mindkettő esetén | Sikeresen konfigurálta a kötéseket, de nem tudott e-mailt vagy SMS-t küldeni, vagy csak akkor tudott küldeni, amikor a koordináták mind a geokerítésen belül, mind kívül voltak | Nem sikerült konfigurálni a kötéseket és e-mailt vagy SMS-t küldeni |
+| Kritériumok | Kiváló | Megfelelő | Fejlesztésre szorul |
+| -------- | --------- | -------- | ----------------- |
+| A függvénykötések konfigurálása, valamint e-mail vagy SMS fogadása | Sikerült konfigurálni a függvénykötéseket, és e-mailt vagy SMS-t fogadni, amikor a koordináták a geokerítésen belül vagy kívül voltak, de mindkét esetben nem | Sikerült konfigurálni a kötéseket, de nem sikerült e-mailt vagy SMS-t küldeni, vagy csak akkor sikerült küldeni, amikor a koordináták a geokerítésen belül és kívül is voltak | Nem sikerült konfigurálni a kötéseket és e-mailt vagy SMS-t küldeni |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

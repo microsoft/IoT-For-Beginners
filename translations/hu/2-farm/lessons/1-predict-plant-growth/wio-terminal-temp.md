@@ -1,68 +1,68 @@
-# Hőmérséklet mérése - Wio Terminal
+# Hőmérséklet mérése – Wio Terminal
 
-Ebben a leckében hozzáadunk egy hőmérséklet-érzékelőt a Wio Terminalhoz, és kiolvassuk belőle a hőmérsékleti értékeket.
+A lecke ezen részében hőmérséklet-érzékelőt adsz a Wio Terminalhoz, és hőmérsékleti értékeket olvasol le róla.
 
 ## Hardver
 
-A Wio Terminalhoz szükség van egy hőmérséklet-érzékelőre.
+A Wio Terminalhoz hőmérséklet-érzékelőre van szükség.
 
-Az érzékelő, amit használni fogsz, egy [DHT11 páratartalom- és hőmérséklet-érzékelő](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), amely két érzékelőt kombinál egy csomagban. Ez egy meglehetősen népszerű érzékelő, és számos kereskedelmi forgalomban kapható változata létezik, amelyek hőmérsékletet, páratartalmat és néha légnyomást is mérnek. A hőmérséklet-érzékelő komponens egy negatív hőmérsékleti együtthatójú (NTC) termisztor, amelynek ellenállása csökken, ahogy a hőmérséklet nő.
+Az érzékelő, amelyet használni fogsz, egy [DHT11 páratartalom- és hőmérséklet-érzékelő](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), amely két érzékelőt egyesít egyetlen egységben. Ez meglehetősen népszerű típus; számos kereskedelmi forgalomban kapható érzékelő egyesíti a hőmérséklet, a páratartalom, esetenként pedig a légköri nyomás mérését. A hőmérséklet-érzékelő alkatrésze egy negatív hőmérsékleti együtthatójú (NTC) termisztor, vagyis olyan termisztor, amelynek ellenállása csökken a hőmérséklet emelkedésével.
 
-Ez egy digitális érzékelő, amely beépített ADC-vel rendelkezik, hogy digitális jelet hozzon létre, amely tartalmazza a hőmérséklet- és páratartalom-adatokat, amelyeket a mikrokontroller ki tud olvasni.
+Ez egy digitális érzékelő, így beépített ADC-vel rendelkezik, amely digitális jelet állít elő a hőmérséklet- és páratartalom-adatokból, amelyeket a mikrokontroller le tud olvasni.
 
-### Csatlakoztasd a hőmérséklet-érzékelőt
+### A hőmérséklet-érzékelő csatlakoztatása
 
-A Grove hőmérséklet-érzékelő csatlakoztatható a Wio Terminal digitális portjához.
+A Grove hőmérséklet-érzékelő a Wio Terminal digitális portjára csatlakoztatható.
 
-#### Feladat - csatlakoztasd a hőmérséklet-érzékelőt
+#### Feladat – csatlakoztasd a hőmérséklet-érzékelőt
 
 Csatlakoztasd a hőmérséklet-érzékelőt.
 
 ![Egy Grove hőmérséklet-érzékelő](../../../../../translated_images/hu/grove-dht11.07f8eafceee17004.webp)
 
-1. Illeszd be a Grove kábel egyik végét a páratartalom- és hőmérséklet-érzékelő aljzatába. Csak egyféleképpen illeszkedik.
+1. Dugd a Grove-kábel egyik végét a páratartalom- és hőmérséklet-érzékelő aljzatába. Csak egyféleképpen illeszthető be.
 
-1. Miután a Wio Terminal nincs csatlakoztatva a számítógéphez vagy más áramforráshoz, csatlakoztasd a Grove kábel másik végét a Wio Terminal jobb oldali Grove aljzatába, ahogy a képernyőre nézel. Ez az aljzat van a legtávolabb a bekapcsológombtól.
+1. Miután leválasztottad a Wio Terminált a számítógépről vagy más áramforrásról, csatlakoztasd a Grove-kábel másik végét a Wio Terminal jobb oldalán lévő Grove-aljzatba, ha a kijelző felé nézel. Ez az aljzat van a legtávolabb a bekapcsológombtól.
 
-![A Grove hőmérséklet-érzékelő csatlakoztatva a jobb oldali aljzathoz](../../../../../translated_images/hu/wio-temperature-sensor.2934928f38c7f79a.webp)
+![A Grove hőmérséklet-érzékelő a jobb oldali aljzathoz csatlakoztatva](../../../../../translated_images/hu/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Programozd a hőmérséklet-érzékelőt
+## A hőmérséklet-érzékelő programozása
 
-Most programozhatod a Wio Terminalt, hogy használja a csatlakoztatott hőmérséklet-érzékelőt.
+A Wio Terminal most már beprogramozható a csatlakoztatott hőmérséklet-érzékelő használatára.
 
-### Feladat - programozd a hőmérséklet-érzékelőt
+### Feladat: programozd be a hőmérséklet-érzékelőt
 
-Programozd az eszközt.
+Programozd be az eszközt.
 
-1. Hozz létre egy teljesen új Wio Terminal projektet a PlatformIO segítségével. Nevezd el ezt a projektet `temperature-sensor`-nak. Adj hozzá kódot a `setup` függvényben a soros port konfigurálásához.
+1. Hozz létre egy vadonatúj Wio Terminal-projektet a PlatformIO használatával. Nevezd el ezt a projektet `temperature-sensor`. Adj kódot a `setup` függvényhez a soros port beállításához.
 
-    > ⚠️ Hivatkozhatsz [az 1. projekt, 1. lecke PlatformIO projekt létrehozására vonatkozó utasításaira, ha szükséges](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Szükség esetén lásd [az 1. projekt 1. leckéjében található útmutatót a PlatformIO-projekt létrehozásához](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Adj hozzá egy könyvtárfüggőséget a Seeed Grove páratartalom- és hőmérséklet-érzékelő könyvtárhoz a projekt `platformio.ini` fájljában:
+1. Adj hozzá egy könyvtárfüggőséget a Seeed Grove páratartalom- és hőmérséklet-érzékelő könyvtárához a projekt `platformio.ini` fájljához:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Hivatkozhatsz [az 1. projekt, 4. lecke PlatformIO projekthez könyvtárak hozzáadására vonatkozó utasításaira, ha szükséges](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Szükség esetén lásd [az 1. projekt 4. leckéjében található útmutatót a könyvtárak PlatformIO-projekthez adásához](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Add hozzá a következő `#include` direktívákat a fájl tetejére, a meglévő `#include <Arduino.h>` alá:
+1. Add hozzá a következő `#include` direktívákat a fájl tetejéhez, a már meglévő alá `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Ez importálja az érzékelővel való interakcióhoz szükséges fájlokat. A `DHT.h` fejlécfájl tartalmazza az érzékelőhöz szükséges kódot, és a `SPI.h` fejléc hozzáadása biztosítja, hogy az érzékelővel való kommunikációhoz szükséges kód is bekerüljön a fordítás során.
+    Ez importálja az érzékelővel való kommunikációhoz szükséges fájlokat. A `DHT.h` fejlécfájl tartalmazza magának az érzékelőnek a kódját, a `SPI.h` fejléc pedig biztosítja, hogy az érzékelő kezeléséhez szükséges kód az alkalmazás fordításakor csatolva legyen.
 
-1. A `setup` függvény előtt deklaráld a DHT érzékelőt:
+1. A`setup` függvény elé deklaráld a DHT érzékelőt:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Ez deklarál egy példányt a `DHT` osztályból, amely kezeli a **D**igitális **H**umidity és **T**emperature érzékelőt. Ez a `D0` porthoz van csatlakoztatva, amely a Wio Terminal jobb oldali Grove aljzata. A második paraméter megadja, hogy a használt érzékelő a *DHT11* típusú - a használt könyvtár más változatokat is támogat.
+    Ez deklarál egy példányt a `DHT` osztályból, amely a **D**igitális **P**áratartalom- és **H**őmérséklet-érzékelőt kezeli. Ez a `D0`portra, vagyis a Wio Terminal jobb oldalán lévő Grove-aljzatra van csatlakoztatva. A második paraméterrel adod meg a használt érzékelő típusát: ez a *DHT11* érzékelő – az általad használt könyvtár az érzékelő más változatait is támogatja.
 
 1. A `setup` függvényben adj hozzá kódot a soros kapcsolat beállításához:
 
@@ -78,13 +78,13 @@ Programozd az eszközt.
     }
     ```
 
-1. A `setup` függvény végén, az utolsó `delay` után, add hozzá a DHT érzékelő indítására vonatkozó hívást:
+1. A `setup` függvény végén, az utolsó `delay`után adj hozzá egy hívást a DHT érzékelő elindításához:
 
     ```cpp
     dht.begin();
     ```
 
-1. A `loop` függvényben adj hozzá kódot az érzékelő hívásához és a hőmérséklet soros portra történő kiírásához:
+1. A `loop` függvényben adj hozzá kódot az érzékelő meghívásához és a hőmérséklet soros portra történő kiírásához:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Programozd az eszközt.
     }
     ```
 
-    Ez a kód deklarál egy üres tömböt 2 lebegőpontos számmal, és ezt adja át a `readTempAndHumidity` hívásnak a `DHT` példányon. Ez a hívás feltölti a tömböt 2 értékkel - a páratartalom a tömb 0. elemébe kerül (ne feledd, hogy a C++ tömbök 0-alapúak, tehát a 0. elem az első elem), a hőmérséklet pedig az 1. elembe.
+    Ez a kód deklarál egy üres, két lebegőpontos számot tartalmazó tömböt, majd átadja azt a következő meghívásnak: `readTempAndHumidity` a `DHT` példányon. Ez a hívás két értékkel tölti fel a tömböt: a páratartalom a tömb 0. elemébe kerül (ne feledd, hogy a C++-ban a tömbök indexelése 0-tól kezdődik, ezért a 0. elem a tömb „első” eleme), a hőmérséklet pedig az 1. elembe kerül.
 
-    A hőmérséklet az 1. elemből kerül kiolvasásra, és kiírásra kerül a soros portra.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 A hőmérséklet Celsiusban kerül kiolvasásra. Az amerikaiak számára, ha ezt Fahrenheitre szeretnéd átváltani, oszd el a Celsius értéket 5-tel, majd szorozd meg 9-cel, és adj hozzá 32-t. Például egy 20°C-os hőmérséklet ((20/5)*9) + 32 = 68°F lesz.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Fordítsd le és töltsd fel a kódot a Wio Terminalra.
+1. Fordítsd le, majd töltsd fel a kódot a Wio Terminalra.
 
-    > ⚠️ Hivatkozhatsz [az 1. projekt, 1. lecke PlatformIO projekt létrehozására vonatkozó utasításaira, ha szükséges](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Szükség esetén lásd [az 1. projekt 1. leckéjében található útmutatót a PlatformIO-projekt létrehozásához](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Feltöltés után a soros monitor segítségével figyelheted a hőmérsékletet:
+1. A feltöltés után a soros monitorral figyelheted a hőmérsékletet:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Programozd az eszközt.
     Temperature: 24.00°C
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) mappában.
+> 💁 Ezt a kódot itt találod: [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) mappában.
 
 😀 Sikeresen elkészült a hőmérséklet-érzékelő programod!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
-# Endesha kifaa chako cha kugundua matunda kwenye ukingo
+# Endesha kitambua matunda chako kwenye ukingoni
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-17.bc333c3c35ba8e42.webp)
+![Muhtasari wa somo hili kwa mchoro wa sketchnote](../../../../../translated_images/sw/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa.
+> Mchoro wa sketchnote umechorwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili kuona toleo kubwa zaidi.
 
-Video hii inatoa muhtasari wa jinsi ya kuendesha viklasifai vya picha kwenye vifaa vya IoT, mada inayoshughulikiwa katika somo hili.
+Video hii inatoa muhtasari wa jinsi ya kuendesha viainishi vya picha kwenye vifaa vya IoT, mada inayojadiliwa katika somo hili.
 
 [![Custom Vision AI kwenye Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
@@ -14,108 +14,108 @@ Video hii inatoa muhtasari wa jinsi ya kuendesha viklasifai vya picha kwenye vif
 
 ## Utangulizi
 
-Katika somo la mwisho ulitumia kifaa chako cha kugundua picha kutambua matunda yaliyoiva na yasiyoiva, ukituma picha iliyokamatwa na kamera ya kifaa chako cha IoT kupitia mtandao kwenda huduma ya wingu. Simu hizi huchukua muda, gharama, na kulingana na aina ya data ya picha unayotumia, zinaweza kuwa na athari za faragha.
+Katika somo lililopita ulitumia kiainishi chako cha picha kuainisha matunda yaliyoiva na yasiyoiva, kwa kutuma picha iliyopigwa na kamera kwenye kifaa chako cha IoT kupitia intaneti hadi kwenye huduma ya wingu. Maombi haya huchukua muda, hugharimu pesa, na kutegemea aina ya data ya picha unayotumia, yanaweza kuathiri faragha.
 
-Katika somo hili utajifunza jinsi ya kuendesha mifano ya kujifunza kwa mashine (ML) kwenye ukingo - kwenye vifaa vya IoT vinavyoendesha kwenye mtandao wako mwenyewe badala ya wingu. Utajifunza faida na hasara za kompyuta ya ukingo ikilinganishwa na kompyuta ya wingu, jinsi ya kupeleka mfano wako wa AI kwenye ukingo, na jinsi ya kuufikia kutoka kwa kifaa chako cha IoT.
+Katika somo hili utajifunza jinsi ya kuendesha miundo ya ujifunzaji wa mashine (ML) kwenye ukingoni—kwenye vifaa vya IoT vinavyotumia mtandao wako badala ya wingu. Utajifunza manufaa na hasara za kompyuta za ukingoni ikilinganishwa na kompyuta za wingu, jinsi ya kupeleka modeli yako ya AI kwenye ukingoni, na jinsi ya kuifikia kutoka kwenye kifaa chako cha IoT.
 
-Katika somo hili tutashughulikia:
+Katika somo hili tutajadili:
 
-* [Kompyuta ya ukingo](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Sajili kifaa cha IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Sanidi kifaa cha IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Hamisha mfano wako](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Andaa kontena lako kwa ajili ya kupelekwa](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Peleka kontena lako](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Tumia kifaa chako cha IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Kompyuta za ukingoni](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Sajili kifaa cha IoT Edge](#register-an-iot-edge-device)
+* [Sanidi kifaa cha IoT Edge](#set-up-an-iot-edge-device)
+* [Hamisha modeli yako](#export-your-model)
+* [Andaa kontena lako kwa ajili ya kupeleka](#prepare-your-container-for-deployment)
+* [Peleka kontena lako](#deploy-your-container)
+* [Tumia kifaa chako cha IoT Edge](#use-your-iot-edge-device)
 
-## Kompyuta ya ukingo
+## Kompyuta za ukingoni
 
-Kompyuta ya ukingo inahusisha kuwa na kompyuta zinazochakata data ya IoT karibu iwezekanavyo na mahali ambapo data inazalishwa. Badala ya kuchakata hii kwenye wingu, inahamishwa kwenye ukingo wa wingu - mtandao wako wa ndani.
+Kompyuta za ukingoni huhusisha kutumia kompyuta zinazochakata data ya IoT karibu kadiri iwezekanavyo na mahali data hiyo inapotengenezwa. Badala ya uchakataji huu kufanyika kwenye wingu, huhamishiwa kwenye ukingo wa wingu—mtandao wako wa ndani.
 
-![Mchoro wa usanifu unaonyesha huduma za mtandao kwenye wingu na vifaa vya IoT kwenye mtandao wa ndani](../../../../../translated_images/sw/cloud-without-edge.b4da641f6022c95e.webp)
+![Mchoro wa usanifu unaoonyesha huduma za intaneti kwenye wingu na vifaa vya IoT kwenye mtandao wa ndani](../../../../../translated_images/sw/cloud-without-edge.b4da641f6022c95e.webp)
 
-Katika masomo yaliyopita, umekuwa na vifaa vinavyokusanya data na kutuma data kwenye wingu ili kuchambuliwa, kuendesha kazi zisizo na seva au mifano ya AI kwenye wingu.
+Katika masomo yaliyopita, vifaa vyako vilikusanya data na kuituma kwenye wingu ili ichanganuliwe, huku vitendaji visivyo na seva au modeli za AI zikiendeshwa kwenye wingu.
 
-![Mchoro wa usanifu unaonyesha vifaa vya IoT kwenye mtandao wa ndani vikijumuika na vifaa vya ukingo, na vifaa hivyo vya ukingo vikijumuika na wingu](../../../../../translated_images/sw/cloud-with-edge.1e26462c62c126fe.webp)
+![Mchoro wa usanifu unaoonyesha vifaa vya IoT kwenye mtandao wa ndani vikiunganishwa na vifaa vya ukingoni, na vifaa hivyo vya ukingoni vikiunganishwa na wingu](../../../../../translated_images/sw/cloud-with-edge.1e26462c62c126fe.webp)
 
-Kompyuta ya ukingo inahusisha kuhamisha baadhi ya huduma za wingu kutoka wingu na kuziweka kwenye kompyuta zinazofanya kazi kwenye mtandao sawa na vifaa vya IoT, zikijumuika na wingu pale tu inapohitajika. Kwa mfano, unaweza kuendesha mifano ya AI kwenye vifaa vya ukingo kuchambua ukomavu wa matunda, na kutuma tu uchambuzi kwenye wingu, kama idadi ya matunda yaliyoiva dhidi ya yasiyoiva.
+Kompyuta za ukingoni huhusisha kuhamisha baadhi ya huduma za wingu kutoka kwenye wingu hadi kwenye kompyuta zinazotumia mtandao sawa na vifaa vya IoT, na kuwasiliana na wingu tu inapohitajika. Kwa mfano, unaweza kuendesha modeli za AI kwenye vifaa vya ukingoni ili kuchanganua kama matunda yameiva, na kutuma tu takwimu kwenye wingu, kama vile idadi ya matunda yaliyoiva ikilinganishwa na yale ambayo hayajaiva.
 
-✅ Fikiria kuhusu programu za IoT ulizojenga hadi sasa. Ni sehemu gani za programu hizo zinaweza kuhamishwa kwenye ukingo.
+✅ Fikiria kuhusu programu za IoT ulizounda kufikia sasa. Ni sehemu zipi kati ya hizo zinaweza kuhamishiwa kwenye ukingoni?
 
-### Faida
+### Manufaa
 
-Faida za kompyuta ya ukingo ni:
+Manufaa ya kompyuta za ukingoni ni:
 
-1. **Kasi** - kompyuta ya ukingo ni bora kwa data inayohitaji hatua za haraka kwani vitendo vinafanyika kwenye mtandao sawa na kifaa, badala ya kufanya simu kupitia mtandao. Hii inawezesha kasi ya juu kwani mitandao ya ndani inaweza kufanya kazi kwa kasi kubwa zaidi kuliko muunganisho wa mtandao, huku data ikisafiri umbali mfupi zaidi.
+1. **Kasi** - kompyuta za ukingoni zinafaa kwa data inayohitaji kushughulikiwa kwa wakati kwa sababu hatua huchukuliwa kwenye mtandao sawa na kifaa, badala ya kutuma maombi kupitia intaneti. Hii huwezesha kasi ya juu zaidi kwa kuwa mitandao ya ndani inaweza kuwa na kasi kubwa zaidi kuliko miunganisho ya intaneti, na data husafiri umbali mfupi zaidi.
 
-    > 💁 Licha ya nyaya za nyuzi za macho kutumika kwa muunganisho wa mtandao kuruhusu data kusafiri kwa kasi ya mwanga, data inaweza kuchukua muda kusafiri duniani kote kwenda kwa watoa huduma wa wingu. Kwa mfano, ikiwa unatumia data kutoka Ulaya kwenda huduma za wingu nchini Marekani, inachukua angalau 28ms kwa data kuvuka Atlantiki kwenye nyaya za macho, na hiyo ni bila kuzingatia muda wa kufikisha data kwenye nyaya za Atlantiki, kubadilisha kutoka ishara za umeme hadi mwanga na kurudi tena upande mwingine, kisha kutoka nyaya za macho kwenda kwa mtoa huduma wa wingu.
+    > 💁 Ingawa nyaya za macho hutumiwa kwa miunganisho ya intaneti na kuruhusu data kusafiri kwa kasi ya mwanga, data inaweza kuchukua muda kusafiri kote duniani hadi kwa watoa huduma za wingu. Kwa mfano, ukituma data kutoka Ulaya hadi kwenye huduma za wingu nchini Marekani, data huchukua angalau ms 28 kuvuka Atlantiki kupitia kebo ya macho; na muda huo haujumuishi muda wa kufikisha data kwenye kebo ya kuvukia Atlantiki, kuibadilisha kutoka mawimbi ya umeme hadi mwanga na kuirudisha tena upande mwingine, kisha kuisafirisha kutoka kwenye kebo ya macho hadi kwa mtoa huduma wa wingu.
 
-    Kompyuta ya ukingo pia inahitaji trafiki ndogo ya mtandao, kupunguza hatari ya data yako kupungua kasi kutokana na msongamano kwenye bandwidth ndogo inayopatikana kwa muunganisho wa mtandao.
+    Kompyuta za ukingoni pia zinahitaji trafiki ndogo ya mtandao, hivyo kupunguza hatari ya data yako kupungua kasi kwa sababu ya msongamano kwenye kipimo data chenye ukomo cha muunganisho wa intaneti.
 
-1. **Upatikanaji wa mbali** - kompyuta ya ukingo hufanya kazi wakati una muunganisho mdogo au hakuna kabisa, au muunganisho ni ghali kutumia kila wakati. Kwa mfano, wakati wa kufanya kazi katika maeneo ya maafa ya kibinadamu ambapo miundombinu ni ndogo, au katika mataifa yanayoendelea.
+1. **Ufikiaji wa mbali** - kompyuta za ukingoni hufanya kazi unapokuwa na muunganisho mdogo au huna kabisa, au muunganisho ni ghali mno kuutumia kila wakati. Kwa mfano, unapofanya kazi katika maeneo ya majanga ya kibinadamu ambako miundombinu ni finyu, au katika nchi zinazoendelea.
 
-1. **Gharama za chini** - kukusanya data, kuhifadhi, kuchambua, na kuchochea vitendo kwenye kifaa cha ukingo hupunguza matumizi ya huduma za wingu ambazo zinaweza kupunguza gharama ya jumla ya programu yako ya IoT. Kumekuwa na ongezeko la hivi karibuni la vifaa vilivyoundwa kwa kompyuta ya ukingo, kama vile bodi za kuharakisha AI kama [Jetson Nano kutoka NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), ambazo zinaweza kuendesha kazi za AI kwa kutumia vifaa vya GPU kwenye vifaa vinavyogharimu chini ya US$100.
+1. **Gharama ndogo** - kukusanya, kuhifadhi na kuchanganua data, na kuanzisha vitendo kwenye kifaa cha ukingoni hupunguza matumizi ya huduma za wingu, jambo linaloweza kupunguza gharama ya jumla ya programu yako ya IoT. Hivi karibuni kumekuwa na ongezeko la vifaa vilivyoundwa kwa ajili ya kompyuta za ukingoni, kama vile bodi za kuongeza kasi ya AI kama [Jetson Nano kutoka NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), ambazo zinaweza kuendesha kazi za AI kwa kutumia maunzi yanayotegemea GPU kwenye vifaa vinavyogharimu chini ya US$100.
 
-1. **Faragha na usalama** - kwa kompyuta ya ukingo, data inabaki kwenye mtandao wako na haiwezi kupakiwa kwenye wingu. Hii mara nyingi inapendelewa kwa taarifa nyeti na zinazotambulika binafsi, hasa kwa sababu data haihitaji kuhifadhiwa baada ya kuchambuliwa, ambayo inapunguza sana hatari ya uvujaji wa data. Mifano ni pamoja na data ya matibabu na picha za kamera za usalama.
+1. **Faragha na usalama** - kwa kutumia kompyuta za ukingoni, data hubaki kwenye mtandao wako na haipakuliwi kwenye wingu. Hili hupendelewa mara nyingi kwa taarifa nyeti na zinazoweza kumtambulisha mtu binafsi, hasa kwa sababu data haihitaji kuhifadhiwa baada ya kuchanganuliwa, jambo linalopunguza sana hatari ya kuvuja kwa data. Mifano ni data za matibabu na video za kamera za usalama.
 
-1. **Kushughulikia vifaa visivyo salama** - ikiwa una vifaa vyenye kasoro za usalama zinazojulikana ambazo hutaki kuunganisha moja kwa moja kwenye mtandao wako au mtandao wa intaneti, basi unaweza kuviunganisha kwenye mtandao tofauti na kifaa cha lango cha IoT Edge. Kifaa hiki cha ukingo kinaweza pia kuwa na muunganisho kwenye mtandao wako mpana au mtandao wa intaneti, na kudhibiti mtiririko wa data kwenda na kurudi.
+1. **Kushughulikia vifaa visivyo salama** - ikiwa una vifaa vyenye dosari za usalama zinazojulikana ambavyo hutaki viunganishwe moja kwa moja kwenye mtandao wako au intaneti, unaweza kuviunganisha kwenye mtandao tofauti na kifaa cha lango cha IoT Edge. Kisha kifaa hiki cha ukingoni kinaweza pia kuunganishwa kwenye mtandao wako mpana zaidi au intaneti, na kudhibiti mtiririko wa data kwenda na kurudi.
 
-1. **Msaada kwa vifaa visivyolingana** - ikiwa una vifaa ambavyo haviwezi kuunganishwa na IoT Hub, kwa mfano vifaa vinavyoweza kuunganishwa tu kwa kutumia muunganisho wa HTTP au vifaa ambavyo vina Bluetooth pekee, unaweza kutumia kifaa cha IoT Edge kama kifaa cha lango, kikisambaza ujumbe kwenda IoT Hub.
+1. **Usaidizi kwa vifaa visivyooana** - ikiwa una vifaa visivyoweza kuunganishwa na IoT Hub, kwa mfano vifaa vinavyoweza kuunganishwa kwa kutumia miunganisho ya HTTP pekee au vifaa vinavyotumia Bluetooth pekee kuunganishwa, unaweza kutumia kifaa cha IoT Edge kama kifaa cha lango na kusambaza ujumbe hadi IoT Hub.
 
-✅ Fanya utafiti: Ni faida gani nyingine zinaweza kuwepo kwa kompyuta ya ukingo?
+✅ Fanya utafiti: Ni manufaa gani mengine yanaweza kupatikana kwa kutumia kompyuta za ukingoni?
 
 ### Hasara
 
-Kuna hasara za kompyuta ya ukingo, ambapo wingu linaweza kuwa chaguo linalopendelewa:
+Kompyuta za ukingoni zina hasara, na katika hali fulani wingu linaweza kuwa chaguo linalofaa zaidi:
 
-1. **Kiwango na kubadilika** - kompyuta ya wingu inaweza kubadilika kulingana na mahitaji ya mtandao na data kwa wakati halisi kwa kuongeza au kupunguza seva na rasilimali nyingine. Kuongeza kompyuta za ukingo kunahitaji kuongeza vifaa zaidi kwa mikono.
+1. **Uwezo wa kupanuka na kubadilika** - kompyuta za wingu zinaweza kurekebishwa kulingana na mahitaji ya mtandao na data kwa wakati halisi kwa kuongeza au kupunguza seva na rasilimali nyingine. Ili kuongeza kompyuta zaidi za ukingoni, ni lazima uongeze vifaa vingine wewe mwenyewe.
 
-1. **Uaminifu na ustahimilivu** - kompyuta ya wingu hutoa seva nyingi mara nyingi katika maeneo mengi kwa ajili ya kurudia na urejeshaji wa maafa. Kuwa na kiwango sawa cha kurudia kwenye ukingo kunahitaji uwekezaji mkubwa na kazi nyingi ya usanidi.
+1. **Utegemezi na uimara** - kompyuta za wingu hutoa seva nyingi, mara nyingi katika maeneo tofauti, kwa ajili ya urudufu na urejeshaji baada ya majanga. Ili kuwa na kiwango sawa cha urudufu kwenye ukingoni, kunahitajika uwekezaji mkubwa na kazi nyingi za usanidi.
 
-1. **Matengenezo** - watoa huduma za wingu hutoa matengenezo ya mfumo na masasisho.
+1. **Matengenezo** - watoa huduma za wingu hutoa matengenezo na masasisho ya mfumo.
 
-✅ Fanya utafiti: Ni hasara gani nyingine zinaweza kuwepo kwa kompyuta ya ukingo?
+✅ Fanya utafiti: Ni hasara gani nyingine zinaweza kutokana na kutumia kompyuta za ukingoni?
 
-Hasara hizi kwa kweli ni kinyume cha faida za kutumia wingu - unahitaji kujenga na kudhibiti vifaa hivi mwenyewe, badala ya kutegemea utaalamu na kiwango cha watoa huduma wa wingu.
+Kwa kweli, hasara hizi ni kinyume cha manufaa ya kutumia wingu—lazima ujenge na udhibiti vifaa hivi mwenyewe badala ya kutegemea utaalamu na uwezo wa watoa huduma za wingu.
 
-Baadhi ya hatari zinapunguzwa na asili ya kompyuta ya ukingo. Kwa mfano, ikiwa una kifaa cha ukingo kinachoendesha katika kiwanda kinachokusanya data kutoka kwa mashine, huhitaji kufikiria kuhusu baadhi ya hali za urejeshaji wa maafa. Ikiwa umeme wa kiwanda utakatika basi huhitaji kifaa cha ukingo cha akiba kwani mashine zinazozalisha data ambayo kifaa cha ukingo kinachakata pia zitakuwa bila umeme.
+Baadhi ya hatari hupunguzwa na sifa za msingi za kompyuta za ukingoni. Kwa mfano, ikiwa una kifaa cha ukingoni kinachokusanya data kutoka kwa mashine kiwandani, huhitaji kufikiria baadhi ya hali za urejeshaji baada ya majanga. Umeme ukikatika kiwandani, huhitaji kifaa mbadala cha ukingoni kwa sababu mashine zinazozalisha data inayochakatwa na kifaa hicho pia zitakuwa hazina umeme.
 
-Kwa mifumo ya IoT, mara nyingi utataka mchanganyiko wa kompyuta ya wingu na ukingo, ukitumia kila huduma kulingana na mahitaji ya mfumo, wateja wake, na waendeshaji wake.
+Kwa mifumo ya IoT, mara nyingi utataka kuchanganya kompyuta za wingu na za ukingoni, ukitumia kila huduma kulingana na mahitaji ya mfumo, wateja wake na wanaousimamia.
 
 ## Azure IoT Edge
 
 ![Nembo ya Azure IoT Edge](../../../../../translated_images/sw/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge ni huduma inayoweza kukusaidia kuhamisha kazi kutoka wingu kwenda ukingo. Unaweka kifaa kama kifaa cha ukingo, na kutoka wingu unaweza kupeleka msimbo kwenye kifaa hicho cha ukingo. Hii inakuruhusu kuchanganya uwezo wa wingu na ukingo.
+Azure IoT Edge ni huduma inayoweza kukusaidia kuhamisha kazi kutoka kwenye wingu hadi kwenye ukingoni. Unaweka kifaa kama kifaa cha ukingoni, kisha kutoka kwenye wingu unaweza kupeleka msimbo kwenye kifaa hicho. Hii hukuwezesha kuchanganya uwezo wa wingu na wa ukingoni.
 
-> 🎓 *Kazi* ni neno linalotumika kwa huduma yoyote inayofanya kazi fulani, kama vile mifano ya AI, programu, au kazi zisizo na seva.
+> 🎓 *Kazi* ni neno linalomaanisha huduma yoyote inayofanya kazi fulani, kama vile modeli za AI, programu au vitendaji visivyo na seva.
 
-Kwa mfano, unaweza kufundisha kifaa cha kugundua picha kwenye wingu, kisha kutoka wingu kupeleka kifaa hicho kwenye kifaa cha ukingo. Kifaa chako cha IoT kisha kinatuma picha kwenye kifaa cha ukingo kwa ajili ya kugundua, badala ya kutuma picha hizo kupitia mtandao. Ikiwa unahitaji kupeleka toleo jipya la mfano, unaweza kufundisha kwenye wingu na kutumia IoT Edge kusasisha mfano kwenye kifaa cha ukingo kwa toleo jipya.
+Kwa mfano, unaweza kufunza kiainishi cha picha kwenye wingu, kisha kukipeleka kutoka kwenye wingu hadi kwenye kifaa cha ukingoni. Kisha kifaa chako cha IoT hutuma picha kwenye kifaa hicho cha ukingoni ili ziainishwe, badala ya kuzituma kupitia intaneti. Ikiwa unahitaji kupeleka toleo jipya la modeli, unaweza kuifunza kwenye wingu na kutumia IoT Edge kusasisha modeli kwenye kifaa cha ukingoni hadi toleo jipya.
 
-> 🎓 Programu inayopelekwa kwenye IoT Edge inajulikana kama *moduli*. Kwa kawaida IoT Edge inaendesha moduli zinazowasiliana na IoT Hub, kama vile moduli za `edgeAgent` na `edgeHub`. Unapopeleka kifaa cha kugundua picha, kinapelekwa kama moduli ya ziada.
+> 🎓 Programu inayowekwa kwenye IoT Edge huitwa *moduli*. Kwa chaguomsingi, IoT Edge huendesha moduli zinazowasiliana na IoT Hub, kama vile `edgeAgent` na `edgeHub` moduli. Unapopeleka kiainishi cha picha, hupelekwa kama moduli ya ziada.
 
-IoT Edge imejengwa ndani ya IoT Hub, kwa hivyo unaweza kudhibiti vifaa vya ukingo kwa kutumia huduma sawa unayotumia kudhibiti vifaa vya IoT, kwa kiwango sawa cha usalama.
+IoT Edge imejengwa ndani ya IoT Hub, kwa hivyo unaweza kudhibiti vifaa vya ukingoni kwa kutumia huduma ileile unayotumia kudhibiti vifaa vya IoT, kwa kiwango kilekile cha usalama.
 
-IoT Edge inaendesha msimbo kutoka *kontena* - programu zilizojitegemea zinazofanya kazi kwa kujitenga na programu nyingine kwenye kompyuta yako. Unapoendesha kontena, linafanya kazi kama kompyuta tofauti inayofanya kazi ndani ya kompyuta yako, ikiwa na programu, huduma, na programu zake zinazofanya kazi. Mara nyingi kontena haziwezi kufikia chochote kwenye kompyuta yako isipokuwa uchague kushiriki vitu kama folda na kontena. Kontena kisha hufichua huduma kupitia mlango wazi ambao unaweza kuunganisha au kufichua kwenye mtandao wako.
+IoT Edge huendesha msimbo kutoka kwenye *makontena* - programu zinazojitosheleza ambazo huendeshwa zikiwa zimetengwa na programu nyingine kwenye kompyuta yako. Unapoendesha kontena, hufanya kazi kama kompyuta tofauti inayoendeshwa ndani ya kompyuta yako, ikiwa na programu, huduma na programu tumizi zake. Mara nyingi makontena hayawezi kufikia chochote kwenye kompyuta yako isipokuwa uchague kushiriki vitu kama folda na kontena. Kisha kontena hutoa huduma kupitia mlango ulio wazi ambao unaweza kuunganisha nao au kuufichua kwa mtandao wako.
 
-![Ombi la wavuti likielekezwa kwenye kontena](../../../../../translated_images/sw/container-web-browser.4ee81dd4f0d8838c.webp)
+![Ombi la wavuti lililoelekezwa upya hadi kwenye kontena](../../../../../translated_images/sw/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Kwa mfano, unaweza kuwa na kontena lenye tovuti inayofanya kazi kwenye mlango 80, mlango wa kawaida wa HTTP, na unaweza kisha kufichua kutoka kwa kompyuta yako pia kwenye mlango 80.
+Kwa mfano, unaweza kuwa na kontena linaloendesha tovuti kwenye mlango wa 80, ambao ndio mlango chaguomsingi wa HTTP, kisha unaweza kuifichua kwenye kompyuta yako kupitia mlango wa 80 pia.
 
-✅ Fanya utafiti: Soma kuhusu kontena na huduma kama Docker au Moby.
+✅ Fanya utafiti: Soma kuhusu makontena na huduma kama vile Docker au Moby.
 
-Unaweza kutumia Custom Vision kupakua vifaa vya kugundua picha na kuvipeleka kama kontena, ama moja kwa moja kwenye kifaa au kupitia IoT Edge. Mara tu vinapofanya kazi kwenye kontena, vinaweza kufikiwa kwa kutumia API ya REST sawa na toleo la wingu, lakini na endpoint ikielekeza kwenye kifaa cha ukingo kinachoendesha kontena.
+Unaweza kutumia Custom Vision kupakua viainishi vya picha na kuvipeleka kama makontena, ama kwa kuvitekeleza moja kwa moja kwenye kifaa au kuvipeleka kupitia IoT Edge. Vinapoendeshwa kwenye kontena, vinaweza kufikiwa kwa kutumia REST API ileile ya toleo la wingu, lakini sehemu ya mwisho huelekeza kwenye kifaa cha Edge kinachoendesha kontena.
 
 ## Sajili kifaa cha IoT Edge
 
-Ili kutumia kifaa cha IoT Edge, kinahitaji kusajiliwa kwenye IoT Hub.
+Ili kutumia kifaa cha IoT Edge, lazima kisajiliwe kwenye IoT Hub.
 
 ### Kazi - sajili kifaa cha IoT Edge
 
-1. Unda IoT Hub katika kikundi cha rasilimali `fruit-quality-detector`. Kipatie jina la kipekee linalohusiana na `fruit-quality-detector`.
+1. Unda IoT Hub katika `fruit-quality-detector` kikundi cha rasilimali. Ipe jina la kipekee linalotokana na `fruit-quality-detector`.
 
-1. Sajili kifaa cha IoT Edge kinachoitwa `fruit-quality-detector-edge` kwenye IoT Hub yako. Amri ya kufanya hivi ni sawa na ile inayotumika kusajili kifaa kisicho cha ukingo, isipokuwa unapitisha bendera ya `--edge-enabled`.
+1. Sajili kifaa cha IoT Edge kinachoitwa `fruit-quality-detector-edge` kwenye IoT Hub yako. Amri ya kufanya hivyo inafanana na ile inayotumiwa kusajili kifaa kisicho cha ukingoni, isipokuwa kwamba unaweka alama ya `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Ili kutumia kifaa cha IoT Edge, kinahitaji kusajiliwa kwenye IoT Hub.
                                       --hub-name <hub_name>
     ```
 
-    Badilisha `<hub_name>` na jina la IoT Hub yako.
+    Badilisha `<hub_name>` kwa jina la IoT Hub yako.
 
-1. Pata mnyororo wa muunganisho wa kifaa chako kwa kutumia amri ifuatayo:
+1. Pata mfuatano wa muunganisho wa kifaa chako kwa kutumia amri ifuatayo:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,90 +133,90 @@ Ili kutumia kifaa cha IoT Edge, kinahitaji kusajiliwa kwenye IoT Hub.
                                                       --hub-name <hub_name>
     ```
 
-    Badilisha `<hub_name>` na jina la IoT Hub yako.
+    Badilisha `<hub_name>` kwa jina la IoT Hub yako.
 
-    Chukua nakala ya mnyororo wa muunganisho unaoonyeshwa kwenye matokeo.
+    Take a copy of the connection string that is shown in the output.
 
 ## Sanidi kifaa cha IoT Edge
 
-Mara tu unapounda usajili wa kifaa cha ukingo kwenye IoT Hub yako, unaweza kusanidi kifaa cha ukingo.
+Baada ya kuunda usajili wa kifaa cha ukingoni katika IoT Hub yako, unaweza kukisanidi kifaa hicho.
 
-### Kazi - Sakinisha na anzisha IoT Edge Runtime
+### Kazi - Sakinisha na uanzishe IoT Edge Runtime
 
-**IoT Edge runtime inaendesha kontena za Linux pekee.** Inaweza kuendeshwa kwenye Linux, au kwenye Windows kwa kutumia Mashine za Virtual za Linux.
+**IoT Edge runtime huendesha makontena ya Linux pekee.** Inaweza kuendeshwa kwenye Linux, au kwenye Windows kwa kutumia Mashine Pepe za Linux.
 
-* Ikiwa unatumia Raspberry Pi kama kifaa chako cha IoT, basi hii inaendesha toleo linaloungwa mkono la Linux na inaweza kuwa mwenyeji wa IoT Edge runtime. Fuata [mwongozo wa kusakinisha Azure IoT Edge kwa Linux kwenye Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) kusakinisha IoT Edge na kuweka mnyororo wa muunganisho.
+* Ikiwa unatumia Raspberry Pi kama kifaa chako cha IoT, kinaendesha toleo la Linux linalotumika na kinaweza kuendesha IoT Edge runtime. Fuata mwongozo wa [kusakinisha Azure IoT Edge kwa Linux kwenye Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) ili kusakinisha IoT Edge na kuweka mfuatano wa muunganisho.
 
-    > 💁 Kumbuka, Raspberry Pi OS ni toleo la Debian Linux.
+    > 💁 Kumbuka, Raspberry Pi OS ni toleo linalotokana na Debian Linux.
 
-* Ikiwa hutumii Raspberry Pi, lakini una kompyuta ya Linux, unaweza kuendesha IoT Edge runtime. Fuata [mwongozo wa kusakinisha Azure IoT Edge kwa Linux kwenye Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) kusakinisha IoT Edge na kuweka mnyororo wa muunganisho.
+* Ikiwa hutumii Raspberry Pi lakini una kompyuta ya Linux, unaweza kuendesha IoT Edge runtime. Fuata mwongozo wa [kusakinisha Azure IoT Edge kwa Linux kwenye Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) ili kusakinisha IoT Edge na kuweka mfuatano wa muunganisho.
 
-* Ikiwa unatumia Windows, unaweza kusakinisha IoT Edge runtime kwenye Mashine ya Virtual ya Linux kwa kufuata [sehemu ya kusakinisha na kuanzisha IoT Edge runtime ya mwongozo wa kupeleka moduli yako ya kwanza ya IoT Edge kwenye kifaa cha Windows kwenye Microsoft docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Unaweza kusimama unapofikia sehemu ya *Deploy a module*.
+* Ikiwa unatumia Windows, unaweza kusakinisha IoT Edge runtime kwenye Mashine Pepe ya Linux kwa kufuata sehemu ya [kusakinisha na kuanzisha IoT Edge runtime katika mwongozo wa haraka wa kupeleka moduli yako ya kwanza ya IoT Edge kwenye kifaa cha Windows kwenye Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Unaweza kusimama unapofika kwenye sehemu ya *Peleka moduli* .
 
-* Ikiwa unatumia macOS, unaweza kuunda mashine ya virtual (VM) kwenye wingu kutumia kama kifaa chako cha IoT Edge. Hizi ni kompyuta unazoweza kuunda kwenye wingu na kufikia kupitia mtandao. Unaweza kuunda VM ya Linux yenye IoT Edge iliyosakinishwa. Fuata [mwongozo wa kuunda mashine ya virtual inayotumia IoT Edge](vm-iotedge.md) kwa maelekezo ya jinsi ya kufanya hivi.
+* Ikiwa unatumia macOS, unaweza kuunda mashine pepe (VM) kwenye wingu ili uitumie kama kifaa chako cha IoT Edge. Hizi ni kompyuta unazoweza kuunda kwenye wingu na kuzifikia kupitia intaneti. Unaweza kuunda VM ya Linux ambayo IoT Edge imesakinishwa. Fuata mwongozo wa [kuunda mashine pepe inayoendesha IoT Edge](vm-iotedge.md) kwa maelekezo ya jinsi ya kufanya hivyo.
 
-## Hamisha mfano wako
+## Hamisha modeli yako
 
-Ili kuendesha kifaa cha kugundua kwenye ukingo, kinahitaji kuhamishwa kutoka Custom Vision. Custom Vision inaweza kuzalisha aina mbili za mifano - mifano ya kawaida na mifano ya kompakt. Mifano ya kompakt hutumia mbinu mbalimbali kupunguza ukubwa wa mfano, kuufanya uwe mdogo wa kutosha kupakuliwa na kupelekwa kwenye vifaa vya IoT.
+Ili kuendesha kiainishi kwenye ukingoni, lazima kihamishwe kutoka Custom Vision. Custom Vision inaweza kutengeneza aina mbili za modeli—modeli za kawaida na modeli fupi. Modeli fupi hutumia mbinu mbalimbali kupunguza ukubwa wa modeli ili iwe ndogo vya kutosha kupakuliwa na kupelekwa kwenye vifaa vya IoT.
 
-Ulipounda kifaa cha kugundua picha, ulitumia kikoa cha *Food*, toleo la mfano ambalo limeboreshwa kwa mafunzo kwenye picha za chakula. Katika Custom Vision, unabadilisha kikoa cha mradi wako, ukitumia data yako ya mafunzo kufundisha mfano mpya na kikoa kipya. Kikoa vyote vinavyoungwa mkono na Custom Vision vinapatikana kama kawaida na kompakt.
+Ulipounda kiainishi cha picha, ulitumia *Food* kikoa, toleo la modeli lililoboreshwa kwa ajili ya kufunzwa kwa kutumia picha za vyakula. Katika Custom Vision, unaweza kubadilisha kikoa cha mradi wako na kutumia data yako ya mafunzo kufunza modeli mpya yenye kikoa kipya. Vikoa vyote vinavyotumika na Custom Vision vinapatikana kama modeli za kawaida na fupi.
 
-### Kazi - fundisha mfano wako kwa kutumia kikoa cha Food (compact)
-1. Fungua portal ya Custom Vision kwenye [CustomVision.ai](https://customvision.ai) na ingia ikiwa hujafungua tayari. Kisha fungua mradi wako wa `fruit-quality-detector`.
+### Kazi - funza modeli yako ukitumia kikoa cha Food cha (compact) kikoa
 
-1. Chagua kitufe cha **Settings** (alama ya ⚙).
+1. Fungua tovuti ya Custom Vision kwenye [CustomVision.ai](https://customvision.ai) na uingie ikiwa bado hujaifungua. Kisha fungua `fruit-quality-detector` mradi wako.
 
-1. Katika orodha ya *Domains*, chagua *Food (compact)*.
+1. Chagua kitufe cha **Settings** kitufe (ikoni ya ⚙)
 
-1. Chini ya *Export Capabilities*, hakikisha *Basic platforms (Tensorflow, CoreML, ONNX, ...)* imechaguliwa.
+1. Katika orodha ya *Domains* chagua *Food (compact)*
 
-1. Mwisho wa ukurasa wa Settings, chagua **Save Changes**.
+1. Chini ya *Uwezo wa Kuhamisha Nje*, hakikisha *Majukwaa ya Msingi (Tensorflow, CoreML, ONNX, ...)* imechaguliwa.
 
-1. Fundisha tena modeli kwa kubonyeza kitufe cha **Train**, ukichagua *Quick training*.
+1. Chini ya ukurasa wa Mipangilio, chagua **Hifadhi Mabadiliko**.
 
-### Kazi - Hamisha modeli yako
+1. Funza upya modeli kwa kutumia kitufe cha **Funza** na uchague *Mafunzo ya Haraka*.
 
-Baada ya modeli kufundishwa, inahitaji kuhamishwa kama kontena.
+### Kazi - hamisha modeli yako
 
-1. Chagua tabo ya **Performance**, na tafuta iteration yako ya hivi karibuni iliyofundishwa kwa kutumia compact domain.
+Baada ya modeli kufunzwa, inahitaji kuhamishwa kama kontena.
 
-1. Chagua kitufe cha **Export** juu.
+1. Chagua kichupo cha **Utendaji** na utafute marudio yako ya hivi karibuni yaliyofunzwa kwa kutumia kikoa kifupi.
 
-1. Chagua **DockerFile**, kisha chagua toleo linalolingana na kifaa chako cha edge:
+1. Chagua kitufe cha **Hamisha** kilicho juu.
 
-    * Ikiwa unatumia IoT Edge kwenye kompyuta ya Linux, kompyuta ya Windows au Virtual Machine, chagua toleo la *Linux*.
-    * Ikiwa unatumia IoT Edge kwenye Raspberry Pi, chagua toleo la *ARM (Raspberry Pi 3)*.
+1. Chagua **DockerFile**, kisha uchague toleo linalolingana na kifaa chako cha edge:
 
-    
-> 🎓 Docker ni mojawapo ya zana maarufu za kusimamia kontena, na DockerFile ni seti ya maagizo ya jinsi ya kusanidi kontena.
+    * Ikiwa unaendesha IoT Edge kwenye kompyuta ya Linux, kompyuta ya Windows au Mashine Pepe, chagua toleo la *Linux* .
+    * Ikiwa unaendesha IoT Edge kwenye Raspberry Pi, chagua toleo la *ARM (Raspberry Pi 3)* .
 
-1. Chagua **Export** ili Custom Vision iunde faili zinazohitajika, kisha **Download** ili kuzipakua kwenye faili ya zip.
+    > 🎓 Docker ni mojawapo ya zana maarufu zaidi za kudhibiti kontena, na DockerFile ni seti ya maagizo ya jinsi ya kusanidi kontena.
 
-1. Hifadhi faili kwenye kompyuta yako, kisha unzip folda hiyo.
+1. Chagua **Hamisha** ili Custom Vision iunde faili zinazohusika, kisha **Pakua** ili uzipakue katika faili ya zip.
 
-## Andaa kontena lako kwa ajili ya kupelekwa
+1. Hifadhi faili kwenye kompyuta yako, kisha fungua zipu ya folda.
 
-![Kontena zinajengwa kisha kusukumwa kwenye container registry, kisha kupelekwa kutoka container registry hadi kifaa cha edge kwa kutumia IoT Edge](../../../../../translated_images/sw/container-edge-flow.c246050dd60ceefd.webp)
+## Andaa kontena lako kwa ajili ya kusambaza
 
-Baada ya kupakua modeli yako, inahitaji kujengwa kuwa kontena, kisha kusukumwa kwenye container registry - eneo la mtandaoni ambapo unaweza kuhifadhi kontena. IoT Edge inaweza kisha kupakua kontena kutoka kwenye registry na kulisukuma kwenye kifaa chako.
+![Kontena huundwa kisha kusukumwa kwenye sajili ya kontena, halafu husambazwa kutoka kwenye sajili ya kontena hadi kwenye kifaa cha edge kwa kutumia IoT Edge](../../../../../translated_images/sw/container-edge-flow.c246050dd60ceefd.webp)
+
+Baada ya kupakua modeli yako, inahitaji kujengwa kuwa kontena, kisha kusukumwa kwenye sajili ya kontena - eneo la mtandaoni ambapo unaweza kuhifadhi kontena. Kisha IoT Edge inaweza kupakua kontena kutoka kwenye sajili na kulisukuma kwenye kifaa chako.
 
 ![Nembo ya Azure Container Registry](../../../../../translated_images/sw/azure-container-registry-logo.09494206991d4b29.webp)
 
-Container registry utakayotumia kwa somo hili ni Azure Container Registry. Huduma hii si ya bure, kwa hivyo ili kuokoa pesa hakikisha unafanya [usafi wa mradi wako](../../../clean-up.md) mara tu unapomaliza.
+Sajili ya kontena utakayotumia kwa somo hili ni Azure Container Registry. Huduma hii si ya bure, kwa hiyo ili kuokoa pesa hakikisha [unasafisha mradi wako](../../../clean-up.md) ukimaliza.
 
-> 💁 Unaweza kuona gharama za kutumia Azure Container Registry kwenye [ukurasa wa bei wa Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Unaweza kuona gharama za kutumia Azure Container Registry kwenye [ukurasa wa bei za Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Kazi - Sakinisha Docker
+### Kazi - sakinisha Docker
 
-Ili kujenga na kupeleka classifier, huenda ukahitaji kusakinisha [Docker](https://www.docker.com/).
+Ili kujenga na kusambaza kiainishaji, huenda ukahitaji kusakinisha [Docker](https://www.docker.com/).
 
-Utahitaji kufanya hivi tu ikiwa unapanga kujenga kontena kutoka kwenye kifaa tofauti na kile ulichosakinisha IoT Edge - kama sehemu ya kusakinisha IoT Edge, Docker inasakinishwa kwako.
+Utahitaji kufanya hivi tu ikiwa unapanga kujenga kontena lako kutoka kwenye kifaa tofauti na kile ulichosakinisha IoT Edge - Docker husakinishwa wakati wa kusakinisha IoT Edge.
 
-1. Ikiwa unajenga kontena la docker kwenye kifaa tofauti na kifaa chako cha IoT Edge, fuata maelekezo ya usakinishaji wa Docker kwenye [ukurasa wa usakinishaji wa Docker](https://www.docker.com/products/docker-desktop) ili kusakinisha Docker Desktop au injini ya Docker. Hakikisha inafanya kazi baada ya usakinishaji.
+1. Ikiwa unajenga kontena la Docker kwenye kifaa tofauti na kifaa chako cha IoT Edge, fuata maagizo ya usakinishaji wa Docker kwenye [ukurasa wa usakinishaji wa Docker](https://www.docker.com/products/docker-desktop) ili kusakinisha Docker Desktop au injini ya Docker. Hakikisha inafanya kazi baada ya usakinishaji.
 
-### Kazi - Unda rasilimali ya container registry
+### Kazi - unda rasilimali ya sajili ya kontena
 
-1. Endesha amri ifuatayo kutoka kwa Terminal au command prompt yako ili kuunda rasilimali ya Azure Container Registry:
+1. Tekeleza amri ifuatayo kutoka kwenye Terminal au kidokezo cha amri ili kuunda rasilimali ya Azure Container Registry:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -224,26 +224,26 @@ Utahitaji kufanya hivi tu ikiwa unapanga kujenga kontena kutoka kwenye kifaa tof
                   --name <Container registry name>
     ```
 
-    Badilisha `<Container registry name>` na jina la kipekee kwa container registry yako, ukitumia herufi na namba pekee. Jenga jina hili kuzunguka `fruitqualitydetector`. Jina hili linakuwa sehemu ya URL ya kufikia container registry, kwa hivyo linahitaji kuwa la kipekee kimataifa.
+    Badilisha `<Container registry name>` kwa jina la kipekee la sajili yako ya kontena, ukitumia herufi na nambari pekee. Lihusishe na `fruitqualitydetector`. Jina hili linakuwa sehemu ya URL ya kufikia sajili ya kontena, kwa hiyo lazima liwe la kipekee duniani kote.
 
-1. Ingia kwenye Azure Container Registry kwa amri ifuatayo:
+1. Ingia kwenye Azure Container Registry kwa kutumia amri ifuatayo:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Badilisha `<Container registry name>` na jina ulilotumia kwa container registry yako.
+    Badilisha `<Container registry name>` kwa jina ulilotumia kwa sajili yako ya kontena.
 
-1. Weka container registry katika hali ya admin ili uweze kuzalisha nenosiri kwa amri ifuatayo:
+1. Weka sajili ya kontena katika hali ya msimamizi ili uweze kuzalisha nenosiri kwa kutumia amri ifuatayo:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Badilisha `<Container registry name>` na jina ulilotumia kwa container registry yako.
+    Badilisha `<Container registry name>` kwa jina ulilotumia kwa sajili yako ya kontena.
 
-1. Zalisha nywila kwa container registry yako kwa amri ifuatayo:
+1. Tengeneza nywila za sajili yako ya kontena kwa kutumia amri ifuatayo:
 
     ```sh
      az acr credential renew --password-name password \
@@ -251,33 +251,33 @@ Utahitaji kufanya hivi tu ikiwa unapanga kujenga kontena kutoka kwenye kifaa tof
                              --name <Container registry name>
     ```
 
-    Badilisha `<Container registry name>` na jina ulilotumia kwa container registry yako.
+    Badilisha `<Container registry name>` kwa jina ulilotumia kwa sajili yako ya kontena.
 
-    Chukua nakala ya thamani ya `PASSWORD`, kwani utahitaji hii baadaye.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Kazi - Jenga kontena lako
+### Kazi - jenga kontena lako
 
-Kile ulichopakua kutoka Custom Vision kilikuwa DockerFile kilicho na maagizo ya jinsi kontena linapaswa kujengwa, pamoja na msimbo wa programu ambao utaendeshwa ndani ya kontena ili kuandaa modeli yako ya Custom Vision, pamoja na REST API ya kuipigia simu. Unaweza kutumia Docker kujenga kontena lililotambulishwa kutoka DockerFile, kisha kulisukuma kwenye container registry yako.
+Ulichopakua kutoka Custom Vision kilikuwa DockerFile chenye maagizo ya jinsi kontena linavyopaswa kujengwa, pamoja na msimbo wa programu utakaoendeshwa ndani ya kontena ili kupangisha modeli yako ya Custom Vision, pamoja na REST API ya kuiita. Unaweza kutumia Docker kujenga kontena lenye lebo kutoka kwenye DockerFile, kisha kulisukuma kwenye sajili yako ya kontena.
 
-> 🎓 Kontena hupewa tag inayofafanua jina na toleo lake. Unapohitaji kusasisha kontena unaweza kujenga kwa tag ile ile lakini toleo jipya.
+> 🎓 Kontena hupewa lebo inayofafanua jina na toleo lake. Unapohitaji kusasisha kontena, unaweza kulijenga kwa lebo ileile lakini kwa toleo jipya zaidi.
 
-1. Fungua terminal au command prompt yako na nenda kwenye modeli iliyopakuliwa ambayo uli unzip kutoka Custom Vision.
+1. Fungua terminal au kidokezo cha amri na uende kwenye modeli iliyofunguliwa kutoka kwenye zipu uliyopakua kutoka Custom Vision.
 
-1. Endesha amri ifuatayo ili kujenga na kutambulisha picha:
+1. Tekeleza amri ifuatayo ili kujenga na kuweka lebo kwenye picha:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Badilisha `<platform>` na jukwaa ambalo kontena hili litaendeshwa. Ikiwa unatumia IoT Edge kwenye Raspberry Pi, weka hii kuwa `linux/armhf`, vinginevyo weka hii kuwa `linux/amd64`.
+    Badilisha `<platform>` kwa jukwaa ambalo kontena hili litaendeshwa. Ikiwa unaendesha IoT Edge kwenye Raspberry Pi, liweke kuwa `linux/armhf`, vinginevyo liweke kuwa `linux/amd64`.
 
-    > 💁 Ikiwa unakimbia amri hii kutoka kifaa unachokimbia IoT Edge, kama vile Raspberry Pi, unaweza kuondoa sehemu ya `--platform <platform>` kwani inachukua jukwaa la sasa kwa chaguo-msingi.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Badilisha `<Container registry name>` na jina ulilotumia kwa container registry yako.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Ikiwa unatumia Linux au Raspberry Pi OS huenda ukahitaji kutumia `sudo` kuendesha amri hii.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker itajenga picha, ikisanidi programu zote zinazohitajika. Picha itatambulishwa kama `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -315,19 +315,19 @@ Kile ulichopakua kutoka Custom Vision kilikuwa DockerFile kilicho na maagizo ya 
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Kazi - Sukuma kontena lako kwenye container registry yako
+### Kazi - sukuma kontena lako kwenye sajili yako ya kontena
 
-1. Tumia amri ifuatayo kusukuma kontena lako kwenye container registry yako:
+1. Tumia amri ifuatayo kusukuma kontena lako kwenye sajili yako ya kontena:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Badilisha `<Container registry name>` na jina ulilotumia kwa container registry yako.
+    Badilisha `<Container registry name>` kwa jina ulilotumia kwa sajili yako ya kontena.
 
-    > 💁 Ikiwa unatumia Linux huenda ukahitaji kutumia `sudo` kuendesha amri hii.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Kontena litasukumwa kwenye container registry.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -345,14 +345,14 @@ Kile ulichopakua kutoka Custom Vision kilikuwa DockerFile kilicho na maagizo ya 
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Ili kuthibitisha usukumo, unaweza kuorodhesha kontena kwenye registry yako kwa amri ifuatayo:
+1. Ili kuthibitisha usukumaji, unaweza kuorodhesha kontena zilizo kwenye sajili yako kwa kutumia amri ifuatayo:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Badilisha `<Container registry name>` na jina ulilotumia kwa container registry yako.
+    Badilisha `<Container registry name>` kwa jina ulilotumia kwa sajili yako ya kontena.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -361,13 +361,13 @@ Kile ulichopakua kutoka Custom Vision kilikuwa DockerFile kilicho na maagizo ya 
     classifier
     ```
 
-    Utaona classifier yako ikiorodheshwa kwenye matokeo.
+    Utaona kiainishaji chako kimeorodheshwa kwenye matokeo.
 
-## Peleka kontena lako
+## Sambaza kontena lako
 
-Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupeleka unahitaji kufafanua deployment manifest - hati ya JSON inayoorodhesha moduli zitakazopelekwa kwenye kifaa cha edge.
+Sasa kontena lako linaweza kusambazwa kwenye kifaa chako cha IoT Edge. Ili kulisambaza, unahitaji kufafanua manifesti ya usambazaji - hati ya JSON inayoorodhesha moduli zitakazosambazwa kwenye kifaa cha edge.
 
-### Kazi - Unda deployment manifest
+### Kazi - unda manifesti ya usambazaji
 
 1. Unda faili mpya inayoitwa `deployment.json` mahali fulani kwenye kompyuta yako.
 
@@ -442,13 +442,13 @@ Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupele
     }
     ```
 
-    > 💁 Unaweza kupata faili hii kwenye folda ya [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Unaweza kupata faili hii kwenye folda ya [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Badilisha sehemu tatu za `<Container registry name>` na jina ulilotumia kwa container registry yako. Moja iko kwenye sehemu ya moduli ya `ImageClassifier`, nyingine mbili ziko kwenye sehemu ya `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Badilisha `<Container registry password>` kwenye sehemu ya `registryCredentials` na nywila ya container registry yako.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Kutoka folda inayoshikilia deployment manifest yako, endesha amri ifuatayo:
+1. Kutoka kwenye folda iliyo na manifesti yako ya usambazaji, tekeleza amri ifuatayo:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -456,17 +456,17 @@ Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupele
                             --hub-name <hub_name>
     ```
 
-    Badilisha `<hub_name>` na jina la IoT Hub yako.
+    Badilisha `<hub_name>` kwa jina la IoT Hub yako.
 
-    Moduli ya image classifier itapelekwa kwenye kifaa chako cha edge.
+    The image classifier module will be deployed to your edge device.
 
-### Kazi - Thibitisha classifier inaendesha
+### Kazi - thibitisha kuwa kiainishaji kinafanya kazi
 
 1. Unganisha kwenye kifaa cha IoT Edge:
 
-    * Ikiwa unatumia Raspberry Pi kuendesha IoT Edge, unganisha kwa ssh kutoka terminal yako, au kupitia session ya mbali ya SSH kwenye VS Code.
-    * Ikiwa unatumia IoT Edge kwenye kontena la Linux kwenye Windows, fuata hatua kwenye [mwongozo wa kuthibitisha usanidi uliofanikiwa](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) kuungana na kifaa cha IoT Edge.
-    * Ikiwa unatumia IoT Edge kwenye mashine ya virtual, unaweza SSH kwenye mashine kwa kutumia `adminUsername` na `password` ulizoweka wakati wa kuunda VM, na kutumia aidha anwani ya IP au jina la DNS:
+    * Ikiwa unatumia Raspberry Pi kuendesha IoT Edge, unganisha kwa kutumia ssh kutoka kwenye terminal yako au kupitia kipindi cha SSH cha mbali katika VS Code
+    * Ikiwa unaendesha IoT Edge katika kontena la Linux kwenye Windows, fuata hatua zilizo kwenye [mwongozo wa kuthibitisha usanidi uliofanikiwa](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) ili kuunganisha kwenye kifaa cha IoT Edge.
+    * Ikiwa unaendesha IoT Edge kwenye mashine pepe, unaweza kutumia SSH kuingia kwenye mashine kwa kutumia `adminUsername` na `password` ulizoweka wakati wa kuunda VM, na utumie anwani ya IP au jina la DNS:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -478,17 +478,17 @@ Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupele
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Ingiza nywila yako unapoulizwa.
+        Ingiza nenosiri lako utakapoombwa
 
-1. Mara tu umeunganishwa, endesha amri ifuatayo kupata orodha ya moduli za IoT Edge:
+1. Baada ya kuunganishwa, tekeleza amri ifuatayo ili kupata orodha ya moduli za IoT Edge:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Huenda ukahitaji kuendesha amri hii na `sudo`.
+    > 💁 Huenda ukahitaji kutekeleza amri hii kwa kutumia `sudo`.
 
-    Utaona moduli zinazoendesha:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -498,13 +498,13 @@ Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupele
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Angalia logi za moduli ya Image classifier kwa amri ifuatayo:
+1. Angalia kumbukumbu za moduli ya Kiainishaji picha kwa kutumia amri ifuatayo:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Huenda ukahitaji kuendesha amri hii na `sudo`.
+    > 💁 Huenda ukahitaji kutekeleza amri hii kwa kutumia `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -522,18 +522,18 @@ Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupele
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Kazi - Jaribu image classifier
+### Kazi - jaribu kiainishaji picha
 
-1. Unaweza kutumia CURL kujaribu image classifier kwa kutumia anwani ya IP au jina la mwenyeji wa kompyuta inayokimbia IoT Edge agent. Tafuta anwani ya IP:
+1. Unaweza kutumia CURL kujaribu kiainishaji picha kwa kutumia anwani ya IP au jina la mpangishaji la kompyuta inayoendesha wakala wa IoT Edge. Tafuta anwani ya IP:
 
-    * Ikiwa uko kwenye mashine ile ile ambayo IoT Edge inaendesha, unaweza kutumia `localhost` kama jina la mwenyeji.
-    * Ikiwa unatumia VM, unaweza kutumia aidha anwani ya IP au jina la DNS la VM.
-    * Vinginevyo unaweza kupata anwani ya IP ya mashine inayokimbia IoT Edge:
-      * Kwenye Windows 10, fuata [mwongozo wa kupata anwani yako ya IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Kwenye macOS, fuata [jinsi ya kupata anwani yako ya IP kwenye Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Kwenye Linux, fuata sehemu ya kupata anwani yako ya IP ya kibinafsi kwenye [jinsi ya kupata anwani yako ya IP kwenye Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Ikiwa unatumia mashine ileile ambayo IoT Edge inaendeshwa, unaweza kutumia `localhost` kama jina la mpangishaji.
+    * Ikiwa unatumia VM, unaweza kutumia anwani ya IP au jina la DNS la VM
+    * Vinginevyo, unaweza kupata anwani ya IP ya mashine inayoendesha IoT Edge:
+      * Kwenye Windows 10, fuata mwongozo wa [kutafuta anwani yako ya IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Kwenye macOS, fuata mwongozo wa [jinsi ya kupata anwani yako ya IP kwenye Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Kwenye Linux, fuata sehemu ya kutafuta anwani yako ya IP ya faragha katika [mwongozo wa jinsi ya kupata anwani yako ya IP kwenye Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Unaweza kujaribu kontena kwa faili ya ndani kwa kuendesha amri ya curl ifuatayo:
+1. Unaweza kujaribu kontena kwa kutumia faili ya ndani kwa kutekeleza amri ifuatayo ya curl:
 
     ```sh
     curl --location \
@@ -542,9 +542,9 @@ Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupele
          --data-binary '@<file_Name>' 
     ```
 
-    Badilisha `<IP address or name>` na anwani ya IP au jina la mwenyeji wa kompyuta inayokimbia IoT Edge. Badilisha `<file_Name>` na jina la faili ya kujaribu.
+    Badilisha `<IP address or name>` kwa anwani ya IP au jina la mpangishaji la kompyuta inayoendesha IoT Edge. Badilisha `<file_Name>` kwa jina la faili la kujaribu.
 
-    Utaona matokeo ya utabiri kwenye matokeo:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -569,50 +569,52 @@ Kontena lako sasa linaweza kupelekwa kwenye kifaa chako cha IoT Edge. Ili kupele
     }
     ```
 
-    > 💁 Hakuna haja ya kutoa ufunguo wa utabiri hapa, kwani hii haitumii rasilimali ya Azure. Badala yake usalama ungewekwa kwenye mtandao wa ndani kulingana na mahitaji ya usalama wa ndani, badala ya kutegemea endpoint ya umma na API key.
+    > 💁 Hakuna haja ya kutoa ufunguo wa utabiri hapa, kwa kuwa hili halitumii rasilimali ya Azure. Badala yake, usalama utasanidiwa kwenye mtandao wa ndani kulingana na mahitaji ya usalama ya ndani, badala ya kutegemea mwisho wa huduma wa umma na ufunguo wa API.
 
 ## Tumia kifaa chako cha IoT Edge
 
-Sasa kwamba Image Classifier yako imepelekwa kwenye kifaa cha IoT Edge, unaweza kuitumia kutoka kifaa chako cha IoT.
+Sasa kwa kuwa Kiainishaji picha chako kimesambazwa kwenye kifaa cha IoT Edge, unaweza kukitumia kutoka kwenye kifaa chako cha IoT.
 
-### Kazi - Tumia kifaa chako cha IoT Edge
+### Kazi - tumia kifaa chako cha IoT Edge
 
-Fanya kazi kupitia mwongozo husika ili kuainisha picha kwa kutumia IoT Edge classifier:
+Fuata mwongozo husika ili kuainisha picha kwa kutumia kiainishaji cha IoT Edge:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [Kompyuta ya bodi moja - Raspberry Pi/Kifaa cha IoT cha Virtual](single-board-computer.md)
+* [Kompyuta ya bodi moja - Raspberry Pi/Kifaa pepe cha IoT](single-board-computer.md)
 
-### Kufundisha tena modeli
+### Kufunza upya modeli
 
-Moja ya changamoto za kuendesha image classifiers kwenye IoT Edge ni kwamba hazijaunganishwa na mradi wako wa Custom Vision. Ikiwa utaangalia tabo ya **Predictions** kwenye Custom Vision hutapata picha zilizoorodheshwa kwa kutumia classifier inayotegemea Edge.
+Mojawapo ya hasara za kuendesha viainishaji picha kwenye IoT Edge ni kwamba havijaunganishwa na mradi wako wa Custom Vision. Ukiangalia kichupo cha **Utabiri** katika Custom Vision, hutaona picha zilizoainishwa kwa kutumia kiainishaji kinachoendeshwa kwenye Edge.
 
-Hii ni tabia inayotarajiwa - picha hazitumwi kwenye wingu kwa ajili ya uainishaji, kwa hivyo hazitapatikana kwenye wingu. Moja ya faida za kutumia IoT Edge ni faragha, kuhakikisha kwamba picha hazitoki kwenye mtandao wako, nyingine ni uwezo wa kufanya kazi bila mtandao, kwa hivyo hakuna kutegemea kupakia picha wakati kifaa hakina muunganisho wa mtandao. Changamoto ni kuboresha modeli yako - ungehitaji kutekeleza njia nyingine ya kuhifadhi picha ambazo zinaweza kuainishwa tena kwa mikono ili kuboresha na kufundisha tena image classifier.
+Huu ndio mwenendo unaotarajiwa - picha hazitumwi kwenye wingu ili kuainishwa, kwa hiyo hazitapatikana kwenye wingu. Mojawapo ya faida za kutumia IoT Edge ni faragha, inayohakikisha kuwa picha haziondoki kwenye mtandao wako; faida nyingine ni uwezo wa kufanya kazi bila mtandao, kwa hiyo huhitaji kupakia picha wakati kifaa hakina muunganisho wa intaneti. Hasara yake ni kuboresha modeli yako - utahitaji kutekeleza njia nyingine ya kuhifadhi picha ambazo zinaweza kuainishwa upya kwa mikono ili kuboresha na kufunza upya kiainishaji picha.
 
-✅ Fikiria njia za kupakia picha ili kufundisha tena classifier.
+✅ Fikiria njia za kupakia picha ili kufunza kiainishaji upya.
 
 ---
 
 ## 🚀 Changamoto
 
-Kuendesha modeli za AI kwenye vifaa vya edge kunaweza kuwa haraka kuliko kwenye wingu - hatua ya mtandao ni fupi. Pia inaweza kuwa polepole kwani vifaa vinavyoendesha modeli vinaweza kuwa na uwezo mdogo wa maunzi kuliko wingu.
+Kuendesha modeli za AI kwenye vifaa vya edge kunaweza kuwa haraka zaidi kuliko kwenye wingu - umbali wa mtandao ni mfupi zaidi. Pia kunaweza kuwa polepole zaidi, kwa kuwa maunzi yanayoendesha modeli huenda yasiwe na nguvu kama ya wingu.
 
-Fanya vipimo na linganisha ikiwa simu kwa kifaa chako cha edge ni haraka au polepole kuliko simu kwa wingu? Fikiria sababu za kuelezea tofauti, au kutokuwepo kwa tofauti. Tafiti njia za kuendesha modeli za AI haraka kwenye edge kwa kutumia maunzi maalum.
+Pima muda na ulinganishe ikiwa ombi kwa kifaa chako cha edge ni la haraka au la polepole kuliko ombi kwa wingu. Fikiria sababu zinazoweza kueleza tofauti hiyo, au kutokuwepo kwa tofauti. Chunguza njia za kuendesha modeli za AI kwa kasi zaidi kwenye edge kwa kutumia maunzi maalumu.
 
-## Maswali ya baada ya somo
+## Jaribio la baada ya mhadhara
 
-[Maswali ya baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Jaribio la baada ya mhadhara](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
 ## Mapitio na Kujisomea
 
-* Soma zaidi kuhusu kontena kwenye [ukurasa wa uhalisia wa OS kwenye Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Soma zaidi kuhusu kompyuta ya ukingo, kwa msisitizo juu ya jinsi 5G inaweza kusaidia kupanua kompyuta ya ukingo katika [makala ya "kompyuta ya ukingo ni nini na kwa nini ni muhimu?" kwenye NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Jifunze zaidi kuhusu kuendesha huduma za AI katika IoT Edge kwa kutazama [kipindi cha "jifunze jinsi ya kutumia Azure IoT Edge kwenye huduma ya AI iliyojengwa tayari kwenye Ukingo kufanya utambuzi wa lugha" cha Learn Live kwenye Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Soma zaidi kuhusu kontena kwenye [ukurasa wa uvirtuishaji wa kiwango cha mfumo wa uendeshaji kwenye Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization)
+* Soma zaidi kuhusu kompyuta za edge, ukisisitiza jinsi 5G inavyoweza kusaidia kupanua kompyuta za edge katika [makala ya NetworkWorld: kompyuta za edge ni nini na kwa nini ni muhimu?](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Jifunze zaidi kuhusu kuendesha huduma za AI katika IoT Edge kwa kutazama [kipindi cha Learn Live kwenye Microsoft Channel9: jifunze jinsi ya kutumia Azure IoT Edge kwenye huduma ya AI iliyojengwa awali kwenye Edge ili kutambua lugha](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
-## Kazi
+## Kazi ya ziada
 
-[Endesha huduma nyingine kwenye ukingo](assignment.md)
+[Endesha huduma nyingine kwenye edge](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

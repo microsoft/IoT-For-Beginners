@@ -1,20 +1,22 @@
-# Építs egy új IoT eszközt
+# Építs egy új IoT-eszközt
 
-## Útmutató
+## Utasítások
 
-Az elmúlt 6 leckében megtanultad, hogyan alkalmazd a digitális mezőgazdaságot, és hogyan használj IoT eszközöket adatok gyűjtésére a növénynövekedés előrejelzéséhez, valamint az öntözés automatizálásához a talajnedvesség mérései alapján.
+Az elmúlt 6 leckében megismerkedtél a digitális mezőgazdasággal, valamint azzal, hogyan használhatók IoT-eszközök adatgyűjtésre a növények növekedésének előrejelzéséhez, és az öntözés automatizálására a talajnedvesség mérési adatai alapján.
 
-Használd fel a tanultakat, hogy építs egy új IoT eszközt egy általad választott szenzorral és aktuátorral. Küldj telemetriát egy IoT Hubba, és használd azt az aktuátor vezérlésére szerver nélküli kód segítségével. Használhatsz olyan szenzort és aktuátort, amelyet már használtál ebben vagy az előző projektben, vagy ha van más hardvered, próbálj ki valami újat.
+Használd fel a tanultakat egy új IoT-eszköz építéséhez, az általad választott érzékelővel és aktuátorral. Küldj telemetriai adatokat egy IoT Hubba, majd használd ezeket az adatok alapján egy aktuátor vezérlésére kiszolgáló nélküli kóddal. Használhatsz olyan érzékelőt és aktuátort, amelyet már használtál ebben vagy az előző projektben, de ha van más hardvered, próbálj ki valami újat.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiemelkedő | Megfelelő | Fejlesztésre szorul |
-| --------- | ---------- | --------- | ------------------- |
-| IoT eszköz kódolása szenzorral és aktuátorral | Olyan IoT eszközt kódolt, amely működik szenzorral és aktuátorral | Olyan IoT eszközt kódolt, amely működik szenzorral vagy aktuátorral | Nem sikerült olyan IoT eszközt kódolni, amely működik szenzorral vagy aktuátorral |
-| IoT eszköz csatlakoztatása IoT Hubhoz | Sikeresen telepített egy IoT Hubot, küldött telemetriát, és fogadott parancsokat | Sikeresen telepített egy IoT Hubot, és telemetriát küldött vagy parancsokat fogadott | Nem sikerült telepíteni egy IoT Hubot, és kommunikálni vele IoT eszközről |
-| Aktuátor vezérlése szerver nélküli kóddal | Sikeresen telepített egy Azure Function-t, amely telemetriai események által vezérli az eszközt | Sikeresen telepített egy Azure Function-t, amely telemetriai események által aktiválódik, de nem sikerült vezérelni az aktuátort | Nem sikerült telepíteni egy Azure Function-t |
+| Szempontok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| IoT-eszköz kódolása érzékelő és aktuátor használatára | Olyan IoT-eszközt kódolt, amely érzékelővel és aktuátorral is működik | Olyan IoT-eszközt kódolt, amely érzékelővel vagy aktuátorral működik | Nem tudott olyan IoT-eszközt kódolni, amely érzékelőt vagy aktuátort használ |
+| Az IoT-eszköz csatlakoztatása az IoT Hubhoz | Üzembe tudott helyezni egy IoT Hubot, telemetriai adatokat küldött neki, és parancsokat fogadott tőle | Üzembe tudott helyezni egy IoT Hubot, és vagy telemetriai adatokat küldött neki, vagy parancsokat fogadott tőle | Nem tudott üzembe helyezni egy IoT Hubot, és IoT-eszközről kommunikálni vele |
+| Az aktuátor vezérlése kiszolgáló nélküli kóddal | Üzembe tudott helyezni egy Azure Functiont, amely telemetriai események hatására vezérli az eszközt | Üzembe tudott helyezni egy Azure Functiont, amely telemetriai események hatására fut le, de nem tudta vezérelni az aktuátort | Nem tudott üzembe helyezni egy Azure Functiont |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

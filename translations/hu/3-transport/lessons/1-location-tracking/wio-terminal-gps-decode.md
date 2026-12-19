@@ -1,37 +1,37 @@
-# GPS adatok dekódolása - Wio Terminal
+# GPS-adatok dekódolása – Wio Terminal
 
-Ebben a leckében dekódolni fogod a GPS szenzortól a Wio Terminal által olvasott NMEA üzeneteket, és kinyered a szélességi és hosszúsági adatokat.
+A lecke ezen részében dekódolod a Wio Terminal által a GPS-érzékelőtől beolvasott NMEA-üzeneteket, és kinyered belőlük a szélességi és hosszúsági koordinátákat.
 
-## GPS adatok dekódolása
+## GPS-adatok dekódolása
 
-Miután a nyers NMEA adatokat beolvastad a soros portból, egy nyílt forráskódú NMEA könyvtár segítségével dekódolhatod azokat.
+Miután a nyers NMEA-adatokat beolvastad a soros portról, egy nyílt forráskódú NMEA-könyvtár segítségével dekódolhatod őket.
 
-### Feladat - GPS adatok dekódolása
+### Feladat – GPS-adatok dekódolása
 
-Programozd be az eszközt, hogy dekódolja a GPS adatokat.
+Programozd be az eszközt a GPS-adatok dekódolására.
 
-1. Nyisd meg a `gps-sensor` alkalmazás projektet, ha még nincs megnyitva.
+1. Nyisd meg a `gps-sensor` alkalmazásprojektet, ha még nincs megnyitva
 
-1. Adj hozzá egy könyvtárfüggőséget a [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) könyvtárhoz a projekt `platformio.ini` fájljában. Ez a könyvtár tartalmazza az NMEA adatok dekódolásához szükséges kódot.
+1. Adj hozzá egy könyvtárfüggőséget a [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) könyvtárhoz a projekt `platformio.ini` fájljában. Ez a könyvtár az NMEA-adatok dekódolásához szükséges kódot tartalmazza.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. A `main.cpp` fájlban adj hozzá egy include direktívát a TinyGPSPlus könyvtárhoz:
+1. A `main.cpp`fájlban adj hozzá egy include direktívát a TinyGPSPlus könyvtárhoz:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. A `Serial3` deklarációja alatt deklarálj egy TinyGPSPlus objektumot az NMEA mondatok feldolgozásához:
+1. A(z) `Serial3`deklarációja alatt deklarálj egy TinyGPSPlus objektumot az NMEA-mondatok feldolgozásához:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Módosítsd a `printGPSData` függvény tartalmát az alábbiakra:
+1. Módosítsd a(z) `printGPSData` függvény tartalmát a következőre:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programozd be az eszközt, hogy dekódolja a GPS adatokat.
     }
     ```
 
-    Ez a kód beolvassa a következő karaktert az UART soros portból a `gps` NMEA dekóderbe. Minden karakter után ellenőrzi, hogy a dekóder olvasott-e érvényes mondatot, majd azt is, hogy olvasott-e érvényes helyadatot. Ha a helyadat érvényes, elküldi azt a soros monitorra, valamint megjeleníti a fixáláshoz hozzájáruló műholdak számát.
+    Ez a kód beolvassa a következő karaktert az UART soros portról a `gps` NMEA-dekóderbe. Minden karakter után ellenőrzi, hogy a dekóder beolvasott-e egy érvényes mondatot, majd azt is, hogy beolvasott-e egy érvényes helyadatot. Ha a helyadat érvényes, elküldi a soros monitorra azoknak a műholdaknak a számával együtt, amelyek hozzájárultak a pozíció meghatározásához.
 
-1. Fordítsd le és töltsd fel a kódot a Wio Terminalra.
+1. Fordítsd le, majd töltsd fel a kódot a Wio Terminalra.
 
-1. Feltöltés után a soros monitor segítségével figyelheted a GPS helyadatokat.
+1. A feltöltés után a soros monitorral megfigyelheted a GPS helyadatait.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programozd be az eszközt, hogy dekódolja a GPS adatokat.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) mappában.
+> 💁 Ezt a kódot a [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) mappában találod.
 
-😀 Sikeresen elkészítetted a GPS szenzor programot adatdekódolással!
+😀 Sikeresen elkészítetted a GPS-érzékelő adatdekódoló programját!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

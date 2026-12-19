@@ -2,19 +2,21 @@
 
 ## Maelekezo
 
-Sentensi za NMEA zinazotoka kwenye kihisi chako cha GPS zina data nyingine zaidi ya eneo. Chunguza data ya ziada, na uitumie kwenye kifaa chako cha IoT.
+Sentensi za NMEA zinazotoka kwenye kihisi chako cha GPS zina data nyingine pamoja na eneo. Chunguza data hiyo ya ziada, na uitumie kwenye kifaa chako cha IoT.
 
-Kwa mfano - je, unaweza kupata tarehe na saa ya sasa? Ikiwa unatumia microcontroller, je, unaweza kuweka saa ukitumia data ya GPS kwa njia ile ile uliyotumia ishara za NTP kwenye mradi uliopita? Je, unaweza kupata mwinuko (urefu wako juu ya usawa wa bahari), au kasi yako ya sasa?
+Kwa mfano, je, unaweza kupata tarehe na saa ya sasa? Ikiwa unatumia kidhibiti kidogo, je, unaweza kuweka saa kwa kutumia data ya GPS kwa njia ileile unayotumia kuweka saa kwa kutumia mawimbi ya NTP katika mradi uliotangulia? Je, unaweza kupata mwinuko (urefu wako juu ya usawa wa bahari), au kasi yako ya sasa?
 
-Ikiwa unatumia kifaa cha IoT cha virtual, basi unaweza kupata baadhi ya data hii kwa kutuma sentensi za NMEA zinazozalishwa ukitumia zana [nmeagen.org](https://www.nmeagen.org).
+Ikiwa unatumia kifaa pepe cha IoT, unaweza kupata baadhi ya data hii kwa kutuma sentensi za NMEA zilizozalishwa kwa kutumia zana [nmeagen.org](https://www.nmeagen.org).
 
-## Rubric
+## Vigezo vya tathmini
 
-| Kigezo | Bora Zaidi | Inaridhisha | Inahitaji Kuboreshwa |
-| ------- | ----------- | ----------- | -------------------- |
-| Kupata data zaidi ya GPS | Anaweza kupata na kutumia data zaidi ya GPS, iwe kama telemetry au kuanzisha kifaa cha IoT | Anaweza kupata data zaidi ya GPS, lakini hawezi kuitumia | Hawezi kupata data zaidi ya GPS |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Pata data zaidi za GPS | Anaweza kupata na kutumia data zaidi za GPS, ama kama data ya telemetry au kuweka kifaa cha IoT | Anaweza kupata data zaidi za GPS, lakini hawezi kuitumia | Hawezi kupata data zaidi za GPS |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya binadamu ya kitaalamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

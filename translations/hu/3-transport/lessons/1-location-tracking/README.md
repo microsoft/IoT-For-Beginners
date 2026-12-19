@@ -1,205 +1,211 @@
 # Helymeghatározás
 
-![A leckéről készült sketchnote áttekintése](../../../../../translated_images/hu/lesson-11.9fddbac4b664c6d5.webp)
+![Az óra vázlatos áttekintése](../../../../../translated_images/hu/lesson-11.9fddbac4b664c6d5.webp)
 
-> Sketchnote készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> A vázlatot készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Bevezetés
 
-Az élelmiszer eljuttatásának fő folyamata a termelőtől a fogyasztóig magában foglalja a termények dobozainak teherautókra, hajókra, repülőgépekre vagy más kereskedelmi szállítóeszközökre való felrakását, majd az élelmiszer kiszállítását valahová – akár közvetlenül a vásárlóhoz, akár egy központi elosztóhelyre vagy raktárba feldolgozás céljából. Az egész, a termelőtől a fogyasztóig tartó folyamatot *ellátási láncnak* nevezzük. Az alábbi videó az Arizona State University W. P. Carey School of Business-től részletesebben bemutatja az ellátási lánc fogalmát és annak kezelését.
+Az élelmiszer gazdától fogyasztóhoz juttatásának fő folyamata során a terményes ládákat teherautókra, hajókra, repülőgépekre vagy más kereskedelmi szállítóeszközökre rakodják, majd az élelmiszert valahová elszállítják – közvetlenül a vásárlóhoz vagy egy központi elosztóhelyre, illetve raktárba feldolgozásra. A teljes, gazdaságtól fogyasztóig tartó folyamat az úgynevezett *ellátási lánc*. Az alábbi, az Arizona State University W. P. Carey School of Business által készített videó részletesebben mutatja be az ellátási lánc fogalmát és irányítását.
 
-[![Mi az ellátási lánc menedzsment? Videó az Arizona State University W. P. Carey School of Business-től](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Mi az ellátásilánc-menedzsment? Videó az Arizona State University W. P. Carey School of Business intézményétől](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
 > 🎥 Kattints a fenti képre a videó megtekintéséhez
 
-Az IoT eszközök hozzáadása drasztikusan javíthatja az ellátási láncot, lehetővé téve az áruk helyének nyomon követését, a szállítás és árukezelés jobb megtervezését, valamint gyorsabb reagálást a problémákra.
+Az IoT-eszközök jelentősen fejleszthetik az ellátási láncot: nyomon követheted az áruk helyét, jobban megtervezheted a szállítást és az áruk kezelését, valamint gyorsabban reagálhatsz a problémákra.
 
-Ha egy járműflottát, például teherautókat kezelünk, hasznos tudni, hogy egy adott időpontban hol tartózkodik az egyes járművek. A járműveket GPS érzékelőkkel lehet felszerelni, amelyek elküldik helyzetüket az IoT rendszereknek, lehetővé téve a tulajdonosok számára, hogy pontosan meghatározzák a helyzetüket, lássák az általuk megtett útvonalat, és tudják, mikor érkeznek meg a célállomásra. A legtöbb jármű WiFi lefedettségen kívül működik, ezért mobilhálózatokat használnak az ilyen típusú adatok továbbítására. Néha a GPS érzékelő összetettebb IoT eszközökbe, például elektronikus menetnaplókba van beépítve. Ezek az eszközök nyomon követik, hogy egy teherautó mennyi ideje van úton, hogy biztosítsák a sofőrök megfelelését a helyi munkaidőre vonatkozó törvényeknek.
+Egy járműflotta, például teherautók kezelésekor hasznos tudni, hogy az egyes járművek hol vannak egy adott időpontban. A járművek GPS-érzékelőkkel szerelhetők fel, amelyek elküldik a helyzetüket az IoT-rendszereknek. Így a tulajdonosok pontosan meghatározhatják a helyüket, láthatják a megtett útvonalat, és tudhatják, mikor érkeznek meg a célállomásra. A legtöbb jármű a Wi-Fi-lefedettségen kívül közlekedik, ezért mobilhálózatot használ az ilyen adatok továbbítására. A GPS-érzékelő néha összetettebb IoT-eszközökbe, például elektronikus menetíró készülékekbe van beépítve. Ezek az eszközök nyomon követik, hogy mennyi ideje van úton a teherautó, így ellenőrizhető, hogy a járművezetők betartják-e a munkaidőre vonatkozó helyi törvényeket.
 
-Ebben a leckében megtanulod, hogyan lehet nyomon követni egy jármű helyzetét egy Globális Helymeghatározó Rendszer (GPS) érzékelő segítségével.
+Ebben az órában megtanulod, hogyan követheted nyomon egy jármű helyzetét egy globális helymeghatározó rendszer (GPS-) érzékelőjével.
 
-A lecke során az alábbi témákat érintjük:
+Ebben az órában a következőkről lesz szó:
 
-* [Kapcsolt járművek](../../../../../3-transport/lessons/1-location-tracking)
-* [Térbeli koordináták](../../../../../3-transport/lessons/1-location-tracking)
-* [Globális Helymeghatározó Rendszerek (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS érzékelő adatok olvasása](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS adatok](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS érzékelő adatok dekódolása](../../../../../3-transport/lessons/1-location-tracking)
+* [Összekapcsolt járművek](#connected-vehicles)
+* [Térinformatikai koordináták](#geospatial-coordinates)
+* [Globális helymeghatározó rendszerek (GPS)](#global-positioning-systems-gps)
+* [GPS-érzékelő adatainak beolvasása](#read-gps-sensor-data)
+* [NMEA GPS-adatok](#nmea-gps-data)
+* [GPS-érzékelő adatainak dekódolása](#decode-gps-sensor-data)
 
-## Kapcsolt járművek
+## Összekapcsolt járművek
 
-Az IoT átalakítja az áruszállítás módját azáltal, hogy *kapcsolt járművek* flottáit hozza létre. Ezek a járművek kapcsolódnak központi IT rendszerekhez, amelyek információkat küldenek a helyzetükről és más érzékelő adataikról. A kapcsolt járművek flottájának számos előnye van:
+Az IoT átalakítja az áruszállítást azáltal, hogy *összekapcsolt járművekből*. álló flottákat hoz létre. Ezek a járművek kapcsolatban állnak központi informatikai rendszerekkel, amelyek jelentik a helyzetüket és más érzékelőadatokat. Az összekapcsolt járművekből álló flotta számos előnnyel jár:
 
-* Helymeghatározás – bármikor pontosan meghatározható, hol tartózkodik egy jármű, lehetővé téve:
+* Helymeghatározás – bármikor pontosan meghatározhatod, hol van egy jármű, így:
 
-  * Értesítések fogadását, amikor egy jármű közel van a célállomáshoz, hogy felkészítsék a kirakodó csapatot
-  * Ellopott járművek helyének meghatározását
-  * Hely- és útvonaladatok kombinálását forgalmi problémákkal, hogy lehetővé tegye a járművek útvonalának módosítását az utazás közben
-  * Adózási megfelelés biztosítását. Egyes országok díjat számítanak fel a közutakon megtett kilométerek alapján (például [Útdíj Új-Zélandon](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), így könnyebb kiszámítani a fizetendő adót, ha tudjuk, mikor van egy jármű közúton vagy magánúton.
-  * Karbantartó csapatok küldését meghibásodás esetén a megfelelő helyre
+  * Értesítést kaphatsz, amikor egy jármű hamarosan megérkezik a célállomásra, hogy felkészíthesd a kirakodócsapatot
+  * Megtalálhatod az ellopott járműveket
+  * A helyadatokat és az útvonaladatokat a forgalmi problémákkal kombinálva menet közben más útvonalra irányíthatod a járműveket
+  * Betarthatod az adózási előírásokat. Egyes országokban a járműveket a közutakon megtett kilométerek alapján terhelik adóval, (például [Új-Zéland közúthasználati díja](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/))esetében, így ha tudjuk, hogy egy jármű mikor közlekedik közúton, és mikor magánúton, könnyebb kiszámítani a fizetendő adót.
+  * Meghibásodás esetén tudhatod, hová kell küldeni a karbantartó csapatot
 
-* Sofőr telemetria – annak biztosítása, hogy a sofőrök betartsák a sebességkorlátozásokat, megfelelő sebességgel vegyék a kanyarokat, időben és hatékonyan fékezzenek, valamint biztonságosan vezessenek. A kapcsolt járművek kamerákkal is felszerelhetők, amelyek rögzítik az eseményeket. Ez összekapcsolható a biztosítással, kedvezményes díjakat biztosítva a jó sofőrök számára.
+* Járművezetői telemetria – ellenőrizhető, hogy a járművezetők betartják-e a sebességkorlátozásokat, megfelelő sebességgel veszik-e a kanyarokat, időben és hatékonyan fékeznek-e, valamint biztonságosan vezetnek-e. Az összekapcsolt járművek kamerákkal is felszerelhetők az incidensek rögzítésére. Ez összekapcsolható a biztosítással, így a jól vezetők kedvezőbb díjakat kaphatnak.
 
-* Sofőr munkaidő megfelelés – annak biztosítása, hogy a sofőrök csak a jogilag megengedett munkaidőben vezessenek, az alapján, hogy mikor indítják be és állítják le a motort.
+* A járművezetők munkaidejére vonatkozó előírások betartása – annak biztosítása, hogy a járművezetők csak a törvényileg engedélyezett óraszámban vezessenek, a motor be- és kikapcsolásának időpontja alapján.
 
-Ezek az előnyök kombinálhatók – például a sofőr munkaidő megfelelés kombinálása a helymeghatározással, hogy átirányítsák a sofőröket, ha nem érhetik el a célállomást a megengedett vezetési időn belül. Ezek kombinálhatók más járműspecifikus telemetriával is, például hőmérsékleti adatokkal hőmérséklet-szabályozott teherautók esetében, lehetővé téve a járművek átirányítását, ha az aktuális útvonaluk azt jelentené, hogy az áruk nem tarthatók megfelelő hőmérsékleten.
+Ezek az előnyök kombinálhatók is – például a járművezetők munkaidejére vonatkozó előírások betartása összekapcsolható a helymeghatározással, így más útvonalra irányíthatók azok a járművezetők, akik az engedélyezett vezetési időn belül nem érnék el a célállomásukat. Mindez más, járműspecifikus telemetriai adatokkal is kombinálható, például a hőmérséklet-szabályozott teherautók hőmérsékleti adataival. Így más útvonalra irányíthatók a járművek, ha a jelenlegi útvonalon nem lehetne az árut a megfelelő hőmérsékleten tartani.
 
-> 🎓 A logisztika az áruk egyik helyről a másikra történő szállításának folyamata, például egy farmról egy szupermarketbe egy vagy több raktáron keresztül. Egy gazda paradicsomos dobozokat csomagol, amelyeket teherautóra raknak, egy központi raktárba szállítanak, majd egy második teherautóra raknak, amely különböző típusú termékek keverékét tartalmazhatja, és végül a szupermarketbe szállítják.
+> 🎓 A logisztika az áruk egyik helyről a másikra történő szállításának folyamata, például a gazdaságból egy vagy több raktáron keresztül a szupermarketbe. A gazda paradicsomos ládákat csomagol, amelyeket felraknak egy teherautóra, elszállítanak egy központi raktárba, majd átraknak egy másik teherautóra. Ezen különféle termények keveréke is lehet, amelyeket aztán egy szupermarketbe szállítanak.
 
-A járműkövetés alapvető eleme a GPS – érzékelők, amelyek bárhol a Földön képesek meghatározni a helyzetüket. Ebben a leckében megtanulod, hogyan kell használni egy GPS érzékelőt, kezdve azzal, hogy megtanulod, hogyan lehet meghatározni egy helyet a Földön.
+A járműkövetés alapvető eleme a GPS: az érzékelők segítségével a Föld bármely pontján meghatározható a helyzet. Ebben az órában megtanulod, hogyan használj GPS-érzékelőt; először azt nézzük meg, hogyan határozható meg egy hely a Földön.
 
-## Térbeli koordináták
+## Térinformatikai koordináták
 
-A térbeli koordinátákat a Föld felszínén lévő pontok meghatározására használják, hasonlóan ahhoz, ahogyan a koordinátákat egy számítógép képernyőjén lévő pixel rajzolására vagy keresztszemes hímzés öltéseinek elhelyezésére használják. Egyetlen pont esetében egy koordinátapárra van szükség. Például a Microsoft Campus Redmondban, Washington államban, az USA-ban a 47.6423109, -122.1390293 helyen található.
+A térinformatikai koordinátákkal a Föld felszínének pontjait határozzuk meg, hasonlóan ahhoz, ahogyan koordinátákkal jelölhetünk ki egy képpontot a számítógép képernyőjén vagy egy öltés helyét a keresztszemes hímzésben. Egyetlen pontot egy koordinátapár ad meg. Például a Microsoft redmondi kampusza az Egyesült Államokban, Washington államban a 47.6423109, -122.1390293 koordinátákon található.
 
-### Szélesség és hosszúság
+### Földrajzi szélesség és hosszúság
 
-A Föld egy gömb – egy háromdimenziós kör. Emiatt a pontokat úgy határozzák meg, hogy 360 fokra osztják, ugyanúgy, mint a körök geometriáját. A szélesség az észak-déli irányú fokok számát méri, a hosszúság pedig a kelet-nyugati irányú fokok számát.
+A Föld gömb alakú – egy háromdimenziós kör. Ezért a pontokat 360 fokra osztva határozzuk meg, a körök geometriájához hasonlóan. A földrajzi szélesség az észak–déli fokok számát, a hosszúság pedig a kelet–nyugati fokok számát méri.
 
-> 💁 Senki sem tudja pontosan, miért osztják a köröket 360 fokra. A [fok (szög) Wikipedia oldala](https://wikipedia.org/wiki/Degree_(angle)) néhány lehetséges okot ismertet.
+> 💁 Senki sem tudja biztosan, miért osztják a köröket 360 fokra. A [fok (szög) Wikipédia-oldala](https://wikipedia.org/wiki/Degree_(angle)) ismerteti az erre vonatkozó lehetséges magyarázatokat.
 
-![Szélességi vonalak: 90° az Északi-sarknál, 45° félúton az Északi-sark és az Egyenlítő között, 0° az Egyenlítőnél, -45° félúton az Egyenlítő és a Déli-sark között, és -90° a Déli-sarknál](../../../../../translated_images/hu/latitude-lines.11d8d91dfb2014a5.webp)
+![A földrajzi szélességi körök: 90° az Északi-sarknál, 45° félúton az Északi-sark és az Egyenlítő között, 0° az Egyenlítőnél, -45° félúton az Egyenlítő és a Déli-sark között, valamint -90° a Déli-sarknál](../../../../../translated_images/hu/latitude-lines.11d8d91dfb2014a5.webp)
 
-A szélességet az Egyenlítővel párhuzamosan futó vonalakkal mérik, amelyek az Északi és Déli féltekét 90°-ra osztják. Az Egyenlítő 0°-nál van, az Északi-sark 90°, más néven 90° Észak, a Déli-sark pedig -90°, vagy 90° Dél.
+A földrajzi szélességet a Földet körülölelő, az Egyenlítővel párhuzamos vonalak segítségével mérik. Ezek az északi és déli féltekét egyenként 90°-ra osztják. Az Egyenlítő 0°-on, az Északi-sark 90°-on, vagyis 90° északi szélességen, a Déli-sark pedig -90°-on, azaz 90° déli szélességen található.
 
-A hosszúságot a kelet-nyugati irányú fokok számával mérik. A hosszúság 0°-os kiindulópontját *Prime Meridian*-nek nevezik, amelyet 1884-ben határoztak meg, hogy az Északi-sarktól a Déli-sarkig húzódó vonal legyen, amely áthalad a [Brit Királyi Obszervatóriumon Greenwichben, Angliában](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+A földrajzi hosszúságot a keleti és nyugati fokok számával mérik. A hosszúság 0°-os kezdővonala az úgynevezett *kezdő délkör,*, amelyet 1884-ben úgy határoztak meg, mint az Északi-sarktól a Déli-sarkig húzódó, a [angliai greenwichi Királyi Csillagvizsgálón áthaladó vonalat](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Hosszúsági vonalak: -180° a Prime Meridian nyugati oldalán, 0° a Prime Meridianon, 180° a Prime Meridian keleti oldalán](../../../../../translated_images/hu/longitude-meridians.ab4ef1c91c064586.webp)
+![A hosszúsági körök a kezdő délkörtől nyugatra lévő -180°-tól a kezdő délkör 0°-os értékén át a kezdő délkörtől keletre lévő 180°-ig húzódnak](../../../../../translated_images/hu/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 A meridián egy képzeletbeli egyenes vonal, amely az Északi-sarktól a Déli-sarkig húzódik, félkört alkotva.
+> 🎓 A délkör egy képzeletbeli egyenes, amely az Északi-sarktól a Déli-sarkig húzódik, és félkört alkot.
 
-Egy pont hosszúságának méréséhez meg kell mérni az Egyenlítő mentén a Prime Meridian-tól a ponton áthaladó meridiánig tartó fokok számát. A hosszúság -180°-tól, vagy 180° Nyugattól, 0°-on keresztül a Prime Meridianon, 180°-ig, vagy 180° Keletig terjed. A 180° és -180° ugyanarra a pontra utal, az antimeridiánra vagy 180. meridiánra. Ez egy meridián a Föld Prime Meridian-nal ellentétes oldalán.
+Egy pont hosszúságának méréséhez az Egyenlítő mentén mérjük meg, hány fok választja el a kezdő délkörtől az adott ponton áthaladó délkört. A hosszúság -180°-tól, vagyis 180° nyugati hosszúságtól a kezdő délkör 0°-os értékén keresztül 180°-ig, vagyis 180° keleti hosszúságig terjed. A 180° és a -180° ugyanarra a pontra utal: az ellenkező délkörre, vagyis a 180. délkörre. Ez a Földnek a kezdő délkörrel átellenes oldalán található délkör.
 
-> 💁 Az antimeridiánt nem szabad összekeverni a Nemzetközi Dátumvonallal, amely körülbelül ugyanazon a helyen van, de nem egyenes vonal, és a geopolitikai határok körül változik.
+> 💁 Az ellenkező délkört ne téveszd össze a nemzetközi dátumválasztó vonallal, amely nagyjából ugyanott húzódik, de nem egyenes, és a geopolitikai határokhoz igazodva kanyarog.
 
-✅ Kutass egy kicsit: Próbáld meg megtalálni a jelenlegi helyed szélességi és hosszúsági koordinátáit.
+✅ Nézz utána: próbáld megkeresni jelenlegi tartózkodási helyed földrajzi szélességét és hosszúságát.
 
-### Fokok, percek és másodpercek vs decimális fokok
+### Fok, perc és másodperc vagy decimális fok
 
-Hagyományosan a szélességi és hosszúsági fokok mérése szexageszimális számozással történt, vagyis 60-as alapú rendszerrel, amelyet az ókori babilóniaiak használtak, akik először végeztek idő- és távolságméréseket. Valószínűleg naponta használod a szexageszimális rendszert anélkül, hogy észrevennéd – például az órák 60 percre és a percek 60 másodpercre való osztásával.
+Hagyományosan a földrajzi szélesség és hosszúság mérésére hatvanas számrendszert, más néven 60-as alapú számrendszert használtak. Ezt az ókori babilóniaiak alkalmazták először az idő és a távolság mérésére és rögzítésére. Valószínűleg te is mindennap használod a hatvanas számrendszert, anélkül, hogy észrevennéd: az órát 60 percre, a percet pedig 60 másodpercre osztod.
 
-A hosszúságot és szélességet fokokban, percekben és másodpercekben mérik, ahol egy perc 1/60 fok, egy másodperc pedig 1/60 perc.
+A földrajzi hosszúságot és szélességet fokban, percben és másodpercben mérik; egy perc a fok 1/60-ad része, egy másodperc pedig 1/60-ad része.
 
 Például az Egyenlítőnél:
 
-* 1° szélesség **111,3 kilométer**
-* 1 perc szélesség 111,3/60 = **1,855 kilométer**
-* 1 másodperc szélesség 1,855/60 = **0,031 kilométer**
+* 1° földrajzi szélesség **111,3 kilométer**
+* 1 földrajzi szélességi perc 111,3/60 = **1,855 kilométer**
+* 1 földrajzi szélességi másodperc 1,855/60 = **0,031 kilométer**
 
-A perc szimbóluma egy aposztróf, a másodpercé pedig egy idézőjel. Például 2 fok, 17 perc és 43 másodperc így írandó: 2°17'43". A másodpercek töredékei decimálisan vannak megadva, például fél másodperc: 0°0'0.5".
+A perc jele egy aposztróf, a másodpercé pedig két aposztróf. Például 2 fokot, 17 percet és 43 másodpercet így írunk: 2°17'43". A másodperc törtrészeit tizedesjegyekkel jelöljük; például fél másodperc: 0°0'0.5".
 
-A számítógépek nem működnek 60-as alapú rendszerben, ezért ezek a koordináták decimális fokokként vannak megadva a GPS adatokban a legtöbb számítógépes rendszerben. Például a 2°17'43" értéke 2,295277. A fok szimbólumot általában elhagyják.
+A számítógépek nem a hatvanas számrendszerben működnek, ezért a legtöbb számítógépes rendszer a GPS-adatokban ezeket a koordinátákat decimális fokként adja meg. Például 2°17'43" = 2,295277. A fokjelet általában elhagyják.
 
-Egy pont koordinátái mindig `szélesség, hosszúság` formában vannak megadva, így a korábbi Microsoft Campus példája, 47.6423109,-122.117198:
+Egy pont koordinátáit mindig `latitude, longitude`, azaz szélesség és hosszúság sorrendben adják meg, így a Microsoft kampuszának korábban említett 47.6423109,-122.117198 koordinátái a következőt jelentik:
 
-* Szélessége: 47.6423109 (47.6423109 fokkal északra az Egyenlítőtől)
-* Hosszúsága: -122.1390293 (122.1390293 fokkal nyugatra a Prime Meridian-tól).
+* 47.6423109 szélesség (47.6423109 fokkal az Egyenlítőtől északra)
+* -122.1390293 hosszúság (122.1390293 fokkal a kezdő délkörtől nyugatra).
 
-![A Microsoft Campus a 47.6423109,-122.117198 koordinátán](../../../../../translated_images/hu/microsoft-gps-location-world.a321d481b010f6ad.webp)
+![A Microsoft redmondi kampusza a 47.6423109,-122.117198 koordinátákon](../../../../../translated_images/hu/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
-## Globális Helymeghatározó Rendszerek (GPS)
+## Globális helymeghatározó rendszerek (GPS)
 
-A GPS rendszerek több, a Föld körül keringő műholdat használnak a helyzeted meghatározásához. Valószínűleg már használtál GPS rendszereket anélkül, hogy tudtál volna róla – például a helyzeted meghatározására egy térképes alkalmazásban a telefonodon, mint az Apple Maps vagy a Google Maps, vagy hogy lásd, hol van az autód egy fuvarmegosztó alkalmazásban, mint az Uber vagy a Lyft, vagy amikor műholdas navigációt (sat-nav) használsz az autódban.
+A GPS-rendszerek a Föld körül keringő több műhold segítségével határozzák meg a helyzetedet. Valószínűleg már használtál GPS-rendszert anélkül, hogy tudtál volna róla: például a telefonod térképalkalmazásában, mint az Apple Maps vagy a Google Maps, egy fuvarmegosztó alkalmazásban, például az Uberben vagy a Lyftben, vagy az autód műholdas navigációs (rendszerében,) azaz a navigációban.
 
-> 🎓 A "műholdas navigáció" műholdjai GPS műholdak!
+> 🎓 A „műholdas navigációban” szereplő műholdak GPS-műholdak!
 
-A GPS rendszerek úgy működnek, hogy több műhold jelet küld a műholdak aktuális helyzetével és egy pontos időbélyeggel. Ezeket a jeleket rádióhullámokon keresztül küldik, amelyeket a GPS érzékelő antennája érzékel. Egy GPS érzékelő észleli ezeket a jeleket, és az aktuális időt használva megméri, mennyi időbe telt, hogy a jel elérje az érzékelőt a műholdtól. Mivel a rádióhullámok sebessége állandó, a GPS érzékelő az elküldött időbélyeg segítségével kiszámíthatja, milyen messze van az érzékelő a műholdtól. Legalább 3 műhold adatainak kombinálásával, az elküldött helyzetekkel együtt, a GPS érzékelő képes pontosan meghatározni a helyzetét a Földön.
+A GPS-rendszerekben több műhold küld jelet, amely tartalmazza az adott műhold aktuális helyzetét és egy pontos időbélyeget. Ezeket a jeleket rádióhullámok továbbítják, amelyeket a GPS-érzékelő antennája érzékel. A GPS-érzékelő érzékeli ezeket a jeleket, és az aktuális idő alapján megméri, mennyi idő alatt jutott el a jel a műholdtól az érzékelőig. Mivel a rádióhullámok sebessége állandó, a GPS-érzékelő a továbbított időbélyeg alapján kiszámíthatja, milyen messze van a műholdtól. A legalább 3 műholdtól kapott adatok és a műholdak által továbbított helyzetadatok egyesítésével a GPS-érzékelő pontosan meghatározhatja a Földön elfoglalt helyét.
 
-> 💁 A GPS érzékelőknek antennára van szükségük a rádióhullámok érzékeléséhez. A teherautókba és autókba beépített GPS antennák úgy vannak elhelyezve, hogy jó jelet kapjanak, általában a szélvédőn vagy a tetőn. Ha külön GPS rendszert használsz, például okostelefont vagy IoT eszközt, akkor biztosítanod kell, hogy a GPS rendszerbe vagy telefonba beépített antenna tiszta rálátással rendelkezzen az égboltra, például a szélvédőn legyen elhelyezve.
+> 💁 A GPS-érzékelőknek antennára van szükségük a rádióhullámok érzékeléséhez. A fedélzeti GPS-szel ellátott teherautókba és autókba épített antennákat úgy helyezik el, hogy jó jelet fogjanak, általában a szélvédőre vagy a tetőre. Ha külön GPS-rendszert, például okostelefont vagy IoT-eszközt használsz, gondoskodj róla, hogy a GPS-rendszerbe vagy a telefonba épített antennának szabad rálátása legyen az égre; például rögzítsd a szélvédőre.
 
-![Az érzékelő és több műhold közötti távolság ismeretében a helyzet kiszámítható](../../../../../translated_images/hu/gps-satellites.04acf1148fe25fbf.webp)
+![A több műholdtól mért távolságok ismeretében kiszámítható a hely](../../../../../translated_images/hu/gps-satellites.04acf1148fe25fbf.webp)
 
-A GPS műholdak a Föld körül keringenek, nem rögzített ponton az érzékelő felett, így a helyadatok a tengerszint feletti magasságot is tartalmazzák a szélesség és hosszúság mellett.
+A GPS-műholdak a Föld körül keringenek, és nem az érzékelő fölött egy rögzített pontban helyezkednek el, ezért a helyadatok a földrajzi szélesség és hosszúság mellett a tengerszint feletti magasságot is tartalmazzák.
 
-A GPS korábban korlátozott pontossággal működött, amelyet az amerikai hadsereg szabályozott, körülbelül 5 méteres pontosságot biztosítva. Ezt a korlátozást 2000-ben eltörölték, lehetővé téve a 30 centiméteres pontosságot. Ezt a pontosságot nem mindig lehet elérni a je
-💁 A műholdak rendkívül pontos atomórákat tartalmaznak, de naponta 38 mikroszekundummal (0,0000038 másodperc) eltérnek a Földön lévő atomórákhoz képest, mivel az idő lassul, ahogy a sebesség növekszik, ahogyan azt Einstein speciális és általános relativitáselméletei megjósolták – a műholdak gyorsabban mozognak, mint a Föld forgása. Ez az eltérés bizonyította a speciális és általános relativitáselmélet előrejelzéseit, és figyelembe kell venni a GPS rendszerek tervezésénél. Szó szerint lassabban telik az idő egy GPS műholdon.
-A GPS-rendszereket számos ország és politikai unió fejlesztette ki és telepítette, beleértve az Egyesült Államokat, Oroszországot, Japánt, Indiát, az EU-t és Kínát. A modern GPS-érzékelők a legtöbb ilyen rendszerhez tudnak csatlakozni, hogy gyorsabb és pontosabb helymeghatározást biztosítsanak.
+Korábban az amerikai hadsereg korlátozta a GPS pontosságát, körülbelül 5 méterre. Ezt a korlátozást 2000-ben feloldották, így 30 centiméteres pontosság is elérhetővé vált. A jelek zavarása miatt azonban ez a pontosság nem mindig érhető el.
 
-> 🎓 Az egyes rendszerek műholdcsoportjait konstellációknak nevezik.
+✅ Ha van okostelefonod, indítsd el a térképalkalmazást, és ellenőrizd, mennyire pontos a helyzeted. Előfordulhat, hogy egy kis időbe telik, amíg a telefon több műholdat érzékel, és pontosabban meghatározza a helyzetedet.
 
-## GPS-érzékelő adatainak olvasása
+> 💁 A műholdakban rendkívül pontos atomórák vannak, de napi 38 mikroszekundumot (0,0000038 másodpercet) sietnek a földi atomórákhoz képest, mivel Einstein speciális és általános relativitáselmélete szerint a sebesség növekedésével lassul az idő. A műholdak gyorsabban mozognak, mint ahogy a Föld forog. Ezt az eltérést a speciális és általános relativitáselmélet előrejelzéseinek igazolására is felhasználták, és a GPS-rendszerek tervezésénél korrigálni kell. A GPS-műholdon szó szerint lassabban telik az idő.
 
-A legtöbb GPS-érzékelő UART-on keresztül küldi az adatokat.
+A GPS-rendszereket számos ország és politikai unió fejlesztette ki és helyezte üzembe, köztük az Egyesült Államok, Oroszország, Japán, India, az EU és Kína. A modern GPS-érzékelők a legtöbb ilyen rendszerhez képesek csatlakozni, hogy gyorsabban és pontosabban határozzák meg a helyzetet.
 
-> ⚠️ Az UART-ot a [2. projekt, 2. lecke](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart) tárgyalta. Ha szükséges, nézd át újra azt a leckét.
+> 🎓 Az egyes rendszerekben telepített műholdcsoportokat műhold-konstellációknak nevezzük.
 
-Az IoT-eszközödön GPS-érzékelőt használhatsz GPS-adatok olvasására.
+## GPS-érzékelő adatainak beolvasása
 
-### Feladat - Csatlakoztass GPS-érzékelőt és olvass GPS-adatokat
+A legtöbb GPS-érzékelő UART-on keresztül küldi a GPS-adatokat.
 
-Kövesd a megfelelő útmutatót, hogy GPS-adatokat olvass az IoT-eszközöddel:
+> ⚠️ A UART-ról a [2. projekt 2. leckéjében](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart)volt szó. Szükség esetén nézd át újra azt a leckét.
 
-* [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
-* [Egylapkás számítógép - Raspberry Pi](pi-gps-sensor.md)
-* [Egylapkás számítógép - Virtuális eszköz](virtual-device-gps-sensor.md)
+Az IoT-eszközödben GPS-érzékelővel GPS-adatokat gyűjthetsz.
+
+### Feladat – GPS-érzékelő csatlakoztatása és GPS-adatok beolvasása
+
+A megfelelő útmutatót követve olvasd be a GPS-adatokat az IoT-eszközöd segítségével:
+
+* [Arduino – Wio Terminal](wio-terminal-gps-sensor.md)
+* [Egykártyás számítógép – Raspberry Pi](pi-gps-sensor.md)
+* [Egykártyás számítógép – virtuális eszköz](virtual-device-gps-sensor.md)
 
 ## NMEA GPS-adatok
 
-Amikor futtattad a kódodat, valószínűleg olyan kimenetet láttál, ami elsőre értelmetlennek tűnhetett. Ez valójában szabványos GPS-adat, amelynek minden része jelentéssel bír.
+A kód futtatásakor a kimenetben valószínűleg értelmetlennek tűnő szöveget láttál. Ez valójában szabványos GPS-adat, és minden része jelentéssel bír.
 
-A GPS-érzékelők NMEA üzeneteket használnak az adatok továbbítására, az NMEA 0183 szabvány szerint. Az NMEA a [National Marine Electronics Association](https://www.nmea.org) (Nemzeti Tengerészeti Elektronikai Szövetség) rövidítése, amely egy amerikai kereskedelmi szervezet, amely szabványokat állít fel a tengeri elektronikai eszközök közötti kommunikációhoz.
+A GPS-érzékelők az adatokat NMEA-üzenetekkel, az NMEA 0183 szabvány szerint továbbítják. Az NMEA a [National Marine Electronics Association](https://www.nmea.org)rövidítése, amely egy amerikai székhelyű szakmai szervezet; szabványokat határoz meg a tengeri elektronikai eszközök közötti kommunikációhoz.
 
-> 💁 Ez a szabvány szabadalmaztatott, és legalább 2000 amerikai dollárba kerül, de elegendő információ érhető el róla a nyilvános domainben ahhoz, hogy a szabvány nagy részét visszafejtsék, és nyílt forráskódú vagy más nem kereskedelmi célú kódokban használják.
+> 💁 Ez a szabvány tulajdonjogilag védett, és legalább$2000-ért kapható, de a róla elérhető nyilvános információk elegendők ahhoz, hogy a szabvány nagy részét visszafejtsék, és nyílt forráskódú, valamint más nem kereskedelmi célú kódban is felhasználják.
 
-Ezek az üzenetek szöveges alapúak. Minden üzenet egy *mondatból* áll, amely egy `$` karakterrel kezdődik, majd 2 karakter jelzi az üzenet forrását (például GP az amerikai GPS-rendszerhez, GN a GLONASS-hoz, az orosz GPS-rendszerhez), és 3 karakter az üzenet típusát. Az üzenet többi része mezőkből áll, amelyeket vessző választ el, és egy új sor karakterrel zárul.
+Ezek az üzenetek szövegesek. Mindegyik üzenet egy *mondatból* áll, amely egy `$` karakterrel kezdődik, majd 2 karakter jelöli az üzenet forrását (például GP az amerikai GPS-rendszerhez, GN pedig a GLONASS-hoz, az orosz GPS-rendszerhez), további 3 karakter pedig az üzenet típusát jelöli. Az üzenet többi részét vesszővel elválasztott mezők alkotják, a végén egy új sor karakterrel.
 
-Néhány üzenettípus, amelyet fogadhatsz:
+A fogadható üzenettípusok közül néhány:
 
 | Típus | Leírás |
-| ---- | ------- |
-| GGA | GPS Fix adatok, beleértve a GPS-érzékelő szélességi, hosszúsági és magassági adatait, valamint a helymeghatározáshoz használt műholdak számát. |
-| ZDA | Az aktuális dátum és idő, beleértve a helyi időzónát |
-| GSV | A látható műholdak részletei - azokat a műholdakat jelenti, amelyekről a GPS-érzékelő jeleket tud fogni |
+| ---- | ----------- |
+| GGA | GPS-helyadatok, többek között a GPS-érzékelő szélességi és hosszúsági foka, valamint tengerszint feletti magassága, továbbá a helyadat meghatározásához látható műholdak száma. |
+| ZDA | Az aktuális dátum és idő, beleértve a helyi időzónát is |
+| GSV | A látható műholdak részletei – azok a műholdak, amelyek jeleit a GPS-érzékelő képes érzékelni |
 
-> 💁 A GPS-adatok időbélyegeket is tartalmaznak, így az IoT-eszköz GPS-érzékelőből is megszerezheti az időt, nem kell NTP-szerverre vagy belső valós idejű órára támaszkodnia.
+> 💁 A GPS-adatok időbélyegeket is tartalmaznak, ezért szükség esetén az IoT-eszköz GPS-érzékelőtől is lekérheti az időt, ahelyett hogy NTP-kiszolgálóra vagy belső valós idejű órára támaszkodna.
 
-A GGA üzenet tartalmazza az aktuális helyet a `(dd)dmm.mmmm` formátumban, valamint egy karaktert az irány jelzésére. A `d` a formátumban a fokokat jelöli, az `m` a perceket, a másodpercek pedig a percek tizedeseként jelennek meg. Például 2°17'43" az 217.716666667 - 2 fok, 17.716666667 perc.
+A GGA-üzenet az aktuális helyet a `(dd)dmm.mmmm` formátumban adja meg, az irányt pedig egyetlen karakter jelöli. A `d` formátumban a fokok értékét, a `m` a percekét adja meg, a másodperceket pedig a percek tizedesjegyeiként. Például a 2°17'43" értéke 217.716666667 lenne – 2 fok és 17.716666667 perc.
 
-Az irány karakter lehet `N` vagy `S` a szélességhez, hogy jelezze az északi vagy déli irányt, és `E` vagy `W` a hosszúsághoz, hogy jelezze a keleti vagy nyugati irányt. Például egy 2°17'43" szélességhez az irány karakter `N`, míg -2°17'43" esetén az irány karakter `S`.
+Az irányjelző karakter lehet `N` vagy `S` a szélességnél az északi vagy déli irány jelölésére, a hosszúságnál pedig `E` vagy `W` a keleti vagy nyugati irány jelölésére. Például a 2°17'43" szélesség irányjelző karaktere `N`, míg a -2°17'43" szélességé `S`.
 
-Példa - az NMEA mondat: `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+Például az NMEA-mondat `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* A szélesség része `4738.538654,N`, amely tizedes fokokra átszámítva 47.6423109. A `4738.538654` 47.6423109, és az irány `N` (észak), tehát pozitív szélesség.
+* A szélességi fok értéke `4738.538654,N`, ami decimális fokban 47.6423109. `4738.538654` 47.6423109, az irány pedig `N` (északi), tehát a szélesség pozitív.
 
-* A hosszúság része `12208.341758,W`, amely tizedes fokokra átszámítva -122.1390293. A `12208.341758` 122.1390293°, és az irány `W` (nyugat), tehát negatív hosszúság.
+* A hosszúsági fok értéke `12208.341758,W`, ami decimális fokban -122.1390293. `12208.341758` 122.1390293°, az irány pedig `W` (nyugati), tehát a hosszúság negatív.
 
-## GPS-érzékelő adatok dekódolása
+## GPS-érzékelő adatainak dekódolása
 
-A nyers NMEA adatok helyett jobb, ha azokat egy hasznosabb formátumra dekódoljuk. Számos nyílt forráskódú könyvtár áll rendelkezésre, amelyek segítenek a nyers NMEA üzenetekből hasznos adatokat kinyerni.
+A nyers NMEA-adatok használata helyett érdemes azokat hasznosabb formátumba dekódolni. Számos nyílt forráskódú könyvtár áll rendelkezésre, amelyekkel hasznos adatok nyerhetők ki a nyers NMEA-üzenetekből.
 
-### Feladat - GPS-érzékelő adatok dekódolása
+### Feladat – GPS-érzékelő adatainak dekódolása
 
-Kövesd a megfelelő útmutatót, hogy dekódold a GPS-érzékelő adatait az IoT-eszközöddel:
+A vonatkozó útmutató segítségével dekódold a GPS-érzékelő adatait az IoT-eszközödön:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
-* [Egylapkás számítógép - Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-gps-decode.md)
+* [Arduino – Wio Terminal](wio-terminal-gps-decode.md)
+* [Egylapkás számítógép – Raspberry Pi/virtuális IoT-eszköz](single-board-computer-gps-decode.md)
 
 ---
 
 ## 🚀 Kihívás
 
-Írj saját NMEA dekódolót! Harmadik féltől származó könyvtárak helyett tudsz-e saját dekódolót írni, amely az NMEA mondatokból kinyeri a szélességi és hosszúsági adatokat?
+Írj saját NMEA-dekódert! Ahelyett, hogy külső könyvtárakra támaszkodnál az NMEA-mondatok dekódolásához, meg tudod írni a saját dekóderedet, amely kinyeri a szélességi és hosszúsági fokot az NMEA-mondatokból?
 
-## Óra utáni kvíz
+## Előadás utáni kvíz
 
-[Óra utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
 ## Áttekintés és önálló tanulás
 
-* Olvass többet a földrajzi koordinátákról a [Geográfiai koordináta-rendszer Wikipedia oldalán](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Ismerd meg a Földön kívüli égitestek kezdő hosszúsági köreit a [Kezdő hosszúsági kör Wikipedia oldalán](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Kutass a különböző GPS-rendszerek után, amelyeket különböző kormányok és politikai uniók, például az EU, Japán, Oroszország, India és az Egyesült Államok fejlesztettek ki.
+* Olvass többet a térinformatikai koordinátákról a [Földrajzi koordináta-rendszer Wikipédia-oldalán](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Olvass a Földön kívüli égitestek kezdő délköreiről a [Kezdő délkör Wikipédia-oldalán](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Nézz utána a különböző kormányok és politikai uniók – például az EU, Japán, Oroszország, India és az Egyesült Államok – által használt GPS-rendszereknek.
 
 ## Feladat
 
-[Tanulmányozz más GPS-adatokat](assignment.md)
+[Vizsgálj meg más GPS-adatokat is](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

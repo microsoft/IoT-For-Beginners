@@ -1,82 +1,82 @@
-# Měření vlhkosti půdy - Virtuální IoT hardware
+# Měření vlhkosti půdy – virtuální hardware IoT
 
-V této části lekce přidáte kapacitní senzor vlhkosti půdy k vašemu virtuálnímu IoT zařízení a budete z něj číst hodnoty.
+V této části lekce přidáte do svého virtuálního zařízení IoT kapacitní senzor vlhkosti půdy a načtete z něj hodnoty.
 
 ## Virtuální hardware
 
-Virtuální IoT zařízení bude používat simulovaný kapacitní senzor vlhkosti půdy Grove. Tento přístup udržuje tento lab stejný jako při použití Raspberry Pi s fyzickým kapacitním senzorem vlhkosti půdy Grove.
+Virtuální zařízení IoT bude používat simulovaný kapacitní senzor vlhkosti půdy Grove. Díky tomu bude toto cvičení stejné, jako kdybyste používali Raspberry Pi s fyzickým kapacitním senzorem vlhkosti půdy Grove.
 
-U fyzického IoT zařízení by senzor vlhkosti půdy byl kapacitní senzor, který měří vlhkost půdy detekcí kapacity půdy, což je vlastnost, která se mění s vlhkostí půdy. Jak vlhkost půdy roste, napětí klesá.
+Ve fyzickém zařízení IoT by senzor vlhkosti půdy byl kapacitní senzor, který měří vlhkost půdy zjišťováním její kapacity – vlastnosti, která se mění s vlhkostí půdy. S rostoucí vlhkostí půdy napětí klesá.
 
-Jedná se o analogový senzor, který používá simulovaný 10bitový ADC k reportování hodnoty v rozmezí 1–1 023.
+Jde o analogový senzor, který k hlášení hodnot v rozsahu 1–1 023 používá simulovaný 10bitový ADC.
 
 ### Přidání senzoru vlhkosti půdy do CounterFit
 
-Pro použití virtuálního senzoru vlhkosti půdy je třeba jej přidat do aplikace CounterFit.
+Chcete-li použít virtuální senzor vlhkosti půdy, musíte ho přidat do aplikace CounterFit.
 
-#### Úkol - Přidání senzoru vlhkosti půdy do CounterFit
+#### Úkol – přidání senzoru vlhkosti půdy do CounterFit
 
 Přidejte senzor vlhkosti půdy do aplikace CounterFit.
 
-1. Vytvořte novou Python aplikaci na svém počítači ve složce `soil-moisture-sensor` s jediným souborem `app.py` a Python virtuálním prostředím, a přidejte CounterFit pip balíčky.
+1. Vytvořte v počítači novou aplikaci Python ve složce s názvem `soil-moisture-sensor` s jediným souborem s názvem `app.py` a virtuálním prostředím Pythonu a přidejte balíčky pip pro CounterFit.
 
-    > ⚠️ Můžete se odkázat na [instrukce pro vytvoření a nastavení CounterFit Python projektu v lekci 1, pokud je to potřeba](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ V případě potřeby se můžete podívat na [pokyny k vytvoření a nastavení projektu Python pro CounterFit v lekci 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Ujistěte se, že webová aplikace CounterFit běží.
+1. Zkontrolujte, že je webová aplikace CounterFit spuštěná
 
 1. Vytvořte senzor vlhkosti půdy:
 
-    1. V poli *Create sensor* v panelu *Sensors* rozbalte pole *Sensor type* a vyberte *Soil Moisture*.
+    1. V poli *Vytvořit senzor* v podokně *Senzory* rozbalte pole *Typ senzoru* a vyberte *Vlhkost půdy*.
 
-    1. Nechte *Units* nastavené na *NoUnits*.
+    1. Ponechte *Jednotky* nastavené na *NoUnits*
 
-    1. Ujistěte se, že *Pin* je nastaven na *0*.
+    1. Zkontrolujte, že *Kolík* je nastavený na *0*
 
-    1. Klikněte na tlačítko **Add** pro vytvoření senzoru *Soil Moisture* na pinu 0.
+    1. Vyberte tlačítko **Přidat** a vytvořte tak senzor *Vlhkost půdy* na kolíku 0
 
     ![Nastavení senzoru vlhkosti půdy](../../../../../translated_images/cs/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    Senzor vlhkosti půdy bude vytvořen a objeví se v seznamu senzorů.
+    Senzor vlhkosti půdy se vytvoří a zobrazí v seznamu senzorů.
 
     ![Vytvořený senzor vlhkosti půdy](../../../../../translated_images/cs/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
-## Naprogramování aplikace senzoru vlhkosti půdy
+## Programování aplikace senzoru vlhkosti půdy
 
-Aplikace senzoru vlhkosti půdy nyní může být naprogramována pomocí senzorů CounterFit.
+Aplikaci senzoru vlhkosti půdy lze nyní naprogramovat pomocí senzorů CounterFit.
 
-### Úkol - Naprogramování aplikace senzoru vlhkosti půdy
+### Úkol – naprogramování aplikace senzoru vlhkosti půdy
 
 Naprogramujte aplikaci senzoru vlhkosti půdy.
 
-1. Ujistěte se, že aplikace `soil-moisture-sensor` je otevřená ve VS Code.
+1. Zkontrolujte, že je `soil-moisture-sensor` aplikace otevřená ve VS Code
 
-1. Otevřete soubor `app.py`.
+1. Otevřete soubor `app.py` soubor
 
-1. Přidejte následující kód na začátek souboru `app.py` pro připojení aplikace k CounterFit:
+1. Na začátek souboru `app.py` přidejte následující kód pro připojení aplikace k CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Přidejte následující kód do souboru `app.py` pro import potřebných knihoven:
+1. Do souboru `app.py` přidejte následující kód, který importuje některé potřebné knihovny:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    Příkaz `import time` importuje modul `time`, který bude použit později v tomto úkolu.
+    Příkaz `import time` importuje `time` modul, který se použije později v tomto zadání.
 
-    Příkaz `from counterfit_shims_grove.adc import ADC` importuje třídu `ADC` pro interakci se simulovaným analogově-digitálním převodníkem, který se může připojit k senzoru CounterFit.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Přidejte následující kód pod tento blok pro vytvoření instance třídy `ADC`:
+1. Níže přidejte následující kód, který vytvoří instanci třídy `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Přidejte nekonečnou smyčku, která čte hodnoty z ADC na pinu 0 a zapisuje výsledek do konzole. Tato smyčka pak může mezi čteními spát po dobu 10 sekund.
+1. Přidejte nekonečnou smyčku, která bude načítat data z tohoto ADC na kolíku 0 a zapisovat výsledek do konzole. Smyčka pak může před dalším načtením na 10 sekund usnout.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Naprogramujte aplikaci senzoru vlhkosti půdy.
         time.sleep(10)
     ```
 
-1. V aplikaci CounterFit změňte hodnotu senzoru vlhkosti půdy, kterou bude aplikace číst. Můžete to udělat jedním ze dvou způsobů:
+1. V aplikaci CounterFit změňte hodnotu senzoru vlhkosti půdy, kterou aplikace načte. Můžete to udělat jedním ze dvou způsobů:
 
-    * Zadejte číslo do pole *Value* senzoru vlhkosti půdy a poté klikněte na tlačítko **Set**. Číslo, které zadáte, bude hodnota vrácená senzorem.
+    * Zadejte číslo do pole *Hodnota* u senzoru vlhkosti půdy a potom vyberte tlačítko **Nastavit** . Zadané číslo bude hodnotou vrácenou senzorem.
 
-    * Zaškrtněte políčko *Random* a zadejte hodnoty *Min* a *Max*, poté klikněte na tlačítko **Set**. Při každém čtení hodnoty senzoru se přečte náhodné číslo mezi *Min* a *Max*.
+    * Zaškrtněte políčko *Náhodné* a zadejte hodnoty *Min* a *Max* a potom vyberte tlačítko **Nastavit** . Při každém načtení hodnoty senzorem se načte náhodné číslo z rozsahu mezi hodnotami *Min* a *Max*.
 
-1. Spusťte Python aplikaci. Uvidíte měření vlhkosti půdy zapsaná do konzole. Změňte hodnotu *Value* nebo nastavení *Random*, abyste viděli změnu hodnoty.
+1. Spusťte aplikaci Python. Měření vlhkosti půdy se zobrazí v konzoli. Změňte nastavení *Hodnota* nebo *Náhodné* a sledujte, jak se hodnota mění.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Naprogramujte aplikaci senzoru vlhkosti půdy.
     Soil Moisture: 388
     ```
 
-> 💁 Tento kód najdete ve složce [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Tento kód najdete ve složce [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 Program senzoru vlhkosti půdy byl úspěšný!
+😀 Program senzoru vlhkosti půdy funguje!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,33 +1,33 @@
-# Beszéd fordítása - Wio Terminal
+# Beszéd fordítása – Wio Terminal
 
-Ebben a leckében kódot fogsz írni, amely a fordító szolgáltatást használja szöveg fordítására.
+A lecke ezen részében kódot írsz, amellyel a fordítószolgáltatás segítségével szöveget fordíthatsz.
 
-## Szöveg átalakítása beszéddé a fordító szolgáltatás segítségével
+## Szöveg beszéddé alakítása a fordítószolgáltatással
 
-A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehelyett a Fordító szolgáltatást használhatod a beszéd-szöveg szolgáltatás által generált szöveg és a kimondott válasz szövegének fordítására. Ez a szolgáltatás egy REST API-t biztosít a szöveg fordításához, de a használat megkönnyítése érdekében ezt egy másik HTTP triggerbe csomagoljuk a funkciós alkalmazásodban.
+A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást. Ehelyett a Translator szolgáltatással fordíthatod le a beszéd-szöveg átalakító szolgáltatás által előállított szöveget és az elhangzó választ. Ez a szolgáltatás REST API-val rendelkezik, amellyel lefordíthatod a szöveget, de a használat megkönnyítése érdekében ezt egy másik HTTP-trigger mögé rejtjük a függvényalkalmazásodban.
 
-### Feladat - szerver nélküli funkció létrehozása szöveg fordítására
+### Feladat – kiszolgáló nélküli függvény létrehozása szöveg fordításához
 
-1. Nyisd meg a `smart-timer-trigger` projektet a VS Code-ban, és nyisd meg a terminált, ügyelve arra, hogy a virtuális környezet aktiválva legyen. Ha nem, zárd be és hozd létre újra a terminált.
+1. Nyisd meg a `smart-timer-trigger` projektet a VS Code-ban, majd nyisd meg a terminált, és ellenőrizd, hogy aktiválva van-e a virtuális környezet. Ha nincs, zárd be, majd nyisd meg újra a terminált.
 
-1. Nyisd meg a `local.settings.json` fájlt, és add hozzá a fordító API kulcsának és helyének beállításait:
+1. Nyisd meg a `local.settings.json` fájlt, és add meg benne a Translator API-kulcsát és a helyét:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Cseréld le a `<key>` értéket a fordító szolgáltatás erőforrásának API kulcsára. Cseréld le a `<location>` értéket arra a helyre, amelyet a fordító szolgáltatás erőforrás létrehozásakor használtál.
+    Cseréld le a `<key>` értéket a Translator-szolgáltatás erőforrásához tartozó API-kulcsra. Cseréld le a `<location>` értéket arra a helyre, amelyet a Translator-szolgáltatás erőforrásának létrehozásakor használtál.
 
-1. Adj hozzá egy új HTTP triggert ehhez az alkalmazáshoz `translate-text` néven a következő parancs segítségével, amelyet a VS Code termináljában futtatsz a funkciós alkalmazás projekt gyökérmappájában:
+1. Adj hozzá egy új HTTP-triggert az alkalmazáshoz, ennek neve legyen `translate-text` Ehhez futtasd a következő parancsot a VS Code termináljában, a függvényalkalmazás projektjének gyökérmappájából:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Ez létrehoz egy `translate-text` nevű HTTP triggert.
+    Ez létrehoz egy HTTP-triggert a következő néven: `translate-text`.
 
-1. Cseréld le a `translate-text` mappában található `__init__.py` fájl tartalmát a következőre:
+1. Cseréld le a `__init__.py` fájl tartalmát a `translate-text` mappában a következőre:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Ez a kód kinyeri a szöveget és a nyelveket a HTTP kérésből. Ezután kérést küld a fordító REST API-nak, a nyelveket paraméterként adva meg az URL-hez, és a fordítandó szöveget a törzsben. Végül visszaadja a fordítást.
+    Ez a kód kinyeri a szöveget és a nyelveket a HTTP-kérésből. Ezután kérést küld a Translator REST API-nak: a nyelveket az URL paramétereiként, a fordítandó szöveget pedig a kérés törzsében adja meg. Végül visszaadja a fordítást.
 
-1. Futtasd helyben a funkciós alkalmazásodat. Ezután egy olyan eszközzel, mint például a curl, meghívhatod, ugyanúgy, ahogy a `text-to-timer` HTTP triggert tesztelted. Ügyelj arra, hogy a fordítandó szöveget és a nyelveket JSON törzsként add meg:
+1. Futtasd helyben a függvényalkalmazást. Ezután egy olyan eszközzel, mint a curl, ugyanúgy meghívhatod, ahogyan a `text-to-timer` HTTP-triggert is tesztelted. Ne felejtsd el a fordítandó szöveget és a nyelveket JSON-törzsben megadni:
 
     ```json
     {
@@ -80,53 +80,53 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
     }
     ```
 
-    Ez a példa a *Définir une minuterie de 30 secondes* szöveget fordítja franciáról amerikai angolra. Az eredmény *Set a 30-second timer* lesz.
+    Ez a példa lefordítja a következőt: *Définir une minuterie de 30 secondes* franciáról amerikai angolra. A visszaadott eredmény: *Set a 30-second timer*.
 
-> 💁 Ezt a kódot megtalálod a [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) mappában.
+> 💁 Ezt a kódot a következő helyen találod: [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) mappa.
 
-### Feladat - a fordító funkció használata szöveg fordítására
+### Feladat – a fordítófüggvény használata szöveg fordításához
 
 1. Nyisd meg a `smart-timer` projektet a VS Code-ban, ha még nincs megnyitva.
 
-1. Az okos időzítőd két nyelvet fog használni - a szerver nyelvét, amelyet a LUIS betanításához használtak (ugyanez a nyelv használatos a felhasználónak szóló üzenetek összeállításához is), és a felhasználó által beszélt nyelvet. Frissítsd a `LANGUAGE` konstans értékét a `config.h` fejlécfájlban a felhasználó által beszélt nyelvre, és adj hozzá egy új konstansot `SERVER_LANGUAGE` néven a LUIS betanításához használt nyelvhez:
+1. Az okos időzítőben két nyelv lesz beállítva: a kiszolgáló nyelve, amelyen a LUIS betanítása történt ((ezt a nyelvet használjuk a felhasználónak szóló üzenetek megfogalmazásához is), valamint a felhasználó által beszélt nyelv. Módosítsd a `LANGUAGE` konstanst a `config.h` fejlécfájlban úgy, hogy a felhasználó által beszélt nyelvet adja meg, és adj hozzá egy új, a LUIS betanításához használt nyelvet meghatározó `SERVER_LANGUAGE` konstanst:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Cseréld le a `<user language>` értéket a beszélt nyelv helyi nevére, például `fr-FR` a franciához vagy `zn-HK` a kantonihoz.
+    Cseréld le a `<user language>` értéket a beszédhez használt nyelv területi beállításának nevére, például `fr-FR` francia esetén, vagy `zn-HK` kantoni esetén.
 
-    Cseréld le a `<server language>` értéket a LUIS betanításához használt nyelv helyi nevére.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    A támogatott nyelvek és helyi nevek listáját megtalálod a [Microsoft dokumentációjában a nyelv- és hangtámogatásról](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ha nem beszélsz több nyelvet, használhatsz olyan szolgáltatásokat, mint a [Bing Translate](https://www.bing.com/translator) vagy a [Google Translate](https://translate.google.com), hogy lefordítsd a kedvenc nyelvedet egy másik nyelvre. Ezek a szolgáltatások le is tudják játszani a fordított szöveg hangját.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Például, ha LUIS-t angolul tanítod be, de franciát szeretnél használni felhasználói nyelvként, lefordíthatod az olyan mondatokat, mint például "set a 2 minute and 27 second timer" angolról franciára a Bing Translate segítségével, majd a **Listen translation** gombbal kimondhatod a fordítást a mikrofonodba.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![A Bing Translate hallgatás fordítás gombja](../../../../../translated_images/hu/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/hu/bing-translate.348aa796d6efe2a9.webp)
 
-1. Add hozzá a fordító API kulcsát és helyét a `SPEECH_LOCATION` alá:
+1. Add meg a Translator API-kulcsát és helyét a következő alá: `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Cseréld le a `<KEY>` értéket a fordító szolgáltatás erőforrásának API kulcsára. Cseréld le a `<LOCATION>` értéket arra a helyre, amelyet a fordító szolgáltatás erőforrás létrehozásakor használtál.
+    Cseréld le a `<KEY>` értéket a Translator-szolgáltatás erőforrásához tartozó API-kulcsra. Cseréld le a `<LOCATION>` értéket arra a helyre, amelyet a Translator-szolgáltatás erőforrásának létrehozásakor használtál.
 
-1. Add hozzá a fordító trigger URL-jét a `VOICE_URL` alá:
+1. Add meg a fordítótrigger URL-címét a következő alá: `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Cseréld le a `<URL>` értéket a `translate-text` HTTP trigger URL-jére a funkciós alkalmazásodban. Ez ugyanaz lesz, mint a `TEXT_TO_TIMER_FUNCTION_URL` értéke, kivéve, hogy a funkció neve `translate-text` lesz `text-to-timer` helyett.
+    Cseréld le a `<URL>` értéket a következőhöz tartozó URL-címre: `translate-text` HTTP-trigger a függvényalkalmazásodban. Ez ugyanaz lesz, mint a `TEXT_TO_TIMER_FUNCTION_URL`érték, kivéve, hogy a függvény neve `translate-text` lesz a `text-to-timer`.
 
-1. Adj hozzá egy új fájlt a `src` mappához `text_translator.h` néven.
+1. helyett. `src` Hozz létre egy új fájlt a `text_translator.h`.
 
-1. Ez az új `text_translator.h` fejlécfájl egy osztályt fog tartalmazni a szöveg fordítására. Add hozzá a következőt ehhez a fájlhoz az osztály deklarálásához:
+1. mappában, ennek neve legyen `text_translator.h` Ez az új fejlécfájl egy szövegfordító osztályt fog tartalmazni. Az osztály deklarálásához add hozzá a következőket ehhez a fájlhoz:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
     TextTranslator textTranslator;
     ```
 
-    Ez deklarálja a `TextTranslator` osztályt, valamint ennek egy példányát. Az osztálynak egyetlen mezője van a WiFi kliens számára.
+    Ez deklarálja a `TextTranslator` osztályt, és létrehoz egy példányt is belőle. Az osztálynak egyetlen mezője van, amely a WiFi-klienst tárolja.
 
-1. Az osztály `public` szekciójához adj hozzá egy metódust a szöveg fordítására:
+1. Ennek az osztálynak a `public` szakaszában adj hozzá egy szövegfordító metódust:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
     }
     ```
 
-    Ez a metódus megkapja a forrásnyelvet és a célnyelvet. Beszéd kezelésekor a beszédet a felhasználói nyelvről a LUIS szerver nyelvére fordítja, válaszadáskor pedig a LUIS szerver nyelvéről a felhasználói nyelvre.
+    Ez a metódus a fordítás forrásnyelvét és célnyelvét kapja meg. Beszéd feldolgozásakor a felhasználó nyelvéről fordít a LUIS-kiszolgáló nyelvére, válaszadáskor pedig a LUIS-kiszolgáló nyelvéről a felhasználó nyelvére.
 
-1. Ebben a metódusban adj hozzá kódot egy JSON törzs létrehozásához, amely tartalmazza a fordítandó szöveget és a nyelveket:
+1. Ebben a metódusban adj hozzá kódot egy olyan JSON-törzs összeállításához, amely a fordítandó szöveget és a nyelveket tartalmazza:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
     Serial.print(to_language);
     ```
 
-1. Ezután adj hozzá kódot a törzs elküldéséhez a szerver nélküli funkciós alkalmazásnak:
+1. Ez alá add hozzá a következő kódot, amely elküldi a törzset a kiszolgáló nélküli függvényalkalmazásnak:
 
     ```cpp
     HTTPClient httpClient;
@@ -206,7 +206,7 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
     }
     ```
 
-1. Végül adj hozzá kódot a kapcsolat lezárásához és a fordított szöveg visszaadásához:
+1. Végül adj hozzá kódot a kapcsolat lezárásához és a lefordított szöveg visszaadásához:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
     return translated_text;
     ```
 
-### Feladat - a felismert beszéd és a válaszok fordítása
+### Feladat – a felismert beszéd és a válaszok lefordítása
 
 1. Nyisd meg a `main.cpp` fájlt.
 
-1. Adj hozzá egy include direktívát a fájl tetejéhez a `TextTranslator` osztály fejlécfájljához:
+1. A fájl tetején adj hozzá egy include direktívát a `TextTranslator` osztály fejlécfájljához:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Az időzítő beállításakor vagy lejártakor kimondott szöveget le kell fordítani. Ehhez add hozzá a következőt a `say` függvény első soraként:
+1. Az időzítő beállításakor vagy lejártakor elhangzó szöveget le kell fordítani. Ehhez add hozzá a következőt a `say` függvény első soraként:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Ez lefordítja a szöveget a felhasználó nyelvére.
+    Ezzel a szöveget a felhasználó nyelvére fordítod.
 
-1. A `processAudio` függvényben a rögzített hangból szöveget nyerünk ki a `String text = speechToText.convertSpeechToText();` hívással. E hívás után fordítsd le a szöveget:
+1. A `processAudio` függvényben a rögzített hanganyagból a `String text = speechToText.convertSpeechToText();` hívással nyered ki a szöveget. A hívás után fordítsd le a szöveget:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Ez lefordítja a szöveget a felhasználó nyelvéről a szerveren használt nyelvre.
+    Ezzel a felhasználó nyelvéről a kiszolgálón használt nyelvre fordítod a szöveget.
 
-1. Fordítsd le a kódot, töltsd fel a Wio Terminal eszközödre, és teszteld a soros monitoron keresztül. Amint a `Ready` üzenetet látod a soros monitoron, nyomd meg a C gombot (a bal oldali, a bekapcsoló kapcsolóhoz legközelebbi gomb), és beszélj. Győződj meg róla, hogy a funkciós alkalmazásod fut, és kérj időzítőt a felhasználói nyelven, akár saját magad beszélve, akár egy fordító alkalmazás segítségével.
+1. Fordítsd le ezt a kódot, töltsd fel a Wio Terminalra, majd teszteld a soros monitoron. Amikor megjelenik a következő: `Ready` a soros monitoron, nyomd meg a C gombot ((a bal oldali gombot, amely közelebb van a tápkapcsolóhoz)), majd beszélj. Győződj meg arról, hogy fut a függvényalkalmazás, és kérj időzítőt a felhasználó nyelvén: beszélhetsz te magad ezen a nyelven, vagy használhatsz egy fordítóalkalmazást.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ A beszédszolgáltatás REST API-ja nem támogatja a közvetlen fordítást, ehe
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Ezt a kódot megtalálod a [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) mappában.
+> 💁 Ezt a kódot a következő helyen találod: [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) mappa.
 
-😀 A többnyelvű időzítő programod sikeres volt!
+😀 Sikerült létrehoznod a többnyelvű időzítőprogramot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

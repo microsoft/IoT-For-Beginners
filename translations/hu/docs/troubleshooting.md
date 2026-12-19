@@ -1,29 +1,29 @@
-# Hibaelhárítási útmutató Raspberry Pihez
+# Raspberry Pi hibaelhárítási útmutató
 
 Ez az útmutató megoldásokat kínál a Raspberry Pi-eszközökön futó IoT-projektek során felmerülő gyakori problémákra.  
-Az IoT-For-Beginners tananyagot követő kezdőknek készült, de általános Raspberry Pi-fejlesztéshez is hasznos.
+Kezdőknek készült, akik az IoT-For-Beginners tananyagot követik, de általános Pi-fejlesztéshez is hasznos.
 
 ---
 
 ## 1. Telepítési és függőségi hibák
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Ez akkor fordul elő, ha a szükséges Python-modulok nincsenek telepítve.
+Akkor fordul elő, ha a szükséges Python-modulok nincsenek telepítve.
 
-**Megoldás:**
+**Javítás:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ Hozzáférés megtagadva a parancsfájlok futtatásakor
-Ezt gyakran az okozza, hogy emelt jogosultság nélkül próbálsz hozzáférni a GPIO-hoz, az I2C-hez vagy a rendszer hardveréhez.
+### ❗ Hozzáférés megtagadva szkriptek futtatásakor
+Gyakran a GPIO-hoz, I2C-hez vagy rendszerhardverhez való hozzáférés okozza emelt jogosultság nélkül.
 
 **Gyors megoldás:**
 ```bash
 sudo python3 script.py
 ```
 
-**Ajánlott megoldás (így elkerülhető a `sudo` minden alkalommal):**
+**Javasolt megoldás (ne kelljen a `sudo` parancsot minden alkalommal használni):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -35,7 +35,7 @@ sudo reboot
 
 ### ❗ `RuntimeError: No access to GPIO`
 
-Add hozzá a felhasználót a GPIO-csoporthoz:
+Adja hozzá a felhasználót a GPIO-csoporthoz:
 ```bash
 sudo usermod -aG gpio \$USER
 sudo reboot
@@ -43,14 +43,14 @@ sudo reboot
 
 ❗ I2C / Az SPI-eszközök nem észlelhetők
 
-1. Engedélyezd az interfészeket:
+1. Engedélyezze az interfészeket:
    ```bash
    sudo raspi-config
    ```
    → **Interfészbeállítások**
    
    → **I2C engedélyezése** / **SPI engedélyezése**
-2. Ellenőrizd, hogy megjelenik-e az I2C-eszköz:
+2. Ellenőrizze, hogy megjelenik-e az I2C-eszköz:
    ```bash
    i2cdetect -y 1
    ```
@@ -58,51 +58,51 @@ sudo reboot
 ---
 
 ## 3. Kamera / Videóproblémák
-❗ A kamera nem észlelhető, vagy nem indul el
+❗ A kamera nem észlelhető vagy nem indul el
 
-1. Engedélyezd a kamera interfészét:
+1. Kamera interfész engedélyezése:
    ```bash
    sudo raspi-config
    ```
    → **Interfészbeállítások** → **Kamera** → **Engedélyezés**
-2. Indítsd újra a rendszert:
+2. Indítsa újra a rendszert:
    ```bash
    sudo reboot
    ```
-3. Ellenőrizd, hogy látható-e a kamera:
+3. Ellenőrizze, hogy látható-e a kamera:
    ```bash
    vcgencmd get_camera
    ```
 
 4. Wi-Fi / SSH / Kapcsolódási problémák
 
-| Probléma                          | Megoldás                                           |
+| Probléma                          | Javítás                                           |
 | -------------------------------- | --------------------------------------------- |
-| Az SSH-kapcsolatot elutasítja a rendszer           | `sudo raspi-config → Interface Options → SSH` |
-| Az eszköz nem jelenik meg a hálózaton    | Ellenőrizd az IP-címet ezzel: `hostname -I`                 |
-| Lassú Wi-Fi / Instabil kapcsolat | Részesítsd előnyben a 2,4 GHz-es sávot, és frissítsd az operációs rendszert                |
-| A Raspberry Pi nem érhető el kijelző nélkül     | Adj hozzá egy `ssh` fájlt a boot partícióhoz              |
+| Az SSH-kapcsolatot elutasították           | `sudo raspi-config → Interface Options → SSH` |
+| Az eszköz nem jelenik meg a hálózaton    | Ellenőrizze az IP-címet ezzel: `hostname -I`                 |
+| Lassú Wi-Fi / instabil kapcsolat | Részesítse előnyben a 2,4 GHz-es sávot, és frissítse az operációs rendszert                |
+| A Pi nem érhető el kijelző nélkül     | Adja hozzá a `ssh` fájlt a rendszerindító partícióhoz              |
 
 ---
 
 ## 5. Teljesítményproblémák
 
-### ❗ A Raspberry Pi lassan működik / Akadozik
+### ❗ A Raspberry Pi lassan fut / akadozik
 
-Zárd be a nem használt alkalmazásokat
+Zárja be a nem használt alkalmazásokat
 
-Csökkentsd a háttérben futó szolgáltatások számát
+Csökkentse a háttérszolgáltatások számát
 
-Használd a Lite OS-t, ha nincs szükséged asztali környezetre
+Használjon Lite OS-t, ha nincs szükség asztali felületre
 
-Gondoskodj megfelelő tápegységről (5 V-os/3 A-es vagy nagyobb)
+Gondoskodjon a megfelelő tápegységről (5 V/3 A vagy nagyobb)
 
-* **CPU-terhelés / Memóriaterhelés:** 
+* **CPU-terhelést / Memóriaterhelést:** 
   ```bash
   top
   htop
   ```
-* **Tárolóproblémák:**
+* **Tárolási problémák:**
   ```bash
   sudo apt autoremove
   sudo apt clean

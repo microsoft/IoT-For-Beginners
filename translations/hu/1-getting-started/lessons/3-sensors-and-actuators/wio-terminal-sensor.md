@@ -1,38 +1,38 @@
-# Érzékelő hozzáadása - Wio Terminal
+# Érzékelő hozzáadása – Wio Terminal
 
-Ebben a leckében a Wio Terminal fényérzékelőjét fogod használni.
+A lecke ezen részében a Wio Terminal fényérzékelőjét fogod használni.
 
 ## Hardver
 
-A lecke során használt érzékelő egy **fényérzékelő**, amely egy [fotodiódát](https://wikipedia.org/wiki/Photodiode) használ arra, hogy a fényt elektromos jellé alakítsa. Ez egy analóg érzékelő, amely 0 és 1 023 közötti egész számot küld, jelezve a fény relatív mennyiségét. Ez az érték nem felel meg semmilyen szabványos mértékegységnek, például a [luxnak](https://wikipedia.org/wiki/Lux).
+A lecke érzékelője egy **fényérzékelő** amely egy [fotodiódát](https://wikipedia.org/wiki/Photodiode) használ a fény elektromos jellé alakításához. Ez egy analóg érzékelő, amely 0 és 1 023 közötti egész értéket küld, jelezve a fény relatív mennyiségét, amely nem feleltethető meg semmilyen szabványos mértékegységnek, például [lux](https://wikipedia.org/wiki/Lux).
 
-A fényérzékelő be van építve a Wio Terminalba, és a hátoldalon található átlátszó műanyag ablakon keresztül látható.
+A fényérzékelő be van építve a Wio Terminalba, és a hátoldalán lévő átlátszó műanyag ablakon keresztül látható.
 
 ![A Wio Terminal hátoldalán található fényérzékelő](../../../../../translated_images/hu/wio-light-sensor.b1f529f3c95f5165.webp)
 
 ## A fényérzékelő programozása
 
-Az eszközt most be lehet programozni a beépített fényérzékelő használatára.
+Az eszköz most már programozható a beépített fényérzékelő használatára.
 
 ### Feladat
 
-Programozd be az eszközt.
+Programozd az eszközt.
 
-1. Nyisd meg a nightlight projektet a VS Code-ban, amelyet a feladat előző részében hoztál létre.
+1. Nyisd meg VS Code-ban az előző feladatrészben létrehozott nightlight projektet
 
-1. Add hozzá a következő sort a `setup` függvény végéhez:
+1. Add hozzá a következő sort a `setup` függvény aljához:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Ez a sor konfigurálja azokat a pineket, amelyeket az érzékelő hardverrel való kommunikációhoz használnak.
+    Ez a sor konfigurálja az érzékelő hardverével való kommunikációhoz használt pineket.
 
-    A `WIO_LIGHT` pin a beépített fényérzékelőhöz csatlakoztatott GPIO pin száma. Ez a pin `INPUT` értékre van állítva, ami azt jelenti, hogy egy érzékelőhöz csatlakozik, és adatokat fog olvasni a pinről.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
 1. Töröld a `loop` függvény tartalmát.
 
-1. Add hozzá a következő kódot az immár üres `loop` függvényhez.
+1. Add hozzá a következő kódot az üressé vált `loop` függvényhez.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Programozd be az eszközt.
     Serial.println(light);
     ```
 
-    Ez a kód egy analóg értéket olvas be a `WIO_LIGHT` pinről. Ez a beépített fényérzékelőtől egy 0 és 1 023 közötti értéket olvas be. Ezután az értéket a soros porton keresztül továbbítja, így a Serial Monitorban olvashatod, amikor ez a kód fut. A `Serial.print` a szöveget új sor nélkül írja ki, így minden sor `Light value:` szöveggel kezdődik, és a tényleges fényértékkel végződik.
+    Ez a kód analóg értéket olvas be a `WIO_LIGHT` tűről. Ez 0 és 1 023 közötti értéket olvas be a beépített fényérzékelőről. Ezt az értéket ezután elküldi a soros portra, így a kód futása közben a Soros monitorban olvashatod. `Serial.print` a szöveget a végén új sor nélkül írja ki, így minden sor a következővel kezdődik: `Light value:` és a tényleges fényértékkel végződik.
 
-1. Adj hozzá egy rövid, egy másodperces (1 000 ms) késleltetést a `loop` végéhez, mivel a fényerősséget nem szükséges folyamatosan ellenőrizni. A késleltetés csökkenti az eszköz energiafogyasztását.
+1. Adj hozzá egy másodperces késleltetést (1 000 ms) a `loop` függvény végén, mivel a fényerősséget nem kell folyamatosan ellenőrizni. A késleltetés csökkenti az eszköz energiafogyasztását.
 
     ```cpp
     delay(1000);
     ```
 
-1. Csatlakoztasd újra a Wio Terminalt a számítógépedhez, és töltsd fel az új kódot, ahogy korábban is tetted.
+1. Csatlakoztasd újra a Wio Terminalt a számítógéphez, és töltsd fel az új kódot az előzőek szerint.
 
-1. Kapcsold be a Serial Monitort. A fényértékek megjelennek a terminálon. Takarj le vagy fedj fel a Wio Terminal hátoldalán található fényérzékelőt, és az értékek változni fognak.
+1. Csatlakoztasd a Soros monitort. A fényértékek megjelennek a terminálon. Takard le, majd fedd fel újra a Wio Terminal hátoldalán lévő fényérzékelőt, és az értékek megváltoznak.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Programozd be az eszközt.
     Light value: 344
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) mappában.
+> Ezt a kódot a [kód-érzékelő/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) mappában találod.
 
-😀 Sikeresen hozzáadtál egy érzékelőt a nightlight programodhoz!
+😀 Sikeresen hozzáadtál egy érzékelőt az éjszakai fény programjához!
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt a professzionális, emberi fordítás igénybevétele. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

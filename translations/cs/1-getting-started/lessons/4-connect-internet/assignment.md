@@ -1,19 +1,21 @@
-# Porovnejte a kontrastujte MQTT s jinými komunikačními protokoly
+# Porovnejte a srovnejte MQTT s dalšími komunikačními protokoly
 
 ## Pokyny
 
-Tato lekce se zabývala MQTT jako komunikačním protokolem. Existují i další, včetně AMQP a HTTP/HTTPS.
+V této lekci jsme probírali MQTT jako komunikační protokol. Existují i další protokoly, například AMQP a HTTP/HTTPS.
 
-Prozkoumejte oba tyto protokoly a porovnejte/kontrastujte je s MQTT. Zaměřte se na spotřebu energie, bezpečnost a trvalost zpráv v případě ztráty připojení.
+Prozkoumejte oba protokoly a porovnejte/je a odlište je od MQTT. Zamyslete se nad spotřebou energie, zabezpečením a uchováváním zpráv při ztrátě připojení.
 
-## Hodnotící kritéria
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající | Přiměřené | Vyžaduje zlepšení |
-| -------- | ---------- | --------- | ----------------- |
-| Porovnání AMQP s MQTT | Je schopen porovnat a kontrastovat AMQP s MQTT a pokrývá spotřebu energie, bezpečnost a trvalost zpráv. | Je částečně schopen porovnat a kontrastovat AMQP s MQTT a pokrývá dvě z následujících: spotřebu energie, bezpečnost a trvalost zpráv. | Je částečně schopen porovnat a kontrastovat AMQP s MQTT a pokrývá jednu z následujících: spotřebu energie, bezpečnost a trvalost zpráv. |
-| Porovnání HTTP/HTTPS s MQTT | Je schopen porovnat a kontrastovat HTTP/HTTPS s MQTT a pokrývá spotřebu energie, bezpečnost a trvalost zpráv. | Je částečně schopen porovnat a kontrastovat HTTP/HTTPS s MQTT a pokrývá dvě z následujících: spotřebu energie, bezpečnost a trvalost zpráv. | Je částečně schopen porovnat a kontrastovat HTTP/HTTPS s MQTT a pokrývá jednu z následujících: spotřebu energie, bezpečnost a trvalost zpráv. |
+| Kritéria | Vynikající | Dostatečné | Je třeba zlepšit |
+| -------- | --------- | -------- | ----------------- |
+| Porovnání AMQP s MQTT | Dokáže porovnat a odlišit AMQP od MQTT a zabývá se spotřebou energie, zabezpečením a uchováváním zpráv. | Částečně dokáže porovnat a odlišit AMQP od MQTT a zabývá se dvěma z těchto oblastí: spotřebou energie, zabezpečením a uchováváním zpráv. | Částečně dokáže porovnat a odlišit AMQP od MQTT a zabývá se jednou z těchto oblastí: spotřebou energie, zabezpečením a uchováváním zpráv. |
+| Porovnání HTTP/HTTPS s MQTT | Dokáže porovnat a odlišit HTTP/HTTPS od MQTT a zabývá se spotřebou energie, zabezpečením a uchováváním zpráv. | Částečně dokáže porovnat a odlišit HTTP/HTTPS od MQTT a zabývá se dvěma z těchto oblastí: spotřebou energie, zabezpečením a uchováváním zpráv. | Částečně dokáže porovnat a odlišit HTTP/HTTPS od MQTT a zabývá se jednou z těchto oblastí: spotřebou energie, zabezpečením a uchováváním zpráv. |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Nenese odpovědnost za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

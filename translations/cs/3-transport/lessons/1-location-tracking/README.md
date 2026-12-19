@@ -1,207 +1,211 @@
 # Sledování polohy
 
-![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-11.9fddbac4b664c6d5.webp)
+![Přehled lekce ve formě sketchnotu](../../../../../translated_images/cs/lesson-11.9fddbac4b664c6d5.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnote vytvořila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte větší verzi.
 
-## Kvíz před přednáškou
+## Kvíz před lekcí
 
-[Kvíz před přednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Kvíz před lekcí](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Úvod
 
-Hlavní proces, jak dostat potraviny od farmáře ke spotřebiteli, zahrnuje nakládání beden s produkty na nákladní auta, lodě, letadla nebo jiná komerční dopravní vozidla a jejich doručení na určité místo – buď přímo zákazníkovi, nebo do centrálního skladu či zpracovatelského centra. Celý tento proces od farmy ke spotřebiteli je součástí procesu nazývaného *dodavatelský řetězec*. Video níže z W. P. Carey School of Business na Arizona State University podrobněji vysvětluje koncept dodavatelského řetězce a jeho řízení.
+Hlavní proces, kterým se potraviny dostávají od zemědělce ke spotřebiteli, zahrnuje nakládání beden s úrodou na nákladní automobily, lodě, letadla nebo jiná užitková dopravní vozidla a jejich doručení na určité místo – buď přímo zákazníkovi, nebo do centrálního uzlu či skladu, kde se dále zpracují. Celý proces od začátku do konce, od farmy ke spotřebiteli, je součástí procesu zvaného *dodavatelský řetězec*. Následující video z W. P. Carey School of Business při Arizonské státní univerzitě podrobněji představuje koncept dodavatelského řetězce a jeho řízení.
 
-[![Co je řízení dodavatelského řetězce? Video z W. P. Carey School of Business na Arizona State University](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Co je řízení dodavatelského řetězce? Video z W. P. Carey School of Business při Arizonské státní univerzitě](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
-> 🎥 Klikněte na obrázek výše pro zhlédnutí videa
+> 🎥 Kliknutím na obrázek výše přehrajete video
 
-Přidání IoT zařízení může výrazně zlepšit váš dodavatelský řetězec, umožní vám lépe spravovat, kde se položky nacházejí, plánovat dopravu a manipulaci se zbožím a rychleji reagovat na problémy.
+Přidání zařízení IoT může výrazně zlepšit váš dodavatelský řetězec. Umožní vám sledovat, kde se položky nacházejí, lépe plánovat přepravu a manipulaci se zbožím a rychleji reagovat na problémy.
 
-Při správě flotily vozidel, jako jsou nákladní auta, je užitečné vědět, kde se každé vozidlo v daném okamžiku nachází. Vozidla mohou být vybavena GPS senzory, které odesílají svou polohu do IoT systémů, což umožňuje majitelům určit jejich polohu, sledovat trasu, kterou urazila, a vědět, kdy dorazí na místo určení. Většina vozidel operuje mimo dosah WiFi, takže k odesílání těchto dat používají mobilní sítě. Někdy je GPS senzor součástí složitějších IoT zařízení, jako jsou elektronické záznamníky jízd. Tato zařízení sledují, jak dlouho je nákladní auto na cestě, aby zajistila, že řidiči dodržují místní zákony o pracovní době.
+Při správě vozového parku, například nákladních automobilů, je užitečné vědět, kde se každé vozidlo právě nachází. Vozidla lze vybavit senzory GPS, které odesílají svou polohu do systémů IoT. Majitelé tak mohou určit jejich polohu, zobrazit projetou trasu a zjistit, kdy dorazí do cíle. Většina vozidel jezdí mimo dosah Wi-Fi, a proto k odesílání tohoto typu dat používá mobilní sítě. Někdy je senzor GPS zabudován do složitějších zařízení IoT, například do elektronických knih jízd. Tato zařízení zaznamenávají, jak dlouho je nákladní automobil na cestě, aby bylo zajištěno, že řidiči dodržují místní zákony o pracovní době.
 
-V této lekci se naučíte, jak sledovat polohu vozidla pomocí senzoru globálního polohového systému (GPS).
+V této lekci se naučíte sledovat polohu vozidla pomocí systému GPS (GPS) senzoru.
 
-V této lekci se budeme zabývat:
+V této lekci se budeme věnovat:
 
-* [Připojenými vozidly](../../../../../3-transport/lessons/1-location-tracking)
-* [Geoprostorovými souřadnicemi](../../../../../3-transport/lessons/1-location-tracking)
-* [Globálními polohovými systémy (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [Čtením dat ze senzoru GPS](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS daty](../../../../../3-transport/lessons/1-location-tracking)
-* [Dekódováním dat ze senzoru GPS](../../../../../3-transport/lessons/1-location-tracking)
+* [Propojená vozidla](#connected-vehicles)
+* [Geoprostorové souřadnice](#geospatial-coordinates)
+* [Globální polohové systémy (GPS)](#global-positioning-systems-gps)
+* [Čtení dat ze senzoru GPS](#read-gps-sensor-data)
+* [Data NMEA GPS](#nmea-gps-data)
+* [Dekódování dat ze senzoru GPS](#decode-gps-sensor-data)
 
-## Připojená vozidla
+## Propojená vozidla
 
-IoT mění způsob, jakým se zboží přepravuje, tím, že vytváří flotily *připojených vozidel*. Tato vozidla jsou připojena k centrálním IT systémům, které hlásí informace o jejich poloze a dalších senzorových datech. Mít flotilu připojených vozidel přináší řadu výhod:
+IoT mění způsob přepravy zboží tím, že vytváří flotily *propojených vozidel*. Tato vozidla jsou připojena k centrálním IT systémům a předávají jim informace o své poloze i data z dalších senzorů. Flotila propojených vozidel přináší řadu výhod:
 
-* Sledování polohy – můžete přesně určit, kde se vozidlo nachází v daném okamžiku, což vám umožní:
+* Sledování polohy – můžete kdykoli určit, kde se vozidlo nachází, a díky tomu:
 
-  * Získat upozornění, když se vozidlo blíží k cíli, abyste mohli připravit posádku na vykládku
-  * Lokalizovat odcizená vozidla
-  * Kombinovat data o poloze a trase s dopravními problémy a umožnit přesměrování vozidel během cesty
-  * Dodržovat daňové předpisy. Některé země účtují vozidlům poplatky za počet ujetých kilometrů na veřejných silnicích (například [RUC na Novém Zélandu](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), takže vědět, kdy je vozidlo na veřejných vs. soukromých silnicích, usnadňuje výpočet dlužné daně.
-  * Vědět, kam poslat údržbářské týmy v případě poruchy
+  * dostávat upozornění, když se vozidlo blíží do cíle, a připravit tak tým na vyložení nákladu
+  * lokalizovat odcizená vozidla
+  * kombinovat údaje o poloze a trase s informacemi o dopravních problémech, a umožnit tak změnu trasy vozidla během cesty
+  * dodržovat daňové předpisy. Některé země účtují vozidlům poplatky podle počtu kilometrů ujetých po veřejných silnicích, (například [novozélandský poplatek RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), takže když víte, zda vozidlo jede po veřejných, nebo soukromých silnicích, snadněji vypočítáte dlužnou daň.
+  * vědět, kam poslat servisní tým v případě poruchy
 
-* Telemetrie řidiče – možnost zajistit, že řidiči dodržují rychlostní limity, projíždějí zatáčky přiměřenou rychlostí, brzdí včas a efektivně a jezdí bezpečně. Připojená vozidla mohou mít také kamery pro záznam incidentů. To může být propojeno s pojištěním, což umožňuje snížené sazby pro dobré řidiče.
+* Telemetrie řidiče – možnost ověřit, zda řidiči dodržují rychlostní limity, projíždějí zatáčky přiměřenou rychlostí, brzdí včas a účinně a řídí bezpečně. Propojená vozidla mohou být vybavena také kamerami, které zaznamenávají incidenty. Tyto údaje lze propojit s pojištěním a bezpeční řidiči tak mohou získat nižší sazby.
 
-* Dodržování pracovní doby řidičů – zajištění, že řidiči jezdí pouze po zákonem povolenou dobu na základě časů, kdy zapnou a vypnou motor.
+* Dodržování pracovní doby řidičů – zajištění toho, aby řidiči jezdili pouze po zákonem povolenou dobu, kterou lze určit podle časů zapnutí a vypnutí motoru.
 
-Tyto výhody lze kombinovat – například kombinovat dodržování pracovní doby řidičů se sledováním polohy, aby bylo možné přesměrovat řidiče, pokud nemohou dosáhnout cíle v rámci povolené pracovní doby. Tyto výhody lze také kombinovat s dalšími specifickými telemetrickými údaji o vozidle, jako jsou údaje o teplotě z chladírenských nákladních vozů, což umožňuje přesměrování vozidel, pokud by jejich aktuální trasa znamenala, že zboží nelze udržet v požadované teplotě.
+Tyto výhody lze kombinovat – například propojit kontrolu pracovní doby řidičů se sledováním polohy a změnit trasu, pokud řidiči nestihnou dorazit do cíle v rámci povolené doby jízdy. Lze je také kombinovat s dalšími údaji specifickými pro vozidlo, například s údaji o teplotě z nákladních automobilů s řízenou teplotou. Vozidla pak lze přesměrovat, pokud by na současné trase nebylo možné udržet zboží při požadované teplotě.
 
-> 🎓 Logistika je proces přepravy zboží z jednoho místa na druhé, například z farmy do supermarketu přes jeden nebo více skladů. Farmář zabalí bedny s rajčaty, které jsou naloženy na nákladní auto, doručeny do centrálního skladu a poté naloženy na druhé nákladní auto, které může obsahovat směs různých druhů produktů, jež jsou následně doručeny do supermarketu.
+> 🎓 Logistika je proces přepravy zboží z jednoho místa na jiné, například z farmy do supermarketu přes jeden nebo více skladů. Zemědělec zabalí bedny s rajčaty, které se naloží na nákladní automobil a odvezou do centrálního skladu. Tam se přeloží na druhý nákladní automobil, který může převážet směs různých druhů úrody, a následně se doručí do supermarketu.
 
-Základní součástí sledování vozidel je GPS – senzory, které mohou určit jejich polohu kdekoli na Zemi. V této lekci se naučíte, jak používat GPS senzor, počínaje tím, jak definovat polohu na Zemi.
+Základní součástí sledování vozidel je GPS – senzory, které dokážou určit svou polohu kdekoli na Zemi. V této lekci se naučíte používat senzor GPS. Nejprve se dozvíte, jak určit polohu na Zemi.
 
 ## Geoprostorové souřadnice
 
-Geoprostorové souřadnice se používají k definování bodů na povrchu Země, podobně jako se souřadnice používají k vykreslení pixelu na obrazovce počítače nebo k umístění stehů při vyšívání. Pro jeden bod máte dvojici souřadnic. Například kampus Microsoftu v Redmondu, Washington, USA se nachází na 47.6423109, -122.1390293.
+Geoprostorové souřadnice se používají k určení bodů na zemském povrchu, podobně jako lze souřadnice použít k zakreslení pixelu na obrazovce počítače nebo k určení polohy stehu při vyšívání křížkovým stehem. Jeden bod určujete dvojicí souřadnic. Například kampus společnosti Microsoft v Redmondu ve státě Washington v USA se nachází na souřadnicích 47.6423109, -122.1390293.
 
 ### Zeměpisná šířka a délka
 
-Země je koule – trojrozměrný kruh. Z tohoto důvodu jsou body definovány rozdělením na 360 stupňů, stejně jako geometrie kruhů. Zeměpisná šířka měří počet stupňů od severu k jihu, zeměpisná délka měří počet stupňů od východu k západu.
+Země je koule – trojrozměrná kružnice. Proto se body určují rozdělením na 360 stupňů, stejně jako v geometrii kružnic. Zeměpisná šířka udává počet stupňů od severu k jihu a zeměpisná délka počet stupňů od východu k západu.
 
-> 💁 Nikdo přesně neví, proč jsou kruhy rozděleny na 360 stupňů. [Stránka o stupních (úhlech) na Wikipedii](https://wikipedia.org/wiki/Degree_(angle)) pokrývá některé možné důvody.
+> 💁 Nikdo vlastně neví, proč se kruhy původně dělí na 360 stupňů. Stránka [o (úhlových stupních) na Wikipedii](https://wikipedia.org/wiki/Degree_(angle)) uvádí některá možná vysvětlení.
 
-![Čáry zeměpisné šířky od 90° na severním pólu, 45° v polovině mezi severním pólem a rovníkem, 0° na rovníku, -45° v polovině mezi rovníkem a jižním pólem a -90° na jižním pólu](../../../../../translated_images/cs/latitude-lines.11d8d91dfb2014a5.webp)
+![Čáry zeměpisné šířky: 90° na severním pólu, 45° v polovině cesty mezi severním pólem a rovníkem, 0° na rovníku, −45° v polovině cesty mezi rovníkem a jižním pólem a −90° na jižním pólu](../../../../../translated_images/cs/latitude-lines.11d8d91dfb2014a5.webp)
 
-Zeměpisná šířka se měří pomocí čar, které obkružují Zemi a běží paralelně s rovníkem, rozdělují severní a jižní polokouli na 90° každou. Rovník je na 0°, severní pól je na 90°, také známý jako 90° severní šířky, a jižní pól je na -90°, nebo 90° jižní šířky.
+Zeměpisná šířka se měří pomocí čar, které obepínají Zemi a probíhají rovnoběžně s rovníkem. Rozdělují severní a jižní polokouli na úseky po 90°. Rovník leží na 0°, severní pól na 90°, tedy 90° severní šířky, a jižní pól na −90°, tedy 90° jižní šířky.
 
-Zeměpisná délka se měří jako počet stupňů na východ a západ. Nulový poledník, označovaný jako *Prime Meridian*, byl v roce 1884 definován jako čára od severního k jižnímu pólu, která prochází [Královskou observatoří v Greenwichi, Anglie](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+Zeměpisná délka se měří jako počet stupňů na východ a na západ. Počáteční poledník na 0° zeměpisné délky se nazývá *nultý poledník*, a v roce 1884 byl definován jako čára vedoucí od severního k jižnímu pólu přes [Královskou observatoř v Greenwichi v Anglii](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Čáry zeměpisné délky od -180° západně od Prime Meridian, přes 0° na Prime Meridian, až po 180° východně od Prime Meridian](../../../../../translated_images/cs/longitude-meridians.ab4ef1c91c064586.webp)
+![Čáry zeměpisné délky vedoucí od −180° západně od nultého poledníku přes 0° na nultém poledníku až po 180° východně od nultého poledníku](../../../../../translated_images/cs/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 Poledník je imaginární přímka, která vede od severního pólu k jižnímu pólu a tvoří půlkruh.
+> 🎓 Poledník je pomyslná přímá čára, která vede od severního pólu k jižnímu pólu a tvoří půlkruh.
 
-Pro měření zeměpisné délky bodu měříte počet stupňů kolem rovníku od Prime Meridian k poledníku, který prochází tímto bodem. Zeměpisná délka se pohybuje od -180°, nebo 180° západní délky, přes 0° na Prime Meridian, až po 180°, nebo 180° východní délky. 180° a -180° označují stejný bod, antimeridián nebo 180. poledník. To je poledník na opačné straně Země od Prime Meridian.
+Zeměpisnou délku bodu změříte tak, že určíte počet stupňů kolem rovníku od nultého poledníku k poledníku procházejícímu daným bodem. Zeměpisná délka se pohybuje od −180°, tedy 180° západní délky, přes 0° na nultém poledníku až po 180°, tedy 180° východní délky. Hodnoty 180° a −180° označují stejný bod, protilehlý poledník neboli 180. poledník. Jde o poledník na opačné straně Země než nultý poledník.
 
-> 💁 Antimeridián by neměl být zaměňován s mezinárodní datovou čarou, která se nachází přibližně na stejném místě, ale není přímá a mění se, aby se přizpůsobila geopolitickým hranicím.
+> 💁 Protilehlý poledník si nepleťte s mezinárodní datovou hranicí. Nachází se přibližně na stejném místě, ale nevede po přímce a odchyluje se tak, aby respektovala geopolitické hranice.
 
-✅ Udělejte si průzkum: Zkuste najít zeměpisnou šířku a délku svého aktuálního umístění.
+✅ Proveďte průzkum: Zkuste zjistit zeměpisnou šířku a délku svého aktuálního místa.
 
-### Stupně, minuty a sekundy vs. desetinné stupně
+### Stupně, minuty a sekundy versus desetinné stupně
 
-Tradičně se měření stupňů zeměpisné šířky a délky provádělo pomocí šedesátkové soustavy, nebo základu 60, což je číselný systém používaný starověkými Babylóňany, kteří jako první měřili a zaznamenávali čas a vzdálenost. Šedesátkovou soustavu pravděpodobně používáte každý den, aniž byste si to uvědomovali – například při dělení hodin na 60 minut a minut na 60 sekund.
+Zeměpisná šířka a délka se tradičně měřily šedesátkovou soustavou, tedy soustavou o základu 60. Používali ji už starověcí Babyloňané, kteří jako první měřili a zaznamenávali čas a vzdálenost. Šedesátkovou soustavu nejspíš používáte každý den, aniž si to uvědomujete – hodinu dělíte na 60 minut a minutu na 60 sekund.
 
-Zeměpisná délka a šířka se měří ve stupních, minutách a sekundách, přičemž jedna minuta je 1/60 stupně a jedna sekunda je 1/60 minuty.
+Zeměpisná délka a šířka se měří ve stupních, minutách a sekundách, přičemž jedna minuta je 1/60 stupně a 1 sekunda je 1/60 minuty.
 
 Například na rovníku:
 
-* 1° zeměpisné šířky je **111,3 kilometrů**
-* 1 minuta zeměpisné šířky je 111,3/60 = **1,855 kilometrů**
-* 1 sekunda zeměpisné šířky je 1,855/60 = **0,031 kilometrů**
+* 1° zeměpisné šířky odpovídá **111,3 kilometru**
+* 1 minuta zeměpisné šířky odpovídá 111,3/60 = **1,855 kilometru**
+* 1 sekunda zeměpisné šířky odpovídá 1,855/60 = **0,031 kilometru**
 
-Symbol pro minutu je jednoduchá čárka, pro sekundu dvojitá čárka. Například 2 stupně, 17 minut a 43 sekund by se psalo jako 2°17'43". Části sekund se uvádějí jako desetinná čísla, například polovina sekundy je 0°0'0.5".
+Minuta se označuje jednou čárkou a sekunda dvěma čárkami. Například 2 stupně, 17 minut a 43 sekund se zapisují jako 2°17'43". Části sekund se zapisují desetinným číslem; například půl sekundy je 0°0'0,5".
 
-Počítače nepracují v šedesátkové soustavě, takže tyto souřadnice se v GPS datech většinou uvádějí jako desetinné stupně. Například 2°17'43" je 2.295277. Symbol stupně se obvykle vynechává.
+Počítače nepracují v šedesátkové soustavě, a proto se tyto souřadnice při používání dat GPS ve většině počítačových systémů uvádějí v desetinných stupních. Například 2°17'43" je 2,295277. Znak stupně se obvykle vynechává.
 
-Souřadnice bodu se vždy uvádějí jako `zeměpisná šířka, zeměpisná délka`, takže příklad uvedený dříve pro kampus Microsoftu na 47.6423109,-122.117198 má:
+Souřadnice bodu se vždy uvádějí jako `latitude, longitude`, takže výše uvedený příklad kampusu společnosti Microsoft na souřadnicích 47.6423109,-122.117198 má:
 
-* Zeměpisnou šířku 47.6423109 (47.6423109 stupňů severně od rovníku)
-* Zeměpisnou délku -122.1390293 (122.1390293 stupňů západně od Prime Meridian).
+* zeměpisnou šířku 47.6423109 (47.6423109 stupně severně od rovníku)
+* zeměpisnou délku −122.1390293 (122.1390293 stupně západně od nultého poledníku).
 
-![Kampus Microsoftu na 47.6423109,-122.117198](../../../../../translated_images/cs/microsoft-gps-location-world.a321d481b010f6ad.webp)
+![Kampus společnosti Microsoft na souřadnicích 47.6423109,-122.117198](../../../../../translated_images/cs/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
 ## Globální polohové systémy (GPS)
 
-GPS systémy využívají více satelitů obíhajících Zemi k určení vaší polohy. Pravděpodobně jste GPS systémy používali, aniž byste si to uvědomovali – například k nalezení své polohy v mapové aplikaci na telefonu, jako je Apple Maps nebo Google Maps, nebo k zjištění, kde se nachází vaše jízda v aplikaci jako Uber nebo Lyft, nebo při používání satelitní navigace (sat-nav) ve vašem autě.
+Systémy GPS využívají k určení vaší polohy několik družic obíhajících kolem Země. Pravděpodobně jste už systémy GPS použili, aniž byste o tom věděli – například k určení polohy v mapové aplikaci v telefonu, jako jsou Apple Maps nebo Google Maps, ke zjištění polohy vaší jízdy v aplikaci pro objednání přepravy, jako jsou Uber nebo Lyft, nebo při používání satelitní navigace (navigace) ve svém autě.
 
-> 🎓 Satelity v „satelitní navigaci“ jsou GPS satelity!
+> 🎓 Družice používané v „satelitní navigaci“ jsou družice GPS!
 
-GPS systémy fungují tak, že mají řadu satelitů, které vysílají signál s aktuální polohou každého satelitu a přesným časovým razítkem. Tyto signály jsou vysílány rádiovými vlnami a detekovány anténou v GPS senzoru. GPS senzor tyto signály detekuje a pomocí aktuálního času měří, jak dlouho trvalo, než signál dorazil ze satelitu k senzoru. Protože rychlost rádiových vln je konstantní, GPS senzor může pomocí časového razítka, které bylo odesláno, vypočítat, jak daleko je senzor od satelitu. Kombinací dat z alespoň 3 satelitů s odeslanými polohami je GPS senzor schopen určit svou polohu na Zemi.
+Systémy GPS fungují tak, že několik družic vysílá signál obsahující jejich aktuální polohu a přesné časové razítko. Signály se vysílají rádiovými vlnami a zachycuje je anténa senzoru GPS. Senzor GPS tyto signály detekuje a pomocí aktuálního času změří, jak dlouho signálu trvala cesta z družice k senzoru. Protože se rádiové vlny šíří konstantní rychlostí, může senzor GPS na základě odeslaného časového razítka vypočítat vzdálenost mezi sebou a družicí. Kombinací údajů o poloze z nejméně tří družic dokáže senzor GPS přesně určit svou polohu na Zemi.
 
-> 💁 GPS senzory potřebují antény k detekci rádiových vln. Antény zabudované do nákladních aut a aut s vestavěným GPS jsou umístěny tak, aby měly dobrý signál, obvykle na čelním skle nebo střeše. Pokud používáte samostatný GPS systém, například chytrý telefon nebo IoT zařízení, musíte zajistit, aby anténa zabudovaná do GPS systému nebo telefonu měla jasný výhled na oblohu, například byla namontována na čelním skle.
+> 💁 Senzory GPS potřebují k detekci rádiových vln antény. Antény zabudované do nákladních automobilů a osobních vozidel s palubním systémem GPS jsou umístěny tak, aby měly dobrý signál, obvykle na čelním skle nebo na střeše. Pokud používáte samostatný systém GPS, například chytrý telefon nebo zařízení IoT, musí mít anténa zabudovaná v systému GPS nebo telefonu jasný výhled na oblohu – například když je zařízení upevněné na čelním skle.
 
-![Díky znalosti vzdálenosti od senzoru k více satelitům lze vypočítat polohu](../../../../../translated_images/cs/gps-satellites.04acf1148fe25fbf.webp)
+![Na základě vzdálenosti senzoru od několika družic lze vypočítat jeho polohu](../../../../../translated_images/cs/gps-satellites.04acf1148fe25fbf.webp)
 
-GPS satelity obíhají Zemi, nejsou na pevném bodě nad senzorem, takže data o poloze zahrnují nadmořskou výšku nad hladinou moře i zeměpisnou šířku a délku.
+Družice GPS obíhají kolem Země a nenacházejí se v pevném bodě nad senzorem, takže údaje o poloze zahrnují kromě zeměpisné šířky a délky také nadmořskou výšku.
 
-GPS dříve mělo omezení přesnosti vynucené americkou armádou, která omezovala přesnost na přibližně 5 metrů. Toto omezení bylo v roce 2000 odstraněno, což umožnilo přesnost 30 centimetrů. Tuto přesnost však není vždy možné dosáhnout kvůli rušení signálů.
+Přesnost GPS dříve omezovala americká armáda a byla přibližně 5 metrů. Toto omezení bylo v roce 2000 zrušeno, čímž se umožnila přesnost 30 centimetrů. Této přesnosti však nelze vždy dosáhnout kvůli rušení signálu.
 
-✅ Pokud máte chytrý telefon, spusťte mapovou aplikaci a zjistěte, jak přesná je vaše poloha. Může chvíli trvat, než váš telefon detekuje více satelitů a získá přesnější polohu.
-💁 Satelity obsahují atomové hodiny, které jsou neuvěřitelně přesné, ale každý den se odchylují o 38 mikrosekund (0,0000038 sekundy) ve srovnání s atomovými hodinami na Zemi. To je způsobeno zpomalením času při zvyšující se rychlosti, jak předpověděly Einsteinovy teorie speciální a obecné relativity – satelity se pohybují rychleji než rotace Země. Tato odchylka byla použita k potvrzení předpovědí speciální a obecné relativity a musí být zohledněna při návrhu GPS systémů. Doslova čas na GPS satelitu běží pomaleji.
-GPS systémy byly vyvinuty a nasazeny řadou zemí a politických unií, včetně USA, Ruska, Japonska, Indie, EU a Číny. Moderní GPS senzory se mohou připojit k většině těchto systémů, aby získaly rychlejší a přesnější údaje o poloze.
+✅ Pokud máte chytrý telefon, otevřete mapovou aplikaci a podívejte se, jak přesně určuje vaši polohu. Telefon může potřebovat chvíli na zachycení signálů z několika družic, aby polohu určil přesněji.
 
-> 🎓 Skupiny satelitů v každém nasazení se označují jako konstelace.
+> 💁 Družice obsahují atomové hodiny, které jsou neuvěřitelně přesné, ale jejich čas se každý den odchýlí o 38 mikrosekund (0,0000038 sekundy) ve srovnání s atomovými hodinami na Zemi. Důvodem je zpomalování času při zvyšování rychlosti, jak předpovídají Einsteinovy teorie speciální a obecné relativity – družice se pohybují rychleji než rotace Země. Tato odchylka byla využita k ověření předpovědí speciální a obecné relativity a při navrhování systémů GPS se s ní musí počítat. Čas na družici GPS doslova plyne pomaleji.
 
-## Čtení dat z GPS senzoru
+Systémy GPS vyvinula a zavedla řada zemí a politických unií, včetně USA, Ruska, Japonska, Indie, EU a Číny. Moderní senzory GPS se mohou připojit k většině těchto systémů, a získat tak polohu rychleji a přesněji.
 
-Většina GPS senzorů posílá data přes UART.
+> 🎓 Skupiny družic v jednotlivých systémech se označují jako konstelace.
 
-> ⚠️ UART byl probírán v [projektu 2, lekci 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Pokud je to potřeba, vraťte se k této lekci.
+## Čtení dat ze senzoru GPS
 
-Pomocí GPS senzoru na vašem IoT zařízení můžete získávat GPS data.
+Většina senzorů GPS odesílá data GPS přes UART.
 
-### Úkol - připojte GPS senzor a čtěte GPS data
+> ⚠️ O rozhraní UART jste se učili v [projektu 2, lekci 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). V případě potřeby si tuto lekci znovu projděte.
 
-Postupujte podle příslušného průvodce, abyste mohli číst GPS data pomocí svého IoT zařízení:
+K získávání dat GPS můžete ve svém zařízení IoT použít senzor GPS.
 
-* [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
-* [Jednodeskový počítač - Raspberry Pi](pi-gps-sensor.md)
-* [Jednodeskový počítač - Virtuální zařízení](virtual-device-gps-sensor.md)
+### Úkol – připojte senzor GPS a čtěte data GPS
 
-## NMEA GPS data
+Projděte si příslušný návod, ve kterém se dozvíte, jak pomocí zařízení IoT číst data GPS:
 
-Když jste spustili svůj kód, mohli jste v výstupu vidět něco, co vypadá jako nesrozumitelný text. Ve skutečnosti se jedná o standardní GPS data, která mají svůj význam.
+* [Arduino – Wio Terminal](wio-terminal-gps-sensor.md)
+* [Jednodeskový počítač – Raspberry Pi](pi-gps-sensor.md)
+* [Jednodeskový počítač – virtuální zařízení](virtual-device-gps-sensor.md)
 
-GPS senzory posílají data pomocí NMEA zpráv podle standardu NMEA 0183. NMEA je zkratka pro [National Marine Electronics Association](https://www.nmea.org), což je americká obchodní organizace, která stanovuje standardy pro komunikaci mezi námořní elektronikou.
+## Data GPS NMEA
 
-> 💁 Tento standard je proprietární a jeho cena začíná na 2 000 USD, ale dostatek informací o něm je veřejně dostupný, takže většina standardu byla zpětně analyzována a může být použita v open source a jiném nekomerčním kódu.
+Po spuštění kódu se ve výstupu zobrazí něco, co může vypadat jako změť nesmyslných znaků. Ve skutečnosti jde o standardní data GPS a všechno v nich má svůj význam.
 
-Tyto zprávy jsou textového formátu. Každá zpráva se skládá z *věty*, která začíná znakem `$`, následují 2 znaky označující zdroj zprávy (např. GP pro americký GPS systém, GN pro GLONASS, ruský GPS systém) a 3 znaky označující typ zprávy. Zbytek zprávy tvoří pole oddělená čárkami, která končí znakem nového řádku.
+Senzory GPS vydávají data ve zprávách NMEA podle standardu NMEA 0183. NMEA je zkratka pro [National Marine Electronics Association](https://www.nmea.org), obchodní organizaci se sídlem v USA, která stanovuje standardy komunikace mezi námořními elektronickými zařízeními.
 
-Některé typy zpráv, které lze přijímat, jsou:
+> 💁 Tento standard je proprietární a prodává se za nejméně$2 000 USD, ale dostatek informací o něm je veřejně dostupných, takže většina standardu byla zpětně analyzována a lze ji používat v open source i jiném nekomerčním kódu.
+
+Tyto zprávy jsou textové. Každá zpráva se skládá z *věty* začínající `$` znakem, za kterým následují 2 znaky označující zdroj zprávy (například GP pro americký systém GPS, GN pro GLONASS, ruský systém GPS)a 3 znaky označující typ zprávy. Zbytek zprávy tvoří pole oddělená čárkami a končí znakem nového řádku.
+
+Mezi typy zpráv, které lze přijímat, patří:
 
 | Typ | Popis |
 | ---- | ----------- |
-| GGA | Data o GPS poloze, včetně zeměpisné šířky, délky a nadmořské výšky GPS senzoru, spolu s počtem satelitů v dosahu pro výpočet této polohy. |
-| ZDA | Aktuální datum a čas, včetně místní časové zóny |
-| GSV | Podrobnosti o satelitech v dosahu - definované jako satelity, od kterých GPS senzor dokáže přijímat signály |
+| GGA | Údaje o poloze GPS, včetně zeměpisné šířky, zeměpisné délky a nadmořské výšky senzoru GPS a také počtu satelitů v dosahu použitých k výpočtu této polohy. |
+| ZDA | Aktuální datum a čas včetně místního časového pásma |
+| GSV | Podrobnosti o satelitech v dosahu – definované jako satelity, od nichž může senzor GPS zachytit signál |
 
-> 💁 GPS data obsahují časové značky, takže vaše IoT zařízení může získat čas z GPS senzoru, místo aby se spoléhalo na NTP server nebo interní reálný časový modul.
+> 💁 Data GPS obsahují časová razítka, takže vaše zařízení IoT může v případě potřeby získat čas ze senzoru GPS, místo aby se spoléhalo na server NTP nebo interní hodiny reálného času.
 
-Zpráva GGA obsahuje aktuální polohu ve formátu `(dd)dmm.mmmm`, spolu s jedním znakem označujícím směr. `d` ve formátu znamená stupně, `m` minuty, přičemž sekundy jsou vyjádřeny jako desetinné číslo minut. Například 2°17'43" by bylo 217.716666667 - 2 stupně, 17.716666667 minut.
+Zpráva GGA obsahuje aktuální polohu ve formátu `(dd)dmm.mmmm` , spolu s jediným znakem označujícím směr. Údaj `d` ve formátu představuje stupně, údaj `m` představuje minuty, přičemž sekundy jsou vyjádřeny jako desetinná část minut. Například 2°17'43" by bylo 217.716666667 – 2 stupně a 17.716666667 minuty.
 
-Znak směru může být `N` nebo `S` pro zeměpisnou šířku, což označuje sever nebo jih, a `E` nebo `W` pro zeměpisnou délku, což označuje východ nebo západ. Například zeměpisná šířka 2°17'43" by měla znak směru `N`, -2°17'43" by měla znak směru `S`.
+Znak označující směr může být `N` nebo `S` pro zeměpisnou šířku, kde označuje sever nebo jih, a `E` nebo `W` pro zeměpisnou délku, kde označuje východ nebo západ. Například zeměpisná šířka 2°17'43" by měla jako znak směru `N`, zatímco -2°17'43" by měla jako znak směru `S`.
 
-Například - NMEA věta `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+Například věta NMEA `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Část zeměpisné šířky je `4738.538654,N`, což se převede na 47.6423109 v desetinných stupních. `4738.538654` je 47.6423109 a směr je `N` (sever), takže jde o kladnou zeměpisnou šířku.
+* Část se zeměpisnou šířkou je `4738.538654,N`, což se převádí na 47.6423109 ve stupních v desetinném zápisu. `4738.538654` je 47.6423109 a směr je `N` (sever), takže jde o kladnou zeměpisnou šířku.
 
-* Část zeměpisné délky je `12208.341758,W`, což se převede na -122.1390293 v desetinných stupních. `12208.341758` je 122.1390293° a směr je `W` (západ), takže jde o zápornou zeměpisnou délku.
+* Část se zeměpisnou délkou je `12208.341758,W`, což se převádí na -122.1390293 ve stupních v desetinném zápisu. `12208.341758` je 122.1390293° a směr je `W` (západ), takže jde o zápornou zeměpisnou délku.
 
-## Dekódování dat z GPS senzoru
+## Dekódování dat ze senzoru GPS
 
-Místo použití surových NMEA dat je lepší je dekódovat do užitečnějšího formátu. Existuje mnoho open-source knihoven, které vám mohou pomoci extrahovat užitečná data ze surových NMEA zpráv.
+Místo používání nezpracovaných dat NMEA je lepší dekódovat je do užitečnějšího formátu. Existuje několik open source knihoven, které vám pomohou získat užitečná data z nezpracovaných zpráv NMEA.
 
-### Úkol - dekódujte data z GPS senzoru
+### Úkol – dekódování dat ze senzoru GPS
 
-Postupujte podle příslušného průvodce, abyste dekódovali data z GPS senzoru pomocí svého IoT zařízení:
+Podle příslušného návodu dekódujte data ze senzoru GPS pomocí svého zařízení IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
-* [Jednodeskový počítač - Raspberry Pi/Virtuální IoT zařízení](single-board-computer-gps-decode.md)
+* [Arduino – Wio Terminal](wio-terminal-gps-decode.md)
+* [Jednodeskový počítač – Raspberry Pi/Virtuální zařízení IoT](single-board-computer-gps-decode.md)
 
 ---
 
 ## 🚀 Výzva
 
-Napište si vlastní NMEA dekodér! Místo spoléhání se na knihovny třetích stran pro dekódování NMEA vět, dokážete napsat vlastní dekodér, který extrahuje zeměpisnou šířku a délku z NMEA vět?
+Napište vlastní dekodér NMEA! Dokážete napsat vlastní dekodér pro získávání zeměpisné šířky a délky ze zpráv NMEA, místo abyste se při dekódování vět NMEA spoléhali na knihovny třetích stran?
 
-## Kvíz po lekci
+## Kvíz po přednášce
 
-[Kvíz po lekci](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-* Přečtěte si více o geosférických souřadnicích na [stránce o geografickém souřadnicovém systému na Wikipedii](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Přečtěte si o hlavních polednících na jiných nebeských tělesech kromě Země na [stránce o hlavním poledníku na Wikipedii](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Prozkoumejte různé GPS systémy od různých vlád a politických unií, jako jsou EU, Japonsko, Rusko, Indie a USA.
+* Přečtěte si více o geoinformačních souřadnicích na stránce [Geografický souřadnicový systém na Wikipedii](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Více informací o základních polednících na jiných nebeských tělesech než Zemi najdete na stránce [Nultý poledník na Wikipedii](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Prozkoumejte různé systémy GPS používané vládami a politickými unií různých zemí, například EU, Japonska, Ruska, Indie a USA.
 
 ## Zadání
 
-[Prozkoumejte další GPS data](assignment.md)
+[Prozkoumejte další data GPS](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,32 @@
-# Vezéreld az éjszakai fényedet az interneten keresztül - Wio Terminal
+# Vezéreld az éjszakai fényedet az interneten keresztül – Wio Terminal
 
-Ebben a leckében az MQTT broker által küldött parancsokra fogsz feliratkozni a Wio Terminal eszközödön.
+A lecke ezen részében feliratkozol az MQTT-brókertől a Wio Terminalodra küldött parancsokra.
 
-## Parancsokra való feliratkozás
+## Feliratkozás parancsokra
 
-A következő lépés az, hogy feliratkozz az MQTT broker által küldött parancsokra, és reagálj rájuk.
+A következő lépésben feliratkozol az MQTT-brókertől küldött parancsokra, és reagálsz rájuk.
 
 ### Feladat
 
 Iratkozz fel a parancsokra.
 
-1. Nyisd meg az éjszakai fény projektet a VS Code-ban.
+1. Nyisd meg a nightlight projektet a VS Code-ban.
 
-1. Add hozzá az alábbi kódot a `config.h` fájl végéhez, hogy meghatározd a parancsokhoz tartozó témanevet:
+1. Add hozzá a következő kódot a `config.h` fájl aljára, hogy meghatározd a parancsok témakörének nevét:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    A `SERVER_COMMAND_TOPIC` az a téma, amelyre az eszköz feliratkozik, hogy LED parancsokat kapjon.
+    A `SERVER_COMMAND_TOPIC` az a témakör, amelyre az eszköz feliratkozik, hogy LED-parancsokat fogadjon.
 
-1. Add hozzá az alábbi sort a `reconnectMQTTClient` függvény végéhez, hogy feliratkozz a parancs témára, amikor az MQTT kliens újra csatlakozik:
+1. Add hozzá a következő sort a `reconnectMQTTClient` függvény végéhez, hogy az MQTT-kliens újracsatlakozásakor feliratkozzon a parancstémakörre:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Add hozzá az alábbi kódot a `reconnectMQTTClient` függvény alá.
+1. Add hozzá a következő kódot a `reconnectMQTTClient` függvény alá.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Iratkozz fel a parancsokra.
     }
     ```
 
-    Ez a függvény lesz az a callback, amelyet az MQTT kliens hív meg, amikor üzenetet kap a szervertől.
+    Ez a függvény lesz az a visszahívás, amelyet az MQTT-kliens hív meg, amikor üzenetet kap a szervertől.
 
-    Az üzenet egy 8 bites egész számokból álló tömbként érkezik, ezért karaktertömbbé kell alakítani, hogy szövegként kezelhető legyen.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Az üzenet egy JSON dokumentumot tartalmaz, amelyet az ArduinoJson könyvtár segítségével dekódolunk. A JSON dokumentum `led_on` tulajdonságát olvassuk ki, és az értéktől függően a LED bekapcsol vagy kikapcsol.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Add hozzá az alábbi kódot a `createMQTTClient` függvényhez:
+1. Add hozzá a következő kódot a `createMQTTClient` függvényhez:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Ez a kód beállítja a `clientCallback`-ot, mint azt a callback-et, amelyet az MQTT broker üzenet érkezésekor hív meg.
+    Ez a kód azt állítja be, hogy a `clientCallback` legyen az a visszahívási függvény, amelyet az MQTT-brókertől érkező üzenet fogadásakor hív meg a rendszer.
 
-    > 💁 A `clientCallback` kezelő minden feliratkozott témához meghívásra kerül. Ha később olyan kódot írsz, amely több témát figyel, az üzenethez tartozó témát a callback függvény `topic` paraméteréből tudod lekérni.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Töltsd fel a kódot a Wio Terminal eszközödre, és használd a Serial Monitor-t, hogy lásd a fényerősség adatokat, amelyeket az MQTT brokernek küldesz.
+1. Töltsd fel a kódot a Wio Terminalodra, és a Serial Monitor segítségével figyeld az MQTT-brókernek küldött fényszinteket.
 
-1. Állítsd be a fizikai vagy virtuális eszközöd által érzékelt fényerősséget. Látni fogod, hogy üzenetek érkeznek és parancsok küldődnek a terminálban. A LED is bekapcsol vagy kikapcsol a fényerősségtől függően.
+1. Módosítsd a fizikai vagy virtuális eszközöd által érzékelt fényszinteket. Látni fogod, ahogy üzenetek érkeznek, és parancsok kerülnek elküldésre a terminálban. Azt is láthatod, ahogy a LED a fényszinttől függően be- és kikapcsol.
 
-> 💁 Ezt a kódot megtalálod a [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) mappában.
+> 💁 Ezt a kódot a [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) mappában találod.
 
-😀 Sikeresen megírtad a kódot, amely lehetővé teszi az eszközöd számára, hogy reagáljon az MQTT broker parancsaira.
+😀 Sikeresen beprogramoztad az eszközödet, hogy reagáljon az MQTT-brókertől érkező parancsokra.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

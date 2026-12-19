@@ -1,21 +1,21 @@
-# IoT ya Wateja - tengeneza msaidizi wa sauti wa kisasa
+# Consumer IoT - tengeneza msaidizi mahiri wa sauti
 
-Chakula kimepandwa, kimepelekwa kiwandani, kimepangwa kwa ubora, kimeuzwa dukani, na sasa ni wakati wa kupika! Moja ya vifaa muhimu katika jikoni yoyote ni kipima muda. Hapo awali vilianza kama saa za mchanga - chakula chako kilikuwa tayari pindi mchanga wote uliposhuka kwenye sehemu ya chini. Baadaye vilibadilika kuwa vya mitambo, kisha vya umeme.
+Chakula kimepandwa, kusafirishwa hadi kiwandani kwa ajili ya kuchakatwa, kupangwa kulingana na ubora, kuuzwa dukani, na sasa ni wakati wa kukipika! Moja ya vifaa vya msingi katika kila jiko ni kipima muda. Hapo awali vilikuwa saa za mchanga—chakula kilikuwa tayari kupikwa mchanga wote ulipokuwa umeshuka hadi kwenye chumba cha chini. Baadaye vikawa vya kutumia mfumo wa saa, kisha vya umeme.
 
-Toleo la hivi karibuni sasa ni sehemu ya vifaa vyetu vya kisasa. Katika jikoni za nyumba kote ulimwenguni, utasikia wapishi wakipaza sauti "Hey Siri - weka kipima muda cha dakika 10", au "Alexa - futa kipima muda cha mkate wangu". Sasa huhitaji tena kurudi jikoni kuangalia kipima muda, unaweza kufanya hivyo kutoka kwenye simu yako, au kwa kupaza sauti kutoka upande mwingine wa chumba.
+Matoleo ya hivi karibuni sasa ni sehemu ya vifaa vyetu mahiri. Katika majiko ya nyumba kote ulimwenguni, utawasikia wapishi wakisema kwa sauti, "Hey Siri - weka kipima muda cha dakika 10", au "Alexa - ghairi kipima muda cha mkate wangu". Huhitaji tena kurudi jikoni kuangalia kipima muda; unaweza kufanya hivyo kupitia simu yako au kwa kuita kutoka upande mwingine wa chumba.
 
-Katika masomo haya manne, utajifunza jinsi ya kutengeneza kipima muda cha kisasa, ukitumia AI kutambua sauti yako, kuelewa unachouliza, na kujibu kwa taarifa kuhusu kipima muda chako. Pia utaongeza msaada kwa lugha nyingi.
+Katika masomo haya 4, utajifunza jinsi ya kutengeneza kipima muda mahiri, kwa kutumia AI kutambua sauti yako, kuelewa unachoomba, na kujibu kwa taarifa kuhusu kipima muda chako. Pia utaongeza uwezo wa kutumia lugha nyingi.
 
-> ⚠️ Kufanya kazi na data ya sauti na kipaza sauti hutumia kumbukumbu nyingi, ikimaanisha ni rahisi kufikia mipaka kwenye microcontrollers. Mradi huu unazunguka changamoto hizi, lakini fahamu kuwa maabara ya Wio Terminal ni changamano na inaweza kuchukua muda zaidi kuliko maabara nyingine katika mtaala huu.
+> ⚠️ Kufanya kazi na data ya sauti na maikrofoni hutumia kumbukumbu nyingi, hivyo ni rahisi kufikia vikomo kwenye vidhibiti vidogo. Mradi huu unakwepa matatizo haya, lakini kumbuka kuwa maabara za Wio Terminal ni changamano na huenda zikachukua muda zaidi kuliko maabara nyingine katika mtaala huu.
 
-> 💁 Masomo haya yatatumia baadhi ya rasilimali za wingu. Ikiwa hutamaliza masomo yote katika mradi huu, hakikisha unafanya [usafishaji wa mradi wako](../clean-up.md).
+> 💁 Masomo haya yatatumia baadhi ya rasilimali za wingu. Usipokamilisha masomo yote katika mradi huu, hakikisha [unasafisha mradi wako](../clean-up.md).
 
 ## Mada
 
-1. [Tambua sauti kwa kifaa cha IoT](./lessons/1-speech-recognition/README.md)
+1. [Tambua matamshi kwa kutumia kifaa cha IoT](./lessons/1-speech-recognition/README.md)
 1. [Elewa lugha](./lessons/2-language-understanding/README.md)
-1. [Weka kipima muda na toa maoni kwa sauti](./lessons/3-spoken-feedback/README.md)
-1. [Saidia lugha nyingi](./lessons/4-multiple-language-support/README.md)
+1. [Weka kipima muda na utoe majibu kwa sauti](./lessons/3-spoken-feedback/README.md)
+1. [Tumia lugha nyingi](./lessons/4-multiple-language-support/README.md)
 
 ## Shukrani
 
@@ -23,5 +23,7 @@ Masomo yote yaliandikwa kwa ♥️ na [Jim Bennett](https://GitHub.com/JimBobBen
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
 # Hatékonyabb öntözési ciklus kialakítása
 
-## Útmutató
+## Utasítások
 
-Ebben a leckében azt tanultuk, hogyan lehet egy relét szenzoradatok alapján vezérelni, amely relé egy szivattyút irányíthat egy öntözőrendszerben. Egy meghatározott talajmennyiség esetén, ha a szivattyút egy fix ideig működtetjük, az mindig ugyanazt a hatást gyakorolja a talaj nedvességtartalmára. Ez azt jelenti, hogy meg tudjuk becsülni, hány másodpercnyi öntözés felel meg a talajnedvesség adott mértékű csökkenésének. Ezen adatok alapján egy szabályozottabb öntözőrendszert lehet kialakítani.
+Ebben a leckében azt tanultad meg, hogyan vezérelhetsz egy relét érzékelőadatok segítségével. A relé pedig egy öntözőrendszer szivattyúját is vezérelheti. Egy adott talajmennyiség esetén a szivattyú azonos ideig történő működtetése mindig ugyanolyan hatással kell legyen a talajnedvességre. Ez azt jelenti, hogy meg tudod becsülni, hány másodperc öntözés felel meg a talajnedvesség-érték bizonyos mértékű csökkenésének. Ezeket az adatokat felhasználva szabályozottabb öntözőrendszert építhetsz.
 
-Ebben a feladatban ki kell számítania, hogy a szivattyúnak mennyi ideig kell működnie a talajnedvesség adott mértékű növeléséhez.
+Ehhez a feladathoz számítsd ki, mennyi ideig kell működnie a szivattyúnak ahhoz, hogy a talajnedvesség egy adott mértékben növekedjen.
 
-> ⚠️ Ha virtuális IoT hardvert használ, végigmehet ezen a folyamaton, de az eredményeket szimulálhatja úgy, hogy manuálisan növeli a talajnedvesség értékét egy fix mennyiséggel másodpercenként, amíg a relé be van kapcsolva.
+> ⚠️ Ha virtuális IoT-hardvert használsz, végigcsinálhatod ezt a folyamatot, de az eredményeket úgy szimuláld, hogy kézzel, másodpercenként rögzített mértékben növeled a talajnedvesség értékét, amíg a relé be van kapcsolva.
 
-1. Kezdje száraz talajjal. Mérje meg a talaj nedvességtartalmát.
+1. Kezdd száraz talajjal. Mérd meg a talajnedvességet.
 
-1. Adjon hozzá egy fix mennyiségű vizet, akár úgy, hogy a szivattyút 1 másodpercig működteti, akár úgy, hogy egy meghatározott mennyiséget önt a talajra.
+1. Adj hozzá rögzített mennyiségű vizet: működtesd a szivattyút 1 másodpercig, vagy önts bele egy rögzített mennyiséget.
 
-    > A szivattyúnak mindig állandó sebességgel kell működnie, így minden másodpercben ugyanannyi vizet kell szállítania.
+    > A szivattyúnak mindig állandó sebességgel kell működnie, így minden működési másodpercben ugyanannyi vizet kell adagolnia.
 
-1. Várja meg, amíg a talajnedvesség szintje stabilizálódik, majd végezzen mérést.
+1. Várd meg, amíg a talajnedvesség szintje stabilizálódik, majd végezz mérést.
 
-1. Ismételje meg ezt többször, és készítsen egy táblázatot az eredményekről. Az alábbiakban egy példa táblázat látható.
+1. Ismételd ezt meg többször, és készíts táblázatot az eredményekről. Az alábbiakban látható egy példa ilyen táblázatra.
 
-    | Összes szivattyúzási idő | Talajnedvesség | Csökkenés |
+    | A szivattyú működési ideje összesen | Talajnedvesség | Csökkenés |
     | --- | --: | -: |
     | Száraz | 643 |  0 |
     | 1 mp  | 621 | 22 |
@@ -28,18 +28,20 @@ Ebben a feladatban ki kell számítania, hogy a szivattyúnak mennyi ideig kell 
     | 5 mp  | 539 | 21 |
     | 6 mp  | 521 | 18 |
 
-1. Számolja ki az átlagos talajnedvesség-növekedést másodpercenkénti vízmennyiség alapján. A fenti példában minden másodpercnyi víz átlagosan 20,3-mal csökkenti az értéket.
+1. Számítsd ki, hogy másodpercenként átlagosan mennyivel nő a talajnedvesség a hozzáadott víz hatására. A fenti példában a víz minden másodperce átlagosan 20,3-mal csökkenti a mért értéket.
 
-1. Használja fel ezeket az adatokat a szerver kódjának hatékonyabbá tételéhez, úgy, hogy a szivattyút a szükséges ideig működtesse, hogy a talajnedvesség elérje a kívánt szintet.
+1. Használd ezeket az adatokat a szerverkód hatékonyabbá tételéhez: működtesd a szivattyút a szükséges ideig, hogy a talajnedvesség elérje a kívánt szintet.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiváló | Megfelelő | Fejlesztésre szorul |
-| --------- | ------- | --------- | ------------------- |
-| Talajnedvesség adatainak rögzítése | Több mérést is képes rögzíteni fix mennyiségű víz hozzáadása után | Néhány mérést képes rögzíteni fix mennyiségű víz hozzáadása után | Csak egy-két mérést tud rögzíteni, vagy nem képes fix mennyiségű vizet használni |
-| Szerver kód kalibrálása | Képes kiszámítani az átlagos talajnedvesség-csökkenést, és frissíteni a szerver kódját ennek alapján | Képes kiszámítani az átlagos csökkenést, de nem tudja frissíteni a szerver kódját, vagy helytelenül számolja ki az átlagot, de ennek értékét helyesen használja a szerver kód frissítéséhez | Nem képes kiszámítani az átlagot, vagy frissíteni a szerver kódját |
+| Szempontok | Kiemelkedő | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| Talajnedvesség-adatok rögzítése | Több mérést is képes rögzíteni rögzített mennyiségű víz hozzáadása után | Néhány mérést képes rögzíteni rögzített mennyiségű víz hozzáadása után | Csak egy vagy két mérést képes rögzíteni, vagy nem tud rögzített mennyiségű vizet használni |
+| A szerverkód kalibrálása | Képes kiszámítani a talajnedvesség-érték átlagos csökkenését, és ennek megfelelően módosítani a szerverkódot | Képes kiszámítani az átlagos csökkenést, de nem tudja módosítani a szerverkódot; vagy nem tudja helyesen kiszámítani az átlagot, de az értéket felhasználva helyesen módosítja a szerverkódot | Nem tudja kiszámítani az átlagot vagy módosítani a szerverkódot |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

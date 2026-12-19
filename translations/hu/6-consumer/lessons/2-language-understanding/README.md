@@ -1,60 +1,60 @@
-# Nyelv megértése
+# A nyelv megértése
 
-![A lecke áttekintése sketchnote formában](../../../../../translated_images/hu/lesson-22.6148ea28500d9e00.webp)
+![Az óra vázlatos áttekintése](../../../../../translated_images/hu/lesson-22.6148ea28500d9e00.webp)
 
-> Sketchnote készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Vázlat készítője: [Nitya Narasimhan](https://github.com/nitya). Kattintson a képre a nagyobb változat megtekintéséhez.
 
-## Előzetes kvíz
+## Óra előtti kvíz
 
-[Előzetes kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Bevezetés
 
-Az előző leckében a beszédet szöveggé alakítottad. Ahhoz, hogy ezt egy okos időzítő programozására használhasd, a kódodnak értenie kell, hogy mit mondtak. Feltételezhetnéd, hogy a felhasználó egy fix kifejezést mond, például "Állíts be egy 3 perces időzítőt", és elemezhetnéd ezt a kifejezést, hogy megtudd, mennyi ideig kell az időzítőnek működnie, de ez nem túl felhasználóbarát. Ha egy felhasználó azt mondaná, hogy "Állíts be egy időzítőt 3 percre", te vagy én értenénk, mit jelent, de a kódod nem, mert egy fix kifejezést várna.
+Az előző leckében a beszédet szöveggé alakítottad. Ahhoz, hogy ezt egy intelligens időzítő programozásához használhasd, a kódodnak meg kell értenie, hogy mit mondtak. Feltételezhetnéd, hogy a felhasználó egy rögzített kifejezést mond, például: „Állíts be egy 3 perces időzítőt”, és feldolgozhatnád ezt a kifejezést, hogy megtudd, mennyi időre kell beállítani az időzítőt, de ez nem túl felhasználóbarát. Ha valaki azt mondaná: „Állíts be egy időzítőt 3 percre”, te vagy én megértenénk, mire gondol, a kódod viszont nem: egy rögzített kifejezést várna.
 
-Itt jön képbe a nyelv megértése, amely mesterséges intelligencia modelleket használ a szöveg értelmezésére és a szükséges részletek visszaadására. Például képes lenne értelmezni mind a "Állíts be egy 3 perces időzítőt", mind a "Állíts be egy időzítőt 3 percre", és megértené, hogy egy 3 perces időzítőre van szükség.
+Itt jön képbe a nyelv megértése: MI-modellek segítségével értelmezzük a szöveget, és visszaadjuk a szükséges részleteket. Például a „Állíts be egy 3 perces időzítőt” és a „Állíts be egy időzítőt 3 percre” mondatból is megérthetjük, hogy 3 percre kell beállítani egy időzítőt.
 
-Ebben a leckében megtanulod, hogyan működnek a nyelvmegértési modellek, hogyan lehet őket létrehozni, tanítani és használni a kódban.
+Ebben a leckében megismerkedsz a nyelvmegértési modellekkel, azok létrehozásával és betanításával, valamint azzal, hogyan használhatod őket a kódodból.
 
-Ebben a leckében az alábbiakat fogjuk áttekinteni:
+Ebben a leckében a következőket vesszük át:
 
-* [Nyelv megértése](../../../../../6-consumer/lessons/2-language-understanding)
-* [Nyelvmegértési modell létrehozása](../../../../../6-consumer/lessons/2-language-understanding)
-* [Szándékok és entitások](../../../../../6-consumer/lessons/2-language-understanding)
-* [Nyelvmegértési modell használata](../../../../../6-consumer/lessons/2-language-understanding)
+* [Nyelvmegértés](#language-understanding)
+* [Nyelvmegértési modell létrehozása](#create-a-language-understanding-model)
+* [Szándékok és entitások](#intents-and-entities)
+* [A nyelvmegértési modell használata](#use-the-language-understanding-model)
 
-## Nyelv megértése
+## Nyelvmegértés
 
-Az emberek több százezer éve használják a nyelvet kommunikációra. Szavakkal, hangokkal vagy cselekvésekkel kommunikálunk, és megértjük, amit mondanak, nemcsak a szavak, hangok vagy cselekvések jelentését, hanem azok kontextusát is. Értjük az őszinteséget és a szarkazmust, lehetővé téve, hogy ugyanazok a szavak különböző dolgokat jelentsenek a hangszíntől függően.
+Az emberek több százezer éve használják a nyelvet a kommunikációra. Szavakkal, hangokkal vagy cselekvésekkel kommunikálunk, és megértjük az elhangzottakat: a szavak, hangok vagy cselekvések jelentését, de azok szövegkörnyezetét is. Felismerjük az őszinteséget és a szarkazmust, így ugyanazok a szavak a hangszínünktől függően mást jelenthetnek.
 
-✅ Gondolj néhány közelmúltbeli beszélgetésedre. Mennyire lenne nehéz egy számítógép számára megérteni a beszélgetést, mert kontextusra van szüksége?
+✅ Gondolj néhány beszélgetésre, amelyet mostanában folytattál. A beszélgetés mekkora részét lenne nehéz megértenie egy számítógépnek, mert szüksége lenne a szövegkörnyezetre?
 
-A nyelv megértése, más néven természetes nyelv megértése, a mesterséges intelligencia egy területe, amelyet természetes nyelv feldolgozásnak (NLP) neveznek, és az olvasási szövegértéssel foglalkozik, megpróbálva megérteni a szavak vagy mondatok részleteit. Ha olyan hangalapú asszisztenst használsz, mint Alexa vagy Siri, akkor már használtál nyelvmegértési szolgáltatásokat. Ezek azok a háttérben működő AI szolgáltatások, amelyek az "Alexa, játssz le Taylor Swift legújabb albumát" kérést átalakítják a lányom táncára a nappaliban a kedvenc zenéjére.
+A nyelv megértése, más néven természetesnyelv-megértés, a mesterséges intelligencia természetesnyelv-feldolgozásnak nevezett területének része (vagy NLP), és az olvasott szöveg értelmezésével, a szavak vagy mondatok részleteinek megértésével foglalkozik. Ha használsz hangasszisztenst, például Alexát vagy Sirit, már igénybe vettél nyelvmegértési szolgáltatásokat. Ezek a háttérben működő MI-szolgáltatások alakítják át a „Alexa, játszd le Taylor Swift legújabb albumát” kérést azzá, hogy a lányom a nappaliban táncol a kedvenc dalaira.
 
-> 💁 A számítógépek, minden előrelépésük ellenére, még mindig messze vannak attól, hogy igazán megértsék a szöveget. Amikor a nyelv megértéséről beszélünk számítógépekkel, nem olyan fejlett kommunikációra gondolunk, mint az emberi, hanem arra, hogy néhány szóból kulcsfontosságú részleteket nyerjünk ki.
+> 💁 A számítógépeknek minden fejlődésük ellenére még hosszú utat kell megtenniük ahhoz, hogy valóban megértsék a szöveget. Amikor számítógépek esetében nyelvmegértésről beszélünk, nem az emberi kommunikációhoz hasonló fejlettségi szintre gondolunk, hanem arra, hogy néhány szóból kinyerjük a lényeges részleteket.
 
-Emberként anélkül értjük meg a nyelvet, hogy igazán gondolkodnánk rajta. Ha megkérnék egy másik embert, hogy "játssza le Taylor Swift legújabb albumát", akkor ösztönösen tudná, mit értek. Egy számítógép számára ez nehezebb. A szavakat, amelyeket beszédből szöveggé alakítottak, elemeznie kell, és az alábbi információkat kell kinyernie:
+Emberként anélkül értjük a nyelvet, hogy különösebben gondolkodnunk kellene rajta. Ha arra kérnék valakit, hogy „játszd le Taylor Swift legújabb albumát”, ösztönösen tudná, mire gondolok. Egy számítógép számára ez nehezebb. Fel kellene dolgoznia a beszédből szöveggé alakított szavakat, majd ki kellene derítenie a következő információkat:
 
 * Zenét kell lejátszani
-* A zene Taylor Swift előadóhoz tartozik
-* A konkrét zene egy teljes album, amely több számot tartalmaz sorrendben
-* Taylor Swiftnek sok albuma van, tehát időrendi sorrendbe kell őket állítani, és a legutóbb kiadott albumra van szükség
+* A zenét Taylor Swift adja elő
+* A konkrét zenei anyag egy teljes album, több, egymást követő számmal
+* Taylor Swiftnek sok albuma van, ezért időrendi sorrendbe kell rendezni őket, és a legutóbb megjelent albumra van szükség
 
-✅ Gondolj néhány más mondatra, amelyet kérések során mondtál, például kávérendeléskor vagy amikor egy családtagtól kérsz valamit. Próbáld meg lebontani azokat az információkat, amelyeket egy számítógépnek ki kellene nyernie a mondat megértéséhez.
+✅ Gondolj néhány másik mondatra, amelyet kérések megfogalmazásakor mondtál, például amikor kávét rendeltél, vagy megkértél egy családtagot, hogy adjon oda valamit. Próbáld lebontani őket azokra az információkra, amelyeket a számítógépnek ki kellene nyernie a mondat megértéséhez.
 
-A nyelvmegértési modellek olyan AI modellek, amelyeket arra képeznek ki, hogy bizonyos részleteket nyerjenek ki a nyelvből, majd konkrét feladatokra tanítják őket átviteli tanulás segítségével, ugyanúgy, ahogy egy Egyedi Látás modellt tanítottál egy kis képgyűjteménnyel. Egy modellt vehetsz, majd a szöveggel, amelyet meg akarsz érteni, taníthatod.
+A nyelvmegértési modellek olyan MI-modellek, amelyeket arra tanítanak be, hogy bizonyos részleteket nyerjenek ki a nyelvből, majd transzfertanulással konkrét feladatokra tanítják őket. Ez ugyanaz az elv, mint amikor egy kis képkészlettel betanítottál egy Custom Vision-modellt. Fogsz egy modellt, majd betanítod azzal a szöveggel, amelyet meg szeretnél értetni vele.
 
 ## Nyelvmegértési modell létrehozása
 
-![A LUIS logója](../../../../../translated_images/hu/luis-logo.5cb4f3e88c020ee6.webp)
+![A LUIS emblémája](../../../../../translated_images/hu/luis-logo.5cb4f3e88c020ee6.webp)
 
-Nyelvmegértési modelleket hozhatsz létre a LUIS segítségével, amely a Microsoft egyik nyelvmegértési szolgáltatása, és a Cognitive Services része.
+A nyelvmegértési modelleket a LUIS használatával hozhatod létre. A LUIS a Microsoft Cognitive Services szolgáltatáscsomagjába tartozó nyelvmegértési szolgáltatás.
 
-### Feladat - szerzői erőforrás létrehozása
+### Feladat – szerzői erőforrás létrehozása
 
 A LUIS használatához létre kell hoznod egy szerzői erőforrást.
 
-1. Használd az alábbi parancsot egy szerzői erőforrás létrehozásához a `smart-timer` erőforráscsoportban:
+1. A következő paranccsal hozz létre egy szerzői erőforrást a `smart-timer` erőforráscsoportodban:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -65,9 +65,9 @@ A LUIS használatához létre kell hoznod egy szerzői erőforrást.
                                         --location <location>
     ```
 
-    Cseréld ki `<location>`-t arra a helyre, amelyet az erőforráscsoport létrehozásakor használtál.
+    Cseréld le `<location>` arra a helyre, amelyet az erőforráscsoport létrehozásakor használtál.
 
-    > ⚠️ A LUIS nem érhető el minden régióban, így ha az alábbi hibát kapod:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
@@ -75,110 +75,127 @@ A LUIS használatához létre kell hoznod egy szerzői erőforrást.
     >
     > válassz egy másik régiót.
 
-    Ez létrehoz egy ingyenes LUIS szerzői erőforrást.
+    This will create a free-tier LUIS authoring resource.
 
-### Feladat - nyelvmegértési alkalmazás létrehozása
+### Feladat – nyelvmegértési alkalmazás létrehozása
 
-1. Nyisd meg a LUIS portált a [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) oldalon a böngésződben, és jelentkezz be ugyanazzal a fiókkal, amelyet az Azure használatához használtál.
+1. Nyisd meg a LUIS portált itt: [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) a böngésződben, majd jelentkezz be ugyanazzal a fiókkal, amelyet az Azure-hoz használtál.
 
-1. Kövesd a párbeszédablak utasításait az Azure-előfizetés kiválasztásához, majd válaszd ki az imént létrehozott `smart-timer-luis-authoring` erőforrást.
+1. A párbeszédpanelen megjelenő utasításokat követve válaszd ki az Azure-előfizetésedet, majd válaszd ki az imént létrehozott `smart-timer-luis-authoring` erőforrást.
 
-1. A *Conversation apps* listából válaszd ki az **Új alkalmazás** gombot egy új alkalmazás létrehozásához. Nevezd el az új alkalmazást `smart-timer` néven, és állítsd be a *Kultúrát* a nyelvedre.
+1. A *Beszélgetési alkalmazások* listában válaszd az **Új alkalmazás** gombot egy új alkalmazás létrehozásához. Nevezd el az új alkalmazást `smart-timer`, és állítsd be a *Nyelv* értékét a saját nyelvedre.
 
-    > 💁 Van egy mező az előrejelzési erőforráshoz. Létrehozhatsz egy második erőforrást csak előrejelzéshez, de az ingyenes szerzői erőforrás havonta 1000 előrejelzést tesz lehetővé, ami elegendő a fejlesztéshez, így ezt üresen hagyhatod.
+    > 💁 Itt található egy előrejelzési erőforráshoz tartozó mező is. Létrehozhatsz egy második erőforrást kizárólag az előrejelzésekhez, de az ingyenes szerzői erőforrás havonta 1000 előrejelzést engedélyez, ami fejlesztéshez elegendő, így ezt a mezőt üresen hagyhatod.
 
-1. Olvasd el az útmutatót, amely megjelenik az alkalmazás létrehozása után, hogy megértsd a nyelvmegértési modell tanításához szükséges lépéseket. Zárd be az útmutatót, amikor végeztél.
+1. Olvasd el az alkalmazás létrehozása után megjelenő útmutatót, hogy megértsd, milyen lépéseket kell tenned a nyelvmegértési modell betanításához. Ha végeztél, zárd be az útmutatót.
 
 ## Szándékok és entitások
 
-A nyelv megértése *szándékok* és *entitások* köré épül. A szándékok azt jelentik, hogy mi a szavak célja, például zene lejátszása, időzítő beállítása vagy étel rendelése. Az entitások pedig azt jelentik, hogy mire vonatkozik a szándék, például az albumra, az időzítő hosszára vagy az étel típusára. Minden mondatnak, amelyet a modell értelmez, legalább egy szándéka kell legyen, és opcionálisan egy vagy több entitása.
+A nyelv megértése *szándékokon* és *entitásokon*. alapul. A szándék azt jelöli, hogy mit fejeznek ki a szavak, például zenelejátszást, időzítő beállítását vagy ételrendelést. Az entitások arra utalnak, amire a szándék vonatkozik, például az albumra, az időzítő hosszára vagy az étel típusára. A modell által értelmezett minden mondathoz legalább egy szándéknak, és opcionálisan egy vagy több entitásnak kell tartoznia.
 
 Néhány példa:
 
-| Mondat                                              | Szándék          | Entitások                                   |
+| Mondat                                            | Szándék           | Entitások                                   |
 | --------------------------------------------------- | ---------------- | ------------------------------------------ |
-| "Játssz le Taylor Swift legújabb albumát"           | *zene lejátszása*| *Taylor Swift legújabb albuma*             |
-| "Állíts be egy 3 perces időzítőt"                   | *időzítő beállítása*| *3 perc*                                   |
-| "Töröld az időzítőmet"                              | *időzítő törlése*| Nincs                                      |
-| "Rendelj 3 nagy ananászos pizzát és egy cézár salátát" | *étel rendelése* | *3 nagy ananászos pizza*, *cézár saláta*   |
+| „Játszd le Taylor Swift legújabb albumát”             | *zenelejátszás*     | *Taylor Swift legújabb albuma*         |
+| „Állíts be egy 3 perces időzítőt”                              | *időzítő beállítása*    | *3 perc*                                |
+| „Töröld az időzítőmet”                                   | *időzítő törlése* | Nincs                                       |
+| „Rendelj 3 nagy ananászos pizzát és egy cézársalátát” | *ételrendelés*     | *3 nagy ananászos pizza*, *cézársaláta* |
 
-✅ Azokkal a mondatokkal, amelyeket korábban átgondoltál, mi lenne a szándék és az entitások abban a mondatban?
+✅ Azoknál a mondatoknál, amelyekre korábban gondoltál, mi lenne a szándék, és milyen entitások szerepelnének bennük?
 
-A LUIS tanításához először az entitásokat kell beállítani. Ezek lehetnek fix kifejezések listája, vagy a szövegből tanultak. Például megadhatsz egy fix listát az étlapodon elérhető ételekről, variációkkal (vagy szinonimákkal) minden szóról, például *padlizsán* és *aubergine* mint a *aubergine* variációi. A LUIS előre elkészített entitásokat is kínál, amelyeket használhatsz, például számokat és helyeket.
+A LUIS betanításához először beállítod az entitásokat. Ezek lehetnek rögzített kifejezések listái, vagy a szövegből tanulhatók. Például megadhatsz egy rögzített listát az étlapodon szereplő ételekről, az egyes szavak változataival (vagy szinonimáival) együtt, például a *padlizsán* és a *tojásgyümölcs* a *padlizsán*. változataiként. A LUIS előre elkészített entitásokat is kínál, például számokat és helyeket.
 
-Az időzítő beállításához lehetne egy entitás az időre vonatkozó előre elkészített szám entitásokkal, és egy másik az egységekre, például percekre és másodpercekre. Minden egységnek több variációja lenne, hogy lefedje az egyes és többes számú formákat - például perc és percek.
+Időzítő beállításához használhatsz egy entitást az előre elkészített számentitásokkal az időtartamhoz, egy másikat pedig az egységekhez, például percekhez és másodpercekhez. Minden egységhez több változatot is megadhatsz az egyes és többes számú alak lefedésére – például perc és percek.
 
-Miután az entitásokat definiáltad, létrehozod a szándékokat. Ezeket a modell tanulja meg az általad megadott példamondatok alapján (ezeket *kifejezéseknek* nevezik). Például egy *időzítő beállítása* szándékhoz az alábbi mondatokat adhatnád meg:
+Az entitások meghatározása után létrehozod a szándékokat. A modellt az általad megadott példamondatok alapján tanítja be a rendszer (ezeket megnyilatkozásoknak nevezzük). Például egy *időzítő beállítása* szándékhoz a következő mondatokat adhatod meg:
 
-* `állíts be egy 1 másodperces időzítőt`
-* `állíts be egy időzítőt 1 perc és 12 másodpercre`
-* `állíts be egy időzítőt 3 percre`
-* `állíts be egy 9 perc 30 másodperces időzítőt`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-Ezután megmondod a LUIS-nak, hogy ezeknek a mondatoknak mely részei felelnek meg az entitásoknak:
+Ezután megadod a LUIS-nak, hogy a mondatok mely részei felelnek meg az entitásoknak:
 
-![A mondat, állíts be egy időzítőt 1 perc és 12 másodpercre, entitásokra bontva](../../../../../translated_images/hu/sentence-as-intent-entities.301401696f992259.webp)
+![Az „Állíts be egy időzítőt 1 percre és 12 másodpercre” mondat entitásokra bontva](../../../../../translated_images/hu/sentence-as-intent-entities.301401696f992259.webp)
 
-A mondat `állíts be egy időzítőt 1 perc és 12 másodpercre` szándéka `időzítő beállítása`. Emellett 2 entitása van, mindegyik 2 értékkel:
+A mondat `set a timer for 1 minute and 12 seconds` szándéka a `set timer`. Két entitás is tartozik hozzá, egyenként két értékkel:
 
-|            | idő | egység   |
+|            | időtartam | egység   |
 | ---------- | ---: | ------ |
-| 1 perc     | 1    | perc   |
+| 1 perc   | 1    | perc |
 | 12 másodperc | 12   | másodperc |
 
-Egy jó modell tanításához különböző példamondatok széles skálájára van szükség, hogy lefedje azokat a sokféle módokat, ahogyan valaki ugyanazt kérheti.
+Egy jó modell betanításához sokféle példamondatra van szükség, hogy lefedjék ugyanazon kérés megfogalmazásának különböző módjait.
 
-> 💁 Mint minden AI modell esetében, minél több adatot és minél pontosabb adatot használsz a tanításhoz, annál jobb lesz a modell.
+> 💁 Mint minden MI-modell esetében, minél több és minél pontosabb adatot használsz a betanításhoz, annál jobb lesz a modell.
 
-✅ Gondolj arra, hogy hányféleképpen kérhetnéd ugyanazt, és elvárnád, hogy egy ember megértse.
+✅ Gondolj arra, hányféleképpen kérhetnéd ugyanazt, és várhatnád el, hogy egy ember megértse.
 
-### Feladat - entitások hozzáadása a nyelvmegértési modellekhez
+### Feladat – entitások hozzáadása a nyelvmegértési modellekhez
 
-Az időzítőhöz 2 entitást kell hozzáadnod - egyet az időegységre (perc vagy másodperc), és egyet a percek vagy másodpercek számára.
+Az időzítőhöz 2 entitást kell hozzáadnod: az egyik az időegység (perc vagy másodperc), a másik pedig a percek vagy másodpercek száma.
 
-A LUIS portál használatára vonatkozó utasításokat megtalálod a [Quickstart: Build your app in LUIS portal dokumentációban a Microsoft Docs-on](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+A LUIS portál használatára vonatkozó útmutatót a következő dokumentációban találod: [Gyorsútmutató: alkalmazás létrehozása a LUIS portálon – Microsoft Docs-dokumentáció](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. A LUIS portálon válaszd ki az *Entitások* fület, és add hozzá a *szám* előre elkészített entitást az **Előre elkészített entitás hozzáadása** gombbal, majd válaszd ki a *számot* a listából.
+1. A LUIS portálon válaszd az *Entitások* lapot, majd add hozzá az előre beépített *szám* entitást az **Előre beépített entitás hozzáadása** gombra kattintva, majd válaszd ki a *szám* elemet a listából.
 
-1. Hozz létre egy új entitást az időegységhez az **Új létrehozása** gombbal. Nevezd el az entitást `időegység` néven, és állítsd be a típusát *Lista*-ra. Adj hozzá értékeket a *Normalizált értékek* listához `perc` és `másodperc` néven, és add hozzá az egyes és többes számú formákat a *szinonimák* listához. Nyomd meg az `enter`-t minden szinonima hozzáadása után, hogy hozzáadd a listához.
+1. Hozz létre egy új entitást az időegységhez a **Létrehozás** gombbal. Nevezd el az entitást `time unit` és állítsd be a típusát erre: *Lista*. Adj hozzá értékeket a `minute` és `second` elemekhez a *Normalizált értékek* listához, az egyes és többes számú alakokat pedig add hozzá a *szinonimák* listához. Minden szinonima hozzáadása után nyomd meg a `return` billentyűt, hogy hozzáadd a listához.
 
     | Normalizált érték | Szinonimák        |
     | ---------------- | --------------- |
-    | perc             | perc, percek    |
-    | másodperc        | másodperc, másodpercek |
+    | perc           | perc, percek |
+    | másodperc           | másodperc, másodpercek |
 
-### Feladat - szándékok hozzáadása a nyelvmegértési modellekhez
+### Feladat – szándékok hozzáadása a nyelvmegértési modellekhez
 
-1. Az *Szándékok* fülön válaszd ki az **Új létrehozása** gombot egy új szándék létrehozásához. Nevezd el ezt a szándékot `időzítő beállítása` néven.
+1. A *Szándékok* lapon válaszd a **Létrehozás** gombot egy új szándék létrehozásához. Nevezd el ezt a szándékot `set timer`.
 
-1. A példákban adj meg különböző módokat az időzítő beállítására, mind percekkel, másodpercekkel, valamint percek és másodpercek kombinációjával. Példák lehetnek:
+1. A példák között adj meg különböző módokat az időzítő beállítására percek, másodpercek, illetve percek és másodpercek együttes használatával. Például:
 
-    * `állíts be egy 1 másodperces időzítőt`
-    * `állíts be egy 4 perces időzítőt`
-    * `állíts be egy négy perc hat másodperces időzítőt`
-    * `állíts be egy 9 perc 30 másodperces időzítőt`
-    * `állíts be egy időzítőt 1 perc és 12 másodpercre`
-    * `állíts be egy időzítőt 3 percre`
-    * `állíts be egy időzítőt 3 percre és 1 másodpercre`
-    * `állíts be egy időzítőt három percre és egy másodpercre`
-    * `állíts be egy időzítőt 1 percre és 1 másodpercre`
-    * `állíts be egy időzítőt 30 másodpercre`
-    * `állíts be egy időzítőt 1 másodpercre`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Keverd a számokat szavakkal és numerikus formában, hogy a modell megtanulja kezelni mindkettőt.
+    Váltogasd a számok betűvel és számjeggyel való megadását, hogy a modell mindkét formát megtanulja kezelni.
 
-1. Ahogy minden példát megadsz, a LUIS elkezdi felismerni az entitásokat, és aláhúzza és címkézi azokat, amelyeket talál.
+1. Az egyes példák megadásakor a LUIS elkezdi felismerni az entitásokat, és aláhúzza, majd megcímkézi az általa találtakat.
 
-    ![A példák, ahol a számok és időegységek alá vannak húzva a LUIS által](../../../../../translated_images/hu/luis-intent-examples.25716580b2d2723c.webp)
+    ![A LUIS által aláhúzott számokat és időegységeket tartalmazó példák](../../../../../translated_images/hu/luis-intent-examples.25716580b2d2723c.webp)
 
-### Feladat - a modell tanítása és tesztelése
+### Feladat – a modell betanítása és tesztelése
 
-1. Miután az entitások és szándékok be vannak állítva, a modellt a **Tanítás** gombbal a felső menüben taníthatod. Válaszd ki ezt a gombot, és a modell néhány másodperc alatt megtanulja. A gomb szürke lesz a tanítás alatt, és újra elérhetővé válik, amikor kész.
+1. Az entitások és szándékok beállítása után a modellt a felső menüben található **Betanítás** gombbal taníthatod be. Kattints erre a gombra; a modell betanítása néhány másodpercet vesz igénybe. A betanítás ideje alatt a gomb szürke lesz, majd a folyamat befejezése után ismét engedélyezetté válik.
 
-1. Válaszd ki a **Tesztelés** gombot a felső menüből a nyelvmegértési modell teszt
-1. Az *Azure Resources* szekcióból válaszd ki az *Authoring Resource*-t, és másold ki a *Primary Key*-t és az *Endpoint URL*-t.
+1. Válaszd a felső menü **Tesztelés** gombját a nyelvmegértési modell teszteléséhez. Írj be például egy ilyen szöveget: `set a timer for 5 minutes and 4 seconds` majd nyomd meg az Enter billentyűt. A mondat az alatta lévő szövegmezőben jelenik meg, a mező alatt pedig látható lesz a *legmagasabb pontszámú szándék*, vagyis a legnagyobb valószínűséggel felismert szándék. Ennek a következőnek kell lennie: `set timer`. A szándék neve után annak valószínűsége látható, hogy a rendszer helyesen ismerte fel a szándékot.
 
-1. Futtasd a következő curl parancsot a parancssorban vagy terminálban:
+1. Válaszd az **Ellenőrzés** lehetőséget az eredmények részletes megtekintéséhez. Megjelenik a legmagasabb pontszámú szándék százalékos valószínűsége, valamint a felismert entitások listája.
+
+1. Ha befejezted a tesztelést, zárd be a *Tesztelés* ablakot.
+
+### Feladat – a modell közzététele
+
+Ahhoz, hogy a modellt kódból használhasd, közzé kell tenned. A LUIS-ban tesztelési célú előkészítő környezetben vagy teljes kiadásra szánt éles környezetben teheted közzé. Ebben a leckében az előkészítő környezet is megfelelő.
+
+1. A LUIS portálon válaszd a felső menü **Közzététel** gombját.
+
+1. Ellenőrizd, hogy a *Előkészítő környezet* van-e kijelölve, majd válaszd a **Kész**. lehetőséget. Az alkalmazás közzétételekor értesítést kapsz.
+
+1. Ezt a curl használatával tesztelheted. A curl-parancs összeállításához három értékre van szükséged: a végpontra, az alkalmazásazonosítóra (App ID) és egy API-kulcsra. Ezeket a felső menüből megnyitható **KEZELÉS** lapon érheted el.
+
+    1. A *Beállítások* szakaszban másold ki az App ID-t.
+
+    1. Az *Azure-erőforrások* szakaszban válaszd ki a *Szerzői erőforrás*, elemet, majd másold ki az *Elsődleges kulcsot* és a *Végpont URL-címét.*
+
+1. Futtasd a következő curl-parancsot a parancssorban vagy a terminálban:
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -190,15 +207,15 @@ A LUIS portál használatára vonatkozó utasításokat megtalálod a [Quickstar
           --data-urlencode "query=<sentence>"
     ```
 
-    Cseréld ki `<endpoint url>`-t az *Azure Resources* szekcióból származó Endpoint URL-re.
+    Cseréld le `<endpoint url>` az *Azure-erőforrások* szakaszban található végpont URL-címére.
 
-    Cseréld ki `<app id>`-t a *Settings* szekcióból származó App ID-re.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Cseréld ki `<primary key>`-t az *Azure Resources* szekcióból származó Primary Key-re.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Cseréld ki `<sentence>`-t arra a mondatra, amivel tesztelni szeretnél.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. A hívás eredménye egy JSON dokumentum lesz, amely részletezi a lekérdezést, a legvalószínűbb szándékot, valamint az entitások listáját típus szerint bontva.
+1. A hívás eredménye egy JSON-dokumentum lesz, amely részletezi a lekérdezést, a legfelső szándékot és a típus szerint csoportosított entitások listáját.
 
     ```JSON
     {
@@ -231,35 +248,35 @@ A LUIS portál használatára vonatkozó utasításokat megtalálod a [Quickstar
     }
     ```
 
-    A fenti JSON a következő lekérdezésből származik: `set a timer for 45 minutes and 12 seconds`:
+    A fenti JSON a következővel végzett lekérdezésből származik: `set a timer for 45 minutes and 12 seconds`:
 
-    * A `set timer` volt a legvalószínűbb szándék 97%-os valószínűséggel.
-    * Két *number* entitást észlelt, `45` és `12`.
-    * Két *time-unit* entitást észlelt, `minute` és `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
-## A nyelvi megértési modell használata
+## Használd a nyelvfelismerési modellt
 
-Miután publikáltad, a LUIS modellt kódból is meghívhatod. Korábbi leckékben IoT Hubot használtál a felhőszolgáltatásokkal való kommunikációhoz, telemetria küldésére és parancsok fogadására. Ez nagyon aszinkron működés - ha telemetriát küldesz, a kód nem vár választ, és ha a felhőszolgáltatás nem elérhető, nem fogod tudni.
+A közzététel után a LUIS-modell kódból is meghívható. A korábbi leckékben egy IoT Hubot használtál a felhőszolgáltatásokkal folytatott kommunikáció kezelésére: telemetria küldésére és parancsok figyelésére. Ez nagyon aszinkron módon működik: a telemetria elküldése után a kódod nem vár válaszra, és ha a felhőszolgáltatás nem működik, arról nem is értesülsz.
 
-Egy okos időzítő esetében azonnali választ szeretnénk kapni, hogy jelezhessük a felhasználónak, hogy az időzítő beállításra került, vagy figyelmeztessük, hogy a felhőszolgáltatások nem elérhetők. Ehhez az IoT eszközünk közvetlenül egy webes végpontot fog hívni, ahelyett, hogy IoT Hubra támaszkodna.
+Egy intelligens időzítőnél azonnali választ szeretnénk, hogy jelezhessük a felhasználónak, ha az időzítő be van állítva, vagy értesíthessük, ha a felhőszolgáltatások nem érhetők el. Ehhez az IoT-eszközünk közvetlenül egy webes végpontot hív meg, nem pedig egy IoT Hubra támaszkodik.
 
-Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatunk szerver nélküli kódot egy másik típusú triggerrel - egy HTTP triggerrel. Ez lehetővé teszi, hogy a funkcióalkalmazás REST kéréseket fogadjon és válaszoljon rájuk. Ez a funkció egy REST végpont lesz, amelyet az eszközöd hívhat.
+Ahelyett, hogy közvetlenül az IoT-eszközről hívnád meg a LUIS-t, használhatsz kiszolgáló nélküli kódot egy másik típusú eseményindítóval: egy HTTP-eseményindítóval. Ez lehetővé teszi, hogy a függvényalkalmazás REST-kéréseket fogadjon, és válaszoljon rájuk. Ez a függvény egy REST-végpont lesz, amelyet az eszközöd meghívhat.
 
-> 💁 Bár közvetlenül hívhatod a LUIS-t az IoT eszközödről, jobb szerver nélküli kódot használni. Így, ha például egy jobb modellt tanítasz vagy egy másik nyelven tanítasz modellt, csak a felhőkódot kell frissítened, nem pedig több ezer vagy millió IoT eszköz kódját újratelepítened.
+> 💁 Bár a LUIS közvetlenül is meghívható az IoT-eszközről, jobb megoldás a kiszolgáló nélküli kód használata. Így ha módosítani szeretnéd a meghívott LUIS-alkalmazást – például egy jobb modell betanítása vagy egy másik nyelvű modell betanítása miatt –, csak a felhőben futó kódot kell frissítened, nem kell újratelepítened a kódot akár több ezer vagy több millió IoT-eszközön.
 
-### Feladat - hozz létre egy szerver nélküli funkcióalkalmazást
+### Feladat – kiszolgáló nélküli függvényalkalmazás létrehozása
 
-1. Hozz létre egy Azure Functions alkalmazást `smart-timer-trigger` néven, és nyisd meg ezt a VS Code-ban.
+1. Hozz létre egy Azure Functions-alkalmazást a következő néven: `smart-timer-trigger`, majd nyisd meg a VS Code-ban
 
-1. Adj hozzá egy HTTP triggert az alkalmazáshoz `speech-trigger` néven a következő parancs segítségével a VS Code termináljában:
+1. Adj hozzá egy HTTP-eseményindítót ehhez az alkalmazáshoz, a következő néven: `speech-trigger` a VS Code termináljában futtatott következő paranccsal:
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    Ez létrehoz egy HTTP triggert `text-to-timer` néven.
+    Ezzel létrejön egy HTTP-eseményindító a következő néven: `text-to-timer`.
 
-1. Teszteld az HTTP triggert az alkalmazás futtatásával. Amikor fut, a végpont megjelenik a kimenetben:
+1. Teszteld a HTTP-eseményindítót a függvényalkalmazás futtatásával. Futás közben a kimenetben megjelenik a végpont:
 
     ```output
     Functions:
@@ -267,33 +284,33 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Teszteld ezt az [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL betöltésével a böngésződben.
+    Teszteld ezt a [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL-t a böngésződben.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
     ```
 
-### Feladat - használd a nyelvi megértési modellt
+### Feladat – a nyelvfelismerési modell használata
 
-1. A LUIS SDK elérhető egy Pip csomagon keresztül. Add hozzá a következő sort a `requirements.txt` fájlhoz, hogy hozzáadd a függőséget ehhez a csomaghoz:
+1. A LUIS SDK-ja Pip-csomagként érhető el. Add hozzá a következő sort a `requirements.txt` fájlhoz, hogy felvedd a csomag függőségét:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Győződj meg róla, hogy a VS Code terminálban aktiválva van a virtuális környezet, és futtasd a következő parancsot a Pip csomagok telepítéséhez:
+1. Ellenőrizd, hogy a VS Code termináljában aktív-e a virtuális környezet, majd futtasd a következő parancsot a Pip-csomagok telepítéséhez:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Ha hibákat kapsz, lehet, hogy frissítened kell a pipet a következő parancs segítségével:
+    > 💁 Ha hibákat tapasztalsz, előfordulhat, hogy a következő paranccsal frissítened kell a pipet:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Adj hozzá új bejegyzéseket a `local.settings.json` fájlhoz a LUIS API Key, Endpoint URL és App ID értékekkel a LUIS portál **MANAGE** füléről:
+1. Adj új bejegyzéseket a következőhöz: `local.settings.json` fájlban a LUIS API-kulcsához, végpont-URL-jéhez és alkalmazásazonosítójához; ezeket a LUIS-portál **MANAGE** lapján találod:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -301,13 +318,13 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Cseréld ki `<endpoint url>`-t az *Azure Resources* szekcióból származó Endpoint URL-re a **MANAGE** fülön. Ez `https://<location>.api.cognitive.microsoft.com/` lesz.
+    Cseréld le a(z) `<endpoint url>` értékét a(z) *Azure Resources* szakaszából származó **MANAGE** lap Endpoint URL-értékére. Ennek az értéknek kell lennie: `https://<location>.api.cognitive.microsoft.com/`.
 
-    Cseréld ki `<app id>`-t a *Settings* szekcióból származó App ID-re a **MANAGE** fülön.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Cseréld ki `<primary key>`-t az *Azure Resources* szekcióból származó Primary Key-re a **MANAGE** fülön.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Add hozzá a következő importokat az `__init__.py` fájlhoz:
+1. Add hozzá a következő importálásokat a `__init__.py` fájlhoz:
 
     ```python
     import json
@@ -316,9 +333,9 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    Ez importál néhány rendszerkönyvtárat, valamint a LUIS-szal való interakcióhoz szükséges könyvtárakat.
+    Ezzel néhány rendszerkönyvtárat, valamint a LUIS-szal való kommunikációhoz szükséges könyvtárakat importálod.
 
-1. Töröld a `main` metódus tartalmát, és add hozzá a következő kódot:
+1. Töröld a következő `main` metódus tartalmát, majd add hozzá a következő kódot:
 
     ```python
     luis_key = os.environ['LUIS_KEY']
@@ -329,9 +346,9 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    Ez betölti a `local.settings.json` fájlban hozzáadott értékeket a LUIS alkalmazásodhoz, létrehoz egy hitelesítési objektumot az API kulcsoddal, majd létrehoz egy LUIS kliens objektumot az alkalmazásoddal való interakcióhoz.
+    Ez betölti a LUIS-alkalmazásodhoz a `local.settings.json` fájlban megadott értékeket, létrehoz egy hitelesítő objektumot az API-kulcsoddal, majd létrehoz egy LUIS-ügyfélobjektumot a LUIS-alkalmazásoddal való kommunikációhoz.
 
-1. Ez a HTTP trigger JSON formátumban kapja meg a megértendő szöveget, a szöveget egy `text` nevű tulajdonságban. A következő kód kinyeri az értéket az HTTP kérés törzséből, és kiírja a konzolra. Add hozzá ezt a kódot a `main` függvényhez:
+1. A HTTP-eseményindító JSON-ként kapja meg az értelmezendő szöveget, egy `text`nevű tulajdonságban. A következő kód kiolvassa az értéket a HTTP-kérés törzséből, majd naplózza a konzolra. Add hozzá ezt a kódot a `main` függvényhez:
 
     ```python
     req_body = req.get_json()
@@ -339,19 +356,19 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     logging.info(f'Request - {text}')
     ```
 
-1. A LUIS-tól való előrejelzések kéréséhez egy előrejelzési kérésre van szükség - egy JSON dokumentumra, amely tartalmazza az előrejelzendő szöveget. Hozd létre ezt a következő kóddal:
+1. A LUIS-tól előrejelzést úgy kérhetsz, hogy előrejelzési kérést küldesz neki – ez egy JSON-dokumentum, amely tartalmazza az előrejelezendő szöveget. Ezt a következő kóddal hozd létre:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. Ez a kérés elküldhető a LUIS-hoz, az alkalmazásod publikált staging slotját használva:
+1. Ezután a kérést elküldheted a LUIS-nak azzal az előkészítési környezettel, amelybe az alkalmazást közzétetted:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Az előrejelzési válasz tartalmazza a legvalószínűbb szándékot - a legmagasabb előrejelzési pontszámmal rendelkező szándékot, valamint az entitásokat. Ha a legvalószínűbb szándék a `set timer`, akkor az entitásokból kiolvasható az időzítőhöz szükséges idő:
+1. Az előrejelzési válasz a legfelső szándékot – vagyis a legmagasabb előrejelzési pontszámú szándékot – és az entitásokat tartalmazza. Ha a legfelső szándék a következő: `set timer`, akkor az entitásokból kiolvasható az időzítőhöz szükséges idő:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -360,11 +377,11 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
         total_seconds = 0
     ```
 
-    A `number` entitások egy számokból álló tömböt alkotnak. Például, ha azt mondod: *"Set a four minute 17 second timer."*, akkor a `number` tömb 2 egész számot tartalmaz - 4 és 17.
+    A(z) `number` entitások számok tömbje lesz. Például, ha azt mondtad: *"Állíts be egy négy perc 17 másodperces időzítőt."*, akkor a(z) `number` tömb 2 egész számot tartalmaz: 4-et és 17-et.
 
-    A `time unit` entitások egy karakterláncokból álló tömbök tömbjét alkotják, minden időegység egy karakterláncokból álló tömbként jelenik meg a tömbben. Például, ha azt mondod: *"Set a four minute 17 second timer."*, akkor a `time unit` tömb 2 tömböt tartalmaz, mindegyikben egy-egy értékkel - `['minute']` és `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    Az entitások JSON verziója *"Set a four minute 17 second timer."* esetén:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -376,14 +393,14 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     }
     ```
 
-    Ez a kód egy számlálót is definiál az időzítő teljes idejére másodpercben. Ez az entitások értékeivel lesz feltöltve.
+    Ez a kód az időzítő teljes idejét másodpercben tároló számlálót is meghatároz. Ezt az entitásokból származó értékek töltik majd fel.
 
-1. Az entitások nincsenek összekapcsolva, de feltételezéseket tehetünk róluk. Az elhangzott sorrendben lesznek, így a tömbben lévő pozíció használható annak meghatározására, hogy melyik szám melyik időegységhez tartozik. Például:
+1. Az entitások nincsenek összekapcsolva, de tehetünk néhány feltételezést velük kapcsolatban. A kimondás sorrendjében szerepelnek, ezért a tömbben elfoglalt helyük alapján meghatározható, hogy melyik szám melyik időegységhez tartozik. Például:
 
-    * *"Set a 30 second timer"* - ez egy számot tartalmaz, `30`, és egy időegységet, `second`, így az egyetlen szám az egyetlen időegységhez fog tartozni.
-    * *"Set a 2 minute and 30 second timer"* - ez két számot tartalmaz, `2` és `30`, valamint két időegységet, `minute` és `second`, így az első szám az első időegységhez fog tartozni (2 perc), a második szám pedig a második időegységhez (30 másodperc).
+    * *"Állíts be egy 30 másodperces időzítőt"* – ebben egy szám szerepel, `30`, és egy időegység, `second` így az egyetlen szám az egyetlen időegységhez tartozik.
+    * *"Állíts be egy 2 perc 30 másodperces időzítőt"* – ebben két szám szerepel, `2` és `30`, valamint két időegység, `minute` és `second` így az első szám az első időegységhez tartozik ((2 perc)), a második szám pedig a második időegységhez ((30 másodperc).).
 
-    A következő kód megszámolja az elemeket a `number` entitásokban, és ezt használja az első elem kinyerésére minden tömbből, majd a második elemre és így tovább. Add hozzá ezt az `if` blokkba.
+    A következő kód lekéri a számokat tartalmazó entitások elemeinek számát, majd ezt felhasználva kinyeri az egyes tömbök első elemét, aztán a másodikat, és így tovább. Add hozzá ezt a `if` blokkba.
 
     ```python
     for i in range(0, len(numbers)):
@@ -391,14 +408,14 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
         time_unit = time_units[i][0]
     ```
 
-    *"Set a four minute 17 second timer."* esetén ez kétszer fog végrehajtódni, a következő értékeket adva:
+    A következő példában: *"Állíts be egy négy perc 17 másodperces időzítőt."*, ez kétszer fut le, és a következő értékeket adja:
 
-    | ciklus száma | `number` | `time_unit` |
+    | loop count | `number` | `time_unit` |
     | ---------: | -------: | ----------- |
     | 0          | 4        | minute      |
     | 1          | 17       | second      |
 
-1. Ebben a ciklusban használd a számot és az időegységet az időzítő teljes idejének kiszámításához, hozzáadva 60 másodpercet minden percért, és a másodpercek számát minden másodpercért.
+1. A cikluson belül a szám és az időegység segítségével kiszámíthatod az időzítő teljes időtartamát: minden perc után adj hozzá 60 másodpercet, a másodpercekhez pedig add hozzá a megadott számot.
 
     ```python
     if time_unit == 'minute':
@@ -407,13 +424,13 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
         total_seconds += number
     ```
 
-1. A cikluson kívül az entitásokon keresztül, írd ki az időzítő teljes idejét:
+1. Az entitásokon végigfutó ciklus után naplózd az időzítő teljes időtartamát:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. A másodpercek számát HTTP válaszként kell visszaadni a függvényből. Az `if` blokk végén add hozzá a következőt:
+1. A másodpercek számát HTTP-válaszként kell visszaadni a függvényből. A `if` blokk végére add hozzá a következőket:
 
     ```python
     payload = {
@@ -422,17 +439,17 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    Ez a kód létrehoz egy payloadot, amely tartalmazza az időzítő teljes másodperceinek számát, JSON karakterlánccá alakítja, és HTTP eredményként visszaadja 200-as státuszkóddal, ami azt jelenti, hogy a hívás sikeres volt.
+    Ez a kód létrehoz egy, az időzítő teljes másodpercszámát tartalmazó hasznosadatot, JSON-karakterlánccá alakítja, majd 200-as állapotkóddal HTTP-eredményként adja vissza, ami azt jelenti, hogy a hívás sikeres volt.
 
-1. Végül, az `if` blokkon kívül kezeld azt az esetet, ha a szándékot nem ismerték fel, és adj vissza egy hibakódot:
+1. Végül, a `if` blokkon kívül kezeld azt az esetet, ha a rendszer nem ismerte fel a szándékot: ilyenkor adj vissza egy hibakódot:
 
     ```python
     return func.HttpResponse(status_code=404)
     ```
 
-    A 404 a *nem található* státuszkód.
+    A 404-es állapotkód jelentése: *nem található*.
 
-1. Futtasd a funkcióalkalmazást, és teszteld curl segítségével.
+1. Futtasd a függvényalkalmazást, és próbáld ki curl segítségével.
 
     ```sh
     curl --request POST 'http://localhost:7071/api/text-to-timer' \
@@ -441,9 +458,9 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
          --data '{"text":"<text>"}'
     ```
 
-    Cseréld ki `<text>`-et a kérés szövegére, például `set a 2 minutes 27 second timer`.
+    Cseréld le a(z) `<text>` értékét a kérésed szövegére, például erre: `set a 2 minutes 27 second timer`.
 
-    A funkcióalkalmazás a következő kimenetet fogja adni:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -458,7 +475,7 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    A curl hívás a következőt fogja visszaadni:
+    A curl hívása a következőt adja vissza:
 
     ```output
     HTTP/1.1 200 OK
@@ -470,26 +487,26 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
     {"seconds": 147}
     ```
 
-    Az időzítő másodperceinek száma a `"seconds"` értékben található.
+    Az időzítő másodpercben megadott időtartama a(z) `"seconds"` értékben található.
 
-> 💁 Ezt a kódot megtalálhatod a [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) mappában.
+> Ezt a kódot a(z) [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) mappában találod.
 
-### Feladat - tedd elérhetővé a funkciódat az IoT eszközöd számára
+### Feladat – a függvény elérhetővé tétele az IoT-eszköz számára
 
-1. Ahhoz, hogy az IoT eszközöd hívhassa a REST végpontodat, ismernie kell az URL-t. Amikor korábban hozzáfértél, a `localhost`-ot használtad, ami egy rövidítés a helyi gépen lévő REST végpontok elérésére. Ahhoz, hogy az IoT eszközöd hozzáférjen, vagy publikálnod kell a felhőbe, vagy meg kell szerezned az IP címedet a helyi eléréshez.
+1. Ahhoz, hogy az IoT-eszközöd meghívhassa a REST-végpontot, ismernie kell annak URL-jét. Amikor korábban megnyitottad, a következőt használtad: `localhost`, amely egy rövidítés a helyi gépeden lévő REST-végpontok eléréséhez. Ahhoz, hogy az IoT-eszközöd hozzáférjen, vagy közzé kell tenned az alkalmazást a felhőben, vagy meg kell szerezned az IP-címedet a helyi eléréshez.
 
-    > ⚠️ Ha Wio Terminalt használsz, könnyebb helyben futtatni a funkcióalkalmazást, mivel lesznek olyan könyvtárfüggőségek, amelyek miatt nem tudod ugyanúgy telepíteni a funkcióalkalmazást, mint korábban. Futtasd a funkcióalkalmazást helyben, és érj el hozzá a számítógéped IP címén keresztül. Ha a felhőbe szeretnéd telepíteni, későbbi leckékben információt kapsz arról, hogyan lehet ezt megtenni.
+    > ⚠️ Ha Wio Terminalt használsz, egyszerűbb helyben futtatni a függvényalkalmazást, mivel olyan könyvtárfüggőségei vannak, amelyek miatt nem tudod ugyanúgy közzétenni, ahogyan korábban tetted. Futtasd helyben a függvényalkalmazást, és a számítógéped IP-címén keresztül érd el. Ha mégis a felhőben szeretnéd közzétenni, egy későbbi leckében útmutatást kapsz ehhez.
 
-    * Publikáld a Functions alkalmazást - kövesd a korábbi leckékben található utasításokat a funkcióalkalmazás felhőbe való publikálásához. Miután publikáltad, az URL a következő lesz: `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, ahol `<APP_NAME>` a funkcióalkalmazásod neve lesz. Ügyelj arra, hogy a helyi beállításokat is publikáld.
+    * Tedd közzé a Functions-alkalmazást – kövesd a korábbi leckék útmutatását, és tedd közzé a függvényalkalmazást a felhőben. A közzététel után az URL a következő lesz: `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, ahol `<APP_NAME>` a függvényalkalmazásod neve lesz. Ne felejtsd el közzétenni a helyi beállításokat is.
 
-      HTTP triggerek esetén alapértelmezés szerint egy funkcióalkalmazás kulccsal vannak biztosítva. Ennek a kulcsnak a megszerzéséhez futtasd a következő parancsot:
+      A HTTP-eseményindítók alapértelmezés szerint függvényalkalmazás-kulccsal vannak védve. A kulcs lekéréséhez futtasd a következő parancsot:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Másold ki a `default` bejegyzés értékét a `functionKeys` szekcióból.
+      Másold ki a(z) `default` bejegyzés értékét a(z) `functionKeys` szakaszból.
 
       ```output
       {
@@ -501,49 +518,49 @@ Ahelyett, hogy a LUIS-t közvetlenül az IoT eszközről hívnánk, használhatu
       }
       ```
 
-      Ezt a kulcsot hozzá kell adni az URL-hez lekérdezési paraméterként, így a végső URL a következő lesz: `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, ahol `<APP_NAME>` a funkcióalkalmazásod neve, és `<FUNCTION_KEY>` az alapértelmezett funkciókulcsod.
+      Ezt a kulcsot lekérdezési paraméterként kell hozzáadni az URL-hez, így a végleges URL a következő lesz: `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, ahol `<APP_NAME>` a függvényalkalmazásod neve lesz, a(z)  `<FUNCTION_KEY>` pedig az alapértelmezett függvénykulcsod.
 
-      > 💁 Az HTTP trigger engedélyezési típusát az `authlevel` beállítással módosíthatod a `function.json` fájlban. Erről többet olvashatsz az [Azure Functions HTTP trigger dokumentációjának konfigurációs szekciójában a Microsoft Docs-on](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Futtasd a funkcióalkalmazást helyben, és érj el hozzá az IP címen keresztül - megszerezheted a számítógéped IP címét a helyi hálózaton, és ezt használhatod az URL felépítéséhez.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Szerezd meg az IP címedet:
+      Find your IP address:
 
-      * Windows 10-en kövesd az [IP cím megtalálása útmutatót](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
-      * macOS-en kövesd a [Hogyan találhatod meg az IP címedet Mac-en útmutatót](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
-      * Linuxon kövesd az [Hogyan találhatod meg az IP címedet Linuxon útmutató](https://opensource.com/article/18/5/how-find-ip-address-linux) privát IP cím szekcióját.
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Miután megszerezted az IP címedet, a funkciót elérheted a következő címen: `http://`.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-:7071/api/text-to-timer`, ahol `<IP_ADDRESS>` az IP-címed lesz, például `http://192.168.1.10:7071/api/text-to-timer`.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 Ne feledd, hogy ez a 7071-es portot használja, így az IP-cím után szükséges a `:7071`.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-      > 💁 Ez csak akkor fog működni, ha az IoT eszközöd ugyanazon a hálózaton van, mint a számítógéped.
-
-1. Teszteld az endpointot curl segítségével.
+1. Teszteld a végpontot a curl használatával.
 
 ---
 
 ## 🚀 Kihívás
 
-Számos módja van ugyanannak a kérésnek, például egy időzítő beállításának. Gondolj különböző módokra, hogyan lehet ezt megtenni, és használd ezeket példaként a LUIS alkalmazásodban. Teszteld ezeket, hogy lásd, mennyire jól tudja a modelled kezelni az időzítő beállításának különböző módjait.
+Ugyanazt a dolgot sokféleképpen lehet kérni, például egy időzítő beállításával. Gondolj ki különböző módszereket erre, és használd őket példaként a LUIS-alkalmazásodban. Próbáld ki ezeket, hogy lásd, mennyire tud megbirkózni a modelled az időzítő beállítására vonatkozó különféle kérésekkel.
 
 ## Előadás utáni kvíz
 
 [Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-* Olvass többet a LUIS-ról és annak képességeiről a [Language Understanding (LUIS) dokumentációs oldalán a Microsoft Docs-on](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Olvass többet a nyelvi megértésről a [natural-language understanding oldalán a Wikipédián](https://wikipedia.org/wiki/Natural-language_understanding)
-* Olvass többet az HTTP trigger-ekről az [Azure Functions HTTP trigger dokumentációjában a Microsoft Docs-on](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* A LUIS-ról és annak képességeiről bővebben olvashatsz a [Nyelvi megértés (LUIS) dokumentációs oldalán a Microsoft Docsban](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* A nyelvi megértésről bővebben olvashatsz a [természetes nyelvi megértésről szóló Wikipédia-oldalon](https://wikipedia.org/wiki/Natural-language_understanding)
+* A HTTP-triggerekről bővebben olvashatsz az [Azure Functions HTTP-trigger dokumentációjában a Microsoft Docsban](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Feladat
 
-[Időzítő törlése](assignment.md)
+[Állítsd le az időzítőt](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

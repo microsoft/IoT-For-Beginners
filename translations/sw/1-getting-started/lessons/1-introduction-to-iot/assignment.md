@@ -2,17 +2,19 @@
 
 ## Maelekezo
 
-Kuna miradi mingi ya IoT ya kiwango kikubwa na kidogo inayoanzishwa kote ulimwenguni, kuanzia mashamba ya kisasa hadi miji ya kisasa, katika ufuatiliaji wa afya, usafiri, na matumizi ya maeneo ya umma.
+Kuna miradi mingi ya IoT ya ukubwa mbalimbali inayotekelezwa kote duniani, kuanzia mashamba mahiri hadi miji mahiri, katika ufuatiliaji wa afya na usafiri, na kwa matumizi ya maeneo ya umma.
 
-Tafuta mtandaoni maelezo ya mradi unaokuvutia, ikiwezekana ule ulio karibu na unapoishi. Eleza faida na hasara za mradi huo, kama vile manufaa yanayotokana nao, matatizo yoyote yanayosababishwa na jinsi faragha inavyoshughulikiwa.
+Tafuta kwenye wavuti maelezo kuhusu mradi unaokuvutia, ikiwezekana mradi ulio karibu na unapoishi. Eleza manufaa na hasara za mradi huo, kama vile faida zake, matatizo yoyote unayosababisha na jinsi faragha inavyozingatiwa.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Vigezo | Bora Kabisa | Inaridhisha | Inahitaji Kuboreshwa |
-| ------- | ----------- | ----------- | -------------------- |
-| Eleza faida na hasara | Umetoa maelezo ya wazi kuhusu faida na hasara za mradi | Umetoa maelezo mafupi kuhusu faida na hasara | Hukueleza faida wala hasara |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Eleza manufaa na hasara | Alieleza kwa uwazi manufaa na hasara za mradi | Alitoa maelezo mafupi kuhusu manufaa na hasara | Hakueleza manufaa wala hasara |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
