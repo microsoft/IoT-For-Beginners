@@ -1,21 +1,25 @@
-# Baue einen Fruchtqualitätsdetektor
+# Einen Detektor für die Fruchtqualität erstellen
 
 ## Anweisungen
 
-Baue den Fruchtqualitätsdetektor!
+Erstellen Sie den Detektor für die Fruchtqualität!
 
-Nutze alles, was du bisher gelernt hast, und entwickle den Prototyp eines Fruchtqualitätsdetektors. Löse die Bildklassifikation basierend auf der Nähe aus, indem du ein KI-Modell am Edge ausführst, speichere die Ergebnisse der Klassifikation in einem Speicher und steuere eine LED basierend auf der Reife der Frucht.
+Nutzen Sie alles, was Sie bisher gelernt haben, und erstellen Sie den Prototyp eines Detektors für die Fruchtqualität. Lösen Sie anhand der Nähe eine Bildklassifizierung mit einem am Edge ausgeführten KI-Modell aus, speichern Sie die Klassifizierungsergebnisse und steuern Sie eine LED abhängig vom Reifegrad der Frucht.
 
-Du solltest in der Lage sein, dies mithilfe des Codes zusammenzusetzen, den du in allen bisherigen Lektionen geschrieben hast.
+Sie sollten dies mithilfe von Code umsetzen können, den Sie in den bisherigen Lektionen geschrieben haben.
 
 ## Bewertungskriterien
 
-| Kriterien | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Alle Dienste konfigurieren | War in der Lage, einen IoT Hub, eine Azure Functions-Anwendung und Azure Storage einzurichten | War in der Lage, den IoT Hub einzurichten, aber nicht die Azure Functions-Anwendung oder Azure Storage | War nicht in der Lage, irgendeinen IoT-Dienst einzurichten |
-| Nähe überwachen und die Daten an den IoT Hub senden, wenn ein Objekt näher als eine vordefinierte Distanz ist, und die Kamera per Befehl auslösen | War in der Lage, die Distanz zu messen und eine Nachricht an den IoT Hub zu senden, wenn ein Objekt nah genug ist, und einen Befehl zu senden, um die Kamera auszulösen | War in der Lage, die Nähe zu messen und an den IoT Hub zu senden, aber nicht in der Lage, einen Befehl an die Kamera zu senden | War nicht in der Lage, die Distanz zu messen und eine Nachricht an den IoT Hub zu senden oder einen Befehl auszulösen |
-| Ein Bild aufnehmen, klassifizieren und die Ergebnisse an den IoT Hub senden | War in der Lage, ein Bild aufzunehmen, es mit einem Edge-Gerät zu klassifizieren und die Ergebnisse an den IoT Hub zu senden | War in der Lage, das Bild zu klassifizieren, aber nicht mit einem Edge-Gerät, oder war nicht in der Lage, die Ergebnisse an den IoT Hub zu senden | War nicht in der Lage, ein Bild zu klassifizieren |
-| Die LED je nach Klassifikationsergebnis mit einem Befehl an ein Gerät ein- oder ausschalten | War in der Lage, eine LED per Befehl einzuschalten, wenn die Frucht unreif war | War in der Lage, den Befehl an das Gerät zu senden, aber nicht die LED zu steuern | War nicht in der Lage, einen Befehl zu senden, um die LED zu steuern |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Alle Dienste konfigurieren | Konnte einen IoT Hub, eine Azure Functions-Anwendung und Azure Storage einrichten | Konnte den IoT Hub einrichten, aber weder die Azure Functions-Anwendung noch Azure Storage | Konnte keine internetbasierten IoT-Dienste einrichten |
+| Nähe überwachen und die Daten an den IoT Hub senden, wenn sich ein Objekt näher als eine vordefinierte Entfernung befindet, und die Kamera per Befehl auslösen | Konnte die Entfernung messen und eine Nachricht an einen IoT Hub senden, wenn sich ein Objekt nahe genug befindet, und einen Befehl zum Auslösen der Kamera senden lassen | Konnte die Nähe messen und Daten an den IoT Hub senden, aber keinen Befehl an die Kamera senden | Konnte weder die Entfernung messen und eine Nachricht an den IoT Hub senden noch einen Befehl auslösen  |
+| Ein Bild aufnehmen, klassifizieren und die Ergebnisse an den IoT Hub senden | Konnte ein Bild aufnehmen, es mit einem Edge-Gerät klassifizieren und die Ergebnisse an den IoT Hub senden | Konnte das Bild klassifizieren, jedoch nicht mit einem Edge-Gerät, oder die Ergebnisse nicht an den IoT Hub senden | Konnte kein Bild klassifizieren |
+| Die LED abhängig von den Klassifizierungsergebnissen durch einen an ein Gerät gesendeten Befehl ein- oder ausschalten | Konnte die LED per Befehl einschalten, wenn die Frucht unreif war | Konnte den Befehl an das Gerät senden, aber die LED nicht steuern | Konnte keinen Befehl zum Steuern der LED senden |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

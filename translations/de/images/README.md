@@ -1,8 +1,8 @@
 # Bilder
 
-Einige Diagramme verwenden Symbole von [Noun Project](https://thenounproject.com). Ihre Urheber und Quellenangaben sind unter [Bildnachweise](../attributions.md). Es gibt keinen separaten `icons` Ordner in diesem Repository; verwenden Sie das vorhandene [Diagrams.sketch](../../../images/Diagrams.sketch) Dokument als Ausgangspunkt für eine einheitliche Bildsprache und behalten Sie beim Wiederverwenden eines Symbols die erforderlichen Quellenangaben bei.
+Einige Diagramme verwenden Symbole aus dem [Noun Project](https://thenounproject.com). Die Urheber und Quellenangaben sind unter [Bildnachweise](../attributions.md). Es gibt keinen separaten `icons` Ordner in diesem Repository; verwenden Sie das vorhandene [Diagrams.sketch](../../../images/Diagrams.sketch) Dokument als Ausgangspunkt für eine einheitliche Bildsprache und behalten Sie beim Wiederverwenden eines Symbols die erforderlichen Quellenangaben bei.
 
-Die [Diagrams.sketch](../../../images/Diagrams.sketch) Datei ist ein [Sketch](https://www.sketch.com) Dokument, das alle in den Lektionen und Projekten verwendeten Diagramme enthält. Wenn Sie an einer Übersetzung mitwirken, übersetzen Sie diese bitte ebenfalls, indem Sie entweder das Dokument kopieren und aktualisieren oder eine Liste der zu übersetzenden Wörter als GitHub-Issue bereitstellen.
+Die [Diagrams.sketch](../../../images/Diagrams.sketch) Datei ist ein [Sketch](https://www.sketch.com) Dokument, das alle in den Lektionen und Projekten verwendeten Diagramme enthält. Wenn Sie an einer Übersetzung beteiligt sind, übersetzen Sie diese bitte ebenfalls, indem Sie entweder das Dokument kopieren und aktualisieren oder eine Liste der zu übersetzenden Wörter als GitHub-Issue bereitstellen.
 
 Die übrigen Bilder werden in den Lektionen und Projekten verwendet.
 

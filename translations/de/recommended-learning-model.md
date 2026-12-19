@@ -1,44 +1,48 @@
 # Empfohlenes Lernmodell
 
-Für die effektivsten Lernergebnisse **empfehlen wir einen „Flipped Model“-Ansatz**, ähnlich wie in naturwissenschaftlichen Laboren: Die Schüler arbeiten während der Unterrichtszeit an Projekten, mit Möglichkeiten für Diskussionen, Fragen und Unterstützung bei Projekten, und erledigen die Vorlesungselemente eigenständig als Vorbereitung.
+Für die effektivsten Lernergebnisse **empfehlen wir einen Ansatz nach dem „Flipped Model“** wie bei naturwissenschaftlichen Laborübungen: Die Studierenden arbeiten während des Unterrichts an Projekten und haben dabei Gelegenheit zu Diskussionen, Fragen und Antworten sowie Unterstützung bei den Projekten. Die Vorlesungsinhalte erarbeiten sie sich vorab selbstständig.
 
-## Warum Flipped Learning?
+## Warum umgedrehtes Lernen?
 
-1. Diese Unterrichtsmethode spricht verschiedene Lernstile an – visuell, auditiv, praktisch, problemlösend usw.[[1]](../..)
-2. Flipped Classrooms haben gezeigt, dass sie Fokus, Engagement, Motivation, Selbstständigkeit, Wissensspeicherung und Kommunikation (sowohl zwischen Lehrern und Schülern als auch zwischen Schülern) verbessern.[[2,3]](../..)
-3. Als Lehrende können Sie mehr Zeit mit Schülern verbringen, die Schwierigkeiten haben, während fortgeschrittene Lernende die Freiheit haben, eigenständig weiterzuarbeiten.[[4]](../..)
+1. Diese Unterrichtsform spricht verschiedene Lernmethoden an – visuelle, auditive, praktische, problemlösungsorientierte usw.[[1]](#references)
+2. Es hat sich gezeigt, dass umgedrehte Klassenzimmer Konzentration, Engagement, Motivation, Selbstständigkeit, Wissensbehalt und Kommunikation fördern (sowohl zwischen Lehrkraft und Studierenden als auch unter den Studierenden).[[2,3]](#references)
+3. Als Lehrkräfte können Sie mehr Zeit mit Studierenden verbringen, die Schwierigkeiten haben, und fortgeschritteneren Lernenden gleichzeitig die Freiheit geben, vorauszuarbeiten.[[4]](#references)
 
-Wir empfehlen außerdem, dass Lehrende die Rolle eines **„Co-Facilitators“** übernehmen, der gemeinsam mit den Schülern lernt und sie unterstützt, während sie Fragen und Erkundungen verfolgen, die von ihren eigenen Interessen und Einsichten geleitet werden.
+Außerdem empfehlen wir Lehrkräften, die Rolle einer/eines **“Mitmoderatorin bzw. Mitmoderators"** zu übernehmen, die bzw. der gemeinsam mit den Studierenden lernt und sie unterstützt, während sie Fragen und Erkundungen nachgehen, die von ihren eigenen Interessen und Erkenntnissen ausgehen.
 
-Es gibt hier keinen „richtigen Weg“, etwas zu tun. Manchmal werden Sie nicht alle Antworten haben. Einige Schüler werden möglicherweise nicht alle Projekte abschließen. Ihr Ziel ist es, Ihren Schülern zu helfen, organisch Wege zum Problemlösen zu finden, die spielerischer, kollaborativer oder selbstgesteuerter sein können, als sie ursprünglich erwartet haben.
+Es gibt hier keine „richtige Art“, etwas zu tun. Manchmal werden Sie nicht alle Antworten haben. Einige Studierende schaffen es vielleicht nicht, alle Projekte abzuschließen. Ihr Ziel ist es, Ihren Studierenden dabei zu helfen, auf natürliche Weise Wege zur Problemlösung zu finden, die spielerischer, gemeinschaftlicher oder selbstbestimmter sein können als ursprünglich erwartet.
 
-## Hilfreiche Tipps zur Moderation:
+## Nützliche Tipps zur Moderation:
 
-* Reflektieren Sie, was Sie bemerken, stellen Sie Fragen und machen Sie Beobachtungen.
-* Verwenden Sie Formulierungen wie „Mir fällt auf…“ und „Ich frage mich…“.
-* Verbinden Sie Schüler, die Schwierigkeiten haben, mit denen, die bereits Lösungen gefunden haben.
-* Zeigen Sie auf Komponenten und Teile oder machen Sie Vorschläge zu verschiedenen Dingen, die ein Schüler ausprobieren könnte, wenn er feststeckt. Bitten Sie den Schüler, jeweils eine Sache zu ändern und zu beobachten, was passiert.
-* Anerkennen Sie Frustration und würdigen Sie die Bemühungen.
-* Vermeiden Sie es, für die Schüler zu bauen oder zu programmieren, außer wenn sie physische Unterstützung benötigen.
+* Denken Sie darüber nach, was Ihnen auffällt, stellen Sie Fragen und äußern Sie Ihre Beobachtungen.
+* Verwenden Sie Formulierungen wie „Mir fällt auf …“ und „Ich frage mich …“
+* Bringen Sie Studierende, die Schwierigkeiten haben, mit denen zusammen, die bereits Lösungen gefunden haben.
+* Zeigen Sie auf Bauteile und Komponenten oder machen Sie Vorschläge, was man ausprobieren könnte, wenn ein Student oder eine Studentin nicht weiterkommt. Bitten Sie die Person, jeweils eine Sache zu ändern und zu beobachten, was passiert.
+* Erkennen Sie Frustration an und würdigen Sie die Anstrengung.
+* Vermeiden Sie es, für die Studierenden zu bauen oder zu programmieren, außer wenn sie körperliche Unterstützung benötigen.
 
-## Beispielhafte Moderationssprache:
+## Beispiele für Moderationsformulierungen:
 
-* „Frage zwei andere, bevor du mich fragst.“
-* „Versuche es noch zwei Minuten lang…“
-* „Lass uns eine Pause davon machen. Vielleicht könntest du anderen Schülern mit ihren elektrischen Verbindungen helfen, da du das schon herausgefunden hast?“
-* „Ich frage mich, ob ein anderer Schüler das gleiche Problem hatte. Lass uns nachsehen!“
-* „Du hast dich wirklich engagiert und es herausgefunden! Könnte ich andere zu dir schicken, damit du ihnen dabei hilfst?“
-* „Das ist seltsam, das ergibt für mich auch keinen Sinn. Vielleicht könnten wir einen anderen Schüler fragen, oder wenn du es herausfindest, könntest du es der Klasse erklären?“
+* „Frag erst zwei andere, bevor du mich fragst.“
+* „Versuch es noch zwei Minuten lang …“
+* „Lass uns eine Pause davon machen. Vielleicht kannst du anderen Studierenden bei ihren elektrischen Verbindungen helfen, da du das schon herausgefunden hast?“
+* „Ich frage mich, ob ein anderer Student dasselbe Problem hatte. Lass uns nachsehen!"
+* „Du hast dich wirklich reingehängt und es herausgefunden! Kann ich andere zu dir schicken, wenn sie dabei Hilfe brauchen?“
+* „Das ist seltsam, für mich ergibt es auch keinen Sinn. Vielleicht könnten wir eine andere Person fragen. Oder wenn du es herausfindest, könntest du es mit der Klasse teilen?“
 
-## Referenzen
+## Literaturverzeichnis
 
-[1] [Eine empirische Studie zur Effektivität des Unterrichts im College English Reading im Flipped Classroom Paradigma (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Zugriff am 21.04.21.
+[1] [Eine empirische Studie zur Wirksamkeit des Englisch-Leseunterrichts an Hochschulen im Unterrichtsmodell des umgedrehten Klassenzimmers (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Abgerufen am 4/21/21.
 
-[2] [Flipped Classroom angepasst an das ARCS-Modell der Motivation und angewendet auf einen Physikkurs (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Zugriff am 21.04.21.
+[2] [Umgedrehtes Klassenzimmer, angepasst an das ARCS-Motivationsmodell und angewendet auf einen Physikkurs (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Abgerufen am 4/21/21.
 
-[3] [Wie Flipped Classroom die STEM-Bildung fördert: Eine Fallstudie des FPD-Modells | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Zugriff am 21.04.21.
+[3] [Wie fördert das umgedrehte Klassenzimmer die MINT-Bildung? Eine Fallstudie zum FPD-Modell | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Abgerufen am 4/21/21
 
-[4] [Eine Einführung in Flipped Learning | Lesley University](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Zugriff am 21.04.21.
+[4] [Eine Einführung in das umgedrehte Lernen | Lesley University](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Abgerufen am 4/21/21.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

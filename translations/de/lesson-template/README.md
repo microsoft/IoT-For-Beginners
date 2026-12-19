@@ -1,54 +1,58 @@
-# [Lektionsthema]
+# [Lesson Topic]
 
-![Video hier einbetten](../../../lesson-template/video-url)
+![Hier ein Video einbetten](../../../lesson-template/video-url)
 
-## [Quiz vor der Vorlesung](../../../lesson-template/quiz-url)
+## [Quiz vor dem Unterricht](../../../lesson-template/quiz-url)
 
-[Beschreibung dessen, was wir lernen werden]
+[Describe what we will learn]
 
 ### Einführung
 
-Beschreibung der Inhalte, die behandelt werden
+Beschreiben Sie, was behandelt wird
 
-> Notizen
+> Hinweise
 
 ### Voraussetzungen
 
-Welche Schritte sollten vor dieser Lektion abgeschlossen sein?
+Welche Schritte sollten vor dieser Lektion behandelt worden sein?
 
 ### Vorbereitung
 
-Vorbereitende Schritte, um mit dieser Lektion zu beginnen
+Vorbereitende Schritte zum Start dieser Lektion
 
 ---
 
-[Inhalt blockweise durchgehen]
+[Step through content in blocks]
 
-## [Thema 1]
+## [Topic 1]
 
 ### Aufgabe:
 
-Arbeitet gemeinsam daran, euren Code schrittweise zu verbessern, um das Projekt mit gemeinsamem Code aufzubauen:
+Arbeitet gemeinsam daran, eure Codebasis schrittweise zu erweitern, um das Projekt mit gemeinsamem Code zu erstellen:
 
 ```html
 code blocks
 ```
 
-✅ Wissensüberprüfung - nutzt diesen Moment, um das Wissen der Studierenden mit offenen Fragen zu erweitern
+✅ Wissensüberprüfung – nutzt diesen Moment, um das Wissen der Lernenden mit offenen Fragen zu erweitern
 
-## [Thema 2]
+## [Topic 2]
 
-## [Thema 3]
+## [Topic 3]
 
-🚀 Herausforderung: Fügt eine Aufgabe hinzu, an der die Studierenden im Unterricht gemeinsam arbeiten können, um das Projekt zu verbessern
+🚀 Herausforderung: Ergänzt eine Herausforderung, an der die Lernenden im Unterricht gemeinsam arbeiten können, um das Projekt zu verbessern
 
-Optional: Füge einen Screenshot der Benutzeroberfläche der abgeschlossenen Lektion hinzu, falls passend
+Optional: Fügt gegebenenfalls einen Screenshot der Benutzeroberfläche der abgeschlossenen Lektion hinzu
 
-## [Quiz nach der Vorlesung](../../../lesson-template/quiz-url)
+## [Quiz nach dem Unterricht](../../../lesson-template/quiz-url)
 
-## Rückblick & Selbststudium
+## Wiederholung & Selbststudium
 
-**Abgabe fällig [MM/JJ]**: [Aufgabenname](assignment.md)
+**Abgabe fällig [MM/YY]**: [Aufgabenname](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,7 +4,7 @@
   - [3](../1-getting-started/lessons/3-sensors-and-actuators/README.md)
   - [4](../1-getting-started/lessons/4-connect-internet/README.md)
   
-- Ферма
+- Сельское хозяйство
   - [5](../2-farm/lessons/1-predict-plant-growth/README.md)
   - [6](../2-farm/lessons/2-detect-soil-moisture/README.md)
   - [7](../2-farm/lessons/3-automated-plant-watering/README.md)
@@ -12,6 +12,7 @@
   - [9](../2-farm/lessons/5-migrate-application-to-the-cloud/README.md)
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
+
 - Транспорт
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
@@ -23,6 +24,7 @@
   - [16](../4-manufacturing/lessons/2-check-fruit-from-device/README.md)
   - [17](../4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)
   - [18](../4-manufacturing/lessons/4-trigger-fruit-detector/README.md)
+
   
 - Розничная торговля
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
@@ -36,5 +38,7 @@
 
 ---
 
-**Отказ от ответственности**:  
-Этот документ был переведен с использованием сервиса автоматического перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия обеспечить точность, автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется профессиональный перевод человеком. Мы не несем ответственности за любые недоразумения или неправильные интерпретации, возникшие в результате использования данного перевода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

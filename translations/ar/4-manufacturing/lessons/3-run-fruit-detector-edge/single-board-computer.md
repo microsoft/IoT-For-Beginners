@@ -1,28 +1,28 @@
-# تصنيف صورة باستخدام مصنف صور يعتمد على IoT Edge - أجهزة IoT الافتراضية و Raspberry Pi
+# صنّف صورة باستخدام مصنّف صور قائم على IoT Edge - عتاد إنترنت الأشياء الافتراضي وRaspberry Pi
 
-في هذا الجزء من الدرس، ستستخدم مصنف الصور الذي يعمل على جهاز IoT Edge.
+في هذا الجزء من الدرس، ستستخدم مصنّف الصور الذي يعمل على جهاز IoT Edge.
 
-## استخدام مصنف IoT Edge
+## استخدام مصنّف IoT Edge
 
-يمكن إعادة توجيه جهاز IoT لاستخدام مصنف الصور الخاص بـ IoT Edge. عنوان URL لمصنف الصور هو `http://<IP address or name>/image`، مع استبدال `<IP address or name>` بعنوان IP أو اسم المضيف الخاص بالحاسوب الذي يعمل عليه IoT Edge.
+يمكن إعادة توجيه جهاز إنترنت الأشياء لاستخدام مصنّف صور IoT Edge. عنوان URL لمصنّف الصور هو `http://<IP address or name>/image`، مع استبدال `<IP address or name>` بعنوان IP أو اسم المضيف للكمبيوتر الذي يشغّل IoT Edge.
 
-مكتبة Python الخاصة بـ Custom Vision تعمل فقط مع النماذج المستضافة على السحابة، وليس النماذج المستضافة على IoT Edge. هذا يعني أنك ستحتاج إلى استخدام REST API لاستدعاء المصنف.
+لا تعمل مكتبة Python الخاصة بـ Custom Vision إلا مع النماذج المستضافة سحابيًا، وليس النماذج المستضافة على IoT Edge. وهذا يعني أنك ستحتاج إلى استخدام REST API لاستدعاء المصنّف.
 
-### المهمة - استخدام مصنف IoT Edge
+### المهمة - استخدام مصنّف IoT Edge
 
-1. افتح مشروع `fruit-quality-detector` في VS Code إذا لم يكن مفتوحًا بالفعل. إذا كنت تستخدم جهاز IoT افتراضي، فتأكد من تفعيل البيئة الافتراضية.
+1. افتح `fruit-quality-detector` في VS Code إذا لم يكن مفتوحًا بالفعل. إذا كنت تستخدم جهاز إنترنت أشياء افتراضيًا، فتأكد من تفعيل البيئة الافتراضية.
 
-1. افتح ملف `app.py`، وقم بإزالة عبارات الاستيراد من `azure.cognitiveservices.vision.customvision.prediction` و `msrest.authentication`.
+1. افتح `app.py` وأزل عبارات الاستيراد من الملف `azure.cognitiveservices.vision.customvision.prediction` و `msrest.authentication`.
 
-1. أضف الاستيراد التالي في أعلى الملف:
+1. أضف عبارة الاستيراد التالية في أعلى الملف:
 
     ```python
     import requests
     ```
 
-1. احذف كل الكود بعد حفظ الصورة في ملف، من `image_file.write(image.read())` إلى نهاية الملف.
+1. احذف كل التعليمات البرمجية بعد حفظ الصورة في ملف، بدءًا من `image_file.write(image.read())` وحتى نهاية الملف.
 
-1. أضف الكود التالي إلى نهاية الملف:
+1. أضف التعليمات البرمجية التالية إلى نهاية الملف:
 
     ```python
     prediction_url = '<URL>'
@@ -37,11 +37,11 @@
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    استبدل `<URL>` بعنوان URL الخاص بالمصنف.
+    استبدل `<URL>` بعنوان URL الخاص بالمصنّف.
 
-    يقوم هذا الكود بإجراء طلب REST POST إلى المصنف، ويرسل الصورة كجسم الطلب. النتائج تعود بصيغة JSON، ويتم فك تشفيرها لعرض الاحتمالات.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. قم بتشغيل الكود الخاص بك، مع توجيه الكاميرا نحو بعض الفواكه، أو مجموعة صور مناسبة، أو فواكه مرئية على كاميرا الويب إذا كنت تستخدم أجهزة IoT افتراضية. سترى النتائج في وحدة التحكم:
+1. شغّل التعليمات البرمجية، مع توجيه الكاميرا نحو بعض الفاكهة، أو مجموعة صور مناسبة، أو فاكهة ظاهرة في كاميرا الويب إذا كنت تستخدم عتاد إنترنت الأشياء الافتراضي. سترى الناتج في وحدة التحكم:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@
     unripe: 43.16%
     ```
 
-> 💁 يمكنك العثور على هذا الكود في مجلد [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) أو [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device).
+> 💁 يمكنك العثور على هذه التعليمات البرمجية في المجلد [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) أو [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) .
 
-😀 لقد نجح برنامج مصنف جودة الفواكه الخاص بك!
+😀 نجح برنامج تصنيف جودة الفاكهة لديك!
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

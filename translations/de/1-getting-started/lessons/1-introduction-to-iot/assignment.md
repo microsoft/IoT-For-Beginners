@@ -1,16 +1,20 @@
-# Untersuche ein IoT-Projekt
+# Ein IoT-Projekt untersuchen
 
 ## Anweisungen
 
-Weltweit werden viele große und kleine IoT-Projekte umgesetzt, von Smart Farms bis hin zu Smart Cities, im Bereich der Gesundheitsüberwachung, des Transports und für die Nutzung öffentlicher Räume.
+Weltweit werden zahlreiche IoT-Projekte unterschiedlicher Größe umgesetzt – von intelligenten Bauernhöfen bis hin zu Smart Cities, in der Gesundheitsüberwachung, im Transportwesen und bei der Nutzung öffentlicher Räume.
 
-Recherchiere im Internet nach Details zu einem Projekt, das dich interessiert, idealerweise eines in deiner Nähe. Erkläre die Vorteile und Nachteile des Projekts, wie z. B. welche Vorteile es bringt, welche Probleme es verursacht und wie der Datenschutz berücksichtigt wird.
+Suche im Internet nach Informationen zu einem Projekt, das dich interessiert, idealerweise zu einem in deiner Nähe. Erkläre die Vor- und Nachteile des Projekts, zum Beispiel welchen Nutzen es bietet, welche Probleme es verursacht und wie der Datenschutz berücksichtigt wird.
 
 ## Bewertungskriterien
 
-| Kriterien | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Erkläre die Vorteile und Nachteile | Gab eine klare Erklärung der Vorteile und Nachteile des Projekts | Gab eine kurze Erklärung der Vorteile und Nachteile | Erklärte weder die Vorteile noch die Nachteile |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Vor- und Nachteile erklären | Die Vor- und Nachteile des Projekts klar erklärt | Die Vor- und Nachteile kurz erklärt | Weder die Vorteile noch die Nachteile erklärt |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

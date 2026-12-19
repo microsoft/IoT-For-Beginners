@@ -1,83 +1,83 @@
-# Ein Bild aufnehmen - Raspberry Pi
+# Bild aufnehmen – Raspberry Pi
 
-In diesem Teil der Lektion fügen Sie Ihrem Raspberry Pi einen Kamerasensor hinzu und lesen Bilder davon aus.
+In diesem Teil der Lektion fügst du deinem Raspberry Pi einen Kamerasensor hinzu und liest Bilder von ihm aus.
 
 ## Hardware
 
 Der Raspberry Pi benötigt eine Kamera.
 
-Die Kamera, die Sie verwenden werden, ist ein [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). Diese Kamera wurde speziell für den Raspberry Pi entwickelt und wird über einen dedizierten Anschluss am Pi verbunden.
+Die Kamera, die du verwenden wirst, ist ein [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). Diese Kamera wurde für den Raspberry Pi entwickelt und wird über einen speziellen Anschluss am Pi verbunden.
 
-> 💁 Diese Kamera verwendet das [Camera Serial Interface, ein Protokoll der Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), bekannt als MIPI-CSI. Dies ist ein spezielles Protokoll zur Übertragung von Bildern.
+> 💁 Diese Kamera verwendet die [Camera Serial Interface, ein Protokoll der Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), bekannt als MIPI-CSI. Dies ist ein spezielles Protokoll zum Übertragen von Bildern
 
 ## Kamera anschließen
 
 Die Kamera kann mit einem Flachbandkabel an den Raspberry Pi angeschlossen werden.
 
-### Aufgabe - Kamera anschließen
+### Aufgabe – Kamera anschließen
 
-![Eine Raspberry Pi Kamera](../../../../../translated_images/de/pi-camera-module.4278753c31bd6e75.webp)
+![Eine Raspberry Pi-Kamera](../../../../../translated_images/de/pi-camera-module.4278753c31bd6e75.webp)
 
-1. Schalten Sie den Pi aus.
+1. Schalte den Pi aus.
 
-1. Verbinden Sie das Flachbandkabel, das mit der Kamera geliefert wird, mit der Kamera. Ziehen Sie dazu vorsichtig an dem schwarzen Plastikclip im Halter, sodass er sich ein wenig löst. Schieben Sie dann das Kabel in die Buchse, wobei die blaue Seite vom Objektiv weg zeigt und die Metallkontakte zum Objektiv hin zeigen. Sobald das Kabel vollständig eingesteckt ist, drücken Sie den schwarzen Plastikclip wieder zurück.
+1. Verbinde das mit der Kamera gelieferte Flachbandkabel mit der Kamera. Ziehe dazu vorsichtig an der schwarzen Kunststofflasche in der Halterung, sodass sie ein wenig herauskommt, und schiebe dann das Kabel in die Buchse. Dabei muss die blaue Seite vom Objektiv weg und die Metallkontaktstreifen zum Objektiv zeigen. Sobald das Kabel vollständig eingeschoben ist, drücke die schwarze Kunststofflasche wieder hinein.
 
-    Eine Animation, die zeigt, wie man den Clip öffnet und das Kabel einsteckt, finden Sie in der [Raspberry Pi Dokumentation zum Einstieg mit dem Kameramodul](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
+    Eine Animation, die zeigt, wie man die Lasche öffnet und das Kabel einsetzt, findest du in der [Raspberry Pi Getting Started with the Camera module-Dokumentation](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![Das Flachbandkabel in das Kameramodul eingesteckt](../../../../../translated_images/de/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![Das in das Kameramodul eingesteckte Flachbandkabel](../../../../../translated_images/de/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Entfernen Sie das Grove Base Hat vom Pi.
+1. Entferne den Grove Base Hat vom Pi.
 
-1. Führen Sie das Flachbandkabel durch den Kameraschlitz im Grove Base Hat. Achten Sie darauf, dass die blaue Seite des Kabels zu den analogen Ports mit der Beschriftung **A0**, **A1** usw. zeigt.
+1. Führe das Flachbandkabel durch den Kameraanschluss im Grove Base Hat. Achte darauf, dass die blaue Seite des Kabels zu den analogen Anschlüssen zeigt, die mit **A0**, **A1** usw.
 
-    ![Das Flachbandkabel durch das Grove Base Hat geführt](../../../../../translated_images/de/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Das Flachbandkabel wird durch den Grove Base Hat geführt](../../../../../translated_images/de/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. Stecken Sie das Flachbandkabel in den Kameraanschluss am Pi. Ziehen Sie erneut den schwarzen Plastikclip hoch, stecken Sie das Kabel ein und drücken Sie den Clip wieder zurück. Die blaue Seite des Kabels sollte zu den USB- und Ethernet-Anschlüssen zeigen.
+1. Stecke das Flachbandkabel in den Kameraanschluss am Pi. Ziehe erneut die schwarze Kunststofflasche hoch, stecke das Kabel ein und drücke die Lasche dann wieder hinein. Die blaue Seite des Kabels sollte zu den USB- und Ethernet-Anschlüssen zeigen.
 
-    ![Das Flachbandkabel am Kameraanschluss des Pi angeschlossen](../../../../../translated_images/de/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![Das Flachbandkabel ist mit dem Kameraanschluss am Pi verbunden](../../../../../translated_images/de/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Setzen Sie das Grove Base Hat wieder ein.
+1. Bringe den Grove Base Hat wieder an.
 
 ## Kamera programmieren
 
-Der Raspberry Pi kann jetzt programmiert werden, um die Kamera mit der [PiCamera](https://pypi.org/project/picamera/) Python-Bibliothek zu verwenden.
+Der Raspberry Pi kann nun mithilfe der [PiCamera](https://pypi.org/project/picamera/) Python-Bibliothek programmiert werden, um die Kamera zu verwenden.
 
-### Aufgabe - Legacy-Kameramodus aktivieren
+### Aufgabe – Legacy-Kameramodus aktivieren
 
-Leider hat sich mit der Veröffentlichung von Raspberry Pi OS Bullseye die Kamerasoftware geändert, die mit dem Betriebssystem geliefert wird. Dadurch funktioniert PiCamera standardmäßig nicht mehr. Es gibt eine Ersatzbibliothek namens PiCamera2, die sich jedoch noch in der Entwicklung befindet und derzeit nicht einsatzbereit ist.
+Leider hat sich mit der Veröffentlichung von Raspberry Pi OS Bullseye die mit dem Betriebssystem gelieferte Kamerasoftware geändert. Daher funktioniert PiCamera standardmäßig nicht mehr. Ein Ersatz namens PiCamera2 ist in Arbeit, kann aber noch nicht verwendet werden.
 
-Für den Moment können Sie Ihren Pi in den Legacy-Kameramodus versetzen, um PiCamera zu verwenden. Der Kameraanschluss ist standardmäßig deaktiviert, aber durch das Aktivieren der Legacy-Kamerasoftware wird der Anschluss automatisch aktiviert.
+Vorerst kannst du deinen Pi in den Legacy-Kameramodus versetzen, damit PiCamera funktioniert. Außerdem ist der Kameraanschluss standardmäßig deaktiviert, aber durch Einschalten der Legacy-Kamerasoftware wird der Anschluss automatisch aktiviert.
 
-1. Schalten Sie den Pi ein und warten Sie, bis er hochgefahren ist.
+1. Schalte den Pi ein und warte, bis er gestartet ist.
 
-1. Starten Sie VS Code, entweder direkt auf dem Pi oder über die Remote SSH-Erweiterung.
+1. Starte VS Code direkt auf dem Pi oder stelle über die Erweiterung Remote SSH eine Verbindung her.
 
-1. Führen Sie die folgenden Befehle in Ihrem Terminal aus:
+1. Führe die folgenden Befehle im Terminal aus:
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    Dies aktiviert eine Einstellung, um die Legacy-Kamerasoftware zu aktivieren, und startet den Pi neu, damit die Einstellung wirksam wird.
+    Dadurch wird eine Einstellung umgeschaltet, um die Legacy-Kamerasoftware zu aktivieren. Anschließend wird der Pi neu gestartet, damit die Einstellung wirksam wird.
 
-1. Warten Sie, bis der Pi neu gestartet ist, und starten Sie dann VS Code erneut.
+1. Warte, bis der Pi neu gestartet ist, und starte VS Code dann erneut.
 
-### Aufgabe - Kamera programmieren
+### Aufgabe – Kamera programmieren
 
-Programmieren Sie das Gerät.
+Programmiere das Gerät.
 
-1. Erstellen Sie im Terminal einen neuen Ordner im Home-Verzeichnis des Benutzers `pi` mit dem Namen `fruit-quality-detector`. Erstellen Sie in diesem Ordner eine Datei namens `app.py`.
+1. Erstelle im Terminal einen neuen Ordner im `pi` Benutzerverzeichnis mit dem Namen `fruit-quality-detector`. Erstelle in diesem Ordner eine Datei mit dem Namen `app.py`.
 
-1. Öffnen Sie diesen Ordner in VS Code.
+1. Öffne diesen Ordner in VS Code.
 
-1. Um mit der Kamera zu interagieren, können Sie die PiCamera Python-Bibliothek verwenden. Installieren Sie das Pip-Paket dafür mit folgendem Befehl:
+1. Für die Kommunikation mit der Kamera kannst du die Python-Bibliothek PiCamera verwenden. Installiere das Pip-Paket dafür mit folgendem Befehl:
 
     ```sh
     pip3 install picamera
     ```
 
-1. Fügen Sie den folgenden Code in Ihre Datei `app.py` ein:
+1. Füge den folgenden Code zu deiner `app.py` Datei hinzu:
 
     ```python
     import io
@@ -85,9 +85,9 @@ Programmieren Sie das Gerät.
     from picamera import PiCamera
     ```
 
-    Dieser Code importiert einige benötigte Bibliotheken, einschließlich der `PiCamera`-Bibliothek.
+    Dieser Code importiert einige benötigte Bibliotheken, darunter die `PiCamera` Bibliothek.
 
-1. Fügen Sie den folgenden Code darunter ein, um die Kamera zu initialisieren:
+1. Füge darunter den folgenden Code hinzu, um die Kamera zu initialisieren:
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Programmieren Sie das Gerät.
     time.sleep(2)
     ```
 
-    Dieser Code erstellt ein PiCamera-Objekt und setzt die Auflösung auf 640x480. Obwohl höhere Auflösungen unterstützt werden (bis zu 3280x2464), arbeitet der Bildklassifikator mit viel kleineren Bildern (227x227), sodass es nicht notwendig ist, größere Bilder aufzunehmen und zu senden.
+    Dieser Code erstellt ein PiCamera-Objekt und legt die Auflösung auf 640x480 fest. Obwohl höhere Auflösungen unterstützt werden (bis zu 3280x2464), arbeitet der Bildklassifikator mit viel kleineren Bildern (227x227) , daher müssen keine größeren Bilder aufgenommen und gesendet werden.
 
-    Die Zeile `camera.rotation = 0` legt die Rotation des Bildes fest. Das Flachbandkabel kommt unten in die Kamera, aber wenn Ihre Kamera gedreht wurde, um besser auf das Objekt zu zeigen, das Sie klassifizieren möchten, können Sie diese Zeile auf die Anzahl der Rotationsgrade ändern.
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![Die Kamera hängt über einer Getränkedose](../../../../../translated_images/de/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/de/pi-camera-upside-down.5376961ba3145988.webp)
 
-    Wenn Sie beispielsweise das Flachbandkabel über etwas hängen lassen, sodass es oben an der Kamera ist, setzen Sie die Rotation auf 180:
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    Die Kamera benötigt einige Sekunden, um zu starten, daher die Zeile `time.sleep(2)`.
+    Die Kamera benötigt einige Sekunden zum Starten, daher der Aufruf `time.sleep(2)`
 
-1. Fügen Sie den folgenden Code darunter ein, um das Bild als Binärdaten zu erfassen:
+1. Füge darunter den folgenden Code hinzu, um das Bild als Binärdaten aufzunehmen:
 
     ```python
     image = io.BytesIO()
@@ -119,26 +119,30 @@ Programmieren Sie das Gerät.
     image.seek(0)
     ```
 
-    Dieser Code erstellt ein `BytesIO`-Objekt, um Binärdaten zu speichern. Das Bild wird von der Kamera als JPEG-Datei gelesen und in diesem Objekt gespeichert. Dieses Objekt hat einen Positionsindikator, um zu wissen, wo es sich in den Daten befindet, damit später weitere Daten hinzugefügt werden können. Die Zeile `image.seek(0)` setzt diese Position zurück auf den Anfang, damit alle Daten später gelesen werden können.
+    Dieser Code erstellt ein `BytesIO` -Objekt zum Speichern von Binärdaten. Das Bild wird von der Kamera als JPEG-Datei gelesen und in diesem Objekt gespeichert. Dieses Objekt verfügt über einen Positionsanzeiger, der angibt, an welcher Stelle der Daten es sich befindet, sodass bei Bedarf weitere Daten angehängt werden können. Daher setzt die `image.seek(0)` -Zeile diese Position zurück an den Anfang, damit später alle Daten gelesen werden können.
 
-1. Fügen Sie darunter den folgenden Code ein, um das Bild in einer Datei zu speichern:
+1. Füge darunter den folgenden Code hinzu, um das Bild in einer Datei zu speichern:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Dieser Code öffnet eine Datei namens `image.jpg` zum Schreiben, liest alle Daten aus dem `BytesIO`-Objekt und schreibt diese in die Datei.
+    Dieser Code öffnet eine Datei namens `image.jpg` zum Schreiben und liest dann alle Daten aus dem `BytesIO` -Objekt und schreibt sie in die Datei.
 
-    > 💁 Sie können das Bild direkt in einer Datei speichern, anstatt ein `BytesIO`-Objekt zu verwenden, indem Sie den Dateinamen an den `camera.capture`-Aufruf übergeben. Der Grund für die Verwendung des `BytesIO`-Objekts ist, dass Sie später in dieser Lektion das Bild an Ihren Bildklassifikator senden können.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Richten Sie die Kamera auf etwas und führen Sie diesen Code aus.
+1. Richte die Kamera auf etwas und führe diesen Code aus.
 
-1. Ein Bild wird aufgenommen und als `image.jpg` im aktuellen Ordner gespeichert. Sie sehen diese Datei im VS Code Explorer. Wählen Sie die Datei aus, um das Bild anzuzeigen. Falls es gedreht werden muss, aktualisieren Sie die Zeile `camera.rotation = 0` entsprechend und machen Sie ein neues Foto.
+1. Ein Bild wird aufgenommen und im aktuellen Ordner als `image.jpg` gespeichert. Diese Datei wird im VS Code-Explorer angezeigt. Wähle die Datei aus, um das Bild anzusehen. Falls es gedreht werden muss, passe die `camera.rotation = 0` -Zeile entsprechend an und nimm ein weiteres Bild auf.
 
-> 💁 Sie finden diesen Code im Ordner [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi).
+> 💁 Diesen Code findest du im Ordner [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) -Ordner.
 
-😀 Ihr Kameraprogramm war ein Erfolg!
+😀 Dein Kameraprogramm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

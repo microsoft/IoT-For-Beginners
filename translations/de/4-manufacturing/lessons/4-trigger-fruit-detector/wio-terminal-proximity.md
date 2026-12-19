@@ -1,51 +1,51 @@
-# Nähe erkennen - Wio Terminal
+# Nähe erkennen – Wio Terminal
 
-In diesem Teil der Lektion fügen Sie Ihrem Wio Terminal einen Näherungssensor hinzu und lesen die Entfernung davon ab.
+In diesem Teil der Lektion fügst du deinem Wio Terminal einen Näherungssensor hinzu und liest damit Entfernungen aus.
 
 ## Hardware
 
 Das Wio Terminal benötigt einen Näherungssensor.
 
-Der Sensor, den Sie verwenden werden, ist ein [Grove Time of Flight Distanzsensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Dieser Sensor verwendet ein Laser-Entfernungsmessmodul, um Distanzen zu erkennen. Der Sensor hat einen Messbereich von 10 mm bis 2000 mm (1 cm - 2 m) und liefert in diesem Bereich recht genaue Werte. Entfernungen über 1000 mm werden als 8109 mm gemeldet.
+Der Sensor, den du verwendest, ist ein [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Dieser Sensor verwendet ein Laser-Entfernungsmodul, um Entfernungen zu messen. Er hat eine Reichweite von 10 mm bis 2000 mm (1 cm bis 2 m)und gibt Werte innerhalb dieser Reichweite ziemlich genau aus. Entfernungen über 1000 mm werden dabei als 8109 mm gemeldet.
 
-Der Laser-Entfernungsmesser befindet sich auf der Rückseite des Sensors, gegenüber der Grove-Buchse.
+Der Laser-Entfernungsmesser befindet sich auf der Rückseite des Sensors, also auf der dem Grove-Anschluss gegenüberliegenden Seite.
 
-Dies ist ein I²C-Sensor.
+Dies ist ein I<sup>2</sup>C-Sensor.
 
-### Den Time of Flight Sensor anschließen
+### Den Time-of-Flight-Sensor anschließen
 
-Der Grove Time of Flight Sensor kann an das Wio Terminal angeschlossen werden.
+Der Grove-Time-of-Flight-Sensor kann an das Wio Terminal angeschlossen werden.
 
-#### Aufgabe - Den Time of Flight Sensor anschließen
+#### Aufgabe – den Time-of-Flight-Sensor anschließen
 
-Schließen Sie den Time of Flight Sensor an.
+Schließe den Time-of-Flight-Sensor an.
 
-![Ein Grove Time of Flight Sensor](../../../../../translated_images/de/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Ein Grove-Time-of-Flight-Sensor](../../../../../translated_images/de/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse des Time of Flight Sensors. Es passt nur in einer Richtung.
+1. Stecke ein Ende eines Grove-Kabels in die Buchse des Time-of-Flight-Sensors. Es lässt sich nur in einer Ausrichtung einstecken.
 
-1. Verbinden Sie, während das Wio Terminal nicht mit Ihrem Computer oder einer anderen Stromquelle verbunden ist, das andere Ende des Grove-Kabels mit der linken Grove-Buchse des Wio Terminals, wenn Sie auf den Bildschirm schauen. Dies ist die Buchse, die sich am nächsten zum Ein-/Ausschalter befindet. Es handelt sich um eine kombinierte digitale und I²C-Buchse.
+1. Trenne das Wio Terminal von deinem Computer oder einer anderen Stromversorgung und verbinde dann das andere Ende des Grove-Kabels mit der linken Grove-Buchse des Wio Terminal, wenn du auf den Bildschirm schaust. Dies ist die Buchse, die sich am nächsten an der Ein-/Aus-Taste befindet. Es handelt sich um eine kombinierte digitale und I<sup>2</sup>C-Buchse.
 
-![Der Grove Time of Flight Sensor, angeschlossen an die linke Buchse](../../../../../translated_images/de/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Der Grove-Time-of-Flight-Sensor ist mit der linken Buchse verbunden](../../../../../translated_images/de/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Sie können das Wio Terminal nun mit Ihrem Computer verbinden.
+1. Jetzt kannst du das Wio Terminal mit deinem Computer verbinden.
 
-## Den Time of Flight Sensor programmieren
+## Den Time-of-Flight-Sensor programmieren
 
-Das Wio Terminal kann jetzt so programmiert werden, dass es den angeschlossenen Time of Flight Sensor verwendet.
+Das Wio Terminal kann jetzt so programmiert werden, dass es den angeschlossenen Time-of-Flight-Sensor verwendet.
 
-### Aufgabe - Den Time of Flight Sensor programmieren
+### Aufgabe – den Time-of-Flight-Sensor programmieren
 
-1. Erstellen Sie ein brandneues Wio Terminal Projekt mit PlatformIO. Nennen Sie dieses Projekt `distance-sensor`. Fügen Sie im `setup`-Abschnitt Code hinzu, um die serielle Schnittstelle zu konfigurieren.
+1. Erstelle mit PlatformIO ein völlig neues Wio-Terminal-Projekt. Nenne dieses Projekt `distance-sensor`. Füge Code in die `setup` Funktion ein, um den seriellen Port zu konfigurieren.
 
-1. Fügen Sie eine Bibliotheksabhängigkeit für die Seeed Grove Time of Flight Distanzsensor-Bibliothek zur `platformio.ini`-Datei des Projekts hinzu:
+1. Füge dem Projekt eine Bibliotheksabhängigkeit für die Seeed-Grove-Bibliothek für den Time-of-Flight-Abstandssensor hinzu. Trage sie in die `platformio.ini` Datei ein:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. Fügen Sie in `main.cpp` unter den bestehenden Include-Direktiven Folgendes hinzu, um eine Instanz der Klasse `Seeed_vl53l0x` zu deklarieren, die mit dem Time of Flight Sensor interagiert:
+1. Füge in `main.cpp`unterhalb der vorhandenen Include-Anweisungen Folgendes hinzu, um eine Instanz der `Seeed_vl53l0x` Klasse zu deklarieren, mit der du mit dem Time-of-Flight-Sensor interagierst:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es den angeschlossenen 
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Fügen Sie Folgendes am Ende der `setup`-Funktion hinzu, um den Sensor zu initialisieren:
+1. Füge am Ende der `setup` Funktion Folgendes hinzu, um den Sensor zu initialisieren:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. Lesen Sie in der `loop`-Funktion einen Wert vom Sensor aus:
+1. Lies in der `loop` Funktion einen Wert vom Sensor aus:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es den angeschlossenen 
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Dieser Code initialisiert eine Datenstruktur, in die die Daten eingelesen werden, und übergibt sie an die Methode `PerformSingleRangingMeasurement`, wo sie mit der Entfernungsangabe gefüllt wird.
+    Dieser Code initialisiert eine Datenstruktur, in die Daten eingelesen werden, und übergibt sie dann an die `PerformSingleRangingMeasurement` Methode, die mit der Entfernungsmessung befüllt wird.
 
-1. Schreiben Sie unterhalb dieses Codes die Entfernungsangabe aus und fügen Sie eine Verzögerung von 1 Sekunde hinzu:
+1. Gib anschließend die Entfernungsmessung aus und warte dann 1 Sekunde:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es den angeschlossenen 
     delay(1000);
     ```
 
-1. Bauen, laden und führen Sie diesen Code aus. Sie können die Entfernungsangaben im seriellen Monitor sehen. Positionieren Sie Objekte in der Nähe des Sensors, und Sie werden die Entfernungsangabe sehen:
+1. Erstelle, lade und starte diesen Code. Mit dem seriellen Monitor kannst du die Entfernungsmessungen anzeigen. Platziere Objekte in der Nähe des Sensors, dann wird die Entfernungsmessung angezeigt:
 
     ```output
     Distance = 29 mm
@@ -90,13 +90,17 @@ Das Wio Terminal kann jetzt so programmiert werden, dass es den angeschlossenen 
     Distance = 151 mm
     ```
 
-    Der Entfernungsmesser befindet sich auf der Rückseite des Sensors. Achten Sie also darauf, die richtige Seite zu verwenden, wenn Sie die Entfernung messen.
+    Der Entfernungsmesser befindet sich auf der Rückseite des Sensors. Achte daher darauf, beim Messen von Entfernungen die richtige Seite zu verwenden.
 
-    ![Der Entfernungsmesser auf der Rückseite des Time of Flight Sensors, der auf eine Banane zeigt](../../../../../translated_images/de/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/de/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Sie finden diesen Code im Ordner [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Diesen Code findest du im Ordner [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) Ordner.
 
-😀 Ihr Programm für den Näherungssensor war ein Erfolg!
+😀 Dein Näherungssensor-Programm funktioniert!!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

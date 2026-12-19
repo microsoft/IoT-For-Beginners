@@ -1,18 +1,22 @@
-# Untersuche andere GPS-Daten
+# Weitere GPS-Daten untersuchen
 
-## Anweisungen
+## Anleitung
 
-Die NMEA-Sätze, die von deinem GPS-Sensor kommen, enthalten neben dem Standort auch andere Daten. Untersuche diese zusätzlichen Daten und nutze sie in deinem IoT-Gerät.
+Die NMEA-Sätze, die von Ihrem GPS-Sensor stammen, enthalten neben Standortdaten auch weitere Daten. Untersuchen Sie diese zusätzlichen Daten und verwenden Sie sie in Ihrem IoT-Gerät.
 
-Zum Beispiel – kannst du das aktuelle Datum und die Uhrzeit abrufen? Wenn du einen Mikrocontroller verwendest, kannst du die Uhr mit GPS-Daten auf die gleiche Weise einstellen, wie du sie im vorherigen Projekt mit NTP-Signalen eingestellt hast? Kannst du die Höhe (deine Höhe über dem Meeresspiegel) oder deine aktuelle Geschwindigkeit ermitteln?
+Zum Beispiel: Können Sie das aktuelle Datum und die Uhrzeit abrufen? Wenn Sie einen Mikrocontroller verwenden, können Sie die Uhr mithilfe von GPS-Daten einstellen, so wie Sie sie im vorherigen Projekt mithilfe von NTP-Signalen eingestellt haben? Können Sie die Höhe abrufen (Ihre Höhe über dem Meeresspiegel), oder Ihre aktuelle Geschwindigkeit?
 
-Wenn du ein virtuelles IoT-Gerät verwendest, kannst du einige dieser Daten abrufen, indem du NMEA-Sätze verwendest, die mit Tools wie [nmeagen.org](https://www.nmeagen.org) generiert wurden.
+Wenn Sie ein virtuelles IoT-Gerät verwenden, können Sie einige dieser Daten abrufen, indem Sie mit Tools generierte NMEA-Sätze senden [nmeagen.org](https://www.nmeagen.org).
 
 ## Bewertungskriterien
 
-| Kriterium | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Mehr GPS-Daten abrufen | Kann zusätzliche GPS-Daten abrufen und nutzen, entweder als Telemetrie oder zur Einrichtung des IoT-Geräts | Kann zusätzliche GPS-Daten abrufen, aber nicht nutzen | Kann keine zusätzlichen GPS-Daten abrufen |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Weitere GPS-Daten abrufen | Kann weitere GPS-Daten abrufen und verwenden, entweder als Telemetrie oder zum Einrichten des IoT-Geräts | Kann weitere GPS-Daten abrufen, sie aber nicht verwenden | Kann keine weiteren GPS-Daten abrufen |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

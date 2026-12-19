@@ -1,32 +1,32 @@
-# التحكم في ضوء الليل عبر الإنترنت - Wio Terminal
+# تحكّم في ضوءك الليلي عبر الإنترنت - Wio Terminal
 
-في هذا الجزء من الدرس، ستقوم بالاشتراك في الأوامر المرسلة من وسيط MQTT إلى جهاز Wio Terminal الخاص بك.
+في هذا الجزء من الدرس، ستشترك في الأوامر المرسلة من وسيط MQTT إلى Wio Terminal.
 
 ## الاشتراك في الأوامر
 
-الخطوة التالية هي الاشتراك في الأوامر المرسلة من وسيط MQTT، والاستجابة لها.
+الخطوة التالية هي الاشتراك في الأوامر المرسلة من وسيط MQTT والاستجابة لها.
 
 ### المهمة
 
-الاشتراك في الأوامر.
+اشترك في الأوامر.
 
-1. افتح مشروع ضوء الليل في VS Code.
+1. افتح مشروع الضوء الليلي في VS Code.
 
-1. أضف الكود التالي إلى أسفل ملف `config.h` لتعريف اسم الموضوع الخاص بالأوامر:
+1. أضف التعليمة البرمجية التالية إلى أسفل `config.h` الملف لتعريف اسم الموضوع الخاص بالأوامر:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` هو الموضوع الذي سيشترك فيه الجهاز لتلقي أوامر تشغيل وإطفاء الـ LED.
+    إنّ `SERVER_COMMAND_TOPIC` هو الموضوع الذي سيشترك فيه الجهاز لتلقّي أوامر LED.
 
-1. أضف السطر التالي إلى نهاية دالة `reconnectMQTTClient` للاشتراك في موضوع الأوامر عند إعادة الاتصال بعميل MQTT:
+1. أضف السطر التالي إلى نهاية `reconnectMQTTClient` الدالة للاشتراك في موضوع الأوامر عند إعادة اتصال عميل MQTT:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. أضف الكود التالي أسفل دالة `reconnectMQTTClient`.
+1. أضف التعليمة البرمجية التالية أسفل `reconnectMQTTClient` الدالة.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@
     }
     ```
 
-    هذه الدالة ستكون رد النداء (callback) الذي سيستدعيه عميل MQTT عند استلام رسالة من الخادم.
+    ستكون هذه الدالة هي دالة رد الاتصال التي سيستدعيها عميل MQTT عند تلقّيه رسالة من الخادم.
 
-    يتم استلام الرسالة كمصفوفة من أعداد صحيحة غير موقعة مكونة من 8 بت، لذا يجب تحويلها إلى مصفوفة أحرف ليتم التعامل معها كنص.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    تحتوي الرسالة على مستند JSON، ويتم فك تشفيره باستخدام مكتبة ArduinoJson. يتم قراءة خاصية `led_on` من مستند JSON، وبناءً على قيمتها يتم تشغيل أو إطفاء الـ LED.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. أضف الكود التالي إلى دالة `createMQTTClient`:
+1. أضف التعليمة البرمجية التالية إلى `createMQTTClient` الدالة:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    هذا الكود يحدد `clientCallback` كدالة رد النداء التي سيتم استدعاؤها عند استلام رسالة من وسيط MQTT.
+    يضبط هذا الرمز `clientCallback` بوصفها دالة رد الاتصال التي تُستدعى عند تلقّي رسالة من وسيط MQTT.
 
-    > 💁 يتم استدعاء معالج `clientCallback` لجميع المواضيع التي تم الاشتراك فيها. إذا قمت لاحقًا بكتابة كود يستمع إلى مواضيع متعددة، يمكنك الحصول على الموضوع الذي أُرسلت الرسالة إليه من خلال معامل `topic` الذي يتم تمريره إلى دالة رد النداء.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. قم برفع الكود إلى جهاز Wio Terminal الخاص بك، واستخدم Serial Monitor لرؤية مستويات الضوء التي يتم إرسالها إلى وسيط MQTT.
+1. حمّل التعليمة البرمجية إلى Wio Terminal، واستخدم Serial Monitor لمشاهدة مستويات الضوء المرسلة إلى وسيط MQTT.
 
-1. قم بضبط مستويات الضوء التي يتم اكتشافها بواسطة جهازك الفعلي أو الافتراضي. سترى الرسائل التي يتم استلامها والأوامر التي يتم إرسالها في الطرفية. ستلاحظ أيضًا تشغيل وإطفاء الـ LED بناءً على مستوى الضوء.
+1. غيّر مستويات الضوء التي يرصدها جهازك الفعلي أو الافتراضي. سترى الرسائل وهي تُستقبل والأوامر وهي تُرسل في الطرفية. وسترى أيضًا ضوء LED يضيء وينطفئ تبعًا لمستوى الضوء.
 
-> 💁 يمكنك العثور على هذا الكود في مجلد [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 يمكنك العثور على هذه التعليمة البرمجية في المجلد [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) المجلد.
 
-😀 لقد قمت ببرمجة جهازك بنجاح للاستجابة للأوامر المرسلة من وسيط MQTT.
+😀 لقد برمجت جهازك بنجاح للاستجابة للأوامر الواردة من وسيط MQTT.
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,20 @@
 # تصنيف صورة - Wio Terminal
 
-في هذا الجزء من الدرس، ستقوم بإرسال الصورة التي التقطتها الكاميرا إلى خدمة Custom Vision لتصنيفها.
+في هذا الجزء من الدرس، سترسل الصورة التي التقطتها الكاميرا إلى خدمة Custom Vision لتصنيفها.
 
 ## تصنيف صورة
 
-تحتوي خدمة Custom Vision على واجهة برمجة تطبيقات REST يمكنك استدعاؤها من Wio Terminal لتصنيف الصور. يتم الوصول إلى واجهة برمجة التطبيقات هذه عبر اتصال HTTPS - وهو اتصال HTTP آمن.
+توفّر خدمة Custom Vision واجهة REST API يمكنك استدعاؤها من Wio Terminal لتصنيف الصور. ويمكن الوصول إلى واجهة REST API هذه عبر اتصال HTTPS، وهو اتصال HTTP آمن.
 
-عند التفاعل مع نقاط نهاية HTTPS، يحتاج كود العميل إلى طلب شهادة المفتاح العام من الخادم الذي يتم الوصول إليه، واستخدامها لتشفير البيانات المرسلة. يقوم متصفح الويب الخاص بك بذلك تلقائيًا، لكن وحدات التحكم الدقيقة لا تفعل ذلك. ستحتاج إلى طلب هذه الشهادة يدويًا واستخدامها لإنشاء اتصال آمن مع واجهة برمجة التطبيقات REST. هذه الشهادات لا تتغير، لذا بمجرد الحصول على شهادة، يمكن تضمينها بشكل ثابت في تطبيقك.
+عند التفاعل مع نقاط نهاية HTTPS، يحتاج رمز العميل إلى طلب شهادة المفتاح العام من الخادم الذي يتصل به، واستخدامها لتشفير حركة البيانات التي يرسلها. ينفّذ متصفح الويب ذلك تلقائيًا، لكن المتحكمات الدقيقة لا تفعل ذلك. ستحتاج إلى طلب هذه الشهادة يدويًا واستخدامها لإنشاء اتصال آمن بواجهة REST API. لا تتغير هذه الشهادات، لذا بعد الحصول على شهادة، يمكنك تضمينها مباشرةً في تطبيقك.
 
-تحتوي هذه الشهادات على مفاتيح عامة، ولا تحتاج إلى أن تكون آمنة. يمكنك استخدامها في كود المصدر الخاص بك ومشاركتها علنًا في أماكن مثل GitHub.
+تحتوي هذه الشهادات على مفاتيح عامة، ولا يلزم الحفاظ على سريتها. يمكنك استخدامها في الشيفرة المصدرية ومشاركتها علنًا في أماكن مثل GitHub.
 
-### المهمة - إعداد عميل SSL
+### مهمة - إعداد عميل SSL
 
-1. افتح مشروع تطبيق `fruit-quality-detector` إذا لم يكن مفتوحًا بالفعل.
+1. افتح مشروع `fruit-quality-detector` التطبيق إذا لم يكن مفتوحًا بالفعل.
 
-1. افتح ملف الرأس `config.h`، وأضف ما يلي:
+1. افتح ملف `config.h` الرأس، وأضف ما يلي:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,15 +54,15 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    هذه هي *شهادة Microsoft Azure DigiCert Global Root G2* - وهي واحدة من الشهادات المستخدمة من قبل العديد من خدمات Azure عالميًا.
+    هذه هي شهادة *Microsoft Azure DigiCert Global Root G2 certificate* - وهي إحدى الشهادات التي تستخدمها العديد من خدمات Azure حول العالم.
 
-    > 💁 لرؤية أن هذه هي الشهادة التي يجب استخدامها، قم بتشغيل الأمر التالي على macOS أو Linux. إذا كنت تستخدم Windows، يمكنك تشغيل هذا الأمر باستخدام [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > سيعرض الإخراج شهادة DigiCert Global Root G2.
+    > سيعرض الناتج شهادة DigiCert Global Root G2.
 
 1. افتح `main.cpp` وأضف توجيه التضمين التالي:
 
@@ -70,38 +70,38 @@
     #include <WiFiClientSecure.h>
     ```
 
-1. أسفل توجيهات التضمين، قم بتعريف مثيل لـ `WifiClientSecure`:
+1. أسفل توجيهات التضمين، صرّح عن مثيل من `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    تحتوي هذه الفئة على كود للتواصل مع نقاط نهاية الويب عبر HTTPS.
+    يحتوي هذا الصنف على شيفرة للتواصل مع نقاط نهاية الويب عبر HTTPS.
 
-1. في طريقة `connectWiFi`، قم بتعيين WiFiClientSecure لاستخدام شهادة DigiCert Global Root G2:
+1. في الدالة `connectWiFi` ، اضبط WiFiClientSecure لاستخدام شهادة DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### المهمة - تصنيف صورة
+### مهمة - تصنيف صورة
 
-1. أضف السطر التالي كإضافة إلى قائمة `lib_deps` في ملف `platformio.ini`:
+1. أضف السطر التالي كسطر إضافي إلى `lib_deps` القائمة في ملف `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    يقوم هذا باستيراد [ArduinoJson](https://arduinojson.org)، وهي مكتبة JSON لـ Arduino، وستُستخدم لفك تشفير استجابة JSON من واجهة برمجة التطبيقات REST.
+    يستورد هذا [ArduinoJson](https://arduinojson.org)، وهي مكتبة JSON لـ Arduino، وستُستخدم لفك ترميز استجابة JSON من واجهة REST API.
 
-1. في `config.h`، أضف ثوابت لعنوان التنبؤ والمفتاح من خدمة Custom Vision:
+1. في `config.h`، أضف ثوابت عنوان URL للتنبؤ والمفتاح من خدمة Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    استبدل `<PREDICTION_URL>` بعنوان التنبؤ من Custom Vision. استبدل `<PREDICTION_KEY>` بمفتاح التنبؤ.
+    استبدل `<PREDICTION_URL>` بعنوان URL للتنبؤ من Custom Vision. واستبدل `<PREDICTION_KEY>` بمفتاح التنبؤ.
 
 1. في `main.cpp`، أضف توجيه تضمين لمكتبة ArduinoJson:
 
@@ -109,7 +109,7 @@
     #include <ArduinoJSON.h>
     ```
 
-1. أضف الوظيفة التالية إلى `main.cpp`، فوق وظيفة `buttonPressed`.
+1. أضف الدالة التالية إلى `main.cpp`، قبل الدالة `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@
     }
     ```
 
-    يبدأ هذا الكود بتعريف `HTTPClient` - وهي فئة تحتوي على طرق للتفاعل مع واجهات برمجة التطبيقات REST. ثم يقوم بتوصيل العميل بعنوان التنبؤ باستخدام مثيل `WiFiClientSecure` الذي تم إعداده باستخدام المفتاح العام لـ Azure.
+    يبدأ هذا الرمز بتعريف مثيل من `HTTPClient` ، وهو صنف يحتوي على دوال للتفاعل مع واجهات REST API. ثم يوصّل العميل بعنوان URL للتنبؤ باستخدام مثيل `WiFiClientSecure` الذي أُعدّ باستخدام المفتاح العام من Azure.
 
-    بمجرد الاتصال، يتم إرسال الرؤوس - وهي معلومات حول الطلب القادم الذي سيتم إجراؤه ضد واجهة برمجة التطبيقات REST. يشير رأس `Content-Type` إلى أن استدعاء واجهة برمجة التطبيقات سيرسل بيانات ثنائية خام، بينما يمرر رأس `Prediction-Key` مفتاح التنبؤ الخاص بـ Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    بعد ذلك، يتم إرسال طلب POST إلى عميل HTTP، مع تحميل مصفوفة بايت. ستحتوي هذه المصفوفة على صورة JPEG التي تم التقاطها من الكاميرا عند استدعاء هذه الوظيفة.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 طلبات POST مخصصة لإرسال البيانات والحصول على استجابة. هناك أنواع أخرى من الطلبات مثل طلبات GET التي تسترجع البيانات. يتم استخدام طلبات GET من قبل متصفح الويب الخاص بك لتحميل صفحات الويب.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    يعيد طلب POST رمز حالة استجابة. هذه القيم محددة جيدًا، حيث يعني 200 **OK** - أن طلب POST كان ناجحًا.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 يمكنك رؤية جميع رموز حالة الاستجابة في [صفحة قائمة رموز حالة HTTP على ويكيبيديا](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    إذا تم إرجاع 200، يتم قراءة النتيجة من عميل HTTP. هذه استجابة نصية من واجهة برمجة التطبيقات REST تحتوي على نتائج التنبؤ كوثيقة JSON. يكون JSON بالتنسيق التالي:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@
     }
     ```
 
-    الجزء المهم هنا هو مصفوفة `predictions`. تحتوي هذه المصفوفة على التنبؤات، مع إدخال واحد لكل علامة يحتوي على اسم العلامة والاحتمالية. الاحتمالات التي يتم إرجاعها هي أرقام عشرية تتراوح من 0-1، حيث 0 تعني احتمال 0% لمطابقة العلامة، و1 تعني احتمال 100%.
+    الجزء المهم هنا هو المصفوفة `predictions` ‎. وهي تحتوي على التنبؤات، مع مدخل واحد لكل وسم يتضمن اسم الوسم واحتمالية مطابقته. الاحتمالات المُعادة أعداد عشرية تتراوح بين 0 و1؛ إذ تعني 0 احتمالًا بنسبة 0% لمطابقة الوسم، وتعني 1 احتمالًا بنسبة 100%.
 
-    > 💁 ستعيد مصنفات الصور النسب المئوية لجميع العلامات التي تم استخدامها. سيكون لكل علامة احتمال أن الصورة تطابق تلك العلامة.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    يتم فك تشفير JSON، ويتم إرسال الاحتمالات لكل علامة إلى شاشة المراقبة التسلسلية.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. في وظيفة `buttonPressed`، استبدل الكود الذي يحفظ على بطاقة SD باستدعاء `classifyImage`، أو أضفه بعد كتابة الصورة، ولكن **قبل** حذف المخزن المؤقت:
+1. في الدالة `buttonPressed` ، استبدل إما الشيفرة التي تحفظ الصورة على بطاقة SD باستدعاء `classifyImage`، أو أضف الاستدعاء بعد كتابة الصورة، ولكن **قبل** حذف المخزن المؤقت:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 إذا استبدلت الكود الذي يحفظ على بطاقة SD، يمكنك تنظيف الكود الخاص بك عن طريق إزالة وظائف `setupSDCard` و`saveToSDCard`.
+    > 💁 إذا استبدلت الشيفرة التي تحفظ الصورة على بطاقة SD، يمكنك تبسيط شيفرتك بحذف الدالتين `setupSDCard` و `saveToSDCard` .
 
-1. قم بتحميل وتشغيل الكود الخاص بك. وجه الكاميرا نحو بعض الفواكه واضغط على الزر C. سترى الإخراج في شاشة المراقبة التسلسلية:
+1. ارفع الشيفرة وشغّلها. وجّه الكاميرا نحو بعض الفاكهة واضغط على الزر C. سترى الناتج في شاشة المراقبة التسلسلية:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@
     unripe: 43.16%
     ```
 
-    ستتمكن من رؤية الصورة التي تم التقاطها، وهذه القيم في علامة التبويب **Predictions** في Custom Vision.
+    ستتمكن من رؤية الصورة التي التُقطت، وهذه القيم في علامة التبويب **التنبؤات** في Custom Vision.
 
-    ![موزة في Custom Vision تم التنبؤ بأنها ناضجة بنسبة 56.8% وغير ناضجة بنسبة 43.1%](../../../../../translated_images/ar/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ar/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 يمكنك العثور على هذا الكود في المجلد [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 يمكنك العثور على هذه الشيفرة في المجلد [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 لقد نجح برنامج تصنيف جودة الفواكه الخاص بك!
+😀 نجح برنامج تصنيف جودة الفاكهة الخاص بك!
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

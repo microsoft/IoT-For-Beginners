@@ -1,14 +1,14 @@
-# Trainiere einen Obstqualitätsdetektor
+# Einen Detektor für die Fruchtqualität trainieren
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-15.843d21afdc6fb2bb.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-15.843d21afdc6fb2bb.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild, um eine größere Version anzuzeigen.
 
 Dieses Video gibt einen Überblick über den Azure Custom Vision-Dienst, der in dieser Lektion behandelt wird.
 
-[![Custom Vision – Machine Learning Made Easy | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – maschinelles Lernen leicht gemacht | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Klicken Sie auf das obige Bild, um das Video anzusehen.
+> 🎥 Klicken Sie auf das Bild oben, um das Video anzusehen
 
 ## Quiz vor der Lektion
 
@@ -16,95 +16,95 @@ Dieses Video gibt einen Überblick über den Azure Custom Vision-Dienst, der in 
 
 ## Einführung
 
-Der jüngste Aufschwung in Künstlicher Intelligenz (KI) und Maschinellem Lernen (ML) bietet heutigen Entwicklern eine Vielzahl von Möglichkeiten. ML-Modelle können trainiert werden, um verschiedene Dinge in Bildern zu erkennen, einschließlich unreifer Früchte. Dies kann in IoT-Geräten genutzt werden, um Produkte entweder während der Ernte oder bei der Verarbeitung in Fabriken oder Lagern zu sortieren.
+Der jüngste Aufstieg der künstlichen Intelligenz (KI) und des maschinellen Lernens (ML) bietet heutigen Entwicklerinnen und Entwicklern eine Vielzahl von Möglichkeiten. ML-Modelle können darauf trainiert werden, verschiedene Dinge in Bildern zu erkennen, darunter unreifes Obst. Dies lässt sich in IoT-Geräten nutzen, um Erzeugnisse entweder während der Ernte oder bei der Verarbeitung in Fabriken oder Lagerhäusern zu sortieren.
 
-In dieser Lektion lernen Sie die Bildklassifikation kennen – die Verwendung von ML-Modellen, um zwischen Bildern verschiedener Objekte zu unterscheiden. Sie lernen, wie Sie einen Bildklassifikator trainieren, um zwischen guten und schlechten Früchten zu unterscheiden, sei es unreif, überreif, beschädigt oder verdorben.
+In dieser Lektion lernen Sie die Bildklassifizierung kennen – dabei werden ML-Modelle verwendet, um Bilder verschiedener Dinge voneinander zu unterscheiden. Sie lernen, einen Bildklassifikator darauf zu trainieren, gutes von schlechtem Obst zu unterscheiden, etwa unreifes oder überreifes, angeschlagenes oder verdorbenes Obst.
 
 In dieser Lektion behandeln wir:
 
-* [Verwendung von KI und ML zur Lebensmittelsortierung](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Bildklassifikation durch Maschinelles Lernen](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Einen Bildklassifikator trainieren](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Ihren Bildklassifikator testen](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Ihren Bildklassifikator neu trainieren](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Lebensmittel mithilfe von KI und ML sortieren](#using-ai-and-ml-to-sort-food)
+* [Bildklassifizierung durch maschinelles Lernen](#image-classification-via-machine-learning)
+* [Einen Bildklassifikator trainieren](#train-an-image-classifier)
+* [Ihren Bildklassifikator testen](#test-your-image-classifier)
+* [Ihren Bildklassifikator erneut trainieren](#retrain-your-image-classifier)
 
-## Verwendung von KI und ML zur Lebensmittelsortierung
+## Lebensmittel mithilfe von KI und ML sortieren
 
-Die weltweite Bevölkerung zu ernähren ist eine Herausforderung, insbesondere zu einem Preis, der für alle erschwinglich ist. Einer der größten Kostenfaktoren ist die Arbeitskraft, weshalb Landwirte zunehmend auf Automatisierung und Werkzeuge wie IoT setzen, um ihre Arbeitskosten zu senken. Die manuelle Ernte ist arbeitsintensiv (und oft körperlich anstrengend) und wird zunehmend durch Maschinen ersetzt, insbesondere in wohlhabenderen Ländern. Trotz der Kosteneinsparungen durch den Einsatz von Maschinen bei der Ernte gibt es einen Nachteil – die Fähigkeit, Lebensmittel während der Ernte zu sortieren.
+Die Weltbevölkerung zu ernähren ist schwierig, besonders zu einem Preis, der Lebensmittel für alle erschwinglich macht. Einer der größten Kostenfaktoren ist die Arbeit, daher setzen Landwirte zunehmend auf Automatisierung und Werkzeuge wie IoT, um ihre Arbeitskosten zu senken. Die Ernte von Hand ist arbeitsintensiv (und oft eine äußerst anstrengende Arbeit), die zunehmend durch Maschinen ersetzt wird, insbesondere in wohlhabenderen Ländern. Die Maschinen senken zwar die Kosten der Ernte, haben aber auch einen Nachteil: Lebensmittel lassen sich während der Ernte nicht so leicht sortieren.
 
-Nicht alle Ernten reifen gleichmäßig. Tomaten beispielsweise können noch grüne Früchte an der Pflanze haben, wenn der Großteil reif ist. Obwohl es Verschwendung ist, diese früh zu ernten, ist es für den Landwirt günstiger und einfacher, alles mit Maschinen zu ernten und die unreifen Produkte später zu entsorgen.
+Nicht alle Feldfrüchte reifen gleichmäßig. Bei Tomaten zum Beispiel können noch einige grüne Früchte am Strauch hängen, wenn die meisten erntereif sind. Es wäre zwar eine Verschwendung, diese frühzeitig zu ernten, aber für den Landwirt ist es günstiger und einfacher, alles mit Maschinen zu ernten und die unreifen Erzeugnisse anschließend auszusortieren.
 
-✅ Schauen Sie sich verschiedene Früchte oder Gemüse an, die entweder in Ihrer Nähe auf Feldern oder in Ihrem Garten wachsen oder in Geschäften erhältlich sind. Sind sie alle gleich reif, oder sehen Sie Unterschiede?
+✅ Sehen Sie sich verschiedene Früchte oder Gemüsesorten an, die in Ihrer Nähe auf Feldern oder in Ihrem Garten wachsen oder in Geschäften angeboten werden. Sind sie alle gleich reif oder sehen Sie Unterschiede?
 
-Der Aufstieg der automatisierten Ernte hat die Sortierung der Produkte von der Ernte in die Fabrik verlagert. Lebensmittel wurden auf langen Förderbändern transportiert, wobei Teams von Menschen die Produkte durchsuchten und alles entfernten, was nicht den Qualitätsstandards entsprach. Die Ernte wurde durch Maschinen günstiger, aber es gab immer noch Kosten für die manuelle Sortierung der Lebensmittel.
+Mit dem Aufkommen der automatisierten Ernte verlagerte sich die Sortierung der Erzeugnisse von der Ernte in die Fabrik. Die Lebensmittel wurden über lange Förderbänder transportiert, während Teams von Menschen die Erzeugnisse durchgingen und alles entfernten, was nicht dem geforderten Qualitätsstandard entsprach. Dank Maschinen war die Ernte zwar günstiger, doch das manuelle Sortieren der Lebensmittel verursachte weiterhin Kosten.
 
-![Wenn eine rote Tomate erkannt wird, setzt sie ihre Reise ungehindert fort. Wenn eine grüne Tomate erkannt wird, wird sie durch einen Hebel in einen Abfallbehälter geschleudert.](../../../../../translated_images/de/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Wird eine rote Tomate erkannt, setzt sie ihren Weg ungehindert fort. Wird eine grüne Tomate erkannt, schleudert ein Hebel sie in einen Abfallbehälter.](../../../../../translated_images/de/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Die nächste Entwicklung war der Einsatz von Maschinen zur Sortierung, entweder in die Erntemaschinen integriert oder in den Verarbeitungsanlagen. Die erste Generation dieser Maschinen verwendete optische Sensoren, um Farben zu erkennen, und steuerte Aktuatoren, um grüne Tomaten mit Hebeln oder Luftstößen in einen Abfallbehälter zu befördern, während rote Tomaten auf einem Netzwerk von Förderbändern weitergeleitet wurden.
+Die nächste Entwicklungsstufe bestand darin, Maschinen zum Sortieren einzusetzen, entweder direkt im Erntegerät oder in den Verarbeitungsanlagen. Die erste Generation dieser Maschinen nutzte optische Sensoren zur Farberkennung und steuerte Aktoren, die grüne Tomaten mithilfe von Hebeln oder Luftstößen in einen Abfallbehälter beförderten. Rote Tomaten konnten so auf einem Netz von Förderbändern weitertransportiert werden.
 
-In diesem Video werden grüne Tomaten erkannt und mit Hebeln in einen Behälter geschleudert, während sie von einem Förderband auf ein anderes fallen.
+In diesem Video werden grüne Tomaten erkannt und mithilfe von Hebeln in einen Behälter geschleudert, während sie von einem Förderband auf ein anderes fallen.
 
-✅ Welche Bedingungen wären in einer Fabrik oder auf einem Feld erforderlich, damit diese optischen Sensoren korrekt funktionieren?
+✅ Welche Bedingungen müssten in einer Fabrik oder auf einem Feld herrschen, damit diese optischen Sensoren richtig funktionieren?
 
-Die neuesten Entwicklungen dieser Sortiermaschinen nutzen KI und ML, indem sie Modelle verwenden, die darauf trainiert sind, gutes von schlechtem Obst zu unterscheiden – nicht nur durch offensichtliche Farbunterschiede wie grüne Tomaten vs. rote, sondern auch durch subtilere Unterschiede im Aussehen, die auf Krankheiten oder Quetschungen hinweisen können.
+Die neuesten Entwicklungen bei diesen Sortiermaschinen nutzen KI und ML. Sie verwenden Modelle, die darauf trainiert wurden, gute von schlechten Erzeugnissen zu unterscheiden – nicht nur anhand offensichtlicher Farbunterschiede wie bei grünen und roten Tomaten, sondern auch anhand subtilerer äußerlicher Unterschiede, die auf Krankheiten oder Druckstellen hinweisen können.
 
-## Bildklassifikation durch Maschinelles Lernen
+## Bildklassifizierung durch maschinelles Lernen
 
-Traditionelle Programmierung bedeutet, dass Sie Daten nehmen, einen Algorithmus darauf anwenden und ein Ergebnis erhalten. Im letzten Projekt haben Sie beispielsweise GPS-Koordinaten und einen Geofence verwendet, einen von Azure Maps bereitgestellten Algorithmus angewendet und ein Ergebnis erhalten, ob der Punkt innerhalb oder außerhalb des Geofence liegt. Sie geben mehr Daten ein, und Sie erhalten mehr Ergebnisse.
+Bei der traditionellen Programmierung werden Daten mithilfe eines Algorithmus verarbeitet, um eine Ausgabe zu erhalten. Im letzten Projekt haben Sie zum Beispiel GPS-Koordinaten und einen Geofence genommen, einen von Azure Maps bereitgestellten Algorithmus darauf angewendet und als Ergebnis erhalten, ob sich der Punkt innerhalb oder außerhalb des Geofence befand. Sie geben mehr Daten ein und erhalten mehr Ergebnisse.
 
-![Traditionelle Entwicklung nimmt Eingaben und einen Algorithmus und gibt Ergebnisse aus. Maschinelles Lernen verwendet Eingabe- und Ausgabedaten, um ein Modell zu trainieren, und dieses Modell kann neue Eingabedaten verwenden, um neue Ergebnisse zu generieren.](../../../../../translated_images/de/traditional-vs-ml.5c20c169621fa539.webp)
+![Bei der traditionellen Entwicklung werden Eingaben und ein Algorithmus verwendet, um eine Ausgabe zu erzeugen. Beim maschinellen Lernen dienen Eingabe- und Ausgabedaten dazu, ein Modell zu trainieren. Dieses Modell kann dann neue Eingabedaten nutzen, um neue Ausgaben zu erzeugen.](../../../../../translated_images/de/traditional-vs-ml.5c20c169621fa539.webp)
 
-Maschinelles Lernen dreht diesen Prozess um – Sie beginnen mit Daten und bekannten Ergebnissen, und der maschinelle Lernalgorithmus lernt aus den Daten. Sie können dann diesen trainierten Algorithmus, ein sogenanntes *Maschinelles Lernmodell* oder *Modell*, verwenden, um neue Daten einzugeben und neue Ergebnisse zu erhalten.
+Beim maschinellen Lernen wird dieser Vorgang umgekehrt: Sie beginnen mit Daten und bekannten Ausgaben, und der Algorithmus für maschinelles Lernen lernt aus den Daten. Anschließend können Sie diesen trainierten Algorithmus, der als *Modell für maschinelles Lernen* oder *Modell*, bezeichnet wird, mit neuen Daten versorgen und neue Ergebnisse erhalten.
 
-> 🎓 Der Prozess, bei dem ein maschineller Lernalgorithmus aus den Daten lernt, wird als *Training* bezeichnet. Die Eingaben und bekannten Ergebnisse werden als *Trainingsdaten* bezeichnet.
+> 🎓 Der Vorgang, bei dem ein Algorithmus für maschinelles Lernen aus den Daten lernt, wird als *Training*. bezeichnet. Die Eingaben und bekannten Ausgaben heißen *Trainingsdaten*.
 
-Beispielsweise könnten Sie einem Modell Millionen von Bildern unreifer Bananen als Eingabetrainingsdaten geben, wobei die Trainingsergebnisse auf `unreif` gesetzt sind, und Millionen von Bildern reifer Bananen mit den Trainingsergebnissen `reif`. Der ML-Algorithmus erstellt dann ein Modell basierend auf diesen Daten. Sie geben diesem Modell ein neues Bild einer Banane, und es wird vorhersagen, ob das neue Bild eine reife oder unreife Banane zeigt.
+Zum Beispiel könnten Sie einem Modell Millionen Bilder unreifer Bananen als Trainingsdaten für die Eingabe geben und als Trainingsausgabe `unripe`festlegen. Außerdem könnten Sie ihm Millionen Bilder reifer Bananen als Trainingsdaten geben und als Ausgabe `ripe`festlegen. Der ML-Algorithmus erstellt dann auf Grundlage dieser Daten ein Modell. Anschließend geben Sie dem Modell ein neues Bild einer Banane, und es sagt voraus, ob die Banane auf dem neuen Bild reif oder unreif ist.
 
-> 🎓 Die Ergebnisse von ML-Modellen werden als *Vorhersagen* bezeichnet.
+> 🎓 Die Ergebnisse von ML-Modellen werden als *Vorhersagen*
 
-![2 Bananen, eine reife mit einer Vorhersage von 99,7% reif, 0,3% unreif, und eine unreife mit einer Vorhersage von 1,4% reif, 98,6% unreif.](../../../../../translated_images/de/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Zwei Bananen: eine reife mit einer Vorhersage von 99,7 % reif und 0,3 % unreif, und eine unreife mit einer Vorhersage von 1,4 % reif und 98,6 % unreif](../../../../../translated_images/de/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML-Modelle geben keine binären Antworten, sondern Wahrscheinlichkeiten. Beispielsweise könnte ein Modell ein Bild einer Banane erhalten und `reif` mit 99,7% und `unreif` mit 0,3% vorhersagen. Ihr Code würde dann die beste Vorhersage auswählen und entscheiden, dass die Banane reif ist.
+ML-Modelle geben keine binäre Antwort, sondern Wahrscheinlichkeiten aus. Ein Modell könnte zum Beispiel ein Bild einer Banane erhalten und vorhersagen, dass sie `ripe` zu 99,7 % reif und `unripe` zu 0,3 % unreif ist. Ihr Code würde dann die wahrscheinlichste Vorhersage auswählen und entscheiden, dass die Banane reif ist.
 
-Das ML-Modell, das verwendet wird, um Bilder wie diese zu erkennen, wird als *Bildklassifikator* bezeichnet – es erhält beschriftete Bilder und klassifiziert neue Bilder basierend auf diesen Beschriftungen.
+Das ML-Modell, mit dem Bilder wie dieses erkannt werden, wird als *Bildklassifikator* bezeichnet. Es erhält beschriftete Bilder und klassifiziert anschließend neue Bilder anhand dieser Beschriftungen.
 
-> 💁 Dies ist eine Vereinfachung, und es gibt viele andere Möglichkeiten, Modelle zu trainieren, die nicht immer beschriftete Ergebnisse benötigen, wie z. B. unüberwachtes Lernen. Wenn Sie mehr über ML erfahren möchten, schauen Sie sich [ML für Anfänger, ein 24-Lektionen-Curriculum über Maschinelles Lernen](https://aka.ms/ML-beginners) an.
+> 💁 Dies ist eine starke Vereinfachung. Es gibt viele weitere Methoden zum Trainieren von Modellen, für die nicht immer beschriftete Ausgaben benötigt werden, zum Beispiel unüberwachtes Lernen. Wenn Sie mehr über ML erfahren möchten, sehen Sie sich [ML für Anfänger an, einen Lehrplan zum maschinellen Lernen mit 24 Lektionen](https://aka.ms/ML-beginners).
 
 ## Einen Bildklassifikator trainieren
 
-Um einen Bildklassifikator erfolgreich zu trainieren, benötigen Sie Millionen von Bildern. Es stellt sich jedoch heraus, dass Sie, sobald Sie einen Bildklassifikator haben, der auf Millionen oder Milliarden verschiedener Bilder trainiert wurde, diesen wiederverwenden und mit einer kleinen Menge an Bildern neu trainieren können, um großartige Ergebnisse zu erzielen – ein Prozess, der als *Transferlernen* bezeichnet wird.
+Um einen Bildklassifikator erfolgreich zu trainieren, benötigen Sie Millionen von Bildern. Wie sich herausstellt, können Sie einen Bildklassifikator, der mit Millionen oder Milliarden unterschiedlicher Bilder trainiert wurde, wiederverwenden und mit einer kleinen Anzahl von Bildern erneut trainieren, um gute Ergebnisse zu erzielen. Dieses Verfahren heißt *Transferlernen*.
 
-> 🎓 Transferlernen bedeutet, dass Sie das Gelernte aus einem bestehenden ML-Modell auf ein neues Modell basierend auf neuen Daten übertragen.
+> 🎓 Beim Transferlernen wird das Wissen aus einem vorhandenen ML-Modell auf ein neues Modell übertragen, das auf neuen Daten basiert.
 
-Sobald ein Bildklassifikator für eine Vielzahl von Bildern trainiert wurde, ist er intern hervorragend darin, Formen, Farben und Muster zu erkennen. Transferlernen ermöglicht es dem Modell, das, was es bereits über die Erkennung von Bildteilen gelernt hat, zu nutzen, um neue Bilder zu erkennen.
+Nachdem ein Bildklassifikator für eine Vielzahl von Bildern trainiert wurde, kann er Formen, Farben und Muster hervorragend erkennen. Beim Transferlernen kann das Modell das bereits Gelernte über die Erkennung von Bildbestandteilen nutzen, um neue Bilder zu erkennen.
 
-![Sobald Sie Formen erkennen können, können sie in verschiedenen Konfigurationen zu einem Boot oder einer Katze zusammengesetzt werden.](../../../../../translated_images/de/shapes-to-images.1a309f0ea88dd66f.webp)
+![Sobald Formen erkannt werden, lassen sie sich in verschiedenen Anordnungen zu einem Boot oder einer Katze zusammensetzen.](../../../../../translated_images/de/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Das können Sie sich wie Kinderbücher über Formen vorstellen, bei denen Sie, sobald Sie einen Halbkreis, ein Rechteck und ein Dreieck erkennen können, ein Segelboot oder eine Katze je nach Konfiguration dieser Formen erkennen können. Der Bildklassifikator kann die Formen erkennen, und das Transferlernen lehrt ihn, welche Kombination ein Boot oder eine Katze – oder eine reife Banane – ergibt.
+Sie können sich das ähnlich wie Formenbücher für Kinder vorstellen: Sobald Sie einen Halbkreis, ein Rechteck und ein Dreieck erkennen, können Sie je nach Anordnung dieser Formen ein Segelboot oder eine Katze erkennen. Der Bildklassifikator erkennt die Formen, und durch Transferlernen wird ihm beigebracht, welche Kombination ein Boot oder eine Katze – oder eine reife Banane – ergibt.
 
-Es gibt eine Vielzahl von Tools, die Ihnen dabei helfen können, darunter cloudbasierte Dienste, die Ihnen helfen, Ihr Modell zu trainieren und es dann über Web-APIs zu nutzen.
+Es gibt eine Vielzahl von Werkzeugen, mit denen Sie dies umsetzen können, darunter cloudbasierte Dienste, die Sie beim Trainieren Ihres Modells unterstützen und Ihnen anschließend ermöglichen, es über Web-APIs zu verwenden.
 
-> 💁 Das Training dieser Modelle erfordert viel Rechenleistung, normalerweise über Grafikprozessoren (GPUs). Dieselbe spezialisierte Hardware, die Spiele auf Ihrer Xbox großartig aussehen lässt, kann auch verwendet werden, um maschinelle Lernmodelle zu trainieren. Durch die Nutzung der Cloud können Sie Zeit auf leistungsstarken Computern mit GPUs mieten, um diese Modelle zu trainieren, und so die benötigte Rechenleistung nur für die Zeit nutzen, die Sie benötigen.
+> 💁 Das Training dieser Modelle erfordert viel Rechenleistung, meist mithilfe von Grafikprozessoren (GPUs). Dieselbe spezialisierte Hardware, mit der Spiele auf Ihrer Xbox beeindruckend aussehen, kann auch zum Trainieren von Modellen für maschinelles Lernen verwendet werden. Über die Cloud können Sie leistungsstarke Computer mit GPUs für die Dauer mieten, die Sie zum Trainieren dieser Modelle benötigen. So erhalten Sie genau dann Zugriff auf die benötigte Rechenleistung, wenn Sie sie brauchen.
 
 ## Custom Vision
 
-Custom Vision ist ein cloudbasiertes Tool zum Trainieren von Bildklassifikatoren. Es ermöglicht Ihnen, einen Klassifikator mit nur einer kleinen Anzahl von Bildern zu trainieren. Sie können Bilder über ein Webportal, eine Web-API oder ein SDK hochladen und jedem Bild ein *Tag* zuweisen, das die Klassifikation dieses Bildes angibt. Anschließend trainieren Sie das Modell und testen es, um zu sehen, wie gut es funktioniert. Sobald Sie mit dem Modell zufrieden sind, können Sie Versionen davon veröffentlichen, die über eine Web-API oder ein SDK zugänglich sind.
+Custom Vision ist ein cloudbasiertes Werkzeug zum Trainieren von Bildklassifikatoren. Sie können damit einen Klassifikator anhand von nur wenigen Bildern trainieren. Bilder lassen sich über ein Webportal, eine Web-API oder ein SDK hochladen. Jedem Bild weisen Sie ein *Tag* zu, das die Klassifizierung des Bildes angibt. Anschließend trainieren Sie das Modell und testen seine Leistungsfähigkeit. Wenn Sie mit dem Modell zufrieden sind, können Sie Versionen davon veröffentlichen, auf die über eine Web-API oder ein SDK zugegriffen werden kann.
 
 ![Das Azure Custom Vision-Logo](../../../../../translated_images/de/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Sie können ein Custom Vision-Modell mit nur 5 Bildern pro Klassifikation trainieren, aber mehr ist besser. Mit mindestens 30 Bildern erzielen Sie bessere Ergebnisse.
+> 💁 Sie können ein Custom Vision-Modell mit nur fünf Bildern pro Klassifizierung trainieren, aber mehr Bilder sind besser. Mit mindestens 30 Bildern erzielen Sie bessere Ergebnisse.
 
-Custom Vision ist Teil einer Reihe von KI-Tools von Microsoft, die als Cognitive Services bezeichnet werden. Diese KI-Tools können entweder ohne Training oder mit einer kleinen Menge an Training verwendet werden. Sie umfassen Spracherkennung und -übersetzung, Sprachverständnis und Bildanalyse. Diese Dienste sind mit einer kostenlosen Stufe in Azure verfügbar.
+Custom Vision gehört zu einer Reihe von KI-Werkzeugen von Microsoft namens Cognitive Services. Diese KI-Werkzeuge lassen sich ohne oder mit nur wenigen Trainingsdaten nutzen. Dazu gehören Spracherkennung und -übersetzung, Sprachverständnis und Bildanalyse. Sie sind als Dienste in Azure in einer kostenlosen Stufe verfügbar.
 
-> 💁 Die kostenlose Stufe reicht aus, um ein Modell zu erstellen, es zu trainieren und es dann für Entwicklungsarbeiten zu verwenden. Sie können die Grenzen der kostenlosen Stufe auf der [Seite zu Custom Vision-Limits und -Quoten in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn) nachlesen.
+> 💁 Die kostenlose Stufe reicht mehr als aus, um ein Modell zu erstellen, es zu trainieren und anschließend für Entwicklungsarbeiten zu verwenden. Informationen zu den Beschränkungen der kostenlosen Stufe finden Sie auf der Seite [„Custom Vision Limits and quotas“ in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Aufgabe – Erstellen einer Cognitive Services-Ressource
+### Aufgabe – eine Ressource für Cognitive Services erstellen
 
-Um Custom Vision zu verwenden, müssen Sie zunächst zwei Cognitive Services-Ressourcen in Azure mit der Azure CLI erstellen, eine für das Custom Vision-Training und eine für die Custom Vision-Vorhersage.
+Um Custom Vision zu verwenden, müssen Sie zunächst mithilfe der Azure CLI zwei Ressourcen für Cognitive Services in Azure erstellen: eine für das Training mit Custom Vision und eine für Vorhersagen mit Custom Vision.
 
-1. Erstellen Sie eine Ressourcengruppe für dieses Projekt mit dem Namen `fruit-quality-detector`.
+1. Erstellen Sie für dieses Projekt eine Ressourcengruppe mit dem Namen `fruit-quality-detector`
 
-1. Verwenden Sie den folgenden Befehl, um eine kostenlose Custom Vision-Trainingsressource zu erstellen:
+1. Erstellen Sie mit dem folgenden Befehl eine kostenlose Custom Vision-Trainingsressource:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -117,11 +117,11 @@ Um Custom Vision zu verwenden, müssen Sie zunächst zwei Cognitive Services-Res
 
     Ersetzen Sie `<location>` durch den Standort, den Sie beim Erstellen der Ressourcengruppe verwendet haben.
 
-    Dadurch wird eine Custom Vision-Trainingsressource in Ihrer Ressourcengruppe erstellt. Sie wird `fruit-quality-detector-training` heißen und die `F0` SKU verwenden, die die kostenlose Stufe ist. Die Option `--yes` bedeutet, dass Sie den Bedingungen der Cognitive Services zustimmen.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Verwenden Sie die `S0` SKU, wenn Sie bereits ein kostenloses Konto mit einem der Cognitive Services nutzen.
+> 💁 Verwenden Sie `S0` als SKU, wenn Sie bereits ein kostenloses Konto für einen der Cognitive Services-Dienste haben.
 
-1. Verwenden Sie den folgenden Befehl, um eine kostenlose Custom Vision-Vorhersageressource zu erstellen:
+1. Erstellen Sie mit dem folgenden Befehl eine kostenlose Custom Vision-Vorhersageressource:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -134,100 +134,106 @@ Um Custom Vision zu verwenden, müssen Sie zunächst zwei Cognitive Services-Res
 
     Ersetzen Sie `<location>` durch den Standort, den Sie beim Erstellen der Ressourcengruppe verwendet haben.
 
-    Dadurch wird eine Custom Vision-Vorhersageressource in Ihrer Ressourcengruppe erstellt. Sie wird `fruit-quality-detector-prediction` heißen und die `F0` SKU verwenden, die die kostenlose Stufe ist. Die Option `--yes` bedeutet, dass Sie den Bedingungen der Cognitive Services zustimmen.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Aufgabe – Erstellen eines Bildklassifikatorprojekts
+### Aufgabe – ein Bildklassifizierungsprojekt erstellen
 
-1. Starten Sie das Custom Vision-Portal unter [CustomVision.ai](https://customvision.ai) und melden Sie sich mit dem Microsoft-Konto an, das Sie für Ihr Azure-Konto verwendet haben.
+1. Öffnen Sie das Custom Vision-Portal unter [CustomVision.ai](https://customvision.ai)und melden Sie sich mit dem Microsoft-Konto an, das Sie für Ihr Azure-Konto verwendet haben.
 
-1. Folgen Sie dem Abschnitt [Erstellen eines neuen Projekts im Quickstart zur Erstellung eines Klassifikators in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project), um ein neues Custom Vision-Projekt zu erstellen. Die Benutzeroberfläche kann sich ändern, und diese Dokumentation ist immer die aktuellste Referenz.
+1. Folgen Sie dem Abschnitt [„Create a new Project“ in der Schnellstartanleitung „Build a classifier“ in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) und erstellen Sie ein neues Custom Vision-Projekt. Die Benutzeroberfläche kann sich ändern; diese Dokumentation ist stets die aktuellste Referenz.
 
     Nennen Sie Ihr Projekt `fruit-quality-detector`.
 
-    Stellen Sie beim Erstellen Ihres Projekts sicher, dass Sie die zuvor erstellte Ressource `fruit-quality-detector-training` verwenden. Verwenden Sie den Projekttyp *Klassifikation*, den Klassifikationstyp *Multiklassen* und die Domäne *Lebensmittel*.
+    Achten Sie beim Erstellen des Projekts darauf, die zuvor erstellte `fruit-quality-detector-training` Ressource zu verwenden. Wählen Sie als *Klassifizierung* Projekttyp, als *Mehrklassenklassifizierung* Klassifizierungstyp und als *Lebensmittel* Domäne.
 
-    ![Die Einstellungen für das Custom Vision-Projekt mit dem Namen fruit-quality-detector, keiner Beschreibung, der Ressource fruit-quality-detector-training, dem Projekttyp Klassifikation, dem Klassifikationstyp Multiklassen und der Domäne Lebensmittel.](../../../../../translated_images/de/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Die Einstellungen für das Custom Vision-Projekt: Der Name lautet fruit-quality-detector, es gibt keine Beschreibung, als Ressource ist fruit-quality-detector-training festgelegt, als Projekttyp „Klassifizierung“, als Klassifizierungstyp „Mehrklassenklassifizierung“ und als Domäne „Lebensmittel“.](../../../../../translated_images/de/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Nehmen Sie sich etwas Zeit, um die Benutzeroberfläche von Custom Vision für Ihren Bildklassifikator zu erkunden.
+✅ Nehmen Sie sich etwas Zeit, um die Custom Vision-Benutzeroberfläche für Ihren Bildklassifikator zu erkunden.
 
-### Aufgabe – Trainieren Ihres Bildklassifikatorprojekts
+### Aufgabe – Ihr Bildklassifizierungsprojekt trainieren
 
-Um einen Bildklassifikator zu trainieren, benötigen Sie mehrere Bilder von Obst, sowohl in guter als auch in schlechter Qualität, die Sie als gut und schlecht markieren können, wie z. B. eine reife und eine überreife Banane.
-💁 Diese Klassifikatoren können Bilder von allem klassifizieren. Wenn du also keine Früchte unterschiedlicher Qualität zur Hand hast, kannst du stattdessen zwei verschiedene Obstsorten oder Katzen und Hunde verwenden!
-Idealerweise sollte jedes Bild nur die Frucht zeigen, entweder mit einem einheitlichen Hintergrund oder einer großen Vielfalt an Hintergründen. Achten Sie darauf, dass im Hintergrund nichts zu sehen ist, was spezifisch für reife oder unreife Früchte ist.
+Zum Trainieren eines Bildklassifikators benötigen Sie mehrere Bilder von Obst unterschiedlicher Qualität, die Sie als gut oder schlecht kennzeichnen können, zum Beispiel von einer reifen und einer überreifen Banane.
 
-> 💁 Es ist wichtig, keine spezifischen Hintergründe oder Gegenstände zu haben, die nicht mit dem zu klassifizierenden Objekt zusammenhängen. Andernfalls könnte der Klassifikator nur auf Basis des Hintergrunds klassifizieren. Es gab einmal einen Klassifikator für Hautkrebs, der auf Muttermale trainiert wurde, sowohl normale als auch krebsartige. Die krebsartigen Muttermale hatten alle Lineale daneben, um die Größe zu messen. Es stellte sich heraus, dass der Klassifikator fast 100 % genau war, wenn es darum ging, Lineale in Bildern zu erkennen, nicht aber krebsartige Muttermale.
+> 💁 Diese Klassifikatoren können Bilder von allem klassifizieren. Wenn Sie also kein Obst unterschiedlicher Qualität zur Hand haben, können Sie zwei verschiedene Obstsorten oder Katzen und Hunde verwenden.!
 
-Bildklassifikatoren arbeiten mit sehr niedriger Auflösung. Zum Beispiel kann Custom Vision Trainings- und Vorhersagebilder bis zu 10240x10240 verarbeiten, trainiert und führt das Modell jedoch mit Bildern in 227x227 aus. Größere Bilder werden auf diese Größe verkleinert, daher sollte das zu klassifizierende Objekt einen großen Teil des Bildes einnehmen, da es sonst in der kleineren Bildgröße, die der Klassifikator verwendet, zu klein sein könnte.
+Am besten zeigt jedes Bild nur das Obst, entweder vor einem gleichbleibenden Hintergrund oder vor einer Vielzahl von Hintergründen. Achten Sie darauf, dass der Hintergrund nichts enthält, was speziell mit reifem oder unreifem Obst zusammenhängt.
 
-1. Sammeln Sie Bilder für Ihren Klassifikator. Sie benötigen mindestens 5 Bilder für jedes Label, um den Klassifikator zu trainieren, aber je mehr, desto besser. Sie benötigen auch einige zusätzliche Bilder, um den Klassifikator zu testen. Diese Bilder sollten alle unterschiedliche Aufnahmen desselben Objekts sein. Zum Beispiel:
+> 💁 Es ist wichtig, keine bestimmten Hintergründe oder Gegenstände zu verwenden, die nichts mit dem jeweils zu klassifizierenden Objekt zu tun haben. Andernfalls klassifiziert der Bildklassifikator möglicherweise nur anhand des Hintergrunds. Ein Klassifikator zur Erkennung von Hautkrebs wurde mit Muttermalen trainiert, sowohl normalen als auch krebsartigen. Neben allen krebsartigen Muttermalen befanden sich Lineale, um ihre Größe zu messen. Es stellte sich heraus, dass der Klassifikator mit fast 100-prozentiger Genauigkeit Lineale auf Bildern erkannte, nicht aber krebsartige Muttermale.
 
-    * Verwenden Sie 2 reife Bananen und machen Sie einige Bilder von jeder aus verschiedenen Blickwinkeln. Machen Sie mindestens 7 Bilder (5 zum Trainieren, 2 zum Testen), idealerweise mehr.
+Bildklassifikatoren arbeiten mit sehr niedriger Auflösung. Custom Vision kann beispielsweise Trainings- und Vorhersagebilder mit einer Größe von bis zu 10240x10240 verarbeiten, trainiert das Modell jedoch mit Bildern im Format 227x227 und führt es damit aus. Größere Bilder werden auf diese Größe verkleinert. Achte daher darauf, dass das zu klassifizierende Objekt einen großen Teil des Bildes einnimmt, andernfalls könnte es im kleineren Bild, das der Klassifikator verwendet, zu klein sein.
+
+1. Sammle Bilder für deinen Klassifikator. Zum Trainieren des Klassifikators benötigst du mindestens 5 Bilder pro Bezeichnung, aber je mehr, desto besser. Außerdem brauchst du einige zusätzliche Bilder, um den Klassifikator zu testen. Alle Bilder sollten unterschiedliche Aufnahmen desselben Objekts sein. Zum Beispiel:
+
+    * Mache mit 2 reifen Bananen aus einigen verschiedenen Blickwinkeln jeweils mehrere Fotos, mindestens 7 Fotos (5 zum Trainieren, 2 zum Testen), aber idealerweise mehr.
 
         ![Fotos von 2 verschiedenen Bananen](../../../../../translated_images/de/banana-training-images.530eb203346d73bc.webp)
 
-    * Wiederholen Sie denselben Vorgang mit 2 unreifen Bananen.
+    * Wiederhole denselben Vorgang mit 2 unreifen Bananen
 
-    Sie sollten mindestens 10 Trainingsbilder haben, mit mindestens 5 reifen und 5 unreifen, sowie 4 Testbilder, 2 reife und 2 unreife. Ihre Bilder sollten im PNG- oder JPEG-Format vorliegen und kleiner als 6 MB sein. Wenn Sie sie beispielsweise mit einem iPhone erstellen, könnten es hochauflösende HEIC-Bilder sein, die konvertiert und möglicherweise verkleinert werden müssen. Je mehr Bilder, desto besser, und Sie sollten eine ähnliche Anzahl von reifen und unreifen Bildern haben.
+    Du solltest mindestens 10 Trainingsbilder haben, davon mindestens 5 reife und 5 unreife, sowie 4 Testbilder, 2 reife und 2 unreife. Deine Bilder sollten PNG- oder JPEG-Dateien sein und kleiner als 6 MB sein. Wenn du sie beispielsweise mit einem iPhone aufnimmst, handelt es sich möglicherweise um hochauflösende HEIC-Bilder. Diese müssen dann konvertiert und eventuell verkleinert werden. Je mehr Bilder, desto besser. Außerdem solltest du eine ähnliche Anzahl reifer und unreifer Früchte haben.
 
-    Wenn Sie keine reifen und unreifen Früchte haben, können Sie verschiedene Früchte oder beliebige zwei Objekte verwenden, die Sie zur Verfügung haben. Sie können auch einige Beispielbilder im [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images)-Ordner von reifen und unreifen Bananen finden, die Sie verwenden können.
+    Wenn du nicht sowohl reife als auch unreife Früchte hast, kannst du verschiedene Früchte oder beliebige zwei Objekte verwenden, die dir zur Verfügung stehen. Einige Beispielbilder findest du auch im [Bilder](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) Ordner mit reifen und unreifen Bananen, die du verwenden kannst.
 
-1. Folgen Sie dem Abschnitt [Bilder hochladen und taggen im Quickstart zum Erstellen eines Klassifikators in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), um Ihre Trainingsbilder hochzuladen. Taggen Sie die reifen Früchte als `ripe` und die unreifen Früchte als `unripe`.
+1. Folge dem Abschnitt [Bilder hochladen und kennzeichnen in der Schnellstartanleitung zum Erstellen eines Klassifikators in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) um deine Trainingsbilder hochzuladen. Kennzeichne die reifen Früchte als `ripe`, und die unreifen Früchte als `unripe`.
 
-    ![Die Upload-Dialoge zeigen den Upload von Bildern reifer und unreifer Bananen](../../../../../translated_images/de/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Dialogfelder zum Hochladen, in denen das Hochladen von Bildern reifer und unreifer Bananen zu sehen ist](../../../../../translated_images/de/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Folgen Sie dem Abschnitt [Klassifikator trainieren im Quickstart zum Erstellen eines Klassifikators in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier), um den Bildklassifikator mit Ihren hochgeladenen Bildern zu trainieren.
+1. Folge dem Abschnitt [Klassifikator trainieren in der Schnellstartanleitung zum Erstellen eines Klassifikators in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) um den Bildklassifikator mit den hochgeladenen Bildern zu trainieren.
 
-    Sie haben die Wahl zwischen verschiedenen Trainingsarten. Wählen Sie **Schnelles Training**.
+    Du kannst eine Trainingsart auswählen. Wähle **Schnelles Training**.
 
-Der Klassifikator wird dann trainiert. Es dauert ein paar Minuten, bis das Training abgeschlossen ist.
+Anschließend wird der Klassifikator trainiert. Das Training dauert einige Minuten.
 
-> 🍌 Wenn Sie sich entscheiden, Ihre Früchte zu essen, während der Klassifikator trainiert, stellen Sie sicher, dass Sie vorher genügend Bilder zum Testen haben!
+> 🍌 Wenn du deine Früchte essen möchtest, während der Klassifikator trainiert wird, stelle vorher sicher, dass du genügend Bilder zum Testen hast!
 
-## Testen Sie Ihren Bildklassifikator
+## Bildklassifikator testen
 
-Sobald Ihr Klassifikator trainiert ist, können Sie ihn testen, indem Sie ihm ein neues Bild zur Klassifikation geben.
+Sobald dein Klassifikator trainiert ist, kannst du ihn testen, indem du ihm ein neues Bild zur Klassifizierung gibst.
 
-### Aufgabe - Testen Sie Ihren Bildklassifikator
+### Aufgabe – Bildklassifikator testen
 
-1. Folgen Sie der [Dokumentation zum Testen Ihres Modells in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model), um Ihren Bildklassifikator zu testen. Verwenden Sie die Testbilder, die Sie zuvor erstellt haben, und nicht die Bilder, die Sie für das Training verwendet haben.
+1. Folge der Dokumentation [Modell testen in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) um deinen Bildklassifikator zu testen. Verwende dazu die zuvor erstellten Testbilder und keine der Bilder, die du zum Trainieren verwendet hast.
 
-    ![Eine unreife Banane wird mit 98,9 % Wahrscheinlichkeit als unreif und mit 1,1 % Wahrscheinlichkeit als reif vorhergesagt](../../../../../translated_images/de/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Eine unreife Banane wird mit einer Wahrscheinlichkeit von 98,9 % als unreif und mit einer Wahrscheinlichkeit von 1,1 % als reif vorhergesagt](../../../../../translated_images/de/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Testen Sie alle Testbilder, die Ihnen zur Verfügung stehen, und beobachten Sie die Wahrscheinlichkeiten.
+1. Probiere alle verfügbaren Testbilder aus und beobachte die Wahrscheinlichkeiten.
 
-## Trainieren Sie Ihren Bildklassifikator erneut
+## Bildklassifikator erneut trainieren
 
-Wenn Sie Ihren Klassifikator testen, liefert er möglicherweise nicht die erwarteten Ergebnisse. Bildklassifikatoren verwenden maschinelles Lernen, um Vorhersagen darüber zu treffen, was auf einem Bild zu sehen ist, basierend auf Wahrscheinlichkeiten, dass bestimmte Merkmale eines Bildes zu einem bestimmten Label passen. Er versteht nicht, was auf dem Bild ist – er weiß nicht, was eine Banane ist oder was eine Banane von einem Boot unterscheidet. Sie können Ihren Klassifikator verbessern, indem Sie ihn mit Bildern, bei denen er Fehler macht, erneut trainieren.
+Beim Testen deines Klassifikators erhältst du möglicherweise nicht die erwarteten Ergebnisse. Bildklassifikatoren verwenden maschinelles Lernen, um anhand von Wahrscheinlichkeiten vorherzusagen, was auf einem Bild zu sehen ist. Dabei wird eingeschätzt, ob bestimmte Merkmale eines Bildes zu einer bestimmten Bezeichnung passen. Der Klassifikator versteht nicht, was auf dem Bild zu sehen ist – er weiß nicht, was eine Banane ist, und versteht auch nicht, wodurch sich eine Banane von einem Boot unterscheidet. Du kannst deinen Klassifikator verbessern, indem du ihn mit Bildern, bei denen er falsch liegt, erneut trainierst.
 
-Jedes Mal, wenn Sie eine Vorhersage mit der Schnelltest-Option machen, werden das Bild und die Ergebnisse gespeichert. Sie können diese Bilder verwenden, um Ihr Modell erneut zu trainieren.
+Jedes Mal, wenn du mit der Schnelltestoption eine Vorhersage erstellst, werden das Bild und die Ergebnisse gespeichert. Du kannst diese Bilder verwenden, um dein Modell erneut zu trainieren.
 
-### Aufgabe - Trainieren Sie Ihren Bildklassifikator erneut
+### Aufgabe – Bildklassifikator erneut trainieren
 
-1. Folgen Sie der [Dokumentation zur Verwendung vorhergesagter Bilder für das Training in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training), um Ihr Modell erneut zu trainieren, indem Sie das richtige Tag für jedes Bild verwenden.
+1. Folge der Dokumentation [vorhergesagtes Bild zum Trainieren verwenden in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) um dein Modell mit der korrekten Bezeichnung für jedes Bild erneut zu trainieren.
 
-1. Testen Sie Ihr Modell nach dem erneuten Training mit neuen Bildern.
+1. Sobald dein Modell erneut trainiert wurde, teste es mit neuen Bildern.
 
 ---
 
 ## 🚀 Herausforderung
 
-Was glauben Sie, würde passieren, wenn Sie ein Bild einer Erdbeere mit einem Modell testen, das auf Bananen trainiert wurde, oder ein Bild einer aufblasbaren Banane, einer Person im Bananenkostüm oder sogar einer gelben Cartoonfigur wie jemandem aus den Simpsons?
+Was glaubst du, würde passieren, wenn du ein Bild einer Erdbeere mit einem Modell verwendest, das mit Bananen trainiert wurde, oder ein Bild einer aufblasbaren Banane, einer Person im Bananenkostüm oder sogar einer gelben Zeichentrickfigur wie einer Figur aus den Simpsons?
 
-Probieren Sie es aus und sehen Sie, welche Vorhersagen gemacht werden. Sie können Bilder zum Testen mit der [Bing-Bildersuche](https://www.bing.com/images/trending) finden.
+Probiere es aus und sieh dir die Vorhersagen an. Bilder zum Ausprobieren findest du mit der [Bing-Bildersuche](https://www.bing.com/images/trending).
 
 ## Quiz nach der Vorlesung
 
 [Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Rückblick & Selbststudium
+## Rückblick und Selbststudium
 
-* Beim Training Ihres Klassifikators haben Sie Werte für *Precision*, *Recall* und *AP* gesehen, die das erstellte Modell bewerten. Lesen Sie nach, was diese Werte bedeuten, im Abschnitt [Klassifikator bewerten im Quickstart zum Erstellen eines Klassifikators in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier).
-* Lesen Sie nach, wie Sie Ihren Klassifikator verbessern können, in der [Anleitung zur Verbesserung Ihres Custom Vision-Modells in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn).
+* Beim Trainieren deines Klassifikators hast du vermutlich Werte für *Präzision*, *Trefferquote*, und *AP* gesehen, die das erstellte Modell bewerten. Informiere dich anhand des Abschnitts [Klassifikator bewerten in der Schnellstartanleitung zum Erstellen eines Klassifikators in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* über Möglichkeiten, deinen Klassifikator zu verbessern. Lies dazu den Abschnitt [Custom Vision-Modell in der Microsoft-Dokumentation verbessern](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Aufgabe
 
-[Trainieren Sie Ihren Klassifikator für mehrere Früchte und Gemüse](assignment.md)
+[Trainiere deinen Klassifikator mit mehreren Obst- und Gemüsesorten](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

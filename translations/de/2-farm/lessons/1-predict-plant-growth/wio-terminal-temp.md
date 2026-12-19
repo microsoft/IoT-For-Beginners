@@ -1,70 +1,70 @@
-# Temperatur messen - Wio Terminal
+# Temperatur messen – Wio Terminal
 
-In diesem Teil der Lektion fügen Sie Ihrem Wio Terminal einen Temperatursensor hinzu und lesen Temperaturwerte daraus aus.
+In diesem Teil der Lektion fügen Sie Ihrem Wio Terminal einen Temperatursensor hinzu und lesen Temperaturwerte von ihm aus.
 
 ## Hardware
 
 Das Wio Terminal benötigt einen Temperatursensor.
 
-Der Sensor, den Sie verwenden werden, ist ein [DHT11 Feuchtigkeits- und Temperatursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), der zwei Sensoren in einem Gehäuse kombiniert. Dieser Sensor ist recht beliebt, da es viele kommerziell erhältliche Sensoren gibt, die Temperatur, Feuchtigkeit und manchmal auch den Luftdruck messen. Der Temperatursensor ist ein NTC-Thermistor (Negative Temperature Coefficient), ein Thermistor, dessen Widerstand mit steigender Temperatur abnimmt.
+Der Sensor, den Sie verwenden werden, ist ein [DHT11-Feuchtigkeits- und Temperatursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), der zwei Sensoren in einem Gehäuse vereint. Diese Kombination ist recht beliebt; es gibt eine Reihe handelsüblicher Sensoren, die Temperatur, Feuchtigkeit und manchmal auch den Luftdruck messen. Die Temperaturmesskomponente ist ein negativer Temperaturkoeffizient- (NTC) -Thermistor, ein Thermistor, dessen Widerstand mit steigender Temperatur abnimmt.
 
-Dies ist ein digitaler Sensor, der über einen integrierten ADC (Analog-Digital-Wandler) verfügt, um ein digitales Signal zu erzeugen, das die Temperatur- und Feuchtigkeitsdaten enthält, die der Mikrocontroller lesen kann.
+Dies ist ein digitaler Sensor und verfügt daher über einen integrierten ADC, der ein digitales Signal mit Temperatur- und Feuchtigkeitsdaten erzeugt, die der Mikrocontroller auslesen kann.
 
-### Den Temperatursensor anschließen
+### Temperatursensor anschließen
 
-Der Grove-Temperatursensor kann an den digitalen Port des Wio Terminals angeschlossen werden.
+Der Grove-Temperatursensor kann an den digitalen Anschluss des Wio Terminal angeschlossen werden.
 
-#### Aufgabe - Den Temperatursensor anschließen
+#### Aufgabe – Temperatursensor anschließen
 
 Schließen Sie den Temperatursensor an.
 
 ![Ein Grove-Temperatursensor](../../../../../translated_images/de/grove-dht11.07f8eafceee17004.webp)
 
-1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse des Feuchtigkeits- und Temperatursensors. Es passt nur in einer Richtung.
+1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse am Feuchtigkeits- und Temperatursensor. Es lässt sich nur in einer Richtung einstecken.
 
-1. Trennen Sie das Wio Terminal von Ihrem Computer oder einer anderen Stromquelle und verbinden Sie das andere Ende des Grove-Kabels mit der rechten Grove-Buchse des Wio Terminals, wenn Sie auf den Bildschirm schauen. Dies ist die Buchse, die am weitesten vom Netzschalter entfernt ist.
+1. Trennen Sie das Wio Terminal von Ihrem Computer oder einer anderen Stromversorgung und schließen Sie das andere Ende des Grove-Kabels an die rechte Grove-Buchse des Wio Terminal an, wenn Sie auf den Bildschirm schauen. Dies ist die Buchse, die am weitesten vom Ein-/Ausschalter entfernt ist.
 
-![Der Grove-Temperatursensor ist mit der rechten Buchse verbunden](../../../../../translated_images/de/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Der Grove-Temperatursensor ist an die rechte Buchse angeschlossen](../../../../../translated_images/de/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Den Temperatursensor programmieren
+## Temperatursensor programmieren
 
 Das Wio Terminal kann nun so programmiert werden, dass es den angeschlossenen Temperatursensor verwendet.
 
-### Aufgabe - Den Temperatursensor programmieren
+### Aufgabe: Temperatursensor programmieren
 
 Programmieren Sie das Gerät.
 
-1. Erstellen Sie ein brandneues Wio Terminal-Projekt mit PlatformIO. Nennen Sie dieses Projekt `temperature-sensor`. Fügen Sie im `setup`-Abschnitt Code hinzu, um die serielle Schnittstelle zu konfigurieren.
+1. Erstellen Sie mit PlatformIO ein ganz neues Wio-Terminal-Projekt. Nennen Sie dieses Projekt `temperature-sensor`. Fügen Sie im `setup` -Funktion Code zum Konfigurieren der seriellen Schnittstelle hinzu.
 
-    > ⚠️ Sie können [die Anweisungen zum Erstellen eines PlatformIO-Projekts in Projekt 1, Lektion 1 bei Bedarf nachlesen](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Bei Bedarf können Sie auf [die Anleitung zum Erstellen eines PlatformIO-Projekts in Projekt 1, Lektion 1 zurückgreifen](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Fügen Sie eine Bibliotheksabhängigkeit für die Seeed Grove Feuchtigkeits- und Temperatursensor-Bibliothek in die Datei `platformio.ini` des Projekts ein:
+1. Fügen Sie dem Projekt eine Bibliotheksabhängigkeit für die Seeed Grove Humidity and Temperature sensor library hinzu `platformio.ini` Datei:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Sie können [die Anweisungen zum Hinzufügen von Bibliotheken zu einem PlatformIO-Projekt in Projekt 1, Lektion 4 bei Bedarf nachlesen](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Bei Bedarf können Sie auf [die Anleitung zum Hinzufügen von Bibliotheken zu einem PlatformIO-Projekt in Projekt 1, Lektion 4 zurückgreifen](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Fügen Sie die folgenden `#include`-Direktiven oben in die Datei ein, unter der bestehenden `#include <Arduino.h>`:
+1. Fügen Sie die folgenden `#include` Direktiven am Anfang der Datei unter den vorhandenen `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Dies importiert die Dateien, die benötigt werden, um mit dem Sensor zu interagieren. Die `DHT.h`-Headerdatei enthält den Code für den Sensor selbst, und das Hinzufügen der `SPI.h`-Headerdatei stellt sicher, dass der Code, der benötigt wird, um mit dem Sensor zu kommunizieren, beim Kompilieren der App verlinkt wird.
+    Damit werden Dateien eingebunden, die für die Kommunikation mit dem Sensor benötigt werden. Die `DHT.h` Headerdatei enthält den Code für den Sensor selbst; durch das Hinzufügen der `SPI.h` Headerdatei wird sichergestellt, dass der Code für die Kommunikation mit dem Sensor beim Kompilieren der Anwendung eingebunden wird.
 
-1. Deklarieren Sie vor der `setup`-Funktion den DHT-Sensor:
+1. Vor der`setup` -Funktion deklarieren Sie den DHT-Sensor:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Dies deklariert eine Instanz der `DHT`-Klasse, die den **D**igitalen **H**umidity- und **T**emperature-Sensor verwaltet. Dieser ist mit Port `D0` verbunden, der rechten Grove-Buchse des Wio Terminals. Der zweite Parameter teilt dem Code mit, dass der verwendete Sensor der *DHT11*-Sensor ist – die Bibliothek, die Sie verwenden, unterstützt auch andere Varianten dieses Sensors.
+    Damit wird eine Instanz der `DHT` Klasse deklariert, die den **D**igital **H**umidity und **T**emperature-Sensor verwaltet. Dieser ist an Anschluss `D0`angeschlossen, also an die rechte Grove-Buchse des Wio Terminal. Der zweite Parameter gibt dem Code an, welcher Sensor verwendet wird: der *DHT11* -Sensor – die verwendete Bibliothek unterstützt auch andere Varianten dieses Sensors.
 
-1. Fügen Sie in der `setup`-Funktion Code hinzu, um die serielle Verbindung einzurichten:
+1. Fügen Sie in der `setup` -Funktion Code zum Einrichten der seriellen Verbindung hinzu:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Programmieren Sie das Gerät.
     }
     ```
 
-1. Fügen Sie am Ende der `setup`-Funktion, nach der letzten `delay`, einen Aufruf hinzu, um den DHT-Sensor zu starten:
+1. Fügen Sie am Ende der `setup` -Funktion nach dem letzten `delay`einen Aufruf zum Starten des DHT-Sensors hinzu:
 
     ```cpp
     dht.begin();
     ```
 
-1. Fügen Sie in der `loop`-Funktion Code hinzu, um den Sensor aufzurufen und die Temperatur auf der seriellen Schnittstelle auszugeben:
+1. Fügen Sie in der `loop` -Funktion Code hinzu, um den Sensor auszulesen und die Temperatur über die serielle Schnittstelle auszugeben:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Programmieren Sie das Gerät.
     }
     ```
 
-    Dieser Code deklariert ein leeres Array mit 2 Gleitkommazahlen und übergibt dieses an den Aufruf von `readTempAndHumidity` auf der `DHT`-Instanz. Dieser Aufruf füllt das Array mit 2 Werten – die Feuchtigkeit wird in das 0. Element des Arrays geschrieben (denken Sie daran, dass Arrays in C++ 0-basiert sind, sodass das 0. Element das 'erste' Element im Array ist), und die Temperatur wird in das 1. Element geschrieben.
+    Dieser Code deklariert ein leeres Array mit zwei Fließkommazahlen und übergibt es an den Aufruf von `readTempAndHumidity` für die `DHT` -Instanz. Dieser Aufruf füllt das Array mit zwei Werten: Die Feuchtigkeit wird im Element 0 des Arrays abgelegt (denken Sie daran, dass Arrays in C++ bei 0 beginnen, das Element 0 also das „erste“ Element im Array ist), und die Temperatur wird im Element 1 abgelegt.
 
-    Die Temperatur wird aus dem 1. Element des Arrays gelesen und auf der seriellen Schnittstelle ausgegeben.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Die Temperatur wird in Celsius gelesen. Für Amerikaner: Um dies in Fahrenheit umzurechnen, teilen Sie den Celsius-Wert durch 5, multiplizieren Sie dann mit 9 und addieren Sie 32. Zum Beispiel wird eine Temperatur von 20°C zu ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Bauen und laden Sie den Code auf das Wio Terminal hoch.
+1. Kompilieren Sie den Code und laden Sie ihn auf das Wio Terminal hoch.
 
-    > ⚠️ Sie können [die Anweisungen zum Erstellen eines PlatformIO-Projekts in Projekt 1, Lektion 1 bei Bedarf nachlesen](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Bei Bedarf können Sie auf [die Anleitung zum Erstellen eines PlatformIO-Projekts in Projekt 1, Lektion 1 zurückgreifen](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Sobald der Code hochgeladen ist, können Sie die Temperatur mit dem seriellen Monitor überwachen:
+1. Nach dem Hochladen können Sie die Temperatur mit dem seriellen Monitor überwachen:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,9 +124,13 @@ Programmieren Sie das Gerät.
     Temperature: 24.00°C
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal).
+> 💁 Diesen Code finden Sie im Ordner [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Ihr Programm für den Temperatursensor war ein Erfolg!
+😀 Ihr Temperatursensorprogramm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

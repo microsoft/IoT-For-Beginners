@@ -1,16 +1,16 @@
-# Interaktion mit der physischen Welt durch Sensoren und Aktoren
+# Mit Sensoren und Aktoren mit der physischen Welt interagieren
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-3.cc3b7b4cd646de59.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-3.cc3b7b4cd646de59.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicke auf das Bild, um eine größere Version anzuzeigen.
 
-Diese Lektion wurde als Teil der [Hello IoT-Serie](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) vom [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) unterrichtet. Die Lektion wurde in zwei Videos aufgeteilt - eine einstündige Lektion und eine einstündige Sprechstunde, in der tiefer auf Teile der Lektion eingegangen und Fragen beantwortet wurden.
+Diese Lektion wurde im Rahmen der Reihe [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) des [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)unterrichtet. Die Lektion wurde in zwei Videos vermittelt – einer einstündigen Lektion und einer einstündigen Fragestunde, in der einzelne Teile der Lektion vertieft und Fragen beantwortet wurden.
 
-[![Lektion 3: Interaktion mit der physischen Welt durch Sensoren und Aktoren](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![Lektion 3: Mit Sensoren und Aktoren mit der physischen Welt interagieren](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Lektion 3: Interaktion mit der physischen Welt durch Sensoren und Aktoren - Sprechstunde](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Lektion 3: Mit Sensoren und Aktoren mit der physischen Welt interagieren – Fragestunde](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
-> 🎥 Klicken Sie auf die obigen Bilder, um die Videos anzusehen.
+> 🎥 Klicke auf die Bilder oben, um die Videos anzusehen
 
 ## Quiz vor der Lektion
 
@@ -18,41 +18,41 @@ Diese Lektion wurde als Teil der [Hello IoT-Serie](https://youtube.com/playlist?
 
 ## Einführung
 
-Diese Lektion führt zwei wichtige Konzepte für Ihr IoT-Gerät ein - Sensoren und Aktoren. Sie werden auch praktisch mit beiden arbeiten, indem Sie einen Lichtsensor zu Ihrem IoT-Projekt hinzufügen und dann eine LED einbauen, die durch Lichtpegel gesteuert wird, wodurch Sie effektiv ein Nachtlicht bauen.
+In dieser Lektion lernst du zwei wichtige Konzepte für dein IoT-Gerät kennen: Sensoren und Aktoren. Du probierst beide praktisch aus, indem du deinem IoT-Projekt zunächst einen Lichtsensor hinzufügst und anschließend eine LED, die abhängig von der Lichtstärke gesteuert wird. So baust du ein Nachtlicht.
 
 In dieser Lektion behandeln wir:
 
-* [Was sind Sensoren?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Einen Sensor verwenden](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Sensortypen](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Was sind Aktoren?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Einen Aktor verwenden](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Aktortypen](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Was sind Sensoren?](#what-are-sensors)
+* [Einen Sensor verwenden](#use-a-sensor)
+* [Sensortypen](#sensor-types)
+* [Was sind Aktoren?](#what-are-actuators)
+* [Einen Aktor verwenden](#use-an-actuator)
+* [Aktortypen](#actuator-types)
 
 ## Was sind Sensoren?
 
-Sensoren sind Hardwaregeräte, die die physische Welt erfassen - das heißt, sie messen eine oder mehrere Eigenschaften ihrer Umgebung und senden die Informationen an ein IoT-Gerät. Sensoren decken eine riesige Bandbreite an Geräten ab, da es so viele Dinge gibt, die gemessen werden können, von natürlichen Eigenschaften wie Lufttemperatur bis hin zu physischen Interaktionen wie Bewegung.
+Sensoren sind Hardwaregeräte, die die physische Welt erfassen – das heißt, sie messen eine oder mehrere Eigenschaften ihrer Umgebung und senden die Informationen an ein IoT-Gerät. Es gibt eine riesige Vielfalt an Sensoren, denn es lassen sich viele Dinge messen: von natürlichen Eigenschaften wie der Lufttemperatur bis hin zu physischen Interaktionen wie Bewegung.
 
-Einige gängige Sensoren sind:
+Zu den gängigen Sensoren gehören:
 
-* Temperatursensoren - diese messen die Lufttemperatur oder die Temperatur dessen, worin sie eingetaucht sind. Für Hobbyisten und Entwickler sind diese oft mit Luftdruck und Luftfeuchtigkeit in einem einzigen Sensor kombiniert.
-* Tasten - diese erkennen, wenn sie gedrückt wurden.
-* Lichtsensoren - diese erkennen Lichtpegel und können für bestimmte Farben, UV-Licht, IR-Licht oder allgemeines sichtbares Licht ausgelegt sein.
-* Kameras - diese erfassen eine visuelle Darstellung der Welt, indem sie ein Foto aufnehmen oder ein Video streamen.
-* Beschleunigungsmesser - diese erkennen Bewegungen in mehreren Richtungen.
-* Mikrofone - diese erfassen Geräusche, entweder allgemeine Geräuschpegel oder gerichtete Geräusche.
+* Temperatursensoren – sie erfassen die Lufttemperatur oder die Temperatur des Mediums, in das sie eingetaucht sind. Für Hobbyisten und Entwickler werden sie oft zusammen mit Luftdruck- und Feuchtigkeitssensoren in einem einzigen Sensor kombiniert.
+* Tasten – sie erkennen, wenn sie gedrückt werden.
+* Lichtsensoren – sie erkennen die Lichtstärke und können auf bestimmte Farben, UV-Licht, IR-Licht oder allgemein sichtbares Licht ausgelegt sein.
+* Kameras – sie erfassen eine visuelle Darstellung der Welt, indem sie ein Foto aufnehmen oder ein Video streamen.
+* Beschleunigungssensoren – sie erfassen Bewegungen in mehreren Richtungen.
+* Mikrofone – sie erfassen Schall, entweder den allgemeinen Geräuschpegel oder die Richtung des Schalls.
 
-✅ Recherchieren Sie. Welche Sensoren hat Ihr Telefon?
+✅ Recherchiere ein wenig. Welche Sensoren hat dein Smartphone?
 
-Alle Sensoren haben eines gemeinsam - sie wandeln das, was sie erfassen, in ein elektrisches Signal um, das von einem IoT-Gerät interpretiert werden kann. Wie dieses elektrische Signal interpretiert wird, hängt vom Sensor sowie vom Kommunikationsprotokoll ab, das zur Kommunikation mit dem IoT-Gerät verwendet wird.
+Alle Sensoren haben eines gemeinsam: Sie wandeln das, was sie erfassen, in ein elektrisches Signal um, das von einem IoT-Gerät interpretiert werden kann. Wie dieses elektrische Signal interpretiert wird, hängt vom Sensor und vom Kommunikationsprotokoll ab, über das die Kommunikation mit dem IoT-Gerät erfolgt.
 
 ## Einen Sensor verwenden
 
-Folgen Sie der entsprechenden Anleitung unten, um einen Sensor zu Ihrem IoT-Gerät hinzuzufügen:
+Folge der passenden Anleitung unten, um deinem IoT-Gerät einen Sensor hinzuzufügen:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Einplatinencomputer - Raspberry Pi](pi-sensor.md)
-* [Einplatinencomputer - Virtuelles Gerät](virtual-device-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-sensor.md)
+* [Einplatinencomputer – Raspberry Pi](pi-sensor.md)
+* [Einplatinencomputer – virtuelles Gerät](virtual-device-sensor.md)
 
 ## Sensortypen
 
@@ -60,160 +60,165 @@ Sensoren sind entweder analog oder digital.
 
 ### Analoge Sensoren
 
-Einige der grundlegendsten Sensoren sind analoge Sensoren. Diese Sensoren erhalten eine Spannung vom IoT-Gerät, die Sensorbauteile passen diese Spannung an, und die Spannung, die vom Sensor zurückgegeben wird, wird gemessen, um den Sensorwert zu erhalten.
+Zu den einfachsten Sensoren gehören analoge Sensoren. Das IoT-Gerät liefert diesen Sensoren eine Spannung. Die Sensorkomponenten verändern diese Spannung, und die vom Sensor zurückgegebene Spannung wird gemessen, um den Sensorwert zu ermitteln.
 
-> 🎓 Spannung ist ein Maß dafür, wie stark der Antrieb ist, Elektrizität von einem Ort zu einem anderen zu bewegen, z. B. vom Pluspol einer Batterie zum Minuspol. Zum Beispiel hat eine Standard-AA-Batterie 1,5V (V ist das Symbol für Volt) und kann Elektrizität mit einer Kraft von 1,5V von ihrem Pluspol zu ihrem Minuspol bewegen. Unterschiedliche elektrische Hardware benötigt unterschiedliche Spannungen, um zu funktionieren, z. B. kann eine LED mit 2-3V leuchten, aber eine 100W-Glühbirne würde 240V benötigen. Mehr über Spannung können Sie auf der [Wikipedia-Seite über Spannung](https://wikipedia.org/wiki/Voltage) lesen.
+> 🎓 Spannung ist ein Maß dafür, wie stark die elektrische Ladung dazu angetrieben wird, von einem Ort zum anderen zu fließen, zum Beispiel vom Pluspol einer Batterie zum Minuspol. Eine handelsübliche AA-Batterie hat beispielsweise eine Spannung von 1,5 V (V ist das Symbol für Volt) und kann Strom mit einer Spannung von 1,5 V vom Pluspol zum Minuspol treiben. Verschiedene elektrische Geräte benötigen unterschiedliche Spannungen, um zu funktionieren. Eine LED leuchtet beispielsweise bei 2–3 V, während eine 100-W-Glühlampe 240 V benötigt. Mehr über Spannung erfährst du auf der [Wikipedia-Seite zur Spannung](https://wikipedia.org/wiki/Voltage).
 
-Ein Beispiel hierfür ist ein Potentiometer. Dies ist ein Drehregler, den Sie zwischen zwei Positionen drehen können, und der Sensor misst die Drehung.
+Ein Beispiel dafür ist ein Potentiometer. Das ist ein Drehregler, den du zwischen zwei Positionen drehen kannst, wobei der Sensor die Drehung misst.
 
-![Ein Potentiometer, das auf einen mittleren Punkt eingestellt ist, erhält 5 Volt und gibt 3,8 Volt zurück](../../../../../translated_images/de/potentiometer.35a348b9ce22f6ec.webp)
+![Ein Potentiometer ist auf eine mittlere Position eingestellt: Es erhält 5 Volt und gibt 3,8 Volt zurück](../../../../../translated_images/de/potentiometer.35a348b9ce22f6ec.webp)
 
-Das IoT-Gerät sendet ein elektrisches Signal an das Potentiometer mit einer Spannung, z. B. 5 Volt (5V). Wenn das Potentiometer angepasst wird, ändert sich die Spannung, die auf der anderen Seite herauskommt. Stellen Sie sich vor, Sie haben ein Potentiometer, das als Drehregler von 0 bis [11](https://wikipedia.org/wiki/Up_to_eleven) beschriftet ist, wie ein Lautstärkeregler an einem Verstärker. Wenn das Potentiometer in der vollständig ausgeschalteten Position (0) ist, kommen 0V (0 Volt) heraus. Wenn es in der vollständig eingeschalteten Position (11) ist, kommen 5V (5 Volt) heraus.
+Das IoT-Gerät sendet ein elektrisches Signal mit einer bestimmten Spannung, zum Beispiel 5 Volt, an das Potentiometer (5 V). Wenn du das Potentiometer verstellst, ändert sich die Spannung, die auf der anderen Seite herauskommt. Stell dir vor, du hast ein Potentiometer mit einem Drehregler, dessen Skala von 0 bis [11](https://wikipedia.org/wiki/Up_to_eleven), wie etwa bei einem Lautstärkeregler an einem Verstärker. Wenn das Potentiometer vollständig ausgeschaltet ist (0) dann kommen 0 V (0 Volt) heraus. Wenn es vollständig eingeschaltet ist (11), kommen 5 V (5 Volt) heraus.
 
-> 🎓 Dies ist eine Vereinfachung, und Sie können mehr über Potentiometer und veränderliche Widerstände auf der [Wikipedia-Seite über Potentiometer](https://wikipedia.org/wiki/Potentiometer) lesen.
+> 🎓 Das ist eine starke Vereinfachung. Mehr über Potentiometer und variable Widerstände erfährst du auf der [Wikipedia-Seite zum Potentiometer](https://wikipedia.org/wiki/Potentiometer).
 
-Die Spannung, die aus dem Sensor kommt, wird dann vom IoT-Gerät gelesen, und das Gerät kann darauf reagieren. Je nach Sensor kann diese Spannung ein beliebiger Wert sein oder einer standardisierten Einheit entsprechen. Beispielsweise ändert ein analoger Temperatursensor, der auf einem [Thermistor](https://wikipedia.org/wiki/Thermistor) basiert, seinen Widerstand in Abhängigkeit von der Temperatur. Die Ausgangsspannung kann dann durch Berechnungen im Code in eine Temperatur in Kelvin und entsprechend in °C oder °F umgewandelt werden.
+Die vom Sensor ausgegebene Spannung wird anschließend vom IoT-Gerät ausgelesen, das darauf reagieren kann. Je nach Sensor kann diese Spannung einen beliebigen Wert haben oder einer standardisierten Einheit entsprechen. Ein analoger Temperatursensor auf Basis eines [Thermistors](https://wikipedia.org/wiki/Thermistor) ändert beispielsweise abhängig von der Temperatur seinen Widerstand. Die Ausgangsspannung kann dann mithilfe von Berechnungen im Code in eine Temperatur in Kelvin und entsprechend in °C oder °F umgerechnet werden.
 
-✅ Was glauben Sie, passiert, wenn der Sensor eine höhere Spannung zurückgibt, als gesendet wurde (z. B. von einer externen Stromquelle)? ⛔️ TESTEN SIE DAS NICHT AUS.
+✅ Was glaubst du, passiert, wenn der Sensor eine höhere Spannung zurückgibt, als an ihn gesendet wurde (zum Beispiel von einer externen Stromversorgung)? ⛔️ Probiere das NICHT aus.
 
-#### Analog-Digital-Umwandlung
+#### Analog-Digital-Wandlung
 
-IoT-Geräte sind digital - sie können nicht mit analogen Werten arbeiten, sondern nur mit 0 und 1. Das bedeutet, dass analoge Sensorwerte in ein digitales Signal umgewandelt werden müssen, bevor sie verarbeitet werden können. Viele IoT-Geräte verfügen über Analog-Digital-Wandler (ADCs), um analoge Eingaben in digitale Darstellungen ihrer Werte umzuwandeln. Sensoren können auch über eine Anschlussplatine mit ADCs arbeiten. Beispielsweise verbinden sich analoge Sensoren im Seeed Grove-Ökosystem mit einem Raspberry Pi über spezifische Ports auf einem 'Hat', das auf dem Pi sitzt und mit den GPIO-Pins des Pi verbunden ist. Dieses Hat verfügt über einen ADC, der die Spannung in ein digitales Signal umwandelt, das über die GPIO-Pins des Pi gesendet werden kann.
+IoT-Geräte sind digital – sie können nicht mit analogen Werten arbeiten, sondern nur mit Nullen und Einsen. Daher müssen analoge Sensorwerte erst in ein digitales Signal umgewandelt werden, bevor sie verarbeitet werden können. Viele IoT-Geräte verfügen über Analog-Digital-Wandler (ADCs) um analoge Eingangssignale in digitale Darstellungen ihrer Werte umzuwandeln. Sensoren können auch über eine Anschlussplatine mit ADCs verbunden werden. Im Seeed-Grove-Ökosystem mit einem Raspberry Pi werden analoge Sensoren beispielsweise an bestimmte Anschlüsse eines „Hats“ angeschlossen, der auf dem Pi sitzt und mit den GPIO-Pins des Pi verbunden ist. Dieser Hat verfügt über einen ADC, der die Spannung in ein digitales Signal umwandelt, das über die GPIO-Pins des Pi ausgegeben werden kann.
 
-Stellen Sie sich vor, Sie haben einen analogen Lichtsensor, der mit einem IoT-Gerät verbunden ist, das mit 3,3V arbeitet und einen Wert von 1V zurückgibt. Diese 1V bedeuten in der digitalen Welt nichts und müssen daher umgewandelt werden. Die Spannung wird mit einer Skala, die vom Gerät und Sensor abhängt, in einen analogen Wert umgewandelt. Ein Beispiel ist der Seeed Grove-Lichtsensor, der Werte von 0 bis 1.023 ausgibt. Für diesen Sensor, der mit 3,3V arbeitet, würde eine Ausgangsspannung von 1V einem Wert von 300 entsprechen. Ein IoT-Gerät kann mit 300 als analogem Wert nichts anfangen, daher würde der Wert vom Grove-Hat in `0000000100101100`, die Binärdarstellung von 300, umgewandelt. Dies würde dann vom IoT-Gerät verarbeitet.
+Stell dir vor, ein analoger Lichtsensor ist mit einem IoT-Gerät verbunden, das 3,3 V verwendet, und gibt einen Wert von 1 V zurück. Dieser Wert von 1 V hat in der digitalen Welt keine Bedeutung und muss daher umgewandelt werden. Die Spannung wird anhand einer Skala, die vom Gerät und Sensor abhängt, in einen analogen Wert umgerechnet. Ein Beispiel ist der Seeed-Grove-Lichtsensor, der Werte von 0 bis 1.023 ausgibt. Bei diesem Sensor, der mit 3,3 V betrieben wird, entspricht eine Ausgangsspannung von 1 V einem Wert von 300. Ein IoT-Gerät kann 300 nicht als analogen Wert verarbeiten, daher würde der Wert umgewandelt in `0000000100101100`, die Binärdarstellung von 300, durch den Grove Hat. Anschließend würde das IoT-Gerät diesen Wert verarbeiten.
 
-✅ Wenn Sie Binärzahlen nicht kennen, recherchieren Sie ein wenig, um zu lernen, wie Zahlen durch 0 und 1 dargestellt werden. Die [BBC Bitesize Einführung in Binärzahlen](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) ist ein großartiger Ausgangspunkt.
+✅ Wenn du das Binärsystem nicht kennst, recherchiere kurz, um zu erfahren, wie Zahlen mit Nullen und Einsen dargestellt werden. Die [Einführung in das Binärsystem von BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) ist ein guter Ausgangspunkt.
 
-Aus der Perspektive des Programmierens wird dies normalerweise von Bibliotheken gehandhabt, die mit den Sensoren geliefert werden, sodass Sie sich nicht selbst um diese Umwandlung kümmern müssen. Für den Grove-Lichtsensor würden Sie die Python-Bibliothek verwenden und die `light`-Eigenschaft aufrufen oder die Arduino-Bibliothek verwenden und `analogRead` aufrufen, um einen Wert von 300 zu erhalten.
+Aus Sicht der Programmierung wird all dies normalerweise von den mit den Sensoren gelieferten Bibliotheken übernommen, sodass du dich nicht selbst um diese Umwandlung kümmern musst. Für den Grove-Lichtsensor würdest du die Python-Bibliothek verwenden und die `light` Eigenschaft `analogRead` aufrufen, um den Wert 300 zu erhalten.
 
 ### Digitale Sensoren
 
-Digitale Sensoren erfassen wie analoge Sensoren die Welt um sie herum durch Änderungen der elektrischen Spannung. Der Unterschied besteht darin, dass sie ein digitales Signal ausgeben, entweder indem sie nur zwei Zustände messen oder einen eingebauten ADC verwenden. Digitale Sensoren werden immer häufiger, um die Notwendigkeit eines ADCs entweder in einer Anschlussplatine oder im IoT-Gerät selbst zu vermeiden.
+Digitale Sensoren erfassen wie analoge Sensoren ihre Umgebung mithilfe von Änderungen der elektrischen Spannung. Der Unterschied besteht darin, dass sie ein digitales Signal ausgeben – entweder indem sie nur zwei Zustände messen oder indem sie einen integrierten ADC verwenden. Digitale Sensoren werden immer häufiger eingesetzt, damit kein ADC auf einer Anschlussplatine oder im IoT-Gerät selbst benötigt wird.
 
-Der einfachste digitale Sensor ist ein Knopf oder Schalter. Dies ist ein Sensor mit zwei Zuständen, ein oder aus.
+Der einfachste digitale Sensor ist eine Taste oder ein Schalter. Dieser Sensor hat zwei Zustände: ein oder aus.
 
-![Ein Knopf erhält 5 Volt. Wenn er nicht gedrückt wird, gibt er 0 Volt zurück, wenn er gedrückt wird, gibt er 5 Volt zurück](../../../../../translated_images/de/button.eadb560b77ac45e5.webp)
+![An eine Taste werden 5 Volt angelegt. Ist sie nicht gedrückt, gibt sie 0 Volt zurück; ist sie gedrückt, gibt sie 5 Volt zurück](../../../../../translated_images/de/button.eadb560b77ac45e5.webp)
 
-Pins an IoT-Geräten wie GPIO-Pins können dieses Signal direkt als 0 oder 1 messen. Wenn die gesendete Spannung mit der zurückgegebenen Spannung übereinstimmt, wird der Wert 1 gelesen, andernfalls wird der Wert 0 gelesen. Es ist keine Umwandlung des Signals erforderlich, es kann nur 1 oder 0 sein.
+Pins an IoT-Geräten, etwa GPIO-Pins, können dieses Signal direkt als 0 oder 1 messen. Ist die angelegte Spannung gleich der zurückgegebenen Spannung, wird der Wert 1 ausgelesen, andernfalls der Wert 0. Das Signal muss nicht umgewandelt werden; es kann nur 1 oder 0 sein.
 
-> 💁 Spannungen sind nie exakt, insbesondere da die Bauteile in einem Sensor einen gewissen Widerstand haben, daher gibt es normalerweise eine Toleranz. Beispielsweise arbeiten die GPIO-Pins eines Raspberry Pi mit 3,3V und lesen ein Rücksignal über 1,8V als 1, unter 1,8V als 0.
+> 💁 Spannungen sind nie exakt, insbesondere weil die Komponenten in einem Sensor einen gewissen Widerstand haben. Daher gibt es normalerweise eine Toleranz. Die GPIO-Pins eines Raspberry Pi arbeiten beispielsweise mit 3,3 V und lesen ein Rücksignal über 1,8 V als 1 und unter 1,8 V als 0 aus.
 
-* 3,3V gehen in den Knopf. Der Knopf ist aus, also kommen 0V heraus, was einen Wert von 0 ergibt.
-* 3,3V gehen in den Knopf. Der Knopf ist an, also kommen 3,3V heraus, was einen Wert von 1 ergibt.
+* An die Taste werden 3,3 V angelegt. Die Taste ist ausgeschaltet, daher kommen 0 V heraus; der Wert ist somit 0
+* An die Taste werden 3,3 V angelegt. Die Taste ist eingeschaltet, daher kommen 3,3 V heraus; der Wert ist somit 1
 
-Fortschrittlichere digitale Sensoren lesen analoge Werte und wandeln sie dann mit eingebauten ADCs in digitale Signale um. Beispielsweise verwendet ein digitaler Temperatursensor immer noch ein Thermoelement wie ein analoger Sensor und misst immer noch die Änderung der Spannung, die durch den Widerstand des Thermoelements bei der aktuellen Temperatur verursacht wird. Anstatt einen analogen Wert zurückzugeben und sich auf das Gerät oder die Anschlussplatine zu verlassen, um ihn in ein digitales Signal umzuwandeln, wandelt ein im Sensor eingebauter ADC den Wert um und sendet ihn als Reihe von 0 und 1 an das IoT-Gerät. Diese 0 und 1 werden auf die gleiche Weise wie das digitale Signal für einen Knopf gesendet, wobei 1 die volle Spannung und 0 0V darstellt.
+Komplexere digitale Sensoren erfassen analoge Werte und wandeln sie anschließend mithilfe integrierter ADCs in digitale Signale um. Ein digitaler Temperatursensor verwendet beispielsweise wie ein analoger Sensor weiterhin ein Thermoelement und misst nach wie vor die durch den Widerstand des Thermoelements bei der aktuellen Temperatur verursachte Spannungsänderung. Statt einen analogen Wert auszugeben und sich darauf zu verlassen, dass das Gerät oder die Anschlussplatine ihn in ein digitales Signal umwandelt, wandelt ein im Sensor integrierter ADC den Wert um und sendet ihn als Folge von Nullen und Einsen an das IoT-Gerät. Diese Nullen und Einsen werden genauso wie das digitale Signal einer Taste gesendet: 1 entspricht der vollen Spannung, 0 entspricht 0 V.
 
-![Ein digitaler Temperatursensor wandelt eine analoge Messung in Binärdaten um, wobei 0 0 Volt und 1 5 Volt entspricht, bevor er sie an ein IoT-Gerät sendet](../../../../../translated_images/de/temperature-as-digital.85004491b977bae1.webp)
+![Ein digitaler Temperatursensor wandelt einen analogen Messwert in Binärdaten um, wobei 0 für 0 Volt und 1 für 5 Volt steht, bevor er sie an ein IoT-Gerät sendet](../../../../../translated_images/de/temperature-as-digital.85004491b977bae1.webp)
 
-Das Senden digitaler Daten ermöglicht es Sensoren, komplexer zu werden und detailliertere Daten zu senden, sogar verschlüsselte Daten für sichere Sensoren. Ein Beispiel ist eine Kamera. Dies ist ein Sensor, der ein Bild aufnimmt und es als digitale Daten, die dieses Bild enthalten, normalerweise in einem komprimierten Format wie JPEG, an das IoT-Gerät sendet. Sie kann sogar Videos streamen, indem sie Bilder aufnimmt und entweder das vollständige Bild Bild für Bild oder einen komprimierten Videostream sendet.
+Durch das Senden digitaler Daten können Sensoren komplexer werden und detailliertere Daten übertragen, bei sicheren Sensoren sogar verschlüsselte Daten. Ein Beispiel ist eine Kamera. Sie erfasst ein Bild und sendet es als digitale Daten, die dieses Bild enthalten, in der Regel in einem komprimierten Format wie JPEG, das vom IoT-Gerät ausgelesen werden kann. Sie kann sogar Videos streamen, indem sie Bilder aufnimmt und entweder jedes Bild vollständig oder einen komprimierten Videostream sendet.
 
 ## Was sind Aktoren?
 
-Aktoren sind das Gegenteil von Sensoren - sie wandeln ein elektrisches Signal von Ihrem IoT-Gerät in eine Interaktion mit der physischen Welt um, wie z. B. das Abgeben von Licht oder Ton oder das Bewegen eines Motors.
+Aktoren sind das Gegenteil von Sensoren: Sie wandeln ein elektrisches Signal von deinem IoT-Gerät in eine Interaktion mit der physischen Welt um, zum Beispiel indem sie Licht oder Ton erzeugen oder einen Motor bewegen.
 
-Einige gängige Aktoren sind:
+Zu den gängigen Aktoren gehören:
 
-* LED - diese geben Licht ab, wenn sie eingeschaltet werden.
-* Lautsprecher - diese geben Töne basierend auf dem gesendeten Signal ab, von einem einfachen Summer bis zu einem Lautsprecher, der Musik abspielen kann.
-* Schrittmotor - diese wandeln ein Signal in eine definierte Drehung um, z. B. das Drehen eines Reglers um 90°.
-* Relais - diese sind Schalter, die durch ein elektrisches Signal ein- oder ausgeschaltet werden können. Sie ermöglichen es einer kleinen Spannung von einem IoT-Gerät, größere Spannungen zu schalten.
-* Bildschirme - diese sind komplexere Aktoren und zeigen Informationen auf einem Multi-Segment-Display an. Bildschirme reichen von einfachen LED-Anzeigen bis hin zu hochauflösenden Videomonitoren.
+* LED – sie leuchten, wenn sie eingeschaltet werden
+* Lautsprecher – sie erzeugen entsprechend dem an sie gesendeten Signal einen Ton. Das reicht von einem einfachen Summer bis hin zu einem Lautsprecher, der Musik abspielen kann
+* Schrittmotor – er wandelt ein Signal in eine genau festgelegte Drehung um, zum Beispiel in eine 90°-Drehung eines Reglers
+* Relais – das sind Schalter, die durch ein elektrisches Signal ein- oder ausgeschaltet werden können. Sie ermöglichen es, mit einer niedrigen Spannung von einem IoT-Gerät höhere Spannungen zu schalten.
+* Bildschirme – das sind komplexere Aktoren, die Informationen auf einer mehrstelligen Anzeige darstellen. Die Bandbreite reicht von einfachen LED-Anzeigen bis hin zu hochauflösenden Videomonitoren.
 
-✅ Recherchieren Sie. Welche Aktoren hat Ihr Telefon?
+✅ Recherchiere ein wenig. Welche Aktoren hat dein Smartphone?
 
 ## Einen Aktor verwenden
 
-Folgen Sie der entsprechenden Anleitung unten, um einen Aktor zu Ihrem IoT-Gerät hinzuzufügen, der durch den Sensor gesteuert wird, um ein IoT-Nachtlicht zu bauen. Es wird Lichtpegel vom Lichtsensor erfassen und einen Aktor in Form einer LED verwenden, um Licht abzugeben, wenn der erkannte Lichtpegel zu niedrig ist.
+Folge der passenden Anleitung unten, um deinem IoT-Gerät einen Aktor hinzuzufügen, der vom Sensor gesteuert wird, und so ein IoT-Nachtlicht zu bauen. Es erfasst die Lichtstärke mit dem Lichtsensor und verwendet eine LED als Aktor, um Licht abzugeben, wenn die erkannte Lichtstärke zu niedrig ist.
 
-![Ein Flussdiagramm der Aufgabe, das zeigt, wie Lichtpegel gelesen und überprüft werden und die LED gesteuert wird](../../../../../translated_images/de/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Ein Flussdiagramm der Aufgabe, das zeigt, wie die Lichtstärke erfasst und überprüft wird und wie die LED gesteuert wird](../../../../../translated_images/de/assignment-1-flow.7552a51acb1a5ec8.webp)
 
-* [Arduino - Wio Terminal](wio-terminal-actuator.md)
-* [Einplatinencomputer - Raspberry Pi](pi-actuator.md)
-* [Einplatinencomputer - Virtuelles Gerät](virtual-device-actuator.md)
+* [Arduino – Wio Terminal](wio-terminal-actuator.md)
+* [Einplatinencomputer – Raspberry Pi](pi-actuator.md)
+* [Einplatinencomputer – virtuelles Gerät](virtual-device-actuator.md)
 
 ## Aktortypen
 
-Wie Sensoren sind Aktoren entweder analog oder digital.
+Wie Sensoren sind auch Aktoren entweder analog oder digital.
 
 ### Analoge Aktoren
 
-Analoge Aktoren nehmen ein analoges Signal und wandeln es in eine Art Interaktion um, wobei sich die Interaktion je nach angelegter Spannung ändert.
+Analoge Aktoren nehmen ein analoges Signal entgegen und wandeln es in eine bestimmte Art von Interaktion um, wobei sich die Interaktion abhängig von der angelegten Spannung verändert.
 
-Ein Beispiel ist ein dimmbares Licht, wie Sie es vielleicht in Ihrem Haus haben. Die Menge der angelegten Spannung bestimmt, wie hell es leuchtet.
-![Eine Lampe, die bei niedriger Spannung gedimmt und bei höherer Spannung heller ist](../../../../../translated_images/de/dimmable-light.9ceffeb195dec1a8.webp)
+Ein Beispiel ist eine dimmbare Lampe, wie die, die du vielleicht zu Hause hast. Die an die Lampe angelegte Spannung bestimmt, wie hell sie leuchtet.
 
-Wie bei Sensoren arbeiten IoT-Geräte mit digitalen Signalen, nicht mit analogen. Das bedeutet, dass ein IoT-Gerät einen Digital-zu-Analog-Wandler (DAC) benötigt, entweder direkt im Gerät oder auf einer Anschlussplatine, um ein analoges Signal zu senden. Dieser Wandler konvertiert die 0en und 1en des IoT-Geräts in eine analoge Spannung, die der Aktuator verwenden kann.
+![Eine Lampe leuchtet bei niedriger Spannung gedimmt und bei höherer Spannung heller](../../../../../translated_images/de/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Was denkst du, passiert, wenn das IoT-Gerät eine höhere Spannung sendet, als der Aktuator verarbeiten kann?  
-⛔️ TESTE DAS NICHT AUS.
+Wie bei Sensoren arbeitet auch das IoT-Gerät selbst mit digitalen und nicht mit analogen Signalen. Das bedeutet: Um ein analoges Signal zu senden, benötigt das IoT-Gerät einen Digital-Analog-Wandler (DAC), entweder direkt auf dem IoT-Gerät oder auf einer Anschlussplatine. Dieser wandelt die Nullen und Einsen des IoT-Geräts in eine analoge Spannung um, die der Aktor verwenden kann.
+
+✅ Was glaubst du, passiert, wenn das IoT-Gerät eine höhere Spannung sendet, als der Aktor verträgt?
+⛔️ PROBIERE DAS NICHT AUS.
 
 #### Pulsweitenmodulation
 
-Eine weitere Möglichkeit, digitale Signale eines IoT-Geräts in ein analoges Signal umzuwandeln, ist die Pulsweitenmodulation (PWM). Dabei werden viele kurze digitale Impulse gesendet, die wie ein analoges Signal wirken.
+Eine weitere Möglichkeit, digitale Signale eines IoT-Geräts in ein analoges Signal umzuwandeln, ist die Pulsweitenmodulation. Dabei werden viele kurze digitale Impulse gesendet, die sich wie ein analoges Signal verhalten.
 
-Zum Beispiel kannst du PWM verwenden, um die Geschwindigkeit eines Motors zu steuern.
+Du kannst PWM beispielsweise verwenden, um die Drehzahl eines Motors zu steuern.
 
-Stell dir vor, du steuerst einen Motor mit einer 5V-Stromversorgung. Du sendest einen kurzen Impuls an deinen Motor, indem du die Spannung für zwei Hundertstelsekunden (0,02s) auf hoch (5V) schaltest. In dieser Zeit kann sich der Motor um ein Zehntel einer Umdrehung oder 36° drehen. Das Signal pausiert dann für zwei Hundertstelsekunden (0,02s), indem ein niedriges Signal (0V) gesendet wird. Jeder Zyklus von "an" und "aus" dauert 0,04s. Der Zyklus wiederholt sich.
+Stell dir vor, du steuerst einen Motor mit einer 5-V-Versorgung. Du sendest einen kurzen Impuls an deinen Motor und schaltest die Spannung auf den hohen Pegel (5V) für zwei Hundertstelsekunden (0.02s). Während dieser Zeit kann sich dein Motor um ein Zehntel einer Umdrehung oder um 36° drehen. Anschließend pausiert das Signal für zwei Hundertstelsekunden (0.02s), wobei ein niedriges Signal gesendet wird (0V). Jeder Ein-Aus-Zyklus dauert 0,04 s. Dann wiederholt sich der Zyklus.
 
-![Pulsweitenmodulation: Drehung eines Motors mit 150 U/min](../../../../../translated_images/de/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Drehung eines Motors bei 150 U/min durch Pulsweitenmodulation](../../../../../translated_images/de/pwm-motor-150rpm.83347ac04ca38482.webp)
 
-Das bedeutet, dass in einer Sekunde 25 5V-Impulse von jeweils 0,02s gesendet werden, die den Motor drehen, gefolgt von jeweils 0,02s Pause mit 0V, in denen der Motor nicht dreht. Jeder Impuls dreht den Motor um ein Zehntel einer Umdrehung, was bedeutet, dass der Motor 2,5 Umdrehungen pro Sekunde vollendet. Du hast ein digitales Signal verwendet, um den Motor mit 2,5 Umdrehungen pro Sekunde oder 150 [Umdrehungen pro Minute](https://wikipedia.org/wiki/Revolutions_per_minute) (eine nicht standardisierte Maßeinheit für Rotationsgeschwindigkeit) zu drehen.
+Das bedeutet, dass du in einer Sekunde 25 Impulse mit 5 V und einer Dauer von 0,02 s hast, die den Motor drehen. Auf jeden Impuls folgt eine Pause von 0,02 s bei 0 V, während der sich der Motor nicht dreht. Jeder Impuls dreht den Motor um ein Zehntel einer Umdrehung. Somit vollführt der Motor 2,5 Umdrehungen pro Sekunde. Du hast ein digitales Signal verwendet, um den Motor mit 2,5 Umdrehungen pro Sekunde oder 150 [Umdrehungen pro Minute](https://wikipedia.org/wiki/Revolutions_per_minute) (einem nicht standardisierten Maß für die Drehgeschwindigkeit).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Wenn ein PWM-Signal die Hälfte der Zeit "an" und die andere Hälfte "aus" ist, spricht man von einem [50%-Duty-Cycle](https://wikipedia.org/wiki/Duty_cycle). Duty-Cycles werden als Prozentsatz der Zeit gemessen, in der das Signal im "an"-Zustand im Vergleich zum "aus"-Zustand ist.
+> 🎓 Wenn ein PWM-Signal die Hälfte der Zeit eingeschaltet und die andere Hälfte ausgeschaltet ist, spricht man von einem [Tastverhältnis von 50 %](https://wikipedia.org/wiki/Duty_cycle). Tastverhältnisse werden als Prozentsatz der Zeit gemessen, in der das Signal im eingeschalteten Zustand ist, bezogen auf die Zeit im ausgeschalteten Zustand.
 
-![Pulsweitenmodulation: Drehung eines Motors mit 75 U/min](../../../../../translated_images/de/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Drehung eines Motors bei 75 U/min durch Pulsweitenmodulation](../../../../../translated_images/de/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Du kannst die Motorgeschwindigkeit ändern, indem du die Länge der Impulse veränderst. Zum Beispiel kannst du bei demselben Motor die Zykluszeit von 0,04s beibehalten, aber die "an"-Impulse auf 0,01s halbieren und die "aus"-Impulse auf 0,03s verlängern. Du hast dieselbe Anzahl von Impulsen pro Sekunde (25), aber jeder "an"-Impuls ist halb so lang. Ein halb so langer Impuls dreht den Motor nur um ein Zwanzigstel einer Umdrehung, und bei 25 Impulsen pro Sekunde vollendet der Motor 1,25 Umdrehungen pro Sekunde oder 75 U/min. Durch die Änderung der Impulslänge eines digitalen Signals hast du die Geschwindigkeit eines analogen Motors halbiert.
+Du kannst die Motordrehzahl ändern, indem du die Impulsdauer veränderst. Beim selben Motor kannst du beispielsweise die Zyklusdauer von 0,04 s beibehalten, den Einschaltimpuls auf 0,01 s halbieren und den Ausschaltimpuls auf 0,03 s verlängern. Die Anzahl der Impulse pro Sekunde bleibt gleich (25), aber jeder Einschaltimpuls ist nur halb so lang. Ein halb so langer Impuls dreht den Motor nur um ein Zwanzigstel einer Umdrehung. Bei 25 Impulsen pro Sekunde vollführt er 1,25 Umdrehungen pro Sekunde oder 75 U/min. Indem du die Impulsdauer eines digitalen Signals änderst, hast du die Drehzahl eines analogen Motors halbiert.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Wie würdest du die Motorrotation gleichmäßig halten, insbesondere bei niedrigen Geschwindigkeiten? Würdest du eine kleine Anzahl langer Impulse mit langen Pausen oder viele sehr kurze Impulse mit sehr kurzen Pausen verwenden?
+✅ Wie würdest du dafür sorgen, dass sich der Motor gleichmäßig dreht, insbesondere bei niedrigen Drehzahlen? Würdest du eine kleine Anzahl langer Impulse mit langen Pausen oder viele sehr kurze Impulse mit sehr kurzen Pausen verwenden?
 
-> 💁 Einige Sensoren verwenden ebenfalls PWM, um analoge Signale in digitale Signale umzuwandeln.
+> 💁 Auch bei einigen Sensoren wird PWM verwendet, um analoge Signale in digitale Signale umzuwandeln.
 
-> 🎓 Du kannst mehr über Pulsweitenmodulation auf der [Wikipedia-Seite zur Pulsweitenmodulation](https://wikipedia.org/wiki/Pulse-width_modulation) lesen.
+> 🎓 Mehr über Pulsweitenmodulation erfährst du auf der [Wikipedia-Seite zur Pulsweitenmodulation](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Digitale Aktuatoren
+### Digitale Aktoren
 
-Digitale Aktuatoren, wie digitale Sensoren, haben entweder zwei Zustände, die durch eine hohe oder niedrige Spannung gesteuert werden, oder sie haben einen eingebauten DAC, der ein digitales Signal in ein analoges umwandeln kann.
+Digitale Aktoren haben wie digitale Sensoren entweder zwei Zustände, die durch eine hohe oder niedrige Spannung gesteuert werden, oder einen integrierten DAC, der ein digitales Signal in ein analoges umwandeln kann.
 
-Ein einfacher digitaler Aktuator ist eine LED. Wenn ein Gerät ein digitales Signal von 1 sendet, wird eine hohe Spannung gesendet, die die LED zum Leuchten bringt. Wenn ein digitales Signal von 0 gesendet wird, fällt die Spannung auf 0V und die LED erlischt.
+Ein einfacher digitaler Aktor ist eine LED. Wenn ein Gerät ein digitales Signal mit dem Wert 1 sendet, wird eine hohe Spannung angelegt und die LED leuchtet. Wird ein digitales Signal mit dem Wert 0 gesendet, sinkt die Spannung auf 0 V und die LED erlischt.
 
-![Eine LED ist bei 0 Volt aus und bei 5V an](../../../../../translated_images/de/led.ec6d94f66676a174.webp)
+![Eine LED ist bei 0 Volt aus und bei 5 V an](../../../../../translated_images/de/led.ec6d94f66676a174.webp)
 
-✅ Welche anderen einfachen 2-Zustands-Aktuatoren fallen dir ein? Ein Beispiel ist ein Solenoid, ein Elektromagnet, der aktiviert werden kann, um Dinge wie das Bewegen eines Türbolzens zum Verriegeln/Entriegeln einer Tür zu erledigen.
+✅ Welche anderen einfachen Aktoren mit zwei Zuständen fallen dir ein? Ein Beispiel ist ein Solenoid, also ein Elektromagnet, der aktiviert werden kann, um beispielsweise einen Türbolzen zu bewegen und eine Tür zu verriegeln/oder zu entriegeln.
 
-Fortgeschrittenere digitale Aktuatoren, wie Bildschirme, benötigen digitale Daten, die in bestimmten Formaten gesendet werden. Sie werden normalerweise mit Bibliotheken geliefert, die es einfacher machen, die richtigen Daten zu senden, um sie zu steuern.
+Komplexere digitale Aktoren, etwa Bildschirme, benötigen digitale Daten in bestimmten Formaten. Sie werden üblicherweise mit Bibliotheken geliefert, die das Senden der richtigen Daten zu ihrer Steuerung erleichtern.
 
 ---
 
 ## 🚀 Herausforderung
 
-Die Herausforderung in den letzten beiden Lektionen bestand darin, so viele IoT-Geräte wie möglich zu finden, die sich in deinem Zuhause, deiner Schule oder deinem Arbeitsplatz befinden, und zu entscheiden, ob sie auf Mikrocontrollern oder Einplatinencomputern basieren oder sogar eine Mischung aus beiden sind.
+Bei der Herausforderung der letzten beiden Lektionen solltest du möglichst viele IoT-Geräte auflisten, die sich bei dir zu Hause, in der Schule oder am Arbeitsplatz befinden, und entscheiden, ob sie auf Mikrocontrollern oder Einplatinencomputern oder sogar auf einer Kombination aus beidem basieren.
 
-Für jedes Gerät, das du aufgelistet hast: Welche Sensoren und Aktuatoren sind daran angeschlossen? Was ist der Zweck jedes Sensors und Aktuators, der mit diesen Geräten verbunden ist?
+Mit welchen Sensoren und Aktoren ist jedes Gerät auf deiner Liste verbunden? Welchen Zweck erfüllt jeder der mit diesen Geräten verbundenen Sensoren und Aktoren?
 
 ## Quiz nach der Lektion
 
 [Quiz nach der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Überprüfung & Selbststudium
+## Wiederholung und Selbststudium
 
-* Lies über Elektrizität und Schaltkreise auf [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).  
-* Informiere dich über die verschiedenen Arten von Temperatursensoren im [Seeed Studios Leitfaden für Temperatursensoren](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/).  
-* Lies über LEDs auf der [Wikipedia-Seite zu LEDs](https://wikipedia.org/wiki/Light-emitting_diode).  
+* Lies mehr über Elektrizität und Schaltkreise auf [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Lies mehr über die verschiedenen Arten von Temperatursensoren im [Leitfaden zu Temperatursensoren von Seeed Studios](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Lies mehr über LEDs auf der [Wikipedia-Seite zu LEDs](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Aufgabe
 
-[Recherchiere Sensoren und Aktuatoren](assignment.md)
+[Recherchiere Sensoren und Aktoren](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

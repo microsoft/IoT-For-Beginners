@@ -1,54 +1,54 @@
-# Überprüfung der Obstqualität mit einem IoT-Gerät
+# Fruchtqualität von einem IoT-Gerät aus überprüfen
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-16.215daf18b00631fb.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-16.215daf18b00631fb.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild, um eine größere Version anzuzeigen.
 
-## Quiz vor der Vorlesung
+## Quiz vor der Lektion
 
-[Quiz vor der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Quiz vor der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Einführung
 
-In der letzten Lektion haben Sie etwas über Bildklassifikatoren gelernt und wie man sie trainiert, um gutes und schlechtes Obst zu erkennen. Um diesen Bildklassifikator in einer IoT-Anwendung zu verwenden, müssen Sie in der Lage sein, ein Bild mit einer Kamera aufzunehmen und dieses Bild in die Cloud zu senden, um es zu klassifizieren.
+In der letzten Lektion haben Sie etwas über Bildklassifikatoren gelernt und darüber, wie man sie trainiert, gute und schlechte Früchte zu erkennen. Um diesen Bildklassifikator in einer IoT-Anwendung zu verwenden, müssen Sie mit einer Kamera ein Bild aufnehmen und es zur Klassifizierung an die Cloud senden können.
 
-In dieser Lektion lernen Sie Kamerasensoren kennen und wie Sie diese mit einem IoT-Gerät verwenden, um ein Bild aufzunehmen. Außerdem erfahren Sie, wie Sie den Bildklassifikator von Ihrem IoT-Gerät aus aufrufen können.
+In dieser Lektion erfahren Sie mehr über Kamerasensoren und darüber, wie Sie damit ein Bild mit einem IoT-Gerät aufnehmen. Außerdem lernen Sie, wie Sie den Bildklassifikator von Ihrem IoT-Gerät aus aufrufen.
 
-In dieser Lektion behandeln wir:
+In dieser Lektion behandeln wir Folgendes:
 
-* [Kamerasensoren](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Ein Bild mit einem IoT-Gerät aufnehmen](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Ihren Bildklassifikator veröffentlichen](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Bilder von Ihrem IoT-Gerät klassifizieren](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Das Modell verbessern](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Kamerasensoren](#camera-sensors)
+* [Ein Bild mit einem IoT-Gerät aufnehmen](#capture-an-image-using-an-iot-device)
+* [Ihren Bildklassifikator veröffentlichen](#publish-your-image-classifier)
+* [Bilder von Ihrem IoT-Gerät aus klassifizieren](#classify-images-from-your-iot-device)
+* [Das Modell verbessern](#Improve-the-model)
 
 ## Kamerasensoren
 
-Kamerasensoren sind, wie der Name schon sagt, Kameras, die Sie mit Ihrem IoT-Gerät verbinden können. Sie können Standbilder aufnehmen oder Streaming-Videos erfassen. Einige liefern Rohbilddaten, andere komprimieren die Bilddaten in eine Bilddatei wie JPEG oder PNG. Normalerweise sind die Kameras, die mit IoT-Geräten funktionieren, viel kleiner und haben eine geringere Auflösung als die, die Sie vielleicht gewohnt sind. Es gibt jedoch auch hochauflösende Kameras, die mit den besten Smartphones konkurrieren können. Sie können verschiedene Wechselobjektive, Mehrkamerasysteme, Infrarot-Wärmekameras oder UV-Kameras erhalten.
+Kamerasensoren sind, wie der Name schon sagt, Kameras, die Sie an Ihr IoT-Gerät anschließen können. Sie können Standbilder aufnehmen oder Videos streamen. Einige geben rohe Bilddaten zurück, andere komprimieren die Bilddaten in eine Bilddatei wie JPEG oder PNG. Kameras für IoT-Geräte sind üblicherweise viel kleiner und haben eine geringere Auflösung, als Sie es vielleicht gewohnt sind. Es sind aber auch hochauflösende Kameras erhältlich, die mit Spitzenmodellen von Smartphones mithalten können. Es gibt alle möglichen Wechselobjektive, Setups mit mehreren Kameras, Infrarot-Wärmebildkameras und UV-Kameras.
 
-![Das Licht einer Szene passiert eine Linse und wird auf einen CMOS-Sensor fokussiert](../../../../../translated_images/de/cmos-sensor.75f9cd74decb1371.webp)
+![Das Licht einer Szene fällt durch ein Objektiv und wird auf einen CMOS-Sensor fokussiert](../../../../../translated_images/de/cmos-sensor.75f9cd74decb1371.webp)
 
-Die meisten Kamerasensoren verwenden Bildsensoren, bei denen jedes Pixel eine Fotodiode ist. Eine Linse fokussiert das Bild auf den Bildsensor, und Tausende oder Millionen von Fotodioden erfassen das Licht, das auf jede einzelne fällt, und zeichnen dies als Pixeldaten auf.
+Die meisten Kamerasensoren verwenden Bildsensoren, bei denen jedes Pixel eine Fotodiode ist. Ein Objektiv fokussiert das Bild auf den Bildsensor. Tausende oder Millionen Fotodioden erkennen das auf sie fallende Licht und speichern es als Pixeldaten.
 
-> 💁 Linsen drehen Bilder um, der Kamerasensor dreht das Bild dann wieder richtig herum. Das ist auch bei Ihren Augen der Fall – das, was Sie sehen, wird auf der Rückseite Ihres Auges auf den Kopf gestellt erfasst, und Ihr Gehirn korrigiert es.
+> 💁 Objektive kehren Bilder um. Der Kamerasensor dreht das Bild anschließend wieder richtig herum. Das ist auch bei Ihren Augen so: Was Sie sehen, wird auf der Rückseite Ihres Auges auf dem Kopf stehend erfasst, und Ihr Gehirn korrigiert es.
 
-> 🎓 Der Bildsensor wird als Active-Pixel-Sensor (APS) bezeichnet, und der beliebteste Typ von APS ist ein Complementary Metal-Oxide Semiconductor-Sensor, oder CMOS. Sie haben möglicherweise den Begriff CMOS-Sensor für Kamerasensoren gehört.
+> 🎓 Der Bildsensor wird als Active-Pixel-Sensor (APS), und der beliebteste APS-Typ ist ein Sensor mit komplementärem Metall-Oxid-Halbleiter, kurz CMOS. Vielleicht ist Ihnen der Begriff CMOS-Sensor im Zusammenhang mit Kamerasensoren schon einmal begegnet.
 
-Kamerasensoren sind digitale Sensoren, die Bilddaten als digitale Daten senden, normalerweise mit Hilfe einer Bibliothek, die die Kommunikation bereitstellt. Kameras verwenden Protokolle wie SPI, um große Datenmengen zu senden – Bilder sind erheblich größer als einzelne Zahlen von einem Sensor wie einem Temperatursensor.
+Kamerasensoren sind digitale Sensoren, die Bilddaten als digitale Daten übertragen, üblicherweise mithilfe einer Bibliothek, die die Kommunikation ermöglicht. Kameras werden über Protokolle wie SPI angeschlossen, damit sie große Datenmengen übertragen können – Bilder sind deutlich größer als einzelne Messwerte von Sensoren wie einem Temperatursensor.
 
-✅ Welche Einschränkungen gibt es bei der Bildgröße mit IoT-Geräten? Denken Sie insbesondere an die Beschränkungen bei Mikrocontroller-Hardware.
+✅ Welche Einschränkungen gibt es bei der Bildgröße auf IoT-Geräten? Denken Sie insbesondere an die Beschränkungen von Mikrocontroller-Hardware.
 
 ## Ein Bild mit einem IoT-Gerät aufnehmen
 
-Sie können Ihr IoT-Gerät verwenden, um ein Bild aufzunehmen, das klassifiziert werden soll.
+Sie können Ihr IoT-Gerät verwenden, um ein Bild aufzunehmen und klassifizieren zu lassen.
 
 ### Aufgabe – ein Bild mit einem IoT-Gerät aufnehmen
 
-Arbeiten Sie die entsprechende Anleitung durch, um ein Bild mit Ihrem IoT-Gerät aufzunehmen:
+Folgen Sie der passenden Anleitung, um mit Ihrem IoT-Gerät ein Bild aufzunehmen:
 
-* [Arduino - Wio Terminal](wio-terminal-camera.md)
-* [Einplatinencomputer - Raspberry Pi](pi-camera.md)
-* [Einplatinencomputer - Virtuelles Gerät](virtual-device-camera.md)
+* [Arduino – Wio Terminal](wio-terminal-camera.md)
+* [Einplatinencomputer – Raspberry Pi](pi-camera.md)
+* [Einplatinencomputer – virtuelles Gerät](virtual-device-camera.md)
 
 ## Ihren Bildklassifikator veröffentlichen
 
@@ -56,106 +56,110 @@ Sie haben Ihren Bildklassifikator in der letzten Lektion trainiert. Bevor Sie ih
 
 ### Modelliterationen
 
-Während Ihr Modell in der letzten Lektion trainiert wurde, haben Sie möglicherweise bemerkt, dass die Registerkarte **Leistung** Iterationen auf der Seite anzeigt. Als Sie das Modell zum ersten Mal trainiert haben, haben Sie *Iteration 1* im Training gesehen. Als Sie das Modell mit den Vorhersagebildern verbessert haben, haben Sie *Iteration 2* im Training gesehen.
+Als Sie Ihr Modell in der letzten Lektion trainiert haben, ist Ihnen vielleicht aufgefallen, dass auf der Registerkarte **Leistung** an der Seite Iterationen angezeigt werden. Als Sie das Modell zum ersten Mal trainiert haben, wurde *Iteration 1* beim Training angezeigt. Als Sie das Modell mithilfe der Vorhersagebilder verbessert haben, wurde *Iteration 2* beim Training angezeigt.
 
-Jedes Mal, wenn Sie das Modell trainieren, erhalten Sie eine neue Iteration. Dies ist eine Möglichkeit, die verschiedenen Versionen Ihres Modells zu verfolgen, die mit unterschiedlichen Datensätzen trainiert wurden. Wenn Sie einen **Schnelltest** durchführen, gibt es ein Dropdown-Menü, mit dem Sie die Iteration auswählen können, sodass Sie die Ergebnisse über mehrere Iterationen hinweg vergleichen können.
+Jedes Mal, wenn Sie das Modell trainieren, erhalten Sie eine neue Iteration. So können Sie die verschiedenen Versionen Ihres Modells nachverfolgen, die mit unterschiedlichen Datensätzen trainiert wurden. Wenn Sie einen **Schnelltest**, durchführen, können Sie über ein Dropdown-Menü die Iteration auswählen und die Ergebnisse mehrerer Iterationen vergleichen.
 
-Wenn Sie mit einer Iteration zufrieden sind, können Sie sie veröffentlichen, um sie für externe Anwendungen verfügbar zu machen. Auf diese Weise können Sie eine veröffentlichte Version haben, die von Ihren Geräten verwendet wird, dann an einer neuen Version über mehrere Iterationen arbeiten und diese veröffentlichen, sobald Sie damit zufrieden sind.
+Wenn Sie mit einer Iteration zufrieden sind, können Sie sie veröffentlichen, damit sie von externen Anwendungen verwendet werden kann. So können Ihre Geräte eine veröffentlichte Version verwenden, während Sie über mehrere Iterationen an einer neuen Version arbeiten. Sobald Sie damit zufrieden sind, können Sie auch diese veröffentlichen.
 
 ### Aufgabe – eine Iteration veröffentlichen
 
 Iterationen werden über das Custom Vision-Portal veröffentlicht.
 
-1. Starten Sie das Custom Vision-Portal unter [CustomVision.ai](https://customvision.ai) und melden Sie sich an, falls Sie es noch nicht geöffnet haben. Öffnen Sie dann Ihr Projekt `fruit-quality-detector`.
+1. Öffnen Sie das Custom Vision-Portal unter [CustomVision.ai](https://customvision.ai) und melden Sie sich an, falls das Portal noch nicht geöffnet ist. Öffnen Sie dann Ihr `fruit-quality-detector` Projekt.
 
-1. Wählen Sie die Registerkarte **Leistung** aus den Optionen oben aus.
+1. Wählen Sie oben in den Optionen die Registerkarte **Leistung** aus
 
-1. Wählen Sie die neueste Iteration aus der Liste *Iterationen* auf der Seite aus.
+1. Wählen Sie in der Liste an der Seite die neueste Iteration aus *Iterationen* aus
 
-1. Wählen Sie die Schaltfläche **Veröffentlichen** für die Iteration aus.
+1. Wählen Sie für die Iteration die Schaltfläche **Veröffentlichen** aus
 
-    ![Die Schaltfläche Veröffentlichen](../../../../../translated_images/de/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![Die Schaltfläche „Veröffentlichen“](../../../../../translated_images/de/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. Legen Sie im Dialogfeld *Modell veröffentlichen* die *Vorhersageressource* auf die Ressource `fruit-quality-detector-prediction` fest, die Sie in der letzten Lektion erstellt haben. Lassen Sie den Namen als `Iteration2` und wählen Sie die Schaltfläche **Veröffentlichen** aus.
+1. Legen Sie im Dialogfeld *Modell veröffentlichen* die *Vorhersageressource* auf die `fruit-quality-detector-prediction` Ressource fest, die Sie in der letzten Lektion erstellt haben. Belassen Sie den Namen bei `Iteration2`, und wählen Sie die Schaltfläche **Veröffentlichen** aus.
 
-1. Sobald die Iteration veröffentlicht ist, wählen Sie die Schaltfläche **Vorhersage-URL** aus. Dies zeigt Details der Vorhersage-API, die Sie benötigen, um das Modell von Ihrem IoT-Gerät aus aufzurufen. Der untere Abschnitt ist mit *Wenn Sie eine Bilddatei haben* beschriftet, und dies sind die Details, die Sie benötigen. Kopieren Sie die angezeigte URL, die etwa so aussieht:
+1. Wählen Sie nach der Veröffentlichung die Schaltfläche **Vorhersage-URL** aus. Daraufhin werden Details zur Vorhersage-API angezeigt. Sie benötigen diese, um das Modell von Ihrem IoT-Gerät aus aufzurufen. Der untere Abschnitt trägt die Bezeichnung *Wenn Sie eine Bilddatei haben*, und enthält die gewünschten Details. Kopieren Sie die angezeigte URL. Sie sieht in etwa so aus:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Dabei wird `<location>` der Standort sein, den Sie bei der Erstellung Ihrer Custom Vision-Ressource verwendet haben, und `<id>` wird eine lange ID aus Buchstaben und Zahlen sein.
+    Dabei ist `<location>` der Speicherort, den Sie beim Erstellen Ihrer Custom Vision-Ressource verwendet haben, und `<id>` eine lange ID aus Buchstaben und Zahlen.
 
-    Kopieren Sie auch den Wert *Vorhersage-Schlüssel*. Dies ist ein sicherer Schlüssel, den Sie übergeben müssen, wenn Sie das Modell aufrufen. Nur Anwendungen, die diesen Schlüssel übergeben, dürfen das Modell verwenden, alle anderen Anwendungen werden abgelehnt.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Das Dialogfeld Vorhersage-API zeigt die URL und den Schlüssel](../../../../../translated_images/de/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/de/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Wenn eine neue Iteration veröffentlicht wird, hat sie einen anderen Namen. Wie würden Sie die Iteration ändern, die ein IoT-Gerät verwendet?
+✅ Wenn eine neue Iteration veröffentlicht wird, erhält sie einen anderen Namen. Wie würden Sie wohl die Iteration ändern, die ein IoT-Gerät verwendet?
 
-## Bilder von Ihrem IoT-Gerät klassifizieren
+## Bilder von Ihrem IoT-Gerät aus klassifizieren
 
 Sie können diese Verbindungsdetails jetzt verwenden, um den Bildklassifikator von Ihrem IoT-Gerät aus aufzurufen.
 
-### Aufgabe – Bilder von Ihrem IoT-Gerät klassifizieren
+### Aufgabe – Bilder von Ihrem IoT-Gerät aus klassifizieren
 
-Arbeiten Sie die entsprechende Anleitung durch, um Bilder mit Ihrem IoT-Gerät zu klassifizieren:
+Folgen Sie der passenden Anleitung, um Bilder mit Ihrem IoT-Gerät zu klassifizieren:
 
-* [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [Einplatinencomputer - Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-classify-image.md)
+* [Arduino – Wio Terminal](wio-terminal-classify-image.md)
+* [Einplatinencomputer – Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-classify-image.md)
 
 ## Das Modell verbessern
 
-Es kann sein, dass die Ergebnisse, die Sie mit der Kamera Ihres IoT-Geräts erhalten, nicht den Erwartungen entsprechen. Die Vorhersagen sind möglicherweise nicht so genau wie bei Bildern, die von Ihrem Computer hochgeladen wurden. Dies liegt daran, dass das Modell mit anderen Daten trainiert wurde als denjenigen, die für Vorhersagen verwendet werden.
+Möglicherweise entsprechen die Ergebnisse bei Verwendung der an Ihr IoT-Gerät angeschlossenen Kamera nicht Ihren Erwartungen. Die Vorhersagen sind nicht immer so genau wie bei Bildern, die von Ihrem Computer hochgeladen wurden. Das liegt daran, dass das Modell mit anderen Daten trainiert wurde als denen, die für die Vorhersagen verwendet werden.
 
-Um die besten Ergebnisse für einen Bildklassifikator zu erzielen, sollten Sie das Modell mit Bildern trainieren, die den für Vorhersagen verwendeten Bildern so ähnlich wie möglich sind. Wenn Sie beispielsweise Ihre Handykamera verwendet haben, um Bilder für das Training aufzunehmen, werden die Bildqualität, Schärfe und Farben anders sein als bei einer Kamera, die mit einem IoT-Gerät verbunden ist.
+Um mit einem Bildklassifikator optimale Ergebnisse zu erzielen, sollten Sie das Modell mit Bildern trainieren, die den für Vorhersagen verwendeten Bildern so ähnlich wie möglich sind. Wenn Sie beispielsweise zum Aufnehmen der Trainingsbilder die Kamera Ihres Smartphones verwendet haben, unterscheiden sich Bildqualität, Schärfe und Farben von denen einer an ein IoT-Gerät angeschlossenen Kamera.
 
-![2 Bananenbilder, eines mit niedriger Auflösung und schlechter Beleuchtung von einem IoT-Gerät, und eines mit hoher Auflösung und guter Beleuchtung von einem Telefon](../../../../../translated_images/de/banana-picture-compare.174df164dc326a42.webp)
+![Zwei Bananenbilder: links eine niedrig aufgelöste Aufnahme eines IoT-Geräts bei schlechtem Licht, rechts eine hoch aufgelöste Aufnahme eines Smartphones bei gutem Licht](../../../../../translated_images/de/banana-picture-compare.174df164dc326a42.webp)
 
-Im obigen Bild wurde das Bananenbild links mit einer Raspberry Pi-Kamera aufgenommen, das rechts mit einem iPhone von derselben Banane am selben Ort. Es gibt einen deutlichen Unterschied in der Qualität – das iPhone-Bild ist schärfer, mit helleren Farben und mehr Kontrast.
+Im obigen Bild wurde die Banane links mit einer Raspberry Pi Camera aufgenommen. Das Bild rechts zeigt dieselbe Banane am selben Ort, aufgenommen mit einem iPhone. Der Qualitätsunterschied ist deutlich: Das iPhone-Bild ist schärfer, hat kräftigere Farben und mehr Kontrast.
 
-✅ Was könnte sonst noch dazu führen, dass die von Ihrem IoT-Gerät aufgenommenen Bilder falsche Vorhersagen haben? Denken Sie an die Umgebung, in der ein IoT-Gerät verwendet werden könnte. Welche Faktoren können das aufgenommene Bild beeinflussen?
+✅ Was könnte sonst noch dazu führen, dass die von Ihrem IoT-Gerät aufgenommenen Bilder zu falschen Vorhersagen führen? Denken Sie an die Umgebung, in der ein IoT-Gerät möglicherweise eingesetzt wird. Welche Faktoren können sich auf das aufgenommene Bild auswirken?
 
-Um das Modell zu verbessern, können Sie es mit den Bildern, die vom IoT-Gerät aufgenommen wurden, erneut trainieren.
+Um das Modell zu verbessern, können Sie es mit den vom IoT-Gerät aufgenommenen Bildern erneut trainieren.
 
 ### Aufgabe – das Modell verbessern
 
-1. Klassifizieren Sie mehrere Bilder von reifen und unreifen Früchten mit Ihrem IoT-Gerät.
+1. Klassifizieren Sie mit Ihrem IoT-Gerät mehrere Bilder von reifen und unreifen Früchten.
 
-1. Trainieren Sie das Modell im Custom Vision-Portal erneut mit den Bildern auf der Registerkarte *Vorhersagen*.
+1. Trainieren Sie das Modell im Custom Vision-Portal mit den Bildern auf der Registerkarte *Vorhersagen* erneut.
 
-    > ⚠️ Sie können [die Anweisungen zum erneuten Trainieren Ihres Klassifikators in Lektion 1 bei Bedarf](../1-train-fruit-detector/README.md#retrain-your-image-classifier) nachlesen.
+    > ⚠️ Bei Bedarf finden Sie [die Anleitung zum erneuten Trainieren Ihres Klassifikators in Lektion 1](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Wenn Ihre Bilder sehr unterschiedlich zu den ursprünglichen Bildern aussehen, die für das Training verwendet wurden, können Sie alle ursprünglichen Bilder löschen, indem Sie sie auf der Registerkarte *Trainingsbilder* auswählen und die Schaltfläche **Löschen** auswählen. Um ein Bild auszuwählen, bewegen Sie den Cursor darüber, und ein Häkchen erscheint. Wählen Sie dieses Häkchen aus, um das Bild auszuwählen oder die Auswahl aufzuheben.
+1. Wenn Ihre Bilder sich stark von den ursprünglich zum Trainieren verwendeten Bildern unterscheiden, können Sie alle ursprünglichen Bilder löschen. Wählen Sie dazu die Bilder auf der Registerkarte *Trainingsbilder* aus und wählen Sie die Schaltfläche **Löschen** aus. Um ein Bild auszuwählen, bewegen Sie den Cursor darüber. Daraufhin wird ein Häkchen angezeigt. Wählen Sie dieses Häkchen aus, um das Bild auszuwählen oder die Auswahl aufzuheben.
 
-1. Trainieren Sie eine neue Iteration des Modells und veröffentlichen Sie es mit den oben genannten Schritten.
+1. Trainieren Sie mit den obigen Schritten eine neue Modelliteration und veröffentlichen Sie sie.
 
 1. Aktualisieren Sie die Endpunkt-URL in Ihrem Code und führen Sie die App erneut aus.
 
-1. Wiederholen Sie diese Schritte, bis Sie mit den Ergebnissen der Vorhersagen zufrieden sind.
+1. Wiederholen Sie diese Schritte, bis Sie mit den Vorhersageergebnissen zufrieden sind.
 
 ---
 
 ## 🚀 Herausforderung
 
-Wie stark beeinflussen die Bildauflösung oder Beleuchtung die Vorhersage?
+Wie stark wirken sich Bildauflösung und Beleuchtung auf die Vorhersage aus?
 
-Versuchen Sie, die Auflösung der Bilder in Ihrem Gerätecode zu ändern, und sehen Sie, ob dies einen Unterschied in der Qualität der Bilder macht. Probieren Sie auch unterschiedliche Beleuchtung aus.
+Ändern Sie die Bildauflösung in Ihrem Gerätecode und prüfen Sie, ob sich dadurch die Bildqualität verändert. Probieren Sie auch eine andere Beleuchtung aus.
 
-Wenn Sie ein Produktionsgerät entwickeln würden, das an Bauernhöfe oder Fabriken verkauft wird, wie würden Sie sicherstellen, dass es immer konsistente Ergebnisse liefert?
+Wenn Sie ein Produktionsgerät entwickeln würden, das Sie an landwirtschaftliche Betriebe oder Fabriken verkaufen, wie würden Sie sicherstellen, dass es jederzeit gleichbleibende Ergebnisse liefert?
 
-## Quiz nach der Vorlesung
+## Quiz nach der Lektion
 
-[Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Quiz nach der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Sie haben Ihr Custom Vision-Modell mit dem Portal trainiert. Dies setzt voraus, dass Bilder verfügbar sind – und in der realen Welt können Sie möglicherweise keine Trainingsdaten erhalten, die mit den Bildern übereinstimmen, die die Kamera Ihres Geräts aufnimmt. Sie können dies umgehen, indem Sie direkt von Ihrem Gerät aus mit der Trainings-API trainieren, um ein Modell mit Bildern zu trainieren, die von Ihrem IoT-Gerät aufgenommen wurden.
+Sie haben Ihr Custom Vision-Modell über das Portal trainiert. Dafür müssen Bilder verfügbar sein – in der Praxis können Sie jedoch möglicherweise keine Trainingsdaten beschaffen, die den Aufnahmen der Kamera Ihres Geräts entsprechen. Sie können dieses Problem umgehen, indem Sie direkt von Ihrem Gerät aus über die Trainings-API trainieren und so ein Modell mit Bildern trainieren, die Ihr IoT-Gerät aufgenommen hat.
 
-* Lesen Sie mehr über die Trainings-API im [Schnellstart zur Verwendung des Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+* Lesen Sie sich die Informationen zur Trainings-API im [Schnellstart zur Verwendung des Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
 ## Aufgabe
 
-[Auf Klassifikationsergebnisse reagieren](assignment.md)
+[Auf Klassifizierungsergebnisse reagieren](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
