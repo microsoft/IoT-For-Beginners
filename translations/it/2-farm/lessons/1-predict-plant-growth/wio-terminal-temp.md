@@ -1,14 +1,14 @@
 # Misurare la temperatura - Wio Terminal
 
-In questa parte della lezione, aggiungerai un sensore di temperatura al tuo Wio Terminal e leggerai i valori di temperatura da esso.
+In questa parte della lezione aggiungerai un sensore di temperatura al tuo Wio Terminal e ne leggerai i valori di temperatura.
 
 ## Hardware
 
-Il Wio Terminal necessita di un sensore di temperatura.
+Per il Wio Terminal è necessario un sensore di temperatura.
 
-Il sensore che utilizzerai è un [sensore di umidità e temperatura DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), che combina 2 sensori in un unico dispositivo. Questo sensore è abbastanza popolare e molti sensori disponibili in commercio combinano temperatura, umidità e talvolta pressione atmosferica. Il componente del sensore di temperatura è un termistore a coefficiente di temperatura negativo (NTC), un termistore in cui la resistenza diminuisce con l'aumentare della temperatura.
+Il sensore che userai è un [sensore di umidità e temperatura DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), che combina 2 sensori in un unico componente. È piuttosto diffuso: esistono numerosi sensori disponibili in commercio che combinano temperatura, umidità e, talvolta, pressione atmosferica. Il componente del sensore di temperatura è un termistore a coefficiente di temperatura negativo (NTC) , ovvero un termistore la cui resistenza diminuisce all'aumentare della temperatura.
 
-Si tratta di un sensore digitale, quindi dispone di un ADC integrato per creare un segnale digitale contenente i dati di temperatura e umidità che il microcontrollore può leggere.
+Si tratta di un sensore digitale, quindi dispone di un ADC integrato che genera un segnale digitale contenente i dati di temperatura e umidità, leggibili dal microcontrollore.
 
 ### Collegare il sensore di temperatura
 
@@ -20,51 +20,51 @@ Collega il sensore di temperatura.
 
 ![Un sensore di temperatura Grove](../../../../../translated_images/it/grove-dht11.07f8eafceee17004.webp)
 
-1. Inserisci un'estremità di un cavo Grove nella presa del sensore di umidità e temperatura. Può essere inserito solo in un verso.
+1. Inserisci un'estremità di un cavo Grove nella presa del sensore di umidità e temperatura. Può essere inserita in un solo verso.
 
-1. Con il Wio Terminal scollegato dal computer o da altre fonti di alimentazione, collega l'altra estremità del cavo Grove alla presa Grove sul lato destro del Wio Terminal, guardando lo schermo. Questa è la presa più lontana dal pulsante di accensione.
+1. Con il Wio Terminal scollegato dal computer o da un'altra fonte di alimentazione, collega l'altra estremità del cavo Grove alla presa Grove sul lato destro del Wio Terminal, guardando lo schermo. È la presa più lontana dal pulsante di accensione.
 
 ![Il sensore di temperatura Grove collegato alla presa destra](../../../../../translated_images/it/wio-temperature-sensor.2934928f38c7f79a.webp)
 
 ## Programmare il sensore di temperatura
 
-Ora il Wio Terminal può essere programmato per utilizzare il sensore di temperatura collegato.
+Ora è possibile programmare il Wio Terminal per usare il sensore di temperatura collegato.
 
-### Attività - programmare il sensore di temperatura
+### Attività: programmare il sensore di temperatura
 
 Programma il dispositivo.
 
-1. Crea un nuovo progetto Wio Terminal utilizzando PlatformIO. Chiama questo progetto `temperature-sensor`. Aggiungi il codice nella funzione `setup` per configurare la porta seriale.
+1. Crea un nuovo progetto Wio Terminal con PlatformIO. Assegna al progetto il nome `temperature-sensor`. Aggiungi del codice nella `setup` funzione per configurare la porta seriale.
 
-    > ⚠️ Puoi fare riferimento [alle istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1, se necessario](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Se necessario, puoi consultare [le istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Aggiungi una dipendenza della libreria per la libreria Seeed Grove Humidity and Temperature sensor al file `platformio.ini` del progetto:
+1. Aggiungi una dipendenza dalla libreria Seeed Grove Humidity and Temperature al file `platformio.ini` del progetto:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Puoi fare riferimento [alle istruzioni per aggiungere librerie a un progetto PlatformIO nel progetto 1, lezione 4, se necessario](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Se necessario, puoi consultare [le istruzioni per aggiungere librerie a un progetto PlatformIO nel progetto 1, lezione 4](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Aggiungi le seguenti direttive `#include` all'inizio del file, sotto l'esistente `#include <Arduino.h>`:
+1. Aggiungi le seguenti `#include` direttive all'inizio del file, sotto quelle già presenti `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Questo importa i file necessari per interagire con il sensore. Il file di intestazione `DHT.h` contiene il codice per il sensore stesso, e aggiungere l'intestazione `SPI.h` garantisce che il codice necessario per comunicare con il sensore venga collegato durante la compilazione dell'app.
+    Questo importa i file necessari per interagire con il sensore. Il file di intestazione `DHT.h` contiene il codice del sensore, mentre l'aggiunta del file di intestazione `SPI.h` assicura che il codice necessario per comunicare con il sensore venga collegato durante la compilazione dell'app.
 
-1. Prima della funzione `setup`, dichiara il sensore DHT:
+1. Prima della`setup` funzione, dichiara il sensore DHT:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Questo dichiara un'istanza della classe `DHT` che gestisce il sensore digitale di umidità e temperatura. Questo è collegato alla porta `D0`, la presa Grove sul lato destro del Wio Terminal. Il secondo parametro indica al codice che il sensore utilizzato è il sensore *DHT11* - la libreria che stai utilizzando supporta altre varianti di questo sensore.
+    Questa istruzione dichiara un'istanza della `DHT` classe che gestisce il sensore **D**igitale **H**umidità e **T**emperatura. È collegato alla porta `D0`, la presa Grove sul lato destro del Wio Terminal. Il secondo parametro indica al codice che il sensore utilizzato è il *DHT11* - la libreria utilizzata supporta anche altre varianti di questo sensore.
 
-1. Nella funzione `setup`, aggiungi il codice per configurare la connessione seriale:
+1. Nella `setup` funzione, aggiungi il codice per configurare la connessione seriale:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Programma il dispositivo.
     }
     ```
 
-1. Alla fine della funzione `setup`, dopo l'ultimo `delay`, aggiungi una chiamata per avviare il sensore DHT:
+1. Alla fine della `setup` funzione, dopo l'ultima `delay`, aggiungi una chiamata per avviare il sensore DHT:
 
     ```cpp
     dht.begin();
     ```
 
-1. Nella funzione `loop`, aggiungi il codice per chiamare il sensore e stampare la temperatura sulla porta seriale:
+1. Nella `loop` funzione, aggiungi il codice per leggere il sensore e stampare la temperatura sulla porta seriale:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Programma il dispositivo.
     }
     ```
 
-    Questo codice dichiara un array vuoto di 2 float e lo passa alla chiamata `readTempAndHumidity` sull'istanza `DHT`. Questa chiamata popola l'array con 2 valori: l'umidità va nel primo elemento dell'array (indice 0, poiché in C++ gli array sono basati su zero), e la temperatura va nel secondo elemento (indice 1).
+    Questo codice dichiara un array vuoto di 2 valori float e lo passa alla chiamata a `readTempAndHumidity` sull'istanza `DHT` . La chiamata riempie l'array con 2 valori: l'umidità viene memorizzata nell'elemento 0 dell'array (ricorda che in C++ gli array hanno indice a partire da 0, quindi l'elemento 0 è il «primo» elemento dell'array), mentre la temperatura viene memorizzata nell'elemento 1.
 
-    La temperatura viene letta dal secondo elemento dell'array e stampata sulla porta seriale.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 La temperatura viene letta in gradi Celsius. Per gli americani, per convertirla in Fahrenheit, dividi il valore in Celsius per 5, poi moltiplica per 9 e aggiungi 32. Ad esempio, una lettura di temperatura di 20°C diventa ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
 1. Compila e carica il codice sul Wio Terminal.
 
-    > ⚠️ Puoi fare riferimento [alle istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1, se necessario](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Se necessario, puoi consultare [le istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Una volta caricato, puoi monitorare la temperatura utilizzando il monitor seriale:
+1. Dopo aver caricato il codice, puoi monitorare la temperatura tramite il monitor seriale:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,9 +124,13 @@ Programma il dispositivo.
     Temperature: 24.00°C
     ```
 
-> 💁 Puoi trovare questo codice nella cartella [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal).
+> 💁 Puoi trovare questo codice nella cartella [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Il tuo programma per il sensore di temperatura è stato un successo!
+😀 Il programma per il sensore di temperatura è stato completato!
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

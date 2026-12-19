@@ -1,22 +1,24 @@
-# Araştırma: Sensörler ve Aktüatörler
+# Araştırma sensörleri ve aktüatörler
 
-## Talimatlar
+## Yönergeler
 
-Bu ders sensörler ve aktüatörleri kapsıyordu. Bir IoT geliştirme kiti ile kullanılabilecek bir sensör ve bir aktüatörü araştırın ve açıklayın. Şunları içermelidir:
+Bu derste sensörler ve aktüatörler ele alındı. Bir IoT geliştirme kitiyle kullanılabilecek bir sensörü ve bir aktüatörü araştırıp açıklayın. Açıklamanız şunları içersin:
 
-* Ne işe yarar
-* İçerisinde kullanılan elektronik/donanım
-* Analog mu yoksa dijital mi
-* Girişlerin veya ölçümlerin birimleri ve aralığı nedir
+* Ne işe yaradığı
+* Elektronik aksamı/İçinde kullanılan donanım
+* Analog mu yoksa dijital mi olduğu
+* Girişlerin veya ölçümlerin birimlerinin ve aralığının ne olduğu
 
-## Değerlendirme Kriterleri
+## Değerlendirme ölçütleri
 
-| Kriter | Mükemmel | Yeterli | Geliştirme Gerekiyor |
-| ------- | -------- | ------- | -------------------- |
-| Bir sensörü açıklayın | Yukarıda listelenen 4 bölümün tümüyle ilgili detaylar dahil bir sensör açıklandı. | Bir sensör açıklandı, ancak yukarıdaki bölümlerden yalnızca 2-3'ü sağlandı. | Bir sensör açıklandı, ancak yukarıdaki bölümlerden yalnızca 1'i sağlandı. |
-| Bir aktüatörü açıklayın | Yukarıda listelenen 4 bölümün tümüyle ilgili detaylar dahil bir aktüatör açıklandı. | Bir aktüatör açıklandı, ancak yukarıdaki bölümlerden yalnızca 2-3'ü sağlandı. | Bir aktüatör açıklandı, ancak yukarıdaki bölümlerden yalnızca 1'i sağlandı. |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+| Bir sensörü açıklama | Yukarıda listelenen 4 bölümün tümüne ilişkin ayrıntılarla bir sensör açıkladı. | Bir sensör açıkladı ancak yukarıdaki bölümlerin yalnızca 2-3'ünü sunabildi. | Bir sensör açıkladı ancak yukarıdaki bölümlerin yalnızca 1'ini sunabildi. |
+| Bir aktüatörü açıklama | Yukarıda listelenen 4 bölümün tümüne ilişkin ayrıntılarla bir aktüatör açıkladı. | Bir aktüatör açıkladı ancak yukarıdaki bölümlerin yalnızca 2-3'ünü sunabildi. | Bir aktüatör açıkladı ancak yukarıdaki bölümlerin yalnızca 1'ini sunabildi. |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

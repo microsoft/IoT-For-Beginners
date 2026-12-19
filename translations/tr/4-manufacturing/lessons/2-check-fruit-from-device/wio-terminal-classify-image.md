@@ -1,20 +1,20 @@
-# Bir Görüntüyü Sınıflandır - Wio Terminal
+# Görüntüyü sınıflandırma - Wio Terminal
 
-Bu dersin bu bölümünde, kamera tarafından yakalanan görüntüyü sınıflandırmak için Custom Vision servisine göndereceksiniz.
+Dersin bu bölümünde, kamerayla çekilen görüntüyü sınıflandırması için Custom Vision hizmetine göndereceksiniz.
 
-## Bir Görüntüyü Sınıflandır
+## Görüntüyü sınıflandırma
 
-Custom Vision servisi, Wio Terminal'den görüntüleri sınıflandırmak için çağırabileceğiniz bir REST API'ye sahiptir. Bu REST API, güvenli bir HTTP bağlantısı olan HTTPS üzerinden erişilir.
+Custom Vision hizmetinde, görüntüleri sınıflandırmak için Wio Terminal'den çağırabileceğiniz bir REST API bulunur. Bu REST API'ye HTTPS bağlantısı, yani güvenli bir HTTP bağlantısı üzerinden erişilir.
 
-HTTPS uç noktalarıyla etkileşim kurarken, istemci kodunun erişilen sunucudan genel anahtar sertifikasını talep etmesi ve gönderdiği trafiği şifrelemek için bunu kullanması gerekir. Web tarayıcınız bunu otomatik olarak yapar, ancak mikrodenetleyiciler yapmaz. Bu sertifikayı manuel olarak talep etmeniz ve REST API'ye güvenli bir bağlantı oluşturmak için kullanmanız gerekecek. Bu sertifikalar değişmez, bu nedenle bir sertifikaya sahip olduğunuzda, uygulamanızda sabit kodlanabilir.
+HTTPS uç noktalarıyla etkileşim kurarken istemci kodunun, erişilen sunucudan genel anahtar sertifikasını istemesi ve gönderdiği trafiği şifrelemek için bu sertifikayı kullanması gerekir. Web tarayıcınız bunu otomatik olarak yapar, ancak mikrodenetleyiciler yapmaz. Bu sertifikayı elle istemeniz ve REST API'ye güvenli bir bağlantı oluşturmak için kullanmanız gerekir. Bu sertifikalar değişmediğinden, bir sertifikanız olduğunda bunu uygulamanıza sabit kod olarak ekleyebilirsiniz.
 
-Bu sertifikalar genel anahtarlar içerir ve güvenli tutulmaları gerekmez. Bunları kaynak kodunuzda kullanabilir ve GitHub gibi yerlerde herkese açık olarak paylaşabilirsiniz.
+Bu sertifikalar genel anahtarlar içerir ve gizli tutulmaları gerekmez. Bunları kaynak kodunuzda kullanabilir ve GitHub gibi yerlerde herkese açık olarak paylaşabilirsiniz.
 
 ### Görev - SSL istemcisi kurma
 
-1. `fruit-quality-detector` uygulama projesini henüz açmadıysanız açın.
+1. Açın `fruit-quality-detector` app projesini henüz açık değilse.
 
-1. `config.h` başlık dosyasını açın ve aşağıdakileri ekleyin:
+1. Açın `config.h` başlık dosyasını açın ve aşağıdakileri ekleyin:
 
     ```cpp
     const char *CERTIFICATE =
@@ -56,60 +56,60 @@ Bu sertifikalar genel anahtarlar içerir ve güvenli tutulmaları gerekmez. Bunl
 
     Bu, *Microsoft Azure DigiCert Global Root G2 sertifikasıdır* - dünya genelinde birçok Azure hizmeti tarafından kullanılan sertifikalardan biridir.
 
-    > 💁 Bu sertifikanın kullanılacak sertifika olduğunu görmek için macOS veya Linux'ta aşağıdaki komutu çalıştırın. Windows kullanıyorsanız, bu komutu [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) kullanarak çalıştırabilirsiniz:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Çıktı, DigiCert Global Root G2 sertifikasını listeleyecektir.
+    > Çıktıda DigiCert Global Root G2 sertifikası listelenir.
 
-1. `main.cpp` dosyasını açın ve aşağıdaki include yönergesini ekleyin:
+1. Açın `main.cpp` ve aşağıdaki include yönergesini ekleyin:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Include yönergelerinin altına, bir `WifiClientSecure` örneği tanımlayın:
+1. Include yönergelerinin altına bir `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Bu sınıf, HTTPS üzerinden web uç noktalarıyla iletişim kurmak için kod içerir.
+    örneği tanımlayın. Bu sınıf, HTTPS üzerinden web uç noktalarıyla iletişim kurmak için kod içerir.
 
-1. `connectWiFi` yönteminde, WiFiClientSecure'ü DigiCert Global Root G2 sertifikasını kullanacak şekilde ayarlayın:
+1. yönteminde, WiFiClientSecure'ü DigiCert Global Root G2 sertifikasını kullanacak şekilde ayarlayın: `connectWiFi` dosyasında,
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Görev - Bir görüntüyü sınıflandırma
+### Görev - görüntüyü sınıflandırma
 
-1. `platformio.ini` dosyasındaki `lib_deps` listesine ek bir satır olarak aşağıdakileri ekleyin:
+1. Aşağıdakini, `lib_deps` listesine ek bir satır olarak `platformio.ini` dosyasına ekleyin:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Bu, [ArduinoJson](https://arduinojson.org) adlı bir Arduino JSON kütüphanesini içe aktarır ve REST API'den gelen JSON yanıtını çözmek için kullanılacaktır.
+    Bu, [ArduinoJson](https://arduinojson.org)kitaplığını içe aktarır. Bu bir Arduino JSON kitaplığıdır ve REST API'den gelen JSON yanıtını çözümlemek için kullanılacaktır.
 
-1. `config.h` dosyasında, Custom Vision servisinden tahmin URL'si ve Anahtarı için sabitler ekleyin:
+1. içinde, `config.h`Custom Vision hizmetindeki tahmin URL'si ve anahtarı için sabitler ekleyin:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` yerine Custom Vision'dan tahmin URL'sini yazın. `<PREDICTION_KEY>` yerine tahmin anahtarını yazın.
+    şunu `<PREDICTION_URL>` Custom Vision'daki tahmin URL'siyle değiştirin. Şunu `<PREDICTION_KEY>` tahmin anahtarıyla değiştirin.
 
-1. `main.cpp` dosyasında, ArduinoJson kütüphanesi için bir include yönergesi ekleyin:
+1. içinde, `main.cpp`ArduinoJson kitaplığı için bir include yönergesi ekleyin:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp` dosyasına, `buttonPressed` fonksiyonunun üstüne aşağıdaki fonksiyonu ekleyin:
+1. Aşağıdaki işlevi, `main.cpp`içinde, `buttonPressed` işlevinin üzerine ekleyin.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Bu sertifikalar genel anahtarlar içerir ve güvenli tutulmaları gerekmez. Bunl
     }
     ```
 
-    Bu kod, bir REST API ile etkileşim kurmak için yöntemler içeren bir `HTTPClient` tanımlayarak başlar. Daha sonra istemciyi, Azure genel anahtarıyla ayarlanmış olan `WiFiClientSecure` örneğini kullanarak tahmin URL'sine bağlar.
+    Bu kod, bir `HTTPClient` bildirerek başlar; bu, REST API'leriyle etkileşim kurmaya yönelik yöntemler içeren bir sınıftır. Ardından istemciyi, `WiFiClientSecure` Azure genel anahtarıyla ayarlanmış örneği kullanarak tahmin URL'sine bağlar.
 
-    Bağlandıktan sonra, REST API'ye yapılacak istekle ilgili bilgileri içeren başlıklar gönderir. `Content-Type` başlığı, API çağrısının ham ikili veri göndereceğini belirtir, `Prediction-Key` başlığı ise Custom Vision tahmin anahtarını iletir.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Daha sonra, HTTP istemcisine bir POST isteği yapılır ve bir bayt dizisi yüklenir. Bu, bu fonksiyon çağrıldığında kameradan yakalanan JPEG görüntüsünü içerecektir.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST istekleri, veri göndermek ve bir yanıt almak için kullanılır. GET istekleri gibi başka istek türleri de vardır; bunlar veri almak için kullanılır. Web tarayıcınız, web sayfalarını yüklemek için GET isteklerini kullanır.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST isteği bir yanıt durum kodu döndürür. Bunlar iyi tanımlanmış değerlerdir ve 200, **OK** anlamına gelir - POST isteği başarılı olmuştur.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Tüm yanıt durum kodlarını [Wikipedia'daki HTTP durum kodları listesi](https://wikipedia.org/wiki/List_of_HTTP_status_codes) sayfasında görebilirsiniz.
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Eğer 200 dönerse, sonuç HTTP istemcisinden okunur. Bu, tahmin sonuçlarını bir JSON belgesi olarak içeren REST API'den gelen bir metin yanıtıdır. JSON şu formatta olur:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Bu sertifikalar genel anahtarlar içerir ve güvenli tutulmaları gerekmez. Bunl
     }
     ```
 
-    Burada önemli olan kısım `predictions` dizisidir. Bu, her bir etiket için etiket adını ve olasılığı içeren tahminleri içerir. Döndürülen olasılıklar, 0-1 arasında kayan noktalı sayılardır; 0, etiketle eşleşme olasılığının %0 olduğunu, 1 ise %100 olduğunu belirtir.
+    Buradaki önemli bölüm, `predictions` dizisidir. Bu, tahminleri içerir; her etiket için etiket adını ve olasılığı içeren bir öğe bulunur. Döndürülen olasılıklar, 0 ile 1 arasında kayan noktalı sayılardır. 0, etiketle eşleşme olasılığının %0; 1 ise %100 olduğu anlamına gelir.
 
-    > 💁 Görüntü sınıflandırıcılar, kullanılan tüm etiketler için yüzdeleri döndürür. Her etiket, görüntünün o etiketle eşleşme olasılığını gösteren bir olasılığa sahip olacaktır.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Bu JSON çözülür ve her etiket için olasılıklar seri monitörüne gönderilir.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` fonksiyonunda, SD karta kaydetme kodunu `classifyImage` fonksiyonunu çağıracak şekilde değiştirin veya görüntü yazıldıktan sonra, ancak **buffer silinmeden önce** ekleyin:
+1. işlevinde, `buttonPressed` çağrısıyla SD karta kaydeden kodu değiştirin `classifyImage`ya da görüntü yazıldıktan sonra, ancak **önce** arabelleğin silinmesinden önce ekleyin:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Eğer SD karta kaydetme kodunu değiştirirseniz, `setupSDCard` ve `saveToSDCard` fonksiyonlarını kaldırarak kodunuzu temizleyebilirsiniz.
+    > 💁 SD karta kaydeden kodu değiştirirseniz, kodunuzu temizleyip `setupSDCard` ve `saveToSDCard` işlevlerini kaldırabilirsiniz.
 
-1. Kodunuzu yükleyin ve çalıştırın. Kamerayı bir meyveye doğrultun ve C düğmesine basın. Seri monitörde çıktıyı göreceksiniz:
+1. Kodunuzu yükleyip çalıştırın. Kamerayı bazı meyvelere doğrultun ve C düğmesine basın. Çıktıyı seri monitörde göreceksiniz:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Bu sertifikalar genel anahtarlar içerir ve güvenli tutulmaları gerekmez. Bunl
     unripe: 43.16%
     ```
 
-    Çekilen görüntüyü ve bu değerleri Custom Vision'daki **Predictions** sekmesinde görebileceksiniz.
+    Çekilen görüntüyü ve bu değerleri Custom Vision'daki **Tahminler** sekmesinde görebilirsiniz.
 
-    ![Custom Vision'da bir muz, %56.8 olgun ve %43.1 olgunlaşmamış olarak tahmin edildi](../../../../../translated_images/tr/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/tr/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
 > 💁 Bu kodu [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 Meyve kalite sınıflandırıcı programınız başarılı oldu!
+😀 Meyve kalitesi sınıflandırıcı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,133 +1,133 @@
-# IoT Cihazından Meyve Kalitesini Kontrol Etme
+# Bir IoT cihazıyla meyve kalitesini kontrol edin
 
-![Bu dersin genel bir sketchnote'u](../../../../../translated_images/tr/lesson-16.215daf18b00631fb.webp)
+![Bu dersin çizimli notlarla genel görünümü](../../../../../translated_images/tr/lesson-16.215daf18b00631fb.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Çizimli not: [Nitya Narasimhan](https://github.com/nitya). Daha büyük sürümünü görmek için görsele tıklayın.
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Giriş
 
-Son derste, görüntü sınıflandırıcıları ve bunları iyi ve kötü meyveleri tespit etmek için nasıl eğitebileceğinizi öğrendiniz. Bu görüntü sınıflandırıcıyı bir IoT uygulamasında kullanmak için, bir tür kamera kullanarak bir görüntü yakalayabilmeli ve bu görüntüyü sınıflandırılması için buluta gönderebilmelisiniz.
+Önceki derste görüntü sınıflandırıcıları ve bunları iyi ve kötü meyveleri algılayacak şekilde eğitmeyi öğrendiniz. Bu görüntü sınıflandırıcıyı bir IoT uygulamasında kullanmak için bir tür kamera kullanarak görüntü yakalayabilmeniz ve sınıflandırılması için bu görüntüyü buluta gönderebilmeniz gerekir.
 
-Bu derste, kamera sensörlerini ve bunları bir IoT cihazıyla görüntü yakalamak için nasıl kullanacağınızı öğreneceksiniz. Ayrıca IoT cihazınızdan görüntü sınıflandırıcıyı nasıl çağıracağınızı da öğreneceksiniz.
+Bu derste kamera sensörlerini ve bunları bir IoT cihazıyla görüntü yakalamak için nasıl kullanacağınızı öğreneceksiniz. Ayrıca görüntü sınıflandırıcıyı IoT cihazınızdan nasıl çağıracağınızı da öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Kamera sensörleri](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Bir IoT cihazı kullanarak görüntü yakalama](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Görüntü sınıflandırıcınızı yayınlama](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [IoT cihazınızdan görüntüleri sınıflandırma](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Modeli geliştirme](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Kamera sensörleri](#camera-sensors)
+* [Bir IoT cihazıyla görüntü yakalama](#capture-an-image-using-an-iot-device)
+* [Görüntü sınıflandırıcınızı yayımlama](#publish-your-image-classifier)
+* [IoT cihazınızdan görüntüleri sınıflandırma](#classify-images-from-your-iot-device)
+* [Modeli iyileştirme](#Improve-the-model)
 
-## Kamera Sensörleri
+## Kamera sensörleri
 
-Kamera sensörleri, adından da anlaşılacağı gibi, IoT cihazınıza bağlayabileceğiniz kameralardır. Bu kameralar sabit görüntüler çekebilir veya akışlı video kaydedebilir. Bazıları ham görüntü verisi dönerken, diğerleri görüntü verisini JPEG veya PNG gibi bir görüntü dosyasına sıkıştırır. Genellikle IoT cihazlarıyla çalışan kameralar, alışık olduğunuz kameralardan çok daha küçük ve düşük çözünürlüklüdür, ancak üst düzey telefonlarla yarışabilecek yüksek çözünürlüklü kameralar da bulabilirsiniz. Değiştirilebilir lensler, çoklu kamera kurulumları, kızılötesi termal kameralar veya UV kameralar gibi birçok seçenek mevcuttur.
+Adından da anlaşılacağı gibi kamera sensörleri, IoT cihazınıza bağlayabileceğiniz kameralardır. Bunlar sabit görüntüler çekebilir veya akış hâlinde video kaydedebilir. Bazıları ham görüntü verisi verirken bazıları görüntü verisini JPEG veya PNG gibi bir görüntü dosyasına sıkıştırır. IoT cihazlarıyla çalışan kameralar genellikle alışık olduğunuz kameralardan çok daha küçük ve düşük çözünürlüklüdür; ancak en üst düzey telefonlarla yarışabilecek yüksek çözünürlüklü kameralar da edinebilirsiniz. Değiştirilebilir lensler, çoklu kamera düzenekleri, kızılötesi termal kameralar veya UV kameralar gibi pek çok seçenek vardır.
 
-![Bir sahneden gelen ışık bir lensin içinden geçer ve bir CMOS sensör üzerinde odaklanır](../../../../../translated_images/tr/cmos-sensor.75f9cd74decb1371.webp)
+![Bir sahneden gelen ışık lensten geçer ve CMOS sensör üzerine odaklanır](../../../../../translated_images/tr/cmos-sensor.75f9cd74decb1371.webp)
 
-Çoğu kamera sensörü, her pikselin bir fotodiyot olduğu görüntü sensörlerini kullanır. Bir lens, görüntüyü görüntü sensörüne odaklar ve binlerce veya milyonlarca fotodiyot, her birine düşen ışığı algılar ve bunu piksel verisi olarak kaydeder.
+Çoğu kamera sensörü, her pikselin bir fotodiyot olduğu görüntü sensörlerini kullanır. Bir lens görüntüyü görüntü sensörüne odaklar; binlerce veya milyonlarca fotodiyot üzerlerine düşen ışığı algılar ve bunu piksel verisi olarak kaydeder.
 
-> 💁 Lensler görüntüleri ters çevirir, kamera sensörü daha sonra görüntüyü doğru şekilde çevirir. Gözlerinizde de aynı durum geçerlidir - gördüğünüz şey gözünüzün arkasında ters algılanır ve beyniniz bunu düzeltir.
+> 💁 Lensler görüntüyü ters çevirir; kamera sensörü daha sonra görüntüyü doğru yöne çevirir. Gözlerinizde de durum aynıdır: gördükleriniz gözünüzün arka tarafında baş aşağı algılanır ve beyniniz bunu düzeltir.
 
-> 🎓 Görüntü sensörü, Aktif Piksel Sensörü (APS) olarak bilinir ve en popüler APS türü, tamamlayıcı metal oksit yarı iletken sensör veya CMOS'tur. Kamera sensörleri için kullanılan CMOS sensörü terimini duymuş olabilirsiniz.
+> 🎓 Görüntü sensörüne Aktif Piksel Sensörü adı verilir (APS), en yaygın APS türü ise tamamlayıcı metal oksit yarı iletken sensör veya CMOS'tur. Kamera sensörleri için CMOS sensörü terimini duymuş olabilirsiniz.
 
-Kamera sensörleri dijital sensörlerdir ve genellikle iletişimi sağlayan bir kütüphanenin yardımıyla görüntü verilerini dijital olarak gönderir. Kameralar, büyük miktarda veri göndermelerine olanak tanıyan SPI gibi protokoller kullanarak bağlanır - görüntüler, bir sıcaklık sensörü gibi bir sensörden gelen tek bir sayıdan çok daha büyüktür.
+Kamera sensörleri dijital sensörlerdir; görüntü verisini, genellikle iletişim sağlayan bir kitaplığın yardımıyla dijital veri olarak gönderirler. Kameralar, büyük miktarda veri gönderebilmek için SPI gibi protokoller kullanarak bağlanır. Görüntüler, sıcaklık sensörü gibi bir sensörden alınan tekil sayılardan çok daha büyüktür.
 
-✅ IoT cihazlarında görüntü boyutuyla ilgili sınırlamalar nelerdir? Özellikle mikrodenetleyici donanımındaki kısıtlamaları düşünün.
+✅ IoT cihazlarında görüntü boyutuyla ilgili kısıtlamalar nelerdir? Özellikle mikrodenetleyici donanımlarındaki kısıtlamaları düşünün.
 
-## Bir IoT Cihazı Kullanarak Görüntü Yakalama
+## Bir IoT cihazıyla görüntü yakalama
 
-IoT cihazınızı kullanarak sınıflandırılacak bir görüntü yakalayabilirsiniz.
+Sınıflandırılacak bir görüntüyü yakalamak için IoT cihazınızı kullanabilirsiniz.
 
-### Görev - Bir IoT Cihazı Kullanarak Görüntü Yakalama
+### Görev - bir IoT cihazıyla görüntü yakalama
 
-IoT cihazınızı kullanarak bir görüntü yakalamak için ilgili kılavuzu takip edin:
+IoT cihazınızı kullanarak görüntü yakalamak için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-camera.md)
 * [Tek kartlı bilgisayar - Raspberry Pi](pi-camera.md)
 * [Tek kartlı bilgisayar - Sanal cihaz](virtual-device-camera.md)
 
-## Görüntü Sınıflandırıcınızı Yayınlama
+## Görüntü sınıflandırıcınızı yayımlama
 
-Son derste görüntü sınıflandırıcınızı eğittiniz. IoT cihazınızdan kullanabilmek için modeli yayınlamanız gerekir.
+Görüntü sınıflandırıcınızı önceki derste eğittiniz. IoT cihazınızdan kullanabilmeniz için modeli yayımlamanız gerekir.
 
-### Model İterasyonları
+### Model yinelemeleri
 
-Modeliniz son derste eğitilirken, **Performans** sekmesinde yan tarafta iterasyonların gösterildiğini fark etmiş olabilirsiniz. Modeli ilk eğittiğinizde, eğitim sırasında *İterasyon 1* görmüş olacaksınız. Tahmin görüntülerini kullanarak modeli geliştirdiğinizde, eğitim sırasında *İterasyon 2* görmüş olacaksınız.
+Önceki derste modelinizi eğitirken, **Performans** sekmesinde yanda yinelemelerin gösterildiğini fark etmiş olabilirsiniz. Modeli ilk eğittiğinizde eğitim sırasında *Yineleme 1* görmüş olmalısınız. Tahmin görüntülerini kullanarak modeli iyileştirdiğinizde eğitim sırasında *Yineleme 2* görmüş olmalısınız.
 
-Modeli her eğittiğinizde yeni bir iterasyon elde edersiniz. Bu, farklı veri setleriyle eğitilmiş modelinizin farklı sürümlerini takip etmenin bir yoludur. **Hızlı Test** yaptığınızda, birden fazla iterasyon arasındaki sonuçları karşılaştırmak için kullanabileceğiniz bir açılır menü vardır.
+Modeli her eğittiğinizde yeni bir yineleme oluşturulur. Bu, farklı veri kümeleriyle eğitilmiş modelinizin farklı sürümlerini takip etmenizi sağlar. Bir **Hızlı Test**, gerçekleştirdiğinizde, yinelemeyi seçmek için kullanabileceğiniz bir açılır menü bulunur; böylece birden fazla yinelemenin sonuçlarını karşılaştırabilirsiniz.
 
-Bir iterasyondan memnun olduğunuzda, bunu harici uygulamalar tarafından kullanılabilir hale getirmek için yayınlayabilirsiniz. Bu şekilde cihazlarınız tarafından kullanılan bir yayınlanmış sürümünüz olabilir, ardından yeni bir sürüm üzerinde birden fazla iterasyon boyunca çalışabilir ve memnun olduğunuzda bunu yayınlayabilirsiniz.
+Bir yinelemeden memnun kaldığınızda, dış uygulamalarda kullanılabilir hâle getirmek için yayımlayabilirsiniz. Böylece cihazlarınızın kullanacağı yayımlanmış bir sürüme sahip olabilir, yeni bir sürüm üzerinde birkaç yineleme boyunca çalışabilir ve memnun kaldığınızda onu yayımlayabilirsiniz.
 
-### Görev - Bir İterasyonu Yayınlama
+### Görev - bir yinelemeyi yayımlama
 
-İterasyonlar Custom Vision portalından yayınlanır.
+Yinelemeler Custom Vision portalından yayımlanır.
 
-1. [CustomVision.ai](https://customvision.ai) adresinden Custom Vision portalını başlatın ve henüz açık değilse oturum açın. Ardından `fruit-quality-detector` projenizi açın.
+1. Custom Vision portalını şu adresten açın: [CustomVision.ai](https://customvision.ai) ve henüz oturum açmadıysanız oturum açın. Ardından `fruit-quality-detector` projenizi açın.
 
-1. Üstteki seçeneklerden **Performans** sekmesini seçin.
+1. Üstteki seçeneklerden **Performans** sekmesini seçin
 
-1. Yan taraftaki *İterasyonlar* listesinden en son iterasyonu seçin.
+1. Yandaki *Yinelemeler* listesinden en son yinelemeyi seçin
 
-1. İterasyon için **Yayınla** düğmesini seçin.
+1. Yineleme için **Yayımla** düğmesini seçin
 
-    ![Yayınla düğmesi](../../../../../translated_images/tr/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![Yayımla düğmesi](../../../../../translated_images/tr/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. *Modeli Yayınla* iletişim kutusunda, *Tahmin kaynağı* olarak önceki derste oluşturduğunuz `fruit-quality-detector-prediction` kaynağını seçin. Adı `Iteration2` olarak bırakın ve **Yayınla** düğmesini seçin.
+1. Modeli Yayımla *Modeli Yayımla* iletişim kutusunda *Tahmin kaynağı* değerini `fruit-quality-detector-prediction` önceki derste oluşturduğunuz kaynağa ayarlayın. Adı olduğu gibi bırakın: `Iteration2`, ardından **Yayımla** düğmesini seçin.
 
-1. Yayınlandıktan sonra, **Tahmin URL'si** düğmesini seçin. Bu, tahmin API'sinin ayrıntılarını gösterecek ve modeli IoT cihazınızdan çağırmak için bunlara ihtiyacınız olacak. Alt bölüm *Bir görüntü dosyanız varsa* olarak etiketlenmiştir ve istediğiniz ayrıntılar bunlardır. Şu şekilde bir URL'nin bir kopyasını alın:
+1. Yayımlandıktan sonra **Tahmin URL'si** düğmesini seçin. Bu işlem tahmin API'sinin ayrıntılarını gösterir; modeli IoT cihazınızdan çağırmak için bu ayrıntılara ihtiyacınız olacak. Alt bölümün etiketi *Bir görüntü dosyanız varsa*, şeklindedir ve ihtiyacınız olan ayrıntılar bunlardır. Gösterilen URL'nin bir kopyasını alın; URL şu biçimde olabilir:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Burada `<location>`, özel görüş kaynağınızı oluştururken kullandığınız konum olacak ve `<id>` harfler ve rakamlardan oluşan uzun bir kimlik olacaktır.
+    Burada `<location>` özel vision kaynağınızı oluştururken kullandığınız konum, `<id>` ise harf ve rakamlardan oluşan uzun bir kimliktir.
 
-    Ayrıca *Tahmin Anahtarı* değerinin bir kopyasını alın. Bu, modeli çağırırken geçirmeniz gereken güvenli bir anahtardır. Sadece bu anahtarı geçen uygulamaların modeli kullanmasına izin verilir, diğer tüm uygulamalar reddedilir.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Tahmin API'si iletişim kutusu, URL ve anahtarı gösteriyor](../../../../../translated_images/tr/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/tr/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Yeni bir iterasyon yayınlandığında, farklı bir adı olacaktır. IoT cihazının kullandığı iterasyonu nasıl değiştirebileceğinizi düşünün.
+✅ Yeni bir yineleme yayımlandığında farklı bir adı olur. IoT cihazının kullandığı yinelemeyi nasıl değiştirebileceğinizi düşünüyorsunuz?
 
-## IoT Cihazınızdan Görüntüleri Sınıflandırma
+## IoT cihazınızdan görüntüleri sınıflandırma
 
-Artık bu bağlantı ayrıntılarını kullanarak IoT cihazınızdan görüntü sınıflandırıcıyı çağırabilirsiniz.
+Artık bu bağlantı ayrıntılarını kullanarak görüntü sınıflandırıcıyı IoT cihazınızdan çağırabilirsiniz.
 
-### Görev - IoT Cihazınızdan Görüntüleri Sınıflandırma
+### Görev - IoT cihazınızdan görüntüleri sınıflandırma
 
-IoT cihazınızı kullanarak görüntüleri sınıflandırmak için ilgili kılavuzu takip edin:
+IoT cihazınızı kullanarak görüntüleri sınıflandırmak için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-classify-image.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer-classify-image.md)
 
-## Modeli Geliştirme
+## Modeli iyileştirme
 
-IoT cihazınıza bağlı kamerayı kullanırken elde ettiğiniz sonuçların beklediğinizle eşleşmediğini fark edebilirsiniz. Tahminler, bilgisayarınızdan yüklenen görüntüleri kullanmaya kıyasla her zaman o kadar doğru olmayabilir. Bunun nedeni, modelin tahminlerde kullanılan verilerden farklı verilerle eğitilmiş olmasıdır.
+IoT cihazınıza bağlı kamerayı kullanırken elde ettiğiniz sonuçların beklediğinizle uyuşmadığını görebilirsiniz. Tahminler, bilgisayarınızdan yüklediğiniz görüntülerle elde edilenler kadar doğru olmayabilir. Bunun nedeni, modelin tahminlerde kullanılanlardan farklı verilerle eğitilmiş olmasıdır.
 
-Bir görüntü sınıflandırıcıdan en iyi sonuçları almak için, modeli tahminlerde kullanılan görüntülere mümkün olduğunca benzeyen görüntülerle eğitmek istersiniz. Örneğin, eğitmek için telefon kameranızı kullandıysanız, görüntü kalitesi, keskinlik ve renk, bir IoT cihazına bağlı bir kameradan farklı olacaktır.
+Bir görüntü sınıflandırıcıdan en iyi sonuçları almak için modeli, tahminlerde kullanılacak görüntülere olabildiğince benzeyen görüntülerle eğitmeniz gerekir. Örneğin eğitim için telefon kameranızla görüntüler yakaladıysanız görüntü kalitesi, netlik ve renkler IoT cihazına bağlı kameranınkilerden farklı olacaktır.
 
-![2 muz resmi, biri IoT cihazından düşük çözünürlüklü ve kötü aydınlatmalı, diğeri telefondan yüksek çözünürlüklü ve iyi aydınlatmalı](../../../../../translated_images/tr/banana-picture-compare.174df164dc326a42.webp)
+![İki muz fotoğrafı: biri IoT cihazıyla düşük çözünürlükte ve yetersiz ışıkta, diğeri telefonla yüksek çözünürlükte ve iyi ışıkta çekilmiş](../../../../../translated_images/tr/banana-picture-compare.174df164dc326a42.webp)
 
-Yukarıdaki görüntüde, soldaki muz resmi bir Raspberry Pi Kamerası kullanılarak çekildi, sağdaki ise aynı muzun aynı konumda bir iPhone kullanılarak çekildi. Kalite açısından belirgin bir fark var - iPhone resmi daha keskin, daha parlak renkler ve daha fazla kontrast içeriyor.
+Yukarıdaki görselde soldaki muz fotoğrafı Raspberry Pi Kamerasıyla, sağdaki ise aynı yerde duran aynı muzun iPhone'la çekilmiş fotoğrafıdır. Kalitede belirgin bir fark vardır: iPhone fotoğrafı daha nettir, renkleri daha canlı ve kontrastı daha yüksektir.
 
-✅ IoT cihazınızın yakaladığı görüntülerin yanlış tahminlere neden olmasına başka neler sebep olabilir? IoT cihazının kullanılabileceği ortamı düşünün, görüntünün yakalanmasını etkileyebilecek faktörler nelerdir?
+✅ IoT cihazınızla yakalanan görüntülerin yanlış tahminlere yol açmasına başka neler neden olabilir? IoT cihazının kullanılabileceği ortamı ve yakalanan görüntüyü etkileyebilecek faktörleri düşünün.
 
-Modeli geliştirmek için, IoT cihazından yakalanan görüntüleri kullanarak yeniden eğitebilirsiniz.
+Modeli iyileştirmek için IoT cihazıyla yakalanan görüntüleri kullanarak modeli yeniden eğitebilirsiniz.
 
-### Görev - Modeli Geliştirme
+### Görev - modeli iyileştirme
 
 1. IoT cihazınızı kullanarak hem olgun hem de olgunlaşmamış meyvelerin birden fazla görüntüsünü sınıflandırın.
 
-1. Custom Vision portalında, *Tahminler* sekmesindeki görüntüleri kullanarak modeli yeniden eğitin.
+1. Custom Vision portalında, modeli şu sekmedeki görüntüleri kullanarak yeniden eğitin: *Tahminler* sekmesi.
 
-    > ⚠️ [Görüntü sınıflandırıcınızı yeniden eğitme talimatlarına 1. derste ihtiyaç duyarsanız buradan ulaşabilirsiniz](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ Gerekirse [1. dersteki sınıflandırıcıyı yeniden eğitme talimatlarına başvurabilirsiniz](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Görüntüleriniz, eğitmek için kullanılan orijinal görüntülerden çok farklı görünüyorsa, *Eğitim Görüntüleri* sekmesindeki tüm orijinal görüntüleri seçip **Sil** düğmesini seçerek silebilirsiniz. Bir görüntüyü seçmek için, imlecinizi üzerine getirin ve bir işaret görünecektir, bu işareti seçerek görüntüyü seçebilir veya seçimden kaldırabilirsiniz.
+1. Görüntüleriniz modeli eğitmek için kullanılan orijinal görüntülerden çok farklı görünüyorsa orijinal görüntülerin tümünü *Eğitim Görüntüleri* sekmesinde seçip **Sil** düğmesini seçerek silebilirsiniz. Bir görüntüyü seçmek için imleci üzerine getirin; bir onay işareti görünür. Görüntüyü seçmek veya seçimini kaldırmak için bu işarete tıklayın.
 
-1. Modelin yeni bir iterasyonunu eğitin ve yukarıdaki adımları kullanarak yayınlayın.
+1. Yukarıdaki adımları izleyerek modelin yeni bir yinelemesini eğitin ve yayımlayın.
 
 1. Kodunuzdaki uç nokta URL'sini güncelleyin ve uygulamayı yeniden çalıştırın.
 
@@ -135,29 +135,31 @@ Modeli geliştirmek için, IoT cihazından yakalanan görüntüleri kullanarak y
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Görüntü çözünürlüğü veya aydınlatma tahmini ne kadar etkiler?
+Görüntü çözünürlüğü veya ışıklandırma tahmini ne ölçüde etkiliyor?
 
-Cihaz kodunuzdaki görüntülerin çözünürlüğünü değiştirin ve bunun görüntü kalitesine bir fark yaratıp yaratmadığını görün. Ayrıca aydınlatmayı değiştirmeyi deneyin.
+Cihaz kodunuzdaki görüntülerin çözünürlüğünü değiştirmeyi deneyin ve bunun görüntülerin kalitesini değiştirip değiştirmediğine bakın. Işıklandırmayı da değiştirmeyi deneyin.
 
-Çiftliklere veya fabrikalara satılacak bir üretim cihazı oluşturacak olsaydınız, her zaman tutarlı sonuçlar vermesini nasıl sağlardınız?
+Çiftliklere veya fabrikalara satılacak bir üretim cihazı tasarlayacak olsaydınız, her zaman tutarlı sonuçlar vermesini nasıl sağlardınız?
 
-## Ders Sonrası Test
+## Ders sonrası kısa sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Ders sonrası kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-Custom Vision modelinizi portalı kullanarak eğittiniz. Bu, görüntülerin mevcut olmasına dayanır - ve gerçek dünyada cihazınızdaki kameranın yakaladığı görüntülerle eşleşen eğitim verilerini elde edemeyebilirsiniz. Bunu, IoT cihazınızdan yakalanan görüntüleri kullanarak bir modeli eğitmek için eğitim API'sini doğrudan cihazınızdan kullanarak aşabilirsiniz.
+Özel vision modelinizi portalı kullanarak eğittiniz. Bu yöntem, görüntülerin elinizde olmasına bağlıdır; gerçek dünyada cihazınızdaki kameranın yakaladığı görüntülerle eşleşen eğitim verilerini bulamayabilirsiniz. Bunun üstesinden gelmek için eğitim API'sini kullanarak doğrudan cihazınızdan eğitim yapabilir ve IoT cihazınızla yakalanan görüntülerle bir model eğitebilirsiniz.
 
-* [Custom Vision SDK hızlı başlangıcında](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python) eğitim API'si hakkında bilgi edinin.
+* Eğitim API'si hakkında bilgi edinmek için [Custom Vision SDK hızlı başlangıç kılavuzunu kullanma](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
 ## Ödev
 
-[Sınıflandırma sonuçlarına yanıt verin](assignment.md)
+[Sınıflandırma sonuçlarına yanıt verme](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,27 +1,31 @@
-# Transport z farmy do fabryki - wykorzystanie IoT do śledzenia dostaw żywności
+# Transport z gospodarstwa do fabryki — wykorzystanie IoT do śledzenia dostaw żywności
 
-Wielu rolników uprawia żywność na sprzedaż – albo są to rolnicy komercyjni, którzy sprzedają wszystko, co wyprodukują, albo rolnicy samozaopatrzeniowi, którzy sprzedają nadwyżki, aby kupić niezbędne rzeczy. W jakiś sposób żywność musi trafić z farmy do konsumenta, a zazwyczaj odbywa się to za pomocą transportu zbiorowego z farm do centrów dystrybucji lub zakładów przetwórczych, a następnie do sklepów. Na przykład rolnik uprawiający pomidory zbiera je, pakuje do skrzynek, ładuje skrzynki na ciężarówkę, a następnie dostarcza do zakładu przetwórczego. Tam pomidory są sortowane, a następnie trafiają do konsumentów w postaci przetworzonej żywności, sprzedaży detalicznej lub są spożywane w restauracjach.
+Wielu rolników uprawia żywność na sprzedaż — jedni to farmerzy komercyjni, którzy sprzedają wszystko, co wyhodują, a inni to rolnicy utrzymujący się z własnych upraw, którzy sprzedają nadwyżki, aby kupić niezbędne produkty. Żywność musi jakoś trafić z gospodarstwa do konsumenta, a zwykle odbywa się to dzięki transportowi dużych ilości produktów z gospodarstw do centrów przeładunkowych lub zakładów przetwórczych, a następnie do sklepów. Na przykład plantator pomidorów zbiera pomidory, pakuje je do skrzynek, ładuje skrzynki na ciężarówkę, a następnie dostarcza je do zakładu przetwórczego. Tam pomidory są sortowane, a następnie trafiają do konsumentów jako przetworzona żywność, są sprzedawane w sklepach lub spożywane w restauracjach.
 
-IoT może wspomóc ten łańcuch dostaw, śledząc żywność w trakcie transportu – zapewniając, że kierowcy jadą tam, gdzie powinni, monitorując lokalizację pojazdów i wysyłając powiadomienia, gdy pojazdy dotrą na miejsce, aby żywność mogła zostać rozładowana i była gotowa do przetworzenia tak szybko, jak to możliwe.
+IoT może pomóc w tym łańcuchu dostaw, śledząc żywność podczas transportu — upewniając się, że kierowcy jadą tam, gdzie powinni, monitorując lokalizację pojazdów i wysyłając powiadomienia o ich przyjeździe, dzięki czemu można rozładować żywność i jak najszybciej przygotować ją do przetworzenia.
 
-> 🎓 *Łańcuch dostaw* to sekwencja działań prowadzących do wytworzenia i dostarczenia czegoś. Na przykład w przypadku uprawy pomidorów obejmuje to dostarczenie nasion, gleby, nawozów i wody, uprawę pomidorów, dostarczenie ich do centralnego punktu, transport do lokalnego centrum supermarketu, transport do poszczególnych sklepów, wystawienie na półki, sprzedaż konsumentowi i zabranie do domu w celu spożycia. Każdy etap jest jak ogniwo w łańcuchu.
+> 🎓 Łańcuch *dostaw* to sekwencja działań niezbędnych do wytworzenia i dostarczenia czegoś. Na przykład w uprawie pomidorów obejmuje ona dostawę nasion, gleby, nawozu i wody, uprawę pomidorów, dostarczenie ich do centralnego centrum przeładunkowego, przewiezienie do lokalnego centrum dystrybucyjnego supermarketu, transport do konkretnego supermarketu, wyłożenie na półki, sprzedaż konsumentowi i zabranie do domu, aby je zjeść. Każdy etap jest jak ogniwo łańcucha.
 
-> 🎓 Część łańcucha dostaw związana z transportem nazywana jest *logistyką*.
+> 🎓 Część transportowa łańcucha dostaw jest znana jako *logistyka*.
 
-W tych 4 lekcjach dowiesz się, jak zastosować Internet Rzeczy (IoT), aby usprawnić łańcuch dostaw poprzez monitorowanie żywności podczas jej załadunku na (wirtualną) ciężarówkę, która jest śledzona w drodze do miejsca docelowego. Nauczysz się, jak działa śledzenie GPS, jak przechowywać i wizualizować dane GPS oraz jak otrzymywać powiadomienia, gdy ciężarówka dotrze na miejsce.
+W tych 4 lekcjach dowiesz się, jak zastosować Internet rzeczy do usprawnienia łańcucha dostaw, monitorując żywność podczas załadunku na (wirtualną) ciężarówkę, której trasa jest śledzona aż do miejsca docelowego. Dowiesz się o śledzeniu GPS, przechowywaniu i wizualizacji danych GPS oraz o tym, jak otrzymywać powiadomienia o dotarciu ciężarówki do celu.
 
-> 💁 Te lekcje będą korzystać z niektórych zasobów w chmurze. Jeśli nie ukończysz wszystkich lekcji w tym projekcie, upewnij się, że [wyczyścisz swój projekt](../clean-up.md).
+> 💁 W tych lekcjach będą wykorzystywane zasoby w chmurze. Jeśli nie ukończysz wszystkich lekcji w tym projekcie, pamiętaj, aby [usunąć zasoby projektu](../clean-up.md).
 
 ## Tematy
 
-1. [Śledzenie lokalizacji](lessons/1-location-tracking/README.md)  
-1. [Przechowywanie danych lokalizacyjnych](lessons/2-store-location-data/README.md)  
-1. [Wizualizacja danych lokalizacyjnych](lessons/3-visualize-location-data/README.md)  
-1. [Geosiatki](lessons/4-geofences/README.md)  
+1. [Śledzenie lokalizacji](lessons/1-location-tracking/README.md)
+1. [Przechowywanie danych o lokalizacji](lessons/2-store-location-data/README.md)
+1. [Wizualizacja danych o lokalizacji](lessons/3-visualize-location-data/README.md)
+1. [Geostrefy](lessons/4-geofences/README.md)
 
-## Podziękowania
+## Autorzy
 
 Wszystkie lekcje zostały napisane z ♥️ przez [Jen Looper](https://github.com/jlooper) i [Jim Bennett](https://GitHub.com/JimBobBennett)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

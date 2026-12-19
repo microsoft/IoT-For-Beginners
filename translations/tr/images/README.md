@@ -1,10 +1,10 @@
 # Görseller
 
-Bazı diyagramlarda [Noun Project](https://thenounproject.com)simgeleri kullanılır. Bunların yaratıcıları ve kaynak bilgileri [Görsel kaynak bildirimleri](../attributions.md). Ayrı bir `icons` klasör yok; tutarlı görseller için mevcut [Diagrams.sketch](../../../images/Diagrams.sketch) belgesini başlangıç noktası olarak kullanın ve bir simgeyi yeniden kullanırken gerekli kaynak bilgilerini koruyun.
+Bazı diyagramlarda simgeler şu kaynaktan alınmıştır: [Noun Project](https://thenounproject.com). Bunların oluşturucuları ve kaynak bilgileri [Görsel atıfları](../attributions.md). Bu depoda ayrı bir `icons` klasörü yoktur; tutarlı görseller için mevcut [Diagrams.sketch](../../../images/Diagrams.sketch) belgesini başlangıç noktası olarak kullanın ve bir simgeyi yeniden kullanırken gerekli kaynak gösterimlerini koruyun.
 
-Bu [Diagrams.sketch](../../../images/Diagrams.sketch) dosyası bir [Sketch](https://www.sketch.com) belgesidir ve derslerde ve projelerde kullanılan tüm diyagramları içerir. Bir çeviriye katkıda bulunuyorsanız, lütfen belgeyi kopyalayıp güncelleyerek veya çevrilmesi gereken sözcüklerin listesini bir GitHub issue'su olarak sunarak bunları da çevirin.
+Şu [Diagrams.sketch](../../../images/Diagrams.sketch) dosyası, bir [Sketch](https://www.sketch.com) belgesidir ve derslerde ve projelerde kullanılan tüm diyagramları içerir. Bir çeviriye katkıda bulunuyorsanız, lütfen bu diyagramları da belgeyi kopyalayıp güncelleyerek veya çevrilmesi gereken sözcüklerin listesini GitHub issue olarak sunarak çevirin.
 
-Geri kalan görseller derslerde ve projelerde kullanılır.
+Diğer görseller derslerde ve projelerde kullanılır.
 
 ---
 

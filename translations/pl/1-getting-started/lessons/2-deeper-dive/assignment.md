@@ -1,15 +1,19 @@
-# Porównanie mikrokontrolerów i komputerów jednopłytkowych
+# Porównaj i zestaw mikrokontrolery z komputerami jednopłytkowymi
 
 ## Instrukcje
 
-Ta lekcja dotyczyła mikrokontrolerów i komputerów jednopłytkowych. Stwórz tabelę porównującą i kontrastującą te dwa typy urządzeń, a także podaj co najmniej 2 powody, dla których warto używać mikrokontrolera zamiast komputera jednopłytkowego, oraz co najmniej 2 powody, dla których warto używać komputera jednopłytkowego zamiast mikrokontrolera.
+Ta lekcja dotyczyła mikrokontrolerów i komputerów jednopłytkowych. Utwórz tabelę, w której je porównasz i zestawisz, oraz podaj co najmniej 2 powody, dla których warto wybrać mikrokontroler zamiast komputera jednopłytkowego, i co najmniej 2 powody, dla których warto wybrać komputer jednopłytkowy zamiast mikrokontrolera.
 
-## Kryteria oceny
+## Rubryka oceniania
 
-| Kryteria | Wzorowe | Zadowalające | Wymaga poprawy |
+| Kryteria | Wzorowo | Zadowalająco | Wymaga poprawy |
 | -------- | --------- | -------- | ----------------- |
-| Stworzenie tabeli porównującej mikrokontrolery i komputery jednopłytkowe | Stworzono listę z wieloma elementami poprawnie porównującymi i kontrastującymi | Stworzono listę z tylko kilkoma elementami | Stworzono listę z jednym lub żadnym elementem porównującym i kontrastującym |
-| Powody użycia jednego zamiast drugiego | Podano 2 lub więcej powodów dla mikrokontrolerów oraz 2 lub więcej dla komputerów jednopłytkowych | Podano tylko 1-2 powody dla mikrokontrolera oraz 1-2 powody dla komputera jednopłytkowego | Nie podano żadnego lub podano mniej niż 1 powód dla mikrokontrolera lub komputera jednopłytkowego |
+| Utworzono tabelę porównującą mikrokontrolery z komputerami jednopłytkowymi | Utworzono listę zawierającą kilka poprawnych elementów porównujących i zestawiających te rozwiązania | Utworzono listę zawierającą tylko kilka elementów | Udało się podać tylko jeden element lub nie udało się podać żadnego elementu do porównania i zestawienia |
+| Powody wyboru jednego rozwiązania zamiast drugiego | Podano co najmniej 2 powody dotyczące mikrokontrolerów i co najmniej 2 dotyczące komputerów jednopłytkowych | Podano tylko 1–2 powody dotyczące mikrokontrolera i 1–2 powody dotyczące komputera jednopłytkowego | Nie udało się podać co najmniej jednego powodu dotyczącego mikrokontrolera ani komputera jednopłytkowego |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

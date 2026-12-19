@@ -1,14 +1,14 @@
-# Zbuduj lampkę nocną - Raspberry Pi
+# Zbuduj lampkę nocną — Raspberry Pi
 
-W tej części lekcji dodasz diodę LED do swojego Raspberry Pi i użyjesz jej do stworzenia lampki nocnej.
+W tej części lekcji dodasz diodę LED do Raspberry Pi i użyjesz jej do zbudowania lampki nocnej.
 
 ## Sprzęt
 
-Lampka nocna potrzebuje teraz aktuatora.
+Lampka nocna potrzebuje teraz elementu wykonawczego.
 
-Aktuatorem jest **LED**, czyli [dioda emitująca światło](https://wikipedia.org/wiki/Light-emitting_diode), która świeci, gdy przepływa przez nią prąd. Jest to cyfrowy aktuator, który ma dwa stany: włączony i wyłączony. Wysłanie wartości 1 włącza diodę LED, a 0 ją wyłącza. LED jest zewnętrznym aktuatoriem Grove i musi być podłączony do Grove Base hat na Raspberry Pi.
+Elementem wykonawczym jest **dioda LED**, czyli [dioda elektroluminescencyjna](https://wikipedia.org/wiki/Light-emitting_diode) emitująca światło, gdy przepływa przez nią prąd. Jest to cyfrowy element wykonawczy, który ma 2 stany: włączony i wyłączony. Wysłanie wartości 1 włącza diodę LED, a 0 ją wyłącza. Dioda LED jest zewnętrznym elementem wykonawczym Grove i należy ją podłączyć do nakładki Grove Base na Raspberry Pi.
 
-Logika lampki nocnej w pseudokodzie wygląda następująco:
+Logika lampki nocnej zapisana w pseudokodzie wygląda następująco:
 
 ```output
 Check the light level.
@@ -20,59 +20,59 @@ Otherwise
 
 ### Podłącz diodę LED
 
-Dioda Grove LED jest dostępna jako moduł z wyborem diod LED, co pozwala wybrać kolor.
+Dioda LED Grove jest dostarczana jako moduł z zestawem diod LED, dzięki czemu możesz wybrać kolor.
 
-#### Zadanie - podłącz diodę LED
+#### Zadanie — podłącz diodę LED
 
 Podłącz diodę LED.
 
-![Dioda Grove LED](../../../../../translated_images/pl/grove-led.6c853be93f473cf2.webp)
+![Dioda LED Grove](../../../../../translated_images/pl/grove-led.6c853be93f473cf2.webp)
 
 1. Wybierz swoją ulubioną diodę LED i włóż jej nóżki do dwóch otworów w module LED.
 
-    Diody LED to diody emitujące światło, a diody to urządzenia elektroniczne, które mogą przewodzić prąd tylko w jednym kierunku. Oznacza to, że dioda LED musi być podłączona w odpowiedni sposób, inaczej nie będzie działać.
+    Diody LED są diodami elektroluminescencyjnymi, a diody to urządzenia elektroniczne, przez które prąd może przepływać tylko w jednym kierunku. Oznacza to, że diodę LED trzeba podłączyć właściwą stroną, w przeciwnym razie nie będzie działać.
 
-    Jedna z nóżek diody LED to pin dodatni, a druga to pin ujemny. Dioda LED nie jest idealnie okrągła i jest nieco bardziej płaska z jednej strony. Ta bardziej płaska strona to pin ujemny. Podłączając diodę LED do modułu, upewnij się, że nóżka po stronie zaokrąglonej jest podłączona do gniazda oznaczonego **+** na zewnątrz modułu, a płaska strona jest podłączona do gniazda bliżej środka modułu.
+    Jedna nóżka diody LED to pin dodatni, a druga to pin ujemny. Dioda LED nie jest idealnie okrągła i z jednej strony jest nieco spłaszczona. Spłaszczona strona odpowiada pinowi ujemnemu. Podłączając diodę LED do modułu, upewnij się, że pin po zaokrąglonej stronie jest podłączony do gniazda oznaczonego **+** na zewnętrznej stronie modułu, a spłaszczona strona do gniazda bliżej środka modułu.
 
-1. Moduł LED ma pokrętło, które pozwala kontrolować jasność. Na początek ustaw je na maksymalną jasność, obracając je w kierunku przeciwnym do ruchu wskazówek zegara, aż do oporu, używając małego śrubokręta krzyżakowego.
+1. Moduł LED ma pokrętło, które umożliwia regulację jasności. Na początek ustaw je na maksimum, obracając je do oporu w lewo za pomocą małego śrubokręta krzyżakowego.
 
-1. Włóż jeden koniec kabla Grove do gniazda w module LED. Kabel wejdzie tylko w jednym kierunku.
+1. Włóż jeden koniec przewodu Grove do gniazda w module LED. Można go włożyć tylko w jeden sposób.
 
-1. Przy wyłączonym Raspberry Pi podłącz drugi koniec kabla Grove do gniazda cyfrowego oznaczonego **D5** na Grove Base hat podłączonym do Pi. To gniazdo znajduje się jako drugie od lewej, w rzędzie gniazd obok pinów GPIO.
+1. Przy wyłączonym Raspberry Pi podłącz drugi koniec przewodu Grove do gniazda cyfrowego oznaczonego **D5** na nakładce Grove Base przymocowanej do Pi. To drugie gniazdo od lewej w rzędzie gniazd obok pinów GPIO.
 
-![Dioda Grove LED podłączona do gniazda D5](../../../../../translated_images/pl/pi-led.97f1d474981dc35d.webp)
+![Dioda LED Grove podłączona do gniazda D5](../../../../../translated_images/pl/pi-led.97f1d474981dc35d.webp)
 
 ## Zaprogramuj lampkę nocną
 
-Lampka nocna może teraz zostać zaprogramowana przy użyciu czujnika światła Grove i diody LED Grove.
+Lampkę nocną można teraz zaprogramować, używając czujnika światła Grove i diody LED Grove.
 
-### Zadanie - zaprogramuj lampkę nocną
+### Zadanie — zaprogramuj lampkę nocną
 
 Zaprogramuj lampkę nocną.
 
-1. Włącz Raspberry Pi i poczekaj, aż się uruchomi.
+1. Włącz Pi i poczekaj, aż się uruchomi
 
-1. Otwórz projekt lampki nocnej w VS Code, który utworzyłeś w poprzedniej części zadania, uruchamiając go bezpośrednio na Pi lub łącząc się za pomocą rozszerzenia Remote SSH.
+1. Otwórz w VS Code projekt lampki nocnej utworzony w poprzedniej części tego zadania — uruchomiony bezpośrednio na Pi lub połączony za pomocą rozszerzenia Remote SSH.
 
-1. Dodaj poniższy kod do pliku `app.py`, aby zaimportować wymaganą bibliotekę. Kod ten powinien być dodany na górze, poniżej innych linii `import`.
+1. Dodaj następujący kod do `app.py` pliku, aby zaimportować wymaganą bibliotekę. Dodaj go na górze, poniżej pozostałych `import` wierszy.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    Instrukcja `from grove.grove_led import GroveLed` importuje `GroveLed` z bibliotek Python Grove. Ta biblioteka zawiera kod do interakcji z diodą LED Grove.
+    Instrukcja `from grove.grove_led import GroveLed` importuje `GroveLed` z bibliotek Grove Python. Ta biblioteka zawiera kod do obsługi diody LED Grove.
 
-1. Dodaj poniższy kod po deklaracji `light_sensor`, aby utworzyć instancję klasy zarządzającej diodą LED:
+1. Dodaj następujący kod po deklaracji `light_sensor` aby utworzyć instancję klasy zarządzającej diodą LED:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Linia `led = GroveLed(5)` tworzy instancję klasy `GroveLed`, łącząc się z pinem **D5** - cyfrowym pinem Grove, do którego podłączona jest dioda LED.
+    Wiersz `led = GroveLed(5)` tworzy instancję klasy `GroveLed` podłączonej do pinu **D5** — cyfrowego pinu Grove, do którego podłączona jest dioda LED.
 
-    > 💁 Wszystkie gniazda mają unikalne numery pinów. Piny 0, 2, 4 i 6 to piny analogowe, a piny 5, 16, 18, 22, 24 i 26 to piny cyfrowe.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Dodaj sprawdzenie wewnątrz pętli `while`, przed `time.sleep`, aby sprawdzić poziomy światła i włączyć lub wyłączyć diodę LED:
+1. Dodaj sprawdzenie wewnątrz pętli `while` i przed instrukcją `time.sleep` aby sprawdzić poziom oświetlenia i włączyć lub wyłączyć diodę LED:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Zaprogramuj lampkę nocną.
         led.off()
     ```
 
-    Ten kod sprawdza wartość `light`. Jeśli jest ona mniejsza niż 300, wywołuje metodę `on` klasy `GroveLed`, która wysyła wartość cyfrową 1 do diody LED, włączając ją. Jeśli wartość światła jest większa lub równa 300, wywołuje metodę `off`, wysyłając wartość cyfrową 0 do diody LED, wyłączając ją.
+    Ten kod sprawdza wartość `light` . Jeśli jest mniejsza niż 300, wywołuje metodę `on` klasy `GroveLed` , która wysyła do diody LED wartość cyfrową 1, włączając ją. Jeśli wartość oświetlenia jest równa lub większa niż 300, wywołuje metodę `off` , wysyłając do diody LED wartość cyfrową 0 i wyłączając ją.
 
-    > 💁 Ten kod powinien być wcięty na tym samym poziomie co linia `print('Light level:', light)`, aby znajdował się wewnątrz pętli while!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Podczas wysyłania wartości cyfrowych do aktuatorów wartość 0 oznacza 0V, a wartość 1 oznacza maksymalne napięcie dla urządzenia. Dla Raspberry Pi z czujnikami i aktuatorami Grove napięcie 1 wynosi 3.3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. W terminalu VS Code uruchom poniższe polecenie, aby uruchomić swoją aplikację w Pythonie:
+1. W terminalu VS Code uruchom następujące polecenie, aby uruchomić aplikację Python:
 
     ```sh
     python3 app.py
     ```
 
-    Wartości światła będą wyświetlane w konsoli.
+    Wartości natężenia światła będą wyświetlane w konsoli.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,15 +105,19 @@ Zaprogramuj lampkę nocną.
     Light level: 290
     ```
 
-1. Zakryj i odkryj czujnik światła. Zauważ, że dioda LED zapali się, jeśli poziom światła wynosi 300 lub mniej, a wyłączy się, gdy poziom światła będzie większy niż 300.
+1. Zasłoń i odsłoń czujnik światła. Zauważ, że dioda LED zaświeci się, gdy poziom oświetlenia wynosi 300 lub mniej, i zgaśnie, gdy poziom oświetlenia przekroczy 300.
 
-    > 💁 Jeśli dioda LED się nie zapala, upewnij się, że jest podłączona w odpowiedni sposób, a pokrętło jest ustawione na maksymalną jasność.
+    > 💁 Jeśli dioda LED się nie zaświeci, upewnij się, że jest podłączona właściwą stroną, a pokrętło ustawiono na maksimum.
 
-![Dioda LED podłączona do Pi zapala się i gaśnie w zależności od poziomu światła](../../../../../images/pi-running-assignment-1-1.gif)
+![Dioda LED podłączona do Pi włącza się i wyłącza w zależności od zmian poziomu oświetlenia](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Ten kod znajdziesz w folderze [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi).
+> 💁 Ten kod znajdziesz w folderze [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) .
 
-😀 Twój program lampki nocnej zakończył się sukcesem!
+😀 Udało Ci się pomyślnie napisać program lampki nocnej!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

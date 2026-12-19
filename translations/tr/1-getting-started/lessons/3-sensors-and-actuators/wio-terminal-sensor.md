@@ -1,26 +1,26 @@
-# Bir Sensör Ekleyin - Wio Terminal
+# Bir sensör ekleme - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal üzerindeki ışık sensörünü kullanacaksınız.
+Bu dersin bu bölümünde Wio Terminal'inizdeki ışık sensörünü kullanacaksınız.
 
 ## Donanım
 
-Bu ders için kullanılan sensör, ışığı bir elektrik sinyaline dönüştürmek için bir [fotodiyot](https://wikipedia.org/wiki/Photodiode) kullanan bir **ışık sensörüdür**. Bu, 0 ile 1.023 arasında bir tamsayı değeri gönderen analog bir sensördür ve bu değer, [lüks](https://wikipedia.org/wiki/Lux) gibi standart bir ölçü birimine karşılık gelmez, yalnızca göreceli bir ışık miktarını ifade eder.
+Bu dersin sensörü, **ışık sensörüdür** ve ışığı elektrik sinyaline dönüştürmek için bir [fotodiyot](https://wikipedia.org/wiki/Photodiode) kullanır. Bu analog sensör, ışık miktarını göreli olarak belirten 0 ile 1.023 arasında bir tam sayı değeri gönderir; bu değer [lüks](https://wikipedia.org/wiki/Lux).
 
-Işık sensörü, Wio Terminal'in içine yerleştirilmiştir ve cihazın arkasındaki şeffaf plastik pencere aracılığıyla görülebilir.
+gibi standart bir ölçü birimine karşılık gelmez. Işık sensörü Wio Terminal'in içine yerleştirilmiştir ve arka taraftaki şeffaf plastik pencereden görülebilir.
 
 ![Wio Terminal'in arkasındaki ışık sensörü](../../../../../translated_images/tr/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## Işık Sensörünü Programlayın
+## Işık sensörünü programlama
 
-Cihaz artık dahili ışık sensörünü kullanacak şekilde programlanabilir.
+Cihaz artık yerleşik ışık sensörünü kullanacak şekilde programlanabilir.
 
 ### Görev
 
 Cihazı programlayın.
 
-1. Bu ödevin önceki bölümünde oluşturduğunuz gece lambası projesini VS Code'da açın.
+1. Bu ödevin önceki bölümünde oluşturduğunuz nightlight projesini VS Code'da açın
 
-1. `setup` fonksiyonunun sonuna aşağıdaki satırı ekleyin:
+1. Aşağıdaki satırı `setup` işlevinin en altına ekleyin:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
@@ -28,11 +28,11 @@ Cihazı programlayın.
 
     Bu satır, sensör donanımıyla iletişim kurmak için kullanılan pinleri yapılandırır.
 
-    `WIO_LIGHT` pini, dahili ışık sensörüne bağlı GPIO pininin numarasıdır. Bu pin `INPUT` olarak ayarlanmıştır, yani bir sensöre bağlanır ve bu pin üzerinden veri okunur.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. `loop` fonksiyonunun içeriğini silin.
+1. İçeriğini silin `loop` işlevinin.
 
-1. Şimdi boş olan `loop` fonksiyonuna aşağıdaki kodu ekleyin.
+1. Aşağıdaki kodu artık boş olan `loop` işlevine ekleyin.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Cihazı programlayın.
     Serial.println(light);
     ```
 
-    Bu kod, `WIO_LIGHT` pininden analog bir değer okur. Bu, dahili ışık sensöründen 0-1.023 arasında bir değer okur. Bu değer daha sonra seri porta gönderilir, böylece bu kod çalışırken Seri Monitör'de okuyabilirsiniz. `Serial.print`, metni yeni bir satır eklemeden yazar, bu nedenle her satır `Light value:` ile başlar ve ardından gerçek ışık değeriyle biter.
+    Bu kod, `WIO_LIGHT` pininden analog bir değer okur. Bu işlem, yerleşik ışık sensöründen 0-1.023 arasında bir değer okur. Ardından bu değer seri bağlantı noktasına gönderilir; böylece kod çalışırken Seri Monitör'de okuyabilirsiniz. `Serial.print` metni sonuna yeni satır eklemeden yazar; böylece her satır `Light value:` ile başlayıp gerçek ışık değeriyle bitecektir.
 
-1. Döngünün sonunda bir saniyelik (1.000ms) küçük bir gecikme ekleyin, çünkü ışık seviyelerinin sürekli olarak kontrol edilmesi gerekmez. Bir gecikme, cihazın güç tüketimini azaltır.
+1. Sonuna bir saniyelik kısa bir gecikme ekleyin (1.000 ms) süren bu gecikmeyi `loop` sonuna ekleyin; çünkü ışık düzeylerinin sürekli kontrol edilmesi gerekmez. Gecikme, cihazın güç tüketimini azaltır.
 
     ```cpp
     delay(1000);
     ```
 
-1. Wio Terminal'i bilgisayarınıza yeniden bağlayın ve daha önce yaptığınız gibi yeni kodu yükleyin.
+1. Wio Terminal'i bilgisayarınıza yeniden bağlayın ve yeni kodu daha önce yaptığınız gibi yükleyin.
 
-1. Seri Monitör'e bağlanın. Işık değerleri terminale yazdırılacaktır. Wio Terminal'in arkasındaki ışık sensörünü kapatıp açın ve değerlerin değiştiğini göreceksiniz.
+1. Seri Monitör'ü bağlayın. Işık değerleri terminale yazdırılır. Wio Terminal'in arkasındaki ışık sensörünün üzerini kapatıp açın; değerler değişecektir.
 
     ```output
     > Executing task: platformio device monitor <
@@ -70,9 +70,11 @@ Cihazı programlayın.
 
 > 💁 Bu kodu [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 Gece lambası programınıza bir sensör eklemek başarılı oldu!
+😀 Gece lambası programınıza sensör eklemeyi başardınız!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

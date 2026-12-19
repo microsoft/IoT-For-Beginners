@@ -1,18 +1,18 @@
-# Metinden Konuşmaya - Raspberry Pi
+# Metinden konuşmaya - Raspberry Pi
 
-Bu dersin bu bölümünde, konuşma hizmetini kullanarak metni konuşmaya dönüştüren bir kod yazacaksınız.
+Bu ders bölümünde, konuşma hizmetini kullanarak metni konuşmaya dönüştüren kodlar yazacaksınız.
 
-## Konuşma Hizmetini Kullanarak Metni Konuşmaya Dönüştürme
+## Konuşma hizmetini kullanarak metni konuşmaya dönüştürme
 
-Metin, IoT cihazınızda çalınabilecek bir ses dosyası olarak konuşma hizmetine REST API kullanılarak gönderilebilir. Konuşma talep ederken, kullanılacak sesi belirtmeniz gerekir çünkü konuşma, farklı sesler kullanılarak oluşturulabilir.
+Metin, IoT cihazınızda oynatılabilecek bir ses dosyası olarak konuşma hizmetinden alınmak üzere REST API'ye gönderilebilir. Konuşma isterken kullanılacak sesi belirtmeniz gerekir; çünkü konuşma çeşitli farklı seslerle oluşturulabilir.
 
-Her dil, çeşitli sesleri destekler ve her dil için desteklenen seslerin listesini almak için konuşma hizmetine bir REST isteği gönderebilirsiniz.
+Her dil çeşitli farklı sesleri destekler. Her dil için desteklenen seslerin listesini almak üzere konuşma hizmetine REST isteği gönderebilirsiniz.
 
-### Görev - Bir Ses Alın
+### Görev - bir ses alma
 
-1. VS Code'da `smart-timer` projesini açın.
+1. Şunu açın: `smart-timer` VS Code'daki proje.
 
-1. Bir dil için ses listesini talep etmek üzere `say` fonksiyonunun üstüne aşağıdaki kodu ekleyin:
+1. Bir dil için ses listesini istemek üzere aşağıdaki kodu `say` işlevinin üstüne ekleyin:
 
     ```python
     def get_voice():
@@ -32,33 +32,33 @@ Her dil, çeşitli sesleri destekler ve her dil için desteklenen seslerin liste
     print(f'Using voice {voice}')
     ```
 
-    Bu kod, konuşma hizmetini kullanarak bir ses listesi alan `get_voice` adlı bir fonksiyon tanımlar. Daha sonra kullanılan dile uyan ilk sesi bulur.
+    Bu kod, adı `get_voice` olan bir işlev tanımlar. Bu işlev, ses listesini almak için konuşma hizmetini kullanır. Ardından kullanılan dille eşleşen ilk sesi bulur.
 
-    Bu fonksiyon, ilk sesi saklamak ve ses adını konsola yazdırmak için çağrılır. Bu ses bir kez talep edilebilir ve metni konuşmaya dönüştürmek için yapılan her çağrıda kullanılabilir.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 Desteklenen seslerin tam listesini [Microsoft Docs'taki Dil ve Ses Desteği dokümanından](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech) alabilirsiniz. Belirli bir sesi kullanmak istiyorsanız, bu fonksiyonu kaldırabilir ve bu dokümandan ses adını sabit kodlayabilirsiniz. Örneğin:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
     > ```
 
-### Görev - Metni Konuşmaya Dönüştürme
+### Görev - metni konuşmaya dönüştürme
 
-1. Bunun altına, konuşma hizmetlerinden alınacak ses formatı için bir sabit tanımlayın. Ses talep ettiğinizde, bunu farklı formatlarda yapabilirsiniz.
+1. Bunun altına, konuşma hizmetinden alınacak ses biçimi için bir sabit tanımlayın. Ses isterken çeşitli farklı biçimler arasından seçim yapabilirsiniz.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    Kullanabileceğiniz format, donanımınıza bağlıdır. Eğer sesi çalarken `Invalid sample rate` (Geçersiz örnekleme oranı) hataları alırsanız, bunu başka bir değere değiştirin. Desteklenen değerlerin listesini [Microsoft Docs'taki Metinden Konuşmaya REST API dokümanında](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs) bulabilirsiniz. `riff` formatında ses kullanmanız gerekecek ve denemeniz gereken değerler `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` ve `riff-48khz-16bit-mono-pcm` olacaktır.
+    Kullanabileceğiniz biçim donanımınıza bağlıdır. Sesi oynatırken `Invalid sample rate` hataları alırsanız bunu başka bir değerle değiştirin. Desteklenen değerlerin listesini [Microsoft Docs'taki Metinden konuşmaya REST API belgelerinde](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs)bulabilirsiniz. Şunu kullanmanız gerekir: `riff` biçimindeki ses; deneyebileceğiniz değerler `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` ve `riff-48khz-16bit-mono-pcm`.
 
-1. Bunun altına, konuşma hizmeti REST API'sini kullanarak metni konuşmaya dönüştürecek `get_speech` adlı bir fonksiyon tanımlayın:
+1. Bunun altına, adı `get_speech` olan ve konuşma hizmetinin REST API'sini kullanarak metni konuşmaya dönüştürecek bir işlev tanımlayın:
 
     ```python
     def get_speech(text):
     ```
 
-1. `get_speech` fonksiyonunda, çağrılacak URL'yi ve gönderilecek başlıkları tanımlayın:
+1. işlevinde, çağrılacak URL'yi ve gönderilecek üstbilgileri tanımlayın: `get_speech` işlevinde, çağrılacak URL'yi ve gönderilecek üstbilgileri tanımlayın:
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,7 +70,7 @@ Her dil, çeşitli sesleri destekler ve her dil için desteklenen seslerin liste
         }
     ```
 
-    Bu, bir erişim jetonu oluşturmak, içeriği SSML olarak ayarlamak ve gerekli ses formatını tanımlamak için başlıkları ayarlar.
+    Bu kod, oluşturulan bir erişim belirtecini kullanacak şekilde üstbilgileri ayarlar, içeriği SSML olarak belirler ve gereken ses biçimini tanımlar.
 
 1. Bunun altına, REST API'ye gönderilecek SSML'yi tanımlayın:
 
@@ -82,24 +82,24 @@ Her dil, çeşitli sesleri destekler ve her dil için desteklenen seslerin liste
     ssml += '</speak>'
     ```
 
-    Bu SSML, kullanılacak dili ve sesi, ayrıca dönüştürülecek metni ayarlar.
+    Bu SSML, dönüştürülecek metnin yanı sıra kullanılacak dili ve sesi ayarlar.
 
-1. Son olarak, bu fonksiyona REST isteği yapacak ve ikili ses verilerini döndürecek kodu ekleyin:
+1. Son olarak, REST isteğini göndermek ve ikili ses verilerini döndürmek için bu işleve kod ekleyin:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
     return io.BytesIO(response.content)
     ```
 
-### Görev - Sesi Çalma
+### Görev - sesi oynatma
 
-1. `get_speech` fonksiyonunun altına, REST API çağrısından dönen sesi çalmak için yeni bir fonksiyon tanımlayın:
+1. İşlevin altına `get_speech` REST API çağrısının döndürdüğü sesi oynatmak için yeni bir işlev tanımlayın:
 
     ```python
     def play_speech(speech):
     ```
 
-1. Bu fonksiyona geçirilen `speech`, REST API'den dönen ikili ses verisi olacaktır. Bu veriyi bir dalga dosyası olarak açmak ve PyAudio kullanarak çalmak için aşağıdaki kodu kullanın:
+1. Bu işleve geçirilen `speech` değer, REST API'nin döndürdüğü ikili ses verileri olacaktır. Bunu bir WAV dosyası olarak açıp sesi oynatması için PyAudio'ya aktarmak üzere aşağıdaki kodu kullanın:
 
     ```python
     def play_speech(speech):
@@ -120,28 +120,30 @@ Her dil, çeşitli sesleri destekler ve her dil için desteklenen seslerin liste
             stream.close()
     ```
 
-    Bu kod, bir PyAudio akışı kullanır; ses kaydetme işlemine benzer. Buradaki fark, akışın bir çıkış akışı olarak ayarlanması ve ses verilerinden okunan verilerin akışa aktarılmasıdır.
+    Bu kod, ses yakalamada kullanılanla aynı olan bir PyAudio akışını kullanır. Buradaki fark, akışın çıkış akışı olarak ayarlanması ve ses verilerinin okunarak akışa aktarılmasıdır.
 
-    Akış detaylarını sabit kodlamak yerine, bunlar ses verilerinden okunur.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
-1. `say` fonksiyonunun içeriğini aşağıdakiyle değiştirin:
+1. İçeriğini değiştirin: `say` işlevini aşağıdaki kodla:
 
     ```python
     speech = get_speech(text)
     play_speech(speech)
     ```
 
-    Bu kod, metni ikili ses verisi olarak konuşmaya dönüştürür ve sesi çalar.
+    Bu kod, metni ikili ses verilerine dönüştürür ve sesi oynatır.
 
-1. Uygulamayı çalıştırın ve işlev uygulamasının da çalıştığından emin olun. Bazı zamanlayıcılar ayarlayın; zamanlayıcınızın ayarlandığını söyleyen bir sesli yanıt ve zamanlayıcı tamamlandığında başka bir sesli yanıt duyacaksınız.
+1. Uygulamayı çalıştırın ve işlev uygulamasının da çalıştığından emin olun. Birkaç zamanlayıcı ayarlayın; zamanlayıcınızın ayarlandığını söyleyen bir sesli yanıt, ardından zamanlayıcı tamamlandığında başka bir sesli yanıt duyacaksınız.
 
-    Eğer `Invalid sample rate` hataları alırsanız, yukarıda açıklandığı gibi `playback_format` değerini değiştirin.
+    Eğer `Invalid sample rate` hataları alırsanız, `playback_format` yukarıda açıklandığı gibi değiştirin.
 
-> 💁 Bu kodu [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) klasörü.
 
-😀 Zamanlayıcı programınız başarılı oldu!
+😀 Zamanlayıcı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

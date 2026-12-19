@@ -1,26 +1,26 @@
-# IoT Edge tabanlı bir görüntü sınıflandırıcı kullanarak bir görüntüyü sınıflandırma - Sanal IoT Donanımı ve Raspberry Pi
+# IoT Edge tabanlı görüntü sınıflandırıcısı kullanarak görüntüyü sınıflandırın - Sanal IoT Donanımı ve Raspberry Pi
 
-Bu dersin bu bölümünde, IoT Edge cihazında çalışan Görüntü Sınıflandırıcıyı kullanacaksınız.
+Bu dersin bu bölümünde, IoT Edge cihazında çalışan Görüntü Sınıflandırıcısını kullanacaksınız.
 
-## IoT Edge sınıflandırıcıyı kullanma
+## IoT Edge sınıflandırıcısını kullanma
 
-IoT cihazı, IoT Edge görüntü sınıflandırıcıyı kullanacak şekilde yönlendirilebilir. Görüntü Sınıflandırıcı için URL `http://<IP adresi veya adı>/image` şeklindedir. `<IP adresi veya adı>` kısmını IoT Edge çalıştıran bilgisayarın IP adresi veya ana bilgisayar adı ile değiştirin.
+IoT cihazı, IoT Edge görüntü sınıflandırıcısını kullanacak şekilde yönlendirilebilir. Görüntü Sınıflandırıcısının URL'si `http://<IP address or name>/image`, `<IP address or name>` ifadesini IoT Edge çalıştıran bilgisayarın IP adresi veya ana bilgisayar adıyla değiştirin.
 
-Custom Vision için Python kütüphanesi yalnızca bulut barındırmalı modellerle çalışır, IoT Edge üzerinde barındırılan modellerle çalışmaz. Bu, sınıflandırıcıyı çağırmak için REST API kullanmanız gerektiği anlamına gelir.
+Custom Vision Python kitaplığı yalnızca bulutta barındırılan modellerle çalışır; IoT Edge'de barındırılan modellerle çalışmaz. Bu nedenle sınıflandırıcıyı çağırmak için REST API'yi kullanmanız gerekir.
 
-### Görev - IoT Edge sınıflandırıcıyı kullanma
+### Görev - IoT Edge sınıflandırıcısını kullanma
 
-1. VS Code'da `fruit-quality-detector` projesini açın, eğer zaten açık değilse. Sanal bir IoT cihazı kullanıyorsanız, sanal ortamın etkinleştirildiğinden emin olun.
+1. Şu `fruit-quality-detector` projesini, henüz açık değilse VS Code'da açın. Sanal IoT cihazı kullanıyorsanız sanal ortamın etkinleştirildiğinden emin olun.
 
-1. `app.py` dosyasını açın ve `azure.cognitiveservices.vision.customvision.prediction` ve `msrest.authentication` içe aktarma ifadelerini kaldırın.
+1. Şu `app.py` dosyasını açın ve içe aktarma ifadelerini şu dosyalardan kaldırın: `azure.cognitiveservices.vision.customvision.prediction` ve `msrest.authentication`.
 
-1. Dosyanın en üstüne aşağıdaki içe aktarma ifadesini ekleyin:
+1. Dosyanın en üstüne aşağıdaki içe aktarmayı ekleyin:
 
     ```python
     import requests
     ```
 
-1. Görüntü bir dosyaya kaydedildikten sonraki tüm kodu silin, `image_file.write(image.read())` ifadesinden dosyanın sonuna kadar.
+1. Görüntü bir dosyaya kaydedildikten sonraki tüm kodu, şu noktadan itibaren silin: `image_file.write(image.read())` dosyanın sonuna kadar.
 
 1. Dosyanın sonuna aşağıdaki kodu ekleyin:
 
@@ -37,11 +37,11 @@ Custom Vision için Python kütüphanesi yalnızca bulut barındırmalı modelle
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    `<URL>` kısmını sınıflandırıcınızın URL'si ile değiştirin.
+    Şunun yerine `<URL>` sınıflandırıcınızın URL'sini kullanın.
 
-    Bu kod, sınıflandırıcıya bir REST POST isteği gönderir ve görüntüyü isteğin gövdesi olarak iletir. Sonuçlar JSON formatında geri döner ve bu, olasılıkları yazdırmak için çözülür.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Kodunuzu çalıştırın, kameranızı bir meyveye doğrultarak, uygun bir görüntü seti kullanarak veya sanal IoT donanımı kullanıyorsanız webcam üzerinde görünen meyvelerle. Konsolda çıktıyı göreceksiniz:
+1. Kameranız bir miktar meyveye ya da uygun bir görüntü kümesine bakarken kodunuzu çalıştırın. Sanal IoT donanımı kullanıyorsanız web kameranızda meyve görünür durumda olsun. Çıktıyı konsolda göreceksiniz:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Custom Vision için Python kütüphanesi yalnızca bulut barındırmalı modelle
     unripe: 43.16%
     ```
 
-> 💁 Bu kodu [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) veya [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) veya [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) klasöründe.
 
-😀 Meyve kalite sınıflandırıcı programınız başarılı oldu!
+😀 Meyve kalitesi sınıflandırıcısı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

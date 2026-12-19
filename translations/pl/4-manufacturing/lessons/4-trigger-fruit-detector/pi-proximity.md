@@ -1,56 +1,56 @@
-# Wykrywanie bliskości - Raspberry Pi
+# Wykrywanie zbliżenia — Raspberry Pi
 
-W tej części lekcji dodasz czujnik bliskości do swojego Raspberry Pi i odczytasz z niego odległość.
+W tej części lekcji podłączysz do Raspberry Pi czujnik zbliżeniowy i odczytasz z niego odległość.
 
 ## Sprzęt
 
-Raspberry Pi potrzebuje czujnika bliskości.
+Raspberry Pi potrzebuje czujnika zbliżeniowego.
 
-Czujnik, którego użyjesz, to [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Ten czujnik wykorzystuje moduł laserowy do pomiaru odległości. Zakres czujnika wynosi od 10mm do 2000mm (1cm - 2m) i raportuje wartości w tym zakresie dość dokładnie, przy czym odległości powyżej 1000mm są raportowane jako 8109mm.
+Używanym czujnikiem będzie [czujnik odległości Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Czujnik ten wykorzystuje laserowy moduł pomiaru odległości. Jego zasięg wynosi od 10 mm do 2000 mm (1 cm – 2 m), a pomiary w tym zakresie są dość dokładne; odległości powyżej 1000 mm są zgłaszane jako 8109 mm.
 
-Laserowy dalmierz znajduje się na tylnej stronie czujnika, po przeciwnej stronie do gniazda Grove.
+Dalmierz laserowy znajduje się z tyłu czujnika, po stronie przeciwnej do gniazda Grove.
 
-To jest czujnik I²C.
+To czujnik I<sup>2</sup>C.
 
-### Podłącz czujnik Time of Flight
+### Podłącz czujnik czasu przelotu
 
-Czujnik Grove Time of Flight można podłączyć do Raspberry Pi.
+Czujnik czasu przelotu Grove można podłączyć do Raspberry Pi.
 
-#### Zadanie - podłącz czujnik Time of Flight
+#### Zadanie — podłącz czujnik czasu przelotu
 
-Podłącz czujnik Time of Flight.
+Podłącz czujnik czasu przelotu.
 
-![Czujnik Grove Time of Flight](../../../../../translated_images/pl/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Czujnik czasu przelotu Grove](../../../../../translated_images/pl/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Włóż jeden koniec kabla Grove do gniazda na czujniku Time of Flight. Kabel wejdzie tylko w jednym kierunku.
+1. Włóż jeden koniec przewodu Grove do gniazda czujnika czasu przelotu. Pasuje tylko w jednym ułożeniu.
 
-1. Przy wyłączonym Raspberry Pi podłącz drugi koniec kabla Grove do jednego z gniazd I²C oznaczonych **I²C** na Grove Base Hat zamontowanym na Pi. Te gniazda znajdują się w dolnym rzędzie, po przeciwnej stronie do pinów GPIO i obok gniazda kabla kamery.
+1. Gdy Raspberry Pi jest wyłączone, podłącz drugi koniec przewodu Grove do jednego z gniazd I<sup>2</sup>C oznaczonych **I<sup>2</sup>C** na nakładce Grove Base podłączonej do Pi. Gniazda te znajdują się w dolnym rzędzie, po przeciwnej stronie niż piny GPIO i obok szczeliny na przewód kamery.
 
-![Czujnik Grove Time of Flight podłączony do gniazda I²C](../../../../../translated_images/pl/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![Czujnik czasu przelotu Grove podłączony do gniazda I²C](../../../../../translated_images/pl/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Programowanie czujnika Time of Flight
+## Programowanie czujnika czasu przelotu
 
-Raspberry Pi można teraz zaprogramować do korzystania z podłączonego czujnika Time of Flight.
+Teraz można zaprogramować Raspberry Pi tak, aby korzystało z podłączonego czujnika czasu przelotu.
 
-### Zadanie - zaprogramuj czujnik Time of Flight
+### Zadanie — zaprogramuj czujnik czasu przelotu
 
 Zaprogramuj urządzenie.
 
-1. Włącz Raspberry Pi i poczekaj na jego uruchomienie.
+1. Włącz Pi i poczekaj, aż się uruchomi.
 
-1. Otwórz kod `fruit-quality-detector` w VS Code, bezpośrednio na Pi lub połącz się za pomocą rozszerzenia Remote SSH.
+1. Otwórz `fruit-quality-detector` w VS Code, bezpośrednio na Pi albo łącząc się za pomocą rozszerzenia Remote SSH.
 
-1. Zainstaluj pakiet rpi-vl53l0x za pomocą Pip. Jest to pakiet Python, który współpracuje z czujnikiem odległości VL53L0X. Zainstaluj go za pomocą poniższego polecenia pip:
+1. Zainstaluj pakiet Pip rpi-vl53l0x — pakiet Python umożliwiający komunikację z czujnikiem odległości VL53L0X działającym na zasadzie czasu przelotu. Zainstaluj go za pomocą tego polecenia pip
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Utwórz nowy plik w tym projekcie o nazwie `distance-sensor.py`.
+1. Utwórz w tym projekcie nowy plik o nazwie `distance-sensor.py`.
 
-    > 💁 Łatwym sposobem na symulację wielu urządzeń IoT jest użycie osobnych plików Python dla każdego z nich, a następnie uruchomienie ich jednocześnie.
+    > 💁 Łatwym sposobem na symulowanie wielu urządzeń IoT jest umieszczenie każdego z nich w osobnym pliku Python, a następnie uruchomienie ich jednocześnie.
 
-1. Dodaj poniższy kod do tego pliku:
+1. Dodaj do tego pliku następujący kod:
 
     ```python
     import time
@@ -59,18 +59,18 @@ Zaprogramuj urządzenie.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Ten kod importuje bibliotekę Grove I²C bus oraz bibliotekę czujnika dla podstawowego sprzętu wbudowanego w czujnik Grove Time of Flight.
+    Importuje bibliotekę magistrali I<sup>2</sup>C Grove oraz bibliotekę czujnika obsługującą podstawowy sprzęt czujnika wbudowany w czujnik czasu przelotu Grove.
 
-1. Poniżej tego kodu dodaj kod do uzyskania dostępu do czujnika:
+1. Poniżej dodaj następujący kod, aby uzyskać dostęp do czujnika:
 
     ```python
     distance_sensor = VL53L0X(bus = Bus().bus)
     distance_sensor.begin()    
     ```
 
-    Ten kod deklaruje czujnik odległości korzystający z magistrali Grove I²C, a następnie uruchamia czujnik.
+    Ten kod deklaruje czujnik odległości korzystający z magistrali I<sup>2</sup>C Grove, a następnie uruchamia czujnik.
 
-1. Na koniec dodaj nieskończoną pętlę do odczytu odległości:
+1. Na koniec dodaj nieskończoną pętlę odczytującą odległości:
 
     ```python
     while True:
@@ -79,13 +79,13 @@ Zaprogramuj urządzenie.
         time.sleep(1)
     ```
 
-    Ten kod czeka na wartość gotową do odczytu z czujnika, a następnie drukuje ją w konsoli.
+    Ten kod czeka, aż wartość z czujnika będzie gotowa do odczytu, a następnie wyświetla ją w konsoli.
 
 1. Uruchom ten kod.
 
-    > 💁 Pamiętaj, że ten plik nazywa się `distance-sensor.py`! Upewnij się, że uruchamiasz go za pomocą Python, a nie `app.py`.
+    > 💁 Pamiętaj, że ten plik nazywa się `distance-sensor.py`! Uruchom go za pomocą Pythona, a nie `app.py`.
 
-1. Zobaczysz pomiary odległości pojawiające się w konsoli. Umieść obiekty w pobliżu czujnika, a zobaczysz pomiar odległości:
+1. W konsoli pojawią się pomiary odległości. Umieść obiekty w pobliżu czujnika, aby zobaczyć pomiar odległości:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,13 +95,17 @@ Zaprogramuj urządzenie.
     Distance = 151 mm
     ```
 
-    Dalmierz znajduje się na tylnej stronie czujnika, więc upewnij się, że używasz właściwej strony podczas pomiaru odległości.
+    Dalmierz znajduje się z tyłu czujnika, dlatego podczas pomiaru odległości używaj właściwej strony.
 
-    ![Dalmierz na tylnej stronie czujnika Time of Flight skierowany na banana](../../../../../translated_images/pl/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/pl/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Ten kod znajdziesz w folderze [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi).
+> 💁 Ten kod znajdziesz w folderze [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) .
 
-😀 Twój program czujnika bliskości działa poprawnie!
+😀 Program czujnika zbliżeniowego działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

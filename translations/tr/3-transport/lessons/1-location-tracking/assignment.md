@@ -1,20 +1,22 @@
-# Diğer GPS Verilerini Araştırın
+# Diğer GPS verilerini araştırın
 
 ## Talimatlar
 
-GPS sensörünüzden gelen NMEA cümleleri, konumun yanı sıra başka veriler de içerir. Ek verileri araştırın ve IoT cihazınızda kullanın.
+GPS sensörünüzden gelen NMEA cümleleri, konum bilgilerinin yanı sıra başka veriler de içerir. Ek verileri araştırın ve IoT cihazınızda kullanın.
 
-Örneğin - mevcut tarih ve saati alabilir misiniz? Bir mikrodenetleyici kullanıyorsanız, saati önceki projede NTP sinyalleri kullanarak ayarladığınız gibi GPS verilerini kullanarak ayarlayabilir misiniz? Deniz seviyesinden yüksekliğinizi (irtifa) veya mevcut hızınızı alabilir misiniz?
+Örneğin, geçerli tarih ve saati alabilir misiniz? Bir mikrodenetleyici kullanıyorsanız, önceki projede NTP sinyallerini kullanarak saati ayarladığınız gibi GPS verilerini kullanarak saati ayarlayabilir misiniz? İrtifayı (deniz seviyesinden yüksekliğinizi)ya da mevcut hızınızı alabilir misiniz?
 
-Eğer sanal bir IoT cihazı kullanıyorsanız, bu verilerin bir kısmını [nmeagen.org](https://www.nmeagen.org) gibi araçlar kullanarak oluşturulan NMEA cümlelerini göndererek alabilirsiniz.
+Sanal bir IoT cihazı kullanıyorsanız, bu verilerin bir kısmını araçlarla oluşturulmuş NMEA cümleleri göndererek alabilirsiniz [nmeagen.org](https://www.nmeagen.org).
 
 ## Değerlendirme Ölçütleri
 
-| Kriter | Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor |
-| ------- | ----------------- | ------- | -------------------- |
-| Daha Fazla GPS Verisi Alma | Daha fazla GPS verisi alabilir ve bunu telemetri olarak veya IoT cihazını kurmak için kullanabilir | Daha fazla GPS verisi alabilir, ancak bunu kullanamaz | Daha fazla GPS verisi alamaz |
+| Kriterler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+| Daha fazla GPS verisi edinme | Daha fazla GPS verisi edinebiliyor ve bu verileri telemetri olarak kullanabiliyor veya IoT cihazını kurabiliyor | Daha fazla GPS verisi edinebiliyor ancak bu verileri kullanamıyor | Daha fazla GPS verisi edinemiyor |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

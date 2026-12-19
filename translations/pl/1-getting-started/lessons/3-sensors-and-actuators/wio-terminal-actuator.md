@@ -1,14 +1,14 @@
-# Zbuduj lampkę nocną - Wio Terminal
+# Zbuduj lampkę nocną — Wio Terminal
 
-W tej części lekcji dodasz diodę LED do swojego Wio Terminal i użyjesz jej do stworzenia lampki nocnej.
+W tej części lekcji dodasz diodę LED do urządzenia Wio Terminal i użyjesz jej do stworzenia lampki nocnej.
 
 ## Sprzęt
 
-Lampka nocna potrzebuje teraz aktuatora.
+Lampka nocna potrzebuje teraz elementu wykonawczego.
 
-Aktuatorem jest **LED**, czyli [dioda emitująca światło](https://wikipedia.org/wiki/Light-emitting_diode), która świeci, gdy przepływa przez nią prąd. Jest to cyfrowy aktuator, który ma dwa stany: włączony i wyłączony. Wysłanie wartości 1 włącza diodę LED, a 0 ją wyłącza. Jest to zewnętrzny aktuator Grove, który należy podłączyć do Wio Terminal.
+Elementem wykonawczym jest **dioda LED**, czyli [dioda elektroluminescencyjna](https://wikipedia.org/wiki/Light-emitting_diode) emitująca światło, gdy przepływa przez nią prąd. Jest to cyfrowy element wykonawczy, który ma 2 stany: włączony i wyłączony. Wysłanie wartości 1 włącza diodę LED, a 0 ją wyłącza. Jest to zewnętrzny element wykonawczy Grove, który należy podłączyć do urządzenia Wio Terminal.
 
-Logika lampki nocnej w pseudokodzie wygląda następująco:
+Logika lampki nocnej zapisana w pseudokodzie wygląda następująco:
 
 ```output
 Check the light level.
@@ -20,51 +20,51 @@ Otherwise
 
 ### Podłącz diodę LED
 
-Dioda Grove LED jest dostępna jako moduł z wyborem diod LED, co pozwala wybrać kolor.
+Dioda LED Grove jest dostępna jako moduł z różnymi diodami LED, dzięki czemu możesz wybrać kolor.
 
-#### Zadanie - podłącz diodę LED
+#### Zadanie — podłącz diodę LED
 
 Podłącz diodę LED.
 
-![Dioda Grove LED](../../../../../translated_images/pl/grove-led.6c853be93f473cf2.webp)
+![Dioda LED Grove](../../../../../translated_images/pl/grove-led.6c853be93f473cf2.webp)
 
-1. Wybierz swoją ulubioną diodę LED i włóż jej nóżki do dwóch otworów w module LED.
+1. Wybierz ulubioną diodę LED i włóż jej nóżki do dwóch otworów w module LED.
 
-    Diody LED to diody emitujące światło, a diody to urządzenia elektroniczne, które mogą przewodzić prąd tylko w jednym kierunku. Oznacza to, że dioda LED musi być podłączona w odpowiedni sposób, inaczej nie będzie działać.
+    Diody LED to diody elektroluminescencyjne, a diody mogą przewodzić prąd tylko w jednym kierunku. Oznacza to, że diodę LED trzeba podłączyć odpowiednią stroną, w przeciwnym razie nie będzie działać.
 
-    Jedna z nóżek diody LED to pin dodatni, a druga to pin ujemny. Dioda LED nie jest idealnie okrągła i jest lekko spłaszczona z jednej strony. Lekko spłaszczona strona to pin ujemny. Podłączając diodę LED do modułu, upewnij się, że nóżka po stronie zaokrąglonej jest podłączona do gniazda oznaczonego **+** na zewnątrz modułu, a spłaszczona strona jest podłączona do gniazda bliżej środka modułu.
+    Jedna nóżka diody LED jest stykiem dodatnim, a druga ujemnym. Dioda LED nie jest idealnie okrągła i z jednej strony jest nieco bardziej płaska. Ta bardziej płaska strona to styk ujemny. Podłączając diodę LED do modułu, upewnij się, że nóżka po stronie zaokrąglonej jest podłączona do gniazda oznaczonego **+** po zewnętrznej stronie modułu, a bardziej płaska strona — do gniazda bliżej środka modułu.
 
-1. Moduł LED ma pokrętło, które pozwala kontrolować jasność. Na początek ustaw je na maksymalną jasność, obracając je w kierunku przeciwnym do ruchu wskazówek zegara, aż do oporu, używając małego śrubokręta krzyżakowego.
+1. Moduł LED ma pokrętło, które pozwala regulować jasność. Na początek ustaw ją na maksimum, obracając pokrętło do oporu w lewo za pomocą małego śrubokręta krzyżakowego.
 
-1. Włóż jeden koniec kabla Grove do gniazda w module LED. Kabel wejdzie tylko w jednym kierunku.
+1. Włóż jeden koniec przewodu Grove do gniazda w module LED. Można go włożyć tylko w jeden sposób.
 
-1. Gdy Wio Terminal jest odłączony od komputera lub innego źródła zasilania, podłącz drugi koniec kabla Grove do gniazda Grove po prawej stronie Wio Terminal, patrząc na ekran. Jest to gniazdo najbardziej oddalone od przycisku zasilania.
+1. Gdy urządzenie Wio Terminal jest odłączone od komputera lub innego źródła zasilania, podłącz drugi koniec przewodu Grove do prawego gniazda Grove w urządzeniu Wio Terminal, patrząc na ekran. To gniazdo znajduje się najdalej od przycisku zasilania.
 
-    > 💁 Prawe gniazdo Grove może być używane z analogowymi lub cyfrowymi czujnikami i aktuatorami. Lewe gniazdo jest przeznaczone tylko dla czujników i aktuatorów cyfrowych. C zostanie omówione w późniejszej lekcji.
+    > 💁 Prawego gniazda Grove można używać z analogowymi lub cyfrowymi czujnikami i elementami wykonawczymi. Lewe gniazdo jest przeznaczone wyłącznie dla urządzeń I<sup>2</sup>C oraz wyłącznie cyfrowych czujników i elementów wykonawczych. I<sup>2</sup>C zostanie omówione na jednej z późniejszych lekcji.
 
-![Dioda Grove LED podłączona do prawego gniazda](../../../../../translated_images/pl/wio-led.265a1897e72d7f21.webp)
+![Dioda LED Grove podłączona do prawego gniazda](../../../../../translated_images/pl/wio-led.265a1897e72d7f21.webp)
 
 ## Zaprogramuj lampkę nocną
 
-Lampka nocna może teraz zostać zaprogramowana przy użyciu wbudowanego czujnika światła i diody Grove LED.
+Teraz można zaprogramować lampkę nocną, korzystając z wbudowanego czujnika światła i diody LED Grove.
 
-### Zadanie - zaprogramuj lampkę nocną
+### Zadanie — zaprogramuj lampkę nocną
 
 Zaprogramuj lampkę nocną.
 
-1. Otwórz projekt lampki nocnej w VS Code, który utworzyłeś w poprzedniej części tego zadania.
+1. Otwórz w VS Code projekt lampki nocnej utworzony w poprzedniej części tego zadania.
 
-1. Dodaj następującą linię na końcu funkcji `setup`:
+1. Dodaj poniższy wiersz na końcu funkcji `setup` :
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Ta linia konfiguruje pin używany do komunikacji z diodą LED przez port Grove.
+    Ten wiersz konfiguruje pin używany do komunikacji z diodą LED przez port Grove.
 
-    Pin `D0` to cyfrowy pin dla prawego gniazda Grove. Ten pin jest ustawiony na `OUTPUT`, co oznacza, że łączy się z aktuatorami, a dane będą zapisywane na pinie.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Dodaj następujący kod bezpośrednio przed `delay` w funkcji `loop`:
+1. Dodaj poniższy kod bezpośrednio przed `delay` w funkcji loop:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Zaprogramuj lampkę nocną.
     }
     ```
 
-    Ten kod sprawdza wartość `light`. Jeśli jest ona mniejsza niż 300, wysyła wartość `HIGH` do cyfrowego pinu `D0`. Wartość `HIGH` to wartość 1, która włącza diodę LED. Jeśli wartość światła jest większa lub równa 300, wysyłana jest wartość `LOW` wynosząca 0, która wyłącza diodę LED.
+    Ten kod sprawdza `light` wartość. Jeśli jest mniejsza niż 300, wysyła `HIGH` wartość do `D0` pinu cyfrowego. To `HIGH` ma wartość 1, co włącza diodę LED. Jeśli poziom światła jest większy lub równy 300, do pinu wysyłana jest `LOW` wartość 0, co wyłącza diodę LED.
 
-    > 💁 Podczas wysyłania wartości cyfrowych do aktuatorów wartość LOW to 0V, a wartość HIGH to maksymalne napięcie dla urządzenia. Dla Wio Terminal napięcie HIGH wynosi 3,3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Podłącz ponownie Wio Terminal do komputera i wgraj nowy kod tak jak wcześniej.
+1. Podłącz ponownie urządzenie Wio Terminal do komputera i wgraj nowy kod tak jak wcześniej.
 
-1. Podłącz Serial Monitor. Wartości światła będą wyświetlane w terminalu.
+1. Połącz się z monitorem szeregowym. Wartości natężenia światła będą wyświetlane w terminalu.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,13 +101,17 @@ Zaprogramuj lampkę nocną.
     Light value: 344
     ```
 
-1. Zakryj i odkryj czujnik światła. Zauważ, jak dioda LED zapala się, gdy poziom światła wynosi 300 lub mniej, i gaśnie, gdy poziom światła jest większy niż 300.
+1. Zasłoń i odsłoń czujnik światła. Zauważ, że dioda LED zaświeci się, gdy natężenie światła wynosi 300 lub mniej, i zgaśnie, gdy jest większe niż 300.
 
-![Dioda LED podłączona do WIO zapala się i gaśnie w zależności od poziomu światła](../../../../../images/wio-running-assignment-1-1.gif)
+![Dioda LED podłączona do urządzenia Wio włącza się i wyłącza w zależności od natężenia światła](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Ten kod znajdziesz w folderze [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) folderze.
 
-😀 Twój program lampki nocnej zakończył się sukcesem!
+😀 Program lampki nocnej działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

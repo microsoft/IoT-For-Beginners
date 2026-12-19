@@ -1,30 +1,34 @@
-# Per Educatori
+# Per gli educatori
 
-Vorresti utilizzare questo curriculum nella tua classe? Sentiti libero di farlo!
+Ti piacerebbe usare questo programma didattico nella tua classe? Non esitare!
 
-Infatti, puoi usarlo direttamente su GitHub utilizzando GitHub Classroom.
+Puoi usarlo direttamente su GitHub, utilizzando GitHub Classroom.
 
-Per farlo, fai un fork di questo repository. Avrai bisogno di creare un repository per ogni lezione, quindi dovrai estrarre ogni cartella in un repository separato. In questo modo, [GitHub Classroom](https://classroom.github.com/classrooms) potrà gestire ogni lezione separatamente.
+Per farlo, crea un fork di questo repository. Dovrai creare un repository per ogni lezione, quindi dovrai estrarre ogni cartella in un repository separato. In questo modo, [GitHub Classroom](https://classroom.github.com/classrooms) può individuare ogni lezione separatamente.
 
-Queste [istruzioni complete](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ti daranno un'idea su come configurare la tua classe.
+Queste [istruzioni complete](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ti daranno un'idea di come allestire la tua classe.
 
-## Modello di apprendimento consigliato
+## Modello didattico consigliato
 
-Puoi leggere di più su un modello di apprendimento consigliato per insegnare questo curriculum nella nostra [Guida al modello di apprendimento consigliato](recommended-learning-model.md).
+Puoi leggere ulteriori informazioni sul modello didattico consigliato per insegnare questo programma didattico nella nostra [guida al modello didattico consigliato](recommended-learning-model.md).
 
-## Utilizzare il repository così com'è
+## Usare il repository così com'è
 
-Se desideri utilizzare questo repository nello stato attuale, senza utilizzare GitHub Classroom, è possibile farlo. Dovrai comunicare ai tuoi studenti quale lezione seguire insieme.
+Se vuoi usare questo repository così com'è, senza GitHub Classroom, puoi farlo. Dovrai indicare ai tuoi studenti quale lezione svolgere insieme.
 
-In un formato online (Zoom, Teams o altri) potresti creare stanze di gruppo per i quiz e fare da mentore agli studenti per aiutarli a prepararsi all'apprendimento. Poi invita gli studenti a partecipare ai quiz e a inviare le loro risposte come 'issue' a un orario stabilito. Potresti fare lo stesso con i compiti, se desideri che gli studenti lavorino in modo collaborativo e in modo trasparente.
+In un formato online (Zoom, Teams o altri strumenti) potresti creare stanze per gruppi di lavoro per i quiz e fare da mentore agli studenti per aiutarli a prepararsi. Poi invita gli studenti a svolgere i quiz e a inviare le risposte come "issue" a un'ora stabilita. Puoi fare lo stesso con gli esercizi, se vuoi che gli studenti collaborino apertamente.
 
-Se preferisci un formato più privato, chiedi ai tuoi studenti di fare un fork del curriculum, lezione per lezione, nei loro repository GitHub privati, e di darti accesso. In questo modo, potranno completare quiz e compiti in privato e inviarteli tramite issue sul tuo repository della classe.
+Se preferisci un formato più riservato, chiedi ai tuoi studenti di creare un fork del programma didattico, lezione per lezione, nei loro repository GitHub privati e di darti accesso. Potranno così completare privatamente quiz ed esercizi e inviarteli tramite issue nel repository della tua classe.
 
-Ci sono molti modi per far funzionare questo approccio in un'aula online. Facci sapere quale funziona meglio per te!
+Ci sono molti modi per farlo funzionare in una classe online. Facci sapere cosa funziona meglio per te!
 
-## Dacci il tuo feedback!
+## Condividi con noi le tue opinioni!
 
-Vogliamo rendere questo curriculum utile per te e i tuoi studenti. Per favore, condividi con noi il tuo [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Vogliamo che questo programma didattico funzioni per te e per i tuoi studenti. Inviaci il tuo [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

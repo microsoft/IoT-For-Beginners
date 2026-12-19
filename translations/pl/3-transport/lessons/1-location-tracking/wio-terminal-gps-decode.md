@@ -1,31 +1,31 @@
-# Dekodowanie danych GPS - Wio Terminal
+# Dekodowanie danych GPS — Wio Terminal
 
-W tej części lekcji zdekodujesz wiadomości NMEA odczytane z czujnika GPS przez Wio Terminal i wyodrębnisz szerokość oraz długość geograficzną.
+W tej części lekcji zdekodujesz komunikaty NMEA odczytane z czujnika GPS przez Wio Terminal i wyodrębnisz szerokość oraz długość geograficzną.
 
 ## Dekodowanie danych GPS
 
-Po odczytaniu surowych danych NMEA z portu szeregowego można je zdekodować za pomocą otwartoźródłowej biblioteki NMEA.
+Po odczytaniu surowych danych NMEA z portu szeregowego można je zdekodować za pomocą biblioteki NMEA typu open source.
 
-### Zadanie - dekodowanie danych GPS
+### Zadanie — dekodowanie danych GPS
 
-Zaprogramuj urządzenie do dekodowania danych GPS.
+Zaprogramuj urządzenie tak, aby dekodowało dane GPS.
 
-1. Otwórz projekt aplikacji `gps-sensor`, jeśli nie jest jeszcze otwarty.
+1. Otwórz `gps-sensor` projekt aplikacji, jeśli nie jest jeszcze otwarty
 
-1. Dodaj zależność biblioteki [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) do pliku `platformio.ini` projektu. Ta biblioteka zawiera kod do dekodowania danych NMEA.
+1. Dodaj zależność biblioteki [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) do pliku projektu. Ta `platformio.ini` biblioteka zawiera kod do dekodowania danych NMEA.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. W pliku `main.cpp` dodaj dyrektywę include dla biblioteki TinyGPSPlus:
+1. W pliku `main.cpp`, dodaj dyrektywę include dla biblioteki TinyGPSPlus:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Poniżej deklaracji `Serial3` zadeklaruj obiekt TinyGPSPlus do przetwarzania zdań NMEA:
+1. Poniżej deklaracji `Serial3`, zadeklaruj obiekt TinyGPSPlus do przetwarzania zdań NMEA:
 
     ```cpp
     TinyGPSPlus gps;
@@ -48,11 +48,11 @@ Zaprogramuj urządzenie do dekodowania danych GPS.
     }
     ```
 
-    Ten kod odczytuje kolejny znak z portu szeregowego UART do dekodera NMEA `gps`. Po każdym znaku sprawdza, czy dekoder odczytał poprawne zdanie, a następnie sprawdza, czy odczytał poprawną lokalizację. Jeśli lokalizacja jest poprawna, wysyła ją do monitora szeregowego wraz z liczbą satelitów, które przyczyniły się do tego ustalenia.
+    Ten kod odczytuje następny znak z portu szeregowego UART i przekazuje go do obiektu `gps` dekodującego komunikaty NMEA. Po każdym znaku sprawdza, czy dekoder odczytał prawidłowe zdanie, a następnie, czy odczytał prawidłową lokalizację. Jeśli lokalizacja jest prawidłowa, wysyła ją do monitora portu szeregowego wraz z liczbą satelitów, które przyczyniły się do uzyskania tej pozycji.
 
-1. Zbuduj i wgraj kod na Wio Terminal.
+1. Zbuduj kod i wgraj go do Wio Terminal.
 
-1. Po wgraniu możesz monitorować dane lokalizacji GPS za pomocą monitora szeregowego.
+1. Po wgraniu możesz monitorować dane o lokalizacji GPS za pomocą monitora portu szeregowego.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,9 +64,13 @@ Zaprogramuj urządzenie do dekodowania danych GPS.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) .
 
-😀 Twój program czujnika GPS z dekodowaniem danych zakończył się sukcesem!
+😀 Program czujnika GPS z dekodowaniem danych działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

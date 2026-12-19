@@ -1,40 +1,40 @@
-# Wykrywanie bliskości - Wirtualny sprzęt IoT
+# Wykrywanie zbliżenia — wirtualny sprzęt IoT
 
-W tej części lekcji dodasz czujnik bliskości do swojego wirtualnego urządzenia IoT i odczytasz z niego odległość.
+W tej części lekcji dodasz czujnik zbliżeniowy do wirtualnego urządzenia IoT i odczytasz z niego odległość.
 
 ## Sprzęt
 
 Wirtualne urządzenie IoT będzie korzystać z symulowanego czujnika odległości.
 
-W fizycznym urządzeniu IoT użyłbyś czujnika z modułem pomiaru odległości za pomocą lasera.
+W fizycznym urządzeniu IoT użyłbyś czujnika z modułem laserowego pomiaru odległości.
 
-### Dodanie czujnika odległości do CounterFit
+### Dodawanie czujnika odległości do CounterFit
 
-Aby użyć wirtualnego czujnika odległości, musisz dodać go do aplikacji CounterFit.
+Aby użyć wirtualnego czujnika odległości, musisz dodać go do aplikacji CounterFit
 
-#### Zadanie - dodanie czujnika odległości do CounterFit
+#### Zadanie — dodaj czujnik odległości do CounterFit
 
 Dodaj czujnik odległości do aplikacji CounterFit.
 
-1. Otwórz kod `fruit-quality-detector` w VS Code i upewnij się, że środowisko wirtualne jest aktywne.
+1. Otwórz `fruit-quality-detector` kod w VS Code i upewnij się, że środowisko wirtualne jest aktywne.
 
-1. Zainstaluj dodatkowy pakiet Pip, aby dodać CounterFit shim, który może symulować czujniki odległości, naśladując pakiet [rpi-vl53l0x Pip](https://pypi.org/project/rpi-vl53l0x/), czyli pakiet Pythona współpracujący z [czujnikiem odległości VL53L0X](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Upewnij się, że instalujesz to z terminala z aktywowanym środowiskiem wirtualnym.
+1. Zainstaluj dodatkowy pakiet Pip, aby dodać warstwę pośredniczącą CounterFit, która może komunikować się z czujnikami odległości, symulując działanie pakietu [rpi-vl53l0x Pip package](https://pypi.org/project/rpi-vl53l0x/), czyli pakietu Python współpracującego z [a VL53L0X time-of-flight distance sensor](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Upewnij się, że instalujesz go z terminala, w którym aktywne jest środowisko wirtualne.
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. Upewnij się, że aplikacja webowa CounterFit działa.
+1. Upewnij się, że aplikacja internetowa CounterFit jest uruchomiona
 
 1. Utwórz czujnik odległości:
 
-    1. W polu *Create sensor* w panelu *Sensors* rozwiń pole *Sensor type* i wybierz *Distance*.
+    1. W polu *Utwórz czujnik* w panelu *Czujniki* rozwiń pole *Typ czujnika* i wybierz *Odległość*.
 
-    1. Pozostaw jednostki jako `Millimeter`.
+    1. Pozostaw *Jednostki* jako `Millimeter`
 
-    1. Ten czujnik to czujnik I²C, więc ustaw adres na `0x29`. Jeśli używałbyś fizycznego czujnika VL53L0X, byłby on zakodowany na stałe na tym adresie.
+    1. Ten czujnik korzysta z interfejsu I<sup>2</sup>C, więc ustaw adres na `0x29`. Jeśli użyjesz fizycznego czujnika VL53L0X, jego adres będzie ustalony na stałe.
 
-    1. Wybierz przycisk **Add**, aby utworzyć czujnik odległości.
+    1. Wybierz przycisk **Dodaj** , aby utworzyć czujnik odległości
 
     ![Ustawienia czujnika odległości](../../../../../translated_images/pl/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
@@ -44,13 +44,13 @@ Dodaj czujnik odległości do aplikacji CounterFit.
 
 ## Programowanie czujnika odległości
 
-Wirtualne urządzenie IoT może teraz zostać zaprogramowane do korzystania z symulowanego czujnika odległości.
+Możesz teraz zaprogramować wirtualne urządzenie IoT tak, aby korzystało z symulowanego czujnika odległości.
 
-### Zadanie - programowanie czujnika czasu przelotu
+### Zadanie — programowanie czujnika czasu przelotu
 
-1. Utwórz nowy plik w projekcie `fruit-quality-detector` o nazwie `distance-sensor.py`.
+1. Utwórz nowy plik w projekcie o nazwie `fruit-quality-detector` projekcie o nazwie `distance-sensor.py`.
 
-    > 💁 Łatwym sposobem na symulowanie wielu urządzeń IoT jest tworzenie każdego z nich w osobnym pliku Pythona, a następnie uruchamianie ich jednocześnie.
+    > 💁 Łatwym sposobem na symulowanie wielu urządzeń IoT jest umieszczenie kodu dla każdego z nich w osobnym pliku Python, a następnie uruchomienie ich jednocześnie.
 
 1. Rozpocznij połączenie z CounterFit za pomocą poniższego kodu:
 
@@ -59,7 +59,7 @@ Wirtualne urządzenie IoT może teraz zostać zaprogramowane do korzystania z sy
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodaj poniższy kod poniżej:
+1. Dodaj poniższy kod pod tym fragmentem:
 
     ```python
     import time
@@ -67,18 +67,18 @@ Wirtualne urządzenie IoT może teraz zostać zaprogramowane do korzystania z sy
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Importuje to bibliotekę shim dla czujnika czasu przelotu VL53L0X.
+    Importuje on warstwę pośredniczącą biblioteki czujnika VL53L0X mierzącego czas przelotu.
 
-1. Poniżej tego dodaj następujący kod, aby uzyskać dostęp do czujnika:
+1. Poniżej dodaj następujący kod, aby uzyskać dostęp do czujnika:
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    Kod ten deklaruje czujnik odległości, a następnie go uruchamia.
+    Ten kod deklaruje czujnik odległości, a następnie go uruchamia.
 
-1. Na koniec dodaj nieskończoną pętlę do odczytu odległości:
+1. Na koniec dodaj nieskończoną pętlę odczytującą odległości:
 
     ```python
     while True:
@@ -87,13 +87,13 @@ Wirtualne urządzenie IoT może teraz zostać zaprogramowane do korzystania z sy
         time.sleep(1)
     ```
 
-    Kod ten czeka na wartość gotową do odczytu z czujnika, a następnie wypisuje ją w konsoli.
+    Ten kod czeka, aż wartość z czujnika będzie gotowa do odczytu, a następnie wyświetla ją w konsoli.
 
 1. Uruchom ten kod.
 
-    > 💁 Pamiętaj, że ten plik nazywa się `distance-sensor.py`! Upewnij się, że uruchamiasz go za pomocą Pythona, a nie `app.py`.
+    > 💁 Nie zapomnij, że ten plik nazywa się `distance-sensor.py`! Upewnij się, że uruchamiasz go za pomocą Pythona, a nie `app.py`.
 
-1. Zobaczysz pomiary odległości pojawiające się w konsoli. Zmień wartość w CounterFit, aby zobaczyć, jak zmienia się ta wartość, lub użyj losowych wartości.
+1. W konsoli pojawią się odczyty odległości. Zmień wartość w CounterFit, aby zobaczyć, jak się zmienia, lub użyj wartości losowych.
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,9 +102,13 @@ Wirtualne urządzenie IoT może teraz zostać zaprogramowane do korzystania z sy
     Distance = 29 mm
     ```
 
-> 💁 Kod ten znajdziesz w folderze [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device).
+> Ten kod znajdziesz w [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) folderze.
 
-😀 Twój program czujnika bliskości działa poprawnie!
+😀 Program czujnika zbliżeniowego działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

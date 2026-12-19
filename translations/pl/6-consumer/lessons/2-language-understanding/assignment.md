@@ -1,17 +1,21 @@
-# Anulowanie timera
+# Anulowanie minutnika
 
 ## Instrukcje
 
-Do tej pory w tej lekcji nauczyłeś model rozpoznawania ustawiania timera. Kolejną przydatną funkcją jest anulowanie timera - na przykład, gdy chleb jest już gotowy i można go wyjąć z piekarnika przed upływem czasu.
+Do tej pory w tej lekcji wytrenowano model, aby rozpoznawał ustawianie minutnika. Inną przydatną funkcją jest anulowanie minutnika — być może chleb jest już gotowy i można wyjąć go z piekarnika, zanim upłynie ustawiony czas.
 
-Dodaj nową intencję do swojej aplikacji LUIS, aby anulować timer. Nie będzie wymagała żadnych encji, ale potrzebne będą przykładowe zdania. Obsłuż to w swoim kodzie serverless, jeśli jest to najważniejsza intencja, logując, że intencja została rozpoznana i zwracając odpowiednią odpowiedź.
+Dodaj do aplikacji LUIS nową intencję anulowania minutnika. Nie będzie potrzebować żadnych encji, ale będzie wymagać przykładowych zdań. Obsłuż ją w kodzie bezserwerowym, jeśli jest intencją o najwyższym wyniku: zapisz w logu, że intencja została rozpoznana, i zwróć odpowiednią odpowiedź.
 
 ## Kryteria oceny
 
-| Kryterium | Wzorowe | Wystarczające | Wymaga poprawy |
-| --------- | ------- | ------------- | -------------- |
-| Dodanie intencji anulowania timera do aplikacji LUIS | Udało się dodać intencję i wytrenować model | Udało się dodać intencję, ale nie wytrenować modelu | Nie udało się dodać intencji ani wytrenować modelu |
-| Obsługa intencji w aplikacji serverless | Udało się wykryć intencję jako najważniejszą i zalogować ją | Udało się wykryć intencję jako najważniejszą | Nie udało się wykryć intencji jako najważniejszej |
+| Kryteria | Wzorowo | Zadowalająco | Wymaga poprawy |
+| -------- | --------- | -------- | ----------------- |
+| Dodanie intencji anulowania minutnika do aplikacji LUIS | Udało się dodać intencję i wytrenować model | Udało się dodać intencję, ale nie wytrenować modelu | Nie udało się dodać intencji ani wytrenować modelu  |
+| Obsługa intencji w aplikacji bezserwerowej | Udało się wykryć intencję jako intencję o najwyższym wyniku i zapisać ją w logu | Udało się wykryć intencję jako intencję o najwyższym wyniku | Nie udało się wykryć intencji jako intencji o najwyższym wyniku |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

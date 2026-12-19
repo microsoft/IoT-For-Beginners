@@ -1,14 +1,14 @@
 # Acquisire audio - Raspberry Pi
 
-In questa parte della lezione, scriverai del codice per acquisire audio sul tuo Raspberry Pi. L'acquisizione audio sarà controllata da un pulsante.
+In questa parte della lezione scriverai del codice per acquisire audio sul tuo Raspberry Pi. L'acquisizione audio sarà controllata da un pulsante.
 
 ## Hardware
 
-Il Raspberry Pi necessita di un pulsante per controllare l'acquisizione audio.
+Il Raspberry Pi ha bisogno di un pulsante per controllare l'acquisizione audio.
 
-Il pulsante che utilizzerai è un pulsante Grove. Questo è un sensore digitale che attiva o disattiva un segnale. Questi pulsanti possono essere configurati per inviare un segnale alto quando il pulsante viene premuto e basso quando non lo è, oppure basso quando premuto e alto quando non lo è.
+Il pulsante che userai è un pulsante Grove. È un sensore digitale che attiva o disattiva un segnale. Questi pulsanti possono essere configurati per inviare un segnale alto quando vengono premuti e basso quando non lo sono, oppure un segnale basso quando vengono premuti e alto quando non lo sono.
 
-Se stai utilizzando un ReSpeaker 2-Mics Pi HAT come microfono, non è necessario collegare un pulsante poiché questo HAT ne ha già uno integrato. Passa alla sezione successiva.
+Se usi un ReSpeaker 2-Mics Pi HAT come microfono, non è necessario collegare un pulsante, perché questo hat ne include già uno. Vai alla sezione successiva.
 
 ### Collegare il pulsante
 
@@ -18,38 +18,38 @@ Il pulsante può essere collegato al Grove Base Hat.
 
 ![Un pulsante Grove](../../../../../translated_images/it/grove-button.a70cfbb809a85636.webp)
 
-1. Inserisci un'estremità di un cavo Grove nella presa del modulo pulsante. Entrerà solo in un verso.
+1. Inserisci un'estremità di un cavo Grove nella presa del modulo pulsante. Può essere inserita in un solo verso.
 
-1. Con il Raspberry Pi spento, collega l'altra estremità del cavo Grove alla presa digitale contrassegnata **D5** sul Grove Base Hat collegato al Pi. Questa presa è la seconda da sinistra, nella fila di prese accanto ai pin GPIO.
+1. Con il Raspberry Pi spento, collega l'altra estremità del cavo Grove alla presa digitale contrassegnata con **D5** sul Grove Base Hat collegato al Pi. Questa presa è la seconda da sinistra, nella fila di prese accanto ai pin GPIO.
 
 ![Il pulsante Grove collegato alla presa D5](../../../../../translated_images/it/pi-button.c7a1a4f55943341c.webp)
 
 ## Acquisire audio
 
-Puoi acquisire audio dal microfono utilizzando il codice Python.
+Puoi acquisire audio dal microfono usando codice Python.
 
 ### Attività - acquisire audio
 
-1. Accendi il Pi e attendi che si avvii.
+1. Accendi il Pi e attendi che si avvii
 
-1. Avvia VS Code, direttamente sul Pi o connettendoti tramite l'estensione Remote SSH.
+1. Avvia VS Code direttamente sul Pi oppure connettiti tramite l'estensione Remote SSH.
 
-1. Il pacchetto PyAudio di Pip ha funzioni per registrare e riprodurre audio. Questo pacchetto dipende da alcune librerie audio che devono essere installate prima. Esegui i seguenti comandi nel terminale per installarle:
+1. Il pacchetto Pip PyAudio include funzioni per registrare e riprodurre audio. Questo pacchetto dipende da alcune librerie audio che devono essere installate prima. Esegui i seguenti comandi nel terminale per installarle:
 
     ```sh
     sudo apt update
     sudo apt install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev libasound2-plugins --yes 
     ```
 
-1. Installa il pacchetto PyAudio di Pip.
+1. Installa il pacchetto Pip PyAudio.
 
     ```sh
     pip3 install pyaudio
     ```
 
-1. Crea una nuova cartella chiamata `smart-timer` e aggiungi un file chiamato `app.py` a questa cartella.
+1. Crea una nuova cartella chiamata `smart-timer` e aggiungi un file chiamato `app.py` in questa cartella.
 
-1. Aggiungi le seguenti importazioni all'inizio di questo file:
+1. Aggiungi le seguenti istruzioni di importazione all'inizio del file:
 
     ```python
     import io
@@ -60,59 +60,59 @@ Puoi acquisire audio dal microfono utilizzando il codice Python.
     from grove.factory import Factory
     ```
 
-    Questo importa il modulo `pyaudio`, alcuni moduli standard di Python per gestire file wave e il modulo `grove.factory` per importare una `Factory` per creare una classe pulsante.
+    Questo importa il `pyaudio` modulo, alcuni moduli Python standard per gestire i file wave e il `grove.factory` modulo per importare un `Factory` per creare una classe pulsante.
 
-1. Sotto queste importazioni, aggiungi il codice per creare un pulsante Grove.
+1. Sotto, aggiungi il codice per creare un pulsante Grove.
 
-    Se stai utilizzando il ReSpeaker 2-Mics Pi HAT, usa il seguente codice:
+    Se usi il ReSpeaker 2-Mics Pi HAT, usa il seguente codice:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Questo crea un pulsante sulla porta **D17**, la porta a cui è collegato il pulsante sul ReSpeaker 2-Mics Pi HAT. Questo pulsante è configurato per inviare un segnale basso quando premuto.
+    Questo crea un pulsante sulla porta **D17**, la porta a cui è collegato il pulsante del ReSpeaker 2-Mics Pi HAT. Questo pulsante è configurato per inviare un segnale basso quando viene premuto.
 
-    Se non stai utilizzando il ReSpeaker 2-Mics Pi HAT e stai utilizzando un pulsante Grove collegato al Base Hat, usa questo codice:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Questo crea un pulsante sulla porta **D5** configurato per inviare un segnale alto quando premuto.
+    Questo crea un pulsante sulla porta **D5** configurato per inviare un segnale alto quando viene premuto.
 
-1. Sotto questo, crea un'istanza della classe PyAudio per gestire l'audio:
+1. Sotto, crea un'istanza della classe PyAudio per gestire l'audio:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Dichiarare il numero della scheda hardware per il microfono e l'altoparlante. Questo sarà il numero della scheda che hai trovato eseguendo `arecord -l` e `aplay -l` in precedenza in questa lezione.
+1. Dichiara il numero della scheda hardware per il microfono e l'altoparlante. Sarà il numero della scheda che hai individuato eseguendo `arecord -l` e `aplay -l` in precedenza in questa lezione.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Sostituisci `<microphone card number>` con il numero della scheda del tuo microfono.
+    Sostituisci `<microphone card number>` con il numero della scheda del microfono.
 
-    Sostituisci `<speaker card number>` con il numero della scheda del tuo altoparlante, lo stesso numero che hai impostato nel file `alsa.conf`.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Sotto questo, dichiara la frequenza di campionamento da utilizzare per l'acquisizione e la riproduzione audio. Potrebbe essere necessario modificarla a seconda dell'hardware che stai utilizzando.
+1. Sotto, dichiara la frequenza di campionamento da usare per l'acquisizione e la riproduzione dell'audio. Potrebbe essere necessario modificarla a seconda dell'hardware che stai usando.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Se riscontri errori di frequenza di campionamento quando esegui questo codice, modifica questo valore a `44100` o `16000`. Più alto è il valore, migliore sarà la qualità del suono.
+    Se in seguito, eseguendo questo codice, ricevi errori relativi alla frequenza di campionamento, modifica questo valore impostandolo su `44100` oppure `16000`. Più alto è il valore, migliore è la qualità del suono.
 
-1. Sotto questo, crea una nuova funzione chiamata `capture_audio`. Questa sarà chiamata per acquisire audio dal microfono:
+1. Sotto, crea una nuova funzione chiamata `capture_audio`. Verrà chiamata per acquisire audio dal microfono:
 
     ```python
     def capture_audio():
     ```
 
-1. All'interno di questa funzione, aggiungi il seguente codice per acquisire l'audio:
+1. All'interno di questa funzione, aggiungi il codice seguente per acquisire l'audio:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Puoi acquisire audio dal microfono utilizzando il codice Python.
     stream.close()
     ```
 
-    Questo codice apre un flusso di input audio utilizzando l'oggetto PyAudio. Questo flusso acquisirà audio dal microfono a 16KHz, catturandolo in buffer di 4096 byte.
+    Questo codice apre uno stream di ingresso audio usando l'oggetto PyAudio. Lo stream acquisisce audio dal microfono a 16KHz, raccogliendolo in buffer da 4096 byte.
 
-    Il codice poi esegue un ciclo mentre il pulsante Grove è premuto, leggendo questi buffer di 4096 byte in un array ogni volta.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Puoi leggere di più sulle opzioni passate al metodo `open` nella [documentazione di PyAudio](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Una volta che il pulsante viene rilasciato, il flusso viene fermato e chiuso.
+    Once the button is released, the stream is stopped and closed.
 
-1. Aggiungi il seguente codice alla fine di questa funzione:
+1. Aggiungi il codice seguente alla fine di questa funzione:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Puoi acquisire audio dal microfono utilizzando il codice Python.
     return wav_buffer
     ```
 
-    Questo codice crea un buffer binario e scrive tutto l'audio acquisito in esso come un file [WAV](https://wikipedia.org/wiki/WAV). Questo è un modo standard per scrivere audio non compresso in un file. Questo buffer viene poi restituito.
+    Questo codice crea un buffer binario e vi scrive tutto l'audio acquisito come un [file WAV](https://wikipedia.org/wiki/WAV). Questo è un modo standard per scrivere audio non compresso in un file. Il buffer viene quindi restituito.
 
-1. Aggiungi la seguente funzione `play_audio` per riprodurre il buffer audio:
+1. Aggiungi la seguente `play_audio` funzione per riprodurre il buffer audio:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Puoi acquisire audio dal microfono utilizzando il codice Python.
             stream.close()
     ```
 
-    Questa funzione apre un altro flusso audio, questa volta per l'output - per riprodurre l'audio. Utilizza le stesse impostazioni del flusso di input. Il buffer viene poi aperto come file wave e scritto nel flusso di output in blocchi di 4096 byte, riproducendo l'audio. Il flusso viene poi chiuso.
+    Questa funzione apre un altro stream audio, questa volta in uscita, per riprodurre l'audio. Usa le stesse impostazioni dello stream di ingresso. Il buffer viene quindi aperto come file wave e scritto nello stream di uscita in blocchi da 4096 byte, riproducendo l'audio. Lo stream viene poi chiuso.
 
-1. Aggiungi il seguente codice sotto la funzione `capture_audio` per eseguire un ciclo fino a quando il pulsante viene premuto. Una volta premuto, l'audio viene acquisito e poi riprodotto.
+1. Aggiungi il codice seguente sotto la funzione `capture_audio` per continuare a ripetere finché non viene premuto il pulsante. Quando il pulsante viene premuto, l'audio viene acquisito e poi riprodotto.
 
     ```python
     while True:
@@ -190,7 +190,7 @@ Puoi acquisire audio dal microfono utilizzando il codice Python.
 
 1. Esegui il codice. Premi il pulsante e parla nel microfono. Rilascia il pulsante quando hai finito e sentirai la registrazione.
 
-    Potresti ricevere alcuni errori ALSA quando viene creata l'istanza PyAudio. Questo è dovuto alla configurazione sul Pi per dispositivi audio che non possiedi. Puoi ignorare questi errori.
+    Quando viene creata l'istanza di PyAudio, potresti ricevere alcuni errori ALSA. Sono dovuti alla configurazione dei dispositivi audio sul Pi, che include dispositivi che non hai. Puoi ignorare questi errori.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -206,11 +206,15 @@ Puoi acquisire audio dal microfono utilizzando il codice Python.
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    allora modifica il valore di `rate` a 44100 o 16000.
+    modifica quindi `rate` impostandolo su 44100 o 16000.
 
-> 💁 Puoi trovare questo codice nella cartella [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi).
+> 💁 Puoi trovare questo codice nella cartella [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
-😀 Il tuo programma di registrazione audio è stato un successo!
+😀 Il tuo programma di registrazione audio ha funzionato con successo!
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

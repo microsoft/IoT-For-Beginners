@@ -2,16 +2,20 @@
 
 ## Instrukcje
 
-Podczas tworzenia detektora obiektów miałeś możliwość wyboru spośród wielu domen. Porównaj, jak dobrze działają dla Twojego detektora akcji, i opisz, która z nich daje lepsze wyniki.
+Podczas tworzenia detektora obiektów można było wybrać jedną z kilku domen. Porównaj, jak dobrze sprawdzają się w przypadku Twojego detektora zasobów, i opisz, która daje lepsze wyniki.
 
-Aby zmienić domenę, wybierz przycisk **Ustawienia** w górnym menu, wybierz nową domenę, kliknij przycisk **Zapisz zmiany**, a następnie ponownie wytrenuj model. Upewnij się, że testujesz nową iterację modelu wytrenowaną z nową domeną.
+Aby zmienić domenę, wybierz przycisk **Ustawienia** w górnym menu, wybierz nową domenę, a następnie wybierz przycisk **Zapisz zmiany** i ponownie wytrenuj model. Pamiętaj, aby przetestować nową iterację modelu wytrenowaną z użyciem nowej domeny.
 
 ## Kryteria oceny
 
-| Kryterium | Wzorowe | Wystarczające | Wymaga poprawy |
-| --------- | ------- | ------------- | -------------- |
-| Wytrenowanie modelu z inną domeną | Udało się zmienić domenę i ponownie wytrenować model | Udało się zmienić domenę i ponownie wytrenować model | Nie udało się zmienić domeny ani ponownie wytrenować modelu |
-| Testowanie modelu i porównanie wyników | Udało się przetestować model z różnymi domenami, porównać wyniki i opisać, która jest lepsza | Udało się przetestować model z różnymi domenami, ale nie udało się porównać wyników i opisać, która jest lepsza | Nie udało się przetestować modelu z różnymi domenami |
+| Kryteria | Wzorowo | Zadowalająco | Wymaga poprawy |
+| -------- | --------- | -------- | ----------------- |
+| Wytrenuj model z użyciem innej domeny | Udało się zmienić domenę i ponownie wytrenować model | Udało się zmienić domenę i ponownie wytrenować model | Nie udało się zmienić domeny ani ponownie wytrenować modelu |
+| Przetestuj model i porównaj wyniki | Udało się przetestować model z użyciem różnych domen, porównać wyniki i opisać, która domena jest lepsza | Udało się przetestować model z użyciem różnych domen, ale nie udało się porównać wyników i opisać, która domena jest lepsza | Nie udało się przetestować modelu z użyciem różnych domen |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

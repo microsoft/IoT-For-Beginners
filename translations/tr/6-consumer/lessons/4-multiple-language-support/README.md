@@ -1,100 +1,100 @@
-# Birden Fazla Dili Destekleme
+# Birden fazla dili destekleyin
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-24.4246968ed058510a.webp)
+![Bu dersin sketchnote özeti](../../../../../translated_images/tr/lesson-24.4246968ed058510a.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote hazırlayan: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu video, Azure konuşma hizmetlerinin genel bir özetini sunar. Daha önceki derslerde ele alınan konuşmadan metne ve metinden konuşmaya konularını kapsar. Ayrıca bu derste ele alınan konuşma çevirisini de içerir:
+Bu videoda Azure konuşma hizmetleri genel hatlarıyla ele alınıyor. Önceki derslerde gördüğümüz konuşmayı metne ve metni konuşmaya dönüştürmenin yanı sıra bu derste işlenen konuşmayı çevirme konusu da anlatılıyor:
 
-[![Microsoft Build 2020'den birkaç satır Python ile konuşmayı tanıma](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
+[![Microsoft Build 2020'de Python ile birkaç satır kod kullanarak konuşmayı tanıma](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
 
 > 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi test
 
 [Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
 
 ## Giriş
 
-Son 3 derste, konuşmayı metne dönüştürme, dil anlama ve metni konuşmaya dönüştürme konularını öğrendiniz. Tüm bu işlemler yapay zeka tarafından desteklenmektedir. Yapay zekanın insan iletişiminde yardımcı olabileceği bir diğer alan ise dil çevirisidir - bir dili başka bir dile dönüştürmek, örneğin İngilizceden Fransızcaya.
+Son 3 derste yapay zekâ destekli konuşmayı metne dönüştürmeyi, dili anlamayı ve metni konuşmaya dönüştürmeyi öğrendiniz. Yapay zekânın yardımcı olabileceği insan iletişiminin bir başka alanı da dil çevirisidir: İngilizceden Fransızcaya gibi bir dilden başka bir dile çeviri.
 
-Bu derste, yapay zekayı kullanarak metin çevirisi yapmayı öğreneceksiniz. Böylece akıllı zamanlayıcınızın birden fazla dilde kullanıcılarla etkileşim kurmasını sağlayabilirsiniz.
+Bu derste, akıllı zamanlayıcınızın kullanıcılarla birden fazla dilde etkileşim kurmasını sağlayan metin çevirisi için yapay zekâyı kullanmayı öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Metin çevir](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Çeviri hizmetleri](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Bir çeviri kaynağı oluştur](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Uygulamalarda çevirilerle birden fazla dili destekleme](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Bir yapay zeka hizmeti kullanarak metin çevir](../../../../../6-consumer/lessons/4-multiple-language-support)
+* [Metin çevirisi](#translate-text)
+* [Çeviri hizmetleri](#translation-services)
+* [Çevirmen kaynağı oluşturma](#create-a-translator-resource)
+* [Çevirilerle uygulamalarda birden fazla dili destekleme](#support-multiple-languages-in-applications-with-translations)
+* [Yapay zekâ hizmeti kullanarak metin çevirme](#translate-text-using-an-ai-service)
 
-> 🗑 Bu proje içindeki son derstir. Bu dersi ve ödevi tamamladıktan sonra bulut hizmetlerinizi temizlemeyi unutmayın. Ödevi tamamlamak için bu hizmetlere ihtiyacınız olacak, bu yüzden önce ödevi tamamladığınızdan emin olun.
+> 🗑 Bu proje kapsamındaki son ders bu olduğundan, dersi ve ödevi tamamladıktan sonra bulut hizmetlerinizi temizlemeyi unutmayın. Ödevi tamamlamak için bu hizmetlere ihtiyacınız olacak; bu nedenle önce ödevi bitirdiğinizden emin olun.
 >
-> Gerekirse [projenizi temizleme rehberine](../../../clean-up.md) başvurabilirsiniz.
+> Gerekirse bunun nasıl yapılacağına ilişkin yönergeler için [projenizi temizleme kılavuzuna](../../../clean-up.md) bakın.
 
-## Metin Çevir
+## Metin çevirisi
 
-Metin çevirisi, bilgisayar bilimlerinde 70 yılı aşkın süredir araştırılan bir problemdir. Ancak yapay zeka ve bilgisayar gücündeki ilerlemeler sayesinde, insan çevirmenler kadar iyi bir seviyeye ulaşmaya oldukça yaklaştı.
+Metin çevirisi, 70 yılı aşkın süredir üzerinde araştırma yapılan bir bilgisayar bilimi problemidir. Yapay zekâdaki ve bilgi işlem gücündeki gelişmeler sayesinde ancak şimdi, insan çevirmenler kadar iyi olma noktasına yaklaşmıştır.
 
-> 💁 Kökenleri daha da geriye, 9. yüzyılda dil çevirisi teknikleri geliştiren Arap kriptograf [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi)'ye kadar izlenebilir.
+> 💁 Kökenleri çok daha eskilere, [Al-Kindi'ye](https://wikipedia.org/wiki/Al-Kindi)kadar uzanır. Al-Kindi, dil çevirisi için teknikler geliştiren 9. yüzyıldan bir Arap kriptografıdır.
 
-### Makine Çevirileri
+### Makine çevirisi
 
-Metin çevirisi, farklı dil çiftleri arasında çeviri yapabilen Makine Çevirisi (MT) olarak bilinen bir teknolojiyle başladı. MT, bir dildeki kelimeleri başka bir dildeki kelimelerle değiştirme ve basit kelime kelime çevirinin anlamlı olmadığı durumlarda ifadeleri veya cümle parçalarını doğru şekilde çevirmek için teknikler ekleme prensibiyle çalışır.
+Metin çevirisi, Makine Çevirisi (MT)olarak bilinen ve farklı dil çiftleri arasında çeviri yapabilen bir teknoloji olarak başladı. MT, bir dildeki sözcükleri başka bir dildeki sözcüklerle değiştirerek çalışır; basit sözcüğü sözcüğüne çevirinin anlamlı olmadığı durumlarda ifadeleri veya cümle bölümlerini doğru şekilde çevirmek için ek teknikler kullanır.
 
-> 🎓 Çevirmenler bir dilden diğerine çeviri yapmayı desteklediğinde, bunlara *dil çiftleri* denir. Farklı araçlar farklı dil çiftlerini destekler ve bu destek tam olmayabilir. Örneğin, bir çevirmen İngilizceden İspanyolcaya ve İspanyolcadan İtalyancaya çeviri yapabilir, ancak İngilizceden İtalyancaya çeviri yapamayabilir.
+> 🎓 Çevirmenler bir dilden başka bir dile çeviri yapmayı desteklediğinde, bunlara *dil çiftleri*. denir. Farklı araçlar farklı dil çiftlerini destekler ve bu destek her zaman eksiksiz olmayabilir. Örneğin bir çevirmen, İngilizce-İspanyolca ve İspanyolca-İtalyanca dil çiftlerini destekleyebilir ancak İngilizce-İtalyanca dil çiftini desteklemeyebilir.
 
-Örneğin, İngilizce "Hello world" ifadesini Fransızcaya çevirmek, "Hello" için "Bonjour" ve "world" için "le monde" kelimelerini değiştirerek doğru çeviri olan "Bonjour le monde" sonucunu verir.
+Örneğin, İngilizce "Hello world" ifadesi Fransızcaya, "Hello" için "Bonjour" ve "world" için "le monde" sözcükleri kullanılarak çevrilebilir. Böylece doğru çeviri olan "Bonjour le monde" elde edilir.
 
-Ancak, farklı diller aynı şeyi ifade etmek için farklı yollar kullandığında bu tür değişiklikler işe yaramaz. Örneğin, İngilizce "My name is Jim" cümlesi Fransızcaya "Je m'appelle Jim" olarak çevrilir - kelimenin tam anlamıyla "Ben kendime Jim diyorum". "Je" Fransızca "Ben" anlamına gelir, "moi" "ben"dir, ancak bir ünlüyle başladığı için fiille birleştirilir ve "m'" olur, "appelle" "aramak" anlamına gelir ve "Jim" bir isim olduğu için çevrilmez. Kelime sıralaması da bir sorun haline gelir - "Je m'appelle Jim" ifadesinin basit bir çevirisi "I myself call Jim" olur ve İngilizceye göre farklı bir kelime sıralaması içerir.
+Farklı diller aynı şeyi farklı şekillerde ifade ettiğinde sözcükleri değiştirmek işe yaramaz. Örneğin, İngilizce "My name is Jim" cümlesi Fransızcada "Je m'appelle Jim" olarak çevrilir; kelimesi kelimesine anlamı "Kendime Jim derim"dir. "Je", Fransızcada "I" anlamına gelir; "moi" ise "me" demektir, ancak fiille birleştirilir çünkü fiil sesli harfle başlar ve bu nedenle "m'" olur. "Appelle", "çağırmak" demektir; "Jim" bir sözcük değil, isim olduğu için çevrilmez. Sözcük sırası da sorun yaratır: "Je m'appelle Jim" ifadesini basitçe sözcükleri değiştirerek çevirmek, İngilizcedekinden farklı bir sözcük sırasıyla "Ben kendim Jim çağırırım" sonucunu verir.
 
-> 💁 Bazı kelimeler asla çevrilmez - adım Jim'dir ve hangi dilde tanıtım yaparsam yapayım bu değişmez. Farklı alfabeler kullanan veya farklı sesler için farklı harfler kullanan dillere çeviri yaparken, kelimeler *transliterasyon* ile çevrilebilir, yani verilen kelimeyle aynı sesi vermek için uygun harfler veya karakterler seçilir.
+> 💁 Bazı sözcükler hiçbir zaman çevrilmez; beni tanıtmak için hangi dil kullanılırsa kullanılsın, adım Jim'dir. Farklı alfabeler kullanan veya farklı sesler için farklı harfler kullanan dillere çeviri yapılırken sözcükler *harf çevrimine tabi tutulabilir*, yani sözcüğün sesini aynı şekilde verecek uygun harfler veya karakterler seçilebilir.
 
-Deyimler de çeviri için bir sorundur. Bunlar, kelimelerin doğrudan yorumlanmasından farklı bir anlamı olan ifadelerdir. Örneğin, İngilizce "I've got ants in my pants" deyimi, kıyafetinizde karınca olduğu anlamına gelmez, huzursuz olduğunuzu ifade eder. Bu deyimi Almancaya çevirirseniz, dinleyiciyi şaşırtırsınız çünkü Almanca versiyonu "I have bumble bees in the bottom" şeklindedir.
+Deyimler de çeviri açısından sorun yaratır. Bunlar, sözcüklerin doğrudan yorumlanmasından farklı, herkesçe bilinen bir anlama sahip ifadelerdir. Örneğin İngilizcedeki "I've got ants in my pants" deyimi kelimesi kelimesine kıyafetinizde karıncalar olduğu anlamına gelmez; huzursuz olduğunuzu ifade eder. Bunu Almancaya çevirirseniz dinleyicinin kafasını karıştırırsınız; çünkü Almanca karşılığı "Altımda yaban arıları var" anlamına gelir.
 
-> 💁 Farklı bölgeler farklı karmaşıklıklar ekler. "Ants in your pants" deyiminde, Amerikan İngilizcesinde "pants" dış giyim anlamına gelirken, İngiliz İngilizcesinde "pants" iç çamaşırı anlamına gelir.
+> 💁 Farklı yerel kullanım biçimleri de işleri karmaşıklaştırır. "Ants in your pants" deyiminde, Amerikan İngilizcesinde "pants" dış giyim anlamına gelirken Britanya İngilizcesinde iç çamaşırı anlamına gelir.
 
-✅ Birden fazla dil biliyorsanız, doğrudan çevrilemeyen bazı ifadeler düşünün.
+✅ Birden fazla dil konuşuyorsanız, doğrudan çevrilemeyen bazı ifadeler düşünün
 
-Makine çeviri sistemleri, belirli ifadelerin ve deyimlerin nasıl çevrileceğini tanımlayan büyük kural veritabanlarına dayanır. Ayrıca, olası seçeneklerden uygun çevirileri seçmek için istatistiksel yöntemler kullanır. Bu istatistiksel yöntemler, birden fazla dile insanlar tarafından çevrilmiş büyük veri tabanlarını kullanarak en olası çeviriyi seçer. Bu tekniğe *istatistiksel makine çevirisi* denir. Bazıları, bir dili ara bir temsile çevirip, ardından bu ara temsilden başka bir dile çevirerek çalışan ara temsiller kullanır. Bu şekilde, daha fazla dil eklemek, tüm diğer dillere çeviriler yerine ara temsile ve ara temsilden çeviriler içerir.
+Makine çevirisi sistemleri, belirli ifadelerin ve deyimlerin nasıl çevrileceğini açıklayan geniş kural veritabanlarına ve olası seçenekler arasından uygun çevirileri seçmek için istatistiksel yöntemlere dayanır. Bu istatistiksel yöntemler, en olası çeviriyi seçmek amacıyla insanlar tarafından birden fazla dile çevrilmiş eserlerden oluşan devasa veritabanlarından yararlanır. Bu tekniğe *istatistiksel makine çevirisi*. denir. Bu yöntemlerin bir kısmı, dilin ara temsillerini kullanır. Böylece bir dil önce ara dile, ardından bu ara dilden başka bir dile çevrilebilir. Bu sayede daha fazla dil eklemek için her dile ayrı ayrı çeviri yapmak yerine, ara dile ve ara dilden çeviri eklemek yeterlidir.
 
-### Sinirsel Çeviriler
+### Sinir ağıyla çeviri
 
-Sinirsel çeviriler, genellikle tüm cümleleri tek bir model kullanarak çevirmek için yapay zekanın gücünden yararlanır. Bu modeller, web sayfaları, kitaplar ve Birleşmiş Milletler belgeleri gibi insanlar tarafından çevrilmiş büyük veri setleri üzerinde eğitilir.
+Sinir ağıyla çeviri, genellikle tüm cümleleri tek bir model kullanarak çevirmek için yapay zekânın gücünden yararlanır. Bu modeller; web sayfaları, kitaplar ve Birleşmiş Milletler belgeleri gibi insanlar tarafından çevrilmiş büyük veri kümeleriyle eğitilir.
 
-Sinirsel çeviri modelleri, deyim ve ifadeler için büyük veri tabanlarına ihtiyaç duymadıkları için genellikle makine çeviri modellerinden daha küçüktür. Modern yapay zeka hizmetleri, çeviriler sağlarken genellikle birden fazla tekniği birleştirir, istatistiksel makine çevirisi ve sinirsel çeviriyi karıştırır.
+Sinir ağıyla çeviri modelleri, devasa ifade ve deyim veritabanlarına ihtiyaç duymadıklarından genellikle makine çevirisi modellerinden daha küçüktür. Çeviri sunan modern yapay zekâ hizmetleri çoğu zaman birden fazla tekniği bir arada kullanır; istatistiksel makine çevirisiyle sinir ağıyla çeviriyi harmanlar.
 
-Hiçbir dil çifti için birebir çeviri yoktur. Farklı çeviri modelleri, modelin eğitildiği verilere bağlı olarak biraz farklı sonuçlar üretebilir. Çeviriler her zaman simetrik değildir - bir cümleyi bir dilden diğerine çevirip, ardından tekrar ilk dile çevirdiğinizde, biraz farklı bir cümle elde edebilirsiniz.
+Hiçbir dil çifti için bire bir çeviri yoktur. Farklı çeviri modelleri, modeli eğitmek için kullanılan verilere bağlı olarak biraz farklı sonuçlar üretir. Çeviriler her zaman simetrik değildir; yani bir cümleyi bir dilden başka bir dile çevirip ardından ilk dile geri çevirdiğinizde, sonuçta biraz farklı bir cümle görebilirsiniz.
 
-✅ [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com) veya Apple çeviri uygulaması gibi farklı çevrimiçi çevirmenleri deneyin. Birkaç cümlenin çevirilerini karşılaştırın. Ayrıca birinde çevirip, diğerinde geri çevirerek deneyin.
+✅ Şu çevrimiçi çeviri araçlarını deneyin: [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com)veya Apple çeviri uygulaması. Birkaç cümlenin çevrilmiş hâllerini karşılaştırın. Ayrıca önce bir araçla çevirip ardından başka bir araçla tekrar çevirmeyi deneyin.
 
-## Çeviri Hizmetleri
+## Çeviri hizmetleri
 
-Uygulamalarınızdan konuşma ve metin çevirisi yapmak için kullanabileceğiniz bir dizi yapay zeka hizmeti vardır.
+Uygulamalarınızdan konuşma ve metin çevirmek için kullanabileceğiniz çeşitli yapay zekâ hizmetleri vardır.
 
-### Bilişsel Hizmetler Konuşma Hizmeti
+### Cognitive Services Konuşma hizmeti
 
-![Konuşma hizmeti logosu](../../../../../translated_images/tr/azure-speech-logo.a1f08c4befb0159f.webp)
+![Konuşma hizmetinin logosu](../../../../../translated_images/tr/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Son birkaç derste kullandığınız konuşma hizmeti, konuşma tanıma için çeviri yeteneklerine sahiptir. Konuşmayı tanıdığınızda, yalnızca aynı dildeki konuşmanın metnini değil, aynı zamanda diğer dillerdeki metni de talep edebilirsiniz.
+Son birkaç derste kullandığınız Konuşma hizmeti, konuşma tanıma için çeviri özellikleri sunar. Konuşmayı tanıdığınızda yalnızca konuşmanın aynı dildeki metnini değil, başka dillerdeki metnini de isteyebilirsiniz.
 
-> 💁 Bu yalnızca konuşma SDK'sında mevcuttur, REST API'de yerleşik çeviriler yoktur.
+> 💁 Bu özellik yalnızca Konuşma SDK'sında kullanılabilir; REST API'de yerleşik çeviri desteği yoktur.
 
-### Bilişsel Hizmetler Çevirmen Hizmeti
+### Cognitive Services Çevirmen hizmeti
 
-![Çevirmen hizmeti logosu](../../../../../translated_images/tr/azure-translator-logo.c6ed3a4a433edfd2.webp)
+![Çevirmen hizmetinin logosu](../../../../../translated_images/tr/azure-translator-logo.c6ed3a4a433edfd2.webp)
 
-Çevirmen hizmeti, bir dilden bir veya daha fazla hedef dile metin çevirebilen özel bir çeviri hizmetidir. Çeviri yapmanın yanı sıra, küfürleri maskeleme gibi çok çeşitli ek özellikleri destekler. Ayrıca, belirli bir kelime veya cümle için belirli bir çeviri sağlamanıza, çevrilmesini istemediğiniz terimlerle çalışmanıza veya belirli bir iyi bilinen çeviriyi kullanmanıza olanak tanır.
+Çevirmen hizmeti, metni bir dilden bir veya daha fazla hedef dile çevirebilen, özel bir çeviri hizmetidir. Çeviriye ek olarak, küfürleri maskeleme de dahil olmak üzere çok çeşitli ek özellikleri destekler. Ayrıca belirli bir sözcük veya cümle için özel bir çeviri belirlemenize, çevrilmesini istemediğiniz terimleri işlemenize veya belirli ve bilinen bir çeviriyi kullanmanıza olanak tanır.
 
-Örneğin, tek kartlı bilgisayar olan "Raspberry Pi" ifadesini Fransızca gibi başka bir dile çevirirken, "Raspberry Pi" adını olduğu gibi bırakmak ve çevirmemek istersiniz. Bu durumda "J’ai un Raspberry Pi" yerine "J’ai une pi aux framboises" gibi bir çeviri elde edersiniz.
+Örneğin, tek kartlı bilgisayarı kastederek "I have a Raspberry Pi" cümlesini Fransızca gibi başka bir dile çevirirken "Raspberry Pi" adını olduğu gibi korumak ve çevirmemek istersiniz. Böylece "J’ai une pi aux framboises" yerine "J’ai un Raspberry Pi" elde edilir.
 
-## Bir Çeviri Kaynağı Oluştur
+## Çevirmen kaynağı oluşturma
 
-Bu ders için bir Çevirmen kaynağına ihtiyacınız olacak. Metin çevirisi yapmak için REST API'yi kullanacaksınız.
+Bu ders için bir Çevirmen kaynağına ihtiyacınız olacak. Metin çevirmek için REST API'sini kullanacaksınız.
 
-### Görev - bir çeviri kaynağı oluştur
+### Görev - çevirmen kaynağı oluşturma
 
-1. Terminalinizden veya komut isteminizden, `smart-timer` kaynak grubunuzda bir çeviri kaynağı oluşturmak için aşağıdaki komutu çalıştırın.
+1. Terminalinizden veya komut isteminizden, aşağıdaki komutu çalıştırarak `smart-timer` kaynak grubunuzda bir çevirmen kaynağı oluşturun.
 
     ```sh
     az cognitiveservices account create --name smart-timer-translator \
@@ -105,9 +105,9 @@ Bu ders için bir Çevirmen kaynağına ihtiyacınız olacak. Metin çevirisi ya
                                         --location <location>
     ```
 
-    `<location>` kısmını Kaynak Grubu oluştururken kullandığınız konumla değiştirin.
+    Şunun yerine `<location>` Kaynak Grubunu oluştururken kullandığınız konumu yazın.
 
-1. Çevirmen hizmeti için anahtarı alın:
+1. Çevirmen hizmetinin anahtarını alın:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer-translator \
@@ -115,39 +115,39 @@ Bu ders için bir Çevirmen kaynağına ihtiyacınız olacak. Metin çevirisi ya
                                            --output table
     ```
 
-    Anahtarlardan birinin bir kopyasını alın.
+    Anahtarlardan birinin kopyasını alın.
 
-## Uygulamalarda Çevirilerle Birden Fazla Dili Destekleme
+## Çevirilerle uygulamalarda birden fazla dili destekleme
 
-İdeal bir dünyada, tüm uygulamanız mümkün olduğunca çok dili anlamalıdır; konuşmayı dinlemekten, dili anlamaya ve konuşma ile yanıt vermeye kadar. Bu oldukça fazla iş gerektirir, bu nedenle çeviri hizmetleri uygulamanızın teslim süresini hızlandırabilir.
+İdeal bir dünyada uygulamanız, konuşmayı dinlemekten dili anlamaya ve konuşarak yanıt vermeye kadar mümkün olduğunca çok dili anlayabilmelidir. Bu çok fazla çalışma gerektirir; bu nedenle çeviri hizmetleri, uygulamanızı kullanıma sunma sürecini hızlandırabilir.
 
-![Japoncayı İngilizceye çeviren, İngilizce işleyen ve ardından Japoncaya çeviren bir akıllı zamanlayıcı mimarisi](../../../../../translated_images/tr/translated-smart-timer.08ac20057fdc5c37.webp)
+![Japoncayı İngilizceye çeviren, İngilizce işleyen ve ardından tekrar Japoncaya çeviren akıllı zamanlayıcı mimarisi](../../../../../translated_images/tr/translated-smart-timer.08ac20057fdc5c37.webp)
 
-Diyelim ki, baştan sona İngilizce kullanan bir akıllı zamanlayıcı oluşturuyorsunuz. İngilizce konuşmayı anlayıp metne dönüştürerek, dili İngilizce anlayarak, İngilizce yanıtlar oluşturup İngilizce konuşma ile yanıt vererek çalışıyor. Japonca desteği eklemek istiyorsanız, Japonca konuşmayı İngilizce metne çevirerek başlayabilir, ardından uygulamanın çekirdeğini aynı tutabilir ve yanıt metnini Japoncaya çevirerek yanıtı konuşabilirsiniz. Bu, Japonca desteğini hızlı bir şekilde eklemenizi sağlar ve daha sonra tam uçtan uca Japonca desteği sağlamaya genişleyebilirsiniz.
+Uçtan uca İngilizce kullanan, İngilizce konuşmayı anlayıp metne dönüştüren, dili İngilizce işleyen, İngilizce yanıtlar oluşturup İngilizce konuşmayla yanıt veren bir akıllı zamanlayıcı geliştirdiğinizi düşünün. Japonca desteği eklemek isterseniz, Japonca konuşmayı İngilizce metne çevirerek başlayabilir, uygulamanın temelini olduğu gibi bırakabilir ve yanıt metnini seslendirmeden önce Japoncaya çevirebilirsiniz. Böylece Japonca desteğini hızla ekleyebilir, daha sonra da uçtan uca Japonca desteği sunacak şekilde genişletebilirsiniz.
 
-> 💁 Makine çevirisine güvenmenin dezavantajı, farklı dillerin ve kültürlerin aynı şeyleri ifade etmek için farklı yollarının olmasıdır. Bu nedenle çeviri, beklediğiniz ifadeyle eşleşmeyebilir.
+> 💁 Makine çevirisine güvenmenin dezavantajı, farklı dillerin ve kültürlerin aynı şeyleri farklı şekillerde ifade etmesidir; bu nedenle çeviri beklediğiniz ifadeyle örtüşmeyebilir.
 
-Makine çevirileri, kullanıcı tarafından oluşturulan içeriği oluşturuldukça çevirebilen uygulamalar ve cihazlar için de olanaklar sunar. Bilim kurgu, düzenli olarak yabancı dilleri (genellikle Amerikan İngilizcesine) çevirebilen 'evrensel çevirmenler' cihazlarını içerir. Bu cihazlar, uzaylı kısmını görmezden gelirseniz, bilim kurgudan çok bilim gerçeğidir. Konuşma ve çeviri hizmetlerinin kombinasyonlarını kullanarak gerçek zamanlı konuşma ve yazılı metin çevirisi sağlayan uygulamalar ve cihazlar zaten mevcuttur.
+Makine çevirisi, kullanıcı tarafından oluşturulan içeriği oluşturulurken çevirebilen uygulama ve cihazlar için de yeni olanaklar sunar. Bilim kurgu eserlerinde sık sık, uzaylı dillerini çevirebilen ve (genellikle) Amerikan İngilizcesine çeviri yapan "evrensel çevirmenler" adlı cihazlar yer alır. Uzaylı kısmını göz ardı ederseniz bu cihazlar bilim kurgudan çok bilimsel gerçeklere yakındır. Konuşma ve çeviri hizmetlerini bir arada kullanarak konuşmayı ve yazılı metni gerçek zamanlı çevirebilen uygulama ve cihazlar şimdiden mevcuttur.
 
-Bir örnek, bu videoda gösterilen [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) mobil telefon uygulamasıdır:
+Buna örnek olarak, bu videoda gösterilen [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) cep telefonu uygulaması verilebilir:
 
-[![Microsoft Translator canlı özelliği eylemde](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
+[![Microsoft Translator canlı çeviri özelliği iş başında](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
 
 > 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-Özellikle seyahat ederken veya dilini bilmediğiniz insanlarla etkileşim kurarken böyle bir cihazın yanınızda olduğunu hayal edin. Havalimanlarında veya hastanelerde otomatik çeviri cihazlarının bulunması, çok ihtiyaç duyulan erişilebilirlik iyileştirmeleri sağlayacaktır.
+Özellikle seyahat ederken veya dilini bilmediğiniz kişilerle etkileşim kurarken böyle bir cihazın elinizin altında olduğunu düşünün. Havalimanlarında veya hastanelerde otomatik çeviri cihazlarının bulunması, erişilebilirliği büyük ölçüde artırırdı.
 
-✅ Araştırma yapın: Ticari olarak mevcut çeviri IoT cihazları var mı? Akıllı cihazlara entegre edilmiş çeviri yetenekleri hakkında ne düşünüyorsunuz?
+✅ Biraz araştırma yapın: Ticari olarak satılan çeviri IoT cihazları var mı? Akıllı cihazların içine yerleşik çeviri özellikleri ne durumda?
 
-> 👽 Gerçek anlamda uzaylılarla konuşmamızı sağlayan evrensel çevirmenler olmasa da, [Microsoft Translator Klingon dilini destekliyor](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
+> 👽 Uzaylılarla konuşmamızı sağlayan gerçek evrensel çevirmenler olmasa da [Microsoft Translator Klingon dilini destekliyor](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
 
-## Bir Yapay Zeka Hizmeti Kullanarak Metin Çevir
+## Yapay zekâ hizmeti kullanarak metin çevirme
 
-Bu çeviri yeteneğini akıllı zamanlayıcınıza eklemek için bir yapay zeka hizmeti kullanabilirsiniz.
+Akıllı zamanlayıcınıza bu çeviri özelliğini eklemek için bir yapay zekâ hizmeti kullanabilirsiniz.
 
-### Görev - bir yapay zeka hizmeti kullanarak metin çevir
+### Görev - yapay zekâ hizmeti kullanarak metin çevirme
 
-IoT cihazınızda metin çevirisi yapmak için ilgili rehberi takip edin:
+IoT cihazınızda metin çevirisini gerçekleştirmek için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-translate-speech.md)
 * [Tek kartlı bilgisayar - Raspberry Pi](pi-translate-speech.md)
@@ -155,25 +155,27 @@ IoT cihazınızda metin çevirisi yapmak için ilgili rehberi takip edin:
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Makine çevirileri, akıllı cihazların ötesinde diğer IoT uygulamalarına nasıl fayda sağlayabilir? Çevirilerin yalnızca konuşulan kelimelerle değil, metinle de nasıl yardımcı olabileceğini düşünün.
+Akıllı cihazların ötesinde, makine çevirisi diğer IoT uygulamalarına nasıl fayda sağlayabilir? Çevirilerin yalnızca konuşulan sözcüklerde değil, metinde de yardımcı olabileceği farklı yollar düşünün.
 
-## Ders Sonrası Test
+## Ders sonrası test
 
 [Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-* Makine çevirisi hakkında daha fazla bilgi için [Wikipedia'daki makine çevirisi sayfasını](https://wikipedia.org/wiki/Machine_translation) okuyun.
-* Sinirsel makine çevirisi hakkında daha fazla bilgi için [Wikipedia'daki sinirsel makine çevirisi sayfasını](https://wikipedia.org/wiki/Neural_machine_translation) okuyun.
-* Microsoft konuşma hizmetleri için desteklenen dillerin listesini [Microsoft Docs'taki konuşma hizmeti dil ve ses desteği belgelerinde](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn) inceleyin.
+* Makine çevirisi hakkında daha fazla bilgi için [Vikipedi'deki makine çevirisi sayfasını](https://wikipedia.org/wiki/Machine_translation)
+* sinir ağıyla makine çevirisi hakkında daha fazla bilgi için [Vikipedi'deki sinir ağıyla makine çevirisi sayfasını](https://wikipedia.org/wiki/Neural_machine_translation)
+* Microsoft konuşma hizmetlerinin desteklediği dillerin listesini görmek için [Microsoft Docs'taki Konuşma hizmeti için dil ve ses desteği belgelerine](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
 
 ## Ödev
 
-[Evrensel bir çevirmen oluşturun](assignment.md)
+[Evrensel bir çevirmen oluşturma](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

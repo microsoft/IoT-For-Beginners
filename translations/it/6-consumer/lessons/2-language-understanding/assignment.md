@@ -1,17 +1,21 @@
-# Annulla il timer
+# Annullare il timer
 
 ## Istruzioni
 
-Finora in questa lezione hai addestrato un modello per comprendere come impostare un timer. Un'altra funzione utile è annullare un timer - magari il pane è pronto e può essere tolto dal forno prima che il timer scada.
+Finora, in questa lezione hai addestrato un modello a comprendere l'impostazione di un timer. Un'altra funzione utile è annullare un timer: magari il pane è pronto e puoi toglierlo dal forno prima che il timer scada.
 
-Aggiungi un nuovo intento alla tua app LUIS per annullare il timer. Non avrà bisogno di entità, ma richiederà alcune frasi di esempio. Gestisci questo nel tuo codice serverless se è l'intento principale, registrando che l'intento è stato riconosciuto e restituendo una risposta appropriata.
+Aggiungi alla tua app LUIS un nuovo intento per annullare il timer. Non avrà bisogno di entità, ma serviranno alcune frasi di esempio. Gestisci questa operazione nel tuo codice serverless se è l'intento principale, registrando che l'intento è stato riconosciuto e restituendo una risposta appropriata.
 
-## Criteri di valutazione
+## Griglia di valutazione
 
-| Criteri | Esemplare | Adeguato | Da migliorare |
+| Criteri | Eccellente | Adeguato | Da migliorare |
 | -------- | --------- | -------- | ----------------- |
-| Aggiungere l'intento di annullare il timer all'app LUIS | È stato in grado di aggiungere l'intento e addestrare il modello | È stato in grado di aggiungere l'intento ma non di addestrare il modello | Non è stato in grado di aggiungere l'intento e addestrare il modello |
-| Gestire l'intento nell'app serverless | È stato in grado di rilevare l'intento come intento principale e registrarlo | È stato in grado di rilevare l'intento come intento principale | Non è stato in grado di rilevare l'intento come intento principale |
+| Aggiungere all'app LUIS l'intento di annullare il timer | È riuscito ad aggiungere l'intento e ad addestrare il modello | È riuscito ad aggiungere l'intento, ma non ad addestrare il modello | Non è riuscito ad aggiungere l'intento e ad addestrare il modello  |
+| Gestire l'intento nell'app serverless | È riuscito a rilevare l'intento come intento principale e a registrarlo | È riuscito a rilevare l'intento come intento principale | Non è riuscito a rilevare l'intento come intento principale |
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Gece Lambası Yapımı - Wio Terminal
+# Gece lambası oluşturma - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inize bir LED ekleyecek ve bir gece lambası oluşturacaksınız.
+Dersin bu bölümünde Wio Terminal'inize bir LED ekleyecek ve bunu gece lambası oluşturmak için kullanacaksınız.
 
 ## Donanım
 
-Gece lambası artık bir aktüatöre ihtiyaç duyuyor.
+Gece lambası için artık bir aktüatör gerekiyor.
 
-Aktüatör, bir **LED**, yani bir [ışık yayan diyot](https://wikipedia.org/wiki/Light-emitting_diode). Akım geçtiğinde ışık yayar. Bu, iki durumu olan dijital bir aktüatördür: açık ve kapalı. 1 değeri gönderildiğinde LED yanar, 0 gönderildiğinde söner. Bu, harici bir Grove aktüatörüdür ve Wio Terminal'e bağlanması gerekir.
+Aktüatör bir **LED**, yani bir [ışık yayan diyot](https://wikipedia.org/wiki/Light-emitting_diode) tur; içinden akım geçtiğinde ışık yayar. Bu, açık ve kapalı olmak üzere 2 durumu olan dijital bir aktüatördür. 1 değeri gönderildiğinde LED yanar, 0 gönderildiğinde ise söner. Bu, Wio Terminal'e bağlanması gereken harici bir Grove aktüatörüdür.
 
-Gece lambasının mantığı, sözde kod olarak şu şekildedir:
+Gece lambasının sözde kodla gösterilen mantığı şöyledir:
 
 ```output
 Check the light level.
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### LED'i Bağlayın
+### LED'i bağlama
 
-Grove LED, farklı renklerde LED'ler içeren bir modül olarak gelir, böylece istediğiniz rengi seçebilirsiniz.
+Grove LED, aralarından renk seçebileceğiniz çeşitli LED'lerin bulunduğu bir modül olarak gelir.
 
-#### Görev - LED'i bağlayın
+#### Görev - LED'i bağlama
 
 LED'i bağlayın.
 
 ![Bir Grove LED](../../../../../translated_images/tr/grove-led.6c853be93f473cf2.webp)
 
-1. En sevdiğiniz LED'i seçin ve bacaklarını LED modülündeki iki deliğe yerleştirin.
+1. En sevdiğiniz LED'i seçin ve bacaklarını LED modülündeki iki deliğe takın.
 
-    LED'ler ışık yayan diyotlardır ve diyotlar, akımı yalnızca tek bir yönde iletebilen elektronik cihazlardır. Bu, LED'in doğru şekilde bağlanması gerektiği anlamına gelir, aksi takdirde çalışmaz.
+    LED'ler ışık yayan diyotlardır ve diyotlar akımı yalnızca tek yönde iletebilen elektronik aygıtlardır. Bu, LED'in doğru yönde bağlanması gerektiği anlamına gelir; aksi takdirde çalışmaz.
 
-    LED'in bacaklarından biri pozitif uç, diğeri negatif uçtur. LED tamamen yuvarlak değildir ve bir tarafı biraz daha düz bir şekildedir. Hafifçe düz olan taraf negatif uçtur. LED'i modüle bağlarken, yuvarlak tarafın yanındaki bacağın modülün dışındaki **+** işaretiyle belirtilen sokete, düz tarafın ise modülün ortasına daha yakın olan sokete bağlandığından emin olun.
+    LED'in bacaklarından biri pozitif, diğeri negatif pindir. LED tamamen yuvarlak değildir ve bir kenarı biraz daha düzdür. Daha düz olan kenar negatif pindir. LED'i modüle bağlarken yuvarlak tarafa yakın bacağın, modülün dış tarafında **+** işaretli yuvaya; daha düz tarafın ise modülün ortasına daha yakın yuvaya bağlandığından emin olun.
 
-1. LED modülünde, parlaklığı kontrol etmenizi sağlayan bir döner düğme bulunur. Küçük bir yıldız tornavida kullanarak bu düğmeyi saat yönünün tersine çevirerek sonuna kadar açın.
+1. LED modülünde parlaklığı kontrol etmenizi sağlayan bir ayar düğmesi bulunur. Küçük bir yıldız tornavidayla saat yönünün tersine sonuna kadar çevirerek işe en yüksek parlaklıkla başlayın.
 
-1. Grove kablosunun bir ucunu LED modülündeki sokete takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Grove kablosunun bir ucunu LED modülündeki yuvaya takın. Yalnızca tek yönde takılabilir.
 
-1. Wio Terminal'inizi bilgisayarınızdan veya başka bir güç kaynağından ayırarak, Grove kablosunun diğer ucunu Wio Terminal'in ekranına bakarken sağ taraftaki Grove soketine bağlayın. Bu, güç düğmesinden en uzak olan sokettir.
+1. Wio Terminal bilgisayarınıza veya başka bir güç kaynağına bağlı değilken Grove kablosunun diğer ucunu, ekrana baktığınızda Wio Terminal'in sağ tarafında bulunan Grove yuvasına bağlayın. Bu, güç düğmesine en uzak olan yuvadır.
 
-    > 💁 Sağ taraftaki Grove soketi, analog veya dijital sensörler ve aktüatörlerle kullanılabilir. Sol taraftaki soket yalnızca I2C ve dijital sensörler ve aktüatörler içindir. Bu konu daha sonraki bir derste ele alınacaktır.
+    > 💁 Sağdaki Grove yuvası analog veya dijital sensörler ve aktüatörlerle kullanılabilir. Soldaki yuva ise yalnızca I<sup>2</sup>C ve dijital sensörler ve aktüatörler içindir. I<sup>2</sup>C, sonraki bir derste ele alınacaktır.
 
-![Sağ taraftaki sokete bağlanmış Grove LED](../../../../../translated_images/tr/wio-led.265a1897e72d7f21.webp)
+![Sağdaki yuvaya bağlanmış Grove LED](../../../../../translated_images/tr/wio-led.265a1897e72d7f21.webp)
 
-## Gece Lambasını Programlayın
+## Gece lambasını programlama
 
-Gece lambası artık dahili ışık sensörü ve Grove LED kullanılarak programlanabilir.
+Gece lambası artık yerleşik ışık sensörü ve Grove LED kullanılarak programlanabilir.
 
-### Görev - Gece lambasını programlayın
+### Görev - gece lambasını programlama
 
 Gece lambasını programlayın.
 
 1. Bu ödevin önceki bölümünde oluşturduğunuz gece lambası projesini VS Code'da açın.
 
-1. `setup` fonksiyonunun sonuna şu satırı ekleyin:
+1. Aşağıdaki satırı `setup` işlevinin en altına ekleyin:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Bu satır, Grove portu üzerinden LED ile iletişim kurmak için kullanılan pini yapılandırır.
+    Bu satır, Grove bağlantı noktası üzerinden LED ile iletişim kurmak için kullanılan pini yapılandırır.
 
-    `D0` pini, sağ taraftaki Grove soketi için dijital pindir. Bu pin, bir aktüatöre bağlandığı ve pine veri yazılacağı anlamına gelen `OUTPUT` olarak ayarlanır.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Döngü fonksiyonundaki `delay` satırının hemen öncesine şu kodu ekleyin:
+1. Aşağıdaki kodu `delay` döngü işlevindeki satırın hemen öncesine ekleyin:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Gece lambasını programlayın.
     }
     ```
 
-    Bu kod, `light` değerini kontrol eder. Eğer bu değer 300'den küçükse, `D0` dijital pinine `HIGH` değeri gönderir. Bu `HIGH` değeri 1 anlamına gelir ve LED'i yakar. Eğer ışık değeri 300 veya daha büyükse, pine `LOW` değeri olan 0 gönderilir ve LED söner.
+    Bu kod, `light` değerini kontrol eder. Değer 300'den küçükse `HIGH` değerini `D0` dijital pine gönderir. Bu `HIGH` değer 1'dir ve LED'i yakar. Işık 300'e eşit veya daha büyükse pine `LOW` değeri olan 0 gönderilir ve LED söner.
 
-    > 💁 Aktüatörlere dijital değerler gönderirken, LOW değeri 0v, HIGH değeri ise cihaz için maksimum voltajdır. Wio Terminal için HIGH voltajı 3.3V'dir.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Wio Terminal'i tekrar bilgisayarınıza bağlayın ve daha önce yaptığınız gibi yeni kodu yükleyin.
+1. Wio Terminal'i bilgisayarınıza yeniden bağlayın ve yeni kodu önceki gibi yükleyin.
 
-1. Seri Monitörü bağlayın. Işık değerleri terminale yazdırılacaktır.
+1. Seri Monitör'ü bağlayın. Işık değerleri terminale yazdırılacaktır.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,9 +101,9 @@ Gece lambasını programlayın.
     Light value: 344
     ```
 
-1. Işık sensörünü kapatıp açın. Işık seviyesi 300 veya daha az olduğunda LED'in yandığını, 300'den büyük olduğunda ise söndüğünü fark edeceksiniz.
+1. Işık sensörünün üzerini kapatıp açın. Işık düzeyi 300 veya daha az olduğunda LED'in yandığını, 300'den yüksek olduğunda ise söndüğünü gözlemleyin.
 
-![Işık seviyesi değiştikçe WIO'ya bağlı LED'in yanıp sönmesi](../../../../../images/wio-running-assignment-1-1.gif)
+![Işık düzeyi değiştikçe Wio Terminal'e bağlı LED'in yanıp sönmesi](../../../../../images/wio-running-assignment-1-1.gif)
 
 > 💁 Bu kodu [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) klasöründe bulabilirsiniz.
 
@@ -111,5 +111,7 @@ Gece lambasını programlayın.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Bir gece lambası yapın - Sanal IoT Donanımı
+# Gece lambası oluşturma - Sanal IoT Donanımı
 
-Bu dersin bu bölümünde, sanal IoT cihazınıza bir LED ekleyecek ve bunu bir gece lambası oluşturmak için kullanacaksınız.
+Dersin bu bölümünde sanal IoT cihazınıza bir LED ekleyecek ve bunu gece lambası oluşturmak için kullanacaksınız.
 
 ## Sanal Donanım
 
-Gece lambası, CounterFit uygulamasında oluşturulan bir aktüatöre ihtiyaç duyar.
+Gece lambası için CounterFit uygulamasında oluşturulan bir aktüatör gerekir.
 
-Aktüatör bir **LED**'dir. Fiziksel bir IoT cihazında, bu, akım geçtiğinde ışık yayan bir [ışık yayan diyot](https://wikipedia.org/wiki/Light-emitting_diode) olurdu. Bu, iki durumu olan dijital bir aktüatördür: açık ve kapalı. 1 değeri göndermek LED'i açar, 0 değeri göndermek ise kapatır.
+Aktüatör bir **LED'dir**. Fiziksel bir IoT cihazında bu, [ışık yayan diyot](https://wikipedia.org/wiki/Light-emitting_diode) olurdu. Üzerinden akım geçtiğinde ışık yayan dijital bir aktüatördür ve 2 durumu vardır: açık ve kapalı. 1 değeri gönderildiğinde LED yanar, 0 değeri gönderildiğinde söner.
 
-Gece lambası mantığı şu şekilde bir sözde kod ile ifade edilebilir:
+Gece lambasının sözde kod mantığı şöyledir:
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Aktüatörü CounterFit'e ekleyin
+### Aktüatörü CounterFit'e ekleme
 
-Sanal bir LED kullanmak için, bunu CounterFit uygulamasına eklemeniz gerekir.
+Sanal bir LED kullanmak için bunu CounterFit uygulamasına eklemeniz gerekir
 
-#### Görev - Aktüatörü CounterFit'e ekleyin
+#### Görev - aktüatörü CounterFit'e ekleme
 
 LED'i CounterFit uygulamasına ekleyin.
 
-1. Bu ödevin önceki bölümünden CounterFit web uygulamasının çalıştığından emin olun. Çalışmıyorsa, başlatın ve ışık sensörünü yeniden ekleyin.
+1. Bu ödevin önceki bölümünde CounterFit web uygulamasını çalıştırdığınızdan emin olun. Çalışmıyorsa uygulamayı başlatın ve ışık sensörünü yeniden ekleyin.
 
 1. Bir LED oluşturun:
 
-    1. *Actuator* panelindeki *Create actuator* kutusunda, *Actuator type* açılır menüsünden *LED* seçeneğini seçin.
+    1. Şu *Aktüatör oluştur* kutusunda, *Aktüatör* bölmesinde aşağı açılır menüden *Aktüatör türü* kutusunu seçip *LED'i seçin*.
 
-    1. *Pin* değerini *5* olarak ayarlayın.
+    1. Şunu ayarlayın: *Pin* değerini *5*
 
-    1. **Add** düğmesine tıklayarak Pin 5 üzerinde bir LED oluşturun.
+    1. Şunu seçin: **Ekle** düğmesiyle Pin 5'e LED ekleyin
 
     ![LED ayarları](../../../../../translated_images/tr/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    LED oluşturulacak ve aktüatörler listesinde görünecektir.
+    LED oluşturulur ve aktüatörler listesinde görünür.
 
     ![Oluşturulan LED](../../../../../translated_images/tr/counterfit-led.c0ab02de6d256ad8.webp)
 
-    LED oluşturulduktan sonra, *Color* seçici kullanılarak rengi değiştirebilirsiniz. Rengi seçtikten sonra **Set** düğmesine tıklayarak değişikliği uygulayın.
+    LED oluşturulduktan sonra rengini *Renk* seçicisini kullanarak değiştirebilirsiniz. Rengi seçtikten sonra **Ayarla** düğmesini seçerek rengi değiştirebilirsiniz.
 
-### Gece lambasını programlayın
+### Gece lambasını programlama
 
-Artık CounterFit ışık sensörü ve LED kullanılarak gece lambası programlanabilir.
+Artık CounterFit ışık sensörünü ve LED'i kullanarak gece lambasını programlayabilirsiniz.
 
-#### Görev - Gece lambasını programlayın
+#### Görev - gece lambasını programlama
 
 Gece lambasını programlayın.
 
-1. Bu ödevin önceki bölümünde oluşturduğunuz gece lambası projesini VS Code'da açın. Gerekirse terminali kapatıp yeniden oluşturun ve sanal ortamı kullanarak çalıştığından emin olun.
+1. Bu ödevin önceki bölümünde oluşturduğunuz gece lambası projesini VS Code'da açın. Gerekirse sanal ortamı kullandığından emin olmak için terminali kapatıp yeniden oluşturun.
 
-1. `app.py` dosyasını açın.
+1. Şunu açın: `app.py` dosyasını
 
-1. Gerekli bir kütüphaneyi içe aktarmak için `app.py` dosyasına aşağıdaki kodu ekleyin. Bu kod, diğer `import` satırlarının altına eklenmelidir.
+1. Gerekli bir kitaplığı içe aktarmak için aşağıdaki kodu `app.py` dosyasına ekleyin. Bu kod, diğer `import` satırların altına, dosyanın en üstüne eklenmelidir.
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    `from counterfit_shims_grove.grove_led import GroveLed` ifadesi, CounterFit Grove shim Python kütüphanelerinden `GroveLed` sınıfını içe aktarır. Bu kütüphane, CounterFit uygulamasında oluşturulan bir LED ile etkileşim kurmak için kod içerir.
+    Bu `from counterfit_shims_grove.grove_led import GroveLed` ifadesi, `GroveLed` CounterFit uygulamasında oluşturulan bir LED ile etkileşim kurmak için kod içeren CounterFit Grove shim Python kitaplıklarından bir öğe içe aktarır.
 
-1. LED'i yöneten sınıfın bir örneğini oluşturmak için `light_sensor` tanımından sonra aşağıdaki kodu ekleyin:
+1. LED'i yöneten sınıftan bir örnek oluşturmak için, `light_sensor` bildiriminden sonra aşağıdaki kodu ekleyin:
 
     ```python
     led = GroveLed(5)
     ```
 
-    `led = GroveLed(5)` satırı, LED'in bağlı olduğu CounterFit Grove pini olan **5** pinine bağlanan `GroveLed` sınıfının bir örneğini oluşturur.
+    Bu satır, `led = GroveLed(5)` sınıfının `GroveLed` pinine bağlanan bir örneğini oluşturur **5** ; bu, LED'in bağlı olduğu CounterFit Grove pinidir.
 
-1. `while` döngüsü içinde ve `time.sleep` öncesinde ışık seviyelerini kontrol etmek ve LED'i açıp kapatmak için bir kontrol ekleyin:
+1. Işık düzeylerini denetlemek ve LED'i açıp kapatmak için `while` döngüsünün içine ve `time.sleep` ifadesinden önce bir denetim ekleyin:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Gece lambasını programlayın.
         led.off()
     ```
 
-    Bu kod, `light` değerini kontrol eder. Eğer bu değer 300'den küçükse, `GroveLed` sınıfının `on` metodunu çağırır ve LED'e 1 dijital değerini göndererek LED'i açar. Eğer ışık değeri 300 veya daha büyükse, `off` metodunu çağırır ve LED'e 0 dijital değerini göndererek LED'i kapatır.
+    Bu kod `light` değerini denetler. Değer 300'den küçük olduğunda `on` yöntemiyle, `GroveLed` sınıfı LED'e 1 dijital değeri göndererek LED'i yakar. Işık değeri 300'e eşit veya büyük olduğunda `off` yöntemi çağrılır ve LED'i söndürmek için 0 dijital değeri gönderilir.
 
-    > 💁 Bu kod, `print('Light level:', light)` satırıyla aynı seviyede girintilenmelidir, böylece `while` döngüsünün içinde yer alır!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. VS Code Terminalinden aşağıdaki komutu çalıştırarak Python uygulamanızı çalıştırın:
+1. Python uygulamanızı çalıştırmak için VS Code Terminal'de aşağıdaki komutu çalıştırın:
 
     ```sh
     python3 app.py
     ```
 
-    Işık değerleri konsola yazdırılacaktır.
+    Işık değerleri konsola yazdırılır.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,9 +101,9 @@ Gece lambasını programlayın.
     Light level: 253
     ```
 
-1. Işık seviyesini 300'ün üzerine ve altına değiştirmek için *Value* veya *Random* ayarlarını değiştirin. LED açılıp kapanacaktır.
+1. Işık düzeyini 300'ün üstünde ve altında değiştirmek için *Değer* veya *Rastgele* ayarlarını değiştirin. LED yanıp söner.
 
-![Işık seviyesi değiştikçe CounterFit uygulamasındaki LED'in açılıp kapanması](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![Işık düzeyi değiştikçe CounterFit uygulamasındaki LED'in yanıp sönmesi](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
 > 💁 Bu kodu [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) klasöründe bulabilirsiniz.
 
@@ -111,5 +111,7 @@ Gece lambasını programlayın.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

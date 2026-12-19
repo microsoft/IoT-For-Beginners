@@ -1,266 +1,273 @@
-# Głębsze spojrzenie na IoT
+# Bliższe spojrzenie na IoT
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-2.324b0580d620c25e.webp)
+![Ilustrowane podsumowanie tej lekcji](../../../../../translated_images/pl/lesson-2.324b0580d620c25e.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć większą wersję.
+> Ilustracja: [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większej wersji.
 
-Ta lekcja była częścią serii [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) prowadzonej przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcja została podzielona na dwa filmy: godzinny wykład oraz godzinne konsultacje, podczas których szczegółowo omówiono wybrane zagadnienia i odpowiadano na pytania.
+Ta lekcja została poprowadzona w ramach serii [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) organizowanej przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcja składała się z 2 filmów — godzinnej lekcji oraz godzinnego spotkania, podczas którego dokładniej omówiono wybrane zagadnienia i udzielono odpowiedzi na pytania.
 
-[![Lekcja 2: Głębsze spojrzenie na IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
+[![Lekcja 2: Bliższe spojrzenie na IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![Lekcja 2: Głębsze spojrzenie na IoT - Konsultacje](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![Lekcja 2: Bliższe spojrzenie na IoT — spotkanie z pytaniami](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
 > 🎥 Kliknij obrazy powyżej, aby obejrzeć filmy
 
-## Quiz przed wykładem
+## Quiz przed lekcją
 
-[Quiz przed wykładem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
+[Quiz przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
 
 ## Wprowadzenie
 
-W tej lekcji zagłębimy się w niektóre z koncepcji omówionych w poprzedniej lekcji.
+W tej lekcji dokładniej przyjrzymy się niektórym zagadnieniom omówionym na poprzedniej lekcji.
 
 W tej lekcji omówimy:
 
-* [Komponenty aplikacji IoT](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Głębsze spojrzenie na mikrokontrolery](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Głębsze spojrzenie na komputery jednopłytkowe](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [Składniki aplikacji IoT](#components-of-an-iot-application)
+* [Bliższe spojrzenie na mikrokontrolery](#deeper-dive-into-microcontrollers)
+* [Bliższe spojrzenie na komputery jednopłytkowe](#deeper-dive-into-single-board-computers)
 
-## Komponenty aplikacji IoT
+## Składniki aplikacji IoT
 
-Dwa główne komponenty aplikacji IoT to *Internet* i *urządzenie*. Przyjrzyjmy się im bliżej.
+Dwa składniki aplikacji IoT to *Internet* oraz *urządzenie*. Przyjrzyjmy się bliżej tym dwóm składnikom.
 
 ### Urządzenie
 
 ![Raspberry Pi 4](../../../../../translated_images/pl/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Część **Urządzenie** w IoT odnosi się do urządzenia, które może wchodzić w interakcję ze światem fizycznym. Są to zazwyczaj małe, niedrogie komputery, działające z niską prędkością i zużywające niewiele energii – na przykład proste mikrokontrolery z kilobajtami pamięci RAM (w porównaniu do gigabajtów w komputerach PC), działające z częstotliwością kilkuset megaherców (w porównaniu do gigaherców w komputerach PC), ale zużywające tak mało energii, że mogą działać przez tygodnie, miesiące, a nawet lata na bateriach.
+Część **urządzeniowa** IoT odnosi się do urządzenia, które może oddziaływać na świat fizyczny. Zazwyczaj są to małe i niedrogie komputery działające z niską szybkością i zużywające niewiele energii — na przykład proste mikrokontrolery z kilobajtami pamięci RAM (w przeciwieństwie do gigabajtów w komputerze PC) działające z częstotliwością zaledwie kilkuset megaherców (w przeciwieństwie do gigaherców w komputerze PC), a czasem zużywające tak mało energii, że mogą działać na bateriach przez tygodnie, miesiące, a nawet lata.
 
-Urządzenia te wchodzą w interakcję ze światem fizycznym, używając czujników do zbierania danych z otoczenia lub kontrolując wyjścia czy siłowniki, aby wprowadzać zmiany fizyczne. Typowym przykładem jest inteligentny termostat – urządzenie wyposażone w czujnik temperatury, sposób ustawiania pożądanej temperatury, np. za pomocą pokrętła lub ekranu dotykowego, oraz połączenie z systemem grzewczym lub chłodzącym, który można włączyć, gdy wykryta temperatura jest poza zakresem docelowym. Czujnik temperatury wykrywa, że w pomieszczeniu jest za zimno, a siłownik włącza ogrzewanie.
+Urządzenia te oddziałują na świat fizyczny, wykorzystując czujniki do zbierania danych z otoczenia lub sterując wyjściami bądź elementami wykonawczymi, aby wprowadzać fizyczne zmiany. Typowym przykładem jest inteligentny termostat — urządzenie wyposażone w czujnik temperatury, sposób ustawiania żądanej temperatury, na przykład pokrętło lub ekran dotykowy, oraz połączenie z systemem ogrzewania lub chłodzenia, który można włączyć, gdy wykryta temperatura wykracza poza żądany zakres. Czujnik temperatury wykrywa, że w pomieszczeniu jest zbyt zimno, a element wykonawczy włącza ogrzewanie.
 
-![Schemat pokazujący temperaturę i pokrętło jako wejścia do urządzenia IoT oraz kontrolę grzejnika jako wyjście](../../../../../translated_images/pl/basic-thermostat.a923217fd1f37e5a.webp)
+![Schemat przedstawiający temperaturę i pokrętło jako dane wejściowe urządzenia IoT oraz sterowanie grzejnikiem jako dane wyjściowe](../../../../../translated_images/pl/basic-thermostat.a923217fd1f37e5a.webp)
 
-Istnieje ogromna różnorodność urządzeń, które mogą działać jako urządzenia IoT – od dedykowanego sprzętu wykrywającego jedno zjawisko, po urządzenia ogólnego przeznaczenia, a nawet Twój smartfon! Smartfon może używać czujników do wykrywania otoczenia i siłowników do interakcji ze światem – na przykład używając czujnika GPS do określenia lokalizacji i głośnika do przekazywania instrukcji nawigacyjnych.
+Istnieje wiele różnych urządzeń, które mogą pełnić funkcję urządzeń IoT — od sprzętu zaprojektowanego do wykrywania jednej rzeczy po urządzenia ogólnego przeznaczenia, a nawet smartfon.! Smartfon może wykorzystywać czujniki do wykrywania otaczającego go świata, a elementy wykonawcze do oddziaływania na niego — na przykład używać czujnika GPS do określania lokalizacji, a głośnika do przekazywania wskazówek nawigacyjnych prowadzących do celu.
 
-✅ Pomyśl o innych systemach wokół Ciebie, które odczytują dane z czujnika i wykorzystują je do podejmowania decyzji. Jednym z przykładów może być termostat w piekarniku. Czy znajdziesz więcej?
+✅ Pomyśl o innych urządzeniach w swoim otoczeniu, które odczytują dane z czujnika i wykorzystują je do podejmowania decyzji. Przykładem może być termostat w piekarniku. Czy potrafisz znaleźć inne?
 
 ### Internet
 
-Część **Internet** w aplikacji IoT obejmuje aplikacje, z którymi urządzenie IoT może się łączyć, aby wysyłać i odbierać dane, a także inne aplikacje, które mogą przetwarzać dane z urządzenia IoT i pomagać w podejmowaniu decyzji dotyczących żądań wysyłanych do siłowników urządzenia IoT.
+Część **internetowa** aplikacji IoT obejmuje aplikacje, z którymi urządzenie IoT może się łączyć, aby wysyłać i odbierać dane, a także inne aplikacje, które mogą przetwarzać dane z urządzenia IoT i pomagać podejmować decyzje dotyczące poleceń wysyłanych do jego elementów wykonawczych.
 
-Typowym rozwiązaniem jest korzystanie z jakiejś usługi w chmurze, z którą urządzenie IoT się łączy. Taka usługa zajmuje się kwestiami bezpieczeństwa, odbieraniem wiadomości od urządzenia IoT i wysyłaniem wiadomości z powrotem do urządzenia. Usługa w chmurze może następnie łączyć się z innymi aplikacjami, które mogą przetwarzać lub przechowywać dane z czujników, albo wykorzystywać te dane wraz z danymi z innych systemów do podejmowania decyzji.
+Typowa konfiguracja może obejmować usługę w chmurze, z którą łączy się urządzenie IoT. Usługa ta obsługuje między innymi kwestie bezpieczeństwa, odbiera wiadomości z urządzenia IoT i wysyła do niego wiadomości. Następnie łączy się z innymi aplikacjami, które mogą przetwarzać lub przechowywać dane z czujników albo łączyć je z danymi z innych systemów, aby podejmować decyzje.
 
-Urządzenia nie zawsze łączą się bezpośrednio z Internetem za pomocą WiFi lub połączeń przewodowych. Niektóre urządzenia korzystają z sieci kratowych, aby komunikować się ze sobą za pomocą technologii takich jak Bluetooth, łącząc się przez urządzenie centralne, które ma połączenie z Internetem.
+Urządzenia nie zawsze łączą się z Internetem bezpośrednio przez Wi-Fi lub połączenie przewodowe. Niektóre korzystają z sieci kratowej, aby komunikować się ze sobą za pomocą technologii takich jak Bluetooth, i łączą się za pośrednictwem urządzenia-huba z dostępem do Internetu.
 
-W przypadku inteligentnego termostatu, termostat łączyłby się z domową siecią WiFi i usługą w chmurze. Wysyłałby dane o temperaturze do tej usługi, a stamtąd byłyby one zapisywane w bazie danych, umożliwiając właścicielowi domu sprawdzenie aktualnej i przeszłej temperatury za pomocą aplikacji na telefonie. Inna usługa w chmurze wiedziałaby, jaką temperaturę chce właściciel domu, i wysyłałaby wiadomości z powrotem do urządzenia IoT za pośrednictwem usługi w chmurze, aby poinformować system grzewczy, czy ma się włączyć lub wyłączyć.
+W przypadku inteligentnego termostatu łączyłby się on przez domową sieć Wi-Fi z usługą działającą w chmurze. Wysyłałby do niej dane o temperaturze, a te byłyby zapisywane w bazie danych, dzięki czemu właściciel domu mógłby sprawdzać bieżące i wcześniejsze temperatury w aplikacji na telefonie. Inna usługa w chmurze znałaby temperaturę ustawioną przez właściciela domu i wysyłałaby wiadomości do urządzenia IoT za pośrednictwem usługi chmurowej, informując system ogrzewania, czy ma się włączyć, czy wyłączyć.
 
-![Schemat pokazujący temperaturę i pokrętło jako wejścia do urządzenia IoT, urządzenie IoT z dwukierunkową komunikacją z chmurą, która z kolei ma dwukierunkową komunikację z telefonem, oraz kontrolę grzejnika jako wyjście z urządzenia IoT](../../../../../translated_images/pl/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![Schemat przedstawiający temperaturę i pokrętło jako dane wejściowe urządzenia IoT, dwukierunkową komunikację urządzenia IoT z chmurą, dwukierunkową komunikację chmury z telefonem oraz sterowanie grzejnikiem jako dane wyjściowe urządzenia IoT](../../../../../translated_images/pl/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-Jeszcze bardziej zaawansowana wersja mogłaby korzystać ze sztucznej inteligencji w chmurze, wykorzystując dane z innych czujników podłączonych do innych urządzeń IoT, takich jak czujniki obecności wykrywające, które pomieszczenia są używane, a także dane takie jak pogoda czy Twój kalendarz, aby inteligentnie ustawiać temperaturę. Na przykład mogłaby wyłączyć ogrzewanie, jeśli z kalendarza wynika, że jesteś na wakacjach, lub wyłączać ogrzewanie w poszczególnych pomieszczeniach w zależności od tego, które z nich są używane, ucząc się na podstawie danych, aby z czasem być coraz bardziej precyzyjną.
+Jeszcze inteligentniejsza wersja mogłaby korzystać ze sztucznej inteligencji w chmurze oraz danych z innych czujników podłączonych do innych urządzeń IoT, takich jak czujniki obecności wykrywające, które pomieszczenia są używane. Mogłaby też wykorzystywać dane o pogodzie, a nawet informacje z kalendarza, aby inteligentnie ustalać temperaturę. Na przykład mogłaby wyłączyć ogrzewanie, jeśli z kalendarza wynikałoby, że jesteś na urlopie, albo wyłączać je osobno w poszczególnych pomieszczeniach, zależnie od tego, z których korzystasz, z czasem coraz trafniej ucząc się na podstawie zebranych danych.
 
-![Schemat pokazujący wiele czujników temperatury i pokrętło jako wejścia do urządzenia IoT, urządzenie IoT z dwukierunkową komunikacją z chmurą, która z kolei ma dwukierunkową komunikację z telefonem, kalendarzem i usługą pogodową, oraz kontrolę grzejnika jako wyjście z urządzenia IoT](../../../../../translated_images/pl/smarter-thermostat.a75855f15d2d9e63.webp)
+![Schemat przedstawiający wiele czujników temperatury i pokrętło jako dane wejściowe urządzenia IoT, dwukierunkową komunikację urządzenia IoT z chmurą, dwukierunkową komunikację chmury z telefonem, kalendarzem i usługą pogodową oraz sterowanie grzejnikiem jako dane wyjściowe urządzenia IoT](../../../../../translated_images/pl/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ Jakie inne dane mogłyby pomóc w stworzeniu inteligentniejszego termostatu podłączonego do Internetu?
+✅ Jakie inne dane mogłyby pomóc zwiększyć inteligencję termostatu połączonego z Internetem?
 
-### IoT na krawędzi
+### IoT na brzegu sieci
 
-Chociaż litera "I" w IoT oznacza Internet, urządzenia te nie muszą łączyć się z Internetem. W niektórych przypadkach urządzenia mogą łączyć się z urządzeniami brzegowymi – urządzeniami bramkowymi działającymi w Twojej lokalnej sieci, co pozwala na przetwarzanie danych bez konieczności korzystania z połączenia internetowego. Może to być szybsze, gdy masz dużo danych lub wolne połączenie internetowe, pozwala działać offline w miejscach, gdzie połączenie z Internetem nie jest możliwe, takich jak statek czy obszar dotknięty katastrofą podczas akcji humanitarnej, a także pozwala zachować prywatność danych. Niektóre urządzenia zawierają kod przetwarzający stworzony za pomocą narzędzi chmurowych i uruchamiają go lokalnie, aby zbierać i reagować na dane bez użycia połączenia internetowego do podejmowania decyzji.
+Chociaż litera I w skrócie IoT oznacza Internet, urządzenia te nie muszą łączyć się z Internetem. W niektórych przypadkach mogą łączyć się z urządzeniami brzegowymi — urządzeniami pełniącymi funkcję bramy, działającymi w sieci lokalnej, dzięki czemu można przetwarzać dane bez łączenia się przez Internet. Może to przyspieszyć działanie w przypadku dużej ilości danych lub wolnego połączenia internetowego. Umożliwia także pracę offline tam, gdzie dostęp do Internetu jest niemożliwy, na przykład na statku lub w rejonie klęski podczas działań humanitarnych, a także pozwala zachować prywatność danych. Niektóre urządzenia zawierają kod przetwarzający, utworzony za pomocą narzędzi chmurowych, który działa lokalnie i pozwala zbierać dane oraz reagować na nie bez podejmowania decyzji przy użyciu połączenia z Internetem.
 
-Przykładem może być inteligentne urządzenie domowe, takie jak Apple HomePod, Amazon Alexa czy Google Home, które nasłuchuje Twojego głosu za pomocą modeli AI wytrenowanych w chmurze, ale działających lokalnie na urządzeniu. Urządzenia te "budzą się", gdy wypowiesz określone słowo lub frazę, i dopiero wtedy przesyłają Twoją mowę przez Internet do przetworzenia. Urządzenie przestaje przesyłać mowę w odpowiednim momencie, na przykład gdy wykryje pauzę w Twojej wypowiedzi. Wszystko, co powiesz przed obudzeniem urządzenia za pomocą słowa kluczowego, i wszystko, co powiesz po tym, jak urządzenie przestanie słuchać, nie zostanie przesłane przez Internet do dostawcy urządzenia, a zatem pozostanie prywatne.
+Przykładem może być inteligentne urządzenie domowe, takie jak Apple HomePod, Amazon Alexa lub Google Home, które nasłuchuje Twojego głosu za pomocą modeli AI wytrenowanych w chmurze, ale działających lokalnie na urządzeniu. Urządzenia te „budzą się”, gdy zostanie wypowiedziane określone słowo lub fraza, i dopiero wtedy wysyłają mowę przez Internet do przetworzenia. Przestają ją wysyłać w odpowiednim momencie, na przykład gdy wykryją przerwę w wypowiedzi. Wszystko, co powiesz przed wybudzeniem urządzenia słowem aktywującym, oraz wszystko, co powiesz po zakończeniu nasłuchiwania, nie zostanie wysłane przez Internet do dostawcy urządzenia, a zatem pozostanie prywatne.
 
-✅ Pomyśl o innych scenariuszach, w których prywatność jest ważna, więc przetwarzanie danych byłoby lepsze na krawędzi niż w chmurze. Podpowiedź – pomyśl o urządzeniach IoT z kamerami lub innymi urządzeniami obrazującymi.
+✅ Pomyśl o innych sytuacjach, w których prywatność jest ważna, dlatego lepiej byłoby przetwarzać dane na brzegu sieci niż w chmurze. Wskazówka: pomyśl o urządzeniach IoT wyposażonych w kamery lub inne urządzenia obrazujące.
 
 ### Bezpieczeństwo IoT
 
-W przypadku każdego połączenia z Internetem bezpieczeństwo jest ważnym zagadnieniem. Istnieje stare powiedzenie, że "litera S w IoT oznacza bezpieczeństwo" – w IoT nie ma litery "S", co sugeruje, że nie jest ono bezpieczne.
+W przypadku każdego połączenia z Internetem bezpieczeństwo jest ważną kwestią. Istnieje stary żart, że litera „S” w IoT oznacza bezpieczeństwo (ang. Security) — w skrócie IoT nie ma litery „S”, co ma sugerować, że nie jest bezpieczny.
 
-Urządzenia IoT łączą się z usługą w chmurze, a zatem są tak bezpieczne, jak ta usługa w chmurze – jeśli Twoja usługa w chmurze pozwala na połączenie dowolnego urządzenia, może dojść do przesyłania złośliwych danych lub ataków wirusowych. Może to mieć bardzo realne konsekwencje, ponieważ urządzenia IoT wchodzą w interakcję i kontrolują inne urządzenia. Na przykład [robak Stuxnet](https://wikipedia.org/wiki/Stuxnet) manipulował zaworami w wirówkach, aby je uszkodzić. Hakerzy wykorzystali również [słabe zabezpieczenia, aby uzyskać dostęp do monitorów dla dzieci](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) i innych urządzeń monitorujących w domach.
+Urządzenia IoT łączą się z usługą w chmurze, dlatego są tak bezpieczne, jak ta usługa. Jeśli usługa chmurowa pozwala połączyć się dowolnemu urządzeniu, można przesyłać złośliwe dane lub przeprowadzać ataki wirusowe. Może to mieć bardzo realne konsekwencje, ponieważ urządzenia IoT oddziałują na inne urządzenia i sterują nimi. Na przykład robak [Stuxnet](https://wikipedia.org/wiki/Stuxnet) manipulował zaworami w wirówkach, aby je uszkodzić. Hakerzy wykorzystali także [słabe zabezpieczenia, aby uzyskać dostęp do elektronicznych niań](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) i innych domowych urządzeń monitorujących.
 
-> 💁 Czasami urządzenia IoT i urządzenia brzegowe działają w sieci całkowicie odizolowanej od Internetu, aby zachować prywatność i bezpieczeństwo danych. Jest to znane jako [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)).
+> 💁 Czasami urządzenia IoT i urządzenia brzegowe działają w sieci całkowicie odizolowanej od Internetu, aby zapewnić prywatność i bezpieczeństwo danych. Nazywa się to [izolacją fizyczną od sieci (air-gapping)](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Głębsze spojrzenie na mikrokontrolery
+## Bliższe spojrzenie na mikrokontrolery
 
-W poprzedniej lekcji wprowadziliśmy mikrokontrolery. Teraz przyjrzyjmy się im bliżej.
+Na poprzedniej lekcji przedstawiliśmy mikrokontrolery. Przyjrzyjmy się im teraz bliżej.
 
-### CPU
+### Procesor
 
-CPU to "mózg" mikrokontrolera. Jest to procesor, który uruchamia Twój kod i może wysyłać dane do oraz odbierać dane od podłączonych urządzeń. CPU może zawierać jeden lub więcej rdzeni – w zasadzie jeden lub więcej procesorów, które mogą współpracować, aby uruchamiać Twój kod.
+Procesor jest „mózgiem” mikrokontrolera. To on wykonuje kod i może wysyłać dane do dowolnych podłączonych urządzeń oraz odbierać od nich dane. Procesory mogą zawierać jeden lub więcej rdzeni — czyli w zasadzie jeden lub więcej procesorów, które mogą współpracować przy wykonywaniu kodu.
 
-CPU opiera się na zegarze, który tyka miliony lub miliardy razy na sekundę. Każde tyknięcie, czyli cykl, synchronizuje działania, które CPU może wykonać. Przy każdym tyknięciu CPU może wykonać instrukcję z programu, na przykład pobrać dane z urządzenia zewnętrznego lub wykonać obliczenie matematyczne. Ten regularny cykl pozwala na zakończenie wszystkich działań przed przetworzeniem kolejnej instrukcji.
+Procesory korzystają z zegara, który tyka miliony lub miliardy razy na sekundę. Każde tyknięcie, czyli cykl, synchronizuje działania, które może wykonywać procesor. Przy każdym tyknięciu procesor może wykonać instrukcję programu, na przykład pobrać dane z urządzenia zewnętrznego lub przeprowadzić obliczenie matematyczne. Ten regularny cykl pozwala zakończyć wszystkie działania, zanim zostanie przetworzona kolejna instrukcja.
 
-Im szybszy cykl zegara, tym więcej instrukcji można przetworzyć w ciągu sekundy, a zatem tym szybszy jest CPU. Prędkości CPU mierzy się w [hercach (Hz)](https://wikipedia.org/wiki/Hertz), standardowej jednostce, gdzie 1 Hz oznacza jeden cykl lub tyknięcie zegara na sekundę.
+Im szybszy cykl zegara, tym więcej instrukcji można przetworzyć w każdej sekundzie, a zatem tym szybszy jest procesor. Szybkość procesorów mierzy się w [hercach (Hz)](https://wikipedia.org/wiki/Hertz), jednostce miary, w której 1 Hz oznacza jeden cykl lub jedno tyknięcie zegara na sekundę.
 
-> 🎓 Prędkości CPU często podaje się w MHz lub GHz. 1 MHz to 1 milion Hz, 1 GHz to 1 miliard Hz.
+> 🎓 Szybkość procesorów często podaje się w MHz lub GHz. 1 MHz to 1 milion Hz, a 1 GHz to 1 miliard Hz.
 
-> 💁 CPU wykonuje programy za pomocą [cyklu pobierania-dekodowania-wykonywania](https://wikipedia.org/wiki/Instruction_cycle). Przy każdym tyknięciu zegara CPU pobiera kolejną instrukcję z pamięci, dekoduje ją, a następnie wykonuje, na przykład używając jednostki arytmetyczno-logicznej (ALU) do dodania dwóch liczb. Niektóre instrukcje wymagają wielu cykli do wykonania, więc kolejny cykl rozpoczyna się przy następnym tyknięciu po zakończeniu instrukcji.
+> 💁 Procesory wykonują programy, korzystając z [cyklu pobranie–dekodowanie–wykonanie](https://wikipedia.org/wiki/Instruction_cycle). Przy każdym tyknięciu zegara procesor pobiera z pamięci następną instrukcję, dekoduje ją, a następnie wykonuje, na przykład za pomocą jednostki arytmetyczno-logicznej (ALU) dodając 2 liczby. Wykonanie niektórych instrukcji zajmuje kilka cykli, więc kolejny cykl rozpocznie się przy następnym tyknięciu po zakończeniu instrukcji.
 
-![Cykl pobierania-dekodowania-wykonywania pokazujący pobieranie instrukcji z programu przechowywanego w RAM, a następnie dekodowanie i wykonywanie jej na CPU](../../../../../translated_images/pl/fetch-decode-execute.2fd6f150f6280392.webp)
+![Cykl pobrania, dekodowania i wykonania: pobranie instrukcji z programu przechowywanego w pamięci RAM, a następnie jej dekodowanie i wykonanie przez procesor](../../../../../translated_images/pl/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Mikrokontrolery mają znacznie niższe prędkości zegara niż komputery stacjonarne, laptopy czy nawet większość smartfonów. Na przykład Wio Terminal ma CPU działający z prędkością 120 MHz, czyli 120 000 000 cykli na sekundę.
+Mikrokontrolery mają znacznie niższe częstotliwości zegara niż komputery stacjonarne i laptopy, a nawet większość smartfonów. Na przykład procesor Wio Terminal działa z częstotliwością 120 MHz, czyli wykonuje 120 000 000 cykli na sekundę.
 
-✅ Przeciętny komputer PC lub Mac ma CPU z wieloma rdzeniami działającymi z prędkością kilku gigaherców, co oznacza, że zegar tyka miliardy razy na sekundę. Sprawdź prędkość zegara swojego komputera i porównaj, ile razy jest szybszy od Wio Terminal.
+✅ Przeciętny komputer PC lub Mac ma wielordzeniowy procesor działający z częstotliwością kilku gigaherców, co oznacza, że zegar tyka miliardy razy na sekundę. Sprawdź częstotliwość zegara swojego komputera i porównaj ją z częstotliwością Wio Terminal, aby ustalić, ile razy jest większa.
 
-Każdy cykl zegara zużywa energię i generuje ciepło. Im szybsze tyknięcia, tym więcej zużywanej energii i więcej generowanego ciepła. Komputery PC mają radiatory i wentylatory do odprowadzania ciepła, bez których przegrzałyby się i wyłączyły w ciągu kilku sekund. Mikrokontrolery często nie mają ani jednego, ani drugiego, ponieważ działają znacznie chłodniej, a zatem znacznie wolniej. Komputery PC działają na zasilaniu sieciowym lub dużych bateriach przez kilka godzin, mikrokontrolery mogą działać przez dni, miesiące, a nawet lata na małych bateriach. Mikrokontrolery mogą również mieć rdzenie działające z różnymi prędkościami, przełączając się na wolniejsze rdzenie o niskim poborze mocy, gdy obciążenie CPU jest niskie, aby zmniejszyć zużycie energii.
+Każdy cykl zegara zużywa energię i wytwarza ciepło. Im szybciej zegar tyka, tym więcej energii jest zużywane i tym więcej ciepła powstaje. Komputery PC mają radiatory i wentylatory odprowadzające ciepło; bez nich przegrzałyby się i wyłączyły w ciągu kilku sekund. Mikrokontrolery często nie mają ani jednego, ani drugiego, ponieważ pracują znacznie chłodniej, a więc i wolniej. Komputery PC korzystają z zasilania sieciowego lub dużych baterii, które wystarczają na kilka godzin; mikrokontrolery mogą działać na małych bateriach przez dni, miesiące, a nawet lata. Mikrokontrolery mogą też mieć rdzenie działające z różnymi prędkościami i przełączać się na wolniejsze, energooszczędne rdzenie, gdy obciążenie procesora jest niewielkie, aby zmniejszyć zużycie energii.
 
-> 💁 Niektóre komputery PC i Maci przyjmują podobne podejście, łącząc szybkie rdzenie o wysokiej wydajności z wolniejszymi rdzeniami o niskim poborze mocy, przełączając się, aby oszczędzać baterię. Na przykład chip M1 w najnowszych laptopach Apple może przełączać się między 4 rdzeniami wydajnościowymi a 4 rdzeniami efektywnościowymi, aby zoptymalizować żywotność baterii lub prędkość w zależności od wykonywanego zadania.
+> 💁 Niektóre komputery PC i Mac wykorzystują podobne połączenie szybkich, energochłonnych rdzeni oraz wolniejszych, energooszczędnych rdzeni, przełączając się między nimi w celu oszczędzania baterii. Na przykład układ M1 w najnowszych laptopach Apple może przełączać się między 4 rdzeniami wydajnościowymi a 4 rdzeniami energooszczędnymi, aby zoptymalizować czas pracy na baterii lub szybkość, zależnie od wykonywanego zadania.
 
-✅ Zrób małe badanie: Przeczytaj o CPU w [artykule na Wikipedii o procesorach](https://wikipedia.org/wiki/Central_processing_unit).
+✅ Poszukaj informacji: przeczytaj o procesorach w artykule Wikipedii [Procesor](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Zadanie
 
-Zbadaj Wio Terminal.
+Sprawdź informacje o Wio Terminal.
 
-Jeśli używasz Wio Terminal w tych lekcjach, spróbuj znaleźć CPU. Znajdź sekcję *Hardware Overview* na [stronie produktu Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), aby zobaczyć zdjęcie wnętrza, i spróbuj znaleźć CPU przez przezroczyste plastikowe okienko z tyłu.
+Jeśli korzystasz z Wio Terminal podczas tych lekcji, spróbuj znaleźć jego procesor. Znajdź sekcję *Przegląd sprzętu* na stronie produktu [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) zawierającą zdjęcie wnętrza urządzenia, a następnie spróbuj dostrzec procesor przez przezroczyste plastikowe okienko z tyłu.
 
 ### Pamięć
 
-Mikrokontrolery zazwyczaj mają dwa rodzaje pamięci – pamięć programu i pamięć o dostępie swobodnym (RAM).
+Mikrokontrolery mają zazwyczaj dwa rodzaje pamięci: pamięć programu i pamięć o dostępie swobodnym (RAM).
 
-Pamięć programu jest nieulotna, co oznacza, że to, co zostało do niej zapisane, pozostaje, gdy urządzenie jest wyłączone. To właśnie w tej pamięci przechowywany jest Twój kod programu.
+Pamięć programu jest nieulotna, co oznacza, że zapisane w niej dane pozostają po odłączeniu zasilania urządzenia. To w niej przechowywany jest kod programu.
 
-RAM to pamięć używana przez program do działania, zawierająca zmienne przydzielone przez Twój program i dane zebrane z urządzeń peryferyjnych. RAM jest ulotna – gdy zasilanie zostanie odłączone,
-🎓 Pamięć programu przechowuje Twój kod i pozostaje nawet po odcięciu zasilania.
-🎓 RAM jest używana do uruchamiania programu i resetuje się, gdy nie ma zasilania
+RAM to pamięć używana przez program podczas działania; zawiera zmienne przydzielone przez program oraz dane zebrane z urządzeń peryferyjnych. RAM jest pamięcią ulotną — po odłączeniu zasilania jej zawartość zostaje utracona, co w praktyce powoduje zresetowanie programu.
 
-Podobnie jak w przypadku CPU, pamięć w mikrokontrolerze jest o rzędy wielkości mniejsza niż w komputerze PC lub Mac. Typowy komputer PC może mieć 8 gigabajtów (GB) RAM, czyli 8 000 000 000 bajtów, gdzie każdy bajt to wystarczająca ilość miejsca na przechowanie jednej litery lub liczby od 0 do 255. Mikrokontroler ma zazwyczaj tylko kilobajty (KB) RAM, gdzie kilobajt to 1 000 bajtów. Wspomniany wcześniej terminal Wio ma 192 KB RAM, czyli 192 000 bajtów - ponad 40 000 razy mniej niż przeciętny komputer PC!
+> 🎓 Pamięć programu przechowuje kod i zachowuje go po odłączeniu zasilania.
 
-Poniższy diagram pokazuje względną różnicę wielkości między 192 KB a 8 GB - mała kropka w środku reprezentuje 192 KB.
+> 🎓 RAM służy do uruchamiania programu i jest resetowana po odłączeniu zasilania.
 
-![Porównanie między 192 KB a 8 GB - ponad 40 000 razy większe](../../../../../translated_images/pl/ram-comparison.6beb73541b42ac6f.webp)
+Podobnie jak procesor, pamięć mikrokontrolera jest wielokrotnie mniejsza niż pamięć komputera PC lub Mac. Typowy komputer PC może mieć 8 gigabajtów (GB) pamięci RAM, czyli 8 000 000 000 bajtów. Każdy bajt wystarcza do przechowania jednej litery lub liczby z zakresu 0–255. Mikrokontroler może mieć zaledwie kilobajty (KB) pamięci RAM, przy czym kilobajt to 1000 bajtów. Wspomniany wcześniej Wio Terminal ma 192 KB pamięci RAM, czyli 192 000 bajtów — ponad 40 000 razy mniej niż przeciętny komputer PC!
 
-Pamięć na programy również jest mniejsza niż w komputerze PC. Typowy komputer PC może mieć dysk twardy o pojemności 500 GB na przechowywanie programów, podczas gdy mikrokontroler może mieć tylko kilobajty lub może kilka megabajtów (MB) pamięci (1 MB to 1 000 KB, czyli 1 000 000 bajtów). Terminal Wio ma 4 MB pamięci na programy.
+Poniższy diagram pokazuje różnicę w wielkości między 192 KB a 8 GB — mała kropka pośrodku przedstawia 192 KB.
 
-✅ Zrób małe badanie: Ile RAM i pamięci ma komputer, którego używasz do czytania tego tekstu? Jak to się ma do mikrokontrolera?
+![Porównanie 192 KB i 8 GB — ponad 40 000 razy większe](../../../../../translated_images/pl/ram-comparison.6beb73541b42ac6f.webp)
+
+Pamięć na programy jest również mniejsza niż w komputerze PC. Typowy komputer PC może mieć dysk twardy o pojemności 500 GB na programy, podczas gdy mikrokontroler może mieć zaledwie kilobajty lub kilka megabajtów (MB) pamięci (1 MB to 1000 KB, czyli 1 000 000 bajtów). Wio Terminal ma 4 MB pamięci na programy.
+
+✅ Zrób krótkie rozeznanie: Ile pamięci RAM i miejsca na dane ma komputer, na którym czytasz ten tekst? Jak wypada to w porównaniu z mikrokontrolerem?
 
 ### Wejście/Wyjście
 
-Mikrokontrolery potrzebują połączeń wejścia i wyjścia (I/O), aby odczytywać dane z czujników i wysyłać sygnały sterujące do siłowników. Zazwyczaj zawierają one kilka uniwersalnych pinów wejścia/wyjścia (GPIO). Piny te można skonfigurować w oprogramowaniu jako wejście (czyli odbierają sygnał) lub wyjście (wysyłają sygnał).
+Mikrokontrolery potrzebują połączeń wejścia i wyjścia (I/O) do odczytywania danych z czujników i wysyłania sygnałów sterujących do elementów wykonawczych. Zazwyczaj mają kilka uniwersalnych pinów wejścia/wyjścia (GPIO) . Piny te można skonfigurować programowo jako wejściowe (czyli odbierające sygnał)lub wyjściowe (wysyłające sygnał).
 
-🧠⬅️ Piny wejściowe służą do odczytu wartości z czujników
+🧠⬅️ Piny wejściowe służą do odczytywania wartości z czujników
 
-🧠➡️ Piny wyjściowe wysyłają instrukcje do siłowników
+🧠➡️ Piny wyjściowe wysyłają instrukcje do elementów wykonawczych
 
 ✅ Dowiesz się więcej na ten temat w kolejnej lekcji.
 
 #### Zadanie
 
-Zbadaj terminal Wio.
+Poznaj Wio Terminal.
 
-Jeśli używasz terminala Wio w tych lekcjach, znajdź piny GPIO. Znajdź sekcję *Pinout diagram* na [stronie produktu terminala Wio](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), aby dowiedzieć się, które piny są które. Terminal Wio jest dostarczany z naklejką, którą można zamontować z tyłu z numerami pinów, więc dodaj ją teraz, jeśli jeszcze tego nie zrobiłeś.
+Jeśli korzystasz z Wio Terminal podczas tych lekcji, znajdź piny GPIO. Odszukaj sekcję *Schemat pinów* na stronie produktu [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) , aby dowiedzieć się, które piny są którymi. Do Wio Terminala dołączono naklejkę z numerami pinów, którą można umieścić z tyłu urządzenia. Przyklej ją teraz, jeśli jeszcze tego nie zrobiłeś.
 
 ### Rozmiar fizyczny
 
-Mikrokontrolery są zazwyczaj małe, a najmniejszy, [Freescale Kinetis KL03 MCU, jest wystarczająco mały, aby zmieścić się w wgłębieniu piłki golfowej](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Sam procesor w komputerze PC może mieć wymiary 40 mm x 40 mm, nie licząc radiatorów i wentylatorów potrzebnych do zapewnienia, że procesor może działać dłużej niż kilka sekund bez przegrzania, co jest znacznie większe niż kompletny mikrokontroler. Zestaw deweloperski terminala Wio z mikrokontrolerem, obudową, ekranem i szeregiem połączeń i komponentów nie jest dużo większy niż sam procesor Intel i9, a znacznie mniejszy niż procesor z radiatorem i wentylatorem!
+Mikrokontrolery są zazwyczaj niewielkie. Najmniejszy z nich, [Freescale Kinetis KL03 MCU, jest na tyle mały, że mieści się w wgłębieniu piłki golfowej](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Sam procesor w komputerze PC może mieć wymiary 40 mm × 40 mm, nie licząc radiatorów i wentylatorów niezbędnych, by procesor mógł pracować dłużej niż kilka sekund bez przegrzania — jest więc znacznie większy od całego mikrokontrolera. Zestaw deweloperski Wio Terminal z mikrokontrolerem, obudową, ekranem oraz różnymi złączami i podzespołami jest niewiele większy niż sam procesor Intel i9 i znacznie mniejszy niż procesor z radiatorem i wentylatorem!
 
-| Urządzenie                      | Rozmiar               |
+| Urządzenie                          | Rozmiar                  |
 | ------------------------------- | --------------------- |
-| Freescale Kinetis KL03          | 1,6 mm x 2 mm x 1 mm  |
-| Terminal Wio                    | 72 mm x 57 mm x 12 mm |
-| Intel i9 CPU, radiator i wentylator | 136 mm x 145 mm x 103 mm |
+| Freescale Kinetis KL03          | 1,6 mm × 2 mm × 1 mm     |
+| Wio Terminal                    | 72 mm × 57 mm × 12 mm    |
+| Procesor Intel i9, radiator i wentylator | 136 mm × 145 mm × 103 mm |
 
-### Frameworki i systemy operacyjne
+### Platformy i systemy operacyjne
 
-Ze względu na niską prędkość i rozmiar pamięci, mikrokontrolery nie uruchamiają systemu operacyjnego (OS) w sensie znanym z komputerów stacjonarnych. System operacyjny, który sprawia, że Twój komputer działa (Windows, Linux lub macOS), potrzebuje dużo pamięci i mocy obliczeniowej do wykonywania zadań, które są całkowicie zbędne dla mikrokontrolera. Pamiętaj, że mikrokontrolery są zazwyczaj programowane do wykonywania jednego lub kilku bardzo specyficznych zadań, w przeciwieństwie do komputerów ogólnego przeznaczenia, takich jak PC czy Mac, które muszą obsługiwać interfejs użytkownika, odtwarzać muzykę lub filmy, zapewniać narzędzia do pisania dokumentów lub kodu, grać w gry czy przeglądać Internet.
+Ze względu na niską szybkość i niewielką ilość pamięci mikrokontrolery nie uruchamiają systemu operacyjnego (OS) w rozumieniu znanym z komputerów stacjonarnych. System operacyjny, który sprawia, że komputer działa (Windows, Linux lub macOS) wymaga dużo pamięci i mocy obliczeniowej, aby wykonywać zadania, które są zupełnie niepotrzebne mikrokontrolerowi. Pamiętaj, że mikrokontrolery są zwykle programowane do wykonywania jednego lub kilku bardzo konkretnych zadań. Inaczej niż komputer ogólnego przeznaczenia, taki jak PC lub Mac, nie muszą obsługiwać interfejsu użytkownika, odtwarzać muzyki ani filmów, udostępniać narzędzi do pisania dokumentów lub kodu, uruchamiać gier ani przeglądać Internetu.
 
-Aby zaprogramować mikrokontroler bez systemu operacyjnego, potrzebujesz narzędzi umożliwiających budowanie kodu w sposób, który mikrokontroler może uruchomić, korzystając z API umożliwiających komunikację z peryferiami. Każdy mikrokontroler jest inny, więc producenci zazwyczaj wspierają standardowe frameworki, które pozwalają na stosowanie standardowego "przepisu" do budowania kodu i uruchamiania go na dowolnym mikrokontrolerze obsługującym ten framework.
+Aby zaprogramować mikrokontroler bez systemu operacyjnego, potrzebujesz narzędzi, które pozwolą zbudować kod w taki sposób, aby mikrokontroler mógł go uruchomić, korzystając z interfejsów API komunikujących się z urządzeniami peryferyjnymi. Każdy mikrokontroler jest inny, dlatego producenci zazwyczaj wspierają standardowe platformy, dzięki którym można korzystać ze standardowego „przepisu” na budowanie kodu i uruchamiać go na dowolnym mikrokontrolerze obsługującym daną platformę.
 
-Możesz programować mikrokontrolery używając systemu operacyjnego - często nazywanego systemem operacyjnym czasu rzeczywistego (RTOS), ponieważ są one zaprojektowane do obsługi przesyłania danych do i z peryferiów w czasie rzeczywistym. Te systemy operacyjne są bardzo lekkie i oferują funkcje takie jak:
+Mikrokontrolery można programować z użyciem systemu operacyjnego — często nazywanego systemem operacyjnym czasu rzeczywistego (RTOS), ponieważ takie systemy zaprojektowano do obsługi przesyłania danych do urządzeń peryferyjnych i z nich w czasie rzeczywistym. Są one bardzo lekkie i oferują takie funkcje jak:
 
-* Wielowątkowość, pozwalająca na uruchamianie więcej niż jednego bloku kodu jednocześnie, albo na wielu rdzeniach, albo na jednym rdzeniu na zmianę
-* Sieciowanie, umożliwiające bezpieczną komunikację przez Internet
-* Komponenty graficznego interfejsu użytkownika (GUI) do budowy interfejsów na urządzeniach z ekranami.
+* Wielowątkowość, która pozwala uruchamiać więcej niż jeden blok kodu jednocześnie — na wielu rdzeniach lub na jednym rdzeniu, naprzemiennie
+* Obsługa sieci umożliwiająca bezpieczną komunikację przez Internet
+* Graficzny interfejs użytkownika (GUI) elementy do tworzenia interfejsów użytkownika (UI) na urządzeniach wyposażonych w ekrany.
 
-✅ Przeczytaj o różnych RTOS-ach: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
+✅ Zapoznaj się z różnymi systemami RTOS: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
 
 #### Arduino
 
 ![Logo Arduino](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc) jest prawdopodobnie najpopularniejszym frameworkiem dla mikrokontrolerów, szczególnie wśród studentów, hobbystów i twórców. Arduino to otwartoźródłowa platforma elektroniczna łącząca oprogramowanie i sprzęt. Możesz kupić kompatybilne płytki Arduino od samego Arduino lub od innych producentów, a następnie kodować za pomocą frameworka Arduino.
+[Arduino](https://www.arduino.cc) to prawdopodobnie najpopularniejsza platforma dla mikrokontrolerów, szczególnie wśród uczniów, hobbystów i twórców. Arduino to otwarta platforma elektroniczna łącząca oprogramowanie i sprzęt. Możesz kupić płytki zgodne z Arduino od samej firmy Arduino lub innych producentów, a następnie programować je z użyciem platformy Arduino.
 
-Płytki Arduino są programowane w językach C lub C++. Użycie C/C++ pozwala na kompilację kodu do bardzo małych rozmiarów i szybkie działanie, co jest konieczne na urządzeniach o ograniczonych zasobach, takich jak mikrokontrolery. Rdzeń aplikacji Arduino nazywany jest szkicem i jest to kod C/C++ z 2 funkcjami - `setup` i `loop`. Gdy płytka się uruchamia, kod frameworka Arduino uruchamia funkcję `setup` raz, a następnie uruchamia funkcję `loop` w kółko, aż do wyłączenia zasilania.
+Programy na płytki Arduino pisze się w języku C lub C++. Użycie C/C++ pozwala kompilować kod do bardzo małych rozmiarów i szybko go uruchamiać, co jest potrzebne na urządzeniach o ograniczonych zasobach, takich jak mikrokontrolery. Główna część aplikacji Arduino nazywana jest szkicem i jest kodem w języku C/C++ z 2 funkcjami — `setup` i `loop`. Po uruchomieniu płytki kod platformy Arduino wykona najpierw funkcję `setup` jeden raz, a następnie będzie uruchamiać funkcję `loop` wielokrotnie, bez przerwy, aż do odłączenia zasilania.
 
-Kod inicjalizacyjny umieściłbyś w funkcji `setup`, na przykład łączenie z WiFi i usługami w chmurze lub inicjalizację pinów wejścia/wyjścia. Kod w pętli zawierałby przetwarzanie, na przykład odczyt z czujnika i wysyłanie wartości do chmury. Zazwyczaj dodaje się opóźnienie w każdej pętli, na przykład jeśli chcesz, aby dane z czujnika były wysyłane co 10 sekund, dodajesz opóźnienie 10 sekund na końcu pętli, aby mikrokontroler mógł przejść w stan uśpienia, oszczędzając energię, a następnie uruchomić pętlę ponownie po 10 sekundach.
+Kod konfiguracji umieszcza się w funkcji `setup` , na przykład kod łączący urządzenie z Wi-Fi i usługami chmurowymi lub inicjujący piny wejścia i wyjścia. W funkcji pętli umieszcza się kod przetwarzający dane, taki jak odczyt z czujnika i wysłanie wartości do chmury. Zwykle w każdej iteracji pętli dodaje się opóźnienie. Na przykład, jeśli dane z czujnika mają być wysyłane co 10 sekund, na końcu pętli można dodać 10-sekundowe opóźnienie, aby mikrokontroler mógł przejść w tryb uśpienia i oszczędzać energię, a następnie ponownie uruchomić pętlę po upływie 10 sekund.
 
-![Szkic Arduino uruchamiający najpierw setup, a następnie wielokrotnie loop](../../../../../translated_images/pl/arduino-sketch.79590cb837ff7a7c.webp)
+![Szkic Arduino najpierw wykonuje funkcję setup, a potem wielokrotnie funkcję loop](../../../../../translated_images/pl/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Ta architektura programu jest znana jako *pętla zdarzeń* lub *pętla komunikatów*. Wiele aplikacji korzysta z niej w tle i jest to standard dla większości aplikacji desktopowych działających na systemach operacyjnych takich jak Windows, macOS czy Linux. Możesz przeczytać więcej w tym [artykule o pętli zdarzeń](https://wikipedia.org/wiki/Event_loop).
+✅ Taka architektura programu nazywana jest *pętlą zdarzeń* lub *pętlą komunikatów*. Wiele aplikacji korzysta z niej wewnętrznie; jest to standard w większości aplikacji komputerowych działających w systemach takich jak Windows, macOS lub Linux. Pętla `loop` nasłuchuje komunikatów z elementów interfejsu użytkownika, takich jak przyciski, lub urządzeń, takich jak klawiatura, i reaguje na nie. Więcej informacji znajdziesz w tym [artykule o pętli zdarzeń](https://wikipedia.org/wiki/Event_loop).
 
-Arduino dostarcza standardowe biblioteki do interakcji z mikrokontrolerami i pinami I/O, z różnymi implementacjami pod spodem, aby działały na różnych mikrokontrolerach. Na przykład funkcja [`delay`](https://www.arduino.cc/reference/en/language/functions/time/delay/) wstrzymuje program na określony czas, a funkcja [`digitalRead`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) odczytuje wartość `HIGH` lub `LOW` z danego pinu, niezależnie od tego, na której płytce kod jest uruchamiany. Te standardowe biblioteki oznaczają, że kod Arduino napisany dla jednej płytki może być skompilowany dla dowolnej innej płytki Arduino i będzie działał, zakładając, że piny są takie same i płytki obsługują te same funkcje.
+Arduino udostępnia standardowe biblioteki do obsługi mikrokontrolerów i pinów wejścia/wyjścia, które pod spodem mają różne implementacje, pozwalające uruchamiać je na różnych mikrokontrolerach. Na przykład funkcja [`delay` funkcja](https://www.arduino.cc/reference/en/language/functions/time/delay/) wstrzyma program na określony czas, a [`digitalRead` funkcja](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) odczyta wartość `HIGH` lub `LOW` z podanego pinu, niezależnie od tego, na jakiej płytce uruchomiony jest kod. Dzięki tym standardowym bibliotekom kod Arduino napisany dla jednej płytki można ponownie skompilować dla dowolnej innej płytki Arduino i uruchomić, o ile piny są takie same, a płytki obsługują te same funkcje.
 
-Istnieje duży ekosystem bibliotek Arduino od firm trzecich, które pozwalają na dodanie dodatkowych funkcji do projektów Arduino, takich jak używanie czujników i siłowników lub łączenie się z usługami IoT w chmurze.
+Dostępny jest rozbudowany ekosystem bibliotek Arduino innych producentów, które pozwalają dodawać do projektów Arduino nowe funkcje, na przykład obsługę czujników i elementów wykonawczych lub łączenie się z usługami chmurowymi IoT.
 
 ##### Zadanie
 
-Zbadaj terminal Wio.
+Poznaj Wio Terminal.
 
-Jeśli używasz terminala Wio w tych lekcjach, przeczytaj ponownie kod, który napisałeś w poprzedniej lekcji. Znajdź funkcje `setup` i `loop`. Monitoruj wyjście szeregowe, aby zobaczyć, że funkcja `loop` jest wywoływana wielokrotnie. Spróbuj dodać kod do funkcji `setup`, aby zapisać coś na porcie szeregowym i zaobserwuj, że ten kod jest wywoływany tylko raz przy każdym ponownym uruchomieniu. Spróbuj ponownie uruchomić urządzenie za pomocą przełącznika zasilania z boku, aby pokazać, że funkcja ta jest wywoływana za każdym razem, gdy urządzenie się restartuje.
+Jeśli korzystasz z Wio Terminal podczas tych lekcji, ponownie przejrzyj kod napisany w poprzedniej lekcji. Znajdź funkcję `setup` i `loop` . Obserwuj na wyjściu szeregowym, jak funkcja loop jest wielokrotnie wywoływana. Spróbuj dodać kod do funkcji `setup` , który zapisuje dane do portu szeregowego, i sprawdź, czy ten kod jest wywoływany tylko raz po każdym ponownym uruchomieniu. Uruchom ponownie urządzenie przełącznikiem zasilania z boku, aby sprawdzić, że funkcja jest wywoływana przy każdym ponownym uruchomieniu urządzenia.
 
-## Głębsze spojrzenie na komputery jednopłytkowe
+## Bliższe spojrzenie na komputery jednopłytkowe
 
-W poprzedniej lekcji wprowadziliśmy komputery jednopłytkowe. Teraz przyjrzyjmy się im bliżej.
+W poprzedniej lekcji przedstawiliśmy komputery jednopłytkowe. Przyjrzyjmy się im teraz dokładniej.
 
 ### Raspberry Pi
 
 ![Logo Raspberry Pi](../../../../../translated_images/pl/raspberry-pi-logo.4efaa16605cee054.webp)
 
-[Raspberry Pi Foundation](https://www.raspberrypi.org) to organizacja charytatywna z Wielkiej Brytanii założona w 2009 roku w celu promowania nauki informatyki, szczególnie na poziomie szkolnym. W ramach tej misji opracowali komputer jednopłytkowy, nazwany Raspberry Pi. Raspberry Pi są obecnie dostępne w 3 wariantach - pełnowymiarowym, mniejszym Pi Zero oraz module obliczeniowym, który można wbudować w końcowe urządzenie IoT.
+Fundacja [Raspberry Pi](https://www.raspberrypi.org) to brytyjska organizacja charytatywna założona w 2009 roku w celu promowania informatyki, szczególnie na poziomie szkolnym. W ramach tej misji opracowała komputer jednopłytkowy o nazwie Raspberry Pi. Obecnie dostępne są 3 warianty Raspberry Pi: pełnowymiarowy, mniejszy Pi Zero oraz moduł obliczeniowy, który można wbudować w gotowe urządzenie IoT.
 
 ![Raspberry Pi 4](../../../../../translated_images/pl/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Najnowsza wersja pełnowymiarowego Raspberry Pi to Raspberry Pi 4B. Ma czterordzeniowy procesor (4 rdzenie) o taktowaniu 1,5 GHz, 2, 4 lub 8 GB RAM, gigabitowy Ethernet, WiFi, 2 porty HDMI obsługujące ekrany 4k, port wyjścia audio i wideo kompozytowego, porty USB (2 USB 2.0, 2 USB 3.0), 40 pinów GPIO, złącze kamery dla modułu kamery Raspberry Pi oraz gniazdo na kartę SD. Wszystko to na płytce o wymiarach 88 mm x 58 mm x 19,5 mm, zasilanej przez zasilacz USB-C o mocy 3A. Ceny zaczynają się od 35 USD, co jest znacznie tańsze niż PC czy Mac.
+Najnowsza wersja pełnowymiarowego Raspberry Pi to Raspberry Pi 4B. Ma czterordzeniowy (4-rdzeniowy) procesor pracujący z częstotliwością 1,5 GHz, 2, 4 lub 8 GB pamięci RAM, gigabitowy Ethernet, Wi-Fi, 2 porty HDMI obsługujące ekrany 4K, port wyjścia audio i kompozytowego wideo, porty USB (2 × USB 2.0, 2 × USB 3.0), 40 pinów GPIO, złącze do modułu kamery Raspberry Pi i gniazdo karty SD. Wszystko to znajduje się na płytce o wymiarach 88 mm × 58 mm × 19,5 mm, zasilanej przez zasilacz USB-C 3 A. Ceny zaczynają się od$35, czyli znacznie mniej niż w przypadku komputera PC lub Mac.
 
-> 💁 Jest także Pi400, komputer typu all-in-one z Pi4 wbudowanym w klawiaturę.
+> 💁 Dostępny jest również komputer Pi400 typu all-in-one z Pi4 wbudowanym w klawiaturę.
 
 ![Raspberry Pi Zero](../../../../../translated_images/pl/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Pi Zero jest znacznie mniejszy i mniej wydajny. Ma jednordzeniowy procesor 1 GHz, 512 MB RAM, WiFi (w modelu Zero W), pojedynczy port HDMI, port micro-USB, 40 pinów GPIO, złącze kamery dla modułu kamery Raspberry Pi oraz gniazdo na kartę SD. Ma wymiary 65 mm x 30 mm x 5 mm i zużywa bardzo mało energii. Pi Zero kosztuje 5 USD, a wersja W z WiFi - 10 USD.
+Pi Zero jest znacznie mniejszy i zużywa mniej energii. Ma jednordzeniowy procesor 1 GHz, 512 MB pamięci RAM, Wi-Fi (w modelu Zero W), pojedynczy port HDMI, port micro-USB, 40 pinów GPIO, złącze do modułu kamery Raspberry Pi i gniazdo karty SD. Ma wymiary 65 mm × 30 mm × 5 mm i zużywa bardzo mało energii. Model Zero kosztuje$5, a wersja W z Wi-Fi kosztuje$10.
 
-> 🎓 Procesory w obu tych urządzeniach to procesory ARM, w przeciwieństwie do procesorów Intel/AMD x86 lub x64, które znajdziesz w większości komputerów PC i Mac. Są one podobne do procesorów, które znajdziesz w niektórych mikrokontrolerach, a także w prawie wszystkich telefonach komórkowych, Microsoft Surface X i nowych komputerach Mac z Apple Silicon.
+> 🎓 Procesory w obu tych urządzeniach są procesorami ARM, w przeciwieństwie do procesorów Intel/AMD x86 lub x64 stosowanych w większości komputerów PC i Mac. Są podobne do procesorów używanych w niektórych mikrokontrolerach, a także w niemal wszystkich telefonach komórkowych, urządzeniu Microsoft Surface X i nowych komputerach Apple Mac opartych na układach Apple Silicon.
 
-Wszystkie warianty Raspberry Pi działają na wersji systemu Debian Linux o nazwie Raspberry Pi OS. Jest on dostępny w wersji lite bez pulpitu, idealnej do projektów "headless", gdzie nie potrzebujesz ekranu, lub w pełnej wersji z pełnym środowiskiem graficznym, przeglądarką internetową, aplikacjami biurowymi, narzędziami do kodowania i grami. Ponieważ system operacyjny jest wersją Debiana, możesz zainstalować dowolną aplikację lub narzędzie, które działa na Debianie i jest zbudowane dla procesora ARM w Pi.
+We wszystkich wariantach Raspberry Pi działa system Raspberry Pi OS, będący odmianą Debiana Linux. Dostępna jest wersja Lite bez pulpitu, idealna do projektów bez monitora, oraz pełna wersja ze środowiskiem graficznym, przeglądarką internetową, aplikacjami biurowymi, narzędziami programistycznymi i grami. Ponieważ system jest odmianą Debiana Linux, można zainstalować w nim dowolną aplikację lub narzędzie działające na Debianie i przeznaczone dla procesora ARM znajdującego się w Pi.
 
 #### Zadanie
 
-Zbadaj Raspberry Pi.
+Poznaj Raspberry Pi.
 
-Jeśli używasz Raspberry Pi w tych lekcjach, przeczytaj o różnych komponentach sprzętowych na płytce.
+Jeśli korzystasz z Raspberry Pi podczas tych lekcji, zapoznaj się z różnymi podzespołami znajdującymi się na płytce.
 
-* Możesz znaleźć szczegóły dotyczące procesorów używanych w [dokumentacji sprzętowej Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Przeczytaj o procesorze używanym w Twoim Pi.
-* Zlokalizuj piny GPIO. Przeczytaj więcej o nich w [dokumentacji GPIO Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Skorzystaj z [przewodnika po użyciu pinów GPIO](https://www.raspberrypi.org/documentation/usage/gpio/README.md), aby zidentyfikować różne piny na Twoim Pi.
+* Informacje o zastosowanych procesorach znajdziesz na [stronie dokumentacji sprzętu Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Zapoznaj się z procesorem zastosowanym w używanym przez Ciebie Pi.
+* Znajdź piny GPIO. Więcej informacji o nich znajdziesz w [dokumentacji GPIO Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Skorzystaj z [przewodnika po pinach GPIO](https://www.raspberrypi.org/documentation/usage/gpio/README.md) , aby zidentyfikować poszczególne piny w swoim Pi.
 
 ### Programowanie komputerów jednopłytkowych
 
-Komputery jednopłytkowe to pełne komputery, działające na pełnym systemie operacyjnym. Oznacza to, że istnieje szeroka gama języków programowania, frameworków i narzędzi, których możesz używać do ich kodowania, w przeciwieństwie do mikrokontrolerów, które polegają na wsparciu dla płytki w frameworkach takich jak Arduino. Większość języków programowania ma biblioteki umożliwiające dostęp do pinów GPIO w celu wysyłania i odbierania danych z czujników i siłowników.
+Komputery jednopłytkowe to pełnoprawne komputery z pełnym systemem operacyjnym. Oznacza to, że można programować je za pomocą szerokiego wyboru języków programowania, platform i narzędzi — inaczej niż mikrokontrolery, które zależą od obsługi danej płytki przez platformy takie jak Arduino. Większość języków programowania ma biblioteki umożliwiające dostęp do pinów GPIO w celu wysyłania i odbierania danych z czujników i elementów wykonawczych.
 
-✅ Jakie języki programowania znasz? Czy są one obsługiwane na Linuksie?
+✅ Jakie języki programowania znasz? Czy są obsługiwane w systemie Linux?
 
-Najczęściej używanym językiem programowania do budowy aplikacji IoT na Raspberry Pi jest Python. Istnieje ogromny ekosystem sprzętu zaprojektowanego dla Pi, a prawie wszystkie z nich zawierają odpowiedni kod potrzebny do ich użycia jako bibliotek Pythona. Niektóre z tych ekosystemów opierają się na "czapkach" - tak nazwanych, ponieważ nakładają się na Pi jak czapka i łączą się z dużym gniazdem do 40 pinów GPIO. Te czapki zapewniają dodatkowe możliwości, takie jak ekrany, czujniki, zdalnie sterowane samochody lub adaptery umożliwiające podłączenie czujników za pomocą standaryzowanych kabli.
-### Wykorzystanie komputerów jednopłytkowych w profesjonalnych wdrożeniach IoT
+Najpopularniejszym językiem programowania aplikacji IoT na Raspberry Pi jest Python. Istnieje ogromny ekosystem sprzętu zaprojektowanego dla Pi i niemal wszystkie jego elementy zawierają odpowiedni kod potrzebny do ich obsługi w postaci bibliotek Pythona. Część tego ekosystemu opiera się na tak zwanych „kapeluszach” (ang. hats) — nazywanych tak, ponieważ umieszcza się je na Pi jak kapelusz, a z płytką łączą się za pomocą dużego złącza do 40 pinów GPIO. Rozszerzenia te zapewniają dodatkowe możliwości, takie jak ekrany, czujniki, zdalnie sterowane samochody lub adaptery umożliwiające podłączenie czujników za pomocą standardowych przewodów.
 
-Komputery jednopłytkowe są wykorzystywane w profesjonalnych wdrożeniach IoT, nie tylko jako zestawy deweloperskie. Mogą stanowić potężne narzędzie do sterowania sprzętem i wykonywania złożonych zadań, takich jak uruchamianie modeli uczenia maszynowego. Na przykład istnieje [moduł obliczeniowy Raspberry Pi 4](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/), który oferuje wszystkie możliwości Raspberry Pi 4, ale w bardziej kompaktowej i tańszej formie, bez większości portów, zaprojektowany do instalacji w niestandardowym sprzęcie.
+### Zastosowanie komputerów jednopłytkowych w profesjonalnych wdrożeniach IoT
+
+Komputery jednopłytkowe są używane we wdrożeniach profesjonalnych rozwiązań IoT, a nie tylko jako zestawy dla programistów. Mogą zapewniać zaawansowane możliwości sterowania sprzętem i wykonywania złożonych zadań, takich jak uruchamianie modeli uczenia maszynowego. Na przykład dostępny jest [moduł obliczeniowy Raspberry Pi 4](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) który zapewnia pełną moc Raspberry Pi 4, ale ma bardziej kompaktową i tańszą konstrukcję, pozbawioną większości portów, i jest przeznaczony do montażu w niestandardowym sprzęcie.
 
 ---
 
 ## 🚀 Wyzwanie
 
-Wyzwanie z ostatniej lekcji polegało na wymienieniu jak największej liczby urządzeń IoT, które znajdują się w Twoim domu, szkole lub miejscu pracy. Dla każdego urządzenia z tej listy zastanów się, czy są one oparte na mikrokontrolerach, komputerach jednopłytkowych, czy może na mieszance obu tych technologii.
+Wyzwanie z ostatniej lekcji polegało na wypisaniu jak największej liczby urządzeń IoT znajdujących się w domu, szkole lub miejscu pracy. Jak myślisz, czy każde z tych urządzeń jest zbudowane w oparciu o mikrokontroler lub komputer jednopłytkowy, a może o połączenie obu tych rozwiązań?
 
 ## Quiz po wykładzie
 
 [Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-* Przeczytaj [przewodnik wprowadzający do Arduino](https://www.arduino.cc/en/Guide/Introduction), aby lepiej zrozumieć platformę Arduino.
-* Zapoznaj się z [wprowadzeniem do Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), aby dowiedzieć się więcej o Raspberry Pi.
-* Dowiedz się więcej o niektórych koncepcjach i akronimach w artykule [What the FAQ are CPUs, MPUs, MCUs, and GPUs w Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
+* Przeczytaj [przewodnik Arduino dla początkujących](https://www.arduino.cc/en/Guide/Introduction) aby lepiej poznać platformę Arduino.
+* Przeczytaj [wprowadzenie do Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) aby dowiedzieć się więcej o Raspberry Pi.
+* Dowiedz się więcej o niektórych pojęciach i akronimach opisanych w artykule [Czym, u licha, są procesory CPU, MPU, MCU i GPU? w czasopiśmie Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Skorzystaj z tych przewodników oraz z kosztów pokazanych w linkach w [przewodniku sprzętowym](../../../hardware.md), aby zdecydować, jaką platformę sprzętową chcesz użyć, lub czy wolisz skorzystać z wirtualnego urządzenia.
+✅ Skorzystaj z tych przewodników oraz cen podanych po kliknięciu linków w [przewodniku po sprzęcie](../../../hardware.md) aby zdecydować, z której platformy sprzętowej chcesz skorzystać lub czy wolisz użyć urządzenia wirtualnego.
 
 ## Zadanie
 
-[Porównaj i skontrastuj mikrokontrolery oraz komputery jednopłytkowe](assignment.md)
+[Porównaj mikrokontrolery i komputery jednopłytkowe](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

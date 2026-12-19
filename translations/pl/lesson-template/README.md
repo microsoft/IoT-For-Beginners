@@ -1,20 +1,20 @@
-# [Temat Lekcji]
+# [Lesson Topic]
 
-![Osadź tutaj wideo](../../../lesson-template/video-url)
+![Osadź tu film](../../../lesson-template/video-url)
 
-## [Quiz przed wykładem](../../../lesson-template/quiz-url)
+## [Quiz przed lekcją](../../../lesson-template/quiz-url)
 
-[Opis tego, czego się nauczymy]
+[Describe what we will learn]
 
 ### Wprowadzenie
 
-Opis tego, co zostanie omówione
+Opisz, co zostanie omówione
 
 > Notatki
 
 ### Wymagania wstępne
 
-Jakie kroki powinny zostać wykonane przed tą lekcją?
+Jakie kroki należy wykonać przed tą lekcją?
 
 ### Przygotowanie
 
@@ -22,33 +22,37 @@ Kroki przygotowawcze do rozpoczęcia tej lekcji
 
 ---
 
-[Przejdź przez treść w blokach]
+[Step through content in blocks]
 
-## [Temat 1]
+## [Topic 1]
 
 ### Zadanie:
 
-Pracujcie razem, aby stopniowo ulepszać swoją bazę kodu i zbudować projekt z wykorzystaniem wspólnego kodu:
+Pracujcie razem, stopniowo ulepszając bazę kodu, aby zbudować projekt ze współdzielonym kodem:
 
 ```html
 code blocks
 ```
 
-✅ Sprawdzenie wiedzy - wykorzystaj ten moment, aby poszerzyć wiedzę uczniów, zadając otwarte pytania
+✅ Sprawdzenie wiedzy — wykorzystaj ten moment, aby poszerzyć wiedzę uczniów, zadając otwarte pytania
 
-## [Temat 2]
+## [Topic 2]
 
-## [Temat 3]
+## [Topic 3]
 
-🚀 Wyzwanie: Dodaj wyzwanie, nad którym uczniowie mogą wspólnie pracować w klasie, aby ulepszyć projekt
+🚀 Wyzwanie: Dodaj zadanie, nad którym uczniowie będą wspólnie pracować na zajęciach, aby ulepszyć projekt
 
-Opcjonalnie: dodaj zrzut ekranu interfejsu ukończonej lekcji, jeśli to odpowiednie
+Opcjonalnie: dodaj zrzut ekranu interfejsu ukończonej lekcji, jeśli to właściwe
 
-## [Quiz po wykładzie](../../../lesson-template/quiz-url)
+## [Quiz po lekcji](../../../lesson-template/quiz-url)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-**Termin oddania [MM/RR]**: [Nazwa zadania](assignment.md)
+**Termin oddania zadania [MM/YY]**: [Nazwa zadania](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

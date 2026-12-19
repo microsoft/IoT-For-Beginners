@@ -1,33 +1,33 @@
-# Konuşmayı Çevir - Wio Terminal
+# Konuşmayı çevir - Wio Terminal
 
-Bu dersin bu bölümünde, çevirmen hizmetini kullanarak metni çevirmek için kod yazacaksınız.
+Dersin bu bölümünde, çeviri hizmetini kullanarak metni çevirecek kodlar yazacaksınız.
 
-## Çevirmen hizmetini kullanarak metni sese dönüştürme
+## Çeviri hizmetini kullanarak metni konuşmaya dönüştürme
 
-Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmadan metne hizmeti tarafından oluşturulan metni ve konuşulan yanıtın metnini çevirmek için Çevirmen hizmetini kullanabilirsiniz. Bu hizmet, metni çevirmek için kullanabileceğiniz bir REST API'ye sahiptir, ancak kullanımı kolaylaştırmak için bu, işlevler uygulamanızda başka bir HTTP tetikleyici ile sarılacaktır.
+Konuşma hizmetinin REST API'si doğrudan çevirileri desteklemez. Bunun yerine, konuşmayı metne dönüştürme hizmetinin oluşturduğu metni ve konuşulan yanıtın metnini çevirmek için Translator hizmetini kullanabilirsiniz. Bu hizmette, metni çevirmek için kullanabileceğiniz bir REST API bulunur; ancak kullanımı kolaylaştırmak için bu API, işlev uygulamanızdaki başka bir HTTP tetikleyicisinin içine alınacaktır.
 
 ### Görev - metni çevirmek için sunucusuz bir işlev oluşturma
 
-1. VS Code'da `smart-timer-trigger` projenizi açın ve sanal ortamın etkinleştirildiğinden emin olarak terminali açın. Eğer etkin değilse, terminali kapatıp yeniden oluşturun.
+1. Şunu açın: `smart-timer-trigger` VS Code'daki projenizi açın ve sanal ortamın etkin olduğundan emin olarak terminali açın. Etkin değilse terminali kapatıp yeniden oluşturun.
 
-1. `local.settings.json` dosyasını açın ve çevirmen API anahtarı ve konumu için ayarları ekleyin:
+1. Şunu açın: `local.settings.json` dosyasını açın ve Translator API anahtarı ile konum ayarlarını ekleyin:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    `<key>` öğesini çevirmen hizmeti kaynağınızın API anahtarıyla değiştirin. `<location>` öğesini çevirmen hizmeti kaynağını oluşturduğunuz konumla değiştirin.
+    Şununla değiştirin: `<key>` Translator hizmeti kaynağınızın API anahtarıyla değiştirin. Şununla değiştirin: `<location>` Translator hizmeti kaynağını oluştururken kullandığınız konumla değiştirin.
 
-1. VS Code terminalinde işlevler uygulama projesinin kök klasöründen aşağıdaki komutu kullanarak bu uygulamaya `translate-text` adlı yeni bir HTTP tetikleyici ekleyin:
+1. Bu uygulamaya adlı yeni bir HTTP tetikleyicisi ekleyin: `translate-text` Bunun için, işlev uygulaması projesinin kök klasöründe VS Code terminalinden şu komutu çalıştırın:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Bu, `translate-text` adlı bir HTTP tetikleyici oluşturacaktır.
+    Bu işlem, adlı bir HTTP tetikleyicisi oluşturur: `translate-text`.
 
-1. `translate-text` klasöründeki `__init__.py` dosyasının içeriğini aşağıdakiyle değiştirin:
+1. Şunun içeriğini değiştirin: `__init__.py` dosyasını, şu klasördeki `translate-text` aşağıdakiyle değiştirin:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Bu kod, HTTP isteğinden metni ve dilleri çıkarır. Daha sonra, dilleri URL için parametreler ve çevrilecek metni gövde olarak geçirerek çevirmen REST API'sine bir istek yapar. Son olarak, çeviri döndürülür.
+    Bu kod, HTTP isteğinden metni ve dilleri çıkarır. Ardından dilleri URL parametreleri, çevrilecek metni ise gövde olarak göndererek Translator REST API'sine bir istek gönderir. Son olarak çeviri döndürülür.
 
-1. İşlev uygulamanızı yerel olarak çalıştırın. Daha sonra bunu, `text-to-timer` HTTP tetikleyicinizi test ettiğiniz şekilde curl gibi bir araç kullanarak çağırabilirsiniz. Çevrilecek metni ve dilleri JSON gövdesi olarak geçirdiğinizden emin olun:
+1. İşlev uygulamanızı yerel olarak çalıştırın. Ardından bunu, daha önce test ettiğiniz `text-to-timer` HTTP tetikleyicisiyle aynı şekilde curl gibi bir araç kullanarak çağırabilirsiniz. Çevrilecek metni ve dilleri JSON gövdesi olarak gönderdiğinizden emin olun:
 
     ```json
     {
@@ -80,53 +80,53 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
     }
     ```
 
-    Bu örnek, Fransızca'dan ABD İngilizcesine *Définir une minuterie de 30 secondes* metnini çevirir. *Set a 30-second timer* olarak dönecektir.
+    Bu örnek, şu ifadeyi çevirir: *Définir une minuterie de 30 secondes* Fransızcadan ABD İngilizcesine. Şu sonucu döndürür: *Set a 30-second timer*.
 
-> 💁 Bu kodu [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şurada bulabilirsiniz: [kod/işlevler](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) klasöründe.
 
-### Görev - metni çevirmek için çevirmen işlevini kullanma
+### Görev - metni çevirmek için Translator işlevini kullanma
 
-1. `smart-timer` projesini VS Code'da açın, eğer zaten açık değilse.
+1. Şunu açın: `smart-timer` henüz açık değilse VS Code'daki projeyi açın.
 
-1. Akıllı zamanlayıcınızda 2 dil ayarlanmış olacak - LUIS'i eğitmek için kullanılan sunucunun dili (aynı dil, kullanıcıya konuşulacak mesajları oluşturmak için de kullanılır) ve kullanıcının konuştuğu dil. `config.h` başlık dosyasındaki `LANGUAGE` sabitini, kullanıcı tarafından konuşulacak dil olacak şekilde güncelleyin ve LUIS'i eğitmek için kullanılan dil için `SERVER_LANGUAGE` adlı yeni bir sabit ekleyin:
+1. Akıllı zamanlayıcınızda 2 dil ayarlanmış olacak: LUIS'i eğitmek için kullanılan sunucunun dili (aynı dil, kullanıcıya söylenecek iletileri oluşturmak için de kullanılır), ve kullanıcı tarafından konuşulan dil. Şunu güncelleyin: `LANGUAGE` sabitini, `config.h` başlık dosyasında kullanıcı tarafından konuşulacak dil olacak şekilde ayarlayın ve LUIS'i eğitmek için kullanılan dil için adlı yeni bir sabit ekleyin: `SERVER_LANGUAGE` Şununla değiştirin:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    `<user language>` öğesini konuşacağınız dil için yerel adla değiştirin, örneğin Fransızca için `fr-FR` veya Kantonca için `zn-HK`.
+    Şununla değiştirin: `<user language>` konuşacağınız dilin yerel ayar adıyla; örneğin `fr-FR` Fransızca için veya `zn-HK` Kantonca için.
 
-    `<server language>` öğesini LUIS'i eğitmek için kullanılan dilin yerel adıyla değiştirin.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Desteklenen dillerin ve yerel adlarının bir listesini [Microsoft belgelerinde Dil ve ses desteği dokümantasyonunda](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) bulabilirsiniz.
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Birden fazla dil konuşmuyorsanız, tercih ettiğiniz dilden seçtiğiniz bir dile çevirmek için [Bing Translate](https://www.bing.com/translator) veya [Google Translate](https://translate.google.com) gibi bir hizmeti kullanabilirsiniz. Bu hizmetler daha sonra çevrilen metnin sesini çalabilir.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Örneğin, LUIS'i İngilizce olarak eğitirseniz, ancak kullanıcı dili olarak Fransızca kullanmak isterseniz, Bing Translate kullanarak "set a 2 minute and 27 second timer" gibi cümleleri İngilizceden Fransızcaya çevirebilirsiniz, ardından çeviriyi mikrofonunuza konuşmak için **Listen translation** düğmesini kullanabilirsiniz.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing Translate'deki dinleme çevirisi düğmesi](../../../../../translated_images/tr/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/tr/bing-translate.348aa796d6efe2a9.webp)
 
-1. `SPEECH_LOCATION` altına çevirmen API anahtarı ve konumunu ekleyin:
+1. Translator API anahtarını ve konumunu şunun altına ekleyin: `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    `<KEY>` öğesini çevirmen hizmeti kaynağınızın API anahtarıyla değiştirin. `<LOCATION>` öğesini çevirmen hizmeti kaynağını oluşturduğunuz konumla değiştirin.
+    Şununla değiştirin: `<KEY>` Translator hizmeti kaynağınızın API anahtarıyla değiştirin. Şununla değiştirin: `<LOCATION>` Translator hizmeti kaynağını oluştururken kullandığınız konumla değiştirin.
 
-1. `VOICE_URL` altına çevirmen tetikleyici URL'sini ekleyin:
+1. Translator tetikleyicisinin URL'sini şunun altına ekleyin: `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>` öğesini işlev uygulamanızdaki `translate-text` HTTP tetikleyicisinin URL'siyle değiştirin. Bu, `TEXT_TO_TIMER_FUNCTION_URL` için değerle aynı olacak, ancak işlev adı `text-to-timer` yerine `translate-text` olacaktır.
+    Şununla değiştirin: `<URL>` şunun URL'siyle: `translate-text` işlev uygulamanızdaki HTTP tetikleyicisi. Bu, `TEXT_TO_TIMER_FUNCTION_URL`değerinin aynısı olacaktır; ancak işlev adı `translate-text` yerine `text-to-timer`.
 
-1. `src` klasörüne `text_translator.h` adlı yeni bir dosya ekleyin.
+1. klasörüne yeni bir dosya ekleyin: `src` adıyla `text_translator.h`.
 
-1. Bu yeni `text_translator.h` başlık dosyası, metni çevirmek için bir sınıf içerecek. Bu sınıfı bildirmek için aşağıdakileri bu dosyaya ekleyin:
+1. Bu yeni `text_translator.h` başlık dosyası, metni çevirecek bir sınıf içerecek. Bu sınıfı bildirmek için dosyaya şunları ekleyin:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
     TextTranslator textTranslator;
     ```
 
-    Bu, `TextTranslator` sınıfını ve bu sınıfın bir örneğini bildirir. Sınıfın WiFi istemcisi için tek bir alanı vardır.
+    Bu, `TextTranslator` sınıfını ve bu sınıfın bir örneğini bildirir. Sınıfta WiFi istemcisi için tek bir alan bulunur.
 
-1. Bu sınıfın `public` bölümüne, metni çevirmek için bir yöntem ekleyin:
+1. Bu sınıfın `public` bölümüne metni çevirmek için bir yöntem ekleyin:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
     }
     ```
 
-    Bu yöntem, çevrilecek dili ve çevrilecek dili alır. Konuşmayı işlerken, konuşma kullanıcı dilinden LUIS sunucu diline çevrilecek ve yanıt verirken LUIS sunucu dilinden kullanıcı diline çevrilecektir.
+    Bu yöntem, çevirinin yapılacağı kaynak dili ve hedef dili alır. Konuşma işlenirken konuşma, kullanıcı dilinden LUIS sunucusunun diline çevrilir; yanıtlar verilirken ise LUIS sunucusunun dilinden kullanıcıların diline çevrilir.
 
-1. Bu yöntemde, çevrilecek metni ve dilleri içeren bir JSON gövdesi oluşturmak için kod ekleyin:
+1. Bu yöntemde, çevrilecek metni ve dilleri içeren bir JSON gövdesi oluşturacak kodu ekleyin:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
     Serial.print(to_language);
     ```
 
-1. Bunun altına, gövdeyi sunucusuz işlev uygulamasına göndermek için aşağıdaki kodu ekleyin:
+1. Bunun altına, gövdeyi sunucusuz işlev uygulamasına göndermek için şu kodu ekleyin:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Ardından, yanıtı almak için kod ekleyin:
+1. Ardından yanıtı almak için kod ekleyin:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
     }
     ```
 
-1. Son olarak, bağlantıyı kapatmak ve çevrilen metni döndürmek için kod ekleyin:
+1. Son olarak bağlantıyı kapatıp çevrilmiş metni döndürmek için kod ekleyin:
 
     ```cpp
     httpClient.end();
@@ -216,32 +216,32 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
 
 ### Görev - tanınan konuşmayı ve yanıtları çevirme
 
-1. `main.cpp` dosyasını açın.
+1. Şunu açın: `main.cpp` dosyasını açın.
 
-1. Dosyanın üst kısmına `TextTranslator` sınıfı başlık dosyası için bir include yönergesi ekleyin:
+1. Dosyanın en üstüne, şunun için bir include yönergesi ekleyin: `TextTranslator` sınıfının başlık dosyası:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Bir zamanlayıcı ayarlandığında veya süresi dolduğunda söylenen metin çevrilmelidir. Bunu yapmak için, `say` işlevinin ilk satırı olarak aşağıdakileri ekleyin:
+1. Zamanlayıcı ayarlandığında veya süresi dolduğunda söylenen metnin çevrilmesi gerekir. Bunu yapmak için, şunun ilk satırı olarak aşağıdakini ekleyin: `say` işlevi:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Bu, metni kullanıcı diline çevirecektir.
+    Bu, metni kullanıcıların diline çevirir.
 
-1. `processAudio` işlevinde, metin, `String text = speechToText.convertSpeechToText();` çağrısıyla yakalanan seslerden alınır. Bu çağrıdan sonra metni çevirin:
+1. Şurada `processAudio` işlevinde, yakalanan sesin metni şu çağrıyla alınır: `String text = speechToText.convertSpeechToText();` Bu çağrıdan sonra metni çevirin:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Bu, metni kullanıcı dilinden sunucuda kullanılan dile çevirecektir.
+    Bu, metni kullanıcıların dilinden sunucuda kullanılan dile çevirir.
 
-1. Bu kodu derleyin, Wio Terminal'inize yükleyin ve seri monitör üzerinden test edin. Seri monitörde `Ready` gördüğünüzde, C düğmesine (sol tarafta, güç anahtarına en yakın olan) basın ve konuşun. İşlev uygulamanızın çalıştığından emin olun ve kullanıcı dilinde bir zamanlayıcı isteyin, ya o dili kendiniz konuşarak ya da bir çeviri uygulaması kullanarak.
+1. Bu kodu derleyin, Wio Terminal'inize yükleyin ve seri monitör üzerinden deneyin. Seri monitörde şu ifadeyi gördüğünüzde: `Ready` C düğmesine basın (güç anahtarına en yakın, sol taraftaki düğme)ve konuşun. İşlev uygulamanızın çalıştığından emin olun ve kendi dilinizde konuşarak veya bir çeviri uygulaması kullanarak kullanıcı dilinde bir zamanlayıcı isteyin.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, ancak konuşmada
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Bu kodu [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şurada bulabilirsiniz: [kod/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) klasöründe.
 
-😀 Çok dilli zamanlayıcı programınız başarıyla tamamlandı!
+😀 Çok dilli zamanlayıcı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

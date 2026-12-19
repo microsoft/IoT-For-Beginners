@@ -1,44 +1,44 @@
-# Mierzenie temperatury - Raspberry Pi
+# Pomiar temperatury — Raspberry Pi
 
-W tej części lekcji dodasz czujnik temperatury do swojego Raspberry Pi.
+W tej części lekcji dodasz czujnik temperatury do Raspberry Pi.
 
 ## Sprzęt
 
-Czujnik, którego użyjesz, to [czujnik wilgotności i temperatury DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), łączący dwa czujniki w jednym urządzeniu. Jest to dość popularne rozwiązanie, a wiele dostępnych na rynku czujników łączy pomiar temperatury, wilgotności, a czasem także ciśnienia atmosferycznego. Komponent czujnika temperatury to termistor o ujemnym współczynniku temperaturowym (NTC), czyli termistor, którego opór maleje wraz ze wzrostem temperatury.
+Używany czujnik to [czujnik wilgotności i temperatury DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), łączący 2 czujniki w jednej obudowie. Jest dość popularny; dostępnych jest wiele czujników łączących pomiar temperatury, wilgotności, a czasem także ciśnienia atmosferycznego. Elementem czujnika temperatury jest termistor o ujemnym współczynniku temperaturowym (NTC) , czyli termistor, którego rezystancja maleje wraz ze wzrostem temperatury.
 
-Jest to czujnik cyfrowy, co oznacza, że posiada wbudowany przetwornik ADC, który generuje sygnał cyfrowy zawierający dane o temperaturze i wilgotności, które mikroprocesor może odczytać.
+To czujnik cyfrowy, wyposażony w zintegrowany przetwornik ADC, który tworzy sygnał cyfrowy zawierający dane o temperaturze i wilgotności, odczytywane przez mikrokontroler.
 
-### Podłączanie czujnika temperatury
+### Podłącz czujnik temperatury
 
 Czujnik temperatury Grove można podłączyć do Raspberry Pi.
 
 #### Zadanie
 
-Podłącz czujnik temperatury.
+Podłącz czujnik temperatury
 
 ![Czujnik temperatury Grove](../../../../../translated_images/pl/grove-dht11.07f8eafceee17004.webp)
 
-1. Włóż jeden koniec kabla Grove do gniazda na czujniku wilgotności i temperatury. Kabel wejdzie tylko w jednym kierunku.
+1. Podłącz jeden koniec przewodu Grove do gniazda czujnika wilgotności i temperatury. Można go włożyć tylko w jedną stronę.
 
-1. Przy wyłączonym zasilaniu Raspberry Pi, podłącz drugi koniec kabla Grove do gniazda cyfrowego oznaczonego jako **D5** na nakładce Grove Base zamontowanej na Raspberry Pi. To gniazdo znajduje się jako drugie od lewej w rzędzie gniazd obok pinów GPIO.
+1. Gdy Raspberry Pi jest wyłączone, podłącz drugi koniec przewodu Grove do gniazda cyfrowego oznaczonego **D5** na nakładce Grove Base hat podłączonej do Pi. To drugie gniazdo od lewej w rzędzie gniazd obok pinów GPIO.
 
 ![Czujnik temperatury Grove podłączony do gniazda A0](../../../../../translated_images/pl/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Programowanie czujnika temperatury
+## Zaprogramuj czujnik temperatury
 
-Teraz można zaprogramować urządzenie do korzystania z podłączonego czujnika temperatury.
+Teraz można zaprogramować urządzenie tak, aby korzystało z podłączonego czujnika temperatury.
 
 ### Zadanie
 
 Zaprogramuj urządzenie.
 
-1. Włącz Raspberry Pi i poczekaj, aż się uruchomi.
+1. Włącz Pi i poczekaj, aż się uruchomi
 
-1. Uruchom VS Code, bezpośrednio na Raspberry Pi lub łącząc się za pomocą rozszerzenia Remote SSH.
+1. Uruchom VS Code bezpośrednio na Pi albo połącz się z nim za pomocą rozszerzenia Remote SSH.
 
-    > ⚠️ Możesz odwołać się do [instrukcji konfiguracji i uruchamiania VS Code w lekcji 1, jeśli to konieczne](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji konfiguracji i uruchamiania VS Code z lekcji 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. W terminalu utwórz nowy folder w katalogu domowym użytkownika `pi` o nazwie `temperature-sensor`. W tym folderze utwórz plik o nazwie `app.py`:
+1. W terminalu utwórz nowy folder w katalogu `pi` domowym użytkownika o nazwie `temperature-sensor`. Utwórz w tym folderze plik o nazwie `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Zaprogramuj urządzenie.
     touch app.py
     ```
 
-1. Otwórz ten folder w VS Code.
+1. Otwórz ten folder w VS Code
 
-1. Aby użyć czujnika temperatury i wilgotności, należy zainstalować dodatkowy pakiet Pip. W terminalu w VS Code uruchom następujące polecenie, aby zainstalować ten pakiet na Raspberry Pi:
+1. Aby korzystać z czujnika temperatury i wilgotności, trzeba zainstalować dodatkowy pakiet Pip. W terminalu w VS Code uruchom następujące polecenie, aby zainstalować ten pakiet Pip na Pi:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Dodaj poniższy kod do pliku `app.py`, aby zaimportować wymagane biblioteki:
+1. Dodaj poniższy kod do pliku `app.py` aby zaimportować wymagane biblioteki:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    Instrukcja `from seeed_dht import DHT` importuje klasę `DHT`, która umożliwia interakcję z czujnikiem temperatury Grove z modułu `seeed_dht`.
+    Instrukcja `from seeed_dht import DHT` importuje klasę `DHT` czujnika, która służy do obsługi czujnika temperatury Grove, z modułu `seeed_dht` .
 
-1. Dodaj poniższy kod po wcześniejszym, aby utworzyć instancję klasy zarządzającej czujnikiem temperatury:
+1. Dodaj poniższy kod po powyższym, aby utworzyć instancję klasy obsługującej czujnik temperatury:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    To deklaruje instancję klasy `DHT`, która zarządza **D**igitalnym czujnikiem **H**umidity i **T**emperature. Pierwszy parametr informuje kod, że używany jest czujnik *DHT11* - biblioteka, której używasz, obsługuje inne warianty tego czujnika. Drugi parametr informuje kod, że czujnik jest podłączony do portu cyfrowego `D5` na nakładce Grove Base.
+    Tworzy to instancję klasy `DHT` obsługującej **C**yfrowy **W**ilgotności i **T**emperatury. Pierwszy parametr informuje kod, że używanym czujnikiem jest *DHT11* — biblioteka, z której korzystasz, obsługuje także inne warianty tego czujnika. Drugi parametr informuje kod, że czujnik jest podłączony do portu cyfrowego `D5` na nakładce Grove Base hat.
 
-    > ✅ Pamiętaj, że wszystkie gniazda mają unikalne numery pinów. Piny 0, 2, 4 i 6 to piny analogowe, a piny 5, 16, 18, 22, 24 i 26 to piny cyfrowe.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Dodaj nieskończoną pętlę po wcześniejszym kodzie, aby odczytywać wartość z czujnika temperatury i wyświetlać ją w konsoli:
+1. Dodaj po powyższym kodzie nieskończoną pętlę, która będzie odczytywać wartość z czujnika temperatury i wyświetlać ją w konsoli:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Zaprogramuj urządzenie.
         print(f'Temperature {temp}°C')
     ```
 
-    Wywołanie `sensor.read()` zwraca krotkę zawierającą wilgotność i temperaturę. Potrzebujesz tylko wartości temperatury, więc wilgotność jest pomijana. Wartość temperatury jest następnie wyświetlana w konsoli.
+    Wywołanie `sensor.read()` zwraca krotkę zawierającą wilgotność i temperaturę. Potrzebujesz tylko wartości temperatury, więc wilgotność jest pomijana. Następnie wartość temperatury jest wyświetlana w konsoli.
 
-1. Dodaj krótką pauzę trwającą dziesięć sekund na końcu pętli, ponieważ poziomy temperatury nie muszą być sprawdzane ciągle. Pauza zmniejsza zużycie energii przez urządzenie.
+1. Dodaj krótką, dziesięciosekundową pauzę na końcu pętli `loop` ponieważ nie trzeba stale sprawdzać temperatury. Pauza zmniejsza zużycie energii przez urządzenie.
 
     ```python
     time.sleep(10)
     ```
 
-1. W terminalu VS Code uruchom następujące polecenie, aby uruchomić swoją aplikację w Pythonie:
+1. W terminalu VS Code uruchom poniższe polecenie, aby uruchomić aplikację w Pythonie:
 
     ```sh
     python3 app.py
     ```
 
-    Powinieneś zobaczyć wartości temperatury wyświetlane w konsoli. Użyj czegoś, aby ogrzać czujnik, na przykład przyciśnij go kciukiem lub użyj wentylatora, aby zobaczyć zmieniające się wartości:
+    W konsoli powinny pojawić się wartości temperatury. Podgrzej czujnik, na przykład przyciskając do niego kciuk lub używając wentylatora, aby zobaczyć zmiany wartości:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,9 +106,13 @@ Zaprogramuj urządzenie.
     Temperature 32°C
     ```
 
-> 💁 Kod ten znajdziesz w folderze [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Ten kod znajdziesz w folderze [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) .
 
-😀 Twój program do obsługi czujnika temperatury zakończył się sukcesem!
+😀 Program czujnika temperatury zakończył się powodzeniem!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

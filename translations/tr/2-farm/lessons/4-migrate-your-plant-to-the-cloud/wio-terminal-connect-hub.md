@@ -1,18 +1,18 @@
-# IoT Cihazınızı Buluta Bağlayın - Wio Terminal
+# IoT cihazınızı buluta bağlayın - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal cihazınızı IoT Hub'a bağlayarak telemetri gönderecek ve komutlar alacaksınız.
+Bu dersin bu bölümünde, telemetri göndermek ve komutları almak için Wio Terminal'inizi IoT Hub'ınıza bağlayacaksınız.
 
-## Cihazınızı IoT Hub'a Bağlayın
+## Cihazınızı IoT Hub'a bağlayın
 
-Bir sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
+Sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
 
-### Görev - IoT Hub'a bağlanın
+### Görev - IoT Hub'a bağlanma
 
-1. VS Code'da `soil-moisture-sensor` projesini açın.
+1. Şunu açın `soil-moisture-sensor` VS Code'daki projesini
 
-1. `platformio.ini` dosyasını açın. `knolleary/PubSubClient` kütüphane bağımlılığını kaldırın. Bu, genel bir MQTT broker'a bağlanmak için kullanılıyordu ve IoT Hub'a bağlanmak için gerekli değildir.
+1. Şunu açın `platformio.ini` dosyasını açın. Şunu kaldırın: `knolleary/PubSubClient` kitaplık bağımlılığı. Bu, genel MQTT aracısına bağlanmak için kullanılıyordu ve IoT Hub'a bağlanmak için gerekli değil.
 
-1. Aşağıdaki kütüphane bağımlılıklarını ekleyin:
+1. Aşağıdaki kitaplık bağımlılıklarını ekleyin:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,27 +23,27 @@ Bir sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    `Seeed Arduino RTC` kütüphanesi, Wio Terminal'deki gerçek zamanlı saatle etkileşim kurmak için kod sağlar ve zamanı takip etmek için kullanılır. Diğer kütüphaneler, IoT cihazınızın IoT Hub'a bağlanmasını sağlar.
+    Şu `Seeed Arduino RTC` kitaplığı, Wio Terminal'de zamanı izlemek için kullanılan gerçek zamanlı saatle etkileşim kuran kodu sağlar. Kalan kitaplıklar IoT cihazınızın IoT Hub'a bağlanmasına olanak tanır.
 
-1. `platformio.ini` dosyasının sonuna aşağıdakileri ekleyin:
+1. Aşağıdakileri şu dosyanın en altına ekleyin: `platformio.ini` dosyasına:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Bu, Arduino IoT Hub kodunu derlerken gerekli olan bir derleyici bayrağını ayarlar.
+    Bu, Arduino IoT Hub kodunu derlerken gereken bir derleyici bayrağını ayarlar.
 
-1. `config.h` başlık dosyasını açın. Tüm MQTT ayarlarını kaldırın ve cihaz bağlantı dizesi için aşağıdaki sabiti ekleyin:
+1. Şunu açın: `config.h` başlık dosyasını açın. Tüm MQTT ayarlarını kaldırın ve cihaz bağlantı dizesi için aşağıdaki sabiti ekleyin:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    `<connection string>` kısmını daha önce kopyaladığınız cihaz bağlantı dizesiyle değiştirin.
+    Şunu değiştirin: `<connection string>` daha önce kopyaladığınız cihazınızın bağlantı dizesiyle değiştirin.
 
-1. IoT Hub bağlantısı zaman tabanlı bir token kullanır. Bu, IoT cihazının mevcut zamanı bilmesi gerektiği anlamına gelir. Windows, macOS veya Linux gibi işletim sistemlerinin aksine, mikrodenetleyiciler mevcut zamanı otomatik olarak İnternet üzerinden senkronize etmez. Bu, mevcut zamanı bir [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) sunucusundan alacak kod eklemeniz gerektiği anlamına gelir. Zaman alındıktan sonra, cihazın güç kaybetmediği sürece daha sonraki bir tarihte doğru zamanın istenmesine olanak tanıyan Wio Terminal'deki gerçek zamanlı saate kaydedilebilir. `ntp.h` adında yeni bir dosya oluşturun ve aşağıdaki kodu ekleyin:
+1. IoT Hub bağlantısı zamana dayalı bir belirteç kullanır. Bu, IoT cihazının geçerli saati bilmesi gerektiği anlamına gelir. Windows, macOS veya Linux gibi işletim sistemlerinin aksine, mikro denetleyiciler geçerli saati İnternet üzerinden otomatik olarak eşitlemez. Bu nedenle, geçerli saati bir [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) sunucusundan almak için kod eklemeniz gerekir. Saat alındıktan sonra Wio Terminal'deki gerçek zamanlı saate kaydedilebilir. Böylece cihazın gücü kesilmediği sürece, daha sonra doğru saat alınabilir. Aşağıdaki kodu içeren `ntp.h` adlı yeni bir dosya ekleyin:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Bir sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
     }
     ```
 
-    Bu kodun detayları bu dersin kapsamı dışındadır. Bu, bir NTP sunucusundan mevcut zamanı alıp Wio Terminal'deki saati ayarlayan `initTime` adlı bir fonksiyon tanımlar.
+    Bu kodun ayrıntıları bu dersin kapsamı dışındadır. Kod, `initTime` adlı bir işlev tanımlar. Bu işlev, geçerli saati bir NTP sunucusundan alır ve Wio Terminal'deki saati ayarlamak için kullanır.
 
-1. `main.cpp` dosyasını açın ve tüm MQTT kodlarını kaldırın. Buna `PubSubClient.h` başlık dosyası, `PubSubClient` değişkeninin bildirimi, `reconnectMQTTClient` ve `createMQTTClient` yöntemleri ve bu değişkenlere ve yöntemlere yapılan tüm çağrılar dahildir. Bu dosya yalnızca WiFi'ye bağlanmak, toprak nemini almak ve bununla bir JSON belgesi oluşturmak için kod içermelidir.
+1. Şunu açın: `main.cpp` dosyasını açın ve MQTT kodunun tamamını kaldırın. Bunlara şunlar da dahildir: `PubSubClient.h` başlık dosyası ve `PubSubClient` değişkeninin bildirimi, `reconnectMQTTClient` ve `createMQTTClient` yöntemleri ile bu değişkenlere ve yöntemlere yapılan tüm çağrılar. Bu dosyada yalnızca WiFi'ye bağlanmak, toprak nemini almak ve bunu içeren bir JSON belgesi oluşturmak için gereken kod bulunmalıdır.
 
-1. IoT Hub kütüphanelerini ve zamanı ayarlamak için başlık dosyalarını dahil etmek üzere `main.cpp` dosyasının üstüne aşağıdaki `#include` yönergelerini ekleyin:
+1. Aşağıdaki `#include` yönergelerini, IoT Hub kitaplıklarının başlık dosyalarını ve saati ayarlamak için gerekenleri dahil etmek üzere, `main.cpp` dosyasının en üstüne ekleyin:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,19 +104,19 @@ Bir sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
     #include "ntp.h"
     ```
 
-1. Mevcut zamanı ayarlamak için `setup` fonksiyonunun sonuna aşağıdaki çağrıyı ekleyin:
+1. Geçerli saati ayarlamak için aşağıdaki çağrıyı `setup` işlevinin sonuna ekleyin:
 
     ```cpp
     initTime();
     ```
 
-1. Dosyanın üst kısmına, include yönergelerinin hemen altına aşağıdaki değişken bildirimini ekleyin:
+1. Aşağıdaki değişken bildirimini, dosyanın en üstünde, include yönergelerinin hemen altına ekleyin:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Bu, IoT Hub'a bir bağlantı için bir `IOTHUB_DEVICE_CLIENT_LL_HANDLE` tanımlar.
+    Bir `IOTHUB_DEVICE_CLIENT_LL_HANDLE`bildirir; bu, IoT Hub bağlantısına yönelik bir tanıtıcıdır.
 
 1. Bunun altına aşağıdaki kodu ekleyin:
 
@@ -134,9 +134,9 @@ Bir sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
     }
     ```
 
-    Bu, IoT Hub'a bağlantı durumu değiştiğinde (örneğin bağlanma veya bağlantının kesilmesi gibi) çağrılacak bir geri çağırma fonksiyonu tanımlar. Durum seri porta gönderilir.
+    Bu kod, IoT Hub bağlantısının bağlanma veya bağlantıyı kesme gibi durum değişikliklerinde çağrılacak bir geri çağırma işlevi tanımlar. Durum seri bağlantı noktasına gönderilir.
 
-1. Bunun altına IoT Hub'a bağlanmak için bir fonksiyon ekleyin:
+1. Bunun altına, IoT Hub'a bağlanmak için bir işlev ekleyin:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ Bir sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
     }
     ```
 
-    Bu kod, IoT Hub kütüphane kodunu başlatır ve ardından `config.h` başlık dosyasındaki bağlantı dizesini kullanarak bir bağlantı oluşturur. Bu bağlantı MQTT tabanlıdır. Bağlantı başarısız olursa, bu seri porta gönderilir - eğer çıktıda bunu görürseniz, bağlantı dizesini kontrol edin. Son olarak, bağlantı durumu geri çağırması ayarlanır.
+    Bu kod, IoT Hub kitaplık kodunu başlatır ve ardından `config.h` başlık dosyasındaki bağlantı dizesini kullanarak bir bağlantı oluşturur. Bu bağlantı MQTT tabanlıdır. Bağlantı başarısız olursa bu durum seri bağlantı noktasına gönderilir. Çıktıda bunu görürseniz bağlantı dizesini kontrol edin. Son olarak bağlantı durumu geri çağırması ayarlanır.
 
-1. Bu fonksiyonu `setup` fonksiyonunda `initTime` çağrısının altına çağırın:
+1. Bu işlevi `setup` işlevinde, `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. MQTT istemcisinde olduğu gibi, bu kod tek bir iş parçacığında çalışır, bu nedenle hub tarafından gönderilen ve hub'a gönderilen mesajları işlemek için zamana ihtiyaç duyar. Bunu yapmak için, `loop` fonksiyonunun üstüne aşağıdakileri ekleyin:
+1. çağrısının altına ekleyin. `loop` Tıpkı MQTT istemcisinde olduğu gibi, bu kod tek bir iş parçacığında çalışır; bu nedenle hub tarafından gönderilen ve hub'a gönderilecek iletileri işlemek için zaman tanınması gerekir. Bunu yapmak için aşağıdakileri
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Bu kodu derleyip yükleyin. Seri monitörde bağlantıyı göreceksiniz:
+1. işlevinin en üstüne ekleyin:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Bir sonraki adım, cihazınızı IoT Hub'a bağlamaktır.
     The device client is connected to iothub
     ```
 
-    Çıktıda, NTP zamanının alındığını ve ardından cihaz istemcisinin bağlandığını görebilirsiniz. Bağlanması birkaç saniye sürebilir, bu nedenle cihaz bağlanırken çıktıda toprak nemini görebilirsiniz.
+    Bu kodu derleyip yükleyin. Seri monitörde bağlantıyı göreceksiniz:
 
-    > 💁 NTP için UNIX zamanını daha okunabilir bir sürüme dönüştürmek için [unixtimestamp.com](https://www.unixtimestamp.com) gibi bir web sitesi kullanabilirsiniz.
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
-## Telemetri Gönderin
+## Çıktıda, NTP saatinin alınmasının ardından cihaz istemcisinin bağlandığını görebilirsiniz. Bağlantının kurulması birkaç saniye sürebilir; bu nedenle cihaz bağlanırken çıktıda toprak nemini görebilirsiniz.
 
-Artık cihazınız bağlı olduğuna göre, telemetriyi MQTT broker yerine IoT Hub'a gönderebilirsiniz.
+Telemetri gönderme
 
-### Görev - telemetri gönderin
+### Artık cihazınız bağlı olduğuna göre, MQTT aracısı yerine IoT Hub'a telemetri gönderebilirsiniz.
 
-1. `setup` fonksiyonunun üstüne aşağıdaki fonksiyonu ekleyin:
+1. Görev - telemetri gönderme `setup` Aşağıdaki işlevi
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,21 +200,21 @@ Artık cihazınız bağlı olduğuna göre, telemetriyi MQTT broker yerine IoT H
     }
     ```
 
-    Bu kod, bir parametre olarak geçirilen bir string'den bir IoT Hub mesajı oluşturur, bunu hub'a gönderir ve ardından mesaj nesnesini temizler.
+    işlevinin üzerine ekleyin:
 
-1. Bu kodu `loop` fonksiyonunda, telemetri seri porta gönderildikten hemen sonra çağırın:
+1. Bu kod, parametre olarak aktarılan bir dizeden IoT Hub iletisi oluşturur, iletiyi hub'a gönderir ve ardından ileti nesnesini temizler. `loop` Bu kodu, telemetrinin seri bağlantı noktasına gönderildiği satırın hemen ardından,
 
     ```cpp
     sendTelemetry(telemetry.c_str());
     ```
 
-## Komutları İşleyin
+## işlevinde çağırın:
 
-Cihazınızın, röleyi kontrol etmek için sunucu kodundan gelen bir komutu işlemesi gerekir. Bu, doğrudan bir yöntem isteği olarak gönderilir.
+Komutları işleme
 
-### Görev - doğrudan bir yöntem isteğini işleyin
+## Cihazınızın, röleyi kontrol etmek için sunucu kodundan gelen bir komutu işlemesi gerekir. Bu, doğrudan yöntem isteği olarak gönderilir.
 
-1. `connectIoTHub` fonksiyonunun öncesine aşağıdaki kodu ekleyin:
+1. Görev - doğrudan yöntem isteğini işleme `connectIoTHub` Aşağıdaki kodu
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Cihazınızın, röleyi kontrol etmek için sunucu kodundan gelen bir komutu iş
     }
     ```
 
-    Bu kod, IoT Hub kütüphanesinin doğrudan bir yöntem isteği aldığında çağırabileceği bir geri çağırma yöntemi tanımlar. İstenen yöntem `method_name` parametresinde gönderilir. Bu fonksiyon, çağrılan yöntemi seri porta yazdırır ve yöntem adına bağlı olarak röleyi açar veya kapatır.
+    işlevinden önce ekleyin: `method_name` Bu kod, doğrudan yöntem isteği aldığında IoT Hub kitaplığının çağırabileceği bir geri çağırma yöntemi tanımlar. İstenen yöntem
 
-    > 💁 Bu, yöntemin istenen durumunu bir yük olarak geçirerek ve bu yükü `payload` parametresinden alarak tek bir doğrudan yöntem isteği olarak da uygulanabilir.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. `directMethodCallback` fonksiyonunun sonuna aşağıdaki kodu ekleyin:
+1. parametresinde gönderilir. Bu işlev, çağrılan yöntemi seri bağlantı noktasına yazdırır ve ardından yöntem adına bağlı olarak röleyi açar veya kapatır. `directMethodCallback` Aşağıdaki kodu
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Cihazınızın, röleyi kontrol etmek için sunucu kodundan gelen bir komutu iş
     return IOTHUB_CLIENT_OK;
     ```
 
-    Doğrudan yöntem isteklerinin bir yanıtı olması gerekir ve yanıt iki bölümden oluşur - metin olarak bir yanıt ve bir dönüş kodu. Bu kod, aşağıdaki JSON belgesi olarak bir sonuç oluşturur:
+    işlevinin sonuna ekleyin:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Cihazınızın, röleyi kontrol etmek için sunucu kodundan gelen bir komutu iş
     }
     ```
 
-    Bu daha sonra `response` parametresine kopyalanır ve bu yanıtın boyutu `response_size` parametresinde ayarlanır. Bu kod daha sonra yöntemin doğru bir şekilde işlendiğini göstermek için `IOTHUB_CLIENT_OK` döndürür.
+    Doğrudan yöntem istekleri bir yanıt gerektirir ve yanıt iki bölümden oluşur: metin olarak bir yanıt ve bir dönüş kodu. Bu kod, aşağıdaki JSON belgesine benzer bir sonuç oluşturur: `response` Bu daha sonra `response_size` parametresine kopyalanır ve bu yanıtın boyutu `IOTHUB_CLIENT_OK` parametresinde ayarlanır. Ardından bu kod, yöntemin başarıyla işlendiğini belirtmek için
 
-1. Geri çağırmayı bağlamak için `connectIoTHub` fonksiyonunun sonuna aşağıdakileri ekleyin:
+1. döndürür. `connectIoTHub` Aşağıdakileri
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. `loop` fonksiyonu, IoT Hub tarafından gönderilen olayları işlemek için `IoTHubDeviceClient_LL_DoWork` fonksiyonunu çağıracaktır. Bu, yalnızca `delay` nedeniyle her 10 saniyede bir çağrılır, bu da doğrudan yöntemlerin yalnızca her 10 saniyede bir işlenmesi anlamına gelir. Bunu daha verimli hale getirmek için, 10 saniyelik gecikme, her seferinde `IoTHubDeviceClient_LL_DoWork` fonksiyonunu çağırarak birçok kısa gecikme olarak uygulanabilir. Bunu yapmak için, `loop` fonksiyonunun üstüne aşağıdaki kodu ekleyin:
+1. işlevinin sonuna ekleyerek geri çağırmayı bağlayın: `loop` İşlevi `IoTHubDeviceClient_LL_DoWork` IoT Hub tarafından gönderilen olayları işlemek için `delay`işlevini çağırır. Bu işlev, `IoTHubDeviceClient_LL_DoWork` nedeniyle yalnızca her 10 saniyede bir çağrılır; bu da doğrudan yöntemlerin yalnızca her 10 saniyede bir işlenmesi anlamına gelir. Verimliliği artırmak için 10 saniyelik gecikme, her seferinde `loop` çağrılarak çok sayıda kısa gecikmeye bölünebilir. Bunu yapmak için aşağıdaki kodu
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Cihazınızın, röleyi kontrol etmek için sunucu kodundan gelen bir komutu iş
     }
     ```
 
-    Bu kod, `delay_time` parametresinde verilen süre boyunca beklemek için gereken kadar kez `IoTHubDeviceClient_LL_DoWork` fonksiyonunu çağırarak ve her seferinde 100ms gecikerek tekrar tekrar döngü yapar. Bu, cihazın doğrudan yöntem isteklerini işlemek için en fazla 100ms beklediği anlamına gelir.
+    işlevinin üzerine ekleyin: `IoTHubDeviceClient_LL_DoWork` Bu kod, tekrar tekrar döngüye girerek her seferinde  `delay_time` işlevini çağırır ve 100 ms gecikir. Bunu,
 
-1. `loop` fonksiyonunda, `IoTHubDeviceClient_LL_DoWork` çağrısını kaldırın ve `delay(10000)` çağrısını aşağıdaki kodla değiştirin:
+1. parametresinde verilen süre kadar gecikme sağlanana dek gerektiği kadar yapar. Böylece cihaz, doğrudan yöntem isteklerini işlemek için en fazla 100 ms bekler. `loop` İşlevinde `IoTHubDeviceClient_LL_DoWork`çağrısını kaldırın ve `delay(10000)` çağrısı yerine aşağıdakini kullanarak bu yeni işlevi çağırın:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Bu kodu [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) klasöründe bulabilirsiniz.
+> Bu kodu [kod klasöründe bulabilirsiniz:/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) klasöründe.
 
-😀 Toprak nem sensörü programınız IoT Hub'a bağlandı!
+😀 Toprak nemi sensörü programınız IoT Hub'ınıza bağlandı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

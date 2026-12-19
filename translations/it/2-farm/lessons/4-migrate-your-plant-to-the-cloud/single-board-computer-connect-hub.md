@@ -1,44 +1,44 @@
-# Collega il tuo dispositivo IoT al cloud - Hardware IoT virtuale e Raspberry Pi
+# Connetti il tuo dispositivo IoT al cloud - Hardware IoT virtuale e Raspberry Pi
 
-In questa parte della lezione, collegherai il tuo dispositivo IoT virtuale o Raspberry Pi al tuo IoT Hub, per inviare telemetria e ricevere comandi.
+In questa parte della lezione, connetterai il tuo dispositivo IoT virtuale o Raspberry Pi all'hub IoT, per inviare dati di telemetria e ricevere comandi.
 
-## Collega il tuo dispositivo a IoT Hub
+## Connetti il dispositivo all'hub IoT
 
-Il prossimo passo è collegare il tuo dispositivo a IoT Hub.
+Il passo successivo consiste nel connettere il dispositivo all'hub IoT.
 
-### Attività - collegarsi a IoT Hub
+### Attività - connettersi all'hub IoT
 
-1. Apri la cartella `soil-moisture-sensor` in VS Code. Assicurati che l'ambiente virtuale sia in esecuzione nel terminale se stai utilizzando un dispositivo IoT virtuale.
+1. Apri la `soil-moisture-sensor` cartella in VS Code. Se usi un dispositivo IoT virtuale, assicurati che l'ambiente virtuale sia attivo nel terminale.
 
-1. Installa alcuni pacchetti aggiuntivi di Pip:
+1. Installa alcuni pacchetti Pip aggiuntivi:
 
     ```sh
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device` è una libreria per comunicare con il tuo IoT Hub.
+    `azure-iot-device` è una libreria per comunicare con l'hub IoT.
 
-1. Aggiungi i seguenti import all'inizio del file `app.py`, sotto gli import esistenti:
+1. Aggiungi le seguenti importazioni all'inizio del `app.py` file, sotto le importazioni esistenti:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    Questo codice importa l'SDK per comunicare con il tuo IoT Hub.
+    Questo codice importa l'SDK per comunicare con l'hub IoT.
 
-1. Rimuovi la riga `import paho.mqtt.client as mqtt` poiché questa libreria non è più necessaria. Rimuovi tutto il codice MQTT, inclusi i nomi dei topic, tutto il codice che utilizza `mqtt_client` e `handle_command`. Mantieni il ciclo `while True:`, ma elimina la riga `mqtt_client.publish` da questo ciclo.
+1. Rimuovi la `import paho.mqtt.client as mqtt` riga, poiché questa libreria non è più necessaria. Rimuovi tutto il codice MQTT, compresi i nomi degli argomenti, e tutto il codice che usa `mqtt_client` e `handle_command`. Mantieni il `while True:` ciclo, elimina solo la riga `mqtt_client.publish` da questo ciclo.
 
-1. Aggiungi il seguente codice sotto le dichiarazioni di import:
+1. Aggiungi il seguente codice sotto le istruzioni di importazione:
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    Sostituisci `<connection string>` con la stringa di connessione che hai recuperato per il dispositivo in precedenza in questa lezione.
+    Sostituisci `<connection string>` con la stringa di connessione che hai recuperato per il dispositivo all'inizio di questa lezione.
 
-    > 💁 Questo non è una buona pratica. Le stringhe di connessione non dovrebbero mai essere memorizzate nel codice sorgente, poiché potrebbero essere salvate nel controllo del codice sorgente e trovate da chiunque. Lo stiamo facendo qui per semplicità. Idealmente, dovresti utilizzare qualcosa come una variabile d'ambiente e uno strumento come [`python-dotenv`](https://pypi.org/project/python-dotenv/). Imparerai di più su questo in una lezione futura.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. Sotto questo codice, aggiungi il seguente per creare un oggetto client del dispositivo che possa comunicare con IoT Hub e connetterlo:
+1. Sotto questo codice, aggiungi quanto segue per creare un oggetto client del dispositivo in grado di comunicare con l'hub IoT e connetterlo:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ Il prossimo passo è collegare il tuo dispositivo a IoT Hub.
     print('Connected')
     ```
 
-1. Esegui questo codice. Vedrai il tuo dispositivo connettersi.
+1. Esegui questo codice. Vedrai che il dispositivo si connette.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -57,28 +57,28 @@ Il prossimo passo è collegare il tuo dispositivo a IoT Hub.
     Soil moisture: 379
     ```
 
-## Invia telemetria
+## Inviare dati di telemetria
 
-Ora che il tuo dispositivo è connesso, puoi inviare telemetria a IoT Hub invece che al broker MQTT.
+Ora che il dispositivo è connesso, puoi inviare dati di telemetria all'hub IoT invece che al broker MQTT.
 
-### Attività - invia telemetria
+### Attività - inviare dati di telemetria
 
-1. Aggiungi il seguente codice all'interno del ciclo `while True`, appena prima del comando sleep:
+1. Aggiungi il seguente codice all'interno del `while True` ciclo, subito prima dell'istruzione sleep:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    Questo codice crea un `Message` di IoT Hub contenente la lettura dell'umidità del suolo come stringa JSON, quindi lo invia a IoT Hub come messaggio da dispositivo a cloud.
+    Questo codice crea un messaggio dell'hub IoT `Message` che contiene la lettura dell'umidità del suolo come stringa JSON, quindi lo invia all'hub IoT come messaggio dal dispositivo al cloud.
 
-## Gestisci comandi
+## Gestire i comandi
 
-Il tuo dispositivo deve gestire un comando dal codice del server per controllare il relè. Questo viene inviato come richiesta di metodo diretto.
+Il dispositivo deve gestire un comando proveniente dal codice del server per controllare il relè. Il comando viene inviato come richiesta di metodo diretto.
 
 ## Attività - gestire una richiesta di metodo diretto
 
-1. Aggiungi il seguente codice prima del ciclo `while True`:
+1. Aggiungi il seguente codice prima del `while True` ciclo:
 
     ```python
     def handle_method_request(request):
@@ -90,30 +90,34 @@ Il tuo dispositivo deve gestire un comando dal codice del server per controllare
             relay.off()    
     ```
 
-    Questo definisce un metodo, `handle_method_request`, che verrà chiamato quando un metodo diretto viene chiamato da IoT Hub. Ogni metodo diretto ha un nome, e questo codice si aspetta un metodo chiamato `relay_on` per accendere il relè e `relay_off` per spegnerlo.
+    Questo definisce un metodo, `handle_method_request`, che verrà chiamato quando l'hub IoT invoca un metodo diretto. Ogni metodo diretto ha un nome e questo codice si aspetta un metodo chiamato `relay_on` per accendere il relè e `relay_off` per spegnere il relè.
 
-    > 💁 Questo potrebbe anche essere implementato in un singolo metodo diretto, passando lo stato desiderato del relè in un payload che può essere passato con la richiesta del metodo e disponibile dall'oggetto `request`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. I metodi diretti richiedono una risposta per informare il codice chiamante che sono stati gestiti. Aggiungi il seguente codice alla fine della funzione `handle_method_request` per creare una risposta alla richiesta:
+1. I metodi diretti richiedono una risposta che informi il codice chiamante che sono stati gestiti. Aggiungi il seguente codice alla fine della funzione `handle_method_request` per creare una risposta alla richiesta:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    Questo codice invia una risposta alla richiesta di metodo diretto con un codice di stato HTTP 200 e lo invia a IoT Hub.
+    Questo codice invia una risposta alla richiesta di metodo diretto con un codice di stato HTTP 200 e la rimanda all'hub IoT.
 
-1. Aggiungi il seguente codice sotto questa definizione di funzione:
+1. Aggiungi il seguente codice sotto la definizione di questa funzione:
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    Questo codice dice al client di IoT Hub di chiamare la funzione `handle_method_request` quando viene chiamato un metodo diretto.
+    Questo codice indica al client dell'hub IoT di chiamare la funzione `handle_method_request` quando viene invocato un metodo diretto.
 
-> 💁 Puoi trovare questo codice nella cartella [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) o [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device).
+> 💁 Puoi trovare questo codice nei percorsi [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) oppure [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) delle cartelle.
 
-😀 Il tuo programma del sensore di umidità del suolo è connesso al tuo IoT Hub!
+😀 Il programma del sensore di umidità del suolo è connesso all'hub IoT!
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

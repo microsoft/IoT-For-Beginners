@@ -1,18 +1,22 @@
-# Indaga su altri dati GPS
+# Esplora altri dati GPS
 
 ## Istruzioni
 
-Le frasi NMEA provenienti dal tuo sensore GPS contengono altri dati oltre alla posizione. Esamina i dati aggiuntivi e utilizzali nel tuo dispositivo IoT.
+Le frasi NMEA provenienti dal sensore GPS contengono anche altri dati oltre alla posizione. Esplora questi dati aggiuntivi e usali nel tuo dispositivo IoT.
 
-Ad esempio - puoi ottenere la data e l'ora attuali? Se stai usando un microcontrollore, puoi impostare l'orologio utilizzando i dati GPS nello stesso modo in cui lo hai impostato utilizzando i segnali NTP nel progetto precedente? Puoi ottenere l'altitudine (la tua altezza sopra il livello del mare) o la tua velocità attuale?
+Ad esempio, riesci a ottenere la data e l'ora correnti? Se utilizzi un microcontrollore, riesci a impostare l'orologio usando i dati GPS, proprio come hai fatto con i segnali NTP nel progetto precedente? Riesci a ottenere l'altitudine (la tua altezza sul livello del mare), o la velocità attuale?
 
-Se stai utilizzando un dispositivo IoT virtuale, puoi ottenere alcuni di questi dati inviando frasi NMEA generate utilizzando strumenti come [nmeagen.org](https://www.nmeagen.org).
+Se utilizzi un dispositivo IoT virtuale, puoi ottenere alcuni di questi dati inviando frasi NMEA generate con strumenti [nmeagen.org](https://www.nmeagen.org).
 
-## Valutazione
+## Rubrica di valutazione
 
-| Criteri | Esemplare | Adeguato | Da Migliorare |
-| -------- | --------- | -------- | -------------- |
-| Ottenere più dati GPS | È in grado di ottenere e utilizzare più dati GPS, sia come telemetria che per configurare il dispositivo IoT | È in grado di ottenere più dati GPS, ma non riesce a utilizzarli | Non è in grado di ottenere più dati GPS |
+| Criteri | Eccellente | Adeguato | Da migliorare |
+| -------- | --------- | -------- | ----------------- |
+| Ottenere più dati GPS | È in grado di ottenere e usare più dati GPS, come telemetria o per configurare il dispositivo IoT | È in grado di ottenere più dati GPS, ma non di usarli | Non è in grado di ottenere più dati GPS |
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

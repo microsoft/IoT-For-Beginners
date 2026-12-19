@@ -1,78 +1,82 @@
-# Skonfiguruj mikrofon i głośniki - Wio Terminal
+# Konfiguracja mikrofonu i głośników — Wio Terminal
 
-W tej części lekcji dodasz głośniki do swojego Wio Terminal. Wio Terminal ma już wbudowany mikrofon, który może być używany do rejestrowania mowy.
+W tej części lekcji dodasz głośnik do urządzenia Wio Terminal. Wio Terminal ma już wbudowany mikrofon, którego można używać do rejestrowania mowy.
 
 ## Sprzęt
 
-Wio Terminal ma już wbudowany mikrofon, który może być używany do rejestrowania dźwięku na potrzeby rozpoznawania mowy.
+Wio Terminal ma już wbudowany mikrofon, którego można używać do rejestrowania dźwięku na potrzeby rozpoznawania mowy.
 
-![Mikrofon w Wio Terminal](../../../../../translated_images/pl/wio-mic.3f8c843dbe8ad917.webp)
+![Mikrofon w urządzeniu Wio Terminal](../../../../../translated_images/pl/wio-mic.3f8c843dbe8ad917.webp)
 
-Aby dodać głośnik, możesz użyć [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html). Jest to zewnętrzna płytka zawierająca 2 mikrofony MEMS, a także złącze głośnika i gniazdo słuchawkowe.
+Aby dodać głośnik, możesz użyć [nakładki ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html). To zewnętrzna płytka zawierająca 2 mikrofony MEMS, a także złącze głośnika i gniazdo słuchawkowe.
 
-![ReSpeaker 2-Mics Pi Hat](../../../../../translated_images/pl/respeaker.f5d19d1c6b14ab16.webp)
+![Nakładka ReSpeaker 2-Mics Pi Hat](../../../../../translated_images/pl/respeaker.f5d19d1c6b14ab16.webp)
 
-Będziesz potrzebować słuchawek, głośnika z wtykiem 3,5 mm lub głośnika z połączeniem JST, takiego jak [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
+Będziesz potrzebować słuchawek, głośnika z wtykiem 3,5 mm albo głośnika ze złączem JST, takiego jak [głośnik Mono Enclosed Speaker — 2 W, 6 omów](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
 
-Do podłączenia ReSpeaker 2-Mics Pi Hat będziesz potrzebować 40 przewodów typu pin-to-pin (nazywanych również przewodami męski-męski).
+Aby podłączyć nakładkę ReSpeaker 2-Mics Pi Hat, potrzebujesz 40 przewodów połączeniowych (nazywanych także przewodami męsko-męskimi) .
 
-> 💁 Jeśli potrafisz lutować, możesz użyć [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html), aby podłączyć ReSpeaker.
+> 💁 Jeśli potrafisz lutować, możesz użyć [40-pinowej płytki adaptera Raspberry Pi Hat do Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) do podłączenia nakładki ReSpeaker.
 
-Będziesz także potrzebować karty SD do pobierania i odtwarzania dźwięku. Wio Terminal obsługuje tylko karty SD o pojemności do 16 GB, które muszą być sformatowane w systemie plików FAT32 lub exFAT.
+Do pobierania i odtwarzania dźwięku potrzebna będzie również karta SD. Wio Terminal obsługuje karty SD o pojemności do 16 GB, które należy sformatować w systemie plików FAT32 lub exFAT.
 
-### Zadanie - podłącz ReSpeaker Pi Hat
+### Zadanie — podłącz nakładkę ReSpeaker Pi Hat
 
-1. Przy wyłączonym Wio Terminal podłącz ReSpeaker 2-Mics Pi Hat do Wio Terminal za pomocą przewodów jumper i gniazd GPIO znajdujących się z tyłu Wio Terminal:
+1. Gdy urządzenie Wio Terminal jest wyłączone, podłącz nakładkę ReSpeaker 2-Mics Pi Hat do urządzenia Wio Terminal za pomocą przewodów połączeniowych i gniazd GPIO z tyłu urządzenia:
 
-    Piny muszą być podłączone w następujący sposób:
+    Piny należy połączyć w następujący sposób:
 
     ![Schemat pinów](../../../../../translated_images/pl/wio-respeaker-wiring-0.767f80aa65081038.webp)
 
-1. Ustaw ReSpeaker i Wio Terminal tak, aby gniazda GPIO były skierowane do góry i znajdowały się po lewej stronie.
+1. Ustaw nakładkę ReSpeaker i urządzenie Wio Terminal tak, aby gniazda GPIO były skierowane do góry i znajdowały się po lewej stronie.
 
-1. Zacznij od gniazda w lewym górnym rogu gniazda GPIO na ReSpeaker. Podłącz przewód jumper od lewego górnego gniazda ReSpeaker do lewego górnego gniazda Wio Terminal.
+1. Zacznij od gniazda w lewym górnym rogu gniazd GPIO nakładki ReSpeaker. Połącz gniazdo w lewym górnym rogu nakładki ReSpeaker z gniazdem w lewym górnym rogu urządzenia Wio Terminal za pomocą przewodu połączeniowego pin-pin.
 
-1. Powtarzaj ten proces wzdłuż gniazd GPIO po lewej stronie. Upewnij się, że piny są dobrze osadzone.
+1. Powtórz tę czynność wzdłuż wszystkich gniazd GPIO po lewej stronie. Upewnij się, że piny są dobrze osadzone.
 
-    ![ReSpeaker z lewymi pinami podłączonymi do lewych pinów Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
+    ![Nakładka ReSpeaker z lewymi pinami połączonymi z lewymi pinami urządzenia Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
 
-    ![ReSpeaker z lewymi pinami podłączonymi do lewych pinów Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
+    ![Nakładka ReSpeaker z lewymi pinami połączonymi z lewymi pinami urządzenia Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
 
-    > 💁 Jeśli twoje przewody jumper są połączone w taśmy, trzymaj je razem - ułatwi to upewnienie się, że wszystkie przewody są podłączone w odpowiedniej kolejności.
+    > 💁 Jeśli przewody połączeniowe są połączone w taśmy, pozostaw je razem — łatwiej będzie upewnić się, że wszystkie przewody zostały podłączone we właściwej kolejności.
 
-1. Powtórz proces, używając prawych gniazd GPIO na ReSpeaker i Wio Terminal. Te przewody muszą przechodzić wokół już podłączonych przewodów.
+1. Powtórz tę czynność, używając prawych gniazd GPIO nakładki ReSpeaker i urządzenia Wio Terminal. Te przewody należy poprowadzić wokół przewodów już podłączonych.
 
-    ![ReSpeaker z prawymi pinami podłączonymi do prawych pinów Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
+    ![Nakładka ReSpeaker z prawymi pinami połączonymi z prawymi pinami urządzenia Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
 
-    ![ReSpeaker z prawymi pinami podłączonymi do prawych pinów Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
+    ![Nakładka ReSpeaker z prawymi pinami połączonymi z prawymi pinami urządzenia Wio Terminal](../../../../../translated_images/pl/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
 
-    > 💁 Jeśli twoje przewody jumper są połączone w taśmy, rozdziel je na dwie taśmy. Przeprowadź każdą z nich po jednej stronie istniejących przewodów.
+    > 💁 Jeśli przewody połączeniowe są połączone w taśmy, rozdziel je na dwie taśmy. Poprowadź po jednej z każdej strony już podłączonych przewodów.
 
-    > 💁 Możesz użyć taśmy klejącej, aby przytrzymać piny w bloku, co pomoże zapobiec ich wypadaniu podczas podłączania.
+    > 💁 Możesz użyć taśmy klejącej, aby unieruchomić piny w bloku i zapobiec ich wysuwaniu się podczas podłączania.
+    >
+    > ![Piny unieruchomione taśmą](../../../../../translated_images/pl/wio-respeaker-wiring-5.af117c20acf622f3.webp)
 
-    > ![Piny zabezpieczone taśmą](../../../../../translated_images/pl/wio-respeaker-wiring-5.af117c20acf622f3.webp)
+1. Należy podłączyć głośnik.
 
-1. Będziesz musiał dodać głośnik.
+    * Jeśli używasz głośnika z przewodem JST, podłącz go do portu JST na nakładce ReSpeaker.
 
-    * Jeśli używasz głośnika z kablem JST, podłącz go do portu JST na ReSpeaker.
+      ![Głośnik podłączony do nakładki ReSpeaker przewodem JST](../../../../../translated_images/pl/respeaker-jst-speaker.a441d177809df945.webp)
 
-      ![Głośnik podłączony do ReSpeaker za pomocą kabla JST](../../../../../translated_images/pl/respeaker-jst-speaker.a441d177809df945.webp)
+    * Jeśli używasz głośnika z wtykiem 3,5 mm lub słuchawek, podłącz je do gniazda 3,5 mm.
 
-    * Jeśli używasz głośnika z wtykiem 3,5 mm lub słuchawek, włóż je do gniazda 3,5 mm.
+      ![Głośnik podłączony do nakładki ReSpeaker przez gniazdo 3,5 mm](../../../../../translated_images/pl/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
 
-      ![Głośnik podłączony do ReSpeaker przez gniazdo 3,5 mm](../../../../../translated_images/pl/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
+### Zadanie — przygotuj kartę SD
 
-### Zadanie - skonfiguruj kartę SD
+1. Podłącz kartę SD do komputera, używając zewnętrznego czytnika, jeśli komputer nie ma gniazda na kartę SD.
 
-1. Podłącz kartę SD do komputera, używając zewnętrznego czytnika, jeśli nie masz wbudowanego gniazda na karty SD.
+1. Sformatuj kartę SD za pomocą odpowiedniego narzędzia na komputerze. Upewnij się, że używasz systemu plików FAT32 lub exFAT.
 
-1. Sformatuj kartę SD za pomocą odpowiedniego narzędzia na swoim komputerze, upewniając się, że używasz systemu plików FAT32 lub exFAT.
-
-1. Włóż kartę SD do gniazda na karty SD znajdującego się po lewej stronie Wio Terminal, tuż pod przyciskiem zasilania. Upewnij się, że karta jest całkowicie wsunięta i "kliknęła" - możesz potrzebować cienkiego narzędzia lub innej karty SD, aby pomóc ją wsunąć.
+1. Włóż kartę SD do gniazda karty SD po lewej stronie urządzenia Wio Terminal, tuż pod przyciskiem zasilania. Wsuń kartę do końca, aż kliknie — może być potrzebne cienkie narzędzie lub inna karta SD, aby docisnąć ją do końca.
 
     ![Wkładanie karty SD do gniazda pod przełącznikiem zasilania](../../../../../translated_images/pl/wio-sd-card.acdcbe322fa4ee7f.webp)
 
-    > 💁 Aby wyjąć kartę SD, musisz ją lekko wcisnąć, aby się wysunęła. Do tego może być potrzebne cienkie narzędzie, takie jak płaski śrubokręt lub inna karta SD.
+    > 💁 Aby wyjąć kartę SD, wciśnij ją lekko — karta wysunie się z gniazda. Może być do tego potrzebne cienkie narzędzie, na przykład płaski śrubokręt lub inna karta SD.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

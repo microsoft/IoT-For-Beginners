@@ -1,15 +1,15 @@
 # IoT ile Tarım
 
-Nüfus arttıkça tarım üzerindeki talep de artıyor. Mevcut arazi miktarı değişmiyor, ancak iklim değişiyor - bu da çiftçilere, özellikle de yetiştirdikleri ürünlerle kendilerini ve ailelerini beslemek zorunda olan 2 milyar [geçimlik çiftçi](https://wikipedia.org/wiki/Subsistence_agriculture) için daha fazla zorluk getiriyor. IoT, çiftçilerin ne yetiştireceklerine ve ne zaman hasat yapacaklarına dair daha akıllı kararlar almalarına, verimi artırmalarına, manuel iş gücünü azaltmalarına ve zararlıları tespit edip onlarla başa çıkmalarına yardımcı olabilir.
+Nüfus arttıkça tarıma olan talep de artıyor. Kullanılabilir arazi miktarı değişmiyor, ancak iklim değişiyor; bu da çiftçiler için daha fazla zorluk yaratıyor. Özellikle 2 milyar [geçimlik çiftçinin](https://wikipedia.org/wiki/Subsistence_agriculture) karınlarını doyurmak ve ailelerini beslemek için yetiştirdiklerine güvenmesi gerekiyor. IoT, çiftçilerin ne ekecekleri ve ne zaman hasat edecekleri konusunda daha akıllıca kararlar almalarına, verimi artırmalarına, el emeğini azaltmalarına, zararlıları tespit edip bunlarla mücadele etmelerine yardımcı olabilir.
 
 Bu 6 derste, tarımı iyileştirmek ve otomatikleştirmek için Nesnelerin İnterneti'ni nasıl uygulayacağınızı öğreneceksiniz.
 
-> 💁 Bu derslerde bazı bulut kaynakları kullanılacaktır. Eğer bu projedeki tüm dersleri tamamlamazsanız, [Projenizi temizleyin](../clean-up.md) bölümüne göz atmayı unutmayın.
+> 💁 Bu derslerde bazı bulut kaynakları kullanılacak. Bu projedeki tüm dersleri tamamlamazsanız, [projenizi temizlemeyi](../clean-up.md).
 
 ## Konular
 
 1. [IoT ile bitki büyümesini tahmin etme](lessons/1-predict-plant-growth/README.md)
-1. [Toprak nemini tespit etme](lessons/2-detect-soil-moisture/README.md)
+1. [Toprak nemini algılama](lessons/2-detect-soil-moisture/README.md)
 1. [Otomatik bitki sulama](lessons/3-automated-plant-watering/README.md)
 1. [Bitkinizi buluta taşıma](lessons/4-migrate-your-plant-to-the-cloud/README.md)
 1. [Uygulama mantığınızı buluta taşıma](lessons/5-migrate-application-to-the-cloud/README.md)
@@ -17,9 +17,11 @@ Bu 6 derste, tarımı iyileştirmek ve otomatikleştirmek için Nesnelerin İnte
 
 ## Katkıda Bulunanlar
 
-Tüm dersler [Jim Bennett](https://GitHub.com/JimBobBennett) tarafından ♥️ ile yazılmıştır.
+Tüm dersler ♥️ ile [Jim Bennett tarafından yazıldı](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# Rozpoznawanie mowy na tekst - Wio Terminal
+# Mowa na tekst — Wio Terminal
 
-W tej części lekcji napiszesz kod, który przekształci mowę z przechwyconego dźwięku na tekst za pomocą usługi rozpoznawania mowy.
+W tej części lekcji napiszesz kod, który za pomocą usługi rozpoznawania mowy przekształci mowę z nagranego dźwięku na tekst.
 
 ## Wysyłanie dźwięku do usługi rozpoznawania mowy
 
-Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Aby korzystać z tej usługi, najpierw musisz uzyskać token dostępu, a następnie użyć go do dostępu do REST API. Tokeny dostępu wygasają po 10 minutach, więc Twój kod powinien regularnie je odświeżać, aby zawsze były aktualne.
+Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu REST API. Aby skorzystać z tej usługi, najpierw trzeba uzyskać token dostępu, a następnie użyć go do uzyskania dostępu do REST API. Tokeny dostępu wygasają po 10 minutach, dlatego kod powinien regularnie pobierać nowe, aby były zawsze aktualne.
 
-### Zadanie - uzyskanie tokenu dostępu
+### Zadanie — uzyskanie tokenu dostępu
 
-1. Otwórz projekt `smart-timer`, jeśli nie jest jeszcze otwarty.
+1. Otwórz `smart-timer` projekt, jeśli nie jest już otwarty.
 
-1. Dodaj następujące zależności bibliotek do pliku `platformio.ini`, aby uzyskać dostęp do WiFi i obsługiwać JSON:
+1. Dodaj następujące zależności bibliotek do pliku `platformio.ini` aby uzyskać dostęp do Wi-Fi i obsługiwać JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Dodaj następujący kod do pliku nagłówkowego `config.h`:
+1. Dodaj następujący kod do pliku `config.h` nagłówkowego:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Zamień `<SSID>` i `<PASSWORD>` na odpowiednie wartości dla Twojej sieci WiFi.
+    Zastąp `<SSID>` oraz `<PASSWORD>` odpowiednimi wartościami dla swojej sieci Wi-Fi.
 
-    Zamień `<API_KEY>` na klucz API dla Twojego zasobu usługi rozpoznawania mowy. Zamień `<LOCATION>` na lokalizację, którą wybrałeś podczas tworzenia zasobu usługi rozpoznawania mowy.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Zamień `<LANGUAGE>` na nazwę lokalizacji języka, w którym będziesz mówić, na przykład `en-GB` dla angielskiego lub `zn-HK` dla kantońskiego. Listę obsługiwanych języków i ich nazw lokalizacji znajdziesz w [dokumentacji wsparcia językowego i głosowego na stronie Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Stała `TOKEN_URL` to adres URL wydawcy tokenów bez lokalizacji. Lokalizacja zostanie dodana później, aby uzyskać pełny adres URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Podobnie jak w przypadku połączenia z Custom Vision, musisz użyć połączenia HTTPS, aby połączyć się z usługą wydawania tokenów. Na końcu pliku `config.h` dodaj następujący kod:
+1. Podobnie jak w przypadku łączenia się z Custom Vision, do połączenia z usługą wydającą tokeny trzeba użyć połączenia HTTPS. Na końcu `config.h`, dodaj następujący kod:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Jest to ten sam certyfikat, którego używałeś podczas łączenia się z Custom Vision.
+    To ten sam certyfikat, którego użyto podczas łączenia się z Custom Vision.
 
-1. Dodaj dyrektywę include dla pliku nagłówkowego WiFi oraz pliku nagłówkowego config na początku pliku `main.cpp`:
+1. Dodaj dyrektywy include dla pliku nagłówkowego Wi-Fi i pliku nagłówkowego konfiguracji na początku pliku `main.cpp` :
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     #include "config.h"
     ```
 
-1. Dodaj kod do połączenia z WiFi w pliku `main.cpp` powyżej funkcji `setup`:
+1. Dodaj kod łączący się z Wi-Fi w pliku `main.cpp` powyżej funkcji `setup` :
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-1. Wywołaj tę funkcję w funkcji `setup` po ustanowieniu połączenia szeregowego:
+1. Wywołaj tę funkcję z funkcji `setup` po nawiązaniu połączenia szeregowego:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Utwórz nowy plik nagłówkowy w folderze `src` o nazwie `speech_to_text.h`. W tym pliku nagłówkowym dodaj następujący kod:
+1. Utwórz nowy plik nagłówkowy w folderze `src` o nazwie `speech_to_text.h`. Dodaj do tego pliku nagłówkowego następujący kod:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     SpeechToText speechToText;
     ```
 
-    Zawiera to niezbędne pliki nagłówkowe dla połączenia HTTP, konfiguracji oraz plik nagłówkowy `mic.h`, a także definiuje klasę `SpeechToText`, zanim zadeklaruje instancję tej klasy, która będzie używana później.
+    Zawiera on niezbędne pliki nagłówkowe do połączenia HTTP, konfiguracji i plik `mic.h` nagłówkowy, a także definiuje klasę o nazwie `SpeechToText`, po czym deklaruje jej instancję, której można użyć później.
 
-1. Dodaj następujące dwa pola do sekcji `private` tej klasy:
+1. Dodaj następujące 2 pola do sekcji `private` tej klasy:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` to klient WiFi używający HTTPS, który będzie używany do uzyskania tokenu dostępu. Token ten zostanie następnie zapisany w `_access_token`.
+    Pole `_token_client` to klient Wi-Fi korzystający z HTTPS, który będzie używany do pobierania tokenu dostępu. Token zostanie następnie zapisany w `_access_token`.
 
-1. Dodaj następującą metodę do sekcji `private`:
+1. Dodaj następującą metodę do sekcji `private` :
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-    Kod ten buduje adres URL dla API wydawcy tokenów, używając lokalizacji zasobu mowy. Następnie tworzy `HTTPClient`, aby wykonać żądanie sieciowe, konfigurując je do użycia klienta WiFi z certyfikatem punktów końcowych tokenów. Ustawia klucz API jako nagłówek dla wywołania. Następnie wykonuje żądanie POST, aby uzyskać certyfikat, ponawiając próbę w przypadku błędów. Na końcu zwracany jest token dostępu.
+    Ten kod tworzy adres URL interfejsu API usługi wydającej token, używając lokalizacji zasobu usługi rozpoznawania mowy. Następnie tworzy obiekt `HTTPClient` do wykonania żądania internetowego i konfiguruje go tak, aby korzystał z klienta Wi-Fi skonfigurowanego z certyfikatem punktu końcowego tokenu. Ustawia klucz API jako nagłówek żądania. Następnie wysyła żądanie POST, aby pobrać certyfikat, ponawiając próbę w razie błędów. Na koniec zwraca token dostępu.
 
-1. W sekcji `public` dodaj metodę do uzyskania tokenu dostępu. Będzie ona potrzebna w późniejszych lekcjach do konwersji tekstu na mowę.
+1. Do sekcji `public` dodaj metodę pobierającą token dostępu. Będzie ona potrzebna w kolejnych lekcjach do przekształcania tekstu na mowę.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-1. W sekcji `public` dodaj metodę `init`, która konfiguruje klienta tokenów:
+1. Do sekcji `public` dodaj metodę `init` konfigurującą klienta tokenu:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-    Ustawia to certyfikat na kliencie WiFi, a następnie uzyskuje token dostępu.
+    Ta metoda ustawia certyfikat klienta Wi-Fi, a następnie pobiera token dostępu.
 
-1. W pliku `main.cpp` dodaj ten nowy plik nagłówkowy do dyrektyw include:
+1. W pliku `main.cpp`dodaj ten nowy plik nagłówkowy do dyrektyw include:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Zainicjalizuj klasę `SpeechToText` na końcu funkcji `setup`, po wywołaniu `mic.init`, ale przed zapisaniem `Ready` do monitora szeregowego:
+1. Zainicjuj klasę `SpeechToText` na końcu funkcji `setup` , po wywołaniu `mic.init` , ale przed zapisaniem `Ready` w monitorze portu szeregowego:
 
     ```cpp
     speechToText.init();
     ```
 
-### Zadanie - odczyt dźwięku z pamięci flash
+### Zadanie — odczyt dźwięku z pamięci flash
 
-1. W wcześniejszej części tej lekcji dźwięk został nagrany do pamięci flash. Ten dźwięk będzie musiał zostać przesłany do REST API usługi rozpoznawania mowy, więc musi zostać odczytany z pamięci flash. Nie można go załadować do bufora w pamięci, ponieważ byłby zbyt duży. Klasa `HTTPClient`, która wykonuje wywołania REST, może przesyłać dane za pomocą strumienia Arduino - klasy, która może ładować dane w małych kawałkach, przesyłając je jeden po drugim jako część żądania. Za każdym razem, gdy wywołasz `read` na strumieniu, zwraca on następny blok danych. Można utworzyć strumień Arduino, który będzie odczytywał dane z pamięci flash. Utwórz nowy plik o nazwie `flash_stream.h` w folderze `src` i dodaj do niego następujący kod:
+1. We wcześniejszej części tej lekcji dźwięk został zapisany w pamięci flash. Trzeba go wysłać do interfejsu REST API Speech Services, dlatego należy odczytać go z pamięci flash. Nie można załadować go do bufora w pamięci, ponieważ byłby zbyt duży. Klasa `HTTPClient` wykonująca wywołania REST może przesyłać dane strumieniowo za pomocą strumienia Arduino — klasy, która może ładować dane w małych fragmentach i wysyłać je pojedynczo w ramach żądania. Każde wywołanie metody `read` na strumieniu zwraca kolejny blok danych. Można utworzyć strumień Arduino, który odczytuje dane z pamięci flash. Utwórz nowy plik o nazwie `flash_stream.h` w folderze `src` i dodaj do niego następujący kod:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     };
     ```
 
-    Deklaruje to klasę `FlashStream`, dziedziczącą po klasie `Stream` Arduino. Jest to klasa abstrakcyjna - klasy pochodne muszą zaimplementować kilka metod, zanim klasa będzie mogła zostać zainicjalizowana, a te metody są zdefiniowane w tej klasie.
+    Ten kod deklaruje klasę `FlashStream` , pochodną klasy Arduino `Stream` . Jest to klasa abstrakcyjna — zanim będzie można utworzyć jej instancję, klasy pochodne muszą zaimplementować kilka metod, które zdefiniowano w tej klasie.
 
-    ✅ Więcej o strumieniach Arduino przeczytasz w [dokumentacji Arduino Stream](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Dodaj następujące pola do sekcji `private`:
+1. Dodaj następujące pola do sekcji `private` :
 
     ```cpp
     size_t _pos;
@@ -263,7 +263,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Definiuje to tymczasowy bufor do przechowywania danych odczytanych z pamięci flash, wraz z polami do przechowywania bieżącej pozycji podczas odczytu z bufora, bieżącego adresu do odczytu z pamięci flash oraz urządzenia pamięci flash.
+    Definiuje to tymczasowy bufor do przechowywania danych odczytanych z pamięci flash, a także pola przechowujące bieżącą pozycję odczytu w buforze, bieżący adres odczytu w pamięci flash oraz urządzenie pamięci flash.
 
 1. W sekcji `private` dodaj następującą metodę:
 
@@ -276,9 +276,9 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-    Kod ten odczytuje dane z pamięci flash pod bieżącym adresem i zapisuje je w buforze. Następnie zwiększa adres, aby kolejne wywołanie odczytało następny blok pamięci. Bufor jest rozmiarowany na podstawie największego kawałka, który `HTTPClient` wyśle do REST API jednorazowo.
+    Ten kod odczytuje dane z pamięci flash pod bieżącym adresem i zapisuje je w buforze. Następnie zwiększa adres, aby kolejne wywołanie odczytało następny blok pamięci. Rozmiar bufora zależy od największego fragmentu, jaki `HTTPClient` wyśle jednorazowo do interfejsu REST API.
 
-    > 💁 Wymazywanie pamięci flash musi być wykonywane przy użyciu rozmiaru ziarna, natomiast odczyt nie.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
 1. W sekcji `public` tej klasy dodaj konstruktor:
 
@@ -293,9 +293,9 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-    Konstruktor ten ustawia wszystkie pola, aby rozpocząć odczyt od początku bloku pamięci flash, i ładuje pierwszy kawałek danych do bufora.
+    Ten konstruktor inicjuje wszystkie pola tak, aby odczyt rozpoczynał się od początku bloku pamięci flash, i ładuje pierwszy fragment danych do bufora.
 
-1. Zaimplementuj metodę `write`. Ten strumień będzie tylko odczytywał dane, więc może nic nie robić i zwracać 0:
+1. Zaimplementuj metodę `write` . Ten strumień będzie służył wyłącznie do odczytu danych, więc ta metoda może nic nie robić i zwracać 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-1. Zaimplementuj metodę `peek`. Zwraca ona dane w bieżącej pozycji bez przesuwania strumienia. Wywołanie `peek` wielokrotnie zawsze zwróci te same dane, o ile żadne dane nie zostaną odczytane ze strumienia.
+1. Zaimplementuj metodę `peek` . Zwraca ona dane z bieżącej pozycji, nie przesuwając strumienia. Wielokrotne wywołanie metody `peek` zawsze zwróci te same dane, o ile ze strumienia nie zostaną odczytane żadne dane.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-1. Zaimplementuj funkcję `available`. Zwraca ona, ile bajtów można odczytać ze strumienia, lub -1, jeśli strumień jest zakończony. W tej klasie maksymalna dostępna ilość danych nie będzie większa niż rozmiar kawałka klienta HTTP. Gdy ten strumień jest używany w kliencie HTTP, wywołuje on tę funkcję, aby sprawdzić, ile danych jest dostępnych, a następnie żąda tej ilości danych do wysłania do REST API. Nie chcemy, aby każdy kawałek był większy niż rozmiar kawałka klienta HTTP, więc jeśli dostępne jest więcej, zwracany jest rozmiar kawałka. Jeśli mniej, zwracana jest dostępna ilość. Po przesłaniu wszystkich danych zwracane jest -1.
+1. Zaimplementuj funkcję `available` . Zwraca ona liczbę bajtów, które można odczytać ze strumienia, lub -1, jeśli strumień został wyczerpany. W przypadku tej klasy maksymalna dostępna ilość danych nie przekroczy rozmiaru fragmentu HTTPClient. Gdy ten strumień jest używany w kliencie HTTP, klient wywołuje tę funkcję, aby sprawdzić, ile danych jest dostępnych, a następnie żąda takiej ilości danych do wysłania do interfejsu REST API. Nie chcemy, aby rozmiar któregokolwiek fragmentu przekraczał rozmiar fragmentu klienta HTTP, więc jeśli dostępnych jest więcej danych, zwracany jest rozmiar fragmentu. Jeśli dostępnych jest ich mniej, zwracana jest dostępna ilość. Po przesłaniu wszystkich danych zwracana jest wartość -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-1. Zaimplementuj metodę `read`, aby zwrócić następny bajt z bufora, zwiększając pozycję. Jeśli pozycja przekroczy rozmiar bufora, bufor zostaje wypełniony następnym blokiem z pamięci flash, a pozycja zostaje zresetowana.
+1. Zaimplementuj metodę `read` , aby zwracała kolejny bajt z bufora i zwiększała pozycję. Jeśli pozycja przekracza rozmiar bufora, metoda wypełnia bufor następnym blokiem z pamięci flash i zeruje pozycję.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-1. W pliku nagłówkowym `speech_to_text.h` dodaj dyrektywę include dla tego nowego pliku nagłówkowego:
+1. W pliku `speech_to_text.h` nagłówkowym dodaj dyrektywę include dla tego nowego pliku nagłówkowego:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Zadanie - konwersja mowy na tekst
+### Zadanie — przekształcanie mowy na tekst
 
-1. Mowę można przekształcić na tekst, przesyłając dźwięk do usługi rozpoznawania mowy za pomocą REST API. REST API ma inny certyfikat niż wydawca tokenów, więc dodaj następujący kod do pliku nagłówkowego `config.h`, aby zdefiniować ten certyfikat:
+1. Mowę można przekształcić na tekst, wysyłając dźwięk do usługi Speech za pośrednictwem interfejsu REST API. To REST API używa innego certyfikatu niż usługa wydająca tokeny, dlatego dodaj następujący kod do pliku `config.h` nagłówkowego, aby zdefiniować ten certyfikat:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Dodaj stałą do tego pliku dla adresu URL usługi mowy bez lokalizacji. Lokalizacja i język zostaną dodane później, aby uzyskać pełny adres URL.
+1. Dodaj do tego pliku stałą zawierającą adres URL usługi rozpoznawania mowy bez lokalizacji. Później zostanie on połączony z lokalizacją i językiem, aby utworzyć pełny adres URL.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. W pliku nagłówkowym `speech_to_text.h`, w sekcji `private` klasy `SpeechToText`, zdefiniuj pole dla klienta WiFi używającego certyfikatu usługi mowy:
+1. W pliku `speech_to_text.h` nagłówkowym, w sekcji `private` klasy `SpeechToText` zdefiniuj pole dla klienta Wi-Fi korzystającego z certyfikatu usługi rozpoznawania mowy:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. W metodzie `init` ustaw certyfikat na tym kliencie WiFi:
+1. W metodzie `init` ustaw certyfikat tego klienta Wi-Fi:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Dodaj następujący kod do sekcji `public` klasy `SpeechToText`, aby zdefiniować metodę konwersji mowy na tekst:
+1. Dodaj następujący kod do sekcji `public` klasy `SpeechToText` , aby zdefiniować metodę przekształcającą mowę na tekst:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-1. Dodaj następujący kod do tej metody, aby utworzyć klienta HTTP używającego klienta WiFi skonfigurowanego z certyfikatem usługi mowy oraz używającego adresu URL usługi mowy ustawionego z lokalizacją i językiem:
+1. Dodaj następujący kod do tej metody, aby utworzyć klienta HTTP korzystającego z klienta Wi-Fi skonfigurowanego z certyfikatem usługi rozpoznawania mowy oraz z adresem URL tej usługi uzupełnionym o lokalizację i język:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     httpClient.begin(_speech_client, url);
     ```
 
-1. Na połączeniu należy ustawić kilka nagłówków:
+1. W połączeniu trzeba ustawić niektóre nagłówki:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Ustawia to nagłówki dla autoryzacji za pomocą tokenu dostępu, formatu audio za pomocą częstotliwości próbkowania oraz ustawia, że klient oczekuje wyniku w formacie JSON.
+    Ten kod ustawia nagłówki dotyczące autoryzacji za pomocą tokenu dostępu i formatu dźwięku określonego przez częstotliwość próbkowania, a także informuje, że klient oczekuje wyniku w formacie JSON.
 
-1. Po tym dodaj następujący kod, aby wykonać wywołanie REST API:
+1. Następnie dodaj poniższy kod, aby wykonać wywołanie REST API:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     Serial.println("Speech sent!");
     ```
 
-    Tworzy to `FlashStream` i używa go do przesyłania danych do REST API.
+    Ten kod tworzy obiekt `FlashStream` i używa go do strumieniowego przesyłania danych do interfejsu REST API.
 
-1. Poniżej tego dodaj następujący kod:
+1. Poniżej dodaj następujący kod:
 
     ```cpp
     String text = "";
@@ -483,13 +483,13 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     }
     ```
 
-    Kod ten sprawdza kod odpowiedzi.
+    Ten kod sprawdza kod odpowiedzi.
 
-    Jeśli jest to 200, kod dla sukcesu, wynik jest pobierany, dekodowany z JSON, a właściwość `DisplayText` jest ustawiana w zmiennej `text`. Jest to właściwość, w której zwracana jest tekstowa wersja mowy.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Jeśli kod odpowiedzi to 401, token dostępu wygasł (te tokeny są ważne tylko przez 10 minut). Żądany jest nowy token dostępu, a wywołanie jest wykonywane ponownie.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    W przeciwnym razie błąd jest wysyłany do monitora szeregowego, a `text` pozostaje pusty.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
 1. Dodaj następujący kod na końcu tej metody, aby zamknąć klienta HTTP i zwrócić tekst:
 
@@ -499,14 +499,14 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     return text;
     ```
 
-1. W pliku `main.cpp` wywołaj nową metodę `convertSpeechToText` w funkcji `processAudio`, a następnie zaloguj mowę do monitora szeregowego:
+1. W pliku `main.cpp` wywołaj tę nową metodę `convertSpeechToText` w funkcji `processAudio` , a następnie wyświetl rozpoznaną mowę w monitorze portu szeregowego:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Zbuduj ten kod, wgraj go na swój Wio Terminal i przetestuj przez monitor szeregowy. Gdy zobaczysz `Ready` w monitorze szeregowym, naciśnij przycisk C (ten po lewej stronie, najbliżej przełącznika zasilania) i mów. 4 sekundy dźwięku zostaną przechwycone, a następnie przekształcone na tekst.
+1. Skompiluj ten kod, wgraj go do urządzenia Wio Terminal i przetestuj go za pomocą monitora portu szeregowego. Gdy zobaczysz `Ready` w monitorze portu szeregowego, naciśnij przycisk C (ten po lewej stronie, najbliżej przełącznika zasilania)i zacznij mówić. Zostaną nagrane 4 sekundy dźwięku, a następnie dźwięk zostanie przekształcony na tekst.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,9 +525,13 @@ Dźwięk można przesłać do usługi rozpoznawania mowy za pomocą REST API. Ab
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Kod ten znajdziesz w folderze [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Twój program rozpoznawania mowy na tekst zakończył się sukcesem!
+😀 Program przekształcający mowę na tekst działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

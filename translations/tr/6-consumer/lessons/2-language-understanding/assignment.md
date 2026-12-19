@@ -1,19 +1,21 @@
-# Zamanlayıcıyı İptal Et
+# Zamanlayıcıyı iptal et
 
 ## Talimatlar
 
-Bu derste şu ana kadar bir zamanlayıcı ayarlamayı anlayan bir model eğittiniz. Bir başka faydalı özellik ise zamanlayıcıyı iptal etmektir - belki ekmeğiniz hazırdır ve zamanlayıcı süresi dolmadan fırından çıkarılabilir.
+Bu derste şimdiye kadar bir zamanlayıcı ayarlamayı anlaması için bir model eğittiniz. Bir diğer kullanışlı özellik de zamanlayıcıyı iptal etmektir; belki ekmeğiniz hazırdır ve zamanlayıcı dolmadan fırından çıkarılabilir.
 
-LUIS uygulamanıza zamanlayıcıyı iptal etmek için yeni bir niyet ekleyin. Bu niyet için herhangi bir varlık gerekmez, ancak bazı örnek cümlelere ihtiyaç duyacaktır. Eğer bu niyet en üst niyet olarak algılanırsa, bunu sunucusuz kodunuzda ele alın, niyetin tanındığını kaydedin ve uygun bir yanıt döndürün.
+Zamanlayıcıyı iptal etmek için LUIS uygulamanıza yeni bir intent ekleyin. Herhangi bir entity gerekmeyecek, ancak bazı örnek cümlelere ihtiyaç duyacak. En üstteki intent buysa, sunucusuz kodunuzda bunu işleyin; intent'in tanındığını günlüğe kaydedin ve uygun bir yanıt döndürün.
 
-## Değerlendirme Kriterleri
+## Değerlendirme Ölçütleri
 
-| Kriter | Örnek Niteliğinde | Yeterli | Geliştirmeye Açık |
-| ------- | ----------------- | ------- | ----------------- |
-| Zamanlayıcıyı iptal etme niyetini LUIS uygulamasına ekleme | Niyeti ekleyip modeli eğitebildi | Niyeti ekleyebildi ancak modeli eğitemedi | Niyeti ekleyip modeli eğitemedi |
-| Niyeti sunucusuz uygulamada ele alma | Niyeti en üst niyet olarak algılayıp kaydedebildi | Niyeti en üst niyet olarak algılayabildi | Niyeti en üst niyet olarak algılayamadı |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+| Zamanlayıcıyı iptal etme intent'ini LUIS uygulamasına ekleyin | Intent'i ekleyip modeli eğitebildi | Intent'i ekleyebildi ancak modeli eğitemedi | Intent'i ekleyip modeli eğitemedi  |
+| Intent'i sunucusuz uygulamada işleyin | Intent'i en üstteki intent olarak algılayıp günlüğe kaydedebildi | Intent'i en üstteki intent olarak algılayabildi | Intent'i en üstteki intent olarak algılayamadı |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,81 +1,81 @@
-# Toprak Nemini Ölç - Wio Terminal
+# Toprak nemini ölçme - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inize kapasitif bir toprak nem sensörü ekleyecek ve ondan değerler okuyacaksınız.
+Bu ders bölümünde Wio Terminal'inize kapasitif bir toprak nemi sensörü ekleyecek ve sensörden değerler okuyacaksınız.
 
 ## Donanım
 
-Wio Terminal için bir kapasitif toprak nem sensörüne ihtiyacınız var.
+Wio Terminal için kapasitif bir toprak nemi sensörü gerekir.
 
-Kullanacağınız sensör, toprağın nemini, toprağın kapasitansını algılayarak ölçen bir [Kapasitif Toprak Nem Sensörü](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html). Toprağın nemi değiştikçe bu özellik de değişir. Toprak nemi arttıkça, voltaj azalır.
+Kullanacağınız sensör bir [Kapasitif Toprak Nemi Sensörü](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), toprağın nemi değiştikçe değişen bir özellik olan toprağın kapasitansını algılayarak toprak nemini ölçer. Toprak nemi arttıkça gerilim azalır.
 
-Bu bir analog sensördür, bu nedenle Wio Terminal üzerindeki analog pinlere bağlanır ve 0-1.023 arasında bir değer oluşturmak için dahili bir ADC kullanır.
+Bu analog bir sensördür; bu nedenle Wio Terminal'deki analog pinlere bağlanır ve yerleşik bir ADC kullanarak 0-1.023 aralığında bir değer oluşturur.
 
-### Toprak nem sensörünü bağlayın
+### Toprak nemi sensörünü bağlama
 
-Grove toprak nem sensörü, Wio Terminal'in analog/dijital olarak yapılandırılabilir portuna bağlanabilir.
+Grove toprak nemi sensörü, Wio Terminal'in yapılandırılabilir analog/dijital bağlantı noktasına bağlanabilir.
 
-#### Görev - toprak nem sensörünü bağlayın
+#### Görev - toprak nemi sensörünü bağlama
 
-Toprak nem sensörünü bağlayın.
+Toprak nemi sensörünü bağlayın.
 
-![Bir Grove toprak nem sensörü](../../../../../translated_images/tr/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Bir Grove toprak nemi sensörü](../../../../../translated_images/tr/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Grove kablosunun bir ucunu toprak nem sensöründeki sokete takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Grove kablosunun bir ucunu toprak nemi sensöründeki yuvaya takın. Yalnızca tek yönde takılabilir.
 
-1. Wio Terminal'inizi bilgisayarınızdan veya başka bir güç kaynağından ayırarak, Grove kablosunun diğer ucunu ekranı size dönük şekilde sağ taraftaki Grove soketine bağlayın. Bu, güç düğmesinden en uzak olan sokettir.
+1. Wio Terminal bilgisayarınıza veya başka bir güç kaynağına bağlı değilken Grove kablosunun diğer ucunu, ekrana baktığınızda Wio Terminal'in sağ tarafında bulunan Grove yuvasına takın. Bu yuva, güç düğmesinden en uzakta olan yuvadır.
 
-![Grove toprak nem sensörü sağ sokete bağlı](../../../../../translated_images/tr/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Sağdaki yuvaya bağlanmış Grove toprak nemi sensörü](../../../../../translated_images/tr/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Toprak nem sensörünü toprağa yerleştirin. Sensör üzerinde bir 'en yüksek pozisyon çizgisi' vardır - sensör boyunca uzanan beyaz bir çizgi. Sensörü bu çizgiye kadar, ancak çizgiyi geçmeyecek şekilde yerleştirin.
+1. Toprak nemi sensörünü toprağa yerleştirin. Sensörün üzerinde beyaz bir çizgiyle belirtilen bir "en yüksek konum çizgisi" vardır. Sensörü bu çizgiye kadar, ancak çizgiyi aşmayacak şekilde toprağa yerleştirin.
 
-![Topraktaki Grove toprak nem sensörü](../../../../../translated_images/tr/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Toprağa yerleştirilmiş Grove toprak nemi sensörü](../../../../../translated_images/tr/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Artık Wio Terminal'inizi bilgisayarınıza bağlayabilirsiniz.
+1. Artık Wio Terminal'i bilgisayarınıza bağlayabilirsiniz.
 
-## Toprak nem sensörünü programlayın
+## Toprak nemi sensörünü programlama
 
-Wio Terminal artık bağlı toprak nem sensörünü kullanacak şekilde programlanabilir.
+Artık Wio Terminal, bağlı toprak nemi sensörünü kullanacak şekilde programlanabilir.
 
-### Görev - toprak nem sensörünü programlayın
+### Görev - toprak nemi sensörünü programlama
 
 Cihazı programlayın.
 
-1. PlatformIO kullanarak yepyeni bir Wio Terminal projesi oluşturun. Bu projeye `soil-moisture-sensor` adını verin. `setup` fonksiyonuna seri portu yapılandırmak için kod ekleyin.
+1. PlatformIO kullanarak yepyeni bir Wio Terminal projesi oluşturun. Bu projeye şu adı verin `soil-moisture-sensor`. İçine kod ekleyerek `setup` işlevinde seri bağlantı noktasını yapılandırın.
 
-    > ⚠️ Gerekirse [1. proje, 1. dersteki PlatformIO projesi oluşturma talimatlarına](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project) başvurabilirsiniz.
+    > ⚠️ Gerekirse [1. proje, 1. derste PlatformIO projesi oluşturma talimatlarına başvurabilirsiniz](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Bu sensör için bir kütüphane yoktur, bunun yerine analog pinden okumak için yerleşik Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) fonksiyonunu kullanabilirsiniz. Başlangıç olarak, `setup` fonksiyonuna aşağıdaki kodu ekleyerek analog pini giriş olarak yapılandırın, böylece bu pinden değerler okunabilir.
+1. Bu sensör için bir kitaplık yok; bunun yerine yerleşik Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) işlevini kullanarak analog pinden okuyabilirsiniz. Değerlerin okunabilmesi için analog pini giriş olarak yapılandırın ve aşağıdaki kodu `setup` işlevine ekleyerek başlayın.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Bu, `A0` pinini, voltajın okunabileceği bir giriş pini olarak ayarlar.
+    Bu kod, `A0` pinini, birleşik analog/dijital pini, gerilimin okunabileceği bir giriş pini olarak ayarlar.
 
-1. `loop` fonksiyonuna bu pinden voltaj okumak için aşağıdaki kodu ekleyin:
+1. Gerilimi bu pinden okumak için aşağıdaki kodu `loop` işlevine ekleyin:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Bu kodun altına, değeri seri porta yazdırmak için aşağıdaki kodu ekleyin:
+1. Bu kodun altına, değeri seri bağlantı noktasına yazdırmak için aşağıdaki kodu ekleyin:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Son olarak, 10 saniyelik bir gecikme ekleyin:
+1. Son olarak, kodun sonuna 10 saniyelik bir gecikme ekleyin:
 
     ```cpp
     delay(10000);
     ```
 
-1. Kodu derleyin ve Wio Terminal'e yükleyin.
+1. Kodu derleyip Wio Terminal'e yükleyin.
 
-    > ⚠️ Gerekirse [1. proje, 1. dersteki PlatformIO projesi oluşturma talimatlarına](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app) başvurabilirsiniz.
+    > ⚠️ Gerekirse [1. proje, 1. derste PlatformIO projesi oluşturma talimatlarına başvurabilirsiniz](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kod yüklendikten sonra, seri monitörü kullanarak toprak nemini izleyebilirsiniz. Toprağa biraz su ekleyin veya sensörü topraktan çıkarın ve değerin nasıl değiştiğini görün.
+1. Yükleme tamamlandıktan sonra seri monitörü kullanarak toprak nemini izleyebilirsiniz. Toprağa biraz su ekleyin veya sensörü topraktan çıkarın ve değerin nasıl değiştiğini gözlemleyin.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,13 +96,15 @@ Cihazı programlayın.
     Soil Moisture: 391
     ```
 
-    Yukarıdaki örnek çıktıda, su eklendikçe voltajın düştüğünü görebilirsiniz.
+    Yukarıdaki örnek çıktıda su eklendikçe gerilimin düştüğünü görebilirsiniz.
 
-> 💁 Bu kodu [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) klasöründe bulabilirsiniz.
+> 💁 Bu kodu [kod/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 Toprak nem sensörü programınız başarılı oldu!
+😀 Toprak nemi sensörü programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

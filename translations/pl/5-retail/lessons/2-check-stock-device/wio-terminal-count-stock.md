@@ -1,26 +1,26 @@
-# Liczenie zapasów za pomocą urządzenia IoT - Wio Terminal
+# Zliczaj zapasy za pomocą urządzenia IoT — Wio Terminal
 
-Połączenie przewidywań i ich ramki ograniczającej może być użyte do liczenia zapasów na obrazie.
+Połączenie predykcji i ich ramek ograniczających można wykorzystać do zliczania zapasów na obrazie.
 
-## Liczenie zapasów
+## Zliczanie zapasów
 
-![4 puszki koncentratu pomidorowego z ramkami ograniczającymi wokół każdej puszki](../../../../../translated_images/pl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 puszki koncentratu pomidorowego, każda otoczona ramką ograniczającą](../../../../../translated_images/pl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Jeśli to nakładanie byłoby znacznie większe, ramki mogłyby wskazywać na ten sam obiekt. Aby poprawnie policzyć obiekty, należy ignorować ramki z istotnym nakładaniem się.
+Na powyższym obrazie ramki ograniczające nieznacznie na siebie zachodzą. Gdyby ich część wspólna była znacznie większa, mogłoby to oznaczać, że wskazują ten sam obiekt. Aby poprawnie zliczyć obiekty, należy ignorować ramki, które w znacznym stopniu na siebie zachodzą.
 
-### Zadanie - liczenie zapasów ignorując nakładanie się
+### Zadanie — zliczanie zapasów z pominięciem nakładających się ramek
 
-1. Otwórz swój projekt `stock-counter`, jeśli nie jest już otwarty.
+1. Otwórz swój `stock-counter` projekt, jeśli nie jest już otwarty.
 
-1. Nad funkcją `processPredictions` dodaj następujący kod:
+1. Nad `processPredictions` funkcją dodaj następujący kod:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Ten kod definiuje procent nakładania się, który jest akceptowalny, zanim ramki ograniczające zostaną uznane za ten sam obiekt. 0.20 oznacza 20% nakładania się.
+    Określa on dopuszczalny procent nakładania się ramek, zanim zostaną uznane za wskazujące ten sam obiekt. Wartość 0.20 oznacza nakładanie się w 20%.
 
-1. Poniżej tego, ale nadal nad funkcją `processPredictions`, dodaj następujący kod do obliczenia nakładania się między dwoma prostokątami:
+1. Poniżej tego miejsca, a powyżej `processPredictions` funkcji dodaj następujący kod, aby obliczyć część wspólną dwóch prostokątów:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     }
     ```
 
-    Ten kod definiuje strukturę `Point` do przechowywania punktów na obrazie oraz strukturę `Rect` do definiowania prostokąta za pomocą współrzędnych górnego lewego i dolnego prawego rogu. Następnie definiuje funkcję `area`, która oblicza powierzchnię prostokąta na podstawie współrzędnych górnego lewego i dolnego prawego rogu.
+    Ten kod definiuje strukturę `Point` do przechowywania punktów na obrazie oraz strukturę `Rect` do definiowania prostokąta za pomocą współrzędnych lewego górnego i prawego dolnego rogu. Następnie definiuje `area` funkcję obliczającą pole prostokąta na podstawie współrzędnych lewego górnego i prawego dolnego rogu.
 
-    Kolejno definiuje funkcję `overlappingArea`, która oblicza powierzchnię nakładania się dwóch prostokątów. Jeśli się nie nakładają, zwraca 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Poniżej funkcji `overlappingArea` zadeklaruj funkcję do konwersji ramki ograniczającej na `Rect`:
+1. Poniżej `overlappingArea` funkcji zadeklaruj funkcję konwertującą ramkę ograniczającą na `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     }
     ```
 
-    Funkcja ta pobiera przewidywanie z detektora obiektów, wyodrębnia ramkę ograniczającą i używa wartości z ramki do zdefiniowania prostokąta. Prawa strona jest obliczana jako lewa plus szerokość. Dolna jako górna plus wysokość.
+    Pobiera ona predykcję z detektora obiektów, wyodrębnia ramkę ograniczającą i na podstawie jej wartości definiuje prostokąt. Prawą krawędź oblicza się, dodając szerokość do lewej krawędzi. Dolną krawędź oblicza się, dodając wysokość do górnej krawędzi.
 
-1. Przewidywania muszą być porównane ze sobą, a jeśli dwa przewidywania mają nakładanie się większe niż próg, jedno z nich musi zostać usunięte. Próg nakładania się jest procentem, więc musi być pomnożony przez rozmiar najmniejszej ramki ograniczającej, aby sprawdzić, czy nakładanie się przekracza określony procent ramki, a nie procent całego obrazu. Zacznij od usunięcia zawartości funkcji `processPredictions`.
+1. Predykcje należy porównać ze sobą. Jeśli dwie predykcje nakładają się na siebie w stopniu przekraczającym próg, jedną z nich trzeba usunąć. Próg nakładania się jest wartością procentową, dlatego trzeba pomnożyć go przez pole najmniejszej ramki ograniczającej, aby sprawdzić, czy część wspólna przekracza podany procent pola ramki, a nie całego obrazu. Zacznij od usunięcia zawartości `processPredictions` funkcji.
 
-1. Dodaj następujący kod do pustej funkcji `processPredictions`:
+1. Dodaj poniższy kod do pustej `processPredictions` funkcji:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     }
     ```
 
-    Ten kod deklaruje wektor do przechowywania przewidywań, które się nie nakładają. Następnie przechodzi przez wszystkie przewidywania, tworząc `Rect` z ramki ograniczającej.
+    Ten kod deklaruje wektor do przechowywania predykcji, które nie nakładają się na siebie. Następnie przechodzi przez wszystkie predykcje, tworząc `Rect` na podstawie ramki ograniczającej.
 
-    Następnie kod przechodzi przez pozostałe przewidywania, zaczynając od tego, które jest po bieżącym przewidywaniu. Zapobiega to wielokrotnemu porównywaniu przewidywań - gdy 1 i 2 zostały porównane, nie ma potrzeby porównywania 2 z 1, tylko z 3, 4 itd.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Dla każdej pary przewidywań obliczana jest powierzchnia nakładania się. Następnie jest ona porównywana z powierzchnią najmniejszej ramki ograniczającej - jeśli nakładanie się przekracza próg procentowy najmniejszej ramki, przewidywanie jest oznaczane jako niezaliczone. Jeśli po porównaniu wszystkich nakładań przewidywanie przechodzi testy, jest dodawane do kolekcji `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 To bardzo uproszczony sposób usuwania nakładań, po prostu usuwając pierwsze z pary nakładających się. W kodzie produkcyjnym warto dodać więcej logiki, na przykład uwzględniając nakładania się między wieloma obiektami lub sytuację, gdy jedna ramka ograniczająca jest zawarta w innej.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Po tym dodaj następujący kod do wysyłania szczegółów zaliczonych przewidywań do monitora szeregowego:
+1. Następnie dodaj poniższy kod, aby wysłać szczegóły zaakceptowanych predykcji do monitora portu szeregowego:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     }
     ```
 
-    Ten kod przechodzi przez zaliczone przewidywania i drukuje ich szczegóły na monitorze szeregowym.
+    Ten kod przechodzi przez zaakceptowane predykcje i wyświetla ich szczegóły w monitorze portu szeregowego.
 
-1. Poniżej tego dodaj kod do drukowania liczby policzonych przedmiotów na monitorze szeregowym:
+1. Poniżej dodaj kod wyświetlający w monitorze portu szeregowego liczbę zliczonych przedmiotów:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     Serial.println(" stock items.");
     ```
 
-    Liczba ta może być następnie wysłana do usługi IoT, aby ostrzec, jeśli poziomy zapasów są niskie.
+    Można je następnie wysłać do usługi IoT, aby otrzymać alert o niskim stanie zapasów.
 
-1. Prześlij i uruchom swój kod. Skieruj kamerę na przedmioty na półce i naciśnij przycisk C. Spróbuj dostosować wartość `overlap_threshold`, aby zobaczyć ignorowane przewidywania.
+1. Prześlij i uruchom kod. Skieruj kamerę na przedmioty na półce i naciśnij przycisk C. Spróbuj zmienić wartość `overlap_threshold` i sprawdź, które predykcje zostaną zignorowane.
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     Counted 4 stock items.
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Twój program do liczenia zapasów zakończył się sukcesem!
+😀 Program do zliczania zapasów działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

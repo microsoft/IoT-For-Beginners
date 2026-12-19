@@ -1,30 +1,34 @@
-# Dla Edukatorów
+# Dla nauczycieli
 
-Chcesz wykorzystać ten program nauczania w swojej klasie? Śmiało, zapraszamy!
+Czy chcesz wykorzystać ten program nauczania na swoich zajęciach? Śmiało!
 
-W rzeczywistości możesz używać go bezpośrednio na GitHubie, korzystając z GitHub Classroom.
+Możesz go wykorzystać bezpośrednio w GitHubie za pomocą GitHub Classroom.
 
-Aby to zrobić, zrób fork tego repozytorium. Będziesz musiał utworzyć repozytorium dla każdej lekcji, więc konieczne będzie wyodrębnienie każdego folderu do osobnego repozytorium. Dzięki temu [GitHub Classroom](https://classroom.github.com/classrooms) będzie mógł obsługiwać każdą lekcję oddzielnie.
+Aby to zrobić, utwórz fork tego repozytorium. Potrzebujesz osobnego repozytorium dla każdej lekcji, więc musisz wyodrębnić każdy folder do osobnego repozytorium. Dzięki temu, [GitHub Classroom](https://classroom.github.com/classrooms) może pobrać każdą lekcję osobno.
 
-Te [pełne instrukcje](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) pokażą Ci, jak skonfigurować swoją klasę.
+Te [szczegółowe instrukcje](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) pomogą Ci zorientować się, jak skonfigurować swoją klasę.
 
-## Rekomendowany model nauczania
+## Polecany model nauczania
 
-Więcej o rekomendowanym modelu nauczania przy korzystaniu z tego programu znajdziesz w naszym [przewodniku po rekomendowanym modelu nauczania](recommended-learning-model.md).
+Więcej informacji o polecanym modelu nauczania tego programu nauczania znajdziesz w naszym [przewodniku po polecanym modelu nauczania](recommended-learning-model.md).
 
-## Korzystanie z repozytorium w obecnej formie
+## Korzystanie z repozytorium w obecnej postaci
 
-Jeśli chcesz korzystać z tego repozytorium w jego obecnej formie, bez użycia GitHub Classroom, również jest to możliwe. Będziesz musiał poinformować swoich uczniów, nad którą lekcją mają pracować wspólnie.
+Jeśli chcesz korzystać z tego repozytorium w obecnej postaci, bez używania GitHub Classroom, również jest to możliwe. Musisz tylko ustalić z uczniami, nad którą lekcją będziecie wspólnie pracować.
 
-W formacie online (Zoom, Teams lub inne) możesz tworzyć pokoje grupowe na potrzeby quizów i mentorować uczniów, aby przygotować ich do nauki. Następnie zaproś uczniów do udziału w quizach i przesyłania odpowiedzi jako 'issues' w określonym czasie. Możesz zrobić to samo z zadaniami, jeśli chcesz, aby uczniowie pracowali wspólnie w otwartej przestrzeni.
+W trybie online (Zoom, Teams lub inna platforma) możesz tworzyć pokoje grupowe na czas quizów i wspierać uczniów w przygotowaniach do nauki. Następnie zaproś uczniów do rozwiązania quizów i poproś ich o przesłanie odpowiedzi jako „issues” w określonym czasie. Możesz postąpić tak samo z zadaniami, jeśli chcesz, aby uczniowie pracowali wspólnie i publicznie.
 
-Jeśli wolisz bardziej prywatny format, poproś uczniów, aby forkowali program nauczania, lekcja po lekcji, do swoich własnych prywatnych repozytoriów na GitHubie i udostępnili Ci do nich dostęp. W ten sposób mogą wypełniać quizy i zadania prywatnie i przesyłać je do Ciebie jako 'issues' w Twoim repozytorium klasowym.
+Jeśli wolisz bardziej prywatną formę pracy, poproś uczniów, aby tworzyli forki kolejnych lekcji do własnych prywatnych repozytoriów GitHub i udostępnili Ci do nich dostęp. Będą mogli wtedy rozwiązywać quizy i wykonywać zadania prywatnie, a następnie przesyłać je do Ciebie jako issues w repozytorium klasowym.
 
-Istnieje wiele sposobów, aby to działało w formacie klasy online. Daj nam znać, co działa najlepiej dla Ciebie!
+Istnieje wiele sposobów na zorganizowanie pracy w klasie online. Daj nam znać, co sprawdza się najlepiej w Twoim przypadku!
 
-## Podziel się z nami swoimi opiniami!
+## Podziel się z nami swoimi przemyśleniami!!
 
-Chcemy, aby ten program nauczania był jak najbardziej użyteczny dla Ciebie i Twoich uczniów. Podziel się z nami swoją [opinią](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Chcemy, aby ten program nauczania sprawdził się w przypadku Ciebie i Twoich uczniów. Przekaż nam [swoją opinię](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

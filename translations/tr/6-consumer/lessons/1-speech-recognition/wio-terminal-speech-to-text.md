@@ -1,16 +1,16 @@
-# Konuşmadan Metne - Wio Terminal
+# Konuşmayı metne dönüştürme - Wio Terminal
 
-Bu dersin bu bölümünde, yakalanan seslerdeki konuşmayı konuşma hizmetini kullanarak metne dönüştürmek için kod yazacaksınız.
+Dersin bu bölümünde, yakalanan ses içindeki konuşmayı konuşma hizmetini kullanarak metne dönüştüren kodu yazacaksınız.
 
-## Sesi konuşma hizmetine gönderin
+## Sesi konuşma hizmetine gönderme
 
-Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmetini kullanmak için önce bir erişim belirteci (access token) talep etmeniz, ardından bu belirteci REST API'ye erişmek için kullanmanız gerekir. Bu erişim belirteçleri 10 dakika sonra süresi dolar, bu nedenle kodunuzun bunları düzenli olarak talep etmesi ve her zaman güncel olmasını sağlaması gerekir.
+Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmetini kullanmak için önce bir erişim belirteci istemeniz, ardından REST API'ye erişmek için bu belirteci kullanmanız gerekir. Bu erişim belirteçlerinin süresi 10 dakika sonra dolar. Bu nedenle kodunuz, belirteçlerin her zaman güncel olmasını sağlamak için düzenli olarak yenilerini istemelidir.
 
-### Görev - bir erişim belirteci alın
+### Görev - erişim belirteci alma
 
-1. `smart-timer` projesini henüz açmadıysanız açın.
+1. Açın `smart-timer` projesini, zaten açık değilse.
 
-1. WiFi'ye erişmek ve JSON'u işlemek için `platformio.ini` dosyasına aşağıdaki kütüphane bağımlılıklarını ekleyin:
+1. Aşağıdaki kitaplık bağımlılıklarını ekleyin: `platformio.ini` WiFi'ye erişmek ve JSON'u işlemek için dosya:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. `config.h` başlık dosyasına aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu ekleyin: `config.h` başlık dosyasına:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    `<SSID>` ve `<PASSWORD>` değerlerini WiFi bilgilerinizle değiştirin.
+    Değiştirin `<SSID>` ve `<PASSWORD>` WiFi'niz için uygun değerlerle.
 
-    `<API_KEY>` değerini konuşma hizmeti kaynağınızın API anahtarıyla değiştirin. `<LOCATION>` değerini konuşma hizmeti kaynağını oluştururken kullandığınız konumla değiştirin.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    `<LANGUAGE>` değerini konuşacağınız dilin yerel ayar adıyla değiştirin, örneğin İngilizce için `en-GB` veya Kantonca için `zn-HK`. Desteklenen dillerin ve yerel ayar adlarının bir listesini [Microsoft dokümanlarındaki Dil ve ses desteği dokümanında](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) bulabilirsiniz.
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    `TOKEN_URL` sabiti, konum olmadan belirteç sağlayıcısının URL'sidir. Bu, tam URL'yi elde etmek için daha sonra konumla birleştirilecektir.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Custom Vision'a bağlanırken olduğu gibi, belirteç sağlayıcı hizmetine bağlanmak için bir HTTPS bağlantısı kullanmanız gerekecek. `config.h` dosyasının sonuna aşağıdaki kodu ekleyin:
+1. Custom Vision'a bağlanırken olduğu gibi, belirteç veren hizmete bağlanmak için HTTPS bağlantısı kullanmanız gerekir. Sonuna `config.h`şunu ekleyin:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Bu, Custom Vision'a bağlanırken kullandığınız aynı sertifikadır.
+    Bu, Custom Vision'a bağlanırken kullandığınız sertifikanın aynısıdır.
 
-1. `main.cpp` dosyasının üst kısmına WiFi başlık dosyası ve config başlık dosyası için bir include ekleyin:
+1. WiFi başlık dosyası ve yapılandırma başlık dosyası için include yönergelerini dosyanın başına ekleyin: `main.cpp` dosyasının:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     #include "config.h"
     ```
 
-1. `main.cpp` dosyasında `setup` fonksiyonunun üstüne WiFi'ye bağlanmak için kod ekleyin:
+1. WiFi'ye bağlanmak için kodu şuraya ekleyin: `main.cpp` içinde, `setup` işlevinden önce:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-1. Bu fonksiyonu, seri bağlantı kurulduktan sonra `setup` fonksiyonundan çağırın:
+1. Bu işlevi, seri bağlantı kurulduktan sonra `setup` işlevinden çağırın:
 
     ```cpp
     connectWiFi();
     ```
 
-1. `src` klasöründe `speech_to_text.h` adında yeni bir başlık dosyası oluşturun. Bu başlık dosyasına aşağıdaki kodu ekleyin:
+1. Şurada yeni bir başlık dosyası oluşturun: `src` klasöründe, adı `speech_to_text.h`olsun. Bu başlık dosyasına aşağıdaki kodu ekleyin:
 
     ```cpp
     #pragma once
@@ -137,7 +137,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     SpeechToText speechToText;
     ```
 
-    Bu, bir HTTP bağlantısı, yapılandırma ve `mic.h` başlık dosyası için gerekli başlık dosyalarını içerir ve daha sonra kullanılabilecek bir sınıf örneği tanımlamadan önce `SpeechToText` adlı bir sınıf tanımlar.
+    Bu kod, HTTP bağlantısı ve yapılandırma için gerekli bazı başlık dosyalarını ve `mic.h` başlık dosyasını ekler, ayrıca `SpeechToText`adlı bir sınıf tanımlar ve daha sonra kullanılabilecek bu sınıfın bir örneğini oluşturur.
 
 1. Bu sınıfın `private` bölümüne aşağıdaki 2 alanı ekleyin:
 
@@ -146,9 +146,9 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     String _access_token;
     ```
 
-    `_token_client`, HTTPS kullanan bir WiFi Client'tır ve erişim belirtecini almak için kullanılacaktır. Bu belirteç daha sonra `_access_token` içinde saklanacaktır.
+    alanı `_token_client` HTTPS kullanan bir WiFi İstemcisidir ve erişim belirtecini almak için kullanılır. Bu belirteç daha sonra şurada saklanır: `_access_token`.
 
-1. `private` bölümüne aşağıdaki yöntemi ekleyin:
+1. bölümüne aşağıdaki yöntemi ekleyin: `private` bölümüne:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-    Bu kod, konuşma kaynağının konumunu kullanarak belirteç sağlayıcı API'si için URL'yi oluşturur. Daha sonra bir `HTTPClient` oluşturur ve web isteğini yapmak için belirteç uç noktalarının sertifikasıyla yapılandırılmış WiFi istemcisini kullanır. API anahtarını çağrı için bir başlık olarak ayarlar. Daha sonra belirteci almak için bir POST isteği yapar ve herhangi bir hata alırsa yeniden dener. Son olarak erişim belirteci döndürülür.
+    Bu kod, konuşma kaynağının konumunu kullanarak belirteç veren API'nin URL'sini oluşturur. Ardından web isteğini yapmak için bir `HTTPClient` oluşturur ve belirteç uç noktalarının sertifikasıyla yapılandırılmış WiFi istemcisini kullanacak şekilde ayarlar. Çağrı için API anahtarını üstbilgi olarak ayarlar. Ardından sertifikayı almak için POST isteği yapar ve hata alırsa yeniden dener. Son olarak erişim belirtecini döndürür.
 
-1. `public` bölümüne, erişim belirteci almak için bir yöntem ekleyin. Bu, sonraki derslerde metni konuşmaya dönüştürmek için gerekli olacaktır.
+1. bölümüne `public` erişim belirtecini almak için bir yöntem ekleyin. Bu yöntem, sonraki derslerde metni konuşmaya dönüştürmek için gerekli olacaktır.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-1. `public` bölümüne, belirteç istemcisini ayarlayan bir `init` yöntemi ekleyin:
+1. bölümüne `public` şunu ekleyin: `init` belirteç istemcisini ayarlayan yöntemi:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-    Bu, WiFi istemcisinde sertifikayı ayarlar ve ardından erişim belirtecini alır.
+    Bu işlem, sertifikayı WiFi istemcisine ayarlar ve ardından erişim belirtecini alır.
 
-1. `main.cpp` dosyasında, include yönergelerine bu yeni başlık dosyasını ekleyin:
+1. İçinde `main.cpp`bu yeni başlık dosyasını include yönergelerine ekleyin:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. `setup` fonksiyonunun sonunda, `mic.init` çağrısından sonra ancak `Ready` seri monitöre yazılmadan önce `SpeechToText` sınıfını başlatın:
+1. sınıfını başlatın `SpeechToText` işlevinin sonunda, `setup` çağrısından sonra ama `mic.init` seri monitöre yazılmadan önce: `Ready` seri monitöre yazılmadan önce:
 
     ```cpp
     speechToText.init();
     ```
 
-### Görev - flash bellekteki sesi okuyun
+### Görev - flaş bellekten ses okuma
 
-1. Dersin önceki bir bölümünde, ses flash belleğe kaydedildi. Bu ses, Konuşma Hizmetleri REST API'sine gönderilmesi gerektiğinden, flash bellekten okunmalıdır. Bellek içi bir arabelleğe yüklenemez çünkü çok büyük olur. REST çağrıları yapan `HTTPClient` sınıfı, bir Arduino Stream kullanarak verileri akış olarak gönderebilir - bu sınıf, verileri küçük parçalara ayırarak yükleyebilir ve her bir parçayı sırayla isteğin bir parçası olarak gönderebilir. Bir akıştan her `read` çağrısı, bir sonraki veri bloğunu döndürür. Flash bellekten okuyabilen bir Arduino akışı oluşturulabilir. `src` klasöründe `flash_stream.h` adında yeni bir dosya oluşturun ve aşağıdaki kodu ekleyin:
+1. Bu dersin önceki bir bölümünde ses flaş belleğe kaydedilmişti. Bu sesin Speech Services REST API'sine gönderilmesi gerekeceğinden flaş bellekten okunması gerekir. Çok büyük olacağı için bellekteki bir arabelleğe yüklenemez. REST çağrıları yapan `HTTPClient` sınıfı, Arduino Stream kullanarak veri akışı sağlayabilir. Bu sınıf, verileri küçük parçalar halinde yükleyebilir ve isteğin bir parçası olarak bu parçaları teker teker gönderir. Bir akışta `read` çağrısını her yaptığınızda sonraki veri bloğu döndürülür. Flaş bellekten okuyabilen bir Arduino akışı oluşturulabilir. Adı `flash_stream.h` olan yeni bir dosyayı `src` klasöründe oluşturun ve aşağıdaki kodu bu dosyaya ekleyin:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     };
     ```
 
-    Bu, Arduino `Stream` sınıfından türeyen `FlashStream` sınıfını tanımlar. Bu soyut bir sınıftır - türetilen sınıflar, sınıfın örneklendirilebilmesi için birkaç yöntemi uygulamalıdır ve bu yöntemler bu sınıfta tanımlanmıştır.
+    Bu, `FlashStream` sınıfını tanımlar ve Arduino'nun `Stream` sınıfından türetir. Bu soyut bir sınıftır; türetilen sınıfların örneği oluşturulabilmeden önce birkaç yöntemi uygulaması gerekir. Bu yöntemler bu sınıfta tanımlanır.
 
-    ✅ Arduino Akışları hakkında daha fazla bilgi için [Arduino Stream dokümantasyonunu](https://www.arduino.cc/reference/en/language/functions/communication/stream/) okuyun.
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. `private` bölümüne aşağıdaki alanları ekleyin:
+1. bölümüne aşağıdaki alanları ekleyin: `private` bölümüne:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Bu, flash bellekten okunan verileri depolamak için geçici bir arabellek, arabellekten okuma sırasında mevcut konumu, flash bellekten okuma için mevcut adresi ve flash bellek cihazını depolamak için alanlar tanımlar.
+    Bu kod, flaş bellekten okunan verileri depolamak için geçici bir arabellek tanımlar. Ayrıca arabellekten okuma sırasındaki geçerli konumu, flaş bellekten okunacak geçerli adresi ve flaş bellek aygıtını depolayan alanları da tanımlar.
 
-1. `private` bölümüne aşağıdaki yöntemi ekleyin:
+1. bölümüne `private` aşağıdaki yöntemi ekleyin:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-    Bu kod, mevcut adreste flash bellekten okur ve verileri bir arabelleğe depolar. Daha sonra adresi artırır, böylece bir sonraki çağrı bir sonraki bellek bloğunu okur. Arabellek, REST API'ye bir kerede gönderilecek en büyük parçaya göre boyutlandırılmıştır.
+    Bu kod, flaş bellekten geçerli adresteki verileri okur ve bir arabellekte saklar. Ardından adresi artırır; böylece sonraki çağrı bir sonraki bellek bloğunu okur. Arabellek boyutu, `HTTPClient` REST API'sine tek seferde göndereceği en büyük parçaya göre belirlenir.
 
-    > 💁 Flash belleği silmek, tahıl boyutunu kullanarak yapılmalıdır, ancak okuma için bu geçerli değildir.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Bu sınıfın `public` bölümüne bir kurucu ekleyin:
+1. Bu sınıfın `public` bölümüne bir oluşturucu ekleyin:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-    Bu kurucu, flash bellek bloğunun başlangıcından okumaya başlamak için tüm alanları ayarlar ve ilk veri bloğunu arabelleğe yükler.
+    Bu oluşturucu, tüm alanları flaş bellek bloğunun başlangıcından okumaya başlayacak şekilde ayarlar ve ilk veri parçasını arabelleğe yükler.
 
-1. `write` yöntemini uygulayın. Bu akış yalnızca veri okuyacaktır, bu nedenle hiçbir şey yapmaz ve 0 döndürür:
+1. yöntemini uygulayın. Bu akış yalnızca veri okuyacağından yöntem hiçbir şey yapmayabilir ve 0 döndürebilir: `write` yöntemini uygulayın:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-1. `peek` yöntemini uygulayın. Bu, akışı ilerletmeden mevcut konumdaki verileri döndürür. Akıştan veri okunmadığı sürece `peek` birden fazla kez çağrıldığında her zaman aynı veriyi döndürür.
+1. Bu yöntem, akışı ilerletmeden geçerli konumdaki verileri döndürür. Akıştan hiç veri okunmadığı sürece `peek` birden çok kez çağrıldığında her zaman aynı veriler döndürülür. `peek` işlevini uygulayın. Bu işlev, akıştan okunabilecek bayt sayısını veya akış tamamlandıysa -1 değerini döndürür. Bu sınıfta kullanılabilir en yüksek değer, HTTPClient'ın parça boyutunu aşmaz. Bu akış HTTP istemcisinde kullanıldığında, kullanılabilir veri miktarını öğrenmek için bu işlevi çağırır ve ardından REST API'sine göndermek üzere bu kadar veri ister. Her parçanın HTTP istemcisinin parça boyutunu aşmasını istemiyoruz; bu nedenle kullanılabilir veri miktarı bu boyuttan fazlaysa parça boyutu döndürülür. Daha azsa kullanılabilir miktar döndürülür. Tüm veriler akıştan geçirildikten sonra -1 döndürülür.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-1. `available` fonksiyonunu uygulayın. Bu, akıştan kaç bayt okunabileceğini döndürür veya akış tamamlanmışsa -1 döndürür. Bu sınıf için, mevcut olan maksimum miktar HTTPClient'ın parça boyutundan fazla olmayacaktır. Bu akış HTTP istemcisinde kullanıldığında, istemci ne kadar veri mevcut olduğunu görmek için bu fonksiyonu çağırır ve ardından REST API'ye göndermek için o kadar veri ister. Her parçanın HTTP istemcisinin parça boyutundan fazla olmamasını istiyoruz, bu nedenle mevcut olan daha fazlaysa, parça boyutu döndürülür. Daha azsa, mevcut olan döndürülür. Tüm veriler akış olarak gönderildikten sonra -1 döndürülür.
+1. yöntemini uygulayın: `available` arabellekteki sonraki baytı döndürmek ve konumu artırmak için bu yöntemi kullanın. Konum arabellek boyutunu aşarsa arabelleği flaş bellekten alınan sonraki blokla doldurur ve konumu sıfırlar.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-1. `read` yöntemini uygulayın, bu yöntem arabellekten bir sonraki baytı döndürür ve konumu artırır. Konum arabellek boyutunu aşarsa, arabellek flash bellekten bir sonraki blokla doldurulur ve konum sıfırlanır.
+1. Dosyadaki `read` başlık dosyasına bu yeni başlık dosyası için bir include yönergesi ekleyin:
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-1. `speech_to_text.h` başlık dosyasında, bu yeni başlık dosyası için bir include yönergesi ekleyin:
+1. Görev - konuşmayı metne dönüştürme `speech_to_text.h` Konuşma, REST API aracılığıyla Speech Service'e ses gönderilerek metne dönüştürülebilir. Bu REST API, belirteç veren hizmetten farklı bir sertifika kullanır. Bu nedenle aşağıdaki kodu
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Görev - konuşmayı metne dönüştürün
+### başlık dosyasına ekleyerek bu sertifikayı tanımlayın:
 
-1. Konuşma, sesi REST API aracılığıyla Konuşma Hizmetine göndererek metne dönüştürülebilir. Bu REST API, belirteç sağlayıcıdan farklı bir sertifikaya sahiptir, bu nedenle `config.h` başlık dosyasına bu sertifikayı tanımlamak için aşağıdaki kodu ekleyin:
+1. Dosyaya, konum olmadan konuşma URL'si için bir sabit ekleyin. Tam URL'yi oluşturmak için bu sabit daha sonra konum ve dille birleştirilecektir. `config.h` Dosyadaki
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Bu dosyaya, konum olmadan konuşma URL'si için bir sabit ekleyin. Bu, daha sonra konum ve dil ile birleştirilerek tam URL elde edilecektir.
+1. başlık dosyasının
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. `speech_to_text.h` başlık dosyasında, `SpeechToText` sınıfının `private` bölümünde, konuşma sertifikasıyla bir WiFi Client için bir alan tanımlayın:
+1. bölümünde, `speech_to_text.h` sınıfı için konuşma sertifikasını kullanan bir WiFi İstemcisi alanı tanımlayın: `private` Dosyadaki `SpeechToText` yönteminde, sertifikayı bu WiFi İstemcisine ayarlayın:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. `init` yönteminde, bu WiFi Client'ta sertifikayı ayarlayın:
+1. Dosyanın `init` bölümüne,
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. `SpeechToText` sınıfının `public` bölümüne, konuşmayı metne dönüştürmek için bir yöntem tanımlamak üzere aşağıdaki kodu ekleyin:
+1. sınıfının `public` bölümüne konuşmayı metne dönüştürecek bir yöntem tanımlamak için aşağıdaki kodu ekleyin: `SpeechToText` Konuşma sertifikasıyla yapılandırılmış WiFi istemcisini kullanarak ve konum ile dil eklenmiş konuşma URL'sini kullanarak bir HTTP istemcisi oluşturmak için bu yönteme aşağıdaki kodu ekleyin:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-1. Bu yönteme, konuşma sertifikasıyla yapılandırılmış WiFi istemcisini kullanarak bir HTTP istemcisi oluşturmak ve konum ve dil ile ayarlanmış konuşma URL'sini kullanmak için aşağıdaki kodu ekleyin:
+1. Bağlantıda bazı üstbilgilerin ayarlanması gerekir:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     httpClient.begin(_speech_client, url);
     ```
 
-1. Bağlantı üzerinde bazı başlıklar ayarlanmalıdır:
+1. Bu kod, erişim belirtecini kullanarak yetkilendirme üstbilgilerini ve örnekleme hızını kullanarak ses biçimini ayarlar. Ayrıca istemcinin sonucu JSON olarak beklediğini belirtir.
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Bu, yetkilendirme için erişim belirteci, ses formatı için örnekleme oranı ve istemcinin sonucu JSON olarak beklediğini belirten başlıkları ayarlar.
+    Bundan sonra, REST API çağrısını yapmak için aşağıdaki kodu ekleyin:
 
-1. Bunun ardından, REST API çağrısını yapmak için aşağıdaki kodu ekleyin:
+1. Bu kod bir
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,7 +452,7 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     Serial.println("Speech sent!");
     ```
 
-    Bu, bir `FlashStream` oluşturur ve REST API'ye veri akışı yapmak için kullanır.
+    oluşturur `FlashStream` ve REST API'sine veri akışı sağlamak için bunu kullanır.
 
 1. Bunun altına aşağıdaki kodu ekleyin:
 
@@ -483,15 +483,15 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     }
     ```
 
-    Bu kod, yanıt kodunu kontrol eder.
+    Bu kod yanıt kodunu denetler.
 
-    Eğer 200 ise, yani başarı kodu, sonuç alınır, JSON'dan çözülür ve `DisplayText` özelliği `text` değişkenine ayarlanır. Bu özellik, konuşmanın metin sürümünün döndürüldüğü özelliktir.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Eğer yanıt kodu 401 ise, erişim belirteci süresi dolmuş demektir (bu belirteçler yalnızca 10 dakika geçerlidir). Yeni bir erişim belirteci talep edilir ve çağrı tekrar yapılır.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Aksi takdirde, seri monitöre bir hata gönderilir ve `text` boş bırakılır.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Bu yöntemin sonuna, HTTP istemcisini kapatmak ve metni döndürmek için aşağıdaki kodu ekleyin:
+1. HTTP istemcisini kapatmak ve metni döndürmek için bu yöntemin sonuna aşağıdaki kodu ekleyin:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     return text;
     ```
 
-1. `main.cpp` dosyasında, bu yeni `convertSpeechToText` yöntemini `processAudio` fonksiyonunda çağırın ve ardından konuşmayı seri monitöre yazdırın:
+1. İçinde `main.cpp` bu yeni `convertSpeechToText` yöntemini `processAudio` işlevinde çağırın ve ardından konuşma metnini seri monitöre yazdırın:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Bu kodu derleyin, Wio Terminal cihazınıza yükleyin ve seri monitör üzerinden test edin. Seri monitörde `Ready` yazısını gördüğünüzde, C düğmesine (sol tarafta, güç anahtarına en yakın olan) basın ve konuşun. 4 saniyelik ses kaydedilecek ve ardından metne dönüştürülecektir.
+1. Bu kodu derleyin, Wio Terminal cihazınıza yükleyin ve seri monitör üzerinden deneyin. Seri monitörde `Ready` gördüğünüzde, C düğmesine basın (güç anahtarına en yakın olan, sol taraftaki düğmeye)ve konuşun. 4 saniyelik ses kaydedilir ve ardından metne dönüştürülür.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Ses, REST API kullanılarak konuşma hizmetine gönderilebilir. Konuşma hizmeti
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Bu kodu [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) klasöründe.
 
-😀 Konuşmadan metne programınız başarıyla çalıştı!
+😀 Konuşmayı metne dönüştürme programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

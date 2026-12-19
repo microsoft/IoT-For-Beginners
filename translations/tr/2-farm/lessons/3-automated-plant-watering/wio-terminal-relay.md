@@ -1,18 +1,18 @@
-# Röle Kontrolü - Wio Terminal
+# Bir röleyi kontrol etme - Wio Terminal
 
-Bu dersin bu bölümünde, toprak nem sensörüne ek olarak Wio Terminal'inize bir röle ekleyecek ve bunu toprak nem seviyesine göre kontrol edeceksiniz.
+Bu dersin bu bölümünde, toprak nem sensörüne ek olarak Wio Terminal'inize bir röle ekleyecek ve röleyi toprak nem seviyesine göre kontrol edeceksiniz.
 
 ## Donanım
 
-Wio Terminal bir röleye ihtiyaç duyar.
+Wio Terminal için bir röle gerekir.
 
-Kullanacağınız röle, [Grove rölesi](https://www.seeedstudio.com/Grove-Relay.html) olarak bilinir. Bu, normalde açık bir röledir (yani röleye sinyal gönderilmediğinde çıkış devresi açık veya bağlantısızdır) ve 250V ve 10A'ye kadar çıkış devrelerini destekleyebilir.
+Kullanacağınız röle bir [Grove rölesidir](https://www.seeedstudio.com/Grove-Relay.html), normalde açık bir röle (yani röleye sinyal gönderilmediğinde çıkış devresi açık veya bağlantısızdır) ve 250 V ile 10 A'ya kadar olan çıkış devrelerini destekleyebilir.
 
-Bu bir dijital aktüatördür, bu nedenle Wio Terminal'in dijital pinlerine bağlanır. Analog/dijital birleşik port zaten toprak nem sensörüyle kullanılıyor, bu yüzden röle diğer porta bağlanır; bu port da bir birleşik I2C ve dijital porttur.
+Bu dijital bir aktüatördür, bu nedenle Wio Terminal üzerindeki dijital pinlere bağlanır. Birleşik analog/dijital bağlantı noktası toprak nem sensörüyle zaten kullanılıyor, bu nedenle bu röleyi birleşik I<sub>2</sub>C ve dijital bağlantı noktası olan diğer bağlantı noktasına takın.
 
-### Röleyi Bağlayın
+### Röleyi bağlama
 
-Grove rölesi, Wio Terminal'in dijital portuna bağlanabilir.
+Grove rölesi, Wio Terminal'in dijital bağlantı noktasına bağlanabilir.
 
 #### Görev
 
@@ -20,15 +20,15 @@ Röleyi bağlayın.
 
 ![Bir Grove rölesi](../../../../../translated_images/tr/grove-relay.d426958ca210fbd0.webp)
 
-1. Grove kablosunun bir ucunu rölenin soketine takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Bir Grove kablosunun bir ucunu rölenin yuvasına takın. Yalnızca tek yönde takılabilir.
 
-2. Wio Terminal'i bilgisayarınızdan veya başka bir güç kaynağından ayırarak, Grove kablosunun diğer ucunu Wio Terminal'in ekranına bakarken sol taraftaki Grove soketine bağlayın. Toprak nem sensörünü sağ taraftaki sokette bağlı bırakın.
+1. Wio Terminal bilgisayarınızdan veya başka bir güç kaynağından ayrılmış durumdayken, Grove kablosunun diğer ucunu ekrana bakarken Wio Terminal'in sol tarafındaki Grove yuvasına bağlayın. Toprak nem sensörünü sağ yuvadaki bağlantısında bırakın.
 
-![Grove rölesi sol sokete, toprak nem sensörü sağ sokete bağlı](../../../../../translated_images/tr/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Sol yuvaya bağlı Grove rölesi ve sağ yuvaya bağlı toprak nem sensörü](../../../../../translated_images/tr/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-3. Toprak nem sensörünü toprağa yerleştirin, eğer önceki dersten zaten yerleştirilmişse bu adımı atlayabilirsiniz.
+1. Önceki dersten beri takılı değilse toprak nem sensörünü toprağa yerleştirin.
 
-## Röleyi Programlayın
+## Röleyi programlama
 
 Artık Wio Terminal, bağlı röleyi kullanacak şekilde programlanabilir.
 
@@ -36,17 +36,17 @@ Artık Wio Terminal, bağlı röleyi kullanacak şekilde programlanabilir.
 
 Cihazı programlayın.
 
-1. VS Code'da önceki derste oluşturduğunuz `soil-moisture-sensor` projesini açın, eğer zaten açık değilse. Bu projeye ekleme yapacaksınız.
+1. Açın `soil-moisture-sensor` henüz açık değilse VS Code'da önceki derste oluşturduğunuz projeyi. Bu projeye ekleme yapacaksınız.
 
-2. Bu aktüatör için bir kütüphane yoktur - bu, yüksek veya düşük bir sinyalle kontrol edilen dijital bir aktüatördür. Röleyi açmak için pine yüksek bir sinyal (3.3V) gönderirsiniz, kapatmak için düşük bir sinyal (0V) gönderirsiniz. Bunu, Arduino'nun yerleşik [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) fonksiyonunu kullanarak yapabilirsiniz. Röleye voltaj göndermek için birleşik I2C/dijital portu bir çıkış pini olarak ayarlamak için aşağıdaki kodu `setup` fonksiyonunun sonuna ekleyin:
+2. Bu aktüatör için bir kitaplık yoktur; yüksek veya düşük sinyalle kontrol edilen dijital bir aktüatördür. Açmak için pine yüksek sinyal gönderirsiniz (3.3V), kapatmak içinse düşük sinyal gönderirsiniz (0V). Bunu yerleşik Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) işlevini kullanarak yapabilirsiniz. Önce röleye gerilim göndermek üzere birleşik I `setup` işlevinin altına aşağıdakileri ekleyerek birleşik I<sub>2</sub>C/dijital bağlantı noktasını çıkış pini olarak ayarlayın:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL`, birleşik I2C/dijital portun pin numarasıdır.
+    `PIN_WIRE_SCL` birleşik I bağlantı noktasının numarasıdır<sub>2</sub>C/dijital bağlantı noktası.
 
-3. Rölenin çalıştığını test etmek için, aşağıdaki kodu `loop` fonksiyonuna, son `delay` satırının altına ekleyin:
+1. Rölenin çalıştığını test etmek için aşağıdakileri `loop` işlevine, son `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,23 +54,23 @@ Cihazı programlayın.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Bu kod, rölenin bağlı olduğu pine yüksek bir sinyal göndererek röleyi açar, 500ms (yarım saniye) bekler, ardından röleyi kapatmak için düşük bir sinyal gönderir.
+    Kod, röleyi açmak için bağlı olduğu pine yüksek sinyal yazar ve 500 ms bekler (yarım saniye), ardından röleyi kapatmak için düşük sinyal yazar.
 
-4. Kodu derleyin ve Wio Terminal'e yükleyin.
+1. Kodu derleyin ve Wio Terminal'e yükleyin.
 
-5. Kod yüklendikten sonra, röle her 10 saniyede bir açılıp kapanacaktır, açılıp kapanma arasında yarım saniyelik bir gecikme olacaktır. Rölenin açıldığını ve kapandığını belirten bir tıklama sesi duyacaksınız. Grove kartındaki bir LED, röle açıkken yanacak ve röle kapandığında sönecektir.
+1. Yüklendikten sonra röle, açılıp kapanma arasında yarım saniye gecikmeyle her 10 saniyede bir açılıp kapanır. Rölenin açılırken ve kapanırken çıkardığı tık sesini duyacaksınız. Röle açıkken Grove kartındaki bir LED yanar, kapalıyken söner.
 
     ![Rölenin açılıp kapanması](../../../../../images/relay-turn-on-off.gif)
 
-## Röleyi Toprak Nemine Göre Kontrol Etme
+## Röleyi toprak nemine göre kontrol etme
 
-Artık röle çalıştığına göre, toprak nemi ölçümlerine yanıt olarak kontrol edilebilir.
+Röle artık çalıştığına göre toprak nemi ölçümlerine göre kontrol edilebilir.
 
 ### Görev
 
 Röleyi kontrol edin.
 
-1. Röleyi test etmek için eklediğiniz 3 satırlık kodu silin. Yerine aşağıdaki kodu ekleyin:
+1. Röleyi test etmek için eklediğiniz 3 kod satırını silin. Yerlerine aşağıdaki kodu ekleyin:
 
     ```cpp
     if (soil_moisture > 450)
@@ -85,13 +85,13 @@ Röleyi kontrol edin.
     }
     ```
 
-    Bu kod, toprak nem sensöründen gelen toprak nem seviyesini kontrol eder. Eğer seviye 450'nin üzerindeyse röleyi açar, 450'nin altına düştüğünde ise kapatır.
+    Bu kod, toprak nem sensöründen toprak nemi seviyesini kontrol eder. Değer 450'nin üzerindeyse röleyi açar, 450'nin altına düştüğünde ise kapatır.
 
-    > 💁 Kapasitif toprak nem sensörünün, toprak nem seviyesi ne kadar düşükse, topraktaki nemin o kadar fazla olduğunu ve tam tersini ölçtüğünü unutmayın.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-2. Kodu derleyin ve Wio Terminal'e yükleyin.
+1. Kodu derleyin ve Wio Terminal'e yükleyin.
 
-3. Cihazı seri monitör üzerinden izleyin. Toprak nem seviyesine bağlı olarak rölenin açılıp kapandığını göreceksiniz. Kuru toprakta deneyin, ardından su ekleyin.
+1. Cihazı seri monitör üzerinden izleyin. Toprak nemi seviyesine bağlı olarak rölenin açılıp kapandığını göreceksiniz. Önce kuru toprakta deneyin, ardından su ekleyin.
 
     ```output
     Soil Moisture: 638
@@ -104,9 +104,11 @@ Röleyi kontrol edin.
 
 > 💁 Bu kodu [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 Toprak nem sensörünüzle röle kontrol programınız başarıyla tamamlandı!
+😀 Toprak nem sensörünüzü kullanarak röleyi kontrol eden programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
 # Quizy
 
-To quizy przed wykładami i po nich dla [IoT dla początkujących](https://aka.ms/iot-beginners). Aplikacja korzysta z Vue 3, Vue Router 4 i Vue I18n 11, a do tworzenia wersji deweloperskich i produkcyjnych używa Vite.
+To quizy przed wykładami i po nich dotyczące [IoT dla początkujących](https://aka.ms/iot-beginners). Aplikacja korzysta z Vue 3, Vue Router 4 i Vue I18n 11, a do kompilacji w trybie deweloperskim i produkcyjnym używa Vite.
 
-Pytania quizu są dołączane z `src/assets/translations`. Podczas edytowania pytań zachowaj ich dotychczasowy format JSON; tekst pytań jest wyświetlany jako zwykły tekst, a nie HTML ani wyrażenia składni wiadomości tłumaczeniowych.
+Pytania quizów są pobierane z `src/assets/translations`. Podczas edycji pytań zachowaj ich obecny format JSON; tekst pytań jest wyświetlany jako zwykły tekst, a nie HTML ani wyrażenia komunikatów tłumaczeniowych.
 
 ## Konfiguracja projektu
 
-Zainstaluj Node.js w wersji 22.12 lub nowszej z linii Node 22 albo w wersji 24 lub nowszej. Z folderu `quiz-app` zainstaluj dokładne wersje zapisane w pliku blokady:
+Zainstaluj Node.js 22.12 lub nowszy z linii Node 22 albo Node 24 lub nowszy. W folderze `quiz-app` zainstaluj dokładne wersje zapisane w pliku blokady:
 
 ```sh
 npm ci
@@ -18,20 +18,20 @@ Uruchom serwer deweloperski, a następnie otwórz adres localhost wyświetlony w
 npm run serve
 ```
 
-Serwer deweloperski nasłuchuje na `127.0.0.1`. Uruchamiaj go lokalnie: nie jest to serwer produkcyjny i nie należy udostępniać go w Internecie.
+Serwer deweloperski nasłuchuje na `127.0.0.1`. Uruchamiaj go wyłącznie lokalnie: nie jest to serwer produkcyjny i nie należy udostępniać go w Internecie.
 
-## Budowanie i sprawdzanie
+## Kompilacja i sprawdzanie
 
-Zbuduj statyczne pliki produkcyjne w `dist`, a następnie sprawdź kod źródłowy za pomocą ESLint:
+Skompiluj statyczne pliki produkcyjne w `dist`, a następnie sprawdź kod źródłowy za pomocą ESLint:
 
 ```sh
 npm run build
 npm run lint
 ```
 
-Aby lokalnie przetestować wersję produkcyjną, uruchom `npm run preview`. Zarówno polecenia uruchamiające tryb deweloperski, jak i podgląd działają wyłącznie lokalnie.
+Aby lokalnie wypróbować kompilację produkcyjną, uruchom `npm run preview`. Zarówno polecenia deweloperskie, jak i podglądu są przeznaczone wyłącznie do użytku lokalnego.
 
-Testy regresyjne w przeglądarce obejmują wszystkie cztery obsługiwane języki, odpowiedzi na quizy i ich ukończenie, nawigację oraz nieobsługiwane dane wejściowe języka. Po zbudowaniu powyższej aplikacji quizowej uruchom te polecenia z katalogu głównego repozytorium, aby zainstalować zależności testowe i przeglądarkę, a następnie uruchomić testy:
+Testy regresji w przeglądarce obejmują wszystkie cztery obsługiwane języki, odpowiedzi i ukończenie quizów, nawigację oraz nieobsługiwane dane wejściowe języka. Po skompilowaniu powyższej aplikacji quizowej uruchom te polecenia z katalogu głównego repozytorium, aby zainstalować zależności testowe i przeglądarkę, a następnie wykonać testy:
 
 ```sh
 npm ci
@@ -39,9 +39,9 @@ npx playwright install chromium
 npm run test:quiz
 ```
 
-## Wdrażanie na Azure
+## Wdrażanie w Azure
 
-Wdróż zawartość `quiz-app/dist`, a nie drzewo źródłowe ani serwer deweloperski. W [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), połącz swój fork i użyj następujących ustawień kompilacji:
+Wdróż zawartość katalogu `quiz-app/dist`, a nie drzewo źródłowe ani serwer deweloperski. W [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)połącz swoje rozwidlenie i użyj następujących ustawień kompilacji:
 
 | Ustawienie | Wartość |
 | --- | --- |
@@ -52,7 +52,7 @@ Wdróż zawartość `quiz-app/dist`, a nie drzewo źródłowe ani serwer dewelop
 
 Pozwól Azure wygenerować przepływ pracy wdrażania i zapisać token wdrożeniowy jako sekret GitHub Actions. Nigdy nie umieszczaj tokenu w kodzie źródłowym.
 
-Dołączony plik `public/staticwebapp.config.json` przepisuje trasy po stronie klienta, takie jak `/quiz/1` na `index.html`, dzięki czemu odświeżenie adresu URL quizu działa. Inne statyczne usługi hostingowe wymagają takiego samego mechanizmu awaryjnego dla historii przeglądarki. Aby wdrożyć aplikację w podkatalogu, ustaw opcję Vite `base` w pliku `vite.config.mjs`; router automatycznie używa tej ścieżki bazowej.
+Dołączony plik `public/staticwebapp.config.json` przekierowuje trasy po stronie klienta, takie jak `/quiz/1` do `index.html`, dzięki czemu odświeżenie adresu URL quizu działa. Inne hosty statyczne wymagają takiego samego mechanizmu awaryjnego dla historii przeglądarki. Aby wdrażać w podkatalogu, ustaw opcję Vite `base` w `vite.config.mjs`; router automatycznie używa tej ścieżki bazowej.
 
 Podziękowania: na podstawie [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 

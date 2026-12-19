@@ -1,169 +1,169 @@
-## Przewiduj wzrost roślin za pomocą IoT
+# Przewiduj wzrost roślin za pomocą IoT
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-5.42b234299279d263.webp)
+![Ilustrowany przegląd tej lekcji](../../../../../translated_images/pl/lesson-5.42b234299279d263.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obrazek, aby zobaczyć większą wersję.
+> Ilustracja autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby wyświetlić go w większym rozmiarze.
 
-## Quiz przed wykładem
+## Quiz przed lekcją
 
-[Quiz przed wykładem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
+[Quiz przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Wprowadzenie
 
-Rośliny potrzebują określonych rzeczy, aby rosnąć - wody, dwutlenku węgla, składników odżywczych, światła i ciepła. W tej lekcji dowiesz się, jak obliczać tempo wzrostu i dojrzewania roślin, mierząc temperaturę powietrza.
+Rośliny potrzebują do wzrostu kilku rzeczy: wody, dwutlenku węgla, składników odżywczych, światła i ciepła. W tej lekcji dowiesz się, jak obliczać tempo wzrostu i dojrzewania roślin, mierząc temperaturę powietrza.
 
 W tej lekcji omówimy:
 
-* [Cyfrowe rolnictwo](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Dlaczego temperatura jest ważna w rolnictwie?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Pomiar temperatury otoczenia](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Dni stopni wzrostu (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Obliczanie GDD za pomocą danych z czujnika temperatury](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Rolnictwo cyfrowe](#digital-agriculture)
+* [Dlaczego temperatura jest ważna w rolnictwie?](#why-is-temperature-important-when-farming)
+* [Pomiar temperatury otoczenia](#measure-ambient-temperature)
+* [Stopniodni wzrostu (GDD)](#growing-degree-days)
+* [Obliczanie GDD na podstawie danych z czujnika temperatury](#calculate-gdd-using-temperature-sensor-data)
 
-## Cyfrowe rolnictwo
+## Rolnictwo cyfrowe
 
-Cyfrowe rolnictwo zmienia sposób, w jaki uprawiamy ziemię, wykorzystując narzędzia do zbierania, przechowywania i analizowania danych z gospodarstw rolnych. Obecnie znajdujemy się w okresie określanym przez Światowe Forum Ekonomiczne jako "Czwarta Rewolucja Przemysłowa", a rozwój cyfrowego rolnictwa został nazwany "Czwartą Rewolucją Rolniczą" lub "Rolnictwem 4.0".
+Rolnictwo cyfrowe zmienia sposób uprawiania ziemi dzięki narzędziom do gromadzenia, przechowywania i analizowania danych z gospodarstw. Obecnie żyjemy w okresie, który Światowe Forum Ekonomiczne określa mianem „czwartej rewolucji przemysłowej”, a rozwój rolnictwa cyfrowego nazwano „czwartą rewolucją rolniczą” lub „Rolnictwem 4.0”.
 
-> 🎓 Termin "Cyfrowe rolnictwo" obejmuje również cały "łańcuch wartości rolnictwa", czyli całą drogę od farmy do stołu. Obejmuje to śledzenie jakości produktów spożywczych podczas ich transportu i przetwarzania, systemy magazynowe i e-commerce, a nawet aplikacje do wynajmu traktorów!
+> 🎓 Termin rolnictwo cyfrowe obejmuje również cały „łańcuch wartości w rolnictwie”, czyli drogę produktu od gospodarstwa do stołu. Obejmuje śledzenie jakości produktów podczas ich transportu i przetwarzania, systemy magazynowe i e-commerce, a nawet aplikacje do wynajmu ciągników!
 
-Te zmiany pozwalają rolnikom zwiększać plony, używać mniej nawozów i pestycydów oraz efektywniej gospodarować wodą. Chociaż głównie stosowane w bogatszych krajach, czujniki i inne urządzenia stopniowo tanieją, co czyni je bardziej dostępnymi w krajach rozwijających się.
+Zmiany te pozwalają rolnikom zwiększać plony, zużywać mniej nawozów i pestycydów oraz efektywniej gospodarować wodą. Choć rozwiązania te są stosowane głównie w bogatszych krajach, ceny czujników i innych urządzeń powoli spadają, dzięki czemu stają się one bardziej dostępne w krajach rozwijających się.
 
-Niektóre techniki umożliwione przez cyfrowe rolnictwo to:
+Oto niektóre techniki umożliwiane przez rolnictwo cyfrowe:
 
-* Pomiar temperatury - pomiar temperatury pozwala rolnikom przewidywać wzrost i dojrzewanie roślin.
-* Automatyczne nawadnianie - pomiar wilgotności gleby i włączanie systemów nawadniających, gdy gleba jest zbyt sucha, zamiast nawadniania według harmonogramu. Nawadnianie według harmonogramu może prowadzić do niedostatecznego nawodnienia roślin podczas gorących, suchych okresów lub nadmiernego nawodnienia podczas deszczu. Nawadniając tylko wtedy, gdy gleba tego potrzebuje, rolnicy mogą zoptymalizować zużycie wody.
-* Kontrola szkodników - rolnicy mogą używać kamer na zautomatyzowanych robotach lub dronach do sprawdzania obecności szkodników, a następnie stosować pestycydy tylko tam, gdzie są potrzebne, zmniejszając ilość używanych pestycydów i ograniczając ich spływ do lokalnych źródeł wody.
+* Pomiar temperatury — pomiary temperatury pozwalają rolnikom przewidywać wzrost i dojrzewanie roślin.
+* Automatyczne nawadnianie — pomiar wilgotności gleby i włączanie systemów nawadniających, gdy gleba jest zbyt sucha, zamiast nawadniania według harmonogramu. Nawadnianie według harmonogramu może prowadzić do niedostatecznego podlewania upraw podczas gorącej, suchej pogody albo do ich nadmiernego podlewania w czasie deszczu. Podlewając rośliny tylko wtedy, gdy gleba tego potrzebuje, rolnicy mogą zoptymalizować zużycie wody.
+* Zwalczanie szkodników — rolnicy mogą używać kamer w automatycznych robotach lub dronach do wykrywania szkodników, a następnie stosować pestycydy tylko tam, gdzie są potrzebne. Pozwala to ograniczyć ich zużycie i spływanie do lokalnych zasobów wodnych.
 
-✅ Zrób badania. Jakie inne techniki są stosowane w celu poprawy plonów rolnych?
+✅ Zrób rozeznanie. Jakie inne techniki stosuje się, aby zwiększyć plony?
 
-> 🎓 Termin "Rolnictwo precyzyjne" odnosi się do obserwowania, mierzenia i reagowania na potrzeby upraw na poziomie pola, a nawet jego części. Obejmuje to pomiar poziomu wody, składników odżywczych i szkodników oraz precyzyjne reagowanie, na przykład nawadnianie tylko małej części pola.
+> 🎓 Termin „rolnictwo precyzyjne” oznacza obserwowanie, mierzenie i reagowanie w odniesieniu do poszczególnych pól, a nawet ich części. Obejmuje to pomiar ilości wody, składników odżywczych i szkodników oraz odpowiednie reagowanie, na przykład podlewanie tylko niewielkiej części pola.
 
 ## Dlaczego temperatura jest ważna w rolnictwie?
 
-Ucząc się o roślinach, większość uczniów dowiaduje się o konieczności wody, światła, dwutlenku węgla i składników odżywczych. Rośliny potrzebują również ciepła, aby rosnąć - dlatego rośliny kwitną wiosną, gdy temperatura wzrasta, dlaczego przebiśniegi lub żonkile mogą zakwitnąć wcześnie podczas krótkiego okresu ciepła, i dlaczego szklarnie są tak skuteczne w wspomaganiu wzrostu roślin.
+Podczas nauki o roślinach większość uczniów dowiaduje się, jak ważne są woda, światło, dwutlenek węgla (CO<sub>2</sub>) ₂ i składniki odżywcze. Rośliny potrzebują również ciepła, aby rosnąć — dlatego kwitną wiosną, gdy temperatura wzrasta, dlatego przebiśniegi i żonkile mogą wykiełkować po krótkim okresie ciepłej pogody, a także dlatego szklarnie i cieplarnie tak dobrze wspomagają wzrost roślin.
 
-> 🎓 Szklarnie i cieplarnie pełnią podobną funkcję, ale z istotną różnicą. Cieplarnie są ogrzewane sztucznie, co pozwala rolnikom dokładniej kontrolować temperaturę, podczas gdy szklarnie polegają na słońcu jako źródle ciepła, a kontrola ogranicza się zwykle do okien lub innych otworów umożliwiających wypuszczenie ciepła.
+> 🎓 Cieplarnie i szklarnie pełnią podobną funkcję, ale różnią się w istotny sposób. Cieplarnie są ogrzewane sztucznie, co pozwala rolnikom dokładniej kontrolować temperaturę. Szklarnie wykorzystują ciepło słoneczne, a regulacja temperatury zwykle ogranicza się do okien lub innych otworów, przez które można odprowadzić ciepło.
 
-Rośliny mają temperaturę bazową lub minimalną, optymalną temperaturę oraz maksymalną temperaturę, wszystko oparte na średnich dziennych temperaturach.
+Rośliny mają temperaturę bazową, czyli minimalną, temperaturę optymalną oraz temperaturę maksymalną, określane na podstawie średnich temperatur dobowych.
 
-* Temperatura bazowa - to minimalna średnia dzienna temperatura potrzebna do wzrostu rośliny.
-* Temperatura optymalna - to najlepsza średnia dzienna temperatura, aby uzyskać największy wzrost.
-* Temperatura maksymalna - to maksymalna temperatura, którą roślina może wytrzymać. Powyżej tej temperatury roślina przestaje rosnąć, próbując oszczędzać wodę i przetrwać.
+* Temperatura bazowa — minimalna średnia dobowa temperatura potrzebna roślinie do wzrostu.
+* Temperatura optymalna — najlepsza średnia dobowa temperatura, przy której wzrost jest największy.
+* Temperatura maksymalna — najwyższa temperatura, którą roślina może znieść. Po jej przekroczeniu roślina wstrzymuje wzrost, próbując oszczędzać wodę i przetrwać.
 
-> 💁 Są to średnie temperatury, uśrednione z temperatur dziennych i nocnych. Rośliny potrzebują również różnych temperatur w dzień i w nocy, aby efektywniej przeprowadzać fotosyntezę i oszczędzać energię w nocy.
+> 💁 Są to średnie temperatury, uśrednione na podstawie temperatur dziennych i nocnych. Rośliny potrzebują również różnych temperatur w dzień i w nocy, aby wydajniej przeprowadzać fotosyntezę i oszczędzać energię nocą.
 
-Każdy gatunek rośliny ma różne wartości dla temperatury bazowej, optymalnej i maksymalnej. Dlatego niektóre rośliny dobrze rosną w gorących krajach, a inne w chłodniejszych.
+Każdy gatunek roślin ma inne wartości temperatury bazowej, optymalnej i maksymalnej. Dlatego niektóre rośliny dobrze rosną w gorących krajach, a inne w chłodniejszych.
 
-✅ Zrób badania. Dla dowolnych roślin w Twoim ogrodzie, szkole lub lokalnym parku sprawdź, czy możesz znaleźć ich temperaturę bazową.
+✅ Zrób rozeznanie. Sprawdź, czy możesz znaleźć temperaturę bazową którejś z roślin w swoim ogrodzie, szkole lub pobliskim parku.
 
-![Wykres pokazujący wzrost tempa wzrostu wraz ze wzrostem temperatury, a następnie spadek, gdy temperatura jest zbyt wysoka](../../../../../translated_images/pl/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Wykres pokazujący wzrost tempa wzrostu roślin wraz ze wzrostem temperatury, a następnie jego spadek, gdy temperatura staje się zbyt wysoka](../../../../../translated_images/pl/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Powyższy wykres pokazuje przykładowy wykres tempa wzrostu w zależności od temperatury. Do temperatury bazowej nie ma wzrostu. Tempo wzrostu wzrasta do temperatury optymalnej, a następnie spada po osiągnięciu szczytu. 
+Powyższy wykres przedstawia przykładową zależność tempa wzrostu od temperatury. Poniżej temperatury bazowej wzrost nie zachodzi. Tempo wzrostu zwiększa się aż do osiągnięcia temperatury optymalnej, a następnie spada. Po osiągnięciu temperatury maksymalnej wzrost ustaje.
 
-Kształt tego wykresu różni się w zależności od gatunku rośliny. Niektóre mają ostrzejsze spadki powyżej temperatury optymalnej, inne mają wolniejsze wzrosty od temperatury bazowej do optymalnej.
+Kształt tego wykresu zależy od gatunku rośliny. U niektórych tempo wzrostu gwałtownie spada powyżej temperatury optymalnej, a u innych rośnie wolniej od temperatury bazowej do optymalnej.
 
-> 💁 Aby rolnik mógł uzyskać najlepszy wzrost, musi znać trzy wartości temperatury i rozumieć kształt wykresów dla roślin, które uprawia.
+> 💁 Aby uzyskać najlepszy wzrost, rolnik musi znać te trzy wartości temperatury i rozumieć kształt wykresów dla uprawianych roślin.
 
-Jeśli rolnik ma kontrolę nad temperaturą, na przykład w komercyjnej cieplarni, może zoptymalizować warunki dla swoich roślin. Komercyjna cieplarnia uprawiająca pomidory, na przykład, będzie miała temperaturę ustawioną na około 25°C w ciągu dnia i 20°C w nocy, aby uzyskać najszybszy wzrost.
+Jeśli rolnik może kontrolować temperaturę, na przykład w komercyjnej cieplarni, może dostosować ją do potrzeb swoich roślin. Na przykład w komercyjnej cieplarni, w której uprawia się pomidory, temperatura może być ustawiona na około 25°C w dzień i 20°C w nocy, aby zapewnić jak najszybszy wzrost.
 
-> 🍅 Łącząc te temperatury ze sztucznym oświetleniem, nawozami i kontrolowanym poziomem dwutlenku węgla, komercyjni hodowcy mogą uprawiać i zbierać plony przez cały rok.
+> 🍅 Połączenie takich temperatur ze sztucznym oświetleniem, nawozami i kontrolowanym poziomem CO<sub>2</sub> ₂ pozwala komercyjnym producentom uprawiać i zbierać plony przez cały rok.
 
 ## Pomiar temperatury otoczenia
 
-Czujniki temperatury mogą być używane z urządzeniami IoT do pomiaru temperatury otoczenia.
+Czujniki temperatury można wykorzystać wraz z urządzeniami IoT do pomiaru temperatury otoczenia.
 
-### Zadanie - pomiar temperatury
+### Zadanie — pomiar temperatury
 
-Przejdź przez odpowiedni przewodnik, aby monitorować temperatury za pomocą swojego urządzenia IoT:
+Wykonaj odpowiedni poradnik, aby monitorować temperaturę za pomocą urządzenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-temp.md)
-* [Komputer jednopłytkowy - Raspberry Pi](pi-temp.md)
-* [Komputer jednopłytkowy - Wirtualne urządzenie](virtual-device-temp.md)
+* [Arduino — Wio Terminal](wio-terminal-temp.md)
+* [Komputer jednopłytkowy — Raspberry Pi](pi-temp.md)
+* [Komputer jednopłytkowy — urządzenie wirtualne](virtual-device-temp.md)
 
-## Dni stopni wzrostu
+## Stopniodni wzrostu
 
-Dni stopni wzrostu (znane również jako jednostki stopni wzrostu) to sposób mierzenia wzrostu roślin na podstawie temperatury. Zakładając, że roślina ma wystarczającą ilość wody, składników odżywczych i dwutlenku węgla, temperatura determinuje tempo wzrostu.
+Stopniodni wzrostu (znane również jako jednostki stopniodni wzrostu) to sposób mierzenia wzrostu roślin na podstawie temperatury. Zakładając, że roślina ma wystarczającą ilość wody, składników odżywczych i CO<sub>2</sub>₂, o tempie wzrostu decyduje temperatura.
 
-Dni stopni wzrostu, czyli GDD, są obliczane na każdy dzień jako średnia temperatura w stopniach Celsjusza dla danego dnia powyżej temperatury bazowej rośliny. Każda roślina potrzebuje określonej liczby GDD, aby rosnąć, kwitnąć lub dojrzewać i wydawać plony. Im więcej GDD każdego dnia, tym szybciej roślina rośnie.
+Stopniodni wzrostu, czyli GDD, oblicza się dla każdego dnia jako średnią temperaturę dobową w stopniach Celsjusza pomniejszoną o temperaturę bazową rośliny, jeśli ta średnia jest od niej wyższa. Każda roślina potrzebuje określonej liczby GDD, aby rosnąć, zakwitnąć lub wydać i dojrzeć plon. Im więcej GDD w ciągu dnia, tym szybciej roślina będzie rosła.
 
-> 🇺🇸 Dla Amerykanów dni stopni wzrostu można również obliczać w stopniach Fahrenheita. 5 GDD (dni stopni wzrostu w Celsjuszu) odpowiada 9 GDD (dni stopni wzrostu w Fahrenheicie).
+> 🇺🇸 W Stanach Zjednoczonych stopniodni wzrostu można również obliczać w stopniach Fahrenheita. 5 GDD<sup>C</sup> (stopniodni wzrostu w stopniach Celsjusza) to równowartość 9 GDD<sup>F</sup> (stopniodni wzrostu w stopniach Fahrenheita).
 
-Pełna formuła dla GDD jest nieco skomplikowana, ale często używa się uproszczonego równania jako dobrego przybliżenia:
+Pełny wzór na GDD jest nieco skomplikowany, ale często stosuje się uproszczone równanie, które daje dobre przybliżenie:
 
-![GDD = T max + T min podzielone przez 2, wszystko minus T base](../../../../../translated_images/pl/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = T max + T min podzielone przez 2, a następnie pomniejszone o T base](../../../../../translated_images/pl/gdd-calculation.79b3660f9c5757aa.webp)
 
-* **GDD** - to liczba dni stopni wzrostu
-* **T max** - to dzienna maksymalna temperatura w stopniach Celsjusza
-* **T min** - to dzienna minimalna temperatura w stopniach Celsjusza
-* **T base** - to temperatura bazowa rośliny w stopniach Celsjusza
+* **GDD** — liczba stopniodni wzrostu
+* **T<sub>max</sub>** — maksymalna temperatura dobowa w stopniach Celsjusza
+* **T<sub>min</sub>** — minimalna temperatura dobowa w stopniach Celsjusza
+* **T<sub>base</sub>** — temperatura bazowa rośliny w stopniach Celsjusza
 
-> 💁 Istnieją wariacje uwzględniające T max powyżej 30°C lub T min poniżej T base, ale na razie je pominiemy.
+> 💁 Istnieją różne warianty uwzględniające T<sub>max</sub> powyżej 30°C lub T<sub>min</sub> poniżej T<sub>base</sub>, ale na razie je pominiemy.
 
-### Przykład - Kukurydza 🌽
+### Przykład — kukurydza/Kukurydza 🌽
 
-W zależności od odmiany, kukurydza (lub kukurydza zwyczajna) potrzebuje od 800 do 2700 GDD, aby dojrzeć, z temperaturą bazową wynoszącą 10°C.
+W zależności od odmiany kukurydza (czyli maize) potrzebuje od 800 do 2700 GDD, aby dojrzeć. Jej temperatura bazowa wynosi 10°C.
 
-Pierwszego dnia powyżej temperatury bazowej zmierzono następujące temperatury:
+Pierwszego dnia, w którym temperatura przekroczyła temperaturę bazową, zmierzono następujące wartości:
 
-| Pomiar     | Temp °C |
-| :--------- | :-----: |
-| Maksymalna | 16      |
-| Minimalna  | 12      |
+| Pomiar | Temperatura °C |
+| :---------- | :-----: |
+| Maksymalna     | 16      |
+| Minimalna     | 12      |
 
-Podstawiając te liczby do naszego równania:
+Podstawmy te wartości do obliczenia:
 
-* T max = 16
-* T min = 12
-* T base = 10
+* T<sub>max</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>base</sub> = 10
 
-Daje to obliczenie:
+Otrzymujemy następujące obliczenie:
 
-![GDD = 16 + 12 podzielone przez 2, wszystko minus 10, daje wynik 4](../../../../../translated_images/pl/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = 16 + 12 podzielone przez 2, a następnie pomniejszone o 10, co daje wynik 4](../../../../../translated_images/pl/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-Kukurydza otrzymała 4 GDD tego dnia. Zakładając odmianę kukurydzy, która potrzebuje 800 GDD do dojrzewania, będzie potrzebować jeszcze 796 GDD, aby osiągnąć dojrzałość.
+Tego dnia kukurydza uzyskała 4 GDD. Zakładając, że dana odmiana potrzebuje 800 GDD, aby dojrzeć, do osiągnięcia dojrzałości będzie potrzebować jeszcze 796 GDD.
 
-✅ Zrób badania. Dla dowolnych roślin w Twoim ogrodzie, szkole lub lokalnym parku sprawdź, czy możesz znaleźć liczbę GDD potrzebną do osiągnięcia dojrzałości lub wydania plonów.
+✅ Zrób rozeznanie. Sprawdź, czy możesz znaleźć liczbę GDD potrzebną do osiągnięcia dojrzałości lub wydania plonów przez którąś z roślin w swoim ogrodzie, szkole lub pobliskim parku.
 
-## Obliczanie GDD za pomocą danych z czujnika temperatury
+## Obliczanie GDD na podstawie danych z czujnika temperatury
 
-Rośliny nie rosną według ustalonych dat - na przykład nie można posadzić nasiona i wiedzieć, że roślina wyda owoce dokładnie 100 dni później. Zamiast tego rolnik może mieć ogólne pojęcie, ile czasu zajmuje wzrost rośliny, a następnie codziennie sprawdzać, kiedy plony są gotowe.
+Rośliny nie rosną według stałego kalendarza — na przykład nie można zasadzić nasiona i wiedzieć, że roślina wyda owoce dokładnie 100 dni później. Rolnik może jedynie oszacować, ile czasu zajmie wzrost rośliny, a następnie codziennie sprawdzać, czy uprawy są już gotowe.
 
-To ma ogromny wpływ na pracę na dużej farmie i ryzyko, że rolnik przegapi plony, które są gotowe niespodziewanie wcześnie. Mierząc temperatury, rolnik może obliczyć GDD, które roślina otrzymała, pozwalając mu sprawdzać tylko w pobliżu oczekiwanej dojrzałości.
+Na dużym gospodarstwie wymaga to ogromnego nakładu pracy i stwarza ryzyko, że rolnik przeoczy uprawy, które dojrzeją wcześniej, niż się spodziewano. Mierząc temperaturę, rolnik może obliczyć, ile GDD zgromadziła roślina, i sprawdzać ją dopiero, gdy zbliża się przewidywany termin dojrzałości.
 
-Zbierając dane o temperaturze za pomocą urządzenia IoT, rolnik może automatycznie otrzymywać powiadomienia, gdy rośliny są bliskie dojrzałości. Typowa architektura dla tego procesu polega na tym, że urządzenia IoT mierzą temperaturę, a następnie przesyłają te dane telemetryczne przez Internet, używając czegoś takiego jak MQTT. Kod serwera nasłuchuje tych danych i zapisuje je gdzieś, na przykład w bazie danych. Dzięki temu dane mogą być później analizowane, na przykład w ramach nocnego zadania obliczającego GDD dla danego dnia, sumującego GDD dla każdej uprawy i wysyłającego alert, jeśli roślina jest bliska dojrzałości.
+Gromadząc dane o temperaturze za pomocą urządzenia IoT, rolnik może automatycznie otrzymywać powiadomienia, gdy rośliny zbliżają się do dojrzałości. Typowa architektura takiego rozwiązania zakłada, że urządzenia IoT mierzą temperaturę, a następnie publikują dane telemetryczne przez Internet, na przykład za pomocą MQTT. Kod serwera nasłuchuje tych danych i zapisuje je w wybranym miejscu, na przykład w bazie danych. Dzięki temu można później analizować dane, na przykład w ramach nocnego zadania obliczać GDD za dany dzień, sumować dotychczasowe GDD dla każdej uprawy i wysyłać powiadomienia, gdy roślina zbliża się do dojrzałości.
 
-![Dane telemetryczne są przesyłane na serwer, a następnie zapisywane w bazie danych](../../../../../translated_images/pl/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![Dane telemetryczne są wysyłane na serwer, a następnie zapisywane w bazie danych](../../../../../translated_images/pl/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-Kod serwera może również wzbogacać dane, dodając dodatkowe informacje. Na przykład urządzenie IoT może przesyłać identyfikator wskazujący, które urządzenie to jest, a kod serwera może używać tego identyfikatora do wyszukiwania lokalizacji urządzenia i upraw, które monitoruje. Może również dodawać podstawowe dane, takie jak aktualny czas, ponieważ niektóre urządzenia IoT nie mają niezbędnego sprzętu do śledzenia dokładnego czasu lub wymagają dodatkowego kodu do odczytu aktualnego czasu przez Internet.
+Kod serwera może również wzbogacać dane o dodatkowe informacje. Na przykład urządzenie IoT może wysłać identyfikator wskazujący, które to urządzenie, a kod serwera może na tej podstawie ustalić jego lokalizację i sprawdzić, jakie uprawy monitoruje. Może też dodać podstawowe dane, takie jak bieżąca godzina, ponieważ niektóre urządzenia IoT nie mają sprzętu potrzebnego do dokładnego odmierzania czasu albo wymagają dodatkowego kodu, aby pobrać aktualną godzinę z Internetu.
 
-✅ Dlaczego uważasz, że różne pola mogą mieć różne temperatury?
+✅ Jak myślisz, dlaczego na różnych polach mogą panować różne temperatury?
 
-### Zadanie - przesyłanie informacji o temperaturze
+### Zadanie — publikowanie informacji o temperaturze
 
-Przejdź przez odpowiedni przewodnik, aby przesyłać dane o temperaturze za pomocą MQTT z urządzenia IoT, aby mogły być później analizowane:
+Wykonaj odpowiedni poradnik, aby publikować dane o temperaturze za pomocą MQTT przy użyciu urządzenia IoT, tak by można je było później analizować:
 
-* [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
-* [Komputer jednopłytkowy - Raspberry Pi/Wirtualne urządzenie IoT](single-board-computer-temp-publish.md)
+* [Arduino — Wio Terminal](wio-terminal-temp-publish.md)
+* [Komputer jednopłytkowy — Raspberry Pi/Wirtualne urządzenie IoT](single-board-computer-temp-publish.md)
 
-### Zadanie - przechwytywanie i przechowywanie informacji o temperaturze
+### Zadanie — przechwytywanie i zapisywanie informacji o temperaturze
 
-Gdy urządzenie IoT przesyła dane telemetryczne, kod serwera może zostać napisany, aby subskrybować te dane i je przechowywać. Zamiast zapisywać je w bazie danych, kod serwera zapisze je w pliku CSV (Comma Separated Values). Pliki CSV przechowują dane jako wiersze wartości w formacie tekstowym, z każdą wartością oddzieloną przecinkiem i każdym rekordem w nowej linii. Są wygodnym, czytelnym dla człowieka i dobrze obsługiwanym sposobem zapisywania danych jako pliku.
+Gdy urządzenie IoT publikuje już dane telemetryczne, można napisać kod serwera, który będzie je odbierać i zapisywać. Zamiast zapisywać dane w bazie danych, kod serwera zapisze je w pliku z wartościami oddzielonymi przecinkami (CSV) . Pliki CSV przechowują dane tekstowe w wierszach, a poszczególne wartości oddzielone są przecinkami; każdy rekord znajduje się w nowym wierszu. To wygodny, czytelny dla człowieka i dobrze obsługiwany sposób zapisywania danych w pliku.
 
-Plik CSV będzie miał dwie kolumny - *data* i *temperatura*. Kolumna *data* będzie ustawiona jako aktualna data i czas, kiedy wiadomość została odebrana przez serwer, a *temperatura* pochodzi z wiadomości telemetrycznej.
+Plik CSV będzie zawierał dwie kolumny — *data* i *temperatura*. Kolumna *data* zostanie ustawiona na bieżącą datę i godzinę odebrania wiadomości przez serwer, a wartość w kolumnie *temperatura* będzie pochodzić z wiadomości telemetrycznej.
 
-1. Powtórz kroki z lekcji 4, aby stworzyć kod serwera do subskrybowania danych telemetrycznych. Nie musisz dodawać kodu do przesyłania poleceń.
+1. Powtórz kroki z lekcji 4, aby utworzyć kod serwera odbierający dane telemetryczne. Nie musisz dodawać kodu do publikowania poleceń.
 
-    Kroki te obejmują:
+    Wykonaj następujące kroki:
 
-    * Konfigurację i aktywację wirtualnego środowiska Python
+    * Skonfiguruj i aktywuj wirtualne środowisko Pythona
 
-    * Instalację pakietu paho-mqtt za pomocą pip
+    * Zainstaluj pakiet pip paho-mqtt
 
-    * Napisanie kodu do nasłuchiwania wiadomości MQTT publikowanych na temacie telemetrycznym
+    * Napisz kod nasłuchujący wiadomości MQTT publikowanych w temacie telemetrycznym
 
-      > ⚠️ Możesz odwołać się do [instrukcji w lekcji 4 dotyczących tworzenia aplikacji Python do odbierania danych telemetrycznych, jeśli to konieczne](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji z lekcji 4 dotyczących tworzenia aplikacji w Pythonie do odbierania danych telemetrycznych](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
-    Nazwij folder dla tego projektu `temperature-sensor-server`.
+    Nazwij folder tego projektu `temperature-sensor-server`.
 
 1. Upewnij się, że `client_name` odzwierciedla ten projekt:
 
@@ -171,7 +171,7 @@ Plik CSV będzie miał dwie kolumny - *data* i *temperatura*. Kolumna *data* bę
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Dodaj następujące importy na początku pliku, poniżej istniejących importów:
+1. Dodaj następujące instrukcje importu na początku pliku, pod istniejącymi instrukcjami:
 
     ```python
     from os import path
@@ -179,9 +179,9 @@ Plik CSV będzie miał dwie kolumny - *data* i *temperatura*. Kolumna *data* bę
     from datetime import datetime
     ```
 
-    To importuje bibliotekę do odczytu plików, bibliotekę do interakcji z plikami CSV oraz bibliotekę pomagającą w obsłudze dat i czasu.
+    Importuje to bibliotekę do odczytu plików, bibliotekę do obsługi plików CSV oraz bibliotekę ułatwiającą pracę z datami i godzinami.
 
-1. Dodaj następujący kod przed funkcją `handle_telemetry`:
+1. Dodaj poniższy kod przed funkcją `handle_telemetry` :
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -193,20 +193,21 @@ Plik CSV będzie miał dwie kolumny - *data* i *temperatura*. Kolumna *data* bę
             writer.writeheader()
     ```
 
-    Ten kod deklaruje kilka stałych dla nazwy pliku, do którego będą zapisywane dane, oraz nazw nagłówków kolumn dla pliku CSV. Pierwszy wiersz pliku CSV tradycyjnie zawiera nagłówki kolumn oddzielone przecinkami.
+    Ten kod definiuje stałe określające nazwę pliku, do którego będą zapisywane dane, oraz nazwy nagłówków kolumn w pliku CSV. Pierwszy wiersz pliku CSV tradycyjnie zawiera nagłówki kolumn oddzielone przecinkami.
 
-    Kod następnie sprawdza, czy plik CSV już istnieje. Jeśli nie istnieje, jest tworzony z nagłówkami kolumn w pierwszym wierszu.
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Dodaj następujący kod na końcu funkcji `handle_telemetry`:
+1. Dodaj następujący kod na końcu `handle_telemetry` funkcji:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
         temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
-Ten kod otwiera plik CSV, a następnie dodaje nowy wiersz na końcu. Wiersz zawiera aktualną datę i godzinę sformatowaną w sposób czytelny dla człowieka, a także temperaturę otrzymaną z urządzenia IoT. Dane są przechowywane w [formacie ISO 8601](https://wikipedia.org/wiki/ISO_8601) z uwzględnieniem strefy czasowej, ale bez mikrosekund.
 
-1. Uruchom ten kod w taki sam sposób jak wcześniej, upewniając się, że Twoje urządzenie IoT przesyła dane. W tym samym folderze zostanie utworzony plik CSV o nazwie `temperature.csv`. Jeśli go otworzysz, zobaczysz daty/godziny oraz pomiary temperatury:
+    Ten kod otwiera plik CSV, a następnie dopisuje na jego końcu nowy wiersz. Wiersz zawiera bieżącą datę i godzinę w czytelnym dla człowieka formacie, a następnie temperaturę otrzymaną z urządzenia IoT. Dane są zapisywane w formacie [ISO 8601](https://wikipedia.org/wiki/ISO_8601) ze strefą czasową, ale bez mikrosekund.
+
+1. Uruchom ten kod tak jak poprzednio i upewnij się, że urządzenie IoT wysyła dane. Plik CSV o nazwie `temperature.csv` zostanie utworzony w tym samym folderze. Po jego otwarciu zobaczysz daty/godziny i pomiary temperatury:
 
     ```output
     date,temperature
@@ -215,59 +216,62 @@ Ten kod otwiera plik CSV, a następnie dodaje nowy wiersz na końcu. Wiersz zawi
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Uruchom ten kod przez jakiś czas, aby zebrać dane. Idealnie byłoby uruchomić go przez cały dzień, aby zgromadzić wystarczającą ilość danych do obliczeń GDD.
+1. Uruchom ten kod na jakiś czas, aby zebrać dane. Najlepiej uruchomić go na cały dzień, żeby zgromadzić wystarczająco dużo danych do obliczeń GDD.
 
+    > 💁 Jeśli używasz wirtualnego urządzenia IoT, zaznacz pole wyboru losowania i ustaw zakres, aby za każdym razem nie otrzymywać tej samej temperatury.
+    ![Zaznacz pole wyboru losowania i ustaw zakres](../../../../../translated_images/pl/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Jeśli chcesz uruchomić to na cały dzień, musisz upewnić się, że komputer, na którym działa kod serwera, nie przejdzie w tryb uśpienia. Możesz zmienić ustawienia zasilania albo uruchomić coś takiego jak [ten skrypt Pythona utrzymujący system w stanie aktywności](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Jeśli korzystasz z wirtualnego urządzenia IoT, zaznacz pole wyboru "random" i ustaw zakres, aby uniknąć otrzymywania tej samej temperatury za każdym razem, gdy wartość temperatury jest zwracana.
-    ![Zaznacz pole wyboru "random" i ustaw zakres](../../../../../translated_images/pl/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> 💁 Ten kod znajdziesz w folderze [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
 
-    > 💁 Jeśli chcesz uruchomić to przez cały dzień, musisz upewnić się, że komputer, na którym działa Twój kod serwera, nie przejdzie w tryb uśpienia. Możesz to zrobić, zmieniając ustawienia zasilania lub uruchamiając coś takiego jak [ten skrypt Python, który utrzymuje system aktywny](https://github.com/jaqsparow/keep-system-active).
-    
-> 💁 Ten kod znajdziesz w folderze [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server).
+### Zadanie — obliczanie GDD na podstawie zapisanych danych
 
-### Zadanie - obliczanie GDD przy użyciu zapisanych danych
+Po zebraniu przez serwer danych o temperaturze można obliczyć GDD dla rośliny.
 
-Gdy serwer zbierze dane o temperaturze, można obliczyć GDD dla rośliny.
+Ręczne wykonanie tego obliczenia obejmuje następujące kroki:
 
-Kroki, aby zrobić to ręcznie:
+1. Znajdź temperaturę bazową dla danej rośliny. Na przykład dla truskawek temperatura bazowa wynosi 10°C.
 
-1. Znajdź temperaturę bazową dla rośliny. Na przykład dla truskawek temperatura bazowa wynosi 10°C.
+1. Na podstawie `temperature.csv`, znajdź najwyższą i najniższą temperaturę w danym dniu
 
-1. W pliku `temperature.csv` znajdź najwyższą i najniższą temperaturę dnia.
+1. Oblicz GDD, korzystając z podanego wcześniej wzoru
 
-1. Użyj wcześniej podanego wzoru na obliczenie GDD.
+Na przykład, jeśli najwyższa temperatura w danym dniu wynosi 25°C, a najniższa 12°C:
 
-Na przykład, jeśli najwyższa temperatura dnia wynosi 25°C, a najniższa 12°C:
-
-![GDD = 25 + 12 podzielone przez 2, następnie odejmij 10 od wyniku, co daje 8,5](../../../../../translated_images/pl/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = (25 + 12) podzielone przez 2, a następnie od wyniku odejmij 10, co daje 8,5](../../../../../translated_images/pl/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
-* 37 / 2 = 18,5
-* 18,5 - 10 = 8,5
+* 37 / 2 = 18.5
+* 18.5 - 10 = 8.5
 
-Zatem truskawki otrzymały **8,5** GDD. Truskawki potrzebują około 250 GDD, aby wydać owoce, więc jeszcze trochę czasu zostało.
+Zatem truskawki zgromadziły **8.5** GDD. Truskawki potrzebują około 250 GDD, aby wydać owoce, więc trzeba jeszcze trochę poczekać.
 
 ---
 
 ## 🚀 Wyzwanie
 
-Rośliny potrzebują więcej niż tylko ciepła, aby rosnąć. Jakie inne czynniki są potrzebne?
+Do wzrostu roślin potrzebne jest coś więcej niż ciepło. Co jeszcze jest niezbędne?
 
-Dla tych czynników znajdź, czy istnieją czujniki, które mogą je mierzyć. A co z siłownikami do kontrolowania tych poziomów? Jak połączyłbyś jedno lub więcej urządzeń IoT, aby zoptymalizować wzrost roślin?
+Sprawdź, czy istnieją czujniki, które mogą to mierzyć. A co z elementami wykonawczymi, które mogą regulować te wartości? Jak połączyć jedno lub więcej urządzeń IoT, aby zoptymalizować wzrost roślin?
 
 ## Quiz po wykładzie
 
 [Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-* Przeczytaj więcej o cyfrowym rolnictwie na [stronie Wikipedii o cyfrowym rolnictwie](https://wikipedia.org/wiki/Digital_agriculture). Przeczytaj także więcej o precyzyjnym rolnictwie na [stronie Wikipedii o precyzyjnym rolnictwie](https://wikipedia.org/wiki/Precision_agriculture).
-* Pełne obliczenie stopniodni wzrostu (GDD) jest bardziej skomplikowane niż uproszczony wzór podany tutaj. Przeczytaj więcej o bardziej skomplikowanym równaniu i jak radzić sobie z temperaturami poniżej wartości bazowej na [stronie Wikipedii o stopniodniach wzrostu](https://wikipedia.org/wiki/Growing_degree-day).
-* Żywność może być w przyszłości deficytowa, jeśli nadal będziemy stosować te same metody uprawy. Dowiedz się więcej o zaawansowanych technikach rolniczych w tym [filmie o zaawansowanych farmach przyszłości na YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Przeczytaj więcej o rolnictwie cyfrowym na stronie [Wikipedii o rolnictwie cyfrowym](https://wikipedia.org/wiki/Digital_agriculture). Przeczytaj też więcej o rolnictwie precyzyjnym na stronie [Wikipedii o rolnictwie precyzyjnym](https://wikipedia.org/wiki/Precision_agriculture).
+* Pełne obliczanie sumy temperatur efektywnych jest bardziej złożone niż przedstawione tu uproszczone obliczenie. Więcej o bardziej złożonym równaniu i postępowaniu z temperaturami poniżej wartości bazowej przeczytasz na stronie [Wikipedii o sumie temperatur efektywnych](https://wikipedia.org/wiki/Growing_degree-day).
+* W przyszłości może zabraknąć żywności, jeśli nadal będziemy stosować te same metody uprawy. Więcej o zaawansowanych technologicznie technikach rolniczych dowiesz się z tego [filmu na YouTube o zaawansowanych technologicznie farmach przyszłości](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Zadanie
 
 [Wizualizacja danych GDD za pomocą Jupyter Notebook](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

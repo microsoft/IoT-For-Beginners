@@ -2,21 +2,25 @@
 
 ## Istruzioni
 
-I cloud, come Azure di Microsoft, offrono molto più che semplici risorse di calcolo da noleggiare. I principali tipi di offerte cloud includono:
+I servizi cloud, come Azure di Microsoft, offrono più delle sole risorse di calcolo a noleggio. I principali tipi di offerte cloud includono:
 
-* Infrastructure as a service (IaaS)
-* Platform as a service (PaaS)
+* Infrastruttura come servizio (IaaS)
+* Piattaforma come servizio (PaaS)
 * Serverless
-* Software as a service (SaaS)
+* Software come servizio (SaaS)
 
-Scopri questi diversi tipi di offerte e spiega cosa sono e in che modo si differenziano. Spiega quali offerte sono rilevanti per gli sviluppatori IoT.
+Scopri questi diversi tipi di offerte e spiega cosa sono e in che cosa differiscono. Spiega quali offerte sono rilevanti per gli sviluppatori IoT.
 
-## Griglia di valutazione
+## Rubrica di valutazione
 
-| Criteri | Esemplare | Adeguato | Da migliorare |
-| -------- | --------- | -------- | ------------- |
-| Spiegare i diversi tipi di offerte cloud | Ha fornito spiegazioni chiare di tutti e 4 i tipi di offerte | È stato in grado di spiegare 3 tipi di offerte | È stato in grado di spiegare solo 1 o 2 tipi di offerte |
-| Spiegare quale offerta è rilevante per l'IoT | Ha descritto quale offerta è rilevante per gli sviluppatori IoT e perché | Ha descritto quale offerta è rilevante per gli sviluppatori IoT ma non il perché | Non è stato in grado di descrivere quale offerta è rilevante per gli sviluppatori IoT |
+| Criteri | Eccellente | Adeguato | Da migliorare |
+| -------- | --------- | -------- | ----------------- |
+| Spiegare le diverse offerte cloud | Ha fornito spiegazioni chiare di tutti e 4 i tipi di offerte | È stato in grado di spiegare 3 tipi di offerte | È stato in grado di spiegare solo 1 o 2 delle offerte |
+| Spiegare quale offerta è rilevante per l’IoT | Ha descritto quali offerte sono rilevanti per gli sviluppatori IoT e perché | Ha descritto quali offerte sono rilevanti per gli sviluppatori IoT, ma non perché | Non è stato in grado di descrivere quali offerte sono rilevanti per gli sviluppatori IoT |
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

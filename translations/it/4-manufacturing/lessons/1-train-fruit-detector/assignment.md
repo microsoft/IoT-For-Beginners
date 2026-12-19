@@ -1,19 +1,23 @@
-# Allena il tuo classificatore per frutta e verdura diverse
+# Addestra il tuo classificatore per più frutti e verdure
 
 ## Istruzioni
 
-In questa lezione hai allenato un classificatore di immagini per distinguere tra frutta matura e acerba, ma utilizzando solo un tipo di frutta. Un classificatore può essere allenato a riconoscere più tipi di frutta, con tassi di successo variabili a seconda del tipo di frutta e della differenza tra maturo e acerbo.
+In questa lezione hai addestrato un classificatore di immagini per distinguere i frutti maturi da quelli acerbi, ma usando un solo tipo di frutto. È possibile addestrare un classificatore a riconoscere più frutti, con risultati più o meno efficaci a seconda del tipo di frutto e delle differenze tra quelli maturi e quelli acerbi.
 
-Ad esempio, con frutti che cambiano colore quando maturano, i classificatori di immagini potrebbero essere meno efficaci rispetto a un sensore di colore, poiché solitamente lavorano su immagini in scala di grigi invece che a colori.
+Per esempio, con i frutti che cambiano colore quando maturano, i classificatori di immagini potrebbero essere meno efficaci di un sensore di colore, poiché di solito lavorano su immagini in scala di grigi anziché a colori.
 
-Allena il tuo classificatore con altri tipi di frutta per vedere quanto bene funziona, soprattutto quando i frutti si somigliano. Ad esempio, mele e pomodori.
+Addestra il tuo classificatore con altri frutti per scoprire quanto funziona bene, soprattutto quando i frutti si assomigliano. Per esempio, mele e pomodori.
 
-## Criteri di valutazione
+## Rubrica di valutazione
 
-| Criteri | Esemplare | Adeguato | Da migliorare |
-| -------- | --------- | -------- | ------------- |
-| Allenare il classificatore per frutta diverse | È stato in grado di allenare il classificatore per più tipi di frutta | È stato in grado di allenare il classificatore per un tipo di frutta aggiuntivo | Non è stato in grado di allenare il classificatore per più tipi di frutta |
-| Determinare quanto bene funziona il classificatore | È stato in grado di commentare correttamente su quanto bene il classificatore funzionava con frutta diversa | È stato in grado di osservare e offrire suggerimenti su quanto bene stava funzionando | Non è stato in grado di commentare su quanto bene funzionava il classificatore |
+| Criteri | Eccellente | Adeguato | Da migliorare |
+| -------- | --------- | -------- | ----------------- |
+| Addestrare il classificatore per più frutti | È riuscito ad addestrare il classificatore per più frutti | È riuscito ad addestrare il classificatore per un ulteriore frutto | Non è riuscito ad addestrare il classificatore per altri frutti |
+| Determinare quanto funziona bene il classificatore | È riuscito a commentare correttamente quanto ha funzionato bene il classificatore con frutti diversi | È riuscito a osservare e formulare suggerimenti su quanto funzionava bene | Non è riuscito a commentare quanto ha funzionato bene il classificatore |
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

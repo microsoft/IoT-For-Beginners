@@ -1,24 +1,24 @@
-# Przekształcanie mowy na tekst - Raspberry Pi
+# Mowa na tekst — Raspberry Pi
 
-W tej części lekcji napiszesz kod, który przekształci mowę z nagranego dźwięku na tekst, korzystając z usługi rozpoznawania mowy.
+W tej części lekcji napiszesz kod, który zamieni mowę z nagranego dźwięku na tekst za pomocą usługi rozpoznawania mowy.
 
 ## Wysyłanie dźwięku do usługi rozpoznawania mowy
 
-Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu REST API. Aby korzystać z tej usługi, najpierw musisz uzyskać token dostępu, a następnie użyć go do korzystania z REST API. Tokeny dostępu wygasają po 10 minutach, więc Twój kod powinien regularnie je odświeżać, aby zawsze były aktualne.
+Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu REST API. Aby skorzystać z tej usługi, najpierw musisz poprosić o token dostępu, a następnie użyć go do uzyskania dostępu do REST API. Tokeny dostępu wygasają po 10 minutach, dlatego kod powinien regularnie o nie prosić, aby zawsze były aktualne.
 
-### Zadanie - uzyskanie tokenu dostępu
+### Zadanie — uzyskanie tokenu dostępu
 
-1. Otwórz projekt `smart-timer` na swoim Raspberry Pi.
+1. Otwórz `smart-timer` projekt na swoim Pi.
 
-1. Usuń funkcję `play_audio`. Nie jest już potrzebna, ponieważ nie chcesz, aby inteligentny timer powtarzał to, co powiedziałeś.
+1. Usuń `play_audio` funkcję. Nie jest już potrzebna, ponieważ nie chcesz, aby inteligentny timer powtarzał to, co zostało powiedziane.
 
-1. Dodaj następujący import na początku pliku `app.py`:
+1. Dodaj następujący import na początku pliku `app.py` :
 
     ```python
     import requests
     ```
 
-1. Dodaj poniższy kod powyżej pętli `while True`, aby zadeklarować ustawienia dla usługi rozpoznawania mowy:
+1. Dodaj następujący kod przed pętlą `while True` , aby zadeklarować ustawienia usługi rozpoznawania mowy:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu RES
     language = '<language>'
     ```
 
-    Zamień `<key>` na klucz API dla Twojego zasobu usługi rozpoznawania mowy. Zamień `<location>` na lokalizację, którą wybrałeś podczas tworzenia zasobu usługi rozpoznawania mowy.
+    Zastąp `<key>` kluczem API zasobu usługi rozpoznawania mowy. Zastąp `<location>` lokalizacją wybraną podczas tworzenia zasobu usługi rozpoznawania mowy.
 
-    Zamień `<language>` na nazwę lokalizacji języka, w którym będziesz mówić, na przykład `en-GB` dla angielskiego lub `zn-HK` dla kantońskiego. Listę obsługiwanych języków i ich nazw lokalizacji znajdziesz w [dokumentacji wsparcia językowego i głosowego na stronie Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Poniżej tego kodu dodaj następującą funkcję, aby uzyskać token dostępu:
+1. Poniżej dodaj następującą funkcję, która pobierze token dostępu:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu RES
         return str(response.text)
     ```
 
-    Funkcja ta wywołuje punkt końcowy wydawania tokenów, przekazując klucz API jako nagłówek. Wywołanie to zwraca token dostępu, który można wykorzystać do wywoływania usług rozpoznawania mowy.
+    Ta funkcja wywołuje punkt końcowy wystawiający token i przekazuje klucz API w nagłówku. Wywołanie zwraca token dostępu, którego można użyć do wywoływania usług rozpoznawania mowy.
 
-1. Poniżej tego kodu zadeklaruj funkcję, która przekształci mowę z nagranego dźwięku na tekst za pomocą REST API:
+1. Poniżej zadeklaruj funkcję, która za pomocą REST API zamieni mowę z nagranego dźwięku na tekst:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Wewnątrz tej funkcji skonfiguruj URL REST API i nagłówki:
+1. Wewnątrz tej funkcji skonfiguruj adres URL REST API i nagłówki:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu RES
     }
     ```
 
-    Funkcja ta tworzy URL, używając lokalizacji zasobu usługi rozpoznawania mowy. Następnie wypełnia nagłówki tokenem dostępu z funkcji `get_access_token`, a także częstotliwością próbkowania używaną do nagrywania dźwięku. Na końcu definiuje parametry przekazywane w URL, zawierające język nagranego dźwięku.
+    Tworzy to adres URL na podstawie lokalizacji zasobu usług rozpoznawania mowy. Następnie uzupełnia nagłówki tokenem dostępu z funkcji `get_access_token` , a także częstotliwością próbkowania używaną do nagrywania dźwięku. Na koniec definiuje parametry przekazywane wraz z adresem URL, zawierające informację o języku nagrania.
 
-1. Poniżej tego kodu dodaj następujący kod, aby wywołać REST API i uzyskać tekst:
+1. Poniżej dodaj następujący kod, aby wywołać REST API i pobrać tekst:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu RES
         return ''
     ```
 
-    Funkcja ta wywołuje URL i dekoduje wartość JSON, która jest zwracana w odpowiedzi. Wartość `RecognitionStatus` w odpowiedzi wskazuje, czy udało się poprawnie przekształcić mowę na tekst. Jeśli wartość ta to `Success`, funkcja zwraca tekst, w przeciwnym razie zwraca pusty ciąg znaków.
+    Ten kod wywołuje adres URL i dekoduje wartość JSON zwróconą w odpowiedzi. Wartość `RecognitionStatus` w odpowiedzi wskazuje, czy wywołanie poprawnie przekształciło mowę na tekst. Jeśli jest to `Success` , funkcja zwraca tekst; w przeciwnym razie zwraca pusty ciąg.
 
-1. Powyżej pętli `while True:` zdefiniuj funkcję, która przetworzy tekst zwrócony przez usługę rozpoznawania mowy. Na razie funkcja ta po prostu wypisze tekst w konsoli.
+1. Nad `while True:` pętlą zdefiniuj funkcję przetwarzającą tekst zwrócony przez usługę zamiany mowy na tekst. Na razie funkcja będzie po prostu wyświetlać tekst w konsoli.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Na koniec zamień wywołanie `play_audio` w pętli `while True` na wywołanie funkcji `convert_speech_to_text`, przekazując tekst do funkcji `process_text`:
+1. Na koniec zastąp wywołanie `play_audio` w `while True` pętli wywołaniem `convert_speech_to_text` funkcji, przekazując tekst do `process_text` funkcji:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Uruchom kod. Naciśnij przycisk i mów do mikrofonu. Zwolnij przycisk, gdy skończysz, a dźwięk zostanie przekształcony na tekst i wypisany w konsoli.
+1. Uruchom kod. Naciśnij przycisk i mów do mikrofonu. Gdy skończysz, zwolnij przycisk. Dźwięk zostanie zamieniony na tekst, który pojawi się w konsoli.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,11 +105,15 @@ Dźwięk można wysłać do usługi rozpoznawania mowy za pomocą interfejsu RES
     Welcome to IoT for beginners.
     ```
 
-    Wypróbuj różne rodzaje zdań, w tym zdania, w których słowa brzmią podobnie, ale mają różne znaczenia. Na przykład, jeśli mówisz po angielsku, powiedz „I want to buy two bananas and an apple too” i zauważ, jak usługa użyje odpowiednich form „to”, „two” i „too” na podstawie kontekstu, a nie tylko ich brzmienia.
+    Wypróbuj różne rodzaje zdań, w tym zdania zawierające słowa, które brzmią tak samo, ale mają różne znaczenia. Jeśli na przykład mówisz po angielsku, powiedz „I want to buy two bananas and an apple too” i zwróć uwagę, że na podstawie kontekstu, a nie tylko brzmienia, system dobierze właściwe słowa to, two i too.
 
-> 💁 Kod ten znajdziesz w folderze [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Ten kod znajdziesz w folderze [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Twój program przekształcający mowę na tekst zakończył się sukcesem!
+😀 Program zamieniający mowę na tekst działa poprawnie!!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

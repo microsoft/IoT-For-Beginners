@@ -1,28 +1,28 @@
-# Imposta un timer - Wio Terminal
+# Impostare un timer - Wio Terminal
 
-In questa parte della lezione, chiamerai il tuo codice serverless per comprendere il discorso e imposterai un timer sul tuo Wio Terminal in base ai risultati.
+In questa parte della lezione chiamerai il tuo codice serverless per interpretare il parlato e impostare un timer sul tuo Wio Terminal in base ai risultati.
 
-## Imposta un timer
+## Impostare un timer
 
-Il testo che ritorna dalla chiamata di riconoscimento vocale deve essere inviato al tuo codice serverless per essere elaborato da LUIS, ottenendo il numero di secondi per il timer. Questo numero di secondi può essere utilizzato per impostare un timer.
+Il testo restituito dalla chiamata di conversione da voce a testo deve essere inviato al tuo codice serverless per essere elaborato da LUIS, che restituirà il numero di secondi del timer. Questo numero di secondi può essere usato per impostare un timer.
 
-I microcontrollori non supportano nativamente i thread multipli in Arduino, quindi non ci sono classi standard per i timer come potresti trovare programmando in Python o in altri linguaggi di alto livello. Invece, puoi utilizzare librerie per timer che funzionano misurando il tempo trascorso nella funzione `loop` e chiamando funzioni quando il tempo è scaduto.
+In Arduino i microcontrollori non supportano nativamente più thread, quindi non esistono classi timer standard come quelle che potresti trovare programmando in Python o in altri linguaggi di livello superiore. Puoi invece usare librerie per timer che funzionano misurando il tempo trascorso nella `loop` funzione e chiamando altre funzioni allo scadere del tempo.
 
-### Attività - invia il testo alla funzione serverless
+### Attività - inviare il testo alla funzione serverless
 
-1. Apri il progetto `smart-timer` in VS Code se non è già aperto.
+1. Apri il progetto `smart-timer` in VS Code, se non è già aperto.
 
-1. Apri il file header `config.h` e aggiungi l'URL per la tua funzione app:
+1. Apri il file di intestazione `config.h` e aggiungi l'URL della tua app per funzioni:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Sostituisci `<URL>` con l'URL della tua funzione app che hai ottenuto nell'ultimo passaggio della lezione precedente, puntando all'indirizzo IP della tua macchina locale che esegue la funzione app.
+    Sostituisci `<URL>` con l'URL della tua app per funzioni ottenuto nell'ultimo passaggio della lezione precedente, che punta all'indirizzo IP della macchina locale su cui è in esecuzione l'app per funzioni.
 
-1. Crea un nuovo file nella cartella `src` chiamato `language_understanding.h`. Questo sarà utilizzato per definire una classe che invia il discorso riconosciuto alla tua funzione app per essere convertito in secondi utilizzando LUIS.
+1. Crea un nuovo file nella cartella `src` chiamato `language_understanding.h`. Verrà usato per definire una classe che invia il parlato riconosciuto alla tua app per funzioni, affinché LUIS lo converta in secondi.
 
-1. Aggiungi il seguente codice all'inizio di questo file:
+1. Aggiungi quanto segue all'inizio di questo file:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ I microcontrollori non supportano nativamente i thread multipli in Arduino, quin
     #include "config.h"
     ```
 
-    Questo include alcuni file header necessari.
+    Queste righe includono alcuni file di intestazione necessari.
 
-1. Definisci una classe chiamata `LanguageUnderstanding` e dichiara un'istanza di questa classe:
+1. Definisci una classe chiamata `LanguageUnderstanding`e dichiara un'istanza di questa classe:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ I microcontrollori non supportano nativamente i thread multipli in Arduino, quin
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Per chiamare la tua funzione app, devi dichiarare un client WiFi. Aggiungi il seguente codice alla sezione `private` della classe:
+1. Per chiamare l'app per funzioni, devi dichiarare un client WiFi. Aggiungi quanto segue alla `private` sezione della classe:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Nella sezione `public`, dichiara un metodo chiamato `GetTimerDuration` per chiamare la funzione app:
+1. Nella `public` sezione, dichiara un metodo chiamato `GetTimerDuration` per chiamare l'app per funzioni:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ I microcontrollori non supportano nativamente i thread multipli in Arduino, quin
     }
     ```
 
-1. Nel metodo `GetTimerDuration`, aggiungi il seguente codice per costruire il JSON da inviare alla funzione app:
+1. Nel `GetTimerDuration` metodo, aggiungi il seguente codice per creare il JSON da inviare all'app per funzioni:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -83,7 +83,7 @@ I microcontrollori non supportano nativamente i thread multipli in Arduino, quin
 
     dove `<text>` è il testo passato alla funzione.
 
-1. Sotto questo, aggiungi il seguente codice per effettuare la chiamata alla funzione app:
+1. Sotto questo codice, aggiungi quanto segue per effettuare la chiamata all'app per funzioni:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,7 +92,7 @@ I microcontrollori non supportano nativamente i thread multipli in Arduino, quin
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Questo effettua una richiesta POST alla funzione app, passando il corpo JSON e ottenendo il codice di risposta.
+    In questo modo viene effettuata una richiesta POST all'app per funzioni, passando il corpo JSON e ricevendo il codice di risposta.
 
 1. Aggiungi il seguente codice sotto questo:
 
@@ -116,7 +116,7 @@ I microcontrollori non supportano nativamente i thread multipli in Arduino, quin
     }
     ```
 
-    Questo codice controlla il codice di risposta. Se è 200 (successo), allora il numero di secondi per il timer viene recuperato dal corpo della risposta. Altrimenti, un errore viene inviato al monitor seriale e il numero di secondi è impostato a 0.
+    Questo codice controlla il codice di risposta. Se è 200 ((successo)), il numero di secondi del timer viene recuperato dal corpo della risposta. Altrimenti, viene inviato un errore al monitor seriale e il numero di secondi viene impostato su 0.
 
 1. Aggiungi il seguente codice alla fine di questo metodo per chiudere la connessione HTTP e restituire il numero di secondi:
 
@@ -126,37 +126,37 @@ I microcontrollori non supportano nativamente i thread multipli in Arduino, quin
     return seconds;
     ```
 
-1. Nel file `main.cpp`, includi questo nuovo header:
+1. Nel file `main.cpp` includi questa nuova intestazione:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Alla fine della funzione `processAudio`, chiama il metodo `GetTimerDuration` per ottenere la durata del timer:
+1. Alla fine della funzione `processAudio` chiama il metodo `GetTimerDuration` per ottenere la durata del timer:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Questo converte il testo dalla chiamata alla classe `SpeechToText` nel numero di secondi per il timer.
+    In questo modo il testo ottenuto dalla chiamata alla classe `SpeechToText` viene convertito nel numero di secondi del timer.
 
-### Attività - imposta un timer
+### Attività - impostare un timer
 
-Il numero di secondi può essere utilizzato per impostare un timer.
+Il numero di secondi può essere usato per impostare un timer.
 
-1. Aggiungi la seguente dipendenza della libreria al file `platformio.ini` per aggiungere una libreria per impostare un timer:
+1. Aggiungi la seguente dipendenza della libreria al file `platformio.ini` per aggiungere una libreria che consenta di impostare un timer:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Aggiungi una direttiva include per questa libreria al file `main.cpp`:
+1. Aggiungi una direttiva include per questa libreria al file `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Sopra la funzione `processAudio`, aggiungi il seguente codice:
+1. Sopra la funzione `processAudio` aggiungi il seguente codice:
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ Il numero di secondi può essere utilizzato per impostare un timer.
 
     Questo codice dichiara un timer chiamato `timer`.
 
-1. Sotto questo, aggiungi il seguente codice:
+1. Sotto questo codice, aggiungi quanto segue:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Il numero di secondi può essere utilizzato per impostare un timer.
     }
     ```
 
-    Questa funzione `say` convertirà eventualmente il testo in voce, ma per ora scriverà semplicemente il testo passato al monitor seriale.
+    Questa funzione `say` in futuro convertirà il testo in parlato, ma per ora scriverà semplicemente il testo ricevuto sul monitor seriale.
 
-1. Sotto la funzione `say`, aggiungi il seguente codice:
+1. Sotto la funzione `say` aggiungi il seguente codice:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Il numero di secondi può essere utilizzato per impostare un timer.
     }
     ```
 
-    Questa è una funzione di callback che verrà chiamata quando un timer scade. Viene passato un messaggio da dire quando il timer scade. I timer possono ripetersi, e questo può essere controllato dal valore di ritorno di questo callback - questo ritorna `false`, per indicare al timer di non eseguire nuovamente.
+    Questa è una funzione di callback che viene chiamata allo scadere di un timer. Le viene passato un messaggio da pronunciare quando il timer scade. I timer possono ripetersi e questo comportamento può essere controllato dal valore restituito da questa callback: restituisce `false`, per indicare al timer di non ripartire.
 
-1. Aggiungi il seguente codice alla fine della funzione `processAudio`:
+1. Aggiungi il seguente codice alla fine della funzione `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Il numero di secondi può essere utilizzato per impostare un timer.
     int seconds = total_seconds % 60;
     ```
 
-    Questo codice controlla il numero totale di secondi e, se è 0, ritorna dalla chiamata alla funzione in modo che nessun timer venga impostato. Converte quindi il numero totale di secondi in minuti e secondi.
+    Questo codice controlla il numero totale di secondi e, se è 0, esce dalla chiamata alla funzione, in modo da non impostare alcun timer. Poi converte il numero totale di secondi in minuti e secondi.
 
-1. Sotto questo codice, aggiungi il seguente per creare un messaggio da dire quando il timer viene avviato:
+1. Sotto questo codice, aggiungi quanto segue per creare un messaggio che indichi l'avvio del timer:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Il numero di secondi può essere utilizzato per impostare un timer.
     begin_message += "timer started.";
     ```
 
-1. Sotto questo, aggiungi un codice simile per creare un messaggio da dire quando il timer è scaduto:
+1. Sotto questo, aggiungi del codice analogo per creare un messaggio che indichi la scadenza del timer:
 
     ```cpp
     String end_message("Times up on your ");
@@ -250,17 +250,17 @@ Il numero di secondi può essere utilizzato per impostare un timer.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Questo attiva il timer. Il timer è impostato utilizzando millisecondi, quindi il numero totale di secondi viene moltiplicato per 1.000 per convertirlo in millisecondi. La funzione `timerExpired` viene passata come callback, e il `end_message` viene passato come argomento da passare al callback. Questo callback accetta solo argomenti di tipo `void *`, quindi la stringa viene convertita di conseguenza.
+    In questo modo si attiva il timer. Il timer viene impostato in millisecondi, quindi il numero totale di secondi viene moltiplicato per 1.000 per convertirlo in millisecondi. La funzione `timerExpired` viene passata come callback e `end_message` viene passato come argomento da fornire alla callback. Questa callback accetta un solo `void *` argomento, quindi la stringa viene convertita nel formato appropriato.
 
-1. Infine, il timer deve *ticchettare*, e questo viene fatto nella funzione `loop`. Aggiungi il seguente codice alla fine della funzione `loop`:
+1. Infine, il timer deve *scattare*, e questo avviene nella funzione `loop` . Aggiungi il seguente codice alla fine della funzione `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Compila questo codice, caricalo sul tuo Wio Terminal e testalo attraverso il monitor seriale. Una volta che vedi `Ready` nel monitor seriale, premi il pulsante C (quello sul lato sinistro, più vicino all'interruttore di accensione) e parla. Verranno catturati 4 secondi di audio, convertiti in testo, inviati alla tua funzione app e verrà impostato un timer. Assicurati che la tua funzione app sia in esecuzione localmente.
+1. Compila questo codice, caricalo sul tuo Wio Terminal e provalo tramite il monitor seriale. Quando vedi `Ready` nel monitor seriale, premi il pulsante C (quello a sinistra, più vicino all'interruttore di alimentazione), e parla. Verranno acquisiti 4 secondi di audio, convertiti in testo e poi inviati all'app per funzioni; verrà quindi impostato un timer. Assicurati che l'app per funzioni sia in esecuzione localmente.
 
-    Vedrai quando il timer inizia e quando termina.
+    Vedrai quando il timer si avvia e quando scade.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,9 +282,13 @@ Il numero di secondi può essere utilizzato per impostare un timer.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Puoi trovare questo codice nella cartella [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Puoi trovare questo codice nella cartella [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Il tuo programma per il timer è stato un successo!
+😀 Il programma del timer ha funzionato correttamente!
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

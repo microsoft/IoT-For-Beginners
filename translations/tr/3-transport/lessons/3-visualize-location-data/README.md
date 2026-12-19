@@ -1,42 +1,42 @@
-# Konum Verilerini Görselleştirme
+# Konum verilerini görselleştirme
 
-![Bu dersin genel bir sketchnote görünümü](../../../../../translated_images/tr/lesson-13.a259db1485021be7.webp)
+![Bu dersin çizim notu özeti](../../../../../translated_images/tr/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için resme tıklayın.
+> Çizim notu: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu video, bu derste ele alınacak bir hizmet olan Azure Maps ile IoT'nin genel bir görünümünü sunar.
+Bu video, bu derste ele alınacak bir hizmet olan Azure Maps with IoT'ye genel bir bakış sunuyor.
 
 [![Azure Maps - Microsoft Azure Kurumsal Konum Platformu](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Videoyu izlemek için yukarıdaki resme tıklayın
+> 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Ders öncesi sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Giriş
 
-Son derste, sensörlerinizden GPS verilerini alıp, sunucusuz kod kullanarak bulutta bir depolama konteynerine kaydetmeyi öğrendiniz. Şimdi bu noktaları bir Azure haritasında nasıl görselleştireceğinizi keşfedeceksiniz. Bir web sayfasında harita oluşturmayı, GeoJSON veri formatını ve yakalanan tüm GPS noktalarını haritanızda nasıl çizeceğinizi öğreneceksiniz.
+Son derste, sunucusuz kod kullanarak sensörlerinizden aldığınız GPS verilerini buluta, bir depolama kapsayıcısına nasıl kaydedeceğinizi öğrendiniz. Şimdi bu noktaları bir Azure haritasında nasıl görselleştireceğinizi keşfedeceksiniz. Bir web sayfasında harita oluşturmayı, GeoJSON veri biçimini ve yakalanan tüm GPS noktalarını haritanıza çizmek için bu biçimi nasıl kullanacağınızı öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Veri görselleştirme nedir](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Harita hizmetleri](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Azure Maps kaynağı oluşturma](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Bir web sayfasında harita gösterme](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSON formatı](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSON kullanarak GPS verilerini bir haritada çizme](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Veri görselleştirme nedir?](#what-is-data-visualization)
+* [Harita hizmetleri](#map-services)
+* [Azure Maps kaynağı oluşturma](#create-an-azure-maps-resource)
+* [Bir web sayfasında harita gösterme](#show-a-map-on-a-web-page)
+* [GeoJSON biçimi](#the-geojson-format)
+* [GeoJSON kullanarak GPS verilerini haritada çizme](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Bu ders, az miktarda HTML ve JavaScript içerecek. HTML ve JavaScript kullanarak web geliştirme hakkında daha fazla bilgi edinmek isterseniz, [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners) kaynağına göz atabilirsiniz.
+> 💁 Bu derste az miktarda HTML ve JavaScript kullanılacak. HTML ve JavaScript kullanarak web geliştirme hakkında daha fazla bilgi edinmek isterseniz şu kaynağa göz atın: [Yeni başlayanlar için web geliştirme](https://github.com/microsoft/Web-Dev-For-Beginners).
 
-## Veri Görselleştirme Nedir
+## Veri görselleştirme nedir?
 
-Veri görselleştirme, adından da anlaşılacağı gibi, verileri insanların daha kolay anlamasını sağlayacak şekilde görselleştirmektir. Genellikle grafikler ve tablolarla ilişkilendirilir, ancak verileri görsel olarak temsil eden herhangi bir yöntemdir. Bu, insanların veriyi daha iyi anlamasına ve kararlar almasına yardımcı olur.
+Adından da anlaşılacağı gibi veri görselleştirme, insanların verileri daha kolay anlamasını sağlayacak biçimlerde görselleştirmekle ilgilidir. Genellikle çizelge ve grafiklerle ilişkilendirilir; ancak insanların verileri yalnızca daha iyi anlamalarına değil, karar vermelerine de yardımcı olmak için verileri resimlerle ifade etmenin her türlüsünü kapsar.
 
-Basit bir örnek alalım - çiftlik projesinde toprak nemi ölçümlerini yakalamıştınız. 1 Haziran 2021 tarihinde her saat başı yakalanan toprak nemi verilerinin bir tablosu şu şekilde olabilir:
+Basit bir örnek ele alalım: Çiftlik projesinde toprak nemi değerlerini yakalamıştınız. 1 Haziran 2021 günü her saat başı yakalanan toprak nemi verilerinin tablosu şöyle olabilir:
 
-| Tarih            | Okuma   |
-| ----------------- | -------:|
+| Tarih             | Ölçüm |
+| ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
 | 01/06/2021 02:00 |     295 |
@@ -62,47 +62,47 @@ Basit bir örnek alalım - çiftlik projesinde toprak nemi ölçümlerini yakala
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Bu veriyi anlamak insan için zor olabilir. Anlamı olmayan bir sayı duvarı gibidir. Bu veriyi görselleştirmek için ilk adım olarak bir çizgi grafiğe dökebiliriz:
+Bir insanın bu verileri anlaması zor olabilir. Anlam ifade etmeyen sayılardan oluşan bir yığın söz konusu. Bu verileri görselleştirmenin ilk adımı olarak bunları bir çizgi grafiğine aktarabilirsiniz:
 
 ![Yukarıdaki verilerin çizgi grafiği](../../../../../translated_images/tr/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Bu grafik, otomatik sulama sisteminin 450 nem okumasında açıldığı noktayı gösteren bir çizgi eklenerek daha da geliştirilebilir:
+Bu grafik, toprak nemi ölçümü 450 olduğunda otomatik sulama sisteminin ne zaman açıldığını gösteren bir çizgi eklenerek daha da geliştirilebilir:
 
-![450 nem okumasında bir çizgi ile toprak nemi grafiği](../../../../../translated_images/tr/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![450 seviyesinde çizgi bulunan toprak nemi çizgi grafiği](../../../../../translated_images/tr/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Bu grafik, toprak nemi seviyelerinin ne olduğunu ve sulama sisteminin açıldığı noktaları çok hızlı bir şekilde gösterir.
+Bu grafik, toprak nemi seviyelerinin ne olduğunu ve sulama sisteminin hangi noktalarda açıldığını hızla gösteriyor.
 
-Grafikler, veriyi görselleştirmek için tek araç değildir. Hava durumu izleyen IoT cihazları, hava koşullarını bulut simgesi, yağmur bulutu gibi sembollerle görselleştiren web veya mobil uygulamalara sahip olabilir. Veriyi görselleştirmek için ciddi ve eğlenceli birçok yöntem vardır.
+Verileri görselleştirmek için kullanılan tek araç grafikler değildir. Hava durumunu izleyen IoT cihazlarının web veya mobil uygulamaları; bulutlu günler için bulut simgesi, yağmurlu günler için yağmur bulutu gibi sembollerle hava koşullarını görselleştirebilir. Verileri görselleştirmenin ciddi ya da eğlenceli sayısız yolu vardır.
 
-✅ Verilerin görselleştirildiği yöntemleri düşünün. Hangi yöntemler en netti ve karar vermenizi en hızlı şekilde sağladı?
+✅ Verilerin görselleştirildiği yöntemleri düşünün. Hangi yöntemler en anlaşılır olanlardı ve en hızlı karar vermenizi sağladı?
 
-En iyi görselleştirmeler, insanların hızlı kararlar almasını sağlar. Örneğin, endüstriyel makinelerden gelen tüm okuma türlerini gösteren bir gösterge duvarı işlenmesi zor olabilir, ancak bir şeyler ters gittiğinde yanıp sönen kırmızı bir ışık bir insanın karar vermesini sağlar. Bazen en iyi görselleştirme yanıp sönen bir ışık olabilir!
+En iyi görselleştirmeler, insanların hızlıca karar vermesini sağlar. Örneğin, endüstriyel makinelerden alınan her tür ölçümü gösteren bir gösterge panelini anlamak zordur; ancak bir şeyler ters gittiğinde yanıp sönen kırmızı bir ışık, kişinin karar vermesini sağlar. Bazen en iyi görselleştirme yanıp sönen bir ışıktır!
 
-GPS verileriyle çalışırken, en net görselleştirme veriyi bir haritada çizmek olabilir. Örneğin, teslimat kamyonlarını gösteren bir harita, bir işleme tesisindeki çalışanların kamyonların ne zaman geleceğini görmesine yardımcı olabilir. Bu harita, yalnızca kamyonların mevcut konumlarını değil, aynı zamanda bir kamyonun içeriği hakkında bilgi verirse, tesis çalışanları buna göre plan yapabilir - örneğin, yakınlarda bir soğutmalı kamyon görürlerse buzdolabında yer hazırlayabilirler.
+GPS verileriyle çalışırken en anlaşılır görselleştirme, verileri bir haritada göstermektir. Örneğin, teslimat kamyonlarını gösteren bir harita, bir işleme tesisindeki çalışanların kamyonların ne zaman varacağını görmesine yardımcı olabilir. Bu harita kamyonların yalnızca mevcut konumlarının resimlerini göstermekle kalmayıp, kamyonun içeriği hakkında da bilgi veriyorsa tesisteki çalışanlar buna göre plan yapabilir. Yakındaki bir soğutmalı kamyonu gördüklerinde buzdolabında yer hazırlamaları gerektiğini bilirler.
 
-## Harita Hizmetleri
+## Harita hizmetleri
 
-Haritalarla çalışmak ilginç bir egzersizdir ve Bing Maps, Leaflet, Open Street Maps ve Google Maps gibi birçok seçenek vardır. Bu derste, [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) hakkında bilgi edinecek ve GPS verilerinizi nasıl görüntüleyebileceğinizi öğreneceksiniz.
+Haritalarla çalışmak ilgi çekici bir uğraştır ve Bing Maps, Leaflet, Open Street Maps ve Google Maps gibi birçok seçenek vardır. Bu derste, [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) hakkında bilgi edinecek ve GPS verilerinizi nasıl görüntüleyebileceğini öğreneceksiniz.
 
 ![Azure Maps logosu](../../../../../translated_images/tr/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps, "coğrafi bağlamı web ve mobil uygulamalara sağlamak için taze harita verilerini kullanan bir dizi coğrafi hizmet ve SDK'dır." Geliştiricilere, önerilen trafik rotaları sağlama, trafik olayları hakkında bilgi verme, iç mekan navigasyonu, arama yetenekleri, yükseklik bilgisi, hava durumu hizmetleri ve daha fazlasını yapabilen güzel, etkileşimli haritalar oluşturmak için araçlar sunar.
+Azure Maps, “web ve mobil uygulamalara coğrafi bağlam sağlamak için güncel harita verilerini kullanan bir jeo-uzamsal hizmetler ve SDK koleksiyonudur.” Geliştiricilere; önerilen trafik rotaları sağlama, trafik olayları hakkında bilgi verme, iç mekân navigasyonu, arama özellikleri, yükseklik bilgileri ve hava durumu hizmetleri gibi işlevleri yerine getirebilen güzel, etkileşimli haritalar oluşturma araçları sunulur.
 
-✅ Bazı [harita kodu örneklerini](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps) deneyin
+✅ Bazı [harita kodu örneklerini](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Haritaları boş bir tuval, döşemeler, uydu görüntüleri, yolların üstüne bindirilmiş uydu görüntüleri, çeşitli gri tonlamalı haritalar, yükseklik göstermek için gölgeli kabartma haritaları, gece görünümü haritaları ve yüksek kontrastlı harita olarak görüntüleyebilirsiniz. Haritalarınızı [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn) ile entegre ederek gerçek zamanlı güncellemeler alabilirsiniz. Haritalarınızın davranışını ve görünümünü kontrol etmek için haritanın sıkıştırma, sürükleme ve tıklama gibi olaylara tepki vermesini sağlayan çeşitli kontrolleri etkinleştirebilirsiniz. Haritanızın görünümünü kontrol etmek için baloncuklar, çizgiler, çokgenler, ısı haritaları ve daha fazlasını içeren katmanlar ekleyebilirsiniz. Hangi harita stilini uygulayacağınız, seçtiğiniz SDK'ya bağlıdır.
+deneyin. Haritaları boş bir tuval, döşemeler, uydu görüntüleri, üzerine yollar eklenmiş uydu görüntüleri, çeşitli gri tonlamalı haritalar, yüksekliği göstermek için gölgeli rölyef içeren haritalar, gece görünümü haritaları ve yüksek kontrastlı haritalar olarak görüntüleyebilirsiniz. Haritalarınızı [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn)ile tümleştirerek gerçek zamanlı güncellemeler alabilirsiniz. Haritanın dokunma, sürükleme ve tıklama gibi olaylara tepki vermesini sağlayan çeşitli denetimleri etkinleştirerek haritalarınızın davranışını ve görünümünü kontrol edebilirsiniz. Haritanızın görünümünü kontrol etmek için baloncuklar, çizgiler, çokgenler, ısı haritaları ve daha fazlasını içeren katmanlar ekleyebilirsiniz. Uygulayacağınız harita stili, SDK seçiminize bağlıdır.
 
-Azure Maps API'lerine [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn) veya bir mobil uygulama geliştiriyorsanız [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android) kullanarak erişebilirsiniz.
+Azure Maps API'lerine şu seçeneklerden yararlanarak erişebilirsiniz: [REST API'si](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK'sı](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)veya mobil uygulama geliştiriyorsanız [Android SDK'sı](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-Bu derste, bir harita çizmek ve sensörünüzün GPS konumlarının yolunu göstermek için web SDK'sını kullanacaksınız.
+Bu derste, harita çizmek ve sensörünüzün GPS konumunun izini görüntülemek için web SDK'sını kullanacaksınız.
 
-## Azure Maps Kaynağı Oluşturma
+## Azure Maps kaynağı oluşturma
 
 İlk adımınız bir Azure Maps hesabı oluşturmaktır.
 
 ### Görev - Azure Maps kaynağı oluşturma
 
-1. `gps-sensor` kaynak grubunuzda bir Azure Maps kaynağı oluşturmak için Terminal veya Komut İsteminden aşağıdaki komutu çalıştırın:
+1. Azure Maps kaynağını `gps-sensor` kaynak grubunuzda oluşturmak için Terminal'inizden veya Komut İstemi'nden aşağıdaki komutu çalıştırın:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,9 +111,9 @@ Bu derste, bir harita çizmek ve sensörünüzün GPS konumlarının yolunu gös
                            --sku S1
     ```
 
-    Bu, `gps-sensor` adlı bir Azure Maps kaynağı oluşturacaktır. Kullanılan katman `S1` olup, ücretsiz bir dizi çağrı içeren bir dizi özellik sunan ücretli bir katmandır.
+    Bu işlem, `gps-sensor`adında bir Azure Maps kaynağı oluşturur. Kullanılan katman `S1`katmanıdır. Bu, çeşitli özellikler içeren ücretli bir katmandır; ancak ücretsiz olarak cömert miktarda çağrı hakkı sunar.
 
-    > 💁 Azure Maps kullanmanın maliyetini görmek için [Azure Maps fiyatlandırma sayfasına](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn) göz atın.
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 1. Harita kaynağı için bir API anahtarına ihtiyacınız olacak. Bu anahtarı almak için aşağıdaki komutu kullanın:
 
@@ -123,15 +123,15 @@ Bu derste, bir harita çizmek ve sensörünüzün GPS konumlarının yolunu gös
                               --output table
     ```
 
-    `PrimaryKey` değerini kopyalayın.
+    Şunun `PrimaryKey` değerinin bir kopyasını alın.
 
-## Bir Web Sayfasında Harita Gösterme
+## Bir web sayfasında harita gösterme
 
-Şimdi bir sonraki adımı atabilir ve haritanızı bir web sayfasında görüntüleyebilirsiniz. Küçük web uygulamanız için yalnızca bir `html` dosyası kullanacağız; unutmayın ki üretim veya ekip ortamında web uygulamanız muhtemelen daha fazla hareketli parçaya sahip olacaktır!
+Şimdi sıradaki adıma geçip haritanızı bir web sayfasında görüntüleyebilirsiniz. Küçük web uygulamanız için yalnızca bir `html` dosya kullanacağız; üretim veya ekip ortamında web uygulamanızın büyük olasılıkla daha fazla bileşeni olacağını unutmayın!
 
 ### Görev - bir web sayfasında harita gösterme
 
-1. Yerel bilgisayarınızda bir klasörde `index.html` adlı bir dosya oluşturun. Haritayı tutacak HTML işaretlemesini ekleyin:
+1. Yerel bilgisayarınızda bir klasör oluşturup içine index.html adlı bir dosya ekleyin. Haritayı içerecek HTML işaretlemesini ekleyin:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Bu derste, bir harita çizmek ve sensörünüzün GPS konumlarının yolunu gös
     </html>
     ```
 
-    Harita, `myMap` `div` içinde yüklenecektir. Birkaç stil, sayfanın genişliğini ve yüksekliğini kaplamasına izin verir.
+    Harita, `myMap` `div`içinde yüklenecek. Birkaç stil, sayfanın genişliği ve yüksekliği boyunca uzanmasını sağlar.
 
-    > 🎓 Bir `div`, bir web sayfasının adlandırılabilir ve stillendirilebilir bir bölümüdür.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Açılış `<head>` etiketinin altına, harita görüntüsünü kontrol etmek için bir harici stil sayfası ve davranışını yönetmek için Web SDK'dan bir harici betik ekleyin:
+1. Açılış `<head>` etiketinin altına, harita görüntüsünü kontrol etmek için harici bir stil sayfası ve davranışını yönetmek için Web SDK'sından harici bir betik ekleyin:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Bu stil sayfası, haritanın nasıl göründüğüne dair ayarları içerir ve betik dosyası haritayı yüklemek için kod içerir. Bu kodu eklemek, C++ başlık dosyalarını dahil etmeye veya Python modüllerini içe aktarmaya benzer.
+    Bu stil sayfası haritanın görünümüne ilişkin ayarları içerir; betik dosyası da haritayı yükleyen kodu içerir. Bu kodu eklemek, C++ başlık dosyalarını eklemeye veya Python modüllerini içe aktarmaya benzer.
 
-1. Bu betiğin altına, haritayı başlatmak için bir betik bloğu ekleyin.
+1. Bu betiğin altına haritayı başlatacak bir betik bloğu ekleyin.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Bu derste, bir harita çizmek ve sensörünüzün GPS konumlarının yolunu gös
     </script>
     ```
 
-    `<subscription_key>` kısmını Azure Maps hesabınızın API anahtarıyla değiştirin.
+    Şunu `<subscription_key>` Azure Maps hesabınızın API anahtarıyla değiştirin.
 
-    `index.html` sayfanızı bir web tarayıcısında açarsanız, bir harita yüklendiğini ve Seattle bölgesine odaklandığını görmelisiniz.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Washington Eyaleti, ABD'deki bir şehir olan Seattle'ı gösteren bir harita](../../../../../translated_images/tr/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/tr/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Harita görüntünüzü değiştirmek için zoom ve merkez parametreleriyle deney yapın. Haritanın merkezini yeniden ayarlamak için verilerinizin enlem ve boylamına karşılık gelen farklı koordinatlar ekleyebilirsiniz.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Web uygulamalarıyla yerel olarak çalışmanın daha iyi bir yolu [http-server](https://www.npmjs.com/package/http-server) kurmaktır. Bu aracı kullanmadan önce [node.js](https://nodejs.org/) ve [npm](https://www.npmjs.com/) kurulu olmalıdır. Bu araçlar kurulduktan sonra, `index.html` dosyanızın bulunduğu konuma gidip `http-server` yazabilirsiniz. Web uygulaması yerel bir web sunucusunda [http://127.0.0.1:8080/](http://127.0.0.1:8080/) adresinde açılacaktır.
+> 💁 Web uygulamalarıyla yerel olarak çalışmanın daha iyi bir yolu [http-server](https://www.npmjs.com/package/http-server)kurmaktır. Bu aracı kullanmadan önce [node.js](https://nodejs.org/) ve [npm](https://www.npmjs.com/) yüklenmiş olmalıdır. Bu araçlar yüklendikten sonra `index.html` dosyanızın bulunduğu konuma gidip `http-server`yazabilirsiniz. Web uygulaması yerel bir web sunucusunda açılır [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
-## GeoJSON Formatı
+## GeoJSON biçimi
 
-Web uygulamanızın haritayı görüntülediği yer artık hazır olduğuna göre, depolama hesabınızdan GPS verilerini çıkarıp haritanın üzerine bir katman olarak işaretçilerle görüntülemeniz gerekiyor. Bunu yapmadan önce, Azure Maps tarafından gereksinim duyulan [GeoJSON](https://wikipedia.org/wiki/GeoJSON) formatına bir göz atalım.
+Haritanın görüntülendiği web uygulamanız hazır olduğuna göre, depolama hesabınızdan GPS verilerini alıp haritanın üzerine bir işaretçi katmanı olarak görüntülemeniz gerekiyor. Bunu yapmadan önce Azure Maps'in gerektirdiği [GeoJSON](https://wikipedia.org/wiki/GeoJSON) biçimine göz atalım.
 
-[GeoJSON](https://geojson.org/), coğrafi verileri işlemek için özel bir formatlama ile tasarlanmış açık bir JSON standart spesifikasyonudur. Örnek verileri test ederek [geojson.io](https://geojson.io) kullanarak öğrenebilir ve GeoJSON dosyalarını hata ayıklamak için bu aracı kullanabilirsiniz.
+[GeoJSON](https://geojson.org/) coğrafi verilere özel işlemler için tasarlanmış biçimlendirme kurallarına sahip, açık standartlı bir JSON belirtimidir. Örnek verileri kullanarak denemeler yapmak için [geojson.io](https://geojson.io)hakkında bilgi edinebilirsiniz. Bu araç, GeoJSON dosyalarında hata ayıklamak için de kullanışlıdır.
 
-Örnek GeoJSON verisi şu şekilde görünür:
+Örnek GeoJSON verileri şöyle görünür:
 
 ```json
 {
@@ -217,22 +217,23 @@ Web uygulamanızın haritayı görüntülediği yer artık hazır olduğuna gör
 }
 ```
 
-Özellikle dikkat edilmesi gereken, verilerin bir `FeatureCollection` içinde bir `Feature` olarak nasıl iç içe geçtiğidir. Bu nesne içinde, `geometry` ve `coordinates` bulunur; bunlar enlem ve boylamı belirtir.
+Özellikle ilgi çekici olan nokta, verilerin bir `Feature` olarak iç içe yerleştirilme biçimidir; bu, bir `FeatureCollection`içindedir. Bu nesnenin içinde `geometry` bulunur ve `coordinates` enlem ile boylamı belirtir.
 
-✅ GeoJSON oluştururken, nesnedeki `latitude` ve `longitude` sırasına dikkat edin, aksi takdirde noktalarınız olması gereken yerde görünmez! GeoJSON, noktalar için veriyi `lon,lat` sırasıyla bekler, `lat,lon` değil.
+✅ geoJSON'unuzu oluştururken nesnedeki `latitude` ve `longitude` sırasına dikkat edin; aksi takdirde noktalar olması gereken yerde görünmez! GeoJSON, noktalar için verileri `lon,lat` sırasında değil, `lat,lon`.
 
-`Geometry` farklı türlere sahip olabilir, örneğin tek bir nokta veya bir çokgen. Bu örnekte, iki koordinat belirtilmiş bir nokta vardır: boylam ve enlem.
-✅ Azure Maps, standart GeoJSON'u ve daireler ile diğer geometrileri çizme yeteneği gibi [gelişmiş özellikleri](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) destekler.
+`Geometry` farklı türlerde olabilir; örneğin tek bir nokta veya çokgen. Bu örnekte, boylam ve enlem koordinatları belirtilmiş bir noktadır.
 
-## GeoJSON kullanarak GPS verilerini bir haritada gösterme
+✅ Azure Maps, standart GeoJSON'un yanı sıra bazı [gelişmiş özellikleri](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) de destekler; bunlar arasında daireler ve diğer geometrileri çizme olanağı da bulunur.
 
-Artık önceki derste oluşturduğunuz depolamadan veri almaya hazırsınız. Hatırlatma olarak, bu veriler blob depolamada bir dizi dosya olarak saklanır, bu nedenle dosyaları almanız ve Azure Maps'in verileri kullanabilmesi için bunları ayrıştırmanız gerekir.
+## GeoJSON kullanarak GPS verilerini haritada çizme
 
-### Görev - depolamayı bir web sayfasından erişilebilir hale getirme
+Artık önceki derste oluşturduğunuz depolama alanındaki verileri kullanmaya hazırsınız. Hatırlatma olarak, veriler blob depolamada bir dizi dosya biçiminde saklanıyor; bu nedenle dosyaları alıp Azure Maps'in kullanabilmesi için ayrıştırmanız gerekecek.
 
-Depolamanıza veri almak için bir çağrı yaptığınızda, tarayıcınızın konsolunda hatalar görürseniz şaşırmayın. Bunun nedeni, bu depolamanın verilerini harici web uygulamalarının okuyabilmesi için [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) izinlerini ayarlamanız gerektiğidir.
+### Görev - depolamayı bir web sayfasından erişilecek şekilde yapılandırma
 
-> 🎓 CORS, "Cross-Origin Resource Sharing" (Kaynaklar Arası Paylaşım) anlamına gelir ve genellikle güvenlik nedenleriyle Azure'da açıkça ayarlanması gerekir. Beklemediğiniz sitelerin verilerinize erişmesini engeller.
+Verileri almak için depolama alanınıza bir çağrı yaptığınızda, tarayıcınızın konsolunda hatalar oluştuğunu görmek sizi şaşırtabilir. Bunun nedeni, depolama alanınızda [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) ayarlarını, harici web uygulamalarının verilerinizi okumasına izin verecek şekilde yapmanız gerekmesidir.
+
+> 🎓 CORS, "Cross-Origin Resource Sharing" (Siteler Arası Kaynak Paylaşımı) anlamına gelir ve güvenlik nedeniyle genellikle Azure'da açıkça ayarlanmalıdır. Beklemediğiniz sitelerin verilerinize erişmesini engeller.
 
 1. CORS'u etkinleştirmek için aşağıdaki komutu çalıştırın:
 
@@ -244,13 +245,13 @@ Depolamanıza veri almak için bir çağrı yaptığınızda, tarayıcınızın 
                         --account-key <key1>
     ```
 
-    `<storage_name>` ile depolama hesabınızın adını değiştirin. `<key1>` ile depolama hesabınızın hesap anahtarını değiştirin.
+    Şunu `<storage_name>` depolama hesabınızın adıyla değiştirin. Şunu `<key1>` depolama hesabınızın hesap anahtarıyla değiştirin.
 
-    Bu komut, herhangi bir web sitesinin (joker karakter `*` herhangi bir site anlamına gelir) depolama hesabınızdan veri almak için bir *GET* isteği yapmasına izin verir. `--services b` yalnızca bloblar için bu ayarı uygulamak anlamına gelir.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Görev - GPS verilerini depolamadan yükleme
+### Görev - GPS verilerini depolama alanından yükleme
 
-1. `init` fonksiyonunun tüm içeriğini aşağıdaki kodla değiştirin:
+1. İçeriğinin tamamını `init` işlevini aşağıdaki kodla değiştirin:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Depolamanıza veri almak için bir çağrı yaptığınızda, tarayıcınızın 
     })
     ```
 
-    `<storage_name>` ile depolama hesabınızın adını değiştirin. `<subscription_key>` ile Azure Maps hesabınızın API anahtarını değiştirin.
+    Şunu `<storage_name>` depolama hesabınızın adıyla değiştirin. Şunu `<subscription_key>` Azure Maps hesabınızın API anahtarıyla değiştirin.
 
-    Burada birkaç şey oluyor. İlk olarak, kod blob konteynerinizden GPS verilerinizi depolama hesabınızın adını kullanarak oluşturulan bir URL uç noktası aracılığıyla alır. Bu URL, `gps-data`dan veri alır, kaynak türünün bir konteyner olduğunu (`restype=container`) belirtir ve tüm bloblar hakkında bilgi listeler. Bu liste blobların kendisini döndürmez, ancak blob verilerini yüklemek için kullanılabilecek bir URL döndürür.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Bu URL'yi tarayıcınıza koyarak konteynerinizdeki tüm blobların detaylarını görebilirsiniz. Her öğe, tarayıcınızda blobun içeriğini görmek için de yüklenebilecek bir `Url` özelliğine sahip olacaktır.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Bu kod daha sonra her bir blobu yükler, bir `loadJSON` fonksiyonunu çağırır ve bu fonksiyon bir sonraki adımda oluşturulacaktır. Ardından harita kontrolünü oluşturur ve `ready` olayına kod ekler. Bu olay, harita web sayfasında görüntülendiğinde çağrılır.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Ready olayı, daha sonra doldurulacak GeoJSON verilerini içeren bir Azure Maps veri kaynağı oluşturur. Bu veri kaynağı, haritada GeoJSON'daki her bir noktanın merkezinde bir dizi daire olan bir baloncuk katmanı oluşturmak için kullanılır.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. `init` fonksiyonunun altına, script bloğunuza `loadJSON` fonksiyonunu ekleyin:
+1. Şu `loadJSON` işlevini, `init` işlevinin altındaki betik bloğunuza ekleyin:
 
     ```javascript
     var map, features;
@@ -314,31 +315,31 @@ Depolamanıza veri almak için bir çağrı yaptığınızda, tarayıcınızın 
     }    
     ```
 
-    Bu fonksiyon, JSON verilerini ayrıştırmak ve bunları GeoJSON olarak uzunluk ve enlem koordinatları şeklinde okunabilir hale getirmek için fetch rutini tarafından çağrılır. 
-    Ayrıştırıldıktan sonra, veriler bir GeoJSON `Feature` olarak ayarlanır. Harita başlatılır ve verilerinizin izlediği yolun etrafında küçük baloncuklar görünür:
+    Bu işlev, JSON verilerini ayrıştırmak ve bunları GeoJSON biçiminde enlem ve boylam koordinatları olarak okunabilir hâle getirmek için fetch yordamı tarafından çağrılır.
+    Ayrıştırıldıktan sonra veriler bir GeoJSON `Feature`öğesinin parçası olarak ayarlanır. Harita başlatılır ve verilerinizin çizdiği yol boyunca küçük baloncuklar görünür:
 
-1. HTML sayfasını tarayıcınızda yükleyin. Harita yüklenecek, ardından depolamadan tüm GPS verileri yüklenecek ve haritada gösterilecektir.
+1. HTML sayfasını tarayıcınızda açın. Harita yüklendikten sonra depolama alanındaki tüm GPS verileri yüklenir ve haritada gösterilir.
 
-    ![Seattle yakınlarındaki Saint Edward State Park'ın bir haritası, parkın kenarındaki yolu gösteren daireler](../../../../../translated_images/tr/map-path.896832e72dc696ff.webp)
+    ![Seattle yakınlarındaki Saint Edward Eyalet Parkı haritası; parkın kenarı boyunca uzanan bir yolu gösteren daireler](../../../../../translated_images/tr/map-path.896832e72dc696ff.webp)
 
-> 💁 Bu kodu [code](../../../../../3-transport/lessons/3-visualize-location-data/code) klasöründe bulabilirsiniz.
+> 💁 Bu kodu [kod](../../../../../3-transport/lessons/3-visualize-location-data/code) klasöründe bulabilirsiniz.
 
 ---
 
 ## 🚀 Meydan Okuma
 
-Statik verileri haritada işaretleyiciler olarak göstermek güzel. Zaman damgalı JSON dosyalarını kullanarak işaretleyicilerin yolunu zaman içinde göstermek için bu web uygulamasını animasyon ekleyerek geliştirebilir misiniz? İşte haritalarda animasyon kullanımıyla ilgili [bazı örnekler](https://azuremapscodesamples.azurewebsites.net/).
+Haritada statik verileri işaretçiler olarak görüntülemek kullanışlıdır. Zaman damgalı json dosyalarını kullanarak animasyon eklemek ve işaretçilerin zaman içindeki yolunu göstermek için bu web uygulamasını geliştirebilir misiniz? Haritalarda animasyon kullanımıyla ilgili [bazı örnekleri](https://azuremapscodesamples.azurewebsites.net/) burada bulabilirsiniz.
 
-## Ders sonrası test
+## Ders sonrası kısa sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Ders sonrası kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
 Azure Maps, IoT cihazlarıyla çalışmak için özellikle kullanışlıdır.
 
-* [Microsoft dokümanlarındaki Azure Maps dokümantasyonu](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn) üzerinde bazı kullanım alanlarını araştırın.
-* [Microsoft Learn'deki Azure Maps ile ilk rota bulma uygulamanızı oluşturun](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn) adlı kendi kendine öğrenme modülü ile harita yapımı ve yol noktaları hakkındaki bilginizi derinleştirin.
+* Kullanım alanlarından bazılarını [Microsoft Docs'taki Azure Maps belgelerinde](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Harita oluşturma ve ara noktalar hakkındaki bilginizi [Microsoft Learn'deki Azure Maps ile ilk rota bulma uygulamanızı oluşturun adlı kendi hızınızda ilerleyebileceğiniz öğrenme modülüyle](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Ödev
 
@@ -346,5 +347,7 @@ Azure Maps, IoT cihazlarıyla çalışmak için özellikle kullanışlıdır.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

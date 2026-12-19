@@ -1,628 +1,629 @@
-# Guida alla Risoluzione dei Problemi
+# Guida alla risoluzione dei problemi
 
-Questa guida ti aiuta a risolvere problemi comuni quando lavori con il curriculum IoT for Beginners. I problemi sono organizzati per categoria per una facile navigazione.
+Questa guida ti aiuta a risolvere i problemi più comuni che si verificano durante l'utilizzo del programma IoT for Beginners. I problemi sono organizzati per categoria per facilitarne la consultazione.
 
-## Sommario
+## Indice
 
-- [Problemi di Installazione](../..)
-  - [Installazione di Python](../..)
-  - [VS Code e Estensioni](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Librerie Grove](../..)
-- [Problemi Hardware](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Dispositivo Virtuale (CounterFit)](../..)
-- [Problemi di Connettività](../..)
-  - [Connessione WiFi](../..)
-  - [Servizi Cloud](../..)
-  - [MQTT](../..)
-- [Problemi con Sensori e Attuatori](../..)
-  - [Sensori Grove](../..)
-  - [Fotocamera](../..)
-  - [Microfono e Altoparlante](../..)
-- [Problemi dell’Ambiente di Sviluppo](../..)
-  - [VS Code](../..)
-  - [Ambienti Virtuali Python](../..)
-  - [Dipendenze](../..)
-- [Problemi di Prestazioni](../..)
-- [Messaggi di Errore Comuni](../..)
-- [Ottenere Aiuto](../..)
+- [Problemi di installazione](#installation-issues)
+  - [Installazione di Python](#python-installation)
+  - [VS Code ed estensioni](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Librerie Grove](#grove-libraries)
+- [Problemi hardware](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [Dispositivo virtuale (CounterFit)](#virtual-device-counterfit)
+- [Problemi di connettività](#connectivity-issues)
+  - [Connessione Wi-Fi](#wifi-connection)
+  - [Servizi cloud](#cloud-services)
+  - [MQTT](#mqtt)
+- [Problemi relativi a sensori e attuatori](#sensor-and-actuator-issues)
+  - [Sensori Grove](#grove-sensors)
+  - [Fotocamera](#camera)
+  - [Microfono e altoparlante](#microphone-and-speaker)
+- [Problemi dell'ambiente di sviluppo](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Ambienti virtuali Python](#python-virtual-environments)
+  - [Dipendenze](#dependencies)
+- [Problemi di prestazioni](#performance-issues)
+- [Messaggi di errore comuni](#common-error-messages)
+- [Richiedere assistenza](#getting-help)
 
 ---
 
-## Problemi di Installazione
+## Problemi di installazione
 
 ### Installazione di Python
 
-#### Problema: versione di Python troppo vecchia  
-**Errore:** `Python 3.6 o superiore è richiesto`
+#### Problema: la versione di Python è troppo vecchia
+**Errore:** `Python 3.6 or higher is required`
 
 **Soluzione:**
-1. Scarica l’ultima versione di Python 3 da [python.org](https://www.python.org/downloads/)
-2. Durante l’installazione su Windows, seleziona "Add Python to PATH"
-3. Verifica l’installazione:  
+1. Scarica l'ultima versione di Python 3 da [python.org](https://www.python.org/downloads/)
+2. Durante l'installazione su Windows, seleziona "Add Python to PATH"
+3. Verifica l'installazione:
    ```bash
    python3 --version
    ```
-  
-#### Problema: più versioni di Python causano conflitti  
-**Sintomi:** viene eseguita la versione sbagliata di Python, pacchetti installati in posizione errata
+
+#### Problema: più versioni di Python causano conflitti
+**Sintomi:** Viene eseguita la versione errata di Python, i pacchetti vengono installati nella posizione sbagliata
 
 **Soluzione:**
-- **Windows:** usa `py -3` invece di `python` per chiamare esplicitamente Python 3
-- **macOS/Linux:** usa `python3` invece di `python`
+- **Windows:** Usa `py -3` anziché `python` per richiamare esplicitamente Python 3
+- **macOS/Linux:** Usa `python3` anziché `python`
 - Crea e usa sempre ambienti virtuali per i progetti
 
-#### Problema: comando pip non trovato  
-**Errore:** `'pip' non è riconosciuto come comando interno o esterno`
+#### Problema: comando pip non trovato
+**Errore:** `'pip' is not recognized as an internal or external command`
 
 **Soluzione:**
-1. Prova `pip3` invece di `pip`
+1. Prova `pip3` anziché `pip`
 2. Oppure usa `python -m pip` o `python3 -m pip`
-3. Assicurati che Python sia aggiunto al PATH (reinstalla Python e seleziona l’opzione)
+3. Assicurati che Python sia aggiunto a PATH (reinstalla Python e seleziona l'opzione)
 
-### VS Code e Estensioni
+### VS Code ed estensioni
 
-#### Problema: estensione Pylance non funziona  
-**Sintomi:** nessun IntelliSense Python, completamento codice o controllo tipo
+#### Problema: l'estensione Pylance non funziona
+**Sintomi:** Nessun IntelliSense Python, completamento del codice o controllo dei tipi
 
 **Soluzione:**
-1. Apri Command Palette di VS Code (`Ctrl+Shift+P` o `Cmd+Shift+P`)
+1. Apri la tavolozza dei comandi di VS Code (`Ctrl+Shift+P` oppure `Cmd+Shift+P`)
 2. Esegui "Python: Select Interpreter"
-3. Scegli l’interprete Python corretto (ambiente virtuale se usato)
+3. Scegli l'interprete Python corretto (l'ambiente virtuale, se ne stai usando uno)
 4. Ricarica la finestra di VS Code
 
-#### Problema: VS Code non rileva ambiente virtuale  
-**Sintomi:** interprete Python sbagliato selezionato
+#### Problema: VS Code non rileva l'ambiente virtuale
+**Sintomi:** È selezionato l'interprete Python errato
 
 **Soluzione:**
-1. Assicurati di aver attivato l’ambiente virtuale nel terminale
-2. Apri Command Palette e esegui "Python: Select Interpreter"
-3. Seleziona l’interprete dalla cartella `.venv`
-4. Controlla nella barra di stato (in basso a sinistra) che venga mostrata la versione corretta di Python
+1. Assicurati di aver attivato l'ambiente virtuale nel terminale
+2. Apri la tavolozza dei comandi ed esegui "Python: Select Interpreter"
+3. Seleziona l'interprete dalla `.venv` cartella
+4. Controlla la barra di stato (in basso a sinistra) mostra la versione corretta di Python
 
 ### PlatformIO (Wio Terminal)
 
-#### Problema: installazione di PlatformIO fallisce  
-**Errore:** vari errori durante l’installazione di PlatformIO
+#### Problema: installazione di PlatformIO non riuscita
+**Errore:** Vari errori durante l'installazione di PlatformIO
 
 **Soluzione:**
 1. Assicurati che VS Code sia aggiornato
-2. Installa prima l’estensione C/C++
+2. Installa prima l'estensione/C/C++
 3. Riavvia VS Code dopo aver installato PlatformIO
-4. Controlla la connessione internet (PlatformIO scarica file di grandi dimensioni)
+4. Controlla la connessione a Internet (PlatformIO scarica file di grandi dimensioni)
 
-#### Problema: PlatformIO non rileva la scheda  
-**Sintomi:** impossibile caricare il codice su Wio Terminal
+#### Problema: PlatformIO non rileva la scheda
+**Sintomi:** Impossibile caricare il codice su Wio Terminal
 
 **Soluzione:**
-1. Prova un cavo USB diverso (alcuni cavi sono solo per la ricarica)
-2. Controlla Gestione Dispositivi (Windows) o `ls /dev/tty*` (macOS/Linux)
+1. Prova un altro cavo USB (alcuni cavi servono solo per la ricarica)
+2. Controlla Gestione dispositivi (Windows) oppure `ls /dev/tty*` (macOS/Linux)
 3. Installa o aggiorna i driver USB
-4. Prova una porta USB diversa
-5. Scorri rapidamente due volte l’interruttore di accensione del Wio Terminal per entrare in modalità bootloader
+4. Prova un'altra porta USB
+5. Fai scorrere rapidamente due volte l'interruttore di alimentazione di Wio Terminal per entrare in modalità bootloader
 
-#### Problema: errori di compilazione in PlatformIO  
+#### Problema: errori di compilazione in PlatformIO
 **Errore:** `fatal error: Arduino.h: No such file or directory`
 
 **Soluzione:**
-1. Elimina la cartella `.pio` nel tuo progetto
-2. Esegui "PlatformIO: Rebuild" da Command Palette
-3. Assicurati che `platformio.ini` abbia la configurazione scheda corretta:  
+1. Elimina la cartella `.pio` nel progetto
+2. Esegui "PlatformIO: Rebuild" dalla tavolozza dei comandi
+3. Assicurati che `platformio.ini` abbia la configurazione corretta della scheda:
    ```ini
    [env:seeed_wio_terminal]
    platform = atmelsam
    board = seeed_wio_terminal
    framework = arduino
    ```
-  
+
 ### Librerie Grove
 
-#### Problema: import della libreria Grove fallisce su Raspberry Pi  
+#### Problema: importazione della libreria Grove non riuscita su Raspberry Pi
 **Errore:** `ModuleNotFoundError: No module named 'grove'`
 
 **Soluzione:**
-1. Reinstalla le librerie Grove:  
+1. Reinstalla le librerie Grove:
    ```bash
    cd ~
    git clone https://github.com/Seeed-Studio/grove.py
    cd grove.py
    sudo pip3 install .
    ```
-2. Se usi un ambiente virtuale, potrebbe essere necessario installarle globalmente o copiare le librerie  
+2. Se usi un ambiente virtuale, potrebbe essere necessario installare le librerie globalmente o copiarle
 3. Verifica che I2C sia abilitato: `sudo raspi-config nonint do_i2c 0`
 
-#### Problema: sensore Grove non rilevato  
+#### Problema: il sensore Grove non viene rilevato
 **Errore:** `IOError: [Errno 121] Remote I/O error`
 
 **Soluzione:**
-1. Controlla le connessioni fisiche (assicurati che il cavo Grove sia inserito completamente)
+1. Controlla i collegamenti fisici (assicurati che il cavo Grove sia inserito completamente)
 2. Verifica che il sensore sia collegato alla porta corretta (analogica, digitale, I2C, UART)
-3. Esegui `i2cdetect -y 1` per vedere se il dispositivo appare sul bus I2C
-4. Prova un cavo Grove diverso
-5. Assicurati che la Grove Base Hat sia correttamente posizionata sui pin GPIO del Raspberry Pi
+3. Esegui `i2cdetect -y 1` per verificare se il dispositivo compare sul bus I2C
+4. Prova un altro cavo Grove
+5. Assicurati che Grove Base Hat sia inserito correttamente nei pin GPIO di Raspberry Pi
 
 ---
 
-## Problemi Hardware
+## Problemi hardware
 
 ### Raspberry Pi
 
-#### Problema: Raspberry Pi non si avvia  
-**Sintomi:** nessun display, nessuna attività LED, o schermata arcobaleno
+#### Problema: Raspberry Pi non si avvia
+**Sintomi:** Nessun segnale video, nessuna attività dei LED o schermata arcobaleno
 
 **Soluzione:**
-1. **Controlla alimentatore:** usa alimentatore USB-C ufficiale 5V 3A per Pi 4
-2. **Problemi con la scheda SD:**  
-   - Riformatta la scheda SD e reinstalla Raspberry Pi OS  
-   - Prova una scheda SD diversa (usa marche raccomandate)  
-   - Assicurati che la scheda SD sia inserita correttamente  
-3. **Controlla connessione HDMI:** prova entrambe le porte HDMI su Pi 4, usa la porta HDMI più vicina all’alimentazione
+1. **Controlla l'alimentatore:** Usa l'alimentatore USB-C ufficiale da 5 V e 3 A per Pi 4
+2. **Problemi con la scheda SD:** 
+   - Riformatta la scheda SD e reinstalla Raspberry Pi OS
+   - Prova un'altra scheda SD (usa marche consigliate)
+   - Assicurati che la scheda SD sia inserita correttamente
+3. **Controlla il collegamento HDMI:** Prova entrambe le porte HDMI su Pi 4; usa quella più vicina all'alimentazione
 
-#### Problema: impossibile connettersi in SSH a Raspberry Pi  
-**Sintomi:** connessione rifiutata o timeout
+#### Problema: impossibile connettersi a Raspberry Pi tramite SSH
+**Sintomi:** Connessione rifiutata o scaduta
 
 **Soluzione:**
 1. Abilita SSH:
-   - Quando scrivi la scheda SD con Raspberry Pi Imager, configura SSH nelle opzioni avanzate
-   - Oppure crea un file vuoto chiamato `ssh` (senza estensione) nella partizione di boot
-2. Trova l’indirizzo IP del Pi:
+   - Quando prepari la scheda SD con Raspberry Pi Imager, configura SSH nelle opzioni avanzate
+   - Oppure crea un file vuoto denominato `ssh` (senza estensione) nella partizione di avvio
+2. Trova l'indirizzo IP di Pi:
    - Controlla i dispositivi connessi al router
    - Usa `ping raspberrypi.local` (se mDNS funziona)
-   - Usa strumenti di scansione come `nmap` o Angry IP Scanner
+   - Usa strumenti di scansione della rete come `nmap` o Angry IP Scanner
 3. Controlla la rete:
-   - Assicurati che il Pi sia nella stessa rete del tuo computer
-   - Prova la connessione Ethernet invece del WiFi
-4. Verifica username/password (default: nome utente `pi`, password `raspberry`)
+   - Assicurati che Pi sia sulla stessa rete del computer
+   - Prova una connessione Ethernet anziché Wi-Fi
+4. Verifica nome utente/password (predefinito: nome utente `pi`, password `raspberry`)
 
-#### Problema: Grove Base Hat non riconosciuto  
-**Sintomi:** sensori non funzionanti, errori I2C
+#### Problema: Grove Base Hat non viene riconosciuto
+**Sintomi:** Sensori non funzionanti, errori I2C
 
 **Soluzione:**
-1. Assicurati che la Base Hat sia correttamente inserita su tutti i pin GPIO
-2. Controlla la presenza di pin piegati sul Pi o sulla Base Hat
-3. Abilita l’interfaccia I2C:  
+1. Assicurati che Base Hat sia inserito correttamente su tutti i pin GPIO
+2. Controlla che non ci siano pin piegati su Pi o Base Hat
+3. Abilita l'interfaccia I2C:
    ```bash
    sudo raspi-config nonint do_i2c 0
    sudo reboot
    ```
 4. Verifica che I2C funzioni: `i2cdetect -y 1`
 
-#### Problema: Raspberry Pi lento  
-**Sintomi:** interfaccia lenta, risposta ritardata
+#### Problema: Raspberry Pi è lento
+**Sintomi:** Interfaccia utente lenta, risposta lenta
 
 **Soluzione:**
-1. Controlla la velocità della scheda SD (usa Class 10 o migliore, o SSD tramite USB)
-2. Libera spazio su disco: `df -h` per controllo, elimina file non necessari
-3. Riduci memoria GPU in `raspi-config` se non usi pesantemente fotocamera/display
-4. Chiudi applicazioni non necessarie
-5. Considera di passare a Pi 4 con più RAM se usi Pi 3 o precedente
+1. Controlla la velocità della scheda SD (usa una scheda di classe 10 o superiore, oppure un SSD tramite USB)
+2. Libera spazio su disco: `df -h` per controllare, elimina i file non necessari
+3. Riduci la memoria GPU in `raspi-config` se non usi la fotocamera/intensivamente per il display
+4. Chiudi le applicazioni non necessarie
+5. Se usi Pi 3 o versioni precedenti, valuta l'aggiornamento a Pi 4 con più RAM
 
 ### Wio Terminal
 
-#### Problema: schermo Wio Terminal rimane nero  
-**Sintomi:** nessun output video dopo il caricamento del codice
+#### Problema: lo schermo di Wio Terminal rimane vuoto
+**Sintomi:** Nessuna immagine dopo il caricamento del codice
 
 **Soluzione:**
-1. Controlla se il codice inizializza il display (libreria TFT_eSPI)
-2. Aggiorna il firmware del Wio Terminal da [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
-3. Aggiungi codice di inizializzazione display:  
+1. Controlla che il codice inizializzi il display (TFT_eSPI libreria)
+2. Aggiorna il firmware di Wio Terminal da [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
+3. Aggiungi il codice di inizializzazione del display:
    ```cpp
    #include <TFT_eSPI.h>
    TFT_eSPI tft;
    tft.begin();
    tft.fillScreen(TFT_BLACK);
    ```
-4. Prova a caricare uno sketch di esempio da PlatformIO per testare l’hardware
+4. Prova a caricare uno sketch di esempio da PlatformIO per verificare l'hardware
 
-#### Problema: WiFi non funziona su Wio Terminal  
-**Sintomi:** impossibile connettersi al WiFi, errori di rete
-
-**Soluzione:**
-1. **Aggiorna firmware WiFi:** segui la guida di aggiornamento firmware WiFi per Wio Terminal su [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
-2. **Controlla credenziali WiFi:** assicurati che SSID e password siano corretti
-3. **Banda WiFi:** Wio Terminal supporta solo WiFi 2.4GHz (non 5GHz)
-4. **Forza segnale:** avvicinati al router
-5. **Impostazioni router:** alcune reti aziendali/WPA-Enterprise potrebbero non funzionare
-
-#### Problema: Wio Terminal non riconosciuto dal computer  
-**Sintomi:** dispositivo USB non rilevato
+#### Problema: il Wi-Fi non funziona su Wio Terminal
+**Sintomi:** Impossibile connettersi al Wi-Fi, errori di rete
 
 **Soluzione:**
-1. **Prova cavo USB diverso:** usa cavo dati, non solo carica
-2. **Entra in modalità bootloader:** fai scorrere l’interruttore di accensione verso il basso due volte rapidamente  
-   - Il LED blu dovrebbe lampeggiare, il dispositivo appare come "Arduino" in Gestione Dispositivi  
-3. **Installa driver (Windows):**  
-   - Scarica e installa [driver USB Seeed](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)  
-4. **Prova porta USB diversa:** evita hub USB, usa connessione diretta  
-5. **Aggiorna driver USB di sistema**
+1. **Aggiorna il firmware Wi-Fi:** Segui la [guida all'aggiornamento del firmware Wi-Fi di Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
+2. **Controlla le credenziali Wi-Fi:** Assicurati che SSID e password siano corretti
+3. **Banda Wi-Fi:** Wio Terminal supporta solo il Wi-Fi a 2,4 GHz (non a 5 GHz)
+4. **Potenza del segnale:** Avvicinati al router
+5. **Impostazioni del router:** Alcune reti aziendali/WPA-Enterprise potrebbero non funzionare
 
-#### Problema: sensori non funzionano su Wio Terminal  
-**Sintomi:** sensori Grove non leggono dati
+#### Problema: Wio Terminal non viene riconosciuto dal computer
+**Sintomi:** Dispositivo USB non rilevato
 
 **Soluzione:**
-1. Controlla le connessioni dei cavi Grove
+1. **Prova un altro cavo USB:** Usa un cavo dati, non un cavo solo per la ricarica
+2. **Entra in modalità bootloader:** Fai scorrere rapidamente l'interruttore di alimentazione verso il basso due volte
+   - Il LED blu dovrebbe lampeggiare e il dispositivo dovrebbe comparire come "Arduino" in Gestione dispositivi
+3. **Installa i driver (Windows):**
+   - Scarica e installa [il driver USB Seeed](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
+4. **Prova un'altra porta USB:** Evita gli hub USB e collega il dispositivo direttamente
+5. **Aggiorna i driver USB di sistema**
+
+#### Problema: i sensori non funzionano su Wio Terminal
+**Sintomi:** I sensori Grove non restituiscono dati
+
+**Soluzione:**
+1. Controlla i collegamenti dei cavi Grove
 2. Verifica di usare la porta Grove corretta (sinistra o destra)
 3. Includi le librerie corrette per il sensore
-4. Controlla requisiti di alimentazione dei sensori
-5. Testa il sensore con codice d’esempio dalla libreria
+4. Controlla i requisiti di alimentazione del sensore
+5. Prova il sensore con il codice di esempio della libreria
 
-### Dispositivo Virtuale (CounterFit)
+### Dispositivo virtuale (CounterFit)
 
-#### Problema: app CounterFit non si avvia  
-**Errore:** vari errori Python all’avvio di CounterFit
+#### Problema: l'app CounterFit non si avvia
+**Errore:** Vari errori Python all'avvio di CounterFit
 
 **Soluzione:**
-1. Assicurati che l’ambiente virtuale sia attivato
-2. Installa o reinstalla CounterFit:  
+1. Assicurati che l'ambiente virtuale sia attivato
+2. Installa/reinstalla CounterFit:
    ```bash
    pip install CounterFit
    ```
-3. Controlla che la porta 5000 non sia già in uso:  
-   - Windows: `netstat -ano | findstr :5000`  
-   - macOS/Linux: `lsof -i :5000`  
-4. Termina il processo che usa la porta 5000 o usa una porta diversa:  
+3. Controlla che la porta 5000 non sia già in uso:
+   - Windows: `netstat -ano | findstr :5000`
+   - macOS/Linux: `lsof -i :5000`
+4. Termina il processo che usa la porta 5000 oppure usa un'altra porta:
    ```bash
    counterfit --port 5001
    ```
-  
-#### Problema: impossibile connettersi a CounterFit dal codice  
-**Errore:** connessione rifiutata o timeout
+
+#### Problema: impossibile connettersi a CounterFit dal codice
+**Errore:** Connessione rifiutata o scaduta
 
 **Soluzione:**
-1. Verifica che CounterFit sia avviato: apri browser su `http://127.0.0.1:5000`
-2. Controlla che URL di connessione nel codice corrisponda all’indirizzo CounterFit
+1. Verifica che CounterFit sia in esecuzione: apri il browser all'indirizzo `http://127.0.0.1:5000`
+2. Controlla che l'URL di connessione nel codice corrisponda all'indirizzo di CounterFit
 3. Assicurati che il firewall non blocchi la connessione
-4. Prova a riavviare sia l’app CounterFit che il codice
+4. Prova a riavviare sia l'app CounterFit sia il codice
 
-#### Problema: sensori non appaiono in CounterFit  
-**Sintomi:** i sensori creati non compaiono nell’interfaccia di CounterFit
+#### Problema: i sensori non compaiono in CounterFit
+**Sintomi:** I sensori creati non compaiono nell'interfaccia di CounterFit
 
 **Soluzione:**
-1. Crea i sensori nell’interfaccia di CounterFit prima di eseguire il codice
+1. Crea i sensori nell'interfaccia di CounterFit prima di eseguire il codice
 2. Aggiorna la pagina del browser
 3. Controlla che il tipo di sensore corrisponda a quello previsto dal codice
-4. Pulisci la cache del browser
+4. Svuota la cache del browser
 
 ---
 
-## Problemi di Connettività
+## Problemi di connettività
 
-### Connessione WiFi
+### Connessione Wi-Fi
 
-#### Problema: dispositivo non si connette al WiFi  
-**Sintomi:** timeout connessione, autenticazione fallita
-
-**Soluzione:**
-1. **Verifica SSID e password:** controlla che le credenziali siano corrette
-2. **Banda WiFi:** la maggior parte dei dispositivi IoT supporta solo 2.4GHz (non 5GHz)
-3. **Impostazioni del router:**  
-   - Disabilita AP isolation se attivata  
-   - Usa sicurezza WPA2-PSK (evita WPA3, WEP o reti aperte)  
-   - Verifica che DHCP sia abilitato  
-4. **Reti nascoste:** se SSID è nascosto, potrebbe essere necessario configurarlo esplicitamente  
-5. **Forza segnale:** avvicina il dispositivo al router  
-6. **Interferenze:** altri dispositivi, microonde o pareti possono interferire
-
-#### Problema: connessione WiFi cade frequentemente  
-**Sintomi:** connettività intermittente
+#### Problema: il dispositivo non riesce a connettersi al Wi-Fi
+**Sintomi:** Connessione scaduta, autenticazione non riuscita
 
 **Soluzione:**
-1. Controlla stabilità del router e considera un riavvio
-2. Aggiorna firmware del dispositivo
-3. Usa IP statico invece di DHCP
-4. Riduci distanza dal router o aggiungi un ripetitore WiFi
-5. Controlla interferenze da altri dispositivi
-6. Verifica che l’alimentazione sia adeguata (specialmente per Raspberry Pi)
+1. **Controlla SSID e password:** Verifica che le credenziali siano corrette
+2. **Banda Wi-Fi:** La maggior parte dei dispositivi IoT supporta solo il Wi-Fi a 2,4 GHz (non a 5 GHz)
+3. **Impostazioni del router:**
+   - Disattiva l'isolamento AP, se attivo
+   - Usa la sicurezza WPA2-PSK (evita WPA3, WEP o reti aperte)
+   - Assicurati che DHCP sia abilitato
+4. **Reti nascoste:** Se l'SSID è nascosto, potrebbe essere necessario configurarlo esplicitamente
+5. **Potenza del segnale:** Avvicina il dispositivo al router
+6. **Interferenze:** Altri dispositivi, microonde o pareti possono causare interferenze
 
-### Servizi Cloud
-
-#### Problema: impossibile connettersi a Azure IoT Hub  
-**Errore:** autenticazione fallita, connessione rifiutata
+#### Problema: la connessione Wi-Fi si interrompe spesso
+**Sintomi:** Connettività intermittente
 
 **Soluzione:**
-1. **Verifica credenziali:**  
-   - Controlla che stringa di connessione sia corretta  
-   - Assicurati che non ci siano spazi o interruzioni di linea nella stringa  
-2. **Controlla registrazione dispositivo:** il dispositivo deve essere registrato nell’IoT Hub  
-3. **Firewall/proxy:** assicurati che siano consentiti MQTT (porta 8883) o HTTPS (porta 443) in uscita  
-4. **Regione IoT Hub:** verifica che IoT Hub sia attivo e non in regione diversa causando latenza  
-5. **Limiti di quota:** controlla se il livello gratuito è stato superato  
-6. **Test connessione:**  
+1. Controlla la stabilità del router e valuta di riavviarlo
+2. Aggiorna il firmware del dispositivo
+3. Usa un IP statico anziché DHCP
+4. Riduci la distanza dal router o aggiungi un ripetitore Wi-Fi
+5. Controlla che non ci siano interferenze da altri dispositivi
+6. Verifica che l'alimentatore sia adeguato (soprattutto per Raspberry Pi)
+
+### Servizi cloud
+
+#### Problema: impossibile connettersi ad Azure IoT Hub
+**Errore:** Autenticazione non riuscita, connessione rifiutata
+
+**Soluzione:**
+1. **Verifica le credenziali:**
+   - Controlla che la stringa di connessione sia corretta
+   - Assicurati che non ci siano spazi o interruzioni di riga aggiuntivi nella stringa di connessione
+2. **Controlla la registrazione del dispositivo:** Il dispositivo deve essere registrato in IoT Hub
+3. **Firewall/proxy:** Assicurati che il traffico MQTT in uscita sulla (porta 8883) o HTTPS sulla (porta 443) sia consentito
+4. **Area geografica di IoT Hub:** Assicurati che IoT Hub sia attivo e non si trovi in un'area geografica diversa, causando latenza
+5. **Limiti di quota:** Controlla se sono stati superati i limiti del piano gratuito
+6. **Verifica la connessione:**
    ```bash
    az iot hub device-identity show-connection-string --hub-name YourIoTHub --device-id YourDevice
    ```
-  
-#### Problema: Azure Functions non si attiva  
-**Sintomi:** messaggi inviati ma funzione non eseguita
+
+#### Problema: Azure Functions non si attiva
+**Sintomi:** I messaggi vengono inviati ma la funzione non viene eseguita
 
 **Soluzione:**
-1. Controlla che la Function App sia in esecuzione (non ferma)
-2. Verifica la stringa di connessione nelle impostazioni della Function App
-3. Controlla i log della funzione nel Portale Azure
-4. Assicurati che il punto di fine compatibile Event Hub sia configurato correttamente
-5. Verifica che il formato del messaggio corrisponda a quanto atteso dalla funzione
-6. Controlla il piano di servizio della Function App (consumo vs dedicato)
+1. Controlla che l'app Function sia in esecuzione (non arrestata)
+2. Verifica la stringa di connessione nelle impostazioni dell'app Function
+3. Controlla i log della funzione nel portale Azure
+4. Assicurati che l'endpoint compatibile con Event Hub sia configurato correttamente
+5. Verifica che il formato del messaggio corrisponda alle aspettative della funzione
+6. Controlla il piano di servizio dell'app Function (a consumo o dedicato)
 
 ### MQTT
-#### Problema: Connessione MQTT fallita
-**Errore:** Connessione rifiutata, autenticazione fallita
+
+#### Problema: la connessione MQTT non riesce
+**Errore:** Connessione rifiutata, autenticazione non riuscita
 
 **Soluzione:**
-1. **Indirizzo broker:** Verificare che URL/IP del broker sia corretto
-2. **Porta:** Controllare il numero di porta (1883 per non criptato, 8883 per TLS)
-3. **Autenticazione:** Verificare username/password se richiesti
-4. **TLS/SSL:** Assicurarsi che i certificati siano validi e attendibili
-5. **Firewall:** Controllare che la porta non sia bloccata
-6. **Test con client MQTT:** Usare MQTT Explorer o mosquitto_pub/sub per testare
+1. **Indirizzo del broker:** Verifica che l'URL del broker/e l'indirizzo IP siano corretti
+2. **Porta:** Controlla il numero di porta (1883 per connessioni non crittografate, 8883 per TLS)
+3. **Autenticazione:** Verifica il nome utente/e la password, se richiesta
+4. **TLS/SSL:** Assicurati che i certificati siano validi e attendibili
+5. **Firewall:** Controlla che la porta non sia bloccata
+6. **Esegui un test con un client MQTT:** Usa MQTT Explorer o mosquitto_pub/sub per eseguire il test
 
-#### Problema: Messaggi MQTT non ricevuti
-**Sintomi:** Messaggi pubblicati ma non ricevuti dagli abbonati
+#### Problema: i messaggi MQTT non vengono ricevuti
+**Sintomi:** I messaggi vengono pubblicati ma non ricevuti dagli iscritti
 
 **Soluzione:**
-1. **Nomi topic:** Verificare che il topic dell’abbonato corrisponda esattamente a quello del publisher
-2. **Livello QoS:** Provare QoS 1 o 2 invece di 0
-3. **Wildcard:** Controllare che i caratteri jolly del topic siano usati correttamente (`+` per livello singolo, `#` per livelli multipli)
-4. **Messaggi trattenuti:** Il publisher può impostare il flag retain per conservare l’ultimo messaggio
-5. **Tempi di connessione:** Assicurarsi che l’abbonato si connetta prima che i messaggi siano pubblicati
+1. **Nomi degli argomenti:** Verifica che l'argomento dell'iscritto corrisponda esattamente a quello del mittente
+2. **Livello QoS:** Prova QoS 1 o 2 invece di 0
+3. **Caratteri jolly:** Verifica che i caratteri jolly negli argomenti siano usati correttamente (`+` per un singolo livello, `#` per più livelli)
+4. **Messaggi conservati:** Il mittente può impostare il flag retain per conservare l'ultimo messaggio
+5. **Tempistiche di connessione:** Assicurati che l'iscritto si connetta prima della pubblicazione dei messaggi
 
 ---
 
-## Problemi con Sensori e Attuatori
+## Problemi con sensori e attuatori
 
 ### Sensori Grove
 
-#### Problema: Sensore fornisce valori errati
-**Sintomi:** Letture a 0, -1, o valori insensati
+#### Problema: il sensore restituisce valori errati
+**Sintomi:** Le letture sono 0, -1 o valori senza senso
 
 **Soluzione:**
-1. **Controllare connessioni:** Assicurarsi che il sensore sia collegato correttamente
-2. **Porta corretta:** Verificare che il sensore sia nel tipo di porta adeguato:
+1. **Controlla i collegamenti:** Assicurati che il sensore sia collegato correttamente
+2. **Porta corretta:** Verifica che il sensore sia collegato al tipo di porta corretto:
    - Sensori analogici → Porte analogiche (A0, A2, A4)
    - Sensori digitali → Porte digitali (D5, D16, D18, ecc.)
    - Sensori I2C → Porte I2C
-3. **Calibrazione:** Alcuni sensori necessitano calibrazione (umidità del suolo, luce)
-4. **Riavvio:** Scollegare e ricollegare il sensore
-5. **Datasheet sensore:** Verificare le specifiche e i requisiti del sensore
+3. **Calibrazione:** Alcuni sensori richiedono la calibrazione (umidità del suolo, luce)
+4. **Riavvia il sensore:** Scollega e ricollega il sensore
+5. **Scheda tecnica del sensore:** Controlla le specifiche e i requisiti del sensore
 
-#### Problema: Il sensore capacitivo di umidità del suolo legge sempre bagnato
-**Sintomi:** Sensore legge alta umidità anche da secco
-
-**Soluzione:**
-1. **Calibrazione necessaria:** I sensori del suolo richiedono calibrazione:
-   - Leggere valore in aria (linea di base a secco)
-   - Leggere valore in acqua (linea di base a bagnato)
-   - Mappare le letture tra questi valori
-2. **Controllare rivestimento sensore:** I sensori di umidità possono degradarsi se il rivestimento è danneggiato
-3. **Posizionamento:** Assicurarsi che il sensore sia inserito completamente nel terreno
-
-#### Problema: Letture errate di temperatura/umidità
-**Sintomi:** DHT11/DHT22 mostra temperatura o umidità errata
+#### Problema: il sensore capacitivo di umidità del suolo indica sempre terreno bagnato
+**Sintomi:** Il sensore indica un'umidità elevata anche quando il terreno è asciutto
 
 **Soluzione:**
-1. **Posizionamento sensore:** Evitare luce solare diretta, fonti di calore, o correnti d’aria
-2. **Tempo di riscaldamento:** Lasciare 2 secondi dopo l’accensione prima di leggere
-3. **Frequenza di lettura:** I sensori DHT necessitano tempo tra le letture (almeno 2 secondi)
-4. **Controllare condensa:** La condensa può influenzare le letture
-5. **Qualità sensore:** DHT11 è meno preciso di DHT22
+1. **È necessaria la calibrazione:** I sensori del suolo richiedono la calibrazione:
+   - Leggi il valore in aria (valore di riferimento a secco)
+   - Leggi il valore in acqua (valore di riferimento a umido)
+   - Mappa le letture tra questi valori
+2. **Controlla il rivestimento del sensore:** I sensori di umidità possono deteriorarsi se il rivestimento è danneggiato
+3. **Posizionamento:** Assicurati che il sensore sia inserito completamente nel terreno
+
+#### Problema: letture errate del sensore di temperatura/e umidità
+**Sintomi:** DHT11/DHT22 mostra temperatura o umidità errate
+
+**Soluzione:**
+1. **Posizionamento del sensore:** Evita la luce solare diretta, le fonti di calore e le correnti d'aria
+2. **Tempo di riscaldamento:** Dopo l'accensione, attendi 2 secondi prima di leggere i dati
+3. **Frequenza di lettura:** I sensori DHT richiedono un intervallo tra una lettura e l'altra (almeno 2 secondi)
+4. **Controlla la presenza di condensa:** Può influire sulle letture
+5. **Qualità del sensore:** Il DHT11 è meno preciso del DHT22
 
 ### Fotocamera
 
-#### Problema: Fotocamera non rilevata su Raspberry Pi
+#### Problema: la fotocamera non viene rilevata su Raspberry Pi
 **Errore:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
 
 **Soluzione:**
-1. **Abilitare interfaccia fotocamera:**
+1. **Abilita l'interfaccia della fotocamera:**
    ```bash
    sudo raspi-config
    ```
-   Vai in Interface Options → Camera → Enable
-2. **Controllare cavo a nastro:** Assicurarsi che il cavo della fotocamera sia inserito correttamente
-   - Lato blu rivolto verso le porte USB sul Pi Zero
-   - Lato blu rivolto lontano dalle porte USB sul Pi 4
-3. **Aggiornare firmware:**
+   Vai a Opzioni interfaccia → Fotocamera → Abilita
+2. **Controlla il cavo a nastro:** Assicurati che il cavo della fotocamera sia inserito correttamente
+   - Il lato blu è rivolto verso le porte USB su Pi Zero
+   - Il lato blu è rivolto dalla parte opposta alle porte USB su Pi 4
+3. **Aggiorna il firmware:**
    ```bash
    sudo apt update
    sudo apt full-upgrade
    sudo reboot
    ```
-4. **Testare fotocamera:**
+4. **Esegui un test della fotocamera:**
    ```bash
    raspistill -o test.jpg
    ```
 
-#### Problema: Immagini della fotocamera di scarsa qualità
-**Sintomi:** Immagini sfocate, scure o sbiadite
+#### Problema: le immagini della fotocamera sono di scarsa qualità
+**Sintomi:** Immagini sfocate, scure o sovraesposte
 
 **Soluzione:**
-1. **Messa a fuoco:** Rimuovere pellicola protettiva dalla lente, regolare la messa a fuoco se possibile
-2. **Illuminazione:** Assicurarsi che ci sia illuminazione adeguata
-3. **Impostazioni fotocamera:** Regolare esposizione, ISO, bilanciamento del bianco nel codice
-4. **Stabilità:** Mantenere la fotocamera ferma, usare un treppiede se necessario
-5. **Risoluzione:** Non superare la massima risoluzione della fotocamera
+1. **Messa a fuoco:** Rimuovi la pellicola protettiva dall'obiettivo e regola la messa a fuoco, se possibile
+2. **Illuminazione:** Assicurati che l'illuminazione sia adeguata
+3. **Impostazioni della fotocamera:** Regola esposizione, ISO e bilanciamento del bianco nel codice
+4. **Stabilità:** Tieni ferma la fotocamera e, se necessario, usa un treppiede
+5. **Risoluzione:** Non superare la risoluzione massima della fotocamera
 
-### Microfono e Altoparlante
+### Microfono e altoparlante
 
-#### Problema: Nessun input/output audio
-**Sintomi:** Microfono non registra, altoparlante non emette suono
+#### Problema: nessun ingresso audio/o uscita audio
+**Sintomi:** Il microfono non registra, l'altoparlante non riproduce audio
 
 **Soluzione:**
-1. **Controllare connessioni:** Verificare che i dispositivi audio siano collegati correttamente
-2. **Testare hardware:**
+1. **Controlla i collegamenti:** Verifica che i dispositivi audio siano collegati correttamente
+2. **Verifica l'hardware:**
    - Altoparlante: `speaker-test -t wav -c 2`
    - Microfono: `arecord -l` per elencare, `arecord test.wav` per registrare
-3. **Impostazioni volume:** Controllare e regolare il volume:
+3. **Impostazioni del volume:** Controlla e regola il volume:
    ```bash
    alsamixer
    ```
-4. **Selezionare dispositivo audio:** Specificare il dispositivo audio corretto nel codice
-5. **Problemi driver:** Aggiornare ALSA o reinstallare driver audio
+4. **Seleziona il dispositivo audio:** Specifica il dispositivo audio corretto nel codice
+5. **Problemi con i driver:** Aggiorna ALSA o reinstalla i driver audio
 
-#### Problema: ReSpeaker hat non funziona
-**Sintomi:** Dispositivo audio non rilevato
+#### Problema: la scheda ReSpeaker non funziona
+**Sintomi:** Il dispositivo audio non viene rilevato
 
 **Soluzione:**
-1. **Installare driver:**
+1. **Installa i driver:**
    ```bash
    git clone https://github.com/HinTak/seeed-voicecard
    cd seeed-voicecard
    sudo ./install.sh
    sudo reboot
    ```
-2. **Verifica installazione:** `arecord -l` dovrebbe elencare ReSpeaker
-3. **Aggiornare firmware:** Alcune versioni di Pi OS necessitano aggiornamenti driver
-4. **Controllare collegamento:** Assicurarsi che l’hat sia collegato correttamente ai pin GPIO
+2. **Controlla l'installazione:** `arecord -l` dovrebbe elencare ReSpeaker
+3. **Aggiorna il firmware:** Alcune versioni di Pi OS richiedono aggiornamenti dei driver
+4. **Controlla il collegamento:** Assicurati che la scheda sia collegata correttamente ai pin GPIO
 
 ---
 
-## Problemi con Ambiente di Sviluppo
+## Problemi con l'ambiente di sviluppo
 
 ### VS Code
 
-#### Problema: Terminale non attiva automaticamente ambiente virtuale
-**Sintomi:** Il terminale si apre ma venv non è attivato
+#### Problema: il terminale non attiva automaticamente l'ambiente virtuale
+**Sintomi:** Il terminale si apre, ma venv non è attivato
 
 **Soluzione:**
-1. **Impostare interprete Python:** Palette comandi → "Python: Select Interpreter" → Scegliere venv
-2. **Riavviare VS Code** dopo aver selezionato l’interprete
-3. **Controllare impostazioni:** In `settings.json` aggiungere:
+1. **Imposta l'interprete Python:** Tavolozza dei comandi → "Python: Select Interpreter" → Scegli venv
+2. **Riavvia VS Code** dopo aver selezionato l'interprete
+3. **Controlla le impostazioni:** In `settings.json`aggiungi:
    ```json
    "python.terminal.activateEnvironment": true
    ```
 
-#### Problema: Codice non eseguito sul dispositivo
-**Sintomi:** Codice eseguito ma niente succede sul dispositivo
+#### Problema: il codice non viene eseguito sul dispositivo
+**Sintomi:** Il codice viene eseguito, ma sul dispositivo non succede nulla
 
 **Soluzione:**
-1. **Verificare che codice sia salvato** (controllare punto sulla scheda file)
-2. **Controllare quale Python è in uso:** `which python` o `where python`
-3. **Per Wio Terminal:** Assicurarsi che il codice sia caricato via PlatformIO (cliccare bottone upload)
-4. **Per Raspberry Pi:** Collegarsi via SSH e eseguire il codice lì
-5. **Controllare finestra output** per errori
+1. **Verifica che il codice sia stato salvato** (controlla il puntino sulla scheda del file)
+2. **Controlla quale versione di Python è in esecuzione:** `which python` oppure `where python`
+3. **Per Wio Terminal:** Assicurati che il codice sia caricato tramite PlatformIO (fai clic sul pulsante di caricamento)
+4. **Per Raspberry Pi:** Collegati al Pi tramite SSH ed esegui lì il codice
+5. **Controlla la finestra di output** per individuare eventuali errori
 
-#### Problema: IntelliSense non mostra funzioni della libreria
-**Sintomi:** Nessun completamento automatico per moduli importati
+#### Problema: IntelliSense non mostra le funzioni della libreria
+**Sintomi:** Nessun completamento automatico per i moduli importati
 
 **Soluzione:**
-1. Assicurarsi che la libreria sia installata nell’ambiente corrente
-2. Ricaricare la finestra di VS Code
-3. Controllare che l’interprete Python sia corretto
-4. Installare type stubs se disponibili: `pip install types-<nome-libreria>`
+1. Assicurati che la libreria sia installata nell'ambiente corrente
+2. Ricarica la finestra di VS Code
+3. Verifica che l'interprete Python sia quello corretto
+4. Installa gli stub dei tipi, se disponibili: `pip install types-<library-name>`
 
-### Ambienti Virtuali Python
+### Ambienti virtuali Python
 
-#### Problema: Impossibile creare ambiente virtuale
+#### Problema: impossibile creare un ambiente virtuale
 **Errore:** `The virtual environment was not created successfully`
 
 **Soluzione:**
-1. **Installare modulo venv:**
+1. **Installa il modulo venv:**
    - Ubuntu/Debian: `sudo apt install python3-venv`
-   - macOS: Incluso con Python
-   - Windows: Reinstallare Python con tutti i componenti
-2. **Verificare installazione Python:** Accertarsi che Python sia installato correttamente
-3. **Usare percorso completo:** Provare `python3 -m venv .venv` con invocazione esplicita python3
+   - macOS: dovrebbe essere incluso con Python
+   - Windows: reinstalla Python con tutti i componenti
+2. **Controlla l'installazione di Python:** Verifica che Python sia installato correttamente
+3. **Usa il percorso completo:** Prova `python3 -m venv .venv` con una chiamata esplicita a python3
 
-#### Problema: Pacchetti installati nella posizione sbagliata
-**Sintomi:** Errore di import dopo installazione pacchetto
-
-**Soluzione:**
-1. **Verificare che venv sia attivato:** Il prompt dovrebbe mostrare `(.venv)`
-2. **Controllare posizione pip:** `which pip` dovrebbe puntare a `.venv/bin/pip`
-3. **Reinstallare in venv:** Attivare venv, quindi `pip install <pacchetto>`
-4. **Non usare sudo con pip** in ambiente virtuale
-
-#### Problema: Ambiente virtuale non portabile
-**Sintomi:** Venv non funziona dopo spostamento o su computer diverso
+#### Problema: i pacchetti vengono installati nella posizione sbagliata
+**Sintomi:** Errore di importazione dopo l'installazione del pacchetto
 
 **Soluzione:**
-1. **Non spostare venv:** Eliminare e ricreare nella nuova posizione
-2. **Usare requirements.txt:**
+1. **Verifica che venv sia attivato:** Il prompt dei comandi dovrebbe mostrare `(.venv)`
+2. **Controlla la posizione di pip:** `which pip` dovrebbe puntare a `.venv/bin/pip`
+3. **Reinstalla nell'ambiente venv:** Attiva venv, quindi `pip install <package>`
+4. **Non usare sudo con pip** nell'ambiente virtuale
+
+#### Problema: l'ambiente virtuale non è portabile
+**Sintomi:** Venv non funziona dopo lo spostamento o su un altro computer
+
+**Soluzione:**
+1. **Non spostare gli ambienti venv:** Elimina e ricrea l'ambiente nella nuova posizione
+2. **Usa requirements.txt:**
    ```bash
    pip freeze > requirements.txt
    pip install -r requirements.txt
    ```
-3. **Ricreare venv:**
+3. **Ricrea venv:**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate  # oppure activate.bat su Windows
+   source .venv/bin/activate  # or activate.bat on Windows
    pip install -r requirements.txt
    ```
 
 ### Dipendenze
 
-#### Problema: Installazione pacchetto fallisce
-**Errore:** Vari errori pip durante installazione
+#### Problema: l'installazione del pacchetto non riesce
+**Errore:** Diversi errori di pip durante l'installazione
 
 **Soluzione:**
-1. **Aggiornare pip:**
+1. **Aggiorna pip:**
    ```bash
    pip install --upgrade pip
    ```
-2. **Installare strumenti di compilazione:**
+2. **Installa gli strumenti di compilazione:**
    - Ubuntu/Debian: `sudo apt install build-essential python3-dev`
    - macOS: `xcode-select --install`
-   - Windows: Installare Visual Studio Build Tools
-3. **Controllare connessione internet**
-4. **Provare indice pacchetti diverso:** `pip install --index-url https://pypi.org/simple/ <pacchetto>`
-5. **Installare versione specifica:** `pip install <pacchetto>==<versione>`
+   - Windows: installa Visual Studio Build Tools
+3. **Controlla la connessione Internet**
+4. **Prova un indice di pacchetti diverso:** `pip install --index-url https://pypi.org/simple/ <package>`
+5. **Installa una versione specifica:** `pip install <package>==<version>`
 
-#### Problema: Conflitti di dipendenze
+#### Problema: conflitti tra dipendenze
 **Errore:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
 
 **Soluzione:**
-1. **Usare ambiente virtuale nuovo** per ogni progetto
-2. **Aggiornare pacchetti:** `pip install --upgrade <pacchetto>`
-3. **Controllare requisiti:** Usare `pip check` per trovare conflitti
-4. **Installare versioni compatibili:** Specificare intervalli di versioni in requirements.txt
+1. **Usa un ambiente virtuale pulito** per ogni progetto
+2. **Aggiorna i pacchetti:** `pip install --upgrade <package>`
+3. **Controlla i requisiti:** Usa `pip check` per individuare i conflitti
+4. **Installa versioni compatibili:** Specifica gli intervalli di versione in requirements.txt
 
 ---
 
-## Problemi di Prestazioni
+## Problemi di prestazioni
 
-### Problema: Codice lento
-**Sintomi:** Ritardi, timeout, comportamento non reattivo
+### Problema: il codice è lento
+**Sintomi:** Ritardi, timeout, mancata risposta
 
 **Soluzione:**
-1. **Ridurre frequenza lettura sensori:** Non leggere i sensori troppo spesso
-2. **Ottimizzare cicli:** Evitare busy-waiting, usare sleep() o ritardi
+1. **Riduci la frequenza di lettura dei sensori:** Non leggere i sensori troppo spesso
+2. **Ottimizza i cicli:** Evita l'attesa attiva, usa sleep() o altre attese
 3. **Problemi di memoria:**
-   - Chiudere applicazioni non necessarie
-   - Liberare spazio di archiviazione
-   - Monitorare con `top` o `htop` su Pi
-4. **Velocità scheda SD:** Usare scheda SD più veloce o SSD per Raspberry Pi
-5. **Ritardi di rete:** Usare operazioni async per chiamate di rete
+   - Chiudi le applicazioni non necessarie
+   - Libera spazio di archiviazione
+   - Monitora con `top` o `htop` su Pi
+4. **Velocità della scheda SD:** Usa una scheda SD più veloce o un SSD per Raspberry Pi
+5. **Ritardi di rete:** Usa operazioni asincrone per le chiamate di rete
 
-### Problema: Errori di memoria esaurita
+### Problema: errori di memoria esaurita
 **Errore:** `MemoryError` o blocco del sistema
 
 **Soluzione:**
 1. **Per Raspberry Pi:**
-   - Chiudere applicazioni non necessarie
-   - Aumentare spazio swap
-   - Usare OS più leggero (versione Lite)
-   - Aggiornare RAM (Pi 4 ha opzioni 2/4/8GB)
+   - Chiudi le applicazioni non necessarie
+   - Aumenta lo spazio di swap
+   - Usa un sistema operativo più leggero (versione Lite)
+   - Aumenta la RAM (Pi 4 è disponibile con 2,/4/4 o 8 GB di RAM)
 2. **Per Wio Terminal:**
-   - Ridurre dimensioni buffer
-   - Usare immagini più piccole
-   - Ottimizzare uso stringhe
-   - Controllare perdite di memoria (memoria non liberata)
+   - Riduci le dimensioni dei buffer
+   - Usa immagini più piccole
+   - Ottimizza l'uso delle stringhe
+   - Controlla la presenza di perdite di memoria (memoria non rilasciata)
 
-### Problema: Perdita o corruzione dati
-**Sintomi:** Messaggi mancanti, file corrotti
+### Problema: perdita o danneggiamento dei dati
+**Sintomi:** Messaggi mancanti, file danneggiati
 
 **Soluzione:**
-1. **Problemi con scheda SD:**
-   - Usare schede SD di qualità (evitare economiche/fake)
-   - Eseguire backup regolari
-   - Spegnere correttamente (non staccare alimentazione)
-2. **Overflow buffer:** Aumentare dimensioni buffer nel codice
-3. **Affidabilità rete:** Implementare logica di retry e gestione errori
-4. **Qualità del Servizio:** Usare QoS MQTT 1 o 2 per messaggi importanti
+1. **Problemi con la scheda SD:**
+   - Usa schede SD di qualità (evita quelle economiche/e contraffatte)
+   - Esegui backup regolari
+   - Spegnimento corretto (non scollegare l'alimentazione)
+2. **Overflow del buffer:** Aumenta le dimensioni dei buffer nel codice
+3. **Affidabilità della rete:** Implementa una logica di nuovi tentativi e la gestione degli errori
+4. **Qualità del servizio:** Usa MQTT QoS 1 o 2 per i messaggi importanti
 
 ---
 
-## Messaggi di Errore Comuni
+## Messaggi di errore comuni
 
 ### `ModuleNotFoundError: No module named 'X'`
 **Causa:** Pacchetto non installato o ambiente virtuale non attivato
@@ -631,122 +632,122 @@ Questa guida ti aiuta a risolvere problemi comuni quando lavori con il curriculu
 ```bash
 pip install X
 ```
-Assicurarsi prima che l’ambiente virtuale sia attivato.
+Assicurati che l'ambiente virtuale sia attivato per primo.
 
 ### `Permission denied` su Linux/macOS
-**Causa:** Necessarie autorizzazioni elevate o problema permessi file
+**Causa:** Sono necessari permessi elevati o si è verificato un problema di autorizzazioni sui file
 
 **Soluzione:**
-- Per operazioni di sistema: Usare `sudo`
-- Per pip: NON usare sudo con venv, attivare prima venv
-- Per porta seriale: Aggiungere utente al gruppo dialout: `sudo usermod -a -G dialout $USER`, poi logout/login
+- Per le operazioni di sistema: usa `sudo`
+- Per pip: NON usare sudo con venv, attiva prima venv
+- Per la porta seriale: aggiungi l'utente al gruppo dialout: `sudo usermod -a -G dialout $USER`, quindi esci/e accedi di nuovo
 
 ### `OSError: [Errno 98] Address already in use`
-**Causa:** Porta già utilizzata da un altro processo
+**Causa:** La porta è già in uso da un altro processo
 
 **Soluzione:**
-1. Trovare processo che usa porta: `lsof -i :<port>` o `netstat -ano | findstr :<port>`
-2. Terminare processo o usare porta diversa nel codice
+1. Individua il processo che usa la porta: `lsof -i :<port>` oppure `netstat -ano | findstr :<port>`
+2. Termina il processo o usa un'altra porta nel codice
 
 ### `SSL: CERTIFICATE_VERIFY_FAILED`
-**Causa:** Fallita la validazione del certificato SSL
+**Causa:** La convalida del certificato SSL non riesce
 
 **Soluzione:**
-1. Aggiornare certificati: `pip install --upgrade certifi`
-2. Controllare che l’ora di sistema sia corretta: `date`
-3. Solo per sviluppo (non produzione): Disabilitare verifica nel codice
+1. Aggiorna i certificati: `pip install --upgrade certifi`
+2. Controlla che l'ora di sistema sia corretta: `date`
+3. Solo per lo sviluppo (non per la produzione): disabilita la verifica nel codice
 
 ### `IndentationError: unexpected indent`
-**Causa:** Problemi di indentazione in Python (misto tab/spazi)
+**Causa:** Problemi di indentazione Python (misto di tabulazioni/e spazi)
 
 **Soluzione:**
-1. Usare indentazione coerente (4 spazi è lo standard Python)
-2. Configurare editor per usare spazi al posto di tab
-3. VS Code: Impostare `"editor.insertSpaces": true` e `"editor.tabSize": 4`
+1. Usa un'indentazione uniforme (Lo standard Python prevede 4 spazi)
+2. Configura l'editor per usare gli spazi invece delle tabulazioni
+3. VS Code: imposta `"editor.insertSpaces": true` e `"editor.tabSize": 4`
 
-### `UnicodeDecodeError` o `UnicodeEncodeError`
-**Causa:** Problemi di codifica caratteri
+### `UnicodeDecodeError` oppure `UnicodeEncodeError`
+**Causa:** Problemi di codifica dei caratteri
 
 **Soluzione:**
 ```python
-# Durante la lettura dei file
+# When reading files
 with open('file.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# Durante la scrittura dei file
+# When writing files
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
 
 ---
 
-## Richiedere Aiuto
+## Richiedere assistenza
 
-Se hai provato questi passaggi di risoluzione problemi e riscontri ancora problemi:
+Se hai seguito questi passaggi per la risoluzione dei problemi ma continui ad avere difficoltà:
 
-### 1. Controlla Risorse Esistenti
-- **Documentazione:** Consulta il [README](README.md) e le istruzioni delle lezioni
-- **Guide hardware:** Controlla [hardware.md](hardware.md) per informazioni specifiche sull’hardware
-- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) per componenti Grove
+### 1. Consulta le risorse disponibili
+- **Documentazione:** Consulta il [README](README.md) e le istruzioni della lezione
+- **Guide hardware:** Consulta [hardware.md](hardware.md) per informazioni specifiche sull'hardware
+- **Wiki di Seeed Studio:** [Wiki di Seeed Studio](https://wiki.seeedstudio.com/) per i componenti Grove
 
-### 2. Cerca Problemi Simili
-- **GitHub Issues:** Cerca tra le [issue esistenti](https://github.com/microsoft/IoT-For-Beginners/issues)
-- **Stack Overflow:** Cerca messaggi di errore
-- **Forum dispositivi:** Consulta forum Raspberry Pi o Arduino
+### 2. Cerca problemi simili
+- **Problemi su GitHub:** Cerca tra i [problemi esistenti](https://github.com/microsoft/IoT-For-Beginners/issues)
+- **Stack Overflow:** Cerca i messaggi di errore
+- **Forum dei dispositivi:** Consulta i forum di Raspberry Pi o Arduino
 
-### 3. Crea un Issue su GitHub
-Se non trovi una soluzione:
-1. Vai su [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
-2. Clicca "New Issue"
+### 3. Crea un problema su GitHub
+Se non riesci a trovare una soluzione:
+1. Vai a [Problemi su GitHub](https://github.com/microsoft/IoT-For-Beginners/issues)
+2. Fai clic su "New Issue"
 3. Fornisci:
-   - Chiara descrizione del problema
-   - Passi per riprodurre
-   - Messaggi di errore (testo completo)
-   - Versioni hardware/software
-   - Cosa hai già provato
-   - Screenshot se rilevanti
+   - Una descrizione chiara del problema
+   - I passaggi per riprodurlo
+   - I messaggi di errore (testo completo)
+   - Le versioni/hardware e software
+   - Le soluzioni già tentate
+   - Screenshot, se pertinenti
 
-### 4. Unisciti alla Comunità
-- **Discord:** [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
+### 4. Entra nella community
+- **Discord:** [Discord di Microsoft Foundry](https://discord.gg/nTYy5BXMWG)
 - **Microsoft Learn:** [Microsoft Learn IoT](https://docs.microsoft.com/learn/browse/?products=azure-iot)
 
-### 5. Fornisci Buoni Report di Bug
-Un buon report di bug include:
-- **Ambiente:** Sistema operativo, versione di Python, hardware utilizzato  
-- **Passi per riprodurre:** Passi esatti che causano il problema  
-- **Comportamento previsto:** Cosa dovrebbe succedere  
-- **Comportamento effettivo:** Cosa succede realmente  
-- **Messaggi di errore:** Testo completo dell'errore, non screenshot  
-- **Codice:** Esempio minimo di codice che riproduce il problema  
+### 5. Scrivi segnalazioni di bug efficaci
+Una buona segnalazione di bug include:
+- **Ambiente:** Sistema operativo, versione di Python, hardware utilizzato
+- **Passaggi per riprodurre il problema:** I passaggi esatti che causano il problema
+- **Comportamento previsto:** Cosa dovrebbe accadere
+- **Comportamento effettivo:** Cosa accade realmente
+- **Messaggi di errore:** Testo completo dell'errore, non screenshot
+- **Codice:** Esempio minimo di codice che riproduce il problema
 
 ---
 
 ## Consigli per la prevenzione
 
 ### Buone pratiche generali
-1. **Fare backup:** Backup regolari di schede SD/codice funzionanti  
-2. **Documentare le modifiche:** Annotare cosa funziona nei commenti  
-3. **Controllo versione:** Usare git per tracciare le modifiche al codice  
-4. **Testare incrementalmente:** Testare piccole modifiche prima di combinarle  
-5. **Leggere i messaggi di errore:** Spesso indicano esattamente cosa non va  
-6. **Aggiornare regolarmente:** Mantenere software/firmware aggiornati  
-7. **Usare componenti di qualità:** Evitare cavi/alimentatori economici  
-8. **Alimentazione stabile:** Usare alimentatore appropriato (soprattutto per Pi)  
+1. **Fai dei backup:** Backup regolari delle schede SD di lavoro/codice
+2. **Documenta le modifiche:** Annota nei commenti ciò che funziona
+3. **Controllo delle versioni:** Usa git per tenere traccia delle modifiche al codice
+4. **Testa gradualmente:** Prova le piccole modifiche prima di combinarle
+5. **Leggi i messaggi di errore:** Spesso indicano esattamente cosa non va
+6. **Aggiorna regolarmente:** Mantieni il software/e il firmware aggiornati
+7. **Usa componenti di qualità:** Evita i cavi economici/e gli alimentatori economici
+8. **Alimentazione stabile:** Usa un alimentatore adeguato (soprattutto per il Pi)
 
 ### Flusso di lavoro per lo sviluppo
-1. **Iniziare semplice:** Partire da codice di esempio che funziona  
-2. **Una modifica alla volta:** Più facile trovare cosa rompe  
-3. **Test frequenti:** Scoprire i problemi presto  
-4. **Mantenere ordine:** Organizzare file e codice in modo logico  
-5. **Commentare il codice:** Il te stesso futuro ti ringrazierà  
+1. **Inizia con semplicità:** Parti da un esempio di codice funzionante
+2. **Una modifica alla volta:** È più facile individuare cosa causa il problema
+3. **Fai test frequenti:** Individua i problemi tempestivamente
+4. **Mantieni tutto in ordine:** Organizza logicamente i file e il codice
+5. **Commenta il codice:** Il te del futuro ti ringrazierà
 
 ---
 
-*Questa guida alla risoluzione dei problemi è mantenuta dalla comunità. Se trovi una soluzione a un problema non elencato qui, considera di [contribuire](CONTRIBUTING.md) per aiutare gli altri!*
+*Questa guida alla risoluzione dei problemi è mantenuta dalla community. Se trovi una soluzione a un problema non elencato qui, considera di [contribuire](CONTRIBUTING.md) per aiutare gli altri!*
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per l’accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o inesattezze. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale umana. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

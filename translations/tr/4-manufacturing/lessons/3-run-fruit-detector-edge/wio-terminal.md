@@ -1,42 +1,42 @@
-# IoT Edge Tabanlı Görüntü Sınıflandırıcı Kullanarak Bir Görüntüyü Sınıflandırma - Wio Terminal
+# IoT Edge tabanlı görüntü sınıflandırıcı kullanarak bir görüntüyü sınıflandırma - Wio Terminal
 
-Bu dersin bu bölümünde, IoT Edge cihazında çalışan Görüntü Sınıflandırıcıyı kullanacaksınız.
+Dersin bu bölümünde, IoT Edge cihazında çalışan Görüntü Sınıflandırıcı'yı kullanacaksınız.
 
-## IoT Edge Sınıflandırıcıyı Kullanma
+## IoT Edge sınıflandırıcısını kullanma
 
-IoT cihazı, IoT Edge görüntü sınıflandırıcısını kullanacak şekilde yönlendirilebilir. Görüntü Sınıflandırıcının URL'si `http://<IP address or name>/image` şeklindedir. `<IP address or name>` kısmını, IoT Edge çalıştıran bilgisayarın IP adresi veya ana bilgisayar adıyla değiştirin.
+IoT cihazı, IoT Edge görüntü sınıflandırıcısını kullanacak şekilde yönlendirilebilir. Görüntü Sınıflandırıcı'nın URL'si `http://<IP address or name>/image`, `<IP address or name>` yerine IoT Edge çalıştıran bilgisayarın IP adresini veya ana bilgisayar adını kullanarak.
 
-### Görev - IoT Edge sınıflandırıcıyı kullanma
+### Görev - IoT Edge sınıflandırıcısını kullanma
 
-1. `fruit-quality-detector` uygulama projesini henüz açmadıysanız açın.
+1. Açın `fruit-quality-detector` uygulama projesini; henüz açık değilse.
 
-1. Görüntü sınıflandırıcı, HTTPS yerine HTTP kullanarak bir REST API olarak çalışır, bu nedenle çağrı yalnızca HTTP çağrılarıyla çalışan bir WiFi istemcisi kullanmalıdır. Bu, sertifikanın gerekli olmadığı anlamına gelir. `config.h` dosyasından `CERTIFICATE` kısmını silin.
+1. Görüntü sınıflandırıcı, HTTPS yerine HTTP kullanan bir REST API olarak çalışıyor. Bu nedenle, çağrı yalnızca HTTP çağrılarıyla çalışan bir WiFi istemcisi kullanmalıdır. Bu da sertifikanın gerekli olmadığı anlamına gelir. `CERTIFICATE` öğesini `config.h` dosyasından silin.
 
-1. `config.h` dosyasındaki tahmin URL'si yeni URL ile güncellenmelidir. Ayrıca, `PREDICTION_KEY` kısmını da silebilirsiniz çünkü bu gerekli değildir.
+1. Tahmin URL'si `config.h` dosyasında yeni URL ile güncellenmelidir. Ayrıca `PREDICTION_KEY` öğesini de silebilirsiniz; buna gerek yoktur.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    `<URL>` kısmını sınıflandırıcınızın URL'siyle değiştirin.
+    Şunu `<URL>` sınıflandırıcınızın URL'siyle değiştirin.
 
-1. `main.cpp` dosyasında, WiFi Client Secure için olan include direktifini standart HTTP sürümünü içe aktaracak şekilde değiştirin:
+1. Şu dosyada `main.cpp`WiFi Client Secure için kullanılan include yönergesini, standart HTTP sürümünü içe aktaracak şekilde değiştirin:
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. `WiFiClient` bildiriminin HTTP sürümüne dönüştürülmesini sağlayın:
+1. Şu değişkenin `WiFiClient` bildirimini HTTP sürümü olacak şekilde değiştirin:
 
     ```cpp
     WiFiClient client;
     ```
 
-1. WiFi istemcisinde sertifikayı ayarlayan satırı seçin. `connectWiFi` fonksiyonundan `client.setCACert(CERTIFICATE);` satırını kaldırın.
+1. WiFi istemcisinde sertifikayı ayarlayan satırı seçin. `client.setCACert(CERTIFICATE);` satırını `connectWiFi` işlevinden kaldırın.
 
-1. `classifyImage` fonksiyonunda, başlıkta tahmin anahtarını ayarlayan `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` satırını kaldırın.
+1. İşlevinde, `classifyImage` başlıkta tahmin anahtarını ayarlayan `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` satırını kaldırın.
 
-1. Kodunuzu yükleyin ve çalıştırın. Kamerayı bir meyveye doğrultun ve C düğmesine basın. Seri monitörde çıktıyı göreceksiniz:
+1. Kodunuzu yükleyip çalıştırın. Kamerayı bir meyveye doğrultun ve C düğmesine basın. Çıktıyı seri monitörde göreceksiniz:
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ IoT cihazı, IoT Edge görüntü sınıflandırıcısını kullanacak şekilde y
     unripe: 43.16%
     ```
 
-> 💁 Bu kodu [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) klasöründe bulabilirsiniz.
+> Bu kodu [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 Meyve kalite sınıflandırıcı programınız başarıyla çalıştı!
+😀 Meyve kalitesi sınıflandırıcı programınız başarıyla çalıştı!!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

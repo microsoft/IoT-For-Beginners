@@ -2,155 +2,155 @@
 
 ![Una panoramica illustrata di questa lezione](../../../../../translated_images/it/lesson-20.0211df9551a8abb3.webp)
 
-> Illustrazione di [Nitya Narasimhan](https://github.com/nitya). Clicca sull'immagine per una versione più grande.
+> Illustrazione di [Nitya Narasimhan](https://github.com/nitya). Fai clic sull'immagine per ingrandirla.
 
-## Quiz pre-lezione
+## Quiz prima della lezione
 
-[Quiz pre-lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Quiz prima della lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Introduzione
 
-Nella lezione precedente hai imparato i diversi utilizzi del rilevamento di oggetti nel settore retail. Hai anche appreso come addestrare un rilevatore di oggetti per identificare le scorte. In questa lezione imparerai come utilizzare il tuo rilevatore di oggetti da un dispositivo IoT per contare le scorte.
+Nella lezione precedente hai imparato i diversi usi del rilevamento degli oggetti nel commercio al dettaglio. Hai anche imparato ad addestrare un rilevatore di oggetti per identificare le scorte. In questa lezione imparerai a usare il rilevatore di oggetti dal tuo dispositivo IoT per contare le scorte.
 
 In questa lezione tratteremo:
 
-* [Conteggio delle scorte](../../../../../5-retail/lessons/2-check-stock-device)
-* [Chiamare il rilevatore di oggetti dal dispositivo IoT](../../../../../5-retail/lessons/2-check-stock-device)
-* [Riquadri di delimitazione](../../../../../5-retail/lessons/2-check-stock-device)
-* [Riaddestrare il modello](../../../../../5-retail/lessons/2-check-stock-device)
-* [Contare le scorte](../../../../../5-retail/lessons/2-check-stock-device)
+* [Conteggio delle scorte](#stock-counting)
+* [Chiamare il rilevatore di oggetti dal dispositivo IoT](#call-your-object-detector-from-your-iot-device)
+* [Riquadri di delimitazione](#bounding-boxes)
+* [Riaddestrare il modello](#retrain-the-model)
+* [Contare le scorte](#count-stock)
 
-> 🗑 Questa è l'ultima lezione di questo progetto, quindi, dopo aver completato questa lezione e l'assegnazione, non dimenticare di pulire i tuoi servizi cloud. Avrai bisogno dei servizi per completare l'assegnazione, quindi assicurati di completarla prima.
+> 🗑 Questa è l'ultima lezione di questo progetto: dopo averla completata e aver svolto l'attività, non dimenticare di eliminare i servizi cloud. Ti serviranno per completare l'attività, quindi assicurati di farlo prima.
 >
-> Consulta [la guida per pulire il tuo progetto](../../../clean-up.md) se necessario per istruzioni su come farlo.
+> Se necessario, consulta [la guida per ripulire il progetto](../../../clean-up.md) per sapere come procedere.
 
 ## Conteggio delle scorte
 
-I rilevatori di oggetti possono essere utilizzati per controllare le scorte, sia contando gli articoli che assicurandosi che siano al posto giusto. Dispositivi IoT con telecamere possono essere distribuiti in tutto il negozio per monitorare le scorte, iniziando dai punti caldi dove è importante rifornire rapidamente, come le aree in cui sono presenti pochi articoli di alto valore.
+I rilevatori di oggetti possono essere usati per controllare le scorte, contando i prodotti o verificando che si trovino nel posto previsto. I dispositivi IoT dotati di telecamere possono essere installati in tutto il negozio per monitorare le scorte, a partire dai punti critici in cui è importante rifornire i prodotti, ad esempio le aree in cui sono esposti pochi articoli di valore elevato.
 
-Ad esempio, se una telecamera è puntata su uno scaffale che può contenere 8 lattine di concentrato di pomodoro, e un rilevatore di oggetti ne rileva solo 7, significa che una è mancante e deve essere rifornita.
+Ad esempio, se una telecamera è puntata verso uno scaffale che può contenere 8 lattine di concentrato di pomodoro e un rilevatore di oggetti ne rileva solo 7, significa che ne manca una e che lo scaffale deve essere rifornito.
 
-![7 lattine di concentrato di pomodoro su uno scaffale, 4 sulla fila superiore, 3 sulla fila inferiore](../../../../../translated_images/it/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 lattine di concentrato di pomodoro su uno scaffale, 4 nella fila superiore e 3 sotto](../../../../../translated_images/it/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Nell'immagine sopra, un rilevatore di oggetti ha rilevato 7 lattine di concentrato di pomodoro su uno scaffale che può contenerne 8. Non solo il dispositivo IoT può inviare una notifica della necessità di rifornire, ma può anche indicare la posizione dell'articolo mancante, un dato importante se si utilizzano robot per rifornire gli scaffali.
+Nell'immagine qui sopra, un rilevatore di oggetti ha individuato 7 lattine di concentrato di pomodoro su uno scaffale che può contenerne 8. Il dispositivo IoT può inviare una notifica che segnala la necessità di rifornire lo scaffale e persino indicare la posizione dell'articolo mancante: un dato importante se si usano robot per rifornire gli scaffali.
 
-> 💁 A seconda del negozio e della popolarità dell'articolo, probabilmente non si procederà al rifornimento se manca solo una lattina. Dovresti costruire un algoritmo che determini quando rifornire in base ai tuoi prodotti, clienti e altri criteri.
+> 💁 A seconda del negozio e della popolarità dell'articolo, probabilmente non si procederebbe al rifornimento se mancasse una sola lattina. Dovresti creare un algoritmo che stabilisca quando rifornire in base ai tuoi prodotti, ai clienti e ad altri criteri.
 
-✅ In quali altri scenari potresti combinare il rilevamento di oggetti e i robot?
+✅ In quali altri scenari potresti combinare il rilevamento degli oggetti e i robot?
 
-A volte sugli scaffali possono esserci articoli sbagliati. Questo potrebbe essere un errore umano durante il rifornimento, o clienti che cambiano idea su un acquisto e rimettono un articolo nel primo spazio disponibile. Quando si tratta di articoli non deperibili come cibi in scatola, è solo un fastidio. Se si tratta di articoli deperibili come prodotti surgelati o refrigerati, ciò può significare che il prodotto non può più essere venduto, poiché potrebbe essere impossibile determinare per quanto tempo l'articolo è stato fuori dal congelatore.
+A volte sugli scaffali possono trovarsi prodotti sbagliati. Può trattarsi di un errore umano durante il rifornimento oppure di clienti che cambiano idea su un acquisto e rimettono un articolo nel primo spazio libero. Se si tratta di un prodotto non deperibile, come una conserva, è solo un inconveniente. Se invece è un prodotto deperibile, come un alimento surgelato o refrigerato, potrebbe non essere più vendibile, perché potrebbe essere impossibile sapere per quanto tempo è rimasto fuori dal congelatore.
 
-Il rilevamento di oggetti può essere utilizzato per rilevare articoli inaspettati, avvisando nuovamente un umano o un robot per restituire l'articolo non appena viene rilevato.
+Il rilevamento degli oggetti può essere usato per individuare gli articoli fuori posto e avvisare una persona o un robot, che potrà rimetterli al loro posto non appena vengono rilevati.
 
-![Una lattina di mais baby fuori posto accanto al concentrato di pomodoro](../../../../../translated_images/it/stock-rogue-corn.be1f3ada8c457854.webp)
+![Una lattina di mais baby fuori posto sullo scaffale del concentrato di pomodoro](../../../../../translated_images/it/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Nell'immagine sopra, una lattina di mais baby è stata messa sullo scaffale accanto al concentrato di pomodoro. Il rilevatore di oggetti ha rilevato questo, permettendo al dispositivo IoT di notificare a un umano o a un robot di restituire la lattina alla sua posizione corretta.
+Nell'immagine qui sopra, una lattina di mais baby è stata messa sullo scaffale accanto al concentrato di pomodoro. Il rilevatore di oggetti l'ha individuata, permettendo al dispositivo IoT di avvisare una persona o un robot affinché riporti la lattina nella posizione corretta.
 
 ## Chiamare il rilevatore di oggetti dal dispositivo IoT
 
-Il rilevatore di oggetti che hai addestrato nella lezione precedente può essere chiamato dal tuo dispositivo IoT.
+È possibile chiamare dal dispositivo IoT il rilevatore di oggetti addestrato nella lezione precedente.
 
-### Attività - pubblicare un'iterazione del rilevatore di oggetti
+### Attività: pubblicare un'iterazione del rilevatore di oggetti
 
 Le iterazioni vengono pubblicate dal portale Custom Vision.
 
-1. Avvia il portale Custom Vision su [CustomVision.ai](https://customvision.ai) ed effettua l'accesso se non lo hai già aperto. Quindi apri il tuo progetto `stock-detector`.
+1. Apri il portale Custom Vision all'indirizzo [CustomVision.ai](https://customvision.ai) e accedi se non l'hai già fatto. Poi apri il tuo `stock-detector` progetto.
 
-1. Seleziona la scheda **Performance** dalle opzioni in alto.
+1. Seleziona la scheda **Prestazioni** tra le opzioni in alto
 
-1. Seleziona l'ultima iterazione dall'elenco *Iterations* sul lato.
+1. Seleziona l'iterazione più recente dall'elenco *Iterazioni* sul lato
 
-1. Seleziona il pulsante **Publish** per l'iterazione.
+1. Seleziona il pulsante **Pubblica** dell'iterazione
 
-    ![Il pulsante di pubblicazione](../../../../../translated_images/it/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Il pulsante Pubblica](../../../../../translated_images/it/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. Nella finestra di dialogo *Publish Model*, imposta la risorsa *Prediction resource* sulla risorsa `stock-detector-prediction` che hai creato nella lezione precedente. Lascia il nome come `Iteration2` e seleziona il pulsante **Publish**.
+1. Nella finestra di dialogo *Pubblica modello* , imposta la *risorsa di previsione* sulla `stock-detector-prediction` risorsa che hai creato nella lezione precedente. Lascia invariato il nome `Iteration2`e seleziona il pulsante **Pubblica** .
 
-1. Una volta pubblicato, seleziona il pulsante **Prediction URL**. Questo mostrerà i dettagli dell'API di predizione, e avrai bisogno di questi per chiamare il modello dal tuo dispositivo IoT. La sezione inferiore è etichettata *If you have an image file*, ed è questa la sezione che ti interessa. Prendi una copia dell'URL mostrato, che sarà qualcosa come:
+1. Dopo la pubblicazione, seleziona il pulsante **URL di previsione** . Verranno mostrati i dettagli dell'API di previsione, che ti serviranno per chiamare il modello dal dispositivo IoT. La sezione in basso è denominata *Se hai un file immagine*, ed è questa l'opzione che ti serve. Copia l'URL visualizzato, che sarà simile a:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Dove `<location>` sarà la posizione che hai usato quando hai creato la tua risorsa Custom Vision, e `<id>` sarà un lungo ID composto da lettere e numeri.
+    dove `<location>` sarà la località che hai usato quando hai creato la risorsa Custom Vision e `<id>` sarà un ID lungo composto da lettere e numeri.
 
-    Prendi anche una copia del valore *Prediction-Key*. Questa è una chiave sicura che devi passare quando chiami il modello. Solo le applicazioni che passano questa chiave sono autorizzate a utilizzare il modello, tutte le altre applicazioni vengono rifiutate.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![La finestra di dialogo dell'API di predizione che mostra l'URL e la chiave](../../../../../translated_images/it/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/it/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Quando viene pubblicata una nuova iterazione, avrà un nome diverso. Come pensi che potresti cambiare l'iterazione che un dispositivo IoT sta utilizzando?
+✅ Quando viene pubblicata una nuova iterazione, questa ha un nome diverso. Come pensi di poter cambiare l'iterazione usata da un dispositivo IoT?
 
-### Attività - chiamare il rilevatore di oggetti dal dispositivo IoT
+### Attività: chiamare il rilevatore di oggetti dal dispositivo IoT
 
-Segui la guida pertinente qui sotto per utilizzare il rilevatore di oggetti dal tuo dispositivo IoT:
+Segui la guida pertinente qui sotto per usare il rilevatore di oggetti dal tuo dispositivo IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-object-detector.md)
 * [Computer a scheda singola - Raspberry Pi/Dispositivo virtuale](single-board-computer-object-detector.md)
 
 ## Riquadri di delimitazione
 
-Quando utilizzi il rilevatore di oggetti, non solo ottieni gli oggetti rilevati con i loro tag e probabilità, ma ottieni anche i riquadri di delimitazione degli oggetti. Questi definiscono dove il rilevatore di oggetti ha rilevato l'oggetto con la probabilità data.
+Quando usi il rilevatore di oggetti, ottieni non solo gli oggetti rilevati con le relative etichette e probabilità, ma anche i riquadri di delimitazione degli oggetti. Questi definiscono la posizione in cui il rilevatore ha individuato l'oggetto con la probabilità specificata.
 
-> 💁 Un riquadro di delimitazione è un riquadro che definisce l'area che contiene l'oggetto rilevato, un riquadro che definisce il confine per l'oggetto.
+> 💁 Un riquadro di delimitazione è un riquadro che definisce l'area contenente l'oggetto rilevato, ovvero i confini dell'oggetto.
 
-I risultati di una predizione nella scheda **Predictions** in Custom Vision hanno i riquadri di delimitazione disegnati sull'immagine inviata per la predizione.
+I risultati di una previsione nella scheda **Previsioni** di Custom Vision mostrano i riquadri di delimitazione disegnati sull'immagine inviata per la previsione.
 
-![4 lattine di concentrato di pomodoro su uno scaffale con predizioni per i 4 rilevamenti di 35.8%, 33.5%, 25.7% e 16.6%](../../../../../translated_images/it/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 lattine di concentrato di pomodoro su uno scaffale, con le previsioni per i 4 rilevamenti: 35,8%, 33,5%, 25,7% e 16,6%](../../../../../translated_images/it/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Nell'immagine sopra, sono state rilevate 4 lattine di concentrato di pomodoro. Nei risultati, un quadrato rosso è sovrapposto per ogni oggetto rilevato nell'immagine, indicando il riquadro di delimitazione per l'immagine.
+Nell'immagine qui sopra sono state rilevate 4 lattine di concentrato di pomodoro. Nei risultati, su ogni oggetto rilevato nell'immagine è sovrapposto un quadrato rosso, che indica il riquadro di delimitazione dell'oggetto.
 
-✅ Apri le predizioni in Custom Vision e controlla i riquadri di delimitazione.
+✅ Apri le previsioni in Custom Vision e osserva i riquadri di delimitazione.
 
-I riquadri di delimitazione sono definiti con 4 valori - top, left, height e width. Questi valori sono su una scala da 0 a 1, rappresentando le posizioni come percentuale della dimensione dell'immagine. L'origine (la posizione 0,0) è l'angolo in alto a sinistra dell'immagine, quindi il valore top è la distanza dall'alto, e il fondo del riquadro di delimitazione è il top più l'altezza.
+I riquadri di delimitazione sono definiti da 4 valori: alto, sinistra, altezza e larghezza. Questi valori sono compresi tra 0 e 1 e rappresentano le posizioni come percentuale delle dimensioni dell'immagine. L'origine (la posizione 0,0) si trova nell'angolo superiore sinistro dell'immagine; quindi il valore superiore è la distanza dal bordo superiore e il bordo inferiore del riquadro di delimitazione si trova alla distanza data dalla somma del valore superiore e dell'altezza.
 
-![Un riquadro di delimitazione attorno a una lattina di concentrato di pomodoro](../../../../../translated_images/it/bounding-box.1420a7ea0d3d15f7.webp)
+![Un riquadro di delimitazione intorno a una lattina di concentrato di pomodoro](../../../../../translated_images/it/bounding-box.1420a7ea0d3d15f7.webp)
 
-L'immagine sopra è larga 600 pixel e alta 800 pixel. Il riquadro di delimitazione inizia a 320 pixel dall'alto, dando una coordinata top di 0.4 (800 x 0.4 = 320). Da sinistra, il riquadro di delimitazione inizia a 240 pixel, dando una coordinata left di 0.4 (600 x 0.4 = 240). L'altezza del riquadro di delimitazione è di 240 pixel, dando un valore height di 0.3 (800 x 0.3 = 240). La larghezza del riquadro di delimitazione è di 120 pixel, dando un valore width di 0.2 (600 x 0.2 = 120).
+L'immagine qui sopra è larga 600 pixel e alta 800 pixel. Il riquadro di delimitazione inizia a 320 pixel dal bordo superiore, quindi la coordinata superiore è 0,4 (800 x 0,4 = 320). Dal bordo sinistro, il riquadro inizia a 240 pixel, quindi la coordinata sinistra è 0,4 (600 x 0,4 = 240). L'altezza del riquadro di delimitazione è di 240 pixel, quindi il valore dell'altezza è 0,3 (800 x 0,3 = 240). La larghezza del riquadro di delimitazione è di 120 pixel, quindi il valore della larghezza è 0,2 (600 x 0,2 = 120).
 
 | Coordinata | Valore |
 | ---------- | ----: |
-| Top        | 0.4   |
-| Left       | 0.4   |
-| Height     | 0.3   |
-| Width      | 0.2   |
+| Alto        | 0.4   |
+| Sinistra       | 0.4   |
+| Altezza     | 0.3   |
+| Larghezza      | 0.2   |
 
-Utilizzare valori percentuali da 0 a 1 significa che, indipendentemente dalla dimensione a cui l'immagine viene scalata, il riquadro di delimitazione inizia al 40% della larghezza e altezza, ed è il 30% dell'altezza e il 20% della larghezza.
+L'uso di valori percentuali compresi tra 0 e 1 significa che, indipendentemente dalle dimensioni a cui viene ridimensionata l'immagine, il riquadro di delimitazione inizia a 0,4 della larghezza e dell'altezza e misura 0,3 dell'altezza e 0,2 della larghezza.
 
-Puoi utilizzare i riquadri di delimitazione combinati con le probabilità per valutare quanto sia accurato un rilevamento. Ad esempio, un rilevatore di oggetti può rilevare più oggetti che si sovrappongono, ad esempio rilevando una lattina dentro un'altra. Il tuo codice potrebbe esaminare i riquadri di delimitazione, capire che ciò è impossibile e ignorare qualsiasi oggetto che abbia una sovrapposizione significativa con altri oggetti.
+Puoi combinare i riquadri di delimitazione con le probabilità per valutare l'accuratezza di un rilevamento. Ad esempio, un rilevatore di oggetti può individuare più oggetti sovrapposti, per esempio una lattina all'interno di un'altra. Il tuo codice può esaminare i riquadri di delimitazione, riconoscere che ciò è impossibile e ignorare gli oggetti che si sovrappongono in modo significativo ad altri oggetti.
 
-![Due riquadri di delimitazione che si sovrappongono a una lattina di concentrato di pomodoro](../../../../../translated_images/it/overlap-object-detection.d431e03cae75072a.webp)
+![Due riquadri di delimitazione sovrapposti su una lattina di concentrato di pomodoro](../../../../../translated_images/it/overlap-object-detection.d431e03cae75072a.webp)
 
-Nell'esempio sopra, un riquadro di delimitazione indica una lattina di concentrato di pomodoro con una probabilità del 78.3%. Un secondo riquadro di delimitazione è leggermente più piccolo ed è all'interno del primo riquadro con una probabilità del 64.3%. Il tuo codice può controllare i riquadri di delimitazione, vedere che si sovrappongono completamente e ignorare la probabilità più bassa poiché non è possibile che una lattina sia dentro un'altra.
+Nell'esempio qui sopra, un riquadro di delimitazione indica una lattina di concentrato di pomodoro prevista con una probabilità del 78,3%. Un secondo riquadro di delimitazione è leggermente più piccolo e si trova all'interno del primo, con una probabilità del 64,3%. Il codice può controllare i riquadri di delimitazione, rilevare che si sovrappongono completamente e ignorare quello con la probabilità più bassa, perché è impossibile che una lattina si trovi dentro un'altra.
 
-✅ Riesci a pensare a una situazione in cui è valido rilevare un oggetto dentro un altro?
+✅ Ti viene in mente una situazione in cui è corretto rilevare un oggetto all'interno di un altro?
 
 ## Riaddestrare il modello
 
-Come con il classificatore di immagini, puoi riaddestrare il tuo modello utilizzando i dati catturati dal tuo dispositivo IoT. Utilizzare questi dati reali garantirà che il tuo modello funzioni bene quando viene utilizzato dal tuo dispositivo IoT.
+Come per il classificatore di immagini, puoi riaddestrare il modello usando i dati acquisiti dal dispositivo IoT. L'uso di questi dati del mondo reale assicurerà che il modello funzioni bene quando viene utilizzato dal dispositivo IoT.
 
-A differenza del classificatore di immagini, non puoi semplicemente etichettare un'immagine. Invece, devi esaminare ogni riquadro di delimitazione rilevato dal modello. Se il riquadro è attorno all'oggetto sbagliato, deve essere eliminato; se è nella posizione sbagliata, deve essere regolato.
+A differenza del classificatore di immagini, non puoi limitarti ad assegnare un'etichetta all'immagine. Devi invece controllare ogni riquadro di delimitazione rilevato dal modello. Se il riquadro circonda l'oggetto sbagliato, va eliminato; se si trova nella posizione sbagliata, va corretto.
 
-### Attività - riaddestrare il modello
+### Attività: riaddestrare il modello
 
-1. Assicurati di aver catturato una gamma di immagini utilizzando il tuo dispositivo IoT.
+1. Assicurati di aver acquisito una serie di immagini usando il dispositivo IoT.
 
-1. Dalla scheda **Predictions**, seleziona un'immagine. Vedrai riquadri rossi che indicano i riquadri di delimitazione degli oggetti rilevati.
+1. Nella scheda **Previsioni** , seleziona un'immagine. Vedrai dei riquadri rossi che indicano i riquadri di delimitazione degli oggetti rilevati.
 
-1. Esamina ogni riquadro di delimitazione. Selezionalo e vedrai un pop-up che mostra il tag. Usa i manici sugli angoli del riquadro per regolare la dimensione se necessario. Se il tag è sbagliato, rimuovilo con il pulsante **X** e aggiungi il tag corretto. Se il riquadro di delimitazione non contiene un oggetto, eliminalo con il pulsante del cestino.
+1. Esamina ogni riquadro di delimitazione. Selezionalo per visualizzare un pop-up con l'etichetta. Se necessario, usa le maniglie agli angoli del riquadro per regolarne le dimensioni. Se l'etichetta è errata, rimuovila con il pulsante **X** e aggiungi l'etichetta corretta. Se il riquadro di delimitazione non contiene un oggetto, eliminalo con il pulsante del cestino.
 
-1. Chiudi l'editor quando hai finito e l'immagine passerà dalla scheda **Predictions** alla scheda **Training Images**. Ripeti il processo per tutte le predizioni.
+1. Al termine, chiudi l'editor e l'immagine passerà dalla scheda **Previsioni** alla scheda **Immagini di training** . Ripeti la procedura per tutte le previsioni.
 
-1. Usa il pulsante **Train** per riaddestrare il tuo modello. Una volta addestrato, pubblica l'iterazione e aggiorna il tuo dispositivo IoT per utilizzare l'URL della nuova iterazione.
+1. Usa il pulsante **Addestra** per riaddestrare il modello. Una volta completato l'addestramento, pubblica l'iterazione e aggiorna il dispositivo IoT affinché usi l'URL della nuova iterazione.
 
-1. Ridistribuisci il tuo codice e testa il tuo dispositivo IoT.
+1. Distribuisci di nuovo il codice e testa il dispositivo IoT.
 
 ## Contare le scorte
 
-Utilizzando una combinazione del numero di oggetti rilevati e dei riquadri di delimitazione, puoi contare le scorte su uno scaffale.
+Combinando il numero di oggetti rilevati con i riquadri di delimitazione, puoi contare le scorte su uno scaffale.
 
-### Attività - contare le scorte
+### Attività: contare le scorte
 
-Segui la guida pertinente qui sotto per contare le scorte utilizzando i risultati del rilevatore di oggetti dal tuo dispositivo IoT:
+Segui la guida pertinente qui sotto per contare le scorte usando i risultati del rilevatore di oggetti sul tuo dispositivo IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-count-stock.md)
 * [Computer a scheda singola - Raspberry Pi/Dispositivo virtuale](single-board-computer-count-stock.md)
@@ -159,22 +159,26 @@ Segui la guida pertinente qui sotto per contare le scorte utilizzando i risultat
 
 ## 🚀 Sfida
 
-Riesci a rilevare scorte errate? Addestra il tuo modello su più oggetti, quindi aggiorna la tua app per avvisarti se vengono rilevate scorte sbagliate.
+Riesci a rilevare i prodotti sbagliati? Addestra il modello su più oggetti, poi aggiorna l'app affinché ti avvisi se viene rilevato un prodotto sbagliato.
 
-Magari porta questo concetto oltre e rileva scorte affiancate sullo stesso scaffale, verificando se qualcosa è stato messo nel posto sbagliato definendo limiti sui riquadri di delimitazione.
+Puoi anche spingerti oltre e rilevare i prodotti affiancati sullo stesso scaffale, individuando se qualcosa è stato messo nel posto sbagliato impostando dei limiti sui riquadri di delimitazione.
 
-## Quiz post-lezione
+## Quiz dopo la lezione
 
-[Quiz post-lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Quiz dopo la lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Revisione e studio autonomo
+## Ripasso e studio autonomo
 
-* Scopri di più su come progettare un sistema di rilevamento delle scorte end-to-end dalla guida [Out of stock detection at the edge pattern guide on Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Scopri altri modi per costruire soluzioni retail end-to-end combinando una gamma di servizi IoT e cloud guardando questo [Behind the scenes of a retail solution - Hands On! video su YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Scopri di più su come progettare un sistema end-to-end per il rilevamento delle scorte nella [guida al pattern per il rilevamento dei prodotti esauriti all'edge su Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Scopri altri modi per creare soluzioni end-to-end per il commercio al dettaglio, combinando vari servizi IoT e cloud, guardando questo video [Dietro le quinte di una soluzione per il commercio al dettaglio - Hands On! su YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
-## Assegnazione
+## Compito
 
-[Usa il tuo rilevatore di oggetti al limite](assignment.md)
+[Usa il rilevatore di oggetti all'edge](assignment.md)
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

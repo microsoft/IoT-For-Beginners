@@ -1,197 +1,200 @@
-# Stok Dedektörü Eğitimi
+# Bir stok algılayıcı eğitin
 
-![Bu dersin genel bir sketchnote görünümü](../../../../../translated_images/tr/lesson-19.cf6973cecadf080c.webp)
+![Bu dersin görsel notlarla özeti](../../../../../translated_images/tr/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için resme tıklayın.
+> Görsel notlar [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu video, Azure Custom Vision hizmeti ile Nesne Tespiti hakkında genel bir bakış sunar. Bu ders kapsamında bu hizmet ele alınacaktır.
+Bu video, bu derste ele alınacak bir hizmet olan Azure Custom Vision hizmetiyle nesne algılamaya genel bir bakış sunuyor.
 
-[![Custom Vision 2 - Nesne Tespiti Kolaylaştırıldı | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 - Nesne Algılamayı Kolayca Öğrenin | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Videoyu izlemek için yukarıdaki resme tıklayın
+> 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi testi
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Ders öncesi testi](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Giriş
 
-Önceki projede, bir görüntü sınıflandırıcı eğitmek için yapay zeka kullandınız - bir model, bir görüntünün olgun meyve veya olgunlaşmamış meyve gibi bir şey içerip içermediğini söyleyebilir. Görüntülerle kullanılabilecek başka bir yapay zeka modeli türü ise nesne tespitidir. Bu modeller, bir görüntüyü etiketlerle sınıflandırmaz, bunun yerine nesneleri tanımak için eğitilir ve yalnızca görüntünün mevcut olduğunu değil, görüntüde nerede olduğunu da tespit edebilir. Bu, görüntülerdeki nesneleri saymanıza olanak tanır.
+Önceki projede, yapay zekâyı kullanarak bir görüntü sınıflandırıcısı eğittiniz. Bu model, bir görüntünün olgun ya da olgunlaşmamış meyve gibi bir şey içerip içermediğini söyleyebilir. Görüntülerle kullanılabilecek başka bir yapay zekâ modeli türü de nesne algılamadır. Bu modeller bir görüntüyü etiketlere göre sınıflandırmaz; bunun yerine nesneleri tanıyacak şekilde eğitilir ve görüntülerdeki nesneleri bulabilir. Yalnızca nesnenin görüntüde bulunduğunu algılamakla kalmaz, görüntünün neresinde olduğunu da algılar. Böylece görüntülerdeki nesneleri sayabilirsiniz.
 
-Bu derste nesne tespiti hakkında bilgi edineceksiniz, bunun perakende sektöründe nasıl kullanılabileceğini öğreneceksiniz ve bulutta bir nesne dedektörü eğitmeyi öğreneceksiniz.
+Bu derste, nesne algılamayı ve perakendede nasıl kullanılabileceğini öğreneceksiniz. Ayrıca bulutta bir nesne algılayıcısının nasıl eğitileceğini de öğreneceksiniz.
 
-Bu derste ele alınacak konular:
+Bu derste şunları ele alacağız:
 
-* [Nesne tespiti](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Perakende sektöründe nesne tespiti kullanımı](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Bir nesne dedektörü eğitmek](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Nesne dedektörünüzü test etmek](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Nesne dedektörünüzü yeniden eğitmek](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Nesne algılama](#object-detection)
+* [Perakendede nesne algılamayı kullanma](#use-object-detection-in-retail)
+* [Bir nesne algılayıcısı eğitme](#train-an-object-detector)
+* [Nesne algılayıcınızı test etme](#test-your-object-detector)
+* [Nesne algılayıcınızı yeniden eğitme](#retrain-your-object-detector)
 
-## Nesne Tespiti
+## Nesne algılama
 
-Nesne tespiti, yapay zeka kullanarak görüntülerdeki nesneleri tespit etmeyi içerir. Son projede eğittiğiniz görüntü sınıflandırıcıdan farklı olarak, nesne tespiti bir görüntüye bir bütün olarak en iyi etiketi tahmin etmekle ilgili değildir, bir veya daha fazla nesneyi bir görüntüde bulmakla ilgilidir.
+Nesne algılama, yapay zekâ kullanarak görüntülerdeki nesneleri algılamayı içerir. Son projede eğittiğiniz görüntü sınıflandırıcısının aksine, nesne algılama bir görüntünün tümü için en iyi etiketi tahmin etmekle değil, görüntüdeki bir veya daha fazla nesneyi bulmakla ilgilidir.
 
-### Nesne Tespiti ve Görüntü Sınıflandırma Arasındaki Fark
+### Nesne algılama ve görüntü sınıflandırma
 
-Görüntü sınıflandırma, bir görüntüyü bir bütün olarak sınıflandırmakla ilgilidir - tüm görüntünün her etikete ne kadar uyduğuna dair olasılıkları belirler. Modeli eğitmek için kullanılan her etiket için olasılıkları geri alırsınız.
+Görüntü sınıflandırma, bir görüntünün tümünü sınıflandırmakla ilgilidir: Görüntünün tamamının her etiketle eşleşme olasılığı nedir? Modeli eğitmek için kullanılan her etiket için bir olasılık değeri alırsınız.
 
-![Kaju fıstığı ve domates salçasının görüntü sınıflandırması](../../../../../translated_images/tr/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Kaju fıstığı ve domates salçası görüntülerinin sınıflandırılması](../../../../../translated_images/tr/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Yukarıdaki örnekte, iki görüntü, kaju fıstığı kutuları veya domates salçası kutularını sınıflandırmak için eğitilmiş bir model kullanılarak sınıflandırılmıştır. İlk görüntü bir kaju fıstığı kutusudur ve görüntü sınıflandırıcıdan iki sonuç alır:
+Yukarıdaki örnekte iki görüntü, kaju fıstığı kaplarını veya domates salçası kutularını sınıflandırmak üzere eğitilmiş bir model kullanılarak sınıflandırılıyor. İlk görüntü bir kap kaju fıstığıdır ve görüntü sınıflandırıcısından iki sonuç alır:
 
-| Etiket         | Olasılık    |
+| Etiket            | Olasılık |
 | -------------- | ----------: |
-| `kaju fıstığı` | %98.4       |
-| `domates salçası` | %1.6       |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-İkinci görüntü bir domates salçası kutusudur ve sonuçlar şunlardır:
+İkinci görüntü bir domates salçası kutusunu gösteriyor ve sonuçlar şöyle:
 
-| Etiket         | Olasılık    |
+| Etiket            | Olasılık |
 | -------------- | ----------: |
-| `kaju fıstığı` | %0.7        |
-| `domates salçası` | %99.3      |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Bu değerleri, görüntüde ne olduğunu tahmin etmek için bir eşik yüzdesi ile kullanabilirsiniz. Ancak bir görüntüde birden fazla domates salçası kutusu veya hem kaju fıstığı hem de domates salçası varsa ne olur? Sonuçlar muhtemelen istediğiniz şeyi vermez. İşte burada nesne tespiti devreye girer.
+Görüntüde ne olduğunu tahmin etmek için bu değerleri bir eşik yüzdesiyle kullanabilirsiniz. Ancak görüntüde birden fazla domates salçası kutusu ya da hem kaju fıstığı hem de domates salçası varsa ne olur? Sonuçlar muhtemelen istediğiniz bilgiyi vermez. İşte nesne algılamanın devreye girdiği nokta budur.
 
-Nesne tespiti, bir modeli nesneleri tanımak için eğitmeyi içerir. Görüntüleri nesne içeren görüntüler olarak verip her görüntünün bir etiket veya başka bir şey olduğunu söylemek yerine, görüntünün belirli bir nesneyi içeren bölümünü vurgular ve etiketlersiniz. Bir görüntüde tek bir nesneyi veya birden fazla nesneyi etiketleyebilirsiniz. Bu şekilde model, nesnenin kendisinin nasıl göründüğünü öğrenir, sadece nesneyi içeren görüntülerin nasıl göründüğünü değil.
+Nesne algılama, nesneleri tanımak üzere bir model eğitmeyi içerir. Nesneyi içeren görüntüleri verip her görüntünün şu ya da bu etiket olduğunu söylemek yerine, belirli nesneyi içeren görüntü bölümünü vurgular ve bu bölüme etiket verirsiniz. Bir görüntüdeki tek bir nesneyi veya birden fazla nesneyi etiketleyebilirsiniz. Böylece model, yalnızca nesneyi içeren görüntülerin nasıl göründüğünü değil, nesnenin kendisinin nasıl göründüğünü öğrenir.
 
-Sonrasında tahmin yapmak için kullandığınızda, etiketler ve yüzdeler listesi yerine, algılanan nesnelerin bir listesini, sınırlayıcı kutularını ve sınırlayıcı kutunun atanan etikete uyma olasılığını geri alırsınız.
+Görüntülerde tahmin yapmak için modeli kullandığınızda, etiket ve yüzdelerden oluşan bir liste yerine, algılanan nesnelerin listesini; sınırlayıcı kutularını ve nesnenin atanan etiketle eşleşme olasılığını alırsınız.
 
-> 🎓 *Sınırlayıcı kutular*, bir nesnenin etrafındaki kutulardır.
+> 🎓 *Sınırlayıcı kutular* bir nesnenin çevresindeki kutulardır.
 
-![Kaju fıstığı ve domates salçasının nesne tespiti](../../../../../translated_images/tr/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Kaju fıstığı ve domates salçası için nesne algılama](../../../../../translated_images/tr/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Yukarıdaki görüntüde hem bir kaju fıstığı kutusu hem de üç domates salçası kutusu bulunmaktadır. Nesne dedektörü, kaju fıstığını tespit etmiş ve kaju fıstığını içeren sınırlayıcı kutuyu ve sınırlayıcı kutunun nesneyi içerme olasılığını, bu durumda %97.6 olarak geri döndürmüştür. Nesne dedektörü ayrıca üç domates salçası kutusunu tespit etmiş ve her biri için ayrı sınırlayıcı kutular sağlamıştır. Her biri, sınırlayıcı kutunun bir domates salçası kutusunu içerme olasılığına sahiptir.
+Yukarıdaki görüntüde hem bir kap kaju fıstığı hem de üç kutu domates salçası bulunuyor. Nesne algılayıcısı kaju fıstığını algıladı ve sınırlayıcı kutunun nesneyi içerme olasılığını yüzde olarak veren sınırlayıcı kutuyu döndürdü; bu durumda olasılık %97,6. Nesne algılayıcısı ayrıca üç kutu domates salçası algıladı ve algılanan her kutu için bir tane olmak üzere üç ayrı sınırlayıcı kutu sağladı. Her kutu için, sınırlayıcı kutunun bir domates salçası kutusu içerme olasılığı yüzde olarak verilir.
 
-✅ Görüntü tabanlı yapay zeka modelleri için kullanmak isteyebileceğiniz farklı senaryoları düşünün. Hangileri sınıflandırma gerektirir ve hangileri nesne tespiti gerektirir?
+✅ Görüntü tabanlı yapay zekâ modellerini kullanmak isteyebileceğiniz farklı senaryolar düşünün. Hangileri sınıflandırma, hangileri nesne algılama gerektirir?
 
-### Nesne Tespiti Nasıl Çalışır?
+### Nesne algılama nasıl çalışır?
 
-Nesne tespiti, karmaşık ML modelleri kullanır. Bu modeller, görüntüyü birden fazla hücreye bölerek çalışır, ardından sınırlayıcı kutunun merkezi, modeli eğitmek için kullanılan görüntülerden birine uyan bir görüntünün merkezi olup olmadığını kontrol eder. Bunu, görüntünün farklı bölümlerinde eşleşmeler aramak için bir görüntü sınıflandırıcı çalıştırmak gibi düşünebilirsiniz.
+Nesne algılama, karmaşık makine öğrenmesi modelleri kullanır. Bu modeller görüntüyü birden çok hücreye böler, ardından sınırlayıcı kutunun merkezinin, modeli eğitmek için kullanılan görüntülerden biriyle eşleşen bir görüntünün merkezi olup olmadığını kontrol eder. Bunu, eşleşme aramak için görüntünün farklı bölümlerinde bir görüntü sınıflandırıcısı çalıştırmaya benzetebilirsiniz.
 
-> 💁 Bu, oldukça basitleştirilmiş bir açıklamadır. Nesne tespiti için birçok teknik vardır ve bunlar hakkında daha fazla bilgiyi [Wikipedia'daki Nesne Tespiti sayfasında](https://wikipedia.org/wiki/Object_detection) okuyabilirsiniz.
+> 💁 Bu, büyük ölçüde basitleştirilmiş bir açıklamadır. Nesne algılama için pek çok teknik vardır ve bunlar hakkında daha fazla bilgiye şu adresten ulaşabilirsiniz: [Wikipedia'daki Nesne algılama sayfası](https://wikipedia.org/wiki/Object_detection).
 
-Nesne tespiti yapabilen bir dizi farklı model vardır. Özellikle ünlü bir model olan [YOLO (You Only Look Once)](https://pjreddie.com/darknet/yolo/), inanılmaz derecede hızlıdır ve insanlar, köpekler, şişeler ve arabalar gibi 20 farklı nesne sınıfını tespit edebilir.
+Nesne algılama yapabilen birçok farklı model vardır. Özellikle ünlü modellerden biri [YOLO (You Only Look Once)](https://pjreddie.com/darknet/yolo/)modelidir. Son derece hızlıdır ve insan, köpek, şişe ve araba gibi 20 farklı nesne sınıfını algılayabilir.
 
-✅ YOLO modeli hakkında [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/) adresinden bilgi edinin.
+✅ YOLO modeli hakkında şu adreste bilgi edinin: [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Nesne tespiti modelleri, transfer öğrenimi kullanılarak özel nesneleri tespit etmek için yeniden eğitilebilir.
+Nesne algılama modelleri, özel nesneleri algılamak üzere aktarım öğrenmesi kullanılarak yeniden eğitilebilir.
 
-## Perakende Sektöründe Nesne Tespiti Kullanımı
+## Perakendede nesne algılamayı kullanma
 
-Nesne tespiti, perakende sektöründe birçok kullanım alanına sahiptir. Bazıları şunlardır:
+Nesne algılamanın perakendede birçok kullanım alanı vardır. Bunlardan bazıları:
 
-* **Stok kontrolü ve sayımı** - raflardaki stokun azaldığını tanıma. Stok çok düşükse, personel veya robotlara yeniden stoklama bildirimleri gönderilebilir.
-* **Maske tespiti** - halk sağlığı olayları sırasında maske politikası olan mağazalarda, nesne tespiti maskeli ve maskesiz insanları tanıyabilir.
-* **Otomatik faturalandırma** - otomatik mağazalarda raflardan alınan ürünleri tespit ederek müşterilere uygun şekilde faturalandırma.
-* **Tehlike tespiti** - zemindeki kırık nesneleri veya dökülmüş sıvıları tanıyarak temizlik ekiplerini uyarma.
+* **Stok kontrolü ve sayımı** - Raflardaki stok azaldığında bunu algılama. Stok çok azsa rafları yeniden doldurmaları için çalışanlara veya robotlara bildirim gönderilebilir.
+* **maske algılama** - Halk sağlığıyla ilgili olaylar sırasında maske zorunluluğu olan mağazalarda nesne algılama, maske takan ve takmayan kişileri tanıyabilir.
+* **Otomatik ücretlendirme** - Otomatik mağazalarda raflardan alınan ürünleri algılama ve müşterilerden uygun ücreti alma.
+* **Tehlike algılama** - Yerdeki kırık ürünleri veya dökülen sıvıları algılayıp temizlik ekiplerini uyarma.
 
-✅ Araştırma yapın: Perakende sektöründe nesne tespiti için başka hangi kullanım alanları olabilir?
+✅ Araştırma yapın: Nesne algılamanın perakendede başka hangi kullanım alanları vardır?
 
-## Bir Nesne Dedektörü Eğitmek
+## Bir nesne algılayıcısı eğitin
 
-Custom Vision kullanarak bir nesne dedektörü eğitebilirsiniz, tıpkı bir görüntü sınıflandırıcıyı eğittiğiniz gibi.
+Bir nesne algılayıcısını, görüntü sınıflandırıcısını eğittiğinize benzer şekilde Custom Vision kullanarak eğitebilirsiniz.
 
-### Görev - Bir Nesne Dedektörü Oluşturun
+### Görev - bir nesne algılayıcısı oluşturun
 
-1. Bu proje için `stock-detector` adlı bir Kaynak Grubu oluşturun.
+1. Bu proje için `stock-detector`
 
-1. `stock-detector` kaynak grubunda ücretsiz bir Custom Vision eğitim kaynağı ve ücretsiz bir Custom Vision tahmin kaynağı oluşturun. Bunlara `stock-detector-training` ve `stock-detector-prediction` adını verin.
+1. adlı bir Kaynak Grubu oluşturun. Ücretsiz bir Custom Vision eğitim kaynağı ve ücretsiz bir Custom Vision tahmin kaynağı oluşturun `stock-detector` kaynak grubunda. Bunlara şu adları verin: `stock-detector-training` ve `stock-detector-prediction`.
 
-    > 💁 Sadece bir ücretsiz eğitim ve tahmin kaynağına sahip olabilirsiniz, bu yüzden önceki derslerden projenizi temizlediğinizden emin olun.
+    > 💁 Yalnızca bir ücretsiz eğitim ve tahmin kaynağınız olabilir; bu nedenle önceki derslerdeki projenizi temizlediğinizden emin olun.
 
-    > ⚠️ [Proje 4, Ders 1'deki eğitim ve tahmin kaynakları oluşturma talimatlarına](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource) gerekirse başvurabilirsiniz.
+    > ⚠️ Gerekirse [4. proje, 1. dersteki eğitim ve tahmin kaynaklarını oluşturma talimatlarına başvurabilirsiniz](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. [CustomVision.ai](https://customvision.ai) adresindeki Custom Vision portalını açın ve Azure hesabınızda kullandığınız Microsoft hesabıyla oturum açın.
+1. Custom Vision portalını şu adresten açın: [CustomVision.ai](https://customvision.ai)ve Azure hesabınız için kullandığınız Microsoft hesabıyla oturum açın.
 
-1. Microsoft belgelerindeki [Bir nesne dedektörü oluşturma hızlı başlangıç bölümündeki Yeni bir Proje Oluşturma](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) talimatlarını takip ederek yeni bir Custom Vision projesi oluşturun. Kullanıcı arayüzü değişebilir ve bu belgeler her zaman en güncel referanstır.
+1. Microsoft Docs'taki nesne algılayıcısı oluşturma hızlı başlangıç kılavuzunun [Yeni proje oluşturma bölümündeki adımları izleyin](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) ve yeni bir Custom Vision projesi oluşturun. Kullanıcı arayüzü değişebilir; bu belgeler her zaman en güncel başvuru kaynağıdır.
 
-    Projenize `stock-detector` adını verin.
+    Projenize şu adı verin: `stock-detector`.
 
-    Projenizi oluştururken, daha önce oluşturduğunuz `stock-detector-training` kaynağını kullandığınızdan emin olun. *Nesne Tespiti* proje türünü ve *Raflardaki Ürünler* alanını seçin.
+    Projenizi oluştururken şu kaynağı kullandığınızdan emin olun: `stock-detector-training` daha önce oluşturduğunuz kaynağı. Şu ayarları kullanın: *Nesne Algılama* proje türü ve *Raflardaki Ürünler* etki alanı.
 
-    ![Custom Vision projesi ayarları](../../../../../translated_images/tr/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![fruit-quality-detector adı, açıklaması olmayan, fruit-quality-detector-training kaynağını kullanan; proje türü sınıflandırma, sınıflandırma türü çok sınıflı ve etki alanı gıda olarak ayarlanmış özel görsel projesi ayarları](../../../../../translated_images/tr/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Raflardaki ürünler alanı, mağaza raflarındaki stokları tespit etmek için özel olarak tasarlanmıştır. Microsoft belgelerindeki [Bir alan seçme dokümantasyonu](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection) bölümünde farklı alanlar hakkında daha fazla bilgi edinin.
+    ✅ Raflardaki ürünler etki alanı, özellikle mağaza raflarındaki stokları algılamak üzere tasarlanmıştır. Farklı etki alanları hakkında daha fazla bilgi için [Microsoft Docs'taki Etki alanı seçme belgelerine bakın](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Nesne dedektörünüz için Custom Vision kullanıcı arayüzünü keşfetmek için biraz zaman ayırın.
+✅ Nesne algılayıcınız için Custom Vision kullanıcı arayüzünü keşfetmeye biraz zaman ayırın.
 
-### Görev - Nesne Dedektörünüzü Eğitin
+### Görev - nesne algılayıcınızı eğitin
 
-Modelinizi eğitmek için tespit etmek istediğiniz nesneleri içeren bir dizi görüntüye ihtiyacınız olacak.
+Modelinizi eğitmek için algılamak istediğiniz nesneleri içeren bir görüntü kümesine ihtiyacınız olacak.
 
-1. Tespit edilecek nesneyi içeren görüntüler toplayın. Her nesneyi tespit etmek için en az 15 görüntüye ihtiyacınız olacak, farklı açılardan ve farklı ışık koşullarında çekilmiş, ancak ne kadar çok olursa o kadar iyi. Bu nesne dedektörü *Raflardaki Ürünler* alanını kullanır, bu yüzden nesneleri bir mağaza rafındaymış gibi düzenlemeye çalışın. Ayrıca modeli test etmek için birkaç görüntüye ihtiyacınız olacak. Birden fazla nesneyi tespit ediyorsanız, tüm nesneleri içeren bazı test görüntülerine ihtiyacınız olacak.
+1. Algılamak istediğiniz nesneyi içeren görüntüler toplayın. Algılanacak her nesne için farklı açılardan ve farklı ışık koşullarında çekilmiş en az 15 görüntüye ihtiyacınız olacak; ne kadar çok olursa o kadar iyi. Bu nesne algılayıcısı *Raflardaki ürünler* etki alanını kullanır; bu nedenle nesneleri bir mağaza rafındaymış gibi düzenlemeye çalışın. Modeli test etmek için de birkaç görüntüye ihtiyacınız olacak. Birden fazla nesne algılıyorsanız, tüm nesneleri içeren bazı test görüntüleri de kullanmak isteyebilirsiniz.
 
-    > 💁 Farklı nesneleri içeren görüntüler, görüntüdeki tüm nesneler için 15 görüntü minimumuna katkıda bulunur.
+    > 💁 Birden fazla farklı nesne içeren görüntüler, görüntüdeki tüm nesneler için geçerli olan 15 görüntülük asgari sayıya dâhildir.
 
-    Görüntüleriniz png veya jpeg formatında olmalı, 6MB'den küçük olmalıdır. Örneğin bir iPhone ile oluşturulmuşlarsa, yüksek çözünürlüklü HEIC görüntüler olabilir, bu yüzden dönüştürülmeleri ve muhtemelen küçültülmeleri gerekebilir. Ne kadar çok görüntü olursa o kadar iyi ve olgun ve olgunlaşmamış nesneler için benzer sayıda görüntüye sahip olmalısınız.
+    Görüntüleriniz png veya jpeg biçiminde ve 6 MB'tan küçük olmalıdır. Örneğin, bunları bir iPhone ile çekerseniz yüksek çözünürlüklü HEIC görüntüleri olabilir; bu durumda dönüştürmeniz ve muhtemelen boyutlarını küçültmeniz gerekir. Ne kadar çok görüntü olursa o kadar iyi; olgun ve olgunlaşmamış örneklerin sayısı da birbirine yakın olmalıdır.
 
-    Model, raflardaki ürünler için tasarlanmıştır, bu yüzden nesnelerin fotoğraflarını raflarda çekmeye çalışın.
+    Model raflardaki ürünler için tasarlanmıştır; bu nedenle nesnelerin fotoğraflarını raflarda çekmeye çalışın.
 
-    Kaju fıstığı ve domates salçası içeren bazı örnek görüntüleri [images](../../../../../5-retail/lessons/1-train-stock-detector/images) klasöründe bulabilirsiniz.
+    Kullanabileceğiniz bazı örnek görüntüleri şu klasörde bulabilirsiniz: [images](../../../../../5-retail/lessons/1-train-stock-detector/images) kaju fıstığı ve domates salçası görüntülerinin bulunduğu klasör.
 
-1. Microsoft belgelerindeki [Bir nesne dedektörü oluşturma hızlı başlangıç bölümündeki Görüntüleri Yükleme ve Etiketleme](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) talimatlarını takip ederek eğitim görüntülerinizi yükleyin. Tespit etmek istediğiniz nesne türlerine bağlı olarak ilgili etiketler oluşturun.
+1. Microsoft Docs'taki nesne algılayıcısı oluşturma hızlı başlangıç kılavuzunun [Görüntüleri karşıya yükleme ve etiketleme bölümündeki adımları izleyin](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) eğitim görüntülerinizi karşıya yüklemek için. Algılamak istediğiniz nesne türlerine göre uygun etiketler oluşturun.
 
-    ![Olgun ve olgunlaşmamış muz resimlerinin yükleme diyalogları](../../../../../translated_images/tr/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Olgun ve olgunlaşmamış muz fotoğraflarının yüklenmesini gösteren karşıya yükleme iletişim kutuları](../../../../../translated_images/tr/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Nesneler için sınırlayıcı kutular çizerken, kutuları nesnenin etrafında sıkı tutun. Tüm görüntüleri çevrelemek biraz zaman alabilir, ancak araç, sınırlayıcı kutuların ne olduğunu düşündüğünü tespit eder, bu da işlemi hızlandırır.
+    Nesneler için sınırlayıcı kutular çizerken kutuları nesnenin çevresine sıkıca oturtun. Tüm görüntülerin ana hatlarını çıkarmak biraz zaman alabilir; ancak araç, sınırlayıcı kutuların nerede olduğunu düşündüğünü algılayarak bu işlemi hızlandırır.
 
-    ![Domates salçasını etiketleme](../../../../../translated_images/tr/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Domates salçası etiketleme](../../../../../translated_images/tr/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Her nesne için 15'ten fazla görüntünüz varsa, önce 15 görüntüyle eğitip ardından **Önerilen Etiketler** özelliğini kullanabilirsiniz. Bu, eğitilmiş modeli kullanarak etiketlenmemiş görüntülerdeki nesneleri tespit eder. Algılanan nesneleri onaylayabilir veya reddedip sınırlayıcı kutuları yeniden çizebilirsiniz. Bu, *çok* zaman kazandırabilir.
+    > 💁 Her nesne için 15'ten fazla görüntünüz varsa, önce 15 görüntüyle eğitip ardından **Önerilen etiketler** özelliğini kullanabilirsiniz. Bu özellik, eğitilmiş modeli kullanarak etiketlenmemiş görüntüdeki nesneleri algılar. Ardından algılanan nesneleri onaylayabilir veya reddedip sınırlayıcı kutuları yeniden çizebilirsiniz. Bu, çok *fazla* zaman kazandırabilir.
 
-1. Microsoft belgelerindeki [Bir nesne dedektörü oluşturma hızlı başlangıç bölümündeki Dedektörü Eğitme](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) talimatlarını takip ederek etiketlenmiş görüntülerinizde nesne dedektörünü eğitin.
+1. Microsoft Docs'taki nesne algılayıcısı oluşturma hızlı başlangıç kılavuzunun [Algılayıcıyı eğitme bölümündeki adımları izleyin](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) etiketlediğiniz görüntülerle nesne algılayıcısını eğitmek için.
 
-    Size bir eğitim türü seçeneği sunulacaktır. **Hızlı Eğitim** seçeneğini seçin.
+    Bir eğitim türü seçmeniz istenecek. Şunu seçin: **Hızlı Eğitim**.
 
-Nesne dedektörü eğitilecektir. Eğitimin tamamlanması birkaç dakika sürecektir.
+Ardından nesne algılayıcısı eğitilecektir. Eğitimin tamamlanması birkaç dakika sürecektir.
 
-## Nesne Dedektörünüzü Test Edin
+## Nesne algılayıcınızı test edin
 
-Nesne dedektörünüz eğitildikten sonra, yeni görüntüler vererek nesneleri tespit edip edemediğini test edebilirsiniz.
+Nesne algılayıcınız eğitildikten sonra, nesneleri algılaması için yeni görüntüler vererek test edebilirsiniz.
 
-### Görev - Nesne Dedektörünüzü Test Edin
+### Görev - nesne algılayıcınızı test edin
 
-1. **Hızlı Test** düğmesini kullanarak test görüntülerinizi yükleyin ve nesnelerin tespit edilip edilmediğini doğrulayın. Daha önce oluşturduğunuz test görüntülerini kullanın, eğitim için kullandığınız görüntüleri değil.
+1. Şu düğmeyi kullanın: **Hızlı Test** test görüntülerini yüklemek ve nesnelerin algılandığını doğrulamak için. Eğitim için kullandığınız görüntüleri değil, daha önce oluşturduğunuz test görüntülerini kullanın.
 
-    ![3 domates salçası kutusu %38, %35.5 ve %34.6 olasılıklarla tespit edildi](../../../../../translated_images/tr/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![%38, %35,5 ve %34,6 olasılıkla algılanan 3 kutu domates salçası](../../../../../translated_images/tr/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
 1. Erişiminiz olan tüm test görüntülerini deneyin ve olasılıkları gözlemleyin.
 
-## Nesne Dedektörünüzü Yeniden Eğitin
+## Nesne algılayıcınızı yeniden eğitin
 
-Nesne dedektörünüzü test ettiğinizde, beklediğiniz sonuçları vermeyebilir, tıpkı önceki projedeki görüntü sınıflandırıcılar gibi. Nesne dedektörünüzü yanlış sonuçlar verdiği görüntülerle yeniden eğiterek geliştirebilirsiniz.
+Nesne algılayıcınızı test ettiğinizde, önceki projedeki görüntü sınıflandırıcılarında olduğu gibi beklediğiniz sonuçları alamayabilirsiniz. Hatalı sonuç verdiği görüntülerle yeniden eğiterek nesne algılayıcınızı iyileştirebilirsiniz.
 
-Hızlı test seçeneğini kullanarak her tahmin yaptığınızda, görüntü ve sonuçlar saklanır. Bu görüntüleri modelinizi yeniden eğitmek için kullanabilirsiniz.
+Hızlı test seçeneğiyle her tahmin yaptığınızda, görüntü ve sonuçlar kaydedilir. Modelinizi yeniden eğitmek için bu görüntüleri kullanabilirsiniz.
 
-1. **Tahminler** sekmesini kullanarak test için kullandığınız görüntüleri bulun.
+1. Şu sekmeyi kullanın: **Tahminler** test için kullandığınız görüntüleri bulmak üzere
 
-1. Doğru tespitleri onaylayın, yanlış olanları silin ve eksik nesneleri ekleyin.
+1. Doğru algılamaları onaylayın, yanlış olanları silin ve eksik nesneleri ekleyin.
 
-1. Modeli yeniden eğitin ve yeniden test edin.
+1. Modeli yeniden eğitin ve tekrar test edin.
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Domates salçası ve doğranmış domates gibi benzer görünümlü ürünlerle nesne dedektörünü kullansaydınız ne olurdu?
+Nesne algılayıcısını, aynı markanın domates salçası ve doğranmış domates kutuları gibi birbirine benzeyen ürünlerle kullanırsanız ne olur?
 
-Benzer görünümlü ürünleriniz varsa, nesne dedektörünüze bunların görüntülerini ekleyerek test edin.
+Birbirine benzeyen ürünleriniz varsa, bunların görüntülerini nesne algılayıcınıza ekleyip deneyin.
 
-## Ders Sonrası Test
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Ders sonrası testi
+
+[Ders sonrası testi](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
 ## Gözden Geçirme ve Kendi Kendine Çalışma
 
-* Nesne algılayıcınızı eğittiğinizde, oluşturulan modeli değerlendiren *Precision*, *Recall* ve *mAP* değerlerini görmüş olmalısınız. Bu değerlerin ne olduğunu öğrenmek için [Microsoft dokümanlarındaki Nesne algılayıcıyı değerlendirme bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector) okuyun.
-* Nesne algılama hakkında daha fazla bilgi edinmek için [Wikipedia'daki Nesne algılama sayfasını](https://wikipedia.org/wiki/Object_detection) okuyun.
+* Nesne algılayıcınızı eğitirken şu değerleri görmüş olmalısınız: *Kesinlik*, *Duyarlılık*, ve *mAP* oluşturulan modeli değerlendiren değerlerdir. Bu değerlerin ne olduğunu şu kaynağı kullanarak öğrenin: [Microsoft Docs'taki nesne algılayıcısı oluşturma hızlı başlangıç kılavuzunun Algılayıcıyı değerlendirme bölümü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Nesne algılama hakkında daha fazla bilgi için [Wikipedia'daki Nesne algılama sayfasını okuyun](https://wikipedia.org/wiki/Object_detection)
 
 ## Ödev
 
-[Alanları karşılaştır](assignment.md)
+[Etki alanlarını karşılaştırın](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

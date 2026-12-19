@@ -1,21 +1,23 @@
-# Sınıflandırıcınızı birden fazla meyve ve sebze için eğitin
+# Sınıflandırıcınızı birden çok meyve ve sebze için eğitin
 
-## Talimatlar
+## Yönergeler
 
-Bu derste, olgun ve olgunlaşmamış meyveleri ayırt edebilen bir görüntü sınıflandırıcıyı yalnızca bir tür meyve kullanarak eğittiniz. Bir sınıflandırıcı, birden fazla meyveyi tanıyacak şekilde eğitilebilir, ancak başarı oranı meyve türüne ve olgun ile olgunlaşmamış arasındaki farklara bağlı olarak değişir.
+Bu derste, yalnızca tek bir meyve türünü kullanarak olgun ve olgunlaşmamış meyveleri ayırt edebilen bir görüntü sınıflandırıcısı eğittiniz. Bir sınıflandırıcı, meyve türüne ve olgun ile olgunlaşmamış meyveler arasındaki farklara bağlı olarak değişen başarı oranlarıyla birden çok meyve türünü tanıyacak şekilde eğitilebilir.
 
-Örneğin, olgunlaştığında renk değiştiren meyveler için görüntü sınıflandırıcılar, genellikle gri tonlamalı görüntülerle çalıştıkları için tam renkli bir sensöre göre daha az etkili olabilir.
+Örneğin, olgunlaşırken renk değiştiren meyvelerde görüntü sınıflandırıcıları bir renk sensöründen daha az etkili olabilir; çünkü genellikle tam renkli görüntüler yerine gri tonlamalı görüntülerle çalışırlar.
 
-Sınıflandırıcınızı diğer meyvelerle eğitin ve ne kadar iyi çalıştığını görün, özellikle meyveler birbirine benziyorsa. Örneğin, elmalar ve domatesler.
+Ne kadar iyi çalıştığını görmek için sınıflandırıcınızı başka meyvelerle, özellikle birbirine benzeyen meyvelerle eğitin. Örneğin elma ve domatesle.
 
-## Değerlendirme Ölçütleri
+## Değerlendirme ölçütleri
 
-| Kriter | Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor |
-| ------ | ----------------- | ------- | -------------------- |
-| Sınıflandırıcıyı birden fazla meyve için eğitmek | Sınıflandırıcıyı birden fazla meyve için eğitebildi | Sınıflandırıcıyı bir ek meyve için eğitebildi | Sınıflandırıcıyı daha fazla meyve için eğitemedi |
-| Sınıflandırıcının ne kadar iyi çalıştığını belirlemek | Sınıflandırıcının farklı meyvelerle ne kadar iyi çalıştığını doğru bir şekilde yorumlayabildi | Ne kadar iyi çalıştığını gözlemleyip öneriler sunabildi | Sınıflandırıcının ne kadar iyi çalıştığını yorumlayamadı |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+| Sınıflandırıcıyı birden çok meyve için eğitme | Sınıflandırıcıyı birden çok meyve için eğitebildi | Sınıflandırıcıyı bir ek meyve türü için eğitebildi | Sınıflandırıcıyı daha fazla meyve için eğitemedi |
+| Sınıflandırıcının ne kadar iyi çalıştığını belirleme | Sınıflandırıcının farklı meyvelerle ne kadar iyi çalıştığı hakkında doğru yorum yapabildi | Nasıl çalıştığını gözlemleyebildi ve ne kadar iyi çalıştığına ilişkin öneriler sunabildi | Sınıflandırıcının ne kadar iyi çalıştığı hakkında yorum yapamadı |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

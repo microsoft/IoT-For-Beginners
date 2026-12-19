@@ -1,18 +1,18 @@
-# GPS Verilerini Okuma - Wio Terminal
+# GPS Verilerini Oku - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inize bir GPS sensörü ekleyecek ve ondan değerler okuyacaksınız.
+Dersin bu bölümünde Wio Terminal'inize bir GPS sensörü ekleyecek ve sensörden değerleri okuyacaksınız.
 
 ## Donanım
 
-Wio Terminal için bir GPS sensörü gereklidir.
+Wio Terminal için bir GPS sensörü gerekir.
 
-Kullanacağınız sensör [Grove GPS Air530 sensörü](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Bu sensör, hızlı ve doğru bir konum belirleme için birden fazla GPS sistemine bağlanabilir. Sensör, iki parçadan oluşur - sensörün temel elektronik bileşenleri ve uydulardan radyo dalgalarını almak için ince bir kabloyla bağlanan harici anten.
+Kullanacağınız sensör [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Bu sensör, hızlı ve doğru konum belirleme için birden fazla GPS sistemine bağlanabilir. Sensör 2 parçadan oluşur: sensörün temel elektroniği ve uydulardan gelen radyo dalgalarını almak için ince bir kabloyla bağlanan harici bir anten.
 
-Bu bir UART sensörüdür, dolayısıyla GPS verilerini UART üzerinden gönderir.
+Bu bir UART sensörüdür, yani GPS verilerini UART üzerinden gönderir.
 
-### GPS Sensörünü Bağlama
+### GPS sensörünü bağlayın
 
-Grove GPS sensörü, Wio Terminal'e bağlanabilir.
+Grove GPS sensörü Wio Terminal'e bağlanabilir.
 
 #### Görev - GPS sensörünü bağlayın
 
@@ -20,41 +20,41 @@ GPS sensörünü bağlayın.
 
 ![Bir Grove GPS sensörü](../../../../../translated_images/tr/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Grove kablosunun bir ucunu GPS sensöründeki sokete takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Grove kablosunun bir ucunu GPS sensöründeki sokete takın. Yalnızca tek yönde takılabilir.
 
-1. Wio Terminal'i bilgisayarınızdan veya başka bir güç kaynağından ayırarak, Grove kablosunun diğer ucunu ekranı size dönük şekilde Wio Terminal'in sol tarafındaki Grove soketine bağlayın. Bu soket, güç düğmesine en yakın olan sokettir.
+1. Wio Terminal bilgisayarınıza veya başka bir güç kaynağına bağlı değilken, Grove kablosunun diğer ucunu ekrana baktığınızda Wio Terminal'in sol tarafında kalan Grove soketine takın. Bu soket, güç düğmesine en yakın olanıdır.
 
-    ![Grove GPS sensörü sol sokete bağlı](../../../../../translated_images/tr/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Sol taraftaki sokete bağlanmış Grove GPS sensörü](../../../../../translated_images/tr/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. GPS sensörünü, bağlı antenin gökyüzüne görünürlüğü olacak şekilde konumlandırın - ideal olarak açık bir pencere yanında veya dışarıda. Antenin önünde hiçbir engel olmaması, daha net bir sinyal almayı kolaylaştırır.
+1. GPS sensörünü, bağlı anten gökyüzünü görecek şekilde konumlandırın; mümkünse açık bir pencerenin yanında veya dışarıda olsun. Antenin önünde engel yoksa daha net sinyal almak daha kolaydır.
 
 1. Artık Wio Terminal'i bilgisayarınıza bağlayabilirsiniz.
 
-1. GPS sensöründe 2 LED bulunur - veri iletildiğinde yanıp sönen mavi bir LED ve uydulardan veri alındığında her saniye yanıp sönen yeşil bir LED. Wio Terminal'i açtığınızda mavi LED'in yanıp söndüğünden emin olun. Birkaç dakika sonra yeşil LED yanıp sönecektir - eğer yanıp sönmezse, anteni yeniden konumlandırmanız gerekebilir.
+1. GPS sensöründe 2 LED vardır: veri iletildiğinde yanıp sönen mavi bir LED ve uydulardan veri alınırken her saniye yanıp sönen yeşil bir LED. Wio Terminal'i açtığınızda mavi LED'in yanıp söndüğünden emin olun. Birkaç dakika sonra yeşil LED yanıp sönecektir; yanıp sönmezse antenin yerini değiştirmeniz gerekebilir.
 
-## GPS Sensörünü Programlama
+## GPS sensörünü programlayın
 
-Wio Terminal artık bağlı GPS sensörünü kullanacak şekilde programlanabilir.
+Artık Wio Terminal, bağlı GPS sensörünü kullanacak şekilde programlanabilir.
 
 ### Görev - GPS sensörünü programlayın
 
 Cihazı programlayın.
 
-1. PlatformIO kullanarak yeni bir Wio Terminal projesi oluşturun. Bu projeye `gps-sensor` adını verin. `setup` fonksiyonunda seri portu yapılandırmak için kod ekleyin.
+1. PlatformIO kullanarak yepyeni bir Wio Terminal projesi oluşturun. Projeye adını verin `gps-sensor`. `setup` işlevine seri bağlantı noktasını yapılandıracak kodu ekleyin.
 
-1. `main.cpp` dosyasının en üstüne aşağıdaki include direktifini ekleyin. Bu, UART için sol Grove portunu yapılandırmak üzere işlevler içeren bir başlık dosyasını dahil eder:
+1. Aşağıdaki include yönergesini `main.cpp` dosyasının en üstüne ekleyin. Bu yönerge, sol taraftaki Grove bağlantı noktasını UART için yapılandırmaya yönelik işlevleri içeren bir başlık dosyasını ekler.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Bunun altına, UART portuna bir seri port bağlantısı tanımlamak için aşağıdaki kod satırını ekleyin:
+1. Bunun altına, UART bağlantı noktasına seri bağlantı tanımlamak için aşağıdaki kod satırını ekleyin:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Bazı dahili sinyal işleyicilerini bu seri porta yönlendirmek için kod eklemeniz gerekiyor. `Serial3` tanımının altına aşağıdaki kodu ekleyin:
+1. Bazı dahili sinyal işleyicilerini bu seri bağlantı noktasına yönlendirmek için kod eklemeniz gerekir. Aşağıdaki kodu `Serial3` bildiriminden sonra ekleyin:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Cihazı programlayın.
     }
     ```
 
-1. `setup` fonksiyonunda, `Serial` port yapılandırmasının altına, UART seri portunu yapılandırmak için aşağıdaki kodu ekleyin:
+1. işlevinde, `setup` bağlantı noktasının yapılandırıldığı yerin altında, UART seri bağlantı noktasını aşağıdaki kodla yapılandırın: `Serial` port
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Cihazı programlayın.
     delay(1000);
     ```
 
-1. `setup` fonksiyonundaki bu kodun altına, Grove pinini seri porta bağlamak için aşağıdaki kodu ekleyin:
+1. işlevindeki bu kodun altına, Grove pinini seri bağlantı noktasına bağlamak için aşağıdaki kodu ekleyin: `setup` Grove pinini seri bağlantı noktasına bağlamak için aşağıdaki kodu ekleyin:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. `loop` fonksiyonundan önce, GPS verilerini seri monitöre göndermek için aşağıdaki işlevi ekleyin:
+1. Aşağıdaki işlevden önce, GPS verilerini seri monitöre göndermek için aşağıdaki işlevi ekleyin: `loop` işlevi
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Cihazı programlayın.
     }
     ```
 
-1. `loop` fonksiyonunda, UART seri portundan veri okumak ve seri monitöre çıktı göndermek için aşağıdaki kodu ekleyin:
+1. işlevinde, UART seri bağlantı noktasından okumak ve çıktıyı seri monitöre yazdırmak için aşağıdaki kodu ekleyin: `loop` işlevi
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Cihazı programlayın.
     delay(1000);
     ```
 
-    Bu kod, UART seri portundan veri okur. `readStringUntil` işlevi, bir sonlandırıcı karaktere kadar okuma yapar, bu durumda bir yeni satır karakteri. Bu, bir NMEA cümlesini tamamen okuyacaktır (NMEA cümleleri bir yeni satır karakteri ile sonlandırılır). UART seri portundan veri okunabildiği sürece, veri okunur ve `printGPSData` işlevi aracılığıyla seri monitöre gönderilir. Daha fazla veri okunamadığında, `loop` 1 saniye (1,000ms) bekler.
+    Bu kod, UART seri bağlantı noktasından okuma yapar. `readStringUntil` işlevi bir sonlandırıcı karaktere kadar okur; bu örnekte bu karakter yeni satırdır. Böylece bir NMEA cümlesinin tamamı okunur (NMEA cümleleri yeni satır karakteriyle sonlandırılır). UART seri bağlantı noktasından veri okunabildiği sürece, veriler okunur ve `printGPSData` işlevi aracılığıyla seri monitöre gönderilir. Okunabilecek başka veri kalmadığında, `loop` 1 saniye bekler (1.000 ms).
 
-1. Kodu derleyin ve Wio Terminal'e yükleyin.
+1. Kodu derleyip Wio Terminal'e yükleyin.
 
-1. Yükleme tamamlandıktan sonra, seri monitör kullanarak GPS verilerini izleyebilirsiniz.
+1. Yüklendikten sonra GPS verilerini seri monitörü kullanarak izleyebilirsiniz.
 
     ```output
     > Executing task: platformio device monitor <
@@ -137,9 +137,11 @@ Cihazı programlayın.
 
 > 💁 Bu kodu [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 GPS sensörü programınız başarıyla çalıştı!
+😀 GPS sensörü programınız başarıyla çalıştı!!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

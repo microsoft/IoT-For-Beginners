@@ -1,40 +1,40 @@
-# Ses Kaydı - Raspberry Pi
+# Sesi yakalama - Raspberry Pi
 
-Bu dersin bu bölümünde, Raspberry Pi üzerinde ses kaydı yapmak için kod yazacaksınız. Ses kaydı bir düğme ile kontrol edilecek.
+Bu dersin bu bölümünde Raspberry Pi'nizde ses yakalamak için kod yazacaksınız. Ses yakalama bir düğmeyle kontrol edilecek.
 
 ## Donanım
 
-Raspberry Pi'nin ses kaydını kontrol etmek için bir düğmeye ihtiyacı var.
+Ses yakalamayı kontrol etmek için Raspberry Pi'nin bir düğmeye ihtiyacı vardır.
 
-Kullanacağınız düğme bir Grove düğmesidir. Bu, bir sinyali açıp kapatan dijital bir sensördür. Bu düğmeler, düğmeye basıldığında yüksek sinyal, basılmadığında düşük sinyal gönderecek şekilde veya basıldığında düşük, basılmadığında yüksek sinyal gönderecek şekilde yapılandırılabilir.
+Kullanacağınız düğme bir Grove düğmesidir. Bu, sinyali açıp kapatan dijital bir sensördür. Bu düğmeler, basıldığında yüksek, basılmadığında düşük sinyal gönderecek veya basıldığında düşük, basılmadığında yüksek sinyal gönderecek şekilde yapılandırılabilir.
 
-Eğer mikrofon olarak ReSpeaker 2-Mics Pi HAT kullanıyorsanız, bu HAT üzerinde zaten bir düğme bulunduğundan ekstra bir düğme bağlamanıza gerek yoktur. Bir sonraki bölüme geçebilirsiniz.
+Mikrofon olarak ReSpeaker 2-Mics Pi HAT kullanıyorsanız, bu HAT'te zaten bir düğme bulunduğundan ayrıca bir düğme bağlamanız gerekmez. Sonraki bölüme geçin.
 
-### Düğmeyi Bağlama
+### Düğmeyi bağlayın
 
-Düğme, Grove tabanlı HAT'e bağlanabilir.
+Düğme, Grove base hat'e bağlanabilir.
 
-#### Görev - Düğmeyi Bağlayın
+#### Görev - düğmeyi bağlayın
 
 ![Bir Grove düğmesi](../../../../../translated_images/tr/grove-button.a70cfbb809a85636.webp)
 
-1. Grove kablosunun bir ucunu düğme modülündeki sokete takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Grove kablosunun bir ucunu düğme modülündeki yuvaya takın. Yalnızca tek yönde takılabilir.
 
-1. Raspberry Pi kapalıyken, Grove kablosunun diğer ucunu Pi'ye bağlı Grove Base HAT üzerindeki **D5** işaretli dijital sokete bağlayın. Bu soket, GPIO pinlerinin yanındaki soket sırasının soldan ikinci soketidir.
+1. Raspberry Pi kapalıyken Grove kablosunun diğer ucunu, üzerinde şu işaret bulunan dijital yuvaya bağlayın: **D5** Pi'ye takılı Grove Base hat üzerindeki. Bu yuva, GPIO pinlerinin yanındaki sıra üzerinde soldan ikinci yuvadır.
 
-![Düğme D5 soketine bağlı](../../../../../translated_images/tr/pi-button.c7a1a4f55943341c.webp)
+![D5 yuvasına bağlı Grove düğmesi](../../../../../translated_images/tr/pi-button.c7a1a4f55943341c.webp)
 
-## Ses Kaydı
+## Sesi yakalama
 
-Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
+Python kodunu kullanarak mikrofondan ses yakalayabilirsiniz.
 
-### Görev - Ses Kaydı Yapın
+### Görev - sesi yakalayın
 
-1. Pi'yi açın ve başlatılmasını bekleyin.
+1. Pi'yi açın ve başlatılmasını bekleyin
 
-1. VS Code'u başlatın, ya doğrudan Pi üzerinde ya da Remote SSH uzantısı ile bağlanarak.
+1. VS Code'u doğrudan Pi'de başlatın veya Remote SSH uzantısıyla bağlanın.
 
-1. PyAudio Pip paketi, ses kaydı ve oynatma işlevlerini içerir. Bu paket, öncelikle bazı ses kütüphanelerinin yüklenmesini gerektirir. Terminalde aşağıdaki komutları çalıştırarak bu kütüphaneleri yükleyin:
+1. PyAudio Pip paketi, ses kaydetme ve oynatma işlevlerine sahiptir. Bu paket, önce yüklenmesi gereken bazı ses kitaplıklarına bağlıdır. Bunları yüklemek için terminalde aşağıdaki komutları çalıştırın:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
     pip3 install pyaudio
     ```
 
-1. `smart-timer` adında yeni bir klasör oluşturun ve bu klasöre `app.py` adında bir dosya ekleyin.
+1. adlı yeni bir klasör oluşturun `smart-timer` adlı bir dosyayı `app.py` bu klasöre ekleyin.
 
-1. Bu dosyanın en üstüne aşağıdaki importları ekleyin:
+1. Bu dosyanın en üstüne aşağıdaki içe aktarma satırlarını ekleyin:
 
     ```python
     import io
@@ -60,59 +60,59 @@ Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
     from grove.factory import Factory
     ```
 
-    Bu, `pyaudio` modülünü, dalga dosyalarını işlemek için bazı standart Python modüllerini ve bir düğme sınıfı oluşturmak için `grove.factory` modülünü içe aktarır.
+    Bu, `pyaudio` modülünü, wave dosyalarını işlemek için bazı standart Python modüllerini ve `grove.factory` bir `Factory` düğme sınıfı oluşturmak için içe aktarır.
 
-1. Bunun altına bir Grove düğmesi oluşturmak için kod ekleyin.
+1. Bunun altına, Grove düğmesi oluşturacak kodu ekleyin.
 
-    Eğer ReSpeaker 2-Mics Pi HAT kullanıyorsanız, aşağıdaki kodu kullanın:
+    ReSpeaker 2-Mics Pi HAT kullanıyorsanız aşağıdaki kodu kullanın:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Bu, ReSpeaker 2-Mics Pi HAT üzerindeki düğmenin bağlı olduğu **D17** portunda bir düğme oluşturur. Bu düğme, basıldığında düşük sinyal gönderecek şekilde ayarlanmıştır.
+    Bu, **D17**, bağlantı noktasında bir düğme oluşturur; bu, ReSpeaker 2-Mics Pi HAT üzerindeki düğmenin bağlı olduğu bağlantı noktasıdır. Bu düğme, basıldığında düşük sinyal gönderecek şekilde ayarlanmıştır.
 
-    Eğer ReSpeaker 2-Mics Pi HAT kullanmıyorsanız ve Grove düğmesini tabanlı HAT'e bağladıysanız, bu kodu kullanın:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Bu, **D5** portunda bir düğme oluşturur ve basıldığında yüksek sinyal gönderecek şekilde ayarlanmıştır.
+    Bu, **D5** bağlantı noktasında, basıldığında yüksek sinyal gönderecek şekilde ayarlanmış bir düğme oluşturur.
 
-1. Bunun altına, ses işlemlerini yönetmek için bir PyAudio sınıfı örneği oluşturun:
+1. Bunun altına, sesi işlemek için PyAudio sınıfının bir örneğini oluşturun:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Mikrofon ve hoparlör için donanım kart numarasını tanımlayın. Bu, bu derste daha önce `arecord -l` ve `aplay -l` komutlarını çalıştırarak bulduğunuz numara olacaktır.
+1. Mikrofon ve hoparlör için donanım kartı numarasını tanımlayın. Bu, bu derste daha önce `arecord -l` ve `aplay -l` komutlarını çalıştırarak bulduğunuz kart numarası olacaktır.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    `<microphone card number>` yerine mikrofon kart numaranızı yazın.
+    Mikrofon kartınızın numarasıyla `<microphone card number>` yer tutucusunu değiştirin.
 
-    `<speaker card number>` yerine hoparlör kart numaranızı yazın, bu numara `alsa.conf` dosyasında ayarladığınız numarayla aynı olmalıdır.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Bunun altına, ses kaydı ve oynatma için kullanılacak örnekleme oranını tanımlayın. Kullandığınız donanıma bağlı olarak bu değeri değiştirmeniz gerekebilir.
+1. Bunun altına, ses yakalama ve oynatma için kullanılacak örnekleme hızını tanımlayın. Kullandığınız donanıma bağlı olarak bu değeri değiştirmeniz gerekebilir.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Eğer bu kodu çalıştırırken örnekleme oranı hataları alırsanız, bu değeri `44100` veya `16000` olarak değiştirin. Değer ne kadar yüksek olursa, ses kalitesi o kadar iyi olur.
+    Bu kodu daha sonra çalıştırırken örnekleme hızı hataları alırsanız, bu değeri `44100` veya `16000`olarak değiştirin. Değer ne kadar yüksek olursa ses kalitesi de o kadar iyi olur.
 
-1. Bunun altına, `capture_audio` adında yeni bir fonksiyon oluşturun. Bu fonksiyon, mikrofondan ses kaydı yapmak için çağrılacaktır:
+1. Bunun altına, `capture_audio`adlı yeni bir işlev oluşturun. Bu işlev, mikrofondan ses yakalamak için çağrılacaktır:
 
     ```python
     def capture_audio():
     ```
 
-1. Bu fonksiyonun içine, ses kaydı yapmak için aşağıdaki kodu ekleyin:
+1. Sesi yakalamak için bu işlevin içine aşağıdakileri ekleyin:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
     stream.close()
     ```
 
-    Bu kod, PyAudio nesnesini kullanarak bir ses giriş akışı açar. Bu akış, mikrofondan 16KHz hızında ses kaydeder ve 4096 baytlık tamponlar halinde yakalar.
+    Bu kod, PyAudio nesnesini kullanarak bir ses giriş akışı açar. Bu akış, mikrofondan 16 KHz'de ses yakalar ve sesi her biri 4096 bayt boyutunda arabelleklerde toplar.
 
-    Kod, Grove düğmesi basılı olduğu sürece döngüye girer ve her seferinde bu 4096 baytlık tamponları bir diziye okur.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 `open` metoduna geçirilen seçenekler hakkında daha fazla bilgi için [PyAudio belgelerine](https://people.csail.mit.edu/hubert/pyaudio/docs/) göz atabilirsiniz.
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Düğme bırakıldığında, akış durdurulur ve kapatılır.
+    Once the button is released, the stream is stopped and closed.
 
-1. Bu fonksiyonun sonuna aşağıdaki kodu ekleyin:
+1. Bu işlevin sonuna aşağıdakileri ekleyin:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
     return wav_buffer
     ```
 
-    Bu kod, bir ikili tampon oluşturur ve yakalanan tüm sesleri bir [WAV dosyası](https://wikipedia.org/wiki/WAV) olarak yazar. Bu, sıkıştırılmamış sesleri bir dosyaya yazmanın standart bir yoludur. Bu tampon daha sonra döndürülür.
+    Bu kod bir ikili arabellek oluşturur ve yakalanan tüm sesi bu arabelleğe bir [WAV dosyası](https://wikipedia.org/wiki/WAV)olarak yazar. Bu, sıkıştırılmamış sesi bir dosyaya yazmanın standart bir yoludur. Ardından bu arabellek döndürülür.
 
-1. Ses tamponunu oynatmak için aşağıdaki `play_audio` fonksiyonunu ekleyin:
+1. Ses arabelleğini oynatmak için aşağıdaki `play_audio` işlevini ekleyin:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
             stream.close()
     ```
 
-    Bu fonksiyon, ses çalmak için bir ses çıkış akışı açar. Giriş akışı ile aynı ayarları kullanır. Tampon, bir dalga dosyası olarak açılır ve 4096 baytlık parçalar halinde çıkış akışına yazılarak ses çalınır. Akış daha sonra kapatılır.
+    Bu işlev, bu kez ses çıkışı için, yani sesi oynatmak üzere başka bir ses akışı açar. Giriş akışıyla aynı ayarları kullanır. Ardından arabellek bir wave dosyası olarak açılır ve ses oynatılırken 4096 baytlık parçalar halinde çıkış akışına yazılır. Sonra akış kapatılır.
 
-1. `capture_audio` fonksiyonunun altına aşağıdaki kodu ekleyin. Bu kod, düğme basılana kadar döngüye girer. Düğme basıldığında ses kaydedilir ve ardından çalınır.
+1. Düğmeye basılana kadar döngü oluşturmak için aşağıdaki kodu `capture_audio` işlevinin altına ekleyin. Düğmeye basıldığında ses yakalanır ve ardından oynatılır.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
         play_audio(buffer)
     ```
 
-1. Kodu çalıştırın. Düğmeye basın ve mikrofona konuşun. İşiniz bittiğinde düğmeyi bırakın ve kaydı dinleyin.
+1. Kodu çalıştırın. Düğmeye basın ve mikrofona konuşun. İşiniz bittiğinde düğmeyi bırakın; kaydı duyacaksınız.
 
-    PyAudio örneği oluşturulduğunda bazı ALSA hataları alabilirsiniz. Bu, Pi üzerindeki ses cihazları için yapılandırmadan kaynaklanır ve bu hataları görmezden gelebilirsiniz.
+    PyAudio örneği oluşturulurken bazı ALSA hataları alabilirsiniz. Bunun nedeni, Pi'de sahip olmadığınız ses aygıtlarına yönelik yapılandırmadır. Bu hataları yok sayabilirsiniz.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,19 +200,21 @@ Python kodu kullanarak mikrofondan ses kaydı yapabilirsiniz.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    Eğer aşağıdaki hatayı alırsanız:
+    Aşağıdaki hatayı alırsanız:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    `rate` değerini `44100` veya `16000` olarak değiştirin.
+    şu değeri `rate` 44100 veya 16000 olarak değiştirin.
 
 > 💁 Bu kodu [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) klasöründe bulabilirsiniz.
 
-😀 Ses kaydı programınız başarılı oldu!
+😀 Ses kayıt programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

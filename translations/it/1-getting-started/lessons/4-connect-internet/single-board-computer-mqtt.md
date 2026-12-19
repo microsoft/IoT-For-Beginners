@@ -1,12 +1,12 @@
-# Controlla la tua luce notturna su Internet - Hardware IoT virtuale e Raspberry Pi
+# Controlla la tua luce notturna tramite Internet - Hardware IoT virtuale e Raspberry Pi
 
-Il dispositivo IoT deve essere programmato per comunicare con *test.mosquitto.org* usando MQTT per inviare valori di telemetria con la lettura del sensore di luminosità e ricevere comandi per controllare il LED.
+Il dispositivo IoT deve essere programmato per comunicare con *test.mosquitto.org* usando MQTT per inviare valori di telemetria con le letture del sensore di luminosità e ricevere comandi per controllare il LED.
 
 In questa parte della lezione collegherai il tuo Raspberry Pi o dispositivo IoT virtuale a un broker MQTT.
 
 ## Installa il pacchetto client MQTT
 
-Per comunicare con il broker MQTT, devi installare una libreria MQTT come pacchetto pip sul tuo Pi oppure nel tuo ambiente virtuale, se stai usando un dispositivo virtuale.
+Per comunicare con il broker MQTT, devi installare una libreria MQTT tramite pip sul tuo Pi oppure nel tuo ambiente virtuale, se usi un dispositivo virtuale.
 
 ### Attività
 
@@ -14,7 +14,7 @@ Installa il pacchetto pip
 
 1. Apri il progetto della luce notturna in VS Code.
 
-1. Se stai usando un dispositivo IoT virtuale, assicurati che il terminale stia eseguendo l'ambiente virtuale. Se stai usando un Raspberry Pi, non userai un ambiente virtuale.
+1. Se usi un dispositivo IoT virtuale, assicurati che il terminale stia eseguendo l'ambiente virtuale. Se usi un Raspberry Pi, non userai un ambiente virtuale.
 
 1. Esegui il seguente comando per installare il pacchetto MQTT tramite pip:
 
@@ -46,13 +46,13 @@ Scrivi il codice del dispositivo.
     client_name = id + 'nightlight_client'
     ```
 
-    Sostituisci `<ID>` con un ID univoco che verrà usato come nome di questo client del dispositivo e, in seguito, per gli argomenti a cui il dispositivo si iscrive e su cui pubblica. Il *test.mosquitto.org* broker è pubblico e viene usato da molte persone, inclusi altri studenti che stanno svolgendo questa esercitazione. Usare un nome client MQTT e nomi degli argomenti univoci garantisce che il tuo codice non entri in conflitto con quello di nessun altro. Ti servirà anche questo ID quando creerai il codice del server più avanti in questa esercitazione.
+    Sostituisci `<ID>` con un ID univoco che verrà usato come nome di questo client del dispositivo e, in seguito, per gli argomenti a cui il dispositivo si iscrive e su cui pubblica. Il *test.mosquitto.org* broker è pubblico e viene usato da molte persone, inclusi altri studenti che stanno svolgendo questo esercizio. Un nome univoco per il client MQTT e per gli argomenti assicura che il tuo codice non entri in conflitto con quello di altri. Ti servirà anche questo ID quando creerai il codice del server più avanti nell'esercizio.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Aggiungi il seguente codice sotto a quello appena inserito per creare un oggetto client MQTT e connetterti al broker MQTT:
+1. Aggiungi il seguente codice sotto al nuovo codice per creare un oggetto client MQTT e connetterti al broker MQTT:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Scrivi il codice del dispositivo.
     print("MQTT connected!")
     ```
 
-    Questo codice crea l'oggetto client usando l'API di callback versione 2 di Paho, con `client_id` impostato sul tuo nome client univoco. Si connette al broker MQTT pubblico e avvia un ciclo di elaborazione in esecuzione in un thread in background, in ascolto dei messaggi su tutti gli argomenti a cui è iscritto. Paho 2 richiede Python 3.7 o versioni successive; usa una versione di Python attualmente supportata.
+    Questo codice crea l'oggetto client usando l'API di callback versione 2 di Paho, con `client_id` impostato sul tuo nome client univoco. Si connette al broker MQTT pubblico e avvia un ciclo di elaborazione eseguito in un thread in background, in ascolto dei messaggi sugli argomenti a cui il client è iscritto. Paho 2 richiede Python 3.7 o versioni successive; usa una versione di Python attualmente supportata.
 
-1. Esegui il codice nello stesso modo in cui hai eseguito quello della parte precedente dell'esercitazione. Se stai usando un dispositivo IoT virtuale, assicurati che l'app CounterFit sia in esecuzione e che il sensore di luminosità e il LED siano stati creati sui pin corretti.
+1. Esegui il codice come hai fatto nella parte precedente dell'esercizio. Se usi un dispositivo IoT virtuale, assicurati che l'app CounterFit sia in esecuzione e che il sensore di luminosità e il LED siano stati creati sui pin corretti.
 
     ```output
     (.venv) ➜  nightlight python app.py 

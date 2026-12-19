@@ -1,58 +1,58 @@
-# Yakınlık Algılama - Sanal IoT Donanımı
+# Yakınlığı algılama - Sanal IoT Donanımı
 
-Bu dersin bu bölümünde, sanal IoT cihazınıza bir yakınlık sensörü ekleyecek ve mesafeyi okuyacaksınız.
+Bu ders bölümünde sanal IoT cihazınıza bir yakınlık sensörü ekleyecek ve sensörden uzaklık bilgisini okuyacaksınız.
 
 ## Donanım
 
-Sanal IoT cihazı, simüle edilmiş bir mesafe sensörü kullanacak.
+Sanal IoT cihazı, simüle edilmiş bir uzaklık sensörü kullanacak.
 
-Fiziksel bir IoT cihazında, mesafeyi algılamak için lazer ölçüm modülüne sahip bir sensör kullanılır.
+Fiziksel bir IoT cihazında uzaklığı algılamak için lazer mesafe ölçüm modülüne sahip bir sensör kullanırdınız.
 
-### Mesafe sensörünü CounterFit'e ekleyin
+### Uzaklık sensörünü CounterFit'e ekleme
 
-Sanal bir mesafe sensörü kullanmak için CounterFit uygulamasına bir sensör eklemeniz gerekiyor.
+Sanal bir uzaklık sensörü kullanmak için CounterFit uygulamasına bir tane eklemeniz gerekir
 
-#### Görev - Mesafe sensörünü CounterFit'e ekleyin
+#### Görev - uzaklık sensörünü CounterFit'e ekleme
 
-Mesafe sensörünü CounterFit uygulamasına ekleyin.
+Uzaklık sensörünü CounterFit uygulamasına ekleyin.
 
-1. VS Code'da `fruit-quality-detector` kodunu açın ve sanal ortamın etkin olduğundan emin olun.
+1. Şunu açın: `fruit-quality-detector` VS Code'daki kodu açın ve sanal ortamın etkinleştirildiğinden emin olun.
 
-1. Mesafe sensörleriyle konuşabilen bir CounterFit shim'i yüklemek için ek bir Pip paketi yükleyin. Bu shim, [rpi-vl53l0x Pip paketi](https://pypi.org/project/rpi-vl53l0x/) adlı bir Python paketi ile [VL53L0X uçuş süresi mesafe sensörü](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/) simülasyonu yapar. Sanal ortamın etkin olduğu bir terminalden yüklediğinizden emin olun.
+1. Bir uzaklık sensörüyle konuşabilen CounterFit uyarlama katmanını yüklemek için ek bir Pip paketi yükleyin; bu katman, [rpi-vl53l0x Pip paketi](https://pypi.org/project/rpi-vl53l0x/)ile etkileşim kuran bir Python paketini simüle eder: [bir VL53L0X uçuş süresi uzaklık sensörü](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Bunu, sanal ortamın etkin olduğu bir terminalden yüklediğinizden emin olun.
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. CounterFit web uygulamasının çalıştığından emin olun.
+1. CounterFit web uygulamasının çalıştığından emin olun
 
-1. Bir mesafe sensörü oluşturun:
+1. Bir uzaklık sensörü oluşturun:
 
-    1. *Sensors* panelindeki *Create sensor* kutusunda, *Sensor type* açılır kutusundan *Distance* seçeneğini seçin.
+    1. Şuradaki *Sensör oluştur* kutusunda, *Sensörler* bölmesindeki *Sensör türü* kutusunu açılır listeden seçin ve *Uzaklık*.
 
-    1. *Units* kısmını `Millimeter` olarak bırakın.
+    1. Ayarını *Birimler* olarak bırakın `Millimeter`
 
-    1. Bu sensör bir I²C sensörüdür, bu yüzden adresi `0x29` olarak ayarlayın. Fiziksel bir VL53L0X sensörü kullansaydınız, bu adres sabit kodlanmış olurdu.
+    1. Bu sensör bir I<sup>2</sup>C sensörüdür; bu nedenle adresini `0x29`olarak ayarlayın. Fiziksel bir VL53L0X sensörü kullansaydınız, adresi sabit kodlanmış olurdu.
 
-    1. Mesafe sensörünü oluşturmak için **Add** düğmesini seçin.
+    1. Şunu seçin: **Ekle** uzaklık sensörünü oluşturmak için düğmesine basın
 
-    ![Mesafe sensörü ayarları](../../../../../translated_images/tr/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
+    ![Uzaklık sensörünün ayarları](../../../../../translated_images/tr/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    Mesafe sensörü oluşturulacak ve sensörler listesinde görünecek.
+    Uzaklık sensörü oluşturulur ve sensörler listesinde görünür.
 
-    ![Oluşturulan mesafe sensörü](../../../../../translated_images/tr/counterfit-distance-sensor.079eefeeea0b68af.webp)
+    ![Oluşturulan uzaklık sensörü](../../../../../translated_images/tr/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
-## Mesafe sensörünü programlayın
+## Uzaklık sensörünü programlama
 
-Sanal IoT cihazı artık simüle edilmiş mesafe sensörünü kullanacak şekilde programlanabilir.
+Sanal IoT cihazı artık simüle edilmiş uzaklık sensörünü kullanacak şekilde programlanabilir.
 
-### Görev - Uçuş süresi sensörünü programlayın
+### Görev - uçuş süresi sensörünü programlama
 
-1. `fruit-quality-detector` projesinde `distance-sensor.py` adlı yeni bir dosya oluşturun.
+1. Yeni bir dosya oluşturun `fruit-quality-detector` projesinde, adı `distance-sensor.py`.
 
-    > 💁 Birden fazla IoT cihazını simüle etmenin kolay bir yolu, her birini farklı bir Python dosyasında yapmak ve ardından aynı anda çalıştırmaktır.
+    > 💁 Birden fazla IoT cihazını simüle etmenin kolay bir yolu, her birini farklı bir Python dosyasında tanımlayıp aynı anda çalıştırmaktır.
 
-1. CounterFit ile bir bağlantı başlatmak için aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodla CounterFit'e bağlantı başlatın:
 
     ```python
     from counterfit_connection import CounterFitConnection
@@ -67,18 +67,18 @@ Sanal IoT cihazı artık simüle edilmiş mesafe sensörünü kullanacak şekild
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Bu, VL53L0X uçuş süresi sensörü için sensör kütüphanesi shim'ini içe aktarır.
+    Bu, VL53L0X uçuş süresi sensörünün sensör kitaplığı uyarlama katmanını içe aktarır.
 
-1. Bunun altına sensöre erişmek için aşağıdaki kodu ekleyin:
+1. Bunun altına, sensöre erişmek için aşağıdaki kodu ekleyin:
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    Bu kod bir mesafe sensörü tanımlar ve ardından sensörü başlatır.
+    Bu kod bir uzaklık sensörü tanımlar ve ardından sensörü başlatır.
 
-1. Son olarak, mesafeleri okumak için sonsuz bir döngü ekleyin:
+1. Son olarak, uzaklıkları okumak için sonsuz bir döngü ekleyin:
 
     ```python
     while True:
@@ -87,13 +87,13 @@ Sanal IoT cihazı artık simüle edilmiş mesafe sensörünü kullanacak şekild
         time.sleep(1)
     ```
 
-    Bu kod, sensörden bir değer okumaya hazır olana kadar bekler ve ardından konsola yazdırır.
+    Bu kod, sensörden okunmaya hazır bir değer gelmesini bekler ve ardından bu değeri konsola yazdırır.
 
 1. Bu kodu çalıştırın.
 
-    > 💁 Bu dosyanın adı `distance-sensor.py`! Python ile çalıştırdığınızdan emin olun, `app.py` ile değil.
+    > 💁 Bu dosyanın adının `distance-sensor.py`! olduğunu unutmayın; bunu `app.py`.
 
-1. Konsolda mesafe ölçümleri görünecek. CounterFit'teki değeri değiştirin veya rastgele değerler kullanın.
+1. Python ile çalıştırdığınızdan emin olun.
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,11 +102,13 @@ Sanal IoT cihazı artık simüle edilmiş mesafe sensörünü kullanacak şekild
     Distance = 29 mm
     ```
 
-> 💁 Bu kodu [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) klasöründe bulabilirsiniz.
+> Konsolda uzaklık ölçümlerinin göründüğünü göreceksiniz. Değerin değiştiğini görmek için CounterFit'teki değeri değiştirin veya rastgele değerler kullanın. [💁 Bu kodu şu klasörde bulabilirsiniz:/code-proximity](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) virtual-iot-device
 
-😀 Yakınlık sensörü programınız başarıyla çalıştı!
+klasörü.!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

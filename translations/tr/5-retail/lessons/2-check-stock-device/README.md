@@ -1,182 +1,184 @@
-# IoT Cihazından Stok Kontrolü
+# Bir IoT cihazından stok kontrolü yapma
 
-![Bu dersin genel görünümünü gösteren bir skeç notu](../../../../../translated_images/tr/lesson-20.0211df9551a8abb3.webp)
+![Bu dersin sketchnote özeti](../../../../../translated_images/tr/lesson-20.0211df9551a8abb3.webp)
 
-> Skeç notu: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote'un sahibi: [Nitya Narasimhan](https://github.com/nitya). Daha büyük sürümünü görmek için görsele tıklayın.
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Giriş
 
-Önceki derste, perakendede nesne tespitinin farklı kullanım alanlarını öğrendiniz. Ayrıca, stokları tanımlamak için bir nesne dedektörünü nasıl eğiteceğinizi de öğrendiniz. Bu derste, IoT cihazınızdan nesne dedektörünüzü kullanarak stok saymayı öğreneceksiniz.
+Önceki derste, perakendede nesne algılamanın farklı kullanım alanlarını öğrendiniz. Ayrıca stokları belirlemek için bir nesne algılayıcının nasıl eğitileceğini de öğrendiniz. Bu derste, stokları saymak için IoT cihazınızdan nesne algılayıcınızı nasıl kullanacağınızı öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Stok sayımı](../../../../../5-retail/lessons/2-check-stock-device)
-* [IoT cihazınızdan nesne dedektörünüzü çağırma](../../../../../5-retail/lessons/2-check-stock-device)
-* [Sınır kutuları](../../../../../5-retail/lessons/2-check-stock-device)
-* [Modeli yeniden eğitme](../../../../../5-retail/lessons/2-check-stock-device)
-* [Stok sayma](../../../../../5-retail/lessons/2-check-stock-device)
+* [Stok sayımı](#stock-counting)
+* [IoT cihazınızdan nesne algılayıcınızı çağırma](#call-your-object-detector-from-your-iot-device)
+* [Sınırlayıcı kutular](#bounding-boxes)
+* [Modeli yeniden eğitme](#retrain-the-model)
+* [Stok sayma](#count-stock)
 
-> 🗑 Bu proje içindeki son derstir, bu yüzden bu dersi ve ödevi tamamladıktan sonra bulut hizmetlerinizi temizlemeyi unutmayın. Ödevi tamamlamak için bu hizmetlere ihtiyacınız olacak, bu yüzden önce ödevi tamamladığınızdan emin olun.
+> 🗑 Bu, bu projedeki son derstir. Bu dersi ve ödevi tamamladıktan sonra bulut hizmetlerinizi temizlemeyi unutmayın. Ödevi tamamlamak için bu hizmetlere ihtiyacınız olacak, bu nedenle önce ödevi bitirdiğinizden emin olun.
 >
-> Gerekirse [projenizi temizleme rehberine](../../../clean-up.md) başvurabilirsiniz.
+> Gerekirse bunun nasıl yapılacağına ilişkin yönergeler için [projenizi temizleme kılavuzuna](../../../clean-up.md) bakın.
 
-## Stok Sayımı
+## Stok sayımı
 
-Nesne dedektörleri, stok kontrolü için kullanılabilir; stok sayımı yapmak veya stokların olması gereken yerde olup olmadığını kontrol etmek için. Kameralı IoT cihazları, mağaza genelinde stokları izlemek için konuşlandırılabilir. Bu, özellikle az sayıda yüksek değerli ürünlerin bulunduğu alanlar gibi, ürünlerin yeniden stoklanmasının önemli olduğu sıcak noktalardan başlayabilir.
+Nesne algılayıcılar, stok sayımı yapmak veya stokların olması gereken yerde bulunduğundan emin olmak için stok kontrolünde kullanılabilir. Kameralı IoT cihazları, mağazanın her yerine yerleştirilerek stokları izleyebilir. Öncelikle, yüksek değerli az sayıda ürünün bulunduğu alanlar gibi ürünlerin yeniden stoklanmasının önemli olduğu noktalara odaklanılabilir.
 
-Örneğin, bir kamera 8 kutu domates salçası alabilecek bir rafı izliyorsa ve bir nesne dedektörü yalnızca 7 kutu tespit ediyorsa, bir kutu eksiktir ve yeniden stoklanması gerekir.
+Örneğin, 8 kutu domates salçası alabilen bir rafı gösteren kamerada nesne algılayıcı yalnızca 7 kutu algılarsa, bir kutu eksiktir ve yeniden stoklanması gerekir.
 
-![Bir rafta 7 kutu domates salçası, üst sırada 4, alt sırada 3](../../../../../translated_images/tr/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![Rafta 7 kutu domates salçası; üst sırada 4, altında 3 kutu](../../../../../translated_images/tr/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Yukarıdaki görselde, bir nesne dedektörü 8 kutu alabilecek bir rafta 7 kutu domates salçası tespit etmiştir. IoT cihazı yalnızca yeniden stoklama ihtiyacını bildirmekle kalmaz, aynı zamanda eksik ürünün yerini de belirtebilir. Bu, rafları yeniden stoklamak için robotlar kullanıyorsanız önemli bir veridir.
+Yukarıdaki görselde, 8 kutu alabilen bir rafta nesne algılayıcı 7 kutu domates salçası algılamış. IoT cihazı yalnızca yeniden stoklama gereksinimiyle ilgili bir bildirim göndermekle kalmaz, eksik ürünün yerini de belirtebilir. Bu, rafları yeniden stoklamak için robot kullanıyorsanız önemli bir veridir.
 
-> 💁 Mağazaya ve ürünün popülerliğine bağlı olarak, yalnızca 1 kutu eksikse yeniden stoklama yapılmayabilir. Ürünlerinize, müşterilerinize ve diğer kriterlere göre ne zaman yeniden stoklama yapılacağını belirleyen bir algoritma oluşturmanız gerekir.
+> 💁 Mağazaya ve ürünün popülerliğine bağlı olarak, yalnızca 1 kutu eksikse muhtemelen yeniden stoklama yapılmaz. Ürünlerinizi, müşterilerinizi ve diğer ölçütleri temel alarak ne zaman yeniden stoklama yapılacağını belirleyen bir algoritma oluşturmanız gerekir.
 
-✅ Nesne tespiti ve robotları başka hangi senaryolarda birleştirebilirsiniz?
+✅ Nesne algılamayı ve robotları başka hangi senaryolarda bir arada kullanabilirsiniz?
 
-Bazen raflarda yanlış stok bulunabilir. Bu, yeniden stoklama sırasında yapılan bir insan hatası veya müşterilerin satın alma kararlarını değiştirip ürünü ilk buldukları yere geri koymaları nedeniyle olabilir. Bu durum, konserve ürünler gibi bozulmayan ürünler için bir rahatsızlık yaratır. Ancak, dondurulmuş veya soğutulmuş ürünler gibi bozulabilir ürünler için, ürünün ne kadar süreyle dondurucudan çıkarıldığını belirlemek imkansız olabileceğinden, ürün artık satılamaz hale gelebilir.
+Bazen raflarda yanlış ürün bulunabilir. Bunun nedeni, yeniden stoklama sırasında insan hatası ya da müşterilerin satın almaktan vazgeçip ürünü buldukları ilk boşluğa geri koymaları olabilir. Bu, konserve ürünler gibi bozulmayan bir üründeyse sorun yaratır. Dondurulmuş veya soğutulmuş ürünler gibi bozulabilir bir üründeyse, ürünün dondurucunun dışında ne kadar kaldığını anlamak imkânsız olabileceğinden artık satılamaz hâle gelebilir.
 
-Nesne tespiti, beklenmeyen ürünleri tespit etmek için kullanılabilir ve bu ürünlerin tespit edildiği anda bir insanı veya robotu uyararak ürünü geri yerine koymasını sağlayabilir.
+Nesne algılama, beklenmeyen ürünleri tespit etmek için kullanılabilir. Böylece ürün algılanır algılanmaz bir insanı veya robotu ürünü yerine koyması için uyarabilir.
 
-![Domates salçası rafında yanlış yerleştirilmiş bir bebek mısır konservesi](../../../../../translated_images/tr/stock-rogue-corn.be1f3ada8c457854.webp)
+![Domates salçası rafında yanlışlıkla bulunan bir kutu bebek mısırı](../../../../../translated_images/tr/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Yukarıdaki görselde, bir bebek mısır konservesi domates salçası rafına yerleştirilmiştir. Nesne dedektörü bunu tespit etmiş ve IoT cihazı bir insanı veya robotu uyararak konservesi doğru yerine koymasını sağlamıştır.
+Yukarıdaki görselde, domates salçasının yanındaki rafa bir kutu bebek mısırı konmuş. Nesne algılayıcı bunu tespit ederek IoT cihazının bir insanı veya robotu kutuyu doğru yerine koyması için uyarmasını sağlamış.
 
-## IoT Cihazınızdan Nesne Dedektörünüzü Çağırma
+## IoT cihazınızdan nesne algılayıcınızı çağırma
 
-Son derste eğittiğiniz nesne dedektörü, IoT cihazınızdan çağrılabilir.
+Son derste eğittiğiniz nesne algılayıcıyı IoT cihazınızdan çağırabilirsiniz.
 
-### Görev - Nesne Dedektörünüzün Bir Sürümünü Yayınlayın
+### Görev - nesne algılayıcınızın bir yinelemesini yayımlama
 
-Sürümler, Custom Vision portalından yayınlanır.
+Yinelemeler Custom Vision portalından yayımlanır.
 
-1. [CustomVision.ai](https://customvision.ai) adresinden Custom Vision portalını başlatın ve henüz açık değilse oturum açın. Ardından `stock-detector` projenizi açın.
+1. Custom Vision portalını şu adresten açın: [CustomVision.ai](https://customvision.ai) ve henüz oturum açmadıysanız oturum açın. Ardından `stock-detector` projenizi
 
-1. Üstteki seçeneklerden **Performance** sekmesini seçin.
+1. açın. Seçeneklerin üst kısmından **Performans** sekmesini seçin.
 
-1. Yan taraftaki *Iterations* listesinden en son sürümü seçin.
+1. Kenar çubuğundaki *Yinelemeler* listesinden en son yinelemeyi seçin.
 
-1. Sürüm için **Publish** düğmesini seçin.
+1. Yinelemenin **Yayımla** düğmesini seçin.
 
-    ![Yayınla düğmesi](../../../../../translated_images/tr/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Yayımla düğmesi](../../../../../translated_images/tr/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. *Publish Model* iletişim kutusunda, *Prediction resource* alanını önceki derste oluşturduğunuz `stock-detector-prediction` kaynağına ayarlayın. Adı `Iteration2` olarak bırakın ve **Publish** düğmesini seçin.
+1. dialogunda, *Modeli Yayımla* öğesini ayarlayın ve *Tahmin kaynağı* olarak `stock-detector-prediction` son derste oluşturduğunuz kaynağı seçin. Adı olduğu gibi bırakın `Iteration2`ve **Yayımla** düğmesini seçin.
 
-1. Yayınlandıktan sonra **Prediction URL** düğmesini seçin. Bu, tahmin API'sinin ayrıntılarını gösterecektir ve modeli IoT cihazınızdan çağırmak için bu bilgilere ihtiyacınız olacak. Alt bölüm *If you have an image file* olarak etiketlenmiştir ve ihtiyacınız olan ayrıntılar buradadır. Şu şekilde bir URL'nin bir kopyasını alın:
+1. Yayımlandıktan sonra **Tahmin URL'si** düğmesini seçin. Bu işlem tahmin API'sinin ayrıntılarını gösterir. Modeli IoT cihazınızdan çağırmak için bu bilgilere ihtiyacınız olacak. Alt bölümün adı *Bir görüntü dosyanız varsa*, şeklindedir ve ihtiyacınız olan ayrıntılar burada bulunur. Gösterilen URL'yi kopyalayın; URL şu örneğe benzer:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Burada `<location>`, özel görüş kaynağınızı oluştururken kullandığınız konum olacaktır ve `<id>` harfler ve rakamlardan oluşan uzun bir kimliktir.
+    Burada `<location>` özel vision kaynağınızı oluştururken kullandığınız konum, `<id>` ise harf ve rakamlardan oluşan uzun bir kimlik olacaktır.
 
-    Ayrıca *Prediction-Key* değerinin bir kopyasını alın. Bu, modeli çağırırken geçirmeniz gereken güvenli bir anahtardır. Yalnızca bu anahtarı geçen uygulamalar modeli kullanabilir, diğer tüm uygulamalar reddedilir.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Tahmin API'si iletişim kutusu, URL ve anahtarı gösteriyor](../../../../../translated_images/tr/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/tr/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Yeni bir sürüm yayınlandığında, farklı bir adı olacaktır. IoT cihazının kullandığı sürümü nasıl değiştireceğinizi düşünüyorsunuz?
+✅ Yeni bir yineleme yayımlandığında farklı bir adı olur. IoT cihazının kullandığı yinelemeyi nasıl değiştirebileceğinizi düşünüyorsunuz?
 
-### Görev - IoT Cihazınızdan Nesne Dedektörünüzü Çağırın
+### Görev - IoT cihazınızdan nesne algılayıcınızı çağırma
 
-IoT cihazınızdan nesne dedektörünü kullanmak için aşağıdaki ilgili rehberi takip edin:
+IoT cihazınızdan nesne algılayıcısını kullanmak için aşağıdaki ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-object-detector.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal cihaz](single-board-computer-object-detector.md)
 
-## Sınır Kutuları
+## Sınırlayıcı kutular
 
-Nesne dedektörünü kullandığınızda, yalnızca tespit edilen nesneleri etiketleri ve olasılıklarıyla birlikte değil, aynı zamanda nesnelerin sınır kutularını da alırsınız. Bu kutular, nesne dedektörünün belirli bir olasılıkla nesneyi tespit ettiği alanı tanımlar.
+Nesne algılayıcıyı kullandığınızda, algılanan nesneleri etiketleri ve olasılıklarıyla birlikte alırsınız; ayrıca nesnelerin sınırlayıcı kutularını da elde edersiniz. Bu kutular, nesne algılayıcının belirtilen olasılıkla nesneyi nerede algıladığını gösterir.
 
-> 💁 Bir sınır kutusu, tespit edilen nesneyi içeren alanı tanımlayan bir kutudur, nesne için sınırı belirler.
+> 💁 Sınırlayıcı kutu, algılanan nesneyi içeren alanı ve dolayısıyla nesnenin sınırlarını tanımlayan bir kutudur.
 
-Custom Vision'daki **Predictions** sekmesindeki bir tahminin sonuçları, tahmin için gönderilen görüntüde çizilmiş sınır kutularına sahiptir.
+Custom Vision'daki **Tahminler** sekmesinde yer alan tahmin sonuçlarında, tahmin için gönderilen görselin üzerine sınırlayıcı kutular çizilir.
 
-![Bir rafta 4 kutu domates salçası, tahminler 35.8%, 33.5%, 25.7% ve 16.6%](../../../../../translated_images/tr/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![Rafta, algılanan 4 kutu için %35,8, %33,5, %25,7 ve %16,6 tahminlerinin gösterildiği 4 kutu domates salçası](../../../../../translated_images/tr/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Yukarıdaki görselde, 4 kutu domates salçası tespit edilmiştir. Sonuçlarda, görüntüde tespit edilen her nesne için bir kırmızı kare yerleştirilmiştir ve bu, görüntü için sınır kutusunu belirtir.
+Yukarıdaki görselde 4 kutu domates salçası algılanmış. Sonuçlarda, algılanan her nesnenin üzerine kırmızı bir kare yerleştirilmiş; bu kare, görseldeki nesnenin sınırlayıcı kutusunu gösteriyor.
 
-✅ Custom Vision'daki tahminleri açın ve sınır kutularını inceleyin.
+✅ Custom Vision'da tahminleri açıp sınırlayıcı kutuları inceleyin.
 
-Sınır kutuları 4 değerle tanımlanır - üst, sol, yükseklik ve genişlik. Bu değerler 0-1 arasında bir ölçekle ifade edilir ve görüntünün boyutuna göre bir yüzde olarak pozisyonları temsil eder. Başlangıç noktası (0,0 pozisyonu) görüntünün sol üst köşesidir, bu nedenle üst değer yukarıdan olan mesafeyi, sınır kutusunun altı ise üst artı yükseklik değerini ifade eder.
+Sınırlayıcı kutular 4 değerle tanımlanır: üst, sol, yükseklik ve genişlik. Görselin boyutuna göre konumları yüzde olarak gösteren bu değerler 0 ile 1 arasında değişir. Başlangıç noktası (0,0 konumu) görselin sol üst köşesidir. Bu nedenle üst değeri, kutunun üstten uzaklığını; sınırlayıcı kutunun alt kenarı ise üst değeri ile yüksekliğin toplamını gösterir.
 
-![Bir domates salçası kutusunun etrafında bir sınır kutusu](../../../../../translated_images/tr/bounding-box.1420a7ea0d3d15f7.webp)
+![Bir kutu domates salçasını çevreleyen sınırlayıcı kutu](../../../../../translated_images/tr/bounding-box.1420a7ea0d3d15f7.webp)
 
-Yukarıdaki görsel 600 piksel genişliğinde ve 800 piksel yüksekliğindedir. Sınır kutusu 320 piksel aşağıdan başlar, bu da 0.4 üst koordinatını verir (800 x 0.4 = 320). Soldan, sınır kutusu 240 piksel ileride başlar, bu da 0.4 sol koordinatını verir (600 x 0.4 = 240). Sınır kutusunun yüksekliği 240 piksel, bu da 0.3 yükseklik değerini verir (800 x 0.3 = 240). Sınır kutusunun genişliği 120 piksel, bu da 0.2 genişlik değerini verir (600 x 0.2 = 120).
+Yukarıdaki görsel 600 piksel genişliğinde ve 800 piksel yüksekliğindedir. Sınırlayıcı kutu üstten 320 piksel aşağıda başlar; bu da 0,4'lük bir üst koordinatı verir (800 x 0,4 = 320). Soldan bakıldığında sınırlayıcı kutu 240 piksel ileride başlar; bu da 0,4'lük bir sol koordinatı verir (600 x 0,4 = 240). Sınırlayıcı kutunun yüksekliği 240 pikseldir; bu da 0,3'lük bir yükseklik değeri verir (800 x 0,3 = 240). Sınırlayıcı kutunun genişliği 120 pikseldir; bu da 0,2'lik bir genişlik değeri verir (600 x 0,2 = 120).
 
 | Koordinat | Değer |
 | ---------- | ----: |
 | Üst        | 0.4   |
-| Sol        | 0.4   |
-| Yükseklik  | 0.3   |
-| Genişlik   | 0.2   |
+| Sol       | 0.4   |
+| Yükseklik     | 0.3   |
+| Genişlik      | 0.2   |
 
-0-1 arasındaki yüzde değerlerini kullanmak, görüntü ne kadar ölçeklenirse ölçeklensin, sınır kutusunun 0.4 oranında ileride ve aşağıda başlamasını ve 0.3 yükseklik ve 0.2 genişlikte olmasını sağlar.
+0 ile 1 arasındaki yüzde değerlerini kullanmak, görsel hangi boyuta ölçeklenirse ölçeklensin sınırlayıcı kutunun üstten ve yandan 0,4 oranında başladığı, yüksekliğin 0,3'ünü ve genişliğin 0,2'sini kapsadığı anlamına gelir.
 
-Sınır kutularını olasılıklarla birleştirerek bir tespitin ne kadar doğru olduğunu değerlendirebilirsiniz. Örneğin, bir nesne dedektörü üst üste binen birden fazla nesne tespit edebilir, örneğin bir kutunun içinde başka bir kutu tespit edebilir. Kodunuz sınır kutularını inceleyebilir, bunun imkansız olduğunu anlayabilir ve diğer nesnelerle önemli ölçüde örtüşen nesneleri görmezden gelebilir.
+Bir algılamanın ne kadar doğru olduğunu değerlendirmek için sınırlayıcı kutuları olasılıklarla birlikte kullanabilirsiniz. Örneğin, bir nesne algılayıcı birbiriyle örtüşen birden fazla nesne algılayabilir; söz gelimi bir kutunun içindeki başka bir kutuyu algılayabilir. Kodunuz sınırlayıcı kutuları inceleyip bunun imkânsız olduğunu anlayabilir ve başka nesnelerle önemli ölçüde örtüşen nesneleri yok sayabilir.
 
-![Bir domates salçası kutusunu kapsayan iki sınır kutusu](../../../../../translated_images/tr/overlap-object-detection.d431e03cae75072a.webp)
+![Bir kutu domates salçasını örten iki sınırlayıcı kutu](../../../../../translated_images/tr/overlap-object-detection.d431e03cae75072a.webp)
 
-Yukarıdaki örnekte, bir sınır kutusu %78.3 olasılıkla bir domates salçası kutusu tespit ettiğini belirtmiştir. İkinci bir sınır kutusu biraz daha küçüktür ve ilk sınır kutusunun içinde %64.3 olasılıkla bir tespit yapmıştır. Kodunuz sınır kutularını kontrol edebilir, tamamen örtüştüklerini görebilir ve daha düşük olasılığı görmezden gelebilir çünkü bir kutunun başka bir kutunun içinde olması mümkün değildir.
+Yukarıdaki örnekte bir sınırlayıcı kutu, %78,3 olasılıkla tahmin edilen bir kutu domates salçasını gösteriyor. İkinci sınırlayıcı kutu biraz daha küçük ve %64,3 olasılıkla ilk kutunun içinde yer alıyor. Kodunuz sınırlayıcı kutuları denetleyerek tamamen örtüştüklerini görebilir ve bir kutunun diğerinin içinde olması mümkün olmadığından olasılığı daha düşük olanı yok sayabilir.
 
-✅ Bir nesnenin başka bir nesnenin içinde tespit edilmesinin geçerli olduğu bir durumu düşünebilir misiniz?
+✅ Bir nesnenin başka bir nesnenin içinde algılanmasının geçerli olduğu bir durum düşünebilir misiniz?
 
-## Modeli Yeniden Eğitme
+## Modeli yeniden eğitme
 
-Görüntü sınıflandırıcıda olduğu gibi, IoT cihazınızdan alınan verilerle modelinizi yeniden eğitebilirsiniz. Bu gerçek dünya verilerini kullanmak, modelinizin IoT cihazınızdan kullanıldığında iyi çalışmasını sağlar.
+Görüntü sınıflandırıcısında olduğu gibi, IoT cihazınızın yakaladığı verileri kullanarak modelinizi yeniden eğitebilirsiniz. Bu gerçek dünya verilerini kullanmak, modelinizin IoT cihazınızdan kullanıldığında iyi çalışmasını sağlar.
 
-Görüntü sınıflandırıcıdan farklı olarak, yalnızca bir görüntüyü etiketleyemezsiniz. Bunun yerine, model tarafından tespit edilen her sınır kutusunu gözden geçirmeniz gerekir. Eğer kutu yanlış bir şeyin etrafındaysa silinmesi, yanlış bir konumdaysa düzeltilmesi gerekir.
+Görüntü sınıflandırıcısından farklı olarak, bir görsele yalnızca etiket ekleyemezsiniz. Bunun yerine, modelin algıladığı her sınırlayıcı kutuyu gözden geçirmeniz gerekir. Kutu yanlış nesneyi çevreliyorsa silinmeli, yanlış konumdaysa düzeltilmelidir.
 
-### Görev - Modeli Yeniden Eğitme
+### Görev - modeli yeniden eğitme
 
-1. IoT cihazınızdan bir dizi görüntü yakaladığınızdan emin olun.
+1. IoT cihazınızı kullanarak çeşitli görüntüler yakaladığınızdan emin olun.
 
-1. **Predictions** sekmesinden bir görüntü seçin. Tespit edilen nesnelerin sınır kutularını gösteren kırmızı kutular göreceksiniz.
+1. Aşağıdaki **Tahminler** sekmesinden bir görsel seçin. Algılanan nesnelerin sınırlayıcı kutularını gösteren kırmızı kutular göreceksiniz.
 
-1. Her sınır kutusunu gözden geçirin. Önce kutuyu seçin ve bir açılır pencere etiketi gösterecektir. Gerekirse sınır kutusunun boyutunu ayarlamak için köşelerdeki tutamaçları kullanın. Etiket yanlışsa, **X** düğmesiyle kaldırın ve doğru etiketi ekleyin. Sınır kutusu bir nesne içermiyorsa, çöp kutusu düğmesiyle silin.
+1. Her sınırlayıcı kutuyu tek tek inceleyin. Önce kutuyu seçtiğinizde etiketi gösteren bir açılır pencere görünür. Gerekirse boyutunu ayarlamak için sınırlayıcı kutunun köşelerindeki tutamaçları kullanın. Etiket yanlışsa **X** düğmesiyle kaldırıp doğru etiketi ekleyin. Sınırlayıcı kutu bir nesneyi içermiyorsa çöp kutusu düğmesiyle silin.
 
-1. Düzenleyiciyi kapattığınızda, görüntü **Predictions** sekmesinden **Training Images** sekmesine taşınacaktır. Tüm tahminler için bu işlemi tekrarlayın.
+1. İşiniz bittiğinde düzenleyiciyi kapatın; görsel **Tahminler** sekmesinden **Eğitim Görselleri** sekmesine taşınır. Tüm tahminler için bu işlemi tekrarlayın.
 
-1. **Train** düğmesini kullanarak modelinizi yeniden eğitin. Eğitim tamamlandıktan sonra sürümü yayınlayın ve IoT cihazınızı yeni sürümün URL'sini kullanacak şekilde güncelleyin.
+1. Modelinizi yeniden eğitmek için **Eğit** düğmesini kullanın. Eğitim tamamlandığında yinelemeyi yayımlayın ve IoT cihazınızı yeni yinelemenin URL'sini kullanacak şekilde güncelleyin.
 
 1. Kodunuzu yeniden dağıtın ve IoT cihazınızı test edin.
 
-## Stok Sayma
+## Stok sayma
 
-Tespit edilen nesnelerin sayısı ve sınır kutularının bir kombinasyonunu kullanarak, bir raftaki stokları sayabilirsiniz.
+Algılanan nesnelerin sayısını ve sınırlayıcı kutuları birlikte kullanarak raftaki stokları sayabilirsiniz.
 
-### Görev - Stok Sayma
+### Görev - stok sayma
 
-IoT cihazınızdan nesne dedektöründen alınan sonuçları kullanarak stok saymak için aşağıdaki ilgili rehberi takip edin:
+IoT cihazınızdaki nesne algılayıcısının sonuçlarını kullanarak stok saymak için aşağıdaki ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-count-stock.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal cihaz](single-board-computer-count-stock.md)
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Yanlış stokları tespit edebilir misiniz? Modelinizi birden fazla nesne üzerinde eğitin, ardından uygulamanızı yanlış stok tespit edildiğinde sizi uyarması için güncelleyin.
+Yanlış stokları algılayabilir misiniz? Modelinizi birden fazla nesneyle eğitin, ardından yanlış stok algılandığında uyarı verecek şekilde uygulamanızı güncelleyin.
 
-Belki bunu bir adım ileri götürerek aynı rafta yan yana duran stokları tespit edin ve sınır kutularına limitler tanımlayarak bir şeyin yanlış yere konulup konulmadığını görün.
+Bunu daha da ileri götürerek aynı raftaki yan yana duran stokları algılayabilir ve sınırlayıcı kutular için sınırlar belirleyerek bir şeyin yanlış yere konup konmadığını görebilirsiniz.
 
-## Ders Sonrası Test
+## Ders sonrası kısa sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Ders sonrası kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-* Microsoft Docs'taki [Edge'de stok tükenme tespiti desen rehberinden](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn) uçtan uca bir stok tespit sistemi nasıl tasarlanacağını öğrenin.
-* IoT ve bulut hizmetlerini birleştirerek uçtan uca perakende çözümleri oluşturmanın diğer yollarını öğrenmek için bu [Perakende çözümünün perde arkası - Hands On! YouTube videosunu](https://www.youtube.com/watch?v=m3Pc300x2Mw) izleyin.
+* Uçtan uca bir stok algılama sisteminin mimarisini oluşturma hakkında daha fazla bilgi için şu kaynağa bakın: [Microsoft Docs'taki uçta stokta yok algılama örüntü kılavuzu](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Çeşitli IoT ve bulut hizmetlerini bir araya getirerek uçtan uca perakende çözümleri oluşturmanın diğer yollarını öğrenmek için şu videoyu izleyin: [Bir perakende çözümünün perde arkası - Uygulamalı! YouTube videosu](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Ödev
 
-[Nesne dedektörünüzü uçta kullanın](assignment.md)
+[Nesne algılayıcınızı uçta kullanın](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

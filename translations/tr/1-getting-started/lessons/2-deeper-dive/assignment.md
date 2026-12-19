@@ -1,17 +1,19 @@
-# Mikrodenetleyiciler ve Tek Kartlı Bilgisayarları Karşılaştırın ve Kıyaslayın
+# Mikrodenetleyicileri ve tek kartlı bilgisayarları karşılaştırın ve aralarındaki farkları belirtin
 
 ## Talimatlar
 
-Bu ders mikrodenetleyiciler ve tek kartlı bilgisayarları ele aldı. Onları karşılaştıran ve kıyaslayan bir tablo oluşturun ve mikrodenetleyiciyi tek kartlı bir bilgisayara tercih etmenizin en az 2 nedenini ve tek kartlı bir bilgisayarı mikrodenetleyiciye tercih etmenizin en az 2 nedenini not edin.
+Bu derste mikrodenetleyiciler ve tek kartlı bilgisayarlar ele alındı. Bunları karşılaştıran ve aralarındaki farkları belirten bir tablo oluşturun; ayrıca tek kartlı bilgisayar yerine mikrodenetleyici kullanmanız için en az 2 nedeni ve mikrodenetleyici yerine tek kartlı bilgisayar kullanmanız için en az 2 nedeni belirtin.
 
-## Değerlendirme Ölçütleri
+## Değerlendirme ölçütleri
 
-| Kriter | Mükemmel | Yeterli | Geliştirmeye Açık |
-| ------- | -------- | ------- | ----------------- |
-| Mikrodenetleyiciler ile tek kartlı bilgisayarları karşılaştıran bir tablo oluşturma | Mikrodenetleyiciler ve tek kartlı bilgisayarları doğru bir şekilde karşılaştıran ve kıyaslayan birden fazla madde içeren bir liste oluşturdu | Sadece birkaç madde içeren bir liste oluşturdu | Sadece bir madde veya hiç madde oluşturamadı |
-| Birini diğerine tercih etme nedenleri | Mikrodenetleyiciler için 2 veya daha fazla neden ve tek kartlı bilgisayarlar için 2 veya daha fazla neden sunabildi | Mikrodenetleyiciler için yalnızca 1-2 neden ve tek kartlı bilgisayarlar için yalnızca 1-2 neden sunabildi | Mikrodenetleyiciler veya tek kartlı bilgisayarlar için 1 veya daha fazla neden sunamadı |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+| Mikrodenetleyicileri tek kartlı bilgisayarlarla karşılaştıran bir tablo oluşturun | Karşılaştırma ve farkları belirtme amacıyla birden fazla madde içeren bir liste doğru şekilde oluşturdu | Yalnızca birkaç maddeden oluşan bir liste oluşturdu | Karşılaştırma ve farkları belirtme amacıyla yalnızca bir madde bulabildi veya hiç madde bulamadı |
+| Birini diğerine tercih etme nedenleri | Mikrodenetleyicileri tercih etmek için 2 veya daha fazla, tek kartlı bilgisayarları tercih etmek için de 2 veya daha fazla neden sunabildi | Mikrodenetleyicileri tercih etmek için yalnızca 1-2, tek kartlı bilgisayarları tercih etmek için de yalnızca 1-2 neden sunabildi | Mikrodenetleyicileri veya tek kartlı bilgisayarları tercih etmek için bir ya da daha fazla neden sunamadı |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

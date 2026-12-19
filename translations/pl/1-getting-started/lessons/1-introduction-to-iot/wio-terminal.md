@@ -1,89 +1,89 @@
 # Wio Terminal
 
-[Wio Terminal od Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) to mikrokontroler kompatybilny z Arduino, wyposażony w WiFi, kilka wbudowanych czujników i elementów wykonawczych, a także porty umożliwiające dodanie kolejnych czujników i elementów wykonawczych za pomocą ekosystemu sprzętowego o nazwie [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+Płytka [Wio Terminal firmy Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) to mikrokontroler zgodny z Arduino, wyposażony we wbudowane Wi-Fi oraz czujniki i elementy wykonawcze, a także porty umożliwiające podłączanie kolejnych czujników i elementów wykonawczych za pomocą ekosystemu sprzętowego o nazwie [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![Wio Terminal od Seeed Studios](../../../../../translated_images/pl/wio-terminal.b8299ee16587db9a.webp)
+![Wio Terminal firmy Seeed Studios](../../../../../translated_images/pl/wio-terminal.b8299ee16587db9a.webp)
 
 ## Konfiguracja
 
-Aby korzystać z Wio Terminal, musisz zainstalować na swoim komputerze darmowe oprogramowanie. Przed połączeniem urządzenia z WiFi konieczna będzie również aktualizacja oprogramowania układowego Wio Terminal.
+Aby korzystać z Wio Terminal, musisz zainstalować na komputerze bezpłatne oprogramowanie. Przed połączeniem Wio Terminal z siecią Wi-Fi musisz również zaktualizować jego oprogramowanie układowe.
 
-### Zadanie - konfiguracja
+### Zadanie — konfiguracja
 
-Zainstaluj wymagane oprogramowanie i zaktualizuj firmware.
+Zainstaluj wymagane oprogramowanie i zaktualizuj oprogramowanie układowe.
 
-1. Zainstaluj Visual Studio Code (VS Code). To edytor, którego będziesz używać do pisania kodu urządzenia w językach C/C++. Zapoznaj się z [dokumentacją VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn), aby uzyskać instrukcje dotyczące instalacji.
+1. Zainstaluj Visual Studio Code (VS Code). To edytor, w którym będziesz pisać kod urządzenia w języku C/C++. Instrukcje instalacji VS Code znajdziesz w [dokumentacji VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-    > 💁 Innym popularnym środowiskiem IDE do programowania Arduino jest [Arduino IDE](https://www.arduino.cc/en/software). Jeśli już znasz to narzędzie, możesz go używać zamiast VS Code i PlatformIO, ale lekcje będą oparte na instrukcjach dla VS Code.
+    > 💁 Innym popularnym środowiskiem IDE do programowania Arduino jest [Arduino IDE](https://www.arduino.cc/en/software). Jeśli znasz już to narzędzie, możesz używać go zamiast VS Code i PlatformIO, ale instrukcje w tych lekcjach będą dotyczyć korzystania z VS Code.
 
-1. Zainstaluj rozszerzenie PlatformIO dla VS Code. To rozszerzenie wspiera programowanie mikrokontrolerów w językach C/C++. Zapoznaj się z [dokumentacją rozszerzenia PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide), aby dowiedzieć się, jak je zainstalować w VS Code. Rozszerzenie to wymaga rozszerzenia Microsoft C/C++, które zostanie automatycznie zainstalowane wraz z PlatformIO.
+1. Zainstaluj rozszerzenie PlatformIO do VS Code. To rozszerzenie do VS Code obsługuje programowanie mikrokontrolerów w języku C/C++. Instrukcje instalacji tego rozszerzenia w VS Code znajdziesz w [dokumentacji rozszerzenia PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) . To rozszerzenie wymaga rozszerzenia Microsoft C/C++ do obsługi kodu w C i C++, a rozszerzenie C/C++ instaluje się automatycznie podczas instalacji PlatformIO.
 
-1. Podłącz Wio Terminal do komputera. Wio Terminal posiada port USB-C na spodzie, który należy podłączyć do portu USB w komputerze. W zestawie znajduje się kabel USB-C do USB-A, ale jeśli Twój komputer ma tylko porty USB-C, będziesz potrzebować kabla USB-C lub adaptera USB-A do USB-C.
+1. Podłącz Wio Terminal do komputera. Wio Terminal ma na spodzie port USB-C, który należy podłączyć do portu USB w komputerze. Do Wio Terminal dołączono przewód USB-C–USB-A, ale jeśli komputer ma tylko porty USB-C, potrzebny będzie przewód USB-C lub adapter USB-A–USB-C.
 
-1. Postępuj zgodnie z instrukcjami w [dokumentacji Wio Terminal Wiki WiFi Overview](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/), aby skonfigurować Wio Terminal i zaktualizować firmware.
+1. Postępuj zgodnie z instrukcjami zawartymi w [dokumentacji WiFi Overview w wiki Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) , aby skonfigurować Wio Terminal i zaktualizować oprogramowanie układowe.
 
-## Hello World
+## Witaj, świecie
 
-Tradycyjnie, zaczynając pracę z nowym językiem programowania lub technologią, tworzy się aplikację 'Hello World' – mały program, który wyświetla tekst, np. `"Hello World"`, aby upewnić się, że wszystkie narzędzia są poprawnie skonfigurowane.
+Tradycyjnie, rozpoczynając naukę nowego języka programowania lub technologii, tworzy się aplikację „Witaj, świecie” — niewielki program, który wyświetla coś takiego jak tekst `"Hello World"` , aby pokazać, że wszystkie narzędzia są prawidłowo skonfigurowane.
 
-Aplikacja Hello World dla Wio Terminal pozwoli upewnić się, że Visual Studio Code zostało poprawnie zainstalowane z PlatformIO i skonfigurowane do pracy z mikrokontrolerami.
+Aplikacja „Witaj, świecie” dla Wio Terminal pozwoli sprawdzić, czy Visual Studio Code jest prawidłowo zainstalowany wraz z PlatformIO i skonfigurowany do programowania mikrokontrolerów.
 
 ### Utwórz projekt PlatformIO
 
 Pierwszym krokiem jest utworzenie nowego projektu w PlatformIO skonfigurowanego dla Wio Terminal.
 
-#### Zadanie - utwórz projekt PlatformIO
+#### Zadanie — utworzenie projektu PlatformIO
 
 Utwórz projekt PlatformIO.
 
-1. Podłącz Wio Terminal do komputera.
+1. Podłącz Wio Terminal do komputera
 
-1. Uruchom VS Code.
+1. Uruchom VS Code
 
-1. Ikona PlatformIO będzie widoczna na pasku menu bocznego:
+1. Ikona PlatformIO będzie widoczna na bocznym pasku menu:
 
     ![Opcja menu PlatformIO](../../../../../translated_images/pl/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Wybierz tę opcję, a następnie wybierz *PIO Home -> Open*.
+    Wybierz tę pozycję menu, a następnie wybierz *Strona główna PIO —> Otwórz*
 
-    ![Opcja otwarcia PlatformIO](../../../../../translated_images/pl/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![Opcja otwierania PlatformIO](../../../../../translated_images/pl/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Na ekranie powitalnym wybierz przycisk **+ New Project**.
+1. Na ekranie powitalnym wybierz przycisk **+ Nowy projekt** button
 
     ![Przycisk nowego projektu](../../../../../translated_images/pl/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Skonfiguruj projekt w *Project Wizard*:
+1. Skonfiguruj projekt w *Kreatorze projektu*:
 
-    1. Nazwij swój projekt `nightlight`.
+    1. Nadaj nazwę projektowi `nightlight`
 
-    1. W polu *Board* wpisz `WIO`, aby przefiltrować listę, i wybierz *Seeeduino Wio Terminal*.
+    1. Z listy rozwijanej *Płytka* wpisz `WIO` , aby przefiltrować płytki, a następnie wybierz *Seeeduino Wio Terminal*
 
-    1. Pozostaw *Framework* jako *Arduino*.
+    1. Pozostaw *Framework* ustawiony na *Arduino*
 
-    1. Zaznacz pole *Use default location* lub odznacz je i wybierz lokalizację dla swojego projektu.
+    1. Pozostaw zaznaczone pole wyboru *Użyj domyślnej lokalizacji* albo odznacz je i wybierz lokalizację projektu
 
-    1. Kliknij przycisk **Finish**.
+    1. Wybierz przycisk **Zakończ** button
 
     ![Ukończony kreator projektu](../../../../../translated_images/pl/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO pobierze potrzebne komponenty do kompilacji kodu dla Wio Terminal i utworzy Twój projekt. Może to potrwać kilka minut.
+    PlatformIO pobierze komponenty potrzebne do kompilowania kodu dla Wio Terminal i utworzy projekt. Może to potrwać kilka minut.
 
-### Zbadaj projekt PlatformIO
+### Zapoznaj się z projektem PlatformIO
 
-Eksplorator VS Code pokaże kilka plików i folderów utworzonych przez kreator PlatformIO.
+Eksplorator VS Code wyświetli pliki i foldery utworzone przez kreator PlatformIO.
 
 #### Foldery
 
-* `.pio` - ten folder zawiera dane tymczasowe potrzebne PlatformIO, takie jak biblioteki czy skompilowany kod. Jest automatycznie odtwarzany po usunięciu i nie musisz go dodawać do systemu kontroli wersji, jeśli udostępniasz projekt np. na GitHubie.
-* `.vscode` - ten folder zawiera konfigurację używaną przez PlatformIO i VS Code. Jest automatycznie odtwarzany po usunięciu i nie musisz go dodawać do systemu kontroli wersji, jeśli udostępniasz projekt np. na GitHubie.
-* `include` - ten folder jest przeznaczony na zewnętrzne pliki nagłówkowe potrzebne przy dodawaniu dodatkowych bibliotek do kodu. Nie będziesz używać tego folderu w tych lekcjach.
-* `lib` - ten folder jest przeznaczony na zewnętrzne biblioteki, które chcesz wywoływać w swoim kodzie. Nie będziesz używać tego folderu w tych lekcjach.
-* `src` - ten folder zawiera główny kod źródłowy Twojej aplikacji. Na początku będzie zawierał tylko jeden plik - `main.cpp`.
-* `test` - ten folder jest przeznaczony na testy jednostkowe Twojego kodu.
+* `.pio` — ten folder zawiera tymczasowe dane potrzebne PlatformIO, takie jak biblioteki lub skompilowany kod. Jeśli zostanie usunięty, utworzy się ponownie automatycznie. Nie trzeba dodawać go do systemu kontroli wersji kodu źródłowego, jeśli udostępniasz projekt w serwisach takich jak GitHub.
+* `.vscode` — ten folder zawiera konfigurację używaną przez PlatformIO i VS Code. Jeśli zostanie usunięty, utworzy się ponownie automatycznie. Nie trzeba dodawać go do systemu kontroli wersji kodu źródłowego, jeśli udostępniasz projekt w serwisach takich jak GitHub.
+* `include` — ten folder służy do przechowywania zewnętrznych plików nagłówkowych potrzebnych po dodaniu do kodu dodatkowych bibliotek. W żadnej z tych lekcji nie będziesz korzystać z tego folderu.
+* `lib` — ten folder służy do przechowywania zewnętrznych bibliotek, których chcesz używać w kodzie. W żadnej z tych lekcji nie będziesz korzystać z tego folderu.
+* `src` — ten folder zawiera główny kod źródłowy aplikacji. Początkowo będzie zawierał jeden plik — `main.cpp`.
+* `test` — ten folder służy do przechowywania testów jednostkowych kodu
 
 #### Pliki
 
-* `main.cpp` - ten plik w folderze `src` zawiera punkt wejścia Twojej aplikacji. Otwórz ten plik, a znajdziesz w nim następujący kod:
+* `main.cpp` — ten plik w folderze `src` zawiera punkt wejścia aplikacji. Otwórz go, a zobaczysz następujący kod:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ Eksplorator VS Code pokaże kilka plików i folderów utworzonych przez kreator 
     }
     ```
 
-    Po uruchomieniu urządzenia framework Arduino uruchomi funkcję `setup` raz, a następnie będzie wielokrotnie wykonywać funkcję `loop`, dopóki urządzenie nie zostanie wyłączone.
+    Po uruchomieniu urządzenia framework Arduino jednokrotnie wywoła funkcję `setup` , a następnie będzie ją uruchamiać wielokrotnie, aż do wyłączenia urządzenia. `loop` funkcję
 
-* `.gitignore` - ten plik zawiera listę plików i katalogów, które mają być ignorowane podczas dodawania kodu do systemu kontroli wersji git, np. podczas przesyłania na repozytorium GitHub.
+* `.gitignore` — ten plik zawiera listę plików i katalogów, które należy ignorować podczas dodawania kodu do systemu kontroli wersji Git, na przykład przy przesyłaniu go do repozytorium w serwisie GitHub.
 
-* `platformio.ini` - ten plik zawiera konfigurację dla Twojego urządzenia i aplikacji. Otwórz ten plik, a znajdziesz w nim następujący kod:
+* `platformio.ini` — ten plik zawiera konfigurację urządzenia i aplikacji. Otwórz go, a zobaczysz następujący kod:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ Eksplorator VS Code pokaże kilka plików i folderów utworzonych przez kreator 
     framework = arduino
     ```
 
-    Sekcja `[env:seeed_wio_terminal]` zawiera konfigurację dla Wio Terminal. Możesz mieć wiele sekcji `env`, aby Twój kod mógł być kompilowany dla różnych płytek.
+    Sekcja `[env:seeed_wio_terminal]` zawiera konfigurację Wio Terminal. Możesz mieć wiele `env` sekcji, aby kompilować kod dla różnych płytek.
 
-    Pozostałe wartości odpowiadają konfiguracji z kreatora projektu:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` definiuje sprzęt używany przez Wio Terminal (mikrokontroler oparty na ATSAMD51).
-  * `board = seeed_wio_terminal` definiuje typ płytki mikrokontrolera (Wio Terminal).
-  * `framework = arduino` definiuje, że projekt korzysta z frameworka Arduino.
+  * `platform = atmelsam` określa sprzęt używany przez Wio Terminal (mikrokontroler oparty na układzie ATSAMD51)
+  * `board = seeed_wio_terminal` określa typ płytki z mikrokontrolerem (Wio Terminal)
+  * `framework = arduino` określa, że projekt korzysta z frameworka Arduino.
 
-### Napisz aplikację Hello World
+### Napisz aplikację „Witaj, świecie”
 
-Teraz jesteś gotowy, aby napisać aplikację Hello World.
+Możesz już napisać aplikację „Witaj, świecie”.
 
-#### Zadanie - napisz aplikację Hello World
+#### Zadanie — napisz aplikację „Witaj, świecie”
 
-Napisz aplikację Hello World.
+Napisz aplikację „Witaj, świecie”.
 
-1. Otwórz plik `main.cpp` w VS Code.
+1. Otwórz plik `main.cpp` w VS Code
 
-1. Zmień kod na następujący:
+1. Zmień kod tak, aby odpowiadał poniższemu:
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ Napisz aplikację Hello World.
     }
     ```
 
-    Funkcja `setup` inicjalizuje połączenie z portem szeregowym – w tym przypadku portem USB, który łączy Wio Terminal z komputerem. Parametr `9600` to [prędkość transmisji](https://wikipedia.org/wiki/Symbol_rate) (znana również jako Symbol rate), czyli szybkość przesyłania danych przez port szeregowy w bitach na sekundę. Ustawienie to oznacza, że przesyłane jest 9 600 bitów (0 i 1) danych na sekundę. Następnie funkcja czeka, aż port szeregowy będzie gotowy.
+    Funkcja `setup` inicjuje połączenie z portem szeregowym — w tym przypadku portem USB używanym do podłączenia Wio Terminal do komputera. Parametr `9600` określa [szybkość transmisji](https://wikipedia.org/wiki/Symbol_rate) (znaną również jako szybkość symboli), czyli szybkość przesyłania danych przez port szeregowy w bitach na sekundę. To ustawienie oznacza, że przesyłanych jest 9600 bitów (zer i jedynek) danych na sekundę. Następnie funkcja czeka, aż port szeregowy będzie gotowy.
 
-    Funkcja `loop` wysyła linię `Hello World!` do portu szeregowego, czyli znaki `Hello World!` wraz ze znakiem nowej linii. Następnie usypia na 5 000 milisekund, czyli 5 sekund. Po zakończeniu funkcji `loop` jest ona uruchamiana ponownie, i tak w kółko, dopóki mikrokontroler jest włączony.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Wprowadź Wio Terminal w tryb przesyłania. Będziesz musiał to robić za każdym razem, gdy przesyłasz nowy kod na urządzenie:
+1. Przełącz Wio Terminal w tryb przesyłania programu. Trzeba to zrobić za każdym razem, gdy przesyłasz nowy kod do urządzenia:
 
-    1. Dwukrotnie szybko przesuń przełącznik zasilania w dół – za każdym razem wróci on do pozycji włączonej.
+    1. Szybko dwukrotnie przesuń w dół przełącznik zasilania — za każdym razem sam wróci do pozycji włączonej.
 
-    1. Sprawdź niebieską diodę LED statusu po prawej stronie portu USB. Powinna pulsować.
+    1. Sprawdź niebieską diodę stanu po prawej stronie portu USB. Powinna pulsować.
     
-    [![Film pokazujący, jak wprowadzić Wio Terminal w tryb przesyłania](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    [![Film pokazujący, jak przełączyć Wio Terminal w tryb przesyłania programu](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
     
-    Kliknij obrazek powyżej, aby obejrzeć film pokazujący, jak to zrobić.
+    Kliknij powyższy obraz, aby obejrzeć film instruktażowy.
 
-1. Skompiluj i prześlij kod na Wio Terminal.
+1. Skompiluj i prześlij kod do Wio Terminal
 
-    1. Otwórz paletę poleceń VS Code.
+    1. Otwórz paletę poleceń VS Code
 
-    1. Wpisz `PlatformIO Upload`, aby wyszukać opcję przesyłania, i wybierz *PlatformIO: Upload*.
+    1. Wpisz `PlatformIO Upload` , aby wyszukać opcję przesyłania programu, a następnie wybierz *PlatformIO: Upload*
 
-        ![Opcja przesyłania PlatformIO w palecie poleceń](../../../../../translated_images/pl/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![Opcja przesyłania programu PlatformIO w palecie poleceń](../../../../../translated_images/pl/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO automatycznie skompiluje kod, jeśli będzie to konieczne, przed przesłaniem.
+        W razie potrzeby PlatformIO automatycznie skompiluje kod przed jego przesłaniem.
 
-    1. Kod zostanie skompilowany i przesłany na Wio Terminal.
+    1. Kod zostanie skompilowany i przesłany do Wio Terminal
 
-        > 💁 Jeśli korzystasz z macOS, pojawi się powiadomienie o *DISK NOT EJECTED PROPERLY*. Dzieje się tak, ponieważ Wio Terminal jest montowany jako dysk w procesie flashowania, a następnie odłączany, gdy skompilowany kod jest zapisywany na urządzeniu. Możesz zignorować to powiadomienie.
+        > 💁 Jeśli używasz systemu macOS, pojawi się powiadomienie o *NIEPRAWIDŁOWYM WYSUNIĘCIU DYSKU* . Dzieje się tak, ponieważ w trakcie wgrywania Wio Terminal jest montowany jako dysk, a po zapisaniu skompilowanego kodu w urządzeniu zostaje odłączony. Możesz zignorować to powiadomienie.
 
-    ⚠️ Jeśli pojawią się błędy dotyczące niedostępności portu przesyłania, upewnij się, że Wio Terminal jest podłączony do komputera, włączony za pomocą przełącznika po lewej stronie ekranu i ustawiony w tryb przesyłania. Zielona dioda na spodzie powinna być włączona, a niebieska dioda powinna pulsować. Jeśli nadal występuje błąd, ponownie dwukrotnie szybko przesuń przełącznik zasilania w dół, aby wymusić tryb przesyłania, i spróbuj ponownie.
+    ⚠️ Jeśli pojawią się błędy informujące, że port przesyłania jest niedostępny, najpierw upewnij się, że Wio Terminal jest podłączony do komputera, włączony przełącznikiem po lewej stronie ekranu i ustawiony w trybie przesyłania programu. Zielona dioda na spodzie powinna świecić, a niebieska pulsować. Jeśli błąd nadal występuje, ponownie szybko dwukrotnie przesuń w dół przełącznik/wyłączania w dół, aby wymusić przejście Wio Terminal w tryb przesyłania programu, a następnie ponów próbę przesłania kodu.
 
-PlatformIO posiada Monitor Szeregowy, który pozwala monitorować dane przesyłane przez kabel USB z Wio Terminal. Dzięki temu możesz obserwować dane wysyłane przez polecenie `Serial.println("Hello World");`.
+PlatformIO ma Monitor portu szeregowego, który może monitorować dane przesyłane przewodem USB z Wio Terminal. Umożliwia to obserwowanie danych wysyłanych przez polecenie `Serial.println("Hello World");` .
 
-1. Otwórz paletę poleceń VS Code.
+1. Otwórz paletę poleceń VS Code
 
-1. Wpisz `PlatformIO Serial`, aby wyszukać opcję Monitora Szeregowego, i wybierz *PlatformIO: Serial Monitor*.
+1. Wpisz `PlatformIO Serial` , aby wyszukać opcję Monitora portu szeregowego, a następnie wybierz *PlatformIO: Serial Monitor*
 
-    ![Opcja Monitora Szeregowego PlatformIO w palecie poleceń](../../../../../translated_images/pl/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![Opcja Monitora portu szeregowego PlatformIO w palecie poleceń](../../../../../translated_images/pl/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Otworzy się nowe okno terminala, a dane przesyłane przez port szeregowy będą wyświetlane w tym terminalu:
+    Otworzy się nowy terminal, w którym będą wyświetlane dane przesyłane przez port szeregowy:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,11 +201,15 @@ PlatformIO posiada Monitor Szeregowy, który pozwala monitorować dane przesyła
     Hello World
     ```
 
-    `Hello World` będzie wyświetlane w monitorze szeregowym co 5 sekund.
+    `Hello World` będzie co 5 sekund wyświetlać tekst w monitorze portu szeregowego.
 
-> 💁 Kod ten znajdziesz w folderze [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
-😀 Twój program 'Hello World' zakończył się sukcesem!
+😀 Program „Witaj, świecie” działa prawidłowo!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

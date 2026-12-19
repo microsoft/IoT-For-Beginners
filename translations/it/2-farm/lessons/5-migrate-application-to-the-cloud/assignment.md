@@ -2,31 +2,31 @@
 
 ## Istruzioni
 
-Il codice serverless può essere attivato da molteplici eventi, inclusi richieste HTTP. Puoi utilizzare i trigger HTTP per aggiungere un controllo manuale al tuo relè, permettendo a qualcuno di accendere o spegnere il relè tramite una richiesta web.
+Il codice serverless può essere attivato da molti eventi diversi, incluse le richieste HTTP. Puoi usare i trigger HTTP per aggiungere un controllo manuale al relè, consentendo a qualcuno di accenderlo o spegnerlo tramite una richiesta web.
 
-Per questo compito, devi aggiungere due trigger HTTP alla tua Functions App per accendere e spegnere il relè, riutilizzando ciò che hai imparato in questa lezione per inviare comandi al dispositivo.
+Per questo compito, devi aggiungere due trigger HTTP alla tua app Functions per accendere e spegnere il relè, riutilizzando ciò che hai imparato in questa lezione per inviare comandi al dispositivo.
 
 Alcuni suggerimenti:
 
-* Puoi aggiungere un trigger HTTP alla tua Functions App esistente con il seguente comando:
+* Puoi aggiungere un trigger HTTP alla tua app Functions esistente con il comando seguente:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Sostituisci `<trigger name>` con il nome del tuo trigger HTTP. Usa qualcosa come `relay_on` e `relay_off`.
+    Sostituisci `<trigger name>` con il nome del tuo trigger HTTP. Puoi usare qualcosa come `relay_on` e `relay_off`
 
-* I trigger HTTP possono avere un controllo di accesso. Per impostazione predefinita, richiedono una chiave API specifica della funzione da passare con l'URL per essere eseguiti. Per questo compito, puoi rimuovere questa restrizione in modo che chiunque possa eseguire la funzione. Per farlo, aggiorna l'impostazione `authLevel` nel file `function.json` per i trigger HTTP con il seguente valore:
+* I trigger HTTP possono prevedere il controllo degli accessi. Per impostazione predefinita, richiedono che venga fornita nell'URL una chiave API specifica della funzione per eseguirla. Per questo compito, puoi rimuovere questa restrizione, in modo che chiunque possa eseguire la funzione. Per farlo, aggiorna l' `authLevel` impostazione nel file `function.json` per i trigger HTTP con il valore seguente:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Puoi leggere di più su questo controllo di accesso nella [documentazione sulle chiavi di accesso delle funzioni](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Puoi approfondire questo controllo degli accessi nella [documentazione sulle chiavi di accesso alle funzioni](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* I trigger HTTP supportano di default richieste GET e POST. Questo significa che puoi chiamarli utilizzando il tuo browser web - i browser web effettuano richieste GET.
+* Per impostazione predefinita, i trigger HTTP supportano le richieste GET e POST. Ciò significa che puoi richiamarli usando il browser web: i browser web effettuano richieste GET.
 
-    Quando esegui la tua Functions App localmente, vedrai l'URL del trigger:
+    Quando esegui localmente la tua app Functions, vedrai l'URL del trigger:
 
     ```output
     Functions:
@@ -38,22 +38,26 @@ Alcuni suggerimenti:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Incolla l'URL nel tuo browser e premi `Invio`, oppure `Ctrl+clic` (`Cmd+clic` su macOS) sul link nella finestra del terminale in VS Code per aprirlo nel browser predefinito. Questo eseguirà il trigger.
+    Incolla l'URL nel browser e premi `return`, oppure `Ctrl+click` (`Cmd+click` su macOS) il collegamento nella finestra del terminale in VS Code per aprirlo nel browser predefinito. In questo modo verrà eseguito il trigger.
 
-    > 💁 Nota che l'URL contiene `/api` - i trigger HTTP sono di default nel sottodominio `api`.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Quando distribuisci la Functions App, l'URL del trigger HTTP sarà:
+* Quando distribuisci l'app Functions, l'URL del trigger HTTP sarà:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Dove `<functions app name>` è il nome della tua Functions App, e `<trigger name>` è il nome del tuo trigger.
+    dove `<functions app name>` è il nome della tua app Functions e `<trigger name>` è il nome del tuo trigger.
 
-## Rubrica
+## Griglia di valutazione
 
-| Criteri | Esemplare | Adeguato | Da migliorare |
-| -------- | --------- | -------- | ------------- |
-| Creare trigger HTTP | Creati 2 trigger per accendere e spegnere il relè, con nomi appropriati | Creato un trigger con un nome appropriato | Non è stato possibile creare alcun trigger |
-| Controllare il relè dai trigger HTTP | È stato possibile collegare entrambi i trigger a IoT Hub e controllare il relè correttamente | È stato possibile collegare un trigger a IoT Hub e controllare il relè correttamente | Non è stato possibile collegare i trigger a IoT Hub |
+| Criteri | Eccellente | Adeguato | Da migliorare |
+| -------- | --------- | -------- | ----------------- |
+| Creare trigger HTTP | Sono stati creati 2 trigger con nomi appropriati per accendere e spegnere il relè | È stato creato un trigger con un nome appropriato | Non è stato possibile creare alcun trigger |
+| Controllare il relè dai trigger HTTP | È stato possibile collegare entrambi i trigger a IoT Hub e controllare correttamente il relè | È stato possibile collegare un trigger a IoT Hub e controllare correttamente il relè | Non è stato possibile collegare i trigger a IoT Hub |
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

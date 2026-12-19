@@ -1,12 +1,12 @@
 # IoT Edge çalıştıran bir sanal makine oluşturma
 
-Azure'da, bulutta bir bilgisayar olan ve istediğiniz şekilde yapılandırabileceğiniz, kendi yazılımınızı çalıştırabileceğiniz bir sanal makine oluşturabilirsiniz.
+Azure'da bir sanal makine oluşturabilirsiniz; bu, buluttaki bir bilgisayardır. İstediğiniz şekilde yapılandırabilir ve üzerinde kendi yazılımlarınızı çalıştırabilirsiniz.
 
-> 💁 Sanal makineler hakkında daha fazla bilgiyi [Wikipedia'daki Sanal Makine sayfasında](https://wikipedia.org/wiki/Virtual_machine) bulabilirsiniz.
+> 💁 Sanal makineler hakkında daha fazla bilgiyi şu sayfada bulabilirsiniz: [Wikipedia'daki Virtual Machine sayfası](https://wikipedia.org/wiki/Virtual_machine).
 
 ## Görev - IoT Edge sanal makinesi kurma
 
-1. Azure IoT Edge'in önceden yüklü olduğu bir sanal makine oluşturmak için aşağıdaki komutu çalıştırın:
+1. Azure IoT Edge'in önceden yüklü olduğu bir VM oluşturmak için aşağıdaki komutu çalıştırın:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ Azure'da, bulutta bir bilgisayar olan ve istediğiniz şekilde yapılandırabile
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    `<vm_name>` yerine bu sanal makine için bir ad yazın. Bu adın küresel olarak benzersiz olması gerektiğinden, adın sonuna kendi adınızı veya başka bir değer ekleyerek `fruit-quality-detector-vm-` gibi bir şey kullanabilirsiniz.
+    Şunu değiştirin: `<vm_name>` bu sanal makine için bir adla. Bu adın küresel olarak benzersiz olması gerekir; bu nedenle `fruit-quality-detector-vm-` sonuna adınızı veya başka bir değeri eklediğiniz benzeri bir ad kullanın.
 
-    `<username>` ve `<password>` yerine sanal makineye giriş yapmak için kullanacağınız bir kullanıcı adı ve şifre yazın. Bu bilgilerin nispeten güvenli olması gerektiğinden, admin/password gibi basit kombinasyonlar kullanamazsınız.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    `<connection_string>` yerine `fruit-quality-detector-edge` IoT Edge cihazınızın bağlantı dizesini yazın.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Bu komut, `DS1 v2` kategorisinde bir sanal makine oluşturacaktır. Bu kategoriler, makinenin ne kadar güçlü olduğunu ve dolayısıyla ne kadar maliyetli olduğunu belirtir. Bu sanal makine 1 CPU ve 3.5GB RAM'e sahiptir.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Bu sanal makinelerin güncel fiyatlarını [Azure Sanal Makine fiyat rehberinde](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn) görebilirsiniz.
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Sanal makine oluşturulduktan sonra, IoT Edge runtime otomatik olarak yüklenecek ve `fruit-quality-detector-edge` cihazınız olarak IoT Hub'a bağlanacak şekilde yapılandırılacaktır.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Görüntü sınıflandırıcısını bu sanal makineden çağırmak için IP adresine veya DNS adına ihtiyacınız olacak. Bunu öğrenmek için aşağıdaki komutu çalıştırın:
+1. Görüntü sınıflandırıcısını bu VM'den çağırmak için VM'nin IP adresine veya DNS adına ihtiyacınız olacak. Bunu almak için aşağıdaki komutu çalıştırın:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Azure'da, bulutta bir bilgisayar olan ve istediğiniz şekilde yapılandırabile
                --show-details
     ```
 
-    `PublicIps` veya `Fqdns` alanındaki değeri kopyalayın.
+    Şunlardan birinin `PublicIps` alanının ya da `Fqdns` alanının bir kopyasını alın.
 
-1. Sanal makineler maliyetlidir. Bu yazının yazıldığı sırada, bir DS1 sanal makinesi saatte yaklaşık 0,06 $ maliyetlidir. Maliyetleri düşürmek için sanal makineyi kullanmadığınız zaman kapatmalı ve bu projeyi tamamladıktan sonra silmelisiniz.
+1. VM'ler ücretlidir. Yazım sırasında, bir DS1 VM'nin maliyeti yaklaşık $0,06/saat. Maliyetleri düşük tutmak için kullanmadığınız zamanlarda VM'yi kapatmalı, bu projeyi bitirdiğinizde de silmelisiniz.
 
-    Sanal makinenizi her gün belirli bir saatte otomatik olarak kapanacak şekilde yapılandırabilirsiniz. Bu, kapatmayı unutursanız, otomatik kapanma zamanına kadar olan süre dışında faturalandırılmamanızı sağlar. Bunu ayarlamak için aşağıdaki komutu kullanın:
+    VM'nizi her gün belirli bir saatte otomatik olarak kapanacak şekilde yapılandırabilirsiniz. Böylece kapatmayı unutursanız otomatik kapanışa kadar geçen süreden daha fazlası için ücret ödemezsiniz. Bunu ayarlamak için aşağıdaki komutu kullanın:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@ Azure'da, bulutta bir bilgisayar olan ve istediğiniz şekilde yapılandırabile
                         --time <shutdown_time_utc>
     ```
 
-    `<vm_name>` yerine sanal makinenizin adını yazın.
+    Şunu değiştirin: `<vm_name>` sanal makinenizin adıyla.
 
-    `<shutdown_time_utc>` yerine sanal makinenin UTC saatine göre kapanmasını istediğiniz zamanı 4 haneli HHMM formatında yazın. Örneğin, UTC'de gece yarısı kapanmasını istiyorsanız, `0000` olarak ayarlayın. ABD'nin batı kıyısında saat 7:30PM için `0230` kullanabilirsiniz (ABD batı kıyısında 7:30PM, UTC'de 2:30AM'dir).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Görüntü sınıflandırıcınız bu edge cihazında çalışacak ve port 80'de (standart HTTP portu) dinleyecektir. Varsayılan olarak, sanal makinelerde gelen bağlantı portları engellenmiştir, bu yüzden port 80'i etkinleştirmeniz gerekecek. Portlar, ağ güvenlik gruplarında etkinleştirilir, bu yüzden önce sanal makinenizin ağ güvenlik grubunun adını bilmeniz gerekir. Bunu öğrenmek için aşağıdaki komutu çalıştırın:
+1. Görüntü sınıflandırıcınız bu uç cihazda çalışacak ve 80 numaralı bağlantı noktasını dinleyecek (standart HTTP bağlantı noktası). Varsayılan olarak sanal makinelerde gelen bağlantı noktaları engellenir; bu nedenle 80 numaralı bağlantı noktasını etkinleştirmeniz gerekir. Bağlantı noktaları ağ güvenlik gruplarında etkinleştirilir. Bu yüzden önce VM'nizin ağ güvenlik grubunun adını bulmanız gerekir. Aşağıdaki komutu kullanarak bulabilirsiniz:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    `Name` alanındaki değeri kopyalayın.
+    Şu `Name` alanının değerini kopyalayın.
 
-1. Port 80'i ağ güvenlik grubuna açmak için aşağıdaki komutu çalıştırın:
+1. Ağ güvenlik grubunda 80 numaralı bağlantı noktasını açan bir kural eklemek için aşağıdaki komutu çalıştırın:
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@ Azure'da, bulutta bir bilgisayar olan ve istediğiniz şekilde yapılandırabile
                         --nsg-name <nsg name>
     ```
 
-    `<nsg name>` yerine önceki adımda aldığınız ağ güvenlik grubu adını yazın.
+    Şunu değiştirin: `<nsg name>` önceki adımdaki ağ güvenlik grubu adıyla.
 
-### Görev - Maliyetleri azaltmak için sanal makinenizi yönetin
+### Görev - maliyetleri azaltmak için VM'nizi yönetme
 
-1. Sanal makinenizi kullanmadığınızda kapatmalısınız. Sanal makineyi kapatmak için aşağıdaki komutu kullanın:
+1. VM'nizi kullanmadığınız zamanlarda kapatmalısınız. VM'yi kapatmak için aşağıdaki komutu kullanın:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    `<vm_name>` yerine sanal makinenizin adını yazın.
+    Şunu değiştirin: `<vm_name>` sanal makinenizin adıyla.
 
-    > 💁 `az vm stop` adında bir komut vardır, ancak bu komut sanal makineyi durdurur ancak bilgisayarı size tahsis edilmiş halde tutar, bu yüzden hala çalışıyormuş gibi ödeme yaparsınız.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Sanal makineyi yeniden başlatmak için aşağıdaki komutu kullanın:
+1. VM'yi yeniden başlatmak için aşağıdaki komutu kullanın:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    `<vm_name>` yerine sanal makinenizin adını yazın.
+    Şunu değiştirin: `<vm_name>` sanal makinenizin adıyla.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

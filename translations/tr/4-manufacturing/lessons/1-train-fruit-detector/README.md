@@ -1,110 +1,110 @@
-# Meyve Kalite Dedektörü Eğitimi
+# Meyve kalitesi algılayıcısı eğitin
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-15.843d21afdc6fb2bb.webp)
+![Bu dersin sketchnote tarzı özeti](../../../../../translated_images/tr/lesson-15.843d21afdc6fb2bb.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için resme tıklayın.
+> Sketchnote çizimi: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu video, bu derste ele alınacak olan Azure Custom Vision hizmetine genel bir bakış sunar.
+Bu video, bu derste ele alınacak bir hizmet olan Azure Custom Vision hizmetine genel bir bakış sunuyor.
 
-[![Custom Vision – Makine Öğrenimi Kolaylaştırıldı | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – Makine Öğrenimini Kolaylaştırın | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Videoyu izlemek için yukarıdaki resme tıklayın
+> 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Ders öncesi sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Giriş
 
-Son yıllarda Yapay Zeka (AI) ve Makine Öğrenimi (ML) alanındaki gelişmeler, günümüz geliştiricilerine geniş bir yelpazede yetenekler sunuyor. ML modelleri, olgunlaşmamış meyveler gibi farklı şeyleri görüntülerde tanıyacak şekilde eğitilebilir ve bu, IoT cihazlarında, hasat sırasında veya fabrikalarda ve depolarda işleme sırasında ürünleri ayırmaya yardımcı olmak için kullanılabilir.
+Yapay Zekâdaki son yükseliş (YZ) ve Makine Öğrenimi (MÖ) günümüz geliştiricilerine çok çeşitli olanaklar sunuyor. MÖ modelleri, olgunlaşmamış meyveler de dahil olmak üzere görüntülerdeki farklı nesneleri tanıyacak şekilde eğitilebilir. Bu özellik, ürünleri hasat edilirken veya fabrikalarda ya da depolarda işlenirken ayırmaya yardımcı olmak için IoT cihazlarında kullanılabilir.
 
-Bu derste, görüntü sınıflandırmayı öğreneceksiniz - ML modellerini kullanarak farklı şeylerin görüntülerini ayırt etmeyi. İyi meyve ile kötü meyveyi, yani olgunlaşmamış, fazla olgunlaşmış, çürük veya ezilmiş meyveleri ayırt etmek için bir görüntü sınıflandırıcıyı nasıl eğiteceğinizi öğreneceksiniz.
+Bu derste, farklı nesnelerin görüntülerini birbirinden ayırt etmek için MÖ modellerinden yararlanan görüntü sınıflandırmasını öğreneceksiniz. Bir görüntü sınıflandırıcısını; iyi durumdaki meyvelerle kötü durumdaki, az ya da fazla olgunlaşmış, ezilmiş veya çürümüş meyveleri ayırt edecek şekilde eğitmeyi öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [AI ve ML kullanarak gıda ayırma](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Makine Öğrenimi ile görüntü sınıflandırma](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Bir görüntü sınıflandırıcı eğitme](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Görüntü sınıflandırıcınızı test etme](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Görüntü sınıflandırıcınızı yeniden eğitme](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Yiyecekleri ayırmak için YZ ve MÖ kullanımı](#using-ai-and-ml-to-sort-food)
+* [Makine Öğrenimi ile görüntü sınıflandırması](#image-classification-via-machine-learning)
+* [Bir görüntü sınıflandırıcısı eğitme](#train-an-image-classifier)
+* [Görüntü sınıflandırıcınızı test etme](#test-your-image-classifier)
+* [Görüntü sınıflandırıcınızı yeniden eğitme](#retrain-your-image-classifier)
 
-## AI ve ML Kullanarak Gıda Ayırma
+## Yiyecekleri ayırmak için YZ ve MÖ kullanımı
 
-Dünya nüfusunu beslemek zordur, özellikle de herkes için uygun fiyatlı gıda sağlamak açısından. En büyük maliyetlerden biri iş gücüdür, bu nedenle çiftçiler giderek artan bir şekilde otomasyon ve IoT gibi araçlara yöneliyorlar. Elle hasat yapmak emek yoğun (ve genellikle yorucu) bir iştir ve özellikle zengin ülkelerde makinelerle değiştirilmektedir. Ancak makinelerle hasat yapmanın maliyet tasarrufu sağlasa da bir dezavantajı vardır - hasat sırasında gıdaları ayırma yeteneği.
+Dünya nüfusunu doyurmak zordur; özellikle de yiyecekleri herkesin karşılayabileceği bir fiyata sunmak. En büyük maliyet kalemlerinden biri iş gücüdür. Bu nedenle çiftçiler, iş gücü maliyetlerini azaltmak için otomasyona ve IoT gibi araçlara giderek daha fazla yöneliyor. Elle hasat yapmak çok emek gerektirir (ve çoğu zaman insanı tüketen bir iştir), bu nedenle özellikle daha zengin ülkelerde yerini makinelere bırakıyor. Hasatta makine kullanmanın maliyet tasarrufuna rağmen bir dezavantajı var: Yiyecekleri hasat sırasında ayırabilme olanağının azalması.
 
-Tüm mahsuller eşit şekilde olgunlaşmaz. Örneğin, domatesler çoğunluğu hasat için hazır olduğunda hala dalında yeşil meyveler bulundurabilir. Bu meyveleri erken hasat etmek israf olsa da, çiftçi için her şeyi makinelerle hasat etmek ve olgunlaşmamış ürünleri daha sonra atmak daha ucuz ve kolaydır.
+Her ürün aynı anda olgunlaşmaz. Örneğin domateslerin çoğu hasada hazır olduğunda bile asmada hâlâ yeşil meyveler olabilir. Bunları erkenden hasat etmek israf olsa da çiftçinin her şeyi makinelerle hasat edip olgunlaşmamış ürünleri daha sonra ayıklaması daha ucuz ve kolaydır.
 
-✅ Çevrenizdeki çiftliklerde, bahçenizde veya mağazalarda yetişen farklı meyve veya sebzelere bir göz atın. Hepsi aynı olgunlukta mı, yoksa bir çeşitlilik görüyor musunuz?
+✅ Yakınınızdaki bir çiftlikte veya bahçenizde yetişen ya da mağazalarda satılan farklı meyve veya sebzelere bakın. Hepsi aynı olgunlukta mı, yoksa farklılıklar görüyor musunuz?
 
-Otomatik hasatın yükselişi, ürünlerin ayıklanmasını hasattan fabrikaya taşıdı. Gıdalar uzun konveyör bantlarında ilerlerken, ekipler ürünleri inceleyip kalite standartlarına uymayanları ayırırdı. Makineler sayesinde hasat daha ucuz hale geldi, ancak gıdaları elle ayırmanın hala bir maliyeti vardı.
+Otomatik hasadın yaygınlaşmasıyla ürünleri ayırma işi hasattan fabrikaya taşındı. Yiyecekler uzun konveyör bantlarında ilerlerken ekipler ürünleri gözden geçirip gerekli kalite standardını karşılamayanları ayıklıyordu. Makineler sayesinde hasat ucuzlamıştı, ancak yiyecekleri elle ayırmanın hâlâ bir maliyeti vardı.
 
-![Kırmızı bir domates algılanırsa yoluna devam eder. Yeşil bir domates algılanırsa bir kol tarafından bir atık kutusuna fırlatılır.](../../../../../translated_images/tr/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Kırmızı bir domates algılanırsa yoluna kesintisiz devam eder. Yeşil bir domates algılanırsa bir kol tarafından atık kutusuna fırlatılır.](../../../../../translated_images/tr/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Bir sonraki evrim, ayırma işlemini makinelerle yapmak oldu; bu makineler ya hasat makinesine entegre edildi ya da işleme tesislerinde kullanıldı. Bu makinelerin ilk nesli, renkleri algılamak için optik sensörler kullanarak, yeşil domatesleri kollar veya hava püskürtücüleriyle bir atık kutusuna itip, kırmızı domateslerin konveyör bantlarında yoluna devam etmesini sağladı.
+Bir sonraki aşamada, hasat makinelerine entegre edilen veya işleme tesislerinde kullanılan makinelerle ürünler ayrılmaya başlandı. Bu makinelerin ilk nesli renkleri algılamak için optik sensörler kullanıyordu. Sensörler; kollar veya hava püskürtmeleriyle yeşil domatesleri atık kutusuna iten eyleyicileri kontrol ediyor, kırmızı domateslerin ise konveyör bantları ağı üzerinde ilerlemesini sağlıyordu.
 
-Bu videoda, domatesler bir konveyör bandından diğerine düşerken, yeşil domatesler algılanır ve kollarla bir kutuya fırlatılır.
+Bu videoda, domatesler bir konveyör bandından diğerine düşerken yeşil domatesler algılanıp kollarla bir kutuya fırlatılıyor.
 
-✅ Bu optik sensörlerin bir fabrikada veya tarlada doğru çalışması için hangi koşullara ihtiyaç duyulacağını düşünün.
+✅ Bu optik sensörlerin doğru çalışması için bir fabrikada veya tarlada hangi koşulların sağlanması gerekir?
 
-Bu ayırma makinelerinin en son evrimi, AI ve ML'den yararlanarak, yalnızca yeşil domatesler ile kırmızı domatesler gibi belirgin renk farklarını değil, aynı zamanda hastalık veya ezikliği gösterebilecek daha ince görünüm farklılıklarını da ayırt edebilen modeller kullanır.
+Bu ayırma makinelerinin en yeni sürümleri YZ ve MÖ'den yararlanıyor. Yalnızca yeşil ve kırmızı domatesler gibi belirgin renk farklılıklarına değil, hastalık veya ezilme belirtisi olabilecek daha ince görünüm farklılıklarına göre de iyi ürünleri kötü ürünlerden ayırt etmek üzere eğitilmiş modeller kullanıyorlar.
 
-## Makine Öğrenimi ile Görüntü Sınıflandırma
+## Makine Öğrenimi ile görüntü sınıflandırması
 
-Geleneksel programlama, verileri alıp bir algoritma uygulayarak çıktı elde ettiğiniz bir yöntemdir. Örneğin, bir önceki projede GPS koordinatlarını ve bir coğrafi çiti alıp, Azure Maps tarafından sağlanan bir algoritmayı uygulayarak, noktanın çitin içinde mi yoksa dışında mı olduğunu belirleyen bir sonuç elde ettiniz. Daha fazla veri girdiniz, daha fazla çıktı aldınız.
+Geleneksel programlamada verileri alır, verilere bir algoritma uygular ve çıktı elde edersiniz. Örneğin son projede GPS koordinatlarını ve bir coğrafi sınırı almış, Azure Maps'in sağladığı bir algoritmayı uygulamış ve noktanın coğrafi sınırın içinde mi dışında mı olduğuna ilişkin bir sonuç elde etmiştiniz. Daha fazla girdi verisi verirsiniz, daha fazla çıktı alırsınız.
 
-![Geleneksel geliştirme, girdiyi ve bir algoritmayı alır ve çıktı verir. Makine öğrenimi, girdiyi ve çıktı verilerini kullanarak bir model eğitir ve bu model yeni girdilerle yeni çıktılar oluşturabilir.](../../../../../translated_images/tr/traditional-vs-ml.5c20c169621fa539.webp)
+![Geleneksel geliştirme, girdi ile bir algoritma alıp çıktı üretir. Makine öğrenimi ise bir modeli eğitmek için girdi ve çıktı verilerini kullanır; bu model de yeni girdi verilerini kullanarak yeni çıktılar üretebilir.](../../../../../translated_images/tr/traditional-vs-ml.5c20c169621fa539.webp)
 
-Makine öğrenimi bu süreci tersine çevirir - veriler ve bilinen çıktılarla başlarsınız ve makine öğrenimi algoritması verilerden öğrenir. Daha sonra bu eğitilmiş algoritmayı, yani bir *makine öğrenimi modeli* veya *modeli* alabilir, yeni verilerle besleyebilir ve yeni çıktılar elde edebilirsiniz.
+Makine öğrenimi bu süreci tersine çevirir: Veriler ve bilinen çıktılarla başlarsınız, makine öğrenimi algoritması da verilerden öğrenir. Ardından bu eğitilmiş algoritmayı ( *makine öğrenimi modeli* veya *model*, olarak adlandırılır) kullanıp yeni veriler girerek yeni çıktılar elde edebilirsiniz.
 
-> 🎓 Makine öğrenimi algoritmasının verilerden öğrenme sürecine *eğitim* denir. Girdiler ve bilinen çıktılar *eğitim verileri* olarak adlandırılır.
+> 🎓 Makine öğrenimi algoritmasının verilerden öğrenme sürecine *eğitim*. denir. Girdiler ve bilinen çıktılar ise *eğitim verileri*.
 
-Örneğin, bir modele milyonlarca olgunlaşmamış muz fotoğrafını giriş eğitim verisi olarak verebilir, eğitim çıktısını `olgunlaşmamış` olarak ayarlayabilir ve milyonlarca olgun muz fotoğrafını eğitim verisi olarak verip çıktıyı `olgun` olarak ayarlayabilirsiniz. ML algoritması bu verilere dayanarak bir model oluşturur. Daha sonra bu modele yeni bir muz fotoğrafı verirsiniz ve model, yeni fotoğrafın olgun mu yoksa olgunlaşmamış mı olduğunu tahmin eder.
+olarak adlandırılır. Örneğin bir modele eğitim girdisi olarak milyonlarca olgunlaşmamış muz fotoğrafı verebilir, eğitim çıktısını `unripe`olarak ayarlayabilir; ardından eğitim verisi olarak milyonlarca olgun muz fotoğrafı verip çıktıyı `ripe`olarak ayarlayabilirsiniz. MÖ algoritması bu verilerden bir model oluşturur. Sonra bu modele yeni bir muz fotoğrafı verirsiniz; model de fotoğrafın olgun bir muzu mu yoksa olgunlaşmamış bir muzu mu gösterdiğini tahmin eder.
 
-> 🎓 ML modellerinin sonuçlarına *tahminler* denir.
+> 🎓 MÖ modellerinin ürettiği sonuçlara *tahminler*
 
-![2 muz, biri olgun ve tahmini %99.7 olgun, %0.3 olgunlaşmamış; diğeri olgunlaşmamış ve tahmini %1.4 olgun, %98.6 olgunlaşmamış.](../../../../../translated_images/tr/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![2 muz: biri %99,7 olgun ve %0,3 olgunlaşmamış olarak; diğeri %1,4 olgun ve %98,6 olgunlaşmamış olarak tahmin edilmiş](../../../../../translated_images/tr/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML modelleri ikili bir cevap vermez, bunun yerine olasılıklar sunar. Örneğin, bir model bir muz fotoğrafı alabilir ve `olgun` için %99.7, `olgunlaşmamış` için %0.3 tahmininde bulunabilir. Kodunuz en iyi tahmini seçer ve muzun olgun olduğunu belirler.
+MÖ modelleri ikili bir yanıt vermez; bunun yerine olasılıklar sunar. Örneğin bir modele muz fotoğrafı verildiğinde, muzun olgun olduğunu `ripe` olasılıkla, olgunlaşmamış olduğunu ise `unripe` olasılıkla tahmin edebilir. Kodunuz en iyi tahmini seçip muzun olgun olduğuna karar verir.
 
-Bu tür görüntüleri algılamak için kullanılan ML modeline *görüntü sınıflandırıcı* denir - etiketlenmiş görüntüler alır ve bu etiketlere dayanarak yeni görüntüleri sınıflandırır.
+Bunun gibi görüntüleri algılamak için kullanılan MÖ modeline *görüntü sınıflandırıcısı* denir. Bu modele etiketlenmiş görüntüler verilir; model de bu etiketlere dayanarak yeni görüntüleri sınıflandırır.
 
-> 💁 Bu bir basitleştirmedir ve etiketlenmiş çıktılara ihtiyaç duymayan, denetimsiz öğrenme gibi başka model eğitme yöntemleri de vardır. ML hakkında daha fazla bilgi edinmek isterseniz, [Makine Öğrenimi için Başlangıç, 24 derslik bir müfredat](https://aka.ms/ML-beginners) kaynağına göz atabilirsiniz.
+> 💁 Bu, konunun aşırı basitleştirilmiş bir anlatımıdır. Denetimsiz öğrenme gibi, etiketlenmiş çıktılara her zaman ihtiyaç duymayan başka model eğitimi yöntemleri de vardır. MÖ hakkında daha fazla bilgi edinmek isterseniz şu kaynağa göz atın: [MÖ'ye giriş: Makine Öğrenimi üzerine 24 derslik bir müfredat](https://aka.ms/ML-beginners).
 
-## Bir Görüntü Sınıflandırıcı Eğitme
+## Bir görüntü sınıflandırıcısı eğitin
 
-Başarılı bir görüntü sınıflandırıcı eğitmek için milyonlarca görüntüye ihtiyacınız vardır. Ancak, milyonlarca veya milyarlarca farklı görüntü üzerinde eğitilmiş bir görüntü sınıflandırıcıya sahip olduğunuzda, bunu yeniden kullanabilir ve az sayıda görüntüyle yeniden eğiterek harika sonuçlar elde edebilirsiniz. Bu sürece *transfer öğrenimi* denir.
+Bir görüntü sınıflandırıcısını başarılı bir şekilde eğitmek için milyonlarca görüntü gerekir. Ancak milyonlarca hatta milyarlarca farklı görüntüyle eğitilmiş bir görüntü sınıflandırıcınız olduğunda, transfer öğrenimi adı verilen bir süreçle onu yeniden kullanıp az sayıda görüntüyle yeniden eğitebilir ve harika sonuçlar alabilirsiniz. *transfer öğrenimi*.
 
-> 🎓 Transfer öğrenimi, mevcut bir ML modelinden öğrenilen bilgilerin, yeni verilere dayalı olarak yeni bir modele aktarılmasıdır.
+> 🎓 Transfer öğrenimi, mevcut bir MÖ modelinden öğrenilenleri alıp yeni verilere dayalı yeni bir modele aktarmaktır.
 
-Bir görüntü sınıflandırıcı geniş bir yelpazede görüntüler için eğitildiğinde, şekilleri, renkleri ve desenleri tanımada oldukça iyi hale gelir. Transfer öğrenimi, modelin görüntü parçalarını tanımada öğrendiklerini almasına ve yeni görüntüleri tanımak için kullanmasına olanak tanır.
+Bir görüntü sınıflandırıcısı çok çeşitli görüntülerle eğitildiğinde, iç yapısı şekilleri, renkleri ve desenleri tanımada oldukça başarılı olur. Transfer öğrenimi, modelin görüntü parçalarını tanımayı öğrenmiş olduklarından yararlanmasını ve bunları yeni görüntüleri tanımak için kullanmasını sağlar.
 
-![Bir kez şekilleri tanıyabilirseniz, bunları farklı konfigürasyonlarda bir tekne veya kedi yapmak için kullanabilirsiniz.](../../../../../translated_images/tr/shapes-to-images.1a309f0ea88dd66f.webp)
+![Şekilleri tanımayı öğrendikten sonra onları farklı biçimlerde bir araya getirerek bir tekne veya kedi oluşturabilirsiniz.](../../../../../translated_images/tr/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Bunu, çocukların şekil kitaplarına benzetebilirsiniz; bir yarım daire, bir dikdörtgen ve bir üçgeni tanıyabildiğinizde, bunların bir tekne mi yoksa bir kedi mi olduğunu şekillerin düzenine göre anlayabilirsiniz. Görüntü sınıflandırıcı şekilleri tanıyabilir ve transfer öğrenimi, hangi kombinasyonun bir tekne veya kedi - ya da olgun bir muz - oluşturduğunu öğretir.
+Bunu, çocuklar için hazırlanmış şekil kitaplarına benzetebilirsiniz: Yarım daireyi, dikdörtgeni ve üçgeni tanımayı öğrendikten sonra, bu şekillerin dizilişine bağlı olarak bir yelkenliyi veya kediyi tanıyabilirsiniz. Görüntü sınıflandırıcısı şekilleri tanır; transfer öğrenimi ise hangi şekil birleşiminin bir tekne, kedi ya da olgun muz oluşturduğunu öğretir.
 
-Bu işlemi yapmanıza yardımcı olabilecek çok çeşitli araçlar vardır, bunlar arasında modelinizi eğitmenize ve ardından web API'leri aracılığıyla kullanmanıza olanak tanıyan bulut tabanlı hizmetler de bulunur.
+Modelinizi eğitmenize ve ardından web API'leri aracılığıyla kullanmanıza yardımcı olabilecek bulut tabanlı hizmetler de dahil olmak üzere, bunu yapmanıza yardımcı olacak çok çeşitli araçlar bulunur.
 
-> 💁 Bu modelleri eğitmek çok fazla bilgisayar gücü gerektirir, genellikle Grafik İşleme Birimleri (GPU'lar) aracılığıyla. Xbox'ınızdaki oyunları harika gösteren aynı özel donanım, makine öğrenimi modellerini eğitmek için de kullanılabilir. Bulut kullanarak, bu modelleri eğitmek için yalnızca ihtiyacınız olan süre boyunca güçlü GPU'lara sahip bilgisayarları kiralayabilirsiniz.
+> 💁 Bu modelleri eğitmek, genellikle Grafik İşlem Birimleri (GPU'lar) aracılığıyla sağlanan yüksek miktarda işlem gücü gerektirir. Xbox'ınızdaki oyunların harika görünmesini sağlayan aynı özel donanım, makine öğrenimi modellerini eğitmek için de kullanılabilir. Bulutu kullanarak GPU'lu güçlü bilgisayarlarda eğitim süresi kiralayabilir, böylece ihtiyacınız olan işlem gücüne yalnızca ihtiyaç duyduğunuz süre boyunca erişebilirsiniz.
 
 ## Custom Vision
 
-Custom Vision, görüntü sınıflandırıcıları eğitmek için bulut tabanlı bir araçtır. Sadece az sayıda görüntü kullanarak bir sınıflandırıcı eğitmenize olanak tanır. Görüntüleri bir web portalı, web API veya SDK aracılığıyla yükleyebilir ve her görüntüye o görüntünün sınıflandırmasını belirten bir *etiket* verebilirsiniz. Daha sonra modeli eğitip, performansını test edebilirsiniz. Modelden memnun kaldığınızda, web API veya SDK aracılığıyla erişilebilecek sürümlerini yayınlayabilirsiniz.
+Custom Vision, görüntü sınıflandırıcılarını eğitmeye yönelik bulut tabanlı bir araçtır. Yalnızca az sayıda görüntü kullanarak bir sınıflandırıcı eğitmenizi sağlar. Görüntüleri web portalı, web API'si veya SDK aracılığıyla yükleyebilir ve her görüntüye, görüntünün sınıflandırmasını belirten bir *etiket* verebilirsiniz. Ardından modeli eğitir ve ne kadar iyi performans gösterdiğini görmek için test edersiniz. Modelden memnun kaldığınızda, web API'si veya SDK aracılığıyla erişilebilen sürümlerini yayımlayabilirsiniz.
 
 ![Azure Custom Vision logosu](../../../../../translated_images/tr/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Custom Vision modeli, her sınıflandırma için sadece 5 görüntüyle eğitilebilir, ancak daha fazla görüntü daha iyidir. En az 30 görüntüyle daha iyi sonuçlar elde edebilirsiniz.
+> 💁 Özel bir vision modelini her sınıflandırma için yalnızca 5 görüntüyle eğitebilirsiniz; ancak görüntü sayısı ne kadar fazlaysa o kadar iyidir. En az 30 görüntüyle daha iyi sonuçlar alabilirsiniz.
 
-Custom Vision, Microsoft'un Cognitive Services adı verilen bir dizi AI aracının bir parçasıdır. Bu araçlar, ya hiç eğitim gerektirmeyen ya da az miktarda eğitimle kullanılabilen AI araçlarıdır. Bunlar arasında konuşma tanıma ve çeviri, dil anlama ve görüntü analizi bulunur. Azure'da ücretsiz bir katman olarak sunulurlar.
+Custom Vision, Microsoft'un Cognitive Services adlı YZ araçları ailesinin bir parçasıdır. Bunlar, eğitim gerektirmeden veya az miktarda eğitimle kullanılabilen YZ araçlarıdır. Konuşma tanıma ve çeviri, dil anlama ve görüntü analizi gibi özellikler sunarlar. Azure'da hizmet olarak ücretsiz katmanla kullanılabilirler.
 
-> 💁 Ücretsiz katman, bir model oluşturmak, eğitmek ve ardından geliştirme çalışmaları için kullanmak için fazlasıyla yeterlidir. Ücretsiz katmanın sınırlarını [Microsoft dokümanlarındaki Custom Vision Limits and Quotas sayfasında](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn) okuyabilirsiniz.
+> 💁 Ücretsiz katman, bir model oluşturmak, eğitmek ve ardından geliştirme çalışmalarında kullanmak için fazlasıyla yeterlidir. Ücretsiz katmanın sınırlarını şu sayfada okuyabilirsiniz: [Microsoft belgelerindeki Custom Vision sınırları ve kotaları sayfası](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Görev - Cognitive Services Kaynağı Oluşturma
+### Görev - bilişsel hizmet kaynağı oluşturma
 
-Custom Vision'ı kullanmak için önce Azure CLI kullanarak Azure'da iki cognitive services kaynağı oluşturmanız gerekir: biri Custom Vision eğitimi için, diğeri Custom Vision tahmini için.
+Custom Vision'ı kullanmak için önce Azure CLI aracılığıyla Azure'da iki bilişsel hizmet kaynağı oluşturmanız gerekir: biri Custom Vision eğitimi, diğeri Custom Vision tahmini için.
 
-1. Bu proje için `fruit-quality-detector` adında bir Kaynak Grubu oluşturun.
+1. Bu proje için adlı bir Kaynak Grubu oluşturun: `fruit-quality-detector`
 
-1. Aşağıdaki komutu kullanarak ücretsiz bir Custom Vision eğitim kaynağı oluşturun:
+1. Ücretsiz bir Custom Vision eğitim kaynağı oluşturmak için aşağıdaki komutu kullanın:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Custom Vision'ı kullanmak için önce Azure CLI kullanarak Azure'da iki cogniti
                                         --location <location>
     ```
 
-    `<location>` kısmını Kaynak Grubu oluştururken kullandığınız konumla değiştirin.
+    Şunu `<location>` Kaynak Grubunu oluştururken kullandığınız konumla değiştirin.
 
-    Bu, Kaynak Grubunuzda bir Custom Vision eğitim kaynağı oluşturacaktır. Bu kaynak `fruit-quality-detector-training` olarak adlandırılacak ve ücretsiz katman olan `F0` SKU'sunu kullanacaktır. `--yes` seçeneği, cognitive services kullanım şartlarını kabul ettiğiniz anlamına gelir.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Zaten herhangi bir Cognitive Services için ücretsiz bir hesabınız varsa, `S0` SKU'sunu kullanabilirsiniz.
+> 💁 Şunu kullanın: `S0` Cognitive Services hizmetlerinden herhangi birinde zaten ücretsiz bir hesabınız varsa sku.
 
-1. Aşağıdaki komutu kullanarak ücretsiz bir Custom Vision tahmin kaynağı oluşturun:
+1. Ücretsiz bir Custom Vision tahmin kaynağı oluşturmak için aşağıdaki komutu kullanın:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,104 +132,108 @@ Custom Vision'ı kullanmak için önce Azure CLI kullanarak Azure'da iki cogniti
                                         --location <location>
     ```
 
-    `<location>` kısmını Kaynak Grubu oluştururken kullandığınız konumla değiştirin.
+    Şunu `<location>` Kaynak Grubunu oluştururken kullandığınız konumla değiştirin.
 
-    Bu, Kaynak Grubunuzda bir Custom Vision tahmin kaynağı oluşturacaktır. Bu kaynak `fruit-quality-detector-prediction` olarak adlandırılacak ve ücretsiz katman olan `F0` SKU'sunu kullanacaktır. `--yes` seçeneği, cognitive services kullanım şartlarını kabul ettiğiniz anlamına gelir.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Görev - Görüntü Sınıflandırıcı Projesi Oluşturma
+### Görev - görüntü sınıflandırıcısı projesi oluşturma
 
-1. [CustomVision.ai](https://customvision.ai) adresindeki Custom Vision portalını açın ve Azure hesabınızla kullandığınız Microsoft hesabıyla oturum açın.
+1. Custom Vision portalını şu adresten açın: [CustomVision.ai](https://customvision.ai)ve Azure hesabınız için kullandığınız Microsoft hesabıyla oturum açın.
 
-1. Microsoft dokümanlarındaki [bir sınıflandırıcı oluşturma hızlı başlangıcının yeni bir proje oluşturma bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) takip ederek yeni bir Custom Vision projesi oluşturun. Kullanıcı arayüzü değişebilir, bu nedenle bu dokümanlar her zaman en güncel referans olacaktır.
+1. Microsoft belgelerindeki hızlı başlangıç kılavuzunun sınıflandırıcı oluşturma bölümünde yer alan [Yeni proje oluşturma](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) adımlarını izleyerek yeni bir Custom Vision projesi oluşturun. Kullanıcı arayüzü değişebilir; bu belgeler her zaman en güncel başvuru kaynağıdır.
 
-    Projenizi `fruit-quality-detector` olarak adlandırın.
+    Projenize şu adı verin: `fruit-quality-detector`.
 
-    Projenizi oluştururken, daha önce oluşturduğunuz `fruit-quality-detector-training` kaynağını kullandığınızdan emin olun. *Sınıflandırma* proje türünü, *Çoklu sınıf* sınıflandırma türünü ve *Gıda* alanını seçin.
+    Projenizi oluştururken daha önce oluşturduğunuz `fruit-quality-detector-training` kaynağı kullandığınızdan emin olun. Proje türü olarak *Classification* seçin; sınıflandırma türü olarak *Multiclass* seçin ve etki alanı olarak *Food* belirleyin.
 
-    ![Custom Vision projesi için ayarlar: isim fruit-quality-detector, açıklama yok, kaynak fruit-quality-detector-training, proje türü sınıflandırma, sınıflandırma türü çoklu sınıf, alan gıda](../../../../../translated_images/tr/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Özel vision projesinin ayarları: adı fruit-quality-detector, açıklama yok, kaynak fruit-quality-detector-training, proje türü classification, sınıflandırma türü multi class ve etki alanı food olarak ayarlanmış](../../../../../translated_images/tr/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Görüntü sınıflandırıcınız için Custom Vision kullanıcı arayüzünü keşfetmek için biraz zaman ayırın.
+✅ Görüntü sınıflandırıcınız için Custom Vision kullanıcı arayüzünü keşfetmeye biraz zaman ayırın.
 
-### Görev - Görüntü Sınıflandırıcı Projenizi Eğitme
+### Görev - görüntü sınıflandırıcısı projenizi eğitme
 
-Bir görüntü sınıflandırıcıyı eğitmek için, hem iyi hem de kötü kalitede meyvelerin, örneğin olgun ve fazla olgun bir muzun, birden fazla fotoğrafına ihtiyacınız olacak. Bu görüntüleri iyi ve kötü olarak etiketleyerek sınıflandırıcıyı eğitebilirsiniz.
-💁 Bu sınıflandırıcılar, herhangi bir şeyin görüntülerini sınıflandırabilir, bu yüzden farklı kalitede meyveleriniz yoksa, iki farklı türde meyve veya kedi ve köpek kullanabilirsiniz!
-Her bir resimde yalnızca meyve olmalı, ya arka planlar tutarlı olmalı ya da çok çeşitli arka planlar kullanılmalı. Arka planda olgun veya olgunlaşmamış meyveye özgü bir şey olmamasına dikkat edin.
+Bir görüntü sınıflandırıcısını eğitmek için, iyi ve kötü olarak etiketleyebileceğiniz, hem iyi hem de kötü kaliteli çeşitli meyve fotoğraflarına ihtiyacınız olacak; örneğin olgun ve fazla olgunlaşmış bir muz.
 
-> 💁 Her bir etiket için sınıflandırılan şeyle ilgisi olmayan belirli arka planlar veya öğeler olmaması önemlidir, aksi takdirde sınıflandırıcı yalnızca arka plana göre sınıflandırabilir. Örneğin, cilt kanseri için bir sınıflandırıcı normal ve kanserli benler üzerinde eğitilmişti ve kanserli olanların hepsinde boyutlarını ölçmek için cetveller vardı. Sonuçta sınıflandırıcının, resimlerdeki cetvelleri neredeyse %100 doğrulukla tanımladığı, ancak kanserli benleri tanımlamadığı ortaya çıktı.
+> 💁 Bu sınıflandırıcılar her türlü görüntüyü sınıflandırabilir. Elinizde farklı kalitede meyveler yoksa iki farklı meyve türü ya da kedi ve köpek görüntüleri kullanabilirsiniz.!
 
-Görüntü sınıflandırıcılar çok düşük çözünürlükte çalışır. Örneğin, Custom Vision eğitim ve tahmin görüntülerini 10240x10240 boyutuna kadar alabilir, ancak modeli 227x227 boyutundaki görüntülerle eğitir ve çalıştırır. Daha büyük görüntüler bu boyuta küçültülür, bu nedenle sınıflandırdığınız şeyin görüntünün büyük bir kısmını kapladığından emin olun, aksi takdirde sınıflandırıcı tarafından kullanılan daha küçük görüntüde çok küçük kalabilir.
+İdeal olarak her fotoğrafta yalnızca meyve bulunmalı ve arka plan ya tutarlı olmalı ya da çok çeşitli arka planlardan oluşmalıdır. Arka planda olgun ve olgunlaşmamış meyvelere özgü hiçbir şey olmadığından emin olun.
 
-1. Sınıflandırıcınız için resimler toplayın. Sınıflandırıcıyı eğitmek için her etiket için en az 5 resme ihtiyacınız olacak, ancak ne kadar çok olursa o kadar iyi. Ayrıca sınıflandırıcıyı test etmek için birkaç ek resme ihtiyacınız olacak. Bu resimlerin hepsi aynı şeyin farklı görüntüleri olmalı. Örneğin:
+> 💁 Her etiket için belirli arka planlar veya sınıflandırılan nesneyle ilgisi olmayan belirli öğeler kullanmamak önemlidir; aksi takdirde sınıflandırıcı yalnızca arka plana göre sınıflandırma yapabilir. Normal ve kanserli benleri gösteren görüntülerle eğitilmiş bir cilt kanseri sınıflandırıcısı vardı. Kanserli benlerin tümünün yanında boyutlarını ölçmek için cetveller bulunuyordu. Sınıflandırıcının, kanserli benleri değil, fotoğraflardaki cetvelleri neredeyse %100 doğrulukla tanıdığı ortaya çıktı.
 
-    * 2 olgun muz kullanarak, her birinin birkaç farklı açıdan en az 7 resmini (5 eğitim, 2 test için) çekin, ancak ideal olarak daha fazla çekin.
+Görüntü sınıflandırıcıları çok düşük çözünürlükte çalışır. Örneğin Custom Vision, eğitim ve tahmin için 10240x10240 boyutuna kadar görüntüler alabilir, ancak modeli 227x227 boyutundaki görüntülerle eğitir ve çalıştırır. Daha büyük görüntüler bu boyuta küçültülür. Bu nedenle, sınıflandırdığınız şeyin görüntünün büyük bir bölümünü kapladığından emin olun; aksi takdirde sınıflandırıcının kullandığı küçük görüntüde çok küçük kalabilir.
+
+1. Sınıflandırıcınız için görüntüler toplayın. Sınıflandırıcıyı eğitmek için her etiketten en az 5 görüntüye ihtiyacınız olacak, ancak ne kadar çok olursa o kadar iyi. Ayrıca sınıflandırıcıyı test etmek için birkaç ek görüntüye de ihtiyacınız olacak. Bu görüntülerin tümü aynı şeyin farklı görüntüleri olmalıdır. Örneğin:
+
+    * 2 olgun muz kullanarak her birinin birkaç farklı açıdan en az 7 fotoğrafını çekin (Eğitim için 5, test için 2), ancak ideal olarak daha fazla.
 
         ![2 farklı muzun fotoğrafları](../../../../../translated_images/tr/banana-training-images.530eb203346d73bc.webp)
 
-    * Aynı işlemi 2 olgunlaşmamış muz için tekrarlayın.
+    * Aynı işlemi 2 olgunlaşmamış muz kullanarak tekrarlayın
 
-    En az 10 eğitim görüntünüz olmalı, en az 5 olgun ve 5 olgunlaşmamış, ve 4 test görüntüsü, 2 olgun, 2 olgunlaşmamış. Görüntüleriniz png veya jpeg formatında, 6MB'den küçük olmalı. Örneğin bir iPhone ile oluşturulmuşlarsa, yüksek çözünürlüklü HEIC görüntüler olabilirler, bu nedenle dönüştürülmeleri ve muhtemelen küçültülmeleri gerekebilir. Ne kadar çok görüntü olursa o kadar iyi olur ve olgun ve olgunlaşmamış görüntü sayısı benzer olmalıdır.
+    En az 10 eğitim görüntünüz olmalıdır: en az 5 olgun ve 5 olgunlaşmamış görüntü; ayrıca 4 test görüntüsü: 2 olgun ve 2 olgunlaşmamış. Görüntüleriniz png veya jpeg biçiminde ve 6 MB'tan küçük olmalıdır. Örneğin bunları bir iPhone ile çekerseniz yüksek çözünürlüklü HEIC görüntüler olabilir; bu nedenle dönüştürülmeleri ve muhtemelen küçültülmeleri gerekir. Görüntü sayısı ne kadar çok olursa o kadar iyidir ve olgun ve olgunlaşmamış görüntü sayıları birbirine yakın olmalıdır.
 
-    Eğer hem olgun hem de olgunlaşmamış meyveye sahip değilseniz, farklı meyveler veya elinizde bulunan herhangi iki nesneyi kullanabilirsiniz. Ayrıca olgun ve olgunlaşmamış muzların örnek görüntülerini [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) klasöründe bulabilirsiniz.
+    Hem olgun hem de olgunlaşmamış meyveniz yoksa farklı meyveler ya da elinizdeki herhangi iki nesneyi kullanabilirsiniz. Ayrıca olgun ve olgunlaşmamış muzlardan oluşan bazı örnek görüntüleri şu klasörde bulabilirsiniz: [görüntüler](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) kullanabilirsiniz.
 
-1. [Microsoft dokümanlarındaki sınıflandırıcı oluşturma hızlı başlangıç rehberinin görüntüleri yükleme ve etiketleme bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) takip ederek eğitim görüntülerinizi yükleyin. Olgun meyveleri `ripe`, olgunlaşmamış meyveleri `unripe` olarak etiketleyin.
+1. Microsoft Learn'deki sınıflandırıcı oluşturma hızlı başlangıç kılavuzunun [görüntüleri yükleme ve etiketleme bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) izleyerek eğitim görüntülerinizi yükleyin. Olgun meyveleri şu şekilde etiketleyin: `ripe`, olgunlaşmamış meyveleri ise şu şekilde etiketleyin: `unripe`.
 
-    ![Olgun ve olgunlaşmamış muz resimlerinin yüklenmesini gösteren yükleme diyalogları](../../../../../translated_images/tr/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Olgun ve olgunlaşmamış muz fotoğraflarının yüklendiğini gösteren yükleme iletişim kutuları](../../../../../translated_images/tr/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. [Microsoft dokümanlarındaki sınıflandırıcıyı eğitme bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) takip ederek yüklediğiniz görüntüler üzerinde görüntü sınıflandırıcısını eğitin.
+1. Microsoft Learn'deki sınıflandırıcı oluşturma hızlı başlangıç kılavuzunun [sınıflandırıcıyı eğitme bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) izleyerek yüklediğiniz görüntülerle görüntü sınıflandırıcısını eğitin.
 
-    Size bir eğitim türü seçme seçeneği sunulacak. **Hızlı Eğitim** seçeneğini seçin.
+    Bir eğitim türü seçmeniz istenecek. Şunu seçin: **Quick Training**.
 
-Sınıflandırıcı daha sonra eğitilecek. Eğitimin tamamlanması birkaç dakika sürecektir.
+Ardından sınıflandırıcı eğitilir. Eğitimin tamamlanması birkaç dakika sürer.
 
-> 🍌 Eğer sınıflandırıcı eğitilirken meyvenizi yemeye karar verirseniz, önce test için yeterli görüntüye sahip olduğunuzdan emin olun!
+> 🍌 Sınıflandırıcı eğitilirken meyvelerinizi yemeye karar verirseniz öncelikle test etmek için yeterli sayıda görüntünüz olduğundan emin olun!
 
 ## Görüntü sınıflandırıcınızı test edin
 
-Sınıflandırıcınız eğitildikten sonra, ona sınıflandırması için yeni bir görüntü vererek test edebilirsiniz.
+Sınıflandırıcınız eğitildikten sonra sınıflandırması için yeni bir görüntü vererek onu test edebilirsiniz.
 
 ### Görev - görüntü sınıflandırıcınızı test edin
 
-1. [Microsoft dokümanlarındaki modelinizi test etme dokümantasyonunu](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) takip ederek görüntü sınıflandırıcınızı test edin. Daha önce oluşturduğunuz test görüntülerini kullanın, eğitim için kullandığınız görüntüleri değil.
+1. Microsoft Learn'deki [modelinizi test etme belgelerini](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) izleyerek görüntü sınıflandırıcınızı test edin. Daha önce oluşturduğunuz test görüntülerini kullanın; eğitim için kullandığınız görüntülerden hiçbirini kullanmayın.
 
-    ![Olgunlaşmamış bir muzun %98.9 olasılıkla olgunlaşmamış, %1.1 olasılıkla olgun olarak tahmin edilmesi](../../../../../translated_images/tr/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Olgunlaşmamış bir muzun %98,9 olasılıkla olgunlaşmamış, %1,1 olasılıkla olgun olarak tahmin edilmesi](../../../../../translated_images/tr/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
 1. Erişebildiğiniz tüm test görüntülerini deneyin ve olasılıkları gözlemleyin.
 
 ## Görüntü sınıflandırıcınızı yeniden eğitin
 
-Sınıflandırıcınızı test ettiğinizde, beklediğiniz sonuçları vermeyebilir. Görüntü sınıflandırıcılar, bir görüntüde ne olduğunu anlamak yerine, bir görüntünün belirli özelliklerinin belirli bir etikete uyduğunu gösteren olasılıklara dayanarak tahminler yapar. Görüntüde ne olduğunu anlamaz - bir muzun ne olduğunu bilmez veya bir muzu bir tekneden ayıran şeyin ne olduğunu anlamaz. Yanlış sonuçlar verdiği görüntülerle sınıflandırıcınızı yeniden eğiterek iyileştirebilirsiniz.
+Sınıflandırıcınızı test ettiğinizde beklediğiniz sonuçları vermeyebilir. Görüntü sınıflandırıcıları, bir görüntüdeki belirli özelliklerin belirli bir etiketle eşleştiğini gösterme olasılıklarına dayanarak görüntüde ne olduğuna ilişkin tahminler yapmak için makine öğrenimini kullanır. Görüntünün içeriğini gerçekten anlamaz; muzun ne olduğunu bilmez veya bir muzu tekneden ayıran özellikleri kavrayamaz. Yanlış sonuç verdiği görüntülerle yeniden eğiterek sınıflandırıcınızı geliştirebilirsiniz.
 
-Hızlı test seçeneğini kullanarak her tahmin yaptığınızda, görüntü ve sonuçlar kaydedilir. Bu görüntüleri modelinizi yeniden eğitmek için kullanabilirsiniz.
+Hızlı test seçeneğini kullanarak her tahmin yaptığınızda görüntü ve sonuçlar kaydedilir. Modelinizi yeniden eğitmek için bu görüntüleri kullanabilirsiniz.
 
 ### Görev - görüntü sınıflandırıcınızı yeniden eğitin
 
-1. [Microsoft dokümanlarındaki tahmin edilen görüntüyü eğitim için kullanma dokümantasyonunu](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) takip ederek modelinizi yeniden eğitin, her görüntü için doğru etiketi kullanarak.
+1. Microsoft Learn'deki [tahmin edilen görüntüyü eğitim için kullanma belgelerini](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) izleyerek her görüntü için doğru etiketi kullanıp modelinizi yeniden eğitin.
 
-1. Modeliniz yeniden eğitildikten sonra, yeni görüntüler üzerinde test yapın.
+1. Modeliniz yeniden eğitildikten sonra yeni görüntülerle test edin.
 
 ---
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Muzlar üzerinde eğitilmiş bir modelle bir çilek resmi, şişme bir muz, muz kostümü giymiş bir kişi veya Simpsons'tan biri gibi sarı bir çizgi film karakteri kullanırsanız ne olacağını düşünüyorsunuz?
+Muzlarla eğitilmiş bir modelde çilek fotoğrafı, şişme muz fotoğrafı, muz kostümü giymiş bir kişinin fotoğrafı veya hatta Simpsonlar'dan bir karakter gibi sarı bir çizgi film karakterinin fotoğrafını kullansaydınız ne olacağını düşünüyorsunuz?
 
-Deneyin ve tahminlerin ne olduğunu görün. Denemek için [Bing Görsel arama](https://www.bing.com/images/trending) kullanarak görüntüler bulabilirsiniz.
+Deneyin ve tahminlerin ne olduğuna bakın. Denemek için kullanabileceğiniz görüntüleri [Bing Görsel Arama'da](https://www.bing.com/images/trending).
 
 ## Ders sonrası sınav
 
 [Ders sonrası sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-* Sınıflandırıcınızı eğittiğinizde, oluşturulan modeli derecelendiren *Precision*, *Recall* ve *AP* değerlerini görmüş olmalısınız. Bu değerlerin ne olduğunu [Microsoft dokümanlarındaki sınıflandırıcıyı değerlendirme bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier) kullanarak okuyun.
-* Sınıflandırıcınızı nasıl iyileştireceğinizi [Microsoft dokümanlarındaki Custom Vision modelinizi iyileştirme rehberinden](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn) okuyun.
+* Sınıflandırıcınızı eğitirken şu değerleri görmüş olmalısınız: *Kesinlik*, *Duyarlılık*, ve *AP* oluşturulan modeli değerlendiren bu değerlerin ne olduğunu öğrenmek için [Microsoft Learn'deki sınıflandırıcı oluşturma hızlı başlangıç kılavuzunun sınıflandırıcıyı değerlendirme bölümünü](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Microsoft Learn'deki [Custom Vision modelinizi geliştirme yolları belgesinden](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Ödev
 
-[Birden fazla meyve ve sebze için sınıflandırıcınızı eğitin](assignment.md)
+[Sınıflandırıcınızı birden fazla meyve ve sebze için eğitin](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

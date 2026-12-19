@@ -1,27 +1,31 @@
-# Produkcja i przetwarzanie - wykorzystanie IoT do poprawy przetwarzania żywności
+# Produkcja i przetwarzanie — wykorzystanie IoT do usprawnienia przetwarzania żywności
 
-Gdy żywność dociera do centralnego punktu lub zakładu przetwórczego, nie zawsze jest od razu wysyłana do supermarketów. Często przechodzi przez szereg etapów przetwarzania, takich jak sortowanie według jakości. Jest to proces, który kiedyś był wykonywany ręcznie - zaczynał się na polu, gdzie zbieracze wybierali tylko dojrzałe owoce, a następnie w fabryce owoce jechały na taśmie, a pracownicy ręcznie usuwali uszkodzone lub zgniłe owoce. Sam miałem okazję zbierać i sortować truskawki jako wakacyjną pracę w szkole, więc mogę potwierdzić, że nie jest to przyjemne zajęcie.
+Gdy żywność trafia do centralnego punktu dystrybucji lub zakładu przetwórczego, nie zawsze jest od razu wysyłana do supermarketów. Często przechodzi przez kilka etapów przetwarzania, takich jak sortowanie według jakości. Kiedyś była to praca wykonywana ręcznie — zaczynała się na polu, gdzie zbieracze wybierali tylko dojrzałe owoce, a następnie w fabryce owoce przesuwały się na taśmie, zaś pracownicy ręcznie usuwali te obite lub zgniłe. Samodzielnie zbierałem i sortowałem truskawki podczas wakacyjnej pracy w szkole, więc mogę zaświadczyć, że nie jest to przyjemne zajęcie.
 
-Nowocześniejsze rozwiązania opierają się na IoT do sortowania. Jedne z pierwszych urządzeń, takie jak sortery od [Weco](https://wecotek.com), wykorzystują czujniki optyczne do wykrywania jakości produktów, odrzucając na przykład zielone pomidory. Mogą być stosowane zarówno w kombajnach na farmie, jak i w zakładach przetwórczych.
+Nowocześniejsze rozwiązania wykorzystują IoT do sortowania. Niektóre z pierwszych urządzeń, takie jak sortowniki firmy [Weco](https://wecotek.com) wykorzystują czujniki optyczne do wykrywania jakości produktów, na przykład odrzucając zielone pomidory. Można je instalować w kombajnach na samych farmach lub w zakładach przetwórczych.
 
-Wraz z postępem w dziedzinie sztucznej inteligencji (AI) i uczenia maszynowego (ML), te maszyny mogą stawać się coraz bardziej zaawansowane, wykorzystując modele ML trenowane do rozróżniania owoców od obcych obiektów, takich jak kamienie, ziemia czy owady. Modele te mogą być również trenowane do oceny jakości owoców, nie tylko wykrywania uszkodzeń, ale także wczesnego wykrywania chorób lub innych problemów z uprawami.
+Wraz z postępem w dziedzinie sztucznej inteligencji (AI) i uczenia maszynowego (ML), maszyny te mogą stawać się coraz bardziej zaawansowane i wykorzystywać modele ML wytrenowane do odróżniania owoców od obiektów obcych, takich jak kamienie, ziemia czy owady. Modele te można również trenować do wykrywania jakości owoców — nie tylko tych obitych, lecz także wczesnych oznak chorób lub innych problemów z uprawami.
 
-> 🎓 Termin *model ML* odnosi się do wyniku trenowania oprogramowania uczenia maszynowego na zestawie danych. Na przykład, można wytrenować model ML do rozróżniania dojrzałych i niedojrzałych pomidorów, a następnie używać tego modelu na nowych obrazach, aby sprawdzić, czy pomidory są dojrzałe czy nie.
+> 🎓 Termin *model ML* oznacza wynik trenowania oprogramowania do uczenia maszynowego na zbiorze danych. Możesz na przykład wytrenować model ML, aby odróżniał dojrzałe pomidory od niedojrzałych, a następnie używać go na nowych obrazach, by sprawdzić, czy pomidory są dojrzałe.
 
-W tych 4 lekcjach nauczysz się, jak trenować modele AI oparte na obrazach do oceny jakości owoców, jak korzystać z nich na urządzeniu IoT oraz jak uruchamiać je na urządzeniu brzegowym - czyli na urządzeniu IoT, a nie w chmurze.
+W tych 4 lekcjach dowiesz się, jak trenować modele AI analizujące obrazy, aby wykrywały jakość owoców, jak korzystać z nich za pomocą urządzenia IoT oraz jak uruchamiać je na brzegu sieci — czyli na urządzeniu IoT, a nie w chmurze.
 
-> 💁 W tych lekcjach zostaną wykorzystane zasoby chmurowe. Jeśli nie ukończysz wszystkich lekcji w tym projekcie, upewnij się, że [posprzątasz swój projekt](../clean-up.md).
+> 💁 W tych lekcjach będą wykorzystywane zasoby chmurowe. Jeśli nie ukończysz wszystkich lekcji w tym projekcie, pamiętaj, aby [usunąć zasoby projektu](../clean-up.md).
 
 ## Tematy
 
-1. [Trenowanie detektora jakości owoców](./lessons/1-train-fruit-detector/README.md)
-1. [Sprawdzanie jakości owoców z urządzenia IoT](./lessons/2-check-fruit-from-device/README.md)
-1. [Uruchamianie detektora owoców na urządzeniu brzegowym](./lessons/3-run-fruit-detector-edge/README.md)
-1. [Wyzwalanie detekcji jakości owoców za pomocą czujnika](./lessons/4-trigger-fruit-detector/README.md)
+1. [Wytrenuj detektor jakości owoców](./lessons/1-train-fruit-detector/README.md)
+1. [Sprawdzaj jakość owoców za pomocą urządzenia IoT](./lessons/2-check-fruit-from-device/README.md)
+1. [Uruchom detektor owoców na brzegu sieci](./lessons/3-run-fruit-detector-edge/README.md)
+1. [Uruchamiaj wykrywanie jakości owoców za pomocą czujnika](./lessons/4-trigger-fruit-detector/README.md)
 
-## Autorzy
+## Podziękowania
 
-Wszystkie lekcje zostały napisane z ♥️ przez [Jen Fox](https://github.com/jenfoxbot) i [Jim Bennett](https://GitHub.com/JimBobBennett)
+Wszystkie lekcje napisał z ♥️ [Jen Fox](https://github.com/jenfoxbot) i [Jim Bennett](https://GitHub.com/JimBobBennett)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,31 +1,31 @@
-# Nesne Algılayıcınızı IoT Cihazınızdan Çalıştırın - Sanal IoT Donanımı ve Raspberry Pi
+# Nesne algılayıcınızı IoT cihazınızdan çağırın - Sanal IoT Donanımı ve Raspberry Pi
 
-Nesne algılayıcınız yayınlandıktan sonra, IoT cihazınızdan kullanılabilir.
+Nesne algılayıcınız yayımlandıktan sonra IoT cihazınızdan kullanılabilir.
 
-## Görüntü sınıflandırıcı projesini kopyalayın
+## Görüntü sınıflandırıcı projesini kopyalama
 
-Stok algılayıcınızın büyük bir kısmı, önceki bir derste oluşturduğunuz görüntü sınıflandırıcı ile aynıdır.
+Stok algılayıcınızın büyük bölümü, önceki bir derste oluşturduğunuz görüntü sınıflandırıcıyla aynıdır.
 
-### Görev - görüntü sınıflandırıcı projesini kopyalayın
+### Görev - görüntü sınıflandırıcı projesini kopyalama
 
-1. Eğer sanal bir IoT cihazı kullanıyorsanız bilgisayarınızda, ya da Raspberry Pi üzerinde `stock-counter` adında bir klasör oluşturun. Sanal bir IoT cihazı kullanıyorsanız, bir sanal ortam kurduğunuzdan emin olun.
+1. Adlı bir klasör oluşturun `stock-counter` Sanal bir IoT cihazı kullanıyorsanız bilgisayarınızda, Raspberry Pi kullanıyorsanız Raspberry Pi'nizde. Sanal bir IoT cihazı kullanıyorsanız sanal ortamı kurduğunuzdan emin olun.
 
 1. Kamera donanımını kurun.
 
-    * Eğer bir Raspberry Pi kullanıyorsanız, PiCamera'yı takmanız gerekecek. Ayrıca, kamerayı sabit bir konuma yerleştirmek isteyebilirsiniz; örneğin, kabloyu bir kutunun ya da tenekenin üzerine asarak veya kamerayı çift taraflı bantla bir kutuya sabitleyerek.
-    * Eğer sanal bir IoT cihazı kullanıyorsanız, CounterFit ve CounterFit PyCamera shim'i yüklemeniz gerekecek. Eğer sabit görüntüler kullanacaksanız, nesne algılayıcınızın daha önce görmediği bazı görüntüler yakalayın. Eğer web kameranızı kullanacaksanız, algılayacağınız stokları görebilecek şekilde konumlandırdığınızdan emin olun.
+    * Raspberry Pi kullanıyorsanız PiCamera'yı takmanız gerekir. Kamerayı tek bir konumda sabitlemek de isteyebilirsiniz; örneğin kabloyu bir kutunun veya tenekenin üzerinden sarkıtabilir ya da kamerayı çift taraflı bantla bir kutuya sabitleyebilirsiniz.
+    * Sanal bir IoT cihazı kullanıyorsanız CounterFit'i ve CounterFit PyCamera uyarlama katmanını yüklemeniz gerekir. Sabit görüntüler kullanacaksanız, nesne algılayıcınızın daha önce görmediği bazı görüntüler yakalayın. Web kameranızı kullanacaksanız, algıladığınız stok ürünlerini görebileceği şekilde konumlandırıldığından emin olun.
 
-1. Kameradan görüntü yakalamak için [üretim projesinin 2. dersi](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device)'ndeki adımları tekrarlayın.
+1. Şu adımları tekrarlayın: [üretim projesinin 2. dersi](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) kameradan görüntü yakalamak için.
 
-1. Görüntü sınıflandırıcıyı çağırmak için [üretim projesinin 2. dersi](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device)'ndeki adımları tekrarlayın. Bu kodun büyük bir kısmı nesne algılamak için yeniden kullanılacaktır.
+1. Şu adımları tekrarlayın: [üretim projesinin 2. dersi](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) görüntü sınıflandırıcıyı çağırmak için. Bu kodun büyük bölümü nesneleri algılamak için yeniden kullanılacaktır.
 
-## Kodunuzu bir sınıflandırıcıdan görüntü algılayıcıya dönüştürün
+## Kodu sınıflandırıcıdan görüntü algılayıcıya dönüştürme
 
-Görüntüleri sınıflandırmak için kullandığınız kod, nesneleri algılamak için kullanılan koda oldukça benzerdir. Ana fark, Custom Vision SDK'da çağrılan yöntem ve çağrının sonuçlarıdır.
+Görüntüleri sınıflandırmak için kullandığınız kod, nesneleri algılamak için kullanılan koda çok benzer. Temel fark, Custom Vision SDK'sinde çağrılan yöntem ve çağrının sonuçlarıdır.
 
-### Görev - kodu bir sınıflandırıcıdan görüntü algılayıcıya dönüştürün
+### Görev - kodu sınıflandırıcıdan görüntü algılayıcıya dönüştürme
 
-1. Görüntüyü sınıflandıran ve tahminleri işleyen üç satırlık kodu silin:
+1. Görüntüyü sınıflandıran ve tahminleri işleyen üç kod satırını silin:
 
     ```python
     results = predictor.classify_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@ Görüntüleri sınıflandırmak için kullandığınız kod, nesneleri algılam
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Bu kod, nesne algılayıcıyı çalıştırmak için tahmin edicinin `detect_image` yöntemini çağırır. Daha sonra, belirli bir eşik değerinin üzerindeki tüm tahminleri toplar ve bunları konsola yazdırır.
+    Bu kod, `detect_image` yöntemini tahminleyici üzerinde çağırarak nesne algılayıcıyı çalıştırır. Ardından, olasılığı eşik değerinin üzerinde olan tüm tahminleri toplar ve konsola yazdırır.
 
-    Görüntü sınıflandırıcı yalnızca her etiket için bir sonuç döndürürken, nesne algılayıcı birden fazla sonuç döndürebilir. Bu nedenle, düşük olasılıklı tahminlerin filtrelenmesi gerekir.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Bu kodu çalıştırın; bir görüntü yakalayacak, nesne algılayıcıya gönderecek ve algılanan nesneleri yazdıracaktır. Eğer sanal bir IoT cihazı kullanıyorsanız, CounterFit'te uygun bir görüntü ayarlandığından veya web kameranızın seçili olduğundan emin olun. Eğer bir Raspberry Pi kullanıyorsanız, kameranızın bir raftaki nesnelere yöneldiğinden emin olun.
+1. Bu kodu çalıştırdığınızda bir görüntü yakalanır, nesne algılayıcıya gönderilir ve algılanan nesneler yazdırılır. Sanal bir IoT cihazı kullanıyorsanız CounterFit'te uygun bir görüntü ayarlandığından veya web kameranızın seçili olduğundan emin olun. Raspberry Pi kullanıyorsanız kameranızın raftaki nesnelere baktığından emin olun.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,17 +63,19 @@ Görüntüleri sınıflandırmak için kullandığınız kod, nesneleri algılam
     tomato paste:   32.80%
     ```
 
-    > 💁 Görüntüleriniz için uygun bir değer belirlemek amacıyla `threshold` ayarını değiştirmeniz gerekebilir.
+    > 💁 Şu değeri ayarlamanız gerekebilir: `threshold` görüntüleriniz için uygun bir değere.
 
-    Çekilen görüntüyü ve bu değerleri Custom Vision'daki **Predictions** sekmesinde görebileceksiniz.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![Bir rafta 4 kutu domates salçası ve 35.8%, 33.5%, 25.7% ve 16.6% algılama oranlarıyla tahminler](../../../../../translated_images/tr/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/tr/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Bu kodu [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) veya [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) veya [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) klasöründe.
 
-😀 Stok sayıcı programınız başarıyla tamamlandı!
+😀 Stok sayacı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

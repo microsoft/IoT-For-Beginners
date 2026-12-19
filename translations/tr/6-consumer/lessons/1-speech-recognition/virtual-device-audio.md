@@ -1,8 +1,10 @@
-# Ses Kaydı - Sanal IoT Cihazı
+# Ses yakalama - Sanal IoT cihazı
 
-Bu derste konuşmayı metne dönüştürmek için kullanacağınız Python kütüphaneleri, Windows, macOS ve Linux üzerinde yerleşik ses kaydı özelliğine sahiptir. Burada herhangi bir şey yapmanıza gerek yok.
+Bu derste daha sonra konuşmayı metne dönüştürmek için kullanacağınız Python kitaplıklarında Windows, macOS ve Linux'ta yerleşik ses yakalama özelliği bulunur. Burada herhangi bir şey yapmanız gerekmez.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

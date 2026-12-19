@@ -1,28 +1,28 @@
 # Controlla la tua luce notturna tramite Internet - Hardware IoT virtuale e Raspberry Pi
 
-In questa parte della lezione, ti iscriverai ai comandi inviati da un broker MQTT al tuo Raspberry Pi o dispositivo IoT virtuale.
+In questa parte della lezione ti iscriverai ai comandi inviati da un broker MQTT al tuo Raspberry Pi o dispositivo IoT virtuale.
 
-## Iscriviti ai comandi
+## Iscriversi ai comandi
 
-Il prossimo passo è iscriversi ai comandi inviati dal broker MQTT e rispondere ad essi.
+Il passaggio successivo consiste nell'iscriversi ai comandi inviati dal broker MQTT e rispondere a essi.
 
-### Compito
+### Attività
 
 Iscriviti ai comandi.
 
 1. Apri il progetto della luce notturna in VS Code.
 
-1. Se stai utilizzando un dispositivo IoT virtuale, assicurati che il terminale stia eseguendo l'ambiente virtuale. Se stai utilizzando un Raspberry Pi, non utilizzerai un ambiente virtuale.
+1. Se usi un dispositivo IoT virtuale, assicurati che il terminale stia eseguendo l'ambiente virtuale. Se usi un Raspberry Pi, non utilizzerai un ambiente virtuale.
 
-1. Aggiungi il seguente codice dopo le definizioni di `client_telemetry_topic`:
+1. Aggiungi il codice seguente dopo le definizioni di `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    Il `server_command_topic` è l'argomento MQTT a cui il dispositivo si iscriverà per ricevere i comandi LED.
+    Il `server_command_topic` è l'argomento MQTT a cui il dispositivo si iscriverà per ricevere i comandi del LED.
 
-1. Aggiungi il seguente codice appena sopra il ciclo principale, dopo la riga `mqtt_client.loop_start()`:
+1. Aggiungi il codice seguente subito prima del ciclo principale, dopo la `mqtt_client.loop_start()` riga:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,19 +38,23 @@ Iscriviti ai comandi.
     mqtt_client.on_message = handle_command
     ```
 
-    Questo codice definisce una funzione, `handle_command`, che legge un messaggio come documento JSON e cerca il valore della proprietà `led_on`. Se è impostato su `True`, il LED viene acceso, altrimenti viene spento.
+    Questo codice definisce una funzione, `handle_command`, che legge un messaggio come documento JSON e cerca il valore della proprietà `led_on` . Se è impostata su `True` il LED si accende, altrimenti si spegne.
 
-    Il client MQTT si iscrive all'argomento su cui il server invierà i messaggi e imposta la funzione `handle_command` per essere chiamata quando viene ricevuto un messaggio.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Il gestore `on_message` viene chiamato per tutti gli argomenti a cui ci si iscrive. Se in seguito scrivi codice che ascolta più argomenti, puoi ottenere l'argomento a cui il messaggio è stato inviato dall'oggetto `message` passato alla funzione gestore.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Esegui il codice nello stesso modo in cui hai eseguito il codice della parte precedente dell'assegnamento. Se stai utilizzando un dispositivo IoT virtuale, assicurati che l'app CounterFit sia in esecuzione e che il sensore di luce e il LED siano stati creati sui pin corretti.
+1. Esegui il codice come hai fatto con quello della parte precedente dell'esercizio. Se usi un dispositivo IoT virtuale, assicurati che l'app CounterFit sia in esecuzione e che il sensore di luce e il LED siano stati creati sui pin corretti.
 
-1. Regola i livelli di luce rilevati dal tuo dispositivo fisico o virtuale. I messaggi ricevuti e i comandi inviati verranno scritti nel terminale. Il LED verrà acceso e spento in base al livello di luce.
+1. Regola i livelli di luce rilevati dal tuo dispositivo fisico o virtuale. I messaggi ricevuti e i comandi inviati verranno visualizzati nel terminale. Il LED si accenderà e spegnerà in base al livello di luce.
 
-> 💁 Puoi trovare questo codice nella cartella [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) o nella cartella [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> 💁 Puoi trovare questo codice nella cartella [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) oppure nella cartella [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Hai codificato con successo il tuo dispositivo per rispondere ai comandi di un broker MQTT.
+😀 Hai programmato correttamente il tuo dispositivo affinché risponda ai comandi di un broker MQTT.
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un esperto umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

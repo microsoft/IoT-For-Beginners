@@ -1,70 +1,70 @@
-# Sıcaklık Ölçümü - Wio Terminal
+# Sıcaklığı ölçme - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inize bir sıcaklık sensörü ekleyecek ve sıcaklık değerlerini okuyacaksınız.
+Bu ders bölümünde Wio Terminal'inize bir sıcaklık sensörü ekleyecek ve sıcaklık değerlerini okuyacaksınız.
 
 ## Donanım
 
 Wio Terminal bir sıcaklık sensörüne ihtiyaç duyar.
 
-Kullanacağınız sensör, [DHT11 nem ve sıcaklık sensörü](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)'dür. Bu sensör, tek bir pakette iki sensörü birleştirir. Oldukça popülerdir ve ticari olarak temin edilebilen birçok sensör, sıcaklık, nem ve bazen atmosferik basıncı birleştirir. Sıcaklık sensörü bileşeni, negatif sıcaklık katsayısına (NTC) sahip bir termistördür; bu, sıcaklık arttıkça direncin azaldığı bir termistördür.
+Kullanacağınız sensör, bir [DHT11 nem ve sıcaklık sensörüdür](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), tek bir pakette 2 sensörü bir araya getirir. Bu oldukça yaygın bir sensör türüdür; piyasada sıcaklık, nem ve bazen atmosfer basıncını bir arada ölçen çeşitli sensörler bulunur. Sıcaklık sensörü bileşeni, negatif sıcaklık katsayılı bir (NTC) termistördür; sıcaklık arttıkça direnci azalan bir termistör.
 
-Bu bir dijital sensördür, bu nedenle mikrodenetleyicinin okuyabileceği sıcaklık ve nem verilerini içeren bir dijital sinyal oluşturmak için bir dahili ADC'ye sahiptir.
+Bu dijital bir sensördür; dolayısıyla mikrodenetleyicinin okuyabileceği sıcaklık ve nem verilerini içeren bir dijital sinyal oluşturmak için yerleşik bir ADC'ye sahiptir.
 
-### Sıcaklık sensörünü bağlayın
+### Sıcaklık sensörünü bağlama
 
-Grove sıcaklık sensörü, Wio Terminal'in dijital portuna bağlanabilir.
+Grove sıcaklık sensörü, Wio Terminal'in dijital bağlantı noktasına bağlanabilir.
 
-#### Görev - sıcaklık sensörünü bağlayın
+#### Görev - sıcaklık sensörünü bağlama
 
 Sıcaklık sensörünü bağlayın.
 
 ![Bir Grove sıcaklık sensörü](../../../../../translated_images/tr/grove-dht11.07f8eafceee17004.webp)
 
-1. Grove kablosunun bir ucunu nem ve sıcaklık sensöründeki sokete takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Grove kablosunun bir ucunu nem ve sıcaklık sensöründeki yuvaya takın. Yalnızca tek yönde takılabilir.
 
-1. Wio Terminal'inizi bilgisayarınızdan veya başka bir güç kaynağından ayırarak, Grove kablosunun diğer ucunu Wio Terminal'in ekranına bakarken sağ taraftaki Grove soketine bağlayın. Bu, güç düğmesinden en uzak olan sokettir.
+1. Wio Terminal bilgisayarınıza veya başka bir güç kaynağına bağlı değilken Grove kablosunun diğer ucunu, ekrana baktığınızda Wio Terminal'in sağ tarafındaki Grove yuvasına bağlayın. Bu yuva, güç düğmesinden en uzakta olan yuvadır.
 
-![Sağ sokete bağlı Grove sıcaklık sensörü](../../../../../translated_images/tr/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Sağdaki yuvaya bağlı Grove sıcaklık sensörü](../../../../../translated_images/tr/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Sıcaklık sensörünü programlayın
+## Sıcaklık sensörünü programlama
 
-Artık Wio Terminal, bağlı sıcaklık sensörünü kullanacak şekilde programlanabilir.
+Wio Terminal artık bağlı sıcaklık sensörünü kullanacak şekilde programlanabilir.
 
-### Görev - sıcaklık sensörünü programlayın
+### Görev: sıcaklık sensörünü programlama
 
 Cihazı programlayın.
 
-1. PlatformIO kullanarak yeni bir Wio Terminal projesi oluşturun. Bu projeye `temperature-sensor` adını verin. `setup` fonksiyonuna seri portu yapılandırmak için kod ekleyin.
+1. PlatformIO kullanarak yepyeni bir Wio Terminal projesi oluşturun. Bu projeyi `temperature-sensor`olarak adlandırın. `setup` işlevine seri bağlantı noktasını yapılandıran kodu ekleyin.
 
-    > ⚠️ Gerekirse [proje 1, ders 1'de PlatformIO projesi oluşturma talimatlarına](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project) başvurabilirsiniz.
+    > ⚠️ Gerekirse [1. proje, 1. derste PlatformIO projesi oluşturma talimatlarına başvurabilirsiniz](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Seeed Grove Nem ve Sıcaklık sensörü kütüphanesi için bir kütüphane bağımlılığı ekleyin ve bunu projenin `platformio.ini` dosyasına ekleyin:
+1. Seeed Grove Nem ve Sıcaklık sensörü kitaplığı için kitaplık bağımlılığını projenin `platformio.ini` dosyasına ekleyin:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Gerekirse [proje 1, ders 4'te PlatformIO projesine kütüphane ekleme talimatlarına](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries) başvurabilirsiniz.
+    > ⚠️ Gerekirse [1. proje, 4. derste PlatformIO projesine kitaplık ekleme talimatlarına başvurabilirsiniz](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Dosyanın en üstüne, mevcut `#include <Arduino.h>` satırının altına şu `#include` yönergelerini ekleyin:
+1. Aşağıdaki `#include` yönergelerini dosyanın üst kısmına, mevcut `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Bu, sensörle etkileşim kurmak için gereken dosyaları içe aktarır. `DHT.h` başlık dosyası sensörün kendisi için gereken kodu içerir ve `SPI.h` başlığını eklemek, uygulama derlenirken sensörle iletişim kurmak için gereken kodun bağlantılandırılmasını sağlar.
+    Bu, sensörle etkileşim kurmak için gereken dosyaları içe aktarır. `DHT.h` başlık dosyası sensörün kodunu içerir; `SPI.h` başlığının eklenmesi, uygulama derlenirken sensörle iletişim kurmak için gereken kodun bağlanmasını sağlar.
 
-1. `setup` fonksiyonundan önce, DHT sensörünü tanımlayın:
+1. işlevinden önce DHT sensörünü bildirin:`setup` DHT sensörünü bildirin:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Bu, **D**ijital **N**em ve **S**ıcaklık sensörünü yöneten `DHT` sınıfının bir örneğini tanımlar. Bu, Wio Terminal'in sağ tarafındaki Grove soketine, yani `D0` portuna bağlanmıştır. İkinci parametre, kullanılan sensörün *DHT11* sensörü olduğunu koda bildirir - kullandığınız kütüphane bu sensörün diğer varyantlarını da destekler.
+    Bu, `DHT` sınıfının, yani **D**igital **H**umidity ve **T**emperature sensörünü yöneten sınıfın bir örneğini bildirir. Bu, `D0`bağlantı noktasına, yani Wio Terminal'in sağ tarafındaki Grove yuvasına bağlıdır. İkinci parametre, koda kullanılan sensörün *DHT11* sensörü olduğunu belirtir; kullandığınız kitaplık bu sensörün diğer çeşitlerini de destekler.
 
-1. `setup` fonksiyonunda, seri bağlantıyı ayarlamak için kod ekleyin:
+1. işlevinde seri bağlantıyı kurmak için kod ekleyin: `setup` Seri bağlantıyı kurmak için kod ekleyin:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Cihazı programlayın.
     }
     ```
 
-1. `setup` fonksiyonunun sonunda, son `delay` satırından sonra, DHT sensörünü başlatmak için bir çağrı ekleyin:
+1. işlevinin sonuna, son `setup` ifadesinden sonra, DHT sensörünü başlatmak için bir çağrı ekleyin: `delay`DHT sensörünü başlatmak için bir çağrı ekleyin:
 
     ```cpp
     dht.begin();
     ```
 
-1. `loop` fonksiyonunda, sensörü çağırmak ve sıcaklığı seri porta yazdırmak için kod ekleyin:
+1. işlevinde sensörü çağıran ve sıcaklığı seri bağlantı noktasına yazdıran kodu ekleyin: `loop` Sensörü çağıran ve sıcaklığı seri bağlantı noktasına yazdıran kodu ekleyin:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Cihazı programlayın.
     }
     ```
 
-    Bu kod, 2 adet float değerini tutacak boş bir dizi tanımlar ve bu diziyi `DHT` örneğindeki `readTempAndHumidity` fonksiyonuna geçirir. Bu çağrı, diziyi 2 değerle doldurur - nem, dizinin 0. elemanına (C++ dizilerinin 0 tabanlı olduğunu unutmayın, bu nedenle 0. eleman dizinin 'ilk' elemanıdır), sıcaklık ise 1. elemanına yerleştirilir.
+    Bu kod, 2 float değerinden oluşan boş bir dizi bildirir ve bunu `readTempAndHumidity` çağrısına, `DHT` örneğinde geçirir. Bu çağrı, diziyi 2 değerle doldurur; nem dizinin 0. öğesine yazılır (C++'ta dizilerin 0 tabanlı olduğunu unutmayın; dolayısıyla 0. öğe dizinin 'ilk' öğesidir)ve sıcaklık 1. öğeye yazılır.
 
-    Sıcaklık, dizinin 1. elemanından okunur ve seri porta yazdırılır.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Sıcaklık Celsius cinsinden okunur. Amerikalılar için, bunu Fahrenheit'e dönüştürmek için okunan Celsius değerini 5'e bölün, ardından 9 ile çarpın ve 32 ekleyin. Örneğin, 20°C'lik bir sıcaklık okuması şu şekilde dönüştürülür: ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Kodu derleyin ve Wio Terminal'e yükleyin.
+1. Kodu derleyip Wio Terminal'e yükleyin.
 
-    > ⚠️ Gerekirse [proje 1, ders 1'de PlatformIO projesi oluşturma talimatlarına](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app) başvurabilirsiniz.
+    > ⚠️ Gerekirse [1. proje, 1. derste PlatformIO projesi oluşturma talimatlarına başvurabilirsiniz](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kod yüklendikten sonra, sıcaklığı seri monitör kullanarak izleyebilirsiniz:
+1. Yükleme tamamlandıktan sonra sıcaklığı seri monitörü kullanarak izleyebilirsiniz:
 
     ```output
     > Executing task: platformio device monitor <
@@ -130,5 +130,7 @@ Cihazı programlayın.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

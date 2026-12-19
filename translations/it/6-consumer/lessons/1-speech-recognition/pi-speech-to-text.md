@@ -1,24 +1,24 @@
 # Da voce a testo - Raspberry Pi
 
-In questa parte della lezione, scriverai del codice per convertire la voce registrata nell'audio in testo utilizzando il servizio di riconoscimento vocale.
+In questa parte della lezione scriverai del codice per convertire in testo il parlato contenuto nell'audio acquisito, usando il servizio vocale.
 
-## Invia l'audio al servizio di riconoscimento vocale
+## Inviare l'audio al servizio vocale
 
-L'audio può essere inviato al servizio di riconoscimento vocale utilizzando l'API REST. Per utilizzare il servizio, devi prima richiedere un token di accesso, quindi usare quel token per accedere all'API REST. Questi token di accesso scadono dopo 10 minuti, quindi il tuo codice dovrebbe richiederli regolarmente per assicurarsi che siano sempre aggiornati.
+L'audio può essere inviato al servizio vocale usando l'API REST. Per usare il servizio vocale, devi prima richiedere un token di accesso e poi usare quel token per accedere all'API REST. Questi token di accesso scadono dopo 10 minuti, quindi il codice dovrebbe richiederli regolarmente per assicurarsi che siano sempre aggiornati.
 
-### Attività - ottenere un token di accesso
+### Attività: ottenere un token di accesso
 
-1. Apri il progetto `smart-timer` sul tuo Raspberry Pi.
+1. Apri il `smart-timer` progetto sul tuo Pi.
 
-1. Rimuovi la funzione `play_audio`. Non è più necessaria, poiché non vuoi che il timer intelligente ripeta ciò che hai detto.
+1. Rimuovi la `play_audio` funzione. Non è più necessaria, perché non vuoi che un timer intelligente ripeta quello che hai detto.
 
-1. Aggiungi il seguente import all'inizio del file `app.py`:
+1. Aggiungi la seguente importazione all'inizio del `app.py` file:
 
     ```python
     import requests
     ```
 
-1. Aggiungi il seguente codice sopra il ciclo `while True` per dichiarare alcune impostazioni per il servizio di riconoscimento vocale:
+1. Aggiungi il seguente codice prima del `while True` ciclo per dichiarare alcune impostazioni per il servizio vocale:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ L'audio può essere inviato al servizio di riconoscimento vocale utilizzando l'A
     language = '<language>'
     ```
 
-    Sostituisci `<key>` con la chiave API della tua risorsa del servizio di riconoscimento vocale. Sostituisci `<location>` con la posizione che hai utilizzato quando hai creato la risorsa del servizio di riconoscimento vocale.
+    Sostituisci `<key>` con la chiave API della risorsa del servizio vocale. Sostituisci `<location>` con la località che hai usato quando hai creato la risorsa del servizio vocale.
 
-    Sostituisci `<language>` con il nome della lingua che utilizzerai per parlare, ad esempio `en-GB` per l'inglese o `zn-HK` per il cantonese. Puoi trovare un elenco delle lingue supportate e dei loro nomi locali nella [documentazione sul supporto linguistico e vocale su Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Sotto a questo, aggiungi la seguente funzione per ottenere un token di accesso:
+1. Sotto, aggiungi la seguente funzione per ottenere un token di accesso:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ L'audio può essere inviato al servizio di riconoscimento vocale utilizzando l'A
         return str(response.text)
     ```
 
-    Questa funzione chiama un endpoint per l'emissione del token, passando la chiave API come intestazione. La chiamata restituisce un token di accesso che può essere utilizzato per chiamare i servizi di riconoscimento vocale.
+    Questa funzione chiama un endpoint che rilascia token, passando la chiave API come intestazione. La chiamata restituisce un token di accesso che può essere usato per chiamare i servizi vocali.
 
-1. Sotto a questo, dichiara una funzione per convertire la voce registrata nell'audio in testo utilizzando l'API REST:
+1. Sotto, dichiara una funzione per convertire in testo il parlato contenuto nell'audio acquisito, usando l'API REST:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. All'interno di questa funzione, configura l'URL dell'API REST e le intestazioni:
+1. All'interno di questa funzione, configura l'URL e le intestazioni dell'API REST:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ L'audio può essere inviato al servizio di riconoscimento vocale utilizzando l'A
     }
     ```
 
-    Questo costruisce un URL utilizzando la posizione della risorsa del servizio di riconoscimento vocale. Poi popola le intestazioni con il token di accesso ottenuto dalla funzione `get_access_token`, così come il sample rate utilizzato per registrare l'audio. Infine, definisce alcuni parametri da passare con l'URL contenente la lingua dell'audio.
+    Questa funzione crea un URL usando la località della risorsa dei servizi vocali. Poi compila le intestazioni con il token di accesso ottenuto dalla `get_access_token` funzione, oltre che con la frequenza di campionamento usata per acquisire l'audio. Infine, definisce alcuni parametri da passare con l'URL, contenenti la lingua dell'audio.
 
-1. Sotto a questo, aggiungi il seguente codice per chiamare l'API REST e ottenere il testo:
+1. Sotto, aggiungi il seguente codice per chiamare l'API REST e recuperare il testo:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ L'audio può essere inviato al servizio di riconoscimento vocale utilizzando l'A
         return ''
     ```
 
-    Questo codice chiama l'URL e decodifica il valore JSON che arriva nella risposta. Il valore `RecognitionStatus` nella risposta indica se la chiamata è riuscita a estrarre correttamente la voce in testo, e se è `Success`, il testo viene restituito dalla funzione; altrimenti, viene restituita una stringa vuota.
+    Questa funzione chiama l'URL e decodifica il valore JSON contenuto nella risposta. Il valore `RecognitionStatus` nella risposta indica se la chiamata è riuscita a estrarre il parlato in testo; se questo valore è `Success` allora il testo viene restituito dalla funzione, altrimenti viene restituita una stringa vuota.
 
-1. Sopra il ciclo `while True:`, definisci una funzione per elaborare il testo restituito dal servizio di riconoscimento vocale. Per ora, questa funzione stamperà semplicemente il testo nella console.
+1. Prima del `while True:` ciclo, definisci una funzione per elaborare il testo restituito dal servizio di conversione da voce a testo. Per ora, questa funzione si limiterà a stampare il testo nella console.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Infine, sostituisci la chiamata a `play_audio` nel ciclo `while True` con una chiamata alla funzione `convert_speech_to_text`, passando il testo alla funzione `process_text`:
+1. Infine, sostituisci la chiamata a `play_audio` nel `while True` ciclo con una chiamata alla `convert_speech_to_text` funzione, passando il testo alla `process_text` funzione:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Esegui il codice. Premi il pulsante e parla nel microfono. Rilascia il pulsante quando hai finito, e l'audio verrà convertito in testo e stampato nella console.
+1. Esegui il codice. Premi il pulsante e parla nel microfono. Rilascia il pulsante quando hai finito: l'audio verrà convertito in testo e stampato nella console.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,11 +105,15 @@ L'audio può essere inviato al servizio di riconoscimento vocale utilizzando l'A
     Welcome to IoT for beginners.
     ```
 
-    Prova diversi tipi di frasi, insieme a frasi in cui le parole suonano simili ma hanno significati diversi. Ad esempio, se stai parlando in inglese, dì "I want to buy two bananas and an apple too" e nota come utilizzerà il corretto "to", "two" e "too" in base al contesto della parola, non solo al suo suono.
+    Prova diversi tipi di frasi, incluse frasi con parole che hanno lo stesso suono ma significati diversi. Per esempio, se parli inglese, di' «I want to buy two bananas and an apple too» e nota come, in base al contesto della parola e non solo al suo suono, vengano usati correttamente «to», «two» e «too».
 
-> 💁 Puoi trovare questo codice nella cartella [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Puoi trovare questo codice nella [cartella/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Il tuo programma di riconoscimento vocale è stato un successo!
+😀 Il tuo programma di conversione da voce a testo ha funzionato!
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

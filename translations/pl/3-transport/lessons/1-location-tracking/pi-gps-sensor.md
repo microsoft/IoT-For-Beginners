@@ -1,60 +1,60 @@
-# Odczyt danych GPS - Raspberry Pi
+# Odczyt danych GPS — Raspberry Pi
 
-W tej części lekcji dodasz czujnik GPS do swojego Raspberry Pi i odczytasz z niego dane.
+W tej części lekcji dodasz do Raspberry Pi czujnik GPS i odczytasz z niego wartości.
 
 ## Sprzęt
 
 Raspberry Pi potrzebuje czujnika GPS.
 
-Czujnik, którego użyjesz, to [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ten czujnik może łączyć się z wieloma systemami GPS, aby szybko i dokładnie określić pozycję. Składa się z dwóch części - głównej elektroniki czujnika oraz zewnętrznej anteny podłączonej cienkim przewodem, która odbiera fale radiowe z satelitów.
+Użyjesz czujnika [Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Można go połączyć z kilkoma systemami GPS, aby szybko i dokładnie określić pozycję. Czujnik składa się z 2 części — podstawowej elektroniki oraz zewnętrznej anteny połączonej cienkim przewodem, która odbiera fale radiowe z satelitów.
 
-Jest to czujnik UART, więc przesyła dane GPS przez UART.
+To czujnik UART, który przesyła dane GPS przez UART.
 
 ## Podłącz czujnik GPS
 
-Czujnik Grove GPS można podłączyć do Raspberry Pi.
+Czujnik GPS Grove można podłączyć do Raspberry Pi.
 
-### Zadanie - podłącz czujnik GPS
+### Zadanie — podłącz czujnik GPS
 
 Podłącz czujnik GPS.
 
-![Czujnik Grove GPS](../../../../../translated_images/pl/grove-gps-sensor.247943bf69b03f0d.webp)
+![Czujnik GPS Grove](../../../../../translated_images/pl/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Włóż jeden koniec kabla Grove do gniazda w czujniku GPS. Kabel pasuje tylko w jedną stronę.
+1. Włóż jeden koniec przewodu Grove do gniazda czujnika GPS. Można go włożyć tylko w jednym kierunku.
 
-1. Gdy Raspberry Pi jest wyłączone, podłącz drugi koniec kabla Grove do gniazda UART oznaczonego jako **UART** na nakładce Grove Base przymocowanej do Raspberry Pi. Gniazdo to znajduje się w środkowym rzędzie, po stronie najbliższej gniazda karty SD, na przeciwległym końcu od portów USB i gniazda Ethernet.
+1. Gdy Raspberry Pi jest wyłączone, podłącz drugi koniec przewodu Grove do gniazda UART oznaczonego **UART** na nakładce Grove Base podłączonej do Pi. To gniazdo znajduje się w środkowym rzędzie, po stronie bliższej gniazdu karty SD, na drugim końcu niż porty USB i gniazdo Ethernet.
 
-    ![Czujnik Grove GPS podłączony do gniazda UART](../../../../../translated_images/pl/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![Czujnik GPS Grove podłączony do gniazda UART](../../../../../translated_images/pl/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Ustaw czujnik GPS tak, aby podłączona antena miała widoczność na niebo - najlepiej w pobliżu otwartego okna lub na zewnątrz. Łatwiej uzyskać wyraźny sygnał, gdy nic nie zasłania anteny.
+1. Umieść czujnik GPS tak, aby dołączona antena miała widok na niebo — najlepiej przy otwartym oknie lub na zewnątrz. Łatwiej uzyskać wyraźny sygnał, gdy nic nie zasłania anteny.
 
-## Programowanie czujnika GPS
+## Zaprogramuj czujnik GPS
 
-Teraz Raspberry Pi można zaprogramować do obsługi podłączonego czujnika GPS.
+Możesz teraz zaprogramować Raspberry Pi, aby korzystało z podłączonego czujnika GPS.
 
-### Zadanie - zaprogramuj czujnik GPS
+### Zadanie — zaprogramuj czujnik GPS
 
 Zaprogramuj urządzenie.
 
-1. Włącz Raspberry Pi i poczekaj, aż się uruchomi.
+1. Włącz Pi i poczekaj, aż się uruchomi
 
-1. Czujnik GPS ma dwie diody LED - niebieską, która miga podczas przesyłania danych, oraz zieloną, która miga co sekundę, gdy odbiera dane z satelitów. Upewnij się, że niebieska dioda LED miga po włączeniu Raspberry Pi. Po kilku minutach powinna zacząć migać zielona dioda LED - jeśli nie, może być konieczne przestawienie anteny.
+1. Czujnik GPS ma 2 diody LED — niebieska miga podczas przesyłania danych, a zielona miga co sekundę podczas odbierania danych z satelitów. Upewnij się, że po włączeniu Pi miga niebieska dioda. Po kilku minutach zacznie migać zielona dioda — jeśli tak się nie stanie, może być konieczne przestawienie anteny.
 
-1. Uruchom VS Code, bezpośrednio na Raspberry Pi lub za pomocą rozszerzenia Remote SSH.
+1. Uruchom VS Code bezpośrednio na Pi albo połącz się za pomocą rozszerzenia Remote SSH.
 
-    > ⚠️ Możesz odwołać się do [instrukcji konfiguracji i uruchamiania VS Code w lekcji 1, jeśli to konieczne](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ W razie potrzeby zajrzyj do [instrukcji konfiguracji i uruchamiania VS Code z lekcji 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. W nowszych wersjach Raspberry Pi obsługujących Bluetooth występuje konflikt między portem szeregowym używanym przez Bluetooth a tym używanym przez port UART Grove. Aby to naprawić, wykonaj następujące kroki:
+1. W nowszych wersjach Raspberry Pi obsługujących Bluetooth występuje konflikt między portem szeregowym używanym przez Bluetooth a portem używanym przez gniazdo Grove UART. Aby go rozwiązać, wykonaj następujące czynności:
 
-    1. W terminalu VS Code edytuj plik `/boot/config.txt` za pomocą `nano`, wbudowanego edytora tekstu w terminalu, używając następującego polecenia:
+    1. W terminalu VS Code edytuj plik `/boot/config.txt` za pomocą `nano`, wbudowanego edytora tekstu działającego w terminalu. Użyj następującego polecenia:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Tego pliku nie można edytować w VS Code, ponieważ wymaga on uprawnień `sudo`, czyli podwyższonych uprawnień. VS Code nie działa z tymi uprawnieniami.
+        > Tego pliku nie można edytować w VS Code, ponieważ musisz użyć `sudo` uprawnień, czyli podwyższonych uprawnień. VS Code nie działa z tymi uprawnieniami.
 
-    1. Użyj klawiszy kursora, aby przejść na koniec pliku, a następnie skopiuj poniższy kod i wklej go na końcu pliku:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,27 +62,27 @@ Zaprogramuj urządzenie.
         enable_uart=1
         ```
 
-        Możesz wkleić, używając standardowych skrótów klawiaturowych dla swojego urządzenia (`Ctrl+v` na Windows, Linux lub Raspberry Pi OS, `Cmd+v` na macOS).
+        Możesz wklejać tekst za pomocą standardowych skrótów klawiaturowych na swoim urządzeniu (`Ctrl+v` w systemie Windows, Linux lub Raspberry Pi OS, `Cmd+v` w systemie macOS).
 
-    1. Zapisz plik i wyjdź z `nano`, naciskając `Ctrl+x`. Naciśnij `y`, gdy zostaniesz zapytany, czy chcesz zapisać zmodyfikowany bufor, a następnie naciśnij `enter`, aby potwierdzić nadpisanie `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Jeśli popełnisz błąd, możesz wyjść bez zapisywania, a następnie powtórzyć te kroki.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Edytuj plik `/boot/cmdline.txt` w `nano`, używając następującego polecenia:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Ten plik zawiera kilka par klucz/wartość oddzielonych spacjami. Usuń wszystkie pary klucz/wartość dla klucza `console`. Prawdopodobnie będą wyglądać tak:
+    1. Ten plik zawiera szereg par klucz/wartość oddzielonych spacjami. Usuń wszystkie pary klucz/wartość dla klucza `console`. Prawdopodobnie będą wyglądać mniej więcej tak:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Możesz przejść do tych wpisów za pomocą klawiszy kursora, a następnie usunąć je za pomocą klawiszy `del` lub `backspace`.
+        Do tych wpisów możesz przejść za pomocą klawiszy strzałek, a następnie usunąć je, używając standardowych `del` lub `backspace` klawiszy.
 
-        Na przykład, jeśli Twój oryginalny plik wygląda tak:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
@@ -94,21 +94,21 @@ Zaprogramuj urządzenie.
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Wykonaj powyższe kroki, aby zapisać ten plik i wyjść z `nano`.
+    1. Wykonaj powyższe czynności, aby zapisać ten plik i zamknąć nano
 
-    1. Uruchom ponownie Raspberry Pi, a następnie połącz się ponownie w VS Code po ponownym uruchomieniu Pi.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. W terminalu utwórz nowy folder w katalogu domowym użytkownika `pi` o nazwie `gps-sensor`. Utwórz plik w tym folderze o nazwie `app.py`.
+1. W terminalu utwórz nowy folder w katalogu `pi` domowym użytkownika o nazwie `gps-sensor`. Utwórz w tym folderze plik o nazwie `app.py`.
 
-1. Otwórz ten folder w VS Code.
+1. Otwórz ten folder w VS Code
 
-1. Moduł GPS przesyła dane UART przez port szeregowy. Zainstaluj pakiet Pip `pyserial`, aby komunikować się z portem szeregowym w kodzie Pythona:
+1. Moduł GPS wysyła dane UART przez port szeregowy. Zainstaluj pakiet `pyserial` Pip, aby komunikować się z portem szeregowym z poziomu kodu Python:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Dodaj poniższy kod do swojego pliku `app.py`:
+1. Dodaj poniższy kod do pliku `app.py` :
 
     ```python
     import time
@@ -131,15 +131,15 @@ Zaprogramuj urządzenie.
         time.sleep(1)
     ```
 
-    Ten kod importuje moduł `serial` z pakietu Pip `pyserial`. Następnie łączy się z portem szeregowym `/dev/ttyAMA0` - to adres portu szeregowego, którego używa nakładka Grove Pi Base Hat dla swojego portu UART. Następnie czyści wszelkie istniejące dane z tego połączenia szeregowego.
+    Ten kod importuje moduł `serial` z pakietu `pyserial` Pip. Następnie łączy się z portem szeregowym `/dev/ttyAMA0` — to adres portu szeregowego używanego przez gniazdo UART nakładki Grove Pi Base Hat. Następnie usuwa wszystkie istniejące dane z tego połączenia szeregowego.
 
-    Następnie definiowana jest funkcja `print_gps_data`, która wypisuje na konsolę linię przekazaną do niej jako argument.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Kolejny fragment kodu działa w nieskończonej pętli, odczytując tyle linii tekstu, ile może z portu szeregowego w każdej iteracji. Wywołuje funkcję `print_gps_data` dla każdej linii.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Po odczytaniu wszystkich danych pętla usypia na 1 sekundę, a następnie próbuje ponownie.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Uruchom ten kod. Zobaczysz surowe dane wyjściowe z czujnika GPS, coś w rodzaju:
+1. Uruchom ten kod. Zobaczysz surowe dane wyjściowe z czujnika GPS, podobne do poniższych:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Zaprogramuj urządzenie.
     $BDGSV,1,1,00*68
     ```
 
-    > Jeśli napotkasz jeden z poniższych błędów podczas zatrzymywania i ponownego uruchamiania kodu, dodaj blok `try - except` do swojej pętli `while`.
+    > Jeśli podczas zatrzymywania i ponownego uruchamiania kodu wystąpi jeden z poniższych błędów, dodaj blok `try - except` do pętli while.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,9 +174,13 @@ Zaprogramuj urządzenie.
     time.sleep(1)
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi).
+> 💁 Ten kod znajdziesz w folderze [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) .
 
-😀 Twój program obsługujący czujnik GPS działa poprawnie!
+😀 Program obsługujący czujnik GPS działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

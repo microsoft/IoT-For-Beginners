@@ -1,10 +1,10 @@
-# Steruj swoją lampką nocną przez Internet - Wirtualny sprzęt IoT i Raspberry Pi
+# Steruj lampką nocną przez Internet — wirtualny sprzęt IoT i Raspberry Pi
 
 W tej części lekcji zasubskrybujesz polecenia wysyłane z brokera MQTT do Twojego Raspberry Pi lub wirtualnego urządzenia IoT.
 
-## Subskrybuj polecenia
+## Subskrybowanie poleceń
 
-Kolejnym krokiem jest subskrybowanie poleceń wysyłanych z brokera MQTT i reagowanie na nie.
+Następnym krokiem jest subskrybowanie poleceń wysyłanych z brokera MQTT i reagowanie na nie.
 
 ### Zadanie
 
@@ -12,7 +12,7 @@ Zasubskrybuj polecenia.
 
 1. Otwórz projekt lampki nocnej w VS Code.
 
-1. Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że terminal działa w środowisku wirtualnym. Jeśli korzystasz z Raspberry Pi, nie będziesz używać środowiska wirtualnego.
+1. Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że terminal działa w środowisku wirtualnym. Jeśli używasz Raspberry Pi, nie będziesz korzystać ze środowiska wirtualnego.
 
 1. Dodaj poniższy kod po definicjach `client_telemetry_topic`:
 
@@ -20,9 +20,9 @@ Zasubskrybuj polecenia.
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` to temat MQTT, który urządzenie zasubskrybuje, aby odbierać polecenia dotyczące LED.
+    Wartość `server_command_topic` to temat MQTT, którego urządzenie będzie nasłuchiwać, aby odbierać polecenia sterujące diodą LED.
 
-1. Dodaj poniższy kod tuż nad główną pętlą, po linii `mqtt_client.loop_start()`:
+1. Dodaj poniższy kod tuż nad pętlą główną, po `mqtt_client.loop_start()` wierszu:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,19 +38,23 @@ Zasubskrybuj polecenia.
     mqtt_client.on_message = handle_command
     ```
 
-    Ten kod definiuje funkcję `handle_command`, która odczytuje wiadomość jako dokument JSON i sprawdza wartość właściwości `led_on`. Jeśli jest ustawiona na `True`, dioda LED zostaje włączona, w przeciwnym razie zostaje wyłączona.
+    Ten kod definiuje funkcję, `handle_command`, która odczytuje wiadomość jako dokument JSON i wyszukuje wartość właściwości `led_on` właściwości. Jeśli jest ustawiona na `True` dioda LED zostaje włączona, w przeciwnym razie zostaje wyłączona.
 
-    Klient MQTT subskrybuje temat, na który serwer będzie wysyłał wiadomości, i ustawia funkcję `handle_command`, aby była wywoływana, gdy wiadomość zostanie odebrana.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Handler `on_message` jest wywoływany dla wszystkich subskrybowanych tematów. Jeśli później napiszesz kod nasłuchujący wielu tematów, możesz uzyskać temat, na który wiadomość została wysłana, z obiektu `message` przekazanego do funkcji obsługującej.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Uruchom kod w taki sam sposób, jak uruchamiałeś kod z poprzedniej części zadania. Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że aplikacja CounterFit jest uruchomiona, a czujnik światła i dioda LED zostały utworzone na odpowiednich pinach.
+1. Uruchom kod w taki sam sposób jak kod z poprzedniej części zadania. Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że aplikacja CounterFit jest uruchomiona oraz że czujnik światła i dioda LED zostały utworzone na właściwych pinach.
 
-1. Dostosuj poziomy światła wykrywane przez swoje fizyczne lub wirtualne urządzenie. Wiadomości odbierane i polecenia wysyłane będą zapisywane w terminalu. Dioda LED będzie również włączana i wyłączana w zależności od poziomu światła.
+1. Zmieniaj poziom oświetlenia wykrywany przez urządzenie fizyczne lub wirtualne. Odbierane wiadomości i wysyłane polecenia będą wyświetlane w terminalu. Dioda LED będzie również włączana i wyłączana w zależności od poziomu oświetlenia.
 
-> 💁 Ten kod znajdziesz w folderze [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) lub [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> 💁 Ten kod znajdziesz w folderze [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) lub w folderze [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Udało Ci się zaprogramować swoje urządzenie tak, aby reagowało na polecenia z brokera MQTT.
+😀 Udało Ci się zaprogramować urządzenie tak, by reagowało na polecenia z brokera MQTT.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

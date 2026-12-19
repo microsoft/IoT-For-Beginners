@@ -1,168 +1,170 @@
-# Bitkinizi Buluta Taşıyın
+# Bitkinizi buluta taşıyın
 
-![Bu dersin bir skeç notu özeti](../../../../../translated_images/tr/lesson-8.3f21f3c11159e6a0.webp)
+![Bu dersin sketchnote özeti](../../../../../translated_images/tr/lesson-8.3f21f3c11159e6a0.webp)
 
-> Skeç notu: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük sürümünü görmek için görsele tıklayın.
 
-Bu ders, [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) tarafından sunulan [IoT for Beginners Projesi 2 - Dijital Tarım Serisi](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) kapsamında öğretilmiştir.
+Bu ders, şu programın bir parçası olarak anlatılmıştır: [IoT for Beginners Projesi 2 - Dijital Tarım serisi](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) — [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Azure IoT Hub ile cihazınızı buluta bağlayın](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Cihazınızı Azure IoT Hub ile buluta bağlayın](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Ders Öncesi Test
+## Ders öncesi sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Ders öncesi sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Giriş
 
-Son derste, bitkinizi bir MQTT brokerına nasıl bağlayacağınızı ve yerel olarak çalışan bir sunucu kodundan bir röleyi nasıl kontrol edeceğinizi öğrendiniz. Bu, evdeki bireysel bitkilerden ticari çiftliklere kadar kullanılan internet bağlantılı otomatik sulama sistemlerinin temelini oluşturur.
+Bir önceki derste bitkinizi bir MQTT aracısına nasıl bağlayacağınızı öğrendiniz ve yerel olarak çalışan bazı sunucu kodlarıyla bir röleyi kontrol ettiniz. Bu, evdeki tek tek bitkilerden ticari çiftliklere kadar kullanılan, internete bağlı otomatik bir sulama sisteminin temelini oluşturur.
 
-IoT cihazı, ilkeleri göstermek için bir genel MQTT brokerı ile iletişim kurdu, ancak bu en güvenilir veya güvenli yöntem değildir. Bu derste, bulut ve genel bulut hizmetleri tarafından sağlanan IoT yetenekleri hakkında bilgi edineceksiniz. Ayrıca, bitkinizi genel MQTT brokerından bu bulut hizmetlerinden birine nasıl taşıyacağınızı öğreneceksiniz.
+IoT cihazı, ilkeleri göstermek amacıyla herkese açık bir MQTT aracısıyla iletişim kuruyordu; ancak bu yöntem en güvenilir veya güvenli yöntem değildir. Bu derste bulut ve genel bulut hizmetlerinin sunduğu IoT özellikleri hakkında bilgi edineceksiniz. Ayrıca bitkinizi herkese açık MQTT aracısından bu bulut hizmetlerinden birine nasıl taşıyacağınızı da öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Bulut nedir?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Bir bulut aboneliği oluşturun](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Bulut IoT hizmetleri](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Bulutta bir IoT hizmeti oluşturun](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [IoT Hub ile iletişim kurun](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Cihazınızı IoT hizmetine bağlayın](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Bulut nedir?](#what-is-the-cloud)
+* [Bulut aboneliği oluşturma](#create-a-cloud-subscription)
+* [Bulut IoT hizmetleri](#cloud-iot-services)
+* [Bulutta IoT hizmeti oluşturma](#create-an-iot-service-in-the-cloud)
+* [IoT Hub ile iletişim kurma](#communicate-with-iot-hub)
+* [Cihazınızı IoT hizmetine bağlama](#connect-your-device-to-the-iot-service)
 
-## Bulut Nedir?
+## Bulut nedir?
 
-Bulut öncesinde, bir şirket çalışanlarına (örneğin veritabanları veya dosya depolama) ya da halka (örneğin web siteleri) hizmet sağlamak istediğinde, bir veri merkezi kurar ve işletirdi. Bu, birkaç bilgisayarlı bir odadan, birçok bilgisayarlı bir binaya kadar değişebilirdi. Şirket her şeyi yönetmek zorundaydı, örneğin:
+Buluttan önce, bir şirket çalışanlarına hizmet sunmak istediğinde (veritabanları veya dosya depolama gibi)ya da halka açık hizmetler sunmak istediğinde (web siteleri gibi)bir veri merkezi kurup işletirdi. Bu, az sayıda bilgisayarın bulunduğu bir odadan çok sayıda bilgisayarın yer aldığı bir binaya kadar değişebilirdi. Şirket, aşağıdakiler de dahil olmak üzere her şeyi yönetirdi:
 
 * Bilgisayar satın alma
 * Donanım bakımı
-* Güç ve soğutma
-* Ağ bağlantısı
-* Güvenlik, bina güvenliği ve bilgisayarlardaki yazılım güvenliği dahil
-* Yazılım kurulumu ve güncellemeleri
+* Elektrik ve soğutma
+* Ağ oluşturma
+* Binanın ve bilgisayarlardaki yazılımların güvenliğini sağlamak da dahil olmak üzere güvenlik
+* Yazılım yükleme ve güncelleme
 
-Bu oldukça pahalı olabilir, geniş bir yetenek yelpazesine sahip çalışanlar gerektirebilir ve gerektiğinde değişiklik yapmak çok yavaş olabilirdi. Örneğin, bir çevrimiçi mağaza yoğun bir tatil sezonu için plan yapmak istediğinde, aylar öncesinden daha fazla donanım satın almak, yapılandırmak, kurmak ve satış sürecini çalıştıracak yazılımı yüklemek zorunda kalırdı. Tatil sezonu sona erdiğinde ve satışlar tekrar düştüğünde, satın alınmış bilgisayarlar bir sonraki yoğun sezona kadar boşta kalırdı.
+Bu, çok pahalı olabilir, çok çeşitli becerilere sahip çalışanlar gerektirebilir ve ihtiyaç duyulduğunda değişiklik yapmayı çok yavaş hâle getirebilirdi. Örneğin, çevrimiçi bir mağazanın yoğun bir tatil sezonuna hazırlanması gerekiyorsa, daha fazla donanım satın almak, yapılandırmak ve satış süreçlerini çalıştıracak yazılımları yüklemek için aylar öncesinden plan yapması gerekirdi. Tatil sezonu sona erip satışlar yeniden düşünce, bir sonraki yoğun sezona kadar boşta duran ve parasını ödedikleri bilgisayarlarla baş başa kalırlardı.
 
-✅ Sizce bu, şirketlerin hızlı hareket etmesine olanak tanır mıydı? Bir çevrimiçi giyim perakendecisi, bir ünlünün kıyafetlerini giymesi nedeniyle aniden popüler hale gelirse, siparişlerdeki ani artışı desteklemek için bilgi işlem gücünü yeterince hızlı artırabilir miydi?
+✅ Sizce bu, şirketlerin hızlı hareket etmesini sağlar mıydı? Çevrimiçi bir giyim mağazası, bir ünlünün kıyafetlerini giydiği görüldüğü için aniden popülerleşseydi, siparişlerdeki ani artışı karşılamak için işlem gücünü yeterince hızlı artırabilir miydi?
 
-### Başkasının Bilgisayarı
+### Başkasının bilgisayarı
 
-Bulut genellikle şaka yollu olarak 'başkasının bilgisayarı' olarak adlandırılır. İlk fikir basitti - bilgisayar satın almak yerine, başkasının bilgisayarını kiralarsınız. Başkası, bir bulut bilişim sağlayıcısı, devasa veri merkezlerini yönetirdi. Donanımı satın almak ve kurmak, güç ve soğutmayı yönetmek, ağ bağlantısını sağlamak, bina güvenliğini sağlamak, donanım ve yazılım güncellemelerini yapmak gibi her şeyden sorumlu olurlardı. Müşteri olarak, ihtiyacınız olan bilgisayarları kiralar, talep arttığında daha fazlasını kiralar, talep düştüğünde ise kiraladığınız miktarı azaltırdınız. Bu bulut veri merkezleri dünyanın dört bir yanına yayılmıştır.
+Bulut, çoğu zaman şakayla karışık olarak “başkasının bilgisayarı” diye anılır. İlk fikir basitti: Bilgisayar satın almak yerine başkasının bilgisayarını kiralamak. Bulut bilişim sağlayıcısı olan bu başkası, devasa veri merkezlerini yönetirdi. Donanımı satın alıp kurmaktan elektrik ve soğutmayı yönetmeye, ağ iletişiminden bina güvenliğine, donanım ve yazılım güncellemelerine kadar her şeyden sorumlu olurdu. Müşteri olarak ihtiyacınız olan bilgisayarları kiralar, talep arttığında daha fazlasını kiralar, talep düştüğünde ise kiraladığınız bilgisayar sayısını azaltırdınız. Bu bulut veri merkezleri dünyanın dört bir yanındadır.
 
 ![Bir Microsoft bulut veri merkezi](../../../../../translated_images/tr/azure-region-existing.73f704604f2aa6cb.webp)
-![Bir Microsoft bulut veri merkezi planlanan genişleme](../../../../../translated_images/tr/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Genişletilmesi planlanan bir Microsoft bulut veri merkezi](../../../../../translated_images/tr/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Bu veri merkezleri birkaç kilometrekare büyüklüğünde olabilir. Yukarıdaki görseller birkaç yıl önce bir Microsoft bulut veri merkezinde çekilmiş olup, başlangıç boyutunu ve planlanan genişlemeyi göstermektedir. Genişleme için temizlenen alan 5 kilometrekareden fazladır.
+Bu veri merkezleri birkaç kilometrekare büyüklüğünde olabilir. Yukarıdaki görseller birkaç yıl önce bir Microsoft bulut veri merkezinde çekildi ve başlangıçtaki alanı ve planlanan genişlemeyi gösteriyor. Genişleme için temizlenen alan 5 kilometrekareden fazladır.
 
-> 💁 Bu veri merkezleri o kadar büyük miktarda enerji gerektirir ki, bazılarının kendi enerji santralleri vardır. Boyutları ve bulut sağlayıcılarının yatırımları nedeniyle, genellikle çevre dostudurlar. Çok sayıda küçük veri merkezine göre daha verimlidirler, çoğunlukla yenilenebilir enerjiyle çalışırlar ve bulut sağlayıcıları atıkları azaltmak, su kullanımını kesmek ve veri merkezleri inşa etmek için kesilen ormanları yeniden dikmek için yoğun çaba harcarlar. Bir bulut sağlayıcısının sürdürülebilirlik üzerinde nasıl çalıştığını [Azure sürdürülebilirlik sitesi](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn) üzerinden okuyabilirsiniz.
+> 💁 Bu veri merkezleri o kadar çok elektrik gerektirir ki bazılarının kendi elektrik santralleri vardır. Boyutları ve bulut sağlayıcılarının yaptığı yatırımlar sayesinde genellikle çevre dostudurlar. Çok sayıda küçük veri merkezinden daha verimli çalışırlar, çoğunlukla yenilenebilir enerji kullanırlar ve bulut sağlayıcıları atıkları azaltmak, su kullanımını kısmak ve veri merkezlerine yer açmak için kesilen ağaçların yerine yeni ormanlar dikmek üzere yoğun çaba gösterir. Bir bulut sağlayıcısının sürdürülebilirlik için neler yaptığı hakkında daha fazla bilgiyi şu adreste okuyabilirsiniz: [Azure sürdürülebilirlik sitesi](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Araştırma yapın: [Microsoft'un Azure'u](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) veya [Google'ın GCP'si](https://cloud.google.com) gibi büyük bulutlar hakkında bilgi edinin. Kaç tane veri merkezleri var ve bunlar dünyanın neresinde?
+✅ Araştırma yapın: Şu büyük bulut sağlayıcıları hakkında bilgi edinin: [Microsoft Azure](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) veya [Google GCP](https://cloud.google.com). Kaç veri merkezleri var ve dünyanın neresindeler?
 
-Bulut kullanmak, şirketlerin maliyetlerini düşürür ve bulut bilişim uzmanlığını sağlayıcıya bırakırken, şirketlerin en iyi yaptıkları işe odaklanmalarını sağlar. Şirketler artık veri merkezi alanı kiralamak veya satın almak, farklı sağlayıcılardan bağlantı ve güç için ödeme yapmak ya da uzmanları işe almak zorunda kalmazlar. Bunun yerine, her şeyin halledilmesi için bulut sağlayıcısına aylık bir fatura öderler.
+Bulutu kullanmak şirketlerin maliyetlerini düşürür ve bulut bilişim uzmanlığını sağlayıcının eline bırakarak kendi en iyi yaptıkları işe odaklanmalarını sağlar. Şirketlerin artık veri merkezi alanı kiralaması veya satın alması, bağlantı ve elektrik için farklı sağlayıcılara ödeme yapması ya da uzmanlar istihdam etmesi gerekmez. Bunun yerine, her şeyin yönetilmesi için bulut sağlayıcısına tek bir aylık fatura ödeyebilirler.
 
-Bulut sağlayıcısı, maliyetleri düşürmek için ölçek ekonomilerinden yararlanabilir, donanımı toplu olarak daha düşük maliyetle satın alabilir, bakım iş yüklerini azaltmak için araçlara yatırım yapabilir ve hatta bulut tekliflerini geliştirmek için kendi donanımlarını tasarlayıp üretebilir.
+Bulut sağlayıcısı da ölçek ekonomilerinden yararlanarak maliyetleri düşürebilir; bilgisayarları toplu olarak daha ucuza satın alabilir, bakım iş yükünü azaltacak araçlara yatırım yapabilir, hatta bulut hizmetlerini geliştirmek için kendi donanımını tasarlayıp üretebilir.
 
 ### Microsoft Azure
 
-Azure, Microsoft'un geliştiriciler için sunduğu buluttur ve bu derslerde kullanacağınız bulut hizmetidir. Aşağıdaki video, Azure hakkında kısa bir genel bakış sunar:
+Azure, Microsoft'un geliştiricilere yönelik bulut platformudur ve bu derslerde kullanacağınız bulut hizmetidir. Aşağıdaki video Azure'a kısa bir genel bakış sunuyor:
 
-[![Azure videosunun genel bakışı](../../../../../translated_images/tr/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Azure'a genel bakış videosu](../../../../../translated_images/tr/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
-## Bir Bulut Aboneliği Oluşturun
+## Bulut aboneliği oluşturma
 
-Buluttaki hizmetleri kullanmak için bir bulut sağlayıcısından bir abonelik oluşturmanız gerekir. Bu ders için bir Microsoft Azure aboneliği oluşturacaksınız. Zaten bir Azure aboneliğiniz varsa, bu görevi atlayabilirsiniz. Burada açıklanan abonelik ayrıntıları yazım sırasında doğrudur, ancak değişebilir.
+Bulut hizmetlerini kullanmak için bir bulut sağlayıcısında abonelik açmanız gerekir. Bu ders için Microsoft Azure aboneliği açacaksınız. Zaten bir Azure aboneliğiniz varsa bu görevi atlayabilirsiniz. Burada açıklanan abonelik ayrıntıları yazım sırasında geçerlidir, ancak değişebilir.
 
-> 💁 Bu derslere okulunuz aracılığıyla erişiyorsanız, zaten bir Azure aboneliğiniz olabilir. Öğretmeninizle kontrol edin.
+> 💁 Bu derslere okulunuz aracılığıyla erişiyorsanız, zaten kullanabileceğiniz bir Azure aboneliğiniz olabilir. Öğretmeninize danışın.
 
-Azure'da iki farklı ücretsiz abonelik türü bulunmaktadır:
+Kaydolabileceğiniz iki farklı ücretsiz Azure aboneliği türü vardır:
 
-* **Azure for Students** - Bu, 18 yaş ve üzeri öğrenciler için tasarlanmış bir aboneliktir. Kayıt olmak için bir kredi kartına ihtiyacınız yoktur ve öğrenci olduğunuzu doğrulamak için okul e-posta adresinizi kullanırsınız. Kayıt olduğunuzda, bulut kaynakları için harcayabileceğiniz 100 ABD doları ve bir IoT hizmetinin ücretsiz bir sürümü dahil ücretsiz hizmetler alırsınız. Bu abonelik 12 ay sürer ve öğrenci olduğunuz sürece her yıl yenileyebilirsiniz.
+* **Azure for Students** - Bu abonelik 18 yaş ve üzeri öğrenciler için tasarlanmıştır. Kaydolmak için kredi kartına ihtiyacınız yoktur ve öğrenci olduğunuzu doğrulamak için okul e-posta adresinizi kullanırsınız. Kaydolduğunuzda bulut kaynaklarında harcayabileceğiniz ABD$$100 ve IoT hizmetinin ücretsiz bir sürümü de dahil olmak üzere ücretsiz hizmetler alırsınız. Bu abonelik 12 ay geçerlidir ve öğrenci olduğunuz sürece her yıl yenileyebilirsiniz.
 
-* **Azure ücretsiz abonelik** - Bu, öğrenci olmayan herkes için bir aboneliktir. Abonelik için kayıt olmak için bir kredi kartına ihtiyacınız olacak, ancak kartınızdan ücret alınmayacaktır, bu yalnızca gerçek bir insan olduğunuzu doğrulamak içindir. İlk 30 gün boyunca herhangi bir hizmette kullanabileceğiniz 200 ABD doları kredi alırsınız ve Azure hizmetlerinin ücretsiz katmanlarına erişebilirsiniz. Krediniz tükendiğinde, yalnızca bir ödeme yaparak devam eden aboneliğe geçerseniz kartınızdan ücret alınır.
+* **Azure ücretsiz aboneliği** - Bu abonelik öğrenci olmayan herkes içindir. Aboneliğe kaydolmak için kredi kartı gerekir ancak kartınızdan ücret alınmaz; kart yalnızca gerçek bir kişi olduğunuzu, bot olmadığınızı doğrulamak için kullanılır. Şu kadar kredi alırsınız: $200; bunu ilk 30 gün içinde herhangi bir hizmette kullanabilirsiniz. Azure hizmetlerinin ücretsiz katmanları da sunulur. Krediniz tükendiğinde, kullandıkça öde aboneliğine geçmediğiniz sürece kartınızdan ücret alınmaz.
 
-> 💁 Microsoft, 18 yaş altı öğrenciler için bir Azure for Students Starter aboneliği sunmaktadır, ancak yazım sırasında bu abonelik IoT hizmetlerini desteklememektedir.
+> 💁 Microsoft, 18 yaşından küçük öğrenciler için Azure for Students Starter aboneliği de sunuyor; ancak bu metnin yazıldığı sırada bu abonelik hiçbir IoT hizmetini desteklemiyor.
 
-### Görev - Ücretsiz bir bulut aboneliği oluşturun
+### Görev - ücretsiz bulut aboneliğine kaydolun
 
-18 yaş ve üzeri bir öğrenciyseniz, bir Azure for Students aboneliğine kaydolabilirsiniz. Bir okul e-posta adresiyle doğrulama yapmanız gerekecek. Bunu iki şekilde yapabilirsiniz:
+18 yaş ve üzeri bir öğrenciyseniz Azure for Students aboneliğine kaydolabilirsiniz. Okul e-posta adresinizle doğrulama yapmanız gerekir. Bunu iki şekilde yapabilirsiniz:
 
-* [education.github.com/pack](https://education.github.com/pack) adresinden bir GitHub öğrenci geliştirici paketi için kaydolun. Bu, GitHub ve Microsoft Azure dahil olmak üzere bir dizi araç ve teklife erişim sağlar. Geliştirici paketine kaydolduktan sonra, Azure for Students teklifini etkinleştirebilirsiniz.
+* Şu adresten GitHub öğrenci geliştirici paketine kaydolun: [education.github.com/pack](https://education.github.com/pack). Bu paket, GitHub ve Microsoft Azure da dahil olmak üzere çeşitli araç ve fırsatlara erişmenizi sağlar. Geliştirici paketine kaydolduktan sonra Azure for Students teklifini etkinleştirebilirsiniz.
 
-* [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn) adresinden doğrudan bir Azure for Students hesabı için kaydolun.
+* Azure for Students hesabına doğrudan şu adresten kaydolun: [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Okul e-posta adresiniz tanınmazsa, bu [repo'da bir sorun bildirin](https://github.com/Microsoft/IoT-For-Beginners/issues) ve adresinizin Azure for Students izin listesine eklenip eklenemeyeceğini kontrol edeceğiz.
+> ⚠️ Okul e-posta adresiniz tanınmazsa, lütfen bu depoda bir [sorun bildirin](https://github.com/Microsoft/IoT-For-Beginners/issues) ; Azure for Students izin verilenler listesine eklenip eklenemeyeceğine bakarız.
 
-Öğrenci değilseniz veya geçerli bir okul e-posta adresiniz yoksa, bir Azure Ücretsiz aboneliği için kaydolabilirsiniz.
+Öğrenci değilseniz veya geçerli bir okul e-posta adresiniz yoksa Azure Ücretsiz aboneliğine kaydolabilirsiniz.
 
-* [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn) adresinden bir Azure Ücretsiz Aboneliği için kaydolun.
+* Azure Ücretsiz Aboneliğine şu adresten kaydolun: [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
-## Bulut IoT Hizmetleri
+## Bulut IoT hizmetleri
 
-Kullandığınız genel test MQTT brokerı öğrenme sırasında harika bir araçtır, ancak ticari bir ortamda kullanmak için bazı dezavantajları vardır:
+Kullandığınız herkese açık test MQTT aracısı öğrenmek için harika bir araçtır; ancak ticari kullanım için bir araç olarak bir dizi dezavantajı vardır:
 
-* Güvenilirlik - Bu ücretsiz bir hizmettir, garanti sunmaz ve istediğiniz zaman kapatılabilir.
-* Güvenlik - Genel bir hizmettir, bu nedenle herhangi biri telemetrinizi dinleyebilir veya donanımınızı kontrol etmek için komutlar gönderebilir.
-* Performans - Sadece birkaç test mesajı için tasarlanmıştır, bu nedenle çok sayıda mesaj gönderildiğinde başa çıkamaz.
-* Keşif - Bağlı cihazların ne olduğunu bilmenin bir yolu yoktur.
+* Güvenilirlik - ücretsiz bir hizmettir, hiçbir garanti sunmaz ve herhangi bir zamanda kapatılabilir
+* Güvenlik - herkese açıktır; dolayısıyla herkes telemetrinizi dinleyebilir veya donanımınızı kontrol etmek için komut gönderebilir
+* Performans - yalnızca birkaç test mesajı için tasarlanmıştır; bu nedenle çok sayıda mesaj gönderilmesini kaldıramaz
+* Cihaz keşfi - hangi cihazların bağlı olduğunu öğrenmenin bir yolu yoktur
 
-Buluttaki IoT hizmetleri bu sorunları çözer. Büyük bulut sağlayıcıları tarafından yönetilirler, güvenilirlik için büyük yatırımlar yaparlar ve ortaya çıkabilecek sorunları çözmek için hazırdırlar. Verilerinizi okuyan veya sahte komutlar gönderen hackerları engellemek için güvenlik yerleşiktir. Ayrıca, bulutun ihtiyaç duyulduğunda ölçeklenebilmesi sayesinde, her gün milyonlarca mesajı işleyebilecek yüksek performansa sahiptirler.
+Buluttaki IoT hizmetleri bu sorunları çözer. Güvenilirliğe büyük yatırımlar yapan ve ortaya çıkabilecek sorunları çözmeye hazır büyük bulut sağlayıcıları tarafından yönetilirler. Bilgisayar korsanlarının verilerinizi okumasını veya izinsiz komutlar göndermesini önlemek için güvenlik özellikleri yerleşik olarak bulunur. Ayrıca yüksek performanslıdırlar; bulutun gerektiğinde ölçeklenebilme özelliğinden yararlanarak her gün milyonlarca mesajı işleyebilirler.
 
-> 💁 Bu avantajlar için aylık bir ücret ödersiniz, ancak çoğu bulut sağlayıcısı günlük sınırlı sayıda mesaj veya bağlanabilecek cihazlarla ücretsiz bir IoT hizmeti sunar. Bu ücretsiz sürüm, genellikle bir geliştiricinin hizmeti öğrenmesi için fazlasıyla yeterlidir. Bu derste ücretsiz bir sürüm kullanacaksınız.
+> 💁 Bu avantajlar için aylık ücret ödeseniz de çoğu bulut sağlayıcısı, günlük mesaj sayısı veya bağlanabilecek cihaz sayısı sınırlı olan ücretsiz bir IoT hizmeti sürümü sunar. Bu ücretsiz sürüm, genellikle bir geliştiricinin hizmeti öğrenmesi için fazlasıyla yeterlidir. Bu derste ücretsiz sürümü kullanacaksınız.
 
-IoT cihazları, bir cihaz SDK'sı (hizmetin özellikleriyle çalışmak için kod sağlayan bir kütüphane) veya MQTT ya da HTTP gibi bir iletişim protokolü aracılığıyla doğrudan bir bulut hizmetine bağlanır. Cihaz SDK'sı genellikle en kolay yoldur çünkü her şeyi sizin için halleder, örneğin hangi konulara yayın yapacağınızı veya abone olacağınızı ve güvenliği nasıl yöneteceğinizi bilir.
+IoT cihazları, bir cihaz SDK'sı kullanarak (hizmetin özellikleriyle çalışmak için kod sağlayan bir kitaplık)veya MQTT ya da HTTP gibi bir iletişim protokolü aracılığıyla doğrudan bir bulut hizmetine bağlanır. Cihaz SDK'sı genellikle en kolay seçenektir; çünkü hangi konulara yayımlama veya abone olma ve güvenliği nasıl yönetme gibi her şeyi sizin yerinize halleder.
 
-![Cihazlar bir cihaz SDK'sı kullanarak bir hizmete bağlanır. Sunucu kodu da bir SDK aracılığıyla hizmete bağlanır](../../../../../translated_images/tr/iot-service-connectivity.7e873847921a5d6f.webp)
+![Cihazlar, bir cihaz SDK'sı kullanarak hizmete bağlanır. Sunucu kodu da bir SDK aracılığıyla hizmete bağlanır](../../../../../translated_images/tr/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Cihazınız daha sonra uygulamanızın diğer bölümleriyle bu hizmet üzerinden iletişim kurar - tıpkı MQTT üzerinden telemetri gönderip komutlar aldığınız gibi. Bu genellikle bir hizmet SDK'sı veya benzer bir kütüphane kullanılarak yapılır. Mesajlar cihazınızdan hizmete gelir, burada uygulamanızın diğer bileşenleri tarafından okunabilir ve mesajlar cihazınıza geri gönderilebilir.
+Cihazınız daha sonra bu hizmet üzerinden uygulamanızın diğer bölümleriyle iletişim kurar; bu, MQTT üzerinden telemetri gönderip komut almanıza benzer. Bu iletişim genellikle bir hizmet SDK'sı veya benzer bir kitaplık kullanılarak gerçekleştirilir. Mesajlar cihazınızdan hizmete gider ve burada uygulamanızın diğer bileşenleri bunları okuyabilir; ardından cihaza mesajlar geri gönderilebilir.
 
 ![Geçerli bir gizli anahtarı olmayan cihazlar IoT hizmetine bağlanamaz](../../../../../translated_images/tr/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Bu hizmetler, bağlanıp veri gönderebilecek tüm cihazları bilerek güvenlik sağlar, ya cihazların hizmetle önceden kaydedilmesiyle ya da cihazlara hizmete ilk kez bağlandıklarında kendilerini kaydetmek için kullanabilecekleri gizli anahtarlar veya sertifikalar verilmesiyle. Bilinmeyen cihazlar bağlanamaz, bağlanmaya çalışırlarsa hizmet bağlantıyı reddeder ve gönderdikleri mesajları görmezden gelir.
+Bu hizmetler, bağlanıp veri gönderebilen tüm cihazları tanıyarak güvenliği sağlar. Bunun için cihazlar hizmete önceden kaydedilebilir veya cihazlara, ilk bağlandıklarında kendilerini hizmete kaydetmek üzere kullanabilecekleri gizli anahtarlar ya da sertifikalar verilebilir. Bilinmeyen cihazlar bağlanamaz; bağlanmaya çalışırlarsa hizmet bağlantıyı reddeder ve gönderdikleri mesajları yok sayar.
 
-✅ Araştırma yapın: Herhangi bir cihazın veya kodun bağlanabileceği açık bir IoT hizmetine sahip olmanın dezavantajı nedir? Hackerların bundan yararlandığına dair belirli örnekler bulabilir misiniz?
+✅ Araştırma yapın: Herhangi bir cihazın veya kodun bağlanabildiği açık bir IoT hizmetine sahip olmanın sakıncası nedir? Bilgisayar korsanlarının bundan yararlandığı somut örnekler bulabilir misiniz?
 
-Uygulamanızın diğer bileşenleri IoT hizmetine bağlanabilir ve bağlı veya kayıtlı tüm cihazlar hakkında bilgi edinebilir ve bunlarla toplu veya bireysel olarak doğrudan iletişim kurabilir.
-💁 IoT hizmetleri ayrıca ek yetenekler sunar ve bulut sağlayıcılarının hizmete bağlanabilecek ek hizmetleri ve uygulamaları vardır. Örneğin, tüm cihazlar tarafından gönderilen tüm telemetri mesajlarını bir veritabanında saklamak istiyorsanız, genellikle bulut sağlayıcısının yapılandırma aracında birkaç tıklama ile hizmeti bir veritabanına bağlamak ve verileri akış halinde göndermek mümkündür.
-## Bulutta bir IoT hizmeti oluşturun
+Uygulamanızın diğer bileşenleri IoT hizmetine bağlanarak bağlı veya kayıtlı tüm cihazları öğrenebilir ve bu cihazlarla toplu olarak ya da tek tek doğrudan iletişim kurabilir.
 
-Artık bir Azure aboneliğiniz olduğuna göre, bir IoT hizmetine kaydolabilirsiniz. Microsoft'un IoT hizmeti Azure IoT Hub olarak adlandırılır.
+> 💁 IoT hizmetleri ek özellikler de sunar; bulut sağlayıcılarının hizmete bağlanabilen başka hizmet ve uygulamaları da vardır. Örneğin, tüm cihazların gönderdiği telemetri mesajlarını bir veritabanında saklamak istiyorsanız, hizmeti bir veritabanına bağlamak ve verileri oraya aktarmak genellikle bulut sağlayıcısının yapılandırma aracında birkaç tıklamayla yapılabilir.
+
+## Bulutta IoT hizmeti oluşturma
+
+Artık bir Azure aboneliğiniz olduğuna göre bir IoT hizmetine kaydolabilirsiniz. Microsoft'un IoT hizmetinin adı Azure IoT Hub'dır.
 
 ![Azure IoT Hub logosu](../../../../../translated_images/tr/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-Aşağıdaki video, Azure IoT Hub hakkında kısa bir genel bakış sunar:
+Aşağıdaki video Azure IoT Hub'a kısa bir genel bakış sunuyor:
 
-[![Azure IoT Hub videosunun genel bakışı](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Azure IoT Hub'a genel bakış videosu](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
 > 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-✅ Biraz araştırma yapın ve [Microsoft IoT Hub belgelerindeki](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn) IoT Hub genel bakışını okuyun.
+✅ Biraz araştırma yapıp şu adresteki IoT Hub genel bakışını okuyun: [Microsoft IoT Hub belgeleri](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Azure'da mevcut olan bulut hizmetleri, web tabanlı bir portal veya komut satırı arayüzü (CLI) aracılığıyla yapılandırılabilir. Bu görev için CLI kullanacaksınız.
+Azure'da sunulan bulut hizmetleri web tabanlı bir portal veya komut satırı arayüzü üzerinden yapılandırılabilir (CLI). Bu görev için CLI kullanacaksınız.
 
-### Görev - Azure CLI'yi yükleyin
+### Görev - Azure CLI'yi yükleme
 
-Azure CLI'yi kullanmak için önce PC'nize veya Mac'inize yüklenmesi gerekir.
+Azure CLI'yi kullanmak için önce PC'nize veya Mac'inize yüklemeniz gerekir.
 
-1. CLI'yi yüklemek için [Azure CLI belgelerindeki](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) talimatları izleyin.
+1. Azure CLI belgelerindeki [talimatları izleyerek](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) CLI'yi yükleyin.
 
-1. Azure CLI, çok çeşitli Azure hizmetlerini yönetme yetenekleri ekleyen bir dizi uzantıyı destekler. Komut satırınızdan veya terminalinizden aşağıdaki komutu çalıştırarak IoT uzantısını yükleyin:
+1. Azure CLI, çok çeşitli Azure hizmetlerini yönetme özellikleri ekleyen bir dizi uzantıyı destekler. Komut satırınızdan veya terminalinizden aşağıdaki komutu çalıştırarak IoT uzantısını yükleyin:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Komut satırınızdan veya terminalinizden aşağıdaki komutu çalıştırarak Azure CLI'den Azure aboneliğinize giriş yapın.
+1. Azure CLI üzerinden Azure aboneliğinizde oturum açmak için komut satırınızdan veya terminalinizden aşağıdaki komutu çalıştırın.
 
     ```sh
     az login
     ```
 
-    Varsayılan tarayıcınızda bir web sayfası açılacaktır. Azure aboneliğinize kaydolurken kullandığınız hesapla giriş yapın. Giriş yaptıktan sonra tarayıcı sekmesini kapatabilirsiniz.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Birden fazla Azure aboneliğiniz varsa, örneğin okul tarafından sağlanan bir abonelik ve kendi Azure for Students aboneliğiniz gibi, kullanmak istediğiniz aboneliği seçmeniz gerekecektir. Erişiminiz olan tüm abonelikleri listelemek için aşağıdaki komutu çalıştırın:
+1. Birden fazla Azure aboneliğiniz varsa (örneğin okulunuzun sağladığı bir abonelik ve kendi Azure for Students aboneliğiniz), kullanmak istediğinizi seçmeniz gerekir. Erişiminiz olan tüm abonelikleri listelemek için şu komutu çalıştırın:
 
     ```sh
     az account list --output table
     ```
 
-    Çıktıda, her aboneliğin adı ve `SubscriptionId` bilgisi görünecektir.
+    Çıktıda, her aboneliğin adını ve `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,29 +174,29 @@ Azure CLI'yi kullanmak için önce PC'nize veya Mac'inize yüklenmesi gerekir.
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Kullanmak istediğiniz aboneliği seçmek için aşağıdaki komutu kullanın:
+    Kullanmak istediğiniz aboneliği seçmek için şu komutu kullanın:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    `<SubscriptionId>` yerine kullanmak istediğiniz aboneliğin kimliğini yazın. Bu komutu çalıştırdıktan sonra hesaplarınızı listeleme komutunu tekrar çalıştırın. `IsDefault` sütununun, yeni ayarladığınız abonelik için `True` olarak işaretlendiğini göreceksiniz.
+    Şunu `<SubscriptionId>` kullanmak istediğiniz aboneliğin Id değeriyle değiştirin. Bu komutu çalıştırdıktan sonra hesaplarınızı listeleyen komutu yeniden çalıştırın. Şunu göreceksiniz: `IsDefault` sütunu, az önce seçtiğiniz abonelik için `True` olarak işaretlenmiş olacak.
 
-### Görev - bir kaynak grubu oluşturun
+### Görev - kaynak grubu oluşturma
 
-Azure hizmetleri, IoT Hub örnekleri, sanal makineler, veritabanları veya yapay zeka hizmetleri gibi, **kaynaklar** olarak adlandırılır. Her kaynak bir **Kaynak Grubu** içinde yer almalıdır; bu, bir veya daha fazla kaynağın mantıksal bir gruplamasıdır.
+IoT Hub örnekleri, sanal makineler, veritabanları veya yapay zekâ hizmetleri gibi Azure hizmetleri **kaynak**. Her kaynak bir **Kaynak Grubu**, içinde bulunmalıdır; bu, bir veya daha fazla kaynağın mantıksal olarak gruplandırılmasıdır.
 
-> 💁 Kaynak gruplarını kullanmak, birden fazla hizmeti aynı anda yönetmenizi sağlar. Örneğin, bu proje için tüm dersleri tamamladıktan sonra kaynak grubunu silebilirsiniz ve içindeki tüm kaynaklar otomatik olarak silinir.
+> 💁 Kaynak gruplarını kullanarak birden fazla hizmeti aynı anda yönetebilirsiniz. Örneğin, bu projedeki tüm dersleri tamamladıktan sonra kaynak grubunu silebilirsiniz; gruptaki tüm kaynaklar otomatik olarak silinir.
 
-1. Dünya genelinde birden fazla Azure veri merkezi vardır ve bunlar bölgelere ayrılmıştır. Bir Azure kaynağı veya kaynak grubu oluşturduğunuzda, nerede oluşturulmasını istediğinizi belirtmeniz gerekir. Konumların listesini almak için aşağıdaki komutu çalıştırın:
+1. Dünyanın dört bir yanında, bölgelere ayrılmış birden fazla Azure veri merkezi bulunur. Bir Azure kaynağı veya kaynak grubu oluşturduğunuzda, nerede oluşturulacağını belirtmeniz gerekir. Konumların listesini almak için şu komutu çalıştırın:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Uzun bir konum listesi göreceksiniz.
+    Konumların listesini göreceksiniz. Bu liste oldukça uzun olacaktır.
 
-    > 💁 Yazım sırasında, dağıtım yapabileceğiniz 65 konum bulunmaktadır.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,22 +208,22 @@ Azure hizmetleri, IoT Hub örnekleri, sanal makineler, veritabanları veya yapay
     ...
     ```
 
-    Size en yakın bölgenin `Name` sütunundaki değeri not edin. Bölgeleri bir harita üzerinde [Azure coğrafyaları sayfasında](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn) bulabilirsiniz.
+    Şu sütundaki değeri not edin: `Name` size en yakın bölgenin. Bölgeleri haritada [Azure coğrafyaları sayfasında](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. `soil-moisture-sensor` adlı bir kaynak grubu oluşturmak için aşağıdaki komutu çalıştırın. Kaynak grubu adlarının aboneliğinizde benzersiz olması gerekir.
+1. adlı bir kaynak grubu oluşturmak için şu komutu çalıştırın: `soil-moisture-sensor`. Kaynak grubu adları aboneliğiniz içinde benzersiz olmalıdır.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    `<location>` yerine bir önceki adımda seçtiğiniz konumu yazın.
+    Şunu `<location>` önceki adımda seçtiğiniz konumla değiştirin.
 
-### Görev - bir IoT Hub oluşturun
+### Görev - IoT Hub oluşturma
 
 Artık kaynak grubunuzda bir IoT Hub kaynağı oluşturabilirsiniz.
 
-1. IoT Hub kaynağınızı oluşturmak için aşağıdaki komutu kullanın:
+1. IoT Hub kaynağınızı oluşturmak için şu komutu kullanın:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,64 +232,64 @@ Artık kaynak grubunuzda bir IoT Hub kaynağı oluşturabilirsiniz.
                       --name <hub_name>
     ```
 
-    `<hub_name>` yerine hub için bir ad yazın. Bu adın küresel olarak benzersiz olması gerekir - yani başka hiç kimse aynı ada sahip bir IoT Hub oluşturamaz. Bu ad, hub'a işaret eden bir URL'de kullanılır, bu yüzden benzersiz olmalıdır. `soil-moisture-sensor-` gibi bir şey kullanın ve sonuna rastgele kelimeler veya adınızı ekleyin.
+    Şunu `<hub_name>` Hub'ınız için bir adla değiştirin. Bu adın dünya çapında benzersiz olması gerekir; başka hiç kimsenin oluşturduğu bir IoT Hub aynı ada sahip olmamalıdır. Bu ad, Hub'a yönlendiren bir URL'de kullanıldığından benzersiz olmalıdır. Şuna benzer bir ad kullanın: `soil-moisture-sensor-` ve sonuna rastgele kelimeler veya adınız gibi benzersiz bir tanımlayıcı ekleyin.
 
-    `--sku F1` seçeneği, ücretsiz bir katman kullanılmasını söyler. Ücretsiz katman, günlük 8.000 mesajı ve tam fiyatlı katmanların çoğu özelliğini destekler.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Azure hizmetlerinin farklı fiyatlandırma seviyelerine katmanlar denir. Her katman farklı bir maliyete sahiptir ve farklı özellikler veya veri hacimleri sunar.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Fiyatlandırma hakkında daha fazla bilgi edinmek isterseniz, [Azure IoT Hub fiyatlandırma kılavuzuna](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn) göz atabilirsiniz.
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    `--partition-count 2` seçeneği, IoT Hub'ın desteklediği veri akışı sayısını tanımlar. Daha fazla bölüm, IoT Hub'dan birden fazla şey okuma ve yazma yaparken veri tıkanıklığını azaltır. Bölümler bu derslerin kapsamı dışındadır, ancak ücretsiz bir katman IoT Hub oluşturmak için bu değerin ayarlanması gerekir.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Abonelik başına yalnızca bir ücretsiz katman IoT Hub oluşturabilirsiniz.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub oluşturulacaktır. Bu işlem bir dakika kadar sürebilir.
+IoT Hub oluşturulacak. İşlemin tamamlanması bir dakika kadar sürebilir.
 
-## IoT Hub ile iletişim kurun
+## IoT Hub ile iletişim kurma
 
-Önceki derste, MQTT kullanarak farklı amaçlara sahip farklı konular üzerinde mesajlar gönderdiniz ve aldınız. Farklı konular üzerinden mesaj göndermek yerine, IoT Hub cihazın Hub ile veya Hub'ın cihazla iletişim kurması için tanımlı bir dizi yol sunar.
+Önceki derste MQTT kullandınız ve farklı amaçlara hizmet eden farklı konular üzerinden mesajlar gönderip aldınız. IoT Hub, mesajları farklı konular üzerinden göndermek yerine, cihazın Hub ile veya Hub'ın cihazla iletişim kurması için tanımlanmış çeşitli yöntemler sunar.
 
 > 💁 IoT Hub ile cihazınız arasındaki bu iletişim, arka planda MQTT, HTTPS veya AMQP kullanabilir.
 
-* Cihazdan buluta (D2C) mesajlar - bunlar, bir cihazdan IoT Hub'a gönderilen telemetri gibi mesajlardır. Daha sonra uygulama kodunuz tarafından IoT Hub'dan okunabilir.
+* Cihazdan buluta (D2C) mesajları - bunlar bir cihazdan IoT Hub'a gönderilen telemetri gibi mesajlardır. Uygulama kodunuz bu mesajları IoT Hub'dan okuyabilir.
 
-    > 🎓 Arka planda, IoT Hub bir Azure hizmeti olan [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn) kullanır. Hub'a gönderilen mesajları okumak için yazılan kodda bunlar genellikle olaylar olarak adlandırılır.
+    > 🎓 Arka planda IoT Hub, şu adlı bir Azure hizmetini kullanır: [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Hub'a gönderilen mesajları okumak için kod yazdığınızda, bunlara genellikle olay denir.
 
-* Buluttan cihaza (C2D) mesajlar - bunlar, uygulama kodundan bir IoT Hub aracılığıyla bir IoT cihazına gönderilen mesajlardır.
+* Buluttan cihaza (C2D) mesajları - bunlar uygulama kodundan IoT Hub aracılığıyla bir IoT cihazına gönderilen mesajlardır
 
-* Doğrudan yöntem istekleri - bunlar, uygulama kodundan bir IoT Hub aracılığıyla bir IoT cihazına, cihazın bir şey yapmasını istemek için gönderilen mesajlardır, örneğin bir aktüatörü kontrol etmek. Bu mesajlar, uygulama kodunuzun başarılı bir şekilde işlenip işlenmediğini anlayabilmesi için bir yanıt gerektirir.
+* Doğrudan yöntem istekleri - bunlar, bir cihazdan bir eylem gerçekleştirmesini (örneğin bir aktüatörü kontrol etmesini) istemek için uygulama kodundan IoT Hub aracılığıyla IoT cihazına gönderilen mesajlardır. Bu mesajlar yanıt gerektirir; böylece uygulama kodunuz işlemin başarıyla gerçekleştirilip gerçekleştirilmediğini anlayabilir.
 
-* Cihaz ikizleri - bunlar, cihaz ve IoT Hub arasında senkronize edilen JSON belgeleridir ve cihaz tarafından bildirilen veya IoT Hub tarafından cihazda ayarlanması gereken (istenen) ayarları veya diğer özellikleri depolamak için kullanılır.
+* Cihaz ikizleri - bunlar cihaz ile IoT Hub arasında eşitlenmiş halde tutulan ve cihaz tarafından bildirilen veya cihazda ayarlanması gereken ayarları ya da diğer özellikleri depolamak için kullanılan JSON belgeleridir (istenen olarak bilinen) IoT Hub tarafından.
 
-IoT Hub, mesajları ve doğrudan yöntem isteklerini yapılandırılabilir bir süre boyunca (varsayılan olarak bir gün) saklayabilir, böylece bir cihaz veya uygulama kodu bağlantısını kaybederse, yeniden bağlandığında çevrimdışıyken gönderilen mesajları alabilir. Cihaz ikizleri IoT Hub'da kalıcı olarak saklanır, böylece bir cihaz herhangi bir zamanda yeniden bağlanabilir ve en son cihaz ikizini alabilir.
+IoT Hub, mesajları ve doğrudan yöntem isteklerini yapılandırılabilir bir süre boyunca depolayabilir (varsayılan olarak bir gün). Böylece bir cihazın veya uygulama kodunun bağlantısı kesilirse, yeniden bağlandığında çevrimdışıyken gönderilen mesajları yine de alabilir. Cihaz ikizleri IoT Hub'da kalıcı olarak tutulur; bu nedenle bir cihaz istediği zaman yeniden bağlanıp en güncel cihaz ikizini alabilir.
 
-✅ Araştırma yapın: Bu mesaj türleri hakkında daha fazla bilgi edinmek için IoT Hub belgelerindeki [Cihazdan buluta iletişim kılavuzunu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) ve [Buluttan cihaza iletişim kılavuzunu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) okuyun.
+✅ Biraz araştırma yapın: Bu mesaj türleri hakkında daha fazla bilgi için IoT Hub belgelerindeki [Cihazdan buluta iletişim kılavuzunu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn)ve [Buluttan cihaza iletişim kılavuzunu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) okuyun.
 
-## Cihazınızı IoT hizmetine bağlayın
+## Cihazınızı IoT hizmetine bağlama
 
-Hub oluşturulduktan sonra, IoT cihazınız ona bağlanabilir. Yalnızca kayıtlı cihazlar bir hizmete bağlanabilir, bu nedenle önce cihazınızı kaydetmeniz gerekecektir. Kayıt yaptığınızda, cihazın bağlanmak için kullanabileceği bir bağlantı dizesi alabilirsiniz. Bu bağlantı dizesi cihaza özeldir ve IoT Hub, cihaz ve bu cihazın bağlanmasına izin veren bir gizli anahtar hakkında bilgi içerir.
+Hub oluşturulduktan sonra IoT cihazınız ona bağlanabilir. Bir hizmete yalnızca kayıtlı cihazlar bağlanabilir, bu nedenle önce cihazınızı kaydetmeniz gerekir. Kayıt sırasında cihazın bağlanmak için kullanabileceği bir bağlantı dizesi alabilirsiniz. Bu bağlantı dizesi cihaza özeldir ve IoT Hub ile cihaz hakkındaki bilgilerin yanı sıra bu cihazın bağlanmasını sağlayan gizli bir anahtar içerir.
 
-> 🎓 Bağlantı dizesi, bağlantı ayrıntılarını içeren bir metin parçası için genel bir terimdir. Bunlar, IoT Hub'lara, veritabanlarına ve birçok diğer hizmete bağlanırken kullanılır. Genellikle bir URL gibi bir hizmet tanımlayıcısı ve bir gizli anahtar gibi güvenlik bilgileri içerir. Bunlar, hizmete bağlanmak için SDK'lara iletilir.
+> 🎓 Bağlantı dizesi, bağlantı ayrıntılarını içeren bir metin parçası için kullanılan genel bir terimdir. IoT Hub'lara, veritabanlarına ve diğer birçok hizmete bağlanırken kullanılır. Genellikle URL gibi hizmet tanımlayıcılarından ve gizli anahtar gibi güvenlik bilgilerinden oluşur. Bunlar, hizmete bağlanmaları için SDK'lara aktarılır.
 
-> ⚠️ Bağlantı dizeleri güvenli tutulmalıdır! Güvenlik, ilerleyen derslerde daha ayrıntılı olarak ele alınacaktır.
+> ⚠️ Bağlantı dizeleri güvenli tutulmalıdır! Güvenlik, ilerideki bir derste daha ayrıntılı olarak ele alınacaktır.
 
-### Görev - IoT cihazınızı kaydedin
+### Görev - IoT cihazınızı kaydetme
 
 IoT cihazı, Azure CLI kullanılarak IoT Hub'ınıza kaydedilebilir.
 
-1. Bir cihaz kaydetmek için aşağıdaki komutu çalıştırın:
+1. Bir cihazı kaydetmek için şu komutu çalıştırın:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>` yerine IoT Hub için kullandığınız adı yazın.
+    Şunu `<hub_name>` IoT Hub'ınız için kullandığınız adla değiştirin.
 
-    Bu, `soil-moisture-sensor` kimliğine sahip bir cihaz oluşturacaktır.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. IoT cihazınız, SDK'yı kullanarak IoT Hub'ınıza bağlandığında, hub'ın URL'si ve bir gizli anahtar içeren bir bağlantı dizesi kullanması gerekir. Bağlantı dizesini almak için aşağıdaki komutu çalıştırın:
+1. IoT cihazınız SDK'yı kullanarak IoT Hub'ınıza bağlandığında, Hub'ın URL'sini ve gizli bir anahtarı içeren bir bağlantı dizesi kullanmalıdır. Bağlantı dizesini almak için şu komutu çalıştırın:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -295,32 +297,32 @@ IoT cihazı, Azure CLI kullanılarak IoT Hub'ınıza kaydedilebilir.
                                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>` yerine IoT Hub için kullandığınız adı yazın.
+    Şunu `<hub_name>` IoT Hub'ınız için kullandığınız adla değiştirin.
 
-1. Çıktıda gösterilen bağlantı dizesini saklayın, çünkü daha sonra buna ihtiyacınız olacak.
+1. Çıktıda gösterilen bağlantı dizesini saklayın; daha sonra ihtiyacınız olacak.
 
-### Görev - IoT cihazınızı buluta bağlayın
+### Görev - IoT cihazınızı buluta bağlama
 
-IoT cihazınızı buluta bağlamak için ilgili kılavuzu takip edin:
+IoT cihazınızı buluta bağlamak için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer-connect-hub.md)
 
-### Görev - olayları izleyin
+### Görev - olayları izleme
 
-Şimdilik, sunucu kodunuzu güncellemeyeceksiniz. Bunun yerine, IoT cihazınızdan gelen olayları izlemek için Azure CLI'yi kullanabilirsiniz.
+Şimdilik sunucu kodunuzu güncellemeyeceksiniz. Bunun yerine, IoT cihazınızdan gelen olayları izlemek için Azure CLI'ı kullanabilirsiniz.
 
-1. IoT cihazınızın çalıştığından ve toprak nemi telemetri değerlerini gönderdiğinden emin olun.
+1. IoT cihazınızın çalıştığından ve toprak nemi telemetri değerleri gönderdiğinden emin olun
 
-1. IoT Hub'ınıza gönderilen mesajları izlemek için komut istemcinizde veya terminalinizde aşağıdaki komutu çalıştırın:
+1. IoT Hub'ınıza gönderilen mesajları izlemek için komut isteminizde veya terminalinizde şu komutu çalıştırın:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    `<hub_name>` yerine IoT Hub için kullandığınız adı yazın.
+    Şunu `<hub_name>` IoT Hub'ınız için kullandığınız adla değiştirin.
 
-    IoT cihazınız tarafından gönderilen mesajlar konsol çıktısında görünecektir.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,19 +346,19 @@ IoT cihazınızı buluta bağlamak için ilgili kılavuzu takip edin:
     }
     ```
 
-    `payload` içeriği, IoT cihazınız tarafından gönderilen mesajla eşleşecektir.
+    İçeriği `payload` IoT cihazınızın gönderdiği mesajla eşleşecektir.
 
-    > Yazım sırasında, `az iot` uzantısı Apple Silicon üzerinde tam olarak çalışmamaktadır. Eğer bir Apple Silicon cihazı kullanıyorsanız, mesajları farklı bir şekilde izlemeniz gerekecektir, örneğin [Visual Studio Code için Azure IoT Araçları](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging) kullanarak.
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Bu mesajlara, otomatik olarak eklenen bir dizi özellik vardır, örneğin gönderildikleri zaman damgası. Bunlara *ek açıklamalar* denir. Tüm mesaj ek açıklamalarını görüntülemek için aşağıdaki komutu kullanın:
+1. Bu mesajlara, gönderildikleri zaman damgası gibi çeşitli özellikler otomatik olarak eklenir. Bunlar *açıklama bilgileri*. olarak bilinir. Tüm mesaj açıklama bilgilerini görüntülemek için şu komutu kullanın:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    `<hub_name>` yerine IoT Hub için kullandığınız adı yazın.
+    Şunu `<hub_name>` IoT Hub'ınız için kullandığınız adla değiştirin.
 
-    IoT cihazınız tarafından gönderilen mesajlar konsol çıktısında görünecektir.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ IoT cihazınızı buluta bağlamak için ilgili kılavuzu takip edin:
     }
     ```
 
-    Ek açıklamalardaki zaman değerleri, 1 Ocak 1970 gece yarısından itibaren geçen saniyeleri temsil eden [UNIX zamanı](https://wikipedia.org/wiki/Unix_time) formatındadır.
+    Açıklama bilgilerindeki saat değerleri [UNIX zamanı](https://wikipedia.org/wiki/Unix_time)biçimindedir ve 1<sup>.</sup> Ocak 1970 gece yarısından bu yana geçen saniye sayısını gösterir.
 
-    İşiniz bittiğinde olay izleyiciyi kapatın.
+    Exit the event monitor when you are done.
 
-### Görev - IoT cihazınızı kontrol edin
+### Görev - IoT cihazınızı kontrol etme
 
-Azure CLI'yi kullanarak IoT cihazınızda doğrudan yöntemler çağırabilirsiniz.
+IoT cihazınızda doğrudan yöntemleri çağırmak için Azure CLI'ı da kullanabilirsiniz.
 
-1. IoT cihazında `relay_on` yöntemini çağırmak için komut istemcinizde veya terminalinizde aşağıdaki komutu çalıştırın:
+1. IoT cihazındaki `relay_on` yöntemini çağırmak için komut isteminizde veya terminalinizde şu komutu çalıştırın:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,44 +401,44 @@ Azure CLI'yi kullanarak IoT cihazınızda doğrudan yöntemler çağırabilirsin
                                     --hub-name <hub_name>
     ```
 
-    `
-<hub_adı>
-` IoT Hub için kullandığınız adı kullanarak.
+    Şunu `<hub_name>` IoT Hub'ınız için kullandığınız adla değiştirin.
 
-    Bu, belirtilen `method-name` için doğrudan bir yöntem isteği gönderir. Doğrudan yöntemler, yöntem için veri içeren bir yük alabilir ve bu, `method-payload` parametresinde JSON olarak belirtilebilir.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Rölenin açıldığını ve IoT cihazınızdan gelen ilgili çıktıyı göreceksiniz:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Yukarıdaki adımı tekrarlayın, ancak `--method-name` değerini `relay_off` olarak ayarlayın. Rölenin kapandığını ve IoT cihazından gelen ilgili çıktıyı göreceksiniz.
+1. Yukarıdaki adımı tekrarlayın, ancak `--method-name` değerini `relay_off`olarak ayarlayın. Rölenin kapanmasını ve IoT cihazından ilgili çıktının gelmesini göreceksiniz.
 
 ---
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-IoT Hub'ın ücretsiz katmanı günde 8.000 mesaja izin verir. Yazdığınız kod her 10 saniyede bir telemetri mesajı gönderir. Her 10 saniyede bir mesaj gönderildiğinde günde kaç mesaj olur?
+IoT Hub'ın ücretsiz katmanı günde 8.000 mesaja izin verir. Yazdığınız kod her 10 saniyede bir telemetri mesajı gönderiyor. Her 10 saniyede bir mesaj göndermek, günde kaç mesaj eder?
 
-Toprak nemi ölçümlerinin ne sıklıkla gönderilmesi gerektiğini düşünün. Kodunuzu ücretsiz katmanda kalacak şekilde ve gerektiği kadar sık kontrol edecek ama çok sık olmayacak şekilde nasıl değiştirebilirsiniz? İkinci bir cihaz eklemek isteseydiniz ne olurdu?
+Toprak nemi ölçümlerinin ne sıklıkta gönderilmesi gerektiğini düşünün. Gerektiği kadar sık, ancak çok sık olmayacak şekilde kontrol ederken ücretsiz katmanın sınırları içinde kalmak için kodunuzu nasıl değiştirebilirsiniz? İkinci bir cihaz eklemek isteseydiniz ne olurdu?
 
-## Ders Sonrası Test
+## Ders sonrası sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Ders sonrası sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-IoT Hub SDK, hem Arduino hem de Python için açık kaynaklıdır. GitHub'daki kod depolarında, farklı IoT Hub özellikleriyle nasıl çalışılacağını gösteren bir dizi örnek bulunmaktadır.
+IoT Hub SDK'sı hem Arduino hem de Python için açık kaynaklıdır. GitHub'daki kod depolarında, farklı IoT Hub özellikleriyle nasıl çalışılacağını gösteren çeşitli örnekler bulunur.
 
-* Wio Terminal kullanıyorsanız, [GitHub'daki Arduino örneklerine](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples) göz atın.
-* Raspberry Pi veya Sanal cihaz kullanıyorsanız, [GitHub'daki Python örneklerine](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples) göz atın.
+* Wio Terminal kullanıyorsanız şuradaki [GitHub'daki Arduino örneklerine](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* göz atın. Raspberry Pi veya sanal cihaz kullanıyorsanız şuradaki [GitHub'daki Python örneklerine](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
-## Ödev
+## göz atın.
 
 [Bulut hizmetleri hakkında bilgi edinin](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

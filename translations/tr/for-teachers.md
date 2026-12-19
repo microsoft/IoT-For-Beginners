@@ -1,32 +1,34 @@
-# Eğitimciler İçin
+# Eğitimciler için
 
-Bu müfredatı sınıfınızda kullanmak ister misiniz? Lütfen çekinmeden kullanın!
+Bu müfredatı sınıfınızda kullanmak ister misiniz? Lütfen hiç çekinmeyin!
 
-Aslında, GitHub Classroom kullanarak bu müfredatı doğrudan GitHub üzerinde kullanabilirsiniz.
+Hatta GitHub Classroom'ı kullanarak doğrudan GitHub içinde de kullanabilirsiniz.
 
-Bunu yapmak için, bu depoyu forklayın. Her ders için ayrı bir depo oluşturmanız gerekecek, bu yüzden her klasörü ayrı bir depoya çıkarmanız gerekecek. Böylece, [GitHub Classroom](https://classroom.github.com/classrooms) her dersi ayrı ayrı algılayabilir.
+Bunu yapmak için bu depoyu fork edin. Her ders için ayrı bir depo oluşturmanız gerekecek; bu nedenle her klasörü ayrı bir depoya çıkarmanız gerekir. Böylece, [GitHub Classroom](https://classroom.github.com/classrooms) her dersi ayrı ayrı tanıyabilir.
 
-Bu [tam talimatlar](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sınıfınızı nasıl kuracağınız konusunda size bir fikir verecektir.
+Bu [ayrıntılı yönergeler](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sınıfınızı nasıl kuracağınız konusunda size fikir verecektir.
 
 ## Önerilen öğrenme modeli
 
-Bu müfredatı öğretirken önerilen bir öğrenme modeli hakkında daha fazla bilgi almak için [Önerilen öğrenme modeli rehberimize](recommended-learning-model.md) göz atabilirsiniz.
+Bu müfredatı öğretirken önerilen öğrenme modeli hakkında daha fazla bilgiyi şu kaynağımızda okuyabilirsiniz: [Önerilen öğrenme modeli kılavuzu](recommended-learning-model.md).
 
 ## Depoyu olduğu gibi kullanma
 
-Eğer bu depoyu şu anki haliyle, GitHub Classroom kullanmadan kullanmak isterseniz, bu da mümkün. Öğrencilerinizle hangi dersi birlikte işleyeceğinizi iletişim kurmanız gerekecek.
+Bu depoyu GitHub Classroom kullanmadan mevcut haliyle kullanmak isterseniz, bu da mümkündür. Öğrencilerinize birlikte hangi dersi işleyeceklerini bildirmeniz gerekir.
 
-Çevrimiçi bir formatta (Zoom, Teams veya başka bir platform) sınavlar için gruplar oluşturabilir ve öğrencileri öğrenmeye hazırlanmaları için yönlendirebilirsiniz. Daha sonra öğrencileri sınavlara davet edebilir ve belirli bir zamanda cevaplarını 'issue' olarak göndermelerini isteyebilirsiniz. Aynı şeyi ödevler için de yapabilirsiniz, eğer öğrencilerin açık bir şekilde iş birliği yapmasını istiyorsanız.
+Çevrimiçi bir ortamda ((Zoom, Teams veya başka bir araç kullanarak)) kısa sınavlar için küçük grup odaları oluşturabilir ve öğrencilerin öğrenmeye hazır hâle gelmelerine yardımcı olmak için onlara rehberlik edebilirsiniz. Ardından öğrencileri kısa sınavları çözmeye ve cevaplarını belirli bir zamanda 'issue' olarak göndermeye davet edebilirsiniz. Öğrencilerin ödevler üzerinde açıkça ve birlikte çalışmasını istiyorsanız, aynı şeyi ödevler için de yapabilirsiniz.
 
-Daha özel bir format tercih ediyorsanız, öğrencilerinizden müfredatı ders ders kendi GitHub depolarına, özel depolar olarak forklamalarını isteyin ve size erişim izni versinler. Daha sonra sınavları ve ödevleri özel olarak tamamlayabilir ve bunları sınıf deponuzdaki 'issue'lar aracılığıyla size gönderebilirler.
+Daha özel bir ortamı tercih ediyorsanız öğrencilerinizden müfredatı ders ders kendi GitHub depolarına özel depolar olarak fork etmelerini ve size erişim vermelerini isteyin. Böylece kısa sınavları ve ödevleri özel olarak tamamlayıp sınıf deponuzdaki issue'lar aracılığıyla size gönderebilirler.
 
-Çevrimiçi sınıf formatında bunu çalıştırmanın birçok yolu var. Lütfen sizin için en iyi neyin işe yaradığını bize bildirin!
+Çevrimiçi bir sınıf ortamında bunu uygulamanın birçok yolu var. Sizin için en iyi neyin işe yaradığını bize bildirin!
 
-## Lütfen düşüncelerinizi bizimle paylaşın!
+## Düşüncelerinizi bizimle paylaşın!!
 
-Bu müfredatın sizin ve öğrencileriniz için işe yaramasını istiyoruz. Lütfen bize [geri bildirim](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u) verin.
+Bu müfredatın sizin ve öğrencileriniz için işe yaramasını istiyoruz. Lütfen bize [geri bildirimde bulunun](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

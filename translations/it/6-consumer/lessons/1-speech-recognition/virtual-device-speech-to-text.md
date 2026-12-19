@@ -1,16 +1,16 @@
 # Da voce a testo - Dispositivo IoT virtuale
 
-In questa parte della lezione, scriverai del codice per convertire la voce catturata dal tuo microfono in testo utilizzando il servizio di riconoscimento vocale.
+In questa parte della lezione scriverai del codice per convertire in testo il parlato acquisito dal microfono usando il servizio di riconoscimento vocale.
 
-## Convertire voce in testo
+## Convertire il parlato in testo
 
-Su Windows, Linux e macOS, l'SDK Python dei servizi vocali può essere utilizzato per ascoltare il tuo microfono e convertire in testo qualsiasi voce rilevata. Ascolterà in modo continuo, rilevando i livelli audio e inviando la voce per la conversione in testo quando il livello audio scende, ad esempio alla fine di un blocco di parlato.
+Su Windows, Linux e macOS, è possibile usare l'SDK Python dei servizi vocali per ascoltare il microfono e convertire in testo il parlato rilevato. L'SDK continuerà ad ascoltare, rilevando i livelli audio e inviando il parlato per la conversione in testo quando il livello audio scende, ad esempio al termine di un segmento di parlato.
 
-### Attività - convertire voce in testo
+### Attività - convertire il parlato in testo
 
-1. Crea una nuova app Python sul tuo computer in una cartella chiamata `smart-timer` con un unico file chiamato `app.py` e un ambiente virtuale Python.
+1. Crea una nuova app Python sul computer in una cartella chiamata `smart-timer` con un singolo file chiamato `app.py` e un ambiente virtuale Python.
 
-1. Installa il pacchetto Pip per i servizi vocali. Assicurati di installarlo da un terminale con l'ambiente virtuale attivato.
+1. Installa il pacchetto Pip per i servizi vocali. Assicurati di eseguire l'installazione da un terminale con l'ambiente virtuale attivato.
 
     ```sh
     pip install azure-cognitiveservices-speech
@@ -23,13 +23,13 @@ Su Windows, Linux e macOS, l'SDK Python dei servizi vocali può essere utilizzat
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Dovrai aggiornare Pip. Fallo con il seguente comando, quindi prova a installare nuovamente il pacchetto:
+    > Dovrai aggiornare Pip. Esegui il comando seguente, quindi prova di nuovo a installare il pacchetto
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Aggiungi i seguenti import al file `app.py`:
+1. Aggiungi le seguenti istruzioni di importazione al `app.py` file:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Su Windows, Linux e macOS, l'SDK Python dei servizi vocali può essere utilizzat
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Questo importa alcune classi utilizzate per riconoscere la voce.
+    Queste istruzioni importano alcune classi usate per riconoscere il parlato.
 
-1. Aggiungi il seguente codice per dichiarare alcune configurazioni:
+1. Aggiungi il codice seguente per dichiarare alcune impostazioni:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Su Windows, Linux e macOS, l'SDK Python dei servizi vocali può essere utilizzat
                                      speech_recognition_language=language)
     ```
 
-    Sostituisci `<key>` con la chiave API per il tuo servizio vocale. Sostituisci `<location>` con la posizione che hai utilizzato quando hai creato la risorsa del servizio vocale.
+    Sostituisci `<key>` con la chiave API del servizio vocale. Sostituisci `<location>` con la località scelta quando hai creato la risorsa del servizio vocale.
 
-    Sostituisci `<language>` con il nome della lingua che utilizzerai per parlare, ad esempio `en-GB` per l'inglese o `zn-HK` per il cantonese. Puoi trovare un elenco delle lingue supportate e dei loro nomi locali nella [documentazione sul supporto linguistico e vocale su Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Questa configurazione viene quindi utilizzata per creare un oggetto `SpeechConfig` che sarà usato per configurare i servizi vocali.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Aggiungi il seguente codice per creare un riconoscitore vocale:
+1. Aggiungi il codice seguente per creare un riconoscitore vocale:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Il riconoscitore vocale funziona su un thread in background, ascoltando l'audio e convertendo qualsiasi voce in testo. Puoi ottenere il testo utilizzando una funzione di callback - una funzione che definisci e passi al riconoscitore. Ogni volta che viene rilevata una voce, il callback viene chiamato. Aggiungi il seguente codice per definire un callback e passarlo al riconoscitore, oltre a definire una funzione per elaborare il testo, scrivendolo nella console:
+1. Il riconoscitore vocale viene eseguito in un thread in background, ascolta l'audio e converte in testo il parlato che contiene. Puoi ottenere il testo usando una funzione di callback, cioè una funzione che definisci e passi al riconoscitore. Ogni volta che viene rilevato del parlato, viene chiamata la funzione di callback. Aggiungi il codice seguente per definire una funzione di callback e passarla al riconoscitore, oltre a definire una funzione che elabora il testo scrivendolo nella console:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Su Windows, Linux e macOS, l'SDK Python dei servizi vocali può essere utilizzat
     recognizer.recognized.connect(recognized)
     ```
 
-1. Il riconoscitore inizia ad ascoltare solo quando lo avvii esplicitamente. Aggiungi il seguente codice per avviare il riconoscimento. Questo funziona in background, quindi la tua applicazione avrà anche bisogno di un ciclo infinito che dorme per mantenere l'applicazione in esecuzione.
+1. Il riconoscitore inizia ad ascoltare solo quando lo avvii esplicitamente. Aggiungi il codice seguente per avviare il riconoscimento. Questo viene eseguito in background, quindi l'applicazione dovrà anche avere un ciclo infinito che si mette in pausa per mantenerla in esecuzione.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Su Windows, Linux e macOS, l'SDK Python dei servizi vocali può essere utilizzat
         time.sleep(1)
     ```
 
-1. Esegui questa app. Parla nel tuo microfono e l'audio convertito in testo verrà mostrato nella console.
+1. Esegui questa app. Parla nel microfono e il testo convertito dall'audio verrà visualizzato nella console.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,11 +92,15 @@ Su Windows, Linux e macOS, l'SDK Python dei servizi vocali può essere utilizzat
     Welcome to IoT for beginners.
     ```
 
-    Prova diversi tipi di frasi, insieme a frasi in cui le parole suonano uguali ma hanno significati diversi. Ad esempio, se stai parlando in inglese, dì "I want to buy two bananas and an apple too" e nota come utilizzerà correttamente "to", "two" e "too" in base al contesto della parola, non solo al suo suono.
+    Prova diversi tipi di frasi, incluse quelle con parole che suonano allo stesso modo ma hanno significati diversi. Ad esempio, se parli in inglese, pronuncia «I want to buy two bananas and an apple too» e nota come, in base al contesto della parola e non solo al suo suono, vengano usate le forme corrette to, two e too.
 
-> 💁 Puoi trovare questo codice nella cartella [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Puoi trovare questo codice nella cartella [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
-😀 Il tuo programma di conversione da voce a testo è stato un successo!
+😀 Il tuo programma di conversione da voce a testo ha funzionato correttamente!
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
