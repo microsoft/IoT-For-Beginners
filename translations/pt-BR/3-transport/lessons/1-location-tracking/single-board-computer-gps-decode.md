@@ -1,24 +1,24 @@
-# Decodificar dados de GPS - Hardware IoT Virtual e Raspberry Pi
+# Decodificar dados de GPS - Hardware IoT virtual e Raspberry Pi
 
-Nesta parte da lição, você irá decodificar as mensagens NMEA lidas pelo sensor GPS no Raspberry Pi ou Dispositivo IoT Virtual e extrair a latitude e longitude.
+Nesta parte da lição, você vai decodificar as mensagens NMEA lidas pelo Raspberry Pi ou pelo dispositivo IoT virtual a partir do sensor GPS e extrair a latitude e a longitude.
 
 ## Decodificar dados de GPS
 
-Depois que os dados brutos NMEA forem lidos da porta serial, eles podem ser decodificados usando uma biblioteca NMEA de código aberto.
+Depois que os dados NMEA brutos forem lidos da porta serial, eles poderão ser decodificados usando uma biblioteca NMEA de código aberto.
 
 ### Tarefa - decodificar dados de GPS
 
-Programe o dispositivo para decodificar os dados do GPS.
+Programe o dispositivo para decodificar os dados de GPS.
 
-1. Abra o projeto do aplicativo `gps-sensor`, caso ainda não esteja aberto.
+1. Abra o `gps-sensor` projeto do app, se ele ainda não estiver aberto
 
-1. Instale o pacote Pip `pynmea2`. Este pacote contém o código necessário para decodificar mensagens NMEA.
+1. Instale o `pynmea2` pacote Pip. Esse pacote contém código para decodificar mensagens NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Adicione o seguinte código às importações no arquivo `app.py` para importar o módulo `pynmea2`:
+1. Adicione o código a seguir às importações no arquivo `app.py` para importar o módulo `pynmea2` :
 
     ```python
     import pynmea2
@@ -41,26 +41,28 @@ Programe o dispositivo para decodificar os dados do GPS.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Este código utiliza a biblioteca `pynmea2` para analisar a linha lida da porta serial UART.
+    Este código usará a biblioteca `pynmea2` para analisar a linha lida pela porta serial UART.
 
-    Se o tipo de sentença da mensagem for `GGA`, então esta é uma mensagem de fixação de posição e será processada. Os valores de latitude e longitude são extraídos da mensagem e convertidos para graus decimais a partir do formato NMEA `(d)ddmm.mmmm`. A função `dm_to_sd` realiza essa conversão.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Em seguida, a direção da latitude é verificada, e se a latitude for sul, o valor é convertido para um número negativo. O mesmo ocorre com a longitude: se for oeste, ela é convertida para um número negativo.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Por fim, as coordenadas são exibidas no console, juntamente com o número de satélites usados para obter a localização.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Execute o código. Se você estiver usando um dispositivo IoT virtual, certifique-se de que o aplicativo CounterFit esteja em execução e os dados do GPS estejam sendo enviados.
+1. Execute o código. Se estiver usando um dispositivo IoT virtual, verifique se o app CounterFit está em execução e se os dados de GPS estão sendo enviados.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Você pode encontrar este código na pasta [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) ou na pasta [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 Você pode encontrar este código na pasta [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) , ou na pasta [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) .
 
-😀 O programa do sensor GPS com decodificação de dados foi um sucesso!
+😀 Seu programa para o sensor GPS com decodificação de dados funcionou!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

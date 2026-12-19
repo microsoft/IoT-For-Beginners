@@ -1,30 +1,34 @@
-# Para Educadores
+# Para educadores
 
-Gostaria de usar este currículo na sua sala de aula? Fique à vontade!
+Gostaria de utilizar este currículo na sua sala de aula? Sinta-se à vontade!
 
-Na verdade, pode utilizá-lo diretamente no GitHub, através do GitHub Classroom.
+Na verdade, pode utilizá-lo diretamente no GitHub, recorrendo ao GitHub Classroom.
 
-Para isso, faça um fork deste repositório. Vai precisar criar um repositório para cada aula, então será necessário extrair cada pasta para um repositório separado. Dessa forma, [GitHub Classroom](https://classroom.github.com/classrooms) poderá identificar cada aula individualmente.
+Para isso, faça um fork deste repositório. Vai precisar de criar um repositório para cada aula, por isso terá de extrair cada pasta para um repositório separado. Dessa forma, [o GitHub Classroom](https://classroom.github.com/classrooms) pode tratar cada aula separadamente.
 
-Estas [instruções completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) irão ajudá-lo a configurar a sua sala de aula.
+Estas [instruções completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) dar-lhe-ão uma ideia de como configurar a sua sala de aula.
 
 ## Modelo de aprendizagem recomendado
 
-Pode ler mais sobre um modelo de aprendizagem recomendado para ensinar este currículo no nosso [Guia de modelo de aprendizagem recomendado](recommended-learning-model.md).
+Pode ler mais sobre um modelo de aprendizagem recomendado para ensinar este currículo no nosso [guia do modelo de aprendizagem recomendado](recommended-learning-model.md).
 
-## Utilizar o repositório como está
+## Utilizar o repositório tal como está
 
-Se preferir usar este repositório no formato atual, sem utilizar o GitHub Classroom, isso também é possível. Será necessário comunicar aos seus alunos qual aula devem trabalhar juntos.
+Se quiser utilizar este repositório tal como está, sem recorrer ao GitHub Classroom, também é possível. Terá de indicar aos seus alunos qual a aula que devem fazer em conjunto.
 
-Num formato online (Zoom, Teams ou outro), pode criar salas de grupo para os questionários e orientar os alunos para ajudá-los a se prepararem para aprender. Depois, convide os alunos para os questionários e peça que enviem as respostas como 'issues' num horário específico. Pode fazer o mesmo com os trabalhos, caso queira que os alunos trabalhem colaborativamente de forma aberta.
+Num formato online (Zoom, Teams ou outra plataforma) poderá criar salas de discussão para os questionários e orientar os alunos para os ajudar a prepararem-se para aprender. Depois, peça aos alunos que respondam aos questionários e submetam as respostas como «issues» numa determinada altura. Poderá fazer o mesmo com os trabalhos, se quiser que os alunos colaborem publicamente.
 
-Se preferir um formato mais privado, peça aos seus alunos para fazerem fork do currículo, aula por aula, para os seus próprios repositórios privados no GitHub, e concederem-lhe acesso. Assim, poderão completar os questionários e trabalhos de forma privada e enviá-los para si através de issues no repositório da sua sala de aula.
+Se preferir um formato mais privado, peça aos seus alunos que façam um fork do currículo, aula a aula, para os seus próprios repositórios privados do GitHub, e dê-lhes acesso. Assim, poderão completar os questionários e os trabalhos em privado e enviá-los através de «issues» no repositório da sua sala de aula.
 
-Existem várias formas de fazer isto funcionar num formato de sala de aula online. Por favor, informe-nos sobre o que funciona melhor para si!
+Há muitas formas de fazer isto funcionar num formato de sala de aula online. Diga-nos o que funciona melhor para si!
 
-## Por favor, partilhe a sua opinião!
+## Partilhe connosco a sua opinião!
 
-Queremos que este currículo funcione para si e para os seus alunos. Por favor, envie-nos o seu [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Queremos que este currículo funcione para si e para os seus alunos. Envie-nos [os seus comentários](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

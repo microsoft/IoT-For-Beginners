@@ -1,7 +1,7 @@
 # Guia de solução de problemas do Raspberry Pi
 
-Este guia apresenta soluções para problemas comuns encontrados ao executar projetos de IoT em dispositivos Raspberry Pi.  
-Ele foi desenvolvido para iniciantes que seguem o currículo IoT-For-Beginners, mas também é útil para o desenvolvimento geral no Pi.
+Este guia oferece soluções para problemas comuns encontrados ao executar projetos de IoT em dispositivos Raspberry Pi.  
+Ele foi desenvolvido para iniciantes que estão seguindo o currículo IoT-For-Beginners, mas também é útil para o desenvolvimento geral no Pi.
 
 ---
 
@@ -16,7 +16,7 @@ pip3 install <module_name>
 ```
 
 ### ❗ Permissão negada ao executar scripts
-Geralmente, isso acontece ao acessar GPIO, I2C ou o hardware do sistema sem privilégios elevados.
+Geralmente causado pelo acesso a GPIO, I2C ou hardware do sistema sem privilégios elevados.
 
 **Solução rápida:**
 ```bash
@@ -57,7 +57,7 @@ sudo reboot
 
 ---
 
-## 3. Câmera / Problemas de vídeo
+## 3. Problemas com a / câmera e vídeo
 ❗ Câmera não detectada ou não inicia
 
 1. Ative a interface da câmera:
@@ -81,7 +81,7 @@ sudo reboot
 | Conexão SSH recusada           | `sudo raspi-config → Interface Options → SSH` |
 | Dispositivo não aparece na rede    | Verifique o IP usando: `hostname -I`                 |
 | Wi-Fi lento / conexão instável | Prefira a banda de 2,4 GHz e atualize o sistema operacional                |
-| Não é possível acessar o Pi em modo headless     | Adicione o arquivo `ssh` à partição de boot              |
+| Não é possível acessar o Pi sem monitor, teclado e mouse     | Adicione o `ssh` arquivo à partição de inicialização              |
 
 ---
 
@@ -93,11 +93,11 @@ Feche os aplicativos que não estão sendo usados
 
 Reduza os serviços em segundo plano
 
-Use o sistema operacional Lite se não precisar da interface gráfica
+Use o Lite OS se não precisar de ambiente gráfico
 
-Verifique se a fonte de alimentação é suficiente (5 V/3 A ou mais)
+Garanta uma fonte de alimentação suficiente (5 V/3 A ou mais)
 
-* **Verifique a CPU / carga de memória:** 
+* **Verifique o uso da CPU / da memória:** 
   ```bash
   top
   htop

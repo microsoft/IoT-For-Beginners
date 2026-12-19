@@ -1,54 +1,58 @@
-# [Tópico da Aula]
+# [Lesson Topic]
 
-![Incorporar um vídeo aqui](../../../lesson-template/video-url)
+![Incorporar aqui um vídeo](../../../lesson-template/video-url)
 
 ## [Questionário pré-aula](../../../lesson-template/quiz-url)
 
-[Descreva o que iremos aprender]
+[Describe what we will learn]
 
 ### Introdução
 
-Descreva o que será abordado
+Descrever o que será abordado
 
 > Notas
 
 ### Pré-requisitos
 
-Quais etapas devem ter sido concluídas antes desta aula?
+Que etapas devem ter sido abordadas antes desta aula?
 
 ### Preparação
 
-Passos preparatórios para iniciar esta aula
+Etapas de preparação para iniciar esta aula
 
 ---
 
-[Avance pelo conteúdo em blocos]
+[Step through content in blocks]
 
-## [Tópico 1]
+## [Topic 1]
 
 ### Tarefa:
 
-Trabalhem juntos para melhorar progressivamente a base de código e construir o projeto com código compartilhado:
+Trabalhem em conjunto para melhorar progressivamente a vossa base de código e criar o projeto com código partilhado:
 
 ```html
 code blocks
 ```
 
-✅ Verificação de Conhecimento - aproveite este momento para expandir o conhecimento dos alunos com perguntas abertas
+✅ Verificação de conhecimentos - aproveite este momento para aprofundar os conhecimentos dos alunos com perguntas abertas
 
-## [Tópico 2]
+## [Topic 2]
 
-## [Tópico 3]
+## [Topic 3]
 
-🚀 Desafio: Adicione um desafio para os alunos trabalharem colaborativamente em sala de aula para melhorar o projeto
+🚀 Desafio: proponha um desafio para os alunos resolverem em conjunto na aula, de modo a melhorarem o projeto
 
-Opcional: adicione uma captura de ecrã da interface do utilizador da aula concluída, se for apropriado
+Opcional: adicione uma captura de ecrã da interface do utilizador da aula concluída, se for adequado
 
 ## [Questionário pós-aula](../../../lesson-template/quiz-url)
 
-## Revisão & Estudo Individual
+## Revisão e estudo autónomo
 
-**Entrega do Trabalho [MM/AA]**: [Nome do Trabalho](assignment.md)
+**Prazo de entrega [MM/YY]**: [Nome do trabalho](assignment.md)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

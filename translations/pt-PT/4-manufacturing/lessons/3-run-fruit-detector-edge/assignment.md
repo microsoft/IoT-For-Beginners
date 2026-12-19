@@ -1,16 +1,20 @@
-# Executar outros serviços na edge
+# Executar outros serviços na periferia
 
 ## Instruções
 
-Não são apenas os classificadores de imagens que podem ser executados na edge; qualquer coisa que possa ser empacotada num contentor pode ser implementada num dispositivo IoT Edge. Código sem servidor, executado como Azure Functions, como os triggers que criaste em lições anteriores, pode ser executado em contentores e, consequentemente, na IoT Edge.
+Não são apenas os classificadores de imagens que podem ser executados na periferia: tudo o que possa ser empacotado num contentor pode ser implementado num dispositivo IoT Edge. O código sem servidor executado como Azure Functions, como os acionadores que criou em lições anteriores, pode ser executado em contentores e, por conseguinte, em IoT Edge.
 
-Escolhe uma das lições anteriores e tenta executar a aplicação Azure Functions num contentor IoT Edge. Podes encontrar um guia que mostra como fazer isto utilizando um projeto diferente de aplicação Functions no [Tutorial: Implementar Azure Functions como módulos IoT Edge na documentação da Microsoft](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
+Escolha uma das lições anteriores e experimente executar a aplicação Azure Functions num contentor IoT Edge. Pode encontrar um guia que mostra como fazê-lo utilizando um projeto diferente de aplicação Functions no [Tutorial: implementar Azure Functions como módulos IoT Edge na documentação da Microsoft](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
 
-## Rubrica
+## Grelha de avaliação
 
-| Critério | Exemplar | Adequado | Necessita de Melhorias |
-| -------- | --------- | -------- | ---------------------- |
-| Implementar uma aplicação Azure Functions na IoT Edge | Foi capaz de implementar uma aplicação Azure Functions na IoT Edge e utilizá-la com um dispositivo IoT para executar um trigger a partir de dados IoT | Foi capaz de implementar uma aplicação Functions na IoT Edge, mas não conseguiu ativar o trigger | Não foi capaz de implementar uma aplicação Functions na IoT Edge |
+| Critérios | Exemplar | Adequado | Necessita de melhorias |
+| -------- | --------- | -------- | ----------------- |
+| Implementar uma aplicação Azure Functions no IoT Edge | Conseguiu implementar uma aplicação Azure Functions no IoT Edge e utilizá-la com um dispositivo IoT para executar um acionador a partir de dados IoT | Conseguiu implementar uma aplicação Functions no IoT Edge, mas não conseguiu fazer disparar o acionador | Não conseguiu implementar uma aplicação Functions no IoT Edge |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

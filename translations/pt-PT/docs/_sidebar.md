@@ -4,7 +4,7 @@
   - [3](../1-getting-started/lessons/3-sensors-and-actuators/README.md)
   - [4](../1-getting-started/lessons/4-connect-internet/README.md)
   
-- Agricultura
+- Exploração agrícola
   - [5](../2-farm/lessons/1-predict-plant-growth/README.md)
   - [6](../2-farm/lessons/2-detect-soil-moisture/README.md)
   - [7](../2-farm/lessons/3-automated-plant-watering/README.md)
@@ -13,13 +13,13 @@
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
 
-- Transporte
+- Transportes
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
   - [13](../3-transport/lessons/3-visualize-location-data/README.md)
   - [14](../3-transport/lessons/4-geofences/README.md)
   
-- Fabricação
+- Fabrico
   - [15](../4-manufacturing/lessons/1-train-fruit-detector/README.md)
   - [16](../4-manufacturing/lessons/2-check-fruit-from-device/README.md)
   - [17](../4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)
@@ -36,5 +36,9 @@
   - [23](../6-consumer/lessons/3-spoken-feedback/README.md)
   - [24](../6-consumer/lessons/4-multiple-language-support/README.md)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

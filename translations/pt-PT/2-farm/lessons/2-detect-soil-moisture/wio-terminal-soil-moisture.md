@@ -1,81 +1,81 @@
-# Medir a humidade do solo - Wio Terminal
+# Medir a humidade do solo — Wio Terminal
 
-Nesta parte da lição, irá adicionar um sensor capacitivo de humidade do solo ao seu Wio Terminal e ler os valores obtidos.
+Nesta parte da lição, vai adicionar um sensor capacitivo de humidade do solo ao Wio Terminal e ler os valores obtidos.
 
 ## Hardware
 
-O Wio Terminal necessita de um sensor capacitivo de humidade do solo.
+O Wio Terminal precisa de um sensor capacitivo de humidade do solo.
 
-O sensor que irá utilizar é um [Sensor Capacitivo de Humidade do Solo](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), que mede a humidade do solo ao detetar a capacitância do mesmo, uma propriedade que muda conforme a humidade do solo varia. À medida que a humidade do solo aumenta, a voltagem diminui.
+O sensor que vai utilizar é um [Sensor capacitivo de humidade do solo](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), que mede a humidade do solo detetando a capacitância do solo, uma propriedade que varia com a humidade. À medida que a humidade do solo aumenta, a tensão diminui.
 
-Este é um sensor analógico, por isso conecta-se aos pinos analógicos do Wio Terminal, utilizando um ADC integrado para criar um valor entre 0-1.023.
+Este é um sensor analógico, pelo que se liga a pinos analógicos do Wio Terminal, utilizando um ADC integrado para gerar um valor entre 0 e 1023.
 
-### Conectar o sensor de humidade do solo
+### Ligar o sensor de humidade do solo
 
-O sensor Grove de humidade do solo pode ser conectado à porta analógica/digital configurável do Wio Terminal.
+O sensor de humidade do solo Grove pode ser ligado à porta analógica/digital configurável do Wio Terminal.
 
-#### Tarefa - conectar o sensor de humidade do solo
+#### Tarefa — ligar o sensor de humidade do solo
 
-Conecte o sensor de humidade do solo.
+Ligue o sensor de humidade do solo.
 
-![Um sensor Grove de humidade do solo](../../../../../translated_images/pt-PT/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Um sensor de humidade do solo Grove](../../../../../translated_images/pt-PT/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Insira uma extremidade de um cabo Grove na entrada do sensor de humidade do solo. O cabo só encaixa de uma forma.
+1. Insira uma extremidade de um cabo Grove na tomada do sensor de humidade do solo. O cabo só encaixa numa posição.
 
-1. Com o Wio Terminal desconectado do seu computador ou outra fonte de alimentação, conecte a outra extremidade do cabo Grove à entrada Grove do lado direito do Wio Terminal, olhando para o ecrã. Esta é a entrada mais distante do botão de energia.
+1. Com o Wio Terminal desligado do computador ou de outra fonte de alimentação, ligue a outra extremidade do cabo Grove à tomada Grove do lado direito do Wio Terminal, olhando para o ecrã. É a tomada mais afastada do botão de alimentação.
 
-![O sensor Grove de humidade do solo conectado à entrada do lado direito](../../../../../translated_images/pt-PT/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![O sensor de humidade do solo Grove ligado à tomada do lado direito](../../../../../translated_images/pt-PT/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Insira o sensor de humidade do solo na terra. O sensor tem uma 'linha de posição máxima' - uma linha branca atravessando o sensor. Insira o sensor até esta linha, mas não ultrapasse.
+1. Insira o sensor de humidade do solo na terra. Tem uma «linha de posição máxima» — uma linha branca ao longo do sensor. Insira o sensor até à linha, mas não para além dela.
 
-![O sensor Grove de humidade do solo na terra](../../../../../translated_images/pt-PT/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![O sensor de humidade do solo Grove na terra](../../../../../translated_images/pt-PT/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Agora pode conectar o Wio Terminal ao seu computador.
+1. Agora pode ligar o Wio Terminal ao computador.
 
 ## Programar o sensor de humidade do solo
 
-O Wio Terminal pode agora ser programado para utilizar o sensor de humidade do solo conectado.
+Agora já pode programar o Wio Terminal para utilizar o sensor de humidade do solo ligado.
 
-### Tarefa - programar o sensor de humidade do solo
+### Tarefa — programar o sensor de humidade do solo
 
 Programe o dispositivo.
 
-1. Crie um novo projeto para o Wio Terminal utilizando o PlatformIO. Chame este projeto `soil-moisture-sensor`. Adicione código na função `setup` para configurar a porta serial.
+1. Crie um projeto Wio Terminal totalmente novo com o PlatformIO. Dê a este projeto o nome `soil-moisture-sensor`. Adicione código na `setup` função para configurar a porta série.
 
-    > ⚠️ Pode consultar [as instruções para criar um projeto PlatformIO no projeto 1, lição 1, se necessário](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Se necessário, pode consultar [as instruções para criar um projeto PlatformIO no projeto 1, lição 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Não existe uma biblioteca para este sensor, mas pode ler o pino analógico utilizando a função [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) integrada do Arduino. Comece por configurar o pino analógico como entrada para que os valores possam ser lidos, adicionando o seguinte à função `setup`.
+1. Não existe uma biblioteca para este sensor; em vez disso, pode ler o pino analógico utilizando a função Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) . Comece por configurar o pino analógico como entrada, para que os valores possam ser lidos, adicionando o seguinte à `setup` função.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Isto define o pino `A0`, o pino combinado analógico/digital, como um pino de entrada de onde a voltagem pode ser lida.
+    Isto configura o pino `A0` , o pino analógico/digital combinado, como pino de entrada para leitura da tensão.
 
-1. Adicione o seguinte à função `loop` para ler a voltagem deste pino:
+1. Adicione o seguinte à `loop` função para ler a tensão deste pino:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Abaixo deste código, adicione o seguinte código para imprimir o valor na porta serial:
+1. Por baixo deste código, adicione o seguinte para imprimir o valor na porta série:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Finalmente, adicione um atraso de 10 segundos no final:
+1. Por fim, adicione um atraso de 10 segundos no final:
 
     ```cpp
     delay(10000);
     ```
 
-1. Compile e carregue o código no Wio Terminal.
+1. Compile e carregue o código para o Wio Terminal.
 
-    > ⚠️ Pode consultar [as instruções para criar um projeto PlatformIO no projeto 1, lição 1, se necessário](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Se necessário, pode consultar [as instruções para criar um projeto PlatformIO no projeto 1, lição 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Depois de carregado, pode monitorizar a humidade do solo utilizando o monitor serial. Adicione água à terra ou remova o sensor da terra e veja o valor mudar.
+1. Depois de carregar o código, pode monitorizar a humidade do solo através do monitor série. Adicione água à terra ou retire o sensor da terra e observe a alteração do valor.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,11 +96,15 @@ Programe o dispositivo.
     Soil Moisture: 391
     ```
 
-    No exemplo de saída acima, pode ver a voltagem diminuir à medida que a água é adicionada.
+    No exemplo de saída acima, pode ver a tensão diminuir à medida que se adiciona água.
 
-> 💁 Pode encontrar este código na pasta [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal).
+> 💁 Pode encontrar este código na pasta [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) do projeto.
 
-😀 O programa do sensor de humidade do solo foi um sucesso!
+😀 O programa do sensor de humidade do solo foi concluído com sucesso!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

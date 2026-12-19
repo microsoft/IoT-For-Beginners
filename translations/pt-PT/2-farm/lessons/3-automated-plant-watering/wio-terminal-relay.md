@@ -1,14 +1,14 @@
 # Controlar um relé - Wio Terminal
 
-Nesta parte da lição, vais adicionar um relé ao teu Wio Terminal, além do sensor de humidade do solo, e controlá-lo com base no nível de humidade do solo.
+Nesta parte da aula, vai adicionar um relé ao Wio Terminal, além do sensor de humidade do solo, e controlá-lo com base no nível de humidade do solo.
 
 ## Hardware
 
 O Wio Terminal precisa de um relé.
 
-O relé que vais usar é um [relé Grove](https://www.seeedstudio.com/Grove-Relay.html), um relé normalmente aberto (o que significa que o circuito de saída está aberto ou desconectado quando não há sinal enviado para o relé) que pode lidar com circuitos de saída até 250V e 10A.
+O relé que vai utilizar é um [relé Grove](https://www.seeedstudio.com/Grove-Relay.html), um relé normalmente aberto (o que significa que o circuito de saída está aberto, ou desligado, quando não é enviado nenhum sinal para o relé) que pode suportar circuitos de saída até 250 V e 10 A.
 
-Este é um atuador digital, por isso conecta-se aos pinos digitais do Wio Terminal. A porta combinada analógica/digital já está a ser usada com o sensor de humidade do solo, por isso este será ligado à outra porta, que é uma porta combinada I2C e digital.
+Este é um atuador digital, pelo que se liga aos pinos digitais do Wio Terminal. A porta analógica combinada/digital já está a ser utilizada pelo sensor de humidade do solo, por isso este liga-se à outra porta, que é uma porta combinada I<sub>2</sub>C e digital.
 
 ### Ligar o relé
 
@@ -16,37 +16,37 @@ O relé Grove pode ser ligado à porta digital do Wio Terminal.
 
 #### Tarefa
 
-Liga o relé.
+Ligue o relé.
 
 ![Um relé Grove](../../../../../translated_images/pt-PT/grove-relay.d426958ca210fbd0.webp)
 
-1. Insere uma extremidade de um cabo Grove na entrada do relé. Só encaixará de uma forma.
+1. Insira uma extremidade de um cabo Grove na tomada do relé. Só encaixa numa orientação.
 
-1. Com o Wio Terminal desconectado do computador ou de outra fonte de energia, liga a outra extremidade do cabo Grove à entrada Grove do lado esquerdo do Wio Terminal, olhando para o ecrã. Deixa o sensor de humidade do solo ligado à entrada do lado direito.
+1. Com o Wio Terminal desligado do computador ou de outra fonte de alimentação, ligue a outra extremidade do cabo Grove à tomada Grove do lado esquerdo do Wio Terminal, olhando para o ecrã. Deixe o sensor de humidade do solo ligado à tomada do lado direito.
 
-![O relé Grove ligado à entrada do lado esquerdo e o sensor de humidade do solo ligado à entrada do lado direito](../../../../../translated_images/pt-PT/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![O relé Grove ligado à tomada do lado esquerdo e o sensor de humidade do solo ligado à tomada do lado direito](../../../../../translated_images/pt-PT/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Insere o sensor de humidade do solo na terra, caso ainda não esteja inserido da lição anterior.
+1. Insira o sensor de humidade do solo na terra, caso ainda não o tenha feito na aula anterior.
 
 ## Programar o relé
 
-Agora o Wio Terminal pode ser programado para usar o relé ligado.
+Agora, o Wio Terminal pode ser programado para utilizar o relé ligado.
 
 ### Tarefa
 
-Programa o dispositivo.
+Programe o dispositivo.
 
-1. Abre o projeto `soil-moisture-sensor` da última lição no VS Code, caso ainda não esteja aberto. Vais adicionar código a este projeto.
+1. Abra o `soil-moisture-sensor` projeto da aula anterior no VS Code, caso ainda não esteja aberto. Vai adicionar código a este projeto.
 
-2. Não existe uma biblioteca para este atuador - é um atuador digital controlado por um sinal alto ou baixo. Para o ligar, envias um sinal alto para o pino (3.3V); para o desligar, envias um sinal baixo (0V). Podes fazer isso usando a função [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) integrada no Arduino. Começa por adicionar o seguinte ao final da função `setup` para configurar a porta combinada I2C/digital como um pino de saída para enviar uma tensão ao relé:
+2. Não existe uma biblioteca para este atuador: é um atuador digital controlado por um sinal alto ou baixo. Para o ligar, envia-se um sinal alto para o pino (3,3 V), e para o desligar envia-se um sinal baixo (0 V). Pode fazê-lo utilizando a função integrada do Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) Comece por adicionar o seguinte ao fim da função `setup` para configurar a porta I<sub>2</sub>C/e digital combinada como um pino de saída, para enviar uma tensão ao relé:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` é o número da porta para a porta combinada I2C/digital.
+    `PIN_WIRE_SCL` é o número da porta<sub>2</sub>C/e digital combinada.
 
-1. Para testar se o relé está a funcionar, adiciona o seguinte à função `loop`, abaixo do último `delay`:
+1. Para testar se o relé está a funcionar, adicione o seguinte à função `loop` , abaixo da última `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,23 +54,23 @@ Programa o dispositivo.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    O código envia um sinal alto para o pino ao qual o relé está ligado para o ligar, espera 500ms (meio segundo) e depois envia um sinal baixo para o desligar.
+    O código envia um sinal alto para o pino ao qual o relé está ligado, para o ligar, aguarda 500 ms (meio segundo), e depois envia um sinal baixo para desligar o relé.
 
-1. Compila e carrega o código para o Wio Terminal.
+1. Compile e carregue o código para o Wio Terminal.
 
-1. Depois de carregado, o relé irá ligar e desligar a cada 10 segundos, com um atraso de meio segundo entre ligar e desligar. Vais ouvir o relé a clicar ao ligar e a clicar ao desligar. Um LED na placa Grove acenderá quando o relé estiver ligado e apagará quando estiver desligado.
+1. Depois de carregado, o relé liga-se e desliga-se a cada 10 segundos, com um intervalo de meio segundo entre ligar e desligar. Vai ouvir o relé a clicar quando liga e quando desliga. Um LED na placa Grove acende-se quando o relé está ligado e apaga-se quando está desligado.
 
-    ![O relé a ligar e desligar](../../../../../images/relay-turn-on-off.gif)
+    ![O relé a ligar-se e a desligar-se](../../../../../images/relay-turn-on-off.gif)
 
-## Controlar o relé com base na humidade do solo
+## Controlar o relé através da humidade do solo
 
-Agora que o relé está a funcionar, pode ser controlado em resposta às leituras de humidade do solo.
+Agora que o relé está a funcionar, pode ser controlado em resposta às leituras da humidade do solo.
 
 ### Tarefa
 
-Controla o relé.
+Controle o relé.
 
-1. Apaga as 3 linhas de código que adicionaste para testar o relé. Substitui-as pelo seguinte código:
+1. Elimine as 3 linhas de código que adicionou para testar o relé. Substitua-as pelo seguinte código:
 
     ```cpp
     if (soil_moisture > 450)
@@ -85,13 +85,13 @@ Controla o relé.
     }
     ```
 
-    Este código verifica o nível de humidade do solo a partir do sensor de humidade do solo. Se estiver acima de 450, liga o relé; se estiver abaixo de 450, desliga-o.
+    Este código verifica o nível de humidade do solo através do sensor de humidade do solo. Se for superior a 450, liga o relé; desliga-o quando o nível desce abaixo de 450.
 
-    > 💁 Lembra-te de que o sensor de humidade do solo capacitivo lê: quanto mais baixo o nível de humidade do solo, mais húmido está o solo, e vice-versa.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Compila e carrega o código para o Wio Terminal.
+1. Compile e carregue o código para o Wio Terminal.
 
-1. Monitoriza o dispositivo através do monitor serial. Vais ver o relé a ligar ou desligar dependendo do nível de humidade do solo. Experimenta em solo seco e depois adiciona água.
+1. Monitorize o dispositivo através do monitor série. Verá o relé ligar-se ou desligar-se consoante o nível de humidade do solo. Experimente em terra seca e, em seguida, adicione água.
 
     ```output
     Soil Moisture: 638
@@ -102,9 +102,13 @@ Controla o relé.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Podes encontrar este código na pasta [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal).
+> 💁 Pode encontrar este código na pasta [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 O teu programa de controlo de relé com base no sensor de humidade do solo foi um sucesso!
+😀 O seu programa para controlar um relé com o sensor de humidade do solo foi bem-sucedido!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

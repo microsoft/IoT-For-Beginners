@@ -1,37 +1,37 @@
-# Decodificar dados GPS - Wio Terminal
+# Descodificar dados GPS - Wio Terminal
 
-Nesta parte da lição, vais decodificar as mensagens NMEA lidas do sensor GPS pelo Wio Terminal e extrair a latitude e a longitude.
+Nesta parte da lição, vai descodificar as mensagens NMEA lidas pelo Wio Terminal a partir do sensor GPS e extrair a latitude e a longitude.
 
-## Decodificar dados GPS
+## Descodificar dados GPS
 
-Depois de os dados NMEA brutos serem lidos da porta série, podem ser decodificados utilizando uma biblioteca NMEA de código aberto.
+Depois de os dados NMEA em bruto serem lidos a partir da porta série, podem ser descodificados com uma biblioteca NMEA de código aberto.
 
-### Tarefa - decodificar dados GPS
+### Tarefa - descodificar dados GPS
 
-Programa o dispositivo para decodificar os dados GPS.
+Programe o dispositivo para descodificar os dados GPS.
 
-1. Abre o projeto da aplicação `gps-sensor` se ainda não estiver aberto.
+1. Abra o `gps-sensor` projeto da aplicação, caso ainda não esteja aberto
 
-1. Adiciona uma dependência de biblioteca para a biblioteca [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) no ficheiro `platformio.ini` do projeto. Esta biblioteca contém código para decodificar dados NMEA.
+1. Adicione uma dependência de biblioteca para a [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) biblioteca ao ficheiro do projeto `platformio.ini` . Esta biblioteca contém código para descodificar dados NMEA.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. No ficheiro `main.cpp`, adiciona uma diretiva de inclusão para a biblioteca TinyGPSPlus:
+1. No `main.cpp`, adicione uma diretiva include para a biblioteca TinyGPSPlus:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Abaixo da declaração de `Serial3`, declara um objeto TinyGPSPlus para processar as sentenças NMEA:
+1. Abaixo da declaração de `Serial3`, declare um objeto TinyGPSPlus para processar as frases NMEA:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Altera o conteúdo da função `printGPSData` para o seguinte:
+1. Altere o conteúdo da `printGPSData` função para o seguinte:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programa o dispositivo para decodificar os dados GPS.
     }
     ```
 
-    Este código lê o próximo carácter da porta série UART para o decodificador NMEA `gps`. Após cada carácter, verifica se o decodificador leu uma sentença válida e, em seguida, verifica se leu uma localização válida. Se a localização for válida, envia-a para o monitor série, juntamente com o número de satélites que contribuíram para esta fixação.
+    Este código lê o próximo carácter da porta série UART para o `gps` descodificador NMEA. Após cada carácter, verifica se o descodificador leu uma frase válida e, em seguida, se leu uma localização válida. Se a localização for válida, envia-a para o monitor série, juntamente com o número de satélites que contribuíram para esta posição.
 
-1. Compila e carrega o código para o Wio Terminal.
+1. Compile e carregue o código para o Wio Terminal.
 
-1. Depois de carregado, podes monitorizar os dados de localização GPS utilizando o monitor série.
+1. Depois de carregado, pode monitorizar os dados de localização GPS através do monitor série.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,9 +64,13 @@ Programa o dispositivo para decodificar os dados GPS.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Podes encontrar este código na pasta [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Pode encontrar este código na pasta [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) pasta.
 
-😀 O teu programa do sensor GPS com decodificação de dados foi um sucesso!
+😀 O programa do sensor GPS com descodificação de dados foi executado com sucesso!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

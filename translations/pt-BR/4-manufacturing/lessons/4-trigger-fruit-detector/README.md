@@ -1,8 +1,8 @@
-# Acionar a detecção de qualidade de frutas a partir de um sensor
+# Acionar a detecção da qualidade das frutas usando um sensor
 
-![Uma visão geral ilustrada desta lição](../../../../../translated_images/pt-BR/lesson-18.92c32ed1d354caa5.webp)
+![Visão geral ilustrada desta lição](../../../../../translated_images/pt-BR/lesson-18.92c32ed1d354caa5.webp)
 
-> Ilustração por [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para uma versão maior.
+> Esquema ilustrado por [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para ver uma versão maior.
 
 ## Questionário pré-aula
 
@@ -10,132 +10,133 @@
 
 ## Introdução
 
-Uma aplicação de IoT não é apenas um único dispositivo capturando dados e enviando-os para a nuvem. Na maioria das vezes, envolve múltiplos dispositivos trabalhando juntos para capturar dados do mundo físico usando sensores, tomar decisões com base nesses dados e interagir de volta com o mundo físico por meio de atuadores ou visualizações.
+Um aplicativo de IoT não é apenas um único dispositivo que captura dados e os envia para a nuvem. Na maioria das vezes, ele é composto por vários dispositivos que trabalham em conjunto para capturar dados do mundo físico usando sensores, tomar decisões com base nesses dados e interagir com o mundo físico por meio de atuadores ou visualizações.
 
-Nesta lição, você aprenderá mais sobre como arquitetar aplicações complexas de IoT, incorporando múltiplos sensores, diversos serviços na nuvem para analisar e armazenar dados, e exibindo uma resposta por meio de um atuador. Você aprenderá a projetar um protótipo de sistema de controle de qualidade de frutas, incluindo o uso de sensores de proximidade para acionar a aplicação de IoT e como seria a arquitetura desse protótipo.
+Nesta lição, você aprenderá mais sobre como arquitetar aplicativos de IoT complexos, incorporando vários sensores e serviços de nuvem para analisar e armazenar dados, além de apresentar uma resposta por meio de um atuador. Você aprenderá a arquitetar um protótipo de sistema de controle da qualidade das frutas, incluindo o uso de sensores de proximidade para acionar o aplicativo de IoT e a arquitetura desse protótipo.
 
 Nesta lição, abordaremos:
 
-* [Arquitetar aplicações complexas de IoT](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Projetar um sistema de controle de qualidade de frutas](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Acionar a verificação de qualidade de frutas a partir de um sensor](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Dados usados para um detector de qualidade de frutas](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Usar dispositivos de desenvolvedor para simular múltiplos dispositivos IoT](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Migrar para produção](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Arquitetar aplicativos de IoT complexos](#architect-complex-iot-applications)
+* [Projetar um sistema de controle da qualidade das frutas](#design-a-fruit-quality-control-system)
+* [Acionar a verificação da qualidade das frutas usando um sensor](#trigger-fruit-quality-checking-from-a-sensor)
+* [Dados usados por um detector da qualidade das frutas](#data-used-for-a-fruit-quality-detector)
+* [Usar dispositivos de desenvolvedor para simular vários dispositivos de IoT](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Avançar para a produção](#moving-to-production)
 
-> 🗑 Esta é a última lição deste projeto, então, após concluir esta lição e o exercício, não se esqueça de limpar seus serviços na nuvem. Você precisará dos serviços para concluir o exercício, então certifique-se de completá-lo primeiro.
+> 🗑 Esta é a última lição deste projeto. Portanto, depois de concluir esta lição e a tarefa, não se esqueça de limpar os serviços de nuvem. Você precisará desses serviços para concluir a tarefa, então termine-a primeiro.
 >
-> Consulte [o guia de limpeza do projeto](../../../clean-up.md) se necessário para obter instruções sobre como fazer isso.
+> Consulte [o guia para limpar seu projeto](../../../clean-up.md) se precisar de instruções sobre como fazer isso.
 
-## Arquitetar aplicações complexas de IoT
+## Arquitetar aplicativos de IoT complexos
 
-As aplicações de IoT são compostas por muitos componentes. Isso inclui uma variedade de dispositivos e serviços de internet.
+Os aplicativos de IoT são compostos por muitos componentes. Isso inclui uma variedade de elementos e de serviços de Internet.
 
-As aplicações de IoT podem ser descritas como *coisas* (dispositivos) enviando dados que geram *insights*. Esses *insights* geram *ações* para melhorar um negócio ou processo. Um exemplo é um motor (a coisa) enviando dados de temperatura. Esses dados são usados para avaliar se o motor está funcionando como esperado (o insight). O insight é usado para priorizar proativamente o cronograma de manutenção do motor (a ação).
+Os aplicativos de IoT podem ser descritos como *dispositivos* (dispositivos) enviando dados que geram *insights*. Esses *insights* geram *ações* para aprimorar um negócio ou processo. Um exemplo é um motor (o dispositivo) que envia dados de temperatura. Esses dados são usados para avaliar se o motor está funcionando como esperado (o insight). O insight é usado para priorizar proativamente o cronograma de manutenção do motor (a ação).
 
 * Diferentes dispositivos coletam diferentes tipos de dados.
-* Os serviços de IoT fornecem insights sobre esses dados, às vezes complementando-os com dados de fontes adicionais.
-* Esses insights geram ações, incluindo o controle de atuadores em dispositivos ou a visualização de dados.
+* Os serviços de IoT geram insights a partir desses dados, às vezes complementando-os com dados de fontes adicionais.
+* Esses insights orientam ações, incluindo o controle de atuadores nos dispositivos ou a visualização de dados.
 
-### Arquitetura de referência para IoT
+### Arquitetura de referência de IoT
 
-![Uma arquitetura de referência para IoT](../../../../../translated_images/pt-BR/iot-reference-architecture.2278b98b55c6d4e8.webp)
+![Uma arquitetura de referência de IoT](../../../../../translated_images/pt-BR/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-O diagrama acima mostra uma arquitetura de referência para IoT.
+O diagrama acima mostra uma arquitetura de referência de IoT.
 
-> 🎓 Uma *arquitetura de referência* é um exemplo de arquitetura que você pode usar como referência ao projetar novos sistemas. Neste caso, se você estivesse construindo um novo sistema de IoT, poderia seguir a arquitetura de referência, substituindo seus próprios dispositivos e serviços conforme necessário.
+> 🎓 Uma *arquitetura de referência* é uma arquitetura de exemplo que você pode usar como referência ao projetar novos sistemas. Neste caso, se estivesse criando um novo sistema de IoT, poderia seguir a arquitetura de referência, substituindo os dispositivos e serviços pelos seus quando apropriado.
 
-* **Coisas** são dispositivos que coletam dados de sensores, talvez interagindo com serviços de borda para interpretar esses dados, como classificadores de imagem para interpretar dados de imagem. Os dados dos dispositivos são enviados para um serviço de IoT.
-* **Insights** vêm de aplicações serverless ou de análises realizadas em dados armazenados.
-* **Ações** podem ser comandos enviados para dispositivos ou visualizações de dados que permitem que humanos tomem decisões.
+* **Dispositivos** são dispositivos que coletam dados de sensores e talvez interajam com serviços de borda para interpretar esses dados, como classificadores de imagens que interpretam dados de imagem. Os dados dos dispositivos são enviados para um serviço de IoT.
+* **Insights** são gerados por aplicativos sem servidor ou por análises executadas sobre dados armazenados.
+* **Ações** podem ser comandos enviados aos dispositivos ou visualizações de dados que permitem que as pessoas tomem decisões.
 
-![Uma arquitetura de referência para IoT no Azure](../../../../../translated_images/pt-BR/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Uma arquitetura de referência de IoT](../../../../../translated_images/pt-BR/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-O diagrama acima mostra alguns dos componentes e serviços abordados até agora nestas lições e como eles se conectam em uma arquitetura de referência para IoT.
+O diagrama acima mostra alguns dos componentes e serviços abordados até agora nestas lições e como eles se conectam em uma arquitetura de referência de IoT.
 
-* **Coisas** - você escreveu código para dispositivos capturarem dados de sensores e analisarem imagens usando o Custom Vision, tanto na nuvem quanto em um dispositivo de borda. Esses dados foram enviados para o IoT Hub.
-* **Insights** - você usou Azure Functions para responder a mensagens enviadas para um IoT Hub e armazenou dados para análise posterior no Azure Storage.
-* **Ações** - você controlou atuadores com base em decisões tomadas na nuvem e comandos enviados para os dispositivos, e visualizou dados usando o Azure Maps.
+* **Dispositivos** - você escreveu código para dispositivos que captura dados de sensores e analisa imagens usando o Custom Vision, tanto na nuvem quanto em um dispositivo de borda. Esses dados foram enviados para o IoT Hub.
+* **Insights** - você usou o Azure Functions para responder a mensagens enviadas para um IoT Hub e armazenou dados no Azure Storage para análise posterior.
+* **Ações** - você controlou atuadores com base em decisões tomadas na nuvem e em comandos enviados aos dispositivos, além de visualizar dados usando o Azure Maps.
 
-✅ Pense em outros dispositivos IoT que você já utilizou, como eletrodomésticos inteligentes. Quais são as coisas, insights e ações envolvidos nesses dispositivos e seus softwares?
 
-Esse padrão pode ser escalado para o tamanho necessário, adicionando mais dispositivos e mais serviços.
+✅ Pense em outros dispositivos de IoT que você já usou, como eletrodomésticos inteligentes. Quais são os dispositivos, insights e ações envolvidos nesse dispositivo e no software dele?
+
+Esse padrão pode ser ampliado ou reduzido conforme necessário, adicionando mais dispositivos e serviços.
 
 ### Dados e segurança
 
-Ao definir a arquitetura do seu sistema, é necessário considerar constantemente os dados e a segurança.
+Ao definir a arquitetura do seu sistema, você precisa considerar constantemente os dados e a segurança.
 
-* Quais dados seu dispositivo envia e recebe?
-* Como esses dados devem ser protegidos e mantidos seguros?
-* Como o acesso ao dispositivo e ao serviço na nuvem deve ser controlado?
+* Quais dados o dispositivo envia e recebe?
+* Como esses dados devem ser protegidos?
+* Como o acesso ao dispositivo e ao serviço de nuvem deve ser controlado?
 
-✅ Pense na segurança dos dados de qualquer dispositivo IoT que você possua. Quantos desses dados são pessoais e devem ser mantidos privados, tanto em trânsito quanto quando armazenados? Quais dados não devem ser armazenados?
+✅ Pense na segurança dos dados de qualquer dispositivo de IoT que você tenha. Que parte desses dados é pessoal e deve ser mantida em sigilo, tanto durante a transmissão quanto quando armazenada? Quais dados não devem ser armazenados?
 
-## Projetar um sistema de controle de qualidade de frutas
+## Projetar um sistema de controle da qualidade das frutas
 
-Agora vamos aplicar a ideia de coisas, insights e ações ao nosso detector de qualidade de frutas para projetar uma aplicação maior de ponta a ponta.
+Agora, vamos aplicar esta ideia de dispositivos, insights e ações ao nosso detector da qualidade das frutas para projetar um aplicativo completo, de ponta a ponta.
 
-Imagine que você recebeu a tarefa de construir um detector de qualidade de frutas para ser usado em uma planta de processamento. As frutas viajam em um sistema de esteira onde, atualmente, funcionários gastam tempo verificando as frutas manualmente e removendo qualquer fruta não madura à medida que chegam. Para reduzir custos, o proprietário da planta deseja um sistema automatizado.
+Imagine que você recebeu a tarefa de criar um detector da qualidade das frutas para ser usado em uma unidade de processamento. As frutas passam por um sistema de esteiras, onde atualmente os funcionários dedicam tempo a verificar cada fruta manualmente e retirar as que não estão maduras quando elas chegam. Para reduzir os custos, o proprietário da unidade quer um sistema automatizado.
 
-✅ Uma das tendências com o aumento do uso de IoT (e da tecnologia em geral) é que trabalhos manuais estão sendo substituídos por máquinas. Faça uma pesquisa: Quantos empregos são estimados que serão perdidos devido ao IoT? Quantos novos empregos serão criados para construir dispositivos IoT?
+✅ Uma das tendências com o crescimento da IoT (e da tecnologia em geral) é a substituição de trabalhos manuais por máquinas. Pesquise: quantos empregos devem desaparecer por causa da IoT? Quantos novos empregos serão criados para desenvolver dispositivos de IoT?
 
-Você precisa construir um sistema onde as frutas sejam detectadas à medida que chegam na esteira, sejam fotografadas e verificadas usando um modelo de IA rodando na borda. Os resultados são então enviados para a nuvem para serem armazenados, e, se a fruta estiver não madura, uma notificação é enviada para que a fruta seja removida.
+Você precisa criar um sistema que detecte as frutas quando elas chegam à esteira, fotografe-as e as verifique usando um modelo de IA executado na borda. Em seguida, os resultados são enviados à nuvem para serem armazenados e, se a fruta não estiver madura, uma notificação é emitida para que ela possa ser retirada.
 
 |   |   |
 | - | - |
-| **Coisas** | Detector para frutas chegando na esteira<br>Câmera para fotografar e classificar as frutas<br>Dispositivo de borda rodando o classificador<br>Dispositivo para notificar sobre frutas não maduras |
-| **Insights** | Decidir verificar a maturidade da fruta<br>Armazenar os resultados da classificação de maturidade<br>Determinar se há necessidade de alertar sobre frutas não maduras |
-| **Ações** | Enviar um comando para um dispositivo fotografar a fruta e verificá-la com um classificador de imagem<br>Enviar um comando para um dispositivo alertar que a fruta está não madura |
+| **Dispositivos** | Detector da chegada de frutas na esteira<br>Câmera para fotografar e classificar as frutas<br>Dispositivo de borda que executa o classificador<br>Dispositivo para notificar sobre frutas não maduras |
+| **Insights** | Decidir verificar o grau de maturação da fruta<br>Armazenar os resultados da classificação do grau de maturação<br>Determinar se é necessário alertar sobre frutas não maduras |
+| **Ações** | Enviar um comando a um dispositivo para fotografar a fruta e verificá-la com um classificador de imagens<br>Enviar um comando a um dispositivo para alertar que a fruta não está madura |
 
-### Prototipando sua aplicação
+### Criar um protótipo do seu aplicativo
 
-![Uma arquitetura de referência para IoT para verificação de qualidade de frutas](../../../../../translated_images/pt-BR/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
+![Uma arquitetura de referência de IoT para verificar a qualidade das frutas](../../../../../translated_images/pt-BR/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-O diagrama acima mostra uma arquitetura de referência para esta aplicação protótipo.
+O diagrama acima mostra uma arquitetura de referência para este aplicativo de protótipo.
 
-* Um dispositivo IoT com um sensor de proximidade detecta a chegada da fruta. Isso envia uma mensagem para a nuvem informando que uma fruta foi detectada.
-* Uma aplicação serverless na nuvem envia um comando para outro dispositivo tirar uma foto e classificá-la.
-* Um dispositivo IoT com uma câmera tira uma foto e a envia para um classificador de imagem rodando na borda. Os resultados são então enviados para a nuvem.
-* Uma aplicação serverless na nuvem armazena essas informações para serem analisadas posteriormente, a fim de verificar a porcentagem de frutas não maduras. Se a fruta estiver não madura, ela envia um comando para outro dispositivo IoT alertar os trabalhadores da fábrica sobre a fruta não madura por meio de um LED.
+* Um dispositivo de IoT com um sensor de proximidade detecta a chegada de uma fruta. Ele envia uma mensagem à nuvem informando que uma fruta foi detectada.
+* Um aplicativo sem servidor na nuvem envia um comando a outro dispositivo para tirar uma foto e classificar a imagem.
+* Um dispositivo de IoT com uma câmera tira uma foto e a envia para um classificador de imagens executado na borda. Em seguida, os resultados são enviados à nuvem.
+* Um aplicativo sem servidor na nuvem armazena essas informações para que sejam analisadas posteriormente, permitindo verificar qual porcentagem das frutas não está madura. Se a fruta não estiver madura, ele envia um comando a outro dispositivo de IoT para alertar os funcionários da fábrica por meio de um LED.
 
-> 💁 Toda essa aplicação de IoT poderia ser implementada como um único dispositivo, com toda a lógica para iniciar a classificação de imagem e controlar o LED embutida. Poderia usar um IoT Hub apenas para rastrear o número de frutas não maduras detectadas e configurar o dispositivo. Nesta lição, ela é expandida para demonstrar os conceitos para aplicações de IoT em larga escala.
+> 💁 Todo este aplicativo de IoT poderia ser implementado em um único dispositivo, com toda a lógica para iniciar a classificação de imagens e controlar o LED integrada a ele. Ele poderia usar um IoT Hub apenas para acompanhar a quantidade de frutas não maduras detectadas e configurar o dispositivo. Nesta lição, o aplicativo foi expandido para demonstrar os conceitos de aplicativos de IoT em grande escala.
 
-Para o protótipo, você implementará tudo isso em um único dispositivo. Se estiver usando um microcontrolador, você usará um dispositivo de borda separado para rodar o classificador de imagem. Você já aprendeu a maioria das coisas que precisará para construir isso.
+No protótipo, você implementará tudo isso em um único dispositivo. Se estiver usando um microcontrolador, usará um dispositivo de borda separado para executar o classificador de imagens. Você já aprendeu a maior parte do que precisa para criar esse sistema.
 
-## Acionar a verificação de qualidade de frutas a partir de um sensor
+## Acionar a verificação da qualidade das frutas usando um sensor
 
-O dispositivo IoT precisa de algum tipo de gatilho para indicar quando a fruta está pronta para ser classificada. Um desses gatilhos seria medir quando a fruta está na posição correta na esteira, medindo a distância até um sensor.
+O dispositivo de IoT precisa de algum tipo de acionador para indicar quando a fruta está pronta para ser classificada. Uma forma de fazer isso é medir quando a fruta está na posição correta na esteira, medindo a distância até um sensor.
 
-![Sensores de proximidade enviam feixes de laser para objetos como bananas e medem o tempo até o feixe ser refletido de volta](../../../../../translated_images/pt-BR/proximity-sensor.f5cd752c77fb62fe.webp)
+![Sensores de proximidade emitem feixes de laser em objetos, como bananas, e medem quanto tempo leva para o feixe retornar](../../../../../translated_images/pt-BR/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Sensores de proximidade podem ser usados para medir a distância entre o sensor e um objeto. Eles geralmente transmitem um feixe de radiação eletromagnética, como um feixe de laser ou luz infravermelha, e detectam a radiação refletida por um objeto. O tempo entre o envio do feixe e o sinal refletido pode ser usado para calcular a distância até o sensor.
+Sensores de proximidade podem ser usados para medir a distância entre o sensor e um objeto. Geralmente, eles emitem um feixe de radiação eletromagnética, como um feixe de laser ou luz infravermelha, e detectam a radiação refletida por um objeto. O tempo entre a emissão do feixe de laser e o retorno do sinal pode ser usado para calcular a distância até o sensor.
 
-> 💁 Você provavelmente já usou sensores de proximidade sem nem perceber. A maioria dos smartphones desliga a tela quando você os aproxima do ouvido para evitar encerrar uma chamada acidentalmente com o lóbulo da orelha. Isso funciona com um sensor de proximidade, que detecta um objeto próximo à tela durante uma chamada e desativa as capacidades de toque até que o telefone esteja a uma certa distância.
+> 💁 Você provavelmente já usou sensores de proximidade sem saber. A maioria dos smartphones desliga a tela quando você os aproxima do ouvido, para evitar que o lóbulo da orelha encerre uma ligação por acidente. Isso funciona por meio de um sensor de proximidade que detecta um objeto perto da tela durante uma ligação e desativa os recursos de toque até que o telefone esteja a certa distância.
 
-### Tarefa - acionar a detecção de qualidade de frutas a partir de um sensor de distância
+### Tarefa - acionar a detecção da qualidade das frutas com um sensor de distância
 
-Siga o guia relevante para usar um sensor de proximidade para detectar um objeto usando seu dispositivo IoT:
+Siga o guia relevante para usar um sensor de proximidade e detectar um objeto com seu dispositivo de IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-proximity.md)
 * [Computador de placa única - Raspberry Pi](pi-proximity.md)
-* [Computador de placa única - Dispositivo virtual](virtual-device-proximity.md)
+* [Computador de placa única - dispositivo virtual](virtual-device-proximity.md)
 
-## Dados usados para um detector de qualidade de frutas
+## Dados usados por um detector da qualidade das frutas
 
-O protótipo do detector de frutas possui múltiplos componentes que se comunicam entre si.
+O protótipo do detector de frutas tem vários componentes que se comunicam entre si.
 
-![Os componentes se comunicando entre si](../../../../../translated_images/pt-BR/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
+![Os componentes que se comunicam entre si](../../../../../translated_images/pt-BR/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Um sensor de proximidade medindo a distância até uma fruta e enviando isso para o IoT Hub
-* O comando para controlar a câmera vindo do IoT Hub para o dispositivo da câmera
-* Os resultados da classificação de imagem sendo enviados para o IoT Hub
-* O comando para controlar um LED para alertar quando a fruta está não madura sendo enviado do IoT Hub para o dispositivo com o LED
+* Um sensor de proximidade mede a distância até uma fruta e envia essa informação ao IoT Hub
+* O comando para controlar a câmera é enviado do IoT Hub ao dispositivo com a câmera
+* Os resultados da classificação de imagens são enviados ao IoT Hub
+* O comando para controlar um LED e alertar quando a fruta não está madura é enviado do IoT Hub ao dispositivo com o LED
 
-É uma boa prática definir a estrutura dessas mensagens desde o início, antes de construir a aplicação.
+É recomendável definir a estrutura dessas mensagens antecipadamente, antes de desenvolver o aplicativo.
 
-> 💁 Praticamente todo desenvolvedor experiente já passou horas, dias ou até semanas rastreando bugs causados por diferenças nos dados enviados em comparação com o que era esperado.
+> 💁 Quase todo desenvolvedor experiente já passou, em algum momento da carreira, horas, dias ou até semanas tentando encontrar bugs causados por diferenças entre os dados enviados e os dados esperados.
 
-Por exemplo - se você está enviando informações de temperatura, como você definiria o JSON? Você poderia ter um campo chamado `temperature`, ou poderia usar a abreviação comum `temp`.
+Por exemplo, se você estiver enviando informações de temperatura, como definiria o JSON? Você poderia ter um campo chamado `temperature`, ou usar a abreviação comum `temp`.
 
 ```json
 {
@@ -143,7 +144,7 @@ Por exemplo - se você está enviando informações de temperatura, como você d
 }
 ```
 
-comparado a:
+em comparação com:
 
 ```json
 {
@@ -151,74 +152,78 @@ comparado a:
 }
 ```
 
-Você também precisa considerar as unidades - a temperatura está em °C ou °F? Se você estiver medindo a temperatura usando um dispositivo de consumidor e ele mudar as unidades exibidas, é necessário garantir que as unidades enviadas para a nuvem permaneçam consistentes.
+Você também precisa considerar as unidades: a temperatura está em °C ou °F? Se você estiver medindo a temperatura com um dispositivo de consumo e a unidade exibida mudar, precisará garantir que as unidades enviadas à nuvem permaneçam consistentes.
 
-✅ Faça uma pesquisa: Como problemas com unidades causaram o acidente do Mars Climate Orbiter, que custou 125 milhões de dólares?
+✅ Pesquise: como problemas com unidades fizeram a sonda $Mars Climate Orbiter, de 125 milhões, cair?
 
-Pense nos dados sendo enviados para o detector de qualidade de frutas. Como você definiria cada mensagem? Onde você analisaria os dados e tomaria decisões sobre quais dados enviar?
+Pense nos dados enviados pelo detector da qualidade das frutas. Como você definiria cada mensagem? Onde analisaria os dados e tomaria decisões sobre quais dados enviar?
 
-Por exemplo - acionando a classificação de imagem usando o sensor de proximidade. O dispositivo IoT mede a distância, mas onde a decisão é tomada? O dispositivo decide que a fruta está próxima o suficiente e envia uma mensagem para informar o IoT Hub para acionar a classificação? Ou ele envia medições de proximidade e deixa o IoT Hub decidir?
+Por exemplo, ao acionar a classificação de imagens usando o sensor de proximidade. O dispositivo de IoT mede a distância, mas onde a decisão é tomada? O dispositivo decide que a fruta está perto o suficiente e envia uma mensagem para instruir o IoT Hub a iniciar a classificação? Ou envia as medições de proximidade e deixa o IoT Hub decidir?
 
-A resposta para perguntas como essa é - depende. Cada caso de uso é diferente, por isso, como desenvolvedor de IoT, você precisa entender o sistema que está construindo, como ele é usado e os dados sendo detectados.
+A resposta a perguntas como essa é: depende. Cada caso de uso é diferente. Por isso, como desenvolvedor de IoT, você precisa entender o sistema que está criando, como ele é usado e quais dados estão sendo detectados.
 
-* Se a decisão for tomada pelo IoT Hub, você precisará enviar múltiplas medições de distância.
-* Se você enviar muitas mensagens, isso aumenta o custo do IoT Hub e a quantidade de largura de banda necessária pelos seus dispositivos IoT (especialmente em uma fábrica com milhões de dispositivos). Também pode desacelerar seu dispositivo.
-* Se você tomar a decisão no dispositivo, será necessário fornecer uma maneira de configurar o dispositivo para ajustar a máquina.
+* Se a decisão for tomada pelo IoT Hub, você precisará enviar várias medições de distância.
+* Se você enviar mensagens demais, o custo do IoT Hub e a largura de banda necessária para seus dispositivos de IoT aumentarão (especialmente em uma fábrica com milhões de dispositivos). Isso também pode deixar seu dispositivo mais lento.
+* Se você tomar a decisão no dispositivo, precisará fornecer uma maneira de configurá-lo para ajustar a máquina com precisão.
 
-## Usar dispositivos de desenvolvedor para simular múltiplos dispositivos IoT
+## Usar dispositivos de desenvolvedor para simular vários dispositivos de IoT
 
-Para construir seu protótipo, você precisará que seu kit de desenvolvimento IoT atue como múltiplos dispositivos, enviando telemetria e respondendo a comandos.
+Para criar seu protótipo, você precisará fazer com que seu kit de desenvolvimento de IoT funcione como vários dispositivos, enviando telemetria e respondendo a comandos.
 
-### Simulando múltiplos dispositivos IoT em um Raspberry Pi ou hardware IoT virtual
+### Simular vários dispositivos de IoT em um Raspberry Pi ou hardware de IoT virtual
 
-Ao usar um computador de placa única como um Raspberry Pi, você pode executar múltiplas aplicações ao mesmo tempo. Isso significa que você pode simular múltiplos dispositivos IoT criando múltiplas aplicações, uma para cada 'dispositivo IoT'. Por exemplo, você pode implementar cada dispositivo como um arquivo Python separado e executá-los em diferentes sessões de terminal.
-> 💁 Esteja ciente de que alguns hardwares não funcionarão quando acessados por múltiplos aplicativos sendo executados simultaneamente.
-### Simulando múltiplos dispositivos em um microcontrolador
+Ao usar um computador de placa única, como um Raspberry Pi, você pode executar vários aplicativos ao mesmo tempo. Isso significa que é possível simular vários dispositivos de IoT criando vários aplicativos, um para cada 'dispositivo de IoT'. Por exemplo, você pode implementar cada dispositivo em um arquivo Python separado e executá-los em sessões de terminal diferentes.
 
-Microcontroladores são mais complicados para simular múltiplos dispositivos. Diferente de computadores de placa única, você não pode executar várias aplicações ao mesmo tempo; é necessário incluir toda a lógica para todos os dispositivos IoT separados em uma única aplicação.
+> 💁 Lembre-se de que alguns hardwares não funcionarão quando forem acessados por vários aplicativos em execução simultânea.
 
-Algumas sugestões para tornar esse processo mais fácil são:
+### Simular vários dispositivos em um microcontrolador
 
-* Crie uma ou mais classes para cada dispositivo IoT - por exemplo, classes chamadas `DistanceSensor`, `ClassifierCamera`, `LEDController`. Cada uma pode ter seus próprios métodos `setup` e `loop`, chamados pelas funções principais `setup` e `loop`.
-* Gerencie os comandos em um único lugar e direcione-os para a classe do dispositivo relevante, conforme necessário.
-* Na função principal `loop`, você precisará considerar o tempo de execução para cada dispositivo diferente. Por exemplo, se você tem uma classe de dispositivo que precisa ser processada a cada 10 segundos e outra que precisa ser processada a cada 1 segundo, então na sua função principal `loop` use um atraso de 1 segundo. Cada chamada de `loop` aciona o código relevante para o dispositivo que precisa ser processado a cada segundo, e use um contador para contar cada loop, processando o outro dispositivo quando o contador atingir 10 (reiniciando o contador depois disso).
+É mais complicado simular vários dispositivos com microcontroladores. Ao contrário dos computadores de placa única, eles não podem executar vários aplicativos ao mesmo tempo. Você precisa incluir toda a lógica de todos os dispositivos de IoT separados em um único aplicativo.
 
-## Passando para produção
+Algumas sugestões para facilitar esse processo:
 
-O protótipo será a base de um sistema final de produção. Algumas das diferenças ao passar para produção seriam:
+* Crie uma ou mais classes para cada dispositivo IoT — por exemplo, classes chamadas `DistanceSensor`, `ClassifierCamera`, `LEDController`. Cada uma pode ter seus próprios `setup` e `loop` métodos chamados pela função principal `setup` e `loop` funções.
+* Gerencie os comandos em um único lugar e direcione-os para a classe de dispositivo relevante conforme necessário.
+* Na função principal `loop` , você precisará considerar o intervalo de tempo de cada dispositivo. Por exemplo, se você tiver uma classe de dispositivo que precisa ser processada a cada 10 segundos e outra que precisa ser processada a cada 1 segundo, então, na sua função principal, `loop` use um atraso de 1 segundo. Cada `loop` chamada aciona o código relevante para o dispositivo que precisa ser processado a cada segundo. Use um contador para contar cada loop e processe o outro dispositivo quando o contador chegar a 10 (e, em seguida, zere o contador).
 
-* Componentes robustos - usar hardware projetado para suportar ruídos, calor, vibração e estresse de uma fábrica.
-* Uso de comunicações internas - alguns dos componentes se comunicariam diretamente, evitando o envio para a nuvem, enviando dados para a nuvem apenas para armazenamento. Como isso é feito depende da configuração da fábrica, seja por comunicações diretas ou executando parte do serviço IoT na borda usando um dispositivo gateway.
-* Opções de configuração - cada fábrica e caso de uso é diferente, então o hardware precisaria ser configurável. Por exemplo, o sensor de proximidade pode precisar detectar diferentes frutas a diferentes distâncias. Em vez de codificar a distância para acionar a classificação, você gostaria que isso fosse configurável via nuvem, por exemplo, usando um device twin.
-* Remoção automatizada de frutas - em vez de um LED para alertar que a fruta está verde, dispositivos automatizados fariam a remoção.
+## Passando para a produção
 
-✅ Faça uma pesquisa: De que outras formas os dispositivos de produção diferem dos kits de desenvolvimento?
+O protótipo servirá de base para um sistema de produção final. Algumas das diferenças ao passar para a produção seriam:
+
+* Componentes robustos — uso de hardware projetado para suportar o ruído, o calor, a vibração e o desgaste de uma fábrica.
+* Uso de comunicações internas — alguns componentes se comunicariam diretamente, evitando a passagem pela nuvem e enviando dados à nuvem apenas para armazenamento. A forma de fazer isso depende da configuração da fábrica, com comunicações diretas ou com a execução de parte do serviço de IoT na borda usando um dispositivo de gateway.
+* Opções de configuração — cada fábrica e caso de uso são diferentes, então o hardware precisaria ser configurável. Por exemplo, o sensor de proximidade talvez precise detectar frutas diferentes a distâncias diferentes. Em vez de codificar a distância que aciona a classificação, você poderia configurar isso pela nuvem, por exemplo, usando um gêmeo do dispositivo
+* Remoção automatizada de frutas — em vez de um LED para alertar que uma fruta está verde, dispositivos automatizados a removeriam.
+
+✅ Pesquise: De que outras maneiras os dispositivos de produção seriam diferentes dos kits de desenvolvimento?
 
 ---
 
 ## 🚀 Desafio
 
-Nesta lição, você aprendeu alguns dos conceitos necessários para arquitetar um sistema IoT. Pense nos projetos anteriores. Como eles se encaixam na arquitetura de referência mostrada acima?
+Nesta lição, você aprendeu alguns dos conceitos necessários para saber como projetar a arquitetura de um sistema de IoT. Pense nos projetos anteriores. Como eles se encaixariam na arquitetura de referência mostrada acima?
 
-Escolha um dos projetos feitos até agora e pense no design de uma solução mais complexa, reunindo múltiplas capacidades além do que foi abordado nos projetos. Desenhe a arquitetura e pense em todos os dispositivos e serviços que você precisaria.
+Escolha um dos projetos feitos até agora e pense no projeto de uma solução mais complexa que reúna vários recursos além dos abordados nos projetos. Desenhe a arquitetura e pense em todos os dispositivos e serviços necessários.
 
-Por exemplo - um dispositivo de rastreamento de veículos que combina GPS com sensores para monitorar coisas como temperaturas em um caminhão refrigerado, os tempos de ligar e desligar o motor e a identidade do motorista. Quais são os dispositivos envolvidos, os serviços envolvidos, os dados sendo transmitidos e as considerações de segurança e privacidade?
+Por exemplo: um dispositivo de rastreamento de veículos que combina GPS com sensores para monitorar aspectos como as temperaturas em um caminhão refrigerado, os horários em que o motor é ligado e desligado e a identidade do motorista. Quais são os dispositivos envolvidos, os serviços envolvidos, os dados transmitidos e as considerações de segurança e privacidade?
 
 ## Questionário pós-aula
 
 [Questionário pós-aula](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
-## Revisão e Autoestudo
+## Revisão e estudo individual
 
-* Leia mais sobre arquitetura IoT na [documentação de arquitetura de referência do Azure IoT nos Microsoft docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Leia mais sobre device twins na [documentação sobre entender e usar device twins no IoT Hub nos Microsoft docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Leia sobre OPC-UA, um protocolo de comunicação máquina a máquina usado na automação industrial, na [página sobre OPC-UA na Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Leia mais sobre arquitetura de IoT na [documentação da arquitetura de referência do Azure IoT na documentação da Microsoft](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Leia mais sobre gêmeos de dispositivo na [documentação sobre como entender e usar gêmeos de dispositivo no IoT Hub, na documentação da Microsoft](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Leia sobre OPC-UA, um protocolo de comunicação entre máquinas usado na automação industrial, na [página da OPC-UA na Wikipédia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Tarefa
 
-[Construa um detector de qualidade de frutas](assignment.md)
+[Crie um detector de qualidade de frutas](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
-# Medir a umidade do solo - Hardware IoT Virtual
+# Medir a umidade do solo - Hardware virtual de IoT
 
 Nesta parte da lição, você adicionará um sensor capacitivo de umidade do solo ao seu dispositivo IoT virtual e lerá os valores dele.
 
-## Hardware Virtual
+## Hardware virtual
 
-O dispositivo IoT virtual usará um sensor capacitivo de umidade do solo simulado da Grove. Isso mantém este laboratório semelhante ao uso de um Raspberry Pi com um sensor físico capacitivo de umidade do solo da Grove.
+O dispositivo IoT virtual usará um sensor capacitivo de umidade do solo Grove simulado. Isso mantém este laboratório igual ao uso de um Raspberry Pi com um sensor capacitivo de umidade do solo Grove físico.
 
-Em um dispositivo IoT físico, o sensor de umidade do solo seria um sensor capacitivo que mede a umidade do solo detectando a capacitância do solo, uma propriedade que muda conforme a umidade do solo varia. À medida que a umidade do solo aumenta, a voltagem diminui.
+Em um dispositivo IoT físico, o sensor de umidade do solo seria capacitivo e mediria a umidade do solo detectando a capacitância do solo, uma propriedade que muda conforme a umidade do solo muda. À medida que a umidade do solo aumenta, a tensão diminui.
 
-Este é um sensor analógico, então utiliza um ADC simulado de 10 bits para reportar um valor de 1 a 1.023.
+Este é um sensor analógico, então usa um ADC de 10 bits simulado para informar um valor de 1 a 1.023.
 
 ### Adicionar o sensor de umidade do solo ao CounterFit
 
-Para usar um sensor virtual de umidade do solo, você precisa adicioná-lo ao aplicativo CounterFit.
+Para usar um sensor virtual de umidade do solo, você precisa adicioná-lo ao aplicativo CounterFit
 
 #### Tarefa - Adicionar o sensor de umidade do solo ao CounterFit
 
 Adicione o sensor de umidade do solo ao aplicativo CounterFit.
 
-1. Crie um novo aplicativo Python no seu computador em uma pasta chamada `soil-moisture-sensor` com um único arquivo chamado `app.py`, um ambiente virtual Python, e adicione os pacotes pip do CounterFit.
+1. Crie um novo aplicativo Python no computador, em uma pasta chamada `soil-moisture-sensor` com um único arquivo chamado `app.py` e um ambiente virtual Python, e adicione os pacotes pip do CounterFit.
 
-    > ⚠️ Você pode consultar [as instruções para criar e configurar um projeto Python no CounterFit na lição 1, se necessário](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Se necessário, consulte [as instruções para criar e configurar um projeto Python do CounterFit na lição 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Certifique-se de que o aplicativo web do CounterFit esteja em execução.
+1. Verifique se o aplicativo Web CounterFit está em execução
 
 1. Crie um sensor de umidade do solo:
 
-    1. Na caixa *Create sensor* no painel *Sensors*, abra o menu suspenso *Sensor type* e selecione *Soil Moisture*.
+    1. Na caixa *Criar sensor* no painel *Sensores* , abra a lista da caixa *Tipo de sensor* e selecione *Umidade do solo*.
 
-    1. Deixe a opção *Units* configurada como *NoUnits*.
+    1. Deixe *Unidades* definido como *Sem unidades*
 
-    1. Certifique-se de que o *Pin* esteja configurado como *0*.
+    1. Verifique se o *Pino* está definido como *0*
 
-    1. Selecione o botão **Add** para criar o sensor *Soil Moisture* no Pin 0.
+    1. Selecione o botão **Adicionar** para criar o sensor de *Umidade do solo* no Pino 0
 
     ![As configurações do sensor de umidade do solo](../../../../../translated_images/pt-BR/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
@@ -42,17 +42,17 @@ Adicione o sensor de umidade do solo ao aplicativo CounterFit.
 
 ## Programar o aplicativo do sensor de umidade do solo
 
-Agora o aplicativo do sensor de umidade do solo pode ser programado usando os sensores do CounterFit.
+Agora é possível programar o aplicativo do sensor de umidade do solo usando os sensores do CounterFit.
 
 ### Tarefa - Programar o aplicativo do sensor de umidade do solo
 
 Programe o aplicativo do sensor de umidade do solo.
 
-1. Certifique-se de que o aplicativo `soil-moisture-sensor` esteja aberto no VS Code.
+1. Verifique se o aplicativo `soil-moisture-sensor` está aberto no VS Code
 
-1. Abra o arquivo `app.py`.
+1. Abra o arquivo `app.py` arquivo
 
-1. Adicione o seguinte código ao início do `app.py` para conectar o aplicativo ao CounterFit:
+1. Adicione o seguinte código ao início de `app.py` para conectar o aplicativo ao CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
@@ -66,17 +66,17 @@ Programe o aplicativo do sensor de umidade do solo.
     from counterfit_shims_grove.adc import ADC
     ```
 
-    A instrução `import time` importa o módulo `time`, que será usado mais tarde nesta tarefa.
+    A instrução `import time` importa o módulo `time` que será usado mais adiante nesta tarefa.
 
-    A instrução `from counterfit_shims_grove.adc import ADC` importa a classe `ADC` para interagir com um conversor analógico-digital virtual que pode se conectar a um sensor do CounterFit.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Adicione o seguinte código abaixo para criar uma instância da classe `ADC`:
+1. Adicione o seguinte código abaixo para criar uma instância da classe `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Adicione um loop infinito que leia o ADC no pino 0 e escreva o resultado no console. Esse loop pode então aguardar 10 segundos entre as leituras.
+1. Adicione um loop infinito que faça a leitura deste ADC no pino 0 e escreva o resultado no console. O loop pode então aguardar 10 segundos entre as leituras.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Programe o aplicativo do sensor de umidade do solo.
         time.sleep(10)
     ```
 
-1. No aplicativo CounterFit, altere o valor do sensor de umidade do solo que será lido pelo aplicativo. Você pode fazer isso de duas maneiras:
+1. No aplicativo CounterFit, altere o valor do sensor de umidade do solo que será lido pelo aplicativo. Você pode fazer isso de uma destas duas maneiras:
 
-    * Insira um número na caixa *Value* do sensor de umidade do solo e selecione o botão **Set**. O número inserido será o valor retornado pelo sensor.
+    * Insira um número na caixa *Valor* do sensor de umidade do solo e selecione o botão **Definir** . O número inserido será o valor retornado pelo sensor.
 
-    * Marque a caixa *Random* e insira um valor *Min* e *Max*, depois selecione o botão **Set**. Toda vez que o sensor for lido, ele retornará um número aleatório entre *Min* e *Max*.
+    * Marque a caixa de seleção *Aleatório* e insira um valor de *Mín.* e *Máx.* , depois selecione o botão **Definir** . Sempre que o sensor fizer uma leitura, ele lerá um número aleatório entre *Mín.* e *Máx.*.
 
-1. Execute o aplicativo Python. Você verá as medições de umidade do solo sendo exibidas no console. Altere o *Value* ou as configurações de *Random* para observar a mudança nos valores.
+1. Execute o aplicativo Python. Você verá as medições de umidade do solo escritas no console. Altere as configurações de *Valor* ou *Aleatório* para ver o valor mudar.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Programe o aplicativo do sensor de umidade do solo.
     Soil Moisture: 388
     ```
 
-> 💁 Você pode encontrar este código na pasta [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Você pode encontrar este código na pasta [código/dispositivo-virtual](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 Seu programa do sensor de umidade do solo foi um sucesso!
+😀 O programa do sensor de umidade do solo funcionou!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

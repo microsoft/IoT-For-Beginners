@@ -1,51 +1,51 @@
 # Detetar proximidade - Wio Terminal
 
-Nesta parte da lição, irá adicionar um sensor de proximidade ao seu Wio Terminal e ler a distância a partir dele.
+Nesta parte da lição, vai adicionar um sensor de proximidade ao Wio Terminal e ler a distância medida.
 
 ## Hardware
 
-O Wio Terminal necessita de um sensor de proximidade.
+O Wio Terminal precisa de um sensor de proximidade.
 
-O sensor que irá utilizar é um [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Este sensor utiliza um módulo de medição a laser para detetar distâncias. Tem um alcance de 10mm a 2000mm (1cm - 2m) e reporta valores dentro desse intervalo com bastante precisão, sendo que distâncias acima de 1000mm são reportadas como 8109mm.
+O sensor que vai utilizar é um [sensor de distância Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Este sensor utiliza um módulo de medição a laser para detetar a distância. Tem um alcance de 10 mm a 2000 mm (1 cm - 2 m), e apresenta valores dentro desse intervalo com bastante precisão, indicando 8109 mm para distâncias superiores a 1000 mm.
 
-O medidor de distância a laser está na parte de trás do sensor, no lado oposto ao conector Grove.
+O telémetro a laser encontra-se na parte de trás do sensor, no lado oposto à tomada Grove.
 
-Este é um socket I2C.
+Este é um sensor I<sup>2</sup>C.
 
-### Ligar o sensor time of flight
+### Ligar o sensor Time of Flight
 
-O sensor Grove time of flight pode ser ligado ao Wio Terminal.
+O sensor Grove Time of Flight pode ser ligado ao Wio Terminal.
 
-#### Tarefa - ligar o sensor time of flight
+#### Tarefa - ligar o sensor Time of Flight
 
-Ligue o sensor time of flight.
+Ligue o sensor Time of Flight.
 
-![Um sensor Grove time of flight](../../../../../translated_images/pt-PT/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Um sensor Grove Time of Flight](../../../../../translated_images/pt-PT/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Insira uma extremidade de um cabo Grove no conector do sensor time of flight. O cabo só encaixa de uma forma.
+1. Insira uma extremidade de um cabo Grove na tomada do sensor Time of Flight. Só pode ser inserida numa orientação.
 
-1. Com o Wio Terminal desligado do computador ou de outra fonte de alimentação, ligue a outra extremidade do cabo Grove ao conector Grove do lado esquerdo do Wio Terminal, olhando para o ecrã. Este é o conector mais próximo do botão de energia. Este é um socket combinado digital e I2C.
+1. Com o Wio Terminal desligado do computador ou de outra fonte de alimentação, ligue a outra extremidade do cabo Grove à tomada Grove do lado esquerdo do Wio Terminal, olhando para o ecrã. Esta é a tomada mais próxima do botão de alimentação. Esta é uma tomada combinada digital e I<sup>2</sup>C.
 
-![O sensor Grove time of flight ligado ao conector do lado esquerdo](../../../../../translated_images/pt-PT/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![O sensor Grove Time of Flight ligado à tomada do lado esquerdo](../../../../../translated_images/pt-PT/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Agora pode ligar o Wio Terminal ao seu computador.
+1. Agora pode ligar o Wio Terminal ao computador.
 
-## Programar o sensor time of flight
+## Programar o sensor Time of Flight
 
-O Wio Terminal pode agora ser programado para utilizar o sensor time of flight ligado.
+Agora é possível programar o Wio Terminal para utilizar o sensor Time of Flight ligado.
 
-### Tarefa - programar o sensor time of flight
+### Tarefa - programar o sensor Time of Flight
 
-1. Crie um novo projeto Wio Terminal utilizando o PlatformIO. Chame este projeto `distance-sensor`. Adicione código na função `setup` para configurar a porta serial.
+1. Crie um projeto Wio Terminal novo com o PlatformIO. Dê ao projeto o nome `distance-sensor`. Adicione código na função `setup` para configurar a porta série.
 
-1. Adicione uma dependência de biblioteca para a biblioteca Seeed Grove time of flight distance sensor no ficheiro `platformio.ini` do projeto:
+1. Adicione uma dependência da biblioteca do sensor de distância Seeed Grove Time of Flight ao ficheiro `platformio.ini` :
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. No ficheiro `main.cpp`, adicione o seguinte abaixo das diretivas de inclusão existentes para declarar uma instância da classe `Seeed_vl53l0x` para interagir com o sensor time of flight:
+1. Em `main.cpp`, adicione o seguinte abaixo das diretivas include existentes para declarar uma instância da `Seeed_vl53l0x` classe para interagir com o sensor Time of Flight:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ O Wio Terminal pode agora ser programado para utilizar o sensor time of flight l
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Adicione o seguinte ao final da função `setup` para inicializar o sensor:
+1. Adicione o seguinte no fim da função `setup` para inicializar o sensor:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. Na função `loop`, leia um valor do sensor:
+1. Na função `loop` , leia um valor do sensor:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ O Wio Terminal pode agora ser programado para utilizar o sensor time of flight l
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Este código inicializa uma estrutura de dados para ler os dados, depois passa-a para o método `PerformSingleRangingMeasurement`, onde será preenchida com a medição da distância.
+    Este código inicializa uma estrutura de dados para receber os dados e, em seguida, passa-a para o `PerformSingleRangingMeasurement` método, onde será preenchida com a medição da distância.
 
-1. Abaixo disso, escreva a medição da distância e depois adicione um atraso de 1 segundo:
+1. Abaixo, escreva a medição da distância e, em seguida, aguarde 1 segundo:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ O Wio Terminal pode agora ser programado para utilizar o sensor time of flight l
     delay(1000);
     ```
 
-1. Compile, carregue e execute este código. Poderá ver as medições de distância no monitor serial. Posicione objetos perto do sensor e verá a medição da distância:
+1. Compile, carregue e execute este código. Poderá ver as medições de distância no monitor série. Coloque objetos perto do sensor para ver a medição da distância:
 
     ```output
     Distance = 29 mm
@@ -90,13 +90,17 @@ O Wio Terminal pode agora ser programado para utilizar o sensor time of flight l
     Distance = 151 mm
     ```
 
-    O medidor de distância está na parte de trás do sensor, por isso certifique-se de usar o lado correto ao medir a distância.
+    O telémetro encontra-se na parte de trás do sensor, por isso, certifique-se de que utiliza o lado correto ao medir a distância.
 
-    ![O medidor de distância na parte de trás do sensor time of flight apontado para uma banana](../../../../../translated_images/pt-PT/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/pt-PT/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Pode encontrar este código na pasta [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Pode encontrar este código na pasta [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) .
 
-😀 O seu programa para o sensor de proximidade foi um sucesso!
+😀 O programa do sensor de proximidade foi executado com sucesso!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

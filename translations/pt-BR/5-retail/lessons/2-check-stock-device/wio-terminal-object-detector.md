@@ -1,46 +1,46 @@
 # Chame seu detector de objetos a partir do seu dispositivo IoT - Wio Terminal
 
-Depois que seu detector de objetos for publicado, ele poderá ser usado a partir do seu dispositivo IoT.
+Depois que o detector de objetos for publicado, ele poderá ser usado no seu dispositivo IoT.
 
 ## Copie o projeto do classificador de imagens
 
-A maior parte do seu detector de estoque é semelhante ao classificador de imagens que você criou em uma lição anterior.
+A maior parte do detector de estoque é igual ao classificador de imagens que você criou em uma lição anterior.
 
-### Tarefa - copie o projeto do classificador de imagens
+### Tarefa - copiar o projeto do classificador de imagens
 
-1. Conecte sua ArduCam ao Wio Terminal, seguindo os passos da [lição 2 do projeto de fabricação](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Conecte sua ArduCam ao Wio Terminal, seguindo as etapas da [lição 2 do projeto de manufatura](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Você também pode querer fixar a câmera em uma posição única, por exemplo, pendurando o cabo sobre uma caixa ou lata, ou fixando a câmera em uma caixa com fita dupla face.
+    Talvez você também queira fixar a câmera em uma única posição, por exemplo, pendurando o cabo sobre uma caixa ou lata, ou fixando a câmera a uma caixa com fita dupla face.
 
-1. Crie um novo projeto para o Wio Terminal usando o PlatformIO. Chame este projeto de `stock-counter`.
+1. Crie um novo projeto do Wio Terminal usando o PlatformIO. Dê a este projeto o nome `stock-counter`.
 
-1. Replique os passos da [lição 2 do projeto de fabricação](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) para capturar imagens da câmera.
+1. Repita as etapas da [lição 2 do projeto de manufatura](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) para capturar imagens da câmera.
 
-1. Replique os passos da [lição 2 do projeto de fabricação](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) para chamar o classificador de imagens. A maior parte deste código será reutilizada para detectar objetos.
+1. Repita as etapas da [lição 2 do projeto de manufatura](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) para chamar o classificador de imagens. A maior parte desse código será reutilizada para detectar objetos.
 
-## Alterar o código de um classificador para um detector de imagens
+## Altere o código de um classificador para um detector de imagens
 
-O código que você usou para classificar imagens é muito semelhante ao código para detectar objetos. A principal diferença é a URL que é chamada, obtida do Custom Vision, e os resultados da chamada.
+O código usado para classificar imagens é muito semelhante ao código para detectar objetos. A principal diferença está na URL chamada, obtida no Custom Vision, e nos resultados dessa chamada.
 
 ### Tarefa - alterar o código de um classificador para um detector de imagens
 
-1. Adicione a seguinte diretiva de inclusão no topo do arquivo `main.cpp`:
+1. Adicione a seguinte diretiva include ao início do `main.cpp` arquivo:
 
     ```cpp
     #include <vector>
     ```
 
-1. Renomeie a função `classifyImage` para `detectStock`, tanto o nome da função quanto a chamada na função `buttonPressed`.
+1. Renomeie a `classifyImage` função para `detectStock`, tanto o nome da função quanto a chamada na `buttonPressed` função.
 
-1. Acima da função `detectStock`, declare um limite para filtrar quaisquer detecções com baixa probabilidade:
+1. Acima da `detectStock` função, declare um limite para filtrar as detecções com baixa probabilidade:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Diferentemente de um classificador de imagens que retorna apenas um resultado por tag, o detector de objetos retornará múltiplos resultados, então qualquer um com baixa probabilidade precisa ser filtrado.
+    Ao contrário de um classificador de imagens, que retorna apenas um resultado por tag, o detector de objetos retorna vários resultados; portanto, é necessário filtrar os que têm baixa probabilidade.
 
-1. Acima da função `detectStock`, declare uma função para processar as previsões:
+1. Acima da `detectStock` função, declare uma função para processar as previsões:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ O código que você usou para classificar imagens é muito semelhante ao código
     }
     ```
 
-    Esta função recebe uma lista de previsões e as imprime no monitor serial.
+    Ela recebe uma lista de previsões e as imprime no monitor serial.
 
-1. Na função `detectStock`, substitua o conteúdo do `for` loop que percorre as previsões pelo seguinte:
+1. Na `detectStock` função, substitua o conteúdo do `for` loop que percorre as previsões pelo seguinte:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ O código que você usou para classificar imagens é muito semelhante ao código
     processPredictions(passed_predictions);
     ```
 
-    Este loop percorre as previsões, comparando a probabilidade com o limite. Todas as previsões que têm uma probabilidade maior que o limite são adicionadas a uma `list` e passadas para a função `processPredictions`.
+    Esse código percorre as previsões, comparando a probabilidade com o limite. Todas as previsões com probabilidade acima do limite são adicionadas a um `list` e passadas para a `processPredictions` função.
 
-1. Faça o upload e execute seu código. Aponte a câmera para objetos em uma prateleira e pressione o botão C. Você verá a saída no monitor serial:
+1. Carregue e execute seu código. Aponte a câmera para objetos em uma prateleira e pressione o botão C. Você verá a saída no monitor serial:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ O código que você usou para classificar imagens é muito semelhante ao código
     tomato paste:   35.16%
     ```
 
-    > 💁 Pode ser necessário ajustar o `threshold` para um valor apropriado para suas imagens.
+    > 💁 Talvez seja necessário ajustar o `threshold` para um valor adequado às suas imagens.
 
-    Você poderá ver a imagem que foi capturada e esses valores na aba **Predictions** no Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 latas de extrato de tomate em uma prateleira com previsões para as 4 detecções de 35.8%, 33.5%, 25.7% e 16.6%](../../../../../translated_images/pt-BR/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/pt-BR/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Você pode encontrar este código na pasta [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Você pode encontrar esse código na pasta [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) .
 
-😀 Seu programa de contador de estoque foi um sucesso!
+😀 Seu programa de contagem de estoque foi um sucesso!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

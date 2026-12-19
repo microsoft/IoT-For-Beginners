@@ -2,15 +2,19 @@
 
 ## Instruções
 
-O seu dispositivo classificou imagens e possui os valores das previsões. O dispositivo pode usar essas informações para realizar alguma ação - pode enviá-las para o IoT Hub para processamento por outros sistemas, ou pode controlar um atuador, como acender um LED quando a fruta estiver verde.
+O seu dispositivo classificou imagens e dispõe dos valores das previsões. O seu dispositivo pode utilizar estas informações para fazer algo: pode enviá-las para o IoT Hub para serem processadas por outros sistemas ou controlar um atuador, como um LED que se acende quando a fruta ainda não está madura.
 
-Adicione código ao seu dispositivo para responder de uma forma à sua escolha - seja enviando dados para um IoT Hub, controlando um atuador, ou combinando as duas opções e enviando dados para um IoT Hub com algum código sem servidor que determine se a fruta está madura ou não e envie de volta um comando para controlar um atuador.
+Adicione código ao seu dispositivo para responder da forma que preferir: enviar dados para um IoT Hub, controlar um atuador ou combinar ambas as opções e enviar dados para um IoT Hub com algum código sem servidor que determine se a fruta está madura e envie um comando para controlar um atuador.
 
-## Critérios de Avaliação
+## Rubrica
 
-| Critério | Exemplar | Adequado | Precisa de Melhorias |
-| -------- | --------- | -------- | -------------------- |
-| Responder às previsões | Foi capaz de implementar uma resposta às previsões que funciona consistentemente com previsões do mesmo valor. | Foi capaz de implementar uma resposta que não depende das previsões, como apenas enviar dados brutos para um IoT Hub. | Não foi capaz de programar o dispositivo para responder às previsões. |
+| Critérios | Exemplar | Adequado | Necessita de melhorias |
+| -------- | --------- | -------- | ----------------- |
+| Responder às previsões | Conseguiu implementar uma resposta às previsões que funciona de forma consistente para previsões com o mesmo valor. | Conseguiu implementar uma resposta que não depende das previsões, como simplesmente enviar dados em bruto para um IoT Hub. | Não conseguiu programar o dispositivo para responder às previsões. |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

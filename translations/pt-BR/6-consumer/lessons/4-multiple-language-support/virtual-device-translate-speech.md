@@ -1,16 +1,16 @@
-# Traduzir fala - Dispositivo IoT Virtual
+# Traduzir fala - Dispositivo IoT virtual
 
-Nesta parte da lição, você escreverá código para traduzir fala ao convertê-la em texto usando o serviço de fala, e depois traduzir o texto usando o serviço Translator antes de gerar uma resposta falada.
+Nesta parte da lição, você escreverá código para traduzir a fala ao convertê-la em texto usando o serviço de fala e, em seguida, traduzirá o texto usando o serviço Translator antes de gerar uma resposta falada.
 
-## Usar o serviço de fala para traduzir fala
+## Usar o serviço de fala para traduzir a fala
 
-O serviço de fala pode pegar uma fala e não apenas convertê-la em texto no mesmo idioma, mas também traduzir a saída para outros idiomas.
+O serviço de fala pode receber fala e não apenas convertê-la em texto no mesmo idioma, mas também traduzir o resultado para outros idiomas.
 
-### Tarefa - usar o serviço de fala para traduzir fala
+### Tarefa - usar o serviço de fala para traduzir a fala
 
-1. Abra o projeto `smart-timer` no VS Code e certifique-se de que o ambiente virtual está carregado no terminal.
+1. Abra o `smart-timer` projeto no VS Code e verifique se o ambiente virtual está carregado no terminal.
 
-1. Adicione as seguintes declarações de importação abaixo das importações existentes:
+1. Adicione as seguintes instruções de importação abaixo das importações existentes:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ O serviço de fala pode pegar uma fala e não apenas convertê-la em texto no me
     import requests
     ```
 
-    Isso importa classes usadas para traduzir fala e uma biblioteca `requests` que será usada para fazer uma chamada ao serviço Translator mais adiante nesta lição.
+    Isso importa as classes usadas para traduzir fala e uma `requests` biblioteca que será usada para fazer uma chamada ao serviço Translator mais adiante nesta lição.
 
-1. Seu cronômetro inteligente terá 2 idiomas configurados - o idioma do servidor que foi usado para treinar o LUIS (o mesmo idioma também é usado para construir as mensagens faladas para o usuário) e o idioma falado pelo usuário. Atualize a variável `language` para ser o idioma que será falado pelo usuário e adicione uma nova variável chamada `server_language` para o idioma usado para treinar o LUIS:
+1. Seu temporizador inteligente terá 2 idiomas definidos: o idioma do servidor usado para treinar o LUIS (o mesmo idioma também é usado para criar as mensagens faladas ao usuário), e o idioma falado pelo usuário. Atualize a `language` variável para que seja o idioma falado pelo usuário e adicione uma nova variável chamada `server_language` para o idioma usado para treinar o LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Substitua `<user language>` pelo nome do local do idioma que você falará, por exemplo, `fr-FR` para francês ou `zn-HK` para cantonês.
+    Substitua `<user language>` pelo nome de localidade do idioma em que você falará, por exemplo `fr-FR` para francês ou `zn-HK` para cantonês.
 
-    Substitua `<server language>` pelo nome do local do idioma usado para treinar o LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Você pode encontrar uma lista dos idiomas suportados e seus nomes de local na [documentação de suporte a idiomas e vozes nos documentos da Microsoft](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Se você não fala vários idiomas, pode usar um serviço como [Bing Translate](https://www.bing.com/translator) ou [Google Translate](https://translate.google.com) para traduzir do seu idioma preferido para um idioma de sua escolha. Esses serviços podem então reproduzir o áudio do texto traduzido. Esteja ciente de que o reconhecedor de fala ignorará algumas saídas de áudio do seu dispositivo, então você pode precisar usar um dispositivo adicional para reproduzir o texto traduzido.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Por exemplo, se você treinar o LUIS em inglês, mas quiser usar francês como idioma do usuário, pode traduzir frases como "set a 2 minute and 27 second timer" de inglês para francês usando o Bing Translate, e depois usar o botão **Ouvir tradução** para falar a tradução no seu microfone.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![O botão ouvir tradução no Bing Translate](../../../../../translated_images/pt-BR/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/pt-BR/bing-translate.348aa796d6efe2a9.webp)
 
-1. Substitua as declarações `recognizer_config` e `recognizer` pelo seguinte:
+1. Substitua as declarações de `recognizer_config` e `recognizer` pelo seguinte:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ O serviço de fala pode pegar uma fala e não apenas convertê-la em texto no me
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Isso cria uma configuração de tradução para reconhecer fala no idioma do usuário e criar traduções no idioma do usuário e no idioma do servidor. Em seguida, usa essa configuração para criar um reconhecedor de tradução - um reconhecedor de fala que pode traduzir a saída do reconhecimento de fala para vários idiomas.
+    Isso cria uma configuração de tradução para reconhecer a fala no idioma do usuário e criar traduções nos idiomas do usuário e do servidor. Em seguida, usa essa configuração para criar um reconhecedor de tradução — um reconhecedor de fala que pode traduzir o resultado do reconhecimento de fala para vários idiomas.
 
-    > 💁 O idioma original precisa ser especificado em `target_languages`, caso contrário, você não obterá nenhuma tradução.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Atualize a função `recognized`, substituindo todo o conteúdo da função pelo seguinte:
+1. Atualize a `recognized` função, substituindo todo o conteúdo dela pelo seguinte:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ O serviço de fala pode pegar uma fala e não apenas convertê-la em texto no me
             device_client.send_message(message)
     ```
 
-    Este código verifica se o evento reconhecido foi acionado porque a fala foi traduzida (este evento pode ser acionado em outros momentos, como quando a fala é reconhecida, mas não traduzida). Se a fala foi traduzida, encontra a tradução no dicionário `args.result.translations` que corresponde ao idioma do servidor.
+    Este código verifica se o evento de reconhecimento foi acionado porque a fala foi traduzida (esse evento pode ser acionado em outros momentos, como quando a fala é reconhecida, mas não traduzida). Se a fala tiver sido traduzida, ele encontrará a tradução no dicionário de `args.result.translations` que corresponde ao idioma do servidor.
 
-    O dicionário `args.result.translations` é indexado pela parte do idioma da configuração de local, não pela configuração completa. Por exemplo, se você solicitar uma tradução para `fr-FR` para francês, o dicionário conterá uma entrada para `fr`, não para `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    O texto traduzido é então enviado para o IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Execute este código para testar as traduções. Certifique-se de que seu aplicativo de função está em execução e solicite um cronômetro no idioma do usuário, seja falando nesse idioma você mesmo ou usando um aplicativo de tradução.
+1. Execute este código para testar as traduções. Verifique se o aplicativo de funções está em execução e solicite um temporizador no idioma do usuário, falando você mesmo nesse idioma ou usando um aplicativo de tradução.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -84,11 +84,11 @@ O serviço de fala pode pegar uma fala e não apenas convertê-la em texto no me
 
 ## Traduzir texto usando o serviço Translator
 
-O serviço de fala não suporta a tradução de texto de volta para fala, em vez disso, você pode usar o serviço Translator para traduzir o texto. Este serviço possui uma API REST que você pode usar para traduzir o texto.
+O serviço de fala não oferece suporte à tradução de texto de volta para fala. Em vez disso, você pode usar o serviço Translator para traduzir o texto. Esse serviço tem uma API REST que você pode usar para traduzir o texto.
 
 ### Tarefa - usar o recurso Translator para traduzir texto
 
-1. Adicione a chave da API do Translator abaixo da `speech_api_key`:
+1. Adicione a chave da API do Translator abaixo de `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
@@ -96,13 +96,13 @@ O serviço de fala não suporta a tradução de texto de volta para fala, em vez
 
     Substitua `<key>` pela chave da API do recurso do serviço Translator.
 
-1. Acima da função `say`, defina uma função `translate_text` que traduzirá texto do idioma do servidor para o idioma do usuário:
+1. Acima da `say` função, defina uma `translate_text` função que traduzirá o texto do idioma do servidor para o idioma do usuário:
 
     ```python
     def translate_text(text):
     ```
 
-1. Dentro dessa função, defina a URL e os cabeçalhos para a chamada da API REST:
+1. Dentro desta função, defina a URL e os cabeçalhos da chamada à API REST:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ O serviço de fala não suporta a tradução de texto de volta para fala, em vez
     }
     ```
 
-    A URL para esta API não é específica de localização, em vez disso, a localização é passada como um cabeçalho. A chave da API é usada diretamente, então, ao contrário do serviço de fala, não há necessidade de obter um token de acesso da API emissora de tokens.
+    A URL desta API não é específica de uma região; em vez disso, a região é passada em um cabeçalho. A chave da API é usada diretamente, portanto, ao contrário do serviço de fala, não é necessário obter um token de acesso da API emissora de tokens.
 
-1. Abaixo disso, defina os parâmetros e o corpo para a chamada:
+1. Abaixo disso, defina os parâmetros e o corpo da chamada:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ O serviço de fala não suporta a tradução de texto de volta para fala, em vez
     }]
     ```
 
-    Os `params` definem os parâmetros a serem passados para a chamada da API, especificando os idiomas de origem e destino. Esta chamada traduzirá texto no idioma `from` para o idioma `to`.
+    O `params` define os parâmetros a serem passados para a chamada à API, especificando os idiomas de origem e destino. Essa chamada traduzirá o texto no idioma `from` para o idioma `to` .
 
-    O `body` contém o texto a ser traduzido. Este é um array, pois vários blocos de texto podem ser traduzidos na mesma chamada.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Faça a chamada para a API REST e obtenha a resposta:
+1. Faça a chamada à API REST e obtenha a resposta:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    A resposta que retorna é um array JSON, com um item que contém as traduções. Este item possui um array para traduções de todos os itens passados no corpo.
+    A resposta recebida é um array JSON com um item que contém as traduções. Esse item tem um array com as traduções de todos os itens passados no corpo da solicitação.
 
     ```json
     [
@@ -154,13 +154,13 @@ O serviço de fala não suporta a tradução de texto de volta para fala, em vez
     ]
     ```
 
-1. Retorne a propriedade `text` da primeira tradução do primeiro item no array:
+1. Retorne a propriedade `test` da primeira tradução do primeiro item no array:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Atualize a função `say` para traduzir o texto a ser dito antes que o SSML seja gerado:
+1. Atualize a `say` função para traduzir o texto a ser falado antes que o SSML seja gerado:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ O serviço de fala não suporta a tradução de texto de volta para fala, em vez
     print('Translated:', text)
     ```
 
-    Este código também imprime as versões original e traduzida do texto no console.
+    Este código também imprime no console as versões original e traduzida do texto.
 
-1. Execute seu código. Certifique-se de que seu aplicativo de função está em execução e solicite um cronômetro no idioma do usuário, seja falando nesse idioma você mesmo ou usando um aplicativo de tradução.
+1. Execute seu código. Verifique se o aplicativo de funções está em execução e solicite um temporizador no idioma do usuário, falando você mesmo nesse idioma ou usando um aplicativo de tradução.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ O serviço de fala não suporta a tradução de texto de volta para fala, em vez
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Devido às diferentes formas de dizer algo em diferentes idiomas, você pode obter traduções que são ligeiramente diferentes dos exemplos que você forneceu ao LUIS. Se for o caso, adicione mais exemplos ao LUIS, re-treine e publique novamente o modelo.
+    > 💁 Devido às diferentes maneiras de dizer algo em diferentes idiomas, talvez você obtenha traduções um pouco diferentes dos exemplos fornecidos ao LUIS. Se isso acontecer, adicione mais exemplos ao LUIS, treine novamente e publique o modelo outra vez.
 
-> 💁 Você pode encontrar este código na pasta [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 Você pode encontrar este código em [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) pasta.
 
-😀 Seu programa de cronômetro multilíngue foi um sucesso!
+😀 Seu programa de temporizador multilíngue foi um sucesso!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

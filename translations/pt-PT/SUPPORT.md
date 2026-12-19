@@ -1,14 +1,18 @@
 # Suporte
 
-## Como reportar problemas e obter ajuda  
+## Como comunicar problemas e obter ajuda  
 
-Este projeto utiliza o GitHub Issues para acompanhar erros e pedidos de funcionalidades. Antes de criar novos problemas, procure pelos problemas existentes para evitar duplicações. Para novos problemas, reporte o seu erro ou pedido de funcionalidade como um novo Issue.
+Este projeto utiliza o GitHub Issues para acompanhar erros e pedidos de novas funcionalidades. Pesquise os problemas existentes antes de comunicar um novo, para evitar duplicados. Para comunicar um novo problema, registe o erro ou pedido de funcionalidade como um novo problema.
 
-Para obter ajuda e esclarecer dúvidas sobre o uso deste projeto, entre em contacto connosco criando um Issue neste repositório.
+Para obter ajuda e esclarecer dúvidas sobre a utilização deste projeto, contacte-nos criando um problema neste repositório.
 
-## Política de Suporte da Microsoft  
+## Política de suporte da Microsoft  
 
-O suporte para este **PROJETO ou PRODUTO** está limitado aos recursos listados acima.
+O suporte para este **PROJETO ou PRODUTO** está limitado aos recursos indicados acima.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

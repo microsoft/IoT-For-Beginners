@@ -1,18 +1,18 @@
-# Contar stock a partir do seu dispositivo IoT - Wio Terminal
+# Contar o stock a partir do seu dispositivo IoT - Wio Terminal
 
-Uma combinação das previsões e das suas caixas delimitadoras pode ser usada para contar o stock numa imagem.
+Uma combinação das previsões e das respetivas caixas delimitadoras pode ser usada para contar o stock numa imagem.
 
-## Contar stock
+## Contar o stock
 
 ![4 latas de polpa de tomate com caixas delimitadoras à volta de cada lata](../../../../../translated_images/pt-PT/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se essa sobreposição fosse muito maior, as caixas delimitadoras poderiam indicar o mesmo objeto. Para contar os objetos corretamente, é necessário ignorar caixas com uma sobreposição significativa.
+Na imagem acima, as caixas delimitadoras sobrepõem-se ligeiramente. Se essa sobreposição fosse muito maior, as caixas delimitadoras poderiam indicar o mesmo objeto. Para contar os objetos corretamente, é necessário ignorar as caixas com uma sobreposição significativa.
 
-### Tarefa - contar stock ignorando sobreposição
+### Tarefa - contar o stock ignorando as sobreposições
 
-1. Abra o seu projeto `stock-counter` caso ainda não esteja aberto.
+1. Abra o seu `stock-counter` projeto, caso ainda não esteja aberto.
 
-1. Acima da função `processPredictions`, adicione o seguinte código:
+1. Acima da `processPredictions` função, adicione o seguinte código:
 
     ```cpp
     const float overlap_threshold = 0.20f;
@@ -20,7 +20,7 @@ Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se ess
 
     Isto define a percentagem de sobreposição permitida antes de as caixas delimitadoras serem consideradas como o mesmo objeto. 0.20 define uma sobreposição de 20%.
 
-1. Abaixo disso, e acima da função `processPredictions`, adicione o seguinte código para calcular a sobreposição entre dois retângulos:
+1. Abaixo disto e acima da `processPredictions` função, adicione o seguinte código para calcular a sobreposição entre dois retângulos:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se ess
     }
     ```
 
-    Este código define uma estrutura `Point` para armazenar pontos na imagem e uma estrutura `Rect` para definir um retângulo usando uma coordenada superior esquerda e inferior direita. Em seguida, define uma função `area` que calcula a área de um retângulo a partir de uma coordenada superior esquerda e inferior direita.
+    Este código define uma `Point` struct para armazenar pontos na imagem e uma `Rect` struct para definir um retângulo através das coordenadas do canto superior esquerdo e do canto inferior direito. Em seguida, define uma `area` função que calcula a área de um retângulo a partir das coordenadas do canto superior esquerdo e do canto inferior direito.
 
-    Depois, define uma função `overlappingArea` que calcula a área de sobreposição de dois retângulos. Se não houver sobreposição, retorna 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Abaixo da função `overlappingArea`, declare uma função para converter uma caixa delimitadora num `Rect`:
+1. Abaixo da `overlappingArea` função, declare uma função para converter uma caixa delimitadora numa `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se ess
     }
     ```
 
-    Esta função recebe uma previsão do detetor de objetos, extrai a caixa delimitadora e usa os valores da caixa delimitadora para definir um retângulo. O lado direito é calculado a partir do lado esquerdo mais a largura. A parte inferior é calculada como o topo mais a altura.
+    Isto recebe uma previsão do detetor de objetos, extrai a caixa delimitadora e utiliza os respetivos valores para definir um retângulo. O lado direito é calculado somando a largura ao lado esquerdo. A parte inferior é calculada somando a altura ao topo.
 
-1. As previsões precisam de ser comparadas entre si, e se duas previsões tiverem uma sobreposição maior que o limite, uma delas precisa de ser eliminada. O limite de sobreposição é uma percentagem, por isso precisa de ser multiplicado pelo tamanho da menor caixa delimitadora para verificar se a sobreposição excede a percentagem dada da caixa delimitadora, e não a percentagem dada da imagem inteira. Comece por eliminar o conteúdo da função `processPredictions`.
+1. É necessário comparar as previsões entre si e, se duas previsões tiverem uma sobreposição superior ao limite, uma delas tem de ser eliminada. O limite de sobreposição é uma percentagem, por isso tem de ser multiplicado pela área da caixa delimitadora mais pequena, para verificar se a sobreposição excede a percentagem indicada da caixa delimitadora e não a percentagem indicada da imagem inteira. Comece por eliminar o conteúdo da `processPredictions` função.
 
-1. Adicione o seguinte à função `processPredictions` vazia:
+1. Adicione o seguinte à `processPredictions` função vazia:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se ess
     }
     ```
 
-    Este código declara um vetor para armazenar as previsões que não têm sobreposição. Em seguida, percorre todas as previsões, criando um `Rect` a partir da caixa delimitadora.
+    Este código declara um vetor para armazenar as previsões que não se sobrepõem. Em seguida, percorre todas as previsões, criando uma `Rect` a partir da caixa delimitadora.
 
-    Depois, este código percorre as previsões restantes, começando pela que vem após a previsão atual. Isto impede que as previsões sejam comparadas mais de uma vez - uma vez que 1 e 2 foram comparadas, não há necessidade de comparar 2 com 1, apenas com 3, 4, etc.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Para cada par de previsões, a área de sobreposição é calculada. Isto é então comparado à área da menor caixa delimitadora - se a sobreposição exceder a percentagem limite da menor caixa delimitadora, a previsão é marcada como não aprovada. Se, após comparar todas as sobreposições, a previsão passar nos testes, ela é adicionada à coleção `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Esta é uma forma muito simplista de remover sobreposições, apenas removendo a primeira numa dupla de sobreposição. Para código de produção, seria necessário adicionar mais lógica aqui, como considerar as sobreposições entre múltiplos objetos ou se uma caixa delimitadora está contida dentro de outra.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Depois disso, adicione o seguinte código para enviar os detalhes das previsões aprovadas ao monitor serial:
+1. Depois disto, adicione o seguinte código para enviar os detalhes das previsões aprovadas para o monitor série:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se ess
     }
     ```
 
-    Este código percorre as previsões aprovadas e imprime os seus detalhes no monitor serial.
+    Este código percorre as previsões aprovadas e apresenta os respetivos detalhes no monitor série.
 
-1. Abaixo disso, adicione código para imprimir o número de itens contados no monitor serial:
+1. Abaixo disto, adicione código para apresentar o número de itens contados no monitor série:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se ess
     Serial.println(" stock items.");
     ```
 
-    Isto poderia então ser enviado para um serviço IoT para alertar caso os níveis de stock estejam baixos.
+    Este resultado poderia depois ser enviado para um serviço IoT para alertar caso os níveis de stock fossem baixos.
 
-1. Faça o upload e execute o seu código. Aponte a câmara para objetos numa prateleira e pressione o botão C. Experimente ajustar o valor de `overlap_threshold` para ver previsões a serem ignoradas.
+1. Carregue e execute o código. Aponte a câmara para objetos numa prateleira e prima o botão C. Experimente ajustar o valor de `overlap_threshold` para ver as previsões a serem ignoradas.
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@ Na imagem acima, as caixas delimitadoras têm uma pequena sobreposição. Se ess
     Counted 4 stock items.
     ```
 
-> 💁 Pode encontrar este código na pasta [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Pode encontrar este código na pasta [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 O seu programa de contador de stock foi um sucesso!
+😀 O programa de contagem de stock foi um sucesso!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

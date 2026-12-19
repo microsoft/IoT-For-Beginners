@@ -1,33 +1,33 @@
-# ਭਾਸ਼ਾ ਅਨੁਵਾਦ - Wio Terminal
+# ਬੋਲੀ ਦਾ ਅਨੁਵਾਦ ਕਰੋ - Wio Terminal
 
-ਇਸ ਪਾਠ ਦੇ ਇਸ ਹਿੱਸੇ ਵਿੱਚ, ਤੁਸੀਂ ਅਨੁਵਾਦਕ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਕੋਡ ਲਿਖੋਗੇ।
+ਇਸ ਪਾਠ ਦੇ ਇਸ ਭਾਗ ਵਿੱਚ, ਤੁਸੀਂ ਅਨੁਵਾਦ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਕੋਡ ਲਿਖੋਗੇ।
 
-## ਅਨੁਵਾਦਕ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੈਕਸਟ ਨੂੰ ਭਾਸ਼ਣ ਵਿੱਚ ਬਦਲੋ
+## ਅਨੁਵਾਦ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੈਕਸਟ ਨੂੰ ਬੋਲੀ ਵਿੱਚ ਬਦਲੋ
 
-Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀ, ਇਸ ਲਈ ਤੁਸੀਂ Speech to Text ਸੇਵਾ ਦੁਆਰਾ ਜਨਰੇਟ ਕੀਤੇ ਟੈਕਸਟ ਅਤੇ ਬੋਲੇ ਗਏ ਜਵਾਬ ਦੇ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ Translator ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ। ਇਸ ਸੇਵਾ ਵਿੱਚ REST API ਹੈ ਜਿਸਦੀ ਵਰਤੋਂ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਪਰ ਇਸਨੂੰ ਆਸਾਨ ਬਣਾਉਣ ਲਈ ਇਹ functions app ਵਿੱਚ ਇੱਕ ਹੋਰ HTTP trigger ਵਿੱਚ ਲਪੇਟਿਆ ਜਾਵੇਗਾ।
+ਬੋਲੀ ਸੇਵਾ REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀ। ਇਸ ਦੀ ਬਜਾਏ, ਤੁਸੀਂ ਬੋਲੀ ਤੋਂ ਟੈਕਸਟ ਸੇਵਾ ਦੁਆਰਾ ਤਿਆਰ ਕੀਤੇ ਟੈਕਸਟ ਅਤੇ ਬੋਲੇ ਗਏ ਜਵਾਬ ਦੇ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ Translator ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ। ਇਸ ਸੇਵਾ ਵਿੱਚ ਇੱਕ REST API ਹੈ ਜਿਸ ਦੀ ਵਰਤੋਂ ਤੁਸੀਂ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਕਰ ਸਕਦੇ ਹੋ, ਪਰ ਇਸਨੂੰ ਵਰਤਣਾ ਆਸਾਨ ਬਣਾਉਣ ਲਈ ਤੁਹਾਡੇ ਫੰਕਸ਼ਨ ਐਪ ਵਿੱਚ ਇੱਕ ਹੋਰ HTTP ਟ੍ਰਿਗਰ ਦੇ ਅੰਦਰ ਰੱਖਿਆ ਜਾਵੇਗਾ।
 
-### ਕੰਮ - ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਇੱਕ serverless function ਬਣਾਓ
+### ਕੰਮ - ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਸਰਵਰਲੈੱਸ ਫੰਕਸ਼ਨ ਬਣਾਓ
 
-1. ਆਪਣੇ `smart-timer-trigger` ਪ੍ਰੋਜੈਕਟ ਨੂੰ VS Code ਵਿੱਚ ਖੋਲ੍ਹੋ ਅਤੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਟਰਮੀਨਲ ਵਿੱਚ virtual environment ਐਕਟੀਵੇਟ ਹੈ। ਜੇ ਨਹੀਂ, ਟਰਮੀਨਲ ਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਮੁੜ ਬਣਾਓ।
+1. ਆਪਣਾ `smart-timer-trigger` VS Code ਵਿੱਚ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ ਅਤੇ ਟਰਮੀਨਲ ਖੋਲ੍ਹੋ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਵਰਚੁਅਲ ਇਨਵਾਇਰਨਮੈਂਟ ਸਰਗਰਮ ਹੈ। ਜੇ ਨਹੀਂ, ਤਾਂ ਟਰਮੀਨਲ ਬੰਦ ਕਰਕੇ ਮੁੜ ਬਣਾਓ।
 
-1. `local.settings.json` ਫਾਈਲ ਖੋਲ੍ਹੋ ਅਤੇ translator API key ਅਤੇ location ਲਈ settings ਸ਼ਾਮਲ ਕਰੋ:
+1. ਖੋਲ੍ਹੋ `local.settings.json` ਫਾਈਲ ਅਤੇ Translator API ਕੁੰਜੀ ਤੇ ਟਿਕਾਣੇ ਲਈ ਸੈਟਿੰਗਾਂ ਜੋੜੋ:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    `<key>` ਨੂੰ ਆਪਣੇ translator service resource ਲਈ API key ਨਾਲ ਬਦਲੋ। `<location>` ਨੂੰ ਉਸ location ਨਾਲ ਬਦਲੋ ਜੋ ਤੁਸੀਂ translator service resource ਬਣਾਉਣ ਸਮੇਂ ਵਰਤੀ ਸੀ।
+    ਬਦਲੋ `<key>` ਆਪਣੇ Translator ਸੇਵਾ ਸਰੋਤ ਦੀ API ਕੁੰਜੀ ਨਾਲ। ਬਦਲੋ `<location>` ਉਸ ਟਿਕਾਣੇ ਨਾਲ ਜੋ ਤੁਸੀਂ Translator ਸੇਵਾ ਸਰੋਤ ਬਣਾਉਂਦੇ ਸਮੇਂ ਵਰਤਿਆ ਸੀ।
 
-1. ਇਸ ਐਪ ਵਿੱਚ ਇੱਕ ਨਵਾਂ HTTP trigger ਸ਼ਾਮਲ ਕਰੋ ਜਿਸਨੂੰ `translate-text` ਕਿਹਾ ਜਾਂਦਾ ਹੈ। ਇਹ ਕੰਮ ਕਰਨ ਲਈ VS Code ਟਰਮੀਨਲ ਵਿੱਚ functions app ਪ੍ਰੋਜੈਕਟ ਦੇ root ਫੋਲਡਰ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤੇ ਕਮਾਂਡ ਦੀ ਵਰਤੋਂ ਕਰੋ:
+1. ਇਸ ਐਪ ਵਿੱਚ ਇੱਕ ਨਵਾਂ HTTP ਟ੍ਰਿਗਰ ਜੋੜੋ, ਜਿਸਦਾ ਨਾਮ `translate-text` ਹੋਵੇ। ਇਸ ਲਈ ਫੰਕਸ਼ਨ ਐਪ ਪ੍ਰੋਜੈਕਟ ਦੇ ਰੂਟ ਫੋਲਡਰ ਵਿੱਚ VS Code ਟਰਮੀਨਲ ਤੋਂ ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਵਰਤੋ:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    ਇਹ ਇੱਕ HTTP trigger ਬਣਾਏਗਾ ਜਿਸਨੂੰ `translate-text` ਕਿਹਾ ਜਾਂਦਾ ਹੈ।
+    ਇਸ ਨਾਲ ਇੱਕ HTTP ਟ੍ਰਿਗਰ ਬਣੇਗਾ, ਜਿਸਦਾ ਨਾਮ `translate-text`.
 
-1. `translate-text` ਫੋਲਡਰ ਵਿੱਚ `__init__.py` ਫਾਈਲ ਦੀ ਸਮੱਗਰੀ ਨੂੰ ਹੇਠਾਂ ਦਿੱਤੇ ਨਾਲ ਬਦਲੋ:
+1. ਦੀ ਸਮੱਗਰੀ ਬਦਲੋ `__init__.py` ਫਾਈਲ, ਜੋ `translate-text` ਫੋਲਡਰ ਵਿੱਚ ਹੈ, ਹੇਠਾਂ ਦਿੱਤੇ ਕੋਡ ਨਾਲ:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    ਇਹ ਕੋਡ HTTP request ਤੋਂ ਟੈਕਸਟ ਅਤੇ ਭਾਸ਼ਾਵਾਂ ਨੂੰ extract ਕਰਦਾ ਹੈ। ਫਿਰ ਇਹ translator REST API ਨੂੰ request ਭੇਜਦਾ ਹੈ, URL ਲਈ ਭਾਸ਼ਾਵਾਂ ਨੂੰ parameters ਵਜੋਂ ਅਤੇ translate ਕਰਨ ਲਈ ਟੈਕਸਟ ਨੂੰ body ਵਜੋਂ ਪਾਸ ਕਰਦਾ ਹੈ। ਆਖਿਰ ਵਿੱਚ, translation ਵਾਪਸ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।
+    ਇਹ ਕੋਡ HTTP ਬੇਨਤੀ ਵਿੱਚੋਂ ਟੈਕਸਟ ਅਤੇ ਭਾਸ਼ਾਵਾਂ ਕੱਢਦਾ ਹੈ। ਫਿਰ ਇਹ Translator REST API ਨੂੰ ਬੇਨਤੀ ਭੇਜਦਾ ਹੈ, URL ਲਈ ਪੈਰਾਮੀਟਰਾਂ ਵਜੋਂ ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਬਾਡੀ ਵਜੋਂ ਅਨੁਵਾਦ ਲਈ ਟੈਕਸਟ ਦਿੰਦਾ ਹੈ। ਅੰਤ ਵਿੱਚ, ਅਨੁਵਾਦ ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
 
-1. ਆਪਣੀ function app ਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਚਲਾਓ। ਤੁਸੀਂ ਇਸਨੂੰ curl ਵਰਗੇ ਟੂਲ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ, ਜਿਵੇਂ ਤੁਸੀਂ `text-to-timer` HTTP trigger ਦੀ ਜਾਂਚ ਕੀਤੀ ਸੀ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ translate ਕਰਨ ਲਈ ਟੈਕਸਟ ਅਤੇ ਭਾਸ਼ਾਵਾਂ ਨੂੰ JSON body ਵਜੋਂ ਪਾਸ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ:
+1. ਆਪਣਾ ਫੰਕਸ਼ਨ ਐਪ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਚਲਾਓ। ਫਿਰ ਤੁਸੀਂ ਇਸਨੂੰ curl ਵਰਗੇ ਟੂਲ ਨਾਲ ਉਸੇ ਤਰ੍ਹਾਂ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ, ਜਿਵੇਂ ਤੁਸੀਂ ਆਪਣੇ `text-to-timer` HTTP ਟ੍ਰਿਗਰ ਦੀ ਜਾਂਚ ਕੀਤੀ ਸੀ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਟੈਕਸਟ ਅਤੇ ਭਾਸ਼ਾਵਾਂ ਅਨੁਵਾਦ ਲਈ JSON ਬਾਡੀ ਵਜੋਂ ਦਿੱਤੀਆਂ ਗਈਆਂ ਹਨ:
 
     ```json
     {
@@ -80,53 +80,53 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     }
     ```
 
-    ਇਹ ਉਦਾਹਰਨ *Définir une minuterie de 30 secondes* ਨੂੰ French ਤੋਂ US English ਵਿੱਚ translate ਕਰਦੀ ਹੈ। ਇਹ *Set a 30-second timer* ਵਾਪਸ ਕਰੇਗੀ।
+    ਇਹ ਉਦਾਹਰਨ ਅਨੁਵਾਦ ਕਰਦੀ ਹੈ *Définir une minuterie de 30 secondes* ਫਰਾਂਸੀਸੀ ਤੋਂ ਅਮਰੀਕੀ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ। ਇਹ ਵਾਪਸ ਕਰੇਗੀ *Set a 30-second timer*.
 
-> 💁 ਤੁਸੀਂ ਇਹ ਕੋਡ [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) ਫੋਲਡਰ ਵਿੱਚ ਲੱਭ ਸਕਦੇ ਹੋ।
+> 💁 ਇਹ ਕੋਡ ਤੁਸੀਂ [ਕੋਡ/ਫੰਕਸ਼ਨ](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) ਫੋਲਡਰ ਵਿੱਚ ਲੱਭ ਸਕਦੇ ਹੋ।
 
-### ਕੰਮ - translator function ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰੋ
+### ਕੰਮ - ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ Translator ਫੰਕਸ਼ਨ ਵਰਤੋ
 
-1. `smart-timer` ਪ੍ਰੋਜੈਕਟ ਨੂੰ VS Code ਵਿੱਚ ਖੋਲ੍ਹੋ ਜੇਕਰ ਇਹ ਪਹਿਲਾਂ ਹੀ ਖੁੱਲ੍ਹਾ ਨਹੀਂ ਹੈ।
+1. ਖੋਲ੍ਹੋ `smart-timer` ਜੇ ਇਹ ਪਹਿਲਾਂ ਤੋਂ ਖੁੱਲ੍ਹਾ ਨਹੀਂ ਹੈ, ਤਾਂ VS Code ਵਿੱਚ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ।
 
-1. ਤੁਹਾਡੇ smart timer ਵਿੱਚ 2 ਭਾਸ਼ਾਵਾਂ ਸੈਟ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ - LUIS ਨੂੰ train ਕਰਨ ਲਈ ਵਰਤੀ ਗਈ server ਦੀ ਭਾਸ਼ਾ (ਇਹ ਭਾਸ਼ਾ user ਨਾਲ ਗੱਲ ਕਰਨ ਲਈ messages ਬਣਾਉਣ ਲਈ ਵੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ), ਅਤੇ user ਦੁਆਰਾ ਬੋਲੀ ਗਈ ਭਾਸ਼ਾ। `config.h` header ਫਾਈਲ ਵਿੱਚ `LANGUAGE` constant ਨੂੰ user ਦੁਆਰਾ ਬੋਲੀ ਜਾਣ ਵਾਲੀ ਭਾਸ਼ਾ ਬਣਾਓ, ਅਤੇ `SERVER_LANGUAGE` ਨਾਮਕ ਇੱਕ ਨਵਾਂ constant ਸ਼ਾਮਲ ਕਰੋ ਜੋ LUIS ਨੂੰ train ਕਰਨ ਲਈ ਵਰਤੀ ਗਈ ਭਾਸ਼ਾ ਹੈ:
+1. ਤੁਹਾਡੇ ਸਮਾਰਟ ਟਾਈਮਰ ਵਿੱਚ 2 ਭਾਸ਼ਾਵਾਂ ਸੈੱਟ ਹੋਣਗੀਆਂ - ਉਸ ਸਰਵਰ ਦੀ ਭਾਸ਼ਾ ਜਿਸਦੀ ਵਰਤੋਂ LUIS ਨੂੰ ਸਿਖਲਾਈ ਦੇਣ ਲਈ ਕੀਤੀ ਗਈ ਸੀ (ਇਹੀ ਭਾਸ਼ਾ ਵਰਤੋਂਕਾਰ ਨੂੰ ਸੁਣਾਏ ਜਾਣ ਵਾਲੇ ਸੁਨੇਹੇ ਬਣਾਉਣ ਲਈ ਵੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ), ਅਤੇ ਵਰਤੋਂਕਾਰ ਦੁਆਰਾ ਬੋਲੀ ਜਾਣ ਵਾਲੀ ਭਾਸ਼ਾ। `LANGUAGE` ਵਿੱਚ `config.h` ਕਾਂਸਟੈਂਟ ਨੂੰ ਵਰਤੋਂਕਾਰ ਦੁਆਰਾ ਬੋਲੀ ਜਾਣ ਵਾਲੀ ਭਾਸ਼ਾ ਬਣਾਉਣ ਲਈ ਹੈਡਰ ਫਾਈਲ ਅਪਡੇਟ ਕਰੋ, ਅਤੇ LUIS ਨੂੰ ਸਿਖਲਾਈ ਦੇਣ ਲਈ ਵਰਤੀ ਗਈ ਭਾਸ਼ਾ ਵਾਸਤੇ `SERVER_LANGUAGE` ਨਾਮ ਦਾ ਨਵਾਂ ਕਾਂਸਟੈਂਟ ਜੋੜੋ:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    `<user language>` ਨੂੰ ਉਸ locale name ਨਾਲ ਬਦਲੋ ਜਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਤੁਸੀਂ ਬੋਲ ਰਹੇ ਹੋਵੋਗੇ, ਉਦਾਹਰਨ ਲਈ `fr-FR` French ਲਈ, ਜਾਂ `zn-HK` Cantonese ਲਈ।
+    ਬਦਲੋ `<user language>` ਉਸ ਭਾਸ਼ਾ ਦੇ ਲੋਕੇਲ ਨਾਮ ਨਾਲ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਬੋਲੋਗੇ, ਉਦਾਹਰਨ ਲਈ `fr-FR` ਫਰਾਂਸੀਸੀ ਲਈ, ਜਾਂ `zn-HK` ਕੈਂਟੋਨੀਜ਼ ਲਈ।
 
-    `<server language>` ਨੂੰ LUIS ਨੂੰ train ਕਰਨ ਲਈ ਵਰਤੀ ਗਈ ਭਾਸ਼ਾ ਦੇ locale name ਨਾਲ ਬਦਲੋ।
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    ਤੁਸੀਂ Microsoft docs ਵਿੱਚ [Language and voice support documentation](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) ਵਿੱਚ supported languages ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ locale names ਦੀ ਸੂਚੀ ਲੱਭ ਸਕਦੇ ਹੋ।
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 ਜੇਕਰ ਤੁਸੀਂ ਕਈ ਭਾਸ਼ਾਵਾਂ ਨਹੀਂ ਬੋਲਦੇ, ਤਾਂ ਤੁਸੀਂ [Bing Translate](https://www.bing.com/translator) ਜਾਂ [Google Translate](https://translate.google.com) ਵਰਗੇ ਸੇਵਾਵਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਤੋਂ ਕਿਸੇ ਹੋਰ ਭਾਸ਼ਾ ਵਿੱਚ translate ਕਰ ਸਕਦੇ ਹੋ। ਇਹ ਸੇਵਾਵਾਂ translate ਕੀਤੇ ਟੈਕਸਟ ਦਾ audio play ਕਰ ਸਕਦੀਆਂ ਹਨ।
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > ਉਦਾਹਰਨ ਲਈ, ਜੇਕਰ ਤੁਸੀਂ LUIS ਨੂੰ English ਵਿੱਚ train ਕਰਦੇ ਹੋ, ਪਰ user language ਵਜੋਂ French ਦੀ ਵਰਤੋਂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ Bing Translate ਦੀ ਵਰਤੋਂ ਕਰਕੇ "set a 2 minute and 27 second timer" ਵਰਗੇ sentences ਨੂੰ English ਤੋਂ French ਵਿੱਚ translate ਕਰ ਸਕਦੇ ਹੋ, ਫਿਰ **Listen translation** ਬਟਨ ਦੀ ਵਰਤੋਂ ਕਰਕੇ translation ਨੂੰ ਆਪਣੇ microphone ਵਿੱਚ ਬੋਲ ਸਕਦੇ ਹੋ।
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing translate ਵਿੱਚ Listen translation ਬਟਨ](../../../../../translated_images/pa/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/pa/bing-translate.348aa796d6efe2a9.webp)
 
-1. `SPEECH_LOCATION` ਦੇ ਹੇਠਾਂ translator API key ਅਤੇ location ਸ਼ਾਮਲ ਕਰੋ:
+1. Translator API ਕੁੰਜੀ ਅਤੇ ਟਿਕਾਣਾ, ਇਸਦੇ ਹੇਠਾਂ ਜੋੜੋ `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    `<KEY>` ਨੂੰ ਆਪਣੇ translator service resource ਲਈ API key ਨਾਲ ਬਦਲੋ। `<LOCATION>` ਨੂੰ ਉਸ location ਨਾਲ ਬਦਲੋ ਜੋ ਤੁਸੀਂ translator service resource ਬਣਾਉਣ ਸਮੇਂ ਵਰਤੀ ਸੀ।
+    ਬਦਲੋ `<KEY>` ਆਪਣੇ Translator ਸੇਵਾ ਸਰੋਤ ਦੀ API ਕੁੰਜੀ ਨਾਲ। ਬਦਲੋ `<LOCATION>` ਉਸ ਟਿਕਾਣੇ ਨਾਲ ਜੋ ਤੁਸੀਂ Translator ਸੇਵਾ ਸਰੋਤ ਬਣਾਉਂਦੇ ਸਮੇਂ ਵਰਤਿਆ ਸੀ।
 
-1. `VOICE_URL` ਦੇ ਹੇਠਾਂ translator trigger URL ਸ਼ਾਮਲ ਕਰੋ:
+1. Translator ਟ੍ਰਿਗਰ URL, ਇਸਦੇ ਹੇਠਾਂ ਜੋੜੋ `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>` ਨੂੰ `translate-text` HTTP trigger ਲਈ URL ਨਾਲ ਬਦਲੋ ਜੋ ਤੁਹਾਡੇ function app ਵਿੱਚ ਹੈ। ਇਹ `TEXT_TO_TIMER_FUNCTION_URL` ਦੇ value ਦੇ ਜੇਹਾ ਹੀ ਹੋਵੇਗਾ, ਸਿਵਾਏ function name `translate-text` ਦੀ ਬਜਾਏ `text-to-timer` ਹੋਵੇਗਾ।
+    ਬਦਲੋ `<URL>` ਦੇ URL ਨਾਲ `translate-text` ਤੁਹਾਡੇ ਫੰਕਸ਼ਨ ਐਪ ਵਿੱਚ HTTP ਟ੍ਰਿਗਰ। ਇਹ ਉਸੇ ਮੁੱਲ ਵਰਗਾ ਹੋਵੇਗਾ ਜੋ `TEXT_TO_TIMER_FUNCTION_URL`ਲਈ ਹੈ, ਪਰ ਫੰਕਸ਼ਨ ਦਾ ਨਾਮ `translate-text` ਦੀ ਥਾਂ ਵਰਤਿਆ ਗਿਆ ਹੋਵੇ। `text-to-timer`.
 
-1. `src` ਫੋਲਡਰ ਵਿੱਚ ਇੱਕ ਨਵੀਂ ਫਾਈਲ ਸ਼ਾਮਲ ਕਰੋ ਜਿਸਨੂੰ `text_translator.h` ਕਿਹਾ ਜਾਂਦਾ ਹੈ।
+1. ਵਿੱਚ ਇੱਕ ਨਵੀਂ ਫਾਈਲ ਜੋੜੋ `src` ਨਾਮ ਨਾਲ `text_translator.h`.
 
-1. ਇਹ ਨਵੀਂ `text_translator.h` header ਫਾਈਲ ਇੱਕ class ਨੂੰ ਟੈਕਸਟ translate ਕਰਨ ਲਈ ਸ਼ਾਮਲ ਕਰੇਗੀ। ਇਸ ਫਾਈਲ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤਾ ਸ਼ਾਮਲ ਕਰੋ ਤਾਂ ਜੋ ਇਸ class ਨੂੰ declare ਕੀਤਾ ਜਾ ਸਕੇ:
+1. ਇਹ ਨਵੀਂ `text_translator.h` ਹੈਡਰ ਫਾਈਲ ਵਿੱਚ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਵਾਲੀ ਕਲਾਸ ਹੋਵੇਗੀ। ਇਸ ਕਲਾਸ ਦੀ ਘੋਸ਼ਣਾ ਕਰਨ ਲਈ ਇਸ ਫਾਈਲ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਜੋੜੋ:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     TextTranslator textTranslator;
     ```
 
-    ਇਹ `TextTranslator` class ਨੂੰ declare ਕਰਦਾ ਹੈ, ਨਾਲ ਹੀ ਇਸ class ਦਾ ਇੱਕ instance। ਇਸ class ਵਿੱਚ WiFi client ਲਈ ਇੱਕ field ਹੈ।
+    ਇਹ ਘੋਸ਼ਿਤ ਕਰਦਾ ਹੈ `TextTranslator` ਕਲਾਸ ਅਤੇ ਇਸ ਕਲਾਸ ਦਾ ਇੱਕ ਇੰਸਟੈਂਸ। ਕਲਾਸ ਵਿੱਚ WiFi ਕਲਾਇੰਟ ਲਈ ਇੱਕ ਹੀ ਫੀਲਡ ਹੈ।
 
-1. ਇਸ class ਦੇ `public` section ਵਿੱਚ, ਟੈਕਸਟ translate ਕਰਨ ਲਈ ਇੱਕ method ਸ਼ਾਮਲ ਕਰੋ:
+1. ਇਸ ਕਲਾਸ ਦੇ `public` ਸੈਕਸ਼ਨ ਵਿੱਚ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਇੱਕ ਮੈਥਡ ਜੋੜੋ:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     }
     ```
 
-    ਇਹ method ਉਸ ਭਾਸ਼ਾ ਨੂੰ ਲੈਂਦੀ ਹੈ ਜਿਸ ਤੋਂ translate ਕਰਨਾ ਹੈ, ਅਤੇ ਉਸ ਭਾਸ਼ਾ ਨੂੰ ਜਿਸ ਵਿੱਚ translate ਕਰਨਾ ਹੈ। ਜਦੋਂ speech ਨੂੰ handle ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ, ਤਾਂ speech ਨੂੰ user language ਤੋਂ LUIS server language ਵਿੱਚ translate ਕੀਤਾ ਜਾਵੇਗਾ, ਅਤੇ ਜਦੋਂ responses ਦਿੱਤੇ ਜਾ ਰਹੇ ਹਨ, ਤਾਂ LUIS server language ਤੋਂ user language ਵਿੱਚ translate ਕੀਤਾ ਜਾਵੇਗਾ।
+    ਇਹ ਮੈਥਡ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਮੂਲ ਭਾਸ਼ਾ ਅਤੇ ਮੰਜ਼ਿਲ ਭਾਸ਼ਾ ਲੈਂਦਾ ਹੈ। ਬੋਲੀ ਸੰਭਾਲਦੇ ਸਮੇਂ, ਬੋਲੀ ਦਾ ਅਨੁਵਾਦ ਵਰਤੋਂਕਾਰ ਦੀ ਭਾਸ਼ਾ ਤੋਂ LUIS ਸਰਵਰ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਕੀਤਾ ਜਾਵੇਗਾ; ਅਤੇ ਜਵਾਬ ਦਿੰਦੇ ਸਮੇਂ, ਅਨੁਵਾਦ LUIS ਸਰਵਰ ਦੀ ਭਾਸ਼ਾ ਤੋਂ ਵਰਤੋਂਕਾਰਾਂ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਕੀਤਾ ਜਾਵੇਗਾ।
 
-1. ਇਸ method ਵਿੱਚ, JSON body ਬਣਾਉਣ ਲਈ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ ਜਿਸ ਵਿੱਚ translate ਕਰਨ ਲਈ ਟੈਕਸਟ ਅਤੇ ਭਾਸ਼ਾਵਾਂ ਹਨ:
+1. ਇਸ ਮੈਥਡ ਵਿੱਚ, ਅਨੁਵਾਦ ਲਈ ਟੈਕਸਟ ਅਤੇ ਭਾਸ਼ਾਵਾਂ ਵਾਲੀ JSON ਬਾਡੀ ਬਣਾਉਣ ਲਈ ਕੋਡ ਜੋੜੋ:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     Serial.print(to_language);
     ```
 
-1. ਇਸ ਦੇ ਹੇਠਾਂ, serverless function app ਨੂੰ body ਭੇਜਣ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਇਸ ਤੋਂ ਹੇਠਾਂ, ਬਾਡੀ ਨੂੰ ਸਰਵਰਲੈੱਸ ਫੰਕਸ਼ਨ ਐਪ ਨੂੰ ਭੇਜਣ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਜੋੜੋ:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. ਅਗਲੇ ਕਦਮ ਵਿੱਚ, response ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਅੱਗੇ, ਜਵਾਬ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਕੋਡ ਜੋੜੋ:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     }
     ```
 
-1. ਆਖਿਰ ਵਿੱਚ, connection ਨੂੰ ਬੰਦ ਕਰਨ ਅਤੇ translate ਕੀਤਾ ਟੈਕਸਟ ਵਾਪਸ ਕਰਨ ਲਈ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਅੰਤ ਵਿੱਚ, ਕਨੈਕਸ਼ਨ ਬੰਦ ਕਰਨ ਅਤੇ ਅਨੁਵਾਦ ਕੀਤਾ ਟੈਕਸਟ ਵਾਪਸ ਕਰਨ ਲਈ ਕੋਡ ਜੋੜੋ:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     return translated_text;
     ```
 
-### ਕੰਮ - ਪਛਾਣ ਕੀਤੇ ਗਏ speech ਅਤੇ responses ਦਾ ਅਨੁਵਾਦ ਕਰੋ
+### ਕੰਮ - ਪਛਾਣੀ ਗਈ ਬੋਲੀ ਅਤੇ ਜਵਾਬਾਂ ਦਾ ਅਨੁਵਾਦ ਕਰੋ
 
-1. `main.cpp` ਫਾਈਲ ਖੋਲ੍ਹੋ।
+1. ਖੋਲ੍ਹੋ `main.cpp` ਫਾਈਲ।
 
-1. `TextTranslator` class header ਫਾਈਲ ਲਈ ਫਾਈਲ ਦੇ ਉੱਪਰ ਇੱਕ include directive ਸ਼ਾਮਲ ਕਰੋ:
+1. ਫਾਈਲ ਦੇ ਸਿਖਰ 'ਤੇ `TextTranslator` ਕਲਾਸ ਦੀ ਹੈਡਰ ਫਾਈਲ ਲਈ include ਡਾਇਰੈਕਟਿਵ ਜੋੜੋ:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. ਜਦੋਂ timer ਸੈਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਜਾਂ expire ਹੁੰਦਾ ਹੈ, ਤਾਂ ਕਿਹਾ ਗਿਆ ਟੈਕਸਟ translate ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਇਸ ਲਈ, `say` function ਦੀ ਪਹਿਲੀ ਲਾਈਨ ਵਜੋਂ ਹੇਠਾਂ ਦਿੱਤਾ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਟਾਈਮਰ ਸੈੱਟ ਜਾਂ ਸਮਾਪਤ ਹੋਣ 'ਤੇ ਬੋਲੇ ਜਾਣ ਵਾਲੇ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਦੀ ਲੋੜ ਹੈ। ਇਹ ਕਰਨ ਲਈ, `say` ਫੰਕਸ਼ਨ ਦੀ ਪਹਿਲੀ ਲਾਈਨ ਵਜੋਂ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਜੋੜੋ:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    ਇਹ ਟੈਕਸਟ ਨੂੰ user language ਵਿੱਚ translate ਕਰੇਗਾ।
+    ਇਹ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਵਰਤੋਂਕਾਰ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਕਰੇਗਾ।
 
-1. `processAudio` function ਵਿੱਚ, captured audio ਤੋਂ ਟੈਕਸਟ `String text = speechToText.convertSpeechToText();` call ਨਾਲ retrieve ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਇਸ call ਤੋਂ ਬਾਅਦ, ਟੈਕਸਟ translate ਕਰੋ:
+1. ਵਿੱਚ `processAudio` ਫੰਕਸ਼ਨ, ਕੈਪਚਰ ਕੀਤੀ ਆਡੀਓ ਵਿੱਚੋਂ ਟੈਕਸਟ `String text = speechToText.convertSpeechToText();` ਕਾਲ ਨਾਲ ਪ੍ਰਾਪਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਇਸ ਕਾਲ ਤੋਂ ਬਾਅਦ, ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਕਰੋ:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    ਇਹ ਟੈਕਸਟ ਨੂੰ user language ਤੋਂ server language ਵਿੱਚ translate ਕਰੇਗਾ।
+    ਇਹ ਟੈਕਸਟ ਦਾ ਅਨੁਵਾਦ ਵਰਤੋਂਕਾਰ ਦੀ ਭਾਸ਼ਾ ਤੋਂ ਸਰਵਰ 'ਤੇ ਵਰਤੀ ਗਈ ਭਾਸ਼ਾ ਵਿੱਚ ਕਰੇਗਾ।
 
-1. ਇਸ ਕੋਡ ਨੂੰ build ਕਰੋ, ਇਸਨੂੰ ਆਪਣੇ Wio Terminal ਵਿੱਚ upload ਕਰੋ ਅਤੇ serial monitor ਦੁਆਰਾ ਇਸਦੀ ਜਾਂਚ ਕਰੋ। ਜਦੋਂ ਤੁਸੀਂ serial monitor ਵਿੱਚ `Ready` ਦੇਖਦੇ ਹੋ, ਤਾਂ C button (power switch ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ ਵਾਲਾ, ਖੱਬੇ ਪਾਸੇ) ਦਬਾਓ ਅਤੇ ਬੋਲੋ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡਾ function app ਚੱਲ ਰਿਹਾ ਹੈ, ਅਤੇ user language ਵਿੱਚ timer ਦੀ demand ਕਰੋ, ਚਾਹੇ ਉਹ ਭਾਸ਼ਾ ਤੁਸੀਂ ਖੁਦ ਬੋਲ ਰਹੇ ਹੋ ਜਾਂ translation app ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ।
+1. ਇਹ ਕੋਡ ਬਣਾਓ, ਇਸਨੂੰ ਆਪਣੇ Wio Terminal 'ਤੇ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਸੀਰੀਅਲ ਮਾਨੀਟਰ ਰਾਹੀਂ ਜਾਂਚੋ। ਜਦੋਂ ਤੁਸੀਂ ਸੀਰੀਅਲ ਮਾਨੀਟਰ ਵਿੱਚ `Ready` ਵੇਖੋ, ਤਾਂ C ਬਟਨ ਦਬਾਓ (ਇਹ ਖੱਬੇ ਪਾਸੇ ਵਾਲਾ ਬਟਨ ਹੈ, ਪਾਵਰ ਸਵਿੱਚ ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ)ਅਤੇ ਬੋਲੋ। ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡਾ ਫੰਕਸ਼ਨ ਐਪ ਚੱਲ ਰਿਹਾ ਹੈ, ਫਿਰ ਵਰਤੋਂਕਾਰ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਟਾਈਮਰ ਦੀ ਬੇਨਤੀ ਕਰੋ। ਤੁਸੀਂ ਉਹ ਭਾਸ਼ਾ ਖੁਦ ਬੋਲ ਸਕਦੇ ਹੋ ਜਾਂ ਅਨੁਵਾਦ ਐਪ ਵਰਤ ਸਕਦੇ ਹੋ।
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ Speech service REST API ਸਿੱਧੇ ਅਨੁਵਾਦਾਂ ਦਾ ਸਮ�
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 ਤੁਸੀਂ ਇਹ ਕੋਡ [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) ਫੋਲਡਰ ਵਿੱਚ ਲੱਭ ਸਕਦੇ ਹੋ।
+> 💁 ਇਹ ਕੋਡ ਤੁਸੀਂ [ਕੋਡ/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) ਫੋਲਡਰ ਵਿੱਚ ਲੱਭ ਸਕਦੇ ਹੋ।
 
-😀 ਤੁਹਾਡਾ multilingual timer ਪ੍ਰੋਗਰਾਮ ਸਫਲ ਰਿਹਾ!
+😀 ਤੁਹਾਡਾ ਬਹੁ-ਭਾਸ਼ਾਈ ਟਾਈਮਰ ਪ੍ਰੋਗਰਾਮ ਸਫਲ ਰਿਹਾ!
 
 ---
 
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਹਾਲਾਂਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦਾ ਯਤਨ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁਚਨਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਇਸਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

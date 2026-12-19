@@ -1,14 +1,14 @@
-# Construir uma luz de presença - Raspberry Pi
+# Criar uma luz de presença - Raspberry Pi
 
-Nesta parte da lição, vais adicionar um LED ao teu Raspberry Pi e utilizá-lo para criar uma luz de presença.
+Nesta parte da lição, vai adicionar um LED ao Raspberry Pi e utilizá-lo para criar uma luz de presença.
 
 ## Hardware
 
-A luz de presença agora precisa de um atuador.
+A luz de presença precisa agora de um atuador.
 
-O atuador é um **LED**, um [díodo emissor de luz](https://wikipedia.org/wiki/Diodo_emissor_de_luz) que emite luz quando a corrente passa por ele. Este é um atuador digital que tem dois estados: ligado e desligado. Enviar um valor de 1 liga o LED, e 0 desliga-o. O LED é um atuador externo Grove e precisa de ser ligado ao Grove Base hat no Raspberry Pi.
+O atuador é um **LED**, um [díodo emissor de luz](https://wikipedia.org/wiki/Light-emitting_diode) que emite luz quando a corrente passa por ele. Este é um atuador digital com 2 estados: ligado e desligado. Enviar o valor 1 liga o LED e enviar 0 desliga-o. O LED é um atuador Grove externo e tem de ser ligado ao Grove Base hat do Raspberry Pi.
 
-A lógica da luz de presença em pseudo-código é:
+A lógica da luz de presença em pseudocódigo é:
 
 ```output
 Check the light level.
@@ -20,41 +20,41 @@ Otherwise
 
 ### Ligar o LED
 
-O LED Grove vem como um módulo com uma seleção de LEDs, permitindo-te escolher a cor.
+O LED Grove é fornecido como um módulo com uma seleção de LEDs, permitindo-lhe escolher a cor.
 
 #### Tarefa - ligar o LED
 
-Liga o LED.
+Ligue o LED.
 
 ![Um LED Grove](../../../../../translated_images/pt-PT/grove-led.6c853be93f473cf2.webp)
 
-1. Escolhe o teu LED favorito e insere as pernas nos dois orifícios do módulo LED.
+1. Escolha o seu LED favorito e insira as pernas nos dois orifícios do módulo do LED.
 
-    Os LEDs são díodos emissores de luz, e os díodos são dispositivos eletrónicos que só permitem a passagem de corrente num sentido. Isto significa que o LED precisa de ser ligado na orientação correta, caso contrário não funcionará.
+    Os LEDs são díodos emissores de luz, e os díodos são dispositivos eletrónicos que só permitem a passagem da corrente num sentido. Isto significa que o LED tem de ser ligado com a polaridade correta; caso contrário, não funcionará.
 
-    Uma das pernas do LED é o pino positivo, e a outra é o pino negativo. O LED não é perfeitamente redondo e é ligeiramente mais achatado de um lado. O lado ligeiramente mais achatado é o pino negativo. Quando ligares o LED ao módulo, certifica-te de que o pino do lado arredondado está ligado à tomada marcada com **+** na parte externa do módulo, e o lado achatado está ligado à tomada mais próxima do centro do módulo.
+    Uma das pernas do LED é o pino positivo e a outra é o pino negativo. O LED não é perfeitamente redondo e é ligeiramente mais achatado de um dos lados. O lado ligeiramente mais achatado corresponde ao pino negativo. Quando ligar o LED ao módulo, certifique-se de que o pino do lado arredondado está ligado à tomada assinalada com **+** no exterior do módulo e de que o lado mais achatado está ligado à tomada mais próxima do centro do módulo.
 
-1. O módulo LED tem um botão rotativo que permite controlar o brilho. Gira-o completamente para cima no início, rodando-o no sentido anti-horário até ao limite, utilizando uma pequena chave de fendas Phillips.
+1. O módulo do LED tem um botão giratório que permite controlar a luminosidade. Para começar, aumente-a ao máximo, rodando o botão no sentido contrário ao dos ponteiros do relógio até ao limite, com uma pequena chave Phillips.
 
-1. Insere uma extremidade de um cabo Grove na tomada do módulo LED. Ele só encaixará de uma forma.
+1. Insira uma extremidade de um cabo Grove na tomada do módulo do LED. Só pode ser inserido numa posição.
 
-1. Com o Raspberry Pi desligado, liga a outra extremidade do cabo Grove à tomada digital marcada como **D5** no Grove Base hat ligado ao Pi. Esta tomada é a segunda a contar da esquerda, na fila de tomadas ao lado dos pinos GPIO.
+1. Com o Raspberry Pi desligado, ligue a outra extremidade do cabo Grove à tomada digital assinalada com **D5** no Grove Base hat ligado ao Pi. Esta tomada é a segunda a contar da esquerda, na fila de tomadas junto aos pinos GPIO.
 
 ![O LED Grove ligado à tomada D5](../../../../../translated_images/pt-PT/pi-led.97f1d474981dc35d.webp)
 
 ## Programar a luz de presença
 
-A luz de presença pode agora ser programada utilizando o sensor de luz Grove e o LED Grove.
+Agora é possível programar a luz de presença utilizando o sensor de luz Grove e o LED Grove.
 
 ### Tarefa - programar a luz de presença
 
-Programa a luz de presença.
+Programe a luz de presença.
 
-1. Liga o Pi e espera que ele inicie.
+1. Ligue o Pi e aguarde que arranque
 
-1. Abre o projeto da luz de presença no VS Code que criaste na parte anterior desta tarefa, seja diretamente no Pi ou conectado usando a extensão Remote SSH.
+1. Abra no VS Code o projeto da luz de presença que criou na parte anterior desta tarefa, executando-o diretamente no Pi ou ligando-se através da extensão Remote SSH.
 
-1. Adiciona o seguinte código ao ficheiro `app.py` para importar uma biblioteca necessária. Isto deve ser adicionado no topo, abaixo das outras linhas `import`.
+1. Adicione o seguinte código ao `app.py` ficheiro para importar uma biblioteca necessária. Deve ser adicionado no início, abaixo das outras `import` linhas.
 
     ```python
     from grove.grove_led import GroveLed
@@ -62,17 +62,17 @@ Programa a luz de presença.
 
     A instrução `from grove.grove_led import GroveLed` importa o `GroveLed` das bibliotecas Python Grove. Esta biblioteca contém código para interagir com um LED Grove.
 
-1. Adiciona o seguinte código após a declaração `light_sensor` para criar uma instância da classe que gere o LED:
+1. Adicione o seguinte código depois da `light_sensor` declaração para criar uma instância da classe que controla o LED:
 
     ```python
     led = GroveLed(5)
     ```
 
-    A linha `led = GroveLed(5)` cria uma instância da classe `GroveLed` conectada ao pino **D5** - o pino digital Grove ao qual o LED está ligado.
+    A linha `led = GroveLed(5)` cria uma instância da classe `GroveLed` ligada ao pino **D5** - o pino digital Grove ao qual o LED está ligado.
 
-    > 💁 Todas as tomadas têm números de pinos únicos. Os pinos 0, 2, 4 e 6 são pinos analógicos, enquanto os pinos 5, 16, 18, 22, 24 e 26 são pinos digitais.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Adiciona uma verificação dentro do `while` loop, antes do `time.sleep`, para verificar os níveis de luz e ligar ou desligar o LED:
+1. Adicione uma verificação dentro do ciclo `while` e antes de `time.sleep` para verificar os níveis de luminosidade e ligar ou desligar o LED:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Programa a luz de presença.
         led.off()
     ```
 
-    Este código verifica o valor de `light`. Se for inferior a 300, chama o método `on` da classe `GroveLed`, que envia um valor digital de 1 para o LED, ligando-o. Se o valor de luz for maior ou igual a 300, chama o método `off`, enviando um valor digital de 0 para o LED, desligando-o.
+    Este código verifica o valor de `light` . Se for inferior a 300, chama o método `on` da classe `GroveLed` , que envia o valor digital 1 para o LED, ligando-o. Se o valor de luminosidade for igual ou superior a 300, chama o método `off` , enviando o valor digital 0 para o LED, desligando-o.
 
-    > 💁 Este código deve estar indentado ao mesmo nível que a linha `print('Light level:', light)` para estar dentro do loop while!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Ao enviar valores digitais para atuadores, um valor de 0 corresponde a 0V, e um valor de 1 corresponde à voltagem máxima do dispositivo. Para o Raspberry Pi com sensores e atuadores Grove, a voltagem de 1 é 3.3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. No Terminal do VS Code, executa o seguinte comando para correr a tua aplicação Python:
+1. No Terminal do VS Code, execute o seguinte comando para iniciar a aplicação Python:
 
     ```sh
     python3 app.py
     ```
 
-    Os valores de luz serão exibidos na consola.
+    Os valores de luminosidade serão apresentados na consola.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,15 +105,19 @@ Programa a luz de presença.
     Light level: 290
     ```
 
-1. Cobre e descobre o sensor de luz. Observa como o LED acende se o nível de luz for 300 ou menos, e apaga-se quando o nível de luz for superior a 300.
+1. Tape e destape o sensor de luz. Repare que o LED se acende quando o nível de luminosidade é igual ou inferior a 300 e se apaga quando o nível de luminosidade é superior a 300.
 
-    > 💁 Se o LED não acender, certifica-te de que está ligado na orientação correta e que o botão rotativo está ajustado para o máximo.
+    > 💁 Se o LED não se acender, certifique-se de que está ligado com a polaridade correta e de que o botão giratório está na posição de luminosidade máxima.
 
-![O LED ligado ao Pi a acender e apagar conforme o nível de luz muda](../../../../../images/pi-running-assignment-1-1.gif)
+![O LED ligado ao Pi a acender-se e a apagar-se à medida que o nível de luminosidade muda](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Podes encontrar este código na pasta [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi).
+> 💁 Pode encontrar este código na pasta [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) .
 
-😀 O teu programa de luz de presença foi um sucesso!
+😀 O programa da luz de presença funcionou!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

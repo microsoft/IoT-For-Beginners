@@ -1,20 +1,24 @@
-# Investigar sensores e atuadores
+# Sensores e atuadores de investigação
 
 ## Instruções
 
-Esta lição abordou sensores e atuadores. Investigue e descreva um sensor e um atuador que podem ser usados com um kit de desenvolvimento IoT, incluindo:
+Nesta lição, foram abordados sensores e atuadores. Investigue e descreva um sensor e um atuador que possam ser utilizados com um kit de desenvolvimento de IoT, incluindo:
 
 * O que faz
-* Os componentes eletrónicos/hardware utilizados internamente
+* Os componentes eletrónicos/utilizados no interior
 * Se é analógico ou digital
-* Quais são as unidades e o intervalo de entradas ou medições
+* Quais são as unidades e o intervalo das entradas ou medições
 
-## Rubrica
+## Grelha de avaliação
 
-| Critérios | Exemplar | Adequado | Necessita Melhorias |
-| --------- | --------- | -------- | ------------------- |
-| Descrever um sensor | Descreveu um sensor incluindo detalhes para todas as 4 secções listadas acima. | Descreveu um sensor, mas conseguiu fornecer apenas 2-3 das secções acima. | Descreveu um sensor, mas conseguiu fornecer apenas 1 das secções acima. |
-| Descrever um atuador | Descreveu um atuador incluindo detalhes para todas as 4 secções listadas acima. | Descreveu um atuador, mas conseguiu fornecer apenas 2-3 das secções acima. | Descreveu um atuador, mas conseguiu fornecer apenas 1 das secções acima. |
+| Critérios | Excelente | Adequado | Precisa de melhorar |
+| -------- | --------- | -------- | ----------------- |
+| Descrever um sensor | Descreveu um sensor, incluindo detalhes sobre as 4 secções acima indicadas. | Descreveu um sensor, mas só conseguiu apresentar 2 a 3 das secções acima indicadas | Descreveu um sensor, mas só conseguiu apresentar 1 das secções acima indicadas |
+| Descrever um atuador | Descreveu um atuador, incluindo detalhes sobre as 4 secções acima indicadas. | Descreveu um atuador, mas só conseguiu apresentar 2 a 3 das secções acima indicadas | Descreveu um atuador, mas só conseguiu apresentar 1 das secções acima indicadas |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

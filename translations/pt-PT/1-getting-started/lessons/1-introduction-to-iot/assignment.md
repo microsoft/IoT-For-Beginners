@@ -2,15 +2,19 @@
 
 ## Instruções
 
-Existem muitos projetos de IoT, de grande e pequeno porte, sendo implementados globalmente, desde quintas inteligentes a cidades inteligentes, na monitorização de saúde, transporte e para o uso de espaços públicos.
+Estão a ser implementados em todo o mundo muitos projetos de IoT, de grande e pequena escala, desde quintas inteligentes a cidades inteligentes, na monitorização da saúde, nos transportes e na utilização de espaços públicos.
 
-Pesquise na web detalhes de um projeto que lhe interesse, idealmente um próximo de onde vive. Explique os benefícios e as desvantagens do projeto, como as vantagens que ele oferece, quaisquer problemas que cause e como a privacidade é considerada.
+Pesquisa na Web informações sobre um projeto que te interesse, idealmente um que fique perto de onde vives. Explica as vantagens e as desvantagens do projeto, por exemplo, quais os benefícios que traz, que problemas causa e de que forma a privacidade é tida em consideração.
 
-## Rubrica
+## Grelha de avaliação
 
-| Critérios | Exemplar | Adequado | Necessita Melhorar |
-| --------- | -------- | -------- | ------------------ |
-| Explicar os benefícios e as desvantagens | Apresentou uma explicação clara dos benefícios e desvantagens do projeto | Apresentou uma explicação breve dos benefícios e desvantagens | Não explicou os benefícios nem as desvantagens |
+| Critérios | Excelente | Adequado | A melhorar |
+| -------- | --------- | -------- | ----------------- |
+| Explicar as vantagens e as desvantagens | Explicou claramente as vantagens e as desvantagens do projeto | Explicou sucintamente as vantagens e as desvantagens | Não explicou as vantagens nem as desvantagens |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

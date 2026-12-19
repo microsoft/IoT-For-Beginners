@@ -1,24 +1,24 @@
-# Conversão de fala para texto - Raspberry Pi
+# Conversão de voz em texto - Raspberry Pi
 
-Nesta parte da lição, vais escrever código para converter a fala captada no áudio em texto, utilizando o serviço de fala.
+Nesta parte da lição, vai escrever código para converter em texto a voz do áudio captado, utilizando o serviço de voz.
 
-## Enviar o áudio para o serviço de fala
+## Enviar o áudio para o serviço de voz
 
-O áudio pode ser enviado para o serviço de fala utilizando a API REST. Para usar o serviço de fala, primeiro precisas de solicitar um token de acesso e, em seguida, usar esse token para aceder à API REST. Estes tokens de acesso expiram após 10 minutos, por isso o teu código deve solicitá-los regularmente para garantir que estão sempre atualizados.
+O áudio pode ser enviado para o serviço de voz através da API REST. Para utilizar o serviço de voz, primeiro tem de pedir um token de acesso e, em seguida, utilizar esse token para aceder à API REST. Estes tokens de acesso expiram após 10 minutos, pelo que o código deve pedi-los regularmente para garantir que estão sempre atualizados.
 
 ### Tarefa - obter um token de acesso
 
-1. Abre o projeto `smart-timer` no teu Raspberry Pi.
+1. Abra o `smart-timer` projeto no seu Pi.
 
-1. Remove a função `play_audio`. Esta já não é necessária, pois não queres que o temporizador inteligente repita o que disseste.
+1. Remova a `play_audio` função. Esta já não é necessária, uma vez que não pretende que um temporizador inteligente repita o que disse.
 
-1. Adiciona a seguinte importação no início do ficheiro `app.py`:
+1. Adicione a seguinte importação no início do `app.py` ficheiro:
 
     ```python
     import requests
     ```
 
-1. Adiciona o seguinte código acima do ciclo `while True` para declarar algumas definições para o serviço de fala:
+1. Adicione o seguinte código acima do `while True` ciclo para declarar algumas definições do serviço de voz:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ O áudio pode ser enviado para o serviço de fala utilizando a API REST. Para us
     language = '<language>'
     ```
 
-    Substitui `<key>` pela chave da API do teu recurso do serviço de fala. Substitui `<location>` pela localização que utilizaste ao criar o recurso do serviço de fala.
+    Substitua `<key>` pela chave da API do recurso do serviço de voz. Substitua `<location>` pela localização que utilizou quando criou o recurso do serviço de voz.
 
-    Substitui `<language>` pelo nome do local para o idioma em que vais falar, por exemplo, `en-GB` para inglês ou `zn-HK` para cantonês. Podes encontrar uma lista dos idiomas suportados e os respetivos nomes de local na [documentação de suporte a idiomas e vozes nos Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Abaixo disto, adiciona a seguinte função para obter um token de acesso:
+1. Abaixo, adicione a seguinte função para obter um token de acesso:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ O áudio pode ser enviado para o serviço de fala utilizando a API REST. Para us
         return str(response.text)
     ```
 
-    Esta função chama um endpoint de emissão de tokens, passando a chave da API como um cabeçalho. Esta chamada retorna um token de acesso que pode ser usado para chamar os serviços de fala.
+    Esta função chama um ponto final de emissão de tokens, enviando a chave da API num cabeçalho. Esta chamada devolve um token de acesso que pode ser utilizado para chamar os serviços de voz.
 
-1. A seguir, declara uma função para converter a fala captada no áudio em texto utilizando a API REST:
+1. Abaixo, declare uma função para converter em texto a voz do áudio captado através da API REST:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Dentro desta função, configura o URL da API REST e os cabeçalhos:
+1. Dentro desta função, configure o URL e os cabeçalhos da API REST:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ O áudio pode ser enviado para o serviço de fala utilizando a API REST. Para us
     }
     ```
 
-    Isto constrói um URL utilizando a localização do recurso dos serviços de fala. Em seguida, preenche os cabeçalhos com o token de acesso da função `get_access_token`, bem como a taxa de amostragem usada para capturar o áudio. Por fim, define alguns parâmetros a serem passados com o URL, contendo o idioma do áudio.
+    Esta função cria um URL utilizando a localização do recurso dos serviços de voz. Em seguida, preenche os cabeçalhos com o token de acesso da função `get_access_token` e com a frequência de amostragem utilizada para captar o áudio. Por fim, define alguns parâmetros a enviar com o URL, que incluem o idioma do áudio.
 
-1. Abaixo disto, adiciona o seguinte código para chamar a API REST e obter o texto de volta:
+1. Abaixo, adicione o seguinte código para chamar a API REST e obter o texto:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ O áudio pode ser enviado para o serviço de fala utilizando a API REST. Para us
         return ''
     ```
 
-    Esta chamada utiliza o URL e decodifica o valor JSON que vem na resposta. O valor `RecognitionStatus` na resposta indica se a chamada conseguiu extrair com sucesso a fala em texto e, se for `Success`, o texto é retornado pela função; caso contrário, é retornada uma string vazia.
+    Esta função chama o URL e descodifica o valor JSON recebido na resposta. O valor `RecognitionStatus` na resposta indica se a chamada conseguiu extrair a fala para texto com êxito e, se isso `Success` acontecer, o texto é devolvido pela função; caso contrário, é devolvida uma cadeia vazia.
 
-1. Acima do ciclo `while True:`, define uma função para processar o texto retornado pelo serviço de conversão de fala para texto. Esta função, por agora, apenas imprimirá o texto no terminal.
+1. Acima do `while True:` ciclo, defina uma função para processar o texto devolvido pelo serviço de conversão de voz em texto. Por agora, esta função limita-se a imprimir o texto na consola.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Por fim, substitui a chamada para `play_audio` no ciclo `while True` por uma chamada para a função `convert_speech_to_text`, passando o texto para a função `process_text`:
+1. Por fim, substitua a chamada a `play_audio` no `while True` ciclo por uma chamada à função `convert_speech_to_text` e passe o texto à função `process_text` :
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Executa o código. Pressiona o botão e fala para o microfone. Solta o botão quando terminares, e o áudio será convertido em texto e impresso no terminal.
+1. Execute o código. Prima o botão e fale para o microfone. Solte o botão quando terminar; o áudio será convertido em texto e apresentado na consola.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,11 +105,15 @@ O áudio pode ser enviado para o serviço de fala utilizando a API REST. Para us
     Welcome to IoT for beginners.
     ```
 
-    Experimenta diferentes tipos de frases, incluindo frases onde as palavras têm o mesmo som, mas significados diferentes. Por exemplo, se estiveres a falar em inglês, diz "I want to buy two bananas and an apple too" e repara como ele utiliza corretamente "to", "two" e "too" com base no contexto da palavra, e não apenas no som.
+    Experimente diferentes tipos de frases, incluindo frases em que as palavras têm o mesmo som, mas significados diferentes. Por exemplo, se falar inglês, diga «I want to buy two bananas and an apple too» e repare como o sistema escolhe corretamente «to», «two» e «too» com base no contexto das palavras, e não apenas no respetivo som.
 
-> 💁 Podes encontrar este código na pasta [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Pode encontrar este código na pasta [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 O teu programa de conversão de fala para texto foi um sucesso!
+😀 O seu programa de conversão de voz em texto foi executado com êxito!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

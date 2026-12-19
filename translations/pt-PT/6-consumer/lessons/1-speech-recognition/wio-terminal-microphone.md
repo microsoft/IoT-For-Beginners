@@ -1,78 +1,82 @@
-# Configure o seu microfone e altifalantes - Wio Terminal
+# Configurar o microfone e os altifalantes - Wio Terminal
 
-Nesta parte da lição, irá adicionar altifalantes ao seu Wio Terminal. O Wio Terminal já possui um microfone incorporado, que pode ser utilizado para captar voz.
+Nesta parte da lição, vai configurar o microfone e os altifalantes do Wio Terminal. O Wio Terminal já tem um microfone incorporado, que pode ser usado para captar voz.
 
 ## Hardware
 
-O Wio Terminal já tem um microfone integrado, que pode ser usado para captar áudio para reconhecimento de voz.
+O Wio Terminal já tem um microfone incorporado, que pode ser usado para captar áudio para o reconhecimento de voz.
 
-![O microfone no Wio Terminal](../../../../../translated_images/pt-PT/wio-mic.3f8c843dbe8ad917.webp)
+![O microfone do Wio Terminal](../../../../../translated_images/pt-PT/wio-mic.3f8c843dbe8ad917.webp)
 
-Para adicionar um altifalante, pode usar o [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html). Este é um módulo externo que contém 2 microfones MEMS, bem como um conector para altifalantes e uma entrada para auscultadores.
+Para adicionar um altifalante, pode usar o [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html). Trata-se de uma placa externa que inclui 2 microfones MEMS, bem como um conector para altifalante e uma entrada para auscultadores.
 
 ![O ReSpeaker 2-Mics Pi Hat](../../../../../translated_images/pt-PT/respeaker.f5d19d1c6b14ab16.webp)
 
-Será necessário adicionar auscultadores, um altifalante com ficha de 3,5mm ou um altifalante com ligação JST, como o [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
+Terá de adicionar auscultadores, um altifalante com uma ficha de 3,5 mm ou um altifalante com uma ligação JST, como o [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
 
-Para ligar o ReSpeaker 2-Mics Pi Hat, irá precisar de cabos de ligação de 40 pinos (também conhecidos como macho-macho).
+Para ligar o ReSpeaker 2-Mics Pi Hat, precisará de cabos jumper de 40 pinos, (também denominados macho-macho,) .
 
-> 💁 Se estiver confortável com soldadura, pode usar o [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) para conectar o ReSpeaker.
+> 💁 Se estiver à vontade a soldar, pode usar a [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) para ligar o ReSpeaker.
 
-Também irá precisar de um cartão SD para descarregar e reproduzir áudio. O Wio Terminal suporta apenas cartões SD até 16GB de capacidade, e estes devem estar formatados em FAT32 ou exFAT.
+Também precisará de um cartão SD para transferir e reproduzir áudio. O Wio Terminal só suporta cartões SD até 16 GB, que têm de estar formatados em FAT32 ou exFAT.
 
 ### Tarefa - ligar o ReSpeaker Pi Hat
 
-1. Com o Wio Terminal desligado, conecte o ReSpeaker 2-Mics Pi Hat ao Wio Terminal usando os cabos de ligação e os conectores GPIO na parte traseira do Wio Terminal:
+1. Com o Wio Terminal desligado, ligue o ReSpeaker 2-Mics Pi Hat ao Wio Terminal usando os cabos jumper e as tomadas GPIO na parte de trás do Wio Terminal:
 
-    Os pinos devem ser conectados desta forma:
+    Os pinos têm de ser ligados desta forma:
 
-    ![Um diagrama de pinos](../../../../../translated_images/pt-PT/wio-respeaker-wiring-0.767f80aa65081038.webp)
+    ![Um diagrama dos pinos](../../../../../translated_images/pt-PT/wio-respeaker-wiring-0.767f80aa65081038.webp)
 
-1. Posicione o ReSpeaker e o Wio Terminal com os conectores GPIO voltados para cima e do lado esquerdo.
+1. Coloque o ReSpeaker e o Wio Terminal com as tomadas GPIO viradas para cima e do lado esquerdo.
 
-1. Comece pelo conector no canto superior esquerdo do GPIO do ReSpeaker. Ligue um cabo de ligação do conector superior esquerdo do ReSpeaker ao conector superior esquerdo do Wio Terminal.
+1. Comece pela tomada no canto superior esquerdo das tomadas GPIO do ReSpeaker. Ligue um cabo jumper pino a pino entre a tomada do canto superior esquerdo do ReSpeaker e a tomada do canto superior esquerdo do Wio Terminal.
 
-1. Repita este processo ao longo dos conectores GPIO do lado esquerdo. Certifique-se de que os pinos estão bem encaixados.
+1. Repita o processo até ao fim das tomadas GPIO do lado esquerdo. Certifique-se de que os pinos estão bem encaixados.
 
     ![Um ReSpeaker com os pinos do lado esquerdo ligados aos pinos do lado esquerdo do Wio Terminal](../../../../../translated_images/pt-PT/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
 
     ![Um ReSpeaker com os pinos do lado esquerdo ligados aos pinos do lado esquerdo do Wio Terminal](../../../../../translated_images/pt-PT/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
 
-    > 💁 Se os seus cabos de ligação estiverem agrupados em fitas, mantenha-os juntos - isso facilita garantir que todos os cabos estão conectados na ordem correta.
+    > 💁 Se os seus cabos jumper estiverem ligados em fita, mantenha-os juntos: assim será mais fácil garantir que ligou todos os cabos pela ordem correta.
 
-1. Repita o processo usando os conectores GPIO do lado direito do ReSpeaker e do Wio Terminal. Estes cabos devem passar por cima dos cabos já conectados.
+1. Repita o processo usando as tomadas GPIO do lado direito do ReSpeaker e do Wio Terminal. Estes cabos têm de passar à volta dos cabos que já estão colocados.
 
     ![Um ReSpeaker com os pinos do lado direito ligados aos pinos do lado direito do Wio Terminal](../../../../../translated_images/pt-PT/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
 
     ![Um ReSpeaker com os pinos do lado direito ligados aos pinos do lado direito do Wio Terminal](../../../../../translated_images/pt-PT/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
 
-    > 💁 Se os seus cabos de ligação estiverem agrupados em fitas, divida-os em duas fitas. Passe uma fita de cada lado dos cabos já existentes.
+    > 💁 Se os seus cabos jumper estiverem ligados em fita, divida-os em duas fitas. Passe uma por cada lado dos cabos já colocados.
 
-    > 💁 Pode usar fita adesiva para segurar os pinos em bloco e evitar que se soltem enquanto os conecta.
+    > 💁 Pode usar fita-cola para manter os pinos unidos num bloco e evitar que algum se solte enquanto os liga.
     >
-    > ![Os pinos fixados com fita adesiva](../../../../../translated_images/pt-PT/wio-respeaker-wiring-5.af117c20acf622f3.webp)
+    > ![Os pinos presos com fita-cola](../../../../../translated_images/pt-PT/wio-respeaker-wiring-5.af117c20acf622f3.webp)
 
-1. Será necessário adicionar um altifalante.
+1. Terá de adicionar um altifalante.
 
-    * Se estiver a usar um altifalante com cabo JST, conecte-o à porta JST no ReSpeaker.
+    * Se estiver a usar um altifalante com um cabo JST, ligue-o à porta JST do ReSpeaker.
 
-      ![Um altifalante conectado ao ReSpeaker com um cabo JST](../../../../../translated_images/pt-PT/respeaker-jst-speaker.a441d177809df945.webp)
+      ![Um altifalante ligado ao ReSpeaker com um cabo JST](../../../../../translated_images/pt-PT/respeaker-jst-speaker.a441d177809df945.webp)
 
-    * Se estiver a usar um altifalante com ficha de 3,5mm ou auscultadores, insira-os na entrada de 3,5mm.
+    * Se estiver a usar um altifalante com uma ficha de 3,5 mm ou auscultadores, ligue-os à entrada de 3,5 mm.
 
-      ![Um altifalante conectado ao ReSpeaker através da entrada de 3,5mm](../../../../../translated_images/pt-PT/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
+      ![Um altifalante ligado ao ReSpeaker através da entrada de 3,5 mm](../../../../../translated_images/pt-PT/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
 
-### Tarefa - configurar o cartão SD
+### Tarefa - preparar o cartão SD
 
-1. Conecte o cartão SD ao seu computador, usando um leitor externo caso não tenha uma entrada para cartões SD.
+1. Ligue o cartão SD ao computador, usando um leitor externo se não tiver uma ranhura para cartões SD.
 
-1. Formate o cartão SD utilizando a ferramenta apropriada no seu computador, certificando-se de que usa o sistema de ficheiros FAT32 ou exFAT.
+1. Formate o cartão SD com a ferramenta adequada no computador, certificando-se de que usa um sistema de ficheiros FAT32 ou exFAT.
 
-1. Insira o cartão SD na entrada de cartões SD no lado esquerdo do Wio Terminal, logo abaixo do botão de ligar/desligar. Certifique-se de que o cartão está completamente inserido e faz um clique - pode precisar de uma ferramenta fina ou outro cartão SD para ajudar a empurrá-lo completamente.
+1. Insira o cartão SD na ranhura para cartões SD do lado esquerdo do Wio Terminal, logo abaixo do botão de alimentação. Certifique-se de que o cartão está totalmente inserido e encaixa com um clique. Poderá precisar de uma ferramenta fina ou de outro cartão SD para o empurrar até ao fim.
 
-    ![Inserir o cartão SD na entrada de cartões SD abaixo do botão de ligar/desligar](../../../../../translated_images/pt-PT/wio-sd-card.acdcbe322fa4ee7f.webp)
+    ![Inserir o cartão SD na ranhura abaixo do interruptor de alimentação](../../../../../translated_images/pt-PT/wio-sd-card.acdcbe322fa4ee7f.webp)
 
-    > 💁 Para ejetar o cartão SD, precisa de empurrá-lo ligeiramente e ele será ejetado. Será necessário usar uma ferramenta fina, como uma chave de fendas de cabeça plana ou outro cartão SD.
+    > 💁 Para ejetar o cartão SD, empurre-o ligeiramente para dentro e este será ejetado. Precisará de uma ferramenta fina para o fazer, como uma chave de fendas de ponta plana ou outro cartão SD.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

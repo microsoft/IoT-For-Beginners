@@ -1,49 +1,49 @@
-# Traduzir discurso - Raspberry Pi
+# Traduzir fala - Raspberry Pi
 
-Nesta parte da lição, vais escrever código para traduzir texto utilizando o serviço de tradução.
+Nesta parte da lição, vai escrever código para traduzir texto utilizando o serviço de tradução.
 
-## Converter texto em discurso utilizando o serviço de tradução
+## Converter texto em voz utilizando o serviço de tradução
 
-A API REST do serviço de discurso não suporta traduções diretas. Em vez disso, podes usar o serviço Translator para traduzir o texto gerado pelo serviço de conversão de discurso para texto e o texto da resposta falada. Este serviço tem uma API REST que podes usar para traduzir o texto.
+A API REST do serviço de voz não suporta traduções diretas. Em vez disso, pode utilizar o serviço Translator para traduzir o texto gerado pelo serviço de conversão de voz em texto e o texto da resposta falada. Este serviço tem uma API REST que pode utilizar para traduzir o texto.
 
-### Tarefa - usar o recurso Translator para traduzir texto
+### Tarefa - utilizar o recurso Translator para traduzir texto
 
-1. O teu temporizador inteligente terá 2 idiomas definidos - o idioma do servidor que foi usado para treinar o LUIS (o mesmo idioma também é usado para construir as mensagens para falar com o utilizador) e o idioma falado pelo utilizador. Atualiza a variável `language` para ser o idioma que será falado pelo utilizador e adiciona uma nova variável chamada `server_language` para o idioma usado para treinar o LUIS:
+1. O seu temporizador inteligente terá 2 idiomas definidos: o idioma do servidor que foi utilizado para treinar o LUIS (o mesmo idioma também é utilizado para criar as mensagens a dizer ao utilizador), e o idioma falado pelo utilizador. Atualize a `language` variável para corresponder ao idioma que será falado pelo utilizador e adicione uma nova variável chamada `server_language` para o idioma utilizado para treinar o LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Substitui `<user language>` pelo nome da localidade do idioma que vais falar, por exemplo, `fr-FR` para francês ou `zn-HK` para cantonês.
+    Substitua `<user language>` pelo nome da localidade do idioma em que vai falar, por exemplo `fr-FR` para francês ou `zn-HK` para cantonês.
 
-    Substitui `<server language>` pelo nome da localidade do idioma usado para treinar o LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Podes encontrar uma lista dos idiomas suportados e os seus nomes de localidade na [documentação de suporte de idiomas e vozes nos Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Se não falas vários idiomas, podes usar um serviço como [Bing Translate](https://www.bing.com/translator) ou [Google Translate](https://translate.google.com) para traduzir do teu idioma preferido para um idioma à tua escolha. Estes serviços podem reproduzir áudio do texto traduzido.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Por exemplo, se treinares o LUIS em inglês, mas quiseres usar francês como idioma do utilizador, podes traduzir frases como "set a 2 minute and 27 second timer" de inglês para francês usando o Bing Translate e, em seguida, usar o botão **Ouvir tradução** para falar a tradução no teu microfone.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![O botão ouvir tradução no Bing Translate](../../../../../translated_images/pt-PT/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/pt-PT/bing-translate.348aa796d6efe2a9.webp)
 
-1. Adiciona a chave da API do Translator abaixo da `speech_api_key`:
+1. Adicione a chave da API do Translator abaixo de `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Substitui `<key>` pela chave da API do recurso do serviço Translator.
+    Substitua `<key>` pela chave da API do recurso do serviço Translator.
 
-1. Acima da função `say`, define uma função `translate_text` que irá traduzir texto do idioma do servidor para o idioma do utilizador:
+1. Acima da `say` função, defina uma `translate_text` função que traduza texto do idioma do servidor para o idioma do utilizador:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Os idiomas de origem e destino são passados para esta função - a tua aplicação precisa de converter do idioma do utilizador para o idioma do servidor ao reconhecer discurso e do idioma do servidor para o idioma do utilizador ao fornecer feedback falado.
+    Os idiomas de origem e de destino são passados a esta função. A sua aplicação tem de converter do idioma do utilizador para o idioma do servidor ao reconhecer a fala e do idioma do servidor para o idioma do utilizador ao fornecer feedback falado.
 
-1. Dentro desta função, define o URL e os cabeçalhos para a chamada da API REST:
+1. Dentro desta função, defina o URL e os cabeçalhos da chamada à API REST:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     }
     ```
 
-    O URL desta API não é específico de localização; em vez disso, a localização é passada como um cabeçalho. A chave da API é usada diretamente, por isso, ao contrário do serviço de discurso, não é necessário obter um token de acesso da API emissora de tokens.
+    O URL desta API não é específico de uma localização; em vez disso, a localização é passada num cabeçalho. A chave da API é utilizada diretamente, pelo que, ao contrário do serviço de voz, não é necessário obter um token de acesso da API emissora de tokens.
 
-1. Abaixo disso, define os parâmetros e o corpo para a chamada:
+1. Abaixo, defina os parâmetros e o corpo da chamada:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     }]
     ```
 
-    Os `params` definem os parâmetros a passar para a chamada da API, passando os idiomas de origem e destino. Esta chamada irá traduzir texto no idioma `from` para o idioma `to`.
+    O `params` define os parâmetros a passar à chamada da API, incluindo os idiomas de origem e de destino. Esta chamada traduz texto no idioma `from` para o idioma `to` .
 
-    O `body` contém o texto a ser traduzido. Este é um array, pois vários blocos de texto podem ser traduzidos na mesma chamada.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Faz a chamada à API REST e obtém a resposta:
+1. Faça a chamada à API REST e obtenha a resposta:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    A resposta que retorna é um array JSON, com um item que contém as traduções. Este item tem um array para as traduções de todos os itens passados no corpo.
+    A resposta recebida é uma matriz JSON com um item que contém as traduções. Este item tem uma matriz com as traduções de todos os elementos passados no corpo.
 
     ```json
     [
@@ -95,13 +95,13 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     ]
     ```
 
-1. Retorna a propriedade `text` da primeira tradução do primeiro item no array:
+1. Devolva a `test` propriedade da primeira tradução do primeiro item da matriz:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Atualiza o loop `while True` para traduzir o texto da chamada para `convert_speech_to_text` do idioma do utilizador para o idioma do servidor:
+1. Atualize o `while True` ciclo para traduzir o texto da chamada para `convert_speech_to_text` do idioma do utilizador para o idioma do servidor:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
         device_client.send_message(message)
     ```
 
-    Este código também imprime as versões original e traduzida do texto na consola.
+    Este código também apresenta na consola as versões original e traduzida do texto.
 
-1. Atualiza a função `say` para traduzir o texto a ser dito do idioma do servidor para o idioma do utilizador:
+1. Atualize a `say` função para traduzir o texto a dizer do idioma do servidor para o idioma do utilizador:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
         play_speech(speech)
     ```
 
-    Este código também imprime as versões original e traduzida do texto na consola.
+    Este código também apresenta na consola as versões original e traduzida do texto.
 
-1. Executa o teu código. Certifica-te de que a tua aplicação de função está a funcionar e solicita um temporizador no idioma do utilizador, seja falando esse idioma tu mesmo ou usando uma aplicação de tradução.
+1. Execute o seu código. Certifique-se de que a sua aplicação de funções está em execução e peça um temporizador no idioma do utilizador, falando nesse idioma ou utilizando uma aplicação de tradução.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,11 +143,15 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Devido às diferentes formas de dizer algo em diferentes idiomas, podes obter traduções que são ligeiramente diferentes dos exemplos que deste ao LUIS. Se for o caso, adiciona mais exemplos ao LUIS, treina novamente e publica o modelo.
+    > 💁 Devido às diferentes formas de dizer algo em idiomas diferentes, pode obter traduções ligeiramente diferentes dos exemplos que forneceu ao LUIS. Se for esse o caso, adicione mais exemplos ao LUIS, volte a treinar e, em seguida, publique novamente o modelo.
 
-> 💁 Podes encontrar este código na pasta [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi).
+> 💁 Pode encontrar este código na pasta [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 O teu programa de temporizador multilingue foi um sucesso!
+😀 O seu programa de temporizador multilingue foi um sucesso!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

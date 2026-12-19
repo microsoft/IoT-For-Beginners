@@ -1,14 +1,14 @@
 # Medir a umidade do solo - Raspberry Pi
 
-Nesta parte da lição, você adicionará um sensor capacitivo de umidade do solo ao seu Raspberry Pi e lerá os valores dele.
+Nesta parte da lição, você vai adicionar um sensor capacitivo de umidade do solo ao Raspberry Pi e ler os valores obtidos.
 
 ## Hardware
 
 O Raspberry Pi precisa de um sensor capacitivo de umidade do solo.
 
-O sensor que você usará é um [Sensor Capacitivo de Umidade do Solo](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), que mede a umidade do solo detectando a capacitância do solo, uma propriedade que muda conforme a umidade do solo varia. À medida que a umidade do solo aumenta, a voltagem diminui.
+O sensor que você vai usar é um [Sensor capacitivo de umidade do solo](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), que mede a umidade do solo detectando sua capacitância, uma propriedade que muda conforme a umidade do solo muda. À medida que a umidade do solo aumenta, a tensão diminui.
 
-Este é um sensor analógico, então ele usa um pino analógico e o conversor ADC de 10 bits no Grove Base Hat do Raspberry Pi para converter a voltagem em um sinal digital de 1 a 1.023. Este sinal é então enviado via I²C pelos pinos GPIO do Raspberry Pi.
+Este é um sensor analógico, então usa um pino analógico e o ADC de 10 bits do Grove Base Hat no Pi para converter a tensão em um sinal digital de 1 a 1.023. Em seguida, isso é enviado por I<sup>2</sup>C pelos pinos GPIO do Pi.
 
 ### Conectar o sensor de umidade do solo
 
@@ -20,52 +20,52 @@ Conecte o sensor de umidade do solo.
 
 ![Um sensor de umidade do solo Grove](../../../../../translated_images/pt-BR/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Insira uma extremidade de um cabo Grove no conector do sensor de umidade do solo. Ele só encaixará de uma maneira.
+1. Insira uma das extremidades de um cabo Grove no conector do sensor de umidade do solo. Ele só encaixa em uma posição.
 
-1. Com o Raspberry Pi desligado, conecte a outra extremidade do cabo Grove ao conector analógico marcado como **A0** no Grove Base Hat conectado ao Raspberry Pi. Este conector é o segundo da direita, na fileira de conectores ao lado dos pinos GPIO.
+1. Com o Raspberry Pi desligado, conecte a outra extremidade do cabo Grove ao conector analógico marcado como **A0** no Grove Base Hat conectado ao Pi. Esse conector é o segundo a partir da direita, na fileira de conectores ao lado dos pinos GPIO.
 
 ![O sensor de umidade do solo Grove conectado ao conector A0](../../../../../translated_images/pt-BR/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
 
-1. Insira o sensor de umidade do solo no solo. Ele possui uma "linha de posição máxima" - uma linha branca atravessando o sensor. Insira o sensor até essa linha, mas não ultrapasse.
+1. Insira o sensor de umidade do solo na terra. Ele tem uma “linha de posição máxima”: uma linha branca que atravessa o sensor. Insira o sensor até essa linha, mas não além dela.
 
-![O sensor de umidade do solo Grove no solo](../../../../../translated_images/pt-BR/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![O sensor de umidade do solo Grove inserido na terra](../../../../../translated_images/pt-BR/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
 ## Programar o sensor de umidade do solo
 
-Agora o Raspberry Pi pode ser programado para usar o sensor de umidade do solo conectado.
+Agora, o Raspberry Pi pode ser programado para usar o sensor de umidade do solo conectado.
 
 ### Tarefa - programar o sensor de umidade do solo
 
 Programe o dispositivo.
 
-1. Ligue o Raspberry Pi e aguarde a inicialização.
+1. Ligue o Pi e aguarde a inicialização
 
-1. Abra o VS Code, seja diretamente no Raspberry Pi ou conectando via a extensão Remote SSH.
+1. Abra o VS Code diretamente no Pi ou conecte-se por meio da extensão Remote SSH.
 
-    > ⚠️ Você pode consultar [as instruções para configurar e abrir o VS Code no nightlight - lição 1, se necessário](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Se necessário, consulte [as instruções para configurar e iniciar o VS Code em nightlight - lição 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. No terminal, crie uma nova pasta no diretório home do usuário `pi` chamada `soil-moisture-sensor`. Crie um arquivo nesta pasta chamado `app.py`.
+1. No terminal, crie uma nova pasta no `pi` diretório inicial do usuário chamada `soil-moisture-sensor`. Crie um arquivo nessa pasta chamado `app.py`.
 
-1. Abra esta pasta no VS Code.
+1. Abra essa pasta no VS Code
 
-1. Adicione o seguinte código ao arquivo `app.py` para importar algumas bibliotecas necessárias:
+1. Adicione o código a seguir ao arquivo `app.py` para importar algumas bibliotecas necessárias:
 
     ```python
     import time
     from grove.adc import ADC
     ```
 
-    A instrução `import time` importa o módulo `time`, que será usado mais tarde nesta tarefa.
+    A `import time` instrução importa o `time` módulo que será usado mais adiante nesta tarefa.
 
-    A instrução `from grove.adc import ADC` importa o `ADC` das bibliotecas Python do Grove. Esta biblioteca contém código para interagir com o conversor analógico-digital no Grove Base Hat e ler voltagens de sensores analógicos.
+    The `from grove.adc import ADC` statement imports the `ADC` from the Grove Python libraries. This library has code to interact with the analog to digital converter on the Pi base hat and read voltages from analog sensors.
 
-1. Adicione o seguinte código abaixo para criar uma instância da classe `ADC`:
+1. Adicione o código a seguir abaixo para criar uma instância da `ADC` classe:
 
     ```python
     adc = ADC()
     ```
 
-1. Adicione um loop infinito que leia o ADC no pino A0 e escreva o resultado no console. Este loop pode então aguardar 10 segundos entre as leituras.
+1. Adicione um loop infinito que leia os dados deste ADC no pino A0 e escreva o resultado no console. O loop pode então aguardar 10 segundos entre as leituras.
 
     ```python
     while True:
@@ -75,7 +75,7 @@ Programe o dispositivo.
         time.sleep(10)
     ```
 
-1. Execute o aplicativo Python. Você verá as medições de umidade do solo sendo exibidas no console. Adicione um pouco de água ao solo ou remova o sensor do solo e veja o valor mudar.
+1. Execute o aplicativo Python. As medições de umidade do solo serão exibidas no console. Adicione um pouco de água à terra ou retire o sensor dela e veja o valor mudar.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -87,13 +87,15 @@ Programe o dispositivo.
     Soil Moisture: 388
     ```
 
-    No exemplo de saída acima, você pode ver a voltagem cair à medida que a água é adicionada.
+    No exemplo de saída acima, você pode ver a tensão cair à medida que a água é adicionada.
 
-> 💁 Você pode encontrar este código na pasta [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi).
+> 💁 Você encontra este código em [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) (a pasta).
 
-😀 Seu programa para o sensor de umidade do solo foi um sucesso!
+😀 O programa do sensor de umidade do solo funcionou!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional feita por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

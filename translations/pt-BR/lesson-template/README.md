@@ -1,20 +1,20 @@
-# [Tópico da Aula]
+# [Lesson Topic]
 
-![Incorporar um vídeo aqui](../../../lesson-template/video-url)
+![Insira um vídeo aqui](../../../lesson-template/video-url)
 
-## [Quiz pré-aula](../../../lesson-template/quiz-url)
+## [Questionário pré-aula](../../../lesson-template/quiz-url)
 
-[Descreva o que vamos aprender]
+[Describe what we will learn]
 
 ### Introdução
 
 Descreva o que será abordado
 
-> Notas
+> Observações
 
-### Pré-requisitos
+### Pré-requisito
 
-Quais etapas devem ter sido concluídas antes desta aula?
+Quais etapas devem ter sido abordadas antes desta aula?
 
 ### Preparação
 
@@ -22,35 +22,37 @@ Etapas preparatórias para iniciar esta aula
 
 ---
 
-[Progrida pelo conteúdo em blocos]
+[Step through content in blocks]
 
-## [Tópico 1]
+## [Topic 1]
 
 ### Tarefa:
 
-Trabalhem juntos para aprimorar progressivamente sua base de código e construir o projeto com código compartilhado:
+Trabalhem juntos para aprimorar gradualmente sua base de código e criar o projeto com código compartilhado:
 
 ```html
 code blocks
 ```
 
-✅ Verificação de Conhecimento - aproveite este momento para expandir o conhecimento dos alunos com perguntas abertas
+✅ Verificação de conhecimentos — aproveite este momento para aprofundar os conhecimentos dos alunos com perguntas abertas
 
-## [Tópico 2]
+## [Topic 2]
 
-## [Tópico 3]
+## [Topic 3]
 
-🚀 Desafio: Adicione um desafio para os alunos trabalharem colaborativamente em sala de aula para aprimorar o projeto
+🚀 Desafio: proponha um desafio para os alunos trabalharem juntos em sala de aula e aprimorarem o projeto
 
-Opcional: adicione uma captura de tela da interface do usuário da aula concluída, se apropriado
+Opcional: adicione uma captura de tela da interface concluída nesta aula, se for apropriado
 
-## [Quiz pós-aula](../../../lesson-template/quiz-url)
+## [Questionário pós-aula](../../../lesson-template/quiz-url)
 
-## Revisão & Estudo Individual
+## Revisão e estudo autônomo
 
-**Entrega da Tarefa [MM/AA]**: [Nome da Tarefa](assignment.md)
+**Entrega da tarefa [MM/YY]**: [Nome da tarefa](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

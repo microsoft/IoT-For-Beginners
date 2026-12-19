@@ -4,23 +4,23 @@ Nesta parte da lição, você usará o sensor de luz do seu Wio Terminal.
 
 ## Hardware
 
-O sensor para esta lição é um **sensor de luz** que utiliza um [fotodiodo](https://wikipedia.org/wiki/Fotodiodo) para converter luz em um sinal elétrico. Este é um sensor analógico que envia um valor inteiro de 0 a 1.023, indicando uma quantidade relativa de luz que não corresponde a nenhuma unidade de medida padrão, como [lux](https://wikipedia.org/wiki/Lux).
+O sensor desta lição é um **sensor de luz** que usa um [fotodiodo](https://wikipedia.org/wiki/Photodiode) para converter a luz em um sinal elétrico. Esse é um sensor analógico que envia um valor inteiro de 0 a 1.023 indicando uma quantidade relativa de luz, que não corresponde a nenhuma unidade de medida padrão, como [lux](https://wikipedia.org/wiki/Lux).
 
-O sensor de luz está integrado ao Wio Terminal e é visível através da janela de plástico transparente na parte traseira.
+O sensor de luz é integrado ao Wio Terminal e pode ser visto através da janela de plástico transparente na parte de trás.
 
-![O sensor de luz na parte traseira do Wio Terminal](../../../../../translated_images/pt-BR/wio-light-sensor.b1f529f3c95f5165.webp)
+![O sensor de luz na parte de trás do Wio Terminal](../../../../../translated_images/pt-BR/wio-light-sensor.b1f529f3c95f5165.webp)
 
 ## Programar o sensor de luz
 
-Agora o dispositivo pode ser programado para usar o sensor de luz integrado.
+Agora, o dispositivo pode ser programado para usar o sensor de luz integrado.
 
 ### Tarefa
 
-Programar o dispositivo.
+Programe o dispositivo.
 
-1. Abra o projeto de luz noturna no VS Code que você criou na parte anterior desta tarefa.
+1. Abra no VS Code o projeto nightlight que você criou na parte anterior desta tarefa
 
-1. Adicione a seguinte linha ao final da função `setup`:
+1. Adicione a seguinte linha ao final da `setup` função:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
@@ -28,11 +28,11 @@ Programar o dispositivo.
 
     Esta linha configura os pinos usados para se comunicar com o hardware do sensor.
 
-    O pino `WIO_LIGHT` é o número do pino GPIO conectado ao sensor de luz integrado. Este pino é configurado como `INPUT`, o que significa que ele se conecta a um sensor e os dados serão lidos do pino.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Exclua o conteúdo da função `loop`.
+1. Exclua o conteúdo da `loop` função.
 
-1. Adicione o seguinte código à função `loop`, que agora está vazia.
+1. Adicione o seguinte código à `loop` função agora vazia.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Programar o dispositivo.
     Serial.println(light);
     ```
 
-    Este código lê um valor analógico do pino `WIO_LIGHT`. Ele lê um valor de 0 a 1.023 do sensor de luz integrado. Este valor é então enviado para a porta serial para que você possa lê-lo no Monitor Serial enquanto este código estiver em execução. `Serial.print` escreve o texto sem uma nova linha no final, então cada linha começará com `Light value:` e terminará com o valor real da luz.
+    Este código lê um valor analógico do `WIO_LIGHT` pino. Isso lê um valor de 0 a 1.023 do sensor de luz integrado. Esse valor é então enviado à porta serial para que você possa lê-lo no Monitor Serial enquanto esse código estiver em execução. `Serial.print` escreve o texto sem uma quebra de linha no final, então cada linha começará com `Light value:` e terminará com o valor real da luz.
 
-1. Adicione um pequeno atraso de um segundo (1.000ms) no final do `loop`, já que os níveis de luz não precisam ser verificados continuamente. Um atraso reduz o consumo de energia do dispositivo.
+1. Adicione um pequeno atraso de um segundo (1.000 ms) ao final da `loop` pois os níveis de luz não precisam ser verificados continuamente. Um atraso reduz o consumo de energia do dispositivo.
 
     ```cpp
     delay(1000);
     ```
 
-1. Reconecte o Wio Terminal ao seu computador e carregue o novo código como você fez anteriormente.
+1. Reconecte o Wio Terminal ao computador e carregue o novo código como fez antes.
 
-1. Conecte o Monitor Serial. Os valores de luz serão exibidos no terminal. Cubra e descubra o sensor de luz na parte traseira do Wio Terminal, e os valores irão mudar.
+1. Conecte o Monitor Serial. Os valores de luz serão exibidos no terminal. Cubra e descubra o sensor de luz na parte de trás do Wio Terminal, e os valores mudarão.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Programar o dispositivo.
     Light value: 344
     ```
 
-> 💁 Você pode encontrar este código na pasta [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal).
+> 💁 Você pode encontrar este código na pasta [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) correspondente.
 
-😀 Adicionar um sensor ao seu programa de luz noturna foi um sucesso!
+😀 Foi um sucesso adicionar um sensor ao programa da luz noturna.!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
