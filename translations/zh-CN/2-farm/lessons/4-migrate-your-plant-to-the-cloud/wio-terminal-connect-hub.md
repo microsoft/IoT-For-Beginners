@@ -1,16 +1,16 @@
-# 将您的 IoT 设备连接到云端 - Wio Terminal
+# 将 IoT 设备连接到云端 - Wio Terminal
 
-在本课程的这一部分，您将把 Wio Terminal 连接到 IoT Hub，以发送遥测数据并接收命令。
+在本课的这一部分，你将把 Wio Terminal 连接到 IoT Hub，以发送遥测数据并接收命令。
 
 ## 将设备连接到 IoT Hub
 
-下一步是将您的设备连接到 IoT Hub。
+下一步是将设备连接到 IoT Hub。
 
 ### 任务 - 连接到 IoT Hub
 
-1. 在 VS Code 中打开 `soil-moisture-sensor` 项目。
+1. 在 VS Code 中打开 `soil-moisture-sensor` 项目
 
-1. 打开 `platformio.ini` 文件。移除 `knolleary/PubSubClient` 库依赖项。该库用于连接到公共 MQTT 代理，但连接到 IoT Hub时不需要。
+1. 打开 `platformio.ini` 文件。删除 `knolleary/PubSubClient` 库依赖项。它用于连接到公共 MQTT 代理，连接到 IoT Hub 时不需要它。
 
 1. 添加以下库依赖项：
 
@@ -23,27 +23,27 @@
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    `Seeed Arduino RTC` 库提供与 Wio Terminal 的实时时钟交互的代码，用于跟踪时间。其余库允许您的 IoT 设备连接到 IoT Hub。
+    该 `Seeed Arduino RTC` 库提供了用于与 Wio Terminal 中实时时钟交互的代码，可用于跟踪时间。其余库允许 IoT 设备连接到 IoT Hub。
 
-1. 在 `platformio.ini` 文件底部添加以下内容：
+1. 在 `platformio.ini` 文件的末尾添加以下内容：
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    这设置了一个编译器标志，在编译 Arduino IoT Hub 代码时需要。
+    这会设置一个编译 Arduino IoT Hub 代码时需要的编译器标志。
 
-1. 打开 `config.h` 头文件。移除所有 MQTT 设置，并添加以下设备连接字符串常量：
+1. 打开 `config.h` 头文件。删除所有 MQTT 设置，并添加以下常量来保存设备连接字符串：
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    将 `<connection string>` 替换为您之前复制的设备连接字符串。
+    将 `<connection string>` 替换为你之前复制的设备连接字符串。
 
-1. 连接到 IoT Hub 使用基于时间的令牌。这意味着 IoT 设备需要知道当前时间。与 Windows、macOS 或 Linux 等操作系统不同，微控制器不会自动通过互联网同步当前时间。这意味着您需要添加代码从 [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) 服务器获取当前时间。一旦时间被检索，可以将其存储在 Wio Terminal 的实时时钟中，允许在设备未断电的情况下稍后请求正确时间。添加一个名为 `ntp.h` 的新文件，并包含以下代码：
+1. 与 IoT Hub 的连接使用基于时间的令牌。这意味着 IoT 设备需要知道当前时间。与 Windows、macOS 或 Linux 等操作系统不同，微控制器不会自动通过互联网同步当前时间。这意味着你需要添加代码，从 [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) 服务器获取当前时间。获取时间后，可以将其存储在 Wio Terminal 的实时时钟中，以便之后请求正确的时间，前提是设备没有断电。新建一个名为 `ntp.h` 的文件，并添加以下代码：
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@
     }
     ```
 
-    这些代码的细节超出了本课程的范围。它定义了一个名为 `initTime` 的函数，该函数从 NTP 服务器获取当前时间并用它设置 Wio Terminal 的时钟。
+    本课不涉及这段代码的详细信息。它定义了一个名为 `initTime` 的函数，用于从 NTP 服务器获取当前时间，并用它设置 Wio Terminal 上的时钟。
 
-1. 打开 `main.cpp` 文件，移除所有 MQTT 代码，包括 `PubSubClient.h` 头文件、`PubSubClient` 变量的声明、`reconnectMQTTClient` 和 `createMQTTClient` 方法，以及对这些变量和方法的任何调用。该文件应仅包含连接到 WiFi、获取土壤湿度并创建 JSON 文档的代码。
+1. 打开 `main.cpp` 文件并删除所有 MQTT 代码，包括 `PubSubClient.h` 头文件、对 `PubSubClient` 变量的声明、 `reconnectMQTTClient` 和 `createMQTTClient` 方法，以及对这些变量和方法的任何调用。此文件中只应包含连接 WiFi、获取土壤湿度并据此创建 JSON 文档的代码。
 
-1. 在 `main.cpp` 文件顶部添加以下 `#include` 指令，以包含 IoT Hub 库和设置时间的头文件：
+1. 添加以下 `#include` 指令到 `main.cpp` 文件的顶部，以包含 IoT Hub 库的头文件，并设置时间：
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@
     #include "ntp.h"
     ```
 
-1. 在 `setup` 函数末尾添加以下调用以设置当前时间：
+1. 在 `setup` 函数的末尾添加以下调用，以设置当前时间：
 
     ```cpp
     initTime();
     ```
 
-1. 在文件顶部的 `#include` 指令下方添加以下变量声明：
+1. 在文件顶部的 include 指令下方添加以下变量声明：
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    这声明了一个 `IOTHUB_DEVICE_CLIENT_LL_HANDLE`，用于连接到 IoT Hub 的句柄。
+    这会声明一个 `IOTHUB_DEVICE_CLIENT_LL_HANDLE`，即用于连接到 IoT Hub 的句柄。
 
-1. 在此下方添加以下代码：
+1. 在其下方添加以下代码：
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@
     }
     ```
 
-    这声明了一个回调函数，当连接到 IoT Hub 的状态发生变化（例如连接或断开连接）时会被调用。状态会发送到串口。
+    这会声明一个回调函数，当与 IoT Hub 的连接状态发生变化（例如连接或断开连接）时，将调用该函数。状态会发送到串行端口。
 
-1. 在此下方添加一个函数以连接到 IoT Hub：
+1. 在其下方添加一个连接到 IoT Hub 的函数：
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@
     }
     ```
 
-    此代码初始化 IoT Hub 库代码，然后使用 `config.h` 头文件中的连接字符串创建连接。此连接基于 MQTT。如果连接失败，错误信息会发送到串口——如果您在输出中看到此信息，请检查连接字符串。最后设置连接状态回调。
+    这段代码会初始化 IoT Hub 库代码，然后使用 `config.h` 头文件中的连接字符串创建连接。此连接基于 MQTT。如果连接失败，相关信息会发送到串行端口——如果在输出中看到此信息，请检查连接字符串。最后，设置连接状态回调。
 
-1. 在 `setup` 函数中调用此函数，位置在 `initTime` 调用下方：
+1. 在 `setup` 函数中，在调用 `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. 与 MQTT 客户端类似，此代码运行在单线程上，因此需要时间处理由 Hub 发送和发送到 Hub 的消息。在 `loop` 函数顶部添加以下内容以实现此功能：
+1. 之后调用此函数。与 MQTT 客户端一样，这段代码在单个线程上运行，因此需要留出时间来处理 Hub 发送和接收的消息。将以下内容添加到 `loop` 函数的顶部，以实现此目的：
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. 构建并上传此代码。您将在串口监视器中看到连接：
+1. 构建并上传此代码。你会在串行监视器中看到连接信息：
 
     ```output
     Connecting to WiFi..
@@ -179,13 +179,13 @@
     The device client is connected to iothub
     ```
 
-    在输出中，您可以看到 NTP 时间被获取，然后设备客户端连接。连接可能需要几秒钟，因此在设备连接时，您可能会在输出中看到土壤湿度。
+    在输出中，你可以看到获取到的 NTP 时间，随后是设备客户端建立连接。连接可能需要几秒钟，因此设备连接期间，你可能会在输出中看到土壤湿度。
 
-    > 💁 您可以使用像 [unixtimestamp.com](https://www.unixtimestamp.com) 这样的网站将 NTP 的 UNIX 时间转换为更易读的格式。
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## 发送遥测数据
 
-现在您的设备已连接，您可以将遥测数据发送到 IoT Hub，而不是 MQTT 代理。
+现在设备已连接，你可以将遥测数据发送到 IoT Hub，而不是 MQTT 代理。
 
 ### 任务 - 发送遥测数据
 
@@ -200,9 +200,9 @@
     }
     ```
 
-    此代码从传递的字符串参数创建一个 IoT Hub 消息，将其发送到 Hub，然后清理消息对象。
+    这段代码根据作为参数传入的字符串创建一条 IoT Hub 消息，将其发送到 Hub，然后清理消息对象。
 
-1. 在 `loop` 函数中调用此代码，位置在将遥测数据发送到串口的行之后：
+1. 在 `loop` 函数中调用此代码，紧接在将遥测数据发送到串行端口的那一行之后：
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,7 +210,7 @@
 
 ## 处理命令
 
-您的设备需要处理来自服务器代码的命令以控制继电器。这是通过直接方法请求发送的。
+设备需要处理来自服务器代码的命令，以控制继电器。该命令以直接方法请求的形式发送。
 
 ## 任务 - 处理直接方法请求
 
@@ -232,9 +232,9 @@
     }
     ```
 
-    此代码定义了一个回调方法，当 IoT Hub 库收到直接方法请求时会调用该方法。请求的方法通过 `method_name` 参数传递。此函数将调用的方法打印到串口，然后根据方法名称打开或关闭继电器。
+    这段代码定义了一个回调方法，当 IoT Hub 库收到直接方法请求时可以调用该方法。请求的方法会通过 `method_name` 参数传入。此函数会将被调用的方法打印到串行端口，然后根据方法名称打开或关闭继电器。
 
-    > 💁 这也可以通过单个直接方法请求实现，将继电器的期望状态作为有效负载传递，该有效负载可以通过方法请求传递并从 `payload` 参数中获取。
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
 1. 在 `directMethodCallback` 函数末尾添加以下代码：
 
@@ -248,7 +248,7 @@
     return IOTHUB_CLIENT_OK;
     ```
 
-    直接方法请求需要响应，响应分为两部分——文本响应和返回码。此代码将创建以下 JSON 文档作为结果：
+    直接方法请求需要响应，响应分为两部分——文本响应和返回代码。这段代码会创建如下 JSON 文档作为结果：
 
     ```JSON
     {
@@ -256,15 +256,15 @@
     }
     ```
 
-    然后将其复制到 `response` 参数中，并在 `response_size` 参数中设置响应的大小。此代码随后返回 `IOTHUB_CLIENT_OK`，表示方法已正确处理。
+    然后将其复制到 `response` 参数中，并在 `response_size` 参数中设置此响应的大小。然后，这段代码返回 `IOTHUB_CLIENT_OK` ，表示方法已成功处理。
 
-1. 在 `connectIoTHub` 函数末尾添加以下代码以连接回调：
+1. 在 `connectIoTHub` 函数末尾添加以下内容，以连接回调：
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. `loop` 函数将调用 `IoTHubDeviceClient_LL_DoWork` 函数以处理 IoT Hub 发送的事件。由于 `delay` 的原因，这仅每 10 秒调用一次，这意味着直接方法每 10 秒才会处理一次。为了提高效率，可以将 10 秒的延迟分成多个较短的延迟，每次调用 `IoTHubDeviceClient_LL_DoWork`。为此，在 `loop` 函数上方添加以下代码：
+1. 该 `loop` 函数会调用 `IoTHubDeviceClient_LL_DoWork` 函数来处理 IoT Hub 发送的事件。由于 `delay`，该函数每 10 秒才调用一次，这意味着直接方法也只能每 10 秒处理一次。为了提高效率，可以将 10 秒的延迟拆分为许多较短的延迟，并在每次延迟时调用 `IoTHubDeviceClient_LL_DoWork` 。为此，在 `loop` 函数上方添加以下代码：
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,17 +279,21 @@
     }
     ```
 
-    此代码将重复循环，调用 `IoTHubDeviceClient_LL_DoWork` 并每次延迟 100 毫秒。它会根据 `delay_time` 参数的值重复多次。这意味着设备最多等待 100 毫秒来处理直接方法请求。
+    这段代码会循环执行，反复调用 `IoTHubDeviceClient_LL_DoWork` 并在每次调用后延迟 100 毫秒。它会根据  `delay_time` 参数给定的时长，按需重复执行。这意味着设备等待处理直接方法请求的时间最长为 100 毫秒。
 
-1. 在 `loop` 函数中，移除对 `IoTHubDeviceClient_LL_DoWork` 的调用，并将 `delay(10000)` 替换为以下代码以调用新函数：
+1. 在 `loop` 函数中，删除对 `IoTHubDeviceClient_LL_DoWork`的调用，并将 `delay(10000)` 调用替换为以下内容，以调用这个新函数：
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 您可以在 [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) 文件夹中找到此代码。
+> 💁 你可以在 [代码的/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) 文件夹中找到这段代码。
 
-😀 您的土壤湿度传感器程序已连接到 IoT Hub！
+😀 你的土壤湿度传感器程序已连接到 IoT Hub!
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。我们对因使用此翻译而产生的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

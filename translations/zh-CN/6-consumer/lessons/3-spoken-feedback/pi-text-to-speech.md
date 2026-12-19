@@ -1,14 +1,14 @@
-# 文本转语音 - 树莓派
+# 文本转语音 - Raspberry Pi
 
-在本课的这一部分，你将编写代码，通过语音服务将文本转换为语音。
+在本课的这一部分中，你将编写代码，使用语音服务将文本转换为语音。
 
 ## 使用语音服务将文本转换为语音
 
-可以通过 REST API 将文本发送到语音服务，以获取可以在你的 IoT 设备上播放的音频文件。在请求语音时，你需要指定使用的语音，因为语音可以通过多种不同的声音生成。
+可以使用 REST API 将文本发送到语音服务，以获取可在 IoT 设备上播放的音频文件。请求语音时，你需要指定要使用的声音，因为语音可以使用多种不同的声音生成。
 
-每种语言都支持一系列不同的声音，你可以通过向语音服务发送 REST 请求来获取每种语言支持的声音列表。
+每种语言都支持多种不同的声音，你可以向语音服务发送 REST 请求，获取每种语言支持的声音列表。
 
-### 任务 - 获取语音
+### 任务 - 获取声音
 
 1. 在 VS Code 中打开 `smart-timer` 项目。
 
@@ -32,11 +32,11 @@
     print(f'Using voice {voice}')
     ```
 
-    此代码定义了一个名为 `get_voice` 的函数，该函数使用语音服务获取声音列表。然后，它找到与正在使用的语言匹配的第一个声音。
+    这段代码定义了一个名为 `get_voice` 的函数，它使用语音服务获取声音列表。然后，它会查找与所用语言匹配的第一个声音。
 
-    该函数随后被调用以存储第一个声音，并将声音名称打印到控制台。此声音可以请求一次，并在每次调用文本转语音时使用该值。
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 你可以从 [Microsoft Docs 上的语言和语音支持文档](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech) 获取支持的声音的完整列表。如果你想使用特定的声音，可以删除此函数并将声音名称硬编码为文档中的声音名称。例如：
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
@@ -44,21 +44,21 @@
 
 ### 任务 - 将文本转换为语音
 
-1. 在此代码下方，定义一个常量，用于从语音服务中检索音频格式。当你请求音频时，可以选择多种不同的格式。
+1. 在其下方，定义一个常量，用于指定从语音服务获取的音频格式。请求音频时，可以选择多种不同的格式。
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    你可以使用的格式取决于你的硬件。如果在播放音频时遇到 `Invalid sample rate` 错误，请将其更改为其他值。你可以在 [Microsoft Docs 上的文本转语音 REST API 文档](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs) 中找到支持的值列表。你需要使用 `riff` 格式音频，可以尝试的值包括 `riff-16khz-16bit-mono-pcm`、`riff-24khz-16bit-mono-pcm` 和 `riff-48khz-16bit-mono-pcm`。
+    可使用的格式取决于你的硬件。如果你遇到 `Invalid sample rate` 播放音频时出错，请将其更改为其他值。你可以在 [Microsoft Docs 上的文本转语音 REST API 文档](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs)中找到支持的值列表。你需要使用 `riff` 格式的音频，可以尝试的值包括 `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` 和 `riff-48khz-16bit-mono-pcm`.
 
-1. 在此代码下方，声明一个名为 `get_speech` 的函数，该函数将使用语音服务 REST API 将文本转换为语音：
+1. 在其下方，声明一个名为 `get_speech` 的函数，它将使用语音服务 REST API 将文本转换为语音：
 
     ```python
     def get_speech(text):
     ```
 
-1. 在 `get_speech` 函数中，定义要调用的 URL 和需要传递的请求头：
+1. 在 `get_speech` 函数中，定义要调用的 URL 和要传递的标头：
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,9 +70,9 @@
         }
     ```
 
-    这设置了请求头以使用生成的访问令牌，将内容设置为 SSML，并定义所需的音频格式。
+    这段代码设置标头，以便使用生成的访问令牌，将内容设为 SSML，并指定所需的音频格式。
 
-1. 在此代码下方，定义要发送到 REST API 的 SSML：
+1. 在其下方，定义要发送到 REST API 的 SSML：
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,9 +82,9 @@
     ssml += '</speak>'
     ```
 
-    此 SSML 设置了要使用的语言和声音，以及要转换的文本。
+    此 SSML 设置了语言和要使用的声音，以及要转换的文本。
 
-1. 最后，在此函数中添加代码以发出 REST 请求并返回二进制音频数据：
+1. 最后，在此函数中添加代码来发出 REST 请求并返回二进制音频数据：
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
@@ -99,7 +99,7 @@
     def play_speech(speech):
     ```
 
-1. 传递给此函数的 `speech` 是 REST API 返回的二进制音频数据。使用以下代码将其作为波形文件打开，并传递给 PyAudio 以播放音频：
+1. 传递给此函数的 `speech` 将是 REST API 返回的二进制音频数据。使用以下代码将其作为 wave 文件打开，并传递给 PyAudio 来播放音频：
 
     ```python
     def play_speech(speech):
@@ -120,26 +120,30 @@
             stream.close()
     ```
 
-    此代码使用 PyAudio 流，与捕获音频的方式相同。不同之处在于，此流设置为输出流，并从音频数据中读取数据并推送到流中。
+    这段代码使用 PyAudio 流，与采集音频时相同。不同之处在于，此处的流被设为输出流，数据从音频数据中读取并推送到流中。
 
-    流的详细信息（如采样率）不是硬编码的，而是从音频数据中读取的。
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
-1. 将 `say` 函数的内容替换为以下代码：
+1. 将 `say` 函数的内容替换为以下内容：
 
     ```python
     speech = get_speech(text)
     play_speech(speech)
     ```
 
-    此代码将文本转换为二进制音频数据，并播放音频。
+    这段代码将文本转换为二进制音频数据，并播放音频。
 
-1. 运行应用程序，并确保函数应用程序也在运行。设置一些计时器，你会听到语音响应，告诉你计时器已设置，然后在计时器完成时听到另一个语音响应。
+1. 运行应用，并确保函数应用也在运行。设置一些计时器，你会听到语音提示计时器已设置；计时器结束时，还会听到另一条语音提示。
 
-    如果遇到 `Invalid sample rate` 错误，请按照上述说明更改 `playback_format`。
+    如果遇到 `Invalid sample rate` 错误，请按上述说明更改 `playback_format` 。
 
-> 💁 你可以在 [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) 文件夹中找到此代码。
+> 你可以在 [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) 文件夹中找到这段代码。
 
-😀 你的计时器程序运行成功！
+😀 你的计时器程序运行成功!
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。对于因使用本翻译而引起的任何误解或误读，我们不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

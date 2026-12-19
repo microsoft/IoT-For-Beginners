@@ -1,20 +1,20 @@
 # طبقه‌بندی یک تصویر - Wio Terminal
 
-در این بخش از درس، تصویر گرفته‌شده توسط دوربین را به سرویس Custom Vision ارسال می‌کنید تا آن را طبقه‌بندی کند.
+در این بخش از درس، تصویری را که دوربین ثبت کرده است برای طبقه‌بندی به سرویس Custom Vision می‌فرستید.
 
 ## طبقه‌بندی یک تصویر
 
-سرویس Custom Vision دارای یک API REST است که می‌توانید از Wio Terminal برای طبقه‌بندی تصاویر به آن فراخوانی کنید. این API REST از طریق یک اتصال HTTPS - یک اتصال امن HTTP - قابل دسترسی است.
+سرویس Custom Vision دارای یک REST API است که می‌توانید از Wio Terminal برای طبقه‌بندی تصاویر فراخوانی کنید. دسترسی به این REST API از طریق اتصال HTTPS انجام می‌شود؛ یعنی یک اتصال HTTP امن.
 
-هنگام تعامل با نقاط پایانی HTTPS، کد کلاینت باید گواهی کلید عمومی را از سروری که به آن دسترسی دارد درخواست کند و از آن برای رمزگذاری ترافیکی که ارسال می‌کند استفاده کند. مرورگر وب شما این کار را به‌صورت خودکار انجام می‌دهد، اما میکروکنترلرها این قابلیت را ندارند. شما باید این گواهی را به‌صورت دستی درخواست کرده و از آن برای ایجاد یک اتصال امن به API REST استفاده کنید. این گواهی‌ها تغییر نمی‌کنند، بنابراین وقتی یک گواهی دارید، می‌توانید آن را به‌صورت سخت‌افزاری در برنامه خود کدنویسی کنید.
+هنگام تعامل با نقاط پایانی HTTPS، کد کلاینت باید گواهی کلید عمومی را از سروری که به آن دسترسی پیدا می‌کند درخواست کند و از آن برای رمزگذاری داده‌هایی که می‌فرستد استفاده کند. مرورگر وب شما این کار را به‌طور خودکار انجام می‌دهد، اما میکروکنترلرها چنین کاری نمی‌کنند. باید این گواهی را به‌صورت دستی درخواست کنید و برای ایجاد اتصالی امن به REST API از آن استفاده کنید. این گواهی‌ها تغییر نمی‌کنند؛ بنابراین پس از دریافت گواهی، می‌توانید آن را به‌صورت ثابت در برنامه‌تان قرار دهید.
 
-این گواهی‌ها شامل کلیدهای عمومی هستند و نیازی به نگهداری امن ندارند. می‌توانید از آن‌ها در کد منبع خود استفاده کنید و آن‌ها را به‌صورت عمومی در مکان‌هایی مانند GitHub به اشتراک بگذارید.
+این گواهی‌ها حاوی کلیدهای عمومی هستند و نیازی نیست محرمانه نگه داشته شوند. می‌توانید از آن‌ها در کد منبع خود استفاده کنید و در مکان‌های عمومی مانند GitHub به اشتراک بگذارید.
 
-### وظیفه - تنظیم یک کلاینت SSL
+### وظیفه - راه‌اندازی یک کلاینت SSL
 
-1. اگر پروژه اپلیکیشن `fruit-quality-detector` باز نیست، آن را باز کنید.
+1. باز کنید `fruit-quality-detector` پروژه app را، اگر از قبل باز نیست.
 
-1. فایل هدر `config.h` را باز کنید و کد زیر را اضافه کنید:
+1. باز کنید `config.h` فایل header را و موارد زیر را به آن اضافه کنید:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,31 +54,31 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    این گواهی *Microsoft Azure DigiCert Global Root G2* است - یکی از گواهی‌هایی که به‌صورت جهانی توسط بسیاری از سرویس‌های Azure استفاده می‌شود.
+    این *گواهی Microsoft Azure DigiCert Global Root G2* است؛ این یکی از گواهی‌هایی است که بسیاری از سرویس‌های Azure در سراسر جهان از آن استفاده می‌کنند.
 
-    > 💁 برای مشاهده اینکه این گواهی مورد استفاده است، دستور زیر را در macOS یا Linux اجرا کنید. اگر از ویندوز استفاده می‌کنید، می‌توانید این دستور را با استفاده از [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) اجرا کنید:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > خروجی گواهی DigiCert Global Root G2 را لیست خواهد کرد.
+    > خروجی، گواهی DigiCert Global Root G2 را فهرست می‌کند.
 
-1. فایل `main.cpp` را باز کنید و دستور include زیر را اضافه کنید:
+1. باز کنید `main.cpp` و دستور include زیر را اضافه کنید:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. زیر دستورات include، یک نمونه از `WifiClientSecure` تعریف کنید:
+1. در زیر دستورهای include، یک نمونه از `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    این کلاس شامل کدی برای ارتباط با نقاط پایانی وب از طریق HTTPS است.
+    را تعریف کنید. این کلاس شامل کدی برای برقراری ارتباط با نقاط پایانی وب از طریق HTTPS است.
 
-1. در متد `connectWiFi`، `WiFiClientSecure` را تنظیم کنید تا از گواهی DigiCert Global Root G2 استفاده کند:
+1. در متد `connectWiFi` ، تنظیم کنید که WiFiClientSecure از گواهی DigiCert Global Root G2 استفاده کند:
 
     ```cpp
     client.setCACert(CERTIFICATE);
@@ -86,30 +86,30 @@
 
 ### وظیفه - طبقه‌بندی یک تصویر
 
-1. خط زیر را به‌عنوان یک خط اضافی به لیست `lib_deps` در فایل `platformio.ini` اضافه کنید:
+1. موارد زیر را به‌عنوان یک خط اضافی به `lib_deps` فهرست در فایل `platformio.ini` اضافه کنید:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    این خط [ArduinoJson](https://arduinojson.org)، یک کتابخانه JSON برای Arduino را وارد می‌کند و برای رمزگشایی پاسخ JSON از API REST استفاده خواهد شد.
+    این، [ArduinoJson](https://arduinojson.org)را وارد می‌کند؛ یک کتابخانه JSON برای Arduino که برای رمزگشایی پاسخ JSON از REST API استفاده خواهد شد.
 
-1. در `config.h`، ثابت‌هایی برای URL پیش‌بینی و کلید از سرویس Custom Vision اضافه کنید:
+1. در `config.h`، ثابت‌هایی برای URL پیش‌بینی و کلید سرویس Custom Vision اضافه کنید:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` را با URL پیش‌بینی از Custom Vision جایگزین کنید. `<PREDICTION_KEY>` را با کلید پیش‌بینی جایگزین کنید.
+    جایگزین کنید `<PREDICTION_URL>` را با URL پیش‌بینی از Custom Vision. جایگزین کنید `<PREDICTION_KEY>` را با کلید پیش‌بینی.
 
-1. در `main.cpp`، یک دستور include برای کتابخانه ArduinoJson اضافه کنید:
+1. در `main.cpp`، دستور include مربوط به کتابخانه ArduinoJson را اضافه کنید:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. تابع زیر را به `main.cpp`، بالای تابع `buttonPressed` اضافه کنید:
+1. تابع زیر را به `main.cpp`اضافه کنید، بالای تابع `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@
     }
     ```
 
-    این کد با تعریف یک `HTTPClient` شروع می‌شود - کلاسی که شامل متدهایی برای تعامل با API‌های REST است. سپس کلاینت را با استفاده از نمونه `WiFiClientSecure` که با کلید عمومی Azure تنظیم شده است، به URL پیش‌بینی متصل می‌کند.
+    این کد با تعریف یک `HTTPClient` آغاز می‌شود؛ کلاسی که متدهایی برای تعامل با REST APIها دارد. سپس کلاینت را با استفاده از نمونه `WiFiClientSecure` که با کلید عمومی Azure پیکربندی شده بود، به URL پیش‌بینی متصل می‌کند.
 
-    پس از اتصال، هدرهایی ارسال می‌شود - اطلاعاتی درباره درخواست آینده که قرار است علیه API REST انجام شود. هدر `Content-Type` نشان می‌دهد که فراخوانی API داده‌های باینری خام ارسال خواهد کرد، و هدر `Prediction-Key` کلید پیش‌بینی Custom Vision را ارسال می‌کند.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    سپس یک درخواست POST به کلاینت HTTP ارسال می‌شود و یک آرایه بایتی آپلود می‌شود. این آرایه شامل تصویر JPEG گرفته‌شده از دوربین است که هنگام فراخوانی این تابع ارسال می‌شود.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 درخواست‌های POST برای ارسال داده و دریافت پاسخ استفاده می‌شوند. انواع دیگری از درخواست‌ها مانند درخواست‌های GET وجود دارند که برای بازیابی داده‌ها استفاده می‌شوند. مرورگر وب شما از درخواست‌های GET برای بارگذاری صفحات وب استفاده می‌کند.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    درخواست POST یک کد وضعیت پاسخ بازمی‌گرداند. این کدها مقادیر تعریف‌شده‌ای هستند، که 200 به معنای **OK** است - درخواست POST موفقیت‌آمیز بود.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 می‌توانید تمام کدهای وضعیت پاسخ را در [صفحه لیست کدهای وضعیت HTTP در ویکی‌پدیا](https://wikipedia.org/wiki/List_of_HTTP_status_codes) مشاهده کنید.
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    اگر کد 200 بازگردانده شود، نتیجه از کلاینت HTTP خوانده می‌شود. این یک پاسخ متنی از API REST با نتایج پیش‌بینی به‌صورت یک سند JSON است. JSON به فرمت زیر است:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@
     }
     ```
 
-    بخش مهم اینجا آرایه `predictions` است. این آرایه شامل پیش‌بینی‌ها است، با یک ورودی برای هر برچسب که شامل نام برچسب و احتمال آن است. احتمالات بازگردانده‌شده اعداد اعشاری بین 0 تا 1 هستند، که 0 به معنای 0% احتمال تطابق با برچسب و 1 به معنای 100% احتمال است.
+    بخش مهم اینجا، آرایه `predictions` است. این آرایه شامل پیش‌بینی‌هاست و برای هر برچسب یک مدخل دارد که نام برچسب و احتمال را در خود جای می‌دهد. احتمال‌های بازگشتی اعداد ممیزشناور در بازهٔ ۰ تا ۱ هستند؛ ۰ یعنی احتمال تطبیق با برچسب ۰٪ و ۱ یعنی این احتمال ۱۰۰٪ است.
 
-    > 💁 طبقه‌بندی‌کننده‌های تصویر درصدها را برای تمام برچسب‌هایی که استفاده شده‌اند بازمی‌گردانند. هر برچسب یک احتمال دارد که تصویر با آن برچسب مطابقت داشته باشد.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    این JSON رمزگشایی می‌شود و احتمالات هر برچسب به مانیتور سریال ارسال می‌شود.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. در تابع `buttonPressed`، کدی که در SD کارت ذخیره می‌شود را با یک فراخوانی به `classifyImage` جایگزین کنید، یا آن را بعد از نوشتن تصویر اضافه کنید، اما **قبل از** حذف بافر:
+1. در تابع `buttonPressed` ، یا کدی را که در کارت SD ذخیره می‌کند با فراخوانی `classifyImage`جایگزین کنید، یا آن را پس از نوشتن تصویر اضافه کنید، اما **پیش از** حذف شدن بافر:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 اگر کدی که در SD کارت ذخیره می‌شود را جایگزین کنید، می‌توانید کد خود را با حذف توابع `setupSDCard` و `saveToSDCard` تمیز کنید.
+    > 💁 اگر کدی را که در کارت SD ذخیره می‌کند جایگزین کنید، می‌توانید با حذف تابع‌های `setupSDCard` و `saveToSDCard` ، کدتان را پاک‌سازی کنید.
 
-1. کد خود را آپلود و اجرا کنید. دوربین را به سمت یک میوه بگیرید و دکمه C را فشار دهید. خروجی را در مانیتور سریال مشاهده خواهید کرد:
+1. کدتان را بارگذاری و اجرا کنید. دوربین را به‌سمت چند میوه بگیرید و دکمهٔ C را فشار دهید. خروجی را در مانیتور سریال خواهید دید:
 
     ```output
     Connecting to WiFi..
@@ -206,13 +206,17 @@
     unripe: 43.16%
     ```
 
-    شما می‌توانید تصویری که گرفته شده و این مقادیر را در تب **Predictions** در Custom Vision مشاهده کنید.
+    می‌توانید تصویر ثبت‌شده و این مقادیر را در زبانهٔ **پیش‌بینی‌ها** در Custom Vision ببینید.
 
-    ![یک موز در Custom Vision پیش‌بینی شده به‌عنوان رسیده با 56.8% و نارس با 43.1%](../../../../../translated_images/fa/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/fa/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 می‌توانید این کد را در پوشه [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) پیدا کنید.
+> 💁 این کد را می‌توانید در پوشهٔ [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) پیدا کنید.
 
-😀 برنامه طبقه‌بندی کیفیت میوه شما موفقیت‌آمیز بود!
+😀 برنامهٔ طبقه‌بندی کیفیت میوهٔ شما با موفقیت اجرا شد!
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، توصیه می‌شود از ترجمه حرفه‌ای انسانی استفاده کنید. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

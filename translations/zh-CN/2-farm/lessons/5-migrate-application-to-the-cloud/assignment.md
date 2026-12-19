@@ -1,32 +1,32 @@
-# 添加手动继电器控制
+# 添加手动中继控制
 
 ## 说明
 
-无服务器代码可以由多种方式触发，包括 HTTP 请求。你可以使用 HTTP 触发器为继电器控制添加手动覆盖功能，从而允许通过网页请求来打开或关闭继电器。
+无服务器代码可以由许多不同的事件触发，包括 HTTP 请求。你可以使用 HTTP 触发器为中继控制添加手动覆盖功能，让用户通过 Web 请求打开或关闭中继。
 
-在本任务中，你需要为你的 Functions App 添加两个 HTTP 触发器，用于打开和关闭继电器，复用本课中学到的知识向设备发送命令。
+在本次作业中，你需要向 Functions App 添加两个 HTTP 触发器来打开和关闭中继，并运用本课程中学到的知识向设备发送命令。
 
 一些提示：
 
-* 你可以使用以下命令为现有的 Functions App 添加一个 HTTP 触发器：
+* 你可以使用以下命令向现有的 Functions App 添加 HTTP 触发器：
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    将 `<trigger name>` 替换为你的 HTTP 触发器的名称。可以使用类似 `relay_on` 和 `relay_off` 的名称。
+    将 `<trigger name>` 替换为你的 HTTP 触发器名称。可以使用类似 `relay_on` 和 `relay_off`
 
-* HTTP 触发器可以设置访问控制。默认情况下，它们需要一个特定于函数的 API 密钥随 URL 一起传递才能运行。对于本任务，你可以移除此限制，以便任何人都可以运行该函数。为此，请在 HTTP 触发器的 `function.json` 文件中将 `authLevel` 设置更新为以下内容：
+* HTTP 触发器可以设置访问控制。默认情况下，运行触发器时必须在 URL 中传入特定于函数的 API 密钥。对于本次作业，你可以移除此限制，让任何人都能运行该函数。为此，请将 HTTP 触发器的 `authLevel` 设置在 `function.json` 文件中更新为以下内容：
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 你可以在 [Function access keys documentation](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys) 中阅读更多关于此访问控制的信息。
+    > 💁 你可以在 [函数访问密钥文档](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP 触发器默认支持 GET 和 POST 请求。这意味着你可以使用网页浏览器调用它们——网页浏览器会发出 GET 请求。
+* HTTP 触发器默认支持 GET 和 POST 请求。这意味着你可以通过 Web 浏览器调用它们，因为 Web 浏览器会发送 GET 请求。
 
-    当你在本地运行 Functions App 时，你会看到触发器的 URL：
+    在本地运行 Functions App 时，你会看到触发器的 URL：
 
     ```output
     Functions:
@@ -38,22 +38,26 @@
         iot-hub-trigger: eventHubTrigger
     ```
 
-    将 URL 粘贴到浏览器中并按下 `回车`，或者在 VS Code 的终端窗口中 `Ctrl+点击`（macOS 上为 `Cmd+点击`）链接以在默认浏览器中打开。这将运行触发器。
+    将 URL 粘贴到浏览器中并按下 `return`，或者 `Ctrl+click` (`Cmd+click` 在 macOS 上) 单击 VS Code 终端窗口中的链接，即可在默认浏览器中打开它。这样就会运行触发器。
 
-    > 💁 注意 URL 中包含 `/api`——HTTP 触发器默认位于 `api` 子域中。
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* 当你部署 Functions App 时，HTTP 触发器的 URL 将是：
+* 部署 Functions App 后，HTTP 触发器的 URL 将为：
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    其中 `<functions app name>` 是你的 Functions App 的名称，`<trigger name>` 是触发器的名称。
+    其中 `<functions app name>` 是你的 Functions App 的名称，而 `<trigger name>` 是触发器的名称。
 
 ## 评分标准
 
-| 标准 | 优秀 | 合格 | 需要改进 |
-| ---- | ---- | ---- | -------- |
-| 创建 HTTP 触发器 | 创建了两个用于打开和关闭继电器的触发器，并使用了合适的名称 | 创建了一个具有合适名称的触发器 | 未能创建任何触发器 |
-| 从 HTTP 触发器控制继电器 | 能够将两个触发器连接到 IoT Hub 并正确控制继电器 | 能够将一个触发器连接到 IoT Hub 并正确控制继电器 | 未能将触发器连接到 IoT Hub |
+| 标准 | 优秀 | 合格 | 有待改进 |
+| -------- | --------- | -------- | ----------------- |
+| 创建 HTTP 触发器 | 创建了 2 个用于打开和关闭中继的触发器，且名称恰当 | 创建了一个名称恰当的触发器 | 未能创建任何触发器 |
+| 通过 HTTP 触发器控制中继 | 成功将两个触发器连接到 IoT Hub，并正确控制中继 | 成功将一个触发器连接到 IoT Hub，并正确控制中继 | 未能将触发器连接到 IoT Hub |
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原文档的原始语言版本为权威来源。对于关键信息，建议使用专业人工翻译。我们对于因使用此翻译而引起的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

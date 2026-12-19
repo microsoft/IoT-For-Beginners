@@ -1,6 +1,6 @@
 # 通过互联网控制夜灯 - Wio Terminal
 
-在本节课程中，您将订阅从 MQTT broker 发送到 Wio Terminal 的命令。
+在本部分课程中，你将订阅从 MQTT broker 发送到 Wio Terminal 的命令。
 
 ## 订阅命令
 
@@ -12,21 +12,21 @@
 
 1. 在 VS Code 中打开夜灯项目。
 
-1. 在 `config.h` 文件的底部添加以下代码，以定义命令的主题名称：
+1. 将以下代码添加到 `config.h` 文件的末尾，以定义命令的主题名称：
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` 是设备将订阅以接收 LED 命令的主题。
+    这个 `SERVER_COMMAND_TOPIC` 是设备将订阅以接收 LED 命令的主题。
 
-1. 在 `reconnectMQTTClient` 函数的末尾添加以下代码行，以便在 MQTT 客户端重新连接时订阅命令主题：
+1. 在 `reconnectMQTTClient` 函数的末尾添加以下代码，以便在 MQTT 客户端重新连接时订阅命令主题：
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. 在 `reconnectMQTTClient` 函数下方添加以下代码：
+1. 在 `reconnectMQTTClient` 函数下方添加以下代码。
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,29 +54,33 @@
     }
     ```
 
-    此函数将作为回调，当 MQTT 客户端从服务器接收到消息时调用。
+    当 MQTT 客户端收到服务器发来的消息时，会调用此函数作为回调。
 
-    消息以无符号 8 位整数数组的形式接收，因此需要转换为字符数组才能作为文本处理。
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    消息包含一个 JSON 文档，并使用 ArduinoJson 库进行解码。读取 JSON 文档的 `led_on` 属性，根据其值决定是否打开或关闭 LED。
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. 在 `createMQTTClient` 函数中添加以下代码：
+1. 将以下代码添加到 `createMQTTClient` 函数中：
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    此代码将 `clientCallback` 设置为当从 MQTT broker 接收到消息时调用的回调函数。
+    此代码将 `clientCallback` 设置为 MQTT broker 收到消息时调用的回调函数。
 
-    > 💁 `clientCallback` 处理程序会为所有订阅的主题调用。如果您稍后编写监听多个主题的代码，可以通过回调函数传递的 `topic` 参数获取消息发送的主题。
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. 将代码上传到您的 Wio Terminal，并使用串口监视器查看发送到 MQTT broker 的光线强度数据。
+1. 将代码上传到 Wio Terminal，并使用 Serial Monitor 查看发送到 MQTT broker 的光照强度。
 
-1. 调整您的物理或虚拟设备检测到的光线强度。您将在终端中看到接收到的消息和发送的命令。根据光线强度，您还会看到 LED 被打开或关闭。
+1. 调整实体设备或虚拟设备检测到的光照强度。你将在终端中看到接收到的消息和发送的命令。你还会看到 LED 根据光照强度亮起或熄灭。
 
-> 💁 您可以在 [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) 文件夹中找到此代码。
+> 💁 你可以在 [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) 文件夹中找到此代码。
 
-😀 您已成功编写代码，使设备能够响应来自 MQTT broker 的命令。
+😀 你已成功编写代码，让设备能够响应 MQTT broker 发来的命令。
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

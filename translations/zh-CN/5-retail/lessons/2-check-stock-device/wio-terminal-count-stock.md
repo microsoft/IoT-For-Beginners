@@ -1,26 +1,26 @@
-# 使用物联网设备 Wio Terminal 统计库存
+# 使用 Wio Terminal 从 IoT 设备统计库存
 
-结合预测结果和它们的边界框，可以用来统计图像中的库存。
+结合预测结果及其边界框，可以对图像中的库存进行计数。
 
 ## 统计库存
 
-![4罐番茄酱，每罐周围都有边界框](../../../../../translated_images/zh-CN/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 罐番茄酱，每罐周围都有边界框](../../../../../translated_images/zh-CN/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-在上图中，边界框之间有一些小的重叠。如果这种重叠更大，那么边界框可能会指向同一个物体。为了正确统计物体数量，需要忽略那些有显著重叠的边界框。
+在上方的图像中，边界框有少许重叠。如果重叠部分大得多，那么这些边界框可能指向同一个对象。要正确统计对象数量，需要忽略重叠显著的边界框。
 
-### 任务 - 忽略重叠统计库存
+### 任务 - 统计库存并忽略重叠
 
-1. 如果尚未打开，请打开你的 `stock-counter` 项目。
+1. 打开你的 `stock-counter` 项目（如果尚未打开）。
 
-1. 在 `processPredictions` 函数的上方，添加以下代码：
+1. 在 `processPredictions` 函数上方，添加以下代码：
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    这段代码定义了边界框被认为是同一物体之前允许的重叠百分比。0.20 表示允许 20% 的重叠。
+    这定义了一个百分比重叠阈值，超过该阈值时，边界框会被视为指向同一个对象。0.20 表示 20% 的重叠。
 
-1. 在此代码下方，并在 `processPredictions` 函数的上方，添加以下代码以计算两个矩形之间的重叠面积：
+1. 在此下方、 `processPredictions` 函数上方，添加以下代码来计算两个矩形之间的重叠部分：
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@
     }
     ```
 
-    这段代码定义了一个 `Point` 结构体，用于存储图像上的点，以及一个 `Rect` 结构体，用于使用左上角和右下角坐标定义矩形。然后定义了一个 `area` 函数，用于根据左上角和右下角坐标计算矩形的面积。
+    这段代码定义了一个 `Point` 结构体来存储图像上的点，以及一个 `Rect` 结构体，用左上角和右下角坐标来定义矩形。接着，它定义了一个 `area` 函数，用左上角和右下角坐标计算矩形的面积。
 
-    接下来定义了一个 `overlappingArea` 函数，用于计算两个矩形的重叠面积。如果它们没有重叠，则返回 0。
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. 在 `overlappingArea` 函数的下方，声明一个函数，将边界框转换为 `Rect`：
+1. 在 `overlappingArea` 函数下方，声明一个函数，将边界框转换为 `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,9 +76,9 @@
     }
     ```
 
-    该函数从对象检测器的预测中提取边界框，并使用边界框上的值定义一个矩形。右侧通过左侧加上宽度计算得出。底部通过顶部加上高度计算得出。
+    此函数接收对象检测器给出的一个预测结果，提取边界框，并使用边界框上的值来定义一个矩形。右侧坐标由左侧坐标加宽度计算得出。底部坐标由顶部坐标加高度计算得出。
 
-1. 需要将预测结果相互比较，如果两个预测的重叠超过阈值，则需要删除其中一个。重叠阈值是一个百分比，因此需要乘以最小边界框的大小，以检查重叠是否超过边界框的给定百分比，而不是整个图像的给定百分比。首先，删除 `processPredictions` 函数的内容。
+1. 需要比较各个预测结果；如果两个预测结果的重叠部分超过阈值，就需要删除其中一个。重叠阈值是一个百分比，因此需要将它乘以最小边界框的面积，以检查重叠部分是否超过边界框面积的指定百分比，而不是整张图像面积的指定百分比。首先，删除 `processPredictions` 函数的内容。
 
 1. 在空的 `processPredictions` 函数中添加以下内容：
 
@@ -113,15 +113,15 @@
     }
     ```
 
-    这段代码声明了一个向量，用于存储没有重叠的预测结果。然后遍历所有预测结果，从边界框创建一个 `Rect`。
+    这段代码声明了一个向量，用于存储没有重叠的预测结果。然后，它遍历所有预测结果，并根据边界框创建一个 `Rect` 。
 
-    接下来，这段代码遍历剩余的预测结果，从当前预测的下一个开始。这可以防止预测结果被多次比较——一旦 1 和 2 被比较过，就不需要再比较 2 和 1，只需要比较 2 和 3、4 等。
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    对于每一对预测，计算它们的重叠面积。然后将其与最小边界框的面积进行比较——如果重叠超过最小边界框的阈值百分比，则该预测被标记为未通过。如果在比较所有重叠后，预测通过了检查，则将其添加到 `passed_predictions` 集合中。
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 这是一种非常简单的方式来移除重叠，只是移除了重叠对中的第一个。在生产代码中，你可能需要在这里加入更多逻辑，例如考虑多个物体之间的重叠，或者一个边界框是否被另一个边界框包含。
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. 在此之后，添加以下代码，将通过检查的预测结果的详细信息发送到串行监视器：
+1. 接下来，添加以下代码，将通过检查的预测结果的详细信息发送到串行监视器：
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@
     }
     ```
 
-    这段代码遍历通过检查的预测结果，并将它们的详细信息打印到串行监视器。
+    这段代码遍历通过检查的预测结果，并将其详细信息打印到串行监视器。
 
-1. 在此代码下方，添加代码，将统计的物品数量打印到串行监视器：
+1. 在此下方，添加代码，将统计到的物品数量打印到串行监视器：
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@
     Serial.println(" stock items.");
     ```
 
-    然后可以将此数据发送到物联网服务，以在库存水平较低时发出警报。
+    接下来可以将此信息发送到 IoT 服务，以便在库存水平较低时发出警报。
 
-1. 上传并运行你的代码。将摄像头对准货架上的物品并按下 C 按钮。尝试调整 `overlap_threshold` 值，观察预测结果被忽略的情况。
+1. 上传并运行代码。将摄像头对准货架上的物品，然后按 C 按钮。尝试调整 `overlap_threshold` 值，看看哪些预测结果会被忽略。
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@
     Counted 4 stock items.
     ```
 
-> 💁 你可以在 [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) 文件夹中找到此代码。
+> 💁 你可以在以下位置找到这段代码： [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) 文件夹。
 
-😀 你的库存统计程序大获成功！
+😀 库存计数程序运行成功!
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原文档的原始语言版本为权威来源。对于关键信息，建议使用专业人工翻译。我们对因使用此翻译而引起的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

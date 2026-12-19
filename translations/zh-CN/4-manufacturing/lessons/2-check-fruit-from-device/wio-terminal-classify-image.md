@@ -1,18 +1,18 @@
-# 分类图像 - Wio Terminal
+# 对图像进行分类 - Wio Terminal
 
-在本节课程中，您将把摄像头捕获的图像发送到 Custom Vision 服务进行分类。
+在本课的这一部分，你将把摄像头拍摄的图像发送到 Custom Vision 服务进行分类。
 
-## 分类图像
+## 对图像进行分类
 
-Custom Vision 服务提供了一个 REST API，您可以通过 Wio Terminal 调用该 API 来分类图像。这个 REST API 是通过 HTTPS 连接访问的——一种安全的 HTTP 连接。
+Custom Vision 服务提供了一个 REST API，你可以从 Wio Terminal 调用它来对图像进行分类。此 REST API 通过 HTTPS 连接访问，也就是安全的 HTTP 连接。
 
-在与 HTTPS 端点交互时，客户端代码需要从被访问的服务器请求公钥证书，并使用该证书加密发送的流量。您的网页浏览器会自动完成这些操作，但微控制器不会。您需要手动请求此证书，并使用它来创建与 REST API 的安全连接。这些证书不会更改，因此一旦获取证书，您可以将其硬编码到应用程序中。
+与 HTTPS 端点交互时，客户端代码需要向所访问的服务器请求公钥证书，并使用该证书加密发送的数据。你的 Web 浏览器会自动完成此操作，但微控制器不会。你需要手动请求此证书，并用它与 REST API 建立安全连接。这些证书不会变化，因此获取证书后，可以将其硬编码到应用程序中。
 
-这些证书包含公钥，不需要保密。您可以在源代码中使用它们，并在 GitHub 等公共平台上共享。
+这些证书包含公钥，无需保密。你可以在源代码中使用它们，也可以在 GitHub 等平台上公开分享。
 
 ### 任务 - 设置 SSL 客户端
 
-1. 如果尚未打开，请打开 `fruit-quality-detector` 应用项目。
+1. 打开 `fruit-quality-detector` app 项目（如果尚未打开）。
 
 1. 打开 `config.h` 头文件，并添加以下内容：
 
@@ -54,9 +54,9 @@ Custom Vision 服务提供了一个 REST API，您可以通过 Wio Terminal 调�
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    这是 *Microsoft Azure DigiCert Global Root G2 证书*——它是许多 Azure 服务全球使用的证书之一。
+    这是 *Microsoft Azure DigiCert Global Root G2 证书* - 它是全球许多 Azure 服务使用的证书之一。
 
-    > 💁 要查看这是需要使用的证书，请在 macOS 或 Linux 上运行以下命令。如果您使用的是 Windows，可以通过 [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) 运行此命令：
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
@@ -70,13 +70,13 @@ Custom Vision 服务提供了一个 REST API，您可以通过 Wio Terminal 调�
     #include <WiFiClientSecure.h>
     ```
 
-1. 在 include 指令下方，声明一个 `WifiClientSecure` 实例：
+1. 在 include 指令下方，声明一个 `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    此类包含与 HTTPS 端点通信的代码。
+    的实例。此类包含通过 HTTPS 与 Web 端点通信的代码。
 
 1. 在 `connectWiFi` 方法中，将 WiFiClientSecure 设置为使用 DigiCert Global Root G2 证书：
 
@@ -84,32 +84,32 @@ Custom Vision 服务提供了一个 REST API，您可以通过 Wio Terminal 调�
     client.setCACert(CERTIFICATE);
     ```
 
-### 任务 - 分类图像
+### 任务 - 对图像进行分类
 
-1. 在 `platformio.ini` 文件的 `lib_deps` 列表中添加以下内容作为额外行：
+1. 将以下内容作为额外的一行添加到 `lib_deps` 中的 `platformio.ini` 列表：
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    这将导入 [ArduinoJson](https://arduinojson.org)，一个 Arduino JSON 库，用于解码 REST API 的 JSON 响应。
+    这会导入 [ArduinoJson](https://arduinojson.org)，这是一个 Arduino JSON 库，将用于解码 REST API 返回的 JSON 响应。
 
-1. 在 `config.h` 中，为 Custom Vision 服务的预测 URL 和 Key 添加常量：
+1. 在 `config.h`中，添加 Custom Vision 服务的预测 URL 和密钥常量：
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    将 `<PREDICTION_URL>` 替换为 Custom Vision 的预测 URL。将 `<PREDICTION_KEY>` 替换为预测密钥。
+    将 `<PREDICTION_URL>` 替换为 Custom Vision 中的预测 URL。将 `<PREDICTION_KEY>` 替换为预测密钥。
 
-1. 在 `main.cpp` 中，为 ArduinoJson 库添加 include 指令：
+1. 在 `main.cpp`中，添加 ArduinoJson 库的 include 指令：
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. 在 `main.cpp` 中，添加以下函数，放置在 `buttonPressed` 函数上方：
+1. 将以下函数添加到 `main.cpp`中，放在 `buttonPressed` 函数之前。
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Custom Vision 服务提供了一个 REST API，您可以通过 Wio Terminal 调�
     }
     ```
 
-    此代码首先声明一个 `HTTPClient`——一个包含与 REST API 交互方法的类。然后使用之前设置的 Azure 公钥，通过 `WiFiClientSecure` 实例连接客户端到预测 URL。
+    此代码首先声明一个 `HTTPClient` ，这是一个包含用于与 REST API 交互的方法的类。然后，它使用 `WiFiClientSecure` 实例将客户端连接到预测 URL。该实例已配置为使用 Azure 公钥。
 
-    一旦连接成功，它会发送请求头——关于即将对 REST API 发出的请求的信息。`Content-Type` 请求头表示 API 调用将发送原始二进制数据，`Prediction-Key` 请求头传递 Custom Vision 的预测密钥。
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    接下来，向 HTTP 客户端发出 POST 请求，上传一个字节数组。该数组将包含从摄像头捕获的 JPEG 图像，当此函数被调用时上传。
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST 请求用于发送数据并获取响应。还有其他请求类型，例如 GET 请求，用于检索数据。您的网页浏览器使用 GET 请求加载网页。
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST 请求返回一个响应状态码。这些是定义明确的值，其中 200 表示 **OK**——POST 请求成功。
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 您可以在 [维基百科的 HTTP 状态码列表页面](https://wikipedia.org/wiki/List_of_HTTP_status_codes) 中查看所有响应状态码。
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    如果返回 200，则从 HTTP 客户端读取结果。这是 REST API 的预测结果，以 JSON 文档的形式返回的文本响应。JSON 格式如下：
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Custom Vision 服务提供了一个 REST API，您可以通过 Wio Terminal 调�
     }
     ```
 
-    这里重要的部分是 `predictions` 数组。它包含预测结果，每个标签都有一个条目，包含标签名称和概率。返回的概率是 0-1 的浮点数，其中 0 表示与标签匹配的可能性为 0%，1 表示与标签匹配的可能性为 100%。
+    这里的重要部分是 `predictions` 数组。它包含预测结果，每个标签各有一个条目，其中包括标签名称和概率。返回的概率是 0 到 1 之间的浮点数，0 表示与该标签匹配的可能性为 0%，1 表示可能性为 100%。
 
-    > 💁 图像分类器会返回所有使用过的标签的百分比。每个标签都会有一个图像与该标签匹配的概率。
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    该 JSON 被解码后，每个标签的概率会发送到串行监视器。
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. 在 `buttonPressed` 函数中，将保存到 SD 卡的代码替换为对 `classifyImage` 的调用，或者在图像写入后添加调用，但 **在**删除缓冲区之前：
+1. 在 `buttonPressed` 函数中，可以将保存到 SD 卡的代码替换为对 `classifyImage`的调用，也可以在写入图像后添加该调用，但要在 <strong>之前</strong> 删除缓冲区：
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 如果您替换了保存到 SD 卡的代码，可以清理代码，删除 `setupSDCard` 和 `saveToSDCard` 函数。
+    > 💁 如果替换了将数据保存到 SD 卡的代码，就可以精简代码，删除 `setupSDCard` 和 `saveToSDCard` 函数。
 
-1. 上传并运行代码。将摄像头对准一些水果并按下 C 按钮。您将在串行监视器中看到输出：
+1. 上传并运行代码。将摄像头对准一些水果，然后按 C 按钮。你将在串行监视器中看到输出：
 
     ```output
     Connecting to WiFi..
@@ -206,13 +206,17 @@ Custom Vision 服务提供了一个 REST API，您可以通过 Wio Terminal 调�
     unripe: 43.16%
     ```
 
-    您将能够看到拍摄的图像，以及这些值在 Custom Vision 的 **Predictions** 标签中。
+    你可以在 Custom Vision 的 <strong>预测</strong> 选项卡中查看拍摄的图像以及这些值。
 
-    ![Custom Vision 中的香蕉预测结果：成熟 56.8%，未成熟 43.1%](../../../../../translated_images/zh-CN/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/zh-CN/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 您可以在 [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) 文件夹中找到此代码。
+> 💁 你可以在 [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) 文件夹中找到此代码。
 
-😀 您的水果质量分类程序成功了！
+😀 你的水果品质分类器程序运行成功了!
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原文档的原始语言版本为权威来源。对于关键信息，建议使用专业人工翻译。我们对于因使用本翻译而引起的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
 # 添加传感器 - Wio Terminal
 
-在本节课程中，您将使用 Wio Terminal 上的光传感器。
+在本课的这一部分，你将使用 Wio Terminal 上的光传感器。
 
 ## 硬件
 
-本节课程使用的传感器是一个**光传感器**，它通过[光电二极管](https://wikipedia.org/wiki/Photodiode)将光转换为电信号。这是一个模拟传感器，会发送一个从 0 到 1,023 的整数值，表示相对光量，但不对应任何标准测量单位，例如 [lux](https://wikipedia.org/wiki/Lux)。
+本课使用的传感器是一个 <strong>光传感器</strong> 它使用 [光电二极管](https://wikipedia.org/wiki/Photodiode) 将光转换为电信号。这是一种模拟传感器，会发送一个 0 到 1,023 之间的整数值，用来表示相对光照强度；该值无法对应到诸如 [勒克斯](https://wikipedia.org/wiki/Lux).
 
-光传感器内置在 Wio Terminal 中，可以通过背面的透明塑料窗口看到。
+光传感器内置于 Wio Terminal 中，可以透过背面的透明塑料窗口看到。
 
 ![Wio Terminal 背面的光传感器](../../../../../translated_images/zh-CN/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## 编程光传感器
+## 为光传感器编写程序
 
-现在可以对设备进行编程以使用内置的光传感器。
+现在可以对设备进行编程，以使用内置的光传感器。
 
 ### 任务
 
-对设备进行编程。
+为设备编写程序。
 
-1. 在 VS Code 中打开您在上一部分任务中创建的夜灯项目。
+1. 在 VS Code 中打开你在本作业前一部分创建的 nightlight 项目
 
-1. 在 `setup` 函数的底部添加以下代码行：
+1. 在 `setup` 函数的底部添加以下这一行：
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    这行代码配置了用于与传感器硬件通信的引脚。
+    这一行会配置用于与传感器硬件通信的引脚。
 
-    `WIO_LIGHT` 引脚是连接到板载光传感器的 GPIO 引脚编号。该引脚被设置为 `INPUT`，表示它连接到传感器并将从引脚读取数据。
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. 删除 `loop` 函数的内容。
+1. 删除 `loop` 函数中的内容。
 
-1. 在现在空的 `loop` 函数中添加以下代码：
+1. 在现在为空的 `loop` 函数中添加以下代码。
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@
     Serial.println(light);
     ```
 
-    这段代码从 `WIO_LIGHT` 引脚读取一个模拟值。它从板载光传感器读取一个 0-1,023 的值。然后，这个值会被发送到串口，您可以在代码运行时通过串行监视器读取它。`Serial.print` 会写入文本但不带换行符，因此每行都会以 `Light value:` 开头，并以实际的光值结尾。
+    这段代码从 `WIO_LIGHT` 引脚读取一个模拟值。它会从板载光传感器读取一个 0 到 1,023 之间的值。随后，该值会发送到串口，这样运行这段代码时，你就可以在串口监视器中读取它。 `Serial.print` 会写入文本，且末尾不换行，因此每一行都将以 `Light value:` 开头，并以实际光照值结尾。
 
-1. 在 `loop` 的末尾添加一个一秒（1,000 毫秒）的短暂延迟，因为光照水平不需要连续检查。延迟可以降低设备的功耗。
+1. 添加一秒的小延迟 (1,000 毫秒) 在 `loop` 的末尾，因为无需持续检查光照水平。延迟可以降低设备的功耗。
 
     ```cpp
     delay(1000);
     ```
 
-1. 将 Wio Terminal 重新连接到您的电脑，并像之前一样上传新代码。
+1. 将 Wio Terminal 重新连接到电脑，并像之前一样上传新代码。
 
-1. 连接串行监视器。光值会输出到终端。遮盖或移开 Wio Terminal 背面的光传感器，数值会发生变化。
+1. 连接串口监视器。光照值将输出到终端。遮住并露出 Wio Terminal 背面的光传感器，数值就会变化。
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,9 +68,13 @@
     Light value: 344
     ```
 
-> 💁 您可以在 [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) 文件夹中找到这段代码。
+> 💁 你可以在 [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) 文件夹中找到这段代码。
 
-😀 成功为您的夜灯程序添加了一个传感器！
+😀 成功为你的夜灯程序添加了传感器!
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。我们对因使用本翻译而引起的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

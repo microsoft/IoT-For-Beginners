@@ -1,30 +1,30 @@
-# 解码GPS数据 - 虚拟物联网硬件和树莓派
+# 解码 GPS 数据 - 虚拟 IoT 硬件和 Raspberry Pi
 
-在本节课程中，您将解码树莓派或虚拟物联网设备从GPS传感器读取的NMEA消息，并提取纬度和经度。
+在本课的这一部分，你将解码 Raspberry Pi 或虚拟 IoT 设备从 GPS 传感器读取的 NMEA 消息，并提取纬度和经度。
 
-## 解码GPS数据
+## 解码 GPS 数据
 
-一旦从串口读取到原始NMEA数据，就可以使用开源NMEA库进行解码。
+从串行端口读取原始 NMEA 数据后，可以使用开源 NMEA 库对其进行解码。
 
-### 任务 - 解码GPS数据
+### 任务 - 解码 GPS 数据
 
-编程设备以解码GPS数据。
+对设备进行编程以解码 GPS 数据。
 
-1. 如果尚未打开，请打开 `gps-sensor` 应用项目
+1. 打开 `gps-sensor` 应用项目（如果尚未打开）
 
-1. 安装 `pynmea2` Pip包。此包包含用于解码NMEA消息的代码。
+1. 安装 `pynmea2` Pip 包。此包包含用于解码 NMEA 消息的代码。
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. 在 `app.py` 文件的导入部分添加以下代码以导入 `pynmea2` 模块：
+1. 将以下代码添加到 `app.py` 文件的导入语句中，以导入 `pynmea2` 模块：
 
     ```python
     import pynmea2
     ```
 
-1. 用以下内容替换 `print_gps_data` 函数的内容：
+1. 将 `print_gps_data` 函数的内容替换为以下代码：
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,24 +41,28 @@
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    此代码将使用 `pynmea2` 库解析从UART串口读取的行。
+    此代码将使用 `pynmea2` 库来解析从 UART 串行端口读取的行。
 
-    如果消息的句子类型是 `GGA`，那么这是一条位置固定消息，并将被处理。纬度和经度值将从消息中读取，并从NMEA `(d)ddmm.mmmm` 格式转换为十进制度。`dm_to_sd` 函数完成此转换。
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    然后检查纬度的方向，如果纬度是南方，则将其值转换为负数。同样地，如果经度是西方，则将其转换为负数。
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    最后，坐标将打印到控制台，同时显示用于定位的卫星数量。
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. 运行代码。如果您使用的是虚拟物联网设备，请确保CounterFit应用正在运行并且GPS数据正在发送。
+1. 运行代码。如果你使用的是虚拟 IoT 设备，请确保 CounterFit 应用正在运行，并且 GPS 数据正在发送。
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 您可以在 [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) 文件夹或 [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) 文件夹中找到此代码。
+> 💁 你可以在 [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) 文件夹中找到此代码，也可以在 [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) 文件夹中找到。
 
-😀 您的GPS传感器程序成功解码数据！
+😀 你的 GPS 传感器程序已成功解码数据!
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。因使用本翻译而引起的任何误解或误读，我们概不负责。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
