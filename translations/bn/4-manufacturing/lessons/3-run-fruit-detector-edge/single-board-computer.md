@@ -1,28 +1,28 @@
-# IoT Edge ভিত্তিক ইমেজ ক্লাসিফায়ার ব্যবহার করে একটি ছবি শ্রেণীবদ্ধ করুন - ভার্চুয়াল IoT হার্ডওয়্যার এবং রাস্পবেরি পাই
+# IoT Edge-ভিত্তিক image classifier ব্যবহার করে একটি ছবি শ্রেণিবদ্ধ করুন - ভার্চুয়াল IoT হার্ডওয়্যার এবং Raspberry Pi
 
-এই পাঠের অংশে, আপনি IoT Edge ডিভাইসে চলমান ইমেজ ক্লাসিফায়ার ব্যবহার করবেন।
+এই পাঠের এই অংশে, আপনি IoT Edge ডিভাইসে চলমান Image Classifier ব্যবহার করবেন।
 
-## IoT Edge ক্লাসিফায়ার ব্যবহার করুন
+## IoT Edge classifier ব্যবহার করুন
 
-IoT ডিভাইসটি IoT Edge ইমেজ ক্লাসিফায়ার ব্যবহার করার জন্য পুনঃনির্দেশিত করা যেতে পারে। ইমেজ ক্লাসিফায়ারের URL হলো `http://<IP address or name>/image`, যেখানে `<IP address or name>` এর জায়গায় IoT Edge চালানো কম্পিউটারের IP ঠিকানা বা হোস্ট নাম বসাতে হবে।
+IoT ডিভাইসটিকে IoT Edge image classifier ব্যবহার করার জন্য পুনর্নির্দেশ করা যায়। Image Classifier-এর URL হলো `http://<IP address or name>/image`; এখানে `<IP address or name>` এর জায়গায় IoT Edge চালানো কম্পিউটারের IP ঠিকানা বা হোস্টনেম বসান।
 
-Custom Vision এর জন্য Python লাইব্রেরি শুধুমাত্র ক্লাউড-হোস্টেড মডেলের সাথে কাজ করে, IoT Edge-এ হোস্ট করা মডেলের সাথে নয়। এর মানে হলো আপনাকে REST API ব্যবহার করে ক্লাসিফায়ার কল করতে হবে।
+Custom Vision-এর Python লাইব্রেরি শুধু ক্লাউডে হোস্ট করা মডেলের সঙ্গে কাজ করে, IoT Edge-এ হোস্ট করা মডেলের সঙ্গে নয়। তাই classifier-কে কল করতে আপনাকে REST API ব্যবহার করতে হবে।
 
-### কাজ - IoT Edge ক্লাসিফায়ার ব্যবহার করুন
+### কাজ - IoT Edge classifier ব্যবহার করুন
 
-1. যদি `fruit-quality-detector` প্রকল্পটি VS Code-এ ইতিমধ্যে খোলা না থাকে, তাহলে এটি খুলুন। যদি আপনি ভার্চুয়াল IoT ডিভাইস ব্যবহার করেন, তাহলে নিশ্চিত করুন যে ভার্চুয়াল পরিবেশটি সক্রিয় রয়েছে।
+1. খুলুন `fruit-quality-detector` প্রকল্পটি VS Code-এ, যদি এটি আগে থেকেই খোলা না থাকে। ভার্চুয়াল IoT ডিভাইস ব্যবহার করলে, ভার্চুয়াল এনভায়রনমেন্ট সক্রিয় আছে কিনা নিশ্চিত করুন।
 
-1. `app.py` ফাইলটি খুলুন এবং `azure.cognitiveservices.vision.customvision.prediction` এবং `msrest.authentication` থেকে আমদানি করা স্টেটমেন্টগুলো মুছে ফেলুন।
+1. খুলুন `app.py` ফাইলটি, এবং `azure.cognitiveservices.vision.customvision.prediction` থেকে import স্টেটমেন্টগুলো সরিয়ে ফেলুন `msrest.authentication`.
 
-1. ফাইলের শীর্ষে নিম্নলিখিত আমদানি যোগ করুন:
+1. ফাইলের শুরুতে নিচের import-টি যোগ করুন:
 
     ```python
     import requests
     ```
 
-1. ছবিটি একটি ফাইলে সংরক্ষণ করার পর থেকে `image_file.write(image.read())` থেকে ফাইলের শেষ পর্যন্ত সমস্ত কোড মুছে ফেলুন।
+1. ছবিটি ফাইলে সংরক্ষণ করার পরের সমস্ত কোড মুছে ফেলুন, `image_file.write(image.read())` থেকে ফাইলের শেষ পর্যন্ত।
 
-1. ফাইলের শেষে নিম্নলিখিত কোড যোগ করুন:
+1. ফাইলের শেষে নিচের কোডটি যোগ করুন:
 
     ```python
     prediction_url = '<URL>'
@@ -37,11 +37,11 @@ Custom Vision এর জন্য Python লাইব্রেরি শুধ�
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    `<URL>` এর জায়গায় আপনার ক্লাসিফায়ারের URL বসান।
+    প্রতিস্থাপন করুন `<URL>` আপনার classifier-এর URL দিয়ে।
 
-    এই কোডটি ক্লাসিফায়ারে একটি REST POST অনুরোধ পাঠায়, যেখানে ছবিটি অনুরোধের বডি হিসেবে পাঠানো হয়। ফলাফল JSON আকারে ফিরে আসে, এবং এটি ডিকোড করে সম্ভাব্যতা প্রিন্ট করা হয়।
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. আপনার কোড চালান, আপনার ক্যামেরা কিছু ফলের দিকে নির্দেশ করে, অথবা একটি উপযুক্ত ইমেজ সেট ব্যবহার করে, অথবা যদি ভার্চুয়াল IoT হার্ডওয়্যার ব্যবহার করেন তাহলে আপনার ওয়েবক্যামে ফল দৃশ্যমান থাকে। আপনি কনসোলে আউটপুট দেখতে পাবেন:
+1. ক্যামেরাটি কিছু ফলের দিকে তাক করে, অথবা উপযুক্ত ছবি নির্বাচন করে, কিংবা ভার্চুয়াল IoT হার্ডওয়্যার ব্যবহার করলে ওয়েবক্যামে ফল দেখিয়ে আপনার কোড চালান। কনসোলে আউটপুট দেখতে পাবেন:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Custom Vision এর জন্য Python লাইব্রেরি শুধ�
     unripe: 43.16%
     ```
 
-> 💁 আপনি এই কোডটি [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) অথবা [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) ফোল্ডারে খুঁজে পেতে পারেন।
+> 💁 এই কোডটি পাওয়া যাবে [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) অথবা [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) ফোল্ডারে।
 
-😀 আপনার ফলের গুণমান ক্লাসিফায়ার প্রোগ্রাম সফল হয়েছে!
+😀 আপনার ফলের মান শ্রেণিবদ্ধ করার প্রোগ্রামটি সফল হয়েছে!
 
 ---
 
-**অস্বীকৃতি**:  
-এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনুবাদ করা হয়েছে। আমরা যথাসম্ভব সঠিক অনুবাদ প্রদানের চেষ্টা করি, তবে অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল ভাষায় থাকা নথিটিকে প্রামাণিক উৎস হিসেবে বিবেচনা করা উচিত। গুরুত্বপূর্ণ তথ্যের ক্ষেত্রে, পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদ ব্যবহারের ফলে কোনো ভুল বোঝাবুঝি বা ভুল ব্যাখ্যা হলে আমরা তার জন্য দায়ী থাকব না।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
