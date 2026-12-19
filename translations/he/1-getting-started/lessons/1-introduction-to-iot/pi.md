@@ -1,43 +1,43 @@
-# רספברי פאי
+# Raspberry Pi
 
-ה-[Raspberry Pi](https://raspberrypi.org) הוא מחשב חד-לוח. ניתן להוסיף חיישנים ומפעילים באמצעות מגוון רחב של מכשירים ואקוסיסטמות, ובשיעורים אלו נעשה שימוש באקוסיסטמה חומרתית בשם [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). תכתבו קוד עבור ה-Pi ותיגשו לחיישני Grove באמצעות Python.
+ה- [Raspberry Pi](https://raspberrypi.org) הוא מחשב בעל לוח יחיד. אפשר להוסיף חיישנים ומפעילים באמצעות מגוון רחב של התקנים ומערכות אקולוגיות, ובשיעורים האלה נשתמש במערכת חומרה בשם [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). תכתבו קוד ל-Pi ותיגשו לחיישני Grove באמצעות Python.
 
-![רספברי פאי 4](../../../../../translated_images/he/raspberry-pi-4.fd4590d308c3d456.webp)
+![Raspberry Pi 4](../../../../../translated_images/he/raspberry-pi-4.fd4590d308c3d456.webp)
 
-## הגדרות
+## הגדרה
 
-אם אתם משתמשים ברספברי פאי כחומרת IoT שלכם, יש לכם שתי אפשרויות - תוכלו לעבוד על כל השיעורים הללו ולכתוב קוד ישירות על ה-Pi, או להתחבר מרחוק ל-Pi 'ללא ראש' ולכתוב קוד מהמחשב שלכם.
+אם אתם משתמשים ב-Raspberry Pi כחומרת ה-IoT שלכם, יש לכם שתי אפשרויות - תוכלו לעבור על כל השיעורים האלה ולכתוב קוד ישירות ב-Pi, או להתחבר מרחוק ל-Pi ללא מסך ולכתוב קוד מהמחשב שלכם.
 
-לפני שתתחילו, עליכם גם לחבר את Grove Base Hat ל-Pi שלכם.
+לפני שתתחילו, עליכם גם לחבר את Grove Base Hat ל-Pi.
 
-### משימה - הגדרות
+### משימה - הגדרה
 
-התקינו את Grove Base Hat על ה-Pi שלכם והגדירו את ה-Pi.
+התקינו את Grove base hat על ה-Pi והגדירו את ה-Pi
 
-1. חברו את Grove Base Hat ל-Pi שלכם. השקע על ה-Hat מתאים לכל פיני ה-GPIO על ה-Pi, מחליק עד הסוף על הפינים כדי לשבת בצורה יציבה על הבסיס. הוא יושב מעל ה-Pi ומכסה אותו.
+1. חברו את Grove base hat ל-Pi. השקע שעל הכובע מתאים לכל פיני ה-GPIO ב-Pi; החליקו אותו לאורך הפינים עד למטה כך שיישב היטב על הבסיס. הוא יושב מעל ה-Pi ומכסה אותו.
 
-    ![חיבור Grove Hat](../../../../../images/pi-grove-hat-fitting.gif)
+    ![התקנת כובע Grove](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. החליטו כיצד תרצו לתכנת את ה-Pi שלכם, ופנו לסעיף הרלוונטי למטה:
+1. החליטו כיצד תרצו לתכנת את ה-Pi, ועברו לסעיף המתאים להלן:
 
-    * [עבודה ישירה על ה-Pi שלכם](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [גישה מרחוק לכתיבת קוד על ה-Pi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [עבודה ישירות על ה-Pi](#work-directly-on-your-pi)
+    * [גישה מרחוק לתכנות ה-Pi](#remote-access-to-code-the-pi)
 
-### עבודה ישירה על ה-Pi שלכם
+### עבודה ישירות על ה-Pi
 
-אם אתם רוצים לעבוד ישירות על ה-Pi שלכם, תוכלו להשתמש בגרסת הדסקטופ של Raspberry Pi OS ולהתקין את כל הכלים הדרושים.
+אם תרצו לעבוד ישירות על ה-Pi, תוכלו להשתמש בגרסת שולחן העבודה של Raspberry Pi OS ולהתקין את כל הכלים הדרושים.
 
-#### משימה - עבודה ישירה על ה-Pi שלכם
+#### משימה - עבודה ישירות על ה-Pi
 
-הגדירו את ה-Pi שלכם לפיתוח.
+הגדירו את ה-Pi לפיתוח.
 
-1. עקבו אחר ההוראות במדריך [הגדרת Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) כדי להגדיר את ה-Pi שלכם, לחבר אותו למקלדת/עכבר/מסך, לחבר אותו לרשת WiFi או Ethernet ולעדכן את התוכנה.
+1. עקבו אחר ההוראות ב- [מדריך ההגדרה של Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) כדי להגדיר את ה-Pi, לחבר אליו מקלדת/עכבר/וצג, לחבר אותו לרשת ה-WiFi או ה-Ethernet ולעדכן את התוכנה.
 
-כדי לתכנת את ה-Pi באמצעות חיישני ומפעילי Grove, תצטרכו להתקין עורך שיאפשר לכם לכתוב את קוד המכשיר, וספריות וכלים שונים שמתקשרים עם חומרת Grove.
+כדי לתכנת את ה-Pi באמצעות חיישני ומפעילי Grove, יהיה עליכם להתקין עורך שיאפשר לכם לכתוב את קוד ההתקן, וכן ספריות וכלים שונים שמתקשרים עם חומרת Grove.
 
-1. לאחר שה-Pi שלכם יופעל מחדש, פתחו את הטרמינל על ידי לחיצה על אייקון **Terminal** בסרגל התפריט העליון, או בחרו *Menu -> Accessories -> Terminal*
+1. לאחר שה-Pi הופעל מחדש, הפעילו את Terminal בלחיצה על סמל ה- **Terminal** בשורת התפריטים העליונה, או בחרו ב- *Menu -> Accessories -> Terminal*
 
-1. הריצו את הפקודה הבאה כדי לוודא שהמערכת והתוכנה המותקנת מעודכנות:
+1. הריצו את הפקודה הבאה כדי לוודא שמערכת ההפעלה והתוכנות המותקנות מעודכנות:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
@@ -55,93 +55,93 @@
     sudo raspi-config nonint do_i2c 0
     ```
 
-    זה מתחיל בהתקנת Git, יחד עם Pip להתקנת חבילות Python.
+    פעולה זו מתחילה בהתקנת Git, וכן Pip להתקנת חבילות Python.
 
-    אחת התכונות החזקות של Python היא היכולת להתקין [חבילות Pip](https://pypi.org) - אלו חבילות קוד שנכתבו על ידי אנשים אחרים ופורסמו באינטרנט. ניתן להתקין חבילת Pip על המחשב שלכם עם פקודה אחת, ואז להשתמש בחבילה הזו בקוד שלכם.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    חבילות Python של Seeed Grove צריכות להיות מותקנות ממקור. הפקודות הללו ישכפלו את הריפו שמכיל את קוד המקור של החבילה הזו, ואז יתקינו אותו באופן מקומי.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 כברירת מחדל, כאשר אתם מתקינים חבילה היא זמינה בכל מקום במחשב שלכם, וזה יכול להוביל לבעיות עם גרסאות חבילות - כמו אפליקציה אחת שתלויה בגרסה אחת של חבילה שנשברת כאשר אתם מתקינים גרסה חדשה עבור אפליקציה אחרת. כדי להתמודד עם הבעיה הזו, ניתן להשתמש ב-[סביבת עבודה וירטואלית של Python](https://docs.python.org/3/library/venv.html), שהיא למעשה עותק של Python בתיקייה ייעודית, וכאשר אתם מתקינים חבילות Pip הן מותקנות רק לתיקייה הזו. לא תשתמשו בסביבות עבודה וירטואליות כאשר אתם משתמשים ב-Pi שלכם. סקריפט ההתקנה של Grove מתקין את חבילות Python של Grove באופן גלובלי, כך שאם תרצו להשתמש בסביבת עבודה וירטואלית תצטרכו להגדיר אותה ואז להתקין מחדש את חבילות Grove בתוך הסביבה הזו. קל יותר פשוט להשתמש בחבילות גלובליות, במיוחד מכיוון שרבים ממפתחי ה-Pi יפרמטו כרטיס SD נקי עבור כל פרויקט.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    לבסוף, זה מפעיל את ממשק I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. הפעילו מחדש את ה-Pi באמצעות התפריט או הרצת הפקודה הבאה בטרמינל:
+1. הפעילו מחדש את ה-Pi באמצעות התפריט או הרצת הפקודה הבאה ב-Terminal:
 
     ```sh
     sudo reboot
     ```
 
-1. לאחר שה-Pi יופעל מחדש, פתחו שוב את הטרמינל והריצו את הפקודה הבאה כדי להתקין את [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - זהו העורך שבו תשתמשו לכתיבת קוד המכשיר שלכם ב-Python.
+1. לאחר שה-Pi הופעל מחדש, הפעילו שוב את Terminal והריצו את הפקודה הבאה כדי להתקין את [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - זהו העורך שבו תשתמשו לכתיבת קוד ההתקן שלכם ב-Python.
 
     ```sh
     sudo apt install code
     ```
 
-    לאחר שזה יותקן, VS Code יהיה זמין מהתפריט העליון.
+    לאחר ההתקנה, VS Code יהיה זמין מהתפריט העליון.
 
-    > 💁 אתם חופשיים להשתמש בכל IDE או עורך Python עבור השיעורים הללו אם יש לכם כלי מועדף, אך ההוראות בשיעורים יתבססו על שימוש ב-VS Code.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. התקינו את Pylance. זהו הרחבה עבור VS Code שמספקת תמיכה בשפת Python. עיינו בתיעוד [הרחבת Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) להוראות התקנה של הרחבה זו ב-VS Code.
+1. התקינו את Pylance. זוהי הרחבה ל-VS Code שמספקת תמיכה בשפת Python. עיינו ב- [תיעוד ההרחבה Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) לקבלת הוראות להתקנת ההרחבה הזאת ב-VS Code.
 
-### גישה מרחוק לכתיבת קוד על ה-Pi
+### גישה מרחוק לתכנות ה-Pi
 
-במקום לכתוב קוד ישירות על ה-Pi, ניתן להפעיל אותו 'ללא ראש', כלומר לא מחובר למקלדת/עכבר/מסך, ולהגדיר ולכתוב עליו מהמחשב שלכם, באמצעות Visual Studio Code.
+במקום לכתוב קוד ישירות על ה-Pi, אפשר להפעיל אותו ללא מסך, כלומר ללא חיבור למקלדת/עכבר/וצג, ולהגדיר ולתכנת אותו מהמחשב שלכם באמצעות Visual Studio Code.
 
 #### הגדרת מערכת ההפעלה של ה-Pi
 
-כדי לכתוב קוד מרחוק, מערכת ההפעלה של ה-Pi צריכה להיות מותקנת על כרטיס SD.
+כדי לכתוב קוד מרחוק, יש להתקין את מערכת ההפעלה של ה-Pi בכרטיס SD.
 
 ##### משימה - הגדרת מערכת ההפעלה של ה-Pi
 
-הגדירו את מערכת ההפעלה של ה-Pi ללא ראש.
+הגדירו את מערכת ההפעלה של ה-Pi להפעלה ללא מסך.
 
-1. הורידו את **Raspberry Pi Imager** מדף [תוכנת Raspberry Pi OS](https://www.raspberrypi.org/software/) והתקינו אותו
+1. הורידו את **Raspberry Pi Imager** מ- [דף התוכנה של Raspberry Pi OS](https://www.raspberrypi.org/software/) והתקינו אותה
 
-1. הכניסו כרטיס SD למחשב שלכם, באמצעות מתאם אם יש צורך
+1. הכניסו כרטיס SD למחשב שלכם, באמצעות מתאם במידת הצורך
 
 1. הפעילו את Raspberry Pi Imager
 
-1. מתוך Raspberry Pi Imager, בחרו בכפתור **CHOOSE OS**, ואז בחרו *Raspberry Pi OS (Other)*, ואחריו *Raspberry Pi OS Lite (32-bit)*
+1. ב-Raspberry Pi Imager, בחרו בלחצן **CHOOSE OS** ואז בחרו ב- *Raspberry Pi OS (Other)*, ולאחר מכן ב- *Raspberry Pi OS Lite (32-bit)*
 
-    ![Raspberry Pi Imager עם Raspberry Pi OS Lite נבחר](../../../../../translated_images/he/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager כש-Raspberry Pi OS Lite נבחרה](../../../../../translated_images/he/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite היא גרסה של Raspberry Pi OS שאין לה ממשק משתמש גרפי או כלים מבוססי ממשק משתמש. אלו אינם נחוצים עבור Pi ללא ראש והופכים את ההתקנה לקטנה יותר ואת זמן האתחול למהיר יותר.
+    > 💁 Raspberry Pi OS Lite היא גרסה של Raspberry Pi OS שאינה כוללת ממשק שולחן עבודה או כלים מבוססי ממשק משתמש. אין בהם צורך עבור Pi שפועל ללא מסך, והיעדרם מקטין את ההתקנה ומקצר את זמן האתחול.
 
-1. בחרו בכפתור **CHOOSE STORAGE**, ואז בחרו את כרטיס ה-SD שלכם
+1. בחרו בלחצן **CHOOSE STORAGE** ואז בחרו בכרטיס ה-SD שלכם
 
-1. הפעילו את **Advanced Options** על ידי לחיצה על `Ctrl+Shift+X`. אפשרויות אלו מאפשרות תצורה מוקדמת של Raspberry Pi OS לפני שהיא נכתבת לכרטיס ה-SD.
+1. פתחו את **Advanced Options** בלחיצה על `Ctrl+Shift+X`. אפשרויות אלה מאפשרות להגדיר מראש כמה הגדרות של Raspberry Pi OS לפני כתיבתה לכרטיס ה-SD.
 
-    1. סמנו את תיבת הסימון **Enable SSH**, והגדירו סיסמה עבור המשתמש `pi`. זו תהיה הסיסמה שבה תשתמשו כדי להתחבר ל-Pi מאוחר יותר.
+    1. סמנו את תיבת הסימון **Enable SSH** והגדירו סיסמה עבור ה- `pi` משתמש. זו הסיסמה שבה תשתמשו כדי להתחבר ל-Pi בהמשך.
 
-    1. אם אתם מתכננים להתחבר ל-Pi דרך WiFi, סמנו את תיבת הסימון **Configure WiFi**, והכניסו את ה-SSID והסיסמה של ה-WiFi שלכם, כמו גם בחירת המדינה של ה-WiFi שלכם. אין צורך לעשות זאת אם תשתמשו בכבל Ethernet. ודאו שהרשת שאליה אתם מתחברים היא אותה רשת שבה נמצא המחשב שלכם.
+    1. אם אתם מתכננים להתחבר ל-Pi דרך WiFi, סמנו את תיבת הסימון **Configure WiFi** והזינו את מזהה הרשת האלחוטית והסיסמה שלכם, ובחרו גם את המדינה שבה אתם משתמשים ב-WiFi. אין צורך לעשות זאת אם תשתמשו בכבל Ethernet. ודאו שהרשת שאליה אתם מתחברים היא אותה רשת שאליה מחובר המחשב שלכם.
 
-    1. סמנו את תיבת הסימון **Set locale settings**, והגדירו את המדינה ואזור הזמן שלכם
+    1. סמנו את תיבת הסימון **Set locale settings** והגדירו את המדינה ואת אזור הזמן שלכם
 
-    1. בחרו בכפתור **SAVE**
+    1. בחרו בלחצן **SAVE** שמירה
 
-1. בחרו בכפתור **WRITE** כדי לכתוב את מערכת ההפעלה לכרטיס ה-SD. אם אתם משתמשים ב-macOS, תתבקשו להזין את הסיסמה שלכם מכיוון שהכלי הבסיסי שכותב תמונות דיסק דורש גישה מורשית.
+1. בחרו בלחצן **WRITE** כדי לכתוב את מערכת ההפעלה לכרטיס ה-SD. אם אתם משתמשים ב-macOS, תתבקשו להזין את הסיסמה שלכם, מכיוון שלכלי הבסיסי שכותב את תמונות הדיסק נדרשת גישה מורשית.
 
-מערכת ההפעלה תיכתב לכרטיס ה-SD, וכאשר תושלם הכרטיס ייפלט על ידי מערכת ההפעלה, ותקבלו הודעה. הסירו את כרטיס ה-SD מהמחשב שלכם, הכניסו אותו ל-Pi, הפעילו את ה-Pi והמתינו כ-2 דקות כדי שיבצע אתחול כראוי.
+מערכת ההפעלה תיכתב לכרטיס ה-SD, ולאחר השלמת הפעולה מערכת ההפעלה תוציא את הכרטיס ותופיע הודעה. הוציאו את כרטיס ה-SD מהמחשב, הכניסו אותו ל-Pi, הפעילו את ה-Pi והמתינו כשתי דקות כדי לאפשר לו להשלים את האתחול.
 
 #### התחברות ל-Pi
 
-השלב הבא הוא גישה מרחוק ל-Pi. ניתן לעשות זאת באמצעות `ssh`, שזמין ב-macOS, Linux וגרסאות עדכניות של Windows.
+השלב הבא הוא לגשת ל-Pi מרחוק. תוכלו לעשות זאת באמצעות `ssh`, שזמין ב-macOS, ב-Linux ובגרסאות עדכניות של Windows.
 
 ##### משימה - התחברות ל-Pi
 
-גשו ל-Pi מרחוק.
+התחברו מרחוק ל-Pi.
 
-1. הפעילו טרמינל או Command Prompt, והכניסו את הפקודה הבאה כדי להתחבר ל-Pi:
+1. פתחו Terminal או שורת פקודה והזינו את הפקודה הבאה כדי להתחבר ל-Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    אם אתם משתמשים ב-Windows בגרסה ישנה שאין בה `ssh` מותקן, תוכלו להשתמש ב-OpenSSH. תוכלו למצוא את הוראות ההתקנה בתיעוד [התקנת OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    אם אתם משתמשים בגרסה ישנה של Windows שבה `ssh` אינו מותקן, תוכלו להשתמש ב-OpenSSH. תוכלו למצוא את הוראות ההתקנה ב- [תיעוד התקנת OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. זה אמור להתחבר ל-Pi שלכם ולבקש את הסיסמה.
+1. פעולה זו אמורה לחבר אתכם ל-Pi ולבקש את הסיסמה.
 
-    היכולת למצוא מחשבים ברשת שלכם באמצעות `<hostname>.local` היא תוספת די חדשה ל-Linux ו-Windows. אם אתם משתמשים ב-Linux או Windows ומקבלים שגיאות כלשהן על כך שלא נמצא שם המארח, תצטרכו להתקין תוכנה נוספת כדי לאפשר רשת ZeroConf (המכונה גם על ידי Apple בשם Bonjour):
+    היכולת למצוא מחשבים ברשת באמצעות `<hostname>.local` נוספה ל-Linux ול-Windows רק לאחרונה יחסית. אם אתם משתמשים ב-Linux או ב-Windows ומקבלים שגיאות על כך שלא ניתן למצוא את שם המארח, יהיה עליכם להתקין תוכנה נוספת כדי לאפשר עבודה ברשת באמצעות ZeroConf (ש-Apple מכנה גם Bonjour):
 
     1. אם אתם משתמשים ב-Linux, התקינו את Avahi באמצעות הפקודה הבאה:
 
@@ -149,29 +149,29 @@
         sudo apt-get install avahi-daemon
         ```
 
-    1. אם אתם משתמשים ב-Windows, הדרך הקלה ביותר לאפשר ZeroConf היא להתקין [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). תוכלו גם להתקין [iTunes for Windows](https://www.apple.com/itunes/download/) כדי לקבל גרסה חדשה יותר של הכלי (שאינה זמינה כעצמאית).
+    1. אם אתם משתמשים ב-Windows, הדרך הקלה ביותר להפעיל את ZeroConf היא להתקין את [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). אפשר גם להתקין את [iTunes for Windows](https://www.apple.com/itunes/download/) כדי לקבל גרסה חדשה יותר של כלי השירות (שאינה זמינה בנפרד).
 
-    > 💁 אם אינכם יכולים להתחבר באמצעות `raspberrypi.local`, תוכלו להשתמש בכתובת ה-IP של ה-Pi שלכם. עיינו בתיעוד [כתובת ה-IP של Raspberry Pi](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) להוראות על מספר דרכים להשיג את כתובת ה-IP.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. הכניסו את הסיסמה שהגדרתם באפשרויות המתקדמות של Raspberry Pi Imager.
+1. הזינו את הסיסמה שהגדרתם באפשרויות המתקדמות של Raspberry Pi Imager
 
-#### הגדרת תוכנה על ה-Pi
+#### הגדרת תוכנות ב-Pi
 
-לאחר שהתחברתם ל-Pi, עליכם לוודא שמערכת ההפעלה מעודכנת, ולהתקין ספריות וכלים שונים שמתקשרים עם חומרת Grove.
+לאחר שתתחברו ל-Pi, עליכם לוודא שמערכת ההפעלה מעודכנת ולהתקין ספריות וכלים שונים שמתקשרים עם חומרת Grove.
 
-##### משימה - הגדרת תוכנה על ה-Pi
+##### משימה - הגדרת תוכנות ב-Pi
 
-הגדירו את התוכנה המותקנת על ה-Pi והתקינו את ספריות Grove.
+הגדירו את התוכנות המותקנות ב-Pi והתקינו את ספריות Grove.
 
-1. מתוך סשן ה-`ssh` שלכם, הריצו את הפקודה הבאה כדי לעדכן ואז להפעיל מחדש את ה-Pi:
+1. מתוך הפעלת ה- `ssh` שלכם, הריצו את הפקודה הבאה כדי לעדכן את ה-Pi ואז להפעיל אותו מחדש:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    ה-Pi יעודכן ויופעל מחדש. סשן ה-`ssh` יסתיים כאשר ה-Pi יופעל מחדש, אז המתינו כ-30 שניות ואז התחברו מחדש.
+    ה-Pi יתעדכן ויופעל מחדש. הפעלת ה- `ssh` תסתיים כשה-Pi יופעל מחדש, לכן המתינו כ-30 שניות ואז התחברו שוב.
 
-1. מתוך סשן ה-`ssh` המחודש, הריצו את הפקודות הבאות כדי להתקין את כל הספריות הדרושות לחומרת Grove:
+1. מתוך הפעלת ה- `ssh` שהתחברתם אליה מחדש, הריצו את הפקודות הבאות כדי להתקין את כל הספריות הדרושות לחומרת Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@
     sudo raspi-config nonint do_i2c 0
     ```
 
-    זה מתחיל בהתקנת Git, יחד עם Pip להתקנת חבילות Python.
+    פעולה זו מתחילה בהתקנת Git, וכן Pip להתקנת חבילות Python.
 
-    אחת התכונות החזקות של Python היא היכולת להתקין [חבילות Pip](https://pypi.org) - אלו חבילות קוד שנכתבו על ידי אנשים אחרים ופורסמו באינטרנט. ניתן להתקין חבילת Pip על המחשב שלכם עם פקודה אחת, ואז להשתמש בחבילה הזו בקוד שלכם.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    חבילות Python של Seeed Grove צריכות להיות מותקנות ממקור. הפקודות הללו ישכפלו את הריפו שמכיל את קוד המקור של החבילה הזו, ואז יתקינו אותו באופן מקומי.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 כברירת מחדל, כאשר אתם מתקינים חבילה היא זמינה בכל מקום במחשב שלכם, וזה יכול להוביל לבעיות עם גרסאות חבילות - כמו אפליקציה אחת שתלויה בגרסה אחת של חבילה שנשברת כאשר אתם מתקינים גרסה חדשה עבור אפליקציה אחרת. כדי להתמודד עם הבעיה הזו, ניתן להשתמש ב-[סביבת עבודה וירטואלית של Python](https://docs.python.org/3/library/venv.html), שהיא למעשה עותק של Python בתיקייה ייעודית, וכאשר אתם מתקינים חבילות Pip הן מותקנות רק לתיקייה הזו. לא תשתמשו בסביבות עבודה וירטואליות כאשר אתם משתמשים ב-Pi שלכם. סקריפט ההתקנה של Grove מתקין את חבילות Python של Grove באופן גלובלי, כך שאם תרצו להשתמש בסביבת עבודה וירטואלית תצטרכו להגדיר אותה ואז להתקין מחדש את חבילות Grove בתוך הסביבה הזו. קל יותר פשוט להשתמש בחבילות גלובליות, במיוחד מכיוון שרבים ממפתחי ה-Pi יפרמטו כרטיס SD נקי עבור כל פרויקט.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    לבסוף, זה מפעיל את ממשק I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. הפעילו מחדש את ה-Pi על ידי הרצת הפקודה הבאה:
+1. הפעילו מחדש את ה-Pi באמצעות הפקודה הבאה:
 
     ```sh
     sudo reboot
     ```
 
-    סשן ה-`ssh` יסתיים כאשר ה-Pi יופעל מחדש. אין צורך להתחבר מחדש.
+    הפעלת ה- `ssh` תסתיים כשה-Pi יופעל מחדש. אין צורך להתחבר מחדש.
 
 #### הגדרת VS Code לגישה מרחוק
 
-לאחר שה-Pi מוגדר, תוכלו להתחבר אליו באמצעות Visual Studio Code (VS Code) מהמחשב שלכם - זהו עורך טקסט חינמי למפתחים שבו תשתמשו לכתיבת קוד המכשיר שלכם ב-Python.
+לאחר הגדרת ה-Pi, תוכלו להתחבר אליו באמצעות Visual Studio Code (VS Code) מהמחשב שלכם - זהו עורך טקסט למפתחים בחינם, שבו תשתמשו לכתיבת קוד ההתקן שלכם ב-Python.
 
 ##### משימה - הגדרת VS Code לגישה מרחוק
 
-התקינו את התוכנה הנדרשת והתחברו מרחוק ל-Pi שלכם.
+התקינו את התוכנות הדרושות והתחברו מרחוק ל-Pi.
 
-1. התקינו את VS Code על המחשב שלכם על ידי מעקב אחר [תיעוד VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+1. התקינו את VS Code במחשב שלכם לפי ההוראות ב- [תיעוד VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. עקבו אחר ההוראות בתיעוד [פיתוח מרחוק באמצעות SSH ב-VS Code](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) כדי להתקין את הרכיבים הדרושים
+1. עקבו אחר ההוראות ב- [תיעוד VS Code Remote Development using SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) כדי להתקין את הרכיבים הדרושים
 
-1. עקבו אחר אותן הוראות כדי להתחבר ל-VS Code ל-Pi
+1. בהתאם לאותן הוראות, חברו את VS Code ל-Pi
 
-1. לאחר ההתחברות, עקבו אחר הוראות [ניהול הרחבות](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) כדי להתקין את [הרחבת Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) מרחוק על ה-Pi
+1. לאחר ההתחברות, עקבו אחר ההוראות בנושא [ניהול הרחבות](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) כדי להתקין את [הרחבת Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) מרחוק ב-Pi
 
-## שלום עולם
-נהוג, כשמתחילים לעבוד עם שפת תכנות או טכנולוגיה חדשה, ליצור אפליקציה בשם 'Hello World' - אפליקציה קטנה שמדפיסה טקסט כמו `"Hello World"` כדי לוודא שכל הכלים הוגדרו כראוי.
+## שלום, עולם
 
-אפליקציית Hello World עבור ה-Pi תוודא שיש לך התקנה תקינה של Python ושל Visual Studio Code.
+מקובל כשמתחילים ללמוד שפת תכנות או טכנולוגיה חדשה ליצור יישום Hello World - יישום קטן שמציג משהו כמו הטקסט `"Hello World"` כדי להראות שכל הכלים מוגדרים כראוי.
 
-האפליקציה הזו תהיה בתיקייה בשם `nightlight`, והיא תשמש שוב עם קוד שונה בחלקים הבאים של המשימה כדי לבנות את אפליקציית ה-nightlight.
+יישום Hello World עבור ה-Pi יבטיח ש-Python ו-Visual Studio Code מותקנים כראוי.
 
-### משימה - hello world
+היישום הזה יהיה בתיקייה בשם `nightlight`, וישמש שוב עם קוד שונה בחלקים הבאים של המשימה לבניית יישום תאורת הלילה.
 
-צור את אפליקציית Hello World.
+### משימה - שלום, עולם
 
-1. הפעל את VS Code, או ישירות על ה-Pi, או על המחשב שלך כשהוא מחובר ל-Pi באמצעות תוסף Remote SSH.
+צרו את יישום Hello World.
 
-1. הפעל את הטרמינל של VS Code על ידי בחירה ב-*Terminal -> New Terminal*, או על ידי לחיצה על `` CTRL+` ``. הטרמינל ייפתח בתיקיית הבית של המשתמש `pi`.
+1. הפעילו את VS Code ישירות ב-Pi, או במחשב שלכם כשהוא מחובר ל-Pi באמצעות ההרחבה Remote SSH
 
-1. הרץ את הפקודות הבאות כדי ליצור תיקייה עבור הקוד שלך, וליצור קובץ Python בשם `app.py` בתוך התיקייה:
+1. הפעילו את מסוף VS Code על ידי בחירה ב- *מסוף -> מסוף חדש, או על ידי לחיצה על `` CTRL+` ``. `pi` . הוא ייפתח בתיקיית הבית של המשתמש.
+
+1. הריצו את הפקודות הבאות כדי ליצור תיקייה עבור הקוד שלכם וליצור קובץ Python בשם `app.py` בתוך התיקייה הזו:
 
     ```sh
     mkdir nightlight
@@ -240,38 +241,40 @@
     touch app.py
     ```
 
-1. פתח את התיקייה הזו ב-VS Code על ידי בחירה ב-*File -> Open...* ובחירה בתיקיית *nightlight*, ואז לחץ על **OK**.
+1. פתחו את התיקייה הזו ב-VS Code על ידי בחירה ב- *קובץ -> פתיחה...* ובחירה בתיקיית *nightlight* , ואז בחירה ב- **אישור**
 
-    ![תיבת הדו-שיח של פתיחת קובץ ב-VS Code שמציגה את תיקיית nightlight](../../../../../translated_images/he/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![תיבת הדו-שיח לפתיחת תיקייה ב-VS Code, המציגה את התיקייה nightlight](../../../../../translated_images/he/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. פתח את הקובץ `app.py` מתוך סייר הקבצים של VS Code והוסף את הקוד הבא:
+1. פתחו את `app.py` הקובץ מתוך סייר VS Code והוסיפו את הקוד הבא:
 
     ```python
     print('Hello World!')
     ```
 
-    הפונקציה `print` מדפיסה לקונסול כל מה שמועבר אליה.
+    הפונקציה `print` מדפיסה למסוף את כל מה שמועבר אליה.
 
-1. מתוך הטרמינל של VS Code, הרץ את הפקודה הבאה כדי להפעיל את אפליקציית ה-Python שלך:
+1. במסוף של VS Code, הריצו את הפקודה הבאה כדי להפעיל את אפליקציית Python שלכם:
 
     ```sh
     python app.py
     ```
 
-    > 💁 ייתכן שתצטרך לקרוא במפורש ל-`python3` כדי להריץ את הקוד הזה אם מותקנת אצלך גרסה 2 של Python בנוסף לגרסה 3 (הגרסה העדכנית ביותר). אם מותקנת גרסה 2, קריאה ל-`python` תשתמש בגרסה 2 במקום בגרסה 3. כברירת מחדל, הגרסאות האחרונות של Raspberry Pi OS כוללות רק את Python 3.
+    > 💁 ייתכן שתצטרכו לקרוא במפורש ל- `python3` כדי להריץ את הקוד הזה אם מותקנת אצלכם Python 2 בנוסף ל-Python 3 (הגרסה העדכנית). אם מותקנת אצלכם Python 2, קריאה ל- `python` תשתמש ב-Python 2 במקום ב-Python 3. כברירת מחדל, בגרסאות העדכניות של Raspberry Pi OS מותקנת רק Python 3.
 
-    הפלט הבא יופיע בטרמינל:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 תוכל למצוא את הקוד הזה בתיקייה [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi).
+> 💁 אפשר למצוא את הקוד הזה בתיקיית [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) .
 
-😀 אפליקציית 'Hello World' שלך הצליחה!
+😀 תוכנית 'Hello World' שלכם הצליחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור הסמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

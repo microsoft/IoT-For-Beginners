@@ -1,26 +1,26 @@
 # Điều khiển đèn ngủ qua Internet - Wio Terminal
 
-Thiết bị IoT cần được lập trình để giao tiếp với *test.mosquitto.org* bằng MQTT nhằm gửi các giá trị đo lường từ cảm biến ánh sáng và nhận lệnh để điều khiển đèn LED.
+Thiết bị IoT cần được lập trình để giao tiếp với *test.mosquitto.org* bằng MQTT để gửi các giá trị đo từ cảm biến ánh sáng và nhận lệnh điều khiển đèn LED.
 
-Trong phần này của bài học, bạn sẽ kết nối Wio Terminal của mình với một MQTT broker.
+Trong phần này của bài học, bạn sẽ kết nối Wio Terminal với một MQTT broker.
 
-## Cài đặt thư viện WiFi và MQTT cho Arduino
+## Cài đặt các thư viện Arduino cho WiFi và MQTT
 
-Để giao tiếp với MQTT broker, bạn cần cài đặt một số thư viện Arduino để sử dụng chip WiFi trong Wio Terminal và giao tiếp với MQTT. Khi phát triển cho các thiết bị Arduino, bạn có thể sử dụng một loạt các thư viện chứa mã nguồn mở và triển khai nhiều tính năng khác nhau. Seeed cung cấp các thư viện cho Wio Terminal cho phép nó giao tiếp qua WiFi. Các nhà phát triển khác đã xuất bản các thư viện để giao tiếp với MQTT broker, và bạn sẽ sử dụng những thư viện này với thiết bị của mình.
+Để giao tiếp với MQTT broker, bạn cần cài đặt một số thư viện Arduino để sử dụng chip WiFi trong Wio Terminal và giao tiếp qua MQTT. Khi phát triển cho các thiết bị Arduino, bạn có thể sử dụng nhiều thư viện chứa mã nguồn mở và cung cấp rất nhiều chức năng. Seeed phát hành các thư viện cho Wio Terminal, cho phép thiết bị giao tiếp qua WiFi. Các nhà phát triển khác đã phát hành thư viện để giao tiếp với MQTT broker và bạn sẽ sử dụng các thư viện này với thiết bị của mình.
 
-Các thư viện này được cung cấp dưới dạng mã nguồn có thể được tự động nhập vào PlatformIO và biên dịch cho thiết bị của bạn. Bằng cách này, các thư viện Arduino sẽ hoạt động trên bất kỳ thiết bị nào hỗ trợ framework Arduino, miễn là thiết bị có phần cứng cụ thể cần thiết cho thư viện đó. Một số thư viện, chẳng hạn như thư viện WiFi của Seeed, chỉ dành riêng cho một số phần cứng nhất định.
+Các thư viện này được cung cấp dưới dạng mã nguồn có thể tự động nhập vào PlatformIO và biên dịch cho thiết bị của bạn. Nhờ đó, các thư viện Arduino sẽ hoạt động trên mọi thiết bị hỗ trợ Arduino framework, miễn là thiết bị có phần cứng cần thiết cho thư viện đó. Một số thư viện, chẳng hạn như các thư viện WiFi của Seeed, chỉ dành cho một số phần cứng nhất định.
 
-Thư viện có thể được cài đặt toàn cầu và biên dịch nếu cần, hoặc vào một dự án cụ thể. Đối với bài tập này, các thư viện sẽ được cài đặt vào dự án.
+Bạn có thể cài đặt thư viện trên toàn hệ thống và biên dịch khi cần, hoặc cài đặt trong một dự án cụ thể. Trong bài tập này, các thư viện sẽ được cài đặt trong dự án.
 
-✅ Bạn có thể tìm hiểu thêm về quản lý thư viện và cách tìm, cài đặt thư viện trong [tài liệu thư viện PlatformIO](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Bạn có thể tìm hiểu thêm về cách quản lý thư viện cũng như cách tìm và cài đặt thư viện trong [tài liệu về thư viện PlatformIO](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Nhiệm vụ - cài đặt thư viện WiFi và MQTT cho Arduino
+### Nhiệm vụ - cài đặt các thư viện Arduino cho WiFi và MQTT
 
 Cài đặt các thư viện Arduino.
 
-1. Mở dự án đèn ngủ trong VS Code.
+1. Mở dự án nightlight trong VS Code.
 
-1. Thêm nội dung sau vào cuối tệp `platformio.ini`:
+1. Thêm nội dung sau vào cuối `platformio.ini` tệp:
 
     ```ini
     lib_deps =
@@ -31,11 +31,11 @@ Cài đặt các thư viện Arduino.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Điều này nhập các thư viện WiFi của Seeed. Cú pháp `@ <number>` đề cập đến một phiên bản cụ thể của thư viện.
+    Thao tác này nhập các thư viện WiFi của Seeed. Cú pháp `@ <number>` tham chiếu đến một số phiên bản cụ thể của thư viện.
 
-    > 💁 Bạn có thể loại bỏ `@ <number>` để luôn sử dụng phiên bản mới nhất của các thư viện, nhưng không có gì đảm bảo rằng các phiên bản sau sẽ hoạt động với mã bên dưới. Mã ở đây đã được kiểm tra với phiên bản này của các thư viện.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Đây là tất cả những gì bạn cần làm để thêm các thư viện. Lần tiếp theo PlatformIO xây dựng dự án, nó sẽ tải xuống mã nguồn của các thư viện này và biên dịch vào dự án của bạn.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
 1. Thêm nội dung sau vào `lib_deps`:
 
@@ -43,21 +43,21 @@ Cài đặt các thư viện Arduino.
     knolleary/PubSubClient @ 2.8
     ```
 
-    Điều này nhập [PubSubClient](https://github.com/knolleary/pubsubclient), một client MQTT cho Arduino.
+    Thao tác này nhập [PubSubClient](https://github.com/knolleary/pubsubclient), một ứng dụng khách MQTT dành cho Arduino
 
 ## Kết nối với WiFi
 
-Wio Terminal giờ đây có thể kết nối với WiFi.
+Giờ đây, Wio Terminal có thể kết nối với WiFi.
 
 ### Nhiệm vụ - kết nối với WiFi
 
 Kết nối Wio Terminal với WiFi.
 
-1. Tạo một tệp mới trong thư mục `src` có tên `config.h`. Bạn có thể làm điều này bằng cách chọn thư mục `src`, hoặc tệp `main.cpp` bên trong, và chọn nút **New file** từ trình khám phá. Nút này chỉ xuất hiện khi con trỏ của bạn ở trên trình khám phá.
+1. Tạo một tệp mới trong thư mục `src` có tên là `config.h`. Bạn có thể thực hiện việc này bằng cách chọn `src` thư mục hoặc `main.cpp` tệp bên trong, rồi chọn nút **Tệp mới** trong trình khám phá. Nút này chỉ xuất hiện khi con trỏ nằm trên trình khám phá.
 
     ![Nút tạo tệp mới](../../../../../translated_images/vi/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Thêm mã sau vào tệp này để định nghĩa các hằng số cho thông tin đăng nhập WiFi của bạn:
+1. Thêm mã sau vào tệp này để định nghĩa các hằng số chứa thông tin xác thực WiFi:
 
     ```cpp
     #pragma once
@@ -71,11 +71,11 @@ Kết nối Wio Terminal với WiFi.
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    Thay thế `<SSID>` bằng SSID của WiFi của bạn. Thay thế `<PASSWORD>` bằng mật khẩu WiFi của bạn.
+    Thay `<SSID>` bằng SSID của mạng WiFi. Thay `<PASSWORD>` bằng mật khẩu WiFi của bạn.
 
-1. Mở tệp `main.cpp`.
+1. Mở tệp `main.cpp` tệp
 
-1. Thêm các chỉ thị `#include` sau vào đầu tệp:
+1. Thêm các chỉ thị sau `#include` vào đầu tệp:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Kết nối Wio Terminal với WiFi.
     #include "config.h"
     ```
 
-    Điều này bao gồm các tệp header cho các thư viện bạn đã thêm trước đó, cũng như tệp header config. Các tệp header này cần thiết để yêu cầu PlatformIO đưa mã từ các thư viện vào. Nếu không bao gồm rõ ràng các tệp header này, một số mã sẽ không được biên dịch và bạn sẽ gặp lỗi biên dịch.
+    Thao tác này thêm các tệp tiêu đề cho những thư viện bạn đã thêm trước đó, cũng như tệp tiêu đề cấu hình. Cần có những tệp tiêu đề này để cho PlatformIO biết cần đưa mã từ các thư viện vào. Nếu không thêm rõ ràng các tệp tiêu đề này, một số mã sẽ không được biên dịch và bạn sẽ gặp lỗi trình biên dịch.
 
-1. Thêm mã sau vào phía trên hàm `setup`:
+1. Thêm mã sau phía trên hàm `setup` :
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Kết nối Wio Terminal với WiFi.
     }
     ```
 
-    Mã này sẽ lặp lại trong khi thiết bị chưa kết nối với WiFi, và cố gắng kết nối bằng SSID và mật khẩu từ tệp header config.
+    Đoạn mã này lặp liên tục khi thiết bị chưa kết nối với WiFi và thử kết nối bằng SSID cùng mật khẩu trong tệp tiêu đề cấu hình.
 
-1. Thêm một lệnh gọi đến hàm này ở cuối hàm `setup`, sau khi các chân đã được cấu hình.
+1. Thêm lệnh gọi hàm này ở cuối hàm `setup` , sau khi cấu hình các chân.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Tải mã này lên thiết bị của bạn để kiểm tra kết nối WiFi có hoạt động hay không. Bạn sẽ thấy điều này trong serial monitor.
+1. Tải mã này lên thiết bị để kiểm tra kết nối WiFi có hoạt động hay không. Bạn sẽ thấy nội dung này trong Serial Monitor.
 
     ```output
     > Executing task: platformio device monitor <
@@ -126,13 +126,13 @@ Kết nối Wio Terminal với WiFi.
 
 ## Kết nối với MQTT
 
-Khi Wio Terminal đã kết nối với WiFi, nó có thể kết nối với MQTT broker.
+Sau khi Wio Terminal kết nối với WiFi, thiết bị có thể kết nối với MQTT broker.
 
 ### Nhiệm vụ - kết nối với MQTT
 
 Kết nối với MQTT broker.
 
-1. Thêm mã sau vào cuối tệp `config.h` để định nghĩa thông tin kết nối cho MQTT broker:
+1. Thêm mã sau vào cuối `config.h` tệp để định nghĩa thông tin kết nối với MQTT broker:
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ Kết nối với MQTT broker.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Thay thế `<ID>` bằng một ID duy nhất sẽ được sử dụng làm tên của client thiết bị này, và sau đó cho các topic mà thiết bị này sẽ publish và subscribe. Broker *test.mosquitto.org* là công cộng và được sử dụng bởi nhiều người, bao gồm cả các học viên khác đang làm bài tập này. Có một tên client MQTT và các tên topic duy nhất đảm bảo mã của bạn sẽ không xung đột với bất kỳ ai khác. Bạn cũng sẽ cần ID này khi tạo mã server sau trong bài tập này.
+    Thay `<ID>` bằng một ID duy nhất dùng làm tên ứng dụng khách của thiết bị này và sau đó dùng cho các chủ đề mà thiết bị đăng và đăng ký. MQTT broker *test.mosquitto.org* là máy chủ công khai được nhiều người sử dụng, bao gồm cả những học viên khác đang thực hiện bài tập này. Tên ứng dụng khách MQTT và tên chủ đề duy nhất giúp đảm bảo mã của bạn không xung đột với mã của người khác. Bạn cũng sẽ cần ID này khi tạo mã máy chủ ở phần sau của bài tập.
 
-    > 💁 Bạn có thể sử dụng một trang web như [GUIDGen](https://www.guidgen.com) để tạo một ID duy nhất.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` là URL của MQTT broker.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` là tên duy nhất cho client MQTT này trên broker.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Mở tệp `main.cpp`, và thêm mã sau bên dưới hàm `connectWiFi` và phía trên hàm `setup`:
+1. Mở tệp `main.cpp` và thêm mã sau bên dưới hàm `connectWiFi` và phía trên hàm `setup` :
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Mã này tạo một WiFi client sử dụng các thư viện WiFi của Wio Terminal và sử dụng nó để tạo một MQTT client.
+    Đoạn mã này tạo một ứng dụng khách WiFi bằng các thư viện WiFi của Wio Terminal, rồi dùng ứng dụng đó để tạo một ứng dụng khách MQTT.
 
-1. Bên dưới mã này, thêm nội dung sau:
+1. Bên dưới đoạn mã này, hãy thêm nội dung sau:
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,11 +183,11 @@ Kết nối với MQTT broker.
     }
     ```
 
-    Hàm này kiểm tra kết nối với MQTT broker và kết nối lại nếu chưa kết nối. Nó lặp lại liên tục khi chưa kết nối và cố gắng kết nối bằng tên client duy nhất được định nghĩa trong tệp header config.
+    Hàm này kiểm tra kết nối với MQTT broker và kết nối lại nếu chưa được kết nối. Hàm liên tục lặp khi chưa có kết nối và thử kết nối bằng tên ứng dụng khách duy nhất được định nghĩa trong tệp tiêu đề cấu hình.
 
-    Nếu kết nối thất bại, nó sẽ thử lại sau 5 giây.
+    If the connection fails, it retries after 5 seconds.
 
-1. Thêm mã sau bên dưới hàm `reconnectMQTTClient`:
+1. Thêm mã sau bên dưới hàm `reconnectMQTTClient` :
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ Kết nối với MQTT broker.
     }
     ```
 
-    Mã này thiết lập MQTT broker cho client, cũng như thiết lập callback khi một tin nhắn được nhận. Sau đó, nó cố gắng kết nối với broker.
+    Đoạn mã này thiết lập MQTT broker cho ứng dụng khách, đồng thời thiết lập hàm callback khi nhận được tin nhắn. Sau đó, đoạn mã thử kết nối với broker.
 
-1. Gọi hàm `createMQTTClient` trong hàm `setup` sau khi WiFi đã được kết nối.
+1. Gọi hàm `createMQTTClient` trong hàm `setup` sau khi WiFi đã kết nối.
 
-1. Thay thế toàn bộ hàm `loop` bằng nội dung sau:
+1. Thay toàn bộ hàm `loop` bằng nội dung sau:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Kết nối với MQTT broker.
     }
     ```
 
-    Mã này bắt đầu bằng việc kết nối lại với MQTT broker. Các kết nối này có thể dễ dàng bị gián đoạn, vì vậy việc kiểm tra thường xuyên và kết nối lại nếu cần là rất quan trọng. Sau đó, nó gọi phương thức `loop` trên MQTT client để xử lý bất kỳ tin nhắn nào đang đến trên topic đã subscribe. Ứng dụng này là đơn luồng, vì vậy tin nhắn không thể được nhận trên một luồng nền, do đó cần dành thời gian trên luồng chính để xử lý bất kỳ tin nhắn nào đang chờ trên kết nối mạng.
+    Đoạn mã này bắt đầu bằng cách kết nối lại với MQTT broker. Các kết nối này có thể dễ dàng bị ngắt, vì vậy nên thường xuyên kiểm tra và kết nối lại nếu cần. Sau đó, đoạn mã gọi phương thức `loop` trên ứng dụng khách MQTT để xử lý mọi tin nhắn đến trên chủ đề đã đăng ký. Ứng dụng này chạy trên một luồng đơn, vì vậy không thể nhận tin nhắn trên một luồng nền; do đó, cần dành thời gian trên luồng chính để xử lý mọi tin nhắn đang chờ trên kết nối mạng.
 
-    Cuối cùng, một độ trễ 2 giây đảm bảo mức ánh sáng không được gửi quá thường xuyên và giảm tiêu thụ năng lượng của thiết bị.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Tải mã lên Wio Terminal của bạn, và sử dụng Serial Monitor để xem thiết bị kết nối với WiFi và MQTT.
+1. Tải mã lên Wio Terminal và dùng Serial Monitor để xem thiết bị kết nối với WiFi và MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Kết nối với MQTT broker.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) .
 
-😀 Bạn đã kết nối thành công thiết bị của mình với một MQTT broker.
+😀 Bạn đã kết nối thành công thiết bị với một MQTT broker.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

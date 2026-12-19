@@ -1,51 +1,51 @@
-# Phát hiện khoảng cách gần - Wio Terminal
+# Phát hiện khoảng cách - Wio Terminal
 
-Trong phần này của bài học, bạn sẽ thêm cảm biến khoảng cách vào Wio Terminal và đọc khoảng cách từ nó.
+Trong phần này của bài học, bạn sẽ thêm một cảm biến tiệm cận vào Wio Terminal và đọc khoảng cách từ cảm biến.
 
 ## Phần cứng
 
-Wio Terminal cần một cảm biến khoảng cách.
+Wio Terminal cần một cảm biến tiệm cận.
 
-Cảm biến bạn sẽ sử dụng là [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Cảm biến này sử dụng một module đo khoảng cách bằng laser để phát hiện khoảng cách. Cảm biến này có phạm vi từ 10mm đến 2000mm (1cm - 2m) và sẽ báo cáo giá trị trong phạm vi đó khá chính xác, với các khoảng cách trên 1000mm được báo cáo là 8109mm.
+Cảm biến bạn sẽ sử dụng là một [cảm biến đo khoảng cách Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Cảm biến này sử dụng mô-đun đo khoảng cách bằng laser. Cảm biến có phạm vi từ 10 mm đến 2000 mm (1 cm - 2 m), và báo các giá trị trong phạm vi đó khá chính xác; với khoảng cách trên 1000 mm, giá trị được báo là 8109 mm.
 
-Máy đo khoảng cách laser nằm ở mặt sau của cảm biến, đối diện với cổng Grove.
+Bộ đo khoảng cách bằng laser nằm ở mặt sau của cảm biến, phía đối diện với ổ cắm Grove.
 
-Đây là một cổng I2C.
+Đây là cảm biến I<sup>2</sup>C.
 
-### Kết nối cảm biến Time of Flight
+### Kết nối cảm biến time of flight
 
-Cảm biến Grove Time of Flight có thể được kết nối với Wio Terminal.
+Có thể kết nối cảm biến Grove time of flight với Wio Terminal.
 
-#### Nhiệm vụ - kết nối cảm biến Time of Flight
+#### Tác vụ - kết nối cảm biến time of flight
 
-Kết nối cảm biến Time of Flight.
+Kết nối cảm biến time of flight.
 
-![Một cảm biến Grove Time of Flight](../../../../../translated_images/vi/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Một cảm biến Grove time of flight](../../../../../translated_images/vi/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Cắm một đầu của cáp Grove vào cổng trên cảm biến Time of Flight. Nó chỉ có thể cắm theo một chiều.
+1. Cắm một đầu cáp Grove vào ổ cắm trên cảm biến time of flight. Đầu cáp chỉ có thể cắm theo một chiều.
 
-1. Khi Wio Terminal chưa được kết nối với máy tính hoặc nguồn điện khác, cắm đầu còn lại của cáp Grove vào cổng Grove bên trái trên Wio Terminal khi bạn nhìn vào màn hình. Đây là cổng gần nút nguồn nhất. Đây là một cổng kết hợp kỹ thuật số và I2C.
+1. Khi Wio Terminal đã được ngắt kết nối khỏi máy tính hoặc nguồn điện khác, hãy nối đầu còn lại của cáp Grove với ổ cắm Grove bên trái trên Wio Terminal khi bạn nhìn vào màn hình. Đây là ổ cắm gần nút nguồn nhất. Đây là ổ cắm kết hợp kỹ thuật số và I<sup>2</sup>C.
 
-![Cảm biến Grove Time of Flight được kết nối với cổng bên trái](../../../../../translated_images/vi/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Cảm biến Grove time of flight được kết nối với ổ cắm bên trái](../../../../../translated_images/vi/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Bây giờ bạn có thể kết nối Wio Terminal với máy tính của mình.
+1. Bây giờ bạn có thể kết nối Wio Terminal với máy tính.
 
-## Lập trình cảm biến Time of Flight
+## Lập trình cảm biến time of flight
 
-Wio Terminal bây giờ có thể được lập trình để sử dụng cảm biến Time of Flight đã được gắn.
+Bây giờ có thể lập trình Wio Terminal để sử dụng cảm biến time of flight đã kết nối.
 
-### Nhiệm vụ - lập trình cảm biến Time of Flight
+### Tác vụ - lập trình cảm biến time of flight
 
-1. Tạo một dự án Wio Terminal mới bằng PlatformIO. Đặt tên dự án là `distance-sensor`. Thêm mã vào hàm `setup` để cấu hình cổng serial.
+1. Tạo một dự án Wio Terminal hoàn toàn mới bằng PlatformIO. Đặt tên dự án là `distance-sensor`. Thêm mã vào `setup` hàm để cấu hình cổng nối tiếp.
 
-1. Thêm một thư viện phụ thuộc cho thư viện cảm biến khoảng cách Seeed Grove Time of Flight vào tệp `platformio.ini` của dự án:
+1. Thêm phần phụ thuộc thư viện Seeed Grove đo khoảng cách time of flight vào tệp `platformio.ini` :
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. Trong `main.cpp`, thêm đoạn mã sau bên dưới các chỉ thị include hiện có để khai báo một instance của lớp `Seeed_vl53l0x` để tương tác với cảm biến Time of Flight:
+1. Trong `main.cpp`, hãy thêm nội dung sau bên dưới các chỉ thị include hiện có để khai báo một đối tượng của lớp `Seeed_vl53l0x` nhằm tương tác với cảm biến time of flight:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Wio Terminal bây giờ có thể được lập trình để sử dụng cảm 
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Thêm đoạn mã sau vào cuối hàm `setup` để khởi tạo cảm biến:
+1. Thêm nội dung sau vào cuối `setup` hàm để khởi tạo cảm biến:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. Trong hàm `loop`, đọc một giá trị từ cảm biến:
+1. Trong `loop` hàm, đọc một giá trị từ cảm biến:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Wio Terminal bây giờ có thể được lập trình để sử dụng cảm 
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Đoạn mã này khởi tạo một cấu trúc dữ liệu để đọc dữ liệu vào, sau đó truyền nó vào phương thức `PerformSingleRangingMeasurement`, nơi nó sẽ được điền với giá trị đo khoảng cách.
+    Mã này khởi tạo một cấu trúc dữ liệu để đọc dữ liệu vào, sau đó truyền cấu trúc đó vào phương thức `PerformSingleRangingMeasurement` để phương thức điền phép đo khoảng cách vào đó.
 
-1. Bên dưới đoạn mã này, ghi ra giá trị đo khoảng cách, sau đó chờ 1 giây:
+1. Bên dưới đoạn này, ghi phép đo khoảng cách ra, rồi chờ 1 giây:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Wio Terminal bây giờ có thể được lập trình để sử dụng cảm 
     delay(1000);
     ```
 
-1. Biên dịch, tải lên và chạy đoạn mã này. Bạn sẽ có thể thấy các giá trị đo khoảng cách trên serial monitor. Đặt các vật thể gần cảm biến và bạn sẽ thấy giá trị đo khoảng cách:
+1. Biên dịch, tải lên và chạy mã này. Bạn sẽ thấy các phép đo khoảng cách bằng màn hình giám sát nối tiếp. Đặt các vật thể gần cảm biến để xem phép đo khoảng cách:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Wio Terminal bây giờ có thể được lập trình để sử dụng cảm 
     Distance = 151 mm
     ```
 
-    Máy đo khoảng cách nằm ở mặt sau của cảm biến, vì vậy hãy đảm bảo bạn sử dụng đúng mặt khi đo khoảng cách.
+    Bộ đo khoảng cách nằm ở mặt sau của cảm biến, vì vậy hãy đảm bảo bạn sử dụng đúng mặt khi đo khoảng cách.
 
-    ![Máy đo khoảng cách ở mặt sau của cảm biến Time of Flight hướng về một quả chuối](../../../../../translated_images/vi/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/vi/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) .
 
-😀 Chương trình cảm biến khoảng cách của bạn đã thành công!
+😀 Chương trình cảm biến tiệm cận của bạn đã hoạt động thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

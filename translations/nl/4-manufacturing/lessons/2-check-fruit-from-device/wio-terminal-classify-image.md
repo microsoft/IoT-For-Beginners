@@ -1,20 +1,20 @@
-# Classificeer een afbeelding - Wio Terminal
+# Een afbeelding classificeren - Wio Terminal
 
-In dit deel van de les stuur je de afbeelding die door de camera is vastgelegd naar de Custom Vision-service om deze te classificeren.
+In dit deel van de les stuur je de afbeelding die met de camera is vastgelegd naar de Custom Vision-service om deze te classificeren.
 
-## Classificeer een afbeelding
+## Een afbeelding classificeren
 
-De Custom Vision-service heeft een REST API die je kunt aanroepen vanaf de Wio Terminal om afbeeldingen te classificeren. Deze REST API wordt benaderd via een HTTPS-verbinding - een beveiligde HTTP-verbinding.
+De Custom Vision-service heeft een REST API die je vanuit de Wio Terminal kunt aanroepen om afbeeldingen te classificeren. Deze REST API wordt benaderd via een HTTPS-verbinding: een beveiligde HTTP-verbinding.
 
-Bij interactie met HTTPS-eindpunten moet de clientcode het openbare sleutelcertificaat opvragen van de server die wordt benaderd en dit gebruiken om het verkeer dat wordt verzonden te versleutelen. Je webbrowser doet dit automatisch, maar microcontrollers niet. Je moet dit certificaat handmatig opvragen en gebruiken om een beveiligde verbinding met de REST API te maken. Deze certificaten veranderen niet, dus zodra je een certificaat hebt, kan het hard gecodeerd worden in je applicatie.
+Bij communicatie met HTTPS-eindpunten moet de clientcode het openbare-sleutelcertificaat opvragen bij de server waarmee verbinding wordt gemaakt en dat gebruiken om het verzonden verkeer te versleutelen. Je webbrowser doet dit automatisch, maar microcontrollers niet. Je moet dit certificaat handmatig opvragen en gebruiken om een beveiligde verbinding met de REST API tot stand te brengen. Deze certificaten veranderen niet. Zodra je dus een certificaat hebt, kun je het hardcoderen in je toepassing.
 
-Deze certificaten bevatten openbare sleutels en hoeven niet beveiligd te worden. Je kunt ze in je broncode gebruiken en openbaar delen op plaatsen zoals GitHub.
+Deze certificaten bevatten openbare sleutels en hoeven niet geheim te worden gehouden. Je kunt ze in je broncode gebruiken en openbaar delen, bijvoorbeeld op GitHub.
 
-### Taak - stel een SSL-client in
+### Taak - een SSL-client instellen
 
-1. Open het project van de app `fruit-quality-detector` als het nog niet geopend is.
+1. Open het `fruit-quality-detector` app-project als het nog niet geopend is.
 
-1. Open het headerbestand `config.h` en voeg het volgende toe:
+1. Open het `config.h` headerbestand en voeg het volgende toe:
 
     ```cpp
     const char *CERTIFICATE =
@@ -56,13 +56,13 @@ Deze certificaten bevatten openbare sleutels en hoeven niet beveiligd te worden.
 
     Dit is het *Microsoft Azure DigiCert Global Root G2-certificaat* - een van de certificaten die wereldwijd door veel Azure-services worden gebruikt.
 
-    > 💁 Om te zien dat dit het certificaat is dat je moet gebruiken, voer je de volgende opdracht uit op macOS of Linux. Als je Windows gebruikt, kun je deze opdracht uitvoeren met de [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > De uitvoer zal het DigiCert Global Root G2-certificaat vermelden.
+    > De uitvoer vermeldt het DigiCert Global Root G2-certificaat.
 
 1. Open `main.cpp` en voeg de volgende include-richtlijn toe:
 
@@ -70,31 +70,31 @@ Deze certificaten bevatten openbare sleutels en hoeven niet beveiligd te worden.
     #include <WiFiClientSecure.h>
     ```
 
-1. Verklaar onder de include-richtlijnen een instantie van `WifiClientSecure`:
+1. Declareer onder de include-richtlijnen een exemplaar van `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Deze klasse bevat code om te communiceren met web-eindpunten via HTTPS.
+    Deze klasse bevat code voor communicatie met web-eindpunten via HTTPS.
 
-1. Stel in de methode `connectWiFi` de WifiClientSecure in om het DigiCert Global Root G2-certificaat te gebruiken:
+1. Stel in de `connectWiFi` methode de WiFiClientSecure zo in dat deze het DigiCert Global Root G2-certificaat gebruikt:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Taak - classificeer een afbeelding
+### Taak - een afbeelding classificeren
 
-1. Voeg het volgende toe als een extra regel aan de `lib_deps`-lijst in het bestand `platformio.ini`:
+1. Voeg de volgende regel toe aan de `lib_deps` lijst in het `platformio.ini` bestand:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Dit importeert [ArduinoJson](https://arduinojson.org), een Arduino JSON-bibliotheek, en zal worden gebruikt om de JSON-reactie van de REST API te decoderen.
+    Hiermee wordt [ArduinoJson](https://arduinojson.org)geïmporteerd, een Arduino JSON-bibliotheek die wordt gebruikt om het JSON-antwoord van de REST API te decoderen.
 
-1. Voeg in `config.h` constanten toe voor de voorspellings-URL en sleutel van de Custom Vision-service:
+1. Voeg in `config.h`constanten toe voor de voorspellings-URL en -sleutel van de Custom Vision-service:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
@@ -103,13 +103,13 @@ Deze certificaten bevatten openbare sleutels en hoeven niet beveiligd te worden.
 
     Vervang `<PREDICTION_URL>` door de voorspellings-URL van Custom Vision. Vervang `<PREDICTION_KEY>` door de voorspellingssleutel.
 
-1. Voeg in `main.cpp` een include-richtlijn toe voor de ArduinoJson-bibliotheek:
+1. Voeg in `main.cpp`een include-richtlijn toe voor de ArduinoJson-bibliotheek:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Voeg de volgende functie toe aan `main.cpp`, boven de functie `buttonPressed`.
+1. Voeg de volgende functie toe aan `main.cpp`, boven de `buttonPressed` functie.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Deze certificaten bevatten openbare sleutels en hoeven niet beveiligd te worden.
     }
     ```
 
-    Deze code begint met het declareren van een `HTTPClient` - een klasse die methoden bevat om te communiceren met REST API's. Vervolgens verbindt het de client met de voorspellings-URL met behulp van de `WiFiClientSecure`-instantie die is ingesteld met de openbare sleutel van Azure.
+    Deze code begint met het declareren van een `HTTPClient` - een klasse met methoden voor interactie met REST API's. Vervolgens maakt de code verbinding met de voorspellings-URL met behulp van het `WiFiClientSecure` exemplaar dat is ingesteld met de openbare sleutel van Azure.
 
-    Zodra de verbinding tot stand is gebracht, worden headers verzonden - informatie over het verzoek dat zal worden gedaan tegen de REST API. De header `Content-Type` geeft aan dat de API-aanroep ruwe binaire gegevens zal verzenden, de header `Prediction-Key` geeft de Custom Vision-voorspellingssleutel door.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Vervolgens wordt een POST-verzoek gedaan aan de HTTP-client, waarbij een byte-array wordt geüpload. Dit bevat de JPEG-afbeelding die door de camera is vastgelegd wanneer deze functie wordt aangeroepen.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST-verzoeken zijn bedoeld om gegevens te verzenden en een reactie te ontvangen. Er zijn andere soorten verzoeken, zoals GET-verzoeken, die gegevens ophalen. GET-verzoeken worden door je webbrowser gebruikt om webpagina's te laden.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Het POST-verzoek retourneert een statuscode van de reactie. Dit zijn goed gedefinieerde waarden, waarbij 200 betekent **OK** - het POST-verzoek was succesvol.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Je kunt alle statuscodes van reacties bekijken op de [Lijst van HTTP-statuscodes-pagina op Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Als een 200 wordt geretourneerd, wordt het resultaat gelezen van de HTTP-client. Dit is een tekstreactie van de REST API met de resultaten van de voorspelling als een JSON-document. De JSON heeft het volgende formaat:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,19 +181,19 @@ Deze certificaten bevatten openbare sleutels en hoeven niet beveiligd te worden.
     }
     ```
 
-    Het belangrijkste deel hier is de array `predictions`. Deze bevat de voorspellingen, met één item voor elke tag met de tagnaam en de waarschijnlijkheid. De geretourneerde waarschijnlijkheden zijn drijvende getallen van 0-1, waarbij 0 een kans van 0% betekent dat de tag overeenkomt, en 1 een kans van 100%.
+    Het belangrijkste onderdeel hier is de `predictions` array. Deze bevat de voorspellingen, met één item voor elke tag met de tagnaam en de waarschijnlijkheid. De geretourneerde waarschijnlijkheden zijn drijvende-kommagetallen van 0 tot 1, waarbij 0 een kans van 0% betekent dat de afbeelding bij de tag past en 1 een kans van 100%.
 
-    > 💁 Afbeeldingsclassificeerders retourneren de percentages voor alle tags die zijn gebruikt. Elke tag heeft een waarschijnlijkheid dat de afbeelding overeenkomt met die tag.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Deze JSON wordt gedecodeerd en de waarschijnlijkheden voor elke tag worden naar de seriële monitor gestuurd.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Vervang in de functie `buttonPressed` de code die opslaat op de SD-kaart door een aanroep naar `classifyImage`, of voeg deze toe na het schrijven van de afbeelding, maar **voordat** de buffer wordt verwijderd:
+1. Vervang in de `buttonPressed` functie de code die naar de SD-kaart opslaat door een aanroep van `classifyImage`, of voeg deze toe nadat de afbeelding is opgeslagen, maar **voordat** de buffer wordt verwijderd:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Als je de code vervangt die opslaat op de SD-kaart, kun je je code opschonen door de functies `setupSDCard` en `saveToSDCard` te verwijderen.
+    > 💁 Als je de code die naar de SD-kaart opslaat vervangt, kun je je code opschonen door de functies `setupSDCard` en `saveToSDCard` te verwijderen.
 
 1. Upload en voer je code uit. Richt de camera op wat fruit en druk op de C-knop. Je ziet de uitvoer in de seriële monitor:
 
@@ -206,15 +206,17 @@ Deze certificaten bevatten openbare sleutels en hoeven niet beveiligd te worden.
     unripe: 43.16%
     ```
 
-    Je kunt de afbeelding die is gemaakt zien, en deze waarden in het tabblad **Predictions** in Custom Vision.
+    Je kunt de gemaakte afbeelding en deze waarden zien op het tabblad **Voorspellingen** in Custom Vision.
 
-    ![Een banaan in Custom Vision voorspeld als rijp met 56,8% en onrijp met 43,1%](../../../../../translated_images/nl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/nl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Je kunt deze code vinden in de map [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Je vindt deze code in de map [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Je programma voor het classificeren van fruitkwaliteit was een succes!
+😀 Je programma voor het classificeren van fruitkwaliteit werkt!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

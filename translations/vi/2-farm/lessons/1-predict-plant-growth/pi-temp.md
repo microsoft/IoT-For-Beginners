@@ -1,16 +1,16 @@
 # Đo nhiệt độ - Raspberry Pi
 
-Trong phần này của bài học, bạn sẽ thêm một cảm biến nhiệt độ vào Raspberry Pi của mình.
+Trong phần này của bài học, bạn sẽ thêm một cảm biến nhiệt độ vào Raspberry Pi.
 
 ## Phần cứng
 
-Cảm biến bạn sẽ sử dụng là [cảm biến độ ẩm và nhiệt độ DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kết hợp 2 cảm biến trong một gói. Đây là loại cảm biến khá phổ biến, với nhiều cảm biến thương mại kết hợp nhiệt độ, độ ẩm và đôi khi cả áp suất khí quyển. Thành phần cảm biến nhiệt độ là một nhiệt điện trở hệ số nhiệt độ âm (NTC), một loại nhiệt điện trở mà điện trở giảm khi nhiệt độ tăng.
+Cảm biến bạn sẽ sử dụng là một [cảm biến độ ẩm và nhiệt độ DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kết hợp 2 cảm biến trong một thiết bị. Loại cảm biến này khá phổ biến; nhiều cảm biến thương mại kết hợp khả năng đo nhiệt độ, độ ẩm và đôi khi cả áp suất khí quyển. Bộ phận cảm biến nhiệt độ là một điện trở nhiệt có hệ số nhiệt độ âm (NTC) , tức là điện trở nhiệt có điện trở giảm khi nhiệt độ tăng.
 
-Đây là một cảm biến kỹ thuật số, vì vậy nó có một bộ chuyển đổi ADC tích hợp để tạo tín hiệu kỹ thuật số chứa dữ liệu nhiệt độ và độ ẩm mà vi điều khiển có thể đọc.
+Đây là cảm biến kỹ thuật số, nên có bộ chuyển đổi ADC tích hợp để tạo tín hiệu kỹ thuật số chứa dữ liệu nhiệt độ và độ ẩm mà bộ vi điều khiển có thể đọc.
 
 ### Kết nối cảm biến nhiệt độ
 
-Cảm biến nhiệt độ Grove có thể được kết nối với Raspberry Pi.
+Có thể kết nối cảm biến nhiệt độ Grove với Raspberry Pi.
 
 #### Nhiệm vụ
 
@@ -18,27 +18,27 @@ Kết nối cảm biến nhiệt độ
 
 ![Một cảm biến nhiệt độ Grove](../../../../../translated_images/vi/grove-dht11.07f8eafceee17004.webp)
 
-1. Cắm một đầu của cáp Grove vào ổ cắm trên cảm biến độ ẩm và nhiệt độ. Cáp chỉ có thể cắm theo một chiều.
+1. Cắm một đầu cáp Grove vào ổ cắm trên cảm biến độ ẩm và nhiệt độ. Cáp chỉ cắm vừa theo một chiều.
 
-1. Khi Raspberry Pi đã tắt nguồn, kết nối đầu còn lại của cáp Grove vào ổ cắm kỹ thuật số được đánh dấu **D5** trên Grove Base hat gắn vào Pi. Ổ cắm này là ổ thứ hai từ bên trái, nằm trên hàng ổ cắm cạnh các chân GPIO.
+1. Khi Raspberry Pi đã tắt nguồn, hãy kết nối đầu còn lại của cáp Grove với ổ cắm kỹ thuật số có nhãn **D5** trên Grove Base hat gắn với Pi. Đây là ổ cắm thứ hai từ bên trái, nằm trên hàng ổ cắm cạnh các chân GPIO.
 
 ![Cảm biến nhiệt độ Grove được kết nối với ổ cắm A0](../../../../../translated_images/vi/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
 ## Lập trình cảm biến nhiệt độ
 
-Thiết bị giờ đây có thể được lập trình để sử dụng cảm biến nhiệt độ đã gắn.
+Bây giờ có thể lập trình thiết bị để sử dụng cảm biến nhiệt độ đã kết nối.
 
 ### Nhiệm vụ
 
 Lập trình thiết bị.
 
-1. Bật nguồn Pi và chờ nó khởi động.
+1. Bật nguồn Pi và chờ khởi động
 
-1. Mở VS Code, trực tiếp trên Pi hoặc kết nối qua tiện ích mở rộng Remote SSH.
+1. Mở VS Code trực tiếp trên Pi hoặc kết nối thông qua tiện ích mở rộng Remote SSH.
 
-    > ⚠️ Bạn có thể tham khảo [hướng dẫn thiết lập và mở VS Code trong bài học 1 nếu cần](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Bạn có thể tham khảo [hướng dẫn thiết lập và khởi chạy VS Code ở bài học 1 nếu cần](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Từ terminal, tạo một thư mục mới trong thư mục home của người dùng `pi` có tên là `temperature-sensor`. Tạo một tệp trong thư mục này có tên là `app.py`:
+1. Trong terminal, tạo một thư mục mới trong `pi` thư mục chính của người dùng có tên `temperature-sensor`. Tạo một tệp trong thư mục này có tên `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,9 +46,9 @@ Lập trình thiết bị.
     touch app.py
     ```
 
-1. Mở thư mục này trong VS Code.
+1. Mở thư mục này trong VS Code
 
-1. Để sử dụng cảm biến nhiệt độ và độ ẩm, cần cài đặt thêm một gói Pip. Từ Terminal trong VS Code, chạy lệnh sau để cài đặt gói Pip này trên Pi:
+1. Để sử dụng cảm biến nhiệt độ và độ ẩm, cần cài đặt thêm một gói Pip. Trong Terminal của VS Code, chạy lệnh sau để cài gói Pip này trên Pi:
 
     ```sh
     pip3 install seeed-python-dht
@@ -61,19 +61,19 @@ Lập trình thiết bị.
     from seeed_dht import DHT
     ```
 
-    Lệnh `from seeed_dht import DHT` nhập lớp `DHT` để tương tác với cảm biến nhiệt độ Grove từ module `seeed_dht`.
+    Lệnh `from seeed_dht import DHT` nhập `DHT` lớp cảm biến để tương tác với cảm biến nhiệt độ Grove từ mô-đun `seeed_dht` .
 
-1. Thêm đoạn mã sau sau đoạn mã trên để tạo một thể hiện của lớp quản lý cảm biến nhiệt độ:
+1. Thêm đoạn mã sau vào bên dưới đoạn mã trên để tạo một thực thể của lớp quản lý cảm biến nhiệt độ:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Đoạn mã này khai báo một thể hiện của lớp `DHT` để quản lý cảm biến **D**igital **H**umidity và **T**emperature. Tham số đầu tiên cho biết cảm biến đang sử dụng là cảm biến *DHT11* - thư viện bạn đang sử dụng hỗ trợ các biến thể khác của cảm biến này. Tham số thứ hai cho biết cảm biến được kết nối với cổng kỹ thuật số `D5` trên Grove base hat.
+    Thao tác này khai báo một thực thể của lớp `DHT` quản lý cảm biến **D**igital **H**umidity và **T**emperature. Tham số đầu tiên cho biết cảm biến đang dùng là loại *DHT11* - thư viện bạn đang sử dụng hỗ trợ các biến thể khác của cảm biến này. Tham số thứ hai cho biết cảm biến được kết nối với cổng kỹ thuật số `D5` trên Grove base hat.
 
-    > ✅ Nhớ rằng, tất cả các ổ cắm đều có số chân duy nhất. Các chân 0, 2, 4 và 6 là chân analog, các chân 5, 16, 18, 22, 24 và 26 là chân kỹ thuật số.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Thêm một vòng lặp vô hạn sau đoạn mã trên để lấy giá trị cảm biến nhiệt độ và in ra console:
+1. Thêm một vòng lặp vô hạn bên dưới đoạn mã trên để đọc giá trị cảm biến nhiệt độ và in ra bảng điều khiển:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Lập trình thiết bị.
         print(f'Temperature {temp}°C')
     ```
 
-    Lệnh gọi `sensor.read()` trả về một tuple gồm độ ẩm và nhiệt độ. Bạn chỉ cần giá trị nhiệt độ, vì vậy độ ẩm sẽ bị bỏ qua. Giá trị nhiệt độ sau đó được in ra console.
+    Lệnh gọi `sensor.read()` trả về một tuple gồm độ ẩm và nhiệt độ. Bạn chỉ cần giá trị nhiệt độ nên có thể bỏ qua độ ẩm. Sau đó, giá trị nhiệt độ được in ra bảng điều khiển.
 
-1. Thêm một khoảng nghỉ nhỏ 10 giây ở cuối `loop` vì không cần kiểm tra mức nhiệt độ liên tục. Khoảng nghỉ giúp giảm tiêu thụ năng lượng của thiết bị.
+1. Thêm một khoảng nghỉ ngắn mười giây vào cuối `loop` vì không cần kiểm tra nhiệt độ liên tục. Khoảng nghỉ giúp giảm mức tiêu thụ điện năng của thiết bị.
 
     ```python
     time.sleep(10)
     ```
 
-1. Từ Terminal của VS Code, chạy lệnh sau để chạy ứng dụng Python của bạn:
+1. Trong Terminal của VS Code, chạy lệnh sau để chạy ứng dụng Python:
 
     ```sh
     python3 app.py
     ```
 
-    Bạn sẽ thấy các giá trị nhiệt độ được hiển thị trên console. Sử dụng một vật gì đó để làm ấm cảm biến, chẳng hạn như đặt ngón tay cái lên cảm biến hoặc sử dụng quạt để thấy các giá trị thay đổi:
+    Bạn sẽ thấy các giá trị nhiệt độ được in ra bảng điều khiển. Hãy dùng vật gì đó làm ấm cảm biến, chẳng hạn đặt ngón tay cái lên cảm biến hoặc dùng quạt, để xem các giá trị thay đổi:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,11 +106,13 @@ Lập trình thiết bị.
     Temperature 32°C
     ```
 
-> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) .
 
-😀 Chương trình cảm biến nhiệt độ của bạn đã thành công!
+😀 Chương trình cảm biến nhiệt độ của bạn đã chạy thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

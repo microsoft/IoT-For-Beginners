@@ -1,26 +1,26 @@
-# Audio opnemen - Wio Terminal
+# Audio vastleggen - Wio Terminal
 
-In dit deel van de les ga je code schrijven om audio op te nemen met je Wio Terminal. Het opnemen van audio wordt bestuurd door een van de knoppen bovenop de Wio Terminal.
+In dit deel van de les schrijf je code om audio vast te leggen op je Wio Terminal. Het vastleggen van audio wordt geregeld met een van de knoppen boven op de Wio Terminal.
 
-## Programmeer het apparaat om audio op te nemen
+## Het apparaat programmeren om audio vast te leggen
 
-Je kunt audio opnemen via de microfoon met C++-code. De Wio Terminal heeft slechts 192KB RAM, wat niet genoeg is om meer dan een paar seconden audio op te nemen. Het apparaat heeft echter 4MB flashgeheugen, wat in plaats daarvan kan worden gebruikt om opgenomen audio op te slaan.
+Je kunt audio vastleggen met de microfoon en C++-code. De Wio Terminal heeft slechts 192 KB RAM, wat niet genoeg is om meer dan een paar seconden audio vast te leggen. Het apparaat heeft ook 4 MB flashgeheugen, dat je hiervoor kunt gebruiken door de vastgelegde audio op te slaan in het flashgeheugen.
 
-De ingebouwde microfoon neemt een analoog signaal op, dat wordt omgezet in een digitaal signaal dat de Wio Terminal kan gebruiken. Bij het opnemen van audio moet de data op het juiste moment worden vastgelegd - bijvoorbeeld, om audio op te nemen bij 16KHz, moet de audio precies 16.000 keer per seconde worden vastgelegd, met gelijke intervallen tussen elke sample. In plaats van je code hiervoor te gebruiken, kun je de Direct Memory Access Controller (DMAC) gebruiken. Dit is een circuit dat een signaal ergens vandaan kan opnemen en naar het geheugen kan schrijven, zonder je code op de processor te onderbreken.
+De ingebouwde microfoon legt een analoog signaal vast, dat wordt omgezet in een digitaal signaal dat de Wio Terminal kan gebruiken. Bij het vastleggen van audio moeten de gegevens op het juiste moment worden vastgelegd. Als je bijvoorbeeld audio op 16 kHz wilt vastleggen, moet de audio precies 16.000 keer per seconde worden vastgelegd, met gelijke tussenpozen tussen elke sample. In plaats van je code dit te laten doen, kun je de direct-memory-access-controller gebruiken (DMAC). Dit is een schakeling die een signaal ergens kan vastleggen en naar het geheugen kan schrijven zonder je code die op de processor draait te onderbreken.
 
-✅ Lees meer over DMA op de [Direct Memory Access-pagina op Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Lees meer over DMA op de [Wikipedia-pagina over direct memory access](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Audio van de microfoon gaat naar een ADC en vervolgens naar de DMAC. Deze schrijft naar een buffer. Wanneer deze buffer vol is, wordt deze verwerkt en schrijft de DMAC naar een tweede buffer](../../../../../translated_images/nl/dmac-adc-buffers.4509aee49145c90b.webp)
+![Audio van de microfoon gaat naar een ADC en vervolgens naar de DMAC. Deze schrijft naar één buffer. Wanneer deze buffer vol is, wordt hij verwerkt en schrijft de DMAC naar een tweede buffer](../../../../../translated_images/nl/dmac-adc-buffers.4509aee49145c90b.webp)
 
-De DMAC kan audio van de ADC opnemen op vaste intervallen, zoals 16.000 keer per seconde voor 16KHz audio. Het kan deze opgenomen data schrijven naar een vooraf toegewezen geheugenbuffer, en wanneer deze vol is, beschikbaar maken voor je code om te verwerken. Het gebruik van dit geheugen kan het opnemen van audio vertragen, maar je kunt meerdere buffers instellen. De DMAC schrijft naar buffer 1, en wanneer deze vol is, geeft het een melding aan je code om buffer 1 te verwerken, terwijl de DMAC naar buffer 2 schrijft. Wanneer buffer 2 vol is, geeft het een melding aan je code en gaat terug naar het schrijven naar buffer 1. Op deze manier verlies je geen data zolang je elke buffer sneller verwerkt dan het duurt om er een te vullen.
+De DMAC kan met vaste tussenpozen audio van de ADC vastleggen, bijvoorbeeld 16.000 keer per seconde voor audio van 16 kHz. De vastgelegde gegevens kunnen naar een vooraf toegewezen geheugenbuffer worden geschreven. Zodra deze vol is, worden de gegevens beschikbaar gemaakt voor verwerking door je code. Het gebruik van dit geheugen kan het vastleggen van audio vertragen, maar je kunt meerdere buffers instellen. De DMAC schrijft naar buffer 1 en laat, wanneer die vol is, je code weten dat buffer 1 verwerkt kan worden, terwijl de DMAC naar buffer 2 schrijft. Wanneer buffer 2 vol is, laat hij dit aan je code weten en begint hij weer naar buffer 1 te schrijven. Zolang je elke buffer verwerkt in minder tijd dan nodig is om er een te vullen, gaan er dus geen gegevens verloren.
 
-Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheugen. Flashgeheugen moet worden geschreven met gedefinieerde adressen, waarbij wordt aangegeven waar te schrijven en hoe groot de schrijfoperatie moet zijn, vergelijkbaar met het bijwerken van een array van bytes in het geheugen. Flashgeheugen heeft granulariteit, wat betekent dat wis- en schrijfoperaties niet alleen van een vaste grootte moeten zijn, maar ook moeten worden uitgelijnd op die grootte. Bijvoorbeeld, als de granulariteit 4096 bytes is en je een wisoperatie aanvraagt op adres 4200, kan het alle data wissen van adres 4096 tot 8192. Dit betekent dat wanneer je de audiogegevens naar het flashgeheugen schrijft, dit in blokken van de juiste grootte moet gebeuren.
+Zodra elke buffer is gevuld, kan deze naar het flashgeheugen worden geschreven. Schrijven naar flashgeheugen moet gebeuren met vooraf bepaalde adressen, waarbij je aangeeft waar en hoeveel er moet worden geschreven, vergelijkbaar met het bijwerken van een array met bytes in het geheugen. Flashgeheugen werkt met vaste granulariteit: wis- en schrijfbewerkingen moeten niet alleen een vaste grootte hebben, maar ook op die grootte zijn uitgelijnd. Als de granulariteit bijvoorbeeld 4096 bytes is en je vraagt om gegevens te wissen op adres 4200, kunnen alle gegevens vanaf adres 4096 tot en met 8192 worden gewist. Daarom moeten audiogegevens in blokken van de juiste grootte naar het flashgeheugen worden geschreven.
 
-### Taak - flashgeheugen configureren
+### Opdracht - flashgeheugen configureren
 
-1. Maak een nieuw Wio Terminal-project aan met PlatformIO. Noem dit project `smart-timer`. Voeg code toe in de `setup`-functie om de seriële poort te configureren.
+1. Maak een gloednieuw Wio Terminal-project met PlatformIO. Noem dit project `smart-timer`. Voeg code toe aan de `setup` functie om de seriële poort te configureren.
 
-1. Voeg de volgende bibliotheekafhankelijkheden toe aan het `platformio.ini`-bestand om toegang te krijgen tot het flashgeheugen:
+1. Voeg de volgende bibliotheekafhankelijkheden toe aan het `platformio.ini` bestand om toegang tot het flashgeheugen te krijgen:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Open het `main.cpp`-bestand en voeg de volgende include-richtlijn voor de flashgeheugenbibliotheek toe aan de bovenkant van het bestand:
+1. Open het `main.cpp` bestand en voeg bovenaan het bestand de volgende include-richtlijn toe voor de flashgeheugenbibliotheek:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD staat voor Serial Flash Universal Driver, en is een bibliotheek ontworpen om te werken met alle flashgeheugenchips.
+    > 🎓 SFUD staat voor Serial Flash Universal Driver. Het is een bibliotheek die is ontworpen om met alle flashgeheugenchips te werken
 
-1. Voeg in de `setup`-functie de volgende code toe om de flashopslagbibliotheek in te stellen:
+1. Voeg in de `setup` functie de volgende code toe om de bibliotheek voor flashopslag in te stellen:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Deze code blijft in een lus totdat de SFUD-bibliotheek is geïnitialiseerd en schakelt vervolgens snelle leesbewerkingen in. Het ingebouwde flashgeheugen kan worden benaderd met behulp van een Queued Serial Peripheral Interface (QSPI), een type SPI-controller die continue toegang via een wachtrij mogelijk maakt met minimale processorbelasting. Dit maakt het sneller om te lezen en te schrijven naar het flashgeheugen.
+    Dit blijft herhalen totdat de SFUD-bibliotheek is geïnitialiseerd en schakelt daarna snel lezen in. Het ingebouwde flashgeheugen is toegankelijk via een Queued Serial Peripheral Interface (QSPI), een type SPI-controller dat door middel van een wachtrij en met minimaal processorverbruik continu toegang biedt. Daardoor kan er sneller uit het flashgeheugen worden gelezen en naar worden geschreven.
 
-1. Maak een nieuw bestand in de `src`-map genaamd `flash_writer.h`.
+1. Maak een nieuw bestand in de map `src` met de naam `flash_writer.h`.
 
-1. Voeg het volgende toe aan de bovenkant van dit bestand:
+1. Voeg bovenaan dit bestand het volgende toe:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     #include <sfud.h>
     ```
 
-    Dit bevat enkele benodigde headerbestanden, waaronder het headerbestand voor de SFUD-bibliotheek om te communiceren met het flashgeheugen.
+    Dit voegt enkele benodigde headerbestanden toe, waaronder het headerbestand voor de SFUD-bibliotheek om met het flashgeheugen te communiceren
 
-1. Definieer een klasse in dit nieuwe headerbestand genaamd `FlashWriter`:
+1. Definieer in dit nieuwe headerbestand een klasse met de naam `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     };
     ```
 
-1. Voeg in de `private`-sectie de volgende code toe:
+1. Voeg in de `private` sectie de volgende code toe:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     const sfud_flash *_flash;
     ```
 
-    Dit definieert enkele velden voor de buffer die wordt gebruikt om gegevens op te slaan voordat deze naar het flashgeheugen worden geschreven. Er is een byte-array, `_sfudBuffer`, om gegevens naar te schrijven, en wanneer deze vol is, worden de gegevens naar het flashgeheugen geschreven. Het veld `_sfudBufferPos` slaat de huidige locatie op om naar deze buffer te schrijven, en `_sfudBufferWritePos` slaat de locatie in het flashgeheugen op om naar te schrijven. `_flash` is een pointer naar het flashgeheugen om naar te schrijven - sommige microcontrollers hebben meerdere flashgeheugenchips.
+    Hiermee worden enkele velden gedefinieerd voor de buffer waarin gegevens worden opgeslagen voordat ze naar het flashgeheugen worden geschreven. Er is een bytearray, `_sfudBuffer`, om gegevens naar te schrijven. Wanneer deze vol is, worden de gegevens naar het flashgeheugen geschreven. Het veld `_sfudBufferPos` slaat de huidige locatie in deze buffer op waarnaar moet worden geschreven, en `_sfudBufferWritePos` slaat de locatie in het flashgeheugen op waarnaar moet worden geschreven. `_flash` is een pointer naar het flashgeheugen waarnaar moet worden geschreven. Sommige microcontrollers hebben meerdere flashgeheugenchips.
 
-1. Voeg de volgende methode toe aan de `public`-sectie om deze klasse te initialiseren:
+1. Voeg de volgende methode toe aan de `public` sectie om deze klasse te initialiseren:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    Dit configureert het flashgeheugen op de Wio Terminal om naar te schrijven en stelt de buffers in op basis van de korrelgrootte van het flashgeheugen. Dit bevindt zich in een `init`-methode in plaats van een constructor, omdat dit moet worden aangeroepen nadat het flashgeheugen is ingesteld in de `setup`-functie.
+    Hiermee wordt het flashgeheugen op de Wio Terminal ingesteld waarop moet worden geschreven, en worden de buffers ingesteld op basis van de korrelgrootte van het flashgeheugen. Dit staat in een `init` methode in plaats van een constructor, omdat deze moet worden aangeroepen nadat het flashgeheugen is ingesteld in de `setup` functie.
 
-1. Voeg de volgende code toe aan de `public`-sectie:
+1. Voeg de volgende code toe aan de `public` sectie:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    Deze code definieert methoden om bytes naar het flashopslagsysteem te schrijven. Het werkt door te schrijven naar een in-memory buffer die de juiste grootte heeft voor het flashgeheugen, en wanneer deze vol is, wordt deze geschreven naar het flashgeheugen, waarbij bestaande gegevens op die locatie worden gewist. Er is ook een `flushSfudBuffer` om een onvolledige buffer te schrijven, omdat de vastgelegde gegevens geen exacte veelvouden van de korrelgrootte zullen zijn, dus het laatste deel van de gegevens moet worden geschreven.
+    Deze code definieert methoden om bytes naar het flashopslagsysteem te schrijven. Dit gebeurt door te schrijven naar een geheugenbuffer die de juiste grootte heeft voor het flashgeheugen. Wanneer deze vol is, wordt de inhoud naar het flashgeheugen geschreven en worden eventuele bestaande gegevens op die locatie gewist. Er is ook een `flushSfudBuffer` om een onvolledige buffer weg te schrijven, omdat de vastgelegde gegevens geen exact veelvoud van de korrelgrootte zullen zijn en het laatste deel van de gegevens dus ook moet worden geschreven.
 
-    > 💁 Het laatste deel van de gegevens zal extra ongewenste gegevens schrijven, maar dit is oké omdat alleen de benodigde gegevens worden gelezen.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Taak - audio-opname instellen
+### Opdracht - audio-opname instellen
 
-1. Maak een nieuw bestand in de `src`-map genaamd `config.h`.
+1. Maak een nieuw bestand in de map `src` met de naam `config.h`.
 
-1. Voeg het volgende toe aan de bovenkant van dit bestand:
+1. Voeg bovenaan dit bestand het volgende toe:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     #define ADC_BUF_LEN 1600
     ```
 
-    Deze code stelt enkele constanten in voor de audio-opname.
+    Deze code stelt enkele constanten in voor het vastleggen van audio.
 
-    | Constante             | Waarde | Beschrijving |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | De samplefrequentie voor de audio. 16.000 is 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | De lengte van de audio om op te nemen. Dit is ingesteld op 4 seconden. Om langere audio op te nemen, verhoog deze waarde. |
-    | SAMPLES               | 64000  | Het totale aantal audiomonsters dat wordt vastgelegd. Ingesteld op de samplefrequentie * het aantal seconden |
-    | BUFFER_SIZE           | 128044 | De grootte van de audiobuffer om vast te leggen. Audio wordt vastgelegd als een WAV-bestand, dat 44 bytes header bevat, gevolgd door 128.000 bytes audiogegevens (elke sample is 2 bytes) |
-    | ADC_BUF_LEN           | 1600   | De grootte van de buffers die worden gebruikt om audio van de DMAC vast te leggen |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Als je merkt dat 4 seconden te kort is om een timer aan te vragen, kun je de waarde van `SAMPLE_LENGTH_SECONDS` verhogen, en alle andere waarden worden opnieuw berekend.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Maak een nieuw bestand in de `src`-map genaamd `mic.h`.
+1. Maak een nieuw bestand in de map `src` met de naam `mic.h`.
 
-1. Voeg het volgende toe aan de bovenkant van dit bestand:
+1. Voeg bovenaan dit bestand het volgende toe:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     #include "flash_writer.h"
     ```
 
-    Dit bevat enkele benodigde headerbestanden, waaronder de `config.h`- en `FlashWriter`-headerbestanden.
+    Dit voegt enkele benodigde headerbestanden toe, waaronder de `config.h` en `FlashWriter` headerbestanden.
 
-1. Voeg het volgende toe om een `Mic`-klasse te definiëren die kan opnemen van de microfoon:
+1. Voeg het volgende toe om een `Mic` klasse te definiëren die audio via de microfoon kan vastleggen:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     Mic mic;
     ```
 
-    Deze klasse heeft momenteel slechts een paar velden om bij te houden of de opname is gestart en of een opname klaar is om te worden gebruikt. Wanneer de DMAC is ingesteld, schrijft deze continu naar geheugenbuffers, dus de `_isRecording`-vlag bepaalt of deze moeten worden verwerkt of genegeerd. De `_isRecordingReady`-vlag wordt ingesteld wanneer de vereiste 4 seconden audio is vastgelegd. Het `_writer`-veld wordt gebruikt om de audiogegevens naar het flashgeheugen op te slaan.
+    Deze klasse bevat momenteel slechts enkele velden om bij te houden of de opname is gestart en of een opname klaar is voor gebruik. Wanneer de DMAC is ingesteld, schrijft deze voortdurend naar geheugenbuffers. De `_isRecording` -vlag bepaalt of deze moeten worden verwerkt of genegeerd. De `_isRecordingReady` -vlag wordt ingesteld wanneer de vereiste 4 seconden audio zijn vastgelegd. Het veld `_writer` wordt gebruikt om de audiogegevens op te slaan in het flashgeheugen.
 
-    Een globale variabele wordt vervolgens gedeclareerd voor een instantie van de `Mic`-klasse.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Voeg de volgende code toe aan de `private`-sectie van de `Mic`-klasse:
+1. Voeg de volgende code toe aan de `private` sectie van de `Mic` klasse:
 
     ```cpp
     typedef struct
@@ -315,9 +315,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Deze code definieert een `configureDmaAdc`-methode die de DMAC configureert, deze verbindt met de ADC en instelt om twee verschillende afwisselende buffers te vullen, `_adc_buf_0` en `_adc_buf_1`.
+    Deze code definieert een `configureDmaAdc` methode die de DMAC configureert, deze met de ADC verbindt en instelt om twee afwisselende buffers te vullen, `_adc_buf_0` en `_adc_buf_0`.
 
-    > 💁 Een van de nadelen van microcontrollerontwikkeling is de complexiteit van de code die nodig is om met hardware te communiceren, omdat je code op een zeer laag niveau direct met hardware werkt. Deze code is complexer dan wat je zou schrijven voor een single-board computer of desktopcomputer, omdat er geen besturingssysteem is dat helpt. Er zijn enkele bibliotheken beschikbaar die dit kunnen vereenvoudigen, maar er blijft veel complexiteit.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
 1. Voeg hieronder de volgende code toe:
 
@@ -363,9 +363,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    Deze code definieert de WAV-header als een struct die 44 bytes geheugen inneemt. Het schrijft details naar de header over de audiobestandssnelheid, grootte en aantal kanalen. Deze header wordt vervolgens geschreven naar het flashgeheugen.
+    Deze code definieert de WAV-header als een struct die 44 bytes geheugen in beslag neemt. Hierin worden gegevens over de samplefrequentie, grootte en het aantal kanalen van het audiobestand opgeslagen. Deze header wordt vervolgens naar het flashgeheugen geschreven
 
-1. Voeg hieronder de volgende code toe om een methode te declareren die wordt aangeroepen wanneer de audiobuffers klaar zijn om te worden verwerkt:
+1. Voeg onder deze code het volgende toe om een methode te declareren die wordt aangeroepen wanneer de audiobuffers klaar zijn om te worden verwerkt:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    De audiobuffers zijn arrays van 16-bits integers die de audio van de ADC bevatten. De ADC retourneert 12-bits unsigned waarden (0-1023), dus deze moeten worden geconverteerd naar 16-bits signed waarden en vervolgens worden omgezet in 2 bytes om te worden opgeslagen als ruwe binaire gegevens.
+    De audiobuffers zijn arrays met 16-bits gehele getallen die de audio van de ADC bevatten. De ADC levert niet-ondertekende waarden van 12 bits (0-1023), dus deze moeten worden omgezet naar waarden met teken van 16 bits en vervolgens naar 2 bytes om ze als onbewerkte binaire gegevens op te slaan.
 
-    Deze bytes worden geschreven naar de flashgeheugenbuffers. Het schrijven begint bij index 44 - dit is de offset van de 44 bytes die als de WAV-bestandheader zijn geschreven. Zodra alle bytes die nodig zijn voor de vereiste audiolengte zijn vastgelegd, worden de resterende gegevens geschreven naar het flashgeheugen.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Voeg de volgende code toe aan de `public`-sectie van de `Mic`-klasse:
+1. Voeg in de `public` sectie van de `Mic` klasse de volgende code toe:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    Deze code wordt aangeroepen door de DMAC om je code te vertellen dat de buffers klaar zijn om te worden verwerkt. Het controleert of er gegevens zijn om te verwerken en roept de `audioCallback`-methode aan met de relevante buffer.
+    Deze code wordt door de DMAC aangeroepen om je code te laten weten dat de buffers moeten worden verwerkt. De code controleert of er gegevens zijn om te verwerken en roept de `audioCallback` methode aan met de betreffende buffer.
 
-1. Voeg buiten de klasse, na de `Mic mic;`-declaratie, de volgende code toe:
+1. Voeg buiten de klasse, na de declaratie van `Mic mic;` de volgende code toe:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    De `DMAC_1_Handler` wordt aangeroepen door de DMAC wanneer de buffers klaar zijn om te worden verwerkt. Deze functie wordt op naam gevonden, dus hoeft alleen te bestaan om te worden aangeroepen.
+    De `DMAC_1_Handler` wordt door de DMAC aangeroepen wanneer de buffers klaar zijn om te worden verwerkt. Deze functie wordt op naam gevonden, dus hij hoeft alleen maar te bestaan om te kunnen worden aangeroepen.
 
-1. Voeg de volgende twee methoden toe aan de `public`-sectie van de `Mic`-klasse:
+1. Voeg de volgende twee methoden toe aan de `public` sectie van de `Mic` klasse:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    De `init`-methode bevat code om de `Mic`-klasse te initialiseren. Deze methode stelt de juiste spanning in voor de Mic-pin, stelt de flashgeheugenschrijver in, schrijft de WAV-bestandheader en configureert de DMAC. De `reset`-methode reset het flashgeheugen en schrijft de header opnieuw nadat de audio is vastgelegd en gebruikt.
+    De `init` methode bevat code om de klasse `Mic` te initialiseren. Deze methode stelt de juiste spanning in voor de Mic-pin, stelt de flashgeheugenschrijver in, schrijft de WAV-bestandsheader en configureert de DMAC. De `reset` methode reset het flashgeheugen en schrijft de header opnieuw nadat de audio is vastgelegd en gebruikt.
 
-### Taak - audio opnemen
+### Opdracht - audio vastleggen
 
-1. Voeg in het `main.cpp`-bestand een include-richtlijn toe voor het `mic.h`-headerbestand:
+1. Voeg in het `main.cpp` bestand een include-richtlijn toe voor het `mic.h` headerbestand:
 
     ```cpp
     #include "mic.h"
     ```
 
-1. Initialiseer in de `setup`-functie de C-knop. Audio-opname start wanneer deze knop wordt ingedrukt en duurt 4 seconden:
+1. Initialiseer in de `setup` functie de C-knop. Het vastleggen van audio begint wanneer deze knop wordt ingedrukt en gaat 4 seconden door:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Initialiseer hieronder de microfoon en print naar de console dat audio klaar is om te worden opgenomen:
+1. Initialiseer hieronder de microfoon en geef vervolgens in de console aan dat de audio klaar is om te worden vastgelegd:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     Serial.println("Ready.");
     ```
 
-1. Definieer boven de `loop`-functie een functie om de opgenomen audio te verwerken. Voor nu doet deze niets, maar later in deze les zal deze de spraak omzetten naar tekst:
+1. Definieer boven de `loop` functie een functie om de vastgelegde audio te verwerken. Voorlopig doet deze nog niets, maar later in deze les wordt de spraak hiermee verstuurd om naar tekst te worden omgezet:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-1. Voeg het volgende toe aan de `loop`-functie:
+1. Voeg het volgende toe aan de `loop` functie:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     }
     ```
 
-    Deze code controleert de C-knop, en als deze wordt ingedrukt en de opname nog niet is gestart, wordt het `_isRecording`-veld van de `Mic`-klasse ingesteld op true. Dit zorgt ervoor dat de `audioCallback`-methode van de `Mic`-klasse audio opslaat totdat 4 seconden zijn vastgelegd. Zodra 4 seconden audio zijn vastgelegd, wordt het `_isRecording`-veld ingesteld op false en het `_isRecordingReady`-veld ingesteld op true. Dit wordt vervolgens gecontroleerd in de `loop`-functie, en wanneer true wordt de `processAudio`-functie aangeroepen, waarna de mic-klasse wordt gereset.
+    Deze code controleert de C-knop. Als deze wordt ingedrukt en de opname nog niet is gestart, wordt het veld `_isRecording` van de `Mic` klasse ingesteld op true. Daardoor zorgt de `audioCallback` methode van de `Mic` klasse ervoor dat audio wordt opgeslagen totdat er 4 seconden zijn vastgelegd. Zodra 4 seconden audio zijn vastgelegd, wordt het veld `_isRecording` ingesteld op false en het veld `_isRecordingReady` op true. Dit wordt vervolgens gecontroleerd in de `loop` functie. Als de waarde true is, wordt de `processAudio` functie aangeroepen en daarna wordt de microfoonklasse gereset.
 
-1. Bouw deze code, upload deze naar je Wio Terminal en test het via de seriële monitor. Druk op de C-knop (de knop aan de linkerkant, het dichtst bij de aan/uit-schakelaar) en spreek. Er wordt 4 seconden audio opgenomen.
+1. Bouw deze code, upload hem naar je Wio Terminal en test hem uit via de seriële monitor. Druk op de C-knop (de knop aan de linkerkant, het dichtst bij de aan-uitknop)en spreek. Er wordt 4 seconden audio vastgelegd.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Zodra elke buffer is vastgelegd, kan deze worden geschreven naar het flashgeheug
     Starting recording...
     Finished recording
     ```
-💁 Je kunt deze code vinden in de [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) map.
-😀 Je audiorecorderprogramma was een succes!
+
+> 💁 Je vindt deze code in de [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) map.
+
+😀 Je programma voor geluidsopnamen is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

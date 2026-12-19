@@ -1,112 +1,113 @@
 # Di chuyển logic ứng dụng của bạn lên đám mây
 
-![Tóm tắt bài học bằng hình vẽ](../../../../../translated_images/vi/lesson-9.dfe99c8e891f48e1.webp)
+![Tổng quan bài học bằng hình minh họa ghi chú](../../../../../translated_images/vi/lesson-9.dfe99c8e891f48e1.webp)
 
-> Hình vẽ minh họa bởi [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình để xem phiên bản lớn hơn.
+> Minh họa ghi chú của [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình ảnh để xem phiên bản lớn hơn.
 
-Bài học này được giảng dạy trong [Dự án IoT cho Người mới bắt đầu - Chuỗi Nông nghiệp Kỹ thuật số](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) từ [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Điều khiển thiết bị IoT của bạn bằng mã serverless](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+Bài học này được giảng dạy trong khuôn khổ [Dự án IoT cho người mới bắt đầu 2 - Nông nghiệp số](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) của [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-## Câu hỏi trước bài học
+[![Điều khiển thiết bị IoT bằng mã không máy chủ](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-[Câu hỏi trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+## Câu đố trước bài học
+
+[Câu đố trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Giới thiệu
 
-Trong bài học trước, bạn đã học cách kết nối hệ thống giám sát độ ẩm đất và điều khiển rơ-le của cây trồng với một dịch vụ IoT trên đám mây. Bước tiếp theo là di chuyển mã máy chủ điều khiển thời gian của rơ-le lên đám mây. Trong bài học này, bạn sẽ học cách thực hiện điều này bằng cách sử dụng các hàm serverless.
+Trong bài học trước, bạn đã tìm hiểu cách kết nối hệ thống giám sát độ ẩm đất cho cây và điều khiển rơ-le với một dịch vụ IoT trên đám mây. Bước tiếp theo là chuyển mã máy chủ điều khiển thời điểm bật tắt rơ-le lên đám mây. Trong bài học này, bạn sẽ tìm hiểu cách thực hiện điều đó bằng các hàm không máy chủ.
 
-Trong bài học này, chúng ta sẽ đề cập đến:
+Trong bài học này, chúng ta sẽ tìm hiểu:
 
-* [Serverless là gì?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Tạo một ứng dụng serverless](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Tạo một trigger sự kiện IoT Hub](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Gửi yêu cầu phương thức trực tiếp từ mã serverless](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Triển khai mã serverless của bạn lên đám mây](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Không máy chủ là gì?](#what-is-serverless)
+* [Tạo ứng dụng không máy chủ](#create-a-serverless-application)
+* [Tạo trình kích hoạt sự kiện IoT Hub](#create-an-iot-hub-event-trigger)
+* [Gửi yêu cầu phương thức trực tiếp từ mã không máy chủ](#send-direct-method-requests-from-serverless-code)
+* [Triển khai mã không máy chủ lên đám mây](#deploy-your-serverless-code-to-the-cloud)
 
-## Serverless là gì?
+## Không máy chủ là gì?
 
-Serverless, hay điện toán không máy chủ, liên quan đến việc tạo các khối mã nhỏ được chạy trên đám mây để phản hồi các loại sự kiện khác nhau. Khi sự kiện xảy ra, mã của bạn sẽ được chạy và nhận dữ liệu về sự kiện đó. Các sự kiện này có thể đến từ nhiều nguồn khác nhau, bao gồm yêu cầu web, tin nhắn được đặt trong hàng đợi, thay đổi dữ liệu trong cơ sở dữ liệu, hoặc tin nhắn được gửi đến một dịch vụ IoT bởi các thiết bị IoT.
+Không máy chủ, hay điện toán không máy chủ, là việc tạo các khối mã nhỏ chạy trên đám mây để phản hồi nhiều loại sự kiện khác nhau. Khi sự kiện xảy ra, mã của bạn sẽ chạy và nhận dữ liệu về sự kiện đó. Các sự kiện này có thể đến từ nhiều nguồn khác nhau, bao gồm yêu cầu web, tin nhắn được đưa vào hàng đợi, thay đổi dữ liệu trong cơ sở dữ liệu hoặc tin nhắn do thiết bị IoT gửi đến một dịch vụ IoT.
 
-![Các sự kiện được gửi từ một dịch vụ IoT đến một dịch vụ serverless, tất cả được xử lý đồng thời bởi nhiều hàm đang chạy](../../../../../translated_images/vi/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Các sự kiện được gửi từ một dịch vụ IoT đến dịch vụ không máy chủ, tất cả được nhiều hàm xử lý đồng thời](../../../../../translated_images/vi/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Nếu bạn đã từng sử dụng trigger cơ sở dữ liệu trước đây, bạn có thể nghĩ điều này tương tự như vậy, mã được kích hoạt bởi một sự kiện như chèn một hàng.
+> 💁 Nếu trước đây bạn đã dùng trình kích hoạt cơ sở dữ liệu, bạn có thể hình dung đây là điều tương tự: mã được kích hoạt bởi một sự kiện, chẳng hạn như chèn một hàng.
 
-![Khi nhiều sự kiện được gửi cùng lúc, dịch vụ serverless sẽ mở rộng để chạy tất cả chúng đồng thời](../../../../../translated_images/vi/serverless-scaling.f8c769adf0413fd1.webp)
+![Khi nhiều sự kiện được gửi cùng lúc, dịch vụ không máy chủ sẽ mở rộng quy mô để xử lý tất cả cùng lúc](../../../../../translated_images/vi/serverless-scaling.f8c769adf0413fd1.webp)
 
-Mã của bạn chỉ được chạy khi sự kiện xảy ra, không có gì giữ mã của bạn hoạt động vào các thời điểm khác. Khi sự kiện xảy ra, mã của bạn được tải và chạy. Điều này làm cho serverless rất dễ mở rộng - nếu nhiều sự kiện xảy ra cùng lúc, nhà cung cấp đám mây có thể chạy hàm của bạn nhiều lần như bạn cần đồng thời trên các máy chủ mà họ có sẵn. Nhược điểm của điều này là nếu bạn cần chia sẻ thông tin giữa các sự kiện, bạn cần lưu trữ nó ở đâu đó như cơ sở dữ liệu thay vì lưu trữ trong bộ nhớ.
+Mã của bạn chỉ chạy khi sự kiện xảy ra; vào những lúc khác, không có gì giữ cho mã hoạt động. Sự kiện xảy ra, mã của bạn được tải và chạy. Nhờ vậy, khả năng mở rộng của hệ thống không máy chủ rất cao: nếu nhiều sự kiện xảy ra cùng lúc, nhà cung cấp đám mây có thể chạy hàm của bạn đồng thời nhiều lần tùy theo nhu cầu trên bất kỳ máy chủ nào họ có sẵn. Nhược điểm là nếu cần chia sẻ thông tin giữa các sự kiện, bạn phải lưu thông tin ở đâu đó, chẳng hạn như cơ sở dữ liệu, thay vì lưu trong bộ nhớ.
 
-Mã của bạn được viết dưới dạng một hàm nhận thông tin chi tiết về sự kiện làm tham số. Bạn có thể sử dụng nhiều ngôn ngữ lập trình khác nhau để viết các hàm serverless này.
+Mã của bạn được viết dưới dạng một hàm nhận thông tin chi tiết về sự kiện làm tham số. Bạn có thể dùng nhiều ngôn ngữ lập trình để viết các hàm không máy chủ này.
 
-> 🎓 Serverless cũng được gọi là Functions as a Service (FaaS) vì mỗi trigger sự kiện được triển khai dưới dạng một hàm trong mã.
+> 🎓 Không máy chủ còn được gọi là Hàm dưới dạng dịch vụ (FaaS) vì mỗi trình kích hoạt sự kiện được triển khai dưới dạng một hàm trong mã.
 
-Mặc dù tên gọi là serverless, thực tế vẫn sử dụng máy chủ. Tên gọi này xuất phát từ việc bạn, với tư cách là nhà phát triển, không cần quan tâm đến các máy chủ cần thiết để chạy mã của mình, tất cả những gì bạn quan tâm là mã của bạn được chạy để phản hồi một sự kiện. Nhà cung cấp đám mây có một *runtime* serverless quản lý việc phân bổ máy chủ, mạng, lưu trữ, CPU, bộ nhớ và mọi thứ khác cần thiết để chạy mã của bạn. Mô hình này có nghĩa là bạn không trả tiền theo máy chủ, vì không có máy chủ cụ thể. Thay vào đó, bạn trả tiền cho thời gian mã của bạn chạy và lượng bộ nhớ được sử dụng.
+Dù tên gọi là vậy, hệ thống không máy chủ thực sự vẫn sử dụng máy chủ. Tên gọi này xuất phát từ việc với tư cách nhà phát triển, bạn không cần quan tâm đến các máy chủ cần thiết để chạy mã; điều duy nhất bạn quan tâm là mã chạy để phản hồi một sự kiện. Nhà cung cấp đám mây có một môi trường chạy không máy chủ *runtime* quản lý việc cấp phát máy chủ, mạng, lưu trữ, CPU, bộ nhớ và mọi thứ khác cần thiết để chạy mã của bạn. Với mô hình này, bạn không thể trả phí theo máy chủ cho dịch vụ vì không có máy chủ nào được tính riêng. Thay vào đó, bạn trả phí theo thời gian mã chạy và dung lượng bộ nhớ được sử dụng.
 
-> 💰 Serverless là một trong những cách rẻ nhất để chạy mã trên đám mây. Ví dụ, tại thời điểm viết bài, một nhà cung cấp đám mây cho phép tất cả các hàm serverless của bạn thực thi tổng cộng 1.000.000 lần mỗi tháng trước khi bắt đầu tính phí, và sau đó họ tính phí 0,20 USD cho mỗi 1.000.000 lần thực thi. Khi mã của bạn không chạy, bạn không phải trả tiền.
+> 💰 Không máy chủ là một trong những cách ít tốn kém nhất để chạy mã trên đám mây. Ví dụ, tại thời điểm viết bài, một nhà cung cấp đám mây cho phép tổng số lần thực thi tất cả các hàm không máy chủ của bạn đạt 1.000.000 lần mỗi tháng trước khi bắt đầu tính phí; sau đó họ tính$0,20 USD cho mỗi 1.000.000 lần thực thi. Khi mã không chạy, bạn không phải trả phí.
 
-Là một nhà phát triển IoT, mô hình serverless là lý tưởng. Bạn có thể viết một hàm được gọi để phản hồi các tin nhắn được gửi từ bất kỳ thiết bị IoT nào được kết nối với dịch vụ IoT được lưu trữ trên đám mây của bạn. Mã của bạn sẽ xử lý tất cả các tin nhắn được gửi, nhưng chỉ chạy khi cần thiết.
+Với tư cách nhà phát triển IoT, mô hình không máy chủ rất phù hợp. Bạn có thể viết một hàm được gọi để phản hồi tin nhắn gửi từ bất kỳ thiết bị IoT nào được kết nối với dịch vụ IoT lưu trữ trên đám mây của bạn. Mã sẽ xử lý mọi tin nhắn được gửi đến, nhưng chỉ chạy khi cần.
 
-✅ Hãy xem lại mã bạn đã viết dưới dạng mã máy chủ lắng nghe tin nhắn qua MQTT. Làm thế nào mã này có thể chạy trên đám mây bằng serverless? Bạn nghĩ mã cần thay đổi như thế nào để hỗ trợ điện toán serverless?
+✅ Hãy xem lại mã máy chủ bạn đã viết để lắng nghe tin nhắn qua MQTT. Mã đó có thể chạy trên đám mây bằng mô hình không máy chủ như thế nào? Theo bạn, cần thay đổi mã ra sao để hỗ trợ điện toán không máy chủ?
 
-> 💁 Mô hình serverless đang được mở rộng sang các dịch vụ đám mây khác ngoài việc chạy mã. Ví dụ, cơ sở dữ liệu serverless có sẵn trên đám mây sử dụng mô hình định giá serverless, nơi bạn trả tiền cho mỗi yêu cầu thực hiện đối với cơ sở dữ liệu, chẳng hạn như truy vấn hoặc chèn, thường dựa trên lượng công việc cần thiết để xử lý yêu cầu. Ví dụ, một truy vấn đơn giản chọn một hàng theo khóa chính sẽ tốn ít hơn một thao tác phức tạp kết hợp nhiều bảng và trả về hàng nghìn hàng.
+> 💁 Ngoài chạy mã, mô hình không máy chủ còn được áp dụng cho các dịch vụ đám mây khác. Ví dụ: cơ sở dữ liệu không máy chủ có sẵn trên đám mây theo mô hình tính phí không máy chủ, trong đó bạn trả phí cho mỗi yêu cầu gửi đến cơ sở dữ liệu, chẳng hạn như truy vấn hoặc chèn dữ liệu; mức phí thường dựa trên khối lượng công việc cần để xử lý yêu cầu. Ví dụ: một truy vấn chọn một hàng theo khóa chính sẽ tốn ít phí hơn một thao tác phức tạp nối nhiều bảng và trả về hàng nghìn hàng.
 
-## Tạo một ứng dụng serverless
+## Tạo ứng dụng không máy chủ
 
-Dịch vụ điện toán serverless từ Microsoft được gọi là Azure Functions.
+Dịch vụ điện toán không máy chủ của Microsoft có tên là Azure Functions.
 
 ![Logo Azure Functions](../../../../../translated_images/vi/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Video ngắn dưới đây cung cấp tổng quan về Azure Functions:
+Video ngắn dưới đây giới thiệu tổng quan về Azure Functions
 
 [![Video tổng quan về Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Nhấp vào hình trên để xem video
+> 🎥 Nhấp vào hình ảnh phía trên để xem video
 
-✅ Dành một chút thời gian để nghiên cứu và đọc tổng quan về Azure Functions trong [tài liệu Azure Functions của Microsoft](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Hãy dành chút thời gian tìm hiểu và đọc phần tổng quan về Azure Functions trong [tài liệu Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Để viết Azure Functions, bạn bắt đầu với một ứng dụng Azure Functions bằng ngôn ngữ bạn chọn. Azure Functions hỗ trợ Python, JavaScript, TypeScript, C#, F#, Java và Powershell. Trong bài học này, bạn sẽ học cách viết một ứng dụng Azure Functions bằng Python.
+Để viết Azure Functions, trước tiên bạn tạo ứng dụng Azure Functions bằng ngôn ngữ mình chọn. Theo mặc định, Azure Functions hỗ trợ Python, JavaScript, TypeScript, C#, F#, Java và Powershell. Trong bài học này, bạn sẽ tìm hiểu cách viết ứng dụng Azure Functions bằng Python.
 
-> 💁 Azure Functions cũng hỗ trợ các trình xử lý tùy chỉnh, vì vậy bạn có thể viết các hàm của mình bằng bất kỳ ngôn ngữ nào hỗ trợ yêu cầu HTTP, bao gồm cả các ngôn ngữ cũ như COBOL.
+> 💁 Azure Functions cũng hỗ trợ trình xử lý tùy chỉnh, nhờ đó bạn có thể viết hàm bằng bất kỳ ngôn ngữ nào hỗ trợ yêu cầu HTTP, kể cả các ngôn ngữ cũ như COBOL.
 
-Ứng dụng Functions bao gồm một hoặc nhiều *trigger* - các hàm phản hồi sự kiện. Bạn có thể có nhiều trigger trong một ứng dụng Functions, tất cả đều chia sẻ cấu hình chung. Ví dụ, trong tệp cấu hình cho ứng dụng Functions của bạn, bạn có thể có thông tin kết nối của IoT Hub, và tất cả các hàm trong ứng dụng có thể sử dụng thông tin này để kết nối và lắng nghe sự kiện.
+Ứng dụng Functions gồm một hoặc nhiều *trình kích hoạt* - các hàm phản hồi sự kiện. Bạn có thể có nhiều trình kích hoạt trong một ứng dụng Functions, tất cả cùng dùng chung cấu hình. Ví dụ: trong tệp cấu hình của ứng dụng Functions, bạn có thể khai báo thông tin kết nối IoT Hub để mọi hàm trong ứng dụng đều có thể dùng thông tin đó để kết nối và lắng nghe sự kiện.
 
-### Nhiệm vụ - cài đặt công cụ Azure Functions
+### Bài tập - cài đặt bộ công cụ Azure Functions
 
-> Tại thời điểm viết bài, các công cụ mã Azure Functions chưa hoàn toàn hoạt động trên Apple Silicon với các dự án Python. Bạn sẽ cần sử dụng máy Mac dựa trên Intel, PC Windows hoặc PC Linux.
+> Tại thời điểm viết bài, các công cụ mã Azure Functions chưa hoạt động hoàn toàn với các dự án Python trên Apple Silicon. Thay vào đó, bạn cần dùng máy Mac chạy chip Intel, máy tính Windows hoặc máy tính Linux.
 
-Một tính năng tuyệt vời của Azure Functions là bạn có thể chạy chúng cục bộ. Runtime giống như trên đám mây có thể chạy trên máy tính của bạn, cho phép bạn viết mã phản hồi các tin nhắn IoT và chạy nó cục bộ. Bạn thậm chí có thể gỡ lỗi mã của mình khi các sự kiện được xử lý. Khi bạn hài lòng với mã của mình, nó có thể được triển khai lên đám mây.
+Một tính năng tuyệt vời của Azure Functions là bạn có thể chạy chúng trên máy cục bộ. Bạn có thể chạy trên máy tính của mình cùng môi trường chạy được dùng trên đám mây, nhờ đó viết mã phản hồi tin nhắn IoT và chạy mã tại chỗ. Bạn thậm chí có thể gỡ lỗi mã khi các sự kiện được xử lý. Khi đã hài lòng với mã, bạn có thể triển khai mã lên đám mây.
 
-Công cụ Azure Functions có sẵn dưới dạng CLI, được gọi là Azure Functions Core Tools.
+Bộ công cụ Azure Functions có sẵn dưới dạng CLI, được gọi là Azure Functions Core Tools.
 
-1. Cài đặt công cụ Azure Functions Core Tools bằng cách làm theo hướng dẫn trong [tài liệu Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Cài đặt các công cụ cốt lõi Azure Functions theo hướng dẫn trong [tài liệu Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Cài đặt tiện ích mở rộng Azure Functions cho VS Code. Tiện ích này cung cấp hỗ trợ cho việc tạo, gỡ lỗi và triển khai Azure Functions. Tham khảo [tài liệu tiện ích mở rộng Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) để biết hướng dẫn cài đặt tiện ích này trong VS Code.
+1. Cài đặt tiện ích Azure Functions cho VS Code. Tiện ích này hỗ trợ tạo, gỡ lỗi và triển khai Azure Functions. Tham khảo [tài liệu về tiện ích Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) để biết hướng dẫn cài đặt tiện ích này trong VS Code.
 
-Khi bạn triển khai ứng dụng Azure Functions của mình lên đám mây, nó cần sử dụng một lượng nhỏ lưu trữ đám mây để lưu trữ các tệp ứng dụng và tệp nhật ký. Khi bạn chạy ứng dụng Functions cục bộ, bạn vẫn cần kết nối với lưu trữ đám mây, nhưng thay vì sử dụng lưu trữ đám mây thực tế, bạn có thể sử dụng một trình giả lập lưu trữ gọi là [Azurite](https://github.com/Azure/Azurite). Trình giả lập này chạy cục bộ nhưng hoạt động như lưu trữ đám mây.
+Khi triển khai ứng dụng Azure Functions lên đám mây, ứng dụng cần dùng một lượng nhỏ bộ nhớ đám mây để lưu trữ những thứ như tệp ứng dụng và tệp nhật ký. Khi chạy ứng dụng Functions trên máy cục bộ, bạn vẫn cần kết nối với bộ nhớ đám mây, nhưng thay vì dùng bộ nhớ đám mây thực, bạn có thể dùng trình giả lập lưu trữ có tên là [Azurite](https://github.com/Azure/Azurite). Trình giả lập này chạy cục bộ nhưng hoạt động như bộ nhớ đám mây.
 
-> 🎓 Trong Azure, lưu trữ mà Azure Functions sử dụng là một Tài khoản Lưu trữ Azure. Các tài khoản này có thể lưu trữ tệp, blob, dữ liệu trong bảng hoặc dữ liệu trong hàng đợi. Bạn có thể chia sẻ một tài khoản lưu trữ giữa nhiều ứng dụng, chẳng hạn như một ứng dụng Functions và một ứng dụng web.
+> 🎓 Trong Azure, bộ nhớ mà Azure Functions sử dụng là Azure Storage Account. Các tài khoản này có thể lưu trữ tệp, blob, dữ liệu trong bảng hoặc dữ liệu trong hàng đợi. Bạn có thể dùng chung một tài khoản lưu trữ cho nhiều ứng dụng, chẳng hạn như ứng dụng Functions và ứng dụng web.
 
-1. Azurite là một ứng dụng Node.js, vì vậy bạn sẽ cần cài đặt Node.js. Bạn có thể tìm thấy hướng dẫn tải xuống và cài đặt trên [trang web Node.js](https://nodejs.org/). Nếu bạn đang sử dụng Mac, bạn cũng có thể cài đặt nó từ [Homebrew](https://formulae.brew.sh/formula/node).
+1. Azurite là một ứng dụng Node.js, vì vậy bạn cần cài đặt Node.js. Bạn có thể tìm hướng dẫn tải xuống và cài đặt trên [trang web Node.js](https://nodejs.org/). Nếu dùng máy Mac, bạn cũng có thể cài đặt bằng [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. Cài đặt Azurite bằng lệnh sau (`npm` là một công cụ được cài đặt khi bạn cài đặt Node.js):
+1. Cài đặt Azurite bằng lệnh sau (`npm` là công cụ được cài đặt khi bạn cài Node.js):
 
     ```sh
     npm install -g azurite
     ```
 
-1. Tạo một thư mục gọi là `azurite` để Azurite sử dụng để lưu trữ dữ liệu:
+1. Tạo một thư mục có tên `azurite` để Azurite dùng lưu trữ dữ liệu:
 
     ```sh
     mkdir azurite
     ```
 
-1. Chạy Azurite, truyền cho nó thư mục mới này:
+1. Chạy Azurite và truyền thư mục mới này vào:
 
     ```sh
     azurite --location azurite
     ```
 
-    Trình giả lập lưu trữ Azurite sẽ khởi chạy và sẵn sàng để runtime Functions cục bộ kết nối.
+    Trình giả lập lưu trữ Azurite sẽ khởi chạy và sẵn sàng để môi trường chạy Functions cục bộ kết nối.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,18 +119,18 @@ Khi bạn triển khai ứng dụng Azure Functions của mình lên đám mây,
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Nhiệm vụ - tạo một dự án Azure Functions
+### Bài tập - tạo dự án Azure Functions
 
-CLI Azure Functions có thể được sử dụng để tạo một ứng dụng Functions mới.
+Có thể dùng CLI Azure Functions để tạo ứng dụng Functions mới.
 
-1. Tạo một thư mục cho ứng dụng Functions của bạn và điều hướng đến đó. Gọi nó là `soil-moisture-trigger`:
+1. Tạo thư mục cho ứng dụng Functions và chuyển đến thư mục đó. Đặt tên là `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Tạo một môi trường ảo Python bên trong thư mục này:
+1. Tạo môi trường ảo Python bên trong thư mục này:
 
     ```sh
     python3 -m venv .venv
@@ -138,59 +139,59 @@ CLI Azure Functions có thể được sử dụng để tạo một ứng dụn
 1. Kích hoạt môi trường ảo:
 
     * Trên Windows:
-        * Nếu bạn đang sử dụng Command Prompt hoặc Command Prompt qua Windows Terminal, chạy:
+        * Nếu dùng Command Prompt hoặc Command Prompt trong Windows Terminal, hãy chạy:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Nếu bạn đang sử dụng PowerShell, chạy:
+        * Nếu dùng PowerShell, hãy chạy:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * Trên macOS hoặc Linux, chạy:
+    * Trên macOS hoặc Linux, hãy chạy:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Các lệnh này nên được chạy từ cùng vị trí bạn đã chạy lệnh để tạo môi trường ảo. Bạn sẽ không bao giờ cần điều hướng vào thư mục `.venv`, bạn nên luôn chạy lệnh kích hoạt và bất kỳ lệnh nào để cài đặt gói hoặc chạy mã từ thư mục bạn đã ở khi tạo môi trường ảo.
+    > 💁 Các lệnh này cần được chạy tại cùng vị trí bạn đã chạy lệnh tạo môi trường ảo. Bạn sẽ không bao giờ cần chuyển vào thư mục `.venv` ; bạn luôn cần chạy lệnh kích hoạt và mọi lệnh cài đặt gói hoặc chạy mã từ thư mục nơi bạn tạo môi trường ảo.
 
-1. Chạy lệnh sau để tạo một ứng dụng Functions trong thư mục này:
+1. Chạy lệnh sau để tạo ứng dụng Functions trong thư mục này:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    Điều này sẽ tạo ba tệp bên trong thư mục hiện tại:
+    Lệnh này sẽ tạo ba tệp trong thư mục hiện tại:
 
-    * `host.json` - tài liệu JSON này chứa các cài đặt cho ứng dụng Functions của bạn. Bạn sẽ không cần sửa đổi các cài đặt này.
-    * `local.settings.json` - tài liệu JSON này chứa các cài đặt mà ứng dụng của bạn sẽ sử dụng khi chạy cục bộ, chẳng hạn như chuỗi kết nối cho IoT Hub. Các cài đặt này chỉ dành cho cục bộ và không nên được thêm vào kiểm soát mã nguồn. Khi bạn triển khai ứng dụng lên đám mây, các cài đặt này không được triển khai, thay vào đó các cài đặt của bạn sẽ được tải từ cài đặt ứng dụng. Điều này sẽ được đề cập sau trong bài học này.
-    * `requirements.txt` - đây là một [tệp yêu cầu Pip](https://pip.pypa.io/en/stable/user_guide/#requirements-files) chứa các gói Pip cần thiết để chạy ứng dụng Functions của bạn.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. Tệp `local.settings.json` có một cài đặt cho tài khoản lưu trữ mà ứng dụng Functions sẽ sử dụng. Mặc định là một cài đặt trống, vì vậy cần được thiết lập. Để kết nối với trình giả lập lưu trữ cục bộ Azurite, đặt giá trị này thành:
+1. Tệp `local.settings.json` có một thiết lập cho tài khoản lưu trữ mà ứng dụng Functions sẽ sử dụng. Theo mặc định, thiết lập này để trống nên cần được đặt giá trị. Để kết nối với trình giả lập lưu trữ cục bộ Azurite, hãy đặt giá trị này như sau:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Cài đặt các gói Pip cần thiết bằng tệp yêu cầu:
+1. Cài đặt các gói Pip cần thiết bằng tệp requirements:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Các gói Pip cần thiết cần có trong tệp này, để khi ứng dụng Functions được triển khai lên đám mây, runtime có thể đảm bảo cài đặt đúng các gói.
+    > 💁 Các gói Pip cần thiết phải được liệt kê trong tệp này để khi ứng dụng Functions được triển khai lên đám mây, môi trường chạy có thể đảm bảo cài đặt đúng các gói.
 
-1. Để kiểm tra mọi thứ hoạt động đúng, bạn có thể khởi động runtime Functions. Chạy lệnh sau để làm điều này:
+1. Để kiểm tra mọi thứ hoạt động chính xác, bạn có thể khởi động môi trường chạy Functions. Chạy lệnh sau để thực hiện việc này:
 
     ```sh
     func start
     ```
 
-    Bạn sẽ thấy runtime khởi động và báo cáo rằng nó không tìm thấy bất kỳ hàm công việc nào (trigger).
+    Bạn sẽ thấy môi trường chạy khởi động và thông báo rằng không tìm thấy hàm công việc nào (trình kích hoạt).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ CLI Azure Functions có thể được sử dụng để tạo một ứng dụn
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Nếu bạn nhận được thông báo tường lửa, hãy cấp quyền truy cập vì ứng dụng `func` cần có khả năng đọc và ghi vào mạng của bạn.
-> ⚠️ Nếu bạn đang sử dụng macOS, có thể xuất hiện các cảnh báo trong đầu ra:
->
-> ```output
+
+    > ⚠️ Nếu nhận được thông báo về tường lửa, hãy cấp quyền truy cập vì `func` ứng dụng cần có khả năng đọc và ghi vào mạng của bạn.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,8 +220,8 @@ CLI Azure Functions có thể được sử dụng để tạo một ứng dụn
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Bạn có thể bỏ qua những cảnh báo này miễn là ứng dụng Functions khởi động đúng cách và liệt kê các chức năng đang chạy. Như đã đề cập trong [câu hỏi này trên Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn), bạn có thể bỏ qua.
+    >
+    > Bạn có thể bỏ qua các cảnh báo này miễn là ứng dụng Functions khởi động chính xác và liệt kê các hàm đang chạy. Như đã đề cập trong [câu hỏi này trên Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) có thể bỏ qua cảnh báo đó.
 
 1. Dừng ứng dụng Functions bằng cách nhấn `ctrl+c`.
 
@@ -228,7 +231,7 @@ CLI Azure Functions có thể được sử dụng để tạo một ứng dụn
     code .
     ```
 
-    VS Code sẽ nhận diện dự án Functions của bạn và hiển thị thông báo như sau:
+    VS Code sẽ phát hiện dự án Functions của bạn và hiển thị thông báo:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
@@ -237,27 +240,27 @@ CLI Azure Functions có thể được sử dụng để tạo một ứng dụn
 
     ![Thông báo](../../../../../translated_images/vi/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    Chọn **Yes** từ thông báo này.
+    Select **Yes** from this notification.
 
-1. Đảm bảo môi trường ảo Python đang chạy trong terminal của VS Code. Kết thúc và khởi động lại nếu cần thiết.
+1. Đảm bảo môi trường ảo Python đang hoạt động trong thiết bị đầu cuối VS Code. Hãy dừng rồi khởi động lại môi trường nếu cần.
 
-## Tạo trigger sự kiện IoT Hub
+## Tạo trình kích hoạt sự kiện IoT Hub
 
-Ứng dụng Functions là lớp vỏ cho mã serverless của bạn. Để phản hồi các sự kiện từ IoT Hub, bạn có thể thêm một trigger IoT Hub vào ứng dụng này. Trigger này cần kết nối với luồng tin nhắn được gửi đến IoT Hub và phản hồi chúng. Để nhận luồng tin nhắn này, trigger của bạn cần kết nối với *điểm cuối tương thích sự kiện* của IoT Hub.
+Ứng dụng Functions là khung vỏ cho mã serverless của bạn. Để phản hồi các sự kiện của IoT Hub, bạn có thể thêm trình kích hoạt IoT Hub vào ứng dụng này. Trình kích hoạt cần kết nối với luồng thông báo được gửi đến IoT Hub và phản hồi các thông báo đó. Để lấy luồng thông báo này, trình kích hoạt cần kết nối với *điểm cuối tương thích Event Hub*.
 
-IoT Hub được xây dựng dựa trên một dịch vụ Azure khác gọi là Azure Event Hubs. Event Hubs là một dịch vụ cho phép bạn gửi và nhận tin nhắn, IoT Hub mở rộng dịch vụ này để thêm các tính năng cho thiết bị IoT. Cách bạn kết nối để đọc tin nhắn từ IoT Hub giống như cách bạn sử dụng Event Hubs.
+IoT Hub được xây dựng dựa trên một dịch vụ Azure khác có tên Azure Event Hubs. Event Hubs là dịch vụ cho phép bạn gửi và nhận thông báo; IoT Hub mở rộng dịch vụ này bằng cách bổ sung các tính năng dành cho thiết bị IoT. Cách kết nối để đọc thông báo từ IoT Hub cũng giống như khi bạn sử dụng Event Hubs.
 
-✅ Nghiên cứu thêm: Đọc tổng quan về Event Hubs trong [tài liệu Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Các tính năng cơ bản so với IoT Hub như thế nào?
+✅ Tìm hiểu thêm: Đọc phần tổng quan về Event Hubs trong [tài liệu Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Các tính năng cơ bản của dịch vụ này khác IoT Hub như thế nào?
 
-Để một thiết bị IoT kết nối với IoT Hub, nó phải sử dụng một khóa bí mật để đảm bảo chỉ các thiết bị được phép mới có thể kết nối. Điều này cũng áp dụng khi kết nối để đọc tin nhắn, mã của bạn sẽ cần một chuỗi kết nối chứa khóa bí mật cùng với thông tin chi tiết về IoT Hub.
+Để thiết bị IoT kết nối với IoT Hub, thiết bị cần sử dụng khóa bí mật để đảm bảo chỉ những thiết bị được phép mới có thể kết nối. Điều tương tự cũng áp dụng khi kết nối để đọc thông báo; mã của bạn cần một chuỗi kết nối có chứa khóa bí mật cùng thông tin chi tiết về IoT Hub.
 
-> 💁 Chuỗi kết nối mặc định bạn nhận được có quyền **iothubowner**, cho phép bất kỳ mã nào sử dụng nó có toàn quyền trên IoT Hub. Tốt nhất bạn nên kết nối với mức quyền thấp nhất cần thiết. Điều này sẽ được đề cập trong bài học tiếp theo.
+> 💁 Chuỗi kết nối mặc định bạn nhận được có quyền **iothubowner** , cho phép mọi mã sử dụng chuỗi này có toàn quyền trên IoT Hub. Tốt nhất, bạn nên kết nối với mức quyền thấp nhất cần thiết. Nội dung này sẽ được đề cập trong bài học tiếp theo.
 
-Khi trigger của bạn đã kết nối, mã bên trong hàm sẽ được gọi cho mỗi tin nhắn gửi đến IoT Hub, bất kể thiết bị nào gửi tin nhắn. Trigger sẽ nhận tin nhắn dưới dạng tham số.
+Sau khi trình kích hoạt kết nối, mã bên trong hàm sẽ được gọi cho từng thông báo gửi đến IoT Hub, bất kể thiết bị nào đã gửi thông báo. Thông báo sẽ được truyền vào trình kích hoạt dưới dạng tham số.
 
-### Nhiệm vụ - lấy chuỗi kết nối điểm cuối tương thích sự kiện
+### Nhiệm vụ - lấy chuỗi kết nối điểm cuối tương thích Event Hub
 
-1. Từ terminal của VS Code, chạy lệnh sau để lấy chuỗi kết nối cho điểm cuối tương thích sự kiện của IoT Hub:
+1. Trong thiết bị đầu cuối VS Code, chạy lệnh sau để lấy chuỗi kết nối cho điểm cuối tương thích Event Hub của IoT Hub:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,33 +268,33 @@ Khi trigger của bạn đã kết nối, mã bên trong hàm sẽ được gọ
                                       --hub-name <hub_name>
     ```
 
-    Thay `<hub_name>` bằng tên bạn đã sử dụng cho IoT Hub.
+    Thay `<hub_name>` bằng tên bạn đã dùng cho IoT Hub.
 
-1. Trong VS Code, mở tệp `local.settings.json`. Thêm giá trị sau vào bên trong phần `Values`:
+1. Trong VS Code, mở tệp `local.settings.json` . Thêm giá trị bổ sung sau vào bên trong phần `Values` :
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    Thay `<connection string>` bằng giá trị từ bước trước. Bạn sẽ cần thêm dấu phẩy sau dòng trên để đảm bảo JSON hợp lệ.
+    Thay `<connection string>` bằng giá trị ở bước trước. Bạn cần thêm dấu phẩy sau dòng phía trên để JSON hợp lệ.
 
-### Nhiệm vụ - tạo trigger sự kiện
+### Nhiệm vụ - tạo trình kích hoạt sự kiện
 
-Bây giờ bạn đã sẵn sàng để tạo trigger sự kiện.
+Bây giờ bạn đã sẵn sàng tạo trình kích hoạt sự kiện.
 
-1. Từ terminal của VS Code, chạy lệnh sau từ bên trong thư mục `soil-moisture-trigger`:
+1. Trong thiết bị đầu cuối VS Code, chạy lệnh sau từ bên trong thư mục `soil-moisture-trigger` :
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    Lệnh này tạo một Function mới gọi là `iot-hub-trigger`. Trigger sẽ kết nối với điểm cuối tương thích sự kiện trên IoT Hub, vì vậy bạn có thể sử dụng trigger sự kiện hub. Không có trigger cụ thể cho IoT Hub.
+    Thao tác này tạo một Function mới có tên `iot-hub-trigger`. Trình kích hoạt sẽ kết nối với điểm cuối tương thích Event Hub trên IoT Hub, vì vậy bạn có thể sử dụng trình kích hoạt event hub. Không có trình kích hoạt IoT Hub riêng biệt.
 
-Điều này sẽ tạo một thư mục bên trong thư mục `soil-moisture-trigger` gọi là `iot-hub-trigger` chứa chức năng này. Thư mục này sẽ có các tệp sau bên trong:
+Thao tác này sẽ tạo một thư mục bên trong thư mục `soil-moisture-trigger` có tên là `iot-hub-trigger` , chứa hàm này. Thư mục này sẽ có các tệp sau:
 
-* `__init__.py` - đây là tệp mã Python chứa trigger, sử dụng quy ước đặt tên tệp Python tiêu chuẩn để biến thư mục này thành một module Python.
+* `__init__.py` - đây là tệp mã Python chứa trình kích hoạt, sử dụng quy ước đặt tên tệp Python tiêu chuẩn để biến thư mục này thành một mô-đun Python.
 
-    Tệp này sẽ chứa mã sau:
+    Tệp này sẽ chứa đoạn mã sau:
 
     ```python
     import logging
@@ -304,58 +307,58 @@ Bây giờ bạn đã sẵn sàng để tạo trigger sự kiện.
                     event.get_body().decode('utf-8'))
     ```
 
-    Phần cốt lõi của trigger là hàm `main`. Chính hàm này được gọi với các sự kiện từ IoT Hub. Hàm này có một tham số gọi là `event` chứa một `EventHubEvent`. Mỗi lần một tin nhắn được gửi đến IoT Hub, hàm này sẽ được gọi và truyền tin nhắn đó dưới dạng `event`, cùng với các thuộc tính giống như các chú thích bạn đã thấy trong bài học trước.
+    Phần cốt lõi của trình kích hoạt là hàm `main` . Chính hàm này được gọi khi có sự kiện từ IoT Hub. Hàm này có một tham số tên là `event` chứa một `EventHubEvent`. Mỗi khi một thông báo được gửi đến IoT Hub, hàm này sẽ được gọi và thông báo đó được truyền vào dưới dạng `event`, cùng với các thuộc tính giống như những chú thích bạn đã thấy trong bài học trước.
 
-    Phần cốt lõi của hàm này là ghi lại sự kiện.
+    The core of this function logs the event.
 
-* `function.json` - tệp này chứa cấu hình cho trigger. Cấu hình chính nằm trong một phần gọi là `bindings`. Binding là thuật ngữ để chỉ kết nối giữa Azure Functions và các dịch vụ Azure khác. Chức năng này có một binding đầu vào đến một event hub - nó kết nối với một event hub và nhận dữ liệu.
+* `function.json` - tệp này chứa cấu hình cho trình kích hoạt. Cấu hình chính nằm trong phần có tên `bindings`. Binding là thuật ngữ chỉ kết nối giữa Azure Functions và các dịch vụ Azure khác. Hàm này có một binding đầu vào đến event hub - nó kết nối với event hub và nhận dữ liệu.
 
-    > 💁 Bạn cũng có thể có các binding đầu ra để đầu ra của một chức năng được gửi đến một dịch vụ khác. Ví dụ, bạn có thể thêm một binding đầu ra đến cơ sở dữ liệu và trả lại sự kiện IoT Hub từ chức năng, và nó sẽ tự động được chèn vào cơ sở dữ liệu.
+    > 💁 Bạn cũng có thể có binding đầu ra để gửi kết quả của hàm đến một dịch vụ khác. Ví dụ: bạn có thể thêm binding đầu ra đến cơ sở dữ liệu và trả về sự kiện IoT Hub từ hàm; sự kiện đó sẽ tự động được chèn vào cơ sở dữ liệu.
 
-    ✅ Nghiên cứu thêm: Đọc về bindings trong [tài liệu khái niệm triggers và bindings của Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Tìm hiểu thêm: Đọc về binding trong tài liệu [các khái niệm về trình kích hoạt và binding của Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    Phần `bindings` bao gồm cấu hình cho binding. Các giá trị đáng chú ý là:
+    Phần `bindings` bao gồm cấu hình cho binding. Các giá trị cần chú ý là:
 
-  * `"type": "eventHubTrigger"` - điều này cho biết chức năng cần lắng nghe các sự kiện từ Event Hub
-  * `"name": "events"` - đây là tên tham số để sử dụng cho các sự kiện Event Hub. Tên này khớp với tên tham số trong hàm `main` trong mã Python.
-  * `"direction": "in"` - đây là binding đầu vào, dữ liệu từ event hub đi vào chức năng
-  * `"connection": ""` - điều này xác định tên của thiết lập để đọc chuỗi kết nối. Khi chạy cục bộ, điều này sẽ đọc thiết lập này từ tệp `local.settings.json`.
+  * `"type": "eventHubTrigger"` - mục này cho hàm biết cần lắng nghe các sự kiện từ Event Hub
+  * `"name": "events"` - đây là tên tham số cần dùng cho các sự kiện Event Hub. Tên này khớp với tên tham số trong hàm `main` trong mã Python.
+  * `"direction": "in"` - đây là binding đầu vào; dữ liệu từ event hub được đưa vào hàm
+  * `"connection": ""` - mục này xác định tên cài đặt dùng để đọc chuỗi kết nối. Khi chạy cục bộ, giá trị cài đặt này sẽ được đọc từ tệp `local.settings.json` .
 
-    > 💁 Chuỗi kết nối không thể được lưu trữ trong tệp `function.json`, nó phải được đọc từ thiết lập. Điều này nhằm ngăn bạn vô tình làm lộ chuỗi kết nối.
+    > 💁 Không thể lưu chuỗi kết nối trong tệp `function.json` ; phải đọc chuỗi này từ phần cài đặt. Việc này nhằm tránh vô tình để lộ chuỗi kết nối.
 
-1. Do [lỗi trong mẫu Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250), tệp `function.json` có giá trị không chính xác cho trường `cardinality`. Cập nhật trường này từ `many` thành `one`:
+1. Do [một lỗi trong mẫu Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250), mục `function.json` có giá trị không chính xác cho trường `cardinality` . Hãy cập nhật trường này từ `many` thành `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Cập nhật giá trị `"connection"` trong tệp `function.json` để trỏ đến giá trị mới bạn đã thêm vào tệp `local.settings.json`:
+1. Cập nhật giá trị của `"connection"` trong tệp `function.json` để trỏ đến giá trị mới bạn đã thêm vào tệp `local.settings.json` :
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Nhớ rằng - điều này cần trỏ đến thiết lập, không chứa chuỗi kết nối thực tế.
+    > 💁 Hãy nhớ - giá trị này cần trỏ đến phần cài đặt, không phải chứa chuỗi kết nối thực tế.
 
-1. Chuỗi kết nối chứa giá trị `eventHubName`, vì vậy giá trị này trong tệp `function.json` cần được xóa. Cập nhật giá trị này thành chuỗi rỗng:
+1. Chuỗi kết nối chứa giá trị `eventHubName` , vì vậy giá trị tương ứng trong tệp `function.json` cần được xóa. Hãy cập nhật giá trị này thành chuỗi trống:
 
     ```json
     "eventHubName": "",
     ```
 
-### Nhiệm vụ - chạy trigger sự kiện
+### Nhiệm vụ - chạy trình kích hoạt sự kiện
 
-1. Đảm bảo bạn không chạy trình giám sát sự kiện IoT Hub. Nếu trình này đang chạy cùng lúc với ứng dụng Functions, ứng dụng Functions sẽ không thể kết nối và tiêu thụ sự kiện.
+1. Đảm bảo bạn không chạy trình giám sát sự kiện IoT Hub. Nếu trình này chạy cùng lúc với ứng dụng Functions, ứng dụng Functions sẽ không thể kết nối và nhận sự kiện.
 
-    > 💁 Nhiều ứng dụng có thể kết nối với các điểm cuối IoT Hub bằng cách sử dụng các *nhóm người tiêu dùng* khác nhau. Điều này sẽ được đề cập trong bài học sau.
+    > 💁 Nhiều ứng dụng có thể kết nối với các điểm cuối IoT Hub bằng các *nhóm người tiêu dùng*. . Nội dung này sẽ được đề cập trong bài học sau.
 
-1. Để chạy ứng dụng Functions, chạy lệnh sau từ terminal của VS Code:
+1. Để chạy ứng dụng Functions, hãy chạy lệnh sau trong thiết bị đầu cuối VS Code
 
     ```sh
     func start
     ```
 
-    Ứng dụng Functions sẽ khởi động và phát hiện chức năng `iot-hub-trigger`. Sau đó, nó sẽ xử lý bất kỳ sự kiện nào đã được gửi đến IoT Hub trong ngày qua.
+    Ứng dụng Functions sẽ khởi động và phát hiện hàm `iot-hub-trigger` . Sau đó, ứng dụng sẽ xử lý mọi sự kiện đã được gửi đến IoT Hub trong ngày vừa qua.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,49 +381,49 @@ Bây giờ bạn đã sẵn sàng để tạo trigger sự kiện.
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Mỗi lần gọi chức năng sẽ được bao quanh bởi một khối `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` trong đầu ra, vì vậy bạn có thể thấy có bao nhiêu tin nhắn đã được xử lý trong mỗi lần gọi chức năng.
+    Mỗi lần gọi hàm sẽ được bao quanh bởi một khối `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` trong kết quả đầu ra, giúp bạn thấy số lượng thông báo được xử lý trong mỗi lần gọi hàm.
 
-1. Đảm bảo thiết bị IoT của bạn đang chạy. Bạn sẽ thấy các tin nhắn độ ẩm đất mới xuất hiện trong ứng dụng Functions.
+1. Đảm bảo thiết bị IoT của bạn đang chạy. Bạn sẽ thấy các thông báo độ ẩm đất mới xuất hiện trong ứng dụng Functions.
 
-1. Dừng và khởi động lại ứng dụng Functions. Bạn sẽ thấy rằng nó sẽ không xử lý lại các tin nhắn trước đó, chỉ xử lý các tin nhắn mới.
+1. Dừng rồi khởi động lại ứng dụng Functions. Bạn sẽ thấy ứng dụng không xử lý lại các thông báo cũ mà chỉ xử lý các thông báo mới.
 
-> 💁 VS Code cũng hỗ trợ gỡ lỗi ứng dụng Functions của bạn. Bạn có thể đặt điểm dừng bằng cách nhấp vào đường viền bên cạnh đầu mỗi dòng mã, hoặc đặt con trỏ trên một dòng mã và chọn *Run -> Toggle breakpoint*, hoặc nhấn `F9`. Bạn có thể khởi chạy trình gỡ lỗi bằng cách chọn *Run -> Start debugging*, nhấn `F5`, hoặc chọn bảng *Run and debug* và chọn nút **Start debugging**. Bằng cách này, bạn có thể xem chi tiết các sự kiện đang được xử lý.
+> 💁 VS Code cũng hỗ trợ gỡ lỗi ứng dụng Functions. Bạn có thể đặt điểm dừng bằng cách nhấp vào lề cạnh đầu mỗi dòng mã, hoặc đặt con trỏ trên một dòng mã rồi chọn *Run -> Toggle breakpoint*, hoặc nhấn `F9`. Bạn có thể khởi chạy trình gỡ lỗi bằng cách chọn *Run -> Start debugging*, nhấn `F5`, hoặc chọn ngăn *Run and debug* rồi chọn nút **Start debugging** . Bằng cách này, bạn có thể xem chi tiết các sự kiện đang được xử lý.
 
-#### Xử lý sự cố
+#### Khắc phục sự cố
 
-* Nếu bạn gặp lỗi sau:
+* Nếu gặp lỗi sau:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Kiểm tra Azurite đang chạy và bạn đã đặt `AzureWebJobsStorage` trong tệp `local.settings.json` thành `UseDevelopmentStorage=true`.
+    Hãy kiểm tra xem Azurite có đang chạy không và bạn đã đặt `AzureWebJobsStorage` trong tệp `local.settings.json` thành `UseDevelopmentStorage=true`.
 
-* Nếu bạn gặp lỗi sau:
+* Nếu gặp lỗi sau:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Kiểm tra rằng bạn đã đặt `cardinality` trong tệp `function.json` thành `one`.
+    Hãy kiểm tra xem bạn đã đặt `cardinality` trong tệp `function.json` thành `one`.
 
-* Nếu bạn gặp lỗi sau:
+* Nếu gặp lỗi sau:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Kiểm tra rằng bạn đã đặt `eventHubName` trong tệp `function.json` thành chuỗi rỗng.
+    Hãy kiểm tra xem bạn đã đặt `eventHubName` trong tệp `function.json` thành chuỗi trống.
 
 ## Gửi yêu cầu phương thức trực tiếp từ mã serverless
 
-Cho đến nay, ứng dụng Functions của bạn đang lắng nghe các tin nhắn từ IoT Hub bằng điểm cuối tương thích Event Hub. Bây giờ bạn cần gửi lệnh đến thiết bị IoT. Điều này được thực hiện bằng cách sử dụng một kết nối khác đến IoT Hub thông qua *Registry Manager*. Registry Manager là một công cụ cho phép bạn xem các thiết bị nào đã được đăng ký với IoT Hub, và giao tiếp với các thiết bị đó bằng cách gửi tin nhắn từ đám mây đến thiết bị, yêu cầu phương thức trực tiếp hoặc cập nhật device twin. Bạn cũng có thể sử dụng nó để đăng ký, cập nhật hoặc xóa thiết bị IoT khỏi IoT Hub.
+Cho đến nay, ứng dụng Functions của bạn đang lắng nghe thông báo từ IoT Hub thông qua điểm cuối tương thích Event Hub. Bây giờ bạn cần gửi lệnh đến thiết bị IoT. Việc này được thực hiện bằng cách sử dụng một kết nối khác đến IoT Hub thông qua *Registry Manager*. Registry Manager là công cụ cho phép bạn xem những thiết bị nào đã đăng ký với IoT Hub và giao tiếp với các thiết bị đó bằng cách gửi thông báo từ đám mây đến thiết bị, gửi yêu cầu phương thức trực tiếp hoặc cập nhật device twin. Bạn cũng có thể dùng công cụ này để đăng ký, cập nhật hoặc xóa thiết bị IoT khỏi IoT Hub.
 
 Để kết nối với Registry Manager, bạn cần một chuỗi kết nối.
 
 ### Nhiệm vụ - lấy chuỗi kết nối Registry Manager
 
-1. Để lấy chuỗi kết nối, chạy lệnh sau:
+1. Để lấy chuỗi kết nối, hãy chạy lệnh sau:
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -428,35 +431,35 @@ Cho đến nay, ứng dụng Functions của bạn đang lắng nghe các tin nh
                                       --hub-name <hub_name>
     ```
 
-    Thay `<hub_name>` bằng tên bạn đã sử dụng cho IoT Hub.
+    Thay `<hub_name>` bằng tên bạn đã dùng cho IoT Hub.
 
-    Chuỗi kết nối được yêu cầu cho chính sách *ServiceConnect* bằng cách sử dụng tham số `--policy-name service`. Khi bạn yêu cầu một chuỗi kết nối, bạn có thể chỉ định quyền mà chuỗi kết nối đó sẽ cho phép. Chính sách ServiceConnect cho phép mã của bạn kết nối và gửi tin nhắn đến các thiết bị IoT.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Nghiên cứu thêm: Đọc về các chính sách khác nhau trong [tài liệu quyền IoT Hub](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. Trong VS Code, mở tệp `local.settings.json`. Thêm giá trị sau vào bên trong phần `Values`:
+1. Trong VS Code, mở tệp `local.settings.json` . Thêm giá trị bổ sung sau vào bên trong phần `Values` :
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    Thay `<connection string>` bằng giá trị từ bước trước. Bạn sẽ cần thêm dấu phẩy sau dòng trên để đảm bảo JSON hợp lệ.
+    Thay `<connection string>` bằng giá trị ở bước trước. Bạn cần thêm dấu phẩy sau dòng phía trên để JSON hợp lệ.
 
 ### Nhiệm vụ - gửi yêu cầu phương thức trực tiếp đến thiết bị
 
-1. SDK cho Registry Manager có sẵn thông qua gói Pip. Thêm dòng sau vào tệp `requirements.txt` để thêm phụ thuộc vào gói này:
+1. SDK cho Registry Manager có sẵn dưới dạng gói Pip. Thêm dòng sau vào tệp `requirements.txt` để thêm gói này làm phần phụ thuộc:
 
     ```sh
     azure-iot-hub
     ```
 
-1. Đảm bảo terminal của VS Code đã kích hoạt môi trường ảo, và chạy lệnh sau để cài đặt các gói Pip:
+1. Đảm bảo thiết bị đầu cuối VS Code đã kích hoạt môi trường ảo, rồi chạy lệnh sau để cài đặt các gói Pip:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Thêm các import sau vào tệp `__init__.py`:
+1. Thêm các lệnh nhập sau vào tệp `__init__.py` :
 
     ```python
     import json
@@ -465,11 +468,11 @@ Cho đến nay, ứng dụng Functions của bạn đang lắng nghe các tin nh
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    Điều này import một số thư viện hệ thống, cũng như các thư viện để tương tác với Registry Manager và gửi yêu cầu phương thức trực tiếp.
+    Lệnh này nhập một số thư viện hệ thống, cũng như các thư viện để tương tác với Registry Manager và gửi yêu cầu phương thức trực tiếp.
 
-1. Xóa mã bên trong phương thức `main`, nhưng giữ lại phương thức này.
+1. Xóa mã bên trong phương thức `main` , nhưng giữ nguyên phương thức đó.
 
-1. Trong phương thức `main`, thêm mã sau:
+1. Trong phương thức `main` , thêm đoạn mã sau:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -478,13 +481,13 @@ Cho đến nay, ứng dụng Functions của bạn đang lắng nghe các tin nh
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Mã này trích xuất nội dung của sự kiện chứa tin nhắn JSON được gửi bởi thiết bị IoT.
+    Đoạn mã này trích xuất nội dung phần thân của sự kiện, trong đó có thông báo JSON do thiết bị IoT gửi.
 
-    Sau đó, nó lấy ID thiết bị từ các chú thích được truyền cùng với tin nhắn. Nội dung của sự kiện chứa tin nhắn được gửi dưới dạng telemetry, dictionary `iothub_metadata` chứa các thuộc tính được đặt bởi IoT Hub như ID thiết bị của người gửi và thời gian tin nhắn được gửi.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Thông tin này sau đó được ghi lại. Bạn sẽ thấy việc ghi này trong terminal khi chạy ứng dụng Function cục bộ.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. Bên dưới đoạn mã này, thêm mã sau:
+1. Bên dưới đoạn này, thêm đoạn mã sau:
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -495,9 +498,9 @@ Cho đến nay, ứng dụng Functions của bạn đang lắng nghe các tin nh
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Mã này lấy độ ẩm đất từ tin nhắn. Sau đó, nó kiểm tra độ ẩm đất, và tùy thuộc vào giá trị, tạo một lớp trợ giúp cho yêu cầu phương thức trực tiếp cho phương thức `relay_on` hoặc `relay_off`. Yêu cầu phương thức không cần payload, vì vậy một tài liệu JSON rỗng được gửi.
+    Đoạn mã này lấy độ ẩm đất từ thông báo. Sau đó, mã kiểm tra độ ẩm đất và tùy theo giá trị, tạo một lớp trợ giúp cho yêu cầu phương thức trực tiếp `relay_on` hoặc `relay_off` . Yêu cầu phương thức không cần tải trọng, vì vậy một tài liệu JSON trống sẽ được gửi.
 
-1. Bên dưới đoạn mã này, thêm mã sau:
+1. Bên dưới đoạn này, thêm đoạn mã sau:
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -505,13 +508,14 @@ Cho đến nay, ứng dụng Functions của bạn đang lắng nghe các tin nh
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Đoạn mã này tải `REGISTRY_MANAGER_CONNECTION_STRING` từ tệp `local.settings.json`. Các giá trị trong tệp này được cung cấp dưới dạng biến môi trường và có thể được đọc bằng hàm `os.environ`, một hàm trả về một từ điển chứa tất cả các biến môi trường.
 
-> 💁 Khi đoạn mã này được triển khai lên đám mây, các giá trị trong tệp `local.settings.json` sẽ được thiết lập thành *Application Settings* và có thể được đọc từ các biến môi trường.
+    Đoạn mã này tải `REGISTRY_MANAGER_CONNECTION_STRING` từ tệp `local.settings.json` . Các giá trị trong tệp này được cung cấp dưới dạng biến môi trường và có thể được đọc bằng hàm `os.environ` , một hàm trả về từ điển chứa tất cả biến môi trường.
 
-Đoạn mã sau đó tạo một thể hiện của lớp hỗ trợ Registry Manager bằng chuỗi kết nối.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
 
-1. Thêm đoạn mã sau vào bên dưới:
+    The code then creates an instance of the Registry Manager helper class using the connection string.
+
+1. Thêm đoạn mã sau bên dưới:
 
     ```python
     registry_manager.invoke_device_method(device_id, direct_method)
@@ -519,23 +523,23 @@ Cho đến nay, ứng dụng Functions của bạn đang lắng nghe các tin nh
     logging.info('Direct method request sent!')
     ```
 
-    Đoạn mã này yêu cầu registry manager gửi yêu cầu phương thức trực tiếp đến thiết bị đã gửi dữ liệu telemetry.
+    Đoạn mã này yêu cầu trình quản lý registry gửi yêu cầu phương thức trực tiếp đến thiết bị đã gửi dữ liệu đo từ xa.
 
-    > 💁 Trong các phiên bản ứng dụng bạn đã tạo ở các bài học trước sử dụng MQTT, các lệnh điều khiển relay được gửi đến tất cả các thiết bị. Đoạn mã giả định rằng bạn chỉ có một thiết bị. Phiên bản mã này gửi yêu cầu phương thức đến một thiết bị duy nhất, vì vậy nó sẽ hoạt động nếu bạn có nhiều thiết lập cảm biến độ ẩm và relay, gửi đúng yêu cầu phương thức trực tiếp đến đúng thiết bị.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Chạy ứng dụng Functions và đảm bảo thiết bị IoT của bạn đang gửi dữ liệu. Bạn sẽ thấy các tin nhắn được xử lý và các yêu cầu phương thức trực tiếp được gửi đi. Di chuyển cảm biến độ ẩm đất vào và ra khỏi đất để thấy giá trị thay đổi và relay bật/tắt.
+1. Chạy ứng dụng Functions và đảm bảo thiết bị IoT đang gửi dữ liệu. Bạn sẽ thấy các thông báo được xử lý và các yêu cầu phương thức trực tiếp được gửi đi. Di chuyển cảm biến độ ẩm đất ra vào đất để xem các giá trị thay đổi và rơ-le bật, tắt.
 
-> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions).
+> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) .
 
 ## Triển khai mã serverless của bạn lên đám mây
 
-Mã của bạn hiện đang hoạt động cục bộ, vì vậy bước tiếp theo là triển khai ứng dụng Functions lên đám mây.
+Mã của bạn hiện đã hoạt động cục bộ, vì vậy bước tiếp theo là triển khai Ứng dụng Functions lên đám mây.
 
-### Nhiệm vụ - tạo tài nguyên trên đám mây
+### Tác vụ - tạo tài nguyên đám mây
 
-Ứng dụng Functions của bạn cần được triển khai vào một tài nguyên Functions App trong Azure, nằm trong Resource Group mà bạn đã tạo cho IoT Hub. Bạn cũng sẽ cần một Storage Account được tạo trong Azure để thay thế trình giả lập đang chạy cục bộ.
+Ứng dụng Functions của bạn cần được triển khai vào một tài nguyên Functions App trên Azure, nằm trong Nhóm tài nguyên mà bạn đã tạo cho IoT Hub. Bạn cũng cần tạo một Tài khoản lưu trữ trên Azure để thay thế tài khoản mô phỏng đang chạy cục bộ.
 
-1. Chạy lệnh sau để tạo một storage account:
+1. Chạy lệnh sau để tạo tài khoản lưu trữ:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -543,13 +547,13 @@ Mã của bạn hiện đang hoạt động cục bộ, vì vậy bước tiếp
                               --name <storage_name> 
     ```
 
-    Thay thế `<storage_name>` bằng một tên cho storage account của bạn. Tên này cần phải là duy nhất trên toàn cầu vì nó là một phần của URL được sử dụng để truy cập storage account. Bạn chỉ có thể sử dụng các chữ cái thường và số cho tên này, không được sử dụng ký tự khác, và nó bị giới hạn ở 24 ký tự. Sử dụng một cái gì đó như `sms` và thêm một định danh duy nhất ở cuối, như một vài từ ngẫu nhiên hoặc tên của bạn.
+    Thay thế `<storage_name>` bằng tên cho tài khoản lưu trữ của bạn. Tên này phải là duy nhất trên toàn cầu vì nó là một phần của URL dùng để truy cập tài khoản lưu trữ. Tên chỉ được chứa chữ cái thường và chữ số, không có ký tự nào khác, đồng thời giới hạn tối đa 24 ký tự. Hãy dùng tên như `sms` và thêm một mã định danh duy nhất vào cuối, chẳng hạn vài từ ngẫu nhiên hoặc tên của bạn.
 
-    Tùy chọn `--sku Standard_LRS` chọn cấp giá, chọn tài khoản đa năng có chi phí thấp nhất. Không có cấp miễn phí cho storage, và bạn trả tiền cho những gì bạn sử dụng. Chi phí tương đối thấp, với loại storage đắt nhất dưới 0,05 USD mỗi tháng cho mỗi gigabyte được lưu trữ.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Tìm hiểu thêm về giá cả trên [trang giá Azure Storage Account](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Chạy lệnh sau để tạo một Function App:
+1. Chạy lệnh sau để tạo Function App:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -561,23 +565,23 @@ Mã của bạn hiện đang hoạt động cục bộ, vì vậy bước tiếp
                           --name <functions_app_name>
     ```
 
-    Thay thế `<location>` bằng vị trí bạn đã sử dụng khi tạo Resource Group trong bài học trước.
+    Thay thế `<location>` bằng vị trí bạn đã dùng khi tạo Nhóm tài nguyên trong bài học trước.
 
-    Thay thế `<storage_name>` bằng tên của storage account bạn đã tạo ở bước trước.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Thay thế `<functions_app_name>` bằng một tên duy nhất cho Functions App của bạn. Tên này cần phải là duy nhất trên toàn cầu vì nó là một phần của URL được sử dụng để truy cập Functions App. Sử dụng một cái gì đó như `soil-moisture-sensor-` và thêm một định danh duy nhất ở cuối, như một vài từ ngẫu nhiên hoặc tên của bạn.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    Tùy chọn `--functions-version 3` thiết lập phiên bản Azure Functions để sử dụng. Phiên bản 3 là phiên bản mới nhất.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    Tùy chọn `--os-type Linux` yêu cầu runtime Functions sử dụng Linux làm hệ điều hành để lưu trữ các chức năng này. Functions có thể được lưu trữ trên Linux hoặc Windows, tùy thuộc vào ngôn ngữ lập trình được sử dụng. Các ứng dụng Python chỉ được hỗ trợ trên Linux.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Nhiệm vụ - tải lên Application Settings của bạn
+### Tác vụ - tải lên các cài đặt ứng dụng
 
-Khi bạn phát triển ứng dụng Functions, bạn đã lưu một số cài đặt trong tệp `local.settings.json` cho các chuỗi kết nối của IoT Hub. Những cài đặt này cần được ghi vào Application Settings trong Function App của bạn trên Azure để chúng có thể được sử dụng bởi mã của bạn.
+Khi phát triển Ứng dụng Functions, bạn đã lưu một số cài đặt trong tệp `local.settings.json` cho các chuỗi kết nối đến IoT Hub. Bạn cần ghi các cài đặt này vào Application Settings trong Function App trên Azure để mã của bạn có thể sử dụng chúng.
 
-> 🎓 Tệp `local.settings.json` chỉ dành cho các cài đặt phát triển cục bộ và không nên được kiểm tra vào hệ thống kiểm soát mã nguồn, chẳng hạn như GitHub. Khi được triển khai lên đám mây, Application Settings sẽ được sử dụng. Application Settings là các cặp key/value được lưu trữ trên đám mây và được đọc từ các biến môi trường trong mã của bạn hoặc bởi runtime khi kết nối mã của bạn với IoT Hub.
+> 🎓 Tệp `local.settings.json` chỉ dành cho các cài đặt phát triển cục bộ và không nên được đưa vào hệ thống kiểm soát mã nguồn như GitHub. Khi triển khai lên đám mây, Application Settings sẽ được sử dụng. Application Settings là các cặp khóa/giá trị được lưu trữ trên đám mây và được đọc từ các biến môi trường, trong mã của bạn hoặc bởi môi trường thực thi khi kết nối mã với IoT Hub.
 
-1. Chạy lệnh sau để thiết lập cài đặt `IOT_HUB_CONNECTION_STRING` trong Application Settings của Functions App:
+1. Chạy lệnh sau để đặt cài đặt `IOT_HUB_CONNECTION_STRING` trong Application Settings của Functions App:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Khi bạn phát triển ứng dụng Functions, bạn đã lưu một số cài 
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Thay thế `<functions_app_name>` bằng tên bạn đã sử dụng cho Functions App của mình.
+    Thay thế `<functions_app_name>` bằng tên bạn đã dùng cho Functions App.
 
-    Thay thế `<connection string>` bằng giá trị của `IOT_HUB_CONNECTION_STRING` từ tệp `local.settings.json` của bạn.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Lặp lại bước trên, nhưng thiết lập giá trị của `REGISTRY_MANAGER_CONNECTION_STRING` thành giá trị tương ứng từ tệp `local.settings.json` của bạn.
+1. Lặp lại bước trên, nhưng đặt giá trị của `REGISTRY_MANAGER_CONNECTION_STRING` thành giá trị tương ứng trong tệp `local.settings.json` .
 
-Khi bạn chạy các lệnh này, chúng cũng sẽ xuất ra danh sách tất cả Application Settings cho Functions App. Bạn có thể sử dụng danh sách này để kiểm tra rằng các giá trị của bạn đã được thiết lập chính xác.
+Khi chạy các lệnh này, chúng cũng sẽ xuất ra danh sách tất cả Application Settings của ứng dụng Functions. Bạn có thể dùng danh sách này để kiểm tra xem các giá trị đã được đặt chính xác chưa.
 
-> 💁 Bạn sẽ thấy một giá trị đã được thiết lập cho `AzureWebJobsStorage`. Trong tệp `local.settings.json` của bạn, giá trị này được thiết lập để sử dụng trình giả lập storage cục bộ. Khi bạn tạo Functions App, bạn truyền storage account làm tham số, và giá trị này được thiết lập tự động trong cài đặt này.
+> 💁 Bạn sẽ thấy một giá trị đã được đặt cho `AzureWebJobsStorage`. Trong tệp `local.settings.json` của bạn, giá trị này được đặt để sử dụng trình mô phỏng bộ nhớ cục bộ. Khi tạo Functions App, bạn truyền tài khoản lưu trữ dưới dạng tham số và cài đặt này sẽ được tự động thiết lập.
 
-### Nhiệm vụ - triển khai Functions App của bạn lên đám mây
+### Tác vụ - triển khai Functions App lên đám mây
 
-Bây giờ Functions App đã sẵn sàng, mã của bạn có thể được triển khai.
+Giờ đây Functions App đã sẵn sàng, bạn có thể triển khai mã của mình.
 
-1. Chạy lệnh sau từ terminal của VS Code để xuất bản Functions App của bạn:
+1. Chạy lệnh sau từ terminal của VS Code để phát hành Functions App:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Thay thế `<functions_app_name>` bằng tên bạn đã sử dụng cho Functions App của mình.
+    Thay thế `<functions_app_name>` bằng tên bạn đã dùng cho Functions App.
 
-Mã sẽ được đóng gói và gửi đến Functions App, nơi nó sẽ được triển khai và khởi động. Sẽ có rất nhiều đầu ra trên console, kết thúc bằng xác nhận triển khai và danh sách các chức năng đã triển khai. Trong trường hợp này, danh sách sẽ chỉ chứa trigger.
+Mã sẽ được đóng gói và gửi đến Functions App, nơi mã sẽ được triển khai và khởi chạy. Bạn sẽ thấy nhiều dòng đầu ra trên bảng điều khiển, kết thúc bằng xác nhận triển khai và danh sách các hàm đã triển khai. Trong trường hợp này, danh sách chỉ có hàm kích hoạt.
 
 ```output
 Deployment successful.
@@ -617,31 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Đảm bảo thiết bị IoT của bạn đang chạy. Thay đổi mức độ ẩm bằng cách điều chỉnh độ ẩm đất hoặc di chuyển cảm biến vào và ra khỏi đất. Bạn sẽ thấy relay bật và tắt khi độ ẩm đất thay đổi.
+Đảm bảo thiết bị IoT đang chạy. Thay đổi độ ẩm bằng cách điều chỉnh độ ẩm đất hoặc di chuyển cảm biến ra vào đất. Bạn sẽ thấy rơ-le bật và tắt khi độ ẩm đất thay đổi.
 
 ---
 
 ## 🚀 Thử thách
 
-Trong bài học trước, bạn đã quản lý thời gian cho relay bằng cách hủy đăng ký nhận tin nhắn MQTT trong khi relay đang bật và trong một khoảng thời gian ngắn sau khi nó tắt. Bạn không thể sử dụng phương pháp này ở đây - bạn không thể hủy đăng ký trigger IoT Hub của mình.
+Trong bài học trước, bạn đã quản lý thời gian hoạt động của rơ-le bằng cách hủy đăng ký nhận thông báo MQTT trong lúc rơ-le bật và một khoảng thời gian ngắn sau khi rơ-le tắt. Bạn không thể dùng phương pháp này ở đây - bạn không thể hủy đăng ký trigger IoT Hub.
 
-Hãy suy nghĩ về các cách khác nhau mà bạn có thể xử lý điều này trong Functions App của mình.
+Hãy nghĩ về những cách khác nhau để xử lý việc này trong Functions App của bạn.
 
-## Câu hỏi sau bài giảng
+## Bài kiểm tra sau bài giảng
 
-[Câu hỏi sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Bài kiểm tra sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
 ## Ôn tập & Tự học
 
-* Tìm hiểu về điện toán serverless trên [trang Wikipedia về Serverless Computing](https://wikipedia.org/wiki/Serverless_computing)
-* Đọc về việc sử dụng serverless trong Azure bao gồm một số ví dụ khác trên [bài viết blog Azure "Go serverless for your IoT needs"](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Tìm hiểu về điện toán serverless trên [trang Điện toán serverless trên Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
+* Đọc về cách sử dụng serverless trên Azure, cùng một số ví dụ khác, trong bài viết [Go serverless for your IoT needs trên blog Azure](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
 * Tìm hiểu thêm về Azure Functions trên [kênh YouTube Azure Functions](https://www.youtube.com/c/AzureFunctions)
 
 ## Bài tập
 
-[Thêm điều khiển relay thủ công](assignment.md)
+[Thêm chức năng điều khiển rơ-le thủ công](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

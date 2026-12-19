@@ -1,72 +1,72 @@
-# Maak een foto - Virtuele IoT-hardware
+# Een afbeelding vastleggen - Virtuele IoT-hardware
 
-In dit deel van de les voeg je een camerasensor toe aan je virtuele IoT-apparaat en lees je afbeeldingen ervan uit.
+In dit deel van de les voeg je een camerasensor toe aan je virtuele IoT-apparaat en lees je er afbeeldingen mee uit.
 
 ## Hardware
 
-Het virtuele IoT-apparaat gebruikt een gesimuleerde camera die afbeeldingen verzendt vanuit bestanden of vanaf je webcam.
+Het virtuele IoT-apparaat gebruikt een gesimuleerde camera die afbeeldingen uit bestanden of van je webcam verstuurt.
 
-### Voeg de camera toe aan CounterFit
+### De camera toevoegen aan CounterFit
 
-Om een virtuele camera te gebruiken, moet je er een toevoegen aan de CounterFit-app.
+Als je een virtuele camera wilt gebruiken, moet je er een toevoegen aan de CounterFit-app
 
-#### Taak - voeg de camera toe aan CounterFit
+#### Taak - de camera toevoegen aan CounterFit
 
 Voeg de camera toe aan de CounterFit-app.
 
-1. Maak een nieuwe Python-app op je computer in een map genaamd `fruit-quality-detector` met een enkel bestand genaamd `app.py` en een Python-virtuele omgeving, en voeg de CounterFit pip-pakketten toe.
+1. Maak op je computer een nieuwe Python-app in een map met de naam `fruit-quality-detector` met één bestand met de naam `app.py` en een Python-virtuele omgeving, en voeg de CounterFit-pip-pakketten toe.
 
-    > ⚠️ Je kunt [de instructies voor het maken en instellen van een CounterFit Python-project in les 1 raadplegen indien nodig](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Raadpleeg indien nodig [de instructies voor het maken en instellen van een CounterFit-Python-project in les 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Installeer een extra Pip-pakket om een CounterFit shim te installeren die kan communiceren met camerasensoren door enkele functies van het [Picamera Pip-pakket](https://pypi.org/project/picamera/) te simuleren. Zorg ervoor dat je dit installeert vanuit een terminal met de virtuele omgeving geactiveerd.
+1. Installeer een extra Pip-pakket om een CounterFit-shim te installeren die met camerasensoren kan communiceren door een deel van het [Picamera Pip-pakket](https://pypi.org/project/picamera/). Installeer dit vanuit een terminal waarin de virtuele omgeving is geactiveerd.
 
     ```sh
     pip install counterfit-shims-picamera
     ```
 
-1. Zorg ervoor dat de CounterFit-webapp actief is.
+1. Zorg ervoor dat de CounterFit-webapp actief is
 
 1. Maak een camera aan:
 
-    1. In het *Create sensor*-vak in het *Sensors*-paneel, open het dropdownmenu *Sensor type* en selecteer *Camera*.
+    1. In het vak *Sensor maken* in het deelvenster *Sensoren* open je de keuzelijst *Sensortype* en selecteer je *Camera*.
 
-    1. Stel de *Name* in op `Picamera`.
+    1. Stel de *Naam* in op `Picamera`
 
-    1. Selecteer de knop **Add** om de camera aan te maken.
+    1. Selecteer de knop **Toevoegen** om de camera aan te maken
 
     ![De camera-instellingen](../../../../../translated_images/nl/counterfit-create-camera.a5de97f59c0bd3cb.webp)
 
-    De camera wordt aangemaakt en verschijnt in de sensorenlijst.
+    De camera wordt aangemaakt en verschijnt in de lijst met sensoren.
 
     ![De aangemaakte camera](../../../../../translated_images/nl/counterfit-camera.001ec52194c8ee5d.webp)
 
-## Programmeer de camera
+## De camera programmeren
 
 Het virtuele IoT-apparaat kan nu worden geprogrammeerd om de virtuele camera te gebruiken.
 
-### Taak - programmeer de camera
+### Taak - de camera programmeren
 
-Programmeur het apparaat.
+Programmeer het apparaat.
 
-1. Zorg ervoor dat de `fruit-quality-detector`-app geopend is in VS Code.
+1. Zorg ervoor dat de app `fruit-quality-detector` is geopend in VS Code
 
-1. Open het bestand `app.py`.
+1. Open het bestand `app.py` bestand
 
-1. Voeg de volgende code toe aan het begin van `app.py` om de app te verbinden met CounterFit:
+1. Voeg de volgende code toe bovenaan `app.py` om de app met CounterFit te verbinden:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Voeg de volgende code toe aan je `app.py`-bestand:
+1. Voeg de volgende code toe aan je bestand `app.py` :
 
     ```python
     import io
     from counterfit_shims_picamera import PiCamera
     ```
 
-    Deze code importeert enkele benodigde bibliotheken, waaronder de `PiCamera`-klasse uit de counterfit_shims_picamera-bibliotheek.
+    Deze code importeert enkele benodigde bibliotheken, waaronder de `PiCamera` klasse uit de counterfit_shims_picamera bibliotheek.
 
 1. Voeg de volgende code hieronder toe om de camera te initialiseren:
 
@@ -76,11 +76,11 @@ Programmeur het apparaat.
     camera.rotation = 0
     ```
 
-    Deze code maakt een PiCamera-object aan en stelt de resolutie in op 640x480. Hoewel hogere resoluties worden ondersteund, werkt de beeldclassificator met veel kleinere afbeeldingen (227x227), dus het is niet nodig om grotere afbeeldingen vast te leggen en te verzenden.
+    Deze code maakt een PiCamera-object aan en stelt de resolutie in op 640x480. Hoewel hogere resoluties worden ondersteund, werkt de afbeeldingsclassifier met veel kleinere afbeeldingen (227x227) dus het is niet nodig om grotere afbeeldingen vast te leggen en te versturen.
 
-    De regel `camera.rotation = 0` stelt de rotatie van de afbeelding in graden in. Als je de afbeelding van de webcam of het bestand moet draaien, stel dit dan dienovereenkomstig in. Bijvoorbeeld, als je een afbeelding van een banaan op een webcam in liggende modus wilt veranderen naar staande modus, stel dan `camera.rotation = 90` in.
+    The `camera.rotation = 0` line sets the rotation of the image in degrees. If you need to rotate the image from the webcam or the file, set this as appropriate. For example, if you want to change the image of a banana on a webcam in landscape mode to be portrait, set `camera.rotation = 90`.
 
-1. Voeg de volgende code hieronder toe om de afbeelding vast te leggen als binaire gegevens:
+1. Voeg de volgende code hieronder toe om de afbeelding als binaire gegevens vast te leggen:
 
     ```python
     image = io.BytesIO()
@@ -88,30 +88,32 @@ Programmeur het apparaat.
     image.seek(0)
     ```
 
-    Deze code maakt een `BytesIO`-object aan om binaire gegevens op te slaan. De afbeelding wordt gelezen van de camera als een JPEG-bestand en opgeslagen in dit object. Dit object heeft een positie-indicator om te weten waar het zich in de gegevens bevindt, zodat er indien nodig meer gegevens aan het einde kunnen worden toegevoegd. De regel `image.seek(0)` verplaatst deze positie terug naar het begin, zodat alle gegevens later kunnen worden gelezen.
+    Deze code maakt een `BytesIO` object aan om binaire gegevens in op te slaan. De afbeelding wordt als JPEG-bestand van de camera gelezen en in dit object opgeslagen. Dit object heeft een positie-indicator die aangeeft waar het zich in de gegevens bevindt, zodat indien nodig meer gegevens aan het einde kunnen worden toegevoegd. De regel `image.seek(0)` verplaatst deze positie daarom terug naar het begin, zodat alle gegevens later kunnen worden gelezen.
 
-1. Voeg hieronder het volgende toe om de afbeelding op te slaan in een bestand:
+1. Voeg hieronder de volgende code toe om de afbeelding in een bestand op te slaan:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Deze code opent een bestand genaamd `image.jpg` om te schrijven, leest vervolgens alle gegevens uit het `BytesIO`-object en schrijft deze naar het bestand.
+    Deze code opent een bestand met de naam `image.jpg` om erin te schrijven, leest vervolgens alle gegevens uit het `BytesIO` object en schrijft die naar het bestand.
 
-    > 💁 Je kunt de afbeelding direct vastleggen in een bestand in plaats van in een `BytesIO`-object door de bestandsnaam door te geven aan de `camera.capture`-aanroep. De reden om het `BytesIO`-object te gebruiken is zodat je later in deze les de afbeelding naar je beeldclassificator kunt sturen.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Stel de afbeelding in die de camera in CounterFit zal vastleggen. Je kunt de *Source* instellen op *File* en vervolgens een afbeeldingsbestand uploaden, of de *Source* instellen op *WebCam*, waarna afbeeldingen worden vastgelegd vanaf je webcam. Zorg ervoor dat je op de knop **Set** klikt nadat je een afbeelding hebt geselecteerd of je webcam hebt ingesteld.
+1. Configureer de afbeelding die de camera in CounterFit vastlegt. Je kunt de *Bron* instellen op *Bestand*, en vervolgens een afbeeldingsbestand uploaden, of de *Bron* instellen op *Webcam*, zodat afbeeldingen met je webcam worden vastgelegd. Zorg ervoor dat je de knop **Instellen** selecteert nadat je een afbeelding of je webcam hebt geselecteerd.
 
-    ![CounterFit met een bestand ingesteld als afbeeldingsbron en een webcam ingesteld die een persoon toont die een banaan vasthoudt in een voorbeeldweergave van de webcam](../../../../../translated_images/nl/counterfit-camera-options.eb3bd5150a8e7dff.webp)
+    ![CounterFit met een bestand ingesteld als afbeeldingsbron en een webcam waarop in het voorbeeld iemand te zien is die een banaan vasthoudt](../../../../../translated_images/nl/counterfit-camera-options.eb3bd5150a8e7dff.webp)
 
-1. Een afbeelding wordt vastgelegd en opgeslagen als `image.jpg` in de huidige map. Je ziet dit bestand in de VS Code-verkenner. Selecteer het bestand om de afbeelding te bekijken. Als het moet worden gedraaid, pas dan de regel `camera.rotation = 0` aan en maak opnieuw een foto.
+1. Er wordt een afbeelding vastgelegd en opgeslagen als `image.jpg` in de huidige map. Je ziet dit bestand in de Verkenner van VS Code. Selecteer het bestand om de afbeelding te bekijken. Als de afbeelding moet worden gedraaid, pas je de regel `camera.rotation = 0` zo nodig aan en maak je nog een foto.
 
-> 💁 Je kunt deze code vinden in de map [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device).
+> 💁 Je vindt deze code in de map [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) .
 
-😀 Je camera-programma is een succes!
+😀 Het programma voor je camera werkt!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

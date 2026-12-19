@@ -1,22 +1,22 @@
 # Đếm hàng tồn kho từ thiết bị IoT của bạn - Phần cứng IoT ảo và Raspberry Pi
 
-Kết hợp giữa các dự đoán và hộp giới hạn có thể được sử dụng để đếm hàng tồn kho trong một hình ảnh.
+Có thể kết hợp các dự đoán với hộp giới hạn để đếm hàng tồn kho trong ảnh
 
 ## Hiển thị hộp giới hạn
 
-Như một bước gỡ lỗi hữu ích, bạn không chỉ có thể in ra các hộp giới hạn mà còn có thể vẽ chúng lên hình ảnh đã được lưu vào đĩa khi hình ảnh được chụp.
+Để hỗ trợ gỡ lỗi, bạn không chỉ có thể in các hộp giới hạn mà còn có thể vẽ chúng lên ảnh đã được ghi vào đĩa khi ảnh được chụp.
 
-### Nhiệm vụ - in hộp giới hạn
+### Tác vụ - in các hộp giới hạn
 
-1. Đảm bảo dự án `stock-counter` đang được mở trong VS Code, và môi trường ảo đã được kích hoạt nếu bạn đang sử dụng thiết bị IoT ảo.
+1. Đảm bảo `stock-counter` dự án đang mở trong VS Code và môi trường ảo đã được kích hoạt nếu bạn đang sử dụng thiết bị IoT ảo.
 
-1. Thay đổi câu lệnh `print` trong vòng lặp `for` thành như sau để in các hộp giới hạn ra console:
+1. Thay đổi câu lệnh `print` trong vòng lặp `for` thành nội dung sau để in các hộp giới hạn ra bảng điều khiển:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Chạy ứng dụng với camera hướng vào một số hàng hóa trên kệ. Các hộp giới hạn sẽ được in ra console, với các giá trị trái, trên, rộng và cao từ 0-1.
+1. Chạy ứng dụng với camera hướng vào một số mặt hàng trên kệ. Các hộp giới hạn sẽ được in ra bảng điều khiển, với các giá trị left, top, width và height nằm trong khoảng từ 0 đến 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Như một bước gỡ lỗi hữu ích, bạn không chỉ có thể in ra cá
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Nhiệm vụ - vẽ hộp giới hạn lên hình ảnh
+### Tác vụ - vẽ hộp giới hạn lên ảnh
 
-1. Gói Pip [Pillow](https://pypi.org/project/Pillow/) có thể được sử dụng để vẽ lên hình ảnh. Cài đặt gói này bằng lệnh sau:
+1. Gói Pip [Pillow](https://pypi.org/project/Pillow/) có thể được dùng để vẽ lên ảnh. Cài đặt gói này bằng lệnh sau:
 
     ```sh
     pip3 install pillow
     ```
 
-    Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo chạy lệnh này từ bên trong môi trường ảo đã được kích hoạt.
+    Nếu bạn đang sử dụng thiết bị IoT ảo, hãy nhớ chạy lệnh này bên trong môi trường ảo đã kích hoạt.
 
-1. Thêm câu lệnh import sau vào đầu tệp `app.py`:
+1. Thêm câu lệnh import sau vào đầu `app.py` tệp:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Câu lệnh này nhập mã cần thiết để chỉnh sửa hình ảnh.
+    Lệnh này nhập mã cần thiết để chỉnh sửa ảnh.
 
-1. Thêm đoạn mã sau vào cuối tệp `app.py`:
+1. Thêm đoạn mã sau vào cuối `app.py` tệp:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ Như một bước gỡ lỗi hữu ích, bạn không chỉ có thể in ra cá
         im.save('image.jpg')
     ```
 
-    Đoạn mã này mở hình ảnh đã được lưu trước đó để chỉnh sửa. Sau đó, nó lặp qua các dự đoán để lấy các hộp giới hạn và tính toán tọa độ góc dưới bên phải bằng cách sử dụng các giá trị hộp giới hạn từ 0-1. Các giá trị này sau đó được chuyển đổi thành tọa độ hình ảnh bằng cách nhân với kích thước tương ứng của hình ảnh. Ví dụ, nếu giá trị trái là 0.5 trên một hình ảnh rộng 600 pixel, giá trị này sẽ được chuyển đổi thành 300 (0.5 x 600 = 300).
+    Đoạn mã này mở ảnh đã lưu trước đó để chỉnh sửa. Sau đó, mã lặp qua các dự đoán, lấy các hộp giới hạn và tính tọa độ góc dưới bên phải bằng các giá trị hộp giới hạn trong khoảng từ 0 đến 1. Tiếp theo, các giá trị này được chuyển thành tọa độ ảnh bằng cách nhân với kích thước tương ứng của ảnh. Ví dụ: nếu giá trị left là 0.5 trên ảnh rộng 600 pixel, thì giá trị này sẽ được chuyển thành 300 (0.5 x 600 = 300).
 
-    Mỗi hộp giới hạn được vẽ lên hình ảnh bằng một đường màu đỏ. Cuối cùng, hình ảnh đã chỉnh sửa được lưu lại, ghi đè lên hình ảnh gốc.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Chạy ứng dụng với camera hướng vào một số hàng hóa trên kệ. Bạn sẽ thấy tệp `image.jpg` trong trình khám phá của VS Code, và bạn có thể chọn nó để xem các hộp giới hạn.
+1. Chạy ứng dụng với camera hướng vào một số mặt hàng trên kệ. Bạn sẽ thấy tệp `image.jpg` trong trình khám phá của VS Code và có thể chọn tệp đó để xem các hộp giới hạn.
 
-    ![4 hộp sốt cà chua với hộp giới hạn xung quanh mỗi hộp](../../../../../translated_images/vi/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 hộp cà chua nghiền đóng lon, mỗi lon có một hộp giới hạn bao quanh](../../../../../translated_images/vi/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Đếm hàng tồn kho
 
-Trong hình ảnh được hiển thị ở trên, các hộp giới hạn có một chút chồng lấn. Nếu sự chồng lấn này lớn hơn nhiều, thì các hộp giới hạn có thể chỉ ra cùng một đối tượng. Để đếm các đối tượng một cách chính xác, bạn cần bỏ qua các hộp có sự chồng lấn đáng kể.
+Trong ảnh ở trên, các hộp giới hạn chồng lấn một chút. Nếu mức chồng lấn này lớn hơn nhiều, các hộp giới hạn có thể đang biểu thị cùng một đối tượng. Để đếm chính xác các đối tượng, bạn cần bỏ qua những hộp chồng lấn đáng kể.
 
-### Nhiệm vụ - đếm hàng tồn kho bỏ qua sự chồng lấn
+### Tác vụ - đếm hàng tồn kho, bỏ qua phần chồng lấn
 
-1. Gói Pip [Shapely](https://pypi.org/project/Shapely/) có thể được sử dụng để tính toán sự giao nhau. Nếu bạn đang sử dụng Raspberry Pi, bạn sẽ cần cài đặt một thư viện phụ thuộc trước:
+1. Gói Pip [Shapely](https://pypi.org/project/Shapely/) có thể được dùng để tính phần giao nhau. Nếu đang sử dụng Raspberry Pi, trước tiên bạn cần cài đặt một thư viện phụ thuộc:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ Trong hình ảnh được hiển thị ở trên, các hộp giới hạn có m
     pip3 install shapely
     ```
 
-    Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo chạy lệnh này từ bên trong môi trường ảo đã được kích hoạt.
+    Nếu bạn đang sử dụng thiết bị IoT ảo, hãy nhớ chạy lệnh này bên trong môi trường ảo đã kích hoạt.
 
-1. Thêm câu lệnh import sau vào đầu tệp `app.py`:
+1. Thêm câu lệnh import sau vào đầu `app.py` tệp:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Câu lệnh này nhập mã cần thiết để tạo các đa giác nhằm tính toán sự chồng lấn.
+    Lệnh này nhập mã cần thiết để tạo các đa giác dùng tính phần chồng lấn.
 
-1. Phía trên đoạn mã vẽ các hộp giới hạn, thêm đoạn mã sau:
+1. Thêm đoạn mã sau phía trên phần mã vẽ các hộp giới hạn:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Đoạn mã này định nghĩa tỷ lệ phần trăm chồng lấn được phép trước khi các hộp giới hạn được coi là cùng một đối tượng. 0.20 định nghĩa mức chồng lấn 20%.
+    Lệnh này xác định tỷ lệ chồng lấn tối đa trước khi các hộp giới hạn được xem là cùng một đối tượng. 0.20 tương ứng với mức chồng lấn 20%.
 
-1. Để tính toán sự chồng lấn bằng Shapely, các hộp giới hạn cần được chuyển đổi thành các đa giác Shapely. Thêm hàm sau để thực hiện điều này:
+1. Để tính phần chồng lấn bằng Shapely, cần chuyển đổi các hộp giới hạn thành đa giác Shapely. Thêm hàm sau để thực hiện việc này:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Trong hình ảnh được hiển thị ở trên, các hộp giới hạn có m
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Hàm này tạo một đa giác bằng cách sử dụng hộp giới hạn của một dự đoán.
+    Lệnh này tạo một đa giác bằng hộp giới hạn của một dự đoán.
 
-1. Logic để loại bỏ các đối tượng chồng lấn liên quan đến việc so sánh tất cả các hộp giới hạn và nếu bất kỳ cặp dự đoán nào có hộp giới hạn chồng lấn vượt quá ngưỡng, một trong các dự đoán sẽ bị xóa. Để so sánh tất cả các dự đoán, bạn so sánh dự đoán 1 với 2, 3, 4, v.v., sau đó 2 với 3, 4, v.v. Đoạn mã sau thực hiện điều này:
+1. Logic loại bỏ các đối tượng chồng lấn bao gồm việc so sánh tất cả các hộp giới hạn; nếu bất kỳ cặp dự đoán nào có hộp giới hạn chồng lấn vượt quá ngưỡng, hãy xóa một trong hai dự đoán. Để so sánh tất cả dự đoán, bạn so sánh dự đoán thứ nhất với dự đoán thứ 2, 3, 4, v.v., sau đó so sánh dự đoán thứ 2 với dự đoán thứ 3, 4, v.v. Đoạn mã sau thực hiện việc này:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Trong hình ảnh được hiển thị ở trên, các hộp giới hạn có m
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Sự chồng lấn được tính toán bằng phương pháp `Polygon.intersection` của Shapely, phương pháp này trả về một đa giác có sự chồng lấn. Diện tích sau đó được tính toán từ đa giác này. Ngưỡng chồng lấn không phải là một giá trị tuyệt đối, mà cần phải là tỷ lệ phần trăm của hộp giới hạn, vì vậy hộp giới hạn nhỏ nhất được tìm, và ngưỡng chồng lấn được sử dụng để tính toán diện tích mà sự chồng lấn có thể không vượt quá tỷ lệ phần trăm ngưỡng chồng lấn của hộp giới hạn nhỏ nhất. Nếu sự chồng lấn vượt quá mức này, dự đoán sẽ được đánh dấu để xóa.
+    Phần chồng lấn được tính bằng phương thức `Polygon.intersection` của Shapely, phương thức này trả về một đa giác thể hiện phần chồng lấn. Sau đó, diện tích được tính từ đa giác này. Ngưỡng chồng lấn không phải là một giá trị tuyệt đối mà cần được tính theo tỷ lệ phần trăm của hộp giới hạn, vì vậy hộp giới hạn nhỏ nhất được xác định và ngưỡng chồng lấn được dùng để tính diện tích chồng lấn tối đa sao cho không vượt quá tỷ lệ phần trăm ngưỡng của hộp giới hạn nhỏ nhất. Nếu phần chồng lấn vượt quá mức này, dự đoán sẽ được đánh dấu để xóa.
 
-    Một khi một dự đoán đã được đánh dấu để xóa, nó không cần phải được kiểm tra lại, vì vậy vòng lặp bên trong sẽ thoát ra để kiểm tra dự đoán tiếp theo. Bạn không thể xóa các mục khỏi danh sách trong khi đang lặp qua nó, vì vậy các hộp giới hạn chồng lấn vượt quá ngưỡng sẽ được thêm vào danh sách `to_delete`, sau đó bị xóa ở cuối.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Cuối cùng, số lượng hàng tồn kho được in ra console. Điều này sau đó có thể được gửi đến một dịch vụ IoT để cảnh báo nếu mức hàng tồn kho thấp. Tất cả đoạn mã này nằm trước khi các hộp giới hạn được vẽ, vì vậy bạn sẽ thấy các dự đoán hàng tồn kho không có sự chồng lấn trên các hình ảnh được tạo.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Đây là cách rất đơn giản để loại bỏ sự chồng lấn, chỉ xóa đối tượng đầu tiên trong một cặp chồng lấn. Đối với mã sản xuất, bạn sẽ muốn thêm nhiều logic hơn vào đây, chẳng hạn như xem xét sự chồng lấn giữa nhiều đối tượng, hoặc nếu một hộp giới hạn nằm trong một hộp giới hạn khác.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Chạy ứng dụng với camera hướng vào một số hàng hóa trên kệ. Kết quả đầu ra sẽ chỉ ra số lượng hộp giới hạn không có sự chồng lấn vượt quá ngưỡng. Thử điều chỉnh giá trị `overlap_threshold` để xem các dự đoán bị bỏ qua.
+1. Chạy ứng dụng với camera hướng vào một số mặt hàng trên kệ. Kết quả sẽ cho biết số hộp giới hạn không chồng lấn vượt quá ngưỡng. Hãy thử điều chỉnh giá trị `overlap_threshold` để xem các dự đoán bị bỏ qua.
 
-> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) hoặc [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) hoặc [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Chương trình đếm hàng tồn kho của bạn đã thành công!
+😀 Chương trình đếm hàng tồn kho của bạn đã hoạt động thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

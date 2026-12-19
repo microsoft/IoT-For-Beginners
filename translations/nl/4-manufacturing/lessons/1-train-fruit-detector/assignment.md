@@ -2,20 +2,22 @@
 
 ## Instructies
 
-In deze les heb je een beeldclassifier getraind om onderscheid te maken tussen rijp en onrijp fruit, maar alleen met één type fruit. Een classifier kan worden getraind om meerdere soorten fruit te herkennen, met wisselende succespercentages afhankelijk van het type fruit en het verschil tussen rijp en onrijp.
+In deze les heb je een beeldclassifier getraind om rijp en onrijp fruit van elkaar te onderscheiden, maar met slechts één soort fruit. Een classifier kan worden getraind om meerdere soorten fruit te herkennen, met wisselend succes afhankelijk van de fruitsoort en het verschil tussen rijp en onrijp.
 
-Bijvoorbeeld, bij fruit dat van kleur verandert wanneer het rijpt, kunnen beeldclassifiers minder effectief zijn dan een kleurensensor, omdat ze meestal werken met grijswaardenafbeeldingen in plaats van volledige kleuren.
+Bij fruit dat bijvoorbeeld van kleur verandert wanneer het rijp wordt, kunnen beeldclassifiers minder effectief zijn dan een kleursensor, omdat ze meestal met grijswaardenafbeeldingen werken in plaats van met kleurenafbeeldingen.
 
-Train je classifier met andere soorten fruit om te zien hoe goed het werkt, vooral wanneer fruit op elkaar lijkt. Bijvoorbeeld, appels en tomaten.
+Train je classifier met andere soorten fruit om te zien hoe goed hij werkt, vooral wanneer fruitsoorten op elkaar lijken. Bijvoorbeeld appels en tomaten.
 
-## Beoordelingscriteria
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend | Voldoende | Verbetering Nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Train de classifier voor meerdere soorten fruit | Was in staat om de classifier te trainen voor meerdere soorten fruit | Was in staat om de classifier te trainen voor één extra soort fruit | Was niet in staat om de classifier te trainen voor meer soorten fruit |
-| Bepaal hoe goed de classifier werkt | Was in staat om correct te becommentariëren hoe goed de classifier werkte met verschillende soorten fruit | Was in staat om observaties te maken en suggesties te doen over hoe goed het werkte | Was niet in staat om te becommentariëren hoe goed de classifier werkte |
+| Criteria | Uitstekend | Voldoende | Moet beter |
+| -------- | --------- | -------- | ----------------- |
+| Train de classifier voor meerdere soorten fruit | Kon de classifier trainen voor meerdere soorten fruit | Kon de classifier trainen voor één extra fruitsoort | Kon de classifier niet trainen voor meer fruitsoorten |
+| Bepaal hoe goed de classifier werkt | Kon correct aangeven hoe goed de classifier werkte met verschillende soorten fruit | Kon observeren hoe goed de classifier werkte en suggesties doen | Kon niet aangeven hoe goed de classifier werkte |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

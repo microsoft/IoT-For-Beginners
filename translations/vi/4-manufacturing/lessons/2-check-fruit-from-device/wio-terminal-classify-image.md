@@ -1,20 +1,20 @@
 # Phân loại hình ảnh - Wio Terminal
 
-Trong phần này của bài học, bạn sẽ gửi hình ảnh được chụp bởi camera đến dịch vụ Custom Vision để phân loại.
+Trong phần này của bài học, bạn sẽ gửi hình ảnh được camera chụp đến dịch vụ Custom Vision để phân loại hình ảnh.
 
 ## Phân loại hình ảnh
 
-Dịch vụ Custom Vision có một REST API mà bạn có thể gọi từ Wio Terminal để phân loại hình ảnh. REST API này được truy cập qua kết nối HTTPS - một kết nối HTTP an toàn.
+Dịch vụ Custom Vision có REST API mà bạn có thể gọi từ Wio Terminal để phân loại hình ảnh. REST API này được truy cập qua kết nối HTTPS — một kết nối HTTP bảo mật.
 
-Khi tương tác với các điểm cuối HTTPS, mã khách hàng cần yêu cầu chứng chỉ khóa công khai từ máy chủ được truy cập và sử dụng nó để mã hóa dữ liệu gửi đi. Trình duyệt web của bạn thực hiện điều này tự động, nhưng các vi điều khiển thì không. Bạn sẽ cần yêu cầu chứng chỉ này thủ công và sử dụng nó để tạo kết nối an toàn với REST API. Các chứng chỉ này không thay đổi, vì vậy một khi bạn đã có chứng chỉ, bạn có thể mã hóa cứng nó trong ứng dụng của mình.
+Khi tương tác với các điểm cuối HTTPS, mã phía máy khách cần yêu cầu chứng chỉ khóa công khai từ máy chủ đang được truy cập, rồi dùng chứng chỉ đó để mã hóa dữ liệu truyền đi. Trình duyệt web tự động thực hiện việc này, nhưng vi điều khiển thì không. Bạn sẽ cần yêu cầu chứng chỉ này theo cách thủ công và dùng nó để tạo kết nối bảo mật đến REST API. Các chứng chỉ này không thay đổi, vì vậy sau khi có chứng chỉ, bạn có thể ghi cố định chứng chỉ đó vào ứng dụng của mình.
 
-Các chứng chỉ này chứa khóa công khai và không cần được bảo mật. Bạn có thể sử dụng chúng trong mã nguồn của mình và chia sẻ công khai trên các nền tảng như GitHub.
+Các chứng chỉ này chứa khóa công khai và không cần được bảo mật. Bạn có thể dùng chúng trong mã nguồn và chia sẻ công khai ở những nơi như GitHub.
 
-### Nhiệm vụ - thiết lập một SSL client
+### Nhiệm vụ - thiết lập máy khách SSL
 
-1. Mở dự án ứng dụng `fruit-quality-detector` nếu nó chưa được mở.
+1. Mở `fruit-quality-detector` dự án ứng dụng nếu chưa được mở.
 
-1. Mở tệp tiêu đề `config.h` và thêm đoạn sau:
+1. Mở `config.h` tệp tiêu đề và thêm nội dung sau:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,9 +54,9 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Đây là *Microsoft Azure DigiCert Global Root G2 certificate* - một trong những chứng chỉ được sử dụng bởi nhiều dịch vụ Azure trên toàn cầu.
+    Đây là chứng chỉ *Microsoft Azure DigiCert Global Root G2* — một trong những chứng chỉ được nhiều dịch vụ Azure trên toàn cầu sử dụng.
 
-    > 💁 Để kiểm tra rằng đây là chứng chỉ cần sử dụng, hãy chạy lệnh sau trên macOS hoặc Linux. Nếu bạn đang sử dụng Windows, bạn có thể chạy lệnh này bằng [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
@@ -70,7 +70,7 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
     #include <WiFiClientSecure.h>
     ```
 
-1. Bên dưới các chỉ thị include, khai báo một instance của `WifiClientSecure`:
+1. Bên dưới các chỉ thị include, khai báo một thể hiện của `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
@@ -78,7 +78,7 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
 
     Lớp này chứa mã để giao tiếp với các điểm cuối web qua HTTPS.
 
-1. Trong phương thức `connectWiFi`, thiết lập WiFiClientSecure để sử dụng chứng chỉ DigiCert Global Root G2:
+1. Trong phương thức `connectWiFi` hãy đặt WiFiClientSecure để sử dụng chứng chỉ DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
@@ -86,15 +86,15 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
 
 ### Nhiệm vụ - phân loại hình ảnh
 
-1. Thêm dòng sau vào danh sách `lib_deps` trong tệp `platformio.ini`:
+1. Thêm dòng sau vào `lib_deps` danh sách trong tệp `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Điều này nhập [ArduinoJson](https://arduinojson.org), một thư viện JSON cho Arduino, và sẽ được sử dụng để giải mã phản hồi JSON từ REST API.
+    Lệnh này nhập [ArduinoJson](https://arduinojson.org), một thư viện JSON cho Arduino, được dùng để giải mã phản hồi JSON từ REST API.
 
-1. Trong `config.h`, thêm các hằng số cho URL dự đoán và Key từ dịch vụ Custom Vision:
+1. Trong `config.h`, thêm các hằng số cho URL dự đoán và khóa từ dịch vụ Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
@@ -103,13 +103,13 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
 
     Thay `<PREDICTION_URL>` bằng URL dự đoán từ Custom Vision. Thay `<PREDICTION_KEY>` bằng khóa dự đoán.
 
-1. Trong `main.cpp`, thêm một chỉ thị include cho thư viện ArduinoJson:
+1. Trong `main.cpp`, thêm chỉ thị include cho thư viện ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Thêm hàm sau vào `main.cpp`, phía trên hàm `buttonPressed`.
+1. Thêm hàm sau vào `main.cpp`, phía trên hàm `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
     }
     ```
 
-    Mã này bắt đầu bằng việc khai báo một `HTTPClient` - một lớp chứa các phương thức để tương tác với REST APIs. Sau đó, nó kết nối client với URL dự đoán bằng instance `WiFiClientSecure` đã được thiết lập với khóa công khai Azure.
+    Đoạn mã này bắt đầu bằng việc khai báo một `HTTPClient` — một lớp chứa các phương thức để tương tác với REST API. Sau đó, mã kết nối máy khách đến URL dự đoán bằng thể hiện `WiFiClientSecure` đã được thiết lập với khóa công khai Azure.
 
-    Sau khi kết nối, nó gửi các header - thông tin về yêu cầu sắp tới sẽ được thực hiện với REST API. Header `Content-Type` chỉ ra rằng cuộc gọi API sẽ gửi dữ liệu nhị phân thô, header `Prediction-Key` truyền khóa dự đoán của Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Tiếp theo, một yêu cầu POST được thực hiện đến HTTP client, tải lên một mảng byte. Mảng này sẽ chứa hình ảnh JPEG được chụp từ camera khi hàm này được gọi.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 Yêu cầu POST được sử dụng để gửi dữ liệu và nhận phản hồi. Có các loại yêu cầu khác như yêu cầu GET để truy xuất dữ liệu. Yêu cầu GET được trình duyệt web của bạn sử dụng để tải các trang web.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Yêu cầu POST trả về một mã trạng thái phản hồi. Đây là các giá trị được định nghĩa rõ ràng, với 200 có nghĩa là **OK** - yêu cầu POST đã thành công.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Bạn có thể xem tất cả các mã trạng thái phản hồi trong [Danh sách mã trạng thái HTTP trên Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Nếu mã 200 được trả về, kết quả sẽ được đọc từ HTTP client. Đây là một phản hồi văn bản từ REST API với kết quả dự đoán dưới dạng tài liệu JSON. JSON có định dạng sau:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
     }
     ```
 
-    Phần quan trọng ở đây là mảng `predictions`. Mảng này chứa các dự đoán, với một mục cho mỗi thẻ bao gồm tên thẻ và xác suất. Các xác suất được trả về là các số thập phân từ 0-1, với 0 là 0% khả năng khớp với thẻ, và 1 là 100% khả năng.
+    Phần quan trọng ở đây là mảng `predictions` . Mảng này chứa các dự đoán, với một mục cho mỗi thẻ gồm tên thẻ và xác suất. Các xác suất trả về là số dấu phẩy động từ 0 đến 1; 0 nghĩa là có 0% khả năng hình ảnh khớp với thẻ, còn 1 nghĩa là có 100% khả năng.
 
-    > 💁 Các bộ phân loại hình ảnh sẽ trả về phần trăm cho tất cả các thẻ đã được sử dụng. Mỗi thẻ sẽ có một xác suất rằng hình ảnh khớp với thẻ đó.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    JSON này được giải mã, và các xác suất cho mỗi thẻ được gửi đến serial monitor.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Trong hàm `buttonPressed`, thay thế mã lưu vào thẻ SD bằng một cuộc gọi đến `classifyImage`, hoặc thêm nó sau khi hình ảnh được ghi, nhưng **trước khi** bộ đệm bị xóa:
+1. Trong hàm `buttonPressed` , hãy thay đoạn mã lưu vào thẻ SD bằng lời gọi đến `classifyImage`, hoặc thêm lời gọi đó sau khi hình ảnh được ghi, nhưng **trước khi** bộ đệm bị xóa:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Nếu bạn thay thế mã lưu vào thẻ SD, bạn có thể dọn dẹp mã của mình bằng cách xóa các hàm `setupSDCard` và `saveToSDCard`.
+    > 💁 Nếu thay đoạn mã lưu vào thẻ SD, bạn có thể dọn dẹp mã bằng cách xóa các hàm `setupSDCard` và `saveToSDCard` .
 
-1. Tải lên và chạy mã của bạn. Hướng camera vào một số loại trái cây và nhấn nút C. Bạn sẽ thấy kết quả trong serial monitor:
+1. Tải mã lên và chạy chương trình. Hướng camera vào một loại trái cây rồi nhấn nút C. Bạn sẽ thấy kết quả trong màn hình nối tiếp:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Các chứng chỉ này chứa khóa công khai và không cần được bảo 
     unripe: 43.16%
     ```
 
-    Bạn sẽ có thể xem hình ảnh đã chụp và các giá trị này trong tab **Predictions** của Custom Vision.
+    Bạn sẽ có thể xem hình ảnh đã chụp và các giá trị này trong thẻ **Dự đoán** của Custom Vision.
 
-    ![Một quả chuối trong Custom Vision được dự đoán chín 56.8% và chưa chín 43.1%](../../../../../translated_images/vi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/vi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Chương trình phân loại chất lượng trái cây của bạn đã thành công!
+😀 Chương trình phân loại chất lượng trái cây của bạn đã hoạt động thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

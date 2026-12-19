@@ -1,12 +1,12 @@
 # Train een detector voor fruitkwaliteit
 
-![Een schetsmatige samenvatting van deze les](../../../../../translated_images/nl/lesson-15.843d21afdc6fb2bb.webp)
+![Een schematisch overzicht van deze les](../../../../../translated_images/nl/lesson-15.843d21afdc6fb2bb.webp)
 
-> Schets door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
+> Schetsnotitie door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
-Deze video geeft een overzicht van de Azure Custom Vision-service, een dienst die in deze les wordt behandeld.
+Deze video geeft een overzicht van de Azure Custom Vision-service, een service die in deze les aan bod komt.
 
-[![Custom Vision – Machine Learning Made Easy | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – machine learning eenvoudig gemaakt | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
 > 🎥 Klik op de afbeelding hierboven om de video te bekijken
 
@@ -14,97 +14,97 @@ Deze video geeft een overzicht van de Azure Custom Vision-service, een dienst di
 
 [Quiz voorafgaand aan de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
-## Introductie
+## Inleiding
 
-De recente opkomst van Kunstmatige Intelligentie (AI) en Machine Learning (ML) biedt een breed scala aan mogelijkheden voor de ontwikkelaars van vandaag. ML-modellen kunnen worden getraind om verschillende dingen in afbeeldingen te herkennen, zoals onrijp fruit, en dit kan worden gebruikt in IoT-apparaten om producten te sorteren, zowel tijdens de oogst als tijdens de verwerking in fabrieken of magazijnen.
+De recente opkomst van kunstmatige intelligentie (AI) en machine learning (ML) biedt ontwikkelaars tegenwoordig een breed scala aan mogelijkheden. ML-modellen kunnen worden getraind om verschillende dingen in afbeeldingen te herkennen, waaronder onrijp fruit. Dit kan worden gebruikt in IoT-apparaten om producten te helpen sorteren tijdens de oogst of tijdens de verwerking in fabrieken of magazijnen.
 
-In deze les leer je over beeldclassificatie - het gebruik van ML-modellen om onderscheid te maken tussen afbeeldingen van verschillende objecten. Je leert hoe je een beeldclassifier kunt trainen om onderscheid te maken tussen fruit dat goed is en fruit dat slecht is, zoals te rijp, te onrijp, gekneusd of rot.
+In deze les leer je over beeldclassificatie: het gebruik van ML-modellen om afbeeldingen van verschillende dingen van elkaar te onderscheiden. Je leert hoe je een beeldclassificatiemodel traint om goed fruit te onderscheiden van slecht fruit: fruit dat onrijp of overrijp, gekneusd of rot is.
 
 In deze les behandelen we:
 
-* [AI en ML gebruiken om voedsel te sorteren](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Beeldclassificatie via Machine Learning](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Train een beeldclassifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Test je beeldclassifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Hertrain je beeldclassifier](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [AI en ML gebruiken om voedsel te sorteren](#using-ai-and-ml-to-sort-food)
+* [Beeldclassificatie met machine learning](#image-classification-via-machine-learning)
+* [Een beeldclassificatiemodel trainen](#train-an-image-classifier)
+* [Je beeldclassificatiemodel testen](#test-your-image-classifier)
+* [Je beeldclassificatiemodel opnieuw trainen](#retrain-your-image-classifier)
 
 ## AI en ML gebruiken om voedsel te sorteren
 
-Het voeden van de wereldbevolking is moeilijk, vooral tegen een prijs die voedsel betaalbaar maakt voor iedereen. Een van de grootste kostenposten is arbeid, dus boeren wenden zich steeds vaker tot automatisering en tools zoals IoT om hun arbeidskosten te verlagen. Handmatig oogsten is arbeidsintensief (en vaak zwaar werk) en wordt vervangen door machines, vooral in rijkere landen. Ondanks de kostenbesparingen van het gebruik van machines om te oogsten, is er een nadeel: het vermogen om voedsel te sorteren tijdens de oogst.
+De wereldbevolking voeden is moeilijk, vooral tegen een prijs die voedsel voor iedereen betaalbaar maakt. Arbeid vormt een van de grootste kostenposten, dus boeren wenden zich steeds vaker tot automatisering en hulpmiddelen zoals IoT om hun arbeidskosten te verlagen. Met de hand oogsten is arbeidsintensief (en vaak slopend werk), en wordt vervangen door machines, vooral in rijkere landen. Hoewel machines de oogstkosten verlagen, is er ook een nadeel: voedsel kan niet meer tijdens de oogst worden gesorteerd.
 
-Niet alle gewassen rijpen gelijkmatig. Tomaten, bijvoorbeeld, kunnen nog groene vruchten aan de plant hebben terwijl de meerderheid klaar is voor de oogst. Hoewel het zonde is om deze vroeg te oogsten, is het voor de boer goedkoper en gemakkelijker om alles met machines te oogsten en later het onrijpe product weg te gooien.
+Niet alle gewassen rijpen gelijkmatig. Zo kunnen er bijvoorbeeld nog groene tomaten aan de plant hangen terwijl de meeste klaar zijn om te oogsten. Hoewel het zonde is om deze vroeg te oogsten, is het voor de boer goedkoper en eenvoudiger om alles met machines te oogsten en het onrijpe product later weg te gooien.
 
-✅ Kijk eens naar verschillende soorten fruit of groenten, of ze nu bij jou in de buurt groeien op boerderijen of in je tuin, of in winkels. Zijn ze allemaal even rijp, of zie je variatie?
+✅ Bekijk verschillende soorten fruit of groenten, op boerderijen of in tuinen bij jou in de buurt, of in winkels. Zijn ze allemaal even rijp, of zie je verschillen?
 
-De opkomst van geautomatiseerde oogst heeft het sorteren van producten van de oogst naar de fabriek verplaatst. Voedsel zou op lange transportbanden reizen met teams van mensen die het product inspecteren en alles verwijderen dat niet aan de vereiste kwaliteitsnormen voldeed. Oogsten werd goedkoper dankzij machines, maar er waren nog steeds kosten verbonden aan het handmatig sorteren van voedsel.
+Door de opkomst van geautomatiseerd oogsten werd het sorteren van producten verplaatst van het veld naar de fabriek. Voedsel werd over lange transportbanden vervoerd, waar teams mensen de producten controleerden en alles verwijderden dat niet aan de vereiste kwaliteitsnorm voldeed. Dankzij machines werd oogsten goedkoper, maar voedsel handmatig sorteren bleef geld kosten.
 
-![Als een rode tomaat wordt gedetecteerd, gaat deze ongestoord verder. Als een groene tomaat wordt gedetecteerd, wordt deze met een hefboom in een afvalbak gegooid](../../../../../translated_images/nl/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Als er een rode tomaat wordt gedetecteerd, gaat die ongestoord verder. Als er een groene tomaat wordt gedetecteerd, wordt die met een hefboom in een afvalbak gegooid](../../../../../translated_images/nl/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-De volgende evolutie was het gebruik van machines om te sorteren, ingebouwd in de oogstmachine of in de verwerkingsfabrieken. De eerste generatie van deze machines gebruikte optische sensoren om kleuren te detecteren, waarbij actuatoren groene tomaten in een afvalbak duwden met behulp van hefbomen of luchtstoten, terwijl rode tomaten verder gingen op een netwerk van transportbanden.
+De volgende ontwikkeling was het gebruik van machines om te sorteren, ingebouwd in de oogstmachine of in verwerkingsfabrieken. De eerste generatie van deze machines gebruikte optische sensoren om kleuren te detecteren. Die sensoren stuurden aandrijvingen aan om groene tomaten met hefbomen of luchtstoten in een afvalbak te duwen, zodat rode tomaten verder konden gaan over een netwerk van transportbanden.
 
-In deze video, terwijl tomaten van de ene transportband naar de andere vallen, worden groene tomaten gedetecteerd en met hefbomen in een bak gegooid.
+In deze video vallen tomaten van de ene transportband op de andere. Groene tomaten worden gedetecteerd en met hefbomen in een bak gegooid.
 
-✅ Welke omstandigheden zou je nodig hebben in een fabriek of op een veld zodat deze optische sensoren correct werken?
+✅ Welke omstandigheden zijn er in een fabriek of op een veld nodig om deze optische sensoren goed te laten werken?
 
-De nieuwste evoluties van deze sorteermachines maken gebruik van AI en ML, waarbij modellen worden getraind om goed product van slecht product te onderscheiden, niet alleen door duidelijke kleurverschillen zoals groene tomaten versus rode, maar door subtielere verschillen in uiterlijk die ziekte of kneuzingen kunnen aangeven.
+De nieuwste ontwikkelingen in deze sorteermachines maken gebruik van AI en ML. Ze gebruiken modellen die zijn getraind om goed product van slecht product te onderscheiden, niet alleen aan de hand van duidelijke kleurverschillen, zoals groene tegenover rode tomaten, maar ook op basis van subtielere uiterlijke verschillen die kunnen wijzen op ziekte of kneuzingen.
 
-## Beeldclassificatie via Machine Learning
+## Beeldclassificatie met machine learning
 
-Traditioneel programmeren is waar je gegevens neemt, een algoritme toepast op de gegevens, en een output krijgt. Bijvoorbeeld, in het laatste project nam je GPS-coördinaten en een geofence, paste een algoritme toe dat werd geleverd door Azure Maps, en kreeg een resultaat terug of het punt binnen of buiten de geofence lag. Je voert meer gegevens in, je krijgt meer output.
+Bij traditioneel programmeren pas je een algoritme toe op gegevens en krijg je een uitvoer. In het vorige project gebruikte je bijvoorbeeld GPS-coördinaten en een geofence, paste je een algoritme van Azure Maps toe en kreeg je als resultaat of het punt binnen of buiten de geofence lag. Je voert meer gegevens in en krijgt meer uitvoer.
 
-![Traditionele ontwikkeling neemt input en een algoritme en geeft output. Machine learning gebruikt input- en outputgegevens om een model te trainen, en dit model kan nieuwe inputgegevens gebruiken om nieuwe output te genereren](../../../../../translated_images/nl/traditional-vs-ml.5c20c169621fa539.webp)
+![Bij traditionele ontwikkeling worden invoer en een algoritme gebruikt om uitvoer te produceren. Bij machine learning worden invoer- en uitvoergegevens gebruikt om een model te trainen. Dit model kan vervolgens nieuwe invoergegevens gebruiken om nieuwe uitvoer te genereren](../../../../../translated_images/nl/traditional-vs-ml.5c20c169621fa539.webp)
 
-Machine learning draait dit om - je begint met gegevens en bekende outputs, en het machine learning-algoritme leert van de gegevens. Je kunt vervolgens dat getrainde algoritme, een *machine learning model* of *model* genoemd, nemen en nieuwe gegevens invoeren om nieuwe output te krijgen.
+Bij machine learning wordt dit omgedraaid: je begint met gegevens en bekende uitvoer, en het machinelearningalgoritme leert van de gegevens. Vervolgens kun je dat getrainde algoritme, dat een *machinelearningmodel* of *model*, wordt genoemd, nieuwe gegevens laten verwerken om nieuwe uitvoer te krijgen.
 
-> 🎓 Het proces waarbij een machine learning-algoritme leert van de gegevens wordt *training* genoemd. De inputs en bekende outputs worden *trainingsgegevens* genoemd.
+> 🎓 Het proces waarbij een machinelearningalgoritme van de gegevens leert, wordt *training*. genoemd. De invoer en de bekende uitvoer worden *trainingsgegevens*.
 
-Bijvoorbeeld, je zou een model miljoenen foto's van onrijpe bananen kunnen geven als input-trainingsgegevens, met de trainingsoutput ingesteld op `onrijp`, en miljoenen foto's van rijpe bananen als trainingsgegevens met de output ingesteld op `rijp`. Het ML-algoritme zal dan een model creëren op basis van deze gegevens. Je geeft dit model vervolgens een nieuwe foto van een banaan en het zal voorspellen of de nieuwe foto een rijpe of een onrijpe banaan is.
+genoemd. Je kunt bijvoorbeeld een model miljoenen afbeeldingen van onrijpe bananen als trainingsinvoer geven, waarbij de trainingsuitvoer is ingesteld op `unripe`, en miljoenen afbeeldingen van rijpe bananen als trainingsgegevens, waarbij de uitvoer is ingesteld op `ripe`. Het ML-algoritme maakt vervolgens op basis van deze gegevens een model. Daarna geef je dit model een nieuwe afbeelding van een banaan en voorspelt het of de banaan op de nieuwe afbeelding rijp of onrijp is.
 
-> 🎓 De resultaten van ML-modellen worden *voorspellingen* genoemd.
+> 🎓 De resultaten van ML-modellen worden *voorspellingen*
 
-![2 bananen, een rijpe met een voorspelling van 99,7% rijp, 0,3% onrijp, en een onrijpe met een voorspelling van 1,4% rijp, 98,6% onrijp](../../../../../translated_images/nl/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![2 bananen: één rijpe banaan met een voorspelling van 99,7% rijp en 0,3% onrijp, en één onrijpe banaan met een voorspelling van 1,4% rijp en 98,6% onrijp](../../../../../translated_images/nl/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML-modellen geven geen binair antwoord, maar geven waarschijnlijkheden. Bijvoorbeeld, een model kan een foto van een banaan krijgen en voorspellen `rijp` met 99,7% en `onrijp` met 0,3%. Je code zou dan de beste voorspelling kiezen en beslissen dat de banaan rijp is.
+ML-modellen geven geen binair antwoord, maar kansen. Zo kan een model bijvoorbeeld een afbeelding van een banaan krijgen en voorspellen dat deze `ripe` met een kans van 99,7% is en `unripe` met een kans van 0,3%. Je code kiest dan de beste voorspelling en bepaalt dat de banaan rijp is.
 
-Het ML-model dat wordt gebruikt om afbeeldingen zoals deze te detecteren wordt een *beeldclassifier* genoemd - het krijgt gelabelde afbeeldingen en classificeert nieuwe afbeeldingen op basis van deze labels.
+Het ML-model dat wordt gebruikt om afbeeldingen zoals deze te detecteren, wordt een *beeldclassificatiemodel* genoemd. Het krijgt gelabelde afbeeldingen en classificeert vervolgens nieuwe afbeeldingen op basis van die labels.
 
-> 💁 Dit is een vereenvoudiging, en er zijn veel andere manieren om modellen te trainen die niet altijd gelabelde outputs nodig hebben, zoals unsupervised learning. Als je meer wilt leren over ML, bekijk dan [ML voor beginners, een curriculum van 24 lessen over Machine Learning](https://aka.ms/ML-beginners).
+> 💁 Dit is een vereenvoudigde uitleg. Er zijn veel andere manieren om modellen te trainen waarvoor niet altijd gelabelde uitvoer nodig is, zoals leren zonder toezicht. Wil je meer leren over ML? Bekijk dan [ML voor beginners, een curriculum van 24 lessen over machine learning](https://aka.ms/ML-beginners).
 
-## Train een beeldclassifier
+## Een beeldclassificatiemodel trainen
 
-Om een beeldclassifier succesvol te trainen, heb je miljoenen afbeeldingen nodig. Het blijkt echter dat zodra je een beeldclassifier hebt getraind op miljoenen of miljarden verschillende afbeeldingen, je deze opnieuw kunt gebruiken en opnieuw kunt trainen met een kleine set afbeeldingen en geweldige resultaten kunt behalen, met behulp van een proces dat *transfer learning* wordt genoemd.
+Om een beeldclassificatiemodel goed te trainen, heb je miljoenen afbeeldingen nodig. Maar zodra je een beeldclassificatiemodel hebt dat is getraind met miljoenen of miljarden uiteenlopende afbeeldingen, kun je het opnieuw gebruiken en met een kleine verzameling afbeeldingen opnieuw trainen voor uitstekende resultaten. Dit proces heet *transfer learning*.
 
-> 🎓 Transfer learning is waar je de kennis van een bestaand ML-model overdraagt naar een nieuw model op basis van nieuwe gegevens.
+> 🎓 Bij transfer learning wordt kennis uit een bestaand ML-model overgedragen naar een nieuw model op basis van nieuwe gegevens.
 
-Zodra een beeldclassifier is getraind voor een breed scala aan afbeeldingen, zijn de interne mechanismen ervan goed in het herkennen van vormen, kleuren en patronen. Transfer learning stelt het model in staat om wat het al heeft geleerd in het herkennen van beeldonderdelen te gebruiken om nieuwe afbeeldingen te herkennen.
+Zodra een beeldclassificatiemodel is getraind met een grote verscheidenheid aan afbeeldingen, kan het uitstekend vormen, kleuren en patronen herkennen. Met transfer learning kan het model gebruiken wat het al heeft geleerd over het herkennen van afbeeldingsonderdelen, om nieuwe afbeeldingen te herkennen.
 
-![Zodra je vormen kunt herkennen, kunnen ze in verschillende configuraties worden geplaatst om een boot of een kat te maken](../../../../../translated_images/nl/shapes-to-images.1a309f0ea88dd66f.webp)
+![Als je vormen kunt herkennen, kun je ze in verschillende combinaties rangschikken om een boot of een kat te maken](../../../../../translated_images/nl/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Je kunt dit zien als een soort kinderboek over vormen, waarbij je, zodra je een halve cirkel, een rechthoek en een driehoek kunt herkennen, een zeilboot of een kat kunt herkennen, afhankelijk van de configuratie van deze vormen. De beeldclassifier kan de vormen herkennen, en transfer learning leert het wat de combinatie maakt - een boot, een kat, of een rijpe banaan.
+Je kunt dit vergelijken met vormboeken voor kinderen: zodra je een halve cirkel, een rechthoek en een driehoek herkent, kun je afhankelijk van de combinatie van deze vormen een zeilboot of een kat herkennen. Het beeldclassificatiemodel kan de vormen herkennen, en met transfer learning leert het welke combinatie een boot, een kat of een rijpe banaan vormt.
 
-Er zijn een breed scala aan tools die je hierbij kunnen helpen, waaronder cloudgebaseerde diensten die je kunnen helpen je model te trainen en het vervolgens te gebruiken via web-API's.
+Er zijn allerlei hulpmiddelen waarmee je dit kunt doen, waaronder cloudservices waarmee je je model kunt trainen en het vervolgens via web-API's kunt gebruiken.
 
-> 💁 Het trainen van deze modellen vereist veel rekenkracht, meestal via Graphics Processing Units, of GPU's. Dezelfde gespecialiseerde hardware die games op je Xbox er geweldig uit laat zien, kan ook worden gebruikt om machine learning-modellen te trainen. Door gebruik te maken van de cloud kun je tijd huren op krachtige computers met GPU's om deze modellen te trainen, waardoor je toegang krijgt tot de rekenkracht die je nodig hebt, alleen voor de tijd die je nodig hebt.
+> 💁 Het trainen van deze modellen vergt veel rekenkracht, meestal van grafische verwerkingseenheden (GPU's). Dezelfde gespecialiseerde hardware waarmee games op je Xbox er fantastisch uitzien, kan ook worden gebruikt om machinelearningmodellen te trainen. Dankzij de cloud kun je tijd huren op krachtige computers met GPU's om deze modellen te trainen. Zo krijg je toegang tot de rekenkracht die je nodig hebt, precies zolang je die nodig hebt.
 
 ## Custom Vision
 
-Custom Vision is een cloudgebaseerde tool voor het trainen van beeldclassifiers. Het stelt je in staat om een classifier te trainen met slechts een klein aantal afbeeldingen. Je kunt afbeeldingen uploaden via een webportaal, web-API of een SDK, waarbij je elke afbeelding een *tag* geeft die de classificatie van die afbeelding aangeeft. Vervolgens train je het model en test je het om te zien hoe goed het presteert. Zodra je tevreden bent met het model, kun je versies ervan publiceren die toegankelijk zijn via een web-API of een SDK.
+Custom Vision is een cloudhulpmiddel voor het trainen van beeldclassificatiemodellen. Je kunt er een classificatiemodel mee trainen met slechts een klein aantal afbeeldingen. Je kunt afbeeldingen uploaden via een webportal, web-API of SDK en elke afbeelding een *tag* geven met de classificatie van die afbeelding. Vervolgens train je het model en test je hoe goed het presteert. Ben je tevreden met het model, dan kun je versies ervan publiceren die via een web-API of SDK toegankelijk zijn.
 
 ![Het Azure Custom Vision-logo](../../../../../translated_images/nl/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Je kunt een Custom Vision-model trainen met slechts 5 afbeeldingen per classificatie, maar meer is beter. Je kunt betere resultaten behalen met minstens 30 afbeeldingen.
+> 💁 Je kunt een Custom Vision-model trainen met slechts 5 afbeeldingen per classificatie, maar meer is beter. Met minstens 30 afbeeldingen krijg je betere resultaten.
 
-Custom Vision maakt deel uit van een reeks AI-tools van Microsoft genaamd Cognitive Services. Dit zijn AI-tools die kunnen worden gebruikt zonder enige training, of met een kleine hoeveelheid training. Ze omvatten spraakherkenning en vertaling, taalbegrip en beeldanalyse. Deze zijn beschikbaar met een gratis niveau als diensten in Azure.
+Custom Vision maakt deel uit van een reeks AI-hulpmiddelen van Microsoft die Cognitive Services heet. Dit zijn AI-hulpmiddelen die je zonder training of met een kleine hoeveelheid training kunt gebruiken. Ze omvatten spraakherkenning en -vertaling, taalbegrip en beeldanalyse. Deze services zijn in Azure beschikbaar met een gratis niveau.
 
-> 💁 Het gratis niveau is meer dan genoeg om een model te maken, te trainen en het vervolgens te gebruiken voor ontwikkelingswerk. Je kunt meer lezen over de limieten van het gratis niveau op de [Custom Vision Limieten en quota-pagina op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Het gratis niveau is ruim voldoende om een model te maken en te trainen en het vervolgens voor ontwikkelwerk te gebruiken. Je kunt de limieten van het gratis niveau nalezen op de pagina [Limieten en quota van Custom Vision in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Taak - maak een cognitive services-resource
+### Opdracht - een Cognitive Services-resource maken
 
-Om Custom Vision te gebruiken, moet je eerst twee cognitive services-resources in Azure maken met behulp van de Azure CLI, één voor Custom Vision-training en één voor Custom Vision-voorspelling.
+Om Custom Vision te gebruiken, moet je eerst met Azure CLI twee Cognitive Services-resources in Azure maken: één voor het trainen met Custom Vision en één voor de voorspellingen met Custom Vision.
 
-1. Maak een Resource Group voor dit project genaamd `fruit-quality-detector`.
+1. Maak voor dit project een resourcegroep met de naam `fruit-quality-detector`
 
-1. Gebruik de volgende opdracht om een gratis Custom Vision-trainingresource te maken:
+1. Gebruik de volgende opdracht om een gratis Custom Vision-trainingsresource te maken:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,11 +115,11 @@ Om Custom Vision te gebruiken, moet je eerst twee cognitive services-resources i
                                         --location <location>
     ```
 
-    Vervang `<location>` door de locatie die je hebt gebruikt bij het maken van de Resource Group.
+    Vervang `<location>` door de locatie die je hebt gebruikt bij het maken van de resourcegroep.
 
-    Dit zal een Custom Vision-trainingresource maken in je Resource Group. Het zal `fruit-quality-detector-training` worden genoemd en de `F0` sku gebruiken, wat het gratis niveau is. De optie `--yes` betekent dat je akkoord gaat met de voorwaarden van de cognitive services.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Gebruik `S0` sku als je al een gratis account hebt dat een van de Cognitive Services gebruikt.
+> 💁 Gebruik `S0` sku als je al een gratis account voor een van de Cognitive Services hebt.
 
 1. Gebruik de volgende opdracht om een gratis Custom Vision-voorspellingsresource te maken:
 
@@ -132,104 +132,108 @@ Om Custom Vision te gebruiken, moet je eerst twee cognitive services-resources i
                                         --location <location>
     ```
 
-    Vervang `<location>` door de locatie die je hebt gebruikt bij het maken van de Resource Group.
+    Vervang `<location>` door de locatie die je hebt gebruikt bij het maken van de resourcegroep.
 
-    Dit zal een Custom Vision-voorspellingsresource maken in je Resource Group. Het zal `fruit-quality-detector-prediction` worden genoemd en de `F0` sku gebruiken, wat het gratis niveau is. De optie `--yes` betekent dat je akkoord gaat met de voorwaarden van de cognitive services.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Taak - maak een beeldclassifierproject
+### Opdracht - een beeldclassificatieproject maken
 
-1. Start het Custom Vision-portaal op [CustomVision.ai](https://customvision.ai) en log in met het Microsoft-account dat je hebt gebruikt voor je Azure-account.
+1. Open de Custom Vision-portal op [CustomVision.ai](https://customvision.ai)en meld je aan met het Microsoft-account dat je voor je Azure-account hebt gebruikt.
 
-1. Volg de [sectie Een nieuw project maken van de build een classifier quickstart op de Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) om een nieuw Custom Vision-project te maken. De gebruikersinterface kan veranderen en deze documentatie is altijd de meest actuele referentie.
+1. Volg de sectie [Een nieuw project maken in de snelstartgids voor het bouwen van een classificatiemodel in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) om een nieuw Custom Vision-project te maken. De gebruikersinterface kan veranderen; deze documentatie is altijd de meest actuele bron.
 
     Noem je project `fruit-quality-detector`.
 
-    Wanneer je je project maakt, zorg ervoor dat je de `fruit-quality-detector-training`-resource gebruikt die je eerder hebt gemaakt. Gebruik een *Classification*-projecttype, een *Multiclass*-classificatietype en het *Food*-domein.
+    Zorg er bij het maken van je project voor dat je de `fruit-quality-detector-training` resource gebruikt die je eerder hebt gemaakt. Kies een *Classificatie* als projecttype, *Multiklasse* als classificatietype en het domein *Voedsel* .
 
-    ![De instellingen voor het Custom Vision-project met de naam ingesteld op fruit-quality-detector, geen beschrijving, de resource ingesteld op fruit-quality-detector-training, het projecttype ingesteld op classification, het classificatietype ingesteld op multiclass en het domein ingesteld op food](../../../../../translated_images/nl/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![De instellingen voor het Custom Vision-project: de naam is ingesteld op fruit-quality-detector, er is geen beschrijving, de resource is ingesteld op fruit-quality-detector-training, het projecttype is ingesteld op classificatie, het classificatietype is ingesteld op multi-class en het domein is ingesteld op food](../../../../../translated_images/nl/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Neem de tijd om de Custom Vision-gebruikersinterface voor je beeldclassifier te verkennen.
+✅ Neem de tijd om de Custom Vision-gebruikersinterface voor je beeldclassificatiemodel te verkennen.
 
-### Taak - train je beeldclassifierproject
+### Opdracht - je beeldclassificatieproject trainen
 
-Om een beeldclassifier te trainen, heb je meerdere foto's van fruit nodig, zowel van goede als slechte kwaliteit, om te taggen als goed en slecht, zoals een rijpe en een overrijpe banaan.
-💁 Deze classificators kunnen afbeeldingen van alles classificeren, dus als je geen fruit van verschillende kwaliteit bij de hand hebt, kun je twee verschillende soorten fruit gebruiken, of katten en honden!
-Ideaal gezien zou elke foto alleen het fruit moeten tonen, met ofwel een consistente achtergrond, of een grote variatie aan achtergronden. Zorg ervoor dat er niets in de achtergrond is dat specifiek is voor rijp versus onrijp fruit.
+Om een beeldclassificatiemodel te trainen, heb je meerdere afbeeldingen van fruit van zowel goede als slechte kwaliteit nodig. Geef ze de tags goed en slecht, zoals een rijpe en een overrijpe banaan.
 
-> 💁 Het is belangrijk om geen specifieke achtergronden of specifieke items te hebben die niet gerelateerd zijn aan het te classificeren object voor elke tag. Anders kan de classifier alleen op basis van de achtergrond classificeren. Er was een classifier voor huidkanker die werd getraind op moedervlekken, zowel normale als kankerverwekkende. De kankerverwekkende moedervlekken hadden allemaal linialen erbij om de grootte te meten. Het bleek dat de classifier bijna 100% accuraat was in het identificeren van linialen op foto's, niet kankerverwekkende moedervlekken.
+> 💁 Deze classificatiemodellen kunnen afbeeldingen van alles classificeren. Als je geen fruit van verschillende kwaliteit bij de hand hebt, kun je twee verschillende soorten fruit gebruiken, of katten en honden!
 
-Beeldclassificators werken op een zeer lage resolutie. Bijvoorbeeld, Custom Vision kan trainings- en voorspellingsafbeeldingen tot 10240x10240 verwerken, maar traint en draait het model op afbeeldingen van 227x227. Grotere afbeeldingen worden verkleind naar dit formaat, dus zorg ervoor dat het object dat je classificeert een groot deel van de afbeelding inneemt. Anders kan het te klein zijn in de verkleinde afbeelding die door de classifier wordt gebruikt.
+Idealiter staat alleen het fruit op elke afbeelding, met een egale achtergrond of met een grote verscheidenheid aan achtergronden. Zorg ervoor dat er niets op de achtergrond staat dat specifiek is voor rijp of onrijp fruit.
 
-1. Verzamel foto's voor je classifier. Je hebt minstens 5 foto's per label nodig om de classifier te trainen, maar hoe meer hoe beter. Je hebt ook een paar extra afbeeldingen nodig om de classifier te testen. Deze afbeeldingen moeten allemaal verschillende afbeeldingen van hetzelfde object zijn. Bijvoorbeeld:
+> 💁 Het is belangrijk om geen specifieke achtergronden of specifieke voorwerpen te gebruiken die niets te maken hebben met wat bij elke tag wordt geclassificeerd. Anders classificeert het model mogelijk alleen op basis van de achtergrond. Zo werd een classificatiemodel voor huidkanker getraind met zowel normale als kwaadaardige moedervlekken. Bij de kwaadaardige moedervlekken stond steeds een liniaal om de grootte te meten. Het bleek dat het model afbeeldingen bijna 100% nauwkeurig op linialen herkende, niet op kwaadaardige moedervlekken.
 
-    * Gebruik 2 rijpe bananen en maak enkele foto's van elk vanuit verschillende hoeken. Maak minstens 7 foto's (5 om te trainen, 2 om te testen), maar idealiter meer.
+Afbeeldingsclassificatoren werken met een zeer lage resolutie. Custom Vision kan bijvoorbeeld trainings- en voorspellingsafbeeldingen verwerken tot 10240x10240, maar traint en voert het model uit met afbeeldingen van 227x227. Grotere afbeeldingen worden naar dit formaat verkleind. Zorg er daarom voor dat het object dat je classificeert een groot deel van de afbeelding beslaat; anders is het mogelijk te klein in de kleinere afbeelding die de classificator gebruikt.
+
+1. Verzamel afbeeldingen voor je classificator. Je hebt ten minste 5 afbeeldingen per label nodig om de classificator te trainen, maar hoe meer, hoe beter. Je hebt ook een paar extra afbeeldingen nodig om de classificator te testen. Dit moeten allemaal verschillende afbeeldingen van hetzelfde object zijn. Bijvoorbeeld:
+
+    * Maak met 2 rijpe bananen vanuit verschillende hoeken foto's van elke banaan, en maak ten minste 7 foto's (5 om mee te trainen, 2 om mee te testen), maar liefst meer.
 
         ![Foto's van 2 verschillende bananen](../../../../../translated_images/nl/banana-training-images.530eb203346d73bc.webp)
 
-    * Herhaal hetzelfde proces met 2 onrijpe bananen.
+    * Herhaal hetzelfde proces met 2 onrijpe bananen
 
-    Je zou minstens 10 trainingsafbeeldingen moeten hebben, met minstens 5 rijpe en 5 onrijpe, en 4 testafbeeldingen, 2 rijpe en 2 onrijpe. Je afbeeldingen moeten png of jpeg zijn, kleiner dan 6MB. Als je ze bijvoorbeeld met een iPhone maakt, kunnen ze high-resolution HEIC-afbeeldingen zijn, die moeten worden geconverteerd en mogelijk verkleind. Hoe meer afbeeldingen hoe beter, en je zou een vergelijkbaar aantal rijpe en onrijpe moeten hebben.
+    Je moet ten minste 10 trainingsafbeeldingen hebben, waarvan minstens 5 rijp en 5 onrijp, en 4 testafbeeldingen: 2 rijpe en 2 onrijpe. Je afbeeldingen moeten png- of jpeg-bestanden zijn en kleiner dan 6 MB. Als je ze bijvoorbeeld met een iPhone maakt, kunnen het HEIC-afbeeldingen met een hoge resolutie zijn. Die moeten dan worden geconverteerd en mogelijk verkleind. Hoe meer afbeeldingen, hoe beter. Je moet ongeveer evenveel rijpe als onrijpe afbeeldingen hebben.
 
-    Als je geen rijp en onrijp fruit hebt, kun je verschillende soorten fruit gebruiken, of elk ander paar objecten dat je beschikbaar hebt. Je kunt ook enkele voorbeeldafbeeldingen vinden in de [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) map van rijpe en onrijpe bananen die je kunt gebruiken.
+    Als je geen rijp en onrijp fruit hebt, kun je verschillende soorten fruit of twee willekeurige voorwerpen gebruiken. Je vindt ook voorbeeldafbeeldingen in de [afbeeldingen](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) map met rijpe en onrijpe bananen die je kunt gebruiken.
 
-1. Volg de [upload en tag afbeeldingen sectie van de build a classifier quickstart op de Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) om je trainingsafbeeldingen te uploaden. Tag het rijpe fruit als `ripe`, en het onrijpe fruit als `unripe`.
+1. Volg de [sectie 'Afbeeldingen uploaden en labelen' van de snelstartgids voor het bouwen van een classificator in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) om je trainingsafbeeldingen te uploaden. Label het rijpe fruit als `ripe`, en het onrijpe fruit als `unripe`.
 
-    ![De uploadvensters die het uploaden van rijpe en onrijpe bananenfoto's tonen](../../../../../translated_images/nl/image-upload-bananas.0751639f3815e0ec.webp)
+    ![De uploadvensters waarin foto's van rijpe en onrijpe bananen worden geüpload](../../../../../translated_images/nl/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Volg de [train de classifier sectie van de build a classifier quickstart op de Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) om de beeldclassifier te trainen op je geüploade afbeeldingen.
+1. Volg de [sectie 'De classificator trainen' van de snelstartgids voor het bouwen van een classificator in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) om de afbeeldingsclassificator te trainen met de afbeeldingen die je hebt geüpload.
 
-    Je krijgt een keuze voor het type training. Selecteer **Quick Training**.
+    Je krijgt de keuze uit verschillende trainingstypen. Selecteer **Quick Training**.
 
-De classifier zal vervolgens trainen. Het duurt een paar minuten voordat de training is voltooid.
+De classificator wordt vervolgens getraind. Het duurt enkele minuten voordat de training is voltooid.
 
-> 🍌 Als je besluit je fruit op te eten terwijl de classifier aan het trainen is, zorg er dan voor dat je eerst genoeg afbeeldingen hebt om mee te testen!
+> 🍌 Als je besluit je fruit op te eten terwijl de classificator wordt getraind, zorg er dan eerst voor dat je genoeg afbeeldingen hebt om mee te testen!
 
-## Test je beeldclassifier
+## Je afbeeldingsclassificator testen
 
-Zodra je classifier is getraind, kun je hem testen door een nieuwe afbeelding te geven om te classificeren.
+Nadat je classificator is getraind, kun je deze testen door een nieuwe afbeelding aan te bieden om te classificeren.
 
-### Taak - test je beeldclassifier
+### Opdracht - test je afbeeldingsclassificator
 
-1. Volg de [test je model documentatie op de Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) om je beeldclassifier te testen. Gebruik de testafbeeldingen die je eerder hebt gemaakt, niet de afbeeldingen die je hebt gebruikt voor training.
+1. Volg de [documentatie 'Je model testen' in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) om je afbeeldingsclassificator te testen. Gebruik de testafbeeldingen die je eerder hebt gemaakt, niet de afbeeldingen die je voor de training hebt gebruikt.
 
-    ![Een onrijpe banaan voorspeld als onrijp met een waarschijnlijkheid van 98,9%, rijp met een waarschijnlijkheid van 1,1%](../../../../../translated_images/nl/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Een onrijpe banaan die als onrijp is voorspeld met een waarschijnlijkheid van 98,9% en als rijp met een waarschijnlijkheid van 1,1%](../../../../../translated_images/nl/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Probeer alle testafbeeldingen die je beschikbaar hebt en observeer de waarschijnlijkheden.
+1. Probeer alle testafbeeldingen waartoe je toegang hebt en bekijk de waarschijnlijkheden.
 
-## Hertrain je beeldclassifier
+## Je afbeeldingsclassificator opnieuw trainen
 
-Wanneer je je classifier test, kan het zijn dat deze niet de resultaten geeft die je verwacht. Beeldclassificators gebruiken machine learning om voorspellingen te doen over wat er in een afbeelding zit, gebaseerd op waarschijnlijkheden dat bepaalde kenmerken van een afbeelding betekenen dat het overeenkomt met een bepaald label. Het begrijpt niet wat er in de afbeelding zit - het weet niet wat een banaan is of begrijpt wat een banaan een banaan maakt in plaats van een boot. Je kunt je classifier verbeteren door hem opnieuw te trainen met afbeeldingen die hij verkeerd classificeert.
+Wanneer je je classificator test, geeft deze mogelijk niet de resultaten die je verwacht. Afbeeldingsclassificatoren gebruiken machine learning om voorspellingen te doen over wat er op een afbeelding staat, op basis van de waarschijnlijkheid dat bepaalde kenmerken van een afbeelding overeenkomen met een bepaald label. De classificator begrijpt niet wat er op de afbeelding staat: hij weet niet wat een banaan is en begrijpt niet waardoor een banaan een banaan is en geen boot. Je kunt je classificator verbeteren door deze opnieuw te trainen met afbeeldingen die hij verkeerd classificeert.
 
-Elke keer dat je een voorspelling doet met de quick test optie, worden de afbeelding en resultaten opgeslagen. Je kunt deze afbeeldingen gebruiken om je model opnieuw te trainen.
+Elke keer dat je een voorspelling doet met de optie voor snelle tests, worden de afbeelding en de resultaten opgeslagen. Je kunt deze afbeeldingen gebruiken om je model opnieuw te trainen.
 
-### Taak - hertrain je beeldclassifier
+### Opdracht - train je afbeeldingsclassificator opnieuw
 
-1. Volg de [gebruik de voorspelde afbeelding voor training documentatie op de Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) om je model opnieuw te trainen, met de juiste tag voor elke afbeelding.
+1. Volg de [documentatie 'De voorspelde afbeelding gebruiken voor training' in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) om je model opnieuw te trainen, met het juiste label voor elke afbeelding.
 
-1. Zodra je model opnieuw is getraind, test op nieuwe afbeeldingen.
+1. Test je model met nieuwe afbeeldingen nadat het opnieuw is getraind.
 
 ---
 
 ## 🚀 Uitdaging
 
-Wat denk je dat er zou gebeuren als je een foto van een aardbei gebruikt met een model dat is getraind op bananen, of een foto van een opblaasbare banaan, of een persoon in een bananenpak, of zelfs een geel cartoonfiguur zoals iemand van de Simpsons?
+Wat denk je dat er zou gebeuren als je een afbeelding van een aardbei gebruikt met een model dat is getraind met bananen, of een afbeelding van een opblaasbare banaan, iemand in een bananenpak of zelfs een geel tekenfilmfiguur, zoals iemand uit The Simpsons?
 
-Probeer het uit en kijk wat de voorspellingen zijn. Je kunt afbeeldingen vinden om mee te proberen via [Bing Image search](https://www.bing.com/images/trending).
+Probeer het uit en bekijk de voorspellingen. Je kunt afbeeldingen vinden om uit te proberen met [Bing Afbeeldingen zoeken](https://www.bing.com/images/trending).
 
 ## Quiz na de les
 
 [Quiz na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Review & Zelfstudie
+## Terugblik en zelfstudie
 
-* Toen je je classifier trainde, zag je waarden voor *Precision*, *Recall*, en *AP* die het model beoordelen dat werd gemaakt. Lees meer over wat deze waarden betekenen via [de classifier evalueren sectie van de build a classifier quickstart op de Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
-* Lees meer over hoe je je classifier kunt verbeteren via [hoe je je Custom Vision model kunt verbeteren op de Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
+* Toen je je classificator trainde, zag je waarden voor *Precisie*, *Recall*, en *AP* die de kwaliteit van het gemaakte model aangeven. Lees meer over deze waarden in [de sectie 'De classificator evalueren' van de snelstartgids voor het bouwen van een classificator in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Lees in de [documentatie 'Je Custom Vision-model verbeteren' van Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Opdracht
 
-[Train je classifier voor meerdere soorten fruit en groenten](assignment.md)
+[Train je classificator voor meerdere soorten fruit en groenten](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

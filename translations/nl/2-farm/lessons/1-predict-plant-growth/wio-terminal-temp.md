@@ -1,70 +1,70 @@
-# Meet temperatuur - Wio Terminal
+# Temperatuur meten - Wio Terminal
 
-In dit deel van de les voeg je een temperatuursensor toe aan je Wio Terminal en lees je temperatuurwaarden ervan af.
+In dit deel van de les voeg je een temperatuursensor toe aan je Wio Terminal en lees je temperatuurwaarden uit.
 
 ## Hardware
 
 De Wio Terminal heeft een temperatuursensor nodig.
 
-De sensor die je gaat gebruiken is een [DHT11 luchtvochtigheid- en temperatuursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), die twee sensoren in één pakket combineert. Deze sensor is vrij populair en er zijn verschillende commercieel beschikbare sensoren die temperatuur, luchtvochtigheid en soms luchtdruk combineren. Het temperatuurcomponent van de sensor is een negatieve temperatuurcoëfficiënt (NTC) thermistor, een thermistor waarbij de weerstand afneemt naarmate de temperatuur stijgt.
+De sensor die je gaat gebruiken is een [DHT11-luchtvochtigheids- en temperatuursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), waarin 2 sensoren zijn gecombineerd in één behuizing. Dit type is vrij populair; er zijn diverse commercieel verkrijgbare sensoren die temperatuur, luchtvochtigheid en soms luchtdruk meten. Het onderdeel dat de temperatuur meet, is een negatieve-temperatuurcoëfficiënt- (NTC-) thermistor: een thermistor waarvan de weerstand afneemt naarmate de temperatuur stijgt.
 
-Dit is een digitale sensor en heeft een ingebouwde ADC om een digitaal signaal te creëren dat de temperatuur- en luchtvochtigheidsgegevens bevat die door de microcontroller kunnen worden gelezen.
+Dit is een digitale sensor en heeft dus een ingebouwde ADC die een digitaal signaal met temperatuur- en luchtvochtigheidsgegevens genereert, dat de microcontroller kan uitlezen.
 
-### Verbind de temperatuursensor
+### De temperatuursensor aansluiten
 
-De Grove temperatuursensor kan worden aangesloten op de digitale poort van de Wio Terminal.
+De Grove-temperatuursensor kan worden aangesloten op de digitale poort van de Wio Terminal.
 
-#### Taak - verbind de temperatuursensor
+#### Opdracht - sluit de temperatuursensor aan
 
-Verbind de temperatuursensor.
+Sluit de temperatuursensor aan.
 
-![Een Grove temperatuursensor](../../../../../translated_images/nl/grove-dht11.07f8eafceee17004.webp)
+![Een Grove-temperatuursensor](../../../../../translated_images/nl/grove-dht11.07f8eafceee17004.webp)
 
-1. Steek één uiteinde van een Grove-kabel in de aansluiting op de luchtvochtigheid- en temperatuursensor. De kabel past maar op één manier.
+1. Steek het ene uiteinde van een Grove-kabel in de aansluiting op de luchtvochtigheids- en temperatuursensor. De stekker past er maar op één manier in.
 
-1. Terwijl de Wio Terminal niet is aangesloten op je computer of een andere stroombron, verbind je het andere uiteinde van de Grove-kabel met de rechter Grove-aansluiting op de Wio Terminal, zoals je naar het scherm kijkt. Dit is de aansluiting die het verst van de aan/uit-knop verwijderd is.
+1. Zorg dat de Wio Terminal niet op je computer of een andere voeding is aangesloten. Sluit vervolgens het andere uiteinde van de Grove-kabel aan op de Grove-aansluiting aan de rechterkant van de Wio Terminal, gezien vanaf het scherm. Dit is de aansluiting die het verst van de aan-uitknop af zit.
 
-![De Grove temperatuursensor aangesloten op de rechteraansluiting](../../../../../translated_images/nl/wio-temperature-sensor.2934928f38c7f79a.webp)
+![De Grove-temperatuursensor aangesloten op de rechteraansluiting](../../../../../translated_images/nl/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Programmeer de temperatuursensor
+## De temperatuursensor programmeren
 
-De Wio Terminal kan nu worden geprogrammeerd om de aangesloten temperatuursensor te gebruiken.
+Je kunt de Wio Terminal nu programmeren om de aangesloten temperatuursensor te gebruiken.
 
-### Taak - programmeer de temperatuursensor
+### Opdracht: programmeer de temperatuursensor
 
-Programmeur het apparaat.
+Programmeer het apparaat.
 
-1. Maak een gloednieuw Wio Terminal-project met PlatformIO. Noem dit project `temperature-sensor`. Voeg code toe in de `setup`-functie om de seriële poort te configureren.
+1. Maak met PlatformIO een volledig nieuw Wio Terminal-project. Noem dit project `temperature-sensor`. Voeg code toe aan de `setup` functie om de seriële poort te configureren.
 
-    > ⚠️ Je kunt [de instructies voor het maken van een PlatformIO-project in project 1, les 1 indien nodig](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project) raadplegen.
+    > ⚠️ Raadpleeg zo nodig [de instructies voor het maken van een PlatformIO-project in project 1, les 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Voeg een bibliotheekafhankelijkheid toe voor de Seeed Grove luchtvochtigheid- en temperatuursensorbibliotheek aan het `platformio.ini`-bestand van het project:
+1. Voeg een bibliotheekafhankelijkheid toe voor de Seeed Grove Humidity and Temperature-sensorbibliotheek aan het `platformio.ini` bestand:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Je kunt [de instructies voor het toevoegen van bibliotheken aan een PlatformIO-project in project 1, les 4 indien nodig](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries) raadplegen.
+    > ⚠️ Raadpleeg zo nodig [de instructies voor het toevoegen van bibliotheken aan een PlatformIO-project in project 1, les 4](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Voeg de volgende `#include`-directives toe aan de bovenkant van het bestand, onder de bestaande `#include <Arduino.h>`:
+1. Voeg de volgende `#include` directieven bovenaan het bestand toe, onder de bestaande `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Hiermee worden bestanden geïmporteerd die nodig zijn om met de sensor te communiceren. Het `DHT.h`-headerbestand bevat de code voor de sensor zelf, en het toevoegen van de `SPI.h`-header zorgt ervoor dat de code die nodig is om met de sensor te communiceren wordt gekoppeld wanneer de app wordt gecompileerd.
+    Hiermee worden bestanden geïmporteerd die nodig zijn om met de sensor te communiceren. Het `DHT.h` headerbestand bevat de code voor de sensor zelf, en door het `SPI.h` headerbestand toe te voegen, wordt de code die nodig is om met de sensor te communiceren gekoppeld wanneer de app wordt gecompileerd.
 
-1. Verklaar de DHT-sensor vóór de `setup`-functie:
+1. Declareer vóór de`setup` functie de DHT-sensor:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Hiermee wordt een instantie van de `DHT`-klasse gedeclareerd die de **D**igitale **H**umidity en **T**emperature sensor beheert. Deze is verbonden met poort `D0`, de rechter Grove-aansluiting op de Wio Terminal. De tweede parameter geeft aan dat de sensor die wordt gebruikt de *DHT11* sensor is - de bibliotheek die je gebruikt ondersteunt andere varianten van deze sensor.
+    Hiermee wordt een instantie gedeclareerd van de `DHT` klasse die de **D**igital **H**umidity- en **T**emperature-sensor beheert. Deze is aangesloten op poort `D0`, de Grove-aansluiting aan de rechterkant van de Wio Terminal. De tweede parameter geeft aan welke sensor de code gebruikt: de *DHT11-* sensor. De bibliotheek die je gebruikt, ondersteunt ook andere varianten van deze sensor.
 
-1. Voeg in de `setup`-functie code toe om de seriële verbinding in te stellen:
+1. Voeg in de `setup` functie code toe om de seriële verbinding in te stellen:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Programmeur het apparaat.
     }
     ```
 
-1. Voeg aan het einde van de `setup`-functie, na de laatste `delay`, een oproep toe om de DHT-sensor te starten:
+1. Voeg aan het einde van de `setup` functie, na de laatste `delay`, een aanroep toe om de DHT-sensor te starten:
 
     ```cpp
     dht.begin();
     ```
 
-1. Voeg in de `loop`-functie code toe om de sensor aan te roepen en de temperatuur naar de seriële poort te printen:
+1. Voeg in de `loop` functie code toe om de sensor uit te lezen en de temperatuur naar de seriële poort af te drukken:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Programmeur het apparaat.
     }
     ```
 
-    Deze code declareert een lege array van 2 floats en geeft deze door aan de oproep `readTempAndHumidity` op de `DHT`-instantie. Deze oproep vult de array met 2 waarden - de luchtvochtigheid komt in het 0e item van de array (onthoud dat arrays in C++ 0-gebaseerd zijn, dus het 0e item is het 'eerste' item in de array), en de temperatuur komt in het 1e item.
+    Deze code declareert een lege array met 2 floats en geeft deze mee aan de aanroep van `readTempAndHumidity` op de `DHT` instantie. Deze aanroep vult de array met 2 waarden: de luchtvochtigheid komt in het element op index 0 van de array (bedenk dat arrays in C++ een index vanaf 0 gebruiken, dus het element op index 0 is het 'eerste' element van de array), en de temperatuur komt in het element op index 1.
 
-    De temperatuur wordt gelezen uit het 1e item van de array en naar de seriële poort geprint.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 De temperatuur wordt gelezen in Celsius. Voor Amerikanen: om dit om te zetten naar Fahrenheit, deel je de Celsius-waarde door 5, vermenigvuldig je met 9 en tel je er 32 bij op. Bijvoorbeeld, een temperatuurmeting van 20°C wordt ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Bouw en upload de code naar de Wio Terminal.
+1. Bouw de code en upload deze naar de Wio Terminal.
 
-    > ⚠️ Je kunt [de instructies voor het maken van een PlatformIO-project in project 1, les 1 indien nodig](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app) raadplegen.
+    > ⚠️ Raadpleeg zo nodig [de instructies voor het maken van een PlatformIO-project in project 1, les 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Zodra de code is geüpload, kun je de temperatuur monitoren met de seriële monitor:
+1. Na het uploaden kun je de temperatuur bekijken met de seriële monitor:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Programmeur het apparaat.
     Temperature: 24.00°C
     ```
 
-> 💁 Je kunt deze code vinden in de [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) map.
+> 💁 Je vindt deze code in de map [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Je programma voor de temperatuursensor is een succes!
+😀 Het programma voor je temperatuursensor werkt!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

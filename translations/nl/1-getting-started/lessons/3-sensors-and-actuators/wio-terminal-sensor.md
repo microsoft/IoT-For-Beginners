@@ -1,38 +1,38 @@
 # Een sensor toevoegen - Wio Terminal
 
-In dit deel van de les ga je de lichtsensor op je Wio Terminal gebruiken.
+In dit deel van de les gebruik je de lichtsensor op je Wio Terminal.
 
 ## Hardware
 
-De sensor voor deze les is een **lichtsensor** die een [fotodiode](https://wikipedia.org/wiki/Photodiode) gebruikt om licht om te zetten in een elektrisch signaal. Dit is een analoge sensor die een geheel getal van 0 tot 1.023 doorgeeft, wat een relatieve hoeveelheid licht aangeeft. Dit wordt niet omgerekend naar een standaard meeteenheid zoals [lux](https://wikipedia.org/wiki/Lux).
+De sensor voor deze les is een **lichtsensor** die een [fotodiode](https://wikipedia.org/wiki/Photodiode) gebruikt om licht om te zetten in een elektrisch signaal. Dit is een analoge sensor die een gehele waarde van 0 tot 1.023 verstuurt, die een relatieve hoeveelheid licht aangeeft en niet overeenkomt met een standaardmaateenheid zoals [lux](https://wikipedia.org/wiki/Lux).
 
 De lichtsensor is ingebouwd in de Wio Terminal en is zichtbaar door het doorzichtige plastic venster aan de achterkant.
 
 ![De lichtsensor aan de achterkant van de Wio Terminal](../../../../../translated_images/nl/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## Programmeer de lichtsensor
+## De lichtsensor programmeren
 
 Het apparaat kan nu worden geprogrammeerd om de ingebouwde lichtsensor te gebruiken.
 
 ### Taak
 
-Programmeur het apparaat.
+Programmeer het apparaat.
 
-1. Open het nightlight-project in VS Code dat je in het vorige deel van deze opdracht hebt gemaakt.
+1. Open in VS Code het nachtlampjesproject dat je in het vorige deel van deze opdracht hebt gemaakt
 
-1. Voeg de volgende regel toe aan het einde van de `setup`-functie:
+1. Voeg de volgende regel toe aan het einde van de `setup` functie:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Deze regel configureert de pinnen die worden gebruikt om te communiceren met de sensorhardware.
+    Deze regel configureert de pinnen die worden gebruikt om met de sensorhardware te communiceren.
 
-    De `WIO_LIGHT`-pin is het nummer van de GPIO-pin die is verbonden met de ingebouwde lichtsensor. Deze pin is ingesteld op `INPUT`, wat betekent dat hij is verbonden met een sensor en dat gegevens van de pin worden gelezen.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Verwijder de inhoud van de `loop`-functie.
+1. Verwijder de inhoud van de `loop` functie.
 
-1. Voeg de volgende code toe aan de nu lege `loop`-functie.
+1. Voeg de volgende code toe aan de nu lege `loop` functie.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,9 +40,9 @@ Programmeur het apparaat.
     Serial.println(light);
     ```
 
-    Deze code leest een analoge waarde van de `WIO_LIGHT`-pin. Dit leest een waarde van 0-1.023 van de ingebouwde lichtsensor. Deze waarde wordt vervolgens naar de seriële poort gestuurd, zodat je deze kunt lezen in de Serial Monitor wanneer deze code wordt uitgevoerd. `Serial.print` schrijft de tekst zonder een nieuwe regel aan het einde, dus elke regel begint met `Light value:` en eindigt met de daadwerkelijke lichtwaarde.
+    Deze code leest een analoge waarde van de `WIO_LIGHT` pin. Hiermee wordt een waarde van 0 tot 1.023 van de ingebouwde lichtsensor gelezen. Deze waarde wordt vervolgens naar de seriële poort gestuurd, zodat je deze in de Serial Monitor kunt lezen terwijl deze code wordt uitgevoerd. `Serial.print` schrijft de tekst zonder een nieuwe regel aan het einde, zodat elke regel begint met `Light value:` en eindigt met de daadwerkelijke lichtwaarde.
 
-1. Voeg een kleine vertraging van één seconde (1.000 ms) toe aan het einde van de `loop`, omdat de lichtniveaus niet continu hoeven te worden gecontroleerd. Een vertraging vermindert het stroomverbruik van het apparaat.
+1. Voeg een korte vertraging van één seconde toe (1.000 ms) aan het einde van de `loop` omdat de lichtniveaus niet voortdurend hoeven te worden gecontroleerd. Een vertraging verlaagt het stroomverbruik van het apparaat.
 
     ```cpp
     delay(1000);
@@ -50,7 +50,7 @@ Programmeur het apparaat.
 
 1. Sluit de Wio Terminal opnieuw aan op je computer en upload de nieuwe code zoals je eerder hebt gedaan.
 
-1. Open de Serial Monitor. Lichtwaarden worden naar de terminal gestuurd. Bedek en ontbloot de lichtsensor aan de achterkant van de Wio Terminal, en de waarden zullen veranderen.
+1. Verbind de Serial Monitor. De lichtwaarden worden in de terminal weergegeven. Bedek de lichtsensor aan de achterkant van de Wio Terminal en haal hem weer tevoorschijn; de waarden veranderen.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Programmeur het apparaat.
     Light value: 344
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal).
+> 💁 Je vindt deze code in de map [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) .
 
-😀 Het toevoegen van een sensor aan je nightlight-programma is gelukt!
+😀 Het is gelukt om een sensor aan je nachtlampjesprogramma toe te voegen!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen om nauwkeurigheid te garanderen, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

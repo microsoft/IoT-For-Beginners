@@ -1,32 +1,34 @@
-# Voor Docenten
+# Voor docenten
 
-Wilt u deze lesstof in uw klas gebruiken? Voel u vrij!
+Wil je deze lesstof in je klas gebruiken? Voel je vrij!
 
-U kunt het zelfs binnen GitHub zelf gebruiken door GitHub Classroom te gebruiken.
+Je kunt dit zelfs binnen GitHub doen met GitHub Classroom.
 
-Om dat te doen, fork deze repo. U zult een repo moeten maken voor elke les, dus u moet elke map in een aparte repo extraheren. Op die manier kan [GitHub Classroom](https://classroom.github.com/classrooms) elke les afzonderlijk oppakken.
+Fork daarvoor deze repo. Je moet voor elke les een repo aanmaken, dus je moet elke map uitpakken naar een afzonderlijke repo. Op die manier, [GitHub Classroom](https://classroom.github.com/classrooms) kan elke les afzonderlijk ophalen.
 
-Deze [volledige instructies](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) geven u een idee hoe u uw klas kunt opzetten.
+Deze [volledige instructies](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) geven je een idee van hoe je je klas instelt.
 
-## Aanbevolen leerstrategie
+## Aanbevolen leermodel
 
-U kunt meer lezen over een aanbevolen leerstrategie bij het onderwijzen van deze lesstof in onze [Gids voor aanbevolen leerstrategie](recommended-learning-model.md).
+Je kunt meer lezen over een aanbevolen leermodel voor het geven van deze lesstof in onze [gids voor het aanbevolen leermodel](recommended-learning-model.md).
 
-## De repo gebruiken zoals hij is
+## De repo gebruiken zoals die is
 
-Als u deze repo wilt gebruiken zoals hij momenteel is, zonder gebruik te maken van GitHub Classroom, dan kan dat ook. U moet dan met uw studenten communiceren over welke les ze samen moeten doorlopen.
+Je kunt deze repo ook gebruiken zoals die er nu uitziet, zonder GitHub Classroom. Je moet dan met je studenten afspreken welke les jullie samen gaan doorlopen.
 
-In een online format (Zoom, Teams of andere) kunt u breakout rooms maken voor de quizzen en studenten begeleiden om hen klaar te maken om te leren. Vervolgens kunt u studenten uitnodigen voor de quizzen en hen hun antwoorden laten indienen als 'issues' op een bepaald tijdstip. U kunt hetzelfde doen met opdrachten, als u wilt dat studenten openlijk en samenwerkend werken.
+In een online omgeving (zoals Zoom, Teams of een ander platform) kun je breakoutrooms maken voor de quizzen en studenten begeleiden zodat ze klaar zijn om te leren. Nodig studenten daarna uit voor de quizzen en laat ze hun antwoorden op een bepaald tijdstip als 'issues' indienen. Je kunt hetzelfde doen met opdrachten als je wilt dat studenten in het openbaar samenwerken.
 
-Als u de voorkeur geeft aan een meer privéformat, vraag uw studenten dan om de lesstof, les voor les, te forken naar hun eigen GitHub-repo's als privé-repo's en geef u toegang. Vervolgens kunnen ze quizzen en opdrachten privé voltooien en deze via issues op uw klasrepo aan u indienen.
+Als je liever een meer besloten omgeving gebruikt, vraag je studenten dan om de lesstof les voor les naar hun eigen GitHub-repo's te forken als private repo's en jou toegang te geven. Daarna kunnen ze quizzen en opdrachten privé maken en deze via issues indienen bij je klasrepo.
 
-Er zijn veel manieren om dit te laten werken in een online klasformat. Laat ons weten wat voor u het beste werkt!
+Er zijn veel manieren om dit in een online klasomgeving te laten werken. Laat ons weten wat voor jou het beste werkt!
 
-## Geef ons uw mening!
+## Laat ons weten wat je ervan vindt!
 
-We willen deze lesstof laten werken voor u en uw studenten. Geef ons alstublieft [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+We willen dat deze lesstof goed werkt voor jou en je studenten. Geef ons [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

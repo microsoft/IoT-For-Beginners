@@ -1,51 +1,51 @@
 # זיהוי קרבה - Wio Terminal
 
-בחלק זה של השיעור, תוסיף חיישן קרבה ל-Wio Terminal שלך ותמדוד מרחק באמצעותו.
+בחלק הזה של השיעור תוסיפו חיישן קרבה ל-Wio Terminal שלכם, ותקראו ממנו את המרחק.
 
 ## חומרה
 
-ה-Wio Terminal זקוק לחיישן קרבה.
+ל-Wio Terminal דרוש חיישן קרבה.
 
-החיישן שבו תשתמש הוא [חיישן מרחק Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). חיישן זה משתמש במודול לייזר למדידת מרחק. טווח החיישן הוא בין 10 מ"מ ל-2000 מ"מ (1 ס"מ - 2 מ'), והוא מדווח ערכים בטווח זה בדיוק גבוה, כאשר מרחקים מעל 1000 מ"מ מדווחים כ-8109 מ"מ.
+החיישן שבו תשתמשו הוא [חיישן המרחק Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). החיישן משתמש במודול למדידת מרחק באמצעות לייזר. טווח המדידה שלו הוא 10 מ״מ עד 2000 מ״מ (1 ס״מ - 2 מ׳), והוא מדווח על ערכים בטווח הזה בדיוק רב למדי. מרחקים שמעל 1000 מ״מ מדווחים כ-8109 מ״מ.
 
-מד המרחק בלייזר נמצא בצד האחורי של החיישן, בצד ההפוך לשקע Grove.
+מד טווח הלייזר נמצא בגב החיישן, בצד הנגדי לשקע Grove.
 
-זהו שקע I2C.
+זהו חיישן I<sup>2</sup>C.
 
-### חיבור חיישן Time of Flight
+### חיבור חיישן זמן המעוף
 
-ניתן לחבר את חיישן Time of Flight ל-Wio Terminal.
+אפשר לחבר את חיישן זמן המעוף Grove ל-Wio Terminal.
 
-#### משימה - חיבור חיישן Time of Flight
+#### משימה - חיבור חיישן זמן המעוף
 
-חבר את חיישן Time of Flight.
+חברו את חיישן זמן המעוף.
 
-![חיישן Grove Time of Flight](../../../../../translated_images/he/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![חיישן זמן מעוף Grove](../../../../../translated_images/he/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. הכנס קצה אחד של כבל Grove לשקע בחיישן Time of Flight. הכבל ייכנס רק בכיוון אחד.
+1. חברו קצה אחד של כבל Grove לשקע שבחיישן זמן המעוף. אפשר להכניס אותו רק בכיוון אחד.
 
-1. כאשר ה-Wio Terminal מנותק מהמחשב או ממקור כוח אחר, חבר את הקצה השני של כבל Grove לשקע Grove בצד השמאלי של ה-Wio Terminal כשאתה מסתכל על המסך. זהו השקע הקרוב ביותר לכפתור ההפעלה. זהו שקע משולב דיגיטלי ו-I2C.
+1. כאשר Wio Terminal מנותק מהמחשב או ממקור מתח אחר, חברו את הקצה השני של כבל Grove לשקע Grove שבצד שמאל של Wio Terminal, כפי שהוא נראה כשמביטים במסך. זהו השקע הקרוב ביותר ללחצן ההפעלה. זהו שקע משולב לדיגיטל ול-I<sup>2</sup>C.
 
-![חיישן Grove Time of Flight מחובר לשקע השמאלי](../../../../../translated_images/he/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![חיישן זמן המעוף Grove מחובר לשקע השמאלי](../../../../../translated_images/he/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. כעת תוכל לחבר את ה-Wio Terminal למחשב שלך.
+1. כעת אפשר לחבר את Wio Terminal למחשב.
 
-## תכנות חיישן Time of Flight
+## תכנות חיישן זמן המעוף
 
-כעת ניתן לתכנת את ה-Wio Terminal לשימוש בחיישן Time of Flight המחובר.
+כעת אפשר לתכנת את Wio Terminal כדי להשתמש בחיישן זמן המעוף המחובר אליו.
 
-### משימה - תכנות חיישן Time of Flight
+### משימה - תכנות חיישן זמן המעוף
 
-1. צור פרויקט חדש ל-Wio Terminal באמצעות PlatformIO. קרא לפרויקט זה `distance-sensor`. הוסף קוד לפונקציה `setup` כדי להגדיר את יציאת הסריאל.
+1. צרו פרויקט Wio Terminal חדש לגמרי באמצעות PlatformIO. קראו לפרויקט `distance-sensor`. הוסיפו קוד לפונקציה `setup` כדי להגדיר את היציאה הטורית.
 
-1. הוסף תלות ספרייה עבור ספריית חיישן המרחק Seeed Grove Time of Flight לקובץ `platformio.ini` של הפרויקט:
+1. הוסיפו תלות בספרייה של Seeed עבור חיישן המרחק Grove Time of Flight לקובץ `platformio.ini` קובץ:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. בקובץ `main.cpp`, הוסף את הקוד הבא מתחת להוראות ה-include הקיימות כדי להכריז על מופע של מחלקת `Seeed_vl53l0x` לצורך אינטראקציה עם חיישן Time of Flight:
+1. ב- `main.cpp`, הוסיפו את הקוד הבא מתחת להוראות include הקיימות, כדי להגדיר מופע של המחלקה `Seeed_vl53l0x` שמשמשת לתקשורת עם חיישן זמן המעוף:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. הוסף את הקוד הבא לתחתית פונקציית `setup` כדי לאתחל את החיישן:
+1. הוסיפו את הקוד הבא בסוף הפונקציה `setup` כדי לאתחל את החיישן:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. בפונקציית `loop`, קרא ערך מהחיישן:
+1. בפונקציה `loop` קראו ערך מהחיישן:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    קוד זה מאתחל מבנה נתונים לקריאה, ואז מעביר אותו לשיטת `PerformSingleRangingMeasurement` שבה הוא יתמלא במדידת המרחק.
+    הקוד הזה מאתחל מבנה נתונים שאליו ייקראו הנתונים, ואז מעביר אותו לשיטה `PerformSingleRangingMeasurement` שתמלא אותו במדידת המרחק.
 
-1. מתחת לכך, כתוב את מדידת המרחק ולאחר מכן הוסף השהיה של שנייה אחת:
+1. לאחר מכן, הציגו את מדידת המרחק ועכבו את התוכנית לשנייה אחת:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@
     delay(1000);
     ```
 
-1. בנה, העלה והרץ את הקוד הזה. תוכל לראות מדידות מרחק באמצעות צג הסריאל. מקם אובייקטים ליד החיישן ותראה את מדידת המרחק:
+1. בנו, העלו והפעילו את הקוד הזה. תוכלו לראות מדידות מרחק בצג הטורי. הציבו עצמים בקרבת החיישן ותראו את מדידת המרחק:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@
     Distance = 151 mm
     ```
 
-    מד המרחק נמצא בצד האחורי של החיישן, אז וודא שאתה משתמש בצד הנכון בעת מדידת מרחק.
+    מד הטווח נמצא בגב החיישן, לכן הקפידו להשתמש בצד הנכון בעת מדידת המרחק.
 
-    ![מד המרחק בצד האחורי של חיישן Time of Flight מכוון לבננה](../../../../../translated_images/he/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/he/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 תוכל למצוא את הקוד הזה בתיקיית [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 אפשר למצוא את הקוד הזה בתיקייה [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) תיקייה.
 
-😀 תוכנית חיישן הקרבה שלך הצליחה!
+😀 תוכנית חיישן הקרבה שלכם הצליחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). בעוד שאנו שואפים לדיוק, יש להיות מודעים לכך שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

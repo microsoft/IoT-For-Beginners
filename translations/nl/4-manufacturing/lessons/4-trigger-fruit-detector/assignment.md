@@ -1,23 +1,25 @@
-# Bouw een detector voor fruitkwaliteit
+# Een detector voor fruitkwaliteit bouwen
 
 ## Instructies
 
 Bouw de detector voor fruitkwaliteit!
 
-Gebruik alles wat je tot nu toe hebt geleerd om een prototype van de fruitkwaliteitsdetector te bouwen. Activeer beeldclassificatie op basis van nabijheid met behulp van een AI-model dat lokaal draait, sla de resultaten van de classificatie op in opslag, en bedien een LED op basis van de rijpheid van het fruit.
+Gebruik alles wat je tot nu toe hebt geleerd en bouw het prototype van de detector voor fruitkwaliteit. Start beeldclassificatie op basis van nabijheid met behulp van een AI-model dat op het edge-apparaat draait, sla de classificatieresultaten op en bedien een led op basis van de rijpheid van het fruit.
 
-Je zou dit moeten kunnen samenstellen met code die je eerder hebt geschreven in alle lessen tot nu toe.
+Je zou dit allemaal moeten kunnen samenvoegen met code die je in de eerdere lessen hebt geschreven.
 
-## Beoordelingscriteria
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend | Voldoende | Verbetering nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Configureer alle services | Kon een IoT Hub, Azure Functions-applicatie en Azure-opslag instellen | Kon de IoT Hub instellen, maar niet de Azure Functions-app of Azure-opslag | Kon geen enkele internet-IoT-service instellen |
-| Monitor nabijheid en stuur de gegevens naar IoT Hub als een object dichterbij is dan een vooraf gedefinieerde afstand en activeer de camera via een opdracht | Kon afstand meten en een bericht naar een IoT Hub sturen wanneer een object dichtbij genoeg was, en een opdracht sturen om de camera te activeren | Kon nabijheid meten en naar IoT Hub sturen, maar kon geen opdracht naar de camera sturen | Kon afstand niet meten en geen bericht naar IoT Hub sturen, of een opdracht activeren |
-| Maak een foto, classificeer deze en stuur de resultaten naar IoT Hub | Kon een foto maken, deze classificeren met een edge-apparaat en de resultaten naar IoT Hub sturen | Kon de foto classificeren maar niet met een edge-apparaat, of kon de resultaten niet naar IoT Hub sturen | Kon geen foto classificeren |
-| Zet de LED aan of uit afhankelijk van de resultaten van de classificatie via een opdracht die naar een apparaat wordt gestuurd | Kon een LED aanzetten via een opdracht als het fruit onrijp was | Kon de opdracht naar het apparaat sturen maar de LED niet bedienen | Kon geen opdracht sturen om de LED te bedienen |
+| Criteria | Uitstekend | Voldoende | Verbetering nodig |
+| -------- | --------- | -------- | ----------------- |
+| Alle services configureren | Kon een IoT Hub, een Azure Functions-app en Azure Storage instellen | Kon de IoT Hub instellen, maar niet de Azure Functions-app of Azure Storage | Kon geen enkele IoT-service instellen |
+| De nabijheid controleren en de gegevens naar IoT Hub sturen als een object dichterbij is dan een vooraf ingestelde afstand, en de camera activeren via een opdracht | Kon de afstand meten en een bericht naar IoT Hub sturen wanneer een object dichtbij genoeg was, en een opdracht laten versturen om de camera te activeren | Kon de nabijheid meten en gegevens naar IoT Hub sturen, maar kreeg geen opdracht naar de camera verstuurd | Kon de afstand niet meten en geen bericht naar IoT Hub sturen, of geen opdracht activeren  |
+| Een afbeelding vastleggen, classificeren en de resultaten naar IoT Hub sturen | Kon een afbeelding vastleggen, deze classificeren met een edge-apparaat en de resultaten naar IoT Hub sturen | Kon de afbeelding classificeren, maar niet met een edge-apparaat, of kon de resultaten niet naar IoT Hub sturen | Kon een afbeelding niet classificeren |
+| De led in- of uitschakelen op basis van de classificatieresultaten, met behulp van een opdracht die naar een apparaat wordt gestuurd | Kon de led via een opdracht inschakelen als het fruit onrijp was | Kon de opdracht naar het apparaat sturen, maar de led niet bedienen | Kon geen opdracht sturen om de led te bedienen |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

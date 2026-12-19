@@ -1,7 +1,7 @@
-# Probleemoplossingsgids voor Raspberry Pi
+# Handleiding voor probleemoplossing met Raspberry Pi
 
-Deze gids biedt oplossingen voor veelvoorkomende problemen bij het uitvoeren van IoT-projecten op Raspberry Pi-apparaten.  
-De gids is bedoeld voor beginners die het IoT-For-Beginners-curriculum volgen, maar is ook nuttig voor algemene ontwikkeling met de Pi.
+Deze handleiding biedt oplossingen voor veelvoorkomende problemen bij het uitvoeren van IoT-projecten op Raspberry Pi-apparaten.  
+De handleiding is bedoeld voor beginners die het curriculum IoT-For-Beginners volgen, maar is ook nuttig voor algemene Pi-ontwikkeling.
 
 ---
 
@@ -16,14 +16,14 @@ pip3 install <module_name>
 ```
 
 ### ❗ Toegang geweigerd bij het uitvoeren van scripts
-Dit wordt vaak veroorzaakt door toegang tot GPIO, I2C of systeemhardware zonder verhoogde rechten.
+Dit wordt vaak veroorzaakt doordat GPIO, I2C of systeemhardware wordt benaderd zonder verhoogde rechten.
 
 **Snelle oplossing:**
 ```bash
 sudo python3 script.py
 ```
 
-**Aanbevolen oplossing (voorkomt dat u `sudo` elke keer hoeft te gebruiken):**
+**Aanbevolen oplossing (voorkomt dat je `sudo` elke keer):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,26 +41,26 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-I2C / SPI-apparaten worden niet gedetecteerd
+❗ I2C / SPI-apparaten worden niet gedetecteerd
 
-1. Interfaces inschakelen:
+1. Schakel interfaces in:
    ```bash
    sudo raspi-config
    ```
    → **Interfaceopties**
    
    → **I2C inschakelen** / **SPI inschakelen**
-2. Controleer of het I2C-apparaat wordt weergegeven:
+2. Controleer of het I2C-apparaat verschijnt:
    ```bash
    i2cdetect -y 1
    ```
 
 ---
 
-## 3. Camera / Videoproblemen
+## 3. Camera / videoproblemen
 ❗ Camera wordt niet gedetecteerd of start niet
 
-1. Camera-interface inschakelen:
+1. Schakel de camera-interface in:
    ```bash
    sudo raspi-config
    ```
@@ -74,30 +74,30 @@ I2C / SPI-apparaten worden niet gedetecteerd
    vcgencmd get_camera
    ```
 
-4. Wifi / SSH / Verbindingsproblemen
+4. Wi-Fi / SSH / Verbindingsproblemen
 
 | Probleem                          | Oplossing                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH-verbinding geweigerd           | `sudo raspi-config → Interface Options → SSH` |
 | Apparaat wordt niet weergegeven op het netwerk    | Controleer het IP-adres met: `hostname -I`                 |
-| Trage wifi / instabiele verbinding | Geef de voorkeur aan de 2,4GHz-band en werk het besturingssysteem bij                |
-| Geen toegang tot de Pi zonder monitor of toetsenbord     | Voeg `ssh` bestand toe aan de opstartpartitie              |
+| Trage Wi-Fi / instabiele verbinding | Gebruik de 2,4GHz-band, werk het besturingssysteem bij                |
+| Geen toegang tot de Pi zonder beeldscherm     | Voeg `ssh` bestand toe aan de opstartpartitie              |
 
 ---
 
 ## 5. Prestatieproblemen
 
-### ❗ Raspberry Pi werkt traag / haperend
+### ❗ Raspberry Pi werkt langzaam / met haperingen
 
 Sluit ongebruikte toepassingen
 
 Verminder achtergrondservices
 
-Gebruik Lite OS als u geen desktop nodig hebt
+Gebruik Lite OS als je geen desktop nodig hebt
 
-Zorg voor voldoende stroomvoorziening (5 V/3 A of hoger)
+Zorg voor voldoende voeding (5 V/3 A of meer)
 
-* **Controleer de CPU- / en geheugengebruik:** 
+* **Controleer CPU- / en geheugengebruik:** 
   ```bash
   top
   htop

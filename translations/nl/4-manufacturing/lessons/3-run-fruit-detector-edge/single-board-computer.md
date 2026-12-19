@@ -1,20 +1,20 @@
-# Classificeer een afbeelding met een IoT Edge-gebaseerde afbeeldingsclassifier - Virtuele IoT-hardware en Raspberry Pi
+# Een afbeelding classificeren met een op IoT Edge gebaseerde afbeeldingsclassifier - Virtuele IoT-hardware en Raspberry Pi
 
-In dit deel van de les ga je de Image Classifier gebruiken die draait op het IoT Edge-apparaat.
+In dit deel van de les gebruikt u de afbeeldingsclassifier die op het IoT Edge-apparaat draait.
 
-## Gebruik de IoT Edge-classifier
+## De IoT Edge-classifier gebruiken
 
-Het IoT-apparaat kan worden omgeleid om de IoT Edge-afbeeldingsclassifier te gebruiken. De URL voor de Image Classifier is `http://<IP adres of naam>/image`, waarbij `<IP adres of naam>` wordt vervangen door het IP-adres of de hostnaam van de computer waarop IoT Edge draait.
+Het IoT-apparaat kan worden omgeleid zodat het de IoT Edge-afbeeldingsclassifier gebruikt. De URL voor de afbeeldingsclassifier is `http://<IP address or name>/image`, waarbij `<IP address or name>` wordt vervangen door het IP-adres of de hostnaam van de computer waarop IoT Edge draait.
 
-De Python-bibliotheek voor Custom Vision werkt alleen met cloud-gehoste modellen, niet met modellen die op IoT Edge worden gehost. Dit betekent dat je de REST API moet gebruiken om de classifier aan te roepen.
+De Python-bibliotheek voor Custom Vision werkt alleen met modellen die in de cloud worden gehost, niet met modellen die op IoT Edge worden gehost. Dit betekent dat u de REST API moet gebruiken om de classifier aan te roepen.
 
-### Taak - gebruik de IoT Edge-classifier
+### Taak - de IoT Edge-classifier gebruiken
 
-1. Open het `fruit-quality-detector`-project in VS Code als het nog niet geopend is. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de virtuele omgeving is geactiveerd.
+1. Open het `fruit-quality-detector` -project in VS Code als het nog niet geopend is. Als u een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de virtuele omgeving is geactiveerd.
 
-1. Open het bestand `app.py` en verwijder de importverklaringen van `azure.cognitiveservices.vision.customvision.prediction` en `msrest.authentication`.
+1. Open het `app.py` -bestand en verwijder de importinstructies uit `azure.cognitiveservices.vision.customvision.prediction` en `msrest.authentication`.
 
-1. Voeg de volgende import toe aan de bovenkant van het bestand:
+1. Voeg de volgende importinstructie bovenaan het bestand toe:
 
     ```python
     import requests
@@ -37,11 +37,11 @@ De Python-bibliotheek voor Custom Vision werkt alleen met cloud-gehoste modellen
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Vervang `<URL>` door de URL van je classifier.
+    Vervang `<URL>` door de URL van uw classifier.
 
-    Deze code maakt een REST POST-verzoek naar de classifier, waarbij de afbeelding wordt verzonden als de body van het verzoek. De resultaten komen terug als JSON, en deze worden gedecodeerd om de waarschijnlijkheden af te drukken.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Voer je code uit, met je camera gericht op wat fruit, een geschikte afbeeldingsset, of fruit zichtbaar op je webcam als je virtuele IoT-hardware gebruikt. Je ziet de uitvoer in de console:
+1. Voer uw code uit terwijl uw camera op fruit is gericht, of op een geschikte verzameling afbeeldingen, of op fruit dat zichtbaar is via uw webcam als u virtuele IoT-hardware gebruikt. U ziet de uitvoer in de console:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ De Python-bibliotheek voor Custom Vision werkt alleen met cloud-gehoste modellen
     unripe: 43.16%
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) of [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device).
+> 💁 U vindt deze code in de map [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) of [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) folder.
 
-😀 Je fruitkwaliteitsclassifierprogramma was een succes!
+😀 Uw programma voor het classificeren van fruitkwaliteit is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

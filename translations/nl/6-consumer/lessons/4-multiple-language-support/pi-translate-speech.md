@@ -1,47 +1,47 @@
-# Vertaal spraak - Raspberry Pi
+# Spraak vertalen - Raspberry Pi
 
-In dit deel van de les schrijf je code om tekst te vertalen met behulp van de vertaalservice.
+In dit deel van de les schrijf je code om tekst te vertalen met de vertaalservice.
 
-## Converteer tekst naar spraak met behulp van de vertaalservice
+## Tekst omzetten naar spraak met de vertaalservice
 
-De REST API van de spraakservice ondersteunt geen directe vertalingen. In plaats daarvan kun je de Translator-service gebruiken om de tekst te vertalen die is gegenereerd door de spraak-naar-tekstservice, evenals de tekst van de gesproken reactie. Deze service heeft een REST API die je kunt gebruiken om tekst te vertalen.
+De REST API voor spraak ondersteunt geen rechtstreekse vertalingen. In plaats daarvan kun je de Translator-service gebruiken om de tekst te vertalen die is gegenereerd door de service voor spraak-naar-tekst, en de tekst van het gesproken antwoord. Deze service heeft een REST API die je kunt gebruiken om de tekst te vertalen.
 
-### Taak - gebruik de vertaalresource om tekst te vertalen
+### Opdracht - gebruik de Translator-resource om tekst te vertalen
 
-1. Je slimme timer zal twee talen hebben ingesteld: de taal van de server die is gebruikt om LUIS te trainen (dezelfde taal wordt ook gebruikt om berichten te maken die aan de gebruiker worden gesproken) en de taal die door de gebruiker wordt gesproken. Werk de variabele `language` bij naar de taal die door de gebruiker zal worden gesproken, en voeg een nieuwe variabele toe genaamd `server_language` voor de taal die is gebruikt om LUIS te trainen:
+1. Je slimme timer gebruikt twee talen: de taal van de server die is gebruikt om LUIS te trainen (dezelfde taal wordt ook gebruikt om de berichten op te stellen die tegen de gebruiker worden uitgesproken), en de taal die de gebruiker spreekt. Werk de `language` variabele bij zodat deze de taal bevat die de gebruiker spreekt, en voeg een nieuwe variabele toe met de naam `server_language` voor de taal die is gebruikt om LUIS te trainen:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Vervang `<user language>` door de locatienaam van de taal waarin je zult spreken, bijvoorbeeld `fr-FR` voor Frans, of `zn-HK` voor Kantonees.
+    Vervang `<user language>` door de landinstellingsnaam voor de taal waarin je gaat spreken, bijvoorbeeld `fr-FR` voor Frans, of `zn-HK` voor Kantonees.
 
-    Vervang `<server language>` door de locatienaam van de taal die is gebruikt om LUIS te trainen.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Je kunt een lijst vinden van de ondersteunde talen en hun locatienamen in de [Documentatie over taal- en stemondersteuning op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Als je niet meerdere talen spreekt, kun je een service zoals [Bing Translate](https://www.bing.com/translator) of [Google Translate](https://translate.google.com) gebruiken om te vertalen van je voorkeurstaal naar een taal naar keuze. Deze services kunnen vervolgens audio afspelen van de vertaalde tekst.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Bijvoorbeeld, als je LUIS in het Engels traint, maar Frans wilt gebruiken als de gebruikers taal, kun je zinnen zoals "set a 2 minute and 27 second timer" van Engels naar Frans vertalen met Bing Translate, en vervolgens de knop **Luister naar vertaling** gebruiken om de vertaling in je microfoon te spreken.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![De knop Luister naar vertaling op Bing Translate](../../../../../translated_images/nl/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/nl/bing-translate.348aa796d6efe2a9.webp)
 
-1. Voeg de API-sleutel van de vertaalservice toe onder de `speech_api_key`:
+1. Voeg de API-sleutel van de Translator toe onder de `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Vervang `<key>` door de API-sleutel voor je vertaalserviceresource.
+    Vervang `<key>` door de API-sleutel voor je Translator-service-resource.
 
-1. Definieer boven de functie `say` een functie `translate_text` die tekst vertaalt van de servertaal naar de gebruikerstaal:
+1. Definieer boven de `say` functie een `translate_text` functie die tekst vertaalt van de servertaal naar de gebruikertaal:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    De van- en naar-talen worden doorgegeven aan deze functie. Je app moet converteren van gebruikerstaal naar servertaal bij het herkennen van spraak, en van servertaal naar gebruikerstaal bij het geven van gesproken feedback.
+    De talen voor Van en Naar worden aan deze functie doorgegeven. Je app moet van de gebruikertaal naar de servertaal omzetten wanneer spraak wordt herkend, en van de servertaal naar de gebruikertaal wanneer gesproken feedback wordt gegeven.
 
 1. Definieer binnen deze functie de URL en headers voor de REST API-aanroep:
 
@@ -55,9 +55,9 @@ De REST API van de spraakservice ondersteunt geen directe vertalingen. In plaats
     }
     ```
 
-    De URL voor deze API is niet locatie-specifiek. In plaats daarvan wordt de locatie doorgegeven als een header. De API-sleutel wordt direct gebruikt, dus in tegenstelling tot de spraakservice is het niet nodig om een toegangstoken te verkrijgen van de token-uitgever API.
+    De URL voor deze API is niet locatiegebonden; in plaats daarvan wordt de locatie als header meegegeven. De API-sleutel wordt rechtstreeks gebruikt, dus anders dan bij de spraakservice hoef je geen toegangstoken op te halen bij de token issuer API.
 
-1. Definieer hieronder de parameters en body voor de aanroep:
+1. Definieer hieronder de parameters en de body voor de aanroep:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ De REST API van de spraakservice ondersteunt geen directe vertalingen. In plaats
     }]
     ```
 
-    De `params` definieert de parameters die worden doorgegeven aan de API-aanroep, waarbij de van- en naar-talen worden doorgegeven. Deze aanroep vertaalt tekst in de `from`-taal naar de `to`-taal.
+    De `params` definieert de parameters die aan de API-aanroep moeten worden doorgegeven, namelijk de talen voor Van en Naar. Deze aanroep vertaalt tekst in de `from` taal naar de `to` taal.
 
-    De `body` bevat de tekst die moet worden vertaald. Dit is een array, omdat meerdere tekstblokken in dezelfde aanroep kunnen worden vertaald.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Voer de REST API-aanroep uit en verkrijg de respons:
+1. Voer de REST API-aanroep uit en haal het antwoord op:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    De respons die terugkomt is een JSON-array, met één item dat de vertalingen bevat. Dit item heeft een array met vertalingen van alle items die in de body zijn doorgegeven.
+    Het antwoord dat wordt teruggestuurd, is een JSON-array met één item dat de vertalingen bevat. Dit item heeft een array met vertalingen voor alle items die in de body zijn meegegeven.
 
     ```json
     [
@@ -95,13 +95,13 @@ De REST API van de spraakservice ondersteunt geen directe vertalingen. In plaats
     ]
     ```
 
-1. Retourneer de eigenschap `text` van de eerste vertaling uit het eerste item in de array:
+1. Geef de eigenschap `test` van de eerste vertaling van het eerste item in de array terug:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Werk de `while True`-lus bij om de tekst van de aanroep naar `convert_speech_to_text` te vertalen van de gebruikerstaal naar de servertaal:
+1. Werk de `while True` lus bij om de tekst uit de aanroep te vertalen naar `convert_speech_to_text` van de gebruikertaal naar de servertaal:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ De REST API van de spraakservice ondersteunt geen directe vertalingen. In plaats
         device_client.send_message(message)
     ```
 
-    Deze code print ook de originele en vertaalde versies van de tekst naar de console.
+    Deze code drukt ook de oorspronkelijke en vertaalde versies van de tekst af in de console.
 
-1. Werk de functie `say` bij om de tekst die moet worden uitgesproken te vertalen van de servertaal naar de gebruikerstaal:
+1. Werk de `say` functie bij om de tekst die moet worden uitgesproken te vertalen van de servertaal naar de gebruikertaal:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ De REST API van de spraakservice ondersteunt geen directe vertalingen. In plaats
         play_speech(speech)
     ```
 
-    Deze code print ook de originele en vertaalde versies van de tekst naar de console.
+    Deze code drukt ook de oorspronkelijke en vertaalde versies van de tekst af in de console.
 
-1. Voer je code uit. Zorg ervoor dat je functie-app draait en vraag een timer aan in de gebruikerstaal, door zelf in die taal te spreken of door een vertaalapp te gebruiken.
+1. Voer je code uit. Controleer of je functie-app actief is en vraag om een timer in de gebruikertaal, door die taal zelf te spreken of een vertaalapp te gebruiken.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ De REST API van de spraakservice ondersteunt geen directe vertalingen. In plaats
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Vanwege de verschillende manieren om iets te zeggen in verschillende talen, kun je vertalingen krijgen die iets afwijken van de voorbeelden die je aan LUIS hebt gegeven. Als dit het geval is, voeg dan meer voorbeelden toe aan LUIS, train opnieuw en publiceer het model opnieuw.
+    > 💁 Omdat je iets op verschillende manieren kunt zeggen in verschillende talen, kunnen de vertalingen enigszins afwijken van de voorbeelden die je aan LUIS hebt gegeven. Voeg in dat geval meer voorbeelden toe aan LUIS, train het model opnieuw en publiceer het vervolgens opnieuw.
 
-> 💁 Je kunt deze code vinden in de map [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi).
+> Je vindt deze code in de map [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 Je meertalige timerprogramma was een succes!
+😀 Je meertalige timerprogramma werkt!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,19 +2,21 @@
 
 ## Instructies
 
-De NMEA-zinnen die afkomstig zijn van je GPS-sensor bevatten naast locatie ook andere gegevens. Onderzoek deze extra gegevens en gebruik ze in je IoT-apparaat.
+De NMEA-zinnen van uw GPS-sensor bevatten naast locatiegegevens ook andere gegevens. Onderzoek deze aanvullende gegevens en gebruik ze in uw IoT-apparaat.
 
-Bijvoorbeeld - kun je de huidige datum en tijd ophalen? Als je een microcontroller gebruikt, kun je dan de klok instellen met GPS-gegevens op dezelfde manier als je dat deed met NTP-signalen in het vorige project? Kun je de hoogte (je hoogte boven zeeniveau) of je huidige snelheid verkrijgen?
+Bijvoorbeeld: kunt u de huidige datum en tijd ophalen? Als u een microcontroller gebruikt, kunt u dan de klok instellen met GPS-gegevens, op dezelfde manier als u die in het vorige project instelde met NTP-signalen? Kunt u de hoogte ophalen (uw hoogte boven zeeniveau), of uw huidige snelheid?
 
-Als je een virtueel IoT-apparaat gebruikt, kun je sommige van deze gegevens verkrijgen door NMEA-zinnen te verzenden die zijn gegenereerd met tools zoals [nmeagen.org](https://www.nmeagen.org).
+Als u een virtueel IoT-apparaat gebruikt, kunt u een deel van deze gegevens ophalen door NMEA-zinnen te verzenden die zijn gegenereerd met hulpmiddelen [nmeagen.org](https://www.nmeagen.org).
 
-## Beoordelingscriteria
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend | Voldoende | Verbetering Nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Meer GPS-gegevens verkrijgen | Kan meer GPS-gegevens verkrijgen en gebruiken, hetzij als telemetrie of om het IoT-apparaat in te stellen | Kan meer GPS-gegevens verkrijgen, maar kan deze niet gebruiken | Kan geen extra GPS-gegevens verkrijgen |
+| Criteria | Uitstekend | Voldoende | Verbetering nodig |
+| -------- | --------- | -------- | ----------------- |
+| Meer GPS-gegevens ophalen | Kan meer GPS-gegevens ophalen en gebruiken, als telemetrie of om het IoT-apparaat in te stellen | Kan meer GPS-gegevens ophalen, maar kan deze niet gebruiken | Kan geen extra GPS-gegevens ophalen |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,28 +1,28 @@
-# Stel een timer in - Wio Terminal
+# Een timer instellen - Wio Terminal
 
-In dit deel van de les roep je je serverloze code aan om de spraak te begrijpen en stel je een timer in op je Wio Terminal op basis van de resultaten.
+In dit deel van de les roep je je serverloze code aan om de spraak te begrijpen en stel je op basis van de resultaten een timer in op je Wio Terminal.
 
-## Stel een timer in
+## Een timer instellen
 
-De tekst die terugkomt van de spraak-naar-tekst-aanroep moet naar je serverloze code worden gestuurd om door LUIS te worden verwerkt, waarbij het aantal seconden voor de timer wordt teruggegeven. Dit aantal seconden kan worden gebruikt om een timer in te stellen.
+De tekst die terugkomt van de spraak-naar-tekst-aanroep moet naar je serverloze code worden gestuurd om door LUIS te worden verwerkt. Zo krijg je het aantal seconden voor de timer terug. Dit aantal seconden kan worden gebruikt om een timer in te stellen.
 
-Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Arduino, dus er zijn geen standaard timerklassen zoals je die zou vinden bij het programmeren in Python of andere hogere programmeertalen. In plaats daarvan kun je timerbibliotheken gebruiken die werken door de verstreken tijd in de `loop`-functie te meten en functies aan te roepen wanneer de tijd is verstreken.
+Microcontrollers ondersteunen niet standaard meerdere threads in Arduino, dus er zijn geen standaard timerklassen zoals je die misschien kent van programmeren in Python of andere programmeertalen op een hoger niveau. In plaats daarvan kun je timerbibliotheken gebruiken die de verstreken tijd meten in de `loop` functie en functies aanroepen wanneer de tijd om is.
 
 ### Taak - stuur de tekst naar de serverloze functie
 
-1. Open het `smart-timer`-project in VS Code als het nog niet geopend is.
+1. Open het `smart-timer` project in VS Code als het nog niet is geopend.
 
-1. Open het `config.h`-headerbestand en voeg de URL toe voor je function app:
+1. Open het `config.h` headerbestand en voeg de URL van je functie-app toe:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Vervang `<URL>` door de URL voor je function app die je hebt verkregen in de laatste stap van de vorige les, wijzend naar het IP-adres van je lokale machine waarop de function app draait.
+    Vervang `<URL>` door de URL van je functie-app die je in de laatste stap van de vorige les hebt verkregen. Deze URL verwijst naar het IP-adres van je lokale machine waarop de functie-app wordt uitgevoerd.
 
-1. Maak een nieuw bestand in de `src`-map genaamd `language_understanding.h`. Dit wordt gebruikt om een klasse te definiëren die de herkende spraak naar je function app stuurt om te worden omgezet in seconden met behulp van LUIS.
+1. Maak een nieuw bestand in de `src` map met de naam `language_understanding.h`. Dit bestand wordt gebruikt om een klasse te definiëren die de herkende spraak naar je functie-app stuurt, zodat deze met LUIS wordt omgezet in seconden.
 
-1. Voeg het volgende toe aan de bovenkant van dit bestand:
+1. Voeg het volgende toe bovenaan dit bestand:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     #include "config.h"
     ```
 
-    Dit bevat enkele benodigde headerbestanden.
+    Hiermee worden enkele benodigde headerbestanden opgenomen.
 
-1. Definieer een klasse genaamd `LanguageUnderstanding` en declareer een instantie van deze klasse:
+1. Definieer een klasse met de naam `LanguageUnderstanding`, en declareer een instantie van deze klasse:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Om je function app aan te roepen, moet je een WiFi-client declareren. Voeg het volgende toe aan het `private`-gedeelte van de klasse:
+1. Om je functie-app aan te roepen, moet je een WiFi-client declareren. Voeg het volgende toe aan de `private` sectie van de klasse:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Declareer in het `public`-gedeelte een methode genaamd `GetTimerDuration` om de function app aan te roepen:
+1. Declareer in de `public` sectie een methode met de naam `GetTimerDuration` om de functie-app aan te roepen:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     }
     ```
 
-1. Voeg in de `GetTimerDuration`-methode de volgende code toe om de JSON op te bouwen die naar de function app wordt gestuurd:
+1. Voeg in de `GetTimerDuration` methode de volgende code toe om de JSON op te bouwen die naar de functie-app wordt verzonden:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     serializeJson(doc, body);
     ```
 
-    Dit zet de tekst die wordt doorgegeven aan de `GetTimerDuration`-methode om in de volgende JSON:
+    Hiermee wordt de tekst die aan de `GetTimerDuration` methode is doorgegeven, omgezet in de volgende JSON:
 
     ```json
     {
@@ -81,9 +81,9 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     }
     ```
 
-    waarbij `<text>` de tekst is die aan de functie wordt doorgegeven.
+    waarbij `<text>` de tekst is die aan de functie is doorgegeven.
 
-1. Voeg hieronder de volgende code toe om de function app aan te roepen:
+1. Voeg hieronder de volgende code toe om de functie-app aan te roepen:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Dit maakt een POST-verzoek naar de function app, waarbij de JSON-body wordt doorgegeven en de response code wordt verkregen.
+    Hiermee wordt een POST-verzoek naar de functie-app gestuurd, met de JSON-tekst als inhoud, waarna de responscode wordt opgehaald.
 
-1. Voeg de volgende code hieronder toe:
+1. Voeg hieronder de volgende code toe:
 
     ```cpp
     int seconds = 0;
@@ -116,7 +116,7 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     }
     ```
 
-    Deze code controleert de response code. Als deze 200 (succes) is, wordt het aantal seconden voor de timer opgehaald uit de response body. Anders wordt een fout naar de seriële monitor gestuurd en wordt het aantal seconden ingesteld op 0.
+    Deze code controleert de responscode. Als deze 200 is (geslaagd), wordt het aantal seconden voor de timer opgehaald uit de antwoordtekst. Anders wordt er een foutmelding naar de seriële monitor gestuurd en wordt het aantal seconden op 0 ingesteld.
 
 1. Voeg de volgende code toe aan het einde van deze methode om de HTTP-verbinding te sluiten en het aantal seconden terug te geven:
 
@@ -126,43 +126,43 @@ Microcontrollers hebben standaard geen ondersteuning voor meerdere threads in Ar
     return seconds;
     ```
 
-1. Voeg in het `main.cpp`-bestand deze nieuwe header toe:
+1. Neem in het `main.cpp` bestand dit nieuwe headerbestand op:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Roep aan het einde van de `processAudio`-functie de `GetTimerDuration`-methode aan om de timerduur te verkrijgen:
+1. Roep aan het einde van de `processAudio` functie de `GetTimerDuration` methode aan om de timerduur op te halen:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Dit zet de tekst van de aanroep naar de `SpeechToText`-klasse om in het aantal seconden voor de timer.
+    Hiermee wordt de tekst uit de aanroep naar de `SpeechToText` klasse omgezet in het aantal seconden voor de timer.
 
 ### Taak - stel een timer in
 
 Het aantal seconden kan worden gebruikt om een timer in te stellen.
 
-1. Voeg de volgende bibliotheekafhankelijkheid toe aan het `platformio.ini`-bestand om een bibliotheek toe te voegen voor het instellen van een timer:
+1. Voeg de volgende bibliotheekafhankelijkheid toe aan het `platformio.ini` bestand om een bibliotheek voor het instellen van een timer toe te voegen:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Voeg een include-directive voor deze bibliotheek toe aan het `main.cpp`-bestand:
+1. Voeg een include-directive voor deze bibliotheek toe aan het `main.cpp` bestand:
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Voeg boven de `processAudio`-functie de volgende code toe:
+1. Voeg boven de `processAudio` functie de volgende code toe:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Deze code declareert een timer genaamd `timer`.
+    Deze code declareert een timer met de naam `timer`.
 
 1. Voeg hieronder de volgende code toe:
 
@@ -174,9 +174,9 @@ Het aantal seconden kan worden gebruikt om een timer in te stellen.
     }
     ```
 
-    Deze `say`-functie zal uiteindelijk tekst omzetten in spraak, maar voor nu zal het alleen de doorgegeven tekst naar de seriële monitor schrijven.
+    Deze `say` functie zal uiteindelijk tekst naar spraak omzetten, maar schrijft voorlopig alleen de doorgegeven tekst naar de seriële monitor.
 
-1. Voeg onder de `say`-functie de volgende code toe:
+1. Voeg onder de `say` functie de volgende code toe:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Het aantal seconden kan worden gebruikt om een timer in te stellen.
     }
     ```
 
-    Dit is een callbackfunctie die wordt aangeroepen wanneer een timer afloopt. Er wordt een bericht doorgegeven dat moet worden uitgesproken wanneer de timer afloopt. Timers kunnen herhalen, en dit kan worden gecontroleerd door de returnwaarde van deze callback - deze retourneert `false`, om aan te geven dat de timer niet opnieuw moet worden uitgevoerd.
+    Dit is een callbackfunctie die wordt aangeroepen wanneer een timer afloopt. Er wordt een bericht aan doorgegeven dat moet worden uitgesproken wanneer de timer afloopt. Timers kunnen worden herhaald; dit wordt geregeld door de retourwaarde van deze callback. Deze retourneert `false`, zodat de timer niet opnieuw wordt gestart.
 
-1. Voeg de volgende code toe aan het einde van de `processAudio`-functie:
+1. Voeg de volgende code toe aan het einde van de `processAudio` functie:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Het aantal seconden kan worden gebruikt om een timer in te stellen.
     int seconds = total_seconds % 60;
     ```
 
-    Deze code controleert het totale aantal seconden, en als dit 0 is, wordt de functieaanroep beëindigd zodat er geen timers worden ingesteld. Vervolgens wordt het totale aantal seconden omgezet in minuten en seconden.
+    Deze code controleert het totale aantal seconden en retourneert als dit 0 is uit de functieaanroep, zodat er geen timers worden ingesteld. Vervolgens wordt het totale aantal seconden omgezet in minuten en seconden.
 
-1. Voeg hieronder de volgende code toe om een bericht te maken dat wordt uitgesproken wanneer de timer wordt gestart:
+1. Voeg onder deze code het volgende toe om een bericht te maken dat aangeeft wanneer de timer start:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Het aantal seconden kan worden gebruikt om een timer in te stellen.
     begin_message += "timer started.";
     ```
 
-1. Voeg hieronder soortgelijke code toe om een bericht te maken dat wordt uitgesproken wanneer de timer is verlopen:
+1. Voeg hieronder vergelijkbare code toe om een bericht te maken dat aangeeft wanneer de timer is afgelopen:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ Het aantal seconden kan worden gebruikt om een timer in te stellen.
     end_message += "timer.";
     ```
 
-1. Spreek na deze code het bericht uit dat de timer is gestart:
+1. Laat daarna het bericht horen dat aangeeft dat de timer is gestart:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ Het aantal seconden kan worden gebruikt om een timer in te stellen.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Dit activeert de timer. De timer wordt ingesteld met milliseconden, dus het totale aantal seconden wordt vermenigvuldigd met 1.000 om om te zetten naar milliseconden. De `timerExpired`-functie wordt doorgegeven als de callback, en de `end_message` wordt doorgegeven als een argument dat aan de callback wordt doorgegeven. Deze callback accepteert alleen `void *`-argumenten, dus de string wordt op de juiste manier omgezet.
+    Hiermee wordt de timer gestart. De timer wordt ingesteld in milliseconden, dus het totale aantal seconden wordt met 1.000 vermenigvuldigd om het om te zetten in milliseconden. De `timerExpired` functie wordt als callback doorgegeven, en de `end_message` wordt als argument doorgegeven aan de callback. Deze callback accepteert alleen `void *` argumenten, dus de tekenreeks wordt op de juiste manier omgezet.
 
-1. Tot slot moet de timer *tikken*, en dit gebeurt in de `loop`-functie. Voeg de volgende code toe aan het einde van de `loop`-functie:
+1. Tot slot moet de timer *tikken*, en dit gebeurt in de `loop` functie. Voeg de volgende code toe aan het einde van de `loop` functie:
 
     ```cpp
     timer.tick();
     ```
 
-1. Bouw deze code, upload deze naar je Wio Terminal en test het via de seriële monitor. Zodra je `Ready` ziet in de seriële monitor, druk je op de C-knop (de knop aan de linkerkant, het dichtst bij de aan/uit-schakelaar) en spreek je. 4 seconden audio worden vastgelegd, omgezet in tekst, vervolgens naar je function app gestuurd, en een timer wordt ingesteld. Zorg ervoor dat je function app lokaal draait.
+1. Bouw deze code, upload hem naar je Wio Terminal en test hem via de seriële monitor. Zodra je `Ready` in de seriële monitor ziet, druk je op de C-knop (die aan de linkerkant zit, het dichtst bij de aan/uit-schakelaar), en spreek je. Er wordt 4 seconden audio opgenomen, omgezet in tekst en vervolgens naar je functie-app gestuurd; daarna wordt een timer ingesteld. Zorg ervoor dat je functie-app lokaal actief is.
 
-    Je ziet wanneer de timer start en wanneer deze eindigt.
+    Je ziet wanneer de timer start en wanneer deze afloopt.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Het aantal seconden kan worden gebruikt om een timer in te stellen.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Je kunt deze code vinden in de [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) map.
+> 💁 Je vindt deze code in de map [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Je timerprogramma was een succes!
+😀 Je timerprogramma is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen om nauwkeurigheid te garanderen, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

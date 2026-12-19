@@ -1,16 +1,16 @@
 # Spraak naar tekst - Wio Terminal
 
-In dit deel van de les schrijf je code om spraak in de opgenomen audio om te zetten naar tekst met behulp van de spraakservice.
+In dit deel van de les schrijf je code om spraak in de opgenomen audio met behulp van de spraakservice om te zetten naar tekst.
 
-## Verstuur de audio naar de spraakservice
+## De audio naar de spraakservice verzenden
 
-De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraakservice te gebruiken, moet je eerst een toegangstoken aanvragen en dat token gebruiken om toegang te krijgen tot de REST API. Deze toegangstokens verlopen na 10 minuten, dus je code moet ze regelmatig aanvragen om ervoor te zorgen dat ze altijd up-to-date zijn.
+De audio kan met de REST API naar de spraakservice worden verzonden. Om de spraakservice te gebruiken, moet je eerst een toegangstoken aanvragen en dat token vervolgens gebruiken om toegang te krijgen tot de REST API. Deze toegangstokens verlopen na 10 minuten. Je code moet ze daarom regelmatig aanvragen, zodat ze altijd up-to-date zijn.
 
-### Taak - verkrijg een toegangstoken
+### Taak - een toegangstoken ophalen
 
-1. Open het `smart-timer`-project als het nog niet geopend is.
+1. Open het `smart-timer` project als dat nog niet is geopend.
 
-1. Voeg de volgende bibliotheekafhankelijkheden toe aan het `platformio.ini`-bestand om toegang te krijgen tot WiFi en JSON te verwerken:
+1. Voeg de volgende bibliotheekafhankelijkheden toe aan het `platformio.ini` bestand om toegang te krijgen tot WiFi en JSON te verwerken:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Voeg de volgende code toe aan het `config.h`-headerbestand:
+1. Voeg de volgende code toe aan het `config.h` headerbestand:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Vervang `<SSID>` en `<PASSWORD>` door de relevante waarden voor je WiFi.
+    Vervang `<SSID>` en `<PASSWORD>` door de juiste waarden voor je WiFi.
 
-    Vervang `<API_KEY>` door de API-sleutel voor je spraakserviceresource. Vervang `<LOCATION>` door de locatie die je hebt gebruikt bij het aanmaken van de spraakserviceresource.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Vervang `<LANGUAGE>` door de taalcode van de taal waarin je zult spreken, bijvoorbeeld `en-GB` voor Engels of `zn-HK` voor Kantonees. Je kunt een lijst met ondersteunde talen en hun taalcodes vinden in de [documentatie over taal- en stemondersteuning op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    De constante `TOKEN_URL` is de URL van de tokenuitgever zonder de locatie. Deze wordt later gecombineerd met de locatie om de volledige URL te verkrijgen.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Net zoals bij het verbinden met Custom Vision, moet je een HTTPS-verbinding gebruiken om verbinding te maken met de tokenuitgevende service. Voeg de volgende code toe aan het einde van `config.h`:
+1. Net als bij het verbinden met Custom Vision moet je een HTTPS-verbinding gebruiken om verbinding te maken met de tokenuitgeverservice. Voeg aan het einde van `config.h`, de volgende code toe:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -83,7 +83,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
 
     Dit is hetzelfde certificaat dat je hebt gebruikt bij het verbinden met Custom Vision.
 
-1. Voeg een include toe voor het WiFi-headerbestand en het config-headerbestand aan de bovenkant van het `main.cpp`-bestand:
+1. Voeg bovenaan het `main.cpp` bestand een include toe voor het WiFi-headerbestand en het configuratie-headerbestand:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     #include "config.h"
     ```
 
-1. Voeg code toe om verbinding te maken met WiFi in `main.cpp` boven de `setup`-functie:
+1. Voeg code toe om verbinding te maken met WiFi in `main.cpp` boven de `setup` functie:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-1. Roep deze functie aan vanuit de `setup`-functie nadat de seriële verbinding is opgezet:
+1. Roep deze functie aan vanuit de `setup` functie nadat de seriële verbinding tot stand is gebracht:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Maak een nieuw headerbestand in de `src`-map genaamd `speech_to_text.h`. Voeg in dit headerbestand de volgende code toe:
+1. Maak een nieuw headerbestand aan in de `src` map met de naam `speech_to_text.h`. Voeg de volgende code toe aan dit headerbestand:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     SpeechToText speechToText;
     ```
 
-    Dit bevat enkele noodzakelijke headerbestanden voor een HTTP-verbinding, configuratie en het `mic.h`-headerbestand, en definieert een klasse genaamd `SpeechToText`, voordat een instantie van die klasse wordt gedeclareerd die later kan worden gebruikt.
+    Hiermee worden enkele benodigde headerbestanden voor een HTTP-verbinding, configuratie en het `mic.h` headerbestand opgenomen, en wordt een klasse met de naam `SpeechToText`gedefinieerd, waarna een instantie van die klasse wordt gedeclareerd die later kan worden gebruikt.
 
-1. Voeg de volgende 2 velden toe aan het `private`-gedeelte van deze klasse:
+1. Voeg de volgende twee velden toe aan de `private` sectie van deze klasse:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    De `_token_client` is een WiFi Client die HTTPS gebruikt en zal worden gebruikt om het toegangstoken te verkrijgen. Dit token wordt vervolgens opgeslagen in `_access_token`.
+    De `_token_client` is een WiFi-client die HTTPS gebruikt en wordt ingezet om het toegangstoken op te halen. Dit token wordt vervolgens opgeslagen in `_access_token`.
 
-1. Voeg de volgende methode toe aan het `private`-gedeelte:
+1. Voeg de volgende methode toe aan de `private` sectie:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-    Deze code bouwt de URL voor de tokenuitgever-API met behulp van de locatie van de spraakresource. Vervolgens maakt het een `HTTPClient` om de webaanvraag te doen, waarbij het wordt ingesteld om de WiFi-client te gebruiken die is geconfigureerd met het certificaat van de tokenendpoints. Het stelt de API-sleutel in als een header voor de oproep. Vervolgens wordt een POST-verzoek gedaan om het certificaat te verkrijgen, waarbij opnieuw wordt geprobeerd als er fouten optreden. Uiteindelijk wordt het toegangstoken geretourneerd.
+    Deze code bouwt de URL voor de tokenuitgever-API op aan de hand van de locatie van de spraakresource. Vervolgens wordt een `HTTPClient` gemaakt om het webverzoek uit te voeren, ingesteld op gebruik van de WiFi-client die is geconfigureerd met het certificaat voor de token-eindpunten. De API-sleutel wordt als header voor de aanroep ingesteld. Vervolgens wordt een POST-verzoek gedaan om het certificaat op te halen; bij fouten wordt het verzoek opnieuw geprobeerd. Tot slot wordt het toegangstoken geretourneerd.
 
-1. Voeg aan het `public`-gedeelte een methode toe om het toegangstoken te verkrijgen. Dit zal nodig zijn in latere lessen om tekst om te zetten naar spraak.
+1. Voeg aan de `public` sectie een methode toe om het toegangstoken op te halen. Deze is in latere lessen nodig om tekst naar spraak om te zetten.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-1. Voeg aan het `public`-gedeelte een `init`-methode toe die de tokenclient instelt:
+1. Voeg aan de `public` sectie een `init` methode toe die de tokenclient instelt:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-    Dit stelt het certificaat in op de WiFi-client en verkrijgt vervolgens het toegangstoken.
+    Hiermee wordt het certificaat op de WiFi-client ingesteld en vervolgens het toegangstoken opgehaald.
 
-1. Voeg in `main.cpp` dit nieuwe headerbestand toe aan de include-directieven:
+1. Voeg in `main.cpp`deze nieuwe headerfile toe aan de include-directieven:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Initialiseer de `SpeechToText`-klasse aan het einde van de `setup`-functie, na de `mic.init`-aanroep maar vóór `Ready` wordt geschreven naar de seriële monitor:
+1. Initialiseer de `SpeechToText` klasse aan het einde van de `setup` functie, na de `mic.init` aanroep maar voordat `Ready` naar de seriële monitor wordt geschreven:
 
     ```cpp
     speechToText.init();
     ```
 
-### Taak - lees audio uit flashgeheugen
+### Taak - audio uit het flashgeheugen lezen
 
-1. In een eerder deel van deze les is de audio opgenomen in het flashgeheugen. Deze audio moet worden verzonden naar de REST API van de spraakservice, dus het moet worden gelezen uit het flashgeheugen. Het kan niet worden geladen in een in-memory buffer omdat het te groot zou zijn. De `HTTPClient`-klasse die REST-oproepen maakt, kan gegevens streamen met behulp van een Arduino Stream - een klasse die gegevens in kleine stukjes kan laden en de stukjes één voor één kan verzenden als onderdeel van het verzoek. Elke keer dat je `read` aanroept op een stream, retourneert het het volgende blok gegevens. Een Arduino-stream kan worden gemaakt die kan lezen uit het flashgeheugen. Maak een nieuw bestand genaamd `flash_stream.h` in de `src`-map en voeg de volgende code toe:
+1. In een eerder deel van deze les is de audio opgenomen in het flashgeheugen. Deze audio moet naar de Speech Services REST API worden verzonden en moet daarom uit het flashgeheugen worden gelezen. De audio kan niet in een buffer in het geheugen worden geladen, omdat die daarvoor te groot zou zijn. De `HTTPClient` klasse, die REST-aanroepen uitvoert, kan gegevens streamen met een Arduino Stream: een klasse die gegevens in kleine blokken kan laden en die blokken één voor één als onderdeel van het verzoek verzendt. Telkens wanneer je `read` op een stream aanroept, wordt het volgende gegevensblok geretourneerd. Je kunt een Arduino-stream maken die uit het flashgeheugen leest. Maak een nieuw bestand met de naam `flash_stream.h` in de `src` map en voeg de volgende code eraan toe:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     };
     ```
 
-    Dit declareert de `FlashStream`-klasse, afgeleid van de Arduino `Stream`-klasse. Dit is een abstracte klasse - afgeleide klassen moeten een paar methoden implementeren voordat de klasse kan worden geïnstantieerd, en deze methoden worden gedefinieerd in deze klasse.
+    Hiermee wordt de `FlashStream` klasse gedeclareerd, die is afgeleid van de Arduino- `Stream` klasse. Dit is een abstracte klasse: afgeleide klassen moeten enkele methoden implementeren voordat de klasse kan worden geïnstantieerd. Deze methoden zijn in deze klasse gedefinieerd.
 
-    ✅ Lees meer over Arduino Streams in de [Arduino Stream-documentatie](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Voeg de volgende velden toe aan het `private`-gedeelte:
+1. Voeg de volgende velden toe aan de `private` sectie:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Dit definieert een tijdelijke buffer om gegevens op te slaan die worden gelezen uit het flashgeheugen, samen met velden om de huidige positie bij te houden bij het lezen uit de buffer, het huidige adres om te lezen uit het flashgeheugen en het flashgeheugenapparaat.
+    Hiermee wordt een tijdelijke buffer gedefinieerd om gegevens uit het flashgeheugen op te slaan, samen met velden voor de huidige positie bij het lezen uit de buffer, het huidige adres waaruit het flashgeheugen wordt gelezen en het flashgeheugenapparaat.
 
-1. Voeg in het `private`-gedeelte de volgende methode toe:
+1. Voeg in de `private` sectie de volgende methode toe:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-    Deze code leest uit het flashgeheugen op het huidige adres en slaat de gegevens op in een buffer. Vervolgens wordt het adres verhoogd, zodat de volgende oproep het volgende blok geheugen leest. De buffer is afgestemd op de grootste chunk die de `HTTPClient` in één keer naar de REST API zal sturen.
+    Deze code leest op het huidige adres uit het flashgeheugen en slaat de gegevens op in een buffer. Vervolgens wordt het adres verhoogd, zodat de volgende aanroep het volgende geheugenblok leest. De buffergrootte is gebaseerd op het grootste blok dat de `HTTPClient` in één keer naar de REST API verzendt.
 
-    > 💁 Flashgeheugen wissen moet worden gedaan met de korrelgrootte, lezen daarentegen niet.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Voeg in het `public`-gedeelte van deze klasse een constructor toe:
+1. Voeg in de `public` sectie van deze klasse een constructor toe:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-    Deze constructor stelt alle velden in om te beginnen met lezen vanaf het begin van het flashgeheugenblok en laadt het eerste blok gegevens in de buffer.
+    Deze constructor stelt alle velden in om te beginnen met lezen vanaf het begin van het flashgeheugenblok en laadt het eerste gegevensblok in de buffer.
 
-1. Implementeer de `write`-methode. Deze stream zal alleen gegevens lezen, dus deze kan niets doen en 0 retourneren:
+1. Implementeer de `write` methode. Deze stream leest alleen gegevens, dus deze methode kan niets doen en 0 retourneren:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-1. Implementeer de `peek`-methode. Deze retourneert de gegevens op de huidige positie zonder de stream verder te bewegen. Het meerdere keren aanroepen van `peek` zal altijd dezelfde gegevens retourneren zolang er geen gegevens worden gelezen uit de stream.
+1. Implementeer de `peek` methode. Deze retourneert de gegevens op de huidige positie zonder de stream verder te verplaatsen. Als je `peek` meerdere keren aanroept, worden steeds dezelfde gegevens geretourneerd zolang er geen gegevens uit de stream worden gelezen.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-1. Implementeer de `available`-functie. Deze retourneert hoeveel bytes kunnen worden gelezen uit de stream, of -1 als de stream compleet is. Voor deze klasse zal het maximum dat beschikbaar is nooit meer zijn dan de chunkgrootte van de HTTPClient. Wanneer deze stream wordt gebruikt in de HTTP-client, roept deze functie op om te zien hoeveel gegevens beschikbaar zijn en vraagt vervolgens dat aantal gegevens op om naar de REST API te sturen. We willen niet dat elke chunk groter is dan de chunkgrootte van de HTTP-client, dus als er meer beschikbaar is, wordt de chunkgrootte geretourneerd. Als er minder beschikbaar is, wordt wat beschikbaar is geretourneerd. Zodra alle gegevens zijn gestreamd, wordt -1 geretourneerd.
+1. Implementeer de `available` functie. Deze retourneert het aantal bytes dat uit de stream kan worden gelezen, of -1 als de stream is voltooid. Voor deze klasse is het maximum niet groter dan de blokgrootte van HTTPClient. Wanneer deze stream in de HTTP-client wordt gebruikt, roept die deze functie aan om te zien hoeveel gegevens beschikbaar zijn en vraagt vervolgens die hoeveelheid gegevens op om naar de REST API te verzenden. We willen niet dat een blok groter is dan de blokgrootte van de HTTP-client. Daarom wordt de blokgrootte geretourneerd als er meer gegevens beschikbaar zijn dan dat. Als er minder beschikbaar is, wordt de beschikbare hoeveelheid geretourneerd. Zodra alle gegevens zijn gestreamd, wordt -1 geretourneerd.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-1. Implementeer de `read`-methode om het volgende byte uit de buffer te retourneren en de positie te verhogen. Als de positie de grootte van de buffer overschrijdt, vult het de buffer met het volgende blok uit het flashgeheugen en reset de positie.
+1. Implementeer de `read` methode om de volgende byte uit de buffer te retourneren en de positie te verhogen. Als de positie de buffergrootte overschrijdt, vult de methode de buffer met het volgende blok uit het flashgeheugen en wordt de positie opnieuw ingesteld.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-1. Voeg in het `speech_to_text.h`-headerbestand een include-directive toe voor dit nieuwe headerbestand:
+1. Voeg in het `speech_to_text.h` headerbestand een include-directief toe voor dit nieuwe headerbestand:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Taak - zet de spraak om naar tekst
+### Taak - spraak naar tekst omzetten
 
-1. De spraak kan worden omgezet naar tekst door de audio naar de Spraakservice te sturen via een REST API. Deze REST API heeft een ander certificaat dan de tokenuitgever, dus voeg de volgende code toe aan het `config.h`-headerbestand om dit certificaat te definiëren:
+1. Spraak kan naar tekst worden omgezet door de audio via een REST API naar de Speech Service te verzenden. Deze REST API gebruikt een ander certificaat dan de tokenuitgever. Voeg daarom de volgende code toe aan het `config.h` headerbestand om dit certificaat te definiëren:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Voeg een constante toe aan dit bestand voor de spraak-URL zonder de locatie. Deze wordt later gecombineerd met de locatie en taal om de volledige URL te verkrijgen.
+1. Voeg aan dit bestand een constante toe voor de spraak-URL zonder de locatie. Deze wordt later gecombineerd met de locatie en taal om de volledige URL te verkrijgen.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. Voeg in het `speech_to_text.h`-headerbestand, in het `private`-gedeelte van de `SpeechToText`-klasse, een veld toe voor een WiFi Client die het spraakcertificaat gebruikt:
+1. Voeg in het `speech_to_text.h` headerbestand in de `private` sectie van de `SpeechToText` klasse een veld toe voor een WiFi-client die het spraakcertificaat gebruikt:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Stel in de `init`-methode het certificaat in op deze WiFi Client:
+1. Stel in de `init` methode het certificaat in op deze WiFi-client:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Voeg de volgende code toe aan het `public`-gedeelte van de `SpeechToText`-klasse om een methode te definiëren om spraak om te zetten naar tekst:
+1. Voeg de volgende code toe aan de `public` sectie van de `SpeechToText` klasse om een methode te definiëren die spraak naar tekst omzet:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-1. Voeg de volgende code toe aan deze methode om een HTTP-client te maken met behulp van de WiFi-client die is geconfigureerd met het spraakcertificaat, en gebruikmakend van de spraak-URL ingesteld met de locatie en taal:
+1. Voeg de volgende code toe aan deze methode om een HTTP-client te maken die de WiFi-client gebruikt die is geconfigureerd met het spraakcertificaat, en de spraak-URL gebruikt die is ingesteld met de locatie en taal:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     httpClient.begin(_speech_client, url);
     ```
 
-1. Er moeten enkele headers worden ingesteld op de verbinding:
+1. Er moeten enkele headers worden ingesteld voor de verbinding:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Dit stelt headers in voor de autorisatie met behulp van het toegangstoken, het audioformaat met behulp van de sample rate, en stelt in dat de client het resultaat als JSON verwacht.
+    Hiermee worden headers ingesteld voor de autorisatie met het toegangstoken en voor de audio-indeling met de samplefrequentie. Ook wordt ingesteld dat de client het resultaat als JSON verwacht.
 
-1. Voeg hierna de volgende code toe om de REST API-oproep te maken:
+1. Voeg hierna de volgende code toe om de REST API-aanroep uit te voeren:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,7 +452,7 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     Serial.println("Speech sent!");
     ```
 
-    Dit maakt een `FlashStream` en gebruikt deze om gegevens te streamen naar de REST API.
+    Hiermee wordt een `FlashStream` gemaakt en gebruikt om gegevens naar de REST API te streamen.
 
 1. Voeg hieronder de volgende code toe:
 
@@ -483,13 +483,13 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     }
     ```
 
-    Deze code controleert de responscode.
+    Deze code controleert de antwoordcode.
 
-    Als het 200 is, de code voor succes, dan wordt het resultaat opgehaald, gedecodeerd van JSON, en wordt de eigenschap `DisplayText` ingesteld in de `text`-variabele. Dit is de eigenschap waarin de tekstversie van de spraak wordt geretourneerd.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Als de responscode 401 is, dan is het toegangstoken verlopen (deze tokens zijn slechts 10 minuten geldig). Een nieuw toegangstoken wordt aangevraagd en de oproep wordt opnieuw gedaan.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Anders wordt een fout naar de seriële monitor gestuurd en blijft de `text` leeg.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
 1. Voeg de volgende code toe aan het einde van deze methode om de HTTP-client te sluiten en de tekst te retourneren:
 
@@ -499,14 +499,14 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     return text;
     ```
 
-1. Roep in `main.cpp` deze nieuwe `convertSpeechToText`-methode aan in de `processAudio`-functie en log de spraak naar de seriële monitor:
+1. Roep in `main.cpp` deze nieuwe `convertSpeechToText` methode aan in de `processAudio` functie en schrijf vervolgens de herkende spraak naar de seriële monitor:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Bouw deze code, upload deze naar je Wio Terminal en test het via de seriële monitor. Zodra je `Ready` ziet in de seriële monitor, druk op de C-knop (de knop aan de linkerkant, het dichtst bij de aan/uit-schakelaar) en spreek. 4 seconden audio worden opgenomen en vervolgens omgezet naar tekst.
+1. Bouw deze code, upload hem naar je Wio Terminal en test hem via de seriële monitor. Zodra je `Ready` in de seriële monitor ziet, druk je op de C-knop (de knop aan de linkerkant, het dichtst bij de aan/uit-schakelaar)en spreek je. Er wordt 4 seconden audio opgenomen en die wordt vervolgens naar tekst omgezet.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ De audio kan naar de spraakservice worden gestuurd via de REST API. Om de spraak
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Je kunt deze code vinden in de [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) map.
+> 💁 Je vindt deze code in de map [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Je spraak-naar-tekst-programma was een succes!
+😀 Je programma voor spraak naar tekst werkt!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

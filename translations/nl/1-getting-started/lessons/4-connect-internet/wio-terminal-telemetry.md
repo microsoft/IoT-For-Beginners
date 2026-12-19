@@ -1,18 +1,18 @@
-# Bedien je nachtlampje via het internet - Wio Terminal
+# Bedien je nachtlampje via internet - Wio Terminal
 
-In dit deel van de les stuur je telemetrie met lichtniveaus van je Wio Terminal naar de MQTT-broker.
+In dit deel van de les verstuur je telemetrie met lichtniveaus van je Wio Terminal naar de MQTT-broker.
 
-## Installeer de JSON Arduino-bibliotheken
+## Installeer de JSON-bibliotheken voor Arduino
 
-Een populaire manier om berichten via MQTT te verzenden is door gebruik te maken van JSON. Er is een Arduino-bibliotheek voor JSON die het lezen en schrijven van JSON-documenten eenvoudiger maakt.
+Een populaire manier om berichten via MQTT te versturen is met JSON. Er is een Arduino-bibliotheek voor JSON die het lezen en schrijven van JSON-documenten eenvoudiger maakt.
 
 ### Taak
 
 Installeer de Arduino JSON-bibliotheek.
 
-1. Open het nachtlampproject in VS Code.
+1. Open het nachtlampjesproject in VS Code.
 
-1. Voeg de volgende regel toe aan de `lib_deps` lijst in het `platformio.ini` bestand:
+1. Voeg het volgende toe als extra regel aan de `lib_deps` lijst in het `platformio.ini` bestand:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
@@ -22,29 +22,29 @@ Installeer de Arduino JSON-bibliotheek.
 
 ## Telemetrie publiceren
 
-De volgende stap is het maken van een JSON-document met telemetrie en dit verzenden naar de MQTT-broker.
+De volgende stap is een JSON-document met telemetrie maken en dit naar de MQTT-broker versturen.
 
 ### Taak - telemetrie publiceren
 
 Publiceer telemetrie naar de MQTT-broker.
 
-1. Voeg de volgende code toe aan de onderkant van het `config.h` bestand om de telemetrie-topicnaam voor de MQTT-broker te definiëren:
+1. Voeg de volgende code toe aan het einde van het `config.h` bestand om de naam van het telemetrieonderwerp voor de MQTT-broker te definiëren:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    De `CLIENT_TELEMETRY_TOPIC` is de topic waar het apparaat lichtniveaus naar zal publiceren.
+    De `CLIENT_TELEMETRY_TOPIC` is het onderwerp waarnaar het apparaat lichtniveaus publiceert.
 
-1. Open het `main.cpp` bestand.
+1. Open het `main.cpp` bestand
 
-1. Voeg de volgende `#include` directive toe aan de bovenkant van het bestand:
+1. Voeg de volgende `#include` directive toe bovenaan het bestand:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Voeg de volgende code toe binnen de `loop` functie, net vóór de `delay`:
+1. Voeg de volgende code toe binnen de `loop` functie, vlak vóór de `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Publiceer telemetrie naar de MQTT-broker.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Deze code leest het lichtniveau en maakt een JSON-document met behulp van ArduinoJson dat dit niveau bevat. Dit wordt vervolgens geserialiseerd naar een string en gepubliceerd op de telemetrie-MQTT-topic door de MQTT-client.
+    Deze code leest het lichtniveau uit en maakt met ArduinoJson een JSON-document met dit niveau. Dit wordt vervolgens geserialiseerd naar een tekenreeks en door de MQTT-client gepubliceerd op het MQTT-telemetrieonderwerp.
 
-1. Upload de code naar je Wio Terminal en gebruik de Serial Monitor om de lichtniveaus te zien die naar de MQTT-broker worden verzonden.
+1. Upload de code naar je Wio Terminal en gebruik de seriële monitor om de lichtniveaus te bekijken die naar de MQTT-broker worden verstuurd.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Publiceer telemetrie naar de MQTT-broker.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Je kunt deze code vinden in de [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) map.
+> 💁 Je vindt deze code in de map [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
-😀 Je hebt met succes telemetrie vanaf je apparaat verzonden.
+😀 Je hebt met succes telemetrie vanaf je apparaat verstuurd.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
 # Audio opnemen - Raspberry Pi
 
-In dit deel van de les ga je code schrijven om audio op te nemen met je Raspberry Pi. De audio-opname wordt bediend met een knop.
+In dit deel van de les schrijf je code om audio op te nemen met je Raspberry Pi. De audio-opname wordt bediend met een knop.
 
 ## Hardware
 
 De Raspberry Pi heeft een knop nodig om de audio-opname te bedienen.
 
-De knop die je gaat gebruiken is een Grove-knop. Dit is een digitale sensor die een signaal aan of uit zet. Deze knoppen kunnen worden geconfigureerd om een hoog signaal te sturen wanneer de knop wordt ingedrukt, en laag wanneer dat niet het geval is, of laag wanneer ingedrukt en hoog wanneer niet.
+De knop die je gaat gebruiken is een Grove-knop. Dit is een digitale sensor die een signaal aan- of uitzet. Deze knoppen kunnen zo worden ingesteld dat ze een hoog signaal geven wanneer de knop wordt ingedrukt en een laag signaal wanneer dat niet zo is, of een laag signaal wanneer de knop wordt ingedrukt en een hoog signaal wanneer dat niet zo is.
 
-Als je een ReSpeaker 2-Mics Pi HAT als microfoon gebruikt, hoef je geen knop aan te sluiten, omdat deze HAT al een knop heeft. Ga door naar de volgende sectie.
+Als je een ReSpeaker 2-Mics Pi HAT als microfoon gebruikt, hoef je geen knop aan te sluiten, want deze HAT heeft er al een ingebouwd. Ga verder naar het volgende gedeelte.
 
-### Sluit de knop aan
+### De knop aansluiten
 
-De knop kan worden aangesloten op de Grove Base Hat.
+De knop kan worden aangesloten op de Grove Base HAT.
 
-#### Taak - sluit de knop aan
+#### Opdracht - de knop aansluiten
 
 ![Een Grove-knop](../../../../../translated_images/nl/grove-button.a70cfbb809a85636.webp)
 
-1. Steek één uiteinde van een Grove-kabel in de aansluiting op de knopmodule. Het past maar op één manier.
+1. Steek het ene uiteinde van een Grove-kabel in de aansluiting op de knopmodule. De kabel past er maar op één manier in.
 
-1. Met de Raspberry Pi uitgeschakeld, sluit je het andere uiteinde van de Grove-kabel aan op de digitale aansluiting gemarkeerd als **D5** op de Grove Base Hat die op de Pi is aangesloten. Deze aansluiting is de tweede van links, op de rij aansluitingen naast de GPIO-pinnen.
+1. Sluit terwijl de Raspberry Pi is uitgeschakeld het andere uiteinde van de Grove-kabel aan op de digitale aansluiting met de markering **D5** op de Grove Base HAT die op de Pi is aangesloten. Deze aansluiting is de tweede van links, in de rij aansluitingen naast de GPIO-pinnen.
 
 ![De Grove-knop aangesloten op aansluiting D5](../../../../../translated_images/nl/pi-button.c7a1a4f55943341c.webp)
 
 ## Audio opnemen
 
-Je kunt audio opnemen van de microfoon met behulp van Python-code.
+Je kunt audio opnemen met de microfoon door Python-code te gebruiken.
 
-### Taak - audio opnemen
+### Opdracht - audio opnemen
 
-1. Zet de Pi aan en wacht tot deze is opgestart.
+1. Zet de Pi aan en wacht tot deze is opgestart
 
-1. Start VS Code, direct op de Pi of via de Remote SSH-extensie.
+1. Start VS Code rechtstreeks op de Pi of maak verbinding via de Remote SSH-extensie.
 
 1. Het PyAudio Pip-pakket bevat functies om audio op te nemen en af te spelen. Dit pakket is afhankelijk van enkele audiobibliotheken die eerst moeten worden geïnstalleerd. Voer de volgende opdrachten uit in de terminal om deze te installeren:
 
@@ -47,9 +47,9 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
     pip3 install pyaudio
     ```
 
-1. Maak een nieuwe map genaamd `smart-timer` en voeg een bestand genaamd `app.py` toe aan deze map.
+1. Maak een nieuwe map met de naam `smart-timer` en voeg een bestand met de naam `app.py` toe aan deze map.
 
-1. Voeg de volgende imports toe aan de bovenkant van dit bestand:
+1. Voeg de volgende imports bovenaan dit bestand toe:
 
     ```python
     import io
@@ -60,26 +60,26 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
     from grove.factory import Factory
     ```
 
-    Hiermee worden de `pyaudio`-module, enkele standaard Python-modules om wave-bestanden te verwerken, en de `grove.factory`-module geïmporteerd om een `Factory` te gebruiken voor het maken van een knopklasse.
+    Dit importeert de `pyaudio` module, enkele standaardmodules van Python om WAV-bestanden te verwerken, en de `grove.factory` module om een `Factory` te importeren en een knopklasse te maken.
 
 1. Voeg hieronder code toe om een Grove-knop te maken.
 
-    Als je de ReSpeaker 2-Mics Pi HAT gebruikt, gebruik dan de volgende code:
+    Gebruik de volgende code als je de ReSpeaker 2-Mics Pi HAT gebruikt:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Hiermee wordt een knop gemaakt op poort **D17**, de poort waarop de knop van de ReSpeaker 2-Mics Pi HAT is aangesloten. Deze knop is ingesteld om een laag signaal te sturen wanneer ingedrukt.
+    Hiermee wordt een knop gemaakt op poort **D17**, de poort waarop de knop op de ReSpeaker 2-Mics Pi HAT is aangesloten. Deze knop is zo ingesteld dat hij een laag signaal verstuurt wanneer hij wordt ingedrukt.
 
-    Als je de ReSpeaker 2-Mics Pi HAT niet gebruikt, maar een Grove-knop die is aangesloten op de Base Hat, gebruik dan deze code:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Hiermee wordt een knop gemaakt op poort **D5**, die is ingesteld om een hoog signaal te sturen wanneer ingedrukt.
+    Hiermee wordt een knop gemaakt op poort **D5** die zo is ingesteld dat hij een hoog signaal verstuurt wanneer hij wordt ingedrukt.
 
 1. Maak hieronder een instantie van de PyAudio-klasse om audio te verwerken:
 
@@ -87,32 +87,32 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
     audio = pyaudio.PyAudio()
     ```
 
-1. Declareer het hardwarekaartnummer voor de microfoon en luidspreker. Dit is het nummer van de kaart dat je eerder in deze les hebt gevonden door `arecord -l` en `aplay -l` uit te voeren.
+1. Geef het hardwarenummer op van de kaart voor de microfoon en de luidspreker. Dit is het nummer van de kaart dat je hebt gevonden door eerder in deze les `arecord -l` uit te voeren `aplay -l` .
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Vervang `<microphone card number>` door het nummer van de microfoonkaart.
+    Vervang `<microphone card number>` door het nummer van je microfoonkaart.
 
-    Vervang `<speaker card number>` door het nummer van de luidsprekerkaart, hetzelfde nummer dat je hebt ingesteld in het `alsa.conf`-bestand.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Declareer hieronder de sample rate die je wilt gebruiken voor de audio-opname en -weergave. Je moet deze mogelijk aanpassen afhankelijk van de hardware die je gebruikt.
+1. Geef hieronder de samplefrequentie op die voor het opnemen en afspelen van audio moet worden gebruikt. Mogelijk moet je deze waarde aanpassen, afhankelijk van de hardware die je gebruikt.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Als je later bij het uitvoeren van deze code fouten krijgt met betrekking tot de sample rate, verander deze waarde dan naar `44100` of `16000`. Hoe hoger de waarde, hoe beter de geluidskwaliteit.
+    Als je later bij het uitvoeren van deze code fouten over de samplefrequentie krijgt, wijzig deze waarde dan in `44100` of `16000`. Hoe hoger de waarde, hoe beter de geluidskwaliteit.
 
-1. Maak hieronder een nieuwe functie genaamd `capture_audio`. Deze wordt aangeroepen om audio op te nemen van de microfoon:
+1. Maak hieronder een nieuwe functie met de naam `capture_audio`. Deze wordt aangeroepen om audio op te nemen met de microfoon:
 
     ```python
     def capture_audio():
     ```
 
-1. Voeg binnen deze functie het volgende toe om de audio op te nemen:
+1. Voeg in deze functie het volgende toe om audio op te nemen:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,13 +131,13 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
     stream.close()
     ```
 
-    Deze code opent een audio-invoerstroom met behulp van het PyAudio-object. Deze stroom neemt audio op van de microfoon bij 16KHz, waarbij het wordt vastgelegd in buffers van 4096 bytes groot.
+    Deze code opent een audio-invoerstroom met het PyAudio-object. Deze stroom neemt audio op met de microfoon op 16 kHz, in buffers van 4096 bytes.
 
-    De code loopt vervolgens door terwijl de Grove-knop is ingedrukt, waarbij deze 4096-byte buffers telkens in een array worden gelezen.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Je kunt meer lezen over de opties die worden doorgegeven aan de `open`-methode in de [PyAudio-documentatie](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Zodra de knop wordt losgelaten, wordt de stroom gestopt en gesloten.
+    Once the button is released, the stream is stopped and closed.
 
 1. Voeg het volgende toe aan het einde van deze functie:
 
@@ -153,9 +153,9 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
     return wav_buffer
     ```
 
-    Deze code maakt een binair buffer en schrijft alle opgenomen audio erin als een [WAV-bestand](https://wikipedia.org/wiki/WAV). Dit is een standaard manier om ongecomprimeerde audio naar een bestand te schrijven. Deze buffer wordt vervolgens geretourneerd.
+    Deze code maakt een binaire buffer en schrijft alle opgenomen audio ernaar als een [WAV-bestand](https://wikipedia.org/wiki/WAV). Dit is een standaardmanier om niet-gecomprimeerde audio naar een bestand te schrijven. Deze buffer wordt vervolgens teruggegeven.
 
-1. Voeg de volgende `play_audio`-functie toe om de audiobuffer af te spelen:
+1. Voeg de volgende `play_audio` functie toe om de audiobuffer af te spelen:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
             stream.close()
     ```
 
-    Deze functie opent een andere audiostroom, dit keer voor uitvoer - om de audio af te spelen. Het gebruikt dezelfde instellingen als de invoerstroom. De buffer wordt vervolgens geopend als een wave-bestand en in 4096-byte stukken naar de uitvoerstroom geschreven, waardoor de audio wordt afgespeeld. De stroom wordt daarna gesloten.
+    Deze functie opent een andere audiostroom, dit keer voor uitvoer, om de audio af te spelen. Dezelfde instellingen worden gebruikt als voor de invoerstroom. De buffer wordt vervolgens geopend als WAV-bestand en in stukken van 4096 bytes naar de uitvoerstroom geschreven, zodat de audio wordt afgespeeld. Daarna wordt de stroom gesloten.
 
-1. Voeg de volgende code toe onder de `capture_audio`-functie om te blijven herhalen totdat de knop wordt ingedrukt. Zodra de knop wordt ingedrukt, wordt de audio opgenomen en vervolgens afgespeeld.
+1. Voeg de volgende code toe onder de `capture_audio` functie om te blijven herhalen totdat de knop wordt ingedrukt. Zodra de knop wordt ingedrukt, wordt de audio opgenomen en vervolgens afgespeeld.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
         play_audio(buffer)
     ```
 
-1. Voer de code uit. Druk op de knop en spreek in de microfoon. Laat de knop los wanneer je klaar bent, en je hoort de opname.
+1. Voer de code uit. Druk op de knop en spreek in de microfoon. Laat de knop los wanneer je klaar bent; je hoort dan de opname.
 
-    Je kunt enkele ALSA-fouten krijgen wanneer de PyAudio-instantie wordt gemaakt. Dit komt door configuratie op de Pi voor audiodevices die je niet hebt. Je kunt deze fouten negeren.
+    Mogelijk krijg je enkele ALSA-fouten wanneer de PyAudio-instantie wordt aangemaakt. Dit komt door de configuratie van audioapparaten op de Pi die je niet hebt. Je kunt deze fouten negeren.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -206,13 +206,15 @@ Je kunt audio opnemen van de microfoon met behulp van Python-code.
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    verander dan de `rate` naar 44100 of 16000.
+    wijzig dan de `rate` in 44100 of 16000.
 
-> 💁 Je kunt deze code vinden in de [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) map.
+> 💁 Je vindt deze code in de map [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
-😀 Je audiorecorderprogramma is een succes!
+😀 Je programma voor audio-opnamen werkt!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

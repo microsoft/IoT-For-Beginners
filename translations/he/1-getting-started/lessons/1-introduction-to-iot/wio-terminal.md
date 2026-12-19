@@ -1,89 +1,89 @@
 # Wio Terminal
 
-ה-[Wio Terminal מבית Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) הוא מיקרו-בקר תואם Arduino, עם WiFi וחיישנים ומפעילים מובנים, וכן יציאות להוספת חיישנים ומפעילים נוספים, באמצעות מערכת חומרה הנקראת [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+התקן [Wio Terminal של Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) הוא מיקרו-בקר תואם Arduino, עם WiFi וחיישנים ומפעילים מובנים, וכן יציאות להוספת חיישנים ומפעילים באמצעות מערכת חומרה בשם [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![Wio Terminal מבית Seeed Studios](../../../../../translated_images/he/wio-terminal.b8299ee16587db9a.webp)
+![Wio Terminal של Seeed Studios](../../../../../translated_images/he/wio-terminal.b8299ee16587db9a.webp)
 
 ## הגדרה
 
-כדי להשתמש ב-Wio Terminal, תצטרכו להתקין תוכנה חינמית במחשב שלכם. בנוסף, תצטרכו לעדכן את הקושחה של ה-Wio Terminal לפני שתוכלו לחבר אותו ל-WiFi.
+כדי להשתמש ב-Wio Terminal, יש להתקין תוכנות חינמיות במחשב. יש גם לעדכן את הקושחה של Wio Terminal לפני שניתן יהיה לחבר אותו ל-WiFi.
 
 ### משימה - הגדרה
 
-התקינו את התוכנה הנדרשת ועדכנו את הקושחה.
+התקינו את התוכנות הנדרשות ועדכנו את הקושחה.
 
-1. התקינו את Visual Studio Code (VS Code). זהו העורך שבו תשתמשו לכתיבת קוד המכשיר שלכם ב-C/C++. עיינו ב-[תיעוד של VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) להוראות התקנה.
+1. התקינו את Visual Studio Code (VS Code). זהו העורך שבו תשתמשו כדי לכתוב את הקוד של ההתקן ב-C/C++. עיינו בתיעוד [של VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) לקבלת הוראות להתקנת VS Code.
 
-    > 💁 סביבת פיתוח פופולרית נוספת לפיתוח Arduino היא [Arduino IDE](https://www.arduino.cc/en/software). אם אתם כבר מכירים את הכלי הזה, תוכלו להשתמש בו במקום VS Code ו-PlatformIO, אך השיעורים יספקו הוראות בהתבסס על שימוש ב-VS Code.
+    > 💁 סביבת פיתוח משולבת נוספת ופופולרית לפיתוח ב-Arduino היא [Arduino IDE](https://www.arduino.cc/en/software). אם אתם כבר מכירים את הכלי הזה, תוכלו להשתמש בו במקום VS Code ו-PlatformIO, אך ההוראות בשיעורים מבוססות על שימוש ב-VS Code.
 
-1. התקינו את הרחבת PlatformIO עבור VS Code. זו הרחבה ל-VS Code שתומכת בתכנות מיקרו-בקרים ב-C/C++. עיינו ב-[תיעוד הרחבת PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) להוראות התקנה. הרחבה זו תלויה בהרחבת Microsoft C/C++ כדי לעבוד עם קוד C ו-C++, והיא מותקנת אוטומטית עם התקנת PlatformIO.
+1. התקינו את ההרחבה PlatformIO ל-VS Code. זוהי הרחבה ל-VS Code התומכת בתכנות מיקרו-בקרים ב-C/C++. עיינו בתיעוד [של ההרחבה PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) לקבלת הוראות להתקנת ההרחבה ב-VS Code. הרחבה זו תלויה בהרחבת Microsoft C/C++ לעבודה עם קוד C ו-C++, והרחבת C/C++ מותקנת אוטומטית בעת התקנת PlatformIO.
 
-1. חברו את ה-Wio Terminal למחשב שלכם. ל-Wio Terminal יש יציאת USB-C בתחתית, ויש לחבר אותה ליציאת USB במחשב שלכם. ה-Wio Terminal מגיע עם כבל USB-C ל-USB-A, אך אם במחשב שלכם יש רק יציאות USB-C, תצטרכו כבל USB-C או מתאם USB-A ל-USB-C.
+1. חברו את Wio Terminal למחשב. בתחתית Wio Terminal יש יציאת USB-C, שאותה יש לחבר ליציאת USB במחשב. Wio Terminal מגיע עם כבל USB-C ל-USB-A, אך אם במחשב שלכם יש רק יציאות USB-C, תזדקקו לכבל USB-C או למתאם USB-A ל-USB-C.
 
-1. עקבו אחר ההוראות בתיעוד [Wio Terminal Wiki WiFi Overview](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) כדי להגדיר את ה-Wio Terminal ולעדכן את הקושחה.
+1. פעלו לפי ההוראות [בתיעוד סקירת ה-WiFi ב-Wio Terminal Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) כדי להגדיר את Wio Terminal ולעדכן את הקושחה.
 
 ## שלום עולם
 
-נהוג להתחיל עם שפה או טכנולוגיה חדשה על ידי יצירת אפליקציית 'שלום עולם' - אפליקציה קטנה שמציגה טקסט כמו `"Hello World"` כדי לוודא שכל הכלים מוגדרים כראוי.
+נהוג להתחיל לעבוד עם שפת תכנות או טכנולוגיה חדשה באמצעות יצירת יישום 'Hello World' - יישום קטן שמפיק פלט כמו הטקסט `"Hello World"` כדי להראות שכל הכלים מוגדרים כראוי.
 
-אפליקציית שלום עולם עבור ה-Wio Terminal תוודא ש-VS Code מותקן כראוי עם PlatformIO ומוכן לפיתוח מיקרו-בקרים.
+יישום Hello World עבור Wio Terminal יאפשר לוודא ש-Visual Studio Code מותקן כראוי עם PlatformIO ומוגדר לפיתוח למיקרו-בקרים.
 
 ### יצירת פרויקט PlatformIO
 
-השלב הראשון הוא יצירת פרויקט חדש באמצעות PlatformIO המוגדר עבור ה-Wio Terminal.
+השלב הראשון הוא יצירת פרויקט חדש באמצעות PlatformIO, המוגדר עבור Wio Terminal.
 
 #### משימה - יצירת פרויקט PlatformIO
 
-צרו את פרויקט ה-PlatformIO.
+צרו את פרויקט PlatformIO.
 
-1. חברו את ה-Wio Terminal למחשב שלכם
+1. חברו את Wio Terminal למחשב
 
 1. הפעילו את VS Code
 
-1. סמל PlatformIO יופיע בסרגל התפריט הצדדי:
+1. הסמל של PlatformIO יופיע בסרגל התפריט הצדדי:
 
-    ![אפשרות התפריט של PlatformIO](../../../../../translated_images/he/vscode-platformio-menu.297be26b9733e5c4.webp)
+    ![אפשרות PlatformIO בתפריט](../../../../../translated_images/he/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    בחרו באפשרות זו, ואז בחרו *PIO Home -> Open*
+    בחרו בפריט זה בתפריט, ואז בחרו *PIO Home -> Open*
 
     ![אפשרות הפתיחה של PlatformIO](../../../../../translated_images/he/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. במסך הפתיחה, בחרו בכפתור **+ New Project**
+1. במסך הפתיחה, בחרו בלחצן **+ New Project** כדי ליצור פרויקט חדש
 
-    ![כפתור הפרויקט החדש](../../../../../translated_images/he/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
+    ![הלחצן ליצירת פרויקט חדש](../../../../../translated_images/he/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. הגדירו את הפרויקט ב-*Project Wizard*:
+1. הגדירו את הפרויקט באמצעות *Project Wizard*:
 
-    1. תנו שם לפרויקט שלכם `nightlight`
+    1. תנו לפרויקט שלכם את השם `nightlight`
 
-    1. בתפריט הנפתח *Board*, הקלידו `WIO` כדי לסנן את הלוחות, ובחרו *Seeeduino Wio Terminal*
+    1. בתפריט הנפתח *Board* הקלידו `WIO` כדי לסנן את הלוחות, ובחרו *Seeeduino Wio Terminal*
 
-    1. השאירו את *Framework* כ-*Arduino*
+    1. השאירו את *Framework* כ- *Arduino*
 
-    1. השאירו את תיבת הסימון *Use default location* מסומנת, או בטלו אותה ובחרו מיקום לפרויקט שלכם
+    1. השאירו את תיבת הסימון *Use default location* מסומנת, או בטלו את הסימון ובחרו מיקום לפרויקט
 
-    1. לחצו על כפתור **Finish**
+    1. בחרו בלחצן **Finish** כדי לסיים
 
-    ![אשף הפרויקט המושלם](../../../../../translated_images/he/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![אשף הפרויקט לאחר השלמת ההגדרות](../../../../../translated_images/he/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO יוריד את הרכיבים הדרושים לו כדי לקמפל קוד עבור ה-Wio Terminal ויצור את הפרויקט שלכם. זה עשוי לקחת כמה דקות.
+    PlatformIO יוריד את הרכיבים הדרושים להידור קוד עבור Wio Terminal וייצור את הפרויקט. פעולה זו עשויה להימשך מספר דקות.
 
-### חקר פרויקט PlatformIO
+### בחינת פרויקט PlatformIO
 
-סייר VS Code יציג מספר קבצים ותיקיות שנוצרו על ידי אשף PlatformIO.
+סייר הקבצים של VS Code יציג כמה קבצים ותיקיות שנוצרו על ידי האשף של PlatformIO.
 
 #### תיקיות
 
-* `.pio` - תיקייה זו מכילה נתונים זמניים ש-PlatformIO זקוק להם, כמו ספריות או קוד מקומפל. היא נוצרת מחדש אוטומטית אם נמחקת, ואין צורך להוסיף אותה לשליטה בקוד מקור אם אתם משתפים את הפרויקט שלכם באתרים כמו GitHub.
-* `.vscode` - תיקייה זו מכילה את התצורה שבה משתמשים PlatformIO ו-VS Code. היא נוצרת מחדש אוטומטית אם נמחקת, ואין צורך להוסיף אותה לשליטה בקוד מקור אם אתם משתפים את הפרויקט שלכם באתרים כמו GitHub.
-* `include` - תיקייה זו מיועדת לקבצי כותרת חיצוניים הנדרשים בעת הוספת ספריות נוספות לקוד שלכם. לא תשתמשו בתיקייה זו באף אחד מהשיעורים הללו.
-* `lib` - תיקייה זו מיועדת לספריות חיצוניות שתרצו לקרוא להן מתוך הקוד שלכם. לא תשתמשו בתיקייה זו באף אחד מהשיעורים הללו.
-* `src` - תיקייה זו מכילה את קוד המקור הראשי של האפליקציה שלכם. בתחילה, היא תכיל קובץ יחיד - `main.cpp`.
-* `test` - תיקייה זו מיועדת למבחני יחידה עבור הקוד שלכם.
+* `.pio` - תיקייה זו מכילה נתונים זמניים ש-PlatformIO זקוק להם, כגון ספריות או קוד מהודר. היא נוצרת מחדש באופן אוטומטי אם היא נמחקת, ואין צורך להוסיף אותה לבקרת גרסאות אם משתפים את הפרויקט באתרים כגון GitHub.
+* `.vscode` - תיקייה זו מכילה את ההגדרות המשמשות את PlatformIO ואת VS Code. היא נוצרת מחדש באופן אוטומטי אם היא נמחקת, ואין צורך להוסיף אותה לבקרת גרסאות אם משתפים את הפרויקט באתרים כגון GitHub.
+* `include` - תיקייה זו מיועדת לקובצי כותרת חיצוניים הנדרשים בעת הוספת ספריות לקוד. לא תשתמשו בתיקייה זו באף אחד מהשיעורים.
+* `lib` - תיקייה זו מיועדת לספריות חיצוניות שברצונכם לקרוא להן מהקוד. לא תשתמשו בתיקייה זו באף אחד מהשיעורים.
+* `src` - תיקייה זו מכילה את קוד המקור הראשי של היישום. בתחילה היא תכיל קובץ יחיד - `main.cpp`.
+* `test` - בתיקייה זו ניתן לשים בדיקות יחידה לקוד
 
 #### קבצים
 
-* `main.cpp` - קובץ זה בתיקיית `src` מכיל את נקודת הכניסה לאפליקציה שלכם. פתחו את הקובץ, והוא יכיל את הקוד הבא:
+* `main.cpp` - קובץ זה בתיקייה `src` מכיל את נקודת הכניסה ליישום. פתחו את הקובץ והוא יכיל את הקוד הבא:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@
     }
     ```
 
-    כאשר המכשיר מופעל, מסגרת Arduino תריץ את הפונקציה `setup` פעם אחת, ואז תריץ את הפונקציה `loop` שוב ושוב עד שהמכשיר יכבה.
+    כאשר ההתקן מופעל, מסגרת העבודה של Arduino תפעיל את הפונקציה `setup` פעם אחת, ולאחר מכן תפעיל את הפונקציה `loop` שוב ושוב עד לכיבוי ההתקן.
 
-* `.gitignore` - קובץ זה מפרט את הקבצים והתיקיות שיש להתעלם מהם בעת הוספת הקוד שלכם לשליטה בקוד מקור, כמו העלאה למאגר ב-GitHub.
+* `.gitignore` - קובץ זה מפרט את הקבצים והתיקיות שיש להתעלם מהם בעת הוספת הקוד לבקרת גרסאות באמצעות git, למשל בעת העלאה למאגר ב-GitHub.
 
-* `platformio.ini` - קובץ זה מכיל תצורה עבור המכשיר והאפליקציה שלכם. פתחו את הקובץ, והוא יכיל את הקוד הבא:
+* `platformio.ini` - קובץ זה מכיל הגדרות עבור ההתקן והיישום. פתחו את הקובץ והוא יכיל את הקוד הבא:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,21 +110,21 @@
     framework = arduino
     ```
 
-    הסעיף `[env:seeed_wio_terminal]` מכיל תצורה עבור ה-Wio Terminal. ניתן להגדיר מספר סעיפי `env` כך שהקוד שלכם יוכל להיות מקומפל עבור מספר לוחות.
+    המקטע `[env:seeed_wio_terminal]` מכיל הגדרות עבור Wio Terminal. אפשר להגדיר כמה מקטעי `env` כדי שניתן יהיה להדר את הקוד עבור כמה לוחות.
 
-    הערכים האחרים תואמים את התצורה מאשף הפרויקט:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` מגדיר את החומרה שבה משתמש ה-Wio Terminal (מיקרו-בקר מבוסס ATSAMD51)
-  * `board = seeed_wio_terminal` מגדיר את סוג לוח המיקרו-בקר (ה-Wio Terminal)
-  * `framework = arduino` מגדיר שהפרויקט הזה משתמש במסגרת Arduino.
+  * `platform = atmelsam` מגדיר את החומרה שבה משתמש Wio Terminal (מיקרו-בקר המבוסס על ATSAMD51)
+  * `board = seeed_wio_terminal` מגדיר את סוג לוח המיקרו-בקר (Wio Terminal)
+  * `framework = arduino` מגדיר שהפרויקט משתמש במסגרת העבודה Arduino.
 
-### כתיבת אפליקציית שלום עולם
+### כתיבת יישום Hello World
 
-כעת אתם מוכנים לכתוב את אפליקציית שלום עולם.
+כעת אתם מוכנים לכתוב את יישום Hello World.
 
-#### משימה - כתיבת אפליקציית שלום עולם
+#### משימה - כתיבת יישום Hello World
 
-כתבו את אפליקציית שלום עולם.
+כתבו את יישום Hello World.
 
 1. פתחו את הקובץ `main.cpp` ב-VS Code
 
@@ -150,45 +150,45 @@
     }
     ```
 
-    הפונקציה `setup` מאתחלת חיבור ליציאת הסריאל - במקרה זה, יציאת ה-USB שמשמשת לחיבור ה-Wio Terminal למחשב שלכם. הפרמטר `9600` הוא [קצב הסמל](https://wikipedia.org/wiki/Symbol_rate), או מהירות שבה נתונים יישלחו דרך יציאת הסריאל בביטים לשנייה. הגדרה זו אומרת ש-9,600 ביטים (0s ו-1s) של נתונים נשלחים בכל שנייה. לאחר מכן היא ממתינה שהיציאה הסריאלית תהיה מוכנה.
+    הפונקציה `setup` מאתחלת חיבור ליציאה הטורית - במקרה זה, יציאת ה-USB המשמשת לחיבור Wio Terminal למחשב. הפרמטר `9600` הוא [קצב הבאוד](https://wikipedia.org/wiki/Symbol_rate) (המכונה גם קצב הסמלים), או המהירות שבה הנתונים יישלחו דרך היציאה הטורית, בסיביות לשנייה. הגדרה זו פירושה ש-9,600 סיביות (אפסים ואחדות) של נתונים נשלחות בכל שנייה. לאחר מכן הפונקציה ממתינה עד שהיציאה הטורית תהיה מוכנה.
 
-    הפונקציה `loop` שולחת את השורה `Hello World!` ליציאה הסריאלית, כך שהדמויות של `Hello World!` יחד עם תו שורה חדשה יישלחו. לאחר מכן היא ישנה למשך 5,000 מילישניות או 5 שניות. לאחר סיום הפונקציה `loop`, היא מופעלת שוב, ושוב, וכן הלאה כל עוד המיקרו-בקר מופעל.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. הכניסו את ה-Wio Terminal למצב העלאה. תצטרכו לעשות זאת בכל פעם שתעלו קוד חדש למכשיר:
+1. העבירו את Wio Terminal למצב העלאה. יש לעשות זאת בכל פעם שמעלים קוד חדש להתקן:
 
-    1. משכו את מתג ההפעלה מטה פעמיים במהירות - הוא יחזור למצב הפעלה בכל פעם.
+    1. משכו את מתג ההפעלה כלפי מטה פעמיים במהירות - הוא יחזור למצב הפעיל בכל פעם.
 
-    1. בדקו את נורית הסטטוס הכחולה בצד ימין של יציאת ה-USB. היא אמורה להבהב.
+    1. בדקו את נורית המצב הכחולה שמימין ליציאת ה-USB. היא אמורה להבהב בפעימות.
+    
+    [![סרטון המציג כיצד להעביר את Wio Terminal למצב העלאה](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    
+    לחצו על התמונה למעלה לצפייה בסרטון המדגים כיצד לעשות זאת.
 
-    [![סרטון שמראה כיצד להכניס את ה-Wio Terminal למצב העלאה](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+1. בנו והעלו את הקוד אל Wio Terminal
 
-    לחצו על התמונה למעלה לצפייה בסרטון שמראה כיצד לעשות זאת.
-
-1. קומפלו והעלו את הקוד ל-Wio Terminal
-
-    1. פתחו את תפריט הפקודות של VS Code
+    1. פתחו את לוח הפקודות של VS Code
 
     1. הקלידו `PlatformIO Upload` כדי לחפש את אפשרות ההעלאה, ובחרו *PlatformIO: Upload*
 
-        ![אפשרות ההעלאה של PlatformIO בתפריט הפקודות](../../../../../translated_images/he/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![אפשרות ההעלאה של PlatformIO בלוח הפקודות](../../../../../translated_images/he/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO יקומפל את הקוד באופן אוטומטי אם יש צורך לפני ההעלאה.
+        PlatformIO יבנה את הקוד אוטומטית לפני ההעלאה, אם הדבר נדרש.
 
-    1. הקוד יקומפל ויועלה ל-Wio Terminal
+    1. הקוד יהודר ויועלה אל Wio Terminal
 
-        > 💁 אם אתם משתמשים ב-macOS, תופיע התראה על *DISK NOT EJECTED PROPERLY*. זה קורה מכיוון שה-Wio Terminal מותקן ככונן כחלק מתהליך ההעלאה, והוא מנותק כאשר הקוד המקומפל נכתב למכשיר. ניתן להתעלם מההתראה הזו.
+        > 💁 אם אתם משתמשים ב-macOS, תופיע הודעת *DISK NOT EJECTED PROPERLY* . הסיבה לכך היא ש-Wio Terminal מחובר ככונן כחלק מתהליך צריבת הקושחה, ומנותק כאשר הקוד המהודר נכתב להתקן. אפשר להתעלם מההודעה.
 
-    ⚠️ אם אתם מקבלים שגיאות על כך שיציאת ההעלאה אינה זמינה, קודם כל ודאו שה-Wio Terminal מחובר למחשב שלכם, מופעל באמצעות המתג בצד שמאל של המסך, ומוגדר למצב העלאה. הנורית הירוקה בתחתית צריכה להיות דולקת, והנורית הכחולה צריכה להבהב. אם עדיין יש שגיאה, משכו את מתג ההפעלה מטה פעמיים במהירות שוב כדי להכניס את ה-Wio Terminal למצב העלאה ונסו להעלות שוב.
+    ⚠️ אם מתקבלות שגיאות על כך שיציאת ההעלאה אינה זמינה, ודאו תחילה ש-Wio Terminal מחובר למחשב, מופעל באמצעות המתג בצד שמאל של המסך ונמצא במצב העלאה. הנורית הירוקה בתחתית אמורה לדלוק, והנורית הכחולה אמורה להבהב בפעימות. אם השגיאה עדיין מופיעה, משכו שוב את מתג ההפעלה/כיבוי כלפי מטה פעמיים ברצף מהיר כדי להעביר את Wio Terminal למצב העלאה, ונסו להעלות שוב.
 
-ל-PlatformIO יש מוניטור סריאלי שיכול לעקוב אחר נתונים שנשלחים דרך כבל ה-USB מה-Wio Terminal. זה מאפשר לכם לעקוב אחר הנתונים שנשלחים על ידי הפקודה `Serial.println("Hello World");`.
+ל-PlatformIO יש צג טורי שיכול לנטר נתונים הנשלחים מ-Wio Terminal דרך כבל ה-USB. כך אפשר לנטר את הנתונים שנשלחים על ידי הפקודה `Serial.println("Hello World");` .
 
-1. פתחו את תפריט הפקודות של VS Code
+1. פתחו את לוח הפקודות של VS Code
 
-1. הקלידו `PlatformIO Serial` כדי לחפש את אפשרות המוניטור הסריאלי, ובחרו *PlatformIO: Serial Monitor*
+1. הקלידו `PlatformIO Serial` כדי לחפש את אפשרות הצג הטורי, ובחרו *PlatformIO: Serial Monitor*
 
-    ![אפשרות המוניטור הסריאלי של PlatformIO בתפריט הפקודות](../../../../../translated_images/he/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![אפשרות הצג הטורי של PlatformIO בלוח הפקודות](../../../../../translated_images/he/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    ייפתח טרמינל חדש, והנתונים שנשלחים דרך יציאת הסריאל יוזרמו לטרמינל הזה:
+    מסוף חדש ייפתח, והנתונים הנשלחים דרך היציאה הטורית יוזרמו אליו:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@
     Hello World
     ```
 
-    `Hello World` יודפס למוניטור הסריאלי כל 5 שניות.
+    `Hello World` יודפס בצג הטורי כל 5 שניות.
 
-> 💁 תוכלו למצוא את הקוד הזה בתיקיית [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal).
+> 💁 אפשר למצוא את הקוד הזה בתיקייה [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
-😀 אפליקציית 'שלום עולם' שלכם הצליחה!
+😀 תוכנית ה-'Hello World' שלכם הצליחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו אחראים לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,8 +1,8 @@
-# Voorspel plantengroei met IoT
+# Plantengroei voorspellen met IoT
 
-![Een schetsmatige weergave van deze les](../../../../../translated_images/nl/lesson-5.42b234299279d263.webp)
+![Een schetsnotitie met een overzicht van deze les](../../../../../translated_images/nl/lesson-5.42b234299279d263.webp)
 
-> Schetsnotitie door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
+> Schetsnotitie van [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
 ## Quiz voorafgaand aan de les
 
@@ -10,168 +10,168 @@
 
 ## Inleiding
 
-Planten hebben bepaalde dingen nodig om te groeien - water, koolstofdioxide, voedingsstoffen, licht en warmte. In deze les leer je hoe je de groei- en rijpheidssnelheid van planten kunt berekenen door de luchttemperatuur te meten.
+Planten hebben bepaalde dingen nodig om te groeien: water, koolstofdioxide, voedingsstoffen, licht en warmte. In deze les leer je hoe je de groei en rijpingssnelheid van planten kunt berekenen door de luchttemperatuur te meten.
 
 In deze les behandelen we:
 
-* [Digitale landbouw](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Waarom is temperatuur belangrijk bij landbouw?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Meet de omgevingstemperatuur](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Groei-graad-dagen (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Bereken GDD met behulp van temperatuursensorgegevens](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Digitale landbouw](#digital-agriculture)
+* [Waarom is temperatuur belangrijk bij landbouw?](#why-is-temperature-important-when-farming)
+* [Omgevingstemperatuur meten](#measure-ambient-temperature)
+* [Groei-eenheden in graaddagen (GDD)](#growing-degree-days)
+* [GDD berekenen met gegevens van temperatuursensoren](#calculate-gdd-using-temperature-sensor-data)
 
 ## Digitale landbouw
 
-Digitale landbouw transformeert de manier waarop we landbouw bedrijven door gebruik te maken van tools om gegevens te verzamelen, op te slaan en te analyseren. We bevinden ons momenteel in een periode die door het World Economic Forum wordt beschreven als de 'Vierde Industriële Revolutie', en de opkomst van digitale landbouw wordt aangeduid als de 'Vierde Landbouwrevolutie' of 'Landbouw 4.0'.
+Digitale landbouw verandert de manier waarop we landbouw bedrijven, met hulpmiddelen om gegevens uit de landbouw te verzamelen, op te slaan en te analyseren. We bevinden ons momenteel in een periode die door het World Economic Forum de 'Vierde Industriële Revolutie' wordt genoemd. De opkomst van digitale landbouw wordt de 'Vierde Landbouwrevolutie' of 'Landbouw 4.0' genoemd.
 
-> 🎓 De term Digitale Landbouw omvat ook de hele 'landbouwwaardeketen', dat wil zeggen de volledige reis van boerderij tot bord. Dit omvat het volgen van de kwaliteit van producten terwijl voedsel wordt verzonden en verwerkt, magazijn- en e-commercesystemen, en zelfs apps voor het huren van tractoren!
+> 🎓 De term digitale landbouw omvat ook de volledige 'landbouwwaardeketen': het hele traject van boerderij tot tafel. Daaronder valt het volgen van de kwaliteit van producten tijdens het transport en de verwerking, magazijn- en e-commercesystemen en zelfs apps voor het huren van tractoren!
 
-Deze veranderingen stellen boeren in staat om hogere opbrengsten te behalen, minder meststoffen en pesticiden te gebruiken en efficiënter water te geven. Hoewel deze technologieën voornamelijk in rijkere landen worden gebruikt, dalen de prijzen van sensoren en andere apparaten langzaam, waardoor ze toegankelijker worden in ontwikkelingslanden.
+Dankzij deze veranderingen kunnen boeren hun opbrengst verhogen, minder meststoffen en pesticiden gebruiken en efficiënter water inzetten. Hoewel deze technologie vooral in rijkere landen wordt gebruikt, worden sensoren en andere apparaten langzaam goedkoper, waardoor ze toegankelijker worden in ontwikkelingslanden.
 
 Enkele technieken die mogelijk worden gemaakt door digitale landbouw zijn:
 
-* Temperatuurmeting - het meten van temperatuur stelt boeren in staat om plantengroei en rijpheid te voorspellen.
-* Geautomatiseerd water geven - het meten van bodemvocht en het inschakelen van irrigatiesystemen wanneer de bodem te droog is, in plaats van op vaste tijden water te geven. Tijdgebonden water geven kan leiden tot onderbewatering tijdens een hete, droge periode, of overbewatering tijdens regen. Door alleen water te geven wanneer de bodem het nodig heeft, kunnen boeren hun watergebruik optimaliseren.
-* Ongediertebestrijding - boeren kunnen camera's op geautomatiseerde robots of drones gebruiken om op ongedierte te controleren en vervolgens alleen pesticiden toe te passen waar dat nodig is, waardoor de hoeveelheid gebruikte pesticiden en de afvoer van pesticiden naar lokale waterbronnen wordt verminderd.
+* Temperatuur meten - door de temperatuur te meten, kunnen boeren de groei en rijping van planten voorspellen.
+* Automatisch water geven - het vochtgehalte van de bodem meten en irrigatiesystemen inschakelen wanneer de bodem te droog is, in plaats van op vaste tijden water te geven. Water geven op vaste tijden kan ertoe leiden dat gewassen te weinig water krijgen tijdens een hete, droge periode, of juist te veel water krijgen als het regent. Door alleen water te geven wanneer de bodem dat nodig heeft, kunnen boeren hun waterverbruik optimaliseren.
+* Ongediertebestrijding - boeren kunnen camera's op automatische robots of drones gebruiken om ongedierte op te sporen en vervolgens alleen waar nodig pesticiden toepassen. Zo gebruiken ze minder pesticiden en spoelen er minder pesticiden weg naar lokale watervoorraden.
 
-✅ Doe wat onderzoek. Welke andere technieken worden gebruikt om landbouwopbrengsten te verbeteren?
+✅ Doe wat onderzoek. Welke andere technieken worden gebruikt om de landbouwopbrengst te verbeteren?
 
-> 🎓 De term 'Precisielandbouw' wordt gebruikt om het observeren, meten en reageren op gewassen op basis van een veld of zelfs delen van een veld te definiëren. Dit omvat het meten van water-, voedings- en ongedierte-niveaus en het nauwkeurig reageren, zoals het alleen water geven van een klein deel van een veld.
+> 🎓 De term 'precisielandbouw' wordt gebruikt voor het observeren, meten en behandelen van gewassen per veld of zelfs per deel van een veld. Hierbij worden water-, voedingsstoffen- en ongedierteniveaus gemeten en wordt er nauwkeurig op gereageerd, bijvoorbeeld door slechts een klein deel van een veld water te geven.
 
 ## Waarom is temperatuur belangrijk bij landbouw?
 
-Bij het leren over planten wordt de meeste studenten geleerd over de noodzaak van water, licht, koolstofdioxide en voedingsstoffen. Planten hebben echter ook warmte nodig om te groeien - dit is waarom planten in de lente bloeien als de temperatuur stijgt, waarom sneeuwklokjes of narcissen vroeg kunnen ontkiemen door een korte warme periode, en waarom kassen en serres zo goed zijn in het laten groeien van planten.
+Bij het leren over planten leren de meeste leerlingen dat water, licht, koolstofdioxide (CO<sub>2</sub>) en voedingsstoffen noodzakelijk zijn. Planten hebben ook warmte nodig om te groeien. Daarom bloeien planten in de lente als de temperatuur stijgt, kunnen sneeuwklokjes of narcissen vroeg uitlopen na een korte warme periode en zijn kweekkassen en kassen zo geschikt om planten te laten groeien.
 
-> 🎓 Kassen en serres doen een vergelijkbaar werk, maar met een belangrijk verschil. Kassen worden kunstmatig verwarmd en stellen boeren in staat om temperaturen nauwkeuriger te regelen, terwijl serres afhankelijk zijn van de zon voor warmte en meestal alleen ramen of andere openingen hebben om warmte te laten ontsnappen.
+> 🎓 Kweekkassen en kassen hebben een vergelijkbare functie, maar er is een belangrijk verschil. Kweekkassen worden kunstmatig verwarmd, zodat boeren de temperatuur nauwkeuriger kunnen regelen. Kassen zijn afhankelijk van de zon voor warmte en de enige regeling bestaat meestal uit ramen of andere openingen om warmte af te voeren.
 
-Planten hebben een basis- of minimumtemperatuur, een optimale temperatuur en een maximumtemperatuur, allemaal gebaseerd op dagelijkse gemiddelde temperaturen.
+Planten hebben een basis- of minimumtemperatuur, een optimale temperatuur en een maximumtemperatuur, allemaal gebaseerd op de gemiddelde dagtemperatuur.
 
-* Basistemperatuur - dit is de minimale dagelijkse gemiddelde temperatuur die nodig is voor een plant om te groeien.
-* Optimale temperatuur - dit is de beste dagelijkse gemiddelde temperatuur om de meeste groei te bereiken.
-* Maximumtemperatuur - dit is de maximale temperatuur die een plant kan verdragen. Boven deze temperatuur stopt de plant met groeien in een poging om water te besparen en te overleven.
+* Basistemperatuur - dit is de minimale gemiddelde dagtemperatuur die nodig is om een plant te laten groeien.
+* Optimale temperatuur - dit is de beste gemiddelde dagtemperatuur voor maximale groei.
+* Maximumtemperatuur - dit is de hoogste temperatuur die een plant kan verdragen. Boven deze temperatuur stopt de plant met groeien om water te besparen en in leven te blijven.
 
-> 💁 Dit zijn gemiddelde temperaturen, gemiddeld over de dag- en nachttemperaturen. Planten hebben ook verschillende temperaturen nodig overdag en 's nachts om efficiënter te kunnen fotosynthetiseren en 's nachts energie te besparen.
+> 💁 Dit zijn gemiddelde temperaturen, gemiddeld over de temperaturen overdag en 's nachts. Planten hebben overdag en 's nachts ook verschillende temperaturen nodig om efficiënter te fotosynthetiseren en 's nachts energie te besparen.
 
-Elke plantensoort heeft verschillende waarden voor hun basis-, optimale en maximale temperatuur. Dit is waarom sommige planten gedijen in warme landen en andere in koudere landen.
+Elke plantensoort heeft andere waarden voor de basis-, optimale en maximumtemperatuur. Daarom gedijen sommige planten in warme landen en andere in koudere landen.
 
-✅ Doe wat onderzoek. Voor planten in je tuin, school of lokale park, kun je de basistemperatuur vinden?
+✅ Doe wat onderzoek. Probeer voor planten in je tuin, op school of in een park bij jou in de buurt de basistemperatuur te vinden.
 
-![Een grafiek die de groeisnelheid toont die stijgt naarmate de temperatuur stijgt, en vervolgens daalt als de temperatuur te hoog wordt](../../../../../translated_images/nl/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Een grafiek waarin de groeisnelheid stijgt naarmate de temperatuur toeneemt en vervolgens daalt wanneer de temperatuur te hoog wordt](../../../../../translated_images/nl/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-De bovenstaande grafiek toont een voorbeeld van een groeisnelheid-temperatuur-grafiek. Tot aan de basistemperatuur is er geen groei. De groeisnelheid neemt toe tot de optimale temperatuur, en daalt daarna na het bereiken van deze piek. Bij de maximumtemperatuur stopt de groei.
+De bovenstaande grafiek toont een voorbeeld van de groeisnelheid bij verschillende temperaturen. Onder de basistemperatuur vindt er geen groei plaats. De groeisnelheid neemt toe tot de optimale temperatuur en daalt vervolgens na het bereiken van dit maximum. Bij de maximumtemperatuur stopt de groei.
 
-De vorm van deze grafiek varieert per plantensoort. Sommige hebben scherpere dalingen boven de optimale temperatuur, andere hebben langzamere stijgingen van de basis- naar de optimale temperatuur.
+De vorm van deze grafiek verschilt per plantensoort. Bij sommige soorten is de daling boven de optimale temperatuur steiler; bij andere neemt de groei vanaf de basis- tot de optimale temperatuur geleidelijker toe.
 
-> 💁 Om de beste groei te bereiken, moet een boer de drie temperatuurwaarden kennen en de vorm van de grafieken begrijpen voor de planten die hij of zij kweekt.
+> 💁 Om de planten zo goed mogelijk te laten groeien, moet een boer de drie temperatuurwaarden kennen en de vorm van de grafieken voor de planten die hij teelt begrijpen.
 
-Als een boer de temperatuur kan regelen, bijvoorbeeld in een commerciële kas, dan kan hij of zij optimaliseren voor de planten. Een commerciële kas die tomaten kweekt, zal bijvoorbeeld de temperatuur instellen op ongeveer 25°C overdag en 20°C 's nachts om de snelste groei te bereiken.
+Als een boer de temperatuur kan regelen, bijvoorbeeld in een commerciële kweekkas, kan hij deze afstemmen op zijn planten. In een commerciële kweekkas waar bijvoorbeeld tomaten groeien, wordt de temperatuur overdag ingesteld op ongeveer 25°C en 's nachts op 20°C voor de snelste groei.
 
-> 🍅 Door deze temperaturen te combineren met kunstlicht, meststoffen en gecontroleerde CO2-niveaus kunnen commerciële telers het hele jaar door kweken en oogsten.
+> 🍅 Door deze temperaturen te combineren met kunstlicht, meststoffen en gecontroleerde CO<sub>2</sub> -waarden kunnen commerciële telers het hele jaar door gewassen telen en oogsten.
 
-## Meet de omgevingstemperatuur
+## Omgevingstemperatuur meten
 
-Temperatuursensoren kunnen worden gebruikt met IoT-apparaten om de omgevingstemperatuur te meten.
+Temperatuursensoren kunnen met IoT-apparaten worden gebruikt om de omgevingstemperatuur te meten.
 
-### Taak - meet temperatuur
+### Opdracht - temperatuur meten
 
-Werk de relevante handleiding door om temperaturen te monitoren met je IoT-apparaat:
+Volg de relevante handleiding om met je IoT-apparaat de temperatuur te meten:
 
 * [Arduino - Wio Terminal](wio-terminal-temp.md)
-* [Single-board computer - Raspberry Pi](pi-temp.md)
-* [Single-board computer - Virtueel apparaat](virtual-device-temp.md)
+* [Computer met één printplaat - Raspberry Pi](pi-temp.md)
+* [Computer met één printplaat - virtueel apparaat](virtual-device-temp.md)
 
-## Groei-graad-dagen
+## Groei-eenheden in graaddagen
 
-Groei-graad-dagen (ook wel groeigraad-eenheden genoemd) zijn een manier om de groei van planten te meten op basis van de temperatuur. Als een plant voldoende water, voedingsstoffen en CO2 heeft, bepaalt de temperatuur de groeisnelheid.
+Groei-eenheden in graaddagen (ook bekend als groei-eenheden in graaddagen) zijn een manier om de groei van planten te meten op basis van de temperatuur. Als een plant genoeg water, voedingsstoffen en CO<sub>2</sub>, bepaalt de temperatuur de groeisnelheid.
 
-Groei-graad-dagen, of GDD, worden per dag berekend als de gemiddelde temperatuur in graden Celsius voor een dag boven de basistemperatuur van de plant. Elke plant heeft een bepaald aantal GDD nodig om te groeien, te bloeien of een gewas te produceren en te rijpen. Hoe meer GDD per dag, hoe sneller de plant groeit.
+Groei-eenheden in graaddagen, of GDD, worden per dag berekend als de gemiddelde temperatuur in Celsius van een dag waarop de temperatuur boven de basistemperatuur van de plant ligt. Elke plant heeft een bepaald aantal GDD nodig om te groeien, te bloeien of gewassen te produceren en te laten rijpen. Hoe meer GDD per dag, hoe sneller de plant groeit.
 
-> 🇺🇸 Voor Amerikanen kunnen groei-graad-dagen ook worden berekend met Fahrenheit. 5 GDD (in Celsius) is gelijk aan 9 GDD (in Fahrenheit).
+> 🇺🇸 In de Verenigde Staten kunnen groei-eenheden in graaddagen ook worden berekend met Fahrenheit. 5 GDD<sup>C</sup> (groei-eenheden in graaddagen in Celsius) komt overeen met 9 GDD<sup>F</sup> (groei-eenheden in graaddagen in Fahrenheit).
 
-De volledige formule voor GDD is een beetje ingewikkeld, maar er is een vereenvoudigde vergelijking die vaak wordt gebruikt als een goede benadering:
+De volledige formule voor GDD is een beetje ingewikkeld, maar er wordt vaak een vereenvoudigde vergelijking gebruikt die een goede benadering geeft:
 
-![GDD = T max + T min gedeeld door 2, alles minus T base](../../../../../translated_images/nl/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = T max + T min gedeeld door 2, en daar T base van aftrekken](../../../../../translated_images/nl/gdd-calculation.79b3660f9c5757aa.webp)
 
-* **GDD** - dit is het aantal groei-graad-dagen
-* **T max** - dit is de dagelijkse maximumtemperatuur in graden Celsius
-* **T min** - dit is de dagelijkse minimumtemperatuur in graden Celsius
-* **T base** - dit is de basistemperatuur van de plant in graden Celsius
+* **GDD** - dit is het aantal groei-eenheden in graaddagen
+* **T<sub>max</sub>** - dit is de dagelijkse maximumtemperatuur in graden Celsius
+* **T<sub>min</sub>** - dit is de dagelijkse minimumtemperatuur in graden Celsius
+* **T<sub>base</sub>** - dit is de basistemperatuur van de plant in graden Celsius
 
-> 💁 Er zijn variaties die rekening houden met T max boven 30°C of T min onder T base, maar die negeren we voorlopig.
+> 💁 Er bestaan varianten waarbij rekening wordt gehouden met T<sub>max</sub> boven 30°C of T<sub>min</sub> onder T<sub>base</sub>, maar die laten we voorlopig buiten beschouwing.
 
-### Voorbeeld - Maïs 🌽
+### Voorbeeld - maïs/Maïs 🌽
 
-Afhankelijk van de variëteit heeft maïs tussen de 800 en 2.700 GDD nodig om te rijpen, met een basistemperatuur van 10°C.
+Afhankelijk van de variëteit heeft maïs (of mais) tussen de 800 en 2.700 GDD nodig om te rijpen, met een basistemperatuur van 10°C.
 
-Op de eerste dag boven de basistemperatuur werden de volgende temperaturen gemeten:
+Op de eerste dag waarop de temperatuur boven de basistemperatuur lag, werden de volgende temperaturen gemeten:
 
-| Meting      | Temp °C |
+| Meting | Temp °C |
 | :---------- | :-----: |
 | Maximum     | 16      |
 | Minimum     | 12      |
 
-Als we deze getallen in onze berekening invoeren:
+Als we deze getallen invullen in onze berekening:
 
-* T max = 16
-* T min = 12
-* T base = 10
+* T<sub>max</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>base</sub> = 10
 
-Geeft dit de volgende berekening:
+Dan krijgen we de volgende berekening:
 
-![GDD = 16 + 12 gedeeld door 2, alles minus 10, geeft een antwoord van 4](../../../../../translated_images/nl/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = 16 + 12 gedeeld door 2, en daar 10 van aftrekken: het antwoord is 4](../../../../../translated_images/nl/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-De maïs ontving 4 GDD op die dag. Als we uitgaan van een maïsvariëteit die 800 GDD nodig heeft om te rijpen, heeft het nog 796 GDD nodig om rijpheid te bereiken.
+De maïs kreeg die dag 4 GDD. Uitgaande van een maïsvariëteit die 800 GDD nodig heeft om te rijpen, heeft de plant nog 796 GDD nodig om volgroeid te raken.
 
-✅ Doe wat onderzoek. Voor planten in je tuin, school of lokale park, kun je het aantal GDD vinden dat nodig is om rijpheid te bereiken of gewassen te produceren?
+✅ Doe wat onderzoek. Probeer voor planten in je tuin, op school of in een park bij jou in de buurt te vinden hoeveel GDD nodig is om volgroeid te raken of gewassen te produceren.
 
-## Bereken GDD met behulp van temperatuursensorgegevens
+## GDD berekenen met gegevens van temperatuursensoren
 
-Planten groeien niet op vaste data - bijvoorbeeld, je kunt geen zaad planten en weten dat de plant precies 100 dagen later vruchten zal dragen. In plaats daarvan kun je als boer een ruwe schatting hebben van hoe lang een plant nodig heeft om te groeien, en dan dagelijks controleren om te zien wanneer de gewassen klaar zijn.
+Planten groeien niet volgens een vaste kalender. Je kunt bijvoorbeeld geen zaadje planten en weten dat de plant precies 100 dagen later vruchten zal dragen. Als boer kun je wel ongeveer inschatten hoelang een plant nodig heeft om te groeien, waarna je dagelijks controleert wanneer de gewassen klaar zijn.
 
-Dit heeft een enorme impact op de arbeidskosten op een grote boerderij en brengt het risico met zich mee dat de boer gewassen mist die onverwacht vroeg klaar zijn. Door temperaturen te meten, kan de boer de GDD berekenen die een plant heeft ontvangen, waardoor ze alleen hoeven te controleren wanneer de verwachte rijpheid nadert.
+Dit heeft een grote invloed op de hoeveelheid werk op een grote boerderij en er bestaat het risico dat de boer gewassen mist die onverwacht vroeg klaar zijn. Door temperaturen te meten, kan de boer berekenen hoeveel GDD een plant heeft ontvangen en hoeft hij de gewassen pas te controleren wanneer de verwachte rijpheid nadert.
 
-Door temperatuurgegevens te verzamelen met een IoT-apparaat, kan een boer automatisch een melding krijgen wanneer planten bijna rijp zijn. Een typische architectuur hiervoor is dat de IoT-apparaten de temperatuur meten en deze telemetriegegevens via internet publiceren met iets als MQTT. Servercode luistert vervolgens naar deze gegevens en slaat ze ergens op, bijvoorbeeld in een database. Dit betekent dat de gegevens later kunnen worden geanalyseerd, zoals een nachtelijke taak om de GDD voor de dag te berekenen, de totale GDD voor elk gewas tot nu toe op te tellen en een waarschuwing te geven als een plant bijna rijp is.
+Door temperatuurgegevens te verzamelen met een IoT-apparaat kan een boer automatisch een melding krijgen wanneer planten bijna volgroeid zijn. Een gebruikelijke opzet hiervoor is dat de IoT-apparaten de temperatuur meten en deze telemetriegegevens vervolgens via internet publiceren met bijvoorbeeld MQTT. Code op een server ontvangt deze gegevens en slaat ze ergens op, bijvoorbeeld in een database. De gegevens kunnen dan later worden geanalyseerd, bijvoorbeeld met een nachtelijke taak die de GDD voor die dag berekent, de GDD voor elk gewas tot dan toe optelt en een melding geeft als een plant bijna volgroeid is.
 
-![Telemetriegegevens worden naar een server verzonden en vervolgens opgeslagen in een database](../../../../../translated_images/nl/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![Telemetriegegevens worden naar een server verzonden en vervolgens in een database opgeslagen](../../../../../translated_images/nl/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-De servercode kan de gegevens ook aanvullen door extra informatie toe te voegen. Bijvoorbeeld, het IoT-apparaat kan een identificator publiceren om aan te geven welk apparaat het is, en de servercode kan dit gebruiken om de locatie van het apparaat op te zoeken en welke gewassen het bewaakt. Het kan ook basisgegevens toevoegen zoals de huidige tijd, omdat sommige IoT-apparaten niet over de benodigde hardware beschikken om een nauwkeurige tijd bij te houden, of extra code nodig hebben om de huidige tijd via internet te lezen.
+De servercode kan de gegevens ook aanvullen met extra informatie. Zo kan het IoT-apparaat een identificatie publiceren die aangeeft om welk apparaat het gaat. De servercode kan die gebruiken om de locatie van het apparaat op te zoeken en te bepalen welke gewassen het bewaakt. De code kan ook basisgegevens toevoegen, zoals de huidige tijd, omdat sommige IoT-apparaten niet de benodigde hardware hebben om de tijd nauwkeurig bij te houden of extra code nodig hebben om de huidige tijd via internet op te halen.
 
-✅ Waarom denk je dat verschillende velden verschillende temperaturen kunnen hebben?
+✅ Waarom denk je dat de temperatuur per veld kan verschillen?
 
-### Taak - publiceer temperatuurinformatie
+### Opdracht - temperatuurgegevens publiceren
 
-Werk de relevante handleiding door om temperatuurgegevens via MQTT te publiceren met je IoT-apparaat, zodat deze later kunnen worden geanalyseerd:
+Volg de relevante handleiding om met je IoT-apparaat temperatuurgegevens via MQTT te publiceren, zodat ze later kunnen worden geanalyseerd:
 
 * [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-temp-publish.md)
+* [Computer met één printplaat - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-temp-publish.md)
 
-### Taak - verzamel en sla de temperatuurinformatie op
+### Opdracht - temperatuurgegevens vastleggen en opslaan
 
-Zodra het IoT-apparaat telemetrie publiceert, kan de servercode worden geschreven om zich op deze gegevens te abonneren en ze op te slaan. In plaats van ze op te slaan in een database, zal de servercode ze opslaan in een Comma Separated Values (CSV)-bestand. CSV-bestanden slaan gegevens op als rijen met waarden als tekst, waarbij elke waarde wordt gescheiden door een komma en elke record op een nieuwe regel staat. Ze zijn een handige, mens-leesbare en goed ondersteunde manier om gegevens als bestand op te slaan.
+Zodra het IoT-apparaat telemetrie publiceert, kan de servercode worden geschreven om zich op deze gegevens te abonneren en ze op te slaan. In plaats van de gegevens in een database op te slaan, slaat de servercode ze op in een bestand met door komma's gescheiden waarden (CSV) -bestand. CSV-bestanden slaan gegevens op als tekstregels met waarden, waarbij elke waarde door een komma wordt gescheiden en elk record op een nieuwe regel staat. Dit is een handige, leesbare en breed ondersteunde manier om gegevens in een bestand op te slaan.
 
-Het CSV-bestand zal twee kolommen hebben - *datum* en *temperatuur*. De *datum*-kolom wordt ingesteld als de huidige datum en tijd waarop het bericht door de server werd ontvangen, de *temperatuur* komt uit het telemetriebericht.
+Het CSV-bestand heeft twee kolommen: *datum* en *temperatuur*. De *datum* kolom wordt ingesteld op de huidige datum en tijd waarop het bericht door de server is ontvangen; de *temperatuur* komt uit het telemetriebericht.
 
-1. Herhaal de stappen in les 4 om servercode te maken om telemetrie te ontvangen. Je hoeft geen code toe te voegen om opdrachten te publiceren.
+1. Herhaal de stappen in les 4 om servercode te maken die zich op telemetrie abonneert. Je hoeft geen code toe te voegen om opdrachten te publiceren.
 
     De stappen hiervoor zijn:
 
-    * Configureer en activeer een Python Virtual Environment
+    * Een virtuele Python-omgeving configureren en activeren
 
-    * Installeer het paho-mqtt pip-pakket
+    * Het paho-mqtt-pip-pakket installeren
 
-    * Schrijf de code om te luisteren naar MQTT-berichten die op het telemetrieonderwerp worden gepubliceerd
+    * Code schrijven om te luisteren naar MQTT-berichten die op het telemetrieonderwerp worden gepubliceerd
 
-      > ⚠️ Je kunt [de instructies in les 4 voor het maken van een Python-app om telemetrie te ontvangen indien nodig raadplegen](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ Je kunt zo nodig de [instructies in les 4 raadplegen voor het maken van een Python-app die telemetrie ontvangt](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
-    Noem de map voor dit project `temperature-sensor-server`.
+    Geef de map voor dit project de naam `temperature-sensor-server`.
 
-1. Zorg ervoor dat de `client_name` overeenkomt met dit project:
+1. Zorg dat de `client_name` dit project weerspiegelt:
 
     ```cpp
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Voeg de volgende imports toe aan de bovenkant van het bestand, onder de bestaande imports:
+1. Voeg de volgende imports toe bovenaan het bestand, onder de bestaande imports:
 
     ```python
     from os import path
@@ -179,9 +179,9 @@ Het CSV-bestand zal twee kolommen hebben - *datum* en *temperatuur*. De *datum*-
     from datetime import datetime
     ```
 
-    Dit importeert een bibliotheek voor het lezen van bestanden, een bibliotheek om met CSV-bestanden te werken, en een bibliotheek om te helpen met datums en tijden.
+    Hiermee worden een bibliotheek voor het lezen van bestanden, een bibliotheek voor het werken met CSV-bestanden en een bibliotheek voor datums en tijden geïmporteerd.
 
-1. Voeg de volgende code toe vóór de functie `handle_telemetry`:
+1. Voeg de volgende code toe vóór de `handle_telemetry` functie:
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -193,20 +193,21 @@ Het CSV-bestand zal twee kolommen hebben - *datum* en *temperatuur*. De *datum*-
             writer.writeheader()
     ```
 
-    Deze code verklaart enkele constanten voor de naam van het bestand waarin moet worden geschreven en de namen van de kolomkoppen voor het CSV-bestand. De eerste rij van een CSV-bestand bevat traditioneel kolomkoppen gescheiden door komma's.
+    Deze code declareert enkele constanten voor de naam van het bestand waarin wordt geschreven en de namen van de kolomkoppen in het CSV-bestand. De eerste rij van een CSV-bestand bevat traditioneel kolomkoppen die door komma's worden gescheiden.
 
-    De code controleert vervolgens of het CSV-bestand al bestaat. Als het niet bestaat, wordt het gemaakt met de kolomkoppen op de eerste rij.
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Voeg de volgende code toe aan het einde van de functie `handle_telemetry`:
+1. Voeg de volgende code toe aan het einde van de `handle_telemetry` functie:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
         temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
-Deze code opent het CSV-bestand en voegt vervolgens een nieuwe rij toe aan het einde. De rij bevat de huidige datum en tijd in een menselijk leesbaar formaat, gevolgd door de temperatuur die is ontvangen van het IoT-apparaat. De gegevens worden opgeslagen in [ISO 8601-formaat](https://wikipedia.org/wiki/ISO_8601) met de tijdzone, maar zonder microseconden.
 
-1. Voer deze code op dezelfde manier uit als eerder, en zorg ervoor dat je IoT-apparaat gegevens verzendt. Een CSV-bestand genaamd `temperature.csv` wordt aangemaakt in dezelfde map. Als je het opent, zie je datums/tijden en temperatuurmetingen:
+    Deze code opent het CSV-bestand en voegt vervolgens een nieuwe rij toe aan het einde. De rij bevat de huidige datum en tijd in een voor mensen leesbare notatie, gevolgd door de temperatuur die van het IoT-apparaat is ontvangen. De gegevens worden opgeslagen in [ISO 8601-indeling](https://wikipedia.org/wiki/ISO_8601) met de tijdzone, maar zonder microseconden.
+
+1. Voer deze code op dezelfde manier uit als hiervoor en zorg ervoor dat je IoT-apparaat gegevens verzendt. Er wordt een CSV-bestand met de naam `temperature.csv` gemaakt in dezelfde map. Als je het bekijkt, zie je datum-/tijden en temperatuurmetingen:
 
     ```output
     date,temperature
@@ -215,61 +216,62 @@ Deze code opent het CSV-bestand en voegt vervolgens een nieuwe rij toe aan het e
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Laat deze code een tijdje draaien om gegevens te verzamelen. Idealiter laat je dit een hele dag draaien om voldoende gegevens te verzamelen voor GDD-berekeningen.
+1. Voer deze code een tijdje uit om gegevens te verzamelen. Idealiter laat je dit een hele dag draaien om voldoende gegevens voor GDD-berekeningen te verzamelen.
 
+    > 💁 Als je het virtuele IoT-apparaat gebruikt, vink dan het selectievakje voor willekeurige waarden aan en stel een bereik in. Zo voorkom je dat je telkens dezelfde temperatuur krijgt wanneer de temperatuurwaarde wordt doorgegeven.
+    ![Vink het selectievakje voor willekeurige waarden aan en stel een bereik in](../../../../../translated_images/nl/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Als je dit een hele dag wilt laten draaien, moet je ervoor zorgen dat de computer waarop je servercode draait niet in de slaapstand gaat. Dit kun je doen door de energie-instellingen aan te passen of iets uit te voeren zoals [dit Python-script om het systeem actief te houden](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Als je een virtueel IoT-apparaat gebruikt, selecteer dan het willekeurige selectievakje en stel een bereik in om te voorkomen dat je steeds dezelfde temperatuurwaarde krijgt.
-    ![Selecteer het willekeurige selectievakje en stel een bereik in](../../../../../translated_images/nl/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> 💁 Je vindt deze code in de map [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
 
-    > 💁 Als je dit een hele dag wilt laten draaien, zorg er dan voor dat de computer waarop je servercode draait niet in slaapstand gaat, door je energie-instellingen te wijzigen of iets te gebruiken zoals [dit Python-script om het systeem actief te houden](https://github.com/jaqsparow/keep-system-active).
-    
-> 💁 Je kunt deze code vinden in de map [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server).
+### Opdracht - bereken GDD met de opgeslagen gegevens
 
-### Taak - bereken GDD met behulp van de opgeslagen gegevens
+Zodra de server temperatuurgegevens heeft verzameld, kan de GDD voor een plant worden berekend.
 
-Zodra de server temperatuurgegevens heeft vastgelegd, kan de GDD voor een plant worden berekend.
+Je kunt dit handmatig als volgt doen:
 
-De stappen om dit handmatig te doen zijn:
+1. Zoek de basistemperatuur voor de plant op. De basistemperatuur voor aardbeien is bijvoorbeeld 10 °C.
 
-1. Zoek de basistemperatuur voor de plant. Bijvoorbeeld, voor aardbeien is de basistemperatuur 10°C.
+1. Zoek in het `temperature.csv`, de hoogste en laagste temperaturen van die dag op
 
-1. Zoek in de `temperature.csv` de hoogste en laagste temperaturen van de dag.
+1. Gebruik de eerder gegeven GDD-berekening om de GDD te berekenen
 
-1. Gebruik de eerder gegeven GDD-berekening om de GDD te berekenen.
+Als de hoogste temperatuur van de dag bijvoorbeeld 25 °C is en de laagste 12 °C:
 
-Bijvoorbeeld, als de hoogste temperatuur van de dag 25°C is en de laagste 12°C:
-
-![GDD = 25 + 12 gedeeld door 2, trek vervolgens 10 af van het resultaat, wat 8,5 oplevert](../../../../../translated_images/nl/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = 25 + 12 gedeeld door 2, en trek daar vervolgens 10 van af. Dat geeft 8,5](../../../../../translated_images/nl/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
-* 37 / 2 = 18,5
-* 18,5 - 10 = 8,5
+* 37 / 2 = 18.5
+* 18.5 - 10 = 8.5
 
-Daarom hebben de aardbeien **8,5** GDD ontvangen. Aardbeien hebben ongeveer 250 GDD nodig om vruchten te dragen, dus het duurt nog even.
+De aardbeien hebben dus **8.5** GDD ontvangen. Aardbeien hebben ongeveer 250 GDD nodig om vruchten te dragen, dus dat duurt nog wel even.
 
 ---
 
 ## 🚀 Uitdaging
 
-Planten hebben meer nodig dan alleen warmte om te groeien. Wat hebben ze nog meer nodig?
+Planten hebben meer nodig dan warmte om te groeien. Wat hebben ze nog meer nodig?
 
-Zoek uit of er sensoren zijn die deze dingen kunnen meten. En hoe zit het met actuatoren om deze niveaus te regelen? Hoe zou je een of meer IoT-apparaten samenstellen om de plantengroei te optimaliseren?
+Zoek voor deze behoeften uit of er sensoren zijn waarmee je ze kunt meten. Zijn er ook actuatoren waarmee je deze waarden kunt regelen? Hoe zou je een of meer IoT-apparaten inzetten om de plantengroei te optimaliseren?
 
 ## Quiz na de les
 
 [Quiz na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Herziening & Zelfstudie
+## Herhaling en zelfstudie
 
 * Lees meer over digitale landbouw op de [Wikipedia-pagina over digitale landbouw](https://wikipedia.org/wiki/Digital_agriculture). Lees ook meer over precisielandbouw op de [Wikipedia-pagina over precisielandbouw](https://wikipedia.org/wiki/Precision_agriculture).
-* De volledige berekening van groeigraaddagen is ingewikkelder dan de vereenvoudigde versie die hier wordt gegeven. Lees meer over de complexere vergelijking en hoe om te gaan met temperaturen onder de basislijn op de [Wikipedia-pagina over groeigraaddagen](https://wikipedia.org/wiki/Growing_degree-day).
-* Voedsel kan in de toekomst schaars worden als we dezelfde methoden voor landbouw blijven gebruiken. Leer meer over hightech landbouwtechnieken in deze [Hi-Tech Farms of Future-video op YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* De volledige berekening van groeigraadagen is ingewikkelder dan de vereenvoudigde berekening die hier is gegeven. Lees meer over de ingewikkeldere formule en hoe je omgaat met temperaturen onder de basiswaarde op de [Wikipedia-pagina over groeigraadagen](https://wikipedia.org/wiki/Growing_degree-day).
+* Voedsel kan in de toekomst schaars worden, zelfs als we dezelfde landbouwmethoden blijven gebruiken. Lees in deze [YouTube-video over hightechboerderijen van de toekomst](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Opdracht
 
-[Visualiseer GDD-gegevens met behulp van een Jupyter Notebook](assignment.md)
+[Visualiseer GDD-gegevens met een Jupyter Notebook](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

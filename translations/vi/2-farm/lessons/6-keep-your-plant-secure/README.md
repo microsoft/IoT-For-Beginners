@@ -1,186 +1,188 @@
-# Giữ an toàn cho cây trồng của bạn
+# Bảo mật cây trồng của bạn
 
-![Một bản vẽ tóm tắt bài học này](../../../../../translated_images/vi/lesson-10.829c86b80b9403bb.webp)
+![Tổng quan bài học dưới dạng ghi chú phác thảo](../../../../../translated_images/vi/lesson-10.829c86b80b9403bb.webp)
 
-> Bản vẽ bởi [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình ảnh để xem phiên bản lớn hơn.
+> Ghi chú phác thảo của [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình ảnh để xem phiên bản lớn hơn.
 
-## Câu hỏi trước bài giảng
+## Bài kiểm tra trước bài học
 
-[Câu hỏi trước bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Bài kiểm tra trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Giới thiệu
 
-Trong những bài học trước, bạn đã tạo một thiết bị IoT giám sát đất và kết nối nó với đám mây. Nhưng điều gì sẽ xảy ra nếu các hacker làm việc cho một nông dân đối thủ chiếm quyền kiểm soát thiết bị IoT của bạn? Điều gì sẽ xảy ra nếu họ gửi các chỉ số độ ẩm đất cao để cây của bạn không bao giờ được tưới, hoặc bật hệ thống tưới nước liên tục, làm cây chết vì tưới quá nhiều và khiến bạn tốn một khoản tiền lớn cho nước?
+Trong vài bài học vừa qua, bạn đã tạo một thiết bị IoT giám sát đất và kết nối thiết bị đó với đám mây. Nhưng nếu tin tặc làm việc cho một nông dân đối thủ chiếm quyền kiểm soát các thiết bị IoT của bạn thì sao? Nếu họ gửi các chỉ số độ ẩm đất cao để cây không bao giờ được tưới nước, hoặc bật hệ thống tưới chạy liên tục khiến cây chết vì thừa nước và làm bạn tốn cả một khoản lớn cho tiền nước thì sao?
 
-Trong bài học này, bạn sẽ học cách bảo mật các thiết bị IoT. Vì đây là bài học cuối cùng của dự án này, bạn cũng sẽ học cách dọn dẹp tài nguyên đám mây của mình, giảm thiểu các chi phí tiềm năng.
+Trong bài học này, bạn sẽ tìm hiểu cách bảo mật thiết bị IoT. Vì đây là bài học cuối cùng của dự án này, bạn cũng sẽ tìm hiểu cách dọn dẹp tài nguyên đám mây, giảm mọi chi phí có thể phát sinh.
 
-Trong bài học này, chúng ta sẽ đề cập đến:
+Trong bài học này, chúng ta sẽ tìm hiểu:
 
-* [Tại sao bạn cần bảo mật thiết bị IoT?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Mật mã học](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Bảo mật thiết bị IoT của bạn](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Tạo và sử dụng chứng chỉ X.509](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Tại sao cần bảo mật thiết bị IoT?](#why-do-you-need-to-secure-iot-devices)
+* [Mật mã học](#cryptography)
+* [Bảo mật thiết bị IoT](#secure-your-iot-devices)
+* [Tạo và sử dụng chứng chỉ X.509](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Đây là bài học cuối cùng trong dự án này, vì vậy sau khi hoàn thành bài học và bài tập, đừng quên dọn dẹp các dịch vụ đám mây của bạn. Bạn sẽ cần các dịch vụ này để hoàn thành bài tập, vì vậy hãy đảm bảo hoàn thành trước.
+> 🗑 Đây là bài học cuối cùng trong dự án này, vì vậy sau khi hoàn thành bài học và bài tập, đừng quên dọn dẹp các dịch vụ đám mây. Bạn sẽ cần các dịch vụ này để hoàn thành bài tập, vì vậy hãy nhớ làm bài tập trước.
 >
-> Tham khảo [hướng dẫn dọn dẹp dự án của bạn](../../../clean-up.md) nếu cần để biết cách thực hiện.
+> Tham khảo [hướng dẫn dọn dẹp dự án](../../../clean-up.md) nếu cần để biết cách thực hiện việc này.
 
-## Tại sao bạn cần bảo mật thiết bị IoT?
+## Tại sao cần bảo mật thiết bị IoT?
 
-Bảo mật IoT liên quan đến việc đảm bảo rằng chỉ các thiết bị được mong đợi mới có thể kết nối với dịch vụ IoT đám mây của bạn và gửi dữ liệu, và chỉ dịch vụ đám mây của bạn mới có thể gửi lệnh đến các thiết bị. Dữ liệu IoT cũng có thể mang tính cá nhân, bao gồm dữ liệu y tế hoặc nhạy cảm, vì vậy toàn bộ ứng dụng của bạn cần xem xét bảo mật để ngăn chặn việc rò rỉ dữ liệu này.
+Bảo mật IoT bao gồm việc đảm bảo chỉ những thiết bị dự kiến mới có thể kết nối với dịch vụ IoT trên đám mây và gửi dữ liệu đo từ xa đến dịch vụ đó, đồng thời chỉ dịch vụ đám mây của bạn mới có thể gửi lệnh đến các thiết bị. Dữ liệu IoT cũng có thể là dữ liệu cá nhân, bao gồm dữ liệu y tế hoặc riêng tư, vì vậy toàn bộ ứng dụng của bạn cần chú trọng đến bảo mật để ngăn dữ liệu này bị rò rỉ.
 
-Nếu ứng dụng IoT của bạn không được bảo mật, có một số rủi ro:
+Nếu ứng dụng IoT của bạn không an toàn, có thể phát sinh một số rủi ro:
 
-* Một thiết bị giả mạo có thể gửi dữ liệu sai, khiến ứng dụng của bạn phản hồi không chính xác. Ví dụ, họ có thể gửi các chỉ số độ ẩm đất cao liên tục, khiến hệ thống tưới nước của bạn không bao giờ bật và cây của bạn chết vì thiếu nước.
-* Người dùng trái phép có thể đọc dữ liệu từ các thiết bị IoT, bao gồm dữ liệu cá nhân hoặc quan trọng đối với doanh nghiệp.
-* Hacker có thể gửi lệnh để điều khiển thiết bị theo cách gây hư hại cho thiết bị hoặc phần cứng kết nối.
-* Bằng cách kết nối với một thiết bị IoT, hacker có thể sử dụng điều này để truy cập các mạng khác và xâm nhập vào các hệ thống riêng tư.
-* Người dùng độc hại có thể truy cập dữ liệu cá nhân và sử dụng nó để tống tiền.
+* Một thiết bị giả mạo có thể gửi dữ liệu không chính xác, khiến ứng dụng phản hồi sai. Ví dụ: thiết bị đó có thể liên tục gửi các chỉ số độ ẩm đất cao, khiến hệ thống tưới không bao giờ bật và cây chết vì thiếu nước
+* Người dùng trái phép có thể đọc dữ liệu từ thiết bị IoT, bao gồm dữ liệu cá nhân hoặc dữ liệu quan trọng đối với doanh nghiệp
+* Tin tặc có thể gửi lệnh điều khiển thiết bị theo cách gây hư hại cho thiết bị hoặc phần cứng được kết nối
+* Bằng cách kết nối với thiết bị IoT, tin tặc có thể dùng thiết bị này để truy cập thêm các mạng khác và xâm nhập hệ thống riêng tư
+* Người dùng có ý đồ xấu có thể truy cập dữ liệu cá nhân và dùng dữ liệu đó để tống tiền
 
-Đây là những tình huống thực tế và xảy ra thường xuyên. Một số ví dụ đã được đưa ra trong các bài học trước, nhưng đây là một số ví dụ khác:
+Đây là những tình huống có thật và xảy ra thường xuyên. Một số ví dụ đã được nêu trong các bài học trước, nhưng dưới đây là thêm một vài ví dụ:
 
-* Năm 2018, hacker đã sử dụng một điểm truy cập WiFi mở trên bộ điều nhiệt bể cá để xâm nhập vào mạng của một sòng bạc và đánh cắp dữ liệu. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* Năm 2016, botnet Mirai đã phát động một cuộc tấn công từ chối dịch vụ (DDoS) vào Dyn, một nhà cung cấp dịch vụ Internet, làm gián đoạn một phần lớn Internet. Botnet này sử dụng phần mềm độc hại để kết nối với các thiết bị IoT như DVR và camera sử dụng tên người dùng và mật khẩu mặc định, từ đó phát động cuộc tấn công. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys có một cơ sở dữ liệu người dùng của đồ chơi CloudPets được kết nối bị công khai trên Internet. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava gắn thẻ các vận động viên chạy bộ mà bạn chạy qua và hiển thị lộ trình của họ, cho phép người lạ dễ dàng biết nơi bạn sống. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* Năm 2018, tin tặc đã dùng một điểm truy cập WiFi mở trên bộ điều nhiệt bể cá để xâm nhập mạng của một sòng bạc và đánh cắp dữ liệu. [The Hacker News - Sòng bạc bị tin tặc xâm nhập thông qua nhiệt kế bể cá kết nối Internet](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* Năm 2016, mạng botnet Mirai đã tiến hành một cuộc tấn công từ chối dịch vụ nhằm vào Dyn, một nhà cung cấp dịch vụ Internet, khiến nhiều khu vực rộng lớn của Internet ngừng hoạt động. Mạng botnet này dùng phần mềm độc hại để kết nối với các thiết bị IoT như DVR và camera sử dụng tên người dùng cùng mật khẩu mặc định, rồi từ đó phát động cuộc tấn công. [The Guardian - Các chuyên gia cho biết cuộc tấn công DDoS làm gián đoạn Internet là cuộc tấn công lớn nhất từ trước đến nay](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spiral Toys đã công khai trên Internet cơ sở dữ liệu người dùng các món đồ chơi kết nối CloudPets của họ. [Troy Hunt - Dữ liệu từ gấu bông CloudPets kết nối bị rò rỉ và tống tiền, làm lộ tin nhắn thoại của trẻ em](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava đánh dấu những người chạy bộ mà bạn chạy ngang qua và hiển thị lộ trình của họ, khiến người lạ có thể biết chính xác nơi bạn sống. [Kim Komando - Ứng dụng thể dục có thể dẫn người lạ đến tận nhà bạn — hãy thay đổi cài đặt này](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Nghiên cứu thêm: Tìm kiếm thêm các ví dụ về các vụ hack IoT và rò rỉ dữ liệu IoT, đặc biệt là với các thiết bị cá nhân như bàn chải đánh răng hoặc cân kết nối Internet. Hãy suy nghĩ về tác động của những vụ hack này đối với nạn nhân hoặc khách hàng.
+✅ Hãy tìm hiểu thêm: Tìm kiếm các ví dụ khác về những vụ tấn công và xâm phạm dữ liệu IoT, đặc biệt là với các vật dụng cá nhân như bàn chải đánh răng hoặc cân kết nối Internet. Hãy nghĩ về tác động mà những vụ tấn công này có thể gây ra cho nạn nhân hoặc khách hàng.
 
-> 💁 Bảo mật là một chủ đề rất lớn, và bài học này chỉ đề cập đến một số khía cạnh cơ bản liên quan đến việc kết nối thiết bị của bạn với đám mây. Các chủ đề khác sẽ không được đề cập bao gồm giám sát thay đổi dữ liệu trong quá trình truyền, hack trực tiếp vào thiết bị, hoặc thay đổi cấu hình thiết bị. Hack IoT là một mối đe dọa lớn đến mức các công cụ như [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) đã được phát triển. Các công cụ này tương tự như các công cụ chống virus và bảo mật mà bạn có thể có trên máy tính của mình, nhưng được thiết kế cho các thiết bị IoT nhỏ, tiêu thụ ít năng lượng.
+> 💁 Bảo mật là một chủ đề rất rộng, và bài học này chỉ đề cập đến một số kiến thức cơ bản về kết nối thiết bị với đám mây. Các chủ đề sẽ không được đề cập bao gồm giám sát việc thay đổi dữ liệu khi truyền, trực tiếp xâm nhập thiết bị hoặc thay đổi cấu hình thiết bị. Tấn công IoT là mối đe dọa lớn đến mức các công cụ như [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) đã được phát triển. Những công cụ này tương tự như các công cụ chống vi-rút và bảo mật mà bạn có thể có trên máy tính, nhưng được thiết kế dành riêng cho các thiết bị IoT nhỏ, công suất thấp.
 
 ## Mật mã học
 
-Khi một thiết bị kết nối với một dịch vụ IoT, nó sử dụng một ID để xác định chính nó. Vấn đề là ID này có thể bị sao chép - một hacker có thể thiết lập một thiết bị độc hại sử dụng cùng ID với thiết bị thật nhưng gửi dữ liệu giả mạo.
+Khi một thiết bị kết nối với dịch vụ IoT, thiết bị dùng một ID để nhận dạng chính nó. Vấn đề là ID này có thể bị sao chép — tin tặc có thể thiết lập một thiết bị độc hại dùng cùng ID với thiết bị thật nhưng gửi dữ liệu giả.
 
-![Cả thiết bị hợp lệ và thiết bị độc hại đều có thể sử dụng cùng ID để gửi dữ liệu](../../../../../translated_images/vi/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Cả thiết bị hợp lệ lẫn thiết bị độc hại đều có thể dùng cùng một ID để gửi dữ liệu đo từ xa](../../../../../translated_images/vi/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Cách giải quyết vấn đề này là chuyển đổi dữ liệu được gửi thành một định dạng bị mã hóa, sử dụng một giá trị nào đó để mã hóa dữ liệu mà chỉ thiết bị và đám mây biết. Quá trình này được gọi là *mã hóa*, và giá trị được sử dụng để mã hóa dữ liệu được gọi là *khóa mã hóa*.
+Cách khắc phục là chuyển đổi dữ liệu được gửi sang định dạng đã được làm xáo trộn, bằng cách sử dụng một giá trị chỉ thiết bị và đám mây biết để làm xáo trộn dữ liệu. Quá trình này được gọi là *mã hóa*, và giá trị dùng để mã hóa dữ liệu được gọi là *khóa mã hóa*.
 
-![Nếu sử dụng mã hóa, chỉ các tin nhắn được mã hóa mới được chấp nhận, các tin nhắn khác sẽ bị từ chối](../../../../../translated_images/vi/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Nếu sử dụng mã hóa, chỉ các thông điệp đã mã hóa mới được chấp nhận; những thông điệp khác sẽ bị từ chối](../../../../../translated_images/vi/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Dịch vụ đám mây sau đó có thể chuyển đổi dữ liệu trở lại định dạng có thể đọc được, sử dụng một quá trình gọi là *giải mã*, sử dụng cùng một khóa mã hóa hoặc một *khóa giải mã*. Nếu tin nhắn mã hóa không thể được giải mã bằng khóa, thiết bị đã bị hack và tin nhắn sẽ bị từ chối.
+Sau đó, dịch vụ đám mây có thể chuyển đổi dữ liệu trở lại định dạng có thể đọc được bằng một quy trình gọi là *giải mã*, sử dụng cùng một khóa mã hóa hoặc một *khóa giải mã*. Nếu không thể giải mã thông điệp đã mã hóa bằng khóa, thiết bị đã bị xâm nhập và thông điệp sẽ bị từ chối.
 
-Kỹ thuật để thực hiện mã hóa và giải mã được gọi là *mật mã học*.
+Kỹ thuật thực hiện mã hóa và giải mã được gọi là *mật mã học*.
 
 ### Mật mã học thời kỳ đầu
 
-Các loại mật mã học sớm nhất là các mã thay thế, có từ 3.500 năm trước. Mã thay thế liên quan đến việc thay thế một chữ cái bằng một chữ cái khác. Ví dụ, [mã Caesar](https://wikipedia.org/wiki/Caesar_cipher) liên quan đến việc dịch chuyển bảng chữ cái theo một số lượng xác định, chỉ người gửi tin nhắn mã hóa và người nhận dự kiến biết số lượng chữ cái cần dịch chuyển.
+Những dạng mật mã học sớm nhất là mật mã thay thế, có từ 3.500 năm trước. Mật mã thay thế thay một chữ cái bằng một chữ cái khác. Ví dụ, [mật mã Caesar](https://wikipedia.org/wiki/Caesar_cipher) dịch chuyển bảng chữ cái một số vị trí nhất định; chỉ người gửi thông điệp đã mã hóa và người nhận dự kiến mới biết cần dịch chuyển bao nhiêu chữ cái.
 
-[Mã Vigenère](https://wikipedia.org/wiki/Vigenère_cipher) đã phát triển hơn bằng cách sử dụng các từ để mã hóa văn bản, sao cho mỗi chữ cái trong văn bản gốc được dịch chuyển bởi một số lượng khác nhau, thay vì luôn dịch chuyển cùng một số lượng chữ cái.
+Mật mã [Vigenère](https://wikipedia.org/wiki/Vigenère_cipher) phát triển kỹ thuật này hơn nữa bằng cách dùng các từ để mã hóa văn bản, sao cho mỗi chữ cái trong văn bản gốc được dịch chuyển một số vị trí khác nhau, thay vì luôn dịch chuyển cùng một số chữ cái.
 
-Mật mã học được sử dụng cho nhiều mục đích khác nhau, chẳng hạn như bảo vệ công thức men gốm ở Mesopotamia cổ đại, viết các ghi chú tình yêu bí mật ở Ấn Độ, hoặc giữ bí mật các câu thần chú cổ đại của Ai Cập.
+Mật mã học được sử dụng cho nhiều mục đích, chẳng hạn như bảo vệ công thức men gốm ở Mesopotamia cổ đại, viết thư tình bí mật ở Ấn Độ hoặc giữ bí mật các câu thần chú của người Ai Cập cổ đại.
 
 ### Mật mã học hiện đại
 
-Mật mã học hiện đại tiên tiến hơn nhiều, khiến việc phá mã khó khăn hơn so với các phương pháp thời kỳ đầu. Mật mã học hiện đại sử dụng toán học phức tạp để mã hóa dữ liệu với số lượng khóa có thể quá lớn để các cuộc tấn công brute force có thể thực hiện được.
+Mật mã học hiện đại tiên tiến hơn nhiều, khiến việc phá giải khó hơn các phương pháp thời kỳ đầu. Mật mã học hiện đại sử dụng toán học phức tạp để mã hóa dữ liệu với số lượng khóa khả dĩ quá lớn, khiến các cuộc tấn công vét cạn không khả thi.
 
-Mật mã học được sử dụng trong nhiều cách khác nhau để giao tiếp an toàn. Nếu bạn đang đọc trang này trên GitHub, bạn có thể nhận thấy địa chỉ trang web bắt đầu bằng *HTTPS*, nghĩa là giao tiếp giữa trình duyệt của bạn và máy chủ web của GitHub được mã hóa. Nếu ai đó có thể đọc lưu lượng internet giữa trình duyệt của bạn và GitHub, họ sẽ không thể đọc được dữ liệu vì nó đã được mã hóa. Máy tính của bạn thậm chí có thể mã hóa toàn bộ dữ liệu trên ổ cứng để nếu ai đó đánh cắp nó, họ sẽ không thể đọc được bất kỳ dữ liệu nào của bạn mà không có mật khẩu.
+Mật mã học được sử dụng theo nhiều cách khác nhau để đảm bảo liên lạc an toàn. Nếu bạn đang đọc trang này trên GitHub, có thể bạn sẽ nhận thấy địa chỉ trang web bắt đầu bằng *HTTPS*, nghĩa là giao tiếp giữa trình duyệt của bạn và máy chủ web của GitHub được mã hóa. Nếu ai đó có thể đọc lưu lượng Internet truyền giữa trình duyệt của bạn và GitHub, họ cũng sẽ không đọc được dữ liệu vì dữ liệu đã được mã hóa. Máy tính của bạn thậm chí có thể mã hóa toàn bộ dữ liệu trên ổ cứng, để nếu ai đó đánh cắp ổ cứng, họ cũng không thể đọc dữ liệu của bạn nếu không có mật khẩu.
 
 > 🎓 HTTPS là viết tắt của HyperText Transfer Protocol **Secure**
 
-Thật không may, không phải mọi thứ đều an toàn. Một số thiết bị không có bảo mật, một số khác được bảo mật bằng các khóa dễ bị phá mã, hoặc đôi khi tất cả các thiết bị cùng loại sử dụng cùng một khóa. Đã có những trường hợp các thiết bị IoT rất cá nhân đều có cùng một mật khẩu để kết nối qua WiFi hoặc Bluetooth. Nếu bạn có thể kết nối với thiết bị của mình, bạn cũng có thể kết nối với thiết bị của người khác. Một khi đã kết nối, bạn có thể truy cập một số dữ liệu rất riêng tư hoặc kiểm soát thiết bị của họ.
+Đáng tiếc là không phải mọi thứ đều an toàn. Một số thiết bị không có bảo mật, một số khác được bảo vệ bằng khóa dễ bị phá, đôi khi tất cả thiết bị cùng loại còn dùng chung một khóa. Đã có trường hợp các thiết bị IoT rất riêng tư đều dùng cùng một mật khẩu để kết nối qua WiFi hoặc Bluetooth. Nếu bạn có thể kết nối với thiết bị của mình, bạn cũng có thể kết nối với thiết bị của người khác. Khi đã kết nối, bạn có thể truy cập một số dữ liệu rất riêng tư hoặc kiểm soát thiết bị của họ.
 
-> 💁 Mặc dù mật mã học hiện đại rất phức tạp và có tuyên bố rằng việc phá mã có thể mất hàng tỷ năm, sự phát triển của máy tính lượng tử đã dẫn đến khả năng phá vỡ tất cả các mã hóa hiện tại trong một thời gian rất ngắn!
+> 💁 Bất chấp sự phức tạp của mật mã học hiện đại và những tuyên bố rằng việc phá mã hóa có thể mất hàng tỷ năm, sự phát triển của máy tính lượng tử đã làm nảy sinh khả năng phá vỡ mọi phương pháp mã hóa đã biết chỉ trong một khoảng thời gian rất ngắn!
 
 ### Khóa đối xứng và bất đối xứng
 
-Mã hóa có hai loại - đối xứng và bất đối xứng.
+Có hai loại mã hóa — đối xứng và bất đối xứng.
 
-**Mã hóa đối xứng** sử dụng cùng một khóa để mã hóa và giải mã dữ liệu. Cả người gửi và người nhận đều cần biết cùng một khóa. Đây là loại ít an toàn nhất, vì khóa cần được chia sẻ bằng cách nào đó. Để người gửi gửi một tin nhắn mã hóa cho người nhận, người gửi trước tiên có thể phải gửi khóa cho người nhận.
+**Mã hóa đối xứng** sử dụng cùng một khóa để mã hóa và giải mã dữ liệu. Cả người gửi lẫn người nhận đều cần biết cùng một khóa. Đây là loại kém an toàn nhất vì cần phải chia sẻ khóa bằng cách nào đó. Để gửi một thông điệp đã mã hóa cho người nhận, trước tiên người gửi có thể phải gửi khóa cho người nhận.
 
-![Mã hóa đối xứng sử dụng cùng một khóa để mã hóa và giải mã tin nhắn](../../../../../translated_images/vi/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Mã hóa bằng khóa đối xứng sử dụng cùng một khóa để mã hóa và giải mã thông điệp](../../../../../translated_images/vi/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Nếu khóa bị đánh cắp trong quá trình truyền, hoặc người gửi hoặc người nhận bị hack và khóa bị lộ, mã hóa có thể bị phá.
+Nếu khóa bị đánh cắp khi đang được truyền đi, hoặc người gửi hay người nhận bị xâm nhập và khóa bị lộ, mã hóa có thể bị phá.
 
-![Mã hóa đối xứng chỉ an toàn nếu hacker không lấy được khóa - nếu có, họ có thể chặn và giải mã tin nhắn](../../../../../translated_images/vi/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Mã hóa bằng khóa đối xứng chỉ an toàn khi tin tặc không lấy được khóa — nếu lấy được, họ có thể chặn và giải mã thông điệp](../../../../../translated_images/vi/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Mã hóa bất đối xứng** sử dụng 2 khóa - một khóa mã hóa và một khóa giải mã, được gọi là cặp khóa công khai/riêng tư. Khóa công khai được sử dụng để mã hóa tin nhắn, nhưng không thể được sử dụng để giải mã, khóa riêng tư được sử dụng để giải mã tin nhắn nhưng không thể được sử dụng để mã hóa.
+**Mã hóa bất đối xứng** sử dụng 2 khóa — khóa mã hóa và khóa giải mã, được gọi lần lượt là khóa công khai và/khóa riêng tư. Khóa công khai được dùng để mã hóa thông điệp nhưng không thể dùng để giải mã thông điệp; khóa riêng tư được dùng để giải mã thông điệp nhưng không thể dùng để mã hóa thông điệp.
 
-![Mã hóa bất đối xứng sử dụng một khóa khác để mã hóa và giải mã. Khóa mã hóa được gửi cho bất kỳ người gửi tin nhắn nào để họ có thể mã hóa tin nhắn trước khi gửi cho người nhận sở hữu các khóa](../../../../../translated_images/vi/send-message-asymmetric.7abe327c62615b8c.webp)
+![Mã hóa bất đối xứng sử dụng các khóa khác nhau để mã hóa và giải mã. Khóa mã hóa được gửi cho mọi người gửi thông điệp để họ có thể mã hóa thông điệp trước khi gửi cho người nhận sở hữu các khóa](../../../../../translated_images/vi/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Người nhận chia sẻ khóa công khai của họ, và người gửi sử dụng khóa này để mã hóa tin nhắn. Sau khi tin nhắn được gửi, người nhận giải mã nó bằng khóa riêng tư của họ. Mã hóa bất đối xứng an toàn hơn vì khóa riêng tư được giữ bí mật bởi người nhận và không bao giờ được chia sẻ. Bất kỳ ai cũng có thể có khóa công khai vì nó chỉ có thể được sử dụng để mã hóa tin nhắn.
+Người nhận chia sẻ khóa công khai của họ, và người gửi dùng khóa này để mã hóa thông điệp. Sau khi thông điệp được gửi, người nhận giải mã thông điệp bằng khóa riêng tư của họ. Mã hóa bất đối xứng an toàn hơn vì khóa riêng tư do người nhận giữ kín và không bao giờ được chia sẻ. Bất kỳ ai cũng có thể có khóa công khai vì khóa này chỉ dùng để mã hóa thông điệp.
 
-Mã hóa đối xứng nhanh hơn mã hóa bất đối xứng, mã hóa bất đối xứng an toàn hơn. Một số hệ thống sẽ sử dụng cả hai - sử dụng mã hóa bất đối xứng để mã hóa và chia sẻ khóa đối xứng, sau đó sử dụng khóa đối xứng để mã hóa tất cả dữ liệu. Điều này làm cho việc chia sẻ khóa đối xứng giữa người gửi và người nhận an toàn hơn, và nhanh hơn khi mã hóa và giải mã dữ liệu.
+Mã hóa đối xứng nhanh hơn mã hóa bất đối xứng, còn mã hóa bất đối xứng an toàn hơn. Một số hệ thống sử dụng cả hai — dùng mã hóa bất đối xứng để mã hóa và chia sẻ khóa đối xứng, rồi dùng khóa đối xứng để mã hóa toàn bộ dữ liệu. Cách này giúp việc chia sẻ khóa đối xứng giữa người gửi và người nhận an toàn hơn, đồng thời mã hóa và giải mã dữ liệu nhanh hơn.
 
-## Bảo mật thiết bị IoT của bạn
+## Bảo mật thiết bị IoT
 
-Thiết bị IoT có thể được bảo mật bằng cách sử dụng mã hóa đối xứng hoặc bất đối xứng. Mã hóa đối xứng dễ thực hiện hơn, nhưng ít an toàn hơn.
+Có thể bảo mật thiết bị IoT bằng mã hóa đối xứng hoặc bất đối xứng. Mã hóa đối xứng đơn giản hơn nhưng kém an toàn hơn.
 
 ### Khóa đối xứng
 
-Khi bạn thiết lập thiết bị IoT của mình để tương tác với IoT Hub, bạn đã sử dụng một chuỗi kết nối. Một ví dụ về chuỗi kết nối là:
+Khi thiết lập thiết bị IoT để tương tác với IoT Hub, bạn đã sử dụng chuỗi kết nối. Ví dụ về chuỗi kết nối:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Chuỗi kết nối này bao gồm ba phần được phân tách bằng dấu chấm phẩy, với mỗi phần là một cặp khóa và giá trị:
+Chuỗi kết nối này gồm ba phần được phân tách bằng dấu chấm phẩy; mỗi phần gồm một khóa và một giá trị:
 
 | Khóa | Giá trị | Mô tả |
 | --- | ----- | ----------- |
 | HostName | `soil-moisture-sensor.azure-devices.net` | URL của IoT Hub |
 | DeviceId | `soil-moisture-sensor` | ID duy nhất của thiết bị |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Một khóa đối xứng được biết bởi thiết bị và IoT Hub |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Khóa đối xứng mà thiết bị và IoT Hub cùng biết |
 
-Phần cuối cùng của chuỗi kết nối này, `SharedAccessKey`, là khóa đối xứng được biết bởi cả thiết bị và IoT Hub. Khóa này không bao giờ được gửi từ thiết bị đến đám mây, hoặc từ đám mây đến thiết bị. Thay vào đó, nó được sử dụng để mã hóa dữ liệu được gửi hoặc nhận.
+Phần cuối cùng của chuỗi kết nối này, `SharedAccessKey`, là khóa đối xứng mà cả thiết bị lẫn IoT Hub đều biết. Khóa này không bao giờ được gửi từ thiết bị lên đám mây hay từ đám mây đến thiết bị. Thay vào đó, khóa được dùng để mã hóa dữ liệu được gửi hoặc nhận.
 
-✅ Thực hiện một thí nghiệm. Bạn nghĩ điều gì sẽ xảy ra nếu bạn thay đổi phần `SharedAccessKey` của chuỗi kết nối khi kết nối thiết bị IoT của mình? Hãy thử xem.
+✅ Hãy thử nghiệm. Bạn nghĩ điều gì sẽ xảy ra nếu thay đổi phần `SharedAccessKey` trong chuỗi kết nối khi kết nối thiết bị IoT? Hãy thử xem.
 
-Khi thiết bị lần đầu tiên cố gắng kết nối, nó gửi một mã thông báo chữ ký truy cập chia sẻ (SAS) bao gồm URL của IoT Hub, một dấu thời gian mà chữ ký truy cập sẽ hết hạn (thường là 1 ngày kể từ thời điểm hiện tại), và một chữ ký. Chữ ký này bao gồm URL và thời gian hết hạn được mã hóa bằng khóa truy cập chia sẻ từ chuỗi kết nối.
+Khi thiết bị lần đầu cố gắng kết nối, thiết bị sẽ gửi chữ ký truy cập dùng chung (SAS) một mã thông báo gồm URL của IoT Hub, dấu thời gian cho biết thời điểm chữ ký truy cập hết hạn (thường là 1 ngày kể từ thời điểm hiện tại)và chữ ký. Chữ ký này gồm URL và thời điểm hết hạn được mã hóa bằng khóa truy cập dùng chung trong chuỗi kết nối.
 
-IoT Hub giải mã chữ ký này bằng khóa truy cập chia sẻ, và nếu giá trị giải mã khớp với URL và thời gian hết hạn, thiết bị được phép kết nối. Nó cũng xác minh rằng thời gian hiện tại là trước thời gian hết hạn, để ngăn chặn một thiết bị độc hại bắt giữ mã thông báo SAS của một thiết bị thật và sử dụng nó.
+IoT Hub giải mã chữ ký này bằng khóa truy cập dùng chung; nếu giá trị sau khi giải mã khớp với URL và thời điểm hết hạn, thiết bị được phép kết nối. IoT Hub cũng xác minh rằng thời gian hiện tại chưa vượt quá thời điểm hết hạn, để ngăn thiết bị độc hại chặn lấy mã thông báo SAS của thiết bị thật rồi sử dụng mã đó.
 
-Đây là một cách tinh tế để xác minh rằng người gửi là thiết bị chính xác. Bằng cách gửi một số dữ liệu đã biết ở cả dạng không mã hóa và mã hóa, máy chủ có thể xác minh thiết bị bằng cách đảm bảo khi nó giải mã dữ liệu mã hóa, kết quả khớp với phiên bản không mã hóa đã được gửi. Nếu khớp, thì cả người gửi và người nhận đều có cùng một khóa mã hóa đối xứng.
-💁 Vì thời gian hết hạn, thiết bị IoT của bạn cần biết thời gian chính xác, thường được lấy từ máy chủ [NTP](https://wikipedia.org/wiki/Network_Time_Protocol). Nếu thời gian không chính xác, kết nối sẽ thất bại.
-Sau khi kết nối, tất cả dữ liệu gửi đến IoT Hub từ thiết bị hoặc từ IoT Hub đến thiết bị sẽ được mã hóa bằng khóa truy cập chia sẻ.
+Đây là một cách hiệu quả để xác minh người gửi có phải thiết bị chính xác hay không. Bằng cách gửi một số dữ liệu đã biết ở cả dạng giải mã lẫn dạng mã hóa, máy chủ có thể xác minh thiết bị bằng cách đảm bảo rằng khi giải mã dữ liệu đã mã hóa, kết quả khớp với phiên bản đã giải mã được gửi đi. Nếu khớp, cả người gửi lẫn người nhận đều có cùng khóa mã hóa đối xứng.
 
-✅ Bạn nghĩ điều gì sẽ xảy ra nếu nhiều thiết bị sử dụng chung chuỗi kết nối?
+> 💁 Do có thời điểm hết hạn, thiết bị IoT của bạn cần biết thời gian chính xác, thường được lấy từ máy chủ [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) . Nếu thời gian không chính xác, kết nối sẽ thất bại.
 
-> 💁 Đây là một thực hành bảo mật không tốt khi lưu trữ khóa này trong mã. Nếu hacker lấy được mã nguồn của bạn, họ có thể lấy được khóa của bạn. Ngoài ra, việc phát hành mã cũng trở nên khó khăn hơn vì bạn sẽ cần biên dịch lại với khóa được cập nhật cho mỗi thiết bị. Tốt hơn là tải khóa này từ một mô-đun bảo mật phần cứng - một con chip trên thiết bị IoT lưu trữ các giá trị được mã hóa mà mã của bạn có thể đọc được.
+Sau khi kết nối, mọi dữ liệu được gửi từ thiết bị đến IoT Hub hoặc từ IoT Hub đến thiết bị đều sẽ được mã hóa bằng khóa truy cập dùng chung.
+
+✅ Bạn nghĩ điều gì sẽ xảy ra nếu nhiều thiết bị dùng chung một chuỗi kết nối?
+
+> 💁 Lưu trữ khóa này trong mã là một thực hành bảo mật không tốt. Nếu tin tặc lấy được mã nguồn của bạn, họ có thể lấy được khóa. Việc phát hành mã cũng khó khăn hơn vì bạn sẽ cần biên dịch lại với khóa đã cập nhật cho từng thiết bị. Tốt hơn là tải khóa này từ mô-đun bảo mật phần cứng — một chip trên thiết bị IoT lưu trữ các giá trị đã mã hóa mà mã của bạn có thể đọc được.
 >
-> Khi học IoT, thường dễ dàng hơn khi đặt khóa trong mã, như bạn đã làm trong bài học trước, nhưng bạn phải đảm bảo rằng khóa này không được kiểm tra vào hệ thống kiểm soát mã nguồn công khai.
+> Khi tìm hiểu về IoT, việc đưa khóa vào mã thường dễ hơn, như bạn đã làm trong bài học trước, nhưng bạn phải đảm bảo khóa này không được đưa vào hệ thống quản lý mã nguồn công khai.
 
-Các thiết bị có 2 khóa và 2 chuỗi kết nối tương ứng. Điều này cho phép bạn xoay vòng các khóa - tức là chuyển từ một khóa sang khóa khác nếu khóa đầu tiên bị xâm phạm và tạo lại khóa đầu tiên.
+Thiết bị có 2 khóa và 2 chuỗi kết nối tương ứng. Nhờ vậy, bạn có thể luân phiên các khóa — tức là chuyển từ khóa này sang khóa khác nếu khóa đầu tiên bị xâm phạm, rồi tạo lại khóa đầu tiên.
 
 ### Chứng chỉ X.509
 
-Khi bạn sử dụng mã hóa bất đối xứng với cặp khóa công khai/khóa riêng, bạn cần cung cấp khóa công khai của mình cho bất kỳ ai muốn gửi dữ liệu cho bạn. Vấn đề là, làm thế nào để người nhận khóa của bạn chắc chắn rằng đó thực sự là khóa công khai của bạn, không phải của ai đó giả mạo bạn? Thay vì cung cấp một khóa, bạn có thể cung cấp khóa công khai của mình bên trong một chứng chỉ đã được xác minh bởi một bên thứ ba đáng tin cậy, gọi là chứng chỉ X.509.
+Khi sử dụng mã hóa bất đối xứng với khóa công khai/khóa riêng, bạn cần cung cấp khóa công khai cho bất kỳ ai muốn gửi dữ liệu cho bạn. Vấn đề là làm thế nào người nhận khóa có thể chắc chắn đó thực sự là khóa công khai của bạn, chứ không phải của người khác đang giả danh bạn? Thay vì cung cấp khóa, bạn có thể cung cấp khóa công khai bên trong một chứng chỉ đã được bên thứ ba đáng tin cậy xác minh, gọi là chứng chỉ X.509.
 
-Chứng chỉ X.509 là các tài liệu kỹ thuật số chứa phần khóa công khai của cặp khóa công khai/khóa riêng. Chúng thường được cấp bởi một trong số các tổ chức đáng tin cậy gọi là [Certification authorities](https://wikipedia.org/wiki/Certificate_authority) (CAs) và được ký số bởi CA để chỉ ra rằng khóa là hợp lệ và đến từ bạn. Bạn tin tưởng chứng chỉ và rằng khóa công khai là từ người mà chứng chỉ nói rằng nó đến từ, bởi vì bạn tin tưởng CA, tương tự như cách bạn tin tưởng hộ chiếu hoặc bằng lái xe vì bạn tin tưởng quốc gia cấp nó. Chứng chỉ có chi phí, vì vậy bạn cũng có thể 'tự ký', tức là tạo một chứng chỉ tự mình ký để sử dụng cho mục đích thử nghiệm.
+Chứng chỉ X.509 là tài liệu kỹ thuật số chứa phần khóa công khai của cặp khóa/công khai/riêng tư. Chúng thường được cấp bởi một trong số các tổ chức đáng tin cậy gọi là [cơ quan cấp chứng chỉ](https://wikipedia.org/wiki/Certificate_authority) (CA), và được CA ký điện tử để xác nhận khóa hợp lệ và thuộc về bạn. Bạn tin cậy chứng chỉ và tin rằng khóa công khai thuộc về người mà chứng chỉ ghi, vì bạn tin cậy CA, tương tự như cách bạn tin vào hộ chiếu hoặc bằng lái xe vì tin tưởng quốc gia cấp chúng. Chứng chỉ có tính phí, vì vậy bạn cũng có thể 'tự ký', tức là tự tạo một chứng chỉ do chính bạn ký, để phục vụ mục đích thử nghiệm.
 
-> 💁 Bạn không bao giờ nên sử dụng chứng chỉ tự ký cho một phiên bản sản xuất.
+> 💁 Bạn tuyệt đối không nên sử dụng chứng chỉ tự ký cho bản phát hành chính thức.
 
-Các chứng chỉ này có một số trường, bao gồm thông tin về người sở hữu khóa công khai, chi tiết của CA đã cấp chứng chỉ, thời gian hiệu lực và chính khóa công khai. Trước khi sử dụng một chứng chỉ, thực hành tốt là xác minh nó bằng cách kiểm tra xem nó đã được ký bởi CA gốc hay chưa.
+Các chứng chỉ này có một số trường, bao gồm chủ thể sở hữu khóa công khai, thông tin về CA đã cấp chứng chỉ, thời hạn hiệu lực và chính khóa công khai đó. Trước khi sử dụng chứng chỉ, bạn nên xác minh chứng chỉ bằng cách kiểm tra xem chứng chỉ có được CA ban đầu ký hay không.
 
-✅ Bạn có thể đọc danh sách đầy đủ các trường trong chứng chỉ tại [Microsoft Understanding X.509 Public Key Certificates tutorial](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
+✅ Bạn có thể xem danh sách đầy đủ các trường trong chứng chỉ trong [hướng dẫn Tìm hiểu về chứng chỉ khóa công khai X.509 của Microsoft](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-Khi sử dụng chứng chỉ X.509, cả người gửi và người nhận đều có khóa công khai và khóa riêng của riêng mình, cũng như cả hai đều có chứng chỉ X.509 chứa khóa công khai. Sau đó, họ trao đổi chứng chỉ X.509 bằng cách nào đó, sử dụng khóa công khai của nhau để mã hóa dữ liệu họ gửi và khóa riêng của mình để giải mã dữ liệu họ nhận.
+Khi sử dụng chứng chỉ X.509, cả người gửi và người nhận đều có khóa công khai và khóa riêng của riêng mình, đồng thời đều có chứng chỉ X.509 chứa khóa công khai. Sau đó, họ trao đổi chứng chỉ X.509 bằng một cách nào đó, dùng khóa công khai của nhau để mã hóa dữ liệu gửi đi và khóa riêng của mình để giải mã dữ liệu nhận được.
 
-![Thay vì chia sẻ một khóa công khai, bạn có thể chia sẻ một chứng chỉ. Người sử dụng chứng chỉ có thể xác minh rằng nó đến từ bạn bằng cách kiểm tra với cơ quan cấp chứng chỉ đã ký nó.](../../../../../translated_images/vi/send-message-certificate.9cc576ac1e46b76e.webp)
+![Thay vì chia sẻ khóa công khai, bạn có thể chia sẻ chứng chỉ. Người sử dụng chứng chỉ có thể xác minh chứng chỉ đến từ bạn bằng cách kiểm tra với cơ quan cấp chứng chỉ đã ký chứng chỉ đó.](../../../../../translated_images/vi/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Một lợi thế lớn của việc sử dụng chứng chỉ X.509 là chúng có thể được chia sẻ giữa các thiết bị. Bạn có thể tạo một chứng chỉ, tải nó lên IoT Hub và sử dụng nó cho tất cả các thiết bị của mình. Mỗi thiết bị sau đó chỉ cần biết khóa riêng để giải mã các tin nhắn nhận được từ IoT Hub.
+Một ưu điểm lớn của việc sử dụng chứng chỉ X.509 là chúng có thể được chia sẻ giữa các thiết bị. Bạn có thể tạo một chứng chỉ, tải chứng chỉ đó lên IoT Hub và dùng cho tất cả thiết bị. Khi đó, mỗi thiết bị chỉ cần biết khóa riêng để giải mã các thông điệp nhận được từ IoT Hub.
 
-Chứng chỉ được sử dụng bởi thiết bị của bạn để mã hóa các tin nhắn gửi đến IoT Hub được Microsoft công bố. Đây là chứng chỉ mà nhiều dịch vụ Azure sử dụng và đôi khi được tích hợp sẵn trong các SDK.
+Chứng chỉ mà thiết bị của bạn dùng để mã hóa các thông điệp gửi đến IoT Hub được Microsoft phát hành. Đây cũng là chứng chỉ được nhiều dịch vụ Azure sử dụng và đôi khi được tích hợp sẵn trong các SDK
 
-> 💁 Hãy nhớ rằng, một khóa công khai chỉ đơn giản là công khai. Khóa công khai của Azure chỉ có thể được sử dụng để mã hóa dữ liệu gửi đến Azure, không phải để giải mã, vì vậy nó có thể được chia sẻ ở mọi nơi, bao gồm cả trong mã nguồn. Ví dụ, bạn có thể thấy nó trong [Azure IoT C SDK source code](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Hãy nhớ rằng khóa công khai đúng như tên gọi — nó là công khai. Khóa công khai Azure chỉ có thể dùng để mã hóa dữ liệu gửi đến Azure, chứ không thể dùng để giải mã dữ liệu, vì vậy bạn có thể chia sẻ khóa này ở mọi nơi, kể cả trong mã nguồn. Ví dụ: bạn có thể xem khóa này trong [mã nguồn Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Có rất nhiều thuật ngữ liên quan đến chứng chỉ X.509. Bạn có thể đọc định nghĩa của một số thuật ngữ bạn có thể gặp phải trong [The layman’s guide to X.509 certificate jargon](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
+✅ Chứng chỉ X.509 có rất nhiều thuật ngữ chuyên môn. Bạn có thể đọc định nghĩa của một số thuật ngữ thường gặp trong [hướng dẫn đơn giản về thuật ngữ chứng chỉ X.509](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
 ## Tạo và sử dụng chứng chỉ X.509
 
-Các bước để tạo một chứng chỉ X.509 là:
+Các bước tạo chứng chỉ X.509 là:
 
-1. Tạo một cặp khóa công khai/khóa riêng. Một trong những thuật toán được sử dụng rộng rãi nhất để tạo cặp khóa công khai/khóa riêng được gọi là [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
+1. Tạo một cặp khóa công khai/và khóa riêng. Một trong những thuật toán được sử dụng rộng rãi nhất để tạo cặp khóa công khai/và khóa riêng được gọi là [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Gửi khóa công khai cùng với dữ liệu liên quan để ký, bởi CA hoặc tự ký.
+1. Gửi khóa công khai cùng dữ liệu liên quan để được ký, bởi CA hoặc bằng cách tự ký
 
-Azure CLI có các lệnh để tạo một danh tính thiết bị mới trong IoT Hub và tự động tạo cặp khóa công khai/khóa riêng và tạo một chứng chỉ tự ký.
+Azure CLI có các lệnh để tạo danh tính thiết bị mới trong IoT Hub, đồng thời tự động tạo cặp khóa công khai/và khóa riêng cũng như tạo chứng chỉ tự ký.
 
-> 💁 Nếu bạn muốn xem các bước chi tiết, thay vì sử dụng Azure CLI, bạn có thể tìm thấy chúng trong [Using OpenSSL to create self-signed certificates tutorial in the Microsoft IoT Hub documentation](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
+> 💁 Nếu bạn muốn xem chi tiết các bước thay vì sử dụng Azure CLI, bạn có thể tìm thấy hướng dẫn trong [hướng dẫn Sử dụng OpenSSL để tạo chứng chỉ tự ký trong tài liệu Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Nhiệm vụ - tạo danh tính thiết bị sử dụng chứng chỉ X.509
+### Nhiệm vụ — tạo danh tính thiết bị bằng chứng chỉ X.509
 
-1. Chạy lệnh sau để đăng ký danh tính thiết bị mới, tự động tạo các khóa và chứng chỉ:
+1. Chạy lệnh sau để đăng ký danh tính thiết bị mới, đồng thời tự động tạo các khóa và chứng chỉ:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -189,48 +191,50 @@ Azure CLI có các lệnh để tạo một danh tính thiết bị mới trong 
                                       --hub-name <hub_name>
     ```
 
-    Thay thế `<hub_name>` bằng tên bạn đã sử dụng cho IoT Hub của mình.
+    Thay `<hub_name>` bằng tên bạn đã dùng cho IoT Hub.
 
-    Lệnh này sẽ tạo một thiết bị với ID `soil-moisture-sensor-x509` để phân biệt với danh tính thiết bị bạn đã tạo trong bài học trước. Lệnh này cũng sẽ tạo 2 tệp trong thư mục hiện tại:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - tệp này chứa khóa riêng cho thiết bị.
-    * `soil-moisture-sensor-x509-cert.pem` - đây là tệp chứng chỉ X.509 cho thiết bị.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Hãy giữ các tệp này an toàn! Tệp khóa riêng không nên được kiểm tra vào hệ thống kiểm soát mã nguồn công khai.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Nhiệm vụ - sử dụng chứng chỉ X.509 trong mã thiết bị của bạn
+### Nhiệm vụ — sử dụng chứng chỉ X.509 trong mã thiết bị
 
-Làm theo hướng dẫn phù hợp để kết nối thiết bị IoT của bạn với đám mây bằng chứng chỉ X.509:
+Thực hiện theo hướng dẫn phù hợp để kết nối thiết bị IoT với đám mây bằng chứng chỉ X.509:
 
 * [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Máy tính đơn bảng - Raspberry Pi/Thiết bị IoT ảo](single-board-computer-x509.md)
+* [Máy tính bo mạch đơn - Raspberry Pi/Thiết bị IoT ảo](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Thử thách
 
-Có nhiều cách để tạo, quản lý và xóa các dịch vụ Azure như Resource Groups và IoT Hubs. Một cách là [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - giao diện web cung cấp GUI để quản lý các dịch vụ Azure của bạn.
+Có nhiều cách để tạo, quản lý và xóa các dịch vụ Azure như Nhóm tài nguyên và IoT Hub. Một cách là sử dụng [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) — giao diện dựa trên web cung cấp GUI để bạn quản lý các dịch vụ Azure.
 
-Truy cập [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) và khám phá cổng thông tin. Xem liệu bạn có thể tạo một IoT Hub bằng cổng thông tin, sau đó xóa nó.
+Truy cập [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) và khám phá cổng thông tin. Hãy thử tạo một IoT Hub bằng cổng thông tin rồi xóa nó.
 
-**Gợi ý** - khi tạo dịch vụ qua cổng thông tin, bạn không cần tạo Resource Group trước, một nhóm có thể được tạo khi bạn tạo dịch vụ. Hãy đảm bảo xóa nó khi bạn hoàn thành!
+**Gợi ý** — khi tạo dịch vụ thông qua cổng thông tin, bạn không cần tạo Nhóm tài nguyên trước; bạn có thể tạo nhóm này trong quá trình tạo dịch vụ. Hãy nhớ xóa nhóm khi hoàn tất!
 
-Bạn có thể tìm thấy nhiều tài liệu, hướng dẫn và hướng dẫn về Azure Portal trong [Azure portal documentation](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Bạn có thể tìm thấy nhiều tài liệu, bài hướng dẫn và hướng dẫn sử dụng Azure Portal trong [tài liệu Azure Portal](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Câu hỏi sau bài giảng
+## Bài kiểm tra sau bài học
 
-[Câu hỏi sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Bài kiểm tra sau bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-* Tìm hiểu về lịch sử mật mã trên [History of cryptography page on Wikipedia](https://wikipedia.org/wiki/History_of_cryptography).
-* Tìm hiểu về chứng chỉ X.509 trên [X.509 page on Wikipedia](https://wikipedia.org/wiki/X.509).
+* Tìm hiểu lịch sử mật mã học trên [trang Lịch sử mật mã học trên Wikipedia](https://wikipedia.org/wiki/History_of_cryptography).
+* Tìm hiểu về chứng chỉ X.509 trên [trang X.509 trên Wikipedia](https://wikipedia.org/wiki/X.509).
 
 ## Bài tập
 
-[Tạo một thiết bị IoT mới](assignment.md)
+[Xây dựng một thiết bị IoT mới](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# טקסט לדיבור - מכשיר IoT וירטואלי
+# המרת טקסט לדיבור - התקן IoT וירטואלי
 
-בחלק זה של השיעור, תכתבו קוד להמרת טקסט לדיבור באמצעות שירות הדיבור.
+בחלק הזה של השיעור תכתבו קוד להמרת טקסט לדיבור באמצעות שירות הדיבור.
 
 ## המרת טקסט לדיבור
 
-ערכת ה-SDK של שירותי הדיבור שבה השתמשתם בשיעור הקודם להמרת דיבור לטקסט, יכולה לשמש גם להמרת טקסט חזרה לדיבור. כאשר מבקשים דיבור, יש לספק את הקול שבו יש להשתמש, מכיוון שניתן לייצר דיבור באמצעות מגוון קולות שונים.
+ערכת ה-SDK של שירותי הדיבור, שבה השתמשתם בשיעור הקודם להמרת דיבור לטקסט, יכולה לשמש גם להמרת טקסט בחזרה לדיבור. כשמבקשים להפיק דיבור, צריך לציין באיזה קול להשתמש, כי אפשר ליצור דיבור במגוון קולות.
 
-כל שפה תומכת במגוון קולות שונים, וניתן לקבל את רשימת הקולות הנתמכים לכל שפה מתוך ערכת ה-SDK של שירותי הדיבור.
+כל שפה תומכת במגוון קולות, ואפשר לקבל את רשימת הקולות הנתמכים בכל שפה באמצעות ערכת ה-SDK של שירותי הדיבור.
 
 ### משימה - המרת טקסט לדיבור
 
-1. פתחו את פרויקט `smart-timer` ב-VS Code, וודאו שהסביבה הווירטואלית נטענת במסוף.
+1. פתח את `smart-timer` הפרויקט ב-VS Code, וודא שסביבת העבודה הווירטואלית נטענה במסוף.
 
-1. ייבאו את `SpeechSynthesizer` מתוך החבילה `azure.cognitiveservices.speech` על ידי הוספתו לייבוא הקיים:
+1. ייבא את `SpeechSynthesizer` מתוך `azure.cognitiveservices.speech` החבילה על ידי הוספתו לייבואים הקיימים:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. מעל הפונקציה `say`, צרו תצורת דיבור לשימוש עם ה-speech synthesizer:
+1. מעל `say` הפונקציה, צרו תצורת דיבור לשימוש עם מסנתז הדיבור:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,7 +27,7 @@
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    תצורה זו משתמשת באותו מפתח API, מיקום ושפה שבהם השתמש ה-recognizer.
+    הקוד הזה משתמש באותו מפתח API, באותו מיקום ובאותה שפה שבהם השתמש מזהה הדיבור.
 
 1. מתחת לכך, הוסיפו את הקוד הבא כדי לקבל קול ולהגדיר אותו בתצורת הדיבור:
 
@@ -37,15 +37,15 @@
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    קוד זה מאחזר רשימה של כל הקולות הזמינים, ואז מוצא את הקול הראשון שתואם לשפה שבה משתמשים.
+    הקוד הזה מאחזר רשימה של כל הקולות הזמינים, ואז מוצא את הקול הראשון שתואם לשפה שבה משתמשים.
 
-    > 💁 ניתן לקבל את הרשימה המלאה של הקולות הנתמכים מתוך [התיעוד על תמיכה בשפות וקולות ב-Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). אם ברצונכם להשתמש בקול מסוים, תוכלו להסיר את הפונקציה הזו ולהגדיר את הקול ישירות לשם הקול מתוך התיעוד. לדוגמה:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. עדכנו את התוכן של הפונקציה `say` כדי לייצר SSML לתגובה:
+1. עדכנו את התוכן של הפונקציה `say` כדי ליצור SSML עבור התגובה:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@
     ssml += '</speak>'
     ```
 
-1. מתחת לכך, עצרו את זיהוי הדיבור, השמיעו את ה-SSML, ואז הפעילו מחדש את הזיהוי:
+1. מתחת לכך, עצרו את זיהוי הדיבור, השמיעו את ה-SSML ואז הפעילו מחדש את הזיהוי:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@
     recognizer.start_continuous_recognition()
     ```
 
-    הזיהוי נעצר בזמן שהטקסט מושמע כדי למנוע מצב שבו ההכרזה על תחילת הטיימר תזוהה, תישלח ל-LUIS ותתפרש בטעות כבקשה להגדיר טיימר חדש.
+    הזיהוי נעצר בזמן שהטקסט מושמע, כדי למנוע זיהוי של ההודעה על הפעלת הטיימר, שליחתה ל-LUIS ואולי גם פירושה כבקשה להגדיר טיימר חדש.
 
-    > 💁 תוכלו לבדוק זאת על ידי הוספת הערות לשורות שעוצרות ומפעילות מחדש את הזיהוי. הגדירו טיימר אחד, וייתכן שתגלו שההכרזה מגדירה טיימר חדש, מה שגורם להכרזה חדשה, שמובילה לטיימר חדש, וכך הלאה לנצח!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. הפעילו את האפליקציה, וודאו שאפליקציית הפונקציות פועלת גם היא. הגדירו כמה טיימרים, ותשמעו תגובה קולית שאומרת שהטיימר שלכם הוגדר, ואז תגובה קולית נוספת כשהטיימר מסתיים.
+1. הפעילו את האפליקציה, וודאו שגם אפליקציית הפונקציות פועלת. הגדירו כמה טיימרים, ותשמעו תגובה קולית שאומרת שהטיימר הוגדר, ולאחר מכן תגובה קולית נוספת כשהטיימר יסתיים.
 
-> 💁 תוכלו למצוא את הקוד הזה בתיקייה [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 אפשר למצוא את הקוד הזה בתיקייה [תגובה קולית של קוד/התקן IoT וירטואלי](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) בתיקייה.
 
-😀 תוכנית הטיימר שלכם הייתה הצלחה!
+😀 תוכנית הטיימר שלכם הצליחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). בעוד שאנו שואפים לדיוק, יש להיות מודעים לכך שתרגומים אוטומטיים עשויים להכיל שגיאות או אי-דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור הסמכותי. למידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי בני אדם. איננו נושאים באחריות לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

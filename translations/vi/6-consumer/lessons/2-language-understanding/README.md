@@ -1,60 +1,60 @@
-# Hiểu ngôn ngữ
+# Tìm hiểu ngôn ngữ
 
-![Tổng quan bài học dưới dạng sketchnote](../../../../../translated_images/vi/lesson-22.6148ea28500d9e00.webp)
+![Tổng quan bài học bằng hình phác thảo](../../../../../translated_images/vi/lesson-22.6148ea28500d9e00.webp)
 
-> Sketchnote bởi [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình ảnh để xem phiên bản lớn hơn.
+> Hình phác thảo của [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình để xem phiên bản lớn hơn.
 
-## Câu hỏi trước bài giảng
+## Bài trắc nghiệm trước bài học
 
-[Câu hỏi trước bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Bài trắc nghiệm trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Giới thiệu
 
-Trong bài học trước, bạn đã chuyển đổi giọng nói thành văn bản. Để sử dụng điều này để lập trình một bộ hẹn giờ thông minh, mã của bạn cần phải hiểu được những gì đã được nói. Bạn có thể giả định rằng người dùng sẽ nói một cụm từ cố định, chẳng hạn như "Đặt hẹn giờ 3 phút", và phân tích cụm từ đó để biết thời gian hẹn giờ, nhưng điều này không thân thiện với người dùng. Nếu người dùng nói "Đặt hẹn giờ trong 3 phút", bạn hoặc tôi sẽ hiểu ý nghĩa của họ, nhưng mã của bạn thì không, vì nó đang mong đợi một cụm từ cố định.
+Trong bài học trước, bạn đã chuyển lời nói thành văn bản. Để sử dụng văn bản này để lập trình bộ hẹn giờ thông minh, mã của bạn cần hiểu được nội dung đã nói. Bạn có thể giả định rằng người dùng sẽ nói một cụm từ cố định, chẳng hạn như "Đặt hẹn giờ 3 phút", rồi phân tích cụm từ đó để xác định thời lượng hẹn giờ. Tuy nhiên, cách này không thân thiện với người dùng lắm. Nếu người dùng nói "Đặt hẹn giờ trong 3 phút", bạn hoặc tôi sẽ hiểu ý họ, nhưng mã của bạn thì không; mã sẽ chờ một cụm từ cố định.
 
-Đây là lúc hiểu ngôn ngữ xuất hiện, sử dụng các mô hình AI để diễn giải văn bản và trả về các chi tiết cần thiết, ví dụ như có thể hiểu cả "Đặt hẹn giờ 3 phút" và "Đặt hẹn giờ trong 3 phút", và nhận ra rằng cần đặt hẹn giờ trong 3 phút.
+Đây là lúc cần đến khả năng hiểu ngôn ngữ: sử dụng các mô hình AI để diễn giải văn bản và trả về những chi tiết cần thiết. Ví dụ, mô hình có thể nhận cả "Đặt hẹn giờ 3 phút" lẫn "Đặt hẹn giờ trong 3 phút" và hiểu rằng cần đặt hẹn giờ trong 3 phút.
 
-Trong bài học này, bạn sẽ tìm hiểu về các mô hình hiểu ngôn ngữ, cách tạo, huấn luyện và sử dụng chúng từ mã của bạn.
+Trong bài học này, bạn sẽ tìm hiểu về các mô hình hiểu ngôn ngữ, cách tạo và huấn luyện chúng, cũng như cách sử dụng chúng trong mã của bạn.
 
-Trong bài học này, chúng ta sẽ đề cập đến:
+Trong bài học này, chúng ta sẽ tìm hiểu:
 
-* [Hiểu ngôn ngữ](../../../../../6-consumer/lessons/2-language-understanding)
-* [Tạo mô hình hiểu ngôn ngữ](../../../../../6-consumer/lessons/2-language-understanding)
-* [Ý định và thực thể](../../../../../6-consumer/lessons/2-language-understanding)
-* [Sử dụng mô hình hiểu ngôn ngữ](../../../../../6-consumer/lessons/2-language-understanding)
+* [Hiểu ngôn ngữ](#language-understanding)
+* [Tạo mô hình hiểu ngôn ngữ](#create-a-language-understanding-model)
+* [Ý định và thực thể](#intents-and-entities)
+* [Sử dụng mô hình hiểu ngôn ngữ](#use-the-language-understanding-model)
 
 ## Hiểu ngôn ngữ
 
-Con người đã sử dụng ngôn ngữ để giao tiếp hàng trăm ngàn năm. Chúng ta giao tiếp bằng từ ngữ, âm thanh hoặc hành động và hiểu được những gì được nói, không chỉ ý nghĩa của từ ngữ, âm thanh hoặc hành động, mà còn cả ngữ cảnh của chúng. Chúng ta hiểu được sự chân thành và sự mỉa mai, cho phép cùng một từ ngữ mang ý nghĩa khác nhau tùy thuộc vào giọng điệu của chúng ta.
+Con người đã sử dụng ngôn ngữ để giao tiếp hàng trăm nghìn năm. Chúng ta giao tiếp bằng từ ngữ, âm thanh hoặc hành động và hiểu những gì được nói, cả ý nghĩa của từ ngữ, âm thanh hoặc hành động lẫn ngữ cảnh của chúng. Chúng ta hiểu được sự chân thành và mỉa mai, nhờ đó cùng một từ ngữ có thể mang những ý nghĩa khác nhau tùy theo giọng điệu của chúng ta.
 
-✅ Hãy nghĩ về một số cuộc trò chuyện bạn đã có gần đây. Bao nhiêu phần của cuộc trò chuyện sẽ khó để máy tính hiểu vì nó cần ngữ cảnh?
+✅ Hãy nghĩ về một số cuộc trò chuyện gần đây của bạn. Có bao nhiêu phần trong cuộc trò chuyện sẽ khó hiểu đối với máy tính vì cần đến ngữ cảnh?
 
-Hiểu ngôn ngữ, còn được gọi là hiểu ngôn ngữ tự nhiên, là một phần của lĩnh vực trí tuệ nhân tạo gọi là xử lý ngôn ngữ tự nhiên (NLP), và liên quan đến việc đọc hiểu, cố gắng hiểu chi tiết của từ ngữ hoặc câu. Nếu bạn sử dụng trợ lý giọng nói như Alexa hoặc Siri, bạn đã sử dụng các dịch vụ hiểu ngôn ngữ. Đây là các dịch vụ AI hoạt động phía sau, chuyển đổi "Alexa, phát album mới nhất của Taylor Swift" thành cảnh con gái tôi nhảy múa quanh phòng khách với những bài hát yêu thích của cô ấy.
+Hiểu ngôn ngữ, còn được gọi là hiểu ngôn ngữ tự nhiên, là một phần của lĩnh vực trí tuệ nhân tạo có tên là xử lý ngôn ngữ tự nhiên (hay NLP), tập trung vào việc đọc hiểu và cố gắng nắm bắt chi tiết của các từ hoặc câu. Nếu bạn sử dụng trợ lý giọng nói như Alexa hoặc Siri, nghĩa là bạn đã sử dụng các dịch vụ hiểu ngôn ngữ. Đây là những dịch vụ AI hoạt động phía sau hậu trường, chuyển câu "Alexa, phát album mới nhất của Taylor Swift" thành cảnh con gái tôi nhảy quanh phòng khách theo những giai điệu yêu thích của cô bé.
 
-> 💁 Máy tính, mặc dù đã có nhiều tiến bộ, vẫn còn một chặng đường dài để thực sự hiểu văn bản. Khi chúng ta nói về hiểu ngôn ngữ với máy tính, chúng ta không có ý nghĩa gì gần với giao tiếp của con người, thay vào đó chúng ta nói về việc lấy một số từ và trích xuất các chi tiết chính.
+> 💁 Máy tính, dù đã có nhiều tiến bộ, vẫn còn một chặng đường dài mới có thể thực sự hiểu văn bản. Khi nói đến khả năng hiểu ngôn ngữ của máy tính, chúng ta không ám chỉ điều gì gần với khả năng giao tiếp tiên tiến của con người; thay vào đó, chúng ta muốn nói đến việc tiếp nhận một số từ ngữ và trích xuất các chi tiết quan trọng.
 
-Là con người, chúng ta hiểu ngôn ngữ mà không cần phải suy nghĩ nhiều. Nếu tôi yêu cầu một người khác "phát album mới nhất của Taylor Swift", họ sẽ hiểu ngay ý tôi. Đối với máy tính, điều này khó hơn. Nó sẽ phải lấy các từ, chuyển đổi từ giọng nói thành văn bản, và xác định các thông tin sau:
+Con người chúng ta hiểu ngôn ngữ mà hầu như không cần suy nghĩ. Nếu tôi nhờ một người khác "phát album mới nhất của Taylor Swift", họ sẽ tự nhiên hiểu ý tôi. Với máy tính thì việc này khó hơn. Máy tính phải tiếp nhận những từ ngữ được chuyển từ lời nói thành văn bản và xác định các thông tin sau:
 
 * Cần phát nhạc
-* Nhạc thuộc về nghệ sĩ Taylor Swift
-* Nhạc cụ thể là một album gồm nhiều bài hát theo thứ tự
-* Taylor Swift có nhiều album, vì vậy chúng cần được sắp xếp theo thứ tự thời gian và album mới nhất là album cần thiết
+* Nhạc của nghệ sĩ Taylor Swift
+* Cần phát một album đầy đủ gồm nhiều bài hát theo thứ tự
+* Taylor Swift có nhiều album, vì vậy cần sắp xếp chúng theo thứ tự thời gian và chọn album được phát hành gần đây nhất
 
-✅ Hãy nghĩ về một số câu khác mà bạn đã nói khi đưa ra yêu cầu, chẳng hạn như gọi cà phê hoặc yêu cầu một thành viên gia đình đưa cho bạn thứ gì đó. Hãy thử phân tích chúng thành các thông tin mà máy tính cần trích xuất để hiểu câu nói.
+✅ Hãy nghĩ về một số câu bạn từng nói khi đưa ra yêu cầu, chẳng hạn như gọi cà phê hoặc nhờ người thân đưa cho bạn thứ gì đó. Hãy thử chia câu đó thành những phần thông tin mà máy tính cần trích xuất để hiểu câu nói.
 
-Các mô hình hiểu ngôn ngữ là các mô hình AI được huấn luyện để trích xuất các chi tiết nhất định từ ngôn ngữ, và sau đó được huấn luyện cho các nhiệm vụ cụ thể bằng cách sử dụng học chuyển giao, giống như cách bạn đã huấn luyện một mô hình Custom Vision bằng một tập hợp nhỏ các hình ảnh. Bạn có thể lấy một mô hình, sau đó huấn luyện nó bằng văn bản mà bạn muốn nó hiểu.
+Mô hình hiểu ngôn ngữ là các mô hình AI được huấn luyện để trích xuất những chi tiết nhất định từ ngôn ngữ, sau đó được huấn luyện cho các tác vụ cụ thể bằng phương pháp học chuyển giao, giống như cách bạn đã huấn luyện mô hình Custom Vision bằng một tập ảnh nhỏ. Bạn có thể lấy một mô hình rồi huấn luyện nó bằng văn bản mà bạn muốn nó hiểu.
 
 ## Tạo mô hình hiểu ngôn ngữ
 
-![Logo của LUIS](../../../../../translated_images/vi/luis-logo.5cb4f3e88c020ee6.webp)
+![Logo LUIS](../../../../../translated_images/vi/luis-logo.5cb4f3e88c020ee6.webp)
 
-Bạn có thể tạo các mô hình hiểu ngôn ngữ bằng LUIS, một dịch vụ hiểu ngôn ngữ từ Microsoft thuộc Cognitive Services.
+Bạn có thể tạo mô hình hiểu ngôn ngữ bằng LUIS, một dịch vụ hiểu ngôn ngữ của Microsoft thuộc Cognitive Services.
 
-### Nhiệm vụ - tạo tài nguyên tác giả
+### Nhiệm vụ - tạo tài nguyên tạo lập
 
-Để sử dụng LUIS, bạn cần tạo một tài nguyên tác giả.
+Để sử dụng LUIS, bạn cần tạo một tài nguyên tạo lập.
 
-1. Sử dụng lệnh sau để tạo tài nguyên tác giả trong nhóm tài nguyên `smart-timer` của bạn:
+1. Sử dụng lệnh sau để tạo tài nguyên tạo lập trong `smart-timer` nhóm tài nguyên của bạn:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -65,136 +65,137 @@ Bạn có thể tạo các mô hình hiểu ngôn ngữ bằng LUIS, một dịc
                                         --location <location>
     ```
 
-    Thay thế `<location>` bằng vị trí bạn đã sử dụng khi tạo Nhóm Tài nguyên.
+    Thay thế `<location>` bằng vị trí bạn đã sử dụng khi tạo Nhóm tài nguyên.
 
-    > ⚠️ LUIS không có sẵn ở tất cả các khu vực, vì vậy nếu bạn nhận được lỗi sau:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
     > ```
     >
-    > hãy chọn một khu vực khác.
+    > chọn một khu vực khác.
 
-    Điều này sẽ tạo một tài nguyên tác giả LUIS miễn phí.
+    This will create a free-tier LUIS authoring resource.
 
 ### Nhiệm vụ - tạo ứng dụng hiểu ngôn ngữ
 
-1. Mở cổng LUIS tại [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) trong trình duyệt của bạn, và đăng nhập bằng cùng tài khoản bạn đã sử dụng cho Azure.
+1. Mở cổng thông tin LUIS tại [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) trong trình duyệt của bạn và đăng nhập bằng cùng tài khoản bạn đã dùng cho Azure.
 
-1. Làm theo hướng dẫn trên hộp thoại để chọn đăng ký Azure của bạn, sau đó chọn tài nguyên `smart-timer-luis-authoring` mà bạn vừa tạo.
+1. Làm theo hướng dẫn trong hộp thoại để chọn gói đăng ký Azure, sau đó chọn `smart-timer-luis-authoring` tài nguyên bạn vừa tạo.
 
-1. Từ danh sách *Ứng dụng hội thoại*, chọn nút **Ứng dụng mới** để tạo một ứng dụng mới. Đặt tên ứng dụng mới là `smart-timer`, và đặt *Văn hóa* thành ngôn ngữ của bạn.
+1. Trong danh sách *Ứng dụng hội thoại* , hãy chọn **Ứng dụng mới** để tạo ứng dụng mới. Đặt tên ứng dụng mới là `smart-timer`, rồi đặt *Ngôn ngữ* thành ngôn ngữ của bạn.
 
-    > 💁 Có một trường dành cho tài nguyên dự đoán. Bạn có thể tạo một tài nguyên thứ hai chỉ dành cho dự đoán, nhưng tài nguyên tác giả miễn phí cho phép 1.000 dự đoán mỗi tháng, đủ cho phát triển, vì vậy bạn có thể để trống trường này.
+    > 💁 Có một trường dành cho tài nguyên dự đoán. Bạn có thể tạo tài nguyên thứ hai chỉ để dự đoán, nhưng tài nguyên tạo lập miễn phí cho phép thực hiện 1.000 dự đoán mỗi tháng, đủ dùng trong quá trình phát triển, vì vậy bạn có thể để trống trường này.
 
-1. Đọc qua hướng dẫn xuất hiện sau khi bạn tạo ứng dụng để hiểu các bước bạn cần thực hiện để huấn luyện mô hình hiểu ngôn ngữ. Đóng hướng dẫn này khi bạn đã hoàn tất.
+1. Đọc hướng dẫn xuất hiện sau khi tạo ứng dụng để hiểu các bước cần thực hiện nhằm huấn luyện mô hình hiểu ngôn ngữ. Đóng hướng dẫn khi bạn đọc xong.
 
 ## Ý định và thực thể
 
-Hiểu ngôn ngữ dựa trên *ý định* và *thực thể*. Ý định là mục đích của từ ngữ, ví dụ như phát nhạc, đặt hẹn giờ, hoặc gọi món ăn. Thực thể là những gì ý định đang đề cập đến, chẳng hạn như album, thời gian hẹn giờ, hoặc loại món ăn. Mỗi câu mà mô hình diễn giải nên có ít nhất một ý định, và tùy chọn một hoặc nhiều thực thể.
+Khả năng hiểu ngôn ngữ dựa trên *ý định* và *thực thể*. Ý định là mục đích của lời nói, chẳng hạn như phát nhạc, đặt hẹn giờ hoặc gọi món. Thực thể là đối tượng mà ý định đề cập đến, chẳng hạn như album, thời lượng hẹn giờ hoặc loại thức ăn. Mỗi câu được mô hình diễn giải cần có ít nhất một ý định và có thể có thêm một hoặc nhiều thực thể.
 
 Một số ví dụ:
 
-| Câu nói                                            | Ý định           | Thực thể                                   |
-| -------------------------------------------------- | ---------------- | ------------------------------------------ |
-| "Phát album mới nhất của Taylor Swift"             | *phát nhạc*      | *album mới nhất của Taylor Swift*          |
-| "Đặt hẹn giờ 3 phút"                               | *đặt hẹn giờ*    | *3 phút*                                   |
-| "Hủy hẹn giờ của tôi"                              | *hủy hẹn giờ*    | Không có                                   |
-| "Gọi 3 pizza lớn dứa và một salad caesar"          | *gọi món ăn*     | *3 pizza lớn dứa*, *salad caesar*          |
+| Câu                                            | Ý định           | Thực thể                                   |
+| --------------------------------------------------- | ---------------- | ------------------------------------------ |
+| "Phát album mới nhất của Taylor Swift"             | *phát nhạc*     | *album mới nhất của Taylor Swift*         |
+| "Đặt hẹn giờ 3 phút"                              | *đặt hẹn giờ*    | *3 phút*                                |
+| "Hủy hẹn giờ của tôi"                                   | *hủy hẹn giờ* | Không có                                       |
+| "Gọi 3 bánh pizza dứa cỡ lớn và một phần salad Caesar" | *gọi món*     | *3 bánh pizza dứa cỡ lớn*, *salad Caesar* |
 
-✅ Với các câu bạn đã nghĩ đến trước đó, ý định và các thực thể trong câu đó sẽ là gì?
+✅ Với những câu bạn đã nghĩ đến lúc nãy, ý định và các thực thể (nếu có) trong câu đó là gì?
 
-Để huấn luyện LUIS, trước tiên bạn đặt các thực thể. Đây có thể là danh sách cố định các thuật ngữ, hoặc học từ văn bản. Ví dụ, bạn có thể cung cấp một danh sách cố định các món ăn có sẵn từ thực đơn của bạn, với các biến thể (hoặc từ đồng nghĩa) của mỗi từ, chẳng hạn như *cà tím* và *aubergine* là các biến thể của *aubergine*. LUIS cũng có các thực thể được xây dựng sẵn có thể được sử dụng, chẳng hạn như số và địa điểm.
+Để huấn luyện LUIS, trước tiên bạn thiết lập các thực thể. Đây có thể là một danh sách thuật ngữ cố định hoặc được mô hình học từ văn bản. Ví dụ: bạn có thể cung cấp danh sách cố định các món ăn có trong thực đơn, kèm theo các biến thể (hoặc từ đồng nghĩa) của mỗi từ, chẳng hạn như *cà tím* và *cà tím aubergine* là các biến thể của từ *aubergine*. LUIS cũng có các thực thể dựng sẵn có thể sử dụng, chẳng hạn như số và địa điểm.
 
-Đối với việc đặt hẹn giờ, bạn có thể có một thực thể sử dụng các thực thể số được xây dựng sẵn cho thời gian, và một thực thể khác cho các đơn vị, chẳng hạn như phút và giây. Mỗi đơn vị sẽ có nhiều biến thể để bao phủ các dạng số ít và số nhiều - chẳng hạn như phút và phút.
+Để đặt hẹn giờ, bạn có thể sử dụng một thực thể gồm các thực thể số dựng sẵn cho thời gian và một thực thể khác cho đơn vị, chẳng hạn như phút và giây. Mỗi đơn vị có thể có nhiều biến thể để bao gồm dạng số ít và số nhiều, chẳng hạn như minute và minutes.
 
-Sau khi các thực thể được định nghĩa, bạn tạo các ý định. Những ý định này được mô hình học dựa trên các câu ví dụ mà bạn cung cấp (được gọi là các câu nói). Ví dụ, đối với ý định *đặt hẹn giờ*, bạn có thể cung cấp các câu sau:
+Sau khi xác định các thực thể, bạn tạo các ý định. Mô hình sẽ học các ý định này dựa trên những câu ví dụ bạn cung cấp, (được gọi là phát ngôn). Ví dụ, đối với ý định *đặt hẹn giờ* , bạn có thể cung cấp các câu sau:
 
-* `đặt hẹn giờ 1 giây`
-* `đặt hẹn giờ 1 phút 12 giây`
-* `đặt hẹn giờ 3 phút`
-* `đặt hẹn giờ 9 phút 30 giây`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-Sau đó, bạn nói với LUIS các phần của những câu này ánh xạ đến các thực thể:
+Sau đó, bạn cho LUIS biết phần nào trong các câu này tương ứng với những thực thể nào:
 
-![Câu nói "đặt hẹn giờ 1 phút 12 giây" được chia thành các thực thể](../../../../../translated_images/vi/sentence-as-intent-entities.301401696f992259.webp)
+![Câu đặt hẹn giờ trong 1 phút 12 giây được chia thành các thực thể](../../../../../translated_images/vi/sentence-as-intent-entities.301401696f992259.webp)
 
-Câu `đặt hẹn giờ 1 phút 12 giây` có ý định là `đặt hẹn giờ`. Nó cũng có 2 thực thể với 2 giá trị mỗi thực thể:
+Câu `set a timer for 1 minute and 12 seconds` có ý định là `set timer`. Câu này cũng có 2 thực thể, mỗi thực thể có 2 giá trị:
 
 |            | thời gian | đơn vị   |
-| ---------- | -------: | -------- |
-| 1 phút     | 1        | phút     |
-| 12 giây    | 12       | giây     |
+| ---------- | ---: | ------ |
+| 1 phút   | 1    | phút |
+| 12 giây | 12   | giây |
 
-Để huấn luyện một mô hình tốt, bạn cần một loạt các câu ví dụ khác nhau để bao phủ nhiều cách khác nhau mà ai đó có thể yêu cầu cùng một điều.
+Để huấn luyện một mô hình tốt, bạn cần có nhiều câu ví dụ khác nhau, bao quát những cách khác nhau mà mọi người có thể dùng để yêu cầu cùng một việc.
 
-> 💁 Như với bất kỳ mô hình AI nào, dữ liệu càng nhiều và càng chính xác để huấn luyện, mô hình càng tốt.
+> 💁 Cũng như mọi mô hình AI khác, dữ liệu bạn dùng để huấn luyện càng nhiều và càng chính xác thì mô hình càng tốt.
 
-✅ Hãy nghĩ về các cách khác nhau mà bạn có thể yêu cầu cùng một điều và mong đợi một người hiểu.
+✅ Hãy nghĩ về những cách khác nhau mà bạn có thể dùng để yêu cầu cùng một việc và mong đợi người khác hiểu.
 
 ### Nhiệm vụ - thêm thực thể vào mô hình hiểu ngôn ngữ
 
-Đối với hẹn giờ, bạn cần thêm 2 thực thể - một cho đơn vị thời gian (phút hoặc giây), và một cho số phút hoặc giây.
+Đối với bộ hẹn giờ, bạn cần thêm 2 thực thể - một thực thể cho đơn vị thời gian (phút hoặc giây)và một thực thể cho số phút hoặc giây.
 
-Bạn có thể tìm thấy hướng dẫn sử dụng cổng LUIS trong [Quickstart: Build your app in LUIS portal documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+Bạn có thể tìm hướng dẫn sử dụng cổng thông tin LUIS trong tài liệu [Hướng dẫn bắt đầu nhanh: Xây dựng ứng dụng trong cổng thông tin LUIS trên Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. Từ cổng LUIS, chọn tab *Thực thể* và thêm thực thể *số* được xây dựng sẵn bằng cách chọn nút **Thêm thực thể được xây dựng sẵn**, sau đó chọn *số* từ danh sách.
+1. Trong cổng thông tin LUIS, chọn thẻ *Thực thể* và thêm thực thể dựng sẵn *số* bằng cách chọn nút **Thêm thực thể dựng sẵn** , sau đó chọn *số* trong danh sách.
 
-1. Tạo một thực thể mới cho đơn vị thời gian bằng nút **Tạo**. Đặt tên thực thể là `đơn vị thời gian` và đặt loại là *Danh sách*. Thêm các giá trị cho `phút` và `giây` vào danh sách *Giá trị chuẩn hóa*, thêm các dạng số ít và số nhiều vào danh sách *từ đồng nghĩa*. Nhấn `return` sau khi thêm mỗi từ đồng nghĩa để thêm nó vào danh sách.
+1. Tạo thực thể mới cho đơn vị thời gian bằng nút **Tạo** . Đặt tên cho thực thể là `time unit` và đặt loại thành *Danh sách*. Thêm giá trị cho `minute` và `second` vào danh sách *Giá trị chuẩn hóa* , đồng thời thêm dạng số ít và số nhiều vào danh sách *từ đồng nghĩa* . Nhấn `return` sau khi thêm từng từ đồng nghĩa để đưa từ đó vào danh sách.
 
     | Giá trị chuẩn hóa | Từ đồng nghĩa        |
-    | ----------------- | -------------------- |
-    | phút              | phút, phút           |
-    | giây              | giây, giây           |
+    | ---------------- | --------------- |
+    | phút           | phút, phút |
+    | giây           | giây, giây |
 
 ### Nhiệm vụ - thêm ý định vào mô hình hiểu ngôn ngữ
 
-1. Từ tab *Ý định*, chọn nút **Tạo** để tạo một ý định mới. Đặt tên ý định này là `đặt hẹn giờ`.
+1. Trong thẻ *Ý định* , chọn nút **Tạo** để tạo ý định mới. Đặt tên cho ý định này là `set timer`.
 
-1. Trong các ví dụ, nhập các cách khác nhau để đặt hẹn giờ sử dụng cả phút, giây và kết hợp phút và giây. Các ví dụ có thể là:
+1. Trong phần ví dụ, nhập nhiều cách khác nhau để đặt hẹn giờ bằng phút, giây hoặc kết hợp cả phút lẫn giây. Ví dụ:
 
-    * `đặt hẹn giờ 1 giây`
-    * `đặt hẹn giờ 4 phút`
-    * `đặt hẹn giờ bốn phút sáu giây`
-    * `đặt hẹn giờ 9 phút 30 giây`
-    * `đặt hẹn giờ 1 phút 12 giây`
-    * `đặt hẹn giờ 3 phút`
-    * `đặt hẹn giờ 3 phút 1 giây`
-    * `đặt hẹn giờ ba phút một giây`
-    * `đặt hẹn giờ 1 phút 1 giây`
-    * `đặt hẹn giờ 30 giây`
-    * `đặt hẹn giờ 1 giây`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Trộn lẫn số dưới dạng từ và số để mô hình học cách xử lý cả hai.
+    Hãy kết hợp số viết bằng chữ và số dạng chữ số để mô hình học cách xử lý cả hai.
 
-1. Khi bạn nhập từng ví dụ, LUIS sẽ bắt đầu phát hiện các thực thể, và sẽ gạch chân và gắn nhãn bất kỳ thực thể nào mà nó tìm thấy.
+1. Khi bạn nhập từng ví dụ, LUIS sẽ bắt đầu phát hiện thực thể, gạch dưới và gắn nhãn cho những thực thể tìm thấy.
 
-    ![Các ví dụ với các số và đơn vị thời gian được gạch chân bởi LUIS](../../../../../translated_images/vi/luis-intent-examples.25716580b2d2723c.webp)
+    ![Các ví dụ có số và đơn vị thời gian được LUIS gạch dưới](../../../../../translated_images/vi/luis-intent-examples.25716580b2d2723c.webp)
 
 ### Nhiệm vụ - huấn luyện và kiểm tra mô hình
 
-1. Khi các thực thể và ý định đã được cấu hình, bạn có thể huấn luyện mô hình bằng cách sử dụng nút **Huấn luyện** trên menu trên cùng. Chọn nút này, và mô hình sẽ được huấn luyện trong vài giây. Nút sẽ bị mờ đi trong khi huấn luyện, và được kích hoạt lại khi hoàn tất.
+1. Sau khi cấu hình thực thể và ý định, bạn có thể huấn luyện mô hình bằng nút **Huấn luyện** trên thanh menu phía trên. Chọn nút này, mô hình sẽ được huấn luyện trong vài giây. Nút sẽ chuyển sang màu xám trong khi huấn luyện và được bật lại khi hoàn tất.
 
-1. Chọn nút **Kiểm tra** từ menu trên cùng để kiểm tra mô hình hiểu ngôn ngữ. Nhập văn bản như `đặt hẹn giờ 5 phút 4 giây` và nhấn return. Câu nói sẽ xuất hiện trong một hộp dưới hộp văn bản mà bạn đã nhập vào, và bên dưới đó sẽ là *ý định hàng đầu*, hoặc ý định được phát hiện với xác suất cao nhất. Điều này nên là `đặt hẹn giờ`. Tên ý định sẽ được theo sau bởi xác suất rằng ý định được phát hiện là đúng.
+1. Chọn nút **Kiểm tra** trên thanh menu phía trên để kiểm tra mô hình hiểu ngôn ngữ. Nhập văn bản như `set a timer for 5 minutes and 4 seconds` rồi nhấn Enter. Câu sẽ xuất hiện trong một hộp bên dưới hộp văn bản mà bạn đã nhập, và bên dưới đó sẽ là *ý định hàng đầu*, hoặc ý định được phát hiện có xác suất cao nhất. Kết quả này phải là `set timer`. Tên ý định sẽ đi kèm với xác suất cho biết ý định được phát hiện có đúng hay không.
 
-1. Chọn tùy chọn **Kiểm tra** để xem phân tích kết quả. Bạn sẽ thấy ý định có điểm cao nhất với xác suất phần trăm của nó, cùng với danh sách các thực thể được phát hiện.
+1. Chọn tùy chọn **Kiểm tra chi tiết** để xem phân tích chi tiết kết quả. Bạn sẽ thấy ý định có điểm cao nhất cùng xác suất phần trăm của nó, cũng như danh sách các thực thể được phát hiện.
 
-1. Đóng bảng *Kiểm tra* khi bạn đã hoàn tất kiểm tra.
+1. Đóng ngăn *Kiểm tra* khi bạn hoàn tất việc kiểm tra.
 
-### Nhiệm vụ - xuất bản mô hình
+### Nhiệm vụ - phát hành mô hình
 
-Để sử dụng mô hình này từ mã, bạn cần xuất bản nó. Khi xuất bản từ LUIS, bạn có thể xuất bản đến môi trường thử nghiệm để kiểm tra, hoặc môi trường sản phẩm để phát hành đầy đủ. Trong bài học này, môi trường thử nghiệm là đủ.
+Để sử dụng mô hình này trong mã, bạn cần phát hành mô hình. Khi phát hành từ LUIS, bạn có thể chọn môi trường dàn dựng để kiểm thử hoặc môi trường sản phẩm để phát hành chính thức. Trong bài học này, môi trường dàn dựng là phù hợp.
 
-1. Từ cổng LUIS, chọn nút **Xuất bản** từ menu trên cùng.
+1. Trong cổng thông tin LUIS, chọn nút **Phát hành** trên thanh menu phía trên.
 
-1. Đảm bảo *Vị trí thử nghiệm* được chọn, sau đó chọn **Hoàn tất**. Bạn sẽ thấy thông báo khi ứng dụng được xuất bản.
+1. Đảm bảo rằng *khe Dàn dựng* được chọn, sau đó chọn **Xong**. Bạn sẽ thấy thông báo khi ứng dụng được phát hành.
 
-1. Bạn có thể kiểm tra điều này bằng cách sử dụng curl. Để xây dựng lệnh curl, bạn cần ba giá trị - điểm cuối, ID ứng dụng (App ID) và khóa API. Những giá trị này có thể được truy cập từ tab **QUẢN LÝ** có thể được chọn từ menu trên cùng.
+1. Bạn có thể kiểm tra bằng curl. Để tạo lệnh curl, bạn cần ba giá trị - điểm cuối, ID ứng dụng (ID ứng dụng) và khóa API. Bạn có thể truy cập các giá trị này trong thẻ **QUẢN LÝ** có thể chọn trên thanh menu phía trên.
 
-    1. Từ phần *Cài đặt*, sao chép App ID
-1. Từ phần *Azure Resources*, chọn *Authoring Resource*, và sao chép *Primary Key* và *Endpoint URL*.
+    1. Trong mục *Cài đặt* , hãy sao chép ID ứng dụng
 
-1. Chạy lệnh curl sau trong command prompt hoặc terminal của bạn:
+    1. Trong mục *Tài nguyên Azure* , chọn *Tài nguyên tạo lập*, và sao chép *Khóa chính* và *URL điểm cuối*
+
+1. Chạy lệnh curl sau trong dấu nhắc lệnh hoặc cửa sổ dòng lệnh:
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -206,15 +207,15 @@ Bạn có thể tìm thấy hướng dẫn sử dụng cổng LUIS trong [Quicks
           --data-urlencode "query=<sentence>"
     ```
 
-    Thay thế `<endpoint url>` bằng Endpoint URL từ phần *Azure Resources*.
+    Thay thế `<endpoint url>` bằng URL điểm cuối trong mục *Tài nguyên Azure* .
 
-    Thay thế `<app id>` bằng App ID từ phần *Settings*.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Thay thế `<primary key>` bằng Primary Key từ phần *Azure Resources*.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Thay thế `<sentence>` bằng câu bạn muốn kiểm tra.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. Kết quả của lệnh này sẽ là một tài liệu JSON chi tiết hóa truy vấn, ý định chính (top intent), và danh sách các thực thể được phân loại theo loại.
+1. Đầu ra của lời gọi này sẽ là một tài liệu JSON mô tả truy vấn, ý định hàng đầu và danh sách các thực thể được phân loại theo kiểu.
 
     ```JSON
     {
@@ -247,35 +248,35 @@ Bạn có thể tìm thấy hướng dẫn sử dụng cổng LUIS trong [Quicks
     }
     ```
 
-    JSON trên được tạo ra từ truy vấn với `set a timer for 45 minutes and 12 seconds`:
+    JSON ở trên được tạo ra khi truy vấn bằng `set a timer for 45 minutes and 12 seconds`:
 
-    * `set timer` là ý định chính với xác suất 97%.
-    * Hai thực thể *number* được phát hiện, `45` và `12`.
-    * Hai thực thể *time-unit* được phát hiện, `minute` và `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
 ## Sử dụng mô hình hiểu ngôn ngữ
 
-Khi đã được xuất bản, mô hình LUIS có thể được gọi từ mã. Trong các bài học trước, bạn đã sử dụng IoT Hub để xử lý giao tiếp với các dịch vụ đám mây, gửi dữ liệu đo lường và lắng nghe lệnh. Điều này rất không đồng bộ - khi dữ liệu đo lường được gửi đi, mã của bạn không chờ phản hồi, và nếu dịch vụ đám mây bị gián đoạn, bạn sẽ không biết.
+Sau khi được xuất bản, có thể gọi mô hình LUIS từ mã. Trong các bài học trước, bạn đã sử dụng IoT Hub để xử lý việc giao tiếp với các dịch vụ đám mây, gửi dữ liệu đo từ xa và lắng nghe lệnh. Cách này rất bất đồng bộ — sau khi dữ liệu đo từ xa được gửi, mã của bạn không chờ phản hồi; nếu dịch vụ đám mây ngừng hoạt động, bạn cũng sẽ không biết.
 
-Đối với một bộ hẹn giờ thông minh, chúng ta muốn có phản hồi ngay lập tức để thông báo cho người dùng rằng bộ hẹn giờ đã được đặt, hoặc cảnh báo rằng các dịch vụ đám mây không khả dụng. Để làm điều này, thiết bị IoT của chúng ta sẽ gọi trực tiếp một endpoint web, thay vì dựa vào IoT Hub.
+Với bộ hẹn giờ thông minh, chúng ta muốn nhận được phản hồi ngay lập tức để có thể cho người dùng biết rằng bộ hẹn giờ đã được đặt hoặc thông báo cho họ rằng các dịch vụ đám mây không khả dụng. Để thực hiện việc này, thiết bị IoT sẽ gọi trực tiếp một điểm cuối web thay vì dựa vào IoT Hub.
 
-Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serverless với một loại trigger khác - HTTP trigger. Điều này cho phép ứng dụng function của bạn lắng nghe các yêu cầu REST và phản hồi chúng. Chức năng này sẽ là một endpoint REST mà thiết bị của bạn có thể gọi.
+Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã không máy chủ với một loại trình kích hoạt khác — trình kích hoạt HTTP. Cách này cho phép ứng dụng hàm lắng nghe các yêu cầu REST và phản hồi chúng. Hàm này sẽ là một điểm cuối REST mà thiết bị có thể gọi.
 
-> 💁 Mặc dù bạn có thể gọi LUIS trực tiếp từ thiết bị IoT của mình, nhưng tốt hơn là sử dụng mã serverless. Bằng cách này, khi bạn muốn thay đổi ứng dụng LUIS mà bạn gọi, ví dụ khi bạn huấn luyện một mô hình tốt hơn hoặc huấn luyện một mô hình bằng ngôn ngữ khác, bạn chỉ cần cập nhật mã đám mây của mình, thay vì triển khai lại mã cho hàng nghìn hoặc hàng triệu thiết bị IoT.
+> 💁 Mặc dù bạn có thể gọi LUIS trực tiếp từ thiết bị IoT, nhưng tốt hơn nên sử dụng một giải pháp như mã không máy chủ. Nhờ vậy, khi muốn thay đổi ứng dụng LUIS được gọi, chẳng hạn khi huấn luyện một mô hình tốt hơn hoặc huấn luyện mô hình bằng ngôn ngữ khác, bạn chỉ cần cập nhật mã trên đám mây, không cần triển khai lại mã cho hàng nghìn hoặc thậm chí hàng triệu thiết bị IoT.
 
-### Nhiệm vụ - tạo ứng dụng serverless functions
+### Nhiệm vụ - tạo ứng dụng hàm không máy chủ
 
-1. Tạo một ứng dụng Azure Functions có tên `smart-timer-trigger`, và mở nó trong VS Code.
+1. Tạo một ứng dụng Azure Functions có tên `smart-timer-trigger`, rồi mở ứng dụng này trong VS Code
 
-1. Thêm một HTTP trigger vào ứng dụng này có tên `speech-trigger` bằng cách sử dụng lệnh sau từ bên trong terminal của VS Code:
+1. Thêm một trình kích hoạt HTTP vào ứng dụng này, đặt tên là `speech-trigger` bằng lệnh sau trong terminal của VS Code:
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    Lệnh này sẽ tạo một HTTP trigger có tên `text-to-timer`.
+    Lệnh này sẽ tạo một trình kích hoạt HTTP có tên `text-to-timer`.
 
-1. Kiểm tra HTTP trigger bằng cách chạy ứng dụng functions. Khi ứng dụng chạy, bạn sẽ thấy endpoint được liệt kê trong output:
+1. Kiểm tra trình kích hoạt HTTP bằng cách chạy ứng dụng hàm. Khi ứng dụng chạy, bạn sẽ thấy điểm cuối được liệt kê trong đầu ra:
 
     ```output
     Functions:
@@ -283,7 +284,7 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Kiểm tra điều này bằng cách tải URL [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) trong trình duyệt của bạn.
+    Kiểm tra bằng cách mở [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL trong trình duyệt.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
@@ -291,25 +292,25 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
 
 ### Nhiệm vụ - sử dụng mô hình hiểu ngôn ngữ
 
-1. SDK cho LUIS có sẵn thông qua gói Pip. Thêm dòng sau vào tệp `requirements.txt` để thêm phụ thuộc vào gói này:
+1. SDK cho LUIS có sẵn dưới dạng gói Pip. Thêm dòng sau vào tệp `requirements.txt` để thêm gói này làm phần phụ thuộc:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Đảm bảo terminal của VS Code đã kích hoạt môi trường ảo, và chạy lệnh sau để cài đặt các gói Pip:
+1. Đảm bảo terminal của VS Code đã kích hoạt môi trường ảo, rồi chạy lệnh sau để cài đặt các gói Pip:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Nếu bạn gặp lỗi, bạn có thể cần nâng cấp pip bằng lệnh sau:
+    > 💁 Nếu gặp lỗi, bạn có thể cần nâng cấp pip bằng lệnh sau:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Thêm các mục nhập mới vào tệp `local.settings.json` cho LUIS API Key, Endpoint URL, và App ID từ tab **MANAGE** của cổng LUIS:
+1. Thêm các mục mới vào tệp `local.settings.json` cho khóa API LUIS, URL điểm cuối và ID ứng dụng từ thẻ **MANAGE** trong cổng thông tin LUIS:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Thay thế `<endpoint url>` bằng Endpoint URL từ phần *Azure Resources* của tab **MANAGE**. URL này sẽ là `https://<location>.api.cognitive.microsoft.com/`.
+    Thay `<endpoint url>` bằng URL điểm cuối từ mục *Azure Resources* trong thẻ **MANAGE** . Giá trị này sẽ là `https://<location>.api.cognitive.microsoft.com/`.
 
-    Thay thế `<app id>` bằng App ID từ phần *Settings* của tab **MANAGE**.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Thay thế `<primary key>` bằng Primary Key từ phần *Azure Resources* của tab **MANAGE**.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Thêm các import sau vào tệp `__init__.py`:
+1. Thêm các lệnh nhập sau vào tệp `__init__.py` :
 
     ```python
     import json
@@ -332,9 +333,9 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    Điều này sẽ import một số thư viện hệ thống, cũng như các thư viện để tương tác với LUIS.
+    Lệnh này nhập một số thư viện hệ thống, cũng như các thư viện để tương tác với LUIS.
 
-1. Xóa nội dung của phương thức `main`, và thêm đoạn mã sau:
+1. Xóa nội dung của phương thức `main` và thêm mã sau:
 
     ```python
     luis_key = os.environ['LUIS_KEY']
@@ -345,9 +346,9 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    Đoạn mã này tải các giá trị bạn đã thêm vào tệp `local.settings.json` cho ứng dụng LUIS của bạn, tạo một đối tượng credentials với API key của bạn, sau đó tạo một đối tượng LUIS client để tương tác với ứng dụng LUIS của bạn.
+    Đoạn mã này tải các giá trị bạn đã thêm vào tệp `local.settings.json` cho ứng dụng LUIS, tạo đối tượng thông tin xác thực bằng khóa API của bạn, sau đó tạo đối tượng ứng dụng khách LUIS để tương tác với ứng dụng LUIS.
 
-1. HTTP trigger này sẽ được gọi với văn bản cần hiểu dưới dạng JSON, với văn bản trong một thuộc tính có tên `text`. Đoạn mã sau sẽ trích xuất giá trị từ body của yêu cầu HTTP và ghi log nó vào console. Thêm đoạn mã này vào hàm `main`:
+1. Trình kích hoạt HTTP này sẽ được gọi với văn bản cần hiểu được truyền dưới dạng JSON, trong thuộc tính có tên `text`. Mã sau trích xuất giá trị từ phần thân của yêu cầu HTTP và ghi giá trị đó vào bảng điều khiển. Thêm mã này vào hàm `main` :
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     logging.info(f'Request - {text}')
     ```
 
-1. Dự đoán được yêu cầu từ LUIS bằng cách gửi một yêu cầu dự đoán - một tài liệu JSON chứa văn bản cần dự đoán. Tạo tài liệu này với đoạn mã sau:
+1. Để yêu cầu dự đoán từ LUIS, hãy gửi một yêu cầu dự đoán — một tài liệu JSON chứa văn bản cần dự đoán. Tạo yêu cầu này bằng mã sau:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. Yêu cầu này sau đó có thể được gửi đến LUIS, sử dụng staging slot mà ứng dụng của bạn đã được xuất bản:
+1. Sau đó có thể gửi yêu cầu này đến LUIS, sử dụng vị trí thử nghiệm mà ứng dụng của bạn đã được xuất bản lên:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Phản hồi dự đoán chứa ý định chính - ý định có điểm dự đoán cao nhất, cùng với các thực thể. Nếu ý định chính là `set timer`, thì các thực thể có thể được đọc để lấy thời gian cần thiết cho bộ hẹn giờ:
+1. Phản hồi dự đoán chứa ý định hàng đầu — ý định có điểm dự đoán cao nhất — cùng với các thực thể. Nếu ý định hàng đầu là `set timer`, thì có thể đọc các thực thể để xác định thời lượng cần thiết cho bộ hẹn giờ:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
         total_seconds = 0
     ```
 
-    Các thực thể `number` sẽ là một mảng các số. Ví dụ, nếu bạn nói *"Set a four minute 17 second timer."*, thì mảng `number` sẽ chứa 2 số nguyên - 4 và 17.
+    Các thực thể `number` sẽ là một mảng các số. Ví dụ: nếu bạn nói *"Đặt bộ hẹn giờ bốn phút 17 giây."*, thì mảng `number` sẽ chứa 2 số nguyên - 4 và 17.
 
-    Các thực thể `time unit` sẽ là một mảng các mảng chuỗi, với mỗi đơn vị thời gian là một mảng chuỗi bên trong mảng. Ví dụ, nếu bạn nói *"Set a four minute 17 second timer."*, thì mảng `time unit` sẽ chứa 2 mảng với mỗi mảng có một giá trị - `['minute']` và `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    Phiên bản JSON của các thực thể này cho *"Set a four minute 17 second timer."* là:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     }
     ```
 
-    Đoạn mã này cũng định nghĩa một biến đếm cho tổng thời gian của bộ hẹn giờ tính bằng giây. Biến này sẽ được điền giá trị từ các thực thể.
+    Mã này cũng định nghĩa một biến đếm tổng thời gian tính bằng giây của bộ hẹn giờ. Biến này sẽ được điền bằng các giá trị lấy từ những thực thể.
 
-1. Các thực thể không được liên kết, nhưng chúng ta có thể đưa ra một số giả định về chúng. Chúng sẽ theo thứ tự được nói, vì vậy vị trí trong mảng có thể được sử dụng để xác định số nào khớp với đơn vị thời gian nào. Ví dụ:
+1. Các thực thể không được liên kết với nhau, nhưng chúng ta có thể đưa ra một số giả định. Chúng sẽ xuất hiện theo thứ tự được nói, vì vậy có thể dùng vị trí trong mảng để xác định số nào tương ứng với đơn vị thời gian nào. Ví dụ:
 
-    * *"Set a 30 second timer"* - điều này sẽ có một số, `30`, và một đơn vị thời gian, `second`, vì vậy số duy nhất sẽ khớp với đơn vị thời gian duy nhất.
-    * *"Set a 2 minute and 30 second timer"* - điều này sẽ có hai số, `2` và `30`, và hai đơn vị thời gian, `minute` và `second`, vì vậy số đầu tiên sẽ dành cho đơn vị thời gian đầu tiên (2 phút), và số thứ hai cho đơn vị thời gian thứ hai (30 giây).
+    * *"Đặt bộ hẹn giờ 30 giây"* - câu này sẽ có một số, `30`và một đơn vị thời gian, `second` vì vậy số duy nhất sẽ tương ứng với đơn vị thời gian duy nhất.
+    * *"Đặt bộ hẹn giờ 2 phút 30 giây"* - câu này sẽ có hai số, `2` và `30`, cùng hai đơn vị thời gian, `minute` và `second` vì vậy số đầu tiên sẽ tương ứng với đơn vị thời gian đầu tiên (2 phút), còn số thứ hai sẽ tương ứng với đơn vị thời gian thứ hai (30 giây).
 
-    Đoạn mã sau lấy số lượng mục trong các thực thể số, và sử dụng số lượng này để trích xuất mục đầu tiên từ mỗi mảng, sau đó là mục thứ hai, và cứ thế. Thêm đoạn mã này vào bên trong khối `if`.
+    Mã sau lấy số lượng mục trong các thực thể số, rồi dùng giá trị đó để trích xuất mục đầu tiên từ mỗi mảng, sau đó lần lượt đến mục thứ hai, v.v. Thêm mã này bên trong khối `if` .
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
         time_unit = time_units[i][0]
     ```
 
-    Với *"Set a four minute 17 second timer."*, đoạn mã này sẽ lặp hai lần, cho các giá trị sau:
+    Với câu *"Đặt bộ hẹn giờ bốn phút 17 giây."*, vòng lặp này sẽ chạy hai lần, cho các giá trị sau:
 
-    | Lần lặp | `number` | `time_unit` |
-    | -------:| --------:| ----------- |
-    | 0       | 4        | minute      |
-    | 1       | 17       | second      |
+    | loop count | `number` | `time_unit` |
+    | ---------: | -------: | ----------- |
+    | 0          | 4        | minute      |
+    | 1          | 17       | second      |
 
-1. Bên trong vòng lặp này, sử dụng số và đơn vị thời gian để tính tổng thời gian cho bộ hẹn giờ, thêm 60 giây cho mỗi phút, và số giây cho bất kỳ giây nào.
+1. Bên trong vòng lặp này, hãy sử dụng số và đơn vị thời gian để tính tổng thời gian của bộ hẹn giờ, cộng thêm 60 giây cho mỗi phút và số giây tương ứng với phần giây.
 
     ```python
     if time_unit == 'minute':
@@ -423,13 +424,13 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
         total_seconds += number
     ```
 
-1. Bên ngoài vòng lặp qua các thực thể, ghi log tổng thời gian cho bộ hẹn giờ:
+1. Bên ngoài vòng lặp qua các thực thể này, hãy ghi tổng thời gian của bộ hẹn giờ vào nhật ký:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. Số giây cần được trả về từ hàm dưới dạng phản hồi HTTP. Ở cuối khối `if`, thêm đoạn mã sau:
+1. Số giây cần được trả về từ hàm dưới dạng phản hồi HTTP. Ở cuối khối `if` , hãy thêm đoạn mã sau:
 
     ```python
     payload = {
@@ -438,9 +439,9 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    Đoạn mã này tạo một payload chứa tổng số giây cho bộ hẹn giờ, chuyển đổi nó thành chuỗi JSON và trả về nó dưới dạng kết quả HTTP với mã trạng thái 200, nghĩa là cuộc gọi thành công.
+    Mã này tạo tải trọng chứa tổng số giây của bộ hẹn giờ, chuyển tải trọng thành chuỗi JSON và trả về dưới dạng kết quả HTTP với mã trạng thái 200, nghĩa là lời gọi đã thành công.
 
-1. Cuối cùng, bên ngoài khối `if`, xử lý trường hợp ý định không được nhận diện bằng cách trả về mã lỗi:
+1. Cuối cùng, bên ngoài khối `if` , hãy xử lý trường hợp không nhận diện được ý định bằng cách trả về mã lỗi:
 
     ```python
     return func.HttpResponse(status_code=404)
@@ -448,7 +449,7 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
 
     404 là mã trạng thái cho *không tìm thấy*.
 
-1. Chạy ứng dụng function và kiểm tra nó bằng cách sử dụng curl.
+1. Chạy ứng dụng hàm và kiểm tra bằng curl.
 
     ```sh
     curl --request POST 'http://localhost:7071/api/text-to-timer' \
@@ -457,9 +458,9 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
          --data '{"text":"<text>"}'
     ```
 
-    Thay thế `<text>` bằng văn bản yêu cầu của bạn, ví dụ `set a 2 minutes 27 second timer`.
+    Thay `<text>` bằng văn bản yêu cầu của bạn, chẳng hạn `set a 2 minutes 27 second timer`.
 
-    Bạn sẽ thấy output sau từ ứng dụng functions:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -474,7 +475,7 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    Cuộc gọi curl sẽ trả về kết quả sau:
+    Lời gọi curl sẽ trả về kết quả sau:
 
     ```output
     HTTP/1.1 200 OK
@@ -486,26 +487,26 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
     {"seconds": 147}
     ```
 
-    Số giây cho bộ hẹn giờ nằm trong giá trị `"seconds"`.
+    Số giây của bộ hẹn giờ nằm trong giá trị `"seconds"` .
 
-> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) .
 
-### Nhiệm vụ - làm cho function của bạn khả dụng cho thiết bị IoT của bạn
+### Nhiệm vụ - cung cấp hàm cho thiết bị IoT
 
-1. Để thiết bị IoT của bạn gọi endpoint REST của bạn, nó sẽ cần biết URL. Khi bạn truy cập nó trước đó, bạn đã sử dụng `localhost`, đây là một cách tắt để truy cập các endpoint REST trên máy cục bộ của bạn. Để thiết bị IoT của bạn có thể truy cập, bạn cần hoặc xuất bản lên đám mây, hoặc lấy địa chỉ IP của bạn để truy cập cục bộ.
+1. Để thiết bị IoT gọi điểm cuối REST, thiết bị cần biết URL. Khi truy cập điểm cuối trước đó, bạn đã sử dụng `localhost`, đây là cách viết tắt để truy cập các điểm cuối REST trên máy cục bộ. Để thiết bị IoT có thể truy cập, bạn cần xuất bản lên đám mây hoặc lấy địa chỉ IP để truy cập cục bộ.
 
-    > ⚠️ Nếu bạn đang sử dụng Wio Terminal, dễ dàng hơn để chạy ứng dụng function cục bộ, vì sẽ có sự phụ thuộc vào các thư viện khiến bạn không thể triển khai ứng dụng function theo cách bạn đã làm trước đó. Chạy ứng dụng function cục bộ và truy cập nó qua địa chỉ IP của máy tính của bạn. Nếu bạn muốn triển khai lên đám mây, thông tin sẽ được cung cấp trong bài học sau về cách thực hiện điều này.
+    > ⚠️ Nếu đang sử dụng Wio Terminal, bạn sẽ dễ chạy ứng dụng hàm cục bộ hơn, vì có một số thư viện phụ thuộc khiến bạn không thể triển khai ứng dụng hàm theo cách đã thực hiện trước đó. Hãy chạy ứng dụng hàm cục bộ và truy cập ứng dụng qua địa chỉ IP của máy tính. Nếu muốn triển khai lên đám mây, bài học sau sẽ hướng dẫn cách thực hiện.
 
-    * Xuất bản ứng dụng Functions - làm theo hướng dẫn trong các bài học trước để xuất bản ứng dụng functions của bạn lên đám mây. Khi đã xuất bản, URL sẽ là `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, trong đó `<APP_NAME>` sẽ là tên của ứng dụng functions của bạn. Đảm bảo cũng xuất bản các cài đặt cục bộ của bạn.
+    * Xuất bản ứng dụng Functions - làm theo hướng dẫn trong các bài học trước để xuất bản ứng dụng hàm lên đám mây. Sau khi xuất bản, URL sẽ là `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, trong đó `<APP_NAME>` là tên ứng dụng hàm của bạn. Hãy nhớ xuất bản cả các thiết đặt cục bộ.
 
-      Khi làm việc với HTTP triggers, chúng được bảo mật mặc định với một function app key. Để lấy key này, chạy lệnh sau:
+      Khi làm việc với trình kích hoạt HTTP, theo mặc định, chúng được bảo vệ bằng khóa ứng dụng hàm. Để lấy khóa này, hãy chạy lệnh sau:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Sao chép giá trị của mục `default` từ phần `functionKeys`.
+      Sao chép giá trị của mục `default` trong mục `functionKeys` .
 
       ```output
       {
@@ -517,49 +518,49 @@ Thay vì gọi LUIS từ thiết bị IoT, bạn có thể sử dụng mã serve
       }
       ```
 
-      Key này cần được thêm vào dưới dạng tham số truy vấn vào URL, vì vậy URL cuối cùng sẽ là `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, trong đó `<APP_NAME>` sẽ là tên của ứng dụng functions của bạn, và `<FUNCTION_KEY>` sẽ là function key mặc định của bạn.
+      Cần thêm khóa này làm tham số truy vấn vào URL, vì vậy URL cuối cùng sẽ là `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, trong đó `<APP_NAME>` là tên ứng dụng hàm của bạn và  `<FUNCTION_KEY>` là khóa hàm mặc định của bạn.
 
-      > 💁 Bạn có thể thay đổi loại ủy quyền của HTTP trigger bằng cách sử dụng cài đặt `authlevel` trong tệp `function.json`. Bạn có thể đọc thêm về điều này trong [phần cấu hình của tài liệu Azure Functions HTTP trigger trên Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Chạy ứng dụng functions cục bộ, và truy cập bằng địa chỉ IP - bạn có thể lấy địa chỉ IP của máy tính của bạn trên mạng cục bộ, và sử dụng địa chỉ đó để xây dựng URL.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Tìm địa chỉ IP của bạn:
+      Find your IP address:
 
-      * Trên Windows 10, làm theo hướng dẫn [tìm địa chỉ IP của bạn](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Trên macOS, làm theo hướng dẫn [cách tìm địa chỉ IP trên Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Trên Linux, làm theo phần tìm địa chỉ IP riêng trong hướng dẫn [cách tìm địa chỉ IP trong Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Khi bạn đã có địa chỉ IP của mình, bạn sẽ có thể truy cập function tại `http://`.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-:7071/api/text-to-timer`, nơi `<IP_ADDRESS>` sẽ là địa chỉ IP của bạn, ví dụ `http://192.168.1.10:7071/api/text-to-timer`.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 Lưu ý rằng điều này sử dụng cổng 7071, vì vậy sau địa chỉ IP bạn cần thêm `:7071`.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-      > 💁 Điều này chỉ hoạt động nếu thiết bị IoT của bạn nằm trong cùng mạng với máy tính của bạn.
-
-1. Kiểm tra endpoint bằng cách truy cập nó sử dụng curl.
+1. Kiểm tra endpoint bằng cách truy cập endpoint bằng curl.
 
 ---
 
 ## 🚀 Thử thách
 
-Có nhiều cách để yêu cầu cùng một việc, chẳng hạn như đặt hẹn giờ. Hãy nghĩ đến các cách khác nhau để làm điều này và sử dụng chúng làm ví dụ trong ứng dụng LUIS của bạn. Kiểm tra những cách này để xem mô hình của bạn có thể xử lý tốt như thế nào với nhiều cách yêu cầu hẹn giờ.
+Có nhiều cách để yêu cầu cùng một việc, chẳng hạn như đặt hẹn giờ. Hãy nghĩ ra những cách khác nhau để thực hiện việc này và dùng chúng làm ví dụ trong ứng dụng LUIS của bạn. Hãy thử các cách đó để xem mô hình của bạn xử lý nhiều cách yêu cầu đặt hẹn giờ tốt đến mức nào.
 
-## Câu hỏi sau bài giảng
+## Bài kiểm tra sau bài giảng
 
-[Câu hỏi sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
+[Bài kiểm tra sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
 ## Ôn tập & Tự học
 
-* Đọc thêm về LUIS và các khả năng của nó trên [trang tài liệu Language Understanding (LUIS) trên Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Đọc thêm về hiểu ngôn ngữ trên [trang hiểu ngôn ngữ tự nhiên trên Wikipedia](https://wikipedia.org/wiki/Natural-language_understanding)
-* Đọc thêm về HTTP triggers trong [tài liệu về Azure Functions HTTP trigger trên Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* Tìm hiểu thêm về LUIS và các khả năng của nó trên [Language Understanding (LUIS) trang tài liệu trên Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* Tìm hiểu thêm về khả năng hiểu ngôn ngữ trên [trang hiểu ngôn ngữ tự nhiên trên Wikipedia](https://wikipedia.org/wiki/Natural-language_understanding)
+* Tìm hiểu thêm về trình kích hoạt HTTP trong [tài liệu về trình kích hoạt HTTP của Azure Functions trên Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Bài tập
 
-[Hủy hẹn giờ](assignment.md)
+[Hủy bộ hẹn giờ](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

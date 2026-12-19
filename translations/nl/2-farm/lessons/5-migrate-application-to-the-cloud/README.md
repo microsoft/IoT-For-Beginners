@@ -1,10 +1,11 @@
-# Migreer je applicatielogica naar de cloud
+# Migreer de logica van je applicatie naar de cloud
 
-![Een schetsmatige samenvatting van deze les](../../../../../translated_images/nl/lesson-9.dfe99c8e891f48e1.webp)
+![Een schetsmatig overzicht van deze les](../../../../../translated_images/nl/lesson-9.dfe99c8e891f48e1.webp)
 
-> Sketchnote door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
+> Schets door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
-Deze les werd gegeven als onderdeel van de [IoT for Beginners Project 2 - Digital Agriculture serie](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) van de [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+
+Deze les werd gegeven als onderdeel van de [IoT for Beginners Project 2 - Digital Agriculture-serie](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) van de [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![Bedien je IoT-apparaat met serverloze code](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
@@ -12,95 +13,95 @@ Deze les werd gegeven als onderdeel van de [IoT for Beginners Project 2 - Digita
 
 [Quiz voorafgaand aan de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
-## Introductie
+## Inleiding
 
-In de vorige les heb je geleerd hoe je de monitoring van bodemvochtigheid en relaisbesturing van je plant kunt verbinden met een cloudgebaseerde IoT-service. De volgende stap is om de servercode die de timing van het relais regelt naar de cloud te verplaatsen. In deze les leer je hoe je dit kunt doen met behulp van serverloze functies.
+In de vorige les heb je geleerd hoe je de bewaking van het bodemvocht van je plant en de relaisbediening met een cloudgebaseerde IoT-service verbindt. De volgende stap is om de servercode die de timing van het relais regelt naar de cloud te verplaatsen. In deze les leer je hoe je dit doet met serverloze functies.
 
 In deze les behandelen we:
 
-* [Wat is serverloos?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Maak een serverloze applicatie](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Maak een IoT Hub-eventtrigger](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Verstuur directe methodeverzoeken vanuit serverloze code](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Implementeer je serverloze code in de cloud](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Wat is serverless?](#what-is-serverless)
+* [Een serverloze toepassing maken](#create-a-serverless-application)
+* [Een IoT Hub-gebeurtenistrigger maken](#create-an-iot-hub-event-trigger)
+* [Directe methodeaanvragen versturen vanuit serverloze code](#send-direct-method-requests-from-serverless-code)
+* [Je serverloze code naar de cloud implementeren](#deploy-your-serverless-code-to-the-cloud)
 
-## Wat is serverloos?
+## Wat is serverless?
 
-Serverloos, of serverloze computing, houdt in dat je kleine blokken code maakt die in de cloud worden uitgevoerd als reactie op verschillende soorten gebeurtenissen. Wanneer de gebeurtenis plaatsvindt, wordt je code uitgevoerd en krijgt het gegevens over de gebeurtenis mee. Deze gebeurtenissen kunnen afkomstig zijn van verschillende bronnen, zoals webverzoeken, berichten in een wachtrij, wijzigingen in gegevens in een database, of berichten die door IoT-apparaten naar een IoT-service worden gestuurd.
+Serverless, of serverloze computing, houdt in dat je kleine codeblokken maakt die in de cloud worden uitgevoerd als reactie op verschillende soorten gebeurtenissen. Wanneer de gebeurtenis plaatsvindt, wordt je code uitgevoerd en krijgt deze gegevens over de gebeurtenis mee. Deze gebeurtenissen kunnen van allerlei dingen afkomstig zijn, waaronder webverzoeken, berichten die in een wachtrij worden geplaatst, wijzigingen in gegevens in een database of berichten die door IoT-apparaten naar een IoT-service worden gestuurd.
 
-![Gebeurtenissen die worden verzonden van een IoT-service naar een serverloze service, allemaal tegelijkertijd verwerkt door meerdere functies](../../../../../translated_images/nl/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Gebeurtenissen die vanuit een IoT-service naar een serverloze service worden gestuurd en allemaal tegelijkertijd worden verwerkt door meerdere functies die worden uitgevoerd](../../../../../translated_images/nl/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Als je eerder database-triggers hebt gebruikt, kun je dit zien als iets vergelijkbaars: code die wordt geactiveerd door een gebeurtenis, zoals het invoegen van een rij.
+> 💁 Als je eerder met databasetriggers hebt gewerkt, kun je dit zien als hetzelfde principe: code die wordt geactiveerd door een gebeurtenis, zoals het invoegen van een rij.
 
-![Wanneer veel gebeurtenissen tegelijkertijd worden verzonden, schaalt de serverloze service op om ze allemaal tegelijkertijd te verwerken](../../../../../translated_images/nl/serverless-scaling.f8c769adf0413fd1.webp)
+![Wanneer veel gebeurtenissen tegelijk worden verstuurd, schaalt de serverloze service op om ze allemaal tegelijkertijd uit te voeren](../../../../../translated_images/nl/serverless-scaling.f8c769adf0413fd1.webp)
 
-Je code wordt alleen uitgevoerd wanneer de gebeurtenis plaatsvindt; op andere momenten blijft je code inactief. De gebeurtenis vindt plaats, je code wordt geladen en uitgevoerd. Dit maakt serverloos zeer schaalbaar - als er veel gebeurtenissen tegelijkertijd plaatsvinden, kan de cloudprovider je functie zo vaak als nodig tegelijkertijd uitvoeren op de beschikbare servers. Het nadeel hiervan is dat als je informatie tussen gebeurtenissen wilt delen, je deze ergens moet opslaan, zoals in een database, in plaats van in het geheugen.
+Je code wordt alleen uitgevoerd wanneer de gebeurtenis plaatsvindt; op andere momenten blijft je code niet actief. De gebeurtenis vindt plaats, je code wordt geladen en uitgevoerd. Hierdoor is serverless zeer schaalbaar: als er veel gebeurtenissen tegelijk plaatsvinden, kan de cloudprovider je functie zo vaak als nodig gelijktijdig uitvoeren op de beschikbare servers. Het nadeel is dat je informatie tussen gebeurtenissen moet opslaan, bijvoorbeeld in een database, in plaats van deze in het geheugen te bewaren.
 
 Je code wordt geschreven als een functie die details over de gebeurtenis als parameter ontvangt. Je kunt een breed scala aan programmeertalen gebruiken om deze serverloze functies te schrijven.
 
-> 🎓 Serverloos wordt ook wel Functions as a Service (FaaS) genoemd, omdat elke gebeurtenistrigger wordt geïmplementeerd als een functie in code.
+> 🎓 Serverless wordt ook Functions as a Service genoemd (FaaS) omdat elke gebeurtenistrigger als functie in code wordt geïmplementeerd.
 
-Ondanks de naam maakt serverloos wel gebruik van servers. De naamgeving komt voort uit het feit dat jij als ontwikkelaar je geen zorgen hoeft te maken over de servers die nodig zijn om je code uit te voeren; je hoeft alleen maar te weten dat je code wordt uitgevoerd als reactie op een gebeurtenis. De cloudprovider heeft een serverloze *runtime* die het beheer van servers, netwerken, opslag, CPU, geheugen en alles wat nodig is om je code uit te voeren, regelt. Dit model betekent dat je niet per server betaalt voor de service, omdat er geen server is. In plaats daarvan betaal je voor de tijd dat je code wordt uitgevoerd en de hoeveelheid geheugen die wordt gebruikt.
+Ondanks de naam maakt serverless wel degelijk gebruik van servers. De naam komt doordat jij als ontwikkelaar niet hoeft te letten op de servers die nodig zijn om je code uit te voeren; je hoeft er alleen voor te zorgen dat je code wordt uitgevoerd als reactie op een gebeurtenis. De cloudprovider beschikt over een serverloze *runtime* die de toewijzing van servers, netwerken, opslag, CPU, geheugen en al het andere beheert dat nodig is om je code uit te voeren. Volgens dit model betaal je niet per server voor de service, omdat er geen server is. In plaats daarvan betaal je voor de tijd dat je code wordt uitgevoerd en voor de hoeveelheid gebruikt geheugen.
 
-> 💰 Serverloos is een van de goedkoopste manieren om code in de cloud uit te voeren. Bijvoorbeeld, op het moment van schrijven, staat een cloudprovider toe dat al je serverloze functies samen 1.000.000 keer per maand worden uitgevoerd voordat ze kosten in rekening brengen. Daarna rekenen ze US$0,20 per 1.000.000 uitvoeringen. Wanneer je code niet wordt uitgevoerd, betaal je niets.
+> 💰 Serverless is een van de goedkoopste manieren om code in de cloud uit te voeren. Op het moment van schrijven laat een cloudprovider bijvoorbeeld al je serverloze functies samen 1.000.000 keer per maand uitvoeren voordat er kosten in rekening worden gebracht; daarna rekent de provider US$0,20 voor elke 1.000.000 uitvoeringen. Wanneer je code niet wordt uitgevoerd, betaal je niets.
 
-Als IoT-ontwikkelaar is het serverloze model ideaal. Je kunt een functie schrijven die wordt aangeroepen als reactie op berichten die worden verzonden door elk IoT-apparaat dat is verbonden met je cloud-gehoste IoT-service. Je code zal alle verzonden berichten verwerken, maar alleen actief zijn wanneer nodig.
+Als IoT-ontwikkelaar is het serverloze model ideaal. Je kunt een functie schrijven die wordt aangeroepen als reactie op berichten die worden verstuurd door IoT-apparaten die met je in de cloud gehoste IoT-service zijn verbonden. Je code verwerkt alle verstuurde berichten, maar wordt alleen uitgevoerd wanneer dat nodig is.
 
-✅ Kijk terug naar de code die je hebt geschreven als servercode die luistert naar berichten via MQTT. Hoe zou deze code in de cloud kunnen werken met serverloos? Hoe denk je dat de code moet worden aangepast om serverloze computing te ondersteunen?
+✅ Kijk nog eens naar de code die je hebt geschreven als servercode die via MQTT naar berichten luistert. Hoe zou die met serverless in de cloud kunnen worden uitgevoerd? Hoe denk je dat de code aangepast zou moeten worden voor serverloze computing?
 
-> 💁 Het serverloze model wordt ook toegepast op andere cloudservices naast het uitvoeren van code. Bijvoorbeeld, serverloze databases zijn beschikbaar in de cloud met een serverloos prijsmodel waarbij je betaalt per verzoek dat tegen de database wordt gedaan, zoals een query of invoeging. De kosten zijn meestal gebaseerd op hoeveel werk nodig is om het verzoek te verwerken. Bijvoorbeeld, een eenvoudige selectie van één rij op basis van een primaire sleutel kost minder dan een complexe operatie waarbij veel tabellen worden samengevoegd en duizenden rijen worden geretourneerd.
+> 💁 Het serverloze model wordt naast het uitvoeren van code ook toegepast op andere cloudservices. Zo zijn er serverloze databases in de cloud met een serverloos prijsmodel, waarbij je per databaseaanvraag betaalt, zoals een query of invoeging. De prijs is meestal gebaseerd op de hoeveelheid werk die nodig is om de aanvraag te verwerken. Een enkele selectie van één rij op basis van een primaire sleutel kost bijvoorbeeld minder dan een ingewikkelde bewerking die meerdere tabellen samenvoegt en duizenden rijen teruggeeft.
 
-## Maak een serverloze applicatie
+## Een serverloze toepassing maken
 
-De serverloze computing-service van Microsoft heet Azure Functions.
+De serverloze computingservice van Microsoft heet Azure Functions.
 
 ![Het Azure Functions-logo](../../../../../translated_images/nl/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-De korte video hieronder geeft een overzicht van Azure Functions.
+De korte video hieronder geeft een overzicht van Azure Functions
 
-[![Azure Functions overzichtsvideo](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Overzichtsvideo van Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Klik op de afbeelding hierboven om de video te bekijken.
+> 🎥 Klik op de afbeelding hierboven om een video te bekijken
 
-✅ Neem even de tijd om wat onderzoek te doen en lees het overzicht van Azure Functions in de [Microsoft Azure Functions documentatie](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Neem even de tijd om informatie op te zoeken en het overzicht van Azure Functions te lezen in de [Microsoft Azure Functions-documentatie](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Om Azure Functions te schrijven, begin je met een Azure Functions-app in de taal van jouw keuze. Azure Functions ondersteunt standaard Python, JavaScript, TypeScript, C#, F#, Java en Powershell. In deze les leer je hoe je een Azure Functions-app in Python schrijft.
+Om Azure Functions te schrijven, begin je met een Azure Functions-app in de taal van je keuze. Azure Functions ondersteunt standaard Python, JavaScript, TypeScript, C#, F#, Java en Powershell. In deze les leer je hoe je een Azure Functions-app in Python schrijft.
 
-> 💁 Azure Functions ondersteunt ook aangepaste handlers, zodat je je functies kunt schrijven in elke taal die HTTP-verzoeken ondersteunt, inclusief oudere talen zoals COBOL.
+> 💁 Azure Functions ondersteunt ook aangepaste handlers, zodat je functies kunt schrijven in elke taal die HTTP-verzoeken ondersteunt, waaronder oudere talen zoals COBOL.
 
-Functions-apps bestaan uit een of meer *triggers* - functies die reageren op gebeurtenissen. Je kunt meerdere triggers hebben binnen één Functions-app, die allemaal gemeenschappelijke configuratie delen. Bijvoorbeeld, in het configuratiebestand van je Functions-app kun je de verbindingsdetails van je IoT Hub opnemen, en alle functies in de app kunnen deze gebruiken om verbinding te maken en te luisteren naar gebeurtenissen.
+Functions-apps bestaan uit een of meer *triggers* - functies die reageren op gebeurtenissen. Je kunt meerdere triggers in één Functions-app hebben, die allemaal dezelfde configuratie delen. In het configuratiebestand van je Functions-app kun je bijvoorbeeld de verbindingsgegevens van je IoT Hub opnemen; alle functies in de app kunnen die gebruiken om verbinding te maken en naar gebeurtenissen te luisteren.
 
-### Taak - installeer de Azure Functions-tools
+### Opdracht - de Azure Functions-tools installeren
 
-> Op het moment van schrijven werken de Azure Functions-codehulpmiddelen niet volledig op Apple Silicon met Python-projecten. Je zult een Intel-gebaseerde Mac, Windows-pc of Linux-pc moeten gebruiken.
+> Op het moment van schrijven werken de Azure Functions-codehulpmiddelen nog niet volledig met Python-projecten op Apple Silicon. Je moet in plaats daarvan een Intel-gebaseerde Mac, Windows-pc of Linux-pc gebruiken.
 
-Een geweldige functie van Azure Functions is dat je ze lokaal kunt uitvoeren. Dezelfde runtime die in de cloud wordt gebruikt, kan op je computer worden uitgevoerd, zodat je code kunt schrijven die reageert op IoT-berichten en deze lokaal kunt uitvoeren. Je kunt zelfs je code debuggen terwijl gebeurtenissen worden verwerkt. Zodra je tevreden bent met je code, kan deze worden geïmplementeerd in de cloud.
+Een handige functie van Azure Functions is dat je ze lokaal kunt uitvoeren. Dezelfde runtime die in de cloud wordt gebruikt, kan op je computer worden uitgevoerd. Zo kun je code schrijven die op IoT-berichten reageert en deze lokaal uitvoeren. Je kunt je code zelfs debuggen terwijl gebeurtenissen worden verwerkt. Zodra je tevreden bent met je code, kun je deze naar de cloud implementeren.
 
-De Azure Functions-tools zijn beschikbaar als een CLI, bekend als de Azure Functions Core Tools.
+De Azure Functions-tools zijn beschikbaar als CLI, bekend als de Azure Functions Core Tools.
 
-1. Installeer de Azure Functions Core Tools door de instructies te volgen in de [Azure Functions Core Tools documentatie](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Installeer de Azure Functions Core Tools door de instructies te volgen in de [documentatie van Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Installeer de Azure Functions-extensie voor VS Code. Deze extensie biedt ondersteuning voor het maken, debuggen en implementeren van Azure Functions. Raadpleeg de [Azure Functions-extensie documentatie](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) voor instructies over het installeren van deze extensie in VS Code.
+1. Installeer de Azure Functions-extensie voor VS Code. Deze extensie biedt ondersteuning voor het maken, debuggen en implementeren van Azure Functions. Raadpleeg de [documentatie van de Azure Functions-extensie](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) voor instructies om deze extensie in VS Code te installeren.
 
-Wanneer je je Azure Functions-app in de cloud implementeert, moet deze een kleine hoeveelheid cloudopslag gebruiken om dingen zoals applicatiebestanden en logbestanden op te slaan. Wanneer je je Functions-app lokaal uitvoert, moet je nog steeds verbinding maken met cloudopslag, maar in plaats van echte cloudopslag te gebruiken, kun je een opslagemulator genaamd [Azurite](https://github.com/Azure/Azurite) gebruiken. Dit werkt lokaal maar gedraagt zich als cloudopslag.
+Wanneer je je Azure Functions-app naar de cloud implementeert, heeft deze een kleine hoeveelheid cloudopslag nodig voor zaken als toepassingsbestanden en logbestanden. Wanneer je je Functions-app lokaal uitvoert, moet je nog steeds verbinding maken met cloudopslag. In plaats van echte cloudopslag te gebruiken, kun je echter een opslagemulator gebruiken met de naam [Azurite](https://github.com/Azure/Azurite). Deze wordt lokaal uitgevoerd, maar gedraagt zich als cloudopslag.
 
-> 🎓 In Azure is de opslag die Azure Functions gebruikt een Azure Storage Account. Deze accounts kunnen bestanden, blobs, gegevens in tabellen of gegevens in wachtrijen opslaan. Je kunt één opslagaccount delen tussen meerdere apps, zoals een Functions-app en een webapp.
+> 🎓 In Azure is de opslag die Azure Functions gebruikt een Azure Storage Account. Deze accounts kunnen bestanden, blobs, gegevens in tabellen of gegevens in wachtrijen opslaan. Je kunt één opslagaccount delen tussen meerdere apps, zoals een Functions-app en een web-app.
 
-1. Azurite is een Node.js-app, dus je moet Node.js installeren. Je kunt de download- en installatie-instructies vinden op de [Node.js-website](https://nodejs.org/). Als je een Mac gebruikt, kun je het ook installeren via [Homebrew](https://formulae.brew.sh/formula/node).
+1. Azurite is een Node.js-app, dus je moet Node.js installeren. Je vindt de download- en installatie-instructies op de [Node.js-website](https://nodejs.org/). Als je een Mac gebruikt, kun je het ook installeren via [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. Installeer Azurite met het volgende commando (`npm` is een tool die wordt geïnstalleerd wanneer je Node.js installeert):
+1. Installeer Azurite met de volgende opdracht (`npm` is een hulpmiddel dat wordt geïnstalleerd wanneer je Node.js installeert):
 
     ```sh
     npm install -g azurite
     ```
 
-1. Maak een map genaamd `azurite` voor Azurite om gegevens op te slaan:
+1. Maak een map met de naam `azurite` waarin Azurite gegevens kan opslaan:
 
     ```sh
     mkdir azurite
     ```
 
-1. Start Azurite en geef deze nieuwe map door:
+1. Voer Azurite uit en geef de nieuwe map eraan door:
 
     ```sh
     azurite --location azurite
@@ -118,11 +119,11 @@ Wanneer je je Azure Functions-app in de cloud implementeert, moet deze een klein
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Taak - maak een Azure Functions-project
+### Opdracht - een Azure Functions-project maken
 
 De Azure Functions CLI kan worden gebruikt om een nieuwe Functions-app te maken.
 
-1. Maak een map voor je Functions-app en navigeer ernaar. Noem deze `soil-moisture-trigger`.
+1. Maak een map voor je Functions-app en navigeer ernaartoe. Noem deze `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
@@ -137,60 +138,60 @@ De Azure Functions CLI kan worden gebruikt om een nieuwe Functions-app te maken.
 
 1. Activeer de virtuele omgeving:
 
-    * Op Windows:
-        * Als je de Command Prompt of de Command Prompt via Windows Terminal gebruikt, voer je uit:
+    * Voer op Windows het volgende uit:
+        * Als je de opdrachtprompt gebruikt, of de opdrachtprompt in Windows Terminal, voer je het volgende uit:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Als je PowerShell gebruikt, voer je uit:
+        * Als je PowerShell gebruikt, voer je het volgende uit:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * Op macOS of Linux, voer uit:
+    * Voer op macOS of Linux het volgende uit:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Deze commando's moeten worden uitgevoerd vanuit dezelfde locatie waar je het commando hebt uitgevoerd om de virtuele omgeving te maken. Je hoeft nooit naar de `.venv`-map te navigeren; je moet altijd het activeringscommando en eventuele commando's om pakketten te installeren of code uit te voeren vanuit de map waar je was toen je de virtuele omgeving maakte.
+    > 💁 Voer deze opdrachten uit vanaf dezelfde locatie als waar je de opdracht voor het maken van de virtuele omgeving hebt uitgevoerd. Je hoeft nooit naar de map `.venv` te navigeren. Voer de activeringsopdracht en eventuele opdrachten om pakketten te installeren of code uit te voeren altijd uit vanuit de map waarin je de virtuele omgeving hebt gemaakt.
 
-1. Voer het volgende commando uit om een Functions-app in deze map te maken:
+1. Voer de volgende opdracht uit om in deze map een Functions-app te maken:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    Dit zal drie bestanden in de huidige map maken:
+    Hiermee worden drie bestanden in de huidige map gemaakt:
 
-    * `host.json` - dit JSON-document bevat instellingen voor je Functions-app. Je hoeft deze instellingen niet te wijzigen.
-    * `local.settings.json` - dit JSON-document bevat instellingen die je app zou gebruiken bij lokaal uitvoeren, zoals verbindingsstrings voor je IoT Hub. Deze instellingen zijn alleen lokaal en mogen niet worden toegevoegd aan broncodebeheer. Wanneer je de app in de cloud implementeert, worden deze instellingen niet geïmplementeerd; in plaats daarvan worden je instellingen geladen uit applicatie-instellingen. Dit wordt later in deze les behandeld.
-    * `requirements.txt` - dit is een [Pip requirements-bestand](https://pip.pypa.io/en/stable/user_guide/#requirements-files) dat de Pip-pakketten bevat die nodig zijn om je Functions-app uit te voeren.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. Het `local.settings.json`-bestand heeft een instelling voor het opslagaccount dat de Functions-app zal gebruiken. Dit is standaard leeg, dus moet worden ingesteld. Om verbinding te maken met de Azurite lokale opslagemulator, stel je deze waarde in op het volgende:
+1. Het `local.settings.json` bestand bevat een instelling voor het opslagaccount dat de Functions-app gebruikt. Deze instelling is standaard leeg en moet daarom worden ingesteld. Stel deze waarde als volgt in om verbinding te maken met de lokale Azurite-opslagemulator:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Installeer de benodigde Pip-pakketten met behulp van het requirements-bestand:
+1. Installeer de benodigde Pip-pakketten met het requirements-bestand:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 De vereiste Pip-pakketten moeten in dit bestand staan, zodat wanneer de Functions-app in de cloud wordt geïmplementeerd, de runtime ervoor kan zorgen dat de juiste pakketten worden geïnstalleerd.
+    > 💁 De vereiste Pip-pakketten moeten in dit bestand staan, zodat de runtime bij het implementeren van de Functions-app naar de cloud de juiste pakketten kan installeren.
 
-1. Om te testen of alles correct werkt, kun je de Functions-runtime starten. Voer het volgende commando uit om dit te doen:
+1. Om te controleren of alles goed werkt, kun je de Functions-runtime starten. Voer daarvoor de volgende opdracht uit:
 
     ```sh
     func start
     ```
 
-    Je zult zien dat de runtime start en meldt dat er geen jobfuncties (triggers) zijn gevonden.
+    Je ziet dat de runtime wordt gestart en meldt dat er geen functietriggers zijn gevonden (triggers).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ De Azure Functions CLI kan worden gebruikt om een nieuwe Functions-app te maken.
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Als je een firewallmelding krijgt, geef dan toegang omdat de `func` applicatie toegang nodig heeft om je netwerk te kunnen lezen en schrijven.
-> ⚠️ Als je macOS gebruikt, kunnen er waarschuwingen in de uitvoer verschijnen:
->
-> ```output
+
+    > ⚠️ Als je een melding van de firewall krijgt, geef dan toegang, omdat de `func` toepassing je netwerk moet kunnen lezen en beschrijven.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,12 +220,12 @@ De Azure Functions CLI kan worden gebruikt om een nieuwe Functions-app te maken.
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Je kunt deze negeren zolang de Functions-app correct start en de actieve functies weergeeft. Zoals vermeld in [deze vraag op Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) kan dit genegeerd worden.
+    >
+    > Je kunt deze meldingen negeren zolang de Functions-app correct wordt gestart en de actieve functies worden weergegeven. Zoals vermeld in [deze vraag op Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) kun je dit negeren.
 
-1. Stop de Functions-app door `ctrl+c` in te drukken.
+1. Stop de Functions-app door op `ctrl+c`.
 
-1. Open de huidige map in VS Code, door VS Code te openen en vervolgens deze map te openen, of door het volgende uit te voeren:
+1. Open de huidige map in VS Code door VS Code te openen en vervolgens deze map te openen, of door het volgende uit te voeren:
 
     ```sh
     code .
@@ -237,27 +240,27 @@ De Azure Functions CLI kan worden gebruikt om een nieuwe Functions-app te maken.
 
     ![De melding](../../../../../translated_images/nl/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    Selecteer **Ja** in deze melding.
+    Select **Yes** from this notification.
 
-1. Zorg ervoor dat de Python virtuele omgeving actief is in de VS Code-terminal. Beëindig en herstart deze indien nodig.
+1. Zorg ervoor dat de Python-virtuele omgeving actief is in de VS Code-terminal. Beëindig deze en start haar zo nodig opnieuw op.
 
-## Maak een IoT Hub event trigger
+## Een IoT Hub-gebeurtenistrigger maken
 
-De Functions-app is de basis van je serverloze code. Om te reageren op IoT Hub-evenementen kun je een IoT Hub-trigger toevoegen aan deze app. Deze trigger moet verbinding maken met de stroom van berichten die naar de IoT Hub worden verzonden en hierop reageren. Om deze stroom van berichten te ontvangen, moet je trigger verbinding maken met het *event hub compatibele eindpunt* van de IoT Hub.
+De Functions-app is de schil van je serverloze code. Om te reageren op IoT Hub-gebeurtenissen, kun je een IoT Hub-trigger aan deze app toevoegen. Deze trigger moet verbinding maken met de berichtenstroom die naar de IoT Hub wordt verzonden en daarop reageren. Om deze berichtenstroom te ontvangen, moet je trigger verbinding maken met de *Event Hub-compatibele eindpunt*.
 
-IoT Hub is gebaseerd op een andere Azure-service genaamd Azure Event Hubs. Event Hubs is een service waarmee je berichten kunt verzenden en ontvangen. IoT Hub breidt dit uit met functies voor IoT-apparaten. De manier waarop je verbinding maakt om berichten van de IoT Hub te lezen, is hetzelfde als bij het gebruik van Event Hubs.
+IoT Hub is gebaseerd op een andere Azure-service, Azure Event Hubs. Event Hubs is een service waarmee je berichten kunt verzenden en ontvangen. IoT Hub breidt dit uit met functies voor IoT-apparaten. De manier waarop je verbinding maakt om berichten uit IoT Hub te lezen, is hetzelfde als bij Event Hubs.
 
-✅ Doe wat onderzoek: Lees het overzicht van Event Hubs in de [Azure Event Hubs-documentatie](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Hoe vergelijken de basisfuncties met IoT Hub?
+✅ Doe wat onderzoek: Lees het overzicht van Event Hubs in de [documentatie van Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Hoe verhouden de basisfuncties zich tot IoT Hub?
 
-Om een IoT-apparaat verbinding te laten maken met de IoT Hub, moet het een geheime sleutel gebruiken die ervoor zorgt dat alleen toegestane apparaten verbinding kunnen maken. Hetzelfde geldt voor het lezen van berichten; je code heeft een verbindingsreeks nodig die een geheime sleutel bevat, samen met details van de IoT Hub.
+Een IoT-apparaat moet een geheime sleutel gebruiken om verbinding te maken met de IoT Hub. Zo wordt ervoor gezorgd dat alleen toegestane apparaten verbinding kunnen maken. Hetzelfde geldt wanneer je verbinding maakt om berichten te lezen: je code heeft een verbindingsreeks nodig met daarin een geheime sleutel en gegevens over de IoT Hub.
 
-> 💁 De standaard verbindingsreeks die je krijgt, heeft **iothubowner**-rechten, wat betekent dat elke code die deze gebruikt volledige rechten heeft op de IoT Hub. Idealiter zou je verbinding moeten maken met het laagste niveau van rechten dat nodig is. Dit wordt behandeld in de volgende les.
+> 💁 De standaardverbindingsreeks die je krijgt, heeft **iothubowner** machtigingen. Daarmee krijgt alle code die deze gebruikt volledige machtigingen voor de IoT Hub. Idealiter maak je verbinding met het laagste machtigingsniveau dat nodig is. Dit komt aan bod in de volgende les.
 
-Zodra je trigger is verbonden, wordt de code binnen de functie aangeroepen voor elk bericht dat naar de IoT Hub wordt verzonden, ongeacht welk apparaat het heeft verzonden. Het bericht wordt als parameter doorgegeven aan de trigger.
+Zodra de trigger verbinding heeft gemaakt, wordt de code in de functie aangeroepen voor elk bericht dat naar de IoT Hub wordt verzonden, ongeacht welk apparaat het heeft verzonden. Het bericht wordt als parameter aan de trigger doorgegeven.
 
-### Taak - verkrijg de Event Hub compatibele eindpunt verbindingsreeks
+### Opdracht - de verbindingsreeks voor het Event Hub-compatibele eindpunt ophalen
 
-1. Voer vanuit de VS Code-terminal het volgende commando uit om de verbindingsreeks voor het Event Hub compatibele eindpunt van de IoT Hub te verkrijgen:
+1. Voer in de VS Code-terminal de volgende opdracht uit om de verbindingsreeks voor het Event Hub-compatibele eindpunt van de IoT Hub op te halen:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,9 +268,9 @@ Zodra je trigger is verbonden, wordt de code binnen de functie aangeroepen voor 
                                       --hub-name <hub_name>
     ```
 
-    Vervang `<hub_name>` door de naam die je hebt gebruikt voor je IoT Hub.
+    Vervang `<hub_name>` door de naam die je voor je IoT Hub hebt gebruikt.
 
-1. Open in VS Code het bestand `local.settings.json`. Voeg de volgende extra waarde toe binnen de sectie `Values`:
+1. Open in VS Code het `local.settings.json` bestand. Voeg de volgende aanvullende waarde toe binnen de `Values` sectie:
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
@@ -275,21 +278,21 @@ Zodra je trigger is verbonden, wordt de code binnen de functie aangeroepen voor 
 
     Vervang `<connection string>` door de waarde uit de vorige stap. Je moet een komma toevoegen na de bovenstaande regel om dit geldige JSON te maken.
 
-### Taak - maak een event trigger
+### Opdracht - een gebeurtenistrigger maken
 
-Je bent nu klaar om de event trigger te maken.
+Je kunt nu de gebeurtenistrigger maken.
 
-1. Voer vanuit de VS Code-terminal het volgende commando uit vanuit de map `soil-moisture-trigger`:
+1. Voer vanuit de VS Code-terminal de volgende opdracht uit vanuit de map `soil-moisture-trigger` :
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    Dit maakt een nieuwe functie genaamd `iot-hub-trigger`. De trigger maakt verbinding met het Event Hub compatibele eindpunt op de IoT Hub, zodat je een Event Hub-trigger kunt gebruiken. Er is geen specifieke IoT Hub-trigger.
+    Hiermee wordt een nieuwe functie met de naam `iot-hub-trigger`gemaakt. De trigger maakt verbinding met het Event Hub-compatibele eindpunt van de IoT Hub, dus je kunt een Event Hub-trigger gebruiken. Er is geen specifieke IoT Hub-trigger.
 
-Dit zal een map maken binnen de map `soil-moisture-trigger` genaamd `iot-hub-trigger` die deze functie bevat. Deze map zal de volgende bestanden bevatten:
+Hiermee wordt een map gemaakt in de map `soil-moisture-trigger` met de naam `iot-hub-trigger` waarin deze functie staat. Deze map bevat de volgende bestanden:
 
-* `__init__.py` - dit is het Python-codebestand dat de trigger bevat, met behulp van de standaard Python-bestandsnaamconventie om deze map om te zetten in een Python-module.
+* `__init__.py` - dit is het Python-codebestand met de trigger, waarbij de standaardconventie voor Python-bestandsnamen wordt gebruikt om van deze map een Python-module te maken.
 
     Dit bestand bevat de volgende code:
 
@@ -304,58 +307,58 @@ Dit zal een map maken binnen de map `soil-moisture-trigger` genaamd `iot-hub-tri
                     event.get_body().decode('utf-8'))
     ```
 
-    De kern van de trigger is de `main`-functie. Deze functie wordt aangeroepen met de gebeurtenissen van de IoT Hub. Deze functie heeft een parameter genaamd `event` die een `EventHubEvent` bevat. Elke keer dat een bericht naar de IoT Hub wordt verzonden, wordt deze functie aangeroepen en wordt dat bericht doorgegeven als de `event`, samen met eigenschappen die hetzelfde zijn als de annotaties die je in de vorige les hebt gezien.
+    De kern van de trigger is de functie `main` . Deze functie wordt aangeroepen met de gebeurtenissen van de IoT Hub. Deze functie heeft een parameter met de naam `event` die een `EventHubEvent`bevat. Telkens wanneer een bericht naar IoT Hub wordt verzonden, wordt deze functie aangeroepen en wordt dat bericht doorgegeven als de `event`, samen met eigenschappen die overeenkomen met de annotaties die je in de vorige les hebt gezien.
 
-    De kern van deze functie logt het event.
+    The core of this function logs the event.
 
-* `function.json` - dit bevat configuratie voor de trigger. De belangrijkste configuratie bevindt zich in een sectie genaamd `bindings`. Een binding is de term voor een verbinding tussen Azure Functions en andere Azure-services. Deze functie heeft een inputbinding naar een Event Hub - het maakt verbinding met een Event Hub en ontvangt gegevens.
+* `function.json` - dit bestand bevat de configuratie voor de trigger. De belangrijkste configuratie staat in een sectie met de naam `bindings`. Een binding is de term voor een verbinding tussen Azure Functions en andere Azure-services. Deze functie heeft een invoerbinding met een Event Hub: er wordt verbinding gemaakt met een Event Hub en gegevens worden ontvangen.
 
-    > 💁 Je kunt ook outputbindings hebben, zodat de output van een functie naar een andere service wordt verzonden. Bijvoorbeeld, je zou een outputbinding naar een database kunnen toevoegen en het IoT Hub-event van de functie retourneren, en het wordt automatisch in de database ingevoegd.
+    > 💁 Je kunt ook uitvoerbindingen gebruiken om de uitvoer van een functie naar een andere service te sturen. Je kunt bijvoorbeeld een uitvoerbinding aan een database toevoegen en de IoT Hub-gebeurtenis vanuit de functie retourneren; deze wordt dan automatisch in de database ingevoegd.
 
-    ✅ Doe wat onderzoek: Lees meer over bindings in de [Azure Functions triggers en bindings concepten-documentatie](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Doe wat onderzoek: Lees meer over bindings in de documentatie [Concepten van triggers en bindings in Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    De sectie `bindings` bevat configuratie voor de binding. De interessante waarden zijn:
+    De `bindings` sectie bevat de configuratie voor de binding. De relevante waarden zijn:
 
-  * `"type": "eventHubTrigger"` - dit vertelt de functie dat het moet luisteren naar events van een Event Hub
-  * `"name": "events"` - dit is de parameternaam die wordt gebruikt voor de Event Hub-events. Dit komt overeen met de parameternaam in de `main`-functie in de Python-code.
-  * `"direction": "in"` - dit is een inputbinding, de gegevens van de Event Hub komen binnen in de functie
-  * `"connection": ""` - dit definieert de naam van de instelling om de verbindingsreeks uit te lezen. Bij lokaal draaien, zal dit deze instelling lezen uit het bestand `local.settings.json`.
+  * `"type": "eventHubTrigger"` - hiermee wordt aangegeven dat de functie moet luisteren naar gebeurtenissen van een Event Hub
+  * `"name": "events"` - dit is de parameternaam die moet worden gebruikt voor de Event Hub-gebeurtenissen. Deze komt overeen met de parameternaam in de functie `main` in de Python-code.
+  * `"direction": "in"` - dit is een invoerbinding; de gegevens van de Event Hub komen de functie binnen
+  * `"connection": ""` - hiermee wordt de naam bepaald van de instelling waaruit de verbindingsreeks wordt gelezen. Wanneer je de functie lokaal uitvoert, wordt deze instelling uit het bestand `local.settings.json` gelezen.
 
-    > 💁 De verbindingsreeks kan niet worden opgeslagen in het bestand `function.json`, het moet worden gelezen uit de instellingen. Dit is om te voorkomen dat je per ongeluk je verbindingsreeks blootstelt.
+    > 💁 De verbindingsreeks kan niet worden opgeslagen in het bestand `function.json` , maar moet uit de instellingen worden gelezen. Zo voorkom je dat je de verbindingsreeks per ongeluk openbaar maakt.
 
-1. Door [een bug in de Azure Functions-template](https://github.com/Azure/azure-functions-templates/issues/1250) heeft de `function.json` een onjuiste waarde voor het veld `cardinality`. Werk dit veld bij van `many` naar `one`:
+1. Vanwege [een fout in de Azure Functions-sjabloon](https://github.com/Azure/azure-functions-templates/issues/1250)heeft het veld `function.json` een onjuiste waarde voor het veld `cardinality` . Wijzig dit veld van `many` in `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Werk de waarde van `"connection"` in het bestand `function.json` bij zodat deze verwijst naar de nieuwe waarde die je hebt toegevoegd aan het bestand `local.settings.json`:
+1. Werk de waarde van `"connection"` in het `function.json` bestand bij zodat deze verwijst naar de nieuwe waarde die je aan het `local.settings.json` bestand hebt toegevoegd:
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Onthoud - dit moet verwijzen naar de instelling, niet de daadwerkelijke verbindingsreeks bevatten.
+    > 💁 Onthoud: dit moet verwijzen naar de instelling en mag niet de daadwerkelijke verbindingsreeks bevatten.
 
-1. De verbindingsreeks bevat de waarde `eventHubName`, dus de waarde hiervoor in het bestand `function.json` moet worden leeggemaakt. Werk deze waarde bij naar een lege string:
+1. De verbindingsreeks bevat de waarde `eventHubName` , dus de waarde hiervoor in het bestand `function.json` moet worden gewist. Stel deze waarde in op een lege tekenreeks:
 
     ```json
     "eventHubName": "",
     ```
 
-### Taak - voer de event trigger uit
+### Opdracht - de gebeurtenistrigger uitvoeren
 
-1. Zorg ervoor dat je de IoT Hub event monitor niet uitvoert. Als deze tegelijkertijd met de Functions-app draait, kan de Functions-app geen verbinding maken en events consumeren.
+1. Controleer of de gebeurtenismonitor van IoT Hub niet actief is. Als deze tegelijk met de Functions-app actief is, kan de Functions-app geen verbinding maken en gebeurtenissen verwerken.
 
-    > 💁 Meerdere apps kunnen verbinding maken met de IoT Hub-eindpunten met behulp van verschillende *consumer groups*. Deze worden behandeld in een latere les.
+    > 💁 Meerdere apps kunnen verbinding maken met de eindpunten van IoT Hub met verschillende *consumentengroepen*. . Dit komt aan bod in een latere les.
 
-1. Om de Functions-app uit te voeren, voer je het volgende commando uit vanuit de VS Code-terminal:
+1. Voer de volgende opdracht uit in de VS Code-terminal om de Functions-app te starten
 
     ```sh
     func start
     ```
 
-    De Functions-app zal starten en de functie `iot-hub-trigger` ontdekken. Het zal vervolgens alle events verwerken die in de afgelopen dag naar de IoT Hub zijn verzonden.
+    De Functions-app wordt gestart en detecteert de functie `iot-hub-trigger` . Vervolgens verwerkt de app alle gebeurtenissen die de afgelopen dag al naar de IoT Hub zijn verzonden.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,49 +381,49 @@ Dit zal een map maken binnen de map `soil-moisture-trigger` genaamd `iot-hub-tri
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Elke oproep naar de functie wordt omgeven door een blok `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` in de uitvoer, zodat je kunt zien hoeveel berichten in elke functieoproep zijn verwerkt.
+    Elke aanroep van de functie wordt in de uitvoer omringd door een `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` blok, zodat je kunt zien hoeveel berichten bij elke aanroep van de functie zijn verwerkt.
 
-1. Zorg ervoor dat je IoT-apparaat actief is. Je zult nieuwe berichten over bodemvochtigheid zien verschijnen in de Functions-app.
+1. Zorg ervoor dat je IoT-apparaat actief is. Je ziet nieuwe berichten over bodemvocht verschijnen in de Functions-app.
 
-1. Stop en herstart de Functions-app. Je zult zien dat het geen eerdere berichten opnieuw verwerkt, maar alleen nieuwe berichten verwerkt.
+1. Stop de Functions-app en start deze opnieuw. Je ziet dat eerder verwerkte berichten niet opnieuw worden verwerkt; alleen nieuwe berichten worden verwerkt.
 
-> 💁 VS Code ondersteunt ook het debuggen van je Functions. Je kunt breakpoints instellen door op de rand bij het begin van elke regel code te klikken, of door de cursor op een regel code te plaatsen en *Run -> Toggle breakpoint* te selecteren, of door op `F9` te drukken. Je kunt de debugger starten door *Run -> Start debugging* te selecteren, op `F5` te drukken, of door het *Run and debug*-paneel te selecteren en op de knop **Start debugging** te klikken. Hiermee kun je de details van de verwerkte events bekijken.
+> 💁 VS Code ondersteunt ook het opsporen van fouten in je Functions. Je kunt onderbrekingspunten instellen door op de rand naast het begin van een coderegel te klikken, of door de cursor op een coderegel te plaatsen en *Uitvoeren -> Onderbrekingspunt in-/uitschakelen*, te selecteren of op `F9`te drukken. Je kunt de foutopsporing starten door *Uitvoeren -> Foutopsporing starten*, te selecteren, op `F5`te drukken of het deelvenster *Uitvoeren en foutopsporing* te selecteren en vervolgens op de knop **Foutopsporing starten** te klikken. Zo kun je de details bekijken van de gebeurtenissen die worden verwerkt.
 
 #### Problemen oplossen
 
-* Als je de volgende foutmelding krijgt:
+* Als je de volgende fout krijgt:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Controleer of Azurite actief is en je de `AzureWebJobsStorage` in het bestand `local.settings.json` hebt ingesteld op `UseDevelopmentStorage=true`.
+    Controleer of Azurite actief is en of je `AzureWebJobsStorage` in het bestand `local.settings.json` hebt ingesteld op `UseDevelopmentStorage=true`.
 
-* Als je de volgende foutmelding krijgt:
+* Als je de volgende fout krijgt:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Controleer of je de `cardinality` in het bestand `function.json` hebt ingesteld op `one`.
+    Controleer of je `cardinality` in het bestand `function.json` hebt ingesteld op `one`.
 
-* Als je de volgende foutmelding krijgt:
+* Als je de volgende fout krijgt:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Controleer of je de `eventHubName` in het bestand `function.json` hebt ingesteld op een lege string.
+    Controleer of je `eventHubName` in het bestand `function.json` hebt ingesteld op een lege tekenreeks.
 
-## Verstuur directe methodeverzoeken vanuit serverloze code
+## Aanvragen voor directe methoden verzenden vanuit serverloze code
 
-Tot nu toe luistert je Functions-app naar berichten van de IoT Hub via het Event Hub compatibele eindpunt. Nu moet je opdrachten naar het IoT-apparaat sturen. Dit wordt gedaan door een andere verbinding met de IoT Hub te gebruiken via de *Registry Manager*. De Registry Manager is een tool waarmee je kunt zien welke apparaten zijn geregistreerd bij de IoT Hub en kunt communiceren met die apparaten door cloud-naar-apparaatberichten, directe methodeverzoeken of het bijwerken van de device twin te verzenden. Je kunt het ook gebruiken om IoT-apparaten te registreren, bij te werken of te verwijderen uit de IoT Hub.
+Tot nu toe luistert je Functions-app naar berichten van de IoT Hub via het Event Hub-compatibele eindpunt. Nu moet je opdrachten naar het IoT-apparaat verzenden. Dit gebeurt via een andere verbinding met de IoT Hub, met behulp van *Registry Manager*. Registry Manager is een hulpprogramma waarmee je kunt zien welke apparaten bij de IoT Hub zijn geregistreerd en met die apparaten kunt communiceren door cloud-naar-apparaatberichten te verzenden, aanvragen voor directe methoden te doen of de apparaattweeling bij te werken. Je kunt het ook gebruiken om IoT-apparaten bij de IoT Hub te registreren, bij te werken of te verwijderen.
 
-Om verbinding te maken met de Registry Manager, heb je een verbindingsreeks nodig.
+Om verbinding te maken met Registry Manager heb je een verbindingsreeks nodig.
 
-### Taak - verkrijg de Registry Manager verbindingsreeks
+### Opdracht - de verbindingsreeks voor Registry Manager ophalen
 
-1. Om de verbindingsreeks te verkrijgen, voer je het volgende commando uit:
+1. Voer de volgende opdracht uit om de verbindingsreeks op te halen:
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -428,13 +431,13 @@ Om verbinding te maken met de Registry Manager, heb je een verbindingsreeks nodi
                                       --hub-name <hub_name>
     ```
 
-    Vervang `<hub_name>` door de naam die je hebt gebruikt voor je IoT Hub.
+    Vervang `<hub_name>` door de naam die je voor je IoT Hub hebt gebruikt.
 
-    De verbindingsreeks wordt opgevraagd voor het *ServiceConnect*-beleid met behulp van de parameter `--policy-name service`. Wanneer je een verbindingsreeks opvraagt, kun je specificeren welke rechten die verbindingsreeks toestaat. Het ServiceConnect-beleid staat je code toe om verbinding te maken en berichten naar IoT-apparaten te verzenden.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Doe wat onderzoek: Lees meer over de verschillende beleidsregels in de [IoT Hub-rechten documentatie](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. Open in VS Code het bestand `local.settings.json`. Voeg de volgende extra waarde toe binnen de sectie `Values`:
+1. Open in VS Code het `local.settings.json` bestand. Voeg de volgende aanvullende waarde toe binnen de `Values` sectie:
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
@@ -442,21 +445,21 @@ Om verbinding te maken met de Registry Manager, heb je een verbindingsreeks nodi
 
     Vervang `<connection string>` door de waarde uit de vorige stap. Je moet een komma toevoegen na de bovenstaande regel om dit geldige JSON te maken.
 
-### Taak - verstuur een direct methodeverzoek naar een apparaat
+### Opdracht - een aanvraag voor een directe methode naar een apparaat verzenden
 
-1. De SDK voor de Registry Manager is beschikbaar via een Pip-pakket. Voeg de volgende regel toe aan het bestand `requirements.txt` om de afhankelijkheid van dit pakket toe te voegen:
+1. De SDK voor Registry Manager is beschikbaar via een Pip-pakket. Voeg de volgende regel toe aan het `requirements.txt` bestand om dit pakket als afhankelijkheid toe te voegen:
 
     ```sh
     azure-iot-hub
     ```
 
-1. Zorg ervoor dat de VS Code-terminal de virtuele omgeving geactiveerd heeft, en voer het volgende commando uit om de Pip-pakketten te installeren:
+1. Zorg ervoor dat de virtuele omgeving actief is in de VS Code-terminal en voer de volgende opdracht uit om de Pip-pakketten te installeren:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Voeg de volgende imports toe aan het bestand `__init__.py`:
+1. Voeg de volgende imports toe aan het `__init__.py` bestand:
 
     ```python
     import json
@@ -465,11 +468,11 @@ Om verbinding te maken met de Registry Manager, heb je een verbindingsreeks nodi
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    Dit importeert enkele systeembibliotheken, evenals de bibliotheken om te communiceren met de Registry Manager en directe methodeverzoeken te verzenden.
+    Hiermee worden enkele systeembibliotheken geïmporteerd, evenals de bibliotheken voor interactie met Registry Manager en het verzenden van aanvragen voor directe methoden.
 
-1. Verwijder de code uit de `main`-methode, maar behoud de methode zelf.
+1. Verwijder de code uit de `main` methode, maar behoud de methode zelf.
 
-1. Voeg de volgende code toe aan de `main`-methode:
+1. Voeg in de `main` methode de volgende code toe:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -478,11 +481,11 @@ Om verbinding te maken met de Registry Manager, heb je een verbindingsreeks nodi
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Deze code haalt de body van het event op, die de JSON-bericht bevat dat door het IoT-apparaat is verzonden.
+    Deze code haalt de hoofdtekst op van de gebeurtenis, die het JSON-bericht bevat dat door het IoT-apparaat is verzonden.
 
-    Vervolgens haalt het de apparaat-ID op uit de annotaties die met het bericht zijn meegegeven. De body van het event bevat het bericht dat als telemetrie is verzonden, de `iothub_metadata`-dictionary bevat eigenschappen die door de IoT Hub zijn ingesteld, zoals de apparaat-ID van de afzender en de tijd waarop het bericht is verzonden.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Deze informatie wordt vervolgens gelogd. Je zult deze logging zien in de terminal wanneer je de Functions-app lokaal uitvoert.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
 1. Voeg hieronder de volgende code toe:
 
@@ -495,7 +498,7 @@ Om verbinding te maken met de Registry Manager, heb je een verbindingsreeks nodi
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Deze code haalt de bodemvochtigheid uit het bericht. Vervolgens controleert het de bodemvochtigheid en, afhankelijk van de waarde, maakt het een helperklasse voor het directe methodeverzoek voor de `relay_on` of `relay_off` directe methode. Het methodeverzoek heeft geen payload nodig, dus wordt een leeg JSON-document verzonden.
+    Deze code haalt het bodemvocht uit het bericht. Vervolgens controleert de code het bodemvocht en maakt afhankelijk van de waarde een hulpklasse voor de aanvraag voor de directe methode voor `relay_on` of `relay_off` de directe methode. Voor de aanvraag van de methode is geen payload nodig, dus er wordt een leeg JSON-document verzonden.
 
 1. Voeg hieronder de volgende code toe:
 
@@ -505,11 +508,12 @@ Om verbinding te maken met de Registry Manager, heb je een verbindingsreeks nodi
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Deze code laadt de `REGISTRY_MANAGER_CONNECTION_STRING` uit het bestand `local.settings.json`. De waarden in dit bestand worden beschikbaar gesteld als omgevingsvariabelen, en deze kunnen worden gelezen met behulp van de functie `os.environ`, een functie die een woordenboek retourneert van alle omgevingsvariabelen.
 
-> 💁 Wanneer deze code naar de cloud wordt gedeployed, worden de waarden in het bestand `local.settings.json` ingesteld als *Application Settings*, en deze kunnen worden gelezen uit omgevingsvariabelen.
+    Deze code laadt de `REGISTRY_MANAGER_CONNECTION_STRING` uit het `local.settings.json` bestand. De waarden in dit bestand zijn beschikbaar als omgevingsvariabelen en kunnen worden gelezen met de `os.environ` functie, een functie die een dictionary met alle omgevingsvariabelen retourneert.
 
-De code maakt vervolgens een instantie van de Registry Manager helperklasse aan met behulp van de verbindingsreeks.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
+
+    The code then creates an instance of the Registry Manager helper class using the connection string.
 
 1. Voeg hieronder de volgende code toe:
 
@@ -519,23 +523,23 @@ De code maakt vervolgens een instantie van de Registry Manager helperklasse aan 
     logging.info('Direct method request sent!')
     ```
 
-    Deze code geeft de registry manager opdracht om het directe methodeverzoek te sturen naar het apparaat dat de telemetrie heeft verzonden.
+    Deze code geeft de registerbeheerder opdracht het verzoek voor de directe methode te verzenden naar het apparaat dat de telemetrie heeft verzonden.
 
-    > 💁 In de versies van de app die je in eerdere lessen hebt gemaakt met MQTT, werden de relaisbesturingscommando's naar alle apparaten gestuurd. De code ging ervan uit dat je slechts één apparaat zou hebben. Deze versie van de code stuurt het methodeverzoek naar één enkel apparaat, zodat het werkt als je meerdere opstellingen hebt van vochtigheidssensoren en relais, en het juiste directe methodeverzoek naar het juiste apparaat stuurt.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Start de Functions-app en zorg ervoor dat je IoT-apparaat gegevens verzendt. Je zult zien dat de berichten worden verwerkt en de directe methodeverzoeken worden verzonden. Beweeg de bodemvochtigheidssensor in en uit de grond om de waarden te zien veranderen en het relais aan en uit te zien gaan.
+1. Voer de Functions-app uit en controleer of je IoT-apparaat gegevens verzendt. Je ziet dat de berichten worden verwerkt en dat de verzoeken voor directe methoden worden verzonden. Beweeg de bodemvochtigheidssensor in en uit de grond om te zien hoe de waarden veranderen en het relais aan- en uitgaat.
 
-> 💁 Je kunt deze code vinden in de map [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions).
+> 💁 Je vindt deze code in de [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) map.
 
-## Deploy je serverloze code naar de cloud
+## Je serverloze code naar de cloud implementeren
 
-Je code werkt nu lokaal, dus de volgende stap is om de Functions App naar de cloud te deployen.
+Je code werkt nu lokaal, dus de volgende stap is om de Functions-app in de cloud te implementeren.
 
-### Taak - maak de cloudresources aan
+### Taak - de cloudresources maken
 
-Je Functions-app moet worden gedeployed naar een Functions App-resource in Azure, die zich bevindt binnen de Resource Group die je hebt aangemaakt voor je IoT Hub. Je hebt ook een Storage Account nodig dat in Azure wordt aangemaakt om de gesimuleerde opslag die je lokaal gebruikt te vervangen.
+Je Functions-app moet worden geïmplementeerd in een Functions App-resource in Azure, binnen de resourcegroep die je voor je IoT Hub hebt gemaakt. Je moet ook een Storage Account maken in Azure ter vervanging van de geëmuleerde account die je lokaal hebt draaien.
 
-1. Voer de volgende opdracht uit om een opslagaccount aan te maken:
+1. Voer de volgende opdracht uit om een Storage Account te maken:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -543,13 +547,13 @@ Je Functions-app moet worden gedeployed naar een Functions App-resource in Azure
                               --name <storage_name> 
     ```
 
-    Vervang `<storage_name>` door een naam voor je opslagaccount. Deze moet wereldwijd uniek zijn, omdat het deel uitmaakt van de URL die wordt gebruikt om toegang te krijgen tot het opslagaccount. Je kunt alleen kleine letters en cijfers gebruiken voor deze naam, geen andere tekens, en het is beperkt tot 24 tekens. Gebruik iets als `sms` en voeg een unieke identificator toe, zoals willekeurige woorden of je naam.
+    Vervang `<storage_name>` door een naam voor je Storage Account. Deze naam moet wereldwijd uniek zijn, omdat deze deel uitmaakt van de URL waarmee je toegang krijgt tot de Storage Account. Je kunt voor deze naam alleen kleine letters en cijfers gebruiken, geen andere tekens, en de naam mag maximaal 24 tekens lang zijn. Gebruik bijvoorbeeld `sms` en voeg aan het einde een unieke aanduiding toe, zoals een paar willekeurige woorden of je naam.
 
-    De `--sku Standard_LRS` selecteert de prijscategorie, waarbij de laagste kosten voor een algemeen opslagaccount worden gekozen. Er is geen gratis opslaglaag, en je betaalt voor wat je gebruikt. De kosten zijn relatief laag, met de duurste opslag minder dan US$0,05 per maand per opgeslagen gigabyte.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Lees meer over de prijzen op de [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Voer de volgende opdracht uit om een Function App aan te maken:
+1. Voer de volgende opdracht uit om een Function App te maken:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -561,23 +565,23 @@ Je Functions-app moet worden gedeployed naar een Functions App-resource in Azure
                           --name <functions_app_name>
     ```
 
-    Vervang `<location>` door de locatie die je hebt gebruikt bij het aanmaken van de Resource Group in de vorige les.
+    Vervang `<location>` door de locatie die je in de vorige les hebt gebruikt bij het maken van de resourcegroep.
 
-    Vervang `<storage_name>` door de naam van het opslagaccount dat je in de vorige stap hebt aangemaakt.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Vervang `<functions_app_name>` door een unieke naam voor je Functions App. Deze moet wereldwijd uniek zijn, omdat het deel uitmaakt van een URL die kan worden gebruikt om toegang te krijgen tot de Functions App. Gebruik iets als `soil-moisture-sensor-` en voeg een unieke identificator toe, zoals willekeurige woorden of je naam.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    De optie `--functions-version 3` stelt de versie van Azure Functions in die moet worden gebruikt. Versie 3 is de nieuwste versie.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    De `--os-type Linux` geeft aan dat de Functions-runtime Linux moet gebruiken als besturingssysteem om deze functies te hosten. Functions kunnen worden gehost op Linux of Windows, afhankelijk van de gebruikte programmeertaal. Python-apps worden alleen ondersteund op Linux.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Taak - upload je applicatie-instellingen
+### Taak - je toepassingsinstellingen uploaden
 
-Toen je je Functions App ontwikkelde, heb je enkele instellingen opgeslagen in het bestand `local.settings.json` voor de verbindingsreeksen voor je IoT Hub. Deze moeten worden geschreven naar Application Settings in je Function App in Azure, zodat ze door je code kunnen worden gebruikt.
+Toen je je Functions-app ontwikkelde, heb je enkele instellingen opgeslagen in het `local.settings.json` bestand voor de verbindingsreeksen van je IoT Hub. Deze moeten worden opgeslagen in de Application Settings van je Function App in Azure, zodat je code ze kan gebruiken.
 
-> 🎓 Het bestand `local.settings.json` is alleen bedoeld voor lokale ontwikkelinstellingen en mag niet worden opgenomen in broncodebeheer, zoals GitHub. Wanneer gedeployed naar de cloud, worden Application Settings gebruikt. Application Settings zijn sleutel/waarde-paren die in de cloud worden gehost en worden gelezen uit omgevingsvariabelen, hetzij in je code, hetzij door de runtime wanneer je code wordt verbonden met IoT Hub.
+> 🎓 Het `local.settings.json` bestand is alleen bedoeld voor lokale ontwikkelinstellingen. Deze instellingen mag je niet opnemen in versiebeheer, zoals GitHub. Wanneer de app in de cloud is geïmplementeerd, worden Application Settings gebruikt. Application Settings zijn sleutel-/waardepaaren die in de cloud worden gehost en die als omgevingsvariabelen worden uitgelezen, door je code of door de runtime wanneer je code verbinding maakt met IoT Hub.
 
-1. Voer de volgende opdracht uit om de instelling `IOT_HUB_CONNECTION_STRING` in te stellen in de Application Settings van de Functions App:
+1. Voer de volgende opdracht uit om de instelling `IOT_HUB_CONNECTION_STRING` in te stellen bij de Application Settings van de Functions-app:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Toen je je Functions App ontwikkelde, heb je enkele instellingen opgeslagen in h
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Vervang `<functions_app_name>` door de naam die je hebt gebruikt voor je Functions App.
+    Vervang `<functions_app_name>` door de naam die je voor je Functions-app hebt gebruikt.
 
-    Vervang `<connection string>` door de waarde van `IOT_HUB_CONNECTION_STRING` uit je bestand `local.settings.json`.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Herhaal de bovenstaande stap, maar stel de waarde van `REGISTRY_MANAGER_CONNECTION_STRING` in op de overeenkomstige waarde uit je bestand `local.settings.json`.
+1. Herhaal de bovenstaande stap, maar stel de waarde van `REGISTRY_MANAGER_CONNECTION_STRING` in op de bijbehorende waarde uit je `local.settings.json` bestand.
 
-Wanneer je deze opdrachten uitvoert, zullen ze ook een lijst met alle Application Settings voor de Functions App weergeven. Je kunt deze gebruiken om te controleren of je waarden correct zijn ingesteld.
+Wanneer je deze opdrachten uitvoert, geven ze ook een lijst weer met alle Application Settings voor de Functions-app. Je kunt deze lijst gebruiken om te controleren of je waarden juist zijn ingesteld.
 
-> 💁 Je zult een waarde zien die al is ingesteld voor `AzureWebJobsStorage`. In je bestand `local.settings.json` was dit ingesteld op een waarde om de lokale opslagemulator te gebruiken. Wanneer je de Functions App aanmaakt, geef je het opslagaccount als parameter door, en dit wordt automatisch ingesteld in deze instelling.
+> 💁 Je ziet dat er al een waarde is ingesteld voor `AzureWebJobsStorage`. In je `local.settings.json` bestand was dit ingesteld op een waarde voor de lokale Storage-emulator. Toen je de Functions-app maakte, gaf je de Storage Account op als parameter en wordt deze instelling automatisch ingesteld.
 
-### Taak - deploy je Functions App naar de cloud
+### Taak - je Functions-app in de cloud implementeren
 
-Nu de Functions App klaar is, kan je code worden gedeployed.
+Nu de Functions-app klaar is, kun je je code implementeren.
 
-1. Voer de volgende opdracht uit vanuit de VS Code-terminal om je Functions App te publiceren:
+1. Voer de volgende opdracht uit in de terminal van VS Code om je Functions-app te publiceren:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Vervang `<functions_app_name>` door de naam die je hebt gebruikt voor je Functions App.
+    Vervang `<functions_app_name>` door de naam die je voor je Functions-app hebt gebruikt.
 
-De code wordt verpakt en verzonden naar de Functions App, waar deze wordt gedeployed en gestart. Er zal veel console-uitvoer zijn, eindigend met een bevestiging van de deployment en een lijst van de gedeployde functies. In dit geval zal de lijst alleen de trigger bevatten.
+De code wordt verpakt en naar de Functions-app verzonden, waar deze wordt geïmplementeerd en gestart. Je ziet veel uitvoer in de console, die eindigt met een bevestiging van de implementatie en een lijst met de geïmplementeerde functies. In dit geval bevat de lijst alleen de trigger.
 
 ```output
 Deployment successful.
@@ -617,31 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Zorg ervoor dat je IoT-apparaat actief is. Verander de vochtigheidsniveaus door de bodemvochtigheid aan te passen of de sensor in en uit de grond te bewegen. Je zult zien dat het relais aan en uit gaat naarmate de bodemvochtigheid verandert.
+Controleer of je IoT-apparaat actief is. Verander het vochtigheidsniveau door de vochtigheid van de grond aan te passen of de sensor in en uit de grond te bewegen. Je ziet het relais aan- en uitgaan wanneer de vochtigheid van de grond verandert.
 
 ---
 
 ## 🚀 Uitdaging
 
-In de vorige les beheerde je de timing voor het relais door je af te melden voor MQTT-berichten terwijl het relais aan stond, en voor een korte tijd nadat het was uitgeschakeld. Je kunt deze methode hier niet gebruiken - je kunt je IoT Hub-trigger niet afmelden.
+In de vorige les regelde je de timing van het relais door je af te melden voor MQTT-berichten zolang het relais aanstond en nog even nadat het was uitgeschakeld. Deze methode kun je hier niet gebruiken: je kunt je niet afmelden voor de trigger van IoT Hub.
 
-Denk na over verschillende manieren waarop je dit in je Functions App zou kunnen aanpakken.
+Bedenk verschillende manieren waarop je dit in je Functions-app kunt afhandelen.
 
 ## Quiz na de les
 
 [Quiz na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-* Lees meer over serverless computing op de [Serverless Computing-pagina op Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
-* Lees meer over het gebruik van serverless in Azure, inclusief enkele voorbeelden, in de [Go serverless for your IoT needs Azure blog post](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Leer meer over Azure Functions op het [Azure Functions YouTube-kanaal](https://www.youtube.com/c/AzureFunctions)
+* Lees meer over serverless computing op de [Wikipedia-pagina over serverless computing](https://wikipedia.org/wiki/Serverless_computing)
+* Lees meer over het gebruik van serverless in Azure, met nog enkele voorbeelden, in de [Azure-blogpost 'Go serverless for your IoT needs'](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Lees meer over Azure Functions op het [YouTube-kanaal van Azure Functions](https://www.youtube.com/c/AzureFunctions)
 
 ## Opdracht
 
-[Voeg handmatige relaisbesturing toe](assignment.md)
+[Handmatige relaisbediening toevoegen](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

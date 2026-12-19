@@ -1,14 +1,14 @@
 # Hướng dẫn khắc phục sự cố Raspberry Pi
 
 Hướng dẫn này cung cấp giải pháp cho các sự cố thường gặp khi chạy dự án IoT trên thiết bị Raspberry Pi.  
-Hướng dẫn dành cho người mới bắt đầu theo học chương trình IoT-For-Beginners, nhưng cũng hữu ích cho việc phát triển trên Pi nói chung.
+Hướng dẫn dành cho người mới bắt đầu theo học chương trình IoT-For-Beginners, đồng thời cũng hữu ích cho việc phát triển ứng dụng nói chung trên Pi.
 
 ---
 
 ## 1. Lỗi cài đặt và phụ thuộc
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Sự cố này xảy ra khi các mô-đun Python cần thiết chưa được cài đặt.
+Lỗi này xảy ra khi các mô-đun Python cần thiết chưa được cài đặt.
 
 **Cách khắc phục:**
 ```bash
@@ -16,7 +16,7 @@ pip3 install <module_name>
 ```
 
 ### ❗ Bị từ chối quyền khi chạy tập lệnh
-Thường do truy cập GPIO, I2C hoặc phần cứng hệ thống mà không có quyền nâng cao.
+Thường xảy ra khi truy cập GPIO, I2C hoặc phần cứng hệ thống mà không có quyền nâng cao.
 
 **Cách khắc phục nhanh:**
 ```bash
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ Thiết bị I2C / SPI không được phát hiện
+❗ I2C / Không phát hiện thiết bị SPI
 
 1. Bật các giao diện:
    ```bash
@@ -79,7 +79,7 @@ sudo reboot
 | Sự cố                          | Cách khắc phục                                           |
 | -------------------------------- | --------------------------------------------- |
 | Kết nối SSH bị từ chối           | `sudo raspi-config → Interface Options → SSH` |
-| Không thấy thiết bị trên mạng    | Kiểm tra IP bằng lệnh: `hostname -I`                 |
+| Thiết bị không hiển thị trên mạng    | Kiểm tra IP bằng: `hostname -I`                 |
 | Wi-Fi chậm / kết nối không ổn định | Ưu tiên băng tần 2.4 GHz, cập nhật hệ điều hành                |
 | Không thể truy cập Pi ở chế độ không màn hình     | Thêm `ssh` tệp vào phân vùng khởi động              |
 
@@ -87,22 +87,22 @@ sudo reboot
 
 ## 5. Sự cố hiệu năng
 
-### ❗ Raspberry Pi chạy chậm / giật, lag
+### ❗ Raspberry Pi chạy chậm / bị giật, lag
 
-Đóng các ứng dụng không dùng đến
+Đóng các ứng dụng không sử dụng
 
 Giảm số dịch vụ chạy nền
 
-Dùng hệ điều hành Lite nếu không cần giao diện máy tính
+Dùng Lite OS nếu không cần giao diện máy tính
 
 Đảm bảo nguồn điện đủ công suất (5V/3A trở lên)
 
-* **Kiểm tra CPU / mức sử dụng bộ nhớ:** 
+* **Kiểm tra mức sử dụng CPU / mức sử dụng bộ nhớ:** 
   ```bash
   top
   htop
   ```
-* **sự cố bộ nhớ lưu trữ:**
+* **sự cố lưu trữ:**
   ```bash
   sudo apt autoremove
   sudo apt clean

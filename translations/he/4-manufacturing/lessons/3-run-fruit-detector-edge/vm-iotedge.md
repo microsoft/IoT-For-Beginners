@@ -1,12 +1,12 @@
-# יצירת מכונה וירטואלית שמריצה IoT Edge
+# יצירת מחשב וירטואלי שבו פועל IoT Edge
 
-ב-Azure, ניתן ליצור מכונה וירטואלית - מחשב בענן שניתן להגדיר אותו בכל דרך שתרצו ולהריץ עליו את התוכנה שלכם.
+ב-Azure אפשר ליצור מחשב וירטואלי — מחשב בענן שאפשר להגדיר כרצונכם ולהריץ בו תוכנות משלכם.
 
-> 💁 ניתן לקרוא עוד על מכונות וירטואליות בעמוד [המכונה הווירטואלית בויקיפדיה](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 אפשר לקרוא עוד על מחשבים וירטואליים בדף [מחשב וירטואלי בוויקיפדיה](https://wikipedia.org/wiki/Virtual_machine).
 
-## משימה - הגדרת מכונה וירטואלית עם IoT Edge
+## משימה — הגדרת מחשב וירטואלי של IoT Edge
 
-1. הריצו את הפקודה הבאה כדי ליצור מכונה וירטואלית עם Azure IoT Edge שכבר מותקן מראש:
+1. הפעילו את הפקודה הבאה כדי ליצור VM שבו Azure IoT Edge כבר מותקן מראש:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    החליפו את `<vm_name>` בשם עבור המכונה הווירטואלית. השם צריך להיות ייחודי גלובלית, לכן השתמשו במשהו כמו `fruit-quality-detector-vm-` עם השם שלכם או ערך אחר בסוף.
+    החליפו את `<vm_name>` בשם למחשב הווירטואלי הזה. השם צריך להיות ייחודי בכל העולם, לכן השתמשו במשהו כמו `fruit-quality-detector-vm-` ובסוף הוסיפו את שמכם או ערך אחר.
 
-    החליפו את `<username>` ו-`<password>` בשם משתמש וסיסמה לשימוש לצורך התחברות למכונה הווירטואלית. השם והסיסמה צריכים להיות יחסית מאובטחים, לכן לא ניתן להשתמש ב-admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    החליפו את `<connection_string>` במחרוזת החיבור של מכשיר ה-IoT Edge שלכם, `fruit-quality-detector-edge`.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    פעולה זו תיצור מכונה וירטואלית מוגדרת כ-`DS1 v2`. קטגוריות אלו מציינות את עוצמת המכונה, ולכן גם את העלות שלה. למכונה זו יש מעבד אחד ו-3.5GB של זיכרון RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 ניתן לראות את המחירים הנוכחיים של מכונות אלו במדריך [תמחור מכונות וירטואליות של Azure](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn).
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    לאחר יצירת המכונה הווירטואלית, ה-IoT Edge runtime יותקן באופן אוטומטי ויוגדר להתחבר ל-IoT Hub שלכם כמכשיר `fruit-quality-detector-edge`.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. תצטרכו את כתובת ה-IP או את שם ה-DNS של המכונה הווירטואלית כדי לקרוא למסווג התמונות ממנה. הריצו את הפקודה הבאה כדי לקבל את המידע הזה:
+1. כדי להפעיל ממנו את מסווג התמונות, תזדקקו לכתובת ה-IP או לשם ה-DNS של ה-VM. הפעילו את הפקודה הבאה כדי לקבל אותם:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@
                --show-details
     ```
 
-    העתיקו את הערך של השדה `PublicIps` או `Fqdns`.
+    העתיקו את הערך של השדה `PublicIps` או של השדה `Fqdns` .
 
-1. מכונות וירטואליות עולות כסף. נכון לזמן כתיבת שורות אלו, מכונה מסוג DS1 עולה כ-$0.06 לשעה. כדי לצמצם עלויות, כדאי לכבות את המכונה הווירטואלית כשאינכם משתמשים בה ולמחוק אותה כשסיימתם את הפרויקט.
+1. השימוש ב-VM עולה כסף. בעת כתיבת הדברים, השימוש ב-VM מסוג DS1 עולה בערך $0.06 לשעה. כדי לצמצם עלויות, עליכם לכבות את ה-VM כשאינכם משתמשים בו ולמחוק אותו כשתסיימו את הפרויקט הזה.
 
-    ניתן להגדיר את המכונה הווירטואלית לכיבוי אוטומטי בשעה מסוימת בכל יום. כך, אם תשכחו לכבות אותה, לא תחויבו מעבר לזמן עד הכיבוי האוטומטי. השתמשו בפקודה הבאה כדי להגדיר זאת:
+    אפשר להגדיר את ה-VM כך שייכבה אוטומטית בשעה מסוימת מדי יום. כך, אם תשכחו לכבות אותו, לא תחויבו עבור זמן ארוך יותר מזה שעד הכיבוי האוטומטי. השתמשו בפקודה הבאה כדי להגדיר זאת:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@
                         --time <shutdown_time_utc>
     ```
 
-    החליפו את `<vm_name>` בשם המכונה הווירטואלית שלכם.
+    החליפו את `<vm_name>` בשם המחשב הווירטואלי שלכם.
 
-    החליפו את `<shutdown_time_utc>` בזמן UTC שבו תרצו שהמכונה תכבה, באמצעות 4 ספרות בפורמט HHMM. לדוגמה, אם תרצו לכבות בחצות UTC, הגדירו זאת כ-`0000`. עבור 7:30 בערב בחוף המערבי של ארה"ב, השתמשו ב-`0230` (7:30 בערב בחוף המערבי של ארה"ב הוא 2:30 בבוקר UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. מסווג התמונות שלכם ירוץ על מכשיר ה-edge הזה, ויקשיב על פורט 80 (פורט HTTP סטנדרטי). כברירת מחדל, מכונות וירטואליות חוסמות פורטים נכנסים, לכן תצטרכו לאפשר את פורט 80. פורטים מופעלים בקבוצות אבטחת רשת, לכן קודם כל תצטרכו לדעת את שם קבוצת האבטחה של הרשת עבור המכונה הווירטואלית שלכם, אותו ניתן למצוא באמצעות הפקודה הבאה:
+1. מסווג התמונות שלכם יפעל בהתקן הקצה הזה ויאזין ביציאה 80 ((יציאת HTTP הסטנדרטית)). כברירת מחדל, יציאות נכנסות חסומות במחשבים וירטואליים, ולכן תצטרכו להפעיל את יציאה 80. מפעילים יציאות בקבוצות אבטחת רשת, ולכן תחילה עליכם לדעת מה שם קבוצת אבטחת הרשת של ה-VM שלכם. תוכלו למצוא אותו באמצעות הפקודה הבאה:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    העתיקו את הערך של השדה `Name`.
+    העתיקו את הערך של השדה `Name` .
 
-1. הריצו את הפקודה הבאה כדי להוסיף חוק לפתיחת פורט 80 בקבוצת האבטחה של הרשת:
+1. הפעילו את הפקודה הבאה כדי להוסיף כלל לפתיחת יציאה 80 בקבוצת אבטחת הרשת:
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@
                         --nsg-name <nsg name>
     ```
 
-    החליפו את `<nsg name>` בשם קבוצת האבטחה של הרשת מהשלב הקודם.
+    החליפו את `<nsg name>` בשם קבוצת אבטחת הרשת מהשלב הקודם.
 
-### משימה - ניהול המכונה הווירטואלית לצמצום עלויות
+### משימה — ניהול ה-VM כדי לצמצם עלויות
 
-1. כשאינכם משתמשים במכונה הווירטואלית, כדאי לכבות אותה. כדי לכבות את המכונה, השתמשו בפקודה הבאה:
+1. כשאינכם משתמשים ב-VM, עליכם לכבות אותו. כדי לכבות את ה-VM, השתמשו בפקודה הבאה:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    החליפו את `<vm_name>` בשם המכונה הווירטואלית שלכם.
+    החליפו את `<vm_name>` בשם המחשב הווירטואלי שלכם.
 
-    > 💁 קיימת פקודה `az vm stop` שתעצור את המכונה הווירטואלית, אך היא תשאיר את המחשב מוקצה לכם, כך שתמשיכו לשלם כאילו הוא עדיין פועל.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. כדי להפעיל מחדש את המכונה הווירטואלית, השתמשו בפקודה הבאה:
+1. כדי להפעיל מחדש את ה-VM, השתמשו בפקודה הבאה:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    החליפו את `<vm_name>` בשם המכונה הווירטואלית שלכם.
+    החליפו את `<vm_name>` בשם המחשב הווירטואלי שלכם.
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

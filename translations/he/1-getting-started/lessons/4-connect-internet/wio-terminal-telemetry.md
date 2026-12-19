@@ -1,50 +1,50 @@
 # שלוט בתאורת הלילה שלך דרך האינטרנט - Wio Terminal
 
-בחלק זה של השיעור, תשלח נתוני טלמטריה עם רמות אור מה-Wio Terminal שלך ל-MQTT broker.
+בחלק הזה של השיעור תשלחו טלמטריה עם רמות האור מ-Wio Terminal שלכם אל מתווך MQTT.
 
-## התקנת ספריות JSON עבור Arduino
+## התקנת ספריות JSON של Arduino
 
-אחת הדרכים הפופולריות לשלוח הודעות דרך MQTT היא באמצעות JSON. קיימת ספריית Arduino עבור JSON שמקלה על קריאה וכתיבה של מסמכי JSON.
+דרך נפוצה לשליחת הודעות באמצעות MQTT היא שימוש ב-JSON. קיימת ספריית Arduino ל-JSON שמקלה על קריאה וכתיבה של מסמכי JSON.
 
 ### משימה
 
-התקן את ספריית Arduino JSON.
+התקינו את ספריית Arduino JSON.
 
-1. פתח את פרויקט תאורת הלילה ב-VS Code.
+1. פתחו את פרויקט תאורת הלילה ב-VS Code.
 
-1. הוסף את השורה הבאה כרשומה נוספת לרשימת `lib_deps` בקובץ `platformio.ini`:
+1. הוסיפו את השורה הבאה כשורה נוספת לרשימת `lib_deps` שבקובץ `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    זה מייבא את [ArduinoJson](https://arduinojson.org), ספריית JSON עבור Arduino.
+    הדבר מייבא את [ArduinoJson](https://arduinojson.org), ספריית JSON ל-Arduino.
 
 ## פרסום טלמטריה
 
-השלב הבא הוא ליצור מסמך JSON עם נתוני טלמטריה ולשלוח אותו ל-MQTT broker.
+השלב הבא הוא ליצור מסמך JSON עם טלמטריה ולשלוח אותו אל מתווך MQTT.
 
 ### משימה - פרסום טלמטריה
 
-פרסם נתוני טלמטריה ל-MQTT broker.
+פרסמו טלמטריה אל מתווך MQTT.
 
-1. הוסף את הקוד הבא לתחתית קובץ `config.h` כדי להגדיר את שם נושא הטלמטריה עבור ה-MQTT broker:
+1. הוסיפו את הקוד הבא לתחתית הקובץ `config.h` כדי להגדיר את שם נושא הטלמטריה עבור מתווך MQTT:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` הוא הנושא שבו המכשיר יפרסם את רמות האור.
+    ה- `CLIENT_TELEMETRY_TOPIC` הוא הנושא שאליו ההתקן יפרסם את רמות האור.
 
-1. פתח את קובץ `main.cpp`.
+1. פתחו את `main.cpp` כקובץ
 
-1. הוסף את הוראת `#include` הבאה לראש הקובץ:
+1. הוסיפו את `#include` כהנחיה בראש הקובץ:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. הוסף את הקוד הבא בתוך הפונקציה `loop`, ממש לפני `delay`:
+1. הוסיפו את הקוד הבא בתוך הפונקציה `loop` ממש לפני `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    קוד זה קורא את רמת האור, יוצר מסמך JSON באמצעות ArduinoJson שמכיל את הרמה הזו. לאחר מכן המסמך מסודר למחרוזת ונשלח לנושא הטלמטריה של MQTT על ידי לקוח ה-MQTT.
+    הקוד הזה קורא את רמת האור ויוצר מסמך JSON באמצעות ArduinoJson שמכיל את הרמה הזאת. לאחר מכן המסמך מסודר כמחרוזת ומתפרסם בנושא ה-MQTT של הטלמטריה באמצעות לקוח MQTT.
 
-1. העלה את הקוד ל-Wio Terminal שלך, והשתמש ב-Serial Monitor כדי לראות את רמות האור שנשלחות ל-MQTT broker.
+1. העלו את הקוד אל Wio Terminal שלכם והשתמשו בצג הטורי כדי לראות את רמות האור שנשלחות אל מתווך MQTT.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@
     Sending telemetry {"light":583}
     ```
 
-> 💁 תוכל למצוא את הקוד הזה בתיקייה [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal).
+> 💁 אפשר למצוא את הקוד הזה בתיקיית [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) תיקייה.
 
-😀 הצלחת לשלוח נתוני טלמטריה מהמכשיר שלך.
+😀 שלחתם בהצלחה טלמטריה מההתקן שלכם.
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,18 @@
-# Bedien je nachtlampje via het internet - Virtuele IoT-hardware en Raspberry Pi
+# Bedien je nachtlampje via internet - virtuele IoT-hardware en Raspberry Pi
 
-In dit deel van de les leer je hoe je commando's kunt ontvangen die via een MQTT-broker naar je Raspberry Pi of virtuele IoT-apparaat worden gestuurd.
+In dit deel van de les abonneer je je op opdrachten die van een MQTT-broker naar je Raspberry Pi of virtuele IoT-apparaat worden verzonden.
 
-## Abonneren op commando's
+## Abonneren op opdrachten
 
-De volgende stap is om je te abonneren op de commando's die door de MQTT-broker worden verzonden en hierop te reageren.
+De volgende stap is je abonneren op de opdrachten die vanaf de MQTT-broker worden verzonden en erop reageren.
 
 ### Taak
 
-Abonneer je op commando's.
+Abonneer je op opdrachten.
 
 1. Open het nachtlampjesproject in VS Code.
 
-1. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de terminal de virtuele omgeving uitvoert. Als je een Raspberry Pi gebruikt, werk je niet met een virtuele omgeving.
+1. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de terminal de virtuele omgeving uitvoert. Als je een Raspberry Pi gebruikt, gebruik je geen virtuele omgeving.
 
 1. Voeg de volgende code toe na de definities van de `client_telemetry_topic`:
 
@@ -20,9 +20,9 @@ Abonneer je op commando's.
     server_command_topic = id + '/commands'
     ```
 
-    De `server_command_topic` is het MQTT-topic waarop het apparaat zich abonneert om LED-commando's te ontvangen.
+    De `server_command_topic` is het MQTT-onderwerp waarop het apparaat zich abonneert om LED-opdrachten te ontvangen.
 
-1. Voeg de volgende code toe net boven de hoofdloop, na de regel `mqtt_client.loop_start()`:
+1. Voeg de volgende code toe net boven de hoofdlus, na de `mqtt_client.loop_start()` regel:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Abonneer je op commando's.
     mqtt_client.on_message = handle_command
     ```
 
-    Deze code definieert een functie, `handle_command`, die een bericht leest als een JSON-document en zoekt naar de waarde van de eigenschap `led_on`. Als deze is ingesteld op `True`, wordt de LED ingeschakeld; anders wordt deze uitgeschakeld.
+    Deze code definieert een functie, `handle_command`, die een bericht als JSON-document leest en zoekt naar de waarde van de `led_on` eigenschap. Als deze is ingesteld op `True` wordt de LED ingeschakeld; anders wordt deze uitgeschakeld.
 
-    De MQTT-client abonneert zich op het topic waarop de server berichten zal sturen en stelt de functie `handle_command` in om te worden aangeroepen wanneer een bericht wordt ontvangen.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 De `on_message` handler wordt aangeroepen voor alle topics waarop je bent geabonneerd. Als je later code schrijft die naar meerdere topics luistert, kun je het topic waarnaar het bericht is verzonden ophalen uit het `message` object dat aan de handlerfunctie wordt doorgegeven.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Voer de code uit op dezelfde manier als je de code uit het vorige deel van de opdracht hebt uitgevoerd. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de lichtsensor en LED op de juiste pinnen zijn aangemaakt.
+1. Voer de code uit op dezelfde manier als de code uit het vorige deel van de opdracht. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de lichtsensor en LED op de juiste pinnen zijn aangemaakt.
 
-1. Pas de lichtniveaus aan die door je fysieke of virtuele apparaat worden gedetecteerd. Berichten die worden ontvangen en commando's die worden verzonden, worden in de terminal geschreven. De LED wordt ook in- en uitgeschakeld afhankelijk van het lichtniveau.
+1. Pas de lichtniveaus aan die door je fysieke of virtuele apparaat worden gedetecteerd. Berichten die worden ontvangen en opdrachten die worden verzonden, worden naar de terminal geschreven. De LED wordt ook in- en uitgeschakeld, afhankelijk van het lichtniveau.
 
-> 💁 Je kunt deze code vinden in de map [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) of de map [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> Je vindt deze code in de map [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) of in de map [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Je hebt je apparaat succesvol geprogrammeerd om te reageren op commando's van een MQTT-broker.
+😀 Je hebt je apparaat succesvol geprogrammeerd om te reageren op opdrachten van een MQTT-broker.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

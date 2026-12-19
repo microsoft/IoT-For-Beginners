@@ -1,8 +1,8 @@
 # Afbeeldingen
 
-Sommige diagrammen gebruiken pictogrammen van het [Noun Project](https://thenounproject.com). De makers en bronvermeldingen staan vermeld in [Bronvermeldingen bij afbeeldingen](../attributions.md). Er is geen aparte `icons` map in deze repository; gebruik het bestaande [Diagrams.sketch](../../../images/Diagrams.sketch) document als uitgangspunt voor consistente afbeeldingen, en vermeld bij hergebruik van een pictogram de vereiste bronvermelding.
+Sommige diagrammen gebruiken pictogrammen van [Noun Project](https://thenounproject.com). De makers en bronvermeldingen staan vermeld bij [Bronvermeldingen van afbeeldingen](../attributions.md). Er is geen aparte `icons` map in deze repository; gebruik het bestaande [Diagrams.sketch](../../../images/Diagrams.sketch) document als uitgangspunt voor consistente afbeeldingen, en behoud de vereiste bronvermeldingen wanneer je een pictogram opnieuw gebruikt.
 
-Het [Diagrams.sketch](../../../images/Diagrams.sketch) bestand is een [Sketch](https://www.sketch.com) document met alle diagrammen die in de lessen en projecten worden gebruikt. Als je betrokken bent bij een vertaling, vertaal deze dan ook door het document te kopiëren en bij te werken, of door in een GitHub-issue een lijst te geven van de woorden die vertaald moeten worden.
+Het [Diagrams.sketch](../../../images/Diagrams.sketch) bestand is een [Sketch](https://www.sketch.com) document met alle diagrammen die in de lessen en projecten worden gebruikt. Als je betrokken bent bij een vertaling, vertaal deze dan ook door het document te kopiëren en bij te werken, of door een lijst met de woorden die vertaald moeten worden aan te leveren als GitHub-issue.
 
 De overige afbeeldingen worden in de lessen en projecten gebruikt.
 

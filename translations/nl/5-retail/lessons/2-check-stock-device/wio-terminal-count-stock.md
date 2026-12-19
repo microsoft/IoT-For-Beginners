@@ -1,26 +1,26 @@
-# Tel voorraad met je IoT-apparaat - Wio Terminal
+# Voorraad tellen vanaf je IoT-apparaat - Wio Terminal
 
-Een combinatie van de voorspellingen en hun begrenzingskaders kan worden gebruikt om voorraad in een afbeelding te tellen.
+Een combinatie van de voorspellingen en hun begrenzingsvakken kan worden gebruikt om de voorraad in een afbeelding te tellen.
 
 ## Voorraad tellen
 
-![4 blikken tomatenpuree met begrenzingskaders rond elk blik](../../../../../translated_images/nl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 blikken tomatenpuree met een begrenzingsvak rond elk blik](../../../../../translated_images/nl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als deze overlap veel groter was, zouden de begrenzingskaders mogelijk hetzelfde object aangeven. Om de objecten correct te tellen, moet je kaders met een significante overlap negeren.
+In de afbeelding hierboven overlappen de begrenzingsvakken elkaar een beetje. Als deze overlap veel groter was, zouden de begrenzingsvakken mogelijk hetzelfde object aangeven. Om de objecten correct te tellen, moet je vakken met een aanzienlijke overlap negeren.
 
-### Taak - voorraad tellen met negeren van overlap
+### Taak - voorraad tellen zonder overlap
 
-1. Open je `stock-counter` project als het nog niet geopend is.
+1. Open je `stock-counter` project als dit nog niet geopend is.
 
-1. Voeg boven de functie `processPredictions` de volgende code toe:
+1. Voeg boven de `processPredictions` functie de volgende code toe:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Dit definieert het percentage overlap dat is toegestaan voordat de begrenzingskaders als hetzelfde object worden beschouwd. 0.20 definieert een overlap van 20%.
+    Hiermee wordt het toegestane overlappercentage gedefinieerd voordat de begrenzingsvakken als hetzelfde object worden beschouwd. 0.20 staat voor een overlap van 20%.
 
-1. Voeg hieronder, en boven de functie `processPredictions`, de volgende code toe om de overlap tussen twee rechthoeken te berekenen:
+1. Voeg hieronder en boven de `processPredictions` functie de volgende code toe om de overlap tussen twee rechthoeken te berekenen:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
     }
     ```
 
-    Deze code definieert een `Point` struct om punten op de afbeelding op te slaan, en een `Rect` struct om een rechthoek te definiëren met behulp van een bovenlinker en onderrechter coördinaat. Vervolgens definieert het een `area` functie die het gebied van een rechthoek berekent op basis van een bovenlinker en onderrechter coördinaat.
+    Deze code definieert een `Point` struct om punten op de afbeelding op te slaan, en een `Rect` struct om een rechthoek te definiëren met een coördinaat linksboven en een coördinaat rechtsonder. Vervolgens definieert de code een `area` functie die de oppervlakte van een rechthoek berekent aan de hand van de coördinaten linksboven en rechtsonder.
 
-    Daarna definieert het een `overlappingArea` functie die het overlappende gebied van 2 rechthoeken berekent. Als ze niet overlappen, retourneert het 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Onder de functie `overlappingArea`, declareer een functie om een begrenzingskader om te zetten naar een `Rect`:
+1. Declareer onder de `overlappingArea` functie een functie om een begrenzingsvak om te zetten naar een `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
     }
     ```
 
-    Dit neemt een voorspelling van de objectdetector, haalt het begrenzingskader op en gebruikt de waarden van het begrenzingskader om een rechthoek te definiëren. De rechterkant wordt berekend door de linkerzijde plus de breedte. De onderkant wordt berekend als de bovenkant plus de hoogte.
+    Hiermee wordt een voorspelling van de objectdetector genomen, het begrenzingsvak eruit gehaald en worden de waarden van het begrenzingsvak gebruikt om een rechthoek te definiëren. De rechterkant wordt berekend door de breedte bij de linkerkant op te tellen. De onderkant wordt berekend door de hoogte bij de bovenkant op te tellen.
 
-1. De voorspellingen moeten met elkaar worden vergeleken, en als 2 voorspellingen een overlap hebben die groter is dan de drempelwaarde, moet een van hen worden verwijderd. De overlapdrempel is een percentage, dus moet worden vermenigvuldigd met de grootte van het kleinste begrenzingskader om te controleren of de overlap groter is dan het gegeven percentage van het begrenzingskader, niet het gegeven percentage van de hele afbeelding. Begin met het verwijderen van de inhoud van de functie `processPredictions`.
+1. De voorspellingen moeten met elkaar worden vergeleken. Als twee voorspellingen meer overlap hebben dan de drempelwaarde, moet een van beide worden verwijderd. De overlappingsdrempel is een percentage en moet daarom worden vermenigvuldigd met de grootte van het kleinste begrenzingsvak. Zo controleer je of de overlap groter is dan het opgegeven percentage van het begrenzingsvak, en niet dan het opgegeven percentage van de hele afbeelding. Begin met het verwijderen van de inhoud van de `processPredictions` functie.
 
-1. Voeg het volgende toe aan de lege functie `processPredictions`:
+1. Voeg het volgende toe aan de lege `processPredictions` functie:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,13 +113,13 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
     }
     ```
 
-    Deze code declareert een vector om de voorspellingen op te slaan die niet overlappen. Vervolgens doorloopt het alle voorspellingen en maakt een `Rect` van het begrenzingskader.
+    Deze code declareert een vector om de voorspellingen zonder overlap in op te slaan. Vervolgens loopt de code door alle voorspellingen en maakt een `Rect` op basis van het begrenzingsvak.
 
-    Daarna doorloopt deze code de resterende voorspellingen, beginnend bij degene na de huidige voorspelling. Dit voorkomt dat voorspellingen meer dan één keer worden vergeleken - zodra 1 en 2 zijn vergeleken, is het niet nodig om 2 met 1 te vergelijken, alleen met 3, 4, enz.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Voor elk paar voorspellingen wordt het overlappende gebied berekend. Dit wordt vervolgens vergeleken met het gebied van het kleinste begrenzingskader - als de overlap groter is dan het drempelpercentage van het kleinste begrenzingskader, wordt de voorspelling gemarkeerd als niet geslaagd. Als de voorspelling na het vergelijken van alle overlap de controles doorstaat, wordt deze toegevoegd aan de collectie `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Dit is een zeer eenvoudige manier om overlap te verwijderen, waarbij alleen de eerste in een overlappend paar wordt verwijderd. Voor productiecode zou je hier meer logica willen toevoegen, zoals het overwegen van de overlap tussen meerdere objecten, of als één begrenzingskader volledig binnen een ander valt.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
 1. Voeg hierna de volgende code toe om details van de geslaagde voorspellingen naar de seriële monitor te sturen:
 
@@ -136,9 +136,9 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
     }
     ```
 
-    Deze code doorloopt de geslaagde voorspellingen en print hun details naar de seriële monitor.
+    Deze code loopt door de geslaagde voorspellingen en drukt hun details af op de seriële monitor.
 
-1. Voeg hieronder code toe om het aantal getelde items naar de seriële monitor te printen:
+1. Voeg hieronder code toe om het aantal getelde items af te drukken op de seriële monitor:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
     Serial.println(" stock items.");
     ```
 
-    Dit kan vervolgens naar een IoT-service worden gestuurd om te waarschuwen als de voorraadniveaus laag zijn.
+    Dit kan vervolgens naar een IoT-service worden gestuurd om een melding te geven als de voorraad laag is.
 
-1. Upload en voer je code uit. Richt de camera op objecten op een plank en druk op de C-knop. Probeer de waarde van `overlap_threshold` aan te passen om te zien dat voorspellingen worden genegeerd.
+1. Upload en voer je code uit. Richt de camera op objecten op een plank en druk op de C-knop. Probeer de `overlap_threshold` waarde aan te passen om te zien hoe voorspellingen worden genegeerd.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
     Counted 4 stock items.
     ```
 
-> 💁 Je kunt deze code vinden in de [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) map.
+> 💁 Je vindt deze code in de map [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Je voorraad-telprogramma was een succes!
+😀 Je programma om de voorraad te tellen is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

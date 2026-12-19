@@ -1,14 +1,14 @@
 # Verbind je apparaat met internet
 
-![Een overzicht van deze les in de vorm van een sketchnote](../../../../../translated_images/nl/lesson-4.7344e074ea68fa54.webp)
+![Een schetsnotitie met een overzicht van deze les](../../../../../translated_images/nl/lesson-4.7344e074ea68fa54.webp)
 
-> Sketchnote van [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
+> Schetsnotitie van [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
-Deze les werd gegeven als onderdeel van de [Hello IoT-serie](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) van de [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). De les werd gegeven in 2 video's: een les van 1 uur en een office hour van 1 uur waarin dieper werd ingegaan op onderdelen van de les en vragen werden beantwoord.
+Deze les werd gegeven als onderdeel van de [Hello IoT-serie](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) van de [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). De les werd gegeven als 2 video's: een les van 1 uur en een vragenuur van 1 uur waarin dieper werd ingegaan op delen van de les en vragen werden beantwoord.
 
-[![Les 4: Verbind je apparaat met internet](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![Les 4: verbind je apparaat met internet](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![Les 4: Verbind je apparaat met internet - vragenuur](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![Les 4: verbind je apparaat met internet - vragenuur](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
 > 🎥 Klik op de afbeeldingen hierboven om de video's te bekijken
 
@@ -18,13 +18,13 @@ Deze les werd gegeven als onderdeel van de [Hello IoT-serie](https://youtube.com
 
 ## Inleiding
 
-De **I** staat in IoT voor **Internet** - de cloudconnectiviteit en -services die veel van de functies van IoT-apparaten mogelijk maken: van metingen verzamelen van de sensoren die op het apparaat zijn aangesloten tot berichten verzenden om de actuatoren aan te sturen. IoT-apparaten maken doorgaans verbinding met één IoT-cloudservice via een standaardcommunicatieprotocol. Die service is verbonden met de rest van je IoT-toepassing, van AI-services die slimme beslissingen nemen op basis van je gegevens tot webapps voor bediening of rapportage.
+De **I** in IoT staat voor **Internet** - de cloudconnectiviteit en -services die veel functies van IoT-apparaten mogelijk maken, van het verzamelen van metingen van sensoren die op het apparaat zijn aangesloten tot het verzenden van berichten om actuatoren aan te sturen. IoT-apparaten maken doorgaans verbinding met één IoT-cloudservice via een standaardcommunicatieprotocol. Die service is verbonden met de rest van je IoT-toepassing, van AI-services om slimme beslissingen te nemen op basis van je gegevens tot webapps voor bediening of rapportage.
 
 > 🎓 Gegevens die van sensoren worden verzameld en naar de cloud worden verzonden, worden telemetrie genoemd.
 
-IoT-apparaten kunnen berichten uit de cloud ontvangen. Vaak bevatten die berichten opdrachten: instructies om een actie uit te voeren, intern (zoals opnieuw opstarten of de firmware bijwerken), of met behulp van een actuator (zoals een lamp inschakelen).
+IoT-apparaten kunnen berichten ontvangen van de cloud. De berichten bevatten vaak opdrachten: instructies om een handeling uit te voeren, intern (zoals opnieuw opstarten of firmware bijwerken)of met behulp van een actuator (zoals een lamp inschakelen).
 
-In deze les maak je kennis met enkele communicatieprotocollen die IoT-apparaten kunnen gebruiken om verbinding te maken met de cloud, en met de soorten gegevens die ze kunnen verzenden of ontvangen. Je gaat er ook praktisch mee aan de slag door internetbediening aan je nachtlampje toe te voegen en de besturingslogica voor de led te verplaatsen naar lokaal uitgevoerde 'server'-code.
+In deze les maak je kennis met enkele communicatieprotocollen waarmee IoT-apparaten verbinding kunnen maken met de cloud, en met de soorten gegevens die ze kunnen verzenden of ontvangen. Je gaat er ook zelf mee aan de slag: je voegt internetbediening toe aan je nachtlampje en verplaatst de besturingslogica voor de led naar lokaal uitgevoerde 'servercode'.
 
 In deze les behandelen we:
 
@@ -35,9 +35,9 @@ In deze les behandelen we:
 
 ## Communicatieprotocollen
 
-Er zijn verschillende populaire communicatieprotocollen die IoT-apparaten gebruiken om met internet te communiceren. De populairste zijn gebaseerd op publish/subscribe-berichten via een broker. De IoT-apparaten maken verbinding met de broker, publiceren telemetrie en abonneren zich op opdrachten. Ook de cloudservices maken verbinding met de broker: ze abonneren zich op alle telemetrieberichten en publiceren opdrachten voor specifieke apparaten of groepen apparaten.
+Er zijn een aantal populaire communicatieprotocollen die IoT-apparaten gebruiken om met internet te communiceren. De populairste zijn gebaseerd op/publish/subscribe-berichtenuitwisseling via een soort broker. De IoT-apparaten maken verbinding met de broker, publiceren telemetrie en abonneren zich op opdrachten. Ook de cloudservices maken verbinding met de broker en abonneren zich op alle telemetrieberichten. Daarnaast publiceren ze opdrachten voor specifieke apparaten of groepen apparaten.
 
-![IoT-apparaten maken verbinding met een broker, publiceren telemetrie en abonneren zich op opdrachten. Cloudservices maken verbinding met de broker, abonneren zich op alle telemetrie en verzenden opdrachten naar specifieke apparaten.](../../../../../translated_images/nl/pub-sub.7c7ed43fe9fd15d4.webp)
+![IoT-apparaten maken verbinding met een broker, publiceren telemetrie en abonneren zich op opdrachten. Cloudservices maken verbinding met de broker, abonneren zich op alle telemetrie en sturen opdrachten naar specifieke apparaten.](../../../../../translated_images/nl/pub-sub.7c7ed43fe9fd15d4.webp)
 
 MQTT is het populairste communicatieprotocol voor IoT-apparaten en wordt in deze les behandeld. Andere protocollen zijn onder meer AMQP en HTTP/HTTPS.
 
@@ -45,72 +45,72 @@ MQTT is het populairste communicatieprotocol voor IoT-apparaten en wordt in deze
 
 [MQTT](http://mqtt.org) is een lichtgewicht, open standaard voor berichtenuitwisseling waarmee berichten tussen apparaten kunnen worden verzonden. Het protocol werd in 1999 ontworpen om oliepijpleidingen te bewaken en werd 15 jaar later door IBM als open standaard uitgebracht.
 
-MQTT heeft één broker en meerdere clients. Alle clients maken verbinding met de broker, die berichten doorstuurt naar de betreffende clients. Berichten worden via benoemde onderwerpen gerouteerd, in plaats van rechtstreeks naar een afzonderlijke client te worden verzonden. Een client kan publiceren naar een onderwerp; alle clients die zich op dat onderwerp abonneren, ontvangen het bericht.
+MQTT bestaat uit één broker en meerdere clients. Alle clients maken verbinding met de broker, die berichten naar de relevante clients doorstuurt. Berichten worden gerouteerd via benoemde onderwerpen, in plaats van rechtstreeks naar een individuele client te worden verzonden. Een client kan berichten publiceren naar een onderwerp, waarna alle clients die zich op dat onderwerp hebben geabonneerd het bericht ontvangen.
 
 ![Een IoT-apparaat dat telemetrie publiceert op het /telemetrieonderwerp, en de cloudservice die zich op dat onderwerp abonneert](../../../../../translated_images/nl/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Doe wat onderzoek. Hoe zorg je ervoor dat je MQTT-broker alle berichten aankan als je veel IoT-apparaten hebt?
+✅ Doe wat onderzoek. Hoe kun je ervoor zorgen dat je MQTT-broker alle berichten aankan als je veel IoT-apparaten hebt?
 
 ### Verbind je IoT-apparaat met MQTT
 
-De eerste stap om je nachtlampje via internet te bedienen, is het verbinden met een MQTT-broker.
+De eerste stap om internetbediening aan je nachtlampje toe te voegen, is het verbinden met een MQTT-broker.
 
-#### Taak
+#### Opdracht
 
 Verbind je apparaat met een MQTT-broker.
 
-In dit deel van de les verbind je je IoT-nachtlampje met internet, zodat het op afstand kan worden bediend. Later in deze les verzendt je IoT-apparaat via MQTT een telemetriebericht met het lichtniveau naar een openbare MQTT-broker. Servercode die je zelf schrijft, ontvangt dit bericht. Deze code controleert het lichtniveau en stuurt een opdrachtbericht terug naar het apparaat met de instructie om de led in of uit te schakelen.
+In dit deel van de les verbind je je IoT-nachtlampje met internet, zodat je het op afstand kunt bedienen. Later in deze les stuurt je IoT-apparaat via MQTT een telemetriebericht met het lichtniveau naar een openbare MQTT-broker. Dit bericht wordt opgehaald door servercode die je zelf schrijft. Deze code controleert het lichtniveau en stuurt een opdrachtbericht terug naar het apparaat om de led in of uit te schakelen.
 
-Een toepassing in de praktijk zou kunnen zijn om gegevens van meerdere lichtsensoren te verzamelen voordat wordt besloten om lampen in te schakelen op een locatie met veel lampen, zoals een stadion. Zo voorkom je dat de lampen worden ingeschakeld als slechts één sensor door een wolk of vogel wordt afgedekt, terwijl de andere sensoren voldoende licht waarnemen.
+Een toepassing hiervan in de echte wereld kan zijn dat gegevens van meerdere lichtsensoren worden verzameld voordat wordt besloten de lampen in te schakelen op een plek met veel lampen, zoals een stadion. Zo voorkom je dat de lampen worden ingeschakeld als slechts één sensor door een wolk of een vogel wordt afgeschermd, terwijl de andere sensoren voldoende licht detecteren.
 
 ✅ In welke andere situaties moeten gegevens van meerdere sensoren worden beoordeeld voordat opdrachten worden verzonden?
 
-In plaats van voor deze opdracht zelf een MQTT-broker in te stellen, kun je een openbare testserver gebruiken die [Eclipse Mosquitto](https://www.mosquitto.org)uitvoert, een open-source MQTT-broker. Deze testbroker is openbaar beschikbaar op [test.mosquitto.org](https://test.mosquitto.org), en je hoeft geen account aan te maken. Daardoor is het een uitstekende tool om MQTT-clients en -servers te testen.
+In plaats van als onderdeel van deze opdracht zelf een MQTT-broker in te stellen, kun je een openbare testserver gebruiken waarop [Eclipse Mosquitto](https://www.mosquitto.org)draait, een open-source MQTT-broker. Deze testbroker is openbaar beschikbaar op [test.mosquitto.org](https://test.mosquitto.org)en er is geen account nodig. Daardoor is het een uitstekend hulpmiddel om MQTT-clients en -servers te testen.
 
-> 💁 Deze testbroker is openbaar en niet beveiligd. Iedereen kan meeluisteren naar wat je publiceert, dus gebruik de broker niet voor gegevens die privé moeten blijven
+> 💁 Deze testbroker is openbaar en niet beveiligd. Iedereen kan meeluisteren met wat je publiceert, dus gebruik hem niet voor gegevens die privé moeten blijven
 
-![Een stroomschema van de opdracht waarop te zien is hoe lichtniveaus worden gemeten en gecontroleerd en hoe de led wordt aangestuurd](../../../../../translated_images/nl/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![Een stroomschema van de opdracht: lichtniveaus worden uitgelezen en gecontroleerd en de led wordt aangestuurd](../../../../../translated_images/nl/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
 Volg de relevante stap hieronder om je apparaat met de MQTT-broker te verbinden:
 
 * [Arduino - Wio Terminal](wio-terminal-mqtt.md)
-* [Eenboardcomputer - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-mqtt.md)
+* [Computer met één printplaat - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-mqtt.md)
 
-### MQTT verder uitgediept
+### MQTT nader bekeken
 
-Onderwerpen kunnen hiërarchisch zijn en clients kunnen zich met jokertekens op verschillende niveaus van de hiërarchie abonneren. Je kunt bijvoorbeeld temperatuurtelemetrieberichten verzenden naar het `/telemetry/temperature` -onderwerp en vochtigheidsberichten naar het `/telemetry/humidity` -onderwerp. Vervolgens kun je je cloudapp abonneren op het `/telemetry/*` -onderwerp om zowel de temperatuur- als de vochtigheidstelemetrieberichten te ontvangen.
+Onderwerpen kunnen een hiërarchie hebben en clients kunnen zich met jokertekens abonneren op verschillende niveaus van de hiërarchie. Je kunt bijvoorbeeld telemetrieberichten over temperatuur naar het `/telemetry/temperature` onderwerp sturen en berichten over luchtvochtigheid naar het `/telemetry/humidity` onderwerp. Vervolgens kun je je cloudapp abonneren op het `/telemetry/*` onderwerp om zowel de telemetrieberichten over temperatuur als die over luchtvochtigheid te ontvangen.
 
-Berichten kunnen worden verzonden met een kwaliteitsniveau (QoS), dat bepaalt in welke mate gegarandeerd is dat het bericht wordt ontvangen.
+Berichten kunnen worden verzonden met een kwaliteitsniveau (QoS), dat bepaalt welke garantie er is dat het bericht wordt ontvangen.
 
-* Hoogstens één keer - het bericht wordt slechts één keer verzonden en de client en broker ondernemen geen verdere stappen om de aflevering te bevestigen (fire-and-forget).
-* Ten minste één keer - de afzender verzendt het bericht meerdere keren opnieuw totdat de ontvangst is bevestigd (bevestigde aflevering).
-* Precies één keer - de afzender en ontvanger voeren een tweestaps-handshake uit om ervoor te zorgen dat het bericht maar één keer wordt ontvangen (gegarandeerde aflevering).
+* Maximaal één keer - het bericht wordt slechts één keer verzonden en de client en broker ondernemen geen verdere stappen om de bezorging te bevestigen (versturen zonder bevestiging).
+* Minimaal één keer - de afzender verzendt het bericht meerdere keren opnieuw totdat er een bevestiging is ontvangen (bezorging met bevestiging).
+* Precies één keer - de afzender en ontvanger voeren een tweestaps-handshake uit om te garanderen dat er slechts één kopie van het bericht wordt ontvangen (gegarandeerde bezorging).
 
-✅ In welke situaties is een bericht met gegarandeerde aflevering nodig in plaats van een fire-and-forget-bericht?
+✅ In welke situaties is een bericht met gegarandeerde bezorging nodig in plaats van een bericht zonder bevestiging?
 
-Hoewel de naam Message Queueing (de letters in MQTT), ondersteunt het protocol eigenlijk geen berichtenwachtrijen. Dit betekent dat een client die de verbinding verbreekt en daarna opnieuw verbinding maakt, geen berichten ontvangt die tijdens de onderbreking zijn verzonden, behalve berichten die de client al was gaan verwerken met het QoS-proces. Berichten kunnen de vlag retained krijgen. Als deze vlag is ingesteld, slaat de MQTT-broker het laatste bericht op dat met deze vlag naar een onderwerp is verzonden, en stuurt het naar clients die zich later op dat onderwerp abonneren. Zo ontvangen clients altijd het nieuwste bericht.
+Hoewel de naam Message Queueing (de initialen in MQTT)bevat, ondersteunt het protocol geen berichtwachtrijen. Dat betekent dat een client die de verbinding verbreekt en daarna opnieuw verbinding maakt, geen berichten ontvangt die tijdens de onderbreking zijn verzonden, behalve berichten waarvan de verwerking al was gestart met behulp van het QoS-proces. Berichten kunnen de vlag voor bewaren meekrijgen. Als deze vlag is ingesteld, slaat de MQTT-broker het laatst verzonden bericht voor een onderwerp met deze vlag op en stuurt het naar clients die zich later op het onderwerp abonneren. Zo ontvangen clients altijd het nieuwste bericht.
 
-MQTT ondersteunt ook een keepalive-functie die controleert of de verbinding nog actief is tijdens lange perioden tussen berichten.
+MQTT ondersteunt ook een keepalive-functie die controleert of de verbinding nog actief is tijdens lange perioden zonder berichten.
 
-> 🦟 [Mosquitto van de Eclipse Foundation](https://mosquitto.org) biedt een gratis MQTT-broker die je zelf kunt uitvoeren om met MQTT te experimenteren, evenals een openbare MQTT-broker om je code te testen, gehost op [test.mosquitto.org](https://test.mosquitto.org).
+> 🦟 [Mosquitto van de Eclipse Foundation](https://mosquitto.org) biedt een gratis MQTT-broker die je zelf kunt uitvoeren om met MQTT te experimenteren, en daarnaast een openbare MQTT-broker om je code te testen, gehost op [test.mosquitto.org](https://test.mosquitto.org).
 
 MQTT-verbindingen kunnen openbaar en open zijn, of versleuteld en beveiligd met gebruikersnamen en wachtwoorden of certificaten.
 
-> 💁 MQTT communiceert via TCP/IP, hetzelfde onderliggende netwerkprotocol als HTTP, maar via een andere poort. Je kunt MQTT ook via websockets gebruiken om te communiceren met webapps die in een browser worden uitgevoerd, of in situaties waarin firewalls of andere netwerkregels standaard MQTT-verbindingen blokkeren.
+> 💁 MQTT communiceert via TCP/IP, hetzelfde onderliggende netwerkprotocol als HTTP, maar via een andere poort. Je kunt MQTT ook via websockets gebruiken om te communiceren met webapps die in een browser draaien, of in situaties waarin firewalls of andere netwerkregels standaard-MQTT-verbindingen blokkeren.
 
 ## Telemetrie
 
-Het woord telemetrie is afgeleid van Griekse woorden die op afstand meten betekenen. Telemetrie is het verzamelen van gegevens van sensoren en het verzenden daarvan naar de cloud.
+Het woord telemetrie is afgeleid van Griekse woordstammen die op afstand meten betekenen. Telemetrie is het verzamelen van gegevens van sensoren en het verzenden ervan naar de cloud.
 
-> 💁 Een van de eerste telemetrieapparaten werd in 1874 in Frankrijk uitgevonden. Het stuurde realtime weergegevens en sneeuwhoogtes van de Mont Blanc naar Parijs. Het gebruikte fysieke draden, omdat draadloze technologieën toen nog niet beschikbaar waren.
+> 💁 Een van de eerste telemetrieapparaten werd in 1874 in Frankrijk uitgevonden. Het verzond actuele gegevens over het weer en de sneeuwhoogte vanaf de Mont Blanc naar Parijs. Het gebruikte fysieke draden, omdat draadloze technologieën toen nog niet beschikbaar waren.
 
 Laten we terugkijken naar het voorbeeld van de slimme thermostaat uit les 1.
 
-![Een met internet verbonden thermostaat die meerdere kamersensoren gebruikt](../../../../../translated_images/nl/telemetry.21e5d8b97649d2eb.webp)
+![Een met internet verbonden thermostaat met meerdere kamersensoren](../../../../../translated_images/nl/telemetry.21e5d8b97649d2eb.webp)
 
-De thermostaat heeft temperatuursensoren om telemetrie te verzamelen. Waarschijnlijk heeft hij één ingebouwde temperatuursensor en kan hij via een draadloos protocol, zoals [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
+De thermostaat heeft temperatuursensoren om telemetrie te verzamelen. Waarschijnlijk is er één temperatuursensor ingebouwd en kan de thermostaat verbinding maken met meerdere externe temperatuursensoren via een draadloos protocol zoals [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-Een voorbeeld van de telemetriegegevens die hij zou verzenden:
+Een voorbeeld van de telemetriegegevens die de thermostaat zou verzenden:
 
 | Naam | Waarde | Beschrijving |
 | ---- | ----- | ----------- |
@@ -122,54 +122,54 @@ De cloudservice kan deze telemetriegegevens vervolgens gebruiken om te bepalen w
 
 ### Telemetrie verzenden vanaf je IoT-apparaat
 
-De volgende stap om je nachtlampje via internet te bedienen, is het verzenden van de telemetrie met het lichtniveau naar de MQTT-broker op een telemetrieonderwerp.
+De volgende stap bij het toevoegen van internetbediening aan je nachtlampje is het verzenden van de telemetrie over het lichtniveau naar de MQTT-broker, via een telemetrieonderwerp.
 
-#### Taak - telemetrie verzenden vanaf je IoT-apparaat
+#### Opdracht - telemetrie verzenden vanaf je IoT-apparaat
 
-Verzend telemetrie met het lichtniveau naar de MQTT-broker.
+Verzend telemetrie over het lichtniveau naar de MQTT-broker.
 
-Gegevens worden als JSON verzonden - een afkorting van JavaScript Object Notation, een standaard voor het coderen van gegevens in tekst met sleutel/-waardeparen.
+Gegevens worden verzonden als JSON - een afkorting van JavaScript Object Notation, een standaard voor het coderen van gegevens in tekst met sleutel/-waardeparen.
 
-✅ Als je nog niet eerder met JSON hebt gewerkt, kun je er meer over lezen in de documentatie van [JSON.org](https://www.json.org/).
+✅ Als je nog niet eerder met JSON hebt gewerkt, kun je er meer over lezen in de [documentatie van JSON.org](https://www.json.org/).
 
 Volg de relevante stap hieronder om telemetrie vanaf je apparaat naar de MQTT-broker te verzenden:
 
 * [Arduino - Wio Terminal](wio-terminal-telemetry.md)
-* [Eenboardcomputer - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-telemetry.md)
+* [Computer met één printplaat - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-telemetry.md)
 
 ### Telemetrie ontvangen van de MQTT-broker
 
-Telemetrie verzenden heeft weinig zin als er aan de andere kant niemand is om deze te ontvangen. Er moet iets luisteren naar de telemetrie met het lichtniveau om de gegevens te verwerken. Deze 'server'-code is het soort code dat je als onderdeel van een grotere IoT-toepassing op een cloudservice zou implementeren, maar hier voer je de code lokaal uit op je computer (of op je Pi als je daar rechtstreeks codeert). De servercode bestaat uit een Python-app die via MQTT luistert naar telemetrieberichten met lichtniveaus. Later in deze les laat je de app reageren met een opdrachtbericht met de instructie om de led in of uit te schakelen.
+Telemetrie verzenden heeft geen zin als er aan de andere kant niemand is die ernaar luistert. Er moet iets naar de telemetrie over het lichtniveau luisteren om de gegevens te verwerken. Dit is het soort servercode dat je als onderdeel van een grotere IoT-toepassing op een cloudservice zou implementeren. In deze les voer je de code echter lokaal op je computer uit (of op je Pi als je daar rechtstreeks codeert). De servercode bestaat uit een Python-app die via MQTT luistert naar telemetrieberichten met lichtniveaus. Later in deze les laat je de app reageren met een opdrachtbericht dat aangeeft of de led moet worden in- of uitgeschakeld.
 
 ✅ Doe wat onderzoek: wat gebeurt er met MQTT-berichten als er geen luisteraar is?
 
 #### Python en VS Code installeren
 
-Als Python en VS Code niet lokaal zijn geïnstalleerd, moet je ze allebei installeren om de servercode te schrijven. Als je een virtueel IoT-apparaat gebruikt of op je Raspberry Pi werkt, kun je deze stap overslaan, omdat alles daar al geïnstalleerd en geconfigureerd hoort te zijn.
+Als Python en VS Code nog niet lokaal zijn geïnstalleerd, moet je beide installeren om de server te programmeren. Als je een virtueel IoT-apparaat gebruikt of op je Raspberry Pi werkt, kun je deze stap overslaan. De benodigde software zou daar al geïnstalleerd en geconfigureerd moeten zijn.
 
-##### Taak - Python en VS Code installeren
+##### Opdracht - Python en VS Code installeren
 
 Installeer Python en VS Code.
 
-1. Installeer Python. Raadpleeg de [downloadpagina van Python](https://www.python.org/downloads/) voor instructies om de nieuwste versie van Python te installeren.
+1. Installeer Python. Raadpleeg de [downloadpagina van Python](https://www.python.org/downloads/) voor instructies voor het installeren van de nieuwste versie van Python.
 
-1. Installeer Visual Studio Code (VS Code). Dit is de editor die je gebruikt om de code voor je virtuele apparaat in Python te schrijven. Raadpleeg de [documentatie van VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) voor instructies om VS Code te installeren.
+1. Installeer Visual Studio Code (VS Code). Dit is de editor die je gebruikt om de code voor je virtuele apparaat in Python te schrijven. Raadpleeg de [VS Code-documentatie](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) voor instructies voor het installeren van VS Code.
 
-    > 💁 Je mag voor deze lessen elke Python-IDE of -editor gebruiken die je wilt, maar de instructies zijn gebaseerd op het gebruik van VS Code.
+    > 💁 Je mag voor deze lessen elke Python-IDE of -editor gebruiken als je een voorkeur hebt, maar de instructies in de lessen zijn gebaseerd op het gebruik van VS Code.
 
-1. Installeer de VS Code-extensie Pylance. Deze extensie biedt ondersteuning voor de programmeertaal Python in VS Code. Raadpleeg de [documentatie van de Pylance-extensie](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) voor instructies om deze extensie in VS Code te installeren.
+1. Installeer de VS Code-extensie Pylance. Deze extensie biedt ondersteuning voor de Python-taal in VS Code. Raadpleeg de [documentatie over de Pylance-extensie](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) voor instructies voor het installeren van deze extensie in VS Code.
 
 #### Een virtuele Python-omgeving configureren
 
-Een van de krachtige functies van Python is de mogelijkheid om [pip-pakketten](https://pypi.org) te installeren - dit zijn codepakketten die door anderen zijn geschreven en op internet zijn gepubliceerd. Je kunt met één opdracht een pip-pakket op je computer installeren en het vervolgens in je code gebruiken. Je gaat pip gebruiken om een pakket te installeren voor communicatie via MQTT.
+Een van de krachtige functies van Python is de mogelijkheid om [pip-pakketten](https://pypi.org) te installeren. Dit zijn codepakketten die door anderen zijn geschreven en op internet zijn gepubliceerd. Je kunt met één opdracht een pip-pakket op je computer installeren en het vervolgens in je code gebruiken. Je gebruikt pip om een pakket te installeren waarmee je via MQTT kunt communiceren.
 
-Standaard is een pakket na installatie overal op je computer beschikbaar. Dit kan problemen met pakketversies veroorzaken, bijvoorbeeld wanneer een toepassing afhankelijk is van een versie van een pakket die niet meer werkt nadat je voor een andere toepassing een nieuwe versie hebt geïnstalleerd. Om dit probleem te omzeilen, kun je een [virtuele Python-omgeving](https://docs.python.org/3/library/venv.html)gebruiken: in feite een kopie van Python in een aparte map. Wanneer je pip-pakketten installeert, worden ze alleen in die map geïnstalleerd.
+Standaard is een pakket na installatie overal op je computer beschikbaar. Dit kan tot problemen met pakketversies leiden, bijvoorbeeld wanneer een toepassing afhankelijk is van een bepaalde versie van een pakket die niet meer werkt nadat je voor een andere toepassing een nieuwe versie hebt geïnstalleerd. Om dit probleem te omzeilen, kun je een [virtuele Python-omgeving](https://docs.python.org/3/library/venv.html)gebruiken: in feite een kopie van Python in een aparte map. Wanneer je pip-pakketten installeert, worden ze alleen in die map geïnstalleerd.
 
 ##### Taak - een virtuele Python-omgeving configureren
 
-Configureer een virtuele Python-omgeving en installeer de MQTT-pip-pakketten.
+Configureer een virtuele Python-omgeving en installeer de MQTT-pakketten met pip.
 
-1. Voer vanuit je terminal of opdrachtprompt op een locatie naar keuze het volgende uit om een nieuwe map te maken en ernaartoe te navigeren:
+1. Voer in je terminal of opdrachtprompt op een locatie naar keuze het volgende uit om een nieuwe map te maken en ernaartoe te gaan:
 
     ```sh
     mkdir nightlight-server
@@ -182,11 +182,11 @@ Configureer een virtuele Python-omgeving en installeer de MQTT-pip-pakketten.
     python3 -m venv .venv
     ```
 
-    > 💁 Je moet expliciet `python3` aanroepen om de virtuele omgeving aan te maken, voor het geval je naast Python 3 ook Python 2 hebt geïnstalleerd (de nieuwste versie). Als je Python 2 hebt geïnstalleerd, wordt met `python` Python 2 gebruikt in plaats van Python 3
+    > 💁 Je moet expliciet `python3` aanroepen om de virtuele omgeving aan te maken, voor het geval je naast Python 3 ook Python 2 hebt geïnstalleerd (de nieuwste versie). Als je Python 2 hebt geïnstalleerd, dan wordt met `python` Python 2 gebruikt in plaats van Python 3
 
 1. Activeer de virtuele omgeving:
 
-    * Op Windows:
+    * In Windows:
         * Voer het volgende uit als je de opdrachtprompt gebruikt, of de opdrachtprompt via Windows Terminal:
 
             ```cmd
@@ -199,15 +199,15 @@ Configureer een virtuele Python-omgeving en installeer de MQTT-pip-pakketten.
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * Voer het volgende uit op macOS of Linux:
+    * Voer op macOS of Linux het volgende uit:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Voer deze opdrachten uit vanuit dezelfde locatie als waar je de opdracht hebt uitgevoerd om de virtuele omgeving aan te maken. Je hoeft nooit naar de `.venv` map te navigeren. Voer de activeringsopdracht en alle opdrachten om pakketten te installeren of code uit te voeren altijd uit vanuit de map waarin je de virtuele omgeving hebt aangemaakt.
+    > 💁 Voer deze opdrachten uit vanaf dezelfde locatie als waar je de opdracht om de virtuele omgeving aan te maken hebt uitgevoerd. Je hoeft nooit naar de `.venv` map te gaan; voer de activeringsopdracht en alle opdrachten om pakketten te installeren of code uit te voeren altijd uit vanuit de map waarin je de virtuele omgeving hebt aangemaakt.
 
-1. Zodra de virtuele omgeving is geactiveerd, voert de standaardopdracht `python` de versie van Python uit waarmee de virtuele omgeving is gemaakt. Voer het volgende uit om de versie op te vragen:
+1. Zodra de virtuele omgeving is geactiveerd, voert de standaardopdracht `python` de versie van Python uit die is gebruikt om de virtuele omgeving aan te maken. Voer het volgende uit om de versie op te vragen:
 
     ```sh
     python --version
@@ -220,9 +220,9 @@ Configureer een virtuele Python-omgeving en installeer de MQTT-pip-pakketten.
     Python 3.9.1
     ```
 
-    > 💁 Gebruik een Python-versie die momenteel wordt ondersteund. Paho-MQTT 2 vereist Python 3.7 of nieuwer. Als je Python-versie te oud is, installeer dan een ondersteunde versie en maak deze virtuele omgeving opnieuw aan.
+    > 💁 Gebruik een Python-versie die momenteel wordt ondersteund. Paho-MQTT 2 vereist Python 3.7 of hoger. Als je Python-versie te oud is, installeer dan een ondersteunde versie en maak deze virtuele omgeving opnieuw aan.
 
-1. Voer de volgende opdrachten uit om het pip-pakket voor [Paho-MQTT](https://pypi.org/project/paho-mqtt/), een populaire MQTT-bibliotheek, te installeren.
+1. Voer de volgende opdrachten uit om het pip-pakket te installeren voor [Paho-MQTT](https://pypi.org/project/paho-mqtt/), een populaire MQTT-bibliotheek.
 
     ```sh
     pip install "paho-mqtt>=2.1,<3"
@@ -238,9 +238,9 @@ De servercode kan nu in Python worden geschreven.
 
 Schrijf de servercode.
 
-1. Voer vanuit je terminal of opdrachtprompt, in de virtuele omgeving, het volgende uit om een Python-bestand met de naam `app.py`:
+1. Voer in je terminal of opdrachtprompt, binnen de virtuele omgeving, het volgende uit om een Python-bestand te maken met de naam `app.py`:
 
-    * Voer het volgende uit vanuit Windows:
+    * Voer het volgende uit in Windows:
 
         ```cmd
         type nul > app.py
@@ -262,18 +262,18 @@ Schrijf de servercode.
 
     ![VS Code met de geselecteerde virtuele omgeving](../../../../../translated_images/nl/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Als de terminal van VS Code al actief is wanneer VS Code wordt gestart, is de virtuele omgeving daarin niet geactiveerd. De eenvoudigste oplossing is de terminal te beëindigen met de knop **Actieve terminalinstantie beëindigen** :
+1. Als de VS Code-terminal al actief is wanneer VS Code wordt gestart, is de virtuele omgeving daarin niet geactiveerd. Je kunt de terminal het eenvoudigst afsluiten met de knop **Actieve terminalinstantie beëindigen** knop:
 
     ![De knop Actieve terminalinstantie beëindigen in VS Code](../../../../../translated_images/nl/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. Open een nieuwe VS Code-terminal door *Terminal -> Nieuwe terminal te selecteren of op `` CTRL+` ``te drukken. De nieuwe terminal laadt de virtuele omgeving; de aanroep om deze te activeren wordt in de terminal weergegeven. De naam van de virtuele omgeving (`.venv`) wordt ook weergegeven in de opdrachtprompt:
+1. Start een nieuwe VS Code-terminal door *Terminal -> Nieuwe terminal te selecteren of op `` CTRL+` ``te drukken. De nieuwe terminal laadt de virtuele omgeving en in de terminal wordt de activeringsopdracht weergegeven. De naam van de virtuele omgeving (`.venv`) wordt ook weergegeven in de opdrachtprompt:
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Open het bestand `app.py` in de VS Code Verkenner en voeg de volgende code toe:
+1. Open het `app.py` bestand vanuit de VS Code-verkenner en voeg de volgende code toe:
 
     ```python
     import json
@@ -320,7 +320,7 @@ Schrijf de servercode.
 
     De app begint te luisteren naar berichten van het IoT-apparaat.
 
-1. Zorg ervoor dat je apparaat actief is en telemetrieberichten verzendt. Pas de lichtniveaus aan die door je fysieke of virtuele apparaat worden gedetecteerd. Berichten die worden ontvangen, worden in de terminal afgedrukt.
+1. Zorg ervoor dat je apparaat actief is en telemetrieberichten verzendt. Pas de lichtniveaus aan die door je fysieke of virtuele apparaat worden gedetecteerd. Binnenkomende berichten worden in de terminal weergegeven.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -334,39 +334,39 @@ Schrijf de servercode.
 
 ### Hoe vaak moet telemetrie worden verzonden?
 
-Een belangrijke overweging bij telemetrie is hoe vaak je gegevens moet meten en verzenden. Het antwoord is: dat hangt ervan af. Als je vaak meet, kun je sneller reageren op veranderingen in de metingen, maar verbruik je meer stroom en bandbreedte, genereer je meer gegevens en zijn er meer cloudresources nodig om die te verwerken. Je moet vaak genoeg meten, maar niet te vaak.
+Bij telemetrie is het belangrijk om na te denken over hoe vaak je de gegevens moet meten en verzenden. Het antwoord is: dat hangt ervan af. Als je vaak meet, kun je sneller reageren op veranderingen in de metingen, maar verbruik je meer stroom en bandbreedte, genereer je meer gegevens en heb je meer cloudresources nodig om die te verwerken. Je moet vaak genoeg meten, maar niet té vaak.
 
-Bij een thermostaat is meten om de paar minuten waarschijnlijk meer dan genoeg, omdat temperaturen niet zo vaak veranderen. Als je maar één keer per dag meet, kun je je huis midden op een zonnige dag verwarmen voor de nachttemperatuur. Meet je daarentegen elke seconde, dan krijg je duizenden onnodig dubbele temperatuurmetingen die de internetsnelheid en bandbreedte van gebruikers opslokken (een probleem voor mensen met abonnementen met beperkte bandbreedte), meer stroom verbruiken, wat een probleem kan zijn voor apparaten op batterijen zoals sensoren op afstand, en de kosten verhogen voor de cloudresources die de provider gebruikt om de gegevens te verwerken en op te slaan.
+Bij een thermostaat is meten om de paar minuten waarschijnlijk meer dan voldoende, omdat de temperatuur niet zo vaak verandert. Als je maar één keer per dag meet, kan het gebeuren dat je je huis midden op een zonnige dag verwarmt op basis van de nachttemperatuur. Meet je daarentegen elke seconde, dan krijg je duizenden onnodige dubbele temperatuurmetingen die de internetsnelheid en bandbreedte van gebruikers opsouperen (wat een probleem is voor mensen met een beperkt databundel), meer stroom verbruiken, wat een probleem kan zijn voor apparaten op batterijen, zoals sensoren op afstand, en de kosten verhogen voor de cloudresources van de provider die de gegevens verwerken en opslaan.
 
-Als je gegevens van machines in een fabriek bewaakt en een defect catastrofale schade en miljoenen dollars aan gederfde inkomsten kan veroorzaken, kan het nodig zijn meerdere keren per seconde te meten. Het is beter om bandbreedte te verspillen dan telemetrie te missen die aangeeft dat een machine moet worden stilgezet en gerepareerd voordat deze kapotgaat.
+Als je gegevens van machines in een fabriek bewaakt en een defect kan leiden tot catastrofale schade en miljoenen dollars aan omzetverlies, kan het nodig zijn meerdere keren per seconde te meten. Het is beter om bandbreedte te verspillen dan telemetrie te missen die aangeeft dat een machine moet worden stilgezet en gerepareerd voordat die kapotgaat.
 
-> 💁 In deze situatie kun je overwegen een edge-apparaat te gebruiken om de telemetrie eerst te verwerken en zo de afhankelijkheid van internet te verminderen.
+> 💁 In deze situatie kun je overwegen een edge-apparaat te gebruiken om de telemetrie eerst te verwerken, zodat je minder afhankelijk bent van internet.
 
-### Verlies van connectiviteit
+### Verlies van verbinding
 
-Internetverbindingen kunnen onbetrouwbaar zijn en storingen komen vaak voor. Wat moet een IoT-apparaat in zulke omstandigheden doen: de gegevens verliezen of ze opslaan totdat de verbinding is hersteld? Ook hier hangt het antwoord ervan af.
+Internetverbindingen kunnen onbetrouwbaar zijn en storingen komen vaak voor. Wat moet een IoT-apparaat in zulke omstandigheden doen: de gegevens kwijtraken of ze opslaan totdat de verbinding is hersteld? Ook hier hangt het antwoord ervan af.
 
-Bij een thermostaat kunnen de gegevens waarschijnlijk worden weggegooid zodra er een nieuwe temperatuurmeting is gedaan. Het verwarmingssysteem heeft er niets aan dat de temperatuur 20 minuten geleden 20,5 °C was als die nu 19 °C is; de huidige temperatuur bepaalt of de verwarming aan of uit moet.
+Bij een thermostaat kunnen de gegevens waarschijnlijk worden weggegooid zodra er een nieuwe temperatuurmeting is gedaan. Het verwarmingssysteem heeft er niets aan dat het 20 minuten geleden 20,5 °C was als de temperatuur nu 19 °C is; de huidige temperatuur bepaalt of de verwarming aan of uit moet.
 
-Bij machines wil je de gegevens misschien bewaren, vooral als ze worden gebruikt om trends te herkennen. Er zijn machinelearningmodellen die afwijkingen in gegevensstromen kunnen detecteren door gegevens uit een bepaalde periode te bekijken (zoals het afgelopen uur) en afwijkende gegevens te herkennen. Dit wordt vaak gebruikt voor voorspellend onderhoud, waarbij wordt gezocht naar aanwijzingen dat er binnenkort iets kapot kan gaan, zodat je het kunt repareren of vervangen voordat dat gebeurt. Mogelijk wil je elk stukje telemetrie van een machine verzenden, zodat het op afwijkingen kan worden geanalyseerd. Zodra het IoT-apparaat weer verbinding kan maken, verzendt het dan alle telemetrie die tijdens de internetstoring is gegenereerd.
+Bij machines wil je de gegevens misschien bewaren, vooral als je ze gebruikt om trends te vinden. Er zijn machinelearningmodellen die afwijkingen in gegevensstromen kunnen detecteren door gegevens over een bepaalde periode te bekijken (zoals het afgelopen uur) en afwijkende gegevens te herkennen. Dit wordt vaak gebruikt voor voorspellend onderhoud: je zoekt naar aanwijzingen dat er binnenkort iets kapot kan gaan, zodat je het kunt repareren of vervangen voordat dat gebeurt. Misschien wil je alle telemetrie van een machine verzenden, zodat die op afwijkingen kan worden geanalyseerd. Zodra het IoT-apparaat weer verbinding kan maken, verzendt het dan alle telemetrie die tijdens de internetstoring is gegenereerd.
 
-Ontwerpers van IoT-apparaten moeten ook nagaan of het apparaat bruikbaar blijft tijdens een internetstoring of signaalverlies door de locatie. Een slimme thermostaat moet beperkte beslissingen kunnen nemen om de verwarming te regelen als hij door een storing geen telemetrie naar de cloud kan verzenden.
+Ontwerpers van IoT-apparaten moeten ook overwegen of het apparaat kan worden gebruikt tijdens een internetstoring of signaalverlies door de locatie. Een slimme thermostaat moet in beperkte mate de verwarming kunnen regelen als het door een storing geen telemetrie naar de cloud kan verzenden.
 
-[![Deze Ferrari is onbruikbaar geworden omdat iemand hem probeerde te upgraden in een ondergrondse ruimte zonder mobiel bereik](../../../../../translated_images/nl/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![Deze Ferrari is onbruikbaar geworden omdat iemand hem ondergronds probeerde te upgraden, waar geen mobiel bereik is](../../../../../translated_images/nl/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-Om MQTT verlies van connectiviteit te laten afhandelen, moeten de apparaat- en servercode ervoor zorgen dat berichten worden afgeleverd als dat nodig is. Je kunt bijvoorbeeld eisen dat op elk verzonden bericht wordt gereageerd met een extra bericht op een antwoordtopic. Als dat niet gebeurt, worden berichten handmatig in een wachtrij geplaatst om later opnieuw te worden verzonden.
+Om ervoor te zorgen dat MQTT een verbindingsverlies aankan, moeten de apparaat- en servercode zo nodig zorgen dat berichten worden afgeleverd. Je kunt bijvoorbeeld vereisen dat op elk verzonden bericht wordt gereageerd met een extra bericht op een antwoordtopic. Als er geen reactie komt, worden de berichten handmatig in een wachtrij gezet om later opnieuw te worden verzonden.
 
 ## Opdrachten
 
-Opdrachten zijn berichten die vanuit de cloud naar een apparaat worden verzonden met de instructie iets te doen. Meestal gaat het om een bepaalde uitvoer via een actuator, maar het kan ook een instructie voor het apparaat zelf zijn, zoals opnieuw opstarten of extra telemetrie verzamelen en als antwoord op de opdracht terugsturen.
+Opdrachten zijn berichten die vanuit de cloud naar een apparaat worden verzonden met de instructie iets te doen. Meestal betekent dit dat het apparaat via een actuator een bepaalde uitvoer geeft, maar het kan ook een instructie voor het apparaat zelf zijn, zoals opnieuw opstarten of extra telemetrie verzamelen en als antwoord op de opdracht terugsturen.
 
-![Een met internet verbonden thermostaat die een opdracht ontvangt om de verwarming aan te zetten](../../../../../translated_images/nl/commands.d6c06bbbb3a02cce.webp)
+![Een met internet verbonden thermostaat die een opdracht ontvangt om de verwarming in te schakelen](../../../../../translated_images/nl/commands.d6c06bbbb3a02cce.webp)
 
-Een thermostaat kan vanuit de cloud de opdracht krijgen om de verwarming aan te zetten. Op basis van de telemetriegegevens van alle sensoren kan de cloudservice besluiten dat de verwarming aan moet en de bijbehorende opdracht verzenden.
+Een thermostaat kan vanuit de cloud de opdracht krijgen om de verwarming in te schakelen. Op basis van de telemetriegegevens van alle sensoren kan de cloudservice besluiten dat de verwarming aan moet. Vervolgens verstuurt de service de bijbehorende opdracht.
 
 ### Opdrachten naar de MQTT-broker verzenden
 
-De volgende stap voor onze via internet bediende nachtlamp is dat de servercode een opdracht terugstuurt naar het IoT-apparaat om het licht te regelen op basis van de gemeten lichtniveaus.
+De volgende stap voor onze via internet bediende nachtlamp is dat de servercode een opdracht terugstuurt naar het IoT-apparaat om het licht te regelen op basis van de lichtniveaus die het meet.
 
 1. Open de servercode in VS Code
 
@@ -376,7 +376,7 @@ De volgende stap voor onze via internet bediende nachtlamp is dat de servercode 
     server_command_topic = id + '/commands'
     ```
 
-1. Voeg de volgende code toe aan het einde van de functie `handle_telemetry` :
+1. Voeg de volgende code toe aan het einde van de `handle_telemetry` functie:
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -385,11 +385,11 @@ De volgende stap voor onze via internet bediende nachtlamp is dat de servercode 
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Hiermee wordt een JSON-bericht naar het opdrachtentopic verzonden, met de waarde van `led_on` ingesteld op true of false, afhankelijk van of het lichtniveau lager is dan 300. Als het lichtniveau lager is dan 300, wordt true verzonden om het apparaat de opdracht te geven de led aan te zetten.
+    Hiermee wordt een JSON-bericht naar het commandotopic verzonden met de waarde van `led_on` ingesteld op true of false, afhankelijk van of het lichtniveau lager is dan 300. Als het lichtniveau lager is dan 300, wordt true verzonden om het apparaat de opdracht te geven de led in te schakelen.
 
-1. Voer de code uit zoals hiervoor
+1. Voer de code uit zoals eerder
 
-1. Pas de lichtniveaus aan die door je fysieke of virtuele apparaat worden gedetecteerd. Ontvangen berichten en verzonden opdrachten worden in de terminal weergegeven:
+1. Pas de lichtniveaus aan die door je fysieke of virtuele apparaat worden gedetecteerd. Binnenkomende berichten en verzonden opdrachten worden in de terminal weergegeven:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -399,36 +399,36 @@ De volgende stap voor onze via internet bediende nachtlamp is dat de servercode 
     Sending message: {'led_on': False}
     ```
 
-> 💁 De telemetrie en opdrachten worden elk op één topic verzonden. Dit betekent dat telemetrie van meerdere apparaten op hetzelfde telemetrietopic verschijnt en opdrachten voor meerdere apparaten op hetzelfde opdrachtentopic verschijnen. Als je een opdracht naar een specifiek apparaat wilt verzenden, kun je meerdere topics gebruiken met een unieke apparaat-ID in de naam, zoals `/commands/device1`, `/commands/device2`. Zo kan een apparaat luisteren naar berichten die alleen voor dat apparaat bedoeld zijn.
+> 💁 De telemetrie en opdrachten worden elk via één topic verzonden. Dat betekent dat telemetrie van meerdere apparaten op hetzelfde telemetrietopic verschijnt en opdrachten voor meerdere apparaten op hetzelfde commandotopic. Als je een opdracht naar een specifiek apparaat wilt sturen, kun je meerdere topics gebruiken met een unieke apparaat-ID in de naam, zoals `/commands/device1`, `/commands/device2`. Zo kan een apparaat luisteren naar berichten die alleen voor dat apparaat bedoeld zijn.
 
 > 💁 Je vindt deze code in de map [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) .
 
-### Opdrachten afhandelen op het IoT-apparaat
+### Opdrachten verwerken op het IoT-apparaat
 
-Nu er opdrachten vanaf de server worden verzonden, kun je code aan het IoT-apparaat toevoegen om deze af te handelen en de led te bedienen.
+Nu er opdrachten vanaf de server worden verzonden, kun je code aan het IoT-apparaat toevoegen om deze te verwerken en de led aan te sturen.
 
-Volg de toepasselijke stap hieronder om naar opdrachten van de MQTT-broker te luisteren:
+Volg de relevante stap hieronder om naar opdrachten van de MQTT-broker te luisteren:
 
 * [Arduino - Wio Terminal](wio-terminal-commands.md)
-* [Singleboardcomputer - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-commands.md)
+* [Eenbordcomputer - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-commands.md)
 
-Zodra deze code is geschreven en wordt uitgevoerd, kun je experimenteren met het veranderen van de lichtniveaus. Bekijk de uitvoer van de server en het apparaat en houd de led in de gaten terwijl je de lichtniveaus aanpast.
+Zodra deze code is geschreven en actief is, kun je experimenteren met het aanpassen van de lichtniveaus. Bekijk de uitvoer van de server en het apparaat en houd de led in de gaten terwijl je de lichtniveaus aanpast.
 
-### Verlies van connectiviteit
+### Verlies van verbinding
 
-Wat moet een cloudservice doen als deze een opdracht moet verzenden naar een IoT-apparaat dat offline is? Ook hier hangt het antwoord ervan af.
+Wat moet een cloudservice doen als die een opdracht moet versturen naar een IoT-apparaat dat offline is? Ook hier hangt het antwoord ervan af.
 
-Als de nieuwste opdracht een eerdere opdracht vervangt, kunnen de eerdere opdrachten waarschijnlijk worden genegeerd. Als een cloudservice een opdracht verzendt om de verwarming aan te zetten en daarna een opdracht om deze uit te zetten, kan de opdracht om de verwarming aan te zetten worden genegeerd en niet opnieuw worden verzonden.
+Als de nieuwste opdracht een eerdere opdracht overschrijft, kunnen de eerdere opdrachten waarschijnlijk worden genegeerd. Als een cloudservice een opdracht verstuurt om de verwarming in te schakelen en daarna een opdracht om die uit te schakelen, kan de opdracht om de verwarming in te schakelen worden genegeerd en hoeft die niet opnieuw te worden verzonden.
 
-Als opdrachten in een bepaalde volgorde moeten worden verwerkt, bijvoorbeeld eerst een robotarm omhoog bewegen en daarna een grijper sluiten, moeten ze na herstel van de verbinding in de juiste volgorde worden verzonden.
+Als de opdrachten in volgorde moeten worden verwerkt, bijvoorbeeld een robotarm omhoog bewegen en daarna een grijper sluiten, moeten ze na herstel van de verbinding in de juiste volgorde worden verzonden.
 
-✅ Hoe kan de apparaat- of servercode ervoor zorgen dat opdrachten indien nodig altijd in de juiste volgorde via MQTT worden verzonden en afgehandeld?
+✅ Hoe kan de apparaat- of servercode ervoor zorgen dat opdrachten via MQTT altijd in de juiste volgorde worden verzonden en verwerkt, als dat nodig is?
 
 ---
 
 ## 🚀 Uitdaging
 
-De uitdaging in de afgelopen drie lessen was om zo veel mogelijk IoT-apparaten in je huis, school of werkplek op te sommen en te bepalen of ze zijn gebaseerd op microcontrollers, singleboardcomputers of een combinatie van beide. Denk ook na over de sensoren en actuatoren die ze gebruiken.
+De uitdaging in de afgelopen drie lessen was om zo veel mogelijk IoT-apparaten in je huis, school of werkplek op te sommen en te bepalen of ze zijn opgebouwd rond microcontrollers, eenbordcomputers of een combinatie van beide. Denk ook na over de sensoren en actuatoren die ze gebruiken.
 
 Denk voor deze apparaten na over welke berichten ze mogelijk verzenden of ontvangen. Welke telemetrie verzenden ze? Welke berichten of opdrachten kunnen ze ontvangen? Denk je dat ze veilig zijn?
 
@@ -440,9 +440,9 @@ Denk voor deze apparaten na over welke berichten ze mogelijk verzenden of ontvan
 
 Lees meer over MQTT op de [Wikipedia-pagina over MQTT](https://wikipedia.org/wiki/MQTT).
 
-Probeer zelf een MQTT-broker te draaien met behulp van [Mosquitto](https://www.mosquitto.org) en maak er vanuit de code op je IoT-apparaat en server verbinding mee.
+Probeer zelf een MQTT-broker te draaien met [Mosquitto](https://www.mosquitto.org) en maak er verbinding mee vanaf je IoT-apparaat en serversoftware.
 
-> 💁 Tip - standaard staat Mosquitto geen anonieme verbindingen toe (oftewel verbinding maken zonder gebruikersnaam en wachtwoord), en staat het geen verbindingen toe vanaf buiten de computer waarop het draait.
+> 💁 Tip - standaard staat Mosquitto anonieme verbindingen niet toe (dat wil zeggen: verbinding maken zonder gebruikersnaam en wachtwoord), en staat geen verbindingen toe van buiten de computer waarop het wordt uitgevoerd.
 > Je kunt dit oplossen met een [`mosquitto.conf` configuratiebestand](https://www.mosquitto.org/man/mosquitto-conf-5.html) met het volgende:
 >
 > ```sh
@@ -452,7 +452,7 @@ Probeer zelf een MQTT-broker te draaien met behulp van [Mosquitto](https://www.m
 
 ## Opdracht
 
-[Vergelijk MQTT met andere communicatieprotocollen en beschrijf de overeenkomsten en verschillen](assignment.md)
+[Vergelijk MQTT met andere communicatieprotocollen en bespreek de verschillen](assignment.md)
 
 ---
 
