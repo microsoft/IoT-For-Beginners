@@ -1,20 +1,20 @@
-# Luokittele kuva - Wio Terminal
+# Luokittele kuva – Wio Terminal
 
-Tässä osassa oppituntia lähetät kameran ottaman kuvan Custom Vision -palveluun luokiteltavaksi.
+Tässä oppitunnin osassa lähetät kameralla otetun kuvan Custom Vision -palveluun luokiteltavaksi.
 
-## Kuva luokittelu
+## Luokittele kuva
 
-Custom Vision -palvelussa on REST API, jota voit kutsua Wio Terminalista kuvien luokittelua varten. Tämä REST API on käytettävissä HTTPS-yhteyden kautta - turvallisen HTTP-yhteyden avulla.
+Custom Vision -palvelussa on REST-rajapinta, jota voit kutsua Wio Terminalista kuvien luokittelemiseen. Tätä REST-rajapintaa käytetään HTTPS-yhteyden kautta eli suojatun HTTP-yhteyden avulla.
 
-Kun käytetään HTTPS-päätepisteitä, asiakaskoodin täytyy pyytää julkisen avaimen varmenne palvelimelta, johon ollaan yhteydessä, ja käyttää sitä liikenteen salaamiseen. Verkkoselaimesi tekee tämän automaattisesti, mutta mikro-ohjaimet eivät. Sinun täytyy pyytää tämä varmenne manuaalisesti ja käyttää sitä turvallisen yhteyden luomiseen REST API:iin. Nämä varmenteet eivät muutu, joten kun sinulla on varmenne, sen voi kovakoodata sovellukseesi.
+Kun asiakasohjelma käyttää HTTPS-päätepisteitä, sen on pyydettävä käytettävältä palvelimelta julkisen avaimen varmenne ja käytettävä sitä lähettämänsä liikenteen salaamiseen. Verkkoselaimesi tekee tämän automaattisesti, mutta mikrokontrollerit eivät. Sinun on pyydettävä tämä varmenne manuaalisesti ja käytettävä sitä suojatun yhteyden luomiseen REST-rajapintaan. Nämä varmenteet eivät muutu, joten kun olet saanut varmenteen, sen voi kovakoodata sovellukseen.
 
-Varmenteet sisältävät julkisia avaimia, eikä niitä tarvitse pitää salassa. Voit käyttää niitä lähdekoodissasi ja jakaa niitä julkisesti esimerkiksi GitHubissa.
+Nämä varmenteet sisältävät julkisia avaimia, eikä niitä tarvitse suojata. Voit käyttää niitä lähdekoodissasi ja jakaa niitä julkisesti esimerkiksi GitHubissa.
 
-### Tehtävä - SSL-asiakkaan asettaminen
+### Tehtävä – määritä SSL-asiakasohjelma
 
-1. Avaa `fruit-quality-detector`-sovellusprojekti, jos se ei ole jo auki.
+1. Avaa `fruit-quality-detector` app-projekti, jos se ei ole jo avoinna.
 
-1. Avaa `config.h`-otsikkotiedosto ja lisää seuraava:
+1. Avaa `config.h` otsikkotiedosto ja lisää siihen seuraava:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,15 +54,15 @@ Varmenteet sisältävät julkisia avaimia, eikä niitä tarvitse pitää salassa
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Tämä on *Microsoft Azure DigiCert Global Root G2 -varmenne* - yksi varmenteista, joita monet Azure-palvelut käyttävät maailmanlaajuisesti.
+    Tämä on *Microsoft Azure DigiCert Global Root G2 -varmenne* – se on yksi monien Azure-palveluiden maailmanlaajuisesti käyttämistä varmenteista.
 
-    > 💁 Näet, että tämä on oikea varmenne käyttämällä seuraavaa komentoa macOS- tai Linux-käyttöjärjestelmässä. Jos käytät Windowsia, voit suorittaa tämän komennon [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) -ympäristössä:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Tulosteessa näkyy DigiCert Global Root G2 -varmenne.
+    > Tulosteessa luetellaan DigiCert Global Root G2 -varmenne.
 
 1. Avaa `main.cpp` ja lisää seuraava include-direktiivi:
 
@@ -70,46 +70,46 @@ Varmenteet sisältävät julkisia avaimia, eikä niitä tarvitse pitää salassa
     #include <WiFiClientSecure.h>
     ```
 
-1. Include-direktiivien alapuolella määritä `WifiClientSecure`-instanssi:
+1. Määritä include-direktiivien alle instanssi luokasta `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Tämä luokka sisältää koodin verkkopäätepisteiden kanssa kommunikointiin HTTPS:n kautta.
+    Tämä luokka sisältää koodin HTTPS-yhteyttä käyttävien verkkopäätepisteiden kanssa viestimiseen.
 
-1. `connectWiFi`-metodissa aseta WiFiClientSecure käyttämään DigiCert Global Root G2 -varmennetta:
+1. Aseta `connectWiFi` -metodissa WiFiClientSecure käyttämään DigiCert Global Root G2 -varmennetta:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Tehtävä - kuvan luokittelu
+### Tehtävä – luokittele kuva
 
-1. Lisää seuraava rivi `lib_deps`-listaan `platformio.ini`-tiedostossa:
+1. Lisää seuraava rivi ylimääräiseksi riviksi tiedoston `lib_deps` luetteloon tiedostossa `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Tämä tuo [ArduinoJson](https://arduinojson.org)-kirjaston, joka on Arduino JSON -kirjasto, ja sitä käytetään REST API:n JSON-vastauksen purkamiseen.
+    Tämä tuo käyttöön [ArduinoJson](https://arduinojson.org), Arduino-kirjaston JSON-tiedostojen käsittelyyn. Sitä käytetään REST-rajapinnan JSON-vastauksen purkamiseen.
 
-1. Lisää `config.h`-tiedostoon vakioita Custom Vision -palvelun ennusteen URL-osoitteelle ja avaimelle:
+1. Lisää tiedostoon `config.h`Custom Vision -palvelun ennusteen URL-osoitteen ja avaimen vakiot:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Korvaa `<PREDICTION_URL>` Custom Visionin ennusteen URL-osoitteella. Korvaa `<PREDICTION_KEY>` ennusteen avaimella.
+    Korvaa `<PREDICTION_URL>` Custom Visionin ennusteen URL-osoitteella. Korvaa `<PREDICTION_KEY>` ennusteavaimella.
 
-1. Lisää `main.cpp`-tiedostoon include-direktiivi ArduinoJson-kirjastolle:
+1. Lisää tiedostoon `main.cpp`ArduinoJson-kirjaston include-direktiivi:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Lisää seuraava funktio `main.cpp`-tiedostoon, `buttonPressed`-funktion yläpuolelle:
+1. Lisää seuraava funktio tiedostoon `main.cpp`, juuri ennen `buttonPressed` funktiota.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Varmenteet sisältävät julkisia avaimia, eikä niitä tarvitse pitää salassa
     }
     ```
 
-    Tämä koodi aloittaa määrittämällä `HTTPClient`-luokan, joka sisältää metodeja REST API:iden kanssa vuorovaikuttamiseen. Se yhdistää asiakkaan ennusteen URL-osoitteeseen käyttäen aiemmin asetettua `WiFiClientSecure`-instanssia, joka sisältää Azure-julkisen avaimen.
+    Tämä koodi aloittaa määrittelemällä olion `HTTPClient` – luokan, joka sisältää REST-rajapintojen kanssa toimimiseen tarvittavat metodit. Sen jälkeen se yhdistää asiakkaan ennusteen URL-osoitteeseen käyttämällä `WiFiClientSecure` -instanssia, joka määritettiin Azure-julkisella avaimella.
 
-    Kun yhteys on muodostettu, se lähettää otsakkeita - tietoa tulevasta pyynnöstä REST API:lle. `Content-Type`-otsake osoittaa, että API-pyyntö lähettää raakaa binääridataa, ja `Prediction-Key`-otsake välittää Custom Vision -ennusteen avaimen.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Seuraavaksi tehdään POST-pyyntö HTTP-asiakkaalle, ja lähetetään tavutaulukko. Tämä sisältää kameran ottaman JPEG-kuvan, kun funktiota kutsutaan.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST-pyynnöt on tarkoitettu datan lähettämiseen ja vastauksen saamiseen. On olemassa myös muita pyyntötyyppejä, kuten GET-pyynnöt, jotka hakevat dataa. GET-pyyntöjä käytetään verkkoselaimessasi verkkosivujen lataamiseen.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST-pyyntö palauttaa vastauskoodin. Nämä ovat hyvin määriteltyjä arvoja, joista 200 tarkoittaa **OK** - POST-pyyntö onnistui.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Voit nähdä kaikki vastauskoodit [HTTP-vastauskoodien luettelossa Wikipediassa](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Jos 200 palautetaan, tulos luetaan HTTP-asiakkaalta. Tämä on tekstivastaus REST API:lta, joka sisältää ennusteen tulokset JSON-dokumenttina. JSON on seuraavassa muodossa:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Varmenteet sisältävät julkisia avaimia, eikä niitä tarvitse pitää salassa
     }
     ```
 
-    Tärkeä osa tässä on `predictions`-taulukko. Tämä sisältää ennusteet, joissa jokaisessa merkinnässä on tunnisteen nimi ja todennäköisyys. Palautetut todennäköisyydet ovat liukulukuja välillä 0-1, missä 0 tarkoittaa 0 % mahdollisuutta vastata tunnistetta ja 1 tarkoittaa 100 % mahdollisuutta.
+    Tärkeä osa tässä on `predictions` taulukko. Se sisältää ennusteet, ja jokaisessa tietueessa on tunnisteen nimi ja todennäköisyys. Palautetut todennäköisyydet ovat liukulukuja väliltä 0–1: arvo 0 tarkoittaa 0 prosentin ja arvo 1 100 prosentin todennäköisyyttä sille, että tunniste vastaa kuvaa.
 
-    > 💁 Kuvanluokittelijat palauttavat prosentit kaikille käytetyille tunnisteille. Jokaisella tunnisteella on todennäköisyys, että kuva vastaa kyseistä tunnistetta.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    JSON dekoodataan, ja todennäköisyydet jokaiselle tunnisteelle lähetetään sarjamonitoriin.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed`-funktiossa korvaa SD-kortille tallentava koodi kutsulla `classifyImage`-funktioon, tai lisää se kuvan tallentamisen jälkeen, mutta **ennen** puskurin poistamista:
+1. Muuta `buttonPressed` funktiossa joko SD-kortille tallentava koodi kutsumaan `classifyImage`-funktiota tai lisää sen kutsu kuvan kirjoittamisen jälkeen, mutta **ennen kuin** puskuri poistetaan:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Jos korvaat SD-kortille tallentavan koodin, voit siivota koodiasi poistamalla `setupSDCard`- ja `saveToSDCard`-funktiot.
+    > 💁 Jos korvaat SD-kortille tallentavan koodin, voit siistiä koodiasi poistamalla `setupSDCard` - ja `saveToSDCard` -funktiot.
 
-1. Lataa ja suorita koodisi. Suuntaa kamera hedelmään ja paina C-painiketta. Näet tuloksen sarjamonitorissa:
+1. Lataa koodi ja suorita se. Osoita kameraa hedelmiin ja paina C-painiketta. Näet tulosteen sarjamonitorissa:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Varmenteet sisältävät julkisia avaimia, eikä niitä tarvitse pitää salassa
     unripe: 43.16%
     ```
 
-    Näet otetun kuvan ja nämä arvot **Predictions**-välilehdellä Custom Visionissa.
+    Näet otetun kuvan ja nämä arvot Custom Visionin **Predictions** -välilehdessä.
 
-    ![Banaani Custom Visionissa ennustettu kypsäksi 56.8 % ja raaksi 43.1 %](../../../../../translated_images/fi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/fi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Löydät tämän koodin [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) -kansiosta.
 
-😀 Hedelmien laadun luokittelusovelluksesi onnistui!
+😀 Hedelmän laadun luokittelijaohjelmasi toimii!!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

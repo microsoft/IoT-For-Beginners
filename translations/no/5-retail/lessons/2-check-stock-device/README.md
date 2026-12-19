@@ -1,8 +1,8 @@
-# Sjekk lagerbeholdning fra en IoT-enhet
+# Sjekk lagerbeholdningen fra en IoT-enhet
 
 ![En sketchnote-oversikt over denne leksjonen](../../../../../translated_images/no/lesson-20.0211df9551a8abb3.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
+> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for å se en større versjon.
 
 ## Quiz før leksjonen
 
@@ -10,173 +10,175 @@
 
 ## Introduksjon
 
-I forrige leksjon lærte du om de ulike bruksområdene for objektdeteksjon i detaljhandel. Du lærte også hvordan du trener en objektdetektor til å identifisere lagerbeholdning. I denne leksjonen vil du lære hvordan du bruker objektdetektoren fra din IoT-enhet for å telle lagerbeholdning.
+I forrige leksjon lærte du om de ulike bruksområdene for objektdeteksjon i detaljhandelen. Du lærte også hvordan du trener en objektdetektor til å identifisere lagerbeholdning. I denne leksjonen lærer du hvordan du bruker objektdetektoren fra IoT-enheten din til å telle lagerbeholdning.
 
-I denne leksjonen dekker vi:
+I denne leksjonen skal vi gå gjennom:
 
-* [Lagerbeholdningstelling](../../../../../5-retail/lessons/2-check-stock-device)
-* [Kall objektdetektoren fra din IoT-enhet](../../../../../5-retail/lessons/2-check-stock-device)
-* [Avgrensningsbokser](../../../../../5-retail/lessons/2-check-stock-device)
-* [Tren modellen på nytt](../../../../../5-retail/lessons/2-check-stock-device)
-* [Tell lagerbeholdning](../../../../../5-retail/lessons/2-check-stock-device)
+* [Lageropptelling](#stock-counting)
+* [Kall objektdetektoren fra IoT-enheten din](#call-your-object-detector-from-your-iot-device)
+* [Avgrensningsbokser](#bounding-boxes)
+* [Tren modellen på nytt](#retrain-the-model)
+* [Tell lagerbeholdningen](#count-stock)
 
-> 🗑 Dette er den siste leksjonen i dette prosjektet, så etter at du har fullført denne leksjonen og oppgaven, ikke glem å rydde opp i skyressursene dine. Du vil trenge ressursene for å fullføre oppgaven, så sørg for å gjøre det først.
+> 🗑 Dette er den siste leksjonen i dette prosjektet, så ikke glem å rydde opp i skytjenestene når du har fullført denne leksjonen og oppgaven. Du trenger tjenestene for å fullføre oppgaven, så sørg for å gjøre det først.
 >
-> Se [veiledningen for å rydde opp i prosjektet ditt](../../../clean-up.md) hvis du trenger instruksjoner for hvordan du gjør dette.
+> Se [veiledningen for å rydde opp i prosjektet](../../../clean-up.md) hvis du trenger instruksjoner om hvordan du gjør dette.
 
-## Lagerbeholdningstelling
+## Lageropptelling
 
-Objektdetektorer kan brukes til lagerkontroll, enten for å telle lagerbeholdning eller for å sikre at lageret er der det skal være. IoT-enheter med kameraer kan plasseres rundt i butikken for å overvåke lageret, med fokus på områder der det er viktig å ha varer på lager, som steder med få, men verdifulle varer.
+Objektdetektorer kan brukes til å kontrollere lagerbeholdningen, enten ved å telle varer eller sørge for at varene står der de skal. IoT-enheter med kameraer kan plasseres rundt omkring i butikken for å overvåke lagerbeholdningen. Start med områder der det er viktig å fylle på varer, for eksempel områder med små mengder varer med høy verdi.
 
-For eksempel, hvis et kamera peker mot en hylle som kan holde 8 bokser med tomatpuré, og en objektdetektor bare oppdager 7 bokser, mangler én og må fylles på.
+Hvis for eksempel et kamera peker mot en hylle med plass til 8 bokser tomatpuré, og objektdetektoren bare oppdager 7 bokser, mangler det én som må fylles på.
 
-![7 bokser med tomatpuré på en hylle, 4 på øverste rad, 3 på nederste rad](../../../../../translated_images/no/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 bokser tomatpuré i en hylle, 4 på øverste rad, 3 oppå](../../../../../translated_images/no/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-I bildet ovenfor har en objektdetektor oppdaget 7 bokser med tomatpuré på en hylle som kan holde 8 bokser. Ikke bare kan IoT-enheten sende en melding om behovet for påfyll, men den kan også gi en indikasjon på hvor den manglende varen befinner seg, viktig informasjon hvis du bruker roboter til å fylle på hyllene.
+På bildet ovenfor har en objektdetektor oppdaget 7 bokser tomatpuré i en hylle med plass til 8 bokser. IoT-enheten kan ikke bare sende et varsel om at det må fylles på varer, men også indikere hvor den manglende varen skulle stå. Dette er viktige data hvis du bruker roboter til å fylle på hyllene.
 
-> 💁 Avhengig av butikken og populariteten til varen, ville påfyll sannsynligvis ikke skje hvis bare én boks mangler. Du må bygge en algoritme som avgjør når påfyll skal skje basert på produktet, kundene og andre kriterier.
+> 💁 Avhengig av butikken og hvor populær varen er, ville man sannsynligvis ikke fylt på hvis bare én boks manglet. Du må lage en algoritme som avgjør når det skal fylles på, basert på produktene dine, kundene og andre kriterier.
 
-✅ I hvilke andre situasjoner kan du kombinere objektdeteksjon og roboter?
+✅ Hvilke andre situasjoner kan du tenke deg der objektdeteksjon og roboter kan kombineres?
 
-Noen ganger kan feil varer havne på hyllene. Dette kan skyldes menneskelige feil under påfylling, eller kunder som ombestemmer seg og legger en vare tilbake på første tilgjengelige plass. Når dette gjelder varer som ikke er lett bedervelige, som hermetikk, er det en irritasjon. Hvis det gjelder lett bedervelige varer som frosne eller kjølte produkter, kan det bety at varen ikke lenger kan selges, da det kan være umulig å vite hvor lenge varen har vært ute av fryseren.
+Noen ganger kan feil varer stå i hyllene. Dette kan skyldes menneskelige feil under påfylling, eller at kunder ombestemmer seg og setter en vare tilbake på første ledige plass. Når det gjelder en vare som ikke er lett bedervelig, for eksempel hermetikk, er dette bare irriterende. Hvis det er en lett bedervelig vare, for eksempel en frossen eller kjølevare, kan produktet ikke lenger selges fordi det kanskje er umulig å vite hvor lenge varen har vært ute av fryseren.
 
-Objektdeteksjon kan brukes til å oppdage uventede varer, og varsle en person eller robot om å returnere varen så snart den oppdages.
+Objektdeteksjon kan brukes til å oppdage varer som ikke hører hjemme der, og igjen varsle et menneske eller en robot om å sette varen tilbake så snart den oppdages.
 
-![En boks med babymais på tomatpuréhylle](../../../../../translated_images/no/stock-rogue-corn.be1f3ada8c457854.webp)
+![En bortkommen boks med babymais på hyllen med tomatpuré](../../../../../translated_images/no/stock-rogue-corn.be1f3ada8c457854.webp)
 
-I bildet ovenfor har en boks med babymais blitt plassert på hyllen ved siden av tomatpuréen. Objektdetektoren har oppdaget dette, slik at IoT-enheten kan varsle en person eller robot om å returnere boksen til riktig plass.
+På bildet ovenfor er en boks med babymais satt på hyllen ved siden av tomatpuréen. Objektdetektoren har oppdaget den, slik at IoT-enheten kan varsle et menneske eller en robot om å sette boksen tilbake på riktig plass.
 
-## Kall objektdetektoren fra din IoT-enhet
+## Kall objektdetektoren fra IoT-enheten din
 
-Objektdetektoren du trente i forrige leksjon kan kalles fra din IoT-enhet.
+Objektdetektoren du trente i forrige leksjon, kan kalles fra IoT-enheten din.
 
-### Oppgave - publiser en iterasjon av objektdetektoren din
+### Oppgave – publiser en iterasjon av objektdetektoren
 
 Iterasjoner publiseres fra Custom Vision-portalen.
 
-1. Åpne Custom Vision-portalen på [CustomVision.ai](https://customvision.ai) og logg inn hvis du ikke allerede har den åpen. Deretter åpner du prosjektet ditt `stock-detector`.
+1. Åpne Custom Vision-portalen på [CustomVision.ai](https://customvision.ai) og logg på hvis du ikke allerede har den åpen. Åpne deretter `stock-detector` prosjektet ditt.
 
-1. Velg **Performance**-fanen fra alternativene øverst.
+1. Velg **Ytelse** -fanen blant alternativene øverst
 
-1. Velg den nyeste iterasjonen fra listen *Iterations* på siden.
+1. Velg den nyeste iterasjonen fra *Iterasjoner* listen på siden
 
-1. Klikk på **Publish**-knappen for iterasjonen.
+1. Velg **Publiser** -knappen for iterasjonen
 
     ![Publiser-knappen](../../../../../translated_images/no/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. I dialogboksen *Publish Model*, sett *Prediction resource* til ressursen `stock-detector-prediction` som du opprettet i forrige leksjon. La navnet være `Iteration2`, og klikk på **Publish**-knappen.
+1. I dialogboksen *Publiser modell* angir du *Prediksjonsressurs* til `stock-detector-prediction` ressursen du opprettet i forrige leksjon. La navnet stå som `Iteration2`, og velg **Publiser** -knappen.
 
-1. Når den er publisert, klikker du på **Prediction URL**-knappen. Dette vil vise detaljer om prediksjons-API-en, og du vil trenge disse for å kalle modellen fra din IoT-enhet. Den nederste delen er merket *If you have an image file*, og dette er detaljene du trenger. Ta en kopi av URL-en som vises, som vil være noe som:
+1. Når den er publisert, velger du **Prediksjons-URL** -knappen. Da vises detaljer om prediksjons-API-et, som du trenger for å kalle modellen fra IoT-enheten din. Den nederste delen er merket *Hvis du har en bildefil*, og det er disse detaljene du trenger. Ta en kopi av URL-en som vises. Den vil ligne på:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Der `<location>` vil være stedet du brukte da du opprettet din Custom Vision-ressurs, og `<id>` vil være en lang ID bestående av bokstaver og tall.
+    Der `<location>` er plasseringen du brukte da du opprettet Custom Vision-ressursen din, og `<id>` er en lang ID som består av bokstaver og tall.
 
-    Ta også en kopi av verdien *Prediction-Key*. Dette er en sikker nøkkel som du må sende når du kaller modellen. Bare applikasjoner som sender denne nøkkelen har lov til å bruke modellen, alle andre applikasjoner blir avvist.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Dialogboksen for prediksjons-API som viser URL og nøkkel](../../../../../translated_images/no/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/no/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Når en ny iterasjon publiseres, vil den ha et annet navn. Hvordan tror du du ville endret iterasjonen en IoT-enhet bruker?
+✅ Når en ny iterasjon publiseres, får den et annet navn. Hvordan tror du at du kan endre hvilken iterasjon en IoT-enhet bruker?
 
-### Oppgave - kall objektdetektoren fra din IoT-enhet
+### Oppgave – kall objektdetektoren fra IoT-enheten din
 
-Følg den relevante veiledningen nedenfor for å bruke objektdetektoren fra din IoT-enhet:
+Følg den relevante veiledningen nedenfor for å bruke objektdetektoren fra IoT-enheten din:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Enkeltkortdatamaskin - Raspberry Pi/virtuell enhet](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Enkeltkortmaskin – Raspberry Pi/Virtuell enhet](single-board-computer-object-detector.md)
 
 ## Avgrensningsbokser
 
-Når du bruker objektdetektoren, får du ikke bare tilbake de oppdagede objektene med deres tagger og sannsynligheter, men også avgrensningsboksene for objektene. Disse definerer hvor objektdetektoren oppdaget objektet med den gitte sannsynligheten.
+Når du bruker objektdetektoren, får du ikke bare tilbake de oppdagede objektene med etikettene og sannsynlighetene deres, men også objektenes avgrensningsbokser. Disse angir hvor objektdetektoren oppdaget objektet med den angitte sannsynligheten.
 
-> 💁 En avgrensningsboks er en boks som definerer området som inneholder det oppdagede objektet, en boks som definerer grensen for objektet.
+> 💁 En avgrensningsboks er en boks som angir området der det oppdagede objektet befinner seg, altså en boks som definerer objektets grenser.
 
-Resultatene av en prediksjon i **Predictions**-fanen i Custom Vision har avgrensningsboksene tegnet på bildet som ble sendt for prediksjon.
+Resultatene av en prediksjon i **Prediksjoner** -fanen i Custom Vision viser avgrensningsboksene tegnet på bildet som ble sendt inn for prediksjon.
 
-![4 bokser med tomatpuré på en hylle med prediksjoner for de 4 oppdagelsene med 35.8%, 33.5%, 25.7% og 16.6%](../../../../../translated_images/no/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 bokser tomatpuré i en hylle med prediksjoner for de 4 registreringene: 35,8 %, 33,5 %, 25,7 % og 16,6 %](../../../../../translated_images/no/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-I bildet ovenfor ble 4 bokser med tomatpuré oppdaget. I resultatene er en rød firkant lagt over hvert objekt som ble oppdaget i bildet, som indikerer avgrensningsboksen for bildet.
+På bildet ovenfor ble det oppdaget 4 bokser tomatpuré. Resultatene viser en rød firkant rundt hvert objekt som ble oppdaget på bildet, og angir avgrensningsboksen for objektet.
 
-✅ Åpne prediksjonene i Custom Vision og sjekk avgrensningsboksene.
+✅ Åpne prediksjonene i Custom Vision og se på avgrensningsboksene.
 
-Avgrensningsbokser er definert med 4 verdier - topp, venstre, høyde og bredde. Disse verdiene er på en skala fra 0-1, som representerer posisjonene som en prosentandel av størrelsen på bildet. Origo (posisjonen 0,0) er øverst til venstre på bildet, så toppverdien er avstanden fra toppen, og bunnen av avgrensningsboksen er toppen pluss høyden.
+Avgrensningsbokser defineres med 4 verdier – topp, venstre, høyde og bredde. Verdiene går fra 0 til 1 og viser plasseringene som en prosentandel av bildestørrelsen. Origo (posisjonen 0,0) er øverst til venstre på bildet. Toppverdien er derfor avstanden fra toppen, og bunnen av avgrensningsboksen er toppen pluss høyden.
 
-![En avgrensningsboks rundt en boks med tomatpuré](../../../../../translated_images/no/bounding-box.1420a7ea0d3d15f7.webp)
+![En avgrensningsboks rundt en boks tomatpuré](../../../../../translated_images/no/bounding-box.1420a7ea0d3d15f7.webp)
 
-Bildet ovenfor er 600 piksler bredt og 800 piksler høyt. Avgrensningsboksen starter 320 piksler ned, som gir en toppkoordinat på 0.4 (800 x 0.4 = 320). Fra venstre starter avgrensningsboksen 240 piksler inn, som gir en venstrekoordinat på 0.4 (600 x 0.4 = 240). Høyden på avgrensningsboksen er 240 piksler, som gir en høydeverdi på 0.3 (800 x 0.3 = 240). Bredden på avgrensningsboksen er 120 piksler, som gir en breddeverdi på 0.2 (600 x 0.2 = 120).
+Bildet ovenfor er 600 piksler bredt og 800 piksler høyt. Avgrensningsboksen starter 320 piksler ned, som gir en toppkoordinat på 0,4 (800 x 0,4 = 320). Fra venstre starter avgrensningsboksen 240 piksler inn, som gir en venstrekoordinat på 0,4 (600 x 0,4 = 240). Avgrensningsboksen er 240 piksler høy, som gir en høydeverdi på 0,3 (800 x 0,3 = 240). Avgrensningsboksen er 120 piksler bred, som gir en breddeverdi på 0,2 (600 x 0,2 = 120).
 
 | Koordinat | Verdi |
 | ---------- | ----: |
-| Topp       | 0.4   |
-| Venstre    | 0.4   |
-| Høyde      | 0.3   |
-| Bredde     | 0.2   |
+| Topp        | 0.4   |
+| Venstre       | 0.4   |
+| Høyde     | 0.3   |
+| Bredde      | 0.2   |
 
-Ved å bruke prosentverdier fra 0-1 betyr det at uansett hvilken størrelse bildet skaleres til, starter avgrensningsboksen 0.4 av veien langs og ned, og er 0.3 av høyden og 0.2 av bredden.
+Når du bruker prosentverdier fra 0 til 1, starter avgrensningsboksen 0,4 av veien bortover og nedover uansett hvilken størrelse bildet skaleres til, og den utgjør 0,3 av høyden og 0,2 av bredden.
 
-Du kan bruke avgrensningsbokser kombinert med sannsynligheter for å evaluere hvor nøyaktig en oppdagelse er. For eksempel kan en objektdetektor oppdage flere objekter som overlapper, for eksempel oppdage én boks inne i en annen. Koden din kan se på avgrensningsboksene, forstå at dette er umulig, og ignorere eventuelle objekter som har betydelig overlapping med andre objekter.
+Du kan bruke avgrensningsbokser sammen med sannsynligheter for å vurdere hvor nøyaktig en registrering er. En objektdetektor kan for eksempel oppdage flere objekter som overlapper, for eksempel ved å registrere én boks inni en annen. Koden din kan undersøke avgrensningsboksene, forstå at dette er umulig og ignorere objekter som overlapper betydelig med andre objekter.
 
-![To avgrensningsbokser som overlapper en boks med tomatpuré](../../../../../translated_images/no/overlap-object-detection.d431e03cae75072a.webp)
+![To avgrensningsbokser som overlapper en boks tomatpuré](../../../../../translated_images/no/overlap-object-detection.d431e03cae75072a.webp)
 
-I eksempelet ovenfor indikerer én avgrensningsboks en oppdaget boks med tomatpuré med 78.3%. En annen avgrensningsboks er litt mindre og er inne i den første boksen med en sannsynlighet på 64.3%. Koden din kan sjekke avgrensningsboksene, se at de overlapper fullstendig, og ignorere den lavere sannsynligheten, da det ikke er mulig at én boks er inne i en annen.
+I eksemplet ovenfor angav én avgrensningsboks en predikert boks tomatpuré med 78,3 % sannsynlighet. En annen avgrensningsboks er litt mindre og ligger inni den første, med en sannsynlighet på 64,3 %. Koden din kan kontrollere avgrensningsboksene, se at de overlapper fullstendig og ignorere den lavere sannsynligheten, siden det ikke er mulig at én boks befinner seg inni en annen.
 
-✅ Kan du tenke deg en situasjon der det er gyldig å oppdage ett objekt inne i et annet?
+✅ Kan du tenke på en situasjon der det er riktig å oppdage ett objekt inni et annet?
 
 ## Tren modellen på nytt
 
-Som med bildekategorisering, kan du trene modellen din på nytt ved å bruke data samlet inn av din IoT-enhet. Å bruke disse dataene fra virkeligheten vil sikre at modellen din fungerer godt når den brukes fra din IoT-enhet.
+Som med bildekategorisereren kan du trene modellen på nytt ved hjelp av data som er samlet inn av IoT-enheten din. Bruk av data fra den virkelige verden sørger for at modellen fungerer godt når den brukes fra IoT-enheten din.
 
-I motsetning til bildekategorisering, kan du ikke bare tagge et bilde. I stedet må du gjennomgå hver avgrensningsboks som modellen har oppdaget. Hvis boksen er rundt feil ting, må den slettes, og hvis den er på feil sted, må den justeres.
+I motsetning til bildekategorisereren kan du ikke bare merke et bilde. Du må i stedet gå gjennom hver avgrensningsboks modellen oppdaget. Hvis boksen er rundt feil objekt, må den slettes. Hvis den er på feil sted, må den justeres.
 
-### Oppgave - tren modellen på nytt
+### Oppgave – tren modellen på nytt
 
-1. Sørg for at du har samlet inn et utvalg bilder ved hjelp av din IoT-enhet.
+1. Sørg for at du har tatt en rekke bilder med IoT-enheten din.
 
-1. Fra **Predictions**-fanen, velg et bilde. Du vil se røde bokser som indikerer avgrensningsboksene for de oppdagede objektene.
+1. Fra **Prediksjoner** -fanen velger du et bilde. Du vil se røde bokser som viser avgrensningsboksene til de oppdagede objektene.
 
-1. Gå gjennom hver avgrensningsboks. Velg den først, og du vil se en pop-up som viser taggen. Bruk håndtakene på hjørnene av avgrensningsboksen for å justere størrelsen hvis nødvendig. Hvis taggen er feil, fjern den med **X**-knappen og legg til riktig tag. Hvis avgrensningsboksen ikke inneholder et objekt, slett den med søppelbøtteknappen.
+1. Gå gjennom hver avgrensningsboks. Velg den først for å se et popup-vindu med etiketten. Bruk håndtakene i hjørnene av avgrensningsboksen til å justere størrelsen om nødvendig. Hvis etiketten er feil, fjerner du den med **X** -knappen og legger til riktig etikett. Hvis avgrensningsboksen ikke inneholder et objekt, sletter du den med søppelbøtteknappen.
 
-1. Lukk redigeringsverktøyet når du er ferdig, og bildet vil flytte seg fra **Predictions**-fanen til **Training Images**-fanen. Gjenta prosessen for alle prediksjonene.
+1. Lukk redigeringsprogrammet når du er ferdig. Bildet flyttes da fra **Prediksjoner** -fanen til **Treningsbilder** -fanen. Gjenta prosessen for alle prediksjonene.
 
-1. Bruk **Train**-knappen for å trene modellen din på nytt. Når den er trent, publiser iterasjonen og oppdater IoT-enheten din til å bruke URL-en til den nye iterasjonen.
+1. Bruk **Tren** -knappen for å trene modellen på nytt. Når den er ferdigtrent, publiserer du iterasjonen og oppdaterer IoT-enheten slik at den bruker URL-en til den nye iterasjonen.
 
-1. Re-deploy koden din og test IoT-enheten din.
+1. Distribuer koden på nytt, og test IoT-enheten din.
 
-## Tell lagerbeholdning
+## Tell lagerbeholdningen
 
-Ved å kombinere antall oppdagede objekter og avgrensningsboksene kan du telle lagerbeholdningen på en hylle.
+Ved å kombinere antallet oppdagede objekter med avgrensningsboksene kan du telle lagerbeholdningen i en hylle.
 
-### Oppgave - tell lagerbeholdning
+### Oppgave – tell lagerbeholdningen
 
-Følg den relevante veiledningen nedenfor for å telle lagerbeholdning ved hjelp av resultatene fra objektdetektoren fra din IoT-enhet:
+Følg den relevante veiledningen nedenfor for å telle lagerbeholdningen ved hjelp av resultatene fra objektdetektoren på IoT-enheten din:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Enkeltkortdatamaskin - Raspberry Pi/virtuell enhet](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Enkeltkortmaskin – Raspberry Pi/Virtuell enhet](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Utfordring
 
-Kan du oppdage feil lagerbeholdning? Tren modellen din på flere objekter, og oppdater appen din til å varsle deg hvis feil lager oppdages.
+Kan du oppdage varer som ikke hører hjemme der? Tren modellen på flere objekter, og oppdater deretter appen slik at den varsler deg hvis feil varer oppdages.
 
-Kanskje du kan ta dette et steg videre og oppdage lagerbeholdning side om side på samme hylle, og se om noe har blitt plassert på feil sted ved å definere grenser for avgrensningsboksene.
+Du kan kanskje også gå et skritt videre og oppdage varer som står ved siden av hverandre på samme hylle, og se om noe har blitt satt på feil plass ved å definere grenser for avgrensningsboksene.
 
 ## Quiz etter leksjonen
 
 [Quiz etter leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Gjennomgang og selvstudium
+## Repetisjon og selvstudium
 
-* Lær mer om hvordan du kan designe et ende-til-ende lagerdeteksjonssystem fra [Out of stock detection at the edge pattern guide på Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Lær andre måter å bygge ende-til-ende løsninger for detaljhandel ved å kombinere en rekke IoT- og sky-tjenester ved å se denne [Behind the scenes of a retail solution - Hands On! video på YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Lær mer om hvordan du utformer et ende-til-ende-system for lagerdeteksjon i [veiledningen om mønsteret for deteksjon av utsolgte varer ved kantenheter på Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Lær om andre måter å bygge ende-til-ende-løsninger for detaljhandelen ved å kombinere ulike IoT- og skytjenester ved å se denne [Bak kulissene i en detaljhandelsløsning – praktisk demonstrasjon! videoen på YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Oppgave
 
-[Bruk objektdetektoren din på kanten](assignment.md)
+[Bruk objektdetektoren din på kantenheten](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

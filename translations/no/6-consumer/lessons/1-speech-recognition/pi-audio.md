@@ -1,26 +1,26 @@
-# Ta opp lyd - Raspberry Pi
+# Ta opp lyd – Raspberry Pi
 
-I denne delen av leksjonen skal du skrive kode for å ta opp lyd på din Raspberry Pi. Lydopptaket vil bli styrt av en knapp.
+I denne delen av leksjonen skal du skrive kode for å ta opp lyd på Raspberry Pi. Lydopptaket styres med en knapp.
 
 ## Maskinvare
 
-Raspberry Pi trenger en knapp for å kontrollere lydopptaket.
+Raspberry Pi trenger en knapp for å styre lydopptaket.
 
-Knappen du skal bruke er en Grove-knapp. Dette er en digital sensor som slår et signal av eller på. Disse knappene kan konfigureres til å sende et høyt signal når knappen trykkes, og lavt når den ikke trykkes, eller lavt når den trykkes og høyt når den ikke trykkes.
+Knappen du skal bruke, er en Grove-knapp. Dette er en digital sensor som slår et signal av eller på. Disse knappene kan konfigureres til å sende et høyt signal når knappen trykkes inn, og et lavt signal når den ikke trykkes inn, eller et lavt signal når den trykkes inn og et høyt signal når den ikke trykkes inn.
 
-Hvis du bruker en ReSpeaker 2-Mics Pi HAT som mikrofon, trenger du ikke å koble til en knapp, da denne HAT-en allerede har en innebygd knapp. Hopp til neste seksjon.
+Hvis du bruker et ReSpeaker 2-Mics Pi HAT som mikrofon, trenger du ikke å koble til en knapp, siden dette HAT-et allerede har en knapp. Gå videre til neste del.
 
 ### Koble til knappen
 
-Knappen kan kobles til Grove base-hatten.
+Knappen kan kobles til Grove Base HAT.
 
-#### Oppgave - koble til knappen
+#### Oppgave – koble til knappen
 
 ![En Grove-knapp](../../../../../translated_images/no/grove-button.a70cfbb809a85636.webp)
 
-1. Sett den ene enden av en Grove-kabel inn i kontakten på knappemodulen. Den vil bare passe på én måte.
+1. Sett den ene enden av en Grove-kabel inn i kontakten på knappemodulen. Den kan bare settes inn én vei.
 
-1. Med Raspberry Pi slått av, koble den andre enden av Grove-kabelen til den digitale kontakten merket **D5** på Grove Base-hatten som er festet til Pi-en. Denne kontakten er den andre fra venstre, på raden av kontakter ved siden av GPIO-pinnene.
+1. Slå av Raspberry Pi, og koble den andre enden av Grove-kabelen til den digitale kontakten merket **D5** på Grove Base HAT-et som er koblet til Pi-en. Denne kontakten er den andre fra venstre i raden med kontakter ved siden av GPIO-pinnene.
 
 ![Grove-knappen koblet til kontakt D5](../../../../../translated_images/no/pi-button.c7a1a4f55943341c.webp)
 
@@ -28,13 +28,13 @@ Knappen kan kobles til Grove base-hatten.
 
 Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
 
-### Oppgave - ta opp lyd
+### Oppgave – ta opp lyd
 
-1. Slå på Pi-en og vent til den starter opp.
+1. Slå på Pi-en, og vent til den har startet opp
 
-1. Start VS Code, enten direkte på Pi-en, eller koble til via Remote SSH-utvidelsen.
+1. Start VS Code direkte på Pi-en, eller koble til via utvidelsen Remote SSH.
 
-1. PyAudio Pip-pakken har funksjoner for å ta opp og spille av lyd. Denne pakken er avhengig av noen lydbiblioteker som må installeres først. Kjør følgende kommandoer i terminalen for å installere disse:
+1. PyAudio Pip-pakken har funksjoner for å ta opp og spille av lyd. Denne pakken er avhengig av noen lydbiblioteker som må installeres først. Kjør følgende kommandoer i terminalen for å installere dem:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
     pip3 install pyaudio
     ```
 
-1. Opprett en ny mappe kalt `smart-timer` og legg til en fil kalt `app.py` i denne mappen.
+1. Opprett en ny mappe med navnet `smart-timer` og legg til en fil med navnet `app.py` i denne mappen.
 
-1. Legg til følgende imports øverst i denne filen:
+1. Legg til følgende importer øverst i denne filen:
 
     ```python
     import io
@@ -60,59 +60,59 @@ Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
     from grove.factory import Factory
     ```
 
-    Dette importerer `pyaudio`-modulen, noen standard Python-moduler for å håndtere WAV-filer, og `grove.factory`-modulen for å importere en `Factory` for å opprette en knappklasse.
+    Dette importerer `pyaudio` -modulen, noen standard Python-moduler for håndtering av wave-filer, og `grove.factory` -modulen for å importere en `Factory` for å opprette en knappklasse.
 
-1. Under dette, legg til kode for å opprette en Grove-knapp.
+1. Legg til kode for å opprette en Grove-knapp nedenfor dette.
 
-    Hvis du bruker ReSpeaker 2-Mics Pi HAT, bruk følgende kode:
+    Hvis du bruker et ReSpeaker 2-Mics Pi HAT, bruker du følgende kode:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Dette oppretter en knapp på port **D17**, porten som knappen på ReSpeaker 2-Mics Pi HAT er koblet til. Denne knappen er satt til å sende et lavt signal når den trykkes.
+    Dette oppretter en knapp på port **D17**, porten som knappen på ReSpeaker 2-Mics Pi HAT er koblet til. Denne knappen er satt opp til å sende et lavt signal når den trykkes inn.
 
-    Hvis du ikke bruker ReSpeaker 2-Mics Pi HAT, men en Grove-knapp koblet til base-hatten, bruk denne koden:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Dette oppretter en knapp på port **D5** som er satt til å sende et høyt signal når den trykkes.
+    Dette oppretter en knapp på port **D5** som er satt opp til å sende et høyt signal når den trykkes inn.
 
-1. Under dette, opprett en instans av PyAudio-klassen for å håndtere lyd:
+1. Opprett en forekomst av PyAudio-klassen nedenfor for å håndtere lyd:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Angi maskinvarekortnummeret for mikrofonen og høyttaleren. Dette vil være nummeret på kortet du fant ved å kjøre `arecord -l` og `aplay -l` tidligere i denne leksjonen.
+1. Deklarer maskinvarekortnummeret for mikrofonen og høyttaleren. Dette er nummeret på kortet du fant ved å kjøre `arecord -l` og `aplay -l` tidligere i denne leksjonen.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Erstatt `<microphone card number>` med nummeret på mikrofonens kort.
+    Erstatt `<microphone card number>` med nummeret på mikrofonkortet ditt.
 
-    Erstatt `<speaker card number>` med nummeret på høyttalerens kort, det samme nummeret du satte i `alsa.conf`-filen.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Under dette, angi samplingsfrekvensen som skal brukes for lydopptak og avspilling. Du må kanskje endre dette avhengig av maskinvaren du bruker.
+1. Deklarer samplingsfrekvensen som skal brukes til lydopptak og -avspilling, nedenfor. Det kan hende du må endre denne avhengig av maskinvaren du bruker.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Hvis du får feil relatert til samplingsfrekvens når du kjører denne koden senere, endre denne verdien til `44100` eller `16000`. Jo høyere verdi, desto bedre lydkvalitet.
+    Hvis du får feil om samplingsfrekvens når du kjører denne koden senere, endrer du denne verdien til `44100` eller `16000`. Jo høyere verdien er, desto bedre blir lydkvaliteten.
 
-1. Under dette, opprett en ny funksjon kalt `capture_audio`. Denne vil bli kalt for å ta opp lyd fra mikrofonen:
+1. Opprett en ny funksjon med navnet `capture_audio`. Denne brukes til å ta opp lyd fra mikrofonen:
 
     ```python
     def capture_audio():
     ```
 
-1. Inne i denne funksjonen, legg til følgende for å ta opp lyden:
+1. Legg til følgende inne i denne funksjonen for å ta opp lyden:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,13 +131,13 @@ Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
     stream.close()
     ```
 
-    Denne koden åpner en lydinngangsstrøm ved hjelp av PyAudio-objektet. Denne strømmen vil ta opp lyd fra mikrofonen ved 16KHz, og fange den i buffere på 4096 byte.
+    Denne koden åpner en lydinngangsstrøm ved hjelp av PyAudio-objektet. Denne strømmen tar opp lyd fra mikrofonen ved 16 kHz og lagrer den i buffere på 4096 byte.
 
-    Koden går deretter i en løkke mens Grove-knappen er trykket, og leser disse 4096-byte-bufferne inn i en liste hver gang.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Du kan lese mer om alternativene som sendes til `open`-metoden i [PyAudio-dokumentasjonen](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Når knappen slippes, stoppes og lukkes strømmen.
+    Once the button is released, the stream is stopped and closed.
 
 1. Legg til følgende på slutten av denne funksjonen:
 
@@ -153,9 +153,9 @@ Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
     return wav_buffer
     ```
 
-    Denne koden oppretter en binær buffer og skriver all den innspilte lyden til den som en [WAV-fil](https://wikipedia.org/wiki/WAV). Dette er en standard måte å skrive ukomprimert lyd til en fil. Denne bufferen returneres deretter.
+    Denne koden oppretter en binær buffer og skriver all den innspilte lyden til den som en [WAV-fil](https://wikipedia.org/wiki/WAV). Dette er en standard måte å skrive ukomprimert lyd til en fil på. Deretter returneres denne bufferen.
 
-1. Legg til følgende `play_audio`-funksjon for å spille av lyd fra bufferen:
+1. Legg til følgende `play_audio` funksjon for å spille av lydbufferen:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
             stream.close()
     ```
 
-    Denne funksjonen åpner en annen lydstrøm, denne gangen for utgang - for å spille av lyden. Den bruker de samme innstillingene som inngangsstrømmen. Bufferen åpnes deretter som en WAV-fil og skrives til utgangsstrømmen i 4096-byte-chunks, og spiller av lyden. Strømmen lukkes deretter.
+    Denne funksjonen åpner en ny lydstrøm, denne gangen for utdata – for å spille av lyden. Den bruker de samme innstillingene som inngangsstrømmen. Deretter åpnes bufferen som en wave-fil og skrives til utgangsstrømmen i blokker på 4096 byte, slik at lyden spilles av. Deretter lukkes strømmen.
 
-1. Legg til følgende kode under `capture_audio`-funksjonen for å gå i en løkke til knappen trykkes. Når knappen trykkes, tas lyden opp og spilles deretter av.
+1. Legg til følgende kode nedenfor `capture_audio` -funksjonen for å fortsette i en løkke til knappen trykkes inn. Når knappen trykkes inn, tas lyden opp og spilles deretter av.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
         play_audio(buffer)
     ```
 
-1. Kjør koden. Trykk på knappen og snakk inn i mikrofonen. Slipp knappen når du er ferdig, og du vil høre opptaket.
+1. Kjør koden. Trykk på knappen og snakk inn i mikrofonen. Slipp knappen når du er ferdig, så hører du opptaket.
 
-    Du kan få noen ALSA-feil når PyAudio-instansen opprettes. Dette skyldes konfigurasjon på Pi-en for lydenheter du ikke har. Du kan ignorere disse feilene.
+    Det kan hende du får noen ALSA-feil når PyAudio-forekomsten opprettes. Dette skyldes konfigurasjonen på Pi-en for lydenheter du ikke har. Du kan ignorere disse feilene.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -206,13 +206,15 @@ Du kan ta opp lyd fra mikrofonen ved hjelp av Python-kode.
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    endre da `rate` til enten 44100 eller 16000.
+    endrer du `rate` til enten 44100 eller 16000.
 
-> 💁 Du finner denne koden i [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi)-mappen.
+> 💁 Du finner denne koden i mappen [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
-😀 Programmet ditt for lydopptak var en suksess!
+😀 Lydopptaksprogrammet ditt fungerer!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

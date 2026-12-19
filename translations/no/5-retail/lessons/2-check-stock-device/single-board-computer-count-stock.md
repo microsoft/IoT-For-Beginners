@@ -1,22 +1,22 @@
-# Tell lagerbeholdning fra IoT-enheten din - Virtuell IoT-maskinvare og Raspberry Pi
+# Tell lagerbeholdningen fra IoT-enheten din – virtuell IoT-maskinvare og Raspberry Pi
 
-En kombinasjon av prediksjonene og deres avgrensningsbokser kan brukes til å telle lagerbeholdning i et bilde.
+En kombinasjon av prediksjonene og avgrensningsboksene deres kan brukes til å telle varer i et bilde
 
 ## Vis avgrensningsbokser
 
-Som et nyttig feilsøkingssteg kan du ikke bare skrive ut avgrensningsboksene, men også tegne dem på bildet som ble lagret på disk da et bilde ble tatt.
+Som et nyttig feilsøkingstrinn kan du ikke bare skrive ut avgrensningsboksene, men også tegne dem på bildet som ble skrevet til disk da bildet ble tatt.
 
-### Oppgave - skriv ut avgrensningsboksene
+### Oppgave – skriv ut avgrensningsboksene
 
-1. Sørg for at prosjektet `stock-counter` er åpnet i VS Code, og at det virtuelle miljøet er aktivert hvis du bruker en virtuell IoT-enhet.
+1. Sørg for at `stock-counter` prosjektet er åpent i VS Code, og at det virtuelle miljøet er aktivert hvis du bruker en virtuell IoT-enhet.
 
-1. Endre `print`-setningen i `for`-løkken til følgende for å skrive ut avgrensningsboksene til konsollen:
+1. Endre `print` setningen i `for` løkken til følgende for å skrive ut avgrensningsboksene til konsollen:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Kjør appen med kameraet rettet mot noe lager på en hylle. Avgrensningsboksene vil bli skrevet ut til konsollen, med venstre, topp, bredde og høyde verdier fra 0-1.
+1. Kjør appen med kameraet rettet mot noen varer i en hylle. Avgrensningsboksene skrives ut til konsollen med verdier for venstre, topp, bredde og høyde fra 0 til 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,17 +26,17 @@ Som et nyttig feilsøkingssteg kan du ikke bare skrive ut avgrensningsboksene, m
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Oppgave - tegn avgrensningsboksene på bildet
+### Oppgave – tegn avgrensningsbokser på bildet
 
-1. Pip-pakken [Pillow](https://pypi.org/project/Pillow/) kan brukes til å tegne på bilder. Installer denne med følgende kommando:
+1. Pip-pakken [Pillow](https://pypi.org/project/Pillow/) kan brukes til å tegne på bilder. Installer den med følgende kommando:
 
     ```sh
     pip3 install pillow
     ```
 
-    Hvis du bruker en virtuell IoT-enhet, sørg for å kjøre dette fra det aktiverte virtuelle miljøet.
+    Hvis du bruker en virtuell IoT-enhet, må du sørge for å kjøre dette fra det aktiverte virtuelle miljøet.
 
-1. Legg til følgende import-setning øverst i `app.py`-filen:
+1. Legg til følgende importsetning øverst i `app.py` filen:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
@@ -44,7 +44,7 @@ Som et nyttig feilsøkingssteg kan du ikke bare skrive ut avgrensningsboksene, m
 
     Dette importerer kode som trengs for å redigere bildet.
 
-1. Legg til følgende kode på slutten av `app.py`-filen:
+1. Legg til følgende kode på slutten av `app.py` filen:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Som et nyttig feilsøkingssteg kan du ikke bare skrive ut avgrensningsboksene, m
         im.save('image.jpg')
     ```
 
-    Denne koden åpner bildet som ble lagret tidligere for redigering. Den går deretter gjennom prediksjonene, henter avgrensningsboksene, og beregner koordinatet nederst til høyre ved hjelp av verdiene fra avgrensningsboksene fra 0-1. Disse konverteres deretter til bildepiksler ved å multiplisere med den relevante dimensjonen til bildet. For eksempel, hvis venstre verdi var 0.5 på et bilde som var 600 piksler bredt, ville dette bli konvertert til 300 (0.5 x 600 = 300).
+    Denne koden åpner bildet som ble lagret tidligere, for redigering. Deretter går den gjennom prediksjonene, henter avgrensningsboksene og beregner koordinatene nederst til høyre ved hjelp av verdiene fra 0 til 1 i avgrensningsboksene. Disse konverteres deretter til bildepikselkoordinater ved å multiplisere med den aktuelle bildedimensjonen. Hvis for eksempel venstreverdien var 0,5 i et bilde som var 600 piksler bredt, ville den bli konvertert til 300 (0,5 x 600 = 300).
 
-    Hver avgrensningsboks tegnes på bildet med en rød linje. Til slutt lagres det redigerte bildet, og det originale bildet overskrives.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Kjør appen med kameraet rettet mot noe lager på en hylle. Du vil se filen `image.jpg` i VS Code explorer, og du vil kunne velge den for å se avgrensningsboksene.
+1. Kjør appen med kameraet rettet mot noen varer i en hylle. Du vil se `image.jpg` filen i VS Code-utforskeren, og du kan velge den for å se avgrensningsboksene.
 
     ![4 bokser med tomatpuré med avgrensningsbokser rundt hver boks](../../../../../translated_images/no/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Tell lagerbeholdning
+## Tell lagerbeholdningen
 
-I bildet vist ovenfor har avgrensningsboksene en liten overlapping. Hvis denne overlappingen var mye større, kan avgrensningsboksene indikere det samme objektet. For å telle objektene riktig, må du ignorere bokser med betydelig overlapping.
+På bildet ovenfor overlapper avgrensningsboksene litt. Hvis denne overlappingen var mye større, kunne avgrensningsboksene vise til det samme objektet. For å telle objektene riktig må du ignorere bokser med betydelig overlapping.
 
-### Oppgave - tell lagerbeholdning og ignorer overlapping
+### Oppgave – tell lagerbeholdningen uten å ta med overlapping
 
-1. Pip-pakken [Shapely](https://pypi.org/project/Shapely/) kan brukes til å beregne overlapping. Hvis du bruker en Raspberry Pi, må du først installere et bibliotekavhengighet:
+1. Pip-pakken [Shapely](https://pypi.org/project/Shapely/) kan brukes til å beregne skjæringsområdet. Hvis du bruker en Raspberry Pi, må du først installere en bibliotekavhengighet:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Installer Shapely Pip-pakken:
+1. Installer Pip-pakken Shapely:
 
     ```sh
     pip3 install shapely
     ```
 
-    Hvis du bruker en virtuell IoT-enhet, sørg for å kjøre dette fra det aktiverte virtuelle miljøet.
+    Hvis du bruker en virtuell IoT-enhet, må du sørge for å kjøre dette fra det aktiverte virtuelle miljøet.
 
-1. Legg til følgende import-setning øverst i `app.py`-filen:
+1. Legg til følgende importsetning øverst i `app.py` filen:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Dette importerer kode som trengs for å lage polygoner for å beregne overlapping.
+    Dette importerer kode som trengs for å opprette polygoner og beregne overlapping.
 
-1. Over koden som tegner avgrensningsboksene, legg til følgende kode:
+1. Legg til følgende kode over koden som tegner avgrensningsboksene:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Dette definerer prosentandelen overlapping som er tillatt før avgrensningsboksene anses som det samme objektet. 0.20 definerer en 20% overlapping.
+    Dette definerer hvor stor prosentvis overlapping som tillates før avgrensningsboksene regnes som det samme objektet. 0.20 tilsvarer 20 % overlapping.
 
-1. For å beregne overlapping ved hjelp av Shapely, må avgrensningsboksene konverteres til Shapely-polygoner. Legg til følgende funksjon for å gjøre dette:
+1. For å beregne overlapping med Shapely må avgrensningsboksene konverteres til Shapely-polygoner. Legg til følgende funksjon for å gjøre dette:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ I bildet vist ovenfor har avgrensningsboksene en liten overlapping. Hvis denne o
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Dette lager et polygon ved hjelp av avgrensningsboksen til en prediksjon.
+    Dette oppretter et polygon ved hjelp av avgrensningsboksen til en prediksjon.
 
-1. Logikken for å fjerne overlappende objekter innebærer å sammenligne alle avgrensningsboksene, og hvis noen par av prediksjoner har avgrensningsbokser som overlapper mer enn terskelen, slettes en av prediksjonene. For å sammenligne alle prediksjonene, sammenligner du prediksjon 1 med 2, 3, 4, osv., deretter 2 med 3, 4, osv. Følgende kode gjør dette:
+1. Logikken for å fjerne overlappende objekter går ut på å sammenligne alle avgrensningsboksene og slette én av prediksjonene hvis et prediksjonspar har avgrensningsbokser som overlapper mer enn terskelverdien. For å sammenligne alle prediksjonene sammenligner du prediksjon 1 med 2, 3, 4 osv., deretter 2 med 3, 4 osv. Følgende kode gjør dette:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ I bildet vist ovenfor har avgrensningsboksene en liten overlapping. Hvis denne o
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Overlappingen beregnes ved hjelp av Shapely-metoden `Polygon.intersection` som returnerer et polygon som har overlappingen. Arealet beregnes deretter fra dette polygonet. Denne overlappingsterskelen er ikke en absolutt verdi, men må være en prosentandel av avgrensningsboksen, så den minste avgrensningsboksen finnes, og overlappingsterskelen brukes til å beregne hvilket areal overlappingen kan ha for ikke å overskride prosentandelen overlappingsterskelen til den minste avgrensningsboksen. Hvis overlappingen overskrider dette, blir prediksjonen markert for sletting.
+    Overlappingen beregnes ved hjelp av Shapely- `Polygon.intersection` metoden, som returnerer et polygon som dekker overlappingen. Deretter beregnes arealet ut fra dette polygonet. Denne overlappingsterskelen er ikke en absolutt verdi, men må være en prosentandel av avgrensningsboksen. Derfor finner man den minste avgrensningsboksen og bruker overlappingsterskelen til å beregne hvilket areal overlappingen kan ha uten å overskride prosentgrensen for den minste avgrensningsboksen. Hvis overlappingen overskrider denne grensen, markeres prediksjonen for sletting.
 
-    Når en prediksjon er markert for sletting, trenger den ikke å bli sjekket igjen, så den indre løkken bryter ut for å sjekke neste prediksjon. Du kan ikke slette elementer fra en liste mens du itererer gjennom den, så avgrensningsboksene som overlapper mer enn terskelen legges til i listen `to_delete`, og slettes deretter til slutt.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Til slutt skrives lagerbeholdningen ut til konsollen. Dette kan deretter sendes til en IoT-tjeneste for å varsle hvis lagerbeholdningen er lav. All denne koden er før avgrensningsboksene tegnes, så du vil se lagerprediksjonene uten overlappinger på de genererte bildene.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Dette er en veldig enkel måte å fjerne overlappinger på, ved bare å fjerne den første i et overlappende par. For produksjonskode vil du sannsynligvis legge til mer logikk her, som å vurdere overlappinger mellom flere objekter, eller hvis en avgrensningsboks er inneholdt av en annen.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Kjør appen med kameraet rettet mot noe lager på en hylle. Utdataene vil indikere antall avgrensningsbokser uten overlappinger som overskrider terskelen. Prøv å justere verdien `overlap_threshold` for å se prediksjoner bli ignorert.
+1. Kjør appen med kameraet rettet mot noen varer i en hylle. Resultatet viser antallet avgrensningsbokser uten overlapping som overskrider terskelverdien. Prøv å justere `overlap_threshold` verdien for å se hvilke prediksjoner som ignoreres.
 
-> 💁 Du finner denne koden i mappen [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) eller [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Du finner denne koden i mappen [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) eller [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Programmet ditt for telling av lagerbeholdning var en suksess!
+😀 Lagerbeholdningstelleren din fungerer som den skal!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

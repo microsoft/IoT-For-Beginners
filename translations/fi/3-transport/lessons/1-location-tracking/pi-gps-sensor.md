@@ -1,60 +1,60 @@
-# Lue GPS-data - Raspberry Pi
+# GPS-tietojen lukeminen – Raspberry Pi
 
-Tässä osassa oppituntia lisäät GPS-anturin Raspberry Pi:hin ja luet sen antamia arvoja.
+Tässä oppitunnin osassa lisäät Raspberry Pi -laitteeseesi GPS-anturin ja luet siitä arvoja.
 
 ## Laitteisto
 
 Raspberry Pi tarvitsee GPS-anturin.
 
-Käytettävä anturi on [Grove GPS Air530 -anturi](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tämä anturi voi yhdistyä useisiin GPS-järjestelmiin nopean ja tarkan sijainnin määrittämiseksi. Anturi koostuu kahdesta osasta - anturin ydinelektroniikasta ja ulkoisesta antennista, joka on yhdistetty ohuella johdolla satelliittien radiotaajuuksien vastaanottamiseksi.
+Käytettävä anturi on [Grove GPS Air530 -anturi](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tässä anturissa voidaan käyttää useita GPS-järjestelmiä, joten paikannus on nopea ja tarkka. Anturissa on kaksi osaa: anturin elektroniikka ja ohuella johdolla siihen liitetty ulkoinen antenni, joka vastaanottaa satelliittien radioaaltoja.
 
-Tämä on UART-anturi, joten se lähettää GPS-dataa UARTin kautta.
+Tämä on UART-anturi, joten se lähettää GPS-tietoja UART-yhteyden kautta.
 
-## Yhdistä GPS-anturi
+## GPS-anturin yhdistäminen
 
-Grove GPS -anturi voidaan yhdistää Raspberry Pi:hin.
+Grove GPS -anturin voi yhdistää Raspberry Pi -laitteeseen.
 
-### Tehtävä - yhdistä GPS-anturi
+### Tehtävä – yhdistä GPS-anturi
 
 Yhdistä GPS-anturi.
 
 ![Grove GPS -anturi](../../../../../translated_images/fi/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Työnnä Grove-kaapelin toinen pää GPS-anturin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Liitä Grove-kaapelin toinen pää GPS-anturin liitäntään. Kaapeli sopii siihen vain yhdellä tavalla.
 
-1. Kun Raspberry Pi on sammutettu, yhdistä Grove-kaapelin toinen pää UART-liittimeen, joka on merkitty **UART** Grove Base -hatissa, joka on kiinnitetty Pi:hin. Tämä liitin sijaitsee keskimmäisellä rivillä, SD-korttipaikan puolella, USB-porttien ja Ethernet-liittimen vastakkaisella puolella.
+1. Kun Raspberry Pi on sammutettuna, liitä Grove-kaapelin toinen pää Pi-laitteeseen kiinnitetyn Grove Base -hatin UART-liitäntään, jossa lukee **UART** . Tämä liitäntä on keskimmäisellä rivillä SD-korttipaikan puoleisessa reunassa, vastakkaisessa päässä USB-portteihin ja Ethernet-liitäntään nähden.
 
-    ![Grove GPS -anturi yhdistetty UART-liittimeen](../../../../../translated_images/fi/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![Grove GPS -anturi yhdistettynä UART-liitäntään](../../../../../translated_images/fi/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Aseta GPS-anturi niin, että siihen kiinnitetty antenni on näkyvissä taivaalle - mieluiten avoimen ikkunan vieressä tai ulkona. On helpompi saada selkeämpi signaali, kun antennin edessä ei ole esteitä.
+1. Sijoita GPS-anturi niin, että siihen liitetyllä antennilla on esteetön näkymä taivaalle – mieluiten avoimen ikkunan viereen tai ulos. Selkeä signaali on helpompi saada, kun antennin tiellä ei ole mitään.
 
-## Ohjelmoi GPS-anturi
+## GPS-anturin ohjelmointi
 
-Raspberry Pi voidaan nyt ohjelmoida käyttämään liitettyä GPS-anturia.
+Nyt Raspberry Pi voidaan ohjelmoida käyttämään siihen liitettyä GPS-anturia.
 
-### Tehtävä - ohjelmoi GPS-anturi
+### Tehtävä – ohjelmoi GPS-anturi
 
 Ohjelmoi laite.
 
-1. Käynnistä Pi ja odota, että se käynnistyy.
+1. Käynnistä Pi ja odota, että se käynnistyy
 
-1. GPS-anturissa on kaksi LED-valoa - sininen LED, joka vilkkuu, kun dataa lähetetään, ja vihreä LED, joka vilkkuu sekunnin välein, kun satelliiteista vastaanotetaan dataa. Varmista, että sininen LED vilkkuu, kun käynnistät Pi:n. Muutaman minuutin kuluttua vihreä LED alkaa vilkkua - jos ei, sinun täytyy ehkä siirtää antennia.
+1. GPS-anturissa on kaksi merkkivaloa: sininen valo vilkkuu, kun tietoja lähetetään, ja vihreä valo vilkkuu sekunnin välein, kun satelliiteilta vastaanotetaan tietoja. Varmista, että sininen valo vilkkuu, kun käynnistät Pi-laitteen. Vihreä valo alkaa vilkkua muutaman minuutin kuluttua. Jos näin ei käy, antennin paikkaa on ehkä muutettava.
 
-1. Käynnistä VS Code joko suoraan Pi:ssä tai yhdistä Remote SSH -laajennuksen kautta.
+1. Käynnistä VS Code suoraan Pi-laitteessa tai muodosta yhteys Remote SSH -laajennuksella.
 
-    > ⚠️ Voit viitata [ohjeisiin VS Coden asennuksesta ja käynnistämisestä oppitunnilla 1 tarvittaessa](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Katso tarvittaessa [oppitunnin 1 ohjeet VS Coden käyttöönottoon ja käynnistämiseen](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Uudemmissa Raspberry Pi -malleissa, jotka tukevat Bluetoothia, on ristiriita Bluetoothin käyttämän sarjaportin ja Grove UART -portin käyttämän sarjaportin välillä. Korjaa tämä seuraavasti:
+1. Uudemmissa Raspberry Pi -versioissa, jotka tukevat Bluetoothia, Bluetoothin käyttämän sarjaportin ja Grove UART -portin käyttämän sarjaportin välillä on ristiriita. Korjaa se seuraavasti:
 
-    1. VS Code -terminaalista muokkaa `/boot/config.txt` -tiedostoa käyttämällä `nano`-editoria seuraavalla komennolla:
+    1. Muokkaa VS Coden päätteessä tiedostoa `/boot/config.txt` komennolla `nano`, joka on sisäänrakennettu päätteen tekstieditori:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Tätä tiedostoa ei voi muokata VS Codessa, koska sinun täytyy käyttää `sudo`-oikeuksia, eli korotettuja käyttöoikeuksia. VS Code ei toimi näillä oikeuksilla.
+        > Tätä tiedostoa ei voi muokata VS Codessa, sillä sitä on muokattava komennolla `sudo` käyttöoikeuksilla eli korotetuilla käyttöoikeuksilla. VS Code ei toimi näillä käyttöoikeuksilla.
 
-    1. Käytä nuolinäppäimiä siirtyäksesi tiedoston loppuun ja kopioi alla oleva koodi tiedoston loppuun:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,53 +62,53 @@ Ohjelmoi laite.
         enable_uart=1
         ```
 
-        Voit liittää koodin käyttämällä laitteen normaaleja näppäinyhdistelmiä (`Ctrl+v` Windowsissa, Linuxissa tai Raspberry Pi OS:ssa, `Cmd+v` macOS:ssa).
+        Voit liittää tekstiä laitteesi tavallisilla pikanäppäimillä (`Ctrl+v` Windowsissa, Linuxissa tai Raspberry Pi OS:ssä, `Cmd+v` macOS:ssä).
 
-    1. Tallenna tiedosto ja poistu nanosta painamalla `Ctrl+x`. Paina `y`, kun sinulta kysytään, haluatko tallentaa muutetun puskurin, ja paina sitten `enter` vahvistaaksesi, että haluat korvata `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Jos teet virheen, voit poistua tallentamatta ja toistaa nämä vaiheet.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Muokkaa `/boot/cmdline.txt` -tiedostoa nanossa seuraavalla komennolla:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Tämä tiedosto sisältää useita avain/arvo-pareja, jotka on erotettu välilyönneillä. Poista kaikki avain/arvo-parit, joiden avain on `console`. Ne näyttävät todennäköisesti tältä:
+    1. Tiedostossa on useita avain/arvopareja, jotka on erotettu välilyönneillä. Poista kaikki avain/arvoparit, joiden avain on `console`. Ne näyttävät luultavasti jotakuinkin tältä:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Voit siirtyä näihin merkintöihin nuolinäppäimillä ja poistaa ne käyttämällä normaaleja `del`- tai `backspace`-näppäimiä.
+        Voit siirtyä näihin kohtiin nuolinäppäimillä ja poistaa ne tavallisilla `del` tai `backspace` näppäimillä.
 
-        Esimerkiksi, jos alkuperäinen tiedosto näyttää tältä:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        Uusi versio näyttää tältä:
+        Uuden version pitäisi näyttää tältä:
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Noudata yllä olevia ohjeita tallentaaksesi tiedoston ja poistuaksesi nanosta.
+    1. Tallenna tiedosto ja poistu nanosta yllä olevien ohjeiden mukaan
 
-    1. Käynnistä Pi uudelleen ja yhdistä VS Codeen, kun Pi on käynnistynyt.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. Luo terminaalista uusi kansio `pi`-käyttäjän kotihakemistoon nimeltä `gps-sensor`. Luo tiedosto tässä kansiossa nimeltä `app.py`.
+1. Luo päätteessä uusi kansio käyttäjän `pi` kotihakemistoon nimellä `gps-sensor`. Luo tähän kansioon tiedosto nimeltä `app.py`.
 
-1. Avaa tämä kansio VS Codessa.
+1. Avaa tämä kansio VS Codessa
 
-1. GPS-moduuli lähettää UART-dataa sarjaportin kautta. Asenna `pyserial` Pip-paketti, jotta voit kommunikoida sarjaportin kanssa Python-koodistasi:
+1. GPS-moduuli lähettää UART-tietoja sarjaportin kautta. Asenna `pyserial` Pip-paketti, jotta Python-koodisi voi käyttää sarjaporttia:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Lisää seuraava koodi `app.py`-tiedostoosi:
+1. Lisää seuraava koodi `app.py` tiedostoon:
 
     ```python
     import time
@@ -131,15 +131,15 @@ Ohjelmoi laite.
         time.sleep(1)
     ```
 
-    Tämä koodi tuo `serial`-moduulin `pyserial` Pip-paketista. Se yhdistää `/dev/ttyAMA0`-sarjaporttiin - tämä on Grove Pi Base Hatin UART-portin osoite. Se tyhjentää kaikki olemassa olevat tiedot tästä sarjayhteydestä.
+    Tämä koodi tuo `serial` moduulin `pyserial` Pip-paketista. Sitten se muodostaa yhteyden `/dev/ttyAMA0` sarjaporttiin – tämä on sen sarjaportin osoite, jota Grove Pi Base Hat käyttää UART-porttinaan. Tämän jälkeen se tyhjentää sarjayhteydessä olevat tiedot.
 
-    Seuraavaksi määritellään funktio nimeltä `print_gps_data`, joka tulostaa sille välitetyn rivin konsoliin.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Sitten koodi suorittaa ikuisen silmukan, jossa se lukee niin monta tekstiriviä kuin mahdollista sarjaportista jokaisessa silmukan kierrossa. Se kutsuu `print_gps_data`-funktiota jokaiselle riville.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Kun kaikki data on luettu, silmukka odottaa 1 sekunnin ja yrittää uudelleen.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Suorita tämä koodi. Näet GPS-anturin raakadataa, joka näyttää suunnilleen tältä:
+1. Suorita tämä koodi. Näet GPS-anturin raakadataa, esimerkiksi seuraavanlaista tulostetta:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Ohjelmoi laite.
     $BDGSV,1,1,00*68
     ```
 
-    > Jos saat seuraavat virheet, kun pysäytät ja käynnistät koodin uudelleen, lisää `try - except`-lohko while-silmukkaasi.
+    > Jos saat jonkin seuraavista virheistä pysäyttäessäsi ja käynnistäessäsi koodin uudelleen, lisää `try - except` lohko while-silmukkaasi.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Ohjelmoi laite.
     time.sleep(1)
     ```
 
-> 💁 Löydät tämän koodin [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) .
 
-😀 GPS-anturin ohjelmointi onnistui!
+😀 GPS-anturiohjelmasi toimii onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

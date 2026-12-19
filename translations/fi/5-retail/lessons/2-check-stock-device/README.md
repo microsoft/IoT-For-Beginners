@@ -1,182 +1,184 @@
-# Tarkista varasto IoT-laitteella
+# Varaston tarkistaminen IoT-laitteella
 
-![Tämän oppitunnin yleiskuvaus sketchnotena](../../../../../translated_images/fi/lesson-20.0211df9551a8abb3.webp)
+![Yleiskatsaus oppituntiin sketchnote-muodossa](../../../../../translated_images/fi/lesson-20.0211df9551a8abb3.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnoten tekijä: [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-## Ennakkokysely
+## Ennakkotesti
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Ennakkotesti](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Johdanto
 
-Edellisessä oppitunnissa opit objektintunnistuksen eri käyttötarkoituksista vähittäiskaupassa. Opit myös kouluttamaan objektintunnistimen tunnistamaan varastoa. Tässä oppitunnissa opit käyttämään objektintunnistinta IoT-laitteeltasi varaston laskemiseen.
+Edellisellä oppitunnilla opit objektintunnistuksen erilaisista käyttötavoista vähittäiskaupassa. Opit myös kouluttamaan objektintunnistimen tunnistamaan varastossa olevia tuotteita. Tällä oppitunnilla opit käyttämään objektintunnistinta IoT-laitteestasi käsin varaston laskemiseen.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsitellään seuraavia aiheita:
 
-* [Varaston laskeminen](../../../../../5-retail/lessons/2-check-stock-device)
-* [Kutsu objektintunnistinta IoT-laitteeltasi](../../../../../5-retail/lessons/2-check-stock-device)
-* [Rajauslaatikot](../../../../../5-retail/lessons/2-check-stock-device)
-* [Mallin uudelleenkoulutus](../../../../../5-retail/lessons/2-check-stock-device)
-* [Laske varasto](../../../../../5-retail/lessons/2-check-stock-device)
+* [Varaston laskeminen](#stock-counting)
+* [Objektintunnistimen kutsuminen IoT-laitteesta](#call-your-object-detector-from-your-iot-device)
+* [Rajauslaatikot](#bounding-boxes)
+* [Mallin uudelleenkouluttaminen](#retrain-the-model)
+* [Varaston laskeminen](#count-stock)
 
-> 🗑 Tämä on projektin viimeinen oppitunti, joten kun olet suorittanut tämän oppitunnin ja tehtävän, muista siivota pilvipalvelusi. Tarvitset palveluita tehtävän suorittamiseen, joten varmista, että teet sen ensin.
+> 🗑 Tämä on projektin viimeinen oppitunti. Kun olet suorittanut oppitunnin ja tehtävän, älä unohda siivota pilvipalveluitasi. Tarvitset palveluita tehtävän suorittamiseen, joten muista tehdä se ensin.
 >
-> Katso tarvittaessa [projektin siivousopas](../../../clean-up.md) saadaksesi ohjeita.
+> Katso tarvittaessa [projektin siivousoppaasta](../../../clean-up.md) ohjeet siihen, miten tämä tehdään.
 
 ## Varaston laskeminen
 
-Objektintunnistimia voidaan käyttää varaston tarkistamiseen, joko laskemalla varastoa tai varmistamalla, että varasto on oikeassa paikassa. IoT-laitteita, joissa on kamerat, voidaan sijoittaa ympäri kauppaa varaston valvontaan, alkaen tärkeistä paikoista, joissa tuotteiden täydennys on kriittistä, kuten alueista, joissa on pieni määrä arvokkaita tuotteita.
+Objektintunnistimia voidaan käyttää varaston tarkistamiseen joko laskemalla tuotteita tai varmistamalla, että tuotteet ovat siellä, missä niiden kuuluukin olla. Kameroilla varustettuja IoT-laitteita voidaan sijoittaa eri puolille myymälää varaston valvontaa varten. Valvonta kannattaa aloittaa tärkeiltä alueilta, joissa tuotteiden täydentäminen on erityisen tärkeää, kuten paikoista, joissa on pieniä määriä arvokkaita tuotteita.
 
-Esimerkiksi, jos kamera osoittaa hyllyyn, joka voi pitää 8 tomaattipyreen purkkia, ja objektintunnistin havaitsee vain 7 purkkia, yksi puuttuu ja se täytyy täydentää.
+Jos kamera esimerkiksi kuvaa hyllyä, johon mahtuu 8 tomaattipyreetölkkiä, ja objektintunnistin havaitsee vain 7 tölkkiä, yksi puuttuu ja varastoa on täydennettävä.
 
-![7 tomaattipyreen purkkia hyllyllä, 4 ylhäällä ja 3 alhaalla](../../../../../translated_images/fi/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![Hyllyllä on 7 tomaattipyreetölkkiä: ylärivillä 4 ja sen alapuolella 3](../../../../../translated_images/fi/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Yllä olevassa kuvassa objektintunnistin on havainnut 7 tomaattipyreen purkkia hyllyllä, joka voi pitää 8 purkkia. IoT-laite ei ainoastaan voi lähettää ilmoitusta täydennystarpeesta, vaan se voi myös antaa tiedon puuttuvan tuotteen sijainnista, mikä on tärkeää, jos käytät robotteja hyllyjen täydennykseen.
+Yllä olevassa kuvassa objektintunnistin on havainnut 7 tomaattipyreetölkkiä hyllyllä, johon mahtuu 8 tölkkiä. IoT-laite voi ilmoittaa täydennystarpeesta ja jopa kertoa puuttuvan tuotteen sijainnin. Tämä on tärkeää tietoa, jos hyllyjen täydentämiseen käytetään robotteja.
 
-> 💁 Riippuen kaupasta ja tuotteen suosiosta, täydennystä ei todennäköisesti tehtäisi, jos vain yksi purkki puuttuu. Sinun täytyy rakentaa algoritmi, joka määrittää täydennystarpeen tuotteesi, asiakkaidesi ja muiden kriteerien perusteella.
+> 💁 Myymälästä ja tuotteen suosiosta riippuen varastoa ei luultavasti täydennettäisi, jos puuttuisi vain yksi tölkki. Sinun pitäisi kehittää algoritmi, joka määrittää täydennystarpeen tuotteiden, asiakkaiden ja muiden kriteerien perusteella.
 
-✅ Missä muissa tilanteissa voisit yhdistää objektintunnistuksen ja robotit?
+✅ Missä muissa tilanteissa objektintunnistusta ja robotteja voisi käyttää yhdessä?
 
-Joskus hyllyillä voi olla väärää varastoa. Tämä voi johtua inhimillisestä virheestä täydennyksen aikana tai asiakkaista, jotka muuttavat mielensä ostoksesta ja laittavat tuotteen takaisin ensimmäiseen vapaaseen paikkaan. Kun kyseessä on ei-pilaantuva tuote, kuten säilykkeet, tämä on ärsyttävää. Jos kyseessä on pilaantuva tuote, kuten pakasteet tai kylmätuotteet, tämä voi tarkoittaa, että tuotetta ei voi enää myydä, koska voi olla mahdotonta tietää, kuinka kauan tuote oli pois pakastimesta.
+Hyllyillä voi joskus olla vääriä tuotteita. Syynä voi olla ihmisen tekemä virhe varastoa täydennettäessä tai se, että asiakas muuttaa mielensä ostoksen suhteen ja palauttaa tuotteen ensimmäiseen vapaaseen paikkaan. Jos kyseessä on pilaantumaton tuote, kuten säilyke, tämä on lähinnä harmillista. Jos taas kyseessä on helposti pilaantuva tuote, kuten pakaste tai kylmätuote, tuotetta ei ehkä voida enää myydä, koska voi olla mahdotonta tietää, kuinka kauan se on ollut poissa pakastimesta.
 
-Objektintunnistusta voidaan käyttää havaitsemaan odottamattomia tuotteita, ja taas IoT-laite voi ilmoittaa ihmiselle tai robotille tuotteen palauttamisesta heti, kun se havaitaan.
+Objektintunnistuksella voidaan havaita väärissä paikoissa olevia tuotteita ja ilmoittaa ihmiselle tai robotille, että tuote on palautettava oikeaan paikkaan heti, kun se havaitaan.
 
-![Väärä maissipurkki tomaattipyreen hyllyllä](../../../../../translated_images/fi/stock-rogue-corn.be1f3ada8c457854.webp)
+![Yksittäinen maissipurkki tomaattipyreehyllyllä](../../../../../translated_images/fi/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Yllä olevassa kuvassa maissipurkki on laitettu hyllylle tomaattipyreen viereen. Objektintunnistin on havainnut tämän, jolloin IoT-laite voi ilmoittaa ihmiselle tai robotille purkin palauttamisesta oikeaan paikkaan.
+Yllä olevassa kuvassa maissipurkki on laitettu hyllylle tomaattipyreen viereen. Objektintunnistin on havainnut sen, joten IoT-laite voi ilmoittaa ihmiselle tai robotille, että purkki pitää palauttaa oikeaan paikkaansa.
 
-## Kutsu objektintunnistinta IoT-laitteeltasi
+## Objektintunnistimen kutsuminen IoT-laitteesta
 
-Edellisessä oppitunnissa kouluttamaasi objektintunnistinta voidaan kutsua IoT-laitteeltasi.
+Edellisellä oppitunnilla kouluttamaasi objektintunnistinta voi kutsua IoT-laitteestasi.
 
-### Tehtävä - julkaise objektintunnistimen iterointi
+### Tehtävä – julkaise objektintunnistimen iteraatio
 
-Iteroinnit julkaistaan Custom Vision -portaalista.
+Iteraatiot julkaistaan Custom Vision -portaalissa.
 
-1. Avaa Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai) ja kirjaudu sisään, jos et ole jo tehnyt niin. Avaa sitten `stock-detector`-projektisi.
+1. Avaa Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai) ja kirjaudu sisään, jos portaali ei ole jo avoinna. Avaa sitten `stock-detector` projektisi.
 
-1. Valitse **Performance**-välilehti ylävalikosta.
+1. Valitse **Performance** -välilehti yläreunan vaihtoehdoista
 
-1. Valitse uusin iterointi *Iterations*-listasta sivupalkista.
+1. Valitse uusin iteraatio *Iterations* -luettelosta sivupalkista
 
-1. Valitse iteroinnin **Publish**-painike.
+1. Valitse iteraation **Publish** -painike
 
-    ![Julkaisupainike](../../../../../translated_images/fi/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Publish-painike](../../../../../translated_images/fi/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. *Publish Model* -valintaikkunassa aseta *Prediction resource* viime oppitunnissa luomaasi `stock-detector-prediction`-resurssiin. Jätä nimi `Iteration2`:ksi ja valitse **Publish**-painike.
+1. Aseta *Publish Model* -valintaikkunassa *Prediction resource* -asetukseksi `stock-detector-prediction` edellisellä oppitunnilla luomasi resurssi. Jätä nimeksi `Iteration2`, ja valitse **Publish** -painike.
 
-1. Kun iterointi on julkaistu, valitse **Prediction URL** -painike. Tämä näyttää ennustuksen API:n tiedot, joita tarvitset mallin kutsumiseen IoT-laitteeltasi. Alempi osio on merkitty *If you have an image file*, ja nämä ovat tarvitsemasi tiedot. Kopioi näytetty URL, joka näyttää suunnilleen tältä:
+1. Kun julkaisu on valmis, valitse **Prediction URL** -painike. Näet ennuste-API:n tiedot, joita tarvitset kutsuaksesi mallia IoT-laitteestasi. Alemmassa osiossa lukee *If you have an image file*, , ja juuri näitä tietoja tarvitset. Kopioi näkyviin tuleva URL-osoite, joka näyttää suunnilleen tältä:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Missä `<location>` on sijainti, jonka käytit luodessasi Custom Vision -resurssin, ja `<id>` on pitkä ID, joka koostuu kirjaimista ja numeroista.
+    Jossa `<location>` on mukautettua Vision-resurssia luotaessa käyttämäsi sijainti, ja `<id>` on pitkä kirjaimista ja numeroista koostuva tunniste.
 
-    Kopioi myös *Prediction-Key*-arvo. Tämä on turvallinen avain, joka täytyy välittää mallia kutsuttaessa. Vain sovellukset, jotka välittävät tämän avaimen, voivat käyttää mallia, muut sovellukset hylätään.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Ennustuksen API-valintaikkuna, joka näyttää URL:n ja avaimen](../../../../../translated_images/fi/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/fi/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Kun uusi iterointi julkaistaan, sillä on eri nimi. Miten luulet, että IoT-laitteen käyttämä iterointi vaihdetaan?
+✅ Kun uusi iteraatio julkaistaan, sillä on eri nimi. Miten IoT-laitteen käyttämän iteraation voisi mielestäsi vaihtaa?
 
-### Tehtävä - kutsu objektintunnistinta IoT-laitteeltasi
+### Tehtävä – kutsu objektintunnistinta IoT-laitteesta
 
-Seuraa alla olevia ohjeita käyttääksesi objektintunnistinta IoT-laitteeltasi:
+Käytä objektintunnistinta IoT-laitteestasi seuraamalla alla olevaa sopivaa opasta:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalilaite](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Yksilevytietokone – Raspberry Pi/Virtuaalilaite](single-board-computer-object-detector.md)
 
 ## Rajauslaatikot
 
-Kun käytät objektintunnistinta, saat takaisin paitsi havaitut objektit niiden tunnisteiden ja todennäköisyyksien kanssa, myös objektien rajauslaatikot. Nämä määrittävät alueen, jossa objektintunnistin havaitsi objektin annetulla todennäköisyydellä.
+Kun käytät objektintunnistinta, saat havaittujen kohteiden tunnisteiden ja todennäköisyyksien lisäksi myös kohteiden rajauslaatikot. Ne määrittävät, mistä kohdasta objektintunnistin havaitsi kohteen annetulla todennäköisyydellä.
 
-> 💁 Rajauslaatikko on laatikko, joka määrittää alueen, joka sisältää havaitun objektin, laatikko, joka määrittää objektin rajat.
+> 💁 Rajauslaatikko on laatikko, joka määrittää havaitun kohteen sisältävän alueen eli kohteen rajat.
 
-Ennustuksen tulokset **Predictions**-välilehdellä Custom Visionissa sisältävät rajauslaatikot, jotka on piirretty kuvan päälle, joka lähetettiin ennustettavaksi.
+Ennusteen tuloksissa Custom Visionin **Predictions** -välilehdellä kuvaan piirretään rajauslaatikot.
 
-![4 tomaattipyreen purkkia hyllyllä, ennustukset 35.8%, 33.5%, 25.7% ja 16.6%](../../../../../translated_images/fi/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![Hyllyllä 4 tomaattipyreetölkkiä ja ennusteet niistä: havaintojen todennäköisyydet ovat 35,8 %, 33,5 %, 25,7 % ja 16,6 %](../../../../../translated_images/fi/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Yllä olevassa kuvassa havaittiin 4 tomaattipyreen purkkia. Tuloksissa punainen neliö on lisätty jokaisen havaitun objektin päälle, mikä osoittaa kuvan rajauslaatikon.
+Yllä olevassa kuvassa havaittiin 4 tomaattipyreetölkkiä. Tuloksissa kunkin kuvasta havaitun kohteen ympärillä on punainen neliö, joka ilmaisee kohteen rajauslaatikon.
 
-✅ Avaa ennustukset Custom Visionissa ja tarkista rajauslaatikot.
+✅ Avaa ennusteet Custom Visionissa ja tutustu rajauslaatikoihin.
 
-Rajauslaatikot määritetään neljällä arvolla - yläreuna, vasen reuna, korkeus ja leveys. Nämä arvot ovat asteikolla 0-1, mikä edustaa sijainteja prosentteina kuvan koosta. Alkuperä (0,0-sijainti) on kuvan vasen yläkulma, joten yläreunan arvo on etäisyys yläreunasta, ja rajauslaatikon alareuna on yläreuna plus korkeus.
+Rajauslaatikko määritetään neljällä arvolla: yläreuna, vasen reuna, korkeus ja leveys. Arvot ovat välillä 0–1, ja ne ilmaisevat sijainnit prosenttiosuutena kuvan koosta. Origo (eli sijainti 0,0) on kuvan vasemmassa yläkulmassa. Yläreunan arvo kertoo etäisyyden kuvan yläreunasta, ja rajauslaatikon alareuna saadaan lisäämällä yläreunan arvoon korkeus.
 
-![Rajauslaatikko tomaattipyreen purkin ympärillä](../../../../../translated_images/fi/bounding-box.1420a7ea0d3d15f7.webp)
+![Tomaattipyreetölkkiä ympäröivä rajauslaatikko](../../../../../translated_images/fi/bounding-box.1420a7ea0d3d15f7.webp)
 
-Yllä oleva kuva on 600 pikseliä leveä ja 800 pikseliä korkea. Rajauslaatikko alkaa 320 pikseliä alaspäin, mikä antaa yläreunan arvoksi 0.4 (800 x 0.4 = 320). Vasemmalta raja alkaa 240 pikseliä sivulle, mikä antaa vasemman reunan arvoksi 0.4 (600 x 0.4 = 240). Rajauslaatikon korkeus on 240 pikseliä, mikä antaa korkeuden arvoksi 0.3 (800 x 0.3 = 240). Rajauslaatikon leveys on 120 pikseliä, mikä antaa leveyden arvoksi 0.2 (600 x 0.2 = 120).
+Yllä olevan kuvan leveys on 600 pikseliä ja korkeus 800 pikseliä. Rajauslaatikon yläreuna alkaa 320 pikselin kohdalta, joten yläreunan koordinaatti on 0,4 (800 × 0,4 = 320). Vasemmalta mitattuna rajauslaatikko alkaa 240 pikselin kohdalta, joten vasemman reunan koordinaatti on 0,4 (600 × 0,4 = 240). Rajauslaatikon korkeus on 240 pikseliä, joten korkeuden arvo on 0,3 (800 × 0,3 = 240). Rajauslaatikon leveys on 120 pikseliä, joten leveyden arvo on 0,2 (600 × 0,2 = 120).
 
 | Koordinaatti | Arvo |
-| ------------ | ----: |
-| Yläreuna     | 0.4   |
-| Vasen reuna  | 0.4   |
-| Korkeus      | 0.3   |
-| Leveys       | 0.2   |
+| ---------- | ----: |
+| Yläreuna        | 0.4   |
+| Vasen reuna       | 0.4   |
+| Korkeus     | 0.3   |
+| Leveys      | 0.2   |
 
-Prosenttiarvojen käyttö asteikolla 0-1 tarkoittaa, että riippumatta kuvan koosta, rajauslaatikko alkaa 0.4 matkan päästä ylhäältä ja vasemmalta, ja sen korkeus on 0.3 ja leveys 0.2.
+Kun käytetään arvoja välillä 0–1, rajauslaatikko alkaa 0,4 kuvan leveydestä ja korkeudesta riippumatta siitä, minkä kokoiseksi kuva skaalataan. Sen korkeus on 0,3 ja leveys 0,2 kuvan mitoista.
 
-Voit käyttää rajauslaatikoita yhdessä todennäköisyyksien kanssa arvioidaksesi, kuinka tarkka havainto on. Esimerkiksi objektintunnistin voi havaita useita objekteja, jotka menevät päällekkäin, esimerkiksi havaitsemalla yhden purkin toisen sisällä. Koodisi voisi tarkistaa rajauslaatikot, ymmärtää, että tämä on mahdotonta, ja jättää huomiotta kaikki objektit, joilla on merkittävä päällekkäisyys muiden objektien kanssa.
+Rajauslaatikoita ja todennäköisyyksiä käyttämällä voidaan arvioida, kuinka tarkka havainto on. Objektintunnistin voi esimerkiksi havaita useita päällekkäisiä kohteita, kuten yhden tölkin toisen sisällä. Koodisi voi tarkastella rajauslaatikoita, päätellä, ettei tämä ole mahdollista, ja ohittaa kohteet, jotka ovat huomattavasti päällekkäin muiden kohteiden kanssa.
 
-![Kaksi rajauslaatikkoa päällekkäin tomaattipyreen purkin ympärillä](../../../../../translated_images/fi/overlap-object-detection.d431e03cae75072a.webp)
+![Kaksi päällekkäistä rajauslaatikkoa tomaattipyreetölkin ympärillä](../../../../../translated_images/fi/overlap-object-detection.d431e03cae75072a.webp)
 
-Yllä olevassa esimerkissä yksi rajauslaatikko osoittaa ennustetun tomaattipyreen purkin 78.3% todennäköisyydellä. Toinen rajauslaatikko on hieman pienempi ja sisällä ensimmäisessä laatikossa 64.3% todennäköisyydellä. Koodisi voi tarkistaa rajauslaatikot, nähdä niiden olevan täysin päällekkäisiä, ja jättää huomiotta alemman todennäköisyyden, koska ei ole mahdollista, että yksi purkki olisi toisen sisällä.
+Yllä olevassa esimerkissä yksi rajauslaatikko osoitti tomaattipyreetölkin ennusteen todennäköisyydeksi 78,3 %. Toinen, hieman pienempi rajauslaatikko oli ensimmäisen sisällä, ja sen todennäköisyys oli 64,3 %. Koodisi voi tarkistaa rajauslaatikot, havaita niiden olevan täysin päällekkäin ja ohittaa pienemmän todennäköisyyden, sillä yksi tölkki ei voi olla toisen sisällä.
 
-✅ Voitko keksiä tilanteen, jossa on validia havaita yksi objekti toisen sisällä?
+✅ Keksitkö tilanteen, jossa yhden kohteen havaitseminen toisen sisältä on oikein?
 
-## Mallin uudelleenkoulutus
+## Mallin uudelleenkouluttaminen
 
-Kuten kuvien luokittelijan kanssa, voit kouluttaa mallisi uudelleen käyttämällä IoT-laitteesi keräämiä tietoja. Näiden todellisten tietojen käyttö varmistaa, että mallisi toimii hyvin, kun sitä käytetään IoT-laitteelta.
+Kuten kuvien luokittelijan tapauksessa, voit kouluttaa mallisi uudelleen IoT-laitteellasi kerätyillä tiedoilla. Todellisista käyttötilanteista kerätty data varmistaa, että malli toimii hyvin IoT-laitteessasi.
 
-Toisin kuin kuvien luokittelijan kanssa, et voi vain merkitä kuvaa. Sen sijaan sinun täytyy tarkistaa jokainen mallin havaitsema rajauslaatikko. Jos laatikko on väärän asian ympärillä, se täytyy poistaa, ja jos se on väärässä paikassa, se täytyy säätää.
+Toisin kuin kuvien luokittelijan tapauksessa, et voi vain lisätä kuvaan tunnistetta. Sen sijaan sinun on tarkistettava jokainen mallin havaitsema rajauslaatikko. Jos laatikko on väärän kohteen ympärillä, se on poistettava. Jos se on väärässä kohdassa, sen sijaintia on korjattava.
 
-### Tehtävä - kouluta malli uudelleen
+### Tehtävä – kouluta malli uudelleen
 
-1. Varmista, että olet kerännyt joukon kuvia IoT-laitteeltasi.
+1. Varmista, että olet ottanut IoT-laitteellasi useita erilaisia kuvia.
 
-1. Valitse **Predictions**-välilehdeltä kuva. Näet punaisia laatikoita, jotka osoittavat havaittujen objektien rajauslaatikot.
+1. Valitse **Predictions** -välilehdellä kuva. Näet punaiset laatikot, jotka osoittavat havaittujen kohteiden rajauslaatikot.
 
-1. Käy läpi jokainen rajauslaatikko. Valitse se ensin, ja näet ponnahdusikkunan, joka näyttää tunnisteen. Käytä laatikon kulmien kahvoja säätääksesi kokoa tarvittaessa. Jos tunniste on väärä, poista se **X**-painikkeella ja lisää oikea tunniste. Jos rajauslaatikko ei sisällä objektia, poista se roskakori-painikkeella.
+1. Käy läpi jokainen rajauslaatikko. Valitse se ensin, niin näkyviin tulee ponnahdusikkuna, jossa näkyy tunniste. Säädä tarvittaessa kokoa rajauslaatikon kulmissa olevilla kahvoilla. Jos tunniste on väärä, poista se **X** -painikkeella ja lisää oikea tunniste. Jos rajauslaatikko ei sisällä kohdetta, poista se roskakoripainikkeella.
 
-1. Sulje editori, kun olet valmis, ja kuva siirtyy **Predictions**-välilehdeltä **Training Images**-välilehdelle. Toista prosessi kaikille ennustuksille.
+1. Kun olet valmis, sulje muokkausnäkymä. Kuva siirtyy **Predictions** -välilehdeltä **Training Images** -välilehdelle. Toista sama kaikille ennusteille.
 
-1. Käytä **Train**-painiketta kouluttaaksesi mallisi uudelleen. Kun se on koulutettu, julkaise iterointi ja päivitä IoT-laitteesi käyttämään uuden iteroinnin URL-osoitetta.
+1. Kouluta malli uudelleen valitsemalla **Train** -painike. Kun koulutus on valmis, julkaise iteraatio ja päivitä IoT-laitteesi käyttämään uuden iteraation URL-osoitetta.
 
-1. Ota koodi käyttöön uudelleen ja testaa IoT-laitteesi.
+1. Ota koodisi uudelleen käyttöön ja testaa IoT-laitteesi.
 
-## Laske varasto
+## Varaston laskeminen
 
-Käyttämällä havaittujen objektien määrää ja rajauslaatikoita yhdessä voit laskea hyllyllä olevan varaston.
+Hyllyllä olevat tuotteet voi laskea yhdistämällä havaittujen kohteiden määrän ja rajauslaatikot.
 
-### Tehtävä - laske varasto
+### Tehtävä – laske varasto
 
-Seuraa alla olevia ohjeita laskeaksesi varaston IoT-laitteesi objektintunnistimen tulosten avulla:
+Laske varasto IoT-laitteesi objektintunnistimen tulosten avulla seuraamalla alla olevaa sopivaa opasta:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalilaite](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Yksilevytietokone – Raspberry Pi/Virtuaalilaite](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Haaste
 
-Voitko havaita väärän varaston? Kouluta mallisi useilla objekteilla ja päivitä sovelluksesi ilmoittamaan, jos väärä varasto havaitaan.
+Pystytkö havaitsemaan väärät tuotteet? Kouluta mallisi useilla tuotteilla ja päivitä sitten sovelluksesi ilmoittamaan, jos se havaitsee väärän tuotteen.
 
-Ehkä voit viedä tämän pidemmälle ja havaita vierekkäiset varastot samalla hyllyllä ja nähdä, onko jotain laitettu väärään paikkaan määrittelemällä rajoituksia rajauslaatikoille.
+Voit viedä tätä vielä pidemmälle ja havaita vierekkäin samalla hyllyllä olevat tuotteet. Selvitä, onko jokin tuote laitettu väärään paikkaan määrittämällä rajauslaatikoille rajoitukset.
 
-## Jälkikysely
+## Lopputesti
 
-[Jälkikysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Lopputesti](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue lisää siitä, miten rakentaa kokonaisvaltainen varastontunnistusjärjestelmä [Out of stock detection at the edge pattern guide on Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Tutustu muihin tapoihin rakentaa kokonaisvaltaisia vähittäiskaupan ratkaisuja yhdistämällä erilaisia IoT- ja pilvipalveluita katsomalla tämä [Behind the scenes of a retail solution - Hands On! video on YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Lue lisää kokonaisvaltaisen varaston tunnistusjärjestelmän arkkitehtuurista oppaasta [Out of stock detection at the edge, joka on Microsoft Docsissa](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Tutustu muihin tapoihin rakentaa kokonaisvaltaisia vähittäiskaupan ratkaisuja yhdistelemällä erilaisia IoT- ja pilvipalveluita katsomalla tämän videon [Behind the scenes of a retail solution – Hands On! YouTubessa](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Tehtävä
 
-[Käytä objektintunnistinta reunalla](assignment.md)
+[Käytä objektintunnistinta reunalaitteessa](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

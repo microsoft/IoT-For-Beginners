@@ -1,49 +1,49 @@
-# Oversæt tale - Raspberry Pi
+# Oversæt tale – Raspberry Pi
 
-I denne del af lektionen skal du skrive kode for at oversætte tekst ved hjælp af oversættelsestjenesten.
+I denne del af lektionen skriver du kode til at oversætte tekst ved hjælp af oversættelsestjenesten.
 
-## Konverter tekst til tale ved hjælp af oversættelsestjenesten
+## Konvertér tekst til tale ved hjælp af oversættelsestjenesten
 
-REST API'en for taletjenesten understøtter ikke direkte oversættelser, men du kan bruge oversættelsestjenesten til at oversætte teksten, der genereres af tale-til-tekst-tjenesten, samt teksten til det talte svar. Denne tjeneste har et REST API, som du kan bruge til at oversætte teksten.
+REST API'et til taletjenesten understøtter ikke direkte oversættelser. I stedet kan du bruge Translator-tjenesten til at oversætte teksten, der genereres af tjenesten til talegenkendelse, samt teksten i det talte svar. Denne tjeneste har et REST API, som du kan bruge til at oversætte teksten.
 
-### Opgave - brug oversættelsesressourcen til at oversætte tekst
+### Opgave – brug Translator-ressourcen til at oversætte tekst
 
-1. Din smarte timer vil have 2 sprog indstillet - sproget på serveren, der blev brugt til at træne LUIS (det samme sprog bruges også til at opbygge beskeder til at tale til brugeren), og sproget, der tales af brugeren. Opdater variablen `language` til at være det sprog, som brugeren vil tale, og tilføj en ny variabel kaldet `server_language` for det sprog, der blev brugt til at træne LUIS:
+1. Din smarte timer har to sprog angivet – sproget på serveren, der blev brugt til at træne LUIS (det samme sprog bruges også til at opbygge de meddelelser, der skal siges til brugeren), og sproget, som brugeren taler. Opdater `language` -variablen, så den angiver det sprog, som brugeren taler, og tilføj en ny variabel kaldet `server_language` for sproget, der bruges til at træne LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Erstat `<user language>` med lokalitetsnavnet for det sprog, du vil tale, for eksempel `fr-FR` for fransk eller `zn-HK` for kantonesisk.
+    Erstat `<user language>` med lokalitetsnavnet for det sprog, du vil tale på, f.eks. `fr-FR` for fransk eller `zn-HK` for kantonesisk.
 
-    Erstat `<server language>` med lokalitetsnavnet for det sprog, der blev brugt til at træne LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Du kan finde en liste over de understøttede sprog og deres lokalitetsnavne i [Dokumentationen om sprog- og stemmestøtte på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Hvis du ikke taler flere sprog, kan du bruge en tjeneste som [Bing Translate](https://www.bing.com/translator) eller [Google Translate](https://translate.google.com) til at oversætte fra dit foretrukne sprog til et andet sprog. Disse tjenester kan derefter afspille lyd af den oversatte tekst.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > For eksempel, hvis du træner LUIS på engelsk, men ønsker at bruge fransk som brugersprog, kan du oversætte sætninger som "set a 2 minute and 27 second timer" fra engelsk til fransk ved hjælp af Bing Translate og derefter bruge knappen **Lyt til oversættelse** til at tale oversættelsen ind i din mikrofon.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Knappen lyt til oversættelse på Bing Translate](../../../../../translated_images/da/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/da/bing-translate.348aa796d6efe2a9.webp)
 
-1. Tilføj oversættelses-API-nøglen under `speech_api_key`:
+1. Tilføj Translator API-nøglen under `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Erstat `<key>` med API-nøglen for din oversættelsestjenesteressource.
+    Erstat `<key>` med API-nøglen til din Translator-tjenesteressource.
 
-1. Over funktionen `say`, definer en funktion `translate_text`, der vil oversætte tekst fra serversproget til brugersproget:
+1. Over `say` funktionen skal du definere en `translate_text` funktion, der oversætter tekst fra serversproget til brugersproget:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Fra- og til-sprogene sendes til denne funktion - din app skal konvertere fra brugersprog til serversprog, når den genkender tale, og fra serversprog til brugersprog, når den giver talte svar.
+    Fra- og til-sprogene sendes til denne funktion – din app skal konvertere fra brugersproget til serversproget, når den genkender tale, og fra serversproget til brugersproget, når den giver talte tilbagemeldinger.
 
-1. Inde i denne funktion, definer URL'en og headers for REST API-kaldet:
+1. Definér URL-adressen og overskrifterne til REST API-kaldet i denne funktion:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ REST API'en for taletjenesten understøtter ikke direkte oversættelser, men du 
     }
     ```
 
-    URL'en for dette API er ikke lokalitetsspecifik, i stedet sendes lokaliteten som en header. API-nøglen bruges direkte, så i modsætning til taletjenesten er der ikke behov for at hente en adgangstoken fra token-udsteder-API'en.
+    URL-adressen til dette API afhænger ikke af placeringen. I stedet angives placeringen i en overskrift. API-nøglen bruges direkte, så i modsætning til taletjenesten er der ikke behov for at hente et adgangstoken fra tokenudstederens API.
 
-1. Definer derefter parametrene og kroppen for kaldet:
+1. Definér parametrene og brødteksten til kaldet nedenunder:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ REST API'en for taletjenesten understøtter ikke direkte oversættelser, men du 
     }]
     ```
 
-    `params` definerer parametrene, der skal sendes til API-kaldet, og sender fra- og til-sprog. Dette kald vil oversætte tekst fra `from`-sproget til `to`-sproget.
+    De `params` definerer de parametre, der skal sendes til API-kaldet, herunder fra- og til-sprogene. Dette kald oversætter tekst på `from` sproget til `to` sproget.
 
-    `body` indeholder teksten, der skal oversættes. Dette er en array, da flere tekstblokke kan oversættes i samme kald.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Foretag kaldet til REST API'et, og få svaret:
+1. Kald REST API'et, og hent svaret:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Svaret, der kommer tilbage, er en JSON-array med ét element, der indeholder oversættelserne. Dette element har en array for oversættelser af alle de elementer, der blev sendt i kroppen.
+    Svaret er et JSON-array med ét element, der indeholder oversættelserne. Dette element har et array med oversættelser af alle de elementer, der blev sendt i brødteksten.
 
     ```json
     [
@@ -95,13 +95,13 @@ REST API'en for taletjenesten understøtter ikke direkte oversættelser, men du 
     ]
     ```
 
-1. Returner egenskaben `text` fra den første oversættelse fra det første element i arrayet:
+1. Returnér egenskaben `test` fra den første oversættelse i det første element i arrayet:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Opdater `while True`-løkken til at oversætte teksten fra kaldet til `convert_speech_to_text` fra brugersproget til serversproget:
+1. Opdatér `while True` løkken, så den oversætter teksten fra kaldet til `convert_speech_to_text` fra brugersproget til serversproget:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ REST API'en for taletjenesten understøtter ikke direkte oversættelser, men du 
         device_client.send_message(message)
     ```
 
-    Denne kode udskriver også de originale og oversatte versioner af teksten til konsollen.
+    Denne kode udskriver også de oprindelige og oversatte versioner af teksten i konsollen.
 
-1. Opdater funktionen `say` til at oversætte teksten, der skal siges, fra serversproget til brugersproget:
+1. Opdatér `say` funktionen, så den oversætter teksten, der skal siges, fra serversproget til brugersproget:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ REST API'en for taletjenesten understøtter ikke direkte oversættelser, men du 
         play_speech(speech)
     ```
 
-    Denne kode udskriver også de originale og oversatte versioner af teksten til konsollen.
+    Denne kode udskriver også de oprindelige og oversatte versioner af teksten i konsollen.
 
-1. Kør din kode. Sørg for, at din funktionsapp kører, og anmod om en timer på brugersproget, enten ved at tale det sprog selv eller ved at bruge en oversættelsesapp.
+1. Kør din kode. Sørg for, at din funktionsapp kører, og bed om en timer på brugersproget – enten ved selv at tale sproget eller ved at bruge en oversættelsesapp.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ REST API'en for taletjenesten understøtter ikke direkte oversættelser, men du 
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 På grund af de forskellige måder at sige noget på på forskellige sprog, kan du få oversættelser, der er lidt anderledes end de eksempler, du gav LUIS. Hvis dette er tilfældet, tilføj flere eksempler til LUIS, gen-træn og gen-udgiv modellen.
+    > 💁 Da man udtrykker sig på forskellige måder på forskellige sprog, kan du få oversættelser, der afviger lidt fra eksemplerne, du gav LUIS. Hvis det er tilfældet, skal du tilføje flere eksempler til LUIS, træne modellen igen og derefter publicere den igen.
 
-> 💁 Du kan finde denne kode i [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi)-mappen.
+> Du kan finde denne kode i mappen [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) mappen.
 
-😀 Dit flersprogede timerprogram var en succes!
+😀 Dit flersprogede timerprogram fungerede!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

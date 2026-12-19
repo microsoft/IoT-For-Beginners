@@ -1,65 +1,65 @@
-# Tunnista läheisyys - Virtuaalinen IoT-laitteisto
+# Läheisyyden tunnistaminen – virtuaalinen IoT-laitteisto
 
-Tässä oppitunnin osassa lisäät läheisyyssensorin virtuaaliseen IoT-laitteeseesi ja luet sen mittaamia etäisyyksiä.
+Tässä oppitunnin osassa lisäät virtuaaliseen IoT-laitteeseesi läheisyysanturin ja luet sen mittaaman etäisyyden.
 
 ## Laitteisto
 
-Virtuaalinen IoT-laite käyttää simuloitua etäisyyssensoria.
+Virtuaalinen IoT-laite käyttää simuloitua etäisyysanturia.
 
-Fyysisessä IoT-laitteessa käyttäisit sensoria, jossa on lasermittausmoduuli etäisyyden havaitsemiseksi.
+Fyysisessä IoT-laitteessa käyttäisit etäisyyden tunnistamiseen laseretäisyysmittausmoduulilla varustettua anturia.
 
-### Lisää etäisyyssensori CounterFitiin
+### Etäisyysanturin lisääminen CounterFitiin
 
-Jotta voit käyttää virtuaalista etäisyyssensoria, sinun täytyy lisätä sellainen CounterFit-sovellukseen.
+Virtuaalisen etäisyysanturin käyttämistä varten sinun on lisättävä sellainen CounterFit-sovellukseen
 
-#### Tehtävä - lisää etäisyyssensori CounterFitiin
+#### Tehtävä – etäisyysanturin lisääminen CounterFitiin
 
-Lisää etäisyyssensori CounterFit-sovellukseen.
+Lisää etäisyysanturi CounterFit-sovellukseen.
 
-1. Avaa `fruit-quality-detector`-koodi VS Codessa ja varmista, että virtuaaliympäristö on aktivoitu.
+1. Avaa `fruit-quality-detector` -koodi VS Codessa ja varmista, että virtuaaliympäristö on aktivoitu.
 
-1. Asenna lisäpaketti Pipin kautta, jotta voit asentaa CounterFit-shimin, joka simuloi [rpi-vl53l0x Pip -pakettia](https://pypi.org/project/rpi-vl53l0x/). Tämä Python-paketti on suunniteltu toimimaan [VL53L0X time-of-flight -etäisyyssensorin](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/) kanssa. Varmista, että asennat tämän terminaalista, jossa virtuaaliympäristö on aktivoitu.
+1. Asenna ylimääräinen Pip-paketti CounterFit-sovittimen asentamiseksi. Sovitin voi käyttää etäisyysantureita simuloimalla [rpi-vl53l0x Pip -paketti](https://pypi.org/project/rpi-vl53l0x/), Python-paketti, joka käyttää [VL53L0X-lentoaikaetäisyysanturia](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Varmista, että asennat tämän pääteikkunasta, jossa virtuaaliympäristö on aktivoitu.
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. Varmista, että CounterFit-verkkosovellus on käynnissä.
+1. Varmista, että CounterFit-verkkosovellus on käynnissä
 
-1. Luo etäisyyssensori:
+1. Luo etäisyysanturi:
 
-    1. *Sensors*-paneelin *Create sensor* -laatikossa avaa *Sensor type* -valikko ja valitse *Distance*.
+    1. Avaa *Luo anturi* -ruutu *Anturit* -paneelissa, avaa *Anturin tyyppi* -ruudun pudotusvalikko ja valitse *Etäisyys*.
 
-    1. Jätä *Units* arvoksi `Millimeter`.
+    1. Jätä *Yksiköt* arvoon `Millimeter`
 
-    1. Tämä sensori on I²C-sensori, joten aseta osoitteeksi `0x29`. Jos käyttäisit fyysistä VL53L0X-sensoria, sen osoite olisi kovakoodattu tähän arvoon.
+    1. Tämä anturi on I<sup>2</sup>C-anturi, joten aseta osoitteeksi `0x29`. Jos käyttäisit fyysistä VL53L0X-anturia, sen osoite olisi kiinteästi asetettu tähän arvoon.
 
-    1. Valitse **Add**-painike luodaksesi etäisyyssensorin.
+    1. Valitse **Lisää** -painike luodaksesi etäisyysanturin
 
-    ![Etäisyyssensorin asetukset](../../../../../translated_images/fi/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
+    ![Etäisyysanturin asetukset](../../../../../translated_images/fi/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    Etäisyyssensori luodaan ja se näkyy sensorilistassa.
+    Etäisyysanturi luodaan, ja se ilmestyy anturiluetteloon.
 
-    ![Luotu etäisyyssensori](../../../../../translated_images/fi/counterfit-distance-sensor.079eefeeea0b68af.webp)
+    ![Luotu etäisyysanturi](../../../../../translated_images/fi/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
-## Ohjelmoi etäisyyssensori
+## Etäisyysanturin ohjelmointi
 
-Virtuaalinen IoT-laite voidaan nyt ohjelmoida käyttämään simuloitua etäisyyssensoria.
+Virtuaalinen IoT-laite voidaan nyt ohjelmoida käyttämään simuloitua etäisyysanturia.
 
-### Tehtävä - ohjelmoi time-of-flight -sensori
+### Tehtävä – lentoaika-anturin ohjelmointi
 
-1. Luo uusi tiedosto `fruit-quality-detector`-projektissa nimeltä `distance-sensor.py`.
+1. Luo uusi tiedosto `fruit-quality-detector` projektiin nimeltä `distance-sensor.py`.
 
-    > 💁 Helppo tapa simuloida useita IoT-laitteita on tehdä jokainen eri Python-tiedostossa ja ajaa ne samanaikaisesti.
+    > 💁 Helppo tapa simuloida useita IoT-laitteita on tehdä kullekin oma Python-tiedosto ja suorittaa ne sitten samanaikaisesti.
 
-1. Aloita yhteys CounterFitiin seuraavalla koodilla:
+1. Muodosta yhteys CounterFitiin seuraavalla koodilla:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Lisää tämän alle seuraava koodi:
+1. Lisää seuraava koodi tämän alle:
 
     ```python
     import time
@@ -67,18 +67,18 @@ Virtuaalinen IoT-laite voidaan nyt ohjelmoida käyttämään simuloitua etäisyy
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Tämä tuo käyttöön VL53L0X time-of-flight -sensorin kirjastoshimin.
+    Tämä tuo VL53L0X-lentoaikaetäisyysanturin anturikirjaston sovittimen käyttöön.
 
-1. Lisää tämän alle seuraava koodi sensorin käyttämiseksi:
+1. Lisää tämän alle seuraava koodi anturin käyttämiseksi:
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    Tämä koodi määrittelee etäisyyssensorin ja käynnistää sen.
+    Tämä koodi määrittää etäisyysanturin ja käynnistää sen.
 
-1. Lopuksi lisää loputon silmukka etäisyyksien lukemiseen:
+1. Lisää lopuksi loputon silmukka etäisyyksien lukemista varten:
 
     ```python
     while True:
@@ -87,13 +87,13 @@ Virtuaalinen IoT-laite voidaan nyt ohjelmoida käyttämään simuloitua etäisyy
         time.sleep(1)
     ```
 
-    Tämä koodi odottaa, että sensorilta on saatavilla arvo, ja tulostaa sen konsoliin.
+    Tämä koodi odottaa, että anturilta on luettavissa arvo, ja tulostaa sen sitten konsoliin.
 
-1. Aja tämä koodi.
+1. Suorita tämä koodi.
 
-    > 💁 Muista, että tämä tiedosto on nimeltään `distance-sensor.py`! Varmista, että ajat sen Pythonilla, et `app.py`:llä.
+    > 💁 Älä unohda, että tämän tiedoston nimi on `distance-sensor.py`! Suorita se Pythonilla, älä `app.py`.
 
-1. Näet etäisyysmittauksia konsolissa. Muuta arvoa CounterFitissä nähdäksesi sen muuttuvan tai käytä satunnaisia arvoja.
+1. Konsoliin ilmestyy etäisyysmittauksia. Muuta CounterFitin arvoa nähdäksesi, miten mittaustulos muuttuu, tai käytä satunnaisia arvoja.
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,11 +102,13 @@ Virtuaalinen IoT-laite voidaan nyt ohjelmoida käyttämään simuloitua etäisyy
     Distance = 29 mm
     ```
 
-> 💁 Löydät tämän koodin [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) -kansiosta.
+> Löydät tämän koodin kansiosta [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) kansion sisältä.
 
-😀 Onnittelut, läheisyyssensorin ohjelmointi onnistui!
+😀 Läheisyysanturiohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

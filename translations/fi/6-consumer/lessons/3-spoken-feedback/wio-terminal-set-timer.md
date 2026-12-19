@@ -1,26 +1,26 @@
 # Aseta ajastin - Wio Terminal
 
-Tässä oppitunnin osassa kutsut palvelutonta koodiasi puheen ymmärtämiseksi ja asetat ajastimen Wio Terminal -laitteellesi tulosten perusteella.
+Tässä oppitunnin osassa kutsut palvelimetonta koodiasi puheen tulkitsemiseksi ja asetat Wio Terminaliin ajastimen tulosten perusteella.
 
 ## Aseta ajastin
 
-Puheesta tekstiksi -kutsusta palautuva teksti täytyy lähettää palveluttomaan koodiisi, jossa LUIS käsittelee sen ja palauttaa ajastimen sekuntimäärän. Tätä sekuntimäärää voidaan käyttää ajastimen asettamiseen.
+Puheesta tekstiksi -kutsusta palautuva teksti on lähetettävä palvelimettomaan koodiisi, jotta LUIS voi käsitellä sen ja palauttaa ajastimen sekuntimäärän. Tätä sekuntimäärää voidaan käyttää ajastimen asettamiseen.
 
-Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, joten ei ole olemassa standardeja ajastinluokkia, kuten Pythonissa tai muissa korkeamman tason kielissä. Sen sijaan voit käyttää ajastinkirjastoja, jotka toimivat mittaamalla kulunutta aikaa `loop`-funktiossa ja kutsumalla funktioita, kun aika on kulunut.
+Mikro-ohjaimet eivät tue Arduino-kielessä natiivisti useita säikeitä, joten niissä ei ole vakiomuotoisia ajastinluokkia, joita voisi löytää Pythonilla tai muilla korkeamman tason kielillä ohjelmoitaessa. Sen sijaan voit käyttää ajastinkirjastoja, jotka mittaavat kulunutta aikaa `loop` -funktion avulla ja kutsuvat funktioita, kun aika on kulunut.
 
-### Tehtävä - lähetä teksti palveluttomaan funktioon
+### Tehtävä – lähetä teksti palvelimettomaan funktioon
 
-1. Avaa `smart-timer`-projekti VS Codessa, jos se ei ole jo auki.
+1. Avaa `smart-timer` -projekti VS Codessa, jos se ei ole jo avoinna.
 
-1. Avaa `config.h`-otsikkotiedosto ja lisää URL funktiosovelluksellesi:
+1. Avaa `config.h` -otsikkotiedosto ja lisää siihen funktiosovelluksesi URL-osoite:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Korvaa `<URL>` funktiosovelluksesi URL-osoitteella, jonka sait viimeisen oppitunnin viimeisessä vaiheessa, osoittaen paikallisen koneesi IP-osoitteeseen, jossa funktiosovellus toimii.
+    Korvaa `<URL>` funktiosovelluksesi URL-osoitteella, jonka sait edellisen oppitunnin viimeisessä vaiheessa. Osoitteen tulee osoittaa paikallisen koneesi IP-osoitteeseen, jossa funktiosovellus on käynnissä.
 
-1. Luo uusi tiedosto `src`-kansioon nimeltä `language_understanding.h`. Tätä käytetään luokan määrittämiseen, joka lähettää tunnistetun puheen funktiosovelluksellesi ja muuntaa sen sekunneiksi LUIS:n avulla.
+1. Luo uusi tiedosto `src` -kansioon nimeltä `language_understanding.h`. Tätä käytetään luokan määrittämiseen tunnistetun puheen lähettämiseksi funktiosovellukseesi, jossa LUIS muuntaa sen sekunneiksi.
 
 1. Lisää tämän tiedoston alkuun seuraava:
 
@@ -35,9 +35,9 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
     #include "config.h"
     ```
 
-    Tämä sisältää tarvittavat otsikkotiedostot.
+    Tämä sisällyttää joitakin tarvittavia otsikkotiedostoja.
 
-1. Määritä luokka nimeltä `LanguageUnderstanding` ja julista tämän luokan instanssi:
+1. Määritä luokka nimeltä `LanguageUnderstanding`ja ilmoita tämän luokan ilmentymä:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Funktiosovelluksen kutsumiseksi sinun täytyy julistaa WiFi-asiakas. Lisää seuraava luokan `private`-osioon:
+1. Funktiosovelluksesi kutsumiseen tarvitset WiFi-asiakkaan. Lisää seuraava luokan `private` -osioon:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Julista `public`-osiossa metodi nimeltä `GetTimerDuration`, joka kutsuu funktiosovellusta:
+1. Lisää `public` -osioon metodi nimeltä `GetTimerDuration` funktiosovelluksen kutsumiseen:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
     }
     ```
 
-1. Lisää `GetTimerDuration`-metodiin seuraava koodi JSON:n rakentamiseksi, joka lähetetään funktiosovellukseen:
+1. Lisää `GetTimerDuration` -metodiin seuraava koodi funktiosovellukselle lähetettävän JSONin muodostamiseksi:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
     serializeJson(doc, body);
     ```
 
-    Tämä muuntaa `GetTimerDuration`-metodille välitetyn tekstin seuraavaksi JSON:ksi:
+    Tämä muuntaa `GetTimerDuration` -metodille välitetyn tekstin seuraavaksi JSONiksi:
 
     ```json
     {
@@ -83,7 +83,7 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
 
     missä `<text>` on funktiolle välitetty teksti.
 
-1. Lisää tämän alle seuraava koodi funktiosovelluksen kutsumiseksi:
+1. Lisää tämän alle seuraava koodi funktiosovelluksen kutsumista varten:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,7 +92,7 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Tämä tekee POST-pyynnön funktiosovellukseen, välittää JSON-rungon ja saa vastauskoodin.
+    Tämä tekee POST-pyynnön funktiosovellukselle, lähettää JSON-rungon ja saa vastauskoodin.
 
 1. Lisää tämän alle seuraava koodi:
 
@@ -116,7 +116,7 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
     }
     ```
 
-    Tämä koodi tarkistaa vastauskoodin. Jos se on 200 (onnistuminen), ajastimen sekuntimäärä haetaan vastausrungosta. Muussa tapauksessa virhe lähetetään sarjamonitoriin ja sekuntimääräksi asetetaan 0.
+    Tämä koodi tarkistaa vastauskoodin. Jos se on ((onnistuminen)), vastauksen rungosta haetaan ajastimen sekuntimäärä. Muussa tapauksessa sarjamonitoriin lähetetään virhe ja sekuntimääräksi asetetaan 0.
 
 1. Lisää tämän metodin loppuun seuraava koodi HTTP-yhteyden sulkemiseksi ja sekuntimäärän palauttamiseksi:
 
@@ -126,43 +126,43 @@ Mikrokontrollereilla ei ole natiivisti tukea useille säikeille Arduinossa, jote
     return seconds;
     ```
 
-1. Lisää `main.cpp`-tiedostoon tämän uuden otsikon sisällytys:
+1. Lisää `main.cpp` -tiedostoon tämä uusi otsikkotiedosto:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Kutsu `processAudio`-funktion lopussa `GetTimerDuration`-metodia ajastimen keston saamiseksi:
+1. Lisää `processAudio` -funktion loppuun `GetTimerDuration` -metodin kutsu ajastimen keston hakemiseksi:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Tämä muuntaa `SpeechToText`-luokan kutsusta saadun tekstin ajastimen sekuntimääräksi.
+    Tämä muuntaa kutsusta `SpeechToText` -luokalle tulevan tekstin ajastimen sekuntimääräksi.
 
-### Tehtävä - aseta ajastin
+### Tehtävä – aseta ajastin
 
 Sekuntimäärää voidaan käyttää ajastimen asettamiseen.
 
-1. Lisää seuraava kirjastoriippuvuus `platformio.ini`-tiedostoon ajastinkirjaston lisäämiseksi:
+1. Lisää seuraava kirjastoriippuvuus `platformio.ini` -tiedostoon ajastimen asettavan kirjaston lisäämiseksi:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Lisää sisällytysohje tälle kirjastolle `main.cpp`-tiedostoon:
+1. Lisää tämän kirjaston include-direktiivi `main.cpp` -tiedostoon:
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Lisää `processAudio`-funktion yläpuolelle seuraava koodi:
+1. Lisää seuraava koodi `processAudio` -funktion yläpuolelle:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Tämä koodi julistaa ajastimen nimeltä `timer`.
+    Tämä koodi määrittää ajastimen nimeltä `timer`.
 
 1. Lisää tämän alle seuraava koodi:
 
@@ -174,9 +174,9 @@ Sekuntimäärää voidaan käyttää ajastimen asettamiseen.
     }
     ```
 
-    Tämä `say`-funktio muuntaa tekstin puheeksi tulevaisuudessa, mutta toistaiseksi se vain kirjoittaa välitetyn tekstin sarjamonitoriin.
+    Tämä `say` -funktio muuntaa myöhemmin tekstin puheeksi, mutta toistaiseksi se kirjoittaa vain sille välitetyn tekstin sarjamonitoriin.
 
-1. Lisää `say`-funktion alle seuraava koodi:
+1. Lisää `say` -funktion alle seuraava koodi:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Sekuntimäärää voidaan käyttää ajastimen asettamiseen.
     }
     ```
 
-    Tämä on palautefunktio, joka kutsutaan, kun ajastin päättyy. Sille välitetään viesti, joka sanotaan ajastimen päättyessä. Ajastimet voivat toistua, ja tämä voidaan hallita palautearvon avulla - tämä palauttaa `false`, mikä kertoo ajastimelle, ettei sitä ajeta uudelleen.
+    Tämä on takaisinkutsufunktio, jota kutsutaan ajastimen umpeutuessa. Sille välitetään viesti, joka kerrotaan ajastimen umpeutuessa. Ajastimet voivat toistua, ja sitä voidaan hallita tämän takaisinkutsun palautusarvolla – tämä palauttaa `false`, jotta ajastin ei käynnisty uudelleen.
 
-1. Lisää seuraava koodi `processAudio`-funktion loppuun:
+1. Lisää seuraava koodi `processAudio` -funktion loppuun:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Sekuntimäärää voidaan käyttää ajastimen asettamiseen.
     int seconds = total_seconds % 60;
     ```
 
-    Tämä koodi tarkistaa sekuntien kokonaismäärän, ja jos se on 0, se palaa funktiokutsusta, jotta ajastimia ei aseteta. Se muuntaa sekuntien kokonaismäärän minuuteiksi ja sekunneiksi.
+    Tämä koodi tarkistaa sekuntien kokonaismäärän ja palautuu funktiokutsusta, jos se on 0, jolloin ajastimia ei aseteta. Sen jälkeen kokonaissekuntimäärä muunnetaan minuuteiksi ja sekunneiksi.
 
-1. Lisää tämän koodin alle seuraava koodi viestin luomiseksi, joka sanotaan ajastimen käynnistyessä:
+1. Lisää tämän koodin alle seuraava koodi viestin luomiseksi, joka kertoo ajastimen käynnistymisestä:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Sekuntimäärää voidaan käyttää ajastimen asettamiseen.
     begin_message += "timer started.";
     ```
 
-1. Lisää tämän alle vastaava koodi viestin luomiseksi, joka sanotaan ajastimen päättyessä:
+1. Lisää tämän alle vastaava koodi viestin luomiseksi, joka kertoo ajastimen umpeutumisesta:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,27 +238,27 @@ Sekuntimäärää voidaan käyttää ajastimen asettamiseen.
     end_message += "timer.";
     ```
 
-1. Tämän jälkeen sano ajastimen käynnistysviesti:
+1. Sano tämän jälkeen ajastimen käynnistymisviesti:
 
     ```cpp
     say(begin_message);
     ```
 
-1. Lisää tämän funktion loppuun ajastimen käynnistys:
+1. Käynnistä ajastin tämän funktion lopussa:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Tämä käynnistää ajastimen. Ajastin asetetaan millisekunteina, joten sekuntien kokonaismäärä kerrotaan 1 000:lla millisekunneiksi muuntamiseksi. `timerExpired`-funktio välitetään palautefunktiona, ja `end_message` välitetään argumenttina palautefunktiolle. Tämä palautefunktio hyväksyy vain `void *`-argumentteja, joten merkkijono muunnetaan asianmukaisesti.
+    Tämä käynnistää ajastimen. Ajastin määritetään millisekunteina, joten sekuntien kokonaismäärä kerrotaan 1 000:lla, jotta se muunnetaan millisekunneiksi. Funktiolle `timerExpired` välitetään takaisinkutsu, ja `end_message` välitetään argumenttina takaisinkutsulle. Tämä takaisinkutsu hyväksyy vain `void *` argumenttia, joten merkkijono muunnetaan sopivaan muotoon.
 
-1. Lopuksi ajastimen täytyy "tikittää", ja tämä tehdään `loop`-funktiossa. Lisää seuraava koodi `loop`-funktion loppuun:
+1. Lopuksi ajastimen on *tikittävä*, ja tämä tehdään `loop` -funktiossa. Lisää seuraava koodi `loop` -funktion loppuun:
 
     ```cpp
     timer.tick();
     ```
 
-1. Rakenna tämä koodi, lataa se Wio Terminal -laitteeseesi ja testaa sitä sarjamonitorin kautta. Kun näet `Ready` sarjamonitorissa, paina C-painiketta (vasemmalla puolella, lähimpänä virtakytkintä) ja puhu. 4 sekuntia ääntä tallennetaan, muunnetaan tekstiksi, lähetetään funktiosovellukseesi ja ajastin asetetaan. Varmista, että funktiosovelluksesi toimii paikallisesti.
+1. Käännä tämä koodi, lataa se Wio Terminaliin ja testaa sitä sarjamonitorin kautta. Kun näet `Ready` sarjamonitorissa, paina (vasemmalla puolella olevaa painiketta, joka on lähinnä virtakytkintä), ja puhu. Ääntä tallennetaan 4 sekuntia, muunnetaan tekstiksi ja lähetetään sitten funktiosovellukseesi, minkä jälkeen asetetaan ajastin. Varmista, että funktiosovelluksesi on käynnissä paikallisesti.
 
     Näet, milloin ajastin käynnistyy ja milloin se päättyy.
 
@@ -282,11 +282,13 @@ Sekuntimäärää voidaan käyttää ajastimen asettamiseen.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Löydät tämän koodin [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Ajastinohjelmasi onnistui!
+😀 Ajastinohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

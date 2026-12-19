@@ -1,32 +1,32 @@
-# Ohjaa yövaloa Internetin kautta - Wio Terminal
+# Ohjaa yövaloasi Internetin kautta – Wio Terminal
 
-Tässä osassa oppituntia tilaat komentoja, jotka lähetetään MQTT-välittäjältä Wio Terminal -laitteellesi.
+Tässä oppitunnin osassa tilaat MQTT-välittäjältä Wio Terminal -laitteellesi lähetettäviä komentoja.
 
-## Tilaa komennot
+## Tilaa komentoja
 
-Seuraava vaihe on tilata MQTT-välittäjän lähettämät komennot ja vastata niihin.
+Seuraavaksi tilaat MQTT-välittäjältä lähetettäviä komentoja ja reagoit niihin.
 
 ### Tehtävä
 
-Tilaa komennot.
+Tilaa komentoja.
 
-1. Avaa yövaloprojekti VS Code -ohjelmassa.
+1. Avaa yövaloprojekti VS Codessa.
 
-1. Lisää seuraava koodi `config.h`-tiedoston loppuun määrittääksesi komentojen aiheen nimen:
+1. Lisää seuraava koodi tiedoston `config.h` loppuun määrittääksesi komentojen aiheen:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` on aihe, johon laite tilaa saadakseen LED-komennot.
+    Vakio `SERVER_COMMAND_TOPIC` on aihe, johon laite tilaa vastaanottaakseen LED-komentoja.
 
-1. Lisää seuraava rivi `reconnectMQTTClient`-funktion loppuun, jotta komentoaihe tilataan, kun MQTT-asiakas yhdistetään uudelleen:
+1. Lisää seuraava rivi `reconnectMQTTClient` funktion loppuun tilataksesi komentoaiheen uudelleen, kun MQTT-asiakas muodostaa yhteyden uudelleen:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Lisää seuraava koodi `reconnectMQTTClient`-funktion alapuolelle.
+1. Lisää seuraava koodi `reconnectMQTTClient` funktion alapuolelle.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Tilaa komennot.
     }
     ```
 
-    Tämä funktio toimii palautteena, jonka MQTT-asiakas kutsuu, kun se vastaanottaa viestin palvelimelta.
+    Tämä funktio toimii takaisinkutsuna, jota MQTT-asiakas kutsuu vastaanottaessaan viestin palvelimelta.
 
-    Viesti vastaanotetaan 8-bittisten kokonaislukujen taulukkona, joten se täytyy muuntaa merkkitaulukoksi, jotta sitä voidaan käsitellä tekstinä.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Viesti sisältää JSON-dokumentin, joka dekoodataan ArduinoJson-kirjaston avulla. JSON-dokumentin `led_on`-ominaisuus luetaan, ja sen arvon perusteella LED sytytetään tai sammutetaan.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Lisää seuraava koodi `createMQTTClient`-funktioon:
+1. Lisää seuraava koodi `createMQTTClient` funktioon:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Tämä koodi asettaa `clientCallback`-funktion palautteeksi, joka kutsutaan, kun MQTT-välittäjältä vastaanotetaan viesti.
+    Tämä koodi asettaa `clientCallback` kutsuttavaksi takaisinkutsuksi, kun viesti vastaanotetaan MQTT-välittäjältä.
 
-    > 💁 `clientCallback`-käsittelijä kutsutaan kaikille tilatuille aiheille. Jos myöhemmin kirjoitat koodia, joka kuuntelee useita aiheita, voit saada aiheen, johon viesti lähetettiin, `topic`-parametrista, joka välitetään palautefunktiolle.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Lataa koodi Wio Terminal -laitteellesi ja käytä sarjamonitoria nähdäksesi valotasot, jotka lähetetään MQTT-välittäjälle.
+1. Lataa koodi Wio Terminal -laitteeseesi ja tarkastele Serial Monitorissa MQTT-välittäjälle lähetettäviä valotasoja.
 
-1. Säädä fyysisen tai virtuaalisen laitteen havaitsemia valotasoja. Näet viestien vastaanottamisen ja komentojen lähettämisen terminaalissa. Näet myös LEDin syttyvän ja sammuvan valotason mukaan.
+1. Muuta fyysisen tai virtuaalisen laitteesi havaitsemia valotasoja. Näet päätelaitteessa vastaanotettavia viestejä ja lähetettäviä komentoja. Näet myös LED-valon syttyvän ja sammuvan valotason mukaan.
 
-> 💁 Löydät tämän koodin [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) -kansiosta.
+> 💁 Tämä koodi löytyy [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) -kansiosta.
 
-😀 Olet onnistuneesti ohjelmoinut laitteesi vastaamaan MQTT-välittäjän komentoihin.
+😀 Olet onnistuneesti ohjelmoinut laitteesi reagoimaan MQTT-välittäjältä tuleviin komentoihin.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

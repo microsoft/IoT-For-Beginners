@@ -1,14 +1,14 @@
-# Koble IoT-enheten din til skyen - Virtuell IoT-maskinvare og Raspberry Pi
+# Koble IoT-enheten din til skyen – virtuell IoT-maskinvare og Raspberry Pi
 
-I denne delen av leksjonen skal du koble din virtuelle IoT-enhet eller Raspberry Pi til IoT Hub for å sende telemetri og motta kommandoer.
+I denne delen av leksjonen kobler du den virtuelle IoT-enheten din eller Raspberry Pi til IoT Hub for å sende telemetri og motta kommandoer.
 
-## Koble enheten din til IoT Hub
+## Koble enheten til IoT Hub
 
-Neste steg er å koble enheten din til IoT Hub.
+Neste trinn er å koble enheten til IoT Hub.
 
-### Oppgave - koble til IoT Hub
+### Oppgave – koble til IoT Hub
 
-1. Åpne mappen `soil-moisture-sensor` i VS Code. Sørg for at det virtuelle miljøet kjører i terminalen hvis du bruker en virtuell IoT-enhet.
+1. Åpne `soil-moisture-sensor` -mappen i VS Code. Pass på at det virtuelle miljøet kjører i terminalen hvis du bruker en virtuell IoT-enhet.
 
 1. Installer noen ekstra Pip-pakker:
 
@@ -16,19 +16,19 @@ Neste steg er å koble enheten din til IoT Hub.
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device` er et bibliotek for å kommunisere med IoT Hub.
+    `azure-iot-device` er et bibliotek for kommunikasjon med IoT Hub.
 
-1. Legg til følgende imports øverst i `app.py`-filen, under de eksisterende imports:
+1. Legg til følgende importer øverst i `app.py` -filen, under de eksisterende importene:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    Denne koden importerer SDK-en for å kommunisere med IoT Hub.
+    Denne koden importerer SDK-en for kommunikasjon med IoT Hub.
 
-1. Fjern linjen `import paho.mqtt.client as mqtt`, da dette biblioteket ikke lenger er nødvendig. Fjern all MQTT-kode, inkludert emnenavnene, all kode som bruker `mqtt_client` og `handle_command`. Behold `while True:`-løkken, men slett linjen `mqtt_client.publish` fra denne løkken.
+1. Fjern `import paho.mqtt.client as mqtt` -linjen, siden dette biblioteket ikke lenger trengs. Fjern all MQTT-koden, inkludert emnenavnene, all kode som bruker `mqtt_client` og `handle_command`. Behold `while True:` -løkken, bare slett `mqtt_client.publish` -linjen fra denne løkken.
 
-1. Legg til følgende kode under import-uttalelsene:
+1. Legg til følgende kode under importsetningene:
 
     ```python
     connection_string = "<connection string>"
@@ -36,9 +36,9 @@ Neste steg er å koble enheten din til IoT Hub.
 
     Erstatt `<connection string>` med tilkoblingsstrengen du hentet for enheten tidligere i denne leksjonen.
 
-    > 💁 Dette er ikke beste praksis. Tilkoblingsstrenger bør aldri lagres i kildekoden, da dette kan sjekkes inn i kildekodekontroll og bli funnet av hvem som helst. Vi gjør dette her for enkelhetens skyld. Ideelt sett bør du bruke noe som en miljøvariabel og et verktøy som [`python-dotenv`](https://pypi.org/project/python-dotenv/). Du vil lære mer om dette i en kommende leksjon.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. Under denne koden, legg til følgende for å opprette et enhetsklientobjekt som kan kommunisere med IoT Hub, og koble det til:
+1. Legg til følgende kode under dette for å opprette et enhetsklientobjekt som kan kommunisere med IoT Hub, og koble det til:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ Neste steg er å koble enheten din til IoT Hub.
     print('Connected')
     ```
 
-1. Kjør denne koden. Du vil se at enheten din kobler seg til.
+1. Kjør denne koden. Du vil se at enheten kobler seg til.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -59,26 +59,26 @@ Neste steg er å koble enheten din til IoT Hub.
 
 ## Send telemetri
 
-Nå som enheten din er koblet til, kan du sende telemetri til IoT Hub i stedet for til MQTT-brokeren.
+Nå som enheten er tilkoblet, kan du sende telemetri til IoT Hub i stedet for MQTT-megleren.
 
-### Oppgave - send telemetri
+### Oppgave – send telemetri
 
-1. Legg til følgende kode inne i `while True`-løkken, rett før sleep:
+1. Legg til følgende kode inne i `while True` -løkken, rett før sleep:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    Denne koden oppretter en IoT Hub-`Message` som inneholder jordfuktighetsavlesningen som en JSON-streng, og sender dette til IoT Hub som en enhet-til-sky-melding.
+    Denne koden oppretter en IoT Hub `Message` som inneholder jordfuktighetsmålingen som en JSON-streng, og sender den deretter til IoT Hub som en melding fra enhet til sky.
 
-## Håndtere kommandoer
+## Håndter kommandoer
 
-Enheten din må håndtere en kommando fra serverkoden for å kontrollere reléet. Dette sendes som en direkte metodeforespørsel.
+Enheten må håndtere en kommando fra serverkoden for å styre reléet. Denne sendes som en forespørsel om en direkte metode.
 
-## Oppgave - håndtere en direkte metodeforespørsel
+## Oppgave – håndter en forespørsel om direkte metode
 
-1. Legg til følgende kode før `while True`-løkken:
+1. Legg til følgende kode før `while True` -løkken:
 
     ```python
     def handle_method_request(request):
@@ -90,32 +90,34 @@ Enheten din må håndtere en kommando fra serverkoden for å kontrollere reléet
             relay.off()    
     ```
 
-    Dette definerer en metode, `handle_method_request`, som vil bli kalt når en direkte metode kalles av IoT Hub. Hver direkte metode har et navn, og denne koden forventer en metode kalt `relay_on` for å slå på reléet, og `relay_off` for å slå av reléet.
+    Dette definerer en metode, `handle_method_request`, som kalles når IoT Hub kaller en direkte metode. Hver direkte metode har et navn, og denne koden forventer en metode kalt `relay_on` for å slå på reléet, og `relay_off` for å slå av reléet.
 
-    > 💁 Dette kan også implementeres i en enkelt direkte metodeforespørsel, der ønsket tilstand for reléet sendes i en nyttelast som kan sendes med metodeforespørselen og er tilgjengelig fra `request`-objektet.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. Direkte metoder krever et svar for å informere den kallende koden om at de har blitt håndtert. Legg til følgende kode på slutten av `handle_method_request`-funksjonen for å opprette et svar på forespørselen:
+1. Direkte metoder krever et svar som forteller koden som kaller dem, at de er håndtert. Legg til følgende kode på slutten av `handle_method_request` -funksjonen for å opprette et svar på forespørselen:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    Denne koden sender et svar på den direkte metodeforespørselen med en HTTP-statuskode på 200, og sender dette tilbake til IoT Hub.
+    Denne koden sender et svar på forespørselen om direkte metode med HTTP-statuskoden 200, og sender dette tilbake til IoT Hub.
 
-1. Legg til følgende kode under denne funksjonsdefinisjonen:
+1. Legg til følgende kode under funksjonsdefinisjonen:
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    Denne koden forteller IoT Hub-klienten å kalle `handle_method_request`-funksjonen når en direkte metode kalles.
+    Denne koden ber IoT Hub-klienten om å kalle `handle_method_request` -funksjonen når en direkte metode kalles.
 
-> 💁 Du finner denne koden i mappen [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) eller [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device).
+> 💁 Du finner denne koden i [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) eller [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) -mappen.
 
-😀 Programmet for jordfuktighetssensoren din er nå koblet til IoT Hub!
+😀 Jordfuktighetssensorprogrammet ditt er koblet til IoT Hub!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

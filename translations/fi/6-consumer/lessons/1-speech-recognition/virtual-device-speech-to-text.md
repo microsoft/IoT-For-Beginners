@@ -1,16 +1,16 @@
-# Puheesta tekstiksi - Virtuaalinen IoT-laite
+# Puheesta tekstiksi – virtuaalinen IoT-laite
 
-Tässä osassa oppituntia kirjoitat koodia, joka muuntaa mikrofonistasi tallennetun puheen tekstiksi käyttämällä puhepalvelua.
+Tässä oppitunnin osassa kirjoitat koodia, jolla mikrofonistasi tallennettu puhe muunnetaan tekstiksi puhepalvelun avulla.
 
-## Muunna puhe tekstiksi
+## Puheen muuntaminen tekstiksi
 
-Windowsilla, Linuxilla ja macOS:llä puhepalveluiden Python SDK:ta voidaan käyttää mikrofonin kuuntelemiseen ja havaitun puheen muuntamiseen tekstiksi. Se kuuntelee jatkuvasti, tunnistaa äänitasot ja lähettää puheen tekstiksi muunnettavaksi, kun äänitaso laskee, esimerkiksi puheblokin lopussa.
+Windowsissa, Linuxissa ja macOS:ssä puhepalveluiden Python SDK:ta voidaan käyttää mikrofonin kuunteluun ja havaitun puheen muuntamiseen tekstiksi. Se kuuntelee jatkuvasti, tarkkailee äänenvoimakkuutta ja lähettää puheen muunnettavaksi tekstiksi, kun äänenvoimakkuus laskee, esimerkiksi puhejakson lopussa.
 
-### Tehtävä - muunna puhe tekstiksi
+### Tehtävä – puheen muuntaminen tekstiksi
 
-1. Luo tietokoneellesi uusi Python-sovellus kansioon nimeltä `smart-timer`, jossa on yksi tiedosto nimeltä `app.py` ja Python-virtuaaliympäristö.
+1. Luo tietokoneellesi uusi Python-sovellus kansioon nimeltä `smart-timer` ja lisää siihen yksi tiedosto nimeltä `app.py` sekä Python-virtuaaliympäristö.
 
-1. Asenna puhepalveluiden Pip-paketti. Varmista, että asennat tämän terminaalista, jossa virtuaaliympäristö on aktivoitu.
+1. Asenna puhepalveluiden Pip-paketti. Varmista, että asennat sen päätelaitteessa, jossa virtuaaliympäristö on aktivoitu.
 
     ```sh
     pip install azure-cognitiveservices-speech
@@ -23,13 +23,13 @@ Windowsilla, Linuxilla ja macOS:llä puhepalveluiden Python SDK:ta voidaan käyt
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Sinun täytyy päivittää Pip. Tee tämä seuraavalla komennolla ja yritä sitten asentaa paketti uudelleen:
+    > Pip on päivitettävä. Suorita seuraava komento ja yritä sitten asentaa paketti uudelleen
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Lisää seuraavat tuonnit `app.py`-tiedostoon:
+1. Lisää seuraavat tuonnit `app.py` tiedostoon:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Windowsilla, Linuxilla ja macOS:llä puhepalveluiden Python SDK:ta voidaan käyt
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Tämä tuo luokkia, joita käytetään puheen tunnistamiseen.
+    Tämä tuo käyttöön joitakin puheen tunnistamiseen käytettäviä luokkia.
 
-1. Lisää seuraava koodi määrittääksesi konfiguraation:
+1. Lisää seuraava koodi määritysten tekemistä varten:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Windowsilla, Linuxilla ja macOS:llä puhepalveluiden Python SDK:ta voidaan käyt
                                      speech_recognition_language=language)
     ```
 
-    Korvaa `<key>` puhepalvelusi API-avaimella. Korvaa `<location>` sijainnilla, jonka valitsit luodessasi puhepalveluresurssin.
+    Korvaa `<key>` puhepalvelusi API-avaimella. Korvaa `<location>` sijainnilla, jota käytit luodessasi puhepalveluresurssin.
 
-    Korvaa `<language>` kielen paikallisella nimellä, jolla aiot puhua, esimerkiksi `en-GB` englannille tai `zn-HK` kantoninkiinaksi. Löydät luettelon tuetuista kielistä ja niiden paikallisista nimistä [Microsoftin dokumentaatiosta kieli- ja äänituen osiossa](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Tämä konfiguraatio luo `SpeechConfig`-objektin, jota käytetään puhepalveluiden konfigurointiin.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Lisää seuraava koodi luodaksesi puhetunnistimen:
+1. Lisää seuraava koodi puheentunnistimen luomista varten:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Puhetunnistin toimii taustasäikeessä, kuunnellen ääntä ja muuntaen havaitun puheen tekstiksi. Voit saada tekstin käyttämällä takaisinsoittotoimintoa (callback function) - toimintoa, jonka määrität ja välität tunnistimelle. Joka kerta, kun puhe havaitaan, takaisinsoittoa kutsutaan. Lisää seuraava koodi määrittääksesi takaisinsoiton ja välitä tämä tunnistimelle sekä määritä toiminto tekstin käsittelyyn ja sen kirjoittamiseen konsoliin:
+1. Puheentunnistin toimii taustasäikeessä, kuuntelee ääntä ja muuntaa siinä olevan puheen tekstiksi. Voit saada tekstin käyttämällä takaisinkutsufunktiota – itse määrittelemääsi funktiota, jonka välität tunnistimelle. Aina kun puhetta havaitaan, takaisinkutsufunktiota kutsutaan. Lisää seuraava koodi takaisinkutsufunktion määrittämiseksi ja sen välittämiseksi tunnistimelle. Määritä lisäksi funktio, joka käsittelee tekstin ja kirjoittaa sen konsoliin:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Windowsilla, Linuxilla ja macOS:llä puhepalveluiden Python SDK:ta voidaan käyt
     recognizer.recognized.connect(recognized)
     ```
 
-1. Tunnistin alkaa kuunnella vain, kun käynnistät sen nimenomaisesti. Lisää seuraava koodi käynnistääksesi tunnistuksen. Tämä toimii taustalla, joten sovelluksesi tarvitsee myös äärettömän silmukan, joka nukkuu pitääkseen sovelluksen käynnissä.
+1. Tunnistin alkaa kuunnella vasta, kun käynnistät sen nimenomaisesti. Lisää seuraava koodi tunnistuksen käynnistämiseksi. Tämä toimii taustalla, joten sovelluksesi tarvitsee myös loputtoman silmukan, joka nukkuu pitääkseen sovelluksen käynnissä.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Windowsilla, Linuxilla ja macOS:llä puhepalveluiden Python SDK:ta voidaan käyt
         time.sleep(1)
     ```
 
-1. Suorita tämä sovellus. Puhu mikrofoniin, ja ääni muunnetaan tekstiksi, joka tulostetaan konsoliin.
+1. Suorita tämä sovellus. Puhu mikrofoniisi, niin tekstiksi muunnettu ääni tulostetaan konsoliin.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Windowsilla, Linuxilla ja macOS:llä puhepalveluiden Python SDK:ta voidaan käyt
     Welcome to IoT for beginners.
     ```
 
-    Kokeile erilaisia lauseita sekä lauseita, joissa sanat kuulostavat samalta mutta tarkoittavat eri asioita. Esimerkiksi, jos puhut englantia, sano 'I want to buy two bananas and an apple too' ja huomaa, kuinka se käyttää oikeaa to, two ja too sanan kontekstin, ei vain äänen perusteella.
+    Kokeile erilaisia lauseita, myös sellaisia, joissa sanat kuulostavat samoilta mutta joilla on eri merkitykset. Jos esimerkiksi puhut englantia, sano ”I want to buy two bananas and an apple too” ja huomaa, kuinka asiayhteys saa sen valitsemaan oikein sanat to, two ja too pelkän ääntämyksen sijaan.
 
-> 💁 Löydät tämän koodin [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
-😀 Puheesta tekstiksi -ohjelmasi onnistui!
+😀 Puheen tekstiksi muuntava ohjelmasi toimii onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

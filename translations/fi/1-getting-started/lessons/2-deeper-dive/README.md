@@ -1,268 +1,273 @@
-# Syvällisempi katsaus IoT:hen
+# Syväsukellus IoT:hen
 
-![Tämän oppitunnin sketchnote](../../../../../translated_images/fi/lesson-2.324b0580d620c25e.webp)
+![Tämän oppitunnin yleiskatsaus sketchnotena](../../../../../translated_images/fi/lesson-2.324b0580d620c25e.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnoten laatinut [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-Tämä oppitunti oli osa [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) [Microsoft Reactorilta](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti koostui kahdesta videosta: tunnin mittaisesta oppitunnista ja tunnin mittaisesta toimistotunnista, jossa syvennyttiin oppitunnin osiin ja vastattiin kysymyksiin.
+Tämä oppitunti pidettiin osana [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) järjestäjänä [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti koostui kahdesta videosta: tunnin mittaisesta oppitunnista ja tunnin mittaisesta vastaanotosta, jossa syvennyttiin oppitunnin aiheisiin ja vastattiin kysymyksiin.
 
-[![Oppitunti 2: Syvällisempi katsaus IoT:hen](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
+[![Oppitunti 2: Syväsukellus IoT:hen](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![Oppitunti 2: Syvällisempi katsaus IoT:hen - Toimistotunti](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![Oppitunti 2: Syväsukellus IoT:hen – vastaanotto](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
-> 🎥 Klikkaa yllä olevia kuvia katsoaksesi videot
+> 🎥 Napsauta yllä olevia kuvia katsoaksesi videot
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
 
 ## Johdanto
 
-Tässä oppitunnissa syvennytään joihinkin edellisen oppitunnin käsitteisiin.
+Tässä oppitunnissa syvennytään joihinkin edellisellä oppitunnilla käsiteltyihin käsitteisiin.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsittelemme seuraavia aiheita:
 
-* [IoT-sovelluksen komponentit](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Syvällisempi katsaus mikrokontrollereihin](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Syvällisempi katsaus yksikorttitietokoneisiin](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [IoT-sovelluksen osat](#components-of-an-iot-application)
+* [Syväsukellus mikro-ohjaimiin](#deeper-dive-into-microcontrollers)
+* [Syväsukellus yksilevytietokoneisiin](#deeper-dive-into-single-board-computers)
 
-## IoT-sovelluksen komponentit
+## IoT-sovelluksen osat
 
-IoT-sovelluksen kaksi pääkomponenttia ovat *Internet* ja *laite*. Tarkastellaan näitä kahta komponenttia tarkemmin.
+IoT-sovelluksen kaksi osaa ovat *Internet* ja *laite*. Tarkastellaan näitä kahta osaa hieman tarkemmin.
 
 ### Laite
 
 ![Raspberry Pi 4](../../../../../translated_images/fi/raspberry-pi-4.fd4590d308c3d456.webp)
 
-IoT:n **laite**-osa viittaa laitteeseen, joka voi olla vuorovaikutuksessa fyysisen maailman kanssa. Nämä laitteet ovat yleensä pieniä, edullisia tietokoneita, jotka toimivat alhaisilla nopeuksilla ja kuluttavat vähän virtaa – esimerkiksi yksinkertaisia mikrokontrollereita, joissa on vain kilotavuja RAM-muistia (verrattuna PC:n gigatavuihin) ja jotka toimivat vain muutamilla sadoilla megahertseillä (verrattuna PC:n gigahertseihin). Ne voivat kuluttaa niin vähän virtaa, että ne voivat toimia viikkoja, kuukausia tai jopa vuosia paristoilla.
+IoT:n **laite** osalla tarkoitetaan fyysisen maailman kanssa vuorovaikutukseen kykenevää laitetta. Nämä laitteet ovat yleensä pieniä ja edullisia tietokoneita, jotka toimivat hitaasti ja kuluttavat vähän virtaa – esimerkiksi yksinkertaisia mikro-ohjaimia, joissa on kilotavuja RAM-muistia (toisin kuin PC:ssä, jossa sitä on gigatavuja) ja joiden toimintataajuus on vain muutamia satoja megahertsejä (toisin kuin PC:n gigahertsit), mutta jotka kuluttavat toisinaan niin vähän virtaa, että ne voivat toimia paristoilla viikkoja, kuukausia tai jopa vuosia.
 
-Nämä laitteet ovat vuorovaikutuksessa fyysisen maailman kanssa joko käyttämällä antureita ympäristönsä tietojen keräämiseen tai ohjaamalla ulostuloja tai toimilaitteita fyysisten muutosten tekemiseksi. Tyypillinen esimerkki on älykäs termostaatti – laite, jossa on lämpötila-anturi, tapa asettaa haluttu lämpötila, kuten säädin tai kosketusnäyttö, ja yhteys lämmitys- tai jäähdytysjärjestelmään, joka voidaan kytkeä päälle, kun havaittu lämpötila on halutun alueen ulkopuolella. Lämpötila-anturi havaitsee, että huone on liian kylmä, ja toimilaite kytkee lämmityksen päälle.
+Nämä laitteet ovat vuorovaikutuksessa fyysisen maailman kanssa joko keräämällä tietoa ympäristöstään antureiden avulla tai tekemällä fyysisiä muutoksia ohjaamalla lähtöjä tai toimilaitteita. Tyypillinen esimerkki on älykäs termostaatti: laitteessa on lämpötila-anturi, keino asettaa haluttu lämpötila esimerkiksi säätimellä tai kosketusnäytöllä sekä yhteys lämmitys- tai jäähdytysjärjestelmään, joka voidaan käynnistää, kun mitattu lämpötila on halutun vaihteluvälin ulkopuolella. Lämpötila-anturi havaitsee huoneen olevan liian kylmä, ja toimilaite käynnistää lämmityksen.
 
-![Kaavio, jossa lämpötila ja säädin ovat IoT-laitteen syötteitä, ja lämmittimen ohjaus on ulostulo](../../../../../translated_images/fi/basic-thermostat.a923217fd1f37e5a.webp)
+![Kaavio, jossa lämpötila ja säädin ovat IoT-laitteen syötteitä ja lämmittimen ohjaus sen lähtö](../../../../../translated_images/fi/basic-thermostat.a923217fd1f37e5a.webp)
 
-IoT-laitteina voi toimia valtava määrä erilaisia laitteita, yksinkertaisista antureista yleiskäyttöisiin laitteisiin, jopa älypuhelimeesi! Älypuhelin voi käyttää antureita ympäristönsä havaitsemiseen ja toimilaitteita vuorovaikutukseen maailman kanssa – esimerkiksi GPS-anturia sijaintisi havaitsemiseen ja kaiutinta navigointiohjeiden antamiseen määränpäähän.
+IoT-laitteina voi toimia hyvin monenlaisia laitteita: yksittäistä asiaa mittaavasta tarkoitukseen suunnitellusta laitteistosta yleiskäyttöisiin laitteisiin ja jopa älypuhelimeesi! Älypuhelin voi tunnistaa ympäröivää maailmaa antureiden avulla ja olla vuorovaikutuksessa sen kanssa toimilaitteiden avulla – esimerkiksi GPS-anturin avulla se voi määrittää sijaintisi ja kaiuttimen avulla antaa navigointiohjeita määränpäähän.
 
-✅ Mieti muita järjestelmiä, joita sinulla on ympärilläsi ja jotka lukevat tietoja anturista ja käyttävät niitä päätöksentekoon. Yksi esimerkki voisi olla uunin termostaatti. Löydätkö lisää?
+✅ Mieti ympärilläsi olevia muita järjestelmiä, jotka lukevat anturin tietoja ja tekevät niiden perusteella päätöksiä. Yksi esimerkki on uunin termostaatti. Keksitkö lisää?
 
 ### Internet
 
-IoT-sovelluksen **Internet**-osa koostuu sovelluksista, joihin IoT-laite voi yhdistää lähettääkseen ja vastaanottaakseen tietoja, sekä muista sovelluksista, jotka voivat käsitellä IoT-laitteen tietoja ja auttaa tekemään päätöksiä siitä, mitä pyyntöjä lähettää IoT-laitteen toimilaitteille.
+IoT-sovelluksen **Internet-** puoli koostuu sovelluksista, joihin IoT-laite voi muodostaa yhteyden lähettääkseen ja vastaanottaakseen tietoja, sekä muista sovelluksista, jotka voivat käsitellä IoT-laitteen tietoja ja auttaa päättämään, mitä pyyntöjä IoT-laitteen toimilaitteille lähetetään.
 
-Tyypillinen kokoonpano voisi olla jonkinlainen pilvipalvelu, johon IoT-laite yhdistää. Tämä pilvipalvelu hoitaa esimerkiksi tietoturvan, vastaanottaa viestejä IoT-laitteelta ja lähettää viestejä takaisin laitteelle. Tämä pilvipalvelu yhdistyy sitten muihin sovelluksiin, jotka voivat käsitellä tai tallentaa anturitietoja tai käyttää anturitietoja muiden järjestelmien tietojen kanssa päätöksenteossa.
+Tyypillinen ratkaisu olisi jonkinlainen pilvipalvelu, johon IoT-laite muodostaa yhteyden. Pilvipalvelu huolehtii esimerkiksi tietoturvasta, vastaanottaa viestejä IoT-laitteelta ja lähettää viestejä takaisin laitteelle. Pilvipalvelu muodostaisi sitten yhteyden muihin sovelluksiin, jotka voivat käsitellä tai tallentaa anturitietoja tai käyttää niitä yhdessä muiden järjestelmien tietojen kanssa päätösten tekemiseen.
 
-Laitteet eivät myöskään aina yhdistä suoraan Internetiin WiFi- tai langallisten yhteyksien kautta. Jotkut laitteet käyttävät mesh-verkkoja keskustellakseen keskenään Bluetoothin kaltaisten teknologioiden avulla, yhdistyen keskittimen kautta, jolla on Internet-yhteys.
+Laitteet eivät myöskään aina muodosta itse suoraa yhteyttä Internetiin Wi-Fi- tai langallisen yhteyden kautta. Jotkin laitteet käyttävät silmäverkkoyhteyttä viestiäkseen keskenään esimerkiksi Bluetoothin avulla ja muodostavat yhteyden Internetiin kytketyn keskuslaitteen kautta.
 
-Esimerkkinä älykkäästä termostaatista, termostaatti yhdistyy kodin WiFi-verkon kautta pilvipalveluun. Se lähettää lämpötilatiedot tähän pilvipalveluun, josta ne tallennetaan jonkinlaiseen tietokantaan, jolloin kodinomistaja voi tarkistaa nykyiset ja aiemmat lämpötilat puhelinsovelluksella. Toinen pilvipalvelu tietää, mikä lämpötila kodinomistajaa miellyttää, ja lähettää viestejä IoT-laitteelle pilvipalvelun kautta kertoakseen lämmitysjärjestelmälle, milloin se kytketään päälle tai pois päältä.
+Älytermostaattiesimerkissä termostaatti muodostaisi kodin Wi-Fi-yhteyden avulla yhteyden pilvessä toimivaan pilvipalveluun. Se lähettäisi lämpötilatiedot tähän pilvipalveluun, josta ne tallennettaisiin tietokantaan. Näin kodin omistaja voisi tarkastella nykyisiä ja aiempia lämpötiloja puhelinsovelluksella. Toinen pilvipalvelu tietäisi, minkä lämpötilan kodin omistaja haluaa, ja lähettäisi pilvipalvelun kautta viestejä takaisin IoT-laitteelle kertoakseen lämmitysjärjestelmälle, milloin se käynnistetään tai sammutetaan.
 
-![Kaavio, jossa lämpötila ja säädin ovat IoT-laitteen syötteitä, IoT-laite on kaksisuuntaisessa yhteydessä pilveen, joka puolestaan on kaksisuuntaisessa yhteydessä puhelimeen, ja lämmittimen ohjaus on ulostulo IoT-laitteesta](../../../../../translated_images/fi/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![Kaavio, jossa lämpötila ja säädin ovat IoT-laitteen syötteitä, IoT-laite viestii kaksisuuntaisesti pilven kanssa ja pilvi puolestaan kaksisuuntaisesti puhelimen kanssa, ja IoT-laite ohjaa lähtönä lämmitintä](../../../../../translated_images/fi/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-Älykkäämpi versio voisi käyttää pilvessä olevaa tekoälyä ja tietoja muista IoT-laitteisiin liitetyistä antureista, kuten tilan käyttöä havaitsevista antureista, sekä tietoja, kuten säätietoja ja jopa kalenteriasi, tehdäkseen päätöksiä lämpötilan asettamisesta älykkäästi. Esimerkiksi se voisi kytkeä lämmityksen pois päältä, jos kalenterisi mukaan olet lomalla, tai säätää lämmitystä huonekohtaisesti sen mukaan, mitä huoneita käytät, oppien datasta ajan myötä tarkemmaksi.
+Vielä älykkäämpi versio voisi hyödyntää pilvessä tekoälyä ja muista IoT-laitteista kerättyjä tietoja, kuten huoneiden käyttöä tunnistavien läsnäoloantureiden tietoja, sekä säätietoja ja jopa kalenteriasi päättääkseen, miten lämpötila kannattaa asettaa älykkäästi. Se voisi esimerkiksi sammuttaa lämmityksen, jos kalenteristasi käy ilmi, että olet lomalla, tai sammuttaa lämmityksen huone kerrallaan sen mukaan, mitä huoneita käytät, ja oppia tiedoista yhä tarkemmaksi ajan mittaan.
 
-![Kaavio, jossa useita lämpötila-antureita ja säädin ovat IoT-laitteen syötteitä, IoT-laite on kaksisuuntaisessa yhteydessä pilveen, joka puolestaan on kaksisuuntaisessa yhteydessä puhelimeen, kalenteriin ja säätietopalveluun, ja lämmittimen ohjaus on ulostulo IoT-laitteesta](../../../../../translated_images/fi/smarter-thermostat.a75855f15d2d9e63.webp)
+![Kaavio, jossa useat lämpötila-anturit ja säädin ovat IoT-laitteen syötteitä, IoT-laite viestii kaksisuuntaisesti pilven kanssa ja pilvi puolestaan kaksisuuntaisesti puhelimen, kalenterin ja sääpalvelun kanssa, ja IoT-laite ohjaa lähtönä lämmitintä](../../../../../translated_images/fi/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ Mitä muita tietoja voisi käyttää tekemään Internet-yhdistetyistä termostaateista älykkäämpiä?
+✅ Mitkä muut tiedot voisivat auttaa tekemään Internetiin yhdistetystä termostaatista älykkäämmän?
 
 ### IoT reunalla
 
-Vaikka IoT:n I tarkoittaa Internetiä, näiden laitteiden ei tarvitse yhdistyä Internetiin. Joissain tapauksissa laitteet voivat yhdistyä 'reuna'-laitteisiin – yhdyskäytävä-laitteisiin, jotka toimivat paikallisessa verkossasi, jolloin voit käsitellä tietoja ilman Internet-yhteyttä. Tämä voi olla nopeampaa, kun dataa on paljon tai Internet-yhteys on hidas, mahdollistaa offline-tilan, kun Internet-yhteys ei ole mahdollinen, kuten laivalla tai humanitaarisen kriisin aikana, ja mahdollistaa tietojen yksityisyyden säilyttämisen. Jotkut laitteet sisältävät pilvityökaluilla luotua käsittelykoodia ja suorittavat sen paikallisesti kerätäkseen ja vastatakseen tietoihin ilman Internet-yhteyttä.
+Vaikka IoT:n I tarkoittaa Internetiä, näiden laitteiden ei tarvitse muodostaa yhteyttä Internetiin. Joissakin tapauksissa laitteet voivat muodostaa yhteyden reunalaitteisiin eli paikallisverkossa toimiviin yhdyskäytävälaitteisiin. Näin tietoja voidaan käsitellä muodostamatta yhteyttä Internetin kautta. Tämä voi olla nopeampaa, kun dataa on paljon tai Internet-yhteys on hidas. Se mahdollistaa myös toiminnan ilman verkkoyhteyttä paikoissa, joissa Internet-yhteyttä ei ole, kuten laivalla tai katastrofialueella humanitaarisen kriisin aikana, ja auttaa pitämään tiedot yksityisinä. Joissakin laitteissa on pilvipalvelutyökaluilla luotua käsittelykoodia, jota suoritetaan paikallisesti tietojen keräämiseksi ja niihin reagoimiseksi ilman Internet-yhteyttä tehtäviä päätöksiä varten.
 
-Yksi esimerkki tästä on älykotilaite, kuten Apple HomePod, Amazon Alexa tai Google Home, joka kuuntelee ääntäsi pilvessä koulutettujen tekoälymallien avulla, mutta suorittaa ne paikallisesti laitteessa. Nämä laitteet 'heräävät', kun tietty sana tai lause sanotaan, ja lähettävät puheesi Internetiin vain silloin. Laite lopettaa puheen lähettämisen sopivassa kohdassa, kuten kun se havaitsee tauon puheessasi. Kaikki, mitä sanot ennen laitteen herättämistä herätyssanalla, ja kaikki, mitä sanot sen jälkeen, kun laite on lopettanut kuuntelun, ei lähetetä Internetiin laitteen tarjoajalle ja pysyy näin ollen yksityisenä.
+Yksi esimerkki tästä on älykodin laite, kuten Apple HomePod, Amazon Alexa tai Google Home. Se kuuntelee ääntäsi pilvessä koulutettujen tekoälymallien avulla, mutta mallit toimivat paikallisesti laitteessa. Laitteet ”heräävät”, kun tietty sana tai lause lausutaan, ja lähettävät vasta sitten puheesi Internetiin käsiteltäväksi. Laite lopettaa puheen lähettämisen sopivassa kohdassa, esimerkiksi havaittuaan puheessasi tauon. Kaikkea, mitä sanot ennen laitteen herättämistä herätesanalla, ja kaikkea, mitä sanot sen lopetettua kuuntelun, ei lähetetä Internetin kautta laitteen tarjoajalle, joten nämä puheenvuorot pysyvät yksityisinä.
 
-✅ Mieti muita tilanteita, joissa yksityisyys on tärkeää, joten datan käsittely olisi parempi tehdä reunalla kuin pilvessä. Vihjeenä – ajattele IoT-laitteita, joissa on kameroita tai muita kuvantamislaitteita.
+✅ Mieti muita tilanteita, joissa yksityisyys on tärkeää ja tietojen käsittely olisi siksi parempi tehdä reunalla pilven sijaan. Vinkki: mieti IoT-laitteita, joissa on kameroita tai muita kuvantamislaitteita.
 
-### IoT-tietoturva
+### IoT:n tietoturva
 
-Kaikissa Internet-yhteyksissä tietoturva on tärkeä huomioitava asia. On vanha vitsi, että 'IoT:n S tarkoittaa tietoturvaa' – IoT:ssa ei ole S-kirjainta, mikä viittaa siihen, että se ei ole turvallinen.
+Kaikissa Internet-yhteyksissä tietoturva on tärkeä huomioitava asia. Vanhan vitsin mukaan IoT:n S tarkoittaa tietoturvaa (Security) – IoT:ssä ei kuitenkaan ole S-kirjainta, eli se ei ole turvallinen.
 
-IoT-laitteet yhdistyvät pilvipalveluun ja ovat näin ollen vain yhtä turvallisia kuin kyseinen pilvipalvelu – jos pilvipalvelu sallii minkä tahansa laitteen yhdistämisen, haitallisia tietoja voidaan lähettää tai virushyökkäyksiä voi tapahtua. Tällä voi olla hyvin todellisia seurauksia, koska IoT-laitteet ovat vuorovaikutuksessa ja ohjaavat muita laitteita. Esimerkiksi [Stuxnet-mato](https://wikipedia.org/wiki/Stuxnet) manipuloi sentrifugien venttiilejä vahingoittaakseen niitä. Hakkerit ovat myös hyödyntäneet [heikkoa tietoturvaa päästäkseen käsiksi vauvamonitoreihin](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) ja muihin kodin valvontalaitteisiin.
+IoT-laitteet muodostavat yhteyden pilvipalveluun, joten niiden tietoturva on vain yhtä hyvä kuin kyseisen pilvipalvelun. Jos pilvipalvelusi sallii minkä tahansa laitteen muodostaa yhteyden, sinne voidaan lähettää haitallista dataa tai tehdä virushyökkäyksiä. Tällä voi olla hyvin todellisia seurauksia, koska IoT-laitteet ovat vuorovaikutuksessa muiden laitteiden kanssa ja ohjaavat niitä. Esimerkiksi [Stuxnet-mato](https://wikipedia.org/wiki/Stuxnet) manipuloi sentrifugien venttiilejä vahingoittaakseen niitä. Hakkerit ovat myös hyödyntäneet [heikkoa tietoturvaa päästäkseen käsiksi itkuhälyttimiin](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) ja muihin kodin valvontalaitteisiin.
 
-> 💁 Joskus IoT-laitteet ja reunalaitteet toimivat verkossa, joka on täysin eristetty Internetistä, jotta tiedot pysyvät yksityisinä ja turvallisina. Tätä kutsutaan [ilmarakoksi](https://wikipedia.org/wiki/Air_gap_(networking)).
+> 💁 Joskus IoT-laitteet ja reunalaitteet toimivat verkossa, joka on täysin eristetty Internetistä tietojen yksityisyyden ja tietoturvan varmistamiseksi. Tätä kutsutaan [fyysiseksi verkkoeristykseksi](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Syvällisempi katsaus mikrokontrollereihin
+## Syväsukellus mikro-ohjaimiin
 
-Edellisessä oppitunnissa esiteltiin mikrokontrollerit. Tarkastellaan niitä nyt tarkemmin.
+Edellisessä oppitunnissa esittelimme mikro-ohjaimet. Tutustutaan niihin nyt tarkemmin.
 
-### Suoritin (CPU)
+### Suoritin
 
-Suoritin on mikrokontrollerin 'aivot'. Se on prosessori, joka suorittaa koodiasi ja voi lähettää ja vastaanottaa tietoja liitetyistä laitteista. Suorittimissa voi olla yksi tai useampi ydin – käytännössä yksi tai useampi prosessori, jotka voivat työskennellä yhdessä suorittaakseen koodiasi.
+Suoritin on mikro-ohjaimen ”aivot”. Se suorittaa koodiasi sekä lähettää tietoja liitetyille laitteille ja vastaanottaa niitä niiltä. Suorittimessa voi olla yksi tai useampi ydin – käytännössä yksi tai useampi suoritin, jotka voivat toimia yhdessä koodisi suorittamiseksi.
 
-Suorittimet toimivat kellon avulla, joka tikittää miljoonia tai miljardeja kertoja sekunnissa. Jokainen tikki, tai sykli, synkronoi toiminnot, joita suoritin voi suorittaa. Jokaisella tikillä suoritin voi suorittaa ohjelman käskyn, kuten hakea tietoja ulkoisesta laitteesta tai suorittaa matemaattisen laskelman. Tämä säännöllinen sykli mahdollistaa kaikkien toimintojen suorittamisen ennen seuraavan käskyn käsittelyä.
+Suorittimet käyttävät kellosignaalia, joka käy miljoonia tai miljardeja kertoja sekunnissa. Jokainen kellopulssi eli sykli tahdistaa suorittimen toimintoja. Jokaisella pulssilla suoritin voi suorittaa ohjelman käskyn, kuten noutaa tietoja ulkoisesta laitteesta tai tehdä matemaattisen laskutoimituksen. Tämän säännöllisen syklin ansiosta kaikki toiminnot saadaan suoritettua ennen seuraavan käskyn käsittelyä.
 
-Mitä nopeampi kellosykli, sitä enemmän käskyjä voidaan käsitellä sekunnissa ja sitä nopeampi suoritin on. Suorittimen nopeudet mitataan [hertseinä (Hz)](https://wikipedia.org/wiki/Hertz), joka on standardiyksikkö, jossa 1 Hz tarkoittaa yhtä sykliä tai kellotikkiä sekunnissa.
+Mitä nopeammin kellosykli käy, sitä enemmän käskyjä voidaan käsitellä sekunnissa ja sitä nopeampi suoritin on. Suorittimen nopeus mitataan [hertseinä (Hz)](https://wikipedia.org/wiki/Hertz), joka on vakiintunut yksikkö: 1 Hz tarkoittaa yhtä sykliä eli kellopulssia sekunnissa.
 
-> 🎓 Suorittimen nopeudet ilmoitetaan usein MHz- tai GHz-yksiköissä. 1 MHz on 1 miljoona Hz, 1 GHz on 1 miljardi Hz.
+> 🎓 Suorittimen nopeus ilmoitetaan usein megahertseinä tai gigahertseinä. 1 MHz on miljoona hertsiä ja 1 GHz miljardi hertsiä.
 
-> 💁 Suorittimet suorittavat ohjelmia käyttäen [fetch-decode-execute-sykliä](https://wikipedia.org/wiki/Instruction_cycle). Jokaisella kellotikillä suoritin hakee seuraavan käskyn muistista, dekoodaa sen ja suorittaa sen, esimerkiksi käyttämällä aritmeettis-loogista yksikköä (ALU) kahden luvun yhteenlaskuun. Jotkut suoritukset vievät useita tikkejä, joten seuraava sykli alkaa seuraavalla tikillä, kun käsky on suoritettu.
+> 💁 Suorittimet suorittavat ohjelmia käyttämällä [nouda-pura-suorita-sykliä](https://wikipedia.org/wiki/Instruction_cycle). Jokaisella kellopulssilla suoritin noutaa seuraavan käskyn muistista, purkaa sen ja suorittaa sen, esimerkiksi laskenta- ja logiikkayksikön avulla (ALU) kahden luvun yhteenlaskemiseksi. Joidenkin käskyjen suorittaminen kestää useita kellopulsseja, joten seuraava sykli alkaa vasta käskyn valmistuttua ja seuraavalla kellopulssilla.
 
-![Fetch-decode-execute-syklit, joissa fetch hakee käskyn ohjelmasta RAM-muistista, dekoodaa ja suorittaa sen suorittimessa](../../../../../translated_images/fi/fetch-decode-execute.2fd6f150f6280392.webp)
+![Nouto-, purku- ja suoritusvaiheet: noutovaiheessa käsky haetaan RAM-muistiin tallennetusta ohjelmasta, minkä jälkeen se puretaan ja suoritetaan suorittimessa](../../../../../translated_images/fi/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Mikrokontrollereiden kellonopeudet ovat paljon alhaisempia kuin pöytätietokoneiden, kannettavien tietokoneiden tai useimpien älypuhelimien. Esimerkiksi Wio Terminalin suoritin toimii 120 MHz:n nopeudella eli 120 000 000 sykliä sekunnissa.
+Mikro-ohjainten kellotaajuudet ovat paljon matalampia kuin pöytä- ja kannettavissa tietokoneissa tai useimmissa älypuhelimissa. Esimerkiksi Wio Terminalin suoritin toimii 120 MHz:n taajuudella eli suorittaa 120 000 000 sykliä sekunnissa.
 
-✅ Keskimääräisessä PC:ssä tai Macissa on useita ytimiä sisältävä suoritin, joka toimii useilla gigahertseillä, mikä tarkoittaa, että kellot tikittävät miljardeja kertoja sekunnissa. Tutki tietokoneesi kellonopeutta ja vertaa, kuinka monta kertaa nopeampi se on kuin Wio Terminal.
+✅ Tavallisen PC:n tai Macin suorittimessa on useita ytimiä, jotka toimivat useiden gigahertsien taajuudella. Kellopulssi käy siis miljardeja kertoja sekunnissa. Selvitä tietokoneesi kellotaajuus ja vertaa, kuinka monta kertaa nopeampi se on kuin Wio Terminal.
 
-Jokainen kellosykli kuluttaa virtaa ja tuottaa lämpöä. Mitä nopeammin tikit, sitä enemmän virtaa kuluu ja lämpöä syntyy. PC:issä on jäähdytyselementtejä ja tuulettimia lämmön poistamiseksi, ilman niitä ne ylikuumenisivat ja sammuisivat sekunneissa. Mikrokontrollereissa ei usein ole kumpaakaan, koska ne toimivat paljon viileämmin ja siten paljon hitaammin. PC:t toimivat verkkovirralla tai suurilla akuilla muutaman tunnin ajan, kun taas mikrokontrollerit voivat toimia päiviä, kuukausia tai jopa vuosia pienillä akuilla. Mikrokontrollereissa voi myös olla ytimiä, jotka toimivat eri nopeuksilla, ja ne voivat vaihtaa hitaampiin vähävirtaisiin ytimiin, kun suorittimen kuormitus on alhainen, vähentääkseen virrankulutusta.
+Jokainen kellojakso kuluttaa virtaa ja tuottaa lämpöä. Mitä nopeammin kellopulssit käyvät, sitä enemmän virtaa kuluu ja lämpöä syntyy. PC-tietokoneissa on jäähdytyselementtejä ja tuulettimia, jotka poistavat lämpöä. Ilman niitä tietokone ylikuumenisi ja sammuisi muutamassa sekunnissa. Mikro-ohjaimissa ei usein ole kumpaakaan, koska ne toimivat paljon viileämpinä ja siten hitaammin. PC-tietokoneet toimivat verkkovirralla tai suurilla akuilla muutaman tunnin ajan, kun taas mikro-ohjaimet voivat toimia pienillä paristoilla päiviä, kuukausia tai jopa vuosia. Mikro-ohjaimissa voi myös olla eri nopeuksilla toimivia ytimiä. Kun suorittimen kuormitus on pieni, ne voivat siirtyä hitaampiin ja vähemmän virtaa kuluttaviin ytimiin virrankulutuksen vähentämiseksi.
 
-> 💁 Jotkut PC:t ja Macit ottavat käyttöön samanlaisen yhdistelmän nopeita tehokkaita ytimiä ja hitaampia vähävirtaisia ytimiä, vaihtaen akun säästämiseksi. Esimerkiksi uusimpien Apple-läppäreiden M1-siru voi vaihtaa 4 suorituskykyytimen ja 4 tehokkuusytimen välillä optimoidakseen akun keston tai nopeuden riippuen suoritettavasta tehtävästä.
+> 💁 Joissakin PC- ja Mac-tietokoneissa otetaan käyttöön sama yhdistelmä tehokkaita ja vähän virtaa kuluttavia ytimiä, joiden välillä vaihdetaan akun säästämiseksi. Esimerkiksi uusimpien Apple-kannettavien M1-siru voi vaihtaa neljän suorituskykyytimen ja neljän energiatehokkaan ytimen välillä optimoidakseen akunkeston tai nopeuden suoritettavan tehtävän mukaan.
 
-✅ Tee hieman tutkimusta: Lue suorittimista [Wikipedia-artikkelista suorittimista](https://wikipedia.org/wiki/Central_processing_unit).
+✅ Tee hieman tutkimusta: tutustu suorittimiin [Wikipedian suoritinta käsittelevässä artikkelissa](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Tehtävä
 
-Tutki Wio Terminalia.
+Tutustu Wio Terminaliin.
 
-Jos käytät Wio Terminalia näissä oppitunneissa, yritä löytää suoritin. Etsi *Hardware Overview* -osio [Wio Terminalin tuotesivulta](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) nähdäksesi kuvan laitteen sisäosista ja yritä löytää suoritin laitteen takana olevan läpinäkyvän muovi-ikkunan kautta.
+Jos käytät näillä oppitunneilla Wio Terminalia, yritä löytää sen suoritin. Etsi *Laitteiston yleiskatsaus* -osio [Wio Terminal -tuotesivulta](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) kuva laitteen sisäosista ja yritä nähdä suoritin takana olevan läpinäkyvän muovi-ikkunan läpi.
 
 ### Muisti
 
-Mikrokontrollereissa on yleensä kahta tyyppistä muistia – ohjelmamuistia ja satunnaiskäyttöistä muistia (RAM).
+Mikro-ohjaimissa on yleensä kahdenlaista muistia: ohjelmamuistia ja keskusmuistia (RAM).
 
-Ohjelmamuisti on ei-haihtuvaa, mikä tarkoittaa, että siihen tallennettu sisältö säilyy, vaikka laitteessa ei olisi virtaa. Tämä muisti tallentaa ohjelmakoodisi.
+Ohjelmamuisti ei ole haihtuvaa, eli siihen kirjoitetut tiedot säilyvät, vaikka laitteessa ei olisi virtaa. Tähän muistiin tallennetaan ohjelmakoodi.
 
-RAM on muisti, jota ohjelma käyttää suorittaessaan, sisältäen ohjelman varaamat muuttujat ja oheislaitteista kerätyt tiedot. RAM on haihtuvaa, ja kun virta katkeaa, sen sisältö menetetään, mikä käytännössä nollaa ohjelmasi.
-🎓 Ohjelmamuisti tallentaa koodisi ja säilyy, vaikka virtaa ei olisi.
-🎓 RAMia käytetään ohjelman suorittamiseen, ja se nollautuu, kun virta katkeaa
+RAM-muisti on ohjelman suorittamiseen käytettävää muistia. Se sisältää ohjelman varaamat muuttujat ja oheislaitteilta kerätyt tiedot. RAM-muisti on haihtuvaa: kun virta katkeaa, sen sisältö katoaa ja ohjelma nollautuu.
 
-Kuten CPU:ssa, mikro-ohjaimen muisti on moninkertaisesti pienempi kuin PC:ssä tai Macissa. Tyypillisessä PC:ssä voi olla 8 gigatavua (GB) RAM-muistia, eli 8 000 000 000 tavua, joista jokainen tavu tarjoaa tilaa yhden kirjaimen tai numeron (0–255) tallentamiseen. Mikro-ohjaimessa RAM-muistia on vain kilotavuja (KB), ja kilotavu vastaa 1 000 tavua. Yllä mainitussa Wio Terminalissa on 192KB RAM-muistia, eli 192 000 tavua – yli 40 000 kertaa vähemmän kuin keskimääräisessä PC:ssä!
+> 🎓 Ohjelmamuistiin tallennetaan koodisi, ja tiedot säilyvät, vaikka virta katkeaa.
 
-Alla oleva kaavio näyttää suhteellisen kokoeron 192KB:n ja 8GB:n välillä – pieni piste keskellä edustaa 192KB:tä.
+> 🎓 RAM-muistia käytetään ohjelman suorittamiseen, ja sen sisältö nollautuu, kun virta katkeaa.
 
-![Vertailu 192KB:n ja 8GB:n välillä – yli 40 000 kertaa suurempi](../../../../../translated_images/fi/ram-comparison.6beb73541b42ac6f.webp)
+Kuten suorittimenkin, mikro-ohjaimen muisti on useita kertaluokkia pienempi kuin PC:n tai Macin. Tyypillisessä PC:ssä voi olla 8 gigatavua (GB) RAM-muistia eli 8 000 000 000 tavua. Yhteen tavuun mahtuu yksi kirjain tai luku väliltä 0–255. Mikro-ohjaimessa voi olla vain kilotavuja (KB) RAM-muistia, ja kilotavussa on 1 000 tavua. Edellä mainitussa Wio Terminalissa on 192 KB RAM-muistia eli 192 000 tavua – yli 40 000 kertaa vähemmän kuin tavallisessa PC:ssä!
 
-Ohjelman tallennustila on myös pienempi kuin PC:ssä. Tyypillisessä PC:ssä voi olla 500GB:n kiintolevy ohjelmien tallennusta varten, kun taas mikro-ohjaimessa tallennustilaa on vain kilotavuja tai ehkä muutama megatavu (MB) (1MB on 1 000KB, eli 1 000 000 tavua). Wio Terminalissa on 4MB ohjelman tallennustilaa.
+Alla oleva kaavio havainnollistaa 192 KB:n ja 8 GB:n suhteellista kokoeroa – keskellä oleva pieni piste vastaa 192 KB:ta.
 
-✅ Tee hieman tutkimusta: Kuinka paljon RAM-muistia ja tallennustilaa tietokoneessasi on, jolla luet tätä? Kuinka tämä vertautuu mikro-ohjaimeen?
+![Vertailu: 192 KB ja 8 GB – jälkimmäinen on yli 40 000 kertaa suurempi](../../../../../translated_images/fi/ram-comparison.6beb73541b42ac6f.webp)
 
-### Syöttö ja lähtö
+Ohjelmien tallennustila on myös PC:tä pienempi. Tyypillisessä PC:ssä voi olla ohjelmien tallennusta varten 500 GB:n kiintolevy, kun taas mikro-ohjaimessa voi olla vain kilotavuja tai ehkä muutama megatavu (MB) tallennustilaa (1 MB on 1 000 KB eli 1 000 000 tavua). Wio Terminalissa on 4 MB ohjelmien tallennustilaa.
 
-Mikro-ohjaimet tarvitsevat syöttö- ja lähtöliitäntöjä (I/O) lukemaan dataa sensoreista ja lähettämään ohjaussignaaleja toimilaitteille. Niissä on yleensä useita yleiskäyttöisiä syöttö-/lähtöliitäntöjä (GPIO-pinnit). Näitä pinnejä voidaan ohjelmallisesti määrittää syötöksi (eli ne vastaanottavat signaalin) tai lähdöksi (ne lähettävät signaalin).
+✅ Selvitä hieman: Kuinka paljon RAM-muistia ja tallennustilaa on tietokoneessasi, jolla luet tätä? Miten se vertautuu mikro-ohjaimeen?
 
-🧠⬅️ Syöttöpinnejä käytetään sensorien arvojen lukemiseen
+### Syöte/Tuloste
 
-🧠➡️ Lähtöpinnejä käytetään ohjeiden lähettämiseen toimilaitteille
+Mikro-ohjaimet tarvitsevat syöte- ja tuloste (I/O) liitäntöjä, jotta ne voivat lukea tietoja antureista ja lähettää ohjaussignaaleja toimilaitteille. Niissä on yleensä useita yleiskäyttöisiä syöte-/tuloste- (GPIO) nastoja. Nämä nastat voidaan määrittää ohjelmistossa syöttö (eli signaalin vastaanottamiseen)tai tulosteen (eli signaalin lähettämiseen).
 
-✅ Opit tästä lisää seuraavassa oppitunnissa.
+🧠⬅️ Syöttönastoilla luetaan antureiden arvoja
+
+🧠➡️ Tulostusnastat lähettävät ohjeita toimilaitteille
+
+✅ Opit tästä lisää seuraavalla oppitunnilla.
 
 #### Tehtävä
 
-Tutki Wio Terminalia.
+Tutustu Wio Terminaliin.
 
-Jos käytät Wio Terminalia näissä oppitunneissa, etsi GPIO-pinnit. Löydä *Pinout diagram* -osio [Wio Terminal -tuotesivulta](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) ja opi, mitkä pinnit ovat mitä. Wio Terminalissa on mukana tarra, jonka voit kiinnittää laitteen taakse pin-numeroiden kanssa, joten lisää tämä nyt, jos et ole jo tehnyt niin.
+Jos käytät näillä oppitunneilla Wio Terminalia, etsi GPIO-nastat. Tutustu *nastajärjestyskaavio* -osioon [Wio Terminalin tuotesivulla](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) nähdäksesi, mitkä nastat ovat kyseessä. Wio Terminalin mukana tulee tarra, jonka voi kiinnittää laitteen taakse nastanumeroiden kohdalle. Kiinnitä se nyt, jos et ole vielä tehnyt niin.
 
 ### Fyysinen koko
 
-Mikro-ohjaimet ovat tyypillisesti pieniä kooltaan, ja pienin, [Freescale Kinetis KL03 MCU, mahtuu golfpallon kuoppaan](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Pelkkä PC:n CPU voi olla kooltaan 40mm x 40mm, eikä tämä sisällä jäähdytyselementtejä ja tuulettimia, jotka tarvitaan varmistamaan, että CPU voi toimia muutamaa sekuntia pidempään ylikuumenematta – huomattavasti suurempi kuin kokonainen mikro-ohjain. Wio Terminal -kehityspaketti, jossa on mikro-ohjain, kotelo, näyttö ja joukko liitäntöjä ja komponentteja, ei ole paljon suurempi kuin paljas Intel i9 CPU, ja huomattavasti pienempi kuin CPU jäähdytyselementin ja tuulettimen kanssa!
+Mikro-ohjaimet ovat yleensä pienikokoisia. Pienin, [Freescale Kinetis KL03 -mikro-ohjain, mahtuu golfpallon kuoppaan](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Pelkän PC:n suorittimen koko voi olla 40 mm × 40 mm, eivätkä tähän sisälly jäähdytyselementit ja tuulettimet, joita tarvitaan estämään suorittimen ylikuumeneminen muutamassa sekunnissa. Se on siis huomattavasti suurempi kuin kokonainen mikro-ohjain. Wio Terminal -kehityspaketti, johon kuuluvat mikro-ohjain, kotelo, näyttö sekä useita liitäntöjä ja komponentteja, ei ole juuri paljasta Intel i9 -suoritinta suurempi, ja se on huomattavasti pienempi kuin jäähdytyselementillä ja tuulettimella varustettu suoritin!
 
 | Laite                          | Koko                  |
 | ------------------------------- | --------------------- |
-| Freescale Kinetis KL03          | 1.6mm x 2mm x 1mm     |
-| Wio Terminal                    | 72mm x 57mm x 12mm    |
-| Intel i9 CPU, jäähdytyselementti ja tuuletin | 136mm x 145mm x 103mm |
+| Freescale Kinetis KL03          | 1,6 mm × 2 mm × 1 mm     |
+| Wio Terminal                    | 72 mm × 57 mm × 12 mm    |
+| Intel i9 -suoritin, jäähdytyselementti ja tuuletin | 136 mm × 145 mm × 103 mm |
 
-### Kehykset ja käyttöjärjestelmät
+### Ohjelmistokehykset ja käyttöjärjestelmät
 
-Hitaan nopeuden ja pienen muistin vuoksi mikro-ohjaimet eivät käytä käyttöjärjestelmää (OS) siinä mielessä kuin työpöytäkoneet. Käyttöjärjestelmä, joka saa tietokoneesi toimimaan (Windows, Linux tai macOS), tarvitsee paljon muistia ja prosessointitehoa suorittaakseen tehtäviä, jotka ovat täysin tarpeettomia mikro-ohjaimelle. Muista, että mikro-ohjaimet ohjelmoidaan yleensä suorittamaan yksi tai useampi hyvin spesifinen tehtävä, toisin kuin yleiskäyttöinen tietokone, kuten PC tai Mac, joka tarvitsee tukea käyttöliittymälle, musiikin tai elokuvien toistolle, työkaluille dokumenttien tai koodin kirjoittamiseen, pelien pelaamiseen tai Internetin selaamiseen.
+Hitaan toimintansa ja vähäisen muistinsa vuoksi mikro-ohjaimissa ei käytetä käyttöjärjestelmää (OS) sanan tavanomaisessa työpöytämerkityksessä. Tietokoneesi toimintaa ohjaava käyttöjärjestelmä (Windows, Linux tai macOS) vaatii paljon muistia ja laskentatehoa sellaisten tehtävien suorittamiseen, jotka ovat mikro-ohjaimelle täysin tarpeettomia. Muista, että mikro-ohjaimet ohjelmoidaan yleensä suorittamaan yksi tai useampi hyvin tarkasti määritelty tehtävä. Tämä poikkeaa yleiskäyttöisestä tietokoneesta, kuten PC:stä tai Macista, jonka on tuettava käyttöliittymää, musiikin ja elokuvien toistoa, asiakirjojen tai koodin kirjoittamiseen tarvittavia työkaluja, pelaamista ja internetin selaamista.
 
-Mikro-ohjaimen ohjelmointiin ilman käyttöjärjestelmää tarvitaan työkaluja, jotka mahdollistavat koodin rakentamisen tavalla, jonka mikro-ohjain voi suorittaa, käyttäen API:ita, jotka voivat kommunikoida oheislaitteiden kanssa. Jokainen mikro-ohjain on erilainen, joten valmistajat tukevat yleensä standardikehyksiä, jotka mahdollistavat standardin 'reseptin' seuraamisen koodin rakentamiseksi ja sen suorittamiseksi millä tahansa mikro-ohjaimella, joka tukee kyseistä kehystä.
+Mikro-ohjaimen ohjelmoimiseen ilman käyttöjärjestelmää tarvitaan työkaluja, joiden avulla koodi voidaan rakentaa mikro-ohjaimen suoritettavaan muotoon ja käyttää ohjelmointirajapintoja, joilla voidaan viestiä oheislaitteiden kanssa. Mikro-ohjaimet ovat erilaisia, joten valmistajat tukevat yleensä vakiomuotoisia ohjelmistokehyksiä. Niiden avulla voit noudattaa vakio-ohjetta koodin rakentamiseen ja suorittaa sen kaikissa kyseistä ohjelmistokehystä tukevissa mikro-ohjaimissa.
 
-Mikro-ohjaimia voi ohjelmoida käyttöjärjestelmällä – usein viitataan reaaliaikaisena käyttöjärjestelmänä (RTOS), koska ne on suunniteltu käsittelemään datan lähettämistä ja vastaanottamista oheislaitteista reaaliajassa. Nämä käyttöjärjestelmät ovat erittäin kevyitä ja tarjoavat ominaisuuksia, kuten:
+Mikro-ohjaimia voi ohjelmoida myös käyttöjärjestelmää käyttäen. Usein kyseessä on reaaliaikainen käyttöjärjestelmä (RTOS), sillä ne on suunniteltu käsittelemään tietojen lähettämistä oheislaitteille ja niiden vastaanottamista niiltä reaaliajassa. Nämä käyttöjärjestelmät ovat hyvin kevyitä ja tarjoavat esimerkiksi seuraavia ominaisuuksia:
 
-* Monisäikeisyys, joka mahdollistaa useamman koodilohkon suorittamisen samanaikaisesti, joko useilla ytimillä tai vuorotellen yhdellä ytimellä
-* Verkkoyhteydet, jotka mahdollistavat turvallisen kommunikoinnin Internetin kautta
-* Graafiset käyttöliittymäkomponentit (GUI) käyttöliittymien (UI) rakentamiseen laitteille, joissa on näyttö.
+* Monisäikeisyys, jonka ansiosta koodisi voi suorittaa useampaa koodilohkoa samanaikaisesti joko useilla ytimillä tai vuorottelemalla yhdellä ytimellä
+* Verkkoyhteydet, joiden avulla voidaan viestiä turvallisesti internetin kautta
+* Graafisen käyttöliittymän (GUI) komponentit käyttöliittymien rakentamiseen (UI) näytöllisissä laitteissa.
 
-✅ Lue lisää eri RTOS-järjestelmistä: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
+✅ Tutustu joihinkin reaaliaikaisiin käyttöjärjestelmiin: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
 
 #### Arduino
 
 ![Arduino-logo](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc) on luultavasti suosituin mikro-ohjainkehys, erityisesti opiskelijoiden, harrastajien ja valmistajien keskuudessa. Arduino on avoimen lähdekoodin elektroniikka-alusta, joka yhdistää ohjelmiston ja laitteiston. Voit ostaa Arduino-yhteensopivia kortteja Arduinolta itseltään tai muilta valmistajilta ja koodata sitten Arduino-kehyksen avulla.
+[Arduino](https://www.arduino.cc) on luultavasti suosituin mikro-ohjainten ohjelmistokehys, etenkin opiskelijoiden, harrastelijoiden ja tekijöiden keskuudessa. Arduino on avoimen lähdekoodin elektroniikka-alusta, jossa yhdistyvät ohjelmisto ja laitteisto. Voit ostaa Arduino-yhteensopivia levyjä Arduinolta tai muilta valmistajilta ja kirjoittaa niille koodia Arduino-ohjelmistokehyksen avulla.
 
-Arduino-kortit ohjelmoidaan C- tai C++-kielellä. C/C++:n käyttö mahdollistaa koodin kompiloimisen erittäin pieneksi ja sen nopean suorittamisen, mikä on tarpeen rajoitetussa laitteessa, kuten mikro-ohjaimessa. Arduino-sovelluksen ydin tunnetaan nimellä sketch, ja se on C/C++-koodia, jossa on kaksi funktiota – `setup` ja `loop`. Kun kortti käynnistyy, Arduino-kehyskoodi suorittaa `setup`-funktion kerran, ja sitten se suorittaa `loop`-funktion uudelleen ja uudelleen, jatkuvasti, kunnes virta katkaistaan.
+Arduino-levyjen ohjelmat kirjoitetaan C- tai C++-kielellä. C:n käyttäminen/C++ mahdollistaa koodin kääntämisen hyvin pienikokoiseksi ja sen suorittamisen nopeasti, mikä on tarpeen rajallisilla resursseilla toimivissa laitteissa, kuten mikro-ohjaimissa. Arduino-sovelluksen ydintä kutsutaan sketsiksi, ja se on C-/C++-koodia, jossa on kaksi funktiota: `setup` ja `loop`. Kun levy käynnistyy, Arduino-ohjelmistokehyksen koodi suorittaa ensin `setup` funktion kerran ja suorittaa sen jälkeen `loop` funktion yhä uudelleen. Suoritus jatkuu, kunnes virta katkaistaan.
 
-Kirjoittaisit alustuslogiikkasi `setup`-funktioon, kuten WiFi-yhteyden muodostamisen ja pilvipalveluihin yhdistämisen tai pinnejä syötölle ja lähdölle alustettaessa. `loop`-funktioon sisältyisi prosessointikoodi, kuten sensorin lukeminen ja arvon lähettäminen pilveen. Lisäisit yleensä viiveen jokaiseen silmukkaan, esimerkiksi jos haluat sensoridatan lähetettävän vain 10 sekunnin välein, lisäisit 10 sekunnin viiveen silmukan loppuun, jotta mikro-ohjain voi nukkua, säästää virtaa ja suorittaa silmukan uudelleen tarvittaessa 10 sekunnin kuluttua.
+Kirjoitat alustuskoodin `setup` funktioon. Siinä voit esimerkiksi muodostaa yhteyden WiFi- ja pilvipalveluihin tai alustaa syöttö- ja tulostusnastat. Silmukkakoodi sisältää sitten käsittelykoodia, kuten anturista lukemisen ja arvon lähettämisen pilveen. Tavallisesti lisäät kuhunkin silmukkaan viiveen. Jos haluat esimerkiksi lähettää anturin tietoja vain 10 sekunnin välein, lisää silmukan loppuun 10 sekunnin viive. Tällöin mikro-ohjain voi säästää virtaa siirtymällä lepotilaan ja suorittaa silmukan uudelleen 10 sekunnin kuluttua.
 
-![Arduino-sketch, joka suorittaa ensin setupin ja sitten loopin toistuvasti](../../../../../translated_images/fi/arduino-sketch.79590cb837ff7a7c.webp)
+![Arduino-sketsi suorittaa ensin setup-funktion ja sen jälkeen loop-funktiota toistuvasti](../../../../../translated_images/fi/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Tämä ohjelma-arkkitehtuuri tunnetaan nimellä *tapahtumasilmukka* tai *viestisilmukka*. Monet sovellukset käyttävät tätä taustalla, ja se on standardi useimmille työpöytäsovelluksille, jotka toimivat käyttöjärjestelmissä kuten Windows, macOS tai Linux. `loop` kuuntelee viestejä käyttöliittymäkomponenteilta, kuten painikkeilta, tai laitteilta, kuten näppäimistöltä, ja reagoi niihin. Voit lukea lisää tästä [artikkelista tapahtumasilmukasta](https://wikipedia.org/wiki/Event_loop).
+✅ Tätä ohjelma-arkkitehtuuria kutsutaan *tapahtumasilmukaksi* tai *viestien käsittelysilmukaksi*. Monet sovellukset käyttävät tätä toimintamallia taustalla, ja se on tavallinen useimmissa työpöytäsovelluksissa, jotka toimivat esimerkiksi Windowsin, macOS:n tai Linuxin kaltaisissa käyttöjärjestelmissä. Silmukka `loop` kuuntelee käyttöliittymän komponenttien, kuten painikkeiden, tai näppäimistön kaltaisten laitteiden viestejä ja vastaa niihin. Voit lukea lisää tästä [tapahtumasilmukkaa käsittelevästä artikkelista](https://wikipedia.org/wiki/Event_loop).
 
-Arduino tarjoaa standardikirjastoja mikro-ohjainten ja I/O-pinnien kanssa vuorovaikutukseen, joissa on erilaisia toteutuksia taustalla eri mikro-ohjaimilla toimimiseen. Esimerkiksi [`delay`-funktio](https://www.arduino.cc/reference/en/language/functions/time/delay/) pysäyttää ohjelman tietyn ajan, [`digitalRead`-funktio](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) lukee arvon `HIGH` tai `LOW` annetusta pinnistä riippumatta siitä, millä kortilla koodi suoritetaan. Nämä standardikirjastot tarkoittavat, että yhdelle kortille kirjoitettu Arduino-koodi voidaan kääntää uudelleen mille tahansa muulle Arduino-kortille ja se toimii, olettaen että pinnit ovat samat ja kortit tukevat samoja ominaisuuksia.
+Arduino tarjoaa vakiokirjastoja mikro-ohjainten ja niiden syöttö- ja/tulostusnastojen kanssa toimimiseen. Kirjastojen taustalla on eri toteutuksia eri mikro-ohjaimille. Esimerkiksi [`delay` funktio](https://www.arduino.cc/reference/en/language/functions/time/delay/) pysäyttää ohjelman määräajaksi, ja [`digitalRead` funktio](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) lukee arvon `HIGH` tai `LOW` annetusta nastasta riippumatta siitä, millä levyllä koodi suoritetaan. Näiden vakiokirjastojen ansiosta yhdelle levylle kirjoitetun Arduino-koodin voi kääntää uudelleen mille tahansa muulle Arduino-levylle ja suorittaa siinä, jos nastat ovat samat ja levyt tukevat samoja ominaisuuksia.
 
-Arduino-ekosysteemissä on suuri määrä kolmannen osapuolen kirjastoja, jotka mahdollistavat lisäominaisuuksien lisäämisen Arduino-projekteihin, kuten sensorien ja toimilaitteiden käytön tai pilvi-IoT-palveluihin yhdistämisen.
+Arduinoon on saatavilla laaja kolmansien osapuolten kirjastojen ekosysteemi, jonka avulla voit lisätä Arduino-projekteihisi ominaisuuksia, kuten antureiden ja toimilaitteiden käyttöä tai yhteyden muodostamisen pilvipohjaisiin IoT-palveluihin.
 
 ##### Tehtävä
 
-Tutki Wio Terminalia.
+Tutustu Wio Terminaliin.
 
-Jos käytät Wio Terminalia näissä oppitunneissa, lue uudelleen koodi, jonka kirjoitit edellisessä oppitunnissa. Etsi `setup`- ja `loop`-funktiot. Tarkkaile sarjaportin tulostusta, kun `loop`-funktio kutsutaan toistuvasti. Kokeile lisätä koodia `setup`-funktioon kirjoittaaksesi sarjaporttiin ja huomaa, että tämä koodi kutsutaan vain kerran joka kerta, kun laite käynnistetään uudelleen. Kokeile käynnistää laite uudelleen sivussa olevalla virtakytkimellä ja näytä, että tämä koodi kutsutaan joka kerta, kun laite käynnistetään uudelleen.
+Jos käytät näillä oppitunneilla Wio Terminalia, lue edellisellä oppitunnilla kirjoittamasi koodi uudelleen. Etsi `setup` - ja `loop` funktiot. Tarkkaile sarjaportin tulostetta ja varmista, että loop-funktiota kutsutaan toistuvasti. Lisää koodia `setup` funktioon, jotta se kirjoittaa sarjaporttiin, ja huomaa, että koodi suoritetaan vain kerran kullakin uudelleenkäynnistyskerralla. Käynnistä laite uudelleen sivussa olevalla virtakytkimellä nähdäksesi, että koodi suoritetaan aina laitteen käynnistyessä uudelleen.
 
-## Syvällisempi katsaus yhden piirilevyn tietokoneisiin
+## Syväsukellus yhden piirilevyn tietokoneisiin
 
-Edellisessä oppitunnissa esiteltiin yhden piirilevyn tietokoneet. Tarkastellaan nyt niitä syvällisemmin.
+Edellisellä oppitunnilla esittelimme yhden piirilevyn tietokoneet. Tutustutaan niihin nyt tarkemmin.
 
 ### Raspberry Pi
 
 ![Raspberry Pi -logo](../../../../../translated_images/fi/raspberry-pi-logo.4efaa16605cee054.webp)
 
-[Raspberry Pi Foundation](https://www.raspberrypi.org) on brittiläinen hyväntekeväisyysjärjestö, joka perustettiin vuonna 2009 edistämään tietojenkäsittelytieteen opiskelua erityisesti kouluissa. Osana tätä tehtävää he kehittivät yhden piirilevyn tietokoneen, nimeltään Raspberry Pi. Raspberry Pi:t ovat tällä hetkellä saatavilla kolmessa versiossa – täysikokoinen versio, pienempi Pi Zero ja laskentamoduuli, joka voidaan rakentaa lopulliseen IoT-laitteeseen.
+Säätiö [Raspberry Pi Foundation](https://www.raspberrypi.org) on vuonna 2009 perustettu brittiläinen hyväntekeväisyysjärjestö, jonka tavoitteena on edistää tietojenkäsittelytieteen opiskelua erityisesti kouluissa. Osana tätä tehtävää se kehitti yhden piirilevyn tietokoneen, jonka nimeksi tuli Raspberry Pi. Raspberry Pi -tietokoneita on tällä hetkellä saatavilla kolmena versiona: täysikokoisena mallina, pienempänä Pi Zerona sekä laskentamoduulina, jonka voi integroida valmiiseen IoT-laitteeseen.
 
 ![Raspberry Pi 4](../../../../../translated_images/fi/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Viimeisin täysikokoisen Raspberry Pi:n versio on Raspberry Pi 4B. Siinä on neliytiminen (4 ydintä) CPU, joka toimii 1.5GHz:n nopeudella, 2, 4 tai 8GB RAM-muistia, gigabitin ethernet, WiFi, 2 HDMI-porttia, jotka tukevat 4k-näyttöjä, ääni- ja komposiittivideolähtöportti, USB-portit (2 USB 2.0, 2 USB 3.0), 40 GPIO-pinniä, kameraliitin Raspberry Pi -kameramoduulille ja SD-korttipaikka. Kaikki tämä piirilevyllä, joka on kooltaan 88mm x 58mm x 19.5mm ja saa virtansa 3A USB-C-virtalähteestä. Näiden hinta alkaa 35 Yhdysvaltain dollarista, mikä on paljon halvempi kuin PC tai Mac.
+Täysikokoisen Raspberry Pi -tietokoneen uusin versio on Raspberry Pi 4B. Siinä on neliytiminen (4-ytiminen) 1,5 GHz:n suoritin, 2, 4 tai 8 GB RAM-muistia, gigabitin Ethernet, WiFi, kaksi 4K-näyttöjä tukevaa HDMI-porttia, ääni- ja komposiittivideolähtö, USB-portteja (2 USB 2.0- ja 2 USB 3.0 -porttia), 40 GPIO-nastaa, Raspberry Pi -kameramoduulin liitäntä ja SD-korttipaikka. Kaikki tämä on 88 mm × 58 mm × 19,5 mm:n piirilevyllä, joka saa virtansa 3 A:n USB-C-virtalähteestä. Hinnat alkavat Yhdysvalloissa$35 dollarista, mikä on paljon vähemmän kuin PC:n tai Macin hinta.
 
-> 💁 Saatavilla on myös Pi400, joka on all-in-one-tietokone, jossa Pi4 on rakennettu näppäimistöön.
+> 💁 Saatavilla on myös Pi400-all-in-one-tietokone, jossa Pi4 on rakennettu näppäimistön sisään.
 
 ![Raspberry Pi Zero](../../../../../translated_images/fi/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Pi Zero on paljon pienempi ja vähävirtaisempi. Siinä on yksiytiminen 1GHz CPU, 512MB RAM-muistia, WiFi (Zero W -mallissa), yksi HDMI-portti, yksi micro-USB-portti, 40 GPIO-pinniä, kameraliitin Raspberry Pi -kameramoduulille ja SD-korttipaikka. Sen mitat ovat 65mm x 30mm x 5mm, ja se kuluttaa hyvin vähän virtaa. Zero maksaa 5 Yhdysvaltain dollaria, ja W-versio, jossa on WiFi, maksaa 10 dollaria.
+Pi Zero on paljon pienempi ja vähävirtaisempi. Siinä on yksiytiminen 1 GHz:n suoritin, 512 MB RAM-muistia ja WiFi (Zero W -mallissa), yksi HDMI-portti, mikro-USB-portti, 40 GPIO-nastaa, Raspberry Pi -kameramoduulin liitäntä ja SD-korttipaikka. Sen mitat ovat 65 mm × 30 mm × 5 mm, ja se kuluttaa hyvin vähän virtaa. Zero maksaa Yhdysvalloissa$5 dollaria, ja WiFi-yhteydellä varustettu W-versio maksaa Yhdysvalloissa$10.
 
-> 🎓 Molempien CPU:t ovat ARM-prosessoreita, toisin kuin Intel/AMD x86- tai x64-prosessorit, joita löytyy useimmista PC:istä ja Mac-tietokoneista. Nämä ovat samanlaisia kuin prosessorit, joita löytyy joistakin mikro-ohjaimista, sekä lähes kaikista matkapuhelimista, Microsoft Surface X:stä ja uusista Apple Silicon -pohjaisista Apple Mac -tietokoneista.
+> 🎓 Molempien näiden laitteiden suorittimet perustuvat ARM-arkkitehtuuriin, toisin kuin Intelin/tai AMD:n x86- tai x64-suorittimet, joita useimmissa PC:issä ja Maceissa käytetään. Ne muistuttavat joidenkin mikro-ohjainten sekä lähes kaikkien matkapuhelinten, Microsoft Surface X:n ja uusien Apple Silicon -pohjaisten Mac-tietokoneiden suorittimia.
 
-Kaikki Raspberry Pi -versiot käyttävät Debian Linux -versiota nimeltä Raspberry Pi OS. Tämä on saatavilla kevyenä versiona ilman työpöytää, mikä on täydellinen 'päättömiin' projekteihin, joissa näyttöä ei tarvita, tai täysversiona, jossa on täysi työpöytäympäristö, verkkoselain, toimisto-ohjelmat, koodausvälineet ja pelejä. Koska käyttöjärjestelmä on Debian Linux -versio, voit asentaa minkä tahansa sovelluksen tai työkalun, joka toimii Debianissa ja on rakennettu Pi:n sisällä olevalle ARM-prosessorille.
+Kaikissa Raspberry Pi -versioissa käytetään Debian Linuxin versiota nimeltä Raspberry Pi OS. Siitä on saatavilla kevyt versio ilman työpöytää, joka sopii erinomaisesti näytöttömiin projekteihin, sekä täysversio, jossa on täydellinen työpöytäympäristö, verkkoselain, toimistosovelluksia, ohjelmointityökaluja ja pelejä. Koska käyttöjärjestelmä on Debian Linuxin versio, voit asentaa minkä tahansa Debianissa toimivan ja Pi:n ARM-suorittimelle rakennetun sovelluksen tai työkalun.
 
 #### Tehtävä
 
-Tutki Raspberry Pi:tä.
+Tutustu Raspberry Pi -tietokoneeseen.
 
-Jos käytät Raspberry Pi:tä näissä oppitunneissa, lue lisää piirilevyn eri laitteistokomponenteista.
+Jos käytät näillä oppitunneilla Raspberry Pi -tietokonetta, tutustu piirilevyn erilaisiin laitteistokomponentteihin.
 
-* Löydät tietoja käytetyistä prosessoreista [Raspberry Pi -laitteistodokumentaatiosta](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Lue prosessorista, jota Pi:ssäsi käytetään.
-* Etsi GPIO-pinnit. Lue lisää niistä [Raspberry Pi GPIO -dokumentaatiosta](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Käytä [GPIO Pin Usage -opasta](https://www.raspberrypi.org/documentation/usage/gpio/README.md) tunnistaaksesi Pi:si eri pinnit.
+* Lisätietoja käytetyistä suorittimista löydät [Raspberry Pi -laitteiston dokumentaatiosivulta](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Tutustu käyttämäsi Pi-mallin suorittimeen.
+* Etsi GPIO-nastat. Lue niistä lisää [Raspberry Pi GPIO -dokumentaatiosta](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Käytä [GPIO-nastojen käyttöopasta](https://www.raspberrypi.org/documentation/usage/gpio/README.md) tunnistaaksesi Pi:si eri nastat.
 
 ### Yhden piirilevyn tietokoneiden ohjelmointi
 
-Yhden piirilevyn tietokoneet ovat täysiä tietokoneita, joissa on täysi käyttöjärjestelmä. Tämä tarkoittaa, että niiden ohjelmointiin on käytettävissä laaja valikoima ohjelmointikieliä, kehyksiä ja työkaluja, toisin kuin mikro-ohjaimet, jotka ovat riippuvaisia kortin tuesta kehyksissä, kuten Arduino. Useimmat ohjelmointikielet sisältävät kirjastoja, jotka voivat käyttää GPIO-pinnejä sensorien ja toimilaitteiden datan lähettämiseen ja vastaanottamiseen.
+Yhden piirilevyn tietokoneet ovat täysiverisiä tietokoneita, joissa käytetään täysimittaista käyttöjärjestelmää. Siksi niiden ohjelmoimiseen voi käyttää monenlaisia ohjelmointikieliä, ohjelmistokehyksiä ja työkaluja. Tämä poikkeaa mikro-ohjaimista, joiden ohjelmistokehysten, kuten Arduinon, on tuettava kyseistä piirilevyä. Useimmille ohjelmointikielille on kirjastoja, joilla voi käyttää GPIO-nastoja ja lähettää tietoja antureille ja toimilaitteille sekä vastaanottaa niitä niiltä.
 
-✅ Mitä ohjelmointikieliä osaat? Tukevatko ne Linuxia?
+✅ Mitä ohjelmointikieliä osaat käyttää? Tuetaanko niitä Linuxissa?
 
-Yleisin ohjelmointikieli IoT-sovellusten rakentamiseen Raspberry Pi:llä on Python. Pi:lle suunniteltu laitteistoekosysteemi on valtava, ja lähes kaikki näistä sisältävät tarvittavan koodin niiden käyttämiseksi Python-kirjastoina. Jotkut näistä ekosysteemeistä perustuvat 'hattuihin' – niin kutsuttuihin, koska ne istuvat Pi:n päällä kuin hattu ja yhdistyvät suurella liittimellä 40 GPIO-pinniin. Nämä hatut tarjoavat lisäominaisuuksia, kuten näyttöjä, sensoreita, kauko-ohjattavia autoja tai sovittimia, jotka mahdollistavat sensorien liittämisen standardoiduilla kaapeleilla.
-### Yksikorttitietokoneiden käyttö ammattimaisissa IoT-sovelluksissa
+Raspberry Pi -tietokoneella tehtävien IoT-sovellusten yleisin ohjelmointikieli on Python. Pi:lle suunniteltuja laitteita on valtava valikoima, ja lähes kaikkiin niistä sisältyy tarvittava koodi, jota voi käyttää Python-kirjastoina. Osa näistä laitteista perustuu hat-lisäkortteihin, joita kutsutaan hatteiksi siksi, että ne asetetaan Pi:n päälle hatun tapaan ja liitetään suurella liittimellä 40 GPIO-nastaan. Hatit tarjoavat lisäominaisuuksia, kuten näyttöjä, antureita, kauko-ohjattavia autoja tai sovittimia, joiden avulla anturit voi liittää standardoiduilla kaapeleilla
 
-Yksikorttitietokoneita käytetään ammattimaisissa IoT-sovelluksissa, ei pelkästään kehitysalustoina. Ne tarjoavat tehokkaan tavan ohjata laitteistoa ja suorittaa monimutkaisia tehtäviä, kuten koneoppimismallien ajamista. Esimerkiksi [Raspberry Pi 4 compute module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) tarjoaa kaiken Raspberry Pi 4:n tehon, mutta kompaktimmassa ja edullisemmassa muodossa ilman useimpia portteja, ja se on suunniteltu asennettavaksi räätälöityyn laitteistoon.
+### Yhden piirilevyn tietokoneiden käyttö ammattimaisissa IoT-käyttöönottohankkeissa
+
+Yksilevyisiä tietokoneita käytetään ammattimaisissa IoT-käyttöönottoissa, ei pelkästään kehittäjien kokeilualustoina. Niillä voidaan hallita laitteistoa tehokkaasti ja suorittaa monimutkaisia tehtäviä, kuten koneoppimismallien ajamista. Esimerkiksi on olemassa [Raspberry Pi 4 -laskentamoduuli](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) , joka tarjoaa kaiken Raspberry Pi 4:n tehon pienikokoisemmassa ja edullisemmassa muodossa ilman useimpia portteja ja joka on suunniteltu asennettavaksi mukautettuun laitteistoon.
 
 ---
 
 ## 🚀 Haaste
 
-Viime oppitunnin haasteena oli listata niin monta IoT-laitetta kuin mahdollista, jotka löytyvät kodistasi, koulustasi tai työpaikastasi. Jokaisen laitteen kohdalla mieti, onko se rakennettu mikro-ohjaimien, yksikorttitietokoneiden vai näiden yhdistelmän ympärille.
+Edellisen oppitunnin haasteena oli luetella mahdollisimman monta IoT-laitetta, joita on kotonasi, koulussasi tai työpaikallasi. Mitä ajattelet listan jokaisesta laitteesta: perustuuko se mikrokontrolleriin tai yksilevyiseen tietokoneeseen, vai kenties molempien yhdistelmään?
 
-## Oppitunnin jälkeinen kysely
+## Luennon jälkeinen tietovisa
 
-[Oppitunnin jälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
+[Luennon jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue [Arduino-aloitusopas](https://www.arduino.cc/en/Guide/Introduction) ymmärtääksesi enemmän Arduino-alustasta.
-* Lue [esittely Raspberry Pi 4:stä](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) oppiaksesi lisää Raspberry Pi -laitteista.
-* Tutustu joihinkin käsitteisiin ja lyhenteisiin [What the FAQ are CPUs, MPUs, MCUs, and GPUs -artikkelissa Electrical Engineering Journalissa](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
+* Lue [Arduinon aloitusopas](https://www.arduino.cc/en/Guide/Introduction) saadaksesi lisätietoja Arduino-alustasta.
+* Lue [Raspberry Pi 4:n esittely](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) saadaksesi lisätietoja Raspberry Pi -tietokoneista.
+* Lue lisää joistakin käsitteistä ja lyhenteistä artikkelista [Mitä ihmettä ovat CPU:t, MPU:t, MCU:t ja GPU:t? (Electrical Engineering Journal)](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Käytä näitä oppaita sekä kustannustietoja, jotka löytyvät seuraamalla linkkejä [laitteisto-oppaassa](../../../hardware.md), päättääksesi, mitä laitteistoalustaa haluat käyttää, tai haluatko mieluummin käyttää virtuaalista laitetta.
+✅ Käytä näitä oppaita sekä kustannustietoja, jotka saat seuraamalla linkkejä [laitteisto-oppaassa](../../../hardware.md) päättääksesi, mitä laitteistoalustaa haluat käyttää tai haluatko mieluummin käyttää virtuaalilaitetta.
 
 ## Tehtävä
 
-[Vertaa ja vertaile mikro-ohjaimia ja yksikorttitietokoneita](assignment.md)
+[Vertaile mikrokontrollereita ja yksilevyisiä tietokoneita](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

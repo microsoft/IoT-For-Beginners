@@ -12,6 +12,7 @@
   - [9](../2-farm/lessons/5-migrate-application-to-the-cloud/README.md)
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
+
 - Transport
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
@@ -23,6 +24,7 @@
   - [16](../4-manufacturing/lessons/2-check-fruit-from-device/README.md)
   - [17](../4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)
   - [18](../4-manufacturing/lessons/4-trigger-fruit-detector/README.md)
+
   
 - Detailhandel
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
@@ -36,5 +38,7 @@
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

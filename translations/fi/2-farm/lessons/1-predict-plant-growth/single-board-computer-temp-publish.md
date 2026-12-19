@@ -1,49 +1,49 @@
-# Julkaise lämpötila - Virtuaalinen IoT-laitteisto ja Raspberry Pi
+# Lämpötilan julkaiseminen – virtuaalinen IoT-laitteisto ja Raspberry Pi
 
-Tässä oppitunnin osassa julkaiset Raspberry Pi:n tai virtuaalisen IoT-laitteen havaitsemat lämpötilaarvot MQTT:n kautta, jotta niitä voidaan myöhemmin käyttää GDD:n laskemiseen.
+Tässä oppitunnin osassa julkaiset Raspberry Pi:n tai virtuaalisen IoT-laitteen mittaamat lämpötila-arvot MQTT:n kautta, jotta niitä voidaan käyttää myöhemmin GDD:n laskemiseen.
 
-## Julkaise lämpötila
+## Lämpötilan julkaiseminen
 
-Kun lämpötila on luettu, se voidaan julkaista MQTT:n kautta "palvelin"-koodille, joka lukee arvot ja tallentaa ne valmiiksi GDD-laskentaa varten.
+Kun lämpötila on luettu, se voidaan julkaista MQTT:n kautta jollekin palvelinkoodille, joka lukee arvot ja tallentaa ne GDD-laskentaa varten.
 
-### Tehtävä - julkaise lämpötila
+### Tehtävä – julkaise lämpötila
 
-Ohjelmoi laite julkaisemaan lämpötiladataa.
+Ohjelmoi laite julkaisemaan lämpötilatiedot.
 
-1. Avaa `temperature-sensor`-sovellusprojekti, jos se ei ole jo avoinna.
+1. Avaa `temperature-sensor` sovellusprojekti, jos se ei ole jo avoinna
 
-1. Toista oppitunnin 4 vaiheet MQTT-yhteyden muodostamiseksi ja telemetrian lähettämiseksi. Käytät samaa julkista Mosquitto-välittäjää.
+1. Toista oppitunnin 4 vaiheet, joilla muodostit yhteyden MQTT:hen ja lähetit telemetriatietoja. Käytät samaa julkista Mosquitto-välityspalvelinta.
 
-    Vaiheet tähän ovat:
+    Toimi näin:
 
-    - Lisää MQTT:n pip-paketti
-    - Lisää koodi MQTT-välittäjään yhdistämiseksi
-    - Lisää koodi telemetrian julkaisemiseksi
+    - Lisää MQTT pip -paketti
+    - Lisää koodi MQTT-välityspalvelimeen yhdistämistä varten
+    - Lisää telemetriatietojen julkaisukoodi
 
-    > ⚠️ Katso [ohjeet MQTT-yhteyden muodostamiseen](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) ja [ohjeet telemetrian lähettämiseen](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) oppitunnista 4 tarvittaessa.
+    > ⚠️ Katso tarvittaessa [MQTT-yhteyden muodostamisohjeet](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) ja [telemetriatietojen lähettämisohjeet](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) oppitunnilta 4.
 
-1. Varmista, että `client_name` heijastaa tämän projektin nimeä:
+1. Varmista, että `client_name` vastaa tämän projektin nimeä:
 
     ```python
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. Telemetriaa varten, lähetä valon arvon sijasta DHT-anturin lukema lämpötilaarvo JSON-dokumentin ominaisuudessa nimeltä `temperature`:
+1. Lähetä telemetriatiedoissa valoarvon sijaan DHT-anturista luettu lämpötila-arvo JSON-asiakirjan ominaisuudessa nimeltä `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. Lämpötilaa ei tarvitse lukea kovin usein - se ei muutu merkittävästi lyhyessä ajassa, joten aseta `time.sleep` 10 minuuttiin:
+1. Lämpötilaa ei tarvitse lukea kovin usein – se ei muutu paljon lyhyessä ajassa, joten aseta `time.sleep` arvoksi 10 minuuttia:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 `sleep`-funktio ottaa ajan sekunteina, joten arvon lukemisen helpottamiseksi aika annetaan laskennan tuloksena. 60 sekuntia minuutissa, joten 10 x (60 sekuntia minuutissa) antaa 10 minuutin viiveen.
+    > 💁 `sleep` funktio ottaa ajan sekunteina, joten arvon lukemisen helpottamiseksi se annetaan laskutoimituksen tuloksena. Minuutissa on 60 sekuntia, joten 10 × (60 sekuntia minuutissa) antaa 10 minuutin viiveen.
 
-1. Suorita koodi samalla tavalla kuin suoritat koodin edellisessä tehtävän osassa. Jos käytät virtuaalista IoT-laitetta, varmista, että CounterFit-sovellus on käynnissä ja kosteus- ja lämpötila-anturit on luotu oikeille pinneille.
+1. Suorita koodi samalla tavalla kuin suoritit tehtävän edellisen osan koodin. Jos käytät virtuaalista IoT-laitetta, varmista, että CounterFit-sovellus on käynnissä ja että kosteus- ja lämpötila-anturit on luotu oikeisiin pinneihin.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Ohjelmoi laite julkaisemaan lämpötiladataa.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Löydät tämän koodin [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device)-kansiosta tai [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-publish-temperature/virtuaalinen laite](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) tai kansiosta [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) .
 
-😀 Olet onnistuneesti julkaissut lämpötilan telemetriana laitteestasi.
+😀 Lämpötila on nyt julkaistu onnistuneesti telemetriatietona laitteestasi.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

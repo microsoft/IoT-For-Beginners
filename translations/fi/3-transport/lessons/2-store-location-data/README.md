@@ -1,113 +1,113 @@
-# Tallenna sijaintitiedot
+# Sijaintitietojen tallentaminen
 
-![Tämän oppitunnin luonnoskuva](../../../../../translated_images/fi/lesson-12.ca7f53039712a3ec.webp)
+![Tämän oppitunnin havainnollistava muistiinpano](../../../../../translated_images/fi/lesson-12.ca7f53039712a3ec.webp)
 
-> Luonnoskuva: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Havainnollistava muistiinpano: [Nitya Narasimhan](https://github.com/nitya). Suurenna kuva napsauttamalla sitä.
 
-## Ennakkokysely
+## Ennakkovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Ennakkovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Johdanto
 
-Edellisessä oppitunnissa opit käyttämään GPS-anturia sijaintitietojen tallentamiseen. Jotta näitä tietoja voidaan käyttää esimerkiksi ruokaa kuljettavan kuorma-auton sijainnin ja matkan visualisointiin, tiedot täytyy lähettää pilvessä toimivaan IoT-palveluun ja tallentaa jonnekin.
+Edellisellä oppitunnilla opit käyttämään GPS-anturia sijaintitietojen tallentamiseen. Jotta näitä tietoja voidaan käyttää ruokaa kuljettavan kuorma-auton sijainnin ja matkan visualisointiin, ne on lähetettävä pilvessä olevaan IoT-palveluun ja tallennettava jonnekin.
 
-Tässä oppitunnissa opit erilaisista tavoista tallentaa IoT-tietoja ja siitä, miten voit tallentaa tietoja IoT-palvelustasi palvelimettoman koodin avulla.
+Tällä oppitunnilla opit eri tavoista tallentaa IoT-tietoja sekä tallentamaan IoT-palvelusi tietoja palvelimettomalla koodilla.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsittelemme seuraavia aiheita:
 
-* [Strukturoitu ja strukturoimaton data](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS-tietojen lähettäminen IoT Hubiin](../../../../../3-transport/lessons/2-store-location-data)
-* [Kuuma, lämmin ja kylmä polku](../../../../../3-transport/lessons/2-store-location-data)
-* [GPS-tapahtumien käsittely palvelimettomalla koodilla](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure Storage -tilit](../../../../../3-transport/lessons/2-store-location-data)
-* [Yhdistä palvelimeton koodi tallennukseen](../../../../../3-transport/lessons/2-store-location-data)
+* [Rakenteiset ja rakenteettomat tiedot](#structured-and-unstructured-data)
+* [GPS-tietojen lähettäminen IoT Hubiin](#send-gps-data-to-an-iot-hub)
+* [Kuuman, lämpimän ja kylmän polun tiedot](#hot-warm-and-cold-paths)
+* [GPS-tapahtumien käsittely palvelimettomalla koodilla](#handle-gps-events-using-serverless-code)
+* [Azure-tallennustilit](#azure-storage-accounts)
+* [Palvelimettoman koodin yhdistäminen tallennustilaan](#connect-your-serverless-code-to-storage)
 
-## Strukturoitu ja strukturoimaton data
+## Rakenteiset ja rakenteettomat tiedot
 
-Tietokonejärjestelmät käsittelevät dataa, joka voi olla monenlaista ja eri muodoissa. Data voi vaihdella yksittäisistä numeroista suuriin tekstimääriin, videoihin, kuviin ja IoT-tietoihin. Data voidaan yleensä jakaa kahteen kategoriaan: *strukturoitu data* ja *strukturoimaton data*.
+Tietokonejärjestelmät käsittelevät tietoja, joita on monenmuotoisia ja -kokoisia. Tiedot voivat vaihdella yksittäisistä numeroista suuriin tekstimääriin, videoihin ja kuviin sekä IoT-tietoihin. Tiedot voidaan yleensä jakaa kahteen luokkaan: *rakenteisiin* tietoihin ja *rakenteettomiin* tietoihin.
 
-* **Strukturoitu data** on hyvin määriteltyä ja jäykkärakenteista dataa, joka ei muutu ja joka yleensä vastaa taulukoita, joissa on suhteita. Esimerkki tästä on henkilön tiedot, kuten nimi, syntymäaika ja osoite.
+* **Rakenteiset tiedot** ovat tietoja, joilla on tarkasti määritelty ja muuttumaton rakenne ja jotka vastaavat yleensä suhteisiin perustuvia tietotauluja. Esimerkki tällaisista tiedoista ovat henkilön tiedot, kuten nimi, syntymäaika ja osoite.
 
-* **Strukturoimaton data** on dataa, jolla ei ole selkeää ja jäykkää rakennetta, ja joka voi muuttua usein. Esimerkki tästä on asiakirjat, kuten kirjoitetut dokumentit tai taulukot.
+* **Rakenteettomat tiedot** ovat tietoja, joilla ei ole tarkasti määriteltyä ja muuttumatonta rakennetta. Niihin kuuluvat myös tiedot, joiden rakenne voi muuttua usein. Esimerkkejä ovat asiakirjat, kuten tekstiasiakirjat tai laskentataulukot.
 
-✅ Tee tutkimusta: Voitko keksiä muita esimerkkejä strukturoituneesta ja strukturoimattomasta datasta?
+✅ Selvitä: Keksitkö muita esimerkkejä rakenteisista ja rakenteettomista tiedoista?
 
-> 💁 On myös olemassa puolistrukturoitua dataa, joka on jossain määrin järjestettyä, mutta ei sovi kiinteisiin taulukoihin.
+> 💁 On olemassa myös puolirakenteisia tietoja, jotka ovat rakenteisia mutta eivät sovi kiinteisiin tietotauluihin
 
-IoT-data luokitellaan yleensä strukturoimattomaksi dataksi.
+IoT-tietoja pidetään yleensä rakenteettomina tietoina.
 
-Kuvittele, että lisäisit IoT-laitteita suuren kaupallisen maatilan ajoneuvokantaan. Saatat haluta käyttää erilaisia laitteita eri ajoneuvotyypeille. Esimerkiksi:
+Kuvittele lisääväsi IoT-laitteita suuren kaupallisen maatilan ajoneuvokalustoon. Haluat ehkä käyttää eri ajoneuvotyypeissä erilaisia laitteita. Esimerkiksi:
 
-* Maatalousajoneuvoille, kuten traktoreille, haluat GPS-tietoja varmistaaksesi, että ne työskentelevät oikeilla pelloilla.
-* Ruokaa varastoihin kuljettaville kuorma-autoille haluat GPS-tietojen lisäksi nopeus- ja kiihtyvyystietoja varmistaaksesi turvallisen ajon sekä kuljettajan tunnistustiedot ja käynnistys-/pysäytystiedot varmistaaksesi paikallisten työaikalakien noudattamisen.
-* Jäähdytetyille kuorma-autoille haluat myös lämpötilatietoja varmistaaksesi, ettei ruoka pilaannu liian kuuman tai kylmän lämpötilan vuoksi.
+* Traktoreiden kaltaisissa maatalousajoneuvoissa tarvitset GPS-tietoja varmistaaksesi, että ne työskentelevät oikeilla pelloilla
+* Ruokaa varastoihin kuljettavissa kuorma-autoissa tarvitset GPS-tietojen lisäksi nopeus- ja kiihtyvyystietoja varmistaaksesi, että kuljettaja ajaa turvallisesti, sekä kuljettajan tunnisteen ja työvuoron alku- ja/lopputiedot, jotta voidaan varmistaa paikallisten työaikalakien noudattaminen
+* Kylmäkuljetusautoissa tarvitset myös lämpötilatietoja varmistaaksesi, ettei ruoka lämpene tai kylmene liikaa ja pilaannu kuljetuksen aikana
 
-Tämä data voi muuttua jatkuvasti. Esimerkiksi, jos IoT-laite on kuorma-auton ohjaamossa, sen lähettämät tiedot voivat muuttua perävaunun vaihtuessa, esimerkiksi lähettämällä lämpötilatietoja vain, kun käytössä on jäähdytetty perävaunu.
+Nämä tiedot voivat muuttua jatkuvasti. Jos IoT-laite on esimerkiksi kuorma-auton ohjaamossa, sen lähettämät tiedot voivat muuttua perävaunun vaihtuessa: esimerkiksi lämpötilatietoja lähetetään vain silloin, kun käytössä on kylmäperävaunu.
 
-✅ Mitä muuta IoT-dataa voisi kerätä? Mieti, millaisia kuormia kuorma-autot voivat kuljettaa, sekä huoltotietoja.
+✅ Mitä muita IoT-tietoja voitaisiin kerätä? Mieti, millaisia kuormia kuorma-autot voivat kuljettaa, sekä huoltotietoja.
 
-Tämä data vaihtelee ajoneuvosta toiseen, mutta kaikki tiedot lähetetään samaan IoT-palveluun käsiteltäväksi. IoT-palvelun täytyy pystyä käsittelemään tätä strukturoimatonta dataa ja tallentamaan se tavalla, joka mahdollistaa sen hakemisen tai analysoinnin, mutta toimii eri rakenteiden kanssa.
+Tiedot vaihtelevat ajoneuvosta toiseen, mutta kaikki lähetetään samaan IoT-palveluun käsiteltäviksi. IoT-palvelun on pystyttävä käsittelemään näitä rakenteettomia tietoja ja tallentamaan ne niin, että niitä voi hakea tai analysoida, vaikka niiden rakenteet vaihtelevat.
 
-### SQL vs NoSQL -tallennus
+### SQL- ja NoSQL-tallennus
 
-Tietokannat ovat palveluita, joiden avulla voit tallentaa ja hakea dataa. Tietokannat jaetaan kahteen tyyppiin: SQL ja NoSQL.
+Tietokannat ovat palveluita, joiden avulla voit tallentaa ja hakea tietoja. Tietokantoja on kahdenlaisia: SQL- ja NoSQL-tietokantoja.
 
 #### SQL-tietokannat
 
-Ensimmäiset tietokannat olivat relaatiotietokantoja (RDBMS), joita kutsutaan myös SQL-tietokannoiksi niiden käyttämän Structured Query Language (SQL) -kielen mukaan. Näissä tietokannoissa on skeema – hyvin määritelty joukko taulukoita, jotka muistuttavat laskentataulukoita. Jokaisessa taulukossa on useita nimettyjä sarakkeita. Kun lisäät dataa, lisäät rivin taulukkoon ja täytät sarakkeet arvoilla. Tämä pitää datan hyvin jäykässä rakenteessa – vaikka voit jättää sarakkeita tyhjiksi, uuden sarakkeen lisääminen vaatii muutoksia tietokantaan ja olemassa olevien rivien arvojen täyttämistä. Nämä tietokannat ovat relaatiotietokantoja, eli yksi taulukko voi olla suhteessa toiseen.
+Ensimmäiset tietokannat olivat relaatiotietokannan hallintajärjestelmiä (RDBMS), eli relaatiotietokantoja. Niitä kutsutaan myös SQL-tietokannoiksi niiden kanssa käytettävän kyselykielen nimen mukaan: Structured Query Language (SQL) , jolla tietoja lisätään, poistetaan, päivitetään tai haetaan. Nämä tietokannat koostuvat skeemasta eli tarkasti määritellyistä tietotauluista, jotka muistuttavat laskentataulukkoa. Jokaisessa taulussa on useita nimettyjä sarakkeita. Kun lisäät tietoja, lisäät tauluun rivin ja asetat arvot kuhunkin sarakkeeseen. Näin tiedot pysyvät hyvin jäykässä rakenteessa. Sarakkeita voi jättää tyhjiksi, mutta jos haluat lisätä uuden sarakkeen, se täytyy tehdä tietokantaan ja täyttää arvot olemassa oleville riveille. Nämä tietokannat ovat relationaalisia, sillä yksi taulu voi olla suhteessa toiseen tauluun.
 
-![Relaatiotietokanta, jossa käyttäjätaulukon ID liittyy ostostaulukon käyttäjä-ID-sarakkeeseen ja tuotetaulukon ID liittyy ostostaulukon tuote-ID-sarakkeeseen](../../../../../translated_images/fi/sql-database.be160f12bfccefd3.webp)
+![Relaatiotietokanta, jossa Käyttäjät-taulun ID liittyy Ostokset-taulun käyttäjätunnussarakkeeseen ja Tuotteet-taulun ID liittyy Ostokset-taulun tuotetunnukseen](../../../../../translated_images/fi/sql-database.be160f12bfccefd3.webp)
 
-Esimerkiksi, jos tallennat käyttäjän henkilökohtaisia tietoja taulukkoon, sinulla olisi jokaiselle käyttäjälle sisäinen yksilöllinen ID, jota käytetään rivillä taulukossa, joka sisältää käyttäjän nimen ja osoitteen. Jos haluat tallentaa muita tietoja kyseisestä käyttäjästä, kuten hänen ostoksensa, toiseen taulukkoon, sinulla olisi yksi sarake uudessa taulukossa kyseisen käyttäjän ID:lle. Kun haet käyttäjää, voit käyttää hänen ID:tään saadaksesi hänen henkilökohtaiset tietonsa yhdestä taulukosta ja ostotiedot toisesta.
+Jos esimerkiksi tallensit käyttäjien henkilötietoja tauluun, jokaisella käyttäjällä olisi jonkinlainen yksilöllinen sisäinen tunniste, jota käytetään rivillä, jolla ovat käyttäjän nimi ja osoite. Jos haluaisit sitten tallentaa käyttäjästä muita tietoja, kuten ostokset, toiseen tauluun, uudessa taulussa olisi sarake käyttäjän tunnisteelle. Kun haet käyttäjän tiedot, voit hakea tunnisteen avulla henkilötiedot yhdestä taulusta ja ostokset toisesta.
 
-SQL-tietokannat sopivat erinomaisesti strukturoituneen datan tallentamiseen ja tilanteisiin, joissa haluat varmistaa, että data vastaa skeemaasi.
+SQL-tietokannat sopivat erinomaisesti rakenteisten tietojen tallentamiseen ja tilanteisiin, joissa haluat varmistaa, että tiedot vastaavat skeemaa.
 
-✅ Jos et ole käyttänyt SQL:ää aiemmin, lue siitä lisää [SQL:n Wikipedia-sivulta](https://wikipedia.org/wiki/SQL).
+✅ Jos et ole käyttänyt SQL:ää aiemmin, lue siitä hetki [Wikipedian SQL-sivulta](https://wikipedia.org/wiki/SQL).
 
 Tunnettuja SQL-tietokantoja ovat Microsoft SQL Server, MySQL ja PostgreSQL.
 
-✅ Tee tutkimusta: Lue lisää näistä SQL-tietokannoista ja niiden ominaisuuksista.
+✅ Selvitä: Tutustu joihinkin näistä SQL-tietokannoista ja niiden ominaisuuksiin.
 
 #### NoSQL-tietokannat
 
-NoSQL-tietokannat on nimetty näin, koska niillä ei ole SQL-tietokantojen jäykkää rakennetta. Niitä kutsutaan myös dokumenttitietokannoiksi, koska ne voivat tallentaa strukturoimatonta dataa, kuten dokumentteja.
+NoSQL-tietokantoja kutsutaan NoSQL-tietokannoiksi, koska niillä ei ole SQL-tietokantojen kaltaista jäykkää rakennetta. Niitä kutsutaan myös dokumenttitietokannoiksi, koska niihin voi tallentaa rakenteettomia tietoja, kuten asiakirjoja.
 
-> 💁 Nimestään huolimatta jotkut NoSQL-tietokannat mahdollistavat SQL:n käytön datan hakemiseen.
+> 💁 Nimestään huolimatta joissakin NoSQL-tietokannoissa tietoja voi hakea SQL:llä.
 
-![Dokumentteja kansioissa NoSQL-tietokannassa](../../../../../translated_images/fi/noqsl-database.62d24ccf5b73f60d.webp)
+![NoSQL-tietokannan kansioissa olevia dokumentteja](../../../../../translated_images/fi/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL-tietokannoilla ei ole ennalta määriteltyä skeemaa, joka rajoittaisi datan tallennustapaa. Sen sijaan voit lisätä mitä tahansa strukturoimatonta dataa, yleensä JSON-dokumentteina. Nämä dokumentit voidaan järjestää kansioihin, kuten tiedostot tietokoneellasi. Jokaisella dokumentilla voi olla eri kenttiä kuin toisilla dokumenteilla – esimerkiksi, jos tallennat IoT-dataa maatilan ajoneuvoista, joillakin dokumenteilla voi olla kiihtyvyys- ja nopeustietokenttiä, kun taas toisilla voi olla perävaunun lämpötilatietokenttiä. Jos lisäisit uuden kuorma-autotyypin, kuten sellaisen, jossa on sisäänrakennetut vaa'at kuorman painon seuraamiseen, IoT-laite voisi lisätä tämän uuden kentän, ja se voitaisiin tallentaa ilman muutoksia tietokantaan.
+NoSQL-tietokannoilla ei ole ennalta määritettyä skeemaa, joka rajoittaisi tietojen tallennustapaa. Sen sijaan niihin voi lisätä mitä tahansa rakenteettomia tietoja, yleensä JSON-dokumentteina. Dokumentteja voi järjestää kansioihin samaan tapaan kuin tietokoneen tiedostoja. Dokumenteissa voi olla eri kenttiä. Jos esimerkiksi tallentaisit maatilan ajoneuvoista IoT-tietoja, joissakin dokumenteissa voisi olla kiihtyvyysmittarin ja nopeuden kentät ja toisissa perävaunun lämpötilakentät. Jos lisäisit uuden kuorma-autotyypin, jossa olisi esimerkiksi sisäänrakennetut vaa'at kuljetettujen tuotteiden painon seurantaan, IoT-laite voisi lisätä tämän uuden kentän ja se voitaisiin tallentaa ilman tietokantaan tehtäviä muutoksia.
 
 Tunnettuja NoSQL-tietokantoja ovat Azure CosmosDB, MongoDB ja CouchDB.
 
-✅ Tee tutkimusta: Lue lisää näistä NoSQL-tietokannoista ja niiden ominaisuuksista.
+✅ Selvitä: Tutustu joihinkin näistä NoSQL-tietokannoista ja niiden ominaisuuksiin.
 
-Tässä oppitunnissa käytät NoSQL-tallennusta IoT-datan tallentamiseen.
+Tällä oppitunnilla käytät NoSQL-tallennusta IoT-tietojen tallentamiseen.
 
-## Lähetä GPS-tietoja IoT Hubiin
+## GPS-tietojen lähettäminen IoT Hubiin
 
-Edellisessä oppitunnissa tallensit GPS-tietoja GPS-anturista, joka oli yhdistetty IoT-laitteeseesi. Jotta nämä IoT-tiedot voidaan tallentaa pilveen, ne täytyy lähettää IoT-palveluun. Käytät jälleen Azure IoT Hubia, samaa IoT-pilvipalvelua, jota käytit edellisessä projektissa.
+Edellisellä oppitunnilla keräsit GPS-tietoja IoT-laitteeseesi yhdistetyllä GPS-anturilla. Jotta voisit tallentaa nämä IoT-tiedot pilveen, sinun on lähetettävä ne IoT-palveluun. Käytät jälleen Azure IoT Hubia, samaa IoT-pilvipalvelua, jota käytit edellisessä projektissa.
 
-![GPS-telemetrian lähettäminen IoT-laitteesta IoT Hubiin](../../../../../translated_images/fi/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![GPS-telemetriatietojen lähettäminen IoT-laitteesta IoT Hubiin](../../../../../translated_images/fi/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Tehtävä – lähetä GPS-tietoja IoT Hubiin
+### Tehtävä – GPS-tietojen lähettäminen IoT Hubiin
 
-1. Luo uusi IoT Hub käyttämällä ilmaista tasoa.
+1. Luo uusi IoT Hub maksuttomalla tasolla.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin IoT Hubin luomisesta projektin 2, oppitunnin 4 kohdassa](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet IoT Hubin luomiseen projektin 2 oppitunnilla 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) .
 
-    Muista luoda uusi resurssiryhmä. Nimeä uusi resurssiryhmä `gps-sensor` ja uusi IoT Hub yksilöllisellä nimellä, joka perustuu `gps-sensor`-nimeen, kuten `gps-sensor-<nimesi>`.
+    Muista luoda uusi resurssiryhmä. Nimeä uusi resurssiryhmä `gps-sensor`, ja anna uudelle IoT Hubille yksilöllinen nimi, joka perustuu nimeen `gps-sensor`, esimerkiksi `gps-sensor-<your name>`.
 
-    > 💁 Jos sinulla on vielä IoT Hub edellisestä projektista, voit käyttää sitä uudelleen. Muista käyttää tämän IoT Hubin nimeä ja sen resurssiryhmää, kun luot muita palveluita.
+    > 💁 Jos sinulla on vielä edellisen projektin IoT Hub käytössä, voit käyttää sitä uudelleen. Muista käyttää tämän IoT Hubin nimeä ja sen resurssiryhmää, kun luot muita palveluita.
 
-1. Lisää uusi laite IoT Hubiin. Nimeä tämä laite `gps-sensor`. Ota laitteen yhteysmerkkijono talteen.
+1. Lisää IoT Hubiin uusi laite. Anna laitteelle nimeksi `gps-sensor`. Hae laitteen yhteysmerkkijono.
 
-1. Päivitä laitteesi koodi lähettämään GPS-tiedot uuteen IoT Hubiin käyttämällä edellisessä vaiheessa saatua laitteen yhteysmerkkijonoa.
+1. Päivitä laitteen koodi lähettämään GPS-tiedot uuteen IoT Hubiin edellisessä vaiheessa haetun laitteen yhteysmerkkijonon avulla.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin laitteen yhdistämisestä IoT-palveluun projektin 2, oppitunnin 4 kohdassa](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet laitteen yhdistämiseen IoT Hubiin projektin 2 oppitunnilla 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) .
 
-1. Kun lähetät GPS-tietoja, tee se JSON-muodossa seuraavasti:
+1. Lähetä GPS-tiedot JSON-muodossa seuraavan muotoisina:
 
     ```json
     {
@@ -119,9 +119,9 @@ Edellisessä oppitunnissa tallensit GPS-tietoja GPS-anturista, joka oli yhdistet
     }
     ```
 
-1. Lähetä GPS-tietoja minuutin välein, jotta et ylitä päivittäistä viestirajoitustasi.
+1. Lähetä GPS-tietoja kerran minuutissa, jotta päivittäinen viestikiintiösi ei kulu loppuun.
 
-Jos käytät Wio Terminalia, muista lisätä kaikki tarvittavat kirjastot ja asettaa aika NTP-palvelimen avulla. Koodisi täytyy myös varmistaa, että se on lukenut kaikki tiedot sarjaportista ennen GPS-sijainnin lähettämistä, käyttämällä edellisen oppitunnin olemassa olevaa koodia. Käytä seuraavaa koodia JSON-dokumentin luomiseen:
+Jos käytät Wio Terminalia, muista lisätä kaikki tarvittavat kirjastot ja asettaa aika NTP-palvelimen avulla. Koodisi on myös varmistettava, että kaikki tiedot on luettu sarjaportista ennen GPS-sijainnin lähettämistä. Käytä tähän edellisen oppitunnin koodia. Rakenna JSON-dokumentti seuraavalla koodilla:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -131,7 +131,7 @@ doc["gps"]["lon"] = gps.location.lng();
 
 Jos käytät virtuaalista IoT-laitetta, muista asentaa kaikki tarvittavat kirjastot virtuaaliympäristössä.
 
-Sekä Raspberry Pi:lle että virtuaaliselle IoT-laitteelle käytä edellisen oppitunnin olemassa olevaa koodia saadaksesi leveys- ja pituusastearvot, ja lähetä ne oikeassa JSON-muodossa seuraavalla koodilla:
+Käytä sekä Raspberry Pi- että virtuaalisen IoT-laitteen kanssa edellisen oppitunnin koodia leveys- ja pituusasteiden hakemiseen ja lähetä ne sitten oikeassa JSON-muodossa seuraavalla koodilla:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,102 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Löydät tämän koodin kansioista [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) tai [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device).
+> 💁 Löydät tämän koodin kansiosta [koodi/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [koodi/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) tai [koodi/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Aja laitteesi koodi ja varmista, että viestit virtaavat IoT Hubiin käyttämällä `az iot hub monitor-events` CLI-komentoa.
+Suorita laitteesi koodi ja varmista, että viestejä saapuu IoT Hubiin käyttämällä `az iot hub monitor-events` CLI-komentoa.
 
-## Kuuma, lämmin ja kylmä polku
+## Kuuman, lämpimän ja kylmän polun tiedot
 
-IoT-laitteesta pilveen virtaavaa dataa ei aina käsitellä reaaliajassa. Jotkin tiedot vaativat reaaliaikaista käsittelyä, toiset voidaan käsitellä hieman myöhemmin, ja jotkin tiedot voidaan käsitellä paljon myöhemmin. Datan virtausta eri palveluihin, jotka käsittelevät dataa eri aikoina, kutsutaan kuumaksi, lämpimäksi ja kylmäksi poluksi.
+IoT-laitteesta pilveen virtaavia tietoja ei aina käsitellä reaaliajassa. Osa tiedoista vaatii reaaliaikaisen käsittelyn, osa voidaan käsitellä hetken kuluttua ja osa huomattavasti myöhemmin. Tietojen virtaamista eri palveluihin, jotka käsittelevät niitä eri ajankohtina, kutsutaan kuumaksi, lämpimäksi ja kylmäksi poluksi.
 
 ### Kuuma polku
 
-Kuuma polku viittaa dataan, joka täytyy käsitellä reaaliajassa tai lähes reaaliajassa. Kuumaa polkua käytetään esimerkiksi hälytyksiin, kuten ilmoituksiin siitä, että ajoneuvo lähestyy varastoa, tai että jäähdytetyn kuorma-auton lämpötila on liian korkea.
+Kuuma polku tarkoittaa tietoja, jotka on käsiteltävä reaaliajassa tai lähes reaaliajassa. Kuuman polun tietoja käytetään hälytyksiin, kuten ilmoituksiin ajoneuvon lähestymisestä varikkoa tai liian korkeasta lämpötilasta kylmäkuljetusautossa.
 
-Kuumaa polkua varten koodisi vastaisi tapahtumiin heti, kun ne vastaanotetaan pilvipalveluissa.
+Kuuman polun tietojen käsittelyssä koodisi reagoi tapahtumiin heti, kun pilvipalvelusi vastaanottavat ne.
 
 ### Lämmin polku
 
-Lämmin polku viittaa dataan, joka voidaan käsitellä hieman myöhemmin, esimerkiksi raportointia tai lyhyen aikavälin analytiikkaa varten. Lämmin polku voisi sisältää esimerkiksi päivittäisiä raportteja ajoneuvojen ajokilometreistä, käyttäen edellisen päivän kerättyjä tietoja.
+Lämmin polku tarkoittaa tietoja, jotka voidaan käsitellä hetken kuluttua niiden vastaanottamisesta, esimerkiksi raportointia tai lyhyen aikavälin analytiikkaa varten. Lämpimän polun tietoja käytettäisiin esimerkiksi päivittäisiin raportteihin ajoneuvojen ajokilometreistä edellisenä päivänä kerättyjen tietojen pohjalta.
 
-Lämmin polku -data tallennetaan pilvipalveluun heti sen vastaanottamisen jälkeen, ja se on nopeasti saatavilla.
+Lämpimän polun tiedot tallennetaan pilvipalveluun niiden vastaanottamisen jälkeen johonkin nopeasti käytettävissä olevaan tallennustilaan.
 
 ### Kylmä polku
 
-Kylmä polku viittaa historialliseen dataan, joka tallennetaan pitkällä aikavälillä ja jota voidaan käsitellä tarvittaessa. Esimerkiksi kylmää polkua voitaisiin käyttää vuosittaisten ajokilometriraporttien luomiseen tai reittianalyysien tekemiseen polttoainekustannusten vähentämiseksi.
+Kylmä polku tarkoittaa historiatietoja, joita säilytetään pitkään ja käsitellään tarpeen mukaan. Kylmän polun avulla voit esimerkiksi laatia ajoneuvojen vuotuisia kilometriraportteja tai analysoida reittejä polttoainekustannuksia pienentävän optimaalisen reitin löytämiseksi.
 
-Kylmä polku -data tallennetaan datavarastoihin – tietokantoihin, jotka on suunniteltu suurten, muuttumattomien tietomäärien tallentamiseen ja nopeaan hakemiseen. Pilvisovelluksessasi olisi yleensä säännöllinen tehtävä, joka siirtää dataa lämpimän polun tallennuksesta datavarastoon päivittäin, viikoittain tai kuukausittain.
+Kylmän polun tiedot tallennetaan tietovarastoihin eli tietokantoihin, jotka on suunniteltu suurten tietomäärien tallentamiseen. Tiedot eivät muutu, ja niitä voidaan hakea nopeasti ja helposti. Pilvisovelluksessasi olisi tavallisesti säännöllisesti suoritettava tehtävä, joka siirtäisi tietoja lämpimän polun tallennustilasta tietovarastoon samaan aikaan joka päivä, viikko tai kuukausi.
 
-✅ Mieti tähän mennessä keräämääsi dataa näissä oppitunneissa. Onko se kuumaa, lämmintä vai kylmää polkua?
+✅ Mieti näillä oppitunneilla tähän mennessä keräämiäsi tietoja. Kuuluvatko ne kuumaan, lämpimään vai kylmään polkuun?
 
 ## GPS-tapahtumien käsittely palvelimettomalla koodilla
 
-Kun data virtaa IoT Hubiin, voit kirjoittaa palvelimetonta koodia kuuntelemaan tapahtumia, jotka julkaistaan Event-Hub-yhteensopivaan päätepisteeseen. Tämä on lämmin polku – tämä data tallennetaan ja sitä käytetään seuraavassa oppitunnissa matkan raportointiin.
+Kun tietoja virtaa IoT Hubiin, voit kirjoittaa palvelimetonta koodia, joka kuuntelee Event Hub -yhteensopivaan päätepisteeseen julkaistuja tapahtumia. Tämä on lämmin polku: tiedot tallennetaan ja niitä käytetään seuraavalla oppitunnilla matkaraportointiin.
 
-![GPS-telemetrian lähettäminen IoT-laitteesta IoT Hubiin ja sitten Azure Functions -palveluun tapahtumakäynnistimen kautta](../../../../../translated_images/fi/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![GPS-telemetriatietojen lähettäminen IoT-laitteesta IoT Hubiin ja sieltä Azure Functionsiin tapahtumakeskuksen käynnistimen kautta](../../../../../translated_images/fi/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Tehtävä – käsittele GPS-tapahtumia palvelimettomalla koodilla
+### Tehtävä – GPS-tapahtumien käsittely palvelimettomalla koodilla
 
-1. Luo Azure Functions -sovellus käyttämällä Azure Functions CLI:ta. Käytä Python-ajoympäristöä ja luo se kansioon nimeltä `gps-trigger`, ja käytä samaa nimeä Functions App -projektin nimenä. Varmista, että luot virtuaaliympäristön tätä varten.
-> ⚠️ Voit tarvittaessa viitata [ohjeisiin Azure Functions -projektin luomisesta projektista 2, oppitunti 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application).
-1. Lisää IoT Hub -tapahtumatriggeri, joka käyttää IoT Hubin Event Hub -yhteensopivaa päätepistettä.
+1. Luo Azure Functions -sovellus Azure Functions CLI:n avulla. Käytä Python-ympäristöä ja luo sovellus kansioon nimeltä `gps-trigger`, ja käytä samaa nimeä Functions App -projektin nimenä. Luo sovellusta varten virtuaaliympäristö.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin IoT Hub -tapahtumatriggerin luomisesta projektin 2, oppitunnin 5 kohdasta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet Azure Functions -projektin luomiseen projektin 2 oppitunnilla 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) .
 
-1. Aseta Event Hub -yhteensopivan päätepisteen yhteysmerkkijono `local.settings.json`-tiedostoon ja käytä sen merkintää `function.json`-tiedostossa.
+1. Lisää IoT Hubin tapahtumakäynnistin, joka käyttää IoT Hubin Event Hub -yhteensopivaa päätepistettä.
 
-1. Käytä Azurite-sovellusta paikallisena tallennusemulaattorina.
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet IoT Hubin tapahtumakäynnistimen luomiseen projektin 2 oppitunnilla 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) .
 
-1. Suorita Functions-sovelluksesi varmistaaksesi, että se vastaanottaa tapahtumia GPS-laitteeltasi. Varmista, että IoT-laitteesi on myös käynnissä ja lähettää GPS-dataa.
+1. Aseta Event Hub -yhteensopivan päätepisteen yhteysmerkkijono tiedostoon `local.settings.json` ja käytä kyseisen merkinnän avainta tiedostossa `function.json` .
+
+1. Käytä Azurite-sovellusta paikallisena tallennustilan emulaattorina
+
+1. Suorita Functions-sovellus ja varmista, että se vastaanottaa tapahtumia GPS-laitteeltasi. Varmista, että IoT-laitteesi on myös käynnissä ja lähettää GPS-tietoja.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Azure Storage -tilit
+## Azure-tallennustilit
 
 ![Azure Storage -logo](../../../../../translated_images/fi/azure-storage-logo.605c0f602c640d48.webp)
 
-Azure Storage -tilit ovat yleiskäyttöinen tallennuspalvelu, joka voi tallentaa dataa monin eri tavoin. Voit tallentaa dataa blobina, jonoissa, taulukoissa tai tiedostoina, ja kaikki nämä samanaikaisesti.
+Azure Storage -tallennustili on yleiskäyttöinen tallennuspalvelu, johon voi tallentaa tietoja monella eri tavalla. Voit tallentaa tietoja blob-objekteina, jonoihin, taulukoihin tai tiedostoina – kaikkia näitä samanaikaisesti.
 
 ### Blob-tallennus
 
-Sana *Blob* tarkoittaa suuria binääriobjekteja, mutta siitä on tullut yleinen termi rakenteettomalle datalle. Voit tallentaa mitä tahansa dataa blob-tallennukseen, kuten IoT-datan sisältäviä JSON-dokumentteja, kuvia ja elokuvatiedostoja. Blob-tallennuksessa on *säiliöiden* käsite, nimettyjä "ämpäreitä", joihin dataa voidaan tallentaa, vastaavasti kuin relaatiotietokannan taulukoihin. Nämä säiliöt voivat sisältää yhden tai useamman kansion blobien tallentamiseen, ja jokainen kansio voi sisältää muita kansioita, kuten tiedostot tietokoneesi kiintolevyllä.
+Sana *Blob* tarkoittaa suuria binäärikohteita, mutta siitä on tullut yleisnimitys kaikenlaiselle rakenteettomalle datalle. Blob-tallennukseen voi tallentaa mitä tahansa dataa: IoT-dataa sisältävistä JSON-asiakirjoista kuva- ja videotiedostoihin. Blob-tallennuksessa data tallennetaan *säilöihin*, eli nimettyihin säiliöihin, joihin voit tallentaa tietoja. Tämä muistuttaa relaatiotietokannan taulukoita. Säilöissä voi olla yksi tai useampi kansio blob-objektien tallentamiseen, ja kussakin kansiossa voi olla muita kansioita samalla tavoin kuin tiedostot tallennetaan tietokoneen kiintolevylle.
 
 Tässä oppitunnissa käytät blob-tallennusta IoT-datan tallentamiseen.
 
-✅ Tee tutkimusta: Lue lisää [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Tutki aihetta: tutustu [Azure Blob Storageen](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
 ### Taulukkotallennus
 
-Taulukkotallennus mahdollistaa puolirakenteisen datan tallentamisen. Taulukkotallennus on itse asiassa NoSQL-tietokanta, joten se ei vaadi ennalta määriteltyä taulukkosarjaa, mutta se on suunniteltu tallentamaan dataa yhteen tai useampaan taulukkoon, joissa jokaisella rivillä on yksilölliset avaimet.
+Taulukkotallennuksen avulla voit tallentaa puolistrukturoitua dataa. Taulukkotallennus on itse asiassa NoSQL-tietokanta, joten taulukoita ei tarvitse määritellä etukäteen. Se on kuitenkin suunniteltu tallentamaan dataa yhteen tai useampaan taulukkoon, joissa kullakin rivillä on yksilöllinen avain.
 
-✅ Tee tutkimusta: Lue lisää [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Tutki aihetta: tutustu [Azure Table Storageen](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
 ### Jonotallennus
 
-Jonotallennus mahdollistaa enintään 64KB:n kokoisten viestien tallentamisen jonoon. Voit lisätä viestejä jonon loppuun ja lukea niitä jonon alusta. Jonot tallentavat viestejä määräämättömän ajan, kunhan tallennustilaa on jäljellä, joten viestit voidaan tallentaa pitkäaikaisesti ja lukea tarvittaessa. Esimerkiksi, jos haluat suorittaa kuukausittaisen työn GPS-datan käsittelemiseksi, voit lisätä dataa jonoon joka päivä kuukauden ajan ja käsitellä kaikki viestit kuukauden lopussa.
+Jonotallennuksen avulla voit tallentaa jonoon enintään 64 kt:n kokoisia viestejä. Voit lisätä viestejä jonon loppuun ja lukea niitä jonon alusta. Viestit säilyvät jonossa niin kauan kuin tallennustilaa riittää, joten niitä voidaan säilyttää pitkään ja lukea myöhemmin tarpeen mukaan. Jos esimerkiksi haluaisit suorittaa kuukausittaisen työn GPS-datan käsittelemiseksi, voisit lisätä dataa jonoon joka päivä kuukauden ajan ja käsitellä kuun lopussa kaikki jonossa olevat viestit.
 
-✅ Tee tutkimusta: Lue lisää [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Tutki aihetta: tutustu [Azure Queue Storageen](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
 ### Tiedostotallennus
 
-Tiedostotallennus tarkoittaa tiedostojen tallentamista pilveen, ja kaikki sovellukset tai laitteet voivat muodostaa yhteyden käyttämällä alan standardiprotokollia. Voit kirjoittaa tiedostoja tiedostotallennukseen ja liittää sen asemaksi tietokoneellesi.
+Tiedostotallennuksessa tiedostoja tallennetaan pilveen, ja mikä tahansa sovellus tai laite voi muodostaa yhteyden alan standardiprotokollien avulla. Voit kirjoittaa tiedostoja tiedostotallennukseen ja liittää sen sitten asemaksi PC- tai Mac-tietokoneeseesi.
 
-✅ Tee tutkimusta: Lue lisää [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Tutki aihetta: tutustu [Azure File Storageen](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Yhdistä palvelukoodisi tallennukseen
+## Yhdistä palvelimeton koodisi tallennustilaan
 
-Functions-sovelluksesi täytyy nyt yhdistää blob-tallennukseen IoT Hubin viestien tallentamiseksi. Tämä voidaan tehdä kahdella tavalla:
+Funktiosovelluksesi on nyt yhdistettävä blob-tallennukseen, jotta IoT Hubista tulevat viestit voidaan tallentaa. Tämän voi tehdä kahdella tavalla:
 
-* Functions-koodin sisällä, yhdistä blob-tallennukseen käyttämällä blob-tallennuksen Python SDK:ta ja kirjoita data blobina.
-* Käytä ulostulon funktiokytkentää sitomaan funktion palautusarvo blob-tallennukseen ja tallenna blob automaattisesti.
+* Yhdistä funktiokoodissa blob-tallennukseen blob-tallennuksen Python SDK:n avulla ja kirjoita data blob-objekteiksi
+* Määritä tulosteen funktiosidonta sitomaan funktion palautusarvo blob-tallennukseen, jolloin blob tallennetaan automaattisesti
 
-Tässä oppitunnissa käytät Python SDK:ta nähdäksesi, miten blob-tallennusta käytetään.
+Tässä oppitunnissa käytät Python SDK:ta tutkiaksesi, miten blob-tallennusta käytetään.
 
-![GPS-telemetrian lähettäminen IoT-laitteesta IoT Hubiin, sitten Azure Functions -sovellukseen tapahtumatriggerin kautta ja lopulta tallentaminen blob-tallennukseen](../../../../../translated_images/fi/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![GPS-telemetrian lähettäminen IoT-laitteesta IoT Hubiin, sieltä Azure Functionsiin tapahtumakeskuksen käynnistimen kautta ja sen tallentaminen blob-tallennukseen](../../../../../translated_images/fi/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Data tallennetaan JSON-blobina seuraavassa muodossa:
+Data tallennetaan JSON-blob-objektina seuraavassa muodossa:
 
 ```json
 {
@@ -248,15 +250,15 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
 }
 ```
 
-### Tehtävä - yhdistä palvelukoodisi tallennukseen
+### Tehtävä – yhdistä palvelimeton koodisi tallennustilaan
 
-1. Luo Azure Storage -tili. Nimeä se esimerkiksi `gps<nimesi>`.
+1. Luo Azure-tallennustili. Anna sille esimerkiksi tällainen nimi: `gps<your name>`.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin tallennustilin luomisesta projektin 2, oppitunnin 5 kohdasta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Voit tarvittaessa katsoa [tallennustilin luontiohjeet projektin 2 oppitunnilta 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  .
 
-    Jos sinulla on tallennustili edellisestä projektista, voit käyttää sitä uudelleen.
+    Jos sinulla on yhä tallennustili edellisestä projektista, voit käyttää sitä uudelleen.
 
-    > 💁 Voit käyttää samaa tallennustiliä Azure Functions -sovelluksesi julkaisemiseen myöhemmin tässä oppitunnissa.
+    > 💁 Voit käyttää samaa tallennustiliä Azure Functions -sovelluksen käyttöönottoon myöhemmin tässä oppitunnissa.
 
 1. Suorita seuraava komento saadaksesi tallennustilin yhteysmerkkijonon:
 
@@ -265,25 +267,25 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
                                               --name <storage_name>
     ```
 
-    Korvaa `<storage_name>` luomasi tallennustilin nimellä.
+    Korvaa `<storage_name>` edellisessä vaiheessa luomasi tallennustilin nimellä.
 
-1. Lisää uusi merkintä `local.settings.json`-tiedostoon tallennustilin yhteysmerkkijonolle, käyttäen edellisen vaiheen arvoa. Nimeä se `STORAGE_CONNECTION_STRING`.
+1. Lisää uusi merkintä `local.settings.json` tiedostoon tallennustilin yhteysmerkkijonoa varten käyttämällä edellisessä vaiheessa saamaasi arvoa. Anna merkinnälle nimeksi `STORAGE_CONNECTION_STRING`
 
-1. Lisää seuraava `requirements.txt`-tiedostoon Azure-tallennuksen Pip-pakettien asentamiseksi:
+1. Lisää seuraava `requirements.txt` tiedostoon asentaaksesi Azuren tallennukseen tarvittavat Pip-paketit:
 
     ```sh
     azure-storage-blob
     ```
 
-    Asenna paketit tästä tiedostosta virtuaaliympäristössäsi.
+    Asenna tämän tiedoston paketit virtuaaliympäristöösi.
 
-    > Jos saat virheen, päivitä Pip-versiosi virtuaaliympäristössäsi uusimpaan versioon seuraavalla komennolla ja yritä uudelleen:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Lisää `iot-hub-trigger`-kansion `__init__.py`-tiedostoon seuraavat tuontilauseet:
+1. Lisää `__init__.py` tiedostoon `iot-hub-trigger`, seuraavat import-lauseet:
 
     ```python
     import json
@@ -292,11 +294,11 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    `json`-järjestelmämoduulia käytetään JSON-datan lukemiseen ja kirjoittamiseen, `os`-järjestelmämoduulia käytetään yhteysmerkkijonon lukemiseen, ja `uuid`-järjestelmämoduulia käytetään GPS-lukeman yksilöllisen tunnuksen luomiseen.
+    Moduulia `json` käytetään JSON-tietojen lukemiseen ja kirjoittamiseen, moduulia `os` käytetään yhteysmerkkijonon lukemiseen ja moduulia `uuid` käytetään GPS-lukeman yksilöllisen tunnuksen luomiseen.
 
-    `azure.storage.blob`-paketti sisältää Python SDK:n blob-tallennuksen käsittelyyn.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Lisää ennen `main`-metodia seuraava apufunktio:
+1. Lisää `main` metodia ennen seuraava apufunktio:
 
     ```python
     def get_or_create_container(name):
@@ -310,29 +312,29 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    Pythonin blob SDK:sta puuttuu apufunktio säiliön luomiseksi, jos sitä ei ole olemassa. Tämä koodi lataa yhteysmerkkijonon `local.settings.json`-tiedostosta (tai pilveen julkaisemisen jälkeen Application Settings -asetuksista), luo `BlobServiceClient`-luokan tämän avulla blob-tallennustilin käsittelyyn, ja käy läpi kaikki blob-tallennustilin säiliöt etsien annettua nimeä - jos se löytyy, palautetaan `ContainerClient`-luokka, joka voi käsitellä säiliötä blobien luomiseksi. Jos säiliötä ei löydy, se luodaan ja uuden säiliön asiakas palautetaan.
+    Pythonin blob SDK:ssa ei ole apumetodia säilön luomiseen silloin, kun sitä ei vielä ole olemassa. Tämä koodi lataa yhteysmerkkijonon `local.settings.json` tiedostosta (tai pilveen käyttöönoton jälkeen sovellusasetuksista), minkä jälkeen se luo `BlobServiceClient` luokan blob-tallennustilin käyttämiseen. Sitten se käy läpi kaikki blob-tallennustilin säilöt ja etsii säilöä, jolla on annettu nimi. Jos säilö löytyy, se palauttaa `ContainerClient` luokan, jonka avulla säilöön voi luoda blob-objekteja. Jos säilöä ei löydy, se luodaan ja uuden säilön asiakas palautetaan.
 
-    Kun uusi säiliö luodaan, julkinen pääsy myönnetään säiliön blobien kyselyyn. Tätä käytetään seuraavassa oppitunnissa GPS-datan visualisoimiseksi kartalla.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Toisin kuin maaperän kosteuden kanssa, tässä koodissa haluamme tallentaa jokaisen tapahtuman, joten lisää seuraava koodi `for event in events:`-silmukan sisään `main`-funktiossa, `logging`-lauseen alapuolelle:
+1. Toisin kuin maankosteuden käsittelyssä, tässä koodissa haluamme tallentaa jokaisen tapahtuman. Lisää siksi seuraava koodi `for event in events:` silmukan sisään `main` funktiossa `logging` lauseen alle:
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    Tämä koodi hakee laitteen tunnuksen tapahtuman metadatasta ja käyttää sitä blobin nimen luomiseen. Blobit voidaan tallentaa kansioihin, ja laitteen tunnusta käytetään kansion nimenä, joten jokaisen laitteen GPS-tapahtumat tallennetaan yhteen kansioon. Blobin nimi on tämä kansio, jota seuraa dokumentin nimi, erotettuna kauttaviivalla, vastaavasti kuin Linux- ja macOS-polut (vastaavasti myös Windowsissa, mutta Windows käyttää kenoviivaa). Dokumentin nimi on Pythonin `uuid`-moduulin avulla luotu yksilöllinen tunnus, jonka tiedostotyyppi on `json`.
+    Tämä koodi hakee laitteen tunnuksen tapahtuman metatiedoista ja luo sen avulla blobin nimen. Blob-objekteja voi tallentaa kansioihin, ja laitteen tunnusta käytetään kansion nimenä, joten jokaisen laitteen kaikki GPS-tapahtumat ovat yhdessä kansiossa. Blobin nimi muodostuu tästä kansiosta ja asiakirjan nimestä, joiden välissä on vinoviiva Linuxin ja macOS:n polkujen tapaan (ja myös Windowsissa, vaikka Windows käyttää kenoviivoja). Asiakirjan nimi on Pythonin `uuid` moduulin avulla luotu yksilöllinen tunnus, ja tiedostotyyppi on `json`.
 
-    Esimerkiksi laitteen tunnukselle `gps-sensor` blobin nimi voisi olla `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Lisää seuraava koodi tämän alapuolelle:
+1. Lisää seuraava koodi tämän alle:
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    Tämä koodi hakee säiliön asiakasobjektin käyttämällä `get_or_create_container`-apuluokkaa ja saa blob-asiakasobjektin blobin nimeä käyttäen. Nämä blob-asiakkaat voivat viitata olemassa oleviin blobiin tai, kuten tässä tapauksessa, uusiin blobiin.
+    Tämä koodi hakee säilön asiakasolion käyttämällä `get_or_create_container` apuluokkaa ja hakee sitten blobin nimen avulla blob-asiakasolion. Nämä blob-asiakasoliot voivat viitata olemassa oleviin blobeihin tai, kuten tässä tapauksessa, uuteen blobiin.
 
 1. Lisää seuraava koodi tämän jälkeen:
 
@@ -345,20 +347,20 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
     }
     ```
 
-    Tämä rakentaa blobin sisällön, joka kirjoitetaan blob-tallennukseen. Se on JSON-dokumentti, joka sisältää laitteen tunnuksen, ajan, jolloin telemetria lähetettiin IoT Hubiin, ja GPS-koordinaatit telemetriasta.
+    Tämä muodostaa blobin sisällön, joka kirjoitetaan blob-tallennukseen. Se on JSON-asiakirja, joka sisältää laitteen tunnuksen, ajan, jolloin telemetria lähetettiin IoT Hubiin, sekä telemetriasta saadut GPS-koordinaatit.
 
-    > 💁 On tärkeää käyttää viestin jonotusaikaa nykyisen ajan sijasta, jotta saadaan aika, jolloin viesti lähetettiin. Se voi olla jonossa jonkin aikaa ennen kuin se poimitaan, jos Functions-sovellus ei ole käynnissä.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Lisää seuraava tämän koodin alapuolelle:
+1. Lisää seuraava tämän koodin alle:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    Tämä koodi kirjaa, että blobia ollaan kirjoittamassa sen yksityiskohtien kanssa, ja lataa blobin sisällön uuden blobin sisällöksi.
+    Tämä koodi kirjaa lokiin, että blob ollaan kirjoittamassa, ja tallentaa sen tiedot. Sen jälkeen se lataa blobin sisällön uuden blobin sisällöksi.
 
-1. Suorita Functions-sovellus. Näet, että blobit kirjoitetaan kaikille GPS-tapahtumille tulosteessa:
+1. Suorita Functions-sovellus. Tulosteessa näkyy, kun kunkin GPS-tapahtuman blob tallennetaan:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -366,15 +368,15 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Varmista, että et suorita IoT Hub -tapahtumamonitoria samanaikaisesti.
+    > 💁 Varmista, ettet suorita IoT Hubin tapahtumavalvontaa samaan aikaan.
 
-> 💁 Löydät tämän koodin [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [koodi/funktiot](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Tehtävä - varmista ladatut blobit
+### Tehtävä – varmista ladatut blobit
 
-1. Blobien tarkastelemiseksi voit käyttää joko [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn)-työkalua, joka on ilmainen työkalu tallennustilien tarkasteluun ja hallintaan, tai CLI:tä.
+1. Voit tarkastella luotuja blobeja joko työkalulla [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), joka on maksuton tallennustilien tarkasteluun ja hallintaan tarkoitettu työkalu, tai komentoriviltä.
 
-    1. CLI:n käyttämiseksi tarvitset ensin tilin avaimen. Suorita seuraava komento saadaksesi tämän avaimen:
+    1. Komentorivin käyttöä varten tarvitset ensin tilin avaimen. Suorita seuraava komento saadaksesi avaimen:
 
         ```sh
         az storage account keys list --output table \
@@ -383,9 +385,9 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
 
         Korvaa `<storage_name>` tallennustilin nimellä.
 
-        Kopioi `key1`-arvo.
+        Copy the value of `key1`.
 
-    1. Suorita seuraava komento listataksesi säiliön blobit:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -394,9 +396,9 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
                              --account-key <key1>
         ```
 
-        Korvaa `<storage_name>` tallennustilin nimellä ja `<key1>` kopioimallasi `key1`-arvolla.
+        Korvaa `<storage_name>` tallennustilin nimellä ja `<key1>` arvolla `key1` , jonka kopioit edellisessä vaiheessa.
 
-        Tämä listaa kaikki säiliön blobit:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -407,7 +409,7 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-    1. Lataa yksi blob seuraavalla komennolla:
+    1. Lataa yksi blobeista seuraavalla komennolla:
 
         ```sh
         az storage blob download --container-name gps-data \
@@ -417,54 +419,58 @@ Data tallennetaan JSON-blobina seuraavassa muodossa:
                                  --file <file_name>
         ```
 
-        Korvaa `<storage_name>` tallennustilin nimellä ja `<key1>` kopioimallasi `key1`-arvolla.
+        Korvaa `<storage_name>` tallennustilin nimellä ja `<key1>` arvolla `key1` , jonka kopioit aiemmassa vaiheessa.
 
-        Korvaa `<blob_name>` täyden nimen `Name`-sarakkeesta edellisen vaiheen tulosteessa, mukaan lukien kansion nimi. Korvaa `<file_name>` paikallisen tiedoston nimellä, johon blob tallennetaan.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Kun blob on ladattu, voit avata JSON-tiedoston VS Code:ssa ja nähdä blobin, joka sisältää GPS-sijaintitiedot:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Tehtävä - julkaise Functions-sovelluksesi pilveen
+### Tehtävä – ota Functions-sovelluksesi käyttöön pilvessä
 
-Nyt kun Functions-sovelluksesi toimii, voit julkaista sen pilveen.
+Nyt kun Function-sovelluksesi toimii, voit ottaa sen käyttöön pilvessä.
 
-1. Luo uusi Azure Functions -sovellus, käyttäen aiemmin luomaasi tallennustiliä. Nimeä se esimerkiksi `gps-sensor-` ja lisää loppuun yksilöllinen tunniste, kuten satunnaisia sanoja tai nimesi.
+1. Luo uusi Azure Functions -sovellus käyttämällä aiemmin luomaasi tallennustiliä. Anna sille esimerkiksi nimeksi `gps-sensor-` ja lisää nimen loppuun yksilöllinen tunniste, kuten satunnaisia sanoja tai oma nimesi.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin Functions-sovelluksen luomisesta projektin 2, oppitunnin 5 kohdasta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Voit tarvittaessa katsoa [Functions-sovelluksen luontiohjeet projektin 2 oppitunnilta 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) .
 
-1. Lataa `IOT_HUB_CONNECTION_STRING` ja `STORAGE_CONNECTION_STRING` arvot Application Settings -asetuksiin.
+1. Lataa `IOT_HUB_CONNECTION_STRING` ja `STORAGE_CONNECTION_STRING` arvot sovellusasetuksiin
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin Application Settings -asetusten lataamisesta projektin 2, oppitunnin 5 kohdasta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Voit tarvittaessa katsoa [sovellusasetusten latausohjeet projektin 2 oppitunnilta 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) .
 
-1. Julkaise paikallinen Functions-sovelluksesi pilveen.
-> ⚠️ Voit tarvittaessa viitata [ohjeisiin Functions-sovelluksesi käyttöönotosta projektin 2, oppitunnin 5 kohdasta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+1. Ota paikallinen Functions-sovelluksesi käyttöön pilvessä.
+
+    > ⚠️ Voit tarvittaessa katsoa [Functions-sovelluksen käyttöönottamisohjeet projektin 2 oppitunnilta 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) .
+
 ---
 
 ## 🚀 Haaste
 
-GPS-data ei ole täysin tarkkaa, ja havaitut sijainnit voivat heittää muutamalla metrillä tai enemmänkin, erityisesti tunneleissa ja korkeiden rakennusten ympärillä.
+GPS-data ei ole täysin tarkkaa, ja havaitut sijainnit voivat poiketa todellisista sijainneista useita metrejä tai enemmänkin, erityisesti tunneleissa ja korkeiden rakennusten alueilla.
 
-Mieti, miten satelliittinavigointi voisi ratkaista tämän ongelman? Mitä tietoja satelliittinavigointilaitteellasi on käytettävissään, jotka voisivat auttaa tekemään tarkempia ennusteita sijainnistasi?
+Mieti, miten satelliittinavigointi voisi ratkaista tämän ongelman. Mitä dataa navigaattorillasi on, jotta se voisi ennustaa sijaintisi tarkemmin?
 
-## Luentojälkeinen visailu
+## Oppitunnin jälkeinen tietovisa
 
-[Luentojälkeinen visailu](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+[Oppitunnin jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
 ## Kertaus ja itseopiskelu
 
-* Lue rakenteisesta datasta [Wikipedia-artikkelista tietomalli](https://wikipedia.org/wiki/Data_model)
-* Lue puolirakenteisesta datasta [Wikipedia-artikkelista puolirakenteinen data](https://wikipedia.org/wiki/Semi-structured_data)
-* Lue rakenteettomasta datasta [Wikipedia-artikkelista rakenteeton data](https://wikipedia.org/wiki/Unstructured_data)
-* Lue lisää Azure Storagesta ja eri tallennustyypeistä [Azure Storage -dokumentaatiosta](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Lue rakenteisesta datasta Wikipedian [Data model -sivulta](https://wikipedia.org/wiki/Data_model)
+* Lue puolistrukturoidusta datasta Wikipedian [Semi-structured data -sivulta](https://wikipedia.org/wiki/Semi-structured_data)
+* Lue rakenteettomasta datasta Wikipedian [Unstructured data -sivulta](https://wikipedia.org/wiki/Unstructured_data)
+* Lue lisää Azure Storage -palvelusta ja eri tallennustyypeistä [Azure Storage -dokumentaatiosta](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## Tehtävä
 
-[Tutki funktiokytkentöjä](assignment.md)
+[Tutki funktiosidontoja](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

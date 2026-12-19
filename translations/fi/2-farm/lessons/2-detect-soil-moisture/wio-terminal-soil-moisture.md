@@ -1,81 +1,81 @@
-# Mittaa maaperän kosteutta - Wio Terminal
+# Mittaa maankosteutta – Wio Terminal
 
-Tässä osassa oppituntia lisäät kapasiivisen maaperän kosteusanturin Wio Terminaliin ja luet sen antamia arvoja.
+Tässä oppitunnin osassa lisäät Wio Terminaliin kapasitiivisen maankosteusanturin ja luet siitä arvoja.
 
 ## Laitteisto
 
-Wio Terminal tarvitsee kapasiivisen maaperän kosteusanturin.
+Wio Terminal tarvitsee kapasitiivisen maankosteusanturin.
 
-Anturi, jota käytät, on [Capacitive Soil Moisture Sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), joka mittaa maaperän kosteutta havaitsemalla maaperän kapasitanssin. Tämä ominaisuus muuttuu maaperän kosteuden muuttuessa. Kun maaperän kosteus kasvaa, jännite laskee.
+Käyttämäsi anturi on [kapasitiivinen maankosteusanturi](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), joka mittaa maankosteutta tunnistamalla maaperän kapasitanssin. Tämä ominaisuus muuttuu maaperän kosteuden mukaan. Maaperän kosteuden lisääntyessä jännite pienenee.
 
-Kyseessä on analoginen anturi, joka liitetään Wio Terminalin analogisiin pinneihin. Anturi käyttää sisäänrakennettua ADC:tä (analoginen-digitaalimuunnin) luodakseen arvon välillä 0–1 023.
+Tämä on analoginen anturi, joten se liitetään Wio Terminalin analogisiin nastoihin. Laitteen sisäinen ADC muuntaa lukeman arvoksi väliltä 0–1 023.
 
-### Liitä maaperän kosteusanturi
+### Maankosteusanturin liittäminen
 
-Grove-maaperän kosteusanturi voidaan liittää Wio Terminalin konfiguroitavaan analoginen/digitaalinen-porttiin.
+Grove-maankosteusanturi voidaan liittää Wio Terminalin määritettävään analogiseen/digitaaliseen porttiin.
 
-#### Tehtävä - liitä maaperän kosteusanturi
+#### Tehtävä – liitä maankosteusanturi
 
-Liitä maaperän kosteusanturi.
+Liitä maankosteusanturi.
 
-![Grove-maaperän kosteusanturi](../../../../../translated_images/fi/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Grove-maankosteusanturi](../../../../../translated_images/fi/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Työnnä Grove-kaapelin toinen pää maaperän kosteusanturin liittimeen. Kaapeli menee sisään vain yhdellä tavalla.
+1. Työnnä Grove-kaapelin toinen pää maankosteusanturin liitäntään. Se sopii paikalleen vain yhdellä tavalla.
 
-1. Kun Wio Terminal ei ole kytketty tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminalin oikeanpuoleiseen Grove-liittimeen, kun katsot näyttöä. Tämä liitin on kauimpana virtapainikkeesta.
+1. Kun Wio Terminal ei ole liitettynä tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminalin oikeanpuoleiseen Grove-liitäntään, kun katsot näyttöä. Tämä on liitäntä, joka on kauimpana virtapainikkeesta.
 
-![Grove-maaperän kosteusanturi liitetty oikeanpuoleiseen liittimeen](../../../../../translated_images/fi/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Grove-maankosteusanturi liitettynä oikeanpuoleiseen liitäntään](../../../../../translated_images/fi/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Työnnä maaperän kosteusanturi maaperään. Anturissa on "korkein asennuslinja" - valkoinen viiva anturin poikki. Työnnä anturi maaperään tähän viivaan asti, mutta älä sen yli.
+1. Työnnä maankosteusanturi maahan. Siinä on ”ylärajan merkki” eli valkoinen viiva anturin poikki. Työnnä anturi maahan tähän viivaan asti, mutta älä sen yli.
 
-![Grove-maaperän kosteusanturi maaperässä](../../../../../translated_images/fi/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Grove-maankosteusanturi maassa](../../../../../translated_images/fi/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
 1. Voit nyt liittää Wio Terminalin tietokoneeseesi.
 
-## Ohjelmoi maaperän kosteusanturi
+## Maankosteusanturin ohjelmointi
 
-Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä maaperän kosteusanturia.
+Voit nyt ohjelmoida Wio Terminalin käyttämään siihen liitettyä maankosteusanturia.
 
-### Tehtävä - ohjelmoi maaperän kosteusanturi
+### Tehtävä – ohjelmoi maankosteusanturi
 
 Ohjelmoi laite.
 
-1. Luo täysin uusi Wio Terminal -projekti PlatformIO:lla. Nimeä projekti `soil-moisture-sensor`. Lisää koodi `setup`-funktioon sarjaportin konfiguroimiseksi.
+1. Luo PlatformIO:lla aivan uusi Wio Terminal -projekti. Nimeä projekti `soil-moisture-sensor`. Lisää koodia `setup` -funktioon sarjaportin määrittämiseksi.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin PlatformIO-projektin luomisesta projektissa 1, oppitunnilla 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Voit tarvittaessa tutustua [projektin 1 oppitunnin 1 ohjeisiin PlatformIO-projektin luomisesta](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Tälle anturille ei ole kirjastoa, mutta voit lukea analogisesta pinnistä sisäänrakennetulla Arduinon [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) -funktiolla. Aloita konfiguroimalla analoginen pinni sisääntuloksi, jotta siitä voidaan lukea arvoja, lisäämällä seuraava `setup`-funktioon.
+1. Tälle anturille ei ole kirjastoa. Sen sijaan voit lukea analogisesta nastasta sisäänrakennetun Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) -funktion avulla. Määritä ensin analoginen nasta tuloksi, jotta siitä voidaan lukea arvoja. Lisää seuraava koodi `setup` -funktioon.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Tämä asettaa `A0`-pinnin, yhdistetyn analoginen/digitaalinen-pinnin, sisääntulopinniksi, josta voidaan lukea jännite.
+    Tällä määritetään `A0` nasta, yhdistetty analoginen/digitaalinen nasta tulonastaksi, josta voidaan lukea jännitettä.
 
-1. Lisää seuraava koodi `loop`-funktioon lukemaan jännite tästä pinnistä:
+1. Lisää seuraava koodi `loop` -funktioon, jotta voit lukea tämän nastan jännitteen:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Lisää tämän koodin alle seuraava koodi tulostamaan arvo sarjaporttiin:
+1. Lisää tämän koodin alle seuraava koodi, joka tulostaa arvon sarjaporttiin:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Lisää lopuksi 10 sekunnin viive loppuun:
+1. Lisää lopuksi 10 sekunnin viive:
 
     ```cpp
     delay(10000);
     ```
 
-1. Rakenna ja lataa koodi Wio Terminaliin.
+1. Käännä koodi ja lataa se Wio Terminaliin.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin PlatformIO-projektin luomisesta projektissa 1, oppitunnilla 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Voit tarvittaessa tutustua [projektin 1 oppitunnin 1 ohjeisiin PlatformIO-projektin luomisesta](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kun koodi on ladattu, voit seurata maaperän kosteutta sarjamonitorilla. Lisää vettä maaperään tai poista anturi maaperästä ja katso, miten arvo muuttuu.
+1. Kun koodi on ladattu, voit seurata maankosteutta sarjamonitorissa. Lisää maahan vettä tai poista anturi maasta ja tarkkaile, miten arvo muuttuu.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,13 +96,15 @@ Ohjelmoi laite.
     Soil Moisture: 391
     ```
 
-    Esimerkkituloksessa näet, kuinka jännite laskee veden lisäämisen myötä.
+    Yllä olevasta tulostusesimerkistä näet, kuinka jännite laskee veden lisäämisen myötä.
 
-> 💁 Löydät tämän koodin [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) -kansiosta.
+> 💁 Tämä koodi löytyy [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) -kansiosta.
 
-😀 Maaperän kosteusanturin ohjelmointi onnistui!
+😀 Maankosteusanturiohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

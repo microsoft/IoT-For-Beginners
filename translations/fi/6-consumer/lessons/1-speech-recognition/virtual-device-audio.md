@@ -1,8 +1,10 @@
-# Tallenna ääntä - Virtuaalinen IoT-laite
+# Tallenna ääntä – virtuaalinen IoT-laite
 
-Python-kirjastot, joita käytät myöhemmin tässä oppitunnissa puheen muuttamiseen tekstiksi, sisältävät sisäänrakennetun äänen tallennuksen Windowsilla, macOS:llä ja Linuxilla. Sinun ei tarvitse tehdä mitään tässä vaiheessa.
+Python-kirjastoissa, joita käytät myöhemmin tässä oppitunnissa puheen muuntamiseen tekstiksi, on sisäänrakennettu äänentallennus Windowsissa, macOS:ssä ja Linuxissa. Sinun ei tarvitse tehdä tässä mitään.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

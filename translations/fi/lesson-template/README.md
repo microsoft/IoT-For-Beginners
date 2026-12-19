@@ -1,10 +1,10 @@
-# [Oppiaihe]
+# [Lesson Topic]
 
 ![Upota video tähän](../../../lesson-template/video-url)
 
-## [Ennakkokysely](../../../lesson-template/quiz-url)
+## [Ennakkotietovisa](../../../lesson-template/quiz-url)
 
-[Kuvaile, mitä opimme]
+[Describe what we will learn]
 
 ### Johdanto
 
@@ -12,45 +12,47 @@ Kuvaile, mitä käsitellään
 
 > Muistiinpanot
 
-### Esitiedot
+### Esitietovaatimukset
 
-Mitkä vaiheet olisi pitänyt käydä läpi ennen tätä oppituntia?
+Mitä vaiheita olisi pitänyt käsitellä ennen tätä oppituntia?
 
 ### Valmistautuminen
 
-Valmisteluvaiheet tämän oppitunnin aloittamiseksi
+Valmisteluvaiheet oppitunnin aloittamista varten
 
 ---
 
-[Käy sisältö läpi lohkoissa]
+[Step through content in blocks]
 
-## [Aihe 1]
+## [Topic 1]
 
 ### Tehtävä:
 
-Työskennelkää yhdessä parantaaksenne koodipohjaa asteittain ja rakentaaksenne projektin jaettua koodia käyttäen:
+Kehittäkää koodipohjaanne yhdessä vaiheittain rakentaaksenne projektin jaettavan koodin avulla:
 
 ```html
 code blocks
 ```
 
-✅ Tietojen tarkistus - käytä tätä hetkeä venyttääksesi opiskelijoiden tietämystä avoimilla kysymyksillä
+✅ Tietojen tarkistus – hyödynnä tämä hetki laajentaaksesi opiskelijoiden osaamista avoimilla kysymyksillä
 
-## [Aihe 2]
+## [Topic 2]
 
-## [Aihe 3]
+## [Topic 3]
 
-🚀 Haaste: Lisää haaste, jossa opiskelijat työskentelevät yhdessä luokassa projektin parantamiseksi
+🚀 Haaste: Lisää opiskelijoille haaste, jonka parissa he voivat työskennellä yhdessä tunnilla projektia kehittäen
 
-Valinnainen: lisää kuvakaappaus valmiin oppitunnin käyttöliittymästä, jos tarpeellista
+Valinnainen: lisää kuvakaappaus oppitunnin valmiista käyttöliittymästä, jos se sopii tähän
 
-## [Jälkikysely](../../../lesson-template/quiz-url)
+## [Lopputietovisa](../../../lesson-template/quiz-url)
 
-## Kertaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-**Tehtävän palautus [KK/VV]**: [Tehtävän nimi](assignment.md)
+**Tehtävän määräaika [MM/YY]**: [Tehtävän nimi](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

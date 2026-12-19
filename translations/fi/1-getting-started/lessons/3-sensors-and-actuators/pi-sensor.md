@@ -1,63 +1,63 @@
-# Rakenna yövalo - Raspberry Pi
+# Yövalon rakentaminen – Raspberry Pi
 
-Tässä osassa oppituntia lisäät valosensorin Raspberry Pi:hin.
+Tässä oppitunnin osassa lisäät Raspberry Pi -laitteeseesi valoanturin.
 
 ## Laitteisto
 
-Tämän oppitunnin sensori on **valosensori**, joka käyttää [valodiodia](https://wikipedia.org/wiki/Photodiode) muuntamaan valon sähköiseksi signaaliksi. Tämä on analoginen sensori, joka lähettää kokonaislukuarvon välillä 0–1 000, ilmaisten suhteellisen valon määrän, joka ei vastaa mitään standardoitua mittayksikköä, kuten [luksia](https://wikipedia.org/wiki/Lux).
+Tässä oppitunnissa käytettävä anturi on **valoanturi** joka käyttää [fotodiodia](https://wikipedia.org/wiki/Photodiode) valon muuntamiseen sähköiseksi signaaliksi. Tämä on analoginen anturi, joka lähettää kokonaislukuarvon 0–1 000 ilmaistakseen valon suhteellisen määrän. Arvo ei vastaa mitään vakiomittayksikköä, kuten [luksia](https://wikipedia.org/wiki/Lux).
 
-Valosensori on ulkoinen Grove-sensori, ja se täytyy liittää Raspberry Pi:n Grove Base -hattuun.
+Valoanturi on ulkoinen Grove-anturi, ja se on kytkettävä Raspberry Pi -laitteen Grove Base HAT -korttiin.
 
-### Liitä valosensori
+### Valoanturin kytkeminen
 
-Grove-valosensori, jota käytetään valotason havaitsemiseen, täytyy liittää Raspberry Pi:hin.
+Valotason havaitsemiseen käytettävä Grove-valoanturi on kytkettävä Raspberry Pi -laitteeseen.
 
-#### Tehtävä - liitä valosensori
+#### Tehtävä – valoanturin kytkeminen
 
-Liitä valosensori
+Kytke valoanturi
 
-![Grove-valosensori](../../../../../translated_images/fi/grove-light-sensor.b8127b7c434e632d.webp)
+![Grove-valoanturi](../../../../../translated_images/fi/grove-light-sensor.b8127b7c434e632d.webp)
 
-1. Työnnä Grove-kaapelin toinen pää valosensorimoduulin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Työnnä Grove-kaapelin toinen pää valoanturimoduulin liitäntään. Kaapelin voi asettaa vain yhdellä tavalla.
 
-1. Kun Raspberry Pi on sammutettu, liitä Grove-kaapelin toinen pää Grove Base -hatun analogiseen liittimeen, joka on merkitty **A0**. Tämä liitin on toinen oikealta GPIO-pinnien vieressä olevassa liitinrivissä.
+1. Kun Raspberry Pi on sammutettu, kytke Grove-kaapelin toinen pää analogiseen liitäntään, jossa on merkintä **A0** Pi-laitteeseen kiinnitetyssä Grove Base HAT -kortissa. Tämä liitäntä on oikealta katsottuna toinen GPIO-pinnien vieressä olevassa liitäntärivissä.
 
-![Grove-valosensori liitettynä liittimeen A0](../../../../../translated_images/fi/pi-light-sensor.66cc1e31fa48cd7d.webp)
+![Grove-valoanturi kytkettynä A0-liitäntään](../../../../../translated_images/fi/pi-light-sensor.66cc1e31fa48cd7d.webp)
 
-## Ohjelmoi valosensori
+## Valoanturin ohjelmointi
 
-Laite voidaan nyt ohjelmoida käyttämällä Grove-valosensoria.
+Laite voidaan nyt ohjelmoida Grove-valoanturia käyttäen.
 
-### Tehtävä - ohjelmoi valosensori
+### Tehtävä – valoanturin ohjelmointi
 
 Ohjelmoi laite.
 
-1. Käynnistä Pi ja odota, että se käynnistyy.
+1. Käynnistä Pi ja odota, että se käynnistyy
 
-1. Avaa yövaloprojekti VS Code -editorissa, jonka loit tämän tehtävän aiemmassa osassa, joko suoraan Pi:llä tai käyttämällä Remote SSH -laajennusta.
+1. Avaa tämän tehtävän edellisessä osassa luomasi yövaloprojekti VS Codessa. Voit käyttää VS Codea suoraan Pi-laitteessa tai muodostaa siihen yhteyden Remote SSH -laajennuksella.
 
-1. Avaa `app.py`-tiedosto ja poista siitä kaikki koodi.
+1. Avaa `app.py` tiedosto ja poista siitä kaikki koodi
 
-1. Lisää seuraava koodi `app.py`-tiedostoon tarvittavien kirjastojen tuomiseksi:
+1. Lisää seuraava koodi `app.py` tiedostoon, jotta voit tuoda tarvittavat kirjastot:
 
     ```python
     import time
     from grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    `import time` -lause tuo `time`-moduulin, jota käytetään myöhemmin tässä tehtävässä.
+    Lauseke `import time` tuo `time` -moduulin, jota käytetään myöhemmin tässä tehtävässä.
 
-    `from grove.grove_light_sensor_v1_2 import GroveLightSensor` -lause tuo `GroveLightSensor`-luokan Grove Python -kirjastoista. Tämä kirjasto sisältää koodin Grove-valosensorin kanssa toimimiseen ja asennettiin globaalisti Pi:n asennuksen aikana.
+    The `from grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the Grove Python libraries. This library has code to interact with a Grove light sensor, and was installed globally during the Pi setup.
 
-1. Lisää seuraava koodi edellisen koodin jälkeen luodaksesi instanssin luokasta, joka hallitsee valosensoria:
+1. Lisää seuraava koodi yllä olevan koodin jälkeen luodaksesi valoanturia hallitsevan luokan ilmentymän:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    Rivi `light_sensor = GroveLightSensor(0)` luo instanssin `GroveLightSensor`-luokasta, joka on yhdistetty pinniin **A0** – analogiseen Grove-pinniin, johon valosensori on liitetty.
+    Rivillä `light_sensor = GroveLightSensor(0)` luodaan luokan `GroveLightSensor` ilmentymä, joka yhdistetään pinniin **A0** – analogiseen Grove-pinniin, johon valoanturi on kytketty.
 
-1. Lisää loputtomasti toistuva silmukka edellisen koodin jälkeen, jotta valosensorin arvo voidaan kysyä ja tulostaa konsoliin:
+1. Lisää yllä olevan koodin jälkeen päättymätön silmukka, joka lukee valoanturin arvon ja tulostaa sen konsoliin:
 
     ```python
     while True:
@@ -65,21 +65,21 @@ Ohjelmoi laite.
         print('Light level:', light)
     ```
 
-    Tämä lukee nykyisen valotason asteikolla 0–1 023 käyttämällä `light`-ominaisuutta `GroveLightSensor`-luokasta. Tämä ominaisuus lukee analogisen arvon pinnistä. Tämä arvo tulostetaan sitten konsoliin.
+    Tämä lukee nykyisen valotason asteikolla 0–1 023 käyttäen luokan `light` -ominaisuutta `GroveLightSensor` -luokasta. Tämä ominaisuus lukee analogisen arvon pinnistä. Arvo tulostetaan sitten konsoliin.
 
-1. Lisää pieni yhden sekunnin viive silmukan loppuun, koska valotasoja ei tarvitse tarkistaa jatkuvasti. Viive vähentää laitteen virrankulutusta.
+1. Lisää yhden sekunnin mittainen lyhyt tauko kohdan `loop` loppuun, sillä valotasoja ei tarvitse tarkistaa jatkuvasti. Tauko vähentää laitteen virrankulutusta.
 
     ```python
     time.sleep(1)
     ```
 
-1. Aja seuraava komento VS Code -editorin terminaalista käynnistääksesi Python-sovelluksesi:
+1. Suorita Python-sovellus VS Coden terminaalissa seuraavalla komennolla:
 
     ```sh
     python3 app.py
     ```
 
-    Valoarvot tulostuvat konsoliin. Peitä ja paljasta valosensori, ja arvot muuttuvat:
+    Valoarvot tulostuvat konsoliin. Peitä valoanturi ja ota peite pois, niin arvot muuttuvat:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -91,11 +91,13 @@ Ohjelmoi laite.
     Light level: 290
     ```
 
-> 💁 Löydät tämän koodin [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) .
 
-😀 Sensorin lisääminen yövaloprojektiisi onnistui!
+😀 Onnistuit lisäämään anturin yövalo-ohjelmaasi!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Tale til tekst - Raspberry Pi
+# Tale til tekst – Raspberry Pi
 
-I denne del af lektionen skal du skrive kode for at konvertere tale i den optagede lyd til tekst ved hjælp af tale-tjenesten.
+I denne del af lektionen skriver du kode til at konvertere tale i den optagede lyd til tekst ved hjælp af taletjenesten.
 
-## Send lyden til tale-tjenesten
+## Send lyden til taletjenesten
 
-Lyden kan sendes til tale-tjenesten ved hjælp af REST API'et. For at bruge tale-tjenesten skal du først anmode om en adgangstoken og derefter bruge denne token til at få adgang til REST API'et. Disse adgangstokens udløber efter 10 minutter, så din kode skal regelmæssigt anmode om dem for at sikre, at de altid er opdaterede.
+Lyden kan sendes til taletjenesten ved hjælp af REST API'et. For at bruge taletjenesten skal du først anmode om et adgangstoken og derefter bruge tokenet til at få adgang til REST API'et. Disse adgangstokens udløber efter 10 minutter, så din kode bør anmode om nye tokens regelmæssigt for at sikre, at de altid er opdaterede.
 
-### Opgave - få en adgangstoken
+### Opgave – Hent et adgangstoken
 
-1. Åbn `smart-timer`-projektet på din Pi.
+1. Åbn `smart-timer` projektet på din Pi.
 
-1. Fjern funktionen `play_audio`. Denne er ikke længere nødvendig, da du ikke ønsker, at en smart timer gentager, hvad du sagde.
+1. Fjern `play_audio` funktionen. Den er ikke længere nødvendig, da du ikke ønsker, at en smart timer skal gentage det, du sagde.
 
-1. Tilføj følgende import øverst i filen `app.py`:
+1. Tilføj følgende import øverst i `app.py` filen:
 
     ```python
     import requests
     ```
 
-1. Tilføj følgende kode over `while True`-løkken for at erklære nogle indstillinger for tale-tjenesten:
+1. Tilføj følgende kode oven over `while True` løkken for at erklære nogle indstillinger for taletjenesten:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Lyden kan sendes til tale-tjenesten ved hjælp af REST API'et. For at bruge tale
     language = '<language>'
     ```
 
-    Erstat `<key>` med API-nøglen til din tale-tjeneste-ressource. Erstat `<location>` med den placering, du brugte, da du oprettede tale-tjeneste-ressourcen.
+    Erstat `<key>` med API-nøglen til din taletjenesteressource. Erstat `<location>` med den placering, du brugte, da du oprettede taletjenesteressourcen.
 
-    Erstat `<language>` med lokalitetsnavnet for det sprog, du vil tale på, for eksempel `en-GB` for engelsk eller `zn-HK` for kantonesisk. Du kan finde en liste over de understøttede sprog og deres lokalitetsnavne i [dokumentationen om sprog- og stemmestøtte på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Tilføj nedenunder følgende funktion for at få en adgangstoken:
+1. Tilføj derefter følgende funktion for at hente et adgangstoken:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Lyden kan sendes til tale-tjenesten ved hjælp af REST API'et. For at bruge tale
         return str(response.text)
     ```
 
-    Denne funktion kalder et token-udstedelses-endpoint og sender API-nøglen som en header. Kaldet returnerer en adgangstoken, der kan bruges til at kalde tale-tjenesterne.
+    Dette kalder et tokenudstedelsesendepunkt og sender API-nøglen som et headerfelt. Kaldet returnerer et adgangstoken, der kan bruges til at kalde taletjenesterne.
 
-1. Tilføj nedenunder en funktion til at konvertere tale i den optagede lyd til tekst ved hjælp af REST API'et:
+1. Erklær derefter en funktion, der konverterer tale i den optagede lyd til tekst ved hjælp af REST API'et:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Inde i denne funktion skal du opsætte REST API URL'en og headers:
+1. Konfigurer URL-adressen og headerfelterne for REST API'et i denne funktion:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Lyden kan sendes til tale-tjenesten ved hjælp af REST API'et. For at bruge tale
     }
     ```
 
-    Dette bygger en URL ved hjælp af placeringen af tale-tjeneste-ressourcen. Derefter udfyldes headers med adgangstoken fra funktionen `get_access_token` samt samplingsfrekvensen, der blev brugt til at optage lyden. Endelig defineres nogle parametre, der skal sendes med URL'en, og som indeholder sproget i lyden.
+    Dette opbygger en URL ved hjælp af placeringen af taletjenesteressourcen. Derefter udfyldes headerfelterne med adgangstokenet fra `get_access_token` funktionen samt den samplingsfrekvens, der blev brugt til at optage lyden. Til sidst defineres nogle parametre, der skal sendes med URL-adressen, og som indeholder sproget i lyden.
 
-1. Tilføj nedenunder følgende kode for at kalde REST API'et og få teksten tilbage:
+1. Tilføj derefter følgende kode for at kalde REST API'et og hente teksten:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Lyden kan sendes til tale-tjenesten ved hjælp af REST API'et. For at bruge tale
         return ''
     ```
 
-    Dette kalder URL'en og dekoder JSON-værdien, der kommer i svaret. Værdien `RecognitionStatus` i svaret angiver, om kaldet kunne udtrække tale til tekst med succes, og hvis denne er `Success`, returneres teksten fra funktionen, ellers returneres en tom streng.
+    Dette kalder URL-adressen og afkoder JSON-værdien, der kommer med svaret. Værdien `RecognitionStatus` i svaret angiver, om kaldet kunne udtrække tale til tekst, og hvis dette er `Success` tilfældet, returneres teksten fra funktionen; ellers returneres en tom streng.
 
-1. Over `while True:`-løkken skal du definere en funktion til at behandle teksten, der returneres fra tale-til-tekst-tjenesten. Denne funktion vil blot udskrive teksten til konsollen for nu.
+1. Oven over `while True:` løkken skal du definere en funktion, der behandler den tekst, som returneres fra tale-til-tekst-tjenesten. Foreløbig skal denne funktion blot udskrive teksten i konsollen.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Erstat til sidst kaldet til `play_audio` i `while True`-løkken med et kald til funktionen `convert_speech_to_text`, og send teksten til funktionen `process_text`:
+1. Til sidst skal du erstatte kaldet til `play_audio` i `while True` løkken med et kald til `convert_speech_to_text` funktionen og sende teksten til `process_text` funktionen:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Kør koden. Tryk på knappen og tal ind i mikrofonen. Slip knappen, når du er færdig, og lyden vil blive konverteret til tekst og udskrevet til konsollen.
+1. Kør koden. Tryk på knappen, og tal ind i mikrofonen. Slip knappen, når du er færdig, så konverteres lyden til tekst, som udskrives i konsollen.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Lyden kan sendes til tale-tjenesten ved hjælp af REST API'et. For at bruge tale
     Welcome to IoT for beginners.
     ```
 
-    Prøv forskellige typer sætninger samt sætninger, hvor ord lyder ens, men har forskellige betydninger. For eksempel, hvis du taler engelsk, kan du sige "I want to buy two bananas and an apple too" og bemærke, hvordan den bruger den korrekte "to", "two" og "too" baseret på konteksten af ordet, ikke kun dets lyd.
+    Prøv forskellige typer sætninger, herunder sætninger med ord, der lyder ens, men har forskellige betydninger. Hvis du for eksempel taler engelsk, kan du sige 'I want to buy two bananas and an apple too' og lægge mærke til, hvordan den vælger det korrekte to, two eller too ud fra ordets sammenhæng og ikke kun dets lyd.
 
-> 💁 Du kan finde denne kode i [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi)-mappen.
+> 💁 Du kan finde denne kode i mappen [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Dit tale-til-tekst-program var en succes!
+😀 Dit tale-til-tekst-program fungerede!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

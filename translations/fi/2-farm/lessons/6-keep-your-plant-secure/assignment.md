@@ -2,19 +2,21 @@
 
 ## Ohjeet
 
-Viimeisten kuuden oppitunnin aikana olet oppinut digitaalisen maatalouden perusteita ja kuinka käyttää IoT-laitteita datan keräämiseen kasvien kasvun ennustamiseksi sekä kastelun automatisoimiseksi maaperän kosteuden mittausten perusteella.
+Viimeisten kuuden oppitunnin aikana olet oppinut digitaaliseen maatalouteen liittyviä asioita sekä käyttämään IoT-laitteita tietojen keräämiseen kasvien kasvun ennustamista ja kastelun automatisointia varten maaperän kosteustietojen perusteella.
 
-Hyödynnä oppimaasi rakentaaksesi uuden IoT-laitteen, joka käyttää valitsemaasi sensoria ja toimilaitetta. Lähetä telemetriatiedot IoT Hubiin ja käytä niitä toimilaitteen ohjaamiseen palvelimettoman koodin avulla. Voit käyttää sensoria ja toimilaitetta, joita olet jo käyttänyt tässä tai edellisessä projektissa, tai jos sinulla on muuta laitteistoa, kokeile jotain uutta.
+Hyödynnä oppimaasi ja rakenna uusi IoT-laite valitsemallasi anturilla ja toimilaitteella. Lähetä telemetriatietoja IoT Hubiin ja ohjaa niiden avulla toimilaitetta palvelimettomalla koodilla. Voit käyttää anturia ja toimilaitetta, joita olet jo käyttänyt tässä tai edellisessä projektissa, tai kokeilla jotain uutta, jos sinulla on muita laitteita.
 
 ## Arviointikriteerit
 
-| Kriteeri | Erinomainen | Riittävä | Parannusta tarvitaan |
-| -------- | ----------- | -------- | -------------------- |
-| IoT-laitteen koodaus sensorin ja toimilaitteen käyttöön | Koodattu IoT-laite, joka toimii sensorin ja toimilaitteen kanssa | Koodattu IoT-laite, joka toimii sensorin tai toimilaitteen kanssa | Ei onnistunut koodaamaan IoT-laitetta sensorin tai toimilaitteen käyttöön |
-| IoT-laitteen yhdistäminen IoT Hubiin | Onnistui ottamaan käyttöön IoT Hubin, lähettämään telemetriatiedot siihen ja vastaanottamaan komentoja siitä | Onnistui ottamaan käyttöön IoT Hubin ja joko lähettämään telemetriatiedot tai vastaanottamaan komentoja | Ei onnistunut ottamaan käyttöön IoT Hubia eikä kommunikoimaan sen kanssa IoT-laitteesta |
-| Toimilaitteen ohjaaminen palvelimettoman koodin avulla | Onnistui ottamaan käyttöön Azure Functionin, joka ohjaa laitetta telemetriatapahtumien perusteella | Onnistui ottamaan käyttöön Azure Functionin, joka aktivoituu telemetriatapahtumista, mutta ei onnistunut ohjaamaan toimilaitetta | Ei onnistunut ottamaan käyttöön Azure Functionia |
+| Kriteerit | Erinomainen | Riittävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+| Koodaa IoT-laite käyttämään anturia ja toimilaitetta | Koodasi IoT-laitteen, joka toimii anturin ja toimilaitteen kanssa | Koodasi IoT-laitteen, joka toimii anturin tai toimilaitteen kanssa | Ei pystynyt koodaamaan IoT-laitetta käyttämään anturia tai toimilaitetta |
+| Yhdistä IoT-laite IoT Hubiin | Pystyi ottamaan IoT Hubin käyttöön, lähettämään siihen telemetriatietoja ja vastaanottamaan siitä komentoja | Pystyi ottamaan IoT Hubin käyttöön ja joko lähettämään telemetriatietoja tai vastaanottamaan komentoja | Ei pystynyt ottamaan IoT Hubia käyttöön eikä viestimään sen kanssa IoT-laitteesta |
+| Ohjaa toimilaitetta palvelimettomalla koodilla | Pystyi ottamaan käyttöön Azure Function -funktion, joka ohjaa laitetta telemetriatapahtumien käynnistämänä | Pystyi ottamaan käyttöön telemetriatapahtumien käynnistämän Azure Function -funktion, mutta ei pystynyt ohjaamaan toimilaitetta | Ei pystynyt ottamaan Azure Functionia käyttöön |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

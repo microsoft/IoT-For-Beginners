@@ -1,14 +1,14 @@
-# Teksti puheeksi - Wio Terminal
+# Tekstistä puheeksi – Wio Terminal
 
-Tässä osassa oppituntia muutat tekstin puheeksi tarjotaksesi puhuttua palautetta.
+Tässä oppitunnin osassa muunnetaan teksti puheeksi, jotta laite voi antaa puhepalautetta.
 
-## Teksti puheeksi
+## Tekstistä puheeksi
 
-Puhepalveluiden SDK, jota käytit edellisessä oppitunnissa muuttaaksesi puheen tekstiksi, voidaan käyttää tekstin muuttamiseen takaisin puheeksi.
+Puheen muuntamiseen tekstiksi edellisessä oppitunnissa käyttämääsi puhepalveluiden SDK:ta voidaan käyttää myös tekstin muuntamiseen takaisin puheeksi.
 
-## Hanki lista äänistä
+## Ääniluettelon hakeminen
 
-Kun pyydät puhetta, sinun täytyy määrittää käytettävä ääni, sillä puhetta voidaan tuottaa monilla eri äänillä. Jokainen kieli tukee useita eri ääniä, ja puhepalveluiden SDK:sta voit saada listan kunkin kielen tuetuista äänistä. Mikro-ohjainten rajoitukset tulevat tässä esiin - puhepalveluiden tukemien äänien lista on yli 77KB kokoinen JSON-dokumentti, joka on liian suuri käsiteltäväksi Wio Terminalilla. Kirjoitushetkellä täydellinen lista sisältää 215 ääntä, joista jokainen on määritelty JSON-dokumentilla, kuten seuraava:
+Puhetta pyydettäessä on määritettävä käytettävä ääni, sillä puhetta voidaan tuottaa useilla eri äänillä. Kukin kieli tukee useita eri ääniä, ja kunkin kielen tuettujen äänien luettelon voi hakea puhepalveluiden SDK:sta. Tässä tulevat vastaan mikrokontrollerien rajoitukset: tekstistä puheeksi -palveluiden tukemien äänien luettelon hakukutsu palauttaa yli 77 kt:n kokoisen JSON-dokumentin, joka on aivan liian suuri Wio Terminalin käsiteltäväksi. Tätä kirjoitettaessa koko luettelossa on 215 ääntä, joista jokainen on määritelty seuraavan kaltaisessa JSON-dokumentissa:
 
 ```json
 {
@@ -33,32 +33,32 @@ Kun pyydät puhetta, sinun täytyy määrittää käytettävä ääni, sillä pu
 }
 ```
 
-Tämä JSON koskee **Aria**-ääntä, jolla on useita äänen tyylejä. Tekstin muuttamiseksi puheeksi tarvitaan vain lyhytnimi, `en-US-AriaNeural`.
+Tämä JSON koskee **Aria** -ääntä, jossa on useita äänityylejä. Tekstin muuntamiseen puheeksi tarvitaan vain lyhyt nimi, `en-US-AriaNeural`.
 
-Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun täytyy kirjoittaa lisää serverittömiä koodeja hakeaksesi listan käytettävän kielen äänistä ja kutsua tätä Wio Terminalista. Koodisi voi sitten valita sopivan äänen listasta, esimerkiksi ensimmäisen löytämänsä.
+Sen sijaan, että lataisit ja purkaisit koko luettelon mikrokontrollerissasi, sinun on kirjoitettava lisää palvelimetonta koodia käyttämäsi kielen ääniluettelon hakemiseen ja kutsuttava sitä Wio Terminalista. Koodisi voi sitten valita luettelosta sopivan äänen, esimerkiksi ensimmäisen löytämänsä.
 
-### Tehtävä - luo serveritön funktio äänilistan hakemiseksi
+### Tehtävä – luo palvelimeton funktio ääniluettelon hakemiseen
 
-1. Avaa `smart-timer-trigger`-projektisi VS Codessa ja avaa terminaali varmistaen, että virtuaaliympäristö on aktivoitu. Jos ei, lopeta ja luo terminaali uudelleen.
+1. Avaa `smart-timer-trigger` projektisi VS Codessa ja avaa pääte varmistaen, että virtuaaliympäristö on aktivoitu. Jos se ei ole, sulje pääte ja luo se uudelleen.
 
-1. Avaa `local.settings.json`-tiedosto ja lisää asetukset puhepalvelun API-avaimelle ja sijainnille:
+1. Avaa `local.settings.json` tiedosto ja lisää puhe-API-avaimen ja sijainnin asetukset:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Korvaa `<key>` puhepalveluresurssisi API-avaimella. Korvaa `<location>` sijainnilla, jota käytit luodessasi puhepalveluresurssin.
+    Korvaa `<key>` puhepalveluresurssisi API-avaimella. Korvaa `<location>` sijainnilla, jota käytit puhepalveluresurssia luodessasi.
 
-1. Lisää uusi HTTP-triggeri tähän sovellukseen nimeltä `get-voices` käyttämällä seuraavaa komentoa VS Code -terminaalissa funktiosovelluksen projektin juurikansiossa:
+1. Lisää tähän sovellukseen uusi HTTP-käynnistin nimeltä `get-voices` käyttämällä seuraavaa komentoa VS Coden päätteessä funktiosovellusprojektin juurikansiossa:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Tämä luo HTTP-triggerin nimeltä `get-voices`.
+    Tämä luo HTTP-käynnistimen nimeltä `get-voices`.
 
-1. Korvaa `get-voices`-kansion `__init__.py`-tiedoston sisältö seuraavalla:
+1. Korvaa tiedoston `__init__.py` sisältö `get-voices` kansiossa seuraavalla:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Tämä koodi tekee HTTP-pyynnön endpointiin äänien hakemiseksi. Äänilista on suuri JSON-lohko, joka sisältää kaikkien kielten äänet, joten pyynnön rungossa välitetyn kielen äänet suodatetaan, ja lyhytnimi poimitaan ja palautetaan JSON-listana. Lyhytnimi on arvo, jota tarvitaan tekstin muuttamiseksi puheeksi, joten vain tämä arvo palautetaan.
+    Tämä koodi lähettää HTTP-pyynnön päätepisteeseen äänien hakemiseksi. Ääniluettelo on suuri JSON-kokonaisuus, joka sisältää kaikkien kielten äänet, joten pyynnön rungossa välitetyn kielen äänet suodatetaan esiin. Sen jälkeen lyhyt nimet poimitaan ja palautetaan JSON-luettelona. Lyhyt nimi on arvo, jota tarvitaan tekstin muuntamiseen puheeksi, joten vain tämä arvo palautetaan.
 
-    > 💁 Voit muuttaa suodatinta tarpeen mukaan valitaksesi vain haluamasi äänet.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Tämä pienentää datan kokoa 77KB:sta (kirjoitushetkellä) paljon pienemmäksi JSON-dokumentiksi. Esimerkiksi Yhdysvaltain äänille tämä on 408 tavua.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Aja funktiosovelluksesi paikallisesti. Voit sitten kutsua tätä työkalulla, kuten curl, samalla tavalla kuin testasit `text-to-timer` HTTP-triggeriä. Muista välittää kielesi JSON-runkona:
+1. Suorita funktiosovelluksesi paikallisesti. Voit sitten kutsua sitä curlin kaltaisella työkalulla samalla tavalla kuin testasit `text-to-timer` HTTP-käynnistintä. Varmista, että välität kielen JSON-runkona:
 
     ```json
     {
@@ -103,25 +103,25 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     }
     ```
 
-    Korvaa `<language>` kielelläsi, kuten `en-GB` tai `zh-CN`.
+    Korvaa `<language>` kielelläsi, esimerkiksi `en-GB`, tai `zh-CN`.
 
-> 💁 Löydät tämän koodin [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Tehtävä - hae ääni Wio Terminalistasi
+### Tehtävä – hae ääni Wio Terminalista
 
-1. Avaa `smart-timer`-projektisi VS Codessa, jos se ei ole jo auki.
+1. Avaa `smart-timer` projekti VS Codessa, jos se ei ole jo auki.
 
-1. Avaa `config.h`-otsikkotiedosto ja lisää URL funktiosovelluksellesi:
+1. Avaa `config.h` otsikkotiedosto ja lisää funktiosovelluksesi URL-osoite:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Korvaa `<URL>` URL:lla `get-voices` HTTP-triggerille funktiosovelluksessasi. Tämä on sama kuin `TEXT_TO_TIMER_FUNCTION_URL`-arvo, paitsi että funktiolla on nimi `get-voices` eikä `text-to-timer`.
+    Korvaa `<URL>` osoitteella, joka on funktiosovelluksesi `get-voices` HTTP-käynnistimen URL-osoite. Se on sama kuin arvo kohdassa `TEXT_TO_TIMER_FUNCTION_URL`, mutta funktion nimenä on `get-voices` eikä `text-to-timer`.
 
-1. Luo uusi tiedosto `src`-kansioon nimeltä `text_to_speech.h`. Tätä käytetään luokan määrittämiseen tekstin muuttamiseksi puheeksi.
+1. Luo uusi tiedosto `src` kansioon nimellä `text_to_speech.h`. Tätä käytetään tekstin puheeksi muuntavan luokan määrittämiseen.
 
-1. Lisää seuraavat include-direktiivit uuden `text_to_speech.h`-tiedoston alkuun:
+1. Lisää seuraavat include-direktiivit uuden `text_to_speech.h` tiedoston alkuun:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     #include "speech_to_text.h"
     ```
 
-1. Lisää tämän alle seuraava koodi `TextToSpeech`-luokan julistamiseksi, sekä instanssi, jota voidaan käyttää sovelluksen muissa osissa:
+1. Lisää tämän alle seuraava koodi, jolla määritetään `TextToSpeech` luokka sekä ilmentymä, jota voidaan käyttää sovelluksen muissa osissa:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     TextToSpeech textToSpeech;
     ```
 
-1. Kutsua varten funktiosovellusta, sinun täytyy julistaa WiFi-asiakas. Lisää seuraava luokan `private`-osioon:
+1. Funktiosovelluksen kutsumiseen tarvitaan WiFi-asiakas. Lisää seuraava `private` luokan osaan:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Lisää `private`-osioon kenttä valitulle äänelle:
+1. Lisää `private` osaan kenttä valittua ääntä varten:
 
     ```cpp
     String _voice;
     ```
 
-1. Lisää `public`-osioon `init`-funktio, joka hakee ensimmäisen äänen:
+1. Lisää `public` osaan `init` funktio, joka hakee ensimmäisen äänen:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     }
     ```
 
-1. Äänien hakemiseksi JSON-dokumentti täytyy lähettää funktiosovellukseen kielen kanssa. Lisää seuraava koodi `init`-funktioon luodaksesi tämän JSON-dokumentin:
+1. Äänien hakemista varten funktiosovellukselle on lähetettävä JSON-dokumentti, joka sisältää kielen. Lisää seuraava koodi `init` funktioon tämän JSON-dokumentin luomiseksi:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     serializeJson(doc, body);
     ```
 
-1. Luo seuraavaksi `HTTPClient` ja käytä sitä kutsuaksesi funktiosovellusta äänien hakemiseksi, lähettäen JSON-dokumentin:
+1. Luo seuraavaksi `HTTPClient`ja käytä sitä funktiosovelluksen kutsumiseen äänien hakemiseksi lähettämällä JSON-dokumentti:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Lisää tämän alle koodi tarkistaaksesi vastauskoodin, ja jos se on 200 (onnistuminen), poimi äänilista ja hae ensimmäinen ääni listasta:
+1. Lisää tämän alle koodi, jolla tarkistetaan vastauskoodi ja jos se on 200 (onnistuminen), poimitaan ääniluettelo ja haetaan siitä ensimmäinen ääni:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     }
     ```
 
-1. Tämän jälkeen lopeta HTTP-asiakasliittymän yhteys:
+1. Sulje tämän jälkeen HTTP-asiakasyhteys:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Avaa `main.cpp`-tiedosto ja lisää seuraava include-direktiivi alkuun sisällyttääksesi tämän uuden otsikkotiedoston:
+1. Avaa `main.cpp` tiedosto ja lisää seuraava include-direktiivi sen alkuun, jotta uusi otsikkotiedosto otetaan mukaan:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. `setup`-funktiossa, `speechToText.init();`-kutsun alapuolelle, lisää seuraava `TextToSpeech`-luokan alustamiseksi:
+1. Lisää `setup` funktiossa kutsun `speechToText.init();`alle seuraava koodi, jolla alustetaan `TextToSpeech` luokka:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Rakenna tämä koodi, lataa se Wio Terminaliin ja testaa se sarjamonitorin kautta. Varmista, että funktiosovelluksesi on käynnissä.
+1. Käännä tämä koodi, lataa se Wio Terminaliin ja testaa sitä sarjamonitorin avulla. Varmista, että funktiosovelluksesi on käynnissä.
 
-    Näet funktiosovelluksesta palautetun saatavilla olevien äänien listan sekä valitun äänen.
+    Funktiosovellus palauttaa käytettävissä olevien äänien luettelon sekä valitun äänen.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Sen sijaan, että lataisit ja dekoodaisit koko listan mikro-ohjaimellasi, sinun 
     Ready.
     ```
 
-## Muunna teksti puheeksi
+## Tekstin muuntaminen puheeksi
 
-Kun sinulla on ääni käytettäväksi, sitä voidaan käyttää tekstin muuttamiseen puheeksi. Samat muistirajoitukset, jotka koskevat ääniä, pätevät myös puheen muuttamiseen tekstiksi, joten sinun täytyy kirjoittaa puhe SD-kortille, jotta se voidaan toistaa ReSpeakerin kautta.
+Kun olet valinnut käytettävän äänen, voit muuntaa tekstin puheeksi sen avulla. Äänien kanssa samat muistirajoitukset koskevat myös muunnosta puheesta tekstiksi, joten puhe on kirjoitettava SD-kortille, jolta se voidaan toistaa ReSpeakerin kautta.
 
-> 💁 Aiemmissa oppitunneissa tässä projektissa käytit flash-muistia mikrofonista tallennetun puheen säilyttämiseen. Tämä oppitunti käyttää SD-korttia, koska sen kautta on helpompi toistaa ääntä Seeed-audiokirjastojen avulla.
+> 💁 Tämän projektin aiemmissa oppitunneissa käytit flash-muistia mikrofonilla tallennetun puheen tallentamiseen. Tässä oppitunnissa käytetään SD-korttia, koska ääntä on helpompi toistaa siltä Seeedin äänikirjastojen avulla.
 
-On myös toinen rajoitus, joka täytyy ottaa huomioon: saatavilla oleva puhepalvelun tuottama audiodata ja Wio Terminalin tukemat formaatit. Toisin kuin täysimittaiset tietokoneet, mikro-ohjainten audiokirjastot voivat olla hyvin rajallisia tukemiensa audioformaattien suhteen. Esimerkiksi Seeed Arduino Audio -kirjasto, joka voi toistaa ääntä ReSpeakerin kautta, tukee vain ääniformaatteja, joiden näytteenottotaajuus on 44.1KHz. Azure-puhepalvelut voivat tarjota ääntä useissa formaateissa, mutta mikään niistä ei käytä tätä näytteenottotaajuutta; ne tarjoavat vain 8KHz, 16KHz, 24KHz ja 48KHz. Tämä tarkoittaa, että ääni täytyy uudelleennäytteistää 44.1KHz:iin, mikä vaatisi enemmän resursseja kuin Wio Terminalilla on, erityisesti muistia.
+Huomioon on otettava myös toinen rajoitus: puhepalvelun tarjoamat äänidatat ja Wio Terminalin tukemat tiedostomuodot. Toisin kuin täysimittaisissa tietokoneissa, mikrokontrollerien äänikirjastojen tukemat äänimuodot voivat olla hyvin rajallisia. Esimerkiksi Seeedin Arduino Audio -kirjasto, jolla ääntä voidaan toistaa ReSpeakerin kautta, tukee vain 44,1 kHz:n näytteenottotaajuutta. Azure-puhepalvelut voivat tarjota ääntä useissa eri muodoissa, mutta mikään niistä ei käytä tätä näytteenottotaajuutta: tarjolla ovat vain 8, 16, 24 ja 48 kHz. Ääni on siis muunnettava uudelleen 44,1 kHz:n näytteenottotaajuudelle, mikä vaatisi enemmän resursseja kuin Wio Terminalissa on käytettävissä, etenkin muistia.
 
-Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serveritöntä koodia, erityisesti jos data on peräisin verkkopyynnöstä. Wio Terminal voi kutsua serveritöntä funktiota, välittää tekstin muutettavaksi, ja serveritön funktio voi sekä kutsua puhepalvelua tekstin muuttamiseksi puheeksi että uudelleennäytteistää äänen tarvittavaan näytteenottotaajuuteen. Se voi sitten palauttaa äänen Wio Terminalin tarvitsemassa muodossa, jotta se voidaan tallentaa SD-kortille ja toistaa ReSpeakerin kautta.
+Kun dataa täytyy käsitellä tällä tavoin, on usein parempi käyttää palvelimetonta koodia, erityisesti jos data haetaan verkkokutsulla. Wio Terminal voi kutsua palvelimetonta funktiota ja välittää sille muunnettavan tekstin. Palvelimeton funktio voi sekä kutsua puhepalvelua tekstin muuntamiseksi puheeksi että muuntaa äänen näytteenottotaajuuden vaatimusten mukaiseksi. Sen jälkeen se voi palauttaa äänen muodossa, jossa Wio Terminal voi tallentaa sen SD-kortille ja toistaa ReSpeakerin kautta.
 
-### Tehtävä - luo serveritön funktio tekstin muuttamiseksi puheeksi
+### Tehtävä – luo palvelimeton funktio tekstin muuntamiseen puheeksi
 
-1. Avaa `smart-timer-trigger`-projektisi VS Codessa ja avaa terminaali varmistaen, että virtuaaliympäristö on aktivoitu. Jos ei, lopeta ja luo terminaali uudelleen.
+1. Avaa `smart-timer-trigger` projektisi VS Codessa ja avaa pääte varmistaen, että virtuaaliympäristö on aktivoitu. Jos se ei ole, sulje pääte ja luo se uudelleen.
 
-1. Lisää uusi HTTP-triggeri tähän sovellukseen nimeltä `text-to-speech` käyttämällä seuraavaa komentoa VS Code -terminaalissa funktiosovelluksen projektin juurikansiossa:
+1. Lisää tähän sovellukseen uusi HTTP-käynnistin nimeltä `text-to-speech` käyttämällä seuraavaa komentoa VS Coden päätteessä funktiosovellusprojektin juurikansiossa:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Tämä luo HTTP-triggerin nimeltä `text-to-speech`.
+    Tämä luo HTTP-käynnistimen nimeltä `text-to-speech`.
 
-1. [librosa](https://librosa.org)-Pip-paketilla on funktioita äänen uudelleennäytteistämiseen, joten lisää tämä `requirements.txt`-tiedostoon:
+1. Pip-paketissa [librosa](https://librosa.org) on äänen uudelleennäytteistämiseen tarkoitettuja funktioita, joten lisää se `requirements.txt` tiedostoon:
 
     ```sh
     librosa
     ```
 
-    Kun tämä on lisätty, asenna Pip-paketit seuraavalla komennolla VS Code -terminaalista:
+    Kun tämä on lisätty, asenna Pip-paketit seuraavalla komennolla VS Coden päätteessä:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Jos käytät Linuxia, mukaan lukien Raspberry Pi OS:ää, sinun täytyy ehkä asentaa `libsndfile` seuraavalla komennolla:
+    > ⚠️ Jos käytät Linuxia, mukaan lukien Raspberry Pi OS:ää, sinun on ehkä asennettava `libsndfile` seuraavalla komennolla:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Tekstin muuttamiseksi puheeksi et voi käyttää puhepalvelun API-avainta suoraan, vaan sinun täytyy pyytää käyttöoikeustunnus, käyttäen API-avainta autentikoimaan käyttöoikeustunnuspyynnön. Avaa `__init__.py`-tiedosto `text-to-speech`-kansiosta ja korvaa kaikki sen koodi seuraavalla:
+1. Tekstin muuntamiseen puheeksi ei voi käyttää suoraan puhe-API-avainta. Sen sijaan on pyydettävä käyttöoikeustunnus, ja API-avainta käytetään tunnuksen pyyntöön tunnistautumiseen. Avaa `__init__.py` tiedosto `text-to-speech` kansiosta ja korvaa sen koko koodi seuraavalla:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
         return str(response.text)
     ```
 
-    Tämä määrittää vakioita sijainnille ja puheavaimelle, jotka luetaan asetuksista. Se määrittää myös `get_access_token`-funktion, joka hakee käyttöoikeustunnuksen puhepalvelulle.
+    Tässä määritetään sijainnin ja puheavaimen vakiot, jotka luetaan asetuksista. Lisäksi määritetään `get_access_token` funktio, joka hakee puhepalvelun käyttöoikeustunnuksen.
 
 1. Lisää tämän koodin alle seuraava:
 
@@ -352,11 +352,11 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Tämä määrittää HTTP-triggerin, joka muuntaa tekstin puheeksi. Se poimii tekstin, kielen ja äänen JSON-rungosta, joka on lähetetty pyyntöön, rakentaa SSML:n puhepyyntöä varten, ja kutsuu asiaankuuluvaa REST-API:a autentikoiden käyttöoikeustunnuksella. Tämä REST-API-kutsu palauttaa äänen koodattuna 16-bittiseksi, 48KHz mono WAV-tiedostoksi, joka on määritelty `playback_format`-arvolla, joka lähetetään REST-API-kutsuun.
+    Tässä määritetään HTTP-käynnistin, joka muuntaa tekstin puheeksi. Se poimii pyynnön JSON-rungosta muunnettavan tekstin, kielen ja äänen, muodostaa puheen pyytävän SSML:n ja kutsuu sitten asianmukaista REST-APIa tunnistautumalla käyttöoikeustunnuksella. REST-API-kutsu palauttaa äänen 16-bittisenä, 48 kHz:n mono-WAV-tiedostona, jonka määrittää arvo `playback_format`, joka välitetään REST-API-kutsulle.
 
-    Tämä uudelleennäytteistetään `librosa`-kirjastolla näytteenottotaajuudesta 48KHz näytteenottotaajuuteen 44.1KHz, ja tämä ääni tallennetaan binaariseen puskuriin, joka sitten palautetaan.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Aja funktiosovelluksesi paikallisesti tai julkaise se pilveen. Voit sitten kutsua tätä työkalulla, kuten curl, samalla tavalla kuin testasit `text-to-timer` HTTP-triggeriä. Muista välittää kieli, ääni ja teksti JSON-runkona:
+1. Suorita funktiosovelluksesi paikallisesti tai ota se käyttöön pilvessä. Voit sitten kutsua sitä curlin kaltaisella työkalulla samalla tavalla kuin testasit `text-to-timer` HTTP-käynnistintä. Varmista, että välität kielen, äänen ja tekstin JSON-runtona:
 
     ```json
     {
@@ -366,9 +366,9 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
     }
     ```
 
-    Korvaa `<language>` kielelläsi, kuten `en-GB` tai `zh-CN`. Korvaa `<voice>` haluamallasi äänellä. Korvaa `<text>` tekstillä, jonka haluat muuttaa puheeksi. Voit tallentaa tuloksen tiedostoon ja toistaa sen millä tahansa WAV-tiedostoja toistavalla audioplayerilla.
+    Korvaa `<language>` kielelläsi, esimerkiksi `en-GB`, tai `zh-CN`. Korvaa `<voice>` äänellä, jota haluat käyttää. Korvaa `<text>` tekstillä, jonka haluat muuntaa puheeksi. Voit tallentaa tulosteen tiedostoon ja toistaa sen millä tahansa WAV-tiedostoja toistavalla äänisoittimella.
 
-    Esimerkiksi muuntaaksesi "Hello" puheeksi käyttäen Yhdysvaltain englantia ja Jenny Neural -ääntä, kun funktiosovellus on käynnissä paikallisesti, voit käyttää seuraavaa curl-komentoa:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
          }'
     ```
 
-    Tämä tallentaa äänen `hello.wav`-tiedostoon nykyisessä hakemistossa.
+    Tämä tallentaa äänen tiedostoon `hello.wav` nykyisessä kansiossa.
 
-> 💁 Löydät tämän koodin [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Tehtävä - hae puhe Wio Terminalistasi
+### Tehtävä – hae puhe Wio Terminaliin
 
-1. Avaa `smart-timer`-projektisi VS Codessa, jos se ei ole jo auki.
+1. Avaa `smart-timer` projekti VS Codessa, jos se ei ole jo auki.
 
-1. Avaa `config.h`-otsikkotiedosto ja lisää URL funktiosovelluksellesi:
+1. Avaa `config.h` otsikkotiedosto ja lisää funktiosovelluksesi URL-osoite:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Korvaa `<URL>` URL:lla `text-to-speech` HTTP-triggerille funktiosovelluksessasi. Tämä on sama kuin `TEXT_TO_TIMER_FUNCTION_URL`-arvo, paitsi että funktiolla on nimi `text-to-speech` eikä `text-to-timer`.
+    Korvaa `<URL>` osoitteella, joka on funktiosovelluksesi `text-to-speech` HTTP-käynnistimen URL-osoite. Se on sama kuin arvo kohdassa `TEXT_TO_TIMER_FUNCTION_URL`, mutta funktion nimenä on `text-to-speech` eikä `text-to-timer`.
 
-1. Avaa `text_to_speech.h`-otsikkotiedosto ja lisää seuraava metodi `TextToSpeech`-luokan `public`-osioon:
+1. Avaa `text_to_speech.h` otsikkotiedosto ja lisää seuraava metodi luokan `public` osaan `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
     }
     ```
 
-1. Lisää `convertTextToSpeech`-metodiin seuraava koodi JSON:n luomiseksi, joka lähetetään funktiosovellukseen:
+1. Lisää `convertTextToSpeech` metodiin seuraava koodi, jolla luodaan funktiosovellukselle lähetettävä JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
     serializeJson(doc, body);
     ```
 
-    Tämä kirjoittaa kielen, äänen ja tekstin JSON-dokumenttiin ja sarjoittaa sen merkkijonoksi.
+    Tämä kirjoittaa kieleen, ääneen ja tekstiin liittyvät arvot JSON-dokumenttiin ja sarjallistaa sen sitten merkkijonoksi.
 
-1. Lisää tämän alle seuraava koodi funktiosovelluksen kutsumiseksi:
+1. Lisää tämän alle seuraava koodi funktiosovelluksen kutsumiseen:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Tämä luo HTTPClientin ja tekee POST-pyynnön JSON-dokumentilla tekstistä puheeksi HTTP-triggerille.
+    Tämä luo HTTPClientin ja lähettää sitten JSON-dokumentin POST-pyynnössä tekstistä puheeksi -HTTP-käynnistimelle.
 
-1. Jos kutsu onnistuu, funktiosovelluksen palauttama raaka binaaridata voidaan streamata tiedostoon SD-kortilla. Lisää seuraava koodi tämän tekemiseksi:
+1. Jos kutsu onnistuu, funktiosovelluksen palauttama raakabinaaridata voidaan suoratoistaa tiedostoon SD-kortilla. Lisää seuraava koodi tätä varten:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,34 +446,35 @@ Kun dataa täytyy käsitellä tällä tavalla, on usein parempi käyttää serve
     }
     ```
 
-    Tämä koodi tarkistaa vastauksen, ja jos se on 200 (onnistuminen), binaaridata streamataan tiedostoon SD-kortin juureen nimeltä `SPEECH.WAV`.
+    Tämä koodi tarkistaa vastauksen ja jos se on 200 (onnistuminen), binääridata suoratoistetaan SD-kortin juureen tiedostoon nimeltä `SPEECH.WAV`.
 
-1. Tämän metodin lopussa sulje HTTP-yhteys:
+1. Sulje HTTP-yhteys tämän metodin lopussa:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Nyt teksti, joka halutaan lausua, voidaan muuntaa ääneksi. `main.cpp`-tiedostossa lisää seuraava rivi `say`-funktion loppuun muuntaaksesi lausuttavan tekstin ääneksi:
-```cpp
+1. Puhuttava teksti voidaan nyt muuntaa ääneksi. Lisää tiedoston `main.cpp` loppuun seuraava rivi `say` funktioon, jotta voit muuntaa sanottavan tekstin ääneksi:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Tehtävä - toista ääntä Wio Terminalilla
+### Tehtävä – toista ääntä Wio Terminalilla
 
 **Tulossa pian**
 
-## Funktiosovelluksen julkaiseminen pilveen
+## Funktiosovelluksen käyttöönotto pilvessä
 
-Funktiosovelluksen suorittaminen paikallisesti johtuu siitä, että `librosa`-Pip-paketilla Linuxissa on riippuvuus kirjastoon, joka ei ole oletuksena asennettu ja joka täytyy asentaa ennen kuin funktiosovellus voi toimia. Funktiosovellukset ovat palvelimettomia - ei ole palvelimia, joita voisit hallita itse, joten tätä kirjastoa ei voi asentaa etukäteen.
+Syy funktiosovelluksen paikalliseen suorittamiseen on se, että `librosa` -paketilla on Linuxissa riippuvuus kirjastosta, jota ei asenneta oletusarvoisesti. Kirjasto on asennettava ennen kuin funktiosovellus voi käynnistyä. Funktiosovellukset ovat palvelimettomia – et voi hallita palvelimia itse, joten kirjastoa ei voi asentaa etukäteen.
 
-Ratkaisu tähän on sen sijaan julkaista funktiosovellus Docker-kontin avulla. Tämä kontti otetaan pilvessä käyttöön aina, kun tarvitaan uusi instanssi funktiosovelluksestasi (esimerkiksi silloin, kun kysyntä ylittää käytettävissä olevat resurssit tai jos funktiosovellusta ei ole käytetty pitkään aikaan ja se on suljettu).
+Sen sijaan funktiosovellus otetaan käyttöön Docker-säilön avulla. Pilvi ottaa tämän säilön käyttöön aina, kun sen on käynnistettävä uusi funktiosovelluksen ilmentymä ((esimerkiksi kun kysyntä ylittää käytettävissä olevat resurssit tai jos funktiosovellusta ei ole käytetty vähään aikaan ja se suljetaan)).
 
-Ohjeet funktiosovelluksen luomiseen ja Dockerin kautta julkaisemiseen löydät [Microsoft Docsin Linuxilla mukautetun kontin avulla funktioiden luomisen dokumentaatiosta](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Ohjeet funktiosovelluksen määrittämiseen ja käyttöönottoon Dockerin avulla löytyvät [Microsoft Docsin ohjeesta ”Luo funktio Linuxissa mukautetun säilön avulla”](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Kun tämä on julkaistu, voit siirtää Wio Terminal -koodisi käyttämään tätä funktiota:
+Kun tämä on otettu käyttöön, voit muokata Wio Terminal -koodiasi käyttämään tätä funktiota:
 
-1. Lisää Azure Functions -sertifikaatti tiedostoon `config.h`:
+1. Lisää Azure Functions -varmenne kohteeseen `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -510,12 +511,11 @@ Kun tämä on julkaistu, voit siirtää Wio Terminal -koodisi käyttämään tä
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Vaihda kaikki `
-<WiFiClient.h>`-sisällytykset `<WiFiClientSecure.h>`-sisällytyksiin.
+1. Muuta kaikki `<WiFiClient.h>` -sisällytykset muotoon `<WiFiClientSecure.h>`.
 
-1. Vaihda kaikki `WiFiClient`-kentät `WiFiClientSecure`-kentiksi.
+1. Muuta kaikki `WiFiClient` -kentät muotoon `WiFiClientSecure`.
 
-1. Lisää jokaiseen luokkaan, jossa on `WiFiClientSecure`-kenttä, konstruktori ja aseta sertifikaatti siinä konstruktorissa:
+1. Jokaisessa luokassa, jossa on `WiFiClientSecure` -kenttä, lisää konstruktori ja aseta varmenne kyseisessä konstruktorissa:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -523,5 +523,7 @@ Kun tämä on julkaistu, voit siirtää Wio Terminal -koodisi käyttämään tä
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

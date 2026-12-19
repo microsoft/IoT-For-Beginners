@@ -1,20 +1,22 @@
-# Undersøk annen GPS-data
+# Undersøk andre GPS-data
 
 ## Instruksjoner
 
-NMEA-setningene fra GPS-sensoren din inneholder annen data i tillegg til posisjon. Undersøk den ekstra dataen, og bruk den i IoT-enheten din.
+NMEA-setningene fra GPS-sensoren inneholder også andre data enn posisjonsdata. Undersøk de ekstra dataene, og bruk dem i IoT-enheten din.
 
-For eksempel - kan du hente gjeldende dato og tid? Hvis du bruker en mikrokontroller, kan du sette klokken ved hjelp av GPS-data på samme måte som du gjorde med NTP-signaler i det forrige prosjektet? Kan du hente høyde (din høyde over havet), eller din nåværende hastighet?
+For eksempel – kan du hente gjeldende dato og klokkeslett? Hvis du bruker en mikrokontroller, kan du stille klokken ved hjelp av GPS-data på samme måte som du gjorde med NTP-signaler i det forrige prosjektet? Kan du hente høyde (høyden din over havet), eller gjeldende hastighet?
 
-Hvis du bruker en virtuell IoT-enhet, kan du få noe av denne dataen ved å sende NMEA-setninger generert ved hjelp av verktøyet [nmeagen.org](https://www.nmeagen.org).
+Hvis du bruker en virtuell IoT-enhet, kan du hente noen av disse dataene ved å sende NMEA-setninger som genereres ved hjelp av verktøy [nmeagen.org](https://www.nmeagen.org).
 
-## Vurderingskriterier
+## Vurderingsmatrise
 
 | Kriterier | Fremragende | Tilfredsstillende | Trenger forbedring |
-| --------- | ----------- | ----------------- | ------------------ |
-| Hente mer GPS-data | Klarer å hente og bruke mer GPS-data, enten som telemetri eller for å konfigurere IoT-enheten | Klarer å hente mer GPS-data, men klarer ikke å bruke det | Klarer ikke å hente mer GPS-data |
+| -------- | --------- | -------- | ----------------- |
+| Hent flere GPS-data | Kan hente og bruke flere GPS-data, enten som telemetri eller til å konfigurere IoT-enheten | Kan hente flere GPS-data, men kan ikke bruke dem | Kan ikke hente flere GPS-data |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vennligst vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

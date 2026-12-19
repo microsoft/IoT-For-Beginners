@@ -1,46 +1,48 @@
 # Ryd op i dit projekt
 
-Når du har afsluttet hvert projekt, er det en god idé at slette dine cloudressourcer.
+Når du har gennemført hvert projekt, er det en god idé at slette dine cloudressourcer.
 
-I lektionerne for hvert projekt kan du have oprettet nogle af følgende:
+I lektionerne til hvert projekt har du muligvis oprettet nogle af følgende ressourcer:
 
-* En Resource Group
+* En ressourcegruppe
 * En IoT Hub
 * IoT-enhedsregistreringer
 * En Storage Account
-* En Functions App
+* En Functions-app
 * En Azure Maps-konto
-* Et custom vision-projekt
+* Et Custom Vision-projekt
 * Et Azure Container Registry
-* En cognitive services-ressource
+* En Cognitive Services-ressource
 
-De fleste af disse ressourcer vil ikke have nogen omkostninger - enten er de helt gratis, eller du bruger en gratis plan. For tjenester, der kræver en betalt plan, har du sandsynligvis brugt dem på et niveau, der er inkluderet i den gratis kvote, eller som kun koster få øre.
+De fleste af disse ressourcer koster ikke noget – enten er de helt gratis, eller også bruger du et gratis niveau. For tjenester, der kræver et betalt niveau, har du brugt dem på et niveau, der er omfattet af gratiskvoten, eller også koster de kun et par øre.
 
-Selv med de relativt lave omkostninger er det værd at slette disse ressourcer, når du er færdig. Du kan for eksempel kun have én IoT Hub, der bruger den gratis plan, så hvis du vil oprette en ny, skal du bruge en betalt plan.
+Selvom omkostningerne er relativt lave, er det værd at slette disse ressourcer, når du er færdig. Du kan for eksempel kun have én IoT Hub på det gratis niveau, så hvis du vil oprette en til, skal du bruge et betalt niveau.
 
-Alle dine tjenester blev oprettet inden for Resource Groups, hvilket gør det nemmere at administrere. Du kan slette Resource Group, og alle tjenester i den Resource Group vil blive slettet sammen med den.
+Alle dine tjenester blev oprettet i ressourcegrupper, hvilket gør dem nemmere at administrere. Du kan slette ressourcegruppen, så slettes alle tjenesterne i den pågældende ressourcegruppe sammen med den.
 
-For at slette Resource Group skal du køre følgende kommando i din terminal eller kommandoprompt:
+Kør følgende kommando i din terminal eller kommandoprompt for at slette ressourcegruppen:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Erstat `<resource-group-name>` med navnet på den Resource Group, du er interesseret i.
+Erstat `<resource-group-name>` med navnet på den ressourcegruppe, du vil arbejde med.
 
-En bekræftelse vil dukke op:
+Der vises en bekræftelse:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Indtast `y` for at bekræfte og slette Resource Group.
+Indtast `y` for at bekræfte og slette ressourcegruppen.
 
-Det vil tage lidt tid at slette alle tjenesterne.
+Det tager et stykke tid at slette alle tjenesterne.
 
-> 💁 Du kan læse mere om sletning af Resource Groups i [Azure Resource Manager-dokumentationen om sletning af resource groups og ressourcer på Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 Du kan læse mere om sletning af ressourcegrupper i [dokumentationen om sletning af Azure Resource Manager-ressourcegrupper og -ressourcer på Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

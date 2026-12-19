@@ -1,177 +1,177 @@
-## Ennusta kasvien kasvua IoT:n avulla
+# Ennusta kasvien kasvua IoT:n avulla
 
-![Yleiskuva tämän oppitunnin sisällöstä](../../../../../translated_images/fi/lesson-5.42b234299279d263.webp)
+![Luonnosmuotoinen yleiskatsaus oppituntiin](../../../../../translated_images/fi/lesson-5.42b234299279d263.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Luonnosmuistiinpanot: [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Johdanto
 
-Kasvit tarvitsevat tiettyjä asioita kasvaakseen - vettä, hiilidioksidia, ravinteita, valoa ja lämpöä. Tässä oppitunnissa opit laskemaan kasvien kasvun ja kypsymisen nopeutta mittaamalla ilman lämpötilaa.
+Kasvit tarvitsevat kasvaakseen tiettyjä asioita: vettä, hiilidioksidia, ravinteita, valoa ja lämpöä. Tässä oppitunnissa opit laskemaan kasvien kasvu- ja kypsymisnopeuden mittaamalla ilman lämpötilaa.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-* [Digitaalinen maatalous](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Miksi lämpötila on tärkeä viljelyssä?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Mittaa ympäristön lämpötila](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Kasvupäivien asteet (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Laske GDD lämpötila-anturin datan avulla](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Digitaalinen maatalous](#digital-agriculture)
+* [Miksi lämpötila on tärkeä maataloudessa?](#why-is-temperature-important-when-farming)
+* [Ympäristön lämpötilan mittaaminen](#measure-ambient-temperature)
+* [Kasvupäiväasteet (GDD)](#growing-degree-days)
+* [GDD:n laskeminen lämpötila-anturin tietojen avulla](#calculate-gdd-using-temperature-sensor-data)
 
 ## Digitaalinen maatalous
 
-Digitaalinen maatalous muuttaa viljelytapojamme, hyödyntäen työkaluja datan keräämiseen, tallentamiseen ja analysointiin. Olemme tällä hetkellä ajanjaksossa, jota Maailman talousfoorumi kutsuu "Neljänneksi teolliseksi vallankumoukseksi", ja digitaalisen maatalouden nousua on kutsuttu "Neljänneksi maatalousvallankumoukseksi" tai "Maatalous 4.0:ksi".
+Digitaalinen maatalous muuttaa maataloutta hyödyntämällä työkaluja, joilla kerätään, tallennetaan ja analysoidaan maatalouden tietoja. Elämme parhaillaan aikaa, jota Maailman talousfoorumi kutsuu ”neljänneksi teolliseksi vallankumoukseksi”. Digitaalisen maatalouden yleistymistä on puolestaan kutsuttu ”neljänneksi maatalouden vallankumoukseksi” eli ”Maatalous 4.0:ksi”.
 
-> 🎓 Termi "Digitaalinen maatalous" kattaa myös koko "maatalouden arvoketjun", eli matkan pellolta pöytään. Se sisältää tuotteen laadun seurannan kuljetuksen ja prosessoinnin aikana, varastointi- ja verkkokauppajärjestelmät, jopa traktoreiden vuokraussovellukset!
+> 🎓 Digitaalinen maatalous kattaa myös koko ”maatalouden arvoketjun” eli matkan maatilalta ruokapöytään. Siihen kuuluu tuotteiden laadun seuranta ruoan kuljetuksen ja käsittelyn aikana, varasto- ja verkkokauppajärjestelmät sekä jopa traktorinvuokraussovellukset!
 
-Nämä muutokset mahdollistavat viljelijöille suuremmat sadot, vähemmän lannoitteiden ja torjunta-aineiden käyttöä sekä tehokkaamman vedenkäytön. Vaikka näitä tekniikoita käytetään pääasiassa rikkaammissa maissa, anturit ja muut laitteet ovat hitaasti halventumassa, mikä tekee niistä saavutettavampia kehittyvissä maissa.
+Näiden muutosten ansiosta viljelijät voivat kasvattaa satoja, käyttää vähemmän lannoitteita ja torjunta-aineita sekä hyödyntää vettä tehokkaammin. Vaikka antureita ja muita laitteita käytetään enimmäkseen vauraammissa maissa, niiden hinnat laskevat vähitellen, minkä ansiosta ne ovat yhä helpommin saatavilla myös kehitysmaissa.
 
-Joidenkin digitaalisen maatalouden mahdollistamien tekniikoiden esimerkkejä:
+Digitaalisen maatalouden mahdollistamia tekniikoita ovat esimerkiksi:
 
-* Lämpötilan mittaus - lämpötilan mittaaminen auttaa viljelijöitä ennustamaan kasvien kasvua ja kypsymistä.
-* Automaattinen kastelu - maaperän kosteuden mittaaminen ja kastelujärjestelmien käynnistäminen, kun maaperä on liian kuiva, sen sijaan että kastelu tapahtuisi ajastetusti. Ajastettu kastelu voi johtaa siihen, että kasvit saavat liian vähän vettä kuumalla ja kuivalla säällä tai liikaa vettä sateen aikana. Kastelun optimointi maaperän tarpeiden mukaan auttaa viljelijöitä käyttämään vettä tehokkaammin.
-* Tuholaistorjunta - viljelijät voivat käyttää kameroita automatisoiduissa roboteissa tai droneissa tarkistaakseen tuholaisia ja levittää torjunta-aineita vain tarvittaviin paikkoihin, mikä vähentää torjunta-aineiden käyttöä ja niiden valumista paikallisiin vesistöihin.
+* Lämpötilan mittaaminen – lämpötilan mittaamisen avulla viljelijät voivat ennustaa kasvien kasvua ja kypsymistä.
+* Automaattinen kastelu – maaperän kosteuden mittaaminen ja kastelujärjestelmän käynnistäminen, kun maa on liian kuivaa, ajastetun kastelun sijaan. Ajastettu kastelu voi johtaa siihen, että viljelykasvit saavat liian vähän vettä kuivan ja kuuman jakson aikana tai liikaa vettä sateella. Kun viljelijät kastelevat vain silloin, kun maaperä tarvitsee vettä, he voivat optimoida vedenkäyttönsä.
+* Tuholaistorjunta – viljelijät voivat käyttää automaattisten robottien tai droonien kameroita tuholaisten havaitsemiseen ja levittää torjunta-aineita vain tarvittaviin paikkoihin. Näin torjunta-aineiden käyttö vähenee, samoin niiden valuminen paikallisiin vesistöihin.
 
-✅ Tee tutkimusta. Mitä muita tekniikoita käytetään viljelytuottojen parantamiseen?
+✅ Tee tutkimusta. Millä muilla tekniikoilla voidaan parantaa maatalouden satoja?
 
-> 🎓 Termi "Tarkkuusmaatalous" tarkoittaa viljelykasvien tarkkailua, mittaamista ja niihin reagointia pelto- tai jopa osapeltotasolla. Tämä sisältää veden, ravinteiden ja tuholaisten määrän mittaamisen ja tarkat toimenpiteet, kuten kastelun vain pienelle osalle peltoa.
+> 🎓 Termillä ”täsmäviljely” tarkoitetaan viljelykasvien havainnointia, mittaamista ja niihin reagoimista peltokohtaisesti tai jopa pellon osissa. Tähän kuuluu veden, ravinteiden ja tuholaisten määrän mittaaminen sekä tilanteeseen tarkasti reagoiminen, esimerkiksi kastelemalla vain pientä osaa pellosta.
 
-## Miksi lämpötila on tärkeä viljelyssä?
+## Miksi lämpötila on tärkeä maataloudessa?
 
-Kun opitaan kasveista, useimmat oppilaat saavat tietää veden, valon, hiilidioksidin ja ravinteiden tarpeellisuudesta. Kasvit tarvitsevat myös lämpöä kasvaakseen - siksi kasvit kukkivat keväällä lämpötilan noustessa, miksi lumikellot tai narsissit voivat puhjeta aikaisin lyhyen lämpimän jakson jälkeen, ja miksi kasvihuoneet ja lasihuoneet ovat niin hyviä kasvien kasvattamiseen.
+Kasveja opiskellessaan useimmille opetetaan, että ne tarvitsevat vettä, valoa, hiilidioksidia (CO<sub>2</sub>) ja ravinteita. Kasvit tarvitsevat kasvaakseen myös lämpöä – siksi ne kukkivat keväällä lämpötilan noustessa, lumikellot tai narsissit voivat puhjeta kasvuun lyhyen lämpimän jakson ansiosta ja kasvihuoneet ovat niin hyviä kasvien kasvattamisessa.
 
-> 🎓 Kasvihuoneet ja lasihuoneet tekevät samanlaista työtä, mutta tärkeällä erolla. Kasvihuoneet lämmitetään keinotekoisesti, mikä mahdollistaa lämpötilan tarkemman hallinnan, kun taas lasihuoneet luottavat auringon lämpöön, ja niiden hallinta rajoittuu yleensä ikkunoihin tai muihin aukkoihin, joista lämpöä päästetään ulos.
+> 🎓 Lämpökasvihuoneet ja tavalliset kasvihuoneet toimivat samalla tavoin, mutta niiden välillä on tärkeä ero. Lämpökasvihuoneita lämmitetään keinotekoisesti, joten viljelijät voivat hallita lämpötilaa tarkemmin. Tavallisissa kasvihuoneissa lämpö tulee auringosta, ja lämpötilaa voidaan yleensä säädellä vain ikkunoilla tai muilla aukoilla, joista lämpöä pääsee ulos.
 
-Kasveilla on perus- tai minimilämpötila, optimaalinen lämpötila ja maksimilämpötila, jotka kaikki perustuvat päivittäisiin keskilämpötiloihin.
+Kasveilla on perus- eli vähimmäislämpötila, optimaalinen lämpötila ja enimmäislämpötila, jotka kaikki perustuvat vuorokauden keskilämpötiloihin.
 
-* Peruslämpötila - tämä on minimipäivittäinen keskilämpötila, joka tarvitaan kasvin kasvuun.
-* Optimaalinen lämpötila - tämä on paras päivittäinen keskilämpötila, joka tuottaa eniten kasvua.
-* Maksimilämpötila - tämä on korkein lämpötila, jonka kasvi kestää. Tämän yläpuolella kasvi lopettaa kasvunsa yrittäen säästää vettä ja pysyä hengissä.
+* Peruslämpötila – kasvin kasvuun tarvittava vuorokauden keskilämpötilan vähimmäisarvo.
+* Optimaalinen lämpötila – vuorokauden keskilämpötila, jossa kasvu on suurinta.
+* Enimmäislämpötila – korkein lämpötila, jonka kasvi kestää. Tätä korkeammassa lämpötilassa kasvi lopettaa kasvunsa yrittäessään säästää vettä ja pysyä hengissä.
 
-> 💁 Nämä ovat keskilämpötiloja, jotka on laskettu päivän ja yön lämpötilojen keskiarvona. Kasvit tarvitsevat myös erilaisia lämpötiloja päivällä ja yöllä, jotta ne voivat fotosyntetisoida tehokkaammin ja säästää energiaa yöllä.
+> 💁 Nämä ovat keskilämpötiloja, jotka lasketaan vuorokauden päivä- ja yölämpötiloista. Kasvit tarvitsevat myös eri lämpötiloja päivällä ja yöllä, jotta ne voivat yhteyttää tehokkaammin ja säästää energiaa öisin.
 
-Jokaisella kasvilajilla on erilaiset arvot perus-, optimaalisen ja maksimilämpötilan osalta. Siksi jotkut kasvit menestyvät kuumissa maissa ja toiset kylmissä maissa.
+Eri kasvilajeilla on erilaiset perus-, optimaaliset ja enimmäislämpötilat. Siksi jotkin kasvit viihtyvät kuumissa maissa ja toiset viileämmissä maissa.
 
-✅ Tee tutkimusta. Selvitä, mikä on peruslämpötila puutarhassasi, koulussasi tai paikallisessa puistossa oleville kasveille.
+✅ Tee tutkimusta. Selvitä, löydätkö puutarhassasi, koulussasi tai lähipuistossasi kasvaville kasveille niiden peruslämpötilan.
 
-![Kaavio, joka näyttää kasvunopeuden nousevan lämpötilan noustessa ja laskevan, kun lämpötila nousee liian korkeaksi](../../../../../translated_images/fi/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Kaavio, jossa kasvunopeus kasvaa lämpötilan noustessa ja laskee sen noustessa liian korkeaksi](../../../../../translated_images/fi/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Yllä oleva kaavio näyttää esimerkin kasvunopeuden ja lämpötilan välisestä suhteesta. Peruslämpötilaan asti ei ole kasvua. Kasvunopeus kasvaa optimaaliseen lämpötilaan asti ja laskee sen jälkeen. Maksimilämpötilassa kasvu pysähtyy.
+Yllä oleva kaavio näyttää esimerkin kasvunopeuden ja lämpötilan välisestä suhteesta. Peruslämpötilaan asti kasvua ei tapahdu. Kasvunopeus kasvaa optimaaliseen lämpötilaan asti ja laskee sitten huippunsa saavutettuaan. Enimmäislämpötilassa kasvu pysähtyy.
 
-Tämän kaavion muoto vaihtelee kasvilajista toiseen. Joillakin kasveilla lasku optimaalisen lämpötilan jälkeen on jyrkempi, toisilla nousu peruslämpötilasta optimaaliseen on hitaampi.
+Kaavion muoto vaihtelee kasvilajeittain. Joidenkin kasvien kasvu hidastuu jyrkästi optimaalisen lämpötilan ylittyessä, kun taas toisten kasvu lisääntyy hitaammin peruslämpötilasta optimaaliseen lämpötilaan.
 
-> 💁 Viljelijän on saatava selville kolme lämpötilaarvoa ja ymmärrettävä kaavion muoto kasvatettaville kasveilleen saadakseen parhaan kasvun.
+> 💁 Saadakseen parhaan kasvun viljelijän on tunnettava nämä kolme lämpötila-arvoa ja ymmärrettävä kasvattamiensa kasvien kuvaajien muoto.
 
-Jos viljelijä voi hallita lämpötilaa, esimerkiksi kaupallisessa kasvihuoneessa, hän voi optimoida kasvien kasvun. Esimerkiksi kaupallisessa kasvihuoneessa, jossa kasvatetaan tomaatteja, lämpötila asetetaan noin 25°C päivällä ja 20°C yöllä nopeimman kasvun saavuttamiseksi.
+Jos viljelijä voi hallita lämpötilaa esimerkiksi kaupallisessa lämpökasvihuoneessa, hän voi optimoida olosuhteet kasveilleen. Esimerkiksi tomaatteja kasvattavassa kaupallisessa lämpökasvihuoneessa lämpötila voidaan asettaa päivisin noin 25 °C:seen ja öisin 20 °C:seen, jotta kasvu olisi mahdollisimman nopeaa.
 
-> 🍅 Yhdistämällä nämä lämpötilat keinotekoiseen valaistukseen, lannoitteisiin ja hallittuihin hiilidioksiditasoihin kaupalliset viljelijät voivat kasvattaa ja korjata satoa ympäri vuoden.
+> 🍅 Kun näihin lämpötiloihin yhdistetään keinovalo, lannoitteet ja hallitut CO<sub>2</sub> -tasot, kaupalliset viljelijät voivat kasvattaa ja korjata satoa ympäri vuoden.
 
-## Mittaa ympäristön lämpötila
+## Ympäristön lämpötilan mittaaminen
 
 Lämpötila-antureita voidaan käyttää IoT-laitteiden kanssa ympäristön lämpötilan mittaamiseen.
 
-### Tehtävä - mittaa lämpötila
+### Tehtävä – mittaa lämpötila
 
-Seuraa sopivaa opasta lämpötilan seuraamiseksi IoT-laitteellasi:
+Seuraa laitteellesi sopivaa ohjetta lämpötilan mittaamiseksi:
 
-* [Arduino - Wio Terminal](wio-terminal-temp.md)
-* [Yksikorttitietokone - Raspberry Pi](pi-temp.md)
-* [Yksikorttitietokone - Virtuaalinen laite](virtual-device-temp.md)
+* [Arduino – Wio Terminal](wio-terminal-temp.md)
+* [Yksilevytietokone – Raspberry Pi](pi-temp.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-temp.md)
 
-## Kasvupäivien asteet
+## Kasvupäiväasteet
 
-Kasvupäivien asteet (tunnetaan myös nimellä kasvupäiväyksiköt) ovat tapa mitata kasvien kasvua lämpötilan perusteella. Olettaen, että kasvi saa riittävästi vettä, ravinteita ja hiilidioksidia, lämpötila määrittää kasvunopeuden.
+Kasvupäiväasteet (joista käytetään myös nimitystä kasvuyksiköt) ovat tapa mitata kasvien kasvua lämpötilan perusteella. Jos oletetaan, että kasvi saa riittävästi vettä ja ravinteita ja että se saa tarpeeksi CO<sub>2</sub>, lämpötila määrittää kasvunopeuden.
 
-Kasvupäivien asteet, eli GDD, lasketaan päivittäin päivän keskilämpötilana, joka ylittää kasvin peruslämpötilan. Jokainen kasvi tarvitsee tietyn määrän GDD:tä kasvaakseen, kukkiakseen tai tuottaakseen ja kypsyäkseen sadon. Mitä enemmän GDD:tä päivässä, sitä nopeammin kasvi kasvaa.
+Kasvupäiväasteet eli GDD lasketaan kullekin päivälle vertaamalla päivän keskilämpötilaa celsiusasteina kasvin peruslämpötilaan. Jokainen kasvi tarvitsee tietyn määrän GDD-arvoja kasvaakseen, kukkiakseen tai tuottaakseen ja kypsyttääkseen sadon. Mitä enemmän GDD-arvoja kertyy päivässä, sitä nopeammin kasvi kasvaa.
 
-> 🇺🇸 Amerikkalaisille kasvupäivien asteet voidaan laskea myös Fahrenheit-asteina. 5 GDD (Celsius) vastaa 9 GDD (Fahrenheit).
+> 🇺🇸 Yhdysvalloissa kasvupäiväasteet voidaan laskea myös fahrenheitasteina. 5 GDD<sup>C</sup> (celsiusasteina laskettua kasvupäiväastetta) vastaa 9 GDD<sup>F</sup> (fahrenheitasteina laskettua kasvupäiväastetta).
 
-Täydellinen GDD-kaava on hieman monimutkainen, mutta yksinkertaistettu yhtälö on usein hyvä arvio:
+GDD:n koko kaava on hieman monimutkainen, mutta usein käytetään yksinkertaistettua yhtälöä, joka antaa hyvän likiarvon:
 
-![GDD = T max + T min jaettuna kahdella, kaikki miinus T base](../../../../../translated_images/fi/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = T max + T min jaettuna kahdella, josta vähennetään T base](../../../../../translated_images/fi/gdd-calculation.79b3660f9c5757aa.webp)
 
-* **GDD** - tämä on kasvupäivien asteiden määrä
-* **T max** - tämä on päivän maksimilämpötila Celsius-asteina
-* **T min** - tämä on päivän minimilämpötila Celsius-asteina
-* **T base** - tämä on kasvin peruslämpötila Celsius-asteina
+* **GDD** – kasvupäiväasteiden määrä
+* **T<sub>max</sub>** – päivän enimmäislämpötila celsiusasteina
+* **T<sub>min</sub>** – päivän vähimmäislämpötila celsiusasteina
+* **T<sub>base</sub>** – kasvin peruslämpötila celsiusasteina
 
-> 💁 On olemassa muunnelmia, jotka käsittelevät T max yli 30°C tai T min alle T base, mutta jätämme nämä huomiotta tällä kertaa.
+> 💁 On olemassa muunnelmia, joissa huomioidaan T<sub>max</sub> yli 30 °C tai T<sub>min</sub> alle T<sub>base</sub>, mutta jätämme ne nyt huomiotta.
 
-### Esimerkki - Maissi 🌽
+### Esimerkki – maissi/Maissi 🌽
 
-Lajikkeesta riippuen maissi tarvitsee kypsyäkseen 800–2,700 GDD:tä, ja sen peruslämpötila on 10°C.
+Lajikkeesta riippuen maissi (eli maissi) tarvitsee kypsyäkseen 800–2 700 GDD-arvoa, ja sen peruslämpötila on 10 °C.
 
 Ensimmäisenä päivänä, jolloin lämpötila ylitti peruslämpötilan, mitattiin seuraavat lämpötilat:
 
-| Mittaus     | Lämpötila °C |
-| :---------- | :----------: |
-| Maksimi     | 16           |
-| Minimi      | 12           |
+| Mittaus | Lämpötila °C |
+| :---------- | :-----: |
+| Enimmäis     | 16      |
+| Vähimmäis     | 12      |
 
-Kun nämä luvut syötetään laskentaan:
+Kun nämä luvut sijoitetaan laskukaavaan:
 
-* T max = 16
-* T min = 12
-* T base = 10
+* T<sub>max</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>base</sub> = 10
 
-Tämä antaa laskennan:
+Saadaan seuraava laskutoimitus:
 
-![GDD = 16 + 12 jaettuna kahdella, kaikki miinus 10, tuloksena 4](../../../../../translated_images/fi/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = 16 + 12 jaettuna kahdella, josta vähennetään 10; tulokseksi saadaan 4](../../../../../translated_images/fi/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-Maissi sai 4 GDD:tä sinä päivänä. Oletetaan, että maissilajike tarvitsee kypsyäkseen 800 GDD:tä, jolloin se tarvitsee vielä 796 GDD:tä saavuttaakseen kypsyyden.
+Maissille kertyi tuona päivänä 4 GDD-arvoa. Jos kyseessä on maissilajike, joka tarvitsee kypsyäkseen 800 GDD-arvoa, se tarvitsee vielä 796 GDD-arvoa kypsyäkseen.
 
-✅ Tee tutkimusta. Selvitä, kuinka monta GDD:tä puutarhassasi, koulussasi tai paikallisessa puistossa olevat kasvit tarvitsevat kypsyäkseen tai tuottaakseen satoa.
+✅ Tee tutkimusta. Selvitä, löydätkö puutarhassasi, koulussasi tai lähipuistossasi kasvaville kasveille kypsymiseen tai sadon tuottamiseen tarvittavien GDD-arvojen määrän.
 
-## Laske GDD lämpötila-anturin datan avulla
+## GDD:n laskeminen lämpötila-anturin tietojen avulla
 
-Kasvit eivät kasva kiinteinä päivämäärinä - esimerkiksi et voi istuttaa siementä ja tietää, että kasvi tuottaa hedelmiä tarkalleen 100 päivää myöhemmin. Sen sijaan viljelijä voi saada karkean käsityksen siitä, kuinka kauan kasvi kestää kasvaa, ja tarkistaa päivittäin, milloin sato on valmis.
+Kasvit eivät kasva kiinteiden aikataulujen mukaan – esimerkiksi et voi istuttaa siementä ja tietää, että kasvi tuottaa hedelmiä täsmälleen 100 päivän kuluttua. Viljelijänä voit sen sijaan arvioida, kuinka kauan kasvin kasvaminen kestää, ja tarkistaa sitten päivittäin, milloin sato on valmis.
 
-Tällä on suuri työvoimavaikutus suurella tilalla, ja viljelijä voi missata sadon, joka on valmis odottamattoman aikaisin. Mittaamalla lämpötiloja viljelijä voi laskea kasvin saamat GDD:t, jolloin hänen tarvitsee tarkistaa vain lähellä odotettua kypsyyttä.
+Tämä vaatii paljon työvoimaa suurella maatilalla, ja vaarana on, että viljelijä ei huomaa satoa, joka valmistuu odottamattoman aikaisin. Lämpötiloja mittaamalla viljelijä voi laskea kasvin saamat GDD-arvot ja tarkistaa kasvit vasta niiden odotetun kypsymisajan lähestyessä.
 
-Keräämällä lämpötiladataa IoT-laitteella viljelijä voi saada automaattisen ilmoituksen, kun kasvit ovat lähellä kypsyyttä. Tyypillinen arkkitehtuuri tähän on, että IoT-laitteet mittaavat lämpötilaa ja lähettävät tämän telemetriadatan Internetin kautta esimerkiksi MQTT:n avulla. Palvelinkoodi kuuntelee tätä dataa ja tallentaa sen jonnekin, kuten tietokantaan. Näin dataa voidaan analysoida myöhemmin, esimerkiksi yöllä tehtävässä työssä, jossa lasketaan päivän GDD:t, summataan kunkin sadon tähän mennessä saadut GDD:t ja ilmoitetaan, jos kasvi on lähellä kypsyyttä.
+Keräämällä lämpötilatietoja IoT-laitteella viljelijä voi saada automaattisen ilmoituksen, kun kasvit ovat lähellä kypsymistä. Tyypillisessä arkkitehtuurissa IoT-laitteet mittaavat lämpötilaa ja julkaisevat telemetriatiedot Internetissä esimerkiksi MQTT:n avulla. Palvelinkoodi kuuntelee näitä tietoja ja tallentaa ne jonnekin, esimerkiksi tietokantaan. Tietoja voidaan sitten analysoida myöhemmin: esimerkiksi yöllä suoritettava työ voi laskea päivän GDD-arvot, laskea yhteen kunkin viljelykasvin siihenastiset GDD-arvot ja ilmoittaa, kun kasvi on lähellä kypsymistä.
 
-![Telemetriadata lähetetään palvelimelle ja tallennetaan tietokantaan](../../../../../translated_images/fi/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![Telemetriatiedot lähetetään palvelimelle ja tallennetaan sitten tietokantaan](../../../../../translated_images/fi/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-Palvelinkoodi voi myös täydentää dataa lisäämällä lisätietoja. Esimerkiksi IoT-laite voi lähettää tunnisteen, joka kertoo, mikä laite on kyseessä, ja palvelinkoodi voi käyttää tätä tunnistetta laitteen sijainnin ja valvottavien kasvien selvittämiseen. Se voi myös lisätä perustietoja, kuten nykyisen ajan, koska jotkut IoT-laitteet eivät sisällä tarvittavaa laitteistoa tarkan ajan seuraamiseen tai vaativat lisäkoodia nykyisen ajan lukemiseen Internetistä.
+Palvelinkoodi voi myös täydentää tietoja lisätiedoilla. IoT-laite voi esimerkiksi julkaista tunnisteen, joka kertoo, mikä laite on kyseessä. Palvelinkoodi voi käyttää tunnistetta laitteen sijainnin ja sen seuraamien viljelykasvien selvittämiseen. Se voi lisätä tietoihin myös perustietoja, kuten nykyisen ajan, sillä joissakin IoT-laitteissa ei ole tarkkaan aikaan tarvittavaa laitteistoa tai nykyisen ajan lukemiseen Internetistä tarvitaan lisäkoodia.
 
-✅ Miksi luulet, että eri pelloilla voi olla eri lämpötiloja?
+✅ Miksi arvelet, että eri pelloilla voi olla eri lämpötiloja?
 
-### Tehtävä - julkaise lämpötilatiedot
+### Tehtävä – julkaise lämpötilatiedot
 
-Seuraa sopivaa opasta julkaistaksesi lämpötiladataa MQTT:n kautta IoT-laitteellasi, jotta sitä voidaan analysoida myöhemmin:
+Seuraa laitteellesi sopivaa ohjetta lämpötilatietojen julkaisemiseksi MQTT:n kautta, jotta niitä voidaan analysoida myöhemmin:
 
-* [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
-* [Yksikorttitietokone - Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-temp-publish.md)
+* [Arduino – Wio Terminal](wio-terminal-temp-publish.md)
+* [Yksilevytietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-temp-publish.md)
 
-### Tehtävä - tallenna lämpötilatiedot
+### Tehtävä – kerää ja tallenna lämpötilatiedot
 
-Kun IoT-laite julkaisee telemetriaa, palvelinkoodi voidaan kirjoittaa tilaamaan tämä data ja tallentamaan se. Sen sijaan, että data tallennettaisiin tietokantaan, palvelinkoodi tallentaa sen pilkkueroteltuun CSV-tiedostoon. CSV-tiedostot tallentavat dataa riveinä tekstinä, jossa jokainen arvo erotetaan pilkulla ja jokainen tietue on uudella rivillä. Ne ovat kätevä, ihmisen luettavissa oleva ja hyvin tuettu tapa tallentaa dataa tiedostona.
+Kun IoT-laite julkaisee telemetriatietoja, voidaan kirjoittaa palvelinkoodi, joka tilaa nämä tiedot ja tallentaa ne. Tietokantaan tallentamisen sijaan palvelinkoodi tallentaa ne pilkuilla eroteltujen arvojen (CSV) tiedostoon. CSV-tiedostot tallentavat tiedot tekstimuotoisina riveinä, joissa arvot erotetaan pilkuilla ja jokainen tietue kirjoitetaan uudelle riville. Ne ovat kätevä, ihmisluettava ja laajalti tuettu tapa tallentaa tietoja tiedostoon.
 
-CSV-tiedostossa on kaksi saraketta - *päivämäärä* ja *lämpötila*. *Päivämäärä*-sarake asetetaan nykyiseksi päivämääräksi ja ajaksi, jolloin viesti vastaanotettiin palvelimella, ja *lämpötila* tulee telemetriaviestistä.
+CSV-tiedostossa on kaksi saraketta: *päivämäärä* ja *lämpötila*. Sarake *päivämäärä* asetetaan muotoon, joka ilmaisee nykyisen päivämäärän ja kellonajan, jolloin palvelin vastaanotti viestin. Sarakkeen *lämpötila* arvo tulee telemetriaviestistä.
 
-1. Toista oppitunnin 4 vaiheet luodaksesi palvelinkoodin telemetrian tilaamiseen. Sinun ei tarvitse lisätä koodia komentojen julkaisemiseen.
+1. Luo palvelinkoodi, joka tilaa telemetriatietoja, toistamalla oppitunnin 4 vaiheet. Komentojen julkaisemiseen tarkoitettua koodia ei tarvitse lisätä.
 
-    Vaiheet tähän ovat:
+    Vaiheet ovat seuraavat:
 
-    * Määritä ja aktivoi Python-virtuaaliympäristö
+    * Määritä ja aktivoi Pythonin virtuaaliympäristö
 
-    * Asenna paho-mqtt pip-paketti
+    * Asenna paho-mqtt pip -paketti
 
-    * Kirjoita koodi kuuntelemaan MQTT-viestejä, jotka julkaistaan telemetria-aiheessa
+    * Kirjoita koodi, joka kuuntelee telemetria-aiheessa julkaistuja MQTT-viestejä
 
-      > ⚠️ Voit tarvittaessa viitata [ohjeisiin oppitunnissa 4 Python-sovelluksen luomiseksi telemetrian vastaanottamiseen](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ Voit tarvittaessa katsoa [oppitunnin 4 ohjeita Python-sovelluksen luomisesta telemetrian vastaanottamiseksi](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
     Nimeä tämän projektin kansio `temperature-sensor-server`.
 
-1. Varmista, että `client_name` heijastaa tätä projektia:
+1. Varmista, että `client_name` vastaa tätä projektia:
 
     ```cpp
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Lisää seuraavat tuonnit tiedoston alkuun, olemassa olevien tuontien alle:
+1. Lisää seuraavat tuonnit tiedoston alkuun nykyisten tuontien alle:
 
     ```python
     from os import path
@@ -179,9 +179,9 @@ CSV-tiedostossa on kaksi saraketta - *päivämäärä* ja *lämpötila*. *Päiv�
     from datetime import datetime
     ```
 
-    Tämä tuo kirjaston tiedostojen lukemiseen, kirjaston CSV-tiedostojen käsittelyyn ja kirjaston päivämäärien ja aikojen käsittelyyn.
+    Tämä tuo käyttöön kirjaston tiedostojen lukemiseen, kirjaston CSV-tiedostojen käsittelyyn ja kirjaston päivämäärien ja kellonaikojen käsittelyyn.
 
-1. Lisää seuraava koodi ennen `handle_telemetry`-funktiota:
+1. Lisää seuraava koodi ennen `handle_telemetry` funktiota:
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -193,20 +193,21 @@ CSV-tiedostossa on kaksi saraketta - *päivämäärä* ja *lämpötila*. *Päiv�
             writer.writeheader()
     ```
 
-    Tämä koodi määrittelee joitakin vakioita tiedoston nimeä ja CSV-tiedoston sarakeotsikoita varten. CSV-tiedoston ensimmäinen rivi sisältää perinteisesti sarakeotsikot pilkuilla eroteltuina.
+    Tämä koodi määrittää vakiot kirjoitettavan tiedoston nimelle ja CSV-tiedoston sarakeotsikoille. CSV-tiedoston ensimmäisellä rivillä on tavallisesti sarakeotsikot, jotka erotetaan pilkuilla.
 
-    Koodi tarkistaa sitten, onko CSV-tiedosto jo olemassa. Jos sitä ei ole, se luodaan sarakeotsikoilla ensimmäisellä rivillä.
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Lisää seuraava koodi `handle_telemetry`-funktion loppuun:
+1. Lisää seuraava koodi `handle_telemetry` funktion loppuun:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
         temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
-Tämä koodi avaa CSV-tiedoston ja lisää uuden rivin sen loppuun. Rivi sisältää nykyisen päivämäärän ja ajan ihmisen luettavassa muodossa, sekä IoT-laitteelta saadun lämpötilan. Tiedot tallennetaan [ISO 8601 -muodossa](https://wikipedia.org/wiki/ISO_8601) aikavyöhykkeen kanssa, mutta ilman mikrosekunteja.
 
-1. Suorita tämä koodi samalla tavalla kuin aiemmin, varmistaen, että IoT-laitteesi lähettää dataa. Kansiosta luodaan CSV-tiedosto nimeltä `temperature.csv`. Kun tarkastelet sitä, näet päivämäärät/ajat ja lämpötilamittaukset:
+    Tämä koodi avaa CSV-tiedoston ja lisää sitten uuden rivin tiedoston loppuun. Rivi sisältää nykyisen päivämäärän ja kellonajan ihmisluettavaan muotoon muotoiltuna sekä IoT-laitteelta vastaanotetun lämpötilan. Tiedot tallennetaan [ISO 8601 -muodossa](https://wikipedia.org/wiki/ISO_8601) aikavyöhykkeen kanssa, mutta ilman mikrosekunteja.
+
+1. Suorita tämä koodi samalla tavalla kuin aiemmin ja varmista, että IoT-laitteesi lähettää tietoja. Tiedosto nimeltä `temperature.csv` luodaan samaan kansioon. Jos tarkastelet sitä, näet päivämäärät/ja kellonajat sekä lämpötilamittaukset:
 
     ```output
     date,temperature
@@ -215,61 +216,62 @@ Tämä koodi avaa CSV-tiedoston ja lisää uuden rivin sen loppuun. Rivi sisält
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Suorita tätä koodia jonkin aikaa datan keräämiseksi. Ihanteellisesti sinun tulisi ajaa tätä koko päivän ajan kerätäksesi tarpeeksi dataa GDD-laskelmia varten.
+1. Suorita tätä koodia jonkin aikaa, jotta saat tallennettua dataa. Ihannetapauksessa suorita sitä koko päivän ajan, jotta saat kerättyä riittävästi dataa GDD-laskelmia varten.
 
+    > 💁 Jos käytät virtuaalista IoT-laitetta, valitse satunnaisvalintaruutu ja määritä vaihteluväli, jotta lämpötilan arvoksi ei saada joka kerta samaa lämpötilaa.
+    ![Valitse satunnaisvalintaruutu ja määritä vaihteluväli](../../../../../translated_images/fi/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Jos haluat suorittaa tätä koko päivän ajan, varmista, ettei tietokone, jolla palvelinkoodisi toimii, siirry lepotilaan. Voit tehdä tämän muuttamalla virta-asetuksia tai suorittamalla esimerkiksi [tämän järjestelmän aktiivisena pitävän Python-komentosarjan](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Jos käytät virtuaalista IoT-laitetta, valitse satunnaisuus-valintaruutu ja aseta vaihteluväli välttääksesi saman lämpötilan saamisen joka kerta, kun lämpötila-arvo palautetaan.
-    ![Valitse satunnaisuus-valintaruutu ja aseta vaihteluväli](../../../../../translated_images/fi/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> Löydät tämän koodin [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) -kansiosta.
 
-    > 💁 Jos haluat ajaa tätä koko päivän ajan, sinun täytyy varmistaa, että tietokone, jossa palvelinkoodisi pyörii, ei mene lepotilaan. Voit tehdä tämän muuttamalla virta-asetuksia tai käyttämällä esimerkiksi [tätä Python-skriptiä, joka pitää järjestelmän aktiivisena](https://github.com/jaqsparow/keep-system-active).
-    
-> 💁 Löydät tämän koodin [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) -kansiosta.
+### Tehtävä – laske GDD tallennetun datan avulla
 
-### Tehtävä - laske GDD tallennettujen tietojen avulla
+Kun palvelin on tallentanut lämpötilatietoja, kasvin GDD-arvo voidaan laskea.
 
-Kun palvelin on kerännyt lämpötiladataa, kasvin GDD voidaan laskea.
+Laskemalla sen manuaalisesti toimit näin:
 
-Manuaaliset vaiheet tähän ovat:
+1. Selvitä kasvin peruslämpötila. Esimerkiksi mansikoiden peruslämpötila on 10 °C.
 
-1. Selvitä kasvin peruslämpötila. Esimerkiksi mansikoille peruslämpötila on 10°C.
+1. Laske `temperature.csv`, etsi päivän ylin ja alin lämpötila
 
-1. Etsi `temperature.csv`-tiedostosta päivän korkeimmat ja matalimmat lämpötilat.
+1. Laske GDD aiemmin esitetyn GDD-laskentakaavan avulla
 
-1. Käytä aiemmin annettua GDD-laskentakaavaa GDD:n laskemiseen.
+Jos päivän ylin lämpötila on esimerkiksi 25 °C ja alin 12 °C:
 
-Esimerkiksi, jos päivän korkein lämpötila on 25°C ja matalin 12°C:
-
-![GDD = 25 + 12 jaettuna kahdella, vähennä tuloksesta 10, jolloin saadaan 8.5](../../../../../translated_images/fi/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = 25 + 12 jaettuna kahdella, josta vähennetään 10. Tulokseksi saadaan 8,5](../../../../../translated_images/fi/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Näin ollen mansikat ovat saaneet **8.5** GDD:tä. Mansikat tarvitsevat noin 250 GDD:tä tuottaakseen hedelmiä, joten vielä on matkaa.
+Mansikoille on siis kertynyt **8.5** GDD. Mansikat tarvitsevat noin 250 GDD:tä tuottaakseen hedelmiä, joten siihen on vielä matkaa.
 
 ---
 
 ## 🚀 Haaste
 
-Kasvit tarvitsevat muutakin kuin lämpöä kasvaakseen. Mitä muita asioita tarvitaan?
+Kasvit tarvitsevat kasvaakseen muutakin kuin lämpöä. Mitä muuta tarvitaan?
 
-Näitä varten selvitä, onko olemassa sensoreita, jotka voivat mitata niitä. Entä aktuaattorit näiden tasojen hallintaan? Miten voisit yhdistää yhden tai useamman IoT-laitteen optimoidaksesi kasvien kasvua?
+Selvitä, onko näiden mittaamiseen antureita. Entä onko toimilaitteita, joilla näitä olosuhteita voi säätää? Miten kokoaisit yhden tai useamman IoT-laitteen kasvien kasvun optimoimiseksi?
 
-## Luentojälkeinen kysely
+## Luentoa seuraava tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
+[Luentoa seuraava tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Katsaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue lisää digitaalisesta maataloudesta [Digital Agriculture Wikipedia -sivulta](https://wikipedia.org/wiki/Digital_agriculture). Lue myös tarkkuusmaataloudesta [Precision Agriculture Wikipedia -sivulta](https://wikipedia.org/wiki/Precision_agriculture).
-* Täydellinen kasvupäivälaskenta on monimutkaisempi kuin tässä annettu yksinkertaistettu versio. Lue lisää monimutkaisemmasta yhtälöstä ja siitä, miten käsitellä lämpötiloja, jotka ovat peruslämpötilan alapuolella, [Growing Degree Day Wikipedia -sivulta](https://wikipedia.org/wiki/Growing_degree-day).
-* Ruoka voi olla tulevaisuudessa niukkaa, jos käytämme edelleen samoja viljelymenetelmiä. Opi lisää huipputeknologian viljelytekniikoista tässä [Hi-Tech Farms of Future -videossa YouTubessa](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Lue lisää digitaalisesta maataloudesta [Wikipedian digitaalista maataloutta käsittelevältä sivulta](https://wikipedia.org/wiki/Digital_agriculture). Lue lisää myös tarkkuusviljelystä [Wikipedian tarkkuusviljelyä käsittelevältä sivulta](https://wikipedia.org/wiki/Precision_agriculture).
+* Kasvukauden lämpösumman laskenta on monimutkaisempi kuin tässä esitetty yksinkertaistettu laskutapa. Lue lisää monimutkaisemmasta kaavasta ja siitä, miten peruslämpötilaa alhaisempia lämpötiloja käsitellään [kasvukauden lämpösummaa käsittelevältä Wikipedian sivulta](https://wikipedia.org/wiki/Growing_degree-day).
+* Ruokaa voi tulevaisuudessa olla niukasti, vaikka käyttäisimme edelleen samoja viljelymenetelmiä. Lue lisää huipputeknisistä viljelymenetelmistä tästä [YouTuben Huipputekniset tulevaisuuden maatilat -videosta](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Tehtävä
 
-[Visualisoi GDD-data Jupyter Notebookilla](assignment.md)
+[Visualisoi GDD-data Jupyter Notebookin avulla](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

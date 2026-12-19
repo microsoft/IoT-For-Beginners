@@ -1,18 +1,18 @@
-# Dekode GPS-data - Wio Terminal
+# Dekoding av GPS-data – Wio Terminal
 
-I denne delen av leksjonen skal du dekode NMEA-meldinger som leses fra GPS-sensoren av Wio Terminal, og hente ut breddegrad og lengdegrad.
+I denne delen av leksjonen skal du dekode NMEA-meldingene som Wio Terminal leser fra GPS-sensoren, og hente ut breddegrad og lengdegrad.
 
-## Dekode GPS-data
+## Dekod GPS-data
 
-Når de rå NMEA-dataene er lest fra seriellporten, kan de dekodes ved hjelp av et åpen kildekode NMEA-bibliotek.
+Når rå NMEA-data er lest fra serieporten, kan de dekodes ved hjelp av et NMEA-bibliotek med åpen kildekode.
 
-### Oppgave - dekode GPS-data
+### Oppgave – dekod GPS-data
 
 Programmer enheten til å dekode GPS-dataene.
 
-1. Åpne `gps-sensor`-app-prosjektet hvis det ikke allerede er åpent.
+1. Åpne `gps-sensor` app-prosjektet hvis det ikke allerede er åpent
 
-1. Legg til en biblioteksavhengighet for [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)-biblioteket i prosjektets `platformio.ini`-fil. Dette biblioteket inneholder kode for å dekode NMEA-data.
+1. Legg til en biblioteksavhengighet for [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) -biblioteket i prosjektets `platformio.ini` fil. Dette biblioteket inneholder kode for å dekode NMEA-data.
 
     ```ini
     lib_deps =
@@ -25,13 +25,13 @@ Programmer enheten til å dekode GPS-dataene.
     #include <TinyGPS++.h>
     ```
 
-1. Under deklarasjonen av `Serial3`, deklarer et TinyGPSPlus-objekt for å prosessere NMEA-setningene:
+1. Under erklæringen av `Serial3`, erklær et TinyGPSPlus-objekt for å behandle NMEA-setningene:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Endre innholdet i funksjonen `printGPSData` til følgende:
+1. Endre innholdet i `printGPSData` funksjonen til følgende:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,7 +48,7 @@ Programmer enheten til å dekode GPS-dataene.
     }
     ```
 
-    Denne koden leser neste tegn fra UART-seriellporten inn i `gps` NMEA-dekoderen. Etter hvert tegn vil den sjekke om dekoderen har lest en gyldig setning, og deretter sjekke om den har lest en gyldig posisjon. Hvis posisjonen er gyldig, sender den den til seriellmonitoren, sammen med antall satellitter som bidro til denne posisjonen.
+    Denne koden leser neste tegn fra UART-serieporten inn i `gps` NMEA-dekoderen. Etter hvert tegn kontrollerer den om dekoderen har lest en gyldig setning, og deretter om den har lest en gyldig posisjon. Hvis posisjonen er gyldig, sendes den til seriellmonitoren sammen med antallet satellitter som bidro til denne posisjonsbestemmelsen.
 
 1. Bygg og last opp koden til Wio Terminal.
 
@@ -64,11 +64,13 @@ Programmer enheten til å dekode GPS-dataene.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Du finner denne koden i [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal)-mappen.
+> 💁 Du finner denne koden i [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) mappen.
 
-😀 Programmet for GPS-sensoren med datadekoding var en suksess!
+😀 Programmet for GPS-sensoren med datadekoding fungerte som det skulle!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

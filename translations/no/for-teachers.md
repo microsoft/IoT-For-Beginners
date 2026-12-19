@@ -1,32 +1,34 @@
 # For lærere
 
-Ønsker du å bruke dette pensumet i klasserommet ditt? Vær så god!
+Vil du bruke dette pensumet i klasserommet ditt? Bare!
 
-Faktisk kan du bruke det direkte på GitHub ved å bruke GitHub Classroom.
+Du kan faktisk bruke det direkte på GitHub ved å bruke GitHub Classroom.
 
-For å gjøre det, fork denne repoen. Du må opprette en repo for hver leksjon, så du må trekke ut hver mappe til en separat repo. På den måten kan [GitHub Classroom](https://classroom.github.com/classrooms) hente hver leksjon separat.
+For å gjøre det må du forke dette repoet. Du må opprette et repo for hver leksjon, så du må hente ut hver mappe og legge den i et eget repo. På den måten kan [GitHub Classroom](https://classroom.github.com/classrooms) hente inn hver leksjon separat.
 
-Disse [fullstendige instruksjonene](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) gir deg en idé om hvordan du kan sette opp klasserommet ditt.
+Disse [fullstendige instruksjonene](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) gir deg en idé om hvordan du setter opp klasserommet ditt.
 
 ## Anbefalt læringsmodell
 
-Du kan lese mer om en anbefalt læringsmodell for undervisning av dette pensumet i vår [guide til anbefalt læringsmodell](recommended-learning-model.md).
+Du kan lese mer om en anbefalt læringsmodell for undervisning i dette pensumet i vår [veiledning om anbefalt læringsmodell](recommended-learning-model.md).
 
-## Bruke repoen som den er
+## Bruke repoet slik det er
 
-Hvis du ønsker å bruke denne repoen slik den står nå, uten å bruke GitHub Classroom, kan det også gjøres. Du må kommunisere med studentene dine om hvilken leksjon dere skal jobbe gjennom sammen.
+Hvis du vil bruke dette repoet slik det er nå, uten å bruke GitHub Classroom, går det også fint. Du må informere elevene om hvilken leksjon dere skal jobbe med sammen.
 
-I et online format (Zoom, Teams eller andre) kan du opprette grupperom for quizene og veilede studentene for å hjelpe dem med å bli klare til å lære. Deretter kan du invitere studentene til quizene og be dem sende inn svarene som 'issues' på et bestemt tidspunkt. Du kan gjøre det samme med oppgaver, hvis du ønsker at studentene skal jobbe sammen i det åpne.
+I et nettbasert format (Zoom, Teams eller andre verktøy) kan du for eksempel opprette grupperom for quizer og veilede elevene slik at de blir klare til å lære. Deretter kan du invitere elevene til å ta quizene og sende inn svarene som «issues» på et bestemt tidspunkt. Du kan gjøre det samme med oppgaver hvis du vil at elevene skal samarbeide åpent.
 
-Hvis du foretrekker et mer privat format, kan du be studentene om å fork pensumet, leksjon for leksjon, til sine egne private GitHub-repoer og gi deg tilgang. Deretter kan de fullføre quizene og oppgavene privat og sende dem til deg via issues på klasseromsrepoen din.
+Hvis du foretrekker et mer privat format, kan du be elevene forke pensumet, én leksjon om gangen, til sine egne GitHub-repoer som private repoer, og gi deg tilgang. Da kan de ta quizene og gjøre oppgavene privat og sende dem til deg via issues i klasseromsrepoet ditt.
 
-Det finnes mange måter å få dette til å fungere i et online klasseromsformat. Gi oss gjerne beskjed om hva som fungerer best for deg!
+Det finnes mange måter å få dette til å fungere i et nettbasert klasserom. Fortell oss gjerne hva som fungerer best for deg!
 
-## Gi oss dine tanker!
+## Fortell oss hva du synes!!
 
-Vi ønsker å gjøre dette pensumet nyttig for deg og dine studenter. Gi oss gjerne [tilbakemelding](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Vi ønsker at dette pensumet skal fungere for deg og elevene dine. Send oss gjerne [tilbakemeldinger](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

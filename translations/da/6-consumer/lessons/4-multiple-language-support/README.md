@@ -1,12 +1,12 @@
 # Understøt flere sprog
 
-![En sketchnote oversigt over denne lektion](../../../../../translated_images/da/lesson-24.4246968ed058510a.webp)
+![En sketchnoteoversigt over denne lektion](../../../../../translated_images/da/lesson-24.4246968ed058510a.webp)
 
-> Sketchnote af [Nitya Narasimhan](https://github.com/nitya). Klik på billedet for en større version.
+> Sketchnote af [Nitya Narasimhan](https://github.com/nitya). Klik på billedet for at se en større version.
 
-Denne video giver en oversigt over Azure tale-tjenester, der dækker tale-til-tekst og tekst-til-tale fra tidligere lektioner, samt oversættelse af tale, som er emnet for denne lektion:
+Denne video giver et overblik over Azure-tale-tjenesterne og gennemgår tale til tekst og tekst til tale fra tidligere lektioner samt taleoversættelse, som er emnet i denne lektion:
 
-[![Genkend tale med få linjer Python fra Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
+[![Genkend tale med et par linjer Python fra Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
 
 > 🎥 Klik på billedet ovenfor for at se videoen
 
@@ -16,85 +16,85 @@ Denne video giver en oversigt over Azure tale-tjenester, der dækker tale-til-te
 
 ## Introduktion
 
-I de sidste 3 lektioner har du lært om at konvertere tale til tekst, sprogforståelse og konvertere tekst til tale, alt sammen drevet af AI. Et andet område inden for menneskelig kommunikation, hvor AI kan hjælpe, er sprogoversættelse - at konvertere fra et sprog til et andet, som f.eks. fra engelsk til fransk.
+I de seneste 3 lektioner har du lært om at konvertere tale til tekst, sprogforståelse og at konvertere tekst til tale – alt sammen drevet af AI. Et andet område inden for menneskelig kommunikation, som AI kan hjælpe med, er sprogoversættelse – at konvertere fra ét sprog til et andet, f.eks. fra engelsk til fransk.
 
-I denne lektion vil du lære om at bruge AI til at oversætte tekst, så din smarte timer kan interagere med brugere på flere sprog.
+I denne lektion lærer du, hvordan du bruger AI til at oversætte tekst, så din smarte timer kan kommunikere med brugere på flere sprog.
 
-I denne lektion dækker vi:
+I denne lektion gennemgår vi:
 
-* [Oversæt tekst](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Oversættelsestjenester](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Opret en oversætterressource](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Understøt flere sprog i applikationer med oversættelser](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Oversæt tekst ved hjælp af en AI-tjeneste](../../../../../6-consumer/lessons/4-multiple-language-support)
+* [Oversæt tekst](#translate-text)
+* [Oversættelsestjenester](#translation-services)
+* [Opret en oversætterressource](#create-a-translator-resource)
+* [Understøt flere sprog i applikationer med oversættelser](#support-multiple-languages-in-applications-with-translations)
+* [Oversæt tekst ved hjælp af en AI-tjeneste](#translate-text-using-an-ai-service)
 
-> 🗑 Dette er den sidste lektion i dette projekt, så efter at have afsluttet denne lektion og opgaven, må du ikke glemme at rydde op i dine cloud-tjenester. Du vil have brug for tjenesterne for at fuldføre opgaven, så sørg for at fuldføre den først.
+> 🗑 Dette er den sidste lektion i dette projekt, så når du har gennemført lektionen og opgaven, skal du huske at rydde op i dine cloudtjenester. Du skal bruge tjenesterne for at gennemføre opgaven, så sørg for at gøre det først.
 >
-> Se [guiden til oprydning af dit projekt](../../../clean-up.md) om nødvendigt for instruktioner om, hvordan du gør dette.
+> Se [vejledningen til oprydning i dit projekt](../../../clean-up.md) for at få instruktioner om, hvordan du gør dette, hvis det er nødvendigt.
 
 ## Oversæt tekst
 
-Tekstoversættelse har været et problem inden for datalogi, der er blevet forsket i over 70 år, og kun nu, takket være fremskridt inden for AI og computerkraft, er det tæt på at blive løst til et punkt, hvor det næsten er lige så godt som menneskelige oversættere.
+Tekstoversættelse har været et problem inden for datalogi, som er blevet forsket i i over 70 år. Først nu, takket være fremskridt inden for AI og computerkraft, er det tæt på at være løst i en sådan grad, at oversættelserne næsten er lige så gode som menneskelige oversættere.
 
-> 💁 Oprindelsen kan spores endnu længere tilbage, til [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), en arabisk kryptograf fra det 9. århundrede, der udviklede teknikker til sprogoversættelse.
+> 💁 Oprindelsen kan spores endnu længere tilbage til [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), en arabisk kryptograf fra det 9. århundrede, som udviklede teknikker til sprogoversættelse
 
-### Maskinoversættelser
+### Maskinoversættelse
 
-Tekstoversættelse startede som en teknologi kendt som Maskinoversættelse (MT), der kan oversætte mellem forskellige sprogpar. MT fungerer ved at erstatte ord på ét sprog med et andet og tilføje teknikker til at vælge de korrekte måder at oversætte sætninger eller dele af sætninger, når en simpel ord-for-ord oversættelse ikke giver mening.
+Tekstoversættelse begyndte som en teknologi kendt som maskinoversættelse (MT), der kan oversætte mellem forskellige sprogpar. MT fungerer ved at erstatte ord på ét sprog med ord på et andet og tilføje teknikker til at vælge de rigtige måder at oversætte vendinger eller dele af sætninger på, når en simpel ord-for-ord-oversættelse ikke giver mening.
 
-> 🎓 Når oversættere understøtter oversættelse mellem ét sprog og et andet, kaldes disse *sprogpar*. Forskellige værktøjer understøtter forskellige sprogpar, og disse er måske ikke komplette. For eksempel kan en oversætter understøtte engelsk til spansk som et sprogpar og spansk til italiensk som et sprogpar, men ikke engelsk til italiensk.
+> 🎓 Når oversættere understøtter oversættelse mellem ét sprog og et andet, kaldes disse *sprogpar*. Forskellige værktøjer understøtter forskellige sprogpar, og understøttelsen er muligvis ikke fuldstændig. En oversætter kan f.eks. understøtte engelsk til spansk som et sprogpar og spansk til italiensk som et sprogpar, men ikke engelsk til italiensk.
 
-For eksempel kan oversættelsen af "Hello world" fra engelsk til fransk udføres med en substitution - "Bonjour" for "Hello" og "le monde" for "world", hvilket fører til den korrekte oversættelse "Bonjour le monde".
+Eksempelvis kan "Hello world" oversættes fra engelsk til fransk ved hjælp af ordsubstitution: "Bonjour" for "Hello" og "le monde" for "world", hvilket giver den korrekte oversættelse "Bonjour le monde".
 
-Substitutioner fungerer ikke, når forskellige sprog bruger forskellige måder at sige det samme på. For eksempel oversættes den engelske sætning "My name is Jim" til "Je m'appelle Jim" på fransk - bogstaveligt "Jeg kalder mig selv Jim". "Je" er fransk for "jeg", "moi" er mig, men det er sammenføjet med verbet, da det starter med en vokal, så det bliver "m'", "appelle" betyder at kalde, og "Jim" oversættes ikke, da det er et navn og ikke et ord, der kan oversættes. Ordrækkefølgen bliver også et problem - en simpel substitution af "Je m'appelle Jim" bliver "I myself call Jim", med en anden ordrækkefølge end på engelsk.
+Ordsubstitutioner fungerer ikke, når forskellige sprog bruger forskellige måder at sige det samme på. For eksempel oversættes den engelske sætning "My name is Jim" til "Je m'appelle Jim" på fransk – bogstaveligt talt "Jeg kalder mig selv Jim". "Je" er fransk for "jeg", og "moi" betyder mig, men det sættes sammen med verbet, fordi det begynder med en vokal, så det bliver til "m'". "Appelle" betyder at kalde, og "Jim" oversættes ikke, fordi det er et navn og ikke et ord, der kan oversættes. Ordstillingen bliver også et problem – en simpel substitution af "Je m'appelle Jim" bliver til "Jeg mig selv kalder Jim", med en anden ordstilling end på engelsk.
 
-> 💁 Nogle ord oversættes aldrig - mit navn er Jim uanset hvilket sprog, der bruges til at introducere mig. Når man oversætter til sprog, der bruger forskellige alfabeter eller forskellige bogstaver for forskellige lyde, kan ord *translittereres*, dvs. vælge bogstaver eller tegn, der giver den passende lyd for at lyde som det givne ord.
+> 💁 Nogle ord oversættes aldrig – jeg hedder Jim, uanset hvilket sprog der bruges til at præsentere mig. Når man oversætter til sprog, der bruger andre alfabeter eller andre bogstaver for forskellige lyde, kan ord *translittereres*, Det vil sige, at man vælger bogstaver eller tegn, der giver den passende lyd, så ordet lyder som det oprindelige.
 
-Idiomer er også et problem for oversættelse. Disse er sætninger, der har en forstået betydning, der er forskellig fra en direkte fortolkning af ordene. For eksempel betyder idiomet "I've got ants in my pants" på engelsk ikke bogstaveligt, at man har myrer i tøjet, men at man er rastløs. Hvis du oversatte dette til tysk, ville du forvirre lytteren, da den tyske version er "I have bumble bees in the bottom".
+Idiomer er også et problem ved oversættelse. Det er vendinger med en forstået betydning, der adskiller sig fra en direkte fortolkning af ordene. På engelsk betyder idiomet "I've got ants in my pants" for eksempel ikke bogstaveligt, at man har myrer i tøjet, men at man er rastløs. Hvis man oversatte dette til tysk, ville man forvirre lytteren, fordi den tyske version betyder "Jeg har humlebier bagi".
 
-> 💁 Forskellige lokaliteter tilføjer forskellige kompleksiteter. Med idiomet "ants in your pants" refererer "pants" i amerikansk engelsk til overtøj, mens "pants" i britisk engelsk er undertøj.
+> 💁 Forskellige dialekter gør det endnu mere kompliceret. I idiomet "ants in your pants" betyder "pants" overtøj på amerikansk engelsk, men undertøj på britisk engelsk.
 
-✅ Hvis du taler flere sprog, så tænk på nogle sætninger, der ikke direkte kan oversættes.
+✅ Hvis du taler flere sprog, så tænk på nogle vendinger, der ikke kan oversættes direkte
 
-Maskinoversættelsessystemer er afhængige af store databaser med regler, der beskriver, hvordan man oversætter visse sætninger og idiomer, sammen med statistiske metoder til at vælge de passende oversættelser fra mulige muligheder. Disse statistiske metoder bruger enorme databaser med værker, der er oversat af mennesker til flere sprog, for at vælge den mest sandsynlige oversættelse, en teknik kaldet *statistisk maskinoversættelse*. Nogle af disse bruger mellemliggende repræsentationer af sproget, hvilket gør det muligt at oversætte ét sprog til det mellemliggende og derefter fra det mellemliggende til et andet sprog. På denne måde involverer tilføjelse af flere sprog oversættelser til og fra det mellemliggende, ikke til og fra alle andre sprog.
+Maskinoversættelsessystemer er afhængige af store databaser med regler, der beskriver, hvordan bestemte vendinger og idiomer skal oversættes, sammen med statistiske metoder til at vælge de passende oversættelser blandt flere muligheder. Disse statistiske metoder bruger enorme databaser med værker, som mennesker har oversat til flere sprog, til at vælge den mest sandsynlige oversættelse. Denne teknik kaldes *statistisk maskinoversættelse*. Nogle af disse systemer bruger mellemliggende sprogrepræsentationer, så ét sprog kan oversættes til det mellemliggende sprog og derefter videre til et andet sprog. På den måde kræver det kun oversættelser til og fra det mellemliggende sprog at tilføje flere sprog, ikke oversættelser mellem alle de andre sprog.
 
 ### Neurale oversættelser
 
-Neurale oversættelser involverer brugen af AI til at oversætte, typisk ved at oversætte hele sætninger ved hjælp af én model. Disse modeller trænes på enorme datasæt, der er blevet oversat af mennesker, såsom websider, bøger og FN-dokumentation.
+Neurale oversættelser bruger AI til at oversætte, typisk hele sætninger med én model. Modellerne trænes på store datasæt, der er oversat af mennesker, såsom websider, bøger og dokumentation fra FN.
 
-Neurale oversættelsesmodeller er normalt mindre end maskinoversættelsesmodeller, da de ikke behøver store databaser med sætninger og idiomer. Moderne AI-tjenester, der tilbyder oversættelser, blander ofte flere teknikker, der kombinerer statistisk maskinoversættelse og neurale oversættelser.
+Neurale oversættelsesmodeller er normalt mindre end maskinoversættelsesmodeller, fordi de ikke behøver enorme databaser med vendinger og idiomer. Moderne AI-tjenester til oversættelse kombinerer ofte flere teknikker, herunder statistisk maskinoversættelse og neural oversættelse
 
-Der er ingen 1:1 oversættelse for noget sprogpar. Forskellige oversættelsesmodeller vil producere lidt forskellige resultater afhængigt af de data, der er brugt til at træne modellen. Oversættelser er ikke altid symmetriske - hvis du oversætter en sætning fra ét sprog til et andet og derefter tilbage til det første sprog, kan du få en lidt anderledes sætning som resultat.
+Der findes ikke en 1:1-oversættelse for noget sprogpar. Forskellige oversættelsesmodeller giver lidt forskellige resultater, afhængigt af de data, modellen er trænet på. Oversættelser er ikke altid symmetriske – hvis du oversætter en sætning fra ét sprog til et andet og derefter tilbage til det første sprog, kan resultatet være en lidt anderledes sætning.
 
-✅ Prøv forskellige online oversættere som [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com) eller Apple Translate-appen. Sammenlign de oversatte versioner af nogle sætninger. Prøv også at oversætte i én og derefter oversætte tilbage i en anden.
+✅ Prøv forskellige onlineoversættere, f.eks. [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com), eller Apples oversættelsesapp. Sammenlign oversættelserne af nogle sætninger. Prøv også at oversætte til ét sprog og derefter tilbage igen med en anden tjeneste.
 
 ## Oversættelsestjenester
 
-Der findes en række AI-tjenester, som du kan bruge fra dine applikationer til at oversætte tale og tekst.
+Der findes en række AI-tjenester, som dine applikationer kan bruge til at oversætte tale og tekst.
 
-### Cognitive Services Speech Service
+### Cognitive Services-tjenesten Speech
 
-![Logoet for tale-tjenesten](../../../../../translated_images/da/azure-speech-logo.a1f08c4befb0159f.webp)
+![Logoet for Speech-tjenesten](../../../../../translated_images/da/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Tale-tjenesten, som du har brugt i de sidste par lektioner, har oversættelsesmuligheder for talegenkendelse. Når du genkender tale, kan du anmode om ikke kun teksten af talen på samme sprog, men også på andre sprog.
+Den Speech-tjeneste, du har brugt i de seneste lektioner, har funktioner til oversættelse af talegenkendelse. Når du genkender tale, kan du ikke kun få talens tekst på samme sprog, men også på andre sprog.
 
-> 💁 Dette er kun tilgængeligt fra tale-SDK'en, REST API'en har ikke indbyggede oversættelser.
+> 💁 Dette er kun tilgængeligt via Speech SDK'et; REST API'et har ikke indbyggede oversættelsesfunktioner.
 
-### Cognitive Services Translator Service
+### Cognitive Services-tjenesten Translator
 
-![Logoet for oversætter-tjenesten](../../../../../translated_images/da/azure-translator-logo.c6ed3a4a433edfd2.webp)
+![Logoet for Translator-tjenesten](../../../../../translated_images/da/azure-translator-logo.c6ed3a4a433edfd2.webp)
 
-Translator-tjenesten er en dedikeret oversættelsestjeneste, der kan oversætte tekst fra ét sprog til ét eller flere målsprog. Ud over at oversætte understøtter den en bred vifte af ekstra funktioner, herunder maskering af bandeord. Den giver dig også mulighed for at angive en specifik oversættelse for et bestemt ord eller en sætning, så du kan arbejde med termer, du ikke ønsker oversat, eller have en specifik velkendt oversættelse.
+Translator-tjenesten er en dedikeret oversættelsestjeneste, der kan oversætte tekst fra ét sprog til et eller flere målsprog. Ud over oversættelse understøtter den en lang række ekstra funktioner, herunder maskering af bandeord. Du kan også angive en specifik oversættelse af et bestemt ord eller en sætning, håndtere termer, du ikke ønsker oversat, eller angive en bestemt, velkendt oversættelse.
 
-For eksempel, når man oversætter sætningen "I have a Raspberry Pi", der refererer til den enkeltkort-computer, til et andet sprog som fransk, vil man gerne beholde navnet "Raspberry Pi" som det er og ikke oversætte det, hvilket giver "J’ai un Raspberry Pi" i stedet for "J’ai une pi aux framboises".
+Når du f.eks. oversætter sætningen "I have a Raspberry Pi" til et andet sprog, f.eks. fransk, og henviser til computeren med ét printkort, vil du gerne beholde navnet "Raspberry Pi" uændret og ikke oversætte det. Resultatet skal derfor være "J’ai un Raspberry Pi" i stedet for "J’ai une pi aux framboises".
 
 ## Opret en oversætterressource
 
-Til denne lektion skal du bruge en Translator-ressource. Du vil bruge REST API'en til at oversætte tekst.
+Til denne lektion skal du bruge en Translator-ressource. Du skal bruge REST API'et til at oversætte tekst.
 
-### Opgave - opret en oversætterressource
+### Opgave – opret en oversætterressource
 
-1. Fra din terminal eller kommandoprompt skal du køre følgende kommando for at oprette en oversætterressource i din `smart-timer` ressourcegruppe.
+1. Kør følgende kommando fra din terminal eller kommandoprompt for at oprette en oversætterressource i din `smart-timer` ressourcegruppe.
 
     ```sh
     az cognitiveservices account create --name smart-timer-translator \
@@ -107,7 +107,7 @@ Til denne lektion skal du bruge en Translator-ressource. Du vil bruge REST API'e
 
     Erstat `<location>` med den placering, du brugte, da du oprettede ressourcegruppen.
 
-1. Få nøglen til oversætter-tjenesten:
+1. Hent nøglen til oversætter-tjenesten:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer-translator \
@@ -115,59 +115,59 @@ Til denne lektion skal du bruge en Translator-ressource. Du vil bruge REST API'e
                                            --output table
     ```
 
-    Tag en kopi af en af nøglerne.
+    Kopiér en af nøglerne.
 
 ## Understøt flere sprog i applikationer med oversættelser
 
-I en ideel verden bør hele din applikation forstå så mange forskellige sprog som muligt, fra at lytte til tale, til sprogforståelse, til at svare med tale. Dette er meget arbejde, så oversættelsestjenester kan fremskynde leveringstiden for din applikation.
+I en ideel verden burde hele din applikation forstå så mange forskellige sprog som muligt – lige fra at lytte efter tale og forstå sprog til at svare med tale. Det kræver meget arbejde, så oversættelsestjenester kan forkorte tiden, det tager at levere din applikation.
 
-![En smart timer-arkitektur, der oversætter japansk til engelsk, behandler på engelsk og derefter oversætter tilbage til japansk](../../../../../translated_images/da/translated-smart-timer.08ac20057fdc5c37.webp)
+![En arkitektur for en smart timer, der oversætter fra japansk til engelsk, behandler på engelsk og derefter oversætter tilbage til japansk](../../../../../translated_images/da/translated-smart-timer.08ac20057fdc5c37.webp)
 
-Forestil dig, at du bygger en smart timer, der bruger engelsk fra start til slut, forstår talt engelsk og konverterer det til tekst, kører sprogforståelse på engelsk, bygger svar på engelsk og svarer med engelsk tale. Hvis du ville tilføje understøttelse af japansk, kunne du starte med at oversætte talt japansk til engelsk tekst, derefter holde kernen af applikationen den samme og derefter oversætte svarteksten til japansk, før du taler svaret. Dette ville give dig mulighed for hurtigt at tilføje japansk understøttelse, og du kan senere udvide til at tilbyde fuld end-to-end japansk understøttelse.
+Forestil dig, at du bygger en smart timer, der bruger engelsk hele vejen igennem: Den forstår talt engelsk og konverterer det til tekst, udfører sprogforståelsen på engelsk, udarbejder svar på engelsk og svarer med engelsk tale. Hvis du ville tilføje understøttelse af japansk, kunne du begynde med at oversætte talt japansk til engelsk tekst, beholde resten af applikationen uændret og derefter oversætte svarteksten til japansk, inden svaret bliver sagt højt. Det ville gøre det muligt hurtigt at tilføje understøttelse af japansk, og senere kan du udvide til fuld understøttelse af japansk hele vejen igennem.
 
-> 💁 Ulempen ved at stole på maskinoversættelse er, at forskellige sprog og kulturer har forskellige måder at sige de samme ting på, så oversættelsen måske ikke matcher det udtryk, du forventer.
+> 💁 Ulempen ved at være afhængig af maskinoversættelse er, at forskellige sprog og kulturer udtrykker det samme på forskellige måder, så oversættelsen stemmer måske ikke overens med det udtryk, du forventer.
 
-Maskinoversættelser åbner også op for muligheder for apps og enheder, der kan oversætte brugeroprettet indhold, mens det oprettes. Science fiction indeholder ofte 'universelle oversættere', enheder der kan oversætte fra fremmede sprog til (typisk) amerikansk engelsk. Disse enheder er mindre science fiction og mere videnskabelig fakta, hvis man ser bort fra den fremmede del. Der findes allerede apps og enheder, der tilbyder realtidsoversættelse af tale og skrevet tekst ved hjælp af kombinationer af tale- og oversættelsestjenester.
+Maskinoversættelse åbner også muligheder for apps og enheder, der kan oversætte brugeroprettet indhold, efterhånden som det bliver oprettet. Science fiction indeholder ofte "universelle oversættere" – enheder, der kan oversætte fra fremmede sprog til (typisk) amerikansk engelsk. Hvis man ser bort fra de fremmede væsner, er disse enheder mindre science fiction og mere virkelighed. Der findes allerede apps og enheder, der oversætter tale og skreven tekst i realtid ved hjælp af en kombination af tale- og oversættelsestjenester.
 
-Et eksempel er [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) mobiltelefonappen, demonstreret i denne video:
+Et eksempel er [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) mobilappen, som vises i denne video:
 
-[![Microsoft Translator live-funktion i aktion](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
+[![Microsoft Translators livefunktion i brug](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
 
 > 🎥 Klik på billedet ovenfor for at se videoen
 
-Forestil dig at have en sådan enhed til rådighed, især når du rejser eller interagerer med folk, hvis sprog du ikke kender. At have automatiske oversættelsesenheder i lufthavne eller hospitaler ville give meget tiltrængte forbedringer af tilgængeligheden.
+Forestil dig, at du havde sådan en enhed til rådighed, især når du rejser eller taler med folk, hvis sprog du ikke kender. Automatiske oversættelsesenheder i lufthavne eller på hospitaler ville gøre dem langt mere tilgængelige for flere.
 
-✅ Lav lidt research: Er der nogen oversættelses-IoT-enheder kommercielt tilgængelige? Hvad med oversættelsesfunktioner indbygget i smarte enheder?
+✅ Undersøg det: Findes der oversættelsesenheder til IoT, som kan købes? Hvad med oversættelsesfunktioner, der er indbygget i smarte enheder?
 
-> 👽 Selvom der ikke findes ægte universelle oversættere, der giver os mulighed for at tale med fremmede, understøtter [Microsoft Translator faktisk klingon](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
+> 👽 Selvom der ikke findes ægte universelle oversættere, der gør det muligt for os at tale med rumvæsner, understøtter [Microsoft Translator klingonsk](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
 
 ## Oversæt tekst ved hjælp af en AI-tjeneste
 
 Du kan bruge en AI-tjeneste til at tilføje denne oversættelsesfunktion til din smarte timer.
 
-### Opgave - oversæt tekst ved hjælp af en AI-tjeneste
+### Opgave – oversæt tekst ved hjælp af en AI-tjeneste
 
-Arbejd dig igennem den relevante guide for at konvertere tekstoversættelse på din IoT-enhed:
+Følg den relevante vejledning for at oversætte tekst på din IoT-enhed:
 
-* [Arduino - Wio Terminal](wio-terminal-translate-speech.md)
-* [Enkeltkort-computer - Raspberry Pi](pi-translate-speech.md)
-* [Enkeltkort-computer - Virtuel enhed](virtual-device-translate-speech.md)
+* [Arduino – Wio Terminal](wio-terminal-translate-speech.md)
+* [Computer med ét printkort – Raspberry Pi](pi-translate-speech.md)
+* [Computer med ét printkort – virtuel enhed](virtual-device-translate-speech.md)
 
 ---
 
 ## 🚀 Udfordring
 
-Hvordan kan maskinoversættelser gavne andre IoT-applikationer ud over smarte enheder? Tænk på forskellige måder, oversættelser kan hjælpe, ikke kun med talte ord, men også med tekst.
+Hvordan kan maskinoversættelse gavne andre IoT-applikationer end smarte enheder? Tænk på forskellige måder, oversættelse kan hjælpe på – ikke kun med talte ord, men også med tekst.
 
 ## Quiz efter lektionen
 
 [Quiz efter lektionen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-* Læs mere om maskinoversættelse på [maskinoversættelsessiden på Wikipedia](https://wikipedia.org/wiki/Machine_translation)
-* Læs mere om neurale maskinoversættelser på [neurale maskinoversættelsessiden på Wikipedia](https://wikipedia.org/wiki/Neural_machine_translation)
-* Tjek listen over understøttede sprog for Microsoft tale-tjenester i [sprog- og stemmeunderstøttelse for tale-tjenestedokumentationen på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
+* Læs mere om maskinoversættelse på [Wikipedia-siden om maskinoversættelse](https://wikipedia.org/wiki/Machine_translation)
+* Læs mere om neural maskinoversættelse på [Wikipedia-siden om neural maskinoversættelse](https://wikipedia.org/wiki/Neural_machine_translation)
+* Se listen over understøttede sprog for Microsofts tale-tjenester i [dokumentationen om sprog- og stemmeunderstøttelse for Speech-tjenesten på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
 
 ## Opgave
 
@@ -175,5 +175,7 @@ Hvordan kan maskinoversættelser gavne andre IoT-applikationer ud over smarte en
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

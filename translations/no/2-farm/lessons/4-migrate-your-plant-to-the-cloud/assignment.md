@@ -2,23 +2,25 @@
 
 ## Instruksjoner
 
-Skyer, som Microsofts Azure, tilbyr mer enn bare leie av datakraft. De viktigste typene skytjenester inkluderer:
+Skyer, som Azure fra Microsoft, tilbyr mer enn bare datakraft til leie. De viktigste typene skytjenester omfatter:
 
-* Infrastruktur som en tjeneste (IaaS)
-* Plattform som en tjeneste (PaaS)
-* Serverløs
-* Programvare som en tjeneste (SaaS)
+* Infrastruktur som tjeneste (IaaS)
+* Plattform som tjeneste (PaaS)
+* Serverløst
+* Programvare som tjeneste (SaaS)
 
 Lær om disse ulike typene tjenester, og forklar hva de er og hvordan de skiller seg fra hverandre. Forklar hvilke tjenester som er relevante for IoT-utviklere.
 
 ## Vurderingskriterier
 
-| Kriterier | Eksemplarisk | Tilfredsstillende | Trenger forbedring |
-| --------- | ------------ | ----------------- | ------------------ |
-| Forklar de ulike skytjenestene | Ga klare forklaringer på alle de 4 typene tjenester | Klarte å forklare 3 typer tjenester | Klarte bare å forklare 1 eller 2 av tjenestene |
-| Forklar hvilke tjenester som er relevante for IoT | Beskrev hvilke tjenester som er relevante for IoT-utviklere og hvorfor | Beskrev hvilke tjenester som er relevante for IoT-utviklere, men ikke hvorfor | Klarte ikke å beskrive hvilke tjenester som er relevante for IoT-utviklere |
+| Kriterier | Fremragende | Tilfredsstillende | Trenger forbedring |
+| -------- | --------- | -------- | ----------------- |
+| Forklar de ulike skytjenestene | Ga tydelige forklaringer på alle fire typene tjenester | Kunne forklare tre typer tjenester | Kunne bare forklare én eller to av tjenestene |
+| Forklar hvilken tjeneste som er relevant for IoT | Forklarte hvilke tjenester som er relevante for IoT-utviklere, og hvorfor | Forklarte hvilke tjenester som er relevante for IoT-utviklere, men ikke hvorfor | Kunne ikke forklare hvilke tjenester som er relevante for IoT-utviklere |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

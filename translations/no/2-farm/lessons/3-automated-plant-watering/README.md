@@ -1,12 +1,12 @@
-# Automatisk plantevanning
+# Automatisk vanning av planter
 
 ![En sketchnote-oversikt over denne leksjonen](../../../../../translated_images/no/lesson-7.30b5f577d3cb8e03.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
+> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for å se en større versjon.
 
-Denne leksjonen ble undervist som en del av [IoT for Beginners Prosjekt 2 - Digital Agriculture-serien](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) fra [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Denne leksjonen ble undervist som en del av [IoT for Beginners-prosjekt 2 – serien om digitalt landbruk](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) fra [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![IoT-drevet automatisk plantevanning](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
+[![Automatisk vanning av planter drevet av IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
 ## Quiz før leksjonen
 
@@ -14,208 +14,210 @@ Denne leksjonen ble undervist som en del av [IoT for Beginners Prosjekt 2 - Digi
 
 ## Introduksjon
 
-I forrige leksjon lærte du hvordan du overvåker jordfuktighet. I denne leksjonen vil du lære hvordan du bygger de grunnleggende komponentene i et automatisk vanningssystem som reagerer på jordfuktighet. Du vil også lære om timing – hvordan sensorer kan bruke tid på å reagere på endringer, og hvordan aktuatorer kan bruke tid på å endre egenskapene som måles av sensorer.
+I forrige leksjon lærte du hvordan du overvåker jordfuktighet. I denne leksjonen lærer du hvordan du bygger de viktigste komponentene i et automatisk vanningssystem som reagerer på jordfuktighet. Du lærer også om timing – hvordan det kan ta tid før sensorer reagerer på endringer, og hvordan det kan ta tid før aktuatorer endrer egenskapene som måles av sensorer.
 
-I denne leksjonen dekker vi:
+I denne leksjonen skal vi gå gjennom:
 
-* [Kontrollere høystrømsenheter fra en lavstrøms IoT-enhet](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Kontrollere et relé](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Kontrollere planten din via MQTT](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Sensor- og aktuator-timing](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Legge til timing i plantekontrollserveren din](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Styring av enheter med høy effekt fra en IoT-enhet med lav effekt](#control-high-power-devices-from-a-low-power-iot-device)
+* [Styring av et relé](#control-a-relay)
+* [Styring av planten din via MQTT](#control-a-relay)
+* [Timing for sensorer og aktuatorer](#sensor-and-actuator-timing)
+* [Legge til timing i serveren som styrer planten din](#add-timing-to-your-plant-control-server)
 
-## Kontrollere høystrømsenheter fra en lavstrøms IoT-enhet
+## Styring av enheter med høy effekt fra en IoT-enhet med lav effekt
 
-IoT-enheter bruker lav spenning. Selv om dette er nok for sensorer og lavstrømsaktuatorer som LED-lys, er det for lavt til å kontrollere større maskinvare, som en vannpumpe brukt til vanning. Selv små pumper som kan brukes til potteplanter trekker for mye strøm for et IoT-utviklingskort og kan skade kortet.
+IoT-enheter bruker lav spenning. Dette er nok for sensorer og aktuatorer med lav effekt, som LED-er, men ikke til å styre større maskinvare, for eksempel en vannpumpe til vanning. Selv små pumper som kan brukes til potteplanter, trekker for mye strøm for et IoT-utviklersett og vil ødelegge kortet.
 
-> 🎓 Strøm, målt i ampere (A), er mengden elektrisitet som beveger seg gjennom en krets. Spenning gir "dyttet", mens strøm er hvor mye som blir dyttet. Du kan lese mer om strøm på [Wikipedia-siden om elektrisk strøm](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Strøm, målt i ampere (A), er mengden elektrisitet som går gjennom en krets. Spenningen gir støtet, mens strømmen angir hvor mye som blir skjøvet gjennom. Du kan lese mer om strøm på [Wikipedia-siden om elektrisk strøm](https://wikipedia.org/wiki/Electric_current).
 
-Løsningen på dette er å ha en pumpe koblet til en ekstern strømkilde og bruke en aktuator til å slå på pumpen, på samme måte som du ville slått på et lys. Det krever en liten mengde energi (i form av energi i kroppen din) for fingeren din å trykke på en bryter, og dette kobler lyset til strømnettet som kjører på 110v/240v.
+Løsningen er å koble en pumpe til en ekstern strømforsyning og bruke en aktuator til å slå på pumpen, på samme måte som du slår på en lampe. Det krever bare en liten mengde energi (i form av energi i kroppen din) for at fingeren din skal slå på en bryter, og dette kobler lampen til strømnettet med en spenning på 110v/240v.
 
-![En lysbryter slår på strømmen til et lys](../../../../../translated_images/no/light-switch.760317ad6ab8bd6d.webp)
+![En lysbryter slår på strømmen til en lampe](../../../../../translated_images/no/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Strømnett](https://wikipedia.org/wiki/Mains_electricity) refererer til elektrisiteten som leveres til hjem og bedrifter gjennom nasjonal infrastruktur i mange deler av verden.
+> 🎓 [Strøm fra strømnettet](https://wikipedia.org/wiki/Mains_electricity) viser til strømmen som leveres til hjem og bedrifter gjennom nasjonal infrastruktur i mange deler av verden.
 
-✅ IoT-enheter kan vanligvis levere 3,3V eller 5V, med mindre enn 1 ampere (1A) strøm. Sammenlign dette med strømnettet som oftest er på 230V (120V i Nord-Amerika og 100V i Japan), og kan levere strøm til enheter som trekker 30A.
+✅ IoT-enheter kan vanligvis levere 3.3V eller 5V, med en strømstyrke på under (1A) . Sammenlign dette med strøm fra strømnettet, som vanligvis har en spenning på 230V (120V i Nord-Amerika og 100V i Japan), og kan levere strøm til enheter som trekker 30A.
 
-Det finnes en rekke aktuatorer som kan gjøre dette, inkludert mekaniske enheter som kan festes til eksisterende brytere og etterligne en finger som slår dem på. Den mest populære er et relé.
+Det finnes en rekke aktuatorer som kan gjøre dette, blant annet mekaniske enheter som kan festes til eksisterende brytere og etterligne en finger som slår dem på. Den mest populære er et relé.
 
 ### Reléer
 
-Et relé er en elektromekanisk bryter som konverterer et elektrisk signal til en mekanisk bevegelse som slår på en bryter. Kjernen i et relé er en elektromagnet.
+Et relé er en elektromekanisk bryter som omdanner et elektrisk signal til en mekanisk bevegelse som slår på en bryter. Kjernen i et relé er en elektromagnet.
 
-> 🎓 [Elektromagneter](https://wikipedia.org/wiki/Electromagnet) er magneter som skapes ved å sende elektrisitet gjennom en spole av ledning. Når elektrisiteten er slått på, blir spolen magnetisert. Når elektrisiteten er slått av, mister spolen magnetismen.
+> 🎓 [Elektromagneter](https://wikipedia.org/wiki/Electromagnet) er magneter som dannes når elektrisitet går gjennom en trådspole. Når strømmen slås på, blir spolen magnetisert. Når strømmen slås av, mister spolen magnetismen.
 
-![Når på, skaper elektromagneten et magnetfelt som slår på bryteren for utgangskretsen](../../../../../translated_images/no/relay-on.4db16a0fd6b66926.webp)
+![Når elektromagneten er på, skaper den et magnetfelt som slår på bryteren for utgangskretsen](../../../../../translated_images/no/relay-on.4db16a0fd6b66926.webp)
 
-I et relé driver en kontrollkrets elektromagneten. Når elektromagneten er på, trekker den en spak som beveger en bryter, lukker et par kontakter og fullfører en utgangskrets.
+I et relé driver en styrekrets elektromagneten. Når elektromagneten er på, trekker den i en spak som beveger en bryter, lukker et kontaktpar og fullfører en utgangskrets.
 
-![Når av, skaper ikke elektromagneten et magnetfelt, og bryteren for utgangskretsen er slått av](../../../../../translated_images/no/relay-off.c34a178a2960fecd.webp)
+![Når elektromagneten er av, skaper den ikke et magnetfelt, og bryteren for utgangskretsen slås av](../../../../../translated_images/no/relay-off.c34a178a2960fecd.webp)
 
-Når kontrollkretsen er av, slår elektromagneten seg av, slipper spaken og åpner kontaktene, og slår av utgangskretsen. Reléer er digitale aktuatorer – et høyt signal til reléet slår det på, et lavt signal slår det av.
+Når styrekretsen er av, slås elektromagneten av, spaken frigjøres og kontaktene åpnes, slik at utgangskretsen slås av. Reléer er digitale aktuatorer – et høyt signal til reléet slår det på, og et lavt signal slår det av.
 
-Utgangskretsen kan brukes til å drive ekstra maskinvare, som et vanningssystem. IoT-enheten kan slå reléet på, fullføre utgangskretsen som driver vanningssystemet, og plantene får vann. IoT-enheten kan deretter slå reléet av, kutte strømmen til vanningssystemet og slå av vannet.
+Utgangskretsen kan brukes til å drive ekstra maskinvare, for eksempel et vanningssystem. IoT-enheten kan slå på reléet og dermed fullføre utgangskretsen som driver vanningssystemet, slik at plantene blir vannet. IoT-enheten kan deretter slå av reléet, bryte strømmen til vanningssystemet og stenge av vannet.
 
-![Et relé som slår på, slår på en pumpe som sender vann til en plante](../../../../../images/strawberry-pump.gif)
+![Et relé slår seg på, og slår dermed på en pumpe som sender vann til en plante](../../../../../images/strawberry-pump.gif)
 
-I videoen ovenfor blir et relé slått på. En LED på reléet lyser opp for å indikere at det er på (noen relékort har LED-lys for å indikere om reléet er på eller av), og strøm sendes til pumpen, som slår seg på og pumper vann til en plante.
+I videoen ovenfor slås et relé på. En LED på reléet lyser for å vise at det er på (noen relékort har LED-er som viser om reléet er på eller av), og strøm sendes til pumpen, slik at den starter og pumper vann til en plante.
 
-> 💁 Reléer kan også brukes til å bytte mellom to utgangskretser i stedet for å slå én av og på. Når spaken beveger seg, flytter den en bryter fra å fullføre én utgangskrets til å fullføre en annen utgangskrets, vanligvis med en felles strømtilkobling eller felles jordtilkobling.
+> 💁 Reléer kan også brukes til å bytte mellom to utgangskretser i stedet for å slå én av og på. Når spaken beveger seg, flytter den en bryter fra å fullføre én utgangskrets til å fullføre en annen utgangskrets. Disse deler vanligvis en felles strømtilkobling eller jordtilkobling.
 
-✅ Gjør litt research: Det finnes flere typer reléer, med forskjeller som om kontrollkretsen slår reléet på eller av når strøm tilføres, eller flere utgangskretser. Finn ut mer om disse forskjellige typene.
+✅ Gjør litt research: Det finnes flere typer reléer, med forskjeller som om styrekretsen slår reléet på eller av når strøm tilføres, og om reléet har flere utgangskretser. Finn ut mer om disse ulike typene.
 
-Når spaken beveger seg, kan du vanligvis høre den lage kontakt med elektromagneten med et tydelig klikk.
+Når spaken beveger seg, kan du vanligvis høre at den kommer i kontakt med elektromagneten med et tydelig klikk.
 
-> 💁 Et relé kan kobles slik at det å lage forbindelsen faktisk bryter strømmen til reléet, slår reléet av, som deretter sender strøm til reléet og slår det på igjen, og så videre. Dette betyr at reléet vil klikke utrolig raskt og lage en summende lyd. Dette er hvordan noen av de første summerne brukt i elektriske dørklokker fungerte.
+> 💁 Et relé kan kobles slik at tilkoblingen faktisk bryter strømmen til reléet og slår det av. Da sendes det strøm til reléet igjen, slik at det slås på, og så videre. Dette betyr at reléet klikker svært raskt og lager en summelyd. Slik fungerte noen av de første summerne som ble brukt i elektriske dørklokker.
 
-### Reléstrøm
+### Strøm til reléer
 
-Elektromagneten trenger ikke mye strøm for å aktivere og trekke spaken, den kan kontrolleres med 3,3V eller 5V utgang fra et IoT-utviklingskort. Utgangskretsen kan bære mye mer strøm, avhengig av reléet, inkludert strømnettspenning eller enda høyere strømnivåer for industriell bruk. På denne måten kan et IoT-utviklingskort kontrollere et vanningssystem, fra en liten pumpe for en enkelt plante, til et massivt industrielt system for en hel kommersiell gård.
+Elektromagneten trenger ikke mye strøm for å aktiveres og trekke i spaken. Den kan styres med utgangen på 3.3V eller 5V fra et IoT-utviklersett. Utgangskretsen kan håndtere mye mer strøm, avhengig av reléet, inkludert nettspenning eller enda høyere effektnivåer for industriell bruk. På denne måten kan et IoT-utviklersett styre et vanningssystem – fra en liten pumpe for én enkelt plante til et enormt industrielt system for en hel kommersiell gård.
 
-![Et Grove-relé med kontrollkrets, utgangskrets og relé merket](../../../../../translated_images/no/grove-relay-labelled.293e068f5c3c2a19.webp)
+![Et Grove-relé med styrekretsen, utgangskretsen og reléet merket](../../../../../translated_images/no/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Bildet ovenfor viser et Grove-relé. Kontrollkretsen kobles til en IoT-enhet og slår reléet av eller på med 3,3V eller 5V. Utgangskretsen har to terminaler, hvorav en kan være strøm eller jord. Utgangskretsen kan håndtere opptil 250V ved 10A, nok for en rekke enheter som drives av strømnettet. Du kan få reléer som kan håndtere enda høyere strømnivåer.
+Bildet ovenfor viser et Grove-relé. Styrekretsen kobles til en IoT-enhet og slår reléet på eller av ved hjelp av 3.3V eller 5V. Utgangskretsen har to terminaler, og hver av dem kan være strøm eller jord. Utgangskretsen kan håndtere opptil 250V ved 10A, nok for en rekke enheter som drives av strømnettet. Du kan få reléer som håndterer enda høyere effektnivåer.
 
-![En pumpe koblet via et relé](../../../../../translated_images/no/pump-wired-to-relay.66c5cfc0d8918990.webp)
+![En pumpe koblet gjennom et relé](../../../../../translated_images/no/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-I bildet ovenfor leveres strøm til en pumpe via et relé. Det er en rød ledning som kobler +5V-terminalen på en USB-strømkilde til én terminal på utgangskretsen til reléet, og en annen rød ledning som kobler den andre terminalen på utgangskretsen til pumpen. En svart ledning kobler pumpen til jord på USB-strømkilden. Når reléet slår seg på, fullfører det kretsen, sender 5V til pumpen og slår pumpen på.
+På bildet ovenfor tilføres strøm til en pumpe via et relé. En rød ledning kobler +5V-terminalen på en USB-strømforsyning til én terminal på reléets utgangskrets, og en annen rød ledning kobler den andre terminalen på utgangskretsen til pumpen. En svart ledning kobler pumpen til jord på USB-strømforsyningen. Når reléet slås på, fullføres kretsen, og 5V sendes til pumpen, slik at den starter.
 
-## Kontrollere et relé
+## Styring av et relé
 
-Du kan kontrollere et relé fra IoT-utviklingskortet ditt.
+Du kan styre et relé fra IoT-utviklersettet ditt.
 
-### Oppgave - kontrollere et relé
+### Oppgave – styr et relé
 
-Følg den relevante veiledningen for å kontrollere et relé med IoT-enheten din:
+Følg den relevante veiledningen for å styre et relé med IoT-enheten din:
 
-* [Arduino - Wio Terminal](wio-terminal-relay.md)
-* [Enkeltkortdatamaskin - Raspberry Pi](pi-relay.md)
-* [Enkeltkortdatamaskin - Virtuell enhet](virtual-device-relay.md)
+* [Arduino – Wio Terminal](wio-terminal-relay.md)
+* [Enkortsdatamaskin – Raspberry Pi](pi-relay.md)
+* [Enkortsdatamaskin – virtuell enhet](virtual-device-relay.md)
 
-## Kontrollere planten din via MQTT
+## Styr planten din via MQTT
 
-Så langt har reléet ditt blitt kontrollert direkte av IoT-enheten basert på én enkelt jordfuktighetsmåling. I et kommersielt vanningssystem vil kontrolllogikken være sentralisert, slik at den kan ta beslutninger om vanning basert på data fra flere sensorer, og tillate at eventuelle konfigurasjoner endres på ett sted. For å simulere dette kan du kontrollere reléet via MQTT.
+Så langt styres reléet direkte av IoT-enheten, basert på én enkelt måling av jordfuktighet. I et kommersielt vanningssystem vil styringslogikken være sentralisert. Det gjør det mulig å ta beslutninger om vanning ved hjelp av data fra flere sensorer og å endre all konfigurasjon på ett sted. Du kan simulere dette ved å styre reléet via MQTT.
 
-### Oppgave - kontrollere reléet via MQTT
+### Oppgave – styr reléet via MQTT
 
-1. Legg til de relevante MQTT-bibliotekene/pip-pakkene og kode til `soil-moisture-sensor`-prosjektet ditt for å koble til MQTT. Navngi klient-ID-en som `soilmoisturesensor_client` med ID-en din som prefiks.
+1. Legg til de relevante MQTT-bibliotekene/pip-pakkene og koden i `soil-moisture-sensor` prosjektet for å koble til MQTT. Gi klient-ID-en navnet `soilmoisturesensor_client` med ID-en din som prefiks.
 
-    > ⚠️ Du kan referere til [instruksjonene for å koble til MQTT i prosjekt 1, leksjon 4 hvis nødvendig](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
+    > ⚠️ Du kan se på [instruksjonene for tilkobling til MQTT i prosjekt 1, leksjon 4, hvis du trenger det](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Legg til den relevante enhetskoden for å sende telemetri med jordfuktighetsinnstillingene. For telemetrimeldingen, navngi egenskapen `soil_moisture`.
+1. Legg til den relevante enhetskoden for å sende telemetri med innstillingene for jordfuktighet. Gi egenskapen i telemetrimeldingen navnet `soil_moisture`.
 
-    > ⚠️ Du kan referere til [instruksjonene for å sende telemetri til MQTT i prosjekt 1, leksjon 4 hvis nødvendig](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
+    > ⚠️ Du kan se på [instruksjonene for å sende telemetri til MQTT i prosjekt 1, leksjon 4, hvis du trenger det](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Lag lokal serverkode for å abonnere på telemetri og sende en kommando for å kontrollere reléet i en mappe kalt `soil-moisture-sensor-server`. Navngi egenskapen i kommandomeldingen `relay_on`, og sett klient-ID-en som `soilmoisturesensor_server` med ID-en din som prefiks. Hold samme struktur som serverkoden du skrev for prosjekt 1, leksjon 4, da du vil legge til denne koden senere i denne leksjonen.
+1. Opprett lokal serverkode for å abonnere på telemetri og sende en kommando som styrer reléet, i en mappe som heter `soil-moisture-sensor-server`. Gi egenskapen i kommandomeldingen navnet `relay_on`, og angi klient-ID-en som `soilmoisturesensor_server` med ID-en din som prefiks. Bruk samme struktur som i serverkoden du skrev for prosjekt 1, leksjon 4, siden du skal bygge videre på denne koden senere i leksjonen.
 
-    > ⚠️ Du kan referere til [instruksjonene for å sende telemetri til MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) og [sende kommandoer via MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) i prosjekt 1, leksjon 4 hvis nødvendig.
+    > ⚠️ Du kan se på [instruksjonene for å sende telemetri til MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) og [sende kommandoer via MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) i prosjekt 1, leksjon 4, hvis du trenger det.
 
-1. Legg til den relevante enhetskoden for å kontrollere reléet fra mottatte kommandoer, ved å bruke `relay_on`-egenskapen fra meldingen. Send true for `relay_on` hvis `soil_moisture` er større enn 450, ellers send false, samme som logikken du la til for IoT-enheten tidligere.
+1. Legg til den relevante enhetskoden for å styre reléet basert på mottatte kommandoer, ved hjelp av `relay_on` egenskapen fra meldingen. Send true for `relay_on` hvis `soil_moisture` er større enn 450. Send ellers false, på samme måte som i logikken du tidligere la til for IoT-enheten.
 
-    > ⚠️ Du kan referere til [instruksjonene for å håndtere kommandoer fra MQTT i prosjekt 1, leksjon 4 hvis nødvendig](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
+    > ⚠️ Du kan se på [instruksjonene for å svare på kommandoer fra MQTT i prosjekt 1, leksjon 4, hvis du trenger det](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Du finner denne koden i [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt)-mappen.
+> 💁 Du finner denne koden i mappen [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) .
 
-Sørg for at koden kjører på enheten din og lokal server, og test den ved å endre jordfuktighetsnivåer, enten ved å endre verdiene sendt av den virtuelle sensoren, eller ved å endre fuktighetsnivået i jorden ved å tilsette vann eller fjerne sensoren fra jorden.
+Kontroller at koden kjører på enheten og den lokale serveren, og test den ved å endre jordfuktighetsnivåene. Du kan enten endre verdiene som sendes av den virtuelle sensoren, eller endre jordfuktigheten ved å tilføre vann eller ta sensoren opp av jorden.
 
-## Sensor- og aktuator-timing
+## Timing for sensorer og aktuatorer
 
-Tilbake i leksjon 3 bygde du en nattlampe – en LED som slår seg på så snart et lavt lysnivå ble oppdaget av en lyssensor. Lyssensoren oppdaget en endring i lysnivåer umiddelbart, og enheten kunne reagere raskt, kun begrenset av lengden på forsinkelsen i `loop`-funksjonen eller `while True:`-løkken. Som IoT-utvikler kan du ikke alltid stole på en så rask tilbakemeldingssløyfe.
+I leksjon 3 bygde du en nattlampe – en LED som slås på så snart en lyssensor registrerer lite lys. Lyssensoren registrerte endringer i lysnivået umiddelbart, og enheten kunne reagere raskt. Det eneste som begrenset reaksjonstiden, var lengden på forsinkelsen i `loop` funksjonen eller `while True:` løkken. Som IoT-utvikler kan du ikke alltid regne med en så rask tilbakemeldingssløyfe.
 
 ### Timing for jordfuktighet
 
-Hvis du gjorde forrige leksjon om jordfuktighet med en fysisk sensor, ville du ha lagt merke til at det tok noen sekunder før jordfuktighetsmålingen sank etter at du vannet planten din. Dette er ikke fordi sensoren er treg, men fordi det tar tid for vannet å trekke gjennom jorden.
-💁 Hvis du vannet for nær sensoren, kan du ha sett at målingen falt raskt og deretter steg igjen – dette skyldes at vannet nær sensoren sprer seg gjennom resten av jorden, noe som reduserer jordfuktigheten ved sensoren.
-![En måling av jordfuktighet på 658 endrer seg ikke under vanning, den faller først til 320 etter vanning når vannet har trukket gjennom jorden](../../../../../translated_images/no/soil-moisture-travel.a0e31af222cf1438.webp)
+Hvis du gjennomførte forrige leksjon om jordfuktighet med en fysisk sensor, la du kanskje merke til at det tok noen sekunder før målingen av jordfuktigheten sank etter at du hadde vannet planten. Det skyldes ikke at sensoren er treg, men at det tar tid før vannet trekker gjennom jorden.
 
-I diagrammet ovenfor viser en måling av jordfuktighet 658. Planten blir vannet, men denne målingen endrer seg ikke umiddelbart, siden vannet ennå ikke har nådd sensoren. Vanningen kan til og med være ferdig før vannet når sensoren og verdien faller for å reflektere det nye fuktighetsnivået.
+> 💁 Hvis du vannet for nær sensoren, kan det hende du så at målingen sank raskt og deretter steg igjen. Dette skyldes at vannet nær sensoren sprer seg gjennom resten av jorden og reduserer jordfuktigheten ved sensoren.
 
-Hvis du skulle skrive kode for å kontrollere et vanningssystem via et relé basert på jordfuktighetsnivåer, må du ta denne forsinkelsen i betraktning og bygge smartere timing inn i IoT-enheten din.
+![En måling av jordfuktighet på 658 endres ikke under vanning. Først etter at vannet har trukket gjennom jorden, synker den til 320](../../../../../translated_images/no/soil-moisture-travel.a0e31af222cf1438.webp)
 
-✅ Ta et øyeblikk til å tenke på hvordan du kan gjøre dette.
+Diagrammet ovenfor viser en måling av jordfuktighet på 658. Planten blir vannet, men målingen endres ikke umiddelbart, fordi vannet ennå ikke har nådd sensoren. Vanningen kan til og med være ferdig før vannet når sensoren og verdien synker for å gjenspeile det nye fuktighetsnivået.
 
-### Kontrollere sensor- og aktuator-timing
+Hvis du skulle skrive kode for å styre et vanningssystem med et relé basert på jordfuktighetsnivåer, måtte du ta hensyn til denne forsinkelsen og bygge inn smartere timing i IoT-enheten din.
 
-Tenk deg at du har fått i oppgave å bygge et vanningssystem for en gård. Basert på jordtypen har det ideelle jordfuktighetsnivået for plantene blitt funnet å tilsvare en analog spenning på 400-450.
+✅ Ta deg tid til å tenke over hvordan du kan gjøre dette.
 
-Du kunne programmert enheten på samme måte som nattlampen – så lenge sensoren leser over 450, slå på et relé for å aktivere en pumpe. Problemet er at det tar tid for vannet å komme fra pumpen, gjennom jorden og til sensoren. Sensoren vil stoppe vannet når den registrerer et nivå på 450, men vannnivået vil fortsette å synke ettersom det pumpede vannet fortsetter å trekke gjennom jorden. Resultatet er bortkastet vann og risiko for rotskader.
+### Styring av timing for sensorer og aktuatorer
 
-✅ Husk – for mye vann kan være like skadelig for planter som for lite, og det sløser med en verdifull ressurs.
+Tenk deg at du har fått i oppgave å bygge et vanningssystem for en gård. Basert på jordtypen har man funnet ut at det ideelle jordfuktighetsnivået for plantene som dyrkes, tilsvarer en analog spenningsmåling på 400–450.
 
-Den bedre løsningen er å forstå at det er en forsinkelse mellom at aktuatoren slår seg på og egenskapen som sensoren leser endrer seg. Dette betyr at ikke bare bør sensoren vente en stund før den måler verdien igjen, men aktuatoren må også slå seg av en stund før neste sensormåling tas.
+Du kan programmere enheten på samme måte som nattlampen: Når sensoren hele tiden måler over 450, slår du på et relé for å starte en pumpe. Problemet er at det tar tid før vannet kommer fra pumpen, gjennom jorden og frem til sensoren. Sensoren stanser vanningen når den registrerer et nivå på 450, men nivået vil fortsette å synke mens vannet fra pumpen trekker gjennom jorden. Resultatet er bortkastet vann og risiko for skader på røttene.
 
-Hvor lenge bør reléet være på hver gang? Det er bedre å være forsiktig og bare slå reléet på i kort tid, deretter vente til vannet har trukket gjennom, og så sjekke fuktighetsnivåene på nytt. Tross alt kan du alltid slå det på igjen for å tilføre mer vann, men du kan ikke fjerne vann fra jorden.
+✅ Husk – for mye vann kan være like skadelig for planter som for lite vann, og det sløser med en verdifull ressurs.
 
-> 💁 Denne typen timingkontroll er veldig spesifikk for IoT-enheten du bygger, egenskapen du måler og sensorene og aktuatorene som brukes.
+Den beste løsningen er å forstå at det går en viss tid fra aktuatoren slås på til egenskapen sensoren måler, endrer seg. Det betyr at sensoren ikke bare bør vente en stund før den måler verdien på nytt, men også at aktuatoren må være slått av en stund før neste sensormåling utføres.
 
-![En jordbærplante koblet til vann via en pumpe, med pumpen koblet til et relé. Reléet og en jordfuktighetssensor i planten er begge koblet til en Raspberry Pi](../../../../../translated_images/no/strawberry-with-pump.b410fc72ac6aabad.webp)
+Hvor lenge bør reléet være på hver gang? Det er best å være på den sikre siden og bare slå på reléet en kort stund. Vent deretter på at vannet trekker gjennom jorden, og kontroller så fuktighetsnivået på nytt. Du kan tross alt alltid slå det på igjen for å tilføre mer vann, men du kan ikke fjerne vann fra jorden.
 
-For eksempel har jeg en jordbærplante med en jordfuktighetssensor og en pumpe kontrollert av et relé. Jeg har observert at når jeg tilfører vann, tar det omtrent 20 sekunder før målingen av jordfuktighet stabiliserer seg. Dette betyr at jeg må slå av reléet og vente 20 sekunder før jeg sjekker fuktighetsnivåene. Jeg foretrekker å ha for lite vann enn for mye – jeg kan alltid slå på pumpen igjen, men jeg kan ikke fjerne vann fra planten.
+> 💁 Denne typen tidsstyring er svært spesifikk for IoT-enheten du bygger, egenskapen du måler, og sensorene og aktuatorene du bruker.
 
-![Steg 1, ta måling. Steg 2, tilføre vann. Steg 3, vent til vannet har trukket gjennom jorden. Steg 4, ta ny måling](../../../../../translated_images/no/soil-moisture-delay.865f3fae206db01d.webp)
+![En jordbærplante som er koblet til vann via en pumpe, der pumpen er koblet til et relé. Både reléet og en jordfuktighetssensor i planten er koblet til en Raspberry Pi](../../../../../translated_images/no/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-Dette betyr at den beste prosessen vil være en vanningssyklus som ser slik ut:
+Jeg har for eksempel en jordbærplante med en jordfuktighetssensor og en pumpe som styres av et relé. Jeg har observert at det tar omtrent 20 sekunder før jordfuktighetsmålingen stabiliserer seg etter at jeg tilfører vann. Det betyr at jeg må slå av reléet og vente i 20 sekunder før jeg kontrollerer fuktighetsnivået. Jeg vil heller ha for lite vann enn for mye – jeg kan alltid slå på pumpen igjen, men jeg kan ikke ta vann ut av planten.
+
+![Trinn 1: Ta en måling. Trinn 2: Tilfør vann. Trinn 3: Vent på at vannet trekker gjennom jorden. Trinn 4: Ta en ny måling](../../../../../translated_images/no/soil-moisture-delay.865f3fae206db01d.webp)
+
+Det betyr at den beste prosessen ville være en vanningssyklus som ser omtrent slik ut:
 
 * Slå på pumpen i 5 sekunder
-* Vent 20 sekunder
-* Sjekk jordfuktigheten
-* Hvis nivået fortsatt er over det jeg trenger, gjenta trinnene ovenfor
+* Vent i 20 sekunder
+* Kontroller jordfuktigheten
+* Hvis nivået fortsatt er høyere enn ønsket, gjentar du trinnene ovenfor
 
-5 sekunder kan være for lenge for pumpen, spesielt hvis fuktighetsnivåene bare er litt over det nødvendige nivået. Den beste måten å vite hvilken timing som skal brukes, er å prøve det, og deretter justere når du har sensordata, med en konstant tilbakemeldingssløyfe. Dette kan til og med føre til mer granulær timing, som å slå på pumpen i 1 sekund for hver 100 over det nødvendige jordfuktighetsnivået, i stedet for faste 5 sekunder.
+5 sekunder kan være for lenge for pumpen, særlig hvis fuktighetsnivået bare er litt høyere enn ønsket. Den beste måten å finne ut hvilken tidsinnstilling du bør bruke, er å prøve den og deretter justere den når du har sensordata, med en kontinuerlig tilbakemeldingssløyfe. Dette kan til og med føre til mer detaljert tidsstyring, for eksempel å slå på pumpen i 1 s for hver 100 over ønsket jordfuktighet, i stedet for å bruke en fast tidsperiode på 5 sekunder.
 
-✅ Gjør litt research: Finnes det andre timinghensyn? Kan planten vannes når som helst når jordfuktigheten er for lav, eller er det spesifikke tider på dagen som er gode og dårlige for vanning av planter?
+✅ Gjør litt research: Finnes det andre hensyn knyttet til tidsstyring? Kan planten vannes når som helst jordfuktigheten er for lav, eller finnes det bestemte tidspunkter på dagen som egner seg bedre eller dårligere for vanning?
 
-> 💁 Værprognoser kan også tas i betraktning når man kontrollerer automatiske vanningssystemer for utendørs dyrking. Hvis det er ventet regn, kan vanningen settes på pause til etter regnet er ferdig. På det tidspunktet kan jorden være fuktig nok til at den ikke trenger vanning, noe som er mye mer effektivt enn å sløse vann ved å vanne rett før regnet.
+> 💁 Værvarsler kan også tas med i betraktningen når automatiserte vanningssystemer for utendørs dyrking styres. Hvis det er meldt regn, kan vanningen utsettes til etter at regnet har gitt seg. Da kan jorden være fuktig nok til at den ikke trenger vanning. Dette er mye mer effektivt enn å sløse med vann ved å vanne rett før det regner.
 
-## Legg til timing i serveren for plantekontroll
+## Legg til tidsstyring på serveren som styrer planten
 
-Serverkoden kan modifiseres for å legge til kontroll rundt timingen av vanningssyklusen og venting på at jordfuktighetsnivåene skal endre seg. Serverlogikken for å kontrollere relétiming er:
+Serverkoden kan endres slik at tidsstyring legges til i vanningssyklusen, og slik at det ventes på at jordfuktighetsnivået endrer seg. Serverlogikken for styring av relétidspunkt er:
 
 1. Telemetrimelding mottatt
-1. Sjekk jordfuktighetsnivået
-1. Hvis det er ok, gjør ingenting. Hvis målingen er for høy (som betyr at jordfuktigheten er for lav), så:
+1. Kontroller jordfuktighetsnivået
+1. Hvis det er greit, gjør ingenting. Hvis målingen er for høy (det vil si at jordfuktigheten er for lav) gjør du følgende:
     1. Send en kommando for å slå på reléet
     1. Vent i 5 sekunder
     1. Send en kommando for å slå av reléet
-    1. Vent i 20 sekunder for at jordfuktighetsnivåene skal stabilisere seg
+    1. Vent i 20 sekunder på at jordfuktighetsnivået stabiliserer seg
 
-Vanningssyklusen, prosessen fra mottak av telemetrimelding til å være klar til å prosessere jordfuktighetsnivåer igjen, tar omtrent 25 sekunder. Vi sender jordfuktighetsnivåer hvert 10. sekund, så det er en overlapping der en melding mottas mens serveren venter på at jordfuktighetsnivåene skal stabilisere seg, noe som kan starte en ny vanningssyklus.
+Vanningssyklusen, det vil si tiden fra telemetrimeldingen mottas til systemet er klart til å behandle jordfuktighetsnivåer igjen, tar omtrent 25 sekunder. Vi sender jordfuktighetsnivåer hvert 10. sekund, så det oppstår en overlapping der en melding mottas mens serveren venter på at jordfuktighetsnivået skal stabilisere seg. Dette kan starte enda en vanningssyklus.
 
-Det finnes to alternativer for å håndtere dette:
+Det finnes to måter å løse dette på:
 
-* Endre IoT-enhetskoden til å bare sende telemetri hvert minutt, slik at vanningssyklusen fullføres før neste melding sendes
-* Avslutte abonnementet på telemetri under vanningssyklusen
+* Endre IoT-enhetskoden slik at den bare sender telemetri hvert minutt. Da er vanningssyklusen ferdig før neste melding sendes.
+* Avslutt abonnementet på telemetrien under vanningssyklusen
 
-Det første alternativet er ikke alltid en god løsning for store gårder. Bonden kan ønske å fange jordfuktighetsnivåene mens jorden vannes for senere analyse, for eksempel for å være klar over vannstrømmen i forskjellige områder på gården for å veilede mer målrettet vanning. Det andre alternativet er bedre – koden ignorerer bare telemetri når den ikke kan bruke den, men telemetrien er fortsatt tilgjengelig for andre tjenester som kan abonnere på den.
+Det første alternativet er ikke alltid en god løsning for store gårder. Bonden vil kanskje registrere jordfuktighetsnivåene mens jorden vannes, slik at de kan analyseres senere. Det kan for eksempel være nyttig å følge med på vannstrømmen i ulike deler av gården for å kunne målrette vanningen bedre. Det andre alternativet er bedre – koden ignorerer bare telemetri når den ikke kan bruke den, mens telemetrien fortsatt er tilgjengelig for andre tjenester som abonnerer på den.
 
-> 💁 IoT-data sendes ikke fra bare én enhet til bare én tjeneste, i stedet kan mange enheter sende data til en broker, og mange tjenester kan lytte til dataene fra broker. For eksempel kan én tjeneste lytte til jordfuktighetsdata og lagre det i en database for analyse senere. En annen tjeneste kan også lytte til den samme telemetrien for å kontrollere et vanningssystem.
+> 💁 IoT-data sendes ikke bare fra én enhet til én tjeneste. I stedet kan mange enheter sende data til en megler, og mange tjenester kan lytte til dataene fra megleren. Én tjeneste kan for eksempel lytte til jordfuktighetsdata og lagre dem i en database for senere analyse. En annen tjeneste kan også lytte til den samme telemetrien for å styre et vanningssystem.
 
-### Oppgave - legg til timing i serveren for plantekontroll
+### Oppgave – legg til tidsstyring på serveren som styrer planten
 
-Oppdater serverkoden din for å kjøre reléet i 5 sekunder, deretter vente i 20 sekunder.
+Oppdater serverkoden slik at reléet kjører i 5 sekunder, og vent deretter i 20 sekunder.
 
-1. Åpne `soil-moisture-sensor-server`-mappen i VS Code hvis den ikke allerede er åpen. Sørg for at det virtuelle miljøet er aktivert.
+1. Åpne `soil-moisture-sensor-server` mappen i VS Code hvis den ikke allerede er åpen. Kontroller at det virtuelle miljøet er aktivert.
 
-1. Åpne `app.py`-filen
+1. Åpne `app.py` filen
 
-1. Legg til følgende kode i `app.py`-filen under de eksisterende importene:
+1. Legg til følgende kode i `app.py` filen, under de eksisterende importene:
 
     ```python
     import threading
     ```
 
-    Denne uttalelsen importerer `threading` fra Python-bibliotekene. Threading lar Python utføre annen kode mens den venter.
+    Denne setningen importerer `threading` fra Python-biblioteker. threading gjør det mulig for Python å kjøre annen kode mens programmet venter.
 
-1. Legg til følgende kode før `handle_telemetry`-funksjonen som håndterer telemetrimeldinger mottatt av serverkoden:
+1. Legg til følgende kode før `handle_telemetry` funksjonen som håndterer telemetrimeldinger serverkoden mottar:
 
     ```python
     water_time = 5
     wait_time = 20
     ```
 
-    Dette definerer hvor lenge reléet skal være på (`water_time`), og hvor lenge det skal vente etterpå for å sjekke jordfuktigheten (`wait_time`).
+    Dette angir hvor lenge reléet skal være på (`water_time`)og hvor lenge det skal ventes etterpå før jordfuktigheten kontrolleres (`wait_time`).
 
-1. Under denne koden, legg til følgende:
+1. Legg til følgende under denne koden:
 
     ```python
     def send_relay_command(client, state):
@@ -224,9 +226,9 @@ Oppdater serverkoden din for å kjøre reléet i 5 sekunder, deretter vente i 20
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Denne koden definerer en funksjon kalt `send_relay_command` som sender en kommando over MQTT for å kontrollere reléet. Telemetrien opprettes som et ordbokobjekt, og konverteres deretter til en JSON-streng. Verdien som sendes inn i `state` bestemmer om reléet skal være på eller av.
+    Denne koden definerer en funksjon kalt `send_relay_command` som sender en kommando via MQTT for å styre reléet. Telemetrien opprettes som en ordbok og konverteres deretter til en JSON-streng. Verdien som sendes til `state` avgjør om reléet skal være på eller av.
 
-1. Etter `send_relay_code`-funksjonen, legg til følgende kode:
+1. Etter `send_relay_code` funksjonen legger du til følgende kode:
 
     ```python
     def control_relay(client):
@@ -243,9 +245,9 @@ Oppdater serverkoden din for å kjøre reléet i 5 sekunder, deretter vente i 20
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    Dette definerer en funksjon for å kontrollere reléet basert på nødvendig timing. Den starter med å avslutte abonnementet på telemetri slik at jordfuktighetsmeldinger ikke behandles mens vanningen pågår. Deretter sender den en kommando for å slå på reléet. Den venter deretter i `water_time` før den sender en kommando for å slå av reléet. Til slutt venter den i `wait_time` sekunder for at jordfuktighetsnivåene skal stabilisere seg. Den abonnerer deretter på telemetri igjen.
+    Dette definerer en funksjon for å styre reléet ut fra den nødvendige tidsstyringen. Først avslutter den abonnementet på telemetrien, slik at jordfuktighetsmeldinger ikke behandles mens vanningen pågår. Deretter sender den en kommando for å slå på reléet. Så venter den i `water_time` før den sender en kommando for å slå av reléet. Til slutt venter den på at jordfuktighetsnivået skal stabilisere seg i `wait_time` sekunder. Deretter abonnerer den på telemetrien igjen.
 
-1. Endre `handle_telemetry`-funksjonen til følgende:
+1. Endre `handle_telemetry` funksjonen til følgende:
 
     ```python
     def handle_telemetry(client, userdata, message):
@@ -256,9 +258,9 @@ Oppdater serverkoden din for å kjøre reléet i 5 sekunder, deretter vente i 20
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    Denne koden sjekker jordfuktighetsnivået. Hvis det er større enn 450, trenger jorden vanning, så den kaller `control_relay`-funksjonen. Denne funksjonen kjøres på en separat tråd, som kjører i bakgrunnen.
+    Denne koden kontrollerer jordfuktighetsnivået. Hvis det er høyere enn 450, trenger jorden vanning, så koden kaller `control_relay` funksjonen. Denne funksjonen kjøres i en separat tråd i bakgrunnen.
 
-1. Sørg for at IoT-enheten din kjører, og kjør deretter denne koden. Endre jordfuktighetsnivåene og observer hva som skjer med reléet – det skal slå seg på i 5 sekunder og deretter forbli av i minst 20 sekunder, og bare slå seg på hvis jordfuktighetsnivåene ikke er tilstrekkelige.
+1. Kontroller at IoT-enheten kjører, og kjør deretter denne koden. Endre jordfuktighetsnivåene og se hva som skjer med reléet – det skal slås på i 5 sekunder og deretter forbli av i minst 20 sekunder. Det skal bare slås på hvis jordfuktighetsnivået ikke er tilstrekkelig.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -270,30 +272,30 @@ Oppdater serverkoden din for å kjøre reléet i 5 sekunder, deretter vente i 20
     Message received: {'soil_moisture': 302}
     ```
 
-    En god måte å teste dette i et simulert vanningssystem er å bruke tørr jord, og deretter helle vann manuelt mens reléet er på, og stoppe når reléet slår seg av.
+    En god måte å teste dette på i et simulert vanningssystem er å bruke tørr jord og deretter helle på vann manuelt mens reléet er på. Slutt å helle når reléet slås av.
 
-> 💁 Du finner denne koden i [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing)-mappen.
+> 💁 Du finner denne koden i [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) mappen.
 
-> 💁 Hvis du vil bruke en pumpe for å bygge et ekte vanningssystem, kan du bruke en [6V vannpumpe](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) med en [USB-terminal strømforsyning](https://www.adafruit.com/product/3628). Sørg for at strømmen til eller fra pumpen er koblet via reléet.
+> 💁 Hvis du vil bruke en pumpe til å bygge et ekte vanningssystem, kan du bruke en [6 V vannpumpe](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) med en [USB-strømforsyning med terminal](https://www.adafruit.com/product/3628). Sørg for at strømtilkoblingen til eller fra pumpen går via reléet.
 
 ---
 
 ## 🚀 Utfordring
 
-Kan du tenke på andre IoT- eller elektriske enheter som har et lignende problem der det tar tid før resultatene fra aktuatoren når sensoren? Du har sannsynligvis et par i huset eller på skolen.
+Kan du komme på andre IoT-enheter eller elektriske apparater som har et lignende problem, der det tar litt tid før resultatet av at en aktuator brukes, når sensoren? Du har sannsynligvis et par slike hjemme eller på skolen.
 
 * Hvilke egenskaper måler de?
-* Hvor lang tid tar det før egenskapen endrer seg etter at aktuatoren er brukt?
-* Er det greit at egenskapen endrer seg forbi det nødvendige nivået?
-* Hvordan kan den returneres til det nødvendige nivået hvis det trengs?
+* Hvor lang tid tar det før egenskapen endrer seg etter at en aktuator er brukt?
+* Er det greit at egenskapen endrer seg forbi ønsket verdi?
+* Hvordan kan den bringes tilbake til ønsket verdi hvis det trengs?
 
-## Quiz etter forelesning
+## Quiz etter forelesningen
 
-[Quiz etter forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
+[Quiz etter forelesningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
 
-## Gjennomgang og selvstudie
+## Repetisjon og selvstudium
 
-* Les mer om reléer, inkludert deres historiske bruk i telefonsentraler, på [relé Wikipedia-siden](https://wikipedia.org/wiki/Relay).
+* Les mer om reléer, blant annet om den historiske bruken deres i telefonsentraler, på [Wikipediaside om reléer](https://wikipedia.org/wiki/Relay).
 
 ## Oppgave
 
@@ -301,5 +303,7 @@ Kan du tenke på andre IoT- eller elektriske enheter som har et lignende problem
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

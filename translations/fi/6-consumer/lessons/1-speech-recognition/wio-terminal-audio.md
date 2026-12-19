@@ -1,26 +1,26 @@
-# Tallenna ääntä - Wio Terminal
+# Äänen tallentaminen – Wio Terminal
 
-Tässä oppitunnin osassa kirjoitat koodia äänen tallentamiseen Wio Terminal -laitteellasi. Äänen tallennusta ohjataan yhdellä Wio Terminalin yläosassa olevista painikkeista.
+Tässä oppitunnin osassa kirjoitat koodia äänen tallentamiseen Wio Terminalilla. Äänen tallennusta ohjataan yhdellä Wio Terminalin yläosassa olevista painikkeista.
 
 ## Ohjelmoi laite tallentamaan ääntä
 
-Voit tallentaa ääntä mikrofonista C++-koodilla. Wio Terminalissa on vain 192KB RAM-muistia, mikä ei riitä tallentamaan kuin muutaman sekunnin ääntä. Siinä on kuitenkin 4MB flash-muistia, jota voidaan käyttää tallentamalla ääni flash-muistiin.
+Voit tallentaa ääntä mikrofonista C++-koodilla. Wio Terminalissa on vain 192 kt RAM-muistia, mikä ei riitä kuin muutaman sekunnin äänen tallentamiseen. Siinä on kuitenkin myös 4 Mt flash-muistia, jota voidaan käyttää tähän tarkoitukseen tallentamalla ääni flash-muistiin.
 
-Sisäänrakennettu mikrofoni tallentaa analogisen signaalin, joka muunnetaan digitaaliseksi signaaliksi, jota Wio Terminal voi käyttää. Kun ääntä tallennetaan, tiedot on tallennettava oikeaan aikaan – esimerkiksi 16 kHz:n äänen tallentamiseksi ääni on tallennettava tarkalleen 16 000 kertaa sekunnissa, tasaisin välein jokaisen näytteen välillä. Sen sijaan, että koodisi hoitaisi tämän, voit käyttää suoran muistin pääsyn ohjainta (DMAC). Tämä on piiri, joka voi tallentaa signaalin jostain ja kirjoittaa sen muistiin keskeyttämättä prosessorilla ajettavaa koodiasi.
+Sisäänrakennettu mikrofoni tallentaa analogisen signaalin, joka muunnetaan digitaaliseksi signaaliksi, jota Wio Terminal voi käyttää. Ääntä tallennettaessa data on tallennettava oikeaan aikaan – esimerkiksi 16 kHz:n äänen tallentamiseksi ääni on tallennettava täsmälleen 16 000 kertaa sekunnissa tasaisin väliajoin. Sen sijaan, että käyttäisit tähän omaa koodiasi, voit käyttää suoramuistiyhteyden ohjainta (DMAC). Se on piiri, joka voi tallentaa signaalin jostakin ja kirjoittaa sen muistiin keskeyttämättä prosessorilla suoritettavaa koodiasi.
 
-✅ Lue lisää DMA:sta [Wikipedia-artikkelista suorasta muistin pääsystä](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Lue lisää DMA:sta [suoramuistiyhteyttä käsittelevältä Wikipedian sivulta](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Ääni mikrofonista menee ADC:n kautta DMAC:lle. Tämä kirjoittaa yhteen puskuriin. Kun tämä puskuri on täynnä, se käsitellään ja DMAC kirjoittaa toiseen puskuriin](../../../../../translated_images/fi/dmac-adc-buffers.4509aee49145c90b.webp)
+![Mikrofonista tuleva ääni kulkee ADC:n kautta DMAC:lle. Se kirjoittaa tiedot yhteen puskuriin. Kun puskuri on täynnä, se käsitellään ja DMAC kirjoittaa toiseen puskuriin](../../../../../translated_images/fi/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC voi tallentaa ääntä ADC:ltä kiintein välein, esimerkiksi 16 000 kertaa sekunnissa 16 kHz:n ääntä varten. Se voi kirjoittaa nämä tallennetut tiedot ennalta varattuun muistipuskuriin, ja kun tämä on täynnä, se ilmoittaa koodillesi, että puskuri on valmis käsiteltäväksi. Tämän muistin käyttö voi viivästyttää äänen tallennusta, mutta voit asettaa useita puskureita. DMAC kirjoittaa puskuriin 1, ja kun se on täynnä, se ilmoittaa koodillesi käsitellä puskuri 1, samalla kun DMAC kirjoittaa puskuriin 2. Kun puskuri 2 on täynnä, se ilmoittaa koodillesi ja palaa kirjoittamaan puskuriin 1. Näin kauan kuin käsittelet jokaisen puskurin nopeammin kuin sen täyttymiseen kuluva aika, et menetä mitään tietoja.
+DMAC voi tallentaa ääntä ADC:ltä kiintein väliajoin, esimerkiksi 16 000 kertaa sekunnissa 16 kHz:n ääntä varten. Se voi kirjoittaa tallennetut tiedot ennalta varattuun muistipuskuriin ja antaa sen koodisi käsiteltäväksi, kun puskuri on täynnä. Tämän muistin käyttäminen voi viivästyttää äänen tallennusta, mutta voit määrittää useita puskureita. DMAC kirjoittaa puskuriin 1 ja ilmoittaa koodillesi, kun se on täynnä, jotta koodisi voi käsitellä puskurin 1 sillä aikaa, kun DMAC kirjoittaa puskuriin 2. Kun puskuri 2 on täynnä, se ilmoittaa siitä koodillesi ja alkaa jälleen kirjoittaa puskuriin 1. Kunhan käsittelet kunkin puskurin nopeammin kuin sen täyttymiseen kuluu aikaa, et menetä dataa.
 
-Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash-muistiin on kirjoitettava määritellyillä osoitteilla, jotka määrittävät, mihin kirjoitetaan ja kuinka paljon kirjoitetaan, mikä on samanlaista kuin tavutaulukon päivittäminen muistissa. Flash-muistilla on rakeisuus, mikä tarkoittaa, että tyhjennys- ja kirjoitustoiminnot eivät perustu vain kiinteään kokoon, vaan myös kohdistuvat siihen kokoon. Esimerkiksi, jos rakeisuus on 4096 tavua ja pyydät tyhjennystä osoitteessa 4200, se voi tyhjentää kaikki tiedot osoitteista 4096–8192. Tämä tarkoittaa, että kun kirjoitat äänitiedot flash-muistiin, niiden on oltava oikean kokoisissa paloissa.
+Kun kukin puskuri on tallennettu, sen voi kirjoittaa flash-muistiin. Flash-muistiin kirjoitettaessa on käytettävä määritettyjä osoitteita, jotka kertovat, mihin kirjoitetaan ja kuinka paljon, aivan kuten muistissa olevan tavutaulukon päivittämisessä. Flash-muistissa on lohkokoko, mikä tarkoittaa, että tyhjennys- ja kirjoitustoimintojen on oltava tietyn kokoisia ja kohdistuttava kyseisen koon mukaan. Jos lohkokoko on esimerkiksi 4096 tavua ja pyydät tyhjennystä osoitteessa 4200, se voi tyhjentää kaikki tiedot osoitteista 4096–8192. Siksi ääntä flash-muistiin kirjoitettaessa data on jaettava oikeankokoisiin osiin.
 
-### Tehtävä - konfiguroi flash-muisti
+### Tehtävä – määritä flash-muisti
 
-1. Luo uusi Wio Terminal -projekti PlatformIO:lla. Nimeä tämä projekti `smart-timer`. Lisää koodia `setup`-funktioon sarjaportin konfiguroimiseksi.
+1. Luo kokonaan uusi Wio Terminal -projekti PlatformIOlla. Nimeä projekti `smart-timer`. Lisää koodia tiedoston `setup` funktioon sarjaportin määrittämiseksi.
 
-1. Lisää seuraavat kirjastoriippuvuudet `platformio.ini`-tiedostoon, jotta saat pääsyn flash-muistiin:
+1. Lisää seuraavat kirjastoriippuvuudet tiedostoon `platformio.ini` flash-muistin käyttöä varten:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Avaa `main.cpp`-tiedosto ja lisää seuraava `include`-direktiivi flash-muistikirjastolle tiedoston alkuun:
+1. Avaa tiedosto `main.cpp` ja lisää sen alkuun seuraava include-direktiivi flash-muistikirjastoa varten:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD tarkoittaa Serial Flash Universal Driveria, ja se on kirjasto, joka on suunniteltu toimimaan kaikkien flash-muistisirujen kanssa.
+    > 🎓 SFUD on lyhenne sanoista Serial Flash Universal Driver. Se on kirjasto, joka on suunniteltu toimimaan kaikkien flash-muistipiirien kanssa
 
-1. Lisää `setup`-funktioon seuraava koodi flash-muistikirjaston alustamiseksi:
+1. Lisää tiedoston `setup` funktioon seuraava koodi flash-tallennuskirjaston alustamiseksi:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,9 +46,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Tämä silmukoi, kunnes SFUD-kirjasto on alustettu, ja kytkee sitten päälle nopean lukemisen. Sisäänrakennettuun flash-muistiin pääsee Queued Serial Peripheral Interface (QSPI) -liitännän kautta, joka on eräänlainen SPI-ohjain, joka mahdollistaa jatkuvan pääsyn jonon kautta minimaalisella prosessorin käytöllä. Tämä tekee flash-muistin lukemisesta ja kirjoittamisesta nopeampaa.
+    Tämä suorittaa silmukkaa, kunnes SFUD-kirjasto on alustettu, ja ottaa sitten käyttöön nopeat lukuoperaatiot. Sisäänrakennettua flash-muistia voidaan käyttää Queued Serial Peripheral Interfacen (QSPI)kautta. Se on SPI-ohjain, joka mahdollistaa jatkuvan käytön jonon avulla ja kuormittaa prosessoria vain vähän. Näin flash-muistista lukeminen ja siihen kirjoittaminen on nopeampaa.
 
-1. Luo uusi tiedosto `src`-kansioon nimeltä `flash_writer.h`.
+1. Luo uusi tiedosto kansioon `src` nimellä `flash_writer.h`.
 
 1. Lisää tämän tiedoston alkuun seuraava:
 
@@ -59,9 +59,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     #include <sfud.h>
     ```
 
-    Tämä sisältää tarvittavat otsikkotiedostot, mukaan lukien SFUD-kirjaston otsikkotiedoston flash-muistin kanssa vuorovaikuttamista varten.
+    Tämä sisällyttää tarvittavat otsikkotiedostot, kuten SFUD-kirjaston otsikkotiedoston, jota käytetään flash-muistin kanssa toimimiseen
 
-1. Määritä uusi luokka nimeltä `FlashWriter` tässä otsikkotiedostossa:
+1. Määritä tässä uudessa otsikkotiedostossa luokka nimeltä `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     };
     ```
 
-1. Lisää `private`-osioon seuraava koodi:
+1. Lisää seuraava koodi `private` osioon:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     const sfud_flash *_flash;
     ```
 
-    Tämä määrittää kenttiä puskurille, jota käytetään tietojen tallentamiseen ennen niiden kirjoittamista flash-muistiin. Siinä on tavutaulukko, `_sfudBuffer`, johon tiedot kirjoitetaan, ja kun tämä on täynnä, tiedot kirjoitetaan flash-muistiin. Kenttä `_sfudBufferPos` tallentaa nykyisen sijainnin, johon kirjoitetaan tässä puskurissa, ja `_sfudBufferWritePos` tallentaa sijainnin flash-muistissa, johon kirjoitetaan. `_flash` on osoitin flash-muistiin, johon kirjoitetaan – joissakin mikrokontrollereissa on useita flash-muistisiruja.
+    Tässä määritellään kenttiä puskuriin, johon tiedot tallennetaan ennen niiden kirjoittamista flash-muistiin. Mukana on tavutaulukko, `_sfudBuffer`, johon tiedot kirjoitetaan. Kun taulukko on täynnä, tiedot kirjoitetaan flash-muistiin. Kenttä `_sfudBufferPos` tallentaa tämän puskurin nykyisen kirjoituskohdan, ja `_sfudBufferWritePos` tallentaa kirjoituskohdan flash-muistissa. `_flash` on osoitin flash-muistiin, johon kirjoitetaan – joissakin mikrokontrollereissa on useita flash-muistipiirejä.
 
-1. Lisää seuraava metodi `public`-osioon tämän luokan alustamiseksi:
+1. Lisää seuraava metodi luokan `public` osioon luokan alustamista varten:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    Tämä konfiguroi Wio Terminalin flash-muistin kirjoittamista varten ja asettaa puskurit flash-muistin rakeisuuden perusteella. Tämä on `init`-metodissa, eikä konstruktorissa, koska tämä on kutsuttava sen jälkeen, kun flash-muisti on alustettu `setup`-funktiossa.
+    Tämä määrittää Wio Terminalin flash-muistin kirjoituskohteen ja asettaa puskurit flash-muistin lohkokoon perusteella. Kyseessä on `init` metodi eikä konstruktori, sillä se on kutsuttava vasta sen jälkeen, kun flash-muisti on määritetty `setup` funktiossa.
 
-1. Lisää seuraava koodi `public`-osioon:
+1. Lisää seuraava koodi luokan `public` osioon:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,13 +133,13 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    Tämä koodi määrittää metodit tavujen kirjoittamiseen flash-muistijärjestelmään. Se toimii kirjoittamalla muistipuskuriin, joka on oikean kokoinen flash-muistille, ja kun tämä on täynnä, se kirjoitetaan flash-muistiin, tyhjentäen kaikki olemassa olevat tiedot kyseisestä sijainnista. Mukana on myös `flushSfudBuffer`, joka kirjoittaa epätäydellisen puskurin, koska tallennettavat tiedot eivät ole tarkkoja rakeisuuden monikertoja, joten tiedon loppuosa on kirjoitettava.
+    Tässä koodissa määritellään metodit, joilla tavuja kirjoitetaan flash-tallennusjärjestelmään. Koodi kirjoittaa ensin sopivankokoiseen flash-muistin kokoiseen muistipuskuriin. Kun puskuri on täynnä, se kirjoitetaan flash-muistiin ja kyseisen kohdan aiemmat tiedot poistetaan. Mukana on myös metodi `flushSfudBuffer` vajaan puskurin kirjoittamista varten, sillä tallennettava data ei ole täsmälleen lohkokoon monikerta. Siksi datan loppuosa on kirjoitettava erikseen.
 
-    > 💁 Tiedon loppuosa kirjoittaa ylimääräisiä ei-toivottuja tietoja, mutta tämä on ok, koska vain tarvittavat tiedot luetaan.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Tehtävä - aseta äänen tallennus
+### Tehtävä – määritä äänen tallennus
 
-1. Luo uusi tiedosto `src`-kansioon nimeltä `config.h`.
+1. Luo uusi tiedosto kansioon `src` nimellä `config.h`.
 
 1. Lisää tämän tiedoston alkuun seuraava:
 
@@ -153,19 +153,19 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     #define ADC_BUF_LEN 1600
     ```
 
-    Tämä koodi määrittää joitakin vakioita äänen tallennusta varten.
+    Tämä koodi määrittää joitakin äänen tallennukseen tarvittavia vakioita.
 
-    | Vakio                 | Arvo   | Kuvaus |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Äänen näytteenottotaajuus. 16 000 on 16 kHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Tallennettavan äänen pituus sekunteina. Tämä on asetettu 4 sekuntiin. Jos haluat tallentaa pidempään, lisää tätä arvoa. |
-    | SAMPLES               | 64000  | Tallennettavien ääninäytteiden kokonaismäärä. Asetettu näytteenottotaajuus * sekuntien määrä |
-    | BUFFER_SIZE           | 128044 | Äänipuskurin koko tallennusta varten. Ääni tallennetaan WAV-tiedostona, jossa on 44 tavun otsikko ja 128 000 tavua äänidataa (jokainen näyte on 2 tavua) |
-    | ADC_BUF_LEN           | 1600   | Puskureiden koko äänen tallentamiseen DMAC:lla |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Jos huomaat, että 4 sekuntia on liian lyhyt ajastimen pyytämiseen, voit kasvattaa `SAMPLE_LENGTH_SECONDS`-arvoa, ja kaikki muut arvot lasketaan uudelleen.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Luo uusi tiedosto `src`-kansioon nimeltä `mic.h`.
+1. Luo uusi tiedosto kansioon `src` nimellä `mic.h`.
 
 1. Lisää tämän tiedoston alkuun seuraava:
 
@@ -178,9 +178,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     #include "flash_writer.h"
     ```
 
-    Tämä sisältää tarvittavat otsikkotiedostot, mukaan lukien `config.h`- ja `FlashWriter`-otsikkotiedostot.
+    Tämä sisällyttää tarvittavat otsikkotiedostot, mukaan lukien `config.h` ja `FlashWriter` otsikkotiedostot.
 
-1. Lisää seuraava määrittääksesi `Mic`-luokan, joka voi tallentaa mikrofonista:
+1. Lisää seuraava koodi määrittämään `Mic` luokka, joka voi tallentaa ääntä mikrofonista:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     Mic mic;
     ```
 
-    Tämä luokka sisältää tällä hetkellä vain muutaman kentän, joilla seurataan, onko tallennus alkanut ja onko tallennus valmis käytettäväksi. Kun DMAC on asetettu, se kirjoittaa jatkuvasti muistipuskureihin, joten `_isRecording`-lippu määrittää, pitäisikö näitä käsitellä vai ohittaa. `_isRecordingReady`-lippu asetetaan, kun tarvittavat 4 sekuntia ääntä on tallennettu. `_writer`-kenttää käytetään tallentamaan äänidata flash-muistiin.
+    Tässä luokassa on tällä hetkellä vain muutama kenttä, joilla seurataan, onko tallennus aloitettu ja onko tallenne valmis käytettäväksi. Kun DMAC on määritetty, se kirjoittaa jatkuvasti muistipuskureihin, joten `_isRecording` lippu määrittää, käsitelläänkö vai ohitetaanko nämä puskurit. Lippu `_isRecordingReady` asetetaan, kun vaaditut 4 sekuntia ääntä on tallennettu. Kenttää `_writer` käytetään äänidatan tallentamiseen flash-muistiin.
 
-    Globaalimuuttuja määritellään sitten `Mic`-luokan instanssille.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Lisää seuraava koodi `Mic`-luokan `private`-osioon:
+1. Lisää seuraava koodi tiedoston `private` osion `Mic` luokkaan:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Tämä koodi määrittää `configureDmaAdc`-metodin, joka konfiguroi DMAC:n, yhdistää sen ADC:hen ja asettaa sen täyttämään kaksi vuorottelevaa puskuriä, `_adc_buf_0` ja `_adc_buf_1`.
+    Tässä koodissa määritellään `configureDmaAdc` metodi, joka määrittää DMAC:n, yhdistää sen ADC:hen ja asettaa sen täyttämään vuorotellen kaksi eri puskuria, `_adc_buf_0` ja `_adc_buf_0`.
 
-    > 💁 Yksi mikrokontrollerikehityksen haitoista on monimutkainen koodi, jota tarvitaan laitteiston kanssa vuorovaikuttamiseen, koska koodisi toimii hyvin matalalla tasolla suoraan laitteiston kanssa. Tämä koodi on monimutkaisempaa kuin mitä kirjoittaisit yksikorttitietokoneelle tai pöytätietokoneelle, koska käyttöjärjestelmä ei auta. Joitakin kirjastoja on saatavilla tämän yksinkertaistamiseksi, mutta monimutkaisuutta on silti paljon.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Tämän alapuolelle lisää seuraava koodi:
+1. Lisää tämän alle seuraava koodi:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    Tämä koodi määrittää WAV-otsikon rakenteena, joka vie 44 tavua muistia. Se kirjoittaa siihen tiedot äänitiedoston taajuudesta, koosta ja kanavien määrästä. Tämä otsikko kirjoitetaan sitten flash-muistiin.
+    Tässä koodissa WAV-otsake määritellään rakenteena, joka vie 44 tavua muistia. Siihen tallennetaan äänitiedoston näytteenottotaajuus, koko ja kanavien määrä. Otsake kirjoitetaan sitten flash-muistiin
 
-1. Tämän koodin alapuolelle lisää seuraava metodi, joka kutsutaan, kun äänipuskurit ovat valmiita käsiteltäväksi:
+1. Lisää tämän koodin alle seuraava koodi metodia varten, jota kutsutaan, kun äänipuskurit ovat valmiita käsiteltäviksi:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    Äänipuskurit ovat 16-bittisten kokonaislukujen taulukoita, jotka sisältävät ADC:ltä saadun äänen. ADC palauttaa 12-bittisiä allekirjoittamattomia arvoja (0–1023), joten nämä on muunnettava 16-bittisiksi allekirjoitetuiksi arvoiksi ja sitten muunnettava 2 tavuksi, jotta ne voidaan tallentaa raakana binääridatana.
+    Äänipuskurit ovat 16-bittisten kokonaislukujen taulukoita, jotka sisältävät ADC:ltä tulevan äänen. ADC palauttaa 12-bittisiä etumerkittömiä arvoja (0-1023), joten ne on muunnettava 16-bittisiksi etumerkillisiksi arvoiksi ja sitten kahdeksi tavuksi raakadatana tallennusta varten.
 
-    Nämä tavut kirjoitetaan flash-muistipuskureihin. Kirjoitus alkaa indeksistä 44 – tämä on WAV-tiedoston otsikkona kirjoitettujen 44 tavun siirtymä. Kun kaikki tarvittavat näytteet äänen pituudelle on tallennettu, jäljellä olevat tiedot kirjoitetaan flash-muistiin.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Lisää `Mic`-luokan `public`-osioon seuraava koodi:
+1. Lisää seuraava koodi luokan `public` osioon `Mic` :
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    Tämä koodi kutsutaan DMAC:n toimesta, kun puskureita on käsiteltävänä. Se tarkistaa, että käsiteltävää dataa on, ja kutsuu `audioCallback`-metodia oikealla puskurilla.
+    DMAC kutsuu tätä koodia pyytääkseen koodiasi käsittelemään puskurit. Koodi tarkistaa, onko käsiteltävää dataa, ja kutsuu metodia `audioCallback` asiaankuuluvan puskurin kanssa.
 
-1. Luokan ulkopuolella, `Mic mic;`-määrittelyn jälkeen, lisää seuraava koodi:
+1. Lisää seuraava koodi luokan ulkopuolelle, `Mic mic;` määrittelyn jälkeen:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    `DMAC_1_Handler` kutsutaan DMAC:n toimesta, kun puskureita on valmiina käsiteltäväksi. Tämä funktio löytyy nimen perusteella, joten sen tarvitsee vain olla olemassa, jotta sitä voidaan kutsua.
+    DMAC kutsuu funktion `DMAC_1_Handler` kun puskurit ovat valmiita käsiteltäviksi. Funktio etsitään nimen perusteella, joten sen on vain oltava olemassa, jotta sitä voidaan kutsua.
 
-1. Lisää seuraavat kaksi metodia `Mic`-luokan `public`-osioon:
+1. Lisää seuraavat kaksi metodia luokan `public` osioon `Mic` :
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    `init`-metodi sisältää koodin `Mic`-luokan alustamiseen. Tämä metodi asettaa oikean jännitteen Mic-pinnille, alustaa flash-muistikirjoittimen, kirjoittaa WAV-tiedoston otsikon ja konfiguroi DMAC:n. `reset`-metodi nollaa flash-muistin ja kirjoittaa otsikon uudelleen sen jälkeen, kun ääni on tallennettu ja käytetty.
+    Metodin `init` koodi alustaa luokan `Mic` . Tämä metodi asettaa mikrofonin nastan oikean jännitteen, määrittää flash-muistin kirjoittajan, kirjoittaa WAV-tiedoston otsakkeen ja määrittää DMAC:n. Metodi `reset` tyhjentää flash-muistin ja kirjoittaa otsakkeen uudelleen, kun ääni on tallennettu ja käytetty.
 
-### Tehtävä - tallenna ääntä
+### Tehtävä – tallenna ääntä
 
-1. Lisää `main.cpp`-tiedostoon `mic.h`-otsikkotiedoston `include`-direktiivi:
+1. Lisää tiedostoon `main.cpp` include-direktiivi tiedoston `mic.h` otsikkotiedostoa varten:
 
     ```cpp
     #include "mic.h"
     ```
 
-1. Lisää `setup`-funktioon C-painikkeen alustaminen. Äänen tallennus alkaa, kun tätä painiketta painetaan, ja jatkuu 4 sekuntia:
+1. Alusta C-painike `setup` funktiossa. Äänen tallennus alkaa, kun tätä painiketta painetaan, ja jatkuu 4 sekuntia:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Tämän alapuolelle alusta mikrofoni ja tulosta konsoliin, että ääni on valmis tallennettavaksi:
+1. Alusta tämän alle mikrofoni ja tulosta sitten konsoliin ilmoitus, että äänen tallennus on valmis aloitettavaksi:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     Serial.println("Ready.");
     ```
 
-1. Lisää `loop`-funktion yläpuolelle funktio tallennetun äänen käsittelemiseksi. Tällä hetkellä tämä ei tee mitään, mutta myöhemmin tässä oppitunnissa se lähettää puheen tekstiksi muunnettavaksi:
+1. Lisää `loop` funktion yläpuolelle funktio tallennetun äänen käsittelyyn. Toistaiseksi se ei tee mitään, mutta myöhemmin tässä oppitunnissa sillä lähetetään puhe muunnettavaksi tekstiksi:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-1. Lisää seuraava `loop`-funktioon:
+1. Lisää seuraava koodi `loop` funktioon:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     }
     ```
 
-    Tämä koodi tarkistaa C-painikkeen, ja jos sitä painetaan eikä tallennus ole alkanut, `Mic`-luokan `_isRecording`-kenttä asetetaan todeksi. Tämä saa `Mic`-luokan `audioCallback`-metodin tallentamaan ääntä, kunnes 4 sekuntia on tallennettu. Kun 4 sekuntia ääntä on tallennettu, `_isRecording`-kenttä asetetaan epätodeksi ja `_isRecordingReady`-kenttä asetetaan todeksi. Tätä tarkistetaan `loop`-funktiossa, ja kun se on tosi, kutsutaan `processAudio`-funktiota ja sitten `mic`-luokka nollataan.
+    Tämä koodi tarkistaa C-painikkeen. Jos painiketta painetaan eikä tallennusta ole aloitettu, luokan `_isRecording` kentäksi `Mic` asetetaan true. Tällöin luokan `audioCallback` metodi `Mic` tallentaa ääntä, kunnes sitä on kertynyt 4 sekuntia. Kun 4 sekuntia ääntä on tallennettu, kentäksi `_isRecording` asetetaan false ja kentäksi `_isRecordingReady` asetetaan true. Tämä tarkistetaan sitten `loop` funktiossa. Kun arvo on true, `processAudio` funktio kutsutaan, minkä jälkeen mikrofoniluokka nollataan.
 
-1. Käännä tämä koodi, lataa se Wio Terminal -laitteeseesi ja testaa se sarjamonitorin kautta. Paina C-painiketta (vasemmalla puolella, lähimpänä virtakytkintä) ja puhu. 4 sekuntia ääntä tallennetaan.
+1. Käännä tämä koodi, lataa se Wio Terminaliin ja testaa sitä sarjamonitorin kautta. Paina C-painiketta (vasemmalla puolella olevaa painiketta, joka on lähimpänä virtakytkintä)ja puhu. Ääntä tallennetaan 4 sekuntia.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Kun jokainen puskuri on tallennettu, se voidaan kirjoittaa flash-muistiin. Flash
     Starting recording...
     Finished recording
     ```
-> 💁 Löydät tämän koodin [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) -kansiosta.
-😀 Äänitysohjelmasi oli menestys!
+
+> 💁 Löydät tämän koodin [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) kansiosta.
+
+😀 Äänitysohjelmasi onnistui!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

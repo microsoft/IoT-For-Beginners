@@ -1,10 +1,10 @@
 # Kuvat
 
-Joissakin kaavioissa käytetään kuvakkeita palvelusta [Noun Project](https://thenounproject.com). Niiden tekijät ja lähdetiedot on lueteltu kohdassa [Kuvien tekijätiedot](../attributions.md). Erillistä `icons` kansiota tässä repositoriossa ei ole; käytä olemassa olevaa [Diagrams.sketch](../../../images/Diagrams.sketch) tiedostoa lähtökohtana yhtenäisen kuvituksen luomiseen ja säilytä vaaditut tekijätiedot, kun käytät kuvaketta uudelleen.
+Joissakin kaavioissa käytetään [Noun Project](https://thenounproject.com)in kuvakkeita. Niiden tekijät ja lähdemerkinnät on lueteltu kohdassa [Kuvien lähdemerkinnät](../attributions.md). Erillistä `icons` kansiota tässä repositoriossa ei ole; käytä olemassa olevaa [Diagrams.sketch](../../../images/Diagrams.sketch) dokumenttia lähtökohtana yhdenmukaiselle kuvastolle ja säilytä vaaditut lähdemerkinnät, kun käytät kuvaketta uudelleen.
 
-Kyseinen [Diagrams.sketch](../../../images/Diagrams.sketch) -tiedosto on [Sketch](https://www.sketch.com) -dokumentti, joka sisältää kaikki oppitunneissa ja projekteissa käytetyt kaaviot. Jos osallistut käännöstyöhön, käännä myös nämä joko kopioimalla ja päivittämällä asiakirja tai julkaisemalla GitHub-issue, jossa luetellaan käännettävät sanat.
+Tiedosto [Diagrams.sketch](../../../images/Diagrams.sketch) on [Sketch](https://www.sketch.com) -dokumentti, joka sisältää kaikki oppitunneissa ja projekteissa käytetyt kaaviot. Jos osallistut käännöstyöhön, käännä myös nämä joko kopioimalla ja päivittämällä dokumentti tai toimittamalla GitHub-ongelmana luettelo käännettävistä sanoista.
 
-Muita kuvia käytetään oppitunneissa ja projekteissa.
+Loput kuvat ovat käytössä oppitunneissa ja projekteissa.
 
 ---
 

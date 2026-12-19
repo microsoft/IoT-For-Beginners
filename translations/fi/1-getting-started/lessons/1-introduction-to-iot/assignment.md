@@ -1,18 +1,20 @@
-# Tutki IoT-projektia
+# Tutki IoT-hanketta
 
 ## Ohjeet
 
-Maailmalla toteutetaan monia suuria ja pieniä IoT-projekteja, kuten älymaataloutta ja älykaupunkeja, terveydenhuollon seurantaa, liikennettä ja julkisten tilojen käyttöä varten.
+Maailmalla toteutetaan monia suuria ja pieniä IoT-hankkeita älymaataloudesta älykaupunkeihin sekä terveydenhuollon seurantaan, liikenteeseen ja julkisten tilojen käyttöön.
 
-Etsi verkosta tietoa projektista, joka kiinnostaa sinua, mieluiten sellaisesta, joka on lähellä asuinpaikkaasi. Selitä projektin hyödyt ja haitat, kuten mitä etuja siitä saadaan, mitä ongelmia se aiheuttaa ja miten yksityisyys otetaan huomioon.
+Etsi verkosta tietoja sinua kiinnostavasta hankkeesta, mieluiten sellaisesta, joka sijaitsee lähellä asuinpaikkaasi. Kerro hankkeen eduista ja haitoista, esimerkiksi siitä, mitä hyötyä siitä on, mitä ongelmia se aiheuttaa ja miten yksityisyys otetaan huomioon.
 
 ## Arviointikriteerit
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Hyötyjen ja haittojen selittäminen | Antoi selkeän selityksen projektin hyödyistä ja haitoista | Antoi lyhyen selityksen projektin hyödyistä ja haitoista | Ei selittänyt projektin hyötyjä tai haittoja |
+| Kriteerit | Erinomainen | Riittävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+| Kerro eduista ja haitoista | Kertoi selkeästi hankkeen eduista ja haitoista | Kertoi lyhyesti hankkeen eduista ja haitoista | Ei kertonut hankkeen eduista eikä haitoista |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,121 +1,121 @@
-# Suorita hedelmätunnistin reunalaitteella
+# Aja hedelmäntunnistinta reunalaitteessa
 
-![Tämän oppitunnin yleiskuvaus sketchnotena](../../../../../translated_images/fi/lesson-17.bc333c3c35ba8e42.webp)
+![Luonnosmainen yleiskuva tästä oppitunnista](../../../../../translated_images/fi/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Luonnoskuva: [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi suuremman version.
 
-Tämä video tarjoaa yleiskatsauksen kuvantunnistimien suorittamisesta IoT-laitteilla, aiheesta, jota käsitellään tässä oppitunnissa.
+Tällä videolla esitellään kuvien luokittelijoiden suorittamista IoT-laitteissa. Tätä aihetta käsitellään tässä oppitunnissa.
 
 [![Custom Vision AI Azure IoT Edgessä](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Ennakkokysely
+## Ennen oppituntia tehtävä tietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Ennen oppituntia tehtävä tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Johdanto
 
-Edellisessä oppitunnissa käytit kuvantunnistinta kypsien ja raakojen hedelmien luokitteluun, lähettäen IoT-laitteesi kameralla otetun kuvan internetin kautta pilvipalveluun. Nämä kutsut vievät aikaa, maksavat rahaa ja voivat kuvadatan tyypistä riippuen aiheuttaa yksityisyysongelmia.
+Edellisellä oppitunnilla käytit kuvien luokittelijaa kypsien ja raakojen hedelmien luokittelemiseen. Lähetit IoT-laitteesi kameralla otetun kuvan internetin kautta pilvipalveluun. Nämä kutsut vievät aikaa ja maksavat, ja käyttämiesi kuvatietojen tyypistä riippuen niihin voi liittyä myös tietosuojaan liittyviä vaikutuksia.
 
-Tässä oppitunnissa opit, kuinka koneoppimismalleja (ML) voidaan suorittaa reunalaitteilla – IoT-laitteilla, jotka toimivat omassa verkossasi pilven sijaan. Opit reunalaskennan ja pilvilaskennan hyödyt ja haitat, kuinka AI-malli otetaan käyttöön reunalaitteella ja kuinka siihen pääsee käsiksi IoT-laitteelta.
+Tässä oppitunnissa opit suorittamaan koneoppimisen (ML) malleja reunalla eli IoT-laitteissa, jotka toimivat omassa verkossasi pilven sijaan. Opit reunalaskennan edut ja haitat pilvilaskentaan verrattuna, miten tekoälymalli otetaan käyttöön reunalla ja miten sitä käytetään IoT-laitteestasi.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsittelemme seuraavia aiheita:
 
-* [Reunalaskenta](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge -laitteen rekisteröinti](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge -laitteen asennus](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Mallin vienti](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Kontin valmistelu käyttöönottoa varten](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Kontin käyttöönotto](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge -laitteen käyttö](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Reunalaskenta](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [IoT Edge -laitteen rekisteröinti](#register-an-iot-edge-device)
+* [IoT Edge -laitteen käyttöönotto](#set-up-an-iot-edge-device)
+* [Mallin vieminen](#export-your-model)
+* [Säilön valmisteleminen käyttöönottoa varten](#prepare-your-container-for-deployment)
+* [Säilön käyttöönotto](#deploy-your-container)
+* [IoT Edge -laitteen käyttäminen](#use-your-iot-edge-device)
 
 ## Reunalaskenta
 
-Reunalaskenta tarkoittaa IoT-datan käsittelyä mahdollisimman lähellä sen syntypaikkaa. Sen sijaan, että käsittely tapahtuisi pilvessä, se siirretään pilven reunalle – sisäiseen verkkoosi.
+Reunalaskennassa IoT-dataa käsittelevät tietokoneet sijoitetaan mahdollisimman lähelle datan syntypaikkaa. Sen sijaan, että käsittely tapahtuisi pilvessä, se siirretään pilven reunalle eli sisäverkkoosi.
 
-![Arkkitehtuurikaavio, jossa internetpalvelut pilvessä ja IoT-laitteet paikallisessa verkossa](../../../../../translated_images/fi/cloud-without-edge.b4da641f6022c95e.webp)
+![Arkkitehtuurikaavio, jossa näkyvät internetpalvelut pilvessä ja IoT-laitteet paikallisverkossa](../../../../../translated_images/fi/cloud-without-edge.b4da641f6022c95e.webp)
 
-Tähän mennessä oppitunneilla laitteet ovat keränneet dataa ja lähettäneet sen pilveen analysoitavaksi, suorittaen pilvessä serverittömiä toimintoja tai AI-malleja.
+Tähänastisilla oppitunneilla laitteet ovat keränneet dataa ja lähettäneet sen pilveen analysoitavaksi, ja pilvessä on suoritettu palvelimettomia toimintoja tai tekoälymalleja.
 
-![Arkkitehtuurikaavio, jossa IoT-laitteet paikallisessa verkossa yhdistyvät reunalaitteisiin, ja nämä reunalaitteet yhdistyvät pilveen](../../../../../translated_images/fi/cloud-with-edge.1e26462c62c126fe.webp)
+![Arkkitehtuurikaavio, jossa paikallisverkon IoT-laitteet yhdistyvät reunalaitteisiin ja reunalaitteet puolestaan pilveen](../../../../../translated_images/fi/cloud-with-edge.1e26462c62c126fe.webp)
 
-Reunalaskenta siirtää osan pilvipalveluista pois pilvestä ja tietokoneille, jotka toimivat samalla verkolla kuin IoT-laitteet, kommunikoiden pilven kanssa vain tarvittaessa. Esimerkiksi AI-malleja voidaan suorittaa reunalaitteilla hedelmien kypsyyden analysoimiseksi, ja pilveen lähetetään vain analytiikkaa, kuten kypsien ja raakojen hedelmien lukumäärä.
+Reunalaskennassa osa pilvipalveluista siirretään pois pilvestä tietokoneisiin, jotka toimivat samassa verkossa IoT-laitteiden kanssa ja viestivät pilven kanssa vain tarvittaessa. Voit esimerkiksi suorittaa tekoälymalleja reunalaitteissa hedelmien kypsyyden analysointia varten ja lähettää pilveen vain analyysitulokset, kuten kypsien ja raakojen hedelmien määrät.
 
-✅ Mieti IoT-sovelluksia, joita olet tähän mennessä rakentanut. Mitkä osat niistä voitaisiin siirtää reunalle?
+✅ Mieti tähän mennessä rakentamiasi IoT-sovelluksia. Mitkä niiden osat voitaisiin siirtää reunalle?
 
-### Hyödyt
+### Edut
 
-Reunalaskennan hyödyt ovat:
+Reunalaskennan etuja ovat:
 
-1. **Nopeus** – reunalaskenta sopii hyvin ajallisesti kriittiseen dataan, sillä toiminnot tapahtuvat samalla verkolla kuin laite, sen sijaan että tehtäisiin kutsuja internetin kautta. Tämä mahdollistaa suuremmat nopeudet, sillä sisäiset verkot voivat toimia huomattavasti nopeammin kuin internet-yhteydet, ja data kulkee paljon lyhyemmän matkan.
+1. **Nopeus** - reunalaskenta sopii erinomaisesti aikakriittiselle datalle, sillä toiminnot suoritetaan samassa verkossa laitteen kanssa eikä kutsuja tarvitse tehdä internetin kautta. Tämä mahdollistaa suuremmat nopeudet, koska sisäverkot voivat toimia huomattavasti internetyhteyksiä nopeammin ja data kulkee paljon lyhyemmän matkan.
 
-    > 💁 Vaikka internet-yhteyksissä käytetään optisia kaapeleita, jotka mahdollistavat datan kulkemisen valon nopeudella, datan kulkeminen ympäri maailmaa pilvipalveluntarjoajille vie aikaa. Esimerkiksi, jos lähetät dataa Euroopasta pilvipalveluihin Yhdysvalloissa, datan kulkeminen Atlantin yli optisessa kaapelissa vie vähintään 28 ms, ja tämä ei sisällä aikaa, joka kuluu datan saamiseen transatlanttiselle kaapelille, sähköisten signaalien muuntamiseen valosignaaleiksi ja takaisin toisella puolella, sekä pilvipalveluntarjoajalle pääsyyn.
+    > 💁 Vaikka internetyhteyksissä käytetään valokaapeleita, joissa data voi kulkea valon nopeudella, datan matka pilvipalveluntarjoajille maailman ympäri voi silti kestää. Jos esimerkiksi lähetät dataa Euroopasta Yhdysvaltojen pilvipalveluihin, datalta kuluu vähintään 28 ms Atlantin ylittämiseen valokaapelia pitkin. Tähän ei ole edes laskettu aikaa, joka kuluu datan toimittamiseen Atlantin ylittävälle kaapelille, sähköisten signaalien muuntamiseen valosignaaleiksi ja takaisin toisessa päässä sekä siirtoon valokaapelilta pilvipalveluntarjoajalle.
 
-    Reunalaskenta vaatii myös vähemmän verkkoliikennettä, mikä vähentää riskiä datan hidastumisesta internet-yhteyden rajallisen kaistanleveyden ruuhkautumisen vuoksi.
+    Reunalaskenta vähentää myös verkkoliikennettä ja pienentää riskiä, että datan kulku hidastuu internetyhteyden rajallisen kaistanleveyden ruuhkautumisen vuoksi.
 
-1. **Etäkäyttö** – reunalaskenta toimii, kun yhteys on rajallinen tai puuttuu kokonaan, tai yhteyden käyttö on liian kallista jatkuvaan käyttöön. Esimerkiksi humanitaarisissa katastrofialueilla, joissa infrastruktuuri on rajallinen, tai kehittyvissä maissa.
+1. **Etäkäytettävyys** - reunalaskenta toimii, kun yhteys on heikko tai sitä ei ole lainkaan tai kun yhteyden jatkuva käyttö on liian kallista. Näin voi olla esimerkiksi työskenneltäessä humanitaarisilla katastrofialueilla, joiden infrastruktuuri on rajallinen, tai kehitysmaissa.
 
-1. **Alhaisemmat kustannukset** – datan kerääminen, tallentaminen, analysointi ja toimintojen käynnistäminen reunalaitteella vähentää pilvipalveluiden käyttöä, mikä voi pienentää IoT-sovelluksen kokonaiskustannuksia. Viime aikoina on tullut markkinoille laitteita, jotka on suunniteltu reunalaskentaan, kuten AI-kiihdytyskortit, kuten [Jetson Nano NVIDIA:lta](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), jotka voivat suorittaa AI-tehtäviä GPU-pohjaisella laitteistolla alle 100 dollarin hintaan.
+1. **Pienemmät kustannukset** - datan kerääminen, tallentaminen ja analysointi sekä toimintojen käynnistäminen reunalaitteessa vähentävät pilvipalveluiden käyttöä, mikä voi pienentää IoT-sovelluksesi kokonaiskustannuksia. Viime aikoina on tullut markkinoille yhä enemmän reunalaskentaan suunniteltuja laitteita, kuten tekoälykiihdytinkortteja, esimerkiksi [Jetson Nano NVIDIA:lta](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), joiden GPU-pohjaisella laitteistolla voidaan suorittaa tekoälykuormia alle US$100.
 
-1. **Yksityisyys ja turvallisuus** – reunalaskennan avulla data pysyy verkossasi eikä sitä ladata pilveen. Tämä on usein suositeltavaa arkaluontoisen ja henkilökohtaisesti tunnistettavan tiedon kohdalla, erityisesti koska dataa ei tarvitse tallentaa analysoinnin jälkeen, mikä vähentää merkittävästi tietovuotojen riskiä. Esimerkkejä ovat lääketieteellinen data ja valvontakameran kuvamateriaali.
+1. **Tietosuoja ja tietoturva** - reunalaskennassa data pysyy verkossasi eikä sitä ladata pilveen. Tämä on usein toivottavaa arkaluonteisten ja henkilötietoja sisältävien tietojen kohdalla. Lisäksi dataa ei tarvitse säilyttää sen analysoinnin jälkeen, mikä pienentää huomattavasti tietovuotojen riskiä. Esimerkkejä tällaisista tiedoista ovat lääketieteelliset tiedot ja valvontakameroiden kuvamateriaali.
 
-1. **Turvattomien laitteiden käsittely** – jos sinulla on laitteita, joissa on tunnettuja turvallisuuspuutteita, joita et halua yhdistää suoraan verkkoosi tai internetiin, voit yhdistää ne erilliseen verkkoon, jossa on yhdyskäytävä IoT Edge -laite. Tämä reunalaite voi sitten olla yhteydessä laajempaan verkkoosi tai internetiin ja hallita datavirtoja edestakaisin.
+1. **Tietoturvaltaan puutteellisten laitteiden käsittely** - jos sinulla on tunnettuja tietoturva-aukkoja sisältäviä laitteita, joita et halua yhdistää suoraan verkkoosi tai internetiin, voit liittää ne erilliseen verkkoon IoT Edge -yhdyskäytävälaitteen kanssa. Tämä reunalaite voidaan puolestaan yhdistää laajempaan verkkoosi tai internetiin, ja sillä voidaan hallita datavirtoja molempiin suuntiin.
 
-1. **Yhteensopimattomien laitteiden tuki** – jos sinulla on laitteita, jotka eivät voi yhdistyä IoT Hubiin, esimerkiksi laitteita, jotka voivat yhdistyä vain HTTP-yhteyksillä tai laitteita, joilla on vain Bluetooth-yhteys, voit käyttää IoT Edge -laitetta yhdyskäytävälaitteena, joka välittää viestit IoT Hubiin.
+1. **Yhteensopimattomien laitteiden tuki** - jos sinulla on laitteita, jotka eivät voi muodostaa yhteyttä IoT Hubiin, esimerkiksi laitteita, jotka käyttävät vain HTTP-yhteyksiä tai joissa on yhteyden muodostamista varten vain Bluetooth, voit käyttää IoT Edge -laitetta yhdyskäytävänä, joka välittää viestit IoT Hubiin.
 
-✅ Tee tutkimusta: Mitä muita hyötyjä reunalaskennalla voisi olla?
+✅ Selvitä asiaa: Mitä muita etuja reunalaskennasta voisi olla?
 
 ### Haitat
 
-Reunalaskennalla on haittoja, joissa pilvi voi olla parempi vaihtoehto:
+Reunalaskennalla on myös haittoja, joiden vuoksi pilvi voi olla parempi vaihtoehto:
 
-1. **Skaalautuvuus ja joustavuus** – pilvilaskenta voi mukautua verkon ja datan tarpeisiin reaaliajassa lisäämällä tai vähentämällä palvelimia ja muita resursseja. Lisää reunalaitteita vaatii manuaalista laitteiden lisäämistä.
+1. **Skaalautuvuus ja joustavuus** - pilvilaskentaa voidaan mukauttaa verkon ja datan tarpeisiin reaaliajassa lisäämällä tai vähentämällä palvelimia ja muita resursseja. Reunatietokoneiden määrän kasvattaminen edellyttää uusien laitteiden lisäämistä manuaalisesti.
 
-1. **Luotettavuus ja kestävyys** – pilvilaskenta tarjoaa useita palvelimia usein useissa sijainneissa redundanssia ja katastrofien palautusta varten. Sama taso redundanssia reunalla vaatii suuria investointeja ja paljon konfigurointityötä.
+1. **Luotettavuus ja vikasietoisuus** - pilvipalveluissa on usein useita palvelimia eri sijainneissa, mikä mahdollistaa varajärjestelyt ja palautumisen katastrofitilanteista. Samanlaisen vikasietoisuuden saavuttaminen reunalla vaatii suuria investointeja ja paljon määritystyötä.
 
-1. **Ylläpito** – pilvipalveluntarjoajat tarjoavat järjestelmän ylläpidon ja päivitykset.
+1. **Ylläpito** - pilvipalveluntarjoajat huolehtivat järjestelmän ylläpidosta ja päivityksistä.
 
-✅ Tee tutkimusta: Mitä muita haittoja reunalaskennalla voisi olla?
+✅ Selvitä asiaa: Mitä muita haittoja reunalaskennasta voisi olla?
 
-Haitat ovat oikeastaan pilvilaskennan hyötyjen vastakohtia – sinun täytyy rakentaa ja hallita näitä laitteita itse sen sijaan, että luottaisit pilvipalveluntarjoajien asiantuntemukseen ja skaalautuvuuteen.
+Haitat ovat käytännössä pilvipalveluiden käytön etujen vastakohta: laitteet on rakennettava ja niitä on hallittava itse sen sijaan, että luottaisit pilvipalveluntarjoajien osaamiseen ja laajuuteen.
 
-Joissakin tapauksissa riskit lievennetään reunalaskennan luonteen vuoksi. Esimerkiksi, jos sinulla on reunalaite, joka toimii tehtaassa keräten dataa koneista, sinun ei tarvitse miettiä joitakin katastrofipalautusskenaarioita. Jos tehtaan sähköt katkeavat, sinun ei tarvitse varalaitetta, koska koneet, jotka tuottavat dataa reunalaitteen käsiteltäväksi, ovat myös ilman sähköä.
+Osa riskeistä lievenee reunalaskennan luonteen ansiosta. Jos esimerkiksi tehtaassa toimiva reunalaite kerää dataa koneista, kaikkia palautumista katastrofitilanteista koskevia skenaarioita ei tarvitse pohtia. Jos tehtaan sähköt katkeavat, et tarvitse varareunalaitetta, sillä dataa tuottavat koneet, joiden dataa reunalaite käsittelee, ovat myös ilman sähköä.
 
-IoT-järjestelmissä haluat usein yhdistää pilvi- ja reunalaskennan, hyödyntäen kumpaakin palvelua järjestelmän, sen asiakkaiden ja ylläpitäjien tarpeiden mukaan.
+IoT-järjestelmissä käytetään usein sekä pilvi- että reunalaskentaa. Kumpaakin hyödynnetään järjestelmän, sen asiakkaiden ja ylläpitäjien tarpeiden mukaisesti.
 
 ## Azure IoT Edge
 
-![Azure IoT Edge -logo](../../../../../translated_images/fi/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Azure IoT Edgen logo](../../../../../translated_images/fi/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge on palvelu, joka voi auttaa siirtämään työkuormia pois pilvestä reunalle. Voit määrittää laitteen reunalaitteeksi ja pilvestä käsin ottaa käyttöön koodia kyseiselle reunalaitteelle. Tämä mahdollistaa pilven ja reunan kyvykkyyksien yhdistämisen.
+Azure IoT Edge on palvelu, jonka avulla voit siirtää työkuormia pilvestä reunalle. Voit määrittää laitteen reunalaitteeksi ja ottaa siihen koodia käyttöön pilvestä käsin. Näin voit yhdistää pilven ja reunan ominaisuuksia.
 
-> 🎓 *Työkuormat* tarkoittavat mitä tahansa palvelua, joka tekee jonkinlaista työtä, kuten AI-malleja, sovelluksia tai serverittömiä toimintoja.
+> 🎓 *Työkuorma* tarkoittaa mitä tahansa työtä tekevää palvelua, kuten tekoälymalleja, sovelluksia tai palvelimettomia toimintoja.
 
-Esimerkiksi voit kouluttaa kuvantunnistimen pilvessä ja ottaa sen käyttöön reunalaitteella pilvestä käsin. IoT-laitteesi lähettää sitten kuvia reunalaitteelle luokittelua varten sen sijaan, että lähettäisi kuvat internetin kautta. Jos tarvitset uuden mallin version, voit kouluttaa sen pilvessä ja käyttää IoT Edgeä päivittääksesi mallin reunalaitteella uuteen versioon.
+Voit esimerkiksi kouluttaa kuvien luokittelijan pilvessä ja ottaa sen sitten pilvestä käyttöön reunalaitteessa. Tämän jälkeen IoT-laitteesi lähettää kuvat luokiteltaviksi reunalaitteeseen sen sijaan, että kuvat lähetettäisiin internetin kautta. Jos haluat ottaa käyttöön mallin uuden version, voit kouluttaa sen pilvessä ja päivittää reunalaitteen mallin uuteen versioon IoT Edgen avulla.
 
-> 🎓 IoT Edgeen otettu käyttöön ohjelmisto tunnetaan nimellä *moduulit*. Oletuksena IoT Edge suorittaa moduuleja, jotka kommunikoivat IoT Hubin kanssa, kuten `edgeAgent` ja `edgeHub` -moduulit. Kun otat kuvantunnistimen käyttöön, se otetaan käyttöön lisämoduulina.
+> 🎓 IoT Edgeen käyttöönotettua ohjelmistoa kutsutaan *moduuleiksi*. IoT Edge suorittaa oletusarvoisesti moduuleja, jotka viestivät IoT Hubin kanssa, kuten moduuleja `edgeAgent` ja `edgeHub` -moduuleja. Kun otat kuvien luokittelijan käyttöön, se otetaan käyttöön lisämoduulina.
 
-IoT Edge on sisäänrakennettu IoT Hubiin, joten voit hallita reunalaitteita samalla palvelulla, jota käyttäisit IoT-laitteiden hallintaan, samalla turvallisuustasolla.
+IoT Edge on sisällytetty IoT Hubiin, joten voit hallita reunalaitteita samalla palvelulla ja samalla tietoturvatasolla kuin IoT-laitteita.
 
-IoT Edge suorittaa koodia *konteista* – itsenäisistä sovelluksista, jotka toimivat erillään muista tietokoneesi sovelluksista. Kun suoritat kontin, se toimii kuin erillinen tietokone tietokoneesi sisällä, omilla ohjelmistoillaan, palveluillaan ja sovelluksillaan. Useimmiten kontit eivät pääse käsiksi mihinkään tietokoneellasi, ellei valitse jakaa esimerkiksi kansiota kontin kanssa. Kontti sitten tarjoaa palveluita avoimen portin kautta, johon voit yhdistää tai altistaa verkollesi.
+IoT Edge suorittaa koodia *säilöissä* - itsenäisissä sovelluksissa, jotka toimivat erillään tietokoneen muista sovelluksista. Säilö toimii kuin tietokoneesi sisällä toimiva erillinen tietokone, jolla on omat ohjelmistot, palvelut ja sovellukset. Säilöt eivät yleensä voi käyttää mitään tietokoneesi resursseja, ellet päätä jakaa niiden kanssa esimerkiksi kansiota. Säilö tarjoaa sitten palveluita avoimen portin kautta, johon voit muodostaa yhteyden tai jonka voit avata verkkoosi.
 
-![Verkkopyyntö ohjataan konttiin](../../../../../translated_images/fi/container-web-browser.4ee81dd4f0d8838c.webp)
+![Verkkopyyntö ohjataan säilöön](../../../../../translated_images/fi/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Esimerkiksi voit olla kontti, jossa verkkosivusto toimii portissa 80, oletus HTTP-portissa, ja voit sitten altistaa sen tietokoneeltasi myös portissa 80.
+Voit esimerkiksi käyttää verkkosivustoa sisältävää säilöä portissa 80, joka on HTTP:n oletusportti, ja avata sen sitten myös tietokoneestasi portissa 80.
 
-✅ Tee tutkimusta: Lue kontteja ja palveluita, kuten Docker tai Moby.
+✅ Selvitä asiaa: Tutustu säilöihin sekä palveluihin, kuten Docker ja Moby.
 
-Voit käyttää Custom Visionia ladataksesi kuvantunnistimia ja ottaa ne käyttöön kontteina, joko suoraan laitteelle tai IoT Edgen kautta. Kun ne toimivat kontissa, niihin pääsee käsiksi samalla REST-rajapinnalla kuin pilviversioon, mutta päätepiste osoittaa reunalaitteelle, joka suorittaa konttia.
+Custom Visionin avulla voit ladata kuvien luokittelijoita ja ottaa ne käyttöön säilöinä joko suoraan laitteessa tai IoT Edgen kautta. Kun ne ovat käynnissä säilössä, niitä voi käyttää samalla REST-rajapinnalla kuin pilviversiota. Päätepiste osoittaa tällöin reunalaitteeseen, jossa säilö toimii.
 
 ## IoT Edge -laitteen rekisteröinti
 
-IoT Edge -laitteen käyttöä varten se täytyy rekisteröidä IoT Hubissa.
+IoT Edge -laitteen käyttämistä varten se on rekisteröitävä IoT Hubiin.
 
-### Tehtävä – IoT Edge -laitteen rekisteröinti
+### Tehtävä – rekisteröi IoT Edge -laite
 
-1. Luo IoT Hub `fruit-quality-detector` -resurssiryhmään. Anna sille yksilöllinen nimi, joka perustuu `fruit-quality-detector`iin.
+1. Luo IoT Hub `fruit-quality-detector` resurssiryhmään. Anna sille yksilöllinen nimi, joka perustuu nimeen `fruit-quality-detector`.
 
-1. Rekisteröi IoT Edge -laite nimeltä `fruit-quality-detector-edge` IoT Hubissasi. Komento tämän tekemiseen on samanlainen kuin ei-reunalaitteen rekisteröintiin käytetty komento, paitsi että lisäät `--edge-enabled` -lipun.
+1. Rekisteröi IoT Hubiin IoT Edge -laite nimeltä `fruit-quality-detector-edge` . Komento on samankaltainen kuin muun kuin reunalaitteen rekisteröintiin käytettävä komento. Poikkeuksena on, että komennolle annetaan `--edge-enabled` valitsin.
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -125,7 +125,7 @@ IoT Edge -laitteen käyttöä varten se täytyy rekisteröidä IoT Hubissa.
 
     Korvaa `<hub_name>` IoT Hubisi nimellä.
 
-1. Hanki laitteen yhteysmerkkijono seuraavalla komennolla:
+1. Hae laitteesi yhteysmerkkijono seuraavalla komennolla:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -135,87 +135,88 @@ IoT Edge -laitteen käyttöä varten se täytyy rekisteröidä IoT Hubissa.
 
     Korvaa `<hub_name>` IoT Hubisi nimellä.
 
-    Ota kopio yhteysmerkkijonosta, joka näkyy tulosteessa.
+    Take a copy of the connection string that is shown in the output.
 
-## IoT Edge -laitteen asennus
+## IoT Edge -laitteen käyttöönotto
 
-Kun olet luonut reunalaitteen rekisteröinnin IoT Hubissa, voit asentaa reunalaitteen.
+Kun olet luonut reunalaitteen rekisteröinnin IoT Hubiin, voit ottaa reunalaitteen käyttöön.
 
-### Tehtävä – IoT Edge -ajonaikaisen ympäristön asennus ja käynnistys
+### Tehtävä – asenna ja käynnistä IoT Edge -ajoympäristö
 
-**IoT Edge -ajonaikainen ympäristö tukee vain Linux-kontteja.** Se voidaan suorittaa Linuxissa tai Windowsissa Linux-virtuaalikoneiden avulla.
+**IoT Edge -ajoympäristö suorittaa vain Linux-säilöitä.** Se voidaan suorittaa Linuxissa tai Windowsissa Linux-virtuaalikoneiden avulla.
 
-* Jos käytät Raspberry Pi:tä IoT-laitteena, se käyttää tuettua Linux-versiota ja voi isännöidä IoT Edge -ajonaikaista ympäristöä. Seuraa [Azure IoT Edge -asennusohjetta Linuxille Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) asentaaksesi IoT Edgen ja asettaaksesi yhteysmerkkijonon.
+* Jos käytät IoT-laitteena Raspberry Pi:tä, siinä on tuettu Linux-versio, ja se voi isännöidä IoT Edge -ajoympäristöä. Seuraa ohjetta [Asenna Azure IoT Edge Linuxiin – Microsoftin dokumentaatio](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) IoT Edgen asentamista ja yhteysmerkkijonon määrittämistä varten.
 
     > 💁 Muista, että Raspberry Pi OS on Debian Linuxin muunnelma.
 
-* Jos et käytä Raspberry Pi:tä, mutta sinulla on Linux-tietokone, voit suorittaa IoT Edge -ajonaikaisen ympäristön. Seuraa [Azure IoT Edge -asennusohjetta Linuxille Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) asentaaksesi IoT Edgen ja asettaaksesi yhteysmerkkijonon.
+* Jos et käytä Raspberry Pi:tä mutta sinulla on Linux-tietokone, voit suorittaa siinä IoT Edge -ajoympäristön. Seuraa ohjetta [Asenna Azure IoT Edge Linuxiin – Microsoftin dokumentaatio](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) IoT Edgen asentamista ja yhteysmerkkijonon määrittämistä varten.
 
-* Jos käytät Windowsia, voit asentaa IoT Edge -ajonaikaisen ympäristön Linux-virtuaalikoneeseen seuraamalla [IoT Edge -moduulin käyttöönotto Windows-laitteelle -pikaohjetta Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Voit lopettaa, kun saavut *Moduulin käyttöönotto* -osioon.
+* Jos käytät Windowsia, voit asentaa IoT Edge -ajoympäristön Linux-virtuaalikoneeseen seuraamalla ohjeen [Asenna ja käynnistä IoT Edge -ajoympäristö Windows-laitteessa – ota ensimmäinen IoT Edge -moduulisi käyttöön -pika-aloitusohje Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Voit lopettaa, kun pääset kohtaan *Ota moduuli käyttöön* .
 
-* Jos käytät macOS:ia, voit luoda virtuaalikoneen (VM) pilvessä IoT Edge -laitteeksi. Nämä ovat tietokoneita, joita voit luoda pilvessä ja käyttää internetin kautta. Voit luoda Linux-VM:n, jossa on IoT Edge asennettuna. Seuraa [virtuaalikoneen luominen IoT Edgen kanssa -ohjetta](vm-iotedge.md) saadaksesi ohjeet tämän tekemiseen.
+* Jos käytät macOS:ää, voit luoda virtuaalikoneen (VM) pilveen IoT Edge -laitteeksi. Voit luoda nämä tietokoneet pilveen ja käyttää niitä internetin kautta. Voit luoda Linux-virtuaalikoneen, johon IoT Edge on asennettu. Seuraa ohjetta [Luo IoT Edgeä käyttävä virtuaalikone](vm-iotedge.md) ja katso, miten se tehdään.
 
-## Mallin vienti
+## Mallin vieminen
 
-Jotta tunnistin voidaan suorittaa reunalla, se täytyy viedä Custom Visionista. Custom Vision voi luoda kahdenlaisia malleja – standardimalleja ja kompaktimalleja. Kompaktimallit käyttävät erilaisia tekniikoita pienentääkseen mallin kokoa, tehden siitä tarpeeksi pienen ladattavaksi ja otettavaksi käyttöön IoT-laitteilla.
+Jotta luokittelijaa voidaan suorittaa reunalla, se on vietävä Custom Visionista. Custom Vision voi luoda kahdenlaisia malleja: tavallisia ja kompakteja malleja. Kompakteissa malleissa käytetään erilaisia tekniikoita mallin koon pienentämiseksi, jotta se voidaan ladata ja ottaa käyttöön IoT-laitteissa.
 
-Kun loit kuvantunnistimen, käytit *Ruoka*-toimialaa, malliversiota, joka on optimoitu ruokakuvien kouluttamiseen. Custom Visionissa voit vaihtaa projektisi toimialaa, käyttäen koulutusdataasi uuden mallin kouluttamiseen uudella toimialalla. Kaikki Custom Visionin tukemat toimialat ovat saatavilla sekä standardina että kompaktina.
+Kun loit kuvien luokittelijan, käytit *Food* toimialuetta, jossa malli on optimoitu ruokakuvien kouluttamiseen. Custom Visionissa voit vaihtaa projektisi toimialuetta ja kouluttaa uuden mallin koulutusdatallasi valitsemallasi toimialueella. Kaikki Custom Visionin tukemat toimialueet ovat saatavilla sekä tavallisina että kompakteina versioina.
 
-### Tehtävä – kouluta mallisi Ruoka (kompakti) -toimialalla
-1. Avaa Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai) ja kirjaudu sisään, jos et ole jo tehnyt niin. Avaa sitten `fruit-quality-detector`-projektisi.
+### Tehtävä – kouluta mallisi käyttäen Food-toimialueen (kompaktia) versiota
 
-1. Valitse **Asetukset**-painike (⚙-kuvake).
+1. Avaa Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai) ja kirjaudu sisään, jos et ole jo tehnyt niin. Avaa sitten `fruit-quality-detector` projektisi.
 
-1. Valitse *Toimialueet*-listasta *Ruoka (kompakti)*.
+1. Valitse **Asetukset** -painike (eli ⚙-kuvake)
 
-1. Varmista, että *Perusalustat (Tensorflow, CoreML, ONNX, ...)* on valittuna kohdassa *Vientiominaisuudet*.
+1. Valitse *Toimialueet* -luettelosta *Food (kompakti)*
 
-1. Valitse **Tallenna muutokset** Asetukset-sivun alareunasta.
+1. Kohdassa *Export Capabilities*, varmista, että *Basic platforms (Tensorflow, CoreML, ONNX, ...)* on valittuna.
 
-1. Kouluta malli uudelleen **Kouluta**-painikkeella valitsemalla *Nopea koulutus*.
+1. Valitse Settings-sivun alareunassa **Save Changes**.
 
-### Tehtävä - vie mallisi
+1. Kouluta malli uudelleen käyttämällä **Train** -painiketta ja valitsemalla *Quick training*.
 
-Kun malli on koulutettu, se täytyy viedä konttina.
+### Tehtävä – vie mallisi
 
-1. Valitse **Suorituskyky**-välilehti ja etsi uusin iteraatio, joka on koulutettu kompaktilla toimialueella.
+Kun malli on koulutettu, se on vietävä säilöksi.
 
-1. Valitse **Vie**-painike ylhäältä.
+1. Valitse **Performance** -välilehti ja etsi uusin iteraatiosi, joka on koulutettu compact-toimialueella.
 
-1. Valitse **DockerFile** ja valitse versio, joka vastaa reunalaitettasi:
+1. Valitse **Export** -painike yläreunasta.
 
-    * Jos käytät IoT Edgeä Linux-tietokoneella, Windows-tietokoneella tai virtuaalikoneella, valitse *Linux*-versio.
-    * Jos käytät IoT Edgeä Raspberry Pi:llä, valitse *ARM (Raspberry Pi 3)* -versio.
+1. Valitse **DockerFile**, ja valitse sitten reunalaitettasi vastaava versio:
 
-> 🎓 Docker on yksi suosituimmista työkaluista konttien hallintaan, ja DockerFile sisältää ohjeet konttien asennukseen.
+    * Jos käytät IoT Edgeä Linux- tai Windows-tietokoneessa tai virtuaalikoneessa, valitse *Linux* versio.
+    * Jos käytät IoT Edgeä Raspberry Pi -laitteessa, valitse *ARM (Raspberry Pi 3)* versio.
 
-1. Valitse **Vie**, jotta Custom Vision luo tarvittavat tiedostot, ja sitten **Lataa**, jotta voit ladata ne zip-tiedostona.
+    > 🎓 Docker on yksi suosituimmista säilöjen hallintatyökaluista, ja DockerFile on ohjejoukko säilön määrittämiseen.
 
-1. Tallenna tiedostot tietokoneellesi ja pura kansio.
+1. Valitse **Export** saadaksesi Custom Visionin luomaan tarvittavat tiedostot ja valitse sitten **Download** ladataksesi ne zip-tiedostona.
 
-## Valmistele kontti käyttöönottoa varten
+1. Tallenna tiedostot tietokoneellesi ja pura kansio sitten.
 
-![Kontit rakennetaan, työnnetään konttirekisteriin ja otetaan käyttöön reunalaitteella IoT Edgen avulla](../../../../../translated_images/fi/container-edge-flow.c246050dd60ceefd.webp)
+## Valmistele säilösi käyttöönottoa varten
 
-Kun olet ladannut mallisi, se täytyy rakentaa kontiksi ja työntää konttirekisteriin - verkossa olevaan sijaintiin, jossa voit säilyttää kontteja. IoT Edge voi sitten ladata kontin rekisteristä ja siirtää sen laitteellesi.
+![Säilöt rakennetaan ja siirretään sitten säilörekisteriin, josta ne otetaan IoT Edgen avulla käyttöön reunalaitteessa](../../../../../translated_images/fi/container-edge-flow.c246050dd60ceefd.webp)
+
+Kun olet ladannut mallisi, se on rakennettava säilöksi ja siirrettävä sitten säilörekisteriin – verkkosijaintiin, johon voit tallentaa säilöjä. IoT Edge voi sitten ladata säilön rekisteristä ja siirtää sen laitteeseesi.
 
 ![Azure Container Registry -logo](../../../../../translated_images/fi/azure-container-registry-logo.09494206991d4b29.webp)
 
-Tässä oppitunnissa käytettävä konttirekisteri on Azure Container Registry. Tämä ei ole ilmainen palvelu, joten säästääksesi rahaa varmista, että [siivoat projektisi](../../../clean-up.md) kun olet valmis.
+Tässä oppitunnissa käytetään Azure Container Registryä. Se ei ole ilmainen palvelu, joten säästääksesi rahaa muista [siivota projektisi](../../../clean-up.md) kun olet valmis.
 
-> 💁 Voit tarkistaa Azure Container Registry -palvelun kustannukset [Azure Container Registry -hinnoittelusivulta](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Azure Container Registryn käytön kustannukset näet [Azure Container Registryn hinnoittelusivulta](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Tehtävä - asenna Docker
+### Tehtävä – asenna Docker
 
-Jotta voit rakentaa ja ottaa käyttöön luokittelijan, sinun täytyy mahdollisesti asentaa [Docker](https://www.docker.com/).
+Luokittelijan rakentamista ja käyttöönottoa varten sinun on ehkä asennettava [Docker](https://www.docker.com/).
 
-Tämä on tarpeen vain, jos aiot rakentaa kontin eri laitteella kuin se, johon IoT Edge on asennettu - IoT Edgen asennuksen yhteydessä Docker asennetaan automaattisesti.
+Sinun tarvitsee tehdä tämä vain, jos aiot rakentaa säilön eri laitteella kuin sillä, johon asensit IoT Edgen. IoT Edgen asennuksen yhteydessä Docker asennetaan valmiiksi.
 
-1. Jos rakennat Docker-kontin eri laitteella kuin IoT Edge -laitteesi, seuraa Dockerin asennusohjeita [Dockerin asennussivulla](https://www.docker.com/products/docker-desktop) asentaaksesi Docker Desktopin tai Docker-moottorin. Varmista, että se on käynnissä asennuksen jälkeen.
+1. Jos rakennat Docker-säilön eri laitteella kuin IoT Edge -laitteesi, noudata Dockerin asennusohjeita [Dockerin asennussivulla](https://www.docker.com/products/docker-desktop) asentaaksesi Docker Desktopin tai Docker Enginen. Varmista, että se on käynnissä asennuksen jälkeen.
 
-### Tehtävä - luo konttirekisteriresurssi
+### Tehtävä – luo säilörekisteriresurssi
 
-1. Suorita seuraava komento terminaalista tai komentokehotteesta luodaksesi Azure Container Registry -resurssin:
+1. Luo Azure Container Registry -resurssi suorittamalla seuraava komento päätteessä tai komentokehotteessa:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,7 +224,7 @@ Tämä on tarpeen vain, jos aiot rakentaa kontin eri laitteella kuin se, johon I
                   --name <Container registry name>
     ```
 
-    Korvaa `<Container registry name>` ainutlaatuisella nimellä konttirekisterillesi, käyttäen vain kirjaimia ja numeroita. Perusta nimi `fruitqualitydetector`-malliin. Tämä nimi tulee osaksi URL-osoitetta, jolla konttirekisteriin pääsee, joten sen täytyy olla globaalisti ainutlaatuinen.
+    Korvaa `<Container registry name>` arvolla, joka on säilörekisterillesi yksilöllinen nimi ja sisältää vain kirjaimia ja numeroita. Muodosta se tämän pohjalta `fruitqualitydetector`. Nimestä tulee osa säilörekisterin käyttämiseen tarvittavaa URL-osoitetta, joten sen on oltava maailmanlaajuisesti yksilöllinen.
 
 1. Kirjaudu Azure Container Registryyn seuraavalla komennolla:
 
@@ -231,18 +232,18 @@ Tämä on tarpeen vain, jos aiot rakentaa kontin eri laitteella kuin se, johon I
     az acr login --name <Container registry name>
     ```
 
-    Korvaa `<Container registry name>` konttirekisterisi nimellä.
+    Korvaa `<Container registry name>` säilörekisterillesi käyttämälläsi nimellä.
 
-1. Aseta konttirekisteri hallintatilaan, jotta voit luoda salasanan seuraavalla komennolla:
+1. Aseta säilörekisteri järjestelmänvalvojatilaan, jotta voit luoda salasanan seuraavalla komennolla:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Korvaa `<Container registry name>` konttirekisterisi nimellä.
+    Korvaa `<Container registry name>` säilörekisterillesi käyttämälläsi nimellä.
 
-1. Luo salasanat konttirekisterillesi seuraavalla komennolla:
+1. Luo säilörekisterillesi salasana seuraavalla komennolla:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Tämä on tarpeen vain, jos aiot rakentaa kontin eri laitteella kuin se, johon I
                              --name <Container registry name>
     ```
 
-    Korvaa `<Container registry name>` konttirekisterisi nimellä.
+    Korvaa `<Container registry name>` säilörekisterillesi käyttämälläsi nimellä.
 
-    Kopioi `PASSWORD`-arvo, sillä tarvitset sitä myöhemmin.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Tehtävä - rakenna konttisi
+### Tehtävä – rakenna säilösi
 
-Custom Visionista ladattu tiedosto oli DockerFile, joka sisältää ohjeet kontin rakentamiseen, sekä sovelluskoodin, joka suoritetaan kontin sisällä isännöimään mukautettua visiomalliasi ja REST API:n kutsumista varten. Voit käyttää Dockeria rakentaaksesi ja merkitäksesi kontin DockerFile-tiedostosta ja työntääksesi sen konttirekisteriin.
+Custom Visionista lataamasi tiedosto oli DockerFile, joka sisältää ohjeet säilön rakentamiseen sekä sovelluskoodin, jota suoritetaan säilön sisällä mukautetun näkömallisi isännöimiseksi. Tiedosto sisältää myös REST-rajapinnan mallin kutsumiseen. Voit Dockerin avulla rakentaa DockerFilesta tunnisteella varustetun säilön ja siirtää sen sitten säilörekisteriisi.
 
-> 🎓 Konteille annetaan tunniste, joka määrittää niiden nimen ja version. Kun sinun täytyy päivittää kontti, voit rakentaa sen samalla tunnisteella mutta uudella versiolla.
+> 🎓 Säilöille annetaan tunniste, joka määrittää niiden nimen ja version. Kun säilö on päivitettävä, voit rakentaa sen samalla tunnisteella mutta uudemmalla versiolla.
 
-1. Avaa terminaali tai komentokehote ja siirry ladatun mallin purkukansioon.
+1. Avaa pääte tai komentokehote ja siirry purettuun mallikansioon, jonka latasit Custom Visionista.
 
-1. Suorita seuraava komento rakentaaksesi ja merkitäksesi kuvan:
+1. Rakenna ja merkitse näköistiedosto suorittamalla seuraava komento:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Korvaa `<platform>` alustalla, jolla kontti suoritetaan. Jos käytät IoT Edgeä Raspberry Pi:llä, aseta tämä `linux/armhf`:ksi, muuten aseta tämä `linux/amd64`:ksi.
+    Korvaa `<platform>` alustalla, jossa tätä säilöä suoritetaan. Jos käytät IoT Edgeä Raspberry Pi -laitteessa, aseta arvoksi `linux/armhf`, muussa tapauksessa aseta arvoksi `linux/amd64`.
 
-    > 💁 Jos suoritat tämän komennon laitteelta, jossa IoT Edge toimii, kuten Raspberry Pi:ltä, voit jättää pois `--platform <platform>`-osan, sillä se oletetaan nykyiseksi alustaksi.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Korvaa `<Container registry name>` konttirekisterisi nimellä.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Jos käytät Linuxia tai Raspberry Pi OS:ää, saatat joutua käyttämään `sudo`-komentoa tämän suorittamiseen.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker rakentaa kuvan ja konfiguroi tarvittavan ohjelmiston. Kuva merkitään nimellä `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ Custom Visionista ladattu tiedosto oli DockerFile, joka sisältää ohjeet konti
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Tehtävä - työnnä konttisi konttirekisteriin
+### Tehtävä – siirrä säilösi säilörekisteriin
 
-1. Käytä seuraavaa komentoa työntääksesi konttisi konttirekisteriin:
+1. Siirrä säilösi säilörekisteriin seuraavalla komennolla:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Korvaa `<Container registry name>` konttirekisterisi nimellä.
+    Korvaa `<Container registry name>` säilörekisterillesi käyttämälläsi nimellä.
 
-    > 💁 Jos käytät Linuxia, saatat joutua käyttämään `sudo`-komentoa tämän suorittamiseen.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Kontti työnnetään konttirekisteriin.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ Custom Visionista ladattu tiedosto oli DockerFile, joka sisältää ohjeet konti
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Vahvista työntö listaamalla kontit rekisterissä seuraavalla komennolla:
+1. Voit varmistaa siirron luettelemalla rekisterissä olevat säilöt seuraavalla komennolla:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Korvaa `<Container registry name>` konttirekisterisi nimellä.
+    Korvaa `<Container registry name>` säilörekisterillesi käyttämälläsi nimellä.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,15 +361,15 @@ Custom Visionista ladattu tiedosto oli DockerFile, joka sisältää ohjeet konti
     classifier
     ```
 
-    Näet luokittelijasi listattuna tulosteessa.
+    Luokittelijasi näkyy tulosteessa.
 
-## Ota konttisi käyttöön
+## Ota säilösi käyttöön
 
-Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa varten sinun täytyy määrittää käyttöönottoilmoitus - JSON-dokumentti, joka listaa moduulit, jotka otetaan käyttöön reunalaitteella.
+Säilösi voidaan nyt ottaa käyttöön IoT Edge -laitteessasi. Käyttöönottoa varten sinun on määritettävä käyttöönottomanifesti – JSON-dokumentti, jossa luetellaan reunalaitteeseen käyttöönotettavat moduulit.
 
-### Tehtävä - luo käyttöönottoilmoitus
+### Tehtävä – luo käyttöönottomanifesti
 
-1. Luo uusi tiedosto nimeltä `deployment.json` jonnekin tietokoneellesi.
+1. Luo uusi tiedosto nimeltä `deployment.json` johonkin tietokoneesi sijaintiin.
 
 1. Lisää tiedostoon seuraava:
 
@@ -441,13 +442,13 @@ Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa 
     }
     ```
 
-    > 💁 Löydät tämän tiedoston [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment)-kansiosta.
+    > 💁 Löydät tämän tiedoston [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) kansiosta.
 
-    Korvaa kolme `<Container registry name>`-esiintymää konttirekisterisi nimellä. Yksi on `ImageClassifier`-moduuliosiossa, kaksi muuta ovat `registryCredentials`-osiossa.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Korvaa `<Container registry password>` `registryCredentials`-osiossa konttirekisterisi salasanalla.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Suorita seuraava komento kansiosta, jossa käyttöönottoilmoitus sijaitsee:
+1. Suorita seuraava komento käyttöönottomanifestin sisältävästä kansiosta:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -457,15 +458,15 @@ Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa 
 
     Korvaa `<hub_name>` IoT Hubisi nimellä.
 
-    Kuvan luokittelijamoduuli otetaan käyttöön reunalaitteellasi.
+    The image classifier module will be deployed to your edge device.
 
-### Tehtävä - varmista, että luokittelija toimii
+### Tehtävä – varmista, että luokittelija on käynnissä
 
-1. Yhdistä IoT Edge -laitteeseen:
+1. Muodosta yhteys IoT Edge -laitteeseen:
 
-    * Jos käytät Raspberry Pi:tä IoT Edgen suorittamiseen, yhdistä ssh:n avulla joko terminaalista tai etä-SSH-istunnon kautta VS Codessa.
-    * Jos suoritat IoT Edgeä Linux-kontissa Windowsissa, seuraa [onnistuneen konfiguraation vahvistusopasta](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) yhdistääksesi IoT Edge -laitteeseen.
-    * Jos suoritat IoT Edgeä virtuaalikoneessa, voit SSH-yhteyden avulla yhdistää koneeseen käyttämällä `adminUsername`- ja `password`-tunnuksia, jotka määritit virtuaalikoneen luomisen yhteydessä, ja käyttämällä joko IP-osoitetta tai DNS-nimeä:
+    * Jos käytät IoT Edgen suorittamiseen Raspberry Pi -laitetta, muodosta yhteys SSH:lla joko päätteestä tai VS Coden etä-SSH-istunnon kautta
+    * Jos käytät IoT Edgeä Windowsin Linux-säilössä, noudata oppaan ohjeita [määrityksen onnistumisen varmistaminen](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) muodostaaksesi yhteyden IoT Edge -laitteeseen.
+    * Jos käytät IoT Edgeä virtuaalikoneessa, voit muodostaa siihen SSH-yhteyden käyttämällä `adminUsername` -tunnusta ja `password` virtuaalikonetta luodessasi määrittämääsi salasanaa sekä IP-osoitetta tai DNS-nimeä:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,17 +478,17 @@ Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa 
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Syötä salasanasi, kun sitä pyydetään.
+        Anna salasanasi, kun sitä pyydetään
 
-1. Kun olet yhdistänyt, suorita seuraava komento saadaksesi IoT Edge -moduulien lista:
+1. Kun yhteys on muodostettu, hae IoT Edge -moduulien luettelo seuraavalla komennolla:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Saatat joutua suorittamaan tämän komennon `sudo`-komennolla.
+    > 💁 Tämä komento on ehkä suoritettava komennolla `sudo`.
 
-    Näet käynnissä olevat moduulit:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -503,7 +504,7 @@ Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa 
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Saatat joutua suorittamaan tämän komennon `sudo`-komennolla.
+    > 💁 Tämä komento on ehkä suoritettava komennolla `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa 
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Tehtävä - testaa kuvien luokittelija
+### Tehtävä – testaa kuvien luokittelijaa
 
-1. Voit käyttää CURL:ia testataksesi kuvien luokittelijaa käyttämällä IoT Edge -agenttia suorittavan tietokoneen IP-osoitetta tai isäntänimeä. Etsi IP-osoite:
+1. Voit testata kuvien luokittelijaa CURL-komennolla käyttämällä IoT Edge -agenttia suorittavan tietokoneen IP-osoitetta tai isäntänimeä. Etsi IP-osoite:
 
-    * Jos olet samalla koneella, jossa IoT Edge toimii, voit käyttää `localhost`-isäntänimeä.
-    * Jos käytät virtuaalikonetta, voit käyttää joko virtuaalikoneen IP-osoitetta tai DNS-nimeä.
-    * Muussa tapauksessa voit hankkia IoT Edgeä suorittavan koneen IP-osoitteen:
-      * Windows 10:ssä seuraa [IP-osoitteen löytämisopasta](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * macOS:ssä seuraa [IP-osoitteen löytämisopasta Macilla](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Linuxissa seuraa osaa yksityisen IP-osoitteen löytämisestä [IP-osoitteen löytämisoppaassa Linuxissa](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Jos käytät samaa konetta, jossa IoT Edge on käynnissä, voit käyttää `localhost` isäntänimenä.
+    * Jos käytät virtuaalikonetta, voit käyttää sen IP-osoitetta tai DNS-nimeä
+    * Muussa tapauksessa voit selvittää IoT Edgeä suorittavan koneen IP-osoitteen seuraavasti:
+      * Jos käytät Windows 10:tä, noudata opasta [IP-osoitteen etsiminen](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Jos käytät macOS:ää, noudata opasta [IP-osoitteen etsiminen Macissa](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Jos käytät Linuxia, katso yksityisen IP-osoitteen etsimistä käsittelevä osio oppaasta [IP-osoitteen etsiminen Linuxissa](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Voit testata konttia paikallisella tiedostolla suorittamalla seuraavan curl-komennon:
+1. Voit testata säilöä paikallisella tiedostolla suorittamalla seuraavan curl-komennon:
 
     ```sh
     curl --location \
@@ -543,7 +544,7 @@ Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa 
 
     Korvaa `<IP address or name>` IoT Edgeä suorittavan tietokoneen IP-osoitteella tai isäntänimellä. Korvaa `<file_Name>` testattavan tiedoston nimellä.
 
-    Näet ennustetulokset tulosteessa:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,50 +569,52 @@ Konttisi voidaan nyt ottaa käyttöön IoT Edge -laitteellasi. Käyttöönottoa 
     }
     ```
 
-    > 💁 Täällä ei tarvitse antaa ennusteavainta, koska tämä ei käytä Azure-resurssia. Sen sijaan turvallisuus konfiguroidaan sisäverkossa sisäisten turvallisuustarpeiden perusteella, eikä julkisen päätepisteen ja API-avaimen avulla.
+    > 💁 Ennusteavainta ei tarvitse antaa, koska tässä ei käytetä Azure-resurssia. Sen sijaan suojaus määritettäisiin sisäisessä verkossa sisäisten suojaustarpeiden mukaan, eikä siinä turvauduttaisi julkiseen päätepisteeseen ja API-avaimeen.
 
 ## Käytä IoT Edge -laitettasi
 
-Nyt kun kuvien luokittelija on otettu käyttöön IoT Edge -laitteella, voit käyttää sitä IoT-laitteestasi.
+Kun kuvien luokittelija on nyt otettu käyttöön IoT Edge -laitteessa, voit käyttää sitä IoT-laitteestasi.
 
-### Tehtävä - käytä IoT Edge -laitettasi
+### Tehtävä – käytä IoT Edge -laitettasi
 
-Käy läpi asiaankuuluva opas kuvien luokittelemiseksi IoT Edge -luokittelijan avulla:
+Käy läpi sopiva opas kuvien luokittelemiseksi IoT Edge -luokittelijalla:
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalinen IoT-laite](single-board-computer.md)
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Yksilevytietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer.md)
 
 ### Mallin uudelleenkoulutus
 
-Yksi haittapuoli kuvien luokittelijoiden suorittamisessa IoT Edgessä on, että ne eivät ole yhteydessä Custom Vision -projektiisi. Jos tarkastelet **Ennusteet**-välilehteä Custom Visionissa, et näe kuvia, jotka on luokiteltu Edge-pohjaisella luokittelijalla.
+Yksi IoT Edgessä suoritettavien kuvien luokittelijoiden haittapuolista on se, etteivät ne ole yhteydessä Custom Vision -projektiisi. Jos katsot Custom Visionin **Predictions** -välilehteä, et näe kuvia, jotka reunapohjainen luokittelija on luokitellut.
 
-Tämä on odotettu toiminta - kuvia ei lähetetä pilveen luokittelua varten, joten ne eivät ole saatavilla pilvessä. Yksi IoT Edgen käytön eduista on yksityisyys, joka varmistaa, että kuvat eivät poistu verkostasi, toinen on offline-työskentely, jolloin ei tarvitse luottaa kuvien lataamiseen, kun laitteella ei ole internetyhteyttä. Haittapuoli on mallin parantaminen - sinun täytyisi toteuttaa toinen tapa tallentaa kuvia, jotka voidaan manuaalisesti luokitella uudelleen mallin parantamiseksi ja uudelleenkouluttamiseksi.
+Näin kuuluukin tapahtua: kuvia ei lähetetä pilveen luokiteltaviksi, joten ne eivät ole käytettävissä pilvessä. IoT Edgen käytön etuna on yksityisyys, sillä kuvat eivät poistu verkostasi. Toinen etu on mahdollisuus työskennellä offline-tilassa, jolloin kuvia ei tarvitse ladata, kun laitteella ei ole internetyhteyttä. Haittapuolena on mallin parantaminen: sinun on toteutettava jokin toinen tapa tallentaa kuvia, jotta ne voidaan luokitella manuaalisesti uudelleen ja parantaa sekä uudelleenkouluttaa kuvien luokittelijaa.
 
-✅ Mieti tapoja ladata kuvia luokittelijan uudelleenkouluttamista varten.
+✅ Mieti, millä tavoilla voisit ladata kuvia luokittelijan uudelleenkoulutusta varten.
 
 ---
 
 ## 🚀 Haaste
 
-AI-mallien suorittaminen reunalaitteilla voi olla nopeampaa kuin pilvessä - verkkoyhteys on lyhyempi. Se voi myös olla hitaampaa, koska mallia suorittava laitteisto ei välttämättä ole yhtä tehokas kuin pilvi.
+Tekoälymallien suorittaminen reunalaitteissa voi olla nopeampaa kuin pilvessä, koska verkkoviive on lyhyempi. Se voi olla myös hitaampaa, sillä mallia suorittava laitteisto ei välttämättä ole yhtä tehokas kuin pilven laitteisto.
 
-Tee ajoituksia ja vertaa, onko kutsu reunalaitteellesi nopeampi vai hitaampi kuin kutsu pilveen? Mieti syitä, jotka selittävät eron tai sen puuttumisen. Tutki tapoja suorittaa AI-malleja nopeammin reunalla käyttämällä erikoistunutta laitteistoa.
+Mittaa suoritusaikoja ja vertaa, onko kutsu reunalaitteeseesi nopeampi vai hitaampi kuin kutsu pilveen. Pohdi, mistä ero tai eron puuttuminen voi johtua. Selvitä, miten tekoälymalleja voi suorittaa reunalaitteissa nopeammin erikoislaitteiston avulla.
 
-## Luentojälkeinen kysely
+## Oppitunnin jälkeinen tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Oppitunnin jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue lisää konteista [OS-tason virtualisoinnin Wikipedia-sivulta](https://wikipedia.org/wiki/OS-level_virtualization).
-* Lue lisää reunalaskennasta, erityisesti siitä, miten 5G voi auttaa laajentamaan reunalaskentaa [NetworkWorldin artikkelissa "Mitä reunalaskenta on ja miksi sillä on merkitystä?"](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Opi lisää tekoälypalvelujen käytöstä IoT Edgessä katsomalla [Microsoft Channel9:n Learn Live -jakso "Opi käyttämään Azure IoT Edgeä valmiiksi rakennetulla tekoälypalvelulla reunalla kielen tunnistamiseen"](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Lue lisää säilöistä [Wikipedian käyttöjärjestelmätason virtualisointia käsittelevältä sivulta](https://wikipedia.org/wiki/OS-level_virtualization)
+* Lue lisää reunalaskennasta ja siitä, miten 5G voi edistää reunalaskentaa [NetworkWorldin artikkelista ”Mitä reunalaskenta on ja miksi sillä on merkitystä?”](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Katso lisätietoja tekoälypalveluiden suorittamisesta IoT Edgessä [Microsoft Channel9:n Learn Live -jaksosta, jossa opetellaan käyttämään Azure IoT Edgeä ennalta määritetyssä reunalaitteen tekoälypalvelussa kielentunnistukseen](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Tehtävä
 
-[Suorita muita palveluja reunalla](assignment.md)
+[Suorita muita palveluita reunalaitteessa](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

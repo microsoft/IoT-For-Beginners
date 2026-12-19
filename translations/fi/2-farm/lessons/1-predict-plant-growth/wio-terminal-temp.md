@@ -1,70 +1,70 @@
-# Mittaa lämpötila - Wio Terminal
+# Lämpötilan mittaaminen – Wio Terminal
 
-Tässä osassa oppituntia lisäät lämpötila-anturin Wio Terminal -laitteeseesi ja luet siitä lämpötilan arvot.
+Tässä oppitunnin osassa lisäät Wio Terminaliin lämpötila-anturin ja luet sen mittaamia lämpötila-arvoja.
 
 ## Laitteisto
 
 Wio Terminal tarvitsee lämpötila-anturin.
 
-Anturi, jota käytät, on [DHT11 kosteus- ja lämpötila-anturi](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), joka yhdistää kaksi anturia yhteen pakettiin. Tämä on melko suosittu, ja markkinoilla on useita antureita, jotka yhdistävät lämpötilan, kosteuden ja joskus myös ilmanpaineen mittauksen. Lämpötila-anturikomponentti on negatiivisen lämpötilakertoimen (NTC) termistori, eli termistori, jonka vastus pienenee lämpötilan noustessa.
+Käyttämäsi anturi on [DHT11-kosteus- ja lämpötila-anturi](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), jossa kaksi anturia on yhdistetty samaan koteloon. Se on varsin yleinen, ja useat kaupallisesti saatavilla olevat anturit yhdistävät lämpötilan, kosteuden ja joskus ilmanpaineen mittauksen. Lämpötila-anturin osa on negatiivisen lämpötilakertoimen (NTC) termistori eli termistori, jonka resistanssi pienenee lämpötilan noustessa.
 
-Kyseessä on digitaalinen anturi, joten siinä on sisäänrakennettu ADC, joka luo digitaalisen signaalin sisältäen lämpötila- ja kosteustiedot, joita mikrokontrolleri voi lukea.
+Tämä on digitaalinen anturi, joten siinä on sisäinen ADC, joka muodostaa digitaalisen signaalin, joka sisältää lämpötila- ja kosteustiedot mikrokontrollerin luettavaksi.
 
-### Yhdistä lämpötila-anturi
+### Lämpötila-anturin liittäminen
 
-Grove-lämpötila-anturi voidaan liittää Wio Terminalin digitaaliseen porttiin.
+Grove-lämpötila-anturin voi liittää Wio Terminalin digitaaliseen porttiin.
 
-#### Tehtävä - yhdistä lämpötila-anturi
+#### Tehtävä – lämpötila-anturin liittäminen
 
-Yhdistä lämpötila-anturi.
+Liitä lämpötila-anturi.
 
 ![Grove-lämpötila-anturi](../../../../../translated_images/fi/grove-dht11.07f8eafceee17004.webp)
 
-1. Työnnä Grove-kaapelin toinen pää kosteus- ja lämpötila-anturin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Liitä Grove-kaapelin toinen pää kosteus- ja lämpötila-anturin liitäntään. Se sopii paikalleen vain yhdellä tavalla.
 
-1. Kun Wio Terminal ei ole kytketty tietokoneeseen tai muuhun virtalähteeseen, yhdistä Grove-kaapelin toinen pää Wio Terminalin oikeanpuoleiseen Grove-liittimeen, kun katsot näyttöä. Tämä on liitin, joka on kauimpana virtapainikkeesta.
+1. Kun Wio Terminal ei ole kytkettynä tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminalin oikeanpuoleiseen Grove-liitäntään, kun katsot näyttöä. Tämä on virtapainikkeesta kauimpana oleva liitäntä.
 
-![Grove-lämpötila-anturi yhdistetty oikeanpuoleiseen liittimeen](../../../../../translated_images/fi/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Oikeanpuoleiseen liitäntään kytketty Grove-lämpötila-anturi](../../../../../translated_images/fi/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Ohjelmoi lämpötila-anturi
+## Lämpötila-anturin ohjelmointi
 
-Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä lämpötila-anturia.
+Nyt Wio Terminal voidaan ohjelmoida käyttämään siihen liitettyä lämpötila-anturia.
 
-### Tehtävä - ohjelmoi lämpötila-anturi
+### Tehtävä: lämpötila-anturin ohjelmointi
 
 Ohjelmoi laite.
 
-1. Luo täysin uusi Wio Terminal -projekti käyttämällä PlatformIO:ta. Nimeä tämä projekti `temperature-sensor`. Lisää koodi `setup`-funktioon sarjaportin konfiguroimiseksi.
+1. Luo PlatformIOlla aivan uusi Wio Terminal -projekti. Anna projektin nimeksi `temperature-sensor`. Lisää koodia `setup` -funktioon sarjaportin määritystä varten.
 
-    > ⚠️ Voit viitata [ohjeisiin PlatformIO-projektin luomisesta projektissa 1, oppitunnilla 1 tarvittaessa](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Voit tarvittaessa tutustua [projektin 1 oppitunnin 1 ohjeisiin PlatformIO-projektin luomisesta](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Lisää kirjastoriippuvuus Seeed Grove -kosteus- ja lämpötila-anturin kirjastolle projektin `platformio.ini`-tiedostoon:
+1. Lisää projektiin riippuvuudeksi Seeed Grove Humidity and Temperature -anturikirjasto `platformio.ini` tiedostoon:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Voit viitata [ohjeisiin kirjastojen lisäämisestä PlatformIO-projektiin projektissa 1, oppitunnilla 4 tarvittaessa](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Voit tarvittaessa tutustua [projektin 1 oppitunnin 4 ohjeisiin kirjastojen lisäämisestä PlatformIO-projektiin](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Lisää seuraavat `#include`-direktiivit tiedoston alkuun, olemassa olevan `#include <Arduino.h>`-direktiivin alle:
+1. Lisää seuraavat `#include` direktiivit tiedoston alkuun nykyisten `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Tämä tuo tiedostot, joita tarvitaan anturin kanssa toimimiseen. `DHT.h`-otsikkotiedosto sisältää koodin itse anturille, ja lisäämällä `SPI.h`-otsikkotiedoston varmistetaan, että anturin kanssa kommunikointiin tarvittava koodi linkitetään sovelluksen kääntämisen yhteydessä.
+    Tämä tuo käyttöön tiedostot, joita tarvitaan anturin kanssa toimimiseen. Otsikkotiedosto `DHT.h` sisältää itse anturin koodin, ja tämän lisääminen `SPI.h` otsikkotiedosto varmistaa, että anturin kanssa keskusteluun tarvittava koodi linkitetään mukaan sovelluksen käännöksen yhteydessä.
 
-1. Ennen `setup`-funktiota, määritä DHT-anturi:
+1. Ennen`setup` -funktiota määritä DHT-anturi:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Tämä määrittää `DHT`-luokan instanssin, joka hallitsee **D**igitaalista **K**osteus- ja **L**ämpötila-anturia. Tämä on liitetty porttiin `D0`, oikeanpuoleiseen Grove-liittimeen Wio Terminalissa. Toinen parametri kertoo koodille, että käytettävä anturi on *DHT11* -anturi - käyttämäsi kirjasto tukee myös muita tämän anturin variantteja.
+    Tämä määrittää luokan ilmentymän, joka hallitsee `DHT` anturia **D**igitaalista **H**ygrometria ja **T**ermometriä. Anturi on liitetty porttiin `D0`, eli Wio Terminalin oikeanpuoleiseen Grove-liitäntään. Toinen parametri kertoo koodille, että käytössä oleva anturi on *DHT11* -anturi – käyttämäsi kirjasto tukee myös tämän anturin muita versioita.
 
-1. Lisää `setup`-funktioon koodi sarjayhteyden asettamiseksi:
+1. -funktiossa lisää koodi sarjayhteyden määrittämiseksi: `setup` -funktioon lisää koodi lämpötila-anturin kutsumiseksi ja lämpötilan tulostamiseksi sarjaporttiin:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Ohjelmoi laite.
     }
     ```
 
-1. Lisää `setup`-funktion loppuun, viimeisen `delay`-kutsun jälkeen, kutsu DHT-anturin käynnistämiseksi:
+1. -funktion loppuun, viimeisen `setup` -kohdan jälkeen, lisää kutsu DHT-anturin käynnistämiseksi: `delay`-funktiossa lisää koodi, joka kutsuu anturia ja tulostaa lämpötilan sarjaporttiin:
 
     ```cpp
     dht.begin();
     ```
 
-1. Lisää `loop`-funktioon koodi, joka kutsuu anturia ja tulostaa lämpötilan sarjaporttiin:
+1. Tämä koodi määrittää tyhjän, kahdesta liukuluvusta koostuvan taulukon ja välittää sen kutsulle `loop` -ilmentymässä. Kutsu täyttää taulukon kahdella arvolla: kosteus sijoitetaan taulukon alkioon 0
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Ohjelmoi laite.
     }
     ```
 
-    Tämä koodi määrittää tyhjän 2 desimaaliluvun taulukon ja välittää sen `readTempAndHumidity`-kutsuun `DHT`-instanssissa. Tämä kutsu täyttää taulukon kahdella arvolla - kosteus menee taulukon 0. kohtaan (muista, että C++-taulukot ovat 0-pohjaisia, joten 0. kohta on taulukon 'ensimmäinen' kohta), ja lämpötila menee 1. kohtaan.
+    Muista, että C++:ssa taulukot alkavat indeksistä 0, joten alkio 0 on taulukon ”ensimmäinen” alkio `readTempAndHumidity` , ja lämpötila sijoitetaan alkioon 1. `DHT` Kokoa koodi ja lataa se Wio Terminaliin. (⚠️ Voit tarvittaessa tutustua)projektin 1 oppitunnin 1 ohjeisiin PlatformIO-projektin luomisesta
 
-    Lämpötila luetaan taulukon 1. kohdasta ja tulostetaan sarjaporttiin.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Lämpötila luetaan Celsius-asteina. Amerikkalaisille, Celsius-arvon muuntamiseksi Fahrenheit-asteiksi jaa Celsius-arvo viidellä, kerro yhdeksällä ja lisää 32. Esimerkiksi lämpötilalukema 20°C muuttuu ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Käännä ja lataa koodi Wio Terminaliin.
+1. Kun koodi on ladattu, voit seurata lämpötilaa sarjamonitorin avulla:
 
-    > ⚠️ Voit viitata [ohjeisiin PlatformIO-projektin luomisesta projektissa 1, oppitunnilla 1 tarvittaessa](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > 💁 Löydät tämän koodin kansiosta [code-temperature](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kun koodi on ladattu, voit seurata lämpötilaa sarjavalvonnan avulla:
+1. wio-terminal
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Ohjelmoi laite.
     Temperature: 24.00°C
     ```
 
-> 💁 Löydät tämän koodin [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) -kansiosta.
+> -kansiosta. [😀 Lämpötila-anturiohjelmasi toimi onnistuneesti/-](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) 😀 Lämpötila-anturiohjelmasi toimi onnistuneesti
 
-😀 Lämpötila-anturin ohjelma onnistui!
+😀 Lämpötila-anturiohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

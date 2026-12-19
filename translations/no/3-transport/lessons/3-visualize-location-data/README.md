@@ -1,14 +1,14 @@
-# Visualisere stedsdata
+# Visualiser posisjonsdata
 
 ![En sketchnote-oversikt over denne leksjonen](../../../../../translated_images/no/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
+> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for å se en større versjon.
 
-Denne videoen gir en oversikt over Azure Maps med IoT, en tjeneste som vil bli dekket i denne leksjonen.
+Denne videoen gir en oversikt over Azure Maps med IoT, en tjeneste som blir gjennomgått i denne leksjonen.
 
-[![Azure Maps - Microsoft Azure Enterprise Location Platform](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps – Microsoft Azures bedriftsplattform for posisjonstjenester](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Klikk på bildet over for å se videoen
+> 🎥 Klikk på bildet ovenfor for å se videoen
 
 ## Quiz før leksjonen
 
@@ -16,24 +16,24 @@ Denne videoen gir en oversikt over Azure Maps med IoT, en tjeneste som vil bli d
 
 ## Introduksjon
 
-I forrige leksjon lærte du hvordan du kan hente GPS-data fra sensorene dine og lagre dem i skyen i en lagringscontainer ved hjelp av serverløs kode. Nå skal du oppdage hvordan du kan visualisere disse punktene på et Azure-kart. Du vil lære hvordan du oppretter et kart på en nettside, lære om GeoJSON-dataformatet og hvordan du bruker det til å plotte alle de innsamlede GPS-punktene på kartet ditt.
+I forrige leksjon lærte du hvordan du kan hente GPS-data fra sensorene dine og lagre dem i skyen i en lagringsbeholder ved hjelp av serverløs kode. Nå skal du oppdage hvordan du visualiserer disse punktene på et Azure-kart. Du lærer hvordan du oppretter et kart på en nettside, om GeoJSON-dataformatet og hvordan du bruker det til å plotte alle GPS-punktene som er samlet inn, på kartet ditt.
 
-I denne leksjonen dekker vi:
+I denne leksjonen skal vi gå gjennom:
 
-* [Hva er datavisualisering](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Karttjenester](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Opprett en Azure Maps-ressurs](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Vis et kart på en nettside](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSON-formatet](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Plot GPS-data på et kart ved hjelp av GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Hva er datavisualisering](#what-is-data-visualization)
+* [Karttjenester](#map-services)
+* [Opprette en Azure Maps-ressurs](#create-an-azure-maps-resource)
+* [Vise et kart på en nettside](#show-a-map-on-a-web-page)
+* [GeoJSON-formatet](#the-geojson-format)
+* [Plotte GPS-data på et kart ved hjelp av GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Denne leksjonen vil involvere en liten mengde HTML og JavaScript. Hvis du ønsker å lære mer om webutvikling med HTML og JavaScript, sjekk ut [Webutvikling for nybegynnere](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Denne leksjonen innebærer litt HTML og JavaScript. Hvis du vil lære mer om webutvikling med HTML og JavaScript, kan du ta en titt på [Webutvikling for nybegynnere](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## Hva er datavisualisering
 
-Datavisualisering, som navnet antyder, handler om å visualisere data på måter som gjør det enklere for mennesker å forstå. Det er vanligvis assosiert med diagrammer og grafer, men det er enhver måte å visuelt representere data på for å hjelpe mennesker med å ikke bare forstå dataene bedre, men også ta beslutninger.
+Datavisualisering handler, som navnet antyder, om å visualisere data på måter som gjør dem lettere å forstå for mennesker. Det forbindes vanligvis med diagrammer og grafer, men kan være enhver visuell framstilling av data som ikke bare hjelper mennesker med å forstå dataene bedre, men også med å ta beslutninger.
 
-La oss ta et enkelt eksempel - i gårdsprosjektet samlet du inn data om jordfuktighet. En tabell med jordfuktighetsdata samlet inn hver time for 1. juni 2021 kan se slik ut:
+Et enkelt eksempel: I gårdsprosjektet samlet du inn målinger av jordfuktighet. En tabell med jordfuktighetsdata samlet inn hver time 1. juni 2021 kan se omtrent slik ut:
 
 | Dato             | Måling |
 | ---------------- | ------: |
@@ -62,47 +62,47 @@ La oss ta et enkelt eksempel - i gårdsprosjektet samlet du inn data om jordfukt
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Som menneske kan det være vanskelig å forstå disse dataene. Det er en vegg av tall uten noen mening. Som et første steg for å visualisere disse dataene, kan de plottes på et linjediagram:
+Det kan være vanskelig for et menneske å forstå disse dataene. Det er en vegg av tall uten noen tydelig mening. Som et første skritt i visualiseringen av disse dataene kan de plottes i et linjediagram:
 
-![Et linjediagram av dataene ovenfor](../../../../../translated_images/no/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Et linjediagram over dataene ovenfor](../../../../../translated_images/no/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Dette kan forbedres ytterligere ved å legge til en linje som indikerer når det automatiske vanningssystemet ble slått på ved en jordfuktighetsmåling på 450:
+Dette kan forbedres ytterligere ved å legge til en linje som viser når det automatiske vanningssystemet ble slått på ved en jordfuktighetsmåling på 450:
 
-![Et linjediagram av jordfuktighet med en linje ved 450](../../../../../translated_images/no/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Et linjediagram over jordfuktigheten med en linje ved 450](../../../../../translated_images/no/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Dette diagrammet viser raskt ikke bare hva jordfuktighetsnivåene var, men også punktene der vanningssystemet ble slått på.
+Dette diagrammet viser raskt både hva jordfuktighetsnivåene var, og når vanningssystemet ble slått på.
 
-Diagrammer er ikke det eneste verktøyet for å visualisere data. IoT-enheter som sporer værforhold kan ha web- eller mobilapper som visualiserer værforhold ved hjelp av symboler, som et sky-symbol for overskyede dager, en regnsky for regnværsdager, og så videre. Det finnes et stort antall måter å visualisere data på, noen seriøse, andre morsomme.
+Diagrammer er ikke det eneste verktøyet for å visualisere data. IoT-enheter som registrerer været, kan ha nettapper eller mobilapper som visualiserer værforhold ved hjelp av symboler, for eksempel et skysymbol for overskyede dager, en regnsky for regnværsdager og så videre. Det finnes et enormt antall måter å visualisere data på; noen er seriøse, andre morsomme.
 
-✅ Tenk på måter du har sett data visualisert. Hvilke metoder har vært de tydeligste og gjort det enklest å ta beslutninger?
+✅ Tenk på måter du har sett data bli visualisert på. Hvilke metoder har vært tydeligst og gjort det mulig for deg å ta beslutninger raskest?
 
-De beste visualiseringene lar mennesker ta beslutninger raskt. For eksempel, å ha en vegg av målere som viser alle slags avlesninger fra industrielt utstyr er vanskelig å prosessere, men et blinkende rødt lys når noe går galt lar en person ta en beslutning. Noen ganger er den beste visualiseringen et blinkende lys!
+De beste visualiseringene gjør det mulig for mennesker å ta beslutninger raskt. Det er for eksempel vanskelig å tolke en vegg av målere som viser alle slags målinger fra industrimaskiner, men et blinkende rødt lys når noe går galt gjør det mulig for et menneske å ta en beslutning. Noen ganger er den beste visualiseringen et blinkende lys!
 
-Når du arbeider med GPS-data, kan den tydeligste visualiseringen være å plotte dataene på et kart. Et kart som viser leveringsbiler, for eksempel, kan hjelpe arbeidere på et behandlingsanlegg med å se når biler vil ankomme. Hvis dette kartet viser mer enn bare bilder av biler på deres nåværende lokasjoner, men også gir en idé om innholdet i en bil, kan arbeiderne på anlegget planlegge deretter - hvis de ser en kjølebil i nærheten, vet de at de må forberede plass i et kjølerom.
+Når du arbeider med GPS-data, kan den tydeligste visualiseringen være å plotte dataene på et kart. Et kart som for eksempel viser varebiler, kan hjelpe ansatte på et distribusjonsanlegg med å se når bilene kommer fram. Hvis kartet viser mer enn bare bilder av bilene på de nåværende stedene deres, og også gir en idé om hva en bil frakter, kan de ansatte på anlegget planlegge deretter. Hvis de ser at en kjølebil er i nærheten, vet de at de må gjøre klar plass i et kjølerom.
 
 ## Karttjenester
 
-Å jobbe med kart er en interessant øvelse, og det finnes mange alternativer å velge mellom, som Bing Maps, Leaflet, Open Street Maps og Google Maps. I denne leksjonen vil du lære om [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) og hvordan de kan vise GPS-dataene dine.
+Det er interessant å arbeide med kart, og det finnes mange å velge mellom, for eksempel Bing Maps, Leaflet, Open Street Maps og Google Maps. I denne leksjonen skal du lære om [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) og hvordan tjenesten kan vise GPS-dataene dine.
 
 ![Azure Maps-logoen](../../../../../translated_images/no/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps er "en samling av geospatiale tjenester og SDK-er som bruker oppdatert kartdata for å gi geografisk kontekst til web- og mobilapplikasjoner." Utviklere får verktøy for å lage vakre, interaktive kart som kan gjøre ting som å gi anbefalte trafikkruter, gi informasjon om trafikkhendelser, innendørs navigasjon, søkefunksjoner, høydeinformasjon, værdata og mer.
+Azure Maps er «en samling geospatiale tjenester og SDK-er som bruker oppdaterte kartdata til å gi geografisk kontekst til nett- og mobilapper». Utviklere får verktøy til å lage flotte, interaktive kart som kan gjøre ting som å foreslå trafikkruter, gi informasjon om trafikkhendelser, tilby innendørsnavigasjon, søkefunksjoner, høydeinformasjon, værtjenester med mer.
 
-✅ Eksperimenter med noen [kartkodeeksempler](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Prøv noen [kodeeksempler for kart](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Du kan vise kartene som et blankt lerret, fliser, satellittbilder, satellittbilder med veier overlagt, ulike typer gråtonede kart, kart med skygge for å vise høyde, nattvisningskart og et høy-kontrast-kart. Du kan få sanntidsoppdateringer på kartene dine ved å integrere dem med [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Du kan kontrollere oppførselen og utseendet til kartene dine ved å aktivere ulike kontroller som lar kartet reagere på hendelser som klyping, dra og klikk. For å kontrollere utseendet til kartet ditt, kan du legge til lag som inkluderer bobler, linjer, polygoner, varmekart og mer. Hvilken stil av kart du implementerer avhenger av ditt valg av SDK.
+Du kan vise kartene som et tomt lerret, fliser, satellittbilder, satellittbilder med veier lagt over, ulike typer gråtonekart, kart med skyggelagt relieff som viser høyde, nattkart og kart med høy kontrast. Du kan få sanntidsoppdateringer på kartene dine ved å integrere dem med [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Du kan styre hvordan kartene oppfører seg og ser ut ved å aktivere ulike kontroller, slik at kartet kan reagere på hendelser som klyping, draing og klikk. Du kan styre utseendet på kartet ved å legge til lag med blant annet bobler, linjer, polygoner og varmekart. Hvilken kartstil du implementerer, avhenger av hvilket SDK du velger.
 
-Du kan få tilgang til Azure Maps API-er ved å bruke [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), eller, hvis du bygger en mobilapp, [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Du kan få tilgang til Azure Maps-API-er ved å bruke tjenestens [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), tjenestens [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), eller, hvis du bygger en mobilapp, tjenestens [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-I denne leksjonen vil du bruke web-SDK for å tegne et kart og vise GPS-lokasjonens bane fra sensoren din.
+I denne leksjonen bruker du web-SDK-et til å tegne et kart og vise banen til sensorens GPS-posisjon.
 
-## Opprett en Azure Maps-ressurs
+## Opprette en Azure Maps-ressurs
 
-Ditt første steg er å opprette en Azure Maps-konto.
+Det første trinnet er å opprette en Azure Maps-konto.
 
-### Oppgave - opprett en Azure Maps-ressurs
+### Oppgave – opprett en Azure Maps-ressurs
 
-1. Kjør følgende kommando fra Terminal eller Kommandolinje for å opprette en Azure Maps-ressurs i ressursgruppen `gps-sensor`:
+1. Kjør følgende kommando fra Terminal eller ledeteksten for å opprette en Azure Maps-ressurs i `gps-sensor` ressursgruppen din:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Ditt første steg er å opprette en Azure Maps-konto.
                            --sku S1
     ```
 
-    Dette vil opprette en Azure Maps-ressurs kalt `gps-sensor`. Nivået som brukes er `S1`, som er et betalt nivå som inkluderer en rekke funksjoner, men med en sjenerøs mengde gratis kall.
+    Dette oppretter en Azure Maps-ressurs med navnet `gps-sensor`. Nivået som brukes, er `S1`, som er et betalt nivå med en rekke funksjoner, men som inkluderer et raust antall kostnadsfrie kall.
 
-    > 💁 For å se kostnaden ved å bruke Azure Maps, sjekk ut [prissiden for Azure Maps](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Du vil trenge en API-nøkkel for kartressursen. Bruk følgende kommando for å hente denne nøkkelen:
+1. Du trenger en API-nøkkel for kartressursen. Kjør følgende kommando for å hente denne nøkkelen:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Ditt første steg er å opprette en Azure Maps-konto.
                               --output table
     ```
 
-    Ta en kopi av verdien `PrimaryKey`.
+    Ta en kopi av `PrimaryKey` verdien.
 
-## Vis et kart på en nettside
+## Vise et kart på en nettside
 
-Nå kan du ta neste steg, som er å vise kartet ditt på en nettside. Vi vil bruke kun én `html`-fil for din lille webapp; husk at i et produksjons- eller teammiljø vil webappen din mest sannsynlig ha flere bevegelige deler!
+Nå kan du gå videre til neste trinn, som er å vise kartet på en nettside. Vi bruker bare én `html` fil til den lille nettappen din. Husk at nettappen din sannsynligvis vil bestå av flere deler i et produksjons- eller teammiljø!
 
-### Oppgave - vis et kart på en nettside
+### Oppgave – vis et kart på en nettside
 
-1. Opprett en fil kalt index.html i en mappe et sted på din lokale datamaskin. Legg til HTML-markup for å holde et kart:
+1. Opprett en fil som heter index.html i en mappe et sted på den lokale datamaskinen din. Legg til HTML-markering som inneholder et kart:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Nå kan du ta neste steg, som er å vise kartet ditt på en nettside. Vi vil bru
     </html>
     ```
 
-    Kartet vil lastes inn i `div`-en `myMap`. Noen få stiler lar det dekke bredden og høyden på siden.
+    Kartet lastes inn i `myMap` `div`. Noen få stiler gjør at det fyller bredden og høyden på siden.
 
-    > 🎓 En `div` er en seksjon av en nettside som kan navngis og styles.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Under den åpne `<head>`-taggen, legg til et eksternt stilark for å kontrollere kartvisningen, og et eksternt skript fra Web SDK for å håndtere oppførselen:
+1. Under den innledende `<head>` -taggen legger du til et eksternt stilark for å styre kartvisningen, og et eksternt skript fra Web SDK-et for å styre oppførselen:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Dette stilarket inneholder innstillingene for hvordan kartet ser ut, og skriptfilen inneholder kode for å laste inn kartet. Å legge til denne koden er likt som å inkludere C++-headerfiler eller importere Python-moduler.
+    Dette stilarket inneholder innstillingene for hvordan kartet ser ut, og skriptfilen inneholder kode for å laste inn kartet. Å legge til denne koden ligner på å inkludere C++-headerfiler eller importere Python-moduler.
 
-1. Under det skriptet, legg til en skriptblokk for å starte kartet.
+1. Under dette skriptet legger du til en skriptblokk for å starte kartet.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Nå kan du ta neste steg, som er å vise kartet ditt på en nettside. Vi vil bru
     </script>
     ```
 
-    Erstatt `<subscription_key>` med API-nøkkelen for din Azure Maps-konto.
+    Erstatt `<subscription_key>` med API-nøkkelen for Azure Maps-kontoen din.
 
-    Hvis du åpner `index.html`-siden din i en nettleser, bør du se et kart lastet inn, fokusert på Seattle-området.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Et kart som viser Seattle, en by i delstaten Washington, USA](../../../../../translated_images/no/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/no/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Eksperimenter med zoom- og senterparametrene for å endre kartvisningen. Du kan legge til ulike koordinater som tilsvarer dataens breddegrad og lengdegrad for å re-sentrere kartet.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 En bedre måte å jobbe med webapper lokalt på er å installere [http-server](https://www.npmjs.com/package/http-server). Du vil trenge [node.js](https://nodejs.org/) og [npm](https://www.npmjs.com/) installert før du bruker dette verktøyet. Når disse verktøyene er installert, kan du navigere til plasseringen av `index.html`-filen din og skrive `http-server`. Webappen vil åpne seg på en lokal webserver [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 En bedre måte å arbeide med nettapper lokalt på er å installere [http-server](https://www.npmjs.com/package/http-server). Du trenger [node.js](https://nodejs.org/) og [npm](https://www.npmjs.com/) installert før du bruker dette verktøyet. Når disse verktøyene er installert, kan du gå til plasseringen til `index.html` -filen og skrive `http-server`. Nettappen åpnes på en lokal webserver [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## GeoJSON-formatet
 
-Nå som du har webappen din på plass med kartet vist, må du hente GPS-data fra lagringskontoen din og vise det i et lag med markører oppå kartet. Før vi gjør det, la oss se på [GeoJSON](https://wikipedia.org/wiki/GeoJSON)-formatet som kreves av Azure Maps.
+Nå som du har satt opp nettappen din og kartet vises, må du hente ut GPS-data fra lagringskontoen og vise dem som et lag med markører oppå kartet. Før vi gjør det, skal vi se på [GeoJSON](https://wikipedia.org/wiki/GeoJSON) -formatet som Azure Maps krever.
 
-[GeoJSON](https://geojson.org/) er en åpen standard JSON-spesifikasjon med spesiell formatering designet for å håndtere geografisk-spesifikke data. Du kan lære om det ved å teste eksempeldata ved hjelp av [geojson.io](https://geojson.io), som også er et nyttig verktøy for å feilsøke GeoJSON-filer.
+[GeoJSON](https://geojson.org/) er en åpen JSON-standardspesifikasjon med en bestemt formatering som er utviklet for å håndtere geografiske data. Du kan lære mer om den ved å teste eksempeldata ved hjelp av [geojson.io](https://geojson.io), som også er et nyttig verktøy for å feilsøke GeoJSON-filer.
 
-Eksempel på GeoJSON-data ser slik ut:
+Eksempeldata i GeoJSON ser slik ut:
 
 ```json
 {
@@ -217,22 +217,23 @@ Eksempel på GeoJSON-data ser slik ut:
 }
 ```
 
-Av spesiell interesse er måten dataene er nestet som en `Feature` innenfor en `FeatureCollection`. Innenfor det objektet finnes `geometry` med `coordinates` som indikerer breddegrad og lengdegrad.
+Det som er spesielt interessant, er hvordan dataene er nøstet som et `Feature` inni et `FeatureCollection`. I dette objektet finner du `geometry` med `coordinates` som angir breddegrad og lengdegrad.
 
-✅ Når du bygger GeoJSON-en din, vær oppmerksom på rekkefølgen av `latitude` og `longitude` i objektet, ellers vil punktene dine ikke vises der de skal! GeoJSON forventer data i rekkefølgen `lon,lat` for punkter, ikke `lat,lon`.
+✅ Når du bygger GeoJSON-en din, må du være oppmerksom på rekkefølgen på `latitude` og `longitude` i objektet, ellers vises ikke punktene der de skal! GeoJSON forventer data i rekkefølgen `lon,lat` for punkter, ikke `lat,lon`.
 
-`Geometry` kan ha ulike typer, som et enkelt punkt eller en polygon. I dette eksemplet er det et punkt med to spesifiserte koordinater, lengdegrad og breddegrad.
-✅ Azure Maps støtter standard GeoJSON pluss noen [utvidede funksjoner](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), inkludert muligheten til å tegne sirkler og andre geometriske figurer.
+`Geometry` kan ha ulike typer, for eksempel et enkelt punkt eller en polygon. I dette eksempelet er det et punkt med to koordinater angitt: lengdegraden og breddegraden.
 
-## Plot GPS-data på et kart ved hjelp av GeoJSON
+✅ Azure Maps støtter standard-GeoJSON i tillegg til noen [utvidede funksjoner](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) som blant annet gjør det mulig å tegne sirkler og andre geometriske former.
 
-Nå er du klar til å bruke data fra lagringen du opprettet i forrige leksjon. Som en påminnelse er dataene lagret som en rekke filer i blob-lagring, så du må hente filene og analysere dem slik at Azure Maps kan bruke dataene.
+## Plotte GPS-data på et kart ved hjelp av GeoJSON
 
-### Oppgave - konfigurer lagring for tilgang fra en nettside
+Nå er du klar til å bruke data fra lagringen du satte opp i forrige leksjon. Som en påminnelse er dataene lagret som en rekke filer i blob-lagringen, så du må hente filene og analysere dem slik at Azure Maps kan bruke dataene.
 
-Hvis du prøver å hente data fra lagringen din, kan det hende du blir overrasket over å se feil i nettleserens konsoll. Dette skyldes at du må sette tillatelser for [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) på denne lagringen for å tillate eksterne webapplikasjoner å lese dataene.
+### Oppgave – konfigurer lagring slik at den kan åpnes fra en nettside
 
-> 🎓 CORS står for "Cross-Origin Resource Sharing" og må vanligvis settes eksplisitt i Azure av sikkerhetsgrunner. Det forhindrer uventede nettsteder fra å få tilgang til dataene dine.
+Hvis du sender en forespørsel til lagringen for å hente dataene, kan du bli overrasket over å se feil i konsollen i nettleseren. Det skyldes at du må angi tillatelser for [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) for denne lagringen, slik at eksterne nettapper kan lese dataene.
+
+> 🎓 CORS står for «Cross-Origin Resource Sharing» og må vanligvis angis eksplisitt i Azure av sikkerhetshensyn. Det hindrer nettsteder du ikke forventer, i å få tilgang til dataene dine.
 
 1. Kjør følgende kommando for å aktivere CORS:
 
@@ -246,11 +247,11 @@ Hvis du prøver å hente data fra lagringen din, kan det hende du blir overraske
 
     Erstatt `<storage_name>` med navnet på lagringskontoen din. Erstatt `<key1>` med kontonøkkelen for lagringskontoen din.
 
-    Denne kommandoen tillater at ethvert nettsted (jokertegnet `*` betyr hvilket som helst) kan gjøre en *GET*-forespørsel, altså hente data, fra lagringskontoen din. `--services b` betyr at denne innstillingen kun gjelder for blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Oppgave - last inn GPS-data fra lagring
+### Oppgave – last GPS-dataene fra lagringen
 
-1. Erstatt hele innholdet i `init`-funksjonen med følgende kode:
+1. Erstatt hele innholdet i `init` -funksjonen med følgende kode:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Hvis du prøver å hente data fra lagringen din, kan det hende du blir overraske
     })
     ```
 
-    Erstatt `<storage_name>` med navnet på lagringskontoen din. Erstatt `<subscription_key>` med API-nøkkelen for din Azure Maps-konto.
+    Erstatt `<storage_name>` med navnet på lagringskontoen din. Erstatt `<subscription_key>` med API-nøkkelen for Azure Maps-kontoen din.
 
-    Det skjer flere ting her. Først henter koden GPS-dataene dine fra blob-beholderen ved hjelp av en URL-endepunkt som bygges ved hjelp av lagringskontonavnet ditt. Denne URL-en henter fra `gps-data`, som indikerer at ressursen er en beholder (`restype=container`), og lister informasjon om alle blobene. Denne listen returnerer ikke selve blobene, men gir en URL for hver blob som kan brukes til å laste inn blob-dataene.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Du kan lime inn denne URL-en i nettleseren din for å se detaljer om alle blobene i beholderen din. Hver post vil ha en `Url`-egenskap som du også kan laste inn i nettleseren for å se innholdet i bloben.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Deretter laster koden inn hver blob ved å kalle en `loadJSON`-funksjon, som vil bli opprettet neste. Den oppretter deretter kartkontrollen og legger til kode i `ready`-hendelsen. Denne hendelsen kalles når kartet vises på nettsiden.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    `Ready`-hendelsen oppretter en Azure Maps-datakilde - en beholder som inneholder GeoJSON-data som vil bli fylt inn senere. Denne datakilden brukes deretter til å opprette et boblelag - altså et sett med sirkler på kartet sentrert over hvert punkt i GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Legg til `loadJSON`-funksjonen i skriptblokken din, under `init`-funksjonen:
+1. Legg til `loadJSON` -funksjonen i skriptblokken, nedenfor `init` -funksjonen:
 
     ```javascript
     var map, features;
@@ -314,30 +315,31 @@ Hvis du prøver å hente data fra lagringen din, kan det hende du blir overraske
     }    
     ```
 
-    Denne funksjonen kalles av hente-rutinen for å analysere JSON-dataene og konvertere dem til å leses som lengde- og breddegrader i GeoJSON-format. Når de er analysert, settes dataene som en del av en GeoJSON `Feature`. Kartet vil bli initialisert, og små bobler vil dukke opp langs stien dataene dine plotter:
+    Denne funksjonen kalles av henteprosedyren for å gå gjennom JSON-dataene og konvertere dem, slik at de kan leses som lengde- og breddegradskoordinater i GeoJSON-format.
+    Når dataene er analysert, blir de angitt som en del av en GeoJSON `Feature`. Kartet initialiseres, og små bobler vises langs banen dataene dine tegner opp:
 
-1. Last inn HTML-siden i nettleseren din. Den vil laste inn kartet, deretter laste inn all GPS-data fra lagringen og plotte det på kartet.
+1. Åpne HTML-siden i nettleseren. Kartet lastes inn, deretter lastes alle GPS-dataene fra lagringen, og de tegnes inn på kartet.
 
-    ![Et kart over Saint Edward State Park nær Seattle, med sirkler som viser en sti rundt kanten av parken](../../../../../translated_images/no/map-path.896832e72dc696ff.webp)
+    ![Et kart over Saint Edward State Park nær Seattle, med sirkler som viser en bane langs kanten av parken](../../../../../translated_images/no/map-path.896832e72dc696ff.webp)
 
-> 💁 Du finner denne koden i [code](../../../../../3-transport/lessons/3-visualize-location-data/code)-mappen.
+> 💁 Du finner denne koden i [kode](../../../../../3-transport/lessons/3-visualize-location-data/code) -mappen.
 
 ---
 
 ## 🚀 Utfordring
 
-Det er fint å kunne vise statiske data på et kart som markører. Kan du forbedre denne webapplikasjonen til å legge til animasjon og vise stien til markørene over tid, ved hjelp av de tidsstemplede JSON-filene? Her er [noen eksempler](https://azuremapscodesamples.azurewebsites.net/) på bruk av animasjon i kart.
+Det er fint å kunne vise statiske data på et kart som markører. Kan du forbedre denne nettappen ved å legge til animasjon og vise markørenes bane over tid ved hjelp av JSON-filene med tidsstempler? Her er [noen eksempler](https://azuremapscodesamples.azurewebsites.net/) på bruk av animasjon i kart.
 
-## Quiz etter leksjonen
+## Quiz etter forelesningen
 
-[Quiz etter leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Quiz etter forelesningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Gjennomgang og selvstudium
+## Repetisjon og selvstudium
 
 Azure Maps er spesielt nyttig for arbeid med IoT-enheter.
 
-* Undersøk noen av bruksområdene i [Azure Maps-dokumentasjonen på Microsoft Docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Fordyp deg i kartlegging og veipunkter med [opprett din første ruteplanleggingsapp med Azure Maps selvstyrt læringsmodul på Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Undersøk noen av bruksområdene i [Azure Maps-dokumentasjonen på Microsoft Learn](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Fordyp kunnskapen din om kartlaging og veipunkter med [den selvstyrte læringsmodulen «Create your first route finding app with Azure Maps» på Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Oppgave
 
@@ -345,5 +347,7 @@ Azure Maps er spesielt nyttig for arbeid med IoT-enheter.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

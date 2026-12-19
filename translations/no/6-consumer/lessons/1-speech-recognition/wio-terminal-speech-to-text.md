@@ -1,16 +1,16 @@
-# Tale til tekst - Wio Terminal
+# Tale til tekst – Wio Terminal
 
-I denne delen av leksjonen skal du skrive kode for å konvertere tale i det innspilte lydopptaket til tekst ved hjelp av taleservicen.
+I denne delen av leksjonen skal du skrive kode som konverterer tale i det innspilte lydopptaket til tekst ved hjelp av taletjenesten.
 
-## Send lyden til taleservicen
+## Send lyden til taletjenesten
 
-Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservicen må du først be om en tilgangstoken, og deretter bruke denne tokenen for å få tilgang til REST API. Disse tilgangstokenene utløper etter 10 minutter, så koden din bør be om dem regelmessig for å sikre at de alltid er oppdaterte.
+Lyden kan sendes til taletjenesten ved hjelp av REST API-et. For å bruke taletjenesten må du først be om et tilgangstoken, og deretter bruke dette tokenet til å få tilgang til REST API-et. Tilgangstokenene utløper etter 10 minutter, så koden bør be om nye tokener jevnlig for å sikre at de alltid er oppdaterte.
 
-### Oppgave - få en tilgangstoken
+### Oppgave – hent et tilgangstoken
 
-1. Åpne prosjektet `smart-timer` hvis det ikke allerede er åpent.
+1. Åpne `smart-timer` prosjektet hvis det ikke allerede er åpent.
 
-1. Legg til følgende bibliotekavhengigheter i `platformio.ini`-filen for å få tilgang til WiFi og håndtere JSON:
+1. Legg til følgende biblioteksavhengigheter i `platformio.ini` filen for å få tilgang til WiFi og håndtere JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Legg til følgende kode i `config.h`-headerfilen:
+1. Legg til følgende kode i `config.h` headerfilen:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Erstatt `<SSID>` og `<PASSWORD>` med de relevante verdiene for ditt WiFi.
+    Erstatt `<SSID>` og `<PASSWORD>` med de riktige verdiene for WiFi-nettverket ditt.
 
-    Erstatt `<API_KEY>` med API-nøkkelen for ressursen din i taleservicen. Erstatt `<LOCATION>` med plasseringen du brukte da du opprettet ressursen i taleservicen.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Erstatt `<LANGUAGE>` med lokalitetsnavnet for språket du skal snakke på, for eksempel `en-GB` for engelsk eller `zn-HK` for kantonesisk. Du finner en liste over støttede språk og deres lokalitetsnavn i [dokumentasjonen for språk- og stemmestøtte på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Konstanten `TOKEN_URL` er URL-en til tokenutstederen uten plasseringen. Denne vil bli kombinert med plasseringen senere for å få den fullstendige URL-en.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Akkurat som ved tilkobling til Custom Vision, må du bruke en HTTPS-tilkobling for å koble til tokenutstedelsestjenesten. Legg til følgende kode på slutten av `config.h`:
+1. Akkurat som når du kobler til Custom Vision, må du bruke en HTTPS-tilkobling for å koble til tjenesten som utsteder tokenet. På slutten av `config.h`legger du til følgende kode:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Dette er det samme sertifikatet du brukte da du koblet til Custom Vision.
+    Dette er det samme sertifikatet som du brukte da du koblet til Custom Vision.
 
-1. Legg til en inkludering for WiFi-headerfilen og config-headerfilen øverst i `main.cpp`-filen:
+1. Legg til include-direktiver for WiFi-headerfilen og konfigurasjonsheaderfilen øverst i `main.cpp` filen:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     #include "config.h"
     ```
 
-1. Legg til kode for å koble til WiFi i `main.cpp` over `setup`-funksjonen:
+1. Legg til kode for å koble til WiFi i `main.cpp` over `setup` funksjonen:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-1. Kall denne funksjonen fra `setup`-funksjonen etter at serietilkoblingen er opprettet:
+1. Kall denne funksjonen fra `setup` funksjonen etter at den serielle tilkoblingen er opprettet:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Opprett en ny headerfil i `src`-mappen kalt `speech_to_text.h`. I denne headerfilen legger du til følgende kode:
+1. Opprett en ny headerfil i `src` mappen som heter `speech_to_text.h`. Legg til følgende kode i denne headerfilen:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     SpeechToText speechToText;
     ```
 
-    Dette inkluderer noen nødvendige headerfiler for en HTTP-tilkobling, konfigurasjon og `mic.h`-headerfilen, og definerer en klasse kalt `SpeechToText`, før den erklærer en instans av denne klassen som kan brukes senere.
+    Dette inkluderer noen nødvendige headerfiler for en HTTP-tilkobling, konfigurasjon og `mic.h` headerfilen, og definerer en klasse som heter `SpeechToText`, før det deklareres en forekomst av klassen som kan brukes senere.
 
-1. Legg til følgende to felt i den private delen av denne klassen:
+1. Legg til følgende to felt i `private` delen av denne klassen:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` er en WiFi-klient som bruker HTTPS og vil bli brukt til å hente tilgangstokenet. Dette tokenet vil deretter bli lagret i `_access_token`.
+    er en WiFi-klient som bruker HTTPS, og som skal brukes til å hente tilgangstokenet. Dette tokenet lagres deretter i `_token_client` Den `_access_token`.
 
-1. Legg til følgende metode i den private delen:
+1. Legg til følgende metode i `private` delen:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-    Denne koden bygger URL-en for tokenutstederens API ved hjelp av plasseringen til taleserviceressursen. Den oppretter deretter en `HTTPClient` for å gjøre webforespørselen, og setter den opp til å bruke WiFi-klienten konfigurert med sertifikatet for tokenendepunktet. Den setter API-nøkkelen som en header for forespørselen. Deretter gjør den en POST-forespørsel for å få sertifikatet, og prøver på nytt hvis det oppstår feil. Til slutt returneres tilgangstokenet.
+    Denne koden bygger URL-en for API-et som utsteder tokenet, ved hjelp av plasseringen til taleressursen. Deretter oppretter den en `HTTPClient` for å sende en nettforespørsel, og konfigurerer den til å bruke WiFi-klienten som er satt opp med sertifikatet for tokenendepunktene. API-nøkkelen angis som en header for kallet. Deretter sendes en POST-forespørsel for å hente sertifikatet, med nye forsøk hvis det oppstår feil. Til slutt returneres tilgangstokenet.
 
-1. I den offentlige delen legger du til en metode for å hente tilgangstokenet. Dette vil være nødvendig i senere leksjoner for å konvertere tekst til tale.
+1. I `public` delen legger du til en metode for å hente tilgangstokenet. Denne blir nødvendig i senere leksjoner for å konvertere tekst til tale.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-1. I den offentlige delen legger du til en `init`-metode som setter opp tokenklienten:
+1. I `public` delen legger du til en `init` metode som konfigurerer tokenklienten:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-    Denne setter sertifikatet på WiFi-klienten og henter deretter tilgangstokenet.
+    Dette angir sertifikatet på WiFi-klienten og henter deretter tilgangstokenet.
 
-1. I `main.cpp` legger du til denne nye headerfilen i inkluderingsdirektivene:
+1. I `main.cpp`legger du til denne nye headerfilen blant include-direktivene:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Initialiser `SpeechToText`-klassen på slutten av `setup`-funksjonen, etter `mic.init`-kallet, men før `Ready` skrives til seriemonitoren:
+1. Initialiser `SpeechToText` klassen på slutten av `setup` funksjonen, etter kallet til `mic.init` men før `Ready` skrives til den serielle monitoren:
 
     ```cpp
     speechToText.init();
     ```
 
-### Oppgave - les lyd fra flashminne
+### Oppgave – les lyd fra flash-minnet
 
-1. I en tidligere del av denne leksjonen ble lyden tatt opp til flashminnet. Denne lyden må sendes til taleservicens REST API, så den må leses fra flashminnet. Den kan ikke lastes inn i en buffer i minnet, da den ville vært for stor. Klassen `HTTPClient` som gjør REST-kall kan strømme data ved hjelp av en Arduino Stream - en klasse som kan laste data i små biter og sende dem én om gangen som en del av forespørselen. Hver gang du kaller `read` på en stream, returnerer den neste blokk med data. En Arduino-stream kan opprettes som kan lese fra flashminnet. Opprett en ny fil kalt `flash_stream.h` i `src`-mappen, og legg til følgende kode i den:
+1. I en tidligere del av denne leksjonen ble lyden tatt opp til flash-minnet. Denne lyden må sendes til Speech Services REST API, så den må leses fra flash-minnet. Den kan ikke lastes inn i en buffer i minnet, siden den ville vært for stor. Klassen `HTTPClient` som utfører REST-kall, kan strømme data ved hjelp av en Arduino Stream – en klasse som kan laste inn data i små blokker og sende blokkene én om gangen som en del av forespørselen. Hver gang du kaller `read` på en strøm, returnerer den den neste datablokken. Du kan opprette en Arduino-strøm som leser fra flash-minnet. Opprett en ny fil som heter `flash_stream.h` i `src` mappen, og legg til følgende kode i den:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     };
     ```
 
-    Dette erklærer klassen `FlashStream`, som arver fra Arduino `Stream`-klassen. Dette er en abstrakt klasse - avledede klasser må implementere noen metoder før klassen kan instansieres, og disse metodene er definert i denne klassen.
+    Dette deklarerer `FlashStream` klassen, som arver fra Arduino- `Stream` klassen. Dette er en abstrakt klasse – avledede klasser må implementere noen metoder før klassen kan opprettes, og disse metodene er definert i denne klassen.
 
-    ✅ Les mer om Arduino Streams i [Arduino Stream-dokumentasjonen](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Legg til følgende felt i den private delen:
+1. Legg til følgende felt i `private` delen:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Dette definerer en midlertidig buffer for å lagre data som leses fra flashminnet, sammen med felt for å lagre den nåværende posisjonen når du leser fra bufferen, den nåværende adressen for å lese fra flashminnet, og flashminneenheten.
+    Dette definerer en midlertidig buffer for å lagre data som leses fra flash-minnet, samt felt som lagrer gjeldende posisjon ved lesing fra bufferen, gjeldende adresse for lesing fra flash-minnet og flash-minneenheten.
 
-1. I den private delen legger du til følgende metode:
+1. I `private` delen legger du til følgende metode:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-    Denne koden leser fra flashminnet på den nåværende adressen og lagrer dataene i en buffer. Den øker deretter adressen, slik at neste kall leser neste blokk med minne. Bufferen er dimensjonert basert på den største biten som `HTTPClient` vil sende til REST API om gangen.
+    Denne koden leser fra flash-minnet på den gjeldende adressen og lagrer dataene i en buffer. Deretter øker den adressen, slik at neste kall leser den neste minneblokken. Bufferen dimensjoneres ut fra den største datablokken som `HTTPClient` vil sende til REST API-et om gangen.
 
-    > 💁 Sletting av flashminne må gjøres med kornstørrelsen, mens lesing ikke har denne begrensningen.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. I den offentlige delen av denne klassen legger du til en konstruktør:
+1. I `public` delen av denne klassen legger du til en konstruktør:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-    Denne konstruktøren setter opp alle feltene for å starte lesing fra starten av flashminneblokken, og laster den første biten med data inn i bufferen.
+    Denne konstruktøren konfigurerer alle feltene slik at lesingen starter fra begynnelsen av flash-minneblokken, og laster den første datablokken inn i bufferen.
 
-1. Implementer `write`-metoden. Denne streamen vil kun lese data, så denne kan gjøre ingenting og returnere 0:
+1. Implementer `write` metoden. Denne strømmen skal bare lese data, så metoden kan ikke gjøre noe og returnere 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-1. Implementer `peek`-metoden. Denne returnerer dataene på den nåværende posisjonen uten å flytte streamen videre. Å kalle `peek` flere ganger vil alltid returnere de samme dataene så lenge ingen data leses fra streamen.
+1. Implementer `peek` metoden. Denne returnerer dataene på gjeldende posisjon uten å flytte strømmen videre. Hvis du kaller `peek` flere ganger, returneres alltid de samme dataene så lenge ingen data leses fra strømmen.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-1. Implementer `available`-funksjonen. Denne returnerer hvor mange byte som kan leses fra streamen, eller -1 hvis streamen er ferdig. For denne klassen vil det maksimale tilgjengelige aldri være mer enn HTTP-klientens bitstørrelse. Når denne streamen brukes i HTTP-klienten, kaller den denne funksjonen for å se hvor mye data som er tilgjengelig, og ber deretter om så mye data for å sende til REST API. Vi ønsker ikke at hver bit skal være større enn HTTP-klientens bitstørrelse, så hvis mer enn det er tilgjengelig, returneres bitstørrelsen. Hvis mindre, returneres det som er tilgjengelig. Når alle dataene er strømmet, returneres -1.
+1. Implementer `available` funksjonen. Denne returnerer hvor mange byte som kan leses fra strømmen, eller -1 hvis strømmen er ferdig. For denne klassen vil det maksimalt være tilgjengelig like mye som størrelsen på HTTPClient-blokken. Når denne strømmen brukes i HTTP-klienten, kaller den denne funksjonen for å se hvor mye data som er tilgjengelig, og ber deretter om den mengden data som skal sendes til REST API-et. Vi vil ikke at hver blokk skal være større enn blokkstørrelsen til HTTP-klienten, så hvis mer data enn dette er tilgjengelig, returneres blokkstørrelsen. Hvis det er mindre tilgjengelig, returneres mengden som er tilgjengelig. Når alle dataene er strømmet, returneres -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-1. Implementer `read`-metoden for å returnere neste byte fra bufferen, og øk posisjonen. Hvis posisjonen overskrider størrelsen på bufferen, fylles bufferen med neste blokk fra flashminnet, og posisjonen nullstilles.
+1. Implementer `read` metoden for å returnere den neste byten fra bufferen og øke posisjonen. Hvis posisjonen overskrider størrelsen på bufferen, fyller metoden bufferen med den neste blokken fra flash-minnet og tilbakestiller posisjonen.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-1. I `speech_to_text.h`-headerfilen legger du til en inkludering for denne nye headerfilen:
+1. I `speech_to_text.h` headerfilen legger du til et include-direktiv for denne nye headerfilen:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Oppgave - konverter tale til tekst
+### Oppgave – konverter tale til tekst
 
-1. Talen kan konverteres til tekst ved å sende lyden til taleservicen via et REST API. Dette REST API har et annet sertifikat enn tokenutstederen, så legg til følgende kode i `config.h`-headerfilen for å definere dette sertifikatet:
+1. Talen kan konverteres til tekst ved å sende lyden til Speech Service via et REST API. Dette REST API-et har et annet sertifikat enn tjenesten som utsteder tokenet, så legg til følgende kode i `config.h` headerfilen for å definere dette sertifikatet:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Legg til en konstant i denne filen for tale-URL-en uten plasseringen. Denne vil bli kombinert med plasseringen og språket senere for å få den fullstendige URL-en.
+1. Legg til en konstant i denne filen for tale-URL-en uten plasseringen. Denne kombineres senere med plasseringen og språket for å få den fullstendige URL-en.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. I `speech_to_text.h`-headerfilen, i den private delen av `SpeechToText`-klassen, definerer du et felt for en WiFi-klient som bruker talesertifikatet:
+1. I `speech_to_text.h` headerfilen, i `private` delen av `SpeechToText` klassen, definerer du et felt for en WiFi-klient som bruker talesertifikatet:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. I `init`-metoden setter du sertifikatet på denne WiFi-klienten:
+1. I `init` metoden angir du sertifikatet på denne WiFi-klienten:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Legg til følgende kode i den offentlige delen av `SpeechToText`-klassen for å definere en metode for å konvertere tale til tekst:
+1. Legg til følgende kode i `public` delen av `SpeechToText` klassen for å definere en metode som konverterer tale til tekst:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-1. Legg til følgende kode i denne metoden for å opprette en HTTP-klient ved hjelp av WiFi-klienten konfigurert med talesertifikatet, og bruke tale-URL-en satt med plasseringen og språket:
+1. Legg til følgende kode i denne metoden for å opprette en HTTP-klient som bruker WiFi-klienten konfigurert med talesertifikatet, og tale-URL-en med angitt plassering og språk:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     httpClient.begin(_speech_client, url);
     ```
 
-1. Noen headere må settes på tilkoblingen:
+1. Noen headere må angis for tilkoblingen:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Dette setter headere for autorisasjon ved hjelp av tilgangstokenet, lydformatet ved hjelp av samplingsfrekvensen, og angir at klienten forventer resultatet som JSON.
+    Dette angir headere for autorisering med tilgangstokenet og lydformatet med samplingsfrekvensen, og angir at klienten forventer resultatet som JSON.
 
-1. Etter dette legger du til følgende kode for å gjøre REST API-kallet:
+1. Legg deretter til følgende kode for å utføre REST API-kallet:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     Serial.println("Speech sent!");
     ```
 
-    Dette oppretter en `FlashStream` og bruker den til å strømme data til REST API.
+    Dette oppretter en `FlashStream` og bruker den til å strømme data til REST API-et.
 
-1. Under dette legger du til følgende kode:
+1. Legg til følgende kode nedenfor:
 
     ```cpp
     String text = "";
@@ -483,13 +483,13 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     }
     ```
 
-    Denne koden sjekker responskoden.
+    Denne koden kontrollerer svarkoden.
 
-    Hvis den er 200, koden for suksess, hentes resultatet, dekodes fra JSON, og `DisplayText`-egenskapen settes inn i `text`-variabelen. Dette er egenskapen der tekstversjonen av talen returneres.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Hvis responskoden er 401, har tilgangstokenet utløpt (disse tokenene varer kun i 10 minutter). Et nytt tilgangstoken hentes, og kallet gjøres på nytt.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Ellers sendes en feil til seriemonitoren, og `text` forblir tom.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
 1. Legg til følgende kode på slutten av denne metoden for å lukke HTTP-klienten og returnere teksten:
 
@@ -499,14 +499,14 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     return text;
     ```
 
-1. I `main.cpp` kaller du denne nye `convertSpeechToText`-metoden i `processAudio`-funksjonen, og logger deretter ut talen til seriemonitoren:
+1. I `main.cpp` kallet denne nye `convertSpeechToText` metoden i `processAudio` funksjonen, og skriv deretter ut talen i den serielle monitoren:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Bygg denne koden, last den opp til Wio Terminal og test den gjennom seriemonitoren. Når du ser `Ready` i seriemonitoren, trykker du på C-knappen (den på venstre side, nærmest strømbryteren), og snakker. 4 sekunder med lyd vil bli tatt opp og deretter konvertert til tekst.
+1. Bygg denne koden, last den opp til Wio Terminal, og test den via den serielle monitoren. Når du ser `Ready` i den serielle monitoren, trykker du på C-knappen (den til venstre, nærmest strømbryteren), og snakker. Fire sekunder med lyd tas opp og konverteres deretter til tekst.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Lyden kan sendes til taleservicen ved hjelp av REST API. For å bruke taleservic
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Du finner denne koden i [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal)-mappen.
+> 💁 Du finner denne koden i mappen [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Programmet ditt for tale til tekst var en suksess!
+😀 Tale-til-tekst-programmet ditt fungerte!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

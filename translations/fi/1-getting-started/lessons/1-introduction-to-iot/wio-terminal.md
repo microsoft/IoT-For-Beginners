@@ -1,89 +1,89 @@
 # Wio Terminal
 
-[Wio Terminal Seeed Studiosilta](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) on Arduino-yhteensopiva mikrokontrolleri, jossa on WiFi sekä sisäänrakennettuja sensoreita ja toimilaitteita. Lisäksi siinä on liitäntöjä, joiden avulla voit lisätä enemmän sensoreita ja toimilaitteita käyttäen laitteistoekosysteemiä nimeltä [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+Seeed Studiosin [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) on Arduino-yhteensopiva mikrokontrolleri, jossa on sisäänrakennettu WiFi sekä antureita ja toimilaitteita. Lisäksi siinä on portteja, joihin voi lisätä antureita ja toimilaitteita laitteistoekosysteemin avulla. Ekosysteemin nimi on [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
 ![Seeed Studiosin Wio Terminal](../../../../../translated_images/fi/wio-terminal.b8299ee16587db9a.webp)
 
-## Asennus
+## Käyttöönotto
 
-Jotta voit käyttää Wio Terminalia, sinun täytyy asentaa tietokoneellesi ilmainen ohjelmisto. Lisäksi sinun täytyy päivittää Wio Terminalin laiteohjelmisto ennen kuin voit yhdistää sen WiFi-verkkoon.
+Wio Terminalin käyttämiseen sinun on asennettava tietokoneellesi maksuttomia ohjelmistoja. Sinun on myös päivitettävä Wio Terminalin laiteohjelmisto, ennen kuin voit yhdistää sen WiFi-verkkoon.
 
-### Tehtävä - asennus
+### Tehtävä – käyttöönotto
 
-Asenna tarvittava ohjelmisto ja päivitä laiteohjelmisto.
+Asenna tarvittavat ohjelmistot ja päivitä laiteohjelmisto.
 
-1. Asenna Visual Studio Code (VS Code). Tämä on editori, jota käytät kirjoittaaksesi laitteen koodia C/C++-kielellä. Katso [VS Code -dokumentaatio](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) saadaksesi ohjeet VS Coden asentamiseen.
+1. Asenna Visual Studio Code (VS Code). Tämä on editori, jolla kirjoitat laitteesi koodia kielellä C/C++. Katso ohjeet VS Coden asentamiseen [VS Coden dokumentaatiosta](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-    > 💁 Toinen suosittu IDE Arduino-kehitykseen on [Arduino IDE](https://www.arduino.cc/en/software). Jos olet jo tuttu tämän työkalun kanssa, voit käyttää sitä VS Coden ja PlatformIO:n sijaan, mutta oppitunneilla annetaan ohjeet käyttäen VS Codea.
+    > 💁 Toinen suosittu Arduino-kehitysympäristö on [Arduino IDE](https://www.arduino.cc/en/software). Jos tämä työkalu on sinulle jo tuttu, voit käyttää sitä VS Coden ja PlatformIO:n sijaan. Oppituntien ohjeissa kuitenkin käytetään VS Codea.
 
-1. Asenna VS Coden PlatformIO-laajennus. Tämä on VS Codeen tarkoitettu laajennus, joka tukee mikrokontrollerien ohjelmointia C/C++-kielellä. Katso [PlatformIO-laajennuksen dokumentaatio](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) saadaksesi ohjeet tämän laajennuksen asentamiseen VS Codeen. Tämä laajennus vaatii Microsoftin C/C++-laajennuksen toimiakseen C- ja C++-koodin kanssa, ja C/C++-laajennus asennetaan automaattisesti, kun asennat PlatformIO:n.
+1. Asenna VS Codeen PlatformIO-laajennus. Tämä VS Coden laajennus tukee mikrokontrollerien ohjelmointia kielellä C/C++. Katso ohjeet tämän laajennuksen asentamiseen VS Codeen [PlatformIO-laajennuksen dokumentaatiosta](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) . Laajennus edellyttää toimiakseen Microsoftin C/C++-laajennusta C- ja C++-koodin käsittelyyn. C/C++-laajennus asennetaan automaattisesti PlatformIO:n asennuksen yhteydessä.
 
-1. Yhdistä Wio Terminal tietokoneeseesi. Wio Terminalissa on USB-C-portti pohjassa, ja tämä täytyy yhdistää tietokoneesi USB-porttiin. Wio Terminalin mukana tulee USB-C–USB-A-kaapeli, mutta jos tietokoneessasi on vain USB-C-portteja, tarvitset joko USB-C-kaapelin tai USB-A–USB-C-sovittimen.
+1. Yhdistä Wio Terminal tietokoneeseesi. Wio Terminalin pohjassa on USB-C-portti, joka on yhdistettävä tietokoneen USB-porttiin. Wio Terminalin mukana tulee USB-C–USB-A-kaapeli, mutta jos tietokoneessasi on vain USB-C-portteja, tarvitset USB-C-kaapelin tai USB-A–USB-C-sovittimen.
 
-1. Seuraa [Wio Terminal Wiki WiFi Overview -dokumentaation](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) ohjeita asentaaksesi Wio Terminalin ja päivittääksesi laiteohjelmiston.
+1. Noudata ohjeita [Wio Terminal Wikin WiFi-yleiskatsausdokumentaatiossa](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) Wio Terminalin käyttöönottoon ja laiteohjelmiston päivittämiseen.
 
-## Hello World
+## Hello world
 
-On perinteistä aloittaa uuden ohjelmointikielen tai teknologian käyttö luomalla 'Hello World' -sovellus – pieni sovellus, joka tulostaa esimerkiksi tekstin `"Hello World"` osoittaakseen, että kaikki työkalut on asennettu oikein.
+Uuden ohjelmointikielen tai teknologian käytön aloittamisen yhteydessä on perinteisesti luotu ”Hello World” -sovellus – pieni sovellus, joka tulostaa esimerkiksi tekstin `"Hello World"` osoittaakseen, että kaikki työkalut on määritetty oikein.
 
-Wio Terminalin Hello World -sovellus varmistaa, että Visual Studio Code on asennettu oikein PlatformIO:n kanssa ja että se on valmis mikrokontrollerikehitykseen.
+Wio Terminalin Hello World -sovelluksella varmistat, että Visual Studio Code ja PlatformIO on asennettu oikein ja määritetty mikrokontrollerikehitystä varten.
 
-### Luo PlatformIO-projekti
+### PlatformIO-projektin luominen
 
-Ensimmäinen askel on luoda uusi projekti PlatformIO:ssa, joka on konfiguroitu Wio Terminalille.
+Ensimmäiseksi luodaan uusi PlatformIO-projekti, joka on määritetty Wio Terminalille.
 
-#### Tehtävä - luo PlatformIO-projekti
+#### Tehtävä – PlatformIO-projektin luominen
 
 Luo PlatformIO-projekti.
 
-1. Yhdistä Wio Terminal tietokoneeseesi.
+1. Yhdistä Wio Terminal tietokoneeseesi
 
-1. Käynnistä VS Code.
+1. Käynnistä VS Code
 
-1. PlatformIO-kuvake löytyy sivupalkista:
+1. PlatformIO-kuvake näkyy sivupalkissa:
 
     ![PlatformIO-valikkovaihtoehto](../../../../../translated_images/fi/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Valitse tämä valikkovaihtoehto ja valitse *PIO Home -> Open*.
+    Valitse tämä valikkokohta ja sitten *PIO Home -> Open*
 
     ![PlatformIO:n avausvaihtoehto](../../../../../translated_images/fi/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Tervetulonäytöstä valitse **+ New Project** -painike.
+1. Valitse tervetulonäkymästä painike **+ New Project** -painike
 
-    ![Uuden projektin painike](../../../../../translated_images/fi/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
+    ![Uusi projekti -painike](../../../../../translated_images/fi/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Konfiguroi projekti *Project Wizardissa*:
+1. Määritä projekti kohdassa *Project Wizard*:
 
-    1. Nimeä projektisi `nightlight`.
+    1. Anna projektille nimi `nightlight`
 
-    1. *Board*-pudotusvalikosta kirjoita `WIO` suodattaaksesi lautoja ja valitse *Seeeduino Wio Terminal*.
+    1. Valitse avattavasta *Board* -valikosta kirjoittamalla `WIO` suodattaaksesi kortteja ja valitse *Seeeduino Wio Terminal*
 
-    1. Jätä *Framework* kohdaksi *Arduino*.
+    1. Jätä *Framework* asetukseksi *Arduino*
 
-    1. Jätä *Use default location* -valintaruutu valituksi tai poista valinta ja valitse sijainti projektillesi.
+    1. Jätä joko valintaruutu *Use default location* valituksi tai poista valinta ja valitse projektillesi sijainti
 
-    1. Valitse **Finish**-painike.
+    1. Valitse painike **Finish** .
 
-    ![Valmis projektin ohjattu toiminto](../../../../../translated_images/fi/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![Valmis ohjattu projektinluontitoiminto](../../../../../translated_images/fi/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO lataa tarvittavat komponentit koodin kääntämiseksi Wio Terminalille ja luo projektisi. Tämä voi kestää muutaman minuutin.
+    PlatformIO lataa Wio Terminalin koodin kääntämiseen tarvittavat osat ja luo projektisi. Tämä voi kestää muutaman minuutin.
 
-### Tutki PlatformIO-projektia
+### PlatformIO-projektiin tutustuminen
 
-VS Coden resurssienhallinta näyttää joukon tiedostoja ja kansioita, jotka PlatformIO:n ohjattu toiminto on luonut.
+VS Coden Resurssienhallinnassa näkyy useita PlatformIO-ohjatun toiminnon luomia tiedostoja ja kansioita.
 
 #### Kansiot
 
-* `.pio` - tämä kansio sisältää väliaikaista dataa, jota PlatformIO tarvitsee, kuten kirjastoja tai käännettyä koodia. Se luodaan automaattisesti uudelleen, jos se poistetaan, eikä sitä tarvitse lisätä versionhallintaan, jos jaat projektisi esimerkiksi GitHubissa.
-* `.vscode` - tämä kansio sisältää PlatformIO:n ja VS Coden käyttämän konfiguraation. Se luodaan automaattisesti uudelleen, jos se poistetaan, eikä sitä tarvitse lisätä versionhallintaan, jos jaat projektisi esimerkiksi GitHubissa.
-* `include` - tämä kansio on ulkoisille otsikkotiedostoille, joita tarvitaan lisäkirjastojen lisäämiseen koodiin. Et käytä tätä kansiota näissä oppitunneissa.
-* `lib` - tämä kansio on ulkoisille kirjastoille, joita haluat kutsua koodistasi. Et käytä tätä kansiota näissä oppitunneissa.
-* `src` - tämä kansio sisältää sovelluksesi pääkoodin. Aluksi siinä on yksi tiedosto - `main.cpp`.
-* `test` - tämä kansio on tarkoitettu yksikkötesteille koodillesi.
+* `.pio` – tämä kansio sisältää PlatformIO:n tarvitsemia väliaikaisia tietoja, kuten kirjastoja ja käännettyä koodia. Kansio luodaan automaattisesti uudelleen, jos se poistetaan. Sitä ei tarvitse lisätä lähdekoodinhallintaan, jos jaat projektisi esimerkiksi GitHubissa.
+* `.vscode` – tämä kansio sisältää PlatformIO:n ja VS Coden käyttämät määritykset. Kansio luodaan automaattisesti uudelleen, jos se poistetaan. Sitä ei tarvitse lisätä lähdekoodinhallintaan, jos jaat projektisi esimerkiksi GitHubissa.
+* `include` – tämä kansio on tarkoitettu ulkoisille otsikkotiedostoille, joita tarvitaan, kun koodiin lisätään kirjastoja. Et käytä tätä kansiota näissä oppitunneissa.
+* `lib` – tämä kansio on tarkoitettu ulkoisille kirjastoille, joita haluat käyttää koodissasi. Et käytä tätä kansiota näissä oppitunneissa.
+* `src` – tämä kansio sisältää sovelluksesi lähdekoodin. Aluksi siinä on yksi tiedosto – `main.cpp`.
+* `test` – tähän kansioon voit sijoittaa koodisi yksikkötestit
 
 #### Tiedostot
 
-* `main.cpp` - tämä tiedosto `src`-kansiossa sisältää sovelluksesi aloituspisteen. Avaa tämä tiedosto, ja siinä on seuraava koodi:
+* `main.cpp` – tämä tiedosto `src` kansiossa sisältää sovelluksesi aloituspisteen. Avaa tiedosto, niin näet seuraavan koodin:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ VS Coden resurssienhallinta näyttää joukon tiedostoja ja kansioita, jotka Pla
     }
     ```
 
-    Kun laite käynnistyy, Arduino-kehys suorittaa `setup`-funktion kerran ja sen jälkeen `loop`-funktion toistuvasti, kunnes laite sammutetaan.
+    Kun laite käynnistyy, Arduino-kehys suorittaa funktion `setup` kerran ja suorittaa sen jälkeen funktion `loop` toistuvasti, kunnes laite sammutetaan.
 
-* `.gitignore` - tämä tiedosto listaa tiedostot ja kansiot, jotka tulee jättää huomiotta, kun lisäät koodisi git-versionhallintaan, kuten ladatessasi sen GitHub-repositorioon.
+* `.gitignore` – tässä tiedostossa luetellaan tiedostot ja hakemistot, jotka jätetään huomiotta, kun koodia lisätään Git-lähdekoodinhallintaan, esimerkiksi ladattaessa sitä GitHub-repositorioon.
 
-* `platformio.ini` - tämä tiedosto sisältää konfiguraation laitteellesi ja sovelluksellesi. Avaa tämä tiedosto, ja siinä on seuraava koodi:
+* `platformio.ini` – tämä tiedosto sisältää laitteen ja sovelluksen määritykset. Avaa tiedosto, niin näet seuraavan koodin:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,23 +110,23 @@ VS Coden resurssienhallinta näyttää joukon tiedostoja ja kansioita, jotka Pla
     framework = arduino
     ```
 
-    `[env:seeed_wio_terminal]`-osio sisältää konfiguraation Wio Terminalille. Voit lisätä useita `env`-osioita, jotta koodisi voidaan kääntää useille laudoille.
+    Osio `[env:seeed_wio_terminal]` sisältää Wio Terminalin määritykset. Voit lisätä useita `env` osioita, jotta koodisi voidaan kääntää useille korteille.
 
-    Muut arvot vastaavat projektin ohjatun toiminnon konfiguraatiota:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` määrittää laitteiston, jota Wio Terminal käyttää (ATSAMD51-pohjainen mikrokontrolleri).
-  * `board = seeed_wio_terminal` määrittää mikrokontrollerilaudan tyypin (Wio Terminal).
-  * `framework = arduino` määrittää, että tämä projekti käyttää Arduino-kehystä.
+  * `platform = atmelsam` määrittää Wio Terminalin käyttämän laitteiston (ATSAMD51-pohjaisen mikrokontrollerin)
+  * `board = seeed_wio_terminal` määrittää mikrokontrollerikortin tyypin (Wio Terminalin)
+  * `framework = arduino` määrittää, että projektissa käytetään Arduino-kehystä.
 
-### Kirjoita Hello World -sovellus
+### Hello World -sovelluksen kirjoittaminen
 
-Olet nyt valmis kirjoittamaan Hello World -sovelluksen.
+Nyt olet valmis kirjoittamaan Hello World -sovelluksen.
 
-#### Tehtävä - kirjoita Hello World -sovellus
+#### Tehtävä – Hello World -sovelluksen kirjoittaminen
 
 Kirjoita Hello World -sovellus.
 
-1. Avaa `main.cpp`-tiedosto VS Codessa.
+1. Avaa tiedosto `main.cpp` VS Codessa
 
 1. Muuta koodi vastaamaan seuraavaa:
 
@@ -150,45 +150,45 @@ Kirjoita Hello World -sovellus.
     }
     ```
 
-    `setup`-funktio alustaa yhteyden sarjaporttiin – tässä tapauksessa USB-porttiin, jota käytetään Wio Terminalin yhdistämiseen tietokoneeseen. Parametri `9600` on [baudinopeus](https://wikipedia.org/wiki/Symbol_rate) (tunnetaan myös nimellä symbolinopeus), eli nopeus, jolla dataa lähetetään sarjaportin kautta bitteinä sekunnissa. Tämä asetus tarkoittaa, että 9 600 bittiä (0:ia ja 1:siä) dataa lähetetään sekunnissa. Se odottaa sitten, että sarjaportti on valmis.
+    Funktio `setup` alustaa yhteyden sarjaporttiin – tässä tapauksessa USB-porttiin, jolla Wio Terminal yhdistetään tietokoneeseesi. Parametri `9600` on [baudinopeus](https://wikipedia.org/wiki/Symbol_rate) (eli symbolinopeus), tai nopeus, jolla tietoa lähetetään sarjaportin kautta bitteinä sekunnissa. Tämä asetus tarkoittaa 9 600 bitin (0:ien ja 1:ien) lähettämistä sekunnissa. Sen jälkeen odotetaan, että sarjaportti on valmis.
 
-    `loop`-funktio lähettää rivin `Hello World!` sarjaporttiin, eli `Hello World!`-merkit ja uuden rivin merkin. Se sitten nukkuu 5 000 millisekuntia eli 5 sekuntia. Kun `loop` päättyy, se suoritetaan uudelleen, ja uudelleen, ja niin edelleen niin kauan kuin mikrokontrolleri on päällä.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Aseta Wio Terminal lataustilaan. Sinun täytyy tehdä tämä joka kerta, kun lataat uutta koodia laitteeseen:
+1. Aseta Wio Terminal lataustilaan. Tämä on tehtävä joka kerta, kun lataat laitteeseen uutta koodia:
 
-    1. Vedä virtakytkintä alas nopeasti kahdesti – se palautuu takaisin päälle-asentoon joka kerta.
+    1. Vedä virtakytkintä nopeasti kaksi kertaa alaspäin – se palautuu kummallakin kerralla takaisin päällä-asentoon.
 
-    1. Tarkista sininen tilavalo USB-portin oikealla puolella. Sen pitäisi sykkiä.
+    1. Tarkista USB-portin oikealla puolella oleva sininen tilan merkkivalo. Sen pitäisi sykkiä.
     
-    [![Video, joka näyttää, miten Wio Terminal asetetaan lataustilaan](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    [![Video, joka näyttää Wio Terminalin asettamisen lataustilaan](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
     
-    Klikkaa yllä olevaa kuvaa nähdäksesi videon, joka näyttää, miten tämä tehdään.
+    Katso ohjevideo napsauttamalla yllä olevaa kuvaa.
 
-1. Rakenna ja lataa koodi Wio Terminalille.
+1. Rakenna koodi ja lataa se Wio Terminaliin
 
-    1. Avaa VS Coden komentopaletti.
+    1. Avaa VS Coden komentopaletti
 
-    1. Kirjoita `PlatformIO Upload` etsiäksesi latausvaihtoehdon ja valitse *PlatformIO: Upload*.
+    1. Kirjoita `PlatformIO Upload` etsiäksesi latausvaihtoehtoa ja valitse *PlatformIO: Upload*
 
         ![PlatformIO:n latausvaihtoehto komentopaletissa](../../../../../translated_images/fi/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO kääntää koodin automaattisesti tarvittaessa ennen lataamista.
+        PlatformIO rakentaa koodin tarvittaessa automaattisesti ennen sen lataamista.
 
-    1. Koodi käännetään ja ladataan Wio Terminalille.
+    1. Koodi käännetään ja ladataan Wio Terminaliin
 
-        > 💁 Jos käytät macOS:ia, ilmoitus *DISK NOT EJECTED PROPERLY* ilmestyy. Tämä johtuu siitä, että Wio Terminal liitetään asemaksi osana ohjelmointiprosessia, ja se irrotetaan, kun käännetty koodi kirjoitetaan laitteeseen. Voit ohittaa tämän ilmoituksen.
+        > 💁 Jos käytät macOS:ää, näkyviin tulee ilmoitus *LEVYÄ EI POISTETTU OIKEIN* . Tämä johtuu siitä, että Wio Terminal liitetään levyasemana laiteohjelmiston latauksen ajaksi ja yhteys katkeaa, kun käännetty koodi kirjoitetaan laitteeseen. Voit sivuuttaa tämän ilmoituksen.
 
-    ⚠️ Jos saat virheitä, joissa latausportti ei ole käytettävissä, varmista ensin, että Wio Terminal on yhdistetty tietokoneeseesi ja kytketty päälle näytön vasemmalla puolella olevalla kytkimellä, ja asetettu lataustilaan. Vihreän valon pohjassa pitäisi olla päällä, ja sinisen valon pitäisi sykkiä. Jos virhe jatkuu, vedä virtakytkintä alas nopeasti kahdesti uudelleen pakottaaksesi Wio Terminal lataustilaan ja yritä latausta uudelleen.
+    ⚠️ Jos saat virheilmoituksia siitä, ettei latausportti ole käytettävissä, varmista ensin, että Wio Terminal on yhdistetty tietokoneeseen, että se on käynnissä näytön vasemmalla puolella olevasta kytkimestä ja että se on lataustilassa. Pohjassa olevan vihreän valon pitäisi palaa ja sinisen valon sykkiä. Jos virhe ei poistu, vedä virta-/kytkintä nopeasti kaksi kertaa alaspäin asettaaksesi Wio Terminalin uudelleen lataustilaan ja yritä latausta uudelleen.
 
-PlatformIO:ssa on sarjaportin monitori, joka voi seurata USB-kaapelin kautta lähetettyä dataa Wio Terminalilta. Tämä mahdollistaa datan seuraamisen, jonka `Serial.println("Hello World");`-komento lähettää.
+PlatformIO:ssa on sarjamonitori, jolla voi seurata Wio Terminalista USB-kaapelin kautta lähetettyä dataa. Sen avulla voit tarkkailla komennon `Serial.println("Hello World");` lähettämää dataa.
 
-1. Avaa VS Coden komentopaletti.
+1. Avaa VS Coden komentopaletti
 
-1. Kirjoita `PlatformIO Serial` etsiäksesi sarjaportin monitorivaihtoehdon ja valitse *PlatformIO: Serial Monitor*.
+1. Kirjoita `PlatformIO Serial` etsiäksesi sarjamonitorivaihtoehtoa ja valitse *PlatformIO: Serial Monitor*
 
-    ![PlatformIO:n sarjaportin monitorivaihtoehto komentopaletissa](../../../../../translated_images/fi/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![PlatformIO:n sarjamonitorivaihtoehto komentopaletissa](../../../../../translated_images/fi/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Uusi terminaali avautuu, ja sarjaportin kautta lähetetty data striimataan tähän terminaaliin:
+    Uusi pääte avautuu, ja sarjaportin kautta lähetetty data näkyy siinä:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO:ssa on sarjaportin monitori, joka voi seurata USB-kaapelin kautta lä
     Hello World
     ```
 
-    `Hello World` tulostuu sarjaportin monitoriin joka 5. sekunti.
+    `Hello World` tulostaa sarjamonitoriin viiden sekunnin välein.
 
-> 💁 Löydät tämän koodin [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
-😀 'Hello World' -ohjelmasi onnistui!
+😀 ”Hello World” -ohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# Luo virtuaalikone, jossa IoT Edge on käytössä
+# Luo IoT Edgeä käyttävä virtuaalikone
 
-Azuren avulla voit luoda virtuaalikoneen - pilvessä toimivan tietokoneen, jonka voit konfiguroida haluamallasi tavalla ja ajaa omia ohjelmiasi.
+Azuressa voit luoda virtuaalikoneen – pilvessä olevan tietokoneen, jonka voit määrittää haluamallasi tavalla ja jossa voit suorittaa omia ohjelmistoja.
 
-> 💁 Voit lukea lisää virtuaalikoneista [Wikipedian virtuaalikone-sivulta](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Voit lukea lisää virtuaalikoneista [Wikipedian virtuaalikonesivulta](https://wikipedia.org/wiki/Virtual_machine).
 
-## Tehtävä - IoT Edge -virtuaalikoneen käyttöönotto
+## Tehtävä – IoT Edge -virtuaalikoneen määrittäminen
 
-1. Suorita seuraava komento luodaksesi virtuaalikoneen, jossa Azure IoT Edge on jo valmiiksi asennettuna:
+1. Luo valmiiksi asennettu Azure IoT Edge -virtuaalikone suorittamalla seuraava komento:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ Azuren avulla voit luoda virtuaalikoneen - pilvessä toimivan tietokoneen, jonka
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Korvaa `<vm_name>` virtuaalikoneen nimellä. Nimen täytyy olla maailmanlaajuisesti uniikki, joten käytä esimerkiksi `fruit-quality-detector-vm-` ja lisää loppuun oma nimesi tai jokin muu arvo.
+    Korvaa `<vm_name>` tämän virtuaalikoneen nimellä. Nimen on oltava maailmanlaajuisesti yksilöllinen, joten käytä esimerkiksi nimeä `fruit-quality-detector-vm-` ja lisää loppuun oma nimesi tai jokin muu arvo.
 
-    Korvaa `<username>` ja `<password>` käyttäjänimellä ja salasanalla, joita käytät kirjautuessasi virtuaalikoneeseen. Näiden täytyy olla suhteellisen turvallisia, joten et voi käyttää esimerkiksi admin/password-yhdistelmää.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Korvaa `<connection_string>` `fruit-quality-detector-edge` IoT Edge -laitteesi yhteysmerkkijonolla.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Tämä komento luo virtuaalikoneen, joka on konfiguroitu `DS1 v2` -tyyppiseksi. Nämä kategoriat määrittävät koneen suorituskyvyn ja siten myös sen kustannukset. Tämä virtuaalikone sisältää yhden suorittimen ja 3,5 GB RAM-muistia.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Voit tarkistaa näiden virtuaalikoneiden ajantasaiset hinnat [Azure Virtual Machine -hinnoitteluoppaasta](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn).
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Kun virtuaalikone on luotu, IoT Edge -ajonaikainen ympäristö asennetaan automaattisesti ja konfiguroidaan yhdistämään IoT Hubiin `fruit-quality-detector-edge` -laitteena.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Tarvitset joko virtuaalikoneen IP-osoitteen tai DNS-nimen, jotta voit kutsua kuvanluokittelijaa siitä. Suorita seuraava komento saadaksesi tämän tiedon:
+1. Tarvitset virtuaalikoneen IP-osoitteen tai DNS-nimen, jotta voit kutsua kuvantunnistinta sieltä. Hae se suorittamalla seuraava komento:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Azuren avulla voit luoda virtuaalikoneen - pilvessä toimivan tietokoneen, jonka
                --show-details
     ```
 
-    Kopioi joko `PublicIps`-kentän tai `Fqdns`-kentän arvo.
+    Kopioi joko `PublicIps` -kentän tai `Fqdns` -kentän arvo.
 
-1. Virtuaalikoneet maksavat rahaa. Tämän kirjoitushetkellä DS1-virtuaalikone maksaa noin 0,06 dollaria tunnilta. Kustannusten minimoimiseksi sinun tulisi sammuttaa virtuaalikone, kun et käytä sitä, ja poistaa se, kun olet valmis projektin kanssa.
+1. Virtuaalikoneet maksavat. Kirjoitushetkellä DS1-virtuaalikone maksaa noin $0.06 tunnissa. Pidä kustannukset kurissa sammuttamalla virtuaalikone, kun et käytä sitä, ja poistamalla se, kun projekti on valmis.
 
-    Voit konfiguroida virtuaalikoneesi sammumaan automaattisesti tiettyyn aikaan joka päivä. Tämä tarkoittaa, että jos unohdat sammuttaa sen, sinua laskutetaan vain siihen asti, kunnes automaattinen sammutus tapahtuu. Käytä seuraavaa komentoa asettaaksesi tämän:
+    Voit määrittää virtuaalikoneen sammumaan automaattisesti tiettyyn aikaan joka päivä. Jos unohdat sammuttaa sen, sinua ei tällöin veloiteta automaattisen sammutuksen jälkeiseltä ajalta. Määritä tämä suorittamalla seuraava komento:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -53,18 +53,18 @@ Azuren avulla voit luoda virtuaalikoneen - pilvessä toimivan tietokoneen, jonka
 
     Korvaa `<vm_name>` virtuaalikoneesi nimellä.
 
-    Korvaa `<shutdown_time_utc>` UTC-ajalla, jolloin haluat virtuaalikoneen sammuvan, käyttäen neljää numeroa muodossa HHMM. Esimerkiksi, jos haluat sammuttaa koneen keskiyöllä UTC-aikaa, aseta tämä arvoon `0000`. Jos haluat sammuttaa koneen klo 19:30 Yhdysvaltojen länsirannikolla, käytä arvoa `0230` (klo 19:30 Yhdysvaltojen länsirannikolla on klo 2:30 UTC-aikaa).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Kuvanluokittelijasi toimii tällä edge-laitteella ja kuuntelee porttia 80 (standardi HTTP-portti). Oletuksena virtuaalikoneiden saapuvat portit ovat estettyjä, joten sinun täytyy avata portti 80. Portit avataan verkkoturvaryhmissä, joten ensin sinun täytyy tietää virtuaalikoneesi verkkoturvaryhmän nimi, jonka voit selvittää seuraavalla komennolla:
+1. Kuvantunnistin toimii tässä reunalaitteessa ja kuuntelee porttia 80 (HTTP:n vakiportti). Virtuaalikoneiden saapuvat portit on oletusarvoisesti estetty, joten sinun on otettava portti 80 käyttöön. Portit otetaan käyttöön verkkosuojausryhmissä, joten sinun on ensin selvitettävä virtuaalikoneesi verkkosuojausryhmän nimi. Voit etsiä sen seuraavalla komennolla:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Kopioi `Name`-kentän arvo.
+    Kopioi `Name` -kentän arvo.
 
-1. Suorita seuraava komento lisätäksesi säännön, joka avaa portin 80 verkkoturvaryhmään:
+1. Avaa portti 80 verkkosuojausryhmässä lisäämällä sääntö suorittamalla seuraava komento:
 
     ```sh
     az network nsg rule create \
@@ -76,11 +76,11 @@ Azuren avulla voit luoda virtuaalikoneen - pilvessä toimivan tietokoneen, jonka
                         --nsg-name <nsg name>
     ```
 
-    Korvaa `<nsg name>` edellisessä vaiheessa saadulla verkkoturvaryhmän nimellä.
+    Korvaa `<nsg name>` edellisessä vaiheessa saamallasi verkkosuojausryhmän nimellä.
 
-### Tehtävä - hallitse virtuaalikonettasi kustannusten vähentämiseksi
+### Tehtävä – virtuaalikoneen hallinta kustannusten pienentämiseksi
 
-1. Kun et käytä virtuaalikonettasi, sinun tulisi sammuttaa se. Sammuttaaksesi virtuaalikoneen, käytä seuraavaa komentoa:
+1. Sammuta virtuaalikone, kun et käytä sitä. Sammuta se suorittamalla seuraava komento:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
@@ -89,9 +89,9 @@ Azuren avulla voit luoda virtuaalikoneen - pilvessä toimivan tietokoneen, jonka
 
     Korvaa `<vm_name>` virtuaalikoneesi nimellä.
 
-    > 💁 On olemassa myös `az vm stop` -komento, joka pysäyttää virtuaalikoneen, mutta pitää koneen varattuna sinulle, joten maksat edelleen ikään kuin se olisi käynnissä.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Käynnistääksesi virtuaalikoneen uudelleen, käytä seuraavaa komentoa:
+1. Käynnistä virtuaalikone uudelleen suorittamalla seuraava komento:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
@@ -102,5 +102,7 @@ Azuren avulla voit luoda virtuaalikoneen - pilvessä toimivan tietokoneen, jonka
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,56 +1,58 @@
-# [Leksjonstema]
+# [Lesson Topic]
 
-![Legg inn en video her](../../../lesson-template/video-url)
+![Bygg inn en video her](../../../lesson-template/video-url)
 
-## [Quiz før forelesning](../../../lesson-template/quiz-url)
+## [Quiz før forelesningen](../../../lesson-template/quiz-url)
 
-[Beskriv hva vi skal lære]
+[Describe what we will learn]
 
 ### Introduksjon
 
-Beskriv hva som vil bli dekket
+Beskriv hva som skal gjennomgås
 
 > Notater
 
-### Forutsetninger
+### Forkunnskaper
 
-Hvilke steg bør ha blitt gjennomført før denne leksjonen?
+Hvilke trinn bør ha blitt gjennomgått før denne leksjonen?
 
-### Forberedelse
+### Forberedelser
 
-Forberedende steg for å starte denne leksjonen
+Forberedende trinn for å komme i gang med denne leksjonen
 
 ---
 
-[Jobb gjennom innholdet i blokker]
+[Step through content in blocks]
 
-## [Tema 1]
+## [Topic 1]
 
 ### Oppgave:
 
-Jobb sammen for å gradvis forbedre kodebasen din for å bygge prosjektet med delt kode:
+Samarbeid om å forbedre kodebasen trinnvis for å bygge prosjektet med delt kode:
 
 ```html
 code blocks
 ```
 
-✅ Kunnskapssjekk - bruk dette øyeblikket til å utfordre studentenes kunnskap med åpne spørsmål
+✅ Kunnskapssjekk – bruk dette øyeblikket til å utfordre elevenes kunnskap med åpne spørsmål
 
-## [Tema 2]
+## [Topic 2]
 
-## [Tema 3]
+## [Topic 3]
 
-🚀 Utfordring: Legg til en utfordring for studentene å jobbe med i fellesskap i klassen for å forbedre prosjektet
+🚀 Utfordring: Legg til en utfordring elevene kan samarbeide om i klassen for å forbedre prosjektet
 
-Valgfritt: legg til et skjermbilde av den fullførte leksjonens brukergrensesnitt hvis det er relevant
+Valgfritt: Legg til et skjermbilde av brukergrensesnittet fra den fullførte leksjonen hvis det passer
 
-## [Quiz etter forelesning](../../../lesson-template/quiz-url)
+## [Quiz etter forelesningen](../../../lesson-template/quiz-url)
 
-## Oppsummering og selvstudium
+## Repetisjon og selvstudium
 
-**Innlevering Frist [MM/YY]**: [Oppgavenavn](assignment.md)
+**Innleveringsfrist [MM/YY]**: [Oppgavenavn](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

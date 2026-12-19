@@ -4,90 +4,90 @@
 
 > Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
 
-## Quiz før forelesning
+## Quiz før leksjonen
 
-[Quiz før forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
+[Quiz før leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
 
-## Introduksjon
+## Innledning
 
-Smarthjelpere er ikke enveis kommunikasjonsenheter. Du snakker til dem, og de svarer:
+Smarte assistenter er ikke enheter for enveiskommunikasjon. Du snakker til dem, og de svarer:
 
-"Alexa, sett en 3-minutters timer"
+«Alexa, sett en timer på 3 minutter»
 
-"Ok, timeren din er satt til 3 minutter"
+«Greit, timeren er satt på 3 minutter»
 
-I de to siste leksjonene lærte du hvordan du tar tale og lager tekst, og deretter trekker ut en forespørsel om å sette en timer fra den teksten. I denne leksjonen vil du lære hvordan du setter timeren på IoT-enheten, svarer brukeren med muntlige ord som bekrefter timeren, og varsler dem når timeren er ferdig.
+I de to forrige leksjonene lærte du hvordan du kan ta tale og gjøre den om til tekst, og deretter hente ut en forespørsel om å sette en timer fra teksten. I denne leksjonen lærer du hvordan du stiller inn timeren på IoT-enheten, svarer brukeren med en muntlig bekreftelse på timeren og varsler brukeren når tiden er ute.
 
-I denne leksjonen skal vi dekke:
+I denne leksjonen går vi gjennom:
 
-* [Tekst til tale](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Sett timeren](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Konverter tekst til tale](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Tekst-til-tale](#text-to-speech)
+* [Still inn timeren](#set-the-timer)
+* [Konverter tekst til tale](#convert-text-to-speech)
 
-## Tekst til tale
+## Tekst-til-tale
 
-Tekst til tale, som navnet antyder, er prosessen med å konvertere tekst til lyd som inneholder teksten som talte ord. Det grunnleggende prinsippet er å bryte ned ordene i teksten til deres bestanddeler (kjent som fonemer), og sette sammen lyd for disse lydene, enten ved å bruke forhåndsinnspilt lyd eller lyd generert av AI-modeller.
+Tekst-til-tale er, som navnet antyder, prosessen med å konvertere tekst til lyd som inneholder teksten som talte ord. Grunnprinsippet er å dele opp ordene i teksten i de enkelte lydene (kjent som fonemer), og sette sammen lyd for disse lydene, enten ved hjelp av forhåndsinnspilt lyd eller lyd generert av KI-modeller.
 
-![De tre stadiene i typiske tekst-til-tale-systemer](../../../../../translated_images/no/tts-overview.193843cf3f5ee09f.webp)
+![De tre trinnene i typiske tekst-til-tale-systemer](../../../../../translated_images/no/tts-overview.193843cf3f5ee09f.webp)
 
-Tekst-til-tale-systemer har vanligvis 3 stadier:
+Tekst-til-tale-systemer har vanligvis tre trinn:
 
 * Tekstanalyse
-* Lingvistisk analyse
-* Generering av lydbølger
+* Språklig analyse
+* Bølgeformgenerering
 
 ### Tekstanalyse
 
-Tekstanalyse innebærer å ta den gitte teksten og konvertere den til ord som kan brukes til å generere tale. For eksempel, hvis du konverterer "Hei verden", er det ingen tekstanalyse nødvendig, de to ordene kan konverteres til tale. Hvis du har "1234" derimot, må dette kanskje konverteres enten til ordene "Tusen to hundre og trettifire" eller "En, to, tre, fire" avhengig av konteksten. For "Jeg har 1234 epler", ville det være "Tusen to hundre og trettifire", men for "Barnet telte 1234" ville det være "En, to, tre, fire".
+Tekstanalyse innebærer å ta teksten som er oppgitt, og gjøre den om til ord som kan brukes til å generere tale. Hvis du for eksempel konverterer «Hello world», er det ikke nødvendig med tekstanalyse; de to ordene kan konverteres til tale. Hvis teksten derimot er «1234», må den kanskje gjøres om enten til ordene «One thousand, two hundred thirty four» eller «One, two, three, four», avhengig av sammenhengen. I «I have 1234 apples» blir det «One thousand, two hundred thirty four», men i «The child counted 1234» blir det «One, two, three, four».
 
-Ordene som opprettes varierer ikke bare for språket, men også for dialekten av det språket. For eksempel, på amerikansk engelsk, ville 120 være "One hundred twenty", mens på britisk engelsk ville det være "One hundred and twenty", med bruk av "and" etter hundretallet.
+Ordene som brukes, varierer ikke bare med språket, men også med språkvarianten. For eksempel heter 120 «One hundred twenty» på amerikansk engelsk og «One hundred and twenty» på britisk engelsk, der «and» brukes etter hundretallet.
 
-✅ Noen andre eksempler som krever tekstanalyse inkluderer "in" som en forkortelse for tomme, og "st" som en forkortelse for helgen og gate. Kan du tenke på andre eksempler på ditt språk der ord er tvetydige uten kontekst?
+✅ Andre eksempler som krever tekstanalyse, er «in» som kortform for inch og «st» som kortform for saint og street. Kommer du på andre eksempler på ord på ditt språk som kan være tvetydige uten sammenheng?
 
-Når ordene er definert, sendes de til lingvistisk analyse.
+Når ordene er fastsatt, sendes de videre til språklig analyse.
 
-### Lingvistisk analyse
+### Språklig analyse
 
-Lingvistisk analyse bryter ordene ned i fonemer. Fonemer er basert ikke bare på bokstavene som brukes, men også på de andre bokstavene i ordet. For eksempel, på engelsk er 'a'-lyden i 'car' og 'care' forskjellig. Det engelske språket har 44 forskjellige fonemer for de 26 bokstavene i alfabetet, noen delt av forskjellige bokstaver, som det samme fonemet som brukes i starten av 'circle' og 'serpent'.
+Språklig analyse deler ordene opp i fonemer. Fonemer bestemmes ikke bare av bokstavene som brukes, men også av de andre bokstavene i ordet. For eksempel uttales «a»-lyden i «car» annerledes enn i «care» på engelsk. Engelsk har 44 forskjellige fonemer for alfabetets 26 bokstaver, og noen deles av flere bokstaver, for eksempel det samme fonemet i begynnelsen av «circle» og «serpent».
 
-✅ Gjør litt research: Hva er fonemene for ditt språk?
+✅ Gjør litt research: Hvilke fonemer finnes i språket ditt?
 
-Når ordene er konvertert til fonemer, trenger disse fonemene tilleggsdata for å støtte intonasjon, justere tone eller varighet avhengig av konteksten. Et eksempel er på engelsk der tonehøyde kan økes for å gjøre en setning til et spørsmål, med en hevet tonehøyde for det siste ordet som antyder et spørsmål.
+Når ordene er gjort om til fonemer, trenger fonemene tilleggsdata for å støtte intonasjonen, det vil si justering av tonehøyde eller varighet etter sammenhengen. På engelsk kan for eksempel stigende tonehøyde brukes til å gjøre en setning om til et spørsmål. En stigende tonehøyde på det siste ordet antyder at det er et spørsmål.
 
-For eksempel - setningen "You have an apple" er en uttalelse som sier at du har et eple. Hvis tonehøyden går opp på slutten, økende for ordet "apple", blir det spørsmålet "You have an apple?", som spør om du har et eple. Den lingvistiske analysen må bruke spørsmålstegnet på slutten for å bestemme seg for å øke tonehøyden.
+For eksempel er setningen «You have an apple» en påstand om at du har et eple. Hvis tonehøyden stiger mot slutten, med en økning på ordet «apple», blir setningen til spørsmålet «You have an apple?», der man spør om du har et eple. Den språklige analysen må bruke spørsmålstegnet på slutten til å avgjøre at tonehøyden skal stige.
 
-Når fonemene er generert, kan de sendes til generering av lydbølger for å produsere lydutgangen.
+Når fonemene er generert, kan de sendes videre til bølgeformgenerering for å produsere lydutdataene.
 
-### Generering av lydbølger
+### Bølgeformgenerering
 
-De første elektroniske tekst-til-tale-systemene brukte enkeltlydopptak for hvert fonem, noe som førte til veldig monotone, robotaktige stemmer. Den lingvistiske analysen ville produsere fonemer, disse ville bli lastet fra en database med lyder og satt sammen for å lage lyden.
+De første elektroniske tekst-til-tale-systemene brukte enkeltstående lydopptak for hvert fonem, noe som førte til svært monotone, robotaktige stemmer. Den språklige analysen produserte fonemer, som ble hentet fra en database med lyder og satt sammen til lyd.
 
-✅ Gjør litt research: Finn noen lydopptak fra tidlige talesyntesesystemer. Sammenlign det med moderne talesyntese, som den som brukes i smarthjelpere.
+✅ Gjør litt research: Finn noen lydopptak fra tidlige talesyntesesystemer. Sammenlign dem med moderne talesyntese, for eksempel den som brukes i smarte assistenter.
 
-Mer moderne generering av lydbølger bruker ML-modeller bygget med dyp læring (veldig store nevrale nettverk som fungerer på en lignende måte som nevroner i hjernen) for å produsere mer naturlige stemmer som kan være umulige å skille fra menneskelige.
+Moderne bølgeformgenerering bruker maskinlæringsmodeller bygget med dyp læring (svært store nevrale nettverk som fungerer på en lignende måte som nevroner i hjernen) for å produsere mer naturlig klingende stemmer som kan være umulige å skille fra menneskestemmer.
 
-> 💁 Noen av disse ML-modellene kan trenes på nytt ved hjelp av overføringslæring for å høres ut som ekte mennesker. Dette betyr at bruk av stemme som et sikkerhetssystem, noe banker i økende grad prøver, ikke lenger er en god idé, da hvem som helst med et opptak på noen få minutter av stemmen din kan utgi seg for å være deg.
+> 💁 Noen av disse maskinlæringsmodellene kan trenes på nytt ved hjelp av overføringslæring, slik at de høres ut som virkelige personer. Det betyr at det ikke lenger er lurt å bruke stemmen som sikkerhetssystem – noe banker i stadig større grad prøver å gjøre – fordi hvem som helst kan etterligne deg med et opptak av noen få minutter av stemmen din.
 
-Disse store ML-modellene blir trent til å kombinere alle tre trinnene til ende-til-ende talesyntese.
+Disse store maskinlæringsmodellene trenes opp til å kombinere alle tre trinnene i ende-til-ende-talesyntesere.
 
-## Sett timeren
+## Still inn timeren
 
-For å sette timeren må IoT-enheten din kalle REST-endepunktet du opprettet ved hjelp av serverløs kode, og deretter bruke det resulterende antallet sekunder til å sette en timer.
+For å stille inn timeren må IoT-enheten din kalle REST-endepunktet du opprettet med serverløs kode, og deretter bruke antallet sekunder som returneres til å stille inn en timer.
 
-### Oppgave - kall den serverløse funksjonen for å få timerens tid
+### Oppgave – kall den serverløse funksjonen for å hente timerens varighet
 
-Følg den relevante guiden for å kalle REST-endepunktet fra IoT-enheten din og sett en timer for ønsket tid:
+Følg den aktuelle veiledningen for å kalle REST-endepunktet fra IoT-enheten din og stille inn en timer med ønsket varighet:
 
-* [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Enkeltkortdatamaskin - Raspberry Pi/Virtual IoT-enhet](single-board-computer-set-timer.md)
+* [Arduino – Wio Terminal](wio-terminal-set-timer.md)
+* [Enkortsdatamaskin – Raspberry Pi/Virtuell IoT-enhet](single-board-computer-set-timer.md)
 
 ## Konverter tekst til tale
 
-Den samme taleservicen du brukte for å konvertere tale til tekst kan brukes til å konvertere tekst tilbake til tale, og dette kan spilles av gjennom en høyttaler på IoT-enheten din. Teksten som skal konverteres sendes til taleservicen, sammen med typen lyd som kreves (som samplingsfrekvensen), og binære data som inneholder lyden returneres.
+Den samme taletjenesten som du brukte til å konvertere tale til tekst, kan brukes til å konvertere tekst tilbake til tale, som kan spilles av gjennom en høyttaler på IoT-enheten din. Teksten som skal konverteres, sendes til taletjenesten sammen med typen lyd som kreves (for eksempel samplingsfrekvensen), og binærdata som inneholder lyden, returneres.
 
-Når du sender denne forespørselen, sender du den ved hjelp av *Speech Synthesis Markup Language* (SSML), et XML-basert markeringsspråk for talesynteseapplikasjoner. Dette definerer ikke bare teksten som skal konverteres, men også språket for teksten, stemmen som skal brukes, og kan til og med brukes til å definere hastighet, volum og tonehøyde for noen eller alle ordene i teksten.
+Når du sender denne forespørselen, bruker du *Speech Synthesis Markup Language* (SSML), et XML-basert markeringsspråk for talesynteseprogrammer. Det definerer ikke bare teksten som skal konverteres, men også tekstens språk og hvilken stemme som skal brukes. Det kan til og med brukes til å definere hastighet, volum og tonehøyde for noen eller alle ordene i teksten.
 
-For eksempel definerer denne SSML en forespørsel om å konvertere teksten "Din 3-minutters og 5-sekunders timer er satt" til tale ved hjelp av en britisk engelsk stemme kalt `en-GB-MiaNeural`
+Denne SSML-en definerer for eksempel en forespørsel om å konvertere teksten «Your 3 minute 5 second time has been set» til tale med en britisk engelsk stemme kalt `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,31 +97,31 @@ For eksempel definerer denne SSML en forespørsel om å konvertere teksten "Din 
 </speak>
 ```
 
-> 💁 De fleste tekst-til-tale-systemer har flere stemmer for forskjellige språk, med relevante aksenter som en britisk engelsk stemme med engelsk aksent og en New Zealand engelsk stemme med New Zealand aksent.
+> 💁 De fleste tekst-til-tale-systemer har flere stemmer for ulike språk, med relevante aksenter, for eksempel en britisk engelsk stemme med engelsk aksent og en newzealandsk engelsk stemme med newzealandsk aksent.
 
-### Oppgave - konverter tekst til tale
+### Oppgave – konverter tekst til tale
 
-Arbeid gjennom den relevante guiden for å konvertere tekst til tale ved hjelp av IoT-enheten din:
+Følg den aktuelle veiledningen for å konvertere tekst til tale ved hjelp av IoT-enheten din:
 
-* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Enkeltkortdatamaskin - Raspberry Pi](pi-text-to-speech.md)
-* [Enkeltkortdatamaskin - Virtuell enhet](virtual-device-text-to-speech.md)
+* [Arduino – Wio Terminal](wio-terminal-text-to-speech.md)
+* [Enkortsdatamaskin – Raspberry Pi](pi-text-to-speech.md)
+* [Enkortsdatamaskin – virtuell enhet](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Utfordring
 
-SSML har måter å endre hvordan ord blir uttalt, som å legge til vekt på visse ord, legge til pauser eller endre tonehøyde. Prøv noen av disse, send forskjellige SSML fra IoT-enheten din og sammenlign resultatet. Du kan lese mer om SSML, inkludert hvordan du endrer måten ord blir uttalt på, i [Speech Synthesis Markup Language (SSML) Version 1.1 spesifikasjonen fra World Wide Web Consortium](https://www.w3.org/TR/speech-synthesis11/).
+SSML kan brukes til å endre hvordan ord uttales, for eksempel ved å legge trykk på bestemte ord, legge inn pauser eller endre tonehøyden. Prøv noen av disse funksjonene ved å sende forskjellig SSML fra IoT-enheten din og sammenligne resultatet. Du kan lese mer om SSML, blant annet om hvordan du endrer måten ord uttales på, i [Speech Synthesis Markup Language (SSML) versjon 1.1 av spesifikasjonen fra World Wide Web Consortium](https://www.w3.org/TR/speech-synthesis11/).
 
-## Quiz etter forelesning
+## Quiz etter leksjonen
 
-[Quiz etter forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
+[Quiz etter leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Gjennomgang og selvstudium
+## Repetisjon og selvstudium
 
-* Les mer om talesyntese på [talesyntesesiden på Wikipedia](https://wikipedia.org/wiki/Speech_synthesis)
-* Les mer om måter kriminelle bruker talesyntese til å stjele på [falske stemmer 'hjelper nettkriminelle med å stjele penger' artikkelen på BBC nyheter](https://www.bbc.com/news/technology-48908736)
-* Lær mer om risikoen for stemmeskuespillere fra syntetiserte versjoner av stemmene deres i [denne TikTok-søksmålet fremhever hvordan AI skader stemmeskuespillere artikkelen på Vice](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Les mer om talesyntese på [Wikipedia-siden om talesyntese](https://wikipedia.org/wiki/Speech_synthesis)
+* Les mer om hvordan kriminelle bruker talesyntese til å stjele, i [BBC News-artikkelen «Falske stemmer hjelper nettkriminelle med å stjele penger»](https://www.bbc.com/news/technology-48908736)
+* Finn ut mer om risikoen stemmeskuespillere står overfor når syntetiserte versjoner av stemmene deres brukes, i [Vice-artikkelen «Dette TikTok-søksmålet viser hvordan KI ødelegger for stemmeskuespillere»](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Oppgave
 
@@ -129,5 +129,7 @@ SSML har måter å endre hvordan ord blir uttalt, som å legge til vekt på viss
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

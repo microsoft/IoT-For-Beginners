@@ -1,32 +1,32 @@
-# Legg til manuell kontroll av relé
+# Legg til manuell styring av reléet
 
 ## Instruksjoner
 
-Serverløs kode kan utløses av mange forskjellige ting, inkludert HTTP-forespørsler. Du kan bruke HTTP-utløsere for å legge til en manuell overstyring av relékontrollen, slik at noen kan slå reléet av eller på via en webforespørsel.
+Serverløs kode kan utløses av mange forskjellige ting, blant annet HTTP-forespørsler. Du kan bruke HTTP-utløsere til å legge til en manuell overstyring av reléstyringen, slik at noen kan slå reléet på eller av via en webforespørsel.
 
-For denne oppgaven må du legge til to HTTP-utløsere i din Functions App for å slå reléet av og på, og gjenbruke det du har lært i denne leksjonen for å sende kommandoer til enheten.
+I denne oppgaven må du legge til to HTTP-utløsere i Functions-appen for å slå reléet av og på. Bruk det du har lært i denne leksjonen til å sende kommandoer til enheten.
 
 Noen tips:
 
-* Du kan legge til en HTTP-utløser i din eksisterende Functions App med følgende kommando:
+* Du kan legge til en HTTP-utløser i den eksisterende Functions-appen med følgende kommando:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Erstatt `<trigger name>` med navnet på din HTTP-utløser. Bruk noe som `relay_on` og `relay_off`.
+    Erstatt `<trigger name>` med navnet på HTTP-utløseren. Bruk for eksempel `relay_on` og `relay_off`
 
-* HTTP-utløsere kan ha tilgangskontroll. Som standard krever de en funksjonsspesifikk API-nøkkel som må sendes med URL-en for å kjøre. For denne oppgaven kan du fjerne denne begrensningen slik at hvem som helst kan kjøre funksjonen. For å gjøre dette, oppdater `authLevel`-innstillingen i `function.json`-filen for HTTP-utløserne til følgende:
+* HTTP-utløsere kan ha tilgangskontroll. Som standard krever de at en funksjonsspesifikk API-nøkkel sendes med URL-en når de kjøres. I denne oppgaven kan du fjerne denne begrensningen, slik at hvem som helst kan kjøre funksjonen. For å gjøre dette oppdaterer du `authLevel` innstillingen i `function.json` filen for HTTP-utløserne til følgende:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Du kan lese mer om denne tilgangskontrollen i [Funksjonsnøkler-dokumentasjonen](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Du kan lese mer om denne tilgangskontrollen i [dokumentasjonen om tilgangsnøkler for funksjoner](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP-utløsere støtter som standard GET- og POST-forespørsler. Dette betyr at du kan kalle dem ved hjelp av nettleseren din - nettlesere sender GET-forespørsler.
+* HTTP-utløsere støtter som standard GET- og POST-forespørsler. Det betyr at du kan kalle dem fra nettleseren din – nettlesere sender GET-forespørsler.
 
-    Når du kjører din Functions App lokalt, vil du se URL-en til utløseren:
+    Når du kjører Functions-appen lokalt, ser du URL-en til utløseren:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Noen tips:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Lim inn URL-en i nettleseren din og trykk `return`, eller `Ctrl+klikk` (`Cmd+klikk` på macOS) på lenken i terminalvinduet i VS Code for å åpne den i din standard nettleser. Dette vil kjøre utløseren.
+    Lim inn URL-en i nettleseren, og trykk på `return`, eller `Ctrl+click` (`Cmd+click` på macOS) lenken i terminalvinduet i VS Code for å åpne den i standardnettleseren din. Dette kjører utløseren.
 
-    > 💁 Legg merke til at URL-en har `/api` i seg - HTTP-utløsere er som standard i `api`-underdomenet.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Når du distribuerer Functions App, vil HTTP-utløserens URL være:
+* Når du distribuerer Functions-appen, blir URL-en til HTTP-utløseren:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Hvor `<functions app name>` er navnet på din Functions App, og `<trigger name>` er navnet på din utløser.
+    Der `<functions app name>` er navnet på Functions-appen din, og `<trigger name>` er navnet på utløseren din.
 
 ## Vurderingskriterier
 
-| Kriterier | Fremragende | Tilfredsstillende | Trenger forbedring |
-| --------- | ----------- | ----------------- | ------------------ |
-| Opprett HTTP-utløsere | Opprettet 2 utløsere for å slå reléet av og på, med passende navn | Opprettet én utløser med et passende navn | Klarte ikke å opprette noen utløsere |
-| Kontrollere reléet fra HTTP-utløsere | Klarte å koble begge utløsere til IoT Hub og kontrollere reléet riktig | Klarte å koble én utløser til IoT Hub og kontrollere reléet riktig | Klarte ikke å koble utløsere til IoT Hub |
+| Kriterier | Svært bra | Tilfredsstillende | Trenger forbedring |
+| -------- | --------- | -------- | ----------------- |
+| Opprette HTTP-utløsere | Opprettet to utløsere for å slå reléet av og på, med passende navn | Opprettet én utløser med et passende navn | Klarte ikke å opprette noen utløsere |
+| Styre reléet fra HTTP-utløserne | Klarte å koble begge utløserne til IoT Hub og styre reléet på riktig måte | Klarte å koble én utløser til IoT Hub og styre reléet på riktig måte | Klarte ikke å koble utløserne til IoT Hub |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,51 +2,53 @@
 
 ## Ohjeet
 
-Tässä osiossa keräsit maankosteusanturin lukemia, jotka mitataan arvoina välillä 0–1023. Jotta voit muuntaa nämä todellisiksi maankosteuslukemiksi, sinun täytyy kalibroida anturisi. Tämä tapahtuu ottamalla lukemia maaperänäytteistä ja laskemalla näytteistä gravimetrinen maankosteuspitoisuus.
+Tässä oppitunnissa keräsit maankosteusanturin lukemia, jotka ilmaistaan arvoina välillä 0–1023. Jotta voit muuntaa nämä todellisiksi maankosteusarvoiksi, sinun on kalibroitava anturisi. Voit tehdä sen mittaamalla maanäytteitä ja laskemalla sitten näytteiden gravimetrisen maankosteuden.
 
-Sinun täytyy toistaa nämä vaiheet useita kertoja saadaksesi tarvittavat lukemat, käyttäen joka kerta eri kosteustasoa maaperässä.
+Sinun on toistettava nämä vaiheet useita kertoja, jotta saat tarvitsemasi lukemat. Käytä joka kerralla eri kosteusasteista maata.
 
-1. Ota maankosteuslukema maankosteusanturilla. Kirjoita tämä lukema ylös.
+1. Mittaa maankosteus maankosteusanturilla. Kirjoita lukema muistiin.
 
-1. Ota maaperänäyte ja punnitse se. Kirjoita tämä paino ylös.
+1. Ota maanäyte ja punnitse se. Kirjoita paino muistiin.
 
-1. Kuivaa maaperä – lämmin uuni 110°C:ssa (230°F) muutaman tunnin ajan on paras tapa. Voit myös kuivata sen auringonvalossa tai asettaa sen lämpimään, kuivaan paikkaan, kunnes maaperä on täysin kuiva. Sen pitäisi olla jauhemaista ja irtonaista.
+1. Kuivaa maa – lämmin, 110 °C:n uuni (230 °F) muutaman tunnin ajan on paras tapa. Voit myös kuivata maan auringonvalossa tai asettaa sen lämpimään, kuivaan paikkaan, kunnes se on täysin kuivaa. Maan pitäisi olla murumaista ja irtonaista.
 
-    > 💁 Laboratoriossa tarkimpien tulosten saamiseksi maaperä kuivattaisiin uunissa 48–72 tuntia. Jos koulussasi on kuivausuuneja, kysy, voitko käyttää niitä pidempään kuivaamiseen. Mitä pidempään kuivaat, sitä kuivempi näyte ja tarkemmat tulokset.
+    > 💁 Laboratoriossa tarkimmat tulokset saadaan kuivaamalla näytteitä uunissa 48–72 tuntia. Jos koulussasi on kuivausuuni, kysy, voisitko käyttää sitä näytteiden pidempään kuivaamiseen. Mitä pidempään näyte kuivuu, sitä kuivemmaksi se tulee ja sitä tarkempia tuloksista saadaan.
 
-1. Punnitse maaperä uudelleen.
+1. Punnitse maa uudelleen.
 
-    > 🔥 Jos kuivaat sen uunissa, varmista, että se on ensin jäähtynyt!
+    > 🔥 Jos kuivaat maan uunissa, varmista ensin, että se on jäähtynyt.!
 
-Gravimetrinen maankosteus lasketaan seuraavasti:
+Gravimetrinen maankosteus lasketaan näin:
 
-![maankosteus % on märän paino miinus kuivan paino, jaettuna kuivan painolla, kerrottuna 100](../../../../../translated_images/fi/gsm-calculation.6da38c6201eec14e.webp)
+![Maankosteusprosentti = (märkäpaino − kuivapaino) / kuivapaino × 100](../../../../../translated_images/fi/gsm-calculation.6da38c6201eec14e.webp)
 
-* W - märän maaperän paino  
-* W - kuivan maaperän paino  
+* W<sub>märkä</sub> – märän maan paino
+* W<sub>kuiva</sub> – kuivan maan paino
 
-Esimerkiksi, jos sinulla on maaperänäyte, joka painaa 212 g märkänä ja 197 g kuivana:
+Oletetaan esimerkiksi, että maanäyte painaa märkänä 212 g ja kuivana 197 g.
 
-![Täytetty laskelma](../../../../../translated_images/fi/gsm-calculation-example.99f9803b4f29e976.webp)
+![Laskutoimitus täydennettynä](../../../../../translated_images/fi/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W = 212 g  
-* W = 197 g  
-* 212 - 197 = 15  
-* 15 / 197 = 0.076  
-* 0.076 * 100 = 7.6 %
+* W<sub>märkä</sub> = 212 g
+* W<sub>kuiva</sub> = 197 g
+* 212 - 197 = 15
+* 15 / 197 = 0.076
+* 0.076 * 100 = 7.6%
 
-Tässä esimerkissä maaperän gravimetrinen maankosteus on 7.6 %.
+Tässä esimerkissä maan gravimetrinen maankosteus on 7,6 %.
 
-Kun sinulla on lukemat vähintään kolmesta näytteestä, piirrä graafi maankosteusprosentista maankosteusanturin lukemaan ja lisää paras sovitusviiva pisteisiin. Voit sitten käyttää tätä laskemaan gravimetrisen maankosteuspitoisuuden tietylle anturin lukemalle lukemalla arvon viivalta.
+Kun olet saanut vähintään 3 näytteen lukemat, piirrä kuvaaja, jossa maankosteusprosentti esitetään maankosteusanturin lukeman funktiona, ja lisää pisteisiin parhaiten sopiva suora. Voit sitten käyttää suoraa tietyn anturilukeman gravimetrisen maankosteuden laskemiseen lukemalla arvon suoralta.
 
 ## Arviointikriteerit
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Kalibrointidatan kerääminen | Kerää vähintään 3 kalibrointinäytettä | Kerää vähintään 2 kalibrointinäytettä | Kerää vähintään 1 kalibrointinäyte |
-| Kalibroitu lukema | Piirrä onnistuneesti kalibrointigraafi, tee lukema anturista ja muunna se gravimetriseksi maankosteuspitoisuudeksi | Piirrä onnistuneesti kalibrointigraafi | Ei pysty piirtämään graafia |
+| Kriteerit | Erinomainen | Riittävä | Vaatii parantamista |
+| -------- | --------- | -------- | ----------------- |
+| Kalibrointitietojen kerääminen | Kerää vähintään 3 kalibrointinäytettä | Kerää vähintään 2 kalibrointinäytettä |Kerää vähintään 1 kalibrointinäyte |
+| Kalibroidun lukeman mittaaminen | Piirrä kalibrointikuvaaja onnistuneesti, mittaa anturin lukema ja muunna se gravimetriseksi maankosteudeksi | Piirrä kalibrointikuvaaja onnistuneesti | Kuvaajan piirtäminen ei onnistu |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

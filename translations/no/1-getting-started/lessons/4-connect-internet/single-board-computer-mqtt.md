@@ -2,11 +2,11 @@
 
 IoT-enheten må programmeres til å kommunisere med *test.mosquitto.org* ved hjelp av MQTT for å sende telemetriverdier med avlesningen fra lyssensoren og motta kommandoer for å styre LED-en.
 
-I denne delen av leksjonen kobler du Raspberry Pi-en eller den virtuelle IoT-enheten din til en MQTT-broker.
+I denne delen av leksjonen kobler du Raspberry Pi-en eller den virtuelle IoT-enheten til en MQTT-megler.
 
 ## Installer MQTT-klientpakken
 
-For å kommunisere med MQTT-brokeren må du installere en MQTT-bibliotekpakke med pip enten på Pi-en din eller i det virtuelle miljøet hvis du bruker en virtuell enhet.
+For å kommunisere med MQTT-megleren må du installere en MQTT-bibliotekpakke med pip enten på Pi-en eller i det virtuelle miljøet hvis du bruker en virtuell enhet.
 
 ### Oppgave
 
@@ -14,7 +14,7 @@ Installer pip-pakken
 
 1. Åpne nattlysprosjektet i VS Code.
 
-1. Hvis du bruker en virtuell IoT-enhet, må du passe på at terminalen kjører det virtuelle miljøet. Hvis du bruker en Raspberry Pi, bruker du ikke et virtuelt miljø.
+1. Hvis du bruker en virtuell IoT-enhet, må du sørge for at terminalen kjører i det virtuelle miljøet. Hvis du bruker en Raspberry Pi, bruker du ikke et virtuelt miljø.
 
 1. Kjør følgende kommando for å installere MQTT-pakken med pip:
 
@@ -46,13 +46,13 @@ Skriv enhetskoden.
     client_name = id + 'nightlight_client'
     ```
 
-    Erstatt `<ID>` med en unik ID som skal brukes som navnet på denne enhetsklienten, og senere for emnene som denne enheten publiserer og abonnerer på. *test.mosquitto.org* -brokeren er offentlig og brukes av mange, inkludert andre elever som arbeider med denne oppgaven. Et unikt MQTT-klientnavn og unike emnenavn sikrer at koden din ikke kommer i konflikt med andres. Du trenger også denne ID-en når du senere i oppgaven oppretter serverkoden.
+    Erstatt `<ID>` med en unik ID som brukes som navnet på denne enhetsklienten, og senere for emnene denne enheten publiserer og abonnerer på. *test.mosquitto.org* Megleren er offentlig og brukes av mange, også andre elever som jobber med denne oppgaven. Med et unikt MQTT-klientnavn og unike emnenavn unngår du at koden din kommer i konflikt med andres. Du trenger også denne ID-en når du senere i oppgaven skal lage serverkoden.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Legg til følgende kode nedenfor den nye koden for å opprette et MQTT-klientobjekt og koble til MQTT-brokeren:
+1. Legg til følgende kode under den nye koden for å opprette et MQTT-klientobjekt og koble til MQTT-megleren:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Skriv enhetskoden.
     print("MQTT connected!")
     ```
 
-    Denne koden oppretter klientobjektet ved hjelp av Pahos callback-API versjon 2, med `client_id` satt til det unike klientnavnet ditt. Den kobler til den offentlige MQTT-brokeren og starter en behandlingssløyfe som kjører i en bakgrunnstråd og lytter etter meldinger på alle emner det abonneres på. Paho 2 krever Python 3.7 eller nyere; bruk en Python-versjon som fortsatt støttes.
+    Denne koden oppretter klientobjektet ved hjelp av Pahos versjon 2 av callback-API-et, med `client_id` satt til det unike klientnavnet ditt. Den kobler til den offentlige MQTT-megleren og starter en behandlingsløkke som kjører i en bakgrunnstråd og lytter etter meldinger på alle emner det er abonnert på. Paho 2 krever Python 3.7 eller nyere; bruk en Python-versjon som fortsatt støttes.
 
-1. Kjør koden på samme måte som du kjørte koden fra forrige del av oppgaven. Hvis du bruker en virtuell IoT-enhet, må du sørge for at CounterFit-appen kjører, og at lyssensoren og LED-en er opprettet på de riktige pinnene.
+1. Kjør koden på samme måte som du kjørte koden fra forrige del av oppgaven. Hvis du bruker en virtuell IoT-enhet, må du passe på at CounterFit-appen kjører, og at lyssensoren og LED-en er opprettet på de riktige pinnene.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -76,7 +76,7 @@ Skriv enhetskoden.
 
 > 💁 Du finner denne koden i mappen [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) eller i mappen [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Du har koblet enheten til en MQTT-broker.
+😀 Du har koblet enheten til en MQTT-megler.
 
 ---
 

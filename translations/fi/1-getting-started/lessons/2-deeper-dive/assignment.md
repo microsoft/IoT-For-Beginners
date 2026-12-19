@@ -1,17 +1,19 @@
-# Mikro-ohjainten ja yhden piirilevyn tietokoneiden vertailu
+# Mikro-ohjainten ja yksilevytietokoneiden vertailu
 
 ## Ohjeet
 
-Tässä oppitunnissa käsiteltiin mikro-ohjaimia ja yhden piirilevyn tietokoneita. Luo taulukko, jossa vertaillaan ja vastakkainasetetaan näitä kahta, ja mainitse vähintään 2 syytä, miksi käyttäisit mikro-ohjainta yhden piirilevyn tietokoneen sijaan, sekä vähintään 2 syytä, miksi käyttäisit yhden piirilevyn tietokonetta mikro-ohjaimen sijaan.
+Tässä oppitunnissa käsiteltiin mikro-ohjaimia ja yksilevytietokoneita. Laadi taulukko, jossa vertailet niitä ja tuot esiin niiden eroja. Mainitse vähintään 2 syytä, miksi käyttäisit mikro-ohjainta yksilevytietokoneen sijaan, ja vähintään 2 syytä, miksi käyttäisit yksilevytietokonetta mikro-ohjaimen sijaan.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Luo taulukko, jossa vertaillaan mikro-ohjaimia ja yhden piirilevyn tietokoneita | Luo lista, jossa on useita kohtia, jotka vertailevat ja vastakkainasettavat oikein | Luo lista, jossa on vain muutama kohta | Pystyi luomaan vain yhden kohdan tai ei yhtään kohtaa vertaillakseen ja vastakkainasettaakseen |
-| Syyt käyttää toista toisen sijaan | Pystyi antamaan 2 tai enemmän syitä mikro-ohjaimille ja 2 tai enemmän syitä yhden piirilevyn tietokoneille | Pystyi antamaan vain 1-2 syytä mikro-ohjaimille ja 1-2 syytä yhden piirilevyn tietokoneille | Ei pystynyt antamaan 1 tai useampaa syytä mikro-ohjaimille tai yhden piirilevyn tietokoneille |
+| Kriteerit | Erinomainen | Riittävä | Kaipaa parantamista |
+| -------- | --------- | -------- | ----------------- |
+| Laadi taulukko, jossa vertailet mikro-ohjaimia ja yksilevytietokoneita | Laati luettelon, jossa oli useita oikein kuvattuja vertailu- ja vastakkainasettelukohtia | Laati luettelon, jossa oli vain pari kohtaa | Keksi vain yhden vertailu- ja vastakkainasettelukohdan tai ei yhtäkään |
+| Perustelut toisen vaihtoehdon valitsemiselle | Esitti vähintään 2 perustelua mikro-ohjaimen ja vähintään 2 perustelua yksilevytietokoneen käyttämiselle | Esitti vain 1–2 perustelua mikro-ohjaimen ja 1–2 perustelua yksilevytietokoneen käyttämiselle | Ei pystynyt esittämään yhtäkään perustelua mikro-ohjaimen tai yksilevytietokoneen käyttämiselle |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

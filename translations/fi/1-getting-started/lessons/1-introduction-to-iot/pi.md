@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) on yhden piirilevyn tietokone. Voit lisätä antureita ja toimilaitteita käyttämällä laajaa valikoimaa laitteita ja ekosysteemejä. Näissä oppitunneissa käytetään laitteistoekosysteemiä nimeltä [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Koodaat Pi:täsi ja käytät Grove-antureita Pythonin avulla.
+Kyseinen [Raspberry Pi](https://raspberrypi.org) on yksipiirinen tietokone. Voit lisätä antureita ja toimilaitteita useiden eri laitteiden ja ekosysteemien avulla. Näissä oppitunneissa käytämme laitteistoekosysteemiä nimeltä [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Ohjelmoit Pi:tä ja käytät Grove-antureita Pythonilla.
 
 ![Raspberry Pi 4](../../../../../translated_images/fi/raspberry-pi-4.fd4590d308c3d456.webp)
 
-## Asennus
+## Käyttöönotto
 
-Jos käytät Raspberry Pi:tä IoT-laitteistonasi, sinulla on kaksi vaihtoehtoa - voit käydä läpi kaikki nämä oppitunnit ja koodata suoraan Pi:llä, tai voit yhdistää etänä "päätelaitteettomaan" Pi:hin ja koodata tietokoneeltasi.
+Jos käytät Raspberry Pi:tä IoT-laitteistona, sinulla on kaksi vaihtoehtoa: voit käydä läpi kaikki nämä oppitunnit ja kirjoittaa koodia suoraan Pi:llä tai muodostaa etäyhteyden näppäimistöttömään Pi:hin ja kirjoittaa koodia tietokoneellasi.
 
-Ennen kuin aloitat, sinun täytyy myös liittää Grove Base Hat Pi:hen.
+Ennen aloittamista sinun on myös liitettävä Grove Base Hat Pi:hin.
 
-### Tehtävä - asennus
+### Tehtävä – käyttöönotto
 
-Asenna Grove Base Hat Pi:hen ja konfiguroi Pi.
+Asenna Grove Base Hat Pi:hin ja määritä Pi
 
-1. Liitä Grove Base Hat Pi:hen. Hatin liitin sopii kaikkiin Pi:n GPIO-pinneihin, ja se liukuu alas pinnejä pitkin istuen tiukasti pohjalle. Se peittää Pi:n kokonaan.
+1. Liitä Grove Base Hat Pi:hin. Hatun liitin asettuu kaikkien Pi:n GPIO-nastojen päälle. Liu'uta se kokonaan nastojen päälle, jotta se kiinnittyy tukevasti alustaan. Se asettuu Pi:n päälle ja peittää sen.
 
-    ![Grove Hatin kiinnitys](../../../../../images/pi-grove-hat-fitting.gif)
+    ![Grove-hatun kiinnittäminen](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. Päätä, miten haluat ohjelmoida Pi:täsi, ja siirry alla olevaan asiaankuuluvaan osioon:
+1. Päätä, miten haluat ohjelmoida Pi:täsi, ja siirry alla olevaan sopivaan osioon:
 
-    * [Työskentele suoraan Pi:llä](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Etäyhteys Pi:n koodaamiseen](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [Työskentele suoraan Pi:llä](#work-directly-on-your-pi)
+    * [Pi:n etäkäyttö ohjelmointia varten](#remote-access-to-code-the-pi)
 
 ### Työskentele suoraan Pi:llä
 
-Jos haluat työskennellä suoraan Pi:llä, voit käyttää Raspberry Pi OS:n työpöytäversiota ja asentaa kaikki tarvittavat työkalut.
+Jos haluat työskennellä suoraan Pi:llä, voit käyttää Raspberry Pi OS:n työpöytäversiota ja asentaa kaikki tarvitsemasi työkalut.
 
-#### Tehtävä - työskentele suoraan Pi:llä
+#### Tehtävä – työskentely suoraan Pi:llä
 
-Valmistele Pi kehitystyötä varten.
+Ota Pi käyttöön kehitystyötä varten.
 
-1. Seuraa ohjeita [Raspberry Pi:n asennusoppaassa](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) asentaaksesi Pi:n, yhdistääksesi sen näppäimistöön/hiireen/näyttöön, yhdistääksesi sen WiFi- tai ethernet-verkkoon ja päivittääksesi ohjelmiston.
+1. Noudata [Raspberry Pi:n käyttöönotto-opasta](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ottaaksesi Pi:n käyttöön ja liittääksesi siihen näppäimistön/hiiren/ja näytön. Yhdistä se Wi-Fi- tai Ethernet-verkkoon ja päivitä ohjelmisto.
 
-Pi:n ohjelmoimiseksi Grove-antureiden ja toimilaitteiden avulla sinun täytyy asentaa editori, jolla voit kirjoittaa laiteohjelmointikoodia, sekä erilaisia kirjastoja ja työkaluja, jotka toimivat Grove-laitteiston kanssa.
+Jotta voit ohjelmoida Pi:tä Grove-antureiden ja -toimilaitteiden avulla, sinun on asennettava editori laitekoodin kirjoittamista varten sekä erilaisia Grove-laitteiston kanssa toimivia kirjastoja ja työkaluja.
 
-1. Kun Pi on käynnistynyt uudelleen, avaa Terminal napsauttamalla **Terminal**-kuvaketta ylävalikkopalkissa tai valitse *Menu -> Accessories -> Terminal*
+1. Kun Pi on käynnistynyt uudelleen, avaa Pääte napsauttamalla **Pääte** -kuvaketta ylävalikkopalkissa tai valitsemalla *Valikko –> Apuohjelmat –> Pääte*
 
-1. Suorita seuraava komento varmistaaksesi, että käyttöjärjestelmä ja asennettu ohjelmisto ovat ajan tasalla:
+1. Varmista käyttöjärjestelmän ja asennettujen ohjelmistojen ajantasaisuus suorittamalla seuraava komento:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Suorita seuraavat komennot asentaaksesi kaikki tarvittavat kirjastot Grove-laitteistolle:
+1. Asenna kaikki Grove-laitteiston tarvitsemat kirjastot suorittamalla seuraavat komennot:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,93 +55,93 @@ Pi:n ohjelmoimiseksi Grove-antureiden ja toimilaitteiden avulla sinun täytyy as
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Tämä aloittaa Gitin ja Pipin asentamisen Python-pakettien asentamista varten.
+    Tämä aloittaa Gitin asentamisella sekä Pipillä, jolla asennetaan Python-paketteja.
 
-    Yksi Pythonin tehokkaista ominaisuuksista on kyky asentaa [Pip-paketteja](https://pypi.org) - nämä ovat muiden ihmisten kirjoittamia ja Internetiin julkaistuja koodipaketteja. Voit asentaa Pip-paketin tietokoneellesi yhdellä komennolla ja käyttää sitä koodissasi.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python -paketit täytyy asentaa lähdekoodista. Nämä komennot kloonaavat repo:n, joka sisältää tämän paketin lähdekoodin, ja asentavat sen paikallisesti.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Oletuksena, kun asennat paketin, se on käytettävissä kaikkialla tietokoneellasi, mikä voi aiheuttaa ongelmia pakettiversioiden kanssa - esimerkiksi yksi sovellus voi riippua yhdestä pakettiversiosta, joka rikkoutuu, kun asennat uuden version toista sovellusta varten. Tämän ongelman välttämiseksi voit käyttää [Python-virtuaaliympäristöä](https://docs.python.org/3/library/venv.html), joka on käytännössä Pythonin kopio omassa kansiossaan, ja kun asennat Pip-paketteja, ne asennetaan vain siihen kansioon. Pi:tä käyttäessäsi et kuitenkaan käytä virtuaaliympäristöjä. Grove-asennusskripti asentaa Grove Python -paketit globaalisti, joten jos haluat käyttää virtuaaliympäristöä, sinun täytyy luoda virtuaaliympäristö ja asentaa Grove-paketit manuaalisesti uudelleen siihen ympäristöön. On helpompaa käyttää globaaleja paketteja, erityisesti koska monet Pi-kehittäjät flashaavat puhtaan SD-kortin jokaista projektia varten.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Lopuksi tämä ottaa käyttöön I<sup>2</sup>C-liitännän.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Käynnistä Pi uudelleen joko valikon kautta tai suorittamalla seuraava komento Terminalissa:
+1. Käynnistä Pi uudelleen joko valikosta tai suorittamalla seuraava komento Päätteessä:
 
     ```sh
     sudo reboot
     ```
 
-1. Kun Pi on käynnistynyt uudelleen, avaa Terminal uudelleen ja suorita seuraava komento asentaaksesi [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - tämä on editori, jota käytät laiteohjelmointikoodin kirjoittamiseen Pythonilla.
+1. Kun Pi on käynnistynyt uudelleen, avaa Pääte uudelleen ja asenna seuraavalla komennolla [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) – tämä on editori, jolla kirjoitat laitekoodia Pythonilla.
 
     ```sh
     sudo apt install code
     ```
 
-    Kun tämä on asennettu, VS Code on käytettävissä ylävalikosta.
+    Asennuksen jälkeen VS Code löytyy ylävalikosta.
 
-    > 💁 Voit vapaasti käyttää mitä tahansa Python IDE:tä tai editoria näissä oppitunneissa, jos sinulla on suosikkityökalu, mutta oppitunnit antavat ohjeita perustuen VS Codeen.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Asenna Pylance. Tämä on VS Code -laajennus, joka tarjoaa Python-kielen tukea. Katso [Pylance-laajennuksen dokumentaatio](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ohjeita tämän laajennuksen asentamiseen VS Codeen.
+1. Asenna Pylance. Se on VS Coden laajennus, joka tarjoaa Python-kielituen. Katso ohjeet [Pylance-laajennuksen dokumentaatiosta](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) laajennuksen asentamiseen VS Codeen.
 
-### Etäyhteys Pi:n koodaamiseen
+### Pi:n etäkäyttö ohjelmointia varten
 
-Sen sijaan, että koodaisit suoraan Pi:llä, se voi toimia "päätelaitteettomana", eli ei ole kytkettynä näppäimistöön/hiireen/näyttöön, ja voit konfiguroida ja koodata sitä tietokoneeltasi Visual Studio Coden avulla.
+Sen sijaan, että kirjoittaisit koodia suoraan Pi:llä, voit käyttää sitä näppäimistöttömässä tilassa eli ilman näppäimistöä,/hiirtä/ja näyttöä. Voit määrittää Pi:n asetukset ja kirjoittaa sille koodia tietokoneeltasi Visual Studio Codella.
 
-#### Asenna Pi OS
+#### Pi OS:n käyttöönotto
 
-Etäkoodausta varten Pi OS täytyy asentaa SD-kortille.
+Etäohjelmointia varten Pi OS on asennettava SD-kortille.
 
-##### Tehtävä - asenna Pi OS
+##### Tehtävä – Pi OS:n käyttöönotto
 
-Asenna päätelaitteeton Pi OS.
+Ota käyttöön näppäimistötön Pi OS.
 
-1. Lataa **Raspberry Pi Imager** [Raspberry Pi OS -ohjelmistosivulta](https://www.raspberrypi.org/software/) ja asenna se
+1. Lataa **Raspberry Pi Imager** Raspberry Pi OS -ohjelmistosivulta [Raspberry Pi OS -ohjelmistosivulta](https://www.raspberrypi.org/software/) ja asenna se
 
-1. Aseta SD-kortti tietokoneeseesi, tarvittaessa adapterin avulla
+1. Aseta SD-kortti tietokoneeseesi ja käytä tarvittaessa sovitinta
 
 1. Käynnistä Raspberry Pi Imager
 
-1. Raspberry Pi Imagerissa valitse **CHOOSE OS** -painike ja valitse *Raspberry Pi OS (Other)*, jonka jälkeen *Raspberry Pi OS Lite (32-bit)*
+1. Valitse Raspberry Pi Imagerissa **CHOOSE OS** -painike ja valitse sitten *Raspberry Pi OS (Other)*, ja sen jälkeen *Raspberry Pi OS Lite (32-bit)*
 
-    ![Raspberry Pi Imager, jossa Raspberry Pi OS Lite valittuna](../../../../../translated_images/fi/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager, jossa Raspberry Pi OS Lite on valittuna](../../../../../translated_images/fi/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite on Raspberry Pi OS:n versio, jossa ei ole työpöytäkäyttöliittymää tai käyttöliittymäpohjaisia työkaluja. Näitä ei tarvita päätelaitteettomalle Pi:lle, ja tämä tekee asennuksesta pienemmän ja käynnistysajasta nopeamman.
+    > 💁 Raspberry Pi OS Lite on Raspberry Pi OS:n versio, jossa ei ole työpöytäkäyttöliittymää eikä käyttöliittymään perustuvia työkaluja. Niitä ei tarvita näppäimistöttömässä Pi:ssä, ja niiden puuttuminen pienentää asennusta ja nopeuttaa käynnistymistä.
 
-1. Valitse **CHOOSE STORAGE** -painike ja valitse SD-korttisi
+1. Valitse **CHOOSE STORAGE** -painike ja valitse sitten SD-korttisi
 
-1. Käynnistä **Advanced Options** painamalla `Ctrl+Shift+X`. Nämä asetukset mahdollistavat Raspberry Pi OS:n esikonfiguroinnin ennen sen kirjoittamista SD-kortille.
+1. Avaa **Advanced Options** painamalla `Ctrl+Shift+X`. Näillä asetuksilla voit määrittää Raspberry Pi OS:n asetuksia etukäteen ennen sen tallentamista SD-kortille.
 
-    1. Valitse **Enable SSH** -valintaruutu ja aseta salasana `pi`-käyttäjälle. Tämä on salasana, jota käytät kirjautuaksesi Pi:lle myöhemmin.
+    1. Valitse **Enable SSH** -valintaruutu ja aseta salasana `pi` käyttäjälle. Tätä salasanaa käytät kirjautuessasi myöhemmin Pi:hin.
 
-    1. Jos aiot yhdistää Pi:n WiFi:n kautta, valitse **Configure WiFi** -valintaruutu ja syötä WiFi SSID ja salasana sekä valitse WiFi-maa. Tätä ei tarvitse tehdä, jos käytät ethernet-kaapelia. Varmista, että verkko, johon yhdistät, on sama kuin tietokoneesi.
+    1. Jos aiot muodostaa yhteyden Pi:hin Wi-Fi-verkon kautta, valitse **Configure WiFi** -valintaruutu, anna Wi-Fi-verkkosi SSID ja salasana sekä valitse Wi-Fi-verkkosi maa. Tätä ei tarvitse tehdä, jos käytät Ethernet-kaapelia. Varmista, että yhdistät samaan verkkoon, jossa tietokoneesikin on.
 
     1. Valitse **Set locale settings** -valintaruutu ja aseta maa ja aikavyöhyke
 
-    1. Valitse **SAVE**-painike
+    1. Valitse **SAVE** -painike
 
-1. Valitse **WRITE**-painike kirjoittaaksesi käyttöjärjestelmän SD-kortille. Jos käytät macOS:ia, sinua pyydetään syöttämään salasanasi, koska taustalla oleva työkalu, joka kirjoittaa levykuvia, tarvitsee oikeudet.
+1. Valitse **WRITE** -painike tallentaaksesi käyttöjärjestelmän SD-kortille. Jos käytät macOS:ää, sinua pyydetään antamaan salasanasi, koska levykuvia kirjoittava työkalu tarvitsee laajennetut käyttöoikeudet.
 
-Käyttöjärjestelmä kirjoitetaan SD-kortille, ja kun se on valmis, kortti poistetaan käyttöjärjestelmän toimesta, ja sinulle ilmoitetaan. Poista SD-kortti tietokoneestasi, aseta se Pi:hen, käynnistä Pi ja odota noin 2 minuuttia, että se käynnistyy kunnolla.
+Käyttöjärjestelmä kirjoitetaan SD-kortille. Kun kirjoitus on valmis, käyttöjärjestelmä poistaa kortin ja ilmoittaa siitä. Poista SD-kortti tietokoneestasi, aseta se Pi:hin, käynnistä Pi ja odota noin kaksi minuuttia, jotta se ehtii käynnistyä kunnolla.
 
 #### Yhdistä Pi:hin
 
-Seuraava vaihe on Pi:n etäkäyttö. Voit tehdä tämän käyttämällä `ssh`:ta, joka on saatavilla macOS:issa, Linuxissa ja Windowsin uusimmissa versioissa.
+Seuraavaksi muodostat etäyhteyden Pi:hin. Voit tehdä sen käyttämällä `ssh`, joka on saatavilla macOS:ssä, Linuxissa ja Windowsin uusissa versioissa.
 
-##### Tehtävä - yhdistä Pi:hin
+##### Tehtävä – yhdistä Pi:hin
 
-Yhdistä Pi:hin etänä.
+Muodosta etäyhteys Pi:hin.
 
-1. Käynnistä Terminal tai Command Prompt ja syötä seuraava komento yhdistääksesi Pi:hin:
+1. Avaa Pääte tai komentokehote ja yhdistä Pi:hin antamalla seuraava komento:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    Jos käytät Windowsia vanhemmalla versiolla, jossa ei ole `ssh`:ta asennettuna, voit käyttää OpenSSH:ta. Löydät asennusohjeet [OpenSSH:n asennusdokumentaatiosta](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    Jos käytät vanhempaa Windows-versiota, jossa ei ole asennettuna `ssh` , voit käyttää OpenSSH:ta. Asennusohjeet löytyvät [OpenSSH:n asennusohjeista](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. Tämä yhdistää Pi:hin ja pyytää salasanaa.
+1. Tämän pitäisi muodostaa yhteys Pi:hin ja pyytää salasanaa.
 
-    Kyky löytää tietokoneita verkostasi käyttämällä `<hostname>.local` on melko uusi lisäys Linuxiin ja Windowsiin. Jos käytät Linuxia tai Windowsia ja saat virheitä, joissa Hostnamea ei löydy, sinun täytyy asentaa lisäohjelmisto ZeroConf-verkkoyhteyden mahdollistamiseksi (Apple kutsuu tätä Bonjouriksi):
+    Tietokoneiden etsiminen verkosta käyttämällä `<hostname>.local` on tullut Linuxiin ja Windowsiin melko hiljattain. Jos käytät Linuxia tai Windowsia ja saat virheilmoituksia, joiden mukaan isäntänimeä ei löydy, sinun on asennettava lisäohjelmisto, jotta ZeroConf-verkkoyhteydet otetaan käyttöön (tunnetaan myös Applen nimellä Bonjour):
 
     1. Jos käytät Linuxia, asenna Avahi seuraavalla komennolla:
 
@@ -149,29 +149,29 @@ Yhdistä Pi:hin etänä.
         sudo apt-get install avahi-daemon
         ```
 
-    1. Jos käytät Windowsia, helpoin tapa ottaa ZeroConf käyttöön on asentaa [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Voit myös asentaa [iTunes for Windows](https://www.apple.com/itunes/download/) saadaksesi uudemman version apuohjelmasta (joka ei ole saatavilla erillisenä).
+    1. Jos käytät Windowsia, helpoin tapa ottaa ZeroConf käyttöön on asentaa [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Voit asentaa myös [iTunes for Windows](https://www.apple.com/itunes/download/) saadaksesi työkalusta uudemman version (jota ei ole saatavilla erillisenä asennuksena).
 
-    > 💁 Jos et voi yhdistää käyttämällä `raspberrypi.local`, voit käyttää Pi:n IP-osoitetta. Katso [Raspberry Pi IP-osoite dokumentaatio](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) ohjeita useista tavoista saada IP-osoite.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Syötä salasana, jonka asetit Raspberry Pi Imager Advanced Options -asetuksissa.
+1. Anna salasana, jonka asetit Raspberry Pi Imagerin Advanced Options -asetuksissa
 
-#### Konfiguroi ohjelmisto Pi:llä
+#### Määritä Pi:n ohjelmistot
 
-Kun olet yhdistänyt Pi:hin, sinun täytyy varmistaa, että käyttöjärjestelmä on ajan tasalla, ja asentaa erilaisia kirjastoja ja työkaluja, jotka toimivat Grove-laitteiston kanssa.
+Kun olet muodostanut yhteyden Pi:hin, varmista käyttöjärjestelmän ajantasaisuus ja asenna erilaisia Grove-laitteiston kanssa toimivia kirjastoja ja työkaluja.
 
-##### Tehtävä - konfiguroi ohjelmisto Pi:llä
+##### Tehtävä – Pi:n ohjelmistojen määrittäminen
 
-Konfiguroi asennettu Pi-ohjelmisto ja asenna Grove-kirjastot.
+Määritä asennetut Pi-ohjelmistot ja asenna Grove-kirjastot.
 
-1. `ssh`-istunnostasi suorita seuraava komento päivittääksesi ja käynnistääksesi Pi uudelleen:
+1. Suorita `ssh` -istunnossasi seuraava komento Pi:n päivittämiseksi ja uudelleenkäynnistämiseksi:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi päivitetään ja käynnistetään uudelleen. `ssh`-istunto päättyy, kun Pi käynnistetään uudelleen, joten odota noin 30 sekuntia ja yhdistä uudelleen.
+    Pi päivitetään ja käynnistetään uudelleen. Kun Pi käynnistyy uudelleen, `ssh` -istunto päättyy. Odota siis noin 30 sekuntia ja muodosta sitten yhteys uudelleen.
 
-1. Uudelleen yhdistetystä `ssh`-istunnosta suorita seuraavat komennot asentaaksesi kaikki tarvittavat kirjastot Grove-laitteistolle:
+1. Suorita uudelleen muodostetussa `ssh` -istunnossa seuraavat komennot asentaaksesi kaikki Grove-laitteiston tarvitsemat kirjastot:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,15 +183,15 @@ Konfiguroi asennettu Pi-ohjelmisto ja asenna Grove-kirjastot.
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Tämä aloittaa Gitin ja Pipin asentamisen Python-pakettien asentamista varten.
+    Tämä aloittaa Gitin asentamisella sekä Pipillä, jolla asennetaan Python-paketteja.
 
-    Yksi Pythonin tehokkaista ominaisuuksista on kyky asentaa [Pip-paketteja](https://pypi.org) - nämä ovat muiden ihmisten kirjoittamia ja Internetiin julkaistuja koodipaketteja. Voit asentaa Pip-paketin tietokoneellesi yhdellä komennolla ja käyttää sitä koodissasi.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python -paketit täytyy asentaa lähdekoodista. Nämä komennot kloonaavat repo:n, joka sisältää tämän paketin lähdekoodin, ja asentavat sen paikallisesti.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Oletuksena, kun asennat paketin, se on käytettävissä kaikkialla tietokoneellasi, mikä voi aiheuttaa ongelmia pakettiversioiden kanssa - esimerkiksi yksi sovellus voi riippua yhdestä pakettiversiosta, joka rikkoutuu, kun asennat uuden version toista sovellusta varten. Tämän ongelman välttämiseksi voit käyttää [Python-virtuaaliympäristöä](https://docs.python.org/3/library/venv.html), joka on käytännössä Pythonin kopio omassa kansiossaan, ja kun asennat Pip-paketteja, ne asennetaan vain siihen kansioon. Pi:tä käyttäessäsi et kuitenkaan käytä virtuaaliympäristöjä. Grove-asennusskripti asentaa Grove Python -paketit globaalisti, joten jos haluat käyttää virtuaaliympäristöä, sinun täytyy luoda virtuaaliympäristö ja asentaa Grove-paketit manuaalisesti uudelleen siihen ympäristöön. On helpompaa käyttää globaaleja paketteja, erityisesti koska monet Pi-kehittäjät flashaavat puhtaan SD-kortin jokaista projektia varten.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Lopuksi tämä ottaa käyttöön I<sup>2</sup>C-liitännän.
+    Finally, this enables the I<sup>2</sup>C interface.
 
 1. Käynnistä Pi uudelleen suorittamalla seuraava komento:
 
@@ -199,40 +199,41 @@ Konfiguroi asennettu Pi-ohjelmisto ja asenna Grove-kirjastot.
     sudo reboot
     ```
 
-    `ssh`-istunto päättyy, kun Pi käynnistetään uudelleen. Uudelleen yhdistäminen ei ole tarpeen.
+    -istunto `ssh` päättyy, kun Pi käynnistyy uudelleen. Yhteyttä ei tarvitse muodostaa uudelleen.
 
-#### Konfiguroi VS Code etäkäyttöä varten
+#### Määritä VS Code etäkäyttöä varten
 
-Kun Pi on konfiguroitu, voit yhdistää siihen Visual Studio Coden (VS Code) avulla tietokoneeltasi - tämä on ilmainen kehittäjien tekstieditori, jota käytät laiteohjelmointikoodin kirjoittamiseen Pythonilla.
+Kun Pi on määritetty, voit muodostaa siihen yhteyden tietokoneeltasi Visual Studio Codella (VS Code) – tämä on ilmainen kehittäjille tarkoitettu tekstieditori, jolla kirjoitat laitekoodia Pythonilla.
 
-##### Tehtävä - konfiguroi VS Code etäkäyttöä varten
+##### Tehtävä – VS Coden määrittäminen etäkäyttöä varten
 
-Asenna tarvittava ohjelmisto ja yhdistä etänä Pi:hin.
+Asenna tarvittavat ohjelmistot ja muodosta etäyhteys Pi:hin.
 
-1. Asenna VS Code tietokoneellesi seuraamalla [VS Code -dokumentaatiota](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+1. Asenna VS Code tietokoneeseesi noudattamalla [VS Coden dokumentaatiota](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. Seuraa ohjeita [VS Code Remote Development using SSH -dokumentaatiossa](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) asentaaksesi tarvittavat komponentit
+1. Noudata [VS Coden SSH-etäkehitystä käsittelevän dokumentaation](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) ohjeita tarvittavien osien asentamiseen
 
-1. Seuraa samoja ohjeita yhdistääksesi VS Code Pi:hin
+1. Muodosta samoja ohjeita noudattamalla VS Codesta yhteys Pi:hin
 
-1. Kun olet yhdistänyt, seuraa [laajennusten hallinta](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) -ohjeita asentaaksesi [Pylance-laajennuksen](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) etänä Pi:lle
+1. Kun yhteys on muodostettu, noudata [laajennusten hallinnan](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) ohjeita asentaaksesi [Pylance-laajennuksen](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) etäyhteyden kautta Pi:hin
 
-## Hello world
-On perinteistä, että uuden ohjelmointikielen tai teknologian parissa aloitetaan luomalla 'Hello World' -sovellus – pieni sovellus, joka tulostaa esimerkiksi tekstin `"Hello World"` osoittaakseen, että kaikki työkalut on asennettu oikein.
+## Hei maailma
 
-Pi:n Hello World -sovellus varmistaa, että Python ja Visual Studio Code on asennettu oikein.
+Uudella ohjelmointikielellä tai teknologialla aloitettaessa on perinteistä luoda ”Hello World” -sovellus – pieni sovellus, joka tulostaa esimerkiksi tekstin `"Hello World"` ja osoittaa, että kaikki työkalut on määritetty oikein.
 
-Tämä sovellus sijaitsee kansiossa nimeltä `nightlight`, ja sitä käytetään myöhemmin eri koodilla osana tätä tehtävää yövalosovelluksen rakentamiseksi.
+Pi:n Hello World -sovelluksella varmistat, että Python ja Visual Studio Code on asennettu oikein.
 
-### Tehtävä - hello world
+Tämä sovellus tulee kansioon nimeltä `nightlight`, ja sitä käytetään uudelleen tämän tehtävän myöhemmissä osissa eri koodin kanssa yövalosovelluksen rakentamiseen.
+
+### Tehtävä – Hello World
 
 Luo Hello World -sovellus.
 
-1. Käynnistä VS Code joko suoraan Pi:llä tai tietokoneellasi ja yhdistä Pi:hin Remote SSH -laajennuksen avulla.
+1. Avaa VS Code joko suoraan Pi:llä tai tietokoneellasi ja yhdistä Pi:hin Remote SSH -laajennuksen avulla
 
-1. Avaa VS Code -pääte valitsemalla *Terminal -> New Terminal* tai painamalla `` CTRL+` ``. Pääte avautuu `pi`-käyttäjän kotihakemistoon.
+1. Käynnistä VS Coden pääte valitsemalla *Pääte -> Uusi pääte tai painamalla `` CTRL+` ``. Se avautuu `pi` käyttäjän kotihakemistoon.
 
-1. Suorita seuraavat komennot luodaksesi hakemiston koodillesi ja Python-tiedoston nimeltä `app.py` kyseiseen hakemistoon:
+1. Suorita seuraavat komennot luodaksesi koodillesi hakemiston ja Python-tiedoston nimeltä `app.py` kyseisen hakemiston sisälle:
 
     ```sh
     mkdir nightlight
@@ -240,27 +241,27 @@ Luo Hello World -sovellus.
     touch app.py
     ```
 
-1. Avaa tämä kansio VS Codessa valitsemalla *File -> Open...* ja valitsemalla *nightlight*-kansio, sitten valitse **OK**.
+1. Avaa tämä kansio VS Codessa valitsemalla *Tiedosto -> Avaa...* ja valitsemalla *nightlight* -kansion ja valitse sitten **OK**
 
-    ![VS Code -avausdialogi, jossa näkyy nightlight-kansio](../../../../../translated_images/fi/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![VS Coden avausvalintaikkuna, jossa nightlight-kansio näkyy](../../../../../translated_images/fi/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. Avaa `app.py`-tiedosto VS Code -tiedostoselaimesta ja lisää seuraava koodi:
+1. Avaa `app.py` tiedosto VS Coden Resurssienhallinnasta ja lisää seuraava koodi:
 
     ```python
     print('Hello World!')
     ```
 
-    `print`-funktio tulostaa konsoliin sen, mitä sille annetaan.
+    Funktio `print` tulostaa konsoliin kaiken, mitä sille annetaan.
 
-1. Suorita Python-sovelluksesi VS Code -päätteestä seuraavalla komennolla:
+1. Suorita Python-sovelluksesi VS Coden päätteessä seuraavasti:
 
     ```sh
     python app.py
     ```
 
-    > 💁 Saatat joutua kutsumaan nimenomaisesti `python3` suorittaaksesi tämän koodin, jos sinulla on asennettuna Python 2 Python 3:n lisäksi (uusin versio). Jos sinulla on Python 2 asennettuna, `python` käyttää Python 2:ta Python 3:n sijaan. Oletuksena uusimmissa Raspberry Pi OS -versioissa on vain Python 3 asennettuna.
+    > 💁 Sinun on ehkä kutsuttava nimenomaisesti `python3` suorittaaksesi tämän koodin, jos Python 2 on asennettu Python 3:n lisäksi (uusin versio). Jos Python2 on asennettuna, komennon `python` käyttää Python 2:ta Python 3:n sijaan. Raspberry Pi OS:n uusimmissa versioissa on oletusarvoisesti asennettuna vain Python 3.
 
-    Seuraava tulostus ilmestyy päätteeseen:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
@@ -273,5 +274,7 @@ Luo Hello World -sovellus.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

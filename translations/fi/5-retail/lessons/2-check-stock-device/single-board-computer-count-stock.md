@@ -1,22 +1,22 @@
-# Laske varasto IoT-laitteellasi - Virtuaalinen IoT-laitteisto ja Raspberry Pi
+# Laske varastosaldoa IoT-laitteellasi – virtuaalinen IoT-laitteisto ja Raspberry Pi
 
-Ennusteiden ja niiden rajauslaatikoiden yhdistelmää voidaan käyttää laskemaan varastoa kuvasta.
+Tunnistuksia ja niiden rajauslaatikoita yhdistelemällä voidaan laskea kuvassa olevien tuotteiden määrä
 
-## Näytä rajauslaatikot
+## Rajauslaatikoiden näyttäminen
 
-Hyödyllisenä virheenkorjausvaiheena voit paitsi tulostaa rajauslaatikot, myös piirtää ne kuvaan, joka tallennettiin levylle kuvan kaappaamisen yhteydessä.
+Hyödyllisenä virheenjäljityksenä voit tulostaa rajauslaatikot ja myös piirtää ne levylle tallennettuun kuvaan, joka otettiin kuvan kaappauksen yhteydessä.
 
-### Tehtävä - tulosta rajauslaatikot
+### Tehtävä – tulosta rajauslaatikot
 
-1. Varmista, että `stock-counter`-projekti on auki VS Codessa ja että virtuaalinen ympäristö on aktivoitu, jos käytät virtuaalista IoT-laitetta.
+1. Varmista, että `stock-counter` projekti on avattuna VS Codessa ja että virtuaaliympäristö on aktivoituna, jos käytät virtuaalista IoT-laitetta.
 
-1. Muuta `for`-silmukan `print`-lausetta seuraavasti, jotta rajauslaatikot tulostetaan konsoliin:
+1. Muuta `print` lause `for` silmukassa seuraavaksi, jotta rajauslaatikot tulostuvat konsoliin:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Suorita sovellus niin, että kamera osoittaa hyllyllä olevaan varastoon. Rajauslaatikot tulostetaan konsoliin, ja niissä näkyvät vasen, ylä, leveys ja korkeus arvot välillä 0-1.
+1. Suorita sovellus kameran osoittaessa hyllyllä olevia tuotteita. Rajauslaatikot tulostuvat konsoliin: vasemman reunan, yläreunan, leveyden ja korkeuden arvot ovat välillä 0–1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Hyödyllisenä virheenkorjausvaiheena voit paitsi tulostaa rajauslaatikot, myös
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Tehtävä - piirrä rajauslaatikot kuvaan
+### Tehtävä – piirrä rajauslaatikot kuvaan
 
-1. Pip-pakettia [Pillow](https://pypi.org/project/Pillow/) voidaan käyttää piirtämiseen kuviin. Asenna se seuraavalla komennolla:
+1. Pip-pakettia nimeltä [Pillow](https://pypi.org/project/Pillow/) voidaan käyttää kuvien piirtämiseen. Asenna se seuraavalla komennolla:
 
     ```sh
     pip3 install pillow
     ```
 
-    Jos käytät virtuaalista IoT-laitetta, varmista, että suoritat tämän aktivoidussa virtuaalisessa ympäristössä.
+    Jos käytät virtuaalista IoT-laitetta, muista suorittaa tämä komento aktivoidussa virtuaaliympäristössä.
 
-1. Lisää seuraava import-lausunto `app.py`-tiedoston alkuun:
+1. Lisää seuraava import-lauseen `app.py` tiedoston alkuun:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Tämä tuo mukaan koodin, joka tarvitaan kuvan muokkaamiseen.
+    Tämä tuo mukaan kuvan muokkaamiseen tarvittavan koodin.
 
-1. Lisää seuraava koodi `app.py`-tiedoston loppuun:
+1. Lisää seuraava koodi `app.py` tiedoston loppuun:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Hyödyllisenä virheenkorjausvaiheena voit paitsi tulostaa rajauslaatikot, myös
         im.save('image.jpg')
     ```
 
-    Tämä koodi avaa aiemmin tallennetun kuvan muokkausta varten. Se käy läpi ennusteet, hakee rajauslaatikot ja laskee oikean alakulman koordinaatit rajauslaatikon arvojen perusteella (0-1). Nämä arvot muunnetaan kuvan koordinaateiksi kertomalla kuvan vastaavalla ulottuvuudella. Esimerkiksi, jos vasen arvo on 0.5 kuvassa, joka on 600 pikseliä leveä, se muunnetaan arvoon 300 (0.5 x 600 = 300).
+    Tämä koodi avaa aiemmin tallennetun kuvan muokattavaksi. Sen jälkeen se käy tunnistukset läpi, hakee rajauslaatikot ja laskee oikean alakulman koordinaatit rajauslaatikon arvojen avulla, jotka ovat välillä 0–1. Nämä muunnetaan sitten kuvan koordinaateiksi kertomalla ne kuvan vastaavalla mitalla. Jos esimerkiksi vasemman reunan arvo olisi 0,5 ja kuvan leveys 600 pikseliä, arvoksi tulisi 300 (0,5 × 600 = 300).
 
-    Jokainen rajauslaatikko piirretään kuvaan punaisella viivalla. Lopuksi muokattu kuva tallennetaan alkuperäisen kuvan päälle.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Suorita sovellus niin, että kamera osoittaa hyllyllä olevaan varastoon. Näet `image.jpg`-tiedoston VS Coden tiedostoselaimessa ja voit avata sen nähdäksesi rajauslaatikot.
+1. Suorita sovellus kameran osoittaessa hyllyllä olevia tuotteita. Näet `image.jpg` tiedoston VS Coden resurssienhallinnassa, ja voit avata sen nähdäksesi rajauslaatikot.
 
-    ![4 tomaattipyre-purkkia, joiden ympärillä on rajauslaatikot](../../../../../translated_images/fi/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 tomaattipyreetölkkiä, joiden ympärillä on rajauslaatikot](../../../../../translated_images/fi/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Laske varasto
+## Tuotteiden laskeminen
 
-Yllä olevassa kuvassa rajauslaatikot ovat hieman päällekkäin. Jos tämä päällekkäisyys olisi paljon suurempi, rajauslaatikot voisivat viitata samaan objektiin. Jotta objektit lasketaan oikein, sinun täytyy jättää huomioimatta laatikot, joissa on merkittävä päällekkäisyys.
+Yllä olevassa kuvassa rajauslaatikot menevät hieman päällekkäin. Jos päällekkäisyys olisi paljon suurempi, rajauslaatikot voisivat kuvata samaa kohdetta. Jotta kohteet voidaan laskea oikein, merkittävästi päällekkäiset laatikot on jätettävä huomiotta.
 
-### Tehtävä - laske varasto huomioimatta päällekkäisyyttä
+### Tehtävä – laske tuotteet ja jätä päällekkäisyydet huomiotta
 
-1. Pip-pakettia [Shapely](https://pypi.org/project/Shapely/) voidaan käyttää leikkauspisteiden laskemiseen. Jos käytät Raspberry Pi:tä, sinun täytyy ensin asentaa kirjastoriippuvuus:
+1. Pip-pakettia nimeltä [Shapely](https://pypi.org/project/Shapely/) voidaan käyttää leikkausalueen laskemiseen. Jos käytät Raspberry Pi:tä, sinun on ensin asennettava kirjastoriippuvuus:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Asenna Shapely Pip-paketti:
+1. Asenna Shapely-Pip-paketti:
 
     ```sh
     pip3 install shapely
     ```
 
-    Jos käytät virtuaalista IoT-laitetta, varmista, että suoritat tämän aktivoidussa virtuaalisessa ympäristössä.
+    Jos käytät virtuaalista IoT-laitetta, muista suorittaa tämä komento aktivoidussa virtuaaliympäristössä.
 
-1. Lisää seuraava import-lausunto `app.py`-tiedoston alkuun:
+1. Lisää seuraava import-lauseen `app.py` tiedoston alkuun:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Tämä tuo mukaan koodin, joka tarvitaan monikulmioiden luomiseen päällekkäisyyden laskemiseksi.
+    Tämä tuo mukaan koodin, jolla luodaan päällekkäisyyden laskemiseen tarvittavia monikulmioita.
 
-1. Lisää seuraava koodi rajauslaatikoiden piirtämistä edeltävään kohtaan:
+1. Lisää seuraava koodi rajauslaatikoita piirtävän koodin yläpuolelle:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Tämä määrittää sallitun päällekkäisyysprosentin, ennen kuin rajauslaatikot katsotaan samaksi objektiksi. 0.20 tarkoittaa 20 %:n päällekkäisyyttä.
+    Tässä määritetään sallittu päällekkäisyyden prosenttiosuus, jonka ylittyessä rajauslaatikoiden katsotaan kuvaavan samaa kohdetta. Arvo 0.20 tarkoittaa 20 prosentin päällekkäisyyttä.
 
-1. Jotta Shapelyä voidaan käyttää päällekkäisyyden laskemiseen, rajauslaatikot täytyy muuntaa Shapely-monikulmioiksi. Lisää seuraava funktio tätä varten:
+1. Jotta päällekkäisyys voidaan laskea Shapelyllä, rajauslaatikot on muunnettava Shapelyn monikulmioiksi. Lisää seuraava funktio tätä varten:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Yllä olevassa kuvassa rajauslaatikot ovat hieman päällekkäin. Jos tämä pä
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Tämä luo monikulmion ennusteen rajauslaatikon perusteella.
+    Tämä luo monikulmion tunnistuksen rajauslaatikon perusteella.
 
-1. Päällekkäisten objektien poistamisen logiikka sisältää kaikkien rajauslaatikoiden vertailun. Jos mitkä tahansa ennusteparit sisältävät rajauslaatikot, joiden päällekkäisyys ylittää kynnyksen, yksi ennusteista poistetaan. Vertailu tehdään seuraavasti: ennuste 1 verrataan ennusteisiin 2, 3, 4 jne., sitten ennuste 2 verrataan ennusteisiin 3, 4 jne. Seuraava koodi tekee tämän:
+1. Päällekkäisten kohteiden poistamisessa verrataan kaikkia rajauslaatikoita keskenään. Jos jonkin tunnistusparin rajauslaatikot ovat päällekkäin enemmän kuin kynnysarvo sallii, toinen tunnistuksista poistetaan. Kaikkien tunnistusten vertailu tapahtuu vertaamalla ensin tunnistusta 1 tunnistuksiin 2, 3, 4 jne. ja sitten tunnistusta 2 tunnistuksiin 3, 4 jne. Seuraava koodi tekee tämän:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Yllä olevassa kuvassa rajauslaatikot ovat hieman päällekkäin. Jos tämä pä
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Päällekkäisyys lasketaan Shapelyn `Polygon.intersection`-menetelmällä, joka palauttaa päällekkäisyyden muodostaman monikulmion. Tämän monikulmion pinta-ala lasketaan. Päällekkäisyyskynnys ei ole absoluuttinen arvo, vaan sen täytyy olla prosenttiosuus rajauslaatikosta, joten pienin rajauslaatikko etsitään, ja päällekkäisyyskynnystä käytetään laskemaan, kuinka suuri alue päällekkäisyys voi olla ylittämättä pienimmän rajauslaatikon prosenttiosuuskynnystä. Jos päällekkäisyys ylittää tämän, ennuste merkitään poistettavaksi.
+    Päällekkäisyys lasketaan Shapelyn `Polygon.intersection` menetelmällä, joka palauttaa päällekkäisyyttä kuvaavan monikulmion. Sen jälkeen monikulmion pinta-ala lasketaan. Päällekkäisyyden kynnysarvo ei ole absoluuttinen arvo, vaan sen on oltava prosenttiosuus rajauslaatikosta. Siksi etsitään pienin rajauslaatikko, ja kynnysarvon avulla lasketaan, kuinka suuri päällekkäisyysalue voi olla, jotta pienimmän rajauslaatikon päällekkäisyysprosentin kynnysarvo ei ylity. Jos päällekkäisyys ylittää tämän arvon, tunnistus merkitään poistettavaksi.
 
-    Kun ennuste on merkitty poistettavaksi, sitä ei tarvitse enää tarkistaa, joten sisempi silmukka keskeytetään ja siirrytään seuraavaan ennusteeseen. Et voi poistaa kohteita listasta sen läpikäynnin aikana, joten rajauslaatikot, joiden päällekkäisyys ylittää kynnyksen, lisätään `to_delete`-listaan ja poistetaan lopuksi.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Lopuksi varaston määrä tulostetaan konsoliin. Tämä voitaisiin lähettää IoT-palveluun, joka hälyttää, jos varastotaso on alhainen. Kaikki tämä koodi suoritetaan ennen rajauslaatikoiden piirtämistä, joten näet päällekkäisyydettömät varastoennusteet luoduissa kuvissa.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Tämä on hyvin yksinkertainen tapa poistaa päällekkäisyydet, poistamalla vain ensimmäinen päällekkäisessä parissa. Tuotantokoodissa haluaisit lisätä enemmän logiikkaa, kuten huomioida useiden objektien päällekkäisyydet tai tilanteet, joissa yksi rajauslaatikko sisältyy toiseen.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Suorita sovellus niin, että kamera osoittaa hyllyllä olevaan varastoon. Tulosteessa näkyy rajauslaatikoiden määrä, joissa päällekkäisyys ei ylitä kynnystä. Kokeile säätää `overlap_threshold`-arvoa nähdäksesi, miten ennusteita jätetään huomiotta.
+1. Suorita sovellus kameran osoittaessa hyllyllä olevia tuotteita. Tuloste kertoo niiden rajauslaatikoiden määrän, joiden päällekkäisyys ei ylitä kynnysarvoa. Kokeile muuttaa `overlap_threshold` arvoa ja katso, mitkä tunnistukset jätetään huomiotta.
 
-> 💁 Löydät tämän koodin [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi)- tai [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) tai [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Varastonlaskentaohjelmasi oli menestys!
+😀 Tuotelaskuriohjelmasi onnistui!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

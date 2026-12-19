@@ -1,10 +1,10 @@
-# Hallitse yövaloa Internetin kautta - Wio Terminal
+# Ohjaa yövaloasi Internetin kautta – Wio Terminal
 
-Tässä osassa oppituntia lähetät telemetriatietoja valotasoista Wio Terminal -laitteestasi MQTT-välityspalvelimelle.
+Tässä oppitunnin osassa lähetät valotasotelemetriaa Wio Terminalista MQTT-välittäjälle.
 
 ## Asenna JSON Arduino -kirjastot
 
-Yksi suosittu tapa lähettää viestejä MQTT:n kautta on käyttää JSON-muotoa. Arduino tarjoaa JSON-kirjaston, joka helpottaa JSON-dokumenttien lukemista ja kirjoittamista.
+Suosittu tapa lähettää viestejä MQTT:n kautta on käyttää JSONia. JSONille on Arduino-kirjasto, joka helpottaa JSON-asiakirjojen lukemista ja kirjoittamista.
 
 ### Tehtävä
 
@@ -12,39 +12,39 @@ Asenna Arduino JSON -kirjasto.
 
 1. Avaa yövaloprojekti VS Codessa.
 
-1. Lisää seuraava rivi `lib_deps`-listaan `platformio.ini`-tiedostossa:
+1. Lisää seuraava lisäriviksi `lib_deps` luetteloon `platformio.ini` tiedostossa:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Tämä tuo käyttöön [ArduinoJson](https://arduinojson.org)-kirjaston, joka on Arduino JSON -kirjasto.
+    Tämä tuo käyttöön [ArduinoJson](https://arduinojson.org), JSON-kirjaston Arduinolle.
 
-## Telemetrian julkaiseminen
+## Julkaise telemetria
 
-Seuraava vaihe on luoda JSON-dokumentti telemetriatiedoista ja lähettää se MQTT-välityspalvelimelle.
+Seuraava vaihe on luoda telemetriaa sisältävä JSON-asiakirja ja lähettää se MQTT-välittäjälle.
 
-### Tehtävä - telemetrian julkaiseminen
+### Tehtävä – julkaise telemetria
 
-Julkaise telemetria MQTT-välityspalvelimelle.
+Julkaise telemetria MQTT-välittäjälle.
 
-1. Lisää seuraava koodi `config.h`-tiedoston loppuun määrittääksesi telemetria-aiheen nimen MQTT-välityspalvelimelle:
+1. Lisää seuraava koodi tiedoston `config.h` loppuun määrittääksesi MQTT-välittäjän telemetria-aiheen nimen:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` on aihe, johon laite julkaisee valotasotiedot.
+    Muuttuja `CLIENT_TELEMETRY_TOPIC` on aihe, johon laite julkaisee valotasot.
 
-1. Avaa `main.cpp`-tiedosto.
+1. Avaa `main.cpp` tiedosto
 
-1. Lisää seuraava `#include`-direktiivi tiedoston alkuun:
+1. Lisää seuraava `#include` direktiivi tiedoston alkuun:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Lisää seuraava koodi `loop`-funktion sisään, juuri ennen `delay`-komentoa:
+1. Lisää seuraava koodi `loop` funktioon, juuri ennen `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Julkaise telemetria MQTT-välityspalvelimelle.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Tämä koodi lukee valotason ja luo JSON-dokumentin, joka sisältää tämän tason käyttäen ArduinoJson-kirjastoa. JSON-dokumentti sarjoitetaan merkkijonoksi ja julkaistaan telemetria-MQTT-aiheeseen MQTT-asiakkaan avulla.
+    Tämä koodi lukee valotason ja luo ArduinoJsonin avulla JSON-asiakirjan, joka sisältää tämän tason. Asiakirja sarjoitetaan merkkijonoksi ja MQTT-asiakasohjelma julkaisee sen telemetrian MQTT-aiheessa.
 
-1. Lataa koodi Wio Terminal -laitteeseesi ja käytä sarjamonitoria nähdäksesi, kuinka valotasot lähetetään MQTT-välityspalvelimelle.
+1. Lataa koodi Wio Terminaliisi ja tarkastele Serial Monitorissa MQTT-välittäjälle lähetettäviä valotasoja.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Julkaise telemetria MQTT-välityspalvelimelle.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Löydät tämän koodin [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
-😀 Olet onnistuneesti lähettänyt telemetriatietoja laitteestasi.
+😀 Olet onnistuneesti lähettänyt telemetriaa laitteestasi.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

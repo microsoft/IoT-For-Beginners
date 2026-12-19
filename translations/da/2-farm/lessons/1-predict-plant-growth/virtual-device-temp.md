@@ -1,104 +1,104 @@
-# Mål temperatur - Virtuel IoT-hardware
+# Mål temperatur – virtuel IoT-hardware
 
-I denne del af lektionen vil du tilføje en temperatursensor til din virtuelle IoT-enhed.
+I denne del af lektionen føjer du en temperatursensor til din virtuelle IoT-enhed.
 
 ## Virtuel hardware
 
-Den virtuelle IoT-enhed vil bruge en simuleret Grove Digital Humidity and Temperature-sensor. Dette gør denne øvelse identisk med at bruge en Raspberry Pi med en fysisk Grove DHT11-sensor.
+Den virtuelle IoT-enhed bruger en simuleret Grove Digital Humidity and Temperature-sensor. Dermed svarer dette øvelsesforløb til brug af en Raspberry Pi med en fysisk Grove DHT11-sensor.
 
-Sensoren kombinerer en **temperatursensor** med en **fugtighedssensor**, men i denne øvelse er du kun interesseret i temperatursensor-komponenten. På en fysisk IoT-enhed ville temperatursensoren være en [termistor](https://wikipedia.org/wiki/Thermistor), der måler temperatur ved at registrere ændringer i modstand, når temperaturen ændrer sig. Temperatursensorer er normalt digitale sensorer, der internt konverterer den målte modstand til en temperatur i grader Celsius (eller Kelvin, eller Fahrenheit).
+Sensoren kombinerer en **temperatursensor** med en **luftfugtighedssensor**, men i dette øvelsesforløb er du kun interesseret i temperatursensordelen. I en fysisk IoT-enhed ville temperatursensoren være en [termistor](https://wikipedia.org/wiki/Thermistor) der måler temperaturen ved at registrere en ændring i modstanden, når temperaturen ændrer sig. Temperatursensorer er som regel digitale sensorer, der internt omdanner den målte modstand til en temperatur i grader Celsius (eller kelvin eller fahrenheit).
 
-### Tilføj sensorerne til CounterFit
+### Føj sensorerne til CounterFit
 
-For at bruge en virtuel fugtigheds- og temperatursensor skal du tilføje de to sensorer til CounterFit-appen.
+Hvis du vil bruge en virtuel luftfugtigheds- og temperatursensor, skal du føje de to sensorer til CounterFit-appen
 
-#### Opgave - tilføj sensorerne til CounterFit
+#### Opgave – føj sensorerne til CounterFit
 
-Tilføj fugtigheds- og temperatursensorerne til CounterFit-appen.
+Føj luftfugtigheds- og temperatursensorerne til CounterFit-appen.
 
-1. Opret en ny Python-app på din computer i en mappe kaldet `temperature-sensor` med en enkelt fil kaldet `app.py` og et Python-virtuelt miljø, og tilføj CounterFit pip-pakkerne.
+1. Opret en ny Python-app på din computer i en mappe med navnet `temperature-sensor` med en enkelt fil med navnet `app.py` og et virtuelt Python-miljø, og tilføj CounterFit-pip-pakkerne.
 
-    > ⚠️ Du kan henvise til [instruktionerne for at oprette og opsætte et CounterFit Python-projekt i lektion 1, hvis nødvendigt](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Du kan se [vejledningen til oprettelse og konfiguration af et CounterFit Python-projekt i lektion 1, hvis det er nødvendigt](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Installer en ekstra Pip-pakke for at installere en CounterFit shim til DHT11-sensoren. Sørg for, at du installerer dette fra en terminal med det virtuelle miljø aktiveret.
+1. Installér en ekstra Pip-pakke for at installere en CounterFit-shim til DHT11-sensoren. Sørg for at installere den fra en terminal, hvor det virtuelle miljø er aktiveret.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Sørg for, at CounterFit-webappen kører.
+1. Sørg for, at CounterFit-webappen kører
 
-1. Opret en fugtighedssensor:
+1. Opret en luftfugtighedssensor:
 
-    1. I boksen *Create sensor* i panelet *Sensors*, vælg *Sensor type* og vælg *Humidity*.
+    1. I feltet *Opret sensor* i ruden *Sensorer* skal du åbne rullemenuen i feltet *Sensortype* og vælge *Luftfugtighed*.
 
-    1. Lad *Units* være indstillet til *Percentage*.
+    1. Lad *Enheder* være indstillet til *Procent*
 
-    1. Sørg for, at *Pin* er indstillet til *5*.
+    1. Sørg for, at *Pin* er indstillet til *5*
 
-    1. Vælg knappen **Add** for at oprette fugtighedssensoren på Pin 5.
+    1. Vælg knappen **Tilføj** for at oprette luftfugtighedssensoren på pin 5
 
-    ![Indstillinger for fugtighedssensor](../../../../../translated_images/da/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
+    ![Indstillinger for luftfugtighedssensoren](../../../../../translated_images/da/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
-    Fugtighedssensoren vil blive oprettet og vises i sensorlisten.
+    Luftfugtighedssensoren oprettes og vises på sensorlisten.
 
-    ![Fugtighedssensor oprettet](../../../../../translated_images/da/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
+    ![Den oprettede luftfugtighedssensor](../../../../../translated_images/da/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
 1. Opret en temperatursensor:
 
-    1. I boksen *Create sensor* i panelet *Sensors*, vælg *Sensor type* og vælg *Temperature*.
+    1. I feltet *Opret sensor* i ruden *Sensorer* skal du åbne rullemenuen i feltet *Sensortype* og vælge *Temperatur*.
 
-    1. Lad *Units* være indstillet til *Celsius*.
+    1. Lad *Enheder* være indstillet til *Celsius*
 
-    1. Sørg for, at *Pin* er indstillet til *6*.
+    1. Sørg for, at *Pin* er indstillet til *6*
 
-    1. Vælg knappen **Add** for at oprette temperatursensoren på Pin 6.
+    1. Vælg knappen **Tilføj** for at oprette temperatursensoren på pin 6
 
-    ![Indstillinger for temperatursensor](../../../../../translated_images/da/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
+    ![Indstillinger for temperatursensoren](../../../../../translated_images/da/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
-    Temperatursensoren vil blive oprettet og vises i sensorlisten.
+    Temperatursensoren oprettes og vises på sensorlisten.
 
-    ![Temperatursensor oprettet](../../../../../translated_images/da/counterfit-temperature-sensor.f0560236c96a9016.webp)
+    ![Den oprettede temperatursensor](../../../../../translated_images/da/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
-## Programmer temperatursensor-appen
+## Programmér temperatursensorappen
 
-Temperatursensor-appen kan nu programmeres ved hjælp af CounterFit-sensorerne.
+Temperatursensorappen kan nu programmeres ved hjælp af CounterFit-sensorerne.
 
-### Opgave - programmer temperatursensor-appen
+### Opgave – programmér temperatursensorappen
 
-Programmer temperatursensor-appen.
+Programmér temperatursensorappen.
 
-1. Sørg for, at `temperature-sensor`-appen er åben i VS Code.
+1. Sørg for, at `temperature-sensor` appen er åben i VS Code
 
-1. Åbn filen `app.py`.
+1. Åbn filen `app.py` fil
 
-1. Tilføj følgende kode øverst i `app.py` for at forbinde appen til CounterFit:
+1. Føj følgende kode til øverst i `app.py` for at forbinde appen til CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Tilføj følgende kode til `app.py` for at importere de nødvendige biblioteker:
+1. Føj følgende kode til `app.py` filen for at importere de nødvendige biblioteker:
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    `from seeed_dht import DHT`-sætningen importerer `DHT`-sensor-klassen for at interagere med en virtuel Grove-temperatursensor ved hjælp af en shim fra modulet `counterfit_shims_seeed_python_dht`.
+    Sætningen `from seeed_dht import DHT` importerer `DHT` sensorklassen, så den kan kommunikere med en virtuel Grove-temperatursensor via en shim fra `counterfit_shims_seeed_python_dht` modulet.
 
-1. Tilføj følgende kode efter ovenstående for at oprette en instans af klassen, der styrer den virtuelle fugtigheds- og temperatursensor:
+1. Føj følgende kode til efter koden ovenfor for at oprette en instans af klassen, der håndterer den virtuelle luftfugtigheds- og temperatursensor:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Dette erklærer en instans af `DHT`-klassen, der styrer den virtuelle **D**igitale **H**umidity og **T**emperature-sensor. Den første parameter fortæller koden, at sensoren, der bruges, er en virtuel *DHT11*-sensor. Den anden parameter fortæller koden, at sensoren er tilsluttet port `5`.
+    Dette erklærer en instans af `DHT` klassen, der håndterer den virtuelle **D**igital **L**uftfugtigheds- og **T**emperatursensor. Den første parameter fortæller koden, at den anvendte sensor er en virtuel *DHT11* sensor. Den anden parameter fortæller koden, at sensoren er tilsluttet port `5`.
 
-    > 💁 CounterFit simulerer denne kombinerede fugtigheds- og temperatursensor ved at forbinde til 2 sensorer: en fugtighedssensor på den pin, der gives, når `DHT`-klassen oprettes, og en temperatursensor, der kører på den næste pin. Hvis fugtighedssensoren er på pin 5, forventer shimmen, at temperatursensoren er på pin 6.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. Tilføj en uendelig løkke efter ovenstående kode for at aflæse temperatursensorens værdi og udskrive den til konsollen:
+1. Tilføj en uendelig løkke efter koden ovenfor for at aflæse temperatursensorens værdi og udskrive den i konsollen:
 
     ```python
     while True:
@@ -106,27 +106,27 @@ Programmer temperatursensor-appen.
         print(f'Temperature {temp}°C')
     ```
 
-    Kaldet til `sensor.read()` returnerer en tuple med fugtighed og temperatur. Du har kun brug for temperaturværdien, så fugtigheden ignoreres. Temperaturværdien udskrives derefter til konsollen.
+    Kaldet til `sensor.read()` returnerer en tuple med luftfugtighed og temperatur. Du skal kun bruge temperaturværdien, så luftfugtigheden ignoreres. Temperaturværdien udskrives derefter i konsollen.
 
-1. Tilføj en kort pause på ti sekunder i slutningen af `loop`, da temperaturværdierne ikke behøver at blive kontrolleret kontinuerligt. En pause reducerer enhedens strømforbrug.
+1. Tilføj en kort pause på ti sekunder til sidst i `loop` da det ikke er nødvendigt at kontrollere temperaturniveauerne konstant. En pause reducerer enhedens strømforbrug.
 
     ```python
     time.sleep(10)
     ```
 
-1. Fra VS Code-terminalen med et aktiveret virtuelt miljø, kør følgende for at køre din Python-app:
+1. Kør følgende fra VS Code-terminalen med et aktiveret virtuelt miljø for at starte din Python-app:
 
     ```sh
     python app.py
     ```
 
-1. Fra CounterFit-appen skal du ændre værdien af temperatursensoren, der vil blive aflæst af appen. Du kan gøre dette på to måder:
+1. Skift værdien for temperatursensoren i CounterFit-appen, som appen skal aflæse. Du kan gøre det på en af to måder:
 
-    * Indtast et tal i *Value*-boksen for temperatursensoren, og vælg derefter knappen **Set**. Det tal, du indtaster, vil være den værdi, sensoren returnerer.
+    * Angiv et tal i feltet *Værdi* for temperatursensoren, og vælg derefter knappen **Indstil** . Det tal, du angiver, bliver den værdi, som sensoren returnerer.
 
-    * Marker afkrydsningsfeltet *Random*, og indtast en *Min*- og *Max*-værdi, og vælg derefter knappen **Set**. Hver gang sensoren aflæser en værdi, vil den aflæse et tilfældigt tal mellem *Min* og *Max*.
+    * Markér afkrydsningsfeltet *Tilfældig* og angiv en *Min.-* og *maks.-værdi* , og vælg derefter knappen **Indstil** . Hver gang sensoren aflæser en værdi, aflæser den et tilfældigt tal mellem *Min.* og *Maks.*.
 
-    Du bør se de værdier, du har indstillet, vises i konsollen. Ændr *Value* eller *Random*-indstillingerne for at se værdien ændre sig.
+    Du bør kunne se de værdier, du har angivet, blive vist i konsollen. Skift *Værdi* eller indstillingerne for *Tilfældig* for at se værdien ændre sig.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,11 +135,13 @@ Programmer temperatursensor-appen.
     Temperature 25.17°C
     ```
 
-> 💁 Du kan finde denne kode i mappen [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device).
+> 💁 Du kan finde denne kode i mappen [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) .
 
-😀 Dit temperatursensorprogram var en succes!
+😀 Dit temperatursensorprogram fungerede!!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

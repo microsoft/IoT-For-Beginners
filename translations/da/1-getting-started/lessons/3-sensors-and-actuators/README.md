@@ -1,14 +1,14 @@
-# Interager med den fysiske verden med sensorer og aktuatorer
+# Interager med den fysiske verden ved hjælp af sensorer og aktuatorer
 
-![En sketchnote oversigt over denne lektion](../../../../../translated_images/da/lesson-3.cc3b7b4cd646de59.webp)
+![En sketchnote-oversigt over denne lektion](../../../../../translated_images/da/lesson-3.cc3b7b4cd646de59.webp)
 
-> Sketchnote af [Nitya Narasimhan](https://github.com/nitya). Klik på billedet for en større version.
+> Sketchnote af [Nitya Narasimhan](https://github.com/nitya). Klik på billedet for at se en større version.
 
-Denne lektion blev undervist som en del af [Hello IoT-serien](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) fra [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lektionen blev præsenteret i 2 videoer - en 1-times lektion og en 1-times spørgetime, hvor dele af lektionen blev uddybet, og spørgsmål blev besvaret.
+Denne lektion blev afholdt som en del af [Hello IoT-serien](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) fra [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lektionen blev afholdt som 2 videoer – en lektion på 1 time og en kontortime på 1 time, hvor vi gik mere i dybden med dele af lektionen og besvarede spørgsmål.
 
-[![Lektion 3: Interager med den fysiske verden med sensorer og aktuatorer](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![Lektion 3: Interager med den fysiske verden ved hjælp af sensorer og aktuatorer](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Lektion 3: Interager med den fysiske verden med sensorer og aktuatorer - Spørgetime](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Lektion 3: Interager med den fysiske verden ved hjælp af sensorer og aktuatorer – kontortime](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
 > 🎥 Klik på billederne ovenfor for at se videoerne
 
@@ -18,41 +18,41 @@ Denne lektion blev undervist som en del af [Hello IoT-serien](https://youtube.co
 
 ## Introduktion
 
-Denne lektion introducerer to vigtige begreber for din IoT-enhed - sensorer og aktuatorer. Du vil også få praktisk erfaring med begge dele, ved at tilføje en lyssensor til dit IoT-projekt og derefter tilføje en LED, der styres af lysniveauer, hvilket i praksis skaber en natlampe.
+I denne lektion præsenteres to vigtige begreber for din IoT-enhed – sensorer og aktuatorer. Du får også praktisk erfaring med dem begge ved at tilføje en lyssensor til dit IoT-projekt og derefter tilføje en LED, der styres af lysniveauet, så du i praksis bygger en natlampe.
 
-I denne lektion dækker vi:
+I denne lektion gennemgår vi:
 
-* [Hvad er sensorer?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Brug en sensor](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Sensortyper](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Hvad er aktuatorer?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Brug en aktuator](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Aktuatortyper](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Hvad er sensorer?](#what-are-sensors)
+* [Brug en sensor](#use-a-sensor)
+* [Sensortyper](#sensor-types)
+* [Hvad er aktuatorer?](#what-are-actuators)
+* [Brug en aktuator](#use-an-actuator)
+* [Aktuatortyper](#actuator-types)
 
 ## Hvad er sensorer?
 
-Sensorer er hardwareenheder, der registrerer den fysiske verden - det vil sige, de måler en eller flere egenskaber omkring dem og sender informationen til en IoT-enhed. Sensorer dækker et enormt udvalg af enheder, da der er så mange ting, der kan måles, fra naturlige egenskaber som lufttemperatur til fysiske interaktioner som bevægelse.
+Sensorer er hardwareenheder, der registrerer den fysiske verden – det vil sige, at de måler en eller flere egenskaber i deres omgivelser og sender oplysningerne til en IoT-enhed. Sensorer dækker over et meget stort udvalg af enheder, da der er mange ting, der kan måles, lige fra naturlige egenskaber som lufttemperatur til fysiske påvirkninger som bevægelse.
 
-Nogle almindelige sensorer inkluderer:
+Nogle almindelige sensorer omfatter:
 
-* Temperatursensorer - disse registrerer lufttemperaturen eller temperaturen på det, de er nedsænket i. For hobbyister og udviklere er disse ofte kombineret med lufttryk og fugtighed i en enkelt sensor.
-* Knapper - disse registrerer, når de bliver trykket.
-* Lyssensorer - disse registrerer lysniveauer og kan være specifikke for farver, UV-lys, IR-lys eller generelt synligt lys.
-* Kameraer - disse registrerer en visuel repræsentation af verden ved at tage et fotografi eller streame video.
-* Accelerometre - disse registrerer bevægelse i flere retninger.
-* Mikrofoner - disse registrerer lyd, enten generelle lydniveauer eller retningsbestemt lyd.
+* Temperatursensorer – de registrerer lufttemperaturen eller temperaturen på det, de er nedsænket i. Til hobbybrug og udvikling kombineres de ofte med lufttryk og luftfugtighed i én enkelt sensor.
+* Knapper – de registrerer, når der trykkes på dem.
+* Lyssensorer – de registrerer lysniveauer og kan være beregnet til bestemte farver, UV-lys, IR-lys eller almindeligt synligt lys.
+* Kameraer – de registrerer en visuel gengivelse af verden ved at tage et fotografi eller streame video.
+* Accelerometre – de registrerer bevægelse i flere retninger.
+* Mikrofoner – de registrerer lyd, enten generelle lydniveauer eller lydens retning.
 
-✅ Lav lidt research. Hvilke sensorer har din telefon?
+✅ Undersøg det. Hvilke sensorer har din telefon?
 
-Alle sensorer har én ting til fælles - de konverterer det, de registrerer, til et elektrisk signal, som kan tolkes af en IoT-enhed. Hvordan dette elektriske signal tolkes afhænger af sensoren samt kommunikationsprotokollen, der bruges til at kommunikere med IoT-enheden.
+Alle sensorer har én ting til fælles – de omdanner det, de registrerer, til et elektrisk signal, som en IoT-enhed kan fortolke. Hvordan dette elektriske signal fortolkes, afhænger af sensoren samt den kommunikationsprotokol, der bruges til at kommunikere med IoT-enheden.
 
 ## Brug en sensor
 
-Følg den relevante vejledning nedenfor for at tilføje en sensor til din IoT-enhed:
+Følg den relevante vejledning nedenfor for at føje en sensor til din IoT-enhed:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Single-board computer - Raspberry Pi](pi-sensor.md)
-* [Single-board computer - Virtuel enhed](virtual-device-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-sensor.md)
+* [Enkeltkortscomputer – Raspberry Pi](pi-sensor.md)
+* [Enkeltkortscomputer – virtuel enhed](virtual-device-sensor.md)
 
 ## Sensortyper
 
@@ -60,76 +60,76 @@ Sensorer er enten analoge eller digitale.
 
 ### Analoge sensorer
 
-Nogle af de mest grundlæggende sensorer er analoge sensorer. Disse sensorer modtager en spænding fra IoT-enheden, sensorens komponenter justerer denne spænding, og spændingen, der returneres fra sensoren, måles for at give sensorværdien.
+Nogle af de mest grundlæggende sensorer er analoge sensorer. Disse sensorer modtager en spænding fra IoT-enheden, sensorens komponenter justerer denne spænding, og spændingen, der kommer tilbage fra sensoren, måles for at bestemme sensorværdien.
 
-> 🎓 Spænding er et mål for, hvor meget kraft der er til at flytte elektricitet fra et sted til et andet, såsom fra den positive terminal på et batteri til den negative terminal. For eksempel er et standard AA-batteri 1,5V (V er symbolet for volt) og kan skubbe elektricitet med en kraft på 1,5V fra sin positive terminal til sin negative terminal. Forskellige elektriske hardware kræver forskellige spændinger for at fungere, for eksempel kan en LED lyse med mellem 2-3V, men en 100W glødepære ville kræve 240V. Du kan læse mere om spænding på [Wikipedia-siden om spænding](https://wikipedia.org/wiki/Voltage).
+> 🎓 Spænding er et mål for, hvor stort et skub der skal til for at flytte elektricitet fra ét sted til et andet, f.eks. fra en batteripols positive terminal til den negative. Et almindeligt AA-batteri er f.eks. på 1,5 V (V er symbolet for volt) og kan drive elektricitet med en spænding på 1,5 V fra dens positive terminal til den negative. Forskelligt elektrisk udstyr kræver forskellige spændinger for at fungere. En LED kan f.eks. lyse ved 2-3 V, mens en glødepære på 100 W kræver 240 V. Du kan læse mere om spænding på [spændingssiden på Wikipedia](https://wikipedia.org/wiki/Voltage).
 
-Et eksempel på dette er en potentiometer. Dette er en drejeknap, som du kan rotere mellem to positioner, og sensoren måler rotationen.
+Et eksempel på dette er et potentiometer. Det er en drejeknap, som du kan dreje mellem to positioner, og sensoren måler drejningen.
 
-![En potentiometer indstillet til et midtpunkt, der modtager 5 volt og returnerer 3,8 volt](../../../../../translated_images/da/potentiometer.35a348b9ce22f6ec.webp)
+![Et potentiometer indstillet til midterpositionen, som tilføres 5 volt og afgiver 3,8 volt](../../../../../translated_images/da/potentiometer.35a348b9ce22f6ec.webp)
 
-IoT-enheden sender et elektrisk signal til potentiometeret med en spænding, såsom 5 volt (5V). Når potentiometeret justeres, ændrer det spændingen, der kommer ud på den anden side. Forestil dig, at du har en potentiometer mærket som en drejeknap, der går fra 0 til [11](https://wikipedia.org/wiki/Up_to_eleven), såsom en volumenknap på en forstærker. Når potentiometeret er i den fulde slukket position (0), vil 0V (0 volt) komme ud. Når det er i den fulde tændt position (11), vil 5V (5 volt) komme ud.
+IoT-enheden sender et elektrisk signal med en bestemt spænding til potentiometeret, f.eks. 5 volt (5 V). Når potentiometeret justeres, ændres spændingen, der kommer ud på den anden side. Forestil dig et potentiometer udformet som en drejeknap, der går fra 0 til [11](https://wikipedia.org/wiki/Up_to_eleven), f.eks. en lydstyrkeknap på en forstærker. Når potentiometeret er helt slukket (0) så kommer der 0 V (0 volt) ud. Når det er helt tændt (11), 5 V (5 volt) kommer der ud.
 
-> 🎓 Dette er en forenkling, og du kan læse mere om potentiometre og variable modstande på [Wikipedia-siden om potentiometre](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 Dette er en forenkling. Du kan læse mere om potentiometre og variable modstande på [Wikipedias side om potentiometre](https://wikipedia.org/wiki/Potentiometer).
 
-Spændingen, der kommer ud af sensoren, læses derefter af IoT-enheden, og enheden kan reagere på den. Afhængigt af sensoren kan denne spænding være en vilkårlig værdi eller kan kortlægges til en standardenhed. For eksempel ændrer en analog temperatursensor baseret på en [termistor](https://wikipedia.org/wiki/Thermistor) sin modstand afhængigt af temperaturen. Den udgående spænding kan derefter konverteres til en temperatur i Kelvin og tilsvarende til °C eller °F ved beregninger i kode.
+IoT-enheden aflæser derefter den spænding, der kommer ud af sensoren, og kan reagere på den. Afhængigt af sensoren kan denne spænding være en vilkårlig værdi eller svare til en standardenhed. En analog temperatursensor, der er baseret på en [termistor](https://wikipedia.org/wiki/Thermistor) ændrer sin modstand afhængigt af temperaturen. Udgangsspændingen kan derefter omregnes til en temperatur i kelvin og tilsvarende til °C eller °F ved hjælp af beregninger i kode.
 
-✅ Hvad tror du sker, hvis sensoren returnerer en højere spænding, end der blev sendt (for eksempel fra en ekstern strømforsyning)? ⛔️ TEST IKKE dette.
+✅ Hvad tror du der sker, hvis sensoren afgiver en højere spænding, end den fik tilført (for eksempel fra en ekstern strømforsyning)? ⛔️ AFPRØV DET IKKE.
 
-#### Analog til digital konvertering
+#### Analog-til-digital-konvertering
 
-IoT-enheder er digitale - de kan ikke arbejde med analoge værdier, de arbejder kun med 0'er og 1'er. Dette betyder, at analoge sensorværdier skal konverteres til et digitalt signal, før de kan behandles. Mange IoT-enheder har analog-til-digital konvertere (ADCs) til at konvertere analoge input til digitale repræsentationer af deres værdi. Sensorer kan også arbejde med ADC'er via en forbindelsesplade. For eksempel i Seeed Grove-økosystemet med en Raspberry Pi, forbinder analoge sensorer til specifikke porte på en 'hat', der sidder på Pi'en forbundet til Pi'ens GPIO-pins, og denne hat har en ADC til at konvertere spændingen til et digitalt signal, der kan sendes fra Pi'ens GPIO-pins.
+IoT-enheder er digitale – de kan ikke arbejde med analoge værdier, men kun med 0'er og 1-taller. Derfor skal analoge sensorværdier konverteres til et digitalt signal, før de kan behandles. Mange IoT-enheder har analog-til-digital-konvertere (ADC'er) til at konvertere analoge input til digitale repræsentationer af deres værdi. Sensorer kan også fungere med ADC'er via et tilslutningskort. I Seeed Grove-økosystemet med en Raspberry Pi forbindes analoge sensorer f.eks. til bestemte porte på et 'hat', der sidder på Pi'en og er forbundet til Pi'ens GPIO-ben. Dette hat har en ADC, der konverterer spændingen til et digitalt signal, som kan sendes ud via Pi'ens GPIO-ben.
 
-Forestil dig, at du har en analog lyssensor forbundet til en IoT-enhed, der bruger 3,3V og returnerer en værdi på 1V. Denne 1V betyder ikke noget i den digitale verden, så den skal konverteres. Spændingen vil blive konverteret til en analog værdi ved hjælp af en skala afhængigt af enheden og sensoren. Et eksempel er Seeed Grove-lyssensoren, som outputter værdier fra 0 til 1.023. For denne sensor, der kører ved 3,3V, ville en 1V output være en værdi på 300. En IoT-enhed kan ikke håndtere 300 som en analog værdi, så værdien ville blive konverteret til `0000000100101100`, den binære repræsentation af 300 af Grove-hatten. Dette ville derefter blive behandlet af IoT-enheden.
+Forestil dig, at du har en analog lyssensor forbundet til en IoT-enhed, der bruger 3,3 V, og at sensoren afgiver en værdi på 1 V. Denne 1 V betyder ikke noget i den digitale verden og skal derfor konverteres. Spændingen konverteres til en analog værdi ved hjælp af en skala, der afhænger af enheden og sensoren. Et eksempel er Seeed Grove-lyssensoren, som afgiver værdier fra 0 til 1.023. For denne sensor, der kører ved 3,3 V, svarer en udgang på 1 V til værdien 300. En IoT-enhed kan ikke håndtere 300 som en analog værdi, så værdien konverteres til `0000000100101100`, den binære repræsentation af 300, af Grove-hattet. Derefter behandles den af IoT-enheden.
 
-✅ Hvis du ikke kender binær, så lav lidt research for at lære, hvordan tal repræsenteres af 0'er og 1'er. [BBC Bitesize introduktion til binær](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) er et godt sted at starte.
+✅ Hvis du ikke ved, hvad binærtal er, kan du undersøge lidt, hvordan tal repræsenteres med 0'er og 1-taller. En god introduktion er [BBC Bitesizes introduktion til binærtal](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) .
 
-Fra et kodningsperspektiv håndteres alt dette normalt af biblioteker, der følger med sensorerne, så du behøver ikke bekymre dig om denne konvertering selv. For Grove-lyssensoren ville du bruge Python-biblioteket og kalde `light`-egenskaben eller bruge Arduino-biblioteket og kalde `analogRead` for at få en værdi på 300.
+Fra et programmeringsperspektiv håndteres alt dette normalt af biblioteker, der følger med sensorerne, så du behøver ikke selv bekymre dig om konverteringen. Til Grove-lyssensoren skal du bruge Python-biblioteket og kalde `light` egenskaben eller bruge Arduino-biblioteket og kalde `analogRead` for at få værdien 300.
 
 ### Digitale sensorer
 
-Digitale sensorer, ligesom analoge sensorer, registrerer verden omkring dem ved hjælp af ændringer i elektrisk spænding. Forskellen er, at de outputter et digitalt signal, enten ved kun at måle to tilstande eller ved at bruge en indbygget ADC. Digitale sensorer bliver mere og mere almindelige for at undgå behovet for at bruge en ADC enten i en forbindelsesplade eller på selve IoT-enheden.
+Digitale sensorer registrerer ligesom analoge sensorer verden omkring sig ved hjælp af ændringer i elektrisk spænding. Forskellen er, at de afgiver et digitalt signal, enten ved kun at måle to tilstande eller ved hjælp af en indbygget ADC. Digitale sensorer bliver stadig mere almindelige, så man ikke behøver at bruge en ADC, hverken på et tilslutningskort eller direkte på IoT-enheden.
 
-Den enkleste digitale sensor er en knap eller kontakt. Dette er en sensor med to tilstande, tændt eller slukket.
+Den enkleste digitale sensor er en knap eller kontakt. Det er en sensor med to tilstande, tændt eller slukket.
 
-![En knap modtager 5 volt. Når den ikke er trykket, returnerer den 0 volt, når den er trykket, returnerer den 5 volt](../../../../../translated_images/da/button.eadb560b77ac45e5.webp)
+![En knap tilføres 5 volt. Når den ikke er trykket ned, afgiver den 0 volt; når den er trykket ned, afgiver den 5 volt](../../../../../translated_images/da/button.eadb560b77ac45e5.webp)
 
-Pins på IoT-enheder, såsom GPIO-pins, kan måle dette signal direkte som en 0 eller 1. Hvis den sendte spænding er den samme som den returnerede spænding, læses værdien som 1, ellers læses værdien som 0. Der er ingen grund til at konvertere signalet, det kan kun være 1 eller 0.
+Ben på IoT-enheder, f.eks. GPIO-ben, kan måle dette signal direkte som 0 eller 1. Hvis den tilførte spænding er den samme som den spænding, der kommer retur, aflæses værdien som 1; ellers aflæses værdien som 0. Signalet behøver ikke at blive konverteret, da det kun kan være 1 eller 0.
 
-> 💁 Spændinger er aldrig helt præcise, især da komponenterne i en sensor vil have en vis modstand, så der er normalt en tolerance. For eksempel arbejder GPIO-pins på en Raspberry Pi med 3,3V og læser et returneret signal over 1,8V som en 1, under 1,8V som 0.
+> 💁 Spændinger er aldrig helt præcise, især fordi komponenterne i en sensor har en vis modstand, så der er som regel en tolerance. GPIO-benene på en Raspberry Pi fungerer f.eks. ved 3,3 V og aflæser et retursignal over 1,8 V som 1 og under 1,8 V som 0.
 
-* 3,3V går ind i knappen. Knappen er slukket, så 0V kommer ud, hvilket giver en værdi på 0
-* 3,3V går ind i knappen. Knappen er tændt, så 3,3V kommer ud, hvilket giver en værdi på 1
+* Der tilføres 3,3 V til knappen. Knappen er slukket, så der kommer 0 V ud, hvilket giver værdien 0
+* Der tilføres 3,3 V til knappen. Knappen er tændt, så der kommer 3,3 V ud, hvilket giver værdien 1
 
-Mere avancerede digitale sensorer læser analoge værdier og konverterer dem derefter ved hjælp af indbyggede ADC'er til digitale signaler. For eksempel vil en digital temperatursensor stadig bruge et termoelement på samme måde som en analog sensor og stadig måle ændringen i spænding forårsaget af termoelementets modstand ved den aktuelle temperatur. I stedet for at returnere en analog værdi og stole på enheden eller forbindelsespladen til at konvertere til et digitalt signal, vil en indbygget ADC i sensoren konvertere værdien og sende den som en række 0'er og 1'er til IoT-enheden. Disse 0'er og 1'er sendes på samme måde som det digitale signal for en knap, hvor 1 er fuld spænding og 0 er 0V.
+Mere avancerede digitale sensorer aflæser analoge værdier og konverterer dem derefter til digitale signaler ved hjælp af indbyggede ADC'er. En digital temperatursensor bruger f.eks. stadig et termoelement på samme måde som en analog sensor og måler stadig den ændring i spænding, der skyldes termoelementets modstand ved den aktuelle temperatur. I stedet for at afgive en analog værdi og være afhængig af, at enheden eller tilslutningskortet konverterer den til et digitalt signal, konverterer en ADC, der er indbygget i sensoren, værdien og sender den som en række 0'er og 1-taller til IoT-enheden. Disse 0'er og 1-taller sendes på samme måde som det digitale signal fra en knap, hvor 1 svarer til den fulde spænding, og 0 svarer til 0 V.
 
-![En digital temperatursensor konverterer en analog aflæsning til binære data med 0 som 0 volt og 1 som 5 volt, før den sender det til en IoT-enhed](../../../../../translated_images/da/temperature-as-digital.85004491b977bae1.webp)
+![En digital temperatursensor, der konverterer en analog måling til binære data med 0 som 0 volt og 1 som 5 volt, før dataene sendes til en IoT-enhed](../../../../../translated_images/da/temperature-as-digital.85004491b977bae1.webp)
 
-At sende digitale data gør det muligt for sensorer at blive mere komplekse og sende mere detaljerede data, endda krypterede data for sikre sensorer. Et eksempel er et kamera. Dette er en sensor, der fanger et billede og sender det som digitale data, der indeholder det billede, normalt i et komprimeret format som JPEG, til at blive læst af IoT-enheden. Det kan endda streame video ved at fange billeder og sende enten det komplette billede frame for frame eller en komprimeret videostream.
+Når sensorer sender digitale data, kan de blive mere avancerede og sende mere detaljerede data, endda krypterede data fra sikre sensorer. Et eksempel er et kamera. Det er en sensor, der optager et billede og sender det som digitale data, der indeholder billedet, normalt i et komprimeret format som JPEG, som IoT-enheden kan læse. Kameraet kan endda streame video ved at optage billeder og sende enten hele billedet billede for billede eller en komprimeret videostream.
 
 ## Hvad er aktuatorer?
 
-Aktuatorer er det modsatte af sensorer - de konverterer et elektrisk signal fra din IoT-enhed til en interaktion med den fysiske verden, såsom at udsende lys eller lyd eller bevæge en motor.
+Aktuatorer er det modsatte af sensorer – de omdanner et elektrisk signal fra din IoT-enhed til en påvirkning af den fysiske verden, f.eks. ved at udsende lys eller lyd eller ved at bevæge en motor.
 
-Nogle almindelige aktuatorer inkluderer:
+Nogle almindelige aktuatorer omfatter:
 
-* LED - disse udsender lys, når de tændes
-* Højttaler - disse udsender lyd baseret på det signal, der sendes til dem, fra en simpel buzzer til en lydhøjttaler, der kan spille musik
-* Steppermotor - disse konverterer et signal til en defineret mængde rotation, såsom at dreje en drejeknap 90°
-* Relæ - disse er kontakter, der kan tændes eller slukkes af et elektrisk signal. De tillader en lille spænding fra en IoT-enhed at tænde større spændinger.
-* Skærme - disse er mere komplekse aktuatorer og viser information på en multi-segment display. Skærme varierer fra simple LED-displays til højopløsnings videomonitorer.
+* LED – udsender lys, når den tændes
+* Højttaler – udsender lyd på basis af det signal, den modtager, lige fra en simpel summer til en højttaler, der kan afspille musik
+* Steppermotor – omdanner et signal til en bestemt rotationsmængde, f.eks. ved at dreje en knap 90°
+* Relæ – kontakter, der kan slås til eller fra med et elektrisk signal. De gør det muligt for en lav spænding fra en IoT-enhed at tænde for højere spændinger.
+* Skærme – mere komplekse aktuatorer, der viser oplysninger på et display med flere segmenter. Skærme kan være alt fra simple LED-displays til højopløselige videoskærme.
 
-✅ Lav lidt research. Hvilke aktuatorer har din telefon?
+✅ Undersøg det. Hvilke aktuatorer har din telefon?
 
 ## Brug en aktuator
 
-Følg den relevante vejledning nedenfor for at tilføje en aktuator til din IoT-enhed, styret af sensoren, for at bygge en IoT-natlampe. Den vil indsamle lysniveauer fra lyssensoren og bruge en aktuator i form af en LED til at udsende lys, når det registrerede lysniveau er for lavt.
+Følg den relevante vejledning nedenfor for at føje en aktuator til din IoT-enhed, der styres af sensoren, så du kan bygge en IoT-natlampe. Den indsamler lysniveauer fra lyssensoren og bruger en aktuator i form af en LED til at udsende lys, når det registrerede lysniveau er for lavt.
 
-![Et flowdiagram over opgaven, der viser lysniveauer, der bliver læst og kontrolleret, og LED'en bliver styret](../../../../../translated_images/da/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Et rutediagram over opgaven, der viser, hvordan lysniveauerne aflæses og kontrolleres, og hvordan LED'en styres](../../../../../translated_images/da/assignment-1-flow.7552a51acb1a5ec8.webp)
 
-* [Arduino - Wio Terminal](wio-terminal-actuator.md)
-* [Single-board computer - Raspberry Pi](pi-actuator.md)
-* [Single-board computer - Virtuel enhed](virtual-device-actuator.md)
+* [Arduino – Wio Terminal](wio-terminal-actuator.md)
+* [Enkeltkortscomputer – Raspberry Pi](pi-actuator.md)
+* [Enkeltkortscomputer – virtuel enhed](virtual-device-actuator.md)
 
 ## Aktuatortyper
 
@@ -137,38 +137,39 @@ Ligesom sensorer er aktuatorer enten analoge eller digitale.
 
 ### Analoge aktuatorer
 
-Analoge aktuatorer tager et analogt signal og konverterer det til en form for interaktion, hvor interaktionen ændrer sig baseret på den leverede spænding.
+Analoge aktuatorer modtager et analogt signal og omdanner det til en form for påvirkning, hvor påvirkningen ændrer sig afhængigt af den tilførte spænding.
 
-Et eksempel er en dæmpbar lampe, såsom dem du måske har i dit hjem. Mængden af spænding, der leveres til lampen, bestemmer, hvor lys den er.
-![En lysdæmper ved lav spænding og lysere ved højere spænding](../../../../../translated_images/da/dimmable-light.9ceffeb195dec1a8.webp)
+Et eksempel er en dæmpbar lampe, som dem du måske har derhjemme. Den spænding, der tilføres lampen, bestemmer, hvor kraftigt den lyser.
 
-Ligesom med sensorer fungerer den faktiske IoT-enhed med digitale signaler, ikke analoge. Det betyder, at for at sende et analogt signal skal IoT-enheden have en digital-til-analog-konverter (DAC), enten direkte på IoT-enheden eller på et tilslutningskort. Dette konverterer 0'erne og 1'erne fra IoT-enheden til en analog spænding, som aktuatoren kan bruge.
+![En lampe, der lyser svagt ved lav spænding og kraftigere ved højere spænding](../../../../../translated_images/da/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Hvad tror du der sker, hvis IoT-enheden sender en højere spænding, end aktuatoren kan håndtere?  
-⛔️ PRØV IKKE at teste dette.
+Ligesom med sensorer fungerer den faktiske IoT-enhed med digitale signaler, ikke analoge. Det betyder, at IoT-enheden skal have en digital-til-analog-konverter for at sende et analogt signal (DAC), enten direkte på IoT-enheden eller på et tilslutningskort. Denne konverterer 0'erne og 1'erne fra IoT-enheden til en analog spænding, som aktuatoren kan bruge.
+
+✅ Hvad tror du, der sker, hvis IoT-enheden sender en højere spænding, end aktuatoren kan klare?
+⛔️ AFPRØV IKKE dette.
 
 #### Pulsbreddemodulation
 
-En anden mulighed for at konvertere digitale signaler fra en IoT-enhed til et analogt signal er pulsbreddemodulation. Dette indebærer at sende mange korte digitale impulser, der fungerer som et analogt signal.
+En anden mulighed for at konvertere digitale signaler fra en IoT-enhed til et analogt signal er pulsbreddemodulation. Det går ud på at sende mange korte digitale impulser, der fungerer, som om de var et analogt signal.
 
-For eksempel kan du bruge PWM til at kontrollere hastigheden på en motor.
+Du kan for eksempel bruge PWM til at styre en motors hastighed.
 
-Forestil dig, at du styrer en motor med en 5V strømforsyning. Du sender en kort impuls til din motor, hvor spændingen skifter til høj (5V) i to hundrededele af et sekund (0,02s). I den tid kan din motor rotere en tiendedel af en rotation, eller 36°. Signalet pauser derefter i to hundrededele af et sekund (0,02s), hvor der sendes et lavt signal (0V). Hver cyklus af tændt og slukket varer 0,04s. Cyklussen gentages derefter.
+Forestil dig, at du styrer en motor med en 5 V-forsyning. Du sender en kort impuls til motoren og skifter spændingen til høj (5 V) i to hundrededele af et sekund (0,02 s). I løbet af den tid kan motoren dreje en tiendedel omgang, eller 36°. Derefter holder signalet pause i to hundrededele af et sekund (0,02 s), og sender et lavt signal (0 V). Hver cyklus med først tændt og derefter slukket varer 0,04 s. Derefter gentages cyklussen.
 
-![Pulsbreddemodulation rotation af en motor ved 150 RPM](../../../../../translated_images/da/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Rotation af en motor ved 150 o/min ved hjælp af pulsbreddemodulation](../../../../../translated_images/da/pwm-motor-150rpm.83347ac04ca38482.webp)
 
-Dette betyder, at du på ét sekund har 25 5V impulser af 0,02s, der roterer motoren, hver efterfulgt af en pause på 0,02s med 0V, hvor motoren ikke roterer. Hver impuls roterer motoren en tiendedel af en rotation, hvilket betyder, at motoren fuldfører 2,5 rotationer per sekund. Du har brugt et digitalt signal til at rotere motoren med 2,5 rotationer per sekund, eller 150 [omdrejninger per minut](https://wikipedia.org/wiki/Revolutions_per_minute) (en ikke-standard måleenhed for rotationshastighed).
+Det betyder, at du på ét sekund har 25 impulser på 5 V, som hver varer 0,02 s og får motoren til at dreje. Hver impuls efterfølges af en pause på 0,02 s med 0 V, hvor motoren ikke drejer. Hver impuls får motoren til at dreje en tiendedel omgang, hvilket betyder, at motoren gennemfører 2,5 omdrejninger i sekundet. Du har brugt et digitalt signal til at få motoren til at dreje 2,5 omdrejninger i sekundet, eller 150 [omdrejninger pr. minut](https://wikipedia.org/wiki/Revolutions_per_minute) (et ikke-standardiseret mål for rotationshastighed).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Når et PWM-signal er tændt halvdelen af tiden og slukket halvdelen af tiden, kaldes det en [50% duty cycle](https://wikipedia.org/wiki/Duty_cycle). Duty cycles måles som procentdelen af tiden, signalet er i tændt tilstand sammenlignet med slukket tilstand.
+> 🎓 Når et PWM-signal er tændt halvdelen af tiden og slukket halvdelen af tiden, kaldes det en [duty cycle på 50 %](https://wikipedia.org/wiki/Duty_cycle). Duty cycle måles som den procentdel af tiden, hvor signalet er tændt, sammenlignet med den tid, hvor det er slukket.
 
-![Pulsbreddemodulation rotation af en motor ved 75 RPM](../../../../../translated_images/da/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Rotation af en motor ved 75 o/min ved hjælp af pulsbreddemodulation](../../../../../translated_images/da/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Du kan ændre motorens hastighed ved at ændre størrelsen på impulserne. For eksempel kan du med den samme motor beholde den samme cyklustid på 0,04s, men halvere den tændte impuls til 0,01s og øge den slukkede impuls til 0,03s. Du har det samme antal impulser per sekund (25), men hver tændt impuls er halvt så lang. En halv længde impuls drejer kun motoren en tyvendedel af en rotation, og ved 25 impulser per sekund vil den fuldføre 1,25 rotationer per sekund eller 75rpm. Ved at ændre impulsens hastighed på et digitalt signal har du halveret hastigheden på en analog motor.
+Du kan ændre motorens hastighed ved at ændre impulsbredden. Med den samme motor kan du for eksempel beholde cyklustiden på 0,04 s, halvere den tændte impuls til 0,01 s og øge den slukkede impuls til 0,03 s. Du har stadig det samme antal impulser i sekundet (25), men hver tændt impuls er halvt så lang. En impuls med halv længde får kun motoren til at dreje en tyvendedel omgang, og ved 25 impulser i sekundet gennemfører den 1,25 omdrejninger i sekundet eller 75 o/min. Ved at ændre impulshastigheden for et digitalt signal har du halveret hastigheden på en analog motor.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
@@ -179,43 +180,45 @@ Du kan ændre motorens hastighed ved at ændre størrelsen på impulserne. For e
 
 > 💁 Nogle sensorer bruger også PWM til at konvertere analoge signaler til digitale signaler.
 
-> 🎓 Du kan læse mere om pulsbreddemodulation på [pulsbreddemodulationssiden på Wikipedia](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 🎓 Du kan læse mere om pulsbreddemodulation på [Wikipedias side om pulsbreddemodulation](https://wikipedia.org/wiki/Pulse-width_modulation).
 
 ### Digitale aktuatorer
 
-Digitale aktuatorer, ligesom digitale sensorer, har enten to tilstande, der styres af en høj eller lav spænding, eller har en indbygget DAC, der kan konvertere et digitalt signal til et analogt.
+Digitale aktuatorer har ligesom digitale sensorer enten to tilstande, der styres af en høj eller lav spænding, eller en indbygget DAC, så de kan konvertere et digitalt signal til et analogt.
 
-En simpel digital aktuator er en LED. Når en enhed sender et digitalt signal på 1, sendes en høj spænding, der tænder LED'en. Når et digitalt signal på 0 sendes, falder spændingen til 0V, og LED'en slukkes.
+En LED er en enkel digital aktuator. Når en enhed sender et digitalt signal på 1, sendes der en høj spænding, som tænder LED'en. Når der sendes et digitalt signal på 0, falder spændingen til 0 V, og LED'en slukker.
 
-![En LED er slukket ved 0 volt og tændt ved 5V](../../../../../translated_images/da/led.ec6d94f66676a174.webp)
+![En LED er slukket ved 0 volt og tændt ved 5 V](../../../../../translated_images/da/led.ec6d94f66676a174.webp)
 
-✅ Hvilke andre simple 2-tilstands aktuatorer kan du komme i tanke om? Et eksempel er en solenoid, som er en elektromagnet, der kan aktiveres til at gøre ting som at flytte en dørlås, der låser/oplåser en dør.
+✅ Hvilke andre enkle aktuatorer med to tilstande kan du komme i tanke om? Et eksempel er en solenoide, som er en elektromagnet, der kan aktiveres til at udføre ting som at flytte en dørlås og låse/låse en dør op.
 
-Mere avancerede digitale aktuatorer, såsom skærme, kræver, at de digitale data sendes i bestemte formater. De kommer normalt med biblioteker, der gør det lettere at sende de korrekte data til at styre dem.
+Mere avancerede digitale aktuatorer, såsom skærme, kræver, at de digitale data sendes i bestemte formater. De leveres normalt med biblioteker, som gør det nemmere at sende de korrekte data til at styre dem.
 
 ---
 
 ## 🚀 Udfordring
 
-Udfordringen i de sidste to lektioner var at liste så mange IoT-enheder som muligt, der findes i dit hjem, skole eller arbejdsplads, og afgøre, om de er bygget omkring mikrocontrollere eller single-board computere, eller endda en blanding af begge.
+Udfordringen i de to foregående lektioner var at opremse så mange IoT-enheder i dit hjem, på din skole eller på din arbejdsplads, som du kunne, og afgøre, om de er bygget op omkring mikrokontrollere, singleboardcomputere eller måske en blanding af begge dele.
 
-For hver enhed, du listede, hvilke sensorer og aktuatorer er de forbundet til? Hvad er formålet med hver sensor og aktuator, der er forbundet til disse enheder?
+Hvilke sensorer og aktuatorer er hver af de enheder, du har opremset, forbundet til? Hvad er formålet med hver sensor og aktuator, der er forbundet til disse enheder?
 
 ## Quiz efter lektionen
 
 [Quiz efter lektionen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-* Læs om elektricitet og kredsløb på [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).  
-* Læs om de forskellige typer temperatursensorer på [Seeed Studios guide til temperatursensorer](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)  
-* Læs om LED'er på [Wikipedia-siden om LED](https://wikipedia.org/wiki/Light-emitting_diode)  
+* Læs om elektricitet og kredsløb på [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Læs om de forskellige typer temperatursensorer i [Seeed Studios' vejledning om temperatursensorer](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Læs om LED'er på [Wikipedias side om LED'er](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Opgave
 
-[Undersøg sensorer og aktuatorer](assignment.md)  
+[Undersøg sensorer og aktuatorer](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

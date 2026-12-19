@@ -1,26 +1,26 @@
-# Hallitse yövaloa Internetin kautta - Wio Terminal
+# Ohjaa yövaloasi Internetin kautta – Wio Terminal
 
-IoT-laitteelle täytyy ohjelmoida kyky kommunikoida *test.mosquitto.org*-palvelimen kanssa käyttämällä MQTT-protokollaa. Tämän avulla se voi lähettää telemetriatietoja valosensorin lukemista ja vastaanottaa komentoja LED-valon ohjaamiseen.
+IoT-laitteen ohjelmakoodi on toteutettava niin, että se viestii palvelimen *test.mosquitto.org* kanssa MQTT:n avulla lähettäen telemetria-arvoja valoanturin lukemasta ja vastaanottaen komentoja LEDin ohjaamiseen.
 
-Tässä oppitunnin osassa yhdistät Wio Terminalin MQTT-välityspalvelimeen.
+Tässä oppitunnin osassa yhdistät Wio Terminalin MQTT-välittäjään.
 
-## Asenna WiFi- ja MQTT-kirjastot Arduinoa varten
+## Asenna WiFi- ja MQTT-Arduino-kirjastot
 
-Jotta voit kommunikoida MQTT-välityspalvelimen kanssa, sinun täytyy asentaa joitakin Arduino-kirjastoja, jotka mahdollistavat Wio Terminalin WiFi-sirun käytön ja MQTT-yhteyden. Arduino-laitteille kehittäessäsi voit hyödyntää laajaa valikoimaa avoimen lähdekoodin kirjastoja, jotka tarjoavat monenlaisia toiminnallisuuksia. Seeed julkaisee kirjastoja Wio Terminalille, jotka mahdollistavat WiFi-yhteyden. Lisäksi muut kehittäjät ovat julkaisseet kirjastoja MQTT-välityspalvelimien kanssa kommunikointiin, ja käytät näitä kirjastoja laitteesi kanssa.
+Jotta voisit viestiä MQTT-välittäjän kanssa, sinun on asennettava Arduino-kirjastoja Wio Terminalin WiFi-sirun käyttöön ja MQTT-viestintään. Arduino-laitteille kehitettäessä voit hyödyntää laajaa valikoimaa kirjastoja, jotka sisältävät avoimen lähdekoodin koodia ja tarjoavat monenlaisia toimintoja. Seeed julkaisee Wio Terminalille kirjastoja, joiden avulla se voi viestiä WiFin kautta. Muut kehittäjät ovat julkaisseet kirjastoja MQTT-välittäjien kanssa viestimiseen, ja käytät niitä laitteessasi.
 
-Nämä kirjastot toimitetaan lähdekoodina, joka voidaan tuoda automaattisesti PlatformIO:hon ja kääntää laitteellesi. Näin Arduino-kirjastot toimivat kaikilla laitteilla, jotka tukevat Arduino-kehystä, edellyttäen, että laitteessa on kyseisen kirjaston vaatima laitteisto. Jotkin kirjastot, kuten Seeedin WiFi-kirjastot, ovat laitteistokohtaisia.
+Nämä kirjastot ovat lähdekoodia, jonka voi tuoda automaattisesti PlatformIOhon ja kääntää laitteellesi. Näin Arduino-kirjastot toimivat kaikissa Arduino-kehystä tukevissa laitteissa, jos laitteessa on kirjaston mahdollisesti edellyttämä laitteisto. Jotkin kirjastot, kuten Seeedin WiFi-kirjastot, on tarkoitettu tietyille laitteille.
 
-Kirjastot voidaan asentaa joko globaalisti tai tiettyyn projektiin. Tässä tehtävässä kirjastot asennetaan projektiin.
+Kirjastot voidaan asentaa yleisesti ja kääntää tarvittaessa tai asentaa tiettyyn projektiin. Tässä tehtävässä kirjastot asennetaan projektiin.
 
-✅ Voit oppia lisää kirjastojen hallinnasta ja niiden löytämisestä ja asentamisesta [PlatformIO:n kirjasto-dokumentaatiosta](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Voit lukea lisää kirjastojen hallinnasta sekä kirjastojen etsimisestä ja asentamisesta [PlatformIO-kirjastodokumentaatiosta](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Tehtävä - WiFi- ja MQTT-kirjastojen asentaminen
+### Tehtävä – asenna WiFi- ja MQTT-Arduino-kirjastot
 
 Asenna Arduino-kirjastot.
 
 1. Avaa yövaloprojekti VS Codessa.
 
-1. Lisää seuraava `platformio.ini`-tiedoston loppuun:
+1. Lisää seuraava `platformio.ini` tiedoston loppuun:
 
     ```ini
     lib_deps =
@@ -31,33 +31,33 @@ Asenna Arduino-kirjastot.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Tämä tuo Seeedin WiFi-kirjastot. `@ <numero>`-syntaksi viittaa tiettyyn kirjaston versioon.
+    Tämä tuo käyttöön Seeedin WiFi-kirjastot. Merkinnän `@ <number>` syntaksi viittaa kirjaston tiettyyn versionumeroon.
 
-    > 💁 Voit poistaa `@ <numero>`-osan käyttääksesi aina kirjastojen uusinta versiota, mutta ei ole takeita, että uudemmat versiot toimivat alla olevan koodin kanssa. Tämä koodi on testattu näiden kirjastoversioiden kanssa.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Tämä riittää kirjastojen lisäämiseen. Seuraavan kerran, kun PlatformIO rakentaa projektin, se lataa näiden kirjastojen lähdekoodin ja kääntää sen osaksi projektiasi.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. Lisää seuraava `lib_deps`-osioon:
+1. Lisää seuraava `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    Tämä tuo [PubSubClient](https://github.com/knolleary/pubsubclient)-kirjaston, joka on Arduino MQTT -asiakas.
+    Tämä tuo käyttöön [PubSubClient](https://github.com/knolleary/pubsubclient), MQTT-asiakaskirjaston Arduinolle
 
-## Yhdistä WiFi-verkkoon
+## Yhdistä WiFiin
 
-Nyt Wio Terminal voidaan yhdistää WiFi-verkkoon.
+Wio Terminal voidaan nyt yhdistää WiFiin.
 
-### Tehtävä - yhdistä WiFi-verkkoon
+### Tehtävä – yhdistä WiFiin
 
-Yhdistä Wio Terminal WiFi-verkkoon.
+Yhdistä Wio Terminal WiFiin.
 
-1. Luo uusi tiedosto `src`-kansioon nimeltä `config.h`. Voit tehdä tämän valitsemalla `src`-kansion tai sen sisällä olevan `main.cpp`-tiedoston ja napsauttamalla **Uusi tiedosto** -painiketta resurssienhallinnassa. Tämä painike näkyy vain, kun hiiren osoitin on resurssienhallinnan päällä.
+1. Luo uusi tiedosto `src` kansioon nimellä `config.h`. Voit tehdä tämän valitsemalla `src` kansion tai `main.cpp` sen sisältämän tiedoston ja valitsemalla **Uusi tiedosto** -painikkeen resurssienhallinnasta. Painike tulee näkyviin vain, kun viet kohdistimen resurssienhallinnan päälle.
 
     ![Uuden tiedoston painike](../../../../../translated_images/fi/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Lisää tähän tiedostoon seuraava koodi määrittääksesi WiFi-tunnistetietojen vakioarvot:
+1. Lisää tähän tiedostoon seuraava koodi, jolla määritetään WiFi-tunnistetietojen vakiot:
 
     ```cpp
     #pragma once
@@ -73,9 +73,9 @@ Yhdistä Wio Terminal WiFi-verkkoon.
 
     Korvaa `<SSID>` WiFi-verkkosi SSID:llä. Korvaa `<PASSWORD>` WiFi-verkkosi salasanalla.
 
-1. Avaa `main.cpp`-tiedosto.
+1. Avaa `main.cpp` tiedosto
 
-1. Lisää seuraavat `#include`-direktiivit tiedoston alkuun:
+1. Lisää seuraavat `#include` määrittelyt tiedoston alkuun:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Yhdistä Wio Terminal WiFi-verkkoon.
     #include "config.h"
     ```
 
-    Tämä tuo mukaan aiemmin lisäämiesi kirjastojen otsikkotiedostot sekä config-otsikkotiedoston. Nämä otsikkotiedostot ovat tarpeen, jotta PlatformIO tuo kirjastojen koodin mukaan. Ilman näiden otsikkotiedostojen eksplisiittistä sisällyttämistä osa koodista ei käänny, ja saat kääntäjävirheitä.
+    Tämä sisällyttää aiemmin lisäämiesi kirjastojen otsikkotiedostot sekä asetusten otsikkotiedoston. Nämä otsikkotiedostot kertovat PlatformIOlle, että kirjastojen koodi otetaan käyttöön. Jos näitä otsikkotiedostoja ei sisällytetä erikseen, osa koodista jää kääntämättä ja saat kääntäjän virheilmoituksia.
 
-1. Lisää seuraava koodi `setup`-funktion yläpuolelle:
+1. Lisää seuraava koodi `setup` funktion yläpuolelle:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Yhdistä Wio Terminal WiFi-verkkoon.
     }
     ```
 
-    Tämä koodi yrittää yhdistää laitetta WiFi-verkkoon, kunnes yhteys on muodostettu, käyttäen config-otsikkotiedostosta saatuja SSID- ja salasana-arvoja.
+    Tämä koodi toistaa silmukkaa niin kauan kuin laite ei ole yhteydessä WiFiin ja yrittää muodostaa yhteyden käyttämällä asetusten otsikkotiedostossa määritettyä SSID:tä ja salasanaa.
 
-1. Lisää kutsu tähän funktioon `setup`-funktion loppuun, kun pinnit on konfiguroitu.
+1. Lisää tämän funktion kutsu `setup` funktion loppuun, nastojen määrityksen jälkeen.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Lataa tämä koodi laitteellesi tarkistaaksesi, että WiFi-yhteys toimii. Näet tämän sarjamonitorissa.
+1. Lataa tämä koodi laitteeseesi ja tarkista, että WiFi-yhteys toimii. Sinun pitäisi nähdä seuraava tuloste sarjamonitorissa.
 
     ```output
     > Executing task: platformio device monitor <
@@ -126,13 +126,13 @@ Yhdistä Wio Terminal WiFi-verkkoon.
 
 ## Yhdistä MQTT:hen
 
-Kun Wio Terminal on yhdistetty WiFi-verkkoon, se voi yhdistyä MQTT-välityspalvelimeen.
+Kun Wio Terminal on yhdistetty WiFiin, se voi muodostaa yhteyden MQTT-välittäjään.
 
-### Tehtävä - yhdistä MQTT:hen
+### Tehtävä – yhdistä MQTT:hen
 
-Yhdistä MQTT-välityspalvelimeen.
+Yhdistä MQTT-välittäjään.
 
-1. Lisää seuraava koodi `config.h`-tiedoston loppuun määrittääksesi MQTT-välityspalvelimen yhteystiedot:
+1. Lisää seuraava koodi `config.h` tiedoston loppuun MQTT-välittäjän yhteystietojen määrittämiseksi:
 
     ```cpp
     // MQTT settings
@@ -142,22 +142,22 @@ Yhdistä MQTT-välityspalvelimeen.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Korvaa `<ID>` ainutlaatuisella tunnisteella, jota käytetään tämän laitteen asiakasnimenä ja myöhemmin aiheissa, joihin tämä laite julkaisee ja tilaa. *test.mosquitto.org*-välityspalvelin on julkinen ja monien ihmisten, mukaan lukien muiden tämän tehtävän parissa työskentelevien opiskelijoiden, käytössä. Ainutlaatuisen MQTT-asiakasnimen ja aiheiden avulla varmistat, ettei koodisi mene sekaisin muiden kanssa. Tarvitset myös tämän tunnisteen, kun luot palvelinkoodia myöhemmin tässä tehtävässä.
+    Korvaa `<ID>` yksilöllisellä tunnuksella, jota käytetään tämän laitteen asiakasohjelman nimenä sekä myöhemmin aiheissa, joita laite julkaisee ja tilaa. Välittäjä *test.mosquitto.org* on julkinen, ja sitä käyttää moni, myös muut tätä tehtävää suorittavat opiskelijat. Yksilöllinen MQTT-asiakasohjelman nimi ja yksilölliset aiheiden nimet varmistavat, ettei koodisi ole ristiriidassa muiden koodin kanssa. Tarvitset tätä tunnusta myös luodessasi palvelinkoodia myöhemmin tässä tehtävässä.
 
-    > 💁 Voit käyttää verkkosivustoa, kuten [GUIDGen](https://www.guidgen.com), luodaksesi ainutlaatuisen tunnisteen.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` on MQTT-välityspalvelimen URL-osoite.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` on tämän MQTT-asiakkaan ainutlaatuinen nimi välityspalvelimessa.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Avaa `main.cpp`-tiedosto ja lisää seuraava koodi `connectWiFi`-funktion alapuolelle ja `setup`-funktion yläpuolelle:
+1. Avaa `main.cpp` tiedosto ja lisää seuraava koodi `connectWiFi` funktion alapuolelle ja `setup` funktion yläpuolelle:
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Tämä koodi luo WiFi-asiakkaan Wio Terminalin WiFi-kirjastoja käyttäen ja käyttää sitä MQTT-asiakkaan luomiseen.
+    Tämä koodi luo WiFi-asiakasohjelman Wio Terminalin WiFi-kirjastojen avulla ja käyttää sitä MQTT-asiakasohjelman luomiseen.
 
 1. Lisää tämän koodin alapuolelle seuraava:
 
@@ -183,9 +183,11 @@ Yhdistä MQTT-välityspalvelimeen.
     }
     ```
 
-    Tämä funktio testaa yhteyden MQTT-välityspalvelimeen ja yhdistää uudelleen, jos yhteyttä ei ole. Se yrittää yhdistää uudelleen 5 sekunnin välein, jos yhteys epäonnistuu.
+    Tämä funktio tarkistaa yhteyden MQTT-välittäjään ja muodostaa yhteyden uudelleen, jos yhteyttä ei ole. Se toistaa toimintaansa niin kauan kuin yhteyttä ei ole ja yrittää muodostaa yhteyden käyttämällä asetusten otsikkotiedostossa määritettyä yksilöllistä asiakasohjelman nimeä.
 
-1. Lisää seuraava koodi `reconnectMQTTClient`-funktion alapuolelle:
+    If the connection fails, it retries after 5 seconds.
+
+1. Lisää seuraava koodi `reconnectMQTTClient` funktion alapuolelle:
 
     ```cpp
     void createMQTTClient()
@@ -195,11 +197,11 @@ Yhdistä MQTT-välityspalvelimeen.
     }
     ```
 
-    Tämä koodi määrittää MQTT-välityspalvelimen asiakkaalle sekä asettaa takaisinsoiton, kun viesti vastaanotetaan. Se yrittää myös yhdistää välityspalvelimeen.
+    Tämä koodi määrittää asiakasohjelmalle MQTT-välittäjän ja asettaa samalla takaisinkutsun viestin vastaanottamista varten. Sen jälkeen se yrittää muodostaa yhteyden välittäjään.
 
-1. Kutsu `createMQTTClient`-funktiota `setup`-funktiossa sen jälkeen, kun WiFi-yhteys on muodostettu.
+1. Kutsu `createMQTTClient` funktiota `setup` funktiossa WiFi-yhteyden muodostamisen jälkeen.
 
-1. Korvaa koko `loop`-funktio seuraavalla:
+1. Korvaa koko `loop` funktio seuraavalla:
 
     ```cpp
     void loop()
@@ -211,11 +213,11 @@ Yhdistä MQTT-välityspalvelimeen.
     }
     ```
 
-    Tämä koodi aloittaa tarkistamalla ja tarvittaessa yhdistämällä uudelleen MQTT-välityspalvelimeen. Nämä yhteydet voivat katketa helposti, joten on hyvä tarkistaa ja yhdistää säännöllisesti. Sen jälkeen se kutsuu MQTT-asiakkaan `loop`-metodia käsitelläkseen mahdolliset saapuvat viestit tilatuista aiheista. Tämä sovellus on yksisäikeinen, joten viestejä ei voida vastaanottaa taustasäikeessä, ja pääsäikeellä täytyy varata aikaa odottavien viestien käsittelyyn.
+    Tämä koodi aloittaa muodostamalla yhteyden uudelleen MQTT-välittäjään. Yhteydet voivat katketa helposti, joten niitä kannattaa tarkistaa säännöllisesti ja muodostaa yhteys uudelleen tarvittaessa. Sen jälkeen se kutsuu MQTT-asiakasohjelman `loop` menetelmää käsitelläkseen tilattuun aiheeseen saapuvat viestit. Tämä sovellus on yksisäikeinen, joten viestejä ei voi vastaanottaa taustasäikeessä. Siksi pääsäikeen aikaa on varattava verkkoyhteyden kautta odottavien viestien käsittelyyn.
 
-    Lopuksi 2 sekunnin viive varmistaa, että valotasotietoja ei lähetetä liian usein, mikä vähentää laitteen virrankulutusta.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Lataa koodi Wio Terminalillesi ja käytä sarjamonitoria nähdäksesi laitteen yhdistyvän WiFi-verkkoon ja MQTT:hen.
+1. Lataa koodi Wio Terminaliin ja seuraa sarjamonitorista, kun laite muodostaa yhteyden WiFiin ja MQTT-välittäjään.
 
     ```output
     > Executing task: platformio device monitor <
@@ -230,11 +232,13 @@ Yhdistä MQTT-välityspalvelimeen.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Löydät tämän koodin [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) .
 
-😀 Olet onnistuneesti yhdistänyt laitteesi MQTT-välityspalvelimeen.
+😀 Olet yhdistänyt laitteesi onnistuneesti MQTT-välittäjään.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

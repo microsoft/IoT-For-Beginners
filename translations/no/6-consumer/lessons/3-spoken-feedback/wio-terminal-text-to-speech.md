@@ -1,14 +1,14 @@
-# Tekst til tale - Wio Terminal
+# Tekst til tale – Wio Terminal
 
 I denne delen av leksjonen skal du konvertere tekst til tale for å gi muntlig tilbakemelding.
 
 ## Tekst til tale
 
-SDK-en for tale-tjenester som du brukte i forrige leksjon for å konvertere tale til tekst, kan også brukes til å konvertere tekst tilbake til tale.
+SDK-en for taletjenester som du brukte i forrige leksjon til å konvertere tale til tekst, kan brukes til å konvertere tekst tilbake til tale.
 
 ## Hent en liste over stemmer
 
-Når du ber om tale, må du spesifisere hvilken stemme som skal brukes, siden tale kan genereres med en rekke forskjellige stemmer. Hvert språk støtter et utvalg av ulike stemmer, og du kan få en liste over støttede stemmer for hvert språk fra tale-tjenestenes SDK. Her kommer begrensningene til mikrokontrollere inn i bildet – kallet for å hente listen over stemmer som støttes av tekst-til-tale-tjenestene er et JSON-dokument på over 77KB, altfor stort til å behandles av Wio Terminal. På tidspunktet for skriving inneholder hele listen 215 stemmer, hver definert av et JSON-dokument som dette:
+Når du ber om tale, må du oppgi hvilken stemme som skal brukes, siden tale kan genereres med en rekke ulike stemmer. Hvert språk støtter flere forskjellige stemmer, og du kan hente listen over støttede stemmer for hvert språk fra SDK-en for taletjenester. Begrensningene til mikrokontrollere blir relevante her – forespørselen om å hente listen over stemmer som støttes av tekst-til-tale-tjenestene, gir et JSON-dokument på over 77 KB, altfor stort til at Wio Terminal kan behandle det. Da dette ble skrevet, inneholdt hele listen 215 stemmer, hver definert av et JSON-dokument som dette:
 
 ```json
 {
@@ -33,32 +33,32 @@ Når du ber om tale, må du spesifisere hvilken stemme som skal brukes, siden ta
 }
 ```
 
-Dette JSON-dokumentet er for stemmen **Aria**, som har flere stemmestiler. Alt som trengs for å konvertere tekst til tale er kortnavnet, `en-US-AriaNeural`.
+Denne JSON-en gjelder **Aria** -stemmen, som har flere stemmestiler. Det eneste som trengs når tekst konverteres til tale, er kortnavnet, `en-US-AriaNeural`.
 
-I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må du skrive litt mer serverløs kode for å hente listen over stemmer for språket du bruker, og kalle denne fra Wio Terminal. Koden din kan deretter velge en passende stemme fra listen, for eksempel den første den finner.
+I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må du skrive litt mer serverløs kode for å hente listen over stemmer for språket du bruker, og kalle denne koden fra Wio Terminal. Koden kan deretter velge en passende stemme fra listen, for eksempel den første den finner.
 
-### Oppgave - opprett en serverløs funksjon for å hente en liste over stemmer
+### Oppgave – opprett en serverløs funksjon for å hente en liste over stemmer
 
-1. Åpne prosjektet ditt `smart-timer-trigger` i VS Code, og åpne terminalen, og sørg for at det virtuelle miljøet er aktivert. Hvis ikke, avslutt og opprett terminalen på nytt.
+1. Åpne `smart-timer-trigger` prosjektet i VS Code, og åpne terminalen. Kontroller at det virtuelle miljøet er aktivert. Hvis ikke, avslutter du terminalen og oppretter den på nytt.
 
-1. Åpne filen `local.settings.json` og legg til innstillinger for tale-API-nøkkelen og plasseringen:
+1. Åpne `local.settings.json` filen og legg til innstillinger for API-nøkkelen og plasseringen til tale-API-et:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Erstatt `<key>` med API-nøkkelen for tale-tjenesten din. Erstatt `<location>` med plasseringen du brukte da du opprettet tale-tjenesten.
+    Erstatt `<key>` med API-nøkkelen for taletjenesteressursen din. Erstatt `<location>` med plasseringen du brukte da du opprettet taletjenesteressursen.
 
-1. Legg til en ny HTTP-trigger i denne appen kalt `get-voices` ved å bruke følgende kommando fra terminalen i rotmappen til funksjonsapp-prosjektet:
+1. Legg til en ny HTTP-utløser i denne appen med navnet `get-voices` ved å kjøre følgende kommando i VS Code-terminalen, fra rotmappen til funksjonsapp-prosjektet:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Dette vil opprette en HTTP-trigger kalt `get-voices`.
+    Dette oppretter en HTTP-utløser med navnet `get-voices`.
 
-1. Erstatt innholdet i filen `__init__.py` i mappen `get-voices` med følgende:
+1. Erstatt innholdet i `__init__.py` filen i `get-voices` mappen med følgende:
 
     ```python
     import json
@@ -89,13 +89,13 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Denne koden gjør et HTTP-kall til endepunktet for å hente stemmene. Listen over stemmer er en stor JSON-blokk med stemmer for alle språk, så stemmene for språket som sendes i forespørselens kropp blir filtrert ut, og deretter blir kortnavnet hentet ut og returnert som en JSON-liste. Kortnavnet er verdien som trengs for å konvertere tekst til tale, så bare denne verdien returneres.
+    Denne koden sender en HTTP-forespørsel til endepunktet for å hente stemmene. Listen over stemmer er en stor blokk med JSON som inneholder stemmer for alle språk. Derfor filtreres stemmene for språket som sendes i forespørselsteksten ut, kortnavnet hentes ut og returneres som en JSON-liste. Kortnavnet er verdien som trengs for å konvertere tekst til tale, så bare denne verdien returneres.
 
-    > 💁 Du kan endre filteret etter behov for å velge bare de stemmene du ønsker.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Dette reduserer datastørrelsen fra 77KB (på tidspunktet for skriving) til et mye mindre JSON-dokument. For eksempel, for amerikanske stemmer er dette 408 byte.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Kjør funksjonsappen din lokalt. Du kan deretter kalle denne ved å bruke et verktøy som curl på samme måte som du testet HTTP-triggeren `text-to-timer`. Sørg for å sende språket som en JSON-kropp:
+1. Kjør funksjonsappen lokalt. Deretter kan du kalle den ved hjelp av et verktøy som curl, på samme måte som du testet `text-to-timer` HTTP-utløseren. Sørg for å sende språket som en JSON-forespørselstekst:
 
     ```json
     {
@@ -103,25 +103,25 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
     }
     ```
 
-    Erstatt `<language>` med språket ditt, for eksempel `en-GB` eller `zh-CN`.
+    Erstatt `<language>` med språket ditt, for eksempel `en-GB`, eller `zh-CN`.
 
-> 💁 Du finner denne koden i mappen [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Du finner denne koden i [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) mappen.
 
-### Oppgave - hent stemmen fra Wio Terminal
+### Oppgave – hent stemmen fra Wio Terminal
 
-1. Åpne prosjektet `smart-timer` i VS Code hvis det ikke allerede er åpent.
+1. Åpne `smart-timer` prosjektet i VS Code hvis det ikke allerede er åpent.
 
-1. Åpne header-filen `config.h` og legg til URL-en for funksjonsappen din:
+1. Åpne `config.h` header-filen og legg til URL-en til funksjonsappen:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Erstatt `<URL>` med URL-en for HTTP-triggeren `get-voices` i funksjonsappen din. Dette vil være det samme som verdien for `TEXT_TO_TIMER_FUNCTION_URL`, bortsett fra at funksjonsnavnet er `get-voices` i stedet for `text-to-timer`.
+    Erstatt `<URL>` med URL-en til `get-voices` HTTP-utløseren i funksjonsappen. Denne er den samme som verdien for `TEXT_TO_TIMER_FUNCTION_URL`, bortsett fra at funksjonsnavnet er `get-voices` i stedet for `text-to-timer`.
 
-1. Opprett en ny fil i mappen `src` kalt `text_to_speech.h`. Denne vil bli brukt til å definere en klasse for å konvertere fra tekst til tale.
+1. Opprett en ny fil i `src` mappen med navnet `text_to_speech.h`. Denne skal brukes til å definere en klasse for å konvertere tekst til tale.
 
-1. Legg til følgende include-direktiver øverst i den nye filen `text_to_speech.h`:
+1. Legg til følgende include-direktiver øverst i den nye `text_to_speech.h` filen:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
     #include "speech_to_text.h"
     ```
 
-1. Legg til følgende kode under dette for å erklære klassen `TextToSpeech`, sammen med en instans som kan brukes i resten av applikasjonen:
+1. Legg til følgende kode nedenfor for å deklarere `TextToSpeech` -klassen, sammen med en instans som kan brukes i resten av programmet:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
     TextToSpeech textToSpeech;
     ```
 
-1. For å kalle funksjonsappen din, må du erklære en WiFi-klient. Legg til følgende i den private delen av klassen:
+1. For å kalle funksjonsappen må du deklarere en WiFi-klient. Legg til følgende i `private` delen av klassen:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. I den private delen, legg til et felt for den valgte stemmen:
+1. I `private` delen legger du til et felt for den valgte stemmen:
 
     ```cpp
     String _voice;
     ```
 
-1. I den offentlige delen, legg til en `init`-funksjon som vil hente den første stemmen:
+1. I `public` delen legger du til en `init` funksjon som henter den første stemmen:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
     }
     ```
 
-1. For å hente stemmene, må et JSON-dokument sendes til funksjonsappen med språket. Legg til følgende kode i `init`-funksjonen for å opprette dette JSON-dokumentet:
+1. For å hente stemmene må et JSON-dokument med språket sendes til funksjonsappen. Legg til følgende kode i `init` funksjonen for å opprette dette JSON-dokumentet:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
     serializeJson(doc, body);
     ```
 
-1. Opprett deretter en `HTTPClient`, og bruk den til å kalle funksjonsappen for å hente stemmene, ved å sende JSON-dokumentet:
+1. Opprett deretter en `HTTPClient`, og bruk den til å kalle funksjonsappen for å hente stemmene ved å sende JSON-dokumentet:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Under dette, legg til kode for å sjekke svarskoden, og hvis den er 200 (suksess), hent listen over stemmer og velg den første fra listen:
+1. Legg til kode nedenfor for å kontrollere svarkoden, og hvis den er 200 (suksess), hent listen over stemmer og velg den første stemmen fra listen:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
     }
     ```
 
-1. Etter dette, avslutt HTTP-klienttilkoblingen:
+1. Avslutt deretter HTTP-klienttilkoblingen:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Åpne filen `main.cpp`, og legg til følgende include-direktiv øverst for å inkludere denne nye header-filen:
+1. Åpne `main.cpp` filen og legg til følgende include-direktiv øverst for å inkludere denne nye header-filen:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. I `setup`-funksjonen, under kallet til `speechToText.init();`, legg til følgende for å initialisere klassen `TextToSpeech`:
+1. I `setup` funksjonen, under kallet til `speechToText.init();`, legger du til følgende for å initialisere `TextToSpeech` -klassen:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Bygg denne koden, last den opp til Wio Terminal og test den gjennom seriemonitoren. Sørg for at funksjonsappen din kjører.
+1. Bygg denne koden, last den opp til Wio Terminal og test den med seriemonitoren. Kontroller at funksjonsappen kjører.
 
-    Du vil se listen over tilgjengelige stemmer returnert fra funksjonsappen, sammen med den valgte stemmen.
+    Du vil se listen over tilgjengelige stemmer som returneres fra funksjonsappen, sammen med den valgte stemmen.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -250,33 +250,33 @@ I stedet for å laste ned og dekode hele denne listen på mikrokontrolleren, må
 
 ## Konverter tekst til tale
 
-Når du har en stemme å bruke, kan den brukes til å konvertere tekst til tale. De samme minnebegrensningene med stemmer gjelder også når du konverterer tekst til tale, så du må skrive talen til et SD-kort for å kunne spille den av via ReSpeaker.
+Når du har valgt en stemme, kan du bruke den til å konvertere tekst til tale. De samme minnebegrensningene som gjelder for stemmer, gjelder også når tale konverteres til tekst. Derfor må du skrive talen til et SD-kort, slik at den kan spilles av via ReSpeaker.
 
-> 💁 I tidligere leksjoner i dette prosjektet brukte du flashminne for å lagre tale fanget fra mikrofonen. Denne leksjonen bruker et SD-kort, da det er enklere å spille av lyd fra det ved hjelp av Seeed-lydbibliotekene.
+> 💁 I tidligere leksjoner i dette prosjektet brukte du flashminne til å lagre tale som ble tatt opp fra mikrofonen. I denne leksjonen brukes et SD-kort, siden det er enklere å spille av lyd fra det med Seeed-lydbibliotekene.
 
-Det er også en annen begrensning å vurdere, nemlig tilgjengelige lyddata fra tale-tjenesten og formatene som Wio Terminal støtter. I motsetning til fullverdige datamaskiner, kan lydbiblioteker for mikrokontrollere være svært begrenset i lydformatene de støtter. For eksempel støtter Seeed Arduino Audio-biblioteket som kan spille lyd via ReSpeaker kun lyd med en samplingsfrekvens på 44,1 kHz. Azure tale-tjenester kan levere lyd i flere formater, men ingen av dem bruker denne samplingsfrekvensen; de tilbyr kun 8 kHz, 16 kHz, 24 kHz og 48 kHz. Dette betyr at lyden må re-samples til 44,1 kHz, noe som krever mer ressurser enn det Wio Terminal har, spesielt minne.
+Det er også en annen begrensning å ta hensyn til: tilgjengelige lyddata fra taletjenesten og formatene som Wio Terminal støtter. I motsetning til datamaskiner har lydbiblioteker for mikrokontrollere ofte svært begrenset støtte for lydformater. Seeed Arduino Audio-biblioteket, som kan spille av lyd via ReSpeaker, støtter for eksempel bare lyd med en samplingsfrekvens på 44,1 kHz. Azure-taletjenestene kan levere lyd i flere formater, men ingen av dem bruker denne samplingsfrekvensen. De tilbyr bare 8 kHz, 16 kHz, 24 kHz og 48 kHz. Det betyr at lyden må resamples til 44,1 kHz, noe som krever mer ressurser enn Wio Terminal har tilgjengelig, særlig minne.
 
-Når det er behov for å manipulere data som dette, er det ofte bedre å bruke serverløs kode, spesielt hvis dataene hentes via et webkall. Wio Terminal kan kalle en serverløs funksjon, sende inn teksten som skal konverteres, og den serverløse funksjonen kan både kalle tale-tjenesten for å konvertere tekst til tale, samt re-sample lyden til den nødvendige samplingsfrekvensen. Den kan deretter returnere lyden i det formatet Wio Terminal trenger for å lagres på SD-kortet og spilles av via ReSpeaker.
+Når du må manipulere data på denne måten, er det ofte bedre å bruke serverløs kode, særlig hvis dataene hentes via et webkall. Wio Terminal kan kalle en serverløs funksjon og sende inn teksten som skal konverteres. Den serverløse funksjonen kan både kalle taletjenesten for å konvertere tekst til tale og resample lyden til ønsket samplingsfrekvens. Deretter kan den returnere lyden i et format som Wio Terminal kan lagre på SD-kortet og spille av via ReSpeaker.
 
-### Oppgave - opprett en serverløs funksjon for å konvertere tekst til tale
+### Oppgave – opprett en serverløs funksjon for å konvertere tekst til tale
 
-1. Åpne prosjektet ditt `smart-timer-trigger` i VS Code, og åpne terminalen, og sørg for at det virtuelle miljøet er aktivert. Hvis ikke, avslutt og opprett terminalen på nytt.
+1. Åpne `smart-timer-trigger` prosjektet i VS Code, og åpne terminalen. Kontroller at det virtuelle miljøet er aktivert. Hvis ikke, avslutter du terminalen og oppretter den på nytt.
 
-1. Legg til en ny HTTP-trigger i denne appen kalt `text-to-speech` ved å bruke følgende kommando fra terminalen i rotmappen til funksjonsapp-prosjektet:
+1. Legg til en ny HTTP-utløser i denne appen med navnet `text-to-speech` ved å kjøre følgende kommando i VS Code-terminalen, fra rotmappen til funksjonsapp-prosjektet:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Dette vil opprette en HTTP-trigger kalt `text-to-speech`.
+    Dette oppretter en HTTP-utløser med navnet `text-to-speech`.
 
-1. Pip-pakken [librosa](https://librosa.org) har funksjoner for å re-sample lyd, så legg denne til i filen `requirements.txt`:
+1. Pakken [librosa](https://librosa.org) fra Pip har funksjoner for å resample lyd, så legg den til i `requirements.txt` filen:
 
     ```sh
     librosa
     ```
 
-    Når dette er lagt til, installer Pip-pakkene ved å bruke følgende kommando fra VS Code-terminalen:
+    Når dette er lagt til, installerer du Pip-pakkene ved å kjøre følgende kommando i VS Code-terminalen:
 
     ```sh
     pip install -r requirements.txt
@@ -289,7 +289,7 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
     > sudo apt install libsndfile1-dev
     > ```
 
-1. For å konvertere tekst til tale kan du ikke bruke tale-API-nøkkelen direkte, i stedet må du be om en tilgangstoken, ved å bruke API-nøkkelen for å autentisere forespørselen om tilgangstoken. Åpne filen `__init__.py` fra mappen `text-to-speech` og erstatt all koden i den med følgende:
+1. For å konvertere tekst til tale kan du ikke bruke tale-API-nøkkelen direkte. Du må i stedet be om et tilgangstoken og bruke API-nøkkelen til å autentisere forespørselen om tilgangstokenet. Åpne `__init__.py` filen fra `text-to-speech` mappen, og erstatt all koden i den med følgende:
 
     ```python
     import io
@@ -313,9 +313,9 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
         return str(response.text)
     ```
 
-    Dette definerer konstanter for plasseringen og tale-nøkkelen som vil bli lest fra innstillingene. Det definerer deretter funksjonen `get_access_token` som vil hente en tilgangstoken for tale-tjenesten.
+    Dette definerer konstanter for plasseringen og tale-nøkkelen, som leses fra innstillingene. Deretter defineres `get_access_token` -funksjonen, som henter et tilgangstoken for taletjenesten.
 
-1. Under denne koden, legg til følgende:
+1. Legg til følgende kode under dette:
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Dette definerer HTTP-triggeren som konverterer tekst til tale. Den henter teksten som skal konverteres, språket og stemmen fra JSON-kroppen sendt til forespørselen, bygger litt SSML for å be om talen, og kaller deretter den relevante REST-API-en ved å autentisere med tilgangstokenet. Dette REST-API-kallet returnerer lyden kodet som en 16-bit, 48 kHz mono WAV-fil, definert av verdien av `playback_format`, som sendes til REST-API-kallet.
+    Dette definerer HTTP-utløseren som konverterer tekst til tale. Den henter ut teksten som skal konverteres, språket og stemmen fra JSON-innholdet i forespørselen, bygger SSML for å be om tale og kaller deretter det aktuelle REST-API-et ved hjelp av tilgangstokenet for autentisering. Dette REST API-kallet returnerer lyden kodet som en 16-bits, 48 kHz mono WAV-fil, angitt av verdien til `playback_format`, som sendes i REST API-kallet.
 
-    Dette blir deretter re-samplet av `librosa` fra en samplingsfrekvens på 48 kHz til en samplingsfrekvens på 44,1 kHz, og denne lyden lagres deretter i en binær buffer som returneres.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Kjør funksjonsappen din lokalt, eller distribuer den til skyen. Du kan deretter kalle denne ved å bruke et verktøy som curl på samme måte som du testet HTTP-triggeren `text-to-timer`. Sørg for å sende språket, stemmen og teksten som JSON-kropp:
+1. Kjør funksjonsappen lokalt, eller distribuer den til skyen. Deretter kan du kalle den ved hjelp av et verktøy som curl, på samme måte som du testet `text-to-timer` HTTP-utløseren. Sørg for å sende språket, stemmen og teksten som JSON-forespørselstekst:
 
     ```json
     {
@@ -366,9 +366,9 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
     }
     ```
 
-    Erstatt `<language>` med språket ditt, for eksempel `en-GB` eller `zh-CN`. Erstatt `<voice>` med stemmen du vil bruke. Erstatt `<text>` med teksten du vil konvertere til tale. Du kan lagre utdataene til en fil og spille den av med en hvilken som helst lydspiller som kan spille WAV-filer.
+    Erstatt `<language>` med språket ditt, for eksempel `en-GB`, eller `zh-CN`. Erstatt `<voice>` med stemmen du vil bruke. Erstatt `<text>` med teksten du vil konvertere til tale. Du kan lagre resultatet i en fil og spille det av med en lydspiller som kan spille WAV-filer.
 
-    For eksempel, for å konvertere "Hello" til tale ved bruk av amerikansk engelsk med stemmen Jenny Neural, med funksjonsappen kjørende lokalt, kan du bruke følgende curl-kommando:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
          }'
     ```
 
-    Dette vil lagre lyden til `hello.wav` i den gjeldende katalogen.
+    Dette lagrer lyden i `hello.wav` i gjeldende mappe.
 
-> 💁 Du finner denne koden i mappen [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Du finner denne koden i [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) mappen.
 
-### Oppgave - hent talen fra Wio Terminal
+### Oppgave – hent talen fra Wio Terminal
 
-1. Åpne prosjektet `smart-timer` i VS Code hvis det ikke allerede er åpent.
+1. Åpne `smart-timer` prosjektet i VS Code hvis det ikke allerede er åpent.
 
-1. Åpne header-filen `config.h` og legg til URL-en for funksjonsappen din:
+1. Åpne `config.h` header-filen og legg til URL-en til funksjonsappen:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Erstatt `<URL>` med URL-en for HTTP-triggeren `text-to-speech` i funksjonsappen din. Dette vil være det samme som verdien for `TEXT_TO_TIMER_FUNCTION_URL`, bortsett fra at funksjonsnavnet er `text-to-speech` i stedet for `text-to-timer`.
+    Erstatt `<URL>` med URL-en til `text-to-speech` HTTP-utløseren i funksjonsappen. Denne er den samme som verdien for `TEXT_TO_TIMER_FUNCTION_URL`, bortsett fra at funksjonsnavnet er `text-to-speech` i stedet for `text-to-timer`.
 
-1. Åpne header-filen `text_to_speech.h`, og legg til følgende metode i den offentlige delen av klassen `TextToSpeech`:
+1. Åpne `text_to_speech.h` header-filen, og legg til følgende metode i `public` delen av `TextToSpeech` -klassen:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
     }
     ```
 
-1. I metoden `convertTextToSpeech`, legg til følgende kode for å opprette JSON som skal sendes til funksjonsappen:
+1. I `convertTextToSpeech` metoden legger du til følgende kode for å opprette JSON-en som skal sendes til funksjonsappen:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
     serializeJson(doc, body);
     ```
 
-    Dette skriver språket, stemmen og teksten til JSON-dokumentet, og serialiserer det deretter til en streng.
+    Dette skriver språket, stemmen og teksten til JSON-dokumentet og serialiserer det deretter til en streng.
 
-1. Under dette, legg til følgende kode for å kalle funksjonsappen:
+1. Legg til følgende kode under dette for å kalle funksjonsappen:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Dette oppretter en HTTPClient, og gjør deretter en POST-forespørsel med JSON-dokumentet til HTTP-triggeren for tekst til tale.
+    Dette oppretter en HTTPClient og sender deretter en POST-forespørsel med JSON-dokumentet til HTTP-utløseren for tekst til tale.
 
-1. Hvis kallet fungerer, kan de rå binære dataene som returneres fra funksjonsapp-kallet streames til en fil på SD-kortet. Legg til følgende kode for å gjøre dette:
+1. Hvis kallet fungerer, kan de rå binærdataene som returneres fra funksjonsappkallet, strømmes til en fil på SD-kortet. Legg til følgende kode for å gjøre dette:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,32 +446,33 @@ Når det er behov for å manipulere data som dette, er det ofte bedre å bruke s
     }
     ```
 
-    Denne koden sjekker svaret, og hvis det er 200 (suksess), streames de binære dataene til en fil i roten av SD-kortet kalt `SPEECH.WAV`.
+    Denne koden kontrollerer svaret, og hvis det er 200 (suksess), strømmes binærdataene til en fil i roten av SD-kortet med navnet `SPEECH.WAV`.
 
-1. På slutten av denne metoden, lukk HTTP-tilkoblingen:
+1. Avslutt HTTP-tilkoblingen på slutten av denne metoden:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Teksten som skal sies kan nå konverteres til lyd. I filen `main.cpp`, legg til følgende linje på slutten av funksjonen `say` for å konvertere teksten som skal sies til lyd:
-```cpp
+1. Teksten som skal leses opp, kan nå konverteres til lyd. I `main.cpp` filen legger du til følgende linje på slutten av `say` funksjonen som konverterer teksten som skal leses opp, til lyd:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Oppgave - spille av lyd fra din Wio Terminal
+### Oppgave – spill av lyd fra Wio Terminal
 
 **Kommer snart**
 
-## Distribuere funksjonsappen din til skyen
+## Distribuere funksjonsappen til skyen
 
-Grunnen til at funksjonsappen kjøres lokalt er fordi `librosa` Pip-pakken på Linux har en avhengighet til et bibliotek som ikke er installert som standard, og dette må installeres før funksjonsappen kan kjøre. Funksjonsapper er serverløse - det finnes ingen servere du kan administrere selv, så det er ingen måte å installere dette biblioteket på forhånd.
+Grunnen til at funksjonsappen kjøres lokalt, er at `librosa` Pip-pakken på Linux er avhengig av et bibliotek som ikke er installert som standard, og som må installeres før funksjonsappen kan kjøres. Funksjonsapper er serverløse – det finnes ingen servere du kan administrere selv, så det er ikke mulig å installere dette biblioteket på forhånd.
 
-Løsningen er å distribuere funksjonsappen din ved hjelp av en Docker-container. Denne containeren distribueres av skyen når det er behov for å starte en ny instans av funksjonsappen din (for eksempel når etterspørselen overstiger tilgjengelige ressurser, eller hvis funksjonsappen ikke har vært brukt på en stund og er stengt ned).
+I stedet kan du distribuere funksjonsappen ved hjelp av en Docker-beholder. Denne beholderen distribueres av skyen når den trenger å starte en ny forekomst av funksjonsappen (for eksempel når etterspørselen overstiger de tilgjengelige ressursene, eller hvis funksjonsappen ikke har vært brukt på en stund og blir avsluttet).
 
-Du finner instruksjoner for å sette opp en funksjonsapp og distribuere via Docker i [dokumentasjonen for å opprette en funksjon på Linux ved hjelp av en tilpasset container på Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Du finner instruksjonene for å sette opp en funksjonsapp og distribuere den via Docker i [dokumentasjonen om hvordan du oppretter en funksjon på Linux ved hjelp av en egendefinert beholder på Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Når dette er distribuert, kan du overføre koden for din Wio Terminal for å få tilgang til denne funksjonen:
+Når dette er distribuert, kan du tilpasse Wio Terminal-koden slik at den får tilgang til denne funksjonen:
 
 1. Legg til Azure Functions-sertifikatet i `config.h`:
 
@@ -510,12 +511,11 @@ Når dette er distribuert, kan du overføre koden for din Wio Terminal for å f�
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Endre alle inkluder av `
-<WiFiClient.h>` til `<WiFiClientSecure.h>`.
+1. Endre alle forekomster av `<WiFiClient.h>` til `<WiFiClientSecure.h>`.
 
-1. Endre alle `WiFiClient`-felt til `WiFiClientSecure`.
+1. Endre alle `WiFiClient` feltene til `WiFiClientSecure`.
 
-1. I hver klasse som har et `WiFiClientSecure`-felt, legg til en konstruktør og sett sertifikatet i den konstruktøren:
+1. I hver klasse som har et `WiFiClientSecure` felt legger du til en konstruktør og angir sertifikatet i konstruktøren:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -523,5 +523,7 @@ Når dette er distribuert, kan du overføre koden for din Wio Terminal for å f�
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

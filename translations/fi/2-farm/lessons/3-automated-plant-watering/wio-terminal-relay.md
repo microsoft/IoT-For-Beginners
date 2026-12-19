@@ -1,36 +1,36 @@
 # Releen ohjaaminen – Wio Terminal
 
-Tässä oppitunnin osassa lisäät Wio Terminaliin maankosteusanturin lisäksi releen ja ohjaat sitä maankosteuden perusteella.
+Tässä oppitunnin osassa lisäät Wio Terminaliin releen maankosteusanturin lisäksi ja ohjaat sitä maankosteustason perusteella.
 
 ## Laitteisto
 
-Wio Terminaliin tarvitaan rele.
+Wio Terminal tarvitsee releen.
 
-Käytettävä rele on [Grove-rele](https://www.seeedstudio.com/Grove-Relay.html), normaalisti avoin rele (eli lähtöpiiri on avoin eli katkaistu, kun releelle ei lähetetä signaalia) ja se pystyy käsittelemään lähtöpiirejä, joiden jännite on enintään 250 V ja virta 10 A.
+Käytettävä rele on [Grove-rele](https://www.seeedstudio.com/Grove-Relay.html), normaalisti avoin rele (eli lähtöpiiri on avoin eli katkaistu, kun releelle ei lähetetä signaalia) , joka pystyy käsittelemään lähtöpiirejä, joiden jännite on enintään 250 V ja virta 10 A.
 
-Tämä on digitaalinen toimilaite, joten se kytketään Wio Terminalin digitaalisiin nastoihin. Yhdistetty analoginen/digitaalinen portti on jo käytössä maankosteusanturilla, joten tämä kytketään toiseen porttiin, joka on yhdistetty I<sub>2</sub>C- ja digitaalinen portti.
+Tämä on digitaalinen toimilaite, joten se liitetään Wio Terminalin digitaalisiin nastoihin. Yhdistetty analoginen/digitaalinen portti on jo käytössä maankosteusanturin kanssa, joten tämä liitetään toiseen porttiin, joka on yhdistetty I<sub>2</sub>C- ja digitaalinen portti.
 
-### Releen kytkeminen
+### Releen liittäminen
 
-Grove-releen voi kytkeä Wio Terminalin digitaaliseen porttiin.
+Grove-releen voi liittää Wio Terminalin digitaaliseen porttiin.
 
 #### Tehtävä
 
-Kytke rele.
+Liitä rele.
 
 ![Grove-rele](../../../../../translated_images/fi/grove-relay.d426958ca210fbd0.webp)
 
 1. Liitä Grove-kaapelin toinen pää releen liitäntään. Se sopii paikalleen vain yhdellä tavalla.
 
-1. Kun Wio Terminal ei ole kytkettynä tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminalin vasemmalla puolella olevaan Grove-liitäntään, kun katsot näyttöä. Jätä maankosteusanturi kiinni oikeanpuoleiseen liitäntään.
+1. Kun Wio Terminal ei ole liitettynä tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminalin vasemmanpuoleiseen Grove-liitäntään, kun katsot näyttöä. Jätä maankosteusanturi liitetyksi oikeanpuoleiseen liitäntään.
 
-![Grove-rele kytkettynä vasemmanpuoleiseen liitäntään ja maankosteusanturi oikeanpuoleiseen liitäntään](../../../../../translated_images/fi/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Grove-rele liitettynä vasemmanpuoleiseen liitäntään ja maankosteusanturi oikeanpuoleiseen liitäntään](../../../../../translated_images/fi/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Työnnä maankosteusanturi multaan, jos se ei ole jo paikallaan edelliseltä oppitunnilta.
+1. Työnnä maankosteusanturi maahan, jos et ole jo tehnyt sitä edellisellä oppitunnilla.
 
 ## Releen ohjelmointi
 
-Wio Terminalin voi nyt ohjelmoida käyttämään siihen liitettyä relettä.
+Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä relettä.
 
 ### Tehtävä
 
@@ -38,15 +38,15 @@ Ohjelmoi laite.
 
 1. Avaa `soil-moisture-sensor` edellisen oppitunnin projekti VS Codessa, jos se ei ole jo avoinna. Lisäät tähän projektiin.
 
-2. Tälle toimilaitteelle ei ole kirjastoa – se on digitaalinen toimilaite, jota ohjataan korkea- tai matalasignaalilla. Kytke se päälle lähettämällä nastaan korkea signaali (3,3 V)ja pois päältä lähettämällä matala signaali (0 V). Tämän voi tehdä Arduinon sisäänrakennetulla [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) funktiolla. Aloita lisäämällä seuraava koodin loppuun, `setup` funktio yhdistetyn I<sub>2</sub>C/digitaalisen portin määrittämiseksi lähtönastaksi, joka lähettää jännitteen releelle:
+2. Tälle toimilaitteelle ei ole kirjastoa – se on digitaalinen toimilaite, jota ohjataan korkea- tai matalasignaalilla. Voit kytkeä sen päälle lähettämällä nastaan korkean signaalin (3,3 V)ja sammuttaa sen lähettämällä matalan signaalin (0 V). Voit tehdä tämän sisäänrakennetulla Arduino- [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) funktiolla. Aloita lisäämällä seuraava koodi `setup` funktion loppuun määrittääksesi yhdistetyn I<sub>2</sub>C-/digitaalisen portin lähtönastaksi, joka lähettää jännitteen releelle:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` on yhdistetyn I<sub>2</sub>C/digitaalisen portin porttinumero.
+    `PIN_WIRE_SCL` on yhdistetyn I<sub>2</sub>C-/digitaalisen portin numero.
 
-1. Testaa releen toiminta lisäämällä seuraava `loop` funktion viimeisen `delay`:
+1. Testaa releen toiminta lisäämällä seuraava koodi `loop` funktioon viimeisen `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,11 +54,11 @@ Ohjelmoi laite.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Koodi kirjoittaa korkean signaalin nastaan, johon rele on kytketty, ja kytkee sen päälle. Se odottaa 500 ms (puoli sekuntia)ja kirjoittaa sitten matalan signaalin, joka kytkee releen pois päältä.
+    Koodi kirjoittaa korkean signaalin nastaan, johon rele on liitetty, kytkeäkseen sen päälle, odottaa 500 ms (puoli sekuntia)ja kirjoittaa sitten matalan signaalin sammuttaakseen releen.
 
 1. Käännä koodi ja lataa se Wio Terminaliin.
 
-1. Lataamisen jälkeen rele kytkeytyy päälle ja pois päältä 10 sekunnin välein, ja päälle- ja poiskytkennän välissä on puolen sekunnin viive. Kuulet releen naksahtavan päälle ja sitten pois päältä. Grove-kortin LED syttyy, kun rele on päällä, ja sammuu, kun rele on pois päältä.
+1. Kun koodi on ladattu, rele kytkeytyy päälle ja pois päältä 10 sekunnin välein, ja päälle- ja poiskytkennän välillä on puolen sekunnin viive. Kuulet releen napsahtavan päälle ja sitten pois päältä. Grove-kortin LED-valo syttyy, kun rele on päällä, ja sammuu, kun rele on pois päältä.
 
     ![Rele kytkeytyy päälle ja pois päältä](../../../../../images/relay-turn-on-off.gif)
 
@@ -85,13 +85,13 @@ Ohjaa relettä.
     }
     ```
 
-    Tämä koodi tarkistaa maankosteusanturin mittaaman maankosteuden. Jos arvo on yli 450, se kytkee releen päälle ja kytkee sen pois päältä, kun arvo laskee alle 450:n.
+    Tämä koodi tarkistaa maankosteusanturin mittaaman maankosteustason. Jos arvo on yli 450, rele kytketään päälle, ja se sammutetaan, kun arvo laskee alle 450:n.
 
     > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
 1. Käännä koodi ja lataa se Wio Terminaliin.
 
-1. Tarkkaile laitetta sarjamonitorin avulla. Rele kytkeytyy päälle tai pois päältä maankosteuden mukaan. Kokeile ensin kuivassa mullassa ja lisää sitten vettä.
+1. Seuraa laitteen toimintaa sarjamonitorin kautta. Rele kytkeytyy päälle tai pois päältä maankosteustason mukaan. Kokeile kuivassa maassa ja lisää sitten vettä.
 
     ```output
     Soil Moisture: 638
@@ -104,7 +104,7 @@ Ohjaa relettä.
 
 > 💁 Löydät tämän koodin kansiosta [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Maankosteusanturia käyttävä releenohjausohjelmasi toimi onnistuneesti!
+😀 Maankosteusanturia käyttävä releenohjausohjelmasi toimii onnistuneesti!!
 
 ---
 

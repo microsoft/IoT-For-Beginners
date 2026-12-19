@@ -1,37 +1,37 @@
-# Purkaa GPS-data - Wio Terminal
+# GPS-tietojen dekoodaus – Wio Terminal
 
-Tässä osassa oppituntia purat Wio Terminalin GPS-anturin lukemat NMEA-viestit ja poimit niistä leveys- ja pituusasteet.
+Tässä oppitunnin osassa dekoodaat Wio Terminalin GPS-anturista lukemat NMEA-viestit ja poimit niistä leveys- ja pituusasteet.
 
-## Purkaa GPS-data
+## GPS-tietojen dekoodaus
 
-Kun raaka NMEA-data on luettu sarjaportista, se voidaan purkaa avoimen lähdekoodin NMEA-kirjaston avulla.
+Kun raaka NMEA-data on luettu sarjaportista, se voidaan dekoodata avoimen lähdekoodin NMEA-kirjaston avulla.
 
-### Tehtävä - purkaa GPS-data
+### Tehtävä – GPS-tietojen dekoodaus
 
-Ohjelmoi laite purkamaan GPS-data.
+Ohjelmoi laite dekoodaamaan GPS-tiedot.
 
-1. Avaa `gps-sensor`-sovellusprojekti, jos se ei ole jo auki.
+1. Avaa `gps-sensor` sovellusprojekti, jos se ei ole jo avoinna
 
-1. Lisää kirjastoriippuvuus [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)-kirjastolle projektin `platformio.ini`-tiedostoon. Tämä kirjasto sisältää koodin NMEA-datan purkamiseen.
+1. Lisää [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) -kirjastolle riippuvuus projektin `platformio.ini` tiedostoon. Tämä kirjasto sisältää NMEA-datan dekoodauskoodin.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. Lisää `main.cpp`-tiedostoon include-direktiivi TinyGPSPlus-kirjastolle:
+1. Lisää tiedostoon `main.cpp`, TinyGPSPlus-kirjaston include-direktiivi:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Julista `Serial3`-määrittelyn alapuolella TinyGPSPlus-olio NMEA-lauseiden käsittelyä varten:
+1. Määrittelyn `Serial3`alle määritä TinyGPSPlus-olio NMEA-lauseiden käsittelyä varten:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Muuta `printGPSData`-funktion sisältö seuraavaksi:
+1. Muuta funktion `printGPSData` sisältö seuraavaksi:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Ohjelmoi laite purkamaan GPS-data.
     }
     ```
 
-    Tämä koodi lukee seuraavan merkin UART-sarjaportista `gps`-NMEA-dekooderiin. Jokaisen merkin jälkeen se tarkistaa, onko dekooderi lukenut kelvollisen lauseen, ja sen jälkeen tarkistaa, onko se lukenut kelvollisen sijainnin. Jos sijainti on kelvollinen, se lähettää sen sarjamonitoriin yhdessä niiden satelliittien lukumäärän kanssa, jotka osallistuivat tähän paikannukseen.
+    Tämä koodi lukee seuraavan merkin UART-sarjaportista `gps` NMEA-dekooderiin. Jokaisen merkin jälkeen se tarkistaa, onko dekooderi lukenut kelvollisen lauseen, ja sen jälkeen, onko se lukenut kelvollisen sijainnin. Jos sijainti on kelvollinen, se lähettää sen sarjamonitoriin sekä tähän sijaintimääritykseen käytettyjen satelliittien määrän.
 
-1. Käännä ja lataa koodi Wio Terminaliin.
+1. Käännä koodi ja lataa se Wio Terminaliin.
 
-1. Kun koodi on ladattu, voit tarkkailla GPS-sijaintidataa sarjamonitorin avulla.
+1. Kun koodi on ladattu, voit seurata GPS-sijaintitietoja sarjamonitorista.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Ohjelmoi laite purkamaan GPS-data.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Löydät tämän koodin [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) .
 
-😀 GPS-anturin ohjelmasi datan purkamisella onnistui!
+😀 GPS-anturiohjelmasi onnistui tietojen dekoodauksessa!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

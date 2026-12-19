@@ -1,11 +1,11 @@
 # Feilsøkingsveiledning for Raspberry Pi
 
-Denne veiledningen gir løsninger på vanlige problemer som oppstår når du kjører IoT-prosjekter på Raspberry Pi-enheter.  
+Denne veiledningen inneholder løsninger på vanlige problemer som oppstår når du kjører IoT-prosjekter på Raspberry Pi-enheter.  
 Den er laget for nybegynnere som følger IoT-For-Beginners-pensumet, men er også nyttig for generell utvikling på Pi.
 
 ---
 
-## 1. Feil ved installasjon og avhengigheter
+## 1. Installasjons- og avhengighetsfeil
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
 Dette skjer når nødvendige Python-moduler ikke er installert.
@@ -15,8 +15,8 @@ Dette skjer når nødvendige Python-moduler ikke er installert.
 pip3 install <module_name>
 ```
 
-### ❗ Tillatelse nektet når skript kjøres
-Skyldes ofte at GPIO, I2C eller systemmaskinvare brukes uten utvidede rettigheter.
+### ❗ Tillatelse nektet ved kjøring av skript
+Skyldes ofte at du bruker GPIO, I2C eller systemmaskinvare uten utvidede rettigheter.
 
 **Rask løsning:**
 ```bash
@@ -35,19 +35,19 @@ sudo reboot
 
 ### ❗ `RuntimeError: No access to GPIO`
 
-Legg brukeren til i GPIO-gruppen:
+Legg til brukeren i GPIO-gruppen:
 ```bash
 sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / SPI-enheter oppdages ikke
+❗ I2C / SPI-enheter blir ikke oppdaget
 
 1. Aktiver grensesnittene:
    ```bash
    sudo raspi-config
    ```
-   → **Grensesnittalternativer**
+   → **Alternativer for grensesnitt**
    
    → **Aktiver I2C** / **Aktiver SPI**
 2. Kontroller om I2C-enheten vises:
@@ -64,7 +64,7 @@ sudo reboot
    ```bash
    sudo raspi-config
    ```
-   → **Grensesnittalternativer** → **Kamera** → **Aktiver**
+   → **Alternativer for grensesnitt** → **Kamera** → **Aktiver**
 2. Start systemet på nytt:
    ```bash
    sudo reboot
@@ -80,8 +80,8 @@ sudo reboot
 | -------------------------------- | --------------------------------------------- |
 | SSH-tilkobling avvist           | `sudo raspi-config → Interface Options → SSH` |
 | Enheten vises ikke på nettverket    | Finn IP-adressen med: `hostname -I`                 |
-| Treg Wi-Fi / ustabil tilkobling | Foretrekk 2,4 GHz-båndet, og oppdater operativsystemet                |
-| Kan ikke få tilgang til Pi uten skjerm     | Legg til `ssh` filen i oppstartspartisjonen              |
+| Treg Wi-Fi / ustabil tilkobling | Foretrekk 2,4 GHz-båndet, oppdater operativsystemet                |
+| Får ikke tilgang til Pi uten skjerm og tastatur     | Legg til `ssh` filen i oppstartspartisjonen              |
 
 ---
 
@@ -97,7 +97,7 @@ Bruk Lite OS hvis du ikke trenger et skrivebordsmiljø
 
 Sørg for tilstrekkelig strømforsyning (5 V/3 A eller mer)
 
-* **Kontroller CPU- / minnebelastning:** 
+* **Kontroller CPU- / og minnebelastningen:** 
   ```bash
   top
   htop

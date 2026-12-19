@@ -1,7 +1,7 @@
 # Raspberry Pi -vianmääritysopas
 
-Tämä opas tarjoaa ratkaisuja yleisiin ongelmiin, joita esiintyy IoT-projekteja suoritettaessa Raspberry Pi -laitteilla.  
-Se on suunniteltu IoT-For-Beginners-opetusohjelmaa seuraaville aloittelijoille, mutta siitä on hyötyä myös yleisessä Pi-kehityksessä.
+Tämä opas tarjoaa ratkaisuja yleisiin ongelmiin, joita esiintyy IoT-projekteja Raspberry Pi -laitteilla käytettäessä.  
+Se on suunniteltu IoT-For-Beginners-opetussuunnitelmaa seuraaville aloittelijoille, mutta siitä on hyötyä myös yleisessä Pi-kehityksessä.
 
 ---
 
@@ -16,14 +16,14 @@ pip3 install <module_name>
 ```
 
 ### ❗ Käyttö estetty komentosarjoja suoritettaessa
-Syynä on usein GPIO:n, I2C:n tai järjestelmälaitteiston käyttäminen ilman korotettuja käyttöoikeuksia.
+Syynä on usein GPIO:n, I2C:n tai järjestelmälaitteiston käyttö ilman korotettuja käyttöoikeuksia.
 
-**Nopea korjaus:**
+**Pikakorjaus:**
 ```bash
 sudo python3 script.py
 ```
 
-**Suositeltu korjaus (välttää `sudo` joka kerta):**
+**Suositeltu korjaus (välttää komennon `sudo` käyttämisen joka kerta):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,13 +41,13 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / SPI-laitteita ei tunnisteta
+❗ I2C- / SPI-laitteita ei tunnisteta
 
-1. Ota rajapinnat käyttöön:
+1. Ota liitännät käyttöön:
    ```bash
    sudo raspi-config
    ```
-   → **Rajapinta-asetukset**
+   → **Liitäntäasetukset**
    
    → **Ota I2C käyttöön** / **Ota SPI käyttöön**
 2. Tarkista, näkyykö I2C-laite:
@@ -57,14 +57,14 @@ sudo reboot
 
 ---
 
-## 3. Kamera / Video-ongelmat
+## 3. Kamera- / video-ongelmat
 ❗ Kameraa ei tunnisteta tai se ei käynnisty
 
-1. Ota kamerarajapinta käyttöön:
+1. Ota kameraliitäntä käyttöön:
    ```bash
    sudo raspi-config
    ```
-   → **Rajapinta-asetukset** → **Kamera** → **Ota käyttöön**
+   → **Liitäntäasetukset** → **Kamera** → **Ota käyttöön**
 2. Käynnistä järjestelmä uudelleen:
    ```bash
    sudo reboot
@@ -74,26 +74,26 @@ sudo reboot
    vcgencmd get_camera
    ```
 
-4. Wi-Fi / SSH / Yhteysongelmat
+4. Wi-Fi- / SSH- / yhteysongelmat
 
 | Ongelma                          | Korjaus                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH-yhteys estetty           | `sudo raspi-config → Interface Options → SSH` |
-| Laitetta ei näy verkossa    | Tarkista IP-osoite komennolla: `hostname -I`                 |
-| Hidas Wi-Fi / epävakaa yhteys | Suosi 2,4 GHz:n taajuusaluetta ja päivitä käyttöjärjestelmä                |
+| SSH-yhteys evätty           | `sudo raspi-config → Interface Options → SSH` |
+| Laite ei näy verkossa    | Tarkista IP-osoite komennolla: `hostname -I`                 |
+| Hidas Wi-Fi / epävakaa yhteys | Suosi 2,4 GHz:n taajuutta ja päivitä käyttöjärjestelmä                |
 | Pi:tä ei voi käyttää ilman näyttöä     | Lisää `ssh` tiedosto käynnistysosioon              |
 
 ---
 
 ## 5. Suorituskykyongelmat
 
-### ❗ Raspberry Pi toimii hitaasti / nykivä
+### ❗ Raspberry Pi toimii hitaasti / tahmea
 
 Sulje käyttämättömät sovellukset
 
 Vähennä taustapalveluita
 
-Käytä Lite-käyttöjärjestelmää, jos työpöytää ei tarvita
+Käytä Lite-käyttöjärjestelmää, jos et tarvitse työpöytää
 
 Varmista, että virtalähde on riittävä (5 V/3 A tai enemmän)
 
@@ -102,7 +102,7 @@ Varmista, että virtalähde on riittävä (5 V/3 A tai enemmän)
   top
   htop
   ```
-* **Tallennusongelmat:**
+* **Tallennustilaongelmat:**
   ```bash
   sudo apt autoremove
   sudo apt clean

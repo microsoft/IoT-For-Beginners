@@ -1,104 +1,104 @@
-# Mittaa lämpötila - Virtuaalinen IoT-laitteisto
+# Mittaa lämpötilaa – virtuaalinen IoT-laitteisto
 
-Tässä oppitunnin osassa lisäät lämpötila-anturin virtuaaliseen IoT-laitteeseesi.
+Tässä oppitunnin osassa lisäät virtuaaliseen IoT-laitteeseesi lämpötila-anturin.
 
 ## Virtuaalinen laitteisto
 
-Virtuaalinen IoT-laite käyttää simuloitua Grove Digital Humidity and Temperature -anturia. Tämä pitää tämän harjoituksen samanlaisena kuin fyysisen Grove DHT11 -anturin käyttäminen Raspberry Pi:ssä.
+Virtuaalinen IoT-laite käyttää simuloitua Grove Digital Humidity and Temperature -anturia. Näin tämä harjoitus vastaa Raspberry Pi -laitteen käyttöä fyysisen Grove DHT11 -anturin kanssa.
 
-Anturi yhdistää **lämpötila-anturin** ja **kosteusanturin**, mutta tässä harjoituksessa keskitytään vain lämpötila-anturiin. Fyysisessä IoT-laitteessa lämpötila-anturi olisi [termistori](https://wikipedia.org/wiki/Thermistor), joka mittaa lämpötilaa havaitsemalla vastuksen muutoksen lämpötilan muuttuessa. Lämpötila-anturit ovat yleensä digitaalisia antureita, jotka muuntavat sisäisesti mitatun vastuksen lämpötilaksi Celsius-asteina (tai Kelvineinä tai Fahrenheit-asteina).
+Anturissa yhdistyvät **lämpötila-anturi** ja **kosteusanturi**, mutta tässä harjoituksessa olet kiinnostunut vain lämpötila-anturista. Fyysisessä IoT-laitteessa lämpötila-anturi olisi [termistori](https://wikipedia.org/wiki/Thermistor) joka mittaa lämpötilaa havaitsemalla vastuksen muutoksen lämpötilan muuttuessa. Lämpötila-anturit ovat yleensä digitaalisia antureita, jotka muuntavat mitatun vastuksen sisäisesti lämpötilaksi celsiusasteina (tai kelvineinä tai fahrenheitasteina).
 
 ### Lisää anturit CounterFitiin
 
-Virtuaalisen kosteus- ja lämpötila-anturin käyttämiseksi sinun täytyy lisätä nämä kaksi anturia CounterFit-sovellukseen.
+Virtuaalisen kosteus- ja lämpötila-anturin käyttämistä varten sinun on lisättävä nämä kaksi anturia CounterFit-sovellukseen
 
-#### Tehtävä - lisää anturit CounterFitiin
+#### Tehtävä – anturien lisääminen CounterFitiin
 
 Lisää kosteus- ja lämpötila-anturit CounterFit-sovellukseen.
 
-1. Luo tietokoneellesi uusi Python-sovellus kansioon nimeltä `temperature-sensor`, jossa on yksi tiedosto nimeltä `app.py`, sekä Python-virtuaaliympäristö, ja lisää CounterFit-pip-paketit.
+1. Luo tietokoneellesi uusi Python-sovellus kansioon nimeltä `temperature-sensor` jossa on yksi tiedosto nimeltä `app.py` ja Python-virtuaaliympäristö, ja lisää CounterFitin pip-paketit.
 
-    > ⚠️ Voit tarvittaessa viitata [ohjeisiin CounterFit Python -projektin luomisesta ja asettamisesta oppitunnissa 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet CounterFit Python -projektin luomiseen ja määrittämiseen oppitunnilla 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Asenna lisäpaketti pipin kautta, jotta voit asentaa CounterFit-shimin DHT11-anturille. Varmista, että asennat tämän terminaalista, jossa virtuaaliympäristö on aktivoitu.
+1. Asenna lisäksi Pip-paketti, jolla asennetaan DHT11-anturille tarkoitettu CounterFit-shim. Varmista, että asennat sen päätteessä, jossa virtuaaliympäristö on aktivoitu.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Varmista, että CounterFit-verkkosovellus on käynnissä.
+1. Varmista, että CounterFit-verkkosovellus on käynnissä
 
 1. Luo kosteusanturi:
 
-    1. *Create sensor* -ruudussa *Sensors*-paneelissa avaa *Sensor type* -valikko ja valitse *Humidity*.
+    1. Kohdassa *Luo anturi* ruudussa *Anturit* ruudussa avaa *Anturin tyyppi* -ruutu ja valitse *Kosteus*.
 
-    1. Jätä *Units* asetukseksi *Percentage*.
+    1. Jätä *Yksiköt* arvoon *Prosentti*
 
-    1. Varmista, että *Pin* on asetettu arvoon *5*.
+    1. Varmista, että *Pinni* arvoksi on asetettu *5*
 
-    1. Valitse **Add**-painike luodaksesi kosteusanturin pinniin 5.
+    1. Valitse **Lisää** -painike kosteusanturin luomiseksi nastaan 5
 
     ![Kosteusanturin asetukset](../../../../../translated_images/fi/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
-    Kosteusanturi luodaan ja se näkyy anturilistassa.
+    Kosteusanturi luodaan, ja se näkyy anturiluettelossa.
 
     ![Luotu kosteusanturi](../../../../../translated_images/fi/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
 1. Luo lämpötila-anturi:
 
-    1. *Create sensor* -ruudussa *Sensors*-paneelissa avaa *Sensor type* -valikko ja valitse *Temperature*.
+    1. Kohdassa *Luo anturi* ruudussa *Anturit* ruudussa avaa *Anturin tyyppi* -ruutu ja valitse *Lämpötila*.
 
-    1. Jätä *Units* asetukseksi *Celsius*.
+    1. Jätä *Yksiköt* arvoon *Celsius*
 
-    1. Varmista, että *Pin* on asetettu arvoon *6*.
+    1. Varmista, että *Pinni* arvoksi on asetettu *6*
 
-    1. Valitse **Add**-painike luodaksesi lämpötila-anturin pinniin 6.
+    1. Valitse **Lisää** -painike lämpötila-anturin luomiseksi nastaan 6
 
     ![Lämpötila-anturin asetukset](../../../../../translated_images/fi/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
-    Lämpötila-anturi luodaan ja se näkyy anturilistassa.
+    Lämpötila-anturi luodaan, ja se näkyy anturiluettelossa.
 
     ![Luotu lämpötila-anturi](../../../../../translated_images/fi/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
-## Ohjelmoi lämpötila-anturisovellus
+## Ohjelmoi lämpötila-antur sovellus
 
-Nyt voit ohjelmoida lämpötila-anturisovelluksen käyttämällä CounterFit-antureita.
+Lämpötila-anturisovellus voidaan nyt ohjelmoida CounterFit-antureilla.
 
-### Tehtävä - ohjelmoi lämpötila-anturisovellus
+### Tehtävä – lämpötila-anturisovelluksen ohjelmointi
 
 Ohjelmoi lämpötila-anturisovellus.
 
-1. Varmista, että `temperature-sensor`-sovellus on auki VS Codessa.
+1. Varmista, että `temperature-sensor` sovellus on avoinna VS Codessa
 
-1. Avaa `app.py`-tiedosto.
+1. Avaa `app.py` tiedosto
 
-1. Lisää seuraava koodi `app.py`-tiedoston alkuun yhdistääksesi sovelluksen CounterFitiin:
+1. Lisää seuraava koodi tiedoston alkuun `app.py` sovelluksen yhdistämiseksi CounterFitiin:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Lisää seuraava koodi `app.py`-tiedostoon tarvittavien kirjastojen tuomiseksi:
+1. Lisää seuraava koodi `app.py` -tiedostoon tarvittavien kirjastojen tuomiseksi:
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    `from seeed_dht import DHT` -lause tuo `DHT`-anturiklassin, jonka avulla voidaan käyttää virtuaalista Grove-lämpötila-anturia `counterfit_shims_seeed_python_dht`-moduulin shimin kautta.
+    Tämä `from seeed_dht import DHT` lauseke tuo `DHT` anturiluokan, jolla käsitellään virtuaalista Grove-lämpötila-anturia käyttäen shim-moduulia `counterfit_shims_seeed_python_dht` -moduulista.
 
-1. Lisää seuraava koodi edellisen koodin jälkeen luodaksesi instanssin, joka hallitsee virtuaalista kosteus- ja lämpötila-anturia:
+1. Lisää seuraava koodi yllä olevan koodin jälkeen luodaksesi ilmentymän luokasta, joka hallitsee virtuaalista kosteus- ja lämpötila-anturia:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Tämä määrittää `DHT`-luokan instanssin, joka hallitsee virtuaalista **D**igitaali**H**umidity ja **T**emperature -anturia. Ensimmäinen parametri kertoo koodille, että käytettävä anturi on virtuaalinen *DHT11*-anturi. Toinen parametri kertoo koodille, että anturi on kytketty porttiin `5`.
+    Tämä määrittää ilmentymän `DHT` -luokasta, joka hallitsee virtuaalista **d**igitaalista **k**osteus- ja **l**ämpötila-anturia. Ensimmäinen parametri kertoo koodille, että käytössä oleva anturi on virtuaalinen *DHT11* -anturi. Toinen parametri kertoo koodille, että anturi on kytketty porttiin `5`.
 
-    > 💁 CounterFit simuloi tätä yhdistettyä kosteus- ja lämpötila-anturia yhdistämällä kahteen anturiin: kosteusanturiin annetussa pinnissä ja lämpötila-anturiin, joka toimii seuraavassa pinnissä. Jos kosteusanturi on pinnissä 5, shim odottaa lämpötila-anturin olevan pinnissä 6.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. Lisää loputon silmukka edellisen koodin jälkeen, jotta lämpötila-anturin arvo voidaan kysyä ja tulostaa konsoliin:
+1. Lisää yllä olevan koodin jälkeen ikuinen silmukka, joka lukee lämpötila-anturin arvoa ja tulostaa sen konsoliin:
 
     ```python
     while True:
@@ -106,15 +106,15 @@ Ohjelmoi lämpötila-anturisovellus.
         print(f'Temperature {temp}°C')
     ```
 
-    Kutsu `sensor.read()` palauttaa tuplen, joka sisältää kosteuden ja lämpötilan. Tarvitset vain lämpötilan arvon, joten kosteusarvo jätetään huomiotta. Lämpötilan arvo tulostetaan sitten konsoliin.
+    Kutsu `sensor.read()` palauttaa kosteus- ja lämpötila-arvon sisältävän monikon. Tarvitset vain lämpötila-arvon, joten kosteus ohitetaan. Tämän jälkeen lämpötila-arvo tulostetaan konsoliin.
 
-1. Lisää pieni kymmenen sekunnin viive silmukan loppuun, koska lämpötilatasoja ei tarvitse tarkistaa jatkuvasti. Viive vähentää laitteen virrankulutusta.
+1. Lisää pieni kymmenen sekunnin viive tiedoston `loop` loppuun, sillä lämpötilaa ei tarvitse tarkistaa jatkuvasti. Viive vähentää laitteen virrankulutusta.
 
     ```python
     time.sleep(10)
     ```
 
-1. Suorita seuraava komento aktivoidussa virtuaaliympäristössä VS Coden terminaalista ajaaksesi Python-sovelluksesi:
+1. Suorita Python-sovellus VS Coden terminaalissa, kun virtuaaliympäristö on aktivoitu, seuraavasti:
 
     ```sh
     python app.py
@@ -122,11 +122,11 @@ Ohjelmoi lämpötila-anturisovellus.
 
 1. Muuta CounterFit-sovelluksessa lämpötila-anturin arvoa, jonka sovellus lukee. Voit tehdä tämän kahdella tavalla:
 
-    * Syötä numero *Value*-kenttään lämpötila-anturia varten ja valitse **Set**-painike. Syöttämäsi numero on arvo, jonka anturi palauttaa.
+    * Syötä numero lämpötila-anturin *Arvo* -ruutuun ja valitse sitten **Aseta** -painike. Syöttämäsi numero on anturin palauttama arvo.
 
-    * Valitse *Random*-valintaruutu ja syötä *Min*- ja *Max*-arvot, sitten valitse **Set**-painike. Joka kerta, kun anturi lukee arvon, se lukee satunnaisen numeron *Min*- ja *Max*-arvojen väliltä.
+    * Valitse *Satunnainen* -valintaruutu ja anna *Minimi* ja *Maksimi* -arvo, valitse sitten **Aseta** -painike. Aina kun anturi lukee arvon, se lukee satunnaisluvun väliltä *Minimi* ja *Maksimi*.
 
-    Näet konsolissa arvot, jotka olet asettanut. Muuta *Value*- tai *Random*-asetuksia nähdäksesi arvon muuttuvan.
+    Asettamiesi arvojen pitäisi näkyä konsolissa. Muuta *Arvo* tai *Satunnainen* -asetuksia nähdäksesi arvon muuttuvan.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,11 +135,13 @@ Ohjelmoi lämpötila-anturisovellus.
     Temperature 25.17°C
     ```
 
-> 💁 Löydät tämän koodin [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) -kansiosta.
+> 💁 Tämä koodi löytyy [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) -kansiosta.
 
-😀 Lämpötila-anturiohjelmasi onnistui!
+😀 Lämpötila-anturiohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

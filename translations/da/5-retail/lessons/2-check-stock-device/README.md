@@ -1,8 +1,8 @@
-# Tjek lager fra en IoT-enhed
+# Kontrollér lagerbeholdningen fra en IoT-enhed
 
 ![En sketchnote-oversigt over denne lektion](../../../../../translated_images/da/lesson-20.0211df9551a8abb3.webp)
 
-> Sketchnote af [Nitya Narasimhan](https://github.com/nitya). Klik på billedet for en større version.
+> Sketchnote af [Nitya Narasimhan](https://github.com/nitya). Klik på billedet for at se en større version.
 
 ## Quiz før lektionen
 
@@ -10,173 +10,175 @@
 
 ## Introduktion
 
-I den forrige lektion lærte du om de forskellige anvendelser af objektdetektion i detailhandlen. Du lærte også, hvordan man træner en objektdetektor til at identificere lager. I denne lektion vil du lære, hvordan du bruger din objektdetektor fra din IoT-enhed til at tælle lager.
+I den foregående lektion lærte du om de forskellige anvendelser af objektdetektion i detailhandlen. Du lærte også at træne en objektdetektor til at identificere lagerbeholdning. I denne lektion lærer du, hvordan du bruger din objektdetektor fra din IoT-enhed til at tælle varer på lager.
 
-I denne lektion dækker vi:
+I denne lektion gennemgår vi:
 
-* [Lageroptælling](../../../../../5-retail/lessons/2-check-stock-device)
-* [Kald din objektdetektor fra din IoT-enhed](../../../../../5-retail/lessons/2-check-stock-device)
-* [Afgrænsningsbokse](../../../../../5-retail/lessons/2-check-stock-device)
-* [Gen-træn modellen](../../../../../5-retail/lessons/2-check-stock-device)
-* [Tæl lager](../../../../../5-retail/lessons/2-check-stock-device)
+* [Optælling af lagerbeholdning](#stock-counting)
+* [Kald din objektdetektor fra din IoT-enhed](#call-your-object-detector-from-your-iot-device)
+* [Afgrænsningsrammer](#bounding-boxes)
+* [Træn modellen igen](#retrain-the-model)
+* [Tæl varer på lager](#count-stock)
 
-> 🗑 Dette er den sidste lektion i dette projekt, så efter at have gennemført denne lektion og opgaven, skal du huske at rydde op i dine cloud-tjenester. Du skal bruge tjenesterne for at fuldføre opgaven, så sørg for at gøre det først.
+> 🗑 Dette er den sidste lektion i dette projekt, så husk at rydde op i dine cloudtjenester, når du har gennemført lektionen og opgaven. Du skal bruge tjenesterne for at gennemføre opgaven, så sørg for at gøre det først.
 >
-> Se [guiden til at rydde op i dit projekt](../../../clean-up.md), hvis du har brug for instruktioner til, hvordan du gør dette.
+> Se [vejledningen til oprydning i dit projekt](../../../clean-up.md) for at få instruktioner om, hvordan du gør det, hvis det er nødvendigt.
 
-## Lageroptælling
+## Optælling af lagerbeholdning
 
-Objektdetektorer kan bruges til lagerkontrol, enten til at tælle lager eller sikre, at lageret er, hvor det skal være. IoT-enheder med kameraer kan placeres rundt om i butikken for at overvåge lageret, startende med hotspots, hvor det er vigtigt at genopfylde varer, såsom områder med små mængder af højværdiartikler.
+Objektdetektorer kan bruges til at kontrollere lagerbeholdningen, enten ved at tælle varer eller ved at sikre, at varerne står, hvor de skal. IoT-enheder med kameraer kan placeres rundt omkring i butikken for at overvåge lagerbeholdningen, begyndende med særligt udsatte områder, hvor det er vigtigt at fylde varer op, f.eks. områder med små mængder varer af høj værdi.
 
-For eksempel, hvis et kamera peger på en hylde, der kan rumme 8 dåser tomatpuré, og en objektdetektor kun registrerer 7 dåser, mangler der én, som skal genopfyldes.
+Hvis et kamera f.eks. peger mod et sæt hylder, der kan rumme 8 dåser tomatpuré, og en objektdetektor kun registrerer 7 dåser, mangler der én, som skal fyldes op.
 
-![7 dåser tomatpuré på en hylde, 4 på øverste række, 3 på nederste række](../../../../../translated_images/da/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 dåser tomatpuré på en hylde, 4 på øverste række, 3 på rækken under](../../../../../translated_images/da/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-I billedet ovenfor har en objektdetektor registreret 7 dåser tomatpuré på en hylde, der kan rumme 8 dåser. Ikke alene kan IoT-enheden sende en notifikation om behovet for genopfyldning, men den kan også give en indikation af, hvor den manglende vare befinder sig, hvilket er vigtig information, hvis du bruger robotter til at genopfylde hylder.
+På billedet ovenfor har en objektdetektor registreret 7 dåser tomatpuré på en hylde, der kan rumme 8 dåser. IoT-enheden kan ikke blot sende en meddelelse om, at der skal fyldes op, men også angive, hvor den manglende vare befinder sig. Det er vigtige data, hvis du bruger robotter til at fylde hylder op.
 
-> 💁 Afhængigt af butikken og varens popularitet ville genopfyldning sandsynligvis ikke ske, hvis kun én dåse manglede. Du skal bygge en algoritme, der bestemmer, hvornår der skal genopfyldes, baseret på dine varer, kunder og andre kriterier.
+> 💁 Afhængigt af butikken og varens popularitet vil man sandsynligvis ikke fylde op, hvis der kun mangler 1 dåse. Du skal udvikle en algoritme, der afgør, hvornår der skal fyldes op, baseret på dine varer, kunder og andre kriterier.
 
 ✅ I hvilke andre scenarier kunne du kombinere objektdetektion og robotter?
 
-Nogle gange kan det forkerte lager være på hylderne. Dette kan skyldes menneskelige fejl under genopfyldning eller kunder, der ombestemmer sig og placerer en vare på den første ledige plads. Når det drejer sig om ikke-letfordærvelige varer som konserves, er dette en irritation. Hvis det er letfordærvelige varer som frosne eller kølede produkter, kan det betyde, at varen ikke længere kan sælges, da det kan være umuligt at afgøre, hvor længe varen har været ude af fryseren.
+Nogle gange står der forkerte varer på hylderne. Det kan skyldes menneskelige fejl ved opfyldning, eller at kunder ombestemmer sig og stiller en vare tilbage på den første ledige plads. Når det drejer sig om en vare, der ikke er letfordærvelig, f.eks. konserves, er det blot irriterende. Hvis det er en letfordærvelig vare, f.eks. frostvarer eller kølevarer, kan varen ikke længere sælges, fordi det måske er umuligt at vide, hvor længe den har været ude af fryseren.
 
-Objektdetektion kan bruges til at opdage uventede varer og igen advare en person eller robot om at returnere varen, så snart den opdages.
+Objektdetektion kan bruges til at registrere uventede varer og igen advare et menneske eller en robot om at lægge varen tilbage på den rette plads, så snart den registreres.
 
-![En vildfaren dåse babymajs på tomatpuréhylden](../../../../../translated_images/da/stock-rogue-corn.be1f3ada8c457854.webp)
+![En dåse babymajs på afveje på hylden med tomatpuré](../../../../../translated_images/da/stock-rogue-corn.be1f3ada8c457854.webp)
 
-I billedet ovenfor er en dåse babymajs blevet placeret på hylden ved siden af tomatpuréen. Objektdetektoren har registreret dette, hvilket gør det muligt for IoT-enheden at give besked til en person eller robot om at returnere dåsen til dens korrekte placering.
+På billedet ovenfor er en dåse babymajs blevet placeret på hylden ved siden af tomatpuréen. Objektdetektoren har registreret den, så IoT-enheden kan give et menneske eller en robot besked om at sætte dåsen tilbage på den rette plads.
 
 ## Kald din objektdetektor fra din IoT-enhed
 
-Den objektdetektor, du trænede i den sidste lektion, kan kaldes fra din IoT-enhed.
+Den objektdetektor, du trænede i den forrige lektion, kan kaldes fra din IoT-enhed.
 
-### Opgave - udgiv en iteration af din objektdetektor
+### Opgave – publicér en iteration af din objektdetektor
 
-Iterationer udgives fra Custom Vision-portalen.
+Iterationer publiceres fra Custom Vision-portalen.
 
-1. Åbn Custom Vision-portalen på [CustomVision.ai](https://customvision.ai), og log ind, hvis du ikke allerede har den åben. Åbn derefter dit `stock-detector`-projekt.
+1. Åbn Custom Vision-portalen på [CustomVision.ai](https://customvision.ai) og log på, hvis den ikke allerede er åben. Åbn derefter dit `stock-detector` projekt.
 
-1. Vælg fanen **Performance** fra mulighederne øverst.
+1. Vælg fanen **Ydeevne** blandt indstillingerne øverst
 
-1. Vælg den nyeste iteration fra listen *Iterations* i siden.
+1. Vælg den seneste iteration på listen *Iterationer* i siden
 
-1. Vælg knappen **Publish** for iterationen.
+1. Vælg knappen **Publicér** for iterationen
 
-    ![Udgiv-knappen](../../../../../translated_images/da/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Knappen Publicér](../../../../../translated_images/da/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. I dialogboksen *Publish Model* skal du indstille *Prediction resource* til den `stock-detector-prediction`-ressource, du oprettede i den sidste lektion. Lad navnet være `Iteration2`, og vælg knappen **Publish**.
+1. I dialogboksen *Publicér model* skal du indstille *Forudsigelsesressource* til den `stock-detector-prediction` ressource, du oprettede i den forrige lektion. Behold navnet som `Iteration2`, og vælg knappen **Publicér** .
 
-1. Når den er udgivet, skal du vælge knappen **Prediction URL**. Dette vil vise detaljer om forudsigelses-API'en, som du skal bruge for at kalde modellen fra din IoT-enhed. Den nederste sektion er mærket *If you have an image file*, og det er disse detaljer, du skal bruge. Tag en kopi af den viste URL, som vil være noget i stil med:
+1. Når den er publiceret, skal du vælge knappen **Forudsigelses-URL** . Her vises oplysninger om forudsigelses-API'et, som du skal bruge for at kalde modellen fra din IoT-enhed. Det nederste afsnit har overskriften *Hvis du har en billedfil*, og det er de oplysninger, du skal bruge. Kopiér den viste URL, som vil ligne dette:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Hvor `<location>` vil være den placering, du brugte, da du oprettede din Custom Vision-ressource, og `<id>` vil være en lang ID bestående af bogstaver og tal.
+    Hvor `<location>` er den placering, du brugte, da du oprettede din Custom Vision-ressource, og `<id>` er et langt id, der består af bogstaver og tal.
 
-    Tag også en kopi af værdien *Prediction-Key*. Dette er en sikker nøgle, som du skal sende, når du kalder modellen. Kun applikationer, der sender denne nøgle, har tilladelse til at bruge modellen, alle andre applikationer afvises.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Dialogboksen for forudsigelses-API, der viser URL og nøgle](../../../../../translated_images/da/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/da/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Når en ny iteration udgives, vil den have et andet navn. Hvordan tror du, at du ville ændre den iteration, som en IoT-enhed bruger?
+✅ Når en ny iteration publiceres, får den et andet navn. Hvordan tror du, at du kan ændre den iteration, som en IoT-enhed bruger?
 
-### Opgave - kald din objektdetektor fra din IoT-enhed
+### Opgave – kald din objektdetektor fra din IoT-enhed
 
-Følg den relevante guide nedenfor for at bruge objektdetektoren fra din IoT-enhed:
+Følg den relevante vejledning nedenfor for at bruge objektdetektoren fra din IoT-enhed:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Single-board computer - Raspberry Pi/Virtual device](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Enkeltkortcomputer – Raspberry Pi/Virtuel enhed](single-board-computer-object-detector.md)
 
-## Afgrænsningsbokse
+## Afgrænsningsrammer
 
-Når du bruger objektdetektoren, får du ikke kun de registrerede objekter med deres tags og sandsynligheder, men også afgrænsningsboksene for objekterne. Disse definerer, hvor objektdetektoren registrerede objektet med den givne sandsynlighed.
+Når du bruger objektdetektoren, får du ikke kun de registrerede objekter med deres mærkater og sandsynligheder, men også objekternes afgrænsningsrammer. De angiver, hvor objektdetektoren registrerede objektet med den angivne sandsynlighed.
 
-> 💁 En afgrænsningsboks er en boks, der definerer det område, der indeholder det registrerede objekt, en boks, der definerer grænsen for objektet.
+> 💁 En afgrænsningsramme er en boks, der definerer det område, som indeholder det registrerede objekt – altså objektets grænser.
 
-Resultaterne af en forudsigelse i fanen **Predictions** i Custom Vision har afgrænsningsboksene tegnet på det billede, der blev sendt til forudsigelse.
+Resultaterne af en forudsigelse under fanen **Forudsigelser** i Custom Vision viser afgrænsningsrammerne tegnet på det billede, der blev sendt til forudsigelse.
 
 ![4 dåser tomatpuré på en hylde med forudsigelser for de 4 registreringer på 35,8 %, 33,5 %, 25,7 % og 16,6 %](../../../../../translated_images/da/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-I billedet ovenfor blev 4 dåser tomatpuré registreret. I resultaterne er en rød firkant overlejret for hvert objekt, der blev registreret i billedet, hvilket angiver afgrænsningsboksen for billedet.
+På billedet ovenfor blev 4 dåser tomatpuré registreret. I resultaterne er der lagt en rød firkant oven på hvert objekt, der blev registreret på billedet. Den angiver billedets afgrænsningsramme.
 
-✅ Åbn forudsigelserne i Custom Vision, og tjek afgrænsningsboksene.
+✅ Åbn forudsigelserne i Custom Vision, og se nærmere på afgrænsningsrammerne.
 
-Afgrænsningsbokse defineres med 4 værdier - top, venstre, højde og bredde. Disse værdier er på en skala fra 0-1, der repræsenterer positionerne som en procentdel af billedets størrelse. Oprindelsen (0,0-positionen) er øverste venstre hjørne af billedet, så topværdien er afstanden fra toppen, og bunden af afgrænsningsboksen er toppen plus højden.
+Afgrænsningsrammer defineres med 4 værdier – top, venstre, højde og bredde. Værdierne går fra 0 til 1 og angiver positionerne som en procentdel af billedets størrelse. Origo (positionen 0,0) er øverst til venstre på billedet. Værdien for top er derfor afstanden fra toppen, og afgrænsningsrammens nederste kant er toppen plus højden.
 
-![En afgrænsningsboks omkring en dåse tomatpuré](../../../../../translated_images/da/bounding-box.1420a7ea0d3d15f7.webp)
+![En afgrænsningsramme omkring en dåse tomatpuré](../../../../../translated_images/da/bounding-box.1420a7ea0d3d15f7.webp)
 
-Billedet ovenfor er 600 pixels bredt og 800 pixels højt. Afgrænsningsboksen starter 320 pixels nede, hvilket giver en topkoordinat på 0,4 (800 x 0,4 = 320). Fra venstre starter afgrænsningsboksen 240 pixels inde, hvilket giver en venstre koordinat på 0,4 (600 x 0,4 = 240). Højden på afgrænsningsboksen er 240 pixels, hvilket giver en højdeværdi på 0,3 (800 x 0,3 = 240). Bredden på afgrænsningsboksen er 120 pixels, hvilket giver en breddeværdi på 0,2 (600 x 0,2 = 120).
+Billedet ovenfor er 600 pixels bredt og 800 pixels højt. Afgrænsningsrammen starter 320 pixels nede, hvilket giver en topkoordinat på 0,4 (800 x 0,4 = 320). Fra venstre starter afgrænsningsrammen 240 pixels inde, hvilket giver en venstrekoordinat på 0,4 (600 x 0,4 = 240). Afgrænsningsrammen er 240 pixels høj, hvilket giver en højdeværdi på 0,3 (800 x 0,3 = 240). Afgrænsningsrammen er 120 pixels bred, hvilket giver en breddeværdi på 0,2 (600 x 0,2 = 120).
 
 | Koordinat | Værdi |
-| --------- | ----: |
-| Top       | 0,4   |
-| Venstre   | 0,4   |
-| Højde     | 0,3   |
-| Bredde    | 0,2   |
+| ---------- | ----: |
+| Top        | 0.4   |
+| Venstre       | 0.4   |
+| Højde     | 0.3   |
+| Bredde      | 0.2   |
 
-Ved at bruge procentværdier fra 0-1 betyder det, at uanset hvilken størrelse billedet skaleres til, starter afgrænsningsboksen 0,4 af vejen hen og ned og er 0,3 af højden og 0,2 af bredden.
+Når der bruges procentværdier fra 0 til 1, starter afgrænsningsrammen 0,4 af vejen hen ad og ned på billedet, uanset hvilken størrelse billedet skaleres til, og den er 0,3 af billedets højde og 0,2 af dets bredde.
 
-Du kan bruge afgrænsningsbokse kombineret med sandsynligheder til at evaluere, hvor præcis en registrering er. For eksempel kan en objektdetektor registrere flere objekter, der overlapper hinanden, for eksempel registrere én dåse inde i en anden. Din kode kunne se på afgrænsningsboksene, forstå, at dette er umuligt, og ignorere eventuelle objekter, der har en betydelig overlapning med andre objekter.
+Du kan bruge afgrænsningsrammer sammen med sandsynligheder til at vurdere, hvor nøjagtig en registrering er. En objektdetektor kan f.eks. registrere flere objekter, der overlapper, som når den registrerer en dåse inde i en anden. Din kode kan undersøge afgrænsningsrammerne, forstå, at det er umuligt, og ignorere objekter, der overlapper betydeligt med andre objekter.
 
-![To afgrænsningsbokse, der overlapper en dåse tomatpuré](../../../../../translated_images/da/overlap-object-detection.d431e03cae75072a.webp)
+![To afgrænsningsrammer, der overlapper en dåse tomatpuré](../../../../../translated_images/da/overlap-object-detection.d431e03cae75072a.webp)
 
-I eksemplet ovenfor angav en afgrænsningsboks en forudsagt dåse tomatpuré med 78,3 %. En anden afgrænsningsboks er lidt mindre og er inde i den første afgrænsningsboks med en sandsynlighed på 64,3 %. Din kode kan tjekke afgrænsningsboksene, se, at de overlapper fuldstændigt, og ignorere den lavere sandsynlighed, da det ikke er muligt, at én dåse er inde i en anden.
+I eksemplet ovenfor angav den ene afgrænsningsramme en forudsagt dåse tomatpuré med en sandsynlighed på 78,3 %. En anden afgrænsningsramme er lidt mindre og ligger inden i den første med en sandsynlighed på 64,3 %. Din kode kan kontrollere afgrænsningsrammerne, se, at de overlapper fuldstændigt, og ignorere den lavere sandsynlighed, da en dåse ikke kan være inde i en anden.
 
-✅ Kan du tænke på en situation, hvor det er gyldigt at registrere ét objekt inde i et andet?
+✅ Kan du komme i tanke om en situation, hvor det er gyldigt at registrere ét objekt inde i et andet?
 
-## Gen-træn modellen
+## Træn modellen igen
 
-Ligesom med billedklassifikatoren kan du gen-træne din model ved hjælp af data indsamlet af din IoT-enhed. Brug af disse data fra den virkelige verden vil sikre, at din model fungerer godt, når den bruges fra din IoT-enhed.
+Ligesom med billedklassifikatoren kan du træne modellen igen ved hjælp af data, som din IoT-enhed har indsamlet. Hvis du bruger data fra den virkelige verden, sikrer du, at modellen fungerer godt, når den bruges fra din IoT-enhed.
 
-I modsætning til billedklassifikatoren kan du ikke bare tagge et billede. I stedet skal du gennemgå hver afgrænsningsboks, der er registreret af modellen. Hvis boksen er omkring det forkerte objekt, skal den slettes, og hvis den er på det forkerte sted, skal den justeres.
+I modsætning til billedklassifikatoren kan du ikke bare mærke et billede. I stedet skal du gennemgå hver afgrænsningsramme, som modellen registrerer. Hvis rammen er omkring det forkerte objekt, skal den slettes. Hvis den er placeret forkert, skal den justeres.
 
-### Opgave - gen-træn modellen
+### Opgave – træn modellen igen
 
-1. Sørg for, at du har indsamlet en række billeder ved hjælp af din IoT-enhed.
+1. Sørg for, at du har taget en række billeder med din IoT-enhed.
 
-1. Fra fanen **Predictions** skal du vælge et billede. Du vil se røde bokse, der angiver afgrænsningsboksene for de registrerede objekter.
+1. På fanen **Forudsigelser** skal du vælge et billede. Du får vist røde rammer, som angiver afgrænsningsrammerne for de registrerede objekter.
 
-1. Gennemgå hver afgrænsningsboks. Vælg den først, og du vil se en pop-up, der viser tagget. Brug håndtagene på hjørnerne af afgrænsningsboksen til at justere størrelsen, hvis det er nødvendigt. Hvis tagget er forkert, skal du fjerne det med knappen **X** og tilføje det korrekte tag. Hvis afgrænsningsboksen ikke indeholder et objekt, skal du slette den med skraldespandsknappen.
+1. Gennemgå hver afgrænsningsramme. Vælg den først, så vises et pop op-vindue med mærkaten. Brug håndtagene i hjørnerne af afgrænsningsrammen til at justere størrelsen, hvis det er nødvendigt. Hvis mærkaten er forkert, skal du fjerne den med knappen **X** og tilføje den korrekte mærkat. Hvis afgrænsningsrammen ikke indeholder et objekt, skal du slette den med papirkurvsknappen.
 
-1. Luk editoren, når du er færdig, og billedet flyttes fra fanen **Predictions** til fanen **Training Images**. Gentag processen for alle forudsigelser.
+1. Luk editoren, når du er færdig, så flyttes billedet fra fanen **Forudsigelser** til fanen **Træningsbilleder** . Gentag processen for alle forudsigelserne.
 
-1. Brug knappen **Train** til at gen-træne din model. Når den er trænet, skal du udgive iterationen og opdatere din IoT-enhed til at bruge URL'en for den nye iteration.
+1. Brug knappen **Træn** til at træne modellen igen. Når den er trænet, skal du publicere iterationen og opdatere din IoT-enhed, så den bruger URL'en til den nye iteration.
 
-1. Genudrul din kode, og test din IoT-enhed.
+1. Implementér koden igen, og test din IoT-enhed.
 
-## Tæl lager
+## Tæl varer på lager
 
-Ved at kombinere antallet af registrerede objekter og afgrænsningsboksene kan du tælle lageret på en hylde.
+Ved at kombinere antallet af registrerede objekter med afgrænsningsrammerne kan du tælle varerne på en hylde.
 
-### Opgave - tæl lager
+### Opgave – tæl varer på lager
 
-Følg den relevante guide nedenfor for at tælle lager ved hjælp af resultaterne fra objektdetektoren fra din IoT-enhed:
+Følg den relevante vejledning nedenfor for at tælle varer på lager ved hjælp af resultaterne fra objektdetektoren på din IoT-enhed:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Single-board computer - Raspberry Pi/Virtual device](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Enkeltkortcomputer – Raspberry Pi/Virtuel enhed](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Udfordring
 
-Kan du registrere forkert lager? Træn din model på flere objekter, og opdater derefter din app til at advare dig, hvis det forkerte lager registreres.
+Kan du registrere forkerte varer? Træn modellen på flere objekter, og opdatér derefter din app, så den giver dig besked, hvis der registreres forkerte varer.
 
-Måske kan du endda tage det et skridt videre og registrere lager side om side på samme hylde og se, om noget er blevet placeret forkert ved at definere grænser for afgrænsningsboksene.
+Du kan måske gå endnu videre og registrere varer, der står side om side på samme hylde, og se, om noget er blevet placeret forkert, ved at definere grænser for afgrænsningsrammerne.
 
 ## Quiz efter lektionen
 
 [Quiz efter lektionen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-* Lær mere om, hvordan man arkitekterer et end-to-end lagerdetektionssystem fra [Out of stock detection at the edge pattern guide på Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Lær andre måder at bygge end-to-end detailhandelsløsninger, der kombinerer en række IoT- og cloud-tjenester, ved at se denne [Behind the scenes of a retail solution - Hands On! video på YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Læs mere om, hvordan man designer en komplet løsning til lagerregistrering, i [vejledningen til mønsteret Registrering af udsolgte varer ved kanten på Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Se, hvordan man på andre måder kan udvikle komplette detailhandelsløsninger ved at kombinere en række IoT- og cloudtjenester, i denne [Bag kulisserne i en detailhandelsløsning – Hands On! video på YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Opgave
 
-[Brug din objektdetektor på kanten](assignment.md)
+[Brug din objektdetektor ved kanten](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

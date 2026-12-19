@@ -1,38 +1,38 @@
-# Lisää sensori - Wio Terminal
+# Anturin lisääminen – Wio Terminal
 
-Tässä osassa oppituntia käytät Wio Terminalin valosensoria.
+Tässä oppitunnin osassa käytät Wio Terminalin valoanturia.
 
 ## Laitteisto
 
-Tämän oppitunnin sensori on **valosensori**, joka käyttää [valodiodia](https://wikipedia.org/wiki/Photodiode) muuntaakseen valon sähköiseksi signaaliksi. Tämä on analoginen sensori, joka lähettää kokonaislukuarvon välillä 0–1 023, mikä ilmaisee suhteellisen valon määrän. Tämä arvo ei vastaa mitään standardoitua mittayksikköä, kuten [luksia](https://wikipedia.org/wiki/Lux).
+Tämän oppitunnin anturi on **valoanturi** joka käyttää [fotodiodia](https://wikipedia.org/wiki/Photodiode) valon muuntamiseen sähköiseksi signaaliksi. Tämä on analoginen anturi, joka lähettää kokonaislukuarvon väliltä 0–1 023 ilmaisemaan valon suhteellista määrää. Arvo ei vastaa mitään vakiomittaista yksikköä, kuten [lukseja](https://wikipedia.org/wiki/Lux).
 
-Valosensori on sisäänrakennettu Wio Terminaliin ja näkyy laitteen takana olevan kirkkaan muovi-ikkunan läpi.
+Valoanturi on sisäänrakennettu Wio Terminaliin, ja se näkyy laitteen takana olevan kirkkaan muovi-ikkunan läpi.
 
-![Valosensori Wio Terminalin takana](../../../../../translated_images/fi/wio-light-sensor.b1f529f3c95f5165.webp)
+![Valoanturi Wio Terminalin takana](../../../../../translated_images/fi/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## Ohjelmoi valosensori
+## Valoanturin ohjelmointi
 
-Laite voidaan nyt ohjelmoida käyttämään sisäänrakennettua valosensoria.
+Laite voidaan nyt ohjelmoida käyttämään sisäänrakennettua valoanturia.
 
 ### Tehtävä
 
 Ohjelmoi laite.
 
-1. Avaa yövaloprojekti VS Codessa, jonka loit tämän tehtävän aiemmassa osassa.
+1. Avaa VS Codessa yövaloprojekti, jonka loit tämän tehtävän edellisessä osassa
 
-1. Lisää seuraava rivi `setup`-funktion loppuun:
+1. Lisää seuraava rivi seuraavan `setup` funktion loppuun:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Tämä rivi määrittää sensorilaitteiston kanssa käytettävät pinnit.
+    Tämä rivi määrittää anturilaitteiston kanssa viestimiseen käytettävät pinnit.
 
-    `WIO_LIGHT`-pinni on GPIO-pinni, joka on yhdistetty sisäänrakennettuun valosensoriin. Tämä pinni on asetettu tilaan `INPUT`, mikä tarkoittaa, että se on yhdistetty sensoriin ja dataa luetaan tästä pinnistä.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Poista `loop`-funktion sisältö.
+1. Poista `loop` funktion sisältö.
 
-1. Lisää seuraava koodi nyt tyhjään `loop`-funktioon.
+1. Lisää seuraava koodi nyt tyhjään `loop` funktioon.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Ohjelmoi laite.
     Serial.println(light);
     ```
 
-    Tämä koodi lukee analogisen arvon `WIO_LIGHT`-pinnistä. Se lukee arvon välillä 0–1 023 sisäänrakennetusta valosensorista. Tämä arvo lähetetään sitten sarjaporttiin, jotta voit lukea sen Serial Monitorista, kun koodi on käynnissä. `Serial.print` kirjoittaa tekstin ilman rivinvaihtoa, joten jokainen rivi alkaa tekstillä `Light value:` ja päättyy varsinaiseen valoarvoon.
+    Tämä koodi lukee analogisen arvon `WIO_LIGHT` nastasta. Näin luetaan sisäisestä valoanturista arvo väliltä 0–1 023. Arvo lähetetään sitten sarjaporttiin, joten voit lukea sen Serial Monitorissa koodin ollessa käynnissä. `Serial.print` kirjoittaa tekstin lisäämättä loppuun rivinvaihtoa, joten jokainen rivi alkaa merkkijonolla `Light value:` ja päättyy varsinaiseen valoarvoon.
 
-1. Lisää pieni yhden sekunnin (1 000 ms) viive `loop`-funktion loppuun, koska valotasoja ei tarvitse tarkistaa jatkuvasti. Viive vähentää laitteen virrankulutusta.
+1. Lisää pieni yhden sekunnin viive (1 000 ms) funktion loppuun `loop` koska valaistustasoa ei tarvitse tarkistaa jatkuvasti. Viive vähentää laitteen virrankulutusta.
 
     ```cpp
     delay(1000);
     ```
 
-1. Kytke Wio Terminal uudelleen tietokoneeseesi ja lataa uusi koodi samalla tavalla kuin aiemmin.
+1. Yhdistä Wio Terminal uudelleen tietokoneeseesi ja lataa uusi koodi kuten aiemmin.
 
-1. Avaa Serial Monitor. Valoarvot tulostuvat terminaaliin. Peitä ja paljasta Wio Terminalin takana oleva valosensori, ja arvot muuttuvat.
+1. Avaa Serial Monitor. Valoarvot tulostuvat päätteeseen. Peitä Wio Terminalin takana oleva valoanturi ja paljasta se jälleen, niin arvot muuttuvat.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Ohjelmoi laite.
     Light value: 344
     ```
 
-> 💁 Löydät tämän koodin [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) -kansiosta.
+> Löydät tämän koodin kansiosta [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) kansio.
 
-😀 Sensorin lisääminen yövaloprojektiisi onnistui!
+😀 Anturin lisääminen yövalo-ohjelmaan onnistui!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

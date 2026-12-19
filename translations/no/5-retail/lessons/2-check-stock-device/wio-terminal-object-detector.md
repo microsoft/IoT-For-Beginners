@@ -1,46 +1,46 @@
-# Kall objektgjenkjenneren fra IoT-enheten din - Wio Terminal
+# Kall objektdetektoren fra IoT-enheten din – Wio Terminal
 
-Når objektgjenkjenneren din er publisert, kan den brukes fra IoT-enheten din.
+Når objektdetektoren er publisert, kan den brukes fra IoT-enheten din.
 
-## Kopier bildegjenkjenner-prosjektet
+## Kopier bildeklassifiseringsprosjektet
 
-Hoveddelen av lagerdetektoren din er den samme som bildegjenkjenneren du opprettet i en tidligere leksjon.
+Det meste av lagerdetektoren din er lik bildeklassifisereren du laget i en tidligere leksjon.
 
-### Oppgave - kopier bildegjenkjenner-prosjektet
+### Oppgave – kopier bildeklassifiseringsprosjektet
 
-1. Koble ArduCam til Wio Terminal, ved å følge trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Koble ArduCam til Wio Terminal ved å følge trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Du kan også feste kameraet i en fast posisjon, for eksempel ved å henge kabelen over en boks eller en boks, eller feste kameraet til en boks med dobbeltsidig tape.
+    Det kan også være lurt å feste kameraet i én bestemt posisjon, for eksempel ved å henge kabelen over en eske eller boks, eller feste kameraet til en eske med dobbeltsidig tape.
 
-1. Opprett et helt nytt Wio Terminal-prosjekt ved hjelp av PlatformIO. Kall dette prosjektet `stock-counter`.
+1. Opprett et helt nytt Wio Terminal-prosjekt med PlatformIO. Kall prosjektet `stock-counter`.
 
-1. Gjenta trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) for å ta bilder med kameraet.
+1. Følg trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) for å ta bilder med kameraet.
 
-1. Gjenta trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) for å kalle bildegjenkjenneren. Hoveddelen av denne koden vil bli gjenbrukt for å oppdage objekter.
+1. Følg trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) for å kalle bildeklassifisereren. Det meste av denne koden kan brukes på nytt for å oppdage objekter.
 
-## Endre koden fra en gjenkjenner til en objektgjenkjenner
+## Endre koden fra en klassifiserer til en bildedetektor
 
-Koden du brukte for å klassifisere bilder er veldig lik koden for å oppdage objekter. Den største forskjellen er URL-en som kalles, som du fikk fra Custom Vision, og resultatene av kallet.
+Koden du brukte til å klassifisere bilder, ligner svært på koden for å oppdage objekter. Hovedforskjellen er URL-en du henter fra Custom Vision og resultatene av kallet.
 
-### Oppgave - endre koden fra en gjenkjenner til en objektgjenkjenner
+### Oppgave – endre koden fra en klassifiserer til en bildedetektor
 
-1. Legg til følgende include-direktiv øverst i `main.cpp`-filen:
+1. Legg til følgende include-direktiv øverst i `main.cpp` filen:
 
     ```cpp
     #include <vector>
     ```
 
-1. Endre navnet på funksjonen `classifyImage` til `detectStock`, både navnet på funksjonen og kallet i funksjonen `buttonPressed`.
+1. Gi `classifyImage` funksjonen nytt navn til `detectStock`, både funksjonsnavnet og kallet i `buttonPressed` funksjonen.
 
-1. Over funksjonen `detectStock`, deklarer en terskelverdi for å filtrere ut deteksjoner med lav sannsynlighet:
+1. Over `detectStock` funksjonen erklærer du en terskel for å filtrere bort deteksjoner med lav sannsynlighet:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    I motsetning til en bildegjenkjenner som kun returnerer ett resultat per tag, vil objektgjenkjenneren returnere flere resultater, så de med lav sannsynlighet må filtreres ut.
+    I motsetning til en bildeklassifiserer, som bare returnerer ett resultat per tagg, returnerer objektdetektoren flere resultater. Derfor må resultater med lav sannsynlighet filtreres bort.
 
-1. Over funksjonen `detectStock`, deklarer en funksjon for å behandle prediksjonene:
+1. Over `detectStock` funksjonen erklærer du en funksjon som behandler prediksjonene:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Koden du brukte for å klassifisere bilder er veldig lik koden for å oppdage ob
     }
     ```
 
-    Denne tar en liste med prediksjoner og skriver dem ut til seriellmonitoren.
+    Denne tar en liste over prediksjoner og skriver dem ut til seriellmonitoren.
 
-1. I funksjonen `detectStock`, erstatt innholdet i `for`-løkka som går gjennom prediksjonene med følgende:
+1. I `detectStock` funksjonen erstatter du innholdet i `for` løkken som går gjennom prediksjonene, med følgende:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Koden du brukte for å klassifisere bilder er veldig lik koden for å oppdage ob
     processPredictions(passed_predictions);
     ```
 
-    Denne løkker gjennom prediksjonene og sammenligner sannsynligheten med terskelverdien. Alle prediksjoner med en sannsynlighet høyere enn terskelverdien legges til en `list` og sendes til funksjonen `processPredictions`.
+    Denne går gjennom prediksjonene og sammenligner sannsynligheten med terskelen. Alle prediksjoner med en sannsynlighet over terskelen legges til i en `list` og sendes videre til `processPredictions` funksjonen.
 
-1. Last opp og kjør koden din. Rett kameraet mot objekter på en hylle og trykk på C-knappen. Du vil se resultatene i seriellmonitoren:
+1. Last opp og kjør koden. Rett kameraet mot objekter på en hylle, og trykk på C-knappen. Du ser resultatet i seriellmonitoren:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ Koden du brukte for å klassifisere bilder er veldig lik koden for å oppdage ob
     tomato paste:   35.16%
     ```
 
-    > 💁 Du kan trenge å justere `threshold` til en passende verdi for bildene dine.
+    > 💁 Det kan hende du må justere `threshold` til en passende verdi for bildene dine.
 
-    Du vil kunne se bildet som ble tatt, og disse verdiene i **Predictions**-fanen i Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 bokser med tomatpuré på en hylle med prediksjoner for de 4 deteksjonene på 35,8 %, 33,5 %, 25,7 % og 16,6 %](../../../../../translated_images/no/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/no/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Du finner denne koden i [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal)-mappen.
+> 💁 Du finner denne koden i [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) mappen.
 
-😀 Lagerdetektor-programmet ditt var en suksess!
+😀 Lageropptellingsprogrammet ditt fungerer!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

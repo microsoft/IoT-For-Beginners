@@ -1,26 +1,26 @@
-# Sett en timer - Wio Terminal
+# Sett en timer – Wio Terminal
 
-I denne delen av leksjonen vil du kalle din serverløse kode for å tolke tale og sette en timer på din Wio Terminal basert på resultatene.
+I denne delen av leksjonen kaller du den serverløse koden for å forstå talen og stiller inn en timer på Wio Terminal basert på resultatene.
 
-## Sett en timer
+## Still inn en timer
 
-Teksten som kommer tilbake fra tale-til-tekst-kallet må sendes til din serverløse kode for å bli behandlet av LUIS, som returnerer antall sekunder for timeren. Dette antallet sekunder kan brukes til å sette en timer.
+Teksten som kommer tilbake fra tale-til-tekst-kallet, må sendes til den serverløse koden din for å behandles av LUIS, som returnerer antallet sekunder for timeren. Dette antallet sekunder kan brukes til å stille inn en timer.
 
-Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det finnes ingen standard timerklasser som du kanskje finner når du programmerer i Python eller andre høyere nivå-språk. I stedet kan du bruke timerbiblioteker som fungerer ved å måle forløpt tid i `loop`-funksjonen og kalle funksjoner når tiden er ute.
+Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det finnes ingen standard timerklasser slik du kanskje kjenner fra programmering i Python eller andre høynivåspråk. I stedet kan du bruke timerbiblioteker som fungerer ved å måle tiden som har gått i `loop` funksjonen og kalle funksjoner når tiden er ute.
 
-### Oppgave - send teksten til den serverløse funksjonen
+### Oppgave – send teksten til den serverløse funksjonen
 
-1. Åpne prosjektet `smart-timer` i VS Code hvis det ikke allerede er åpent.
+1. Åpne `smart-timer` -prosjektet i VS Code hvis det ikke allerede er åpent.
 
-1. Åpne header-filen `config.h` og legg til URL-en for din funksjonsapp:
+1. Åpne `config.h` headerfilen og legg til URL-en til funksjonsappen din:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Erstatt `<URL>` med URL-en for din funksjonsapp som du fikk i siste steg av forrige leksjon, og som peker til IP-adressen til din lokale maskin som kjører funksjonsappen.
+    Erstatt `<URL>` med URL-en til funksjonsappen din som du hentet i forrige trinn i forrige leksjon. URL-en skal peke til IP-adressen til den lokale maskinen som kjører funksjonsappen.
 
-1. Opprett en ny fil i `src`-mappen kalt `language_understanding.h`. Denne vil bli brukt til å definere en klasse som sender den gjenkjente talen til din funksjonsapp for å bli konvertert til sekunder ved hjelp av LUIS.
+1. Opprett en ny fil i `src` mappen med navnet `language_understanding.h`. Denne skal brukes til å definere en klasse som sender den gjenkjente talen til funksjonsappen din, slik at den kan konverteres til sekunder ved hjelp av LUIS.
 
 1. Legg til følgende øverst i denne filen:
 
@@ -35,9 +35,9 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     #include "config.h"
     ```
 
-    Dette inkluderer noen nødvendige header-filer.
+    Dette inkluderer noen nødvendige headerfiler.
 
-1. Definer en klasse kalt `LanguageUnderstanding`, og deklarer en instans av denne klassen:
+1. Definer en klasse kalt `LanguageUnderstanding`og deklarer en instans av denne klassen:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. For å kalle funksjonsappen din, må du deklarere en WiFi-klient. Legg til følgende i den `private` delen av klassen:
+1. For å kalle funksjonsappen din må du deklarere en Wi-Fi-klient. Legg til følgende i `private` delen av klassen:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. I den `public` delen, deklarer en metode kalt `GetTimerDuration` for å kalle funksjonsappen:
+1. I `public` -delen deklarerer du en metode kalt `GetTimerDuration` for å kalle funksjonsappen:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     }
     ```
 
-1. I metoden `GetTimerDuration`, legg til følgende kode for å bygge JSON som skal sendes til funksjonsappen:
+1. I `GetTimerDuration` -metoden legger du til følgende kode for å bygge JSON-en som skal sendes til funksjonsappen:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     serializeJson(doc, body);
     ```
 
-    Dette konverterer teksten som sendes til `GetTimerDuration`-metoden til følgende JSON:
+    Dette konverterer teksten som sendes til `GetTimerDuration` -metoden, til følgende JSON:
 
     ```json
     {
@@ -81,9 +81,9 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     }
     ```
 
-    hvor `<text>` er teksten som sendes til funksjonen.
+    der `<text>` er teksten som sendes til funksjonen.
 
-1. Under dette, legg til følgende kode for å gjøre kallet til funksjonsappen:
+1. Legg til følgende kode nedenfor for å kalle funksjonsappen:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Dette gjør en POST-forespørsel til funksjonsappen, sender JSON-body og mottar svarkoden.
+    Dette sender en POST-forespørsel til funksjonsappen, med JSON-teksten i forespørselens innhold, og henter svarkoden.
 
-1. Legg til følgende kode under dette:
+1. Legg til følgende kode nedenfor:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     }
     ```
 
-    Denne koden sjekker svarkoden. Hvis den er 200 (suksess), hentes antall sekunder for timeren fra svarbodyen. Ellers sendes en feil til seriemonitoren, og antall sekunder settes til 0.
+    Denne koden kontrollerer svarkoden. Hvis den er 200 ((suksess)), hentes antallet sekunder for timeren fra svarinnholdet. Ellers sendes en feil til seriemonitoren, og antallet sekunder settes til 0.
 
-1. Legg til følgende kode på slutten av denne metoden for å lukke HTTP-tilkoblingen og returnere antall sekunder:
+1. Legg til følgende kode på slutten av denne metoden for å lukke HTTP-forbindelsen og returnere antallet sekunder:
 
     ```cpp
     httpClient.end();
@@ -126,37 +126,37 @@ Mikrokontrollere har ikke innebygd støtte for flere tråder i Arduino, så det 
     return seconds;
     ```
 
-1. I `main.cpp`-filen, inkluder denne nye headeren:
+1. I `main.cpp` -filen inkluderer du denne nye headerfilen:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. På slutten av `processAudio`-funksjonen, kall metoden `GetTimerDuration` for å få timerens varighet:
+1. På slutten av `processAudio` -funksjonen kaller du `GetTimerDuration` -metoden for å hente timerens varighet:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Dette konverterer teksten fra kallet til `SpeechToText`-klassen til antall sekunder for timeren.
+    Dette konverterer teksten fra kallet til `SpeechToText` -klassen til antallet sekunder for timeren.
 
-### Oppgave - sett en timer
+### Oppgave – still inn en timer
 
-Antall sekunder kan brukes til å sette en timer.
+Antallet sekunder kan brukes til å stille inn en timer.
 
-1. Legg til følgende biblioteksavhengighet i `platformio.ini`-filen for å legge til et bibliotek for å sette en timer:
+1. Legg til følgende biblioteksavhengighet i `platformio.ini` -filen for å legge til et bibliotek som stiller inn en timer:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Legg til en include-direktiv for dette biblioteket i `main.cpp`-filen:
+1. Legg til en include-direktiv for dette biblioteket i `main.cpp` -filen:
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Over `processAudio`-funksjonen, legg til følgende kode:
+1. Over `processAudio` -funksjonen legger du til følgende kode:
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ Antall sekunder kan brukes til å sette en timer.
 
     Denne koden deklarerer en timer kalt `timer`.
 
-1. Under dette, legg til følgende kode:
+1. Legg til følgende kode nedenfor:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Antall sekunder kan brukes til å sette en timer.
     }
     ```
 
-    Denne `say`-funksjonen vil til slutt konvertere tekst til tale, men for nå vil den bare skrive den sendte teksten til seriemonitoren.
+    Denne `say` -funksjonen skal etter hvert konvertere tekst til tale, men foreløpig skriver den bare teksten som sendes inn, til seriemonitoren.
 
-1. Under `say`-funksjonen, legg til følgende kode:
+1. Under `say` -funksjonen legger du til følgende kode:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Antall sekunder kan brukes til å sette en timer.
     }
     ```
 
-    Dette er en callback-funksjon som vil bli kalt når en timer utløper. Den får en melding som skal sies når timeren utløper. Timere kan gjentas, og dette kan kontrolleres av returverdien til denne callbacken - denne returnerer `false` for å indikere at timeren ikke skal kjøre igjen.
+    Dette er en tilbakekallingsfunksjon som kalles når en timer utløper. Den får en melding som skal sies når timeren utløper. Timere kan gjentas, og dette kan styres med returverdien fra denne tilbakekallingsfunksjonen – her returneres `false`for å fortelle timeren at den ikke skal kjøre igjen.
 
-1. Legg til følgende kode på slutten av `processAudio`-funksjonen:
+1. Legg til følgende kode på slutten av `processAudio` -funksjonen:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Antall sekunder kan brukes til å sette en timer.
     int seconds = total_seconds % 60;
     ```
 
-    Denne koden sjekker det totale antallet sekunder, og hvis det er 0, returnerer den fra funksjonskallet slik at ingen timere settes. Den konverterer deretter det totale antallet sekunder til minutter og sekunder.
+    Denne koden kontrollerer det totale antallet sekunder. Hvis det er 0, avsluttes funksjonen slik at ingen timere stilles inn. Deretter konverteres det totale antallet sekunder til minutter og sekunder.
 
-1. Under denne koden, legg til følgende for å lage en melding som skal sies når timeren starter:
+1. Legg til følgende nedenfor denne koden for å opprette en melding som forteller at timeren har startet:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Antall sekunder kan brukes til å sette en timer.
     begin_message += "timer started.";
     ```
 
-1. Under dette, legg til lignende kode for å lage en melding som skal sies når timeren har utløpt:
+1. Legg til lignende kode nedenfor for å opprette en melding som forteller at timeren har utløpt:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Antall sekunder kan brukes til å sette en timer.
     end_message += "timer.";
     ```
 
-1. Etter dette, si meldingen om at timeren har startet:
+1. Etter dette sier du meldingen om at timeren har startet:
 
     ```cpp
     say(begin_message);
     ```
 
-1. På slutten av denne funksjonen, start timeren:
+1. Start timeren på slutten av denne funksjonen:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Dette utløser timeren. Timeren settes ved hjelp av millisekunder, så det totale antallet sekunder multipliseres med 1 000 for å konvertere til millisekunder. `timerExpired`-funksjonen sendes som callback, og `end_message` sendes som et argument til callbacken. Denne callbacken tar kun `void *`-argumenter, så strengen konverteres tilsvarende.
+    Dette starter timeren. Timeren stilles inn i millisekunder, så det totale antallet sekunder multipliseres med 1 000 for å konverteres til millisekunder. Funksjonen `timerExpired` sendes inn som tilbakekallingsfunksjon, og `end_message` sendes inn som et argument som skal sendes videre til tilbakekallingsfunksjonen. Denne tilbakekallingsfunksjonen tar bare `void *` argumenter, så strengen konverteres til riktig format.
 
-1. Til slutt må timeren *tikke*, og dette gjøres i `loop`-funksjonen. Legg til følgende kode på slutten av `loop`-funksjonen:
+1. Til slutt må timeren *tikke*, og dette gjøres i `loop` -funksjonen. Legg til følgende kode på slutten av `loop` -funksjonen:
 
     ```cpp
     timer.tick();
     ```
 
-1. Bygg denne koden, last den opp til din Wio Terminal og test den gjennom seriemonitoren. Når du ser `Ready` i seriemonitoren, trykk på C-knappen (den på venstre side, nærmest strømbryteren), og snakk. 4 sekunder med lyd vil bli tatt opp, konvertert til tekst, sendt til funksjonsappen din, og en timer vil bli satt. Sørg for at funksjonsappen din kjører lokalt.
+1. Bygg denne koden, last den opp til Wio Terminal og test den med seriemonitoren. Når du ser `Ready` i seriemonitoren, trykker du på C-knappen (den til venstre, nærmest strømbryteren), og snakker. 4 sekunder med lyd tas opp, konverteres til tekst og sendes deretter til funksjonsappen din, og en timer stilles inn. Sørg for at funksjonsappen kjører lokalt.
 
-    Du vil se når timeren starter, og når den slutter.
+    Du ser når timeren starter og når den utløper.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Antall sekunder kan brukes til å sette en timer.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Du finner denne koden i [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal)-mappen.
+> 💁 Du finner denne koden i mappen [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Timerprogrammet ditt var en suksess!
+😀 Timerprogrammet fungerte som det skulle!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

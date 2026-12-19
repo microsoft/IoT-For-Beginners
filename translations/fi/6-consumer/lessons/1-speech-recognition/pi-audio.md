@@ -1,40 +1,40 @@
-# Tallenna ääntä - Raspberry Pi
+# Äänen tallentaminen – Raspberry Pi
 
-Tässä osassa oppituntia kirjoitat koodia äänen tallentamiseen Raspberry Pi:llä. Äänentallennusta ohjataan painikkeella.
+Tässä oppitunnin osassa kirjoitat koodia äänen tallentamiseen Raspberry Pi -laitteellasi. Äänen tallennusta ohjataan painikkeella.
 
 ## Laitteisto
 
 Raspberry Pi tarvitsee painikkeen äänen tallennuksen ohjaamiseen.
 
-Käytettävä painike on Grove-painike. Tämä on digitaalinen anturi, joka kytkee signaalin päälle tai pois. Nämä painikkeet voidaan määrittää lähettämään korkea signaali, kun painiketta painetaan, ja matala, kun sitä ei paineta, tai matala, kun painetaan ja korkea, kun ei paineta.
+Käytät Grove-painiketta. Se on digitaalinen anturi, joka kytkee signaalin päälle tai pois päältä. Painikkeet voidaan määrittää lähettämään korkea signaali, kun painiketta painetaan, ja matala signaali, kun sitä ei paineta, tai matala signaali painettaessa ja korkea signaali, kun painiketta ei paineta.
 
-Jos käytät ReSpeaker 2-Mics Pi HAT -mikrofonia, painiketta ei tarvitse liittää, sillä tämä HAT sisältää painikkeen valmiiksi. Siirry seuraavaan osioon.
+Jos käytät mikrofonina ReSpeaker 2-Mics Pi HAT -korttia, painiketta ei tarvitse liittää, sillä kortissa on jo painike. Siirry seuraavaan osioon.
 
 ### Liitä painike
 
-Painike voidaan liittää Grove Base HAT:iin.
+Painikkeen voi liittää Grove-peruskorttiin.
 
-#### Tehtävä - liitä painike
+#### Tehtävä – liitä painike
 
 ![Grove-painike](../../../../../translated_images/fi/grove-button.a70cfbb809a85636.webp)
 
-1. Työnnä Grove-kaapelin toinen pää painikemoduulin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Liitä Grove-kaapelin toinen pää painikemoduulin liitäntään. Kaapeli sopii siihen vain yhdellä tavalla.
 
-1. Kun Raspberry Pi on sammutettu, liitä Grove-kaapelin toinen pää digitaaliseen liittimeen, joka on merkitty **D5** Grove Base HAT:ssa, joka on kiinnitetty Pi:hin. Tämä liitin on toinen vasemmalta GPIO-pinnien vieressä olevassa rivissä.
+1. Kun Raspberry Pi on sammutettuna, liitä Grove-kaapelin toinen pää digitaaliseen liitäntään, jonka merkintä on **D5** Pi-laitteeseen liitetyssä Grove Base -kortissa. Tämä liitäntä on vasemmalta katsottuna toinen, GPIO-nastojen vieressä olevalla liitäntärivillä.
 
-![Grove-painike liitettynä liittimeen D5](../../../../../translated_images/fi/pi-button.c7a1a4f55943341c.webp)
+![Grove-painike liitettynä D5-liitäntään](../../../../../translated_images/fi/pi-button.c7a1a4f55943341c.webp)
 
-## Tallenna ääntä
+## Äänen tallentaminen
 
-Voit tallentaa ääntä mikrofonista Python-koodilla.
+Voit tallentaa ääntä mikrofonista Python-koodin avulla.
 
-### Tehtävä - tallenna ääntä
+### Tehtävä – tallenna ääntä
 
-1. Käynnistä Pi ja odota, että se käynnistyy.
+1. Käynnistä Pi ja odota, että se käynnistyy
 
-1. Avaa VS Code joko suoraan Pi:llä tai yhdistä Remote SSH -laajennuksen kautta.
+1. Käynnistä VS Code suoraan Pi-laitteessa tai muodosta yhteys Remote SSH -laajennuksen kautta.
 
-1. PyAudio Pip -paketti sisältää funktioita äänen tallentamiseen ja toistamiseen. Tämä paketti vaatii joitakin äänenkirjastoja, jotka täytyy asentaa ensin. Suorita seuraavat komennot terminaalissa asentaaksesi ne:
+1. PyAudio Pip -paketti sisältää toimintoja äänen tallentamiseen ja toistamiseen. Tämä paketti tarvitsee joitakin äänikirjastoja, jotka on asennettava ensin. Asenna ne suorittamalla seuraavat komennot päätteessä:
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ Voit tallentaa ääntä mikrofonista Python-koodilla.
     pip3 install pyaudio
     ```
 
-1. Luo uusi kansio nimeltä `smart-timer` ja lisää tiedosto nimeltä `app.py` tähän kansioon.
+1. Luo uusi kansio nimeltä `smart-timer` ja lisää siihen tiedosto nimeltä `app.py` tähän kansioon.
 
-1. Lisää tiedoston alkuun seuraavat tuonnit:
+1. Lisää tämän tiedoston alkuun seuraavat import-lauseet:
 
     ```python
     import io
@@ -60,59 +60,59 @@ Voit tallentaa ääntä mikrofonista Python-koodilla.
     from grove.factory import Factory
     ```
 
-    Tämä tuo `pyaudio`-moduulin, joitakin Pythonin vakio-moduuleja WAV-tiedostojen käsittelyyn sekä `grove.factory`-moduulin painikeluokan luomiseen.
+    Tämä tuo käyttöön `pyaudio` moduulin, joitakin Pythonin vakiomoduuleja WAV-tiedostojen käsittelyyn sekä `grove.factory` moduulin, jolla tuodaan käyttöön `Factory` painikeluokan luomista varten.
 
-1. Lisää tämän alle koodi Grove-painikkeen luomiseen.
+1. Lisää tämän alle koodi Grove-painikkeen luomista varten.
 
-    Jos käytät ReSpeaker 2-Mics Pi HAT:ia, käytä seuraavaa koodia:
+    Jos käytät ReSpeaker 2-Mics Pi HAT -korttia, käytä seuraavaa koodia:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Tämä luo painikkeen porttiin **D17**, joka on portti, johon ReSpeaker 2-Mics Pi HAT:n painike on liitetty. Tämä painike on asetettu lähettämään matala signaali, kun sitä painetaan.
+    Tämä luo painikkeen porttiin **D17**, eli porttiin, johon ReSpeaker 2-Mics Pi HAT -kortin painike on liitetty. Painike on määritetty lähettämään matala signaali, kun sitä painetaan.
 
-    Jos et käytä ReSpeaker 2-Mics Pi HAT:ia, vaan Grove-painiketta, joka on liitetty Base HAT:iin, käytä tätä koodia:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Tämä luo painikkeen porttiin **D5**, joka on asetettu lähettämään korkea signaali, kun sitä painetaan.
+    Tämä luo painikkeen porttiin **D5** ja määrittää sen lähettämään korkean signaalin painettaessa.
 
-1. Lisää tämän alle PyAudio-luokan instanssi äänen käsittelyyn:
+1. Luo tämän alle PyAudio-luokan ilmentymä äänen käsittelyä varten:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Määritä mikrofonin ja kaiuttimen laitteistokorttien numerot. Tämä on korttinumero, jonka löysit suorittamalla `arecord -l` ja `aplay -l` aiemmin tässä oppitunnissa.
+1. Määritä mikrofonin ja kaiuttimen laitteistokortin numero. Tämä on sen kortin numero, jonka sait suorittamalla `arecord -l` ja `aplay -l` aiemmin tässä oppitunnissa.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Korvaa `<microphone card number>` mikrofonisi korttinumerolla.
+    Korvaa `<microphone card number>` mikrofonikorttisi numerolla.
 
-    Korvaa `<speaker card number>` kaiuttimesi korttinumerolla, samalla numerolla, jonka määritit `alsa.conf`-tiedostossa.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Määritä tämän alle näytteenottotaajuus, jota käytetään äänen tallennuksessa ja toistossa. Saatat joutua muuttamaan tätä riippuen käyttämästäsi laitteistosta.
+1. Määritä tämän alle äänen tallennuksessa ja toistossa käytettävä näytteenottotaajuus. Tätä arvoa voi joutua muuttamaan käyttämäsi laitteiston mukaan.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Jos saat näytteenottotaajuusvirheitä, kun suoritat koodia myöhemmin, muuta tämä arvo `44100` tai `16000`. Mitä korkeampi arvo, sitä parempi äänenlaatu.
+    Jos saat myöhemmin tätä koodia suorittaessasi näytteenottotaajuusvirheitä, muuta arvoksi `44100` tai `16000`. Mitä suurempi arvo, sitä parempi äänenlaatu.
 
-1. Luo tämän alle uusi funktio nimeltä `capture_audio`. Tätä kutsutaan mikrofonin äänen tallentamiseen:
+1. Luo tämän alle uusi funktio nimeltä `capture_audio`. Sitä kutsutaan äänen tallentamiseen mikrofonista:
 
     ```python
     def capture_audio():
     ```
 
-1. Lisää tämän funktion sisälle seuraava koodi äänen tallentamiseen:
+1. Lisää tämän funktion sisään seuraava koodi äänen tallentamista varten:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,13 +131,13 @@ Voit tallentaa ääntä mikrofonista Python-koodilla.
     stream.close()
     ```
 
-    Tämä koodi avaa äänen syöttövirran PyAudio-objektilla. Tämä virta tallentaa ääntä mikrofonista 16 kHz:n taajuudella, tallentaen sen 4096 tavun kokoisiin puskureihin.
+    Tämä koodi avaa PyAudio-olion avulla äänen sisäänmenovirran. Virta tallentaa mikrofonista ääntä 16 kHz:n taajuudella ja tallentaa sen 4096 tavun kokoisiin puskureihin.
 
-    Koodi sitten silmukoi, kun Grove-painiketta painetaan, lukien nämä 4096 tavun puskurit taulukkoon joka kerta.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Voit lukea lisää `open`-metodille annetuista vaihtoehdoista [PyAudio-dokumentaatiosta](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Kun painike vapautetaan, virta pysäytetään ja suljetaan.
+    Once the button is released, the stream is stopped and closed.
 
 1. Lisää seuraava koodi tämän funktion loppuun:
 
@@ -153,9 +153,9 @@ Voit tallentaa ääntä mikrofonista Python-koodilla.
     return wav_buffer
     ```
 
-    Tämä koodi luo binääripuskurin ja kirjoittaa kaikki tallennetut äänet siihen [WAV-tiedostona](https://wikipedia.org/wiki/WAV). Tämä on standarditapa kirjoittaa pakkaamatonta ääntä tiedostoon. Tämä puskurin sisältö palautetaan.
+    Tämä koodi luo binääripuskurin ja kirjoittaa siihen kaiken tallennetun äänen [WAV-tiedostona](https://wikipedia.org/wiki/WAV). Tämä on vakiotapa kirjoittaa pakkaamatonta ääntä tiedostoon. Puskuri palautetaan tämän jälkeen.
 
-1. Lisää seuraava `play_audio`-funktio äänen toistamiseen:
+1. Lisää seuraava `play_audio` funktio äänipuskurin toistamista varten:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Voit tallentaa ääntä mikrofonista Python-koodilla.
             stream.close()
     ```
 
-    Tämä funktio avaa toisen äänen virran, tällä kertaa ulostulolle - äänen toistamiseen. Se käyttää samoja asetuksia kuin syöttövirta. Puskuri avataan WAV-tiedostona ja kirjoitetaan ulostulovirtaan 4096 tavun paloina, toistaen äänen. Virta suljetaan lopuksi.
+    Tämä funktio avaa toisen äänivirran, tällä kertaa ulostuloa varten eli äänen toistamiseen. Se käyttää samoja asetuksia kuin sisäänmenovirta. Puskuri avataan sitten WAV-tiedostona, ja sen sisältö kirjoitetaan ulostulovirtaan 4096 tavun paloissa äänen toistamiseksi. Lopuksi virta suljetaan.
 
-1. Lisää seuraava koodi `capture_audio`-funktion alle silmukoimaan, kunnes painiketta painetaan. Kun painiketta painetaan, ääni tallennetaan ja toistetaan.
+1. Lisää seuraava koodi `capture_audio` funktion alle. Se muodostaa silmukan, joka jatkuu, kunnes painiketta painetaan. Kun painiketta painetaan, ääni tallennetaan ja toistetaan.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Voit tallentaa ääntä mikrofonista Python-koodilla.
         play_audio(buffer)
     ```
 
-1. Suorita koodi. Paina painiketta ja puhu mikrofoniin. Vapauta painike, kun olet valmis, ja kuulet tallenteen.
+1. Suorita koodi. Paina painiketta ja puhu mikrofoniin. Kun olet valmis, vapauta painike, niin kuulet tallenteen.
 
-    Saatat saada joitakin ALSA-virheitä, kun PyAudio-instanssi luodaan. Tämä johtuu Pi:n äänenlaitteiden konfiguraatiosta, joita sinulla ei ole. Voit ohittaa nämä virheet.
+    PyAudio-ilmentymää luotaessa saattaa tulla ALSA-virheitä. Ne johtuvat Pi-laitteen äänilaitteiden määrityksistä, eikä sinulla ole kyseisiä laitteita. Voit ohittaa nämä virheet.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -206,13 +206,15 @@ Voit tallentaa ääntä mikrofonista Python-koodilla.
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    muuta `rate` joko arvoon 44100 tai 16000.
+    muuta sitten `rate` arvoksi joko 44100 tai 16000.
 
-> 💁 Löydät tämän koodin [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) -kansio.
 
-😀 Äänentallennusohjelmasi onnistui!
+😀 Äänentallennusohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

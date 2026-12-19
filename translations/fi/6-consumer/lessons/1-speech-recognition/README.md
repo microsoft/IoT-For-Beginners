@@ -1,14 +1,14 @@
-# Tunnista puhe IoT-laitteella
+# Puheentunnistus IoT-laitteella
 
-![Tämän oppitunnin yleiskuvaus sketchnotena](../../../../../translated_images/fi/lesson-21.e34de51354d6606f.webp)
+![Tämän oppitunnin kuvallinen yhteenveto](../../../../../translated_images/fi/lesson-21.e34de51354d6606f.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Kuvitus: [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-Tässä videossa esitellään Azure Speech Service -palvelua, joka on tämän oppitunnin aiheena:
+Tällä videolla esitellään Azure Speech -palvelu, jota käsitellään tällä oppitunnilla:
 
-[![Kuinka aloittaa Cognitive Services Speech -resurssin käyttö Microsoft Azuren YouTube-kanavalta](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
+[![Näin pääset alkuun Cognitive Services Speech -resurssisi käytössä Microsoft Azuren YouTube-kanavalla](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa
 
 ## Ennakkokysely
 
@@ -16,158 +16,160 @@ Tässä videossa esitellään Azure Speech Service -palvelua, joka on tämän op
 
 ## Johdanto
 
-'Alexa, aseta 12 minuutin ajastin'
+'Alexa, aseta ajastin 12 minuutiksi'
 
-'Alexa, mikä on ajastimen tila?'
+'Alexa, ajastimen tila'
 
-'Alexa, aseta 8 minuutin ajastin nimeltä höyrytä parsakaali'
+'Alexa, aseta 8 minuutin ajastin, jonka nimi on parsakaalin höyrytys'
 
-Älylaitteet ovat yhä yleisempiä. Ne eivät ole pelkästään älykaiuttimia, kuten HomePodit, Echot ja Google Homest, vaan niitä on myös puhelimissamme, kelloissamme ja jopa valaisimissamme ja termostaateissamme.
+Älylaitteet yleistyvät jatkuvasti. Niitä ei ole vain älykaiuttimina, kuten HomePodit, Echot ja Google Home -laitteet, vaan myös puhelimissa, kelloissa ja jopa valaisimissa ja termostaateissa.
 
-> 💁 Minulla on kotonani ainakin 19 laitetta, joissa on puheavustaja, ja nämä ovat vain ne, joista tiedän!
+> 💁 Kodissani on ainakin 19 laitetta, joissa on ääniavustaja, ja nämä ovat vain ne, joista tiedän!
 
-Puheohjaus lisää saavutettavuutta, sillä se mahdollistaa laitteiden käytön myös niille, joilla on rajoittunut liikuntakyky. Olipa kyseessä pysyvä vamma, kuten synnynnäinen käsien puuttuminen, väliaikainen vamma, kuten murtunut käsi, tai tilanne, jossa kädet ovat täynnä ostoksia tai pieniä lapsia, kodin hallinta äänellä käsien sijaan avaa uusia mahdollisuuksia. Esimerkiksi huutamalla 'Hei Siri, sulje autotallin ovi' samalla kun käsittelet vaipanvaihtoa ja villiä taaperoa, voi olla pieni mutta merkittävä elämänlaadun parannus.
+Ääniohjaus parantaa esteettömyyttä, sillä sen avulla liikuntarajoitteiset voivat käyttää laitteita. Rajoite voi olla pysyvä, kuten ilman käsiä syntyminen, tai tilapäinen, kuten käsien murtuminen tai se, että kädet ovat täynnä ostoksia tai pieniä lapsia. Mahdollisuus ohjata kotia äänellä käsien sijaan avaa aivan uudenlaisia käyttömahdollisuuksia. ”Hei Siri, sulje autotallin ovi” -huudahdus vauvaa vaihtaessa ja vilkasta taaperoa paimentaessa voi olla pieni mutta tehokas helpotus arjessa.
 
-Yksi suosituimmista puheavustajien käyttötavoista on ajastimien asettaminen, erityisesti keittiössä. Useiden ajastimien asettaminen pelkällä äänellä on suuri apu keittiössä – ei tarvitse keskeyttää taikinan vaivaamista, keiton sekoittamista tai pestä käsiä fyysisen ajastimen käyttämiseksi.
+Yksi ääniavustajien suosituimmista käyttötavoista on ajastimien asettaminen, erityisesti keittiössä. Useiden ajastimien asettaminen pelkällä äänellä on suureksi avuksi keittiössä – taikinan vaivaamista tai keiton sekoittamista ei tarvitse keskeyttää eikä nyyttien täytettä tarvitse pestä käsistä fyysisen ajastimen käyttämistä varten.
 
-Tässä oppitunnissa opit, kuinka lisätä puheentunnistus IoT-laitteisiin. Opit mikrofoneista sensoreina, kuinka tallentaa ääntä IoT-laitteeseen liitetystä mikrofonista ja kuinka käyttää tekoälyä kuullun muuntamiseen tekstiksi. Projektin aikana rakennat älykkään keittiöajastimen, joka osaa asettaa ajastimia äänikomennoilla useilla kielillä.
+Tällä oppitunnilla opit lisäämään puheentunnistuksen IoT-laitteisiin. Opit mikrofoneista antureina, mikrofonin tallentaman äänen sieppaamisesta IoT-laitteella ja tekoälyn käyttämisestä kuullun muuntamiseen tekstiksi. Projektin loppuosassa rakennat älykkään keittiöajastimen, johon voi asettaa ajastimia äänellä useilla kielillä.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsitellään seuraavia aiheita:
 
-* [Mikrofonit](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Äänen tallentaminen IoT-laitteesta](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Puhe tekstiksi](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Puheen muuntaminen tekstiksi](../../../../../6-consumer/lessons/1-speech-recognition)
+* [Mikrofonit](#microphones)
+* [Äänen tallentaminen IoT-laitteella](#capture-audio-from-your-iot-device)
+* [Puhe tekstiksi](#speech-to-text)
+* [Puheen muuntaminen tekstiksi](#convert-speech-to-text)
 
 ## Mikrofonit
 
-Mikrofonit ovat analogisia sensoreita, jotka muuttavat ääniaallot sähköisiksi signaaleiksi. Ilman värähtelyt saavat mikrofonin komponentit liikkumaan hyvin pieniä määriä, mikä aiheuttaa pieniä muutoksia sähköisissä signaaleissa. Nämä muutokset vahvistetaan sähköiseksi ulostuloksi.
+Mikrofonit ovat analogisia antureita, jotka muuntavat ääniaallot sähköisiksi signaaleiksi. Ilman värähtely saa mikrofonin osat liikkumaan hieman, mikä aiheuttaa pieniä muutoksia sähköisissä signaaleissa. Näitä muutoksia vahvistetaan sähköisen lähtösignaalin tuottamiseksi.
 
 ### Mikrofonityypit
 
 Mikrofoneja on monenlaisia:
 
-* Dynaamiset - Dynaamisissa mikrofoneissa on magneetti, joka on kiinnitetty liikkuvaan kalvoon. Kalvo liikkuu käämissä, mikä luo sähkövirran. Tämä on päinvastainen prosessi kuin useimmissa kaiuttimissa, joissa sähkövirta liikuttaa magneettia käämissä ja saa kalvon tuottamaan ääntä. Tämä tarkoittaa, että kaiuttimia voidaan käyttää dynaamisina mikrofoneina ja dynaamisia mikrofoneja kaiuttimina. Esimerkiksi sisäpuhelimissa, joissa käyttäjä joko kuuntelee tai puhuu, mutta ei molempia yhtä aikaa, yksi laite voi toimia sekä kaiuttimena että mikrofonina.
+* Dynaaminen – Dynaamisissa mikrofoneissa liikkuvaan kalvoon on kiinnitetty magneetti, joka liikkuu lankakelan sisällä ja synnyttää sähkövirran. Tämä on päinvastainen toimintaperiaate kuin useimmissa kaiuttimissa: niissä sähkövirta liikuttaa magneettia lankakelan sisällä, jolloin kalvo liikkuu ja tuottaa ääntä. Siksi kaiuttimia voidaan käyttää dynaamisina mikrofoneina ja dynaamisia mikrofoneja kaiuttimina. Esimerkiksi sisäpuhelimissa, joissa käyttäjä joko kuuntelee tai puhuu mutta ei tee molempia samanaikaisesti, sama laite voi toimia sekä kaiuttimena että mikrofonina.
 
-    Dynaamiset mikrofonit eivät tarvitse virtaa toimiakseen, sillä sähköinen signaali syntyy täysin mikrofonin toiminnasta.
+    Dynaamiset mikrofonit eivät tarvitse toimiakseen virtaa, sillä sähköinen signaali syntyy kokonaan mikrofonissa.
 
-    ![Patti Smith laulamassa Shure SM58 (dynaaminen kardioidimikrofoni) -mikrofoniin](../../../../../translated_images/fi/dynamic-mic.8babac890a2d80df.webp)
+    ![Patti Smith laulaa Shure SM58 -mikrofoniin (dynaaminen kardioidityyppinen) mikrofoni](../../../../../translated_images/fi/dynamic-mic.8babac890a2d80df.webp)
 
-* Nauhamikrofonit - Nauhamikrofonit ovat samankaltaisia kuin dynaamiset mikrofonit, mutta niissä on metallinauha kalvon sijasta. Tämä nauha liikkuu magneettikentässä ja tuottaa sähkövirran. Kuten dynaamiset mikrofonit, nauhamikrofonit eivät tarvitse virtaa toimiakseen.
+* Nauhamikrofoni – Nauhamikrofonit muistuttavat dynaamisia mikrofoneja, mutta niissä kalvon sijaan on metallinauha. Nauha liikkuu magneettikentässä ja synnyttää sähkövirran. Dynaamisten mikrofonien tavoin nauhamikrofonit eivät tarvitse toimiakseen virtaa.
 
-    ![Edmund Lowe, amerikkalainen näyttelijä, seisoo radiomikrofonin (merkitty (NBC) Blue Network) edessä, käsikirjoitus kädessään, 1942](../../../../../translated_images/fi/ribbon-mic.eacc8e092c7441ca.webp)
+    ![Yhdysvaltalainen näyttelijä Edmund Lowe seisoo radiomikrofonin ääressä (merkitty (NBC) Blue Network), käsikirjoitus kädessään, 1942](../../../../../translated_images/fi/ribbon-mic.eacc8e092c7441ca.webp)
 
-* Kondensaattorimikrofonit - Kondensaattorimikrofoneissa on ohut metallikalvo ja kiinteä metallinen takalevy. Molempiin johdetaan sähköä, ja kun kalvo värähtelee, staattinen varaus levyjen välillä muuttuu ja tuottaa signaalin. Kondensaattorimikrofonit tarvitsevat virtaa toimiakseen – tätä kutsutaan *phantom-virraksi*.
+* Kondensaattorimikrofoni – Kondensaattorimikrofoneissa on ohut metallikalvo ja kiinteä metallinen taustalevy. Molempiin johdetaan sähköä, ja kalvon värähdellessä levyjen välinen sähkövaraus muuttuu, mikä synnyttää signaalin. Kondensaattorimikrofonit tarvitsevat toimiakseen virtaa – tätä kutsutaan nimellä *haamuvirta*.
 
-    ![C451B pienikalvoinen kondensaattorimikrofoni AKG Acousticsilta](../../../../../translated_images/fi/condenser-mic.6f6ed5b76ca19e0e.webp)
+    ![AKG Acousticsin C451B-pienikalvoinen kondensaattorimikrofoni](../../../../../translated_images/fi/condenser-mic.6f6ed5b76ca19e0e.webp)
 
-* MEMS - Mikroelektromekaaniset järjestelmät (MEMS) ovat sirulle rakennettuja mikrofoneja. Niissä on paineherkkä kalvo, joka on kaiverrettu piisiruun, ja ne toimivat samankaltaisesti kuin kondensaattorimikrofonit. Nämä mikrofonit voivat olla erittäin pieniä ja integroitavissa piireihin.
+* MEMS – Mikrosähkömekaaniset mikrofonit eli MEMS-mikrofonit ovat sirulle rakennettuja mikrofoneja. Niissä on paineherkkä kalvo, joka on syövytetty piisirulle ja toimii kondensaattorimikrofonin tavoin. Nämä mikrofonit voivat olla hyvin pieniä, ja ne voidaan integroida piireihin.
 
     ![MEMS-mikrofoni piirilevyllä](../../../../../translated_images/fi/mems-microphone.80574019e1f5e4d9.webp)
 
-    Yllä olevassa kuvassa siru, jossa lukee **LEFT**, on MEMS-mikrofoni, jossa on alle millimetrin levyinen kalvo.
+    Yllä olevassa kuvassa siru, jossa lukee **LEFT** on MEMS-mikrofoni, jonka pieni kalvo on alle millimetrin levyinen.
 
-✅ Tee tutkimusta: Mitä mikrofoneja sinulla on ympärilläsi – joko tietokoneessasi, puhelimessasi, kuulokkeissasi tai muissa laitteissa? Minkä tyyppisiä mikrofoneja ne ovat?
+✅ Ota selvää: Millaisia mikrofoneja ympärilläsi on – tietokoneessasi, puhelimessasi, kuulokemikrofonissasi tai muissa laitteissasi? Minkä tyyppisiä ne ovat?
 
 ### Digitaalinen ääni
 
-Ääni on analoginen signaali, joka sisältää erittäin hienojakoista tietoa. Tämän signaalin muuntamiseksi digitaaliseksi ääni on näytettävä tuhansia kertoja sekunnissa.
+Ääni on analoginen signaali, joka sisältää hyvin tarkkaa tietoa. Signaalin muuntaminen digitaaliseksi edellyttää äänen näytteistämistä tuhansia kertoja sekunnissa.
 
-> 🎓 Näytteenotto tarkoittaa äänen signaalin muuntamista digitaaliseksi arvoksi, joka edustaa signaalia tietyllä ajanhetkellä.
+> 🎓 Näytteistämisessä äänisignaali muunnetaan digitaaliseksi arvoksi, joka kuvaa signaalia kyseisellä hetkellä.
 
-![Viivakaavio, joka näyttää signaalin ja kiintein välein otetut pisteet](../../../../../translated_images/fi/sampling.6f4fadb3f2d9dfe7.webp)
+![Viivakaavio, jossa näkyy signaali ja erillisiä pisteitä tasaisin välein](../../../../../translated_images/fi/sampling.6f4fadb3f2d9dfe7.webp)
 
-Digitaalinen ääni näytteistetään käyttämällä pulssikoodimodulaatiota (Pulse Code Modulation, PCM). PCM:ssä signaalin jännite luetaan ja valitaan lähin diskreetti arvo tälle jännitteelle määritellyn koon perusteella.
+Digitaalinen ääni näytteistetään pulssikoodimodulaatiolla eli PCM:llä. PCM:ssä luetaan signaalin jännite ja valitaan sitä lähinnä oleva erillinen arvo määritellyn koon perusteella.
 
-> 💁 Voit ajatella PCM:ää sensoriversiona pulssinleveysmodulaatiosta (PWM). (PWM käsiteltiin [aloitusprojektin oppitunnissa 3](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM muuntaa analogisen signaalin digitaaliseksi, kun taas PWM muuntaa digitaalisen signaalin analogiseksi.
+> 💁 PCM:ää voi ajatella pulssinleveysmodulaation eli PWM:n anturiversiona (PWM:ää käsiteltiin aiemmin [Aloitusprojektin oppitunnilla 3](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM muuntaa analogisen signaalin digitaaliseksi, kun taas PWM muuntaa digitaalisen signaalin analogiseksi.
 
-Esimerkiksi useimmat suoratoistomusiikkipalvelut tarjoavat 16-bittistä tai 24-bittistä ääntä. Tämä tarkoittaa, että ne muuntavat jännitteen arvoksi, joka mahtuu 16-bittiseen tai 24-bittiseen kokonaislukuun. 16-bittinen ääni mahtuu arvoon, joka vaihtelee välillä -32 768 ja 32 767, kun taas 24-bittinen ääni vaihtelee välillä −8 388 608 ja 8 388 607. Mitä enemmän bittejä, sitä lähempänä näyte on sitä, mitä korvamme todella kuulevat.
+Useimmat musiikin suoratoistopalvelut tarjoavat esimerkiksi 16- tai 24-bittistä ääntä. Tämä tarkoittaa, että ne muuntavat jännitteen arvoksi, joka mahtuu 16- tai 24-bittiseen kokonaislukuun. 16-bittisen äänen arvot ovat välillä -32 768–32 767 ja 24-bittisen välillä −8 388 608–8 388 607. Mitä enemmän bittejä, sitä tarkemmin näyte vastaa sitä, mitä todella kuulemme.
 
-> 💁 Olet ehkä kuullut 8-bittisestä äänestä, jota kutsutaan usein LoFi-ääneksi. Tämä on ääntä, joka on näytteistetty vain 8-bittisenä, eli välillä -128 ja 127. Ensimmäiset tietokoneäänet rajoittuivat 8-bittisiksi laitteistorajoitusten vuoksi, joten tämä on yleistä retropeleissä.
+> 💁 Olet ehkä kuullut 8-bittisestä äänestä, jota kutsutaan usein LoFiksi. Se on ääntä, joka on näytteistetty vain 8 bitillä eli arvoilla −128–127. Ensimmäisten tietokoneiden ääni rajoittui laitteistorajoitusten vuoksi 8 bittiin, joten sitä kuulee usein retropelien yhteydessä.
 
-Näytteet otetaan tuhansia kertoja sekunnissa, käyttäen hyvin määriteltyjä näytteenottotaajuuksia, jotka mitataan kilohertseinä (tuhansia näytteitä sekunnissa). Suoratoistomusiikkipalvelut käyttävät useimmiten 48 kHz:n näytteenottotaajuutta, mutta jotkut 'häviöttömät' äänet käyttävät jopa 96 kHz tai 192 kHz. Mitä korkeampi näytteenottotaajuus, sitä lähempänä alkuperäistä ääntä ollaan – tiettyyn pisteeseen asti. On kiistanalaista, voivatko ihmiset erottaa äänenlaadun eroja yli 48 kHz:n taajuuksilla.
+Näytteitä otetaan tuhansia kertoja sekunnissa tarkasti määritellyillä näytteenottotaajuuksilla, jotka ilmoitetaan kilohertseinä (tuhansia mittauksia sekunnissa). Musiikin suoratoistopalvelut käyttävät useimmissa äänissä 48 KHz:n taajuutta, mutta joissakin häviöttömissä äänissä käytetään jopa 96 KHz:n tai 192 KHz:n taajuutta. Mitä suurempi näytteenottotaajuus, sitä tarkemmin ääni vastaa alkuperäistä – tiettyyn rajaan asti. Siitä kiistellään, pystyvätkö ihmiset havaitsemaan eron yli 48 KHz:n taajuuksilla.
 
-✅ Tee tutkimusta: Jos käytät suoratoistomusiikkipalvelua, mikä on sen käyttämä näytteenottotaajuus ja bittisyvyys? Jos käytät CD-levyjä, mikä on CD-äänen näytteenottotaajuus ja bittisyvyys?
+✅ Ota selvää: Jos käytät musiikin suoratoistopalvelua, mitä näytteenottotaajuutta ja näytekokoa se käyttää? Jos käytät CD-levyjä, mikä on CD-äänen näytteenottotaajuus ja näytekoko?
 
-Äänidataa on saatavilla useissa eri formaateissa. Olet luultavasti kuullut mp3-tiedostoista – äänidatasta, joka on pakattu pienemmäksi ilman laadun heikkenemistä. Pakkamatonta ääntä tallennetaan usein WAV-tiedostoina – nämä tiedostot sisältävät 44 tavua otsikkotietoa ja sen jälkeen raakaa äänidataa. Otsikko sisältää tietoja, kuten näytteenottotaajuuden (esimerkiksi 16000 16 kHz:lle), bittisyvyyden (esimerkiksi 16 16-bittiselle) ja kanavien määrän. Otsikon jälkeen WAV-tiedosto sisältää raakaa äänidataa.
+Äänidatalle on useita eri tiedostomuotoja. Olet luultavasti kuullut mp3-tiedostoista – äänidatasta, joka pakataan pienemmäksi laadun kärsimättä. Pakkaamaton ääni tallennetaan usein WAV-tiedostona – se sisältää 44 tavun otsaketiedot, joita seuraa raakamuotoinen äänidata. Otsake sisältää tietoja, kuten näytteenottotaajuuden (esimerkiksi 16000 taajuudella 16 KHz) ja näyteko'on (16 16-bittiselle), sekä kanavien määrän. Otsakkeen jälkeen WAV-tiedosto sisältää raakamuotoisen äänidatan.
 
-> 🎓 Kanavat viittaavat siihen, kuinka monta erillistä äänivirtaa muodostaa äänen. Esimerkiksi stereossa, jossa on vasen ja oikea kanava, kanavia olisi 2. Kotiteatterijärjestelmän 7.1-tilaäänessä kanavia olisi 8.
+> 🎓 Kanavilla tarkoitetaan sitä, kuinka monta erillistä äänivirtaa ääneen sisältyy. Esimerkiksi stereossa, jossa on vasen ja oikea kanava, on 2 kanavaa. Kotiteatterin 7.1-surround-äänessä kanavia on 8.
 
 ### Äänidatan koko
 
-Äänidata on suhteellisen suurta. Esimerkiksi tallennettaessa pakkaamatonta 16-bittistä ääntä 16 kHz:n taajuudella (riittävä puheentunnistusmallille), dataa kertyy 32 kt sekunnissa:
+Äänidata vie melko paljon tilaa. Esimerkiksi pakkaamattoman 16-bittisen äänen tallentaminen 16 KHz:n taajuudella (puheentunnistusmallille riittävän hyvällä taajuudella)vie 32 KB sekunnissa:
 
-* 16-bittinen tarkoittaa 2 tavua näytettä kohden (1 tavu on 8 bittiä).
-* 16 kHz tarkoittaa 16 000 näytettä sekunnissa.
-* 16 000 x 2 tavua = 32 000 tavua sekunnissa.
+* 16 bittiä tarkoittaa 2 tavua näytettä kohden (1 tavu on 8 bittiä).
+* 16 KHz tarkoittaa 16 000 näytettä sekunnissa.
+* 16 000 × 2 tavua = 32 000 tavua sekunnissa.
 
-Tämä saattaa kuulostaa pieneltä määrältä dataa, mutta jos käytät mikro-ohjainta, jossa on rajallinen määrä muistia, tämä voi olla paljon. Esimerkiksi Wio Terminal -laitteessa on 192 kt muistia, ja sen on tallennettava ohjelmakoodi ja muuttujat. Vaikka ohjelmakoodi olisi pieni, et voisi tallentaa yli 5 sekuntia ääntä.
+Tämä vaikuttaa vähäiseltä datamäärältä, mutta rajallisen muistin mikro-ohjaimessa se voi olla paljon. Esimerkiksi Wio Terminalissa on 192 KB muistia, johon on mahduttava myös ohjelmakoodi ja muuttujat. Vaikka ohjelmakoodisi olisi hyvin pieni, et voisi tallentaa ääntä yli 5 sekunnin ajalta.
 
-Mikro-ohjaimet voivat käyttää lisätallennustilaa, kuten SD-kortteja tai flash-muistia. Kun rakennat IoT-laitetta, joka tallentaa ääntä, sinun on varmistettava, että sinulla on lisätallennustilaa ja että koodisi kirjoittaa mikrofonista tallennetun äänen suoraan tallennustilaan. Kun lähetät ääntä pilveen, sinun tulee suoratoistaa tallennustilasta verkkopyyntöön. Näin voit välttää muistin loppumisen yrittämällä pitää koko äänidatablokin muistissa kerralla.
+Mikro-ohjaimet voivat käyttää lisätallennustilaa, kuten SD-kortteja tai flash-muistia. Kun rakennat ääntä tallentavaa IoT-laitetta, sinun on varmistettava, että lisätallennustilaa on käytettävissä ja että koodisi kirjoittaa mikrofonista tallennetun äänen suoraan sinne. Kun lähetät ääntä pilveen, suoratoista se tallennustilasta verkkopyyntöön. Näin muisti ei lopu kesken, kun yrität pitää koko äänidatalohkon muistissa samanaikaisesti.
 
-## Äänen tallentaminen IoT-laitteesta
+## Äänen tallentaminen IoT-laitteella
 
-IoT-laitteesi voidaan liittää mikrofoniin äänen tallentamista varten, jotta se voidaan muuntaa tekstiksi. Se voidaan myös liittää kaiuttimiin äänen toistamista varten. Myöhemmissä oppitunneissa tätä käytetään äänen palautteen antamiseen, mutta kaiuttimien asettaminen on hyödyllistä jo nyt mikrofonin testaamiseksi.
+IoT-laitteeseen voi liittää mikrofonin, jolla ääni tallennetaan tekstiksi muuntamista varten. Siihen voi liittää myös kaiuttimet äänen toistamista varten. Myöhemmillä oppitunneilla niitä käytetään äänipalautteen antamiseen, mutta kaiuttimet kannattaa ottaa käyttöön jo nyt mikrofonin testaamista varten.
 
-### Tehtävä – mikrofonin ja kaiuttimien konfigurointi
+### Tehtävä – mikrofonin ja kaiuttimien määrittäminen
 
-Seuraa sopivaa ohjetta mikrofonin ja kaiuttimien konfiguroimiseksi IoT-laitteellesi:
+Määritä IoT-laitteesi mikrofoni ja kaiuttimet sopivan oppaan ohjeiden mukaisesti:
 
 * [Arduino – Wio Terminal](wio-terminal-microphone.md)
-* [Yksikorttitietokone – Raspberry Pi](pi-microphone.md)
-* [Yksikorttitietokone – Virtuaalilaite](virtual-device-microphone.md)
+* [Yksilevytietokone – Raspberry Pi](pi-microphone.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-microphone.md)
 
 ### Tehtävä – äänen tallentaminen
 
-Seuraa sopivaa ohjetta äänen tallentamiseksi IoT-laitteellasi:
+Tallenna ääntä IoT-laitteellasi sopivan oppaan ohjeiden mukaisesti:
 
 * [Arduino – Wio Terminal](wio-terminal-audio.md)
-* [Yksikorttitietokone – Raspberry Pi](pi-audio.md)
-* [Yksikorttitietokone – Virtuaalilaite](virtual-device-audio.md)
+* [Yksilevytietokone – Raspberry Pi](pi-audio.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-audio.md)
 
 ## Puhe tekstiksi
 
-Puhe tekstiksi, eli puheentunnistus, tarkoittaa tekoälyn käyttöä äänessä olevien sanojen muuntamiseksi tekstiksi.
+Puheen muuntamisessa tekstiksi eli puheentunnistuksessa käytetään tekoälyä äänisignaalissa kuuluvien sanojen muuntamiseen tekstiksi.
 
 ### Puheentunnistusmallit
 
-Puheen muuntamiseksi tekstiksi äänisignaalin näytteet ryhmitellään ja syötetään koneoppimismalliin, joka perustuu toistuvaan neuroverkkoon (Recurrent Neural Network, RNN). Tämä on koneoppimismalli, joka voi käyttää aiempia tietoja päätöksenteossa uusien tietojen suhteen. Esimerkiksi RNN voisi tunnistaa yhden ääninäytteen 'Hel'-äänteeksi ja seuraavan 'lo'-äänteeksi, yhdistää nämä ja päätellä, että 'Hello' on kelvollinen sana.
+Puheen muuntamiseksi tekstiksi äänisignaalin näytteet ryhmitellään ja syötetään toistuvaan neuroverkkoon perustuvaan koneoppimismalliin (RNN). Tällainen koneoppimismalli voi hyödyntää aiempaa dataa tehdessään päätelmiä saapuvasta datasta. RNN voi esimerkiksi tunnistaa yhden ääninäytelohkon sisältävän äänteen ”Hel” ja seuraavan lohkon äänteen ”lo”. Se voi yhdistää ne aiempaan äänteeseen, todeta ”Hello”-sanan kelvolliseksi ja valita sen tulokseksi.
 
-Koneoppimismallit käsittelevät aina saman kokoista dataa. Kuvantunnistusmalli, jonka rakensit aiemmassa oppitunnissa, muuttaa kuvat kiinteään kokoon ennen niiden käsittelyä. Sama pätee puhemalleihin – niiden on käsiteltävä kiinteän kokoisia äänipaloja. Puhemallien on pystyttävä yhdistämään useiden ennusteiden tulokset saadakseen vastauksen, jotta ne voivat erottaa esimerkiksi sanat 'Hi' ja 'Highway' tai 'flock' ja 'floccinaucinihilipilification'.
+Koneoppimismallit hyväksyvät joka kerta vain samankokoista dataa. Aiemmalla oppitunnilla rakentamasi kuvantunnistin muuttaa kuvat vakiokokoisiksi ja käsittelee ne. Sama pätee puhemalleihin: niiden on käsiteltävä kiinteän kokoisia äänipaloja. Puhemallien on voitava yhdistää useiden ennusteiden tulokset, jotta ne pystyvät erottamaan esimerkiksi sanat ”Hi” ja ”Highway” tai ”flock” ja ”floccinaucinihilipilification”.
 
-Puhemallit ovat myös riittävän kehittyneitä ymmärtämään kontekstia ja voivat korjata havaitsemiaan sanoja, kun lisää ääntä käsitellään. Esimerkiksi lauseessa "I went to the shops to get two bananas and an apple too" käytät kolmea sanaa, jotka kuulostavat samalta mutta kirjoitetaan eri tavoin – to, two ja too. Puhemallit pystyvät ymmärtämään kontekstin ja valitsemaan sanalle oikean kirjoitusasun.
-💁 Jotkut puhepalvelut mahdollistavat mukauttamisen, jotta ne toimisivat paremmin meluisissa ympäristöissä, kuten tehtaissa, tai alakohtaisilla sanoilla, kuten kemiallisilla nimillä. Nämä mukautukset koulutetaan tarjoamalla esimerkkiaudiota ja transkriptio, ja ne toimivat siirto-oppimisen avulla, samalla tavalla kuin miten koulutit kuvantunnistimen käyttämällä vain muutamia kuvia aiemmassa oppitunnissa.
-### Yksityisyys
+Puhemallit ovat myös tarpeeksi kehittyneitä ymmärtämään asiayhteyttä ja korjaamaan tunnistamiaan sanoja, kun lisää ääniä käsitellään. Jos esimerkiksi sanot ”I went to the shops to get two bananas and an apple too”, käytät kolmea samalta kuulostavaa mutta eri tavoin kirjoitettavaa sanaa: ”to”, ”two” ja ”too”. Puhemallit pystyvät ymmärtämään asiayhteyden ja valitsemaan sanalle oikean kirjoitusasun.
 
-Kun käytät puheentunnistusta kuluttajan IoT-laitteessa, yksityisyys on äärimmäisen tärkeää. Nämä laitteet kuuntelevat ääntä jatkuvasti, joten kuluttajana et halua, että kaikki sanomasi lähetetään pilveen ja muutetaan tekstiksi. Tämä ei ainoastaan kuluta paljon internet-kaistaa, vaan sillä on myös merkittäviä yksityisyyteen liittyviä vaikutuksia, erityisesti kun jotkut älylaitteiden valmistajat valitsevat satunnaisesti ääntä [ihmisten validoitavaksi tekstin kanssa mallinsa parantamiseksi](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
+> 💁 Joitakin puhepalveluja voi mukauttaa toimimaan paremmin meluisissa ympäristöissä, kuten tehtaissa, tai tunnistamaan alakohtaisia sanoja, kuten kemikaalien nimiä. Mukautukset koulutetaan esimerkkiaudioilla ja niiden transkriptioilla, ja niissä käytetään siirto-oppimista aivan kuten aiemmalla oppitunnilla koulutit kuvantunnistimen vain muutamilla kuvilla.
 
-Haluat, että älylaitteesi lähettää ääntä pilveen käsiteltäväksi vain silloin, kun käytät sitä, ei silloin, kun se kuulee ääntä kotonasi, ääntä, joka voi sisältää yksityisiä kokouksia tai intiimejä vuorovaikutuksia. Useimmat älylaitteet toimivat *herätyssanan* avulla, avainlauseen, kuten "Alexa", "Hey Siri" tai "OK Google", joka saa laitteen 'heräämään' ja kuuntelemaan, mitä sanot, kunnes se havaitsee puheessasi tauon, mikä osoittaa, että olet lopettanut puhumisen laitteelle.
+### Tietosuoja
 
-> 🎓 Herätyssanan tunnistusta kutsutaan myös *avainsanan tunnistukseksi* tai *avainsanan havaitsemiseksi*.
+Kun puhe tekstiksi -toimintoa käytetään kuluttajille tarkoitetussa IoT-laitteessa, tietosuoja on erittäin tärkeää. Nämä laitteet kuuntelevat ääntä jatkuvasti, joten et kuluttajana halua kaiken sanomasi päätyvän pilveen muunnettavaksi tekstiksi. Tämä kuluttaa paljon internetkaistanleveyttä ja aiheuttaa myös merkittäviä tietosuojariskejä, etenkin kun jotkin älylaitteiden valmistajat valitsevat satunnaisesti ääninäytteitä, jotta [ihmiset voivat verrata niitä luotuun tekstiin ja auttaa parantamaan mallia](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
 
-Nämä herätyssanat tunnistetaan laitteessa, ei pilvessä. Älylaitteissa on pieniä tekoälymalleja, jotka toimivat laitteessa ja kuuntelevat herätyssanaa, ja kun se havaitaan, ne alkavat lähettää ääntä pilveen tunnistettavaksi. Nämä mallit ovat hyvin erikoistuneita ja kuuntelevat vain herätyssanaa.
+Haluat, että älylaitteesi lähettää ääntä pilveen käsiteltäväksi vain silloin, kun käytät sitä, ei silloin, kun se kuulee kotonasi ääniä, joihin voi sisältyä yksityisiä kokouksia tai intiimejä hetkiä. Useimmat älylaitteet toimivat niin, että niissä on *herätyssana*, avainsana tai -lause, kuten ”Alexa”, ”Hei Siri” tai ”OK Google”, joka saa laitteen aktivoitumaan ja kuuntelemaan puhettasi siihen asti, kunnes se havaitsee puheessasi tauon ja päättelee sinun lopettaneen puhumisen laitteelle.
 
-> 💁 Jotkut teknologiayritykset lisäävät laitteisiinsa enemmän yksityisyyttä ja tekevät osan puheentunnistuksesta laitteessa. Apple on ilmoittanut, että osana vuoden 2021 iOS- ja macOS-päivityksiään ne tukevat puheentunnistusta laitteessa ja pystyvät käsittelemään monia pyyntöjä ilman pilven käyttöä. Tämä on mahdollista, koska heidän laitteissaan on tehokkaita prosessoreita, jotka voivat ajaa koneoppimismalleja.
+> Herätesanan tunnistuksesta käytetään myös nimitystä *avainsanojen tunnistus* tai *avainsanojen tunnistaminen*.
 
-✅ Mitkä mielestäsi ovat yksityisyyteen ja etiikkaan liittyvät vaikutukset, kun ääntä tallennetaan pilveen? Pitäisikö tämä ääni tallentaa, ja jos kyllä, miten? Onko mielestäsi tallenteiden käyttö lainvalvonnassa hyvä kompromissi yksityisyyden menetykselle?
+Nämä herätesanat tunnistetaan laitteessa, ei pilvessä. Näissä älylaitteissa on pieniä tekoälymalleja, jotka toimivat laitteessa ja kuuntelevat herätesanaa. Kun sana tunnistetaan, ääntä aletaan suoratoistaa pilveen tunnistamista varten. Nämä mallit ovat hyvin erikoistuneita, ja ne kuuntelevat vain herätesanaa.
 
-Herätyssanan tunnistus käyttää yleensä tekniikkaa nimeltä TinyML, joka muuntaa koneoppimismalleja toimimaan mikro-ohjaimilla. Nämä mallit ovat kooltaan pieniä ja kuluttavat hyvin vähän energiaa.
+> 💁 Jotkin teknologiayritykset parantavat laitteidensa yksityisyyden suojaa käsittelemällä osan puheesta tekstiksi muuntamisesta laitteessa. Apple on ilmoittanut, että vuoden 2021 iOS- ja macOS-päivitysten myötä puhe voidaan muuntaa tekstiksi laitteessa ja monet pyynnöt voidaan käsitellä ilman pilvipalvelua. Tämä on mahdollista laitteiden tehokkaiden suorittimien ansiosta: ne pystyvät suorittamaan koneoppimismalleja.
 
-Välttääkseen herätyssanamallin kouluttamisen ja käytön monimutkaisuuden, tässä oppitunnissa rakennettava älykäs ajastin käyttää painiketta puheentunnistuksen aktivoimiseen.
+✅ Mitä yksityisyyteen ja etiikkaan liittyviä vaikutuksia mielestäsi on sillä, että pilveen lähetettyä ääntä tallennetaan? Pitäisikö ääntä tallentaa, ja jos pitäisi, miten? Onko tallenteiden käyttäminen lainvalvontaan mielestäsi hyvä kompromissi yksityisyyden menettämisestä?
 
-> 💁 Jos haluat kokeilla herätyssanamallin luomista, joka toimii Wio Terminalilla tai Raspberry Pi:llä, tutustu tähän [Edge Impulsen vastaaminen ääneesi -oppaaseen](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Jos haluat käyttää tietokonettasi tähän, voit kokeilla [Microsoft-dokumenttien Custom Keyword -pikaopasta](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+Herätesanan tunnistuksessa käytetään yleensä TinyML-nimistä tekniikkaa, jossa koneoppimismalleja muunnetaan niin, että niitä voidaan suorittaa mikrokontrollereilla. Nämä mallit ovat pienikokoisia ja kuluttavat hyvin vähän virtaa.
 
-## Muunna puhe tekstiksi
+Jotta vältyttäisiin herätesanamallin kouluttamisen ja käytön monimutkaisuudelta, tässä oppitunnissa rakennettavassa älyajastimessa puheentunnistus käynnistetään painikkeella.
+
+> 💁 Jos haluat kokeilla Wio Terminal- tai Raspberry Pi -laitteessa suoritettavan herätesanan tunnistusmallin luomista, tutustu tähän [Edge Impulsen ääneen reagoimisen opetusohjelmaan](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Jos haluat tehdä tämän tietokoneellasi, voit kokeilla [Microsoftin dokumentaation Custom Keyword -pika-aloitusohjetta](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+
+## Puheen muuntaminen tekstiksi
 
 ![Puhepalveluiden logo](../../../../../translated_images/fi/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Aivan kuten kuvien luokittelussa aiemmassa projektissa, on olemassa valmiita tekoälypalveluita, jotka voivat ottaa puheen äänitiedostona ja muuntaa sen tekstiksi. Yksi tällainen palvelu on Puhepalvelu, joka on osa Cognitive Services -palveluita, valmiita tekoälypalveluita, joita voit käyttää sovelluksissasi.
+Aiemmassa projektissa käsitellyn kuvien luokittelun tapaan saatavilla on valmiita tekoälypalveluita, jotka voivat käsitellä äänitiedostona olevaa puhetta ja muuntaa sen tekstiksi. Yksi tällainen palvelu on Speech Service, joka kuuluu Cognitive Services -palveluihin. Nämä valmiit tekoälypalvelut voit ottaa käyttöön sovelluksissasi.
 
-### Tehtävä - konfiguroi puhetekoälyresurssi
+### Tehtävä – puheen tekoälyresurssin määrittäminen
 
-1. Luo tämän projektin resurssiryhmä nimeltä `smart-timer`.
+1. Luo tätä projektia varten resurssiryhmä nimeltä `smart-timer`
 
-1. Käytä seuraavaa komentoa luodaksesi ilmaisen puhepalveluresurssin:
+1. Luo maksuton puheresurssi seuraavalla komennolla:
 
     ```sh
     az cognitiveservices account create --name smart-timer \
@@ -178,9 +180,9 @@ Aivan kuten kuvien luokittelussa aiemmassa projektissa, on olemassa valmiita tek
                                         --location <location>
     ```
 
-    Korvaa `<location>` sijainnilla, jota käytit luodessasi resurssiryhmän.
+    Korvaa `<location>` sijainnilla, jota käytit resurssiryhmää luodessasi.
 
-1. Tarvitset API-avaimen päästäksesi puhepalveluresurssiin koodistasi. Suorita seuraava komento saadaksesi avaimen:
+1. Tarvitset API-avaimen, jotta voit käyttää puheresurssia koodistasi. Hae avain suorittamalla seuraava komento:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer \
@@ -188,33 +190,33 @@ Aivan kuten kuvien luokittelussa aiemmassa projektissa, on olemassa valmiita tek
                                            --output table
     ```
 
-    Kopioi yksi avaimista.
+    Kopioi toinen avaimista.
 
-### Tehtävä - muunna puhe tekstiksi
+### Tehtävä – puheen muuntaminen tekstiksi
 
-Käy läpi asiaankuuluva opas muuntaaksesi puheen tekstiksi IoT-laitteellasi:
+Seuraa sopivaa opasta, jotta voit muuntaa puheen tekstiksi IoT-laitteessasi:
 
-* [Arduino - Wio Terminal](wio-terminal-speech-to-text.md)
-* [Yksikorttitietokone - Raspberry Pi](pi-speech-to-text.md)
-* [Yksikorttitietokone - Virtuaalilaite](virtual-device-speech-to-text.md)
+* [Arduino – Wio Terminal](wio-terminal-speech-to-text.md)
+* [Yksilevytietokone – Raspberry Pi](pi-speech-to-text.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-speech-to-text.md)
 
 ---
 
 ## 🚀 Haaste
 
-Puheentunnistus on ollut olemassa pitkään ja kehittyy jatkuvasti. Tutki nykyisiä ominaisuuksia ja vertaa, miten ne ovat kehittyneet ajan myötä, mukaan lukien kuinka tarkkoja koneelliset transkriptiot ovat verrattuna ihmisiin.
+Puheentunnistusta on käytetty jo pitkään, ja se kehittyy jatkuvasti. Tutki sen nykyisiä ominaisuuksia ja vertaa, miten ne ovat kehittyneet ajan myötä. Selvitä myös, miten tarkkoja koneelliset litteroinnit ovat ihmisten tekemiin verrattuna.
 
-Mitä mieltä olet, mitä tulevaisuus tuo puheentunnistukselle?
+Mitä puheentunnistuksen tulevaisuus mielestäsi tuo tullessaan?
 
-## Luentojälkeinen kysely
+## Oppitunnin jälkeinen tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
+[Oppitunnin jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
 
-## Kertaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue eri mikrofonityypeistä ja niiden toiminnasta [Musician's HQ:n artikkelista dynaamisten ja kondensaattorimikrofonien eroista](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
-* Lue lisää Cognitive Services -puhepalvelusta [Microsoft Docsin puhepalvelun dokumentaatiosta](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn).
-* Lue avainsanan tunnistuksesta [Microsoft Docsin avainsanan tunnistuksen dokumentaatiosta](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+* Lue erilaisista mikrofonityypeistä ja niiden toimintaperiaatteista tässä artikkelissa: [Musicin's HQ:n artikkelissa, jossa vertaillaan dynaamisia ja kondensaattorimikrofoneja](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
+* Lue lisää Cognitive Services -palvelun puhepalvelusta: [Microsoft Docsin puhepalvelun dokumentaatio](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
+* Lue lisää avainsanojen tunnistuksesta: [Microsoft Docsin avainsanojen tunnistuksen dokumentaatio](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
 
 ## Tehtävä
 
@@ -222,5 +224,7 @@ Mitä mieltä olet, mitä tulevaisuus tuo puheentunnistukselle?
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

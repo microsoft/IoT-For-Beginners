@@ -1,18 +1,20 @@
-# Aja muita palveluita reunalla
+# Suorita muita palveluita reunalaitteessa
 
 ## Ohjeet
 
-Reunalla ei voida ajaa vain kuvien luokittelijoita, vaan mitä tahansa, mikä voidaan paketoida konttiin, voidaan ottaa käyttöön IoT Edge -laitteessa. Palvelimettomat koodit, jotka toimivat Azure Functions -toimintoina, kuten aiemmissa oppitunneissa luomasi laukaisijat, voidaan ajaa konteissa ja siten myös IoT Edgessä.
+Reunalaitteessa voi suorittaa muutakin kuin kuvien luokittelijoita: mitä tahansa säilöön paketoitavaa voidaan ottaa käyttöön IoT Edge -laitteessa. Azure Functions -funktioina suoritettava palvelimeton koodi, kuten aiemmilla oppitunneilla luomasi käynnistimet, voidaan suorittaa säilöissä ja siten IoT Edge -laitteessa.
 
-Valitse jokin aiemmista oppitunneista ja yritä ajaa Azure Functions -sovellusta IoT Edge -kontissa. Löydät oppaan, joka näyttää, miten tämä tehdään eri Functions-sovellusprojektilla, [Opas: Azure Functions -toimintojen käyttöönotto IoT Edge -moduuleina Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
+Valitse jokin aiemmista oppitunneista ja kokeile suorittaa Azure Functions -sovellusta IoT Edge -säilössä. Löydät oppaan, jossa näytetään, miten tämä tehdään käyttämällä eri Functions-sovellusprojektia, osoitteesta [Opetusohjelma: Azure Functions -sovellusten käyttöönotto IoT Edge -moduuleina Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Azure Functions -sovelluksen käyttöönotto IoT Edgessä | Onnistui ottamaan Azure Functions -sovelluksen käyttöön IoT Edgessä ja käyttämään sitä IoT-laitteen kanssa laukaisemaan triggerin IoT-datasta | Onnistui ottamaan Functions-sovelluksen käyttöön IoT Edgessä, mutta ei saanut triggeriä toimimaan | Ei onnistunut ottamaan Functions-sovellusta käyttöön IoT Edgessä |
+| Kriteerit | Erinomainen | Tyydyttävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+| Azure Functions -sovelluksen käyttöönotto IoT Edgessä | Pystyi ottamaan Azure Functions -sovelluksen käyttöön IoT Edgessä ja käyttämään sitä IoT-laitteen kanssa käynnistimen suorittamiseen IoT-datan perusteella | Pystyi ottamaan Functions-sovelluksen käyttöön IoT Edgessä, mutta ei saanut käynnistintä käynnistymään | Ei pystynyt ottamaan Functions-sovellusta käyttöön IoT Edgessä |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,28 +1,28 @@
-# Hallitse yövaloa Internetin kautta - Virtuaalinen IoT-laitteisto ja Raspberry Pi
+# Hallitse yövaloasi Internetin kautta – virtuaalinen IoT-laitteisto ja Raspberry Pi
 
-Tässä oppitunnin osassa tilaat komentoja, jotka lähetetään MQTT-välityspalvelimelta Raspberry Pi -laitteeseesi tai virtuaaliseen IoT-laitteeseesi.
+Tässä oppitunnin osassa tilaat MQTT-välittäjältä Raspberry Pi -laitteellesi tai virtuaaliselle IoT-laitteellesi lähetettäviä komentoja.
 
-## Tilaa komennot
+## Komentoihin tilaaminen
 
-Seuraava vaihe on tilata MQTT-välityspalvelimelta lähetetyt komennot ja vastata niihin.
+Seuraavaksi tilataan MQTT-välittäjältä lähetettävät komennot ja vastataan niihin.
 
 ### Tehtävä
 
-Tilaa komennot.
+Tilaa komentoja.
 
 1. Avaa yövaloprojekti VS Codessa.
 
-1. Jos käytät virtuaalista IoT-laitetta, varmista, että terminaali käyttää virtuaaliympäristöä. Jos käytät Raspberry Pi -laitetta, et käytä virtuaaliympäristöä.
+1. Jos käytät virtuaalista IoT-laitetta, varmista, että pääte käyttää virtuaaliympäristöä. Jos käytät Raspberry Pi -laitetta, et käytä virtuaaliympäristöä.
 
-1. Lisää seuraava koodi `client_telemetry_topic`-määrittelyjen jälkeen:
+1. Lisää seuraava koodi määrittelyjen jälkeen `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` on MQTT-aihe, johon laite tilaa vastaanottaakseen LED-komentoja.
+    Aihe `server_command_topic` on MQTT-aihe, jota laite tilaa vastaanottaakseen LED-komentoja.
 
-1. Lisää seuraava koodi pääsilmukan yläpuolelle, `mqtt_client.loop_start()`-rivin jälkeen:
+1. Lisää seuraava koodi juuri pääsilmukan yläpuolelle, rivin `mqtt_client.loop_start()` jälkeen:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Tilaa komennot.
     mqtt_client.on_message = handle_command
     ```
 
-    Tämä koodi määrittelee funktion `handle_command`, joka lukee viestin JSON-dokumenttina ja etsii `led_on`-ominaisuuden arvon. Jos arvo on `True`, LED sytytetään, muuten se sammutetaan.
+    Tämä koodi määrittelee funktion, `handle_command`, joka lukee viestin JSON-dokumenttina ja etsii `led_on` ominaisuuden arvon. Jos sen arvoksi asetetaan `True` LED syttyy, muussa tapauksessa se sammuu.
 
-    MQTT-asiakas tilaa aiheen, johon palvelin lähettää viestejä, ja asettaa `handle_command`-funktion kutsuttavaksi, kun viesti vastaanotetaan.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 `on_message`-käsittelijä kutsutaan kaikille tilatuille aiheille. Jos myöhemmin kirjoitat koodia, joka kuuntelee useita aiheita, voit saada aiheen, johon viesti lähetettiin, `message`-objektista, joka välitetään käsittelijäfunktiolle.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Suorita koodi samalla tavalla kuin suoritat koodin tehtävän aiemmassa osassa. Jos käytät virtuaalista IoT-laitetta, varmista, että CounterFit-sovellus on käynnissä ja että valosensori ja LED on luotu oikeille pinneille.
+1. Suorita koodi samalla tavalla kuin suoritit tehtävän edellisen osan koodin. Jos käytät virtuaalista IoT-laitetta, varmista, että CounterFit-sovellus on käynnissä ja että valoanturi ja LED on luotu oikeisiin nastoihin.
 
-1. Säädä fyysisen tai virtuaalisen laitteen havaitsemia valotasoja. Vastaanotetut viestit ja lähetetyt komennot kirjoitetaan terminaaliin. LED syttyy ja sammuu valotason mukaan.
+1. Säädä fyysisen tai virtuaalisen laitteesi havaitsemia valotasoja. Vastaanotetut viestit ja lähetetyt komennot tulostetaan päätteeseen. LED syttyy ja sammuu valotason mukaan.
 
-> 💁 Löydät tämän koodin [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device)-kansiosta tai [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi)-kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) tai kansiosta [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Olet onnistuneesti ohjelmoinut laitteesi vastaamaan MQTT-välityspalvelimen komentoihin.
+😀 Olet onnistuneesti ohjelmoinut laitteesi vastaamaan MQTT-välittäjältä tuleviin komentoihin.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

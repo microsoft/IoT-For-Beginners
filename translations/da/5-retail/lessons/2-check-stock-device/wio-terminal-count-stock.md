@@ -1,26 +1,26 @@
-# Tæl lager fra din IoT-enhed - Wio Terminal
+# Tæl lagerbeholdningen fra din IoT-enhed – Wio Terminal
 
-En kombination af forudsigelserne og deres afgrænsningsbokse kan bruges til at tælle lager på et billede.
+En kombination af forudsigelserne og deres afgrænsningsbokse kan bruges til at tælle varer på et billede.
 
-## Tæl lager
+## Tæl lagerbeholdningen
 
 ![4 dåser tomatpuré med afgrænsningsbokse omkring hver dåse](../../../../../translated_images/da/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-På billedet ovenfor har afgrænsningsboksene en lille overlapning. Hvis denne overlapning var meget større, kunne afgrænsningsboksene indikere det samme objekt. For at tælle objekterne korrekt skal du ignorere bokse med en betydelig overlapning.
+På billedet ovenfor overlapper afgrænsningsboksene en smule. Hvis overlapningen var meget større, kunne afgrænsningsboksene angive det samme objekt. For at tælle objekterne korrekt skal du ignorere bokse med betydelig overlapning.
 
-### Opgave - tæl lager og ignorer overlapning
+### Opgave – tæl varer uden at medregne overlapning
 
-1. Åbn dit `stock-counter`-projekt, hvis det ikke allerede er åbent.
+1. Åbn dit `stock-counter` projekt, hvis det ikke allerede er åbent.
 
-1. Over funktionen `processPredictions`, tilføj følgende kode:
+1. Oven over `processPredictions` skal du tilføje følgende kode:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Dette definerer den procentvise overlapning, der er tilladt, før afgrænsningsboksene betragtes som det samme objekt. 0.20 definerer en 20% overlapning.
+    Dette definerer den tilladte procentvise overlapning, før afgrænsningsboksene betragtes som det samme objekt. 0.20 angiver en overlapning på 20 %.
 
-1. Under dette, og over funktionen `processPredictions`, tilføj følgende kode for at beregne overlapningen mellem to rektangler:
+1. Under dette og over `processPredictions` funktionen skal du tilføje følgende kode for at beregne overlapningen mellem to rektangler:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ På billedet ovenfor har afgrænsningsboksene en lille overlapning. Hvis denne o
     }
     ```
 
-    Denne kode definerer en `Point`-struktur til at gemme punkter på billedet og en `Rect`-struktur til at definere et rektangel ved hjælp af en øverste venstre og nederste højre koordinat. Den definerer derefter en `area`-funktion, der beregner arealet af et rektangel ud fra en øverste venstre og nederste højre koordinat.
+    Denne kode definerer en `Point` struct til at gemme punkter på billedet samt en `Rect` struct til at definere et rektangel ved hjælp af koordinaterne for øverste venstre og nederste højre hjørne. Derefter definerer den en `area` funktion, der beregner arealet af et rektangel ud fra koordinaterne for øverste venstre og nederste højre hjørne.
 
-    Derefter definerer den en `overlappingArea`-funktion, der beregner det overlappende areal af 2 rektangler. Hvis de ikke overlapper, returnerer den 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Under funktionen `overlappingArea`, deklarer en funktion til at konvertere en afgrænsningsboks til en `Rect`:
+1. Under `overlappingArea` funktionen skal du erklære en funktion, der konverterer en afgrænsningsboks til en `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ På billedet ovenfor har afgrænsningsboksene en lille overlapning. Hvis denne o
     }
     ```
 
-    Denne funktion tager en forudsigelse fra objektgenkendelsen, udtrækker afgrænsningsboksen og bruger værdierne fra afgrænsningsboksen til at definere et rektangel. Den højre side beregnes som venstre plus bredden. Den nederste beregnes som toppen plus højden.
+    Dette tager en forudsigelse fra objektdetektoren, udtrækker afgrænsningsboksen og bruger værdierne fra afgrænsningsboksen til at definere et rektangel. Højre side beregnes som venstre side plus bredden. Bunden beregnes som toppen plus højden.
 
-1. Forudsigelserne skal sammenlignes med hinanden, og hvis 2 forudsigelser har en overlapning, der overstiger tærsklen, skal en af dem slettes. Overlapningstærsklen er en procentdel, så den skal multipliceres med størrelsen af den mindste afgrænsningsboks for at kontrollere, om overlapningen overstiger den angivne procentdel af afgrænsningsboksen, ikke den angivne procentdel af hele billedet. Start med at slette indholdet af funktionen `processPredictions`.
+1. Forudsigelserne skal sammenlignes med hinanden, og hvis 2 forudsigelser overlapper mere end tærskelværdien, skal den ene slettes. Overlapningstærsklen er en procentdel, så den skal ganges med størrelsen af den mindste afgrænsningsboks for at kontrollere, at overlapningen overstiger den angivne procentdel af afgrænsningsboksen og ikke den angivne procentdel af hele billedet. Start med at slette indholdet af `processPredictions` funktionen.
 
-1. Tilføj følgende til den tomme `processPredictions`-funktion:
+1. Tilføj følgende til den tomme `processPredictions` funktion:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ På billedet ovenfor har afgrænsningsboksene en lille overlapning. Hvis denne o
     }
     ```
 
-    Denne kode deklarerer en vektor til at gemme de forudsigelser, der ikke overlapper. Den gennemløber derefter alle forudsigelserne og opretter en `Rect` fra afgrænsningsboksen.
+    Denne kode erklærer en vektor til at gemme de forudsigelser, der ikke overlapper. Derefter gennemløber den alle forudsigelserne og opretter en `Rect` ud fra afgrænsningsboksen.
 
-    Derefter gennemløber denne kode de resterende forudsigelser, startende med den, der kommer efter den aktuelle forudsigelse. Dette forhindrer, at forudsigelser sammenlignes mere end én gang - når 1 og 2 er blevet sammenlignet, er der ikke behov for at sammenligne 2 med 1, kun med 3, 4 osv.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    For hvert par af forudsigelser beregnes det overlappende areal. Dette sammenlignes derefter med arealet af den mindste afgrænsningsboks - hvis overlapningen overstiger tærskelprocenten af den mindste afgrænsningsboks, markeres forudsigelsen som ikke bestået. Hvis forudsigelsen efter at have sammenlignet alle overlapninger består kontrollen, tilføjes den til samlingen `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Dette er en meget simpel måde at fjerne overlapninger på, hvor kun den første i et overlappende par fjernes. For produktionskode vil du sandsynligvis tilføje mere logik her, såsom at tage højde for overlapninger mellem flere objekter eller hvis én afgrænsningsboks er indeholdt i en anden.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Efter dette, tilføj følgende kode for at sende detaljer om de beståede forudsigelser til den serielle monitor:
+1. Tilføj derefter følgende kode for at sende oplysninger om de forudsigelser, der har bestået kontrollen, til den serielle monitor:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ På billedet ovenfor har afgrænsningsboksene en lille overlapning. Hvis denne o
     }
     ```
 
-    Denne kode gennemløber de beståede forudsigelser og udskriver deres detaljer til den serielle monitor.
+    Denne kode gennemløber de forudsigelser, der har bestået kontrollen, og udskriver deres oplysninger til den serielle monitor.
 
-1. Under dette, tilføj kode for at udskrive antallet af optalte objekter til den serielle monitor:
+1. Tilføj under dette kode, der udskriver antallet af optalte genstande til den serielle monitor:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ På billedet ovenfor har afgrænsningsboksene en lille overlapning. Hvis denne o
     Serial.println(" stock items.");
     ```
 
-    Dette kunne derefter sendes til en IoT-tjeneste for at advare, hvis lagerbeholdningen er lav.
+    Dette kan derefter sendes til en IoT-tjeneste for at advare, hvis lagerbeholdningen er lav.
 
-1. Upload og kør din kode. Peg kameraet mod objekter på en hylde og tryk på C-knappen. Prøv at justere værdien `overlap_threshold` for at se forudsigelser blive ignoreret.
+1. Upload og kør koden. Ret kameraet mod genstande på en hylde, og tryk på C-knappen. Prøv at justere `overlap_threshold` værdien for at se forudsigelser blive ignoreret.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ På billedet ovenfor har afgrænsningsboksene en lille overlapning. Hvis denne o
     Counted 4 stock items.
     ```
 
-> 💁 Du kan finde denne kode i mappen [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Du kan finde denne kode i [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) mappen.
 
-😀 Dit lageroptællingsprogram var en succes!
+😀 Dit program til optælling af lagerbeholdningen blev en succes!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

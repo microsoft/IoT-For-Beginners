@@ -1,8 +1,8 @@
-# Aseta ajastin ja anna puhepalautetta
+# Aseta ajastin ja anna puhuttua palautetta
 
-![Tämän oppitunnin luonnoskuva](../../../../../translated_images/fi/lesson-23.f38483e1d4df4828.webp)
+![Tämän oppitunnin yleiskatsaus sketchnote-muodossa](../../../../../translated_images/fi/lesson-23.f38483e1d4df4828.webp)
 
-> Luonnoskuva: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote-kuvan teki [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
 ## Ennakkokysely
 
@@ -10,84 +10,84 @@
 
 ## Johdanto
 
-Älykkäät avustajat eivät ole yksisuuntaisia viestintälaitteita. Puhut niille, ja ne vastaavat:
+Älyavustajat eivät ole yksisuuntaisia viestintälaitteita. Puhut niille, ja ne vastaavat:
 
-"Alexa, aseta 3 minuutin ajastin"
+”Alexa, aseta 3 minuutin ajastin”
 
-"Ok, ajastimesi on asetettu 3 minuutiksi"
+”Selvä, ajastin on asetettu 3 minuutiksi”
 
-Viimeisten kahden oppitunnin aikana opit, kuinka puhe muutetaan tekstiksi ja kuinka tekstistä voidaan tunnistaa ajastimen asettamista koskeva pyyntö. Tässä oppitunnissa opit, kuinka ajastin asetetaan IoT-laitteessa, käyttäjälle vastataan puheella vahvistaen ajastimen asettaminen ja ilmoitetaan, kun ajastin on päättynyt.
+Kahdessa edellisessä oppitunnissa opit muuttamaan puheen tekstiksi ja poimimaan tekstistä ajastimen asetuspyynnön. Tässä oppitunnissa opit asettamaan ajastimen IoT-laitteessa, vastaamaan käyttäjälle puheella ja vahvistamaan ajastimen asettamisen sekä ilmoittamaan, kun aika on kulunut.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsitellään seuraavia aiheita:
 
-* [Teksti puheeksi](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Ajastimen asettaminen](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Tekstin muuntaminen puheeksi](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Tekstistä puheeksi -muunnos](#text-to-speech)
+* [Ajastimen asettaminen](#set-the-timer)
+* [Tekstin muuntaminen puheeksi](#convert-text-to-speech)
 
-## Teksti puheeksi
+## Tekstistä puheeksi -muunnos
 
-Teksti puheeksi -prosessi tarkoittaa tekstin muuntamista ääneksi, joka sisältää tekstin puhuttuna. Perusperiaate on jakaa tekstin sanat niiden osasävelmiin (fonemeihin) ja yhdistää näiden äänien audiot joko ennalta nauhoitetuista äänistä tai tekoälymallien tuottamasta audiosta.
+Tekstistä puheeksi -muunnos tarkoittaa nimensä mukaisesti tekstin muuttamista ääneksi, jossa teksti kuuluu puhuttuina sanoina. Perusperiaatteena on jakaa tekstin sanat niitä vastaaviin äänteisiin (joita kutsutaan foneemeiksi), ja yhdistää näiden äänteiden ääni, joko valmiiksi tallennetusta äänestä tai tekoälymallien tuottamasta äänestä.
 
-![Tyypillisten teksti puheeksi -järjestelmien kolme vaihetta](../../../../../translated_images/fi/tts-overview.193843cf3f5ee09f.webp)
+![Tekstistä puheeksi -järjestelmän kolme tavallista vaihetta](../../../../../translated_images/fi/tts-overview.193843cf3f5ee09f.webp)
 
-Teksti puheeksi -järjestelmät koostuvat yleensä kolmesta vaiheesta:
+Tekstistä puheeksi -järjestelmissä on tavallisesti kolme vaihetta:
 
 * Tekstin analysointi
 * Kielellinen analyysi
-* Aaltomuodon luominen
+* Aaltomuodon tuottaminen
 
 ### Tekstin analysointi
 
-Tekstin analysointi tarkoittaa annetun tekstin muuntamista sanoiksi, jotka voidaan käyttää puheen tuottamiseen. Esimerkiksi "Hello world" ei vaadi tekstin analysointia, koska sanat voidaan suoraan muuntaa puheeksi. Jos tekstinä on "1234", se täytyy muuntaa joko sanoiksi "Tuhat kaksisataa kolmekymmentäneljä" tai "Yksi, kaksi, kolme, neljä" kontekstista riippuen. Esimerkiksi "Minulla on 1234 omenaa" muuntuu "Tuhat kaksisataa kolmekymmentäneljä", mutta "Lapsi laski 1234" muuntuu "Yksi, kaksi, kolme, neljä".
+Tekstin analysoinnissa annettu teksti muunnetaan sanoiksi, joita voidaan käyttää puheen tuottamiseen. Esimerkiksi ”Hello world” ei vaadi tekstin analysointia, sillä nämä kaksi sanaa voidaan muuntaa puheeksi sellaisinaan. Jos tekstinä on kuitenkin ”1234”, se on ehkä muunnettava joko sanoiksi ”tuhat kaksisataakolmekymmentäneljä” tai ”yksi, kaksi, kolme, neljä” asiayhteyden mukaan. Ilmauksessa ”Minulla on 1234 omenaa” se olisi ”tuhat kaksisataakolmekymmentäneljä”, mutta ilmauksessa ”Lapsi laski 1234” se olisi ”yksi, kaksi, kolme, neljä”.
 
-Sanat vaihtelevat paitsi kielen myös sen murteen mukaan. Esimerkiksi amerikkalaisessa englannissa 120 on "One hundred twenty", kun taas brittiläisessä englannissa se on "One hundred and twenty", sisältäen "and"-sanan sadan jälkeen.
+Muodostettavat sanat vaihtelevat paitsi kielen myös kyseisen kielen alueellisen muodon mukaan. Esimerkiksi amerikanenglannissa 120 on ”one hundred twenty”, kun taas brittienglannissa se on ”one hundred and twenty”, sillä sadojen jälkeen käytetään sanaa ”and”.
 
-✅ Jotkut muut esimerkit, jotka vaativat tekstin analysointia, ovat "in" tuumien lyhenteenä ja "st" pyhimyksen tai kadun lyhenteenä. Voitko keksiä muita esimerkkejä omassa kielessäsi, joissa sanat ovat epäselviä ilman kontekstia?
+✅ Muita tekstin analysointia vaativia esimerkkejä ovat ”in”, joka on lyhenne sanasta inch (tuuma), sekä ”st”, joka voi olla lyhenne sanoista saint tai street. Keksitkö omasta kielestäsi muita sanoja, jotka ovat monitulkintaisia ilman asiayhteyttä?
 
-Kun sanat on määritelty, ne lähetetään kielelliseen analyysiin.
+Kun sanat on määritetty, ne lähetetään kielelliseen analyysiin.
 
 ### Kielellinen analyysi
 
-Kielellinen analyysi jakaa sanat fonemeiksi. Fonemit perustuvat paitsi kirjaimiin myös muihin sanan kirjaimiin. Esimerkiksi englannissa 'a'-ääni sanassa 'car' ja 'care' on erilainen. Englannin kielessä on 44 erilaista fonemia 26 kirjaimelle, joista jotkut jakavat saman fonemin, kuten 'circle' ja 'serpent' alkavat samalla fonemilla.
+Kielellisessä analyysissä sanat jaetaan foneemeiksi. Foneemit eivät määräydy pelkästään käytettyjen kirjainten perusteella, vaan myös sanan muiden kirjainten mukaan. Esimerkiksi englannissa sanan ”car” a-äänne on erilainen kuin sanan ”care” a-äänne. Englannin kielessä on 26 aakkoskirjainta mutta 44 eri foneemia; osa foneemeista vastaa useita eri kirjaimia, kuten sama foneemi sanojen ”circle” ja ”serpent” alussa.
 
-✅ Tee tutkimusta: Mitkä ovat fonemit omassa kielessäsi?
+✅ Ota selvää: Mitä foneemeja kielessäsi on?
 
-Kun sanat on muunnettu fonemeiksi, nämä fonemit tarvitsevat lisätietoa intonaation tukemiseksi, sävyn tai keston säätämiseksi kontekstin mukaan. Esimerkiksi englannissa sävelkorkeuden nousua voidaan käyttää muuttamaan lause kysymykseksi, jolloin viimeisen sanan korotettu sävelkorkeus viittaa kysymykseen.
+Kun sanat on muunnettu foneemeiksi, niihin tarvitaan lisätietoja intonaatiosta eli sävyn tai keston muuttamisesta asiayhteyden mukaan. Esimerkiksi englannissa sävelkorkeuden nostaminen voi muuttaa lauseen kysymykseksi: viimeisen sanan korkeampi sävelkorkeus ilmaisee kysymystä.
 
-Esimerkiksi lause "You have an apple" on väite, joka kertoo, että sinulla on omena. Jos sävelkorkeus nousee lopussa, erityisesti sanassa "apple", siitä tulee kysymys "You have an apple?", kysyen, onko sinulla omena. Kielellinen analyysi käyttää kysymysmerkkiä lopussa päättääkseen sävelkorkeuden nostamisesta.
+Esimerkiksi lause ”You have an apple” on väite, jonka mukaan sinulla on omena. Jos sävelkorkeus nousee lopussa ja erityisesti sanassa ”apple”, siitä tulee kysymys ”You have an apple?”, jolla kysytään, onko sinulla omena. Kielellisen analyysin on käytettävä lopussa olevaa kysymysmerkkiä päättääkseen, että sävelkorkeutta nostetaan.
 
-Kun fonemit on luotu, ne lähetetään aaltomuodon luomiseen tuottamaan audio.
+Kun foneemit on muodostettu, ne voidaan lähettää aaltomuodon tuottamiseen äänen tuottamista varten.
 
-### Aaltomuodon luominen
+### Aaltomuodon tuottaminen
 
-Ensimmäiset elektroniset teksti puheeksi -järjestelmät käyttivät yksittäisiä äänitallenteita jokaiselle fonemille, mikä johti hyvin monotonisiin, robottimaisiin ääniin. Kielellinen analyysi tuotti fonemeja, jotka ladattiin äänitietokannasta ja yhdistettiin audioksi.
+Ensimmäiset elektroniset tekstistä puheeksi -järjestelmät käyttivät jokaiselle foneemille yksittäistä äänitallennetta, mikä johti hyvin yksitoikkoisiin ja robottimaisiin ääniin. Kielellinen analyysi tuotti foneemit, jotka haettiin äänitietokannasta ja yhdistettiin ääneksi.
 
-✅ Tee tutkimusta: Etsi äänitallenteita varhaisista puhesynteesijärjestelmistä. Vertaa niitä nykyaikaisiin puhesynteeseihin, kuten älykkäiden avustajien käyttämiin.
+✅ Ota selvää: Etsi varhaisten puhesynteesijärjestelmien äänitallenteita. Vertaa niitä nykyaikaiseen puhesynteesiin, kuten älyavustajissa käytettyyn.
 
-Nykyaikaisempi aaltomuodon luominen käyttää koneoppimismalleja, jotka on rakennettu syväoppimisen avulla (hyvin suuria hermoverkkoja, jotka toimivat samankaltaisesti kuin aivojen neuronit) tuottamaan luonnollisemman kuuloisia ääniä, jotka voivat olla erottamattomia ihmisen äänestä.
+Nykyaikaisempi aaltomuodon tuottaminen hyödyntää syväoppimisella rakennettuja ML-malleja (erittäin suuria neuroverkkoja, jotka toimivat samankaltaisesti kuin aivojen neuronit) ja tuottavat luonnollisemmalta kuulostavia ääniä, joita ei voi erottaa ihmisen äänestä.
 
-> 💁 Jotkut näistä koneoppimismalleista voidaan uudelleenkouluttaa siirto-oppimisen avulla kuulostamaan oikeilta ihmisiltä. Tämä tarkoittaa, että äänen käyttäminen turvajärjestelmänä, kuten pankkien yhä enemmän yrittämä tapa, ei ole enää hyvä idea, koska kuka tahansa, jolla on muutaman minuutin tallenne äänestäsi, voi jäljitellä sinua.
+> 💁 Joitakin näistä ML-malleista voidaan kouluttaa uudelleen siirto-oppimisen avulla niin, että ne kuulostavat oikeilta ihmisiltä. Siksi äänen käyttäminen turvajärjestelmänä ei ole enää hyvä ajatus, vaikka pankit kokeilevat sitä yhä useammin: kuka tahansa, jolla on muutaman minuutin tallenne äänestäsi, voi jäljitellä sinua.
 
-Nämä suuret koneoppimismallit koulutetaan yhdistämään kaikki kolme vaihetta end-to-end-puhesynteesijärjestelmiin.
+Näitä suuria ML-malleja koulutetaan yhdistämään kaikki kolme vaihetta päästä päähän toimiviksi puhesyntetisaattoreiksi.
 
 ## Ajastimen asettaminen
 
-Ajastimen asettamiseksi IoT-laitteesi täytyy kutsua palvelimettoman koodin avulla luomasi REST-päätepiste ja käyttää tuloksena saatua sekuntimäärää ajastimen asettamiseen.
+Ajastimen asettamista varten IoT-laitteesi on kutsuttava palvelimettomalla koodilla luomaasi REST-päätepistettä ja asetettava ajastin vastauksena saadun sekuntimäärän perusteella.
 
-### Tehtävä - kutsu palvelimetonta funktiota saadaksesi ajastimen ajan
+### Tehtävä – kutsu palvelimetonta funktiota ajastimen kestoa varten
 
-Seuraa asiaankuuluvaa opasta kutsuaksesi REST-päätepistettä IoT-laitteestasi ja asettaaksesi ajastimen vaaditulle ajalle:
+Noudata sopivaa ohjetta kutsuaksesi REST-päätepistettä IoT-laitteestasi ja asettaaksesi ajastimen halutuksi ajaksi:
 
-* [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalinen IoT-laite](single-board-computer-set-timer.md)
+* [Arduino – Wio Terminal](wio-terminal-set-timer.md)
+* [Yksikorttitietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-set-timer.md)
 
 ## Tekstin muuntaminen puheeksi
 
-Sama puhepalvelu, jota käytit puheen muuntamiseen tekstiksi, voidaan käyttää tekstin muuntamiseen takaisin puheeksi, ja tämä voidaan toistaa IoT-laitteen kaiuttimen kautta. Muunnettava teksti lähetetään puhepalveluun yhdessä tarvittavan audion tyypin (kuten näytteenottotaajuuden) kanssa, ja binaaridata, joka sisältää audion, palautetaan.
+Samaa puhepalvelua, jota käytit puheen muuntamiseen tekstiksi, voidaan käyttää tekstin muuntamiseen takaisin puheeksi, ja ääni voidaan toistaa IoT-laitteesi kaiuttimesta. Muunnettava teksti lähetetään puhepalveluun yhdessä halutun äänen ominaisuuksien kanssa (kuten näytteenottotaajuuden)ja palvelu palauttaa äänen sisältävät binääritiedot.
 
-Kun lähetät tämän pyynnön, käytät *Speech Synthesis Markup Language* (SSML) -merkintäkieltä, joka perustuu XML:ään ja on tarkoitettu puhesynteesisovelluksiin. Tämä määrittää paitsi muunnettavan tekstin myös tekstin kielen, käytettävän äänen ja voi jopa määrittää nopeuden, äänenvoimakkuuden ja sävelkorkeuden joillekin tai kaikille tekstin sanoille.
+Kun lähetät tämän pyynnön, käytät *Speech Synthesis Markup Language -kieltä* (SSML), joka on puhesynteesisovelluksissa käytettävä XML-pohjainen merkintäkieli. Siinä määritetään muunnettavan tekstin lisäksi tekstin kieli ja käytettävä ääni. Sen avulla voidaan myös määrittää joidenkin tai kaikkien sanojen nopeus, voimakkuus ja sävelkorkeus.
 
-Esimerkiksi tämä SSML määrittää pyynnön muuntaa teksti "Your 3 minute 5 second time has been set" puheeksi käyttäen brittiläistä englannin ääntä nimeltä `en-GB-MiaNeural`.
+Esimerkiksi tässä SSML:ssä määritetään pyyntö muuntaa teksti ”Your 3 minute 5 second time has been set” puheeksi käyttämällä brittienglannin ääntä nimeltä `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,37 +97,39 @@ Esimerkiksi tämä SSML määrittää pyynnön muuntaa teksti "Your 3 minute 5 s
 </speak>
 ```
 
-> 💁 Useimmilla teksti puheeksi -järjestelmillä on useita ääniä eri kielille, joilla on asiaankuuluvat aksentit, kuten brittiläisen englannin ääni englantilaisella aksentilla ja uusiseelantilaisen englannin ääni uusiseelantilaisella aksentilla.
+> 💁 Useimmissa tekstistä puheeksi -järjestelmissä on useita ääniä eri kielille ja niille sopivia aksentteja, kuten brittienglannin aksentilla puhuva ääni ja uusiseelantilaisella aksentilla puhuva englanninkielinen ääni.
 
-### Tehtävä - muunna teksti puheeksi
+### Tehtävä – tekstin muuntaminen puheeksi
 
-Käy läpi asiaankuuluva opas muuntaaksesi teksti puheeksi IoT-laitteellasi:
+Käy läpi sopiva ohje ja muunna teksti puheeksi IoT-laitteellasi:
 
-* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Yksikorttitietokone - Raspberry Pi](pi-text-to-speech.md)
-* [Yksikorttitietokone - Virtuaalinen laite](virtual-device-text-to-speech.md)
+* [Arduino – Wio Terminal](wio-terminal-text-to-speech.md)
+* [Yksikorttitietokone – Raspberry Pi](pi-text-to-speech.md)
+* [Yksikorttitietokone – virtuaalilaite](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Haaste
 
-SSML tarjoaa tapoja muuttaa, miten sanat lausutaan, kuten korostamalla tiettyjä sanoja, lisäämällä taukoja tai muuttamalla sävelkorkeutta. Kokeile näitä lähettämällä erilaisia SSML-tiedostoja IoT-laitteestasi ja vertaamalla tuloksia. Voit lukea lisää SSML:stä, mukaan lukien miten muuttaa sanojen lausumistapaa, [Speech Synthesis Markup Language (SSML) Version 1.1 -spesifikaatiosta World Wide Web -konsortiosta](https://www.w3.org/TR/speech-synthesis11/).
+SSML:n avulla voidaan vaikuttaa siihen, miten sanat lausutaan: esimerkiksi korostaa tiettyjä sanoja, lisätä taukoja tai muuttaa sävelkorkeutta. Kokeile näitä toimintoja lähettämällä IoT-laitteestasi erilaisia SSML-viestejä ja vertailemalla tuloksia. Voit lukea lisää SSML:stä ja siitä, miten sanojen lausumistapaa voi muuttaa, [Speech Synthesis Markup Language (SSML) World Wide Web Consortiumin versio 1.1 -määrityksestä](https://www.w3.org/TR/speech-synthesis11/).
 
-## Jälkikysely
+## Loppukysely
 
-[Jälkikysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
+[Loppukysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue lisää puhesynteesistä [puhesynteesin Wikipedia-sivulta](https://wikipedia.org/wiki/Speech_synthesis)
-* Lue lisää tavoista, joilla rikolliset käyttävät puhesynteesiä varastamiseen [BBC:n uutisartikkelista "fake voices 'help cyber crooks steal cash'"](https://www.bbc.com/news/technology-48908736)
-* Opi lisää riskeistä, joita äänenäyttelijöille aiheutuu heidän ääniensä synteettisistä versioista [Vice-artikkelista "this TikTok lawsuit is highlighting how AI is screwing over voice actors"](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Lue lisää puhesynteesistä [Wikipedian puhesynteesiä käsittelevältä sivulta](https://wikipedia.org/wiki/Speech_synthesis)
+* Lue lisää siitä, miten rikolliset käyttävät puhesynteesiä varastaakseen, [BBC Newsin jutusta ”Fake voices help cyber crooks steal cash”](https://www.bbc.com/news/technology-48908736)
+* Lue lisää siitä, millaisia riskejä äänten synteettiset versiot aiheuttavat ääninäyttelijöille, [Vice-lehden artikkelista, jossa kerrotaan, miten tämä TikTok-oikeusjuttu tuo esiin tekoälyn aiheuttamat ongelmat ääninäyttelijöille](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Tehtävä
 
-[Peruuta ajastin](assignment.md)
+[Ajastimen peruuttaminen](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

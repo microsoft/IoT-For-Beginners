@@ -1,20 +1,20 @@
-# Mål temperatur - Wio Terminal
+# Mål temperatur – Wio Terminal
 
-I denne del af lektionen vil du tilføje en temperatursensor til din Wio Terminal og aflæse temperaturværdier fra den.
+I denne del af lektionen føjer du en temperatursensor til din Wio Terminal og aflæser temperaturværdier fra den.
 
 ## Hardware
 
-Wio Terminalen kræver en temperatursensor.
+Wio Terminal skal bruge en temperatursensor.
 
-Sensoren, du vil bruge, er en [DHT11 fugtigheds- og temperatursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), som kombinerer 2 sensorer i én pakke. Denne sensor er ret populær, og der findes mange kommercielt tilgængelige sensorer, der kombinerer temperatur, fugtighed og nogle gange atmosfærisk tryk. Temperaturkomponenten er en negativ temperaturkoefficient (NTC) termistor, en termistor hvor modstanden falder, når temperaturen stiger.
+Den sensor, du skal bruge, er en [DHT11-fugtigheds- og temperatursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), der kombinerer 2 sensorer i én pakke. Den er ret populær, og der findes en række kommercielt tilgængelige sensorer, som kombinerer temperatur, luftfugtighed og nogle gange atmosfærisk tryk. Temperaturfølerkomponenten er en negativ temperaturkoefficient- (NTC) -termistor, hvor modstanden falder, når temperaturen stiger.
 
-Dette er en digital sensor, så den har en indbygget ADC, der skaber et digitalt signal med temperatur- og fugtighedsdata, som mikrocontrolleren kan læse.
+Dette er en digital sensor, så den har en indbygget ADC, der opretter et digitalt signal med temperatur- og luftfugtighedsdata, som mikrocontrolleren kan aflæse.
 
 ### Tilslut temperatursensoren
 
-Grove-temperatursensoren kan tilsluttes Wio Terminalens digitale port.
+Grove-temperatursensoren kan tilsluttes Wio Terminals digitale port.
 
-#### Opgave - tilslut temperatursensoren
+#### Opgave – tilslut temperatursensoren
 
 Tilslut temperatursensoren.
 
@@ -22,49 +22,49 @@ Tilslut temperatursensoren.
 
 1. Sæt den ene ende af et Grove-kabel i stikket på fugtigheds- og temperatursensoren. Det kan kun sættes i på én måde.
 
-1. Med Wio Terminalen frakoblet fra din computer eller anden strømkilde, tilslut den anden ende af Grove-kablet til den højre Grove-port på Wio Terminalen, når du ser på skærmen. Dette er porten længst væk fra tænd/sluk-knappen.
+1. Mens Wio Terminal er frakoblet computeren eller en anden strømforsyning, skal du tilslutte den anden ende af Grove-kablet til Grove-stikket i højre side af Wio Terminal, når du ser på skærmen. Det er det stik, der er længst væk fra tænd/sluk-knappen.
 
-![Grove-temperatursensoren tilsluttet den højre port](../../../../../translated_images/da/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Grove-temperatursensoren tilsluttet stikket i højre side](../../../../../translated_images/da/wio-temperature-sensor.2934928f38c7f79a.webp)
 
 ## Programmer temperatursensoren
 
-Wio Terminalen kan nu programmeres til at bruge den tilsluttede temperatursensor.
+Nu kan Wio Terminal programmeres til at bruge den tilsluttede temperatursensor.
 
-### Opgave - programmer temperatursensoren
+### Opgave – programmer temperatursensoren
 
 Programmer enheden.
 
-1. Opret et helt nyt Wio Terminal-projekt ved hjælp af PlatformIO. Kald dette projekt `temperature-sensor`. Tilføj kode i `setup`-funktionen for at konfigurere den serielle port.
+1. Opret et helt nyt Wio Terminal-projekt med PlatformIO. Kald dette projekt `temperature-sensor`. Tilføj kode i `setup` -funktionen for at konfigurere den serielle port.
 
-    > ⚠️ Du kan finde [instruktionerne til at oprette et PlatformIO-projekt i projekt 1, lektion 1, hvis nødvendigt](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Du kan se [vejledningen til oprettelse af et PlatformIO-projekt i projekt 1, lektion 1, hvis du har brug for det](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Tilføj en biblioteksafhængighed for Seeed Grove Fugtigheds- og Temperatursensor-biblioteket til projektets `platformio.ini`-fil:
+1. Tilføj en biblioteksafhængighed for Seeed Grove-biblioteket til fugtigheds- og temperatursensoren i projektets `platformio.ini` fil:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Du kan finde [instruktionerne til at tilføje biblioteker til et PlatformIO-projekt i projekt 1, lektion 4, hvis nødvendigt](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Du kan se [vejledningen til tilføjelse af biblioteker til et PlatformIO-projekt i projekt 1, lektion 4, hvis du har brug for det](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Tilføj følgende `#include`-direktiver øverst i filen, under den eksisterende `#include <Arduino.h>`:
+1. Tilføj følgende `#include` direktiver øverst i filen, under de eksisterende `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Dette importerer filer, der er nødvendige for at interagere med sensoren. `DHT.h`-headerfilen indeholder koden til selve sensoren, og tilføjelsen af `SPI.h`-headeren sikrer, at den kode, der er nødvendig for at kommunikere med sensoren, bliver linket ind, når appen kompileres.
+    Dette importerer de filer, der skal bruges til at kommunikere med sensoren. Headerfilen `DHT.h` indeholder koden til selve sensoren, og ved at tilføje `SPI.h` headerfilen sikres det, at koden, der skal bruges til at kommunikere med sensoren, linkes ind, når appen kompileres.
 
-1. Før `setup`-funktionen, deklarer DHT-sensoren:
+1. Før`setup` -funktionen skal du erklære DHT-sensoren:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Dette deklarerer en instans af `DHT`-klassen, som styrer den **D**igitale **H**umidity og **T**emperature sensor. Denne er tilsluttet port `D0`, den højre Grove-port på Wio Terminalen. Den anden parameter fortæller koden, at den sensor, der bruges, er *DHT11*-sensoren - det bibliotek, du bruger, understøtter andre varianter af denne sensor.
+    Dette erklærer en instans af `DHT` -klassen, der håndterer **D**igital **H**umidity og **T**emperatursensoren. Den er tilsluttet port `D0`, Grove-stikket i højre side af Wio Terminal. Den anden parameter angiver, hvilken sensor koden bruger, nemlig *DHT11* -sensoren – biblioteket, du bruger, understøtter også andre varianter af denne sensor.
 
-1. I `setup`-funktionen, tilføj kode for at opsætte den serielle forbindelse:
+1. I `setup` -funktionen skal du tilføje kode for at konfigurere den serielle forbindelse:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Programmer enheden.
     }
     ```
 
-1. I slutningen af `setup`-funktionen, efter den sidste `delay`, tilføj et kald for at starte DHT-sensoren:
+1. I slutningen af `setup` -funktionen, efter det sidste `delay`, skal du tilføje et kald for at starte DHT-sensoren:
 
     ```cpp
     dht.begin();
     ```
 
-1. I `loop`-funktionen, tilføj kode for at kalde sensoren og udskrive temperaturen til den serielle port:
+1. I `loop` -funktionen skal du tilføje kode, der kalder sensoren og udskriver temperaturen til den serielle port:
 
     ```cpp
     void loop()
@@ -99,15 +99,15 @@ Programmer enheden.
     }
     ```
 
-    Denne kode deklarerer et tomt array med 2 floats og sender det til kaldet `readTempAndHumidity` på `DHT`-instansen. Dette kald udfylder arrayet med 2 værdier - fugtigheden placeres i det 0. element i arrayet (husk, at arrays i C++ er 0-baserede, så det 0. element er det 'første' element i arrayet), og temperaturen placeres i det 1. element.
+    Denne kode erklærer et tomt array med 2 flydende kommatal og sender det til kaldet af `readTempAndHumidity` på `DHT` -instansen. Dette kald udfylder arrayet med 2 værdier – luftfugtigheden placeres i arrayets element nummer 0 (husk, at arrays i C++ er nulbaserede, så element nummer 0 er det 'første' element i arrayet), og temperaturen placeres i element nummer 1.
 
-    Temperaturen aflæses fra det 1. element i arrayet og udskrives til den serielle port.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Temperaturen aflæses i Celsius. For amerikanere, for at konvertere dette til Fahrenheit, divider Celsius-værdien med 5, gang med 9, og læg 32 til. For eksempel bliver en temperaturaflæsning på 20°C til ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Byg og upload koden til Wio Terminalen.
+1. Byg koden, og upload den til Wio Terminal.
 
-    > ⚠️ Du kan finde [instruktionerne til at oprette et PlatformIO-projekt i projekt 1, lektion 1, hvis nødvendigt](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Du kan se [vejledningen til oprettelse af et PlatformIO-projekt i projekt 1, lektion 1, hvis du har brug for det](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
 1. Når koden er uploadet, kan du overvåge temperaturen ved hjælp af den serielle monitor:
 
@@ -124,11 +124,13 @@ Programmer enheden.
     Temperature: 24.00°C
     ```
 
-> 💁 Du kan finde denne kode i [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal)-mappen.
+> 💁 Du kan finde denne kode i mappen [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Dit program til temperatursensoren var en succes!
+😀 Dit program til temperatursensoren virkede!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

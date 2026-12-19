@@ -1,12 +1,12 @@
-# Lisää manuaalinen releen ohjaus
+# Lisää releen manuaalinen ohjaus
 
 ## Ohjeet
 
-Palvelimettoman koodin suoritus voi käynnistyä monin eri tavoin, kuten HTTP-pyynnöillä. Voit käyttää HTTP-käynnistimiä lisätäksesi manuaalisen ohituksen releen ohjaukseen, jolloin joku voi kytkeä releen päälle tai pois päältä verkkopyynnön avulla.
+Palvelimetonta koodia voidaan käynnistää monilla eri tavoilla, myös HTTP-pyynnöillä. HTTP-käynnistimillä voit lisätä releen ohjaukseen manuaalisen ohituksen, jonka avulla joku voi kytkeä releen päälle tai pois päältä verkkopyynnöllä.
 
-Tässä tehtävässä sinun tulee lisätä kaksi HTTP-käynnistintä Functions App -sovellukseesi releen päälle ja pois päältä kytkemiseksi, hyödyntäen oppitunnilla opittuja asioita laitteelle komentoja lähettämiseen.
+Tässä tehtävässä sinun on lisättävä Functions App -sovellukseesi kaksi HTTP-käynnistintä, joilla rele kytketään päälle ja pois päältä. Hyödynnä tällä oppitunnilla oppimaasi komentojen lähettämisestä laitteelle.
 
-Muutamia vinkkejä:
+Vinkkejä:
 
 * Voit lisätä HTTP-käynnistimen olemassa olevaan Functions App -sovellukseesi seuraavalla komennolla:
 
@@ -14,19 +14,19 @@ Muutamia vinkkejä:
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Korvaa `<trigger name>` HTTP-käynnistimen nimellä. Käytä esimerkiksi `relay_on` ja `relay_off`.
+    Korvaa `<trigger name>` HTTP-käynnistimen nimellä. Käytä esimerkiksi nimeä `relay_on` ja `relay_off`
 
-* HTTP-käynnistimillä voi olla käyttöoikeuksien hallinta. Oletuksena ne vaativat toiminnolle spesifisen API-avaimen, joka välitetään URL-osoitteen mukana. Tässä tehtävässä voit poistaa tämän rajoituksen, jotta kuka tahansa voi suorittaa toiminnon. Tee tämä päivittämällä `authLevel`-asetus HTTP-käynnistimien `function.json`-tiedostossa seuraavasti:
+* HTTP-käynnistimillä voi olla käyttöoikeuksien hallinta. Oletusarvoisesti niiden suorittamiseen vaaditaan funktiokohtainen API-avain, joka välitetään URL-osoitteessa. Tässä tehtävässä voit poistaa tämän rajoituksen, jotta kuka tahansa voi suorittaa funktion. Tee tämä päivittämällä HTTP-käynnistimien `authLevel` asetus `function.json` -tiedostossa seuraavaksi:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Voit lukea lisää käyttöoikeuksien hallinnasta [Function access keys -dokumentaatiosta](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Lue lisää tästä käyttöoikeuksien hallinnasta [Function access keys -dokumentaatiosta](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP-käynnistimet tukevat oletuksena GET- ja POST-pyyntöjä. Tämä tarkoittaa, että voit kutsua niitä verkkoselaimella - verkkoselaimet tekevät GET-pyyntöjä.
+* HTTP-käynnistimet tukevat oletusarvoisesti GET- ja POST-pyyntöjä. Tämä tarkoittaa, että voit kutsua niitä verkkoselaimella – verkkoselaimet tekevät GET-pyyntöjä.
 
-    Kun suoritat Functions App -sovellusta paikallisesti, näet käynnistimen URL-osoitteen:
+    Kun suoritat Functions App -sovelluksesi paikallisesti, näet käynnistimen URL-osoitteen:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Muutamia vinkkejä:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Liitä URL-osoite selaimeesi ja paina `return`, tai `Ctrl+klikkaa` (`Cmd+klikkaa` macOS:ssä) linkkiä VS Code -terminaali-ikkunassa avataksesi sen oletusselaimessasi. Tämä suorittaa käynnistimen.
+    Liitä URL-osoite selaimeesi ja paina `return`, tai `Ctrl+click` (`Cmd+click` macOS:ssä) VS Coden pääteikkunassa olevaa linkkiä avataksesi sen oletusselaimessasi. Tämä suorittaa käynnistimen.
 
-    > 💁 Huomaa, että URL-osoitteessa on `/api` - HTTP-käynnistimet ovat oletuksena `api`-aliverkkotunnuksessa.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Kun julkaiset Functions App -sovelluksen, HTTP-käynnistimen URL-osoite on:
+* Kun otat Functions App -sovelluksen käyttöön, HTTP-käynnistimen URL-osoite on:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Missä `<functions app name>` on Functions App -sovelluksesi nimi ja `<trigger name>` on käynnistimesi nimi.
+    jossa `<functions app name>` on Functions App -sovelluksesi nimi ja `<trigger name>` on käynnistimesi nimi.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Luo HTTP-käynnistimet | Luotu 2 käynnistintä releen päälle ja pois päältä kytkemiseksi, sopivilla nimillä | Luotu yksi käynnistin sopivalla nimellä | Ei onnistuttu luomaan käynnistimiä |
-| Ohjaa relettä HTTP-käynnistimistä | Molemmat käynnistimet yhdistetty IoT Hubiin ja relettä ohjattu oikein | Yksi käynnistin yhdistetty IoT Hubiin ja relettä ohjattu oikein | Käynnistimiä ei onnistuttu yhdistämään IoT Hubiin |
+| Kriteerit | Erinomainen | Riittävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+| HTTP-käynnistimien luominen | Loi kaksi käynnistintä, joilla rele kytketään päälle ja pois päältä, ja antoi niille sopivat nimet | Loi yhden käynnistimen ja antoi sille sopivan nimen | Ei pystynyt luomaan yhtään käynnistintä |
+| Releen ohjaaminen HTTP-käynnistimillä | Pystyi yhdistämään molemmat käynnistimet IoT Hubiin ja ohjaamaan relettä asianmukaisesti | Pystyi yhdistämään yhden käynnistimen IoT Hubiin ja ohjaamaan relettä asianmukaisesti | Ei pystynyt yhdistämään käynnistimiä IoT Hubiin |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

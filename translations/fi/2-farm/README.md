@@ -1,25 +1,27 @@
-# Maatalous IoT:n avulla
+# Maanviljelyä IoT:n avulla
 
-Kun väestö kasvaa, myös maatalouden kysyntä kasvaa. Käytettävissä olevan maan määrä ei muutu, mutta ilmasto muuttuu – tuoden viljelijöille entistä enemmän haasteita, erityisesti 2 miljardille [omavaraisviljelijälle](https://wikipedia.org/wiki/Subsistence_agriculture), jotka ovat riippuvaisia siitä, mitä he kasvattavat syödäkseen ja ruokkien perheensä. IoT voi auttaa viljelijöitä tekemään älykkäämpiä päätöksiä siitä, mitä viljellä ja milloin korjata sato, lisäämään tuottavuutta, vähentämään manuaalisen työn määrää sekä havaitsemaan ja torjumaan tuholaisia.
+Väestön kasvaessa myös maatalouden kysyntä kasvaa. Käytettävissä olevan maan määrä ei muutu, mutta ilmasto muuttuu – mikä tuo viljelijöille entistä enemmän haasteita, erityisesti niille 2 miljardille [omavaraisviljelijälle](https://wikipedia.org/wiki/Subsistence_agriculture) jotka ovat riippuvaisia itse kasvattamastaan ruoasta voidakseen syödä ja ruokkia perheensä. IoT voi auttaa viljelijöitä tekemään viisaampia päätöksiä siitä, mitä kasvattaa ja milloin korjata sato, kasvattamaan satoja, vähentämään käsityötä sekä havaitsemaan ja torjumaan tuholaisia.
 
-Näissä kuudessa oppitunnissa opit, kuinka voit hyödyntää esineiden internetiä parantaaksesi ja automatisoidaksesi maataloutta.
+Näissä kuudessa oppitunnissa opit soveltamaan esineiden internetiä viljelyn tehostamiseen ja automatisointiin.
 
-> 💁 Näissä oppitunneissa käytetään joitakin pilvipalveluresursseja. Jos et suorita kaikkia tämän projektin oppitunteja, varmista, että [siivoat projektisi](../clean-up.md).
+> 💁 Näissä oppitunneissa käytetään joitakin pilvipalveluresursseja. Jos et suorita kaikkia tämän projektin oppitunteja, muista [siivota projektisi](../clean-up.md).
 
-## Aihealueet
+## Aiheet
 
-1. [Kasvien kasvun ennustaminen IoT:n avulla](lessons/1-predict-plant-growth/README.md)
-1. [Maan kosteuden havaitseminen](lessons/2-detect-soil-moisture/README.md)
+1. [Ennusta kasvien kasvua IoT:n avulla](lessons/1-predict-plant-growth/README.md)
+1. [Tunnista maaperän kosteus](lessons/2-detect-soil-moisture/README.md)
 1. [Kasvien automaattinen kastelu](lessons/3-automated-plant-watering/README.md)
-1. [Kasvisi siirtäminen pilveen](lessons/4-migrate-your-plant-to-the-cloud/README.md)
-1. [Sovelluslogiikan siirtäminen pilveen](lessons/5-migrate-application-to-the-cloud/README.md)
-1. [Pidä kasvisi turvassa](lessons/6-keep-your-plant-secure/README.md)
+1. [Siirrä kasvisi pilveen](lessons/4-migrate-your-plant-to-the-cloud/README.md)
+1. [Siirrä sovelluslogiikkasi pilveen](lessons/5-migrate-application-to-the-cloud/README.md)
+1. [Suojaa kasvisi](lessons/6-keep-your-plant-secure/README.md)
 
-## Tekijät
+## Kiitokset
 
-Kaikki oppitunnit on kirjoitettu ♥️:lla [Jim Bennettin](https://GitHub.com/JimBobBennett) toimesta.
+Kaikki oppitunnit on kirjoittanut rakkaudella [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

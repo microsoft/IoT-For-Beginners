@@ -1,12 +1,12 @@
 # Opprett en virtuell maskin som kjører IoT Edge
 
-I Azure kan du opprette en virtuell maskin - en datamaskin i skyen som du kan konfigurere akkurat slik du ønsker og kjøre din egen programvare på.
+I Azure kan du opprette en virtuell maskin – en datamaskin i skyen som du kan konfigurere slik du ønsker, og kjøre din egen programvare på.
 
 > 💁 Du kan lese mer om virtuelle maskiner på [Wikipedia-siden om virtuelle maskiner](https://wikipedia.org/wiki/Virtual_machine).
 
-## Oppgave - Sett opp en IoT Edge virtuell maskin
+## Oppgave – konfigurer en virtuell IoT Edge-maskin
 
-1. Kjør følgende kommando for å opprette en VM som allerede har Azure IoT Edge forhåndsinstallert:
+1. Kjør følgende kommando for å opprette en VM der Azure IoT Edge allerede er forhåndsinstallert:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ I Azure kan du opprette en virtuell maskin - en datamaskin i skyen som du kan ko
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Erstatt `<vm_name>` med et navn for denne virtuelle maskinen. Dette må være globalt unikt, så bruk noe som `fruit-quality-detector-vm-` med ditt navn eller en annen verdi på slutten.
+    Erstatt `<vm_name>` med et navn på denne virtuelle maskinen. Navnet må være unikt globalt, så bruk noe slikt som `fruit-quality-detector-vm-` med navnet ditt eller en annen verdi til slutt.
 
-    Erstatt `<username>` og `<password>` med et brukernavn og passord for å logge inn på VM-en. Disse må være relativt sikre, så du kan ikke bruke admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Erstatt `<connection_string>` med tilkoblingsstrengen til din `fruit-quality-detector-edge` IoT Edge-enhet.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Dette vil opprette en VM konfigurert som en `DS1 v2` virtuell maskin. Disse kategoriene indikerer hvor kraftig maskinen er, og dermed hvor mye den koster. Denne VM-en har 1 CPU og 3,5 GB RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Du kan se de gjeldende prisene for disse VM-ene på [Azure Virtual Machine prisguide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Når VM-en er opprettet, vil IoT Edge-runtime bli installert automatisk og konfigurert til å koble til din IoT Hub som din `fruit-quality-detector-edge`-enhet.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Du vil trenge enten IP-adressen eller DNS-navnet til VM-en for å kunne bruke bildeklassifiseringen fra den. Kjør følgende kommando for å hente dette:
+1. Du trenger enten IP-adressen eller DNS-navnet til VM-en for å kalle bildek klassifisereren fra den. Kjør følgende kommando for å hente dette:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ I Azure kan du opprette en virtuell maskin - en datamaskin i skyen som du kan ko
                --show-details
     ```
 
-    Ta en kopi av enten `PublicIps`-feltet eller `Fqdns`-feltet.
+    Kopier enten `PublicIps` -feltet eller `Fqdns` -feltet.
 
-1. Virtuelle maskiner koster penger. På tidspunktet for skrivingen koster en DS1 VM omtrent $0,06 per time. For å holde kostnadene nede bør du slå av VM-en når du ikke bruker den, og slette den når du er ferdig med prosjektet.
+1. VM-er koster penger. Da dette ble skrevet, kostet en DS1-VM omtrent $0,06 per time. For å holde kostnadene nede bør du slå av VM-en når du ikke bruker den, og slette den når du er ferdig med dette prosjektet.
 
-    Du kan konfigurere VM-en din til å slå seg av automatisk på et bestemt tidspunkt hver dag. Dette betyr at hvis du glemmer å slå den av, vil du ikke bli fakturert for mer enn tiden frem til den automatiske avstengningen. Bruk følgende kommando for å sette dette opp:
+    Du kan konfigurere VM-en slik at den slås av automatisk på et bestemt tidspunkt hver dag. Det betyr at hvis du glemmer å slå den av, blir du ikke fakturert for mer enn tiden fram til den automatiske avslutningen. Bruk følgende kommando for å angi dette:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,18 +51,18 @@ I Azure kan du opprette en virtuell maskin - en datamaskin i skyen som du kan ko
                         --time <shutdown_time_utc>
     ```
 
-    Erstatt `<vm_name>` med navnet på din virtuelle maskin.
+    Erstatt `<vm_name>` med navnet på den virtuelle maskinen.
 
-    Erstatt `<shutdown_time_utc>` med UTC-tiden du vil at VM-en skal slå seg av, ved å bruke 4 sifre som HHMM. For eksempel, hvis du vil slå av ved midnatt UTC, setter du dette til `0000`. For kl. 19:30 på vestkysten av USA, bruker du 0230 (19:30 på vestkysten av USA er 02:30 UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Din bildeklassifisering vil kjøre på denne edge-enheten, og lytte på port 80 (standard HTTP-port). Som standard har virtuelle maskiner blokkert innkommende porter, så du må aktivere port 80. Porter aktiveres på nettverkssikkerhetsgrupper, så først må du vite navnet på nettverkssikkerhetsgruppen for din VM, som du kan finne med følgende kommando:
+1. Bildeklassifisereren kjører på denne edge-enheten og lytter på port 80 (standard HTTP-porten). Som standard er innkommende porter blokkert på virtuelle maskiner, så du må aktivere port 80. Porter aktiveres i nettverkssikkerhetsgrupper, så først må du finne navnet på nettverkssikkerhetsgruppen for VM-en. Du kan finne det med følgende kommando:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Kopier verdien av `Name`-feltet.
+    Kopier verdien i `Name` -feltet.
 
 1. Kjør følgende kommando for å legge til en regel som åpner port 80 i nettverkssikkerhetsgruppen:
 
@@ -76,31 +76,33 @@ I Azure kan du opprette en virtuell maskin - en datamaskin i skyen som du kan ko
                         --nsg-name <nsg name>
     ```
 
-    Erstatt `<nsg name>` med navnet på nettverkssikkerhetsgruppen fra forrige steg.
+    Erstatt `<nsg name>` med navnet på nettverkssikkerhetsgruppen fra forrige trinn.
 
-### Oppgave - administrer din VM for å redusere kostnader
+### Oppgave – administrer VM-en for å redusere kostnadene
 
-1. Når du ikke bruker din VM, bør du slå den av. For å slå av VM-en, bruk følgende kommando:
+1. Når du ikke bruker VM-en, bør du slå den av. Bruk følgende kommando for å slå av VM-en:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    Erstatt `<vm_name>` med navnet på din virtuelle maskin.
+    Erstatt `<vm_name>` med navnet på den virtuelle maskinen.
 
-    > 💁 Det finnes en `az vm stop`-kommando som vil stoppe VM-en, men den holder datamaskinen allokert til deg, så du betaler fortsatt som om den kjørte.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. For å starte VM-en på nytt, bruk følgende kommando:
+1. Bruk følgende kommando for å starte VM-en på nytt:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    Erstatt `<vm_name>` med navnet på din virtuelle maskin.
+    Erstatt `<vm_name>` med navnet på den virtuelle maskinen.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,71 +1,71 @@
-# Mittaa maaperän kosteus – Raspberry Pi
+# Mittaa maankosteutta – Raspberry Pi
 
-Tässä oppitunnin osassa lisäät Raspberry Pi -laitteeseesi kapasitiivisen maaperän kosteusanturin ja luet siitä arvoja.
+Tässä oppitunnin osassa liität Raspberry Pi -laitteeseesi kapasitiivisen maankosteusanturin ja luet sen mittausarvoja.
 
 ## Laitteisto
 
-Raspberry Pi tarvitsee kapasitiivisen maaperän kosteusanturin.
+Raspberry Pi tarvitsee kapasitiivisen maankosteusanturin.
 
-Käyttämäsi anturi on [kapasitiivinen maaperän kosteusanturi](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), joka mittaa maaperän kosteutta tunnistamalla maaperän kapasitanssin. Kapasitanssi muuttuu maaperän kosteuden muuttuessa. Kun maaperän kosteus kasvaa, jännite laskee.
+Käyttämäsi anturi on [kapasitiivinen maankosteusanturi](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), joka mittaa maankosteutta havaitsemalla maaperän kapasitanssin. Kapasitanssi muuttuu maaperän kosteuden muuttuessa. Kun maaperän kosteus lisääntyy, jännite pienenee.
 
-Tämä on analoginen anturi, joten se käyttää analogista nastaa ja Pi:n Grove Base Hat -kortin 10-bittistä ADC:tä jännitteen muuntamiseen digitaaliseksi signaaliksi väliltä 1–1 023. Signaali lähetetään sitten Pi:n GPIO-nastojen kautta I<sup>2</sup>C-väylän kautta.
+Tämä on analoginen anturi, joten se käyttää analogista nastaa. Pi:n Grove Base Hatissa oleva 10-bittinen ADC muuntaa jännitteen digitaaliseksi signaaliksi väliltä 1–1 023. Signaali lähetetään sitten I<sup>2</sup>C:n kautta Pi:n GPIO-nastojen avulla.
 
-### Yhdistä maaperän kosteusanturi
+### Yhdistä maankosteusanturi
 
-Grove-maaperän kosteusanturin voi yhdistää Raspberry Pi -laitteeseen.
+Grove-maankosteusanturin voi yhdistää Raspberry Pi -laitteeseen.
 
-#### Tehtävä – yhdistä maaperän kosteusanturi
+#### Tehtävä – yhdistä maankosteusanturi
 
-Yhdistä maaperän kosteusanturi.
+Yhdistä maankosteusanturi.
 
-![Grove-maaperän kosteusanturi](../../../../../translated_images/fi/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Grove-maankosteusanturi](../../../../../translated_images/fi/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Liitä Grove-kaapelin toinen pää maaperän kosteusanturin liitäntään. Se sopii paikalleen vain yhdellä tavalla.
+1. Työnnä Grove-kaapelin toinen pää maankosteusanturin liitäntään. Kaapelin voi työntää paikalleen vain yhdellä tavalla.
 
-1. Kun Raspberry Pi:n virta on katkaistu, liitä Grove-kaapelin toinen pää analogiseen liitäntään, jossa on merkintä **A0** Pi-laitteeseen kiinnitetyssä Grove Base Hat -kortissa. Tämä liitäntä on oikealta katsottuna toinen GPIO-nastojen vieressä olevassa liitäntärivissä.
+1. Kun Raspberry Pi on sammutettuna, yhdistä Grove-kaapelin toinen pää Pi:hin kiinnitetyn Grove Base Hatin analogiseen liitäntään, jonka merkintä on **A0** . Tämä liitäntä on GPIO-nastojen vieressä olevan liitäntärivin toiseksi oikeanpuoleisin.
 
-![Grove-maaperän kosteusanturi yhdistettynä A0-liitäntään](../../../../../translated_images/fi/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
+![Grove-maankosteusanturi yhdistettynä A0-liitäntään](../../../../../translated_images/fi/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
 
-1. Työnnä maaperän kosteusanturi maahan. Siinä on ylärajaa osoittava viiva – valkoinen viiva anturin poikki. Työnnä anturi maahan enintään tähän viivaan asti.
+1. Työnnä maankosteusanturi maaperään. Anturissa on ylärajan osoittava valkoinen viiva. Työnnä anturi maaperään tätä viivaa myöten, mutta älä sen yli.
 
-![Grove-maaperän kosteusanturi maassa](../../../../../translated_images/fi/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Grove-maankosteusanturi maaperässä](../../../../../translated_images/fi/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-## Ohjelmoi maaperän kosteusanturi
+## Ohjelmoi maankosteusanturi
 
-Raspberry Pi voidaan nyt ohjelmoida käyttämään siihen yhdistettyä maaperän kosteusanturia.
+Nyt Raspberry Pi voidaan ohjelmoida käyttämään siihen yhdistettyä maankosteusanturia.
 
-### Tehtävä – ohjelmoi maaperän kosteusanturi
+### Tehtävä – ohjelmoi maankosteusanturi
 
 Ohjelmoi laite.
 
 1. Käynnistä Pi ja odota, että se käynnistyy
 
-1. Käynnistä VS Code joko suoraan Pi:ssä tai muodosta yhteys Remote SSH -laajennuksella.
+1. Käynnistä VS Code suoraan Pi:ssä tai yhdistä laitteeseen Remote SSH -laajennuksen avulla.
 
-    > ⚠️ Voit tarvittaessa tutustua [ohjeisiin VS Coden asentamisesta ja käynnistämisestä nightlight-oppitunnilla 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet VS Coden määrittämiseen ja käynnistämiseen nightlight-oppitunnilla 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Luo terminaalissa uusi kansio `pi` käyttäjän kotihakemistoon nimeltä `soil-moisture-sensor`. Luo tähän kansioon tiedosto nimeltä `app.py`.
+1. Luo päätteessä uusi kansio hakemistoon `pi` käyttäjän kotihakemistoon nimeltä `soil-moisture-sensor`. Luo tähän kansioon tiedosto nimeltä `app.py`.
 
 1. Avaa tämä kansio VS Codessa
 
-1. Lisää seuraava koodi `app.py` tiedostoon tarvittavien kirjastojen tuomiseksi:
+1. Lisää seuraava koodi tiedostoon `app.py` tarvittavien kirjastojen tuomiseksi:
 
     ```python
     import time
     from grove.adc import ADC
     ```
 
-    Lause `import time` tuo `time` moduulin, jota käytetään myöhemmin tässä tehtävässä.
+    Pythonin `import time` -lause tuo `time` -moduulin, jota käytetään myöhemmin tässä tehtävässä.
 
     The `from grove.adc import ADC` statement imports the `ADC` from the Grove Python libraries. This library has code to interact with the analog to digital converter on the Pi base hat and read voltages from analog sensors.
 
-1. Lisää tämän alle seuraava koodi ja luo ilmentymä luokasta `ADC` :
+1. Lisää tämän alle seuraava koodi luodaksesi ilmentymän luokasta `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Lisää ääretön silmukka, joka lukee tämän ADC:n A0-nastasta ja kirjoittaa tuloksen konsoliin. Silmukka voi sitten odottaa 10 sekuntia lukukertojen välillä.
+1. Lisää ääretön silmukka, joka lukee tämän ADC:n A0-nastasta ja tulostaa tuloksen konsoliin. Silmukka voi sitten odottaa 10 sekuntia ennen seuraavaa lukemista.
 
     ```python
     while True:
@@ -75,7 +75,7 @@ Ohjelmoi laite.
         time.sleep(10)
     ```
 
-1. Suorita Python-sovellus. Maaperän kosteusmittaukset tulostuvat konsoliin. Lisää maahan vettä tai irrota anturi maasta ja tarkkaile, miten arvo muuttuu.
+1. Suorita Python-sovellus. Maankosteuden mittausarvot tulostuvat konsoliin. Lisää maaperään vettä tai irrota anturi maaperästä ja tarkkaile, miten arvo muuttuu.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -89,9 +89,9 @@ Ohjelmoi laite.
 
     Yllä olevasta esimerkkitulosteesta näet, että jännite laskee, kun vettä lisätään.
 
-> 💁 Löydät tämän koodin kansiosta [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) .
+> 💁 Löydät tämän koodin kansiosta [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) -kansio.
 
-😀 Maaperän kosteusanturiohjelmasi toimi onnistuneesti!
+😀 Maankosteusanturiohjelmasi toimii onnistuneesti!
 
 ---
 
