@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) គឺជាកុំព្យូទ័រប្រភេទsingle-board។ អ្នកអាចបន្ថែមឧបករណ៍សេនស័រនិងអាស៊ីដទ័របានដោយប្រើឧបករណ៍និងប្រព័ន្ធបរិស្ថានច្រើនប្រភេទ ហើយសម្រាប់មេរៀនទាំងនេះ ប្រើប្រព័ន្ធបរិស្ថានរឹង called [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html)។ អ្នកនឹងកូដ Pi របស់អ្នក និងចូលដំណើរការសេនស័រ Grove ដោយប្រើ Python។
+ឧបករណ៍ [Raspberry Pi](https://raspberrypi.org) គឺជាកុំព្យូទ័របន្ទះតែមួយ។ អ្នកអាចបន្ថែមឧបករណ៍ចាប់សញ្ញា និងឧបករណ៍បញ្ជាសកម្មភាព ដោយប្រើឧបករណ៍ និងប្រព័ន្ធអេកូឡូស៊ីជាច្រើនប្រភេទ ហើយសម្រាប់មេរៀនទាំងនេះ យើងនឹងប្រើប្រព័ន្ធអេកូឡូស៊ីផ្នែករឹងមួយដែលមានឈ្មោះថា [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html)។ អ្នកនឹងសរសេរកូដសម្រាប់ Pi របស់អ្នក និងចូលប្រើឧបករណ៍ចាប់សញ្ញា Grove ដោយប្រើ Python។
 
-![A Raspberry Pi 4](../../../../../translated_images/km/raspberry-pi-4.fd4590d308c3d456.webp)
+![Raspberry Pi 4](../../../../../translated_images/km/raspberry-pi-4.fd4590d308c3d456.webp)
 
-## ការតំឡើង
+## ការរៀបចំ
 
-បើអ្នកប្រើ Raspberry Pi ជាជំរើស IoT របស់អ្នក អ្នកមានជម្រើសពីរទី - អ្នកអាចធ្វើការតាមមេរៀនទាំងនេះទាំងអស់ និងកូដដោយផ្ទាល់លើ Pi ឬអ្នកអាចភ្ជាប់ពីចម្ងាយទៅ Pi ដែលគ្មានអេក្រង់ និងកូដពីកំព្យូទ័ររបស់អ្នក។
+ប្រសិនបើអ្នកកំពុងប្រើ Raspberry Pi ជាផ្នែករឹង IoT របស់អ្នក អ្នកមានជម្រើសពីរ គឺអាចធ្វើមេរៀនទាំងអស់នេះ និងសរសេរកូដដោយផ្ទាល់នៅលើ Pi ឬអាចភ្ជាប់ពីចម្ងាយទៅកាន់ Pi ដែលដំណើរការដោយគ្មានម៉ូនីទ័រ ក្តារចុច និងកណ្ដុរ ហើយសរសេរកូដពីកុំព្យូទ័ររបស់អ្នក។
 
-មុនចាប់ផ្ដើម អ្នកត្រូវភ្ជាប់ Grove Base Hat ទៅ Pi របស់អ្នកផងដែរ។
+មុនពេលចាប់ផ្តើម អ្នកក៏ត្រូវភ្ជាប់ Grove Base Hat ទៅនឹង Pi របស់អ្នកផងដែរ។
 
-### បេសកកម្ម - តំឡើង
+### កិច្ចការ - ការរៀបចំ
 
-តំឡើង Grove base hat លើ Pi របស់អ្នក និងកំណត់រចនាសម្ព័ន្ធ Pi
+ដំឡើង Grove base hat នៅលើ Pi របស់អ្នក និងកំណត់រចនាសម្ព័ន្ធ Pi
 
-1. ភ្ជាប់ Grove base hat ទៅ Pi របស់អ្នក។ ឈុតភ្លៅនៅលើ hat ត្រូវបានភ្ជាប់លើពាំង GPIO ទាំងអស់នៅលើ Pi ដោយរអិលចុះលើលេខ pin ទាំងអស់ ដើម្បីអង្គុយយ៉ាងរឹងមាំលើមូលដ្ឋាន។ វាអង្គុយលើ Pi ភ្ជាប់វា។
+1. ភ្ជាប់ Grove base hat ទៅនឹង Pi របស់អ្នក។ រន្ធនៅលើ hat នឹងគ្របលើម្ជុល GPIO ទាំងអស់របស់ Pi ដោយរុញចុះតាមម្ជុលរហូតដល់វាជាប់ណែននៅលើបន្ទះ។ វានៅពីលើ Pi និងគ្របវា។
 
-    ![Fitting the grove hat](../../../../../images/pi-grove-hat-fitting.gif)
+    ![ការដំឡើង Grove hat](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. សម្រាច់ថាអ្នកចង់កម្មវិធី Pi របស់អ្នកយ៉ាងដូចម្តេច ហើយទៅផ្នែកពាក់ព័ន្ធខាងក្រោម:
+1. សម្រេចចិត្តថាអ្នកចង់សរសេរកម្មវិធីសម្រាប់ Pi របស់អ្នកតាមរបៀបណា ហើយទៅកាន់ផ្នែកពាក់ព័ន្ធខាងក្រោម៖
 
-    * [ធ្វើការផ្ទាល់លើ Pi](#ធ្វើការផ្ទាល់លើ-pi-របស់អ្នក)
-    * [ចូលប្រើពីចម្ងាយដើម្បីកូដ Pi](#ចូលប្រើពីចម្ងាយដើម្បីកូដ-pi)
+    * [ធ្វើការដោយផ្ទាល់នៅលើ Pi របស់អ្នក](#work-directly-on-your-pi)
+    * [ចូលប្រើពីចម្ងាយដើម្បីសរសេរកូដសម្រាប់ Pi](#remote-access-to-code-the-pi)
 
-### ធ្វើការផ្ទាល់លើ Pi របស់អ្នក
+### ធ្វើការដោយផ្ទាល់នៅលើ Pi របស់អ្នក
 
-បើអ្នកចង់ធ្វើការប្រកបផ្ទាល់លើ Pi អ្នកអាចប្រើកំណែ Desktop នៃ Raspberry Pi OS ហើយតំឡើងឧបករណ៍ទាំងអស់ដែលអ្នកត្រូវការ។
+ប្រសិនបើអ្នកចង់ធ្វើការដោយផ្ទាល់នៅលើ Pi របស់អ្នក អ្នកអាចប្រើកំណែ desktop របស់ Raspberry Pi OS ហើយដំឡើងឧបករណ៍ទាំងអស់ដែលអ្នកត្រូវការ។
 
-#### បេសកកម្ម - ធ្វើការផ្ទាល់លើ Pi របស់អ្នក
+#### កិច្ចការ - ធ្វើការដោយផ្ទាល់នៅលើ Pi របស់អ្នក
 
-ដាក់តំឡើង Pi សម្រាប់អភិវឌ្ឍន៍។
+រៀបចំ Pi របស់អ្នកសម្រាប់ការអភិវឌ្ឍ។
 
-1. អនុវត្តតាមសេចក្ដីណែនាំក្នុង [មគ្គុទេសក៍កំណត់រចនាសម្ព័ន្ធ Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ដើម្បីកំណត់រចនាសម្ព័ន្ធ Pi របស់អ្នក ភ្ជាប់វាទៅកាន់ក្តារចុច/កណ្តុរ/អេក្រង់ ភ្ជាប់វាទៅកាន់បណ្តាញ WiFi រឺអ៊ីធឺណិត ហើយធ្វើឱ្យកម្មវិធីទាន់សម័យ។
+1. អនុវត្តតាមសេចក្ដីណែនាំក្នុង [មគ្គុទ្ទេសក៍រៀបចំ Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ដើម្បីរៀបចំ Pi របស់អ្នក សូមភ្ជាប់វាទៅនឹងក្តារចុច/កណ្ដុរ/និងម៉ូនីទ័រ ភ្ជាប់វាទៅនឹងបណ្តាញ WiFi ឬ Ethernet របស់អ្នក ហើយធ្វើបច្ចុប្បន្នភាពកម្មវិធី។
 
-ដើម្បីកម្មវិធី Pi ដោយប្រើ Grove sensors និង actuators អ្នកត្រូវតែដំឡើងកម្មវិធីគូរលើកដើម្បីអាចសរសេរកូដឧបករណ៍ ហើយមានបណ្ណាល័យនិងឧបករណ៍ជាច្រើនដែលប្រតិបត្តិការជាមួយរឹង Grove។
+ដើម្បីសរសេរកម្មវិធីសម្រាប់ Pi ដោយប្រើឧបករណ៍ចាប់សញ្ញា និងឧបករណ៍បញ្ជាសកម្មភាព Grove អ្នកត្រូវដំឡើងកម្មវិធីកែសម្រួលមួយ ដើម្បីអាចសរសេរកូដឧបករណ៍ ព្រមទាំងបណ្ណាល័យ និងឧបករណ៍ផ្សេងៗដែលធ្វើអន្តរកម្មជាមួយផ្នែករឹង Grove។
 
-1. បន្ទាប់ពី Pi របស់អ្នកបានដំណើរការឡើងវិញ អើព្រីម Terminal ដោយចុចរូបតំណាង **Terminal** នៅមើលបញ្ជីម៉ឺនុយខាងលើ ឬជ្រើស *Menu -> Accessories -> Terminal*
+1. បន្ទាប់ពី Pi របស់អ្នកបានចាប់ផ្ដើមឡើងវិញ សូមបើក Terminal ដោយចុចលើរូបតំណាង **Terminal** នៅលើរបារម៉ឺនុយខាងលើ ឬជ្រើសរើស *ម៉ឺនុយ -> គ្រឿងបន្លាស់ -> Terminal*
 
-1. រត់ពាក្យបញ្ជាទាំងនេះដើម្បីធានាថាកម្មវិធីប្រតិបត្តិការនិងកម្មវិធីដែលបានដំឡើងទាន់សម័យ៖
+1. ដំណើរការពាក្យបញ្ជាខាងក្រោម ដើម្បីធានាថា OS និងកម្មវិធីដែលបានដំឡើងទាន់សម័យ៖
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. រត់ពាក្យបញ្ជាទាំងនេះដើម្បីដំឡើងបណ្ណាល័យទាំងអស់ដែលចាំបាច់សម្រាប់រឹង Grove:
+1. ដំណើរការពាក្យបញ្ជាខាងក្រោម ដើម្បីដំឡើងបណ្ណាល័យទាំងអស់ដែលត្រូវការសម្រាប់ផ្នែករឹង Grove៖
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@
     sudo raspi-config nonint do_i2c 0
     ```
 
-    វាស្តារដោយដំឡើង Git រួមជាមួយ Pip ដើម្បីដំឡើងកញ្ចប់ Python។
+    ដំណើរការនេះចាប់ផ្ដើមដោយដំឡើង Git រួមជាមួយ Pip សម្រាប់ដំឡើងកញ្ចប់ Python។
 
-    មុខងារដ៏មានអំណាចមួយនៃ Python គឺភាពអាចដំឡើង [កញ្ចប់ Pip](https://pypi.org) - គឺជាកញ្ចប់កូដដែលសរសេរដោយអ្នកផ្សេង និងបានផ្សាយនៅលើអ៊ីនធឺណិត។ អ្នកអាចដំឡើងកញ្ចប់ Pip មួយនៅលើកុំព្យូទ័ររបស់អ្នកជាមួយពាក្យបញ្ជាមួយ ហើយប្រើកញ្ចប់នោះក្នុងកូដរបស់អ្នក។
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    កញ្ចប់ Python Grove របស់ Seeed ត្រូវបានដំឡើងពីប្រភព។ ពាក្យបញ្ជាទាំងនេះនឹងចម្លង repo ដែលមានកូដប្រភពសម្រាប់កញ្ចប់នេះ ហើយដំឡើងវាទៅក្នុងតំបន់ក្នុងមូលដ្ឋាន។
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 ដើមពីការដំឡើងកញ្ចប់ វានឹងអាចប្រើបានទូទាំងកុំព្យូទ័ររបស់អ្នក ហើយនេះអាចបណ្តាលឲ្យមានបញ្ហាជាមួយព្រៀវរបស់កញ្ចប់ - ដូចជា​កម្មវិធី​មួយ​ផ្អែកលើ​កំណែ​មួយ​នៃ​កញ្ចប់​ដែល​ផាត់​ធ្វើ​ឲ្យ​ខូច​ពេលដែល​អ្នក​ដំឡើង​កំណែ​ថ្មី​សម្រាប់​កម្មវិធី​ផ្សេង​ទៀត។ ដើម្បីដោះស្រាយបញ្ហានេះ អ្នកអាចប្រើ [បរិស្ថាន Python សម្រាប់កីឡាអវត្ដម](https://docs.python.org/3/library/venv.html) ដែលជាការចម្លង Python នៅក្នុងថតផ្ទាល់មួយ និងពេលដែលអ្នកដំឡើងកញ្ចប់ Pip វានឹងត្រូវដំឡើងក្នុងថតនោះតែប៉ុណ្ណោះ។ អ្នកមិនត្រូវប្រើបរិស្ថានវីនុអាល់នៅពេលប្រើ Pi ទេ។ ស្គ្រីបដំឡើង Grove នឹងដំឡើងកញ្ចប់ Python Grove ទាំងមូលនៅលើប្រព័ន្ធ ដូច្នេះដើម្បីប្រើបរិស្ថានវីនុអាល់ អ្នកត្រូវតែបង្កើតវីនុអាល់ហើយដំឡើងកញ្ចប់ Grove ជាថ្មីនៅក្នុងបរិស្ថាននោះ។ វាងាយស្រួលជាងក្នុងការប្រើកញ្ចប់ទូទៅជាវិធីសាស្រ្តពិសេស ពីព្រោះអ្នកអភិវឌ្ឍ Pi ច្រើននឹងដុត SD card ស្អាតសម្រាប់គម្រោងនីមួយៗ។
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    ចុងក្រោយ វាអនុញ្ញាតអ៊ីនធ្វែរ I<sup>2</sup>C។
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. ផ្ដើមឡើងវិញ Pi ដោយប្រើម៉ឺនុយ ឬរត់ពាក្យបញ្ជានៅ Terminal ដូចខាងក្រោម៖
+1. ចាប់ផ្ដើម Pi ឡើងវិញ ដោយប្រើម៉ឺនុយ ឬដំណើរការពាក្យបញ្ជាខាងក្រោមក្នុង Terminal៖
 
     ```sh
     sudo reboot
     ```
 
-1. បន្ទាប់ពី Pi បានរត់ឡើងវិញ ម្ដងទៀតបើក Terminal ហើយរត់ពាក្យបញ្ជាដើម្បីដំឡើង [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - គឺជាយន្តករណ៍សរសេរកូដដែលអ្នកនឹងប្រើសម្រាប់សរសេរកូដឧបករណ៍អ្នកជាមួយ Python ។
+1. បន្ទាប់ពី Pi បានចាប់ផ្ដើមឡើងវិញ សូមបើក Terminal ឡើងវិញ ហើយដំណើរការពាក្យបញ្ជាខាងក្រោម ដើម្បីដំឡើង [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - នេះគឺជាកម្មវិធីកែសម្រួលដែលអ្នកនឹងប្រើដើម្បីសរសេរកូដឧបករណ៍របស់អ្នកជា Python។
 
     ```sh
     sudo apt install code
     ```
 
-    បន្ទាប់ពីដំឡើងរួច VS Code នឹងមាននៅក្នុងម៉ឺនុយខាងលើ។
+    បន្ទាប់ពីដំឡើងរួច VS Code នឹងអាចបើកបានពីម៉ឺនុយខាងលើ។
 
-    > 💁 អ្នកអាចប្រើ IDE Python ឬកម្មវិធីកែសម្រួលណាមួយសម្រាប់មេរៀនទាំងនេះបាន បើអ្នកមានឧបករណ៍ដែលចូលចិត្ត ប៉ុន្តែមេរៀនទាំងនេះនឹងផ្តល់ការណែនាំផ្អែកលើការប្រើ VS Code។
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. តំឡើង Pylance។ វាជា​កម្មវិធីបន្ថែមសម្រាប់ VS Code ដែលផ្តល់​ជំនួយភាសា Python។ សូមយោងទៅ [ឯកសារកម្មវិធីបន្ថែម Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) សម្រាប់ការណែនាំពីការដំឡើងកម្មវិធីបន្ថែមនេះនៅក្នុង VS Code។
+1. ដំឡើង Pylance។ នេះជាផ្នែកបន្ថែមសម្រាប់ VS Code ដែលផ្ដល់ការគាំទ្រភាសា Python។ សូមមើល [ឯកសារណែនាំអំពីផ្នែកបន្ថែម Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) សម្រាប់សេចក្ដីណែនាំអំពីការដំឡើងផ្នែកបន្ថែមនេះក្នុង VS Code។
 
-### ចូលប្រើពីចម្ងាយដើម្បីកូដ Pi
+### ចូលប្រើពីចម្ងាយដើម្បីសរសេរកូដសម្រាប់ Pi
 
-ជំនួសជាការសរសេរកូដដោយផ្ទាល់លើ Pi វាអាចបញ្ចូលជាម៉ូដ 'headless' ដែលគ្មានការភ្ជាប់ក្តារចុច/កណ្តុរ/អេក្រង់ ហើយកំណត់រចនាសម្ព័ន្ធនិងរក់សរសេរកូដពីកុំព្យូទ័ររបស់អ្នក ដោយប្រើ Visual Studio Code។
+ជំនួសឱ្យការសរសេរកូដដោយផ្ទាល់នៅលើ Pi អ្នកអាចឱ្យវាដំណើរការដោយគ្មានម៉ូនីទ័រ ក្តារចុច/កណ្ដុរ/និងម៉ូនីទ័រ ហើយកំណត់រចនាសម្ព័ន្ធ និងសរសេរកូដនៅលើវាពីកុំព្យូទ័ររបស់អ្នក ដោយប្រើ Visual Studio Code។
 
-#### កំណត់រចនាសម្ព័ន្ធ Pi OS
+#### រៀបចំ Pi OS
 
-ដើម្បីកូដពីចម្ងាយ Pi OS ត្រូវត្រូវបានដំឡើងលើកាត SD។
+ដើម្បីសរសេរកូដពីចម្ងាយ ត្រូវដំឡើង Pi OS នៅលើកាត SD។
 
-##### បេសកកម្ម - កំណត់រចនាសម្ព័ន្ធ Pi OS
+##### កិច្ចការ - រៀបចំ Pi OS
 
-កំណត់រចនាសម្ព័ន្ធ headless Pi OS។
+រៀបចំ Pi OS ដែលដំណើរការដោយគ្មានម៉ូនីទ័រ។
 
-1. ទាញយក **Raspberry Pi Imager** ពី [ទំព័រម៉ាស៊ីនផ្សាយរបស់ Raspberry Pi OS](https://www.raspberrypi.org/software/) ហើយដំឡើងវា។
+1. ទាញយក **Raspberry Pi Imager** ពី [ទំព័រកម្មវិធី Raspberry Pi OS](https://www.raspberrypi.org/software/) ហើយដំឡើងវា
 
-1. ដាក់កាត SD ទៅកុំព្យូទ័ររបស់អ្នក ប្រើស្វយបន្ទុកប្តូរវានៅករណីចាំបាច់។
+1. បញ្ចូលកាត SD ទៅក្នុងកុំព្យូទ័ររបស់អ្នក ដោយប្រើអាដាប់ទ័រប្រសិនបើចាំបាច់
 
 1. បើក Raspberry Pi Imager
 
-1. នៅក្នុង Raspberry Pi Imager ជ្រើសប៊ូតុង **CHOOSE OS** រួចជ្រើស *Raspberry Pi OS (Other)* បន្ទាប់មកជ្រើស *Raspberry Pi OS Lite (32-bit)*
+1. នៅក្នុង Raspberry Pi Imager សូមជ្រើសរើសប៊ូតុង **CHOOSE OS** បន្ទាប់មកជ្រើសរើស *Raspberry Pi OS (ផ្សេងទៀត)*, បន្ទាប់មកជ្រើសរើស *Raspberry Pi OS Lite (32-bit)*
 
-    ![The Raspberry Pi Imager with Raspberry Pi OS Lite selected](../../../../../translated_images/km/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager ដែលបានជ្រើសរើស Raspberry Pi OS Lite](../../../../../translated_images/km/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite គឺជាកំណែរបស់ Raspberry Pi OS ដែលគ្មាន UI តុបតែង ឬឧបករណ៍ UI ជាគ្រឿងផ្សេងៗ។ ពួកវា​មិន​ចាំបាច់​សម្រាប់ headless Pi និងធ្វើឲ្យការដំឡើងតូចជាង និងបង្កើតឡើងយ៉ាងលឿនជាង។
+    > 💁 Raspberry Pi OS Lite គឺជាកំណែរបស់ Raspberry Pi OS ដែលមិនមាន UI ផ្ទៃតុ ឬឧបករណ៍ផ្អែកលើ UI ទេ។ វាមិនចាំបាច់សម្រាប់ Pi ដែលដំណើរការដោយគ្មានម៉ូនីទ័រទេ ហើយធ្វើឱ្យការដំឡើងមានទំហំតូចជាងមុន និងពេលចាប់ផ្ដើមលឿនជាងមុន។
 
-1. ជ្រើសប៊ូតុង **CHOOSE STORAGE** រួចជ្រើសកាត SD របស់អ្នក។
+1. ជ្រើសរើសប៊ូតុង **CHOOSE STORAGE** បន្ទាប់មកជ្រើសរើសកាត SD របស់អ្នក
 
-1. បើក **Advanced Options** ដោយចុច `Ctrl+Shift+X`។ ជម្រើសទាំងនេះអាចអនុញ្ញាតឲ្យកំណត់រចនាសម្ព័ន្ធជាមុនសម្រាប់ Raspberry Pi OS មុនពេលដំឡើងទៅកាត SD។
+1. បើក **Advanced Options** ដោយចុច `Ctrl+Shift+X`។ ជម្រើសទាំងនេះអនុញ្ញាតឱ្យកំណត់រចនាសម្ព័ន្ធ Raspberry Pi OS មួយចំនួនជាមុន មុនពេលសរសេរវាទៅកាន់កាត SD។
 
-    1. ពិនិត្យប្រអប់ **Enable SSH** ហើយកំណត់ពាក្យសម្ងាត់សម្រាប់អ្នកប្រើ `pi`។ នេះជាពាក្យសម្ងាត់ដែលអ្នកនឹងប្រើចូលទៅ Pi បន្ទាប់មក។
+    1. ធីកប្រអប់ **Enable SSH** ហើយកំណត់ពាក្យសម្ងាត់សម្រាប់ `pi` អ្នកប្រើ។ នេះគឺជាពាក្យសម្ងាត់ដែលអ្នកនឹងប្រើដើម្បីចូលទៅកាន់ Pi នៅពេលក្រោយ។
 
-    1. ប្រសិនបើអ្នកមានផែនការភ្ជាប់ Pi ជាមួយ WiFi ពិនិត្យប្រអប់ **Configure WiFi** ហើយបញ្ចូល WiFi SSID និងពាក្យសម្ងាត់របស់អ្នក ផងដែរជ្រើសប្រទេសរបស់អ្នកសម្រាប់ WiFi។ អ្នកមិនចាំបាច់ធ្វើចំណោមនេះ ប្រសិនបើអ្នកប្រើខ្សែកាប Ethernet ទេ។ ត្រូវប្រាកដថាបណ្តាញដែលអ្នកភ្ជាប់ទៅគឺដូចគ្នានឹងដែលកុំព្យូទ័ររបស់អ្នកស្ថិតនៅលើ។
+    1. ប្រសិនបើអ្នកមានគម្រោងភ្ជាប់ទៅ Pi តាមរយៈ WiFi សូមធីកប្រអប់ **Configure WiFi** ហើយបញ្ចូល SSID និងពាក្យសម្ងាត់ WiFi របស់អ្នក ព្រមទាំងជ្រើសរើសប្រទេស WiFi របស់អ្នក។ អ្នកមិនចាំបាច់ធ្វើដូច្នេះទេ ប្រសិនបើអ្នកនឹងប្រើខ្សែ Ethernet។ ត្រូវប្រាកដថាបណ្តាញដែលអ្នកភ្ជាប់គឺជាបណ្តាញតែមួយដែលកុំព្យូទ័ររបស់អ្នកកំពុងប្រើ។
 
-    1. ពិនិត្យប្រអប់ **Set locale settings** ហើយកំណត់ប្រទេស និងម៉ោងជាTimezone របស់អ្នក។
+    1. ធីកប្រអប់ **Set locale settings** ហើយកំណត់ប្រទេស និងតំបន់ម៉ោងរបស់អ្នក
 
-    1. ជ្រើសប៊ូតុង **SAVE**
+    1. ជ្រើសរើសប៊ូតុង **SAVE** ។
 
-1. ជ្រើសប៊ូតុង **WRITE** ដើម្បីសរសេរកម្មប្រតិបត្តិការ OS ទៅកាត SD។ ប្រសិនបើអ្នកប្រើ macOS អ្នកនឹងត្រូវបានស្នើសុំបញ្ចូលពាក្យសម្ងាត់ ដោយសារឧបករណ៍ក្រោមគ្រប់គ្រងការសរសេររូបភាពភាសារក្នុងថាសដែលត្រូវការចូលដំណើរការសិទ្ធិជាម្ចាស់។
+1. ជ្រើសរើសប៊ូតុង **WRITE** ដើម្បីសរសេរ OS ទៅកាន់កាត SD។ ប្រសិនបើអ្នកកំពុងប្រើ macOS អ្នកនឹងត្រូវបានស្នើឱ្យបញ្ចូលពាក្យសម្ងាត់របស់អ្នក ព្រោះឧបករណ៍មូលដ្ឋានដែលសរសេររូបភាពថាសត្រូវការសិទ្ធិចូលប្រើកម្រិតខ្ពស់។
 
-OS នឹងត្រូវបានសរសេរទៅកាត SD ហើយបន្ទាប់ពីបញ្ចប់ កាតនឹងត្រូវបានបញ្ចេញដោយ OS ហើយអ្នកនឹងបានជូនដំណឹង។ ដកកាត SD ពីកុំព្យូទ័រអូររបស់អ្នកដាក់វាទៅ Pi បើកភ្លើង Pi ហើយរង់ចាំប្រមាណរយៈពេល 2នាទីសម្រាប់វាការចាប់ផ្ដើមឡើងវិញបានយ៉ាងត្រឹមត្រូវ។
+OS នឹងត្រូវបានសរសេរទៅកាន់កាត SD ហើយនៅពេលបញ្ចប់ OS នឹងដកកាតចេញ ហើយជូនដំណឹងដល់អ្នក។ ដកកាត SD ចេញពីកុំព្យូទ័រ បញ្ចូលវាទៅក្នុង Pi បើកថាមពល Pi ហើយរង់ចាំប្រហែល 2 នាទី ដើម្បីឱ្យវាចាប់ផ្ដើមបានត្រឹមត្រូវ។
 
 #### ភ្ជាប់ទៅ Pi
 
-ជំហានបន្ទាប់គឺចូលប្រើ Pi ពីចម្ងាយ។ អ្នកអាចធ្វើបានក្នុងការប្រើ `ssh` ដែលមាននៅលើ macOS, Linux និងកំណែថ្មីនៃ Windows។
+ជំហានបន្ទាប់គឺចូលប្រើ Pi ពីចម្ងាយ។ អ្នកអាចធ្វើដូច្នេះដោយប្រើ `ssh`ដែលមាននៅលើ macOS, Linux និង Windows កំណែថ្មីៗ។
 
-##### បេសកកម្ម - ភ្ជាប់ទៅ Pi
+##### កិច្ចការ - ភ្ជាប់ទៅ Pi
 
 ចូលប្រើ Pi ពីចម្ងាយ។
 
-1. បើក Terminal ឬ Command Prompt ហើយបញ្ចូលពាក្យបញ្ជាតាមខាងក្រោមដើម្បីភ្ជាប់ទៅ Pi:
+1. បើក Terminal ឬ Command Prompt ហើយបញ្ចូលពាក្យបញ្ជាខាងក្រោម ដើម្បីភ្ជាប់ទៅ Pi៖
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    ប្រសិនបើអ្នកប្រើ Windows មានកំណែចាស់មួយដែលមិនមាន `ssh` តម្លើង អ្នកអាចប្រើ OpenSSH។ អ្នកអាចស្វែងរកការណែនាំដំឡើងនៅក្នុង [ឯកសារដំឡើង OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn)។
+    ប្រសិនបើអ្នកកំពុងប្រើ Windows កំណែចាស់ដែលមិនមាន `ssh` បានដំឡើង អ្នកអាចប្រើ OpenSSH បាន។ អ្នកអាចស្វែងរកសេចក្ដីណែនាំអំពីការដំឡើងនៅក្នុង [ឯកសារណែនាំអំពីការដំឡើង OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. វានឹងភ្ជាប់ទៅ Pi ហើយស្នើសុំពាក្យសម្ងាត់។
+1. វាគួរតែភ្ជាប់ទៅ Pi របស់អ្នក ហើយស្នើឱ្យបញ្ចូលពាក្យសម្ងាត់។
 
-    ការស្វែងរកកុំព្យូទ័រនៅលើបណ្តាញរបស់អ្នកដោយប្រើ `<hostname>.local` គឺជារឿងថ្មីមួយសម្រាប់ Linux និង Windows។ ប្រសិនបើអ្នកប្រើ Linux ឬ Windows ហើយទទួលការកំហុសថា Hostname មិនត្រូវបានរកឃើញ អ្នកត្រូវតែដំឡើងកម្មវិធីបន្ថែមដើម្បីអនុញ្ញាតឲ្យធ្វើការបណ្តាញ ZeroConf (ដែល Apple គេស្គាល់ថាជา Bonjour):
+    ការស្វែងរកកុំព្យូទ័រនៅលើបណ្តាញរបស់អ្នកដោយប្រើ `<hostname>.local` គឺជាមុខងារដែលទើបតែមាននៅក្នុង Linux និង Windows។ ប្រសិនបើអ្នកកំពុងប្រើ Linux ឬ Windows ហើយមានកំហុសណាមួយអំពីការរកមិនឃើញ Hostname អ្នកត្រូវដំឡើងកម្មវិធីបន្ថែម ដើម្បីបើកដំណើរការបណ្តាញ ZeroConf (ដែល Apple ហៅថា Bonjour ផងដែរ):
 
-    1. បើអ្នកប្រើ Linux ដំឡើង Avahi ដោយប្រើពាក្យបញ្ជាខាងក្រោម:
+    1. ប្រសិនបើអ្នកកំពុងប្រើ Linux សូមដំឡើង Avahi ដោយប្រើពាក្យបញ្ជាខាងក្រោម៖
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. ប្រសិនបើអ្នកប្រើ Windows វិធីងាយជាងគេលើការអនុញ្ញាត ZeroConf គឺដំឡើង [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999)។ អ្នកអាចដំឡើង [iTunes សម្រាប់ Windows](https://www.apple.com/itunes/download/) ដើម្បីទទួលបានកំណែថ្មីនៃឧបករណ៍នេះ (ដែលមិនមានជាម៉ូឌុលបែក).
+    1. ប្រសិនបើអ្នកកំពុងប្រើ Windows វិធីងាយស្រួលបំផុតក្នុងការបើក ZeroConf គឺដំឡើង [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999)។ អ្នកក៏អាចដំឡើង [iTunes for Windows](https://www.apple.com/itunes/download/) ដើម្បីទទួលបានកំណែថ្មីជាងនេះនៃឧបករណ៍ប្រើប្រាស់ (ដែលមិនមានជាកម្មវិធីឯករាជ្យទេ).
 
-    > 💁 ប្រសិនបើអ្នកមិនអាចភ្ជាប់ដោយប្រើ `raspberrypi.local` អ្នកអាចប្រើអាសយដ្ឋាន IP របស់ Pi។ សូមយោងទៅ [ឯកសារអំពីអាសយដ្ឋាន IP Raspberry Pi](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) សម្រាប់ការណែនាំពីវិធីនានាក្នុងការស្វែងរកអាសយដ្ឋាន IP។
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. បញ្ចូលពាក្យសម្ងាត់ដែលអ្នកកំណត់នៅក្នុង Advanced Options របស់ Raspberry Pi Imager
+1. បញ្ចូលពាក្យសម្ងាត់ដែលអ្នកបានកំណត់ក្នុង Advanced Options របស់ Raspberry Pi Imager
 
 #### កំណត់រចនាសម្ព័ន្ធកម្មវិធីនៅលើ Pi
 
-បន្ទាប់ពីអ្នកភ្ជាប់ទៅ Pi អ្នកត្រូវតែធ្វើឲ្យប្រាកដថាកម្មវិធីប្រតិបត្តិការ OS ទាន់សម័យហើយដំឡើងបណ្ណាល័យនិងឧបករណ៍ផ្សេងៗដែលប្រតិបត្តិការជាមួយរឹង Grove។
+នៅពេលអ្នកបានភ្ជាប់ទៅ Pi ហើយ អ្នកត្រូវធានាថា OS ទាន់សម័យ ហើយដំឡើងបណ្ណាល័យ និងឧបករណ៍ផ្សេងៗដែលធ្វើអន្តរកម្មជាមួយផ្នែករឹង Grove។
 
-##### បេសកកម្ម - កំណត់រចនាសម្ព័ន្ធកម្មវិធីលើ Pi
+##### កិច្ចការ - កំណត់រចនាសម្ព័ន្ធកម្មវិធីនៅលើ Pi
 
-កំណត់រចនាសម្ព័ន្ធកម្មវិធី Pi ដែលបានដំឡើង និង ដំឡើងបណ្ណាល័យ Grove។
+កំណត់រចនាសម្ព័ន្ធកម្មវិធីដែលបានដំឡើងនៅលើ Pi និងដំឡើងបណ្ណាល័យ Grove។
 
-1. ពីសេស្យុង `ssh` របស់អ្នក រត់ពាក្យបញ្ជាតាមដូចខាងក្រោមដើម្បីអាប់ដេតហើយផ្ដើមឡើងវិញ Pi:
+1. ពីសម័យ `ssh` របស់អ្នក សូមដំណើរការពាក្យបញ្ជាខាងក្រោម ដើម្បីធ្វើបច្ចុប្បន្នភាព រួចចាប់ផ្ដើម Pi ឡើងវិញ៖
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi នឹងត្រូវបានអាប់ដេត និងផ្ដើមឡើងវិញ។ សេស្យុង `ssh` នឹងបញ្ចប់ពេល Pi ផ្ដើមឡើងវិញ ដូច្នេះចាកចេញសម្រាប់ប្រមាណ 30 វិនាទី ហើយភ្ជាប់ឡើងវិញ។
+    Pi នឹងត្រូវបានធ្វើបច្ចុប្បន្នភាព និងចាប់ផ្ដើមឡើងវិញ។ សម័យ `ssh` នឹងបញ្ចប់នៅពេល Pi ចាប់ផ្ដើមឡើងវិញ ដូច្នេះទុកវាប្រហែល 30 វិនាទី រួចភ្ជាប់ឡើងវិញ។
 
-1. ពីសេស្យុង `ssh` ដែលភ្ជាប់ឡើងវិញ រត់ពាក្យបញ្ជាទាំងនេះដើម្បីដំឡើងបណ្ណាល័យទាំងអស់ចាំបាច់សម្រាប់រឹង Grove:
+1. ពីសម័យ `ssh` ដែលបានភ្ជាប់ឡើងវិញ សូមដំណើរការពាក្យបញ្ជាខាងក្រោម ដើម្បីដំឡើងបណ្ណាល័យទាំងអស់ដែលត្រូវការសម្រាប់ផ្នែករឹង Grove៖
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@ OS នឹងត្រូវបានសរសេរទៅកាត SD ហើយ�
     sudo raspi-config nonint do_i2c 0
     ```
 
-    វាស្តារដោយដំឡើង Git រួមជាមួយ Pip ដើម្បីដំឡើងកញ្ចប់ Python។
+    ដំណើរការនេះចាប់ផ្ដើមដោយដំឡើង Git រួមជាមួយ Pip សម្រាប់ដំឡើងកញ្ចប់ Python។
 
-    មុខងារដ៏មានអំណាចមួយនៃ Python គឺភាពអាចដំឡើង [កញ្ចប់ Pip](https://pypi.org) - គឺជាកញ្ចប់កូដដែលសរសេរដោយអ្នកផ្សេង និងបានផ្សាយនៅលើអ៊ីនធឺណិត។ អ្នកអាចដំឡើងកញ្ចប់ Pip មួយនៅលើកុំព្យូទ័ររបស់អ្នកជាមួយពាក្យបញ្ជាមួយ ហើយប្រើកញ្ចប់នោះក្នុងកូដរបស់អ្នក។
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    កញ្ចប់ Python Grove របស់ Seeed ត្រូវបានដំឡើងពីប្រភព។ ពាក្យបញ្ជាទាំងនេះនឹងចម្លង repo ដែលមានកូដប្រភពសម្រាប់កញ្ចប់នេះ ហើយដំឡើងវាទៅក្នុងតំបន់ក្នុងមូលដ្ឋាន។
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 ដើមពីការដំឡើងកញ្ចប់ វានឹងអាចប្រើបានទូទាំងកុំព្យូទ័ររបស់អ្នក ហើយនេះអាចបណ្តាលឲ្យមានបញ្ហាជាមួយព្រៀវរបស់កញ្ចប់ - ដូចជា​កម្មវិធី​មួយ​ផ្អែកលើ​កំណែ​មួយ​នៃ​កញ្ចប់​ដែល​ផាត់​ធ្វើ​ឲ្យ​ខូច​ពេលដែល​អ្នក​ដំឡើង​កំណែ​ថ្មី​សម្រាប់​កម្មវិធី​ផ្សេង​ទៀត។ ដើម្បីដោះស្រាយបញ្ហានេះ អ្នកអាចប្រើ [បរិស្ថាន Python សម្រាប់កីឡាអវត្ដម](https://docs.python.org/3/library/venv.html) ដែលជាការចម្លង Python នៅក្នុងថតផ្ទាល់មួយ និងពេលដែលអ្នកដំឡើងកញ្ចប់ Pip វានឹងត្រូវដំឡើងក្នុងថតនោះតែប៉ុណ្ណោះ។ អ្នកមិនត្រូវប្រើបរិស្ថានវីនុអាល់នៅពេលប្រើ Pi ទេ។ ស្គ្រីបដំឡើង Grove នឹងដំឡើងកញ្ចប់ Python Grove ទាំងមូលនៅលើប្រព័ន្ធ ដូច្នេះដើម្បីប្រើបរិស្ថានវីនុអាល់ អ្នកត្រូវតែបង្កើតវីនុអាល់ហើយដំឡើងកញ្ចប់ Grove ជាថ្មីនៅក្នុងបរិស្ថាននោះ។ វាងាយស្រួលជាងក្នុងការប្រើកញ្ចប់ទូទៅជាវិធីសាស្រ្តពិសេស ពីព្រោះអ្នកអភិវឌ្ឍ Pi ច្រើននឹងដុត SD card ស្អាតសម្រាប់គម្រោងនីមួយៗ។
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    ចុងក្រោយ វាអនុញ្ញាតអ៊ីនធ្វែរ I<sup>2</sup>C។
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. ផ្ដើមឡើងវិញ Pi ដោយរត់ពាក្យបញ្ជាដូចខាងក្រោម៖
+1. ចាប់ផ្ដើម Pi ឡើងវិញ ដោយដំណើរការពាក្យបញ្ជាខាងក្រោម៖
 
     ```sh
     sudo reboot
     ```
 
-    សេស្យុង `ssh` នឹងបញ្ចប់ពេល Pi ផ្ដើមឡើងវិញ។ មិនចាំបាច់ភ្ជាប់ឡើងវិញទេ។
+    សម័យ `ssh` នឹងបញ្ចប់នៅពេល Pi ចាប់ផ្ដើមឡើងវិញ។ មិនចាំបាច់ភ្ជាប់ឡើងវិញទេ។
 
-#### កំណត់រចនាសម្ព័ន្ធ VS Code សម្រាប់ចូលប្រើពីចម្ងាយ
+#### កំណត់រចនាសម្ព័ន្ធ VS Code សម្រាប់ការចូលប្រើពីចម្ងាយ
 
-បន្ទាប់ពីការកំណត់រចនាសម្ព័ន្ធ Pi រួច អ្នកអាចភ្ជាប់វាទៅដោយប្រើ Visual Studio Code (VS Code) ពីកុំព្យូទ័ររបស់អ្នក - វាជាកម្មវិធីកែសម្រួលអត្ថបទឥតគិតថ្លៃសម្រាប់អ្នកអភិវឌ្ឍដែលអ្នកនឹងប្រើសម្រាប់សរសេរកូដឧបករណ៍ជាមួយ Python។
+នៅពេល Pi ត្រូវបានកំណត់រចនាសម្ព័ន្ធរួច អ្នកអាចភ្ជាប់ទៅវាដោយប្រើ Visual Studio Code (VS Code) ពីកុំព្យូទ័ររបស់អ្នក - នេះគឺជាកម្មវិធីកែសម្រួលអត្ថបទសម្រាប់អ្នកអភិវឌ្ឍន៍ដោយឥតគិតថ្លៃ ដែលអ្នកនឹងប្រើដើម្បីសរសេរកូដឧបករណ៍របស់អ្នកជា Python។
 
-##### បេសកកម្ម - កំណត់រចនាសម្ព័ន្ធ VS Code សម្រាប់ចូលប្រើពីចម្ងាយ
+##### កិច្ចការ - កំណត់រចនាសម្ព័ន្ធ VS Code សម្រាប់ការចូលប្រើពីចម្ងាយ
 
-ដំឡើងកម្មវិធីចាំបាច់ និងភ្ជាប់ពីចម្ងាយទៅ Pi របស់អ្នក។
-1. ដំឡើង VS Code លើកុំព្យូទ័ររបស់អ្នកដោយអនុវត្តតាម [ឯកសារ VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+ដំឡើងកម្មវិធីដែលត្រូវការ និងភ្ជាប់ទៅ Pi របស់អ្នកពីចម្ងាយ។
 
-1. អនុវត្តការណែនាំក្នុង [ឯកសារអភិវឌ្ឍន៍ពីចម្ងាយ VS Code ជាមួយ SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) ដើម្បីដំឡើងបង្គោលដែលត្រូវការ
+1. ដំឡើង VS Code នៅលើកុំព្យូទ័ររបស់អ្នក ដោយអនុវត្តតាម [ឯកសារណែនាំអំពី VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. ធ្វើតាមការណែនាំដូចគ្នា ដើម្បីភ្ជាប់ VS Code ទៅកាន់ Pi
+1. អនុវត្តតាមសេចក្ដីណែនាំក្នុង [ឯកសារណែនាំអំពី VS Code Remote Development using SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) ដើម្បីដំឡើងសមាសធាតុដែលត្រូវការ
 
-1. នៅពេលបានភ្ជាប់រួច សូមអនុវត្តតាមការណែនាំ [ការគ្រប់គ្រងបន្ថែម](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) ដើម្បីដំឡើងបន្ថែម [Pylance extension](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ឆ្ងាយទៅលើ Pi
+1. អនុវត្តតាមសេចក្ដីណែនាំដូចគ្នា ដើម្បីភ្ជាប់ VS Code ទៅ Pi
 
-## សួស្តី​ពិភពលោក
+1. បន្ទាប់ពីបានភ្ជាប់រួច សូមអនុវត្តតាម [សេចក្ដីណែនាំអំពីការគ្រប់គ្រងផ្នែកបន្ថែម](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) ដើម្បីដំឡើង [ផ្នែកបន្ថែម Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ពីចម្ងាយទៅកាន់ Pi
 
-វាជាទំនៀមទម្លាប់ពេលចាប់ផ្តើមជាមួយភាសាកម្មវិធីឬបច្ចេកវិទ្យាថ្មី មួយក្នុងការបង្កើតកម្មវិធី 'សួស្តី​ពិភពលោក' - ជាកម្មវិធីតូចមួយដែលបង្ហាញអ្វីមួយដូចជា `"Hello World"` ដើម្បីបង្ហាញថា​ឧបករណ៍ទាំងអស់​បានកំណត់ត្រឹមត្រូវ។
+## សួស្តី ពិភពលោក
 
-កម្មវិធី Hello World សម្រាប់ Pi នឹងធានាថាអ្នកបានដំឡើង Python និង Visual Studio Code ត្រឹមត្រូវរួចរាល់។
+តាមប្រពៃណី នៅពេលចាប់ផ្ដើមរៀនភាសាសរសេរកម្មវិធី ឬបច្ចេកវិទ្យាថ្មី គេបង្កើតកម្មវិធី «សួស្តី ពិភពលោក» មួយ ដែលជាកម្មវិធីតូចមួយបង្ហាញអ្វីមួយដូចជាអត្ថបទ `"Hello World"` ដើម្បីបង្ហាញថាឧបករណ៍ទាំងអស់ត្រូវបានកំណត់រចនាសម្ព័ន្ធត្រឹមត្រូវ។
 
-កម្មវិធីនេះនឹងស្ថិតនៅក្នុងថតឈ្មោះ `nightlight` ហើយវានឹងត្រូវប្រើឡើងវិញជាមួយកូដផ្សេងៗនៅក្នុងផ្នែកបន្ទាប់នៃបេសកកម្មនេះដើម្បីបង្កើតកម្មវិធី nightlight។
+កម្មវិធី Hello World សម្រាប់ Pi នឹងធានាថា Python និង Visual Studio Code ត្រូវបានដំឡើងត្រឹមត្រូវ។
 
-### បេសកកម្ម - សួស្តី​ពិភពលោក
+កម្មវិធីនេះនឹងស្ថិតនៅក្នុងថតមួយដែលមានឈ្មោះថា `nightlight`ហើយវានឹងត្រូវបានប្រើឡើងវិញជាមួយកូដផ្សេងៗក្នុងផ្នែកបន្ទាប់នៃកិច្ចការនេះ ដើម្បីបង្កើតកម្មវិធីភ្លើងរាត្រី។
+
+### កិច្ចការ - សួស្តី ពិភពលោក
 
 បង្កើតកម្មវិធី Hello World។
 
-1. បើក VS Code, មុខងារជាផ្ទាល់លើ Pi ឬលើកុំព្យូទ័ររបស់អ្នក ហើយភ្ជាប់ទៅ Pi ជាមួយបន្ថែម Remote SSH
+1. បើក VS Code ដោយផ្ទាល់នៅលើ Pi ឬនៅលើកុំព្យូទ័ររបស់អ្នក ហើយភ្ជាប់ទៅ Pi ដោយប្រើផ្នែកបន្ថែម Remote SSH
 
-1. បើក VS Code Terminal ដោយជ្រើស *Terminal -> New Terminal* ឬចុច `` CTRL+` ``។ វានឹងបើកនៅថតផ្ទះអ្នកប្រើប្រាស់ `pi`។
+1. បើកស្ថានីយ VS Code ដោយជ្រើសរើស *ស្ថានីយ -> ស្ថានីយថ្មី ឬចុច `` CTRL+` ``. វានឹងបើកទៅកាន់ `pi` ថតផ្ទះរបស់អ្នកប្រើ។
 
-1. ប្រតិបត្តិពាក្យបញ្ជាដូចខាងក្រោម ដើម្បីបង្កើតថតសម្រាប់កូដរបស់អ្នក និងបង្កើតឯកសារ Python ឈ្មោះ `app.py` ខាងក្នុងថតនោះ៖
+1. ដំណើរការពាក្យបញ្ជាខាងក្រោមដើម្បីបង្កើតថតសម្រាប់កូដរបស់អ្នក និងបង្កើតឯកសារ Python មួយឈ្មោះ `app.py` នៅក្នុងថតនោះ៖
 
     ```sh
     mkdir nightlight
@@ -240,40 +241,40 @@ OS នឹងត្រូវបានសរសេរទៅកាត SD ហើយ�
     touch app.py
     ```
 
-1. បើកថតនេះក្នុង VS Code ដោយជ្រើស *File -> Open...* ហើយជ្រើសថត *nightlight* បន្ទាប់មកជ្រើស **OK**
+1. បើកថតនេះក្នុង VS Code ដោយជ្រើសរើស *ឯកសារ -> បើក...* ហើយជ្រើសរើសថត *nightlight* បន្ទាប់មកជ្រើសរើស **យល់ព្រម**
 
-    ![ការបង្ហាញប្រអប់បើក VS Code អំពីថត nightlight](../../../../../translated_images/km/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![ប្រអប់បើកឯកសាររបស់ VS Code ដែលបង្ហាញថត nightlight](../../../../../translated_images/km/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. បើកឯកសារ `app.py` ពីអ្នកបង្ហាញ VS Code ហើយបន្ថែមកូដដូចខាងក្រោម៖
+1. បើកឯកសារ `app.py` ពីកម្មវិធីរុករកឯកសាររបស់ VS Code ហើយបន្ថែមកូដខាងក្រោម៖
 
     ```python
     print('Hello World!')
     ```
 
-    មុខងារ `print` នឹងបោះពុម្ពអ្វីក៏បានដែលផ្ញើទៅវាទៅកាន់ម៉ុងទ័រ។
+    អនុគមន៍ `print` បោះពុម្ពអ្វីក៏ដោយដែលបានបញ្ជូនទៅវា នៅក្នុងកុងសូល។
 
-1. ពី VS Code Terminal ប្រតិបត្តិពាក្យបញ្ជាដូចខាងក្រោមដើម្បីរត់កម្មវិធី Python របស់អ្នក៖
+1. ពីស្ថានីយ VS Code ដំណើរការពាក្យបញ្ជាខាងក្រោម ដើម្បីដំណើរការកម្មវិធី Python របស់អ្នក៖
 
     ```sh
     python app.py
     ```
 
-    > 💁 អ្នកប្រហែលជាត្រូវការហៅ `python3` ដោយច្បាស់ដើម្បីរត់កូដនេះ ប្រសិនបើអ្នកបានដំឡើង Python 2 រួចជាមួយ Python 3 (ជំនាន់ចុងក្រោយ)។ ប្រសិនបើអ្នកមាន Python2 ដំឡើង ហៅ `python` នឹងប្រើ Python 2 ជំនួស Python 3។ តាមលំនាំដើម ចុងក្រោយ Raspberry Pi OS មានតែ Python 3 ប៉ុណ្ណោះ។
+    > 💁 អ្នកប្រហែលជាត្រូវហៅ `python3` យ៉ាងច្បាស់ ដើម្បីដំណើរការកូដនេះ ប្រសិនបើអ្នកបានដំឡើង Python 2 បន្ថែមពីលើ Python 3 ((កំណែចុងក្រោយបំផុត)). ប្រសិនបើអ្នកបានដំឡើង Python2 នោះការហៅ `python` នឹងប្រើ Python 2 ជំនួសឱ្យ Python 3។ តាមលំនាំដើម កំណែ Raspberry Pi OS ចុងក្រោយបំផុតមានតែ Python 3 ប៉ុណ្ណោះដែលបានដំឡើង។
 
-    លទ្ធផលបង្ហាញដូចខាងក្រោមនឹងបង្ហាញនៅក្នុង terminal៖
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 អ្នកអាចស្វែងរកកូដនេះនៅក្នុងថត [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi)។
+> 💁 អ្នកអាចរកឃើញកូដនេះនៅក្នុងថត [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) ។
 
-😀 កម្មវិធី 'Hello World' របស់អ្នកទទួលបានជោគជ័យ!
+😀 កម្មវិធី 'Hello World' របស់អ្នកដំណើរការបានជោគជ័យ!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការព្រមាន**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលដែលយើងខិតខំប្រឹងប្រែងដើម្បីបានភាពត្រឹមត្រូវ សូមយល់ថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវបានបញ្ចូល។ ឯកសារដើមជាភាសាទីតាំងដើមគួរត្រូវបានចាត់ទុកជាឯកសារដើមសម្រាប់ព័ត៌មាន។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមអនុញ្ញាតឲ្យប្រើបកប្រែដោយអ្នកជំនាញមនុស្ស។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសៗកើតឡើងពីការប្រើប្រាស់បកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

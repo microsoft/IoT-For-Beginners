@@ -1,40 +1,40 @@
-# ចែកចាត់រូបភាព - សម្ភារៈ IoT យ៉ាងពិត និង Raspberry Pi
+# ចាត់ថ្នាក់រូបភាព - ផ្នែករឹង IoT និម្មិត និង Raspberry Pi
 
-នៅផ្នែកនេះនៃមេរៀន អ្នកនឹងផ្ញើរូបភាពដែលបានចាប់យកដោយកាមេរ៉ាទៅកាន់សេវាកម្ម Custom Vision ដើម្បីចែកចាត់វា។
+នៅក្នុងផ្នែកនេះនៃមេរៀន អ្នកនឹងផ្ញើរូបភាពដែលថតដោយកាមេរ៉ាទៅសេវា Custom Vision ដើម្បីចាត់ថ្នាក់វា។
 
 ## ផ្ញើរូបភាពទៅ Custom Vision
 
-សេវាកម្ម Custom Vision មាន Python SDK ដែលអ្នកអាចប្រើដើម្បីចែកចាត់រូបភាព។
+សេវា Custom Vision មាន Python SDK ដែលអ្នកអាចប្រើដើម្បីចាត់ថ្នាក់រូបភាព។
 
-### បំណងការ - ផ្ញើរូបភាពទៅ Custom Vision
+### កិច្ចការ - ផ្ញើរូបភាពទៅ Custom Vision
 
-1. បើកថត `fruit-quality-detector` នៅក្នុង VS Code។ ប្រសិនបើអ្នកកំពុងប្រើឧបករណ៍ IoT លើកំណត់ សូមប្រាកដថាបរិយាគន្លងនោះកំពុងរត់នៅក្នុង terminal។
+1. បើកថត `fruit-quality-detector` នៅក្នុង VS Code។ ប្រសិនបើអ្នកកំពុងប្រើឧបករណ៍ IoT និម្មិត សូមប្រាកដថាបរិស្ថាននិម្មិតកំពុងដំណើរការនៅក្នុង terminal។
 
-1. Python SDK សម្រាប់ផ្ញើរូបភាពទៅ Custom Vision មាននៅជាបណ្ណាល័យ Pip package។ ដំឡើងវាជាមួយពាក្យបញ្ជាតទៅខាងក្រោម៖
+1. Python SDK សម្រាប់ផ្ញើរូបភាពទៅ Custom Vision មានជាកញ្ចប់ Pip។ ដំឡើងវាដោយប្រើពាក្យបញ្ជាខាងក្រោម៖
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. បន្ថែមប្រកាស import ខាងក្រោមនៅផ្នែកលើបន្ទាត់ក្នុងឯកសារ `app.py`៖
+1. បន្ថែមសេចក្តីថ្លែងការណ៍ import ខាងក្រោមនៅផ្នែកខាងលើនៃ `app.py` ឯកសារ៖
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    នេះនាំមូលដ្ឋានមកពីមូឌុលនៅក្នុងបណ្ណាល័យ Custom Vision មួយសម្រាប់ផ្ទៀងផ្ទាត់ជាមួយ key នៃការព្យាករណ៍ ហើយមួយសម្រាប់ផ្តល់ថ្នាក់ client ដែលអាចហៅ Custom Vision។
+    វានាំចូលម៉ូឌុលមួយចំនួនពីបណ្ណាល័យ Custom Vision ដែលមួយប្រើសម្រាប់ផ្ទៀងផ្ទាត់ដោយប្រើ prediction key ហើយមួយទៀតផ្តល់ថ្នាក់ prediction client ដែលអាចហៅ Custom Vision បាន។
 
-1. បន្ថែមកូដខាងក្រោមនៅចុងឯកសារ៖
+1. បន្ថែមកូដខាងក្រោមនៅចុងបញ្ចប់នៃឯកសារ៖
 
     ```python
     prediction_url = '<prediction_url>'
     prediction_key = '<prediction key>'
     ```
 
-    ជំនួស `<prediction_url>` ជាមួយ URL ដែលអ្នកបានចម្លងពីប្រអប់សន្ទនា *Prediction URL* មុននេះ ក្នុងមេរៀននេះ។ ជំនួស `<prediction key>` ជាមួយ key នៃការព្យាករណ៍ដែលអ្នកបានចម្លងពីប្រអប់សន្ទនានោះដែរ។
+    ជំនួស `<prediction_url>` ដោយ URL ដែលអ្នកបានចម្លងពី *ប្រអប់ Prediction URL* មុននេះនៅក្នុងមេរៀននេះ។ ជំនួស `<prediction key>` ដោយ prediction key ដែលអ្នកបានចម្លងពីប្រអប់ដូចគ្នា។
 
-1. URL នៃការព្យាករណ៍ដែលបានផ្តល់ដោយប្រអប់សន្ទនា *Prediction URL* ត្រូវបានរចនារួចសម្រាប់ប្រើនៅពេលហៅឆានែល REST ពីផ្ទាល់។ Python SDK ប្រើផ្នែកខុសៗគ្នានៃ URL ខ្លួននៅកន្លែងផ្សេងៗ។ បន្ថែមកូដខាងក្រោមដើម្បីបំបែក URL នេះចេញជាពីរសំណុំ​ដែលត្រូវការ៖
+1. Prediction URL ដែលបានផ្តល់ដោយប្រអប់ *Prediction URL* ត្រូវបានរចនាឡើងសម្រាប់ប្រើនៅពេលហៅ REST endpoint ដោយផ្ទាល់។ Python SDK ប្រើផ្នែកខ្លះនៃ URL នៅកន្លែងផ្សេងៗគ្នា។ បន្ថែមកូដខាងក្រោម ដើម្បីបំបែក URL នេះជាផ្នែកៗដែលត្រូវការ៖
 
     ```python
     parts = prediction_url.split('/')
@@ -43,16 +43,16 @@
     iteration_name = parts[9]
     ```
 
-    នេះបំបែក URL ដក endpoint ដែលជា `https://<location>.api.cognitive.microsoft.com` មួយ project ID និងឈ្មោះនៃ iteration ដែលបានផ្សាយ។
+    វាបំបែក URL ហើយដកយក endpoint របស់ `https://<location>.api.cognitive.microsoft.com`ចេញ រួមទាំង project ID និងឈ្មោះនៃ iteration ដែលបានបោះពុម្ពផ្សាយ។
 
-1. បង្កើតឧបករណ៍ predictor ដើម្បីអនុវត្តការព្យាករណ៍ជាមួយកូដខាងក្រោម៖
+1. បង្កើតវត្ថុ predictor ដើម្បីធ្វើការទស្សន៍ទាយ ដោយប្រើកូដខាងក្រោម៖
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` បំពាក់ key នៃការព្យាករណ៍។ ពួកវាត្រូវបានប្រើដើម្បីបង្កើត client នៃការព្យាករណ៍ដែលបញ្ចូនទៅ endpoint ។
+    វត្ថុ `prediction_credentials` ប្រើសម្រាប់រុំ prediction key។ បន្ទាប់មក វត្ថុទាំងនេះត្រូវបានប្រើដើម្បីបង្កើតវត្ថុ prediction client ដែលភ្ជាប់ទៅ endpoint។
 
 1. ផ្ញើរូបភាពទៅ custom vision ដោយប្រើកូដខាងក្រោម៖
 
@@ -61,20 +61,20 @@
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    នេះសម្អាតរូបភាពឲ្យទៅចាប់ផ្តើមម្តងទៀត ហើយបញ្ជូនវាទៅ client នៃការព្យាករណ៍។
+    វាបង្វិលទីតាំងអានរូបភាពត្រឡប់ទៅដើមវិញ រួចផ្ញើវាទៅ prediction client។
 
-1. ចុងក្រោយ បង្ហាញលទ្ធផលជាមួយកូដខាងក្រោម៖
+1. ចុងក្រោយ បង្ហាញលទ្ធផលដោយប្រើកូដខាងក្រោម៖
 
     ```python
     for prediction in results.predictions:
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    នេះនឹងរំកិលតាមការព្យាករណ៍ទាំងអស់ដែលត្រូវបានត្រឡប់មក ហើយបង្ហាញពួកវានៅលើ terminal។ ប្រូបាបាលរបស់ពួកវាត្រឡប់ទៅជាចំនួនចុះចុះពី 0-1, ដែល 0 មានន័យថាមានឱកាស 0% ក្នុងការផ្គូរផ្គងនឹងស្លាក និង 1 មានន័យថា 100% ។
+    វានឹងធ្វើរង្វិលជុំលើការទស្សន៍ទាយទាំងអស់ដែលបានត្រឡប់មកវិញ ហើយបង្ហាញវានៅលើ terminal។ តម្លៃប្រូបាប៊ីលីតេដែលបានត្រឡប់មកវិញជាចំនួនទសភាគពី 0 ដល់ 1 ដោយ 0 មានន័យថាមានឱកាស 0% ដែលត្រូវនឹងស្លាក ហើយ 1 មានន័យថាមានឱកាស 100%។
 
-    > 💁 អ្នកចាត់ថ្នាក់រូបភាពនឹងបង្ហាញភាគរយសម្រាប់ស្លាកទាំងអស់ដែលត្រូវបានប្រើ។ ស្លាកមួយនីមួយៗនឹងមានប្រូបាបាលថារូបភាពផ្គូរផ្គងនឹងស្លាកនោះ។
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. ប្រតិបត្ដិកូដរបស់អ្នក ដោយឲ្យកាមេរ៉ារបស់អ្នកបង្ហាញទៅលើផ្លែឈើមួយ ឬជាសំណុំរូបភាពសមរម្យ ឬផ្លែឈើដែលអាចមើលឃើញតាម webcam ប្រសិនបើប្រើ hardware IoT ពិតប្រាកដ។ អ្នកនឹងឃើញលទ្ធផលនៅក្នុង console៖
+1. ដំណើរការកូដរបស់អ្នក ដោយតម្រង់កាមេរ៉ាទៅផ្លែឈើ ឬរូបភាពសមស្រប ឬផ្លែឈើដែលមើលឃើញនៅលើ webcam ប្រសិនបើកំពុងប្រើផ្នែករឹង IoT និម្មិត។ អ្នកនឹងឃើញលទ្ធផលនៅក្នុងកុងសូល៖
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,17 +82,17 @@
     unripe: 43.16%
     ```
 
-    អ្នកនឹងអាចមើលឃើញរូបភាពដែលបានថត និងតម្លៃទាំងនេះនៅក្នុងផ្ទាំង **Predictions** នៅក្នុង Custom Vision ។
+    អ្នកនឹងអាចមើលឃើញរូបភាពដែលបានថត និងតម្លៃទាំងនេះនៅក្នុងផ្ទាំង **ការទស្សន៍ទាយ** នៅក្នុង Custom Vision។
 
     ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/km/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 អ្នកអាចស្វែងរកកូដនេះនៅក្នុងថត [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) ឬ [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device)។
+> 💁 អ្នកអាចរកឃើញកូដនេះនៅក្នុងថត [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) ឬ [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) ។
 
-😀 កម្មវិធីចាត់ថ្នាក់គុណភាពផ្លែឈើរបស់អ្នកបានជោគជ័យ!
+😀 កម្មវិធីចាត់ថ្នាក់គុណភាពផ្លែឈើរបស់អ្នកដំណើរការបានជោគជ័យ!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបញ្ជាក់**ៈ  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ បើទោះបីយើងខិតខំប្រឹងប្រែងក្នុងការធានានូវភាពត្រឹមត្រូវ ក៏សូមយល់ពីការប្រែសម្រួលដោយស្វ័យប្រវត្តិអាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាមូលដ្ឋានគួរត្រូវបានចាត់ទុកជាមូលដ្ធានដែលមានសុពលភាព។ សម្រាប់ព័ត៌មានសំខាន់ សូមផ្តល់អាទិភាពការបកប្រែដោយមនុស្សជំនាញវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
