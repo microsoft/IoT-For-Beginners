@@ -1,20 +1,20 @@
 # 画像を分類する - Wio Terminal
 
-このレッスンのこの部分では、カメラで撮影した画像をCustom Visionサービスに送信し、分類を行います。
+このレッスンでは、カメラで撮影した画像をCustom Visionサービスに送信して分類します。
 
 ## 画像を分類する
 
-Custom Visionサービスには、画像を分類するためにWio Terminalから呼び出せるREST APIがあります。このREST APIはHTTPS接続（安全なHTTP接続）を介してアクセスされます。
+Custom Visionサービスには、Wio Terminalから呼び出して画像を分類できるREST APIがあります。このREST APIにはHTTPS接続（セキュアなHTTP接続）を介してアクセスします。
 
-HTTPSエンドポイントとやり取りする際、クライアントコードはアクセスするサーバーから公開鍵証明書を要求し、それを使用して送信するトラフィックを暗号化する必要があります。ウェブブラウザはこれを自動的に行いますが、マイクロコントローラーはそうではありません。この証明書を手動で取得し、それを使用してREST APIへの安全な接続を作成する必要があります。これらの証明書は変更されないため、一度取得すればアプリケーションにハードコードすることが可能です。
+HTTPSエンドポイントと通信する際、クライアントコードはアクセス先のサーバーから公開鍵証明書を取得し、それを使って送信する通信を暗号化する必要があります。ウェブブラウザーはこれを自動的に行いますが、マイクロコントローラーは行いません。この証明書を手動で取得し、REST APIへのセキュアな接続を作成するために使用する必要があります。これらの証明書は変更されないため、一度取得すればアプリケーションにハードコードできます。
 
-これらの証明書には公開鍵が含まれており、秘密にする必要はありません。ソースコード内で使用したり、GitHubのような公共の場所で共有することができます。
+これらの証明書には公開鍵が含まれており、安全に保管する必要はありません。ソースコードで使用したり、GitHubなどで公開したりできます。
 
-### タスク - SSLクライアントを設定する
+### 課題 - SSLクライアントをセットアップする
 
-1. `fruit-quality-detector`アプリプロジェクトを開いていない場合は開きます。
+1. 次の `fruit-quality-detector` アプリプロジェクトを開きます（まだ開いていない場合）。
 
-1. `config.h`ヘッダーファイルを開き、以下を追加します：
+1. 次の `config.h` ヘッダーファイルを開き、以下を追加します：
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ HTTPSエンドポイントとやり取りする際、クライアントコード
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    これは*Microsoft Azure DigiCert Global Root G2証明書*です。これは多くのAzureサービスでグローバルに使用されている証明書の1つです。
+    これは *Microsoft Azure DigiCert Global Root G2 certificate* です。これは、世界中の多くのAzureサービスで使用されている証明書の1つです。
 
-    > 💁 この証明書を使用することを確認するには、macOSまたはLinuxで以下のコマンドを実行します。Windowsを使用している場合は、[Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn)を使用してこのコマンドを実行できます：
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > 出力にはDigiCert Global Root G2証明書がリストされます。
+    > 出力にはDigiCert Global Root G2証明書が表示されます。
 
-1. `main.cpp`を開き、以下のインクルードディレクティブを追加します：
+1. を開き `main.cpp` 、以下のincludeディレクティブを追加します：
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. インクルードディレクティブの下に、`WifiClientSecure`のインスタンスを宣言します：
+1. includeディレクティブの下に、 `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    このクラスには、HTTPSを介してウェブエンドポイントと通信するコードが含まれています。
+    のインスタンスを宣言します。このクラスには、HTTPS経由でウェブエンドポイントと通信するためのコードが含まれています。
 
-1. `connectWiFi`メソッド内で、WiFiClientSecureをDigiCert Global Root G2証明書を使用するよう設定します：
+1. メソッドで、WiFiClientSecureがDigiCert Global Root G2証明書を使用するように設定します： `connectWiFi` メソッドで、WiFiClientSecureがDigiCert Global Root G2証明書を使用するように設定します：
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### タスク - 画像を分類する
+### 課題 - 画像を分類する
 
-1. `platformio.ini`ファイルの`lib_deps`リストに以下を追加します：
+1. 次の行を追加行として `lib_deps` リストに追加し、 `platformio.ini` ファイルに記述します：
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    これは[ArduinoJson](https://arduinojson.org)というArduino JSONライブラリをインポートし、REST APIからのJSONレスポンスをデコードするために使用されます。
+    これは [ArduinoJson](https://arduinojson.org)をインポートします。Arduino用のJSONライブラリで、REST APIからのJSON応答をデコードするために使用します。
 
-1. `config.h`に、Custom Visionサービスの予測URLとキーの定数を追加します：
+1. では `config.h`、Custom Visionサービスの予測URLとキーの定数を追加します：
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>`をCustom Visionの予測URLに置き換えます。`<PREDICTION_KEY>`を予測キーに置き換えます。
+    を `<PREDICTION_URL>` Custom Visionの予測URLに置き換えます。 `<PREDICTION_KEY>` を予測キーに置き換えます。
 
-1. `main.cpp`にArduinoJsonライブラリのインクルードディレクティブを追加します：
+1. では `main.cpp`、ArduinoJsonライブラリのincludeディレクティブを追加します：
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp`の`buttonPressed`関数の上に以下の関数を追加します：
+1. 次の関数を `main.cpp`に、 `buttonPressed` 関数の上に追加します。
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPSエンドポイントとやり取りする際、クライアントコード
     }
     ```
 
-    このコードは、まず`HTTPClient`を宣言します。このクラスにはREST APIとやり取りするためのメソッドが含まれています。その後、Azure公開鍵を設定した`WiFiClientSecure`インスタンスを使用して予測URLに接続します。
+    このコードはまず、 `HTTPClient` を宣言します。これはREST APIとやり取りするメソッドを含むクラスです。次に、Azureの公開鍵で設定した `WiFiClientSecure` インスタンスを使って、クライアントを予測URLに接続します。
 
-    接続後、ヘッダーを送信します。これは、REST APIに対して行われるリクエストに関する情報を提供します。`Content-Type`ヘッダーは、API呼び出しが生のバイナリデータを送信することを示し、`Prediction-Key`ヘッダーはCustom Visionの予測キーを渡します。
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    次に、HTTPクライアントにPOSTリクエストを行い、バイト配列をアップロードします。これは、この関数が呼び出されたときにカメラで撮影されたJPEG画像を含みます。
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POSTリクエストはデータを送信し、レスポンスを取得するためのものです。他にもGETリクエストのようなリクエストタイプがあり、データを取得します。GETリクエストはウェブブラウザがウェブページを読み込む際に使用されます。
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POSTリクエストはレスポンスステータスコードを返します。これらは明確に定義された値で、200は**OK**を意味し、POSTリクエストが成功したことを示します。
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 レスポンスステータスコードの一覧は[WikipediaのHTTPステータスコードのページ](https://wikipedia.org/wiki/List_of_HTTP_status_codes)で確認できます。
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    200が返された場合、REST APIからの予測結果がJSONドキュメントとしてHTTPクライアントから読み取られます。このJSONは以下の形式です：
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPSエンドポイントとやり取りする際、クライアントコード
     }
     ```
 
-    重要な部分は`predictions`配列です。これには予測が含まれており、各タグに対してタグ名と確率が含まれています。返される確率は0から1までの浮動小数点数で、0はタグに一致する可能性が0%、1はタグに一致する可能性が100%を意味します。
+    ここで重要なのは `predictions` 配列です。ここには予測が格納され、各タグの名前と確率を含むエントリーが1つずつあります。返される確率は0～1の浮動小数点数で、0はタグに一致する可能性が0%、1は100%であることを示します。
 
-    > 💁 画像分類器は使用されたすべてのタグのパーセンテージを返します。各タグにはそのタグに画像が一致する確率が含まれます。
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    このJSONはデコードされ、各タグの確率がシリアルモニターに送信されます。
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed`関数内で、SDカードに保存するコードを`classifyImage`の呼び出しに置き換えるか、画像を書き込んだ後、**バッファを削除する前**に追加します：
+1. 関数内で、 `buttonPressed` SDカードに保存するコードを、 `classifyImage`の呼び出しに置き換えるか、画像を書き込んだ後に追加します。ただし、 <strong>バッファを削除する</strong> 前に追加してください：
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 SDカードに保存するコードを置き換える場合は、`setupSDCard`と`saveToSDCard`関数を削除してコードを整理できます。
+    > SDカードに保存するコードを置き換える場合は、 `setupSDCard` 関数と `saveToSDCard` 関数を削除してコードを整理できます。
 
-1. コードをアップロードして実行します。カメラを果物に向けてCボタンを押します。シリアルモニターに出力が表示されます：
+1. コードをアップロードして実行します。カメラを果物に向けてCボタンを押してください。シリアルモニターに出力が表示されます：
 
     ```output
     Connecting to WiFi..
@@ -206,13 +206,17 @@ HTTPSエンドポイントとやり取りする際、クライアントコード
     unripe: 43.16%
     ```
 
-    撮影された画像とこれらの値をCustom Visionの**Predictions**タブで確認できます。
+    撮影した画像と、これらの値をCustom Visionの **Predictions** タブで確認できます。
 
-    ![Custom Visionで予測されたバナナ。熟している確率56.8%、未熟な確率43.1%](../../../../../translated_images/ja/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ja/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 このコードは[code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal)フォルダーにあります。
+> このコードは [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) フォルダーにあります。
 
-😀 果物の品質分類プログラムが成功しました！
+😀 果物の品質を分類するプログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解について、当社は責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

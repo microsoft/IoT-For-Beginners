@@ -1,65 +1,65 @@
-# 近接検知 - 仮想IoTハードウェア
+# 近接を検知する - 仮想IoTハードウェア
 
-このレッスンでは、仮想IoTデバイスに近接センサーを追加し、距離を読み取る方法を学びます。
+このレッスンでは、仮想IoTデバイスに近接センサーを追加し、そこから距離を読み取ります。
 
 ## ハードウェア
 
 仮想IoTデバイスでは、シミュレーションされた距離センサーを使用します。
 
-物理的なIoTデバイスでは、レーザー測距モジュールを備えたセンサーを使用して距離を検知します。
+物理的なIoTデバイスでは、レーザー測距モジュールを搭載したセンサーを使用して距離を検知します。
 
 ### CounterFitに距離センサーを追加する
 
-仮想距離センサーを使用するには、CounterFitアプリにセンサーを追加する必要があります。
+仮想距離センサーを使うには、CounterFitアプリに追加する必要があります
 
 #### タスク - CounterFitに距離センサーを追加する
 
 CounterFitアプリに距離センサーを追加します。
 
-1. VS Codeで`fruit-quality-detector`コードを開き、仮想環境が有効になっていることを確認します。
+1. 次の `fruit-quality-detector` コードをVS Codeで開き、仮想環境が有効になっていることを確認します。
 
-1. 追加のPipパッケージをインストールして、距離センサーと通信するCounterFit shimをインストールします。このshimは、[rpi-vl53l0x Pipパッケージ](https://pypi.org/project/rpi-vl53l0x/)をシミュレートします。このPythonパッケージは、[VL53L0X飛行時間距離センサー](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/)と連携します。仮想環境が有効になっているターミナルからインストールしてください。
+1. 距離センサーとやり取りできるCounterFit shimをインストールするため、追加のPipパッケージをインストールします。これは、 [rpi-vl53l0x Pipパッケージ](https://pypi.org/project/rpi-vl53l0x/)をシミュレートするものです。このPythonパッケージは、 [VL53L0X飛行時間型距離センサー](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/)とやり取りします。仮想環境を有効にしたターミナルからインストールしてください。
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. CounterFitウェブアプリが実行中であることを確認します。
+1. CounterFit Webアプリが実行中であることを確認します
 
-1. 距離センサーを作成します：
+1. 距離センサーを作成します。
 
-    1. *Sensors*ペインの*Create sensor*ボックスで、*Sensor type*ドロップダウンを開き、*Distance*を選択します。
+    1. の <em>センサーの作成</em> ボックスを <em>センサー</em> ペインで開き、 <em>センサーの種類</em> ボックスから <em>距離</em>.
 
-    1. *Units*は`Millimeter`のままにします。
+    1. のままにします。 <em>単位</em> は `Millimeter`
 
-    1. このセンサーはI²Cセンサーなので、アドレスを`0x29`に設定します。物理的なVL53L0Xセンサーを使用する場合、このアドレスはハードコードされています。
+    1. このセンサーはI<sup>2</sup>Cセンサーなので、アドレスを `0x29`に設定します。物理的なVL53L0Xセンサーを使用する場合、このアドレスはハードコードされています。
 
-    1. **Add**ボタンを選択して距離センサーを作成します。
+    1. を選択し、 <strong>追加</strong> ボタンを押して距離センサーを作成します
 
     ![距離センサーの設定](../../../../../translated_images/ja/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    距離センサーが作成され、センサーリストに表示されます。
+    距離センサーが作成され、センサー一覧に表示されます。
 
     ![作成された距離センサー](../../../../../translated_images/ja/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
 ## 距離センサーをプログラムする
 
-仮想IoTデバイスは、シミュレーションされた距離センサーを使用するようにプログラムできます。
+これで、仮想IoTデバイスをプログラムして、シミュレーションされた距離センサーを使えるようになりました。
 
-### タスク - 飛行時間センサーをプログラムする
+### タスク - 飛行時間型センサーをプログラムする
 
-1. `fruit-quality-detector`プロジェクトに新しいファイル`distance-sensor.py`を作成します。
+1. 次の `fruit-quality-detector` プロジェクトに、次の名前で新しいファイルを作成します `distance-sensor.py`.
 
-    > 💁 複数のIoTデバイスをシミュレーションする簡単な方法は、それぞれを別々のPythonファイルで作成し、同時に実行することです。
+    > 💁 複数のIoTデバイスを簡単にシミュレートするには、それぞれ別のPythonファイルにして、同時に実行します。
 
-1. 次のコードを使用してCounterFitへの接続を開始します：
+1. 次のコードを使ってCounterFitへの接続を開始します。
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. この下に次のコードを追加します：
+1. その下に次のコードを追加します。
 
     ```python
     import time
@@ -67,18 +67,18 @@ CounterFitアプリに距離センサーを追加します。
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    これはVL53L0X飛行時間センサー用のセンサーライブラリshimをインポートします。
+    これは、VL53L0X飛行時間型センサー用のセンサーライブラリshimをインポートします。
 
-1. さらにその下に、センサーにアクセスするための次のコードを追加します：
+1. この下に、センサーにアクセスするための次のコードを追加します。
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    このコードは距離センサーを宣言し、センサーを開始します。
+    このコードは距離センサーを宣言し、センサーを起動します。
 
-1. 最後に、距離を読み取る無限ループを追加します：
+1. 最後に、距離を読み取る無限ループを追加します。
 
     ```python
     while True:
@@ -87,13 +87,13 @@ CounterFitアプリに距離センサーを追加します。
         time.sleep(1)
     ```
 
-    このコードはセンサーから値を読み取る準備ができるのを待ち、コンソールに値を表示します。
+    このコードは、センサーから読み取れる値が用意されるまで待機し、その値をコンソールに出力します。
 
 1. このコードを実行します。
 
-    > 💁 このファイルは`distance-sensor.py`という名前です！`app.py`ではなく、Pythonで実行してください。
+    > 💁 このファイルの名前は `distance-sensor.py`! Pythonから実行してください。実行には `app.py`.
 
-1. コンソールに距離測定値が表示されます。CounterFitで値を変更すると、この値が変化するのがわかります。またはランダムな値を使用してください。
+1. コンソールに距離の測定値が表示されます。CounterFitで値を変更すると、測定値も変化します。または、ランダムな値を使用してください。
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,9 +102,13 @@ CounterFitアプリに距離センサーを追加します。
     Distance = 29 mm
     ```
 
-> 💁 このコードは[code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device)フォルダーにあります。
+> このコードは [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) フォルダーにあります。
 
-😀 近接センサーのプログラムが成功しました！
+😀 近接センサーのプログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

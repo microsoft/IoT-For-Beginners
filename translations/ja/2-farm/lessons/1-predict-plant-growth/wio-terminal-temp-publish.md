@@ -1,37 +1,37 @@
-# 温度を公開する - Wio Terminal
+# 温度をパブリッシュする - Wio Terminal
 
-このレッスンのこの部分では、Wio Terminalで検出された温度値をMQTTを通じて公開し、後でGDDを計算するために使用できるようにします。
+このレッスンでは、Wio Terminalが検出した温度の値をMQTT経由でパブリッシュします。これらの値は後でGDDの計算に使用できます。
 
-## 温度を公開する
+## 温度をパブリッシュする
 
-温度が読み取られると、それをMQTTを通じて公開し、値を読み取り、GDD計算の準備として保存する「サーバー」コードに送ることができます。マイクロコントローラーはインターネットから時間を読み取ったり、リアルタイムクロックで時間を追跡したりする機能を標準で備えていません。そのため、必要なハードウェアがある場合はデバイスをプログラムする必要があります。
+温度を読み取ったら、MQTT経由で何らかの「サーバー」コードにパブリッシュできます。そのコードは値を読み取り、GDDの計算に使用できるよう保存します。マイクロコントローラーは、初期状態ではインターネットから時刻を取得したり、リアルタイムクロックで時刻を記録したりしません。必要なハードウェアがある場合は、その処理を行うようデバイスをプログラムする必要があります。
 
-このレッスンを簡略化するために、センサーのデータと一緒に時間を送信することはせず、メッセージを受信した後にサーバーコード側で時間を追加することにします。
+このレッスンでは手順を簡単にするため、センサーデータと一緒に時刻を送信することはしません。代わりに、メッセージを受信したサーバーコードが後から時刻を追加できます。
 
-### タスク
+### 課題
 
-デバイスをプログラムして温度データを公開します。
+温度データをパブリッシュするようデバイスをプログラムします。
 
-1. `temperature-sensor` Wio Terminalプロジェクトを開きます。
+1. 開きます： `temperature-sensor` Wio Terminalプロジェクト
 
-1. レッスン4で行った手順を繰り返してMQTTに接続し、テレメトリを送信します。同じ公開Mosquittoブローカーを使用します。
+1. レッスン4で行った手順を繰り返してMQTTに接続し、テレメトリを送信します。同じパブリックMosquittoブローカーを使用します。
 
-    この手順は以下の通りです：
+    手順は次のとおりです。
 
-    - `.ini`ファイルにSeeed WiFiとMQTTライブラリを追加する
-    - WiFiに接続するための設定ファイルとコードを追加する
-    - MQTTブローカーに接続するコードを追加する
-    - テレメトリを公開するコードを追加する
+    - Seeed WiFiライブラリとMQTTライブラリを次のファイルに追加します： `.ini` ファイル
+    - WiFiに接続するための設定ファイルとコードを追加します
+    - MQTTブローカーに接続するコードを追加します
+    - テレメトリをパブリッシュするコードを追加します
 
-    > ⚠️ 必要に応じて、[MQTTに接続する手順](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md)や[テレメトリを送信する手順](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md)を参照してください。
+    > ⚠️ 必要に応じて、レッスン4の [MQTTへの接続手順](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) と [テレメトリの送信手順](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) を参照してください。
 
-1. `config.h`ヘッダーファイル内の`CLIENT_NAME`がこのプロジェクトを反映していることを確認してください：
+1. 必ず `CLIENT_NAME` にある `config.h` ヘッダーファイルの内容がこのプロジェクトに対応していることを確認してください：
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. テレメトリについては、光の値を送信する代わりに、DHTセンサーから読み取った温度値をJSONドキュメントの`temperature`というプロパティとして送信するように`main.cpp`の`loop`関数を変更してください：
+1. テレメトリでは、光の値を送信する代わりに、DHTセンサーから読み取った温度値をJSONドキュメントの `temperature` というプロパティで送信するよう、次の `loop` 関数を変更します： `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. 温度値は頻繁に読み取る必要はありません。短時間で大きく変化することはないため、`loop`関数内の`delay`を10分に設定してください：
+1. 温度の値は頻繁に読み取る必要はありません。短時間ではあまり変化しないため、次の値を `delay` の `loop` 関数で10分に設定します：
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 `delay`関数はミリ秒単位で時間を受け取るため、読みやすくするために計算結果として値を渡します。1秒は1,000ms、1分は60秒なので、10 x (1分の60秒) x (1秒の1000ms)で10分の遅延が得られます。
+    > 💁 `delay` 関数は時間をミリ秒単位で受け取ります。値を読みやすくするため、計算結果を渡しています。1秒は1,000ms、1分は60秒なので、10 × (1分あたり60秒) × (1秒あたり1,000ms) で10分の遅延になります。
 
-1. これをWio Terminalにアップロードし、シリアルモニターを使用してMQTTブローカーに送信される温度を確認してください。
+1. これをWio Terminalにアップロードし、シリアルモニターを使って、MQTTブローカーに送信される温度を確認します。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,9 +63,13 @@
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 このコードは[code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal)フォルダーにあります。
+> 💁 このコードは、次の [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) フォルダーにあります。
 
-😀 デバイスからテレメトリとして温度を正常に公開しました。
+😀 デバイスから温度をテレメトリとして正常にパブリッシュできました。
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤った解釈について、当方は責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# 画像をキャプチャする - Wio Terminal
+# 画像を撮影する - Wio Terminal
 
-このレッスンでは、Wio Terminalにカメラを追加し、画像をキャプチャします。
+このレッスンでは、Wio Terminalにカメラを追加し、画像を撮影します。
 
 ## ハードウェア
 
 Wio Terminalにはカメラが必要です。
 
-使用するカメラは[ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)です。このカメラはOV2640イメージセンサーをベースにした2メガピクセルのカメラで、SPIインターフェースを介して画像をキャプチャし、I2Cを使用してセンサーを設定します。
+使用するカメラは [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)です。OV2640イメージセンサーを搭載した200万画素のカメラです。画像を撮影するためにSPIインターフェースで通信し、<sup>2</sup>Cを使用してセンサーを設定します。
 
 ## カメラを接続する
 
-ArduCamにはGroveソケットがありません。その代わり、GPIOピンを介してSPIとI2Cバスに接続します。
+ArduCamにはGroveソケットがありません。代わりに、Wio TerminalのGPIOピンを介してSPIバスとI<sup>2</sup>Cバスの両方に接続します。
 
 ### タスク - カメラを接続する
 
@@ -18,51 +18,51 @@ ArduCamにはGroveソケットがありません。その代わり、GPIOピン�
 
 ![ArduCamセンサー](../../../../../translated_images/ja/arducam.20e4e4cbb2682965.webp)
 
-1. ArduCamの底部のピンをWio TerminalのGPIOピンに接続する必要があります。正しいピンを見つけやすくするために、Wio Terminalに付属しているGPIOピンステッカーをピンの周りに貼り付けます：
+1. ArduCamの底面にあるピンを、Wio TerminalのGPIOピンに接続する必要があります。正しいピンを見つけやすくするために、Wio Terminalに付属するGPIOピンのステッカーをピンの周囲に貼り付けてください。
 
-    ![GPIOピンステッカーを貼ったWio Terminal](../../../../../translated_images/ja/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![GPIOピンのステッカーを貼ったWio Terminal](../../../../../translated_images/ja/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. ジャンパーワイヤーを使用して、以下の接続を行います：
+1. ジャンパーワイヤーを使って、次のように接続します。
 
-    | ArduCAMピン | Wio Terminalピン | 説明                                   |
+    | ArduCAMのピン | Wio Terminalのピン | 説明                             |
     | ----------- | ---------------- | --------------------------------------- |
-    | CS          | 24 (SPI_CS)      | SPIチップセレクト                       |
-    | MOSI        | 19 (SPI_MOSI)    | SPIコントローラー出力、ペリフェラル入力 |
-    | MISO        | 21 (SPI_MISO)    | SPIコントローラー入力、ペリフェラル出力 |
-    | SCK         | 23 (SPI_SCLK)    | SPIシリアルクロック                     |
-    | GND         | 6 (GND)          | グラウンド - 0V                         |
-    | VCC         | 4 (5V)           | 5V電源供給                              |
-    | SDA         | 3 (I2C1_SDA)     | I2Cシリアルデータ                       |
-    | SCL         | 5 (I2C1_SCL)     | I2Cシリアルクロック                     |
+    | CS          | 24 (SPI_CS)      | SPIチップセレクト                         |
+    | MOSI        | 19 (SPI_MOSI)    | SPIコントローラー出力、周辺機器入力 |
+    | MISO        | 21 (SPI_MISO)    | SPIコントローラー入力、周辺機器出力 |
+    | SCK         | 23 (SPI_SCLK)    | SPIシリアルクロック                        |
+    | GND         | 6 (GND)          | グラウンド - 0V                             |
+    | VCC         | 4 (5V)           | 5V電源                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>Cシリアルデータ              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>Cシリアルクロック             |
 
-    ![ジャンパーワイヤーでArduCamを接続したWio Terminal](../../../../../translated_images/ja/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![ジャンパーワイヤーでArduCamに接続されたWio Terminal](../../../../../translated_images/ja/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    GNDとVCCの接続はArduCamに5Vの電源を供給します。ArduCamは5Vで動作しますが、Groveセンサーは3Vで動作します。この電源はデバイスを供給するUSB-C接続から直接供給されます。
+    GNDとVCCの接続により、ArduCamに5V電源が供給されます。3Vで動作するGroveセンサーとは異なり、ArduCamは5Vで動作します。この電力は、デバイスに給電するUSB-C接続から直接供給されます。
 
-    > 💁 SPI接続では、ArduCamのピンラベルとコードで使用されるWio Terminalのピン名は古い命名規則を使用しています。このレッスンでは新しい命名規則を使用しますが、コード内でピン名を使用する場合は例外です。
+    > 💁 SPI接続では、ArduCamのピンラベルと、コードで使われるWio Terminalのピン名には、古い命名規則が使われています。このレッスンの手順では、コード内でピン名を使う場合を除き、新しい命名規則を使用します。
 
-1. Wio Terminalをコンピュータに接続できます。
+1. これで、Wio Terminalをコンピューターに接続できます。
 
-## デバイスをプログラムしてカメラに接続する
+## カメラに接続するようデバイスをプログラムする
 
-Wio Terminalをプログラムして、接続されたArduCAMカメラを使用できるようにします。
+これで、Wio Terminalをプログラムして、接続したArduCAMカメラを使えるようになりました。
 
-### タスク - デバイスをプログラムしてカメラに接続する
+### タスク - カメラに接続するようデバイスをプログラムする
 
-1. PlatformIOを使用して新しいWio Terminalプロジェクトを作成します。このプロジェクトを`fruit-quality-detector`と名付け、`setup`関数にシリアルポートを設定するコードを追加します。
+1. PlatformIOを使って、新しいWio Terminalプロジェクトを作成します。このプロジェクトを `fruit-quality-detector`と名付けます。シリアルポートを設定する `setup` 関数にコードを追加します。
 
-1. WiFiに接続するコードを追加し、WiFiの認証情報を`config.h`というファイルに保存します。必要なライブラリを`platformio.ini`ファイルに追加するのを忘れないでください。
+1. WiFiに接続するコードを追加します。WiFi認証情報は、 `config.h`という名前のファイルに記述します。必要なライブラリを `platformio.ini` ファイルに追加するのを忘れないでください。
 
-1. ArduCamライブラリはArduinoライブラリとして`platformio.ini`ファイルからインストールできません。代わりに、GitHubページからソースコードをインストールする必要があります。以下の方法で取得できます：
+1. ArduCamライブラリは、 `platformio.ini` ファイルからインストールできるArduinoライブラリとしては提供されていません。代わりに、GitHubページからソースをインストールする必要があります。入手方法は次のいずれかです。
 
-    * [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)からリポジトリをクローンする
-    * GitHubのリポジトリページ[github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino)にアクセスし、**Code**ボタンからコードをzip形式でダウンロードする
+    * リポジトリを [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * でクローンする [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) にあるリポジトリにアクセスし、 **Code** ボタンからコードをZIPファイルとしてダウンロードする
 
-1. このコードから`ArduCAM`フォルダのみが必要です。このフォルダ全体をプロジェクトの`lib`フォルダにコピーします。
+1. 必要なのは、このコードの `ArduCAM` フォルダーだけです。フォルダー全体をプロジェクトの `lib` フォルダーにコピーします。
 
-    > ⚠️ フォルダ全体をコピーする必要があります。コードは`lib/ArduCam`に配置されるようにしてください。`ArduCam`フォルダの内容だけを`lib`フォルダにコピーするのではなく、フォルダ全体をコピーしてください。
+    > ⚠️ フォルダー全体をコピーする必要があります。コードが `lib/ArduCam`に配置されるようにしてください。 `ArduCam` フォルダーの中身だけを `lib` フォルダーにコピーするのではなく、フォルダー全体をコピーしてください。
 
-1. ArduCamライブラリコードは複数の種類のカメラに対応しています。使用するカメラの種類はコンパイラフラグを使用して設定します。これにより、使用しないカメラのコードを削除してライブラリをできるだけ小さく保つことができます。OV2640カメラ用にライブラリを設定するには、以下を`platformio.ini`ファイルの末尾に追加します：
+1. ArduCamライブラリのコードは、複数の種類のカメラで動作します。使用するカメラの種類はコンパイラーフラグで設定します。これにより、使わないカメラ用のコードを取り除き、ビルドされたライブラリをできるだけ小さくできます。OV2640カメラ用にライブラリを設定するには、次の内容を `platformio.ini` ファイルの末尾に追加します。
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Wio Terminalをプログラムして、接続されたArduCAMカメラを使用�
         -DOV2640_CAM
     ```
 
-    これにより、2つのコンパイラフラグが設定されます：
+    これにより、2つのコンパイラーフラグが設定されます。
 
-      * `ARDUCAM_SHIELD_V2` - ライブラリにカメラがArduinoボード（シールド）上にあることを伝えます。
-      * `OV2640_CAM` - ライブラリにOV2640カメラ用のコードのみを含めるよう指示します。
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. `src`フォルダに`camera.h`というヘッダーファイルを追加します。このファイルにはカメラと通信するコードが含まれます。このファイルに以下のコードを追加します：
+1. ヘッダーファイルを `src` フォルダーに追加し、 `camera.h`という名前を付けます。このファイルには、カメラと通信するコードを記述します。次のコードをファイルに追加してください。
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Wio Terminalをプログラムして、接続されたArduCAMカメラを使用�
     };
     ```
 
-    これはArduCamライブラリを使用してカメラを設定し、必要に応じてSPIバスを介して画像を抽出する低レベルコードです。このコードはArduCamに特化しているため、現時点ではその動作について心配する必要はありません。
+    これは、ArduCamライブラリを使ってカメラを設定し、必要に応じてSPIバスから画像を取り出す低レベルのコードです。このコードはArduCamに特化しているため、現時点では仕組みを気にする必要はありません。
 
-1. `main.cpp`で、他の`include`ステートメントの下にこの新しいファイルを含めるコードを追加し、カメラクラスのインスタンスを作成します：
+1. では、 `main.cpp`他の `include` ステートメントの下に次のコードを追加し、この新しいファイルをインクルードしてカメラクラスのインスタンスを作成します。
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Wio Terminalをプログラムして、接続されたArduCAMカメラを使用�
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    これにより、JPEG形式で640x480の解像度で画像を保存する`Camera`が作成されます。より高い解像度（最大3280x2464）もサポートされていますが、画像分類器ははるかに小さい画像（227x227）で動作するため、より大きな画像をキャプチャして送信する必要はありません。
+    これにより、 `Camera` が作成され、解像度640×480のJPEGとして画像が保存されます。より高い解像度にも対応していますが、 (最大3280x2464)、画像分類器ははるかに小さい画像で動作します。 (227x227) そのため、より大きな画像を撮影して送信する必要はありません。
 
-1. 以下のコードを追加してカメラをセットアップする関数を定義します：
+1. カメラをセットアップする関数を定義するため、以下のコードを追加します。
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Wio Terminalをプログラムして、接続されたArduCAMカメラを使用�
     }
     ```
 
-    この`setupCamera`関数は、SPIチップセレクトピン（`PIN_SPI_SS`）を高に設定してWio TerminalをSPIコントローラーとして構成することから始まります。その後、I2CとSPIバスを開始します。最後に、カメラクラスを初期化してカメラセンサーの設定を構成し、すべてが正しく配線されていることを確認します。
+    この `setupCamera` 関数は、まずSPIチップセレクトピンを設定し、 (`PIN_SPI_SS`) をHIGHにしてWio TerminalをSPIコントローラーにします。次に、I<sup>2</sup>CとSPIのバスを起動します。最後に、カメラクラスを初期化します。これにより、カメラセンサーの設定が行われ、すべてが正しく接続されていることが確認されます。
 
-1. この関数を`setup`関数の最後で呼び出します：
+1. この関数を `setup` 関数の末尾で呼び出します。
 
     ```cpp
     setupCamera();
     ```
 
-1. このコードをビルドしてアップロードし、シリアルモニターの出力を確認します。`Error setting up the camera!`というメッセージが表示された場合は、ArduCamのすべてのケーブルが正しいピンに接続されていること、ジャンパーケーブルが正しく接続されていることを確認してください。
+1. このコードをビルドしてアップロードし、シリアルモニターの出力を確認します。もし `Error setting up the camera!` と表示されたら、配線を確認して、すべてのケーブルがArduCamの正しいピンとWio Terminalの正しいGPIOピンに接続されていること、またジャンパーケーブルがすべてしっかり差し込まれていることを確かめてください。
 
-## 画像をキャプチャする
+## 画像を撮影する
 
-Wio Terminalをプログラムして、ボタンが押されたときに画像をキャプチャできるようにします。
+これで、ボタンを押したときに画像を撮影するよう、Wio Terminalをプログラムできます。
 
-### タスク - 画像をキャプチャする
+### タスク - 画像を撮影する
 
-1. マイクロコントローラーはコードを継続的に実行するため、センサーに反応せずに写真を撮るような動作をトリガーするのは簡単ではありません。Wio Terminalにはボタンがあるため、カメラをボタンの1つでトリガーするように設定できます。以下のコードを`setup`関数の最後に追加して、Cボタン（3つのボタンのうち、電源スイッチに最も近いボタン）を設定します。
+1. マイクロコントローラーはコードを継続的に実行するため、センサーに反応させずに写真撮影のような処理を実行するタイミングを決めるのは簡単ではありません。Wio Terminalにはボタンがあるので、ボタンの1つでカメラを起動できます。 `setup` 関数の末尾に次のコードを追加し、Cボタンを設定します (上部にある3つのボタンのうち、電源スイッチに最も近いボタン).
 
-    ![電源スイッチに最も近いCボタン](../../../../../translated_images/ja/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![上部にある、電源スイッチに最も近いCボタン](../../../../../translated_images/ja/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    `INPUT_PULLUP`モードは入力を反転させるような動作をします。例えば、通常のボタンは押されていないときに低信号を送り、押されると高信号を送ります。`INPUT_PULLUP`に設定すると、押されていないときに高信号を送り、押されると低信号を送ります。
+    のモードは、 `INPUT_PULLUP` 入力を実質的に反転させます。たとえば通常、ボタンは押されていないときにLOW信号を送り、押されているときにHIGH信号を送ります。 `INPUT_PULLUP`に設定すると、押されていないときにHIGH信号を送り、押されているときにLOW信号を送ります。
 
-1. `loop`関数の前にボタン押下に応答する空の関数を追加します：
+1. ボタンが押されたときに応答する空の関数を、 `loop` 関数の前に追加します。
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Wio Terminalをプログラムして、ボタンが押されたときに画像�
     }
     ```
 
-1. ボタンが押されたときにこの関数を`loop`メソッドで呼び出します：
+1. ボタンが押されたときに、 `loop` メソッド内でこの関数を呼び出します。
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Wio Terminalをプログラムして、ボタンが押されたときに画像�
     }
     ```
 
-    このキーはボタンが押されているかどうかを確認します。押されている場合は`buttonPressed`関数が呼び出され、ループは2秒間遅延します。これは、ボタンがリリースされる時間を確保し、長押しが2回登録されないようにするためです。
+    このキーは、ボタンが押されているかどうかを確認します。押されていたら、 `buttonPressed` 関数が呼び出され、ループは2秒間待機します。これは、ボタンを離す時間を確保し、長押しが2回として認識されないようにするためです。
 
-    > 💁 Wio Terminalのボタンは`INPUT_PULLUP`に設定されているため、押されていないときに高信号を送り、押されると低信号を送ります。
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. `buttonPressed`関数に以下のコードを追加します：
+1. 次のコードを `buttonPressed` 関数に追加します。
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Wio Terminalをプログラムして、ボタンが押されたときに画像�
     }
     ```
 
-    このコードは`startCapture`を呼び出してカメラキャプチャを開始します。カメラハードウェアはデータを要求したときに返すのではなく、キャプチャを開始する指示を送信し、カメラはバックグラウンドで画像をキャプチャし、JPEGに変換し、カメラ自体のローカルバッファに保存します。その後、`captureReady`呼び出しで画像キャプチャが完了したかどうかを確認します。
+    このコードは、 `startCapture`を呼び出してカメラの撮影を開始します。カメラのハードウェアは、要求時にデータを返す仕組みではありません。撮影開始の指示を送ると、カメラはバックグラウンドで画像を撮影し、JPEGに変換して、カメラ本体のローカルバッファーに保存します。 `captureReady` 呼び出しで、画像の撮影が完了したかどうかを確認します。
 
-    キャプチャが完了すると、`readImageToBuffer`呼び出しでカメラのバッファからローカルバッファ（バイト配列）に画像データがコピーされます。その後、バッファの長さがシリアルモニターに送信されます。
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. このコードをビルドしてアップロードし、シリアルモニターの出力を確認します。Cボタンを押すたびに画像がキャプチャされ、画像サイズがシリアルモニターに送信されます。
+1. このコードをビルドしてアップロードし、シリアルモニターの出力を確認します。Cボタンを押すたびに画像が撮影され、画像サイズがシリアルモニターに送信されます。
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Wio Terminalをプログラムして、ボタンが押されたときに画像�
     Image read to buffer with length 11272
     ```
 
-    異なる画像は異なるサイズになります。JPEGとして圧縮されており、特定の解像度のJPEGファイルのサイズは画像内の内容によって異なります。
+    画像によってサイズは異なります。JPEGとして圧縮されますが、同じ解像度でもJPEGファイルのサイズは画像の内容によって変わります。
 
-> 💁 このコードは[code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal)フォルダにあります。
+> 💁 このコードは [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) フォルダーにあります。
 
-😀 Wio Terminalで画像を正常にキャプチャできました。
+😀 Wio Terminalで画像を撮影できました。
 
-## オプション - SDカードを使用してカメラ画像を確認する
+## 任意 - SDカードを使ってカメラ画像を確認する
 
-カメラでキャプチャした画像を確認する最も簡単な方法は、Wio TerminalのSDカードに書き込み、それをコンピュータで表示することです。予備のmicroSDカードとコンピュータにmicroSDカードソケットまたはアダプタがある場合、このステップを実行してください。
+カメラで撮影した画像を見る最も簡単な方法は、Wio Terminal内のSDカードに書き込み、コンピューターで表示することです。予備のmicroSDカードと、コンピューターにmicroSDカードスロット、またはアダプターがある場合は、この手順を実行してください。
 
-Wio Terminalは最大16GBのmicroSDカードのみをサポートします。より大きなSDカードを使用している場合は動作しません。
+Wio Terminalが対応しているmicroSDカードの容量は最大16GBです。それより大きいSDカードは動作しません。
 
-### タスク - SDカードを使用してカメラ画像を確認する
+### タスク - SDカードを使ってカメラ画像を確認する
 
-1. コンピュータの関連アプリケーション（macOSではDisk Utility、WindowsではFile Explorer、Linuxではコマンドラインツール）を使用してmicroSDカードをFAT32またはexFATとしてフォーマットします。
+1. コンピューターの適切なアプリケーションを使って、microSDカードをFAT32またはexFAT形式でフォーマットします (macOSではディスクユーティリティ、Windowsではエクスプローラー、Linuxではコマンドラインツールを使います)
 
-1. microSDカードを電源スイッチのすぐ下にあるソケットに挿入します。クリックして固定されるまで完全に挿入してください。爪や薄いツールを使用して押し込む必要がある場合があります。
+1. microSDカードを電源スイッチのすぐ下にあるスロットに挿入します。カチッと音がして固定されるまで、しっかり奥まで差し込んでください。爪や細い工具で押し込む必要がある場合があります。
 
-1. 以下のincludeステートメントを`main.cpp`ファイルの冒頭に追加します：
+1. 次のincludeステートメントを `main.cpp` ファイルの先頭に追加します。
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. `setup`関数の前に以下の関数を追加します：
+1. 次の関数を `setup` 関数の前に追加します。
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminalは最大16GBのmicroSDカードのみをサポートします。よ
     }
     ```
 
-    これにより、SPIバスを使用してSDカードが構成されます。
+    これは、SPIバスを使ってSDカードを設定します。
 
-1. `setup`関数からこれを呼び出します：
+1. これを `setup` 関数から呼び出します。
 
     ```cpp
     setupSDCard();
     ```
 
-1. `buttonPressed`関数の上に以下のコードを追加します：
+1. 次のコードを `buttonPressed` 関数の上に追加します。
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminalは最大16GBのmicroSDカードのみをサポートします。よ
     }
     ```
 
-    これにより、ファイルカウントのグローバル変数が定義されます。これは画像ファイル名に使用され、複数の画像をキャプチャしてインクリメントされたファイル名（`1.jpg`、`2.jpg`など）を持つことができます。
+    これにより、ファイル数を記録するグローバル変数が定義されます。この変数は画像ファイル名に使用され、ファイル名を順番に増やしながら複数の画像を撮影できるようにします。 `1.jpg`, `2.jpg` などとなります。
 
-    次に、バイトデータのバッファとバッファの長さを受け取る`saveToSDCard`関数を定義します。ファイルカウントを使用してファイル名が作成され、次のファイルに備えてファイルカウントがインクリメントされます。その後、バッファのバイナリデータがファイルに書き込まれます。
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. `buttonPressed`関数から`saveToSDCard`関数を呼び出します。この呼び出しはバッファが削除される**前**である必要があります：
+1. 次の関数を `saveToSDCard` 関数から呼び出します。この呼び出しは、 `buttonPressed` バッファーが削除される <strong>前に</strong> 行う必要があります。
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminalは最大16GBのmicroSDカードのみをサポートします。よ
     delete(buffer);
     ```
 
-1. このコードをビルドしてアップロードし、シリアルモニターの出力を確認します。Cボタンを押すたびに画像がキャプチャされ、SDカードに保存されます。
+1. このコードをビルドしてアップロードし、シリアルモニターの出力を確認します。Cボタンを押すたびに画像が撮影され、SDカードに保存されます。
 
     ```output
     Connecting to WiFi..
@@ -454,11 +454,15 @@ Wio Terminalは最大16GBのmicroSDカードのみをサポートします。よ
     Image written to file 2.jpg
     ```
 
-1. microSDカードの電源をオフにして、少し押し込んでリリースすることで取り出します。カードがポップアウトします。これを行うには薄いツールを使用する必要がある場合があります。microSDカードをコンピュータに接続して画像を表示します。
+1. microSDカードの電源を切り、カードを少し押し込んで離すと、カードが飛び出して取り出せます。細い工具が必要な場合があります。microSDカードをコンピューターに挿入して画像を表示します。
 
-    ![ArduCamで撮影されたバナナの写真](../../../../../translated_images/ja/banana-arducam.be1b32d4267a8194.webp)
-💁 カメラのホワイトバランスが調整されるまでに、数枚の画像が必要になる場合があります。これは、撮影された画像の色に基づいて気付くことができ、最初の数枚は色がずれて見えるかもしれません。この問題を回避するには、`setup`関数内で無視される数枚の画像を撮影するようにコードを変更することで対処できます。
+    ![ArduCamで撮影したバナナの写真](../../../../../translated_images/ja/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 カメラのホワイトバランスが調整されるまでに、何枚か撮影する必要がある場合があります。撮影した画像の色で分かります。最初の数枚は色合いが不自然に見えることがあります。 `setup` 関数内で、無視する画像を何枚か撮影するようコードを変更すれば、いつでも対処できます。
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が正式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

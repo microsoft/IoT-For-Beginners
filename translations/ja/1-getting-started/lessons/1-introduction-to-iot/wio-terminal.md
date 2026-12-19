@@ -1,89 +1,89 @@
 # Wio Terminal
 
-[Seeed StudiosのWio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html)は、Arduino互換のマイクロコントローラーで、WiFiやいくつかのセンサー、アクチュエーターが内蔵されています。また、[Grove](https://www.seeedstudio.com/category/Grove-c-1003.html)というハードウェアエコシステムを使用して、さらに多くのセンサーやアクチュエーターを追加するためのポートも備えています。
+この [Seeed Studios製のWio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) はArduino互換のマイクロコントローラーで、WiFiと一部のセンサーおよびアクチュエーターを内蔵し、 [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
 ![Seeed StudiosのWio Terminal](../../../../../translated_images/ja/wio-terminal.b8299ee16587db9a.webp)
 
 ## セットアップ
 
-Wio Terminalを使用するには、コンピューターにいくつかの無料ソフトウェアをインストールする必要があります。また、WiFiに接続する前にWio Terminalのファームウェアを更新する必要があります。
+Wio Terminalを使用するには、コンピューターに無料のソフトウェアをインストールする必要があります。また、WiFiに接続する前にWio Terminalのファームウェアを更新する必要があります。
 
 ### タスク - セットアップ
 
 必要なソフトウェアをインストールし、ファームウェアを更新します。
 
-1. Visual Studio Code (VS Code) をインストールします。これは、C/C++でデバイスコードを書くために使用するエディターです。[VS Codeのドキュメント](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)を参照して、インストール方法を確認してください。
+1. Visual Studio Codeをインストールする (VS Code)。これは、デバイスのコードをC/C++で記述するために使用するエディターです。VS Codeのインストール方法については、 [VS Codeのドキュメント](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) を参照してください。
 
-    > 💁 Arduino開発のためのもう一つの人気のあるIDEは[Arduino IDE](https://www.arduino.cc/en/software)です。このツールに慣れている場合は、VS CodeとPlatformIOの代わりに使用することもできますが、レッスンではVS Codeを使用する方法を説明します。
+    > 💁 Arduino開発で人気のある別のIDEは [Arduino IDE](https://www.arduino.cc/en/software)です。このツールに慣れている場合は、VS CodeとPlatformIOの代わりに使用できます。ただし、レッスンではVS Codeを使う方法を説明します。
 
-1. VS Code PlatformIO拡張機能をインストールします。これは、C/C++でマイクロコントローラーをプログラミングするためのVS Code拡張機能です。[PlatformIO拡張機能のドキュメント](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide)を参照して、この拡張機能をVS Codeにインストールする方法を確認してください。この拡張機能は、C/C++コードを扱うためにMicrosoft C/C++拡張機能に依存しており、PlatformIOをインストールすると自動的にC/C++拡張機能もインストールされます。
+1. VS CodeのPlatformIO拡張機能をインストールします。これは、マイクロコントローラーをC/C++でプログラミングするためのVS Code拡張機能です。VS Codeへのインストール方法については、 [PlatformIO拡張機能のドキュメント](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) を参照してください。この拡張機能は、CおよびC++コードを扱うためにMicrosoft C/C++拡張機能に依存しており、C/C++拡張機能はPlatformIOをインストールすると自動的にインストールされます。
 
-1. Wio Terminalをコンピューターに接続します。Wio Terminalの底部にはUSB-Cポートがあり、これをコンピューターのUSBポートに接続する必要があります。Wio TerminalにはUSB-CからUSB-Aへのケーブルが付属していますが、コンピューターにUSB-Cポートしかない場合は、USB-CケーブルまたはUSB-AからUSB-Cへのアダプターが必要です。
+1. Wio Terminalをコンピューターに接続します。Wio Terminalの底面にはUSB-Cポートがあり、これをコンピューターのUSBポートに接続する必要があります。Wio TerminalにはUSB-CからUSB-Aへのケーブルが付属していますが、コンピューターにUSB-Cポートしかない場合は、USB-CケーブルまたはUSB-AからUSB-Cへのアダプターが必要です。
 
-1. [Wio Terminal Wiki WiFi Overview documentation](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)の指示に従って、Wio Terminalをセットアップし、ファームウェアを更新してください。
+1. 以下の説明に従ってください： [Wio Terminal WikiのWiFi概要ドキュメント](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) Wio Terminalをセットアップし、ファームウェアを更新します。
 
-## Hello World
+## Hello world
 
-新しいプログラミング言語や技術を始める際には、通常「Hello World」アプリケーションを作成します。これは、すべてのツールが正しく設定されていることを確認するために、`"Hello World"`のようなテキストを出力する小さなアプリケーションです。
+新しいプログラミング言語やテクノロジーを始めるときは、「Hello World」アプリケーションを作るのが慣例です。これは、次のようなテキストを出力する小さなアプリケーションです： `"Hello World"` これにより、すべてのツールが正しく設定されていることを確認できます。
 
-Wio TerminalのHello Worldアプリは、Visual Studio CodeがPlatformIOとともに正しくインストールされ、マイクロコントローラー開発の準備が整っていることを確認するためのものです。
+Wio Terminal用のHello Worldアプリを作成することで、Visual Studio Codeが正しくインストールされ、PlatformIOと連携してマイクロコントローラー開発用に設定されていることを確認できます。
 
 ### PlatformIOプロジェクトを作成する
 
-最初のステップは、Wio Terminal用に設定されたPlatformIOを使用して新しいプロジェクトを作成することです。
+最初の手順は、Wio Terminal用に設定されたPlatformIOを使って新しいプロジェクトを作成することです。
 
 #### タスク - PlatformIOプロジェクトを作成する
 
 PlatformIOプロジェクトを作成します。
 
-1. Wio Terminalをコンピューターに接続します。
+1. Wio Terminalをコンピューターに接続する
 
-1. VS Codeを起動します。
+1. VS Codeを起動する
 
-1. PlatformIOアイコンがサイドメニューバーに表示されます：
+1. PlatformIOアイコンはサイドメニューバーにあります：
 
-    ![Platform IOメニューオプション](../../../../../translated_images/ja/vscode-platformio-menu.297be26b9733e5c4.webp)
+    ![PlatformIOメニュー項目](../../../../../translated_images/ja/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    このメニュー項目を選択し、*PIO Home -> Open*を選択します。
+    このメニュー項目を選択し、次に *PIO Home -> Open*
 
-    ![Platform IOオープンオプション](../../../../../translated_images/ja/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![PlatformIOのOpenオプション](../../../../../translated_images/ja/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. ウェルカム画面から**+ New Project**ボタンを選択します。
+1. ウェルカム画面で、 **+ New Project** ボタンを選択します
 
-    ![新しいプロジェクトボタン](../../../../../translated_images/ja/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
+    ![新しいプロジェクトのボタン](../../../../../translated_images/ja/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. *Project Wizard*でプロジェクトを設定します：
+1. 次の画面でプロジェクトを設定します： *Project Wizard*:
 
-    1. プロジェクト名を`nightlight`とします。
+    1. プロジェクト名を入力します `nightlight`
 
-    1. *Board*ドロップダウンで`WIO`と入力してボードをフィルタリングし、*Seeeduino Wio Terminal*を選択します。
+    1. 次の *Board* ドロップダウンで `WIO` と入力してボードを絞り込み、 *Seeeduino Wio Terminal*
 
-    1. *Framework*は*Arduino*のままにします。
+    1. はそのままにします： *Framework* は *Arduino*
 
-    1. *Use default location*チェックボックスをチェックしたままにするか、チェックを外してプロジェクトの場所を選択します。
+    1. 「 *Use default location* 」チェックボックスをオンのままにするか、オフにしてプロジェクトの保存場所を選択します
 
-    1. **Finish**ボタンを選択します。
+    1. 次に、 **Finish** ボタンを選択します
 
-    ![完成したプロジェクトウィザード](../../../../../translated_images/ja/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![完了したプロジェクトウィザード](../../../../../translated_images/ja/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIOは、Wio Terminal用のコードをコンパイルするために必要なコンポーネントをダウンロードし、プロジェクトを作成します。これには数分かかる場合があります。
+    PlatformIOは、Wio Terminal用のコードをコンパイルするために必要なコンポーネントをダウンロードし、プロジェクトを作成します。数分かかる場合があります。
 
-### PlatformIOプロジェクトを調査する
+### PlatformIOプロジェクトを確認する
 
-VS Codeのエクスプローラーには、PlatformIOウィザードによって作成された複数のファイルとフォルダーが表示されます。
+VS Codeのエクスプローラーには、PlatformIOウィザードで作成された複数のファイルとフォルダーが表示されます。
 
 #### フォルダー
 
-* `.pio` - このフォルダーには、PlatformIOが必要とする一時データ（ライブラリやコンパイル済みコードなど）が含まれています。削除されても自動的に再作成されるため、GitHubなどでプロジェクトを共有する際にソースコード管理に追加する必要はありません。
-* `.vscode` - このフォルダーには、PlatformIOとVS Codeの設定が含まれています。削除されても自動的に再作成されるため、GitHubなどでプロジェクトを共有する際にソースコード管理に追加する必要はありません。
-* `include` - このフォルダーは、コードに追加のライブラリを追加する際に必要な外部ヘッダーファイル用です。このレッスンではこのフォルダーを使用しません。
-* `lib` - このフォルダーは、コードから呼び出す外部ライブラリ用です。このレッスンではこのフォルダーを使用しません。
-* `src` - このフォルダーには、アプリケーションのメインソースコードが含まれています。初期状態では、`main.cpp`という単一のファイルが含まれています。
-* `test` - このフォルダーには、コードのユニットテストを配置します。
+* `.pio` - このフォルダーには、ライブラリやコンパイル済みコードなど、PlatformIOが必要とする一時データが格納されます。削除すると自動的に再作成されるため、GitHubなどのサイトでプロジェクトを共有する場合に、ソースコード管理へ追加する必要はありません。
+* `.vscode` - このフォルダーには、PlatformIOとVS Codeが使用する設定が格納されます。削除すると自動的に再作成されるため、GitHubなどのサイトでプロジェクトを共有する場合に、ソースコード管理へ追加する必要はありません。
+* `include` - このフォルダーは、コードにライブラリを追加するときに必要となる外部ヘッダーファイル用です。このレッスンでは、このフォルダーを使用しません。
+* `lib` - このフォルダーは、コードから呼び出す外部ライブラリ用です。このレッスンでは、このフォルダーを使用しません。
+* `src` - このフォルダーには、アプリケーションのメインソースコードが格納されます。最初は1つのファイルが含まれています - `main.cpp`.
+* `test` - このフォルダーには、コードの単体テストを置きます
 
 #### ファイル
 
-* `main.cpp` - `src`フォルダー内のこのファイルには、アプリケーションのエントリーポイントが含まれています。このファイルを開くと、以下のコードが含まれています：
+* `main.cpp` - このファイルは、 `src` フォルダーにあり、アプリケーションのエントリーポイントが含まれています。このファイルを開くと、次のコードがあります：
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ VS Codeのエクスプローラーには、PlatformIOウィザードによって
     }
     ```
 
-    デバイスが起動すると、Arduinoフレームワークは`setup`関数を一度実行し、その後`loop`関数をデバイスがオフになるまで繰り返し実行します。
+    デバイスの起動時に、Arduinoフレームワークはまず `setup` 関数を1回実行し、その後デバイスの電源が切られるまで `loop` 関数を繰り返し実行します。
 
-* `.gitignore` - このファイルには、Gitソースコード管理に追加しないファイルやディレクトリ（例：GitHubにアップロードする際）がリストされています。
+* `.gitignore` - このファイルには、GitHubのリポジトリへのアップロードなど、コードをgitのソースコード管理に追加する際に無視するファイルやディレクトリが記載されています。
 
-* `platformio.ini` - このファイルには、デバイスとアプリの設定が含まれています。このファイルを開くと、以下のコードが含まれています：
+* `platformio.ini` - このファイルには、デバイスとアプリの設定が含まれます。このファイルを開くと、次のコードがあります：
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ VS Codeのエクスプローラーには、PlatformIOウィザードによって
     framework = arduino
     ```
 
-    `[env:seeed_wio_terminal]`セクションには、Wio Terminalの設定が含まれています。複数の`env`セクションを持つことで、複数のボード用にコードをコンパイルすることができます。
+    この `[env:seeed_wio_terminal]` セクションには、Wio Terminalの設定が含まれます。複数の `env` セクションを指定すれば、複数のボード向けにコードをコンパイルできます。
 
-    他の値はプロジェクトウィザードの設定と一致しています：
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam`は、Wio Terminalが使用するハードウェア（ATSAMD51ベースのマイクロコントローラー）を定義します。
-  * `board = seeed_wio_terminal`は、マイクロコントローラーボードの種類（Wio Terminal）を定義します。
-  * `framework = arduino`は、このプロジェクトがArduinoフレームワークを使用していることを定義します。
+  * `platform = atmelsam` Wio Terminalが使用するハードウェアを定義します (ATSAMD51ベースのマイクロコントローラー)
+  * `board = seeed_wio_terminal` マイクロコントローラーボードの種類を定義します (Wio Terminal)
+  * `framework = arduino` このプロジェクトがArduinoフレームワークを使用することを定義します。
 
-### Hello Worldアプリを書く
+### Hello Worldアプリを作成する
 
-これでHello Worldアプリを書く準備が整いました。
+これでHello Worldアプリを作成する準備ができました。
 
-#### タスク - Hello Worldアプリを書く
+#### タスク - Hello Worldアプリを作成する
 
-Hello Worldアプリを書きます。
+Hello Worldアプリを作成します。
 
-1. VS Codeで`main.cpp`ファイルを開きます。
+1. 次の `main.cpp` ファイルをVS Codeで開きます
 
-1. 以下のコードに変更します：
+1. コードを次のように変更します：
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ Hello Worldアプリを書きます。
     }
     ```
 
-    `setup`関数は、シリアルポート（この場合、Wio Terminalをコンピューターに接続するためのUSBポート）への接続を初期化します。パラメーター`9600`は[ボーレート](https://wikipedia.org/wiki/Symbol_rate)（シンボルレートとも呼ばれる）を指定し、シリアルポートでデータが送信される速度をビット毎秒で表します。この設定では、毎秒9,600ビット（0と1）のデータが送信されます。その後、シリアルポートが準備完了になるまで待機します。
+    この `setup` 関数はシリアルポートへの接続を初期化します。この場合は、Wio Terminalをコンピューターに接続するために使うUSBポートです。パラメーター `9600` は [ボーレート](https://wikipedia.org/wiki/Symbol_rate) (（シンボルレートとも呼ばれます）)、つまりシリアルポートを介してデータを送信する速度をビット毎秒で指定します。この設定では、毎秒9,600ビット（ (0と1) ）のデータが送信されます。その後、シリアルポートの準備ができるまで待機します。
 
-    `loop`関数は、シリアルポートに`Hello World!`という行を送信します。この行には`Hello World!`の文字と改行文字が含まれます。その後、5,000ミリ秒（5秒）間スリープします。`loop`が終了すると、再び実行され、デバイスが電源オンの間ずっと繰り返されます。
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Wio Terminalをアップロードモードにします。デバイスに新しいコードをアップロードするたびにこれを行う必要があります：
+1. Wio Terminalをアップロードモードにします。新しいコードをデバイスにアップロードするたびに、この操作が必要です：
 
-    1. 電源スイッチを素早く2回下に引きます。スイッチは毎回オンの位置に戻ります。
+    1. 電源スイッチを素早く2回下に引き下げます。引き下げるたびに、スイッチはオンの位置に戻ります。
 
-    1. USBポートの右側にある青いステータスLEDを確認します。LEDが点滅しているはずです。
-
+    1. USBポートの右側にある青いステータスLEDを確認します。点滅しているはずです。
+    
     [![Wio Terminalをアップロードモードにする方法を示す動画](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    
+    上の画像をクリックすると、操作方法の動画が表示されます。
 
-    上記の画像をクリックすると、方法を示す動画が表示されます。
+1. コードをビルドしてWio Terminalにアップロードする
 
-1. コードをビルドしてWio Terminalにアップロードします。
+    1. VS Codeのコマンドパレットを開きます
 
-    1. VS Codeのコマンドパレットを開きます。
+    1. と入力して `PlatformIO Upload` アップロードオプションを検索し、 *PlatformIO: Upload*
 
-    1. `PlatformIO Upload`と入力してアップロードオプションを検索し、*PlatformIO: Upload*を選択します。
+        ![コマンドパレットのPlatformIOアップロードオプション](../../../../../translated_images/ja/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        ![コマンドパレット内のPlatformIOアップロードオプション](../../../../../translated_images/ja/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        PlatformIOは、必要に応じてアップロード前にコードを自動的にビルドします。
 
-        PlatformIOは必要に応じてコードを自動的にビルドしてからアップロードします。
+    1. コードがコンパイルされ、Wio Terminalにアップロードされます
 
-    1. コードがコンパイルされ、Wio Terminalにアップロードされます。
+        > 💁 macOSを使用している場合、 <em>ディスクが正しく取り出されませんでした</em> という通知が表示されます。これは、書き込み処理の一環としてWio Terminalがドライブとしてマウントされ、コンパイル済みコードがデバイスに書き込まれると切断されるためです。この通知は無視してかまいません。
 
-        > 💁 macOSを使用している場合、*DISK NOT EJECTED PROPERLY*という通知が表示されることがあります。これは、Wio Terminalがフラッシュプロセスの一環としてドライブとしてマウントされ、コンパイル済みコードがデバイスに書き込まれる際に切断されるためです。この通知は無視して構いません。
+    ⚠️ アップロードポートを使用できないというエラーが表示された場合は、まずWio Terminalがコンピューターに接続されていること、画面左側のスイッチで電源が入っていること、アップロードモードになっていることを確認してください。底面の緑色のライトが点灯し、青色のライトが点滅しているはずです。それでもエラーが出る場合は、電源のオン/オフスイッチを素早く2回続けて下げてWio Terminalを強制的にアップロードモードにし、もう一度アップロードしてください。
 
-    ⚠️ アップロードポートが利用できないというエラーが表示された場合、まずWio Terminalがコンピューターに接続されていること、左側のスイッチでオンになっていること、アップロードモードに設定されていることを確認してください。底部の緑色のライトが点灯し、青色のライトが点滅しているはずです。それでもエラーが発生する場合は、電源スイッチを素早く2回下に引いてWio Terminalを強制的にアップロードモードにし、再度アップロードを試してください。
+PlatformIOにはシリアルモニターがあり、Wio TerminalからUSBケーブル経由で送信されたデータを監視できます。これを使うと、次の `Serial.println("Hello World");` コマンドから送信されたデータを確認できます。
 
-PlatformIOには、Wio TerminalからUSBケーブル経由で送信されるデータを監視するためのシリアルモニターがあります。これにより、`Serial.println("Hello World");`コマンドによって送信されたデータを監視できます。
+1. VS Codeのコマンドパレットを開きます
 
-1. VS Codeのコマンドパレットを開きます。
+1. と入力して `PlatformIO Serial` シリアルモニターのオプションを検索し、 *PlatformIO: Serial Monitor*
 
-1. `PlatformIO Serial`と入力してシリアルモニターオプションを検索し、*PlatformIO: Serial Monitor*を選択します。
+    ![コマンドパレットのPlatformIOシリアルモニターオプション](../../../../../translated_images/ja/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    ![コマンドパレット内のPlatformIOシリアルモニターオプション](../../../../../translated_images/ja/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
-
-    新しいターミナルが開き、シリアルポート経由で送信されたデータがこのターミナルにストリームされます：
+    新しいターミナルが開き、シリアルポート経由で送信されたデータがこのターミナルに表示されます：
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,11 +201,15 @@ PlatformIOには、Wio TerminalからUSBケーブル経由で送信されるデ�
     Hello World
     ```
 
-    `Hello World`が5秒ごとにシリアルモニターに表示されます。
+    `Hello World` は、5秒ごとにシリアルモニターに出力されます。
 
-> 💁 このコードは[code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal)フォルダーにあります。
+> 💁 このコードは [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) フォルダーにあります。
 
-😀 'Hello World'プログラムが成功しました！
+😀「Hello World」プログラムは成功しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

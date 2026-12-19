@@ -1,12 +1,12 @@
 # 엣지에서 과일 감지기 실행하기
 
-![이 강의의 스케치노트 개요](../../../../../translated_images/ko/lesson-17.bc333c3c35ba8e42.webp)
+![이 강의의 개략적인 스케치 노트](../../../../../translated_images/ko/lesson-17.bc333c3c35ba8e42.webp)
 
-> 스케치노트: [Nitya Narasimhan](https://github.com/nitya). 이미지를 클릭하면 더 큰 버전을 볼 수 있습니다.
+> 스케치 노트 작성: [Nitya Narasimhan](https://github.com/nitya). 이미지를 클릭하면 더 크게 볼 수 있습니다.
 
-이 비디오는 IoT 디바이스에서 이미지 분류기를 실행하는 방법에 대한 개요를 제공합니다. 이 강의에서 다룰 주제입니다.
+이 동영상에서는 이 강의의 주제인 IoT 장치에서 이미지 분류기를 실행하는 방법을 개괄적으로 설명합니다.
 
-[![Azure IoT Edge에서 Custom Vision AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Azure IoT Edge의 Custom Vision AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
 ## 강의 전 퀴즈
 
@@ -14,108 +14,108 @@
 
 ## 소개
 
-지난 강의에서는 이미지 분류기를 사용하여 익은 과일과 덜 익은 과일을 분류하고, IoT 디바이스의 카메라로 촬영한 이미지를 인터넷을 통해 클라우드 서비스로 전송했습니다. 이러한 호출은 시간이 걸리고 비용이 들며, 사용하는 이미지 데이터의 종류에 따라 프라이버시 문제가 발생할 수 있습니다.
+지난 강의에서는 이미지 분류기를 사용해 익은 과일과 덜 익은 과일을 분류했습니다. IoT 장치의 카메라로 촬영한 이미지를 인터넷을 통해 클라우드 서비스로 전송했죠. 이러한 호출은 시간이 걸리고 비용이 들며, 사용하는 이미지 데이터의 종류에 따라 개인정보 보호와 관련된 문제를 일으킬 수도 있습니다.
 
-이번 강의에서는 클라우드가 아닌 자체 네트워크에서 실행되는 IoT 디바이스에서 머신러닝(ML) 모델을 실행하는 방법을 배웁니다. 엣지 컴퓨팅과 클라우드 컴퓨팅의 장단점, AI 모델을 엣지에 배포하는 방법, IoT 디바이스에서 이를 액세스하는 방법을 배우게 됩니다.
+이번 강의에서는 머신 러닝 (ML) 모델을 엣지, 즉 클라우드가 아니라 자체 네트워크에서 실행되는 IoT 장치에서 실행하는 방법을 배웁니다. 클라우드 컴퓨팅과 비교한 엣지 컴퓨팅의 이점과 단점, AI 모델을 엣지에 배포하는 방법, IoT 장치에서 모델에 액세스하는 방법을 알아봅니다.
 
-이번 강의에서 다룰 내용은 다음과 같습니다:
+이번 강의에서 다룰 내용:
 
-* [엣지 컴퓨팅](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge 디바이스 등록](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge 디바이스 설정](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [모델 내보내기](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [배포를 위한 컨테이너 준비](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [컨테이너 배포](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge 디바이스 사용](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [엣지 컴퓨팅](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [IoT Edge 장치 등록](#register-an-iot-edge-device)
+* [IoT Edge 장치 설정](#set-up-an-iot-edge-device)
+* [모델 내보내기](#export-your-model)
+* [배포용 컨테이너 준비](#prepare-your-container-for-deployment)
+* [컨테이너 배포](#deploy-your-container)
+* [IoT Edge 장치 사용](#use-your-iot-edge-device)
 
 ## 엣지 컴퓨팅
 
-엣지 컴퓨팅은 IoT 데이터가 생성되는 위치에 최대한 가까운 곳에서 데이터를 처리하는 것을 의미합니다. 클라우드에서 처리하는 대신, 클라우드의 엣지, 즉 내부 네트워크로 처리 위치를 이동합니다.
+엣지 컴퓨팅은 IoT 데이터를 처리하는 컴퓨터를 데이터가 생성되는 곳에 최대한 가깝게 두는 방식입니다. 이 처리를 클라우드에서 수행하는 대신 클라우드의 가장자리, 즉 내부 네트워크로 옮깁니다.
 
-![클라우드에서 인터넷 서비스를 제공하고 로컬 네트워크에서 IoT 디바이스가 작동하는 아키텍처 다이어그램](../../../../../translated_images/ko/cloud-without-edge.b4da641f6022c95e.webp)
+![클라우드의 인터넷 서비스와 로컬 네트워크의 IoT 장치를 보여 주는 아키텍처 다이어그램](../../../../../translated_images/ko/cloud-without-edge.b4da641f6022c95e.webp)
 
-지금까지의 강의에서는 디바이스가 데이터를 수집하고 클라우드로 전송하여 서버리스 함수나 AI 모델을 실행해 분석하는 방식을 사용했습니다.
+지금까지의 강의에서는 장치가 데이터를 수집해 클라우드로 전송하고, 클라우드에서 데이터를 분석하거나 서버리스 함수 또는 AI 모델을 실행했습니다.
 
-![로컬 네트워크에서 IoT 디바이스가 엣지 디바이스에 연결되고, 엣지 디바이스가 클라우드에 연결되는 아키텍처 다이어그램](../../../../../translated_images/ko/cloud-with-edge.1e26462c62c126fe.webp)
+![로컬 네트워크의 IoT 장치가 엣지 장치에 연결되고, 엣지 장치가 클라우드에 연결되는 모습을 보여 주는 아키텍처 다이어그램](../../../../../translated_images/ko/cloud-with-edge.1e26462c62c126fe.webp)
 
-엣지 컴퓨팅은 일부 클라우드 서비스를 클라우드에서 제거하고 IoT 디바이스와 동일한 네트워크에서 실행되는 컴퓨터로 이동하는 것을 포함합니다. 예를 들어, 엣지 디바이스에서 AI 모델을 실행하여 과일의 익은 정도를 분석하고, 익은 과일과 덜 익은 과일의 개수와 같은 분석 결과만 클라우드로 전송할 수 있습니다.
+엣지 컴퓨팅은 일부 클라우드 서비스를 클라우드에서 IoT 장치와 같은 네트워크에 있는 컴퓨터로 옮기고, 필요한 경우에만 클라우드와 통신하는 방식입니다. 예를 들어 엣지 장치에서 AI 모델을 실행해 과일의 숙성도를 분석하고, 덜 익은 과일에 비해 익은 과일이 몇 개인지와 같은 분석 결과만 클라우드로 전송할 수 있습니다.
 
-✅ 지금까지 구축한 IoT 애플리케이션을 생각해 보세요. 그 중 어떤 부분을 엣지로 이동할 수 있을까요?
+✅ 지금까지 만든 IoT 애플리케이션을 생각해 보세요. 그중 어떤 부분을 엣지로 옮길 수 있을까요?
 
 ### 장점
 
-엣지 컴퓨팅의 장점은 다음과 같습니다:
+엣지 컴퓨팅의 장점은 다음과 같습니다.
 
-1. **속도** - 엣지 컴퓨팅은 시간에 민감한 데이터에 이상적입니다. 작업이 디바이스와 동일한 네트워크에서 수행되므로 인터넷을 통해 호출하는 것보다 더 빠르게 처리됩니다. 내부 네트워크는 인터넷 연결보다 훨씬 빠른 속도로 실행될 수 있으며, 데이터가 이동하는 거리가 짧아집니다.
+1. <strong>속도</strong> - 엣지 컴퓨팅은 장치와 같은 네트워크에서 작업을 수행하므로 인터넷을 통해 호출하지 않아도 되어 시간에 민감한 데이터에 적합합니다. 내부 네트워크는 인터넷 연결보다 훨씬 빠르게 동작할 수 있고 데이터가 이동하는 거리도 훨씬 짧기 때문에 속도가 더 빨라집니다.
 
-    > 💁 광케이블을 사용한 인터넷 연결은 데이터가 빛의 속도로 이동할 수 있지만, 데이터가 클라우드 제공업체로 이동하는 데는 시간이 걸립니다. 예를 들어, 유럽에서 미국의 클라우드 서비스로 데이터를 전송하는 경우, 데이터가 대서양을 가로지르는 데 최소 28ms가 걸립니다. 이는 데이터가 대서양 케이블로 이동하고, 전기 신호에서 빛 신호로 변환된 후 다시 클라우드 제공업체로 이동하는 시간을 제외한 것입니다.
+    > 💁 인터넷 연결에 광케이블을 사용하면 데이터가 빛의 속도로 이동하지만, 데이터가 전 세계를 지나 클라우드 제공업체에 도달하는 데는 시간이 걸릴 수 있습니다. 예를 들어 유럽에서 미국의 클라우드 서비스로 데이터를 보내면, 대서양을 건너는 데만 광케이블로 최소 28ms가 걸립니다. 데이터를 대서양 횡단 케이블까지 보내고, 전기 신호를 빛 신호로 변환한 뒤 반대편에서 다시 변환하고, 광케이블에서 클라우드 제공업체까지 보내는 데 걸리는 시간은 여기에 포함되지 않습니다.
 
-    엣지 컴퓨팅은 네트워크 트래픽도 줄여주어 인터넷 연결의 제한된 대역폭으로 인해 데이터가 느려질 위험을 줄입니다.
+    또한 엣지 컴퓨팅은 네트워크 트래픽이 적어 인터넷 연결에 사용할 수 있는 제한된 대역폭의 혼잡으로 데이터 전송 속도가 느려질 위험을 줄입니다.
 
-1. **원격 접근성** - 엣지 컴퓨팅은 연결이 제한적이거나 아예 없는 경우, 또는 연결 비용이 지속적으로 사용하기에 너무 비싼 경우에도 작동합니다. 예를 들어, 인프라가 제한된 인도적 재난 지역이나 개발도상국에서 유용합니다.
+1. **원격 접근성** - 연결이 제한적이거나 연결할 수 없을 때, 또는 연결을 계속 사용하는 비용이 너무 비쌀 때 엣지 컴퓨팅을 활용할 수 있습니다. 예를 들어 기반 시설이 부족한 인도주의적 재난 지역이나 개발도상국에서 작업할 때 유용합니다.
 
-1. **비용 절감** - 데이터 수집, 저장, 분석 및 작업 트리거를 엣지 디바이스에서 수행하면 클라우드 서비스 사용량이 줄어들어 IoT 애플리케이션의 전체 비용을 줄일 수 있습니다. 최근에는 [NVIDIA의 Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)와 같은 AI 가속 보드처럼 엣지 컴퓨팅을 위해 설계된 디바이스가 증가하고 있으며, 이러한 디바이스는 100달러 미만의 비용으로 GPU 기반 하드웨어를 사용해 AI 작업을 실행할 수 있습니다.
+1. **비용 절감** - 엣지 장치에서 데이터 수집, 저장, 분석 및 작업 트리거를 수행하면 클라우드 서비스 사용량이 줄어 IoT 애플리케이션의 전체 비용을 절감할 수 있습니다. 최근에는 NVIDIA의 [Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)와 같은 AI 가속기 보드 등 엣지 컴퓨팅용으로 설계된 장치가 늘고 있습니다. 이러한 장치는 GPU 기반 하드웨어를 사용해 미화$100.
 
-1. **프라이버시와 보안** - 엣지 컴퓨팅을 사용하면 데이터가 네트워크 내에 머물며 클라우드로 업로드되지 않습니다. 이는 민감하거나 개인 식별이 가능한 정보에 대해 선호되는 방식입니다. 데이터가 분석된 후 저장할 필요가 없으므로 데이터 유출 위험이 크게 줄어듭니다. 예로는 의료 데이터와 보안 카메라 영상이 있습니다.
+1. **개인정보 보호 및 보안** - 엣지 컴퓨팅에서는 데이터가 네트워크에 머물고 클라우드에 업로드되지 않습니다. 민감한 정보와 개인 식별 정보의 경우 특히 선호되는 방식입니다. 데이터를 분석한 후 저장할 필요가 없으므로 데이터 유출 위험을 크게 줄일 수 있기 때문입니다. 의료 데이터와 보안 카메라 영상이 그 예입니다.
 
-1. **보안이 취약한 디바이스 처리** - 보안 결함이 알려진 디바이스를 네트워크나 인터넷에 직접 연결하고 싶지 않은 경우, 별도의 네트워크에 연결하여 게이트웨이 IoT Edge 디바이스를 사용할 수 있습니다. 이 엣지 디바이스는 더 넓은 네트워크나 인터넷에 연결할 수 있으며, 데이터 흐름을 관리합니다.
+1. **보안이 취약한 장치 처리** - 알려진 보안 취약점이 있어 네트워크나 인터넷에 직접 연결하고 싶지 않은 장치가 있다면, 해당 장치를 IoT Edge 게이트웨이 장치와 별도의 네트워크에 연결할 수 있습니다. 그런 다음 이 엣지 장치를 더 넓은 네트워크나 인터넷에도 연결해 데이터 흐름을 양방향으로 관리할 수 있습니다.
 
-1. **호환되지 않는 디바이스 지원** - HTTP 연결만 가능하거나 블루투스만 지원하는 디바이스처럼 IoT Hub에 직접 연결할 수 없는 디바이스의 경우, IoT Edge 디바이스를 게이트웨이 디바이스로 사용하여 메시지를 IoT Hub로 전달할 수 있습니다.
+1. **호환되지 않는 장치 지원** - HTTP 연결만 지원하거나 Bluetooth로만 연결할 수 있는 장치처럼 IoT Hub에 연결할 수 없는 장치가 있다면, IoT Edge 장치를 게이트웨이로 사용해 메시지를 IoT Hub로 전달할 수 있습니다.
 
-✅ 조사해 보세요: 엣지 컴퓨팅의 다른 장점은 무엇이 있을까요?
+✅ 조사해 보세요. 엣지 컴퓨팅에는 또 어떤 장점이 있을까요?
 
 ### 단점
 
-엣지 컴퓨팅의 단점은 다음과 같습니다. 이 경우 클라우드가 더 나은 선택일 수 있습니다:
+엣지 컴퓨팅에는 다음과 같이 클라우드를 사용하는 편이 나을 수 있는 단점도 있습니다.
 
-1. **확장성과 유연성** - 클라우드 컴퓨팅은 네트워크와 데이터 요구 사항에 따라 실시간으로 서버와 기타 리소스를 추가하거나 줄일 수 있습니다. 엣지 컴퓨터를 추가하려면 수동으로 디바이스를 추가해야 합니다.
+1. **확장성 및 유연성** - 클라우드 컴퓨팅은 서버와 기타 리소스를 추가하거나 줄여 네트워크 및 데이터 요구 사항에 실시간으로 대응할 수 있습니다. 엣지 컴퓨터를 더 추가하려면 장치를 직접 추가해야 합니다.
 
-1. **신뢰성과 복원력** - 클라우드 컴퓨팅은 종종 여러 위치에 있는 여러 서버를 통해 중복성과 재해 복구를 제공합니다. 엣지에서 동일한 수준의 중복성을 제공하려면 많은 투자와 구성이 필요합니다.
+1. **안정성 및 복원력** - 클라우드 컴퓨팅은 중복성 및 재해 복구를 위해 여러 위치에 여러 서버를 제공하는 경우가 많습니다. 엣지에서 동일한 수준의 중복성을 확보하려면 많은 투자가 필요하고 구성 작업도 상당히 많습니다.
 
-1. **유지보수** - 클라우드 서비스 제공업체는 시스템 유지보수와 업데이트를 제공합니다.
+1. **유지 관리** - 클라우드 서비스 제공업체가 시스템 유지 관리 및 업데이트를 제공합니다.
 
-✅ 조사해 보세요: 엣지 컴퓨팅의 다른 단점은 무엇이 있을까요?
+✅ 조사해 보세요. 엣지 컴퓨팅에는 또 어떤 단점이 있을까요?
 
-단점은 클라우드 사용의 장점과 반대되는 경우가 많습니다. 클라우드 제공업체의 전문성과 규모에 의존하는 대신, 디바이스를 직접 구축하고 관리해야 합니다.
+엣지 컴퓨팅의 단점은 실제로 클라우드 사용의 장점과 정반대입니다. 클라우드 제공업체의 전문성과 규모에 의존하는 대신, 직접 장치를 구축하고 관리해야 합니다.
 
-일부 위험은 엣지 컴퓨팅의 본질에 의해 완화됩니다. 예를 들어, 공장에서 기계 데이터를 수집하는 엣지 디바이스가 있는 경우, 특정 재해 복구 시나리오를 고려할 필요가 없습니다. 공장에 전원이 끊기면 데이터를 생성하는 기계도 전원이 끊기므로 백업 엣지 디바이스가 필요하지 않습니다.
+엣지 컴퓨팅의 특성 덕분에 일부 위험은 완화됩니다. 예를 들어 공장에서 기계 데이터를 수집하는 엣지 장치를 실행하는 경우, 일부 재해 복구 상황은 고려하지 않아도 됩니다. 공장의 전원이 끊기면 엣지 장치가 처리하는 데이터를 생성하는 기계도 전원이 끊기므로 백업 엣지 장치가 필요하지 않습니다.
 
-IoT 시스템에서는 시스템, 고객, 유지보수자의 요구에 따라 클라우드와 엣지 컴퓨팅을 혼합하여 사용하는 것이 일반적입니다.
+IoT 시스템에서는 시스템과 고객, 유지 관리 담당자의 요구에 따라 각 서비스를 활용하면서 클라우드 컴퓨팅과 엣지 컴퓨팅을 함께 사용하는 경우가 많습니다.
 
 ## Azure IoT Edge
 
 ![Azure IoT Edge 로고](../../../../../translated_images/ko/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge는 작업 부하를 클라우드에서 엣지로 이동하는 데 도움을 줄 수 있는 서비스입니다. 디바이스를 엣지 디바이스로 설정하고, 클라우드에서 해당 엣지 디바이스로 코드를 배포할 수 있습니다. 이를 통해 클라우드와 엣지의 기능을 혼합할 수 있습니다.
+Azure IoT Edge는 워크로드를 클라우드에서 엣지로 옮기는 데 도움이 되는 서비스입니다. 장치를 엣지 장치로 설정한 다음 클라우드에서 해당 엣지 장치로 코드를 배포할 수 있습니다. 이를 통해 클라우드와 엣지의 기능을 함께 활용할 수 있습니다.
 
-> 🎓 *작업 부하*는 AI 모델, 애플리케이션, 서버리스 함수와 같이 어떤 종류의 작업을 수행하는 서비스를 의미합니다.
+> 🎓 <em>워크로드</em> 는 AI 모델, 애플리케이션 또는 서버리스 함수와 같이 어떤 종류의 작업을 수행하는 서비스를 가리키는 용어입니다.
 
-예를 들어, 클라우드에서 이미지 분류기를 학습시킨 다음, 클라우드에서 엣지 디바이스로 배포할 수 있습니다. IoT 디바이스는 이미지를 인터넷으로 전송하는 대신 엣지 디바이스로 전송하여 분류를 수행합니다. 모델의 새 버전을 배포해야 하는 경우, 클라우드에서 학습시키고 IoT Edge를 사용하여 엣지 디바이스의 모델을 새 버전으로 업데이트할 수 있습니다.
+예를 들어 클라우드에서 이미지 분류기를 학습시킨 다음, 클라우드에서 엣지 장치로 배포할 수 있습니다. 그러면 IoT 장치는 이미지를 인터넷으로 보내는 대신 분류를 위해 엣지 장치로 보냅니다. 모델의 새 버전을 배포해야 할 경우 클라우드에서 모델을 학습시키고 IoT Edge를 사용해 엣지 장치의 모델을 새 버전으로 업데이트할 수 있습니다.
 
-> 🎓 IoT Edge에 배포된 소프트웨어는 *모듈*이라고 합니다. 기본적으로 IoT Edge는 `edgeAgent` 및 `edgeHub` 모듈과 같이 IoT Hub와 통신하는 모듈을 실행합니다. 이미지 분류기를 배포하면 추가 모듈로 배포됩니다.
+> 🎓 IoT Edge에 배포되는 소프트웨어를 <em>모듈</em>. 이라고 합니다. 기본적으로 IoT Edge는 IoT Hub와 통신하는 모듈을 실행합니다. 예를 들면 `edgeAgent` 및 `edgeHub` 모듈이 있습니다. 이미지 분류기를 배포하면 추가 모듈로 배포됩니다.
 
-IoT Edge는 IoT Hub에 내장되어 있으므로 IoT 디바이스를 관리하는 데 사용하는 동일한 서비스를 사용하여 엣지 디바이스를 관리할 수 있으며, 동일한 수준의 보안을 제공합니다.
+IoT Edge는 IoT Hub에 통합되어 있으므로 IoT 장치를 관리할 때 사용하는 것과 동일한 서비스를 사용하고 동일한 수준의 보안을 유지하면서 엣지 장치를 관리할 수 있습니다.
 
-IoT Edge는 *컨테이너*에서 코드를 실행합니다. 컨테이너는 컴퓨터의 다른 애플리케이션과 격리된 상태로 실행되는 독립적인 애플리케이션입니다. 컨테이너를 실행하면 컴퓨터 내부에서 별도의 컴퓨터처럼 작동하며, 자체 소프트웨어, 서비스 및 애플리케이션을 실행합니다. 대부분의 경우 컨테이너는 사용자가 폴더와 같은 항목을 공유하도록 선택하지 않는 한 컴퓨터의 다른 항목에 액세스할 수 없습니다. 컨테이너는 네트워크에 연결하거나 노출할 수 있는 열린 포트를 통해 서비스를 제공합니다.
+IoT Edge는 <em>컨테이너</em> 의 코드를 실행합니다. 컨테이너는 컴퓨터의 나머지 애플리케이션과 격리되어 실행되는 독립형 애플리케이션입니다. 컨테이너를 실행하면 컴퓨터 안에서 실행되는 별도의 컴퓨터처럼 동작하며, 자체 소프트웨어, 서비스 및 애플리케이션을 실행합니다. 폴더 같은 항목을 컨테이너와 공유하도록 지정하지 않으면 대부분의 경우 컨테이너는 컴퓨터의 다른 항목에 액세스할 수 없습니다. 그런 다음 컨테이너는 연결하거나 네트워크에 노출할 수 있는 열린 포트를 통해 서비스를 제공합니다.
 
-![컨테이너로 리디렉션된 웹 요청](../../../../../translated_images/ko/container-web-browser.4ee81dd4f0d8838c.webp)
+![컨테이너로 리디렉션되는 웹 요청](../../../../../translated_images/ko/container-web-browser.4ee81dd4f0d8838c.webp)
 
-예를 들어, 포트 80(기본 HTTP 포트)에서 실행되는 웹 사이트가 있는 컨테이너를 생성하고, 이를 컴퓨터에서도 포트 80으로 노출할 수 있습니다.
+예를 들어 기본 HTTP 포트인 80번 포트에서 웹 사이트를 실행하는 컨테이너를 만들고, 컴퓨터에서도 80번 포트로 해당 사이트를 노출할 수 있습니다.
 
-✅ 조사해 보세요: 컨테이너와 Docker 또는 Moby와 같은 서비스에 대해 읽어보세요.
+✅ 조사해 보세요. Docker나 Moby 같은 컨테이너 및 서비스에 대해 알아보세요.
 
-Custom Vision을 사용하여 이미지 분류기를 다운로드하고 컨테이너로 배포할 수 있습니다. 이를 디바이스에 직접 실행하거나 IoT Edge를 통해 배포할 수 있습니다. 컨테이너에서 실행되면 클라우드 버전과 동일한 REST API를 사용하여 액세스할 수 있지만, 엔드포인트는 컨테이너를 실행하는 엣지 디바이스를 가리킵니다.
+Custom Vision을 사용해 이미지 분류기를 다운로드하고 컨테이너로 배포할 수 있습니다. 장치에서 직접 실행하거나 IoT Edge를 통해 배포할 수 있습니다. 컨테이너에서 실행되면 클라우드 버전과 동일한 REST API를 사용해 액세스할 수 있지만, 엔드포인트는 컨테이너를 실행하는 엣지 장치를 가리킵니다.
 
-## IoT Edge 디바이스 등록
+## IoT Edge 장치 등록
 
-IoT Edge 디바이스를 사용하려면 IoT Hub에 등록해야 합니다.
+IoT Edge 장치를 사용하려면 IoT Hub에 등록해야 합니다.
 
-### 작업 - IoT Edge 디바이스 등록
+### 작업 - IoT Edge 장치 등록
 
-1. `fruit-quality-detector` 리소스 그룹에 IoT Hub를 생성합니다. `fruit-quality-detector`를 기반으로 고유한 이름을 지정하세요.
+1. 다음 리소스 그룹에 IoT Hub를 만듭니다. `fruit-quality-detector` 를 기반으로 고유한 이름을 지정합니다. `fruit-quality-detector`.
 
-1. IoT Hub에 `fruit-quality-detector-edge`라는 이름의 IoT Edge 디바이스를 등록합니다. 이를 수행하는 명령은 엣지 디바이스가 아닌 디바이스를 등록할 때 사용한 명령과 유사하지만, `--edge-enabled` 플래그를 추가로 전달합니다.
+1. 이라는 IoT Edge 장치를 `fruit-quality-detector-edge` IoT Hub에 등록합니다. 이 작업에 사용하는 명령은 엣지가 아닌 장치를 등록할 때 사용한 명령과 비슷하지만, `--edge-enabled` 플래그를 전달합니다.
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ IoT Edge 디바이스를 사용하려면 IoT Hub에 등록해야 합니다.
                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>`을 IoT Hub의 이름으로 바꾸세요.
+    를 다음으로 바꿉니다. `<hub_name>` IoT Hub의 이름
 
-1. 다음 명령을 사용하여 디바이스의 연결 문자열을 가져옵니다:
+1. 다음 명령을 사용해 장치의 연결 문자열을 가져옵니다.
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,88 +133,90 @@ IoT Edge 디바이스를 사용하려면 IoT Hub에 등록해야 합니다.
                                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>`을 IoT Hub의 이름으로 바꾸세요.
+    를 다음으로 바꿉니다. `<hub_name>` IoT Hub의 이름
 
-    출력에 표시된 연결 문자열을 복사해 두세요.
+    Take a copy of the connection string that is shown in the output.
 
-## IoT Edge 디바이스 설정
+## IoT Edge 장치 설정
 
-엣지 디바이스 등록을 IoT Hub에서 생성한 후, 엣지 디바이스를 설정할 수 있습니다.
+IoT Hub에 엣지 장치 등록을 만들었으면 엣지 장치를 설정할 수 있습니다.
 
 ### 작업 - IoT Edge 런타임 설치 및 시작
 
-**IoT Edge 런타임은 Linux 컨테이너만 실행합니다.** Linux에서 실행하거나, Windows에서 Linux 가상 머신을 사용하여 실행할 수 있습니다.
+**IoT Edge 런타임은 Linux 컨테이너만 실행합니다..** Linux에서 실행하거나, Linux 가상 머신을 사용해 Windows에서 실행할 수 있습니다.
 
-* IoT 디바이스로 Raspberry Pi를 사용하는 경우, 이는 지원되는 Linux 버전을 실행하며 IoT Edge 런타임을 호스팅할 수 있습니다. [Microsoft 문서의 Azure IoT Edge for Linux 설치 가이드](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn)를 따라 IoT Edge를 설치하고 연결 문자열을 설정하세요.
+* Raspberry Pi를 IoT 장치로 사용하는 경우 지원되는 Linux 버전이 실행되므로 IoT Edge 런타임을 호스팅할 수 있습니다. 다음 안내를 따르세요. [Microsoft 문서의 Linux용 Azure IoT Edge 설치 가이드](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) 에 따라 IoT Edge를 설치하고 연결 문자열을 설정합니다.
 
-    > 💁 Raspberry Pi OS는 Debian Linux의 변형입니다.
+    > 💁 Raspberry Pi OS는 Debian Linux의 변형 버전입니다.
 
-* Raspberry Pi를 사용하지 않고 Linux 컴퓨터를 사용하는 경우, IoT Edge 런타임을 실행할 수 있습니다. [Microsoft 문서의 Azure IoT Edge for Linux 설치 가이드](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn)를 따라 IoT Edge를 설치하고 연결 문자열을 설정하세요.
+* Raspberry Pi가 아닌 Linux 컴퓨터를 사용한다면 해당 컴퓨터에서 IoT Edge 런타임을 실행할 수 있습니다. 다음 안내를 따르세요. [Microsoft 문서의 Linux용 Azure IoT Edge 설치 가이드](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) 에 따라 IoT Edge를 설치하고 연결 문자열을 설정합니다.
 
-* Windows를 사용하는 경우, [Microsoft 문서의 Windows 디바이스에 IoT Edge 모듈 배포 빠른 시작](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn)의 *IoT Edge 런타임 설치 및 시작* 섹션을 따라 Linux 가상 머신에서 IoT Edge 런타임을 설치할 수 있습니다. *모듈 배포* 섹션에 도달하면 중지하세요.
+<em> Windows를 사용하는 경우 다음 안내에 따라 Linux 가상 머신에 IoT Edge 런타임을 설치할 수 있습니다. [Microsoft 문서의 Windows 장치에 첫 IoT Edge 모듈 배포 빠른 시작 중 IoT Edge 런타임 설치 및 시작 섹션](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). 다음에 나오는 </em>모듈 배포* 섹션까지 진행하면 됩니다.
 
-* macOS를 사용하는 경우, 클라우드에서 IoT Edge 디바이스로 사용할 가상 머신(VM)을 생성할 수 있습니다. 이는 인터넷을 통해 액세스할 수 있는 컴퓨터입니다. IoT Edge가 설치된 Linux VM을 생성할 수 있습니다. [IoT Edge를 실행하는 가상 머신 생성 가이드](vm-iotedge.md)를 따라 이를 설정하세요.
+* macOS를 사용하는 경우 클라우드에서 가상 머신을 만들 수 있습니다. (VM) 을 IoT Edge 장치로 사용할 수 있습니다. 클라우드에서 만들고 인터넷을 통해 액세스할 수 있는 컴퓨터입니다. IoT Edge가 설치된 Linux VM을 만들 수 있습니다. 다음 안내를 따르세요. [IoT Edge를 실행하는 가상 머신 만들기 가이드](vm-iotedge.md) 에서 방법을 확인하세요.
 
 ## 모델 내보내기
 
-엣지에서 분류기를 실행하려면 Custom Vision에서 모델을 내보내야 합니다. Custom Vision은 표준 모델과 컴팩트 모델 두 가지 유형의 모델을 생성할 수 있습니다. 컴팩트 모델은 모델 크기를 줄이는 다양한 기술을 사용하여 IoT 디바이스에 다운로드 및 배포할 수 있을 만큼 작습니다.
+엣지에서 분류기를 실행하려면 Custom Vision에서 내보내야 합니다. Custom Vision에서는 표준 모델과 압축 모델, 두 가지 유형을 생성할 수 있습니다. 압축 모델은 다양한 기법을 사용해 모델 크기를 줄이므로 IoT 장치에 다운로드하고 배포할 수 있을 만큼 작아집니다.
 
-이미지 분류기를 생성할 때, 음식 이미지 학습에 최적화된 모델 버전인 *Food* 도메인을 사용했습니다. Custom Vision에서 프로젝트의 도메인을 변경하여 학습 데이터를 사용해 새 도메인으로 새 모델을 학습시킬 수 있습니다. Custom Vision에서 지원하는 모든 도메인은 표준 및 컴팩트 버전으로 제공됩니다.
+이미지 분류기를 만들 때 *Food* 도메인을 사용했습니다. 이 모델 버전은 식품 이미지 학습에 최적화되어 있습니다. Custom Vision에서는 학습 데이터를 사용해 새 도메인의 새 모델을 학습하도록 프로젝트의 도메인을 변경할 수 있습니다. Custom Vision에서 지원하는 모든 도메인은 표준 및 압축 버전으로 제공됩니다.
 
-### 작업 - Food (compact) 도메인을 사용하여 모델 학습
-1. [CustomVision.ai](https://customvision.ai) 포털을 열고 로그인합니다. 이미 열려 있지 않다면 로그인 후 `fruit-quality-detector` 프로젝트를 엽니다.
+### 작업 - Food (압축) 도메인을 사용해 모델 학습
 
-1. **Settings** 버튼(⚙ 아이콘)을 선택합니다.
+1. 다음 주소에서 Custom Vision 포털을 엽니다. [CustomVision.ai](https://customvision.ai) 를 열고, 아직 로그인하지 않았다면 로그인합니다. 그런 다음 `fruit-quality-detector` 프로젝트를 엽니다.
 
-1. *Domains* 목록에서 *Food (compact)*를 선택합니다.
+1. 를 선택합니다. <strong>설정</strong> 버튼 (⚙ 아이콘)
 
-1. *Export Capabilities* 아래에서 *Basic platforms (Tensorflow, CoreML, ONNX, ...)*가 선택되어 있는지 확인합니다.
+1. 목록에서 <em>도메인</em> 을 선택하고 *Food (압축)*
 
-1. Settings 페이지 하단에서 **Save Changes**를 선택합니다.
+1. 아래의 *내보내기 기능*, 다음을 확인하고 *기본 플랫폼 (Tensorflow, CoreML, ONNX, ...)* 이 선택되어 있는지 확인합니다.
 
-1. **Train** 버튼을 사용해 모델을 재학습시킵니다. *Quick training*을 선택합니다.
+1. 설정 페이지 하단에서 **변경 사항 저장**.
+
+1. 모델을 다시 학습시키려면 <strong>학습</strong> 버튼을 선택하고 *빠른 학습*.
 
 ### 작업 - 모델 내보내기
 
 모델 학습이 완료되면 컨테이너로 내보내야 합니다.
 
-1. **Performance** 탭을 선택하고, compact 도메인을 사용해 학습된 최신 반복(iteration)을 찾습니다.
+1. 선택합니다 <strong>성능</strong> 탭에서 컴팩트 도메인으로 학습된 최신 반복을 찾습니다.
 
-1. 상단의 **Export** 버튼을 선택합니다.
+1. 선택합니다 <strong>내보내기</strong> 버튼을 상단에서 클릭합니다.
 
-1. **DockerFile**을 선택한 후, 엣지 디바이스에 맞는 버전을 선택합니다:
-    * Linux 컴퓨터, Windows 컴퓨터 또는 가상 머신에서 IoT Edge를 실행 중이라면 *Linux* 버전을 선택합니다.
-    * Raspberry Pi에서 IoT Edge를 실행 중이라면 *ARM (Raspberry Pi 3)* 버전을 선택합니다.
+1. 선택합니다 **DockerFile**, 그런 다음 엣지 디바이스에 맞는 버전을 선택합니다:
 
-> 🎓 Docker는 컨테이너 관리를 위한 가장 인기 있는 도구 중 하나이며, DockerFile은 컨테이너를 설정하는 방법에 대한 지침 세트입니다.
+    * Linux 컴퓨터, Windows 컴퓨터 또는 가상 머신에서 IoT Edge를 실행하는 경우 *Linux* 버전을 선택합니다.
+    * Raspberry Pi에서 IoT Edge를 실행하는 경우 *ARM (Raspberry Pi 3)* 버전을 선택합니다.
 
-1. **Export**를 선택하여 Custom Vision이 관련 파일을 생성하도록 한 후, **Download**를 선택하여 zip 파일로 다운로드합니다.
+    > 🎓 Docker는 컨테이너 관리에 가장 널리 사용되는 도구 중 하나이며, DockerFile은 컨테이너를 설정하는 방법을 설명하는 일련의 지침입니다.
 
-1. 파일을 컴퓨터에 저장한 후, 폴더를 압축 해제합니다.
+1. 선택합니다 <strong>내보내기</strong> 를 선택하여 Custom Vision이 관련 파일을 만들도록 한 다음 <strong>다운로드</strong> 를 선택하여 ZIP 파일로 다운로드합니다.
 
-## 배포를 위한 컨테이너 준비
+1. 파일을 컴퓨터에 저장한 다음 폴더의 압축을 풉니다.
 
-![컨테이너는 빌드된 후 컨테이너 레지스트리에 푸시되고, IoT Edge를 사용하여 엣지 디바이스로 배포됩니다.](../../../../../translated_images/ko/container-edge-flow.c246050dd60ceefd.webp)
+## 배포할 컨테이너 준비
 
-모델을 다운로드한 후, 컨테이너로 빌드한 다음 컨테이너 레지스트리에 푸시해야 합니다. 컨테이너 레지스트리는 컨테이너를 저장할 수 있는 온라인 위치입니다. IoT Edge는 레지스트리에서 컨테이너를 다운로드한 후 디바이스로 푸시할 수 있습니다.
+![컨테이너를 빌드한 다음 컨테이너 레지스트리로 푸시하고, IoT Edge를 사용해 컨테이너 레지스트리에서 엣지 디바이스로 배포합니다](../../../../../translated_images/ko/container-edge-flow.c246050dd60ceefd.webp)
+
+모델을 다운로드한 후에는 컨테이너로 빌드한 다음 컨테이너를 저장할 수 있는 온라인 위치인 컨테이너 레지스트리로 푸시해야 합니다. 그러면 IoT Edge가 레지스트리에서 컨테이너를 다운로드하여 디바이스로 푸시할 수 있습니다.
 
 ![Azure Container Registry 로고](../../../../../translated_images/ko/azure-container-registry-logo.09494206991d4b29.webp)
 
-이 레슨에서 사용할 컨테이너 레지스트리는 Azure Container Registry입니다. 이 서비스는 무료가 아니므로, 완료 후 [프로젝트 정리](../../../clean-up.md)를 통해 비용을 절약하세요.
+이 단원에서 사용할 컨테이너 레지스트리는 Azure Container Registry입니다. 이는 무료 서비스가 아니므로 비용을 절약하려면 [프로젝트를 정리](../../../clean-up.md) 하는 것을 잊지 마세요.
 
-> 💁 Azure Container Registry 사용 비용은 [Azure Container Registry 가격 페이지](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)에서 확인할 수 있습니다.
+> 💁 Azure Container Registry 사용 비용은 [Azure Container Registry 가격 페이지](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
 ### 작업 - Docker 설치
 
-분류기를 빌드하고 배포하려면 [Docker](https://www.docker.com/)를 설치해야 할 수 있습니다.
+분류기를 빌드하고 배포하려면 [Docker](https://www.docker.com/).
 
-IoT Edge를 설치한 디바이스와 다른 디바이스에서 컨테이너를 빌드하려는 경우에만 Docker를 설치해야 합니다. IoT Edge 설치 과정에서 Docker가 함께 설치됩니다.
+IoT Edge를 설치한 디바이스가 아닌 다른 디바이스에서 컨테이너를 빌드하려는 경우에만 Docker를 설치해야 합니다. IoT Edge를 설치하는 과정에서 Docker도 함께 설치됩니다.
 
-1. IoT Edge 디바이스와 다른 디바이스에서 Docker 컨테이너를 빌드하려는 경우, [Docker 설치 페이지](https://www.docker.com/products/docker-desktop)의 지침에 따라 Docker Desktop 또는 Docker 엔진을 설치합니다. 설치 후 Docker가 실행 중인지 확인하세요.
+1. IoT Edge 디바이스와 다른 디바이스에서 Docker 컨테이너를 빌드하는 경우, [Docker 설치 페이지](https://www.docker.com/products/docker-desktop) 의 Docker 설치 지침에 따라 Docker Desktop 또는 Docker 엔진을 설치합니다. 설치 후 실행 중인지 확인하세요.
 
-### 작업 - 컨테이너 레지스트리 리소스 생성
+### 작업 - 컨테이너 레지스트리 리소스 만들기
 
-1. 터미널 또는 명령 프롬프트에서 다음 명령을 실행하여 Azure Container Registry 리소스를 생성합니다:
+1. 터미널 또는 명령 프롬프트에서 다음 명령을 실행하여 Azure Container Registry 리소스를 만듭니다:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -222,7 +224,7 @@ IoT Edge를 설치한 디바이스와 다른 디바이스에서 컨테이너를 
                   --name <Container registry name>
     ```
 
-    `<Container registry name>`을 컨테이너 레지스트리의 고유 이름으로 바꿉니다. 이름은 `fruitqualitydetector`를 기반으로 하며, 문자와 숫자만 사용할 수 있습니다. 이 이름은 컨테이너 레지스트리에 액세스하기 위한 URL의 일부가 되므로 전 세계적으로 고유해야 합니다.
+    바꿉니다 `<Container registry name>` 컨테이너 레지스트리에 사용할 고유한 이름으로 바꾸세요. 문자와 숫자만 사용하고 `fruitqualitydetector`를 기준으로 이름을 정합니다. 이 이름은 컨테이너 레지스트리에 액세스하는 URL의 일부가 되므로 전역적으로 고유해야 합니다.
 
 1. 다음 명령을 사용하여 Azure Container Registry에 로그인합니다:
 
@@ -230,18 +232,18 @@ IoT Edge를 설치한 디바이스와 다른 디바이스에서 컨테이너를 
     az acr login --name <Container registry name>
     ```
 
-    `<Container registry name>`을 컨테이너 레지스트리 이름으로 바꿉니다.
+    바꿉니다 `<Container registry name>` 컨테이너 레지스트리에 사용한 이름으로 바꾸세요.
 
-1. 다음 명령을 사용하여 컨테이너 레지스트리를 관리자 모드로 설정하여 비밀번호를 생성합니다:
+1. 다음 명령을 사용하여 컨테이너 레지스트리를 관리자 모드로 설정하고 암호를 생성할 수 있도록 합니다:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    `<Container registry name>`을 컨테이너 레지스트리 이름으로 바꿉니다.
+    바꿉니다 `<Container registry name>` 컨테이너 레지스트리에 사용한 이름으로 바꾸세요.
 
-1. 다음 명령을 사용하여 컨테이너 레지스트리의 비밀번호를 생성합니다:
+1. 다음 명령을 사용하여 컨테이너 레지스트리의 암호를 생성합니다:
 
     ```sh
      az acr credential renew --password-name password \
@@ -249,17 +251,17 @@ IoT Edge를 설치한 디바이스와 다른 디바이스에서 컨테이너를 
                              --name <Container registry name>
     ```
 
-    `<Container registry name>`을 컨테이너 레지스트리 이름으로 바꿉니다.
+    바꿉니다 `<Container registry name>` 컨테이너 레지스트리에 사용한 이름으로 바꾸세요.
 
-    `PASSWORD` 값의 복사본을 저장하세요. 나중에 필요합니다.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
 ### 작업 - 컨테이너 빌드
 
-Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방법에 대한 지침이 포함된 DockerFile과, 사용자 정의 비전 모델을 호스팅하고 REST API를 호출하는 애플리케이션 코드입니다. Docker를 사용하여 DockerFile에서 태그가 지정된 컨테이너를 빌드한 다음 컨테이너 레지스트리에 푸시할 수 있습니다.
+Custom Vision에서 다운로드한 항목은 컨테이너 빌드 방법을 설명하는 지침이 담긴 DockerFile과 컨테이너 내에서 실행되어 사용자 지정 비전 모델을 호스팅하고 이를 호출하는 REST API를 제공하는 애플리케이션 코드입니다. Docker를 사용해 DockerFile로 태그가 지정된 컨테이너를 빌드한 다음 컨테이너 레지스트리로 푸시할 수 있습니다.
 
-> 🎓 컨테이너는 이름과 버전을 정의하는 태그를 가집니다. 컨테이너를 업데이트해야 할 때 동일한 태그를 사용하되 새 버전으로 빌드할 수 있습니다.
+> 🎓 컨테이너에는 이름과 버전을 정의하는 태그가 지정됩니다. 컨테이너를 업데이트해야 할 때 같은 태그를 사용하되 더 높은 버전으로 빌드할 수 있습니다.
 
-1. 터미널 또는 명령 프롬프트를 열고 Custom Vision에서 다운로드한 압축 해제된 모델로 이동합니다.
+1. 터미널 또는 명령 프롬프트를 열고 Custom Vision에서 다운로드한 압축 해제된 모델 폴더로 이동합니다.
 
 1. 다음 명령을 실행하여 이미지를 빌드하고 태그를 지정합니다:
 
@@ -267,15 +269,15 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    `<platform>`을 컨테이너가 실행될 플랫폼으로 바꿉니다. Raspberry Pi에서 IoT Edge를 실행 중이라면 `linux/armhf`로 설정하고, 그렇지 않으면 `linux/amd64`로 설정합니다.
+    바꿉니다 `<platform>` 이 컨테이너를 실행할 플랫폼으로 바꾸세요. IoT Edge를 Raspberry Pi에서 실행하는 경우 다음으로 설정합니다 `linux/armhf`, 그렇지 않으면 다음으로 설정합니다 `linux/amd64`.
 
-    > 💁 이 명령을 IoT Edge를 실행 중인 디바이스에서 실행하는 경우, 예를 들어 Raspberry Pi에서 실행하는 경우 `--platform <platform>` 부분을 생략할 수 있습니다. 기본적으로 현재 플랫폼으로 설정됩니다.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    `<Container registry name>`을 컨테이너 레지스트리 이름으로 바꿉니다.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Linux 또는 Raspberry Pi OS에서 실행 중인 경우, 이 명령을 실행하려면 `sudo`가 필요할 수 있습니다.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker는 필요한 모든 소프트웨어를 구성하여 이미지를 빌드합니다. 그런 다음 이미지는 `classifier:v1`로 태그가 지정됩니다.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -313,19 +315,19 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### 작업 - 컨테이너를 컨테이너 레지스트리에 푸시
+### 작업 - 컨테이너를 컨테이너 레지스트리로 푸시
 
-1. 다음 명령을 사용하여 컨테이너를 컨테이너 레지스트리에 푸시합니다:
+1. 다음 명령을 사용하여 컨테이너를 컨테이너 레지스트리로 푸시합니다:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    `<Container registry name>`을 컨테이너 레지스트리 이름으로 바꿉니다.
+    바꿉니다 `<Container registry name>` 컨테이너 레지스트리에 사용한 이름으로 바꾸세요.
 
-    > 💁 Linux를 실행 중인 경우, 이 명령을 실행하려면 `sudo`가 필요할 수 있습니다.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    컨테이너가 컨테이너 레지스트리에 푸시됩니다.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -343,14 +345,14 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. 푸시를 확인하려면 다음 명령을 사용하여 레지스트리의 컨테이너 목록을 확인합니다:
+1. 푸시가 성공했는지 확인하려면 다음 명령을 사용하여 레지스트리의 컨테이너를 나열할 수 있습니다:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    `<Container registry name>`을 컨테이너 레지스트리 이름으로 바꿉니다.
+    바꿉니다 `<Container registry name>` 컨테이너 레지스트리에 사용한 이름으로 바꾸세요.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -359,15 +361,15 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
     classifier
     ```
 
-    출력에서 분류기가 나열된 것을 볼 수 있습니다.
+    출력에서 분류기가 표시됩니다.
 
 ## 컨테이너 배포
 
-이제 컨테이너를 IoT Edge 디바이스에 배포할 수 있습니다. 배포하려면 배포 매니페스트를 정의해야 합니다. 이는 엣지 디바이스에 배포될 모듈을 나열하는 JSON 문서입니다.
+이제 컨테이너를 IoT Edge 디바이스에 배포할 수 있습니다. 배포하려면 배포 매니페스트, 즉 엣지 디바이스에 배포할 모듈을 나열하는 JSON 문서를 정의해야 합니다.
 
-### 작업 - 배포 매니페스트 생성
+### 작업 - 배포 매니페스트 만들기
 
-1. 컴퓨터에 `deployment.json`이라는 새 파일을 생성합니다.
+1. 다음 이름의 새 파일을 만듭니다 `deployment.json` 컴퓨터의 원하는 위치에 저장합니다.
 
 1. 이 파일에 다음 내용을 추가합니다:
 
@@ -440,13 +442,13 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
     }
     ```
 
-    > 💁 이 파일은 [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) 폴더에서 찾을 수 있습니다.
+    > 💁 이 파일은 다음 위치에서 찾을 수 있습니다 [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) 폴더입니다.
 
-    `<Container registry name>`을 컨테이너 레지스트리 이름으로 바꿉니다. `ImageClassifier` 모듈 섹션에 하나, `registryCredentials` 섹션에 두 개가 있습니다.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    `registryCredentials` 섹션의 `<Container registry password>`를 컨테이너 레지스트리 비밀번호로 바꿉니다.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. 배포 매니페스트가 포함된 폴더에서 다음 명령을 실행합니다:
+1. 배포 매니페스트가 들어 있는 폴더에서 다음 명령을 실행합니다:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -454,16 +456,17 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
                             --hub-name <hub_name>
     ```
 
-    `<hub_name>`을 IoT Hub 이름으로 바꿉니다.
+    바꿉니다 `<hub_name>` IoT Hub의 이름으로 바꾸세요.
 
-    이미지 분류기 모듈이 엣지 디바이스에 배포됩니다.
+    The image classifier module will be deployed to your edge device.
 
-### 작업 - 분류기가 실행 중인지 확인
+### 작업 - 분류기 실행 확인
 
 1. IoT Edge 디바이스에 연결합니다:
-    * Raspberry Pi에서 IoT Edge를 실행 중이라면 터미널에서 ssh를 사용하거나 VS Code에서 원격 SSH 세션을 통해 연결합니다.
-    * Windows에서 Linux 컨테이너로 IoT Edge를 실행 중이라면 [성공적인 구성 확인 가이드](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration)를 따라 IoT Edge 디바이스에 연결합니다.
-    * 가상 머신에서 IoT Edge를 실행 중이라면 VM 생성 시 설정한 `adminUsername`과 `password`를 사용하여 IP 주소 또는 DNS 이름으로 SSH를 통해 연결합니다:
+
+    * IoT Edge를 실행하는 데 Raspberry Pi를 사용하는 경우, 터미널에서 SSH를 사용하거나 VS Code의 원격 SSH 세션을 통해 연결합니다
+    * Windows의 Linux 컨테이너에서 IoT Edge를 실행하는 경우 [구성 성공 확인 가이드](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) 의 단계에 따라 IoT Edge 디바이스에 연결합니다.
+    * 가상 머신에서 IoT Edge를 실행하는 경우 다음을 사용하여 머신에 SSH로 연결할 수 있습니다 `adminUsername` 및 `password` VM을 만들 때 설정한 값을 사용하고, IP 주소 또는 DNS 이름을 사용합니다:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -475,17 +478,17 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
         ssh <adminUsername>@<DNS Name>
         ```
 
-        비밀번호를 입력하라는 메시지가 표시되면 입력합니다.
+        메시지가 나타나면 암호를 입력합니다
 
-1. 연결 후, 다음 명령을 실행하여 IoT Edge 모듈 목록을 확인합니다:
+1. 연결되면 다음 명령을 실행하여 IoT Edge 모듈 목록을 가져옵니다:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 이 명령을 실행하려면 `sudo`가 필요할 수 있습니다.
+    > 💁 이 명령을 실행할 때 다음을 사용해야 할 수도 있습니다 `sudo`.
 
-    실행 중인 모듈을 볼 수 있습니다:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -495,13 +498,13 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. 이미지 분류기 모듈의 로그를 확인하려면 다음 명령을 실행합니다:
+1. 다음 명령을 사용하여 이미지 분류기 모듈의 로그를 확인합니다:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 이 명령을 실행하려면 `sudo`가 필요할 수 있습니다.
+    > 💁 이 명령을 실행할 때 다음을 사용해야 할 수도 있습니다 `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,15 +524,16 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
 
 ### 작업 - 이미지 분류기 테스트
 
-1. CURL을 사용하여 IoT Edge 에이전트를 실행 중인 컴퓨터의 IP 주소 또는 호스트 이름을 사용해 이미지 분류기를 테스트할 수 있습니다. IP 주소를 찾으세요:
-    * IoT Edge가 실행 중인 동일한 머신에 있다면 호스트 이름으로 `localhost`를 사용할 수 있습니다.
-    * VM을 사용하는 경우, VM의 IP 주소 또는 DNS 이름을 사용할 수 있습니다.
-    * 그렇지 않으면 IoT Edge를 실행 중인 머신의 IP 주소를 확인하세요:
-      * Windows 10에서는 [IP 주소 찾기 가이드](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)를 따르세요.
-      * macOS에서는 [Mac에서 IP 주소 찾기 가이드](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)를 따르세요.
-      * Linux에서는 [Linux에서 IP 주소 찾기 가이드](https://opensource.com/article/18/5/how-find-ip-address-linux)의 개인 IP 주소 찾기 섹션을 따르세요.
+1. IoT Edge 에이전트를 실행하는 컴퓨터의 IP 주소 또는 호스트 이름을 사용하여 CURL로 이미지 분류기를 테스트할 수 있습니다. IP 주소를 확인합니다:
 
-1. 로컬 파일로 컨테이너를 테스트하려면 다음 curl 명령을 실행합니다:
+    * IoT Edge가 실행 중인 컴퓨터에서 작업한다면 다음을 사용할 수 있습니다 `localhost` 호스트 이름으로 사용합니다.
+    * VM을 사용하는 경우 VM의 IP 주소 또는 DNS 이름을 사용할 수 있습니다
+    * 그렇지 않으면 IoT Edge를 실행하는 컴퓨터의 IP 주소를 확인할 수 있습니다:
+      * Windows 10에서는 다음을 따릅니다 [IP 주소 찾기 가이드](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * macOS에서는 다음을 따릅니다 [Mac에서 IP 주소를 찾는 방법 가이드](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Linux에서는 다음의 비공개 IP 주소 찾기 섹션을 따릅니다 [Linux에서 IP 주소를 찾는 방법 가이드](https://opensource.com/article/18/5/how-find-ip-address-linux)
+
+1. 다음 curl 명령을 실행하여 로컬 파일로 컨테이너를 테스트할 수 있습니다:
 
     ```sh
     curl --location \
@@ -538,9 +542,9 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
          --data-binary '@<file_Name>' 
     ```
 
-    `<IP address or name>`을 IoT Edge를 실행 중인 컴퓨터의 IP 주소 또는 호스트 이름으로 바꿉니다. `<file_Name>`을 테스트할 파일 이름으로 바꿉니다.
+    바꿉니다 `<IP address or name>` IoT Edge를 실행하는 컴퓨터의 IP 주소 또는 호스트 이름으로 바꾸세요. 다음을 바꿉니다 `<file_Name>` 테스트할 파일의 이름으로 바꾸세요.
 
-    출력에서 예측 결과를 볼 수 있습니다:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -565,7 +569,7 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
     }
     ```
 
-    > 💁 여기서는 Azure 리소스를 사용하지 않으므로 예측 키를 제공할 필요가 없습니다. 대신 내부 네트워크의 보안 요구 사항에 따라 내부 보안이 구성됩니다. 이는 공용 엔드포인트와 API 키에 의존하지 않습니다.
+    > 💁 여기서는 Azure 리소스를 사용하지 않으므로 예측 키를 제공할 필요가 없습니다. 대신 공개 엔드포인트와 API 키에 의존하지 않고 내부 보안 요구 사항에 따라 내부 네트워크에서 보안을 구성합니다.
 
 ## IoT Edge 디바이스 사용
 
@@ -573,40 +577,44 @@ Custom Vision에서 다운로드한 파일은 컨테이너를 빌드하는 방�
 
 ### 작업 - IoT Edge 디바이스 사용
 
-다음 가이드를 따라 IoT Edge 분류기를 사용하여 이미지를 분류하세요:
+IoT Edge 분류기를 사용하여 이미지를 분류하려면 해당 가이드를 따라 진행합니다:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [단일 보드 컴퓨터 - Raspberry Pi/가상 IoT 디바이스](single-board-computer.md)
+* [싱글 보드 컴퓨터 - Raspberry Pi/가상 IoT 디바이스](single-board-computer.md)
 
 ### 모델 재학습
 
-IoT Edge에서 이미지 분류기를 실행하는 단점 중 하나는 Custom Vision 프로젝트와 연결되지 않는다는 점입니다. Custom Vision의 **Predictions** 탭에서 Edge 기반 분류기를 사용해 분류된 이미지를 볼 수 없습니다.
+IoT Edge에서 이미지 분류기를 실행할 때의 단점 중 하나는 Custom Vision 프로젝트에 연결되지 않는다는 것입니다. Custom Vision의 <strong>예측</strong> 탭을 보면 엣지 기반 분류기를 사용해 분류한 이미지가 표시되지 않습니다.
 
-이는 예상된 동작입니다. 이미지는 분류를 위해 클라우드로 전송되지 않으므로 클라우드에서 사용할 수 없습니다. IoT Edge를 사용하는 장점 중 하나는 프라이버시를 보장하여 이미지가 네트워크를 벗어나지 않도록 하는 것이며, 또 다른 장점은 오프라인으로 작업할 수 있다는 점입니다. 즉, 디바이스에 인터넷 연결이 없을 때 이미지를 업로드할 필요가 없습니다. 단점은 모델을 개선하는 것입니다. 이미지를 수동으로 재분류하여 이미지 분류기를 개선하고 재학습시키는 다른 방법을 구현해야 합니다.
+이는 예상된 동작입니다. 분류를 위해 이미지가 클라우드로 전송되지 않으므로 클라우드에서 사용할 수 없습니다. IoT Edge를 사용하는 장점 중 하나는 개인정보 보호입니다. 이미지가 네트워크 외부로 전송되지 않습니다. 또 다른 장점은 오프라인으로 작업할 수 있다는 점으로, 디바이스가 인터넷에 연결되어 있지 않을 때 이미지를 업로드할 필요가 없습니다. 단점은 모델을 개선하는 일입니다. 이미지 분류기를 개선하고 다시 학습시키기 위해 수동으로 재분류할 이미지를 저장하는 다른 방법을 구현해야 합니다.
 
-✅ 분류기를 재학습시키기 위해 이미지를 업로드하는 방법을 생각해 보세요.
+✅ 분류기를 재학습시키기 위해 이미지를 업로드할 방법을 생각해 보세요.
 
 ---
 
 ## 🚀 도전 과제
 
-엣지 디바이스에서 AI 모델을 실행하면 네트워크 홉이 짧아져 클라우드보다 더 빠를 수 있습니다. 하지만 모델을 실행하는 하드웨어가 클라우드만큼 강력하지 않을 수 있어 더 느릴 수도 있습니다.
+엣지 디바이스에서 AI 모델을 실행하면 네트워크 이동 거리가 짧아 클라우드에서 실행하는 것보다 빠를 수 있습니다. 모델을 실행하는 하드웨어가 클라우드만큼 강력하지 않을 수 있기 때문에 더 느릴 수도 있습니다.
 
-엣지 디바이스 호출이 클라우드 호출보다 빠른지 또는 느린지 비교하고, 차이의 이유를 생각해 보세요. 또는 차이가 없는 이유를 설명해 보세요. 엣지에서 AI 모델을 더 빠르게 실행할 수 있는 특수 하드웨어를 연구해 보세요.
+시간을 측정하고 엣지 디바이스에 요청하는 것이 클라우드에 요청하는 것보다 빠른지 느린지 비교해 보세요. 차이가 있거나 없는 이유를 생각해 보세요. 특수 하드웨어를 사용해 엣지에서 AI 모델을 더 빠르게 실행하는 방법을 조사해 보세요.
 
 ## 강의 후 퀴즈
 
 [강의 후 퀴즈](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## 복습 및 자습
+## 복습 및 자기 학습
 
-* [Wikipedia의 OS 수준 가상화 페이지](https://wikipedia.org/wiki/OS-level_virtualization)에서 컨테이너에 대해 더 읽어보세요.
-* 5G가 엣지 컴퓨팅을 확장하는 데 어떻게 기여할 수 있는지에 중점을 두고, [NetworkWorld의 "엣지 컴퓨팅이란 무엇이며 왜 중요한가?" 기사](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)를 읽어보세요.
-* IoT Edge에서 AI 서비스를 실행하는 방법에 대해 더 알아보려면, [Microsoft Channel9의 Learn Live 에피소드 "엣지에서 사전 구축된 AI 서비스를 사용하여 언어 감지를 수행하는 방법 배우기"](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)를 시청하세요.
+* 컨테이너에 대해 더 알아보려면 다음을 읽어 보세요 [Wikipedia의 OS 수준 가상화 페이지](https://wikipedia.org/wiki/OS-level_virtualization)
+* 5G가 엣지 컴퓨팅 확장에 어떻게 도움이 되는지 중점적으로 다룬 엣지 컴퓨팅에 대한 자세한 내용은 다음을 읽어 보세요 [NetworkWorld의 엣지 컴퓨팅이란 무엇이며 왜 중요한가? 기사](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* IoT Edge에서 AI 서비스를 실행하는 방법을 더 알아보려면 다음을 시청하세요 [Microsoft Channel9의 Learn Live 에피소드: 사전 구축된 엣지 AI 서비스에서 Azure IoT Edge를 사용하여 언어 감지하기](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## 과제
 
-[엣지에서 다른 서비스 실행하기](assignment.md)
+[엣지에서 다른 서비스 실행](assignment.md)
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있지만, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

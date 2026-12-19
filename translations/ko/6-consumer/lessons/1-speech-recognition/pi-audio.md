@@ -1,14 +1,14 @@
 # 오디오 캡처 - Raspberry Pi
 
-이 수업의 이 부분에서는 Raspberry Pi에서 오디오를 캡처하는 코드를 작성합니다. 오디오 캡처는 버튼으로 제어됩니다.
+이 단원에서는 Raspberry Pi에서 오디오를 캡처하는 코드를 작성합니다. 오디오 캡처는 버튼으로 제어합니다.
 
 ## 하드웨어
 
-Raspberry Pi는 오디오 캡처를 제어하기 위해 버튼이 필요합니다.
+오디오 캡처를 제어하려면 Raspberry Pi에 버튼이 필요합니다.
 
-사용할 버튼은 Grove 버튼입니다. 이 버튼은 신호를 켜거나 끄는 디지털 센서입니다. 버튼을 눌렀을 때 높은 신호를 보내고, 누르지 않았을 때 낮은 신호를 보내도록 설정할 수 있으며, 반대로 눌렀을 때 낮은 신호를 보내고 누르지 않았을 때 높은 신호를 보내도록 설정할 수도 있습니다.
+사용할 버튼은 Grove 버튼입니다. 이 버튼은 신호를 켜거나 끄는 디지털 센서입니다. 버튼을 누르면 높은 신호를 보내고 누르지 않을 때는 낮은 신호를 보내도록 설정하거나, 누르면 낮은 신호를 보내고 누르지 않을 때는 높은 신호를 보내도록 설정할 수 있습니다.
 
-ReSpeaker 2-Mics Pi HAT을 마이크로폰으로 사용하는 경우, 이 HAT에 이미 버튼이 장착되어 있으므로 버튼을 연결할 필요가 없습니다. 다음 섹션으로 넘어가세요.
+마이크로 ReSpeaker 2-Mics Pi HAT을 사용하는 경우, 이 HAT에 버튼이 이미 장착되어 있으므로 버튼을 연결할 필요가 없습니다. 다음 섹션으로 넘어가세요.
 
 ### 버튼 연결하기
 
@@ -18,38 +18,38 @@ ReSpeaker 2-Mics Pi HAT을 마이크로폰으로 사용하는 경우, 이 HAT에
 
 ![Grove 버튼](../../../../../translated_images/ko/grove-button.a70cfbb809a85636.webp)
 
-1. Grove 케이블의 한쪽 끝을 버튼 모듈의 소켓에 삽입하세요. 케이블은 한 방향으로만 들어갑니다.
+1. Grove 케이블의 한쪽 끝을 버튼 모듈의 소켓에 꽂습니다. 한 방향으로만 꽂을 수 있습니다.
 
-1. Raspberry Pi의 전원을 끈 상태에서, Grove 케이블의 다른 쪽 끝을 Pi에 부착된 Grove 베이스 HAT의 **D5**로 표시된 디지털 소켓에 연결하세요. 이 소켓은 GPIO 핀 옆에 있는 소켓 줄에서 왼쪽에서 두 번째에 위치합니다.
+1. Raspberry Pi의 전원을 끈 상태에서 Grove 케이블의 다른 쪽 끝을 다음과 같이 표시된 디지털 소켓에 연결합니다. **D5** Pi에 연결된 Grove Base HAT의 소켓입니다. GPIO 핀 옆에 있는 소켓 행에서 왼쪽으로 두 번째 소켓입니다.
 
 ![D5 소켓에 연결된 Grove 버튼](../../../../../translated_images/ko/pi-button.c7a1a4f55943341c.webp)
 
 ## 오디오 캡처
 
-Python 코드를 사용하여 마이크로폰에서 오디오를 캡처할 수 있습니다.
+Python 코드를 사용하여 마이크에서 오디오를 캡처할 수 있습니다.
 
 ### 작업 - 오디오 캡처하기
 
-1. Pi의 전원을 켜고 부팅이 완료될 때까지 기다리세요.
+1. Pi의 전원을 켜고 부팅될 때까지 기다립니다.
 
-1. VS Code를 실행하세요. Pi에서 직접 실행하거나 Remote SSH 확장을 통해 연결할 수 있습니다.
+1. Pi에서 직접 VS Code를 실행하거나 Remote SSH 확장을 통해 연결합니다.
 
-1. PyAudio Pip 패키지는 오디오를 녹음하고 재생하는 기능을 제공합니다. 이 패키지는 몇 가지 오디오 라이브러리에 의존하므로, 먼저 다음 명령어를 터미널에서 실행하여 설치하세요:
+1. PyAudio Pip 패키지에는 오디오를 녹음하고 재생하는 함수가 있습니다. 이 패키지를 사용하려면 먼저 일부 오디오 라이브러리를 설치해야 합니다. 터미널에서 다음 명령을 실행하여 설치합니다.
 
     ```sh
     sudo apt update
     sudo apt install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev libasound2-plugins --yes 
     ```
 
-1. PyAudio Pip 패키지를 설치하세요.
+1. PyAudio Pip 패키지를 설치합니다.
 
     ```sh
     pip3 install pyaudio
     ```
 
-1. `smart-timer`라는 새 폴더를 만들고, 이 폴더에 `app.py`라는 파일을 추가하세요.
+1. 라는 새 폴더를 만들고 `smart-timer` 라는 파일을 추가합니다. `app.py` 이 폴더에.
 
-1. 이 파일의 맨 위에 다음 임포트를 추가하세요:
+1. 이 파일 맨 위에 다음 import 문을 추가합니다.
 
     ```python
     import io
@@ -60,59 +60,59 @@ Python 코드를 사용하여 마이크로폰에서 오디오를 캡처할 수 �
     from grove.factory import Factory
     ```
 
-    이는 `pyaudio` 모듈, 웨이브 파일을 처리하기 위한 표준 Python 모듈, 그리고 버튼 클래스를 생성하기 위해 `grove.factory` 모듈을 임포트합니다.
+    다음 항목을 가져옵니다. `pyaudio` 모듈, wave 파일을 처리하는 몇 가지 표준 Python 모듈, 그리고 `grove.factory` 모듈에서 `Factory` 버튼 클래스를 만들기 위해 가져옵니다.
 
-1. 그 아래에 Grove 버튼을 생성하는 코드를 추가하세요.
+1. 그 아래에 Grove 버튼을 만드는 코드를 추가합니다.
 
-    ReSpeaker 2-Mics Pi HAT을 사용하는 경우, 다음 코드를 사용하세요:
+    ReSpeaker 2-Mics Pi HAT을 사용하는 경우 다음 코드를 사용합니다.
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    이는 ReSpeaker 2-Mics Pi HAT에 연결된 버튼이 있는 **D17** 포트에 버튼을 생성합니다. 이 버튼은 눌렸을 때 낮은 신호를 보내도록 설정됩니다.
+    포트에 버튼을 만듭니다. **D17**, ReSpeaker 2-Mics Pi HAT의 버튼이 연결된 포트입니다. 이 버튼은 누르면 낮은 신호를 보내도록 설정되어 있습니다.
 
-    ReSpeaker 2-Mics Pi HAT을 사용하지 않고, Grove 베이스 HAT에 연결된 Grove 버튼을 사용하는 경우, 다음 코드를 사용하세요.
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    이는 **D5** 포트에 버튼을 생성하며, 이 버튼은 눌렸을 때 높은 신호를 보내도록 설정됩니다.
+    포트에 버튼을 만듭니다. **D5** 이 버튼은 누르면 높은 신호를 보내도록 설정되어 있습니다.
 
-1. 그 아래에 오디오를 처리하기 위한 PyAudio 클래스의 인스턴스를 생성하세요:
+1. 그 아래에 오디오를 처리할 PyAudio 클래스의 인스턴스를 만듭니다.
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. 마이크와 스피커의 하드웨어 카드 번호를 선언하세요. 이는 이 수업의 이전 단계에서 `arecord -l` 및 `aplay -l` 명령어를 실행하여 찾은 카드 번호입니다.
+1. 마이크와 스피커의 하드웨어 카드 번호를 선언합니다. 이 번호는 다음 명령을 실행하여 확인한 번호입니다. `arecord -l` 그리고 `aplay -l` 이 단원 앞부분에서.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    `<microphone card number>`를 마이크 카드 번호로 바꾸세요.
+    다음을 마이크 카드 번호로 바꿉니다. `<microphone card number>` 마이크 카드 번호로 바꿉니다.
 
-    `<speaker card number>`를 스피커 카드 번호로 바꾸세요. 이는 `alsa.conf` 파일에서 설정한 번호와 동일합니다.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. 그 아래에 오디오 캡처 및 재생에 사용할 샘플 레이트를 선언하세요. 사용하는 하드웨어에 따라 이 값을 변경해야 할 수도 있습니다.
+1. 그 아래에 오디오 캡처와 재생에 사용할 샘플 레이트를 선언합니다. 사용하는 하드웨어에 따라 이 값을 변경해야 할 수도 있습니다.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    나중에 이 코드를 실행할 때 샘플 레이트 오류가 발생하면, 이 값을 `44100` 또는 `16000`으로 변경하세요. 값이 높을수록 음질이 좋아집니다.
+    나중에 이 코드를 실행할 때 샘플 레이트 오류가 발생하면 이 값을 `44100` 또는 `16000`로 변경합니다. 값이 높을수록 음질이 더 좋아집니다.
 
-1. 그 아래에 `capture_audio`라는 새 함수를 생성하세요. 이 함수는 마이크로폰에서 오디오를 캡처하는 데 사용됩니다:
+1. 라는 새 함수를 만듭니다. `capture_audio`이 함수는 마이크에서 오디오를 캡처하기 위해 호출됩니다.
 
     ```python
     def capture_audio():
     ```
 
-1. 이 함수 내부에 다음 코드를 추가하여 오디오를 캡처하세요:
+1. 이 함수 안에 오디오를 캡처하는 다음 코드를 추가합니다.
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Python 코드를 사용하여 마이크로폰에서 오디오를 캡처할 수 �
     stream.close()
     ```
 
-    이 코드는 PyAudio 객체를 사용하여 오디오 입력 스트림을 엽니다. 이 스트림은 마이크로폰에서 16KHz로 오디오를 캡처하며, 4096 바이트 크기의 버퍼로 캡처합니다.
+    이 코드는 PyAudio 객체를 사용하여 오디오 입력 스트림을 엽니다. 이 스트림은 마이크에서 16KHz로 오디오를 캡처하고, 캡처한 데이터를 4096바이트 크기의 버퍼에 저장합니다.
 
-    코드는 Grove 버튼이 눌려 있는 동안 루프를 돌며, 매번 4096 바이트 버퍼를 배열에 읽어옵니다.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 `open` 메서드에 전달된 옵션에 대한 자세한 내용은 [PyAudio 문서](https://people.csail.mit.edu/hubert/pyaudio/docs/)를 참조하세요.
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    버튼이 해제되면 스트림이 중지되고 닫힙니다.
+    Once the button is released, the stream is stopped and closed.
 
-1. 이 함수의 끝에 다음 코드를 추가하세요:
+1. 이 함수의 끝에 다음 코드를 추가합니다.
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Python 코드를 사용하여 마이크로폰에서 오디오를 캡처할 수 �
     return wav_buffer
     ```
 
-    이 코드는 바이너리 버퍼를 생성하고, 캡처된 모든 오디오를 [WAV 파일](https://wikipedia.org/wiki/WAV)로 작성합니다. WAV 파일은 비압축 오디오를 파일로 저장하는 표준 방식입니다. 그런 다음 이 버퍼가 반환됩니다.
+    이 코드는 바이너리 버퍼를 만들고 캡처한 모든 오디오를 다음 형식으로 기록합니다. [WAV 파일](https://wikipedia.org/wiki/WAV)로 저장합니다. 이는 비압축 오디오를 파일에 기록하는 표준 방식입니다. 그런 다음 이 버퍼를 반환합니다.
 
-1. 오디오 버퍼를 재생하기 위한 `play_audio` 함수를 추가하세요:
+1. 다음 `play_audio` 함수를 추가하여 오디오 버퍼를 재생합니다.
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Python 코드를 사용하여 마이크로폰에서 오디오를 캡처할 수 �
             stream.close()
     ```
 
-    이 함수는 오디오 출력을 위한 또 다른 오디오 스트림을 엽니다. 이 스트림은 입력 스트림과 동일한 설정을 사용합니다. 그런 다음 버퍼를 웨이브 파일로 열고, 4096 바이트 청크로 출력 스트림에 작성하여 오디오를 재생합니다. 스트림은 이후 닫힙니다.
+    이 함수는 이번에는 오디오를 재생하기 위한 출력용으로 또 다른 오디오 스트림을 엽니다. 입력 스트림과 같은 설정을 사용합니다. 그런 다음 버퍼를 wave 파일로 열고 오디오를 재생하면서 4096바이트 청크 단위로 출력 스트림에 씁니다. 마지막으로 스트림을 닫습니다.
 
-1. `capture_audio` 함수 아래에 다음 코드를 추가하여 버튼이 눌릴 때까지 루프를 실행하세요. 버튼이 눌리면 오디오를 캡처한 후 재생합니다.
+1. 다음 코드 아래에 `capture_audio` 버튼을 누를 때까지 반복하는 함수를 추가합니다. 버튼을 누르면 오디오를 캡처한 다음 재생합니다.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Python 코드를 사용하여 마이크로폰에서 오디오를 캡처할 수 �
         play_audio(buffer)
     ```
 
-1. 코드를 실행하세요. 버튼을 누르고 마이크에 대고 말하세요. 버튼을 놓으면 녹음된 소리를 들을 수 있습니다.
+1. 코드를 실행합니다. 버튼을 누르고 마이크에 대고 말합니다. 끝나면 버튼에서 손을 떼면 녹음한 내용을 들을 수 있습니다.
 
-    PyAudio 인스턴스가 생성될 때 ALSA 오류가 발생할 수 있습니다. 이는 Pi의 오디오 장치 설정 때문이며, 무시해도 됩니다.
+    PyAudio 인스턴스를 만들 때 ALSA 오류가 발생할 수 있습니다. 이는 Pi에 연결되지 않은 오디오 장치에 대한 설정 때문에 발생합니다. 이러한 오류는 무시해도 됩니다.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,17 +200,21 @@ Python 코드를 사용하여 마이크로폰에서 오디오를 캡처할 수 �
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    다음과 같은 오류가 발생하면:
+    다음 오류가 발생하면:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    `rate`를 `44100` 또는 `16000`으로 변경하세요.
+    다음을 `rate` 44100 또는 16000으로 변경합니다.
 
-> 💁 이 코드는 [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) 폴더에서 확인할 수 있습니다.
+> 💁 다음 위치에서 이 코드를 찾을 수 있습니다. [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) 폴더.
 
-😀 오디오 녹음 프로그램이 성공적으로 작동했습니다!
+😀 오디오 녹음 프로그램이 성공적으로 작동했습니다!!
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있지만, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

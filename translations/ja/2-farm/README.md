@@ -1,23 +1,27 @@
 # IoTを活用した農業
 
-人口が増加するにつれて、農業への需要も増加しています。利用可能な土地の面積は変わりませんが、気候は変化し続けています。これにより、特に自分たちが育てた作物で食べて家族を養う2億人の[自給農家](https://wikipedia.org/wiki/Subsistence_agriculture)にとって、さらなる課題が生じています。IoTは、農家が何を育てるべきか、いつ収穫すべきかについて賢い判断を下すのを助け、収穫量を増やし、手作業を減らし、害虫を検知して対処することを可能にします。
+人口が増えるにつれて、農業への需要も高まっています。利用できる土地の量は変わりませんが、気候は変化しており、農家にはさらに多くの課題が生じています。特に20億人の [自給自足農家](https://wikipedia.org/wiki/Subsistence_agriculture) は、自分たちが育てた作物を食べ、家族を養うためにそれに頼っています。IoTは、何をいつ栽培するかについて農家がより賢明な判断を下し、収穫量を増やし、手作業を減らし、害虫を検知して対処するのに役立ちます。
 
-この6つのレッスンでは、農業を改善し自動化するためにIoTをどのように活用するかを学びます。
+この6つのレッスンでは、農業の改善と自動化にモノのインターネットを活用する方法を学びます。
 
-> 💁 これらのレッスンではクラウドリソースを使用します。このプロジェクトのすべてのレッスンを完了しない場合は、必ず[プロジェクトをクリーンアップ](../clean-up.md)してください。
+> 💁 このレッスンではクラウドリソースを使用します。このプロジェクトのレッスンをすべて完了しない場合は、必ず [プロジェクトをクリーンアップしてください](../clean-up.md).
 
 ## トピック
 
-1. [IoTで植物の成長を予測する](lessons/1-predict-plant-growth/README.md)  
-1. [土壌の水分量を検知する](lessons/2-detect-soil-moisture/README.md)  
-1. [植物の自動給水](lessons/3-automated-plant-watering/README.md)  
-1. [植物をクラウドに移行する](lessons/4-migrate-your-plant-to-the-cloud/README.md)  
-1. [アプリケーションロジックをクラウドに移行する](lessons/5-migrate-application-to-the-cloud/README.md)  
-1. [植物を安全に保つ](lessons/6-keep-your-plant-secure/README.md)  
+1. [IoTで植物の成長を予測する](lessons/1-predict-plant-growth/README.md)
+1. [土壌の水分を検知する](lessons/2-detect-soil-moisture/README.md)
+1. [植物への水やりを自動化する](lessons/3-automated-plant-watering/README.md)
+1. [植物をクラウドに移行する](lessons/4-migrate-your-plant-to-the-cloud/README.md)
+1. [アプリケーションロジックをクラウドに移行する](lessons/5-migrate-application-to-the-cloud/README.md)
+1. [植物を安全に保つ](lessons/6-keep-your-plant-secure/README.md)
 
 ## クレジット
 
-すべてのレッスンは[Jim Bennett](https://GitHub.com/JimBobBennett)によって♥️を込めて書かれました。
+すべてのレッスンは、♥️を込めて執筆されました。執筆者： [Jim Bennett](https://GitHub.com/JimBobBennett)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

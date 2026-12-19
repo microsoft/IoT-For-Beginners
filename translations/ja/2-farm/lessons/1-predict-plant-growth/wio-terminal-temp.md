@@ -1,70 +1,70 @@
 # 温度を測定する - Wio Terminal
 
-このレッスンのこの部分では、Wio Terminalに温度センサーを追加し、そこから温度値を読み取ります。
+このレッスンでは、Wio Terminalに温度センサーを追加し、温度の値を読み取ります。
 
 ## ハードウェア
 
 Wio Terminalには温度センサーが必要です。
 
-使用するセンサーは[DHT11湿度・温度センサー](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)で、1つのパッケージに2つのセンサーが組み込まれています。このセンサーは非常に人気があり、温度、湿度、時には気圧を組み合わせた商用センサーが数多く存在します。温度センサーのコンポーネントは負の温度係数（NTC）サーミスタで、温度が上昇すると抵抗が減少する特性を持っています。
+ここで使用するセンサーは [DHT11湿度・温度センサー](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)で、1つのパッケージに2つのセンサーを組み合わせています。これはかなり一般的なセンサーで、市販品には温度、湿度、場合によっては大気圧も測定できるものがあります。温度センサー部分は負の温度係数を持つ (NTC) サーミスターです。温度が上昇すると抵抗値が下がるサーミスターです。
 
-このセンサーはデジタルセンサーであり、オンボードADCを備えており、温度と湿度のデータを含むデジタル信号を生成し、マイクロコントローラーが読み取ることができます。
+これはデジタルセンサーなので、温度と湿度のデータを含むデジタル信号を生成するADCが内蔵されており、マイクロコントローラーがその信号を読み取れます。
 
 ### 温度センサーを接続する
 
 Grove温度センサーは、Wio Terminalのデジタルポートに接続できます。
 
-#### タスク - 温度センサーを接続する
+#### 課題 - 温度センサーを接続する
 
-温度センサーを接続してください。
+温度センサーを接続します。
 
 ![Grove温度センサー](../../../../../translated_images/ja/grove-dht11.07f8eafceee17004.webp)
 
-1. Groveケーブルの片方の端を湿度・温度センサーのソケットに差し込みます。このケーブルは一方向にしか差し込めません。
+1. Groveケーブルの一端を、湿度・温度センサーのソケットに差し込みます。向きは一方向にしか合いません。
 
-1. Wio Terminalをコンピューターや他の電源から切り離した状態で、Groveケーブルのもう片方の端をWio Terminalの画面右側のGroveソケットに接続します。このソケットは電源ボタンから最も遠い位置にあります。
+1. Wio Terminalをコンピューターやその他の電源から取り外した状態で、画面を見て右側にあるGroveソケットに、Groveケーブルのもう一端を接続します。これは電源ボタンから最も離れたソケットです。
 
-![右側のソケットに接続されたGrove温度センサー](../../../../../translated_images/ja/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Grove温度センサーを右側のソケットに接続した状態](../../../../../translated_images/ja/wio-temperature-sensor.2934928f38c7f79a.webp)
 
 ## 温度センサーをプログラムする
 
-Wio Terminalをプログラムして、接続された温度センサーを使用できるようにします。
+これで、接続した温度センサーを使うようにWio Terminalをプログラムできます。
 
-### タスク - 温度センサーをプログラムする
+### 課題 温度センサーをプログラムする
 
-デバイスをプログラムしてください。
+デバイスをプログラムします。
 
-1. PlatformIOを使用して新しいWio Terminalプロジェクトを作成します。このプロジェクトを`temperature-sensor`と名付け、`setup`関数内にシリアルポートを設定するコードを追加します。
+1. PlatformIOを使って新しいWio Terminalプロジェクトを作成します。このプロジェクトに名前を付けます `temperature-sensor`。シリアルポートを設定するため、 `setup` 関数にコードを追加します。
 
-    > ⚠️ 必要に応じて、[プロジェクト1、レッスン1のPlatformIOプロジェクト作成手順](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project)を参照してください。
+    > ⚠️ 必要であれば、 [プロジェクト1、レッスン1のPlatformIOプロジェクト作成手順を参照してください](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Seeed Grove湿度・温度センサーライブラリの依存関係をプロジェクトの`platformio.ini`ファイルに追加します：
+1. Seeed Grove Humidity and Temperatureセンサーライブラリの依存関係を、プロジェクトの `platformio.ini` ファイルに追加します。
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ 必要に応じて、[プロジェクト1、レッスン4のPlatformIOプロジェクトへのライブラリ追加手順](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries)を参照してください。
+    > ⚠️ 必要であれば、 [プロジェクト1、レッスン4のPlatformIOプロジェクトへのライブラリ追加手順を参照してください](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. 既存の`#include <Arduino.h>`の下に、以下の`#include`ディレクティブをファイルの先頭に追加します：
+1. 以下の `#include` ディレクティブを、ファイル先頭の既存の `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    これにより、センサーと対話するために必要なファイルがインポートされます。`DHT.h`ヘッダーファイルにはセンサー自体のコードが含まれており、`SPI.h`ヘッダーを追加することで、アプリがコンパイルされる際にセンサーと通信するためのコードがリンクされます。
+    このコードは、センサーとのやり取りに必要なファイルをインポートします。 `DHT.h` ヘッダーファイルにはセンサー自体のコードが含まれており、 `SPI.h` ヘッダーを追加することで、アプリのコンパイル時にセンサーとの通信に必要なコードがリンクされます。
 
-1. `setup`関数の前に、DHTセンサーを宣言します：
+1. 関数の前に、`setup` DHTセンサーを宣言します。
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    これにより、**D**igital **H**umidity and **T**emperatureセンサーを管理する`DHT`クラスのインスタンスが宣言されます。このセンサーはポート`D0`、つまりWio Terminalの右側のGroveソケットに接続されています。2番目のパラメータは、使用しているセンサーが*DHT11*センサーであることをコードに伝えます。このライブラリは他のバリエーションのセンサーもサポートしています。
+    これは、 `DHT` クラスのインスタンスを宣言します。このクラスは、 <strong>デ</strong>ジタル <strong>湿</strong>度および <strong>温</strong>度センサーを管理します。これはポート `D0`に接続されています。Wio Terminalの右側にあるGroveソケットです。2番目のパラメーターは、使用するセンサーが *DHT11* センサーであることをコードに伝えます。使用するライブラリは、このセンサーのほかの型にも対応しています。
 
-1. `setup`関数内に、シリアル接続を設定するコードを追加します：
+1. 関数に、シリアル接続を設定するコードを追加します。 `setup` 関数に、シリアル接続を設定するコードを追加します。
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Wio Terminalをプログラムして、接続された温度センサーを使�
     }
     ```
 
-1. 最後の`delay`の後、`setup`関数の末尾にDHTセンサーを開始する呼び出しを追加します：
+1. 関数の最後で、最後の `setup` の後に、DHTセンサーを起動する呼び出しを追加します。 `delay`の後に、DHTセンサーを起動する呼び出しを追加します。
 
     ```cpp
     dht.begin();
     ```
 
-1. `loop`関数内に、センサーを呼び出して温度をシリアルポートに出力するコードを追加します：
+1. 関数に、センサーを呼び出して温度をシリアルポートに出力するコードを追加します。 `loop` 関数に、センサーを呼び出して温度をシリアルポートに出力するコードを追加します。
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Wio Terminalをプログラムして、接続された温度センサーを使�
     }
     ```
 
-    このコードは2つのfloat型の空の配列を宣言し、これを`DHT`インスタンスの`readTempAndHumidity`呼び出しに渡します。この呼び出しにより、配列に2つの値が格納されます。湿度は配列の0番目の項目に（C++の配列は0ベースであるため、0番目の項目が配列の「最初」の項目になります）、温度は1番目の項目に格納されます。
+    このコードは、2つのfloat型要素を持つ空の配列を宣言し、それを `readTempAndHumidity` の呼び出しに渡します。 `DHT` インスタンス上でこの呼び出しを行うと、配列に2つの値が格納されます。湿度は配列の0番目の要素に入ります (C++の配列は0から始まるため、0番目の要素が配列の「最初」の要素であることを覚えておいてください)。温度は1番目の要素に入ります。
 
-    温度は配列の1番目の項目から読み取られ、シリアルポートに出力されます。
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 温度は摂氏で読み取られます。アメリカ人向けにこれを華氏に変換するには、読み取った摂氏値を5で割り、9を掛けてから32を足します。例えば、20°Cの温度は((20/5)*9) + 32 = 68°Fとなります。
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. コードをビルドしてWio Terminalにアップロードします。
+1. コードをビルドしてWio Terminalに書き込みます。
 
-    > ⚠️ 必要に応じて、[プロジェクト1、レッスン1のPlatformIOプロジェクト作成手順](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app)を参照してください。
+    > ⚠️ 必要であれば、 [プロジェクト1、レッスン1のPlatformIOプロジェクト作成手順を参照してください](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. アップロードが完了したら、シリアルモニターを使用して温度を監視できます：
+1. 書き込みが完了したら、シリアルモニターで温度を確認できます。
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,9 +124,13 @@ Wio Terminalをプログラムして、接続された温度センサーを使�
     Temperature: 24.00°C
     ```
 
-> 💁 このコードは[code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal)フォルダーにあります。
+> 💁 このコードは [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) フォルダーにあります。
 
-😀 温度センサーのプログラムが成功しました！
+😀 温度センサープログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,20 +2,24 @@
 
 ## 手順
 
-これまでのコードでは、ジオフェンスまでの距離をログに記録するだけでした。この課題では、GPS座標がジオフェンス内にある場合に、テキストメッセージまたはメールで通知を追加する必要があります。
+これまでのコードでは、ジオフェンスまでの距離をログに記録しただけです。この課題では、GPS座標がジオフェンス内にあるときに、テキストメッセージまたはメールで通知する機能を追加する必要があります。
 
-Azure Functionsには、Twilioのようなサードパーティサービスを含む多くのバインディングオプションがあります。
+Azure Functionsには、通信プラットフォームであるTwilioなどのサードパーティサービス向けを含め、バインディングに関する多くのオプションがあります。
 
-* [Twilio.com](https://www.twilio.com)で無料アカウントに登録してください。
-* [Microsoft docs Twilio binding for Azure Functions page](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python)で、Azure FunctionsをTwilio SMSにバインドする方法についてのドキュメントを読んでください。
-* [Microsoft docs Azure Functions SendGrid bindings page](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python)で、Azure FunctionsをTwilio SendGridにバインドしてメールを送信する方法についてのドキュメントを読んでください。
-* GPS座標がジオフェンス内または外にある場合に通知を受け取るように、Functionsアプリにバインディングを追加してください。ただし、両方ではありません。
+* 無料アカウントに登録する [Twilio.com](https://www.twilio.com)
+* Azure FunctionsをTwilio SMSにバインドする方法について、次の [Microsoft DocsのAzure Functions向けTwilioバインディングのページを読む](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* メールを送信するためにAzure FunctionsをTwilio SendGridにバインドする方法について、次の [Microsoft DocsのAzure Functions向けSendGridバインディングのページを読む](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* GPS座標がジオフェンスの内側または外側のどちらかにあるとき（両方ではなく）に通知されるよう、Functionsアプリにバインディングを追加します。
 
 ## 評価基準
 
-| 基準 | 優秀 | 適切 | 改善が必要 |
+| 基準 | 優秀 | 十分 | 要改善 |
 | -------- | --------- | -------- | ----------------- |
-| Functionsバインディングを構成し、メールまたはSMSを受信する | Functionsバインディングを構成し、ジオフェンス内または外にいる場合にメールまたはSMSを受信できたが、両方ではない | バインディングを構成できたが、メールまたはSMSを送信できなかった、または座標が内外両方の場合にのみ送信できた | バインディングを構成できず、メールまたはSMSを送信できなかった |
+| 関数バインディングを構成し、メールまたはSMSを受信する | ジオフェンスの内側または外側のどちらかで（両方ではなく）メールまたはSMSを受信できるよう、関数バインディングを構成できた | バインディングは構成できたがメールまたはSMSを送信できなかった、または座標がジオフェンスの内側と外側の両方にある場合にのみ送信できた | バインディングを構成してメールまたはSMSを送信することができなかった |
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があることをご承知おきください。元の言語で記載された原文が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

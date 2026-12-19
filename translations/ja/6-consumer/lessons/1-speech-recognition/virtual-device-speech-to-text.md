@@ -1,35 +1,35 @@
-# 音声からテキストへの変換 - 仮想IoTデバイス
+# 音声からテキストへ - 仮想IoTデバイス
 
-このレッスンのこの部分では、マイクから取得した音声を音声サービスを使用してテキストに変換するコードを書きます。
+このレッスンでは、音声サービスを使ってマイクから取り込んだ音声をテキストに変換するコードを作成します。
 
 ## 音声をテキストに変換する
 
-Windows、Linux、macOSでは、音声サービスのPython SDKを使用してマイクを聞き取り、検出された音声をテキストに変換することができます。このSDKは継続的に音声を聞き取り、音声レベルが下がったとき（例えば、音声のブロックが終了したとき）に音声を検出してテキストに変換します。
+Windows、Linux、macOSでは、音声サービスのPython SDKを使ってマイクの音声を聞き取り、検出された音声をテキストに変換できます。音声レベルを継続的に監視し、音声レベルが下がったとき（発話のまとまりの終わりなど）に、その音声をテキストに変換するために送信します。
 
 ### タスク - 音声をテキストに変換する
 
-1. `smart-timer`というフォルダーに新しいPythonアプリを作成し、その中に`app.py`という単一のファイルとPython仮想環境を作成します。
+1. コンピューター上に、次の名前のフォルダーを作成し、その中に新しいPythonアプリを作成します。 `smart-timer` 次の名前の単一ファイルと `app.py` Python仮想環境を用意します。
 
-1. 音声サービス用のPipパッケージをインストールします。仮想環境が有効化されたターミナルからインストールすることを確認してください。
+1. 音声サービス用のPipパッケージをインストールします。仮想環境を有効にしたターミナルからインストールしてください。
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ 以下のエラーが発生した場合:
+    > ⚠️ 次のエラーが表示された場合:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Pipを更新する必要があります。以下のコマンドを使用して更新し、再度パッケージをインストールしてください。
+    > Pipを更新する必要があります。次のコマンドを実行してから、もう一度パッケージをインストールしてください
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. `app.py`ファイルに以下のインポートを追加します:
+1. 次のインポート文を追加します `app.py` ファイルに:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Windows、Linux、macOSでは、音声サービスのPython SDKを使用して�
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    これにより、音声認識に使用されるクラスがインポートされます。
+    これにより、音声の認識に使用するクラスがインポートされます。
 
-1. 以下のコードを追加して、いくつかの設定を宣言します:
+1. 次のコードを追加して、設定を宣言します:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Windows、Linux、macOSでは、音声サービスのPython SDKを使用して�
                                      speech_recognition_language=language)
     ```
 
-    `<key>`を音声サービスのAPIキーに置き換えてください。`<location>`を音声サービスリソースを作成した場所に置き換えてください。
+    次の値を置き換えます `<key>` 音声サービスのAPIキーに置き換えます。次の値を置き換えます `<location>` 音声サービスのリソースを作成したときに使用した場所に置き換えます。
 
-    `<language>`を使用する言語のロケール名に置き換えてください。例えば、英語の場合は`en-GB`、広東語の場合は`zn-HK`です。サポートされている言語とそのロケール名のリストは、[Microsoft Docsの言語と音声サポートのドキュメント](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text)で確認できます。
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    この設定は、音声サービスを設定するために使用される`SpeechConfig`オブジェクトを作成するために使用されます。
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. 以下のコードを追加して、音声認識器を作成します:
+1. 次のコードを追加して、音声認識器を作成します:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. 音声認識器はバックグラウンドスレッドで動作し、音声を聞き取り、それをテキストに変換します。テキストを取得するにはコールバック関数を使用します。コールバック関数は認識器に渡され、音声が検出されるたびに呼び出されます。以下のコードを追加してコールバックを定義し、このコールバックを認識器に渡します。また、テキストを処理してコンソールに出力する関数を定義します:
+1. 音声認識器はバックグラウンドスレッドで動作し、音声を聞き取り、音声に含まれる発話をテキストに変換します。コールバック関数を使ってテキストを取得できます。これは、自分で定義して認識器に渡す関数です。音声が検出されるたびにコールバックが呼び出されます。次のコードを追加してコールバックを定義し、認識器に渡します。また、テキストを処理してコンソールに出力する関数も定義します:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Windows、Linux、macOSでは、音声サービスのPython SDKを使用して�
     recognizer.recognized.connect(recognized)
     ```
 
-1. 認識器は明示的に開始されるまで音声を聞き取りません。以下のコードを追加して認識を開始します。この処理はバックグラウンドで実行されるため、アプリケーションを実行し続けるために無限ループでスリープする必要があります。
+1. 音声認識器は、明示的に開始したときにのみ音声の聞き取りを始めます。次のコードを追加して認識を開始します。これはバックグラウンドで実行されるため、アプリケーションを実行し続けるには、スリープする無限ループも必要です。
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Windows、Linux、macOSでは、音声サービスのPython SDKを使用して�
         time.sleep(1)
     ```
 
-1. このアプリを実行します。マイクに向かって話しかけると、音声がテキストに変換されてコンソールに出力されます。
+1. このアプリを実行します。マイクに向かって話すと、テキストに変換された音声がコンソールに出力されます。
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,11 +92,15 @@ Windows、Linux、macOSでは、音声サービスのPython SDKを使用して�
     Welcome to IoT for beginners.
     ```
 
-    様々な種類の文章を試してみてください。また、同じ音を持つが異なる意味を持つ単語を含む文章も試してみてください。例えば、英語で話す場合、「I want to buy two bananas and an apple too」と言ってみてください。音だけでなく文脈に基づいて正しい「to」「two」「too」を使用することに気づくでしょう。
+    さまざまな種類の文や、同じように聞こえるものの意味が異なる単語を含む文を試してみましょう。たとえば、英語で話す場合は「I want to buy two bananas and an apple too」と言ってみてください。単語の音だけでなく文脈に基づいて、to、two、tooが正しく使われることを確認できます。
 
-> 💁 このコードは[code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device)フォルダーで確認できます。
+> 💁 このコードは次の [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) フォルダーにあります。
 
-😀 音声からテキストへの変換プログラムが成功しました！
+😀 音声からテキストへの変換プログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

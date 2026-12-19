@@ -2,15 +2,19 @@
 
 ## 手順
 
-エッジで実行できるのは画像分類器だけではありません。コンテナにパッケージ化できるものであれば、何でもIoT Edgeデバイスにデプロイ可能です。これまでのレッスンで作成したトリガーのようなAzure Functionsとして動作するサーバーレスコードも、コンテナ内で実行できるため、IoT Edge上で動作させることができます。
+エッジで実行できるのは画像分類器だけではありません。コンテナーにパッケージ化できるものは何でも、IoT Edge デバイスにデプロイできます。Azure Functions として実行されるサーバーレスコード（以前のレッスンで作成したトリガーなど）は、コンテナー内で実行できるため、IoT Edge 上でも実行できます。
 
-以前のレッスンの1つを選び、Azure FunctionsアプリをIoT Edgeコンテナで実行してみてください。別のFunctionsアプリプロジェクトを使用してこれを行う方法を示したガイドは、[チュートリアル: Azure FunctionsをIoT Edgeモジュールとしてデプロイする (Microsoft Docs)](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11)で確認できます。
+以前のレッスンから1つ選び、Azure Functions アプリを IoT Edge コンテナーで実行してみましょう。別の Functions アプリプロジェクトを使ってその方法を説明するガイドは、 [チュートリアル: Azure Functions を IoT Edge モジュールとしてデプロイする（Microsoft のドキュメント）](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
 
 ## 評価基準
 
-| 基準 | 優秀 | 適切 | 改善が必要 |
-| ---- | ---- | ---- | ---------- |
-| Azure FunctionsアプリをIoT Edgeにデプロイする | Azure FunctionsアプリをIoT Edgeにデプロイし、IoTデバイスと連携してIoTデータからトリガーを実行できた | FunctionsアプリをIoT Edgeにデプロイできたが、トリガーを実行することができなかった | FunctionsアプリをIoT Edgeにデプロイできなかった |
+| 基準 | 優秀 | 十分 | 改善が必要 |
+| -------- | --------- | -------- | ----------------- |
+| Azure Functions アプリを IoT Edge にデプロイする | Azure Functions アプリを IoT Edge にデプロイし、IoT デバイスで使用して IoT データからトリガーを実行できた | Functions アプリを IoT Edge にデプロイできたが、トリガーを起動できなかった | Functions アプリを IoT Edge にデプロイできなかった |
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

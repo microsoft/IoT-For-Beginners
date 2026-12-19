@@ -1,26 +1,26 @@
 # 오디오 캡처 - Wio Terminal
 
-이 수업의 이 부분에서는 Wio Terminal에서 오디오를 캡처하는 코드를 작성합니다. 오디오 캡처는 Wio Terminal 상단의 버튼 중 하나로 제어됩니다.
+이 수업의 이 부분에서는 Wio Terminal에서 오디오를 캡처하는 코드를 작성합니다. 오디오 캡처는 Wio Terminal 상단에 있는 버튼 중 하나로 제어합니다.
 
-## 오디오 캡처를 위한 장치 프로그래밍
+## 오디오를 캡처하도록 장치 프로그래밍하기
 
-C++ 코드를 사용하여 마이크에서 오디오를 캡처할 수 있습니다. Wio Terminal은 192KB의 RAM만 가지고 있어 몇 초 이상의 오디오를 캡처하기에는 충분하지 않습니다. 하지만 4MB의 플래시 메모리가 있으므로 이를 사용하여 캡처된 오디오를 플래시 메모리에 저장할 수 있습니다.
+C++ 코드를 사용하여 마이크에서 오디오를 캡처할 수 있습니다. Wio Terminal에는 RAM이 192KB밖에 없어 몇 초 이상의 오디오를 캡처하기에는 부족합니다. 하지만 플래시 메모리가 4MB 있으므로, 이를 대신 사용해 캡처한 오디오를 저장할 수 있습니다.
 
-내장 마이크는 아날로그 신호를 캡처하며, 이는 Wio Terminal에서 사용할 수 있는 디지털 신호로 변환됩니다. 오디오를 캡처할 때 데이터는 정확한 시간에 캡처되어야 합니다. 예를 들어, 16KHz로 오디오를 캡처하려면 초당 정확히 16,000번의 샘플을 동일한 간격으로 캡처해야 합니다. 이를 코드로 처리하는 대신, 직접 메모리 액세스 컨트롤러(DMAC)를 사용할 수 있습니다. DMAC는 신호를 캡처하여 메모리에 기록하는 회로로, 프로세서에서 실행 중인 코드를 방해하지 않습니다.
+내장 마이크는 아날로그 신호를 캡처하며, 이 신호는 Wio Terminal에서 사용할 수 있도록 디지털 신호로 변환됩니다. 오디오를 캡처할 때는 올바른 시점에 데이터를 캡처해야 합니다. 예를 들어 16KHz 오디오를 캡처하려면 매초 정확히 16,000회, 각 샘플 간격이 동일하도록 오디오를 캡처해야 합니다. 이를 처리하는 코드를 직접 작성하는 대신 직접 메모리 액세스 컨트롤러를 사용할 수 있습니다 (DMAC)입니다. 이 회로는 프로세서에서 실행 중인 코드를 중단하지 않고 어딘가에서 신호를 캡처하여 메모리에 기록할 수 있습니다.
 
-✅ DMAC에 대한 자세한 내용은 [Wikipedia의 직접 메모리 액세스 페이지](https://wikipedia.org/wiki/Direct_memory_access)를 참조하세요.
+✅ DMA에 대해 자세히 알아보려면 [Wikipedia의 직접 메모리 액세스 페이지를 읽어 보세요](https://wikipedia.org/wiki/Direct_memory_access).
 
-![마이크에서 오디오가 ADC로 전달된 후 DMAC로 이동합니다. DMAC는 하나의 버퍼에 기록하고, 이 버퍼가 가득 차면 처리된 후 두 번째 버퍼에 기록합니다](../../../../../translated_images/ko/dmac-adc-buffers.4509aee49145c90b.webp)
+![마이크의 오디오는 ADC로 전달된 다음 DMAC로 전달됩니다. DMAC는 데이터를 버퍼 하나에 기록합니다. 이 버퍼가 가득 차면 처리되고, DMAC는 두 번째 버퍼에 기록합니다](../../../../../translated_images/ko/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다. 예를 들어, 16KHz 오디오의 경우 초당 16,000번 캡처합니다. DMAC는 캡처된 데이터를 미리 할당된 메모리 버퍼에 기록하며, 이 버퍼가 가득 차면 코드에서 처리할 수 있도록 제공합니다. 메모리를 사용하는 동안 오디오 캡처가 지연될 수 있지만, 여러 버퍼를 설정할 수 있습니다. DMAC는 버퍼 1에 기록한 후 가득 차면 코드에 알리고, 코드가 버퍼 1을 처리하는 동안 DMAC는 버퍼 2에 기록합니다. 버퍼 2가 가득 차면 코드에 알리고 다시 버퍼 1에 기록합니다. 이렇게 하면 각 버퍼를 채우는 데 걸리는 시간보다 빠르게 처리하면 데이터 손실이 발생하지 않습니다.
+DMAC는 16KHz 오디오의 경우 초당 16,000회와 같이 고정된 간격으로 ADC에서 오디오를 캡처할 수 있습니다. 캡처한 데이터를 미리 할당된 메모리 버퍼에 기록하고, 버퍼가 가득 차면 코드에서 처리할 수 있도록 합니다. 이 메모리를 사용하면 오디오 캡처가 지연될 수 있지만, 여러 버퍼를 설정할 수 있습니다. DMAC는 버퍼 1에 기록하다가 버퍼가 가득 차면 코드에 버퍼 1을 처리하라고 알리고, 그동안 버퍼 2에 기록합니다. 버퍼 2가 가득 차면 코드에 알린 뒤 다시 버퍼 1에 기록합니다. 따라서 각 버퍼가 가득 차는 데 걸리는 시간보다 빠르게 버퍼를 처리하기만 하면 데이터를 잃지 않습니다.
 
-각 버퍼가 캡처되면 플래시 메모리에 기록할 수 있습니다. 플래시 메모리는 정의된 주소를 사용하여 기록 위치와 크기를 지정해야 하며, 메모리의 바이트 배열을 업데이트하는 것과 유사합니다. 플래시 메모리는 세분성이 있어 지우기 및 쓰기 작업이 고정된 크기뿐만 아니라 해당 크기에 맞게 정렬되어야 합니다. 예를 들어, 세분성이 4096바이트이고 주소 4200에서 지우기를 요청하면 주소 4096에서 8192까지의 모든 데이터를 지울 수 있습니다. 따라서 오디오 데이터를 플래시 메모리에 기록할 때 올바른 크기의 청크로 기록해야 합니다.
+각 버퍼의 캡처가 끝나면 플래시 메모리에 기록할 수 있습니다. 플래시 메모리에 기록하려면 기록할 위치와 크기를 지정하는 주소가 필요합니다. 이는 메모리의 바이트 배열을 업데이트하는 것과 비슷합니다. 플래시 메모리에는 입도가 있어 지우기 및 쓰기 작업은 고정된 크기뿐 아니라 해당 크기의 경계에 맞춰야 합니다. 예를 들어 입도가 4096바이트이고 주소 4200에서 지우기를 요청하면 주소 4096부터 8192까지의 모든 데이터가 지워질 수 있습니다. 따라서 오디오 데이터를 플래시 메모리에 기록할 때는 올바른 크기의 청크로 나누어야 합니다.
 
-### 작업 - 플래시 메모리 구성
+### 작업 - 플래시 메모리 구성하기
 
-1. PlatformIO를 사용하여 새로운 Wio Terminal 프로젝트를 생성합니다. 이 프로젝트의 이름을 `smart-timer`로 설정합니다. `setup` 함수에 시리얼 포트를 구성하는 코드를 추가하세요.
+1. PlatformIO를 사용해 완전히 새로운 Wio Terminal 프로젝트를 만드세요. 이 프로젝트의 이름을 `smart-timer`라고 지정하세요. `setup` 함수에 코드를 추가해 직렬 포트를 구성하세요.
 
-1. 플래시 메모리에 액세스할 수 있도록 `platformio.ini` 파일에 다음 라이브러리 종속성을 추가하세요:
+1. 다음 라이브러리 종속성을 `platformio.ini` 파일에 추가해 플래시 메모리에 접근할 수 있도록 하세요:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. `main.cpp` 파일을 열고 플래시 메모리 라이브러리를 포함하는 다음 지시문을 파일 상단에 추가하세요:
+1. 파일을 열고 `main.cpp` 파일 상단에 플래시 메모리 라이브러리를 위한 다음 include 지시문을 추가하세요:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD는 Serial Flash Universal Driver의 약자로, 모든 플래시 메모리 칩과 작동하도록 설계된 라이브러리입니다.
+    > 🎓 SFUD는 Serial Flash Universal Driver의 약자로, 모든 플래시 메모리 칩에서 작동하도록 설계된 라이브러리입니다
 
-1. `setup` 함수에 다음 코드를 추가하여 플래시 저장소 라이브러리를 설정하세요:
+1. 함수에 `setup` 다음 코드를 추가해 플래시 저장소 라이브러리를 설정하세요:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    이 코드는 SFUD 라이브러리가 초기화될 때까지 반복하며, 이후 빠른 읽기를 활성화합니다. 내장 플래시 메모리는 Queued Serial Peripheral Interface(QSPI)를 사용하여 액세스할 수 있습니다. QSPI는 최소한의 프로세서 사용으로 큐를 통해 지속적인 액세스를 허용하는 SPI 컨트롤러의 일종입니다. 이를 통해 플래시 메모리를 더 빠르게 읽고 쓸 수 있습니다.
+    이 코드는 SFUD 라이브러리가 초기화될 때까지 반복한 다음 빠른 읽기를 활성화합니다. 내장 플래시 메모리는 Queued Serial Peripheral Interface를 사용해 접근할 수 있습니다 (QSPI)는 프로세서 사용을 최소화하면서 큐를 통해 연속적으로 접근할 수 있는 SPI 컨트롤러의 한 종류입니다. 따라서 플래시 메모리의 읽기와 쓰기 속도가 더 빨라집니다.
 
-1. `src` 폴더에 `flash_writer.h`라는 새 파일을 생성하세요.
+1. 새 파일을 `src` 폴더에 만들고 이름을 `flash_writer.h`.
 
-1. 이 파일 상단에 다음을 추가하세요:
+1. 이 파일의 상단에 다음 내용을 추가하세요:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     #include <sfud.h>
     ```
 
-    필요한 헤더 파일과 플래시 메모리와 상호작용하기 위한 SFUD 라이브러리 헤더 파일을 포함합니다.
+    여기에는 플래시 메모리와 상호 작용하기 위한 SFUD 라이브러리 헤더 파일을 비롯해 필요한 헤더 파일이 포함됩니다
 
-1. 이 새 헤더 파일에 `FlashWriter`라는 클래스를 정의하세요:
+1. 이 새 헤더 파일에 다음 이름의 클래스를 정의하세요: `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     };
     ```
 
-1. `private` 섹션에 다음 코드를 추가하세요:
+1. 섹션에 `private` 다음 코드를 추가하세요:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     const sfud_flash *_flash;
     ```
 
-    이 코드는 플래시 메모리에 데이터를 쓰기 전에 사용할 버퍼를 정의합니다. `_sfudBuffer`라는 바이트 배열이 있으며, 이 버퍼가 가득 차면 플래시 메모리에 데이터를 기록합니다. `_sfudBufferPos` 필드는 이 버퍼에 기록할 현재 위치를 저장하며, `_sfudBufferWritePos`는 플래시 메모리에 기록할 위치를 저장합니다. `_flash`는 기록할 플래시 메모리를 가리키는 포인터입니다. 일부 마이크로컨트롤러는 여러 플래시 메모리 칩을 가지고 있습니다.
+    여기서는 플래시 메모리에 기록하기 전에 데이터를 저장하는 버퍼에 사용할 필드를 정의합니다. 바이트 배열이 있으며, `_sfudBuffer`에 데이터를 기록하고, 이 배열이 가득 차면 데이터를 플래시 메모리에 기록합니다. `_sfudBufferPos` 필드에는 이 버퍼에서 현재 기록할 위치가 저장되고, `_sfudBufferWritePos` 에는 플래시 메모리에서 기록할 위치가 저장됩니다. `_flash` 는 기록할 플래시 메모리를 가리키는 포인터입니다. 일부 마이크로컨트롤러에는 플래시 메모리 칩이 여러 개 있습니다.
 
-1. 이 클래스의 `public` 섹션에 다음 메서드를 추가하여 초기화하세요:
+1. 이 클래스를 초기화하는 다음 메서드를 `public` 섹션에 추가하세요:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    이 메서드는 Wio Terminal의 플래시 메모리를 기록하도록 구성하며, 플래시 메모리의 세분성 크기를 기준으로 버퍼를 설정합니다. 이는 생성자가 아닌 `init` 메서드에 포함되며, 플래시 메모리가 `setup` 함수에서 설정된 후 호출되어야 합니다.
+    이 코드는 Wio Terminal에서 기록할 플래시 메모리를 구성하고, 플래시 메모리의 입도에 따라 버퍼를 설정합니다. 이는 `init` 함수에서 플래시 메모리를 설정한 다음 호출해야 하므로 생성자가 아니라 `setup` 메서드입니다.
 
-1. `public` 섹션에 다음 코드를 추가하세요:
+1. 다음 코드를 `public` 섹션에 추가하세요:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    이 코드는 플래시 저장소 시스템에 바이트를 기록하는 메서드를 정의합니다. 이는 플래시 메모리에 적합한 크기의 메모리 버퍼에 기록하며, 버퍼가 가득 차면 플래시 메모리에 기록하고 해당 위치의 기존 데이터를 지웁니다. 또한 캡처된 데이터가 세분성 크기의 정확한 배수가 아니므로 불완전한 버퍼를 기록하기 위한 `flushSfudBuffer` 메서드도 포함됩니다.
+    이 코드는 플래시 저장소 시스템에 바이트를 기록하는 메서드를 정의합니다. 플래시 메모리에 맞는 크기의 메모리 내 버퍼에 데이터를 기록하고, 버퍼가 가득 차면 해당 위치의 기존 데이터를 지운 뒤 플래시 메모리에 기록합니다. 또한 불완전한 버퍼를 기록하는 `flushSfudBuffer` 도 있습니다. 캡처된 데이터의 크기는 입도의 배수가 아닐 수 있으므로 데이터의 마지막 부분도 기록해야 합니다.
 
-    > 💁 데이터의 끝 부분은 추가적인 불필요한 데이터를 기록할 수 있지만, 필요한 데이터만 읽기 때문에 문제가 되지 않습니다.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### 작업 - 오디오 캡처 설정
+### 작업 - 오디오 캡처 설정하기
 
-1. `src` 폴더에 `config.h`라는 새 파일을 생성하세요.
+1. 새 파일을 `src` 폴더에 만들고 이름을 `config.h`.
 
-1. 이 파일 상단에 다음을 추가하세요:
+1. 이 파일의 상단에 다음 내용을 추가하세요:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     #define ADC_BUF_LEN 1600
     ```
 
-    이 코드는 오디오 캡처를 위한 몇 가지 상수를 설정합니다.
+    이 코드는 오디오 캡처에 사용할 상수를 설정합니다.
 
-    | 상수                  | 값    | 설명 |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | 오디오 샘플 속도. 16,000은 16KHz를 의미합니다. |
-    | SAMPLE_LENGTH_SECONDS | 4      | 캡처할 오디오 길이. 4초로 설정되어 있습니다. 더 긴 오디오를 녹음하려면 이 값을 증가시키세요. |
-    | SAMPLES               | 64000  | 캡처될 총 오디오 샘플 수. 샘플 속도 * 초 수로 설정됩니다. |
-    | BUFFER_SIZE           | 128044 | 캡처할 오디오 버퍼 크기. 오디오는 WAV 파일로 캡처되며, 헤더는 44바이트, 오디오 데이터는 128,000바이트(각 샘플은 2바이트)입니다. |
-    | ADC_BUF_LEN           | 1600   | DMAC에서 오디오를 캡처하기 위해 사용할 버퍼 크기입니다. |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 4초가 타이머 요청에 너무 짧다고 느껴지면 `SAMPLE_LENGTH_SECONDS` 값을 증가시키면 다른 값들도 자동으로 재계산됩니다.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. `src` 폴더에 `mic.h`라는 새 파일을 생성하세요.
+1. 새 파일을 `src` 폴더에 만들고 이름을 `mic.h`.
 
-1. 이 파일 상단에 다음을 추가하세요:
+1. 이 파일의 상단에 다음 내용을 추가하세요:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     #include "flash_writer.h"
     ```
 
-    필요한 헤더 파일과 `config.h`, `FlashWriter` 헤더 파일을 포함합니다.
+    여기에는 필요한 헤더 파일과 함께 `config.h` 및 `FlashWriter` 헤더 파일이 포함됩니다.
 
-1. 마이크에서 캡처할 수 있는 `Mic` 클래스를 정의하세요:
+1. 마이크에서 오디오를 캡처할 수 있는 `Mic` 클래스를 정의하려면 다음을 추가하세요:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     Mic mic;
     ```
 
-    이 클래스는 현재 녹음이 시작되었는지 여부와 녹음이 사용 가능한지 여부를 추적하는 몇 가지 필드만 포함합니다. DMAC가 설정되면 메모리 버퍼에 지속적으로 기록하므로 `_isRecording` 플래그는 이를 처리할지 무시할지를 결정합니다. `_isRecordingReady` 플래그는 필요한 4초의 오디오가 캡처되었을 때 설정됩니다. `_writer` 필드는 오디오 데이터를 플래시 메모리에 저장하는 데 사용됩니다.
+    현재 이 클래스에는 녹음이 시작되었는지, 녹음 데이터를 사용할 준비가 되었는지 추적하는 필드 두 개만 있습니다. DMAC를 설정하면 메모리 버퍼에 계속 데이터를 기록하므로, `_isRecording` 플래그는 이 데이터를 처리할지 무시할지를 결정합니다. `_isRecordingReady` 플래그는 필요한 4초 분량의 오디오가 캡처되면 설정됩니다. `_writer` 필드는 오디오 데이터를 플래시 메모리에 저장하는 데 사용됩니다.
 
-    그런 다음 `Mic` 클래스의 인스턴스를 위한 전역 변수가 선언됩니다.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. `Mic` 클래스의 `private` 섹션에 다음 코드를 추가하세요:
+1. 다음 코드를 `private` 의 `Mic` 섹션에 추가하세요:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    이 코드는 DMAC를 구성하고 ADC에 연결하며 `_adc_buf_0` 및 `_adc_buf_1`이라는 두 개의 교대 버퍼를 채우도록 설정하는 `configureDmaAdc` 메서드를 정의합니다.
+    이 코드는 `configureDmaAdc` 메서드를 정의합니다. 이 메서드는 DMAC를 구성하고 ADC에 연결한 뒤 번갈아 사용하는 두 개의 버퍼에 데이터를 채우도록 설정합니다. 두 버퍼는 `_adc_buf_0` 및 `_adc_buf_0`.
 
-    > 💁 마이크로컨트롤러 개발의 단점 중 하나는 하드웨어와 상호작용하기 위해 필요한 코드의 복잡성입니다. 코드가 운영 체제 없이 하드웨어와 직접 상호작용하기 때문에 단일 보드 컴퓨터나 데스크톱 컴퓨터에서 작성하는 코드보다 더 복잡합니다. 이를 간소화할 수 있는 라이브러리가 있지만 여전히 많은 복잡성이 존재합니다.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. 이 아래에 다음 코드를 추가하세요:
+1. 그 아래에 다음 코드를 추가하세요:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    이 코드는 WAV 헤더를 44바이트의 메모리를 차지하는 구조체로 정의합니다. 오디오 파일 속도, 크기, 채널 수에 대한 세부 정보를 기록합니다. 그런 다음 이 헤더를 플래시 메모리에 기록합니다.
+    이 코드는 WAV 헤더를 44바이트의 메모리를 차지하는 구조체로 정의합니다. 여기에 오디오 파일의 속도, 크기, 채널 수에 관한 세부 정보를 기록합니다. 그런 다음 이 헤더를 플래시 메모리에 기록합니다
 
-1. 이 코드 아래에 오디오 버퍼가 처리 준비가 되었을 때 호출될 메서드를 선언하세요:
+1. 이 코드 아래에 오디오 버퍼를 처리할 준비가 되었을 때 호출할 메서드를 선언하는 다음 내용을 추가하세요:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    오디오 버퍼는 ADC에서 가져온 오디오를 포함하는 16비트 정수 배열입니다. ADC는 12비트 부호 없는 값(0-1023)을 반환하므로 이를 16비트 부호 있는 값으로 변환한 다음 2바이트로 변환하여 원시 바이너리 데이터로 저장해야 합니다.
+    오디오 버퍼는 ADC에서 받은 오디오를 담는 16비트 정수 배열입니다. ADC는 12비트 부호 없는 값을 반환합니다 (0-1023). 따라서 이 값을 16비트 부호 있는 값으로 변환한 다음, 원시 바이너리 데이터로 저장할 수 있도록 2바이트로 변환해야 합니다.
 
-    이러한 바이트는 플래시 메모리 버퍼에 기록됩니다. 기록은 인덱스 44에서 시작합니다. 이는 WAV 파일 헤더로 기록된 44바이트의 오프셋입니다. 필요한 오디오 길이에 필요한 모든 바이트가 캡처되면 남은 데이터가 플래시 메모리에 기록됩니다.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. `Mic` 클래스의 `public` 섹션에 다음 코드를 추가하세요:
+1. 의 `public` 클래스의 `Mic` 섹션에 다음 코드를 추가하세요:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    이 코드는 DMAC가 버퍼를 처리할 준비가 되었음을 코드에 알리기 위해 호출됩니다. 처리할 데이터가 있는지 확인하고 관련 버퍼와 함께 `audioCallback` 메서드를 호출합니다.
+    DMAC는 이 코드를 호출해 버퍼를 처리하도록 코드에 알립니다. 이 코드는 처리할 데이터가 있는지 확인하고, 해당 버퍼를 사용해 `audioCallback` 메서드를 호출합니다.
 
-1. 클래스 외부에서 `Mic mic;` 선언 후 다음 코드를 추가하세요:
+1. 클래스 바깥의 `Mic mic;` 선언 뒤에 다음 코드를 추가하세요:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    `DMAC_1_Handler`는 DMAC가 버퍼를 처리할 준비가 되었을 때 호출됩니다. 이 함수는 이름으로 찾을 수 있으므로 존재하기만 하면 호출됩니다.
+    는 `DMAC_1_Handler` 버퍼를 처리할 준비가 되면 DMAC가 호출합니다. 이 함수는 이름으로 찾아 호출하므로, 호출될 수 있도록 존재하기만 하면 됩니다.
 
-1. `Mic` 클래스의 `public` 섹션에 다음 두 메서드를 추가하세요:
+1. 다음 두 메서드를 `public` 클래스의 `Mic` 섹션에 추가하세요:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    `init` 메서드는 `Mic` 클래스를 초기화하는 코드를 포함합니다. 이 메서드는 Mic 핀의 올바른 전압을 설정하고, 플래시 메모리 작성기를 설정하며, WAV 파일 헤더를 기록하고 DMAC를 구성합니다. `reset` 메서드는 오디오가 캡처되고 사용된 후 플래시 메모리를 재설정하고 헤더를 다시 기록합니다.
+    메서드에는 `init` 클래스를 초기화하는 코드가 들어 있습니다. 이 메서드는 Mic 핀에 올바른 전압을 설정하고, 플래시 메모리 기록기를 설정하고, WAV 파일 헤더를 기록한 다음 DMAC를 구성합니다. `Mic` 메서드는 오디오를 캡처하고 사용한 뒤 플래시 메모리를 초기화하고 헤더를 다시 기록합니다. `reset` 작업 - 오디오 캡처하기
 
-### 작업 - 오디오 캡처
+### 작업 - 오디오 캡처하기
 
-1. `main.cpp` 파일에서 `mic.h` 헤더 파일에 대한 포함 지시문을 추가하세요:
+1. 파일에서 `main.cpp` 헤더 파일을 위한 include 지시문을 추가하세요: `mic.h` 헤더 파일을 추가하세요:
 
     ```cpp
     #include "mic.h"
     ```
 
-1. `setup` 함수에서 C 버튼을 초기화하세요. 이 버튼을 누르면 오디오 캡처가 시작되며 4초 동안 계속됩니다:
+1. 파일의 `setup` 함수에서 C 버튼을 초기화하세요. 이 버튼을 누르면 오디오 캡처가 시작되고 4초 동안 계속됩니다:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. 이 아래에 마이크를 초기화한 다음 오디오 캡처 준비가 되었음을 콘솔에 출력하세요:
+1. 그 아래에서 마이크를 초기화한 다음, 오디오를 캡처할 준비가 되었다고 콘솔에 출력하세요:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     Serial.println("Ready.");
     ```
 
-1. `loop` 함수 위에 캡처된 오디오를 처리하는 함수를 정의하세요. 현재는 아무 작업도 하지 않지만, 이후 수업에서 음성을 텍스트로 변환하는 데 사용됩니다:
+1. 함수 위에 `loop` 캡처한 오디오를 처리할 함수를 정의하세요. 지금은 아무 작업도 하지 않지만, 이 수업의 뒷부분에서 음성을 텍스트로 변환하도록 전송할 예정입니다:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-1. `loop` 함수에 다음을 추가하세요:
+1. 다음을 `loop` 함수에 추가하세요:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     }
     ```
 
-    이 코드는 C 버튼을 확인하고, 버튼이 눌렸고 녹음이 시작되지 않은 경우 `Mic` 클래스의 `_isRecording` 필드를 true로 설정합니다. 그러면 `Mic` 클래스의 `audioCallback` 메서드가 4초 동안 오디오를 저장합니다. 4초의 오디오가 캡처되면 `_isRecording` 필드는 false로 설정되고 `_isRecordingReady` 필드는 true로 설정됩니다. 그런 다음 `loop` 함수에서 이를 확인하고 true일 때 `processAudio` 함수를 호출한 다음 mic 클래스를 재설정합니다.
+    이 코드는 C 버튼을 확인합니다. 버튼이 눌렸고 녹음이 시작되지 않았다면 `_isRecording` 클래스의 `Mic` 필드를 true로 설정합니다. 그러면 `audioCallback` 클래스의 `Mic` 메서드가 4초 분량의 오디오가 캡처될 때까지 오디오를 저장합니다. 4초 분량의 오디오가 캡처되면 `_isRecording` 필드를 false로 설정하고 `_isRecordingReady` 필드를 true로 설정합니다. 그런 다음 `loop` 함수에서 이 값을 확인하고, 값이 true이면 `processAudio` 함수를 호출한 뒤 마이크 클래스를 초기화합니다.
 
-1. 이 코드를 빌드하고 Wio Terminal에 업로드한 후 시리얼 모니터를 통해 테스트하세요. C 버튼(왼쪽에 있으며 전원 스위치에 가장 가까운 버튼)을 누르고 말하세요. 4초 동안 오디오가 캡처됩니다.
+1. 이 코드를 빌드하고 Wio Terminal에 업로드한 다음 직렬 모니터에서 테스트하세요. C 버튼을 누르세요 (전원 스위치에 가장 가까운 왼쪽의 버튼)을 누른 다음 말해 보세요. 4초 분량의 오디오가 캡처됩니다.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,8 +530,14 @@ DMAC는 ADC에서 고정된 간격으로 오디오를 캡처할 수 있습니다
     Starting recording...
     Finished recording
     ```
-💁 이 코드는 [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) 폴더에서 확인할 수 있습니다.
+
+> 💁 다음에서 이 코드를 찾을 수 있습니다 [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) 폴더.
+
 😀 오디오 녹음 프로그램이 성공적으로 작동했습니다!
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

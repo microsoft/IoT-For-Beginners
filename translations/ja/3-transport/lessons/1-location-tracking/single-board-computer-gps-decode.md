@@ -1,30 +1,30 @@
 # GPSデータのデコード - 仮想IoTハードウェアとRaspberry Pi
 
-このレッスンでは、Raspberry Piまたは仮想IoTデバイスでGPSセンサーから読み取ったNMEAメッセージをデコードし、緯度と経度を抽出します。
+このレッスンでは、Raspberry Piまたは仮想IoTデバイスがGPSセンサーから読み取ったNMEAメッセージをデコードし、緯度と経度を抽出します。
 
 ## GPSデータのデコード
 
-シリアルポートから生のNMEAデータを読み取った後、オープンソースのNMEAライブラリを使用してデコードすることができます。
+シリアルポートから生のNMEAデータを読み取ったら、オープンソースのNMEAライブラリを使ってデコードできます。
 
-### タスク - GPSデータのデコード
+### タスク - GPSデータをデコードする
 
-デバイスをプログラムしてGPSデータをデコードします。
+GPSデータをデコードするようにデバイスをプログラムします。
 
-1. `gps-sensor`アプリプロジェクトを開いていない場合は開いてください。
+1. まだ開いていない場合は、 `gps-sensor` プロジェクトを開きます。
 
-1. `pynmea2` Pipパッケージをインストールします。このパッケージにはNMEAメッセージをデコードするためのコードが含まれています。
+1. 次の `pynmea2` Pipパッケージをインストールします。このパッケージには、NMEAメッセージをデコードするコードが含まれています。
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. `app.py`ファイルのインポート部分に以下のコードを追加して、`pynmea2`モジュールをインポートします。
+1. 次のコードを、 `app.py` ファイルのインポート部分に追加して、 `pynmea2` モジュールをインポートします。
 
     ```python
     import pynmea2
     ```
 
-1. `print_gps_data`関数の内容を以下のコードに置き換えてください。
+1. 関数 `print_gps_data` の内容を次のコードに置き換えます。
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,24 +41,28 @@
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    このコードは、UARTシリアルポートから読み取った行を解析するために`pynmea2`ライブラリを使用します。
+    このコードでは、 `pynmea2` ライブラリを使用して、UARTシリアルポートから読み取った行を解析します。
 
-    メッセージの文型が`GGA`の場合、これは位置固定メッセージであり、処理されます。メッセージから緯度と経度の値を読み取り、NMEA形式`(d)ddmm.mmmm`から10進度に変換します。この変換は`dm_to_sd`関数によって行われます。
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    次に、緯度の方向を確認し、緯度が南の場合は値を負の数に変換します。同様に、経度が西の場合も負の数に変換されます。
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    最後に、座標と位置を取得するために使用された衛星の数をコンソールに出力します。
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. コードを実行します。仮想IoTデバイスを使用している場合は、CounterFitアプリが実行中であり、GPSデータが送信されていることを確認してください。
+1. コードを実行します。仮想IoTデバイスを使用している場合は、CounterFitアプリが実行中で、GPSデータが送信されていることを確認してください。
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 このコードは[code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device)フォルダー、または[code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi)フォルダーにあります。
+> 💁 このコードは、 [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) フォルダーにあります。または、 [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) フォルダーにあります。
 
-😀 GPSセンサーのデータデコードプログラムが成功しました！
+😀 GPSセンサーのデータデコードプログラムは正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
