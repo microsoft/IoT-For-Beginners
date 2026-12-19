@@ -1,24 +1,24 @@
-# Dekodiranje GPS podataka - Virtualni IoT hardver i Raspberry Pi
+# Dekodiranje GPS podataka – virtualni IoT hardver i Raspberry Pi
 
-U ovom dijelu lekcije dekodirat ćete NMEA poruke koje čita GPS senzor putem Raspberry Pi uređaja ili Virtualnog IoT uređaja te izvući geografske širine i dužine.
+U ovom dijelu lekcije dekodirat ćete NMEA poruke koje Raspberry Pi ili virtualni IoT uređaj čitaju s GPS senzora te izdvojiti zemljopisnu širinu i dužinu.
 
 ## Dekodiranje GPS podataka
 
-Nakon što se sirovi NMEA podaci pročitaju s serijskog porta, mogu se dekodirati pomoću otvorene NMEA biblioteke.
+Nakon što se sirovi NMEA podaci pročitaju sa serijskog priključka, mogu se dekodirati pomoću NMEA biblioteke otvorenog koda.
 
-### Zadatak - dekodiranje GPS podataka
+### Zadatak – dekodiranje GPS podataka
 
-Programirajte uređaj za dekodiranje GPS podataka.
+Programirajte uređaj da dekodira GPS podatke.
 
-1. Otvorite projekt aplikacije `gps-sensor` ako već nije otvoren.
+1. Otvorite `gps-sensor` projekt aplikacije ako već nije otvoren
 
-1. Instalirajte Pip paket `pynmea2`. Ovaj paket sadrži kod za dekodiranje NMEA poruka.
+1. Instalirajte `pynmea2` Pip paket. Ovaj paket sadrži kod za dekodiranje NMEA poruka.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Dodajte sljedeći kod u uvoze u datoteci `app.py` kako biste uvezli modul `pynmea2`:
+1. Dodajte sljedeći kod među uvoze u `app.py` kako biste uvezli `pynmea2` modul:
 
     ```python
     import pynmea2
@@ -41,26 +41,28 @@ Programirajte uređaj za dekodiranje GPS podataka.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Ovaj kod koristi biblioteku `pynmea2` za parsiranje linije pročitane s UART serijskog porta.
+    Ovaj će kod koristiti biblioteku `pynmea2` za analizu retka pročitanog s UART serijskog priključka.
 
-    Ako je tip rečenice poruke `GGA`, tada je to poruka o poziciji i obrađuje se. Vrijednosti geografske širine i dužine čitaju se iz poruke i pretvaraju u decimalne stupnjeve iz NMEA formata `(d)ddmm.mmmm`. Funkcija `dm_to_sd` obavlja ovu konverziju.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Zatim se provjerava smjer geografske širine, i ako je širina južna, vrijednost se pretvara u negativan broj. Isto vrijedi i za geografsku dužinu, ako je zapadna, pretvara se u negativan broj.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Na kraju se koordinate ispisuju na konzolu, zajedno s brojem satelita korištenih za određivanje lokacije.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Pokrenite kod. Ako koristite virtualni IoT uređaj, provjerite je li aplikacija CounterFit pokrenuta i šalje li GPS podatke.
+1. Pokrenite kod. Ako upotrebljavate virtualni IoT uređaj, provjerite je li aplikacija CounterFit pokrenuta i šalju li se GPS podaci.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) ili u mapi [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 Ovaj kod možete pronaći u mapi [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) ili u mapi [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) .
 
-😀 Vaš program za GPS senzor s dekodiranjem podataka bio je uspješan!
+😀 Program za GPS senzor s dekodiranjem podataka uspješno je izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

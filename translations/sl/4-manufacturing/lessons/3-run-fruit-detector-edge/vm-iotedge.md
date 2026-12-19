@@ -1,12 +1,12 @@
-# Ustvarite virtualni stroj z IoT Edge
+# Ustvarite navidezni stroj z nameščenim IoT Edge
 
-V Azure lahko ustvarite virtualni stroj - računalnik v oblaku, ki ga lahko konfigurirate po svojih željah in na njem zaženete svojo programsko opremo.
+V Azure lahko ustvarite navidezni stroj – računalnik v oblaku, ki ga lahko konfigurirate po svojih željah in na njem izvajate lastno programsko opremo.
 
-> 💁 Več o virtualnih strojih si lahko preberete na [strani o virtualnih strojih na Wikipediji](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Več o navideznih strojih si lahko preberete na strani [Navidezni stroj na Wikipediji](https://wikipedia.org/wiki/Virtual_machine).
 
-## Naloga - Nastavite IoT Edge virtualni stroj
+## Naloga – nastavite navidezni stroj IoT Edge
 
-1. Za ustvarjanje virtualnega stroja z že prednameščenim Azure IoT Edge zaženite naslednji ukaz:
+1. Zaženite naslednji ukaz, da ustvarite navidezni stroj, v katerem je Azure IoT Edge že vnaprej nameščen:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ V Azure lahko ustvarite virtualni stroj - računalnik v oblaku, ki ga lahko konf
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Zamenjajte `<vm_name>` z imenom za ta virtualni stroj. Ime mora biti globalno unikatno, zato uporabite nekaj, kot je `fruit-quality-detector-vm-` z vašim imenom ali drugo vrednostjo na koncu.
+    Zamenjajte `<vm_name>` z imenom tega navideznega stroja. Ime mora biti enolično na globalni ravni, zato uporabite na primer `fruit-quality-detector-vm-` na koncu pa dodajte svoje ime ali drugo vrednost.
 
-    Zamenjajte `<username>` in `<password>` z uporabniškim imenom in geslom za prijavo v virtualni stroj. Geslo mora biti dovolj varno, zato ne morete uporabiti admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Zamenjajte `<connection_string>` z nizom za povezavo vaše IoT Edge naprave `fruit-quality-detector-edge`.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Ta ukaz bo ustvaril virtualni stroj, konfiguriran kot `DS1 v2`. Te kategorije označujejo zmogljivost stroja in s tem tudi stroške. Ta virtualni stroj ima 1 CPU in 3,5 GB RAM-a.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Trenutne cene teh virtualnih strojev si lahko ogledate v [ceniku za Azure Virtual Machines](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Ko bo virtualni stroj ustvarjen, bo IoT Edge runtime samodejno nameščen in konfiguriran za povezavo z vašim IoT Hub kot naprava `fruit-quality-detector-edge`.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Za klicanje klasifikatorja slik iz virtualnega stroja boste potrebovali IP naslov ali DNS ime stroja. Za pridobitev teh podatkov zaženite naslednji ukaz:
+1. Za klic klasifikatorja slik iz navideznega stroja boste potrebovali njegov naslov IP ali ime DNS. Pridobite ga z naslednjim ukazom:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ V Azure lahko ustvarite virtualni stroj - računalnik v oblaku, ki ga lahko konf
                --show-details
     ```
 
-    Kopirajte vrednost iz polja `PublicIps` ali `Fqdns`.
+    Kopirajte vrednost polja `PublicIps` ali polja `Fqdns` .
 
-1. Virtualni stroji stanejo denar. V času pisanja tega dokumenta DS1 VM stane približno 0,06 USD na uro. Da zmanjšate stroške, ugasnite virtualni stroj, ko ga ne uporabljate, in ga izbrišite, ko končate projekt.
+1. Navidezni stroji so plačljivi. V času pisanja DS1 stane približno $0,06 na uro. Da zmanjšate stroške, navidezni stroj izklopite, ko ga ne uporabljate, po koncu tega projekta pa ga izbrišite.
 
-    Virtualni stroj lahko nastavite tako, da se samodejno ugasne ob določenem času vsak dan. To pomeni, da če pozabite ugasniti stroj, ne boste zaračunani za več kot čas do samodejnega izklopa. Za nastavitev uporabite naslednji ukaz:
+    Navidezni stroj lahko nastavite tako, da se vsak dan samodejno izklopi ob določeni uri. Če ga pozabite izklopiti, vam tako ne bodo zaračunali več kot do časa samodejnega izklopa. To nastavite z naslednjim ukazom:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@ V Azure lahko ustvarite virtualni stroj - računalnik v oblaku, ki ga lahko konf
                         --time <shutdown_time_utc>
     ```
 
-    Zamenjajte `<vm_name>` z imenom vašega virtualnega stroja.
+    Zamenjajte `<vm_name>` z imenom svojega navideznega stroja.
 
-    Zamenjajte `<shutdown_time_utc>` z UTC časom, ko želite, da se virtualni stroj ugasne, v obliki 4 števk HHMM. Na primer, če želite izklop ob polnoči UTC, nastavite na `0000`. Za 19:30 na zahodni obali ZDA uporabite `0230` (19:30 na zahodni obali ZDA je 2:30 UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Vaš klasifikator slik bo deloval na tej IoT Edge napravi in poslušal na vratih 80 (privzeta vrata za HTTP). Privzeto so vhodna vrata na virtualnih strojih blokirana, zato morate omogočiti vrata 80. Vrata se omogočijo na varnostnih skupinah omrežja, zato morate najprej pridobiti ime varnostne skupine omrežja za vaš virtualni stroj, kar lahko storite z naslednjim ukazom:
+1. Klasifikator slik bo deloval na tej robni napravi in poslušal na vratih 80 (standardnih vratih HTTP). Privzeto so dohodna vrata navideznih strojev blokirana, zato boste morali omogočiti vrata 80. Vrata omogočite v skupinah za omrežno varnost, zato morate najprej izvedeti ime skupine za omrežno varnost za svoj navidezni stroj. Poiščete ga lahko z naslednjim ukazom:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Kopirajte vrednost iz polja `Name`.
+    Kopirajte vrednost polja `Name` .
 
-1. Za dodajanje pravila za odpiranje vrat 80 v varnostno skupino omrežja zaženite naslednji ukaz:
+1. Zaženite naslednji ukaz, da skupini za omrežno varnost dodate pravilo za odpiranje vrat 80:
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@ V Azure lahko ustvarite virtualni stroj - računalnik v oblaku, ki ga lahko konf
                         --nsg-name <nsg name>
     ```
 
-    Zamenjajte `<nsg name>` z imenom varnostne skupine omrežja iz prejšnjega koraka.
+    Zamenjajte `<nsg name>` z imenom skupine za omrežno varnost iz prejšnjega koraka.
 
-### Naloga - upravljanje virtualnega stroja za zmanjšanje stroškov
+### Naloga – upravljajte navidezni stroj in zmanjšajte stroške
 
-1. Ko ne uporabljate virtualnega stroja, ga ugasnite. Za izklop virtualnega stroja uporabite naslednji ukaz:
+1. Ko navideznega stroja ne uporabljate, ga izklopite. To storite z naslednjim ukazom:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    Zamenjajte `<vm_name>` z imenom vašega virtualnega stroja.
+    Zamenjajte `<vm_name>` z imenom svojega navideznega stroja.
 
-    > 💁 Obstaja ukaz `az vm stop`, ki ustavi virtualni stroj, vendar računalnik ostane dodeljen vam, zato še vedno plačujete, kot da bi bil stroj vklopljen.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Za ponovni zagon virtualnega stroja uporabite naslednji ukaz:
+1. Za ponovni zagon navideznega stroja uporabite naslednji ukaz:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    Zamenjajte `<vm_name>` z imenom vašega virtualnega stroja.
+    Zamenjajte `<vm_name>` z imenom svojega navideznega stroja.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

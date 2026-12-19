@@ -1,14 +1,14 @@
-# Napravite noćno svjetlo - Wio Terminal
+# Izrada noćnog svjetla – Wio Terminal
 
-U ovom dijelu lekcije, dodat ćete LED na svoj Wio Terminal i koristiti ga za izradu noćnog svjetla.
+U ovom ćete dijelu lekcije dodati LED diodu na Wio Terminal i upotrijebiti je za izradu noćnog svjetla.
 
 ## Hardver
 
 Noćnom svjetlu sada je potreban aktuator.
 
-Aktuator je **LED**, [svjetleća dioda](https://wikipedia.org/wiki/Light-emitting_diode) koja emitira svjetlost kada kroz nju prolazi struja. Ovo je digitalni aktuator koji ima dva stanja: uključeno i isključeno. Slanje vrijednosti 1 uključuje LED, a vrijednost 0 ga isključuje. Ovo je vanjski Grove aktuator i treba ga spojiti na Wio Terminal.
+Aktuator je **LED dioda**, svjetleća [dioda koja emitira svjetlost](https://wikipedia.org/wiki/Light-emitting_diode) kada kroz nju teče struja. To je digitalni aktuator s 2 stanja: uključenim i isključenim. Slanje vrijednosti 1 uključuje LED diodu, a vrijednosti 0 isključuje je. Ovo je vanjski Grove aktuator koji treba spojiti na Wio Terminal.
 
-Logika noćnog svjetla u pseudo-kodu je:
+Logika noćnog svjetla u pseudokodu glasi:
 
 ```output
 Check the light level.
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### Spojite LED
+### Spajanje LED diode
 
-Grove LED dolazi kao modul s izborom LED-ova, omogućujući vam da odaberete boju.
+Grove LED dolazi kao modul s izborom LED dioda, pa možete odabrati boju.
 
-#### Zadatak - spojite LED
+#### Zadatak – spojite LED diodu
 
-Spojite LED.
+Spojite LED diodu.
 
-![Grove LED](../../../../../translated_images/hr/grove-led.6c853be93f473cf2.webp)
+![Grove LED dioda](../../../../../translated_images/hr/grove-led.6c853be93f473cf2.webp)
 
-1. Odaberite svoj omiljeni LED i umetnite njegove nožice u dvije rupe na LED modulu.
+1. Odaberite LED diodu koja vam se najviše sviđa i umetnite njezine nožice u dvije rupice na LED modulu.
 
-    LED-ovi su svjetleće diode, a diode su elektronički uređaji koji mogu provoditi struju samo u jednom smjeru. To znači da LED mora biti pravilno spojen, inače neće raditi.
+    LED diode su svjetleće diode, a diode su elektroničke komponente kroz koje struja može teći samo u jednom smjeru. To znači da LED diodu treba spojiti pravilno okrenutu jer inače neće raditi.
 
-    Jedna od nožica LED-a je pozitivni pin, a druga je negativni pin. LED nije savršeno okrugao i malo je spljošten na jednoj strani. Ta spljoštena strana je negativni pin. Kada spajate LED na modul, provjerite je li pin na zaobljenoj strani spojen na utičnicu označenu **+** na vanjskoj strani modula, a spljoštena strana na utičnicu bliže sredini modula.
+    Jedna nožica LED diode je pozitivni pol, a druga negativni. LED dioda nije savršeno okrugla i s jedne je strane malo ravnija. Ta je ravnija strana negativni pol. Kada spajate LED diodu na modul, provjerite je li nožica uz zaobljenu stranu spojena na priključak označen **+** s vanjske strane modula, a ravnija strana na priključak bliže sredini modula.
 
-1. LED modul ima okretni gumb koji vam omogućuje kontrolu svjetline. Za početak ga okrenite do kraja u smjeru suprotnom od kazaljke na satu pomoću malog križnog odvijača.
+1. LED modul ima kotačić za podešavanje svjetline. Za početak ga okrenite do kraja u smjeru suprotnom od kazaljke na satu, koristeći mali križni odvijač.
 
-1. Umetnite jedan kraj Grove kabela u utičnicu na LED modulu. Kabel će ući samo u jednom smjeru.
+1. Umetnite jedan kraj Grove kabela u priključak na LED modulu. Može se umetnuti samo u jednom smjeru.
 
-1. Dok je Wio Terminal isključen iz računala ili drugog izvora napajanja, spojite drugi kraj Grove kabela na desnu Grove utičnicu na Wio Terminalu gledajući prema ekranu. To je utičnica najudaljenija od gumba za napajanje.
+1. Dok Wio Terminal nije spojen na računalo ili drugi izvor napajanja, spojite drugi kraj Grove kabela u desni Grove priključak na Wio Terminalu, gledajući zaslon. To je priključak najudaljeniji od gumba za uključivanje.
 
-    > 💁 Desna Grove utičnica može se koristiti s analognim ili digitalnim senzorima i aktuatorima. Lijeva utičnica je samo za I2C i digitalne senzore i aktuatore. O tome će biti riječi u kasnijoj lekciji.
+    > 💁 Desni Grove priključak može se upotrebljavati s analognim ili digitalnim senzorima i aktuatorima. Lijevi priključak namijenjen je za I<sup>2</sup>C te samo za digitalne senzore i aktuatore. I<sup>2</sup>C će biti obrađen u kasnijoj lekciji.
 
-![Grove LED spojen na desnu utičnicu](../../../../../translated_images/hr/wio-led.265a1897e72d7f21.webp)
+![Grove LED dioda spojena na desni priključak](../../../../../translated_images/hr/wio-led.265a1897e72d7f21.webp)
 
-## Programirajte noćno svjetlo
+## Programiranje noćnog svjetla
 
-Noćno svjetlo sada se može programirati koristeći ugrađeni senzor svjetla i Grove LED.
+Sada se noćno svjetlo može programirati pomoću ugrađenog svjetlosnog senzora i Grove LED diode.
 
-### Zadatak - programirajte noćno svjetlo
+### Zadatak – programirajte noćno svjetlo
 
 Programirajte noćno svjetlo.
 
-1. Otvorite projekt noćnog svjetla u VS Code koji ste kreirali u prethodnom dijelu ovog zadatka.
+1. Otvorite projekt noćnog svjetla u VS Codeu koji ste izradili u prethodnom dijelu ovog zadatka
 
-1. Dodajte sljedeći redak na dno funkcije `setup`:
+1. Dodajte sljedeći redak na kraj `setup` funkcije:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Ovaj redak konfigurira pin koji se koristi za komunikaciju s LED-om putem Grove porta.
+    Ovaj redak konfigurira pin koji se upotrebljava za komunikaciju s LED diodom putem Grove priključka.
 
-    Pin `D0` je digitalni pin za desnu Grove utičnicu. Ovaj pin je postavljen na `OUTPUT`, što znači da je povezan s aktuatorom i podaci će se slati na pin.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Dodajte sljedeći kod neposredno prije `delay` u funkciji `loop`:
+1. Dodajte sljedeći kod neposredno prije `delay` u funkciji loop:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Programirajte noćno svjetlo.
     }
     ```
 
-    Ovaj kod provjerava vrijednost `light`. Ako je manja od 300, šalje vrijednost `HIGH` na digitalni pin `D0`. Ova vrijednost `HIGH` je 1, što uključuje LED. Ako je svjetlost veća ili jednaka 300, šalje se vrijednost `LOW` od 0, što isključuje LED.
+    Ovaj kod provjerava vrijednost `light` . Ako je ona manja od 300, šalje vrijednost `HIGH` na `D0` digitalni pin. Ta je vrijednost `HIGH` jednaka 1 i uključuje LED diodu. Ako je razina svjetlosti veća ili jednaka 300, na pin se šalje vrijednost `LOW` jednaka 0, čime se LED dioda isključuje.
 
-    > 💁 Kada šaljete digitalne vrijednosti aktuatorima, vrijednost LOW je 0V, a HIGH je maksimalni napon za uređaj. Za Wio Terminal, HIGH napon je 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Ponovno spojite Wio Terminal na svoje računalo i prenesite novi kod kao što ste to učinili ranije.
+1. Ponovno spojite Wio Terminal na računalo i prenesite novi kod kao i prije.
 
-1. Spojite Serial Monitor. Vrijednosti svjetla će se ispisivati na terminal.
+1. Povežite Serijski monitor. Vrijednosti svjetlosti prikazat će se u terminalu.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,15 +101,17 @@ Programirajte noćno svjetlo.
     Light value: 344
     ```
 
-1. Pokrijte i otkrijte senzor svjetla. Primijetit ćete kako se LED pali ako je razina svjetla 300 ili manja, i gasi kada je razina svjetla veća od 300.
+1. Prekrijte i otkrijte svjetlosni senzor. Primijetite kako će se LED dioda upaliti ako je razina svjetlosti 300 ili niža, a ugasiti kada je razina svjetlosti veća od 300.
 
-![LED spojen na WIO koji se pali i gasi ovisno o razini svjetla](../../../../../images/wio-running-assignment-1-1.gif)
+![LED dioda spojena na WIO uključuje se i isključuje kako se mijenja razina svjetlosti](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Ovaj kod možete pronaći u mapi [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal).
+> 💁 Ovaj kod možete pronaći u mapi [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) .
 
-😀 Vaš program za noćno svjetlo je uspješno završen!
+😀 Uspješno ste izradili program za noćno svjetlo!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

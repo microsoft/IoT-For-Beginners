@@ -1,24 +1,24 @@
 # Kvizovi
 
-Ovo su kvizovi prije i nakon predavanja za [IoT for Beginners](https://aka.ms/iot-beginners). Aplikacija upotrebljava Vue 3, Vue Router 4 i Vue I18n 11, a za razvoj i produkcijske međuverzije koristi Vite.
+Ovo su kvizovi prije i nakon predavanja za [IoT za početnike](https://aka.ms/iot-beginners). Aplikacija upotrebljava Vue 3, Vue Router 4 i Vue I18n 11, a za razvoj i izradu produkcijskih verzija koristi Vite.
 
-Pitanja za kviz učitavaju se iz datoteke `src/assets/translations`. Pri uređivanju pitanja zadržite postojeći JSON format; tekst pitanja prikazuje se kao običan tekst, a ne kao HTML ili izrazi za poruke prijevoda.
+Pitanja kviza učitavaju se iz `src/assets/translations`. Prilikom uređivanja pitanja zadržite postojeći JSON format; tekst pitanja prikazuje se kao običan tekst, a ne kao HTML ili izrazi za poruke prijevoda.
 
 ## Postavljanje projekta
 
-Iz `quiz-app` mape instalirajte točne verzije navedene u datoteci zaključavanja:
+Instalirajte Node.js 22.12 ili noviji iz linije Node 22 ili Node 24 ili noviji. Iz mape `quiz-app` instalirajte točno one verzije koje su navedene u datoteci zaključavanja:
 
 ```sh
 npm ci
 ```
 
-Pokrenite razvojni poslužitelj, a zatim otvorite URL localhosta ispisan u terminalu:
+Pokrenite razvojni poslužitelj, a zatim otvorite URL lokalnog računala ispisan u terminalu:
 
 ```sh
 npm run serve
 ```
 
-Razvojni poslužitelj veže se na `127.0.0.1`. Ostavite ga lokalnim: nije produkcijski poslužitelj i ne smije biti izložen internetu.
+Razvojni poslužitelj veže se na `127.0.0.1`. Ostavite ga samo za lokalnu upotrebu: nije produkcijski poslužitelj i ne bi trebao biti izložen internetu.
 
 ## Izrada i provjera
 
@@ -29,9 +29,9 @@ npm run build
 npm run lint
 ```
 
-Da biste lokalno isprobali produkcijsku međuverziju, pokrenite `npm run preview`. I razvojne naredbe i naredbe za pregled služe samo za lokalnu upotrebu.
+Da biste lokalno isprobali produkcijsku verziju, pokrenite `npm run preview`. Naredbe za razvoj i pregled služe samo za lokalnu upotrebu.
 
-Regresijski testovi u pregledniku obuhvaćaju sva četiri podržana jezika, odgovore i dovršetak kviza, navigaciju te nepodržane unose jezika. Nakon izrade gornje aplikacije za kviz, pokrenite ove naredbe iz korijena repozitorija da biste instalirali ovisnosti za testiranje i preglednik, a zatim pokrenuli testove:
+Regresijski testovi preglednika obuhvaćaju sva četiri podržana jezika, odgovore na kviz i njegov dovršetak, navigaciju te nepodržane unose jezika. Nakon izrade kviza navedenog iznad, pokrenite ove naredbe iz korijena repozitorija da biste instalirali ovisnosti za testiranje i preglednik, a zatim pokrenite testove:
 
 ```sh
 npm ci
@@ -39,9 +39,9 @@ npx playwright install chromium
 npm run test:quiz
 ```
 
-## Implementacija na Azureu
+## Implementacija na Azure
 
-Objavite sadržaj direktorija `quiz-app/dist`, a ne izvorno stablo ili razvojni poslužitelj. U usluzi [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), povežite svoju kopiju repozitorija i upotrijebite ove postavke izrade:
+Implementirajte sadržaj mape `quiz-app/dist`, a ne izvorno stablo ili razvojni poslužitelj. Uslugu [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), povežite svoj fork i upotrijebite ove postavke izrade:
 
 | Postavka | Vrijednost |
 | --- | --- |
@@ -50,11 +50,11 @@ Objavite sadržaj direktorija `quiz-app/dist`, a ne izvorno stablo ili razvojni 
 | Lokacija izlaznih datoteka | `dist` |
 | Node.js | Verzija koju podržava `package.json` |
 
-Dopustite Azureu da generira tijek rada za implementaciju i pohrani njegov token za implementaciju kao tajnu u GitHub Actionsu. Nikada ne stavljajte token u izvorni kod.
+Dopustite Azureu da izradi tijek rada za implementaciju i spremi token za implementaciju kao tajnu u GitHub Actions. Nikada nemojte stavljati token u izvorni kod.
 
-Uključena konfiguracija `public/staticwebapp.config.json` preusmjerava klijentske rute kao što je `/quiz/1` na `index.html`, pa osvježavanje URL-a kviza funkcionira. Za druge statičke usluge hostinga potrebno je isto rezervno preusmjeravanje na povijest. Za implementaciju u poddirektorij postavite Viteovu opciju `base` u `vite.config.mjs`; usmjerivač automatski upotrebljava tu osnovnu putanju.
+Uključena datoteka `public/staticwebapp.config.json` preusmjerava klijentske rute kao što je `/quiz/1` na `index.html`, pa osvježavanje URL-a kviza funkcionira. Drugi statički hostovi trebaju isto rezervno usmjeravanje povijesti. Za implementaciju u poddirektoriju postavite Viteovu `base` opciju u `vite.config.mjs`; usmjerivač tu osnovnu putanju upotrebljava automatski.
 
-Zasluge: temeljeno na projektu [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+Zasluge: Temeljeno na [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 

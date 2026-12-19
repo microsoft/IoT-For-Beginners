@@ -1,68 +1,68 @@
-# Zajem slike - Wio Terminal
+# Zajem slike – Wio Terminal
 
-V tem delu lekcije boste svojemu Wio Terminalu dodali kamero in zajeli slike z njo.
+V tem delu lekcije boste napravi Wio Terminal dodali kamero in z njo zajeli slike.
 
 ## Strojna oprema
 
-Wio Terminal potrebuje kamero.
+Naprava Wio Terminal potrebuje kamero.
 
-Kamera, ki jo boste uporabili, je [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). To je 2-megapikselna kamera, ki temelji na slikovnem senzorju OV2640. Komunicira prek SPI vmesnika za zajem slik in uporablja I²C za konfiguracijo senzorja.
+Kamera, ki jo boste uporabili, je [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). To je kamera z ločljivostjo 2 milijona slikovnih pik, ki temelji na slikovnem senzorju OV2640. Za zajem slik komunicira prek vmesnika SPI, za konfiguracijo senzorja pa uporablja I<sup>2</sup>C.
 
-## Povežite kamero
+## Priključitev kamere
 
-ArduCam nima Grove vtičnice, ampak se povezuje na SPI in I²C vodila prek GPIO pinov na Wio Terminalu.
+ArduCam nima priključka Grove, temveč se prek nožic GPIO na napravi Wio Terminal poveže na vodili SPI in I<sup>2</sup>C.
 
-### Naloga - povežite kamero
+### Naloga – priključite kamero
 
-Povežite kamero.
+Priključite kamero.
 
 ![Senzor ArduCam](../../../../../translated_images/sl/arducam.20e4e4cbb2682965.webp)
 
-1. Pini na spodnji strani ArduCam-a morajo biti povezani z GPIO pini na Wio Terminalu. Da boste lažje našli prave pine, pritrdite nalepko z GPIO pini, ki je priložena Wio Terminalu, okoli pinov:
+1. Nožice na spodnji strani ArduCam je treba povezati z nožicami GPIO na napravi Wio Terminal. Da boste lažje našli prave nožice, okoli nožic namestite nalepko z nožicami GPIO, ki je priložena napravi Wio Terminal:
 
-    ![Wio Terminal z nalepko GPIO pinov](../../../../../translated_images/sl/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![Naprava Wio Terminal z nameščeno nalepko z nožicami GPIO](../../../../../translated_images/sl/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Z uporabo povezovalnih žic naredite naslednje povezave:
+1. Z mostičnimi žicami vzpostavite naslednje povezave:
 
-    | Pin ArduCAM | Pin Wio Terminal | Opis                                    |
+    | Nožica ArduCAM | Nožica Wio Terminal | Opis                             |
     | ----------- | ---------------- | --------------------------------------- |
-    | CS          | 24 (SPI_CS)      | SPI Chip Select                         |
-    | MOSI        | 19 (SPI_MOSI)    | SPI izhod krmilnika, vhod periferije    |
-    | MISO        | 21 (SPI_MISO)    | SPI vhod krmilnika, izhod periferije    |
-    | SCK         | 23 (SPI_SCLK)    | SPI serijska ura                        |
-    | GND         | 6 (GND)          | Zemlja - 0V                             |
-    | VCC         | 4 (5V)           | 5V napajanje                            |
-    | SDA         | 3 (I2C1_SDA)     | I²C serijski podatki                    |
-    | SCL         | 5 (I2C1_SCL)     | I²C serijska ura                        |
+    | CS          | 24 (SPI_CS)      | Izbira čipa SPI                         |
+    | MOSI        | 19 (SPI_MOSI)    | Izhod krmilnika SPI, vhod periferne naprave |
+    | MISO        | 21 (SPI_MISO)    | Vhod krmilnika SPI, izhod periferne naprave |
+    | SCK         | 23 (SPI_SCLK)    | Serijska ura SPI                        |
+    | GND         | 6 (GND)          | Ozemljitev – 0 V                             |
+    | VCC         | 4 (5V)           | Napajanje 5 V                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C-serijski podatki              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C-serijska ura             |
 
-    ![Wio Terminal povezan z ArduCam prek povezovalnih žic](../../../../../translated_images/sl/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![Naprava Wio Terminal, povezana z ArduCam prek mostičnih žic](../../../../../translated_images/sl/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    Povezavi GND in VCC zagotavljata 5V napajanje za ArduCam. Kamera deluje na 5V, za razliko od Grove senzorjev, ki delujejo na 3V. To napajanje prihaja neposredno iz USB-C povezave, ki napaja napravo.
+    Povezavi GND in VCC zagotavljata napajanje ArduCam z napetostjo 5 V. Deluje pri 5 V, za razliko od senzorjev Grove, ki delujejo pri 3 V. Napajanje prihaja neposredno iz priključka USB-C, ki napaja napravo.
 
-    > 💁 Pri SPI povezavi oznake pinov na ArduCam in imena pinov Wio Terminala, uporabljena v kodi, še vedno uporabljajo staro poimenovanje. Navodila v tej lekciji bodo uporabljala novo poimenovanje, razen kadar so imena pinov uporabljena v kodi.
+    > 💁 Pri povezavi SPI so na oznakah nožic ArduCam in v imenih nožic Wio Terminal, uporabljenih v kodi, še vedno uporabljena stara poimenovanja. V navodilih te lekcije bodo uporabljena nova poimenovanja, razen kadar so imena nožic uporabljena v kodi.
 
-1. Zdaj lahko povežete Wio Terminal z računalnikom.
+1. Zdaj lahko napravo Wio Terminal povežete z računalnikom.
 
 ## Programirajte napravo za povezavo s kamero
 
-Wio Terminal je zdaj pripravljen za programiranje, da uporablja priključeno kamero ArduCAM.
+Zdaj lahko napravo Wio Terminal programirate za uporabo priključene kamere ArduCAM.
 
-### Naloga - programirajte napravo za povezavo s kamero
+### Naloga – programirajte napravo za povezavo s kamero
 
-1. Ustvarite povsem nov projekt za Wio Terminal z uporabo PlatformIO. Projekt poimenujte `fruit-quality-detector`. Dodajte kodo v funkcijo `setup`, da konfigurirate serijski port.
+1. S PlatformIO ustvarite povsem nov projekt za Wio Terminal. Projekt poimenujte `fruit-quality-detector`. V `setup` dodajte kodo za konfiguracijo serijskih vrat.
 
-1. Dodajte kodo za povezavo z WiFi, z vašimi WiFi poverilnicami v datoteki `config.h`. Ne pozabite dodati potrebnih knjižnic v datoteko `platformio.ini`.
+1. Dodajte kodo za povezavo z omrežjem WiFi, poverilnice za WiFi pa shranite v datoteko z imenom `config.h`. Ne pozabite dodati potrebnih knjižnic v datoteko `platformio.ini` .
 
-1. Knjižnica ArduCam ni na voljo kot Arduino knjižnica, ki bi jo lahko namestili iz datoteke `platformio.ini`. Namesto tega jo boste morali namestiti iz izvorne kode z njihove strani GitHub. To lahko storite na enega od naslednjih načinov:
+1. Knjižnica ArduCam ni na voljo kot knjižnica Arduino, ki bi jo bilo mogoče namestiti iz datoteke `platformio.ini` . Namesto tega jo je treba namestiti iz izvorne kode na njihovi strani GitHub. To lahko storite na enega od naslednjih načinov:
 
-    * Klonirajte repozitorij z [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
-    * Obiščite repozitorij na GitHubu na [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) in prenesite kodo kot zip datoteko z gumbom **Code**
+    * Klonirajte repozitorij iz [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * Odprite repozitorij na GitHubu na naslovu [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) in prenesite kodo kot datoteko ZIP z gumbom **Code** .
 
-1. Potrebujete samo mapo `ArduCAM` iz te kode. Kopirajte celotno mapo v mapo `lib` v vašem projektu.
+1. Iz te kode potrebujete samo mapo `ArduCAM` . Celotno mapo kopirajte v mapo `lib` v svojem projektu.
 
-    > ⚠️ Celotno mapo je treba kopirati, tako da je koda v `lib/ArduCam`. Ne kopirajte samo vsebine mape `ArduCam` v mapo `lib`, ampak kopirajte celotno mapo.
+    > ⚠️ Kopirati morate celotno mapo, tako da bo koda v mapi `lib/ArduCam`. Ne kopirajte samo vsebine mape `ArduCam` v mapo `lib` , temveč kopirajte celotno mapo.
 
-1. Koda knjižnice ArduCam deluje za več vrst kamer. Vrsta kamere, ki jo želite uporabiti, je konfigurirana z zastavicami prevajalnika - to ohranja knjižnico čim manjšo, saj odstrani kodo za kamere, ki jih ne uporabljate. Za konfiguracijo knjižnice za kamero OV2640 dodajte naslednje na konec datoteke `platformio.ini`:
+1. Koda knjižnice ArduCam deluje z več vrstami kamer. Vrsto kamere, ki jo želite uporabiti, določite z zastavicami prevajalnika – tako ostane prevedena knjižnica čim manjša, saj se odstrani koda za kamere, ki jih ne uporabljate. Če želite knjižnico konfigurirati za kamero OV2640, dodajte na konec datoteke `platformio.ini` :
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Wio Terminal je zdaj pripravljen za programiranje, da uporablja priključeno kam
         -DOV2640_CAM
     ```
 
-    To nastavi dve zastavici prevajalnika:
+    S tem nastavite dve zastavici prevajalnika:
 
-      * `ARDUCAM_SHIELD_V2`, da knjižnici pove, da je kamera na Arduino plošči, znani kot ščit.
-      * `OV2640_CAM`, da knjižnici pove, naj vključi samo kodo za kamero OV2640.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Dodajte glavno datoteko v mapo `src`, imenovano `camera.h`. Ta bo vsebovala kodo za komunikacijo s kamero. V to datoteko dodajte naslednjo kodo:
+1. V mapo `src` dodajte datoteko glave z imenom `camera.h`. V njej bo koda za komunikacijo s kamero. V to datoteko dodajte naslednjo kodo:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Wio Terminal je zdaj pripravljen za programiranje, da uporablja priključeno kam
     };
     ```
 
-    To je nizkonivojska koda, ki konfigurira kamero z uporabo knjižnic ArduCam in pridobi slike, ko je to potrebno, prek SPI vodila. Ta koda je zelo specifična za ArduCam, zato vam ni treba skrbeti, kako deluje.
+    To je nizkonivojska koda, ki konfigurira kamero s knjižnicami ArduCam in po potrebi pridobi slike prek vodila SPI. Koda je zelo specifična za ArduCam, zato vam za zdaj ni treba skrbeti, kako deluje.
 
-1. V `main.cpp` dodajte naslednjo kodo pod druge izjave `include`, da vključite to novo datoteko in ustvarite instanco razreda kamere:
+1. V datoteko `main.cpp`dodajte naslednjo kodo pod drugimi stavki `include` za vključitev te nove datoteke in ustvarjanje primerka razreda kamere:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Wio Terminal je zdaj pripravljen za programiranje, da uporablja priključeno kam
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    To ustvari `Camera`, ki shranjuje slike kot JPEG pri ločljivosti 640 x 480. Čeprav so podprte višje ločljivosti (do 3280x2464), klasifikator slik deluje na veliko manjših slikah (227x227), zato ni potrebe po zajemanju in pošiljanju večjih slik.
+    S tem ustvarite `Camera` za shranjevanje slik v obliki JPEG z ločljivostjo 640 × 480. Podprte so tudi višje ločljivosti, (do 3280 × 2464), vendar klasifikator slik deluje z veliko manjšimi slikami, (227 × 227,) zato ni treba zajemati in pošiljati večjih slik.
 
-1. Dodajte naslednjo kodo pod to, da definirate funkcijo za nastavitev kamere:
+1. Pod to kodo dodajte naslednjo kodo, da določite funkcijo za nastavitev kamere:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Wio Terminal je zdaj pripravljen za programiranje, da uporablja priključeno kam
     }
     ```
 
-    Funkcija `setupCamera` začne z nastavitvijo SPI pina za izbiro čipa (`PIN_SPI_SS`) kot visok, kar naredi Wio Terminal SPI krmilnik. Nato zažene I²C in SPI vodila. Na koncu inicializira razred kamere, ki konfigurira nastavitve senzorja kamere in zagotovi, da je vse pravilno povezano.
+    Ta `setupCamera` funkcija se začne s konfiguracijo nožice za izbiro čipa SPI (`PIN_SPI_SS`) na visoko raven, s čimer naprava Wio Terminal postane krmilnik SPI. Nato zažene vodili I<sup>2</sup>C in SPI. Nazadnje inicializira razred kamere, ki konfigurira nastavitve senzorja kamere in preveri, ali je vse pravilno povezano.
 
-1. To funkcijo pokličite na koncu funkcije `setup`:
+1. To funkcijo pokličite na koncu funkcije `setup` :
 
     ```cpp
     setupCamera();
     ```
 
-1. Sestavite in naložite to kodo ter preverite izhod na serijskem monitorju. Če vidite `Error setting up the camera!`, preverite ožičenje, da zagotovite, da so vse žice povezane na pravilne pine na ArduCam in GPIO pine na Wio Terminalu, ter da so vse povezovalne žice pravilno nameščene.
+1. Zgradite in naložite to kodo ter preverite izpis na serijskem monitorju. Če vidite `Error setting up the camera!` , preverite ožičenje in se prepričajte, da so vsi kabli povezani s pravimi nožicami ArduCam in ustreznimi nožicami GPIO na napravi Wio Terminal ter da so vsi mostični kabli pravilno priključeni.
 
 ## Zajem slike
 
-Wio Terminal je zdaj mogoče programirati za zajem slike, ko pritisnete gumb.
+Zdaj lahko napravo Wio Terminal programirate tako, da ob pritisku gumba zajame sliko.
 
-### Naloga - zajem slike
+### Naloga – zajem slike
 
-1. Mikrokrmilniki izvajajo vašo kodo neprekinjeno, zato ni enostavno sprožiti nekaj, kot je zajem fotografije, brez odziva na senzor. Wio Terminal ima gumbe, zato lahko kamero nastavite tako, da jo sproži eden od gumbov. Dodajte naslednjo kodo na konec funkcije `setup`, da konfigurirate gumb C (eden od treh gumbov na vrhu, najbližji stikalu za vklop).
+1. Mikrokrmilniki vašo kodo izvajajo neprekinjeno, zato brez odziva na senzor ni preprosto sprožiti nečesa, kot je fotografiranje. Naprava Wio Terminal ima gumbe, zato lahko kamero nastavite tako, da jo sproži eden od gumbov. Na konec funkcije `setup` dodajte naslednjo kodo za konfiguracijo gumba C ((enega od treh gumbov na vrhu, tistega, ki je najbližje stikalu za vklop)).
 
-    ![Gumb C na vrhu, najbližji stikalu za vklop](../../../../../translated_images/sl/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![Gumb C na vrhu, najbližje stikalu za vklop](../../../../../translated_images/sl/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    Način `INPUT_PULLUP` v bistvu obrne vhod. Na primer, običajno bi gumb pošiljal nizek signal, ko ni pritisnjen, in visok signal, ko je pritisnjen. Ko je nastavljen na `INPUT_PULLUP`, pošilja visok signal, ko ni pritisnjen, in nizek signal, ko je pritisnjen.
+    Način `INPUT_PULLUP` v bistvu obrne vhodni signal. Običajno bi gumb na primer pošiljal nizek signal, ko ni pritisnjen, in visok signal, ko je pritisnjen. Ko je nastavljen na `INPUT_PULLUP`, pošilja visok signal, ko ni pritisnjen, in nizek signal, ko je pritisnjen.
 
-1. Dodajte prazno funkcijo za odziv na pritisk gumba pred funkcijo `loop`:
+1. Pred funkcijo `loop` dodajte prazno funkcijo, ki se bo odzvala na pritisk gumba:
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Wio Terminal je zdaj mogoče programirati za zajem slike, ko pritisnete gumb.
     }
     ```
 
-1. To funkcijo pokličite v metodi `loop`, ko je gumb pritisnjen:
+1. To funkcijo pokličite v metodi `loop` ob pritisku gumba:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Wio Terminal je zdaj mogoče programirati za zajem slike, ko pritisnete gumb.
     }
     ```
 
-    Ta ključ preveri, ali je gumb pritisnjen. Če je pritisnjen, se pokliče funkcija `buttonPressed`, zanka pa se za 2 sekundi ustavi. To omogoča čas za sprostitev gumba, da se dolg pritisk ne registrira dvakrat.
+    Ta ključ preveri, ali je gumb pritisnjen. Če je, se pokliče funkcija `buttonPressed` , zanka pa počaka 2 sekundi. Tako ima uporabnik čas, da spusti gumb, zato dolg pritisk ne bo zaznan dvakrat.
 
-    > 💁 Gumb na Wio Terminalu je nastavljen na `INPUT_PULLUP`, zato pošilja visok signal, ko ni pritisnjen, in nizek signal, ko je pritisnjen.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Dodajte naslednjo kodo v funkcijo `buttonPressed`:
+1. Funkciji `buttonPressed` dodajte naslednjo kodo:
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Wio Terminal je zdaj mogoče programirati za zajem slike, ko pritisnete gumb.
     }
     ```
 
-    Ta koda začne zajem kamere z klicem `startCapture`. Strojna oprema kamere ne deluje tako, da vrne podatke, ko jih zahtevate, ampak pošljete ukaz za začetek zajema, kamera pa v ozadju zajame sliko, jo pretvori v JPEG in shrani v lokalni medpomnilnik na sami kameri. Klic `captureReady` nato preveri, ali je zajem slike končan.
+    Ta koda začne zajem slike s klicem `startCapture`. Kamera ne deluje tako, da bi ob zahtevi vrnila podatke; namesto tega ji pošljete ukaz za začetek zajema, nato pa kamera v ozadju zajame sliko, jo pretvori v JPEG in shrani v svoj lokalni medpomnilnik. Klic `captureReady` nato preveri, ali je zajem slike končan.
 
-    Ko je zajem končan, se podatki slike kopirajo iz medpomnilnika na kameri v lokalni medpomnilnik (polje bajtov) s klicem `readImageToBuffer`. Dolžina medpomnilnika se nato pošlje na serijski monitor.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Sestavite in naložite to kodo ter preverite izhod na serijskem monitorju. Vsakič, ko pritisnete gumb C, se zajame slika in velikost slike se pošlje na serijski monitor.
+1. Zgradite in naložite to kodo ter preverite izpis na serijskem monitorju. Ob vsakem pritisku gumba C bo zajeta slika, na serijskem monitorju pa boste videli velikost slike.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Wio Terminal je zdaj mogoče programirati za zajem slike, ko pritisnete gumb.
     Image read to buffer with length 11272
     ```
 
-    Različne slike bodo imele različne velikosti. Stisnjene so kot JPEG, velikost JPEG datoteke za določeno ločljivost pa je odvisna od vsebine slike.
+    Različne slike bodo imele različne velikosti. Stisnjene so v obliki JPEG, velikost datoteke JPEG pri določeni ločljivosti pa je odvisna od vsebine slike.
 
-> 💁 To kodo najdete v mapi [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal).
+> 💁 To kodo najdete v mapi [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
-😀 Uspešno ste zajeli slike z vašim Wio Terminalom.
+😀 Z napravo Wio Terminal ste uspešno zajeli slike.
 
-## Neobvezno - preverite slike kamere z uporabo SD kartice
+## Izbirno – preverite slike iz kamere s kartico SD
 
-Najlažji način za ogled slik, ki jih je zajela kamera, je, da jih zapišete na SD kartico v Wio Terminalu in jih nato ogledate na računalniku. Ta korak izvedite, če imate na voljo mikroSD kartico in režo za mikroSD kartico na računalniku ali adapter.
+Slike, ki jih je zajela kamera, najlažje pogledate tako, da jih zapišete na kartico SD v napravi Wio Terminal in si jih nato ogledate v računalniku. Ta korak izvedite, če imate odvečno kartico microSD ter režo za kartico microSD v računalniku ali ustrezen adapter.
 
-Wio Terminal podpira samo mikroSD kartice do velikosti 16 GB. Če imate večjo SD kartico, ne bo delovala.
+Naprava Wio Terminal podpira samo kartice microSD velikosti do 16 GB. Večja kartica SD ne bo delovala.
 
-### Naloga - preverite slike kamere z uporabo SD kartice
+### Naloga – preverite slike iz kamere s kartico SD
 
-1. Formatirajte mikroSD kartico kot FAT32 ali exFAT z ustreznimi aplikacijami na vašem računalniku (Disk Utility na macOS, File Explorer na Windows ali z ukaznimi orodji v Linuxu).
+1. Kartico microSD v računalniku formatirajte v FAT32 ali exFAT z ustreznim orodjem (Disk Utility v sistemu macOS, File Explorer v sistemu Windows ali orodja ukazne vrstice v sistemu Linux)
 
-1. Vstavite mikroSD kartico v režo tik pod stikalom za vklop. Prepričajte se, da je popolnoma vstavljena, dokler ne klikne in ostane na mestu. Morda boste morali uporabiti noht ali tanek pripomoček.
+1. Vstavite kartico microSD v režo tik pod stikalom za vklop. Potisnite jo do konca, da se zaskoči in ostane na mestu. Morda jo boste morali potisniti z nohtom ali tankim orodjem.
 
-1. Dodajte naslednje izjave `include` na vrh datoteke `main.cpp`:
+1. Na vrh datoteke `main.cpp` dodajte naslednje stavke za vključitev:
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Dodajte naslednjo funkcijo pred funkcijo `setup`:
+1. Pred funkcijo `setup` dodajte naslednjo funkcijo:
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminal podpira samo mikroSD kartice do velikosti 16 GB. Če imate večjo S
     }
     ```
 
-    Ta funkcija konfigurira SD kartico z uporabo SPI vodila.
+    Ta funkcija konfigurira kartico SD prek vodila SPI.
 
-1. To funkcijo pokličite iz funkcije `setup`:
+1. To pokličite iz funkcije `setup` :
 
     ```cpp
     setupSDCard();
     ```
 
-1. Dodajte naslednjo kodo nad funkcijo `buttonPressed`:
+1. Nad funkcijo `buttonPressed` dodajte naslednjo kodo:
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal podpira samo mikroSD kartice do velikosti 16 GB. Če imate večjo S
     }
     ```
 
-    To definira globalno spremenljivko za število datotek. Ta se uporablja za imena datotek slik, tako da je mogoče zajeti več slik z naraščajočimi imeni datotek - `1.jpg`, `2.jpg` in tako naprej.
+    S tem določite globalno spremenljivko za število datotek. Uporablja se pri imenih slikovnih datotek, da je mogoče zajeti več slik z zaporedno naraščajočimi imeni – `1.jpg`, `2.jpg` in tako naprej.
 
-    Nato definira funkcijo `saveToSDCard`, ki sprejme medpomnilnik podatkov bajtov in dolžino medpomnilnika. Ustvari se ime datoteke z uporabo števca datotek, števec datotek pa se poveča za naslednjo datoteko. Dvojiški podatki iz medpomnilnika se nato zapišejo v datoteko.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Pokličite funkcijo `saveToSDCard` iz funkcije `buttonPressed`. Klic naj bo **preden** se medpomnilnik izbriše:
+1. Pokličite funkcijo `saveToSDCard` iz funkcije `buttonPressed` . Klic mora biti **preden** se medpomnilnik izbriše:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal podpira samo mikroSD kartice do velikosti 16 GB. Če imate večjo S
     delete(buffer);
     ```
 
-1. Sestavite in naložite to kodo ter preverite izhod na serijskem monitorju. Vsakič, ko pritisnete gumb C, se zajame slika in shrani na SD kartico.
+1. Zgradite in naložite to kodo ter preverite izpis na serijskem monitorju. Ob vsakem pritisku gumba C bo zajeta slika in shranjena na kartico SD.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ Wio Terminal podpira samo mikroSD kartice do velikosti 16 GB. Če imate večjo S
     Image written to file 2.jpg
     ```
 
-1. Izklopite mikroSD kartico in jo odstranite tako, da jo rahlo pritisnete in sprostite, nato pa bo skočila ven. Morda boste morali uporabiti tanek pripomoček za to. Priključite mikroSD kartico v računalnik, da si ogledate slike.
+1. Izklopite napravo, izvlecite kartico microSD tako, da jo rahlo potisnete navznoter in spustite, da izskoči. Morda boste za to potrebovali tanko orodje. Vstavite kartico microSD v računalnik in si oglejte slike.
 
-    ![Slika banane, zajeta z ArduCam](../../../../../translated_images/sl/banana-arducam.be1b32d4267a8194.webp)
-💁 Morda bo potrebnih nekaj slik, da se belina kamere prilagodi. To boste opazili glede na barvo posnetih slik, prve nekaj lahko izgledajo barvno nepravilne. To lahko vedno zaobidete tako, da spremenite kodo za zajem nekaj slik, ki so prezrte v funkciji `setup`.
+    ![Slika banane, zajeta s kamero ArduCam](../../../../../translated_images/sl/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Morda bo kamera potrebovala nekaj slik, da prilagodi ravnovesje beline. To boste opazili po barvah zajetih slik; prve bodo morda imele nenavadne barve. Temu se lahko izognete tako, da spremenite kodo in zajamete nekaj slik, ki jih funkcija `setup` prezre.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

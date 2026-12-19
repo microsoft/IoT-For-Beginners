@@ -1,177 +1,177 @@
-## Napovedovanje rasti rastlin z IoT
+# Napovedovanje rasti rastlin z IoT
 
-![Pregled lekcije v obliki sketchnote](../../../../../translated_images/sl/lesson-5.42b234299279d263.webp)
+![Pregled te lekcije v obliki sketchnota](../../../../../translated_images/sl/lesson-5.42b234299279d263.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliko za večjo različico.
+> Sketchnote je ustvarila oseba [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-## Predhodni kviz
+## Kviz pred lekcijo
 
-[Predhodni kviz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
+[Kviz pred lekcijo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Uvod
 
-Rastline potrebujejo določene stvari za rast - vodo, ogljikov dioksid, hranila, svetlobo in toploto. V tej lekciji se boste naučili, kako izračunati stopnje rasti in zrelosti rastlin z merjenjem temperature zraka.
+Rastline za rast potrebujejo določene stvari – vodo, ogljikov dioksid, hranila, svetlobo in toploto. V tej lekciji se boste naučili izračunati hitrost rasti in dozorevanja rastlin z merjenjem temperature zraka.
 
 V tej lekciji bomo obravnavali:
 
-* [Digitalno kmetijstvo](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Zakaj je temperatura pomembna pri kmetovanju?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Merjenje temperature okolja](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Dnevi rastne stopnje (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Izračun GDD z uporabo podatkov senzorja temperature](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Digitalno kmetijstvo](#digital-agriculture)
+* [Zakaj je temperatura pomembna pri kmetovanju?](#why-is-temperature-important-when-farming)
+* [Merjenje temperature okolice](#measure-ambient-temperature)
+* [Rastne stopinjske dni (GDD)](#growing-degree-days)
+* [Izračun GDD na podlagi podatkov temperaturnega senzorja](#calculate-gdd-using-temperature-sensor-data)
 
 ## Digitalno kmetijstvo
 
-Digitalno kmetijstvo spreminja način kmetovanja z uporabo orodij za zbiranje, shranjevanje in analizo podatkov s kmetij. Trenutno smo v obdobju, ki ga Svetovni gospodarski forum opisuje kot 'Četrto industrijsko revolucijo', vzpon digitalnega kmetijstva pa je označen kot 'Četrta kmetijska revolucija' ali 'Kmetijstvo 4.0'.
+Digitalno kmetijstvo spreminja način kmetovanja z uporabo orodij za zbiranje, shranjevanje in analiziranje podatkov s kmetij. Trenutno smo v obdobju, ki ga Svetovni gospodarski forum opisuje kot »četrto industrijsko revolucijo«, vzpon digitalnega kmetijstva pa je poimenovan »četrta kmetijska revolucija« oziroma »Kmetijstvo 4.0«.
 
-> 🎓 Izraz Digitalno kmetijstvo vključuje tudi celotno 'vrednostno verigo kmetijstva', torej celotno pot od kmetije do mize. Vključuje sledenje kakovosti pridelkov med prevozom in predelavo hrane, sisteme skladiščenja in e-trgovine, celo aplikacije za najem traktorjev!
+> 🎓 Izraz digitalno kmetijstvo zajema tudi celotno »vrednostno verigo kmetijstva«, torej celotno pot od kmetije do mize. Vključuje spremljanje kakovosti pridelkov med prevozom in predelavo hrane, skladiščne in e-trgovinske sisteme ter celo aplikacije za najem traktorjev!
 
-Te spremembe omogočajo kmetom povečanje pridelka, manjšo uporabo gnojil in pesticidov ter učinkovitejše zalivanje. Čeprav se senzorji in druge naprave primarno uporabljajo v bogatejših državah, se njihova cena počasi znižuje, kar jih naredi dostopnejše v državah v razvoju.
+Te spremembe kmetom omogočajo povečanje pridelka, manjšo uporabo gnojil in pesticidov ter učinkovitejšo porabo vode. Čeprav se te tehnologije uporabljajo predvsem v bogatejših državah, se senzorji in druge naprave počasi cenijo, zato so dostopnejši tudi v državah v razvoju.
 
 Nekatere tehnike, ki jih omogoča digitalno kmetijstvo, so:
 
-* Merjenje temperature - merjenje temperature omogoča kmetom napovedovanje rasti in zrelosti rastlin.
-* Samodejno zalivanje - merjenje vlažnosti tal in vklop namakalnih sistemov, ko so tla preveč suha, namesto časovno določenega zalivanja. Časovno zalivanje lahko vodi do premalo zalitih pridelkov med vročim, suhim obdobjem ali prekomernega zalivanja med dežjem. Z zalivanjem le takrat, ko tla to potrebujejo, lahko kmetje optimizirajo porabo vode.
-* Nadzor škodljivcev - kmetje lahko uporabljajo kamere na avtomatiziranih robotih ali dronih za preverjanje škodljivcev, nato pa nanesejo pesticide le tam, kjer so potrebni, kar zmanjša količino uporabljenih pesticidov in zmanjšuje izpiranje pesticidov v lokalne vodne vire.
+* Merjenje temperature – merjenje temperature kmetom omogoča napovedovanje rasti in dozorevanja rastlin.
+* Samodejno zalivanje – merjenje vlažnosti tal in vklop namakalnih sistemov, ko so tla presuha, namesto zalivanja po urniku. Zalivanje po urniku lahko povzroči premalo vode za pridelke v vročem in suhem obdobju ali preveč vode med dežjem. Če kmetje zalivajo le takrat, ko tla potrebujejo vodo, lahko optimizirajo njeno porabo.
+* Zatiranje škodljivcev – kmetje lahko s kamerami na samodejnih robotih ali brezpilotnih letalnikih preverjajo prisotnost škodljivcev, nato pa pesticide uporabijo le tam, kjer so potrebni. Tako zmanjšajo količino uporabljenih pesticidov in njihovo odtekanje v lokalne vodne vire.
 
-✅ Raziskujte. Katere druge tehnike se uporabljajo za izboljšanje kmetijskih pridelkov?
+✅ Raziščite. Katere druge tehnike se uporabljajo za povečanje kmetijskih pridelkov?
 
-> 🎓 Izraz 'Precizno kmetijstvo' se uporablja za opazovanje, merjenje in odzivanje na pridelke na podlagi posameznih polj ali celo delov polja. To vključuje merjenje ravni vode, hranil in škodljivcev ter natančno odzivanje, kot je zalivanje le majhnega dela polja.
+> 🎓 Izraz »precizno kmetijstvo« označuje opazovanje, merjenje in odzivanje na stanje pridelkov na ravni posameznega polja ali celo posameznih delov polja. To vključuje merjenje količine vode, hranil in škodljivcev ter ustrezno ukrepanje, na primer zalivanje le majhnega dela polja.
 
 ## Zakaj je temperatura pomembna pri kmetovanju?
 
-Ko se učimo o rastlinah, se večina učencev nauči o nujnosti vode, svetlobe, ogljikovega dioksida in hranil. Rastline pa potrebujejo tudi toploto za rast - zato rastline cvetijo spomladi, ko se temperatura dvigne, zakaj lahko zvončki ali narcise vzklijejo zgodaj zaradi kratkega toplega obdobja in zakaj so rastlinjaki tako učinkoviti pri spodbujanju rasti rastlin.
+Pri učenju o rastlinah se večina učencev nauči, da potrebujejo vodo, svetlobo, ogljikov dioksid (CO<sub>2</sub>) in hranila. Rastline za rast potrebujejo tudi toploto – zato cvetijo spomladi, ko se temperatura dvigne, zato lahko zvončki ali narcise vzklijejo že po kratkem toplem obdobju in zato rastlinjaki ter tople grede tako dobro spodbujajo rast rastlin.
 
-> 🎓 Rastlinjaki in topli prostori opravljajo podobno nalogo, vendar z pomembno razliko. Topli prostori se umetno ogrevajo in omogočajo kmetom natančnejše nadzorovanje temperatur, rastlinjaki pa se zanašajo na sonce za toploto, običajno pa je edini nadzor okna ali druge odprtine za odvajanje toplote.
+> 🎓 Tople grede in rastlinjaki imajo podobno nalogo, vendar se pomembno razlikujejo. Tople grede se umetno ogrevajo, zato lahko kmetje natančneje uravnavajo temperaturo; rastlinjaki se za toploto zanašajo na sonce, nadzor pa običajno omogočajo le okna ali druge odprtine za odvajanje toplote.
 
-Rastline imajo osnovno ali minimalno temperaturo, optimalno temperaturo in maksimalno temperaturo, vse na podlagi dnevnih povprečnih temperatur.
+Rastline imajo osnovno oziroma najnižjo temperaturo, optimalno temperaturo in najvišjo temperaturo, vse določene na podlagi povprečnih dnevnih temperatur.
 
-* Osnovna temperatura - to je minimalna dnevna povprečna temperatura, potrebna za rast rastline.
-* Optimalna temperatura - to je najboljša dnevna povprečna temperatura za največjo rast.
-* Maksimalna temperatura - to je maksimalna temperatura, ki jo rastlina lahko prenese. Nad to temperaturo rastlina preneha rasti, da bi ohranila vodo in preživela.
+* Osnovna temperatura – najnižja povprečna dnevna temperatura, potrebna za rast rastline.
+* Optimalna temperatura – najboljša povprečna dnevna temperatura za čim večjo rast.
+* Najvišja temperatura – najvišja temperatura, ki jo rastlina lahko prenese. Nad njo rastlina ustavi rast, da bi prihranila vodo in preživela.
 
-> 💁 To so povprečne temperature, izračunane na podlagi dnevnih in nočnih temperatur. Rastline potrebujejo tudi različne temperature podnevi in ponoči, da lahko učinkoviteje fotosintetizirajo in ponoči varčujejo z energijo.
+> 💁 To so povprečne temperature, izračunane iz dnevnih in nočnih temperatur. Rastline za učinkovitejšo fotosintezo in varčevanje z energijo ponoči potrebujejo tudi različne temperature podnevi in ponoči.
 
-Vsaka vrsta rastline ima različne vrednosti za osnovno, optimalno in maksimalno temperaturo. Zato nekatere rastline uspevajo v vročih državah, druge pa v hladnejših.
+Vsaka rastlinska vrsta ima različne osnovne, optimalne in najvišje temperature. Zato nekatere rastline uspevajo v vročih državah, druge pa v hladnejših.
 
-✅ Raziskujte. Za rastline, ki jih imate na vrtu, v šoli ali lokalnem parku, preverite, ali lahko najdete osnovno temperaturo.
+✅ Raziščite. Za rastline na svojem vrtu, v šoli ali bližnjem parku poskusite poiskati njihovo osnovno temperaturo.
 
-![Graf, ki prikazuje stopnjo rasti, ki se povečuje z naraščanjem temperature, nato pa upada, ko temperatura postane previsoka](../../../../../translated_images/sl/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Graf, ki prikazuje naraščanje hitrosti rasti ob višanju temperature, nato pa njen upad, ko temperatura postane previsoka](../../../../../translated_images/sl/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Zgornji graf prikazuje primer grafa stopnje rasti glede na temperaturo. Do osnovne temperature ni rasti. Stopnja rasti se povečuje do optimalne temperature, nato pa upada po doseganju vrha. 
+Zgornji graf prikazuje primer grafa hitrosti rasti glede na temperaturo. Do osnovne temperature rast ni prisotna. Hitrost rasti se povečuje do optimalne temperature, nato pa po doseženem vrhu upada. Pri najvišji temperaturi se rast ustavi.
 
-Oblika tega grafa se razlikuje od vrste rastline do vrste rastline. Nekatere imajo ostrejše padce nad optimalno temperaturo, druge pa počasnejše povečanje od osnovne do optimalne temperature.
+Oblika tega grafa se razlikuje med rastlinskimi vrstami. Pri nekaterih je upad nad optimalno temperaturo izrazitejši, pri drugih pa je naraščanje od osnovne do optimalne temperature počasnejše.
 
-> 💁 Da bi kmet dosegel najboljšo rast, mora poznati tri temperaturne vrednosti in razumeti obliko grafov za rastline, ki jih goji.
+> 💁 Da bi kmet dosegel čim boljšo rast, mora poznati vse tri temperaturne vrednosti in razumeti obliko grafov za rastline, ki jih goji.
 
-Če ima kmet nadzor nad temperaturo, na primer v komercialnem toplogrednem prostoru, lahko optimizira pogoje za svoje rastline. Komercialni toplogredni prostor, ki goji paradižnike, na primer nastavi temperaturo na približno 25°C podnevi in 20°C ponoči, da doseže najhitrejšo rast.
+Če lahko kmet uravnava temperaturo, na primer v komercialni topli gredi, jo lahko prilagodi rastlinam. V komercialni topli gredi, kjer gojijo paradižnik, bo na primer temperatura podnevi nastavljena na približno 25 °C, ponoči pa na 20 °C, da bo rast čim hitrejša.
 
-> 🍅 Kombinacija teh temperatur z umetno svetlobo, gnojili in nadzorovanimi ravnmi ogljikovega dioksida omogoča komercialnim pridelovalcem gojenje in žetev skozi vse leto.
+> 🍅 Če te temperature združimo z umetno osvetlitvijo, gnojili in nadzorovanimi ravnmi CO<sub>2</sub> lahko komercialni pridelovalci rastline gojijo in pobirajo pridelke vse leto.
 
-## Merjenje temperature okolja
+## Merjenje temperature okolice
 
-Senzorji temperature se lahko uporabljajo z IoT napravami za merjenje temperature okolja.
+Temperaturne senzorje lahko uporabljamo z napravami IoT za merjenje temperature okolice.
 
-### Naloga - merjenje temperature
+### Naloga – merjenje temperature
 
-Sledite ustreznemu vodniku za spremljanje temperatur z uporabo vaše IoT naprave:
+Upoštevajte ustrezna navodila za spremljanje temperature z napravo IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-temp.md)
-* [Enokartični računalnik - Raspberry Pi](pi-temp.md)
-* [Enokartični računalnik - Virtualna naprava](virtual-device-temp.md)
+* [Arduino – Wio Terminal](wio-terminal-temp.md)
+* [Enoploščni računalnik – Raspberry Pi](pi-temp.md)
+* [Enoploščni računalnik – navidezna naprava](virtual-device-temp.md)
 
-## Dnevi rastne stopnje
+## Rastne stopinjske dni
 
-Dnevi rastne stopnje (znani tudi kot enote rastne stopnje) so način merjenja rasti rastlin na podlagi temperature. Če ima rastlina dovolj vode, hranil in ogljikovega dioksida, temperatura določa stopnjo rasti.
+Rastni stopinjski dnevi (znani tudi kot rastne temperaturne enote) so način merjenja rasti rastlin na podlagi temperature. Če predpostavimo, da ima rastlina dovolj vode, hranil in CO<sub>2</sub>, temperatura določa hitrost rasti.
 
-Dnevi rastne stopnje ali GDD se izračunajo na dan kot povprečna temperatura v stopinjah Celzija za dan nad osnovno temperaturo rastline. Vsaka rastlina potrebuje določeno število GDD za rast, cvetenje ali proizvodnjo in zrelost pridelka. Več GDD na dan, hitreje bo rastlina rasla.
+Rastne stopinjske dni oziroma GDD izračunamo za vsak dan kot povprečno temperaturo v Celziju, ki je višja od osnovne temperature rastline. Vsaka rastlina potrebuje določeno število GDD, da zraste, zacveti ali obrodi ter dozori. Več GDD na dan pomeni hitrejšo rast rastline.
 
-> 🇺🇸 Za Američane se dnevi rastne stopnje lahko izračunajo tudi v stopinjah Fahrenheita. 5 GDD (v Celziju) je enakovredno 9 GDD (v Fahrenheitu).
+> 🇺🇸 V ZDA lahko rastne stopinjske dni izračunamo tudi v Fahrenheitih. 5 GDD<sup>C</sup> (rastnih stopinjskih dni v Celziju) ustreza 9 GDD<sup>F</sup> (rastnim stopinjskim dnevom v Fahrenheitih).
 
-Celotna formula za GDD je nekoliko zapletena, vendar obstaja poenostavljena enačba, ki se pogosto uporablja kot dobra približek:
+Celotna formula za GDD je nekoliko zapletena, vendar se pogosto uporablja poenostavljena enačba, ki je dober približek:
 
-![GDD = T max + T min deljeno z 2, vse minus T base](../../../../../translated_images/sl/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = T max + T min deljeno z 2, nato pa odštejemo T base](../../../../../translated_images/sl/gdd-calculation.79b3660f9c5757aa.webp)
 
-* **GDD** - to je število dni rastne stopnje
-* **T max** - to je dnevna maksimalna temperatura v stopinjah Celzija
-* **T min** - to je dnevna minimalna temperatura v stopinjah Celzija
-* **T base** - to je osnovna temperatura rastline v stopinjah Celzija
+* **GDD** – to je število rastnih stopinjskih dni
+* **T<sub>max</sub>** – to je najvišja dnevna temperatura v stopinjah Celzija
+* **T<sub>min</sub>** – to je najnižja dnevna temperatura v stopinjah Celzija
+* **T<sub>base</sub>** – to je osnovna temperatura rastline v stopinjah Celzija
 
-> 💁 Obstajajo različice, ki obravnavajo T max nad 30°C ali T min pod T base, vendar jih bomo za zdaj ignorirali.
+> 💁 Obstajajo različice, ki upoštevajo T<sub>max</sub> nad 30 °C ali T<sub>min</sub> pod T<sub>base</sub>, vendar jih za zdaj ne bomo upoštevali.
 
-### Primer - Koruza 🌽
+### Primer – koruza/Koruza 🌽
 
-Odvisno od sorte koruza (ali koruza) potrebuje med 800 in 2.700 GDD za zrelost, z osnovno temperaturo 10°C.
+Odvisno od sorte koruza (oziroma maize) za dozorevanje potrebuje od 800 do 2700 GDD, njena osnovna temperatura pa je 10 °C.
 
-Prvi dan nad osnovno temperaturo so bile izmerjene naslednje temperature:
+Prvi dan, ko je bila temperatura višja od osnovne temperature, so bile izmerjene naslednje temperature:
 
-| Meritev     | Temp °C |
+| Meritev | Temp. °C |
 | :---------- | :-----: |
-| Maksimalna  | 16      |
-| Minimalna   | 12      |
+| Najvišja     | 16      |
+| Najnižja     | 12      |
 
-Če te številke vstavimo v naš izračun:
+Te vrednosti vstavimo v izračun:
 
-* T max = 16
-* T min = 12
-* T base = 10
+* T<sub>max</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>base</sub> = 10
 
-To daje izračun:
+Tako dobimo izračun:
 
-![GDD = 16 + 12 deljeno z 2, vse minus 10, kar daje rezultat 4](../../../../../translated_images/sl/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = 16 + 12 deljeno z 2, nato odštejemo 10; rezultat je 4](../../../../../translated_images/sl/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-Koruza je prejela 4 GDD tisti dan. Če predpostavimo sorto koruze, ki potrebuje 800 GDD za zrelost, bo potrebovala še 796 GDD, da doseže zrelost.
+Koruza je ta dan prejela 4 GDD. Če predpostavimo sorto koruze, ki potrebuje 800 GDD za dozorevanje, bo za dozorelost potrebovala še 796 GDD.
 
-✅ Raziskujte. Za rastline, ki jih imate na vrtu, v šoli ali lokalnem parku, preverite, ali lahko najdete število GDD, potrebnih za dosego zrelosti ali proizvodnjo pridelka.
+✅ Raziščite. Za rastline na svojem vrtu, v šoli ali bližnjem parku poskusite poiskati število GDD, potrebnih za dozorevanje ali pridelek.
 
-## Izračun GDD z uporabo podatkov senzorja temperature
+## Izračun GDD na podlagi podatkov temperaturnega senzorja
 
-Rastline ne rastejo na fiksne datume - na primer, ne morete posaditi semena in vedeti, da bo rastlina obrodila sadove točno 100 dni kasneje. Namesto tega lahko kmet približno oceni, koliko časa rastlina potrebuje za rast, nato pa dnevno preverja, kdaj so pridelki pripravljeni.
+Rastline ne rastejo po vnaprej določenih datumih – na primer, semena ne morete posaditi in vedeti, da bo rastlina obrodila natanko čez 100 dni. Kmet lahko le približno oceni, koliko časa rastlina potrebuje za rast, nato pa vsak dan preverja, kdaj so pridelki pripravljeni.
 
-To ima velik vpliv na delo na velikih kmetijah in tveganje, da kmet zamudi pridelke, ki so nepričakovano zgodaj pripravljeni. Z merjenjem temperatur lahko kmet izračuna GDD, ki jih je rastlina prejela, kar mu omogoča preverjanje le blizu pričakovane zrelosti.
+Na veliki kmetiji to močno vpliva na količino potrebnega dela, poleg tega pa obstaja nevarnost, da kmet spregleda pridelke, ki dozorijo nepričakovano zgodaj. Z merjenjem temperatur lahko kmet izračuna GDD, ki jih je rastlina prejela, in preverja pridelke šele, ko se približajo pričakovani zrelosti.
 
-Z zbiranjem podatkov o temperaturi z uporabo IoT naprave lahko kmet samodejno prejme obvestilo, ko so rastline blizu zrelosti. Tipična arhitektura za to je, da IoT naprave merijo temperaturo, nato pa te podatke o telemetriji objavijo prek interneta z uporabo nečesa, kot je MQTT. Strežniška koda nato posluša te podatke in jih shrani nekam, na primer v bazo podatkov. To pomeni, da se podatki lahko analizirajo kasneje, na primer nočno opravilo za izračun GDD za dan, seštevanje GDD za vsak pridelek doslej in opozarjanje, če je rastlina blizu zrelosti.
+Z zbiranjem temperaturnih podatkov z napravo IoT je mogoče kmeta samodejno obvestiti, ko se rastline približajo zrelosti. Običajna arhitektura za to vključuje naprave IoT, ki merijo temperaturo in nato te telemetrične podatke objavijo prek interneta, na primer z uporabo MQTT. Strežniška koda nato posluša te podatke in jih shrani nekam, na primer v zbirko podatkov. Podatke je tako mogoče pozneje analizirati, denimo z nočnim opravilom za izračun GDD za ta dan, seštevanje GDD za vsak pridelek do zdaj in opozarjanje, ko se rastlina približa zrelosti.
 
-![Podatki o telemetriji se pošljejo na strežnik in nato shranijo v bazo podatkov](../../../../../translated_images/sl/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![Telemetrični podatki se pošljejo strežniku in nato shranijo v zbirko podatkov](../../../../../translated_images/sl/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-Strežniška koda lahko podatke tudi dopolni z dodatnimi informacijami. Na primer, IoT naprava lahko objavi identifikator, ki označuje, katera naprava je, strežniška koda pa lahko to uporabi za iskanje lokacije naprave in katere pridelke spremlja. Prav tako lahko doda osnovne podatke, kot je trenutni čas, saj nekatere IoT naprave nimajo potrebne strojne opreme za natančno spremljanje časa ali zahtevajo dodatno kodo za branje trenutnega časa prek interneta.
+Strežniška koda lahko podatke tudi dopolni z dodatnimi informacijami. Naprava IoT lahko na primer objavi identifikator, ki označuje, za katero napravo gre, strežniška koda pa ga lahko uporabi za iskanje lokacije naprave in podatka o tem, katere pridelke spremlja. Doda lahko tudi osnovne podatke, kot je trenutni čas, saj nekatere naprave IoT nimajo potrebne strojne opreme za natančno beleženje časa ali pa za odčitavanje trenutnega časa prek interneta potrebujejo dodatno kodo.
 
-✅ Zakaj mislite, da imajo različna polja lahko različne temperature?
+✅ Zakaj menite, da se lahko temperature na različnih poljih razlikujejo?
 
-### Naloga - objavljanje informacij o temperaturi
+### Naloga – objavljanje temperaturnih podatkov
 
-Sledite ustreznemu vodniku za objavljanje podatkov o temperaturi prek MQTT z uporabo vaše IoT naprave, da jih lahko kasneje analizirate:
+Upoštevajte ustrezna navodila za objavljanje temperaturnih podatkov prek MQTT z napravo IoT, da jih bo mogoče pozneje analizirati:
 
-* [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
-* [Enokartični računalnik - Raspberry Pi/Virtualna IoT naprava](single-board-computer-temp-publish.md)
+* [Arduino – Wio Terminal](wio-terminal-temp-publish.md)
+* [Enoploščni računalnik – Raspberry Pi/Navidezna naprava IoT](single-board-computer-temp-publish.md)
 
-### Naloga - zajemanje in shranjevanje informacij o temperaturi
+### Naloga – zajemanje in shranjevanje temperaturnih podatkov
 
-Ko IoT naprava objavlja telemetrijo, lahko napišete strežniško kodo za naročanje na te podatke in njihovo shranjevanje. Namesto shranjevanja v bazo podatkov bo strežniška koda podatke shranila v datoteko CSV (Comma Separated Values). Datoteke CSV shranjujejo podatke kot vrstice vrednosti v obliki besedila, pri čemer so posamezne vrednosti ločene z vejico, vsak zapis pa na novi vrstici. So priročen, človeško berljiv in dobro podprt način za shranjevanje podatkov kot datoteko.
+Ko naprava IoT objavlja telemetrijo, lahko napišemo strežniško kodo, ki se naroči na te podatke in jih shrani. Namesto da bi jih shranila v zbirko podatkov, jih bo strežniška koda shranila v datoteko z vrednostmi, ločenimi z vejicami (CSV) Datoteke CSV shranjujejo podatke kot vrstice besedilnih vrednosti, pri čemer je vsaka vrednost ločena z vejico, vsak zapis pa je v novi vrstici. So priročen, človeku berljiv in dobro podprt način shranjevanja podatkov v datoteko.
 
-Datoteka CSV bo imela dva stolpca - *datum* in *temperatura*. Stolpec *datum* bo nastavljen na trenutni datum in čas, ko je strežnik prejel sporočilo, *temperatura* pa bo iz telemetrijskega sporočila.
+Datoteka CSV bo imela dva stolpca – *datum* in *temperatura*. Stolpec *datum* bo vseboval trenutni datum in čas, ko je strežnik prejel sporočilo; vrednost v stolpcu *temperatura* pa bo pridobljena iz telemetričnega sporočila.
 
-1. Ponovite korake iz lekcije 4 za ustvarjanje strežniške kode za naročanje na telemetrijo. Ni vam treba dodajati kode za objavljanje ukazov.
+1. Ponovite korake iz lekcije 4 in ustvarite strežniško kodo za naročanje na telemetrijo. Ni vam treba dodati kode za objavljanje ukazov.
 
-    Koraki za to so:
+    Koraki so naslednji:
 
-    * Konfigurirajte in aktivirajte Python Virtual Environment
+    * Nastavite in aktivirajte navidezno okolje Python
 
-    * Namestite paho-mqtt pip paket
+    * Namestite paket pip paho-mqtt
 
-    * Napišite kodo za poslušanje MQTT sporočil, objavljenih na telemetrijski temi
+    * Napišite kodo za poslušanje sporočil MQTT, objavljenih v temi telemetrije
 
-      > ⚠️ Če potrebujete, se lahko sklicujete na [navodila v lekciji 4 za ustvarjanje Python aplikacije za prejemanje telemetrije](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ Po potrebi si lahko ogledate [navodila iz lekcije 4 za ustvarjanje aplikacije Python, ki prejema telemetrijo](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
-    Poimenujte mapo za ta projekt `temperature-sensor-server`.
+    Mapo za ta projekt poimenujte `temperature-sensor-server`.
 
-1. Poskrbite, da bo `client_name` odražal ta projekt:
+1. Poskrbite, da `client_name` odraža ta projekt:
 
     ```cpp
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Dodajte naslednje uvoze na vrh datoteke, pod obstoječe uvoze:
+1. Na vrh datoteke, pod obstoječe uvoze, dodajte naslednje uvoze:
 
     ```python
     from os import path
@@ -179,9 +179,9 @@ Datoteka CSV bo imela dva stolpca - *datum* in *temperatura*. Stolpec *datum* bo
     from datetime import datetime
     ```
 
-    To uvozi knjižnico za branje datotek, knjižnico za interakcijo z datotekami CSV in knjižnico za pomoč pri datumih in časih.
+    S tem uvozimo knjižnico za branje datotek, knjižnico za delo z datotekami CSV ter knjižnico za delo z datumi in časi.
 
-1. Dodajte naslednjo kodo pred funkcijo `handle_telemetry`:
+1. Pred funkcijo `handle_telemetry` dodajte naslednjo kodo:
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -193,20 +193,21 @@ Datoteka CSV bo imela dva stolpca - *datum* in *temperatura*. Stolpec *datum* bo
             writer.writeheader()
     ```
 
-    Ta koda deklarira nekaj konstant za ime datoteke, v katero bo pisala, in ime stolpčnih naslovov za datoteko CSV. Prva vrstica datoteke CSV tradicionalno vsebuje stolpčne naslove, ločene z vejicami.
+    Ta koda deklarira nekaj konstant za ime datoteke, v katero bomo zapisovali, in imena glav stolpcev v datoteki CSV. Prva vrstica datoteke CSV tradicionalno vsebuje imena stolpcev, ločena z vejicami.
 
-    Koda nato preveri, ali datoteka CSV že obstaja. Če ne obstaja, jo ustvari s stolpčnimi naslovi v prvi vrstici.
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Dodajte naslednjo kodo na konec funkcije `handle_telemetry`:
+1. Dodajte naslednjo kodo na konec `handle_telemetry` funkcije:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
         temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
-Ta koda odpre datoteko CSV in na koncu doda novo vrstico. Vrstica vsebuje trenutni datum in čas, formatiran v človeku berljiv format, ter temperaturo, prejeto od IoT naprave. Podatki so shranjeni v [formatu ISO 8601](https://wikipedia.org/wiki/ISO_8601) z časovnim pasom, vendar brez mikrosekund.
 
-1. Zaženite to kodo na enak način kot prej, pri čemer se prepričajte, da vaša IoT naprava pošilja podatke. Datoteka CSV z imenom `temperature.csv` bo ustvarjena v isti mapi. Če jo odprete, boste videli datume/čase in meritve temperature:
+    Ta koda odpre datoteko CSV in na konec doda novo vrstico. Vrstica vsebuje trenutni datum in čas, oblikovan v človeku berljivo obliko, nato pa temperaturo, prejeto iz naprave IoT. Podatki so shranjeni v [obliki ISO 8601](https://wikipedia.org/wiki/ISO_8601) s časovnim pasom, vendar brez mikrosekund.
+
+1. To kodo zaženite enako kot prej in poskrbite, da vaša naprava IoT pošilja podatke. V isti mapi bo ustvarjena datoteka CSV z imenom `temperature.csv` V isti mapi bo ustvarjena datoteka CSV z imenom/datume, čase in meritve temperature:
 
     ```output
     date,temperature
@@ -215,61 +216,62 @@ Ta koda odpre datoteko CSV in na koncu doda novo vrstico. Vrstica vsebuje trenut
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Zaženite to kodo za nekaj časa, da zajamete podatke. Idealno bi bilo, da jo zaženete cel dan, da zberete dovolj podatkov za izračun GDD.
+1. To kodo nekaj časa izvajajte, da zberete podatke. Najbolje bi bilo, da jo izvajate cel dan in zberete dovolj podatkov za izračune GDD.
 
+    > 💁 Če uporabljate navidezno napravo IoT, izberite potrditveno polje »random« in nastavite razpon, da ne boste vsakič prejeli enake temperature, ko se vrne vrednost temperature.
+    ![Izberite potrditveno polje »random« in nastavite razpon](../../../../../translated_images/sl/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Če želite to izvajati cel dan, poskrbite, da računalnik, na katerem se izvaja strežniška koda, ne bo prešel v stanje pripravljenosti. To lahko dosežete tako, da spremenite nastavitve napajanja ali zaženete nekaj takega, kot je [ta skript Python, ki preprečuje prehod sistema v stanje pripravljenosti](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Če uporabljate virtualno IoT napravo, izberite naključni potrditveni okvir in nastavite razpon, da se izognete vedno enaki temperaturi, ko se vrne vrednost temperature.
-    ![Izberite naključni potrditveni okvir in nastavite razpon](../../../../../translated_images/sl/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> 💁 To kodo najdete v mapi [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
 
-    > 💁 Če želite to izvajati cel dan, morate poskrbeti, da računalnik, na katerem se izvaja vaša strežniška koda, ne bo prešel v stanje spanja, bodisi s spremembo nastavitev porabe energije ali z uporabo nečesa, kot je [ta Python skripta za ohranjanje sistema aktivnega](https://github.com/jaqsparow/keep-system-active).
-    
-> 💁 To kodo lahko najdete v mapi [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server).
+### Naloga – izračun GDD z uporabo shranjenih podatkov
 
-### Naloga - izračunajte GDD z uporabo shranjenih podatkov
+Ko strežnik zbere podatke o temperaturi, lahko izračunate GDD za rastlino.
 
-Ko strežnik zajame podatke o temperaturi, lahko izračunate GDD za rastlino.
+Ročno to storite tako:
 
-Koraki za ročni izračun so:
+1. Poiščite osnovno temperaturo za rastlino. Osnovna temperatura za jagode je na primer 10 °C.
 
-1. Poiščite osnovno temperaturo za rastlino. Na primer, za jagode je osnovna temperatura 10°C.
+1. Iz `temperature.csv`, poiščite najvišjo in najnižjo temperaturo za ta dan
 
-1. Iz datoteke `temperature.csv` poiščite najvišjo in najnižjo temperaturo za dan.
+1. Z uporabo prej predstavljene enačbe izračunajte GDD
 
-1. Uporabite prej podan izračun GDD za izračun GDD.
+Če je na primer najvišja temperatura tistega dne 25 °C, najnižja pa 12 °C:
 
-Na primer, če je najvišja temperatura dneva 25°C, najnižja pa 12°C:
-
-![GDD = 25 + 12 deljeno z 2, nato odštejte 10 od rezultata, kar daje 8.5](../../../../../translated_images/sl/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = (25 + 12) / 2, nato od rezultata odštejemo 10, kar da 8,5](../../../../../translated_images/sl/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Torej so jagode prejele **8.5** GDD. Jagode potrebujejo približno 250 GDD, da obrodijo sadove, tako da bo še nekaj časa trajalo.
+Jagode so torej prejele **8.5** GDD. Jagode za obroditev plodov potrebujejo približno 250 GDD, zato bo do tega minilo še nekaj časa.
 
 ---
 
 ## 🚀 Izziv
 
-Rastline potrebujejo več kot le toploto za rast. Kaj še potrebujejo?
+Rastline za rast potrebujejo več kot le toploto. Kaj še potrebujejo?
 
-Za te potrebe poiščite, ali obstajajo senzorji, ki jih lahko merijo. Kaj pa aktuatorji za nadzor teh ravni? Kako bi sestavili eno ali več IoT naprav za optimizacijo rasti rastlin?
+Ugotovite, ali obstajajo senzorji, ki lahko merijo te dejavnike. Kaj pa aktuatorji za uravnavanje teh vrednosti? Kako bi sestavili eno ali več naprav IoT za optimizacijo rasti rastlin?
 
-## Kviz po predavanju
+## Preizkus znanja po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
+[Preizkus znanja po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-* Preberite več o digitalnem kmetijstvu na [strani Wikipedia o digitalnem kmetijstvu](https://wikipedia.org/wiki/Digital_agriculture). Prav tako preberite več o preciznem kmetijstvu na [strani Wikipedia o preciznem kmetijstvu](https://wikipedia.org/wiki/Precision_agriculture).
-* Celoten izračun rastnih stopinj je bolj zapleten kot poenostavljen, ki je podan tukaj. Preberite več o bolj zapleteni enačbi in kako ravnati s temperaturami pod osnovno vrednostjo na [strani Wikipedia o rastnih stopinjah](https://wikipedia.org/wiki/Growing_degree-day).
-* Hrana bi lahko postala redka v prihodnosti, če bomo še naprej uporabljali iste metode kmetovanja. Naučite se več o visokotehnoloških kmetijskih tehnikah v tem [videu o visokotehnoloških kmetijah prihodnosti na YouTubu](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Več o digitalnem kmetijstvu preberite na strani [Wikipedija o digitalnem kmetijstvu](https://wikipedia.org/wiki/Digital_agriculture). Več o preciznem kmetijstvu preberite tudi na strani [Wikipedija o preciznem kmetijstvu](https://wikipedia.org/wiki/Precision_agriculture).
+* Celoten izračun vsote efektivnih temperatur je bolj zapleten od tukaj predstavljenega poenostavljenega izračuna. Več o zahtevnejši enačbi in obravnavi temperatur pod osnovno vrednostjo preberite na strani [Wikipedija o vsoti efektivnih temperatur](https://wikipedia.org/wiki/Growing_degree-day).
+* V prihodnosti bo morda primanjkovalo hrane, čeprav še vedno uporabljamo enake načine kmetovanja. Več o visokotehnoloških načinih kmetovanja preberite v tem [videoposnetku »Hi-Tech Farms of Future« na YouTubu](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Naloga
 
-[Vizualizirajte podatke GDD z uporabo Jupyter Notebooka](assignment.md)
+[Vizualizacija podatkov GDD z uporabo Jupyter Notebooka](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

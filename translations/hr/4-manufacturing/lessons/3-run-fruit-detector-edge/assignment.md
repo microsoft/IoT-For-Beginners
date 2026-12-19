@@ -1,18 +1,20 @@
-# Pokretanje drugih servisa na rubu mreže
+# Pokretanje drugih usluga na rubnom uređaju
 
 ## Upute
 
-Na rubu mreže ne mogu se pokretati samo klasifikatori slika, već bilo što što se može zapakirati u kontejner može se implementirati na IoT Edge uređaj. Bezserverski kod koji se izvršava kao Azure Functions, poput okidača koje ste kreirali u prethodnim lekcijama, može se pokretati u kontejnerima, a samim time i na IoT Edge uređaju.
+Na rubnom uređaju ne mogu se pokretati samo klasifikatori slika; na uređaj IoT Edge može se implementirati sve što se može zapakirati u spremnik. Kod bez poslužitelja koji se izvodi kao Azure Functions, primjerice okidači koje ste izradili u prethodnim lekcijama, može se izvoditi u spremnicima, a time i na uređaju IoT Edge.
 
-Odaberite jednu od prethodnih lekcija i pokušajte pokrenuti Azure Functions aplikaciju u IoT Edge kontejneru. Vodič koji pokazuje kako to učiniti koristeći drugačiji projekt Functions aplikacije možete pronaći u [Tutorial: Deploy Azure Functions as IoT Edge modules on Microsoft docs](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
+Odaberite jednu od prethodnih lekcija i pokušajte pokrenuti aplikaciju Azure Functions u spremniku IoT Edge. Vodič koji pokazuje kako to učiniti s drugim projektom aplikacije Functions možete pronaći u [Vodič: implementacija Azure Functions kao modula IoT Edge na web-mjestu Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/tutorial-deploy-function?WT.mc_id=academic-17441-jabenn&view=iotedge-2020-11).
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | --------- | --------------- | -------------------- |
-| Implementacija Azure Functions aplikacije na IoT Edge | Uspješno implementirana Azure Functions aplikacija na IoT Edge i korištena s IoT uređajem za pokretanje okidača iz IoT podataka | Uspješno implementirana Functions aplikacija na IoT Edge, ali okidač nije uspio pokrenuti | Nije uspjelo implementirati Functions aplikaciju na IoT Edge |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno je poboljšanje |
+| -------- | --------- | -------- | ----------------- |
+| Implementacija aplikacije Azure Functions na IoT Edge | Uspješno je implementirana aplikacija Azure Functions na IoT Edge i upotrijebljen je IoT uređaj za pokretanje okidača na temelju IoT podataka | Uspješno je implementirana aplikacija Functions na IoT Edge, ali okidač se nije uspio aktivirati | Nije uspjela implementacija aplikacije Functions na IoT Edge |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

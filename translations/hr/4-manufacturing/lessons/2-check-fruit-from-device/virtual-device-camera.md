@@ -1,74 +1,74 @@
-# Snimanje slike - Virtualni IoT hardver
+# Snimanje slike – virtualni IoT hardver
 
-U ovom dijelu lekcije, dodati ćete senzor kamere svom virtualnom IoT uređaju i čitati slike s njega.
+U ovom dijelu lekcije dodat ćete senzor kamere svom virtualnom IoT uređaju i čitati slike s njega.
 
 ## Hardver
 
-Virtualni IoT uređaj koristit će simuliranu kameru koja šalje slike iz datoteka ili s vaše web kamere.
+Virtualni IoT uređaj upotrebljavat će simuliranu kameru koja šalje slike iz datoteka ili s vaše web-kamere.
 
 ### Dodavanje kamere u CounterFit
 
-Kako biste koristili virtualnu kameru, trebate je dodati u aplikaciju CounterFit.
+Da biste upotrebljavali virtualnu kameru, trebate je dodati u aplikaciju CounterFit
 
-#### Zadatak - dodavanje kamere u CounterFit
+#### Zadatak – dodavanje kamere u CounterFit
 
 Dodajte kameru u aplikaciju CounterFit.
 
-1. Kreirajte novu Python aplikaciju na svom računalu u mapi nazvanoj `fruit-quality-detector` s jednim datotekama nazvanim `app.py` i Python virtualnim okruženjem, te dodajte CounterFit pip pakete.
+1. Stvorite novu Python aplikaciju na računalu u mapi naziva `fruit-quality-detector` s jednom datotekom naziva `app.py` i virtualnim okruženjem za Python te dodajte pakete pip za CounterFit.
 
-    > ⚠️ Možete se referirati na [upute za kreiranje i postavljanje CounterFit Python projekta u lekciji 1 ako je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Ako je potrebno, možete pogledati [upute za stvaranje i postavljanje Python projekta CounterFit u lekciji 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Instalirajte dodatni Pip paket za instalaciju CounterFit shima koji može komunicirati sa senzorima kamere simulirajući dio [Picamera Pip paketa](https://pypi.org/project/picamera/). Pobrinite se da ovo instalirate iz terminala s aktiviranim virtualnim okruženjem.
+1. Instalirajte dodatni paket Pip da biste instalirali shim za CounterFit koji može komunicirati sa senzorima kamere simulirajući neke funkcije [Pip paketa Picamera](https://pypi.org/project/picamera/). Obavezno ga instalirajte u terminalu s aktiviranim virtualnim okruženjem.
 
     ```sh
     pip install counterfit-shims-picamera
     ```
 
-1. Pobrinite se da je CounterFit web aplikacija pokrenuta.
+1. Provjerite je li web-aplikacija CounterFit pokrenuta
 
-1. Kreirajte kameru:
+1. Stvorite kameru:
 
-    1. U okviru *Create sensor* u panelu *Sensors*, otvorite padajući izbornik *Sensor type* i odaberite *Camera*.
+    1. U okviru *Stvori senzor* na ploči *Senzori* otvorite padajući izbornik *Vrsta senzora* i odaberite *Kamera*.
 
-    1. Postavite *Name* na `Picamera`.
+    1. Postavite *Naziv* na `Picamera`
 
-    1. Odaberite gumb **Add** za kreiranje kamere.
+    1. Odaberite **Dodaj** da biste stvorili kameru
 
     ![Postavke kamere](../../../../../translated_images/hr/counterfit-create-camera.a5de97f59c0bd3cb.webp)
 
-    Kamera će biti kreirana i pojavit će se na popisu senzora.
+    Kamera će se stvoriti i pojaviti na popisu senzora.
 
-    ![Kreirana kamera](../../../../../translated_images/hr/counterfit-camera.001ec52194c8ee5d.webp)
+    ![Stvorena kamera](../../../../../translated_images/hr/counterfit-camera.001ec52194c8ee5d.webp)
 
-## Programiranje kamere
+## Programirajte kameru
 
-Virtualni IoT uređaj sada se može programirati za korištenje virtualne kamere.
+Virtualni IoT uređaj sada se može programirati za upotrebu virtualne kamere.
 
-### Zadatak - programiranje kamere
+### Zadatak – programiranje kamere
 
 Programirajte uređaj.
 
-1. Pobrinite se da je aplikacija `fruit-quality-detector` otvorena u VS Code.
+1. Provjerite je li aplikacija `fruit-quality-detector` otvorena u VS Codeu
 
-1. Otvorite datoteku `app.py`.
+1. Otvorite datoteku `app.py` datoteku
 
-1. Dodajte sljedeći kod na vrh datoteke `app.py` kako biste povezali aplikaciju s CounterFit:
+1. Dodajte sljedeći kod na vrh datoteke `app.py` da biste povezali aplikaciju s CounterFitom:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodajte sljedeći kod u datoteku `app.py`:
+1. Dodajte sljedeći kod u datoteku `app.py` :
 
     ```python
     import io
     from counterfit_shims_picamera import PiCamera
     ```
 
-    Ovaj kod uvozi potrebne biblioteke, uključujući klasu `PiCamera` iz biblioteke counterfit_shims_picamera.
+    Ovaj kod uvozi neke potrebne biblioteke, uključujući klasu `PiCamera` iz biblioteke counterfit_shims_picamera .
 
-1. Dodajte sljedeći kod ispod ovog za inicijalizaciju kamere:
+1. Dodajte sljedeći kod ispod ovoga da biste inicijalizirali kameru:
 
     ```python
     camera = PiCamera()
@@ -76,11 +76,11 @@ Programirajte uređaj.
     camera.rotation = 0
     ```
 
-    Ovaj kod kreira objekt PiCamera, postavlja rezoluciju na 640x480. Iako su podržane veće rezolucije, klasifikator slika radi na mnogo manjim slikama (227x227), pa nema potrebe za snimanjem i slanjem većih slika.
+    Ovaj kod stvara objekt PiCamera i postavlja razlučivost na 640x480. Iako su podržane i veće razlučivosti, klasifikator slika radi s mnogo manjim slikama (227x227) pa nema potrebe snimati i slati veće slike.
 
-    Linija `camera.rotation = 0` postavlja rotaciju slike u stupnjevima. Ako trebate rotirati sliku s web kamere ili datoteke, postavite ovo prema potrebi. Na primjer, ako želite promijeniti sliku banane na web kameri u pejzažnom načinu u portretni način, postavite `camera.rotation = 90`.
+    The `camera.rotation = 0` line sets the rotation of the image in degrees. If you need to rotate the image from the webcam or the file, set this as appropriate. For example, if you want to change the image of a banana on a webcam in landscape mode to be portrait, set `camera.rotation = 90`.
 
-1. Dodajte sljedeći kod ispod ovog za snimanje slike kao binarnih podataka:
+1. Dodajte sljedeći kod ispod ovoga da biste snimili sliku kao binarne podatke:
 
     ```python
     image = io.BytesIO()
@@ -88,30 +88,32 @@ Programirajte uređaj.
     image.seek(0)
     ```
 
-    Ovaj kod kreira objekt `BytesIO` za pohranu binarnih podataka. Slika se čita s kamere kao JPEG datoteka i pohranjuje u ovaj objekt. Ovaj objekt ima pokazatelj pozicije kako bi znao gdje se nalazi u podacima, tako da se može dodati više podataka na kraj ako je potrebno, pa linija `image.seek(0)` pomiče ovu poziciju natrag na početak kako bi se svi podaci mogli kasnije pročitati.
+    Ovaj kod stvara objekt `BytesIO` za pohranu binarnih podataka. Slika se čita s kamere kao JPEG datoteka i pohranjuje u taj objekt. Taj objekt ima pokazivač položaja koji pokazuje gdje se nalazi u podacima, tako da se po potrebi može dodati još podataka na kraj, pa redak `image.seek(0)` vraća taj položaj na početak kako bi se svi podaci kasnije mogli pročitati.
 
-1. Ispod ovog, dodajte sljedeće za spremanje slike u datoteku:
+1. Ispod toga dodajte sljedeće da biste spremili sliku u datoteku:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Ovaj kod otvara datoteku nazvanu `image.jpg` za pisanje, zatim čita sve podatke iz objekta `BytesIO` i zapisuje ih u datoteku.
+    Ovaj kod otvara datoteku naziva `image.jpg` za pisanje, a zatim čita sve podatke iz objekta `BytesIO` i zapisuje ih u datoteku.
 
-    > 💁 Slika se može snimiti direktno u datoteku umjesto u objekt `BytesIO` tako da se ime datoteke proslijedi pozivu `camera.capture`. Razlog za korištenje objekta `BytesIO` je taj što kasnije u ovoj lekciji možete poslati sliku svom klasifikatoru slika.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Konfigurirajte sliku koju će kamera u CounterFit snimiti. Možete postaviti *Source* na *File*, zatim učitati datoteku slike, ili postaviti *Source* na *WebCam*, i slike će se snimati s vaše web kamere. Pobrinite se da odaberete gumb **Set** nakon odabira slike ili web kamere.
+1. Konfigurirajte sliku koju će kamera u CounterFitu snimiti. Možete postaviti *Izvor* na *Datoteka*, i zatim prenijeti slikovnu datoteku ili postaviti *Izvor* na *Web-kamera*, pa će se slike snimati s vaše web-kamere. Obavezno odaberite gumb **Postavi** nakon odabira slike ili web-kamere.
 
-    ![CounterFit s datotekom postavljenom kao izvor slike i web kamerom koja prikazuje osobu koja drži bananu u pregledu web kamere](../../../../../translated_images/hr/counterfit-camera-options.eb3bd5150a8e7dff.webp)
+    ![CounterFit s datotekom postavljenom kao izvorom slike i web-kamerom koja u pretpregledu prikazuje osobu kako drži bananu](../../../../../translated_images/hr/counterfit-camera-options.eb3bd5150a8e7dff.webp)
 
-1. Slika će biti snimljena i spremljena kao `image.jpg` u trenutnoj mapi. Vidjet ćete ovu datoteku u exploreru VS Code-a. Odaberite datoteku za pregled slike. Ako je potrebna rotacija, ažurirajte liniju `camera.rotation = 0` prema potrebi i snimite novu sliku.
+1. Slika će se snimiti i spremiti kao `image.jpg` u trenutačnoj mapi. Tu ćete datoteku vidjeti u pregledniku VS Codea. Odaberite je da biste pogledali sliku. Ako je treba zakrenuti, ažurirajte redak `camera.rotation = 0` prema potrebi i snimite još jednu fotografiju.
 
-> 💁 Ovaj kod možete pronaći u mapi [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device).
+> 💁 Taj kod možete pronaći u mapi [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) mapi.
 
-😀 Vaš program za kameru je uspješno završen!
+😀 Uspješno ste napisali program za kameru!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

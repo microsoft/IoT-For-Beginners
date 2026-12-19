@@ -1,14 +1,14 @@
-# Izradite noćno svjetlo - Raspberry Pi
+# Izradite noćno svjetlo – Raspberry Pi
 
-U ovom dijelu lekcije dodati ćete LED na svoj Raspberry Pi i koristiti ga za stvaranje noćnog svjetla.
+U ovom ćete dijelu lekcije dodati LED diodu na Raspberry Pi i upotrijebiti je za izradu noćnog svjetla.
 
 ## Hardver
 
 Noćnom svjetlu sada je potreban aktuator.
 
-Aktuator je **LED**, [svjetleća dioda](https://wikipedia.org/wiki/Light-emitting_diode) koja emitira svjetlost kada kroz nju teče struja. Ovo je digitalni aktuator koji ima dva stanja, uključeno i isključeno. Slanjem vrijednosti 1 LED se uključuje, a vrijednosti 0 ga isključuje. LED je vanjski Grove aktuator i mora biti povezan na Grove Base hat na Raspberry Pi-u.
+Aktuator je **LED dioda**, odnosno [svjetleća dioda](https://wikipedia.org/wiki/Light-emitting_diode) koja emitira svjetlost kada kroz nju teče struja. To je digitalni aktuator s 2 stanja: uključenim i isključenim. Slanjem vrijednosti 1 LED dioda se uključuje, a slanjem vrijednosti 0 isključuje. LED dioda vanjski je Grove aktuator i treba je spojiti na Grove Base hat na Raspberry Pi uređaju.
 
-Logika noćnog svjetla u pseudo-kodu je:
+Logika noćnog svjetla u pseudokodu izgleda ovako:
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Povežite LED
+### Spojite LED diodu
 
-Grove LED dolazi kao modul s izborom LED-ova, omogućujući vam da odaberete boju.
+Grove LED dioda dolazi kao modul s izborom LED dioda, pa možete odabrati boju.
 
-#### Zadatak - povežite LED
+#### Zadatak – spojite LED diodu
 
-Povežite LED.
+Spojite LED diodu.
 
-![Grove LED](../../../../../translated_images/hr/grove-led.6c853be93f473cf2.webp)
+![Grove LED dioda](../../../../../translated_images/hr/grove-led.6c853be93f473cf2.webp)
 
-1. Odaberite svoj omiljeni LED i umetnite nogice u dvije rupe na LED modulu.
+1. Odaberite svoju omiljenu LED diodu i umetnite njezine nožice u dvije rupice na modulu LED diode.
 
-    LED-ovi su svjetleće diode, a diode su elektronički uređaji koji mogu provoditi struju samo u jednom smjeru. To znači da LED mora biti povezan na ispravan način, inače neće raditi.
+    LED diode su svjetleće diode, a diode su elektronički uređaji kroz koje struja može teći samo u jednom smjeru. To znači da LED diodu treba pravilno okrenuti prilikom spajanja jer inače neće raditi.
 
-    Jedna od nogica LED-a je pozitivni pin, a druga je negativni pin. LED nije savršeno okrugao i malo je spljošten na jednoj strani. Malo spljoštena strana je negativni pin. Kada povezujete LED s modulom, pazite da je pin uz zaobljenu stranu povezan s utičnicom označenom **+** na vanjskoj strani modula, a spljoštena strana povezana s utičnicom bliže sredini modula.
+    Jedna od nožica LED diode pozitivni je pin, a druga negativni pin. LED dioda nije savršeno okrugla i malo je spljoštena s jedne strane. Spljoštenija strana označava negativni pin. Kada spajate LED diodu na modul, provjerite je li pin uz zaobljenu stranu spojen na utičnicu označenu **+** na vanjskoj strani modula, a spljoštenija strana na utičnicu bliže sredini modula.
 
-1. LED modul ima okretni gumb koji vam omogućuje kontrolu svjetline. Za početak ga potpuno pojačajte okretanjem u smjeru suprotnom od kazaljke na satu koliko god ide pomoću malog odvijača s križnom glavom.
+1. Modul LED diode ima gumb za podešavanje koji omogućuje upravljanje svjetlinom. Za početak ga okrenite do kraja u smjeru suprotnom od kazaljke na satu malim križnim odvijačem.
 
-1. Umetnite jedan kraj Grove kabela u utičnicu na LED modulu. Kabel će ući samo u jednom smjeru.
+1. Umetnite jedan kraj Grove kabela u utičnicu na modulu LED diode. Može se umetnuti samo u jednom smjeru.
 
-1. Dok je Raspberry Pi isključen, povežite drugi kraj Grove kabela s digitalnom utičnicom označenom **D5** na Grove Base hatu pričvršćenom na Pi. Ova utičnica je druga s lijeva, u redu utičnica pored GPIO pinova.
+1. Dok je Raspberry Pi isključen, spojite drugi kraj Grove kabela na digitalnu utičnicu označenu **D5** na Grove Base hatu spojenom na Raspberry Pi. Ta je utičnica druga slijeva u nizu utičnica pokraj GPIO pinova.
 
-![Grove LED povezan s utičnicom D5](../../../../../translated_images/hr/pi-led.97f1d474981dc35d.webp)
+![Grove LED dioda spojena na utičnicu D5](../../../../../translated_images/hr/pi-led.97f1d474981dc35d.webp)
 
 ## Programirajte noćno svjetlo
 
-Noćno svjetlo sada se može programirati pomoću Grove senzora svjetla i Grove LED-a.
+Sada možete programirati noćno svjetlo pomoću Grove senzora svjetlosti i Grove LED diode.
 
-### Zadatak - programirajte noćno svjetlo
+### Zadatak – programirajte noćno svjetlo
 
 Programirajte noćno svjetlo.
 
-1. Uključite Pi i pričekajte da se pokrene.
+1. Uključite Raspberry Pi i pričekajte da se pokrene.
 
-1. Otvorite projekt noćnog svjetla u VS Code koji ste kreirali u prethodnom dijelu zadatka, bilo da ga pokrećete izravno na Pi-u ili se povezujete pomoću Remote SSH ekstenzije.
+1. Otvorite projekt noćnog svjetla u VS Codeu koji ste izradili u prethodnom dijelu ovog zadatka, bilo izravno na Raspberry Pi uređaju ili putem proširenja Remote SSH.
 
-1. Dodajte sljedeći kod u datoteku `app.py` kako biste uvezli potrebnu biblioteku. Ovo treba dodati na vrh, ispod ostalih `import` linija.
+1. Dodajte sljedeći kod u `app.py` datoteku kako biste uvezli potrebnu biblioteku. Dodajte ga na vrh, ispod ostalih `import` redaka.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    Izjava `from grove.grove_led import GroveLed` uvozi `GroveLed` iz Grove Python biblioteka. Ova biblioteka sadrži kod za interakciju s Grove LED-om.
+    Naredba `from grove.grove_led import GroveLed` uvozi `GroveLed` iz Grove Python biblioteka. Ova biblioteka sadrži kod za upravljanje Grove LED diodom.
 
-1. Dodajte sljedeći kod nakon deklaracije `light_sensor` kako biste kreirali instancu klase koja upravlja LED-om:
+1. Dodajte sljedeći kod nakon deklaracije `light_sensor` da biste stvorili instancu klase koja upravlja LED diodom:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Linija `led = GroveLed(5)` kreira instancu klase `GroveLed` povezujući se s pinom **D5** - digitalnim Grove pinom na koji je LED povezan.
+    Redak `led = GroveLed(5)` stvara instancu klase `GroveLed` spojenu na pin **D5** – digitalni Grove pin na koji je spojena LED dioda.
 
-    > 💁 Sve utičnice imaju jedinstvene brojeve pinova. Pinovi 0, 2, 4 i 6 su analogni pinovi, a pinovi 5, 16, 18, 22, 24 i 26 su digitalni pinovi.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Dodajte provjeru unutar `while` petlje, prije `time.sleep`, kako biste provjerili razinu svjetla i uključili ili isključili LED:
+1. Dodajte provjeru unutar `while` petlje, a prije `time.sleep` kako biste provjerili razinu osvijetljenosti i uključili ili isključili LED diodu:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Programirajte noćno svjetlo.
         led.off()
     ```
 
-    Ovaj kod provjerava vrijednost `light`. Ako je manja od 300, poziva metodu `on` klase `GroveLed` koja šalje digitalnu vrijednost 1 LED-u, uključujući ga. Ako je vrijednost svjetla veća ili jednaka 300, poziva metodu `off`, šaljući digitalnu vrijednost 0 LED-u, isključujući ga.
+    Ovaj kod provjerava vrijednost `light` Ako je manja od 300, poziva `on` metodu klase `GroveLed` koja LED diodi šalje digitalnu vrijednost 1 i uključuje je. Ako je vrijednost osvijetljenosti veća ili jednaka 300, poziva `off` metodu i šalje digitalnu vrijednost 0 LED diodi, čime je isključuje.
 
-    > 💁 Ovaj kod treba biti uvučen na istu razinu kao linija `print('Light level:', light)` kako bi bio unutar while petlje!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Kada šaljete digitalne vrijednosti aktuatorima, vrijednost 0 je 0V, a vrijednost 1 je maksimalni napon za uređaj. Za Raspberry Pi s Grove senzorima i aktuatorima, napon vrijednosti 1 je 3.3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. Iz terminala u VS Code-u pokrenite sljedeće kako biste pokrenuli svoju Python aplikaciju:
+1. U terminalu VS Codea pokrenite sljedeće da biste pokrenuli Python aplikaciju:
 
     ```sh
     python3 app.py
     ```
 
-    Vrijednosti svjetla će se ispisivati na konzolu.
+    Vrijednosti osvijetljenosti ispisivat će se na konzolu.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,17 +105,19 @@ Programirajte noćno svjetlo.
     Light level: 290
     ```
 
-1. Pokrijte i otkrijte senzor svjetla. Primijetite kako će se LED upaliti ako je razina svjetla 300 ili manje, i ugasiti kada je razina svjetla veća od 300.
+1. Pokrijte i otkrijte senzor svjetlosti. Primijetite da će se LED dioda uključiti ako je razina osvijetljenosti 300 ili manja, a isključiti kada je razina osvijetljenosti veća od 300.
 
-    > 💁 Ako se LED ne upali, provjerite je li povezan na ispravan način i je li okretni gumb postavljen na maksimalnu svjetlinu.
+    > 💁 Ako se LED dioda ne uključi, provjerite je li pravilno okrenuta i je li gumb za podešavanje postavljen na najveću vrijednost.
 
-![LED povezan s Pi-jem koji se pali i gasi kako se razina svjetla mijenja](../../../../../images/pi-running-assignment-1-1.gif)
+![LED dioda spojena na Raspberry Pi uključuje se i isključuje ovisno o promjeni razine osvijetljenosti](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Ovaj kod možete pronaći u mapi [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi).
+> 💁 Ovaj kod možete pronaći u mapi [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) mapi.
 
-😀 Vaš program za noćno svjetlo je uspješno završen!
+😀 Uspješno ste izradili program za noćno svjetlo!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva pogrešna tumačenja ili nesporazume koji mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

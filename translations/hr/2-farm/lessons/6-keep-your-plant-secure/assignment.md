@@ -1,20 +1,22 @@
-# Izgradite novi IoT uređaj
+# Izradite novi IoT uređaj
 
 ## Upute
 
-Tijekom posljednjih 6 lekcija naučili ste o digitalnoj poljoprivredi i kako koristiti IoT uređaje za prikupljanje podataka kako biste predvidjeli rast biljaka i automatizirali zalijevanje na temelju očitanja vlažnosti tla.
+U posljednjih 6 lekcija naučili ste o digitalnoj poljoprivredi i kako upotrebljavati IoT uređaje za prikupljanje podataka radi predviđanja rasta biljaka te automatizirati zalijevanje na temelju očitanja vlažnosti tla.
 
-Iskoristite ono što ste naučili kako biste izgradili novi IoT uređaj koristeći senzor i aktuator po vašem izboru. Pošaljite telemetriju u IoT Hub i koristite je za upravljanje aktuatorom putem serverless koda. Možete koristiti senzor i aktuator koje ste već koristili u ovom ili prethodnom projektu, ili ako imate drugu opremu, isprobajte nešto novo.
+Primijenite naučeno i izradite novi IoT uređaj koristeći senzor i aktuator po vlastitom izboru. Šaljite telemetriju u IoT Hub i upotrijebite je za upravljanje aktuatorom putem koda bez poslužitelja. Možete upotrijebiti senzor i aktuator koje ste već koristili u ovom ili prethodnom projektu, a ako imate drugi hardver, isprobajte nešto novo.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Primjeran | Zadovoljavajući | Potrebno poboljšanje |
-| -------- | --------- | --------------- | -------------------- |
-| Programiranje IoT uređaja za korištenje senzora i aktuatora | Programiran IoT uređaj koji radi sa senzorom i aktuatorom | Programiran IoT uređaj koji radi sa senzorom ili aktuatorom | Nije uspio programirati IoT uređaj za korištenje senzora ili aktuatora |
-| Povezivanje IoT uređaja s IoT Hubom | Uspješno postavljen IoT Hub, slanje telemetrije i primanje naredbi | Uspješno postavljen IoT Hub i slanje telemetrije ili primanje naredbi | Nije uspio postaviti IoT Hub i komunicirati s njim putem IoT uređaja |
-| Upravljanje aktuatorom pomoću serverless koda | Uspješno postavljena Azure Function za upravljanje uređajem pokrenuta telemetrijskim događajima | Uspješno postavljena Azure Function pokrenuta telemetrijskim događajima, ali nije uspjelo upravljanje aktuatorom | Nije uspio postaviti Azure Function |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno je poboljšanje |
+| -------- | --------- | -------- | ----------------- |
+| Programirati IoT uređaj koji upotrebljava senzor i aktuator | Programiran je IoT uređaj koji radi sa senzorom i aktuatorom | Programiran je IoT uređaj koji radi sa senzorom ili aktuatorom | Nije bilo moguće programirati IoT uređaj koji upotrebljava senzor ili aktuator |
+| Povezati IoT uređaj s uslugom IoT Hub | Uspješno je implementiran IoT Hub, poslana telemetrija u njega i primljene naredbe iz njega | Uspješno je implementiran IoT Hub i poslana telemetrija u njega ili su primljene naredbe iz njega | Nije bilo moguće implementirati IoT Hub i komunicirati s njim putem IoT uređaja |
+| Upravljati aktuatorom pomoću koda bez poslužitelja | Uspješno je implementirana Azure Function za upravljanje uređajem, koju pokreću događaji telemetrije | Uspješno je implementirana Azure Function koju pokreću događaji telemetrije, ali nije bilo moguće upravljati aktuatorom | Nije bilo moguće implementirati Azure Function |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

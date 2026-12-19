@@ -2,13 +2,13 @@
 
 ![Sketchnote pregled ove lekcije](../../../../../translated_images/hr/lesson-21.e34de51354d6606f.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Sketchnote izradila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za veću verziju.
 
-Ovaj video daje pregled Azure govorne usluge, teme koja će biti obrađena u ovoj lekciji:
+Ovaj video daje pregled usluge Azure Speech, teme koja će biti obrađena u ovoj lekciji:
 
-[![Kako započeti korištenje resursa Cognitive Services Speech s Microsoft Azure YouTube kanala](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
+[![Kako početi upotrebljavati resurs Speech u Cognitive Servicesu s YouTube kanala Microsoft Azure](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
 
-> 🎥 Kliknite na sliku iznad za gledanje videa
+> 🎥 Kliknite gornju sliku za gledanje videozapisa
 
 ## Kviz prije predavanja
 
@@ -16,158 +16,160 @@ Ovaj video daje pregled Azure govorne usluge, teme koja će biti obrađena u ovo
 
 ## Uvod
 
-'Alexa, postavi timer na 12 minuta'
+'Alexa, postavi mjerač vremena na 12 minuta'
 
-'Alexa, status timera'
+'Alexa, status mjerača vremena'
 
-'Alexa, postavi timer na 8 minuta pod nazivom kuhaj brokulu na pari'
+'Alexa, postavi mjerač vremena na 8 minuta pod nazivom brokula na pari'
 
-Pametni uređaji postaju sve prisutniji. Ne samo kao pametni zvučnici poput HomePods, Echos i Google Homes, već i ugrađeni u naše telefone, satove, pa čak i rasvjetna tijela i termostate.
+Pametni uređaji postaju sve rašireniji. Ne samo kao pametni zvučnici poput HomePodova, Echosa i Google Homea, već i kao uređaji ugrađeni u naše telefone, satove, pa čak i rasvjetna tijela i termostate.
 
-> 💁 Imam barem 19 uređaja u svom domu koji imaju glasovne asistente, i to su samo oni za koje znam!
+> 💁 U svom domu imam najmanje 19 uređaja s glasovnim pomoćnicima, a to su samo oni za koje znam!
 
-Glasovna kontrola povećava pristupačnost omogućujući osobama s ograničenom pokretljivošću interakciju s uređajima. Bilo da se radi o trajnom invaliditetu, poput rođenja bez ruku, privremenim invaliditetima poput slomljenih ruku, ili situacijama kada su vam ruke zauzete kupovinom ili malom djecom, mogućnost upravljanja kućom glasom umjesto rukama otvara svijet pristupačnosti. Viknuti 'Hej Siri, zatvori garažna vrata' dok se bavite presvlačenjem bebe i nestašnim djetetom može biti mala, ali učinkovita životna olakšica.
+Upravljanje glasom povećava pristupačnost jer osobama ograničene pokretljivosti omogućuje interakciju s uređajima. Bilo da je riječ o trajnom invaliditetu, primjerice o osobi rođenoj bez ruku, privremenom invaliditetu, kao što su slomljene ruke, ili o tome da su vam ruke pune vrećica iz trgovine ili male djece, mogućnost upravljanja kućom glasom umjesto rukama otvara čitav svijet novih mogućnosti. Dovikivanje 'Hej Siri, zatvori garažna vrata' dok presvlačite bebu i pokušavate obuzdati nestašno dijete može biti malo, ali učinkovito poboljšanje svakodnevice.
 
-Jedna od popularnijih upotreba glasovnih asistenata je postavljanje timera, posebno kuhinjskih timera. Mogućnost postavljanja više timera samo glasom velika je pomoć u kuhinji - nema potrebe zaustavljati miješenje tijesta, miješanje juhe ili čišćenje ruku od nadjeva za knedle kako biste koristili fizički timer.
+Jedna od najpopularnijih namjena glasovnih pomoćnika jest postavljanje mjerača vremena, osobito kuhinjskih. Mogućnost postavljanja više mjerača vremena samo glasom od velike je pomoći u kuhinji – ne morate prestati mijesiti tijesto, miješati juhu ni čistiti nadjev za okruglice s ruku da biste upotrijebili fizički mjerač vremena.
 
-U ovoj lekciji naučit ćete kako integrirati prepoznavanje glasa u IoT uređaje. Naučit ćete o mikrofonima kao senzorima, kako snimiti zvuk s mikrofona povezanog s IoT uređajem i kako koristiti AI za pretvaranje onoga što se čuje u tekst. Tijekom ostatka ovog projekta izgradit ćete pametni kuhinjski timer, sposoban postavljati timere glasom na više jezika.
+U ovoj ćete lekciji naučiti kako ugraditi prepoznavanje glasa u IoT uređaje. Naučit ćete o mikrofonima kao senzorima, kako snimiti zvuk mikrofonom povezanim s IoT uređajem i kako pomoću umjetne inteligencije pretvoriti ono što čujete u tekst. Tijekom ostatka ovog projekta izradit ćete pametni kuhinjski mjerač vremena koji može postavljati mjerače vremena glasom na više jezika.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi:
 
-* [Mikrofoni](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Snimanje zvuka s vašeg IoT uređaja](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Govor u tekst](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Pretvaranje govora u tekst](../../../../../6-consumer/lessons/1-speech-recognition)
+* [Mikrofoni](#microphones)
+* [Snimanje zvuka s IoT uređaja](#capture-audio-from-your-iot-device)
+* [Govor u tekst](#speech-to-text)
+* [Pretvaranje govora u tekst](#convert-speech-to-text)
 
 ## Mikrofoni
 
-Mikrofoni su analogni senzori koji pretvaraju zvučne valove u električne signale. Vibracije u zraku uzrokuju pomicanje komponenti u mikrofonu za vrlo male iznose, što uzrokuje male promjene u električnim signalima. Te se promjene zatim pojačavaju kako bi se generirao električni izlaz.
+Mikrofoni su analogni senzori koji zvučne valove pretvaraju u električne signale. Vibracije u zraku uzrokuju vrlo mala pomicanja dijelova mikrofona, što dovodi do sitnih promjena električnih signala. Te se promjene zatim pojačavaju kako bi se dobio električni izlazni signal.
 
 ### Vrste mikrofona
 
-Mikrofoni dolaze u raznim vrstama:
+Postoje različite vrste mikrofona:
 
-* Dinamički - Dinamički mikrofoni imaju magnet pričvršćen na pokretnu membranu koja se pomiče u zavojnici žice stvarajući električnu struju. Ovo je suprotno od većine zvučnika, koji koriste električnu struju za pomicanje magneta u zavojnici žice, pomičući membranu kako bi stvorili zvuk. To znači da se zvučnici mogu koristiti kao dinamički mikrofoni, a dinamički mikrofoni kao zvučnici. U uređajima poput interfona, gdje korisnik ili sluša ili govori, ali ne oboje, jedan uređaj može djelovati i kao zvučnik i kao mikrofon.
+* Dinamički – Dinamički mikrofoni imaju magnet pričvršćen na pomičnu membranu koja se kreće u zavojnici žice i tako stvara električnu struju. To je suprotno načelu rada većine zvučnika, koji električnom strujom pomiču magnet u zavojnici žice, čime se pomiče membrana i stvara zvuk. To znači da se zvučnici mogu upotrebljavati kao dinamički mikrofoni, a dinamički mikrofoni kao zvučnici. U uređajima kao što su portafoni, u kojima korisnik ili sluša ili govori, ali ne oboje istodobno, jedan uređaj može služiti i kao zvučnik i kao mikrofon.
 
-    Dinamički mikrofoni ne trebaju napajanje za rad, električni signal se stvara isključivo iz mikrofona.
+    Dinamičkim mikrofonima za rad nije potrebno napajanje jer se električni signal stvara isključivo u mikrofonu.
 
-    ![Patti Smith pjeva u Shure SM58 (dinamički kardioidni tip) mikrofon](../../../../../translated_images/hr/dynamic-mic.8babac890a2d80df.webp)
+    ![Patti Smith pjeva u mikrofon Shure SM58 (dinamički kardioidni tip) mikrofon](../../../../../translated_images/hr/dynamic-mic.8babac890a2d80df.webp)
 
-* Trakasti - Trakasti mikrofoni slični su dinamičkim mikrofonima, osim što imaju metalnu traku umjesto membrane. Ova traka se pomiče u magnetskom polju stvarajući električnu struju. Kao i dinamički mikrofoni, trakasti mikrofoni ne trebaju napajanje za rad.
+* Vrpčasti – Vrpčasti mikrofoni slični su dinamičkim mikrofonima, osim što umjesto membrane imaju metalnu vrpcu. Ta se vrpca pomiče u magnetskom polju i stvara električnu struju. Kao ni dinamičkim mikrofonima, ni vrpčastim mikrofonima nije potrebno napajanje za rad.
 
-    ![Edmund Lowe, američki glumac, stoji uz radijski mikrofon (označen za (NBC) Blue Network), drži skriptu, 1942](../../../../../translated_images/hr/ribbon-mic.eacc8e092c7441ca.webp)
+    ![Edmund Lowe, američki glumac, stoji pred radijskim mikrofonom (označen za (NBC) Blue Network), drži scenarij, 1942.](../../../../../translated_images/hr/ribbon-mic.eacc8e092c7441ca.webp)
 
-* Kondenzatorski - Kondenzatorski mikrofoni imaju tanku metalnu membranu i fiksnu metalnu stražnju ploču. Elektricitet se primjenjuje na obje ove komponente, a kako membrana vibrira, statički naboj između ploča se mijenja generirajući signal. Kondenzatorski mikrofoni trebaju napajanje za rad - nazvano *Phantom power*.
+* Kondenzatorski – Kondenzatorski mikrofoni imaju tanku metalnu membranu i fiksnu metalnu stražnju ploču. Na obje se dovodi električna energija, a dok membrana vibrira, mijenja se statički naboj između ploča i stvara signal. Kondenzatorskim je mikrofonima za rad potrebno napajanje koje se naziva *Fantomsko napajanje*.
 
-    ![C451B mali kondenzatorski mikrofon s membranom od AKG Acoustics](../../../../../translated_images/hr/condenser-mic.6f6ed5b76ca19e0e.webp)
+    ![Kondenzatorski mikrofon s malom membranom C451B tvrtke AKG Acoustics](../../../../../translated_images/hr/condenser-mic.6f6ed5b76ca19e0e.webp)
 
-* MEMS - Mikroelektromehanički sustavi mikrofona, ili MEMS, su mikrofoni na čipu. Imaju dijafragmu osjetljivu na pritisak ugraviranu na silicijski čip i rade slično kondenzatorskom mikrofonu. Ovi mikrofoni mogu biti vrlo mali i integrirani u elektroničke sklopove.
+* MEMS – Mikrofoni s mikroelektromehaničkim sustavima, odnosno MEMS, mikrofoni su na čipu. Imaju membranu osjetljivu na tlak, urezanu u silicijski čip, i rade slično kao kondenzatorski mikrofon. Ti mikrofoni mogu biti vrlo mali i integrirani u sklopove.
 
-    ![MEMS mikrofon na pločici](../../../../../translated_images/hr/mems-microphone.80574019e1f5e4d9.webp)
+    ![MEMS mikrofon na tiskanoj pločici](../../../../../translated_images/hr/mems-microphone.80574019e1f5e4d9.webp)
 
-    Na slici iznad, čip označen **LEFT** je MEMS mikrofon, s dijafragmom manjom od jednog milimetra.
+    Na gornjoj slici čip označen kao **LIJEVO** jest MEMS mikrofon s vrlo malom membranom, širokom manje od jednog milimetra.
 
-✅ Istražite: Koje mikrofone imate oko sebe - bilo u vašem računalu, telefonu, slušalicama ili drugim uređajima. Koje vrste mikrofona su to?
+✅ Istražite: Koje mikrofone imate u svojoj blizini – u računalu, telefonu, slušalicama ili drugim uređajima? O kojoj je vrsti mikrofona riječ?
 
 ### Digitalni zvuk
 
-Zvuk je analogni signal koji nosi vrlo detaljne informacije. Da bi se taj signal pretvorio u digitalni, zvuk se mora uzorkovati tisuće puta u sekundi.
+Zvuk je analogni signal koji sadrži vrlo detaljne informacije. Da bi se taj signal pretvorio u digitalni, zvuk treba uzorkovati mnogo tisuća puta u sekundi.
 
-> 🎓 Uzorkovanje je pretvaranje audio signala u digitalnu vrijednost koja predstavlja signal u tom trenutku.
+> 🎓 Uzorkovanje je pretvaranje zvučnog signala u digitalnu vrijednost koja predstavlja signal u određenom trenutku.
 
-![Grafikon koji prikazuje signal s diskretnim točkama u fiksnim intervalima](../../../../../translated_images/hr/sampling.6f4fadb3f2d9dfe7.webp)
+![Linijski grafikon koji prikazuje signal s diskretnim točkama u pravilnim razmacima](../../../../../translated_images/hr/sampling.6f4fadb3f2d9dfe7.webp)
 
-Digitalni zvuk se uzorkuje pomoću Pulse Code Modulation (PCM). PCM uključuje očitavanje napona signala i odabir najbliže diskretne vrijednosti tom naponu koristeći definiranu veličinu.
+Digitalni zvuk uzorkuje se impulsnom kodnom modulacijom, odnosno PCM-om. PCM uključuje očitavanje napona signala i odabir najbliže diskretne vrijednosti tom naponu, prema zadanoj veličini koraka.
 
-> 💁 PCM možete zamisliti kao verziju senzora za modulaciju širine impulsa (PWM). (PWM je obrađen u [lekciji 3 projekta za početnike](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM uključuje pretvaranje analognog signala u digitalni, dok PWM uključuje pretvaranje digitalnog signala u analogni.
+> 💁 O PCM-u možete razmišljati kao o inačici senzora za modulaciju širine impulsa, odnosno PWM (PWM je obrađen u [3. lekciji projekta Početak rada](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM pretvara analogni signal u digitalni, a PWM digitalni signal u analogni.
 
-Na primjer, većina streaming glazbenih servisa nudi 16-bitni ili 24-bitni zvuk. To znači da pretvaraju napon u vrijednost koja stane u 16-bitni ili 24-bitni cijeli broj. 16-bitni zvuk stane u raspon od -32,768 do 32,767, dok je 24-bitni u rasponu −8,388,608 do 8,388,607. Što je više bitova, to je uzorak bliži onome što naše uši zapravo čuju.
+Primjerice, većina servisa za strujanje glazbe nudi 16-bitni ili 24-bitni zvuk. To znači da pretvaraju napon u vrijednost koja stane u 16-bitni ili 24-bitni cijeli broj. Vrijednosti 16-bitnog zvuka kreću se od -32,768 do 32,767, a 24-bitnog od −8,388,608 do 8,388,607. Što je više bitova, uzorak je bliži onome što naše uši doista čuju.
 
-> 💁 Možda ste čuli za 8-bitni zvuk, često nazivan LoFi. Ovo je zvuk uzorkovan koristeći samo 8 bitova, dakle -128 do 127. Prvi računalni zvuk bio je ograničen na 8 bitova zbog hardverskih ograničenja, pa se često pojavljuje u retro igrama.
+> 💁 Možda ste čuli za 8-bitni zvuk, koji se često naziva LoFi. Riječ je o zvuku uzorkovanom pomoću samo 8 bitova, pa se vrijednosti kreću od -128 do 127. Zbog hardverskih ograničenja prvi računalni zvuk bio je ograničen na 8 bitova, pa se takav zvuk često može čuti u retroigrama.
 
-Ovi uzorci se uzimaju tisuće puta u sekundi, koristeći dobro definirane stope uzorkovanja mjerene u KHz (tisuće očitanja u sekundi). Streaming glazbeni servisi koriste 48KHz za većinu zvuka, ali neki 'lossless' zvuk koristi do 96KHz ili čak 192KHz. Što je veća stopa uzorkovanja, to je zvuk bliži originalu, do određene granice. Postoji rasprava mogu li ljudi primijetiti razliku iznad 48KHz.
+Ti se uzorci uzimaju mnogo tisuća puta u sekundi, uz jasno definirane brzine uzorkovanja mjerene u KHz (tisuće očitanja u sekundi). Servisi za strujanje glazbe za većinu zvuka upotrebljavaju 48KHz, no za neki zvuk 'bez gubitaka' upotrebljava se i do 96KHz, pa čak i 192KHz. Što je brzina uzorkovanja veća, to je zvuk vjerniji izvorniku, do određene mjere. Vodi se rasprava o tome mogu li ljudi čuti razliku iznad 48KHz.
 
-✅ Istražite: Ako koristite streaming glazbeni servis, koju stopu uzorkovanja i veličinu koristi? Ako koristite CD-ove, koja je stopa uzorkovanja i veličina CD zvuka?
+✅ Istražite: Ako upotrebljavate servis za strujanje glazbe, koju brzinu uzorkovanja i veličinu uzorka koristi? Ako slušate CD-ove, koja je brzina uzorkovanja i veličina uzorka zvuka na CD-u?
 
-Postoji niz različitih formata za audio podatke. Vjerojatno ste čuli za mp3 datoteke - audio podatke koji su komprimirani kako bi bili manji bez gubitka kvalitete. Nekompresirani zvuk često se pohranjuje kao WAV datoteka - to je datoteka s 44 bajta zaglavlja informacija, nakon čega slijede sirovi audio podaci. Zaglavlje sadrži informacije poput stope uzorkovanja (na primjer 16000 za 16KHz) i veličine uzorka (16 za 16-bitni), te broja kanala. Nakon zaglavlja, WAV datoteka sadrži sirove audio podatke.
+Postoji nekoliko različitih formata za zvučne podatke. Vjerojatno ste čuli za datoteke mp3 – zvučne podatke komprimirane kako bi zauzimali manje prostora bez gubitka kvalitete. Nekomprimirani zvuk često se pohranjuje kao WAV datoteka – to je datoteka s 44 bajta zaglavlja, nakon kojih slijede neobrađeni zvučni podaci. Zaglavlje sadrži informacije kao što je brzina uzorkovanja (primjerice 16000 za 16KHz) i veličina uzorka (16 za 16-bitni zvuk), kao i broj kanala. Nakon zaglavlja WAV datoteka sadrži neobrađene zvučne podatke.
 
-> 🎓 Kanali se odnose na broj različitih audio tokova koji čine zvuk. Na primjer, za stereo zvuk s lijevim i desnim kanalom, postojala bi 2 kanala. Za 7.1 surround zvuk za kućni kino sustav, to bi bilo 8.
+> 🎓 Kanali označavaju broj različitih zvučnih tokova koji čine zvuk. Primjerice, stereo zvuk s lijevim i desnim kanalom ima 2 kanala. Kućno kino sa zvukom 7.1 imalo bi 8 kanala.
 
-### Veličina audio podataka
+### Veličina zvučnih podataka
 
-Audio podaci su relativno veliki. Na primjer, snimanje nekompresiranog 16-bitnog zvuka na 16KHz (dovoljno dobra stopa za korištenje s modelom za govor u tekst) zahtijeva 32KB podataka za svaku sekundu zvuka:
+Zvučni su podaci razmjerno veliki. Primjerice, snimanje nekomprimiranog 16-bitnog zvuka pri 16KHz (dovoljnoj brzini za upotrebu s modelom za pretvorbu govora u tekst), zauzima 32KB podataka za svaku sekundu zvuka:
 
-* 16-bitni znači 2 bajta po uzorku (1 bajt je 8 bitova).
-* 16KHz je 16,000 uzoraka u sekundi.
-* 16,000 x 2 bajta = 32,000 bajtova u sekundi.
+* 16-bitni zvuk znači 2 bajta po uzorku (1 bajt ima 8 bitova).
+* 16KHz znači 16 000 uzoraka u sekundi.
+* 16 000 x 2 bajta = 32 000 bajtova u sekundi.
 
-Ovo zvuči kao mala količina podataka, ali ako koristite mikrokontroler s ograničenom memorijom, to može biti puno. Na primjer, Wio Terminal ima 192KB memorije, a ta memorija mora pohraniti programski kod i varijable. Čak i ako je vaš programski kod vrlo mali, ne biste mogli snimiti više od 5 sekundi zvuka.
+To se čini kao mala količina podataka, no ako upotrebljavate mikrokontroler s ograničenom memorijom, to može biti mnogo. Primjerice, Wio Terminal ima 192KB memorije, koja mora pohraniti programski kod i varijable. Čak i kad bi vaš programski kod bio sićušan, ne biste mogli snimiti više od 5 sekundi zvuka.
 
-Mikrokontroleri mogu pristupiti dodatnoj pohrani, poput SD kartica ili flash memorije. Kada gradite IoT uređaj koji snima zvuk, morat ćete osigurati ne samo da imate dodatnu pohranu, već i da vaš kod zapisuje snimljeni zvuk s mikrofona izravno na tu pohranu, te da prilikom slanja u oblak, strujate podatke iz pohrane u web zahtjev. Na taj način možete izbjeći nedostatak memorije pokušavajući držati cijeli blok audio podataka u memoriji odjednom.
+Mikrokontroleri mogu pristupati dodatnoj pohrani, primjerice SD karticama ili flash memoriji. Pri izradi IoT uređaja koji snima zvuk morate osigurati ne samo dodatnu pohranu već i to da vaš kod zvuk snimljen mikrofonom zapisuje izravno u tu pohranu te da ga, prilikom slanja u oblak, iz pohrane učitava u mrežni zahtjev. Tako ćete izbjeći ponestanak memorije koji bi nastao pokušajem da se cijeli blok zvučnih podataka odjednom zadrži u memoriji.
 
-## Snimanje zvuka s vašeg IoT uređaja
+## Snimanje zvuka s IoT uređaja
 
-Vaš IoT uređaj može biti povezan s mikrofonom za snimanje zvuka, spremnog za pretvaranje u tekst. Također može biti povezan sa zvučnicima za reprodukciju zvuka. U kasnijim lekcijama ovo će se koristiti za davanje audio povratnih informacija, ali korisno je postaviti zvučnike sada kako biste testirali mikrofon.
+Na IoT uređaj možete povezati mikrofon kako biste snimili zvuk spreman za pretvorbu u tekst. Možete povezati i zvučnike za reprodukciju zvuka. U kasnijim lekcijama oni će se upotrebljavati za zvučne povratne informacije, no korisno je zvučnike postaviti već sada kako biste ispitali mikrofon.
 
-### Zadatak - konfigurirajte mikrofon i zvučnike
+### Zadatak – konfigurirajte mikrofon i zvučnike
 
-Prođite kroz odgovarajući vodič za konfiguraciju mikrofona i zvučnika za vaš IoT uređaj:
+Slijedite odgovarajući vodič za konfiguriranje mikrofona i zvučnika na IoT uređaju:
 
-* [Arduino - Wio Terminal](wio-terminal-microphone.md)
-* [Jednoboardno računalo - Raspberry Pi](pi-microphone.md)
-* [Jednoboardno računalo - Virtualni uređaj](virtual-device-microphone.md)
+* [Arduino – Wio Terminal](wio-terminal-microphone.md)
+* [Računalo s jednom pločom – Raspberry Pi](pi-microphone.md)
+* [Računalo s jednom pločom – virtualni uređaj](virtual-device-microphone.md)
 
-### Zadatak - snimanje zvuka
+### Zadatak – snimanje zvuka
 
-Prođite kroz odgovarajući vodič za snimanje zvuka na vašem IoT uređaju:
+Slijedite odgovarajući vodič za snimanje zvuka na IoT uređaju:
 
-* [Arduino - Wio Terminal](wio-terminal-audio.md)
-* [Jednoboardno računalo - Raspberry Pi](pi-audio.md)
-* [Jednoboardno računalo - Virtualni uređaj](virtual-device-audio.md)
+* [Arduino – Wio Terminal](wio-terminal-audio.md)
+* [Računalo s jednom pločom – Raspberry Pi](pi-audio.md)
+* [Računalo s jednom pločom – virtualni uređaj](virtual-device-audio.md)
 
 ## Govor u tekst
 
-Govor u tekst, ili prepoznavanje govora, uključuje korištenje AI-a za pretvaranje riječi u audio signalu u tekst.
+Pretvorba govora u tekst, odnosno prepoznavanje govora, podrazumijeva upotrebu umjetne inteligencije za pretvaranje riječi u zvučnom signalu u tekst.
 
 ### Modeli za prepoznavanje govora
 
-Za pretvaranje govora u tekst, uzorci iz audio signala grupiraju se i šalju u model strojnog učenja temeljen na Recurrent Neural Network (RNN). Ovo je vrsta modela strojnog učenja koji može koristiti prethodne podatke za donošenje odluka o dolaznim podacima. Na primjer, RNN bi mogao prepoznati jedan blok audio uzoraka kao zvuk 'Hel', a kada primi drugi blok koji prepoznaje kao zvuk 'lo', može kombinirati ovo s prethodnim zvukom, pronaći da je 'Hello' valjana riječ i odabrati je kao rezultat.
+Za pretvorbu govora u tekst uzorci zvučnog signala grupiraju se i prosljeđuju modelu strojnog učenja utemeljenom na rekurentnoj neuronskoj mreži (RNN). To je vrsta modela strojnog učenja koja može upotrijebiti prethodne podatke za donošenje odluke o dolaznim podacima. Primjerice, RNN može prepoznati blok zvučnih uzoraka kao zvuk 'Hel', a kada primi drugi blok za koji smatra da je zvuk 'lo', može ga povezati s prethodnim zvukom, prepoznati da je 'Hello' valjana riječ i odabrati je kao rezultat.
 
-ML modeli uvijek prihvaćaju podatke iste veličine svaki put. Klasifikator slika koji ste izgradili u ranijoj lekciji mijenja veličinu slika na fiksnu veličinu i obrađuje ih. Isto vrijedi i za modele govora, oni moraju obrađivati audio blokove fiksne veličine. Modeli govora moraju biti sposobni kombinirati rezultate više predikcija kako bi dobili odgovor, omogućujući im razlikovanje između 'Hi' i 'Highway', ili 'flock' i 'floccinaucinihilipilification'.
+Modeli strojnog učenja svaki put prihvaćaju podatke iste veličine. Klasifikator slika koji ste izradili u ranijoj lekciji mijenja veličinu slika na fiksnu veličinu i obrađuje ih. Isto vrijedi za modele govora: oni moraju obrađivati zvučne dijelove fiksne veličine. Modeli govora moraju moći kombinirati rezultate više predviđanja kako bi došli do odgovora te razlikovali, primjerice, 'Hi' od 'Highway' ili 'flock' od 'floccinaucinihilipilification'.
 
-Modeli govora također su dovoljno napredni da razumiju kontekst i mogu ispraviti riječi koje prepoznaju kako se obrađuje više zvukova. Na primjer, ako kažete "Išao sam u trgovine da kupim dvije banane i jednu jabuku također", koristili biste tri riječi koje zvuče isto, ali se pišu različito - to, two i too. Modeli govora mogu razumjeti kontekst i koristiti odgovarajuće pravopis riječi.
-💁 Neke govorne usluge omogućuju prilagodbu kako bi bolje funkcionirale u bučnim okruženjima poput tvornica ili s industrijski specifičnim riječima, poput kemijskih naziva. Ove prilagodbe se treniraju pružanjem uzoraka zvuka i transkripcije te funkcioniraju koristeći prijenosno učenje, na isti način kao što ste ranije trenirali klasifikator slika koristeći samo nekoliko slika.
+Modeli govora dovoljno su napredni i da razumiju kontekst te ispravljaju prepoznate riječi kako obrađuju sve više zvukova. Primjerice, ako kažete „I went to the shops to get two bananas and an apple too”, upotrijebili ste tri riječi koje zvuče isto, ali se različito pišu – to, two i too. Modeli govora mogu razumjeti kontekst i upotrijebiti odgovarajući zapis riječi.
+
+> 💁 Neke govorne usluge omogućuju prilagodbu kako bi bolje radile u bučnim okruženjima poput tvornica ili s riječima specifičnima za određenu industriju, primjerice nazivima kemikalija. Te se prilagodbe treniraju pomoću uzoraka zvuka i transkripata, a koriste prijenosno učenje, baš kao što ste u ranijoj lekciji trenirali klasifikator slika pomoću samo nekoliko slika.
+
 ### Privatnost
 
-Kada koristite prepoznavanje govora na IoT uređaju za potrošače, privatnost je iznimno važna. Ovi uređaji kontinuirano slušaju zvuk, pa kao potrošač ne želite da se sve što kažete šalje u oblak i pretvara u tekst. Ne samo da će to koristiti puno internetske propusnosti, već ima i velike implikacije na privatnost, posebno kada neki proizvođači pametnih uređaja nasumično odabiru audio zapise za [ljudsku validaciju u odnosu na generirani tekst kako bi poboljšali svoj model](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
+Pri upotrebi pretvorbe govora u tekst na potrošačkom IoT uređaju privatnost je iznimno važna. Ti uređaji neprestano slušaju zvuk, pa kao korisnik ne želite da se sve što kažete šalje u oblak i pretvara u tekst. To ne samo da bi trošilo mnogo internetskog prometa nego bi imalo i ozbiljne posljedice za privatnost, osobito kada neki proizvođači pametnih uređaja nasumično odabiru zvučne zapise kako bi ih [ljudi usporedili s generiranim tekstom i tako pomogli poboljšati model](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
 
-Želite da vaš pametni uređaj šalje zvuk u oblak za obradu samo kada ga koristite, a ne kada čuje zvuk u vašem domu, zvuk koji može uključivati privatne sastanke ili intimne interakcije. Većina pametnih uređaja radi pomoću *budne riječi*, ključne fraze poput "Alexa", "Hej Siri" ili "OK Google", koja uzrokuje da se uređaj 'probudi' i sluša što govorite sve dok ne otkrije pauzu u vašem govoru, što ukazuje da ste završili razgovor s uređajem.
+Želite da vaš pametni uređaj šalje zvuk u oblak na obradu samo dok ga upotrebljavate, a ne svaki put kad čuje zvuk u vašem domu, koji može uključivati privatne sastanke ili intimne trenutke. Većina pametnih uređaja radi pomoću *riječi za aktivaciju*, ključne fraze poput »Alexa«, »Hey Siri« ili »OK Google« zbog koje se uređaj 'budi' i sluša što govorite sve dok ne prepozna stanku u vašem govoru, što znači da ste prestali govoriti uređaju.
 
-> 🎓 Detekcija budne riječi također se naziva *prepoznavanje ključne riječi* ili *otkrivanje ključne riječi*.
+> Prepoznavanje riječi za buđenje naziva se i *detekcija ključnih riječi* ili *prepoznavanje ključnih riječi*.
 
-Te budne riječi otkrivaju se na samom uređaju, a ne u oblaku. Pametni uređaji imaju male AI modele koji rade na uređaju i slušaju budnu riječ, a kada je otkriju, počinju slati zvuk u oblak za prepoznavanje. Ti modeli su vrlo specijalizirani i slušaju samo budnu riječ.
+Te se riječi za buđenje prepoznaju na uređaju, a ne u oblaku. Ti pametni uređaji imaju male AI modele koji se izvršavaju na uređaju, slušaju riječ za buđenje i, kad je prepoznaju, počinju strujati zvuk u oblak radi prepoznavanja. Ti su modeli vrlo specijalizirani i slušaju samo riječ za buđenje.
 
-> 💁 Neke tehnološke kompanije dodaju više privatnosti svojim uređajima i dio pretvorbe govora u tekst obavljaju na samom uređaju. Apple je najavio da će kao dio svojih ažuriranja za iOS i macOS u 2021. godini podržavati pretvorbu govora u tekst na uređaju i moći obraditi mnoge zahtjeve bez potrebe za korištenjem oblaka. To je moguće zahvaljujući snažnim procesorima u njihovim uređajima koji mogu pokretati ML modele.
+> 💁 Neke tehnološke tvrtke dodaju više zaštite privatnosti svojim uređajima i dio pretvorbe govora u tekst obavljaju na uređaju. Apple je najavio da će u sklopu ažuriranja za iOS i macOS iz 2021. podržati pretvorbu govora u tekst na uređaju te moći obraditi mnoge zahtjeve bez potrebe za korištenjem oblaka. To je moguće zahvaljujući snažnim procesorima u njihovim uređajima koji mogu pokretati ML modele.
 
-✅ Koje su, po vašem mišljenju, implikacije na privatnost i etiku kada se audio zapis šalje u oblak? Treba li taj audio zapis biti pohranjen, i ako da, na koji način? Smatrate li da je korištenje snimki za provedbu zakona dobra zamjena za gubitak privatnosti?
+✅ Kakve su, po vašem mišljenju, implikacije po privatnost i etiku pohrane zvuka poslanog u oblak? Treba li pohranjivati taj zvuk i, ako treba, na koji način? Smatrate li da je korištenje snimki za potrebe provedbe zakona dobra zamjena za gubitak privatnosti?
 
-Detekcija budne riječi obično koristi tehniku poznatu kao TinyML, koja omogućuje pretvorbu ML modela kako bi se mogli pokretati na mikrokontrolerima. Ti modeli su maleni i troše vrlo malo energije za rad.
+Za prepoznavanje riječi za buđenje obično se koristi tehnika poznata kao TinyML, kojom se ML modeli pretvaraju tako da se mogu izvršavati na mikrokontrolerima. Ti su modeli maleni i za rad troše vrlo malo energije.
 
-Kako biste izbjegli složenost treniranja i korištenja modela za budnu riječ, pametni mjerač vremena koji gradite u ovoj lekciji koristit će gumb za uključivanje prepoznavanja govora.
+Kako bi se izbjegla složenost treniranja i korištenja modela za prepoznavanje riječi za buđenje, pametni mjerač vremena koji izrađujete u ovoj lekciji koristit će gumb za uključivanje prepoznavanja govora.
 
-> 💁 Ako želite pokušati stvoriti model za detekciju budne riječi koji se može pokretati na Wio Terminalu ili Raspberry Pi-ju, pogledajte ovaj [tutorial za odgovaranje na vaš glas od Edge Impulse](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Ako želite koristiti svoje računalo za to, možete isprobati [brzi početak s prilagođenom ključnom riječi na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+> 💁 Ako želite isprobati izradu modela za prepoznavanje riječi za buđenje koji će se izvršavati na uređaju Wio Terminal ili Raspberry Pi, pogledajte ovaj [vodič Edge Impulsea o reagiranju na vaš glas](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Ako to želite učiniti na računalu, možete isprobati [brzi vodič za početak rada s prilagođenom ključnom riječi u Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
 
-## Pretvorba govora u tekst
+## Pretvorite govor u tekst
 
-![Logotip govorne usluge](../../../../../translated_images/hr/azure-speech-logo.a1f08c4befb0159f.webp)
+![Logotip usluga za govor](../../../../../translated_images/hr/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Kao i kod klasifikacije slika u ranijem projektu, postoje unaprijed izgrađene AI usluge koje mogu uzeti govor kao audio datoteku i pretvoriti ga u tekst. Jedna od takvih usluga je Govorna usluga, dio Cognitive Services, unaprijed izgrađenih AI usluga koje možete koristiti u svojim aplikacijama.
+Kao i kod klasifikacije slika u ranijem projektu, postoje unaprijed izrađene AI usluge koje mogu uzeti govor kao audiodatoteku i pretvoriti ga u tekst. Jedna je takva usluga Speech Service, dio usluge Cognitive Services, odnosno unaprijed izrađenih AI usluga koje možete koristiti u svojim aplikacijama.
 
-### Zadatak - konfigurirajte AI resurs za govor
+### Zadatak – konfigurirajte AI resurs za govor
 
-1. Kreirajte grupu resursa za ovaj projekt pod nazivom `smart-timer`.
+1. Izradite grupu resursa za ovaj projekt pod nazivom `smart-timer`
 
-1. Koristite sljedeću naredbu za kreiranje besplatnog govornog resursa:
+1. Upotrijebite sljedeću naredbu za izradu besplatnog resursa za govor:
 
     ```sh
     az cognitiveservices account create --name smart-timer \
@@ -178,9 +180,9 @@ Kao i kod klasifikacije slika u ranijem projektu, postoje unaprijed izgrađene A
                                         --location <location>
     ```
 
-    Zamijenite `<location>` lokacijom koju ste koristili prilikom kreiranja grupe resursa.
+    Zamijenite `<location>` lokacijom koju ste upotrijebili pri izradi grupe resursa.
 
-1. Trebat će vam API ključ za pristup govornom resursu iz vašeg koda. Pokrenite sljedeću naredbu za dobivanje ključa:
+1. Trebat će vam API ključ za pristup resursu za govor iz svojeg koda. Pokrenite sljedeću naredbu da biste dohvatili ključ:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer \
@@ -190,21 +192,21 @@ Kao i kod klasifikacije slika u ranijem projektu, postoje unaprijed izgrađene A
 
     Kopirajte jedan od ključeva.
 
-### Zadatak - pretvorite govor u tekst
+### Zadatak – pretvorite govor u tekst
 
-Prođite kroz relevantni vodič za pretvorbu govora u tekst na vašem IoT uređaju:
+Slijedite odgovarajući vodič za pretvorbu govora u tekst na svojem IoT uređaju:
 
-* [Arduino - Wio Terminal](wio-terminal-speech-to-text.md)
-* [Jednoplano računalo - Raspberry Pi](pi-speech-to-text.md)
-* [Jednoplano računalo - Virtualni uređaj](virtual-device-speech-to-text.md)
+* [Arduino – Wio Terminal](wio-terminal-speech-to-text.md)
+* [Jednoplčano računalo – Raspberry Pi](pi-speech-to-text.md)
+* [Jednoplčano računalo – virtualni uređaj](virtual-device-speech-to-text.md)
 
 ---
 
 ## 🚀 Izazov
 
-Prepoznavanje govora postoji već dugo vremena i kontinuirano se poboljšava. Istražite trenutne mogućnosti i usporedite kako su se razvijale tijekom vremena, uključujući koliko su točne strojne transkripcije u usporedbi s ljudskim.
+Prepoznavanje govora postoji već dugo i neprestano se poboljšava. Istražite njegove trenutačne mogućnosti i usporedite kako su se one mijenjale tijekom vremena, uključujući točnost strojnih transkripcija u usporedbi s ljudskima.
 
-Što mislite, što budućnost donosi za prepoznavanje govora?
+Što mislite, kakva je budućnost prepoznavanja govora?
 
 ## Kviz nakon predavanja
 
@@ -212,9 +214,9 @@ Prepoznavanje govora postoji već dugo vremena i kontinuirano se poboljšava. Is
 
 ## Pregled i samostalno učenje
 
-* Pročitajte o različitim vrstama mikrofona i kako rade u članku [koja je razlika između dinamičkih i kondenzatorskih mikrofona na Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
-* Pročitajte više o govornoj usluzi Cognitive Services u [dokumentaciji o govornoj usluzi na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn).
-* Pročitajte o prepoznavanju ključnih riječi u [dokumentaciji o prepoznavanju ključnih riječi na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+* Pročitajte o različitim vrstama mikrofona i njihovu načinu rada u članku [Koja je razlika između dinamičkih i kondenzatorskih mikrofona na web-mjestu Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
+* Pročitajte više o usluzi govora Cognitive Services u [dokumentaciji za uslugu govora na Microsoftovim dokumentima](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
+* Pročitajte o detekciji ključnih riječi u [dokumentaciji za prepoznavanje ključnih riječi na Microsoftovim dokumentima](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
 
 ## Zadatak
 
@@ -222,5 +224,7 @@ Prepoznavanje govora postoji već dugo vremena i kontinuirano se poboljšava. Is
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

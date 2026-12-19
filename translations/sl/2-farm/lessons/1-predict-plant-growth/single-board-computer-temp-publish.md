@@ -1,26 +1,26 @@
-# Objavljanje temperature - Virtualna IoT strojna oprema in Raspberry Pi
+# Objavljanje temperature – navidezna strojna oprema IoT in Raspberry Pi
 
-V tem delu lekcije boste objavili vrednosti temperature, ki jih zazna Raspberry Pi ali virtualna IoT naprava prek MQTT, da jih boste lahko kasneje uporabili za izračun GDD.
+V tem delu lekcije boste prek MQTT objavili temperaturne vrednosti, ki jih zaznata Raspberry Pi ali navidezna naprava IoT, da jih boste lahko pozneje uporabili za izračun GDD.
 
-## Objavite temperaturo
+## Objavljanje temperature
 
-Ko je temperatura prebrana, jo lahko objavite prek MQTT na neko 'strežniško' kodo, ki bo prebrala vrednosti in jih shranila za uporabo pri izračunu GDD.
+Ko odčitate temperaturo, jo lahko prek MQTT objavite v neki »strežniški« kodi, ki bo odčitane vrednosti shranila in jih pripravila za izračun GDD.
 
-### Naloga - objavite temperaturo
+### Naloga – objavite temperaturo
 
-Programirajte napravo, da objavi podatke o temperaturi.
+Napravo programirajte tako, da bo objavljala temperaturne podatke.
 
-1. Odprite projekt aplikacije `temperature-sensor`, če še ni odprt.
+1. Odprite `temperature-sensor` projekt aplikacije, če še ni odprt
 
-1. Ponovite korake, ki ste jih izvedli v lekciji 4, da se povežete z MQTT in pošljete telemetrijo. Uporabili boste isti javni Mosquitto posrednik.
+1. Ponovite korake iz 4. lekcije za povezavo z MQTT in pošiljanje telemetrije. Uporabili boste isti javni posrednik Mosquitto.
 
-    Koraki za to so:
+    Koraki so:
 
-    - Dodajte pip paket za MQTT
-    - Dodajte kodo za povezavo z MQTT posrednikom
-    - Dodajte kodo za objavo telemetrije
+    - Dodajte paket pip za MQTT
+    - Dodajte kodo za povezavo s posrednikom MQTT
+    - Dodajte kodo za objavljanje telemetrije
 
-    > ⚠️ Oglejte si [navodila za povezavo z MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) in [navodila za pošiljanje telemetrije](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) iz lekcije 4, če je potrebno.
+    > ⚠️ Po potrebi si oglejte [navodila za povezovanje z MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) in [navodila za pošiljanje telemetrije](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) iz 4. lekcije.
 
 1. Prepričajte se, da `client_name` odraža ime tega projekta:
 
@@ -28,22 +28,22 @@ Programirajte napravo, da objavi podatke o temperaturi.
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. Za telemetrijo namesto pošiljanja vrednosti svetlobe pošljite vrednost temperature, prebrano s senzorja DHT, v lastnosti JSON dokumenta, imenovani `temperature`:
+1. Namesto vrednosti svetlobe v telemetrijo pošljite temperaturno vrednost, odčitano s senzorja DHT, v lastnosti dokumenta JSON z imenom `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. Vrednosti temperature ni treba brati zelo pogosto - v kratkem času se ne bo veliko spremenila, zato nastavite `time.sleep` na 10 minut:
+1. Temperaturne vrednosti ni treba odčitavati pogosto – v kratkem času se ne bo veliko spremenila, zato nastavite `time.sleep` na 10 minut:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 Funkcija `sleep` sprejme čas v sekundah, zato je za lažje branje vrednost podana kot rezultat izračuna. 60 sekund v minuti, torej 10 x (60 sekund v minuti) daje 10-minutno zakasnitev.
+    > 💁 Funkcija `sleep` sprejme čas v sekundah, zato je za lažje branje vrednost podana kot rezultat izračuna. V minuti je 60 s, zato 10 × (60 s v minuti) pomeni 10-minutni zamik.
 
-1. Zaženite kodo na enak način, kot ste zagnali kodo iz prejšnjega dela naloge. Če uporabljate virtualno IoT napravo, se prepričajte, da je aplikacija CounterFit zagnana in da so senzorji za vlago in temperaturo ustvarjeni na pravilnih pinih.
+1. Zaženite kodo tako, kot ste zagnali kodo iz prejšnjega dela naloge. Če uporabljate navidezno napravo IoT, se prepričajte, da se izvaja aplikacija CounterFit in da sta senzorja vlažnosti in temperature ustvarjena na pravilnih nožicah.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Programirajte napravo, da objavi podatke o temperaturi.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) ali v mapi [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi).
+> 💁 To kodo najdete v mapi [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) ali v mapi [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) mapi.
 
-😀 Uspešno ste objavili temperaturo kot telemetrijo iz vaše naprave.
+😀 Uspešno ste objavili temperaturo kot telemetrijo iz svoje naprave.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

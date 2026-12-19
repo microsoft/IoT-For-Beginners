@@ -1,58 +1,58 @@
 # Geografske ograje
 
-![Sketchnote pregled te lekcije](../../../../../translated_images/sl/lesson-14.63980c5150ae3c15.webp)
+![Shematski pregled te lekcije](../../../../../translated_images/sl/lesson-14.63980c5150ae3c15.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliko za večjo različico.
+> Shematska ilustracija: [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-Ta video ponuja pregled geografskih ograj in njihove uporabe v Azure Maps, kar bo obravnavano v tej lekciji:
+Ta videoposnetek ponuja pregled geografskih ograj in njihove uporabe v storitvi Azure Maps. Te teme bomo obravnavali v tej lekciji:
 
-[![Geografske ograje z Azure Maps iz oddaje Microsoft Developer IoT](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Geografske ograje z Azure Maps v oddaji Microsoft Developer IoT](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Kliknite zgornjo sliko za ogled videa
+> 🎥 Kliknite zgornjo sliko za ogled videoposnetka
 
-## Predhodni kviz
+## Kviz pred lekcijo
 
-[Predhodni kviz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Kviz pred lekcijo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Uvod
 
-V zadnjih treh lekcijah ste uporabili IoT za lociranje tovornjakov, ki prevažajo vaše pridelke z vaše kmetije do predelovalnega centra. Zajeli ste GPS podatke, jih poslali v oblak za shranjevanje in jih vizualizirali na zemljevidu. Naslednji korak za povečanje učinkovitosti vaše dobavne verige je prejem opozorila, ko se tovornjak približuje predelovalnemu centru, da je ekipa pripravljena z viličarji in drugo opremo takoj, ko vozilo prispe. Na ta način lahko hitro razložijo tovornjak, vi pa ne plačujete za čakanje tovornjaka in voznika.
+V zadnjih treh lekcijah ste z uporabo interneta stvari spremljali tovornjake, ki prevažajo vaše pridelke s kmetije v predelovalni obrat. Zabeležili ste podatke GPS, jih poslali v oblak, kjer so se shranili, in jih prikazali na zemljevidu. Naslednji korak pri povečanju učinkovitosti dobavne verige je, da prejmete opozorilo, ko se tovornjak približuje predelovalnemu obratu, da se lahko ekipa, ki bo raztovorila tovor, pravočasno pripravi z viličarji in drugo opremo. Tako lahko tovor hitro raztovorijo, vi pa ne plačujete za čakanje tovornjaka in voznika.
 
-V tej lekciji se boste naučili o geografskih ograjah - določenih geosocialnih območjih, kot je območje znotraj 2 km vožnje od predelovalnega centra, in kako preveriti, ali so GPS koordinate znotraj ali zunaj geografske ograje, da lahko ugotovite, ali je vaš GPS senzor prispel ali zapustil območje.
+V tej lekciji boste spoznali geografske ograje – določena geografska območja, na primer območje, oddaljeno največ 2 minuti vožnje od predelovalnega obrata – in se naučili preveriti, ali so koordinate GPS znotraj ali zunaj geografske ograje, da boste lahko ugotovili, ali je vaš senzor GPS prispel na območje ali ga zapustil.
 
 V tej lekciji bomo obravnavali:
 
-* [Kaj so geografske ograje](../../../../../3-transport/lessons/4-geofences)
-* [Določanje geografske ograje](../../../../../3-transport/lessons/4-geofences)
-* [Preverjanje točk glede na geografsko ograjo](../../../../../3-transport/lessons/4-geofences)
-* [Uporaba geografskih ograj iz strežniške kode](../../../../../3-transport/lessons/4-geofences)
+* [Kaj so geografske ograje](#what-are-geofences)
+* [Določanje geografske ograje](#defining-a-geofence)
+* [Preverjanje točk glede na geografsko ograjo](#testing-points-against-a-geofence)
+* [Uporaba geografskih ograj v brezstrežniški kodi](#use-geofences-from-serverless-code)
 
-> 🗑 To je zadnja lekcija v tem projektu, zato po zaključku te lekcije in naloge ne pozabite počistiti svojih oblačnih storitev. Storitve boste potrebovali za dokončanje naloge, zato se prepričajte, da jo najprej dokončate.
+> 🗑 To je zadnja lekcija v tem projektu, zato po končani lekciji in nalogi ne pozabite počistiti svojih storitev v oblaku. Storitve boste potrebovali za dokončanje naloge, zato jo najprej dokončajte.
 >
-> Če je potrebno, si oglejte [vodnik za čiščenje projekta](../../../clean-up.md) za navodila, kako to storiti.
+> Po potrebi si oglejte [vodnik za čiščenje projekta](../../../clean-up.md) z navodili, kako to storiti.
 
 ## Kaj so geografske ograje
 
-Geografska ograja je virtualni obod za resnično geografsko območje. Geografske ograje so lahko krogi, določeni kot točka in radij (na primer krog s premerom 100 m okoli stavbe), ali poligon, ki pokriva območje, kot je šolska cona, mestne meje ali univerzitetni ali pisarniški kampus.
+Geografska ograja je navidezna meja resničnega geografskega območja. Geografske ograje so lahko krogi, določeni s točko in polmerom (na primer krog s premerom 100 m okoli stavbe), ali poligoni, ki pokrivajo območje, kot je šolsko območje, meja mesta ali univerzitetni oziroma poslovni kampus.
 
-![Primeri geografskih ograj, ki prikazujejo krožno ograjo okoli Microsoftove trgovine in poligonsko ograjo okoli zahodnega kampusa Microsofta](../../../../../translated_images/sl/geofence-examples.172fbc534665769f.webp)
+![Primeri geografskih ograj: krožna geografska ograja okoli trgovine Microsoft Company Store in poligonska geografska ograja okoli zahodnega kampusa Microsofta](../../../../../translated_images/sl/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Morda ste že uporabljali geografske ograje, ne da bi to vedeli. Če ste nastavili opomnik z aplikacijo za opomnike iOS ali Google Keep na podlagi lokacije, ste uporabili geografsko ograjo. Te aplikacije nastavijo geografsko ograjo na podlagi podane lokacije in vas opozorijo, ko vaš telefon vstopi v geografsko ograjo.
+> 💁 Geografske ograje ste morda že uporabljali, ne da bi se tega zavedali. Če ste v aplikaciji Opomniki za iOS ali Google Keep nastavili opomnik na podlagi lokacije, ste uporabili geografsko ograjo. Ti aplikaciji na podlagi navedene lokacije nastavita geografsko ograjo in vas opozorita, ko telefon vstopi vanjo.
 
 Obstaja veliko razlogov, zakaj bi želeli vedeti, ali je vozilo znotraj ali zunaj geografske ograje:
 
-* Priprava na razkladanje - prejem obvestila, da je vozilo prispelo na lokacijo, omogoča ekipi, da se pripravi na razkladanje vozila, kar zmanjša čas čakanja vozila. To lahko vozniku omogoči več dostav na dan z manj čakanja.
-* Davčna skladnost - nekatere države, kot je Nova Zelandija, zaračunavajo cestne davke za dizelska vozila na podlagi teže vozila, ko vozijo le po javnih cestah. Uporaba geografskih ograj omogoča sledenje prevoženim kilometrom po javnih cestah v primerjavi z zasebnimi cestami na lokacijah, kot so kmetije ali gozdarska območja.
-* Spremljanje kraje - če bi vozilo moralo ostati na določenem območju, kot je kmetija, in zapusti geografsko ograjo, je morda bilo ukradeno.
-* Skladnost z lokacijo - nekateri deli delovišča, kmetije ali tovarne so lahko prepovedani za določena vozila, na primer za vozila, ki prevažajo umetna gnojila in pesticide, da se izognejo poljem z ekološkimi pridelki. Če se vstopi v geografsko ograjo, je vozilo zunaj skladnosti in voznik je lahko obveščen.
+* Priprava na raztovarjanje – obvestilo o prihodu vozila na lokacijo omogoča ekipi, da se pripravi na raztovarjanje in tako skrajša čas čakanja vozila. Voznik lahko tako v enem dnevu opravi več dostav in manj časa čaka.
+* Upoštevanje davčnih predpisov – nekatere države, na primer Nova Zelandija, zaračunavajo cestni davek za dizelska vozila glede na maso vozila, vendar samo med vožnjo po javnih cestah. Z geografskimi ograjami lahko spremljate razdaljo, prevoženo po javnih cestah, in jo ločite od razdalje na zasebnih cestah na lokacijah, kot so kmetije ali gozdna območja.
+* Spremljanje kraje – če bi moralo vozilo ostati na določenem območju, na primer na kmetiji, pa zapusti geografsko ograjo, je bilo morda ukradeno.
+* Upoštevanje omejitev lokacije – nekateri deli delovišča, kmetije ali tovarne so lahko prepovedani za določena vozila; vozila, ki prevažajo umetna gnojila in pesticide, na primer ne smejo na polja z ekološkimi pridelki. Če vozilo vstopi na tako območje, krši omejitve, zato je mogoče obvestiti voznika.
 
-✅ Ali lahko pomislite na druge uporabe geografskih ograj?
+✅ Se lahko domislite še kakšne uporabe geografskih ograj?
 
-Azure Maps, storitev, ki ste jo uporabili v prejšnji lekciji za vizualizacijo GPS podatkov, vam omogoča, da določite geografske ograje in nato preverite, ali je točka znotraj ali zunaj geografske ograje.
+Azure Maps, storitev, ki ste jo v prejšnji lekciji uporabili za prikaz podatkov GPS, omogoča določanje geografskih ograj in preverjanje, ali je točka znotraj ali zunaj geografske ograje.
 
 ## Določanje geografske ograje
 
-Geografske ograje so določene z uporabo GeoJSON, enako kot točke, ki so bile dodane na zemljevid v prejšnji lekciji. V tem primeru namesto `FeatureCollection` točk vsebuje `FeatureCollection` s poligonom.
+Geografske ograje so določene z GeoJSON, enako kot točke, dodane na zemljevid v prejšnji lekciji. V tem primeru namesto `FeatureCollection` z `Point` vrednostmi dobimo `FeatureCollection` z `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geografske ograje so določene z uporabo GeoJSON, enako kot točke, ki so bile d
 }
 ```
 
-Vsaka točka na poligonu je določena kot par dolžine in širine v polju, te točke pa so v polju, ki je nastavljeno kot `coordinates`. V `Point` v prejšnji lekciji je bil `coordinates` polje, ki je vsebovalo 2 vrednosti, širino in dolžino, za `Polygon` pa je polje polj, ki vsebuje 2 vrednosti, dolžino in širino.
+Vsaka točka poligona je določena kot par zemljepisne dolžine in širine v polju, te točke pa so v polju, ki je nastavljeno kot `coordinates`. V `Point` iz prejšnje lekcije je bil `coordinates` polje z dvema vrednostma, zemljepisno širino in dolžino, za `Polygon` pa je polje polj, ki vsebujejo po dve vrednosti: zemljepisno dolžino in širino.
 
-> 💁 Zapomnite si, GeoJSON uporablja `dolžino, širino` za točke, ne `širino, dolžino`.
+> 💁 Ne pozabite, GeoJSON za točke uporablja `longitude, latitude` , ne pa `latitude, longitude`
 
-Poligonovo polje koordinat vedno vsebuje 1 vnos več kot število točk na poligonu, pri čemer je zadnji vnos enak prvemu, kar zapre poligon. Na primer, za pravokotnik bi bilo 5 točk.
+Polje koordinat poligona ima vedno en element več, kot je točk poligona; zadnji element je enak prvemu, s čimer se poligon sklene. Pravokotnik ima na primer 5 točk.
 
 ![Pravokotnik s koordinatami](../../../../../translated_images/sl/polygon-points.302193da381cb415.webp)
 
-Na zgornji sliki je pravokotnik. Koordinate poligona se začnejo zgoraj levo pri 47,-122, nato se premaknejo desno na 47,-121, nato navzdol na 46,-121, nato desno na 46, -122, nato nazaj gor na začetno točko pri 47, -122. To daje poligonu 5 točk - zgoraj levo, zgoraj desno, spodaj desno, spodaj levo, nato zgoraj levo, da ga zapre.
+Na zgornji sliki je pravokotnik. Koordinate poligona se začnejo zgoraj levo pri 47,-122, nato se premaknejo desno na 47,-121, navzdol na 46,-121, desno na 46,-122 in nazaj navzgor na začetno točko 47,-122. Poligon ima tako 5 točk – zgoraj levo, zgoraj desno, spodaj desno, spodaj levo in nato znova zgoraj levo, da se sklene.
 
-✅ Poskusite ustvariti GeoJSON poligon okoli svojega doma ali šole. Uporabite orodje, kot je [GeoJSON.io](https://geojson.io/).
+✅ Poskusite ustvariti poligon GeoJSON okoli svojega doma ali šole. Uporabite orodje, kot je [GeoJSON.io](https://geojson.io/).
 
-### Naloga - določanje geografske ograje
+### Naloga – določite geografsko ograjo
 
-Za uporabo geografske ograje v Azure Maps jo je najprej treba naložiti v vaš Azure Maps račun. Ko je naložena, boste prejeli edinstven ID, ki ga lahko uporabite za preverjanje točke glede na geografsko ograjo. Za nalaganje geografskih ograj v Azure Maps morate uporabiti spletni API za zemljevide. Klic spletnega API-ja Azure Maps lahko izvedete z orodjem, imenovanim [curl](https://curl.se).
+Če želite uporabiti geografsko ograjo v Azure Maps, jo morate najprej naložiti v svoj račun Azure Maps. Po nalaganju boste prejeli enolični ID, s katerim lahko preverite točko glede na geografsko ograjo. Za nalaganje geografskih ograj v Azure Maps morate uporabiti spletni API za zemljevide. Spletni API Azure Maps lahko pokličete z orodjem [curl](https://curl.se).
 
-> 🎓 Curl je orodje ukazne vrstice za izvajanje zahtevkov proti spletnim končnim točkam
+> 🎓 Curl je orodje ukazne vrstice za pošiljanje zahtev spletnim končnim točkam
 
-1. Če uporabljate Linux, macOS ali novejšo različico Windows 10, imate curl verjetno že nameščen. Za preverjanje zaženite naslednje iz terminala ali ukazne vrstice:
+1. Če uporabljate Linux, macOS ali novejšo različico sistema Windows 10, je curl verjetno že nameščen. V terminalu ali ukazni vrstici zaženite naslednje, da to preverite:
 
     ```sh
     curl --version
     ```
 
-    Če ne vidite informacij o različici za curl, ga boste morali namestiti s [strani za prenose curl](https://curl.se/download.html).
+    Če se informacije o različici orodja curl ne prikažejo, ga morate namestiti s strani [za prenose orodja curl](https://curl.se/download.html).
 
-    > 💁 Če ste izkušeni z orodjem Postman, ga lahko uporabite namesto tega, če želite.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Ustvarite datoteko GeoJSON, ki vsebuje poligon. To boste testirali z vašim GPS senzorjem, zato ustvarite poligon okoli vaše trenutne lokacije. Lahko ga ustvarite ročno z urejanjem zgornjega primera GeoJSON ali uporabite orodje, kot je [GeoJSON.io](https://geojson.io).
+1. Ustvarite datoteko GeoJSON s poligonom. Preizkusili ga boste s senzorjem GPS, zato ustvarite poligon okoli svoje trenutne lokacije. Lahko ga ustvarite ročno tako, da uredite zgornji primer GeoJSON, ali pa uporabite orodje, kot je [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON mora vsebovati `FeatureCollection`, ki vsebuje `Feature` z `geometry` tipa `Polygon`.
+    GeoJSON mora vsebovati `FeatureCollection`, ki vsebuje `Feature` z `geometry` vrste `Polygon`.
 
-    Prav tako **MORATE** dodati element `properties` na isti ravni kot element `geometry`, ta pa mora vsebovati `geometryId`:
+    Dodati **MORATE** tudi element `properties` na isti ravni kot element `geometry` , ta pa mora vsebovati `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Za uporabo geografske ograje v Azure Maps jo je najprej treba naložiti v vaš A
     }
     ```
 
-    Če uporabljate [GeoJSON.io](https://geojson.io/), boste morali ta element ročno dodati v prazen element `properties`, bodisi po prenosu datoteke JSON bodisi v urejevalniku JSON v aplikaciji.
+    Če uporabite [GeoJSON.io](https://geojson.io/), boste morali ta element ročno dodati v prazen element `properties` – bodisi po prenosu datoteke JSON bodisi v urejevalniku JSON v aplikaciji.
 
-    Ta `geometryId` mora biti edinstven v tej datoteki. Več geografskih ograj lahko naložite kot več `Features` v `FeatureCollection` v isti datoteki GeoJSON, dokler ima vsaka drugačen `geometryId`. Poligoni lahko imajo isti `geometryId`, če so naloženi iz druge datoteke ob drugem času.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Shranite to datoteko kot `geofence.json` in se v terminalu ali konzoli pomaknite do mesta, kjer je shranjena.
+1. Datoteko shranite kot `geofence.json`, nato pa v terminalu ali konzoli odprite mesto, kamor ste jo shranili.
 
-1. Zaženite naslednji ukaz curl za ustvarjanje GeoFence:
+1. Za ustvarjanje geografske ograje zaženite naslednji ukaz curl:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ Za uporabo geografske ograje v Azure Maps jo je najprej treba naložiti v vaš A
          --data @geofence.json
     ```
 
-    Zamenjajte `<subscription_key>` v URL-ju z API ključem za vaš Azure Maps račun.
+    Zamenjajte `<subscription_key>` v URL-ju s ključem API za svoj račun Azure Maps.
 
-    URL se uporablja za nalaganje podatkov zemljevida prek API-ja `https://atlas.microsoft.com/mapData/upload`. Klic vključuje parameter `api-version`, da določi, kateri API Azure Maps uporabiti, kar omogoča spreminjanje API-ja skozi čas ob ohranjanju združljivosti za nazaj. Format podatkov, ki se nalaga, je nastavljen na `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    To bo izvedlo zahtevo POST na API za nalaganje in vrnilo seznam odgovornih glave, ki vključuje glavo, imenovano `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Za uporabo geografske ograje v Azure Maps jo je najprej treba naložiti v vaš A
     content-length: 0
     ```
 
-    > 🎓 Pri klicanju spletne končne točke lahko parametre klica posredujete tako, da dodate `?`, ki mu sledijo pari ključ-vrednost kot `key=value`, pri čemer pare ključ-vrednost ločite z `&`.
+    > 🎓 Pri klicu spletne končne točke lahko klicu posredujete parametre tako, da dodate `?` nato pa pare ključ-vrednost kot `key=value`, pri čemer pare ključ-vrednost ločite z `&`.
 
-1. Azure Maps tega ne obdela takoj, zato boste morali preveriti, ali je zahteva za nalaganje končana, tako da uporabite URL, podan v glavi `location`. Izvedite zahtevo GET na to lokacijo, da preverite stanje. Na konec URL-ja `location` boste morali dodati svoj naročniški ključ, tako da dodate `&subscription-key=<subscription_key>` na konec, pri čemer `<subscription_key>` zamenjate z API ključem za vaš Azure Maps račun. Zaženite naslednji ukaz:
+1. Azure Maps tega ne obdela takoj, zato morate z URL-jem iz glave `location` preveriti, ali je zahteva za prenos končana. Na ta naslov pošljite zahtevo GET in preverite stanje. Na konec naslova `location` morate dodati naročniški ključ tako, da dodate `&subscription-key=<subscription_key>` na konec in zamenjate `<subscription_key>` s ključem API za svoj račun Azure Maps. Zaženite naslednji ukaz:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Zamenjajte `<location>` z vrednostjo glave `location` in `<subscription_key>` z API ključem za vaš Azure Maps račun.
+    Zamenjajte `<location>` z vrednostjo iz glave `location` , `<subscription_key>` pa s ključem API za svoj račun Azure Maps.
 
 1. Preverite vrednost `status` v odgovoru. Če ni `Succeeded`, počakajte minuto in poskusite znova.
 
-1. Ko se stanje vrne kot `Succeeded`, si oglejte `resourceLocation` iz odgovora. Ta vsebuje podrobnosti o edinstvenem ID-ju (znanem kot UDID) za GeoJSON objekt. UDID je vrednost po `metadata/`, brez `api-version`. Na primer, če je `resourceLocation` bil:
+1. Ko se stanje vrne kot `Succeeded`, preverite `resourceLocation` iz odgovora. Vsebuje podrobnosti o enoličnem ID-ju (znanem kot UDID) za objekt GeoJSON. UDID je vrednost za `metadata/`, brez vključenega `api-version`. Če je bil na primer `resourceLocation` takšen:
 
     ```json
     {
@@ -187,69 +187,70 @@ Za uporabo geografske ograje v Azure Maps jo je najprej treba naložiti v vaš A
     }
     ```
 
-    Potem bi bil UDID `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    bi bil UDID `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Shranite kopijo tega UDID, saj ga boste potrebovali za testiranje geografske ograje.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
 ## Preverjanje točk glede na geografsko ograjo
 
-Ko je poligon naložen v Azure Maps, lahko preverite točko, da vidite, ali je znotraj ali zunaj geografske ograje. To storite tako, da izvedete zahtevo spletnega API-ja, pri čemer posredujete UDID geografske ograje ter širino in dolžino točke za testiranje.
+Ko je poligon naložen v Azure Maps, lahko preverite, ali je točka znotraj ali zunaj geografske ograje. To storite tako, da pošljete zahtevo spletnemu API-ju ter navedete UDID geografske ograje in zemljepisno širino ter dolžino točke, ki jo želite preveriti.
 
-Pri izvedbi te zahteve lahko posredujete tudi vrednost, imenovano `searchBuffer`. Ta pove API-ju Maps, kako natančen naj bo pri vračanju rezultatov. Razlog za to je, da GPS ni popolnoma natančen, včasih pa so lokacije lahko odmaknjene za metre ali več. Privzeta vrednost za iskalni buffer je 50 m, vendar lahko nastavite vrednosti od 0 m do 500 m.
+Pri tej zahtevi lahko posredujete tudi vrednost, imenovano `searchBuffer`. Ta API-ju Maps pove, kako natančni naj bodo vrnjeni rezultati. To je potrebno, ker GPS ni povsem natančen in lahko lokacije včasih odstopajo za več metrov. Privzeta vrednost iskalnega območja je 50 m, lahko pa nastavite vrednost od 0 m do 500 m.
 
-Ko so rezultati vrnjeni iz klica API-ja, je eden od delov rezultata `distance`, izmerjen do najbližje točke na robu geografske ograje, s pozitivno vrednostjo, če je točka zunaj geografske ograje, negativno, če je znotraj geografske ograje. Če je ta razdalja manjša od iskalnega bufferja, se vrne dejanska razdalja v metrih, sicer je vrednost 999 ali -999. 999 pomeni, da je točka zunaj geografske ograje za več kot iskalni buffer, -999 pomeni, da je znotraj geografske ograje za več kot iskalni buffer.
+Ko API vrne rezultate, je eden od njihovih delov `distance` izmerjena do najbližje točke na robu geografske ograje; vrednost je pozitivna, če je točka zunaj ograje, in negativna, če je znotraj nje. Če je ta razdalja manjša od iskalnega območja, je dejanska razdalja vrnjena v metrih; sicer je vrednost 999 ali -999. Vrednost 999 pomeni, da je točka zunaj geografske ograje in od nje oddaljena več, kot znaša iskalno območje; vrednost -999 pomeni, da je znotraj ograje in od nje oddaljena več, kot znaša iskalno območje.
 
-![Geografska ograja z iskalnim bufferjem 50 m okoli nje](../../../../../translated_images/sl/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Geografska ograja z iskalnim območjem 50 m okoli nje](../../../../../translated_images/sl/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Na zgornji sliki ima geografska ograja iskalni buffer 50 m.
+Na zgornji sliki je geografska ograja z iskalnim območjem 50 m.
 
-* Točka v središču geografske ograje, dobro znotraj iskalnega bufferja, ima razdaljo **-999**
-* Točka dobro zunaj iskalnega bufferja ima razdaljo **999**
-* Točka znotraj geografske ograje in znotraj iskalnega bufferja, 6 m od geografske ograje, ima razdaljo **6 m**
-* Točka zunaj geografske ograje in znotraj iskalnega bufferja, 39 m od geografske ograje, ima razdaljo **39 m**
+* Točka v središču geografske ograje, daleč znotraj iskalnega območja, ima razdaljo **-999**
+* Točka daleč zunaj iskalnega območja ima razdaljo **999**
+* Točka znotraj geografske ograje in iskalnega območja, 6 m od geografske ograje, ima razdaljo **6 m**
+* Točka zunaj geografske ograje in znotraj iskalnega območja, 39 m od geografske ograje, ima razdaljo **39 m**
 
-Pomembno je poznati razdaljo do roba geografske ograje in to kombinirati z drugimi informacijami, kot so drugi GPS odčitki, hitrost in podatki o cestah, pri sprejemanju odločitev na podlagi lokacije vozila.
+Pomembno je poznati razdaljo do roba geografske ograje ter pri odločanju na podlagi lokacije vozila upoštevati tudi druge podatke, kot so druge meritve GPS, hitrost in podatki o cestah.
 
-Na primer, predstavljajte si GPS odčitke, ki kažejo, da je vozilo vozilo po cesti, ki poteka ob geografski ograji. Če je en sam GPS odčitek nenatančen in postavi vozilo znotraj geografske ograje, kljub temu da ni dostopa za vozila, ga je mogoče prezreti.
+Predstavljajte si na primer, da meritve GPS kažejo, da se vozilo vozi po cesti, ki poteka tik ob geografski ograji. Če je ena sama meritev GPS nenatančna in pokaže, da je vozilo znotraj geografske ograje, čeprav do tja ni mogoče priti z vozilom, lahko to meritev prezrete.
 
-![GPS sled, ki prikazuje vozilo, ki prečka kampus Microsofta na 520, z GPS odčitki vzdolž ceste, razen enega na kampusu, znotraj geografske ograje](../../../../../translated_images/sl/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-Na zgornji sliki je geografska ograja nad delom kampusa Microsoft. Rdeča črta prikazuje tovornjak, ki vozi po cesti 520, s krogi, ki označujejo GPS odčitke. Večina teh odčitkov je natančnih in se nahaja ob cesti 520, z enim nenatančnim odčitkom znotraj geografske ograje. Ta odčitek ne more biti pravilen – ni cest, po katerih bi se tovornjak nenadoma odmaknil od ceste 520 na kampus, nato pa se vrnil na cesto 520. Koda, ki preverja to geografsko ograjo, bo morala upoštevati prejšnje odčitke, preden ukrepa na podlagi rezultatov testa geografske ograje.
+![Pot GPS, ki prikazuje vozilo, ki pelje mimo Microsoftovega kampusa po cesti 520, z odčitki GPS vzdolž ceste, razen enega na kampusu, znotraj geografske ograje](../../../../../translated_images/sl/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Katere dodatne podatke bi potrebovali za preverjanje, ali je GPS odčitek lahko veljaven?
+Na zgornji sliki je geografska ograja čez del Microsoftovega kampusa. Rdeča črta prikazuje tovornjak, ki vozi po cesti 520, krogi pa označujejo odčitke GPS. Večina teh je točnih in vzdolž ceste 520, en odčitek pa je netočen in znotraj geografske ograje. Ta odčitek ne more biti pravilen – ni cest, po katerih bi tovornjak nenadoma zavil s ceste 520 na kampus in se nato vrnil na cesto 520. Koda, ki preverja to geografsko ograjo, bo morala pred ukrepanjem na podlagi rezultatov preverjanja upoštevati predhodne odčitke.
 
-### Naloga - testiranje točk glede na geografsko ograjo
+✅ Katere dodatne podatke bi morali preveriti, da bi ugotovili, ali je odčitek GPS mogoče šteti za točnega?
 
-1. Začnite z izdelavo URL-ja za poizvedbo spletnega API-ja. Format je:
+### Naloga – preverjanje točk glede na geografsko ograjo
+
+1. Najprej sestavite URL za poizvedbo spletnemu API-ju. Oblika je:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    Zamenjajte `<subscription_key>` z API ključem za vaš račun Azure Maps.
+    Zamenjajte `<subscription_key>` s ključem API-ja za svoj račun Azure Maps.
 
-    Zamenjajte `<UDID>` z UDID geografske ograje iz prejšnje naloge.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Zamenjajte `<lat>` in `<lon>` z zemljepisno širino in dolžino, ki ju želite testirati.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Ta URL uporablja API `https://atlas.microsoft.com/spatial/geofence/json` za poizvedbo geografske ograje, definirane z GeoJSON. Cilja na različico API-ja `1.0`. Parameter `deviceId` je obvezen in mora biti ime naprave, iz katere prihajata zemljepisna širina in dolžina.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Privzeti iskalni buffer je 50 m, kar lahko spremenite z dodajanjem dodatnega parametra `searchBuffer=<distance>`, kjer nastavite `<distance>` na razdaljo iskalnega bufferja v metrih, od 0 do 500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Uporabite curl za izvedbo GET zahteve na ta URL:
+1. S curl pošljite zahtevo GET na ta URL:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Če dobite odzivno kodo `BadRequest` z napako:
+    > 💁 Če prejmete odzivno kodo `BadRequest`, z napako:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > potem vaš GeoJSON manjka odsek `properties` z `geometryId`. Popraviti boste morali GeoJSON, nato ponoviti zgornje korake za ponovno nalaganje in pridobitev novega UDID.
+    > potem v vašem GeoJSON-u manjka razdelek `properties` z `geometryId`. Popraviti boste morali GeoJSON, nato pa ponoviti zgornje korake, da ga znova naložite in pridobite nov UDID.
 
-1. Odziv bo vseboval seznam `geometries`, enega za vsak poligon, definiran v GeoJSON, uporabljenem za ustvarjanje geografske ograje. Vsaka geometrija ima 3 zanimiva polja: `distance`, `nearestLat` in `nearestLon`.
+1. Odziv bo vseboval seznam `geometries`, po enega za vsak poligon, določen v GeoJSON-u, uporabljenem za ustvarjanje geografske ograje. Vsaka geometrija vsebuje 3 pomembna polja, `distance`, `nearestLat` in `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Na zgornji sliki je geografska ograja nad delom kampusa Microsoft. Rdeča črta 
     }
     ```
 
-    * `nearestLat` in `nearestLon` sta zemljepisna širina in dolžina točke na robu geografske ograje, ki je najbližja testirani lokaciji.
+    * `nearestLat` in `nearestLon` sta zemljepisna širina in dolžina točke na robu geografske ograje, ki je najbližje preverjani lokaciji.
 
-    * `distance` je razdalja od testirane lokacije do najbližje točke na robu geografske ograje. Negativne vrednosti pomenijo znotraj geografske ograje, pozitivne zunaj. Ta vrednost bo manjša od 50 (privzeti iskalni buffer) ali 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
 1. To večkrat ponovite z lokacijami znotraj in zunaj geografske ograje.
 
-## Uporaba geografskih ograj iz strežniške kode
+## Uporaba geografskih ograj v kodi brez strežnika
 
-Zdaj lahko dodate nov sprožilec v vašo aplikacijo Functions za testiranje podatkov GPS dogodkov IoT Hub glede na geografsko ograjo.
+Zdaj lahko v aplikacijo Functions dodate nov sprožilec za preverjanje podatkov dogodkov GPS iz IoT Huba glede na geografsko ograjo.
 
-### Potrošniške skupine
+### Skupine porabnikov
 
-Kot se spomnite iz prejšnjih lekcij, IoT Hub omogoča ponovno predvajanje dogodkov, ki so bili prejeti v hub, vendar niso obdelani. Kaj pa, če se poveže več sprožilcev? Kako bo vedel, kateri je obdelal katere dogodke?
+Kot se boste spomnili iz prejšnjih lekcij, vam IoT Hub omogoča ponovno predvajanje dogodkov, ki jih je prejel, vendar še niso bili obdelani. Toda kaj bi se zgodilo, če bi se povezalo več sprožilcev? Kako bo vedel, kateri sprožilec je obdelal katere dogodke?
 
-Odgovor je, da ne more! Namesto tega lahko definirate več ločenih povezav za branje dogodkov, pri čemer vsaka upravlja ponovno predvajanje neprebranih sporočil. Te se imenujejo *potrošniške skupine*. Ko se povežete z endpointom, lahko določite, katero potrošniško skupino želite uporabiti. Vsaka komponenta vaše aplikacije se bo povezala z drugo potrošniško skupino.
+Odgovor je, da tega ne more vedeti! Namesto tega lahko določite več ločenih povezav za branje dogodkov, vsaka pa lahko upravlja ponovno predvajanje neprebranih sporočil. Te se imenujejo *skupine porabnikov*. Ko se povežete s končno točko, lahko določite, s katero skupino porabnikov se želite povezati. Vsaka komponenta vaše aplikacije se bo povezala z drugo skupino porabnikov
 
-![En IoT Hub s 3 potrošniškimi skupinami, ki razdeljujejo ista sporočila na 3 različne funkcijske aplikacije](../../../../../translated_images/sl/consumer-groups.a3262e26fc27ba20.webp)
+![En IoT Hub s 3 skupinami porabnikov, ki ista sporočila posredujejo 3 različnim aplikacijam Functions](../../../../../translated_images/sl/consumer-groups.a3262e26fc27ba20.webp)
 
-Teoretično se lahko do 5 aplikacij poveže z vsako potrošniško skupino, in vse bodo prejele sporočila, ko prispejo. Najboljša praksa je, da vsaka aplikacija dostopa do ene potrošniške skupine, da se izognete podvajanju obdelave sporočil in zagotovite, da so ob ponovnem zagonu vsa sporočila v čakalni vrsti pravilno obdelana. Na primer, če bi zagnali svojo aplikacijo Functions lokalno, hkrati pa jo izvajali v oblaku, bi obe obdelovali sporočila, kar bi vodilo do podvojenih blobov, shranjenih v računu za shranjevanje.
+Teoretično se lahko z vsako skupino porabnikov poveže do 5 aplikacij, ki bodo vse prejele sporočila, ko prispejo. Priporočljivo je, da do vsake skupine porabnikov dostopa le ena aplikacija, da se izognete podvojeni obdelavi sporočil in zagotovite pravilno obdelavo vseh sporočil v čakalni vrsti po ponovnem zagonu. Če bi na primer aplikacijo Functions zagnali lokalno in hkrati v oblaku, bi obe obdelovali sporočila, kar bi povzročilo podvojene bloke, shranjene v računu za shranjevanje.
 
-Če pregledate datoteko `function.json` za sprožilec IoT Hub, ki ste ga ustvarili v prejšnji lekciji, boste videli potrošniško skupino v odseku sprožilca dogodkov Event Hub:
+Če pregledate datoteko `function.json` za sprožilec IoT Huba, ki ste ga ustvarili v prejšnji lekciji, boste v razdelku vezave sprožilca event hub videli skupino porabnikov:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Ko ustvarite IoT Hub, se privzeto ustvari potrošniška skupina `$Default`. Če želite dodati dodatni sprožilec, lahko to storite z novo potrošniško skupino.
+Ko ustvarite IoT Hub, je privzeto ustvarjena `$Default` skupina porabnikov. Če želite dodati dodaten sprožilec, ga lahko dodate z novo skupino porabnikov.
 
-> 💁 V tej lekciji boste uporabili drugo funkcijo za testiranje geografske ograje kot tisto, ki se uporablja za shranjevanje podatkov GPS. To je prikaz uporabe potrošniških skupin in ločevanja kode za lažje branje in razumevanje. V produkcijski aplikaciji obstaja veliko načinov, kako bi to lahko zasnovali – združitev obeh v eno funkcijo, uporaba sprožilca na računu za shranjevanje za zagon funkcije za preverjanje geografske ograje ali uporaba več funkcij. Ni 'pravega načina', odvisno je od preostale aplikacije in vaših potreb.
+> 💁 V tej lekciji boste za preverjanje geografske ograje uporabili drugo funkcijo kot tisto, ki shranjuje podatke GPS. Tako boste spoznali uporabo skupin porabnikov in ločevanje kode, da jo boste lažje brali in razumeli. V produkcijski aplikaciji jo lahko zasnujete na več načinov – obe opravili lahko postavite v eno funkcijo, uporabite sprožilec v računu za shranjevanje, ki za preverjanje geografske ograje zažene funkcijo, ali pa uporabite več funkcij. Ni »pravilnega načina«; odvisen je od preostalega dela aplikacije in vaših potreb.
 
-### Naloga - ustvarite novo potrošniško skupino
+### Naloga – ustvarjanje nove skupine porabnikov
 
-1. Za ustvarjanje nove potrošniške skupine z imenom `geofence` za vaš IoT Hub zaženite naslednji ukaz:
+1. Zaženite naslednji ukaz, da za svoj IoT Hub ustvarite novo skupino porabnikov z imenom `geofence` :
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za vaš IoT Hub.
+    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za svoj IoT Hub.
 
-1. Če želite videti vse potrošniške skupine za IoT Hub, zaženite naslednji ukaz:
+1. Če si želite ogledati vse skupine porabnikov za IoT Hub, zaženite naslednji ukaz:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za vaš IoT Hub. To bo prikazalo seznam vseh potrošniških skupin.
+    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za svoj IoT Hub. Ukaz bo izpisal vse skupine porabnikov.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Ko ustvarite IoT Hub, se privzeto ustvari potrošniška skupina `$Default`. Če 
     geofence  gps-sensor
     ```
 
-> 💁 Ko ste v prejšnji lekciji zagnali monitor dogodkov IoT Hub, se je povezal s potrošniško skupino `$Default`. Zaradi tega ne morete hkrati zagnati monitorja dogodkov in sprožilca dogodkov. Če želite zagnati oba, lahko uporabite druge potrošniške skupine za vse vaše funkcijske aplikacije in obdržite `$Default` za monitor dogodkov.
+> 💁 Ko ste v prejšnji lekciji zagnali nadzornik dogodkov IoT Huba, se je povezal s skupino porabnikov `$Default` . Zato nadzornika dogodkov in sprožilca dogodkov ne morete zagnati hkrati. Če želite zagnati oba, lahko za vse svoje aplikacije Functions uporabite druge skupine porabnikov, za nadzornik dogodkov pa obdržite `$Default` .
 
-### Naloga - ustvarite nov sprožilec IoT Hub
+### Naloga – ustvarjanje novega sprožilca IoT Huba
 
-1. Dodajte nov sprožilec dogodkov IoT Hub v vašo funkcijsko aplikacijo `gps-trigger`, ki ste jo ustvarili v prejšnji lekciji. To funkcijo poimenujte `geofence-trigger`.
+1. V aplikacijo Functions, ki ste jo ustvarili v prejšnji lekciji, dodajte nov sprožilec dogodkov IoT Huba `gps-trigger` . To funkcijo poimenujte `geofence-trigger`.
 
-    > ⚠️ Lahko se sklicujete na [navodila za ustvarjanje sprožilca dogodkov IoT Hub iz projekta 2, lekcija 5, če je potrebno](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje sprožilca dogodkov IoT Huba v projektu 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Konfigurirajte povezovalni niz IoT Hub v datoteki `function.json`. Datoteka `local.settings.json` je skupna med vsemi sprožilci v funkcijski aplikaciji.
+1. Konfigurirajte povezovalni niz IoT Huba v datoteki `function.json` . Vrednost `local.settings.json` je v skupni rabi med vsemi sprožilci v aplikaciji Functions.
 
-1. Posodobite vrednost `consumerGroup` v datoteki `function.json`, da se sklicuje na novo potrošniško skupino `geofence`:
+1. Posodobite vrednost `consumerGroup` v datoteki `function.json` , da kaže na novo `geofence` skupino porabnikov:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Za ta sprožilec boste potrebovali naročniški ključ za vaš račun Azure Maps, zato dodajte nov vnos v datoteko `local.settings.json` z imenom `MAPS_KEY`.
+1. V tem sprožilcu boste morali uporabiti ključ naročnine za svoj račun Azure Maps, zato v datoteko `local.settings.json` dodajte nov vnos z imenom `MAPS_KEY`.
 
-1. Zaženite funkcijsko aplikacijo, da zagotovite, da se povezuje in obdeluje sporočila. Sprožilec `iot-hub-trigger` iz prejšnje lekcije bo prav tako deloval in nalagal bloke v shranjevanje.
+1. Zaženite aplikacijo Functions in se prepričajte, da se povezuje ter obdeluje sporočila. Zagnala se bo tudi funkcija `iot-hub-trigger` iz prejšnje lekcije, ki bo naložila bloke v shrambo.
 
-    > Da se izognete podvojenim GPS odčitkom v shranjevanju blokov, lahko ustavite funkcijsko aplikacijo, ki jo imate zagnano v oblaku. To storite z naslednjim ukazom:
+    > Da se izognete podvojenim odčitkom GPS v shrambi blokov, lahko ustavite aplikacijo Functions, ki se izvaja v oblaku. To storite z naslednjim ukazom:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za vašo funkcijsko aplikacijo.
+    > Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za svojo aplikacijo Functions.
     >
-    > Kasneje jo lahko ponovno zaženete z naslednjim ukazom:
+    > Pozneje jo lahko znova zaženete z naslednjim ukazom:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za vašo funkcijsko aplikacijo.
+    > Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za svojo aplikacijo Functions.
 
-### Naloga - testirajte geografsko ograjo iz sprožilca
+### Naloga – preverjanje geografske ograje iz sprožilca
 
-V prejšnji lekciji ste uporabili curl za poizvedbo geografske ograje, da preverite, ali se točka nahaja znotraj ali zunaj. Podobno spletno zahtevo lahko izvedete znotraj vašega sprožilca.
+V tej lekciji ste prej s curl poizvedovali po geografski ograji, da bi ugotovili, ali je točka znotraj ali zunaj nje. Podobno spletno zahtevo lahko izvedete tudi znotraj svojega sprožilca.
 
-1. Za poizvedbo geografske ograje potrebujete njen UDID. Dodajte nov vnos v datoteko `local.settings.json` z imenom `GEOFENCE_UDID` in to vrednost.
+1. Za poizvedbo po geografski ograji potrebujete njen UDID. V datoteko `local.settings.json` dodajte nov vnos z imenom `GEOFENCE_UDID` in mu nastavite to vrednost.
 
-1. Odprite datoteko `__init__.py` iz novega sprožilca `geofence-trigger`.
+1. Odprite datoteko `__init__.py` iz novega sprožilca `geofence-trigger` .
 
-1. Na vrh datoteke dodajte naslednji uvoz:
+1. Na vrh datoteke dodajte naslednji uvozni stavek:
 
     ```python
     import json
@@ -379,16 +380,16 @@ V prejšnji lekciji ste uporabili curl za poizvedbo geografske ograje, da prever
     import requests
     ```
 
-    Paket `requests` omogoča izvajanje spletnih API klicev. Azure Maps nima Python SDK-ja, zato morate za uporabo iz Python kode izvajati spletne API klice.
+    Paket `requests` omogoča izvajanje klicev spletnim API-jem. Azure Maps nima kompleta za razvoj programske opreme za Python, zato morate za njegovo uporabo iz kode Python izvajati klice spletnim API-jem.
 
-1. Na začetek metode `main` dodajte naslednji dve vrstici za pridobitev naročniškega ključa Maps:
+1. Na začetek metode `main` dodajte naslednji 2 vrstici, da pridobite ključ naročnine za Maps:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Znotraj zanke `for event in events` dodajte naslednje za pridobitev zemljepisne širine in dolžine iz vsakega dogodka:
+1. Znotraj zanke `for event in events` dodajte naslednjo kodo, da iz vsakega dogodka pridobite zemljepisno širino in dolžino:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ V prejšnji lekciji ste uporabili curl za poizvedbo geografske ograje, da prever
     lon = event_body['gps']['lon']
     ```
 
-    Ta koda pretvori JSON iz telesa dogodka v slovar, nato pa iz polja `gps` izvleče `lat` in `lon`.
+    Ta koda pretvori JSON iz telesa dogodka v slovar, nato pa izvleče `lat` in `lon` iz polja `gps` .
 
-1. Pri uporabi `requests`, namesto da sestavljate dolg URL, kot ste to storili s curl, lahko uporabite samo del URL-ja in parametre posredujete kot slovar. Dodajte naslednjo kodo za definiranje URL-ja za klic in konfiguracijo parametrov:
+1. Pri uporabi `requests`lahko namesto sestavljanja dolgega URL-ja, kot ste to storili s curl, uporabite samo del URL-ja in parametre posredujete kot slovar. Dodajte naslednjo kodo, da določite URL za klic in konfigurirate parametre:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,7 +414,7 @@ V prejšnji lekciji ste uporabili curl za poizvedbo geografske ograje, da prever
     }
     ```
 
-    Elementi v slovarju `params` bodo ustrezali ključnim vrednostim, ki ste jih uporabili pri klicanju spletnega API-ja prek curl.
+    Elementi v slovarju `params` se bodo ujemali s pari ključ-vrednost, ki ste jih uporabili pri klicu spletnega API-ja prek curl.
 
 1. Dodajte naslednje vrstice kode za klic spletnega API-ja:
 
@@ -424,7 +425,7 @@ V prejšnji lekciji ste uporabili curl za poizvedbo geografske ograje, da prever
 
     To pokliče URL s parametri in vrne odzivni objekt.
 
-1. Pod to kodo dodajte naslednje:
+1. Pod to kodo dodajte naslednjo kodo:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,41 +440,43 @@ V prejšnji lekciji ste uporabili curl za poizvedbo geografske ograje, da prever
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Ta koda predpostavlja 1 geometrijo in iz te geometrije izvleče razdaljo. Nato beleži različna sporočila glede na razdaljo.
+    Ta koda predpostavlja eno geometrijo in iz te geometrije izvleče razdaljo. Nato glede na razdaljo zabeleži različna sporočila.
 
-1. Zaženite to kodo. V izhodu dnevnika boste videli, ali so GPS koordinate znotraj ali zunaj geografske ograje, z razdaljo, če je točka znotraj 50 m. Preizkusite to kodo z različnimi geografskimi ograjami glede na lokacijo vašega GPS senzorja, poskusite premakniti senzor (na primer povezan z WiFi iz mobilnega telefona ali z različnimi koordinatami na virtualni IoT napravi), da vidite spremembe.
+1. Zaženite to kodo. V izpisu dnevnika boste videli, ali so koordinate GPS znotraj ali zunaj geografske ograje, če pa je točka oddaljena manj kot 50 m, tudi razdaljo. Preizkusite to kodo z različnimi geografskimi ograjami glede na lokacijo svojega tipala GPS; poskusite premakniti tipalo (na primer tako, da ga prek mobilnega telefona povežete z omrežjem Wi-Fi, ali pa uporabite druge koordinate v navidezni napravi IoT) in opazujte spremembe.
 
-1. Ko ste pripravljeni, to kodo naložite v vašo funkcijsko aplikacijo v oblaku. Ne pozabite naložiti novih nastavitev aplikacije.
+1. Ko boste pripravljeni, uvedite to kodo v aplikacijo Functions v oblaku. Ne pozabite uvesti novih nastavitev aplikacije.
 
-    > ⚠️ Lahko se sklicujete na [navodila za nalaganje nastavitev aplikacije iz projekta 2, lekcija 5, če je potrebno](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za nalaganje nastavitev aplikacije v projektu 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Lahko se sklicujete na [navodila za nalaganje vaše funkcijske aplikacije iz projekta 2, lekcija 5, če je potrebno](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za uvajanje aplikacije Functions v projektu 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 To kodo najdete v mapi [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions).
+> 💁 To kodo najdete v mapi [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) .
 
 ---
 
 ## 🚀 Izziv
 
-V tej lekciji ste dodali eno geografsko ograjo z datoteko GeoJSON, ki vsebuje en poligon. Lahko naložite več poligonov hkrati, dokler imajo različne vrednosti `geometryId` v odseku `properties`.
+V tej lekciji ste dodali eno geografsko ograjo z datoteko GeoJSON, ki vsebuje en sam poligon. Hkrati lahko naložite več poligonov, če imajo različne `geometryId` vrednosti v razdelku `properties` .
 
-Poskusite naložiti datoteko GeoJSON z več poligoni in prilagodite svojo kodo, da ugotovite, kateremu poligonu so GPS koordinate najbližje ali znotraj.
+Poskusite naložiti datoteko GeoJSON z več poligoni in prilagodite kodo, da ugotovite, kateremu poligonu so koordinate GPS najbližje ali znotraj katerega so.
 
-## Kviz po predavanju
+## Preverjanje znanja po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+[Preverjanje znanja po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-* Preberite več o geografskih ograjah in nekaterih njihovih primerih uporabe na [strani o geografskih ograjah na Wikipediji](https://en.wikipedia.org/wiki/Geo-fence).
-* Preberite več o API-ju za geografske ograje Azure Maps na [dokumentaciji Microsoft Azure Maps Spatial - Get Geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Preberite več o potrošniških skupinah v [Funkcije in terminologija v Azure Event Hubs - dokumentacija o potrošnikih dogodkov na Microsoft Docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Več o geografskih ograjah in nekaterih načinih njihove uporabe preberite na strani [Geofencing na Wikipediji](https://en.wikipedia.org/wiki/Geo-fence).
+* Več o API-ju za geografske ograje Azure Maps preberite v dokumentaciji [Microsoft Azure Maps Spatial – Get Geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Več o skupinah porabnikov preberite v dokumentaciji [Funkcije in terminologija v storitvi Azure Event Hubs – porabniki dogodkov na spletnem mestu Microsoft docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Naloga
 
-[Pošiljanje obvestil z uporabo Twilio](assignment.md)
+[Pošiljanje obvestil s Twilio](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

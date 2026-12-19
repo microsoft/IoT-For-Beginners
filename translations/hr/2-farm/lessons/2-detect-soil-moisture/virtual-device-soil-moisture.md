@@ -1,82 +1,82 @@
-# Mjerenje vlažnosti tla - Virtualni IoT hardver
+# Mjerenje vlažnosti tla – virtualni IoT hardver
 
-U ovom dijelu lekcije, dodat ćete kapacitivni senzor vlažnosti tla svom virtualnom IoT uređaju i očitati vrijednosti s njega.
+U ovom ćete dijelu lekcije virtualnom IoT uređaju dodati kapacitivni senzor vlažnosti tla i očitavati njegove vrijednosti.
 
 ## Virtualni hardver
 
-Virtualni IoT uređaj koristit će simulirani Grove kapacitivni senzor vlažnosti tla. Ovo omogućuje da laboratorij ostane isti kao korištenje Raspberry Pi uređaja s fizičkim Grove kapacitivnim senzorom vlažnosti tla.
+Virtualni IoT uređaj koristit će simulirani kapacitivni senzor vlažnosti tla Grove. Tako će ovaj laboratorij biti isti kao kad biste upotrebljavali Raspberry Pi s fizičkim kapacitivnim senzorom vlažnosti tla Grove.
 
-Na fizičkom IoT uređaju, senzor vlažnosti tla bio bi kapacitivni senzor koji mjeri vlažnost tla detektiranjem kapaciteta tla, svojstva koje se mijenja ovisno o vlažnosti tla. Kako se vlažnost tla povećava, napon se smanjuje.
+U fizičkom IoT uređaju senzor vlažnosti tla bio bi kapacitivni senzor koji mjeri vlažnost tla otkrivanjem kapacitivnosti tla, svojstva koje se mijenja s promjenom vlažnosti tla. Kako se vlažnost tla povećava, napon se smanjuje.
 
-Ovo je analogni senzor, pa koristi simulirani 10-bitni ADC za prijavu vrijednosti od 1 do 1.023.
+To je analogni senzor pa za prijavu vrijednosti od 1 do 1.023 upotrebljava simulirani 10-bitni ADC.
 
 ### Dodavanje senzora vlažnosti tla u CounterFit
 
-Za korištenje virtualnog senzora vlažnosti tla, potrebno ga je dodati u CounterFit aplikaciju.
+Da biste upotrebljavali virtualni senzor vlažnosti tla, morate ga dodati u aplikaciju CounterFit.
 
-#### Zadatak - Dodavanje senzora vlažnosti tla u CounterFit
+#### Zadatak – dodavanje senzora vlažnosti tla u CounterFit
 
-Dodajte senzor vlažnosti tla u CounterFit aplikaciju.
+Dodajte senzor vlažnosti tla u aplikaciju CounterFit.
 
-1. Kreirajte novu Python aplikaciju na svom računalu u mapi nazvanoj `soil-moisture-sensor` s jednim datotekama nazvanim `app.py` i Python virtualnim okruženjem, te dodajte CounterFit pip pakete.
+1. Na računalu izradite novu Python aplikaciju u mapi naziva `soil-moisture-sensor` s jednom datotekom naziva `app.py` i virtualnim okruženjem za Python te dodajte pakete CounterFit za pip.
 
-    > ⚠️ Možete se referirati na [upute za kreiranje i postavljanje CounterFit Python projekta u lekciji 1 ako je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Po potrebi pogledajte [upute za izradu i postavljanje Python projekta CounterFit u 1. lekciji](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Provjerite je li CounterFit web aplikacija pokrenuta.
+1. Provjerite je li web-aplikacija CounterFit pokrenuta
 
-1. Kreirajte senzor vlažnosti tla:
+1. Izradite senzor vlažnosti tla:
 
-    1. U okviru *Create sensor* u *Sensors* panelu, otvorite padajući izbornik *Sensor type* i odaberite *Soil Moisture*.
+    1. U okviru *Izradi senzor* u oknu *Senzori* otvorite padajući izbornik *Vrsta senzora* i odaberite *Vlažnost tla*.
 
-    1. Ostavite *Units* postavljen na *NoUnits*.
+    1. Ostavite *Jedinice* postavljene na *NoUnits*
 
-    1. Provjerite je li *Pin* postavljen na *0*.
+    1. Provjerite je li *Pin* postavljen na *0*
 
-    1. Kliknite gumb **Add** za kreiranje senzora *Soil Moisture* na pinu 0.
+    1. Odaberite gumb **Dodaj** da biste izradili senzor *vlažnosti tla* na pinu 0
 
     ![Postavke senzora vlažnosti tla](../../../../../translated_images/hr/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    Senzor vlažnosti tla bit će kreiran i pojavit će se na popisu senzora.
+    Senzor vlažnosti tla bit će izrađen i prikazan na popisu senzora.
 
-    ![Kreirani senzor vlažnosti tla](../../../../../translated_images/hr/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
+    ![Izrađeni senzor vlažnosti tla](../../../../../translated_images/hr/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
-## Programiranje aplikacije za senzor vlažnosti tla
+## Programiranje aplikacije senzora vlažnosti tla
 
-Aplikacija za senzor vlažnosti tla sada se može programirati koristeći CounterFit senzore.
+Aplikaciju senzora vlažnosti tla sada možete programirati pomoću senzora CounterFit.
 
-### Zadatak - Programiranje aplikacije za senzor vlažnosti tla
+### Zadatak – programiranje aplikacije senzora vlažnosti tla
 
-Programirajte aplikaciju za senzor vlažnosti tla.
+Programirajte aplikaciju senzora vlažnosti tla.
 
-1. Provjerite je li aplikacija `soil-moisture-sensor` otvorena u VS Code.
+1. Provjerite je li aplikacija `soil-moisture-sensor` otvorena u VS Codeu
 
-1. Otvorite datoteku `app.py`.
+1. Otvorite datoteku `app.py` datoteku
 
-1. Dodajte sljedeći kod na vrh datoteke `app.py` za povezivanje aplikacije s CounterFit:
+1. Dodajte sljedeći kod na početak datoteke `app.py` da biste povezali aplikaciju s CounterFitom:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodajte sljedeći kod u datoteku `app.py` za uvoz potrebnih biblioteka:
+1. Dodajte sljedeći kod u `app.py` datoteku da biste uvezli potrebne biblioteke:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    Izjava `import time` uvozi modul `time` koji će se kasnije koristiti u ovom zadatku.
+    Naredba `import time` uvozi modul `time` koji će se poslije upotrebljavati u ovom zadatku.
 
-    Izjava `from counterfit_shims_grove.adc import ADC` uvozi klasu `ADC` za interakciju s virtualnim analogno-digitalnim pretvaračem koji se može povezati s CounterFit senzorom.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Dodajte sljedeći kod ispod ovoga za kreiranje instance klase `ADC`:
+1. Ispod dodajte sljedeći kod da biste stvorili instancu klase `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Dodajte beskonačnu petlju koja čita vrijednosti s ovog ADC-a na pinu 0 i zapisuje rezultat u konzolu. Ova petlja može zatim pauzirati 10 sekundi između očitanja.
+1. Dodajte beskonačnu petlju koja očitava vrijednost s ovog ADC-a na pinu 0 i ispisuje rezultat u konzolu. Zatim petlja može pričekati 10 sekundi između očitanja.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Programirajte aplikaciju za senzor vlažnosti tla.
         time.sleep(10)
     ```
 
-1. U CounterFit aplikaciji, promijenite vrijednost senzora vlažnosti tla koju će aplikacija očitati. To možete učiniti na dva načina:
+1. U aplikaciji CounterFit promijenite vrijednost senzora vlažnosti tla koju će aplikacija očitati. To možete učiniti na jedan od dva načina:
 
-    * Unesite broj u okvir *Value* za senzor vlažnosti tla, zatim kliknite gumb **Set**. Broj koji unesete bit će vrijednost koju senzor vraća.
+    * Unesite broj u okvir *Vrijednost* za senzor vlažnosti tla, a zatim odaberite gumb **Postavi** Uneseni broj bit će vrijednost koju senzor vraća.
 
-    * Označite kućicu *Random* i unesite *Min* i *Max* vrijednosti, zatim kliknite gumb **Set**. Svaki put kada senzor očita vrijednost, očitat će nasumični broj između *Min* i *Max*.
+    * Označite okvir *Nasumično* i unesite vrijednost *Min* i *Maks* a zatim odaberite gumb **Postavi** Svaki put kad senzor očita vrijednost, očitat će nasumičan broj između vrijednosti *Min* i *Maks.*.
 
-1. Pokrenite Python aplikaciju. Vidjet ćete mjerenja vlažnosti tla zapisana u konzolu. Promijenite *Value* ili postavke *Random* kako biste vidjeli promjenu vrijednosti.
+1. Pokrenite Python aplikaciju. U konzoli će se prikazivati mjerenja vlažnosti tla. Promijenite postavke *Vrijednost* ili *Nasumično* da biste vidjeli kako se vrijednost mijenja.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Programirajte aplikaciju za senzor vlažnosti tla.
     Soil Moisture: 388
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Ovaj kod možete pronaći u mapi [koda/virtualnog uređaja](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) mapi.
 
-😀 Vaša aplikacija za senzor vlažnosti tla bila je uspješna!
+😀 Uspješno ste izradili program za senzor vlažnosti tla!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,92 +1,93 @@
-# Migrirajte logiko svoje aplikacije v oblak
+# Preselite logiko aplikacije v oblak
 
-![Sketchnote pregled te lekcije](../../../../../translated_images/sl/lesson-9.dfe99c8e891f48e1.webp)
+![Pregledna sketchnote ilustracija te lekcije](../../../../../translated_images/sl/lesson-9.dfe99c8e891f48e1.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliko za večjo različico.
+> Sketchnote je ustvarila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-Ta lekcija je bila del [IoT za začetnike Projekt 2 - serija Digitalno kmetijstvo](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) iz [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Nadzorujte svojo IoT napravo s strežniško kodo](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+Ta lekcija je bila predstavljena v okviru serije [Projekt 2 za začetnike na področju interneta stvari – digitalno kmetijstvo](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) pri [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-## Predhodni kviz
+[![Upravljajte napravo IoT s kodo brez strežnika](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-[Predhodni kviz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+## Kviz pred lekcijo
+
+[Kviz pred lekcijo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Uvod
 
-V prejšnji lekciji ste se naučili, kako povezati spremljanje vlažnosti tal vaše rastline in nadzor releja z oblačno IoT storitvijo. Naslednji korak je premik strežniške kode, ki nadzoruje časovno razporeditev releja, v oblak. V tej lekciji se boste naučili, kako to storiti z uporabo strežniških funkcij.
+V prejšnji lekciji ste se naučili povezati spremljanje vlažnosti zemlje v rastlini in upravljanje releja s storitvijo IoT v oblaku. Naslednji korak je, da strežniško kodo, ki upravlja časovno krmiljenje releja, premaknete v oblak. V tej lekciji se boste naučili, kako to storiti s funkcijami brez strežnika.
 
 V tej lekciji bomo obravnavali:
 
-* [Kaj je strežniško?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Ustvarite strežniško aplikacijo](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Ustvarite sprožilec dogodkov IoT Hub](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Pošiljanje zahtev za neposredne metode iz strežniške kode](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Namestite svojo strežniško kodo v oblak](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Kaj pomeni brez strežnika?](#what-is-serverless)
+* [Ustvarjanje aplikacije brez strežnika](#create-a-serverless-application)
+* [Ustvarjanje sprožilca dogodkov za IoT Hub](#create-an-iot-hub-event-trigger)
+* [Pošiljanje zahtev za neposredno metodo iz kode brez strežnika](#send-direct-method-requests-from-serverless-code)
+* [Uvajanje kode brez strežnika v oblak](#deploy-your-serverless-code-to-the-cloud)
 
-## Kaj je strežniško?
+## Kaj pomeni brez strežnika?
 
-Strežniško, ali strežniško računalništvo, vključuje ustvarjanje majhnih blokov kode, ki se izvajajo v oblaku kot odziv na različne vrste dogodkov. Ko se dogodek zgodi, se vaša koda zažene in prejme podatke o dogodku. Ti dogodki lahko izhajajo iz različnih virov, vključno s spletnimi zahtevami, sporočili v vrsti, spremembami podatkov v bazi podatkov ali sporočili, ki jih IoT naprave pošljejo IoT storitvi.
+Brezstrežniško računalništvo vključuje ustvarjanje majhnih blokov kode, ki se izvajajo v oblaku kot odziv na različne vrste dogodkov. Ko pride do dogodka, se vaša koda zažene in prejme podatke o dogodku. Ti dogodki lahko izvirajo iz različnih virov, vključno s spletnimi zahtevami, sporočili, dodanimi v čakalno vrsto, spremembami podatkov v zbirki podatkov ali sporočili, ki jih naprave IoT pošljejo storitvi IoT.
 
-![Dogodki, ki se pošiljajo iz IoT storitve v strežniško storitev, vsi obdelani hkrati z več funkcijami](../../../../../translated_images/sl/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Dogodki, poslani iz storitve IoT v storitev brez strežnika, ki jih hkrati obdeluje več funkcij](../../../../../translated_images/sl/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Če ste že uporabljali sprožilce v bazi podatkov, si to lahko predstavljate kot nekaj podobnega - koda, ki se sproži ob dogodku, kot je vstavljanje vrstice.
+> 💁 Če ste že uporabljali sprožilce zbirke podatkov, si lahko to predstavljate kot isto stvar: kodo, ki se sproži ob dogodku, na primer ob vstavitvi vrstice.
 
-![Ko se hkrati pošlje veliko dogodkov, se strežniška storitev razširi, da jih vse obdeluje hkrati](../../../../../translated_images/sl/serverless-scaling.f8c769adf0413fd1.webp)
+![Ko je hkrati poslanih veliko dogodkov, se storitev brez strežnika razširi, da jih vse obdela sočasno](../../../../../translated_images/sl/serverless-scaling.f8c769adf0413fd1.webp)
 
-Vaša koda se zažene le, ko se dogodek zgodi, sicer ni aktivna. Dogodek se zgodi, vaša koda se naloži in zažene. To naredi strežniško zelo prilagodljivo - če se hkrati zgodi veliko dogodkov, lahko ponudnik oblaka zažene vašo funkcijo tolikokrat, kot je potrebno, hkrati na vseh razpoložljivih strežnikih. Slabost tega je, da če morate deliti informacije med dogodki, jih morate shraniti nekje, na primer v bazi podatkov, namesto da jih hranite v pomnilniku.
+Vaša koda se zažene samo ob dogodku; sicer ne teče. Zgodi se dogodek, vaša koda se naloži in zažene. Zaradi tega je brezstrežniška arhitektura zelo prilagodljiva: če se hkrati zgodi veliko dogodkov, lahko ponudnik oblaka vašo funkcijo zažene tolikokrat, kot je potrebno, in sicer sočasno na vseh razpoložljivih strežnikih. Slabost tega pristopa je, da morate informacije, ki jih želite deliti med dogodki, shraniti nekje, na primer v zbirki podatkov, namesto da bi jih hranili v pomnilniku.
 
-Vaša koda je napisana kot funkcija, ki sprejema podrobnosti o dogodku kot parameter. Za pisanje teh strežniških funkcij lahko uporabite širok spekter programskih jezikov.
+Koda je zapisana kot funkcija, ki kot parameter prejme podrobnosti o dogodku. Za pisanje teh funkcij brez strežnika lahko uporabite številne programske jezike.
 
-> 🎓 Strežniško se pogosto imenuje tudi Funkcije kot storitev (FaaS), saj je vsak sprožilec dogodka implementiran kot funkcija v kodi.
+> 🎓 Brezstrežniški pristop se imenuje tudi funkcije kot storitev (FaaS) saj se vsak sprožilec dogodka izvede kot funkcija v kodi.
 
-Kljub imenu strežniško dejansko uporablja strežnike. Ime izhaja iz dejstva, da kot razvijalec ne skrbite za strežnike, potrebne za izvajanje vaše kode, vse kar vas zanima je, da se vaša koda zažene kot odziv na dogodek. Ponudnik oblaka ima strežniško *runtime*, ki upravlja dodeljevanje strežnikov, omrežja, shranjevanje, CPU, pomnilnik in vse ostalo, kar je potrebno za izvajanje vaše kode. Zaradi tega modela ne plačujete na strežnik, ampak za čas izvajanja vaše kode in količino uporabljenega pomnilnika.
+Kljub imenu brezstrežniško računalništvo dejansko uporablja strežnike. Ime izhaja iz tega, da vas kot razvijalca ne skrbijo strežniki, potrebni za izvajanje vaše kode; pomembno je le, da se koda zažene kot odziv na dogodek. Ponudnik oblaka zagotavlja brezstrežniško *izvajalno okolje* ki upravlja dodeljevanje strežnikov, omrežje, shrambo, CPE, pomnilnik in vse drugo, kar je potrebno za izvajanje vaše kode. Pri tem modelu storitve ne plačujete na strežnik, saj strežnika ni. Namesto tega plačate glede na čas izvajanja kode in količino uporabljenega pomnilnika.
 
-> 💰 Strežniško je eden najcenejših načinov za izvajanje kode v oblaku. Na primer, ob času pisanja, en ponudnik oblaka omogoča, da se vse vaše strežniške funkcije skupaj izvedejo 1.000.000-krat na mesec, preden začnejo zaračunavati, nato pa zaračunajo 0,20 USD za vsakih 1.000.000 izvedb. Ko vaša koda ni aktivna, ne plačujete.
+> 💰 Brezstrežniški pristop je eden najcenejših načinov izvajanja kode v oblaku. Ob pisanju tega besedila je na primer pri enem ponudniku oblaka mogoče vse vaše funkcije brez strežnika zagnati skupaj 1.000.000-krat na mesec, preden vam začnejo zaračunavati; nato zaračunajo$0,20 USD za vsakih 1.000.000 izvajanj. Ko se vaša koda ne izvaja, ne plačujete.
 
-Kot IoT razvijalec je strežniški model idealen. Lahko napišete funkcijo, ki se pokliče kot odziv na sporočila, poslana iz katere koli IoT naprave, povezane z vašo oblačno IoT storitvijo. Vaša koda bo obdelala vsa poslana sporočila, vendar bo aktivna le, ko bo to potrebno.
+Za razvijalce IoT je brezstrežniški model idealen. Napišete lahko funkcijo, ki se pokliče kot odziv na sporočila, poslana iz katere koli naprave IoT, povezane z vašo storitvijo IoT v oblaku. Vaša koda obdela vsa poslana sporočila, vendar teče samo takrat, ko je to potrebno.
 
-✅ Poglejte nazaj na kodo, ki ste jo napisali kot strežniško kodo za poslušanje sporočil prek MQTT. Kako bi se to izvajalo v oblaku z uporabo strežniškega modela? Kako mislite, da bi bilo treba kodo spremeniti, da bi podpirala strežniško računalništvo?
+✅ Oglejte si kodo, ki ste jo napisali kot strežniško kodo za poslušanje sporočil prek MQTT. Kako bi jo lahko izvajali v oblaku z brezstrežniškim pristopom? Kako bi po vašem mnenju spremenili kodo, da bi podpirala brezstrežniško računalništvo?
 
-> 💁 Strežniški model se širi tudi na druge oblačne storitve poleg izvajanja kode. Na primer, strežniške baze podatkov so na voljo v oblaku z modelom cenjenja, kjer plačujete na zahtevo, kot je poizvedba ali vstavljanje, običajno na podlagi količine dela, potrebnega za obdelavo zahteve. Na primer, enostavna poizvedba ene vrstice na primarni ključ bo stala manj kot zapletena operacija, ki združuje več tabel in vrača tisoče vrstic.
+> 💁 Brezstrežniški model se poleg izvajanja kode širi tudi na druge storitve v oblaku. V oblaku so na primer na voljo brezstrežniške zbirke podatkov, pri katerih plačate za vsako zahtevo, izvedeno nad zbirko podatkov, na primer poizvedbo ali vstavljanje, običajno pa je cena odvisna od količine dela, potrebnega za obdelavo zahteve. Na primer, en sam izbor vrstice po primarnem ključu bo stal manj kot zapletena operacija, ki združuje veliko tabel in vrne na tisoče vrstic.
 
-## Ustvarite strežniško aplikacijo
+## Ustvarjanje aplikacije brez strežnika
 
-Strežniška računalniška storitev Microsofta se imenuje Azure Functions.
+Microsoftova storitev za brezstrežniško računalništvo se imenuje Azure Functions.
 
 ![Logotip Azure Functions](../../../../../translated_images/sl/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Kratek video spodaj ponuja pregled Azure Functions.
+Spodnji kratek videoposnetek ponuja pregled storitve Azure Functions
 
-[![Pregled videa Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Pregledni videoposnetek o Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Kliknite na sliko zgoraj za ogled videa.
+> 🎥 Kliknite zgornjo sliko za ogled videoposnetka
 
-✅ Vzemite si trenutek za raziskovanje in preberite pregled Azure Functions v [dokumentaciji Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Vzemite si trenutek za raziskovanje in preberite pregled storitve Azure Functions v [dokumentaciji za Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Za pisanje Azure Functions začnete z aplikacijo Azure Functions v jeziku po vaši izbiri. Azure Functions privzeto podpira Python, JavaScript, TypeScript, C#, F#, Java in Powershell. V tej lekciji se boste naučili, kako napisati aplikacijo Azure Functions v Pythonu.
+Če želite pisati funkcije Azure Functions, najprej ustvarite aplikacijo Azure Functions v izbranem jeziku. Azure Functions že takoj podpira Python, JavaScript, TypeScript, C#, F#, Java in Powershell. V tej lekciji se boste naučili napisati aplikacijo Azure Functions v Pythonu.
 
-> 💁 Azure Functions podpira tudi prilagojene obdelovalce, tako da lahko svoje funkcije napišete v katerem koli jeziku, ki podpira HTTP zahteve, vključno s starejšimi jeziki, kot je COBOL.
+> 💁 Azure Functions podpira tudi upravljalnike po meri, zato lahko funkcije pišete v katerem koli jeziku, ki podpira zahteve HTTP, tudi v starejših jezikih, kot je COBOL.
 
-Aplikacije funkcij sestavljajo ena ali več *sprožilcev* - funkcij, ki se odzivajo na dogodke. V eni aplikaciji funkcij lahko imate več sprožilcev, ki si delijo skupne nastavitve. Na primer, v konfiguracijski datoteki vaše aplikacije funkcij lahko imate podrobnosti o povezavi z vašim IoT Hubom, in vse funkcije v aplikaciji lahko to uporabijo za povezavo in poslušanje dogodkov.
+Aplikacije Functions so sestavljene iz enega ali več *sprožilcev* – funkcij, ki se odzivajo na dogodke. V eni aplikaciji Functions imate lahko več sprožilcev, ki uporabljajo skupno konfiguracijo. V konfiguracijski datoteki aplikacije Functions lahko na primer shranite podatke za povezavo z IoT Hubom, vse funkcije v aplikaciji pa jih lahko uporabijo za povezovanje in poslušanje dogodkov.
 
-### Naloga - namestite orodja za Azure Functions
+### Naloga – namestitev orodij Azure Functions
 
-> Ob času pisanja orodja za Azure Functions niso popolnoma združljiva z Apple Silicon za Python projekte. Namesto tega boste morali uporabiti Mac z Intel procesorjem, Windows PC ali Linux PC.
+> V času pisanja ta besedila orodja za Azure Functions ne delujejo v celoti v računalnikih Apple Silicon pri projektih Python. Namesto tega boste morali uporabiti računalnik Mac s procesorjem Intel, računalnik Windows ali računalnik Linux.
 
-Ena odlična funkcija Azure Functions je, da jih lahko izvajate lokalno. Enak runtime, ki se uporablja v oblaku, lahko zaženete na svojem računalniku, kar vam omogoča pisanje kode, ki se odziva na IoT sporočila, in njeno lokalno izvajanje. Lahko celo odpravljate napake v svoji kodi med obdelavo dogodkov. Ko ste zadovoljni s svojo kodo, jo lahko namestite v oblak.
+Odlična lastnost storitve Azure Functions je, da jo lahko izvajate lokalno. V računalniku lahko zaženete isto izvajalno okolje kot v oblaku, zato lahko pišete kodo, ki se odziva na sporočila IoT, in jo izvajate lokalno. Kodo lahko celo razhroščujete med obdelavo dogodkov. Ko boste s kodo zadovoljni, jo lahko uvedete v oblak.
 
-Orodje za Azure Functions je na voljo kot CLI, znano kot Azure Functions Core Tools.
+Orodja Azure Functions so na voljo kot CLI, imenovan Azure Functions Core Tools.
 
-1. Namestite Azure Functions Core Tools tako, da sledite navodilom v [dokumentaciji Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Namestite osnovna orodja Azure Functions po navodilih v [dokumentaciji za Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Namestite razširitev Azure Functions za VS Code. Ta razširitev omogoča podporo za ustvarjanje, odpravljanje napak in nameščanje Azure funkcij. Oglejte si [dokumentacijo razširitve Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) za navodila o namestitvi te razširitve v VS Code.
+1. Namestite razširitev Azure Functions za VS Code. Ta razširitev omogoča ustvarjanje, razhroščevanje in uvajanje funkcij Azure. Navodila najdete v [dokumentaciji za razširitev Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) za navodila za namestitev te razširitve v VS Code.
 
-Ko namestite svojo aplikacijo Azure Functions v oblak, potrebuje majhno količino oblačnega prostora za shranjevanje stvari, kot so datoteke aplikacije in dnevniške datoteke. Ko svojo aplikacijo funkcij izvajate lokalno, se morate še vedno povezati z oblačnim prostorom za shranjevanje, vendar namesto dejanskega oblačnega prostora za shranjevanje lahko uporabite emulator za shranjevanje, imenovan [Azurite](https://github.com/Azure/Azurite). Ta se izvaja lokalno, vendar deluje kot oblačno shranjevanje.
+Ko aplikacijo Azure Functions uvedete v oblak, mora uporabljati majhno količino shrambe v oblaku za shranjevanje stvari, kot so datoteke aplikacije in dnevniške datoteke. Ko aplikacijo Functions izvajate lokalno, se morate še vedno povezati s shrambo v oblaku, vendar lahko namesto prave shrambe v oblaku uporabite emulator shrambe, imenovan [Azurite](https://github.com/Azure/Azurite). Ta se izvaja lokalno, vendar deluje kot shramba v oblaku.
 
-> 🎓 V Azure je prostor za shranjevanje, ki ga Azure Functions uporablja, Azure Storage Account. Ti računi lahko shranjujejo datoteke, bloke, podatke v tabelah ali podatke v vrstah. En račun za shranjevanje lahko delite med več aplikacijami, kot so aplikacija funkcij in spletna aplikacija.
+> 🎓 V Azureju je shramba, ki jo uporablja Azure Functions, račun Azure Storage. V teh računih lahko shranjujete datoteke, blob-e, podatke v tabelah ali podatke v čakalnih vrstah. En račun za shrambo lahko delite med več aplikacijami, na primer med aplikacijo Functions in spletno aplikacijo.
 
-1. Azurite je aplikacija Node.js, zato boste morali namestiti Node.js. Prenos in navodila za namestitev najdete na [spletni strani Node.js](https://nodejs.org/). Če uporabljate Mac, ga lahko namestite tudi prek [Homebrew](https://formulae.brew.sh/formula/node).
+1. Azurite je aplikacija Node.js, zato boste morali namestiti Node.js. Navodila za prenos in namestitev najdete na [spletnem mestu Node.js](https://nodejs.org/). Če uporabljate Mac, ga lahko namestite tudi prek [Homebrew](https://formulae.brew.sh/formula/node).
 
 1. Namestite Azurite z naslednjim ukazom (`npm` je orodje, ki se namesti ob namestitvi Node.js):
 
@@ -94,7 +95,7 @@ Ko namestite svojo aplikacijo Azure Functions v oblak, potrebuje majhno količin
     npm install -g azurite
     ```
 
-1. Ustvarite mapo z imenom `azurite` za uporabo Azurite za shranjevanje podatkov:
+1. Ustvarite mapo z imenom `azurite` za shranjevanje podatkov, ki jih bo uporabljal Azurite:
 
     ```sh
     mkdir azurite
@@ -106,7 +107,7 @@ Ko namestite svojo aplikacijo Azure Functions v oblak, potrebuje majhno količin
     azurite --location azurite
     ```
 
-    Emulator za shranjevanje Azurite se bo zagnal in bo pripravljen za povezavo z lokalnim runtime-om funkcij.
+    Emulator shrambe Azurite se bo zagnal in bo pripravljen na povezavo z lokalnim izvajalnim okoljem Functions.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,27 +119,27 @@ Ko namestite svojo aplikacijo Azure Functions v oblak, potrebuje majhno količin
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Naloga - ustvarite projekt Azure Functions
+### Naloga – ustvarjanje projekta Azure Functions
 
-CLI za Azure Functions se lahko uporablja za ustvarjanje nove aplikacije funkcij.
+CLI za Azure Functions lahko uporabite za ustvarjanje nove aplikacije Functions.
 
-1. Ustvarite mapo za svojo aplikacijo funkcij in se premaknite vanjo. Poimenujte jo `soil-moisture-trigger`.
+1. Ustvarite mapo za aplikacijo Functions in se pomaknite vanjo. Poimenujte jo `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Ustvarite virtualno okolje Python znotraj te mape:
+1. V tej mapi ustvarite navidezno okolje Python:
 
     ```sh
     python3 -m venv .venv
     ```
 
-1. Aktivirajte virtualno okolje:
+1. Aktivirajte navidezno okolje:
 
-    * Na Windows:
-        * Če uporabljate Command Prompt ali Command Prompt prek Windows Terminal, zaženite:
+    * V sistemu Windows:
+        * Če uporabljate ukazni poziv ali ukazni poziv v terminalu Windows, zaženite:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -150,47 +151,47 @@ CLI za Azure Functions se lahko uporablja za ustvarjanje nove aplikacije funkcij
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * Na macOS ali Linux, zaženite:
+    * V sistemu macOS ali Linux zaženite:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Te ukaze je treba zagnati iz iste lokacije, kjer ste zagnali ukaz za ustvarjanje virtualnega okolja. Nikoli vam ne bo treba navigirati v mapo `.venv`, vedno morate zagnati ukaz za aktivacijo in vse ukaze za namestitev paketov ali izvajanje kode iz mape, kjer ste ustvarili virtualno okolje.
+    > 💁 Te ukaze morate zagnati na istem mestu, kjer ste zagnali ukaz za ustvarjanje navideznega okolja. Nikoli se vam ne bo treba pomakniti v mapo `.venv` ; ukaz za aktiviranje ter ukaze za namestitev paketov ali zagon kode vedno zaženite iz mape, v kateri ste ustvarili navidezno okolje.
 
-1. Zaženite naslednji ukaz za ustvarjanje aplikacije funkcij v tej mapi:
+1. Zaženite naslednji ukaz, da v tej mapi ustvarite aplikacijo Functions:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    To bo ustvarilo tri datoteke znotraj trenutne mape:
+    S tem boste v trenutni mapi ustvarili tri datoteke:
 
-    * `host.json` - ta JSON dokument vsebuje nastavitve za vašo aplikacijo funkcij. Teh nastavitev ne boste potrebovali spreminjati.
-    * `local.settings.json` - ta JSON dokument vsebuje nastavitve, ki jih vaša aplikacija uporablja pri lokalnem izvajanju, kot so povezovalni nizi za vaš IoT Hub. Te nastavitve so samo lokalne in jih ne bi smeli dodati v nadzor izvorne kode. Ko aplikacijo namestite v oblak, te nastavitve niso nameščene, namesto tega se vaše nastavitve naložijo iz nastavitev aplikacije. To bo obravnavano kasneje v tej lekciji.
-    * `requirements.txt` - to je [Pip datoteka zahtev](https://pip.pypa.io/en/stable/user_guide/#requirements-files), ki vsebuje Pip pakete, potrebne za izvajanje vaše aplikacije funkcij.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. Datoteka `local.settings.json` ima nastavitev za račun za shranjevanje, ki ga aplikacija funkcij uporablja. Privzeto je ta nastavitev prazna, zato jo je treba nastaviti. Za povezavo z lokalnim emulatorjem za shranjevanje Azurite nastavite to vrednost na naslednje:
+1. Datoteka `local.settings.json` vsebuje nastavitev računa za shrambo, ki ga bo uporabljala aplikacija Functions. Privzeta vrednost te nastavitve je prazna, zato jo morate nastaviti. Če se želite povezati z lokalnim emulatorjem shrambe Azurite, nastavite to vrednost tako:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Namestite potrebne Pip pakete z uporabo datoteke zahtev:
+1. Namestite potrebne pakete Pip z datoteko requirements:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Potrebni Pip paketi morajo biti v tej datoteki, tako da lahko runtime aplikacije funkcij ob namestitvi v oblak zagotovi, da namesti pravilne pakete.
+    > 💁 Zahtevani paketi Pip morajo biti navedeni v tej datoteki, da lahko izvajalno okolje ob uvedbi aplikacije Functions v oblak poskrbi za namestitev ustreznih paketov.
 
-1. Za testiranje, ali vse deluje pravilno, lahko zaženete runtime funkcij. Zaženite naslednji ukaz za to:
+1. Če želite preveriti, ali vse deluje pravilno, lahko zaženete izvajalno okolje Functions. To storite z naslednjim ukazom:
 
     ```sh
     func start
     ```
 
-    Videli boste, da se runtime zažene in poroča, da ni našel nobenih funkcij (sprožilcev).
+    Videli boste, da se izvajalno okolje zažene in sporoči, da ni našlo nobene sprožilne funkcije (dogodkov).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ CLI za Azure Functions se lahko uporablja za ustvarjanje nove aplikacije funkcij
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Če prejmete obvestilo požarnega zidu, odobrite dostop, saj mora aplikacija `func` imeti možnost branja in pisanja v vašem omrežju.
-> ⚠️ Če uporabljate macOS, se lahko v izhodu pojavijo opozorila:
->
-> ```output
+
+    > ⚠️ Če se prikaže obvestilo požarnega zidu, odobrite dostop, saj `func` mora aplikacija imeti možnost branja in pisanja v vaše omrežje.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,18 +220,18 @@ CLI za Azure Functions se lahko uporablja za ustvarjanje nove aplikacije funkcij
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Ta opozorila lahko prezrete, dokler se aplikacija Functions pravilno zažene in prikaže delujoče funkcije. Kot je omenjeno v [tem vprašanju na Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn), jih lahko ignorirate.
+    >
+    > Ta opozorila lahko prezrete, če se aplikacija Functions pravilno zažene in prikaže delujoče funkcije. Kot je omenjeno v [tem vprašanju na forumu Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) ga lahko prezrete.
 
-1. Ustavite aplikacijo Functions s pritiskom na `ctrl+c`.
+1. Zaustavite aplikacijo Functions s pritiskom na `ctrl+c`.
 
-1. Odprite trenutno mapo v VS Code, bodisi tako, da odprete VS Code in nato to mapo, bodisi z zagonom naslednjega ukaza:
+1. Odprite trenutno mapo v VS Code tako, da zaženete VS Code in nato odprete to mapo, ali pa zaženite naslednji ukaz:
 
     ```sh
     code .
     ```
 
-    VS Code bo zaznal vaš projekt Functions in prikazal obvestilo:
+    VS Code bo zaznal vaš projekt Functions in prikazal obvestilo z besedilom:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
@@ -237,27 +240,27 @@ CLI za Azure Functions se lahko uporablja za ustvarjanje nove aplikacije funkcij
 
     ![Obvestilo](../../../../../translated_images/sl/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    Izberite **Yes** v tem obvestilu.
+    Select **Yes** from this notification.
 
-1. Prepričajte se, da je Python virtualno okolje zagnano v terminalu VS Code. Po potrebi ga ustavite in ponovno zaženite.
+1. Prepričajte se, da se v terminalu VS Code izvaja navidezno okolje Python. Po potrebi ga ustavite in znova zaženite.
 
-## Ustvarite sprožilec dogodkov za IoT Hub
+## Ustvarite sprožilec dogodkov IoT Hub
 
-Aplikacija Functions je osnova za vašo strežniško kodo. Za odzivanje na dogodke IoT Hub lahko tej aplikaciji dodate sprožilec IoT Hub. Ta sprožilec se mora povezati s tokom sporočil, ki so poslana v IoT Hub, in se nanje odzvati. Da bi pridobili ta tok sporočil, se mora vaš sprožilec povezati z *dogodkovno združljivim končnim točkam* IoT Hub.
+Aplikacija Functions je ogrodje vaše brezstrežniške kode. Za odzivanje na dogodke IoT Hub lahko v to aplikacijo dodate sprožilec IoT Hub. Ta se mora povezati s tokom sporočil, poslanih v IoT Hub, in se nanje odzivati. Za dostop do tega toka se mora sprožilec povezati s končno točko IoT Hub, *združljivo z Event Hub*.
 
-IoT Hub temelji na drugi Azure storitvi, imenovani Azure Event Hubs. Event Hubs omogoča pošiljanje in prejemanje sporočil, IoT Hub pa to razširja z dodatnimi funkcijami za IoT naprave. Način povezovanja za branje sporočil iz IoT Hub je enak kot pri uporabi Event Hubs.
+IoT Hub temelji na drugi storitvi Azure, imenovani Azure Event Hubs. Event Hubs omogoča pošiljanje in prejemanje sporočil, IoT Hub pa jo razširja s funkcijami za naprave IoT. Za branje sporočil iz IoT Hub se povežete enako kot pri uporabi Event Hubs.
 
-✅ Raziskujte: Preberite pregled Event Hubs v [dokumentaciji Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Kako se osnovne funkcije primerjajo z IoT Hub?
+✅ Raziščite: Preberite pregled storitve Event Hubs v [dokumentaciji Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Kako se osnovne funkcije primerjajo s storitvijo IoT Hub?
 
-Da se IoT naprava poveže z IoT Hub, mora uporabiti skrivni ključ, ki zagotavlja, da se lahko povežejo samo dovoljene naprave. Enako velja za povezovanje za branje sporočil – vaša koda bo potrebovala povezovalni niz, ki vsebuje skrivni ključ in podrobnosti o IoT Hub.
+Da se naprava IoT lahko poveže z IoT Hub, mora uporabiti skrivni ključ, ki zagotavlja, da se lahko povežejo samo dovoljene naprave. Enako velja pri povezovanju za branje sporočil: vaša koda bo potrebovala povezovalni niz, ki vsebuje skrivni ključ in podatke o IoT Hub.
 
-> 💁 Privzeti povezovalni niz, ki ga dobite, ima dovoljenja **iothubowner**, kar omogoča polna dovoljenja za IoT Hub katerikoli kodi, ki ga uporablja. Idealno bi bilo, da se povežete z najnižjo stopnjo potrebnih dovoljenj. To bo obravnavano v naslednji lekciji.
+> 💁 Privzeti povezovalni niz, ki ga prejmete, ima dovoljenja **iothubowner** kar vsaki kodi, ki ga uporablja, daje vsa dovoljenja za IoT Hub. Najbolje je, da se povežete z najmanjšim potrebnim obsegom dovoljenj. To bo obravnavano v naslednji lekciji.
 
-Ko se vaš sprožilec poveže, se bo koda znotraj funkcije klicala za vsako sporočilo, poslano v IoT Hub, ne glede na to, katera naprava ga je poslala. Sprožilec bo sporočilo prejel kot parameter.
+Ko se sprožilec poveže, se bo koda v funkciji poklicala za vsako sporočilo, poslano v IoT Hub, ne glede na to, katera naprava ga je poslala. Sporočilo bo sprožilcu posredovano kot parameter.
 
-### Naloga - pridobite povezovalni niz dogodkovno združljivega končnega točke
+### Naloga – pridobite povezovalni niz končne točke, združljive z Event Hub
 
-1. V terminalu VS Code zaženite naslednji ukaz za pridobitev povezovalnega niza za dogodkovno združljivi končni točki IoT Hub:
+1. V terminalu VS Code zaženite naslednji ukaz, da pridobite povezovalni niz končne točke IoT Hub, združljive z Event Hub:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,31 +268,31 @@ Ko se vaš sprožilec poveže, se bo koda znotraj funkcije klicala za vsako spor
                                       --hub-name <hub_name>
     ```
 
-    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za vaš IoT Hub.
+    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za svoj IoT Hub.
 
-1. V VS Code odprite datoteko `local.settings.json`. Dodajte naslednjo vrednost v razdelek `Values`:
+1. V VS Code odprite datoteko `local.settings.json` . V razdelek `Values` dodajte naslednjo vrednost:
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    Zamenjajte `<connection string>` z vrednostjo iz prejšnjega koraka. Za veljaven JSON boste morali dodati vejico za prejšnjo vrstico.
+    Zamenjajte `<connection string>` z vrednostjo iz prejšnjega koraka. Za zgornjo vrstico boste morali dodati vejico, da bo JSON veljaven.
 
-### Naloga - ustvarite sprožilec dogodka
+### Naloga – ustvarite sprožilec dogodkov
 
-Zdaj ste pripravljeni ustvariti sprožilec dogodka.
+Zdaj lahko ustvarite sprožilec dogodkov.
 
-1. V terminalu VS Code zaženite naslednji ukaz znotraj mape `soil-moisture-trigger`:
+1. V terminalu VS Code iz mape `soil-moisture-trigger` zaženite naslednji ukaz:
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    To ustvari novo funkcijo z imenom `iot-hub-trigger`. Sprožilec se bo povezal z dogodkovno združljivim končnim točkom na IoT Hub, zato lahko uporabite sprožilec dogodkovnega vozlišča. Specifičnega sprožilca za IoT Hub ni.
+    S tem ustvarite novo funkcijo z imenom `iot-hub-trigger`. Sprožilec se bo povezal s končno točko IoT Hub, združljivo z Event Hub, zato lahko uporabite sprožilec Event Hub. Posebnega sprožilca IoT Hub ni.
 
-To bo ustvarilo mapo znotraj mape `soil-moisture-trigger`, imenovano `iot-hub-trigger`, ki vsebuje to funkcijo. Ta mapa bo vsebovala naslednje datoteke:
+S tem boste v mapi `soil-moisture-trigger` ustvarili mapo z imenom `iot-hub-trigger` , ki vsebuje to funkcijo. V njej bodo naslednje datoteke:
 
-* `__init__.py` - to je Python datoteka s kodo, ki vsebuje sprožilec, z uporabo standardne Python konvencije za imena datotek, da se mapa spremeni v Python modul.
+* `__init__.py` – to je datoteka s kodo Python, ki vsebuje sprožilec. Uporablja standardno konvencijo poimenovanja datotek Python, s katero mapa postane modul Python.
 
     Ta datoteka bo vsebovala naslednjo kodo:
 
@@ -304,58 +307,58 @@ To bo ustvarilo mapo znotraj mape `soil-moisture-trigger`, imenovano `iot-hub-tr
                     event.get_body().decode('utf-8'))
     ```
 
-    Jedro sprožilca je funkcija `main`. Ta funkcija se kliče z dogodki iz IoT Hub. Funkcija ima parameter `event`, ki vsebuje `EventHubEvent`. Vsakič, ko je sporočilo poslano v IoT Hub, se ta funkcija pokliče in prejme to sporočilo kot `event`, skupaj z lastnostmi, ki so enake opombam, ki ste jih videli v prejšnji lekciji.
+    Jedro sprožilca je funkcija `main` . Ta funkcija se pokliče z dogodki iz IoT Hub. Ima parameter z imenom `event` , ki vsebuje objekt `EventHubEvent`. Vsakič, ko je sporočilo poslano v IoT Hub, se ta funkcija pokliče in sporočilo posreduje kot `event`, skupaj z lastnostmi, ki so enake opombam iz prejšnje lekcije.
 
-    Jedro te funkcije beleži dogodek.
+    The core of this function logs the event.
 
-* `function.json` - ta datoteka vsebuje konfiguracijo za sprožilec. Glavna konfiguracija je v razdelku `bindings`. Binding je izraz za povezavo med Azure Functions in drugimi Azure storitvami. Ta funkcija ima vhodni binding za dogodkovno vozlišče – povezuje se z dogodkovnim vozliščem in prejema podatke.
+* `function.json` – vsebuje konfiguracijo sprožilca. Glavna konfiguracija je v razdelku `bindings`. Vezava je izraz za povezavo med Azure Functions in drugimi storitvami Azure. Ta funkcija ima vhodno vezavo na Event Hub: poveže se z njim in prejema podatke.
 
-    > 💁 Lahko imate tudi izhodne bindinge, tako da se izhod funkcije pošlje drugi storitvi. Na primer, lahko dodate izhodni binding za bazo podatkov in vrnete dogodek IoT Hub iz funkcije, ki se bo samodejno vstavil v bazo podatkov.
+    > 💁 Uporabite lahko tudi izhodne vezave, tako da se izhod funkcije pošlje drugi storitvi. Na primer, lahko dodate izhodno vezavo na zbirko podatkov in iz funkcije vrnete dogodek IoT Hub, ki bo nato samodejno vstavljen v zbirko podatkov.
 
-    ✅ Raziskujte: Preberite več o bindingih v [dokumentaciji o sprožilcih in bindingih Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Raziščite: Več o vezavah preberite v [dokumentaciji o konceptih sprožilcev in vezav Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    Razdelek `bindings` vključuje konfiguracijo za binding. Zanimive vrednosti so:
+    Razdelek `bindings` vsebuje konfiguracijo vezave. Pomembne so naslednje vrednosti:
 
-  * `"type": "eventHubTrigger"` - to pove funkciji, da mora poslušati dogodke iz dogodkovnega vozlišča
-  * `"name": "events"` - to je ime parametra za dogodke iz dogodkovnega vozlišča. To se ujema z imenom parametra v funkciji `main` v Python kodi.
-  * `"direction": "in"` - to je vhodni binding, podatki iz dogodkovnega vozlišča prihajajo v funkcijo
-  * `"connection": ""` - to določa ime nastavitve, iz katere se prebere povezovalni niz. Pri lokalnem zagonu se ta nastavitev prebere iz datoteke `local.settings.json`.
+  * `"type": "eventHubTrigger"` – funkciji pove, da mora poslušati dogodke iz Event Hub
+  * `"name": "events"` – to je ime parametra za dogodke Event Hub. Ujema se z imenom parametra v funkciji `main` v kodi Python.
+  * `"direction": "in"` – to je vhodna vezava; podatki iz Event Hub prihajajo v funkcijo
+  * `"connection": ""` – določa ime nastavitve, iz katere se prebere povezovalni niz. Pri lokalnem izvajanju se ta nastavitev prebere iz datoteke `local.settings.json` .
 
-    > 💁 Povezovalni niz ne more biti shranjen v datoteki `function.json`, ampak mora biti prebran iz nastavitev. To preprečuje nenamerno razkritje vašega povezovalnega niza.
+    > 💁 Povezovalnega niza ni mogoče shraniti v datoteko `function.json` , temveč ga je treba prebrati iz nastavitev. Tako preprečite, da bi ga pomotoma razkrili.
 
-1. Zaradi [napake v predlogi Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250) ima `function.json` napačno vrednost za polje `cardinality`. Posodobite to polje iz `many` v `one`:
+1. Zaradi [napake v predlogi Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250)ima `function.json` napačno vrednost v polju `cardinality` . Vrednost tega polja spremenite iz `many` v `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Posodobite vrednost `"connection"` v datoteki `function.json`, da kaže na novo vrednost, ki ste jo dodali v datoteko `local.settings.json`:
+1. Posodobite vrednost `"connection"` v datoteki `function.json` tako, da kaže na novo vrednost, ki ste jo dodali v datoteko `local.settings.json` :
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Ne pozabite – to mora kazati na nastavitev, ne vsebovati dejanskega povezovalnega niza.
+    > 💁 Ne pozabite: to mora kazati na nastavitev in ne sme vsebovati dejanskega povezovalnega niza.
 
-1. Povezovalni niz vsebuje vrednost `eventHubName`, zato mora biti vrednost za to v datoteki `function.json` izpraznjena. Posodobite to vrednost na prazen niz:
+1. Povezovalni niz vsebuje vrednost `eventHubName` , zato je treba vrednost za to v datoteki `function.json` izprazniti. Nastavite jo na prazen niz:
 
     ```json
     "eventHubName": "",
     ```
 
-### Naloga - zaženite sprožilec dogodka
+### Naloga – zaženite sprožilec dogodkov
 
-1. Prepričajte se, da ne izvajate monitorja dogodkov IoT Hub. Če ta deluje hkrati z aplikacijo Functions, se aplikacija Functions ne bo mogla povezati in porabiti dogodkov.
+1. Prepričajte se, da nadzornik dogodkov IoT Hub ni zagnan. Če se izvaja hkrati z aplikacijo Functions, se ta ne bo mogla povezati in porabljati dogodkov.
 
-    > 💁 Več aplikacij se lahko poveže z IoT Hub končnimi točkami z uporabo različnih *potrošniških skupin*. Te bodo obravnavane v kasnejši lekciji.
+    > 💁 Več aplikacij se lahko poveže s končnimi točkami IoT Hub z različnimi *skupinami porabnikov*. Te so obravnavane v poznejši lekciji.
 
-1. Za zagon aplikacije Functions zaženite naslednji ukaz iz terminala VS Code:
+1. Za zagon aplikacije Functions v terminalu VS Code zaženite naslednji ukaz
 
     ```sh
     func start
     ```
 
-    Aplikacija Functions se bo zagnala in odkrila funkcijo `iot-hub-trigger`. Nato bo obdelala vse dogodke, ki so bili poslani v IoT Hub v zadnjem dnevu.
+    Aplikacija Functions se bo zagnala in odkrila funkcijo `iot-hub-trigger` . Nato bo obdelala vse dogodke, ki so bili v preteklem dnevu že poslani v IoT Hub.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,47 +381,47 @@ To bo ustvarilo mapo znotraj mape `soil-moisture-trigger`, imenovano `iot-hub-tr
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Vsak klic funkcije bo obdan z blokom `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` v izhodu, tako da lahko vidite, koliko sporočil je bilo obdelanih v vsakem klicu funkcije.
+    Vsak klic funkcije bo v izhodu obdan z blokom `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` , tako da boste lahko videli, koliko sporočil je bilo obdelanih pri posameznem klicu funkcije.
 
-1. Prepričajte se, da vaša IoT naprava deluje. Videli boste nova sporočila o vlažnosti tal, ki se pojavljajo v aplikaciji Functions.
+1. Prepričajte se, da vaša naprava IoT deluje. V aplikaciji Functions boste videli nova sporočila o vlažnosti tal.
 
-1. Ustavite in ponovno zaženite aplikacijo Functions. Videli boste, da ne bo ponovno obdelala prejšnjih sporočil, ampak le nova sporočila.
+1. Ustavite aplikacijo Functions in jo znova zaženite. Videli boste, da prejšnjih sporočil ne bo znova obdelala, temveč bo obdelala samo nova.
 
-> 💁 VS Code podpira tudi odpravljanje napak v vaših funkcijah. Prelomne točke lahko nastavite s klikom na rob na začetku vsake vrstice kode, ali tako, da postavite kazalec na vrstico kode in izberete *Run -> Toggle breakpoint*, ali pritisnete `F9`. Debugger lahko zaženete z izbiro *Run -> Start debugging*, pritiskom na `F5`, ali z izbiro zavihka *Run and debug* in klikom na gumb **Start debugging**. Tako lahko vidite podrobnosti o dogodkih, ki se obdelujejo.
+> 💁 VS Code podpira tudi razhroščevanje aplikacij Functions. Prekinitvene točke lahko nastavite tako, da kliknete ob robu na začetku vrstice kode ali postavite kazalec v vrstico kode in izberete *Run -> Toggle breakpoint*, ali pritisnete `F9`. Razhroščevalnik lahko zaženete tako, da izberete *Run -> Start debugging*, pritisnete `F5`ali izberete podokno *Run and debug* in nato gumb **Start debugging** . Tako si lahko ogledate podrobnosti dogodkov, ki se obdelujejo.
 
 #### Odpravljanje težav
 
-* Če prejmete naslednjo napako:
+* Če se prikaže naslednja napaka:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Preverite, ali Azurite deluje in ali ste nastavili `AzureWebJobsStorage` v datoteki `local.settings.json` na `UseDevelopmentStorage=true`.
+    Preverite, ali se Azurite izvaja in ali ste vrednost `AzureWebJobsStorage` v datoteki `local.settings.json` nastavili na `UseDevelopmentStorage=true`.
 
-* Če prejmete naslednjo napako:
+* Če se prikaže naslednja napaka:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Preverite, ali ste nastavili `cardinality` v datoteki `function.json` na `one`.
+    Preverite, ali ste vrednost `cardinality` v datoteki `function.json` nastavili na `one`.
 
-* Če prejmete naslednjo napako:
+* Če se prikaže naslednja napaka:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Preverite, ali ste nastavili `eventHubName` v datoteki `function.json` na prazen niz.
+    Preverite, ali ste vrednost `eventHubName` v datoteki `function.json` nastavili na prazen niz.
 
-## Pošiljanje zahtev za neposredne metode iz strežniške kode
+## Pošiljanje zahtev za neposredne metode iz brezstrežniške kode
 
-Do zdaj vaša aplikacija Functions posluša sporočila iz IoT Hub z uporabo dogodkovno združljivega končnega točke. Zdaj morate poslati ukaze IoT napravi. To se izvede z uporabo drugačne povezave z IoT Hub prek *Registry Manager*. Registry Manager je orodje, ki vam omogoča ogled registriranih naprav v IoT Hub in komunikacijo z njimi s pošiljanjem sporočil iz oblaka v napravo, zahtev za neposredne metode ali posodabljanjem dvojčkov naprav. Prav tako ga lahko uporabite za registracijo, posodabljanje ali brisanje IoT naprav iz IoT Hub.
+Doslej je vaša aplikacija Functions poslušala sporočila iz IoT Hub prek končne točke, združljive z Event Hub. Zdaj morate napravi IoT poslati ukaze. To storite z drugo povezavo do IoT Hub prek orodja *Registry Manager*. Registry Manager je orodje, s katerim lahko vidite, katere naprave so registrirane v IoT Hub, in z njimi komunicirate s pošiljanjem sporočil iz oblaka v napravo, zahtev za neposredne metode ali s posodabljanjem dvojčka naprave. Uporabite ga lahko tudi za registracijo, posodabljanje ali brisanje naprav IoT v IoT Hub.
 
 Za povezavo z Registry Manager potrebujete povezovalni niz.
 
-### Naloga - pridobite povezovalni niz za Registry Manager
+### Naloga – pridobite povezovalni niz za Registry Manager
 
 1. Za pridobitev povezovalnega niza zaženite naslednji ukaz:
 
@@ -428,35 +431,35 @@ Za povezavo z Registry Manager potrebujete povezovalni niz.
                                       --hub-name <hub_name>
     ```
 
-    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za vaš IoT Hub.
+    Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za svoj IoT Hub.
 
-    Povezovalni niz je zahtevan za politiko *ServiceConnect* z uporabo parametra `--policy-name service`. Ko zahtevate povezovalni niz, lahko določite, katera dovoljenja bo ta povezovalni niz omogočal. Politika ServiceConnect omogoča vaši kodi povezovanje in pošiljanje sporočil IoT napravam.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Raziskujte: Preberite več o različnih politikah v [dokumentaciji o dovoljenjih IoT Hub](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. V VS Code odprite datoteko `local.settings.json`. Dodajte naslednjo vrednost v razdelek `Values`:
+1. V VS Code odprite datoteko `local.settings.json` . V razdelek `Values` dodajte naslednjo vrednost:
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    Zamenjajte `<connection string>` z vrednostjo iz prejšnjega koraka. Za veljaven JSON boste morali dodati vejico za prejšnjo vrstico.
+    Zamenjajte `<connection string>` z vrednostjo iz prejšnjega koraka. Za zgornjo vrstico boste morali dodati vejico, da bo JSON veljaven.
 
-### Naloga - pošljite zahtevo za neposredno metodo napravi
+### Naloga – pošljite napravi zahtevo za neposredno metodo
 
-1. SDK za Registry Manager je na voljo prek Pip paketa. Dodajte naslednjo vrstico v datoteko `requirements.txt`, da dodate odvisnost od tega paketa:
+1. SDK za Registry Manager je na voljo kot paket Pip. V datoteko `requirements.txt` dodajte naslednjo vrstico, da dodate odvisnost od tega paketa:
 
     ```sh
     azure-iot-hub
     ```
 
-1. Prepričajte se, da je terminal VS Code aktiviral virtualno okolje, in zaženite naslednji ukaz za namestitev Pip paketov:
+1. Prepričajte se, da je v terminalu VS Code aktivirano navidezno okolje, in za namestitev paketov Pip zaženite naslednji ukaz:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Dodajte naslednje uvoze v datoteko `__init__.py`:
+1. V datoteko `__init__.py` dodajte naslednje uvoze:
 
     ```python
     import json
@@ -465,11 +468,11 @@ Za povezavo z Registry Manager potrebujete povezovalni niz.
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    To uvozi nekaj sistemskih knjižnic, kot tudi knjižnice za interakcijo z Registry Manager in pošiljanje zahtev za neposredne metode.
+    S tem uvozite nekatere sistemske knjižnice ter knjižnice za delo z Registry Manager in pošiljanje zahtev za neposredne metode.
 
-1. Odstranite kodo iz funkcije `main`, vendar obdržite samo funkcijo.
+1. Odstranite kodo iz metode `main` , vendar metodo ohranite.
 
-1. V funkciji `main` dodajte naslednjo kodo:
+1. V metodo `main` dodajte naslednjo kodo:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -478,13 +481,13 @@ Za povezavo z Registry Manager potrebujete povezovalni niz.
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Ta koda izvleče telo dogodka, ki vsebuje JSON sporočilo, poslano z IoT naprave.
+    Ta koda izlušči telo dogodka, ki vsebuje sporočilo JSON, poslano iz naprave IoT.
 
-    Nato pridobi ID naprave iz opomb, poslanih s sporočilom. Telo dogodka vsebuje sporočilo, poslano kot telemetrija, slovar `iothub_metadata` pa vsebuje lastnosti, ki jih nastavi IoT Hub, kot so ID naprave pošiljatelja in čas, ko je bilo sporočilo poslano.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Te informacije se nato zabeležijo. To beleženje boste videli v terminalu, ko lokalno zaženete aplikacijo Functions.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. Pod to kodo dodajte naslednjo kodo:
+1. Pod to kodo dodajte naslednje:
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -495,9 +498,9 @@ Za povezavo z Registry Manager potrebujete povezovalni niz.
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Ta koda pridobi vlažnost tal iz sporočila. Nato preveri vlažnost tal in glede na vrednost ustvari pomožni razred za zahtevo neposredne metode za `relay_on` ali `relay_off`. Zahteva za metodo ne potrebuje vsebine, zato se pošlje prazen JSON dokument.
+    Ta koda iz sporočila pridobi vlažnost tal. Nato jo preveri in glede na vrednost ustvari pomožni razred za zahtevo za neposredno metodo `relay_on` ali `relay_off` . Zahteva za metodo ne potrebuje koristnega tovora, zato se pošlje prazen dokument JSON.
 
-1. Pod to kodo dodajte naslednjo kodo:
+1. Pod to kodo dodajte naslednje:
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -505,11 +508,12 @@ Za povezavo z Registry Manager potrebujete povezovalni niz.
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Ta koda naloži `REGISTRY_MANAGER_CONNECTION_STRING` iz datoteke `local.settings.json`. Vrednosti v tej datoteki so na voljo kot okoljske spremenljivke, ki jih lahko preberete z uporabo funkcije `os.environ`, funkcije, ki vrne slovar vseh okoljskih spremenljivk.
 
-> 💁 Ko je ta koda nameščena v oblaku, bodo vrednosti v datoteki `local.settings.json` nastavljene kot *Application Settings*, ki jih je mogoče prebrati iz okoljskih spremenljivk.
+    Ta koda naloži `REGISTRY_MANAGER_CONNECTION_STRING` iz datoteke `local.settings.json` . Vrednosti v tej datoteki so na voljo kot spremenljivke okolja, ki jih je mogoče prebrati s funkcijo `os.environ` , ki vrne slovar vseh spremenljivk okolja.
 
-Koda nato ustvari instanco pomožnega razreda Registry Manager z uporabo povezovalnega niza.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
+
+    The code then creates an instance of the Registry Manager helper class using the connection string.
 
 1. Pod to dodajte naslednjo kodo:
 
@@ -519,23 +523,23 @@ Koda nato ustvari instanco pomožnega razreda Registry Manager z uporabo povezov
     logging.info('Direct method request sent!')
     ```
 
-    Ta koda Registry Managerju pove, naj pošlje zahtevo za neposredno metodo napravi, ki je poslala telemetrijo.
+    Ta koda upravljalniku registra naroča, naj zahtevo za neposredno metodo pošlje napravi, ki je poslala telemetrijo.
 
-    > 💁 V različicah aplikacije, ki ste jih ustvarili v prejšnjih lekcijah z uporabo MQTT, so bili ukazi za nadzor releja poslani vsem napravam. Koda je predvidevala, da imate samo eno napravo. Ta različica kode pošlje zahtevo za metodo eni napravi, zato bi delovala, če bi imeli več nastavitev senzorjev vlage in relejev, pri čemer bi poslala pravo zahtevo za neposredno metodo pravi napravi.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Zaženite aplikacijo Functions in se prepričajte, da vaša IoT naprava pošilja podatke. Videli boste, kako se sporočila obdelujejo in zahteve za neposredne metode pošiljajo. Premikajte senzor vlage v in iz zemlje, da vidite, kako se vrednosti spreminjajo in rele vklaplja ter izklaplja.
+1. Zaženite aplikacijo Functions in se prepričajte, da vaša naprava IoT pošilja podatke. Videli boste obdelavo sporočil in pošiljanje zahtev za neposredne metode. Premikajte senzor vlažnosti tal v zemljo in iz nje ter opazujte spreminjanje vrednosti in vklapljanje ter izklapljanje releja.
 
-> 💁 To kodo lahko najdete v mapi [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions).
+> 💁 To kodo najdete v mapi [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) .
 
-## Namestite svojo strežniško kodo v oblak
+## Namestitev kode brez strežnika v oblak
 
-Vaša koda zdaj deluje lokalno, naslednji korak pa je namestitev aplikacije Functions v oblak.
+Vaša koda zdaj deluje lokalno, zato je naslednji korak namestitev aplikacije Functions v oblak.
 
-### Naloga - ustvarite oblačne vire
+### Naloga – ustvarjanje virov v oblaku
 
-Vaša aplikacija Functions mora biti nameščena v viru Functions App v Azure, ki se nahaja znotraj Resource Group, ki ste jo ustvarili za vaš IoT Hub. Prav tako boste morali ustvariti Storage Account v Azure, da zamenjate emulirani račun, ki ga imate lokalno.
+Aplikacijo Functions morate namestiti v vir aplikacije Functions v Azure, ki se nahaja znotraj skupine virov, ustvarjene za vaše središče IoT. Ustvariti boste morali tudi račun za shranjevanje v Azure, ki bo nadomestil emuliranega, ki se izvaja lokalno.
 
-1. Zaženite naslednji ukaz za ustvarjanje Storage Account:
+1. Zaženite naslednji ukaz, da ustvarite račun za shranjevanje:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -543,13 +547,13 @@ Vaša aplikacija Functions mora biti nameščena v viru Functions App v Azure, k
                               --name <storage_name> 
     ```
 
-    Zamenjajte `<storage_name>` z imenom za vaš Storage Account. To ime mora biti globalno unikatno, saj je del URL-ja, ki se uporablja za dostop do Storage Account. Uporabite lahko samo male črke in številke, brez drugih znakov, omejeno na 24 znakov. Uporabite nekaj, kot je `sms`, in dodajte unikatni identifikator na koncu, na primer naključne besede ali vaše ime.
+    Zamenjajte `<storage_name>` z imenom za svoj račun za shranjevanje. To mora biti enolično po vsem svetu, saj je del URL-ja, ki se uporablja za dostop do računa za shranjevanje. Ime lahko vsebuje samo male črke in številke, brez drugih znakov, omejeno pa je na 24 znakov. Uporabite na primer `sms` in na konec dodajte enolični identifikator, na primer nekaj naključnih besed ali svoje ime.
 
-    Možnost `--sku Standard_LRS` izbere cenovni razred, ki izbere najcenejši splošni račun. Brezplačnega razreda za shranjevanje ni, plačate pa za to, kar uporabljate. Stroški so relativno nizki, najdražje shranjevanje pa stane manj kot 0,05 USD na mesec na gigabajt shranjenega podatka.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Preberite več o cenah na [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Zaženite naslednji ukaz za ustvarjanje Function App:
+1. Zaženite naslednji ukaz, da ustvarite aplikacijo Function:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -561,23 +565,23 @@ Vaša aplikacija Functions mora biti nameščena v viru Functions App v Azure, k
                           --name <functions_app_name>
     ```
 
-    Zamenjajte `<location>` z lokacijo, ki ste jo uporabili pri ustvarjanju Resource Group v prejšnji lekciji.
+    Zamenjajte `<location>` z lokacijo, ki ste jo uporabili pri ustvarjanju skupine virov v prejšnji lekciji.
 
-    Zamenjajte `<storage_name>` z imenom Storage Account, ki ste ga ustvarili v prejšnjem koraku.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Zamenjajte `<functions_app_name>` z unikatnim imenom za vaš Functions App. To ime mora biti globalno unikatno, saj je del URL-ja, ki se uporablja za dostop do Functions App. Uporabite nekaj, kot je `soil-moisture-sensor-`, in dodajte unikatni identifikator na koncu, na primer naključne besede ali vaše ime.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    Možnost `--functions-version 3` nastavi različico Azure Functions, ki jo želite uporabiti. Različica 3 je najnovejša različica.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    Možnost `--os-type Linux` pove funkcijskemu okolju, naj za gostovanje teh funkcij uporabi Linux kot operacijski sistem. Funkcije lahko gostujejo na Linuxu ali Windowsu, odvisno od uporabljenega programskega jezika. Python aplikacije so podprte samo na Linuxu.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Naloga - naložite nastavitve aplikacije
+### Naloga – prenos nastavitev aplikacije
 
-Ko ste razvijali svojo aplikacijo Functions, ste shranili nekaj nastavitev v datoteko `local.settings.json` za povezovalne nize za vaš IoT Hub. Te je treba zapisati v Application Settings v vašem Function App v Azure, da jih lahko uporablja vaša koda.
+Pri razvoju aplikacije Functions ste nekatere nastavitve shranili v datoteko `local.settings.json` za povezovalne nize do središča IoT. Te nastavitve je treba zapisati med nastavitve aplikacije v aplikaciji Function v Azure, da jih lahko uporablja vaša koda.
 
-> 🎓 Datoteka `local.settings.json` je namenjena samo lokalnim nastavitvam razvoja in je ne bi smeli vključiti v nadzor izvorne kode, kot je GitHub. Ko je nameščena v oblaku, se uporabljajo Application Settings. Application Settings so pari ključ/vrednost, gostovani v oblaku, ki se berejo iz okoljskih spremenljivk bodisi v vaši kodi bodisi s strani okolja ob povezovanju vaše kode z IoT Hub.
+> 🎓 Datoteka `local.settings.json` je namenjena samo nastavitvam za lokalni razvoj, zato je ne smete dodati v sistem za nadzor različic izvorne kode, kot je GitHub. Pri namestitvi v oblak se uporabljajo nastavitve aplikacije. Nastavitve aplikacije so pari ključ/vrednost, ki gostujejo v oblaku in se berejo iz spremenljivk okolja, bodisi v vaši kodi bodisi med izvajanjem, ko se koda povezuje s središčem IoT.
 
-1. Zaženite naslednji ukaz za nastavitev nastavitve `IOT_HUB_CONNECTION_STRING` v Application Settings za Functions App:
+1. Zaženite naslednji ukaz, da nastavite nastavitev `IOT_HUB_CONNECTION_STRING` v nastavitvah aplikacije Functions:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Ko ste razvijali svojo aplikacijo Functions, ste shranili nekaj nastavitev v dat
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za vaš Functions App.
+    Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za aplikacijo Functions.
 
-    Zamenjajte `<connection string>` z vrednostjo `IOT_HUB_CONNECTION_STRING` iz vaše datoteke `local.settings.json`.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Ponovite zgornji korak, vendar nastavite vrednost `REGISTRY_MANAGER_CONNECTION_STRING` na ustrezno vrednost iz vaše datoteke `local.settings.json`.
+1. Ponovite zgornji korak, vendar nastavite vrednost možnosti `REGISTRY_MANAGER_CONNECTION_STRING` na ustrezno vrednost iz vaše `local.settings.json` datoteke.
 
-Ko zaženete te ukaze, bodo prav tako prikazali seznam vseh Application Settings za funkcijsko aplikacijo. To lahko uporabite za preverjanje, ali so vaše vrednosti pravilno nastavljene.
+Ko zaženete te ukaze, bodo izpisali tudi seznam vseh nastavitev aplikacije za aplikacijo Function. S tem lahko preverite, ali so vrednosti pravilno nastavljene.
 
-> 💁 Videli boste vrednost, ki je že nastavljena za `AzureWebJobsStorage`. V vaši datoteki `local.settings.json` je bila ta nastavljena na vrednost za uporabo lokalnega emuliranega shranjevanja. Ko ste ustvarili Functions App, ste kot parameter podali Storage Account, in ta se samodejno nastavi v tej nastavitvi.
+> 💁 Videli boste, da je vrednost za `AzureWebJobsStorage`že nastavljena. V vaši `local.settings.json` datoteki je bila ta nastavljena tako, da uporablja lokalni emulator shrambe. Pri ustvarjanju aplikacije Functions ste kot parameter podali račun za shranjevanje, ta vrednost pa se samodejno nastavi v tej nastavitvi.
 
-### Naloga - namestite svojo aplikacijo Functions v oblak
+### Naloga – namestitev aplikacije Functions v oblak
 
-Zdaj, ko je Functions App pripravljena, lahko vašo kodo namestite.
+Zdaj, ko je aplikacija Functions pripravljena, lahko namestite svojo kodo.
 
-1. Zaženite naslednji ukaz iz terminala v VS Code za objavo vaše aplikacije Functions:
+1. Zaženite naslednji ukaz v terminalu VS Code, da objavite aplikacijo Functions:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za vaš Functions App.
+    Zamenjajte `<functions_app_name>` z imenom, ki ste ga uporabili za aplikacijo Functions.
 
-Koda bo zapakirana in poslana v Functions App, kjer bo nameščena in zagnana. Prikazalo se bo veliko izhodnih podatkov v konzoli, ki se končajo s potrditvijo namestitve in seznamom nameščenih funkcij. V tem primeru bo seznam vseboval samo sprožilec.
+Koda bo zapakirana in poslana v aplikacijo Functions, kjer bo nameščena in zagnana. V konzoli bo prikazan obsežen izpis, ki se bo končal s potrditvijo namestitve in seznamom nameščenih funkcij. V tem primeru bo seznam vseboval samo sprožilec.
 
 ```output
 Deployment successful.
@@ -617,31 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Prepričajte se, da vaša IoT naprava deluje. Spreminjajte nivoje vlage z nastavljanjem vlage v zemlji ali premikanjem senzorja v in iz zemlje. Videli boste, kako se rele vklaplja in izklaplja, ko se vlaga spreminja.
+Prepričajte se, da vaša naprava IoT deluje. Spreminjajte vlažnost tako, da prilagajate vlažnost tal ali premikate senzor v zemljo in iz nje. Ko se vlažnost tal spreminja, boste videli vklapljanje in izklapljanje releja.
 
 ---
 
 ## 🚀 Izziv
 
-V prejšnji lekciji ste upravljali čas releja z odjavo od MQTT sporočil, medtem ko je bil rele vklopljen, in za kratek čas po tem, ko je bil izklopljen. Tega načina tukaj ne morete uporabiti - ne morete odjaviti svojega IoT Hub sprožilca.
+V prejšnji lekciji ste časovno krmilili rele tako, da ste se odjavili od sporočil MQTT, ko je bil rele vklopljen, in še nekaj časa po njegovem izklopu. Te metode tukaj ne morete uporabiti – sprožilca središča IoT se ne morete odjaviti.
 
-Razmislite o različnih načinih, kako bi to lahko obravnavali v svoji aplikaciji Functions.
+Razmislite o različnih načinih, kako bi to lahko uredili v aplikaciji Functions.
 
-## Kviz po predavanju
+## Preverjanje znanja po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Preverjanje znanja po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
 ## Pregled in samostojno učenje
 
-* Preberite več o strežniškem računalništvu na [Serverless Computing page on Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
-* Preberite o uporabi strežniškega računalništva v Azure, vključno z nekaterimi dodatnimi primeri, na [Go serverless for your IoT needs Azure blog post](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Naučite se več o Azure Functions na [Azure Functions YouTube channel](https://www.youtube.com/c/AzureFunctions)
+* Več o računalništvu brez strežnika preberite na strani [Računalništvo brez strežnika na Wikipediji](https://wikipedia.org/wiki/Serverless_computing)
+* Preberite več o uporabi storitev brez strežnika v Azure, vključno z dodatnimi primeri, v objavi na blogu [Uporabite storitve brez strežnika za svoje potrebe IoT](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Več o Azure Functions izveste na kanalu [Azure Functions na YouTubu](https://www.youtube.com/c/AzureFunctions)
 
 ## Naloga
 
-[Dodajte ročni nadzor releja](assignment.md)
+[Dodajte ročno krmiljenje releja](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

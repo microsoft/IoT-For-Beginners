@@ -1,58 +1,58 @@
-# Конфигуришите свој микрофон и звучнике - Raspberry Pi
+# Podešavanje mikrofona i zvučnika - Raspberry Pi
 
-У овом делу лекције, додаћете микрофон и звучнике на свој Raspberry Pi.
+U ovom delu lekcije dodaćete mikrofon i zvučnike na Raspberry Pi.
 
-## Хардвер
+## Hardver
 
-Raspberry Pi захтева микрофон.
+Raspberry Pi-ju je potreban mikrofon.
 
-Pi нема уграђен микрофон, тако да ћете морати да додате спољни микрофон. Постоји више начина да то урадите:
+Pi nema ugrađen mikrofon, pa ćete morati da dodate spoljni mikrofon. Postoji više načina da to uradite:
 
-* USB микрофон
-* USB слушалице са микрофоном
-* USB све-у-једном спикерфон
-* USB аудио адаптер и микрофон са 3.5мм прикључком
+* USB mikrofon
+* USB slušalice sa mikrofonom
+* USB zvučnik sa mikrofonom, sve u jednom
+* USB audio adapter i mikrofon sa priključkom od 3,5 mm
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Bluetooth микрофони нису сви подржани на Raspberry Pi, тако да ако имате Bluetooth микрофон или слушалице, можда ћете имати проблема са повезивањем или снимањем звука.
+> 💁 Nisu svi Bluetooth mikrofoni podržani na Raspberry Pi-ju, pa ako imate Bluetooth mikrofon ili slušalice sa mikrofonom, možda ćete imati problema sa uparivanjem ili snimanjem zvuka.
 
-Raspberry Pi има 3.5мм прикључак за слушалице. Можете га користити за повезивање слушалица, слушалица са микрофоном или звучника. Такође можете додати звучнике користећи:
+Raspberry Pi uređaji imaju priključak za slušalice od 3,5 mm. Možete ga koristiti za povezivanje slušalica, slušalica sa mikrofonom ili zvučnika. Zvučnike možete povezati i preko:
 
-* HDMI аудио преко монитора или телевизора
-* USB звучнике
-* USB слушалице са микрофоном
-* USB све-у-једном спикерфон
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) са прикљученим звучником, било на 3.5мм прикључак или на JST порт
+* HDMI zvuka preko monitora ili televizora
+* USB zvučnici
+* USB slušalice sa mikrofonom
+* USB zvučnik sa mikrofonom, sve u jednom
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) sa priključenim zvučnikom, bilo na priključak od 3,5 mm ili na JST priključak
 
-## Повежите и конфигуришите микрофон и звучнике
+## Povezivanje i podešavanje mikrofona i zvučnika
 
-Микрофон и звучници морају бити повезани и конфигурисани.
+Mikrofon i zvučnici moraju da se povežu i podese.
 
-### Задатак - повежите и конфигуришите микрофон
+### Zadatak – povezivanje i podešavanje mikrofona
 
-1. Повежите микрофон користећи одговарајући метод. На пример, повежите га преко једног од USB портова.
+1. Povežite mikrofon odgovarajućim načinom. Na primer, povežite ga preko jednog od USB priključaka.
 
-1. Ако користите ReSpeaker 2-Mics Pi HAT, можете уклонити Grove базни HAT, а затим поставити ReSpeaker HAT на његово место.
+1. Ako koristite ReSpeaker 2-Mics Pi HAT, možete da uklonite Grove osnovni HAT, a zatim da postavite ReSpeaker HAT na njegovo mesto.
 
-    ![Raspberry Pi са ReSpeaker HAT-ом](../../../../../translated_images/sr/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![Raspberry Pi sa ReSpeaker HAT-om](../../../../../translated_images/sr/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    Биће вам потребно дугме Grove касније у овој лекцији, али једно је уграђено у овај HAT, тако да Grove базни HAT није потребан.
+    Kasnije u ovoj lekciji biće vam potrebno Grove dugme, ali ono je ugrađeno u ovaj HAT, tako da Grove osnovni HAT nije potreban.
 
-    Када поставите HAT, мораћете да инсталирате неке драјвере. Погледајте [Seeed упутства за почетак](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) за упутства за инсталацију драјвера.
+    Kada postavite HAT, moraćete da instalirate neke upravljačke programe. Pogledajte [Seeed uputstva za početak](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) za uputstva za instalaciju upravljačkih programa.
 
-    > ⚠️ Упутства користе `git` за клонирање репозиторијума. Ако немате `git` инсталиран на свом Pi-ју, можете га инсталирати покретањем следеће команде:
+    > ⚠️ Uputstva koriste `git` za kloniranje repozitorijuma. Ako nemate `git` instaliran na Pi-ju, možete da ga instalirate pokretanjem sledeće komande:
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. Покрените следећу команду у свом Терминалу, било на Pi-ју или повезани преко VS Code-а и удаљене SSH сесије, да бисте видели информације о повезаном микрофону:
+1. Pokrenite sledeću komandu u Terminalu, bilo na Pi-ju ili povezani preko VS Code-a i udaljene SSH sesije, da biste videli informacije o povezanom mikrofonu:
 
     ```sh
     arecord -l
     ```
 
-    Видећете листу повезаних микрофона. Биће нешто попут следећег:
+    Prikazaće se spisak povezanih mikrofona. Izgledaće otprilike ovako:
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ Raspberry Pi има 3.5мм прикључак за слушалице. Може
       Subdevice #0: subdevice #0
     ```
 
-    Под претпоставком да имате само један микрофон, требало би да видите само један унос. Конфигурација микрофона може бити компликована на Linux-у, тако да је најлакше користити само један микрофон и искључити све остале.
+    Ako imate samo jedan mikrofon, trebalo bi da vidite samo jedan unos. Podešavanje mikrofona u Linuxu može biti komplikovano, pa je najlakše koristiti samo jedan mikrofon i isključiti sve ostale.
 
-    Забележите број картице, јер ће вам бити потребан касније. У горњем излазу број картице је 1.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Задатак - повежите и конфигуришите звучник
+### Zadatak – povezivanje i podešavanje zvučnika
 
-1. Повежите звучнике користећи одговарајући метод.
+1. Povežite zvučnike odgovarajućim načinom.
 
-1. Покрените следећу команду у свом Терминалу, било на Pi-ју или повезани преко VS Code-а и удаљене SSH сесије, да бисте видели информације о повезаним звучницима:
+1. Pokrenite sledeću komandu u Terminalu, bilo na Pi-ju ili povezani preko VS Code-a i udaljene SSH sesije, da biste videli informacije o povezanim zvučnicima:
 
     ```sh
     aplay -l
     ```
 
-    Видећете листу повезаних звучника. Биће нешто попут следећег:
+    Prikazaće se spisak povezanih zvučnika. Izgledaće otprilike ovako:
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,53 +96,55 @@ Raspberry Pi има 3.5мм прикључак за слушалице. Може
       Subdevice #0: subdevice #0
     ```
 
-    Увек ћете видети `card 0: Headphones` јер је то уграђени прикључак за слушалице. Ако сте додали додатне звучнике, као што је USB звучник, видећете и њих на листи.
+    Uvek ćete videti `card 0: Headphones` jer je to ugrađeni priključak za slušalice. Ako ste dodali još zvučnika, na primer USB zvučnik, i on će biti prikazan na spisku.
 
-1. Ако користите додатни звучник, а не звучник или слушалице повезане на уграђени прикључак за слушалице, потребно је да га конфигуришете као подразумевани. Да бисте то урадили, покрените следећу команду:
+1. Ako koristite dodatni zvučnik, a ne zvučnik ili slušalice povezane na ugrađeni priključak za slušalice, potrebno je da ga podesite kao podrazumevani. Da biste to uradili, pokrenite sledeću komandu:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    Ово ће отворити конфигурациону датотеку у `nano`, терминалском текст едитору. Померите се надоле користећи стрелице на тастатури док не пронађете следећи ред:
+    Otvoriće se konfiguraciona datoteka u `nano`, tekstualnom uređivaču koji radi u terminalu. Pomoću tastera sa strelicama na tastaturi pomerajte se nadole dok ne pronađete sledeći red:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Промените вредност са `0` на број картице коју желите да користите са листе која је враћена из позива `aplay -l`. На пример, у горњем излазу постоји друга звучна картица названа `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, која користи картицу 1. Да бих је користио, ажурирао бих ред на:
+    Promenite vrednost iz `0` u broj kartice koju želite da koristite sa spiska dobijenog pokretanjem komande `aplay -l`. Na primer, u gornjem izlazu postoji druga zvučna kartica pod nazivom `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, koja koristi karticu 1. Da bih je koristio, izmenio bih red ovako:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Поставите ову вредност на одговарајући број картице. Можете се кретати до броја користећи стрелице на тастатури, затим обрисати и уписати нови број као што то обично радите приликом уређивања текстуалних датотека.
+    Postavite ovu vrednost na odgovarajući broj kartice. Pomoću tastera sa strelicama na tastaturi možete da dođete do broja, a zatim ga obrišete i unesete novi broj kao i obično prilikom uređivanja tekstualnih datoteka.
 
-1. Сачувајте промене и затворите датотеку притиском на `Ctrl+x`. Притисните `y` да бисте сачували датотеку, затим `return` да бисте изабрали име датотеке.
+1. Sačuvajte izmene i zatvorite datoteku pritiskom na `Ctrl+x`. Pritisnite `y` da biste sačuvali datoteku, a zatim `return` da biste izabrali ime datoteke.
 
-### Задатак - тестирајте микрофон и звучник
+### Zadatak – testiranje mikrofona i zvučnika
 
-1. Покрените следећу команду да снимите 5 секунди звука преко микрофона:
+1. Pokrenite sledeću komandu da biste snimili 5 sekundi zvuka preko mikrofona:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    Док се ова команда извршава, правите буку у микрофон, као што је говор, певање, битбоксовање, свирање инструмента или шта год вам падне на памет.
+    Dok se ova komanda izvršava, pravite zvukove u mikrofon, na primer govorite, pevajte, bitboksujte, svirajte neki instrument ili radite šta god želite.
 
-1. Након 5 секунди, снимање ће се зауставити. Покрените следећу команду да бисте пустили снимљени звук:
+1. Posle 5 sekundi snimanje će se zaustaviti. Pokrenite sledeću komandu da biste reprodukovali zvuk:
 
     ```sh
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    Чућете звук који се репродукује преко звучника. Подесите јачину звука на звучнику по потреби.
+    Čućete reprodukciju zvuka preko zvučnika. Po potrebi podesite jačinu zvuka na zvučniku.
 
-1. Ако треба да подесите јачину звука уграђеног прикључка за микрофон или да подесите појачање микрофона, можете користити алат `alsamixer`. Више о овом алату можете прочитати на [Linux alsamixer man страници](https://linux.die.net/man/1/alsamixer).
+1. Ako treba da podesite jačinu zvuka ugrađenog priključka za mikrofon ili pojačanje mikrofona, možete da koristite uslužni program `alsamixer` . Više o ovom uslužnom programu možete da pročitate na stranici [Linux alsamixer man stranici](https://linux.die.net/man/1/alsamixer)
 
-1. Ако добијете грешке приликом репродукције звука, проверите картицу коју сте поставили као `defaults.pcm.card` у `alsa.conf` датотеци.
+1. Ako dobijete greške pri reprodukciji zvuka, proverite karticu koju ste postavili kao `defaults.pcm.card` u datoteci `alsa.conf` .
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,29 @@
-# Razvrsti sliko - Virtualna IoT strojna oprema in Raspberry Pi
+# Razvrščanje slike – navidezna strojna oprema IoT in Raspberry Pi
 
-V tem delu lekcije boste poslali sliko, ki jo je zajela kamera, storitvi Custom Vision za razvrščanje.
+V tem delu lekcije boste sliko, ki jo je zajela kamera, poslali storitvi Custom Vision, da jo razvrsti.
 
-## Pošlji slike v Custom Vision
+## Pošiljanje slik v Custom Vision
 
-Storitev Custom Vision ima Python SDK, ki ga lahko uporabite za razvrščanje slik.
+Storitev Custom Vision ima SDK za Python, ki ga lahko uporabite za razvrščanje slik.
 
-### Naloga - pošlji slike v Custom Vision
+### Opravilo – pošiljanje slik v Custom Vision
 
-1. Odprite mapo `fruit-quality-detector` v VS Code. Če uporabljate virtualno IoT napravo, poskrbite, da je virtualno okolje zagnano v terminalu.
+1. Odprite `fruit-quality-detector` mapo v VS Code. Če uporabljate navidezno napravo IoT, se prepričajte, da se v terminalu izvaja navidezno okolje.
 
-1. Python SDK za pošiljanje slik v Custom Vision je na voljo kot Pip paket. Namestite ga z naslednjim ukazom:
+1. SDK za Python za pošiljanje slik v Custom Vision je na voljo kot paket Pip. Namestite ga z naslednjim ukazom:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Dodajte naslednje uvozne izjave na vrh datoteke `app.py`:
+1. Na vrh `app.py` datoteke dodajte naslednje uvozne stavke:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    To vključuje nekaj modulov iz knjižnic Custom Vision, enega za avtentikacijo s ključem za napovedovanje in enega za zagotavljanje razreda klienta za napovedovanje, ki lahko kliče Custom Vision.
+    S tem uvozite nekaj modulov iz knjižnic Custom Vision: enega za preverjanje pristnosti s ključem za napovedi in drugega, ki zagotavlja razred odjemalca za napovedi, s katerim lahko pokličete Custom Vision.
 
 1. Na konec datoteke dodajte naslednjo kodo:
 
@@ -32,9 +32,9 @@ Storitev Custom Vision ima Python SDK, ki ga lahko uporabite za razvrščanje sl
     prediction_key = '<prediction key>'
     ```
 
-    Zamenjajte `<prediction_url>` z URL-jem, ki ste ga prej kopirali iz pogovornega okna *Prediction URL*. Zamenjajte `<prediction key>` s ključem za napovedovanje, ki ste ga kopirali iz istega pogovornega okna.
+    Zamenjajte `<prediction_url>` z URL-jem, ki ste ga kopirali iz pogovornega okna *URL napovedi* v tej lekciji. Zamenjajte `<prediction key>` s ključem za napovedi, ki ste ga kopirali iz istega pogovornega okna.
 
-1. URL za napovedovanje, ki ga je zagotovilo pogovorno okno *Prediction URL*, je zasnovan za neposredno klicanje REST končne točke. Python SDK uporablja dele URL-ja na različnih mestih. Dodajte naslednjo kodo za razdelitev tega URL-ja na potrebne dele:
+1. URL napovedi iz pogovornega okna *URL napovedi* je zasnovan za uporabo pri neposrednem klicanju končne točke REST. SDK za Python uporablja različne dele URL-ja na različnih mestih. Dodajte naslednjo kodo, da URL razčlenite na potrebne dele:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,25 +43,25 @@ Storitev Custom Vision ima Python SDK, ki ga lahko uporabite za razvrščanje sl
     iteration_name = parts[9]
     ```
 
-    To razdeli URL, pri čemer izvleče končno točko `https://<location>.api.cognitive.microsoft.com`, ID projekta in ime objavljene iteracije.
+    S tem razčlenite URL in iz njega izluščite končno točko `https://<location>.api.cognitive.microsoft.com`, ID projekta in ime objavljene iteracije.
 
-1. Ustvarite objekt za napovedovanje, da izvedete napoved z naslednjo kodo:
+1. S to kodo ustvarite objekt za izvajanje napovedi:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` ovijejo ključ za napovedovanje. Ti se nato uporabijo za ustvarjanje objekta klienta za napovedovanje, ki kaže na končno točko.
+    Razred `prediction_credentials` ovije ključ za napovedi. Nato se uporabijo za ustvarjanje objekta odjemalca za napovedi, ki kaže na končno točko.
 
-1. Pošljite sliko v Custom Vision z naslednjo kodo:
+1. S to kodo pošljite sliko v Custom Vision:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    To premakne sliko nazaj na začetek, nato pa jo pošlje klientu za napovedovanje.
+    S tem se slika premakne nazaj na začetek, nato pa se pošlje odjemalcu za napovedi.
 
 1. Na koncu prikažite rezultate z naslednjo kodo:
 
@@ -70,11 +70,11 @@ Storitev Custom Vision ima Python SDK, ki ga lahko uporabite za razvrščanje sl
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    To bo zagnalo zanko skozi vse napovedi, ki so bile vrnjene, in jih prikazalo v terminalu. Verjetnosti, ki so vrnjene, so števila s plavajočo vejico od 0 do 1, pri čemer je 0 0% verjetnost ujemanja z oznako, 1 pa 100% verjetnost.
+    Ta koda se bo sprehodila skozi vse vrnjene napovedi in jih prikazala v terminalu. Vrnjene verjetnosti so števila s plavajočo vejico od 0 do 1, pri čemer 0 pomeni 0-odstotno verjetnost ujemanja z oznako, 1 pa 100-odstotno.
 
-    > 💁 Razvrščevalniki slik bodo vrnili odstotke za vse oznake, ki so bile uporabljene. Vsaka oznaka bo imela verjetnost, da se slika ujema s to oznako.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Zaženite svojo kodo, pri čemer naj bo vaša kamera usmerjena na nekaj sadja, ali na ustrezen nabor slik, ali na sadje, vidno na vaši spletni kameri, če uporabljate virtualno IoT strojno opremo. Izpis boste videli v konzoli:
+1. Zaženite kodo, pri čemer kamero usmerite v sadje ali ustrezno zbirko slik, oziroma uporabite sadje, ki je vidno s spletno kamero, če uporabljate navidezno strojno opremo IoT. Izhod bo prikazan v konzoli:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@ Storitev Custom Vision ima Python SDK, ki ga lahko uporabite za razvrščanje sl
     unripe: 43.16%
     ```
 
-    Videli boste sliko, ki je bila posneta, in te vrednosti v zavihku **Predictions** v Custom Vision.
+    Videli boste posneto sliko in te vrednosti na zavihku **Napovedi** v storitvi Custom Vision.
 
-    ![Banana v Custom Vision, napovedana kot zrela s 56,8% in nezrela s 43,1%](../../../../../translated_images/sl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/sl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 To kodo lahko najdete v mapi [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) ali [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device).
+> 💁 To kodo najdete v mapi [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) ali [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) mapi.
 
-😀 Vaš program za razvrščanje kakovosti sadja je bil uspešen!
+😀 Program za razvrščanje kakovosti sadja je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

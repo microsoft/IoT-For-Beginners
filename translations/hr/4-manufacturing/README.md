@@ -1,29 +1,31 @@
-# Proizvodnja i obrada - korištenje IoT-a za poboljšanje obrade hrane
+# Proizvodnja i obrada – korištenje IoT-a za poboljšanje obrade hrane
 
-Kada hrana stigne u centralni centar ili pogon za obradu, ne šalje se uvijek odmah u supermarkete. Često hrana prolazi kroz niz koraka obrade, poput sortiranja prema kvaliteti. Ovo je nekada bio ručni proces - započinjao bi na polju kada bi berači brali samo zrelo voće, a zatim bi u tvornici voće prolazilo pokretnu traku, gdje bi zaposlenici ručno uklanjali oštećeno ili trulo voće. Budući da sam i sam ljeti tijekom školovanja brao i sortirao jagode, mogu potvrditi da to nije zabavan posao.
+Kad hrana stigne u središnje skladište ili pogon za preradu, ne šalje se uvijek samo dalje u supermarkete. Često hrana prolazi kroz niz koraka obrade, primjerice razvrstavanje prema kvaliteti. Taj se posao nekoć obavljao ručno – počinjao bi na polju, gdje bi berači brali samo zrelo voće, a zatim bi u tvornici voće putovalo pokretnom trakom, dok bi zaposlenici ručno uklanjali sve nagnječeno ili trulo voće. I sama sam brala i razvrstavala jagode tijekom ljetnog školskog posla pa mogu potvrditi da to nije zabavan posao.
 
-Moderniji sustavi oslanjaju se na IoT za sortiranje. Neki od najranijih uređaja, poput sortera tvrtke [Weco](https://wecotek.com), koriste optičke senzore za otkrivanje kvalitete proizvoda, odbacujući, na primjer, zelene rajčice. Ovi uređaji mogu se koristiti na kombajnima na samoj farmi ili u pogonima za obradu.
+Suvremeniji se sustavi za razvrstavanje oslanjaju na IoT. Neki od najranijih uređaja, poput sortirača tvrtke [Weco](https://wecotek.com) koriste optičke senzore za procjenu kvalitete proizvoda i, primjerice, odbacivanje zelenih rajčica. Mogu se postaviti u kombajne na samoj farmi ili u pogonima za preradu.
 
-Kako napreduju tehnologije umjetne inteligencije (AI) i strojnog učenja (ML), ovi strojevi postaju sve napredniji, koristeći ML modele obučene za razlikovanje između voća i stranih objekata poput kamenja, prljavštine ili insekata. Ovi modeli također se mogu obučiti za otkrivanje kvalitete voća, ne samo oštećenog voća, već i za rano otkrivanje bolesti ili drugih problema s usjevima.
+Kako napreduje razvoj umjetne inteligencije (AI) i strojnog učenja (ML), ti se strojevi mogu dodatno usavršavati te koristiti modele strojnog učenja uvježbane za razlikovanje voća od stranih predmeta, poput kamenja, prljavštine ili kukaca. Te se modele može uvježbati i za procjenu kvalitete voća – ne samo za prepoznavanje nagnječenog voća, već i za rano otkrivanje bolesti ili drugih problema s usjevima.
 
-> 🎓 Pojam *ML model* odnosi se na rezultat obuke softvera za strojno učenje na skupu podataka. Na primjer, možete obučiti ML model da razlikuje zrele od nezrelih rajčica, a zatim koristiti model na novim slikama kako biste utvrdili jesu li rajčice zrele ili ne.
+> 🎓 Izraz *model strojnog učenja* odnosi se na rezultat uvježbavanja softvera za strojno učenje na skupu podataka. Primjerice, možete uvježbati model strojnog učenja da razlikuje zrele rajčice od nezrelih, a zatim ga primijeniti na nove slike kako biste provjerili jesu li rajčice zrele.
 
-U ovih 4 lekcije naučit ćete kako obučiti AI modele temeljene na slikama za otkrivanje kvalitete voća, kako ih koristiti na IoT uređaju i kako ih pokrenuti na rubu - to jest na IoT uređaju umjesto u oblaku.
+U ove 4 lekcije naučit ćete kako uvježbati modele umjetne inteligencije temeljene na slikama za procjenu kvalitete voća, kako ih upotrebljavati na IoT uređaju i kako ih pokretati na rubu mreže – odnosno na IoT uređaju, a ne u oblaku.
 
-> 💁 Ove lekcije koristit će neke resurse u oblaku. Ako ne završite sve lekcije u ovom projektu, obavezno [očistite svoj projekt](../clean-up.md).
+> 💁 U ovim će se lekcijama upotrebljavati neki resursi u oblaku. Ako ne dovršite sve lekcije u ovom projektu, svakako [uklonite resurse iz projekta](../clean-up.md).
 
 ## Teme
 
-1. [Obučite detektor kvalitete voća](./lessons/1-train-fruit-detector/README.md)
-1. [Provjerite kvalitetu voća s IoT uređaja](./lessons/2-check-fruit-from-device/README.md)
-1. [Pokrenite svoj detektor voća na rubu](./lessons/3-run-fruit-detector-edge/README.md)
-1. [Pokrenite detekciju kvalitete voća pomoću senzora](./lessons/4-trigger-fruit-detector/README.md)
+1. [Uvježbajte detektor kvalitete voća](./lessons/1-train-fruit-detector/README.md)
+1. [Provjerite kvalitetu voća s pomoću IoT uređaja](./lessons/2-check-fruit-from-device/README.md)
+1. [Pokrenite detektor voća na rubu mreže](./lessons/3-run-fruit-detector-edge/README.md)
+1. [Pokrenite otkrivanje kvalitete voća s pomoću senzora](./lessons/4-trigger-fruit-detector/README.md)
 
-## Zasluge
+## Zahvale
 
-Sve lekcije napisane su s ♥️ od strane [Jen Fox](https://github.com/jenfoxbot) i [Jim Bennett](https://GitHub.com/JimBobBennett)
+Sve su lekcije napisali ♥️ [Jen Fox](https://github.com/jenfoxbot) i [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

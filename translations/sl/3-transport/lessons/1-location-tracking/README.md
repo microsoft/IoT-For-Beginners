@@ -1,207 +1,211 @@
 # Sledenje lokaciji
 
-![Skica pregleda te lekcije](../../../../../translated_images/sl/lesson-11.9fddbac4b664c6d5.webp)
+![Pregled te lekcije v obliki sketchnota](../../../../../translated_images/sl/lesson-11.9fddbac4b664c6d5.webp)
 
-> Skico je pripravila [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliko za večjo različico.
+> Sketchnot je ustvarila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-## Kviz pred predavanjem
+## Kviz pred lekcijo
 
-[Kviz pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Kviz pred lekcijo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Uvod
 
-Glavni proces dostave hrane od kmeta do potrošnika vključuje nalaganje zabojev s pridelki na tovornjake, ladje, letala ali druga komercialna transportna vozila ter dostavo hrane na določeno mesto – bodisi neposredno stranki bodisi v centralno skladišče za nadaljnjo obdelavo. Celoten proces od kmetije do potrošnika je del procesa, imenovanega *oskrbovalna veriga*. Spodnji video iz W. P. Carey School of Business na Univerzi Arizona State podrobneje razlaga koncept oskrbovalne verige in njenega upravljanja.
+Glavni postopek, s katerim hrana pride od kmeta do potrošnika, vključuje nalaganje zabojev pridelkov na tovornjake, ladje, letala ali druga komercialna prevozna sredstva ter dostavo hrane na določeno mesto – bodisi neposredno stranki bodisi v osrednje zbirno mesto ali skladišče za nadaljnjo obdelavo. Celoten proces od kmetije do potrošnika je del postopka, imenovanega *dobavna veriga*. Spodnji videoposnetek poslovne šole W. P. Carey na Univerzi Arizona State podrobneje predstavi pojem dobavne verige in njeno upravljanje.
 
-[![Kaj je upravljanje oskrbovalne verige? Video iz W. P. Carey School of Business na Univerzi Arizona State](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Kaj je upravljanje dobavne verige? Videoposnetek poslovne šole W. P. Carey na Univerzi Arizona State](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
-> 🎥 Kliknite na zgornjo sliko za ogled videa
+> 🎥 Kliknite zgornjo sliko za ogled videoposnetka
 
-Dodajanje IoT naprav lahko bistveno izboljša vašo oskrbovalno verigo, saj omogoča boljše upravljanje lokacije predmetov, načrtovanje transporta in ravnanja z blagom ter hitrejše odzivanje na težave.
+Dodajanje naprav IoT lahko bistveno izboljša vašo dobavno verigo, saj vam omogoča upravljanje lokacij izdelkov, boljše načrtovanje prevoza in ravnanja z blagom ter hitrejše odzivanje na težave.
 
-Pri upravljanju flote vozil, kot so tovornjaki, je koristno vedeti, kje se posamezno vozilo nahaja v določenem trenutku. Vozila lahko opremimo z GPS senzorji, ki pošiljajo svojo lokacijo v IoT sisteme, kar omogoča lastnikom, da natančno določijo njihovo lokacijo, vidijo prevoženo pot in vedo, kdaj bodo prispela na cilj. Večina vozil deluje zunaj območja WiFi omrežij, zato za pošiljanje teh podatkov uporabljajo mobilna omrežja. Včasih je GPS senzor vgrajen v bolj kompleksne IoT naprave, kot so elektronske knjige voženj. Te naprave spremljajo, kako dolgo je tovornjak na poti, da zagotovijo skladnost voznikov z lokalnimi zakoni o delovnem času.
+Pri upravljanju voznega parka, na primer tovornjakov, je koristno vedeti, kje je posamezno vozilo v danem trenutku. Vozila je mogoče opremiti s senzorji GPS, ki pošiljajo njihovo lokacijo sistemom IoT. Tako lahko lastniki natančno določijo njihovo lokacijo, vidijo prevoženo pot in vedo, kdaj bodo prispela na cilj. Večina vozil deluje zunaj območja pokritosti z Wi-Fi, zato za pošiljanje tovrstnih podatkov uporablja mobilna omrežja. Včasih je senzor GPS vgrajen v kompleksnejše naprave IoT, kot so elektronske potne knjige. Te naprave beležijo, koliko časa je tovornjak na poti, in zagotavljajo, da vozniki upoštevajo lokalne zakone o delovnem času.
 
-V tej lekciji se boste naučili, kako slediti lokaciji vozila z uporabo senzorja Globalnega sistema za določanje položaja (GPS).
+V tej lekciji se boste naučili slediti lokaciji vozila s sistemom za določanje položaja (GPS) senzorjem.
 
 V tej lekciji bomo obravnavali:
 
-* [Povezana vozila](../../../../../3-transport/lessons/1-location-tracking)
-* [Geoprostorske koordinate](../../../../../3-transport/lessons/1-location-tracking)
-* [Globalni sistemi za določanje položaja (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [Branje podatkov GPS senzorja](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS podatki](../../../../../3-transport/lessons/1-location-tracking)
-* [Dekodiranje podatkov GPS senzorja](../../../../../3-transport/lessons/1-location-tracking)
+* [Povezana vozila](#connected-vehicles)
+* [Geoprostorske koordinate](#geospatial-coordinates)
+* [Globalni sistemi za določanje položaja (GPS)](#global-positioning-systems-gps)
+* [Branje podatkov senzorja GPS](#read-gps-sensor-data)
+* [Podatki GPS NMEA](#nmea-gps-data)
+* [Dekodiranje podatkov senzorja GPS](#decode-gps-sensor-data)
 
 ## Povezana vozila
 
-IoT spreminja način prevoza blaga z ustvarjanjem flot *povezanih vozil*. Ta vozila so povezana s centralnimi IT sistemi, ki poročajo o njihovi lokaciji in drugih podatkih senzorjev. Imeti floto povezanih vozil prinaša številne prednosti:
+IoT spreminja način prevoza blaga z ustvarjanjem voznih parkov *povezanih vozil*. Ta vozila so povezana z osrednjimi sistemi IT, ki sporočajo informacije o njihovi lokaciji in druge podatke senzorjev. Vozni park povezanih vozil prinaša številne prednosti:
 
-* Sledenje lokaciji – omogoča natančno določitev, kje se vozilo nahaja v vsakem trenutku, kar omogoča:
+* Sledenje lokaciji – kadar koli lahko natančno določite, kje je vozilo, kar vam omogoča:
 
-  * Prejemanje obvestil, ko je vozilo tik pred prihodom na cilj, da se pripravi ekipa za razkladanje
+  * Prejemanje opozoril, ko se vozilo približuje cilju, da lahko pripravite ekipo za razkladanje
   * Iskanje ukradenih vozil
-  * Kombiniranje podatkov o lokaciji in poti s prometnimi težavami za preusmeritev vozil med potjo
-  * Skladnost z davki. Nekatere države zaračunavajo vozilom glede na prevožene kilometre po javnih cestah (na primer [novozelandski RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), zato je poznavanje, kdaj je vozilo na javnih cestah v primerjavi z zasebnimi, koristno za izračun dolžnega davka.
-  * Pošiljanje vzdrževalnih ekip na pravo mesto v primeru okvare
+  * Združevanje podatkov o lokaciji in poti s podatki o prometnih težavah, da lahko vozila preusmerite med vožnjo
+  * Upoštevanje davčnih predpisov. V nekaterih državah se vozila obdavčijo glede na število kilometrov, prevoženih po javnih cestah, (na primer [novozelandski RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), zato je zaradi poznavanja tega, kdaj je vozilo na javnih cestah in kdaj na zasebnih, lažje izračunati dolgovani davek.
+  * Vedeti, kam poslati vzdrževalno ekipo v primeru okvare
 
-* Telemetrija voznika – zagotavljanje, da vozniki upoštevajo omejitve hitrosti, zavijajo pri ustreznih hitrostih, zavirajo pravočasno in učinkovito ter vozijo varno. Povezana vozila lahko vključujejo tudi kamere za snemanje incidentov. To je lahko povezano z zavarovanjem, kar omogoča nižje premije za dobre voznike.
+* Telemetrija voznika – možnost zagotavljanja, da vozniki upoštevajo omejitve hitrosti, vozijo skozi ovinke z ustrezno hitrostjo, pravočasno in učinkovito zavirajo ter vozijo varno. Povezana vozila imajo lahko tudi kamere za snemanje dogodkov. Te podatke je mogoče povezati z zavarovanjem, kar dobrim voznikom omogoča nižje premije.
 
-* Skladnost z delovnimi urami voznikov – zagotavljanje, da vozniki vozijo le v zakonsko dovoljenem času glede na čas, ko vklopijo in izklopijo motor.
+* Upoštevanje delovnega časa voznikov – zagotavljanje, da vozniki vozijo le toliko ur, kolikor jim zakon dovoljuje, na podlagi časa vklopa in izklopa motorja.
 
-Te prednosti je mogoče kombinirati – na primer, kombiniranje skladnosti z delovnimi urami voznikov in sledenja lokaciji za preusmeritev voznikov, če ne morejo doseči cilja v dovoljenem času vožnje. To je mogoče kombinirati tudi z drugimi specifičnimi telemetrijskimi podatki vozila, kot so podatki o temperaturi iz tovornjakov s temperaturnim nadzorom, kar omogoča preusmeritev vozil, če trenutna pot pomeni, da blaga ni mogoče ohraniti pri ustrezni temperaturi.
+Te prednosti je mogoče združiti – na primer, skladnost z omejitvami delovnega časa voznikov in sledenje lokaciji, da lahko voznike preusmerimo, če cilja ne morejo doseči v okviru dovoljenega časa vožnje. To je mogoče združiti tudi z drugimi telemetričnimi podatki, značilnimi za vozilo, na primer s podatki o temperaturi v tovornjakih z nadzorovano temperaturo, da je mogoče vozila preusmeriti, če njihova trenutna pot ne bi omogočala ohranjanja ustrezne temperature blaga.
 
-> 🎓 Logistika je proces prevoza blaga z enega kraja na drugega, na primer s kmetije v supermarket prek enega ali več skladišč. Kmet zapakira zaboje s paradižniki, ki jih naložijo na tovornjak, dostavijo v centralno skladišče in nato naložijo na drugi tovornjak, ki lahko vsebuje mešanico različnih vrst pridelkov, ki jih nato dostavijo v supermarket.
+> 🎓 Logistika je postopek prevoza blaga z enega kraja na drugega, na primer s kmetije do supermarketa prek enega ali več skladišč. Kmet zapakira zaboje paradižnikov, ki jih naložijo na tovornjak in dostavijo v osrednje skladišče. Tam jih naložijo na drugi tovornjak, ki lahko prevaža različne vrste pridelkov, nato pa jih dostavijo v supermarket.
 
-Osrednja komponenta sledenja vozilom je GPS – senzorji, ki lahko določijo svojo lokacijo kjerkoli na Zemlji. V tej lekciji se boste naučili uporabljati GPS senzor, začenši z učenjem, kako definirati lokacijo na Zemlji.
+Osrednja sestavina sledenja vozilom je GPS – senzorji, ki lahko določijo njihovo lokacijo kjer koli na Zemlji. V tej lekciji se boste naučili uporabljati senzor GPS, najprej pa boste spoznali, kako določiti lokacijo na Zemlji.
 
 ## Geoprostorske koordinate
 
-Geoprostorske koordinate se uporabljajo za določanje točk na površju Zemlje, podobno kot se koordinate uporabljajo za risanje piksla na računalniškem zaslonu ali pozicioniranje šivov pri vezenju. Za eno točko imate par koordinat. Na primer, Microsoftov kampus v Redmondu, Washington, ZDA, se nahaja na 47.6423109, -122.1390293.
+Geoprostorske koordinate se uporabljajo za določanje točk na površju Zemlje, podobno kot koordinate lahko uporabimo za risanje na določeno slikovno točko na računalniškem zaslonu ali za določanje položaja šivov pri križnem vbodu. Posamezno točko določimo s parom koordinat. Microsoftov kampus v kraju Redmond v zvezni državi Washington v ZDA je na primer na koordinatah 47.6423109, -122.1390293.
 
-### Geografska širina in dolžina
+### Zemljepisna širina in dolžina
 
-Zemlja je krogla – tridimenzionalni krog. Zaradi tega so točke definirane z delitvijo na 360 stopinj, kar ustreza geometriji krogov. Geografska širina meri število stopinj od severa proti jugu, geografska dolžina pa meri število stopinj od vzhoda proti zahodu.
+Zemlja je krogla – tridimenzionalni krog. Zato točke določamo tako, da jo razdelimo na 360 stopinj, enako kot pri geometriji krogov. Zemljepisna širina meri število stopinj od severa proti jugu, zemljepisna dolžina pa število stopinj od vzhoda proti zahodu.
 
-> 💁 Nihče ne ve natančno, zakaj so krogi razdeljeni na 360 stopinj. [Stran o stopinjah (kot) na Wikipediji](https://wikipedia.org/wiki/Degree_(angle)) pokriva nekaj možnih razlogov.
+> 💁 Nihče pravzaprav ne ve, zakaj kroge delimo na 360 stopinj. Stran o [kotih (v stopinjah) na Wikipediji](https://wikipedia.org/wiki/Degree_(angle)) obravnava nekatere možne razlage.
 
-![Črte geografske širine od 90° na severnem polu, 45° na polovici med severnim polom in ekvatorjem, 0° na ekvatorju, -45° na polovici med ekvatorjem in južnim polom ter -90° na južnem polu](../../../../../translated_images/sl/latitude-lines.11d8d91dfb2014a5.webp)
+![Črte zemljepisne širine: 90° na severnem tečaju, 45° na polovici poti med severnim tečajem in ekvatorjem, 0° na ekvatorju, −45° na polovici poti med ekvatorjem in južnim tečajem ter −90° na južnem tečaju](../../../../../translated_images/sl/latitude-lines.11d8d91dfb2014a5.webp)
 
-Geografska širina se meri z linijami, ki obkrožajo Zemljo in tečejo vzporedno z ekvatorjem, delijo severno in južno poloblo na po 90°. Ekvator je na 0°, severni pol na 90°, znan tudi kot 90° severno, južni pol pa na -90°, ali 90° južno.
+Zemljepisno širino merimo s črtami, ki obkrožajo Zemljo in potekajo vzporedno z ekvatorjem ter delijo severno in južno poloblo na po 90°. Ekvator je na 0°, severni tečaj na 90°, imenovanih tudi 90° severno, južni tečaj pa na −90° oziroma 90° južno.
 
-Geografska dolžina se meri kot število stopinj vzhodno in zahodno. Izvor 0° geografske dolžine se imenuje *prvi poldnevnik* in je bil leta 1884 določen kot črta od severnega do južnega pola, ki poteka skozi [Kraljevi observatorij v Greenwichu, Anglija](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+Zemljepisno dolžino merimo kot število stopinj proti vzhodu in zahodu. Začetni poldnevnik z dolžino 0° se imenuje *ničelni poldnevnik*, in je bil leta 1884 določen kot črta od severnega do južnega tečaja, ki poteka skozi [Kraljevi observatorij v Greenwichu v Angliji](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Črte geografske dolžine, ki segajo od -180° zahodno od prvega poldnevnika, do 0° na prvem poldnevniku, do 180° vzhodno od prvega poldnevnika](../../../../../translated_images/sl/longitude-meridians.ab4ef1c91c064586.webp)
+![Črte zemljepisne dolžine, ki segajo od −180° zahodno od ničelnega poldnevnika prek 0° na ničelnem poldnevniku do 180° vzhodno od ničelnega poldnevnika](../../../../../translated_images/sl/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 Poldnevnik je namišljena ravna črta, ki poteka od severnega do južnega pola in tvori polkrog.
+> 🎓 Poldnevnik je namišljena ravna črta, ki poteka od severnega do južnega tečaja in tvori polkrog.
 
-Za merjenje geografske dolžine točke izmerite število stopinj okoli ekvatorja od prvega poldnevnika do poldnevnika, ki prehaja skozi to točko. Geografska dolžina sega od -180°, ali 180° zahodno, skozi 0° na prvem poldnevniku, do 180°, ali 180° vzhodno. 180° in -180° se nanašata na isto točko, antimeridian ali 180. poldnevnik. To je poldnevnik na nasprotni strani Zemlje od prvega poldnevnika.
+Za merjenje zemljepisne dolžine točke izmerimo število stopinj okrog ekvatorja od ničelnega poldnevnika do poldnevnika, ki poteka skozi to točko. Zemljepisna dolžina sega od −180° oziroma 180° zahodno prek 0° na ničelnem poldnevniku do 180° oziroma 180° vzhodno. 180° in −180° označujeta isto točko, protimeridian oziroma 180. poldnevnik. Ta poldnevnik je na nasprotni strani Zemlje od ničelnega poldnevnika.
 
-> 💁 Antimeridian ne smemo zamenjevati z mednarodno datumsko mejo, ki je približno na istem mestu, vendar ni ravna črta in se prilagaja geopolitičnim mejam.
+> 💁 Protimeridiana ne smemo zamenjati z mednarodno datumsko mejo, ki je približno na istem mestu, vendar ni ravna črta in se prilagaja geopolitičnim mejam.
 
-✅ Raziskujte: Poskusite najti geografsko širino in dolžino svoje trenutne lokacije.
+✅ Malo raziščite: poskusite najti zemljepisno širino in dolžino svoje trenutne lokacije.
 
-### Stopinje, minute in sekunde proti decimalnim stopinjam
+### Stopinje, minute in sekunde ter decimalne stopinje
 
-Tradicionalno so se meritve stopinj geografske širine in dolžine izvajale s seksagezimalnim številčenjem ali osnovo 60, številčnim sistemom, ki so ga uporabljali stari Babilonci, ki so prvi merili in beležili čas in razdaljo. Seksagezimalni sistem uporabljate vsak dan, verjetno ne da bi se tega zavedali – delitev ur na 60 minut in minut na 60 sekund.
+Zemljepisno širino in dolžino so tradicionalno merili s šestdesetiškim številskim sistemom oziroma sistemom z osnovo 60, ki so ga uporabljali starodavni Babilonci pri prvih meritvah in zapisovanju časa ter razdalj. Šestdesetiški sistem verjetno uporabljate vsak dan, ne da bi se tega zavedali – ure delite na 60 minut, minute pa na 60 sekund.
 
-Geografska dolžina in širina se merita v stopinjah, minutah in sekundah, pri čemer je ena minuta 1/60 stopinje, ena sekunda pa 1/60 minute.
+Zemljepisno dolžino in širino merimo v stopinjah, minutah in sekundah, pri čemer je ena minuta enaka 1/60 stopinje, ena sekunda pa je enaka 1/60 minute.
 
-Na primer, na ekvatorju:
+Na primer, na ekvatorju velja:
 
-* 1° geografske širine je **111,3 kilometra**
-* 1 minuta geografske širine je 111,3/60 = **1,855 kilometra**
-* 1 sekunda geografske širine je 1,855/60 = **0,031 kilometra**
+* 1° zemljepisne širine je enak **111,3 kilometra**
+* 1 minuta zemljepisne širine je enaka 111,3/60 = **1,855 kilometra**
+* 1 sekunda zemljepisne širine je enaka 1,855/60 = **0,031 kilometra**
 
-Simbol za minuto je enojni narekovaj, za sekundo pa dvojni narekovaj. Na primer, 2 stopinji, 17 minut in 43 sekund bi zapisali kot 2°17'43". Deli sekund so podani kot decimalke, na primer pol sekunde je 0°0'0,5".
+Znak za minuto je enojni narekovaj, za sekundo pa dvojni narekovaj. Na primer, 2 stopinji, 17 minut in 43 sekund zapišemo kot 2°17'43". Delčke sekunde zapišemo z decimalnim številom, na primer polovico sekunde kot 0°0'0,5".
 
-Računalniki ne delujejo v osnovi 60, zato so te koordinate podane kot decimalne stopinje pri uporabi GPS podatkov v večini računalniških sistemov. Na primer, 2°17'43" je 2,295277. Simbol za stopinje je običajno izpuščen.
+Računalniki ne uporabljajo sistema z osnovo 60, zato se te koordinate pri uporabi podatkov GPS v večini računalniških sistemov zapisujejo kot decimalne stopinje. Na primer, 2°17'43" je 2,295277. Znak za stopinjo je običajno izpuščen.
 
-Koordinate za točko so vedno podane kot `geografska širina, geografska dolžina`, tako da ima prej omenjeni primer Microsoftovega kampusa na 47.6423109,-122.117198:
+Koordinate točke so vedno podane kot `latitude, longitude`, zato ima prej navedeni primer Microsoftovega kampusa na koordinatah 47.6423109,-122.117198 naslednje vrednosti:
 
-* Geografsko širino 47.6423109 (47.6423109 stopinj severno od ekvatorja)
-* Geografsko dolžino -122.1390293 (122.1390293 stopinj zahodno od prvega poldnevnika).
+* Zemljepisna širina je 47.6423109 (47.6423109 stopinje severno od ekvatorja)
+* Zemljepisna dolžina je -122.1390293 (122.1390293 stopinje zahodno od ničelnega poldnevnika).
 
-![Microsoftov kampus na 47.6423109,-122.117198](../../../../../translated_images/sl/microsoft-gps-location-world.a321d481b010f6ad.webp)
+![Microsoftov kampus na koordinatah 47.6423109,-122.117198](../../../../../translated_images/sl/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
 ## Globalni sistemi za določanje položaja (GPS)
 
-GPS sistemi uporabljajo več satelitov, ki krožijo okoli Zemlje, za določanje vaše lokacije. Verjetno ste že uporabljali GPS sisteme, ne da bi se tega zavedali – za iskanje svoje lokacije v aplikaciji za zemljevide na telefonu, kot sta Apple Maps ali Google Maps, za spremljanje, kje je vaše naročeno prevozno sredstvo v aplikaciji, kot je Uber, ali pri uporabi satelitske navigacije (sat-nav) v avtomobilu.
+Sistemi GPS za določanje vašega položaja uporabljajo več satelitov, ki krožijo okoli Zemlje. Verjetno ste že uporabljali sisteme GPS, ne da bi se tega zavedali – za iskanje svoje lokacije v aplikaciji za zemljevide, kot sta Apple Maps ali Google Maps, za ogled lokacije prevoza v aplikaciji za naročanje prevozov, kot sta Uber ali Lyft, ali pri uporabi satelitske navigacije (satelitske navigacije) v avtomobilu.
 
-> 🎓 Sateliti v 'satelitski navigaciji' so GPS sateliti!
+> 🎓 Sateliti v sistemu satelitske navigacije so sateliti GPS!
 
-GPS sistemi delujejo tako, da imajo več satelitov, ki pošiljajo signal s trenutno lokacijo vsakega satelita in natančnim časovnim žigom. Ti signali se pošiljajo prek radijskih valov in jih zazna antena v GPS senzorju. GPS senzor zazna te signale in z uporabo trenutnega časa izmeri, koliko časa je trajalo, da je signal prišel od satelita do senzorja. Ker je hitrost radijskih valov konstantna, lahko GPS senzor uporabi poslani časovni žig za izračun, kako daleč je senzor od satelita. Z združevanjem podatkov vsaj treh satelitov in njihovih poslanih lokacij lahko GPS senzor natančno določi svojo lokacijo na Zemlji.
+Sistemi GPS delujejo tako, da več satelitov oddaja signal s svojo trenutno lokacijo in natančnim časovnim žigom. Ti signali se pošiljajo po radijskih valovih, zazna pa jih antena v senzorju GPS. Senzor GPS zazna te signale in na podlagi trenutnega časa izmeri, koliko časa je signal potreboval, da je od satelita dosegel senzor. Ker je hitrost radijskih valov konstantna, lahko senzor GPS s pomočjo poslanega časovnega žiga izračuna, kako daleč je od satelita. S kombiniranjem podatkov o položaju, poslanih z vsaj treh satelitov, lahko senzor GPS natančno določi svojo lokacijo na Zemlji.
 
-> 💁 GPS senzorji potrebujejo antene za zaznavanje radijskih valov. Antene, vgrajene v tovornjake in avtomobile z vgrajenim GPS-om, so nameščene tako, da dobijo dober signal, običajno na vetrobranskem steklu ali strehi. Če uporabljate ločen GPS sistem, kot je pametni telefon ali IoT naprava, morate zagotoviti, da ima antena, vgrajena v GPS sistem ali telefon, jasen pogled na nebo, na primer, da je nameščena na vetrobranskem steklu.
+> 💁 Senzorji GPS za zaznavanje radijskih valov potrebujejo antene. Antene, vgrajene v tovornjake in avtomobile z vgrajenim GPS-om, so nameščene tako, da zagotavljajo dober signal, običajno na vetrobranskem steklu ali strehi. Če uporabljate ločen sistem GPS, na primer pametni telefon ali napravo IoT, zagotovite, da ima antena, vgrajena v sistem GPS ali telefon, neoviran pogled na nebo, na primer tako, da napravo namestite na vetrobransko steklo.
 
-![Z poznavanjem razdalje od senzorja do več satelitov je mogoče izračunati lokacijo](../../../../../translated_images/sl/gps-satellites.04acf1148fe25fbf.webp)
+![Če poznamo razdaljo od senzorja do več satelitov, lahko izračunamo lokacijo](../../../../../translated_images/sl/gps-satellites.04acf1148fe25fbf.webp)
 
-GPS sateliti krožijo okoli Zemlje in niso na fiksni točki nad senzorjem, zato podatki o lokaciji vključujejo tudi nadmorsko višino poleg geografske širine in dolžine.
+Sateliti GPS krožijo okoli Zemlje in niso na stalnem mestu nad senzorjem, zato podatki o lokaciji poleg zemljepisne širine in dolžine vključujejo tudi nadmorsko višino.
 
-GPS je imel v preteklosti omejitve natančnosti, ki jih je uvedla ameriška vojska, kar je omejevalo natančnost na približno 5 metrov. Ta omejitev je bila leta 2000 odstranjena, kar omogoča natančnost do 30 centimetrov. Doseganje te natančnosti ni vedno mogoče zaradi motenj signalov.
+Natančnost GPS-a je nekoč omejevala ameriška vojska, in sicer na približno 5 metrov. Ta omejitev je bila odpravljena leta 2000, kar je omogočilo natančnost do 30 centimetrov. Takšne natančnosti zaradi motenj signala ni vedno mogoče doseči.
 
-✅ Če imate pametni telefon, odprite aplikacijo za zemljevide in preverite, kako natančna je vaša lokacija. Morda bo trajalo nekaj časa, da vaš telefon zazna več satelitov za bolj natančno lokacijo.
-💁 Sateliti vsebujejo atomske ure, ki so izjemno natančne, vendar se v primerjavi z atomskimi urami na Zemlji vsak dan odmikajo za 38 mikrosekund (0,0000038 sekunde). To je posledica upočasnjevanja časa, ko se hitrost povečuje, kot napovedujejo Einsteinove teorije posebne in splošne relativnosti – sateliti se gibljejo hitreje kot rotacija Zemlje. Ta odmik je bil uporabljen za potrditev napovedi posebne in splošne relativnosti in ga je treba upoštevati pri načrtovanju GPS sistemov. Dobesedno čas na GPS satelitu teče počasneje.
-GPS sistemi so bili razviti in uvedeni v številnih državah in političnih unijah, vključno z ZDA, Rusijo, Japonsko, Indijo, EU in Kitajsko. Sodobni GPS senzorji se lahko povežejo z večino teh sistemov, da pridobijo hitrejše in natančnejše podatke.
+✅ Če imate pametni telefon, zaženite aplikacijo za zemljevide in preverite, kako natančna je vaša lokacija. Telefon bo morda potreboval nekaj časa, da zazna več satelitov in določi natančnejšo lokacijo.
 
-> 🎓 Skupine satelitov v posameznih sistemih se imenujejo konstelacije.
+> 💁 Sateliti vsebujejo izjemno natančne atomske ure, vendar njihov čas zaostaja za 38 mikrosekundami (0,0000038 sekunde) na dan v primerjavi z atomskimi urami na Zemlji, saj se čas upočasnjuje z večanjem hitrosti, kot napovedujejo Einsteinovi teoriji posebne in splošne relativnosti – sateliti potujejo hitreje od vrtenja Zemlje. To odstopanje je bilo uporabljeno za dokazovanje napovedi posebne in splošne relativnosti, pri načrtovanju sistemov GPS pa ga je treba upoštevati. Čas na satelitu GPS dobesedno teče počasneje.
 
-## Branje podatkov GPS senzorja
+Sisteme GPS so razvile in uvedle številne države in politične povezave, med njimi ZDA, Rusija, Japonska, Indija, EU in Kitajska. Sodobni senzor GPS se lahko poveže z večino teh sistemov ter tako hitreje in natančneje določi položaj.
 
-Večina GPS senzorjev pošilja podatke prek UART.
+> 🎓 Skupine satelitov v posameznem sistemu se imenujejo konstelacije.
 
-> ⚠️ UART je bil obravnavan v [projektu 2, lekcija 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Po potrebi se vrnite k tej lekciji.
+## Branje podatkov senzorja GPS
 
-GPS senzor lahko uporabite na svoji IoT napravi za pridobivanje GPS podatkov.
+Večina senzorjev GPS pošilja podatke GPS prek vmesnika UART.
 
-### Naloga - povežite GPS senzor in preberite GPS podatke
+> ⚠️ O vmesniku UART ste se učili v [projektu 2, lekciji 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Po potrebi si oglejte to lekcijo.
 
-Sledite ustreznemu vodiču za branje GPS podatkov z vašo IoT napravo:
+S senzorjem GPS v napravi IoT lahko pridobite podatke GPS.
 
-* [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
-* [Enočipni računalnik - Raspberry Pi](pi-gps-sensor.md)
-* [Enočipni računalnik - Virtualna naprava](virtual-device-gps-sensor.md)
+### Naloga – priključite senzor GPS in preberite podatke GPS
 
-## NMEA GPS podatki
+Sledite ustreznim navodilom za branje podatkov GPS z napravo IoT:
 
-Ko zaženete svojo kodo, boste morda opazili, da se v izhodu pojavi nekaj, kar na prvi pogled izgleda kot nesmisel. To so pravzaprav standardni GPS podatki, ki imajo svoj pomen.
+* [Arduino – Wio Terminal](wio-terminal-gps-sensor.md)
+* [Enoploščni računalnik – Raspberry Pi](pi-gps-sensor.md)
+* [Enoploščni računalnik – navidezna naprava](virtual-device-gps-sensor.md)
 
-GPS senzorji pošiljajo podatke z uporabo NMEA sporočil, skladno s standardom NMEA 0183. NMEA je kratica za [National Marine Electronics Association](https://www.nmea.org), ameriško trgovsko organizacijo, ki določa standarde za komunikacijo med pomorskimi elektronskimi napravami.
+## Podatki GPS NMEA
 
-> 💁 Ta standard je lastniški in stane vsaj 2.000 USD, vendar je dovolj informacij o njem v javni domeni, da je bil večji del standarda razčlenjen in se lahko uporablja v odprtokodni in drugi nekomercialni kodi.
+Ko ste zagnali kodo, ste v izhodu verjetno videli nekaj, kar je bilo videti kot nesmiselna vsebina. V resnici gre za standardne podatke GPS in vse ima svoj pomen.
 
-Ta sporočila so besedilna. Vsako sporočilo je sestavljeno iz *stavka*, ki se začne z znakom `$`, sledi 2 znaka za označitev vira sporočila (npr. GP za ameriški GPS sistem, GN za GLONASS, ruski GPS sistem) in 3 znaki za označitev vrste sporočila. Preostanek sporočila so polja, ločena z vejicami, ki se končajo z znakom za novo vrstico.
+Tipala GPS oddajajo podatke v sporočilih NMEA po standardu NMEA 0183. NMEA je kratica za [Nacionalno združenje za pomorsko elektroniko](https://www.nmea.org), ameriško trgovinsko združenje, ki določa standard za komunikacijo med elektronskimi napravami v pomorstvu.
 
-Nekatere vrste sporočil, ki jih lahko prejmete, so:
+> 💁 Ta standard je lastniški in stane vsaj US$2,000, vendar je v javni domeni na voljo dovolj informacij o njem, da je bila večina standarda rekonstruirana in se lahko uporablja v odprtokodni in drugi nekomercialni kodi.
+
+Ta sporočila temeljijo na besedilu. Vsako sporočilo je sestavljeno iz *stavka* ki se začne z `$` znakom, ki mu sledita 2 znaka za označevanje izvora sporočila (npr. GP za ameriški sistem GPS, GN za GLONASS, ruski sistem GPS), in 3 znaki za označevanje vrste sporočila. Preostanek sporočila sestavljajo polja, ločena z vejicami, konča pa se z znakom za novo vrstico.
+
+Nekatere vrste sporočil, ki jih je mogoče sprejeti, so:
 
 | Vrsta | Opis |
 | ---- | ----------- |
-| GGA | Podatki o GPS lokaciji, vključno z zemljepisno širino, dolžino in nadmorsko višino GPS senzorja ter številom satelitov, ki so na voljo za izračun te lokacije. |
-| ZDA | Trenutni datum in čas, vključno z lokalnim časovnim pasom. |
-| GSV | Podrobnosti o satelitih, ki so vidni - definirani kot sateliti, od katerih GPS senzor lahko zazna signale. |
+| GGA | Podatki o določitvi položaja GPS, vključno z zemljepisno širino, dolžino in nadmorsko višino tipala GPS ter številom satelitov v vidnem polju, uporabljenih za določitev tega položaja. |
+| ZDA | Trenutni datum in čas, vključno z lokalnim časovnim pasom |
+| GSV | Podrobnosti o vidnih satelitih – opredeljenih kot sateliti, od katerih lahko tipalo GPS zazna signale |
 
-> 💁 GPS podatki vključujejo časovne žige, zato lahko vaša IoT naprava pridobi čas iz GPS senzorja, namesto da se zanaša na NTP strežnik ali notranjo realno-časovno uro.
+> 💁 Podatki GPS vključujejo časovne žige, zato lahko naprava IoT po potrebi pridobi čas od tipala GPS, namesto da bi se zanašala na strežnik NTP ali notranjo uro realnega časa.
 
-Sporočilo GGA vključuje trenutno lokacijo v formatu `(dd)dmm.mmmm`, skupaj z enim znakom za označitev smeri. `d` v formatu predstavlja stopinje, `m` minute, sekunde pa so podane kot decimalke minut. Na primer, 2°17'43" bi bilo 217.716666667 - 2 stopinji, 17.716666667 minut.
+Sporočilo GGA vključuje trenutno lokacijo v obliki `(dd)dmm.mmmm` skupaj z enim znakom za označevanje smeri. Vrednost `d` v obliki je izražena v stopinjah, vrednost `m` pa v minutah, pri čemer so sekunde zapisane kot decimalni del minute. Na primer, 2°17'43" bi bilo zapisano kot 217.716666667 – 2 stopinji in 17.716666667 minute.
 
-Znak za smer je lahko `N` ali `S` za zemljepisno širino, kar označuje sever ali jug, ter `E` ali `W` za zemljepisno dolžino, kar označuje vzhod ali zahod. Na primer, zemljepisna širina 2°17'43" bi imela znak za smer `N`, -2°17'43" pa znak `S`.
+Znak za smer je lahko `N` ali `S` za zemljepisno širino, ki označuje sever ali jug, ter `E` ali `W` za zemljepisno dolžino, ki označuje vzhod ali zahod. Na primer, zemljepisna širina 2°17'43" bi imela znak za smer `N`; zemljepisna širina −2°17'43" pa bi imela znak za smer `S`.
 
-Na primer - NMEA stavek `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+Na primer, stavek NMEA `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Del za zemljepisno širino je `4738.538654,N`, kar se pretvori v 47.6423109 v decimalnih stopinjah. `4738.538654` je 47.6423109, smer pa je `N` (sever), kar pomeni pozitivno zemljepisno širino.
+* Del z zemljepisno širino je `4738.538654,N`, kar se pretvori v 47.6423109 v decimalnih stopinjah. `4738.538654` je 47.6423109, smer pa je `N` (sever), zato je zemljepisna širina pozitivna.
 
-* Del za zemljepisno dolžino je `12208.341758,W`, kar se pretvori v -122.1390293 v decimalnih stopinjah. `12208.341758` je 122.1390293°, smer pa je `W` (zahod), kar pomeni negativno zemljepisno dolžino.
+* Del z zemljepisno dolžino je `12208.341758,W`, kar se pretvori v −122.1390293 v decimalnih stopinjah. `12208.341758` je 122.1390293°, smer pa je `W` (zahod), zato je zemljepisna dolžina negativna.
 
-## Dekodiranje podatkov GPS senzorja
+## Dekodiranje podatkov tipala GPS
 
-Namesto uporabe surovih NMEA podatkov je bolje, da jih dekodirate v bolj uporaben format. Obstaja več odprtokodnih knjižnic, ki vam lahko pomagajo pri pridobivanju uporabnih podatkov iz surovih NMEA sporočil.
+Namesto uporabe neobdelanih podatkov NMEA jih je bolje dekodirati v uporabnejšo obliko. Na voljo je več odprtokodnih knjižnic, ki vam lahko pomagajo iz neobdelanih sporočil NMEA pridobiti uporabne podatke.
 
-### Naloga - dekodirajte podatke GPS senzorja
+### Naloga – dekodiranje podatkov tipala GPS
 
-Sledite ustreznemu vodiču za dekodiranje podatkov GPS senzorja z vašo IoT napravo:
+Sledite ustreznim navodilom za dekodiranje podatkov tipala GPS z napravo IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
-* [Enočipni računalnik - Raspberry Pi/Virtualna IoT naprava](single-board-computer-gps-decode.md)
+* [Arduino – Wio Terminal](wio-terminal-gps-decode.md)
+* [Enoploščni računalnik – Raspberry Pi/Navidezna naprava IoT](single-board-computer-gps-decode.md)
 
 ---
 
 ## 🚀 Izziv
 
-Napišite svoj NMEA dekoder! Namesto da se zanašate na knjižnice tretjih oseb za dekodiranje NMEA stavkov, ali lahko napišete svoj dekoder za pridobivanje zemljepisne širine in dolžine iz NMEA stavkov?
+Napišite svoj dekoder NMEA! Namesto da se pri dekodiranju stavkov NMEA zanašate na knjižnice drugih ponudnikov, ali lahko napišete svoj dekoder, ki iz stavkov NMEA pridobi zemljepisno širino in dolžino?
 
-## Kviz po predavanju
+## Preizkus znanja po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Preizkus znanja po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
 ## Pregled in samostojno učenje
 
-* Preberite več o geolokacijskih koordinatah na [strani o geografskem koordinatnem sistemu na Wikipediji](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Preberite o glavnih poldnevnikih na drugih nebesnih telesih poleg Zemlje na [strani o glavnem poldnevniku na Wikipediji](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Raziskujte različne GPS sisteme različnih svetovnih vlad in političnih unij, kot so EU, Japonska, Rusija, Indija in ZDA.
+* Več o geodetskih koordinatah preberite na strani [Geografski koordinatni sistem na Wikipediji](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Več o začetnih poldnevnikih na drugih nebesnih telesih poleg Zemlje preberite na strani [Začetni poldnevnik na Wikipediji](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Raziščite različne sisteme GPS vlad in političnih združenj po svetu, kot so EU, Japonska, Rusija, Indija in ZDA.
 
 ## Naloga
 
-[Raziskujte druge GPS podatke](assignment.md)
+[Raziščite druge podatke GPS](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni prevod s strani človeka. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

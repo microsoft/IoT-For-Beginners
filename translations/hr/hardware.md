@@ -1,112 +1,114 @@
 # Hardver
 
-**T** u IoT označava **Things** (stvari) i odnosi se na uređaje koji komuniciraju s okolinom. Svaki projekt temelji se na stvarnom hardveru koji je dostupan studentima i hobistima. Imamo dva izbora IoT hardvera, ovisno o osobnim preferencijama, znanju ili sklonostima prema programskim jezicima, ciljevima učenja i dostupnosti. Također smo osigurali verziju 'virtualnog hardvera' za one koji nemaju pristup fizičkom hardveru ili žele naučiti više prije nego što se odluče na kupnju.
+Slovo **T** u IoT-u znači **Things** i odnosi se na uređaje koji su u interakciji sa svijetom oko nas. Svaki se projekt temelji na hardveru iz stvarnog svijeta koji je dostupan učenicima i hobistima. Ovisno o osobnim preferencijama, poznavanju ili preferencijama programskih jezika, ciljevima učenja i dostupnosti, imamo dva izbora IoT hardvera. Osigurali smo i verziju s „virtualnim hardverom” za one koji nemaju pristup hardveru ili žele naučiti više prije nego što se odluče na kupnju.
 
-> 💁 Nije potrebno kupiti IoT hardver za dovršavanje zadataka. Sve možete napraviti koristeći virtualni IoT hardver.
+> 💁 Ne morate kupiti nikakav IoT hardver da biste dovršili zadatke. Sve možete učiniti pomoću virtualnog IoT hardvera.
 
-Fizički hardverski izbori su Arduino ili Raspberry Pi. Svaka platforma ima svoje prednosti i nedostatke, a sve su objašnjene u jednoj od početnih lekcija. Ako još niste odlučili koju hardversku platformu želite koristiti, možete pregledati [drugu lekciju prvog projekta](./1-getting-started/lessons/2-deeper-dive/README.md) kako biste odlučili koja vas platforma najviše zanima.
+Fizički hardver koji možete odabrati jest Arduino ili Raspberry Pi. Svaka platforma ima svoje prednosti i nedostatke, a sve je to obrađeno u jednoj od početnih lekcija. Ako još niste odlučili koju ćete hardversku platformu koristiti, možete pregledati [drugu lekciju prvog projekta](./1-getting-started/lessons/2-deeper-dive/README.md) kako biste odlučili koju platformu želite najbolje upoznati.
 
-Odabrani hardver smanjuje složenost lekcija i zadataka. Iako bi drugi hardver mogao raditi, ne možemo jamčiti da će svi zadaci biti podržani na vašem uređaju bez dodatnog hardvera. Na primjer, mnogi Arduino uređaji nemaju WiFi, koji je potreban za povezivanje s oblakom - Wio terminal je odabran jer ima ugrađen WiFi.
+Odabrani su konkretni hardverski uređaji kako bi se smanjila složenost lekcija i zadataka. Iako bi drugi hardver mogao funkcionirati, ne možemo jamčiti da će svi zadaci biti podržani na vašem uređaju bez dodatnog hardvera. Primjerice, mnogi Arduino uređaji nemaju Wi-Fi, koji je potreban za povezivanje s oblakom. Wio Terminal odabran je jer ima ugrađen Wi-Fi.
 
-Također će vam trebati nekoliko netehničkih predmeta, poput zemlje ili sobne biljke te voća ili povrća.
+Trebat će vam i nekoliko predmeta koji nisu tehničke prirode, poput zemlje ili biljke u posudi te voća ili povrća.
 
 ## Kupnja kompleta
 
-![Logotip Seeed Studios](../../translated_images/hr/seeed-logo.74732b6b482b6e8e.webp)
+![Logotip tvrtke Seeed Studios](../../translated_images/hr/seeed-logo.74732b6b482b6e8e.webp)
 
-Seeed Studios su vrlo ljubazno omogućili da sav hardver bude dostupan u obliku lako dostupnih kompleta:
+Seeed Studios velikodušno je omogućio kupnju svog hardvera u jednostavnim kompletima:
 
-### Arduino - Wio Terminal
+### Arduino – Wio Terminal
 
-**[IoT za početnike sa Seeed i Microsoft - Wio Terminal Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
+**[IoT za početnike uz Seeed i Microsoft – početni komplet Wio Terminal](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
 
-[![Komplet hardvera Wio Terminal](../../translated_images/hr/wio-hardware-kit.4c70c48b85e4283a.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)
+[![Hardverski komplet Wio Terminal](../../translated_images/hr/wio-hardware-kit.4c70c48b85e4283a.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)
 
 ### Raspberry Pi
 
-**[IoT za početnike sa Seeed i Microsoft - Raspberry Pi 4 Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
+**[IoT za početnike uz Seeed i Microsoft – početni komplet Raspberry Pi 4](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
 
-[![Komplet hardvera Raspberry Pi Terminal](../../translated_images/hr/pi-hardware-kit.26dbadaedb7dd44c.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)
+[![Hardverski komplet Raspberry Pi Terminal](../../translated_images/hr/pi-hardware-kit.26dbadaedb7dd44c.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)
 
 ## Arduino
 
-Sav kod za Arduino uređaje pisan je u C++. Za dovršavanje svih zadataka trebat će vam sljedeće:
+Sav kod za uređaje Arduino napisan je u C++. Za dovršetak svih zadataka trebat će vam sljedeće:
 
-### Arduino hardver
+### Hardver za Arduino
 
 * [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html)
-* *Opcionalno* - USB-C kabel ili USB-A na USB-C adapter. Wio terminal ima USB-C priključak i dolazi s USB-C na USB-A kabelom. Ako vaše računalo ili Mac ima samo USB-C priključke, trebat će vam USB-C kabel ili USB-A na USB-C adapter.
+* *Neobavezno* – kabel USB-C ili adapter USB-A na USB-C. Wio Terminal ima priključak USB-C i isporučuje se s kabelom USB-C na USB-A. Ako vaše računalo ili Mac ima samo priključke USB-C, trebat će vam kabel USB-C ili adapter USB-A na USB-C.
 
-### Specifični senzori i aktuatori za Arduino
+### Senzori i aktuatori specifični za Arduino
 
-Ovi su specifični za korištenje Wio terminala s Arduino uređajem i nisu relevantni za Raspberry Pi.
+Oni su namijenjeni upotrebi s uređajem Wio Terminal Arduino i nisu relevantni za upotrebu s Raspberry Pi uređajem.
 
-* [ArduCam Mini 2MP Plus - OV2640](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)
+* [ArduCam Mini 2MP Plus – OV2640](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
-* [Žice za breadboard](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
-* Slušalice ili drugi zvučnik s 3.5mm priključkom, ili JST zvučnik poput:
-  * [Mono zatvoreni zvučnik - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-* microSD kartica od 16GB ili manje, zajedno s adapterom za korištenje SD kartice s računalom ako nemate ugrađeni čitač. **NAPOMENA** - Wio Terminal podržava samo SD kartice do 16GB, veći kapaciteti nisu podržani.
+* [Žice za spajanje na eksperimentalnoj pločici](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
+* Slušalice ili drugi zvučnik s priključkom od 3,5 mm ili JST zvučnik kao što je:
+  * [Mono Enclosed Speaker – 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+* microSD kartica kapaciteta 16 GB ili manje te čitač za povezivanje SD kartice s računalom ako ga ono nema ugrađenog. **NAPOMENA** – Wio Terminal podržava samo SD kartice kapaciteta do 16 GB; veće kapacitete ne podržava.
 
 ## Raspberry Pi
 
-Sav kod za Raspberry Pi uređaje pisan je u Pythonu. Za dovršavanje svih zadataka trebat će vam sljedeće:
+Sav kod za uređaje Raspberry Pi napisan je u Pythonu. Za dovršetak svih zadataka trebat će vam sljedeće:
 
-### Raspberry Pi hardver
+### Hardver za Raspberry Pi
 
 * [Raspberry Pi](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/)
-  > 💁 Verzije od Pi 2B i novije trebale bi raditi sa zadacima u ovim lekcijama. Ako planirate koristiti VS Code izravno na Pi-ju, tada je potreban Pi 4 s 2GB ili više RAM-a. Ako ćete pristupati Pi-ju na daljinu, tada će raditi bilo koji Pi 2B i noviji.
-* microSD kartica (Možete nabaviti Raspberry Pi komplete koji dolaze s microSD karticom), zajedno s adapterom za korištenje SD kartice s računalom ako nemate ugrađeni čitač.
-* USB napajanje (Možete nabaviti Raspberry Pi 4 komplete koji dolaze s napajanjem). Ako koristite Raspberry Pi 4, trebat će vam USB-C napajanje, dok stariji uređaji koriste micro-USB napajanje.
+  > 💁 Verzije od Pi 2B nadalje trebale bi funkcionirati sa zadacima u ovim lekcijama. Ako namjeravate izravno pokretati VS Code na Pi uređaju, potreban vam je Pi 4 s najmanje 2 GB RAM-a. Ako ćete Pi koristiti na daljinu, poslužit će bilo koji Pi 2B ili noviji.
+* microSD kartica (Možete nabaviti komplete Raspberry Pi koji uključuju microSD karticu), kao i čitač za povezivanje SD kartice s računalom ako ga ono nema ugrađenog.
+* USB napajanje (Možete nabaviti komplete Raspberry Pi 4 koji uključuju napajanje). Ako koristite Raspberry Pi 4, potreban vam je USB-C izvor napajanja, dok je za starije uređaje potreban izvor napajanja micro-USB.
 
-### Specifični senzori i aktuatori za Raspberry Pi
+### Senzori i aktuatori specifični za Raspberry Pi
 
-Ovi su specifični za korištenje Raspberry Pi uređaja i nisu relevantni za Arduino.
+Oni su namijenjeni upotrebi s Raspberry Pi uređajem i nisu relevantni za upotrebu s Arduino uređajem.
 
-* [Grove Pi osnovni hat](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi.html)
-* [Raspberry Pi kamera modul](https://www.raspberrypi.org/products/camera-module-v2/)
+* [Grove Pi Base Hat](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi.html)
+* [Modul kamere za Raspberry Pi](https://www.raspberrypi.org/products/camera-module-v2/)
 * Mikrofon i zvučnik:
 
-  Koristite jedno od sljedećeg (ili ekvivalentno):
-  * Bilo koji USB mikrofon s bilo kojim USB zvučnikom, ili zvučnik s 3.5mm priključkom, ili korištenje HDMI audio izlaza ako je vaš Raspberry Pi povezan s monitorom ili TV-om sa zvučnicima
-  * Bilo koji USB headset s ugrađenim mikrofonom
+  Upotrijebite jedno od sljedećeg (ili ekvivalent):
+  * Bilo koji USB mikrofon s USB zvučnikom, zvučnikom s kabelom s priključkom od 3,5 mm ili HDMI audioizlazom ako je Raspberry Pi povezan s monitorom ili televizorom sa zvučnicima
+  * Bilo koje USB slušalice s ugrađenim mikrofonom
   * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) s
-    * Slušalicama ili drugim zvučnikom s 3.5mm priključkom, ili JST zvučnikom poput:
-    * [Mono zatvoreni zvučnik - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-  * [USB Speakerphone](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
-* [Grove senzor svjetla](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
+    * slušalicama ili drugim zvučnikom s priključkom od 3,5 mm ili JST zvučnikom kao što je:
+    * [Mono Enclosed Speaker – 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+  * [USB zvučnik s mikrofonom](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
+* [Grove svjetlosni senzor](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
 * [Grove gumb](https://www.seeedstudio.com/Grove-Button.html)
 
 ## Senzori i aktuatori
 
-Većina senzora i aktuatora potrebnih za zadatke koristi se i za Arduino i za Raspberry Pi:
+Većina potrebnih senzora i aktuatora koristi se i u nastavnim programima za Arduino i za Raspberry Pi:
 
 * [Grove LED](https://www.seeedstudio.com/Grove-LED-Pack-p-4364.html) x 2
 * [Grove senzor vlage i temperature](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)
 * [Grove kapacitivni senzor vlažnosti tla](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)
 * [Grove relej](https://www.seeedstudio.com/Grove-Relay.html)
 * [Grove GPS (Air530)](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)
-* [Grove senzor udaljenosti (Time of Flight)](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
+* [Grove senzor udaljenosti Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
 
-## Opcionalni hardver
+## Neobavezni hardver
 
-Lekcije o automatiziranom zalijevanju koriste relej. Kao opciju, možete spojiti ovaj relej na pumpu za vodu napajanu putem USB-a koristeći dolje navedeni hardver.
+Lekcije o automatskom zalijevanju koriste relej. Po želji možete povezati taj relej s USB pumpom za vodu pomoću hardvera navedenog u nastavku.
 
-* [6V pumpa za vodu](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html)
-* [USB terminal](https://www.adafruit.com/product/3628)
+* [Pumpa za vodu od 6 V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html)
+* [USB priključak](https://www.adafruit.com/product/3628)
 * Silikonske cijevi
 * Crvene i crne žice
-* Mali odvijač s ravnim vrhom
+* Mali odvijač s ravnom glavom
 
 ## Virtualni hardver
 
-Virtualni hardverski pristup omogućit će simulatore za senzore i aktuatore, implementirane u Pythonu. Ovisno o dostupnosti vašeg hardvera, možete ga pokrenuti na svom uobičajenom razvojnom uređaju, poput Maca, PC-a, ili ga pokrenuti na Raspberry Pi-ju i simulirati samo hardver koji nemate. Na primjer, ako imate Raspberry Pi kameru, ali ne i Grove senzore, moći ćete pokrenuti virtualni uređaj na svom Pi-ju i simulirati Grove senzore, ali koristiti fizičku kameru.
+Opcija virtualnog hardvera nudi simulatore senzora i aktuatora implementirane u Pythonu. Ovisno o dostupnom hardveru, možete ih pokrenuti na uobičajenom razvojnom uređaju, poput Maca ili PC-ja, ili na Raspberry Pi uređaju te simulirati samo hardver koji nemate. Primjerice, ako imate kameru za Raspberry Pi, ali ne i Grove senzore, moći ćete pokrenuti kod virtualnog uređaja na svom Pi uređaju i simulirati Grove senzore, a upotrebljavati fizičku kameru.
 
-Virtualni hardver koristit će [CounterFit projekt](https://github.com/CounterFit-IoT/CounterFit).
+Za virtualni hardver upotrijebit će se [projekt CounterFit](https://github.com/CounterFit-IoT/CounterFit).
 
-Za dovršavanje ovih lekcija trebat će vam web kamera, mikrofon i audio izlaz poput zvučnika ili slušalica. Oni mogu biti ugrađeni ili vanjski, i trebaju biti konfigurirani da rade s vašim operativnim sustavom te dostupni za korištenje u svim aplikacijama.
+Za dovršetak ovih lekcija trebat će vam web-kamera, mikrofon i audioizlaz, primjerice zvučnici ili slušalice. Mogu biti ugrađeni ili vanjski te moraju biti konfigurirani za rad s vašim operacijskim sustavom i dostupni za upotrebu u svim aplikacijama.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

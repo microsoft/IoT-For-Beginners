@@ -1,17 +1,19 @@
-# Konfigurirajte mikrofon i zvučnike - Virtualni IoT hardver
+# Konfiguriranje mikrofona i zvučnika – virtualni IoT hardver
 
-Virtualni IoT hardver koristit će mikrofon i zvučnike povezane s vašim računalom.
+Virtualni IoT hardver koristit će mikrofon i zvučnike priključene na računalo.
 
-Ako vaše računalo nema ugrađene mikrofon i zvučnike, trebat ćete ih priključiti koristeći hardver po vašem izboru, kao što su:
+Ako računalo nema ugrađen mikrofon i zvučnike, morat ćete ih priključiti pomoću hardvera po vlastitom izboru, kao što su:
 
 * USB mikrofon
 * USB zvučnici
-* Zvučnici ugrađeni u vaš monitor i povezani putem HDMI-a
-* Bluetooth slušalice
+* Zvučnici ugrađeni u monitor i povezani putem HDMI-ja
+* Bluetooth slušalice s mikrofonom
 
-Pogledajte upute proizvođača vašeg hardvera za instalaciju i konfiguraciju ovog hardvera.
+Za instalaciju i konfiguraciju tog hardvera slijedite upute proizvođača.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

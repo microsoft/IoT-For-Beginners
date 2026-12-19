@@ -1,32 +1,32 @@
-# Dodaj ročno upravljanje releja
+# Dodajte ročno upravljanje releja
 
 ## Navodila
 
-Strežniška koda brez strežnika se lahko sproži na različne načine, vključno z HTTP zahtevami. Z uporabo HTTP sprožilcev lahko dodate ročno preglasitev za upravljanje releja, kar omogoča, da nekdo vklopi ali izklopi rele prek spletne zahteve.
+Kodo brez strežnika lahko sproži veliko različnih dogodkov, vključno z zahtevami HTTP. Sprožilce HTTP lahko uporabite za dodajanje ročnega preglasitve upravljanja releja, tako da ga lahko nekdo vklopi ali izklopi z zahtevo prek spleta.
 
-Za to nalogo morate dodati dva HTTP sprožilca v svojo aplikacijo Functions App, da vklopite in izklopite rele, pri čemer ponovno uporabite, kar ste se naučili v tej lekciji, za pošiljanje ukazov napravi.
+Pri tej nalogi morate v aplikacijo Functions App dodati dva sprožilca HTTP za vklop in izklop releja. Pri pošiljanju ukazov napravi ponovno uporabite znanje, ki ste ga pridobili v tej lekciji.
 
 Nekaj namigov:
 
-* HTTP sprožilec lahko dodate v obstoječo aplikacijo Functions App z naslednjim ukazom:
+* Sprožilec HTTP lahko dodate v obstoječo aplikacijo Functions App z naslednjim ukazom:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Zamenjajte `<trigger name>` z imenom za vaš HTTP sprožilec. Uporabite nekaj, kot sta `relay_on` in `relay_off`.
+    Zamenjajte `<trigger name>` z imenom svojega sprožilca HTTP. Uporabite na primer `relay_on` in `relay_off`
 
-* HTTP sprožilci lahko imajo nadzor dostopa. Privzeto zahtevajo funkcijsko specifičen API ključ, ki ga je treba posredovati z URL-jem za zagon. Za to nalogo lahko odstranite to omejitev, da lahko funkcijo zažene kdorkoli. To storite tako, da posodobite nastavitev `authLevel` v datoteki `function.json` za HTTP sprožilce na naslednje:
+* Sprožilci HTTP lahko uporabljajo nadzor dostopa. Privzeto zahtevajo, da se pri klicu funkcije v URL posreduje ključ API, specifičen za funkcijo. Pri tej nalogi lahko to omejitev odstranite, tako da lahko funkcijo zažene vsak. To storite tako, da za sprožilce HTTP posodobite nastavitev `authLevel` v datoteki `function.json` na naslednjo vrednost:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Več o tem nadzoru dostopa lahko preberete v [dokumentaciji o funkcijskih dostopnih ključih](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Več o tem nadzoru dostopa lahko preberete v [dokumentaciji o ključih za dostop do funkcij](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP sprožilci privzeto podpirajo GET in POST zahteve. To pomeni, da jih lahko pokličete z uporabo vašega spletnega brskalnika - spletni brskalniki izvajajo GET zahteve.
+* Sprožilci HTTP privzeto podpirajo zahteve GET in POST. To pomeni, da jih lahko pokličete z brskalnikom – brskalniki pošiljajo zahteve GET.
 
-    Ko lokalno zaženete svojo aplikacijo Functions App, boste videli URL sprožilca:
+    Ko aplikacijo Functions App zaženete lokalno, boste videli URL sprožilca:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Nekaj namigov:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Prilepite URL v svoj brskalnik in pritisnite `return`, ali pa `Ctrl+kliknite` (`Cmd+kliknite` na macOS) povezavo v terminalskem oknu v VS Code, da jo odprete v privzetem brskalniku. To bo sprožilo sprožilec.
+    Prilepite URL v brskalnik in pritisnite `return`, ali `Ctrl+click` (`Cmd+click` v sistemu macOS) povezavo v oknu terminala v VS Code, da jo odprete v privzetem brskalniku. S tem boste zagnali sprožilec.
 
-    > 💁 Opazite, da URL vsebuje `/api` - HTTP sprožilci so privzeto v poddomeni `api`.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Ko aplikacijo Functions App namestite, bo URL HTTP sprožilca:
+* Ko uvedete aplikacijo Functions App, bo URL sprožilca HTTP takšen:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Kjer `<functions app name>` predstavlja ime vaše aplikacije Functions App, in `<trigger name>` predstavlja ime vašega sprožilca.
+    Pri čemer `<functions app name>` je ime vaše aplikacije Functions App, `<trigger name>` pa ime vašega sprožilca.
 
 ## Merila ocenjevanja
 
 | Merila | Odlično | Zadostno | Potrebno izboljšanje |
-| ------- | -------- | -------- | -------------------- |
-| Ustvarjanje HTTP sprožilcev | Ustvarjena 2 sprožilca za vklop in izklop releja z ustreznimi imeni | Ustvarjen en sprožilec z ustreznim imenom | Ni bilo mogoče ustvariti nobenega sprožilca |
-| Upravljanje releja prek HTTP sprožilcev | Uspešno povezana oba sprožilca z IoT Hub in ustrezno upravljanje releja | Uspešno povezan en sprožilec z IoT Hub in ustrezno upravljanje releja | Ni bilo mogoče povezati sprožilcev z IoT Hub |
+| -------- | --------- | -------- | ----------------- |
+| Ustvarjanje sprožilcev HTTP | Ustvarjena sta bila dva sprožilca za vklop in izklop releja z ustreznima imenoma | Ustvarjen je bil en sprožilec z ustreznim imenom | Ni uspelo ustvariti nobenega sprožilca |
+| Upravljanje releja s sprožilci HTTP | Oba sprožilca je uspel povezati z IoT Hubom in ustrezno upravljati rele | En sprožilec je uspel povezati z IoT Hubom in ustrezno upravljati rele | Sprožilcev ni uspel povezati z IoT Hubom |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

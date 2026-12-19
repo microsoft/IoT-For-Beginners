@@ -1,60 +1,60 @@
-Razumeti jezik
+# Razumevanje jezika
 
-![Skica pregleda te lekcije](../../../../../translated_images/sl/lesson-22.6148ea28500d9e00.webp)
+![Pregled te lekcije v obliki sketchnota](../../../../../translated_images/sl/lesson-22.6148ea28500d9e00.webp)
 
-> Skica avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
+> Sketchnot je ustvarila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-## Kviz pred predavanjem
+## Preverjanje znanja pred predavanjem
 
-[Kviz pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Preverjanje znanja pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Uvod
 
-V prejšnji lekciji ste pretvorili govor v besedilo. Da bi to lahko uporabili za programiranje pametnega časovnika, mora vaša koda razumeti, kaj je bilo povedano. Lahko bi predpostavili, da bo uporabnik izrekel točno določen stavek, kot na primer "Nastavi časovnik za 3 minute", in analizirali ta izraz, da bi ugotovili, kako dolgo naj časovnik traja. Vendar to ni zelo uporabniku prijazno. Če bi uporabnik rekel "Nastavi časovnik za 3 minute", bi vi ali jaz razumeli, kaj to pomeni, vaša koda pa ne, saj bi pričakovala točno določen stavek.
+V prejšnji lekciji ste pretvorili govor v besedilo. Da bi lahko to uporabili za programiranje pametnega časovnika, bo morala vaša koda razumeti, kaj je bilo povedano. Lahko bi predpostavili, da bo uporabnik izgovoril točno določen stavek, na primer »Nastavi časovnik na 3 minute«, in ga razčlenili, da bi ugotovili, kako dolgo naj časovnik deluje, vendar to ni preveč prijazno do uporabnika. Če bi uporabnik rekel »Nastavi časovnik za 3 minute«, bi vi ali jaz razumeli, kaj misli, vaša koda pa ne bi. Pričakovala bi namreč točno določen stavek.
 
-Tu pride v poštev razumevanje jezika, kjer se uporabljajo AI modeli za interpretacijo besedila in vračanje potrebnih podrobnosti. Na primer, model bi lahko razumel tako "Nastavi časovnik za 3 minute" kot "Nastavi 3-minutni časovnik" in ugotovil, da je potreben časovnik za 3 minute.
+Tu nastopi razumevanje jezika: z modeli umetne inteligence razlagamo besedilo in pridobimo potrebne podrobnosti. Model lahko na primer razume tako »Nastavi časovnik na 3 minute« kot »Nastavi časovnik za 3 minute« ter ugotovi, da je treba nastaviti časovnik za 3 minute.
 
-V tej lekciji boste spoznali modele za razumevanje jezika, kako jih ustvariti, trenirati in uporabljati v svoji kodi.
+V tej lekciji boste spoznali modele za razumevanje jezika, kako jih ustvariti in naučiti ter kako jih uporabiti v svoji kodi.
 
 V tej lekciji bomo obravnavali:
 
-* [Razumevanje jezika](../../../../../6-consumer/lessons/2-language-understanding)
-* [Ustvarjanje modela za razumevanje jezika](../../../../../6-consumer/lessons/2-language-understanding)
-* [Nameni in entitete](../../../../../6-consumer/lessons/2-language-understanding)
-* [Uporaba modela za razumevanje jezika](../../../../../6-consumer/lessons/2-language-understanding)
+* [Razumevanje jezika](#language-understanding)
+* [Ustvarjanje modela za razumevanje jezika](#create-a-language-understanding-model)
+* [Namere in entitete](#intents-and-entities)
+* [Uporaba modela za razumevanje jezika](#use-the-language-understanding-model)
 
 ## Razumevanje jezika
 
-Ljudje uporabljamo jezik za komunikacijo že stotisoče let. Komuniciramo z besedami, zvoki ali dejanji in razumemo, kaj je bilo povedano, tako pomen besed, zvokov ali dejanj kot tudi njihov kontekst. Razumemo iskrenost in sarkazem, kar omogoča, da iste besede pomenijo različne stvari glede na ton našega glasu.
+Ljudje že več sto tisoč let uporabljamo jezik za sporazumevanje. Sporazumevamo se z besedami, zvoki ali dejanji in razumemo povedano – tako pomen besed, zvokov ali dejanj kot tudi njihov kontekst. Prepoznamo iskrenost in sarkazem, zato imajo lahko iste besede različen pomen glede na ton našega glasu.
 
-✅ Razmislite o nekaterih pogovorih, ki ste jih imeli nedavno. Koliko teh pogovorov bi bilo težko razumeti računalniku, ker potrebujejo kontekst?
+✅ Pomislite na nekaj pogovorov, ki ste jih nedavno imeli. Koliko delov teh pogovorov bi računalnik težko razumel, ker bi za to potreboval kontekst?
 
-Razumevanje jezika, imenovano tudi razumevanje naravnega jezika, je del področja umetne inteligence, imenovanega obdelava naravnega jezika (NLP), in se ukvarja z razumevanjem besedil, poskuša razumeti podrobnosti besed ali stavkov. Če uporabljate glasovnega asistenta, kot sta Alexa ali Siri, ste že uporabljali storitve za razumevanje jezika. To so AI storitve v ozadju, ki na primer pretvorijo "Alexa, predvajaj najnovejši album Taylor Swift" v mojo hčerko, ki pleše po dnevni sobi ob svojih najljubših pesmih.
+Razumevanje jezika, imenovano tudi razumevanje naravnega jezika, je del področja umetne inteligence, ki se imenuje obdelava naravnega jezika (ali NLP), in se ukvarja z bralnim razumevanjem ter poskuša razumeti podrobnosti besed ali stavkov. Če uporabljate glasovnega pomočnika, kot sta Alexa ali Siri, ste že uporabljali storitve za razumevanje jezika. To so storitve umetne inteligence, ki delujejo v ozadju in pretvorijo »Alexa, predvajaj najnovejši album Taylor Swift« v mojo hčerko, ki pleše po dnevni sobi ob svojih najljubših skladbah.
 
-> 💁 Računalniki, kljub vsemu napredku, še vedno niso sposobni resnično razumeti besedila. Ko govorimo o razumevanju jezika pri računalnikih, ne mislimo na ničesar, kar bi bilo blizu človeški komunikaciji. Namesto tega mislimo na to, da vzamejo nekaj besed in izluščijo ključne podrobnosti.
+> 💁 Računalniki imajo kljub vsemu napredku še vedno dolgo pot do resničnega razumevanja besedila. Ko govorimo o računalniškem razumevanju jezika, ne mislimo na nič, kar bi bilo blizu tako napredni komunikaciji kot pri ljudeh, temveč na to, da iz besed izluščimo ključne podrobnosti.
 
-Kot ljudje razumemo jezik, ne da bi o tem zares razmišljali. Če bi prosil drugega človeka, naj "predvaja najnovejši album Taylor Swift", bi ta instinktivno vedel, kaj mislim. Za računalnik je to težje. Moral bi vzeti besede, pretvorjene iz govora v besedilo, in ugotoviti naslednje informacije:
+Ljudje razumemo jezik, ne da bi o tem zares razmišljali. Če bi drugega človeka prosil, naj »predvaja najnovejši album Taylor Swift«, bi nagonsko vedel, kaj mislim. Za računalnik je to težje. Vzeti bi moral besede, pretvorjene iz govora v besedilo, in ugotoviti naslednje informacije:
 
 * Predvajati je treba glasbo
-* Glasba je od izvajalke Taylor Swift
-* Specifična glasba je celoten album z več skladbami v določenem vrstnem redu
-* Taylor Swift ima veliko albumov, zato jih je treba razvrstiti po kronološkem vrstnem redu, pri čemer je najnovejši tisti, ki je potreben
+* Glasbo izvaja Taylor Swift
+* Gre za celoten album z več skladbami v določenem vrstnem redu
+* Taylor Swift ima veliko albumov, zato jih je treba razvrstiti kronološko in izbrati najnovejšega
 
-✅ Pomislite na nekaj drugih stavkov, ki ste jih izrekli pri podajanju prošenj, na primer naročanje kave ali prošnja družinskemu članu, naj vam nekaj poda. Poskusite jih razčleniti na informacije, ki bi jih računalnik moral izluščiti, da bi razumel stavek.
+✅ Spomnite se nekaterih drugih stavkov, ki ste jih izrekli ob prošnjah, na primer pri naročanju kave ali ko ste družinskega člana prosili, naj vam nekaj poda. Poskusite jih razčleniti na informacije, ki bi jih moral računalnik izluščiti, da bi stavek razumel.
 
-Modeli za razumevanje jezika so AI modeli, ki so trenirani za izluščitev določenih podrobnosti iz jezika in so nato trenirani za specifične naloge z uporabo prenosa učenja, podobno kot ste trenirali model Custom Vision z majhnim naborom slik. Lahko vzamete model in ga nato trenirate z besedilom, ki ga želite, da razume.
+Modeli za razumevanje jezika so modeli umetne inteligence, naučeni izluščiti določene podrobnosti iz jezika, nato pa se z učenjem s prenosom naučijo izvajati določene naloge. Tako ste z majhnim naborom slik naučili model Custom Vision. Vzamete lahko model in ga nato naučite z besedilom, ki ga želite, da razume.
 
 ## Ustvarjanje modela za razumevanje jezika
 
 ![Logotip LUIS](../../../../../translated_images/sl/luis-logo.5cb4f3e88c020ee6.webp)
 
-Modele za razumevanje jezika lahko ustvarite z LUIS, Microsoftovo storitvijo za razumevanje jezika, ki je del Cognitive Services.
+Modele za razumevanje jezika lahko ustvarite z orodjem LUIS, Microsoftovo storitvijo za razumevanje jezika, ki je del storitve Cognitive Services.
 
-### Naloga - ustvarjanje vira za avtorstvo
+### Naloga – ustvarite vir za ustvarjanje
 
-Za uporabo LUIS morate ustvariti vir za avtorstvo.
+Če želite uporabljati LUIS, morate ustvariti vir za ustvarjanje.
 
-1. Uporabite naslednji ukaz za ustvarjanje vira za avtorstvo v svoji skupini virov `smart-timer`:
+1. Z naslednjim ukazom ustvarite vir za ustvarjanje v svoji `smart-timer` skupini virov:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -67,7 +67,7 @@ Za uporabo LUIS morate ustvariti vir za avtorstvo.
 
     Zamenjajte `<location>` z lokacijo, ki ste jo uporabili pri ustvarjanju skupine virov.
 
-    > ⚠️ LUIS ni na voljo v vseh regijah, zato če prejmete naslednjo napako:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
@@ -75,126 +75,127 @@ Za uporabo LUIS morate ustvariti vir za avtorstvo.
     >
     > izberite drugo regijo.
 
-    To bo ustvarilo brezplačen vir za avtorstvo LUIS.
+    This will create a free-tier LUIS authoring resource.
 
-### Naloga - ustvarjanje aplikacije za razumevanje jezika
+### Naloga – ustvarite aplikacijo za razumevanje jezika
 
-1. Odprite portal LUIS na [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) v svojem brskalniku in se prijavite z istim računom, ki ste ga uporabljali za Azure.
+1. V brskalniku odprite portal LUIS na naslovu [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) in se prijavite z istim računom, ki ste ga uporabljali za Azure.
 
-1. Sledite navodilom v pogovornem oknu za izbiro svoje naročnine Azure, nato izberite vir `smart-timer-luis-authoring`, ki ste ga pravkar ustvarili.
+1. Sledite navodilom v pogovornem oknu, da izberete svojo naročnino Azure, nato pa izberite `smart-timer-luis-authoring` vir, ki ste ga pravkar ustvarili.
 
-1. Na seznamu *Conversation apps* izberite gumb **New app**, da ustvarite novo aplikacijo. Poimenujte novo aplikacijo `smart-timer` in nastavite *Culture* na svoj jezik.
+1. Na seznamu *aplikacij za pogovore* izberite **gumb »Nova aplikacija«** za ustvarjanje nove aplikacije. Novo aplikacijo poimenujte `smart-timer`in nastavite *jezikovno kulturo* na svoj jezik.
 
-    > 💁 Obstaja polje za napovedni vir. Lahko ustvarite drugi vir samo za napovedovanje, vendar brezplačen vir za avtorstvo omogoča 1.000 napovedi na mesec, kar bi moralo zadostovati za razvoj, zato lahko to polje pustite prazno.
+    > 💁 Na voljo je polje za vir napovedovanja. Ustvarite lahko drugi vir, namenjen samo napovedovanju, vendar brezplačni vir za ustvarjanje omogoča 1.000 napovedi na mesec, kar bi moralo zadostovati za razvoj, zato lahko to polje pustite prazno.
 
-1. Preberite vodnik, ki se prikaže, ko ustvarite aplikacijo, da dobite razumevanje korakov, ki jih morate opraviti za treniranje modela za razumevanje jezika. Ko končate, zaprite vodnik.
+1. Ko ustvarite aplikacijo, preberite prikazani vodnik, da se seznanite s koraki za učenje modela za razumevanje jezika. Ko končate, vodnik zaprite.
 
-## Nameni in entitete
+## Namere in entitete
 
-Razumevanje jezika temelji na *namenih* in *entitetah*. Nameni so tisto, kar besede želijo doseči, na primer predvajanje glasbe, nastavitev časovnika ali naročanje hrane. Entitete so tisto, na kar se namen nanaša, na primer album, dolžina časovnika ali vrsta hrane. Vsak stavek, ki ga model interpretira, mora imeti vsaj en namen in po želji eno ali več entitet.
+Razumevanje jezika temelji na *namerah* in *entitetah*. Namere označujejo, kaj želimo doseči z besedami, na primer predvajanje glasbe, nastavitev časovnika ali naročilo hrane. Entitete pa označujejo, na kaj se namera nanaša, na primer na album, trajanje časovnika ali vrsto hrane. Vsak stavek, ki ga model razlaga, mora imeti vsaj eno namero in lahko tudi eno ali več entitet.
 
 Nekaj primerov:
 
-| Stavek                                            | Namen           | Entitete                                   |
-| ------------------------------------------------- | --------------- | ------------------------------------------ |
-| "Predvajaj najnovejši album Taylor Swift"         | *predvajaj glasbo* | *najnovejši album Taylor Swift*           |
-| "Nastavi časovnik za 3 minute"                   | *nastavi časovnik* | *3 minute*                                |
-| "Prekliči moj časovnik"                          | *prekliči časovnik* | Nobena                                    |
-| "Naroči 3 velike pice s šunko in solato Caesar"  | *naroči hrano*   | *3 velike pice s šunko*, *solata Caesar*  |
+| Stavek                                            | Namera           | Entitete                                   |
+| --------------------------------------------------- | ---------------- | ------------------------------------------ |
+| »Predvajaj najnovejši album Taylor Swift«             | *predvajanje glasbe*     | *najnovejši album Taylor Swift*         |
+| »Nastavi časovnik na 3 minute«                              | *nastavitev časovnika*    | *3 minute*                                |
+| »Prekliči moj časovnik«                                   | *preklic časovnika* | Brez                                       |
+| »Naroči 3 velike pice z ananasom in cezarjevo solato« | *naročilo hrane*     | *3 velike pice z ananasom*, *cezarjeva solata* |
 
-✅ Pri stavkih, o katerih ste razmišljali prej, kaj bi bil namen in katere entitete bi bile v tem stavku?
+✅ Pri stavkih, ki ste se jih prej spomnili, določite namero in morebitne entitete.
 
-Za treniranje LUIS najprej nastavite entitete. Te so lahko fiksni seznam izrazov ali pa se učijo iz besedila. Na primer, lahko zagotovite fiksni seznam hrane, ki je na voljo v vašem meniju, z različicami (ali sopomenkami) vsake besede, kot sta *jajčevec* in *melancan* kot različici za *melancan*. LUIS ima tudi vnaprej pripravljene entitete, ki jih lahko uporabite, na primer številke in lokacije.
+Za učenje LUIS najprej določite entitete. Te so lahko vnaprej določen seznam izrazov ali pa se model nauči prepoznati na podlagi besedila. Lahko na primer določite seznam jedi, ki so na voljo na vašem meniju, in različice (ali sopomenke) za vsako besedo, na primer *jajčevec* in *melancana* kot različici za *jajčevec*. LUIS ima tudi vnaprej pripravljene entitete, ki jih lahko uporabite, na primer števila in lokacije.
 
-Za nastavitev časovnika bi lahko imeli eno entiteto, ki uporablja vnaprej pripravljene številčne entitete za čas, in drugo za enote, kot so minute in sekunde. Vsaka enota bi imela več različic za edninsko in množinsko obliko - na primer minuta in minute.
+Za nastavitev časovnika lahko uporabite eno entiteto, ki temelji na vnaprej pripravljeni entiteti za števila in predstavlja čas, ter drugo za enote, kot sta minuti in sekunde. Vsaka enota ima lahko več različic za ednino in množino, na primer minuta in minute.
 
-Ko so entitete definirane, ustvarite namene. Ti se učijo s pomočjo modela na podlagi primerov stavkov, ki jih zagotovite (imenovanih izreki). Na primer, za namen *nastavi časovnik* bi lahko zagotovili naslednje stavke:
+Ko določite entitete, ustvarite namere. Model se jih nauči na podlagi vzorčnih stavkov, ki jih navedete (in so znani kot izjave). Za namero *nastavitev časovnika* lahko na primer navedete naslednje stavke:
 
-* `nastavi časovnik za 1 sekundo`
-* `nastavi časovnik za 1 minuto in 12 sekund`
-* `nastavi časovnik za 3 minute`
-* `nastavi časovnik za 9 minut in 30 sekund`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
 Nato LUIS-u poveste, kateri deli teh stavkov ustrezajo entitetam:
 
-![Stavek "nastavi časovnik za 1 minuto in 12 sekund" razdeljen na entitete](../../../../../translated_images/sl/sentence-as-intent-entities.301401696f992259.webp)
+![Stavek »nastavi časovnik za 1 minuto in 12 sekund« je razčlenjen na entitete](../../../../../translated_images/sl/sentence-as-intent-entities.301401696f992259.webp)
 
-Stavek `nastavi časovnik za 1 minuto in 12 sekund` ima namen `nastavi časovnik`. Ima tudi 2 entiteti z 2 vrednostma:
+Stavek `set a timer for 1 minute and 12 seconds` ima namero `set timer`. Ima tudi 2 entiteti, vsako z dvema vrednostma:
 
 |            | čas | enota   |
-| ---------- | ---: | ------- |
-| 1 minuta   | 1    | minuta  |
-| 12 sekund  | 12   | sekunda |
+| ---------- | ---: | ------ |
+| 1 minuta   | 1    | minuta |
+| 12 sekund | 12   | sekunda |
 
-Za treniranje dobrega modela potrebujete različne primere stavkov, ki pokrivajo številne različne načine, kako bi nekdo lahko prosil za isto stvar.
+Za učenje dobrega modela potrebujete različne vzorčne stavke, ki zajemajo številne načine, kako lahko nekdo zaprosi za isto stvar.
 
-> 💁 Kot pri vsakem AI modelu, več podatkov in bolj natančni kot so podatki, ki jih uporabite za treniranje, boljši bo model.
+> 💁 Tako kot pri vsakem modelu umetne inteligence velja: več podatkov kot uporabite za učenje in natančnejši kot so ti podatki, boljši bo model.
 
-✅ Razmislite o različnih načinih, kako bi lahko prosili za isto stvar in pričakovali, da bi vas človek razumel.
+✅ Pomislite na različne načine, kako bi lahko zaprosili za isto stvar in pričakovali, da bi vas človek razumel.
 
-### Naloga - dodajanje entitet modelom za razumevanje jezika
+### Naloga – dodajte entitete modelu za razumevanje jezika
 
-Za časovnik morate dodati 2 entiteti - eno za enoto časa (minute ali sekunde) in eno za število minut ali sekund.
+Za časovnik morate dodati 2 entiteti – eno za časovno enoto (minute ali sekunde), drugo pa za število minut ali sekund.
 
-Navodila za uporabo portala LUIS najdete v [Quickstart: Build your app in LUIS portal documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+Navodila za uporabo portala LUIS najdete v dokumentaciji [Hiter začetek: ustvarite aplikacijo na portalu LUIS na spletnem mestu Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. Na portalu LUIS izberite zavihek *Entities* in dodajte vnaprej pripravljeno entiteto *number* s klikom na gumb **Add prebuilt entity**, nato izberite *number* s seznama.
+1. Na portalu LUIS izberite zavihek *Entitete* in dodajte vnaprej pripravljeno entiteto *število* tako, da izberete gumb **Dodaj vnaprej pripravljeno entiteto** in nato izberete *število* na seznamu.
 
-1. Ustvarite novo entiteto za časovno enoto z gumbom **Create**. Poimenujte entiteto `time unit` in nastavite tip na *List*. Dodajte vrednosti za `minute` in `second` na seznam *Normalized values*, dodajte edninske in množinske oblike na seznam *synonyms*. Po vsakem dodajanju sopomenke pritisnite `return`, da jo dodate na seznam.
+1. Ustvarite novo entiteto za časovno enoto z gumbom **Ustvari** Entiteto poimenujte `time unit` in nastavite vrsto na *Seznam*. Dodajte vrednosti za `minute` in `second` na seznam *Normalizirane vrednosti* ter dodajte edninsko in množinsko obliko na seznam *sopomenk* Po dodajanju vsake sopomenke pritisnite `return` in jo dodajte na seznam.
 
     | Normalizirana vrednost | Sopomenke        |
-    | ---------------------- | ---------------- |
-    | minuta                 | minuta, minute   |
-    | sekunda                | sekunda, sekunde |
+    | ---------------- | --------------- |
+    | minuta           | minuta, minute |
+    | sekunda           | sekunda, sekunde |
 
-### Naloga - dodajanje namenov modelom za razumevanje jezika
+### Naloga – dodajte namere modelom za razumevanje jezika
 
-1. Na zavihku *Intents* izberite gumb **Create**, da ustvarite nov namen. Poimenujte ta namen `set timer`.
+1. Na zavihku *Namere* izberite gumb **Ustvari** in ustvarite novo namero. Poimenujte jo `set timer`.
 
-1. V primerih vnesite različne načine za nastavitev časovnika z minutami, sekundami ter kombinacijo minut in sekund. Primeri bi lahko bili:
+1. V primere vnesite različne načine nastavljanja časovnika z minutami, sekundami ter kombinacijo minut in sekund. Primeri:
 
-    * `nastavi časovnik za 1 sekundo`
-    * `nastavi časovnik za 4 minute`
-    * `nastavi časovnik za štiri minute in šest sekund`
-    * `nastavi časovnik za 9 minut in 30 sekund`
-    * `nastavi časovnik za 1 minuto in 12 sekund`
-    * `nastavi časovnik za 3 minute`
-    * `nastavi časovnik za 3 minute in 1 sekundo`
-    * `nastavi časovnik za tri minute in eno sekundo`
-    * `nastavi časovnik za 1 minuto in 1 sekundo`
-    * `nastavi časovnik za 30 sekund`
-    * `nastavi časovnik za 1 sekundo`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Mešajte številke kot besede in številčne vrednosti, da se model nauči obravnavati oboje.
+    Izmenično uporabite števila, zapisana z besedami, in števke, da se bo model naučil obravnavati oboje.
 
-1. Ko vnesete vsak primer, bo LUIS začel zaznavati entitete in podčrtal ter označil vse, ki jih najde.
+1. Med vnašanjem posameznih primerov bo LUIS začel zaznavati entitete ter podčrtal in označil vse, ki jih najde.
 
-    ![Primeri z označenimi številkami in časovnimi enotami](../../../../../translated_images/sl/luis-intent-examples.25716580b2d2723c.webp)
+    ![Primeri s števili in časovnimi enotami, ki jih je LUIS podčrtal](../../../../../translated_images/sl/luis-intent-examples.25716580b2d2723c.webp)
 
-### Naloga - treniranje in testiranje modela
+### Naloga – naučite in preizkusite model
 
-1. Ko so entitete in nameni konfigurirani, lahko model trenirate z gumbom **Train** v zgornjem meniju. Izberite ta gumb, model pa se bo treniral v nekaj sekundah. Gumb bo med treniranjem onemogočen in ponovno omogočen, ko bo končano.
+1. Ko nastavite entitete in namere, lahko model naučite z gumbom **Uči** v zgornjem meniju. Izberite ta gumb in model bi se moral naučiti v nekaj sekundah. Med učenjem bo gumb zatemnjen, po koncu pa bo znova na voljo.
 
-1. Izberite gumb **Test** v zgornjem meniju, da preizkusite model za razumevanje jezika. Vnesite besedilo, na primer `nastavi časovnik za 5 minut in 4 sekunde`, in pritisnite return. Stavek se bo pojavil v polju pod besedilnim poljem, kamor ste ga vnesli, spodaj pa bo prikazan *top intent* ali namen, ki je bil zaznan z najvišjo verjetnostjo. To bi moralo biti `set timer`. Ime namena bo spremljala verjetnost, da je zaznani namen pravilen.
+1. V zgornjem meniju izberite gumb **Preizkusi** in preizkusite model za razumevanje jezika. Vnesite besedilo, na primer `set a timer for 5 minutes and 4 seconds` in pritisnite tipko Enter. Stavek se bo prikazal v polju pod poljem za vnos, pod njim pa bo prikazana *najvišje uvrščena namera*, oziroma namera, ki je bila zaznana z največjo verjetnostjo. To bi morala biti `set timer`. Ime namere bo spremljala verjetnost, da je zaznana namera pravilna.
 
-1. Izberite možnost **Inspect**, da si ogledate razčlenitev rezultatov. Videli boste namen z najvišjo oceno in njegovo odstotno verjetnost, skupaj s seznami zaznanih entitet.
+1. Izberite možnost **Preglej** za prikaz podrobne razčlenitve rezultatov. Videli boste namero z najvišjo oceno in njeno verjetnost v odstotkih ter sezname zaznanih entitet.
 
-1. Ko končate s testiranjem, zaprite okno *Test*.
+1. Ko končate preizkušanje, zaprite podokno *Preizkusi* .
 
-### Naloga - objava modela
+### Naloga – objavite model
 
-Da bi ta model uporabili v kodi, ga morate objaviti. Pri objavi iz LUIS lahko objavite v okolje za testiranje (staging) ali v produkcijsko okolje za polno izdajo. V tej lekciji je okolje za testiranje dovolj.
+Če želite ta model uporabljati v kodi, ga morate objaviti. Pri objavi iz LUIS-a lahko izberete bodisi pripravljalno okolje za preizkušanje bodisi produkcijsko okolje za popolno izdajo. Za to lekcijo zadostuje pripravljalno okolje.
 
-1. Na portalu LUIS izberite gumb **Publish** v zgornjem meniju.
+1. Na portalu LUIS izberite gumb **Objavi** v zgornjem meniju.
 
-1. Prepričajte se, da je izbrana možnost *Staging slot*, nato izberite **Done**. Obvestilo vas bo obvestilo, ko bo aplikacija objavljena.
+1. Prepričajte se, da je izbrano *pripravljalno mesto* , nato pa izberite **Končano**. Ko bo aplikacija objavljena, boste prejeli obvestilo.
 
-1. To lahko preizkusite z uporabo ukaza curl. Za sestavo ukaza curl potrebujete tri vrednosti - končno točko (endpoint), ID aplikacije (App ID) in API ključ. Te vrednosti lahko pridobite na zavihku **MANAGE**, ki ga izberete v zgornjem meniju.
+1. To lahko preizkusite z orodjem curl. Za sestavo ukaza curl potrebujete tri vrednosti: končno točko, ID aplikacije (ID aplikacije) in ključ API-ja. Do njih lahko dostopate na zavihku **UPRAVLJANJE** , ki ga lahko izberete v zgornjem meniju.
 
-    1. Iz razdelka *Settings* kopirajte App ID.
-1. V razdelku *Azure Resources* izberite *Authoring Resource* in kopirajte *Primary Key* ter *Endpoint URL*.
+    1. V razdelku *Nastavitve* kopirajte ID aplikacije
 
-1. Zaženite naslednji ukaz curl v ukazni vrstici ali terminalu:
+    1. V razdelku *Viri Azure* izberite *Vir za ustvarjanje*, ter kopirajte *Primarni ključ* in *URL končne točke*
+
+1. V ukazni poziv ali terminal vnesite naslednji ukaz curl:
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -206,15 +207,15 @@ Da bi ta model uporabili v kodi, ga morate objaviti. Pri objavi iz LUIS lahko ob
           --data-urlencode "query=<sentence>"
     ```
 
-    Zamenjajte `<endpoint url>` z Endpoint URL iz razdelka *Azure Resources*.
+    Zamenjajte `<endpoint url>` z URL-jem končne točke iz razdelka *Viri Azure* .
 
-    Zamenjajte `<app id>` z App ID iz razdelka *Settings*.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Zamenjajte `<primary key>` z Primary Key iz razdelka *Azure Resources*.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Zamenjajte `<sentence>` z besedilom, ki ga želite testirati.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. Rezultat tega klica bo JSON dokument, ki podrobno opisuje poizvedbo, glavni namen (top intent) in seznam entitet, razčlenjenih po tipih.
+1. Izhod tega klica bo dokument JSON s podrobnostmi o poizvedbi, najvišji nameri in seznamu entitet, razvrščenih po vrsti.
 
     ```JSON
     {
@@ -247,35 +248,35 @@ Da bi ta model uporabili v kodi, ga morate objaviti. Pri objavi iz LUIS lahko ob
     }
     ```
 
-    Zgornji JSON je rezultat poizvedbe z besedilom `set a timer for 45 minutes and 12 seconds`:
+    Zgornji JSON je rezultat poizvedbe z `set a timer for 45 minutes and 12 seconds`:
 
-    * `set timer` je bil glavni namen z verjetnostjo 97 %.
-    * Zaznani sta bili dve entiteti *number*, `45` in `12`.
-    * Zaznani sta bili dve entiteti *time-unit*, `minute` in `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
 ## Uporaba modela za razumevanje jezika
 
-Ko je model LUIS objavljen, ga lahko kličete iz kode. V prejšnjih lekcijah ste uporabljali IoT Hub za komunikacijo s storitvami v oblaku, pošiljanje telemetrije in poslušanje ukazov. To je zelo asinhrono - ko pošljete telemetrijo, vaša koda ne čaka na odgovor, in če storitev v oblaku ne deluje, tega ne boste vedeli.
+Ko je model LUIS objavljen, ga lahko kličete iz kode. V prejšnjih lekcijah ste za komunikacijo s storitvami v oblaku uporabljali IoT Hub, ki je pošiljal telemetrijo in poslušal ukaze. Ta način je zelo asinhron – ko pošljete telemetrijo, vaša koda ne čaka na odgovor, če pa storitev v oblaku ne deluje, tega ne boste vedeli.
 
-Za pametni časovnik želimo takojšen odgovor, da lahko uporabniku povemo, da je časovnik nastavljen, ali ga opozorimo, da storitve v oblaku niso na voljo. Da to dosežemo, bo naša IoT naprava neposredno klicala spletni endpoint, namesto da bi se zanašala na IoT Hub.
+Pri pametnem časovniku želimo takojšen odgovor, da lahko uporabniku povemo, da je časovnik nastavljen, ali ga opozorimo, da storitve v oblaku niso na voljo. Zato bo naša naprava IoT neposredno poklicala spletno končno točko, namesto da bi se zanašala na IoT Hub.
 
-Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniško kodo z drugačnim sprožilcem - HTTP sprožilec. To omogoča, da vaša funkcijska aplikacija posluša REST zahteve in nanje odgovarja. Ta funkcija bo REST endpoint, ki ga lahko pokliče vaša naprava.
+Namesto da bi iz naprave IoT klicali LUIS, lahko uporabite brezstrežniško kodo z drugo vrsto sprožilca – sprožilcem HTTP. Ta vaši aplikaciji funkcij omogoča poslušanje zahtev REST in odgovarjanje nanje. Ta funkcija bo končna točka REST, ki jo lahko pokliče vaša naprava.
 
-> 💁 Čeprav lahko LUIS neposredno kličete iz svoje IoT naprave, je bolje uporabiti nekaj, kot je strežniška koda. Na ta način, ko želite spremeniti LUIS aplikacijo, ki jo kličete, na primer ko trenirate boljši model ali model v drugem jeziku, morate posodobiti samo kodo v oblaku, ne pa ponovno namestiti kode na potencialno tisoče ali milijone IoT naprav.
+> 💁 Čeprav lahko LUIS pokličete neposredno iz naprave IoT, je bolje uporabiti nekaj, kot je brezstrežniška koda. Tako boste morali ob spremembi aplikacije LUIS, ki jo kličete – na primer ko naučite boljši model ali model v drugem jeziku – posodobiti samo kodo v oblaku, ne pa znova namestiti kode v morebitne tisoče ali milijone naprav IoT.
 
-### Naloga - ustvarite aplikacijo za strežniške funkcije
+### Naloga – ustvarite aplikacijo brezstrežniških funkcij
 
-1. Ustvarite Azure Functions aplikacijo z imenom `smart-timer-trigger` in jo odprite v VS Code.
+1. Ustvarite aplikacijo Azure Functions z imenom `smart-timer-trigger`, in jo odprite v VS Code
 
-1. Dodajte HTTP sprožilec tej aplikaciji z imenom `speech-trigger` z naslednjim ukazom znotraj terminala v VS Code:
+1. Tej aplikaciji dodajte sprožilec HTTP z imenom `speech-trigger` z naslednjim ukazom v terminalu VS Code:
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    To bo ustvarilo HTTP sprožilec z imenom `text-to-timer`.
+    S tem boste ustvarili sprožilec HTTP z imenom `text-to-timer`.
 
-1. Testirajte HTTP sprožilec tako, da zaženete funkcijsko aplikacijo. Ko se zažene, boste v izhodu videli seznam endpointov:
+1. Preizkusite sprožilec HTTP tako, da zaženete aplikacijo funkcij. Ko se zažene, bo končna točka prikazana v izhodu:
 
     ```output
     Functions:
@@ -283,33 +284,33 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Testirajte to tako, da naložite URL [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) v brskalniku.
+    To preizkusite tako, da odprete [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL v brskalniku.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
     ```
 
-### Naloga - uporabite model za razumevanje jezika
+### Naloga – uporaba modela za razumevanje jezika
 
-1. SDK za LUIS je na voljo prek Pip paketa. Dodajte naslednjo vrstico v datoteko `requirements.txt`, da dodate odvisnost od tega paketa:
+1. SDK za LUIS je na voljo v paketu Pip. V datoteko dodajte naslednjo vrstico `requirements.txt` za dodajanje odvisnosti od tega paketa:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Prepričajte se, da je terminal v VS Code aktiviral virtualno okolje, in zaženite naslednji ukaz za namestitev Pip paketov:
+1. Prepričajte se, da je v terminalu VS Code aktivirano navidezno okolje, nato pa zaženite naslednji ukaz za namestitev paketov Pip:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Če naletite na napake, boste morda morali nadgraditi pip z naslednjim ukazom:
+    > 💁 Če se prikažejo napake, boste morda morali nadgraditi pip z naslednjim ukazom:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Dodajte nove vnose v datoteko `local.settings.json` za vaš LUIS API Key, Endpoint URL in App ID iz zavihka **MANAGE** v LUIS portalu:
+1. Dodajte nove vnose v datoteko `local.settings.json` za ključ API LUIS, URL končne točke in ID aplikacije iz zavihka **MANAGE** portala LUIS:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Zamenjajte `<endpoint url>` z Endpoint URL iz razdelka *Azure Resources* zavihka **MANAGE**. To bo `https://<location>.api.cognitive.microsoft.com/`.
+    Zamenjajte `<endpoint url>` z URL-jem končne točke iz razdelka *Azure Resources* na zavihku **MANAGE** . To bo `https://<location>.api.cognitive.microsoft.com/`.
 
-    Zamenjajte `<app id>` z App ID iz razdelka *Settings* zavihka **MANAGE**.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Zamenjajte `<primary key>` z Primary Key iz razdelka *Azure Resources* zavihka **MANAGE**.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Dodajte naslednje uvoze v datoteko `__init__.py`:
+1. V datoteko dodajte naslednje uvoze `__init__.py` :
 
     ```python
     import json
@@ -332,7 +333,7 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    To uvozi nekaj sistemskih knjižnic ter knjižnice za interakcijo z LUIS.
+    S tem uvozite nekatere sistemske knjižnice in knjižnice za interakcijo z LUIS.
 
 1. Izbrišite vsebino metode `main` in dodajte naslednjo kodo:
 
@@ -345,9 +346,9 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    Ta koda naloži vrednosti, ki ste jih dodali v datoteko `local.settings.json` za vašo LUIS aplikacijo, ustvari objekt z poverilnicami z vašim API ključem, nato pa ustvari LUIS odjemalca za interakcijo z vašo LUIS aplikacijo.
+    S tem naložite vrednosti, ki ste jih dodali v datoteko `local.settings.json` za aplikacijo LUIS, ustvarite objekt poverilnic s ključem API in nato ustvarite odjemalski objekt LUIS za interakcijo z aplikacijo LUIS.
 
-1. Ta HTTP sprožilec bo poklican z besedilom za razumevanje, poslanim kot JSON, z besedilom v lastnosti `text`. Naslednja koda izvleče vrednost iz telesa HTTP zahteve in jo zapiše v konzolo. Dodajte to kodo v funkcijo `main`:
+1. Ta sprožilec HTTP bo poklican z besedilom za razumevanje, posredovanim kot JSON, pri čemer bo besedilo v lastnosti z imenom `text`. Naslednja koda izvleče vrednost iz telesa zahteve HTTP in jo zabeleži v konzolo. To kodo dodajte v `main` funkcijo:
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
     logging.info(f'Request - {text}')
     ```
 
-1. Napovedi se zahtevajo od LUIS z pošiljanjem zahteve za napoved - JSON dokumenta, ki vsebuje besedilo za napoved. Ustvarite to z naslednjo kodo:
+1. Napovedi se od LUIS zahtevajo s pošiljanjem zahteve za napoved – dokumenta JSON z besedilom za napovedovanje. Ustvarite ga z naslednjo kodo:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. To zahtevo lahko nato pošljete LUIS, pri čemer uporabite staging slot, na katerega je bila vaša aplikacija objavljena:
+1. To zahtevo lahko nato pošljete v LUIS z uporabo preskusnega mesta, na katerega je bila objavljena vaša aplikacija:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Odziv napovedi vsebuje glavni namen - namen z najvišjo oceno napovedi, skupaj z entitetami. Če je glavni namen `set timer`, lahko entitete preberete, da dobite čas, potreben za časovnik:
+1. Odgovor z napovedjo vsebuje najvišjo namero – namero z najvišjo oceno napovedi – skupaj z entitetami. Če je najvišja namera `set timer`, lahko iz entitet preberete čas, potreben za časovnik:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
         total_seconds = 0
     ```
 
-    Entitete `number` bodo polje števil. Na primer, če rečete *"Set a four minute 17 second timer."*, bo polje `number` vsebovalo 2 števili - 4 in 17.
+    Entitete `number` bodo polje števil. Na primer, če rečete *"Set a four minute 17 second timer."*, , bo `number` polje vsebovalo 2 celi števili – 4 in 17.
 
-    Entitete `time unit` bodo polje polj nizov, pri čemer je vsaka časovna enota polje nizov znotraj polja. Na primer, če rečete *"Set a four minute 17 second timer."*, bo polje `time unit` vsebovalo 2 polji z enim vrednostjo vsako - `['minute']` in `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    JSON različica teh entitet za *"Set a four minute 17 second timer."* je:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
     }
     ```
 
-    Ta koda prav tako definira števec za skupni čas za časovnik v sekundah. Ta bo napolnjen z vrednostmi iz entitet.
+    Ta koda določa tudi skupno trajanje časovnika v sekundah. To se bo izračunalo iz vrednosti entitet.
 
-1. Entitete niso povezane, vendar lahko naredimo nekaj predpostavk o njih. Bodo v vrstnem redu, kot so bile izgovorjene, zato lahko položaj v polju uporabimo za določitev, katera številka ustreza kateri časovni enoti. Na primer:
+1. Entitete niso povezane, lahko pa podamo nekaj predpostavk o njih. Pojavile se bodo v vrstnem redu, v katerem so bile izgovorjene, zato lahko položaj v polju uporabimo za določitev, katero število ustreza kateri časovni enoti. Na primer:
 
-    * *"Set a 30 second timer"* - to bo imelo eno številko, `30`, in eno časovno enoto, `second`, zato bo ena številka ustrezala eni časovni enoti.
-    * *"Set a 2 minute and 30 second timer"* - to bo imelo dve številki, `2` in `30`, ter dve časovni enoti, `minute` in `second`, zato bo prva številka za prvo časovno enoto (2 minuti), druga številka pa za drugo časovno enoto (30 sekund).
+    * *"Set a 30 second timer"* – to bo vsebovalo eno število, `30`in eno časovno enoto, `second` zato bo eno samo število ustrezalo eni sami časovni enoti.
+    * *"Set a 2 minute and 30 second timer"* – to bo vsebovalo dve števili, `2` in `30`, ter dve časovni enoti, `minute` in `second` , zato bo prvo število ustrezalo prvi časovni enoti (2 minuti), drugo število pa drugi časovni enoti (30 sekund).
 
-    Naslednja koda pridobi število elementov v entitetah `number` in uporabi to za izvlečenje prvega elementa iz vsakega polja, nato drugega in tako naprej. Dodajte to znotraj bloka `if`.
+    Naslednja koda pridobi število elementov v številskih entitetah in ga uporabi za izvlečenje prvega elementa iz vsakega polja, nato drugega in tako naprej. Dodajte jo znotraj bloka `if` .
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
         time_unit = time_units[i][0]
     ```
 
-    Za *"Set a four minute 17 second timer."* bo to zanko izvedlo dvakrat, kar bo dalo naslednje vrednosti:
+    Za *"Set a four minute 17 second timer."*, se bo zanka izvedla dvakrat, kar bo dalo naslednje vrednosti:
 
-    | št. zanke | `number` | `time_unit` |
+    | loop count | `number` | `time_unit` |
     | ---------: | -------: | ----------- |
     | 0          | 4        | minute      |
     | 1          | 17       | second      |
 
-1. Znotraj te zanke uporabite številko in časovno enoto za izračun skupnega časa za časovnik, pri čemer dodate 60 sekund za vsako minuto in število sekund za vsako sekundo.
+1. V tej zanki uporabite število in časovno enoto za izračun skupnega trajanja časovnika, tako da za vsako minuto prištejete 60 sekund, za sekunde pa ustrezno število sekund.
 
     ```python
     if time_unit == 'minute':
@@ -423,13 +424,13 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
         total_seconds += number
     ```
 
-1. Zunaj te zanke skozi entitete zapišite skupni čas za časovnik:
+1. Zunaj te zanke čez entitete zabeležite skupno trajanje časovnika:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. Število sekund je treba vrniti iz funkcije kot HTTP odgovor. Na koncu bloka `if` dodajte naslednje:
+1. Število sekund je treba vrniti iz funkcije kot odgovor HTTP. Na koncu bloka `if` dodajte naslednje:
 
     ```python
     payload = {
@@ -438,17 +439,17 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    Ta koda ustvari vsebino, ki vsebuje skupno število sekund za časovnik, jo pretvori v JSON niz in jo vrne kot HTTP rezultat s statusno kodo 200, kar pomeni, da je klic uspešen.
+    Ta koda ustvari koristni tovor s skupnim številom sekund za časovnik, ga pretvori v niz JSON in vrne kot rezultat HTTP s kodo stanja 200, kar pomeni, da je bil klic uspešen.
 
-1. Na koncu, zunaj bloka `if`, obravnavajte primer, ko namen ni bil prepoznan, tako da vrnete kodo napake:
+1. Nazadnje zunaj bloka `if` obravnavajte primer, ko namera ni bila prepoznana, tako da vrnete kodo napake:
 
     ```python
     return func.HttpResponse(status_code=404)
     ```
 
-    404 je statusna koda za *ni najdeno*.
+    404 je koda stanja za *ni bilo mogoče najti*.
 
-1. Zaženite funkcijsko aplikacijo in jo preizkusite z uporabo curl.
+1. Zaženite aplikacijo funkcij in jo preizkusite s curl.
 
     ```sh
     curl --request POST 'http://localhost:7071/api/text-to-timer' \
@@ -457,9 +458,9 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
          --data '{"text":"<text>"}'
     ```
 
-    Zamenjajte `<text>` z besedilom vaše zahteve, na primer `set a 2 minutes 27 second timer`.
+    Zamenjajte `<text>` z besedilom zahteve, na primer `set a 2 minutes 27 second timer`.
 
-    Videli boste naslednji izhod iz funkcijske aplikacije:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -486,26 +487,26 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
     {"seconds": 147}
     ```
 
-    Število sekund za časovnik je v vrednosti `"seconds"`.
+    Število sekund za časovnik je v vrednosti `"seconds"` .
 
-> 💁 To kodo lahko najdete v mapi [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions).
+> 💁 To kodo najdete v mapi [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) .
 
-### Naloga - omogočite dostop do vaše funkcije za vašo IoT napravo
+### Naloga – omogočite dostop do funkcije iz naprave IoT
 
-1. Da bo vaša IoT naprava lahko klicala vaš REST endpoint, bo morala poznati URL. Ko ste ga prej dostopali, ste uporabili `localhost`, kar je bližnjica za dostop do REST endpointov na vašem lokalnem računalniku. Da omogočite dostop IoT napravi, morate aplikacijo objaviti v oblaku ali pridobiti vaš IP naslov za lokalni dostop.
+1. Da bo naprava IoT lahko klicala vašo končno točko REST, mora poznati njen URL. Ko ste do nje dostopali prej, ste uporabili `localhost`, kar je bližnjica za dostop do končnih točk REST v lokalnem računalniku. Če želite napravi IoT omogočiti dostop, morate funkcijo objaviti v oblaku ali pridobiti svoj naslov IP, da do nje dostopate lokalno.
 
-    > ⚠️ Če uporabljate Wio Terminal, je lažje zagnati funkcijsko aplikacijo lokalno, saj bo odvisnost od knjižnic pomenila, da aplikacije ne morete namestiti na enak način, kot ste to storili prej. Zaženite funkcijsko aplikacijo lokalno in dostopajte do nje prek IP naslova vašega računalnika. Če jo želite objaviti v oblaku, bodo informacije o tem na voljo v kasnejši lekciji.
+    > ⚠️ Če uporabljate Wio Terminal, je lažje zagnati aplikacijo funkcij lokalno, saj je odvisna od knjižnic, zaradi katerih aplikacije funkcij ne morete namestiti na enak način kot prej. Zaženite aplikacijo funkcij lokalno in do nje dostopajte prek naslova IP svojega računalnika. Če jo želite objaviti v oblaku, bodo v poznejši lekciji na voljo navodila za to.
 
-    * Objavite funkcijsko aplikacijo - sledite navodilom iz prejšnjih lekcij za objavo funkcijske aplikacije v oblaku. Ko je objavljena, bo URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, kjer `<APP_NAME>` predstavlja ime vaše funkcijske aplikacije. Poskrbite, da objavite tudi lokalne nastavitve.
+    * Objavite aplikacijo Functions – upoštevajte navodila iz prejšnjih lekcij za objavo aplikacije funkcij v oblaku. Po objavi bo URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, kjer je `<APP_NAME>` ime vaše aplikacije funkcij. Ne pozabite objaviti tudi lokalnih nastavitev.
 
-      Pri delu z HTTP sprožilci so ti privzeto zaščiteni s ključem funkcijske aplikacije. Da pridobite ta ključ, zaženite naslednji ukaz:
+      Pri uporabi sprožilcev HTTP so ti privzeto zaščiteni s ključem aplikacije funkcij. Ta ključ pridobite z naslednjim ukazom:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Kopirajte vrednost vnosa `default` iz razdelka `functionKeys`.
+      Kopirajte vrednost vnosa `default` iz razdelka `functionKeys` .
 
       ```output
       {
@@ -517,43 +518,41 @@ Namesto da bi LUIS klicali neposredno iz IoT naprave, lahko uporabite strežniš
       }
       ```
 
-      Ta ključ bo treba dodati kot parameter poizvedbe v URL, tako da bo končni URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, kjer `<APP_NAME>` predstavlja ime vaše funkcijske aplikacije, `<FUNCTION_KEY>` pa vaš privzeti funkcijski ključ.
+      Ta ključ je treba dodati URL-ju kot parameter poizvedbe, zato bo končni URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, kjer je `<APP_NAME>` ime vaše aplikacije funkcij,  `<FUNCTION_KEY>` pa vaš privzeti ključ funkcije.
 
-      > 💁 Nastavitve avtorizacije HTTP sprožilca lahko spremenite z nastavitvijo `authlevel` v datoteki `function.json`. Več o tem lahko preberete v [razdelku o konfiguraciji dokumentacije Azure Functions HTTP trigger na Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Zaženite funkcijsko aplikacijo lokalno in dostopajte prek IP naslova - pridobite IP naslov vašega računalnika v lokalnem omrežju in ga uporabite za sestavo URL-ja.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Poiščite vaš IP naslov:
+      Find your IP address:
 
-      * Na Windows 10 sledite [navodilom za iskanje IP naslova](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
-      * Na macOS sledite [navodilom za iskanje IP naslova na Macu](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
-      * Na Linux sledite razdelku o iskanju zasebnega IP naslova v [navodilih za iskanje IP naslova v Linuxu](https://opensource.com/article/18/5/how-find-ip-address-linux)
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Ko pridobite vaš IP naslov, boste lahko dostopali do funkcije na `http://`.
-<IP_NASLOV>
-:7071/api/text-to-timer`, kjer bo `<IP_ADDRESS>` vaš IP naslov, na primer `http://192.168.1.10:7071/api/text-to-timer`.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-      > 💁 Upoštevajte, da uporablja vrata 7071, zato boste morali za IP naslovom dodati `:7071`.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 To bo delovalo le, če je vaša IoT naprava v istem omrežju kot vaš računalnik.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-1. Preizkusite končno točko tako, da jo dostopate z uporabo ukaza curl.
+1. Preizkusite končno točko tako, da do nje dostopate s curl.
 
 ---
 
 ## 🚀 Izziv
 
-Obstaja veliko načinov za zahtevo iste stvari, na primer nastavitev časovnika. Razmislite o različnih načinih, kako to storiti, in jih uporabite kot primere v svoji LUIS aplikaciji. Preizkusite jih, da vidite, kako dobro se vaš model spopada z različnimi načini zahteve za časovnik.
+Za isto stvar, na primer nastavitev časovnika, lahko podate zahtevo na veliko načinov. Razmislite o različnih načinih in jih uporabite kot primere v svoji aplikaciji LUIS. Preizkusite jih in preverite, kako dobro se vaš model spopade z različnimi načini zahtevanja časovnika.
 
 ## Kviz po predavanju
 
 [Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-* Preberite več o LUIS in njegovih zmožnostih na [strani z dokumentacijo o razumevanju jezika (LUIS) na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Preberite več o razumevanju jezika na [strani o razumevanju naravnega jezika na Wikipediji](https://wikipedia.org/wiki/Natural-language_understanding)
-* Preberite več o sprožilcih HTTP na [strani z dokumentacijo o sprožilcih HTTP za Azure Functions na Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* Več o LUIS-u in njegovih zmogljivostih preberite na [Razumevanje jezika (LUIS) strani z dokumentacijo v Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* Več o razumevanju jezika preberite na [strani o razumevanju naravnega jezika na Wikipediji](https://wikipedia.org/wiki/Natural-language_understanding)
+* Več o sprožilnikih HTTP preberite v [dokumentaciji sprožilnika HTTP za Azure Functions v Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Naloga
 
@@ -561,5 +560,7 @@ Obstaja veliko načinov za zahtevo iste stvari, na primer nastavitev časovnika.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

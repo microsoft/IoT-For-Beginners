@@ -1,42 +1,42 @@
-# Kontrolirajte svoju noćnu lampu putem Interneta - Wio Terminal
+# Upravljajte noćnim svjetlom putem interneta – Wio Terminal
 
-U ovom dijelu lekcije, slat ćete telemetriju s razinama svjetlosti s vašeg Wio Terminala na MQTT posrednika.
+U ovom ćete dijelu lekcije slati telemetrijske podatke o razinama osvjetljenja sa svojeg Wio Terminala MQTT brokeru.
 
-## Instalirajte JSON Arduino biblioteke
+## Instalirajte Arduino JSON biblioteke
 
-Popularan način za slanje poruka putem MQTT-a je korištenje JSON-a. Postoji Arduino biblioteka za JSON koja olakšava čitanje i pisanje JSON dokumenata.
+Popularan način slanja poruka putem MQTT-a jest korištenje JSON-a. Postoji Arduino biblioteka za JSON koja olakšava čitanje i zapisivanje JSON dokumenata.
 
 ### Zadatak
 
 Instalirajte Arduino JSON biblioteku.
 
-1. Otvorite projekt noćne lampe u VS Code-u.
+1. Otvorite projekt noćnog svjetla u VS Codeu.
 
-1. Dodajte sljedeći redak kao dodatnu stavku u popis `lib_deps` u datoteci `platformio.ini`:
+1. Dodajte sljedeće kao dodatni redak na `lib_deps` popis u `platformio.ini` datoteci:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Ovo uvozi [ArduinoJson](https://arduinojson.org), Arduino biblioteku za JSON.
+    Ovo uvozi [ArduinoJson](https://arduinojson.org), biblioteku za JSON za Arduino.
 
-## Objavite telemetriju
+## Objavite telemetrijske podatke
 
-Sljedeći korak je kreiranje JSON dokumenta s telemetrijom i slanje istog na MQTT posrednika.
+Sljedeći je korak izraditi JSON dokument s telemetrijskim podacima i poslati ga MQTT brokeru.
 
-### Zadatak - objavite telemetriju
+### Zadatak – objavljivanje telemetrijskih podataka
 
-Objavite telemetriju na MQTT posrednika.
+Objavite telemetrijske podatke MQTT brokeru.
 
-1. Dodajte sljedeći kod na dno datoteke `config.h` kako biste definirali naziv teme za telemetriju za MQTT posrednika:
+1. Dodajte sljedeći kôd na kraj `config.h` datoteke da biste definirali naziv teme telemetrije za MQTT broker:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` je tema na koju će uređaj objavljivati razine svjetlosti.
+    Vrijednost `CLIENT_TELEMETRY_TOPIC` predstavlja temu na koju će uređaj objavljivati razine osvjetljenja.
 
-1. Otvorite datoteku `main.cpp`.
+1. Otvorite `main.cpp` datoteku
 
 1. Dodajte sljedeću `#include` direktivu na vrh datoteke:
 
@@ -44,7 +44,7 @@ Objavite telemetriju na MQTT posrednika.
     #include <ArduinoJSON.h>
     ```
 
-1. Dodajte sljedeći kod unutar funkcije `loop`, neposredno prije `delay`:
+1. Dodajte sljedeći kôd unutar `loop` funkcije, neposredno prije `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Objavite telemetriju na MQTT posrednika.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Ovaj kod očitava razinu svjetlosti i kreira JSON dokument koristeći ArduinoJson koji sadrži tu razinu. Zatim se taj dokument serijalizira u string i objavljuje na MQTT temi za telemetriju putem MQTT klijenta.
+    Ovaj kôd očitava razinu osvjetljenja i pomoću biblioteke ArduinoJson izrađuje JSON dokument koji sadrži tu razinu. Zatim se dokument serijalizira u niz znakova i MQTT klijent ga objavljuje na MQTT temi telemetrije.
 
-1. Prenesite kod na svoj Wio Terminal i koristite Serijski Monitor kako biste vidjeli razine svjetlosti koje se šalju na MQTT posrednika.
+1. Prenesite kôd na Wio Terminal i pomoću serijskog monitora provjerite šalju li se razine osvjetljenja MQTT brokeru.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Objavite telemetriju na MQTT posrednika.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal).
+> 💁 Ovaj kôd možete pronaći u mapi [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
-😀 Uspješno ste poslali telemetriju s vašeg uređaja.
+😀 Uspješno ste poslali telemetrijske podatke sa svojeg uređaja.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

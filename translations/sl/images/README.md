@@ -1,10 +1,10 @@
 # Slike
 
-Nekateri diagrami uporabljajo ikone iz [Noun Project](https://thenounproject.com). Njihovi avtorji in navedbe avtorstva so navedeni v [Navedbe avtorstva slik](../attributions.md). V tem repozitoriju ni ločene `icons` mape; za izhodišče za dosledno slikovno podobo uporabite obstoječi [Diagrams.sketch](../../../images/Diagrams.sketch) dokument in pri ponovni uporabi ikone ohranite zahtevane navedbe avtorstva.
+Nekateri diagrami uporabljajo ikone iz projekta [Noun Project](https://thenounproject.com). Njihovi ustvarjalci in navedbe virov so navedeni v [Navedbe avtorstva slik](../attributions.md). Ni ločene `icons` mape v tem repozitoriju; kot izhodišče za dosledno slikovno gradivo uporabite obstoječi [Diagrams.sketch](../../../images/Diagrams.sketch) dokument in pri ponovni uporabi ikone ohranite obvezne navedbe virov.
 
-Datoteka [Diagrams.sketch](../../../images/Diagrams.sketch) je dokument programa [Sketch](https://www.sketch.com) z vsemi diagrami, uporabljenimi v učnih lekcijah in projektih. Če sodelujete pri prevajanju, prevedite tudi te diagrame, tako da kopirate in posodobite dokument ali pa v zahtevku GitHub Issue navedete besede, ki jih je treba prevesti.
+Datoteka [Diagrams.sketch](../../../images/Diagrams.sketch) je dokument [Sketch](https://www.sketch.com) z vsemi diagrami, uporabljenimi v lekcijah in projektih. Če sodelujete pri prevajanju, prevedite tudi diagrame, tako da kopirate in posodobite dokument ali pa v težavi na GitHubu navedete seznam besed, ki jih je treba prevesti.
 
-Preostale slike se uporabljajo v učnih lekcijah in projektih.
+Preostale slike se uporabljajo v lekcijah in projektih.
 
 ---
 

@@ -1,22 +1,22 @@
-# Vizualizirajte podatke GDD z uporabo Jupyter Notebooka
+# Vizualizacija podatkov GDD z Jupyterjevim zvezkom
 
 ## Navodila
 
-V tej lekciji ste z IoT senzorjem zbrali podatke GDD. Da bi pridobili dobre podatke GDD, morate zbirati podatke več dni. Za pomoč pri vizualizaciji temperaturnih podatkov in izračunu GDD lahko uporabite orodja, kot je [Jupyter Notebooks](https://jupyter.org), za analizo podatkov.
+V tej lekciji ste zbrali podatke GDD s senzorjem IoT. Za pridobitev kakovostnih podatkov GDD jih morate zbirati več dni. Za lažjo vizualizacijo temperaturnih podatkov in izračun GDD lahko uporabite orodja, kot so [Jupyterjevi zvezki](https://jupyter.org) za analizo podatkov.
 
-Začnite z zbiranjem podatkov za nekaj dni. Poskrbeti morate, da bo vaša strežniška koda ves čas delovanja vaše IoT naprave aktivna, bodisi z nastavitvijo upravljanja porabe energije bodisi z zagonom nečesa, kot je [ta Python skripta za ohranjanje sistema aktivnega](https://github.com/jaqsparow/keep-system-active).
+Začnite z zbiranjem podatkov za nekaj dni. Zagotoviti morate, da se strežniška koda izvaja ves čas delovanja naprave IoT, tako da prilagodite nastavitve upravljanja porabe energije ali zaženete nekaj takega, kot je [ta skript Python, ki ohranja sistem aktiven](https://github.com/jaqsparow/keep-system-active).
 
-Ko imate temperaturne podatke, lahko uporabite Jupyter Notebook v tem repozitoriju za njihovo vizualizacijo in izračun GDD. Jupyter notebooki združujejo kodo in navodila v blokih, imenovanih *celice*, pogosto s kodo v Pythonu. Preberete lahko navodila in nato zaženete vsak blok kode, blok za blokom. Kodo lahko tudi urejate. V tem notebooku lahko na primer uredite osnovno temperaturo, uporabljeno za izračun GDD za vašo rastlino.
+Ko zberete temperaturne podatke, jih lahko z Jupyterjevim zvezkom v tem repozitoriju vizualizirate in izračunate GDD. Jupyterjevi zvezki združujejo kodo in navodila v bloke, imenovane *celice*, ki pogosto vsebujejo kodo Python. Navodila lahko preberete in nato zaženete vsak blok kode posebej. Kodo lahko tudi urejate. V tem zvezku lahko na primer uredite osnovno temperaturo, uporabljeno za izračun GDD za vašo rastlino.
 
-1. Ustvarite mapo z imenom `gdd-calculation`.
+1. Ustvarite mapo z imenom `gdd-calculation`
 
-1. Prenesite datoteko [gdd.ipynb](./code-notebook/gdd.ipynb) in jo kopirajte v mapo `gdd-calculation`.
+1. Prenesite datoteko [gdd.ipynb](./code-notebook/gdd.ipynb) in jo kopirajte v `gdd-calculation` mapo.
 
-1. Kopirajte datoteko `temperature.csv`, ki jo je ustvaril MQTT strežnik.
+1. Kopirajte `temperature.csv` datoteko, ki jo je ustvaril strežnik MQTT
 
-1. Ustvarite novo virtualno okolje Python v mapi `gdd-calculation`.
+1. Ustvarite novo navidezno okolje Python v `gdd-calculation` mapi.
 
-1. Namestite nekaj pip paketov za Jupyter notebooke, skupaj z knjižnicami, potrebnimi za upravljanje in prikaz podatkov:
+1. Namestite nekaj paketov pip za Jupyterjeve zvezke ter knjižnice, potrebne za upravljanje in izris podatkov:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Ko imate temperaturne podatke, lahko uporabite Jupyter Notebook v tem repozitori
     pip install jupyter
     ```
 
-1. Zaženite notebook v Jupyterju:
+1. Zaženite zvezek v Jupyterju:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter se bo zagnal in odprl notebook v vašem brskalniku. Sledite navodilom v notebooku za vizualizacijo izmerjenih temperatur in izračun rastnih stopinj dni (GDD).
+    Jupyter se bo zagnal in odprl zvezek v vašem brskalniku. Sledite navodilom v zvezku za vizualizacijo izmerjenih temperatur in izračun GDD.
 
-    ![Jupyter notebook](../../../../../translated_images/sl/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/sl/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
-## Rubrika
+## Ocenjevalna lestvica
 
-| Merila | Odlično | Zadostno | Potrebno izboljšanje |
-| ------- | -------- | -------- | -------------------- |
-| Zbiranje podatkov | Zberite vsaj 2 popolna dneva podatkov | Zberite vsaj 1 popoln dan podatkov | Zberite nekaj podatkov |
-| Izračun GDD | Uspešno zaženite notebook in izračunajte GDD | Uspešno zaženite notebook | Ne morete zagnati notebooka |
+| Merila | Odlično | Zadostno | Potrebno izboljšati |
+| -------- | --------- | -------- | ----------------- |
+| Zajem podatkov | Zberite podatke za vsaj 2 polna dneva | Zberite podatke za vsaj 1 poln dan | Zberite nekaj podatkov |
+| Izračun GDD | Uspešno zaženite zvezek in izračunajte GDD | Uspešno zaženite zvezek | Zvezka ni mogoče zagnati |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni prevod s strani človeka. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

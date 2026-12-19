@@ -1,26 +1,26 @@
-# Klasificirajte sliku pomoću IoT Edge uređaja za klasifikaciju slika - Virtualni IoT hardver i Raspberry Pi
+# Klasificiranje slike pomoću klasifikatora slika temeljenog na IoT Edgeu – virtualni IoT uređaj i Raspberry Pi
 
-U ovom dijelu lekcije koristit ćete uređaj za klasifikaciju slika koji radi na IoT Edge uređaju.
+U ovom ćete dijelu lekcije koristiti klasifikator slika koji se izvodi na uređaju IoT Edge.
 
-## Koristite IoT Edge uređaj za klasifikaciju
+## Korištenje klasifikatora IoT Edge
 
-IoT uređaj može biti preusmjeren da koristi IoT Edge uređaj za klasifikaciju slika. URL za uređaj za klasifikaciju slika je `http://<IP adresa ili ime>/image`, pri čemu `<IP adresa ili ime>` zamjenjujete IP adresom ili nazivom računala na kojem radi IoT Edge.
+IoT uređaj može se preusmjeriti tako da koristi klasifikator slika IoT Edge. URL klasifikatora slika je `http://<IP address or name>/image`, pri čemu zamijenite `<IP address or name>` IP adresom ili nazivom glavnog računala na kojem se izvodi IoT Edge.
 
-Python knjižnica za Custom Vision radi samo s modelima hostiranim u oblaku, a ne s modelima hostiranim na IoT Edge uređaju. To znači da ćete morati koristiti REST API za pozivanje uređaja za klasifikaciju.
+Pythonova biblioteka za Custom Vision radi samo s modelima hostiranima u oblaku, a ne s modelima hostiranima na IoT Edgeu. To znači da ćete za pozivanje klasifikatora morati koristiti REST API.
 
-### Zadatak - koristite IoT Edge uređaj za klasifikaciju
+### Zadatak – korištenje klasifikatora IoT Edge
 
-1. Otvorite projekt `fruit-quality-detector` u VS Code-u ako već nije otvoren. Ako koristite virtualni IoT uređaj, provjerite je li virtualno okruženje aktivirano.
+1. Otvorite `fruit-quality-detector` projekt u VS Codeu ako već nije otvoren. Ako koristite virtualni IoT uređaj, provjerite je li virtualno okruženje aktivirano.
 
-1. Otvorite datoteku `app.py` i uklonite naredbe za uvoz iz `azure.cognitiveservices.vision.customvision.prediction` i `msrest.authentication`.
+1. Otvorite `app.py` datoteku i uklonite naredbe za uvoz iz `azure.cognitiveservices.vision.customvision.prediction` i `msrest.authentication`.
 
-1. Dodajte sljedeći uvoz na vrh datoteke:
+1. Dodajte sljedeći uvoz na početak datoteke:
 
     ```python
     import requests
     ```
 
-1. Izbrišite sav kod nakon što je slika spremljena u datoteku, od `image_file.write(image.read())` do kraja datoteke.
+1. Izbrišite sav kod nakon što se slika spremi u datoteku, počevši od `image_file.write(image.read())` do kraja datoteke.
 
 1. Dodajte sljedeći kod na kraj datoteke:
 
@@ -37,11 +37,11 @@ Python knjižnica za Custom Vision radi samo s modelima hostiranim u oblaku, a n
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Zamijenite `<URL>` s URL-om vašeg uređaja za klasifikaciju.
+    Zamijenite `<URL>` URL-om svojeg klasifikatora.
 
-    Ovaj kod šalje REST POST zahtjev uređaju za klasifikaciju, šaljući sliku kao tijelo zahtjeva. Rezultati se vraćaju u JSON formatu, koji se dekodira kako bi se ispisale vjerojatnosti.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Pokrenite svoj kod, usmjeravajući kameru prema nekom voću, odgovarajućem skupu slika ili voću vidljivom na vašoj web kameri ako koristite virtualni IoT hardver. Vidjet ćete izlaz u konzoli:
+1. Pokrenite kod dok kamerom snimate voće, prikladan skup slika ili voće vidljivo na web-kameri ako koristite virtualni IoT uređaj. Izlaz će se prikazati u konzoli:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Python knjižnica za Custom Vision radi samo s modelima hostiranim u oblaku, a n
     unripe: 43.16%
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) ili [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device).
+> 💁 Ovaj kod možete pronaći u mapi [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) ili u mapi [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) .
 
-😀 Vaš program za klasifikaciju kvalitete voća bio je uspješan!
+😀 Vaš program za klasifikaciju kvalitete voća uspješno je izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

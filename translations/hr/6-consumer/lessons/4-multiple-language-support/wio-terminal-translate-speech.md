@@ -1,33 +1,33 @@
-# Prevedi govor - Wio Terminal
+# Prevođenje govora - Wio Terminal
 
-U ovom dijelu lekcije napisat ćete kod za prevođenje teksta koristeći uslugu prevoditelja.
+U ovom ćete dijelu lekcije napisati kod za prevođenje teksta pomoću usluge prevođenja.
 
-## Pretvorite tekst u govor koristeći uslugu prevoditelja
+## Pretvaranje teksta u govor pomoću usluge prevođenja
 
-REST API usluge govora ne podržava izravna prevođenja, no možete koristiti uslugu Prevoditelja za prevođenje teksta generiranog uslugom govora u tekst, kao i teksta izgovorenog odgovora. Ova usluga ima REST API koji možete koristiti za prevođenje teksta, ali kako bi korištenje bilo jednostavnije, ovo će biti omotano u drugi HTTP okidač u vašoj aplikaciji funkcija.
+REST API govorne usluge ne podržava izravno prevođenje. Umjesto toga možete upotrijebiti uslugu Translator za prevođenje teksta koji je generirala usluga pretvaranja govora u tekst i teksta izgovorenog odgovora. Ta usluga ima REST API koji možete upotrijebiti za prevođenje teksta, no kako bi se njime lakše koristilo, bit će omotan drugim HTTP okidačem u aplikaciji funkcija.
 
-### Zadatak - kreirajte serverless funkciju za prevođenje teksta
+### Zadatak – stvaranje funkcije bez poslužitelja za prevođenje teksta
 
-1. Otvorite svoj projekt `smart-timer-trigger` u VS Code-u i otvorite terminal osiguravajući da je virtualno okruženje aktivirano. Ako nije, zatvorite i ponovno kreirajte terminal.
+1. Otvorite svoj `smart-timer-trigger` projekt u VS Codeu i otvorite terminal, pazeći da je virtualno okruženje aktivirano. Ako nije, zatvorite terminal i ponovno ga otvorite.
 
-1. Otvorite datoteku `local.settings.json` i dodajte postavke za API ključ i lokaciju usluge prevoditelja:
+1. Otvorite datoteku `local.settings.json` i dodajte postavke za ključ API-ja i lokaciju usluge Translator:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Zamijenite `<key>` API ključem za vaš resurs usluge prevoditelja. Zamijenite `<location>` lokacijom koju ste koristili prilikom kreiranja resursa usluge prevoditelja.
+    Zamijenite `<key>` ključem API-ja za resurs usluge Translator. Zamijenite `<location>` lokacijom koju ste upotrijebili prilikom stvaranja resursa usluge Translator.
 
-1. Dodajte novi HTTP okidač ovoj aplikaciji nazvan `translate-text` koristeći sljedeću naredbu iz terminala u korijenskoj mapi projekta aplikacije funkcija:
+1. Dodajte novi HTTP okidač u ovu aplikaciju pod nazivom `translate-text` pomoću sljedeće naredbe u terminalu VS Codea, iz korijenske mape projekta aplikacije funkcija:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Ovo će kreirati HTTP okidač nazvan `translate-text`.
+    Time će se stvoriti HTTP okidač pod nazivom `translate-text`.
 
-1. Zamijenite sadržaj datoteke `__init__.py` u mapi `translate-text` sljedećim:
+1. Zamijenite sadržaj `__init__.py` datoteke u mapi `translate-text` sljedećim sadržajem:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Ovaj kod izvlači tekst i jezike iz HTTP zahtjeva. Zatim šalje zahtjev REST API-ju prevoditelja, prosljeđujući jezike kao parametre za URL i tekst za prevođenje kao tijelo. Na kraju, vraća se prijevod.
+    Ovaj kod izdvaja tekst i jezike iz HTTP zahtjeva. Zatim šalje zahtjev REST API-ju usluge Translator, prosljeđujući jezike kao parametre URL-a, a tekst za prevođenje kao tijelo zahtjeva. Naposljetku se vraća prijevod.
 
-1. Pokrenite svoju aplikaciju funkcija lokalno. Zatim je možete pozvati koristeći alat poput curl-a na isti način na koji ste testirali HTTP okidač `text-to-timer`. Obavezno proslijedite tekst za prevođenje i jezike kao JSON tijelo:
+1. Pokrenite aplikaciju funkcija lokalno. Zatim je možete pozvati pomoću alata kao što je curl, na isti način na koji ste testirali okidač `text-to-timer` HTTP. Obavezno proslijedite tekst za prevođenje i jezike u JSON tijelu zahtjeva:
 
     ```json
     {
@@ -82,51 +82,51 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
 
     Ovaj primjer prevodi *Définir une minuterie de 30 secondes* s francuskog na američki engleski. Vratit će *Set a 30-second timer*.
 
-> 💁 Ovaj kod možete pronaći u mapi [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Ovaj kod možete pronaći u mapi [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
-### Zadatak - koristite funkciju prevoditelja za prevođenje teksta
+### Zadatak – korištenje funkcije Translator za prevođenje teksta
 
-1. Otvorite projekt `smart-timer` u VS Code-u ako već nije otvoren.
+1. Otvorite `smart-timer` projekt u VS Codeu ako već nije otvoren.
 
-1. Vaš pametni timer imat će postavljena 2 jezika - jezik servera koji je korišten za treniranje LUIS-a (isti jezik se također koristi za kreiranje poruka koje se izgovaraju korisniku) i jezik koji govori korisnik. Ažurirajte konstantu `LANGUAGE` u zaglavnoj datoteci `config.h` na jezik koji će govoriti korisnik i dodajte novu konstantu nazvanu `SERVER_LANGUAGE` za jezik korišten za treniranje LUIS-a:
+1. Vaš pametni mjerač vremena imat će postavljena 2 jezika – jezik poslužitelja koji je korišten za treniranje LUIS-a (isti se jezik koristi i za sastavljanje poruka koje će se izgovarati korisniku), kao i jezik kojim govori korisnik. Ažurirajte `LANGUAGE` konstantu u datoteci zaglavlja `config.h` tako da bude postavljena na jezik kojim će govoriti korisnik te dodajte novu konstantu pod nazivom `SERVER_LANGUAGE` za jezik koji se upotrebljavao za treniranje LUIS-a:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Zamijenite `<user language>` nazivom lokaliteta za jezik kojim ćete govoriti, na primjer `fr-FR` za francuski ili `zn-HK` za kantonski.
+    Zamijenite `<user language>` nazivom lokalizacije jezika na kojem ćete govoriti, na primjer `fr-FR` za francuski ili `zn-HK` za kantonski.
 
-    Zamijenite `<server language>` nazivom lokaliteta za jezik korišten za treniranje LUIS-a.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Popis podržanih jezika i njihovih naziva lokaliteta možete pronaći u [dokumentaciji o podršci za jezik i glas na Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ako ne govorite više jezika, možete koristiti uslugu poput [Bing Translate](https://www.bing.com/translator) ili [Google Translate](https://translate.google.com) za prevođenje s vašeg preferiranog jezika na jezik po izboru. Ove usluge mogu reproducirati audio prevedenog teksta.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Na primjer, ako trenirate LUIS na engleskom, ali želite koristiti francuski kao jezik korisnika, možete prevesti rečenice poput "set a 2 minute and 27 second timer" s engleskog na francuski koristeći Bing Translate, a zatim koristiti gumb **Listen translation** za izgovaranje prijevoda u mikrofon.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Gumb za slušanje prijevoda na Bing Translate](../../../../../translated_images/hr/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/hr/bing-translate.348aa796d6efe2a9.webp)
 
-1. Dodajte API ključ i lokaciju prevoditelja ispod `SPEECH_LOCATION`:
+1. Dodajte ključ API-ja i lokaciju usluge Translator ispod `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Zamijenite `<KEY>` API ključem za vaš resurs usluge prevoditelja. Zamijenite `<LOCATION>` lokacijom koju ste koristili prilikom kreiranja resursa usluge prevoditelja.
+    Zamijenite `<KEY>` ključem API-ja za resurs usluge Translator. Zamijenite `<LOCATION>` lokacijom koju ste upotrijebili prilikom stvaranja resursa usluge Translator.
 
-1. Dodajte URL okidača prevoditelja ispod `VOICE_URL`:
+1. Dodajte URL okidača Translator ispod `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Zamijenite `<URL>` URL-om za HTTP okidač `translate-text` u vašoj aplikaciji funkcija. Ovo će biti isto kao vrijednost za `TEXT_TO_TIMER_FUNCTION_URL`, osim što će ime funkcije biti `translate-text` umjesto `text-to-timer`.
+    Zamijenite `<URL>` URL-om za `translate-text` HTTP okidač u aplikaciji funkcija. To će biti jednako vrijednosti za `TEXT_TO_TIMER_FUNCTION_URL`, osim što će naziv funkcije biti `translate-text` umjesto `text-to-timer`.
 
-1. Dodajte novu datoteku u mapu `src` nazvanu `text_translator.h`.
+1. Dodajte novu datoteku u mapu `src` pod nazivom `text_translator.h`.
 
-1. Ova nova zaglavna datoteka `text_translator.h` sadržavat će klasu za prevođenje teksta. Dodajte sljedeće u ovu datoteku kako biste deklarirali ovu klasu:
+1. Ova nova `text_translator.h` datoteka zaglavlja sadržavat će klasu za prevođenje teksta. Dodajte sljedeće u ovu datoteku da biste deklarirali tu klasu:
 
     ```cpp
     #pragma once
@@ -148,7 +148,7 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
     TextTranslator textTranslator;
     ```
 
-    Ovo deklarira klasu `TextTranslator`, zajedno s instancom ove klase. Klasa ima jedno polje za WiFi klijent.
+    Time se deklarira klasa `TextTranslator` zajedno s instancom te klase. Klasa sadrži jedno polje za WiFi klijent.
 
 1. U odjeljak `public` ove klase dodajte metodu za prevođenje teksta:
 
@@ -158,9 +158,9 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
     }
     ```
 
-    Ova metoda uzima jezik s kojeg se prevodi i jezik na koji se prevodi. Kada se obrađuje govor, govor će se prevoditi s jezika korisnika na jezik servera LUIS-a, a prilikom davanja odgovora prevodit će se s jezika servera LUIS-a na jezik korisnika.
+    Ova metoda prima jezik s kojeg se prevodi i jezik na koji se prevodi. Pri obradi govora prevodit će se s jezika korisnika na jezik poslužitelja LUIS, a pri davanju odgovora prevodit će se s jezika poslužitelja LUIS na jezik korisnika.
 
-1. U ovoj metodi dodajte kod za konstrukciju JSON tijela koje sadrži tekst za prevođenje i jezike:
+1. U ovoj metodi dodajte kod za sastavljanje JSON tijela koje sadrži tekst za prevođenje i jezike:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
     Serial.print(to_language);
     ```
 
-1. Ispod ovoga dodajte sljedeći kod za slanje tijela aplikaciji funkcija:
+1. Ispod toga dodajte sljedeći kod za slanje tijela aplikaciji funkcija bez poslužitelja:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Zatim dodajte kod za dobivanje odgovora:
+1. Zatim dodajte kod za dohvaćanje odgovora:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
     }
     ```
 
-1. Na kraju, dodajte kod za zatvaranje veze i vraćanje prevedenog teksta:
+1. Naposljetku dodajte kod za zatvaranje veze i vraćanje prevedenog teksta:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
     return translated_text;
     ```
 
-### Zadatak - prevedite prepoznati govor i odgovore
+### Zadatak – prevođenje prepoznatog govora i odgovora
 
-1. Otvorite datoteku `main.cpp`.
+1. Otvorite `main.cpp` datoteku.
 
-1. Dodajte direktivu za uključivanje na vrh datoteke za zaglavnu datoteku klase `TextTranslator`:
+1. Na vrh datoteke dodajte direktivu include za `TextTranslator` datoteku zaglavlja klase:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Tekst koji se izgovara kada se postavi ili istekne timer treba prevesti. Da biste to učinili, dodajte sljedeće kao prvi redak funkcije `say`:
+1. Tekst koji se izgovara pri postavljanju ili isteku mjerača vremena potrebno je prevesti. Da biste to učinili, dodajte sljedeće kao prvi redak funkcije `say` :
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Ovo će prevesti tekst na jezik korisnika.
+    Time će se tekst prevesti na jezik korisnika.
 
-1. U funkciji `processAudio`, tekst se dohvaća iz snimljenog zvuka pozivom `String text = speechToText.convertSpeechToText();`. Nakon ovog poziva, prevedite tekst:
+1. U funkciji `processAudio` tekst se dohvaća iz snimljenog zvuka pozivom `String text = speechToText.convertSpeechToText();` . Nakon tog poziva prevedite tekst:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Ovo će prevesti tekst s jezika korisnika na jezik korišten na serveru.
+    Time će se tekst prevesti s jezika korisnika na jezik koji se upotrebljava na poslužitelju.
 
-1. Izgradite ovaj kod, učitajte ga na svoj Wio Terminal i testirajte ga putem serijskog monitora. Kada vidite `Ready` na serijskom monitoru, pritisnite gumb C (onaj na lijevoj strani, najbliži prekidaču za napajanje) i govorite. Osigurajte da vaša aplikacija funkcija radi i zatražite timer na jeziku korisnika, bilo govoreći tim jezikom sami ili koristeći aplikaciju za prevođenje.
+1. Izgradite ovaj kod, prenesite ga na Wio Terminal i isprobajte ga putem serijskog monitora. Kada se u serijskom monitoru prikaže `Ready` , pritisnite gumb C (onaj s lijeve strane, najbliži prekidaču napajanja)i govorite. Provjerite je li aplikacija funkcija pokrenuta te zatražite mjerač vremena na jeziku korisnika – izgovorite zahtjev sami na tom jeziku ili upotrijebite aplikaciju za prevođenje.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ REST API usluge govora ne podržava izravna prevođenja, no možete koristiti us
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Ovaj kod možete pronaći u mapi [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 Vaš program za višejezični timer bio je uspješan!
+😀 Uspješno ste izradili višejezični program za mjerač vremena!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

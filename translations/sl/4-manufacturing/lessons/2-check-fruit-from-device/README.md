@@ -1,163 +1,165 @@
-# Preverjanje kakovosti sadja z IoT napravo
+# Preverjanje kakovosti sadja z napravo IoT
 
-![Sketchnote pregled te lekcije](../../../../../translated_images/sl/lesson-16.215daf18b00631fb.webp)
+![Pregled te lekcije v obliki sketchnota](../../../../../translated_images/sl/lesson-16.215daf18b00631fb.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
+> Sketchnote je ustvarila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-## Kviz pred predavanjem
+## Kv iz predavanja
 
-[Kviz pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Kv iz predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Uvod
 
-V prejšnji lekciji ste se naučili o klasifikatorjih slik in kako jih naučiti prepoznavati dobro in slabo sadje. Da bi ta klasifikator slik uporabili v IoT aplikaciji, morate biti sposobni zajeti sliko s kamero in jo poslati v oblak za klasifikacijo.
+V zadnji lekciji ste spoznali klasifikatorje slik in kako jih naučiti zaznavati dobro in slabo sadje. Če želite ta klasifikator slik uporabiti v aplikaciji IoT, morate znati zajeti sliko z neko vrsto kamere in jo poslati v oblak, kjer jo bodo klasificirali.
 
-V tej lekciji se boste naučili o senzorjih kamer in kako jih uporabiti z IoT napravo za zajem slike. Prav tako se boste naučili, kako poklicati klasifikator slik iz vaše IoT naprave.
+V tej lekciji boste spoznali senzorje kamer in se naučili, kako jih uporabljati z napravo IoT za zajem slike. Naučili se boste tudi, kako iz naprave IoT poklicati klasifikator slik.
 
 V tej lekciji bomo obravnavali:
 
-* [Senzorje kamer](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Zajem slike z IoT napravo](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Objava vašega klasifikatorja slik](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Klasifikacija slik z vaše IoT naprave](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Izboljšanje modela](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Senzorji kamer](#camera-sensors)
+* [Zajem slike z napravo IoT](#capture-an-image-using-an-iot-device)
+* [Objava klasifikatorja slik](#publish-your-image-classifier)
+* [Klasifikacija slik iz naprave IoT](#classify-images-from-your-iot-device)
+* [Izboljšanje modela](#Improve-the-model)
 
 ## Senzorji kamer
 
-Senzorji kamer, kot že ime pove, so kamere, ki jih lahko povežete z vašo IoT napravo. Lahko zajamejo statične slike ali snemajo video. Nekateri vrnejo surove podatke slike, drugi pa stisnejo podatke v slikovno datoteko, kot je JPEG ali PNG. Kamere, ki delujejo z IoT napravami, so običajno manjše in imajo nižjo ločljivost, kot ste jih vajeni, vendar lahko dobite tudi kamere z visoko ločljivostjo, ki se lahko kosajo z najboljšimi telefoni. Na voljo so različne zamenljive leče, večkamerne nastavitve, infrardeče termalne kamere ali UV kamere.
+Senzorji kamer so, kot pove že ime, kamere, ki jih lahko povežete z napravo IoT. Z njimi lahko posnamete fotografije ali zajemate pretočni video. Nekatere vrnejo neobdelane slikovne podatke, druge pa jih stisnejo v slikovno datoteko, na primer JPEG ali PNG. Kamere, ki delujejo z napravami IoT, so običajno veliko manjše in imajo nižjo ločljivost od kamer, ki ste jih morda vajeni, vendar lahko dobite tudi kamere z visoko ločljivostjo, ki se lahko kosajo z najboljšimi telefoni. Na voljo so različni zamenljivi objektivi, večkamerne postavitve, infrardeče termalne kamere in UV-kamere.
 
-![Svetloba iz prizora prehaja skozi lečo in se osredotoči na CMOS senzor](../../../../../translated_images/sl/cmos-sensor.75f9cd74decb1371.webp)
+![Svetloba s prizora gre skozi objektiv in se izostri na senzorju CMOS](../../../../../translated_images/sl/cmos-sensor.75f9cd74decb1371.webp)
 
-Večina senzorjev kamer uporablja slikovne senzorje, kjer je vsak piksel fotodioda. Leča osredotoči sliko na slikovni senzor, tisoče ali milijone fotodiod pa zazna svetlobo, ki pada nanje, in jo zabeleži kot podatke o pikslih.
+Večina senzorjev kamer uporablja slikovna tipala, pri katerih je vsaka slikovna pika fotodioda. Objektiv usmeri sliko na slikovno tipalo, tisoči ali milijoni fotodiod pa zaznajo svetlobo, ki pade nanje, in jo zabeležijo kot podatke slikovnih pik.
 
-> 💁 Leče obrnejo slike, senzor kamere pa nato sliko obrne nazaj v pravilno smer. Enako se dogaja v vaših očeh – kar vidite, je zaznano obrnjeno na zadnji strani očesa, vaš možgani pa to popravijo.
+> 💁 Objektivi obrnejo sliko, nato pa senzor kamere sliko obrne nazaj v pravilno smer. Enako je pri vaših očeh – to, kar vidite, se zazna obrnjeno na zadnji strani očesa, možgani pa to popravijo.
 
-> 🎓 Slikovni senzor je znan kot senzor z aktivnimi piksli (APS), najbolj priljubljena vrsta APS pa je senzor iz komplementarnega kovinsko-oksidnega polprevodnika ali CMOS. Morda ste že slišali izraz CMOS senzor za slikovne senzorje.
+> 🎓 Slikovno tipalo je znano kot aktivno slikovno tipalo (APS), najbolj priljubljena vrsta APS pa je senzor CMOS oziroma senzor na osnovi komplementarnega kovinsko-oksidnega polprevodnika. Morda ste že slišali izraz senzor CMOS za senzorje kamer.
 
-Senzorji kamer so digitalni senzorji, ki pošiljajo slikovne podatke kot digitalne podatke, običajno s pomočjo knjižnice, ki omogoča komunikacijo. Kamere se povezujejo z uporabo protokolov, kot je SPI, da omogočijo pošiljanje velikih količin podatkov – slike so bistveno večje od posameznih številk iz senzorjev, kot je temperaturni senzor.
+Senzorji kamer so digitalni senzorji, ki pošiljajo slikovne podatke v digitalni obliki, običajno s pomočjo knjižnice za komunikacijo. Kamere se povezujejo s protokoli, kot je SPI, ki jim omogočajo pošiljanje velikih količin podatkov – slike so bistveno večje od posameznih vrednosti s senzorja, kot je temperaturni senzor.
 
-✅ Kakšne so omejitve glede velikosti slik pri IoT napravah? Razmislite o omejitvah, zlasti pri strojni opremi mikrokrmilnikov.
+✅ Katere omejitve glede velikosti slik veljajo pri napravah IoT? Razmislite zlasti o omejitvah strojne opreme mikrokrmilnikov.
 
-## Zajem slike z IoT napravo
+## Zajem slike z napravo IoT
 
-Svojo IoT napravo lahko uporabite za zajem slike, ki jo želite klasificirati.
+Napravo IoT lahko uporabite za zajem slike, ki jo boste klasificirali.
 
-### Naloga – zajem slike z IoT napravo
+### Naloga – zajem slike z napravo IoT
 
-Sledite ustreznemu vodniku za zajem slike z vašo IoT napravo:
+Sledite ustreznim navodilom za zajem slike z napravo IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-camera.md)
-* [Enokartični računalnik - Raspberry Pi](pi-camera.md)
-* [Enokartični računalnik - Virtualna naprava](virtual-device-camera.md)
+* [Arduino – Wio Terminal](wio-terminal-camera.md)
+* [Enoploščni računalnik – Raspberry Pi](pi-camera.md)
+* [Enoploščni računalnik – navidezna naprava](virtual-device-camera.md)
 
-## Objava vašega klasifikatorja slik
+## Objava klasifikatorja slik
 
-V prejšnji lekciji ste naučili svoj klasifikator slik. Preden ga lahko uporabite z vašo IoT napravo, morate model objaviti.
+V prejšnji lekciji ste naučili klasifikator slik. Preden ga lahko uporabite iz naprave IoT, morate objaviti model.
 
-### Iteracije modela
+### Različice modela
 
-Ko ste v prejšnji lekciji trenirali model, ste morda opazili, da zavihek **Performance** prikazuje iteracije na strani. Ko ste prvič trenirali model, ste videli *Iteration 1*. Ko ste izboljšali model z napovednimi slikami, ste videli *Iteration 2*.
+Ko ste v prejšnji lekciji učili model, ste morda opazili, da so na zavihku **Performance** ob strani prikazane različice. Ko ste model prvič naučili, ste videli *Iteration 1* med učenjem. Ko ste model izboljšali s slikami za napovedovanje, ste videli *Iteration 2* med učenjem.
 
-Vsakič, ko trenirate model, dobite novo iteracijo. To je način za sledenje različnim različicam vašega modela, treniranega na različnih podatkovnih nizih. Ko izvedete **Quick Test**, lahko uporabite spustni meni za izbiro iteracije in primerjate rezultate med več iteracijami.
+Vsakič, ko učite model, ustvarite novo različico. Tako lahko spremljate različne različice modela, naučene z različnimi nabori podatkov. Ko uporabite možnost **Quick Test**, , lahko na spustnem seznamu izberete različico in primerjate rezultate več različic.
 
-Ko ste zadovoljni z iteracijo, jo lahko objavite, da bo na voljo za uporabo zunanjim aplikacijam. Tako lahko imate objavljeno različico, ki jo uporabljajo vaše naprave, nato pa delate na novi različici skozi več iteracij in jo objavite, ko ste z njo zadovoljni.
+Ko ste z različico zadovoljni, jo lahko objavite, da jo bodo lahko uporabljale zunanje aplikacije. Tako lahko objavite različico, ki jo uporabljajo vaše naprave, nato pa delate na novi različici skozi več iteracij in jo objavite, ko ste z njo zadovoljni.
 
-### Naloga – objava iteracije
+### Naloga – objava različice
 
-Iteracije se objavljajo iz portala Custom Vision.
+Različice objavite na portalu Custom Vision.
 
-1. Odprite portal Custom Vision na [CustomVision.ai](https://customvision.ai) in se prijavite, če še niste. Nato odprite svoj projekt `fruit-quality-detector`.
+1. Odprite portal Custom Vision na spletnem mestu [CustomVision.ai](https://customvision.ai) in se prijavite, če še niste prijavljeni. Nato odprite svoj `fruit-quality-detector` projekt.
 
-1. Izberite zavihek **Performance** iz možnosti na vrhu.
+1. Med možnostmi na vrhu izberite zavihek **Performance** na vrhu
 
-1. Izberite najnovejšo iteracijo s seznama *Iterations* na strani.
+1. Na seznamu *Iterations* ob strani izberite najnovejšo različico
 
-1. Kliknite gumb **Publish** za iteracijo.
+1. Za to različico izberite gumb **Publish** za različico
 
-    ![Gumb za objavo](../../../../../translated_images/sl/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![Gumb Publish](../../../../../translated_images/sl/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. V pogovornem oknu *Publish Model* nastavite *Prediction resource* na vir `fruit-quality-detector-prediction`, ki ste ga ustvarili v prejšnji lekciji. Pustite ime kot `Iteration2` in kliknite gumb **Publish**.
+1. V pogovornem oknu *Publish Model* nastavite možnost *Prediction resource* na `fruit-quality-detector-prediction` vir, ki ste ga ustvarili v prejšnji lekciji. Ime pustite nespremenjeno `Iteration2`in izberite gumb **Publish** .
 
-1. Ko je objavljeno, kliknite gumb **Prediction URL**. To bo prikazalo podrobnosti o napovednem API-ju, ki jih boste potrebovali za klic modela iz vaše IoT naprave. Spodnji del je označen kot *If you have an image file*, in to so podrobnosti, ki jih potrebujete. Kopirajte prikazani URL, ki bo nekaj takega:
+1. Po objavi izberite gumb **Prediction URL** . Prikazale se bodo podrobnosti API-ja za napovedovanje, ki jih boste potrebovali za klic modela iz naprave IoT. Spodnji razdelek je označen z *If you have an image file*, , to pa so podrobnosti, ki jih potrebujete. Kopirajte prikazani URL, ki bo podoben temu:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Kjer bo `<location>` lokacija, ki ste jo uporabili pri ustvarjanju vira Custom Vision, in `<id>` bo dolg ID, sestavljen iz črk in številk.
+    Kjer `<location>` je lokacija, ki ste jo uporabili pri ustvarjanju vira Custom Vision, in `<id>` je dolg ID iz črk in številk.
 
-    Prav tako kopirajte vrednost *Prediction-Key*. To je varnostni ključ, ki ga morate posredovati, ko kličete model. Samo aplikacije, ki posredujejo ta ključ, lahko uporabljajo model, vse druge aplikacije so zavrnjene.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Pogovorno okno napovednega API-ja, ki prikazuje URL in ključ](../../../../../translated_images/sl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/sl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Ko je nova iteracija objavljena, bo imela drugačno ime. Kako mislite, da bi spremenili iteracijo, ki jo uporablja IoT naprava?
+✅ Ko objavite novo različico, bo imela drugo ime. Kako bi po vašem mnenju spremenili različico, ki jo uporablja naprava IoT?
 
-## Klasifikacija slik z vaše IoT naprave
+## Klasifikacija slik iz naprave IoT
 
-Zdaj lahko uporabite te podatke za povezavo, da pokličete klasifikator slik iz vaše IoT naprave.
+Zdaj lahko s temi podatki za povezavo iz naprave IoT pokličete klasifikator slik.
 
-### Naloga – klasifikacija slik z vaše IoT naprave
+### Naloga – klasifikacija slik iz naprave IoT
 
-Sledite ustreznemu vodniku za klasifikacijo slik z vašo IoT napravo:
+Sledite ustreznim navodilom za klasifikacijo slik z napravo IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [Enokartični računalnik - Raspberry Pi/Virtualna IoT naprava](single-board-computer-classify-image.md)
+* [Arduino – Wio Terminal](wio-terminal-classify-image.md)
+* [Enoploščni računalnik – Raspberry Pi/Navidezna naprava IoT](single-board-computer-classify-image.md)
 
 ## Izboljšanje modela
 
-Morda boste ugotovili, da rezultati, ki jih dobite pri uporabi kamere, povezane z vašo IoT napravo, ne ustrezajo vašim pričakovanjem. Napovedi niso vedno tako natančne kot pri slikah, naloženih z vašega računalnika. To je zato, ker je bil model treniran na drugačnih podatkih, kot se uporabljajo za napovedi.
+Morda boste ugotovili, da se rezultati pri uporabi kamere, povezane z napravo IoT, ne ujemajo s pričakovanji. Napovedi niso vedno tako natančne kot pri slikah, naloženih iz računalnika. Razlog je v tem, da je bil model naučen na drugačnih podatkih, kot se uporabljajo za napovedovanje.
 
-Za najboljše rezultate klasifikatorja slik želite model trenirati s slikami, ki so čim bolj podobne slikam, uporabljenim za napovedi. Če ste na primer za treniranje uporabili kamero telefona, se kakovost slike, ostrina in barve razlikujejo od kamere, povezane z IoT napravo.
+Za najboljše rezultate klasifikatorja slik morate model naučiti s slikami, ki so čim bolj podobne slikam, uporabljenim za napovedovanje. Če ste na primer za učenje zajeli slike s kamero telefona, se bodo kakovost slike, ostrina in barve razlikovale od tistih pri kameri, povezani z napravo IoT.
 
-![2 slike banan, ena z nizko ločljivostjo in slabšo osvetlitvijo z IoT naprave, druga z visoko ločljivostjo in dobro osvetlitvijo s telefonom](../../../../../translated_images/sl/banana-picture-compare.174df164dc326a42.webp)
+![Dve sliki banane: slika nizke ločljivosti in slabe osvetlitve iz naprave IoT ter slika visoke ločljivosti in dobre osvetlitve s telefona](../../../../../translated_images/sl/banana-picture-compare.174df164dc326a42.webp)
 
-Na zgornji sliki je slika banane na levi posneta z Raspberry Pi kamero, slika na desni pa z iPhone-om. Opazna je razlika v kakovosti – slika z iPhone-a je ostrejša, z živahnejšimi barvami in večjim kontrastom.
+Na zgornji sliki je bila banana na levi posneta s kamero Raspberry Pi, banana na desni pa je bila posneta z napravo iPhone na isti lokaciji. Razlika v kakovosti je opazna – slika z naprave iPhone je ostrejša, barve so svetlejše, kontrast pa večji.
 
-✅ Kaj bi še lahko povzročilo, da slike, zajete z vašo IoT napravo, dajejo napačne napovedi? Razmislite o okolju, v katerem se uporablja IoT naprava, in o dejavnikih, ki lahko vplivajo na zajeto sliko.
+✅ Kaj bi še lahko povzročilo napačne napovedi pri slikah, ki jih zajame vaša naprava IoT? Razmislite o okolju, v katerem bi se naprava IoT lahko uporabljala, in dejavnikih, ki lahko vplivajo na zajeto sliko.
 
-Za izboljšanje modela ga lahko ponovno trenirate z uporabo slik, zajetih z IoT naprave.
+Model lahko izboljšate tako, da ga znova naučite s slikami, zajetimi z napravo IoT.
 
 ### Naloga – izboljšanje modela
 
-1. Klasificirajte več slik zrelega in nezrelega sadja z vašo IoT napravo.
+1. Z napravo IoT klasificirajte več slik zrelega in nezrelega sadja.
 
-1. Na portalu Custom Vision ponovno trenirajte model z uporabo slik na zavihku *Predictions*.
+1. Na portalu Custom Vision znova naučite model s slikami na zavihku *Predictions* .
 
-    > ⚠️ Če potrebujete, si oglejte [navodila za ponovno treniranje klasifikatorja v lekciji 1](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ Po potrebi si oglejte [navodila za ponovno učenje klasifikatorja v 1. lekciji](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Če so vaše slike zelo drugačne od prvotnih, uporabljenih za treniranje, lahko izbrišete vse prvotne slike tako, da jih izberete na zavihku *Training Images* in kliknete gumb **Delete**. Za izbiro slike premaknite kazalec nad njo, da se prikaže kljukica, nato kliknite kljukico za izbiro ali preklic izbire slike.
+1. Če se vaše slike zelo razlikujejo od izvirnih slik, uporabljenih za učenje, lahko vse izvirne slike izbrišete tako, da jih izberete na zavihku *Training Images* in nato izberete gumb **Delete** . Če želite izbrati sliko, premaknite kazalec nanjo, da se prikaže kljukica, nato pa kliknite kljukico, da sliko izberete ali prekličete njen izbor.
 
-1. Trenutno novo iteracijo modela in jo objavite z zgornjimi koraki.
+1. Naučite novo različico modela in jo objavite po zgornjih korakih.
 
-1. Posodobite URL končne točke v svoji kodi in ponovno zaženite aplikacijo.
+1. Posodobite URL končne točke v kodi in znova zaženite aplikacijo.
 
-1. Ponavljajte te korake, dokler ne boste zadovoljni z rezultati napovedi.
+1. Te korake ponavljajte, dokler ne boste zadovoljni z rezultati napovedovanja.
 
 ---
 
 ## 🚀 Izziv
 
-Koliko vplivata ločljivost slike ali osvetlitev na napoved?
+Kako ločljivost slike ali osvetlitev vplivata na napovedovanje?
 
-Poskusite spremeniti ločljivost slik v kodi vaše naprave in preverite, ali to vpliva na kakovost slik. Prav tako poskusite spremeniti osvetlitev.
+Poskusite spremeniti ločljivost slik v kodi naprave in preverite, ali to vpliva na kakovost slik. Poskusite spremeniti tudi osvetlitev.
 
-Če bi ustvarili napravo za prodajo kmetijam ali tovarnam, kako bi zagotovili, da vedno daje dosledne rezultate?
+Če bi izdelali napravo za prodajo kmetijam ali tovarnam, kako bi zagotovili, da bi vedno dajala dosledne rezultate?
 
-## Kviz po predavanju
+## Kv po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Kv po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-Svoj model Custom Vision ste trenirali z uporabo portala. To temelji na razpoložljivosti slik – v resničnem svetu morda ne boste mogli pridobiti podatkov za treniranje, ki ustrezajo slikam, ki jih zajame kamera na vaši napravi. To lahko rešite tako, da trenirate neposredno iz vaše naprave z uporabo API-ja za treniranje, da trenirate model z uporabo slik, zajetih z vaše IoT naprave.
+Model Custom Vision ste naučili prek portala. To zahteva, da imate na voljo slike – v resničnem svetu pa morda ne boste mogli dobiti učnih podatkov, ki bi ustrezali slikam, ki jih zajema kamera vaše naprave. Tej težavi se lahko izognete tako, da model učite neposredno iz naprave z API-jem za učenje in uporabite slike, zajete z napravo IoT.
 
-* Preberite več o API-ju za treniranje v [hitrem začetku uporabe Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+* Preberite več o API-ju za učenje v [hitrem začetku uporabe SDK-ja Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
 ## Naloga
 
-[Odgovorite na rezultate klasifikacije](assignment.md)
+[Odzivanje na rezultate klasifikacije](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

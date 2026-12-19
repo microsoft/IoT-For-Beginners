@@ -1,14 +1,14 @@
-# Направите ноћно светло - Wio Terminal
+# Napravite noćno svetlo — Wio Terminal
 
-У овом делу лекције додаћете ЛЕД на ваш Wio Terminal и користити га за креирање ноћног светла.
+U ovom delu lekcije dodaćete LED diodu na svoj Wio Terminal i upotrebiti je za pravljenje noćnog svetla.
 
-## Хардвер
+## Hardver
 
-Ноћном светлу је сада потребан актуатор.
+Noćnom svetlu je sada potreban aktuator.
 
-Актуатор је **ЛЕД**, [диода која емитује светлост](https://wikipedia.org/wiki/Light-emitting_diode) када кроз њу пролази струја. Ово је дигитални актуатор који има два стања: укључено и искључено. Слањем вредности 1 укључује се ЛЕД, а вредност 0 га искључује. Ово је спољашњи Grove актуатор и потребно га је повезати са Wio Terminal-ом.
+Aktuator je **LED dioda**, — [svetleća dioda](https://wikipedia.org/wiki/Light-emitting_diode) koja emituje svetlost kada kroz nju protiče struja. Ovo je digitalni aktuator sa 2 stanja: uključenim i isključenim. Slanjem vrednosti 1 LED dioda se uključuje, a slanjem vrednosti 0 se isključuje. Ovo je spoljašnji Grove aktuator koji treba povezati sa Wio Terminal uređajem.
 
-Логика ноћног светла у псеудо-коду је:
+Logika noćnog svetla zapisana u pseudokodu glasi:
 
 ```output
 Check the light level.
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### Повежите ЛЕД
+### Povežite LED diodu
 
-Grove ЛЕД долази као модул са избором ЛЕД-ова, што вам омогућава да изаберете боју.
+Grove LED dioda dolazi kao modul sa izborom LED dioda, pa možete da odaberete boju.
 
-#### Задатак - повежите ЛЕД
+#### Zadatak — povezivanje LED diode
 
-Повежите ЛЕД.
+Povežite LED diodu.
 
-![Grove ЛЕД](../../../../../translated_images/sr/grove-led.6c853be93f473cf2.webp)
+![Grove LED dioda](../../../../../translated_images/sr/grove-led.6c853be93f473cf2.webp)
 
-1. Изаберите свој омиљени ЛЕД и уметните ножице у две рупе на ЛЕД модулу.
+1. Izaberite omiljenu LED diodu i umetnite njene nožice u dve rupice na modulu LED diode.
 
-    ЛЕД-ови су диоде које емитују светлост, а диоде су електронски уређаји који могу преносити струју само у једном смеру. То значи да ЛЕД мора бити правилно повезан, иначе неће радити.
+    LED diode su svetleće diode, a diode su elektronski uređaji kroz koje struja može da protiče samo u jednom smeru. To znači da LED dioda mora da se poveže pravilno okrenuta, u suprotnom neće raditi.
 
-    Једна од ножица ЛЕД-а је позитивни пин, а друга је негативни пин. ЛЕД није савршено округао и благо је равнији са једне стране. Та равнија страна је негативни пин. Када повезујете ЛЕД са модулом, уверите се да је пин са заобљене стране повезан са утичницом означеном **+** на спољашњој страни модула, а равнија страна са утичницом ближом средини модула.
+    Jedna nožica LED diode je pozitivni pin, a druga je negativni pin. LED dioda nije savršeno okrugla i malo je ravnija s jedne strane. Ta malo ravnija strana je negativni pin. Kada povezujete LED diodu sa modulom, vodite računa da nožica sa zaobljene strane bude povezana sa priključkom označenim **+** na spoljašnjoj strani modula, a ravnija strana sa priključkom bližim sredini modula.
 
-1. ЛЕД модул има дугме за подешавање које вам омогућава да контролишете осветљеност. На почетку га окрените до краја у смеру супротном од казаљке на сату помоћу малог шрафцигера са крстастим врхом.
+1. Modul LED diode ima dugme za podešavanje osvetljenosti. Za početak ga podesite na maksimum tako što ćete ga malim krstastim odvijačem okretati suprotno od smera kazaljke na satu dokle god može.
 
-1. Уметните један крај Grove кабла у утичницу на ЛЕД модулу. Кабл ће ући само у једном смеру.
+1. Umetnite jedan kraj Grove kabla u priključak na modulu LED diode. Može da se umetne samo u jednom smeru.
 
-1. Са Wio Terminal-ом искљученим из рачунара или другог извора напајања, повежите други крај Grove кабла са десном Grove утичницом на Wio Terminal-у када гледате у екран. Ово је утичница најудаљенија од дугмета за напајање.
+1. Dok Wio Terminal nije povezan sa računarom ili drugim izvorom napajanja, povežite drugi kraj Grove kabla sa Grove priključkom na desnoj strani Wio Terminal uređaja, gledano prema ekranu. To je priključak koji je najudaljeniji od dugmeta za napajanje.
 
-    > 💁 Десна Grove утичница може се користити са аналогним или дигиталним сензорима и актуаторима. Лева утичница је само за I2C и дигиталне сензоре и актуаторе.
+    > 💁 Desni Grove priključak može da se koristi sa analognim ili digitalnim senzorima i aktuаторима. Levi priključak namenjen je samo za I<sup>2</sup>C i digitalne senzore i aktuatore. I<sup>2</sup>C će biti obrađen u nekoj od narednih lekcija.
 
-![Grove ЛЕД повезан са десном утичницом](../../../../../translated_images/sr/wio-led.265a1897e72d7f21.webp)
+![Grove LED dioda povezana sa desnim priključkom](../../../../../translated_images/sr/wio-led.265a1897e72d7f21.webp)
 
 ## Програмирајте ноћно светло
 
-Сада можете програмирати ноћно светло користећи уграђени сензор светлости и Grove ЛЕД.
+Сада можете да програмирате ноћно светло помоћу уграђеног светлосног сензора и Grove LED диоде.
 
-### Задатак - програмирајте ноћно светло
+### Задатак — програмирање ноћног светла
 
 Програмирајте ноћно светло.
 
-1. Отворите пројекат ноћног светла у VS Code-у који сте креирали у претходном делу овог задатка.
+1. Отворите у VS Code пројекат ноћног светла који сте направили у претходном делу овог задатка
 
-1. Додајте следећу линију на крај `setup` функције:
+1. Додајте следећи ред на крај `setup` функције:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Ова линија конфигурише пин који се користи за комуникацију са ЛЕД-ом преко Grove порта.
+    Овај ред подешава пин који се користи за комуникацију са LED диодом преко Grove порта.
 
-    `D0` пин је дигитални пин за десну Grove утичницу. Овај пин је подешен на `OUTPUT`, што значи да је повезан са актуатором и подаци ће бити уписани на пин.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Додајте следећи код одмах пре `delay` у `loop` функцији:
+1. Додајте следећи код непосредно испред `delay` у функцији loop:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Grove ЛЕД долази као модул са избором ЛЕД-ова, �
     }
     ```
 
-    Овај код проверава вредност `light`. Ако је мања од 300, шаље вредност `HIGH` на `D0` дигитални пин. Ова вредност `HIGH` је 1, што укључује ЛЕД. Ако је светлост већа или једнака 300, шаље се вредност `LOW` од 0, што искључује ЛЕД.
+    Овај код проверава вредност `light` вредност. Ако је мања од 300, шаље `HIGH` вредност на `D0` дигитални пин. Та `HIGH` је вредност 1, којом се укључује LED диода. Ако је ниво светлости већи или једнак 300, на пин се шаље `LOW` вредност 0 и LED диода се искључује.
 
-    > 💁 Када шаљете дигиталне вредности актуаторима, вредност LOW је 0v, а HIGH је максимални напон за уређај. За Wio Terminal, HIGH напон је 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Поново повежите Wio Terminal са рачунаром и отпремите нови код као што сте то урадили раније.
+1. Поново повежите Wio Terminal са рачунаром и отпремите нови код као што сте то већ урадили.
 
-1. Повежите Serial Monitor. Вредности светлости ће бити приказане у терминалу.
+1. Повежите серијски монитор. Вредности светлости ће се исписивати у терминалу.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,15 +101,17 @@ Grove ЛЕД долази као модул са избором ЛЕД-ова, �
     Light value: 344
     ```
 
-1. Покријте и откријте сензор светлости. Приметићете како се ЛЕД укључује ако је ниво светлости 300 или мањи, а искључује када је ниво светлости већи од 300.
+1. Заклоните и отклоните светлосни сензор. Приметите како ће се LED диода упалити ако је ниво светлости 300 или мањи, а угасити када је ниво светлости већи од 300.
 
-![ЛЕД повезан са Wio Terminal-ом који се укључује и искључује у зависности од нивоа светлости](../../../../../images/wio-running-assignment-1-1.gif)
+![LED диода повезана са WIO уређајем укључује се и искључује у зависности од промене нивоа светлости](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Овај код можете пронаћи у фасцикли [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal).
+> 💁 Овај код можете пронаћи у фасцикли [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) .
 
-😀 Ваш програм за ноћно светло је успешно завршен!
+😀 Успешно сте направили програм за ноћно светло!
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

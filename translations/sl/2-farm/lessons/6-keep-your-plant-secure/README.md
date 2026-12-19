@@ -1,186 +1,188 @@
-# Ohranite svojo rastlino varno
+# Zavarujte svojo rastlino
 
-![Sketchnote pregled te lekcije](../../../../../translated_images/sl/lesson-10.829c86b80b9403bb.webp)
+![Pregled lekcije v obliki sketchnota](../../../../../translated_images/sl/lesson-10.829c86b80b9403bb.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
+> Sketchnote je ustvarila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-## Kviz pred predavanjem
+## Kviz pred lekcijo
 
-[Kviz pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Kviz pred lekcijo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Uvod
 
-V zadnjih nekaj lekcijah ste ustvarili IoT napravo za spremljanje vlage v tleh in jo povezali z oblakom. Kaj pa, če bi hekerji, ki delajo za konkurenčnega kmeta, prevzeli nadzor nad vašimi IoT napravami? Kaj, če bi pošiljali visoke odčitke vlage v tleh, da vaše rastline nikoli ne bi bile zalite, ali pa bi zalivalni sistem pustili prižgan ves čas, kar bi povzročilo prekomerno zalivanje in uničenje rastlin ter visoke stroške za vodo?
+V zadnjih nekaj lekcijah ste ustvarili napravo IoT za spremljanje tal in jo povezali z oblakom. Toda kaj, če bi hekerji, ki delajo za konkurenčnega kmeta, prevzeli nadzor nad vašimi napravami IoT? Kaj, če bi pošiljali visoke odčitke vlažnosti tal, zaradi česar vaše rastline ne bi bile nikoli zalite, ali pa bi vklopili namakalni sistem, da bi deloval ves čas, ubil vaše rastline zaradi prekomernega zalivanja in vas stal celo premoženje za vodo?
 
-V tej lekciji se boste naučili, kako zaščititi IoT naprave. Ker je to zadnja lekcija tega projekta, se boste naučili tudi, kako očistiti svoje oblačne vire in tako zmanjšati morebitne stroške.
+V tej lekciji boste izvedeli, kako zavarovati naprave IoT. Ker je to zadnja lekcija v tem projektu, boste izvedeli tudi, kako počistiti vire v oblaku in tako zmanjšati morebitne stroške.
 
 V tej lekciji bomo obravnavali:
 
-* [Zakaj je treba zaščititi IoT naprave?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Kriptografija](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Zaščitite svoje IoT naprave](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Ustvarjanje in uporaba X.509 certifikata](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Zakaj morate zavarovati naprave IoT?](#why-do-you-need-to-secure-iot-devices)
+* [Kriptografija](#cryptography)
+* [Zavarujte svoje naprave IoT](#secure-your-iot-devices)
+* [Ustvarite in uporabite potrdilo X.509](#generate-and-use-an-x.509-certificates)
 
-> 🗑 To je zadnja lekcija v tem projektu, zato po zaključku te lekcije in naloge ne pozabite očistiti svojih oblačnih storitev. Storitve boste potrebovali za dokončanje naloge, zato najprej dokončajte nalogo.
+> 🗑 To je zadnja lekcija v tem projektu, zato po končani lekciji in nalogi ne pozabite počistiti svojih storitev v oblaku. Storitve boste potrebovali za dokončanje naloge, zato jo najprej dokončajte.
 >
-> Če potrebujete navodila, si oglejte [vodnik za čiščenje projekta](../../../clean-up.md).
+> Po potrebi si oglejte [navodila za čiščenje projekta](../../../clean-up.md) z navodili, kako to storiti.
 
-## Zakaj je treba zaščititi IoT naprave?
+## Zakaj morate zavarovati naprave IoT?
 
-Varnost IoT vključuje zagotavljanje, da se lahko na vašo oblačno IoT storitev povežejo le pričakovane naprave in ji pošiljajo telemetrijo, ter da lahko le vaša oblačna storitev pošilja ukaze vašim napravam. IoT podatki so lahko tudi osebni, vključno z medicinskimi ali intimnimi podatki, zato mora celotna aplikacija upoštevati varnost, da prepreči uhajanje teh podatkov.
+Varnost IoT zagotavlja, da se lahko z vašo storitvijo IoT v oblaku povežejo in ji pošiljajo telemetrijo samo pričakovane naprave, ukaze vašim napravam pa lahko pošilja samo vaša storitev v oblaku. Podatki IoT so lahko tudi osebni, vključno z zdravstvenimi ali intimnimi podatki, zato je treba v celotni aplikaciji poskrbeti za varnost, da preprečite uhajanje teh podatkov.
 
-Če vaša IoT aplikacija ni varna, obstaja več tveganj:
+Če vaša aplikacija IoT ni varna, obstaja več tveganj:
 
-* Lažna naprava bi lahko pošiljala napačne podatke, kar bi povzročilo napačne odzive aplikacije. Na primer, lahko bi pošiljala stalno visoke odčitke vlage v tleh, zaradi česar se vaš namakalni sistem nikoli ne bi vklopil in bi vaše rastline umrle zaradi pomanjkanja vode.
-* Neavtorizirani uporabniki bi lahko brali podatke iz IoT naprav, vključno z osebnimi ali poslovno kritičnimi podatki.
-* Hekerji bi lahko pošiljali ukaze za nadzor naprave na način, ki bi lahko povzročil škodo napravi ali povezani strojni opremi.
-* S povezovanjem na IoT napravo bi hekerji lahko dostopali do dodatnih omrežij in pridobili dostop do zasebnih sistemov.
-* Zlonamerni uporabniki bi lahko dostopali do osebnih podatkov in jih uporabili za izsiljevanje.
+* Lažna naprava bi lahko pošiljala napačne podatke, zaradi česar bi se vaša aplikacija odzvala nepravilno. Lahko bi na primer pošiljala stalne visoke odčitke vlažnosti tal, zato se namakalni sistem ne bi nikoli vklopil in bi vaše rastline odmrle zaradi pomanjkanja vode
+* Nepooblaščeni uporabniki bi lahko brali podatke iz naprav IoT, vključno z osebnimi ali poslovno kritičnimi podatki
+* Hekerji bi lahko pošiljali ukaze za upravljanje naprave na način, ki bi lahko poškodoval napravo ali povezano strojno opremo
+* Hekerji lahko povezavo z napravo IoT izkoristijo za dostop do dodatnih omrežij in zasebnih sistemov
+* Zlonamerni uporabniki bi lahko dostopali do osebnih podatkov in jih uporabili za izsiljevanje
 
-To so resnični scenariji, ki se dogajajo ves čas. Nekaj primerov je bilo predstavljenih v prejšnjih lekcijah, tukaj pa so še nekateri:
+To so resnični primeri, ki se dogajajo ves čas. Nekaj primerov smo navedli v prejšnjih lekcijah, tukaj pa je še nekaj drugih:
 
-* Leta 2018 so hekerji uporabili odprto WiFi dostopno točko na termostatu za ribji akvarij, da so pridobili dostop do omrežja igralnice in ukradli podatke. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* Leta 2016 je Mirai Botnet izvedel napad zavrnitve storitve (DDoS) na Dyn, ponudnika internetnih storitev, kar je povzročilo izpad velikih delov interneta. Ta botnet je uporabljal zlonamerno programsko opremo za povezovanje z IoT napravami, kot so DVR-ji in kamere, ki so uporabljale privzeta uporabniška imena in gesla, ter od tam izvedel napad. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys je imel bazo podatkov uporabnikov svojih povezanih igrač CloudPets javno dostopno prek interneta. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava je označevala tekače, ki ste jih pretekli, in prikazovala njihove poti, kar je tujcem omogočilo, da so dejansko videli, kje živite. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* Leta 2018 so hekerji prek odprte dostopne točke WiFi na termostatu akvarija pridobili dostop do omrežja igralnice in ukradli podatke. [The Hacker News – Igralnico vdreli prek termometra za akvarij, povezanega z internetom](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* Leta 2016 je botnet Mirai izvedel napad z onemogočanjem storitve na ponudnika internetnih storitev Dyn in tako izklopil velik del interneta. Ta botnet je z zlonamerno programsko opremo vzpostavljal povezave z napravami IoT, kot so DVR-ji in kamere, ki so uporabljale privzeta uporabniška imena in gesla, nato pa prek njih izvedel napad. [The Guardian – Strokovnjaki pravijo, da je bil napad DDoS, ki je motil internet, največji tovrstni napad v zgodovini](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Podjetje Spiral Toys je imelo bazo podatkov o uporabnikih svojih povezanih igrač CloudPets, ki je bila javno dostopna prek interneta. [Troy Hunt – Podatki iz povezanih plišastih medvedkov CloudPets so ušli v javnost in bili predmet izsiljevanja, razkrita pa so bila tudi glasovna sporočila otrok](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava je označila tekače, mimo katerih ste tekli, in prikazala njihove poti, tako da so neznanci lahko učinkovito ugotovili, kje živite. [Kim Komndo – Aplikacija za fitnes lahko neznanca pripelje naravnost do vašega doma — spremenite to nastavitev](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Raziskujte: Poiščite več primerov vdorov v IoT in kršitev podatkov IoT, še posebej pri osebnih predmetih, kot so internetno povezane zobne ščetke ali tehtnice. Razmislite o vplivu teh vdorov na žrtve ali stranke.
+✅ Malo raziščite: poiščite več primerov vdorov v naprave IoT in kršitev varnosti podatkov IoT, zlasti pri osebnih predmetih, kot so internetno povezane zobne ščetke ali tehtnice. Razmislite, kako bi ti vdori lahko vplivali na žrtve oziroma stranke.
 
-> 💁 Varnost je obsežna tema, in ta lekcija bo obravnavala le nekaj osnovnih vidikov povezovanja vaše naprave z oblakom. Druge teme, ki jih ne bomo obravnavali, vključujejo spremljanje sprememb podatkov med prenosom, neposredno vdiranje v naprave ali spreminjanje konfiguracij naprav. Zaradi grožnje vdorov v IoT so bila razvita orodja, kot je [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn). Ta orodja so podobna protivirusnim in varnostnim orodjem, ki jih imate na svojem računalniku, le da so zasnovana za majhne, nizko zmogljive IoT naprave.
+> 💁 Varnost je obsežna tema, zato se bo ta lekcija dotaknila le nekaterih osnov povezovanja naprave z oblakom. Druge teme, ki jih ne bomo obravnavali, so spremljanje sprememb podatkov med prenosom, neposredno vdiranje v naprave in spreminjanje konfiguracij naprav. Vdiranje v naprave IoT je tako velika grožnja, da so bila razvita orodja, kot je [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) . Ta orodja so podobna protivirusnim in varnostnim orodjem, ki jih morda imate v računalniku, le da so zasnovana za majhne naprave IoT z nizko porabo energije.
 
 ## Kriptografija
 
-Ko se naprava poveže z IoT storitvijo, uporablja ID za identifikacijo. Težava je v tem, da je ta ID mogoče klonirati - heker bi lahko nastavil zlonamerno napravo, ki uporablja isti ID kot prava naprava, vendar pošilja lažne podatke.
+Ko se naprava poveže s storitvijo IoT, se za identifikacijo uporabi ID. Težava je v tem, da je ta ID mogoče klonirati – heker lahko nastavi zlonamerno napravo, ki uporablja isti ID kot prava naprava, vendar pošilja lažne podatke.
 
-![Tako veljavne kot zlonamerne naprave lahko uporabljajo isti ID za pošiljanje telemetrije](../../../../../translated_images/sl/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Tako veljavne kot zlonamerne naprave bi lahko za pošiljanje telemetrije uporabljale isti ID](../../../../../translated_images/sl/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Rešitev tega problema je pretvorba podatkov, ki se pošiljajo, v zakodirano obliko, pri čemer se uporabi vrednost, ki jo poznata le naprava in oblak. Ta postopek se imenuje *šifriranje*, vrednost, uporabljena za šifriranje podatkov, pa se imenuje *ključ za šifriranje*.
+Rešitev je, da se poslani podatki pretvorijo v šifrirano obliko, pri čemer se za šifriranje uporabi neka vrednost, ki jo poznata samo naprava in oblak. Ta postopek se imenuje *šifriranje*, vrednost, uporabljena za šifriranje podatkov, pa se imenuje *šifrirni ključ*.
 
-![Če se uporablja šifriranje, bodo sprejeta le šifrirana sporočila, druga bodo zavrnjena](../../../../../translated_images/sl/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Če se uporablja šifriranje, bodo sprejeta samo šifrirana sporočila, druga pa bodo zavrnjena](../../../../../translated_images/sl/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Oblačna storitev lahko nato podatke pretvori nazaj v berljivo obliko s postopkom, imenovanim *dešifriranje*, pri čemer uporabi isti ključ za šifriranje ali *ključ za dešifriranje*. Če šifriranega sporočila ni mogoče dešifrirati s ključem, je bila naprava vdrta in sporočilo zavrnjeno.
+Storitev v oblaku lahko nato podatke pretvori nazaj v berljivo obliko s postopkom, imenovanim *dešifriranje*, pri katerem se uporabi isti šifrirni ključ ali *ključ za dešifriranje*. Če sporočila s ključem ni mogoče dešifrirati, je bila naprava vdrta in sporočilo je zavrnjeno.
 
-Tehnika za izvajanje šifriranja in dešifriranja se imenuje *kriptografija*.
+Tehnika šifriranja in dešifriranja se imenuje *kriptografija*.
 
 ### Zgodnja kriptografija
 
-Najzgodnejše vrste kriptografije so bile šifre z zamenjavo, ki segajo 3.500 let nazaj. Šifre z zamenjavo vključujejo zamenjavo ene črke z drugo. Na primer, [Cezarjeva šifra](https://wikipedia.org/wiki/Caesar_cipher) vključuje premik abecede za določeno število mest, pri čemer le pošiljatelj šifriranega sporočila in predvideni prejemnik vesta, za koliko črk premakniti.
+Najzgodnejše vrste kriptografije so bile nadomestne šifre, ki segajo 3.500 let v preteklost. Pri nadomestnih šifrah se ena črka zamenja z drugo. Na primer, pri [Cezarjevi šifri](https://wikipedia.org/wiki/Caesar_cipher) se abeceda premakne za določeno število mest, pri čemer samo pošiljatelj šifriranega sporočila in predvideni prejemnik vesta, za koliko črk jo je treba premakniti.
 
-[Vigenèrova šifra](https://wikipedia.org/wiki/Vigenère_cipher) je šla še dlje, saj je za šifriranje besedila uporabljala besede, tako da je bila vsaka črka v izvirnem besedilu premaknjena za različno število mest, namesto da bi se vedno premikala za isto število črk.
+Šifra [Vigenèrejeva šifra](https://wikipedia.org/wiki/Vigenère_cipher) je to nadgradila z uporabo besed za šifriranje besedila, tako da je bila vsaka črka izvirnega besedila premaknjena za različno število mest, namesto da bi se vedno premaknila za enako število črk.
 
-Kriptografija se je uporabljala za širok spekter namenov, kot so zaščita recepta za glazuro lončarjev v stari Mezopotamiji, pisanje skrivnih ljubezenskih sporočil v Indiji ali ohranjanje skrivnosti staroegipčanskih magičnih urokov.
+Kriptografija se je uporabljala za različne namene, na primer za zaščito recepta za lončarsko glazuro v starodavni Mezopotamiji, pisanje skrivnih ljubezenskih sporočil v Indiji ali ohranjanje skrivnosti staroegipčanskih čarobnih urokov.
 
 ### Sodobna kriptografija
 
-Sodobna kriptografija je veliko bolj napredna, zaradi česar jo je težje razbiti kot zgodnje metode. Sodobna kriptografija uporablja zapletene matematične metode za šifriranje podatkov z ogromnim številom možnih ključev, kar onemogoča napade z grobo silo.
+Sodobna kriptografija je veliko naprednejša, zato jo je težje razbiti kot zgodnje metode. Za šifriranje podatkov uporablja zapleteno matematiko in toliko možnih ključev, da napadi z grobo silo niso izvedljivi.
 
-Kriptografija se uporablja na veliko različnih načinov za varno komunikacijo. Če to stran berete na GitHubu, boste morda opazili, da se naslov spletnega mesta začne z *HTTPS*, kar pomeni, da je komunikacija med vašim brskalnikom in spletnimi strežniki GitHuba šifrirana. Če bi kdo lahko prebral internetni promet med vašim brskalnikom in GitHubom, podatkov ne bi mogel prebrati, saj so šifrirani. Vaš računalnik lahko celo šifrira vse podatke na vašem trdem disku, tako da, če vam ga kdo ukrade, brez vašega gesla ne bo mogel prebrati nobenih podatkov.
+Kriptografija se uporablja na veliko različnih načinov za varno komunikacijo. Če to stran berete na GitHubu, ste morda opazili, da se naslov spletnega mesta začne z *HTTPS*, kar pomeni, da je komunikacija med vašim brskalnikom in spletnimi strežniki GitHuba šifrirana. Če bi nekdo lahko prebral internetni promet med vašim brskalnikom in GitHubom, podatkov ne bi mogel prebrati, ker so šifrirani. Računalnik lahko celo šifrira vse podatke na trdem disku, tako da jih nekdo, ki vam ga ukrade, ne more prebrati brez vašega gesla.
 
-> 🎓 HTTPS pomeni HyperText Transfer Protocol **Secure**
+> 🎓 HTTPS je kratica za HyperText Transfer Protocol **Secure**
 
-Na žalost ni vse varno. Nekatere naprave nimajo nobene varnosti, druge so zaščitene z enostavno razbitimi ključi, včasih pa celo vse naprave istega tipa uporabljajo isti ključ. Obstajajo poročila o zelo osebnih IoT napravah, ki imajo vse isto geslo za povezavo prek WiFi ali Bluetooth. Če se lahko povežete na svojo napravo, se lahko povežete tudi na napravo nekoga drugega. Ko ste povezani, lahko dostopate do zelo zasebnih podatkov ali prevzamete nadzor nad njihovo napravo.
+Žal ni vse varno. Nekatere naprave nimajo nobene zaščite, druge so zaščitene s ključi, ki jih je lahko razbiti, včasih pa vse naprave iste vrste uporabljajo isti ključ. Obstajajo poročila o zelo osebnih napravah IoT, ki imajo vse isto geslo za povezavo prek omrežja WiFi ali Bluetooth. Če se lahko povežete s svojo napravo, se lahko povežete tudi z napravo nekoga drugega. Ko se povežete, lahko dostopate do zelo zasebnih podatkov ali prevzamete nadzor nad njegovo napravo.
 
-> 💁 Kljub zapletenosti sodobne kriptografije in trditvam, da lahko razbijanje šifriranja traja milijarde let, je razvoj kvantnega računalništva prinesel možnost razbijanja vseh znanih šifriranj v zelo kratkem času!
+> 💁 Kljub zapletenosti sodobne kriptografije in trditvam, da lahko razbijanje šifriranja traja milijarde let, je razvoj kvantnega računalništva prinesel možnost, da se vse znane šifre razbijejo v zelo kratkem času!
 
 ### Simetrični in asimetrični ključi
 
-Šifriranje obstaja v dveh vrstah - simetrično in asimetrično.
+Poznamo dve vrsti šifriranja – simetrično in asimetrično.
 
-**Simetrično** šifriranje uporablja isti ključ za šifriranje in dešifriranje podatkov. Tako pošiljatelj kot prejemnik morata poznati isti ključ. To je najmanj varna vrsta, saj je treba ključ nekako deliti. Da bi pošiljatelj poslal šifrirano sporočilo prejemniku, bi moral pošiljatelj najprej poslati ključ prejemniku.
+**Simetrično** šifriranje za šifriranje in dešifriranje podatkov uporablja isti ključ. Tako pošiljatelj kot prejemnik morata poznati isti ključ. To je najmanj varna vrsta šifriranja, saj je treba ključ nekako deliti. Da bi pošiljatelj prejemniku poslal šifrirano sporočilo, mu bo morda moral najprej poslati ključ.
 
-![Simetrično šifriranje uporablja isti ključ za šifriranje in dešifriranje sporočila](../../../../../translated_images/sl/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Pri simetričnem šifriranju se za šifriranje in dešifriranje sporočila uporablja isti ključ](../../../../../translated_images/sl/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Če je ključ ukraden med prenosom ali če je pošiljatelj ali prejemnik vdrt in je ključ najden, je šifriranje razbito.
+Če je ključ ukraden med prenosom ali če vdrejo v pošiljatelja oziroma prejemnika in najdejo ključ, je šifriranje mogoče razbiti.
 
-![Simetrično šifriranje je varno le, če heker ne pridobi ključa - če ga pridobi, lahko prestreže in dešifrira sporočilo](../../../../../translated_images/sl/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Simetrično šifriranje je varno le, če heker ne pridobi ključa – sicer lahko prestreže in dešifrira sporočilo](../../../../../translated_images/sl/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Asimetrično** šifriranje uporablja 2 ključa - ključ za šifriranje in ključ za dešifriranje, imenovana javni/zasebni par ključev. Javni ključ se uporablja za šifriranje sporočila, vendar ga ni mogoče uporabiti za dešifriranje, zasebni ključ pa se uporablja za dešifriranje sporočila, vendar ga ni mogoče uporabiti za šifriranje.
+**Asimetrično** šifriranje uporablja 2 ključa – šifrirni in dešifrirni ključ, ki ju imenujemo javni/in zasebni par ključev. Javni ključ se uporablja za šifriranje sporočila, vendar ga ni mogoče uporabiti za dešifriranje; zasebni ključ se uporablja za dešifriranje sporočila, vendar ga ni mogoče uporabiti za šifriranje.
 
-![Asimetrično šifriranje uporablja različna ključa za šifriranje in dešifriranje. Ključ za šifriranje se pošlje pošiljateljem sporočil, da lahko šifrirajo sporočilo, preden ga pošljejo prejemniku, ki je lastnik ključev](../../../../../translated_images/sl/send-message-asymmetric.7abe327c62615b8c.webp)
+![Pri asimetričnem šifriranju se za šifriranje in dešifriranje uporabljata različna ključa. Šifrirni ključ se pošlje vsem pošiljateljem sporočil, da lahko sporočilo šifrirajo, preden ga pošljejo prejemniku, ki ima ključa](../../../../../translated_images/sl/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Prejemnik deli svoj javni ključ, pošiljatelj pa ga uporabi za šifriranje sporočila. Ko je sporočilo poslano, ga prejemnik dešifrira s svojim zasebnim ključem. Asimetrično šifriranje je bolj varno, saj prejemnik zasebni ključ hrani zasebno in ga nikoli ne deli. Javni ključ lahko ima kdorkoli, saj se lahko uporablja le za šifriranje sporočil.
+Prejemnik deli svoj javni ključ, pošiljatelj pa z njim šifrira sporočilo. Ko je sporočilo poslano, ga prejemnik dešifrira s svojim zasebnim ključem. Asimetrično šifriranje je varnejše, saj prejemnik zasebni ključ obdrži zase in ga nikoli ne deli. Javni ključ lahko ima kdor koli, saj ga je mogoče uporabiti samo za šifriranje sporočil.
 
-Simetrično šifriranje je hitrejše od asimetričnega, asimetrično pa je bolj varno. Nekateri sistemi uporabljajo oboje - asimetrično šifriranje za šifriranje in deljenje simetričnega ključa, nato pa simetrični ključ za šifriranje vseh podatkov. To omogoča varnejše deljenje simetričnega ključa med pošiljateljem in prejemnikom ter hitrejše šifriranje in dešifriranje podatkov.
+Simetrično šifriranje je hitrejše od asimetričnega, asimetrično pa je varnejše. Nekateri sistemi uporabljajo oboje – z asimetričnim šifriranjem šifrirajo in delijo simetrični ključ, nato pa z njim šifrirajo vse podatke. Tako je deljenje simetričnega ključa med pošiljateljem in prejemnikom varnejše, šifriranje in dešifriranje podatkov pa hitrejše.
 
-## Zaščitite svoje IoT naprave
+## Zavarujte svoje naprave IoT
 
-IoT naprave je mogoče zaščititi s simetričnim ali asimetričnim šifriranjem. Simetrično je enostavnejše, vendar manj varno.
+Naprave IoT je mogoče zavarovati s simetričnim ali asimetričnim šifriranjem. Simetrično šifriranje je preprostejše, vendar manj varno.
 
 ### Simetrični ključi
 
-Ko ste nastavili svojo IoT napravo za interakcijo z IoT Hubom, ste uporabili povezovalni niz. Primer povezovalnega niza je:
+Ko ste nastavili napravo IoT za interakcijo s storitvijo IoT Hub, ste uporabili povezovalni niz. Primer povezovalnega niza:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Ta povezovalni niz je sestavljen iz treh delov, ločenih s podpičji, pri čemer je vsak del ključ in vrednost:
+Ta povezovalni niz je sestavljen iz treh delov, ločenih s podpičji; vsak del vsebuje ključ in vrednost:
 
 | Ključ | Vrednost | Opis |
 | --- | ----- | ----------- |
-| HostName | `soil-moisture-sensor.azure-devices.net` | URL IoT Huba |
-| DeviceId | `soil-moisture-sensor` | Edinstveni ID naprave |
+| HostName | `soil-moisture-sensor.azure-devices.net` | URL storitve IoT Hub |
+| DeviceId | `soil-moisture-sensor` | Enolični ID naprave |
 | SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Simetrični ključ, ki ga poznata naprava in IoT Hub |
 
-Zadnji del tega povezovalnega niza, `SharedAccessKey`, je simetrični ključ, ki ga poznata tako naprava kot IoT Hub. Ta ključ se nikoli ne pošlje z naprave v oblak ali iz oblaka na napravo. Namesto tega se uporablja za šifriranje podatkov, ki se pošiljajo ali prejemajo.
+Zadnji del tega povezovalnega niza, `SharedAccessKey`, je simetrični ključ, ki ga poznata tako naprava kot IoT Hub. Ta ključ se nikoli ne pošlje iz naprave v oblak ali iz oblaka v napravo. Namesto tega se uporablja za šifriranje poslanih ali prejetih podatkov.
 
-✅ Naredite poskus. Kaj mislite, da se bo zgodilo, če spremenite del `SharedAccessKey` v povezovalnem nizu, ko povezujete svojo IoT napravo? Preizkusite.
+✅ Izvedite poskus. Kaj mislite, da se bo zgodilo, če spremenite del `SharedAccessKey` povezovalnega niza, ko povežete napravo IoT? Preizkusite.
 
-Ko se naprava prvič poskuša povezati, pošlje žeton za skupni dostop (SAS), ki vsebuje URL IoT Huba, čas poteka veljavnosti dostopnega žetona (običajno 1 dan od trenutnega časa) in podpis. Ta podpis vsebuje URL in čas poteka, šifriran s ključem za skupni dostop iz povezovalnega niza.
+Ko se naprava prvič poskuša povezati, pošlje podpis za skupni dostop (SAS) žeton, ki je sestavljen iz URL-ja storitve IoT Hub, časovnega žiga, ki označuje, kdaj podpis za dostop poteče (običajno 1 dan po trenutnem času), in podpisa. Ta podpis sestavljata URL in čas poteka, šifrirana s ključem za skupni dostop iz povezovalnega niza.
 
-IoT Hub ta podpis dešifrira s ključem za skupni dostop in, če se dešifrirana vrednost ujema z URL-jem in časom poteka, naprava dobi dovoljenje za povezavo. Prav tako preveri, ali je trenutni čas pred časom poteka, da prepreči zlonamerni napravi, da bi zajela SAS žeton prave naprave in ga uporabila.
+IoT Hub ta podpis dešifrira s ključem za skupni dostop. Če se dešifrirana vrednost ujema z URL-jem in časom poteka, se naprava lahko poveže. Preveri tudi, ali je trenutni čas pred časom poteka, da zlonamerna naprava ne bi mogla zajeti žetona SAS prave naprave in ga uporabiti.
 
-To je eleganten način za preverjanje, ali je pošiljatelj prava naprava. S pošiljanjem znanih podatkov v dešifrirani in šifrirani obliki lahko strežnik preveri napravo tako, da zagotovi, da se pri dešifriranju šifriranih podatkov rezultat ujema z dešifrirano različico, ki je bila poslana. Če se ujema, potem imata pošiljatelj in prejemnik isti simetrični ključ za šifriranje.
-💁 Zaradi časa poteka mora vaša IoT naprava poznati natančen čas, ki ga običajno pridobi s strežnika [NTP](https://wikipedia.org/wiki/Network_Time_Protocol). Če čas ni natančen, bo povezava neuspešna.
-Po povezavi bodo vsi podatki, poslani v IoT Hub iz naprave ali iz IoT Hub v napravo, šifrirani z deljenim dostopnim ključem.
+To je eleganten način za preverjanje, ali je pošiljatelj prava naprava. Če pošljemo znane podatke v dešifrirani in šifrirani obliki, lahko strežnik preveri napravo tako, da dešifrira šifrirane podatke in preveri, ali se rezultat ujema s poslano dešifrirano različico. Če se ujemata, imata tako pošiljatelj kot prejemnik isti simetrični šifrirni ključ.
 
-✅ Kaj mislite, kaj se bo zgodilo, če več naprav deli isto povezovalno niz?
+> 💁 Zaradi časa poteka mora vaša naprava IoT poznati točen čas, ki ga običajno pridobi od [strežnika NTP](https://wikipedia.org/wiki/Network_Time_Protocol) . Če čas ni točen, povezava ne bo uspela.
 
-> 💁 Slaba varnostna praksa je shranjevanje tega ključa v kodi. Če heker pridobi vašo izvorno kodo, lahko pridobi vaš ključ. Prav tako je težje pri izdaji kode, saj bi morali za vsako napravo ponovno prevesti kodo z posodobljenim ključem. Bolje je, da ta ključ naložite iz strojnega varnostnega modula - čipa na IoT napravi, ki shranjuje šifrirane vrednosti, ki jih lahko bere vaša koda.
+Po vzpostavitvi povezave bodo vsi podatki, poslani iz naprave v IoT Hub ali iz IoT Huba v napravo, šifrirani s ključem za skupni dostop.
+
+✅ Kaj mislite, da se bo zgodilo, če več naprav uporablja isti povezovalni niz?
+
+> 💁 Shranjevanje tega ključa v kodi je slaba varnostna praksa. Če heker pridobi vašo izvorno kodo, lahko pridobi tudi vaš ključ. Težave povzroča tudi ob izdaji kode, saj bi jo morali za vsako napravo znova prevesti z aktualnim ključem. Bolje je, da ključ naložite iz strojnega varnostnega modula – čipa v napravi IoT, ki shranjuje šifrirane vrednosti, do katerih lahko dostopa vaša koda.
 >
-> Pri učenju IoT je pogosto lažje ključ vključiti v kodo, kot ste to storili v prejšnji lekciji, vendar morate zagotoviti, da ta ključ ni vključen v javni nadzor izvorne kode.
+> Pri učenju o IoT je pogosto lažje ključ zapisati v kodo, kot ste to storili v prejšnji lekciji, vendar morate poskrbeti, da ta ključ ne bo dodan v javni sistem za upravljanje izvorne kode.
 
-Naprave imajo 2 ključa in 2 ustrezna povezovalna niza. To omogoča rotacijo ključev - to pomeni preklop z enega ključa na drugega, če je prvi ogrožen, in ponovno generiranje prvega ključa.
+Naprave imajo 2 ključa in 2 ustrezna povezovalna niza. Tako lahko ključe zamenjujete – to pomeni, da preklopite z enega ključa na drugega, če je prvi ogrožen, in znova ustvarite prvi ključ.
 
-### X.509 certifikati
+### Certifikati X.509
 
-Ko uporabljate asimetrično šifriranje z javnim/zasebnim parom ključev, morate svojo javni ključ posredovati vsakomur, ki vam želi poslati podatke. Težava je v tem, kako lahko prejemnik vašega ključa zagotovi, da je to res vaš javni ključ, ne pa nekdo, ki se pretvarja, da ste vi? Namesto da posredujete ključ, lahko posredujete svoj javni ključ znotraj certifikata, ki ga je preverila zaupanja vredna tretja oseba, imenovana X.509 certifikat.
+Pri uporabi asimetričnega šifriranja s parom javnih/in zasebnih ključev morate svoj javni ključ posredovati vsem, ki vam želijo poslati podatke. Težava je v tem, kako lahko prejemnik vašega ključa ve, da je to res vaš javni ključ in ne ključ nekoga drugega, ki se izdaja za vas? Namesto da posredujete ključ, lahko svoj javni ključ posredujete v certifikatu, ki ga je preverila zaupanja vredna tretja oseba. Tak certifikat se imenuje certifikat X.509.
 
-X.509 certifikati so digitalni dokumenti, ki vsebujejo javni del para javni/zasebni ključ. Običajno jih izdajo ene izmed številnih zaupanja vrednih organizacij, imenovanih [Certifikacijski organi](https://wikipedia.org/wiki/Certificate_authority) (CA), in jih digitalno podpiše CA, da označi, da je ključ veljaven in prihaja od vas. Certifikatu zaupate in verjamete, da je javni ključ od tistega, ki ga certifikat navaja, ker zaupate CA, podobno kot bi zaupali potnemu listu ali vozniškemu dovoljenju, ker zaupate državi, ki ga izdaja. Certifikati stanejo denar, zato lahko tudi 'sami podpišete', torej ustvarite certifikat sami, ki ga podpišete sami, za namene testiranja.
+Certifikati X.509 so digitalni dokumenti, ki vsebujejo javni ključ iz para javnih/in zasebnih ključev. Običajno jih izda ena od številnih zaupanja vrednih organizacij, imenovanih [overiteljev potrdil](https://wikipedia.org/wiki/Certificate_authority) ((CA)), ki certifikat digitalno podpišejo in s tem potrdijo, da je ključ veljaven in pripada vam. Certifikatu zaupate in verjamete, da javni ključ pripada osebi, navedeni v certifikatu, ker zaupate overitelju potrdil; podobno zaupate potnemu listu ali vozniškemu dovoljenju, ker zaupate državi, ki ju je izdala. Certifikati so plačljivi, zato lahko za namene preizkušanja ustvarite tudi »samopodpisani« certifikat, ki ga podpišete sami.
 
-> 💁 Nikoli ne uporabljajte samopodpisanega certifikata za produkcijsko izdajo.
+> 💁 Za izdajo v produkcijsko okolje nikoli ne uporabite samopodpisanega certifikata.
 
-Ti certifikati vsebujejo številna polja, vključno s tem, od koga je javni ključ, podrobnosti o CA, ki ga je izdal, kako dolgo je veljaven, in sam javni ključ. Pred uporabo certifikata je dobra praksa, da ga preverite, tako da preverite, ali ga je podpisal originalni CA.
+Ti certifikati vsebujejo več polj, med drugim podatek o tem, komu pripada javni ključ, podatke o overitelju potrdil, ki ga je izdal, obdobje njegove veljavnosti in sam javni ključ. Pred uporabo certifikata je dobro preveriti, ali ga je podpisal izvirni overitelj potrdil.
 
-✅ Celoten seznam polj v certifikatu si lahko preberete v [Microsoftovem vodiču za razumevanje X.509 javnih ključnih certifikatov](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields).
+✅ Celoten seznam polj v certifikatu si lahko ogledate v vadnici [Microsoft Understanding X.509 Public Key Certificates](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-Pri uporabi X.509 certifikatov imata tako pošiljatelj kot prejemnik svoje javne in zasebne ključe ter oba imata X.509 certifikate, ki vsebujejo javni ključ. Nato si nekako izmenjata X.509 certifikate, pri čemer uporabljata javne ključe drug drugega za šifriranje podatkov, ki jih pošiljata, in svoje zasebne ključe za dešifriranje podatkov, ki jih prejemata.
+Pri uporabi certifikatov X.509 imata pošiljatelj in prejemnik vsak svoj javni in zasebni ključ, oba pa imata tudi certifikat X.509, ki vsebuje javni ključ. Nato si na nek način izmenjata certifikata X.509 ter uporabita javna ključa drug drugega za šifriranje poslanih podatkov, za dešifriranje prejetih podatkov pa vsak uporabi svoj zasebni ključ.
 
-![Namesto deljenja javnega ključa lahko delite certifikat. Uporabnik certifikata lahko preveri, da prihaja od vas, tako da preveri pri certifikacijskem organu, ki ga je podpisal.](../../../../../translated_images/sl/send-message-certificate.9cc576ac1e46b76e.webp)
+![Namesto da delite javni ključ, lahko delite certifikat. Uporabnik certifikata lahko pri overitelju potrdil, ki ga je podpisal, preveri, ali izvira od vas.](../../../../../translated_images/sl/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Ena velika prednost uporabe X.509 certifikatov je, da jih je mogoče deliti med napravami. Lahko ustvarite en certifikat, ga naložite v IoT Hub in ga uporabite za vse svoje naprave. Vsaka naprava mora nato poznati le zasebni ključ za dešifriranje sporočil, ki jih prejme od IoT Hub.
+Velika prednost uporabe certifikatov X.509 je, da jih je mogoče deliti med napravami. Ustvarite lahko en certifikat, ga naložite v IoT Hub in ga uporabite za vse svoje naprave. Vsaka naprava mora poznati le zasebni ključ za dešifriranje sporočil, ki jih prejme iz storitve IoT Hub.
 
-Certifikat, ki ga vaša naprava uporablja za šifriranje sporočil, ki jih pošilja v IoT Hub, objavi Microsoft. To je isti certifikat, ki ga uporablja veliko Azure storitev, in je včasih vgrajen v SDK-je.
+Certifikat, ki ga vaša naprava uporablja za šifriranje sporočil, poslanih v IoT Hub, objavlja Microsoft. Gre za isti certifikat, ki ga uporabljajo številne storitve Azure in je včasih vgrajen v SDK-je
 
-> 💁 Ne pozabite, javni ključ je ravno to - javen. Azure javni ključ se lahko uporablja samo za šifriranje podatkov, poslanih Azure, ne pa za njihovo dešifriranje, zato ga je mogoče deliti povsod, vključno z izvorno kodo. Na primer, lahko ga vidite v [Azure IoT C SDK izvorni kodi](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Ne pozabite, da je javni ključ javno dostopen. Javni ključ Azure je mogoče uporabiti samo za šifriranje podatkov, poslanih v Azure, ne pa tudi za njihovo dešifriranje, zato ga lahko delite kjer koli, tudi v izvorni kodi. Ogledate si ga lahko na primer v [izvorni kodi Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Obstaja veliko žargona pri X.509 certifikatih. Definicije nekaterih izrazov, na katere lahko naletite, si lahko preberete v [Vodiču za laike o žargonu X.509 certifikatov](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn).
+✅ V povezavi s certifikati X.509 se uporablja veliko strokovnih izrazov. Definicije nekaterih izrazov, na katere lahko naletite, najdete v [poljudnem vodniku po izrazih, povezanih s certifikati X.509](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## Ustvarjanje in uporaba X.509 certifikata
+## Ustvarjanje in uporaba certifikata X.509
 
-Koraki za ustvarjanje X.509 certifikata so:
+Koraki za ustvarjanje certifikata X.509:
 
-1. Ustvarite par javni/zasebni ključ. Eden najbolj razširjenih algoritmov za ustvarjanje para javni/zasebni ključ se imenuje [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
+1. Ustvarite par javnih/in zasebnih ključev. Eden najpogosteje uporabljenih algoritmov za ustvarjanje para javnih/in zasebnih ključev se imenuje [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Pošljite javni ključ z ustreznimi podatki za podpis, bodisi pri CA bodisi s samopodpisovanjem.
+1. Pošljite javni ključ s povezanimi podatki v podpis, ki ga opravi overitelj potrdil ali pa ga podpišete sami
 
-Azure CLI ima ukaze za ustvarjanje nove identitete naprave v IoT Hub in samodejno generiranje para javni/zasebni ključ ter ustvarjanje samopodpisanega certifikata.
+Azure CLI vključuje ukaze za ustvarjanje nove identitete naprave v storitvi IoT Hub ter samodejno ustvarjanje para javnih/in zasebnih ključev in samopodpisanega certifikata.
 
-> 💁 Če želite videti korake podrobno, namesto uporabe Azure CLI, jih lahko najdete v [Vodiču za uporabo OpenSSL za ustvarjanje samopodpisanih certifikatov v Microsoftovi dokumentaciji IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn).
+> 💁 Če si želite podrobno ogledati posamezne korake, namesto da uporabite Azure CLI, jih najdete v [vadnici Using OpenSSL to create self-signed certificates v dokumentaciji Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Naloga - ustvarite identiteto naprave z uporabo X.509 certifikata
+### Naloga – ustvarite identiteto naprave s certifikatom X.509
 
-1. Za registracijo nove identitete naprave, samodejno generiranje ključev in certifikatov, zaženite naslednji ukaz:
+1. Za registracijo nove identitete naprave in samodejno ustvarjanje ključev ter certifikatov zaženite naslednji ukaz:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -191,46 +193,48 @@ Azure CLI ima ukaze za ustvarjanje nove identitete naprave v IoT Hub in samodejn
 
     Zamenjajte `<hub_name>` z imenom, ki ste ga uporabili za svoj IoT Hub.
 
-    To bo ustvarilo napravo z ID-jem `soil-moisture-sensor-x509`, da jo ločite od identitete naprave, ki ste jo ustvarili v prejšnji lekciji. Ta ukaz bo prav tako ustvaril 2 datoteki v trenutni mapi:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - ta datoteka vsebuje zasebni ključ za napravo.
-    * `soil-moisture-sensor-x509-cert.pem` - to je datoteka X.509 certifikata za napravo.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Te datoteke hranite na varnem! Datoteke zasebnega ključa ne smete vključiti v javni nadzor izvorne kode.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Naloga - uporabite X.509 certifikat v kodi svoje naprave
+### Naloga – uporabite certifikat X.509 v kodi naprave
 
-Sledite ustreznemu vodiču za povezavo svoje IoT naprave s cloudom z uporabo X.509 certifikata:
+Upoštevajte ustrezna navodila za povezavo naprave IoT z oblakom s certifikatom X.509:
 
-* [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Enobočna računalnika - Raspberry Pi/Virtualna IoT naprava](single-board-computer-x509.md)
+* [Arduino – Wio Terminal](wio-terminal-x509.md)
+* [Enoploščni računalnik – Raspberry Pi/Navidezna naprava IoT](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Izziv
 
-Obstaja več načinov za ustvarjanje, upravljanje in brisanje Azure storitev, kot so Resource Groups in IoT Hubs. Eden od načinov je [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - spletni vmesnik, ki vam omogoča GUI za upravljanje vaših Azure storitev.
+Storitve Azure, kot so skupine virov in IoT Hub, lahko ustvarjate, upravljate in brišete na več načinov. Eden od njih je [portal Azure](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – spletni vmesnik z grafičnim uporabniškim vmesnikom za upravljanje storitev Azure.
 
-Obiščite [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) in raziščite portal. Poskusite ustvariti IoT Hub z uporabo portala, nato pa ga izbrišite.
+Obiščite [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) in raziščite portal. Poskusite z njim ustvariti IoT Hub in ga nato izbrisati.
 
-**Namig** - pri ustvarjanju storitev prek portala vam ni treba vnaprej ustvariti Resource Group, ena se lahko ustvari med ustvarjanjem storitve. Poskrbite, da jo izbrišete, ko končate!
+**Namig** – pri ustvarjanju storitev prek portala vam skupine virov ni treba ustvariti vnaprej; ustvarite jo lahko med ustvarjanjem storitve. Ko končate, jo ne pozabite izbrisati.!
 
-Veliko dokumentacije, vodičev in navodil o Azure Portalu lahko najdete v [Azure portal dokumentaciji](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Veliko dokumentacije, vadnic in vodnikov za portal Azure najdete v [dokumentaciji za portal Azure](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Kviz po predavanju
+## Preverjanje znanja po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Preverjanje znanja po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-* Preberite zgodovino kriptografije na [Strani o zgodovini kriptografije na Wikipediji](https://wikipedia.org/wiki/History_of_cryptography).
-* Preberite o X.509 certifikatih na [Strani o X.509 na Wikipediji](https://wikipedia.org/wiki/X.509).
+* Preberite več o zgodovini kriptografije na strani [Zgodovina kriptografije na Wikipediji](https://wikipedia.org/wiki/History_of_cryptography).
+* Preberite več o certifikatih X.509 na strani [X.509 na Wikipediji](https://wikipedia.org/wiki/X.509).
 
 ## Naloga
 
-[Ustvarite novo IoT napravo](assignment.md)
+[Izdelajte novo napravo IoT](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

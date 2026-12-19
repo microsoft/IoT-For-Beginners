@@ -1,24 +1,24 @@
-# Pretvorba govora v besedilo - Raspberry Pi
+# Pretvorba govora v besedilo – Raspberry Pi
 
-V tem delu lekcije boste napisali kodo za pretvorbo govora iz zajetega zvoka v besedilo z uporabo storitve za prepoznavanje govora.
+V tem delu lekcije boste napisali kodo za pretvorbo govora v zajetem zvoku v besedilo z uporabo govorne storitve.
 
-## Pošlji zvok storitvi za prepoznavanje govora
+## Pošlji zvok govorni storitvi
 
-Zvok lahko pošljete storitvi za prepoznavanje govora prek REST API-ja. Za uporabo storitve morate najprej pridobiti dostopni žeton, nato pa s tem žetonom dostopati do REST API-ja. Ti dostopni žetoni potečejo po 10 minutah, zato mora vaša koda redno pridobivati nove žetone, da zagotovi, da so vedno posodobljeni.
+Zvok je mogoče poslati govorni storitvi z uporabo API-ja REST. Za uporabo govorne storitve morate najprej zahtevati žeton za dostop, nato pa ga uporabiti za dostop do API-ja REST. Veljavnost teh žetonov poteče po 10 minutah, zato jih mora koda redno zahtevati, da bodo vedno posodobljeni.
 
-### Naloga - pridobite dostopni žeton
+### Naloga – pridobite žeton za dostop
 
-1. Odprite projekt `smart-timer` na svojem Raspberry Pi.
+1. Odprite `smart-timer` projekt v napravi Pi.
 
-1. Odstranite funkcijo `play_audio`. Ta ni več potrebna, saj ne želite, da pametni časovnik ponavlja, kar ste rekli.
+1. Odstranite `play_audio` funkcijo. Ta funkcija ni več potrebna, saj ne želite, da bi pametni časovnik ponavljal za vami, kar ste povedali.
 
-1. Dodajte naslednji uvoz na vrh datoteke `app.py`:
+1. Na vrh datoteke dodajte naslednji uvoz: `app.py` datoteke:
 
     ```python
     import requests
     ```
 
-1. Dodajte naslednjo kodo nad zanko `while True`, da nastavite nekaj parametrov za storitev za prepoznavanje govora:
+1. Nad zanko dodajte naslednjo kodo, da določite nekatere nastavitve govorne storitve: `while True` zanko, da določite nekatere nastavitve govorne storitve:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Zvok lahko pošljete storitvi za prepoznavanje govora prek REST API-ja. Za upora
     language = '<language>'
     ```
 
-    Zamenjajte `<key>` z API ključem za vašo storitev za prepoznavanje govora. Zamenjajte `<location>` z lokacijo, ki ste jo uporabili pri ustvarjanju vira storitve za prepoznavanje govora.
+    Zamenjajte `<key>` s ključem API-ja za vir govorne storitve. Zamenjajte `<location>` z lokacijo, ki ste jo uporabili pri ustvarjanju vira govorne storitve.
 
-    Zamenjajte `<language>` z oznako jezika, v katerem boste govorili, na primer `en-GB` za angleščino ali `zn-HK` za kantonščino. Seznam podprtih jezikov in njihovih oznak najdete v [dokumentaciji o podpori za jezike in glasove na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Pod to kodo dodajte naslednjo funkcijo za pridobitev dostopnega žetona:
+1. Pod to dodajte naslednjo funkcijo za pridobitev žetona za dostop:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Zvok lahko pošljete storitvi za prepoznavanje govora prek REST API-ja. Za upora
         return str(response.text)
     ```
 
-    Ta funkcija pokliče končno točko za izdajo žetonov, pri čemer API ključ pošlje kot glavo. Klic vrne dostopni žeton, ki ga lahko uporabite za klic storitev za prepoznavanje govora.
+    Ta funkcija pokliče končno točko za izdajo žetonov in posreduje ključ API-ja kot glavo. Klic vrne žeton za dostop, ki ga je mogoče uporabiti za klicanje govornih storitev.
 
-1. Pod to funkcijo deklarirajte funkcijo za pretvorbo govora iz zajetega zvoka v besedilo z uporabo REST API-ja:
+1. Pod to določite funkcijo za pretvorbo govora v zajetem zvoku v besedilo z uporabo API-ja REST:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Znotraj te funkcije nastavite URL REST API-ja in glave:
+1. Znotraj te funkcije nastavite URL in glave API-ja REST:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Zvok lahko pošljete storitvi za prepoznavanje govora prek REST API-ja. Za upora
     }
     ```
 
-    Ta koda ustvari URL z uporabo lokacije vira storitve za prepoznavanje govora. Nato napolni glave z dostopnim žetonom iz funkcije `get_access_token`, kot tudi s frekvenco vzorčenja, ki je bila uporabljena za zajem zvoka. Na koncu definira nekaj parametrov, ki jih je treba poslati z URL-jem, vključno z jezikom v zvoku.
+    Ta funkcija sestavi URL z uporabo lokacije vira govornih storitev. Nato v glave vstavi žeton za dostop iz funkcije `get_access_token` ter frekvenco vzorčenja, uporabljeno za zajem zvoka. Na koncu določi nekaj parametrov, ki bodo posredovani z URL-jem in vsebujejo jezik, v katerem je govor.
 
-1. Pod to kodo dodajte naslednjo kodo za klic REST API-ja in pridobitev besedila:
+1. Pod to dodajte naslednjo kodo za klic API-ja REST in pridobitev besedila:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Zvok lahko pošljete storitvi za prepoznavanje govora prek REST API-ja. Za upora
         return ''
     ```
 
-    Ta koda pokliče URL in dekodira JSON vrednost, ki jo prejme v odgovoru. Vrednost `RecognitionStatus` v odgovoru označuje, ali je klic uspešno pretvoril govor v besedilo. Če je ta vrednost `Success`, funkcija vrne besedilo, sicer pa vrne prazno niz.
+    Ta funkcija pokliče URL in dekodira vrednost JSON, prejeto v odgovoru. Vrednost `RecognitionStatus` v odgovoru označuje, ali je bilo s klicem mogoče uspešno pretvoriti govor v besedilo, in če je to `Success` res, funkcija vrne besedilo, sicer pa vrne prazen niz.
 
-1. Nad zanko `while True:` definirajte funkcijo za obdelavo besedila, ki ga vrne storitev za prepoznavanje govora. Ta funkcija bo za zdaj samo izpisala besedilo v konzolo.
+1. Nad zanko `while True:` določite funkcijo za obdelavo besedila, ki ga vrne storitev za pretvorbo govora v besedilo. Ta funkcija bo za zdaj samo izpisala besedilo v konzolo.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Na koncu zamenjajte klic funkcije `play_audio` v zanki `while True` s klicem funkcije `convert_speech_to_text`, pri čemer besedilo posredujete funkciji `process_text`:
+1. Nazadnje zamenjajte klic funkcije `play_audio` v zanki s klicem `while True` funkcije, pri čemer besedilo posredujete funkciji `convert_speech_to_text` funkciji: `process_text` funkciji:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Zaženite kodo. Pritisnite gumb in govorite v mikrofon. Ko končate, sprostite gumb, zvok pa bo pretvorjen v besedilo in izpisan v konzolo.
+1. Zaženite kodo. Pritisnite gumb in govorite v mikrofon. Ko končate, spustite gumb, zvok pa bo pretvorjen v besedilo in izpisan v konzolo.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Zvok lahko pošljete storitvi za prepoznavanje govora prek REST API-ja. Za upora
     Welcome to IoT for beginners.
     ```
 
-    Preizkusite različne vrste stavkov, vključno s stavki, kjer besede zvenijo enako, a imajo različne pomene. Na primer, če govorite v angleščini, recite 'I want to buy two bananas and an apple too' in opazite, kako bo uporabil pravilne oblike 'to', 'two' in 'too' glede na kontekst besede, ne le njen zvok.
+    Poskusite izgovoriti različne vrste povedi, tudi take, v katerih besede zvenijo enako, vendar imajo različne pomene. Če na primer govorite angleško, recite »I want to buy two bananas and an apple too« in opazujte, kako bo glede na kontekst besede, ne le na njen zvok, uporabil ustrezno besedo: to, two ali too.
 
-> 💁 To kodo najdete v mapi [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 To kodo najdete v mapi [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) mapa.
 
-😀 Vaš program za pretvorbo govora v besedilo je bil uspešen!
+😀 Vaš program za pretvorbo govora v besedilo je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

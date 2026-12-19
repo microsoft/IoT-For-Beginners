@@ -1,20 +1,20 @@
-# Razvrščanje slike - Wio Terminal
+# Razvrščanje slike – Wio Terminal
 
-V tem delu lekcije boste poslali sliko, zajeto s kamero, storitvi Custom Vision za njeno razvrščanje.
+V tem delu lekcije boste sliko, posneto s kamero, poslali storitvi Custom Vision, da jo razvrsti.
 
 ## Razvrščanje slike
 
-Storitev Custom Vision ima REST API, ki ga lahko pokličete iz Wio Terminala za razvrščanje slik. Ta REST API je dostopen prek povezave HTTPS - varne povezave HTTP.
+Storitev Custom Vision ima REST API, ki ga lahko pokličete iz naprave Wio Terminal za razvrščanje slik. Do tega REST API-ja dostopate prek povezave HTTPS – varne povezave HTTP.
 
-Pri interakciji s končnimi točkami HTTPS mora odjemalska koda zahtevati javni ključni certifikat od strežnika, do katerega dostopa, in ga uporabiti za šifriranje prometa, ki ga pošilja. Vaš spletni brskalnik to naredi samodejno, mikrokrmilniki pa ne. Ta certifikat boste morali zahtevati ročno in ga uporabiti za vzpostavitev varne povezave z REST API-jem. Ti certifikati se ne spreminjajo, zato jih lahko, ko jih pridobite, trdo kodirate v svojo aplikacijo.
+Pri povezovanju s končnimi točkami HTTPS mora odjemalska koda od strežnika, do katerega dostopa, zahtevati potrdilo z javnim ključem in ga uporabiti za šifriranje poslanega prometa. Spletni brskalnik to naredi samodejno, mikrokrmilniki pa ne. To potrdilo boste morali zahtevati ročno in ga uporabiti za vzpostavitev varne povezave z REST API-jem. Ta potrdila se ne spreminjajo, zato lahko potrdilo, ko ga pridobite, v aplikacijo zapišete neposredno v kodo.
 
-Ti certifikati vsebujejo javne ključe in jih ni treba hraniti na varnem. Lahko jih uporabite v svoji izvorni kodi in jih delite javno na mestih, kot je GitHub.
+Ta potrdila vsebujejo javne ključe in jih ni treba varovati. Uporabite jih lahko v izvorni kodi in jih javno delite na mestih, kot je GitHub.
 
-### Naloga - nastavitev SSL odjemalca
+### Naloga – nastavitev odjemalca SSL
 
-1. Odprite projekt aplikacije `fruit-quality-detector`, če še ni odprt.
+1. Odprite `fruit-quality-detector` projekt app, če še ni odprt.
 
-1. Odprite glavno datoteko `config.h` in dodajte naslednje:
+1. Odprite `config.h` datoteko glave in dodajte naslednje:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,23 +54,23 @@ Ti certifikati vsebujejo javne ključe in jih ni treba hraniti na varnem. Lahko 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    To je *Microsoft Azure DigiCert Global Root G2 certifikat* - eden od certifikatov, ki jih uporabljajo številne Azure storitve po vsem svetu.
+    To je *potrdilo Microsoft Azure DigiCert Global Root G2* – eno od potrdil, ki jih uporabljajo številne storitve Azure po vsem svetu.
 
-    > 💁 Da preverite, da je to pravi certifikat, zaženite naslednji ukaz na macOS ali Linuxu. Če uporabljate Windows, lahko ta ukaz zaženete z uporabo [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Izhod bo prikazal certifikat DigiCert Global Root G2.
+    > Izhod bo prikazal potrdilo DigiCert Global Root G2.
 
-1. Odprite `main.cpp` in dodajte naslednjo direktivo za vključitev:
+1. Odprite `main.cpp` in dodajte naslednjo direktivo include:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Pod direktivami za vključitev deklarirajte instanco `WifiClientSecure`:
+1. Pod direktivami include deklarirajte primerek `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
@@ -78,38 +78,38 @@ Ti certifikati vsebujejo javne ključe in jih ni treba hraniti na varnem. Lahko 
 
     Ta razred vsebuje kodo za komunikacijo s spletnimi končnimi točkami prek HTTPS.
 
-1. V metodi `connectWiFi` nastavite, da `WiFiClientSecure` uporablja certifikat DigiCert Global Root G2:
+1. V metodi `connectWiFi` nastavite WiFiClientSecure tako, da bo uporabljal potrdilo DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Naloga - razvrščanje slike
+### Naloga – razvrščanje slike
 
-1. Dodajte naslednjo vrstico na seznam `lib_deps` v datoteki `platformio.ini`:
+1. Dodajte naslednjo vrstico na `lib_deps` seznam v `platformio.ini` datoteki:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    To uvozi [ArduinoJson](https://arduinojson.org), knjižnico JSON za Arduino, ki bo uporabljena za dekodiranje JSON odgovora iz REST API-ja.
+    S tem uvozite [ArduinoJson](https://arduinojson.org), knjižnico JSON za Arduino, ki bo uporabljena za dekodiranje odgovora JSON iz REST API-ja.
 
-1. V `config.h` dodajte konstanti za URL in ključ napovedi iz storitve Custom Vision:
+1. V `config.h`dodajte konstanti za URL za napovedovanje in ključ iz storitve Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Zamenjajte `<PREDICTION_URL>` z URL-jem napovedi iz Custom Vision. Zamenjajte `<PREDICTION_KEY>` s ključem napovedi.
+    Zamenjajte `<PREDICTION_URL>` z URL-jem za napovedovanje iz storitve Custom Vision. Zamenjajte `<PREDICTION_KEY>` s ključem za napovedovanje.
 
-1. V `main.cpp` dodajte direktivo za vključitev knjižnice ArduinoJson:
+1. V `main.cpp`dodajte direktivo include za knjižnico ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Dodajte naslednjo funkcijo v `main.cpp`, nad funkcijo `buttonPressed`.
+1. Dodajte naslednjo funkcijo v `main.cpp`nad `buttonPressed` funkcijo.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Ti certifikati vsebujejo javne ključe in jih ni treba hraniti na varnem. Lahko 
     }
     ```
 
-    Ta koda začne z deklaracijo `HTTPClient` - razreda, ki vsebuje metode za interakcijo z REST API-ji. Nato poveže odjemalca z URL-jem napovedi z uporabo instance `WiFiClientSecure`, ki je bila nastavljena z javnim ključem Azure.
+    Ta koda se začne z deklaracijo `HTTPClient` – razreda z metodami za delo z REST API-ji. Nato odjemalca poveže z URL-jem za napovedovanje z uporabo `WiFiClientSecure` primerka, ki je bil nastavljen z javnim ključem Azure.
 
-    Ko je povezava vzpostavljena, pošlje glave - informacije o prihajajoči zahtevi, ki bo izvedena proti REST API-ju. Glava `Content-Type` označuje, da bo API zahteva poslala surove binarne podatke, glava `Prediction-Key` pa posreduje ključ napovedi Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Nato se izvede POST zahteva na HTTP odjemalca, ki naloži bajtno polje. To bo vsebovalo JPEG sliko, zajeto s kamero, ko je funkcija poklicana.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST zahteve so namenjene pošiljanju podatkov in pridobivanju odgovora. Obstajajo tudi druge vrste zahtev, kot so GET zahteve, ki pridobivajo podatke. GET zahteve uporablja vaš spletni brskalnik za nalaganje spletnih strani.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST zahteva vrne statusno kodo odgovora. To so dobro definirane vrednosti, pri čemer 200 pomeni **OK** - POST zahteva je bila uspešna.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Vse statusne kode odgovorov si lahko ogledate na [strani s seznamom HTTP statusnih kod na Wikipediji](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Če je vrnjena koda 200, se rezultat prebere iz HTTP odjemalca. To je besedilni odgovor iz REST API-ja z rezultati napovedi kot JSON dokument. JSON je v naslednji obliki:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Ti certifikati vsebujejo javne ključe in jih ni treba hraniti na varnem. Lahko 
     }
     ```
 
-    Pomemben del tukaj je polje `predictions`. To vsebuje napovedi, pri čemer vsak vnos za oznako vsebuje ime oznake in verjetnost. Vrnjene verjetnosti so števila s plavajočo vejico od 0-1, kjer 0 pomeni 0% možnosti ujemanja z oznako, 1 pa 100% možnosti.
+    Pomemben del tukaj je `predictions` matrika. Vsebuje napovedi, po en vnos za vsako oznako, z imenom oznake in verjetnostjo. Vrnjene verjetnosti so števila s plavajočo vejico od 0 do 1; 0 pomeni 0-odstotno možnost ujemanja z oznako, 1 pa 100-odstotno možnost.
 
-    > 💁 Razvrščevalniki slik bodo vrnili odstotke za vse uporabljene oznake. Vsaka oznaka bo imela verjetnost, da se slika ujema z njo.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Ta JSON se dekodira, verjetnosti za vsako oznako pa se pošljejo v serijski monitor.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. V funkciji `buttonPressed` bodisi zamenjajte kodo, ki shranjuje na SD kartico, z klicem `classifyImage`, ali pa jo dodajte po tem, ko je slika zapisana, vendar **preden** je medpomnilnik izbrisan:
+1. V funkciji `buttonPressed` zamenjajte kodo, ki shranjuje na kartico SD, s klicem funkcije `classifyImage`ali pa jo dodajte za zapisom slike, vendar **pred** brisanjem medpomnilnika:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Če zamenjate kodo, ki shranjuje na SD kartico, lahko očistite svojo kodo tako, da odstranite funkciji `setupSDCard` in `saveToSDCard`.
+    > 💁 Če zamenjate kodo, ki shranjuje na kartico SD, lahko počistite kodo tako, da odstranite funkciji `setupSDCard` in `saveToSDCard` .
 
-1. Naložite in zaženite svojo kodo. Usmerite kamero proti sadju in pritisnite gumb C. Izhod boste videli v serijskem monitorju:
+1. Naložite in zaženite kodo. Usmerite kamero proti sadju in pritisnite gumb C. Izhod boste videli na serijskem monitorju:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Ti certifikati vsebujejo javne ključe in jih ni treba hraniti na varnem. Lahko 
     unripe: 43.16%
     ```
 
-    Videli boste sliko, ki je bila posneta, in te vrednosti v zavihku **Predictions** v Custom Vision.
+    Posneto sliko in te vrednosti si boste lahko ogledali na zavihku **Napovedi** v storitvi Custom Vision.
 
-    ![Banana v Custom Vision napovedana kot zrela s 56,8% in nezrela s 43,1%](../../../../../translated_images/sl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/sl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 To kodo najdete v mapi [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> To kodo najdete v mapi z imenom [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Vaš program za razvrščanje kakovosti sadja je bil uspešen!
+😀 Program za razvrščanje kakovosti sadja je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

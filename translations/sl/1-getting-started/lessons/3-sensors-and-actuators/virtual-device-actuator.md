@@ -1,14 +1,14 @@
-# Ustvarite nočno lučko - Virtualna IoT strojna oprema
+# Izdelava nočne lučke – navidezna strojna oprema IoT
 
-V tem delu lekcije boste dodali LED na svojo virtualno IoT napravo in jo uporabili za ustvarjanje nočne lučke.
+V tem delu lekcije boste svoji navidezni napravi IoT dodali LED-diodo in z njo izdelali nočno lučko.
 
-## Virtualna strojna oprema
+## Navidezna strojna oprema
 
-Nočna lučka potrebuje en aktuator, ustvarjen v aplikaciji CounterFit.
+Nočna lučka potrebuje en aktuator, ki ga ustvarite v aplikaciji CounterFit.
 
-Aktuator je **LED**. Na fizični IoT napravi bi bil to [svetleča dioda](https://wikipedia.org/wiki/Light-emitting_diode), ki oddaja svetlobo, ko skozenj teče tok. To je digitalni aktuator, ki ima 2 stanja: vklopljeno in izklopljeno. Pošiljanje vrednosti 1 vklopi LED, vrednost 0 pa jo izklopi.
+Aktuator je **LED-dioda**. V fizični napravi IoT bi bila to [svetleča dioda](https://wikipedia.org/wiki/Light-emitting_diode) ki oddaja svetlobo, ko skozenj teče električni tok. To je digitalni aktuator z dvema stanjema: vklopljeno in izklopljeno. Če pošljete vrednost 1, se LED-dioda vklopi, vrednost 0 pa jo izklopi.
 
-Logika nočne lučke v psevdokodi je:
+Logika nočne lučke v psevdokodi je naslednja:
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Dodajte aktuator v CounterFit
+### Dodajanje aktuatorja v CounterFit
 
-Za uporabo virtualnega LED morate dodati aktuator v aplikacijo CounterFit.
+Če želite uporabljati navidezno LED-diodo, jo morate dodati v aplikacijo CounterFit
 
-#### Naloga - dodajte aktuator v CounterFit
+#### Naloga – dodajte aktuator v CounterFit
 
-Dodajte LED v aplikacijo CounterFit.
+Dodajte LED-diodo v aplikacijo CounterFit.
 
-1. Prepričajte se, da spletna aplikacija CounterFit deluje iz prejšnjega dela naloge. Če ne, jo zaženite in ponovno dodajte senzor svetlobe.
+1. Preverite, ali se spletna aplikacija CounterFit izvaja iz prejšnjega dela te naloge. Če se ne, jo zaženite in znova dodajte svetlobni senzor.
 
-1. Ustvarite LED:
+1. Ustvarite LED-diodo:
 
-    1. V polju *Create actuator* v podoknu *Actuator* odprite spustni meni *Actuator type* in izberite *LED*.
+    1. V polju *Ustvari aktuator* v podoknu *Aktuator* odprite spustni seznam *Vrsta aktuatorja* in izberite *LED-dioda*.
 
-    1. Nastavite *Pin* na *5*.
+    1. Nastavite *zatič* na *5*
 
-    1. Izberite gumb **Add**, da ustvarite LED na pinu 5.
+    1. Izberite gumb **Dodaj** za ustvarjanje LED-diode na zatiču 5
 
-    ![Nastavitve LED](../../../../../translated_images/sl/counterfit-create-led.ba9db1c9b8c622a6.webp)
+    ![Nastavitve LED-diode](../../../../../translated_images/sl/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    LED bo ustvarjen in se bo pojavil na seznamu aktuatorjev.
+    LED-dioda bo ustvarjena in prikazana na seznamu aktuatorjev.
 
-    ![Ustvarjen LED](../../../../../translated_images/sl/counterfit-led.c0ab02de6d256ad8.webp)
+    ![Ustvarjena LED-dioda](../../../../../translated_images/sl/counterfit-led.c0ab02de6d256ad8.webp)
 
-    Ko je LED ustvarjen, lahko spremenite barvo z izbiro *Color* pickerja. Izberite gumb **Set**, da spremenite barvo po izbiri.
+    Ko ustvarite LED-diodo, lahko njeno barvo spremenite z *izbirnikom* . Izberite gumb **Nastavi** in spremenite barvo, potem ko jo izberete.
 
-### Programirajte nočno lučko
+### Programiranje nočne lučke
 
-Nočno lučko lahko zdaj programirate z uporabo senzorja svetlobe in LED v aplikaciji CounterFit.
+Zdaj lahko nočno lučko programirate s svetlobnim senzorjem in LED-diodo CounterFit.
 
-#### Naloga - programirajte nočno lučko
+#### Naloga – programirajte nočno lučko
 
 Programirajte nočno lučko.
 
-1. Odprite projekt nočne lučke v VS Code, ki ste ga ustvarili v prejšnjem delu naloge. Če je potrebno, zaprite in ponovno ustvarite terminal, da zagotovite, da deluje z virtualnim okoljem.
+1. V VS Code odprite projekt nočne lučke, ki ste ga ustvarili v prejšnjem delu te naloge. Po potrebi zaprite terminal in ga znova ustvarite, da zagotovite, da se izvaja v navideznem okolju.
 
-1. Odprite datoteko `app.py`.
+1. Odprite `app.py` datoteko
 
-1. Dodajte naslednjo kodo v datoteko `app.py`, da uvozite potrebno knjižnico. To je treba dodati na vrh, pod ostalimi vrsticami `import`.
+1. V `app.py` datoteko dodajte naslednjo kodo za vzpostavitev povezave in uvoz zahtevane knjižnice. Dodati jo je treba na vrh, pod druge `import` vrstice.
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    Izjava `from counterfit_shims_grove.grove_led import GroveLed` uvozi `GroveLed` iz Python knjižnic CounterFit Grove shim. Ta knjižnica vsebuje kodo za interakcijo z LED, ustvarjenim v aplikaciji CounterFit.
+    Stavek `from counterfit_shims_grove.grove_led import GroveLed` uvozi `GroveLed` iz knjižnic Python za CounterFit Grove shim. Ta knjižnica vsebuje kodo za delo z LED-diodo, ustvarjeno v aplikaciji CounterFit.
 
-1. Dodajte naslednjo kodo za deklaracijo `light_sensor`, da ustvarite instanco razreda, ki upravlja LED:
+1. Za deklaracijo `light_sensor` dodajte naslednjo kodo, da ustvarite primerek razreda, ki upravlja LED-diodo:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Vrstica `led = GroveLed(5)` ustvari instanco razreda `GroveLed`, ki se poveže na pin **5** - CounterFit Grove pin, na katerega je povezan LED.
+    Vrstica `led = GroveLed(5)` ustvari primerek razreda `GroveLed` ki je povezan z zatičem **5** – zatičem CounterFit Grove, na katerega je priključena LED-dioda.
 
-1. Dodajte preverjanje znotraj zanke `while`, pred `time.sleep`, da preverite nivoje svetlobe in vklopite ali izklopite LED:
+1. Znotraj zanke `while` in pred stavkom `time.sleep` dodajte preverjanje ravni svetlobe ter vklop in izklop LED-diode:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Programirajte nočno lučko.
         led.off()
     ```
 
-    Ta koda preveri vrednost `light`. Če je ta manjša od 300, pokliče metodo `on` razreda `GroveLed`, ki pošlje digitalno vrednost 1 LED, da ga vklopi. Če je vrednost svetlobe večja ali enaka 300, pokliče metodo `off`, ki pošlje digitalno vrednost 0 LED, da ga izklopi.
+    Ta koda preveri vrednost `light` . Če je ta manjša od 300, pokliče metodo `on` razreda `GroveLed` , ki LED-diodi pošlje digitalno vrednost 1 in jo tako vklopi. Če je vrednost svetlobe enaka 300 ali večja, pokliče metodo `off` in LED-diodi pošlje digitalno vrednost 0, s čimer jo izklopi.
 
-    > 💁 Ta koda mora biti zamaknjena na enako raven kot vrstica `print('Light level:', light)`, da bo znotraj zanke `while`!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. V terminalu VS Code zaženite naslednje, da zaženete svojo Python aplikacijo:
+1. V terminalu VS Code zaženite naslednji ukaz, da zaženete aplikacijo Python:
 
     ```sh
     python3 app.py
     ```
 
-    Vrednosti svetlobe bodo prikazane v konzoli.
+    Vrednosti svetlobe bodo izpisane v konzoli.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Programirajte nočno lučko.
     Light level: 253
     ```
 
-1. Spremenite nastavitve *Value* ali *Random*, da spreminjate nivo svetlobe nad in pod 300. LED se bo vklapljal in izklapljal.
+1. Spremenite *vrednost* ali nastavitve *naključnega delovanja* in tako spreminjajte raven svetlobe nad 300 in pod njo. LED-dioda se bo vklapljala in izklapljala.
 
-![LED v aplikaciji CounterFit se vklaplja in izklaplja glede na spremembe nivoja svetlobe](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![LED-dioda v aplikaciji CounterFit se vklaplja in izklaplja, ko se spreminja raven svetlobe](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 To kodo lahko najdete v mapi [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device).
+> 💁 To kodo najdete v mapi [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) .
 
-😀 Vaš program za nočno lučko je bil uspešen!
+😀 Uspešno ste izdelali program za nočno lučko!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

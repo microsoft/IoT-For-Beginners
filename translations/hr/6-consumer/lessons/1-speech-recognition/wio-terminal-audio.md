@@ -1,24 +1,24 @@
-# Snimanje zvuka - Wio Terminal
+# Snimanje zvuka – Wio Terminal
 
-U ovom dijelu lekcije napisat ćete kod za snimanje zvuka na svom Wio Terminalu. Snimanje zvuka kontrolirat će se pomoću jednog od gumba na vrhu Wio Terminala.
+U ovom ćete dijelu lekcije napisati kod za snimanje zvuka na uređaju Wio Terminal. Snimanjem zvuka upravljat će jedna od tipki na gornjoj strani uređaja Wio Terminal.
 
-## Programiranje uređaja za snimanje zvuka
+## Programirajte uređaj za snimanje zvuka
 
-Zvuk možete snimiti s mikrofona koristeći C++ kod. Wio Terminal ima samo 192KB RAM-a, što nije dovoljno za snimanje više od nekoliko sekundi zvuka. Međutim, ima 4MB flash memorije, koja se može koristiti za spremanje snimljenog zvuka.
+Zvuk možete snimati s pomoću mikrofona i koda u C++. Wio Terminal ima samo 192 KB RAM-a, što nije dovoljno za snimanje zvuka duljeg od nekoliko sekundi. Ima i 4 MB flash memorije, pa je možete upotrijebiti za spremanje snimljenog zvuka.
 
-Ugrađeni mikrofon snima analogni signal, koji se zatim pretvara u digitalni signal koji Wio Terminal može koristiti. Prilikom snimanja zvuka, podaci se moraju snimati u točno određenim vremenskim intervalima - na primjer, za snimanje zvuka na 16 kHz, zvuk se mora snimati točno 16.000 puta u sekundi, s jednakim razmacima između svakog uzorka. Umjesto da koristite svoj kod za to, možete koristiti kontroler za izravan pristup memoriji (DMAC). Ovo je sklop koji može snimiti signal i zapisati ga u memoriju, bez prekidanja koda koji se izvodi na procesoru.
+Ugrađeni mikrofon snima analogni signal, koji se pretvara u digitalni signal koji Wio Terminal može upotrebljavati. Prilikom snimanja zvuka podaci se moraju snimati u odgovarajućim vremenskim razmacima – primjerice, za snimanje zvuka pri 16 KHz zvuk se mora snimiti točno 16 000 puta u sekundi, s jednakim razmacima između svakog uzorka. Umjesto da to radi vaš kod, možete upotrijebiti kontroler izravnog pristupa memoriji (DMAC). To je sklop koji može snimiti signal s nekog mjesta i zapisati ga u memoriju, a da pritom ne prekida izvođenje koda na procesoru.
 
-✅ Pročitajte više o DMA na [stranici o izravnom pristupu memoriji na Wikipediji](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Pročitajte više o DMA-u na stranici [Izravni pristup memoriji na Wikipediji](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Zvuk s mikrofona ide u ADC, zatim u DMAC. DMAC zapisuje u jedan međuspremnik. Kada se taj međuspremnik napuni, obrađuje se, a DMAC zapisuje u drugi međuspremnik](../../../../../translated_images/hr/dmac-adc-buffers.4509aee49145c90b.webp)
+![Zvuk iz mikrofona šalje se u ADC, a zatim u DMAC. Podaci se zapisuju u jedan međuspremnik. Kad se taj međuspremnik napuni, obrađuje se, a DMAC počinje zapisivati u drugi međuspremnik](../../../../../translated_images/hr/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC može snimati zvuk s ADC-a u fiksnim intervalima, primjerice 16.000 puta u sekundi za zvuk od 16 kHz. Može zapisivati te snimljene podatke u unaprijed dodijeljeni memorijski međuspremnik, a kada se on napuni, obavještava vaš kod da ga obradi. Korištenje ovog međuspremnika može odgoditi snimanje zvuka, ali možete postaviti više međuspremnika. DMAC zapisuje u međuspremnik 1, a kada se on napuni, obavještava vaš kod da obradi međuspremnik 1, dok DMAC zapisuje u međuspremnik 2. Kada se međuspremnik 2 napuni, obavještava vaš kod i vraća se na zapisivanje u međuspremnik 1. Na taj način, sve dok obrađujete svaki međuspremnik u kraćem vremenu nego što je potrebno da se jedan napuni, nećete izgubiti podatke.
+DMAC može snimati zvuk iz ADC-a u pravilnim vremenskim razmacima, primjerice 16 000 puta u sekundi za zvuk od 16 KHz. Snimljene podatke može zapisati u unaprijed dodijeljeni međuspremnik u memoriji, a kad se on napuni, učiniti ga dostupnim vašem kodu za obradu. Upotreba ove memorije može odgoditi snimanje zvuka, no možete postaviti više međuspremnika. DMAC zapisuje u međuspremnik 1, a kad se on napuni, obavještava vaš kod da obradi međuspremnik 1, dok DMAC zapisuje u međuspremnik 2. Kad se međuspremnik 2 napuni, obavještava vaš kod i nastavlja zapisivati u međuspremnik 1. Tako nećete izgubiti podatke sve dok svaki međuspremnik obradite za manje vremena nego što je potrebno da se napuni.
 
-Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Flash memorija mora se zapisivati koristeći definirane adrese, specificirajući gdje i koliko zapisati, slično ažuriranju niza bajtova u memoriji. Flash memorija ima granularnost, što znači da operacije brisanja i zapisivanja ovise ne samo o fiksnoj veličini, već i o poravnanju s tom veličinom. Na primjer, ako je granularnost 4096 bajtova i zatražite brisanje na adresi 4200, moglo bi se izbrisati sve od adrese 4096 do 8192. To znači da kada zapisujete audio podatke u flash memoriju, to mora biti u ispravnim veličinama blokova.
+Nakon snimanja svakog međuspremnika, njegov se sadržaj može zapisati u flash memoriju. U flash memoriju zapisuje se na zadane adrese, uz navođenje mjesta i količine podataka za zapisivanje, slično ažuriranju polja bajtova u memoriji. Flash memorija ima određenu granularnost, što znači da se postupci brisanja i zapisivanja moraju izvoditi u blokovima fiksne veličine poravnatima s tom veličinom. Primjerice, ako je granularnost 4096 bajtova, a zatražite brisanje na adresi 4200, mogu se izbrisati svi podaci od adrese 4096 do 8192. To znači da se pri zapisivanju zvučnih podataka u flash memoriju oni moraju zapisivati u blokovima odgovarajuće veličine.
 
-### Zadatak - konfiguriranje flash memorije
+### Zadatak – konfiguriranje flash memorije
 
-1. Napravite potpuno novi projekt za Wio Terminal koristeći PlatformIO. Nazovite ovaj projekt `smart-timer`. Dodajte kod u funkciju `setup` za konfiguriranje serijskog porta.
+1. Izradite potpuno novi projekt za Wio Terminal uz PlatformIO. Nazovite projekt `smart-timer`. Dodajte kod u `setup` funkciju za konfiguriranje serijskog ulaza/izlaza.
 
 1. Dodajte sljedeće ovisnosti biblioteke u datoteku `platformio.ini` kako biste omogućili pristup flash memoriji:
 
@@ -28,16 +28,16 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Otvorite datoteku `main.cpp` i dodajte sljedeću direktivu za uključivanje biblioteke za flash memoriju na vrh datoteke:
+1. Otvorite datoteku `main.cpp` i dodajte na njezin vrh sljedeću direktivu include za biblioteku flash memorije:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD označava Serial Flash Universal Driver, biblioteku dizajniranu za rad sa svim čipovima flash memorije.
+    > 🎓 SFUD je kratica za Serial Flash Universal Driver, biblioteku namijenjenu radu sa svim čipovima flash memorije
 
-1. U funkciji `setup`, dodajte sljedeći kod za postavljanje biblioteke za flash memoriju:
+1. U funkciju `setup` dodajte sljedeći kod za postavljanje biblioteke za pohranu u flash memoriju:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,9 +46,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Ovaj kod se ponavlja dok se SFUD biblioteka ne inicijalizira, a zatim uključuje brzo čitanje. Ugrađena flash memorija može se pristupiti koristeći Queued Serial Peripheral Interface (QSPI), vrstu SPI kontrolera koji omogućuje kontinuirani pristup putem reda s minimalnim korištenjem procesora. Ovo omogućuje brže čitanje i zapisivanje u flash memoriju.
+    Ova se petlja izvršava dok se biblioteka SFUD ne inicijalizira, a zatim uključuje brzo čitanje. Ugrađenoj flash memoriji može se pristupiti putem serijskog perifernog sučelja s redom (QSPI), vrste SPI kontrolera koji omogućuje neprekidan pristup putem reda uz minimalnu upotrebu procesora. Zbog toga je čitanje iz flash memorije i zapisivanje u nju brže.
 
-1. Napravite novu datoteku u mapi `src` pod nazivom `flash_writer.h`.
+1. Izradite novu datoteku u mapi `src` pod nazivom `flash_writer.h`.
 
 1. Dodajte sljedeće na vrh ove datoteke:
 
@@ -59,9 +59,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     #include <sfud.h>
     ```
 
-    Ovo uključuje potrebne zaglavne datoteke, uključujući zaglavnu datoteku za SFUD biblioteku za interakciju s flash memorijom.
+    Ovdje se uključuje nekoliko potrebnih datoteka zaglavlja, među kojima je i datoteka zaglavlja biblioteke SFUD za rad s flash memorijom
 
-1. Definirajte klasu u ovom novom zaglavlju pod nazivom `FlashWriter`:
+1. U ovoj novoj datoteci zaglavlja definirajte klasu pod nazivom `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     };
     ```
 
-1. U privatni dio dodajte sljedeći kod:
+1. U odjeljak `private` dodajte sljedeći kod:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     const sfud_flash *_flash;
     ```
 
-    Ovo definira neka polja za međuspremnik koji će se koristiti za pohranu podataka prije zapisivanja u flash memoriju. Postoji niz bajtova `_sfudBuffer` za zapisivanje podataka, a kada se on napuni, podaci se zapisuju u flash memoriju. Polje `_sfudBufferPos` pohranjuje trenutnu lokaciju za zapisivanje u ovom međuspremniku, a `_sfudBufferWritePos` pohranjuje lokaciju u flash memoriji za zapisivanje. `_flash` je pokazivač na flash memoriju za zapisivanje - neki mikrokontroleri imaju više čipova flash memorije.
+    Ovdje se definiraju neka polja za međuspremnik u koji će se pohranjivati podaci prije zapisivanja u flash memoriju. Postoji polje bajtova, `_sfudBuffer`, u koje se zapisuju podaci. Kad se ono napuni, podaci se zapisuju u flash memoriju. Polje `_sfudBufferPos` pohranjuje trenutačnu lokaciju za zapisivanje u ovaj međuspremnik, a polje `_sfudBufferWritePos` pohranjuje lokaciju u flash memoriji na koju treba zapisivati. `_flash` pokazivač je na flash memoriju u koju treba zapisivati – neki mikrokontroleri imaju više čipova flash memorije.
 
-1. Dodajte sljedeću metodu u javni dio za inicijalizaciju ove klase:
+1. U odjeljak `public` dodajte sljedeću metodu za inicijalizaciju ove klase:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Ova metoda konfigurira flash memoriju na Wio Terminalu za zapisivanje i postavlja međuspremnike na temelju veličine bloka flash memorije. Ovo je u metodi `init`, a ne u konstruktoru, jer se mora pozvati nakon što je flash memorija postavljena u funkciji `setup`.
+    Ovim se konfigurira flash memorija u uređaju Wio Terminal u koju će se zapisivati te postavljaju međuspremnici prema veličini bloka flash memorije. Ovo je metoda `init` , a ne konstruktor, jer se mora pozvati nakon postavljanja flash memorije u funkciji `setup` .
 
-1. Dodajte sljedeći kod u javni dio:
+1. U odjeljak `public` dodajte sljedeći kod:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,13 +133,13 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Ovaj kod definira metode za zapisivanje bajtova u sustav za pohranu flash memorije. Funkcionira tako da zapisuje u međuspremnik u memoriji koji je odgovarajuće veličine za flash memoriju, a kada se on napuni, zapisuje se u flash memoriju, brišući sve postojeće podatke na toj lokaciji. Također postoji metoda `flushSfudBuffer` za zapisivanje nepotpunog međuspremnika, jer podaci koji se snimaju neće biti točno višekratnici veličine bloka, pa se završni dio podataka mora zapisati.
+    Ovaj kod definira metode za zapisivanje bajtova u sustav za pohranu u flash memoriji. Podaci se prvo zapisuju u međuspremnik u memoriji odgovarajuće veličine za flash memoriju. Kad se međuspremnik napuni, njegov se sadržaj zapisuje u flash memoriju, pri čemu se brišu svi postojeći podaci na toj lokaciji. Postoji i metoda `flushSfudBuffer` za zapisivanje nepotpunog međuspremnika jer snimljeni podaci neće biti točan višekratnik veličine bloka, pa je potrebno zapisati i završni dio podataka.
 
-    > 💁 Završni dio podataka zapisat će dodatne neželjene podatke, ali to je u redu jer će se čitati samo potrebni podaci.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Zadatak - postavljanje snimanja zvuka
+### Zadatak – postavljanje snimanja zvuka
 
-1. Napravite novu datoteku u mapi `src` pod nazivom `config.h`.
+1. Izradite novu datoteku u mapi `src` pod nazivom `config.h`.
 
 1. Dodajte sljedeće na vrh ove datoteke:
 
@@ -155,17 +155,17 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
 
     Ovaj kod postavlja neke konstante za snimanje zvuka.
 
-    | Konstanta             | Vrijednost | Opis |
-    | --------------------- | ---------: | - |
-    | RATE                  | 16000      | Brzina uzorkovanja zvuka. 16.000 je 16 kHz |
-    | SAMPLE_LENGTH_SECONDS | 4          | Duljina zvuka za snimanje. Postavljeno na 4 sekunde. Za dulje snimanje povećajte ovu vrijednost. |
-    | SAMPLES               | 64000      | Ukupan broj audio uzoraka koji će se snimiti. Postavljeno na brzinu uzorkovanja * broj sekundi |
-    | BUFFER_SIZE           | 128044     | Veličina međuspremnika za snimanje zvuka. Zvuk će se snimati kao WAV datoteka, koja ima 44 bajta zaglavlja, zatim 128.000 bajtova audio podataka (svaki uzorak ima 2 bajta) |
-    | ADC_BUF_LEN           | 1600       | Veličina međuspremnika za snimanje zvuka iz DMAC-a |
+    | Constant              | Value  | Description |
+    | --------------------- | -----: | - |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Ako smatrate da su 4 sekunde prekratke za zahtjev za tajmer, možete povećati vrijednost `SAMPLE_LENGTH_SECONDS`, a sve ostale vrijednosti će se ponovno izračunati.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Napravite novu datoteku u mapi `src` pod nazivom `mic.h`.
+1. Izradite novu datoteku u mapi `src` pod nazivom `mic.h`.
 
 1. Dodajte sljedeće na vrh ove datoteke:
 
@@ -178,9 +178,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     #include "flash_writer.h"
     ```
 
-    Ovo uključuje potrebne zaglavne datoteke, uključujući `config.h` i `FlashWriter` zaglavne datoteke.
+    Ovdje se uključuje nekoliko potrebnih datoteka zaglavlja, uključujući `config.h` i `FlashWriter` datoteke zaglavlja.
 
-1. Dodajte sljedeće za definiranje klase `Mic` koja može snimati s mikrofona:
+1. Dodajte sljedeće za definiranje klase `Mic` koja može snimati zvuk mikrofonom:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     Mic mic;
     ```
 
-    Ova klasa trenutno ima samo nekoliko polja za praćenje je li snimanje započelo i je li snimanje spremno za korištenje. Kada se DMAC postavi, kontinuirano zapisuje u memorijske međuspremnike, pa zastavica `_isRecording` određuje trebaju li se ti međuspremnici obrađivati ili ignorirati. Zastavica `_isRecordingReady` postavit će se kada se snimi potrebnih 4 sekunde zvuka. Polje `_writer` koristi se za spremanje audio podataka u flash memoriju.
+    Ova klasa trenutačno ima samo nekoliko polja za praćenje toga je li snimanje započelo i je li snimka spremna za upotrebu. Kad se postavi DMAC, on neprekidno zapisuje u međuspremnike u memoriji, pa zastavica `_isRecording` određuje treba li te podatke obraditi ili zanemariti. Zastavica `_isRecordingReady` postavit će se kad se snime potrebne 4 sekunde zvuka. Polje `_writer` upotrebljava se za spremanje zvučnih podataka u flash memoriju.
 
-    Zatim se deklarira globalna varijabla za instancu klase `Mic`.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Dodajte sljedeći kod u privatni dio klase `Mic`:
+1. Dodajte sljedeći kod u odjeljak `private` klase `Mic` :
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Ovaj kod definira metodu `configureDmaAdc` koja konfigurira DMAC, povezujući ga s ADC-om i postavljajući ga za popunjavanje dva različita međuspremnika naizmjenično, `_adc_buf_0` i `_adc_buf_1`.
+    Ovaj kod definira metodu `configureDmaAdc` koja konfigurira DMAC, povezuje ga s ADC-om i postavlja ga tako da popunjava dva naizmjenična međuspremnika, `_adc_buf_0` i `_adc_buf_0`.
 
-    > 💁 Jedan od nedostataka razvoja za mikrokontrolere je složenost koda potrebnog za interakciju s hardverom, jer vaš kod radi na vrlo niskoj razini, izravno komunicirajući s hardverom. Ovaj kod je složeniji nego što biste napisali za jednopločne ili stolna računala jer ne postoji operativni sustav koji bi pomogao. Postoje neke biblioteke koje to mogu pojednostaviti, ali i dalje postoji mnogo složenosti.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Ispod ovoga dodajte sljedeći kod:
+1. Ispod toga dodajte sljedeći kod:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Ovaj kod definira WAV zaglavlje kao strukturu koja zauzima 44 bajta memorije. U njega se upisuju detalji o brzini, veličini i broju kanala audio datoteke. Ovo zaglavlje se zatim zapisuje u flash memoriju.
+    Ovaj kod definira zaglavlje WAV datoteke kao strukturu koja zauzima 44 bajta memorije. U nju se upisuju podaci o frekvenciji uzorkovanja, veličini i broju kanala zvučne datoteke. To se zaglavlje zatim zapisuje u flash memoriju
 
-1. Ispod ovog koda dodajte sljedeće za deklariranje metode koja će se pozvati kada su audio međuspremnici spremni za obradu:
+1. Ispod ovog koda dodajte sljedeće za deklariranje metode koja će se pozvati kad zvučni međuspremnici budu spremni za obradu:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Audio međuspremnici su nizovi 16-bitnih cijelih brojeva koji sadrže zvuk iz ADC-a. ADC vraća 12-bitne neoznačene vrijednosti (0-1023), pa ih treba pretvoriti u 16-bitne označene vrijednosti, a zatim pretvoriti u 2 bajta za pohranu kao sirovi binarni podaci.
+    Zvučni međuspremnici polja su 16-bitnih cijelih brojeva koja sadrže zvuk iz ADC-a. ADC vraća 12-bitne vrijednosti bez predznaka (0-1023), pa ih je potrebno pretvoriti u 16-bitne vrijednosti s predznakom, a zatim u 2 bajta za pohranu kao sirovi binarni podaci.
 
-    Ti bajtovi se zapisuju u međuspremnike flash memorije. Zapisivanje počinje na indeksu 44 - ovo je pomak od 44 bajta zapisanih kao WAV zaglavlje. Nakon što se snime svi potrebni bajtovi za traženu duljinu zvuka, preostali podaci se zapisuju u flash memoriju.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. U javni dio klase `Mic` dodajte sljedeći kod:
+1. U odjeljak `public` klase `Mic` dodajte sljedeći kod:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Ovaj kod će pozvati DMAC kako bi vaš kod obradio međuspremnike. Provjerava ima li podataka za obradu i poziva metodu `audioCallback` s relevantnim međuspremnikom.
+    DMAC će pozvati ovaj kod kako bi vašem kodu javio da obradi međuspremnike. Provjerava postoje li podaci za obradu i poziva metodu `audioCallback` s odgovarajućim međuspremnikom.
 
-1. Izvan klase, nakon deklaracije `Mic mic;`, dodajte sljedeći kod:
+1. Izvan klase, nakon deklaracije `Mic mic;` dodajte sljedeći kod:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Funkcija `DMAC_1_Handler` pozvat će DMAC kada su međuspremnici spremni za obradu. Ova funkcija se pronalazi prema imenu, pa samo treba postojati da bi se pozvala.
+    DMAC će pozvati funkciju `DMAC_1_Handler` kad međuspremnici budu spremni za obradu. Funkcija se pronalazi prema nazivu, pa je za njezin poziv dovoljno da postoji.
 
-1. Dodajte sljedeće dvije metode u javni dio klase `Mic`:
+1. U odjeljak `public` klase `Mic` dodajte sljedeće dvije metode:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Metoda `init` sadrži kod za inicijalizaciju klase `Mic`. Ova metoda postavlja ispravan napon za pin mikrofona, postavlja flash memoriju, zapisuje WAV zaglavlje i konfigurira DMAC. Metoda `reset` resetira flash memoriju i ponovno zapisuje zaglavlje nakon što se zvuk snimi i iskoristi.
+    Metoda `init` sadrži kod za inicijalizaciju klase `Mic` . Ta metoda postavlja odgovarajući napon za pin mikrofona, postavlja program za zapisivanje u flash memoriju, zapisuje zaglavlje WAV datoteke i konfigurira DMAC. Metoda `reset` resetira flash memoriju i ponovno zapisuje zaglavlje nakon snimanja i upotrebe zvuka.
 
-### Zadatak - snimanje zvuka
+### Zadatak – snimanje zvuka
 
-1. U datoteci `main.cpp`, dodajte direktivu za uključivanje zaglavne datoteke `mic.h`:
+1. U datoteku `main.cpp` dodajte direktivu include za datoteku zaglavlja `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. U funkciji `setup`, inicijalizirajte gumb C. Snimanje zvuka započet će kada se pritisne ovaj gumb i trajat će 4 sekunde:
+1. U funkciji `setup` inicijalizirajte tipku C. Snimanje zvuka započet će pritiskom te tipke i trajat će 4 sekunde:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Ispod ovoga, inicijalizirajte mikrofon, a zatim ispišite na konzolu da je zvuk spreman za snimanje:
+1. Ispod toga inicijalizirajte mikrofon, a zatim ispišite u konzolu da je uređaj spreman za snimanje zvuka:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     Serial.println("Ready.");
     ```
 
-1. Iznad funkcije `loop`, definirajte funkciju za obradu snimljenog zvuka. Za sada ova funkcija ne radi ništa, ali kasnije u lekciji poslat će govor na pretvorbu u tekst:
+1. Iznad funkcije `loop` definirajte funkciju za obradu snimljenog zvuka. Za sada ne radi ništa, no kasnije će u ovoj lekciji poslati govor na pretvorbu u tekst:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-1. Dodajte sljedeće u funkciju `loop`:
+1. Dodajte sljedeće u funkciju `loop` :
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     }
     ```
 
-    Ovaj kod provjerava gumb C, i ako je pritisnut, a snimanje nije započelo, tada se polje `_isRecording` klase `Mic` postavlja na true. Ovo će uzrokovati da metoda `audioCallback` klase `Mic` pohranjuje zvuk dok se ne snimi 4 sekunde. Kada se snimi 4 sekunde zvuka, polje `_isRecording` postavlja se na false, a polje `_isRecordingReady` postavlja se na true. Ovo se zatim provjerava u funkciji `loop`, i kada je true, poziva se funkcija `processAudio`, a zatim se klasa `Mic` resetira.
+    Ovaj kod provjerava je li pritisnuta tipka C. Ako jest, a snimanje još nije započelo, polje `_isRecording` klase `Mic` postavlja se na true. To će uzrokovati da metoda `audioCallback` klase `Mic` pohranjuje zvuk dok se ne snime 4 sekunde. Nakon snimanja 4 sekunde zvuka polje `_isRecording` postavlja se na false, a polje `_isRecordingReady` na true. To se zatim provjerava u funkciji `loop` , a kad je vrijednost true, poziva se funkcija `processAudio` , a zatim se klasa mikrofona resetira.
 
-1. Sastavite ovaj kod, učitajte ga na svoj Wio Terminal i testirajte putem serijskog monitora. Pritisnite gumb C (onaj na lijevoj strani, najbliži prekidaču za uključivanje) i govorite. Snimit će se 4 sekunde zvuka.
+1. Izgradite ovaj kod, prenesite ga na Wio Terminal i isprobajte ga putem serijskog monitora. Pritisnite tipku C (onu s lijeve strane, najbližu prekidaču za napajanje)i govorite. Snimit će se 4 sekunde zvuka.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Nakon što se svaki međuspremnik snimi, može se zapisati u flash memoriju. Fla
     Starting recording...
     Finished recording
     ```
-💁 Ovaj kod možete pronaći u mapi [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
+
+> 💁 Ovaj kôd možete pronaći u [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) mapi.
+
 😀 Vaš program za snimanje zvuka bio je uspješan!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# Automatsko zalijevanje biljaka
+# Automatizirano zalijevanje biljaka
 
-![Sketchnote pregled ove lekcije](../../../../../translated_images/hr/lesson-7.30b5f577d3cb8e03.webp)
+![Pregled ove lekcije u obliku sketchnotea](../../../../../translated_images/hr/lesson-7.30b5f577d3cb8e03.webp)
 
-> Sketchnote autorice [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Sketchnote izradio/la [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za veći prikaz.
 
-Ova lekcija je dio [IoT za početnike Projekt 2 - Digitalna poljoprivreda serije](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) iz [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Ova je lekcija održana u sklopu serije [IoT for Beginners Project 2 - Digital Agriculture](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) na platformi [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![IoT pogonjeno automatsko zalijevanje biljaka](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
+[![Automatizirano zalijevanje biljaka uz IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
 ## Kviz prije predavanja
 
@@ -14,208 +14,210 @@ Ova lekcija je dio [IoT za početnike Projekt 2 - Digitalna poljoprivreda serije
 
 ## Uvod
 
-U prethodnoj lekciji naučili ste kako pratiti vlažnost tla. U ovoj lekciji naučit ćete kako izraditi osnovne komponente sustava za automatsko zalijevanje koji reagira na vlažnost tla. Također ćete naučiti o vremenskom aspektu - kako senzorima može trebati neko vrijeme da reagiraju na promjene i kako aktuatorima može trebati vremena da promijene svojstva koja senzori mjere.
+U prethodnoj ste lekciji naučili kako pratiti vlažnost tla. U ovoj ćete lekciji naučiti izraditi osnovne komponente automatiziranog sustava za zalijevanje koji reagira na vlažnost tla. Naučit ćete i o vremenskom usklađivanju – o tome kako senzorima može trebati neko vrijeme da reagiraju na promjene te kako aktuatorima može trebati vremena da promijene svojstva koja senzori mjere.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi:
 
-* [Upravljanje uređajima visoke snage s IoT uređajem niske snage](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Upravljanje relejem](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Upravljanje biljkom putem MQTT-a](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Vremensko usklađivanje senzora i aktuatora](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Dodavanje vremenskog usklađivanja na vaš poslužitelj za upravljanje biljkama](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Upravljanje uređajima velike snage pomoću IoT uređaja male snage](#control-high-power-devices-from-a-low-power-iot-device)
+* [Upravljanje relejem](#control-a-relay)
+* [Upravljanje biljkom putem MQTT-a](#control-a-relay)
+* [Vremensko usklađivanje senzora i aktuatora](#sensor-and-actuator-timing)
+* [Dodavanje vremenskog usklađivanja poslužitelju za upravljanje biljkom](#add-timing-to-your-plant-control-server)
 
-## Upravljanje uređajima visoke snage s IoT uređajem niske snage
+## Upravljanje uređajima velike snage pomoću IoT uređaja male snage
 
-IoT uređaji koriste napon niske razine. Iako je to dovoljno za senzore i aktuatora niske snage poput LED-ica, to je premalo za upravljanje većim hardverom, poput pumpe za vodu koja se koristi za navodnjavanje. Čak i male pumpe koje biste mogli koristiti za sobne biljke troše previše struje za IoT razvojni komplet i mogle bi oštetiti ploču.
+IoT uređaji koriste nizak napon. Iako je to dovoljno za senzore i aktuatore male snage, kao što su LED-ice, napon je prenizak za upravljanje većom opremom, primjerice pumpom za vodu koja se koristi za navodnjavanje. Čak i male pumpe koje biste mogli koristiti za sobne biljke troše previše struje za IoT razvojni komplet i mogle bi ga pregorjeti.
 
-> 🎓 Struja, mjerena u amperima (A), predstavlja količinu električne energije koja prolazi kroz krug. Napon pruža potisak, dok struja pokazuje koliko se energije potiskuje. Više o struji možete pročitati na [stranici o električnoj struji na Wikipediji](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Struja, mjerena u amperima (A), količina je elektriciteta koja prolazi kroz strujni krug. Napon stvara potisak, a struja označava koliki se potisak ostvaruje. Više o struji možete pročitati na stranici Wikipedije o [električnoj struji](https://wikipedia.org/wiki/Electric_current).
 
-Rješenje za ovo je povezivanje pumpe na vanjski izvor napajanja i korištenje aktuatora za uključivanje pumpe, slično kao što biste uključili svjetlo. Potrebna je mala količina energije (u obliku energije vašeg tijela) da prstom pritisnete prekidač, čime se svjetlo povezuje s mrežnim napajanjem od 110V/240V.
+Rješenje je povezati pumpu s vanjskim izvorom napajanja i pomoću aktuatora uključivati pumpu, slično kao što biste uključili svjetlo. Za to je potrebna tek sićušna količina energije (u obliku energije u vašem tijelu) da prstom prebacite prekidač, čime se svjetlo povezuje s električnom mrežom napona od 110 V/do 240 V.
 
-![Prekidač uključuje napajanje za svjetlo](../../../../../translated_images/hr/light-switch.760317ad6ab8bd6d.webp)
+![Prekidač uključuje napajanje svjetla](../../../../../translated_images/hr/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Mrežna struja](https://wikipedia.org/wiki/Mains_electricity) odnosi se na električnu energiju koja se isporučuje kućama i poslovnim prostorima putem nacionalne infrastrukture u mnogim dijelovima svijeta.
+> 🎓 [Električna mreža](https://wikipedia.org/wiki/Mains_electricity) označava električnu energiju koja se u mnogim dijelovima svijeta putem nacionalne infrastrukture isporučuje kućanstvima i poslovnim subjektima.
 
-✅ IoT uređaji obično pružaju 3.3V ili 5V, s manje od 1 ampera (1A) struje. Usporedite to s mrežnom strujom koja je najčešće na 230V (120V u Sjevernoj Americi i 100V u Japanu) i može napajati uređaje koji troše 30A.
+✅ IoT uređaji obično mogu osigurati napon od 3,3 V ili 5 V, uz struju manju od 1 A (1 A) struje. Usporedite to s električnom mrežom, koja najčešće osigurava napon od 230 V (120 V u Sjevernoj Americi i 100 V u Japanu), a može napajati uređaje koji troše 30 A.
 
 Postoji niz aktuatora koji to mogu učiniti, uključujući mehaničke uređaje koje možete pričvrstiti na postojeće prekidače i koji oponašaju prst koji ih uključuje. Najpopularniji je relej.
 
 ### Releji
 
-Relej je elektromehanički prekidač koji pretvara električni signal u mehanički pokret koji uključuje prekidač. Osnova releja je elektromagnet.
+Relej je elektromehanički prekidač koji električni signal pretvara u mehanički pokret kojim se uključuje prekidač. Osnovni dio releja je elektromagnet.
 
-> 🎓 [Elektromagneti](https://wikipedia.org/wiki/Electromagnet) su magneti koji se stvaraju prolaskom električne struje kroz zavojnicu žice. Kada je struja uključena, zavojnica postaje magnetizirana. Kada je struja isključena, zavojnica gubi magnetizam.
+> 🎓 [Elektromagneti](https://wikipedia.org/wiki/Electromagnet) magneti su koji nastaju propuštanjem električne struje kroz zavojnicu žice. Kad se struja uključi, zavojnica se magnetizira. Kad se struja isključi, zavojnica gubi magnetska svojstva.
 
-![Kada je uključen, elektromagnet stvara magnetsko polje, uključujući prekidač za izlazni krug](../../../../../translated_images/hr/relay-on.4db16a0fd6b66926.webp)
+![Kad je uključen, elektromagnet stvara magnetsko polje koje uključuje prekidač izlaznog strujnog kruga](../../../../../translated_images/hr/relay-on.4db16a0fd6b66926.webp)
 
-U releju, kontrolni krug napaja elektromagnet. Kada je elektromagnet uključen, povlači polugu koja pomiče prekidač, zatvarajući par kontakata i dovršavajući izlazni krug.
+U releju upravljački strujni krug napaja elektromagnet. Kad je elektromagnet uključen, privlači polugu koja pomiče prekidač, zatvara par kontakata i dovršava izlazni strujni krug.
 
-![Kada je isključen, elektromagnet ne stvara magnetsko polje, isključujući prekidač za izlazni krug](../../../../../translated_images/hr/relay-off.c34a178a2960fecd.webp)
+![Kad je isključen, elektromagnet ne stvara magnetsko polje, pa se prekidač izlaznog strujnog kruga isključuje](../../../../../translated_images/hr/relay-off.c34a178a2960fecd.webp)
 
-Kada je kontrolni krug isključen, elektromagnet se isključuje, oslobađajući polugu i otvarajući kontakte, isključujući izlazni krug. Releji su digitalni aktuatori - visoki signal prema releju ga uključuje, niski signal ga isključuje.
+Kad je upravljački strujni krug isključen, isključuje se i elektromagnet, čime se poluga otpušta, kontakti otvaraju, a izlazni strujni krug isključuje. Releji su digitalni aktuatori – visoki signal uključuje relej, a niski ga isključuje.
 
-Izlazni krug može se koristiti za napajanje dodatnog hardvera, poput sustava za navodnjavanje. IoT uređaj može uključiti relej, dovršavajući izlazni krug koji napaja sustav za navodnjavanje, i biljke se zalijevaju. IoT uređaj zatim može isključiti relej, prekidajući napajanje sustava za navodnjavanje, isključujući vodu.
+Izlazni strujni krug može se upotrijebiti za napajanje dodatne opreme, primjerice sustava za navodnjavanje. IoT uređaj može uključiti relej i tako dovršiti izlazni strujni krug koji napaja sustav za navodnjavanje, čime se biljke zalijevaju. Zatim IoT uređaj može isključiti relej, prekinuti napajanje sustava za navodnjavanje i zaustaviti dovod vode.
 
-![Relej se uključuje, uključujući pumpu koja šalje vodu biljci](../../../../../images/strawberry-pump.gif)
+![Relej se uključuje i pokreće pumpu koja šalje vodu biljci](../../../../../images/strawberry-pump.gif)
 
-U videu iznad, relej se uključuje. LED na releju svijetli kako bi pokazao da je uključen (neke ploče releja imaju LED-ice koje pokazuju je li relej uključen ili isključen), a napajanje se šalje pumpi, uključujući je i pumpajući vodu u biljku.
+U gornjem se videozapisu uključuje relej. LED-ica na releju svijetli kako bi pokazala da je relej uključen (neke relejne pločice imaju LED-ice koje pokazuju je li relej uključen ili isključen), a napajanje se šalje pumpi, koja se uključuje i pumpa vodu biljci.
 
-> 💁 Releji se također mogu koristiti za prebacivanje između dva izlazna kruga umjesto uključivanja i isključivanja jednog. Kako se poluga pomiče, pomiče prekidač s dovršavanja jednog izlaznog kruga na dovršavanje drugog izlaznog kruga, obično dijeleći zajedničku vezu napajanja ili zajedničku uzemljenje.
+> 💁 Releji se mogu koristiti i za prebacivanje između dvaju izlaznih strujnih krugova, umjesto za uključivanje i isključivanje jednoga. Dok se poluga pomiče, ona prebacuje prekidač s dovršavanja jednog izlaznog strujnog kruga na dovršavanje drugog, koji obično dijele zajednički priključak napajanja ili zajedničku uzemljenu vezu.
 
-✅ Istražite: Postoji više vrsta releja, s razlikama poput toga uključuje li kontrolni krug relej kada je napajanje primijenjeno ili ga isključuje, ili s više izlaznih krugova. Saznajte više o tim različitim vrstama.
+✅ Istražite: Postoji više vrsta releja, a razlikuju se, primjerice, po tome uključuje li se relej ili isključuje kad se napaja upravljački strujni krug te po broju izlaznih strujnih krugova. Istražite te različite vrste.
 
-Kada se poluga pomiče, obično možete čuti kako stvara kontakt s elektromagnetom uz jasno definiran zvuk klika.
+Kad se poluga pomakne, obično možete čuti jasno određeni klik kojim dolazi u dodir s elektromagnetom.
 
-> 💁 Relej se može spojiti tako da stvaranje veze zapravo prekida napajanje releja, isključujući relej, što zatim šalje napajanje natrag na relej ponovno ga uključujući, i tako dalje. To znači da će relej klikati nevjerojatno brzo stvarajući zujanje. Ovako su radila neka od prvih zvona na vratima.
+> 💁 Relej se može ožičiti tako da uspostavljanje veze zapravo prekine napajanje releja i isključi ga, što zatim ponovno šalje napajanje releju i uključuje ga, i tako dalje. Zbog toga relej klikće iznimno brzo i zuji. Tako su radila neka od prvih zvona na električnim kućnim zvoncima.
 
-### Snaga releja
+### Napajanje releja
 
-Elektromagnetu nije potrebno puno energije za aktivaciju i povlačenje poluge, može se kontrolirati pomoću 3.3V ili 5V izlaza s IoT razvojnog kompleta. Izlazni krug može nositi puno više energije, ovisno o releju, uključujući mrežni napon ili čak veće razine snage za industrijsku upotrebu. Na taj način IoT razvojni komplet može kontrolirati sustav za navodnjavanje, od male pumpe za jednu biljku do masivnog industrijskog sustava za cijelu komercijalnu farmu.
+Elektromagnetu nije potrebno mnogo energije da bi se aktivirao i povukao polugu; njime se može upravljati izlazom od 3,3 V ili 5 V iz IoT razvojnog kompleta. Izlazni strujni krug može provoditi mnogo veću snagu, ovisno o releju, uključujući mrežni napon ili čak još veće razine snage za industrijsku upotrebu. Tako IoT razvojni komplet može upravljati sustavom za navodnjavanje, od male pumpe za jednu biljku do golemog industrijskog sustava za cijelu komercijalnu farmu.
 
-![Grove relej s označenim kontrolnim krugom, izlaznim krugom i relejem](../../../../../translated_images/hr/grove-relay-labelled.293e068f5c3c2a19.webp)
+![Grove relej s oznakama upravljačkog strujnog kruga, izlaznog strujnog kruga i releja](../../../../../translated_images/hr/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Slika iznad prikazuje Grove relej. Kontrolni krug povezuje se s IoT uređajem i uključuje ili isključuje relej koristeći 3.3V ili 5V. Izlazni krug ima dva terminala, bilo koji može biti napajanje ili uzemljenje. Izlazni krug može podnijeti do 250V pri 10A, što je dovoljno za niz uređaja na mrežno napajanje. Možete nabaviti releje koji mogu podnijeti još veće razine snage.
+Na gornjoj je slici prikazan Grove relej. Upravljački strujni krug povezuje se s IoT uređajem i uključuje ili isključuje relej pomoću napona od 3,3 V ili 5 V. Izlazni strujni krug ima dva priključka; bilo koji od njih može biti priključak napajanja ili uzemljenja. Izlazni strujni krug može podnijeti do 250 V pri 10 A, što je dovoljno za niz uređaja koji se napajaju iz električne mreže. Dostupni su i releji koji mogu podnijeti još veće razine snage.
 
 ![Pumpa spojena preko releja](../../../../../translated_images/hr/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-Na slici iznad, napajanje se isporučuje pumpi putem releja. Crvena žica povezuje +5V terminal USB napajanja s jednim terminalom izlaznog kruga releja, a druga crvena žica povezuje drugi terminal izlaznog kruga s pumpom. Crna žica povezuje pumpu s uzemljenjem na USB napajanju. Kada se relej uključi, dovršava krug, šaljući 5V na pumpu, uključujući pumpu.
+Na gornjoj je slici pumpa napajana preko releja. Crvena žica povezuje priključak +5 V USB izvora napajanja s jednim priključkom izlaznog strujnog kruga releja, a druga crvena žica povezuje drugi priključak izlaznog strujnog kruga s pumpom. Crna žica povezuje pumpu s uzemljenjem USB izvora napajanja. Kad se relej uključi, zatvara strujni krug, šalje 5 V pumpi i uključuje je.
 
 ## Upravljanje relejem
 
-Možete upravljati relejem s vašeg IoT razvojnog kompleta.
+Relejem možete upravljati sa svojeg IoT razvojnog kompleta.
 
-### Zadatak - upravljanje relejem
+### Zadatak – upravljanje relejem
 
-Prođite kroz odgovarajući vodič za upravljanje relejem pomoću vašeg IoT uređaja:
+Slijedite odgovarajući vodič za upravljanje relejem pomoću IoT uređaja:
 
-* [Arduino - Wio Terminal](wio-terminal-relay.md)
-* [Jednopločno računalo - Raspberry Pi](pi-relay.md)
-* [Jednopločno računalo - Virtualni uređaj](virtual-device-relay.md)
+* [Arduino – Wio Terminal](wio-terminal-relay.md)
+* [Računalo s jednom pločom – Raspberry Pi](pi-relay.md)
+* [Računalo s jednom pločom – virtualni uređaj](virtual-device-relay.md)
 
 ## Upravljanje biljkom putem MQTT-a
 
-Do sada je vaš relej kontroliran izravno od strane IoT uređaja na temelju jednog očitanja vlažnosti tla. U komercijalnom sustavu za navodnjavanje, logika upravljanja bit će centralizirana, omogućujući donošenje odluka o zalijevanju koristeći podatke s više senzora i omogućujući promjene konfiguracije na jednom mjestu. Kako biste to simulirali, možete upravljati relejem putem MQTT-a.
+Dosad ste relejem upravljali izravno s pomoću IoT uređaja, na temelju jednog očitanja vlažnosti tla. U komercijalnom sustavu za navodnjavanje upravljačka bi logika bila centralizirana, pa bi mogla donositi odluke o zalijevanju na temelju podataka s više senzora i omogućiti promjenu konfiguracije na jednom mjestu. Da biste to simulirali, relejem možete upravljati putem MQTT-a.
 
-### Zadatak - upravljanje relejem putem MQTT-a
+### Zadatak – upravljanje relejem putem MQTT-a
 
-1. Dodajte odgovarajuće MQTT biblioteke/pip pakete i kod u svoj projekt `soil-moisture-sensor` za povezivanje s MQTT-om. Nazovite ID klijenta kao `soilmoisturesensor_client` s prefiksom vašeg ID-a.
+1. Dodajte odgovarajuće MQTT biblioteke/pip pakete i kôd u svoj `soil-moisture-sensor` projekt za povezivanje s MQTT-om. ID klijenta nazovite `soilmoisturesensor_client` svojim ID-jem kao prefiksom.
 
-    > ⚠️ Možete se referirati na [upute za povezivanje s MQTT-om u projektu 1, lekcija 4 ako je potrebno](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
+    > ⚠️ Ako je potrebno, pogledajte [upute za povezivanje s MQTT-om u projektu 1, lekciji 4](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Dodajte odgovarajući kod uređaja za slanje telemetrije s postavkama vlažnosti tla. Za poruku telemetrije, nazovite svojstvo `soil_moisture`.
+1. Dodajte odgovarajući kôd uređaja za slanje telemetrije s postavkama vlažnosti tla. Svojstvo u poruci telemetrije nazovite `soil_moisture`.
 
-    > ⚠️ Možete se referirati na [upute za slanje telemetrije na MQTT u projektu 1, lekcija 4 ako je potrebno](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
+    > ⚠️ Ako je potrebno, pogledajte [upute za slanje telemetrije putem MQTT-a u projektu 1, lekciji 4](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Kreirajte lokalni poslužiteljski kod za pretplatu na telemetriju i slanje naredbe za upravljanje relejem u mapi nazvanoj `soil-moisture-sensor-server`. Nazovite svojstvo u poruci naredbe `relay_on`, i postavite ID klijenta kao `soilmoisturesensor_server` s prefiksom vašeg ID-a. Zadržite istu strukturu kao kod poslužitelja koji ste napisali za projekt 1, lekcija 4 jer ćete kasnije dodavati ovaj kod.
+1. Izradite lokalni kôd poslužitelja za pretplatu na telemetriju i slanje naredbe za upravljanje relejem u mapu nazvanu `soil-moisture-sensor-server`. Nazovite svojstvo u poruci naredbe `relay_on`, a ID klijenta postavite na `soilmoisturesensor_server` svoj ID kao prefiks. Zadržite istu strukturu kao u kôdu poslužitelja koji ste napisali za projekt 1, lekciju 4 jer ćete taj kôd kasnije u ovoj lekciji nadograditi.
 
-    > ⚠️ Možete se referirati na [upute za slanje telemetrije na MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) i [slanje naredbi putem MQTT-a](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) u projektu 1, lekcija 4 ako je potrebno.
+    > ⚠️ Ako je potrebno, pogledajte [upute za slanje telemetrije putem MQTT-a](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) i [slanje naredbi putem MQTT-a](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) u projektu 1, lekciji 4.
 
-1. Dodajte odgovarajući kod uređaja za upravljanje relejem iz primljenih naredbi, koristeći svojstvo `relay_on` iz poruke. Pošaljite true za `relay_on` ako je `soil_moisture` veći od 450, inače pošaljite false, isto kao logika koju ste dodali za IoT uređaj ranije.
+1. Dodajte odgovarajući kôd uređaja za upravljanje relejem pomoću primljenih naredbi, koristeći `relay_on` svojstvo iz poruke. Pošaljite vrijednost true ako je `relay_on` veći od `soil_moisture` 450; u suprotnom pošaljite vrijednost false, kao i u logici koju ste ranije dodali za IoT uređaj.
 
-    > ⚠️ Možete se referirati na [upute za odgovaranje na naredbe iz MQTT-a u projektu 1, lekcija 4 ako je potrebno](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
+    > ⚠️ Ako je potrebno, pogledajte [upute za reagiranje na naredbe primljene putem MQTT-a u projektu 1, lekciji 4](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Ovaj kod možete pronaći u mapi [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt).
+> 💁 Ovaj kôd možete pronaći u mapi [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) .
 
-Provjerite je li kod pokrenut na vašem uređaju i lokalnom poslužitelju, i testirajte ga mijenjanjem razine vlažnosti tla, bilo promjenom vrijednosti koje šalje virtualni senzor ili promjenom razine vlage tla dodavanjem vode ili uklanjanjem senzora iz tla.
+Provjerite radi li kôd na vašem uređaju i lokalnom poslužitelju te ga isprobajte mijenjanjem razine vlažnosti tla. To možete učiniti promjenom vrijednosti koje šalje virtualni senzor ili promjenom vlažnosti tla dodavanjem vode ili vađenjem senzora iz tla.
 
 ## Vremensko usklađivanje senzora i aktuatora
 
-U lekciji 3 izradili ste noćno svjetlo - LED-icu koja se uključuje čim senzor svjetla detektira nisku razinu svjetlosti. Senzor svjetla detektirao je promjenu razine svjetlosti trenutno, a uređaj je mogao brzo reagirati, ograničen samo duljinom kašnjenja u funkciji `loop` ili `while True:` petlji. Kao IoT programer, ne možete uvijek računati na tako brz povratni ciklus.
+U trećoj ste lekciji izradili noćno svjetlo – LED-icu koja se uključuje čim svjetlosni senzor otkrije nisku razinu svjetlosti. Svjetlosni senzor odmah je otkrivao promjenu razine svjetlosti, a uređaj je mogao brzo reagirati; ograničavalo ga je samo trajanje odgode u funkciji `loop` ili u petlji `while True:` . Kao razvojni inženjer za IoT ne možete se uvijek osloniti na tako brz povratni ciklus.
 
 ### Vremensko usklađivanje za vlažnost tla
 
-Ako ste radili prethodnu lekciju o vlažnosti tla koristeći fizički senzor, mogli ste primijetiti da je trebalo nekoliko sekundi da očitanje vlažnosti tla padne nakon što ste zalili biljku. Ovo nije zato što je senzor spor, već zato što vodi treba vremena da se upije kroz tlo.
-💁 Ako ste zalijevali preblizu senzoru, možda ste primijetili da je očitanje brzo palo, a zatim se ponovno povećalo - to je uzrokovano time što se voda blizu senzora širi kroz ostatak tla, smanjujući vlagu tla u blizini senzora.
-![Mjerenje vlažnosti tla od 658 ne mijenja se tijekom zalijevanja, već pada na 320 nakon zalijevanja kada voda prodre kroz tlo](../../../../../translated_images/hr/soil-moisture-travel.a0e31af222cf1438.webp)
+Ako ste prethodnu lekciju o vlažnosti tla radili pomoću fizičkog senzora, primijetili ste da je trebalo nekoliko sekundi da očitanje vlažnosti tla padne nakon što ste zalili biljku. Razlog nije sporost senzora, nego to što je potrebno vrijeme da voda prožme tlo.
 
-Na gornjem dijagramu očitanje vlažnosti tla pokazuje 658. Biljka se zalijeva, ali ovo očitanje se ne mijenja odmah jer voda još nije stigla do senzora. Zalijevanje može završiti prije nego što voda stigne do senzora, a vrijednost se smanji kako bi odražavala novu razinu vlažnosti.
+> 💁 Ako ste zalili biljku preblizu senzoru, možda ste primijetili da očitanje brzo padne, a zatim ponovno poraste – to uzrokuje voda u blizini senzora koja se širi ostatkom tla i smanjuje vlažnost tla uz senzor.
 
-Ako biste pisali kod za upravljanje sustavom navodnjavanja putem releja na temelju razine vlažnosti tla, trebali biste uzeti u obzir ovo kašnjenje i implementirati pametnije vremensko upravljanje u svoj IoT uređaj.
+![Očitanje vlažnosti tla od 658 ne mijenja se tijekom zalijevanja; pada na 320 tek nakon što voda prožme tlo](../../../../../translated_images/hr/soil-moisture-travel.a0e31af222cf1438.webp)
 
-✅ Odvojite trenutak da razmislite kako biste to mogli učiniti.
+Na gornjem dijagramu očitanje vlažnosti tla iznosi 658. Biljka se zalijeva, no očitanje se ne mijenja odmah jer voda još nije stigla do senzora. Zalijevanje može završiti i prije nego što voda stigne do senzora i vrijednost se smanji kako bi odražavala novu razinu vlažnosti.
 
-### Upravljanje vremenom senzora i aktuatora
+Kad biste pisali kôd za upravljanje sustavom za navodnjavanje putem releja na temelju razine vlažnosti tla, morali biste uzeti u obzir to kašnjenje i dodati pametnije vremensko usklađivanje u svoj IoT uređaj.
 
-Zamislite da ste dobili zadatak izgraditi sustav navodnjavanja za farmu. Na temelju vrste tla, idealna razina vlažnosti tla za uzgojene biljke odgovara analognom očitanju napona od 400-450.
+✅ Zastanite na trenutak i razmislite kako biste to mogli učiniti.
 
-Mogli biste programirati uređaj na isti način kao noćno svjetlo - dok god senzor očitava iznad 450, uključite relej kako biste uključili pumpu. Problem je što vodi treba neko vrijeme da stigne od pumpe, kroz tlo, do senzora. Senzor će zaustaviti vodu kada otkrije razinu od 450, ali razina vode će nastaviti padati dok se pumpana voda upija kroz tlo. Krajnji rezultat je rasipanje vode i rizik od oštećenja korijena.
+### Upravljanje vremenskim usklađivanjem senzora i aktuatora
 
-✅ Zapamtite - previše vode može biti jednako loše za biljke kao i premalo, a također troši dragocjeni resurs.
+Zamislite da ste dobili zadatak izraditi sustav za navodnjavanje farme. Utvrđeno je da idealna razina vlažnosti tla za uzgajane biljke, ovisno o vrsti tla, odgovara analognom očitanju napona od 400 do 450.
 
-Bolje rješenje je razumjeti da postoji kašnjenje između uključivanja aktuatora i promjene svojstva koje senzor očitava. To znači da senzor ne samo da treba pričekati neko vrijeme prije nego što ponovno izmjeri vrijednost, već aktuator treba biti isključen neko vrijeme prije nego što se izvrši sljedeće mjerenje senzora.
+Uređaj biste mogli programirati kao noćno svjetlo: dok senzor očitava vrijednost veću od 450, uključuje relej koji pokreće pumpu. Problem je u tome što vodi treba neko vrijeme da iz pumpe prođe kroz tlo i stigne do senzora. Senzor će zaustaviti dovod vode kad otkrije vrijednost 450, ali će očitanje nastaviti padati dok voda koju je pumpa ispumpala upija u tlo. Rezultat je rasipanje vode i opasnost od oštećenja korijena.
 
-Koliko dugo relej treba biti uključen svaki put? Bolje je biti oprezan i uključiti relej na kratko vrijeme, zatim pričekati da se voda upije, pa ponovno provjeriti razinu vlažnosti. Uostalom, uvijek možete ponovno uključiti pumpu kako biste dodali više vode, ali ne možete ukloniti vodu iz tla.
+✅ Zapamtite – previše vode biljkama može biti jednako štetno kao i premalo, a pritom se rasipa dragocjen resurs.
 
-> 💁 Ovakva kontrola vremena vrlo je specifična za IoT uređaj koji gradite, svojstvo koje mjerite te senzore i aktuatore koji se koriste.
+Bolje je rješenje razumjeti da postoji odgoda između uključivanja aktuatora i promjene svojstva koje senzor očitava. To znači da senzor treba pričekati prije ponovnog mjerenja vrijednosti, ali i da se aktuator mora isključiti neko vrijeme prije sljedećeg mjerenja senzorom.
 
-![Biljka jagode povezana s vodom putem pumpe, pri čemu je pumpa povezana s relejem. Relej i senzor vlažnosti tla u biljci povezani su s Raspberry Pi-jem](../../../../../translated_images/hr/strawberry-with-pump.b410fc72ac6aabad.webp)
+Koliko dugo relej treba biti uključen svaki put? Bolje je biti oprezan i uključiti relej samo nakratko, zatim pričekati da voda prodre kroz tlo, pa ponovno provjeriti razinu vlage. Uostalom, uvijek ga možete ponovno uključiti kako biste dodali još vode, ali vodu ne možete ukloniti iz tla.
 
-Na primjer, imam biljku jagode sa senzorom vlažnosti tla i pumpom kojom upravlja relej. Primijetio sam da kada dodam vodu, treba oko 20 sekundi da se očitanje vlažnosti tla stabilizira. To znači da moram isključiti relej i pričekati 20 sekundi prije nego što provjerim razinu vlažnosti. Radije bih imao premalo vode nego previše - uvijek mogu ponovno uključiti pumpu, ali ne mogu izvaditi vodu iz biljke.
+> 💁 Ovakvo vremensko upravljanje vrlo je specifično za IoT uređaj koji izrađujete, svojstvo koje mjerite te korištene senzore i aktuatore.
 
-![Korak 1, uzmi mjerenje. Korak 2, dodaj vodu. Korak 3, pričekaj da voda prodre kroz tlo. Korak 4, ponovno uzmi mjerenje](../../../../../translated_images/hr/soil-moisture-delay.865f3fae206db01d.webp)
+![Biljka jagode spojena na vodu putem pumpe, pri čemu je pumpa spojena na relej. Relej i senzor vlažnosti tla u biljci spojeni su na Raspberry Pi](../../../../../translated_images/hr/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-To znači da bi najbolji proces bio ciklus zalijevanja koji izgleda ovako:
+Primjerice, imam biljku jagode sa senzorom vlažnosti tla i pumpom kojom upravlja relej. Primijetio sam da nakon dodavanja vode treba oko 20 sekundi da se očitanje vlažnosti tla stabilizira. To znači da moram isključiti relej i pričekati 20 sekundi prije provjere razine vlage. Radije bih dodao premalo vode nego previše — pumpu uvijek mogu ponovno uključiti, ali vodu ne mogu ukloniti iz biljke.
+
+![Korak 1: izmjerite vrijednost. Korak 2: dodajte vodu. Korak 3: pričekajte da voda prodre kroz tlo. Korak 4: ponovno izmjerite vrijednost](../../../../../translated_images/hr/soil-moisture-delay.865f3fae206db01d.webp)
+
+To znači da bi najbolji postupak bio ciklus zalijevanja otprilike ovakav:
 
 * Uključite pumpu na 5 sekundi
 * Pričekajte 20 sekundi
 * Provjerite vlažnost tla
-* Ako je razina još uvijek iznad potrebne, ponovite gore navedene korake
+* Ako je razina i dalje viša od potrebne, ponovite prethodne korake
 
-5 sekundi moglo bi biti predugo za pumpu, pogotovo ako su razine vlažnosti samo malo iznad potrebne razine. Najbolji način da saznate koje vrijeme koristiti je isprobati, zatim prilagoditi kada imate podatke senzora, uz stalnu povratnu petlju. To čak može dovesti do preciznijeg vremenskog upravljanja, poput uključivanja pumpe na 1 sekundu za svakih 100 iznad potrebne vlažnosti tla, umjesto fiksnih 5 sekundi.
+Pet sekundi može biti predugo za pumpu, osobito ako je razina vlage tek neznatno viša od potrebne. Najbolji način da utvrdite koje vrijeme upotrijebiti jest isprobati ga, a zatim ga prilagoditi na temelju podataka senzora uz stalnu povratnu spregu. Tako možete postići i preciznije vremensko upravljanje, primjerice uključivati pumpu na 1 s za svakih 100 jedinica iznad potrebne vlažnosti tla, umjesto da uvijek koristite fiksnih 5 sekundi.
 
-✅ Istražite: Postoje li drugi vremenski čimbenici koje treba uzeti u obzir? Može li se biljka zalijevati bilo kada kada je vlažnost tla preniska, ili postoje određena doba dana koja su dobra i loša za zalijevanje biljaka?
+✅ Istražite: Postoje li još neka vremenska ograničenja? Može li se biljka zalijevati kad god je vlažnost tla preniska ili postoje određena doba dana koja su pogodna ili nepogodna za zalijevanje biljaka?
 
-> 💁 Prognoze vremena također se mogu uzeti u obzir pri upravljanju automatiziranim sustavima zalijevanja za vanjski uzgoj. Ako se očekuje kiša, zalijevanje se može odgoditi dok kiša ne završi. U tom trenutku tlo može biti dovoljno vlažno da ne treba zalijevanje, što je mnogo učinkovitije nego trošiti vodu zalijevanjem neposredno prije kiše.
+> 💁 Pri upravljanju automatiziranim sustavima za zalijevanje biljaka na otvorenom mogu se uzeti u obzir i vremenske prognoze. Ako se očekuje kiša, zalijevanje se može odgoditi dok kiša ne prestane. Tada bi tlo moglo biti dovoljno vlažno pa ga neće trebati zalijevati, što je mnogo učinkovitije nego trošiti vodu zalijevanjem neposredno prije kiše.
 
-## Dodajte vremensko upravljanje svom poslužitelju za kontrolu biljaka
+## Dodajte vremensko upravljanje poslužitelju za upravljanje biljkom
 
-Kod poslužitelja može se modificirati kako bi se dodala kontrola oko vremena ciklusa zalijevanja i čekanja da se razine vlažnosti tla promijene. Logika poslužitelja za upravljanje vremenom releja je:
+Kôd poslužitelja može se izmijeniti tako da se doda vremensko upravljanje ciklusom zalijevanja i pričekaju promjene razine vlažnosti tla. Logika poslužitelja za upravljanje vremenom rada releja jest sljedeća:
 
-1. Primljena telemetrijska poruka
+1. Primljena je telemetrijska poruka
 1. Provjerite razinu vlažnosti tla
-1. Ako je u redu, ne radite ništa. Ako je očitanje previsoko (što znači da je vlažnost tla preniska), onda:
+1. Ako je u redu, ne činite ništa. Ako je očitanje previsoko (što znači da je vlažnost tla preniska) zatim:
     1. Pošaljite naredbu za uključivanje releja
     1. Pričekajte 5 sekundi
     1. Pošaljite naredbu za isključivanje releja
-    1. Pričekajte 20 sekundi da se razine vlažnosti tla stabiliziraju
+    1. Pričekajte 20 sekundi da se razina vlažnosti tla stabilizira
 
-Ciklus zalijevanja, proces od primanja telemetrijske poruke do spremnosti za obradu razina vlažnosti tla ponovno, traje oko 25 sekundi. Telemetriju šaljemo svakih 10 sekundi, pa postoji preklapanje gdje se poruka prima dok poslužitelj čeka da se razine vlažnosti tla stabiliziraju, što bi moglo pokrenuti novi ciklus zalijevanja.
+Ciklus zalijevanja, od primanja telemetrijske poruke do spremnosti za ponovnu obradu razine vlažnosti tla, traje oko 25 sekundi. Razine vlažnosti tla šaljemo svakih 10 sekundi, pa dolazi do preklapanja: poruka se prima dok poslužitelj čeka da se razina vlažnosti tla stabilizira, što bi moglo pokrenuti još jedan ciklus zalijevanja.
 
-Postoje dvije opcije za rješavanje ovog problema:
+Postoje dva načina da se to izbjegne:
 
-* Promijenite kod IoT uređaja da šalje telemetriju samo svake minute, na taj način ciklus zalijevanja će biti dovršen prije nego što se pošalje sljedeća poruka
-* Odjavite se s telemetrije tijekom ciklusa zalijevanja
+* Promijenite kôd IoT uređaja tako da telemetriju šalje samo jednom u minuti. Tako će ciklus zalijevanja završiti prije slanja sljedeće poruke.
+* Odjavite se od telemetrije tijekom ciklusa zalijevanja
 
-Prva opcija nije uvijek dobro rješenje za velike farme. Poljoprivrednik možda želi zabilježiti razine vlažnosti tla dok se tlo zalijeva za kasniju analizu, na primjer kako bi bio svjestan protoka vode u različitim područjima na farmi i usmjerio ciljano zalijevanje. Druga opcija je bolja - kod jednostavno ignorira telemetriju kada je ne može koristiti, ali telemetrija je i dalje dostupna za druge usluge koje se mogu pretplatiti na nju.
+Prva opcija nije uvijek dobro rješenje za velika gospodarstva. Poljoprivrednik bi možda želio zabilježiti razine vlažnosti tla dok se ono zalijeva, primjerice kako bi kasnije analizirao protok vode u različitim dijelovima gospodarstva i preciznije usmjerio zalijevanje. Druga je opcija bolja — kôd jednostavno zanemaruje telemetriju kad je ne može iskoristiti, ali telemetrija je i dalje dostupna drugim uslugama koje su možda pretplaćene na nju.
 
-> 💁 IoT podaci ne šalju se samo s jednog uređaja na jednu uslugu, već mnogi uređaji mogu slati podatke brokeru, a mnoge usluge mogu slušati podatke s brokera. Na primjer, jedna usluga može slušati podatke o vlažnosti tla i pohraniti ih u bazu podataka za kasniju analizu. Druga usluga također može slušati istu telemetriju kako bi upravljala sustavom navodnjavanja.
+> 💁 IoT podatke ne šalje samo jedan uređaj samo jednoj usluzi. Umjesto toga, mnogo uređaja može slati podatke brokeru, a mnogo usluga može ih preuzimati s brokera. Primjerice, jedna usluga može primati podatke o vlažnosti tla i pohranjivati ih u bazu podataka za kasniju analizu. Druga usluga može primati istu telemetriju kako bi upravljala sustavom za navodnjavanje.
 
-### Zadatak - dodajte vremensko upravljanje svom poslužitelju za kontrolu biljaka
+### Zadatak — dodajte vremensko upravljanje poslužitelju za upravljanje biljkom
 
-Ažurirajte kod poslužitelja kako bi relej radio 5 sekundi, a zatim čekao 20 sekundi.
+Ažurirajte kôd poslužitelja tako da relej radi 5 sekundi, a zatim pričekajte 20 sekundi.
 
-1. Otvorite mapu `soil-moisture-sensor-server` u VS Code-u ako već nije otvorena. Provjerite je li virtualno okruženje aktivirano.
+1. Otvorite `soil-moisture-sensor-server` mapu u VS Codeu ako već nije otvorena. Provjerite je li virtualno okruženje aktivirano.
 
-1. Otvorite datoteku `app.py`
+1. Otvorite `app.py` datoteku
 
-1. Dodajte sljedeći kod u datoteku `app.py` ispod postojećih uvoza:
+1. Dodajte sljedeći kôd u `app.py` datoteku, ispod postojećih uvoza:
 
     ```python
     import threading
     ```
 
-    Ova naredba uvozi `threading` iz Python biblioteka, što omogućuje Pythonu da izvršava drugi kod dok čeka.
+    Ova naredba uvozi `threading` iz biblioteka Pythona; threading omogućuje Pythonu da izvršava drugi kôd dok čeka.
 
-1. Dodajte sljedeći kod prije funkcije `handle_telemetry` koja obrađuje telemetrijske poruke primljene od koda poslužitelja:
+1. Dodajte sljedeći kôd prije `handle_telemetry` funkcije koja obrađuje telemetrijske poruke primljene u kôdu poslužitelja:
 
     ```python
     water_time = 5
     wait_time = 20
     ```
 
-    Ovo definira koliko dugo treba raditi relej (`water_time`) i koliko dugo treba čekati nakon toga da se provjeri vlažnost tla (`wait_time`).
+    Ovim se određuje koliko dugo će relej raditi (`water_time`), kao i koliko će se dugo nakon toga čekati prije provjere vlažnosti tla (`wait_time`).
 
-1. Ispod ovog koda dodajte sljedeće:
+1. Ispod tog kôda dodajte sljedeće:
 
     ```python
     def send_relay_command(client, state):
@@ -224,9 +226,9 @@ Ažurirajte kod poslužitelja kako bi relej radio 5 sekundi, a zatim čekao 20 s
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Ovaj kod definira funkciju nazvanu `send_relay_command` koja šalje naredbu putem MQTT-a za upravljanje relejem. Telemetrija se stvara kao rječnik, a zatim se pretvara u JSON string. Vrijednost proslijeđena u `state` određuje treba li relej biti uključen ili isključen.
+    Ovaj kôd definira funkciju pod nazivom `send_relay_command` koja putem MQTT-a šalje naredbu za upravljanje relejem. Telemetrija se izrađuje kao rječnik, a zatim pretvara u JSON niz. Vrijednost proslijeđena funkciji `state` određuje treba li relej biti uključen ili isključen.
 
-1. Nakon funkcije `send_relay_code`, dodajte sljedeći kod:
+1. Nakon funkcije `send_relay_code` dodajte sljedeći kôd:
 
     ```python
     def control_relay(client):
@@ -243,9 +245,9 @@ Ažurirajte kod poslužitelja kako bi relej radio 5 sekundi, a zatim čekao 20 s
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    Ovo definira funkciju za upravljanje relejem na temelju potrebnog vremena. Počinje odjavljivanjem s telemetrije kako poruke o vlažnosti tla ne bi bile obrađene dok se zalijevanje odvija. Zatim šalje naredbu za uključivanje releja. Zatim čeka `water_time` prije nego što pošalje naredbu za isključivanje releja. Na kraju čeka da se razine vlažnosti tla stabiliziraju tijekom `wait_time` sekundi. Zatim se ponovno prijavljuje na telemetriju.
+    Ovim se definira funkcija za upravljanje relejem na temelju potrebnog vremenskog rasporeda. Najprije se odjavljuje od telemetrije kako se poruke o vlažnosti tla ne bi obrađivale tijekom zalijevanja. Zatim šalje naredbu za uključivanje releja. Nakon toga čeka `water_time` prije slanja naredbe za isključivanje releja. Naposljetku čeka da se razina vlažnosti tla stabilizira `wait_time` sekundi. Zatim se ponovno pretplaćuje na telemetriju.
 
-1. Promijenite funkciju `handle_telemetry` u sljedeće:
+1. Promijenite funkciju `handle_telemetry` na sljedeću:
 
     ```python
     def handle_telemetry(client, userdata, message):
@@ -256,9 +258,9 @@ Ažurirajte kod poslužitelja kako bi relej radio 5 sekundi, a zatim čekao 20 s
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    Ovaj kod provjerava razinu vlažnosti tla. Ako je veća od 450, tlu je potrebno zalijevanje, pa poziva funkciju `control_relay`. Ova funkcija se pokreće na zasebnom threadu, koji radi u pozadini.
+    Ovaj kôd provjerava razinu vlažnosti tla. Ako je veća od 450, tlo treba zaliti pa poziva funkciju `control_relay` . Ta se funkcija izvršava u zasebnoj dretvi, u pozadini.
 
-1. Provjerite radi li vaš IoT uređaj, zatim pokrenite ovaj kod. Promijenite razine vlažnosti tla i promatrajte što se događa s relejem - trebao bi se uključiti na 5 sekundi, a zatim ostati isključen najmanje 20 sekundi, uključujući se samo ako razine vlažnosti tla nisu dovoljne.
+1. Provjerite radi li vaš IoT uređaj, a zatim pokrenite ovaj kôd. Promijenite razinu vlažnosti tla i promatrajte što se događa s relejem — trebao bi se uključiti na 5 sekundi, a zatim ostati isključen najmanje 20 sekundi i ponovno se uključiti samo ako razina vlažnosti tla nije dovoljna.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -270,22 +272,22 @@ Ažurirajte kod poslužitelja kako bi relej radio 5 sekundi, a zatim čekao 20 s
     Message received: {'soil_moisture': 302}
     ```
 
-    Dobar način za testiranje ovoga u simuliranom sustavu navodnjavanja je korištenje suhog tla, zatim ručno ulijevanje vode dok je relej uključen, prestajući ulijevati kada se relej isključi.
+    Dobar način za testiranje simuliranog sustava za navodnjavanje jest upotrijebiti suho tlo, a zatim ručno ulijevati vodu dok je relej uključen i prestati kad se relej isključi.
 
-> 💁 Ovaj kod možete pronaći u mapi [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing).
+> 💁 Ovaj kôd možete pronaći u mapi [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) .
 
-> 💁 Ako želite koristiti pumpu za izgradnju stvarnog sustava navodnjavanja, možete koristiti [6V vodenu pumpu](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) s [USB terminalnim napajanjem](https://www.adafruit.com/product/3628). Provjerite je li napajanje prema ili od pumpe povezano putem releja.
+> 💁 Ako želite upotrijebiti pumpu za izradu pravog sustava za navodnjavanje, možete upotrijebiti [pumpu za vodu od 6 V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) s [USB napajanjem s priključnim terminalom](https://www.adafruit.com/product/3628). Provjerite je li napajanje pumpe spojeno preko releja.
 
 ---
 
 ## 🚀 Izazov
 
-Možete li smisliti druge IoT ili električne uređaje koji imaju sličan problem gdje treba neko vrijeme da rezultati aktuatora stignu do senzora? Vjerojatno imate nekoliko takvih uređaja u svojoj kući ili školi.
+Možete li se sjetiti nekih drugih IoT uređaja ili električnih uređaja koji imaju sličan problem — treba im neko vrijeme da rezultati djelovanja aktuatora dopru do senzora? Vjerojatno ih imate nekoliko kod kuće ili u školi.
 
 * Koja svojstva mjere?
-* Koliko dugo traje promjena svojstva nakon što se aktuator koristi?
-* Je li u redu da svojstvo promijeni vrijednost izvan potrebne?
-* Kako se može vratiti na potrebnu vrijednost ako je potrebno?
+* Koliko je vremena potrebno da se svojstvo promijeni nakon uporabe aktuatora?
+* Je li u redu da se svojstvo promijeni iznad potrebne vrijednosti?
+* Kako se po potrebi može vratiti na potrebnu vrijednost?
 
 ## Kviz nakon predavanja
 
@@ -293,13 +295,15 @@ Možete li smisliti druge IoT ili električne uređaje koji imaju sličan proble
 
 ## Pregled i samostalno učenje
 
-* Pročitajte više o relejima, uključujući njihovu povijesnu upotrebu u telefonskim centralama, na [Wikipedia stranici o relejima](https://wikipedia.org/wiki/Relay).
+* Pročitajte više o relejima, uključujući njihovu povijesnu upotrebu u telefonskim centralama, na [stranici Wikipedije o relejima](https://wikipedia.org/wiki/Relay).
 
 ## Zadatak
 
-[Izgradite učinkovitiji ciklus zalijevanja](assignment.md)
+[Izradite učinkovitiji ciklus zalijevanja](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,81 +1,81 @@
-# Mjerenje vlažnosti tla - Wio Terminal
+# Mjerenje vlažnosti tla – Wio Terminal
 
-U ovom dijelu lekcije, dodat ćete kapacitivni senzor vlažnosti tla na svoj Wio Terminal i očitavati vrijednosti s njega.
+U ovom ćete dijelu lekcije povezati kapacitivni senzor vlažnosti tla s uređajem Wio Terminal i očitati njegove vrijednosti.
 
 ## Hardver
 
-Wio Terminal zahtijeva kapacitivni senzor vlažnosti tla.
+Za uređaj Wio Terminal potreban je kapacitivni senzor vlažnosti tla.
 
-Senzor koji ćete koristiti je [Kapacitivni senzor vlažnosti tla](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), koji mjeri vlažnost tla detektiranjem kapaciteta tla, svojstva koje se mijenja ovisno o vlažnosti tla. Kako se vlažnost tla povećava, napon se smanjuje.
+Senzor koji ćete upotrijebiti je [kapacitivni senzor vlažnosti tla](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), koji mjeri vlažnost tla detektirajući kapacitivnost tla, svojstvo koje se mijenja s promjenom vlažnosti tla. Kako se vlažnost tla povećava, napon se smanjuje.
 
-Ovo je analogni senzor, pa se povezuje na analogne pinove na Wio Terminalu, koristeći ugrađeni ADC za stvaranje vrijednosti od 0-1,023.
+Ovo je analogni senzor pa se povezuje s analognim pinovima uređaja Wio Terminal, koji pomoću ugrađenog ADC-a stvara vrijednost od 0 do 1.023.
 
 ### Povezivanje senzora vlažnosti tla
 
-Grove senzor vlažnosti tla može se povezati na Wio Terminalov konfigurabilni analogni/digitalni port.
+Grove senzor vlažnosti tla može se povezati s konfigurabilnim analognim/digitalnim priključkom uređaja Wio Terminal.
 
-#### Zadatak - povezivanje senzora vlažnosti tla
+#### Zadatak – povezivanje senzora vlažnosti tla
 
 Povežite senzor vlažnosti tla.
 
 ![Grove senzor vlažnosti tla](../../../../../translated_images/hr/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Umetnite jedan kraj Grove kabela u utičnicu na senzoru vlažnosti tla. Kabel će ući samo na jedan način.
+1. Umetnite jedan kraj Grove kabela u utičnicu na senzoru vlažnosti tla. Može se umetnuti samo na jedan način.
 
-1. Dok je Wio Terminal odspojen od vašeg računala ili drugog izvora napajanja, povežite drugi kraj Grove kabela s desnom Grove utičnicom na Wio Terminalu gledajući prema ekranu. To je utičnica najudaljenija od gumba za napajanje.
+1. Dok Wio Terminal nije povezan s računalom ili drugim izvorom napajanja, spojite drugi kraj Grove kabela u desnu Grove utičnicu uređaja Wio Terminal, gledajući zaslon. To je utičnica koja je najudaljenija od gumba za uključivanje.
 
 ![Grove senzor vlažnosti tla povezan s desnom utičnicom](../../../../../translated_images/hr/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Umetnite senzor vlažnosti tla u tlo. Senzor ima 'liniju najvišeg položaja' - bijelu crtu preko senzora. Umetnite senzor do, ali ne preko ove linije.
+1. Umetnite senzor vlažnosti tla u zemlju. Na njemu se nalazi „crta najviše razine” – bijela crta preko senzora. Umetnite senzor do te crte, ali ne preko nje.
 
-![Grove senzor vlažnosti tla u tlu](../../../../../translated_images/hr/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Grove senzor vlažnosti tla u zemlji](../../../../../translated_images/hr/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Sada možete povezati Wio Terminal s vašim računalom.
+1. Sada možete povezati Wio Terminal s računalom.
 
 ## Programiranje senzora vlažnosti tla
 
-Wio Terminal sada može biti programiran za korištenje povezanog senzora vlažnosti tla.
+Sada možete programirati Wio Terminal da upotrebljava povezani senzor vlažnosti tla.
 
-### Zadatak - programiranje senzora vlažnosti tla
+### Zadatak – programiranje senzora vlažnosti tla
 
 Programirajte uređaj.
 
-1. Kreirajte potpuno novi projekt za Wio Terminal koristeći PlatformIO. Nazovite ovaj projekt `soil-moisture-sensor`. Dodajte kod u funkciju `setup` za konfiguraciju serijskog porta.
+1. Izradite potpuno novi projekt za Wio Terminal pomoću PlatformIO-a. Nazovite taj projekt `soil-moisture-sensor`. Dodajte kod u `setup` funkciju za konfiguriranje serijskog priključka.
 
-    > ⚠️ Možete se referirati na [upute za kreiranje PlatformIO projekta u projektu 1, lekcija 1 ako je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Po potrebi pogledajte [upute za izradu projekta PlatformIO u projektu 1, lekciji 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Ne postoji biblioteka za ovaj senzor, umjesto toga možete očitavati s analognog pina koristeći ugrađenu Arduino funkciju [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/). Započnite konfiguriranjem analognog pina za ulaz kako bi se vrijednosti mogle očitavati dodavanjem sljedećeg u funkciju `setup`.
+1. Za ovaj senzor ne postoji biblioteka, već možete očitavati vrijednosti s analognog pina pomoću ugrađene Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) funkcije. Najprije konfigurirajte analogni pin kao ulaz kako bi se s njega mogle očitavati vrijednosti, dodavanjem sljedećeg koda u `setup` funkciju.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Ovo postavlja pin `A0`, kombinirani analogni/digitalni pin, kao ulazni pin s kojeg se može očitavati napon.
+    Time se postavlja `A0` pin, kombinirani analogni/digitalni pin, kao ulazni pin s kojeg se može očitavati napon.
 
-1. Dodajte sljedeće u funkciju `loop` za očitavanje napona s ovog pina:
+1. Dodajte sljedeće u `loop` funkciju za očitavanje napona s ovog pina:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Ispod ovog koda, dodajte sljedeći kod za ispis vrijednosti na serijski port:
+1. Ispod ovog koda dodajte sljedeći kod za ispis vrijednosti na serijski priključak:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Na kraju dodajte pauzu od 10 sekundi:
+1. Naposljetku dodajte odgodu od 10 sekundi:
 
     ```cpp
     delay(10000);
     ```
 
-1. Izgradite i učitajte kod na Wio Terminal.
+1. Izgradite i prenesite kod na Wio Terminal.
 
-    > ⚠️ Možete se referirati na [upute za kreiranje PlatformIO projekta u projektu 1, lekcija 1 ako je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Po potrebi pogledajte [upute za izradu projekta PlatformIO u projektu 1, lekciji 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Nakon učitavanja, možete pratiti vlažnost tla koristeći serijski monitor. Dodajte malo vode u tlo ili uklonite senzor iz tla i promatrajte promjenu vrijednosti.
+1. Nakon prijenosa možete pratiti vlažnost tla pomoću serijskog monitora. Dodajte malo vode u zemlju ili izvadite senzor iz zemlje i pratite promjenu vrijednosti.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,13 +96,15 @@ Programirajte uređaj.
     Soil Moisture: 391
     ```
 
-    U primjeru izlaza iznad, možete vidjeti kako napon opada dok se dodaje voda.
+    U gornjem primjeru izlaza možete vidjeti kako napon pada dok se dodaje voda.
 
-> 💁 Ovaj kod možete pronaći u mapi [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal).
+> 💁 Ovaj kod možete pronaći u mapi [koda/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) .
 
-😀 Vaš program za senzor vlažnosti tla bio je uspješan!
+😀 Uspješno ste izradili program za senzor vlažnosti tla!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Pretvorba besedila v govor - Wio Terminal
+# Pretvorba besedila v govor – Wio Terminal
 
-V tem delu lekcije boste pretvorili besedilo v govor, da zagotovite zvočne povratne informacije.
+V tem delu lekcije boste besedilo pretvorili v govor, da boste lahko posredovali glasovne povratne informacije.
 
 ## Pretvorba besedila v govor
 
-SDK za storitve govora, ki ste ga uporabili v prejšnji lekciji za pretvorbo govora v besedilo, lahko uporabite tudi za pretvorbo besedila nazaj v govor.
+SDK za govorne storitve, ki ste ga v prejšnji lekciji uporabili za pretvorbo govora v besedilo, lahko uporabite tudi za pretvorbo besedila nazaj v govor.
 
-## Pridobitev seznama glasov
+## Pridobivanje seznama glasov
 
-Pri zahtevi za govor morate določiti glas, ki ga želite uporabiti, saj je govor mogoče ustvariti z različnimi glasovi. Vsak jezik podpira različne glasove, seznam podprtih glasov za vsak jezik pa lahko pridobite iz SDK za storitve govora. Tukaj pridejo do izraza omejitve mikrokrmilnikov - klic za pridobitev seznama glasov, ki jih podpira storitev za pretvorbo besedila v govor, vrne JSON dokument, ki je velik več kot 77 KB, kar je preveliko za obdelavo na Wio Terminalu. V času pisanja ta seznam vsebuje 215 glasov, vsak definiran z JSON dokumentom, kot je naslednji:
+Pri zahtevi za govor morate navesti glas, ki ga želite uporabiti, saj je govor mogoče ustvariti z različnimi glasovi. Vsak jezik podpira več različnih glasov, seznam podprtih glasov za posamezni jezik pa lahko pridobite iz SDK-ja za govorne storitve. Tu pridejo do izraza omejitve mikrokrmilnikov – klic za pridobitev seznama glasov, ki jih podpirajo storitve za pretvorbo besedila v govor, vrne dokument JSON, velik več kot 77 KB, kar je veliko preveč za obdelavo na napravi Wio Terminal. V času pisanja vsebuje celoten seznam 215 glasov, pri čemer je vsak opredeljen z dokumentom JSON, kot je ta:
 
 ```json
 {
@@ -33,30 +33,30 @@ Pri zahtevi za govor morate določiti glas, ki ga želite uporabiti, saj je govo
 }
 ```
 
-Ta JSON je za glas **Aria**, ki ima več slogov govora. Za pretvorbo besedila v govor je potreben le kratko ime, `en-US-AriaNeural`.
+Ta JSON je za glas **Aria** , ki ima več slogov govora. Za pretvorbo besedila v govor potrebujete le kratko ime, `en-US-AriaNeural`.
 
-Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste morali napisati nekaj strežniške kode za pridobitev seznama glasov za jezik, ki ga uporabljate, in to poklicati iz Wio Terminala. Vaša koda lahko nato izbere ustrezen glas s seznama, na primer prvega, ki ga najde.
+Namesto da bi celoten seznam prenesli in dekodirali na mikrokrmilniku, boste morali napisati še nekaj kode brez strežnika, ki bo pridobila seznam glasov za jezik, ki ga uporabljate, in jo poklicati iz naprave Wio Terminal. Vaša koda lahko nato s seznama izbere ustrezen glas, na primer prvega, ki ga najde.
 
-### Naloga - ustvarite strežniško funkcijo za pridobitev seznama glasov
+### Naloga – ustvarite funkcijo brez strežnika za pridobitev seznama glasov
 
-1. Odprite svoj projekt `smart-timer-trigger` v VS Code in odprite terminal, pri čemer preverite, da je virtualno okolje aktivirano. Če ni, zaprite in ponovno ustvarite terminal.
+1. Odprite svoj `smart-timer-trigger` projekt v VS Code in odprite terminal ter se prepričajte, da je aktivirano navidezno okolje. Če ni, zaprite terminal in ga znova ustvarite.
 
-1. Odprite datoteko `local.settings.json` in dodajte nastavitve za ključ API storitve govora in lokacijo:
+1. Odprite datoteko `local.settings.json` in dodajte nastavitve za ključ in lokacijo API-ja za govor:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Zamenjajte `<key>` s ključem API za vašo storitev govora. Zamenjajte `<location>` z lokacijo, ki ste jo uporabili pri ustvarjanju vira storitve govora.
+    Zamenjajte `<key>` s ključem API-ja za svoj vir govorne storitve. Zamenjajte `<location>` z lokacijo, ki ste jo uporabili pri ustvarjanju vira govorne storitve.
 
-1. Dodajte nov HTTP sprožilec tej aplikaciji z imenom `get-voices` z naslednjim ukazom v terminalu VS Code v korenski mapi projekta funkcij:
+1. V to aplikacijo dodajte nov sprožilec HTTP z imenom `get-voices` z naslednjim ukazom, ki ga zaženete v terminalu VS Code v korenski mapi projekta aplikacije funkcij:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    To bo ustvarilo HTTP sprožilec z imenom `get-voices`.
+    S tem boste ustvarili sprožilec HTTP z imenom `get-voices`.
 
 1. Zamenjajte vsebino datoteke `__init__.py` v mapi `get-voices` z naslednjim:
 
@@ -89,13 +89,13 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Ta koda pošlje HTTP zahtevo na končno točko za pridobitev glasov. Seznam glasov je velik JSON dokument z glasovi za vse jezike, zato se glasovi za jezik, poslan v telesu zahteve, filtrirajo, nato pa se izlušči kratko ime in vrne kot JSON seznam. Kratko ime je vrednost, potrebna za pretvorbo besedila v govor, zato se vrne le ta vrednost.
+    Ta koda pošlje zahtevo HTTP končni točki, da pridobi glasove. Seznam glasov je velik blok JSON z glasovi za vse jezike, zato se iz njega filtrirajo glasovi za jezik, posredovan v telesu zahteve, nato pa se izlušči kratko ime in vrne kot seznam JSON. Kratko ime je vrednost, ki jo potrebujete za pretvorbo besedila v govor, zato se vrne samo ta vrednost.
 
-    > 💁 Filter lahko po potrebi spremenite, da izberete le glasove, ki jih želite.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    To zmanjša velikost podatkov s 77 KB (v času pisanja) na veliko manjši JSON dokument. Na primer, za glasove v ZDA je to 408 bajtov.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Lokalno zaženite svojo aplikacijo funkcij. Nato jo lahko pokličete z orodjem, kot je curl, na enak način, kot ste testirali HTTP sprožilec `text-to-timer`. Prepričajte se, da ste poslali svoj jezik kot JSON telo:
+1. Zaženite aplikacijo funkcij lokalno. Nato jo lahko pokličete z orodjem, kot je curl, enako kot ste preizkusili svoj `text-to-timer` sprožilec HTTP. V telo JSON vključite svoj jezik:
 
     ```json
     {
@@ -103,25 +103,25 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
     }
     ```
 
-    Zamenjajte `<language>` s svojim jezikom, na primer `en-GB` ali `zh-CN`.
+    Zamenjajte `<language>` s svojim jezikom, na primer `en-GB`, ali `zh-CN`.
 
-> 💁 To kodo najdete v mapi [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 To kodo najdete v mapi [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Naloga - pridobite glas iz svojega Wio Terminala
+### Naloga – pridobite glas iz naprave Wio Terminal
 
-1. Odprite projekt `smart-timer` v VS Code, če še ni odprt.
+1. Odprite svoj `smart-timer` projekt v VS Code, če še ni odprt.
 
-1. Odprite glavno datoteko `config.h` in dodajte URL za svojo aplikacijo funkcij:
+1. Odprite datoteko `config.h` glave in dodajte URL za aplikacijo funkcij:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Zamenjajte `<URL>` z URL-jem za HTTP sprožilec `get-voices` v vaši aplikaciji funkcij. To bo enako kot vrednost za `TEXT_TO_TIMER_FUNCTION_URL`, razen z imenom funkcije `get-voices` namesto `text-to-timer`.
+    Zamenjajte `<URL>` z URL-jem za sprožilec HTTP `get-voices` v aplikaciji funkcij. Ta bo enak vrednosti za `TEXT_TO_TIMER_FUNCTION_URL`, le da bo ime funkcije `get-voices` namesto `text-to-timer`.
 
-1. Ustvarite novo datoteko v mapi `src` z imenom `text_to_speech.h`. Ta bo uporabljena za definiranje razreda za pretvorbo besedila v govor.
+1. Ustvarite novo datoteko v mapi `src` z imenom `text_to_speech.h`. Uporabili jo boste za opredelitev razreda za pretvorbo besedila v govor.
 
-1. Na vrh nove datoteke `text_to_speech.h` dodajte naslednje direktive za vključitev:
+1. Na vrh nove datoteke `text_to_speech.h` dodajte naslednje direktive include:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
     #include "speech_to_text.h"
     ```
 
-1. Pod tem dodajte naslednjo kodo za deklaracijo razreda `TextToSpeech` skupaj z instanco, ki jo lahko uporabite v preostalem delu aplikacije:
+1. Spodaj dodajte naslednjo kodo za deklaracijo razreda `TextToSpeech` in njegovega primerka, ki ga lahko uporabite v preostalem delu aplikacije:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
     TextToSpeech textToSpeech;
     ```
 
-1. Za klic aplikacije funkcij morate deklarirati WiFi odjemalca. Dodajte naslednje v zasebni del razreda:
+1. Za klic aplikacije funkcij morate deklarirati odjemalca WiFi. V razdelek `private` razreda dodajte naslednje:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. V zasebni del dodajte polje za izbrani glas:
+1. V razdelek `private` dodajte polje za izbrani glas:
 
     ```cpp
     String _voice;
     ```
 
-1. V javni del dodajte funkcijo `init`, ki bo pridobila prvi glas:
+1. V razdelek `public` dodajte funkcijo `init` za pridobitev prvega glasu:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
     }
     ```
 
-1. Za pridobitev glasov je treba funkciji poslati JSON dokument z jezikom. Dodajte naslednjo kodo v funkcijo `init`, da ustvarite ta JSON dokument:
+1. Za pridobitev glasov je treba aplikaciji funkcij poslati dokument JSON z jezikom. V funkcijo `init` dodajte naslednjo kodo za ustvarjanje tega dokumenta JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
     serializeJson(doc, body);
     ```
 
-1. Nato ustvarite `HTTPClient` in ga uporabite za klic aplikacije funkcij za pridobitev glasov, pri čemer pošljete JSON dokument:
+1. Nato ustvarite `HTTPClient`, nato pa ga uporabite za klic aplikacije funkcij in pridobitev glasov s pošiljanjem dokumenta JSON:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Pod tem dodajte kodo za preverjanje odzivne kode in, če je 200 (uspeh), izluščite seznam glasov ter pridobite prvega s seznama:
+1. Spodaj dodajte kodo za preverjanje odzivne kode in, če je 200 (uspeh), nato pa izluščite seznam glasov in s seznama pridobite prvega:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
     }
     ```
 
-1. Po tem zaključite povezavo HTTP odjemalca:
+1. Nato končajte povezavo odjemalca HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Odprite datoteko `main.cpp` in na vrh dodajte naslednjo direktivo za vključitev te nove glave:
+1. Odprite datoteko `main.cpp` in na vrh dodajte naslednjo direktivo include, da vključite to novo datoteko glave:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. V funkciji `setup`, pod klicem `speechToText.init();`, dodajte naslednje za inicializacijo razreda `TextToSpeech`:
+1. V funkciji `setup` , pod klicem funkcije `speechToText.init();`, dodajte naslednje za inicializacijo razreda `TextToSpeech` :
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Sestavite to kodo, naložite jo na svoj Wio Terminal in jo preizkusite prek serijskega monitorja. Prepričajte se, da vaša aplikacija funkcij deluje.
+1. Sestavite to kodo, jo naložite v napravo Wio Terminal in jo preizkusite prek serijskega monitorja. Prepričajte se, da aplikacija funkcij deluje.
 
-    Videli boste seznam razpoložljivih glasov, ki jih vrne aplikacija funkcij, skupaj z izbranim glasom.
+    Videli boste seznam razpoložljivih glasov, ki ga vrne aplikacija funkcij, skupaj z izbranim glasom.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -250,27 +250,27 @@ Namesto da bi prenesli in dekodirali celoten seznam na mikrokrmilniku, boste mor
 
 ## Pretvorba besedila v govor
 
-Ko imate glas, ga lahko uporabite za pretvorbo besedila v govor. Iste omejitve pomnilnika, ki veljajo za glasove, veljajo tudi pri pretvorbi govora v besedilo, zato boste morali govor zapisati na SD kartico, da ga predvajate prek ReSpeaker.
+Ko imate glas, ki ga želite uporabiti, ga lahko uporabite za pretvorbo besedila v govor. Enake omejitve pomnilnika, ki veljajo za glasove, veljajo tudi pri pretvorbi govora v besedilo, zato boste morali govor zapisati na kartico SD, da ga boste lahko predvajali prek naprave ReSpeaker.
 
-> 💁 V prejšnjih lekcijah tega projekta ste za shranjevanje govora, zajetega z mikrofonom, uporabljali flash pomnilnik. Ta lekcija uporablja SD kartico, saj je lažje predvajati zvok z nje z uporabo knjižnic Seeed Audio.
+> 💁 V prejšnjih lekcijah tega projekta ste za shranjevanje govora, zajetega z mikrofonom, uporabili bliskovni pomnilnik. V tej lekciji uporabljamo kartico SD, saj je zvočne datoteke z nje lažje predvajati z uporabo zvočnih knjižnic Seeed.
 
-Obstaja tudi druga omejitev, ki jo je treba upoštevati, in sicer razpoložljivi zvočni podatki iz storitve govora ter formati, ki jih podpira Wio Terminal. Za razliko od polnih računalnikov so zvočne knjižnice za mikrokrmilnike lahko zelo omejene glede formatov zvoka, ki jih podpirajo. Na primer, knjižnica Seeed Arduino Audio, ki lahko predvaja zvok prek ReSpeaker, podpira le zvok s frekvenco vzorčenja 44,1 kHz. Storitve Azure Speech lahko zagotovijo zvok v več formatih, vendar nobeden od njih ne uporablja te frekvence vzorčenja; na voljo so le 8 kHz, 16 kHz, 24 kHz in 48 kHz. To pomeni, da je treba zvok ponovno vzorčiti na 44,1 kHz, kar zahteva več virov, kot jih ima Wio Terminal, zlasti pomnilnika.
+Upoštevati je treba še eno omejitev: razpoložljive zvočne podatke govorne storitve in formate, ki jih podpira Wio Terminal. Za razliko od polnih računalnikov so zvočne knjižnice za mikrokrmilnike lahko zelo omejene glede podprtih zvočnih formatov. Knjižnica Seeed Arduino Audio, ki lahko predvaja zvok prek naprave ReSpeaker, na primer podpira le zvok s frekvenco vzorčenja 44,1 kHz. Govorne storitve Azure lahko zagotovijo zvok v več formatih, vendar nobeden od njih ne uporablja te frekvence vzorčenja; na voljo so le 8 kHz, 16 kHz, 24 kHz in 48 kHz. To pomeni, da je treba zvok ponovno vzorčiti na 44,1 kHz, za kar bi potrebovali več virov, kot jih ima Wio Terminal, zlasti pomnilnika.
 
-Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strežniško kodo, še posebej, če so podatki pridobljeni prek spletnega klica. Wio Terminal lahko pokliče strežniško funkcijo, posreduje besedilo za pretvorbo, strežniška funkcija pa lahko pokliče storitev govora za pretvorbo besedila v govor in ponovno vzorči zvok na zahtevano frekvenco vzorčenja. Nato lahko vrne zvok v obliki, ki jo Wio Terminal potrebuje za shranjevanje na SD kartico in predvajanje prek ReSpeaker.
+Kadar je treba tako obdelovati podatke, je pogosto bolje uporabiti kodo brez strežnika, zlasti če so podatki pridobljeni prek spletnega klica. Wio Terminal lahko pokliče funkcijo brez strežnika in ji posreduje besedilo za pretvorbo. Funkcija brez strežnika lahko nato pokliče govorno storitev za pretvorbo besedila v govor ter ponovno vzorči zvok na zahtevano frekvenco vzorčenja. Nato lahko vrne zvok v obliki, ki jo Wio Terminal potrebuje za shranjevanje na kartico SD in predvajanje prek naprave ReSpeaker.
 
-### Naloga - ustvarite strežniško funkcijo za pretvorbo besedila v govor
+### Naloga – ustvarite funkcijo brez strežnika za pretvorbo besedila v govor
 
-1. Odprite svoj projekt `smart-timer-trigger` v VS Code in odprite terminal, pri čemer preverite, da je virtualno okolje aktivirano. Če ni, zaprite in ponovno ustvarite terminal.
+1. Odprite svoj `smart-timer-trigger` projekt v VS Code in odprite terminal ter se prepričajte, da je aktivirano navidezno okolje. Če ni, zaprite terminal in ga znova ustvarite.
 
-1. Dodajte nov HTTP sprožilec tej aplikaciji z imenom `text-to-speech` z naslednjim ukazom v terminalu VS Code v korenski mapi projekta funkcij:
+1. V to aplikacijo dodajte nov sprožilec HTTP z imenom `text-to-speech` z naslednjim ukazom, ki ga zaženete v terminalu VS Code v korenski mapi projekta aplikacije funkcij:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    To bo ustvarilo HTTP sprožilec z imenom `text-to-speech`.
+    S tem boste ustvarili sprožilec HTTP z imenom `text-to-speech`.
 
-1. Paket Pip [librosa](https://librosa.org) ima funkcije za ponovno vzorčenje zvoka, zato ga dodajte v datoteko `requirements.txt`:
+1. Paket [librosa](https://librosa.org) Pip vsebuje funkcije za ponovno vzorčenje zvoka, zato ga dodajte v datoteko `requirements.txt` :
 
     ```sh
     librosa
@@ -289,7 +289,7 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Za pretvorbo besedila v govor ne morete neposredno uporabiti ključa API za govor, temveč morate zahtevati dostopni žeton, pri čemer uporabite ključ API za overitev zahteve za dostopni žeton. Odprite datoteko `__init__.py` iz mape `text-to-speech` in zamenjajte vso kodo v njej z naslednjo:
+1. Za pretvorbo besedila v govor ne morete neposredno uporabiti ključa API-ja za govor. Namesto tega morate zahtevati žeton za dostop, pri čemer ključ API-ja uporabite za preverjanje pristnosti zahteve za žeton. Odprite datoteko `__init__.py` iz mape `text-to-speech` in v njej zamenjajte vso kodo z naslednjo:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
         return str(response.text)
     ```
 
-    To definira konstante za lokacijo in ključ govora, ki bodo prebrani iz nastavitev. Nato definira funkcijo `get_access_token`, ki bo pridobila dostopni žeton za storitev govora.
+    Ta koda določa konstanti za lokacijo in ključ za govor, ki bosta prebrana iz nastavitev. Nato določa funkcijo `get_access_token` za pridobitev žetona za dostop do govorne storitve.
 
 1. Pod to kodo dodajte naslednje:
 
@@ -352,11 +352,11 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    To definira HTTP sprožilec, ki pretvori besedilo v govor. Izlušči besedilo za pretvorbo, jezik in glas iz JSON telesa, poslanega v zahtevo, ustvari nekaj SSML za zahtevo govora, nato pa pokliče ustrezni REST API, pri čemer se overi z dostopnim žetonom. Ta klic REST API vrne zvok, kodiran kot 16-bitni, 48 kHz mono WAV datoteka, določena z vrednostjo `playback_format`, ki je poslana v klic REST API.
+    Ta koda določa sprožilec HTTP, ki pretvori besedilo v govor. Iz telesa JSON, dodanega zahtevi, izlušči besedilo za pretvorbo, jezik in glas, sestavi SSML za zahtevo za govor, nato pa pokliče ustrezni REST API s preverjanjem pristnosti z žetonom za dostop. Ta klic REST API-ja vrne zvok, kodiran kot 16-bitna mono datoteka WAV s frekvenco vzorčenja 48 kHz, kar določa vrednost `playback_format`, poslana v klic REST API-ja.
 
-    Nato `librosa` ponovno vzorči ta zvok s frekvence vzorčenja 48 kHz na frekvenco vzorčenja 44,1 kHz, nato pa se ta zvok shrani v binarni medpomnilnik, ki se nato vrne.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Lokalno zaženite svojo aplikacijo funkcij ali jo namestite v oblak. Nato jo lahko pokličete z orodjem, kot je curl, na enak način, kot ste testirali HTTP sprožilec `text-to-timer`. Prepričajte se, da ste poslali jezik, glas in besedilo kot JSON telo:
+1. Zaženite aplikacijo funkcij lokalno ali jo uvedite v oblak. Nato jo lahko pokličete z orodjem, kot je curl, enako kot ste preizkusili svoj `text-to-timer` sprožilec HTTP. V telo JSON vključite jezik, glas in besedilo:
 
     ```json
     {
@@ -366,9 +366,9 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
     }
     ```
 
-    Zamenjajte `<language>` s svojim jezikom, na primer `en-GB` ali `zh-CN`. Zamenjajte `<voice>` z glasom, ki ga želite uporabiti. Zamenjajte `<text>` z besedilom, ki ga želite pretvoriti v govor. Izhod lahko shranite v datoteko in ga predvajate s katerim koli predvajalnikom zvoka, ki podpira WAV datoteke.
+    Zamenjajte `<language>` s svojim jezikom, na primer `en-GB`, ali `zh-CN`. Zamenjajte `<voice>` z glasom, ki ga želite uporabiti. Zamenjajte `<text>` z besedilom, ki ga želite pretvoriti v govor. Izhod lahko shranite v datoteko in ga predvajate s katerim koli predvajalnikom zvoka, ki podpira datoteke WAV.
 
-    Na primer, za pretvorbo "Hello" v govor z uporabo ameriške angleščine in glasu Jenny Neural, z aplikacijo funkcij, ki deluje lokalno, lahko uporabite naslednji ukaz curl:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
          }'
     ```
 
-    To bo shranilo zvok v datoteko `hello.wav` v trenutni imenik.
+    S tem boste zvok shranili v datoteko `hello.wav` v trenutnem imeniku.
 
-> 💁 To kodo najdete v mapi [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 To kodo najdete v mapi [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Naloga - pridobite govor iz svojega Wio Terminala
+### Naloga – pridobite govor iz naprave Wio Terminal
 
-1. Odprite projekt `smart-timer` v VS Code, če še ni odprt.
+1. Odprite svoj `smart-timer` projekt v VS Code, če še ni odprt.
 
-1. Odprite glavno datoteko `config.h` in dodajte URL za svojo aplikacijo funkcij:
+1. Odprite datoteko `config.h` glave in dodajte URL za aplikacijo funkcij:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Zamenjajte `<URL>` z URL-jem za HTTP sprožilec `text-to-speech` v vaši aplikaciji funkcij. To bo enako kot vrednost za `TEXT_TO_TIMER_FUNCTION_URL`, razen z imenom funkcije `text-to-speech` namesto `text-to-timer`.
+    Zamenjajte `<URL>` z URL-jem za sprožilec HTTP `text-to-speech` v aplikaciji funkcij. Ta bo enak vrednosti za `TEXT_TO_TIMER_FUNCTION_URL`, le da bo ime funkcije `text-to-speech` namesto `text-to-timer`.
 
-1. Odprite glavno datoteko `text_to_speech.h` in v javni del razreda `TextToSpeech` dodajte naslednjo metodo:
+1. Odprite datoteko `text_to_speech.h` glave in dodajte naslednjo metodo v razdelek `public` razreda `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
     }
     ```
 
-1. V metodi `convertTextToSpeech` dodajte naslednjo kodo za ustvarjanje JSON, ki ga pošljete aplikaciji funkcij:
+1. V metodo `convertTextToSpeech` dodajte naslednjo kodo za ustvarjanje JSON-a, ki ga boste poslali aplikaciji funkcij:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
     serializeJson(doc, body);
     ```
 
-    To zapiše jezik, glas in besedilo v JSON dokument, nato pa ga serializira v niz.
+    Ta koda zapiše jezik, glas in besedilo v dokument JSON, nato pa ga serializira v niz.
 
-1. Pod tem dodajte naslednjo kodo za klic aplikacije funkcij:
+1. Spodaj dodajte naslednjo kodo za klic aplikacije funkcij:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    To ustvari `HTTPClient`, nato pa izvede POST zahtevo z JSON dokumentom na HTTP sprožilec za pretvorbo besedila v govor.
+    Ta koda ustvari HTTPClient in nato pošlje zahtevo POST z dokumentom JSON sprožilcu HTTP za pretvorbo besedila v govor.
 
-1. Če klic uspe, se surovi binarni podatki, vrnjeni iz klica aplikacije funkcij, lahko pretakajo v datoteko na SD kartici. Dodajte naslednjo kodo za to:
+1. Če je klic uspešen, lahko neobdelane binarne podatke, ki jih vrne klic aplikacije funkcij, pretočno zapišete v datoteko na kartici SD. To storite z naslednjo kodo:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,34 +446,35 @@ Ko je treba manipulirati s podatki, kot je ta, je pogosto bolje uporabiti strež
     }
     ```
 
-    Ta koda preveri odziv in, če je 200 (uspeh), binarne podatke pretaka v datoteko v korenu SD kartice z imenom `SPEECH.WAV`.
+    Ta koda preveri odziv in, če je 200 (uspeh), pretočno zapiše binarne podatke v datoteko v korenski mapi kartice SD z imenom `SPEECH.WAV`.
 
-1. Na koncu te metode zaprite HTTP povezavo:
+1. Na koncu te metode zaprite povezavo HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Besedilo, ki ga je treba izgovoriti, je zdaj mogoče pretvoriti v zvok. V datoteki `main.cpp` na koncu funkcije `say` dodajte naslednjo vrstico za pretvorbo besedila v zvok:
-```cpp
+1. Besedilo, ki ga je treba izgovoriti, je zdaj mogoče pretvoriti v zvok. V `main.cpp` datoteki dodajte naslednjo vrstico na konec funkcije `say` za pretvorbo besedila, ki ga želite izgovoriti, v zvok:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Naloga - predvajanje zvoka na vašem Wio Terminalu
+### Naloga – predvajanje zvoka iz terminala Wio
 
 **Kmalu na voljo**
 
-## Nameščanje vaše funkcijske aplikacije v oblak
+## Namestitev aplikacije Functions v oblak
 
-Razlog za zagon funkcijske aplikacije lokalno je, da ima paket `librosa` za Pip na Linuxu odvisnost od knjižnice, ki ni privzeto nameščena, in jo bo treba namestiti, preden lahko funkcijska aplikacija deluje. Funkcijske aplikacije so brez strežnikov - ni strežnikov, ki bi jih lahko sami upravljali, zato ni načina, da bi to knjižnico vnaprej namestili.
+Razlog za lokalni zagon aplikacije Functions je, da je `librosa` paket Pip v Linuxu odvisen od knjižnice, ki ni privzeto nameščena in jo je treba namestiti, preden se lahko aplikacija Functions zažene. Aplikacije Functions so brezstrežniške – strežnikov ne morete upravljati sami, zato knjižnice ni mogoče namestiti vnaprej.
 
-Namesto tega je način za to, da funkcijsko aplikacijo namestite z uporabo Docker kontejnerja. Ta kontejner se namesti v oblaku, kadar koli je treba zagnati novo instanco vaše funkcijske aplikacije (na primer, ko povpraševanje preseže razpoložljive vire ali če funkcijska aplikacija ni bila uporabljena nekaj časa in je zaprta).
+Namesto tega aplikacijo Functions namestite tako, da jo uvedete v vsebniku Docker. Ta vsebnik oblak uvede, kadar koli mora zagnati nov primerek aplikacije Functions (na primer, ko povpraševanje preseže razpoložljive vire ali ko aplikacije Functions nekaj časa nihče ne uporablja in se zato zaustavi).
 
-Navodila za nastavitev funkcijske aplikacije in namestitev prek Dockerja najdete v [dokumentaciji za ustvarjanje funkcije na Linuxu z uporabo prilagojene slike na Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Navodila za nastavitev aplikacije Functions in njeno uvedbo prek Dockerja najdete v dokumentaciji [Ustvarjanje funkcije v sistemu Linux z uporabo vsebnika po meri na spletnem mestu Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Ko je to nameščeno, lahko prenesete svojo kodo za Wio Terminal, da dostopa do te funkcije:
+Ko je aplikacija uvedena, lahko prilagodite kodo za Wio Terminal, da bo dostopala do te funkcije:
 
-1. Dodajte certifikat za Azure Functions v `config.h`:
+1. Dodajte potrdilo Azure Functions v `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -510,12 +511,11 @@ Ko je to nameščeno, lahko prenesete svojo kodo za Wio Terminal, da dostopa do 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Spremenite vse vključitve `
-<WiFiClient.h>` v `<WiFiClientSecure.h>`.
+1. Zamenjajte vse vključitve `<WiFiClient.h>` z `<WiFiClientSecure.h>`.
 
-1. Spremenite vsa polja `WiFiClient` v `WiFiClientSecure`.
+1. Spremenite vse `WiFiClient` polja v `WiFiClientSecure`.
 
-1. V vsakem razredu, ki ima polje `WiFiClientSecure`, dodajte konstruktor in nastavite certifikat v tem konstruktorju:
+1. V vsakem razredu, ki ima `WiFiClientSecure` polje, dodajte konstruktor in v njem nastavite potrdilo:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -523,5 +523,7 @@ Ko je to nameščeno, lahko prenesete svojo kodo za Wio Terminal, da dostopa do 
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

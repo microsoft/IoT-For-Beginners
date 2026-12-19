@@ -1,66 +1,66 @@
-# Upravljanje relejem - Virtualni IoT uređaj
+# Upravljanje relejem – virtualni IoT hardver
 
-U ovom dijelu lekcije, dodat ćete relej svom virtualnom IoT uređaju uz senzor vlažnosti tla i upravljati njime na temelju razine vlažnosti tla.
+U ovom ćete dijelu lekcije virtualnom IoT uređaju dodati relej uz senzor vlage u tlu te njime upravljati ovisno o razini vlage u tlu.
 
 ## Virtualni hardver
 
-Virtualni IoT uređaj koristit će simulirani Grove relej. Ovo omogućuje da laboratorij ostane isti kao korištenje Raspberry Pi-ja s fizičkim Grove relejem.
+Virtualni IoT uređaj upotrebljavat će simulirani relej Grove. Tako će ovaj laboratorij biti jednak onome u kojem se upotrebljava Raspberry Pi s fizičkim relejem Grove.
 
-Na fizičkom IoT uređaju, relej bi bio relej koji je normalno otvoren (što znači da je izlazni krug otvoren ili odspojen kada relej ne prima signal). Takav relej može podnijeti izlazne krugove do 250V i 10A.
+U fizičkom IoT uređaju relej bi bio normalno otvoren (što znači da je izlazni strujni krug otvoren, odnosno odspojen kada releju nije poslan signal). Takav relej može upravljati izlaznim strujnim krugovima do 250 V i 10 A.
 
 ### Dodavanje releja u CounterFit
 
-Za korištenje virtualnog releja, potrebno ga je dodati u CounterFit aplikaciju.
+Da biste upotrebljavali virtualni relej, morate ga dodati u aplikaciju CounterFit
 
 #### Zadatak
 
-Dodajte relej u CounterFit aplikaciju.
+Dodajte relej u aplikaciju CounterFit.
 
-1. Otvorite projekt `soil-moisture-sensor` iz prošle lekcije u VS Code-u ako već nije otvoren. Dodat ćete na ovaj projekt.
+1. Otvorite `soil-moisture-sensor` projekt iz prethodne lekcije u VS Codeu ako već nije otvoren. Nadogradit ćete taj projekt.
 
-1. Provjerite je li CounterFit web aplikacija pokrenuta.
+1. Provjerite je li web-aplikacija CounterFit pokrenuta
 
-1. Kreirajte relej:
+1. Stvorite relej:
 
-    1. U okviru *Create actuator* u panelu *Actuators*, otvorite padajući izbornik *Actuator type* i odaberite *Relay*.
+    1. U okviru *Stvori aktuator* u oknu *Aktuatori* otvorite padajući izbornik *Vrsta aktuatora* i odaberite *Relej*.
 
-    1. Postavite *Pin* na *5*.
+    1. Postavite *Pin* na *5*
 
-    1. Kliknite gumb **Add** za kreiranje releja na pinu 5.
+    1. Odaberite gumb **Dodaj** da biste stvorili relej na pinu 5
 
     ![Postavke releja](../../../../../translated_images/hr/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Relej će biti kreiran i pojavit će se na popisu aktuatora.
+    Relej će se stvoriti i pojaviti na popisu aktuatora.
 
-    ![Kreirani relej](../../../../../translated_images/hr/counterfit-relay.bbf74c1dbdc8b9ac.webp)
+    ![Stvoreni relej](../../../../../translated_images/hr/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
 ## Programiranje releja
 
-Aplikacija za senzor vlažnosti tla sada se može programirati za korištenje virtualnog releja.
+Aplikaciju senzora vlage u tlu sada možete programirati tako da upotrebljava virtualni relej.
 
 ### Zadatak
 
 Programirajte virtualni uređaj.
 
-1. Otvorite projekt `soil-moisture-sensor` iz prošle lekcije u VS Code-u ako već nije otvoren. Dodat ćete na ovaj projekt.
+1. Otvorite `soil-moisture-sensor` projekt iz prethodne lekcije u VS Codeu ako već nije otvoren. Nadogradit ćete taj projekt.
 
-1. Dodajte sljedeći kod u datoteku `app.py` ispod postojećih uveza:
+1. Dodajte sljedeći kod u datoteku `app.py` ispod postojećih naredbi za uvoz:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Ova naredba uvozi `GroveRelay` iz Grove Python shim biblioteka za interakciju s virtualnim Grove relejem.
+    Ova naredba uvozi `GroveRelay` iz biblioteka Grove Python shim za komunikaciju s virtualnim relejem Grove.
 
-1. Dodajte sljedeći kod ispod deklaracije klase `ADC` za kreiranje instance `GroveRelay`:
+1. Dodajte sljedeći kod ispod deklaracije klase `ADC` kako biste stvorili instancu `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Ovo kreira relej koristeći pin **5**, pin na koji ste povezali relej.
+    Time se stvara relej pomoću pina **5**, pina na koji ste priključili relej.
 
-1. Za testiranje rada releja, dodajte sljedeće u petlju `while True:`:
+1. Da biste provjerili radi li relej, dodajte sljedeće u `while True:` petlju:
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Programirajte virtualni uređaj.
     relay.off()
     ```
 
-    Kod uključuje relej, čeka 0.5 sekundi, zatim isključuje relej.
+    Kod uključuje relej, čeka 0,5 sekundi, a zatim ga isključuje.
 
-1. Pokrenite Python aplikaciju. Relej će se uključivati i isključivati svakih 10 sekundi, s pola sekunde kašnjenja između uključivanja i isključivanja. Vidjet ćete kako se virtualni relej u CounterFit aplikaciji zatvara i otvara dok se relej uključuje i isključuje.
+1. Pokrenite aplikaciju Python. Relej će se uključivati i isključivati svakih 10 sekundi, uz pola sekunde između uključivanja i isključivanja. U aplikaciji CounterFit vidjet ćete kako se virtualni relej zatvara i otvara dok se relej uključuje i isključuje.
 
-    ![Virtualni relej se uključuje i isključuje](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Uključivanje i isključivanje virtualnog releja](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Upravljanje relejem na temelju vlažnosti tla
+## Upravljanje relejem na temelju vlage u tlu
 
-Sada kada relej radi, može se kontrolirati na temelju očitanja vlažnosti tla.
+Sada kada relej radi, njime se može upravljati kao odgovor na očitanja vlage u tlu.
 
 ### Zadatak
 
-Kontrolirajte relej.
+Upravljajte relejem.
 
-1. Obrišite 3 linije koda koje ste dodali za testiranje releja. Zamijenite ih sljedećim kodom na istom mjestu:
+1. Izbrišite tri retka koda koja ste dodali za testiranje releja. Zamijenite ih sljedećim kodom:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Kontrolirajte relej.
         relay.off()
     ```
 
-    Ovaj kod provjerava razinu vlažnosti tla iz senzora vlažnosti tla. Ako je iznad 450, uključuje relej, a isključuje ga ako padne ispod 450.
+    Ovaj kod provjerava razinu vlage u tlu koju očita senzor. Ako je viša od 450, uključuje relej, a isključuje ga ako padne ispod 450.
 
-    > 💁 Zapamtite, kapacitivni senzor vlažnosti tla očitava: što je niža razina vlažnosti tla, to je više vlage u tlu i obrnuto.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Pokrenite Python aplikaciju. Vidjet ćete kako se relej uključuje ili isključuje ovisno o razini vlažnosti tla. Promijenite *Value* ili *Random* postavke za senzor vlažnosti tla kako biste vidjeli promjenu vrijednosti.
+1. Pokrenite aplikaciju Python. Relej će se uključivati ili isključivati ovisno o razini vlage u tlu. Promijenite postavku *Vrijednost* ili postavku *Nasumično* senzora vlage u tlu da biste vidjeli promjenu vrijednosti.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Kontrolirajte relej.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> Ovaj kod možete pronaći u mapi [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Vaš program za virtualni senzor vlažnosti tla koji kontrolira relej bio je uspješan!
+Uspješno ste izradili program za upravljanje relejem pomoću virtualnog senzora vlage u tlu!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

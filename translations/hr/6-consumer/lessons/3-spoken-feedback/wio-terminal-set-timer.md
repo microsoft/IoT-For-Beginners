@@ -1,28 +1,28 @@
-# Postavite mjerač vremena - Wio Terminal
+# Postavi mjerač vremena – Wio Terminal
 
-U ovom dijelu lekcije pozvat ćete svoj serverless kod kako biste razumjeli govor i postavili mjerač vremena na svom Wio Terminalu na temelju rezultata.
+U ovom dijelu lekcije pozvat ćete svoj kod bez poslužitelja da biste razumjeli govor i na temelju rezultata postavili mjerač vremena na uređaju Wio Terminal.
 
-## Postavite mjerač vremena
+## Postavljanje mjerača vremena
 
-Tekst koji se vraća iz poziva za pretvaranje govora u tekst treba poslati vašem serverless kodu kako bi ga obradio LUIS, koji će vratiti broj sekundi za mjerač vremena. Ovaj broj sekundi može se koristiti za postavljanje mjerača vremena.
+Tekst dobiven pozivom za pretvorbu govora u tekst treba poslati vašem kodu bez poslužitelja kako bi ga obradio LUIS i vratio broj sekundi za mjerač vremena. Taj se broj sekundi može upotrijebiti za postavljanje mjerača vremena.
 
-Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okruženju, pa ne postoje standardne klase za mjerače vremena kao što ih možete pronaći u Pythonu ili drugim jezicima višeg nivoa. Umjesto toga, možete koristiti biblioteke za mjerače vremena koje rade mjerenjem proteklog vremena u funkciji `loop` i pozivanjem funkcija kada vrijeme istekne.
+Mikrokontroleri izvorno ne podržavaju više dretvi u Arduinu, pa nema standardnih klasa mjerača vremena kakve biste mogli pronaći pri programiranju u Pythonu ili drugim jezicima više razine. Umjesto toga možete upotrijebiti biblioteke mjerača vremena koje rade mjerenjem proteklog vremena pomoću funkcije `loop` te pozivaju funkcije kada vrijeme istekne.
 
-### Zadatak - pošaljite tekst serverless funkciji
+### Zadatak – pošaljite tekst funkciji bez poslužitelja
 
-1. Otvorite projekt `smart-timer` u VS Code-u ako već nije otvoren.
+1. Otvorite `smart-timer` projekt u VS Codeu ako već nije otvoren.
 
-1. Otvorite datoteku zaglavlja `config.h` i dodajte URL za svoju funkcijsku aplikaciju:
+1. Otvorite datoteku `config.h` zaglavlja i dodajte URL aplikacije funkcija:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Zamijenite `<URL>` s URL-om za vašu funkcijsku aplikaciju koji ste dobili u posljednjem koraku prethodne lekcije, ukazujući na IP adresu vašeg lokalnog računala na kojem se pokreće funkcijska aplikacija.
+    Zamijenite `<URL>` URL-om aplikacije funkcija koji ste dobili u prethodnom koraku prethodne lekcije, a koji upućuje na IP adresu vašeg lokalnog računala na kojem je pokrenuta aplikacija funkcija.
 
-1. Kreirajte novu datoteku u mapi `src` pod nazivom `language_understanding.h`. Ova datoteka će se koristiti za definiranje klase koja će slati prepoznati govor vašoj funkcijskoj aplikaciji kako bi se pretvorio u sekunde pomoću LUIS-a.
+1. Stvorite novu datoteku u mapi `src` pod nazivom `language_understanding.h`. Ta će se datoteka upotrijebiti za definiranje klase koja prepoznati govor šalje aplikaciji funkcija kako bi ga LUIS pretvorio u sekunde.
 
-1. Dodajte sljedeće na vrh ove datoteke:
+1. Dodajte sljedeće na početak ove datoteke:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
     #include "config.h"
     ```
 
-    Ovo uključuje potrebne datoteke zaglavlja.
+    Time se uključuju neke potrebne datoteke zaglavlja.
 
-1. Definirajte klasu pod nazivom `LanguageUnderstanding` i deklarirajte instancu ove klase:
+1. Definirajte klasu naziva `LanguageUnderstanding`i deklarirajte instancu te klase:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Za pozivanje funkcijske aplikacije trebate deklarirati WiFi klijent. Dodajte sljedeće u privatni dio klase:
+1. Da biste pozvali aplikaciju funkcija, trebate deklarirati WiFi klijent. Dodajte sljedeće u odjeljak `private` klase:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. U javnom dijelu klase deklarirajte metodu pod nazivom `GetTimerDuration` za pozivanje funkcijske aplikacije:
+1. U odjeljku `public` deklarirajte metodu naziva `GetTimerDuration` za pozivanje aplikacije funkcija:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
     }
     ```
 
-1. U metodi `GetTimerDuration` dodajte sljedeći kod za izradu JSON-a koji će se poslati funkcijskoj aplikaciji:
+1. U metodu `GetTimerDuration` dodajte sljedeći kôd za sastavljanje JSON-a koji će se poslati aplikaciji funkcija:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
     serializeJson(doc, body);
     ```
 
-    Ovo pretvara tekst proslijeđen metodi `GetTimerDuration` u sljedeći JSON:
+    Time se tekst proslijeđen metodi `GetTimerDuration` pretvara u sljedeći JSON:
 
     ```json
     {
@@ -83,7 +83,7 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
 
     gdje je `<text>` tekst proslijeđen funkciji.
 
-1. Ispod ovoga dodajte sljedeći kod za pozivanje funkcijske aplikacije:
+1. Ispod toga dodajte sljedeći kôd za pozivanje aplikacije funkcija:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Ovo šalje POST zahtjev funkcijskoj aplikaciji, prosljeđujući JSON tijelo i dobivajući odgovor.
+    Time se aplikaciji funkcija šalje POST zahtjev s tijelom JSON-a i dohvaća kôd odgovora.
 
-1. Dodajte sljedeći kod ispod ovoga:
+1. Ispod toga dodajte sljedeći kôd:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
     }
     ```
 
-    Ovaj kod provjerava kod odgovora. Ako je 200 (uspjeh), tada se broj sekundi za mjerač vremena dohvaća iz tijela odgovora. Inače, greška se šalje na serijski monitor, a broj sekundi postavlja se na 0.
+    Ovaj kôd provjerava kôd odgovora. Ako je 200 (uspjeh), iz tijela odgovora dohvaća se broj sekundi za mjerač vremena. U suprotnom se na serijski monitor šalje pogreška, a broj sekundi postavlja se na 0.
 
-1. Dodajte sljedeći kod na kraj ove metode kako biste zatvorili HTTP vezu i vratili broj sekundi:
+1. Na kraj ove metode dodajte sljedeći kôd za zatvaranje HTTP veze i vraćanje broja sekundi:
 
     ```cpp
     httpClient.end();
@@ -126,45 +126,45 @@ Mikrokontroleri nemaju ugrađenu podršku za višestruke niti u Arduino okružen
     return seconds;
     ```
 
-1. U datoteci `main.cpp` uključite ovo novo zaglavlje:
+1. U datoteku `main.cpp` uključite ovo novo zaglavlje:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Na kraju funkcije `processAudio` pozovite metodu `GetTimerDuration` kako biste dobili trajanje mjerača vremena:
+1. Na kraj funkcije `processAudio` pozovite metodu `GetTimerDuration` da biste dobili trajanje mjerača vremena:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Ovo pretvara tekst iz poziva klasi `SpeechToText` u broj sekundi za mjerač vremena.
+    Time se tekst iz poziva klase `SpeechToText` pretvara u broj sekundi za mjerač vremena.
 
-### Zadatak - postavite mjerač vremena
+### Zadatak – postavite mjerač vremena
 
-Broj sekundi može se koristiti za postavljanje mjerača vremena.
+Broj sekundi može se upotrijebiti za postavljanje mjerača vremena.
 
-1. Dodajte sljedeću ovisnost biblioteke u datoteku `platformio.ini` kako biste dodali biblioteku za postavljanje mjerača vremena:
+1. Dodajte sljedeću ovisnost o biblioteci u datoteku `platformio.ini` da biste dodali biblioteku za postavljanje mjerača vremena:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Dodajte direktivu za uključivanje ove biblioteke u datoteku `main.cpp`:
+1. Dodajte direktivu include za ovu biblioteku u datoteku `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Iznad funkcije `processAudio` dodajte sljedeći kod:
+1. Iznad funkcije `processAudio` dodajte sljedeći kôd:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Ovaj kod deklarira mjerač vremena pod nazivom `timer`.
+    Ovaj kôd deklarira mjerač vremena naziva `timer`.
 
-1. Ispod ovoga dodajte sljedeći kod:
+1. Ispod toga dodajte sljedeći kôd:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Broj sekundi može se koristiti za postavljanje mjerača vremena.
     }
     ```
 
-    Ova funkcija `say` će na kraju pretvarati tekst u govor, ali za sada će samo ispisivati proslijeđeni tekst na serijski monitor.
+    Ova `say` funkcija naposljetku će pretvarati tekst u govor, no zasad će samo zapisivati proslijeđeni tekst na serijski monitor.
 
-1. Ispod funkcije `say` dodajte sljedeći kod:
+1. Ispod funkcije `say` dodajte sljedeći kôd:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Broj sekundi može se koristiti za postavljanje mjerača vremena.
     }
     ```
 
-    Ovo je funkcija povratnog poziva koja će se pozvati kada mjerač vremena istekne. Prosljeđuje se poruka koja će se izgovoriti kada mjerač vremena istekne. Mjerači vremena mogu se ponavljati, a to se kontrolira povratnom vrijednošću ove funkcije povratnog poziva - ovdje vraća `false`, što znači da se mjerač vremena neće ponovno pokrenuti.
+    Ovo je funkcija povratnog poziva koja će se pozvati kada istekne mjerač vremena. Prosljeđuje joj se poruka koju treba izgovoriti kada mjerač vremena istekne. Mjerači vremena mogu se ponavljati, a to se može kontrolirati povratnom vrijednošću ove funkcije povratnog poziva – ona vraća `false`, čime se mjeraču vremena govori da se više ne pokreće.
 
-1. Dodajte sljedeći kod na kraj funkcije `processAudio`:
+1. Na kraj funkcije `processAudio` dodajte sljedeći kôd:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Broj sekundi može se koristiti za postavljanje mjerača vremena.
     int seconds = total_seconds % 60;
     ```
 
-    Ovaj kod provjerava ukupan broj sekundi, i ako je 0, vraća se iz funkcijskog poziva kako se ne bi postavili mjerači vremena. Zatim pretvara ukupan broj sekundi u minute i sekunde.
+    Ovaj kôd provjerava ukupan broj sekundi i, ako je 0, prekida poziv funkcije tako da se ne postavljaju mjerači vremena. Zatim pretvara ukupan broj sekundi u minute i sekunde.
 
-1. Ispod ovog koda dodajte sljedeće kako biste stvorili poruku koja će se izgovoriti kada mjerač vremena započne:
+1. Ispod ovog kôda dodajte sljedeće da biste sastavili poruku koja će se izgovoriti kada se mjerač vremena pokrene:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Broj sekundi može se koristiti za postavljanje mjerača vremena.
     begin_message += "timer started.";
     ```
 
-1. Ispod ovoga dodajte sličan kod za stvaranje poruke koja će se izgovoriti kada mjerač vremena istekne:
+1. Ispod toga dodajte sličan kôd za sastavljanje poruke koja će se izgovoriti kada mjerač vremena istekne:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ Broj sekundi može se koristiti za postavljanje mjerača vremena.
     end_message += "timer.";
     ```
 
-1. Nakon ovoga, izgovorite poruku o pokretanju mjerača vremena:
+1. Nakon toga izgovorite poruku o pokretanju mjerača vremena:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ Broj sekundi može se koristiti za postavljanje mjerača vremena.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Ovo pokreće mjerač vremena. Mjerač vremena postavlja se u milisekundama, pa se ukupan broj sekundi množi s 1.000 kako bi se pretvorio u milisekunde. Funkcija `timerExpired` prosljeđuje se kao povratni poziv, a `end_message` se prosljeđuje kao argument za povratni poziv. Ova funkcija povratnog poziva prihvaća samo argumente tipa `void *`, pa se string odgovarajuće pretvara.
+    Time se pokreće mjerač vremena. Mjerač vremena postavlja se u milisekundama, pa se ukupan broj sekundi množi s 1 000 kako bi se pretvorio u milisekunde. Funkcija `timerExpired` prosljeđuje se kao funkcija povratnog poziva, a `end_message` prosljeđuje se kao argument funkciji povratnog poziva. Ova funkcija povratnog poziva prima samo `void *` argumente, pa se niz znakova pretvara na odgovarajući način.
 
-1. Na kraju, mjerač vremena treba *otkucavati*, a to se radi u funkciji `loop`. Dodajte sljedeći kod na kraj funkcije `loop`:
+1. Naposljetku, mjerač vremena treba *otkucavati*, što se postiže u funkciji `loop` Dodajte sljedeći kôd na kraj funkcije `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Sastavite ovaj kod, prenesite ga na svoj Wio Terminal i testirajte ga putem serijskog monitora. Kada vidite `Ready` na serijskom monitoru, pritisnite tipku C (onu na lijevoj strani, najbližu prekidaču za napajanje) i govorite. Snimit će se 4 sekunde zvuka, pretvoriti u tekst, poslati vašoj funkcijskoj aplikaciji i postaviti mjerač vremena. Provjerite radi li vaša funkcijska aplikacija lokalno.
+1. Izgradite ovaj kôd, prenesite ga na Wio Terminal i isprobajte ga putem serijskog monitora. Kada se na serijskom monitoru prikaže `Ready` , pritisnite gumb C (onaj s lijeve strane, najbliži prekidaču za napajanje), i govorite. Snimit će se 4 sekunde zvuka, pretvoriti u tekst, a zatim poslati aplikaciji funkcija i postavit će se mjerač vremena. Provjerite je li vaša aplikacija funkcija pokrenuta lokalno.
 
-    Vidjet ćete kada mjerač vremena započne i kada završi.
+    Vidjet ćete kada se mjerač vremena pokrene i kada istekne.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Broj sekundi može se koristiti za postavljanje mjerača vremena.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Ovaj kôd možete pronaći u mapi [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Vaš program za mjerač vremena bio je uspješan!
+😀 Vaš je program za mjerač vremena uspješno izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

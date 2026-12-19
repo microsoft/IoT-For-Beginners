@@ -1,36 +1,36 @@
-# Upravljanje releja - Raspberry Pi
+# Upravljanje releja – Raspberry Pi
 
-V tem delu lekcije boste na svoj Raspberry Pi dodali rele poleg senzorja za vlago v tleh in ga upravljali glede na raven vlage v tleh.
+V tem delu lekcije boste Raspberry Pi poleg senzorja vlažnosti tal dodali še rele in ga upravljali glede na stopnjo vlažnosti tal.
 
 ## Strojna oprema
 
 Raspberry Pi potrebuje rele.
 
-Rele, ki ga boste uporabili, je [Grove rele](https://www.seeedstudio.com/Grove-Relay.html), običajno odprt rele (kar pomeni, da je izhodni krogotok odprt ali prekinjen, ko rele ne prejme signala), ki lahko upravlja izhodne krogotoke do 250V in 10A.
+Rele, ki ga boste uporabili, je [rele Grove](https://www.seeedstudio.com/Grove-Relay.html), normalno odprt rele (kar pomeni, da je izhodni tokokrog odprt oziroma prekinjen, kadar rele ne prejema signala) in lahko upravlja izhodne tokokroge do 250 V in 10 A.
 
-To je digitalni aktuator, zato se poveže na digitalni pin na Grove Base Hat.
+To je digitalni aktuator, zato ga priključite na digitalni priključek na ploščici Grove Base Hat.
 
-### Povežite rele
+### Priključite rele
 
-Grove rele lahko povežete z Raspberry Pi.
+Rele Grove lahko priključite na Raspberry Pi.
 
 #### Naloga
 
-Povežite rele.
+Priključite rele.
 
-![Grove rele](../../../../../translated_images/sl/grove-relay.d426958ca210fbd0.webp)
+![Rele Grove](../../../../../translated_images/sl/grove-relay.d426958ca210fbd0.webp)
 
-1. Vstavite en konec Grove kabla v vtičnico na releju. Kabel bo šel noter samo v eni smeri.
+1. En konec kabla Grove vstavite v vtičnico na releju. Vstaviti ga je mogoče samo v eni smeri.
 
-1. Ko je Raspberry Pi izklopljen, povežite drugi konec Grove kabla z digitalno vtičnico, označeno **D5**, na Grove Base Hat, ki je pritrjen na Pi. Ta vtičnica je druga z leve strani v vrsti vtičnic poleg GPIO pinov. Senzor za vlago v tleh pustite povezan na vtičnico **A0**.
+1. Ko je Raspberry Pi izklopljen, drugi konec kabla Grove priključite v digitalno vtičnico z oznako **D5** na ploščici Grove Base Hat, priključeni na Pi. Ta vtičnica je druga z leve v vrsti vtičnic ob nožicah GPIO. Senzor vlažnosti tal pustite priključen v vtičnico **A0** .
 
-![Grove rele povezan na vtičnico D5, senzor za vlago v tleh povezan na vtičnico A0](../../../../../translated_images/sl/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
+![Rele Grove je priključen v vtičnico D5, senzor vlažnosti tal pa v vtičnico A0](../../../../../translated_images/sl/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
 
-1. Vstavite senzor za vlago v tleh v zemljo, če tega še niste storili v prejšnji lekciji.
+1. Senzor vlažnosti tal vstavite v zemljo, če tega še niste storili v prejšnji lekciji.
 
 ## Programiranje releja
 
-Zdaj lahko Raspberry Pi programirate za uporabo pritrjenega releja.
+Raspberry Pi lahko zdaj programirate za uporabo priključenega releja.
 
 ### Naloga
 
@@ -38,25 +38,25 @@ Programirajte napravo.
 
 1. Vklopite Pi in počakajte, da se zažene.
 
-1. Odprite projekt `soil-moisture-sensor` iz prejšnje lekcije v VS Code, če še ni odprt. Dodali boste k temu projektu.
+1. Odprite `soil-moisture-sensor` projekt iz prejšnje lekcije v programu VS Code, če še ni odprt. Dopolnili boste ta projekt.
 
-1. Dodajte naslednjo kodo v datoteko `app.py` pod obstoječimi uvozi:
+1. Dodajte naslednjo kodo v `app.py` datoteko pod obstoječe uvoze:
 
     ```python
     from grove.grove_relay import GroveRelay
     ```
 
-    Ta ukaz uvozi `GroveRelay` iz knjižnic Grove Python za interakcijo z Grove relejem.
+    Ta ukaz uvozi `GroveRelay` iz knjižnic Grove Python za komunikacijo z relejem Grove.
 
-1. Dodajte naslednjo kodo pod deklaracijo razreda `ADC`, da ustvarite instanco `GroveRelay`:
+1. Dodajte naslednjo kodo pod deklaracijo `ADC` razreda, da ustvarite primerek `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    To ustvari rele, ki uporablja pin **D5**, digitalni pin, na katerega ste povezali rele.
+    S tem ustvarite rele z uporabo nožice **D5**, , digitalne nožice, na katero ste priključili rele.
 
-1. Da preverite, ali rele deluje, dodajte naslednjo kodo v zanko `while True:`:
+1. Če želite preveriti, ali rele deluje, dodajte naslednje v `while True:` zanko:
 
     ```python
     relay.on()
@@ -64,21 +64,21 @@ Programirajte napravo.
     relay.off()
     ```
 
-    Koda vklopi rele, počaka 0,5 sekunde, nato rele izklopi.
+    Koda vklopi rele, počaka 0,5 sekunde in ga nato izklopi.
 
-1. Zaženite Python aplikacijo. Rele se bo vklapljal in izklapljal vsakih 10 sekund, s polsekundnim zamikom med vklopom in izklopom. Slišali boste klik releja ob vklopu in izklopu. LED na Grove plošči bo zasvetila, ko je rele vklopljen, in ugasnila, ko je rele izklopljen.
+1. Zaženite aplikacijo Python. Rele se bo vklopil in izklopil vsakih 10 sekund, med vklopom in izklopom pa bo polsekundni premor. Slišali boste klik ob vklopu in nato ob izklopu releja. Ko je rele vklopljen, zasveti lučka LED na ploščici Grove, ko je izklopljen, pa ugasne.
 
     ![Rele se vklaplja in izklaplja](../../../../../images/relay-turn-on-off.gif)
 
-## Upravljanje releja glede na vlago v tleh
+## Upravljanje releja glede na vlažnost tal
 
-Zdaj, ko rele deluje, ga lahko upravljate glede na odčitke senzorja za vlago v tleh.
+Zdaj, ko rele deluje, ga lahko upravljate glede na odčitke vlažnosti tal.
 
 ### Naloga
 
 Upravljajte rele.
 
-1. Izbrišite 3 vrstice kode, ki ste jih dodali za testiranje releja. Zamenjajte jih z naslednjo kodo:
+1. Izbrišite tri vrstice kode, ki ste jih dodali za preizkus releja. Zamenjajte jih z naslednjo kodo:
 
     ```python
     if soil_moisture > 450:
@@ -89,11 +89,11 @@ Upravljajte rele.
         relay.off()
     ```
 
-    Ta koda preveri raven vlage v tleh s senzorjem za vlago v tleh. Če je nad 450, vklopi rele, in ga izklopi, ko pade pod 450.
+    Ta koda preveri stopnjo vlažnosti tal, ki jo izmeri senzor vlažnosti tal. Če je vrednost večja od 450, vklopi rele, ko pade pod 450, pa ga izklopi.
 
-    > 💁 Ne pozabite, da kapacitivni senzor za vlago v tleh bere: nižja kot je raven vlage v tleh, več vlage je v tleh, in obratno.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Zaženite Python aplikacijo. Videli boste, da se rele vklopi ali izklopi glede na raven vlage v tleh. Preizkusite v suhi zemlji, nato dodajte vodo.
+1. Zaženite aplikacijo Python. Rele se bo vklopil ali izklopil glede na stopnjo vlažnosti tal. Preizkusite ga v suhi zemlji, nato pa dodajte vodo.
 
     ```output
     Soil Moisture: 638
@@ -104,11 +104,13 @@ Upravljajte rele.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi).
+> 💁 To kodo najdete v mapi [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) .
 
-😀 Vaš program za upravljanje releja glede na senzor za vlago v tleh je bil uspešen!
+😀 Program, v katerem senzor vlažnosti tal upravlja rele, uspešno deluje!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

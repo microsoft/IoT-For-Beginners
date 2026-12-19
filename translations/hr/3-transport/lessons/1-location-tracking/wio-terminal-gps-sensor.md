@@ -1,60 +1,60 @@
-# Čitanje GPS podataka - Wio Terminal
+# Čitanje GPS podataka – Wio Terminal
 
-U ovom dijelu lekcije, dodat ćete GPS senzor na svoj Wio Terminal i očitati vrijednosti s njega.
+U ovom ćete dijelu lekcije dodati GPS senzor u Wio Terminal i očitavati vrijednosti s njega.
 
 ## Hardver
 
-Wio Terminal zahtijeva GPS senzor.
+Za Wio Terminal potreban je GPS senzor.
 
-Senzor koji ćete koristiti je [Grove GPS Air530 senzor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ovaj senzor može se povezati s više GPS sustava za brzo i precizno određivanje lokacije. Senzor se sastoji od dva dijela - osnovne elektronike senzora i vanjske antene spojene tankim kabelom za primanje radio valova sa satelita.
+Senzor koji ćete upotrijebiti je [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ovaj se senzor može povezati s više GPS sustava radi brzog i preciznog određivanja položaja. Senzor se sastoji od 2 dijela – osnovne elektronike senzora i vanjske antene povezane tankom žicom koja hvata radiovalove sa satelita.
 
-Ovo je UART senzor, što znači da šalje GPS podatke putem UART-a.
+Ovo je UART senzor pa šalje GPS podatke putem UART-a.
 
-### Povezivanje GPS senzora
+### Povežite GPS senzor
 
 Grove GPS senzor može se povezati s Wio Terminalom.
 
-#### Zadatak - povezivanje GPS senzora
+#### Zadatak – povezivanje GPS senzora
 
 Povežite GPS senzor.
 
 ![Grove GPS senzor](../../../../../translated_images/hr/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Umetnite jedan kraj Grove kabela u utičnicu na GPS senzoru. Kabel će ući samo na jedan način.
+1. Umetnite jedan kraj Grove kabela u utičnicu na GPS senzoru. Može se umetnuti samo u jednom smjeru.
 
-1. Dok je Wio Terminal isključen s vašeg računala ili drugog izvora napajanja, spojite drugi kraj Grove kabela na lijevu Grove utičnicu na Wio Terminalu, gledajući prema zaslonu. To je utičnica najbliža gumbu za uključivanje.
+1. Dok Wio Terminal nije povezan s računalom ni drugim izvorom napajanja, spojite drugi kraj Grove kabela u lijevu Grove utičnicu na Wio Terminalu, gledajući zaslon. To je utičnica najbliža gumbu za uključivanje.
 
     ![Grove GPS senzor povezan s lijevom utičnicom](../../../../../translated_images/hr/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Postavite GPS senzor tako da priložena antena ima vidljivost prema nebu - idealno pored otvorenog prozora ili vani. Signal će biti jasniji ako ništa ne ometa antenu.
+1. Postavite GPS senzor tako da pričvršćena antena ima pogled na nebo – idealno pokraj otvorenog prozora ili na otvorenom. Lakše je dobiti jasniji signal ako ništa ne ometa antenu.
 
-1. Sada možete spojiti Wio Terminal na svoje računalo.
+1. Sada možete povezati Wio Terminal s računalom.
 
-1. GPS senzor ima dvije LED diode - plavu LED diodu koja treperi kada se podaci prenose i zelenu LED diodu koja treperi svake sekunde kada prima podatke sa satelita. Provjerite treperi li plava LED dioda kada uključite Wio Terminal. Nakon nekoliko minuta, zelena LED dioda će početi treperiti - ako ne, možda ćete trebati premjestiti antenu.
+1. GPS senzor ima 2 LED diode – plavu koja treperi pri prijenosu podataka i zelenu koja treperi svake sekunde pri primanju podataka sa satelita. Provjerite treperi li plava LED dioda kad uključite Wio Terminal. Nakon nekoliko minuta počet će treperiti zelena LED dioda. Ako se to ne dogodi, možda ćete morati premjestiti antenu.
 
 ## Programiranje GPS senzora
 
-Wio Terminal sada se može programirati za korištenje priloženog GPS senzora.
+Sada se Wio Terminal može programirati za upotrebu priključenog GPS senzora.
 
-### Zadatak - programiranje GPS senzora
+### Zadatak – programiranje GPS senzora
 
 Programirajte uređaj.
 
-1. Napravite potpuno novi Wio Terminal projekt koristeći PlatformIO. Nazovite ovaj projekt `gps-sensor`. Dodajte kod u funkciju `setup` za konfiguraciju serijskog porta.
+1. Izradite potpuno novi projekt za Wio Terminal pomoću PlatformIO-a. Nazovite taj projekt `gps-sensor`. Dodajte kôd u `setup` funkciju za konfiguriranje serijskog priključka.
 
-1. Dodajte sljedeću direktivu za uključivanje na vrh datoteke `main.cpp`. Ovo uključuje zaglavlje s funkcijama za konfiguraciju lijevog Grove porta za UART.
+1. Dodajte sljedeću direktivu include na početak `main.cpp` datoteke. Time se uključuje datoteka zaglavlja s funkcijama za konfiguriranje lijevog Grove priključka za UART.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Ispod toga, dodajte sljedeći redak koda za deklaraciju serijske veze s UART portom:
+1. Ispod toga dodajte sljedeći redak kôda kako biste deklarirali serijsku vezu s UART priključkom:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Potrebno je dodati kod za preusmjeravanje nekih internih signalnih rukovatelja na ovaj serijski port. Dodajte sljedeći kod ispod deklaracije `Serial3`:
+1. Morate dodati kôd za preusmjeravanje nekih internih rukovatelja signalima na ovaj serijski priključak. Dodajte sljedeći kôd ispod deklaracije `Serial3` :
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Programirajte uređaj.
     }
     ```
 
-1. U funkciji `setup`, ispod konfiguracije `Serial` porta, konfigurirajte UART serijski port sljedećim kodom:
+1. U `setup` funkciji, ispod mjesta na kojem je `Serial` priključak konfiguriran, konfigurirajte UART serijski priključak sljedećim kôdom:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Programirajte uređaj.
     delay(1000);
     ```
 
-1. Ispod ovog koda u funkciji `setup`, dodajte sljedeći kod za povezivanje Grove pina sa serijskim portom:
+1. Ispod ovog kôda u `setup` funkciji dodajte sljedeći kôd za povezivanje pina Grove sa serijskim priključkom:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Dodajte sljedeću funkciju prije funkcije `loop` za slanje GPS podataka na serijski monitor:
+1. Dodajte sljedeću funkciju prije `loop` funkcije kako biste poslali GPS podatke na serijski monitor:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Programirajte uređaj.
     }
     ```
 
-1. U funkciji `loop`, dodajte sljedeći kod za čitanje s UART serijskog porta i ispis rezultata na serijski monitor:
+1. U `loop` funkciju dodajte sljedeći kôd za čitanje s UART serijskog priključka i ispis izlaza na serijski monitor:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Programirajte uređaj.
     delay(1000);
     ```
 
-    Ovaj kod čita s UART serijskog porta. Funkcija `readStringUntil` čita do znaka terminatora, u ovom slučaju novog reda. Ovo će pročitati cijelu NMEA rečenicu (NMEA rečenice završavaju znakom novog reda). Dok god se podaci mogu čitati s UART serijskog porta, oni se čitaju i šalju na serijski monitor putem funkcije `printGPSData`. Kada više nema podataka za čitanje, `loop` odgađa za 1 sekundu (1.000 ms).
+    Ovaj kôd čita s UART serijskog priključka. Funkcija `readStringUntil` čita do završnog znaka, u ovom slučaju znaka za novi redak. Time će se pročitati cijela NMEA rečenica (NMEA rečenice završavaju znakom za novi redak). Dok god se podaci mogu čitati s UART serijskog priključka, čitaju se i šalju na serijski monitor putem funkcije `printGPSData` . Kad više nema podataka za čitanje, funkcija `loop` odgađa izvršavanje na 1 sekundu (1.000 ms).
 
-1. Izgradite i učitajte kod na Wio Terminal.
+1. Izgradite kôd i prenesite ga na Wio Terminal.
 
-1. Nakon učitavanja, možete pratiti GPS podatke koristeći serijski monitor.
+1. Nakon prijenosa možete pratiti GPS podatke pomoću serijskog monitora.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Programirajte uređaj.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Ovaj kôd možete pronaći u mapi [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Vaš program za GPS senzor uspješno je završen!
+😀 Program GPS senzora uspješno je izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

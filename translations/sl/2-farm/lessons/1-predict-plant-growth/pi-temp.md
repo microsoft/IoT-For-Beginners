@@ -1,44 +1,44 @@
-# Merjenje temperature - Raspberry Pi
+# Merjenje temperature – Raspberry Pi
 
-V tem delu lekcije boste dodali temperaturni senzor na vaš Raspberry Pi.
+V tem delu lekcije boste Raspberry Pi dodali temperaturni senzor.
 
 ## Strojna oprema
 
-Senzor, ki ga boste uporabili, je [DHT11 senzor za vlago in temperaturo](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), ki združuje dva senzorja v enem paketu. Ta senzor je precej priljubljen, saj je na voljo veliko komercialnih senzorjev, ki združujejo temperaturo, vlago in včasih tudi atmosferski tlak. Komponenta za merjenje temperature je termistor z negativnim temperaturnim koeficientom (NTC), pri katerem se upornost zmanjša, ko se temperatura poveča.
+Uporabili boste senzor [DHT11 za vlažnost in temperaturo](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), ki združuje 2 senzorja v enem ohišju. Je precej razširjen, na voljo pa je veliko komercialnih senzorjev, ki združujejo merjenje temperature, vlažnosti in včasih tudi zračnega tlaka. Sestavni del za merjenje temperature je termistor z negativnim temperaturnim koeficientom (NTC) , pri katerem se upor zmanjšuje z naraščanjem temperature.
 
-Gre za digitalni senzor, ki ima vgrajen ADC za ustvarjanje digitalnega signala, ki vsebuje podatke o temperaturi in vlagi, ki jih lahko mikrokrmilnik prebere.
+To je digitalni senzor, zato ima vgrajen analogno-digitalni pretvornik, ki ustvari digitalni signal s podatki o temperaturi in vlažnosti, ki jih lahko prebere mikrokrmilnik.
 
-### Povežite temperaturni senzor
+### Priključitev temperaturnega senzorja
 
-Grove temperaturni senzor lahko povežete z Raspberry Pi.
+Temperaturni senzor Grove lahko priključite na Raspberry Pi.
 
 #### Naloga
 
-Povežite temperaturni senzor.
+Priključite temperaturni senzor
 
-![Grove temperaturni senzor](../../../../../translated_images/sl/grove-dht11.07f8eafceee17004.webp)
+![Temperaturni senzor Grove](../../../../../translated_images/sl/grove-dht11.07f8eafceee17004.webp)
 
-1. Vstavite en konec Grove kabla v vtičnico na senzorju za vlago in temperaturo. Kabel bo šel noter samo v eni smeri.
+1. En konec kabla Grove vstavite v vtičnico na senzorju vlažnosti in temperature. Vstaviti ga je mogoče samo v eni smeri.
 
-1. Ko je Raspberry Pi izklopljen, povežite drugi konec Grove kabla z digitalno vtičnico, označeno **D5**, na Grove Base hat, ki je priključen na Pi. Ta vtičnica je druga z leve strani v vrsti vtičnic poleg GPIO pinov.
+1. Ko je Raspberry Pi izklopljen, drugi konec kabla Grove priključite v digitalno vtičnico z oznako **D5** na plošči Grove Base HAT, pritrjeni na Pi. Ta vtičnica je druga z leve v vrsti vtičnic poleg nožic GPIO.
 
-![Grove temperaturni senzor povezan z vtičnico A0](../../../../../translated_images/sl/pi-temperature-sensor.3ff82fff672c8e56.webp)
+![Temperaturni senzor Grove, priključen v vtičnico A0](../../../../../translated_images/sl/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Programirajte temperaturni senzor
+## Programiranje temperaturnega senzorja
 
-Napravo lahko zdaj programirate za uporabo priključenega temperaturnega senzorja.
+Zdaj lahko napravo programirate za uporabo priključenega temperaturnega senzorja.
 
 ### Naloga
 
 Programirajte napravo.
 
-1. Vklopite Pi in počakajte, da se zažene.
+1. Vklopite Pi in počakajte, da se zažene
 
-1. Zaženite VS Code, bodisi neposredno na Pi, bodisi se povežite prek razširitve Remote SSH.
+1. Zaženite VS Code neposredno na Pi ali se povežite z razširitvijo Remote SSH.
 
-    > ⚠️ Če potrebujete, si lahko ogledate [navodila za nastavitev in zagon VS Code v lekciji 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za namestitev in zagon VS Code v 1. lekciji](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. V terminalu ustvarite novo mapo v domačem imeniku uporabnika `pi`, imenovano `temperature-sensor`. V tej mapi ustvarite datoteko z imenom `app.py`:
+1. V terminalu ustvarite novo mapo v `pi` uporabnikovem domačem imeniku z imenom `temperature-sensor`. V tej mapi ustvarite datoteko z imenom `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Programirajte napravo.
     touch app.py
     ```
 
-1. Odprite to mapo v VS Code.
+1. Odprite to mapo v VS Code
 
-1. Za uporabo senzorja za temperaturo in vlago je treba namestiti dodatni Pip paket. V terminalu v VS Code zaženite naslednji ukaz za namestitev tega Pip paketa na Pi:
+1. Za uporabo senzorja temperature in vlažnosti je treba namestiti dodaten paket Pip. V terminalu VS Code zaženite naslednji ukaz, da namestite ta paket Pip na Pi:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Dodajte naslednjo kodo v datoteko `app.py` za uvoz potrebnih knjižnic:
+1. V datoteko dodajte naslednjo kodo `app.py` za uvoz potrebnih knjižnic:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    Izjava `from seeed_dht import DHT` uvozi razred `DHT` za interakcijo z Grove temperaturnim senzorjem iz modula `seeed_dht`.
+    Stavek `from seeed_dht import DHT` uvozi `DHT` razred senzorja za komunikacijo s temperaturnim senzorjem Grove iz `seeed_dht` modula.
 
-1. Dodajte naslednjo kodo za zgornjo kodo, da ustvarite instanco razreda, ki upravlja temperaturni senzor:
+1. Za ustvarjanje primerka razreda, ki upravlja temperaturni senzor, za zgornjo kodo dodajte naslednjo kodo:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    To deklarira instanco razreda `DHT`, ki upravlja **D**igitalni senzor za **V**lago in **T**emperaturo. Prvi parameter pove kodi, da se uporablja senzor *DHT11* - knjižnica, ki jo uporabljate, podpira tudi druge različice tega senzorja. Drugi parameter pove kodi, da je senzor povezan z digitalnim priključkom `D5` na Grove Base hat.
+    S tem ustvarite primerek razreda `DHT` ki upravlja **D**igitalnega senzorja za **v**lažnost in **t**emperaturo. Prvi parameter kodi pove, da se uporablja senzor *DHT11* – knjižnica, ki jo uporabljate, podpira tudi druge različice tega senzorja. Drugi parameter kodi pove, da je senzor priključen na digitalna vrata `D5` na plošči Grove Base HAT.
 
-    > ✅ Ne pozabite, vse vtičnice imajo edinstvene številke pinov. Pini 0, 2, 4 in 6 so analogni pini, pini 5, 16, 18, 22, 24 in 26 pa so digitalni pini.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Dodajte neskončno zanko za zgornjo kodo, da pridobite vrednost temperaturnega senzorja in jo natisnete na konzolo:
+1. Za zgornjo kodo dodajte neskončno zanko, ki bere vrednost temperaturnega senzorja in jo izpisuje v konzolo:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Programirajte napravo.
         print(f'Temperature {temp}°C')
     ```
 
-    Klic `sensor.read()` vrne nabor vrednosti za vlago in temperaturo. Potrebujete samo vrednost temperature, zato vlago ignorirate. Vrednost temperature se nato natisne na konzolo.
+    Klic `sensor.read()` vrne terko z vrednostma vlažnosti in temperature. Potrebujete samo vrednost temperature, zato vrednost vlažnosti prezrete. Nato se vrednost temperature izpiše v konzolo.
 
-1. Na koncu zanke dodajte kratko pavzo desetih sekund, saj ni potrebno neprekinjeno preverjati ravni temperature. Pavza zmanjša porabo energije naprave.
+1. Na koncu dodajte kratek, desetsekundni premor v `loop` , saj ravni temperature ni treba neprekinjeno preverjati. Premor zmanjša porabo energije naprave.
 
     ```python
     time.sleep(10)
     ```
 
-1. V terminalu VS Code zaženite naslednji ukaz za zagon vaše Python aplikacije:
+1. V terminalu VS Code zaženite naslednje, da zaženete aplikacijo Python:
 
     ```sh
     python3 app.py
     ```
 
-    Na konzoli bi morali videti vrednosti temperature. Uporabite nekaj za segrevanje senzorja, na primer pritisnite nanj s palcem ali uporabite ventilator, da vidite, kako se vrednosti spreminjajo:
+    V konzoli bi se morale izpisovati vrednosti temperature. Če želite videti, kako se vrednosti spreminjajo, senzor segrejte, na primer tako, da nanj pritisnete palec ali uporabite ventilator:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,11 +106,13 @@ Programirajte napravo.
     Temperature 32°C
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 To kodo najdete v mapi [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) mapi.
 
-😀 Vaš program za temperaturni senzor je bil uspešen!
+😀 Vaš program za temperaturni senzor je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

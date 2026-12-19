@@ -2,21 +2,23 @@
 
 ## Upute
 
-Ova lekcija obradila je senzore i aktuatore. Istražite i opišite jedan senzor i jedan aktuator koji se mogu koristiti s IoT razvojnim kompletom, uključujući:
+U ovoj su lekciji obrađeni senzori i aktuatori. Istražite i opišite jedan senzor i jedan aktuator koji se mogu upotrebljavati s IoT razvojnim kompletom te navedite:
 
-* Što radi
-* Elektroniku/hardver koji se koristi unutar uređaja
+* Čemu služi
+* Elektronika/hardver koji se upotrebljava unutar njega
 * Je li analogni ili digitalni
-* Koje su jedinice i raspon ulaza ili mjerenja
+* Koje su jedinice i raspon ulaznih vrijednosti ili mjerenja
 
-## Rubrika
+## Rubrika za ocjenjivanje
 
-| Kriterij | Primjerno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | --------- | --------------- | -------------------- |
-| Opis senzora | Opisan senzor s detaljima za sve 4 navedene točke. | Opisan senzor, ali su navedene samo 2-3 od gore navedenih točaka. | Opisan senzor, ali je navedena samo 1 od gore navedenih točaka. |
-| Opis aktuatora | Opisan aktuator s detaljima za sve 4 navedene točke. | Opisan aktuator, ali su navedene samo 2-3 od gore navedenih točaka. | Opisan aktuator, ali je navedena samo 1 od gore navedenih točaka. |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
+| -------- | --------- | -------- | ----------------- |
+| Opis senzora | Opisan je senzor, uključujući pojedinosti za sva 4 gore navedena odjeljka. | Opisan je senzor, ali su navedena samo 2–3 gore navedena odjeljka. | Opisan je senzor, ali je naveden samo 1 od gore navedenih odjeljaka. |
+| Opis aktuatora | Opisan je aktuator, uključujući pojedinosti za sva 4 gore navedena odjeljka. | Opisan je aktuator, ali su navedena samo 2–3 gore navedena odjeljka. | Opisan je aktuator, ali je naveden samo 1 od gore navedenih odjeljaka. |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,7 +1,7 @@
-# Vodič za otklanjanje poteškoća s Raspberry Pi uređajima
+# Vodič za rješavanje problema s Raspberry Pi uređajima
 
 Ovaj vodič nudi rješenja za uobičajene probleme pri pokretanju IoT projekata na uređajima Raspberry Pi.  
-Namijenjen je početnicima koji prate nastavni program IoT-For-Beginners, ali koristan je i za općeniti razvoj na Pi uređajima.
+Namijenjen je početnicima koji prate nastavni program IoT-For-Beginners, ali je koristan i za općeniti razvoj za Pi.
 
 ---
 
@@ -15,7 +15,7 @@ To se događa kada potrebni Python moduli nisu instalirani.
 pip3 install <module_name>
 ```
 
-### ❗ Odbijen pristup pri pokretanju skripti
+### ❗ Nedovoljna dopuštenja pri pokretanju skripti
 Često je uzrok pristup GPIO-u, I2C-u ili hardveru sustava bez povišenih ovlasti.
 
 **Brzo rješenje:**
@@ -23,7 +23,7 @@ pip3 install <module_name>
 sudo python3 script.py
 ```
 
-**Preporučeno rješenje (izbjegava upotrebu `sudo` svaki put):**
+**Preporučeno rješenje (izbjegava korištenje `sudo` svaki put):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -31,7 +31,7 @@ sudo reboot
 
 ---
 
-## 2. GPIO / I2C / SPI ne rade
+## 2. GPIO / I2C / SPI ne radi
 
 ### ❗ `RuntimeError: No access to GPIO`
 
@@ -49,7 +49,7 @@ sudo reboot
    ```
    → **Mogućnosti sučelja**
    
-   → **Omogući I2C** / **Omogući SPI**
+   → **Omogućite I2C** / **Omogućite SPI**
 2. Provjerite pojavljuje li se I2C uređaj:
    ```bash
    i2cdetect -y 1
@@ -57,7 +57,7 @@ sudo reboot
 
 ---
 
-## 3. Problemi s kamerom / i videom
+## 3. Kamera / Problemi s videom
 ❗ Kamera nije prepoznata ili se ne pokreće
 
 1. Omogućite sučelje kamere:
@@ -79,25 +79,25 @@ sudo reboot
 | Problem                          | Rješenje                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH veza je odbijena           | `sudo raspi-config → Interface Options → SSH` |
-| Uređaj se ne prikazuje na mreži    | Provjerite IP pomoću naredbe: `hostname -I`                 |
-| Spor Wi-Fi / nestabilna veza | Dajte prednost frekvencijskom pojasu od 2,4 GHz i ažurirajte OS                |
+| Uređaj se ne prikazuje na mreži    | Provjerite IP adresu pomoću: `hostname -I`                 |
+| Spor Wi-Fi / nestabilna veza | Odaberite pojas od 2,4 GHz, ažurirajte OS                |
 | Nije moguće pristupiti Pi uređaju bez zaslona i tipkovnice     | Dodajte `ssh` datoteku na particiju za pokretanje              |
 
 ---
 
 ## 5. Problemi s performansama
 
-### ❗ Raspberry Pi radi sporo / usporeno
+### ❗ Raspberry Pi radi sporo / usporen
 
-Zatvorite aplikacije koje ne koristite
+Zatvorite aplikacije koje se ne koriste
 
-Smanjite broj pozadinskih servisa
+Smanjite broj pozadinskih usluga
 
 Koristite Lite OS ako vam nije potrebno grafičko sučelje
 
-Osigurajte dostatno napajanje (5 V/3 A ili više)
+Provjerite je li napajanje dovoljno snažno (5 V/3 A ili više)
 
-* **Provjerite CPU / i opterećenje memorije:** 
+* **Provjerite CPU / opterećenje memorije:** 
   ```bash
   top
   htop

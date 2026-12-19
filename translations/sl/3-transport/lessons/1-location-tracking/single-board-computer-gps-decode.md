@@ -1,30 +1,30 @@
-# Dekodiranje GPS podatkov - Virtualna IoT strojna oprema in Raspberry Pi
+# Dekodiranje podatkov GPS – navidezna strojna oprema IoT in Raspberry Pi
 
-V tem delu lekcije boste dekodirali NMEA sporočila, ki jih Raspberry Pi ali Virtualna IoT naprava prebere iz GPS senzorja, in iz njih pridobili zemljepisno širino in dolžino.
+V tem delu lekcije boste dekodirali sporočila NMEA, ki jih senzor GPS pošlje Raspberry Pi ali navidezni napravi IoT, in izluščili zemljepisno širino in dolžino.
 
-## Dekodiranje GPS podatkov
+## Dekodiranje podatkov GPS
 
-Ko so surovi NMEA podatki prebrani iz serijskega porta, jih je mogoče dekodirati z uporabo odprtokodne knjižnice NMEA.
+Ko so neobdelani podatki NMEA prebrani iz serijskih vrat, jih je mogoče dekodirati z odprtokodno knjižnico NMEA.
 
-### Naloga - dekodiranje GPS podatkov
+### Naloga – dekodiranje podatkov GPS
 
-Programirajte napravo za dekodiranje GPS podatkov.
+Programirajte napravo za dekodiranje podatkov GPS.
 
-1. Odprite projekt aplikacije `gps-sensor`, če še ni odprt.
+1. Odprite `gps-sensor` projekt aplikacije, če še ni odprt
 
-1. Namestite Pip paket `pynmea2`. Ta paket vsebuje kodo za dekodiranje NMEA sporočil.
+1. Namestite paket `pynmea2` za Pip. Ta paket vsebuje kodo za dekodiranje sporočil NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Dodajte naslednjo kodo v uvoze v datoteki `app.py`, da uvozite modul `pynmea2`:
+1. Dodajte naslednjo kodo med uvoze v datoteki `app.py` , da uvozite `pynmea2` modul:
 
     ```python
     import pynmea2
     ```
 
-1. Zamenjajte vsebino funkcije `print_gps_data` z naslednjo:
+1. Zamenjajte vsebino `print_gps_data` funkcije z naslednjim:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@ Programirajte napravo za dekodiranje GPS podatkov.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Ta koda bo uporabila knjižnico `pynmea2` za razčlenitev vrstice, prebrane iz serijskega porta UART.
+    Ta koda bo uporabila `pynmea2` knjižnico za razčlenitev vrstice, prebrane iz serijskih vrat UART.
 
-    Če je tip stavka sporočila `GGA`, gre za sporočilo o določitvi položaja, ki se obdela. Vrednosti zemljepisne širine in dolžine se preberejo iz sporočila in pretvorijo v decimalne stopinje iz NMEA formata `(d)ddmm.mmmm`. Funkcija `dm_to_sd` izvede to pretvorbo.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Nato se preveri smer zemljepisne širine, in če je širina južna, se vrednost pretvori v negativno število. Enako velja za zemljepisno dolžino – če je zahodna, se pretvori v negativno število.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Na koncu se koordinate natisnejo na konzolo skupaj s številom satelitov, uporabljenih za določitev lokacije.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Zaženite kodo. Če uporabljate virtualno IoT napravo, poskrbite, da je aplikacija CounterFit zagnana in da se GPS podatki pošiljajo.
+1. Zaženite kodo. Če uporabljate navidezno napravo IoT, se prepričajte, da se aplikacija CounterFit izvaja in da se pošiljajo podatki GPS.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) ali v mapi [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 To kodo najdete v [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) mapi ali v [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) mapi.
 
-😀 Vaš program za GPS senzor z dekodiranjem podatkov je bil uspešen!
+😀 Vaš program za senzor GPS z dekodiranjem podatkov je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni prevod s strani človeka. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

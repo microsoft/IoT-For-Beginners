@@ -1,41 +1,41 @@
-# Pokretanje detekcije kvalitete voća pomoću senzora
+# Pokretanje otkrivanja kvalitete voća pomoću senzora
 
-![Pregled lekcije u obliku sketchnotea](../../../../../translated_images/hr/lesson-18.92c32ed1d354caa5.webp)
+![Pregled ove lekcije u obliku sketchnotea](../../../../../translated_images/hr/lesson-18.92c32ed1d354caa5.webp)
 
-> Sketchnote autorice [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Sketchnote izradio/la [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za prikaz veće verzije.
 
-## Kviz prije predavanja
+## Kviz prije lekcije
 
-[Kviz prije predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Kviz prije lekcije](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Uvod
 
-IoT aplikacija nije samo jedan uređaj koji prikuplja podatke i šalje ih u oblak; često se radi o više uređaja koji zajedno rade na prikupljanju podataka iz fizičkog svijeta pomoću senzora, donošenju odluka na temelju tih podataka i interakciji s fizičkim svijetom putem aktuatora ili vizualizacija.
+IoT aplikacija nije samo jedan uređaj koji prikuplja podatke i šalje ih u oblak; najčešće se sastoji od više uređaja koji zajedno prikupljaju podatke iz fizičkog svijeta pomoću senzora, donose odluke na temelju tih podataka i djeluju na fizički svijet putem aktuatora ili vizualizacija.
 
-U ovoj lekciji naučit ćete više o arhitekturi složenih IoT aplikacija, uključivanju više senzora, različitih cloud usluga za analizu i pohranu podataka te prikazivanju odgovora putem aktuatora. Naučit ćete kako osmisliti prototip sustava za kontrolu kvalitete voća, uključujući korištenje senzora blizine za pokretanje IoT aplikacije i kako bi izgledala arhitektura ovog prototipa.
+U ovoj ćete lekciji naučiti više o projektiranju složenih IoT aplikacija koje obuhvaćaju više senzora i više usluga u oblaku za analizu i pohranu podataka te prikaz odgovora putem aktuatora. Naučit ćete projektirati prototip sustava za kontrolu kvalitete voća, uključujući upotrebu senzora blizine za pokretanje IoT aplikacije i izgled arhitekture tog prototipa.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi sljedeće:
 
-* [Arhitektura složenih IoT aplikacija](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Dizajn sustava za kontrolu kvalitete voća](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Pokretanje provjere kvalitete voća pomoću senzora](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Podaci korišteni za detektor kvalitete voća](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Korištenje razvojnih uređaja za simulaciju više IoT uređaja](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Prijelaz na proizvodnju](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Projektiranje složenih IoT aplikacija](#architect-complex-iot-applications)
+* [Projektiranje sustava za kontrolu kvalitete voća](#design-a-fruit-quality-control-system)
+* [Pokretanje provjere kvalitete voća pomoću senzora](#trigger-fruit-quality-checking-from-a-sensor)
+* [Podaci za detektor kvalitete voća](#data-used-for-a-fruit-quality-detector)
+* [Upotreba razvojnih uređaja za simulaciju više IoT uređaja](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Prijelaz u produkciju](#moving-to-production)
 
-> 🗑 Ovo je posljednja lekcija u ovom projektu, pa nakon što završite lekciju i zadatak, ne zaboravite očistiti svoje cloud usluge. Usluge će vam trebati za dovršavanje zadatka, pa se pobrinite da prvo dovršite zadatak.
+> 🗑 Ovo je posljednja lekcija u ovom projektu, stoga nakon što dovršite ovu lekciju i zadatak ne zaboravite očistiti svoje usluge u oblaku. Te će vam usluge trebati za dovršetak zadatka, pa ga svakako prvo dovršite.
 >
-> Ako je potrebno, pogledajte [vodič za čišćenje projekta](../../../clean-up.md) za upute kako to učiniti.
+> Po potrebi pogledajte [vodič za čišćenje projekta](../../../clean-up.md) s uputama za to.
 
-## Arhitektura složenih IoT aplikacija
+## Projektiranje složenih IoT aplikacija
 
-IoT aplikacije sastoje se od mnogih komponenti, uključujući razne uređaje i internetske usluge.
+IoT aplikacije sastoje se od mnogih komponenti. One obuhvaćaju razne stvari i razne internetske usluge.
 
-IoT aplikacije mogu se opisati kao *stvari* (uređaji) koje šalju podatke koji generiraju *uvide*. Ti *uvide* generiraju *akcije* za poboljšanje poslovanja ili procesa. Primjer je motor (stvar) koji šalje podatke o temperaturi. Ti podaci se koriste za procjenu radi li motor kako se očekuje (uvid). Uvid se koristi za proaktivno određivanje prioriteta rasporeda održavanja motora (akcija).
+IoT aplikacije mogu se opisati kao *stvari* (uređaji) koji šalju podatke iz kojih nastaju *uvidi*. Ti *uvidi* pokreću *radnje* za poboljšanje poslovanja ili procesa. Primjer je motor (stvar) koji šalje podatke o temperaturi. Ti se podaci upotrebljavaju za procjenu radi li motor kako se očekuje (uvid). Uvid se upotrebljava za proaktivno određivanje prioriteta rasporeda održavanja motora (radnja).
 
-* Različite stvari prikupljaju različite dijelove podataka.
-* IoT usluge pružaju uvide na temelju tih podataka, ponekad ih obogaćujući podacima iz dodatnih izvora.
-* Ti uvidi pokreću akcije, uključujući upravljanje aktuatorima u uređajima ili vizualizaciju podataka.
+* Različite stvari prikupljaju različite podatke.
+* IoT usluge pružaju uvide na temelju tih podataka, a ponekad ih nadopunjuju podacima iz dodatnih izvora.
+* Ti uvidi pokreću radnje, uključujući upravljanje aktuatorima u uređajima ili vizualizaciju podataka.
 
 ### Referentna IoT arhitektura
 
@@ -43,99 +43,100 @@ IoT aplikacije mogu se opisati kao *stvari* (uređaji) koje šalju podatke koji 
 
 Gornji dijagram prikazuje referentnu IoT arhitekturu.
 
-> 🎓 *Referentna arhitektura* je primjer arhitekture koji možete koristiti kao referencu prilikom dizajniranja novih sustava. U ovom slučaju, ako gradite novi IoT sustav, možete slijediti referentnu arhitekturu, zamjenjujući vlastite uređaje i usluge gdje je to prikladno.
+> 🎓 *Referentna arhitektura* primjer je arhitekture koji možete upotrijebiti kao referencu pri projektiranju novih sustava. U ovom slučaju, ako biste izrađivali novi IoT sustav, možete slijediti referentnu arhitekturu i prema potrebi zamijeniti uređaje i usluge vlastitima.
 
-* **Stvari** su uređaji koji prikupljaju podatke pomoću senzora, možda komunicirajući s edge uslugama za interpretaciju tih podataka, poput klasifikatora slika za interpretaciju slikovnih podataka. Podaci s uređaja šalju se IoT usluzi.
-* **Uvidi** dolaze iz serverless aplikacija ili iz analize pohranjenih podataka.
-* **Akcije** mogu biti naredbe poslane uređajima ili vizualizacija podataka koja omogućuje ljudima donošenje odluka.
+* **Stvari** su uređaji koji prikupljaju podatke sa senzora, a možda i komuniciraju s rubnim uslugama radi tumačenja tih podataka, primjerice s klasifikatorima slika za tumačenje slikovnih podataka. Podaci s uređaja šalju se IoT usluzi.
+* **Uvidi** proizlaze iz aplikacija bez poslužitelja ili iz analitike koja se provodi nad pohranjenim podacima.
+* **Radnje** mogu biti naredbe poslane uređajima ili vizualizacija podataka koja ljudima omogućuje donošenje odluka.
 
 ![Referentna IoT arhitektura](../../../../../translated_images/hr/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Gornji dijagram prikazuje neke od komponenti i usluga obrađenih u ovim lekcijama i kako se povezuju u referentnoj IoT arhitekturi.
+Gornji dijagram prikazuje neke od komponenti i usluga obuhvaćenih dosadašnjim lekcijama te način na koji se povezuju u referentnoj IoT arhitekturi.
 
-* **Stvari** - napisali ste kod za uređaje za prikupljanje podataka pomoću senzora i analizu slika koristeći Custom Vision, koji se izvodi u oblaku i na edge uređaju. Ti podaci su poslani u IoT Hub.
-* **Uvidi** - koristili ste Azure Functions za odgovaranje na poruke poslane u IoT Hub i pohranili podatke za kasniju analizu u Azure Storage.
-* **Akcije** - upravljali ste aktuatorima na temelju odluka donesenih u oblaku i naredbi poslanih uređajima te ste vizualizirali podatke koristeći Azure Maps.
+* **Stvari** – napisali ste kod uređaja za prikupljanje podataka sa senzora i analizu slika pomoću usluge Custom Vision, koja se izvodi i u oblaku i na rubnom uređaju. Ti su podaci poslani u IoT Hub.
+* **Uvidi** – upotrijebili ste Azure Functions za odgovor na poruke poslane u IoT Hub i pohranili podatke za kasniju analizu u Azure Storage.
+* **Radnje** – upravljali ste aktuatorima na temelju odluka donesenih u oblaku i naredbi poslanih uređajima te vizualizirali podatke pomoću Azure Maps.
 
-✅ Razmislite o drugim IoT uređajima koje ste koristili, poput pametnih kućanskih aparata. Koje su stvari, uvidi i akcije uključeni u taj uređaj i njegov softver?
 
-Ovaj obrazac može se skalirati koliko god je potrebno, dodajući više uređaja i više usluga.
+✅ Razmislite o drugim IoT uređajima koje ste upotrebljavali, primjerice pametnim kućanskim uređajima. Koje su stvari, uvidi i radnje povezani s tim uređajem i njegovim softverom?
+
+Ovaj se obrazac može proširiti do željene veličine, dodavanjem većeg broja uređaja i usluga.
 
 ### Podaci i sigurnost
 
-Dok definirate arhitekturu svog sustava, morate stalno razmišljati o podacima i sigurnosti.
+Dok definirate arhitekturu svojeg sustava, morate stalno razmatrati podatke i sigurnost.
 
 * Koje podatke vaš uređaj šalje i prima?
-* Kako bi ti podaci trebali biti osigurani i zaštićeni?
-* Kako bi pristup uređaju i cloud usluzi trebao biti kontroliran?
+* Kako te podatke treba zaštititi i osigurati?
+* Kako treba kontrolirati pristup uređaju i usluzi u oblaku?
 
-✅ Razmislite o sigurnosti podataka bilo kojeg IoT uređaja koji posjedujete. Koliko je tih podataka osobno i treba ih čuvati privatnima, kako u prijenosu tako i kada su pohranjeni? Koji podaci ne bi trebali biti pohranjeni?
+✅ Razmislite o sigurnosti podataka na IoT uređajima koje posjedujete. Koliko je tih podataka osobno i treba li ih čuvati kao privatne, i tijekom prijenosa i tijekom pohrane? Koje podatke ne bi trebalo pohranjivati?
 
-## Dizajn sustava za kontrolu kvalitete voća
+## Projektiranje sustava za kontrolu kvalitete voća
 
-Sada ćemo primijeniti ideju stvari, uvida i akcija na naš detektor kvalitete voća kako bismo osmislili veći end-to-end sustav.
+Sada ćemo primijeniti ideju stvari, uvida i radnji na naš detektor kvalitete voća kako bismo projektirali cjelovitiju aplikaciju od početka do kraja.
 
-Zamislite da ste dobili zadatak izgraditi detektor kvalitete voća za korištenje u tvornici za preradu. Voće se kreće na sustavu pokretne trake gdje zaposlenici trenutno ručno provjeravaju voće i uklanjaju nezrelo voće. Kako bi smanjio troškove, vlasnik tvornice želi automatizirani sustav.
+Zamislite da ste dobili zadatak izraditi detektor kvalitete voća za upotrebu u pogonu za preradu. Voće se kreće sustavom pokretnih traka, a zaposlenici trenutačno ručno pregledavaju voće i uklanjaju nezrele plodove kad naiđu. Vlasnik pogona želi automatizirani sustav kako bi smanjio troškove.
 
-✅ Jedan od trendova s porastom IoT-a (i tehnologije općenito) je zamjena ručnih poslova strojevima. Istražite: Koliko se poslova procjenjuje da će biti izgubljeno zbog IoT-a? Koliko će novih poslova biti stvoreno za izgradnju IoT uređaja?
+✅ Jedan od trendova povezanih s porastom upotrebe IoT-a (i tehnologije općenito) jest zamjena ručnih poslova strojevima. Istražite: Koliko će se radnih mjesta, prema procjenama, izgubiti zbog IoT-a? Koliko će se novih radnih mjesta otvoriti u izradi IoT uređaja?
 
-Morate izgraditi sustav gdje se voće detektira čim stigne na pokretnu traku, zatim se fotografira i provjerava pomoću AI modela koji se izvodi na edge uređaju. Rezultati se šalju u oblak za pohranu, a ako je voće nezrelo, šalje se obavijest kako bi se nezrelo voće uklonilo.
+Trebate izraditi sustav koji otkriva voće kad stigne na pokretnu traku, fotografira ga i provjerava pomoću modela umjetne inteligencije koji se izvodi na rubnom uređaju. Rezultati se zatim šalju u oblak na pohranu, a ako je voće nezrelo, šalje se obavijest kako bi se nezreli plod mogao ukloniti.
 
 |   |   |
 | - | - |
-| **Stvari** | Detektor za dolazak voća na pokretnu traku<br>Kamera za fotografiranje i klasifikaciju voća<br>Edge uređaj koji pokreće klasifikator<br>Uređaj za obavještavanje o nezrelom voću |
-| **Uvidi** | Odluka o provjeri zrelosti voća<br>Pohrana rezultata klasifikacije zrelosti<br>Određivanje potrebe za upozorenjem o nezrelom voću |
-| **Akcije** | Slanje naredbe uređaju za fotografiranje voća i provjeru pomoću klasifikatora slika<br>Slanje naredbe uređaju za upozorenje o nezrelom voću |
+| **Stvari** | Detektor za voće koje stiže na pokretnu traku<br>Kamera za fotografiranje i klasifikaciju voća<br>Rubni uređaj na kojem se izvodi klasifikator<br>Uređaj za obavještavanje o nezrelom voću |
+| **Uvidi** | Odlučiti provjeriti zrelost voća<br>Pohraniti rezultate klasifikacije zrelosti<br>Utvrd to treba li upozoriti na nezrelo voće |
+| **Radnje** | Poslati naredbu uređaju da fotografira voće i provjeri ga pomoću klasifikatora slika<br>Poslati naredbu uređaju da upozori kako je voće nezrelo |
 
-### Prototipiranje aplikacije
+### Izrada prototipa aplikacije
 
 ![Referentna IoT arhitektura za provjeru kvalitete voća](../../../../../translated_images/hr/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-Gornji dijagram prikazuje referentnu arhitekturu za ovu prototip aplikaciju.
+Gornji dijagram prikazuje referentnu arhitekturu za ovu prototipnu aplikaciju.
 
-* IoT uređaj s senzorom blizine detektira dolazak voća. Ovo šalje poruku u oblak da je voće detektirano.
-* Serverless aplikacija u oblaku šalje naredbu drugom uređaju da fotografira i klasificira sliku.
-* IoT uređaj s kamerom fotografira i šalje sliku klasifikatoru slika koji se izvodi na edge uređaju. Rezultati se zatim šalju u oblak.
-* Serverless aplikacija u oblaku pohranjuje ove informacije za kasniju analizu kako bi se vidjelo koliki postotak voća je nezreo. Ako je voće nezrelo, šalje naredbu drugom IoT uređaju da upozori radnike u tvornici o nezrelom voću putem LED-a.
+* IoT uređaj sa senzorom blizine otkriva dolazak voća. Zatim šalje poruku u oblak kako bi javio da je voće otkriveno.
+* Aplikacija bez poslužitelja u oblaku šalje naredbu drugom uređaju da fotografira i klasificira sliku.
+* IoT uređaj s kamerom snima fotografiju i šalje je klasifikatoru slika koji se izvodi na rubnom uređaju. Rezultati se zatim šalju u oblak.
+* Aplikacija bez poslužitelja u oblaku pohranjuje te podatke kako bi se poslije analizirali i utvrdilo koji je postotak voća nezreo. Ako je voće nezrelo, šalje naredbu drugom IoT uređaju da putem LED-a upozori radnike u tvornici na nezrelo voće.
 
-> 💁 Cijela IoT aplikacija mogla bi se implementirati kao jedan uređaj, s ugrađenom logikom za pokretanje klasifikacije slika i upravljanje LED-om. Mogla bi koristiti IoT Hub samo za praćenje broja detektiranih nezrelih plodova i konfiguraciju uređaja. U ovoj lekciji proširena je kako bi se demonstrirali koncepti za velike IoT aplikacije.
+> 💁 Cijelu ovu IoT aplikaciju moguće je implementirati kao jedan uređaj, s ugrađenom svom logikom za pokretanje klasifikacije slika i upravljanje LED-om. IoT Hub mogao bi služiti samo za praćenje broja otkrivenih nezrelih plodova i konfiguriranje uređaja. U ovoj je lekciji aplikacija proširena radi prikaza koncepata IoT aplikacija velikih razmjera.
 
-Za prototip ćete sve implementirati na jednom uređaju. Ako koristite mikrokontroler, tada ćete koristiti zaseban edge uređaj za pokretanje klasifikatora slika.
+Za prototip ćete sve to implementirati na jednom uređaju. Ako upotrebljavate mikrokontroler, za izvođenje klasifikatora slika upotrijebit ćete zaseban rubni uređaj. Već ste naučili većinu onoga što će vam trebati za izradu ovog sustava.
 
 ## Pokretanje provjere kvalitete voća pomoću senzora
 
-IoT uređaj treba neku vrstu okidača koji će označiti kada je voće spremno za klasifikaciju. Jedan od okidača mogao bi biti mjerenje kada je voće na pravom mjestu na pokretnoj traci mjerenjem udaljenosti do senzora.
+IoT uređaju potreban je neki okidač koji označava da je voće spremno za klasifikaciju. Jedan od načina pokretanja jest mjerenje udaljenosti do senzora kako bi se utvrdilo nalazi li se voće na odgovarajućem mjestu na pokretnoj traci.
 
-![Senzori blizine šalju laserske zrake prema objektima poput banana i mjere vrijeme povratka zrake](../../../../../translated_images/hr/proximity-sensor.f5cd752c77fb62fe.webp)
+![Senzori blizine šalju laserske zrake prema predmetima, primjerice bananama, i mjere koliko treba da se zraka odbije natrag](../../../../../translated_images/hr/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Senzori blizine mogu se koristiti za mjerenje udaljenosti od senzora do objekta. Obično emitiraju zraku elektromagnetskog zračenja, poput laserske zrake ili infracrvenog svjetla, a zatim detektiraju zračenje koje se odbija od objekta. Vrijeme između slanja laserske zrake i povratka signala može se koristiti za izračunavanje udaljenosti do senzora.
+Senzori blizine mogu se upotrebljavati za mjerenje udaljenosti između senzora i predmeta. Obično odašilju snop elektromagnetskog zračenja, primjerice lasersku zraku ili infracrveno svjetlo, a zatim otkrivaju zračenje koje se odbija od predmeta. Vrijeme između odašiljanja laserske zrake i povratka signala može se upotrijebiti za izračun udaljenosti do senzora.
 
-> 💁 Vjerojatno ste koristili senzore blizine, a da toga niste bili svjesni. Većina pametnih telefona isključuje ekran kada ih prislonite uz uho kako biste spriječili slučajno prekidanje poziva uhom, a to funkcionira pomoću senzora blizine koji detektira objekt blizu ekrana tijekom poziva i onemogućuje dodirne funkcije dok telefon nije na određenoj udaljenosti.
+> 💁 Vjerojatno ste upotrebljavali senzore blizine, a da toga niste ni bili svjesni. Većina pametnih telefona isključuje zaslon kad ih prislonite uz uho kako slučajno ne biste prekinuli poziv ušnom resicom. To radi senzor blizine, koji tijekom poziva otkriva predmet blizu zaslona i onemogućuje dodir dok se telefon ne odmakne na određenu udaljenost.
 
-### Zadatak - pokretanje detekcije kvalitete voća pomoću senzora udaljenosti
+### Zadatak – pokretanje otkrivanja kvalitete voća pomoću senzora udaljenosti
 
-Prođite kroz odgovarajući vodič za korištenje senzora blizine za detekciju objekta pomoću vašeg IoT uređaja:
+Prođite kroz odgovarajući vodič kako biste pomoću senzora blizine otkrili predmet svojim IoT uređajem:
 
-* [Arduino - Wio Terminal](wio-terminal-proximity.md)
-* [Jednoplano računalo - Raspberry Pi](pi-proximity.md)
-* [Jednoplano računalo - Virtualni uređaj](virtual-device-proximity.md)
+* [Arduino – Wio Terminal](wio-terminal-proximity.md)
+* [Jednoplatično računalo – Raspberry Pi](pi-proximity.md)
+* [Jednoplatično računalo – virtualni uređaj](virtual-device-proximity.md)
 
-## Podaci korišteni za detektor kvalitete voća
+## Podaci za detektor kvalitete voća
 
-Prototip detektora voća ima više komponenti koje međusobno komuniciraju.
+Prototipni detektor voća sastoji se od više komponenti koje međusobno komuniciraju.
 
 ![Komponente koje međusobno komuniciraju](../../../../../translated_images/hr/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Senzor blizine mjeri udaljenost do komada voća i šalje to u IoT Hub
-* Naredba za upravljanje kamerom dolazi iz IoT Hub-a prema uređaju s kamerom
+* Senzor blizine mjeri udaljenost do komada voća i šalje podatak u IoT Hub
+* Naredba za upravljanje kamerom šalje se iz IoT Huba uređaju s kamerom
 * Rezultati klasifikacije slike šalju se u IoT Hub
-* Naredba za upravljanje LED-om za upozorenje o nezrelom voću šalje se iz IoT Hub-a prema uređaju s LED-om
+* Naredba za upravljanje LED-om, koja upozorava na nezrelo voće, šalje se iz IoT Huba uređaju s LED-om
 
-Dobro je unaprijed definirati strukturu ovih poruka prije nego što izgradite aplikaciju.
+Dobro je unaprijed definirati strukturu tih poruka, prije nego što počnete izrađivati aplikaciju.
 
-> 💁 Gotovo svaki iskusni programer u nekom trenutku svoje karijere proveo je sate, dane ili čak tjedne tražeći greške uzrokovane razlikama između podataka koji se šalju i onih koji se očekuju.
+> 💁 Gotovo svaki iskusan razvojni inženjer tijekom karijere proveo je sate, dane ili čak tjedne tražeći programske pogreške uzrokovane razlikama između poslanih podataka i očekivanih podataka.
 
-Na primjer - ako šaljete informacije o temperaturi, kako biste definirali JSON? Mogli biste imati polje nazvano `temperature`, ili biste mogli koristiti uobičajenu skraćenicu `temp`.
+Na primjer, ako šaljete podatke o temperaturi, kako biste definirali JSON? Mogli biste imati polje naziva `temperature`, ili biste mogli upotrijebiti uobičajenu kraticu `temp`.
 
 ```json
 {
@@ -151,46 +152,48 @@ u usporedbi s:
 }
 ```
 
-Također morate razmotriti jedinice - je li temperatura u °C ili °F? Ako mjerite temperaturu pomoću potrošačkog uređaja i korisnik promijeni prikaz jedinica, morate osigurati da jedinice poslane u oblak ostanu dosljedne.
+Također trebate uzeti u obzir mjerne jedinice – je li temperatura izražena u °C ili °F? Ako temperaturu mjerite potrošačkim uređajem i promijenite mjerne jedinice na zaslonu, morate osigurati da jedinice poslane u oblak ostanu dosljedne.
 
-✅ Istražite: Kako su problemi s jedinicama uzrokovali pad Mars Climate Orbitera vrijednog 125 milijuna dolara?
+✅ Istražite: Kako su problemi s mjernim jedinicama doveli do pada letjelice $Mars Climate Orbiter vrijedne 125 milijuna dolara?
 
-Razmislite o podacima koji se šalju za detektor kvalitete voća. Kako biste definirali svaku poruku? Gdje biste analizirali podatke i donosili odluke o tome koje podatke poslati?
+Razmislite o podacima koji se šalju detektoru kvalitete voća. Kako biste definirali svaku poruku? Gdje biste analizirali podatke i odlučivali koje podatke treba poslati?
 
-Na primjer - pokretanje klasifikacije slike pomoću senzora blizine. IoT uređaj mjeri udaljenost, ali gdje se donosi odluka? Odlučuje li uređaj da je voće dovoljno blizu i šalje poruku IoT Hub-u da pokrene klasifikaciju? Ili šalje mjerenja udaljenosti i dopušta IoT Hub-u da odluči?
+Primjerice, pokretanje klasifikacije slike pomoću senzora blizine. IoT uređaj mjeri udaljenost, no gdje se donosi odluka? Odlučuje li uređaj da je voće dovoljno blizu i šalje poruku kojom nalaže IoT Hubu da pokrene klasifikaciju? Ili šalje mjerenja udaljenosti i prepušta IoT Hubu da odluči?
 
-Odgovor na ovakva pitanja je - ovisi. Svaki slučaj upotrebe je drugačiji, zbog čega kao IoT programer morate razumjeti sustav koji gradite, kako se koristi i podatke koji se detektiraju.
+Odgovor na ovakva pitanja glasi: ovisi. Svaki je slučaj upotrebe drukčiji, stoga vi, kao IoT razvojni inženjer, morate razumjeti sustav koji izrađujete, način na koji se upotrebljava i podatke koje otkriva.
 
-* Ako se odluka donosi u IoT Hub-u, morate poslati više mjerenja udaljenosti.
-* Ako šaljete previše poruka, to povećava trošak IoT Hub-a i količinu potrebne propusnosti za vaše IoT uređaje (posebno u tvornici s milijunima uređaja). Također može usporiti vaš uređaj.
-* Ako odluku donosite na uređaju, morat ćete osigurati način za konfiguriranje uređaja kako biste fino podesili stroj.
+* Ako odluku donosi IoT Hub, morate poslati više mjerenja udaljenosti.
+* Ako šaljete previše poruka, povećavaju se troškovi IoT Huba i potrebna propusnost za vaše IoT uređaje (osobito u tvornici s milijunima uređaja). To može i usporiti vaš uređaj.
+* Ako odluku donosite na uređaju, morat ćete omogućiti njegovu konfiguraciju kako biste mogli precizno podesiti stroj.
 
-## Korištenje razvojnih uređaja za simulaciju više IoT uređaja
+## Upotreba razvojnih uređaja za simulaciju više IoT uređaja
 
-Za izgradnju vašeg prototipa, trebat će vam vaš IoT razvojni komplet da se ponaša kao više uređaja, šaljući telemetriju i odgovarajući na naredbe.
+Za izradu prototipa trebat će vam vaš IoT razvojni komplet koji će se ponašati kao više uređaja, slati telemetrijske podatke i odgovarati na naredbe.
 
-### Simulacija više IoT uređaja na Raspberry Pi-ju ili virtualnom IoT hardveru
+### Simulacija više IoT uređaja na uređaju Raspberry Pi ili virtualnom IoT hardveru
 
-Kada koristite jednoplano računalo poput Raspberry Pi-ja, možete pokrenuti više aplikacija odjednom. To znači da možete simulirati više IoT uređaja stvaranjem više aplikacija, po jednu za svaki 'IoT uređaj'. Na primjer, možete implementirati svaki uređaj kao zasebnu Python datoteku i pokrenuti ih u različitim terminalskim sesijama.
-> 💁 Budite svjesni da neki hardver neće raditi kada ga istovremeno koriste više aplikacija.
+Kada upotrebljavate jednoplatično računalo poput uređaja Raspberry Pi, možete istodobno pokretati više aplikacija. To znači da možete simulirati više IoT uređaja tako da izradite više aplikacija, po jednu za svaki IoT uređaj. Svaki uređaj možete implementirati kao zasebnu Python datoteku i pokrenuti ih u različitim terminalskim sesijama.
+
+> 💁 Imajte na umu da neki hardver neće raditi ako mu istodobno pristupa više aplikacija.
+
 ### Simulacija više uređaja na mikrokontroleru
 
-Mikrokontrolere je teže koristiti za simulaciju više uređaja. Za razliku od jednopločnih računala, na mikrokontrolerima ne možete pokretati više aplikacija istovremeno; morate uključiti svu logiku za sve odvojene IoT uređaje u jednu aplikaciju.
+Simulacija više uređaja na mikrokontrolerima složenija je. Za razliku od jednoplatičnih računala, ne možete istodobno pokretati više aplikacija; svu logiku za zasebne IoT uređaje morate uključiti u jednu aplikaciju.
 
-Neki prijedlozi kako olakšati ovaj proces su:
+Evo nekoliko prijedloga za lakše provođenje tog postupka:
 
-* Kreirajte jednu ili više klasa za svaki IoT uređaj - na primjer, klase nazvane `DistanceSensor`, `ClassifierCamera`, `LEDController`. Svaka od njih može imati vlastite metode `setup` i `loop` koje poziva glavne funkcije `setup` i `loop`.
-* Obradite naredbe na jednom mjestu i usmjerite ih prema odgovarajućoj klasi uređaja prema potrebi.
-* U glavnoj funkciji `loop` morat ćete uzeti u obzir vremenske zahtjeve za svaki uređaj. Na primjer, ako imate jednu klasu uređaja koja treba obraditi podatke svakih 10 sekundi, a drugu koja to treba raditi svake sekunde, tada u glavnoj funkciji `loop` koristite kašnjenje od 1 sekunde. Svaki poziv funkcije `loop` pokreće relevantni kod za uređaj koji treba obraditi podatke svake sekunde, a pomoću brojača brojite svaki prolaz petlje, obrađujući drugi uređaj kada brojač dosegne 10 (nakon čega se brojač resetira).
+* Stvorite jednu ili više klasa za svaki IoT uređaj – na primjer, klase nazvane `DistanceSensor`, `ClassifierCamera`, `LEDController`. Svaka može imati vlastite `setup` i `loop` metode koje poziva glavna `setup` i `loop` funkcije.
+* Obradite naredbe na jednom mjestu i prema potrebi ih usmjerite odgovarajućoj klasi uređaja.
+* U glavnoj `loop` funkciji morat ćete uzeti u obzir vremenski raspored svakog uređaja. Na primjer, ako imate jednu klasu uređaja koju treba obraditi svakih 10 sekundi i drugu koju treba obraditi svake sekunde, tada u glavnoj `loop` funkciji upotrijebite odgodu od jedne sekunde. Svaki `loop` poziv pokreće odgovarajući kod za uređaj koji treba obraditi svake sekunde. Upotrijebite brojač za brojanje svakog prolaza petlje i obradite drugi uređaj kada brojač dosegne 10 (a zatim ponovno postavite brojač).
 
-## Prijelaz na proizvodnju
+## Prijelaz u proizvodnju
 
-Prototip će činiti osnovu za konačni proizvodni sustav. Neke od razlika prilikom prijelaza na proizvodnju uključuju:
+Prototip će poslužiti kao osnova za konačni proizvodni sustav. Neke od razlika pri prijelazu u proizvodnju bile bi:
 
-* Robusne komponente - korištenje hardvera dizajniranog da izdrži buku, toplinu, vibracije i stres u tvornici.
-* Korištenje interne komunikacije - neki bi se dijelovi međusobno izravno povezivali, izbjegavajući prijenos podataka u oblak, šaljući podatke u oblak samo za pohranu. Način na koji se to postiže ovisi o postavkama tvornice, bilo putem izravne komunikacije ili pokretanjem dijela IoT usluge na rubu koristeći gateway uređaj.
-* Opcije konfiguracije - svaka tvornica i slučaj upotrebe su različiti, pa bi hardver trebao biti konfigurabilan. Na primjer, senzor blizine možda će trebati detektirati različite vrste voća na različitim udaljenostima. Umjesto da unaprijed definirate udaljenost za pokretanje klasifikacije, želite da to bude konfigurabilno putem oblaka, na primjer korištenjem device twin-a.
-* Automatizirano uklanjanje voća - umjesto LED-a koji signalizira da voće nije zrelo, automatizirani uređaji bi ga uklonili.
+* Robusne komponente – korištenje hardvera osmišljenog da izdrži smetnje, toplinu, vibracije i opterećenja u tvornici.
+* Korištenje interne komunikacije – neke bi komponente komunicirale izravno, čime bi se izbjeglo usmjeravanje preko oblaka, a u oblak bi slale samo podatke radi pohrane. Način izvedbe ovisi o konfiguraciji tvornice: može se koristiti izravna komunikacija ili se dio IoT usluge može pokretati na rubu mreže pomoću pristupnog uređaja.
+* Mogućnosti konfiguracije – svaka je tvornica i svaki slučaj upotrebe drukčiji, stoga bi se hardver morao moći konfigurirati. Na primjer, senzor blizine možda će morati detektirati različite vrste voća na različitim udaljenostima. Umjesto da se udaljenost za pokretanje klasifikacije definira u kodu, trebali biste omogućiti njezinu konfiguraciju putem oblaka, primjerice pomoću blizanca uređaja
+* Automatizirano uklanjanje voća – umjesto LED diode koja upozorava da je voće nezrelo, automatizirani uređaji uklanjali bi ga.
 
 ✅ Istražite: Na koje bi se još načine proizvodni uređaji razlikovali od razvojnih kompleta?
 
@@ -198,11 +201,11 @@ Prototip će činiti osnovu za konačni proizvodni sustav. Neke od razlika prili
 
 ## 🚀 Izazov
 
-U ovoj lekciji naučili ste neke od koncepata potrebnih za arhitekturu IoT sustava. Prisjetite se prethodnih projekata. Kako se oni uklapaju u referentnu arhitekturu prikazanu gore?
+U ovoj ste lekciji naučili neke od koncepata potrebnih za osmišljavanje arhitekture IoT sustava. Prisjetite se prethodnih projekata. Kako bi se oni uklopili u prethodno prikazanu referentnu arhitekturu?
 
-Odaberite jedan od dosadašnjih projekata i osmislite dizajn složenijeg rješenja koje objedinjuje više mogućnosti izvan onoga što je obrađeno u projektima. Nacrtajte arhitekturu i razmislite o svim uređajima i uslugama koje bi vam bile potrebne.
+Odaberite jedan od dosadašnjih projekata i razmislite o osmišljavanju složenijeg rješenja koje objedinjuje više mogućnosti od onih obuhvaćenih projektima. Nacrtajte arhitekturu i razmislite o svim uređajima i uslugama koje bi vam bile potrebne.
 
-Na primjer - uređaj za praćenje vozila koji kombinira GPS sa senzorima za praćenje, poput temperature u rashlađenom kamionu, vremena uključivanja i isključivanja motora te identiteta vozača. Koji su uređaji uključeni, koje usluge su potrebne, koji se podaci prenose i koje sigurnosne i privatne aspekte treba uzeti u obzir?
+Primjerice, uređaj za praćenje vozila koji objedinjuje GPS i senzore za praćenje temperature u rashladnom kamionu, vremena rada i mirovanja motora te identiteta vozača. Koji su uređaji uključeni, koje su usluge uključene, koji se podaci prenose te koja su sigurnosna pitanja i pitanja privatnosti?
 
 ## Kviz nakon predavanja
 
@@ -210,9 +213,9 @@ Na primjer - uređaj za praćenje vozila koji kombinira GPS sa senzorima za pra�
 
 ## Pregled i samostalno učenje
 
-* Pročitajte više o IoT arhitekturi u [Azure IoT referentnoj arhitekturi na Microsoft dokumentaciji](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Pročitajte više o device twin-ovima u [dokumentaciji o razumijevanju i korištenju device twin-ova u IoT Hubu na Microsoft dokumentaciji](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Pročitajte o OPC-UA, protokolu za komunikaciju između strojeva koji se koristi u industrijskoj automatizaciji, na [OPC-UA stranici na Wikipediji](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Pročitajte više o IoT arhitekturi u dokumentaciji [referentne arhitekture za Azure IoT na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Pročitajte više o blizancima uređaja u dokumentaciji [razumijevanja i korištenja blizanaca uređaja u IoT Hubu na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Pročitajte o OPC-UA-u, komunikacijskom protokolu za komunikaciju između strojeva koji se koristi u industrijskoj automatizaciji, na stranici [o OPC-UA-u na Wikipediji](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Zadatak
 
@@ -220,5 +223,7 @@ Na primjer - uređaj za praćenje vozila koji kombinira GPS sa senzorima za pra�
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

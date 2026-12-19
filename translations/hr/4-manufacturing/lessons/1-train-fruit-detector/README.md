@@ -1,110 +1,110 @@
-# Trenirajte detektor kvalitete voća
+# Uvježbajte detektor kvalitete voća
 
-![Pregled lekcije u obliku sketchnotea](../../../../../translated_images/hr/lesson-15.843d21afdc6fb2bb.webp)
+![Pregled ove lekcije u obliku sketchnotea](../../../../../translated_images/hr/lesson-15.843d21afdc6fb2bb.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Sketchnote izradio/la [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za prikaz veće verzije.
 
-Ovaj video pruža pregled usluge Azure Custom Vision, koja će biti obuhvaćena u ovoj lekciji.
+Ovaj video daje pregled usluge Azure Custom Vision, o kojoj će biti riječi u ovoj lekciji.
 
-[![Custom Vision – Machine Learning Made Easy | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – strojno učenje na jednostavan način | Emisija Xamarin](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Kliknite na sliku iznad za gledanje videa
+> 🎥 Kliknite sliku iznad da biste pogledali videozapis
 
-## Kviz prije predavanja
+## Kviz prije lekcije
 
-[Kviz prije predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Kviz prije lekcije](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Uvod
 
-Nedavni porast umjetne inteligencije (AI) i strojnog učenja (ML) pruža širok raspon mogućnosti današnjim programerima. ML modeli mogu se obučiti da prepoznaju različite stvari na slikama, uključujući nezrelo voće, što se može koristiti u IoT uređajima za sortiranje proizvoda bilo tijekom berbe ili tijekom obrade u tvornicama ili skladištima.
+Nedavni uspon umjetne inteligencije (UI) i strojnog učenja (SU) današnjim razvojnim inženjerima pruža širok raspon mogućnosti. Modele strojnog učenja moguće je uvježbati za prepoznavanje različitih stvari na slikama, uključujući nezrelo voće, a to se može upotrijebiti u IoT uređajima za razvrstavanje plodova tijekom berbe ili njihove obrade u tvornicama i skladištima.
 
-U ovoj lekciji naučit ćete o klasifikaciji slika - korištenju ML modela za razlikovanje između slika različitih objekata. Naučit ćete kako obučiti klasifikator slika da razlikuje između dobrog i lošeg voća, bilo da je nezrelo, prezrelo, oštećeno ili trulo.
+U ovoj ćete lekciji učiti o klasifikaciji slika – upotrebi modela strojnog učenja za razlikovanje slika različitih stvari. Naučit ćete uvježbati klasifikator slika za razlikovanje dobrog i lošeg voća, bilo da je ono nedozrelo, prezrelo, natučeno ili pokvareno.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi:
 
-* [Korištenje AI i ML za sortiranje hrane](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Klasifikacija slika putem strojnog učenja](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Obučavanje klasifikatora slika](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Testiranje vašeg klasifikatora slika](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Ponovno obučavanje vašeg klasifikatora slika](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Razvrstavanje hrane pomoću UI-ja i strojnog učenja](#using-ai-and-ml-to-sort-food)
+* [Klasifikaciju slika pomoću strojnog učenja](#image-classification-via-machine-learning)
+* [Uvježbavanje klasifikatora slika](#train-an-image-classifier)
+* [Testiranje klasifikatora slika](#test-your-image-classifier)
+* [Ponovno uvježbavanje klasifikatora slika](#retrain-your-image-classifier)
 
-## Korištenje AI i ML za sortiranje hrane
+## Razvrstavanje hrane pomoću UI-ja i strojnog učenja
 
-Hranjenje globalne populacije je izazovno, posebno po cijeni koja čini hranu dostupnom svima. Jedan od najvećih troškova je radna snaga, pa se farmeri sve više okreću automatizaciji i alatima poput IoT-a kako bi smanjili troškove rada. Ručna berba je radno intenzivna (i često iscrpljujuća), te se zamjenjuje strojevima, posebno u bogatijim zemljama. Unatoč uštedama u troškovima korištenja strojeva za berbu, postoji nedostatak - sposobnost sortiranja hrane tijekom berbe.
+Prehranjivanje svjetskog stanovništva teško je, osobito po cijeni koja hranu čini pristupačnom svima. Jedan od najvećih troškova jest radna snaga, pa se poljoprivrednici sve više okreću automatizaciji i alatima kao što je IoT kako bi smanjili troškove rada. Ručna berba zahtijeva mnogo rada (i često je iznimno naporna), pa je zamjenjuju strojevi, osobito u bogatijim zemljama. Iako se strojnom berbom štedi novac, postoji i nedostatak – hranu je teže razvrstavati tijekom berbe.
 
-Ne sazrijevaju svi usjevi ravnomjerno. Na primjer, rajčice mogu imati još zelenih plodova na lozi kada je većina spremna za berbu. Iako je šteta brati ih prerano, farmerima je jeftinije i lakše sve ubrati strojevima i kasnije odbaciti nezrele plodove.
+Ne dozrijevaju svi usjevi ravnomjerno. Rajčice, primjerice, na biljci mogu imati još zelenih plodova kada je većina spremna za berbu. Iako je šteta ubrati ih prerano, poljoprivredniku je jeftinije i jednostavnije strojno ubrati sve plodove, a nezrele potom odbaciti.
 
-✅ Pogledajte različite vrste voća ili povrća, bilo da rastu u blizini na farmama ili u vašem vrtu, ili u trgovinama. Jesu li svi iste zrelosti, ili vidite razlike?
+✅ Pogledajte različito voće ili povrće koje raste na obližnjim poljima ili u vašem vrtu, ili ono u trgovinama. Jesu li svi plodovi jednako zreli ili primjećujete razlike?
 
-Porast automatizirane berbe premjestio je sortiranje proizvoda s berbe na tvornicu. Hrana bi putovala na dugim pokretnim trakama s timovima ljudi koji pregledavaju proizvode i uklanjaju sve što ne zadovoljava potrebne standarde kvalitete. Berba je bila jeftinija zahvaljujući strojevima, ali još uvijek je postojao trošak ručnog sortiranja hrane.
+Razvoj automatizirane berbe premjestio je razvrstavanje plodova s mjesta berbe u tvornice. Hrana bi putovala dugim pokretnim trakama, a timovi bi ljudi pregledavali plodove i uklanjali sve što ne zadovoljava tražene standarde kvalitete. Zahvaljujući strojevima berba je bila jeftinija, ali ručno razvrstavanje hrane i dalje je stvaralo trošak.
 
-![Ako se otkrije crvena rajčica, nastavlja svoj put neometano. Ako se otkrije zelena rajčica, poluga je izbacuje u otpadnu posudu](../../../../../translated_images/hr/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Ako se prepozna crvena rajčica, nastavlja put bez zastoja. Ako se prepozna zelena rajčica, poluga je odbacuje u kantu za otpad](../../../../../translated_images/hr/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Sljedeća evolucija bila je korištenje strojeva za sortiranje, bilo ugrađenih u berač ili u pogonima za obradu. Prva generacija ovih strojeva koristila je optičke senzore za otkrivanje boja, kontrolirajući aktuatore koji su gurali zelene rajčice u otpadnu posudu pomoću poluga ili mlazova zraka, ostavljajući crvene rajčice da nastave na mreži pokretnih traka.
+Sljedeći je korak bio upotrijebiti strojeve za razvrstavanje, ugrađene u kombajn ili smještene u pogonima za preradu. Prva generacija tih strojeva upotrebljavala je optičke senzore za prepoznavanje boja i upravljala aktuatorima koji su polugama ili mlazovima zraka gurali zelene rajčice u kantu za otpad, dok su crvene nastavljale put mrežom pokretnih traka.
 
-U ovom videu, dok rajčice padaju s jedne pokretne trake na drugu, zelene rajčice se otkrivaju i izbacuju u posudu pomoću poluga.
+U ovom videozapisu, dok rajčice padaju s jedne pokretne trake na drugu, zelene se prepoznaju i polugama odbacuju u spremnik.
 
-✅ Koji uvjeti bi bili potrebni u tvornici ili na polju da ovi optički senzori ispravno rade?
+✅ Koji bi uvjeti morali biti ispunjeni u tvornici ili na polju da bi ti optički senzori ispravno radili?
 
-Najnovije evolucije ovih strojeva za sortiranje koriste AI i ML, koristeći modele obučene za razlikovanje dobrog proizvoda od lošeg, ne samo po očitim razlikama u boji poput zelene rajčice naspram crvene, već i po suptilnijim razlikama u izgledu koje mogu ukazivati na bolest ili oštećenje.
+Najnoviji razvoj tih strojeva za razvrstavanje koristi umjetnu inteligenciju i strojno učenje te modele uvježbane za razlikovanje dobrih plodova od loših, i to ne samo na temelju očitih razlika u boji, poput zelenih i crvenih rajčica, nego i na temelju suptilnijih razlika u izgledu koje mogu upućivati na bolest ili natučenost.
 
-## Klasifikacija slika putem strojnog učenja
+## Klasifikacija slika pomoću strojnog učenja
 
-Tradicionalno programiranje uključuje uzimanje podataka, primjenu algoritma na te podatke i dobivanje rezultata. Na primjer, u prošlom projektu uzeli ste GPS koordinate i geozonu, primijenili algoritam koji je pružio Azure Maps i dobili rezultat o tome je li točka unutar ili izvan geozone. Unesete više podataka, dobijete više rezultata.
+Tradicionalno programiranje podrazumijeva da uzmete podatke, primijenite algoritam na njih i dobijete rezultat. Primjerice, u prošlom ste projektu uzeli GPS koordinate i geogradu, primijenili algoritam koji je pružio Azure Maps i dobili rezultat koji pokazuje je li točka unutar geograde ili izvan nje. Unesete više podataka i dobijete više rezultata.
 
-![Tradicionalni razvoj uzima ulazne podatke i algoritam te daje izlaz. Strojno učenje koristi ulazne i izlazne podatke za obuku modela, a taj model može uzeti nove ulazne podatke za generiranje novih izlaza](../../../../../translated_images/hr/traditional-vs-ml.5c20c169621fa539.webp)
+![Tradicionalni razvoj prima ulazne podatke i algoritam te daje izlazne podatke. Strojno učenje koristi ulazne i izlazne podatke za uvježbavanje modela, koji zatim može upotrijebiti nove ulazne podatke za stvaranje novih izlaznih podataka](../../../../../translated_images/hr/traditional-vs-ml.5c20c169621fa539.webp)
 
-Strojno učenje to preokreće - počinjete s podacima i poznatim izlazima, a algoritam strojnog učenja uči iz podataka. Zatim možete uzeti taj obučeni algoritam, nazvan *model strojnog učenja* ili *model*, i unijeti nove podatke te dobiti nove rezultate.
+Strojno učenje obrće taj postupak – počinjete s podacima i poznatim rezultatima, a algoritam strojnog učenja uči iz podataka. Zatim možete uzeti taj uvježbani algoritam, koji se naziva *modelom strojnog učenja* ili *modelom*, te unijeti nove podatke i dobiti novi rezultat.
 
-> 🎓 Proces učenja algoritma strojnog učenja iz podataka naziva se *obuka*. Ulazni podaci i poznati izlazi nazivaju se *podaci za obuku*.
+> 🎓 Postupak u kojem algoritam strojnog učenja uči iz podataka naziva se *uvježbavanje*. Ulazni podaci i poznati rezultati nazivaju se *podaci za uvježbavanje*.
 
-Na primjer, mogli biste dati modelu milijune slika nezrelih banana kao ulazne podatke za obuku, s izlazom za obuku postavljenim na `nezrelo`, i milijune slika zrelih banana kao podatke za obuku s izlazom postavljenim na `zrelo`. Algoritam strojnog učenja tada će stvoriti model na temelju tih podataka. Zatim dajete ovom modelu novu sliku banane i on će predvidjeti je li nova slika zrela ili nezrela banana.
+Primjerice, modelu možete kao ulazne podatke za uvježbavanje dati milijune slika nezrelih banana, a kao izlazni rezultat uvježbavanja postaviti `unripe`, a zatim mu dati milijune slika zrelih banana kao podatke za uvježbavanje i kao izlazni rezultat postaviti `ripe`. Algoritam strojnog učenja zatim će izraditi model na temelju tih podataka. Potom modelu date novu sliku banane, a on će predvidjeti je li banana na slici zrela ili nezrela.
 
-> 🎓 Rezultati ML modela nazivaju se *predikcije*
+> 🎓 Rezultati modela strojnog učenja nazivaju se *predviđanja*
 
-![2 banane, jedna zrela s predikcijom od 99.7% zrelo, 0.3% nezrelo, i jedna nezrela s predikcijom od 1.4% zrelo, 98.6% nezrelo](../../../../../translated_images/hr/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Dvije banane: jedna zrela, za koju je predviđeno 99,7 % vjerojatnosti da je zrela i 0,3 % da je nezrela, te jedna nezrela, za koju je predviđeno 1,4 % vjerojatnosti da je zrela i 98,6 % da je nezrela](../../../../../translated_images/hr/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML modeli ne daju binarni odgovor, već daju vjerojatnosti. Na primjer, model može dobiti sliku banane i predvidjeti `zrelo` s 99.7% i `nezrelo` s 0.3%. Vaš kod bi tada odabrao najbolju predikciju i odlučio da je banana zrela.
+Modeli strojnog učenja ne daju binarni odgovor, nego vjerojatnosti. Primjerice, modelu se može dati slika banane, a on može predvidjeti `ripe` s vjerojatnošću od 99,7 %, a `unripe` s vjerojatnošću od 0,3 %. Vaš bi kod zatim odabrao najvjerojatnije predviđanje i zaključio da je banana zrela.
 
-ML model koji se koristi za otkrivanje slika poput ove naziva se *klasifikator slika* - dobiva označene slike i zatim klasificira nove slike na temelju tih oznaka.
+Model strojnog učenja koji se upotrebljava za prepoznavanje ovakvih slika naziva se *klasifikator slika* – daje mu se skup označenih slika, a zatim klasificira nove slike na temelju tih oznaka.
 
-> 💁 Ovo je pojednostavljenje, i postoje mnogi drugi načini za obuku modela koji ne zahtijevaju uvijek označene izlaze, poput nesuperviziranog učenja. Ako želite saznati više o ML-u, pogledajte [ML za početnike, 24-lekcijski kurikulum o strojnim učenjima](https://aka.ms/ML-beginners).
+> 💁 Ovo je pojednostavljeno objašnjenje; postoje i mnogi drugi načini uvježbavanja modela za koje nisu uvijek potrebni označeni izlazni podaci, primjerice nenadzirano učenje. Ako želite saznati više o strojnom učenju, pogledajte [Strojno učenje za početnike, nastavni program od 24 lekcije o strojnom učenju](https://aka.ms/ML-beginners).
 
-## Obučavanje klasifikatora slika
+## Uvježbavanje klasifikatora slika
 
-Da biste uspješno obučili klasifikator slika, trebate milijune slika. Kako se ispostavlja, jednom kada imate klasifikator slika obučen na milijunima ili milijardama različitih slika, možete ga ponovno koristiti i ponovno obučiti koristeći mali skup slika i dobiti odlične rezultate, koristeći proces nazvan *transferno učenje*.
+Za uspješno uvježbavanje klasifikatora slika potrebni su milijuni slika. No pokazalo se da, nakon što uvježbate klasifikator slika na milijunima ili milijardama raznovrsnih slika, možete ga ponovno upotrijebiti i dodatno uvježbati na manjem skupu slika te dobiti odlične rezultate. Taj se postupak naziva *prijenosno učenje*.
 
-> 🎓 Transferno učenje je proces prijenosa učenja iz postojećeg ML modela na novi model temeljen na novim podacima.
+> 🎓 Prijenosno učenje podrazumijeva prijenos znanja iz postojećeg modela strojnog učenja u novi model, na temelju novih podataka.
 
-Jednom kada je klasifikator slika obučen za širok raspon slika, njegove unutarnje funkcije su izvrsne u prepoznavanju oblika, boja i uzoraka. Transferno učenje omogućuje modelu da iskoristi ono što je već naučio u prepoznavanju dijelova slike i koristi to za prepoznavanje novih slika.
+Nakon što se klasifikator slika uvježba na velikom broju različitih slika, njegove su unutarnje značajke izvrsne za prepoznavanje oblika, boja i uzoraka. Prijenosno učenje omogućuje modelu da iskoristi ono što je već naučio o prepoznavanju dijelova slike i primijeni to na prepoznavanje novih slika.
 
-![Jednom kada možete prepoznati oblike, oni se mogu složiti u različite konfiguracije kako bi se stvorio brod ili mačka](../../../../../translated_images/hr/shapes-to-images.1a309f0ea88dd66f.webp)
+![Kad prepoznate oblike, možete ih složiti na različite načine i dobiti brod ili mačku](../../../../../translated_images/hr/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Možete to zamisliti kao dječje knjige s oblicima, gdje jednom kada možete prepoznati polukrug, pravokutnik i trokut, možete prepoznati jedrilicu ili mačku ovisno o konfiguraciji tih oblika. Klasifikator slika može prepoznati oblike, a transferno učenje ga uči koja kombinacija čini brod ili mačku - ili zrelu bananu.
+To možete zamisliti kao slikovnice s oblicima za djecu: kad naučite prepoznati polukrug, pravokutnik i trokut, možete prepoznati jedrilicu ili mačku, ovisno o rasporedu tih oblika. Klasifikator slika može prepoznati oblike, a prijenosno učenje uči ga koje kombinacije čine brod ili mačku – ili zrelu bananu.
 
-Postoji širok raspon alata koji vam mogu pomoći u tome, uključujući usluge temeljene na oblaku koje vam mogu pomoći u obuci vašeg modela, a zatim ga koristiti putem web API-ja.
+Postoji širok raspon alata koji vam mogu pomoći u tome, uključujući usluge u oblaku koje vam mogu pomoći uvježbati model, a zatim ga upotrebljavati putem web-API-ja.
 
-> 💁 Obuka ovih modela zahtijeva puno računalne snage, obično putem grafičkih procesorskih jedinica (GPU). Ista specijalizirana oprema koja čini igre na vašem Xboxu impresivnima također se može koristiti za obuku modela strojnog učenja. Korištenjem oblaka možete unajmiti vrijeme na moćnim računalima s GPU-ima za obuku ovih modela, dobivajući pristup potrebnoj računalnoj snazi samo za vrijeme koje vam je potrebno.
+> 💁 Uvježbavanje tih modela zahtijeva mnogo računalne snage, koju obično pružaju grafičke procesorske jedinice (GPU-ovi). Isti specijalizirani hardver zbog kojeg igre na vašem Xboxu izgledaju sjajno može se upotrijebiti i za uvježbavanje modela strojnog učenja. Usluge u oblaku omogućuju vam da unajmite vrijeme na snažnim računalima s GPU-ovima i uvježbavate te modele, uz pristup potrebnoj računalnoj snazi samo onoliko dugo koliko vam je potrebna.
 
 ## Custom Vision
 
-Custom Vision je alat temeljen na oblaku za obuku klasifikatora slika. Omogućuje vam obuku klasifikatora koristeći samo mali broj slika. Možete učitati slike putem web portala, web API-ja ili SDK-a, dajući svakoj slici *oznaku* koja predstavlja klasifikaciju te slike. Zatim obučavate model i testirate ga kako biste vidjeli koliko dobro radi. Kada ste zadovoljni modelom, možete objaviti njegove verzije koje se mogu koristiti putem web API-ja ili SDK-a.
+Custom Vision je alat u oblaku za uvježbavanje klasifikatora slika. Omogućuje vam uvježbavanje klasifikatora uz samo malen broj slika. Slike možete prenijeti putem web-portala, web-API-ja ili SDK-a te svakoj slici dodijeliti *oznaku* koja određuje klasifikaciju te slike. Zatim uvježbate model i testirate njegovu učinkovitost. Kad budete zadovoljni modelom, možete objaviti njegove verzije kojima se može pristupiti putem web-API-ja ili SDK-a.
 
-![Logotip Azure Custom Vision](../../../../../translated_images/hr/custom-vision-logo.d3d4e7c8a87ec9da.webp)
+![Logotip usluge Azure Custom Vision](../../../../../translated_images/hr/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Možete obučiti model Custom Vision s samo 5 slika po klasifikaciji, ali više je bolje. Možete dobiti bolje rezultate s barem 30 slika.
+> 💁 Model Custom Vision možete uvježbati sa samo 5 slika po klasifikaciji, ali više slika daje bolje rezultate. Najmanje 30 slika može vam donijeti bolje rezultate.
 
-Custom Vision je dio niza AI alata od Microsofta nazvanih Cognitive Services. To su AI alati koji se mogu koristiti ili bez ikakve obuke ili s malom količinom obuke. Uključuju prepoznavanje i prijevod govora, razumijevanje jezika i analizu slika. Dostupni su s besplatnim slojem kao usluge u Azureu.
+Custom Vision dio je skupa Microsoftovih alata za umjetnu inteligenciju pod nazivom Cognitive Services. To su alati UI-ja koji se mogu upotrebljavati bez ikakvog uvježbavanja ili uz malo uvježbavanja. Uključuju prepoznavanje govora i prijevod, razumijevanje jezika i analizu slika. Dostupni su kao usluge u Azureu, uz besplatnu razinu.
 
-> 💁 Besplatni sloj je više nego dovoljan za stvaranje modela, njegovu obuku, a zatim korištenje za razvojne radove. Možete pročitati o ograničenjima besplatnog sloja na [Custom Vision Limits and quotas stranici na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Besplatna je razina više nego dovoljna za izradu modela, njegovo uvježbavanje i upotrebu u razvojnom radu. Ograničenja besplatne razine možete pročitati na stranici [Ograničenja i kvote za Custom Vision u Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Zadatak - kreirajte resurs za kognitivne usluge
+### Zadatak – stvorite resurs Cognitive Services
 
-Da biste koristili Custom Vision, prvo morate kreirati dva resursa za kognitivne usluge u Azureu koristeći Azure CLI, jedan za obuku Custom Vision i jedan za predikciju Custom Vision.
+Da biste koristili Custom Vision, najprije morate stvoriti dva resursa Cognitive Services u Azureu putem Azure CLI-ja: jedan za uvježbavanje u Custom Visionu, a drugi za predviđanje u Custom Visionu.
 
-1. Kreirajte Resource Group za ovaj projekt nazvanu `fruit-quality-detector`.
+1. Stvorite grupu resursa za ovaj projekt pod nazivom `fruit-quality-detector`
 
-1. Koristite sljedeću naredbu za kreiranje besplatnog resursa za obuku Custom Vision:
+1. Sljedećom naredbom stvorite besplatan resurs za uvježbavanje u Custom Visionu:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Da biste koristili Custom Vision, prvo morate kreirati dva resursa za kognitivne
                                         --location <location>
     ```
 
-    Zamijenite `<location>` lokacijom koju ste koristili prilikom kreiranja Resource Group.
+    Zamijenite `<location>` lokacijom koju ste upotrijebili pri stvaranju grupe resursa.
 
-    Ovo će kreirati resurs za obuku Custom Vision u vašoj Resource Group. Zvat će se `fruit-quality-detector-training` i koristiti `F0` sku, što je besplatni sloj. Opcija `--yes` znači da se slažete s uvjetima i odredbama kognitivnih usluga.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Koristite `S0` sku ako već imate besplatni račun koji koristi bilo koju od kognitivnih usluga.
+> 💁 Upotrijebite `S0` sku ako već imate besplatan račun za bilo koju uslugu Cognitive Services.
 
-1. Koristite sljedeću naredbu za kreiranje besplatnog resursa za predikciju Custom Vision:
+1. Sljedećom naredbom stvorite besplatan resurs za predviđanje u Custom Visionu:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,89 +132,91 @@ Da biste koristili Custom Vision, prvo morate kreirati dva resursa za kognitivne
                                         --location <location>
     ```
 
-    Zamijenite `<location>` lokacijom koju ste koristili prilikom kreiranja Resource Group.
+    Zamijenite `<location>` lokacijom koju ste upotrijebili pri stvaranju grupe resursa.
 
-    Ovo će kreirati resurs za predikciju Custom Vision u vašoj Resource Group. Zvat će se `fruit-quality-detector-prediction` i koristiti `F0` sku, što je besplatni sloj. Opcija `--yes` znači da se slažete s uvjetima i odredbama kognitivnih usluga.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Zadatak - kreirajte projekt klasifikatora slika
+### Zadatak – stvorite projekt klasifikatora slika
 
-1. Pokrenite Custom Vision portal na [CustomVision.ai](https://customvision.ai) i prijavite se s Microsoft računom koji ste koristili za svoj Azure račun.
+1. Otvorite portal Custom Vision na adresi [CustomVision.ai](https://customvision.ai)i prijavite se Microsoftovim računom koji ste upotrijebili za svoj račun za Azure.
 
-1. Slijedite [sekciju za kreiranje novog projekta u vodiču za brzi početak na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) kako biste kreirali novi projekt Custom Vision. UI se može mijenjati, a ova dokumentacija uvijek je najnoviji referentni izvor.
+1. Slijedite odjeljak [Stvaranje novog projekta u vodiču za brzi početak rada na izradi klasifikatora u Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) kako biste stvorili novi projekt Custom Vision. Korisničko sučelje može se promijeniti, a ta je dokumentacija uvijek najnoviji izvor informacija.
 
     Nazovite svoj projekt `fruit-quality-detector`.
 
-    Kada kreirate svoj projekt, obavezno koristite resurs `fruit-quality-detector-training` koji ste ranije kreirali. Koristite *Classification* kao tip projekta, *Multiclass* kao tip klasifikacije i *Food* kao domen.
+    Pri stvaranju projekta obavezno upotrijebite `fruit-quality-detector-training` resurs koji ste ranije stvorili. Odaberite *klasifikaciju* kao vrstu projekta, *višeklasnu* kao vrstu klasifikacije i *hranu* kao domenu.
 
-    ![Postavke za projekt Custom Vision s nazivom postavljenim na fruit-quality-detector, bez opisa, resursom postavljenim na fruit-quality-detector-training, tipom projekta postavljenim na classification, tipom klasifikacije postavljenim na multi class i domenom postavljenom na food](../../../../../translated_images/hr/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Postavke projekta Custom Vision pod nazivom fruit-quality-detector: bez opisa, resurs fruit-quality-detector-training, vrsta projekta classification, vrsta klasifikacije multi class, domena food](../../../../../translated_images/hr/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Odvojite malo vremena za istraživanje Custom Vision UI-ja za vaš klasifikator slika.
+✅ Odvojite malo vremena i istražite korisničko sučelje Custom Vision za svoj klasifikator slika.
 
-### Zadatak - obučite svoj projekt klasifikatora slika
+### Zadatak – uvježbajte projekt klasifikatora slika
 
-Da biste obučili klasifikator slika, trebat će vam više slika voća, i dobrog i lošeg kvaliteta, koje ćete označiti kao dobro i loše, poput zrele i prezrele banane.
-💁 Ovi klasifikatori mogu klasificirati slike bilo čega, pa ako nemate voće različite kvalitete pri ruci, možete koristiti dvije različite vrste voća ili mačke i pse!
-Idealan scenarij je da svaka slika prikazuje samo voće, s dosljednom pozadinom ili širokim rasponom pozadina. Pobrinite se da u pozadini nema ničega što bi bilo specifično za zrelo ili nezrelo voće.
+Da biste uvježbali klasifikator slika, trebat će vam više slika voća, dobre i loše kvalitete, koje ćete označiti kao dobre i loše; primjerice, slika zrele i slika prezrele banane.
 
-> 💁 Važno je da pozadine nisu specifične, niti da postoje predmeti koji nisu povezani s onim što se klasificira za svaki tag, jer bi klasifikator mogao klasificirati na temelju pozadine. Postojao je klasifikator za rak kože koji je treniran na madežima, normalnim i kancerogenim, a kancerogeni su uvijek imali ravnala uz njih za mjerenje veličine. Ispostavilo se da je klasifikator bio gotovo 100% točan u prepoznavanju ravnala na slikama, a ne kancerogenih madeža.
+> 💁 Ti klasifikatori mogu klasificirati slike bilo čega, pa ako nemate pri ruci voće različite kvalitete, možete upotrijebiti dvije različite vrste voća ili mačke i pse!
 
-Klasifikatori slika rade na vrlo niskoj rezoluciji. Na primjer, Custom Vision može koristiti slike za treniranje i predviđanje do 10240x10240, ali model trenira i pokreće na slikama veličine 227x227. Veće slike se smanjuju na ovu veličinu, pa osigurajte da ono što klasificirate zauzima velik dio slike, inače bi moglo biti premalo na manjoj slici koju koristi klasifikator.
+U idealnom slučaju na svakoj bi slici trebalo biti samo voće, uz jednoliku pozadinu ili velik izbor različitih pozadina. Pazite da u pozadini nema ničega što je specifično za zrelo ili nezrelo voće.
 
-1. Prikupite slike za svoj klasifikator. Trebat će vam najmanje 5 slika za svaki tag kako biste trenirali klasifikator, ali što više, to bolje. Također će vam trebati nekoliko dodatnih slika za testiranje klasifikatora. Sve slike trebaju biti različite slike iste stvari. Na primjer:
+> 💁 Važno je izbjegavati specifične pozadine ili predmete koji nisu povezani s onim što se klasificira za svaku oznaku; u suprotnom bi klasifikator mogao klasificirati na temelju pozadine. Jedan klasifikator za otkrivanje raka kože uvježbavan je na madežima, i normalnim i zloćudnim, a uz sve zloćudne madeže nalazila su se ravnala za mjerenje njihove veličine. Ispostavilo se da je klasifikator s gotovo 100-postotnom točnošću prepoznavao ravnala na slikama, a ne zloćudne madeže.
 
-    * Koristeći 2 zrele banane, snimite nekoliko slika svake iz različitih kutova, snimajući najmanje 7 slika (5 za treniranje, 2 za testiranje), ali idealno više.
+Klasifikatori slika rade pri vrlo niskoj razlučivosti. Primjerice, Custom Vision može prihvatiti slike za treniranje i predviđanje razlučivosti do 10240x10240, ali model trenira i pokreće na slikama razlučivosti 227x227. Veće se slike smanjuju na tu veličinu, stoga pripazite da objekt koji klasificirate zauzima velik dio slike. U protivnom bi mogao biti premalen na manjoj slici koju upotrebljava klasifikator.
+
+1. Prikupite slike za svoj klasifikator. Za treniranje klasifikatora trebat će vam najmanje 5 slika za svaku oznaku, ali što više, to bolje. Trebat će vam i nekoliko dodatnih slika za testiranje klasifikatora. Sve bi te slike trebale prikazivati isti objekt, ali biti različite. Primjerice:
+
+    * Snimite nekoliko fotografija svake od 2 zrele banane iz nekoliko različitih kutova, najmanje 7 fotografija (5 za treniranje, 2 za testiranje), no idealno i više.
 
         ![Fotografije 2 različite banane](../../../../../translated_images/hr/banana-training-images.530eb203346d73bc.webp)
 
-    * Ponovite isti postupak koristeći 2 nezrele banane.
+    * Ponovite isti postupak s 2 nezrele banane
 
-    Trebali biste imati najmanje 10 slika za treniranje, s najmanje 5 zrelih i 5 nezrelih, te 4 slike za testiranje, 2 zrele i 2 nezrele. Vaše slike trebaju biti u png ili jpeg formatu, manje od 6MB. Ako ih snimate iPhoneom, na primjer, mogu biti slike visoke rezolucije u HEIC formatu, pa će ih trebati pretvoriti i možda smanjiti. Što više slika, to bolje, i trebali biste imati sličan broj zrelih i nezrelih.
+    Trebali biste imati najmanje 10 slika za treniranje, od čega najmanje 5 zrelih i 5 nezrelih banana, te 4 slike za testiranje, 2 zrele i 2 nezrele. Slike bi trebale biti u formatu PNG ili JPEG i manje od 6 MB. Ako ih, primjerice, snimite iPhoneom, možda će biti riječ o slikama visoke razlučivosti u formatu HEIC koje ćete morati pretvoriti i možda smanjiti. Što više slika, to bolje, a trebali biste imati podjednak broj zrelih i nezrelih banana.
 
-    Ako nemate i zrelo i nezrelo voće, možete koristiti različite vrste voća ili bilo koja dva dostupna predmeta. Također možete pronaći neke primjere slika u [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) mapi zrelih i nezrelih banana koje možete koristiti.
+    Ako nemate i zrelo i nezrelo voće, možete upotrijebiti različite vrste voća ili bilo koja dva predmeta koja vam stoje na raspolaganju. Neke ogledne slike možete pronaći i u mapi [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) sa zrelim i nezrelim bananama koje možete upotrijebiti.
 
-1. Slijedite [odjeljak za učitavanje i označavanje slika u vodiču za izradu klasifikatora na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) kako biste učitali slike za treniranje. Označite zrelo voće kao `ripe`, a nezrelo voće kao `unripe`.
+1. Slijedite upute u odjeljku [Prijenos i označavanje slika u vodiču za brzi početak izrade klasifikatora na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) da biste prenijeli slike za treniranje. Zrelo voće označite kao `ripe`, a nezrelo voće kao `unripe`.
 
-    ![Dijalozi za učitavanje koji prikazuju učitavanje slika zrelih i nezrelih banana](../../../../../translated_images/hr/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Dijaloški okviri za prijenos koji prikazuju prijenos fotografija zrelih i nezrelih banana](../../../../../translated_images/hr/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Slijedite [odjeljak za treniranje klasifikatora u vodiču za izradu klasifikatora na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) kako biste trenirali klasifikator slika na učitanim slikama.
+1. Slijedite upute u odjeljku [Treniranje klasifikatora u vodiču za brzi početak izrade klasifikatora na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) da biste istrenirali klasifikator slika pomoću prenesenih slika.
 
-    Bit će vam ponuđen izbor vrste treniranja. Odaberite **Quick Training**.
+    Moći ćete odabrati vrstu treniranja. Odaberite **Quick Training**.
 
-Klasifikator će se zatim trenirati. Proces treniranja trajat će nekoliko minuta.
+Klasifikator će se zatim istrenirati. Treniranje će trajati nekoliko minuta.
 
-> 🍌 Ako odlučite pojesti svoje voće dok se klasifikator trenira, pobrinite se da imate dovoljno slika za testiranje!
+> 🍌 Ako odlučite pojesti voće dok se klasifikator trenira, prvo provjerite imate li dovoljno slika za testiranje!
 
-## Testirajte svoj klasifikator slika
+## Testiranje klasifikatora slika
 
-Nakon što je vaš klasifikator treniran, možete ga testirati tako da mu date novu sliku za klasifikaciju.
+Nakon što se klasifikator istrenira, možete ga testirati tako da mu zadate novu sliku za klasifikaciju.
 
-### Zadatak - testirajte svoj klasifikator slika
+### Zadatak – testirajte klasifikator slika
 
-1. Slijedite [dokumentaciju za testiranje modela na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) kako biste testirali svoj klasifikator slika. Koristite slike za testiranje koje ste ranije stvorili, a ne slike koje ste koristili za treniranje.
+1. Slijedite upute u [dokumentaciji za testiranje modela na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) da biste testirali klasifikator slika. Upotrijebite slike za testiranje koje ste ranije izradili, a ne one koje ste upotrijebili za treniranje.
 
-    ![Nezrela banana predviđena kao nezrela s 98.9% vjerojatnosti, zrela s 1.1% vjerojatnosti](../../../../../translated_images/hr/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Nezrela banana prepoznata kao nezrela s vjerojatnošću od 98,9 %, a kao zrela s vjerojatnošću od 1,1 %](../../../../../translated_images/hr/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Isprobajte sve slike za testiranje koje imate i promatrajte vjerojatnosti.
+1. Isprobajte sve slike za testiranje koje su vam dostupne i proučite vjerojatnosti.
 
-## Ponovno trenirajte svoj klasifikator slika
+## Ponovno istrenirajte klasifikator slika
 
-Kada testirate svoj klasifikator, možda neće dati rezultate koje očekujete. Klasifikatori slika koriste strojno učenje za predviđanje što se nalazi na slici, na temelju vjerojatnosti da određene značajke slike znače da odgovara određenom tagu. Ne razumije što je na slici - ne zna što je banana niti razumije što čini bananu bananom, a ne brodom. Možete poboljšati svoj klasifikator ponovnim treniranjem s slikama koje pogrešno klasificira.
+Kad testirate klasifikator, rezultati možda neće biti onakvi kakve očekujete. Klasifikatori slika služe se strojnim učenjem kako bi predvidjeli što se nalazi na slici, na temelju vjerojatnosti da određena obilježja slike odgovaraju određenoj oznaci. Klasifikator ne razumije što se nalazi na slici – ne zna što je banana niti razumije po čemu se banana razlikuje od broda. Klasifikator možete poboljšati tako da ga ponovno istrenirate pomoću slika koje pogrešno klasificira.
 
-Svaki put kada napravite predviđanje koristeći opciju brzog testiranja, slika i rezultati se pohranjuju. Te slike možete koristiti za ponovno treniranje modela.
+Svaki put kad predviđanje izvršite pomoću mogućnosti brzog testiranja, slika i rezultati pohranjuju se. Te slike možete upotrijebiti za ponovno treniranje modela.
 
-### Zadatak - ponovno trenirajte svoj klasifikator slika
+### Zadatak – ponovno istrenirajte klasifikator slika
 
-1. Slijedite [dokumentaciju za korištenje predviđene slike za treniranje na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) kako biste ponovno trenirali svoj model, koristeći ispravan tag za svaku sliku.
+1. Slijedite upute u [dokumentaciji za upotrebu predviđene slike za treniranje na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) da biste ponovno istrenirali model i dodijelili svakoj slici ispravnu oznaku.
 
-1. Nakon što je vaš model ponovno treniran, testirajte ga na novim slikama.
+1. Nakon ponovnog treniranja modela testirajte ga pomoću novih slika.
 
 ---
 
 ## 🚀 Izazov
 
-Što mislite da bi se dogodilo ako biste koristili sliku jagode s modelom treniranim na bananama, ili sliku napuhane banane, ili osobu u kostimu banane, ili čak žuti crtani lik poput nekoga iz Simpsona?
+Što mislite, što bi se dogodilo kad biste upotrijebili sliku jagode s modelom istreniranim na bananama, sliku balona u obliku banane, osobu u kostimu banane ili čak žutog crtanog lika, poput nekog lika iz Simpsona?
 
-Isprobajte i pogledajte kakva su predviđanja. Slike za isprobavanje možete pronaći koristeći [Bing pretraživanje slika](https://www.bing.com/images/trending).
+Isprobajte i pogledajte kakva će biti predviđanja. Slike za isprobavanje možete pronaći pomoću [Bing pretraživanja slika](https://www.bing.com/images/trending).
 
 ## Kviz nakon predavanja
 
@@ -222,14 +224,16 @@ Isprobajte i pogledajte kakva su predviđanja. Slike za isprobavanje možete pro
 
 ## Pregled i samostalno učenje
 
-* Kada ste trenirali svoj klasifikator, vidjeli ste vrijednosti za *Precision*, *Recall* i *AP* koje ocjenjuju model koji je stvoren. Pročitajte što te vrijednosti znače koristeći [odjeljak za evaluaciju klasifikatora u vodiču za izradu klasifikatora na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
-* Pročitajte kako poboljšati svoj klasifikator koristeći [kako poboljšati svoj Custom Vision model na Microsoft dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
+* Tijekom treniranja klasifikatora vidjeli ste vrijednosti za *preciznost*, *odziv*, i *AP* koje ocjenjuju stvoreni model. Više o tim vrijednostima pročitajte u odjeljku [Evaluacija klasifikatora u vodiču za brzi početak izrade klasifikatora na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Pročitajte kako poboljšati klasifikator u članku [Kako poboljšati model Custom Vision na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Zadatak
 
-[Trenirajte svoj klasifikator za više vrsta voća i povrća](assignment.md)
+[Istrenirajte klasifikator za više vrsta voća i povrća](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

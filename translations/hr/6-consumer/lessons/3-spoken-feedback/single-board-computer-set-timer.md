@@ -1,32 +1,32 @@
-# Postavite mjerač vremena - Virtualni IoT uređaj i Raspberry Pi
+# Postavite mjerač vremena – virtualni IoT hardver i Raspberry Pi
 
-U ovom dijelu lekcije pozvat ćete svoj serverless kod kako biste razumjeli govor i postavili mjerač vremena na svom virtualnom IoT uređaju ili Raspberry Pi-u na temelju rezultata.
+U ovom dijelu lekcije pozvat ćete svoj bezposlužiteljski kod kako biste razumjeli govor i postavili mjerač vremena na svom virtualnom IoT uređaju ili Raspberry Pi uređaju na temelju rezultata.
 
-## Postavite mjerač vremena
+## Postavljanje mjerača vremena
 
-Tekst koji se vraća iz poziva za pretvaranje govora u tekst treba poslati vašem serverless kodu kako bi ga obradio LUIS, koji će vratiti broj sekundi za mjerač vremena. Ovaj broj sekundi može se koristiti za postavljanje mjerača vremena.
+Tekst koji se vraća iz poziva za pretvorbu govora u tekst potrebno je poslati vašem bezposlužiteljskom kodu kako bi ga obradio LUIS i vratio broj sekundi za mjerač vremena. Taj se broj sekundi može upotrijebiti za postavljanje mjerača vremena.
 
-Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova klasa uzima vrijeme odgode i funkciju, a nakon isteka vremena odgode funkcija se izvršava.
+Mjerači vremena mogu se postaviti pomoću Pythonove `threading.Timer` klase. Ta klasa prima vrijeme odgode i funkciju, a nakon isteka vremena odgode funkcija se izvršava.
 
-### Zadatak - pošaljite tekst serverless funkciji
+### Zadatak – slanje teksta bezposlužiteljskoj funkciji
 
-1. Otvorite projekt `smart-timer` u VS Code-u i osigurajte da je virtualno okruženje učitano u terminalu ako koristite virtualni IoT uređaj.
+1. Otvorite `smart-timer` projekt u VS Codeu i provjerite je li virtualno okruženje učitano u terminalu ako upotrebljavate virtualni IoT uređaj.
 
-1. Iznad funkcije `process_text`, deklarirajte funkciju nazvanu `get_timer_time` za pozivanje REST krajnje točke koju ste kreirali:
+1. Iznad `process_text` funkcije deklarirajte funkciju naziva `get_timer_time` za pozivanje REST krajnje točke koju ste izradili:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Dodajte sljedeći kod u ovu funkciju kako biste definirali URL za poziv:
+1. Dodajte sljedeći kod ovoj funkciji da biste definirali URL koji treba pozvati:
 
     ```python
     url = '<URL>'
     ```
 
-    Zamijenite `<URL>` s URL-om vaše REST krajnje točke koju ste izgradili u prošloj lekciji, bilo na vašem računalu ili u oblaku.
+    Zamijenite `<URL>` URL-om svoje REST krajnje točke koju ste izradili u prethodnoj lekciji, na računalu ili u oblaku.
 
-1. Dodajte sljedeći kod kako biste postavili tekst kao svojstvo koje se prosljeđuje kao JSON u pozivu:
+1. Dodajte sljedeći kod da biste tekst postavili kao svojstvo koje se pozivu prosljeđuje u JSON obliku:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova k
     response = requests.post(url, json=body)
     ```
 
-1. Ispod toga, dohvatite `seconds` iz odgovora, vraćajući 0 ako poziv nije uspio:
+1. Ispod toga dohvatite `seconds` iz korisnog sadržaja odgovora i vratite 0 ako poziv nije uspio:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova k
     return payload['seconds']
     ```
 
-    Uspješni HTTP pozivi vraćaju statusni kod u rasponu 200, a vaš serverless kod vraća 200 ako je tekst obrađen i prepoznat kao namjera za postavljanje mjerača vremena.
+    Uspješni HTTP pozivi vraćaju statusni kod iz raspona 200, a vaš bezposlužiteljski kod vraća 200 ako je tekst obrađen i prepoznat kao namjera postavljanja mjerača vremena.
 
-### Zadatak - postavite mjerač vremena u pozadinskom threadu
+### Zadatak – postavljanje mjerača vremena u pozadinskoj niti
 
-1. Dodajte sljedeću naredbu za uvoz na vrh datoteke kako biste uvezli Python biblioteku threading:
+1. Dodajte sljedeću naredbu za uvoz na vrh datoteke da biste uvezli Pythonovu biblioteku threading:
 
     ```python
     import threading
     ```
 
-1. Iznad funkcije `process_text`, dodajte funkciju za izgovaranje odgovora. Za sada će samo ispisivati na konzolu, ali kasnije u ovoj lekciji će izgovarati tekst.
+1. Iznad `process_text` funkcije dodajte funkciju za izgovaranje odgovora. Za sada će ona samo ispisivati u konzolu, ali kasnije u ovoj lekciji izgovarat će tekst.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Ispod toga dodajte funkciju koja će biti pozvana od strane mjerača vremena kako bi najavila da je mjerač vremena završen:
+1. Ispod toga dodajte funkciju koju će pozvati mjerač vremena kako bi objavila da je mjerač dovršio odbrojavanje:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova k
         say(announcement)
     ```
 
-    Ova funkcija uzima broj minuta i sekundi za mjerač vremena i gradi rečenicu koja kaže da je mjerač vremena završen. Provjerit će broj minuta i sekundi te uključiti samo jedinicu vremena koja ima vrijednost. Na primjer, ako je broj minuta 0, tada se u poruci uključuju samo sekunde. Ova rečenica se zatim šalje funkciji `say`.
+    Ova funkcija prima broj minuta i sekundi za mjerač vremena te sastavlja rečenicu kojom se objavljuje da je mjerač dovršio odbrojavanje. Provjerava broj minuta i sekundi te uključuje samo vremenske jedinice koje imaju vrijednost. Primjerice, ako je broj minuta 0, poruka će sadržavati samo sekunde. Ta se rečenica zatim šalje funkciji `say` funkciji.
 
-1. Ispod toga, dodajte sljedeću funkciju `create_timer` za kreiranje mjerača vremena:
+1. Ispod toga dodajte sljedeću `create_timer` funkciju za stvaranje mjerača vremena:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova k
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Ova funkcija uzima ukupan broj sekundi za mjerač vremena koji će biti poslan u naredbi i pretvara ga u minute i sekunde. Zatim kreira i pokreće objekt mjerača vremena koristeći ukupan broj sekundi, prosljeđujući funkciju `announce_timer` i listu koja sadrži minute i sekunde. Kada mjerač vremena istekne, pozvat će funkciju `announce_timer` i proslijediti sadržaj ove liste kao parametre - tako da prvi element liste bude proslijeđen kao parametar `minutes`, a drugi element kao parametar `seconds`.
+    Ova funkcija prima ukupan broj sekundi za mjerač vremena koji će biti proslijeđen u naredbi i pretvara ga u minute i sekunde. Zatim stvara i pokreće objekt mjerača vremena na temelju ukupnog broja sekundi te mu prosljeđuje `announce_timer` funkciju i popis s minutama i sekundama. Kad istekne vrijeme mjerača, pozvat će se `announce_timer` funkcija, a sadržaj tog popisa proslijedit će se kao parametri – tako će prva stavka popisa biti proslijeđena kao `minutes` parametar, a druga stavka kao `seconds` parametar.
 
-1. Na kraj funkcije `create_timer` dodajte kod za izgradnju poruke koja će se izgovoriti korisniku kako bi najavila da mjerač vremena počinje:
+1. Na kraj `create_timer` funkcije dodajte kod za sastavljanje poruke koju ćete izgovoriti korisniku kako biste ga obavijestili da se mjerač vremena pokreće:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova k
     say(announcement)
     ```
 
-    Opet, uključuje se samo jedinica vremena koja ima vrijednost. Ova rečenica se zatim šalje funkciji `say`.
+    I ovdje se uključuje samo vremenska jedinica koja ima vrijednost. Ta se rečenica zatim šalje `say` funkciji.
 
-1. Dodajte sljedeće na kraj funkcije `process_text` kako biste dobili vrijeme za mjerač vremena iz teksta, a zatim kreirali mjerač vremena:
+1. Na kraj `process_text` funkcije dodajte sljedeće da biste iz teksta dohvatili vrijeme za mjerač vremena, a zatim ga pokrenuli:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova k
         create_timer(seconds)
     ```
 
-    Mjerač vremena se kreira samo ako je broj sekundi veći od 0.
+    Mjerač vremena stvara se samo ako je broj sekundi veći od 0.
 
-1. Pokrenite aplikaciju i osigurajte da funkcijska aplikacija također radi. Postavite nekoliko mjerača vremena, a izlaz će pokazati da je mjerač vremena postavljen, a zatim će pokazati kada istekne:
+1. Pokrenite aplikaciju i provjerite radi li i aplikacija funkcije. Postavite nekoliko mjerača vremena; izlaz će prikazati njihovo postavljanje, a zatim i trenutak njihova isteka:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Mjerači vremena mogu se postaviti pomoću Python klase `threading.Timer`. Ova k
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) ili [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Ovaj kod možete pronaći u mapi [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) ili u mapi [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) mapi.
 
-😀 Vaš program za mjerač vremena bio je uspješan!
+😀 Vaš program mjerača vremena uspješno je radio!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešne interpretacije koje mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,34 +1,34 @@
 # Očistite svoj projekt
 
-Nakon što završite svaki projekt, dobro je izbrisati svoje cloud resurse.
+Nakon što dovršite svaki projekt, dobro je izbrisati resurse u oblaku.
 
-Tijekom lekcija za svaki projekt, možda ste kreirali neke od sljedećih resursa:
+U lekcijama za svaki projekt možda ste izradili nešto od sljedećeg:
 
 * Grupu resursa
 * IoT Hub
 * Registracije IoT uređaja
 * Račun za pohranu
-* Functions App
-* Azure Maps račun
-* Projekt za prilagođenu viziju
+* Aplikaciju Functions
+* Račun za Azure Maps
+* Projekt prilagođenog vida
 * Azure Container Registry
-* Resurs za kognitivne usluge
+* Resurs kognitivnih usluga
 
-Većina ovih resursa neće imati troškove - ili su potpuno besplatni, ili koristite besplatni sloj. Za usluge koje zahtijevaju plaćeni sloj, koristili ste ih na razini koja je uključena u besplatnu kvotu ili će vas koštati samo nekoliko centi.
+Većina tih resursa neće vas ništa stajati – ili su potpuno besplatni ili koristite besplatni paket. Za usluge koje zahtijevaju plaćeni paket koristili ste ih u opsegu koji je uključen u besplatnu kvotu ili će vas stajati samo nekoliko centi.
 
-Čak i uz relativno niske troškove, vrijedi izbrisati ove resurse kada završite. Na primjer, možete imati samo jedan IoT Hub koji koristi besplatni sloj, pa ako želite stvoriti drugi, morat ćete koristiti plaćeni sloj.
+Unatoč razmjerno niskim troškovima, isplati se izbrisati te resurse kad završite. Primjerice, u besplatnom paketu možete imati samo jedan IoT Hub, pa ćete, ako želite izraditi još jedan, morati koristiti plaćeni paket.
 
-Svi vaši resursi kreirani su unutar grupa resursa, što olakšava upravljanje. Možete izbrisati grupu resursa, a svi resursi unutar te grupe bit će izbrisani zajedno s njom.
+Sve su vaše usluge izrađene unutar grupa resursa, što olakšava upravljanje. Možete izbrisati grupu resursa, a time će se izbrisati i sve usluge u toj grupi resursa.
 
-Za brisanje grupe resursa, pokrenite sljedeću naredbu u svom terminalu ili naredbenom retku:
+Da biste izbrisali grupu resursa, pokrenite sljedeću naredbu u terminalu ili naredbenom retku:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Zamijenite `<resource-group-name>` imenom grupe resursa koja vas zanima.
+Zamijenite `<resource-group-name>` nazivom grupe resursa koju želite.
 
-Pojavit će se potvrda:
+Pojavit će se upit za potvrdu:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
@@ -36,11 +36,13 @@ Are you sure you want to perform this operation? (y/n):
 
 Unesite `y` za potvrdu i brisanje grupe resursa.
 
-Trebat će neko vrijeme da se izbrišu svi resursi.
+Brisanje svih usluga potrajat će neko vrijeme.
 
-> 💁 Više o brisanju grupa resursa možete pročitati u [dokumentaciji o brisanju grupa resursa i resursa na Azure Resource Manageru na Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 Više o brisanju grupa resursa možete pročitati u [dokumentaciji o brisanju grupa resursa i resursa u Azure Resource Manageru na Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

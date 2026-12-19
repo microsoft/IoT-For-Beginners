@@ -1,42 +1,42 @@
-# Razvrščanje slike z uporabo IoT Edge klasifikatorja slik - Wio Terminal
+# Razvrščanje slik s klasifikatorjem slik na osnovi IoT Edge – Wio Terminal
 
-V tem delu lekcije boste uporabili klasifikator slik, ki deluje na napravi IoT Edge.
+V tem delu lekcije boste uporabili klasifikator slik, ki se izvaja v napravi IoT Edge.
 
-## Uporaba IoT Edge klasifikatorja
+## Uporaba klasifikatorja IoT Edge
 
-IoT napravo je mogoče preusmeriti, da uporablja IoT Edge klasifikator slik. URL za klasifikator slik je `http://<IP naslov ali ime>/image`, kjer `<IP naslov ali ime>` zamenjate z IP naslovom ali imenom računalnika, na katerem deluje IoT Edge.
+Napravo IoT je mogoče preusmeriti tako, da uporablja klasifikator slik IoT Edge. URL klasifikatorja slik je `http://<IP address or name>/image`, pri čemer `<IP address or name>` zamenjate z naslovom IP ali imenom gostitelja računalnika, v katerem se izvaja IoT Edge.
 
-### Naloga - uporaba IoT Edge klasifikatorja
+### Naloga – uporaba klasifikatorja IoT Edge
 
-1. Odprite projekt aplikacije `fruit-quality-detector`, če še ni odprt.
+1. Odprite projekt aplikacije `fruit-quality-detector` če še ni odprt.
 
-1. Klasifikator slik deluje kot REST API prek HTTP, ne HTTPS, zato mora klic uporabljati WiFi odjemalca, ki podpira samo HTTP klice. To pomeni, da certifikat ni potreben. Izbrišite `CERTIFICATE` iz datoteke `config.h`.
+1. Klasifikator slik se izvaja kot REST API prek HTTP, ne HTTPS, zato mora klic uporabljati odjemalca WiFi, ki podpira samo klice HTTP. To pomeni, da potrdilo ni potrebno. Izbrišite `CERTIFICATE` iz `config.h` datoteke.
 
-1. URL za napovedovanje v datoteki `config.h` je treba posodobiti na nov URL. Prav tako lahko izbrišete `PREDICTION_KEY`, saj ni potreben.
+1. Napovedni URL v `config.h` datoteki je treba posodobiti na novi URL. Izbrišete lahko tudi `PREDICTION_KEY` saj to ni potrebno.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    Zamenjajte `<URL>` z URL-jem vašega klasifikatorja.
+    Zamenjajte `<URL>` z URL-jem svojega klasifikatorja.
 
-1. V datoteki `main.cpp` spremenite direktivo za vključitev WiFi Client Secure, da uvozite standardno različico HTTP:
+1. V `main.cpp`spremenite direktivo include za WiFi Client Secure, da uvozite standardno različico HTTP:
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. Spremenite deklaracijo `WiFiClient`, da bo uporabljala HTTP različico:
+1. Spremenite deklaracijo `WiFiClient` tako, da bo uporabljala različico HTTP:
 
     ```cpp
     WiFiClient client;
     ```
 
-1. Poiščite vrstico, ki nastavi certifikat na WiFi odjemalcu. Odstranite vrstico `client.setCACert(CERTIFICATE);` iz funkcije `connectWiFi`.
+1. Izberite vrstico, ki nastavi potrdilo v odjemalcu WiFi. Odstranite vrstico `client.setCACert(CERTIFICATE);` iz `connectWiFi` funkcije.
 
-1. V funkciji `classifyImage` odstranite vrstico `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);`, ki nastavi ključ za napovedovanje v glavi.
+1. V `classifyImage` funkciji odstranite `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` vrstico, ki v glavi nastavi napovedni ključ.
 
-1. Naložite in zaženite svojo kodo. Usmerite kamero proti sadju in pritisnite gumb C. Izhod boste videli v serijskem monitorju:
+1. Naložite in zaženite svojo kodo. Usmerite kamero proti sadju in pritisnite gumb C. Izhod boste videli na serijskem monitorju:
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ IoT napravo je mogoče preusmeriti, da uporablja IoT Edge klasifikator slik. URL
     unripe: 43.16%
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal).
+> 💁 To kodo najdete v mapi [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) mapi.
 
-😀 Vaš program za klasifikacijo kakovosti sadja je bil uspešen!
+😀 Program za razvrščanje kakovosti sadja je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

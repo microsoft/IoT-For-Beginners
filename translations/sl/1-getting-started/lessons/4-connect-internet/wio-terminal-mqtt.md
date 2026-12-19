@@ -1,22 +1,22 @@
-# Nadzorujte svojo nočno lučko prek interneta - Wio Terminal
+# Upravljajte nočno lučko prek interneta – Wio Terminal
 
-IoT napravo je treba programirati tako, da komunicira z *test.mosquitto.org* prek MQTT za pošiljanje telemetričnih vrednosti z odčitki svetlobnega senzorja in prejemanje ukazov za nadzor LED.
+Napravo IoT je treba sprogramirati za komunikacijo z *test.mosquitto.org* z uporabo MQTT za pošiljanje telemetrijskih vrednosti z odčitki svetlobnega senzorja in prejemanje ukazov za upravljanje LED-diode.
 
-V tem delu lekcije boste svoj Wio Terminal povezali z MQTT posrednikom.
+V tem delu lekcije boste svoj Wio Terminal povezali s posrednikom MQTT.
 
-## Namestite knjižnice WiFi in MQTT za Arduino
+## Namestite knjižnici WiFi in MQTT za Arduino
 
-Za komunikacijo z MQTT posrednikom morate namestiti nekaj knjižnic za Arduino, ki omogočajo uporabo WiFi čipa v Wio Terminalu in komunikacijo z MQTT. Pri razvoju za Arduino naprave lahko uporabljate širok nabor knjižnic, ki vsebujejo odprtokodno kodo in omogočajo številne funkcionalnosti. Seeed objavlja knjižnice za Wio Terminal, ki omogočajo komunikacijo prek WiFi. Drugi razvijalci so objavili knjižnice za komunikacijo z MQTT posredniki, ki jih boste uporabili z vašo napravo.
+Za komunikacijo s posrednikom MQTT morate namestiti nekaj knjižnic Arduino, ki omogočajo uporabo čipa WiFi v napravi Wio Terminal in komunikacijo prek MQTT. Pri razvoju za naprave Arduino lahko uporabite širok nabor knjižnic, ki vsebujejo odprtokodno kodo in omogočajo veliko različnih funkcij. Seeed objavlja knjižnice za Wio Terminal, ki omogočajo komunikacijo prek WiFi. Drugi razvijalci so objavili knjižnice za komunikacijo s posredniki MQTT, ki jih boste uporabljali s svojo napravo.
 
-Te knjižnice so na voljo kot izvorna koda, ki jo je mogoče samodejno uvoziti v PlatformIO in prevesti za vašo napravo. Na ta način bodo knjižnice Arduino delovale na kateri koli napravi, ki podpira Arduino okvir, pod pogojem, da ima naprava specifično strojno opremo, ki jo knjižnica potrebuje. Nekatere knjižnice, kot so Seeed WiFi knjižnice, so specifične za določeno strojno opremo.
+Te knjižnice so na voljo kot izvorna koda, ki jo je mogoče samodejno uvoziti v PlatformIO in prevesti za vašo napravo. Tako knjižnice Arduino delujejo na vseh napravah, ki podpirajo ogrodje Arduino, če ima naprava potrebno specifično strojno opremo za knjižnico. Nekatere knjižnice, kot so knjižnice Seeed WiFi, so namenjene določeni strojni opremi.
 
-Knjižnice je mogoče namestiti globalno in jih po potrebi prevesti ali pa v določen projekt. Za to nalogo bodo knjižnice nameščene v projekt.
+Knjižnice je mogoče namestiti globalno in jih po potrebi prevesti ali pa jih namestiti v določen projekt. V tej nalogi bodo knjižnice nameščene v projekt.
 
-✅ Več o upravljanju knjižnic in kako jih najti ter namestiti lahko izveste v [dokumentaciji knjižničnega upravitelja PlatformIO](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Več o upravljanju knjižnic ter iskanju in nameščanju knjižnic lahko izveste v [dokumentaciji za knjižnice PlatformIO](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Naloga - namestite knjižnice WiFi in MQTT za Arduino
+### Naloga – namestite knjižnici WiFi in MQTT za Arduino
 
-Namestite knjižnice za Arduino.
+Namestite knjižnici Arduino.
 
 1. Odprite projekt nočne lučke v VS Code.
 
@@ -31,33 +31,33 @@ Namestite knjižnice za Arduino.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    To uvozi Seeed WiFi knjižnice. Sintaksa `@ <številka>` se nanaša na določeno različico knjižnice.
+    S tem se uvozijo knjižnice Seeed WiFi. Skladnja `@ <number>` se nanaša na določeno številko različice knjižnice.
 
-    > 💁 Lahko odstranite `@ <številka>`, da vedno uporabljate najnovejšo različico knjižnic, vendar ni zagotovila, da bodo novejše različice delovale s spodnjo kodo. Koda tukaj je bila testirana s to različico knjižnic.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    To je vse, kar morate storiti za dodajanje knjižnic. Naslednjič, ko PlatformIO sestavi projekt, bo prenesel izvorno kodo teh knjižnic in jo vključil v vaš projekt.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. Dodajte naslednje v `lib_deps`:
+1. V datoteko `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    To uvozi [PubSubClient](https://github.com/knolleary/pubsubclient), MQTT odjemalca za Arduino.
+    dodajte naslednje. S tem se uvozi [PubSubClient](https://github.com/knolleary/pubsubclient), odjemalec MQTT za Arduino
 
 ## Povežite se z WiFi
 
-Zdaj lahko Wio Terminal povežete z WiFi.
+Zdaj lahko napravo Wio Terminal povežete z WiFi.
 
-### Naloga - povežite se z WiFi
+### Naloga – povežite se z WiFi
 
-Povežite Wio Terminal z WiFi.
+Povežite napravo Wio Terminal z WiFi.
 
-1. Ustvarite novo datoteko v mapi `src` z imenom `config.h`. To lahko storite tako, da izberete mapo `src` ali datoteko `main.cpp` znotraj nje in kliknete gumb **New file** v raziskovalcu. Ta gumb se prikaže le, ko je vaš kazalec nad raziskovalcem.
+1. Ustvarite novo datoteko v mapi `src` z imenom `config.h`. To lahko storite tako, da izberete `src` mapo ali `main.cpp` datoteko v njej in v raziskovalcu kliknete gumb **New file** . Ta gumb se prikaže le, ko kazalec premaknete nad raziskovalec.
 
     ![Gumb za novo datoteko](../../../../../translated_images/sl/vscode-new-file-button.182702340fe6723c.webp)
 
-1. V to datoteko dodajte naslednjo kodo za definiranje konstant za vaše WiFi poverilnice:
+1. V to datoteko dodajte naslednjo kodo, da določite konstante za poverilnice omrežja WiFi:
 
     ```cpp
     #pragma once
@@ -71,9 +71,9 @@ Povežite Wio Terminal z WiFi.
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    Zamenjajte `<SSID>` z imenom vašega WiFi omrežja. Zamenjajte `<PASSWORD>` z geslom vašega WiFi omrežja.
+    Zamenjajte `<SSID>` z imenom SSID svojega omrežja WiFi. Zamenjajte `<PASSWORD>` z geslom za WiFi.
 
-1. Odprite datoteko `main.cpp`.
+1. Odprite datoteko `main.cpp` .
 
 1. Na vrh datoteke dodajte naslednje `#include` direktive:
 
@@ -85,9 +85,9 @@ Povežite Wio Terminal z WiFi.
     #include "config.h"
     ```
 
-    To vključuje glave datotek za knjižnice, ki ste jih prej dodali, kot tudi glavo datoteke za konfiguracijo. Te glave datotek so potrebne, da PlatformIO vključuje kodo iz knjižnic. Brez izrecnega vključevanja teh glave datotek nekatere kode ne bodo prevedene in boste dobili napake pri prevajanju.
+    To vključi datoteke glave za knjižnice, ki ste jih dodali prej, ter datoteko glave s konfiguracijo. Te datoteke glave so potrebne, da PlatformIO vključi kodo iz knjižnic. Če teh datotek glave ne vključite izrecno, se nekaj kode ne bo prevedlo in prišlo bo do napak prevajalnika.
 
-1. Nad funkcijo `setup` dodajte naslednjo kodo:
+1. Pred funkcijo `setup` dodajte naslednjo kodo:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Povežite Wio Terminal z WiFi.
     }
     ```
 
-    Ta koda se izvaja, dokler naprava ni povezana z WiFi, in poskuša povezavo z uporabo SSID in gesla iz konfiguracijske glave datoteke.
+    Ta koda se izvaja v zanki, dokler naprava ni povezana z WiFi, in poskuša vzpostaviti povezavo z uporabo SSID-ja in gesla iz datoteke glave s konfiguracijo.
 
-1. Na dno funkcije `setup`, po konfiguraciji pinov, dodajte klic te funkcije.
+1. Na konec funkcije `setup` dodajte klic te funkcije, potem ko so nožice konfigurirane.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Naložite to kodo na vašo napravo, da preverite, ali povezava z WiFi deluje. To bi morali videti v serijskem monitorju.
+1. To kodo prenesite v napravo in preverite, ali povezava WiFi deluje. To bi morali videti v serijskem monitorju.
 
     ```output
     > Executing task: platformio device monitor <
@@ -126,13 +126,13 @@ Povežite Wio Terminal z WiFi.
 
 ## Povežite se z MQTT
 
-Ko je Wio Terminal povezan z WiFi, se lahko poveže z MQTT posrednikom.
+Ko je naprava Wio Terminal povezana z WiFi, se lahko poveže s posrednikom MQTT.
 
-### Naloga - povežite se z MQTT
+### Naloga – povežite se z MQTT
 
-Povežite se z MQTT posrednikom.
+Povežite se s posrednikom MQTT.
 
-1. Na dno datoteke `config.h` dodajte naslednjo kodo za definiranje podrobnosti povezave z MQTT posrednikom:
+1. Na konec datoteke `config.h` dodajte naslednjo kodo, da določite podatke za povezavo s posrednikom MQTT:
 
     ```cpp
     // MQTT settings
@@ -142,22 +142,22 @@ Povežite se z MQTT posrednikom.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Zamenjajte `<ID>` z unikatnim ID-jem, ki bo uporabljen kot ime te naprave odjemalca in kasneje za teme, ki jih ta naprava objavlja in na katere se naroča. Posrednik *test.mosquitto.org* je javen in ga uporablja veliko ljudi, vključno z drugimi študenti, ki delajo na tej nalogi. Unikatno ime MQTT odjemalca in imena tem zagotavljajo, da vaša koda ne bo v konfliktu z drugimi.
+    Zamenjajte `<ID>` z enoličnim ID-jem, ki bo uporabljen kot ime odjemalca te naprave, pozneje pa tudi za teme, ki jih ta naprava objavlja in na katere se naroča. Posrednik *test.mosquitto.org* je javen in ga uporablja veliko ljudi, vključno z drugimi študenti, ki opravljajo to nalogo. Enolično ime odjemalca MQTT in enolična imena tem zagotavljajo, da vaša koda ne bo v sporu s kodo drugih. Ta ID boste potrebovali tudi pri poznejšem ustvarjanju kode strežnika v tej nalogi.
 
-    > 💁 Uporabite lahko spletno stran, kot je [GUIDGen](https://www.guidgen.com), za generiranje unikatnega ID-ja.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` je URL MQTT posrednika.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` je unikatno ime za tega MQTT odjemalca na posredniku.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Odprite datoteko `main.cpp` in pod funkcijo `connectWiFi` ter nad funkcijo `setup` dodajte naslednjo kodo:
+1. Odprite datoteko `main.cpp` in dodajte naslednjo kodo pod funkcijo `connectWiFi` in nad funkcijo `setup` :
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Ta koda ustvari WiFi odjemalca z uporabo WiFi knjižnic Wio Terminala in ga uporabi za ustvarjanje MQTT odjemalca.
+    Ta koda z uporabo knjižnic WiFi za Wio Terminal ustvari odjemalca WiFi, ki ga nato uporabi za ustvarjanje odjemalca MQTT.
 
 1. Pod to kodo dodajte naslednje:
 
@@ -183,9 +183,9 @@ Povežite se z MQTT posrednikom.
     }
     ```
 
-    Ta funkcija testira povezavo z MQTT posrednikom in se ponovno poveže, če ni povezana. Izvaja se v zanki, dokler ni povezana, in poskuša povezavo z unikatnim imenom odjemalca, definiranega v konfiguracijski glavi datoteke.
+    Ta funkcija preveri povezavo s posrednikom MQTT in jo znova vzpostavi, če povezava ni aktivna. Ves čas, ko povezava ni vzpostavljena, se izvaja v zanki in poskuša vzpostaviti povezavo z enoličnim imenom odjemalca, določenim v datoteki glave s konfiguracijo.
 
-    Če povezava ne uspe, poskusi znova po 5 sekundah.
+    If the connection fails, it retries after 5 seconds.
 
 1. Pod funkcijo `reconnectMQTTClient` dodajte naslednjo kodo:
 
@@ -197,9 +197,9 @@ Povežite se z MQTT posrednikom.
     }
     ```
 
-    Ta koda nastavi MQTT posrednika za odjemalca, kot tudi nastavitev povratnega klica, ko je prejeto sporočilo. Nato poskuša vzpostaviti povezavo s posrednikom.
+    Ta koda nastavi posrednika MQTT za odjemalca in funkcijo povratnega klica, ki se izvede ob prejemu sporočila. Nato poskuša vzpostaviti povezavo s posrednikom.
 
-1. Pokličite funkcijo `createMQTTClient` v funkciji `setup` po tem, ko je WiFi povezan.
+1. Pokličite funkcijo `createMQTTClient` v funkciji `setup` po vzpostavitvi povezave WiFi.
 
 1. Celotno funkcijo `loop` zamenjajte z naslednjo:
 
@@ -213,11 +213,11 @@ Povežite se z MQTT posrednikom.
     }
     ```
 
-    Ta koda začne s ponovnim povezovanjem z MQTT posrednikom. Te povezave se lahko zlahka prekinejo, zato je vredno redno preverjati in se po potrebi ponovno povezati. Nato pokliče metodo `loop` na MQTT odjemalcu za obdelavo vseh sporočil, ki prihajajo na temo, na katero je naročen. Ta aplikacija je enonitna, zato sporočil ni mogoče prejeti v ozadju, zato je treba na glavnem niti dodeliti čas za obdelavo vseh sporočil, ki čakajo na omrežni povezavi.
+    Ta koda najprej znova vzpostavi povezavo s posrednikom MQTT. Te povezave se lahko hitro prekinejo, zato jih je dobro redno preverjati in po potrebi znova vzpostaviti. Nato pokliče metodo `loop` na odjemalcu MQTT, da obdela sporočila, ki prispejo na naročeno temo. Ta aplikacija deluje v eni niti, zato sporočil ni mogoče prejemati v niti v ozadju; glavna nit mora zato nameniti čas obdelavi sporočil, ki čakajo prek omrežne povezave.
 
-    Na koncu 2-sekundna zamuda zagotavlja, da se ravni svetlobe ne pošiljajo prepogosto in zmanjšuje porabo energije naprave.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Naložite kodo na vaš Wio Terminal in uporabite serijski monitor za ogled povezovanja naprave z WiFi in MQTT.
+1. Kodo prenesite v napravo Wio Terminal in v serijskem monitorju opazujte, kako se naprava povezuje z WiFi in MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Povežite se z MQTT posrednikom.
     Attempting MQTT connection...connected
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal).
+> 💁 To kodo najdete v mapi [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) .
 
-😀 Uspešno ste povezali svojo napravo z MQTT posrednikom.
+😀 Napravo ste uspešno povezali s posrednikom MQTT.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

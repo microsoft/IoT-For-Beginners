@@ -1,51 +1,51 @@
-# Zaznavanje bližine - Wio Terminal
+# Zaznavanje bližine – Wio Terminal
 
-V tem delu lekcije boste dodali senzor bližine na vaš Wio Terminal in odčitavali razdaljo z njega.
+V tem delu lekcije boste napravi Wio Terminal dodali senzor bližine in z njega odčitali razdaljo.
 
 ## Strojna oprema
 
-Wio Terminal potrebuje senzor bližine.
+Naprava Wio Terminal potrebuje senzor bližine.
 
-Senzor, ki ga boste uporabili, je [Grove Time of Flight senzor razdalje](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Ta senzor uporablja laserski modul za merjenje razdalje. Senzor ima razpon od 10 mm do 2000 mm (1 cm - 2 m) in bo poročal vrednosti v tem razponu precej natančno, pri čemer bodo razdalje nad 1000 mm poročane kot 8109 mm.
+Uporabili boste [senzor razdalje Grove z merjenjem časa preleta](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Ta senzor za zaznavanje razdalje uporablja laserski modul. Njegov doseg je od 10 mm do 2000 mm (1 cm–2 m), vrednosti v tem območju pa sporoča precej natančno; pri razdaljah nad 1000 mm sporoči 8109 mm.
 
-Laserski merilnik razdalje se nahaja na zadnji strani senzorja, na nasprotni strani od Grove priključka.
+Laserski daljinomer je na zadnji strani senzorja, nasproti priključka Grove.
 
-To je I²C senzor.
+To je senzor I<sup>2</sup>C.
 
-### Povežite senzor Time of Flight
+### Povežite senzor časa preleta
 
-Grove senzor Time of Flight je mogoče povezati z Wio Terminalom.
+Senzor časa preleta Grove lahko povežete z napravo Wio Terminal.
 
-#### Naloga - povežite senzor Time of Flight
+#### Opravilo – povežite senzor časa preleta
 
-Povežite senzor Time of Flight.
+Povežite senzor časa preleta.
 
-![Grove senzor Time of Flight](../../../../../translated_images/sl/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Senzor časa preleta Grove](../../../../../translated_images/sl/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Vstavite en konec Grove kabla v priključek na senzorju Time of Flight. Kabel bo šel noter le na en način.
+1. En konec kabla Grove vstavite v vtičnico senzorja časa preleta. Priključek gre vanjo samo v eni usmeritvi.
 
-1. Ko je Wio Terminal odklopljen od računalnika ali drugega napajalnika, povežite drugi konec Grove kabla z levim Grove priključkom na Wio Terminalu, ko gledate zaslon. To je priključek, ki je najbližje gumbu za vklop. To je kombiniran digitalni in I²C priključek.
+1. Ko naprava Wio Terminal ni povezana z računalnikom ali drugim virom napajanja, priključite drugi konec kabla Grove v levo vtičnico Grove na napravi Wio Terminal, gledano proti zaslonu. To je vtičnica, ki je najbližje gumbu za vklop. Gre za kombinirano digitalno in I<sup>2</sup>C-vtičnico.
 
-![Grove senzor Time of Flight povezan z levim priključkom](../../../../../translated_images/sl/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Senzor časa preleta Grove, priključen v levo vtičnico](../../../../../translated_images/sl/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Zdaj lahko povežete Wio Terminal z računalnikom.
+1. Zdaj lahko napravo Wio Terminal povežete z računalnikom.
 
-## Programiranje senzorja Time of Flight
+## Programiranje senzorja časa preleta
 
-Wio Terminal je zdaj mogoče programirati za uporabo priključenega senzorja Time of Flight.
+Napravo Wio Terminal lahko zdaj sprogramirate za uporabo priključenega senzorja časa preleta.
 
-### Naloga - programirajte senzor Time of Flight
+### Opravilo – programirajte senzor časa preleta
 
-1. Ustvarite povsem nov projekt za Wio Terminal z uporabo PlatformIO. Projekt poimenujte `distance-sensor`. Dodajte kodo v funkcijo `setup`, da konfigurirate serijski port.
+1. Ustvarite povsem nov projekt Wio Terminal z uporabo PlatformIO. Projekt poimenujte `distance-sensor`. V `setup` funkcijo
 
-1. Dodajte odvisnost knjižnice za Seeed Grove senzor razdalje Time of Flight v datoteko `platformio.ini` projekta:
+1. Dodajte odvisnost knjižnice za knjižnico senzorja razdalje Grove z merjenjem časa preleta podjetja Seeed v projektno `platformio.ini` datoteko:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. V datoteki `main.cpp` dodajte naslednje pod obstoječe direktive `include`, da deklarirate instanco razreda `Seeed_vl53l0x` za interakcijo s senzorjem Time of Flight:
+1. V `main.cpp`, dodajte naslednje za obstoječimi direktivami include, da deklarirate instanco `Seeed_vl53l0x` razreda za komunikacijo s senzorjem časa preleta:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,14 +53,14 @@ Wio Terminal je zdaj mogoče programirati za uporabo priključenega senzorja Tim
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Na dno funkcije `setup` dodajte naslednje, da inicializirate senzor:
+1. Na konec funkcije `setup` dodajte naslednje za inicializacijo senzorja:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. V funkciji `loop` preberite vrednost s senzorja:
+1. V `loop` funkciji preberite vrednost s senzorja:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Wio Terminal je zdaj mogoče programirati za uporabo priključenega senzorja Tim
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Ta koda inicializira podatkovno strukturo za branje podatkov, nato pa jo posreduje metodi `PerformSingleRangingMeasurement`, kjer bo napolnjena z meritvijo razdalje.
+    Ta koda inicializira podatkovno strukturo za sprejem podatkov, nato pa jo posreduje metodi `PerformSingleRangingMeasurement` v kateri bo napolnjena z meritvijo razdalje.
 
-1. Pod tem napišite izpis meritve razdalje, nato pa dodajte zamik za 1 sekundo:
+1. Pod tem izpišite izmerjeno razdaljo, nato pa počakajte 1 sekundo:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Wio Terminal je zdaj mogoče programirati za uporabo priključenega senzorja Tim
     delay(1000);
     ```
 
-1. Sestavite, naložite in zaženite to kodo. Meritve razdalje boste lahko videli v serijskem monitorju. Postavite predmete blizu senzorja in videli boste meritve razdalje:
+1. Sestavite, naložite in zaženite to kodo. Meritve razdalje boste lahko spremljali v serijskem monitorju. Postavite predmete blizu senzorja in prikazala se bo izmerjena razdalja:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Wio Terminal je zdaj mogoče programirati za uporabo priključenega senzorja Tim
     Distance = 151 mm
     ```
 
-    Merilnik razdalje je na zadnji strani senzorja, zato poskrbite, da boste uporabili pravilno stran pri merjenju razdalje.
+    Daljinomer je na zadnji strani senzorja, zato pri merjenju razdalje uporabite pravo stran.
 
-    ![Merilnik razdalje na zadnji strani senzorja Time of Flight, usmerjen proti banani](../../../../../translated_images/sl/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/sl/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 To kodo lahko najdete v mapi [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 To kodo najdete v mapi [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) .
 
-😀 Vaš program za senzor bližine je bil uspešen!
+😀 Program senzorja bližine je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# Povežite svoj IoT uređaj s oblakom - Wio Terminal
+# Povežite svoj IoT uređaj s oblakom – Wio Terminal
 
-U ovom dijelu lekcije povezat ćete svoj Wio Terminal s IoT Hubom kako biste slali telemetriju i primali naredbe.
+U ovom ćete dijelu lekcije povezati svoj Wio Terminal s IoT Hubom kako biste slali telemetriju i primali naredbe.
 
 ## Povežite svoj uređaj s IoT Hubom
 
-Sljedeći korak je povezivanje vašeg uređaja s IoT Hubom.
+Sljedeći je korak povezivanje uređaja s IoT Hubom.
 
-### Zadatak - povezivanje s IoT Hubom
+### Zadatak – povezivanje s IoT Hubom
 
-1. Otvorite projekt `soil-moisture-sensor` u VS Codeu.
+1. Otvorite `soil-moisture-sensor` projekt u VS Codeu
 
-1. Otvorite datoteku `platformio.ini`. Uklonite ovisnost o biblioteci `knolleary/PubSubClient`. Ova biblioteka je korištena za povezivanje s javnim MQTT brokerom i nije potrebna za povezivanje s IoT Hubom.
+1. Otvorite `platformio.ini` datoteku. Uklonite `knolleary/PubSubClient` ovisnost o biblioteci. Ona se koristila za povezivanje s javnim MQTT brokerom i nije potrebna za povezivanje s IoT Hubom.
 
 1. Dodajte sljedeće ovisnosti o bibliotekama:
 
@@ -23,27 +23,27 @@ Sljedeći korak je povezivanje vašeg uređaja s IoT Hubom.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    Biblioteka `Seeed Arduino RTC` omogućuje interakciju s real-time satom u Wio Terminalu, koji se koristi za praćenje vremena. Preostale biblioteke omogućuju vašem IoT uređaju povezivanje s IoT Hubom.
+    Biblioteka `Seeed Arduino RTC` omogućuje interakciju s čipom stvarnog vremena u uređaju Wio Terminal, koji se koristi za praćenje vremena. Preostale biblioteke omogućuju povezivanje IoT uređaja s IoT Hubom.
 
-1. Dodajte sljedeće na dno datoteke `platformio.ini`:
+1. Dodajte sljedeće na dno `platformio.ini` datoteke:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Ovo postavlja zastavicu kompajlera koja je potrebna prilikom kompajliranja Arduino IoT Hub koda.
+    Time se postavlja oznaka prevoditelja koja je potrebna pri prevođenju koda Arduino IoT Hub.
 
-1. Otvorite zaglavlje `config.h`. Uklonite sve MQTT postavke i dodajte sljedeću konstantu za connection string uređaja:
+1. Otvorite `config.h` datoteku zaglavlja. Uklonite sve postavke MQTT-a i dodajte sljedeću konstantu za niz za povezivanje uređaja:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Zamijenite `<connection string>` s connection stringom vašeg uređaja koji ste ranije kopirali.
+    Zamijenite `<connection string>` nizom za povezivanje uređaja koji ste ranije kopirali.
 
-1. Povezivanje s IoT Hubom koristi token temeljen na vremenu. To znači da IoT uređaj mora znati trenutno vrijeme. Za razliku od operativnih sustava poput Windowsa, macOS-a ili Linuxa, mikrokontroleri ne sinkroniziraju automatski trenutno vrijeme putem Interneta. To znači da ćete morati dodati kod za dobivanje trenutnog vremena s [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) servera. Kada se vrijeme preuzme, može se pohraniti u real-time sat u Wio Terminalu, omogućujući kasnije dohvaćanje točnog vremena, pod uvjetom da uređaj ne izgubi napajanje. Dodajte novu datoteku pod nazivom `ntp.h` sa sljedećim kodom:
+1. Povezivanje s IoT Hubom koristi token temeljen na vremenu. To znači da IoT uređaj mora znati trenutačno vrijeme. Za razliku od operacijskih sustava kao što su Windows, macOS ili Linux, mikrokontroleri ne sinkroniziraju automatski trenutačno vrijeme putem interneta. Zato ćete morati dodati kod za dohvaćanje trenutačnog vremena s NTP [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) poslužitelja. Nakon dohvaćanja vremena ono se može pohraniti u čip stvarnog vremena uređaja Wio Terminal, što omogućuje dohvaćanje točnog vremena kasnije, pod uvjetom da se uređaj ne isključi. Dodajte novu datoteku pod nazivom `ntp.h` sa sljedećim kodom:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Sljedeći korak je povezivanje vašeg uređaja s IoT Hubom.
     }
     ```
 
-    Detalji ovog koda nisu obuhvaćeni ovom lekcijom. Definira funkciju `initTime` koja dohvaća trenutno vrijeme s NTP servera i koristi ga za postavljanje sata na Wio Terminalu.
+    Pojedinosti o ovom kodu izvan su opsega ove lekcije. Njime se definira funkcija pod nazivom `initTime` koja dohvaća trenutačno vrijeme s NTP poslužitelja i njime postavlja sat uređaja Wio Terminal.
 
-1. Otvorite datoteku `main.cpp` i uklonite sav MQTT kod, uključujući zaglavlje `PubSubClient.h`, deklaraciju varijable `PubSubClient`, metode `reconnectMQTTClient` i `createMQTTClient`, te sve pozive tim varijablama i metodama. Ova datoteka treba sadržavati samo kod za povezivanje s WiFi-jem, dobivanje vlažnosti tla i stvaranje JSON dokumenta s tim podacima.
+1. Otvorite `main.cpp` datoteku i uklonite sav MQTT kod, uključujući `PubSubClient.h` datoteku zaglavlja, deklaraciju varijable `PubSubClient` varijable, metode `reconnectMQTTClient` i `createMQTTClient` te sve pozive tih varijabli i metoda. Ova datoteka treba sadržavati samo kod za povezivanje s Wi-Fi mrežom, dohvaćanje vlažnosti tla i stvaranje JSON dokumenta s tim podatkom.
 
-1. Dodajte sljedeće `#include` direktive na vrh datoteke `main.cpp` kako biste uključili zaglavlja za IoT Hub biblioteke i za postavljanje vremena:
+1. Dodajte sljedeće `#include` direktive na početak `main.cpp` datoteke da biste uključili datoteke zaglavlja za biblioteke IoT Huba i za postavljanje vremena:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,19 +104,19 @@ Sljedeći korak je povezivanje vašeg uređaja s IoT Hubom.
     #include "ntp.h"
     ```
 
-1. Dodajte sljedeći poziv na kraj funkcije `setup` za postavljanje trenutnog vremena:
+1. Dodajte sljedeći poziv na kraj funkcije `setup` kako biste postavili trenutačno vrijeme:
 
     ```cpp
     initTime();
     ```
 
-1. Dodajte sljedeću deklaraciju varijable na vrh datoteke, odmah ispod direktiva za uključivanje:
+1. Dodajte sljedeću deklaraciju varijable na početak datoteke, odmah ispod direktiva include:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Ovo deklarira `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, ručku za povezivanje s IoT Hubom.
+    Time se deklarira `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, ručica za povezivanje s IoT Hubom.
 
 1. Ispod toga dodajte sljedeći kod:
 
@@ -134,7 +134,7 @@ Sljedeći korak je povezivanje vašeg uređaja s IoT Hubom.
     }
     ```
 
-    Ovo deklarira callback funkciju koja će se pozvati kada se status veze s IoT Hubom promijeni, poput povezivanja ili prekida veze. Status se šalje na serijski port.
+    Time se deklarira funkcija povratnog poziva koja će se pozvati kada se promijeni status veze s IoT Hubom, primjerice pri povezivanju ili prekidu veze. Status se šalje na serijski priključak.
 
 1. Ispod toga dodajte funkciju za povezivanje s IoT Hubom:
 
@@ -155,21 +155,21 @@ Sljedeći korak je povezivanje vašeg uređaja s IoT Hubom.
     }
     ```
 
-    Ovaj kod inicijalizira IoT Hub bibliotečki kod, zatim stvara vezu koristeći connection string u zaglavlju `config.h`. Ova veza temelji se na MQTT-u. Ako veza ne uspije, to se šalje na serijski port - ako to vidite u izlazu, provjerite connection string. Na kraju se postavlja callback za status veze.
+    Ovaj kod inicijalizira kod biblioteke IoT Huba, a zatim stvara vezu pomoću niza za povezivanje iz datoteke zaglavlja `config.h` . Ta se veza temelji na MQTT-u. Ako povezivanje ne uspije, to se ispisuje na serijski priključak — ako to vidite u izlazu, provjerite niz za povezivanje. Na kraju se postavlja funkcija povratnog poziva za status veze.
 
-1. Pozovite ovu funkciju u funkciji `setup` ispod poziva `initTime`:
+1. Pozovite ovu funkciju u funkciji `setup` ispod poziva funkcije `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Kao i kod MQTT klijenta, ovaj kod radi na jednom threadu pa treba vremena za obradu poruka koje hub šalje i prima. Dodajte sljedeće na vrh funkcije `loop` kako biste to omogućili:
+1. Kao i kod MQTT klijenta, ovaj se kod izvodi u jednoj dretvi pa mu treba vremena za obradu poruka koje šalje središte i koje se šalju središtu. Dodajte sljedeće na početak funkcije `loop` kako biste to omogućili:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Izgradite i učitajte ovaj kod. Vidjet ćete vezu u serijskom monitoru:
+1. Izgradite i prenesite ovaj kod. Vezu ćete vidjeti u serijskom monitoru:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Sljedeći korak je povezivanje vašeg uređaja s IoT Hubom.
     The device client is connected to iothub
     ```
 
-    U izlazu možete vidjeti kako se dohvaća NTP vrijeme, nakon čega se uređaj povezuje s IoT Hubom. Može proći nekoliko sekundi da se poveže, pa ćete možda vidjeti vlažnost tla u izlazu dok se uređaj povezuje.
+    U izlazu možete vidjeti dohvaćanje vremena putem NTP-a, nakon čega slijedi povezivanje klijenta uređaja. Povezivanje može potrajati nekoliko sekundi pa ćete tijekom povezivanja uređaja možda vidjeti vrijednosti vlažnosti tla u izlazu.
 
-    > 💁 UNIX vrijeme iz NTP-a možete pretvoriti u čitljiviji format koristeći web stranicu poput [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## Slanje telemetrije
 
-Sada kada je vaš uređaj povezan, možete slati telemetriju na IoT Hub umjesto na MQTT broker.
+Sada kada je vaš uređaj povezan, možete slati telemetriju u IoT Hub umjesto u MQTT broker.
 
-### Zadatak - slanje telemetrije
+### Zadatak – slanje telemetrije
 
-1. Dodajte sljedeću funkciju iznad funkcije `setup`:
+1. Dodajte sljedeću funkciju iznad funkcije `setup` :
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,9 +200,9 @@ Sada kada je vaš uređaj povezan, možete slati telemetriju na IoT Hub umjesto 
     }
     ```
 
-    Ovaj kod stvara IoT Hub poruku iz stringa proslijeđenog kao parametar, šalje je na hub, a zatim čisti objekt poruke.
+    Ovaj kod stvara poruku za IoT Hub iz niza proslijeđenog kao parametar, šalje je u središte, a zatim čisti objekt poruke.
 
-1. Pozovite ovaj kod u funkciji `loop`, odmah nakon linije gdje se telemetrija šalje na serijski port:
+1. Pozovite ovaj kod u funkciji `loop` , odmah nakon retka koji šalje telemetriju na serijski priključak:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Sada kada je vaš uređaj povezan, možete slati telemetriju na IoT Hub umjesto 
 
 ## Obrada naredbi
 
-Vaš uređaj treba obraditi naredbu s poslužiteljskog koda za upravljanje relejem. Ovo se šalje kao zahtjev za izravnu metodu.
+Vaš uređaj mora obraditi naredbu poslužiteljskog koda za upravljanje relejem. Ona se šalje kao zahtjev za izravnu metodu.
 
-## Zadatak - obrada zahtjeva za izravnu metodu
+## Zadatak – obrada zahtjeva za izravnu metodu
 
-1. Dodajte sljedeći kod prije funkcije `connectIoTHub`:
+1. Dodajte sljedeći kod prije funkcije `connectIoTHub` :
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Vaš uređaj treba obraditi naredbu s poslužiteljskog koda za upravljanje relej
     }
     ```
 
-    Ovaj kod definira callback metodu koju IoT Hub biblioteka može pozvati kada primi zahtjev za izravnu metodu. Metoda koja se traži šalje se u parametru `method_name`. Ova funkcija ispisuje pozvanu metodu na serijski port, a zatim uključuje ili isključuje relej ovisno o nazivu metode.
+    Ovaj kod definira metodu povratnog poziva koju biblioteka IoT Huba može pozvati kada primi zahtjev za izravnu metodu. Zatražena metoda šalje se u parametru `method_name` . Ova funkcija ispisuje pozvanu metodu na serijski priključak, a zatim uključuje ili isključuje relej ovisno o nazivu metode.
 
-    > 💁 Ovo bi se također moglo implementirati u jednoj izravnoj metodi, prosljeđujući željeno stanje releja u payloadu koji se može proslijediti sa zahtjevom metode i koji je dostupan iz parametra `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Dodajte sljedeći kod na kraj funkcije `directMethodCallback`:
+1. Dodajte sljedeći kod na kraj funkcije `directMethodCallback` :
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Vaš uređaj treba obraditi naredbu s poslužiteljskog koda za upravljanje relej
     return IOTHUB_CLIENT_OK;
     ```
 
-    Zahtjevi za izravne metode trebaju odgovor, a odgovor se sastoji od dva dijela - odgovora kao teksta i povratnog koda. Ovaj kod stvara rezultat kao sljedeći JSON dokument:
+    Zahtjevi za izravnu metodu trebaju odgovor, a odgovor se sastoji od dva dijela — teksta odgovora i povratnog koda. Ovaj će kod stvoriti rezultat u obliku sljedećeg JSON dokumenta:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Vaš uređaj treba obraditi naredbu s poslužiteljskog koda za upravljanje relej
     }
     ```
 
-    Ovo se zatim kopira u parametar `response`, a veličina ovog odgovora postavlja se u parametar `response_size`. Ovaj kod zatim vraća `IOTHUB_CLIENT_OK` kako bi pokazao da je metoda ispravno obrađena.
+    Zatim se kopira u parametar `response` , a veličina tog odgovora postavlja se u parametru `response_size` . Ovaj kod zatim vraća vrijednost `IOTHUB_CLIENT_OK` kako bi označio da je metoda ispravno obrađena.
 
-1. Povežite callback dodavanjem sljedećeg na kraj funkcije `connectIoTHub`:
+1. Povežite funkciju povratnog poziva dodavanjem sljedećeg na kraj funkcije `connectIoTHub` :
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Funkcija `loop` će pozvati funkciju `IoTHubDeviceClient_LL_DoWork` za obradu događaja koje šalje IoT Hub. Ovo se poziva samo svakih 10 sekundi zbog `delay`, što znači da se izravne metode obrađuju samo svakih 10 sekundi. Kako bi ovo bilo učinkovitije, 10-sekundno kašnjenje može se implementirati kao mnogo kraćih kašnjenja, pozivajući `IoTHubDeviceClient_LL_DoWork` svaki put. Da biste to učinili, dodajte sljedeći kod iznad funkcije `loop`:
+1. Funkcija `loop` pozvat će funkciju `IoTHubDeviceClient_LL_DoWork` za obradu događaja koje šalje IoT Hub. Poziva se samo svakih 10 sekundi zbog `delay`, što znači da se izravne metode obrađuju samo svakih 10 sekundi. Da biste to učinili učinkovitijim, odgodu od 10 sekundi možete podijeliti na mnogo kraćih odgoda i svaki put pozvati funkciju `IoTHubDeviceClient_LL_DoWork` . Da biste to učinili, dodajte sljedeći kod iznad funkcije `loop` :
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Vaš uređaj treba obraditi naredbu s poslužiteljskog koda za upravljanje relej
     }
     ```
 
-    Ovaj kod će se ponavljati, pozivajući `IoTHubDeviceClient_LL_DoWork` i odgađajući za 100 ms svaki put. To će činiti onoliko puta koliko je potrebno da se odgodi za vrijeme dano u parametru `delay_time`. To znači da uređaj čeka najviše 100 ms za obradu zahtjeva za izravne metode.
+    Ovaj će se kod izvoditi u petlji i svaki put pozvati funkciju `IoTHubDeviceClient_LL_DoWork` te čekati 100 ms. Ponavljat će to onoliko puta koliko je potrebno da bi odgoda trajala onoliko koliko je navedeno u parametru  `delay_time` . To znači da uređaj čeka najviše 100 ms prije obrade zahtjeva za izravnu metodu.
 
-1. U funkciji `loop`, uklonite poziv `IoTHubDeviceClient_LL_DoWork` i zamijenite poziv `delay(10000)` sljedećim kako biste pozvali ovu novu funkciju:
+1. U funkciji `loop` uklonite poziv funkcije `IoTHubDeviceClient_LL_DoWork`, a poziv funkcije `delay(10000)` zamijenite sljedećim kodom kako biste pozvali ovu novu funkciju:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Ovaj kod možete pronaći u mapi [koda/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) .
 
-😀 Vaš program za senzor vlažnosti tla povezan je s vašim IoT Hubom!
+😀 Program senzora vlažnosti tla povezan je s vašim IoT Hubom!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

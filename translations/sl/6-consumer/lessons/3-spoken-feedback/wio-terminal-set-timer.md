@@ -1,28 +1,28 @@
-# Nastavitev časovnika - Wio Terminal
+# Nastavitev časovnika – Wio Terminal
 
-V tem delu lekcije boste poklicali svojo strežniško kodo, da prepoznate govor, in na podlagi rezultatov nastavili časovnik na svojem Wio Terminalu.
+V tem delu lekcije boste poklicali svojo brezstrežniško kodo, da bo razumela govor, in na podlagi rezultatov nastavili časovnik v napravi Wio Terminal.
 
 ## Nastavitev časovnika
 
-Besedilo, ki ga prejmete iz klica za pretvorbo govora v besedilo, je treba poslati vaši strežniški kodi, da ga obdela LUIS in vrne število sekund za časovnik. To število sekund lahko uporabite za nastavitev časovnika.
+Besedilo, vrnjeno s klicem za pretvorbo govora v besedilo, je treba poslati vaši brezstrežniški kodi, da ga obdela LUIS in vrne število sekund za časovnik. To število sekund lahko uporabite za nastavitev časovnika.
 
-Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni standardnih razredov za časovnike, kot jih lahko najdete pri programiranju v Pythonu ali drugih višjenivojskih jezikih. Namesto tega lahko uporabite knjižnice za časovnike, ki delujejo tako, da merijo pretečen čas v funkciji `loop` in kličejo funkcije, ko čas poteče.
+Mikrokrmilniki v Arduinu izvorno ne podpirajo več niti, zato ni standardnih razredov časovnikov, kot jih lahko najdete pri programiranju v Pythonu ali drugih jezikih višje ravni. Namesto tega lahko uporabite knjižnice časovnikov, ki delujejo tako, da merijo pretečeni čas v `loop` funkciji in kličejo funkcije, ko čas poteče.
 
-### Naloga - pošljite besedilo strežniški funkciji
+### Naloga – pošljite besedilo brezstrežniški funkciji
 
-1. Odprite projekt `smart-timer` v VS Code, če še ni odprt.
+1. Odprite `smart-timer` projekt v VS Code, če še ni odprt.
 
-1. Odprite glavno datoteko `config.h` in dodajte URL za svojo funkcijsko aplikacijo:
+1. Odprite `config.h` datoteko glave in dodajte URL svoje aplikacije funkcij:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Zamenjajte `<URL>` z URL-jem za svojo funkcijsko aplikacijo, ki ste ga pridobili v zadnjem koraku prejšnje lekcije, in kaže na IP-naslov vašega lokalnega računalnika, kjer se izvaja funkcijska aplikacija.
+    Zamenjajte `<URL>` z URL-jem svoje aplikacije funkcij, ki ste ga pridobili v zadnjem koraku prejšnje lekcije in kaže na naslov IP lokalnega računalnika, v katerem se izvaja aplikacija funkcij.
 
-1. Ustvarite novo datoteko v mapi `src` z imenom `language_understanding.h`. Ta datoteka bo uporabljena za definiranje razreda, ki bo pošiljal prepoznan govor vaši funkcijski aplikaciji za pretvorbo v sekunde z uporabo LUIS.
+1. Ustvarite novo datoteko v mapi `src` z imenom `language_understanding.h`. Uporabili jo boste za določitev razreda, ki bo prepoznani govor poslal vaši aplikaciji funkcij, da ga ta z uporabo LUIS pretvori v število sekund.
 
-1. Na vrh te datoteke dodajte naslednje:
+1. Na začetek te datoteke dodajte naslednjo kodo:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     #include "config.h"
     ```
 
-    To vključuje nekaj potrebnih glavičnih datotek.
+    To vključi nekaj potrebnih datotek glave.
 
-1. Definirajte razred z imenom `LanguageUnderstanding` in deklarirajte primerek tega razreda:
+1. Določite razred z imenom `LanguageUnderstanding`in deklarirajte primerek tega razreda:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Za klic funkcijske aplikacije morate deklarirati WiFi odjemalca. Dodajte naslednje v zasebni del razreda:
+1. Če želite poklicati aplikacijo funkcij, morate deklarirati odjemalca WiFi. V razdelek `private` razreda dodajte naslednjo kodo:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. V javnem delu razreda deklarirajte metodo z imenom `GetTimerDuration` za klic funkcijske aplikacije:
+1. V razdelku `public` deklarirajte metodo z imenom `GetTimerDuration` za klic aplikacije funkcij:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     }
     ```
 
-1. V metodi `GetTimerDuration` dodajte naslednjo kodo za sestavo JSON-a, ki bo poslan funkcijski aplikaciji:
+1. V metodi `GetTimerDuration` dodajte naslednjo kodo za sestavljanje JSON-a, ki bo poslan aplikaciji funkcij:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     serializeJson(doc, body);
     ```
 
-    To pretvori besedilo, posredovano metodi `GetTimerDuration`, v naslednji JSON:
+    Ta koda pretvori besedilo, posredovano metodi `GetTimerDuration` v naslednji JSON:
 
     ```json
     {
@@ -83,7 +83,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
 
     kjer je `<text>` besedilo, posredovano funkciji.
 
-1. Pod tem dodajte naslednjo kodo za klic funkcijske aplikacije:
+1. Pod to kodo dodajte naslednjo kodo za klic aplikacije funkcij:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    To naredi POST zahtevo funkcijski aplikaciji, posreduje JSON telo in pridobi odzivno kodo.
+    Ta koda pošlje zahtevo POST aplikaciji funkcij, ji posreduje telo JSON in pridobi kodo odgovora.
 
-1. Dodajte naslednjo kodo pod to:
+1. Pod to kodo dodajte naslednjo kodo:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     }
     ```
 
-    Ta koda preveri odzivno kodo. Če je 200 (uspeh), se število sekund za časovnik pridobi iz odzivnega telesa. V nasprotnem primeru se napaka pošlje na serijski monitor in število sekund se nastavi na 0.
+    Ta koda preveri kodo odgovora. Če je 200 (uspešno), se število sekund za časovnik pridobi iz telesa odgovora. Sicer se na serijski monitor izpiše napaka, število sekund pa se nastavi na 0.
 
-1. Na konec te metode dodajte naslednjo kodo za zaprtje HTTP povezave in vrnitev števila sekund:
+1. Na konec te metode dodajte naslednjo kodo, da zaprete povezavo HTTP in vrnete število sekund:
 
     ```cpp
     httpClient.end();
@@ -126,31 +126,31 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     return seconds;
     ```
 
-1. V datoteki `main.cpp` vključite to novo glavično datoteko:
+1. V datoteko `main.cpp` vključite to novo datoteko glave:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Na koncu funkcije `processAudio` pokličite metodo `GetTimerDuration`, da pridobite trajanje časovnika:
+1. Na konec funkcije `processAudio` pokličite metodo `GetTimerDuration` za pridobitev trajanja časovnika:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    To pretvori besedilo iz klica razreda `SpeechToText` v število sekund za časovnik.
+    Ta koda pretvori besedilo iz klica razreda `SpeechToText` v število sekund za časovnik.
 
-### Naloga - nastavitev časovnika
+### Naloga – nastavite časovnik
 
 Število sekund lahko uporabite za nastavitev časovnika.
 
-1. Dodajte naslednjo odvisnost knjižnice v datoteko `platformio.ini`, da dodate knjižnico za nastavitev časovnika:
+1. V datoteko `platformio.ini` dodajte naslednjo odvisnost knjižnice, da dodate knjižnico za nastavitev časovnika:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Dodajte direktivo za vključitev te knjižnice v datoteko `main.cpp`:
+1. V datoteko `main.cpp` dodajte direktivo include za to knjižnico:
 
     ```cpp
     #include <arduino-timer.h>
@@ -164,7 +164,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
 
     Ta koda deklarira časovnik z imenom `timer`.
 
-1. Pod to dodajte naslednjo kodo:
+1. Pod to kodo dodajte naslednjo kodo:
 
     ```cpp
     void say(String text)
@@ -174,7 +174,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     }
     ```
 
-    Funkcija `say` bo na koncu pretvorila besedilo v govor, trenutno pa bo samo zapisala posredovano besedilo na serijski monitor.
+    Ta funkcija `say` bo sčasoma pretvorila besedilo v govor, za zdaj pa bo posredovano besedilo samo izpisala na serijski monitor.
 
 1. Pod funkcijo `say` dodajte naslednjo kodo:
 
@@ -186,7 +186,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     }
     ```
 
-    To je povratna funkcija, ki bo poklicana, ko časovnik poteče. Posreduje se sporočilo, ki ga je treba izgovoriti, ko časovnik poteče. Časovniki se lahko ponavljajo, kar je nadzorovano z vrnjeno vrednostjo te povratne funkcije - ta vrne `false`, kar pomeni, da se časovnik ne bo ponovno zagnal.
+    To je funkcija povratnega klica, ki se pokliče, ko časovnik poteče. Posreduje se ji sporočilo, ki ga je treba izgovoriti ob poteku časovnika. Časovniki se lahko ponavljajo, kar je mogoče nadzorovati z vrnjeno vrednostjo te funkcije povratnega klica – ta vrne `false`, da časovniku sporoči, naj se ne zažene znova.
 
 1. Na konec funkcije `processAudio` dodajte naslednjo kodo:
 
@@ -200,9 +200,9 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     int seconds = total_seconds % 60;
     ```
 
-    Ta koda preveri skupno število sekund in, če je 0, vrne iz klica funkcije, tako da časovniki niso nastavljeni. Nato pretvori skupno število sekund v minute in sekunde.
+    Ta koda preveri skupno število sekund. Če je enako 0, funkcijo zaključi, tako da se ne nastavi noben časovnik. Nato skupno število sekund pretvori v minute in sekunde.
 
-1. Pod to kodo dodajte naslednje za ustvarjanje sporočila, ki ga je treba izgovoriti, ko se časovnik zažene:
+1. Pod to kodo dodajte naslednjo kodo, da ustvarite sporočilo, ki ga boste izgovorili ob začetku časovnika:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     begin_message += "timer started.";
     ```
 
-1. Pod to dodajte podobno kodo za ustvarjanje sporočila, ki ga je treba izgovoriti, ko časovnik poteče:
+1. Pod to kodo dodajte podobno kodo, da ustvarite sporočilo, ki ga boste izgovorili ob poteku časovnika:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     end_message += "timer.";
     ```
 
-1. Po tem izgovorite sporočilo o začetku časovnika:
+1. Nato izgovorite sporočilo o začetku časovnika:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    To sproži časovnik. Časovnik je nastavljen z uporabo milisekund, zato se skupno število sekund pomnoži z 1.000 za pretvorbo v milisekunde. Funkcija `timerExpired` je posredovana kot povratni klic, argument `end_message` pa je posredovan za prenos povratnemu klicu. Ta povratni klic sprejema samo argumente tipa `void *`, zato je niz ustrezno pretvorjen.
+    S tem se sproži časovnik. Časovnik uporablja milisekunde, zato skupno število sekund pomnožimo s 1.000 in ga tako pretvorimo v milisekunde. Funkcija `timerExpired` se posreduje kot funkcija povratnega klica, `end_message` pa kot argument, ki se posreduje funkciji povratnega klica. Ta funkcija povratnega klica sprejme le `void *` argumenta, zato se niz ustrezno pretvori.
 
-1. Na koncu funkcije `loop` dodajte naslednjo kodo:
+1. Nazadnje mora časovnik *tiktakati*, in to se izvede v funkciji `loop` Na konec funkcije dodajte naslednjo kodo: `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Sestavite to kodo, naložite jo na svoj Wio Terminal in jo preizkusite prek serijskega monitorja. Ko vidite `Ready` na serijskem monitorju, pritisnite gumb C (tisti na levi strani, najbližje stikalu za vklop) in govorite. 4 sekunde zvoka bodo zajete, pretvorjene v besedilo, nato poslane vaši funkcijski aplikaciji, in časovnik bo nastavljen. Prepričajte se, da se vaša funkcijska aplikacija izvaja lokalno.
+1. Prevedite to kodo, jo naložite v napravo Wio Terminal in jo preizkusite prek serijskega monitorja. Ko se na serijskem monitorju prikaže `Ready` , pritisnite gumb C (tisti na levi strani, najbližje stikalu za vklop), in spregovorite. Zajeti bodo 4 sekunde zvoka, ki se bo pretvoril v besedilo in nato poslal vaši aplikaciji funkcij; zatem se bo nastavil časovnik. Prepričajte se, da se vaša aplikacija funkcij izvaja lokalno.
 
-    Videli boste, kdaj se časovnik začne in kdaj se konča.
+    Videli boste, kdaj se časovnik zažene in kdaj poteče.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Mikrokrmilniki v Arduino okolju nimajo naravne podpore za večnitnost, zato ni s
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 To kodo najdete v mapi [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Vaš program za časovnik je bil uspešen!
+😀 Program za časovnik je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

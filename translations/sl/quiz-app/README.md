@@ -1,37 +1,37 @@
 # Kvizi
 
-To so kvizi pred predavanjem in po njem za [IoT za začetnike](https://aka.ms/iot-beginners). Aplikacija uporablja Vue 3, Vue Router 4 in Vue I18n 11, za razvojne in produkcijske gradnje pa Vite.
+To so kvizi pred predavanjem in po njem za [IoT for Beginners](https://aka.ms/iot-beginners). Aplikacija uporablja Vue 3, Vue Router 4 in Vue I18n 11, Vite pa za razvojne in produkcijske gradnje.
 
-Vprašanja za kviz so vključena iz `src/assets/translations`. Pri urejanju vprašanj ohranite njihovo obstoječo obliko JSON; besedilo vprašanj je prikazano kot navadno besedilo, ne kot HTML ali izrazi za prevajanje.
+Vprašanja kviza so vključena iz `src/assets/translations`. Pri urejanju vprašanj ohranite njihovo obstoječo obliko JSON; besedilo vprašanj je prikazano kot navadno besedilo, ne kot HTML ali izrazi za prevajalska sporočila.
 
 ## Nastavitev projekta
 
-Namestite Node.js 22.12 ali novejšo različico iz veje Node 22 oziroma Node 24 ali novejšo. V mapi `quiz-app` namestite točno tiste različice, ki so zapisane v datoteki zaklepa:
+Namestite Node.js 22.12 ali novejšo različico v veji Node 22 ali Node 24 ali novejšo različico. V mapi `quiz-app` namestite natančne različice, navedene v datoteki lockfile:
 
 ```sh
 npm ci
 ```
 
-Zaženite razvojni strežnik in nato odprite URL localhost, izpisan v terminalu:
+Zaženite razvojni strežnik, nato odprite URL localhost, izpisan v terminalu:
 
 ```sh
 npm run serve
 ```
 
-Razvojni strežnik se veže na `127.0.0.1`. Strežnik naj bo dostopen samo lokalno: ni namenjen produkciji in ne sme biti izpostavljen internetu.
+Razvojni strežnik se veže na `127.0.0.1`. Ohranite ga lokalnega: ni produkcijski strežnik in ne sme biti izpostavljen internetu.
 
 ## Gradnja in preverjanje
 
-Zgradite statične produkcijske datoteke v `dist`, nato pa z ESLintom preverite izvorno kodo:
+Zgradite statične produkcijske datoteke v `dist`, nato z ESLint preverite izvorno kodo:
 
 ```sh
 npm run build
 npm run lint
 ```
 
-Če želite lokalno preizkusiti produkcijsko gradnjo, zaženite `npm run preview`. Tako razvojni kot predogledni ukazi so namenjeni samo lokalni uporabi.
+Če želite lokalno preizkusiti produkcijsko gradnjo, zaženite `npm run preview`. Tako razvojni strežnik kot ukazi za predogled so namenjeni samo lokalni uporabi.
 
-Regresijski testi v brskalniku pokrivajo vse štiri podprte jezike, odgovore na kviz in dokončanje kviza, navigacijo ter nepodprte vnose za jezik. Ko zgoraj zgradite aplikacijo za kviz, iz korenske mape repozitorija zaženite te ukaze, da namestite odvisnosti za teste in brskalnik, nato pa zaženite teste:
+Regresijski testi v brskalniku pokrivajo vse štiri podprte jezike, odgovore in dokončanje kviza, navigacijo ter nepodprte vnose za jezikovno oznako. Ko zgoraj zgradite aplikacijo za kvize, zaženite te ukaze iz korena repozitorija, da namestite odvisnosti za teste in brskalnik, nato pa zaženite teste:
 
 ```sh
 npm ci
@@ -41,20 +41,20 @@ npm run test:quiz
 
 ## Objava v Azure
 
-Objavite vsebino mape `quiz-app/dist`, ne izvornega drevesa ali razvojnega strežnika. V [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), povežite svojo razvejitev in uporabite te nastavitve gradnje:
+Objavite vsebino mape `quiz-app/dist`, ne izvornega drevesa ali razvojnega strežnika. V [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), povežite svoj fork in uporabite te nastavitve gradnje:
 
 | Nastavitev | Vrednost |
 | --- | --- |
-| Lokacija aplikacije | `quiz-app` |
-| Lokacija API-ja | Pustite prazno |
-| Lokacija izhodnih datotek | `dist` |
+| Mesto aplikacije | `quiz-app` |
+| Mesto API-ja | Pustite prazno |
+| Mesto izhodnih datotek | `dist` |
 | Node.js | Različica, ki jo podpira `package.json` |
 
-Dovolite, da Azure ustvari potek dela za objavo, in shranite žeton za objavo kot skrivnost GitHub Actions. Žetona nikoli ne vključite v izvorno kodo.
+Naj Azure ustvari potek dela za objavo in shrani žeton za objavo kot skrivnost GitHub Actions. Žetona nikoli ne vključite v izvorno kodo.
 
-Priložena datoteka `public/staticwebapp.config.json` preusmerja odjemalske poti, kot je `/quiz/1` v `index.html`, tako da osveževanje URL-ja kviza deluje. Druge storitve za gostovanje statičnih vsebin potrebujejo enako nadomestno pot za zgodovino. Za objavo v podmapi nastavite možnost Vite `base` v `vite.config.mjs`; usmerjevalnik to osnovno pot uporabi samodejno.
+Vključena datoteka `public/staticwebapp.config.json` preusmerja odjemalske poti, kot je `/quiz/1` na `index.html`, tako da osvežitev URL-ja kviza deluje. Drugi statični gostitelji potrebujejo enako nadomestno pot za zgodovino. Za objavo v podmapi nastavite Viteovo `base` možnost v `vite.config.mjs`; usmerjevalnik to osnovo uporabi samodejno.
 
-Zasluge: temelji na [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+Zasnovano na [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 

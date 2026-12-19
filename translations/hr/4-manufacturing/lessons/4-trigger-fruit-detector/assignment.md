@@ -1,23 +1,25 @@
-# Izgradite detektor kvalitete voća
+# Izradite detektor kvalitete voća
 
 ## Upute
 
 Izradite detektor kvalitete voća!
 
-Iskoristite sve što ste dosad naučili i izradite prototip detektora kvalitete voća. Aktivirajte klasifikaciju slika na temelju blizine koristeći AI model koji radi na rubu, pohranite rezultate klasifikacije u spremište i kontrolirajte LED svjetlo ovisno o zrelosti voća.
+Iskoristite sve što ste dosad naučili i izradite prototip detektora kvalitete voća. Pokrenite klasifikaciju slika na temelju blizine pomoću AI modela koji se izvodi na rubnom uređaju, pohranite rezultate klasifikacije i upravljajte LED-icom ovisno o zrelosti voća.
 
-Trebali biste moći sastaviti ovo koristeći kod koji ste prethodno napisali u svim dosadašnjim lekcijama.
+Sve biste to trebali moći sastaviti pomoću koda koji ste dosad napisali u svim lekcijama.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | --------- | --------------- | -------------------- |
-| Konfiguracija svih usluga | Uspješno postavljen IoT Hub, aplikacija za Azure funkcije i Azure spremište | Uspješno postavljen IoT Hub, ali ne i aplikacija za Azure funkcije ili Azure spremište | Nije uspio postaviti nijednu IoT internetsku uslugu |
-| Praćenje blizine i slanje podataka u IoT Hub ako je objekt bliže od unaprijed definirane udaljenosti te aktiviranje kamere putem naredbe | Uspješno izmjerena udaljenost i poslana poruka u IoT Hub kada je objekt dovoljno blizu, te poslana naredba za aktiviranje kamere | Uspješno izmjerena blizina i poslano u IoT Hub, ali nije poslana naredba kameri | Nije uspio izmjeriti udaljenost i poslati poruku u IoT Hub ili aktivirati naredbu |
-| Snimanje slike, klasifikacija i slanje rezultata u IoT Hub | Uspješno snimljena slika, klasificirana pomoću uređaja na rubu i poslani rezultati u IoT Hub | Uspješno klasificirana slika, ali ne pomoću uređaja na rubu, ili rezultati nisu poslani u IoT Hub | Nije uspio klasificirati sliku |
-| Uključivanje ili isključivanje LED svjetla ovisno o rezultatima klasifikacije putem naredbe poslanoj uređaju | Uspješno uključeno LED svjetlo putem naredbe ako je voće nezrelo | Uspješno poslana naredba uređaju, ali nije kontrolirano LED svjetlo | Nije uspio poslati naredbu za kontrolu LED svjetla |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšati |
+| -------- | --------- | -------- | ----------------- |
+| Konfigurirati sve usluge | Uspješno postavljanje IoT Huba, aplikacije Azure Functions i servisa Azure Storage | Uspješno postavljanje IoT Huba, ali ne i aplikacije Azure Functions ili servisa Azure Storage | Nije uspjelo postavljanje nijedne internetske IoT usluge |
+| Nadzirati blizinu i slati podatke u IoT Hub ako je objekt bliže od unaprijed određene udaljenosti te naredbom pokrenuti kameru | Uspješno mjerenje udaljenosti i slanje poruke u IoT Hub kad je objekt dovoljno blizu te slanje naredbe za pokretanje kamere | Uspješno mjerenje blizine i slanje podataka u IoT Hub, ali ne i slanje naredbe kameri | Nije uspjelo mjerenje udaljenosti i slanje poruke u IoT Hub ni pokretanje naredbe  |
+| Snimiti sliku, klasificirati je i poslati rezultate u IoT Hub | Uspješno snimanje slike, njezina klasifikacija pomoću rubnog uređaja i slanje rezultata u IoT Hub | Uspješna klasifikacija slike, ali ne pomoću rubnog uređaja, ili neuspješno slanje rezultata u IoT Hub | Nije uspjelo klasificiranje slike |
+| Uključiti ili isključiti LED-icu ovisno o rezultatima klasifikacije, pomoću naredbe poslane uređaju | Uspješno uključivanje LED-ice naredbom ako voće nije bilo zrelo | Uspješno slanje naredbe uređaju, ali ne i upravljanje LED-icom | Nije uspjelo slanje naredbe za upravljanje LED-icom |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

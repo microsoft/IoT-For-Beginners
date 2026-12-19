@@ -1,16 +1,16 @@
-# Pretvorba govora v besedilo - Wio Terminal
+# Pretvorba govora v besedilo – Wio Terminal
 
-V tem delu lekcije boste napisali kodo za pretvorbo govora v zajetem zvoku v besedilo z uporabo storitve za govor.
+V tem delu lekcije boste napisali kodo za pretvorbo govora v posnetem zvoku v besedilo s storitvijo za govor.
 
-## Pošlji zvok storitvi za govor
+## Pošiljanje zvoka storitvi za govor
 
-Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za govor morate najprej pridobiti dostopni žeton, nato pa uporabiti ta žeton za dostop do REST API-ja. Ti dostopni žetoni potečejo po 10 minutah, zato mora vaša koda redno pridobivati nove žetone, da zagotovi, da so vedno posodobljeni.
+Zvok lahko pošljete storitvi za govor z uporabo REST API-ja. Za uporabo storitve za govor morate najprej zahtevati dostopni žeton, nato pa ga uporabiti za dostop do REST API-ja. Ti dostopni žetoni potečejo po 10 minutah, zato jih mora koda redno zahtevati, da so vedno posodobljeni.
 
-### Naloga - pridobite dostopni žeton
+### Naloga – pridobite dostopni žeton
 
-1. Odprite projekt `smart-timer`, če še ni odprt.
+1. Odprite `smart-timer` projekt, če še ni odprt.
 
-1. Dodajte naslednje knjižnične odvisnosti v datoteko `platformio.ini`, da omogočite dostop do WiFi-ja in obdelavo JSON-a:
+1. V datoteko `platformio.ini` dodajte naslednje odvisnosti knjižnic za dostop do WiFi in obravnavo JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Dodajte naslednjo kodo v glavno datoteko `config.h`:
+1. V datoteko `config.h` glave dodajte naslednjo kodo:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Zamenjajte `<SSID>` in `<PASSWORD>` z ustreznimi vrednostmi za vaš WiFi.
+    Zamenjajte `<SSID>` in `<PASSWORD>` z ustreznimi vrednostmi za svoje omrežje WiFi.
 
-    Zamenjajte `<API_KEY>` z API ključem za vašo storitev za govor. Zamenjajte `<LOCATION>` z lokacijo, ki ste jo uporabili pri ustvarjanju vira storitve za govor.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Zamenjajte `<LANGUAGE>` z imenom lokalizacije jezika, v katerem boste govorili, na primer `en-GB` za angleščino ali `zn-HK` za kantonščino. Seznam podprtih jezikov in njihovih lokalizacijskih imen najdete v [dokumentaciji o podpori jezika in glasov na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Konstanta `TOKEN_URL` je URL izdajatelja žetonov brez lokacije. Ta bo kasneje združen z lokacijo, da dobite celoten URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Tako kot pri povezovanju s Custom Vision, boste morali uporabiti HTTPS povezavo za povezavo s storitvijo za izdajo žetonov. Na konec datoteke `config.h` dodajte naslednjo kodo:
+1. Tako kot pri povezovanju s storitvijo Custom Vision morate tudi za povezavo s storitvijo za izdajanje žetonov uporabiti povezavo HTTPS. Na konec `config.h`dodajte naslednjo kodo:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    To je isti certifikat, ki ste ga uporabili pri povezovanju s Custom Vision.
+    To je isto potrdilo, ki ste ga uporabili pri povezovanju s storitvijo Custom Vision.
 
-1. Na vrh datoteke `main.cpp` dodajte vključitev za WiFi glavno datoteko in datoteko `config.h`:
+1. Na vrh datoteke `main.cpp` dodajte vključitev datoteke glave WiFi in konfiguracijske datoteke glave:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     #include "config.h"
     ```
 
-1. Dodajte kodo za povezavo z WiFi v datoteko `main.cpp` nad funkcijo `setup`:
+1. V datoteko `main.cpp` nad funkcijo `setup` dodajte kodo za povezavo z WiFi:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-1. Pokličite to funkcijo iz funkcije `setup` po vzpostavitvi serijske povezave:
+1. To funkcijo pokličite iz funkcije `setup` ko je vzpostavljena serijska povezava:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Ustvarite novo glavno datoteko v mapi `src`, imenovano `speech_to_text.h`. V to glavno datoteko dodajte naslednjo kodo:
+1. V mapi `src` ustvarite novo datoteko glave z imenom `speech_to_text.h`. V to datoteko glave dodajte naslednjo kodo:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     SpeechToText speechToText;
     ```
 
-    To vključuje nekaj potrebnih glavnih datotek za HTTP povezavo, konfiguracijo in glavno datoteko `mic.h`, ter definira razred `SpeechToText`, preden deklarira instanco tega razreda, ki jo lahko kasneje uporabite.
+    To vključi nekaj potrebnih datotek glave za povezavo HTTP, konfiguracijo in datoteko glave `mic.h` ter definira razred z imenom `SpeechToText`, nato pa ustvari primerek tega razreda, ki ga lahko uporabite pozneje.
 
-1. Dodajte naslednja dva polja v razdelek `private` tega razreda:
+1. V razdelek `private` tega razreda dodajte naslednji 2 polji:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` je WiFi odjemalec, ki uporablja HTTPS in bo uporabljen za pridobitev dostopnega žetona. Ta žeton bo nato shranjen v `_access_token`.
+    Polje `_token_client` je odjemalec WiFi, ki uporablja HTTPS in bo uporabljen za pridobitev dostopnega žetona. Ta žeton bo nato shranjen v `_access_token`.
 
-1. Dodajte naslednjo metodo v razdelek `private`:
+1. V razdelek `private` dodajte naslednjo metodo:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-    Ta koda sestavi URL za API izdajatelja žetonov z uporabo lokacije vira za govor. Nato ustvari `HTTPClient` za izvedbo spletne zahteve, ki jo nastavi za uporabo WiFi odjemalca, konfiguriranega s certifikatom za končne točke žetonov. API ključ nastavi kot glavo za klic. Nato izvede POST zahtevo za pridobitev certifikata, pri čemer ponovi zahtevo, če pride do napak. Na koncu se vrne dostopni žeton.
+    Ta koda sestavi URL API-ja za izdajanje žetonov z uporabo lokacije vira za govor. Nato ustvari `HTTPClient` za izvedbo spletne zahteve in ga nastavi tako, da uporablja odjemalca WiFi, konfiguriranega s potrdilom za končne točke žetonov. Ključ API nastavi kot glavo zahteve. Nato izvede zahtevo POST za pridobitev potrdila in jo ponovi, če pride do napake. Na koncu vrne dostopni žeton.
 
-1. V razdelek `public` dodajte metodo za pridobitev dostopnega žetona. Ta bo potrebna v kasnejših lekcijah za pretvorbo besedila v govor.
+1. V razdelek `public` dodajte metodo za pridobitev dostopnega žetona. To boste potrebovali v poznejših lekcijah za pretvorbo besedila v govor.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-1. V razdelek `public` dodajte metodo `init`, ki nastavi odjemalca za žetone:
+1. V razdelek `public` dodajte metodo `init` za nastavitev odjemalca za žetone:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-    Ta nastavi certifikat na WiFi odjemalcu, nato pridobi dostopni žeton.
+    Ta nastavi potrdilo za odjemalca WiFi in nato pridobi dostopni žeton.
 
-1. V datoteki `main.cpp` dodajte to novo glavno datoteko v direktive za vključitev:
+1. V datoteki `main.cpp`dodajte to novo datoteko glave med direktive za vključitev:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Inicializirajte razred `SpeechToText` na koncu funkcije `setup`, po klicu `mic.init`, vendar pred zapisom `Ready` v serijski monitor:
+1. Inicializirajte razred `SpeechToText` na koncu funkcije `setup` za klicem `mic.init` in pred zapisom `Ready` na serijski monitor:
 
     ```cpp
     speechToText.init();
     ```
 
-### Naloga - preberite zvok iz flash pomnilnika
+### Naloga – branje zvoka iz bliskovnega pomnilnika
 
-1. V prejšnjem delu te lekcije je bil zvok posnet v flash pomnilnik. Ta zvok bo treba poslati REST API-ju storitve za govor, zato ga je treba prebrati iz flash pomnilnika. Ne more biti naložen v pomnilniški medpomnilnik, saj bi bil prevelik. Razred `HTTPClient`, ki izvaja REST klice, lahko pretaka podatke z uporabo Arduino Stream - razreda, ki lahko nalaga podatke v majhnih kosih in jih pošilja enega za drugim kot del zahteve. Vsakič, ko pokličete `read` na streamu, vrne naslednji blok podatkov. Arduino stream je mogoče ustvariti, da bere iz flash pomnilnika. Ustvarite novo datoteko, imenovano `flash_stream.h`, v mapi `src` in vanjo dodajte naslednjo kodo:
+1. V prejšnjem delu te lekcije je bil zvok posnet v bliskovni pomnilnik. Ta zvok bo treba poslati REST API-ju Speech Services, zato ga je treba prebrati iz bliskovnega pomnilnika. Ni ga mogoče naložiti v medpomnilnik v pomnilniku, saj bi bil prevelik. Razred `HTTPClient` za izvajanje klicev REST lahko pretaka podatke z uporabo Arduino Stream – razreda, ki lahko nalaga podatke v majhnih kosih in jih pošilja po enega kot del zahteve. Vsakič, ko pokličete metodo `read` na toku, vrne naslednji blok podatkov. Ustvarite lahko tok Arduino, ki bere iz bliskovnega pomnilnika. Ustvarite novo datoteko z imenom `flash_stream.h` v mapi `src` in vanjo dodajte naslednjo kodo:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     };
     ```
 
-    To deklarira razred `FlashStream`, ki izhaja iz Arduino razreda `Stream`. To je abstraktni razred - izpeljani razredi morajo implementirati nekaj metod, preden je mogoče razred instancirati, te metode pa so definirane v tem razredu.
+    To deklarira razred `FlashStream` , ki izhaja iz razreda Arduino `Stream` . To je abstraktni razred – izpeljani razredi morajo pred ustvarjanjem primerka implementirati nekaj metod, ki so definirane v tem razredu.
 
-    ✅ Več o Arduino Streams si preberite v [Arduino Stream dokumentaciji](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Dodajte naslednja polja v razdelek `private`:
+1. V razdelek `private` dodajte naslednja polja:
 
     ```cpp
     size_t _pos;
@@ -263,7 +263,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    To definira začasni medpomnilnik za shranjevanje podatkov, prebranih iz flash pomnilnika, skupaj s polji za shranjevanje trenutnega položaja pri branju iz medpomnilnika, trenutnega naslova za branje iz flash pomnilnika in naprave flash pomnilnika.
+    To definira začasni medpomnilnik za shranjevanje podatkov, prebranih iz bliskovnega pomnilnika, ter polja za shranjevanje trenutnega položaja pri branju iz medpomnilnika, trenutnega naslova za branje iz bliskovnega pomnilnika in naprave z bliskovnim pomnilnikom.
 
 1. V razdelek `private` dodajte naslednjo metodo:
 
@@ -276,9 +276,9 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-    Ta koda bere iz flash pomnilnika na trenutnem naslovu in shranjuje podatke v medpomnilnik. Nato poveča naslov, tako da naslednji klic prebere naslednji blok pomnilnika. Medpomnilnik je velik glede na največji kos, ki ga bo `HTTPClient` poslal REST API-ju naenkrat.
+    Ta koda prebere podatke iz bliskovnega pomnilnika na trenutnem naslovu in jih shrani v medpomnilnik. Nato poveča naslov, da naslednji klic prebere naslednji blok pomnilnika. Velikost medpomnilnika je določena glede na največji kos, ki ga bo `HTTPClient` naenkrat poslal REST API-ju.
 
-    > 💁 Brisanje flash pomnilnika je treba opraviti z velikostjo zrna, branje pa ne.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
 1. V razdelek `public` tega razreda dodajte konstruktor:
 
@@ -293,9 +293,9 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-    Ta konstruktor nastavi vsa polja za začetek branja od začetka bloka flash pomnilnika in naloži prvi kos podatkov v medpomnilnik.
+    Ta konstruktor nastavi vsa polja tako, da se branje začne na začetku bloka bliskovnega pomnilnika, in naloži prvi kos podatkov v medpomnilnik.
 
-1. Implementirajte metodo `write`. Ta stream bo samo bral podatke, zato lahko ta metoda ne naredi ničesar in vrne 0:
+1. Implementirajte metodo `write` . Ta tok bo samo bral podatke, zato metoda ne naredi ničesar in vrne 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-1. Implementirajte metodo `peek`. Ta vrne podatke na trenutnem položaju, ne da bi premaknila stream naprej. Večkratni klici metode `peek` bodo vedno vrnili iste podatke, dokler se iz streama ne preberejo podatki.
+1. Implementirajte metodo `peek` . Ta vrne podatke na trenutnem položaju, ne da bi premaknila tok naprej. Večkratni klic metode `peek` bo vedno vrnil iste podatke, dokler iz toka ne preberemo nobenih podatkov.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-1. Implementirajte funkcijo `available`. Ta vrne, koliko bajtov je mogoče prebrati iz streama, ali -1, če je stream končan. Za ta razred bo največje število razpoložljivih bajtov največ velikost kosa HTTP odjemalca. Ko ta stream uporablja HTTP odjemalec, pokliče to funkcijo, da vidi, koliko podatkov je na voljo, nato zahteva toliko podatkov za pošiljanje REST API-ju. Ne želimo, da je vsak kos večji od velikosti kosa HTTP odjemalca, zato če je na voljo več, se vrne velikost kosa. Če je na voljo manj, se vrne, kar je na voljo. Ko so vsi podatki pretakani, se vrne -1.
+1. Implementirajte funkcijo `available` . Ta vrne število bajtov, ki jih je mogoče prebrati iz toka, ali -1, če je tok končan. Za ta razred največja količina razpoložljivih podatkov ne bo presegla velikosti kosa razreda HTTPClient. Ko se ta tok uporabi v odjemalcu HTTP, ta pokliče funkcijo, da preveri, koliko podatkov je na voljo, nato pa zahteva toliko podatkov za pošiljanje REST API-ju. Ne želimo, da je posamezen kos večji od velikosti kosa odjemalca HTTP, zato se, če je na voljo več podatkov, vrne velikost kosa. Če jih je na voljo manj, se vrne razpoložljiva količina. Ko so pretočeni vsi podatki, se vrne -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-1. Implementirajte metodo `read`, da vrne naslednji bajt iz medpomnilnika, pri čemer poveča položaj. Če položaj preseže velikost medpomnilnika, napolni medpomnilnik z naslednjim blokom iz flash pomnilnika in ponastavi položaj.
+1. Implementirajte metodo `read` , da vrne naslednji bajt iz medpomnilnika in poveča položaj. Če položaj preseže velikost medpomnilnika, se vanj naloži naslednji blok iz bliskovnega pomnilnika, položaj pa se ponastavi.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-1. V glavni datoteki `speech_to_text.h` dodajte direktivo za vključitev te nove glavne datoteke:
+1. V datoteko glave `speech_to_text.h` dodajte direktivo za vključitev te nove datoteke glave:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Naloga - pretvorite govor v besedilo
+### Naloga – pretvorite govor v besedilo
 
-1. Govor je mogoče pretvoriti v besedilo s pošiljanjem zvoka storitvi za govor prek REST API-ja. Ta REST API ima drugačen certifikat kot izdajatelj žetonov, zato dodajte naslednjo kodo v glavno datoteko `config.h`, da definirate ta certifikat:
+1. Govor je mogoče pretvoriti v besedilo tako, da zvok pošljete storitvi Speech Service prek REST API-ja. Ta REST API uporablja drugačno potrdilo kot izdajatelj žetonov, zato v datoteko `config.h` glave dodajte naslednjo kodo za definiranje tega potrdila:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Dodajte konstanto v to datoteko za URL govora brez lokacije. Ta bo kasneje združen z lokacijo in jezikom, da dobite celoten URL.
+1. V to datoteko dodajte konstanto za URL storitve za govor brez lokacije. Pozneje bo združena z lokacijo in jezikom, da dobite celoten URL.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. V glavni datoteki `speech_to_text.h`, v razdelku `private` razreda `SpeechToText`, definirajte polje za WiFi odjemalca, ki uporablja certifikat za govor:
+1. V datoteki glave `speech_to_text.h` v razdelku `private` razreda `SpeechToText` definirajte polje za odjemalca WiFi, ki uporablja potrdilo storitve za govor:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. V metodi `init` nastavite certifikat na tem WiFi odjemalcu:
+1. V metodi `init` nastavite potrdilo za tega odjemalca WiFi:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Dodajte naslednjo kodo v razdelek `public` razreda `SpeechToText`, da definirate metodo za pretvorbo govora v besedilo:
+1. V razdelek `public` razreda `SpeechToText` dodajte naslednjo kodo za definicijo metode za pretvorbo govora v besedilo:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     }
     ```
 
-1. Dodajte naslednjo kodo v to metodo, da ustvarite HTTP odjemalca z uporabo WiFi odjemalca, konfiguriranega s certifikatom za govor, in z uporabo URL-ja govora, nastavljenega z lokacijo in jezikom:
+1. V to metodo dodajte naslednjo kodo za ustvarjanje odjemalca HTTP z odjemalcem WiFi, konfiguriranim s potrdilom storitve za govor, in z URL-jem storitve za govor, nastavljenim z lokacijo in jezikom:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     httpClient.begin(_speech_client, url);
     ```
 
-1. Nekatere glave je treba nastaviti na povezavi:
+1. Za povezavo je treba nastaviti nekaj glav:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    To nastavi glave za avtorizacijo z uporabo dostopnega žetona, format zvoka z uporabo vzorčne frekvence in nastavi, da odjemalec pričakuje rezultat kot JSON.
+    To nastavi glave za preverjanje pristnosti z uporabo dostopnega žetona in za zvočni format z uporabo frekvence vzorčenja, določi pa tudi, da odjemalec pričakuje rezultat v obliki JSON.
 
-1. Po tem dodajte naslednjo kodo za izvedbo REST API klica:
+1. Nato dodajte naslednjo kodo za izvedbo klica REST API-ja:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,7 +452,7 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     Serial.println("Speech sent!");
     ```
 
-    To ustvari `FlashStream` in ga uporabi za pretakanje podatkov v REST API.
+    To ustvari objekt `FlashStream` in ga uporabi za pretakanje podatkov v REST API.
 
 1. Pod to kodo dodajte naslednjo kodo:
 
@@ -485,13 +485,13 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
 
     Ta koda preveri odzivno kodo.
 
-    Če je 200, koda za uspeh, se rezultat pridobi, dekodira iz JSON-a, in lastnost `DisplayText` se nastavi v spremenljivko `text`. To je lastnost, v kateri je vrnjena besedilna različica govora.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Če je odzivna koda 401, je dostopni žeton potekel (ti žetoni trajajo le 10 minut). Pridobi se nov dostopni žeton, nato se klic ponovi.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    V nasprotnem primeru se napaka pošlje v serijski monitor, spremenljivka `text` pa ostane prazna.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Dodajte naslednjo kodo na konec te metode, da zaprete HTTP odjemalca in vrnete besedilo:
+1. Na konec te metode dodajte naslednjo kodo za zaprtje odjemalca HTTP in vrnitev besedila:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     return text;
     ```
 
-1. V datoteki `main.cpp` pokličite to novo metodo `convertSpeechToText` v funkciji `processAudio`, nato pa zapišite govor v serijski monitor:
+1. V funkciji `main.cpp` pokličite to novo metodo `convertSpeechToText` v funkciji `processAudio` in nato izpišite prepoznani govor na serijski monitor:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Sestavite to kodo, naložite jo na vaš Wio Terminal in jo preizkusite prek serijskega monitorja. Ko vidite `Ready` v serijskem monitorju, pritisnite gumb C (tisti na levi strani, najbližje stikalu za vklop), in govorite. 4 sekunde zvoka bodo zajete, nato pa pretvorjene v besedilo.
+1. Zgradite to kodo, jo naložite v Wio Terminal in jo preizkusite prek serijskega monitorja. Ko v serijskem monitorju zagledate `Ready` pritisnite gumb C (to je gumb na levi strani, najbližje stikalu za vklop), in govorite. Zajeti bodo 4 sekunde zvoka, nato pa bo zvok pretvorjen v besedilo.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Zvok lahko pošljete storitvi za govor prek REST API-ja. Za uporabo storitve za 
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 To kodo najdete v mapi [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 To kodo najdete v mapi [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Vaš program za pretvorbo govora v besedilo je bil uspešen!
+😀 Vaš program za pretvorbo govora v besedilo deluje!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

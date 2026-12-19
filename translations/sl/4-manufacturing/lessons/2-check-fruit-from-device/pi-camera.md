@@ -1,83 +1,83 @@
-# Zajem slike - Raspberry Pi
+# Zajem slike – Raspberry Pi
 
-V tem delu lekcije boste svojemu Raspberry Pi-ju dodali senzor kamere in iz njega prebrali slike.
+V tem delu lekcije boste Raspberry Pi dodali tipalo kamere in z njega brali slike.
 
 ## Strojna oprema
 
 Raspberry Pi potrebuje kamero.
 
-Kamera, ki jo boste uporabili, je [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). Ta kamera je zasnovana za delo z Raspberry Pi-jem in se poveže prek namenskega priključka na Pi-ju.
+Kamera, ki jo boste uporabljali, je [modul kamere Raspberry Pi](https://www.raspberrypi.org/products/camera-module-v2/). Ta kamera je zasnovana za uporabo z Raspberry Pi in se poveže prek namenskega priključka na plošči Pi.
 
-> 💁 Ta kamera uporablja [Camera Serial Interface, protokol združenja Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), znan kot MIPI-CSI. To je namenski protokol za pošiljanje slik.
+> 💁 Ta kamera uporablja [Camera Serial Interface, protokol združenja Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), znan kot MIPI-CSI. To je namenski protokol za pošiljanje slik
 
-## Povežite kamero
+## Priključite kamero
 
-Kamera se lahko poveže z Raspberry Pi-jem z uporabo traku kabla.
+Kamera se lahko z Raspberry Pi poveže s trakastim kablom.
 
-### Naloga - povežite kamero
+### Naloga – priključite kamero
 
-![Raspberry Pi kamera](../../../../../translated_images/sl/pi-camera-module.4278753c31bd6e75.webp)
+![Kamera Raspberry Pi](../../../../../translated_images/sl/pi-camera-module.4278753c31bd6e75.webp)
 
 1. Izklopite Pi.
 
-1. Povežite trak kabla, ki je priložen kameri, s kamero. Da to storite, nežno povlecite črno plastično sponko v držalu, da se nekoliko odmakne, nato pa vstavite kabel v vtičnico, pri čemer naj bo modra stran obrnjena stran od leče, kovinski kontakti pa proti leči. Ko je kabel popolnoma vstavljen, potisnite črno plastično sponko nazaj na svoje mesto.
+1. Trakasti kabel, priložen kameri, priključite na kamero. To storite tako, da nežno povlečete črno plastično sponko na držalu, da nekoliko izskoči, nato kabel potisnete v vtičnico tako, da je modra stran obrnjena stran od objektiva, kovinski kontakti pa proti objektivu. Ko je kabel povsem vstavljen, potisnite črno plastično sponko nazaj na svoje mesto.
 
-    Animacijo, ki prikazuje, kako odpreti sponko in vstaviti kabel, najdete v [dokumentaciji Raspberry Pi za začetek uporabe kamere](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
+    Animacijo, ki prikazuje odpiranje sponke in vstavljanje kabla, najdete v dokumentaciji [začetnega uvoda v modul kamere Raspberry Pi](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![Trak kabla vstavljen v modul kamere](../../../../../translated_images/sl/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![Trakasti kabel, vstavljen v modul kamere](../../../../../translated_images/sl/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Odstranite Grove Base Hat iz Pi-ja.
+1. Odstranite Grove Base Hat s plošče Pi.
 
-1. Potegnite trak kabla skozi režo za kamero v Grove Base Hat. Prepričajte se, da je modra stran kabla obrnjena proti analognim priključkom, označenim z **A0**, **A1** itd.
+1. Napeljite trakasti kabel skozi režo za kamero v napravi Grove Base Hat. Prepričajte se, da je modra stran kabla obrnjena proti analognim priključkom z oznakami **A0**, **A1** itd.
 
-    ![Trak kabla, ki poteka skozi Grove Base Hat](../../../../../translated_images/sl/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Trakasti kabel, napeljan skozi napravo Grove Base Hat](../../../../../translated_images/sl/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. Vstavite trak kabla v priključek za kamero na Pi-ju. Spet povlecite črno plastično sponko navzgor, vstavite kabel in nato potisnite sponko nazaj. Modra stran kabla naj bo obrnjena proti USB in ethernet priključkom.
+1. Trakasti kabel vstavite v priključek kamere na plošči Pi. Znova povlecite črno plastično sponko navzgor, vstavite kabel in nato sponko potisnite nazaj. Modra stran kabla mora biti obrnjena proti priključkoma USB in Ethernet.
 
-    ![Trak kabla povezan s priključkom za kamero na Pi-ju](../../../../../translated_images/sl/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![Trakasti kabel, priključen v vtičnico kamere na plošči Pi](../../../../../translated_images/sl/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Ponovno namestite Grove Base Hat.
+1. Znova namestite Grove Base Hat
 
 ## Programiranje kamere
 
-Raspberry Pi lahko zdaj programirate za uporabo kamere z uporabo Python knjižnice [PiCamera](https://pypi.org/project/picamera/).
+Raspberry Pi je zdaj mogoče programirati za uporabo kamere z uporabo knjižnice [PiCamera](https://pypi.org/project/picamera/) za Python.
 
-### Naloga - omogočite način za starejše kamere
+### Naloga – omogočite način združljivosti s starejšo kamero
 
-Na žalost se je z izdajo Raspberry Pi OS Bullseye spremenila programska oprema za kamere, ki je bila privzeto vključena v OS, kar pomeni, da PiCamera privzeto ne deluje več. Razvija se zamenjava, imenovana PiCamera2, vendar še ni pripravljena za uporabo.
+Na žalost se je z izdajo Raspberry Pi OS Bullseye programska oprema za kamero, ki je bila priložena operacijskemu sistemu, spremenila, zato PiCamera privzeto ne deluje več. V pripravi je nadomestna knjižnica PiCamera2, vendar je še ni mogoče uporabljati.
 
-Za zdaj lahko nastavite svoj Pi v način za starejše kamere, da omogočite delovanje PiCamera. Priključek za kamero je privzeto onemogočen, vendar omogočanje programske opreme za starejše kamere samodejno omogoči priključek.
+Za zdaj lahko Pi nastavite v način združljivosti s starejšo kamero, da bo PiCamera delovala. Tudi vtičnica kamere je privzeto onemogočena, vendar se ob vklopu programske opreme za starejšo kamero samodejno omogoči.
 
-1. Vklopite Pi in počakajte, da se zažene.
+1. Vklopite Pi in počakajte, da se zažene
 
-1. Zaženite VS Code, bodisi neposredno na Pi-ju bodisi prek razširitve Remote SSH.
+1. Zaženite VS Code neposredno na napravi Pi ali se povežite z razširitvijo Remote SSH.
 
-1. Zaženite naslednje ukaze iz terminala:
+1. V terminalu zaženite naslednje ukaze:
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    To bo omogočilo nastavitev za uporabo programske opreme za starejše kamere, nato pa bo Pi znova zagnan, da bo nastavitev začela veljati.
+    S tem preklopite nastavitev, ki omogoča programsko opremo za starejšo kamero, nato pa znova zaženete Pi, da nastavitev začne veljati.
 
-1. Počakajte, da se Pi znova zažene, nato ponovno zaženite VS Code.
+1. Počakajte, da se Pi znova zažene, nato znova zaženite VS Code.
 
-### Naloga - programirajte kamero
+### Naloga – programirajte kamero
 
 Programirajte napravo.
 
-1. V terminalu ustvarite novo mapo v domačem imeniku uporabnika `pi`, imenovano `fruit-quality-detector`. V tej mapi ustvarite datoteko z imenom `app.py`.
+1. V terminalu ustvarite novo mapo v `pi` domačem imeniku uporabnika z imenom `fruit-quality-detector`. V tej mapi ustvarite datoteko z imenom `app.py`.
 
-1. Odprite to mapo v VS Code.
+1. To mapo odprite v VS Code
 
-1. Za interakcijo s kamero lahko uporabite Python knjižnico PiCamera. Namestite Pip paket za to z naslednjim ukazom:
+1. Za interakcijo s kamero lahko uporabite knjižnico PiCamera za Python. Namestite paket Pip z naslednjim ukazom:
 
     ```sh
     pip3 install picamera
     ```
 
-1. Dodajte naslednjo kodo v svojo datoteko `app.py`:
+1. V svojo `app.py` datoteko dodajte naslednjo kodo:
 
     ```python
     import io
@@ -85,9 +85,9 @@ Programirajte napravo.
     from picamera import PiCamera
     ```
 
-    Ta koda uvozi nekaj potrebnih knjižnic, vključno s knjižnico `PiCamera`.
+    Ta koda uvozi nekaj potrebnih knjižnic, vključno s knjižnico `PiCamera` .
 
-1. Dodajte naslednjo kodo pod to, da inicializirate kamero:
+1. Spodaj dodajte naslednjo kodo, da inicializirate kamero:
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Programirajte napravo.
     time.sleep(2)
     ```
 
-    Ta koda ustvari objekt PiCamera, nastavi ločljivost na 640x480. Čeprav so podprte višje ločljivosti (do 3280x2464), razvrščevalnik slik deluje na veliko manjših slikah (227x227), zato ni potrebe po zajemanju in pošiljanju večjih slik.
+    Ta koda ustvari objekt PiCamera in nastavi ločljivost na 640 × 480. Čeprav so podprte tudi višje ločljivosti (do 3280 × 2464), razvrščevalnik slik deluje z veliko manjšimi slikami (227 × 227) zato ni treba zajemati in pošiljati večjih slik.
 
-    Vrstica `camera.rotation = 0` nastavi rotacijo slike. Trak kabla vstopa na dno kamere, vendar če je vaša kamera obrnjena, da lažje usmeri predmet, ki ga želite razvrstiti, lahko to vrstico spremenite na število stopinj rotacije.
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![Kamera, obrnjena navzdol nad pločevinko pijače](../../../../../translated_images/sl/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/sl/pi-camera-upside-down.5376961ba3145988.webp)
 
-    Na primer, če trak kabla obesite nad nekaj, tako da je na vrhu kamere, nastavite rotacijo na 180:
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    Kamera potrebuje nekaj sekund, da se zažene, zato je tu vrstica `time.sleep(2)`.
+    Kamera potrebuje nekaj sekund, da se zažene, zato uporabite `time.sleep(2)`
 
-1. Dodajte naslednjo kodo pod to, da zajamete sliko kot binarne podatke:
+1. Spodaj dodajte naslednjo kodo, da zajamete sliko kot binarne podatke:
 
     ```python
     image = io.BytesIO()
@@ -119,28 +119,30 @@ Programirajte napravo.
     image.seek(0)
     ```
 
-    Ta koda ustvari objekt `BytesIO` za shranjevanje binarnih podatkov. Slika se prebere iz kamere kot datoteka JPEG in shrani v ta objekt. Ta objekt ima kazalec položaja, ki označuje, kje se nahaja v podatkih, zato vrstica `image.seek(0)` premakne ta kazalec nazaj na začetek, da se lahko vsi podatki kasneje preberejo.
+    Ta koda ustvari objekt `BytesIO` za shranjevanje binarnih podatkov. Slika se iz kamere prebere kot datoteka JPEG in shrani v ta objekt. Objekt ima kazalnik položaja, ki označuje, kje v podatkih se nahaja, tako da je po potrebi mogoče na konec zapisati še več podatkov, zato vrstica `image.seek(0)` ta položaj premakne nazaj na začetek, da je mogoče pozneje prebrati vse podatke.
 
-1. Pod to dodajte naslednjo kodo za shranjevanje slike v datoteko:
+1. Spodaj dodajte naslednjo kodo, da sliko shranite v datoteko:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Ta koda odpre datoteko z imenom `image.jpg` za pisanje, nato prebere vse podatke iz objekta `BytesIO` in jih zapiše v datoteko.
+    Ta koda odpre datoteko z imenom `image.jpg` za pisanje, nato pa prebere vse podatke iz objekta `BytesIO` in jih zapiše v datoteko.
 
-    > 💁 Sliko lahko zajamete neposredno v datoteko namesto v objekt `BytesIO` tako, da ime datoteke posredujete klicu `camera.capture`. Razlog za uporabo objekta `BytesIO` je, da boste kasneje v tej lekciji sliko poslali svojemu razvrščevalniku slik.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Usmerite kamero v nekaj in zaženite to kodo.
+1. Usmerite kamero proti nečemu in zaženite to kodo.
 
-1. Slika bo zajeta in shranjena kot `image.jpg` v trenutni mapi. To datoteko boste videli v raziskovalcu VS Code. Izberite datoteko, da si ogledate sliko. Če je potrebna rotacija, posodobite vrstico `camera.rotation = 0` po potrebi in posnemite novo sliko.
+1. Slika bo zajeta in shranjena kot `image.jpg` v trenutni mapi. To datoteko boste videli v raziskovalcu VS Code. Izberite datoteko za ogled slike. Če jo je treba zasukati, po potrebi posodobite vrstico `camera.rotation = 0` in posnemite novo sliko.
 
-> 💁 To kodo najdete v mapi [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi).
+> 💁 To kodo najdete v mapi [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) .
 
-😀 Vaš program za kamero je bil uspešen!
+😀 Program za kamero je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
