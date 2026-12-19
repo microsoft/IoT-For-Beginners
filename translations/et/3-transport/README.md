@@ -1,16 +1,16 @@
-# Transport talust tehasesse - IoT kasutamine toidukaupade jälgimiseks
+# Talust tehasesse transport – toiduvedude jälgimine asjade interneti abil
 
-Paljud talupidajad kasvatavad toitu müügiks – olgu nad siis kommertstalupidajad, kes müüvad kogu oma toodangu, või isevarustustalupidajad, kes müüvad ülejäägi, et osta vajalikke tarbeid. Kuidagi peab toit jõudma talust tarbijani, ja tavaliselt toimub see massitranspordi abil taludest, jaotuskeskustesse või töötlemisettevõtetesse, seejärel poodidesse. Näiteks tomatikasvataja korjab tomatid, pakib need kastidesse, laadib kastid veoautosse ja toimetab töötlemisettevõttesse. Seal sorteeritakse tomatid ja edastatakse tarbijatele kas töödeldud toidu, jaemüügi või restoranides tarbimise vormis.
+Paljud põllumehed kasvatavad toitu müügiks – mõned on äripõllumehed, kes müüvad kõik, mida kasvatavad, teised aga elatuspõllumehed, kes müüvad ülejäägi, et osta esmatarbekaupu. Toit peab kuidagi talust tarbijani jõudma ning tavaliselt veetakse seda suurtes kogustes esmalt farmidest kogumispunktidesse või töötlemistehastesse ja seejärel kauplustesse. Näiteks korjab tomatikasvataja tomatid, pakib need kastidesse, laadib kastid veoautole ja viib need töötlemistehasesse. Seejärel tomatid sorteeritakse ning sealt edasi toimetatakse need tarbijateni töödeldud toiduna, müüakse kauplustes või tarbitakse restoranides.
 
-IoT saab aidata seda tarneahelat jälgides toitu transpordi ajal – tagades, et juhid liiguvad õiges suunas, jälgides sõidukite asukohti ja saades teateid, kui sõidukid kohale jõuavad, et toit saaks maha laaditud ja võimalikult kiiresti töötlemiseks valmis.
+Asjade internet saab seda tarneahelat aidata, jälgides teel olevat toitu – tagades, et juhid sõidavad õigesse kohta, jälgides sõidukite asukohti ja saates teavitusi sõidukite saabumise kohta, et toit saaks maha laaditud ja võimalikult kiiresti töötlemiseks valmis.
 
-> 🎓 *Tarneahel* on tegevuste jada, mille abil midagi valmistatakse ja tarnitakse. Näiteks tomatikasvatuse puhul hõlmab see seemnete, mulla, väetise ja vee tarnimist, tomatite kasvatamist, nende toimetamist keskjaama, transportimist supermarketite kohalikku jaama, transportimist individuaalsesse supermarketisse, väljapanekut müügiks, müümist tarbijale ja koju viimist söömiseks. Iga samm on nagu lüli ahelas.
+> 🎓 Tarne *ahel* on tegevuste jada millegi valmistamiseks ja tarnimiseks. Näiteks hõlmab see tomatikasvatuse puhul seemnete, mulla, väetise ja vee hankimist, tomatite kasvatamist, nende toimetamist kesksesse kogumispunkti, transportimist supermarketi kohalikku keskusesse, sealt konkreetsesse supermarketisse viimist, müügiks välja panemist, tarbijale müümist ja koju söömiseks viimist. Iga etapp on nagu lüli ahelas.
 
 > 🎓 Tarneahela transpordiosa nimetatakse *logistikaks*.
 
-Nendes 4 õppetunnis õpid, kuidas rakendada asjade internetti (IoT), et parandada tarneahelat, jälgides toitu, kui see laaditakse (virtuaalsesse) veoautosse, mida jälgitakse selle sihtkohta liikumise ajal. Sa õpid GPS-jälgimist, GPS-andmete salvestamist ja visualiseerimist ning teavituste saamist, kui veoauto jõuab sihtkohta.
+Nendes neljas õppetunnis õpid, kuidas kasutada asjade internetti tarneahela täiustamiseks, jälgides toitu, kui see laaditakse (virtuaalse) veoki peale, mida jälgitakse selle sihtkohta sõitmise ajal. Õpid tundma GPS-jälgimist, GPS-andmete salvestamist ja visualiseerimist ning seda, kuidas saada teavitus veoauto sihtkohta saabumisel.
 
-> 💁 Nendes õppetundides kasutatakse mõningaid pilveressursse. Kui sa ei lõpeta kõiki selle projekti õppetunde, veendu, et [puhastad oma projekti](../clean-up.md).
+> 💁 Nendes õppetundides kasutatakse mõningaid pilveressursse. Kui sa ei läbi kõiki selle projekti õppetunde, siis kindlasti [puhasta oma projekt](../clean-up.md).
 
 ## Teemad
 
@@ -19,11 +19,13 @@ Nendes 4 õppetunnis õpid, kuidas rakendada asjade internetti (IoT), et paranda
 1. [Asukohaandmete visualiseerimine](lessons/3-visualize-location-data/README.md)
 1. [Geopiirded](lessons/4-geofences/README.md)
 
-## Autorid
+## Tänuavaldused
 
-Kõik õppetunnid on kirjutatud ♥️ poolt [Jen Looper](https://github.com/jlooper) ja [Jim Bennett](https://GitHub.com/JimBobBennett)
+Kõik õppetunnid kirjutas südamega [Jen Looper](https://github.com/jlooper) ja [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

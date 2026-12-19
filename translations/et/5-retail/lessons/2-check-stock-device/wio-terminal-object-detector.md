@@ -1,46 +1,46 @@
-# Kutsu oma objektidetektorit IoT-seadmest - Wio Terminal
+# Objektituvasti kasutamine IoT-seadmest – Wio Terminal
 
-Kui sinu objektidetektor on avaldatud, saab seda kasutada IoT-seadmest.
+Kui objektituvasti on avaldatud, saab seda IoT-seadmest kasutada.
 
-## Kopeeri pildiklassifitseerimise projekt
+## Pildiklassifikaatori projekti kopeerimine
 
-Enamik sinu laoseisu detektori koodist on sama, mis pildiklassifitseerija, mille lõid eelmises õppetükis.
+Suurem osa laoseisu tuvastamise programmist on sama mis eelmises õppetunnis loodud pildiklassifikaatoril.
 
-### Ülesanne - kopeeri pildiklassifitseerimise projekt
+### Ülesanne – kopeeri pildiklassifikaatori projekt
 
-1. Ühenda oma ArduCam Wio Terminaliga, järgides samme [tootmisprojekti 2. õppetükist](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Ühenda ArduCam oma Wio Terminaliga, järgides juhiseid, mis on toodud [tootmisprojekti 2. õppetunnis](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Võid ka kaamera fikseerida ühte kindlasse asendisse, näiteks riputades kaabli üle kasti või purgi, või kinnitades kaamera kasti külge kahepoolse teibiga.
+    Samuti võid kaamera ühte asendisse fikseerida, näiteks riputades kaabli karbi või purgi kohale või kinnitades kaamera kahepoolse teibiga karbi külge.
 
-1. Loo täiesti uus Wio Terminali projekt, kasutades PlatformIO-d. Nimeta see projekt `stock-counter`.
+1. Loo PlatformIO abil täiesti uus Wio Terminali projekt. Nimeta see projekt `stock-counter`.
 
-1. Korda samme [tootmisprojekti 2. õppetükist](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device), et kaamerast pilte jäädvustada.
+1. Korda juhiseid [tootmisprojekti 2. õppetunnis](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) kaamerast piltide jäädvustamiseks.
 
-1. Korda samme [tootmisprojekti 2. õppetükist](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device), et kutsuda pildiklassifitseerijat. Enamik sellest koodist kasutatakse uuesti objektide tuvastamiseks.
+1. Korda juhiseid [tootmisprojekti 2. õppetunnist](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pildiklassifikaatori kasutamiseks. Suurem osa sellest koodist sobib taaskasutamiseks objektide tuvastamisel.
 
-## Muuda kood klassifitseerijast objektidetektoriks
+## Klassifikaatori koodi muutmine pildituvasti koodiks
 
-Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mis tuvastab objekte. Peamine erinevus on URL, mida kutsutakse (saadud Custom Visionist), ja kõne tulemused.
+Piltide klassifitseerimiseks kasutatud kood sarnaneb väga objektide tuvastamise koodiga. Peamine erinevus on Custom Visionist saadud URL, millele päring tehakse, ning päringu tulemused.
 
-### Ülesanne - muuda kood klassifitseerijast objektidetektoriks
+### Ülesanne – muuda klassifikaatori kood pildituvasti koodiks
 
-1. Lisa järgmine include-direktiiv `main.cpp` faili algusesse:
+1. Lisa faili järgmine kaasamisdirektiiv `main.cpp` algusesse:
 
     ```cpp
     #include <vector>
     ```
 
-1. Nimeta funktsioon `classifyImage` ümber `detectStock`, nii funktsiooni nimi kui ka kõne `buttonPressed` funktsioonis.
+1. Nimeta `classifyImage` ümber nimeks `detectStock`, muutes nii funktsiooni nime kui ka funktsiooni `buttonPressed` väljakutset.
 
-1. Deklareeri `detectStock` funktsiooni kohal lävend, et filtreerida välja tuvastused, mille tõenäosus on madal:
+1. Deklareeri enne funktsiooni `detectStock` lävi, et filtreerida välja väikese tõenäosusega tuvastused:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Erinevalt pildiklassifitseerijast, mis tagastab ainult ühe tulemuse iga sildi kohta, tagastab objektidetektor mitu tulemust, seega tuleb madala tõenäosusega tulemused välja filtreerida.
+    Erinevalt pildiklassifikaatorist, mis tagastab iga sildi kohta ainult ühe tulemuse, tagastab objektituvasti mitu tulemust. Seega tuleb väikese tõenäosusega tulemused välja filtreerida.
 
-1. Deklareeri `detectStock` funktsiooni kohal funktsioon ennustuste töötlemiseks:
+1. Deklareeri enne funktsiooni `detectStock` ennustuste töötlemiseks funktsioon:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mis
     }
     ```
 
-    See võtab ennustuste loendi ja prindib need seeriamonitorile.
+    See võtab ennustuste loendi ja väljastab need jadamonitorile.
 
-1. Asenda `detectStock` funktsioonis ennustuste läbikäimise tsükli sisu järgmisega:
+1. Funktsioonis `detectStock` asenda ennustusi läbiva `for` tsükli sisu järgmisega:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mis
     processPredictions(passed_predictions);
     ```
 
-    See tsükkel käib läbi ennustused, võrreldes tõenäosust lävendiga. Kõik ennustused, mille tõenäosus on kõrgem kui lävend, lisatakse `list`-i ja edastatakse `processPredictions` funktsioonile.
+    See tsükkel läbib ennustused ja võrdleb nende tõenäosust läviväärtusega. Kõik ennustused, mille tõenäosus ületab läviväärtuse, lisatakse `list` ja edastatakse `processPredictions` funktsioonile.
 
-1. Laadi üles ja käivita oma kood. Suuna kaamera riiulil olevatele objektidele ja vajuta C-nuppu. Näed väljundit seeriamonitoril:
+1. Laadi kood üles ja käivita see. Suuna kaamera riiulil olevate esemete poole ja vajuta nuppu C. Väljundit näed jadamonitoril:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mis
     tomato paste:   35.16%
     ```
 
-    > 💁 Võid vajadusel kohandada `threshold` väärtust, et see sobiks sinu piltidega.
+    > 💁 Võimalik, et pead kohandama `threshold` väärtuseks sinu piltidele sobiva arvu.
 
-    Näed tehtud pilti ja neid väärtusi **Predictions** vahekaardil Custom Visionis.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 tomatipasta purki riiulil koos ennustustega 35.8%, 33.5%, 25.7% ja 16.6%](../../../../../translated_images/et/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/et/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
 > 💁 Selle koodi leiad [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) kaustast.
 
-😀 Sinu laoseisu loendamise programm oli edukas!
+😀 Sinu laoseisu loendamise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

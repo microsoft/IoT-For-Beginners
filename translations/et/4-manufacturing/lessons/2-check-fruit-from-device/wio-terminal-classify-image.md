@@ -1,18 +1,18 @@
-# Klassifitseeri pilt - Wio Terminal
+# Klassifitseeri pilt – Wio Terminal
 
-Selles õppetunni osas saadad kaameraga jäädvustatud pildi Custom Vision teenusele, et see klassifitseerida.
+Selles õppetunni osas saadad kaameraga jäädvustatud pildi Custom Visioni teenusele klassifitseerimiseks.
 
-## Pildi klassifitseerimine
+## Klassifitseeri pilt
 
-Custom Vision teenusel on REST API, mida saab kasutada Wio Terminali kaudu piltide klassifitseerimiseks. See REST API on ligipääsetav HTTPS-ühenduse kaudu - turvaline HTTP-ühendus.
+Custom Visioni teenusel on REST API, mida saad Wio Terminalist piltide klassifitseerimiseks kasutada. Sellele REST API-le pääseb ligi HTTPS-ühenduse ehk turvalise HTTP-ühenduse kaudu.
 
-HTTPS-lõpp-punktidega suhtlemisel peab kliendikood küsima juurdepääsetavalt serverilt avaliku võtme sertifikaadi ja kasutama seda saadetava liikluse krüpteerimiseks. Sinu veebibrauser teeb seda automaatselt, kuid mikrokontrollerid mitte. Sa pead selle sertifikaadi käsitsi hankima ja kasutama seda turvalise ühenduse loomiseks REST API-ga. Need sertifikaadid ei muutu, seega saab sertifikaadi koodi kõvaks kirjutada.
+HTTPS-i lõpp-punktidega suheldes peab kliendi kood küsima kasutatavalt serverilt avaliku võtme sertifikaati ja kasutama seda saadetava liikluse krüptimiseks. Veebibrauser teeb seda automaatselt, kuid mikrokontrollerid mitte. Pead selle sertifikaadi käsitsi hankima ja kasutama seda REST API-ga turvalise ühenduse loomiseks. Need sertifikaadid ei muutu, seega saab sertifikaadi olemasolul selle rakendusse sisse kodeerida.
 
-Need sertifikaadid sisaldavad avalikke võtmeid ja neid ei ole vaja turvaliselt hoida. Sa võid neid kasutada oma lähtekoodis ja jagada avalikult näiteks GitHubis.
+Need sertifikaadid sisaldavad avalikke võtmeid ja neid ei pea saladuses hoidma. Saad neid kasutada lähtekoodis ja jagada avalikult näiteks GitHubis.
 
-### Ülesanne - seadista SSL klient
+### Ülesanne – SSL-kliendi seadistamine
 
-1. Ava `fruit-quality-detector` rakenduse projekt, kui see pole veel avatud.
+1. Ava `fruit-quality-detector` projekt, kui see pole juba avatud.
 
 1. Ava `config.h` päisefail ja lisa järgmine:
 
@@ -54,9 +54,9 @@ Need sertifikaadid sisaldavad avalikke võtmeid ja neid ei ole vaja turvaliselt 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    See on *Microsoft Azure DigiCert Global Root G2 sertifikaat* - üks sertifikaatidest, mida paljud Azure teenused üle maailma kasutavad.
+    See on *Microsoft Azure DigiCert Global Root G2 sertifikaat* – see on üks sertifikaatidest, mida kasutavad paljud Azure'i teenused kogu maailmas.
 
-    > 💁 Selleks, et näha, et see on õige sertifikaat, käivita järgmine käsk macOS-is või Linuxis. Kui kasutad Windowsi, saad seda käsku käivitada [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) abil:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
@@ -70,46 +70,46 @@ Need sertifikaadid sisaldavad avalikke võtmeid ja neid ei ole vaja turvaliselt 
     #include <WiFiClientSecure.h>
     ```
 
-1. Include-direktiivide alla deklareeri `WifiClientSecure` eksemplar:
+1. Deklareeri include-direktiivide alla `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    See klass sisaldab koodi, et suhelda veebipunktidega HTTPS-i kaudu.
+    See klass sisaldab koodi HTTPS-i kaudu veebiteenustega suhtlemiseks.
 
-1. `connectWiFi` meetodis määra WiFiClientSecure kasutama DigiCert Global Root G2 sertifikaati:
+1. Faili `connectWiFi` meetodis määra WiFiClientSecure kasutama DigiCert Global Root G2 sertifikaati:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Ülesanne - pildi klassifitseerimine
+### Ülesanne – pildi klassifitseerimine
 
-1. Lisa järgmine rida `lib_deps` loendisse `platformio.ini` failis:
+1. Lisa järgmine lisarida `lib_deps` loendisse failis `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    See impordib [ArduinoJson](https://arduinojson.org), Arduino JSON teegi, mida kasutatakse REST API vastuse dekodeerimiseks.
+    See impordib teegi [ArduinoJson](https://arduinojson.org), Arduino JSON-i teegi, mida kasutatakse REST API JSON-vastuse dekodeerimiseks.
 
-1. Lisa `config.h` faili konstandid Custom Vision teenuse ennustuse URL-i ja võtme jaoks:
+1. Failis `config.h`lisa Custom Visioni teenusest saadud ennustus-URL-i ja võtme konstandid:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Asenda `<PREDICTION_URL>` Custom Visioni ennustuse URL-iga. Asenda `<PREDICTION_KEY>` ennustuse võtmega.
+    Asenda `<PREDICTION_URL>` Custom Visioni ennustus-URL-iga. Asenda `<PREDICTION_KEY>` ennustusvõtmega.
 
-1. Lisa `main.cpp` faili include-direktiiv ArduinoJson teegi jaoks:
+1. Failis `main.cpp`lisa ArduinoJsoni teegi include-direktiiv:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Lisa järgmine funktsioon `main.cpp` faili, `buttonPressed` funktsiooni kohale.
+1. Lisa järgmine funktsioon faili `main.cpp`, funktsiooni `buttonPressed` kohale.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Need sertifikaadid sisaldavad avalikke võtmeid ja neid ei ole vaja turvaliselt 
     }
     ```
 
-    See kood alustab `HTTPClient` deklareerimisega - klass, mis sisaldab meetodeid REST API-dega suhtlemiseks. Seejärel ühendab klienti ennustuse URL-iga, kasutades `WiFiClientSecure` eksemplari, mis on seadistatud Azure'i avaliku võtmega.
+    See kood alustab muutuja deklareerimisega `HTTPClient` – klass, mis sisaldab REST API-dega suhtlemise meetodeid. Seejärel ühendab see kliendi ennustus-URL-iga, kasutades `WiFiClientSecure` eksemplari, mis seadistati Azure'i avaliku võtmega.
 
-    Kui ühendus on loodud, saadab see päised - teave eelseisva päringu kohta, mis tehakse REST API vastu. Päis `Content-Type` näitab, et API-kõne saadab toorandmeid, päis `Prediction-Key` edastab Custom Visioni ennustuse võtme.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Seejärel tehakse HTTP kliendile POST-päring, laadides üles baitide massiivi. See sisaldab kaameraga jäädvustatud JPEG-pilti, kui seda funktsiooni kutsutakse.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST-päringud on mõeldud andmete saatmiseks ja vastuse saamiseks. On ka teisi päringutüüpe, näiteks GET-päringud, mis toovad andmeid. GET-päringuid kasutab sinu veebibrauser veebilehtede laadimiseks.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST-päring tagastab vastuse olekukoodi. Need on hästi määratletud väärtused, kus 200 tähendab **OK** - POST-päring õnnestus.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Kõiki vastuse olekukoodide loetelu leiad [HTTP olekukoodide loendist Wikipedias](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Kui tagastatakse 200, loetakse tulemus HTTP kliendist. See on tekstivastus REST API-st, mis sisaldab ennustuse tulemusi JSON-dokumendina. JSON on järgmises formaadis:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Need sertifikaadid sisaldavad avalikke võtmeid ja neid ei ole vaja turvaliselt 
     }
     ```
 
-    Oluline osa siin on `predictions` massiiv. See sisaldab ennustusi, kus iga sildi kohta on üks kirje, mis sisaldab sildi nime ja tõenäosust. Tagastatud tõenäosused on ujukomaarvud vahemikus 0-1, kus 0 tähendab 0% tõenäosust sildiga sobitumiseks ja 1 tähendab 100% tõenäosust.
+    Oluline osa siin on `predictions` massiiv. See sisaldab ennustusi: iga sildi kohta on üks kirje, mis sisaldab sildi nime ja tõenäosust. Tagastatud tõenäosused on ujukomaarvud vahemikus 0–1, kus 0 tähendab 0% tõenäosust, et pilt vastab sildile, ja 1 tähendab 100%.
 
-    > 💁 Pildiklassifikaatorid tagastavad protsendid kõigi kasutatud siltide kohta. Igal sildil on tõenäosus, et pilt vastab sellele sildile.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    See JSON dekodeeritakse ja iga sildi tõenäosused saadetakse seeriamonitorile.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` funktsioonis asenda SD-kaardile salvestamise kood `classifyImage` funktsiooni kutsumisega või lisa see pärast pildi salvestamist, kuid **enne** puhvri kustutamist:
+1. Funktsioonis `buttonPressed` asenda SD-kaardile salvestav kood kutsega funktsioonile `classifyImage`või lisa see pärast pildi kirjutamist, kuid **enne** puhvri kustutamist:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Kui asendad SD-kaardile salvestamise koodi, saad oma koodi puhastada, eemaldades `setupSDCard` ja `saveToSDCard` funktsioonid.
+    > 💁 Kui asendad SD-kaardile salvestava koodi, saad koodi korrastada, eemaldades nii `setupSDCard` kui ka `saveToSDCard` funktsioonid.
 
-1. Laadi üles ja käivita oma kood. Suuna kaamera mõnele puuviljale ja vajuta C-nuppu. Näed väljundit seeriamonitoril:
+1. Laadi kood üles ja käivita see. Suuna kaamera mõnele puuviljale ja vajuta nuppu C. Väljundit näed jadamonitoril:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Need sertifikaadid sisaldavad avalikke võtmeid ja neid ei ole vaja turvaliselt 
     unripe: 43.16%
     ```
 
-    Saad näha tehtud pilti ja neid väärtusi Custom Visioni **Predictions** vahekaardil.
+    Näed jäädvustatud pilti ning järgmisi väärtusi Custom Visioni vahekaardil **Ennustused** .
 
-    ![Banaan Custom Visionis, ennustatud küps 56,8% ja toore 43,1% tõenäosusega](../../../../../translated_images/et/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/et/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Selle koodi leiad kaustast [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Selle koodi leiad kaustast [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Sinu puuviljade kvaliteedi klassifitseerimise programm oli edukas!
+😀 Sinu puuviljade kvaliteedi klassifitseerija programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,60 +1,60 @@
-# Loe GPS-andmeid - Raspberry Pi
+# GPS-andmete lugemine – Raspberry Pi
 
-Selles õppetunni osas lisate Raspberry Pile GPS-sensori ja loete sellest väärtusi.
+Selles õppetunni osas lisate Raspberry Pi-le GPS-anduri ja loete sellelt väärtusi.
 
 ## Riistvara
 
-Raspberry Pi vajab GPS-sensorit.
+Raspberry Pi vajab GPS-andurit.
 
-Sensor, mida kasutate, on [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). See sensor saab ühenduda mitme GPS-süsteemiga, et tagada kiire ja täpne asukoha määramine. Sensor koosneb kahest osast - sensori elektroonikast ja välisest antennist, mis on ühendatud õhukese juhtmega, et satelliitidelt raadiolaineid vastu võtta.
+Kasutatav andur on [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). See andur saab kiire ja täpse asukoha määramiseks ühenduda mitme GPS-süsteemiga. Andur koosneb kahest osast: anduri põhielektroonikast ja välisantennist, mis on ühendatud peenikese juhtmega, et võtta vastu satelliitide raadiolaineid.
 
-See on UART-sensor, mis edastab GPS-andmeid UART-i kaudu.
+See on UART-andur, seega saadab see GPS-andmeid UART-i kaudu.
 
-## Ühendage GPS-sensor
+## GPS-anduri ühendamine
 
-Grove GPS-sensorit saab ühendada Raspberry Piga.
+Grove'i GPS-anduri saab ühendada Raspberry Pi-ga.
 
-### Ülesanne - ühendage GPS-sensor
+### Ülesanne – GPS-anduri ühendamine
 
-Ühendage GPS-sensor.
+Ühendage GPS-andur.
 
-![Grove GPS-sensor](../../../../../translated_images/et/grove-gps-sensor.247943bf69b03f0d.webp)
+![Grove'i GPS-andur](../../../../../translated_images/et/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Sisestage Grove-kaabli üks ots GPS-sensori pistikusse. Kaabel läheb sisse ainult ühes suunas.
+1. Ühendage Grove'i kaabli üks ots GPS-anduri pesasse. Seda saab sisestada ainult ühtpidi.
 
-1. Kui Raspberry Pi on välja lülitatud, ühendage Grove-kaabli teine ots Grove Base hatisse, UART-pistikusse, mis on tähistatud **UART**. See pistik asub keskmises reas, SD-kaardi pesa lähedal, USB-portide ja Etherneti pesa vastaspoolel.
+1. Kui Raspberry Pi on välja lülitatud, ühendage Grove'i kaabli teine ots UART-pessa, millel on tähis **UART** ja mis asub Pi külge kinnitatud Grove Base'i laiendusplaadil. See pesa on keskmises reas, SD-kaardi pesale lähimal küljel, USB-portide ja Etherneti pesa vastasotsas.
 
-    ![Grove GPS-sensor ühendatud UART-pistikuga](../../../../../translated_images/et/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![UART-pesaga ühendatud Grove'i GPS-andur](../../../../../translated_images/et/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Paigutage GPS-sensor nii, et ühendatud antennil oleks nähtavus taeva suunas - ideaalis avatud akna lähedal või väljas. Selgem signaal on kergemini saadaval, kui antenni ees pole takistusi.
+1. Paigutage GPS-andur nii, et selle antennil oleks takistusteta vaade taevasse – kõige parem oleks see panna avatud akna juurde või õue. Selgema signaali saamine on lihtsam, kui antenni ja taeva vahel pole takistusi.
 
-## Programmeerige GPS-sensor
+## GPS-anduri programmeerimine
 
-Nüüd saab Raspberry Pi programmeerida kasutama ühendatud GPS-sensorit.
+Nüüd saab Raspberry Pi programmeerida ühendatud GPS-andurit kasutama.
 
-### Ülesanne - programmeerige GPS-sensor
+### Ülesanne – GPS-anduri programmeerimine
 
 Programmeerige seade.
 
-1. Lülitage Pi sisse ja oodake, kuni see käivitub.
+1. Lülitage Pi sisse ja oodake, kuni see käivitub
 
-1. GPS-sensoril on 2 LED-i - sinine LED, mis vilgub andmete edastamisel, ja roheline LED, mis vilgub iga sekund, kui satelliitidelt andmeid vastu võetakse. Veenduge, et sinine LED vilgub, kui Pi sisse lülitate. Mõne minuti pärast hakkab roheline LED vilkuma - kui ei, peate võib-olla antenni asukohta muutma.
+1. GPS-anduril on kaks LED-i: sinine LED vilgub andmete edastamisel ja roheline LED vilgub iga sekundi järel, kui võetakse vastu satelliitidelt pärinevaid andmeid. Veenduge, et Pi sisselülitamisel sinine LED vilgub. Mõne minuti pärast hakkab roheline LED vilkuma. Kui seda ei juhtu, peate võib-olla antenni asukohta muutma.
 
-1. Käivitage VS Code, kas otse Pi peal või ühenduge Remote SSH laienduse kaudu.
+1. Käivitage VS Code kas otse Pi-s või looge ühendus Remote SSH laienduse kaudu.
 
-    > ⚠️ Vajadusel saate viidata [juhistele VS Code'i seadistamiseks ja käivitamiseks õppetunnis 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Vajaduse korral vaadake [õppetunni 1 juhiseid VS Code'i seadistamise ja käivitamise kohta](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Uuematel Raspberry Pi versioonidel, mis toetavad Bluetoothi, on konflikt Bluetoothi jaoks kasutatava jadapordi ja Grove UART-pordi jadapordi vahel. Selle lahendamiseks tehke järgmist:
+1. Uuemates Raspberry Pi versioonides, mis toetavad Bluetoothi, tekib konflikt Bluetoothi ja Grove'i UART-pordi kasutatava jadapordi vahel. Selle lahendamiseks tehke järgmist:
 
-    1. VS Code'i terminalist redigeerige faili `/boot/config.txt` kasutades `nano`, sisseehitatud terminali tekstiredaktorit, järgmise käsuga:
+    1. Avage VS Code'i terminal ja redigeerige faili `/boot/config.txt` faili, kasutades `nano`, sisseehitatud terminali tekstiredaktorit, järgmise käsuga:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Seda faili ei saa VS Code'is redigeerida, kuna vajate `sudo` õigusi, kõrgendatud luba. VS Code ei tööta selle loaga.
+        > Seda faili ei saa VS Code'is redigeerida, sest seda tuleb muuta administraatoriõigustega `sudo` – suuremate õigustega. VS Code ei tööta nende õigustega.
 
-    1. Kasutage kursoriklahve, et liikuda faili lõppu, seejärel kopeerige allolev kood ja kleepige see faili lõppu:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,27 +62,27 @@ Programmeerige seade.
         enable_uart=1
         ```
 
-        Kleepimiseks kasutage oma seadme tavalisi klaviatuuri otseteid (`Ctrl+v` Windowsis, Linuxis või Raspberry Pi OS-is, `Cmd+v` macOS-is).
+        Saate kleepida teksti oma seadme tavaliste klaviatuuri otseteede abil (`Ctrl+v` Windowsis, Linuxis või Raspberry Pi OS-is, `Cmd+v` macOS-is).
 
-    1. Salvestage fail ja väljuge nanost, vajutades `Ctrl+x`. Vajutage `y`, kui küsitakse, kas soovite muudetud puhvri salvestada, ja vajutage `enter`, et kinnitada, et soovite faili `/boot/config.txt` üle kirjutada.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Kui teete vea, saate väljuda ilma salvestamata ja korrata neid samme.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Redigeerige faili `/boot/cmdline.txt` nanos järgmise käsuga:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Selles failis on mitmeid võtme/väärtuse paare, mis on eraldatud tühikutega. Eemaldage kõik võtme `console` võtme/väärtuse paarid. Need näevad tõenäoliselt välja umbes sellised:
+    1. Selles failis on mitu võtme/väärtuse paari, mis on tühikutega eraldatud. Eemaldage kõik võtme/väärtuse paarid võtme `console`jaoks. Tõenäoliselt näevad need välja umbes nii:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Kursoriklahvide abil saate liikuda nende kirjeteni ja kustutada need tavaliste `del` või `backspace` klahvidega.
+        Nende kirjeteni saate liikuda nooleklahvidega ja seejärel kustutada need tavaliste `del` või `backspace` klahvidega.
 
-        Näiteks, kui teie algne fail näeb välja selline:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
@@ -94,21 +94,21 @@ Programmeerige seade.
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Järgige ülaltoodud samme, et salvestada fail ja väljuda nanost.
+    1. Järgige eespool toodud juhiseid faili salvestamiseks ja nanost väljumiseks
 
-    1. Taaskäivitage oma Pi, seejärel ühenduge uuesti VS Code'iga, kui Pi on taaskäivitatud.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. Terminalist looge `pi` kasutaja kodukataloogi uus kaust nimega `gps-sensor`. Looge selles kaustas fail nimega `app.py`.
+1. Looge terminalis uus kaust kasutaja kodukaustas nimega `pi` Looge selles kaustas fail nimega `gps-sensor`. `app.py`.
 
-1. Avage see kaust VS Code'is.
+1. Avage see kaust VS Code'is
 
-1. GPS-moodul saadab UART-andmeid jadapordi kaudu. Installige `pyserial` Pip-pakett, et suhelda jadapordiga oma Python-koodist:
+1. GPS-moodul saadab UART-andmeid jadapordi kaudu. Paigaldage `pyserial` Pipi pakett, et suhelda jadapordiga oma Pythoni koodis:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Lisage oma `app.py` faili järgmine kood:
+1. Lisage järgmine kood oma `app.py` faili:
 
     ```python
     import time
@@ -131,15 +131,15 @@ Programmeerige seade.
         time.sleep(1)
     ```
 
-    See kood impordib `serial` mooduli `pyserial` Pip-paketist. Seejärel ühendub see jadaportiga `/dev/ttyAMA0` - see on Grove Pi Base Hati UART-pordi jadapordi aadress. Seejärel kustutab see kõik olemasolevad andmed sellest jadaportist.
+    See kood impordib `serial` mooduli paketist `pyserial` . Seejärel loob see ühenduse `/dev/ttyAMA0` jadapordiga – see on jadapordi aadress, mida Grove Pi Base Hat kasutab oma UART-pordi jaoks. Seejärel kustutab kood jadapordiühenduses olevad andmed.
 
-    Järgmisena määratletakse funktsioon nimega `print_gps_data`, mis prindib konsoolile rea, mis sellele edastatakse.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Seejärel kood kordab lõputult, lugedes igas tsüklis jadaportist nii palju tekstiridu kui võimalik. See kutsub iga rea jaoks funktsiooni `print_gps_data`.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Kui kõik andmed on loetud, jääb tsükkel üheks sekundiks magama ja proovib uuesti.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Käivitage see kood. Näete GPS-sensori toorväljundit, mis näeb välja umbes selline:
+1. Käivitage see kood. Näete GPS-anduri töötlemata väljundit, mis näeb välja umbes selline:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Programmeerige seade.
     $BDGSV,1,1,00*68
     ```
 
-    > Kui saate ühe järgmistest vigadest, kui peatate ja taaskäivitate oma koodi, lisage `try - except` plokk oma while-tsüklisse.
+    > Kui koodi peatamisel ja taaskäivitamisel kuvatakse mõni järgmistest vigadest, lisage while-tsüklisse `try - except` plokk.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Programmeerige seade.
     time.sleep(1)
     ```
 
-> 💁 Selle koodi leiate kaustast [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi).
+> 💁 Selle koodi leiate kaustast [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) .
 
-😀 Teie GPS-sensori programm oli edukas!
+😀 GPS-anduri programm töötab!!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

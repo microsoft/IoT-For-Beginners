@@ -1,270 +1,273 @@
-# Tuvasta mulla niiskus
+# Mulla niiskuse tuvastamine
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-6.3e493b60eee85adc.webp)
+![Selle õppetunni visuaalne kokkuvõte](../../../../../translated_images/et/lesson-6.3e493b60eee85adc.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visuaalse kokkuvõtte autor: [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pildil.
 
-See õppetund oli osa [IoT algajatele: Projekt 2 - Digitaalne põllumajandus](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) sarjast, mida korraldas [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Seda õppetundi õpetati osana sarjast [IoT algajatele: projekt 2 – digitaalne põllumajandus](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) platvormil [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Mulla niiskuse sensorid ja digitaalne põllumajandus](https://img.youtube.com/vi/ZzpTu3x4c6M/0.jpg)](https://youtu.be/ZzpTu3x4c6M)
+[![Mulla niiskuse andurid ja digitaalne põllumajandus](https://img.youtube.com/vi/ZzpTu3x4c6M/0.jpg)](https://youtu.be/ZzpTu3x4c6M)
 
-## Eeltest
+## Õppetunni eelne viktoriin
 
-[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/11)
+[Õppetunni eelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/11)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis uurisime, kuidas mõõta keskkonna omadusi ja kasutada neid taimede kasvu ennustamiseks. Temperatuuri saab kontrollida, kuid see on kulukas, kuna nõuab kontrollitud keskkonda. Lihtsaim keskkonna omadus, mida taimede jaoks kontrollida, on vesi – midagi, mida hallatakse igapäevaselt, alates suurtest niisutussüsteemidest kuni väikeste laste kastmiskannudeni.
+Eelmises õppetunnis uurisime, kuidas mõõta keskkonna omadusi ja kasutada neid taimede kasvu ennustamiseks. Temperatuuri saab reguleerida, kuid see on kulukas ja nõuab kontrollitud keskkonda. Taimede jaoks on kõige lihtsam reguleerida vett – seda tehakse iga päev nii suurtes niisutussüsteemides kui ka väikeste laste puhul, kes oma aeda kastekannuga kastavad.
 
 ![Laps kastab aeda](../../../../../translated_images/et/child-watering-garden.9a5d3f1bfe6d0d8d.webp)
 
-Selles õppetunnis õpid, kuidas mõõta mulla niiskust, ja järgmises õppetunnis, kuidas automatiseeritud kastmissüsteemi juhtida. See õppetund tutvustab kolmandat sensorit – oled juba kasutanud valgusandurit ja temperatuuriandurit, ning nüüd õpid, kuidas sensorid ja aktuaatorid suhtlevad IoT seadmetega, et mõista, kuidas mulla niiskuse sensor saadab andmeid IoT seadmele.
+Selles õppetunnis õpid mõõtma mulla niiskust ning järgmises õppetunnis seda, kuidas juhtida automaatset kastmissüsteemi. See õppetund tutvustab kolmandat andurit: oled juba kasutanud valgusandurit ja temperatuuriandurit, nii et õpid ka seda, kuidas andurid ja täiturid IoT-seadmetega suhtlevad. Nii saad paremini aru, kuidas mulla niiskuse andur saab andmeid IoT-seadmesse saata.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Mulla niiskus](../../../../../2-farm/lessons/2-detect-soil-moisture)
-* [Kuidas sensorid suhtlevad IoT seadmetega](../../../../../2-farm/lessons/2-detect-soil-moisture)
-* [Mõõda mulla niiskustaset](../../../../../2-farm/lessons/2-detect-soil-moisture)
-* [Sensori kalibreerimine](../../../../../2-farm/lessons/2-detect-soil-moisture)
+* [Mulla niiskus](#soil-moisture)
+* [Andurite suhtlus IoT-seadmetega](#how-sensors-communicate-with-iot-devices)
+* [Mulla niiskustaseme mõõtmine](#measure-the-moisture-levels-in-soil)
+* [Anduri kalibreerimine](#sensor-calibration)
 
 ## Mulla niiskus
 
-Taimed vajavad kasvamiseks vett. Nad imavad vett kogu taime ulatuses, kusjuures enamik vett imendub juurestiku kaudu. Vett kasutavad taimed kolmel viisil:
+Taimed vajavad kasvamiseks vett. Nad imavad vett kogu taime ulatuses, kusjuures suurem osa imendub juurestiku kaudu. Taim kasutab vett kolmel eesmärgil:
 
-* [Fotosüntees](https://wikipedia.org/wiki/Photosynthesis) – taimed tekitavad keemilise reaktsiooni vee, süsinikdioksiidi ja valguse abil, et toota süsivesikuid ja hapnikku.
-* [Transpiratsioon](https://wikipedia.org/wiki/Transpiration) – taimed kasutavad vett süsinikdioksiidi difusiooniks õhust taime lehtede pooride kaudu. See protsess kannab ka toitaineid taime sees ja jahutab taime, sarnaselt inimeste higistamisele.
-* Struktuur – taimed vajavad vett ka oma struktuuri säilitamiseks – nad koosnevad 90% ulatuses veest (inimesed ainult 60%), ja see vesi hoiab rakud jäigana. Kui taimel pole piisavalt vett, hakkab ta närbuma ja lõpuks sureb.
+* [Fotosüntees](https://wikipedia.org/wiki/Photosynthesis) – taimed kasutavad vett, süsinikdioksiidi ja valgust keemilise reaktsiooni käigus süsivesikute ning hapniku tootmiseks.
+* [Transpiratsioon](https://wikipedia.org/wiki/Transpiration) – taimed kasutavad vett, et süsinikdioksiid õhust lehtedes olevate pooride kaudu taime pääseks. See protsess aitab ka toitaineid taimes laiali kanda ja taime jahutada, sarnaselt sellele, kuidas inimesed higistavad.
+* Ehitus – taimed vajavad vett ka oma struktuuri säilitamiseks; nende massist moodustab vesi 90% (inimestel on seevastu vaid 60%). Vesi hoiab rakud jäigana. Kui taimel pole piisavalt vett, närbub ta ja lõpuks sureb.
 
-![Vesi imendub taime juurte kaudu ja kantakse taime sees, kasutades seda fotosünteesiks ja struktuuri säilitamiseks](../../../../../translated_images/et/transpiration.b735aa34e4372e65.webp)
+![Taim imab vee juurte kaudu ning kannab seda mööda taime laiali, kasutades seda fotosünteesiks ja oma struktuuri säilitamiseks](../../../../../translated_images/et/transpiration.b735aa34e4372e65.webp)
 
-✅ Uuri: kui palju vett kaotatakse transpiratsiooni käigus?
+✅ Uuri järele: kui palju vett kaob transpiratsiooni käigus?
 
-Juurestik varustab taime veega mulla niiskusest, kus taim kasvab. Kui mullas on liiga vähe vett, ei saa taim piisavalt vett kasvu jaoks; kui vett on liiga palju, ei saa juured piisavalt hapnikku, mis on vajalik nende funktsioneerimiseks. See viib juurte hukkumiseni ja taim ei saa piisavalt toitaineid ellujäämiseks.
+Juurestik saab vee mullaniiskusest, kus taim kasvab. Kui mullas on vett liiga vähe, ei saa taim kasvamiseks piisavalt vett imada; kui vett on liiga palju, ei saa juured piisavalt hapnikku, mida nad toimimiseks vajavad. Selle tagajärjel juured surevad ja taim ei saa ellujäämiseks piisavalt toitaineid.
 
-Et põllumees saaks parima taimede kasvu, peab muld olema mitte liiga märg ega liiga kuiv. IoT seadmed võivad aidata, mõõtes mulla niiskust ja võimaldades põllumehel kasta ainult siis, kui vaja.
+Parima taimekasvu saavutamiseks peab muld olema parajalt niiske – mitte liiga märg ega liiga kuiv. IoT-seadmed saavad seda aidata, mõõtes mulla niiskust, nii et põllupidaja saab kasta ainult vajaduse korral.
 
 ### Mulla niiskuse mõõtmise viisid
 
-Mulla niiskuse mõõtmiseks on mitmeid erinevaid sensoreid:
+Mulla niiskuse mõõtmiseks saab kasutada mitut tüüpi andureid:
 
-* Takistuslik – takistuslik sensor sisaldab kahte sondi, mis sisestatakse mulda. Elektrivool saadetakse ühele sondile ja võetakse vastu teise poolt. Sensor mõõdab mulla takistust – kui palju vool väheneb teisel sondil. Vesi juhib elektrit hästi, seega mida suurem on mulla veesisaldus, seda väiksem on takistus.
+* Takistusandur – takistusanduril on kaks mulda pistetavat sondi. Ühele sondile juhitakse elektrivool ja teine võtab selle vastu. Seejärel mõõdab andur mulla takistust ehk seda, kui palju vool teise sondini jõudes väheneb. Vesi juhib elektrit hästi, seega mida rohkem on mullas vett, seda väiksem on takistus.
 
-    ![Takistuslik mulla niiskuse sensor](../../../../../translated_images/et/resistive-soil-moisture-sensor.728a138a3d109e06.webp)
+    ![Takistusanduriga mulla niiskuse andur](../../../../../translated_images/et/resistive-soil-moisture-sensor.728a138a3d109e06.webp)
 
-    > 💁 Takistusliku mulla niiskuse sensori saab ehitada, kasutades kahte metalltükki, näiteks naelu, mis on paigutatud paar sentimeetrit üksteisest, ja mõõtes nende vahel takistust multimeetriga.
+    > 💁 Takistusanduriga mulla niiskuse anduri saab valmistada kahest metallitükist, näiteks naeltest, mis on üksteisest paari sentimeetri kaugusel. Nendevahelist takistust saab mõõta multimeetriga.
 
-* Mahtuvuslik – mahtuvuslik niiskuse sensor mõõdab elektrilaengu hulka, mida saab salvestada positiivse ja negatiivse elektriplaadi vahel ehk [mahtuvust](https://wikipedia.org/wiki/Capacitance). Mulla mahtuvus muutub niiskustaseme muutudes ja seda saab teisendada pingeks, mida IoT seade saab mõõta. Mida niiskem muld, seda madalam pinge sensorist väljub.
+* Mahtuvusandur – mahtuvuslik niiskusandur mõõdab, kui palju elektrilaengut saab salvestada positiivse ja negatiivse elektriplaadi vahel ehk [mahtuvus](https://wikipedia.org/wiki/Capacitance). Mulla mahtuvus muutub koos niiskustasemega ning selle saab teisendada pingeks, mida IoT-seade saab mõõta. Mida niiskem on muld, seda madalam on väljundpinge.
 
-    ![Mahtuvuslik mulla niiskuse sensor](../../../../../translated_images/et/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+    ![Mahtuvuslik mulla niiskuse andur](../../../../../translated_images/et/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-Mõlemad sensorid on analoogsensorid, mis tagastavad pinge, et näidata mulla niiskust. Aga kuidas see pinge jõuab sinu koodini? Enne nende sensoritega edasi minemist vaatame, kuidas sensorid ja aktuaatorid suhtlevad IoT seadmetega.
+Mõlemad on analoogandurid, mis annavad mulla niiskust näitava pinge. Kuidas see pinge sinu koodini jõuab? Enne nende anduritega jätkamist vaatame, kuidas andurid ja täiturid IoT-seadmetega suhtlevad.
 
-## Kuidas sensorid suhtlevad IoT seadmetega
+## Andurite suhtlus IoT-seadmetega
 
-Nendes õppetundides oled õppinud mitmeid sensoreid ja aktuaatoreid, mis on suhelnud sinu IoT arenduskomplektiga, kui oled teinud füüsilisi riistvaralaboreid. Aga kuidas see suhtlus toimib? Kuidas muutub mulla niiskuse sensori takistusmõõtmine numbriks, mida saad koodis kasutada?
+Nendes õppetundides oled seni õppinud tundma mitmeid andureid ja täitureid. Kui oled teinud riistvaralaboreid, on need suhelnud sinu IoT arenduskomplektiga. Aga kuidas see suhtlus toimib? Kuidas saab mulla niiskuse anduri takistuse mõõtmisest arv, mida saab koodis kasutada?
 
-Enamiku sensorite ja aktuaatoritega suhtlemiseks on vaja riistvara ja suhtlusprotokolli – see on hästi määratletud viis andmete saatmiseks ja vastuvõtmiseks. Näiteks mahtuvuslik mulla niiskuse sensor:
+Enamiku andurite ja täituritega suhtlemiseks on vaja riistvara ja sideprotokolli – see on täpselt määratletud viis andmete saatmiseks ja vastuvõtmiseks. Võtame näiteks mahtuvusliku mulla niiskuse anduri:
 
-* Kuidas see sensor on ühendatud IoT seadmega?
-* Kui see mõõdab pinget, mis on analoogsignaal, siis vajab see ADC-d, et luua digitaalse väärtuse esitus, ja see väärtus saadetakse vahelduva pingena, et edastada 0-sid ja 1-sid – aga kui kaua iga bitt saadetakse?
-* Kui sensor tagastab digitaalse väärtuse, siis see on 0-de ja 1-de voog – jälle, kui kaua iga bitt saadetakse?
-* Kui pinge on kõrge 0,1 sekundit, kas see on üks 1-bitt, kaks järjestikust 1-bitti või 10?
-* Millal number algab? Kas `00001101` on 25 või on esimesed 5 bitti eelmise väärtuse lõpp?
+* Kuidas see andur IoT-seadmega ühendatakse?
+* Kui see mõõdab pinget ehk analoogsignaali, vajab see ADC-d, mis teisendab väärtuse digitaalseks esituseks. See väärtus saadetakse vahelduva pingena, et edastada nulle ja ühtesid – aga kui kaua iga bitt saadetakse?
+* Kui andur tagastab digitaalväärtuse, on see nullide ja ühtede jada. Kui kaua iga bitt jälle saadetakse?
+* Kui pinge on kõrge 0,1 sekundit, kas see tähendab ühte 1-bitti, kahte järjestikust 1-bitti või kümmet?
+* Millal see arv algab? Kas `00001101` 25 või on esimesed 5 bitti eelmise väärtuse lõpp?
 
-Riistvara tagab füüsilise ühenduvuse, mille kaudu andmed saadetakse, ja erinevad suhtlusprotokollid tagavad, et andmed saadetakse või vastu võetakse õigesti, et neid saaks tõlgendada.
+Riistvara tagab füüsilise ühenduse, mille kaudu andmeid saadetakse; eri sideprotokollid tagavad, et andmeid saadetakse või võetakse vastu õigel viisil, nii et neid saab tõlgendada.
 
-### Üldotstarbelised sisend-väljund (GPIO) pinnid
+### Üldotstarbeline sisend/väljund (GPIO) viigud
 
-GPIO on komplekt pinne, mida saab kasutada riistvara ühendamiseks IoT seadmega, ja need on sageli saadaval IoT arenduskomplektides, nagu Raspberry Pi või Wio Terminal. Sa saad kasutada erinevaid suhtlusprotokolle, mida selles osas käsitletakse, GPIO pinne kaudu. Mõned GPIO pinnid tagavad pinge, tavaliselt 3,3V või 5V, mõned pinnid on maandus, ja teised saab programmeerimise teel seadistada kas pinge saatmiseks (väljund) või vastuvõtmiseks (sisend).
+GPIO on viikude komplekt, mille abil saab riistvara IoT-seadmega ühendada. Need on sageli olemas IoT arenduskomplektides, nagu Raspberry Pi või Wio Terminal. GPIO-viikude kaudu saab kasutada mitmesuguseid selles jaotises käsitletavaid sideprotokolle. Mõni GPIO-viik annab pinget, tavaliselt 3,3 V või 5 V, mõned viigud on maandusega ühendatud ning teised saab programmiliselt seadistada kas pinget väljastama (väljundina)või pinget vastu võtma (sisendina).
 
-> 💁 Elektriahel peab ühendama pinge maandusega läbi kasutatava vooluringi. Võid mõelda pingest kui aku positiivsest (+) klemmist ja maandusest kui negatiivsest (-) klemmist.
+> 💁 Elektriahelas peab kasutatava vooluahela kaudu olema ühendus pinge ja maanduse vahel. Pinget võib mõelda kui aku positiivset (+ve) klemmi ja maandust kui aku negatiivset (-ve) klemmi.
 
-Sa saad kasutada GPIO pinne otse mõne digitaalse sensori ja aktuaatoriga, kui sind huvitavad ainult sisse- või väljalülitatud väärtused – sisse lülitatud tähistatakse kui kõrge, välja lülitatud kui madal. Näiteks:
+Mõne digitaalse anduri ja täituriga saab GPIO-viike otse kasutada, kui sind huvitavad ainult sisse- ja väljalülitatud olekud – sisselülitatud olekut nimetatakse kõrgeks ning väljalülitatud olekut madalaks. Näiteks:
 
-* Nupp. Sa saad ühendada nupu 5V pinni ja sisendiks seadistatud pinni vahel. Kui vajutad nuppu, lõpetab see vooluringi 5V pinni, nupu ja sisendpinni vahel. Koodist saad lugeda sisendpinni pinget ja kui see on kõrge (5V), siis nupp on vajutatud; kui see on madal (0V), siis nupp pole vajutatud. Pidage meeles, et tegelikku pinget ennast ei loeta, selle asemel saad digitaalse signaali 1 või 0, sõltuvalt sellest, kas pinge ületab läve või mitte.
+* Nupp. Nupu saab ühendada 5 V viigu ja sisendiks seadistatud viigu vahele. Nupu vajutamisel tekib vooluahel 5 V viigu, nupu ja sisendviigu vahel. Koodist saab lugeda sisendviigu pinget: kui see on kõrge (5 V) siis on nupp alla vajutatud; kui see on madal (0 V) siis pole nuppu vajutatud. Pea meeles, et pinget ennast ei loeta, vaid saad digitaalse signaali 1 või 0 olenevalt sellest, kas pinge ületab läviväärtuse või mitte.
 
-    ![Nupp saadab 5 volti. Kui seda ei vajutata, tagastab see 0 volti ehk 0; kui vajutatakse, tagastab see 5 volti ehk 1](../../../../../translated_images/et/button-with-digital.3749edea8eb885af.webp)
+    ![Nupule antakse 5 volti. Kui nuppu ei vajutata, on väljund 0 volti ehk 0; vajutamisel on väljund 5 volti ehk 1](../../../../../translated_images/et/button-with-digital.3749edea8eb885af.webp)
 
-* LED. Sa saad ühendada LED-i väljundpinni ja maanduspinni vahel (kasutades takistit, muidu põletad LED-i läbi). Koodist saad seadistada väljundpinni kõrgeks ja see saadab 3,3V, luues vooluringi 3,3V pinni, LED-i ja maanduspinni vahel. See süütab LED-i.
+* LED. LED-i saab ühendada väljundviigu ja maandusviigu vahele (kasutades takistit, muidu põleb LED läbi). Koodist saab seadistada väljundviigu kõrgeks, mille tulemusel saadetakse 3,3 V ja tekib vooluahel 3,3 V viigu, LED-i ja maandusviigu vahel. LED süttib.
 
-    ![LED-i saadetakse signaal 1 (3,3V), mis süütab LED-i. Kui saadetakse 0 (0V), LED ei sütti.](../../../../../translated_images/et/led-digital-control.13b9be14077ea49f.webp)
+    ![LED-ile saadetakse signaal 0 (3,3 V), mis paneb LED-i põlema. Kui sellele saadetakse 0 (0 V), siis LED ei põle.](../../../../../translated_images/et/led-digital-control.13b9be14077ea49f.webp)
 
-Täpsemate sensorite jaoks saad kasutada GPIO pinne digitaalsete andmete saatmiseks ja vastuvõtmiseks otse digitaalsete sensorite ja aktuaatoritega või kontrollerplaatide kaudu, millel on ADC-d ja DAC-d analoogsensorite ja -aktuaatoritega suhtlemiseks.
+Keerukamate andurite puhul saab GPIO-viikude abil digitaalsete andurite ja täituritega otse digitaalseid andmeid saata ja vastu võtta või kasutada ADC-de ja DAC-idega kontrollerplaate analooganduritega ja täituritega suhtlemiseks.
 
-> 💁 Kui kasutad Raspberry Pi-d nendes laborites, siis Grove Base Hat sisaldab riistvara analoogsensorite signaalide digitaalseks teisendamiseks, et saata GPIO pinne kaudu.
+> 💁 Kui kasutad nendes laborites Raspberry Pi-d, on Grove Base Hatil riistvara, mis teisendab analoogandurite signaalid digitaalseks, et need GPIO kaudu edastada.
 
-✅ Kui sul on IoT seade GPIO pinne, leia need pinnid ja otsi diagramm, mis näitab, millised pinnid on pinge, maandus või programmeeritavad.
+✅ Kui sinu IoT-seadmel on GPIO-viigud, leia need üles ja otsi skeem, mis näitab, millised viigud on pinge, maanduse või programmeeritava funktsiooniga.
 
-### Analoogpinnid
+### Analoogviigud
 
-Mõned seadmed, nagu Arduino, pakuvad analoogpinne. Need on samad kui GPIO pinnid, kuid lisaks digitaalsele signaalile toetavad nad analoogsignaali. Tavaliselt on analoogpinnil ADC, mis teisendab pinget vahemikus 0–1,023.
+Mõnel seadmel, näiteks Arduino seadmetel, on analoogviigud. Need sarnanevad GPIO-viikudega, kuid toetavad ainult digitaalsignaali asemel ka ADC-d, mis teisendab pingeväärtused arvudeks. Tavaliselt on ADC eraldusvõime 10 bitti, mis tähendab, et see teisendab pinged väärtusteks vahemikus 0–1023.
 
-Näiteks 3,3V plaadil, kui sensor tagastab 3,3V, siis tagastatav väärtus oleks 1,023. Kui tagastatav pinge on 1,65V, siis tagastatav väärtus on 511.
+Näiteks 3,3 V plaadil annab andur 3,3 V tagastamisel väärtuseks 1023. Kui tagastatav pinge on 1,65 V, on väärtus 511.
 
-![Mulla niiskuse sensor saadab 3,3V ja tagastab 1,65V ehk lugemise 511](../../../../../translated_images/et/analog-sensor-voltage.3b6f315392247399.webp)
+![Mulla niiskuse andur väljastab 3,3 V ja tagastab 1,65 V ehk mõõtetulemuse 511](../../../../../translated_images/et/analog-sensor-voltage.3b6f315392247399.webp)
 
-> 💁 Tagasi öölambi juurde – õppetund 3, valgusandur tagastas väärtuse vahemikus 0–1,023. Kui kasutad Wio Terminali, oli sensor ühendatud analoogpinniga. Kui kasutad Raspberry Pi-d, siis oli sensor ühendatud analoogpinniga baasmütsil, millel on integreeritud ADC, et suhelda GPIO pinne kaudu. Virtuaalne seade oli seadistatud saatma väärtust vahemikus 0–1,023, et simuleerida analoogpinni.
+> 💁 Eelmises, öölambi 3. õppetunnis tagastas valgusandur väärtuse vahemikus 0–1023. Kui kasutad Wio Terminali, oli andur ühendatud analoogviiguga. Kui kasutad Raspberry Pi-d, oli andur ühendatud baasmooduli analoogviiguga, millel on GPIO kaudu suhtlemiseks integreeritud ADC. Virtuaalne seade oli seadistatud tagastama väärtusi vahemikus 0–1023, et analoogviiku simuleerida.
 
-Mulla niiskuse sensorid tuginevad pingetele, seega kasutavad nad analoogpinne ja annavad väärtusi vahemikus 0–1,023.
+Mulla niiskuse andurid põhinevad pingel, seega kasutavad need analoogviike ja annavad väärtusi vahemikus 0–1023.
 
-### Inter Integrated Circuit (I<sup>2</sup>C)
+### Integraallülitustevaheline  (I<sup>2</sup>C)
 
-I<sup>2</sup>C, hääldatakse *I-ruut-C*, on mitme kontrolleri ja mitme perifeerse seadme protokoll, kus kõik ühendatud seadmed võivad toimida kontrolleri või perifeerse seadmena, suheldes I<sup>2</sup>C siini kaudu (kommunikatsioonisüsteem, mis edastab andmeid). Andmed saadetakse adresseeritud pakettidena, kus iga pakett sisaldab ühendatud seadme aadressi, kellele see on mõeldud.
+I<sup>2</sup>C, mida hääldatakse *I-ruudus-C*, on mitme kontrolleri ja mitme välisseadmega protokoll, milles iga ühendatud seade saab toimida kontrolleri või välisseadmena ning suhelda üle I<sup>2</sup>C-siini (– see on andmeid edastava sidesüsteemi nimetus). Andmed saadetakse adresseeritud pakettidena, millest igaüks sisaldab selle ühendatud seadme aadressi, millele pakett on mõeldud.
 
-> 💁 Seda mudelit nimetati varem master/slave, kuid seda terminoloogiat hakatakse loobuma seoses selle seotusega orjandusega. [Avatud lähtekoodiga riistvara assotsiatsioon on võtnud kasutusele kontroller/perifeerne](https://www.oshwa.org/a-resolution-to-redefine-spi-signal-names/), kuid võid endiselt näha viiteid vanale terminoloogiale.
+> 💁 Seda mudelit nimetati varem ülemaks/ja alluvaks, kuid sellest terminoloogiast loobutakse, kuna seda seostatakse orjusega. Organisatsioon [Open Source Hardware Association on kasutusele võtnud terminid kontroller/ja välisseade](https://www.oshwa.org/a-resolution-to-redefine-spi-signal-names/), kuid vanale terminoloogiale võib veel viiteid kohata.
 
-Seadmetel on aadress, mida kasutatakse, kui nad ühenduvad I<sup>2</sup>C siini, ja see on tavaliselt seadmesse kõvakoodiga. Näiteks igal Grove sensoril Seeedilt on sama aadress, seega kõigil valgusanduritel on sama aadress, kõigil nuppudel on sama aadress, mis erineb valgusanduri aadressist. Mõnel seadmel on võimalus aadressi muuta, muutes hüppaja seadeid või jootes kontakte kokku.
+Seadmetel on aadress, mida kasutatakse I<sup>2</sup>C-siiniga ühenduse loomisel. Tavaliselt on see seadmesse püsivalt programmeeritud. Näiteks on kõigil sama tüüpi Seeedi Grove’i anduritel sama aadress, seega on kõigil valgusanduritel sama aadress ja kõigil nuppudel omavahel sama aadress, mis erineb valgusanduri aadressist. Mõnel seadmel saab aadressi muuta džemprite seadistamise või viikude kokkujootmise teel.
 
-I<sup>2</sup>C sisaldab siini, mis koosneb kahest peamisest juhtmest, koos kahe toitejuhtmega:
+I<sup>2</sup>C-l on siin, mis koosneb kahest põhijuhtmest ja kahest toitejuhtmest:
 
-| Juhe | Nimi | Kirjeldus |
+| Juhe | Nimetus | Kirjeldus |
 | ---- | --------- | ----------- |
-| SDA | Serial Data | See juhe on andmete saatmiseks seadmete vahel. |
-| SCL | Serial Clock | See juhe saadab kellasignaali kiirusel, mille määrab kontroller. |
-| VCC | Voltage common collector | Seadmete toiteallikas. See on ühendatud SDA ja SCL juhtmetega, et tagada nende toide tõmbetakisti kaudu, mis lülitab signaali välja, kui ükski seade pole kontroller. |
-| GND | Ground | Tagab elektriahela ühise maanduse. |
+| SDA | Jadaandmed | Seda juhet kasutatakse seadmetevaheliste andmete saatmiseks. |
+| SCL | Jadatakts | See juhe edastab kontrolleri määratud sagedusega taktsignaali. |
+| VCC | Ühine toitepinge | Seadmete toiteallikas. See ühendatakse SDA- ja SCL-juhtmetega, et anda seadmetele toidet tõmbetakisti kaudu, mis lülitab signaali välja, kui ükski seade pole kontroller. |
+| GND | Maandus | See tagab elektriahelale ühise maanduse. |
 
-![I2C siin, millele on ühendatud 3 seadet SDA ja SCL juhtmetega, jagades ühist maandusjuhet](../../../../../translated_images/et/i2c.83da845dde02256b.webp)
+![I2C-siin, mille SDA- ja SCL-juhtmetega on ühendatud kolm seadet ning millel on ühine maandusjuhe](../../../../../translated_images/et/i2c.83da845dde02256b.webp)
 
-Andmete saatmiseks annab üks seade käivitusseisundi, et näidata, et see on valmis andmeid saatma. Seejärel muutub see kontrolleriks. Kontroller saadab seadme aadressi, kellega ta soovib suhelda, koos teatega, kas ta soovib andmeid lugeda või kirjutada. Pärast andmete edastamist saadab kontroller lõpetamisseisundi, et näidata, et ta on lõpetanud. Pärast seda võib teine seade muutuda kontrolleriks ja andmeid saata või vastu võtta.
-I<sup>2</sup>C-l on kiiruspiirangud, kus on kolm erinevat režiimi, mis töötavad fikseeritud kiirustel. Kõige kiirem on High Speed režiim, mille maksimaalne kiirus on 3,4 Mbps (megabitti sekundis), kuigi väga vähesed seadmed toetavad seda kiirust. Näiteks Raspberry Pi on piiratud kiirusega Fast Mode, mille kiirus on 400 Kbps (kilobitti sekundis). Standard Mode töötab kiirusega 100 Kbps.
+Andmete saatmiseks annab üks seade alustustingimuse, et näidata, et on valmis andmeid saatma. Seejärel saab sellest kontroller. Kontroller saadab seadme aadressi, millega ta soovib suhelda, ning märgib, kas ta soovib andmeid lugeda või kirjutada. Pärast andmete edastamist saadab kontroller lõpetustingimuse, mis näitab, et töö on tehtud. Seejärel saab mõni teine seade kontrolleriks hakata ning andmeid saata või vastu võtta.
 
-> 💁 Kui kasutate Raspberry Pi-d koos Grove Base hat'iga oma IoT riistvarana, näete plaadil mitmeid I<sup>2</sup>C pesasid, mida saab kasutada I<sup>2</sup>C sensoritega suhtlemiseks. Analoogsed Grove sensorid kasutavad samuti I<sup>2</sup>C-d koos ADC-ga, et saata analoogväärtusi digitaalandmetena, nii et valgussensor, mida kasutasite, simuleeris analoogpesa, kus väärtus saadeti üle I<sup>2</sup>C, kuna Raspberry Pi toetab ainult digitaalseid pesasid.
+I<sup>2</sup>C-l on kiiruspiirangud ja kolm eri režiimi, mis töötavad kindlatel kiirustel. Kiireim on suure kiiruse režiim, mille maksimaalne kiirus on 3,4 Mbps (megabitti sekundis), kuid väga vähesed seadmed toetavad seda kiirust. Näiteks on Raspberry Pi piiratud kiirrežiimiga, mille kiirus on 400 Kbps (kilobitti sekundis). Tavarežiimi kiirus on 100 Kbps.
+
+> 💁 Kui kasutate IoT-riistvarana Grove Base hatiga Raspberry Pi-d, näete plaadil mitut I<sup>2</sup>C-pesa, mille abil saate suhelda I<sup>2</sup>C-anduritega. Analoogsed Grove'i andurid kasutavad analoogväärtuste digitaalandmetena edastamiseks samuti I<sup>2</sup>C-d koos ADC-ga. Seega jäljendas teie kasutatud valgusandur analoogviiku, mille väärtus edastati I<sup>2</sup>C kaudu, kuna Raspberry Pi toetab ainult digitaalviike.
 
 ### Universaalne asünkroonne vastuvõtja-saatja (UART)
 
-UART hõlmab füüsilist vooluringi, mis võimaldab kahel seadmel suhelda. Igal seadmel on 2 suhtlemispesa - saatmine (Tx) ja vastuvõtmine (Rx), kus esimese seadme Tx-pesa on ühendatud teise seadme Rx-pesaga ja teise seadme Tx-pesa on ühendatud esimese seadme Rx-pesaga. See võimaldab andmeid saata mõlemas suunas.
+UART kasutab füüsilisi vooluahelaid, mis võimaldavad kahel seadmel suhelda. Igal seadmel on kaks sideviiku – edastusviik (Tx) ja vastuvõtuviik (Rx). Esimese seadme Tx-viik on ühendatud teise seadme Rx-viiguga ning teise seadme Tx-viik esimese seadme Rx-viiguga. See võimaldab andmeid mõlemas suunas edastada.
 
-* Seade 1 saadab andmeid oma Tx-pesast, mida seade 2 võtab vastu oma Rx-pesaga
-* Seade 1 võtab vastu andmeid oma Rx-pesast, mida seade 2 saadab oma Tx-pesast
+* Seade 1 edastab andmeid oma Tx-viigust ja seade 2 võtab need vastu oma Rx-viigul
+* Seade 1 võtab oma Rx-viigul vastu andmeid, mida seade 2 edastab oma Tx-viigust
 
-![UART, kus ühe kiibi Tx-pesa on ühendatud teise kiibi Rx-pesaga ja vastupidi](../../../../../translated_images/et/uart.d0dbd3fb9e3728c6.webp)
+![UART, kus ühe kiibi Tx-viik on ühendatud teise kiibi Rx-viiguga ja vastupidi](../../../../../translated_images/et/uart.d0dbd3fb9e3728c6.webp)
 
-> 🎓 Andmed saadetakse üks bitt korraga, mida nimetatakse *järjestikuseks* suhtluseks. Enamik operatsioonisüsteeme ja mikrokontrollereid omavad *järjestikpesi*, st ühendusi, mis suudavad saata ja vastu võtta järjestikandmeid, mis on teie koodile kättesaadavad.
+> 🎓 Andmed saadetakse ühe biti kaupa ning seda nimetatakse *jada-* sideks. Enamikul operatsioonisüsteemidel ja mikrokontrolleritel on *jadapordid*, ehk ühendused, mille kaudu saab kood saata ja vastu võtta jadaandmeid.
 
-UART-seadmetel on [baudimäär](https://wikipedia.org/wiki/Symbol_rate) (tuntud ka kui sümbolimäär), mis on kiirus, millega andmeid saadetakse ja vastu võetakse bittides sekundis. Tavaline baudimäär on 9600, mis tähendab, et igas sekundis saadetakse 9600 bitti (0-d ja 1-d) andmeid.
+UART-seadmetel on [edastuskiirus](https://wikipedia.org/wiki/Symbol_rate) (ehk sümbolikiirus), mis näitab andmete saatmise ja vastuvõtmise kiirust bittides sekundis. Levinud edastuskiirus on 9600, mis tähendab, et sekundis saadetakse 9600 bitti ehk (0-e ja 1-e) koosnevaid andmeid.
 
-UART kasutab algus- ja lõpubitte - see tähendab, et see saadab algusbiti, et näidata, et hakkab saatma baiti (8 bitti) andmeid, ja seejärel lõpubiti pärast 8 biti saatmist.
+UART kasutab algus- ja lõpubitte: saadetakse algusbitt, mis näitab, et kohe saadetakse bait ehk (8 bitti) andmeid, ja pärast 8 biti saatmist saadetakse lõpubitt.
 
-UART-i kiirus sõltub riistvarast, kuid isegi kõige kiiremad rakendused ei ületa 6,5 Mbps (megabitti sekundis ehk miljoneid bitte, 0 või 1, saadetakse sekundis).
+UART-i kiirus sõltub riistvarast, kuid isegi kiireimad teostused ei ületa 6,5 Mbps (megabitti sekundis ehk miljoneid sekundi jooksul saadetavaid bitte (0 või 1)).
 
-UART-i saab kasutada GPIO-pesade kaudu - saate määrata ühe pesa Tx-ks ja teise Rx-ks, seejärel ühendada need teise seadmega.
+UART-i saab kasutada GPIO-viikude kaudu: määra üks viik Tx-iks ja teine Rx-iks ning ühenda need seejärel teise seadmega.
 
-> 💁 Kui kasutate Raspberry Pi-d koos Grove Base hat'iga oma IoT riistvarana, näete plaadil UART-pesa, mida saab kasutada sensoritega suhtlemiseks, mis kasutavad UART-protokolli.
+> 💁 Kui kasutate IoT-riistvarana Grove Base hatiga Raspberry Pi-d, näete plaadil UART-pesa, mille abil saate suhelda UART-protokolli kasutavate anduritega.
 
-### Järjestikperifeeria liides (SPI)
+### Jada-välisseadme liides (SPI)
 
-SPI on loodud suhtlemiseks lühikestel vahemaadel, näiteks mikrokontrolleri ja salvestusseadme, nagu välkmälu, vahel. See põhineb kontrolleri/perifeeria mudelil, kus üks kontroller (tavaliselt IoT-seadme protsessor) suhtleb mitme perifeeriaga. Kontroller juhib kõike, valides perifeeria ja saates või küsides andmeid.
+SPI on mõeldud lähikaugusel sidepidamiseks, näiteks mikrokontrolleri ja salvestusseadme, näiteks välkmälu vahel. See põhineb kontrolleri/ja välisseadme mudelil, kus on üks kontroller (tavaliselt IoT-seadme protsessor) ning mitu välisseadet. Kontroller juhib kõike, valides välisseadme ning saates või küsides andmeid.
 
-> 💁 Nagu I<sup>2</sup>C puhul, on terminid kontroller ja perifeeria hiljutised muudatused, seega võite endiselt näha vanemaid termineid.
+> 💁 Nagu I<sup>2</sup>C puhul on terminid „kontroller“ ja „välisseade“ hiljuti kasutusele võetud, seega võite kohata ka vanemaid termineid.
 
-SPI kontrollerid kasutavad 3 juhtme, koos ühe lisajuhtmega perifeeria kohta. Perifeeriad kasutavad 4 juhtme. Need juhtmed on:
+SPI-kontrollerid kasutavad kolme juhet ning iga välisseadme kohta veel üht lisajuhet. Välisseadmed kasutavad nelja juhet. Need juhtmed on järgmised:
 
 | Juhe | Nimi | Kirjeldus |
 | ---- | --------- | ----------- |
-| COPI | Kontrolleri väljund, perifeeria sisend | See juhe on andmete saatmiseks kontrollerist perifeeriasse. |
-| CIPO | Kontrolleri sisend, perifeeria väljund | See juhe on andmete saatmiseks perifeeriast kontrollerisse. |
-| SCLK | Järjestikkell | See juhe saadab kellasignaali kiirusel, mille määrab kontroller. |
-| CS   | Kiibi valik | Kontrolleril on mitu juhet, üks perifeeria kohta, ja iga juhe ühendub vastava perifeeria CS juhtmega. |
+| COPI | Kontrolleri väljund, välisseadme sisend | Selle juhtme kaudu saadetakse andmeid kontrollerist välisseadmesse. |
+| CIPO | Kontrolleri sisend, välisseadme väljund | Selle juhtme kaudu saadetakse andmeid välisseadmest kontrollerisse. |
+| SCLK | Jadatakts | Selle juhtme kaudu saadetakse kontrolleri määratud sagedusega taktsignaal. |
+| CS   | Kiibi valik | Kontrolleril on mitu juhet, üks iga välisseadme jaoks, ning iga juhe ühendub vastava välisseadme CS-juhtmega. |
 
-![SPI ühe kontrolleri ja kahe perifeeriaga](../../../../../translated_images/et/spi.297431d6f98b386b.webp)
+![SPI ühe kontrolleri ja kahe välisseadmega](../../../../../translated_images/et/spi.297431d6f98b386b.webp)
 
-CS juhet kasutatakse ühe perifeeria korraga aktiveerimiseks, suheldes COPI ja CIPO juhtmete kaudu. Kui kontroller peab perifeeriat vahetama, deaktiveerib ta CS juhtme, mis on ühendatud praegu aktiivse perifeeriaga, ja seejärel aktiveerib juhtme, mis on ühendatud perifeeriaga, millega ta soovib järgmisena suhelda.
+CS-juhet kasutatakse ühe välisseadme kaupa aktiveerimiseks; side toimub COPI- ja CIPO-juhtmete kaudu. Kui kontroller peab välisseadet vahetama, deaktiveerib ta praegu aktiivse välisseadmega ühendatud CS-juhtme ja aktiveerib seejärel juhtme, mis on ühendatud järgmise välisseadmega, millega ta soovib suhelda.
 
-SPI on *täisdupleks*, mis tähendab, et kontroller saab samaaegselt andmeid saata ja vastu võtta samast perifeeriast, kasutades COPI ja CIPO juhtmeid. SPI kasutab SCLK juhtmel kellasignaali, et hoida seadmeid sünkroonis, seega ei vaja see nagu UART-i puhul algus- ja lõpubitte.
+SPI on *täisdupleksne*, ehk kontroller saab sama välisseadmega COPI- ja CIPO-juhtmete kaudu samal ajal andmeid saata ja vastu võtta. SPI kasutab seadmete sünkroonis hoidmiseks SCLK-juhtme taktsignaali, mistõttu pole erinevalt otse UART-i kaudu saatmisest algus- ja lõpubitte vaja.
 
-SPI-l ei ole määratletud kiiruspiiranguid, rakendused suudavad sageli edastada mitmeid megabaite andmeid sekundis.
+SPI jaoks pole määratletud kiiruspiiranguid ning sageli suudavad teostused edastada mitu megabaiti andmeid sekundis.
 
-IoT arendajakomplektid toetavad sageli SPI-d mõne GPIO-pesa kaudu. Näiteks Raspberry Pi puhul saate kasutada GPIO-pesasid 19, 21, 23, 24 ja 26 SPI jaoks.
+IoT-arenduskomplektid toetavad sageli SPI-d mõne GPIO-viigu kaudu. Näiteks saab Raspberry Pi puhul kasutada SPI jaoks GPIO-viike 19, 21, 23, 24 ja 26.
 
-### Juhtmevaba
+### Juhtmeta side
 
-Mõned sensorid suudavad suhelda standardsete juhtmevabade protokollide kaudu, nagu Bluetooth (peamiselt Bluetooth Low Energy ehk BLE), LoRaWAN (madala energiatarbega pika vahemaa võrguprotokoll) või WiFi. Need võimaldavad kaugandureid, mis ei ole füüsiliselt IoT-seadmega ühendatud.
+Mõned andurid saavad suhelda standardsete juhtmeta protokollide, näiteks Bluetoothi kaudu (peamiselt Bluetooth Low Energy ehk BLE kaudu), LoRaWAN-i (( **Lo**ng **Ra**nge'i väikese energiatarbega sideprotokolli kaudu)või Wi-Fi kaudu. Need võimaldavad kasutada kaugandureid, mis pole IoT-seadmega füüsiliselt ühendatud.
 
-Üks selline näide on kaubanduslikud pinnase niiskuse sensorid. Need mõõdavad niiskust põllul ja saadavad andmed LoRaWAN-i kaudu keskseadmesse, mis töötleb andmeid või saadab need Internetti. See võimaldab sensoril olla IoT-seadmest, mis andmeid haldab, eemal, vähendades energiatarbimist ja vajadust suurte WiFi-võrkude või pikkade kaablite järele.
+Üks näide on kaubanduslikud mulla niiskusandurid. Need mõõdavad põllul mulla niiskust ja saadavad seejärel andmed LoRaWAN-i kaudu jaoturisse, mis töötleb andmeid või saadab need internetti. Nii saab andur paikneda andmeid haldavast IoT-seadmest eemal, mis vähendab energiatarvet ning suurte Wi-Fi-võrkude või pikkade kaablite vajadust.
 
-BLE on populaarne arenenud sensorite jaoks, nagu näiteks fitness-jälgijad, mis töötavad randmel. Need kombineerivad mitmeid sensoreid ja saadavad sensorite andmed IoT-seadmesse, näiteks teie telefoni, BLE kaudu.
+BLE on populaarne täiustatud andurites, näiteks randmel kantavates aktiivsusmonitorides. Need ühendavad mitu andurit ja saadavad anduriandmed BLE kaudu IoT-seadmesse, näiteks telefoni.
 
-✅ Kas teil on Bluetooth-sensoreid enda juures, kodus või koolis? Need võivad hõlmata temperatuuriandureid, kohalolekuandureid, seadme jälgijaid ja fitness-seadmeid.
+✅ Kas sul on enda juures, kodus või koolis Bluetooth-andureid? Nende hulka võivad kuuluda temperatuuriandurid, kohaloluandurid, seadmejälgijad ja treeningseadmed.
 
-Üks populaarne viis kaubanduslike seadmete ühendamiseks on Zigbee. Zigbee kasutab WiFi-d, et moodustada seadmete vahel võrgusilma, kus iga seade ühendub võimalikult paljude lähedal asuvate seadmetega, moodustades suure hulga ühendusi nagu ämblikuvõrk. Kui üks seade soovib saata sõnumi Internetti, saab ta selle saata lähimatele seadmetele, mis edastavad selle edasi teistele lähedal asuvatele seadmetele ja nii edasi, kuni see jõuab koordinaatorini ja saab Internetti saata.
+Üks populaarne viis kaubanduslike seadmete ühendamiseks on Zigbee. Zigbee kasutab seadmete vahel võrkude moodustamiseks Wi-Fi-t; iga seade ühendub võimalikult paljude lähedalasuvate seadmetega, luues suure hulga ämblikuvõrku meenutavaid ühendusi. Kui seade soovib sõnumi internetti saata, saab ta edastada selle lähimale seadmele, mis saadab selle edasi teistele lähedalasuvatele seadmetele, kuni see jõuab koordinaatorini ja saadetakse internetti.
 
-> 🐝 Nimi Zigbee viitab mesilaste tantsule pärast nende naasmist tarusse.
+> 🐝 Nimi Zigbee viitab meemesilaste tantsule, millega nad pärast tarusse naasmist teistele mesilastele teavet edastavad.
 
-## Mõõda pinnase niiskustaset
+## Mõõda mulla niiskust
 
-Pinnase niiskustaset saab mõõta pinnase niiskuse sensori, IoT-seadme ja toataime või lähedal asuva pinnaseplatsi abil.
+Mulla niiskust saab mõõta mulla niiskusanduri, IoT-seadme ning toataime või lähedal asuva mullalapi abil.
 
-### Ülesanne - mõõda pinnase niiskust
+### Ülesanne – mulla niiskuse mõõtmine
 
-Töötage läbi vastav juhend, et mõõta pinnase niiskust oma IoT-seadme abil:
+Mulla niiskuse mõõtmiseks IoT-seadmega järgi sobivat juhendit:
 
-* [Arduino - Wio Terminal](wio-terminal-soil-moisture.md)
-* [Üheplaadiarvuti - Raspberry Pi](pi-soil-moisture.md)
-* [Üheplaadiarvuti - Virtuaalne seade](virtual-device-soil-moisture.md)
+* [Arduino – Wio Terminal](wio-terminal-soil-moisture.md)
+* [Ühe pardaarvutiga arvuti – Raspberry Pi](pi-soil-moisture.md)
+* [Ühe pardaarvutiga arvuti – virtuaalne seade](virtual-device-soil-moisture.md)
 
-## Sensori kalibreerimine
+## Andurite kalibreerimine
 
-Sensorid tuginevad elektriliste omaduste, nagu takistus või mahtuvus, mõõtmisele.
+Andurid mõõdavad elektrilisi omadusi, näiteks takistust või mahtuvust.
 
-> 🎓 Takistus, mõõdetuna oomides (Ω), näitab, kui palju vastupanu on elektrivoolul, mis läbib midagi. Kui materjalile rakendatakse pinget, sõltub voolu hulk, mis sellest läbi läheb, materjali takistusest. Lisateavet leiate [elektrilise takistuse Wikipedia lehelt](https://wikipedia.org/wiki/Electrical_resistance_and_conductance).
+> 🎓 Takistus, mõõdetuna oomides (Ω) näitab, kui tugevalt miski takistab elektrivoolu liikumist. Kui materjalile rakendada pinget, sõltub seda läbiva voolu hulk materjali takistusest. Lisateavet leiad Vikipeedia lehelt [„Elektritakistus“](https://wikipedia.org/wiki/Electrical_resistance_and_conductance).
 
-> 🎓 Mahtuvus, mõõdetuna faradites (F), näitab komponendi või vooluringi võimet koguda ja salvestada elektrienergiat. Lisateavet mahtuvuse kohta leiate [mahtuvuse Wikipedia lehelt](https://wikipedia.org/wiki/Capacitance).
+> 🎓 Mahtuvus, mõõdetuna faradites (F), näitab komponendi või vooluahela võimet elektrienergiat koguda ja salvestada. Lisateavet mahtuvuse kohta leiad Vikipeedia lehelt [„Mahtuvus“](https://wikipedia.org/wiki/Capacitance).
 
-Need mõõtmised ei ole alati kasulikud - kujutage ette temperatuuriandurit, mis annab teile mõõtmise 22,5 kΩ! Selle asemel tuleb mõõdetud väärtus teisendada kasulikuks ühikuks, kalibreerides selle - see tähendab mõõdetud väärtuste sobitamist mõõdetud suurusega, et võimaldada uute mõõtmiste teisendamist õigesse ühikusse.
+Need mõõtmised pole alati kasulikud – kujutle temperatuuriandurit, mis annab näiduks 22,5 kΩ.! Selle asemel tuleb mõõdetud väärtus kalibreerimise teel kasulikuks ühikuks teisendada. See tähendab mõõdetud väärtuste vastavusse viimist mõõdetava suurusega, et uusi mõõtmistulemusi saaks teisendada õigesse ühikusse.
 
-Mõned sensorid on eelkalibreeritud. Näiteks temperatuuriandur, mida kasutasite eelmises tunnis, oli juba kalibreeritud, et see saaks tagastada temperatuuri mõõtmise °C-s. Tehases puutus esimene sensor kokku mitmesuguste teadaolevate temperatuuridega ja mõõdeti takistust. Seda kasutati seejärel arvutuse loomiseks, mis suudab teisendada mõõdetud väärtuse Ω-st (takistuse ühik) °C-ks.
+Mõned andurid on tehases kalibreeritud. Näiteks eelmises õppetunnis kasutatud temperatuuriandur oli juba kalibreeritud, nii et see suutis väljastada temperatuuri °C-des. Tehases puututakse esimest andurit kokku mitme teadaoleva temperatuuriga ja mõõdetakse takistust. Selle põhjal koostatakse arvutusvalem, mis teisendab mõõdetud väärtuse ühikust Ω (takistuse ühikust) °C-ks.
 
-> 💁 Valem takistuse arvutamiseks temperatuurist on [Steinhart–Hart'i võrrand](https://wikipedia.org/wiki/Steinhart–Hart_equation).
+> 💁 Temperatuuri põhjal takistuse arvutamise valemit nimetatakse [Steinharti–Harti võrrandiks](https://wikipedia.org/wiki/Steinhart–Hart_equation).
 
-### Pinnase niiskuse sensori kalibreerimine
+### Mulla niiskusanduri kalibreerimine
 
-Pinnase niiskust mõõdetakse gravimeetrilise või mahulise veesisalduse abil.
+Mulla niiskust mõõdetakse gravimeetrilise või volumetrilise veesisaldusena.
 
-* Gravimeetriline on vee kaal pinnase ühiku kaalu kohta, mõõdetuna kilogrammides vett kilogrammi kuiva pinnase kohta
-* Mahuline on vee maht pinnase ühiku mahu kohta, mõõdetuna kuupmeetrites vett kuupmeetrites kuiva pinnase kohta
+* Gravimeetriline veesisaldus on mõõdetud vee mass mullaühiku massi kohta ehk vee kilogrammide arv kuiva mulla kilogrammi kohta
+* Volumetriline veesisaldus on mõõdetud vee ruumala mullaühiku ruumala kohta ehk vee kuupmeetrite arv kuiva mulla kuupmeetri kohta
 
-> 🇺🇸 Ameeriklaste jaoks, tänu ühikute järjepidevusele, saab neid mõõta naelades kilogrammide asemel või kuupjalgades kuupmeetrite asemel.
+> 🇺🇸 Ameeriklased võivad ühikute ühtsuse tõttu kasutada kilogrammide asemel naelu ning kuupmeetrite asemel kuupjalgu.
 
-Pinnase niiskuse sensorid mõõdavad elektrilist takistust või mahtuvust - see varieerub mitte ainult pinnase niiskuse, vaid ka pinnase tüübi järgi, kuna pinnase komponendid võivad muuta selle elektrilisi omadusi. Ideaalis tuleks sensorid kalibreerida - see tähendab sensori näitude võrdlemist teaduslikuma lähenemisviisi abil saadud mõõtmistega. Näiteks labor võib arvutada gravimeetrilise pinnase niiskuse, kasutades konkreetse põllu proove paar korda aastas, ja neid numbreid kasutatakse sensori kalibreerimiseks, sobitades sensori näidu gravimeetrilise pinnase niiskusega.
+Mulla niiskusandurid mõõdavad elektritakistust või mahtuvust. Need omadused sõltuvad nii mulla niiskusest kui ka mullatüübist, sest mulla koostisosad võivad muuta selle elektrilisi omadusi. Ideaalis tuleks andurid kalibreerida: võtta andurilt näidud ja võrrelda neid teaduslikuma meetodiga saadud mõõtmistulemustega. Näiteks saab labor arvutada gravimeetrilise mulla niiskuse konkreetse põllu proovidest, mida võetakse mitu korda aastas; nende arvude abil saab andurit kalibreerida, viies anduri näidud vastavusse gravimeetrilise mulla niiskusega.
 
-![Graafik pingest vs pinnase niiskusesisaldus](../../../../../translated_images/et/soil-moisture-to-voltage.df86d80cda158700.webp)
+![Graafik, mis näitab pinge sõltuvust mulla niiskusesisaldusest](../../../../../translated_images/et/soil-moisture-to-voltage.df86d80cda158700.webp)
 
-Ülaltoodud graafik näitab, kuidas sensorit kalibreerida. Pinge salvestatakse pinnaseproovi jaoks, mida seejärel mõõdetakse laboris, võrreldes niisket kaalu kuiva kaaluga (mõõtes kaalu märjana, seejärel kuivatades ahjus ja mõõtes kuivana). Kui on tehtud mõned mõõtmised, saab need graafikule joonistada ja punktidele sobitada joone. Seda joont saab seejärel kasutada pinnase niiskuse sensori näitude teisendamiseks IoT-seadme abil tegelikeks pinnase niiskuse mõõtmisteks.
+Ülaltoodud graafik näitab anduri kalibreerimist. Mullaproovi pinge mõõdetakse ning seejärel analüüsitakse proovi laboris, võrreldes selle niisket massi kuiva massiga (mõõtes esmalt märja proovi massi, kuivatades selle seejärel ahjus ja mõõtes kuiva proovi massi). Kui mõned mõõtmised on tehtud, saab need graafikule kanda ja punktidele joone sobitada. Seda joont saab seejärel kasutada IoT-seadme mulla niiskusanduri näitude teisendamiseks tegelikeks mulla niiskuse mõõtmistulemusteks.
 
-💁 Resistiivsete pinnase niiskuse sensorite puhul pinge suureneb, kui pinnase niiskus suureneb. Mahtuvuslike pinnase niiskuse sensorite puhul pinge väheneb, kui pinnase niiskus suureneb, seega nende graafikud kalduksid allapoole, mitte ülespoole.
+💁 Takistuslike mulla niiskusandurite puhul pinge suureneb koos mulla niiskuse suurenemisega. Mahtuvuslike mulla niiskusandurite puhul pinge aga väheneb mulla niiskuse suurenedes, mistõttu nende graafikud kulgeksid ülespoole tõusmise asemel allapoole.
 
-![Pinnase niiskuse väärtus, mis on graafikult interpoleeritud](../../../../../translated_images/et/soil-moisture-to-voltage-with-reading.681cb3e1f8b68caf.webp)
+![Graafikult interpoleeritud mulla niiskuse väärtus](../../../../../translated_images/et/soil-moisture-to-voltage-with-reading.681cb3e1f8b68caf.webp)
 
-Ülaltoodud graafik näitab pinnase niiskuse sensori pingemõõtmist ja järgides seda graafiku joonele, saab arvutada tegeliku pinnase niiskuse.
+Ülaltoodud graafik näitab mulla niiskusanduri pingenäitu. Järgides graafikul seda joone juurde, saab arvutada tegeliku mulla niiskuse.
 
-See lähenemisviis tähendab, et põllumees peab saama laborimõõtmisi ainult paar korda põllu jaoks, seejärel saab ta kasutada IoT-seadmeid pinnase niiskuse mõõtmiseks - oluliselt kiirendades mõõtmiste tegemise aega.
+Selle meetodi puhul peab põllumees tegema põllult vaid mõned laborimõõtmised, seejärel saab ta kasutada mulla niiskuse mõõtmiseks IoT-seadmeid – mõõtmiste tegemine muutub palju kiiremaks.
 
 ---
 
 ## 🚀 Väljakutse
 
-Resistiivsetel ja mahtuvuslikel pinnase niiskuse sensoritel on mitmeid erinevusi. Millised on need erinevused ja milline tüüp (kui üldse) on põllumehele parim kasutada? Kas see vastus muutub arenevate ja arenenud riikide vahel?
+Takistuslikel ja mahtuvuslikel mulla niiskusanduritel on mitu erinevust. Millised need erinevused on ja kumb tüüp (kui kumbki) sobib põllumehele paremini? Kas vastus erineb arengu- ja arenenud riikides?
 
-## Loengu järgne viktoriin
+## Loengujärgne viktoriin
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/12)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/12)
 
-## Ülevaade ja iseseisev õpe
+## Kordamine ja iseseisev õppimine
 
-Lugege sensorite ja täiturite kasutatava riistvara ja protokollide kohta:
+Tutvu andurites ja ajamites kasutatava riistvara ning protokollidega:
 
-* [GPIO Wikipedia leht](https://wikipedia.org/wiki/General-purpose_input/output)
-* [UART Wikipedia leht](https://wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)
-* [SPI Wikipedia leht](https://wikipedia.org/wiki/Serial_Peripheral_Interface)
-* [I<sup>2</sup>C Wikipedia leht](https://wikipedia.org/wiki/I²C)
-* [Zigbee Wikipedia leht](https://wikipedia.org/wiki/Zigbee)
+* [GPIO Vikipeedias](https://wikipedia.org/wiki/General-purpose_input/output)
+* [UART Vikipeedias](https://wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)
+* [SPI Vikipeedias](https://wikipedia.org/wiki/Serial_Peripheral_Interface)
+* [I<sup>2</sup>C Vikipeedias](https://wikipedia.org/wiki/I²C)
+* [Zigbee Vikipeedias](https://wikipedia.org/wiki/Zigbee)
 
 ## Ülesanne
 
-[Kalibreeri oma sensor](assignment.md)
+[Kalibreeri oma andur](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

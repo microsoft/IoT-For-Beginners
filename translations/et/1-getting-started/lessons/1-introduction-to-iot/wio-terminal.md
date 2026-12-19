@@ -1,89 +1,89 @@
 # Wio Terminal
 
-[Wio Terminal Seeed Studiosilt](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) on Arduino-ühilduv mikrokontroller, millel on sisseehitatud WiFi, mõned sensorid ja aktuaatorid ning pordid, et lisada rohkem sensoreid ja aktuaatoreid, kasutades riistvara ökosüsteemi nimega [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+Seeed Studiosi [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) on Arduino-ühilduv mikrokontroller, millesse on sisse ehitatud WiFi ning mõned andurid ja ajamid, samuti pordid täiendavate andurite ja ajamite lisamiseks riistvaraökosüsteemi abil, mida nimetatakse [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![Seeed Studios Wio Terminal](../../../../../translated_images/et/wio-terminal.b8299ee16587db9a.webp)
+![Seeed Studiose Wio Terminal](../../../../../translated_images/et/wio-terminal.b8299ee16587db9a.webp)
 
 ## Seadistamine
 
-Wio Terminali kasutamiseks peate oma arvutisse installima tasuta tarkvara. Enne WiFi-ühenduse loomist tuleb Wio Terminali püsivara uuendada.
+Wio Terminali kasutamiseks tuleb arvutisse installida tasuta tarkvara. Enne WiFi-ga ühenduse loomist tuleb ka Wio Terminali püsivara värskendada.
 
-### Ülesanne - seadistamine
+### Ülesanne – seadistamine
 
-Paigaldage vajalik tarkvara ja uuendage püsivara.
+Installige vajalik tarkvara ja värskendage püsivara.
 
-1. Installige Visual Studio Code (VS Code). See on redaktor, mida kasutate oma seadme koodi kirjutamiseks C/C++ keeles. Juhiste saamiseks VS Code'i installimiseks vaadake [VS Code'i dokumentatsiooni](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Installige Visual Studio Code (VS Code). See on redaktor, mida kasutate seadme koodi kirjutamiseks keeles C/C++. Paigaldusjuhised leiate [VS Code'i dokumentatsioonist](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-    > 💁 Teine populaarne IDE Arduino arendamiseks on [Arduino IDE](https://www.arduino.cc/en/software). Kui olete selle tööriistaga juba tuttav, võite seda kasutada VS Code'i ja PlatformIO asemel, kuid õppetunnid põhinevad VS Code'i kasutamisel.
+    > 💁 Teine populaarne Arduino arenduskeskkond on [Arduino IDE](https://www.arduino.cc/en/software). Kui olete selle tööriistaga juba tuttav, võite VS Code'i ja PlatformIO asemel kasutada seda, kuid õppetundides antakse juhised VS Code'i kasutamiseks.
 
-1. Installige VS Code'i PlatformIO laiendus. See on VS Code'i laiendus, mis toetab mikrokontrollerite programmeerimist C/C++ keeles. Juhiste saamiseks selle laienduse installimiseks VS Code'i vaadake [PlatformIO laienduse dokumentatsiooni](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide). See laiendus sõltub Microsofti C/C++ laiendusest, mis paigaldatakse automaatselt PlatformIO installimisel.
+1. Installige VS Code'i laiendus PlatformIO. See on VS Code'i laiendus, mis toetab mikrokontrollerite programmeerimist keeles C/C++. Juhised laienduse installimiseks VS Code'i leiate [PlatformIO laienduse dokumentatsioonist](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) . Laienduse tööks C- ja C++-koodiga on vaja Microsofti C/C++ laiendust; see installitakse automaatselt koos PlatformIO-ga./C++ laiendus installitakse PlatformIO installimisel automaatselt.
 
-1. Ühendage Wio Terminal oma arvutiga. Wio Terminalil on USB-C port allosas, mis tuleb ühendada USB-pordiga teie arvutis. Wio Terminaliga on kaasas USB-C kuni USB-A kaabel, kuid kui teie arvutil on ainult USB-C pordid, vajate USB-C kaablit või USB-A kuni USB-C adapterit.
+1. Ühendage Wio Terminal arvutiga. Wio Terminali allosas on USB-C-port, mis tuleb ühendada arvuti USB-pordiga. Wio Terminaliga on kaasas USB-C–USB-A-kaabel, kuid kui arvutil on ainult USB-C-pordid, vajate USB-C-kaablit või USB-A–USB-C-adapterit.
 
-1. Järgige juhiseid [Wio Terminal Wiki WiFi ülevaate dokumentatsioonis](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/), et seadistada oma Wio Terminal ja uuendada püsivara.
+1. Järgige juhiseid [Wio Terminali Wiki WiFi ülevaate dokumentatsioonis](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) Wio Terminali seadistamiseks ja püsivara värskendamiseks.
 
 ## Tere maailm
 
-Uue programmeerimiskeele või tehnoloogiaga alustades on traditsiooniks luua 'Tere maailm' rakendus - väike rakendus, mis kuvab näiteks teksti `"Tere maailm"`, et näidata, et kõik tööriistad on õigesti seadistatud.
+Uue programmeerimiskeele või tehnoloogiaga alustamisel on tavaks luua „Tere maailm” rakendus – väike rakendus, mis väljastab näiteks teksti `"Hello World"` näitamaks, et kõik tööriistad on õigesti seadistatud.
 
-Wio Terminali Tere Maailm rakendus tagab, et Visual Studio Code on õigesti paigaldatud koos PlatformIO-ga ja seadistatud mikrokontrolleri arendamiseks.
+Wio Terminali rakendus „Tere maailm” tagab, et Visual Studio Code on õigesti installitud, PlatformIO-ga ühendatud ja mikrokontrollerite arendamiseks seadistatud.
 
-### Loo PlatformIO projekt
+### PlatformIO projekti loomine
 
-Esimene samm on luua uus projekt, mis on PlatformIO-s seadistatud Wio Terminali jaoks.
+Esimese sammuna tuleb luua uus projekt, mis on PlatformIO-s Wio Terminali jaoks seadistatud.
 
-#### Ülesanne - loo PlatformIO projekt
+#### Ülesanne – PlatformIO projekti loomine
 
-Loo PlatformIO projekt.
+Looge PlatformIO projekt.
 
-1. Ühenda Wio Terminal oma arvutiga
+1. Ühendage Wio Terminal arvutiga
 
-1. Käivita VS Code
+1. Käivitage VS Code
 
-1. PlatformIO ikoon on külgmenüüs:
+1. PlatformIO ikoon asub külgribal:
 
     ![PlatformIO menüüvalik](../../../../../translated_images/et/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Vali see menüüvalik, seejärel vali *PIO Home -> Open*
+    Valige see menüüelement ja seejärel valige *PIO Home –> Ava*
 
-    ![PlatformIO avamise valik](../../../../../translated_images/et/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![PlatformIO avamisvalik](../../../../../translated_images/et/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Tervitusekraanil vali **+ New Project** nupp
+1. Valige tervituskuval nupp **+ Uus projekt** nupp
 
     ![Uue projekti nupp](../../../../../translated_images/et/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Konfigureeri projekt *Project Wizard*is:
+1. Seadistage projekt *projektiviisardis*:
 
-    1. Pane oma projektile nimeks `nightlight`
+    1. Pange projektile nimi `nightlight`
 
-    1. *Board* rippmenüüst kirjuta `WIO`, et filtreerida plaate, ja vali *Seeeduino Wio Terminal*
+    1. Valige ripploendist *Plaat* sisestage `WIO` plaatide filtreerimiseks ja valige *Seeeduino Wio Terminal*
 
-    1. Jäta *Framework* väärtuseks *Arduino*
+    1. Jätke *raamistikuks* valik *Arduino*
 
-    1. Jäta *Use default location* märkeruut märgituks või tühista see ja vali oma projekti asukoht
+    1. Jätke märkeruut *Kasuta vaikeasukohta* märgituks või eemaldage märge ja valige projektile asukoht
 
-    1. Vali **Finish** nupp
+    1. Valige nupp **Lõpeta** nupp
 
-    ![Valmis projektiviisard](../../../../../translated_images/et/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![Lõpetatud projektiviisard](../../../../../translated_images/et/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO laadib alla komponendid, mida on vaja Wio Terminali koodi kompileerimiseks, ja loob teie projekti. See võib võtta paar minutit.
+    PlatformIO laadib alla komponendid, mida Wio Terminali koodi kompileerimiseks vaja läheb, ning loob teie projekti. See võib võtta mõne minuti.
 
-### Uuri PlatformIO projekti
+### PlatformIO projektiga tutvumine
 
-VS Code'i uurija näitab mitmeid faile ja kaustu, mille PlatformIO viisard on loonud.
+VS Code'i uurijas kuvatakse mitu PlatformIO viisardi loodud faili ja kausta.
 
 #### Kaustad
 
-* `.pio` - see kaust sisaldab ajutisi andmeid, mida PlatformIO vajab, nagu teegid või kompileeritud kood. Kui see kustutatakse, luuakse see automaatselt uuesti ja te ei pea seda lisama lähtekoodi kontrolli, kui jagate oma projekti sellistel saitidel nagu GitHub.
-* `.vscode` - see kaust sisaldab PlatformIO ja VS Code'i konfiguratsiooni. Kui see kustutatakse, luuakse see automaatselt uuesti ja te ei pea seda lisama lähtekoodi kontrolli, kui jagate oma projekti sellistel saitidel nagu GitHub.
-* `include` - see kaust on mõeldud väliste päisefailide jaoks, mida vajate täiendavate teekide lisamisel oma koodi. Selles õppetükis te seda kausta ei kasuta.
-* `lib` - see kaust on mõeldud väliste teekide jaoks, mida soovite oma koodis kasutada. Selles õppetükis te seda kausta ei kasuta.
-* `src` - see kaust sisaldab teie rakenduse peamist lähtekoodi. Alguses sisaldab see ainult ühte faili - `main.cpp`.
-* `test` - see kaust on mõeldud teie koodi üksustestide jaoks.
+* `.pio` – see kaust sisaldab PlatformIO jaoks vajalikke ajutisi andmeid, näiteks teeke või kompileeritud koodi. Kustutamisel luuakse see automaatselt uuesti ning projekti jagamisel näiteks GitHubis ei pea te seda lähtekoodi haldusesse lisama.
+* `.vscode` – see kaust sisaldab PlatformIO ja VS Code'i kasutatavat konfiguratsiooni. Kustutamisel luuakse see automaatselt uuesti ning projekti jagamisel näiteks GitHubis ei pea te seda lähtekoodi haldusesse lisama.
+* `include` – see kaust on mõeldud väliste päisefailide jaoks, mida on vaja koodile täiendavate teekide lisamisel. Nendes õppetundides te seda kausta ei kasuta.
+* `lib` – see kaust on mõeldud välistele teekidele, mida soovite oma koodis kasutada. Nendes õppetundides te seda kausta ei kasuta.
+* `src` – see kaust sisaldab rakenduse peamist lähtekoodi. Esialgu sisaldab see ühte faili – `main.cpp`.
+* `test` – see kaust on mõeldud koodi ühiktestide jaoks
 
 #### Failid
 
-* `main.cpp` - see fail `src` kaustas sisaldab teie rakenduse alguspunkti. Avage see fail, ja see sisaldab järgmist koodi:
+* `main.cpp` – see fail `src` kaustas sisaldab rakenduse sisenemispunkti. Avage see fail; see sisaldab järgmist koodi:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ VS Code'i uurija näitab mitmeid faile ja kaustu, mille PlatformIO viisard on lo
     }
     ```
 
-    Kui seade käivitub, käivitab Arduino raamistik funktsiooni `setup` üks kord, seejärel käivitab funktsiooni `loop` korduvalt, kuni seade välja lülitatakse.
+    Seadme käivitumisel käivitab Arduino raamistik funktsiooni `setup` üks kord ja seejärel käivitab korduvalt funktsiooni `loop` kuni seade välja lülitatakse.
 
-* `.gitignore` - see fail loetleb failid ja kataloogid, mida tuleb ignoreerida, kui lisate oma koodi git lähtekoodi kontrolli, näiteks üleslaadimisel GitHubi.
+* `.gitignore` – selles failis on loetletud failid ja kataloogid, mida tuleb koodi lisamisel Giti lähtekoodihaldusse eirata, näiteks GitHubi hoidlasse üleslaadimisel.
 
-* `platformio.ini` - see fail sisaldab konfiguratsiooni teie seadme ja rakenduse jaoks. Avage see fail, ja see sisaldab järgmist koodi:
+* `platformio.ini` – see fail sisaldab teie seadme ja rakenduse konfiguratsiooni. Avage see fail; see sisaldab järgmist koodi:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ VS Code'i uurija näitab mitmeid faile ja kaustu, mille PlatformIO viisard on lo
     framework = arduino
     ```
 
-    `[env:seeed_wio_terminal]` sektsioon sisaldab konfiguratsiooni Wio Terminali jaoks. Teil võib olla mitu `env` sektsiooni, et teie koodi saaks kompileerida mitme plaadi jaoks.
+    Jaotises `[env:seeed_wio_terminal]` on Wio Terminali konfiguratsioon. Saate lisada mitu `env` jaotist, et koodi saaks kompileerida mitme plaadi jaoks.
 
-    Teised väärtused vastavad projektiviisardi konfiguratsioonile:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` määratleb riistvara, mida Wio Terminal kasutab (ATSAMD51-põhine mikrokontroller)
-  * `board = seeed_wio_terminal` määratleb mikrokontrolleri plaadi tüübi (Wio Terminal)
-  * `framework = arduino` määratleb, et see projekt kasutab Arduino raamistikku.
+  * `platform = atmelsam` määrab Wio Terminali kasutatava riistvara (ATSAMD51-põhine mikrokontroller)
+  * `board = seeed_wio_terminal` määrab mikrokontrolleriplaadi tüübi (Wio Terminal)
+  * `framework = arduino` määrab, et projekt kasutab Arduino raamistikku.
 
-### Kirjuta Tere Maailm rakendus
+### Rakenduse „Tere maailm” kirjutamine
 
-Nüüd olete valmis kirjutama Tere Maailm rakendust.
+Nüüd olete valmis rakenduse „Tere maailm” kirjutama.
 
-#### Ülesanne - kirjuta Tere Maailm rakendus
+#### Ülesanne – rakenduse „Tere maailm” kirjutamine
 
-Kirjuta Tere Maailm rakendus.
+Kirjutage rakendus „Tere maailm”.
 
-1. Avage `main.cpp` fail VS Code'is
+1. Avage fail `main.cpp` VS Code'is
 
-1. Muutke koodi, et see vastaks järgmisele:
+1. Muutke koodi nii, et see vastaks järgmisele:
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ Kirjuta Tere Maailm rakendus.
     }
     ```
 
-    Funktsioon `setup` algatab ühenduse jadapordiga - antud juhul USB-port, mida kasutatakse Wio Terminali ühendamiseks teie arvutiga. Parameeter `9600` on [baudimäär](https://wikipedia.org/wiki/Symbol_rate) (tuntud ka kui sümbolimäär), ehk kiirus, millega andmeid saadetakse jadapordi kaudu bitides sekundis. See seadistus tähendab, et iga sekund saadetakse 9600 bitti (0 ja 1). Seejärel ootab see, kuni jadaport on valmis.
+    Funktsioon `setup` loob ühenduse jadapordiga – antud juhul USB-pordiga, mida kasutatakse Wio Terminali arvutiga ühendamiseks. Parameeter `9600` on [edastuskiirus](https://wikipedia.org/wiki/Symbol_rate) (mida nimetatakse ka sümbolikiiruseks), ehk kiirus, millega andmeid jadapordi kaudu bittides sekundis saadetakse. Selle sätte korral saadetakse 9600 bitti (0-sid ja 1-sid) sekundis. Seejärel ootab funktsioon jadapordi valmisolekut.
 
-    Funktsioon `loop` saadab jadapordile rea `Hello World!`, mis sisaldab tähemärke `Hello World!` koos uue rea märgiga. Seejärel jääb see magama 5000 millisekundiks ehk 5 sekundiks. Pärast `loop` lõppu käivitatakse see uuesti ja uuesti, seni kuni mikrokontroller on sisse lülitatud.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Pange oma Wio Terminal üleslaadimisrežiimi. Peate seda tegema iga kord, kui laadite seadmesse uut koodi:
+1. Lülitage Wio Terminal üleslaadimisrežiimi. Seda tuleb teha iga kord, kui laadite seadmesse uue koodi:
 
-    1. Tõmmake toitelülitit kaks korda kiiresti alla - see naaseb iga kord automaatselt sisse lülitatud asendisse.
+    1. Lükake toitelüliti kiiresti kaks korda alla – see liigub mõlemal korral ise tagasi sisselülitatud asendisse.
 
-    1. Kontrollige sinist oleku LED-i USB-pordi paremal küljel. See peaks vilkuma.
-
-    [![Video, mis näitab, kuidas Wio Terminal üleslaadimisrežiimi panna](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    1. Kontrollige USB-pordist paremal asuvat sinist oleku-LED-i. See peaks pulseerima.
     
-    Klõpsake ülaltoodud pildil, et vaadata, kuidas seda teha.
+    [![Video, mis näitab, kuidas lülitada Wio Terminal üleslaadimisrežiimi](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    
+    Selle toimingu nägemiseks klõpsake ülalolevat pilti.
 
-1. Koostage ja laadige kood Wio Terminali
+1. Kompileerige kood ja laadige see Wio Terminali üles
 
     1. Avage VS Code'i käsupalett
 
-    1. Sisestage `PlatformIO Upload`, et otsida üleslaadimise valikut, ja valige *PlatformIO: Upload*
+    1. Tippige `PlatformIO Upload` üleslaadimisvaliku otsimiseks ja valige *PlatformIO: Upload*
 
-        ![PlatformIO üleslaadimise valik käsupaletis](../../../../../translated_images/et/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![PlatformIO üleslaadimisvalik käsupaletis](../../../../../translated_images/et/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO koostab koodi automaatselt, kui vaja, enne üleslaadimist.
+        PlatformIO kompileerib vajaduse korral koodi automaatselt enne selle üleslaadimist.
 
-    1. Kood kompileeritakse ja laaditakse Wio Terminali
+    1. Kood kompileeritakse ja laaditakse Wio Terminali üles
 
-        > 💁 Kui kasutate macOS-i, ilmub teade *DISK NOT EJECTED PROPERLY*. See juhtub, kuna Wio Terminal monteeritakse draivina osana vilkumisprotsessist ja see ühendatakse lahti, kui kompileeritud kood seadmesse kirjutatakse. Seda teadet võib ignoreerida.
+        > 💁 Kui kasutate macOS-i, kuvatakse teade *KETAST EI EEMALDATUD ÕIGESTI* . Selle põhjuseks on asjaolu, et välgutamise ajal ühendatakse Wio Terminal draivina ning kompileeritud koodi seadmesse kirjutamisel katkeb ühendus. Võite seda teadet eirata.
 
-    ⚠️ Kui saate veateateid, et üleslaadimisport pole saadaval, veenduge, et Wio Terminal on teie arvutiga ühendatud, sisse lülitatud ekraani vasakul küljel oleva lülitiga ja seatud üleslaadimisrežiimi. Roheline tuli allosas peaks põlema ja sinine tuli peaks vilkuma. Kui te ikka veel vea saate, tõmmake sisse/välja lülitit kaks korda kiiresti alla, et sundida Wio Terminal üleslaadimisrežiimi ja proovige uuesti üles laadida.
+    ⚠️ Kui kuvatakse vigu, et üleslaadimisport pole saadaval, veenduge esmalt, et Wio Terminal on arvutiga ühendatud, ekraani vasakul küljel asuva lülitiga sisse lülitatud ning üleslaadimisrežiimis. Allosas olev roheline tuli peaks põlema ja sinine tuli pulseerima. Kui viga ei kao, tõmmake sisse/ja väljalülitamise lülitit uuesti kiiresti kaks korda alla, et sundida Wio Terminal üleslaadimisrežiimi, ja proovige uuesti üles laadida.
 
-PlatformIO-l on Serial Monitor, mis võimaldab jälgida USB-kaabli kaudu Wio Terminalist saadetud andmeid. See võimaldab jälgida andmeid, mida saadab `Serial.println("Hello World");` käsk.
+PlatformIO-l on jadamonitor, millega saab jälgida Wio Terminalist USB-kaabli kaudu saadetavaid andmeid. See võimaldab jälgida käsu `Serial.println("Hello World");` saadetavaid andmeid.
 
 1. Avage VS Code'i käsupalett
 
-1. Sisestage `PlatformIO Serial`, et otsida Serial Monitori valikut, ja valige *PlatformIO: Serial Monitor*
+1. Tippige `PlatformIO Serial` jadamonitori valiku otsimiseks ja valige *PlatformIO: Serial Monitor*
 
-    ![PlatformIO Serial Monitori valik käsupaletis](../../../../../translated_images/et/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![PlatformIO jadamonitori valik käsupaletis](../../../../../translated_images/et/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Avaneb uus terminal ja jadapordi kaudu saadetud andmed kuvatakse selles terminalis:
+    Avaneb uus terminal ja jadapordi kaudu saadetavad andmed kuvatakse selles terminalis:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO-l on Serial Monitor, mis võimaldab jälgida USB-kaabli kaudu Wio Ter
     Hello World
     ```
 
-    `Hello World` prinditakse jadamonitorile iga 5 sekundi järel.
+    `Hello World` prindib jadamonitori iga 5 sekundi järel.
 
-> 💁 Selle koodi leiate [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) kaustast.
+> 💁 Selle koodi leiate kaustast [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
-😀 Teie 'Tere Maailm' programm õnnestus!
+😀 Teie „Tere maailm” programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,20 @@
-# Reageeri klassifikatsiooni tulemustele
+# Klassifitseerimistulemustele reageerimine
 
 ## Juhised
 
-Teie seade on klassifitseerinud pildid ja omab ennustuste väärtusi. Seade võiks seda teavet kasutada millegi tegemiseks – näiteks saata see IoT Hubi, et teised süsteemid seda töötleksid, või juhtida aktuaatorit, nagu LED, mis süttib, kui vili on toore.
+Teie seade on pildid klassifitseerinud ja prognooside väärtused kätte saanud. Seade võib seda teavet kasutada millegi tegemiseks – näiteks saata selle töötlemiseks IoT Hubi kaudu teistele süsteemidele või juhtida täiturit, näiteks panna LED-i põlema, kui vili pole küps.
 
-Lisage oma seadmele kood, et reageerida valitud viisil – kas saata andmeid IoT Hubi, juhtida aktuaatorit või kombineerida mõlemad ja saata andmeid IoT Hubi koos serverivaba koodiga, mis määrab, kas vili on küps või mitte, ning saadab tagasi käsu aktuaatori juhtimiseks.
+Lisage oma seadmesse kood, et see reageeriks teie valitud viisil – kas saadaks andmed IoT Hubi, juhiks täiturit või teeks mõlemat: saadaks andmed IoT Hubi ja kasutaks serverivaba koodi, mis teeb kindlaks, kas vili on küps, ning saadab täituri juhtimiseks käsu tagasi.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik | Piisav | Vajab parandamist |
-| ---------- | --------- | ------ | ----------------- |
-| Reageerimine ennustustele | Oli võimeline rakendama ennustustele vastust, mis töötab järjekindlalt sama väärtusega ennustuste korral. | Oli võimeline rakendama vastust, mis ei sõltu ennustustest, näiteks lihtsalt toorandmete saatmine IoT Hubi. | Ei olnud võimeline programmeerima seadet ennustustele reageerima. |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Prognoosidele reageerimine | Oskas rakendada prognoosidele reageerimise, mis toimib järjepidevalt sama väärtusega prognooside korral. | Oskas rakendada prognoosidest sõltumatu reaktsiooni, näiteks saata IoT Hubi lihtsalt lähteandmeid. | Ei suutnud seadet programmeerida prognoosidele reageerima. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

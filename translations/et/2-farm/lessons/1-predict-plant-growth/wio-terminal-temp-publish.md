@@ -1,37 +1,37 @@
-# Temperatuuri avaldamine - Wio Terminal
+# Temperatuuri avaldamine – Wio Terminal
 
-Selles õppetunni osas avaldate Wio Terminali tuvastatud temperatuuri väärtused MQTT kaudu, et neid saaks hiljem kasutada GDD arvutamiseks.
+Selles õppetunni osas avaldate Wio Terminali tuvastatud temperatuuriväärtused MQTT kaudu, et neid saaks hiljem GDD arvutamiseks kasutada.
 
 ## Temperatuuri avaldamine
 
-Kui temperatuur on loetud, saab selle MQTT kaudu avaldada mingile 'serveri' koodile, mis loeb väärtused ja salvestab need, et neid saaks GDD arvutamiseks kasutada. Mikrokontrollerid ei loe aega internetist ega jälgi aega reaalaja kellaga automaatselt, seade tuleb selleks programmeerida, eeldades, et sellel on vajalik riistvara.
+Kui temperatuur on loetud, saab selle MQTT kaudu saata serverikoodile, mis loeb väärtused ja salvestab need GDD arvutamiseks. Mikrokontrollerid ei loe vaikimisi aega internetist ega jälgi seda reaalajakellaga. Seade tuleb selleks programmeerida, eeldusel et sellel on vajalik riistvara.
 
-Selle õppetunni lihtsustamiseks ei saadeta sensorite andmetega aega, selle asemel saab serveri kood selle hiljem sõnumite vastuvõtmisel lisada.
+Asjade lihtsustamiseks selles õppetunnis ei saadeta aega koos anduriandmetega. Selle asemel saab serverikood selle hiljem sõnumite saabumisel lisada.
 
 ### Ülesanne
 
-Programmeerige seade temperatuuriandmete avaldamiseks.
+Programmeerige seade temperatuurandmeid avaldama.
 
-1. Avage `temperature-sensor` Wio Terminali projekt.
+1. Avage `temperature-sensor` Wio Terminali projekt
 
-1. Korrake 4. õppetunnis tehtud samme, et ühenduda MQTT-ga ja saata telemeetriat. Kasutate sama avalikku Mosquitto brokerit.
+1. Korrake 4. õppetunnis tehtud samme MQTT-ga ühenduse loomiseks ja telemeetria saatmiseks. Kasutate sama avalikku Mosquitto vahendajat.
 
-    Sammud selleks on:
+    Selleks tuleb teha järgmist:
 
-    - Lisage `.ini` faili Seeed WiFi ja MQTT teegid.
-    - Lisage konfiguratsioonifail ja kood WiFi-ga ühendamiseks.
-    - Lisage kood MQTT brokeriga ühendamiseks.
-    - Lisage kood telemeetria avaldamiseks.
+    - Lisage Seeed WiFi ja MQTT teegid `.ini` faili
+    - Lisage konfiguratsioonifail ja WiFi-ga ühenduse loomiseks vajalik kood
+    - Lisage MQTT vahendajaga ühenduse loomiseks vajalik kood
+    - Lisage telemeetria avaldamiseks vajalik kood
 
-    > ⚠️ Vaadake vajadusel [juhiseid MQTT-ga ühendamiseks](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ja [juhiseid telemeetria saatmiseks](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) 4. õppetunnist.
+    > ⚠️ Vajaduse korral vaadake [MQTT-ga ühendamise juhiseid](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ja [telemeetria saatmise juhiseid](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) 4. õppetunnist.
 
-1. Veenduge, et `CLIENT_NAME` konfiguratsioonifailis `config.h` kajastaks seda projekti:
+1. Veenduge, et `CLIENT_NAME` failis `config.h` olev päisefail kajastaks seda projekti:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Telemeetria jaoks, valguse väärtuse saatmise asemel, saatke DHT sensori poolt loetud temperatuuri väärtus JSON dokumendi omaduses nimega `temperature`, muutes `loop` funktsiooni failis `main.cpp`:
+1. Telemeetria puhul saatke valgusväärtuse asemel DHT-andurilt loetud temperatuuriväärtus JSON-dokumendi atribuudina nimega `temperature` muutes funktsiooni `loop` failis `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@ Programmeerige seade temperatuuriandmete avaldamiseks.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. Temperatuuri väärtust ei ole vaja väga tihti lugeda - see ei muutu lühikese aja jooksul palju, seega seadke `loop` funktsiooni `delay` väärtuseks 10 minutit:
+1. Temperatuuriväärtust pole vaja kuigi sageli lugeda – see ei muutu lühikese aja jooksul palju, seega määrake `delay` selle `loop` funktsioonis ajavahemikuks 10 minutit:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 `delay` funktsioon võtab aja millisekundites, seega lihtsustamiseks edastatakse väärtus arvutuse tulemusena. 1,000ms sekundis, 60s minutis, seega 10 x (60s minutis) x (1000ms sekundis) annab 10-minutilise viivituse.
+    > 💁 `delay` funktsioon võtab aja millisekundites, seega esitatakse väärtus hõlpsamaks lugemiseks arvutuse tulemusena. Ühes sekundis on 1000 ms ja ühes minutis 60 s, seega 10 × (60 sekundit minutis) × (1000 millisekundit sekundis) annab viivituseks 10 minutit.
 
-1. Laadige see oma Wio Terminali ja kasutage seeria monitori, et näha, kuidas temperatuur saadetakse MQTT brokerile.
+1. Laadige see Wio Terminali üles ja vaadake jadamonitorist, kuidas temperatuur MQTT vahendajale saadetakse.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,11 +63,13 @@ Programmeerige seade temperatuuriandmete avaldamiseks.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 Selle koodi leiate kaustast [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal).
+> 💁 Selle koodi leiate kaustast [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) .
 
-😀 Olete edukalt avaldanud temperatuuri telemeetria oma seadmest.
+😀 Olete edukalt avaldanud oma seadmest temperatuuri telemeetriana.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

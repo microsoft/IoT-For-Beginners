@@ -1,83 +1,83 @@
-# Pildi jäädvustamine - Raspberry Pi
+# Pildi jäädvustamine – Raspberry Pi
 
-Selles õppetunni osas lisate Raspberry Pi-le kaamerasensori ja loete sellest pilte.
+Selles õppetunni osas lisad Raspberry Pi-le kaamerasensori ja loed sellest pilte.
 
 ## Riistvara
 
 Raspberry Pi vajab kaamerat.
 
-Kaamera, mida kasutate, on [Raspberry Pi kaameramoodul](https://www.raspberrypi.org/products/camera-module-v2/). See kaamera on loodud töötama Raspberry Pi-ga ja ühendub spetsiaalse pistiku kaudu Pi-le.
+Kasutatav kaamera on [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). See kaamera on mõeldud Raspberry Pi-ga töötamiseks ja ühendatakse Pi spetsiaalse pistiku kaudu.
 
-> 💁 See kaamera kasutab [Camera Serial Interface'i, protokolli Mobile Industry Processor Interface Alliance'ist](https://wikipedia.org/wiki/Camera_Serial_Interface), tuntud kui MIPI-CSI. See on spetsiaalne protokoll piltide edastamiseks.
+> 💁 See kaamera kasutab [Camera Serial Interface’i, Mobile Industry Processor Interface Alliance’i protokolli](https://wikipedia.org/wiki/Camera_Serial_Interface), mida tuntakse lühendina MIPI-CSI. See on spetsiaalne protokoll piltide saatmiseks
 
 ## Kaamera ühendamine
 
 Kaamera saab Raspberry Pi-ga ühendada lintkaabli abil.
 
-### Ülesanne - kaamera ühendamine
+### Ülesanne – kaamera ühendamine
 
 ![Raspberry Pi kaamera](../../../../../translated_images/et/pi-camera-module.4278753c31bd6e75.webp)
 
-1. Lülitage Pi välja.
+1. Lülita Pi välja.
 
-1. Ühendage kaameraga kaasas olev lintkaabel kaameraga. Selleks tõmmake õrnalt hoidikus olevat musta plastklambrit, nii et see veidi välja tuleks, ja libistage kaabel pistikusse, sinine külg objektiivist eemale, metallist kontaktid objektiivi poole. Kui kaabel on täielikult sees, lükake must plastklamber tagasi oma kohale.
+1. Ühenda kaameraga kaasas olev lintkaabel kaameraga. Selleks tõmba hoidikul olevat musta plastklambrit õrnalt, nii et see tuleb veidi välja, seejärel libista kaabel pessa nii, et sinine pool oleks objektiivist eemale suunatud ja metallkontaktid objektiivi poole. Kui kaabel on lõpuni sees, lükka must plastklamber tagasi oma kohale.
 
-    Animatsiooni, mis näitab, kuidas klambrit avada ja kaablit sisestada, leiate [Raspberry Pi kaameramooduli dokumentatsioonist](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
+    Klambri avamist ja kaabli sisestamist näitava animatsiooni leiad [Raspberry Pi kaameramooduli alustamisjuhendist](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![Lintkaabel sisestatud kaameramoodulisse](../../../../../translated_images/et/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![Lintkaabel on kaameramoodulisse sisestatud](../../../../../translated_images/et/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Eemaldage Grove Base Hat Pi-lt.
+1. Eemalda Pi küljest Grove Base Hat.
 
-1. Viige lintkaabel läbi Grove Base Hat kaamera ava. Veenduge, et kaabli sinine külg oleks suunatud analoogportide **A0**, **A1** jne poole.
+1. Lükka lintkaabel läbi Grove Base Hati kaamerapilu. Veendu, et kaabli sinine pool oleks suunatud analoogportide poole, mis on tähistatud **A0**, **A1** jne.
 
-    ![Lintkaabel läbimas Grove Base Hat'i](../../../../../translated_images/et/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Lintkaabel läbib Grove Base Hati](../../../../../translated_images/et/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. Sisestage lintkaabel Pi kaamerapistikusse. Tõmmake jälle must plastklamber üles, sisestage kaabel ja lükake klamber tagasi. Kaabli sinine külg peaks olema suunatud USB- ja Ethernet-pistikute poole.
+1. Sisesta lintkaabel Pi kaamerapessa. Tõmba must plastklamber taas üles, sisesta kaabel ja lükka klamber siis tagasi. Kaabli sinine pool peaks olema suunatud USB- ja Ethernetiportide poole.
 
-    ![Lintkaabel ühendatud Pi kaamerapistikuga](../../../../../translated_images/et/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![Lintkaabel on Pi kaamerapesaga ühendatud](../../../../../translated_images/et/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Paigaldage Grove Base Hat tagasi.
+1. Paigalda Grove Base Hat tagasi
 
 ## Kaamera programmeerimine
 
-Nüüd saab Raspberry Pi kaamerat programmeerida, kasutades [PiCamera](https://pypi.org/project/picamera/) Python'i teeki.
+Nüüd saab Raspberry Pi programmeerida kaamerat kasutama, kasutades [PiCamera](https://pypi.org/project/picamera/) Pythoni teeki.
 
-### Ülesanne - pärandkaamera režiimi lubamine
+### Ülesanne – pärandkaamerarežiimi lubamine
 
-Kahjuks muutus Raspberry Pi OS Bullseye väljaandega kaamera tarkvara, mis tuli operatsioonisüsteemiga kaasa, ja vaikimisi PiCamera enam ei tööta. Töös on asendus nimega PiCamera2, kuid see pole veel kasutamiseks valmis.
+Kahjuks muutus Raspberry Pi OS Bullseye väljalaskmisega operatsioonisüsteemiga kaasas olnud kaameratarkvara, mistõttu PiCamera enam vaikimisi ei tööta. Selle asemele arendatakse PiCamera2-t, kuid see pole veel kasutamiseks valmis.
 
-Praegu saate oma Pi seadistada pärandkaamera režiimi, et PiCamera töötaks. Kaamera pistik on vaikimisi keelatud, kuid pärandkaamera tarkvara lubamine aktiveerib pistiku automaatselt.
+Praegu saad PiCamera töötamiseks lülitada Pi pärandkaamerarežiimi. Kaamerapesa on samuti vaikimisi keelatud, kuid pärandkaameratarkvara sisselülitamine lubab pesa automaatselt.
 
-1. Lülitage Pi sisse ja oodake, kuni see käivitub.
+1. Lülita Pi sisse ja oota, kuni see käivitub.
 
-1. Käivitage VS Code, kas otse Pi-l või ühendage Remote SSH laienduse kaudu.
+1. Ava VS Code otse Pi-s või loo ühendus Remote SSH laienduse kaudu.
 
-1. Käivitage terminalis järgmised käsud:
+1. Käivita terminalis järgmised käsud:
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    See lülitab sisse pärandkaamera tarkvara ja taaskäivitab Pi, et muudatus jõustuks.
+    See muudab sätet pärandkaameratarkvara lubamiseks ja taaskäivitab seejärel Pi, et muudatus jõustuks.
 
-1. Oodake, kuni Pi taaskäivitub, ja käivitage VS Code uuesti.
+1. Oota, kuni Pi taaskäivitub, seejärel ava VS Code uuesti.
 
-### Ülesanne - kaamera programmeerimine
+### Ülesanne – kaamera programmeerimine
 
 Programmeerige seade.
 
-1. Looge terminalis `pi` kasutaja kodukataloogi uus kaust nimega `fruit-quality-detector`. Looge selles kaustas fail nimega `app.py`.
+1. Loo terminalis uus kaust `pi` kasutaja kodukataloogis nimega `fruit-quality-detector`. Loo sellesse kausta fail nimega `app.py`.
 
-1. Avage see kaust VS Code'is.
+1. Ava see kaust VS Code’is.
 
-1. Kaameraga suhtlemiseks saate kasutada PiCamera Python'i teeki. Installige selle jaoks Pip pakett järgmise käsuga:
+1. Kaameraga suhtlemiseks saad kasutada PiCamera Pythoni teeki. Paigalda selle jaoks Pipi pakett järgmise käsuga:
 
     ```sh
     pip3 install picamera
     ```
 
-1. Lisage oma `app.py` faili järgmine kood:
+1. Lisa oma `app.py` faili järgmine kood:
 
     ```python
     import io
@@ -87,7 +87,7 @@ Programmeerige seade.
 
     See kood impordib vajalikud teegid, sealhulgas `PiCamera` teegi.
 
-1. Lisage sellele koodile alljärgnev, et kaamera initsialiseerida:
+1. Lisa kaamera lähtestamiseks selle alla järgmine kood:
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Programmeerige seade.
     time.sleep(2)
     ```
 
-    See kood loob PiCamera objekti ja määrab resolutsiooniks 640x480. Kuigi toetatud on ka kõrgemad resolutsioonid (kuni 3280x2464), töötab pildiklassifikaator palju väiksemate piltidega (227x227), seega pole vaja jäädvustada ja saata suuremaid pilte.
+    See kood loob PiCamera objekti ja määrab eraldusvõimeks 640x480. Kuigi toetatud on ka suuremad eraldusvõimed (kuni 3280x2464), töötab pildiklassifikaator palju väiksemate piltidega (227x227) seega pole vaja suuremaid pilte jäädvustada ega saata.
 
-    Rida `camera.rotation = 0` määrab pildi pööramise. Lintkaabel tuleb kaamera alt, kuid kui teie kaamera on pööratud, et hõlbustada objekti suunamist, mida soovite klassifitseerida, saate seda rida muuta vastavalt pöördenurkadele.
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![Kaamera rippumas joogipurgi kohal](../../../../../translated_images/et/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/et/pi-camera-upside-down.5376961ba3145988.webp)
 
-    Näiteks, kui riputate lintkaabli üle millegi nii, et see on kaamera ülaosas, määrake pööramine väärtuseks 180:
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    Kaamera käivitumine võtab paar sekundit, seetõttu on lisatud rida `time.sleep(2)`.
+    Kaamera käivitumine võtab paar sekundit, seega `time.sleep(2)`
 
-1. Lisage sellele koodile alljärgnev, et jäädvustada pilt binaarandmetena:
+1. Lisa selle alla järgmine kood, et jäädvustada pilt binaarandmetena:
 
     ```python
     image = io.BytesIO()
@@ -119,28 +119,30 @@ Programmeerige seade.
     image.seek(0)
     ```
 
-    See kood loob `BytesIO` objekti binaarandmete salvestamiseks. Pilt loetakse kaamerast JPEG-failina ja salvestatakse sellesse objekti. Sellel objektil on positsiooniindikaator, mis näitab, kus andmetes ollakse, et vajadusel saaks rohkem andmeid lõppu kirjutada, seega rida `image.seek(0)` viib positsiooni tagasi algusesse, et hiljem saaks kõiki andmeid lugeda.
+    See kood loob `BytesIO` objekti binaarandmete salvestamiseks. Pilt loetakse kaamerast JPEG-failina ja salvestatakse sellesse objekti. Objektil on asukohanäidik, mis näitab, kus andmete sees parasjagu ollakse, nii et vajaduse korral saab lõppu rohkem andmeid kirjutada; seetõttu viib `image.seek(0)` rida asukoha tagasi algusesse, et kõik andmed saaksid hiljem loetud.
 
-1. Lisage sellele alljärgnev, et salvestada pilt faili:
+1. Lisa selle alla järgmine kood, et salvestada pilt faili:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    See kood avab faili nimega `image.jpg` kirjutamiseks, loeb kõik andmed `BytesIO` objektist ja kirjutab need faili.
+    See kood avab kirjutamiseks faili nimega `image.jpg` , seejärel loeb kõik andmed `BytesIO` objektist ja kirjutab need faili.
 
-    > 💁 Pilti saab jäädvustada otse faili, mitte `BytesIO` objekti, andes faili nime `camera.capture` käsule. Põhjus, miks kasutatakse `BytesIO` objekti, on see, et hiljem selles õppetunnis saate pildi saata oma pildiklassifikaatorile.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Suunake kaamera millelegi ja käivitage see kood.
+1. Suuna kaamera millegi poole ja käivita see kood.
 
-1. Pilt jäädvustatakse ja salvestatakse `image.jpg` nimega praegusesse kausta. Näete seda faili VS Code'i failihalduris. Valige fail, et pilti vaadata. Kui see vajab pööramist, uuendage rida `camera.rotation = 0` vastavalt ja tehke uus pilt.
+1. Pilt jäädvustatakse ja salvestatakse praegusesse kausta nimega `image.jpg` . Näed seda faili VS Code’i failihalduris. Pildi vaatamiseks vali fail. Kui pilti on vaja pöörata, muuda vastavalt `camera.rotation = 0` rida ja tee uus pilt.
 
-> 💁 Selle koodi leiate kaustast [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi).
+> 💁 Selle koodi leiad kaustast [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) .
 
-😀 Teie kaameraprogramm õnnestus!
+😀 Kaameraprogramm töötab edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

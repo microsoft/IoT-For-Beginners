@@ -1,41 +1,41 @@
-# Visualiseeri asukohaandmeid
+# Asukohaandmete visualiseerimine
 
 ![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-13.a259db1485021be7.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visuaalse märkme autor: [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pildil.
 
-See video annab ülevaate Azure Mapsist koos IoT-ga, teenusest, mida käsitletakse selles õppetunnis.
+See video annab ülevaate Azure Mapsist ja IoT-st – teenusest, mida selles õppetunnis käsitletakse.
 
-[![Azure Maps - Microsoft Azure ettevõtte asukohaplatvorm](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps – Microsoft Azure’i ettevõtetele mõeldud asukohaplatvorm](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil
 
-## Eel-loengu viktoriin
+## Õppetunni eelne viktoriin
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Õppetunni eelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis õppisid, kuidas saada GPS-andmeid oma sensoritelt ja salvestada need pilve salvestuskonteinerisse serverivaba koodi abil. Nüüd avastad, kuidas visualiseerida neid punkte Azure'i kaardil. Õpid, kuidas luua veebilehel kaarti, tutvud GeoJSON-andmeformaadiga ja kuidas seda kasutada kõigi salvestatud GPS-punktide kaardile kandmiseks.
+Eelmises õppetunnis õppisite, kuidas saada anduritelt GPS-andmeid ja salvestada need pilveserverita koodi abil salvestuskonteinerisse. Nüüd saate teada, kuidas neid punkte Azure’i kaardil visualiseerida. Õpite looma veebilehele kaarti, tutvute GeoJSON-i andmevorminguga ja saate teada, kuidas selle abil kõik kogutud GPS-punktid kaardile kanda.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Mis on andmete visualiseerimine](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Kaarditeenused](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Azure Maps ressursi loomine](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Kaardi kuvamine veebilehel](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSON formaat](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GPS-andmete kaardile kandmine GeoJSON-i abil](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Mis on andmete visualiseerimine](#what-is-data-visualization)
+* [Kaarditeenused](#map-services)
+* [Azure Mapsi ressursi loomine](#create-an-azure-maps-resource)
+* [Kaardi kuvamine veebilehel](#show-a-map-on-a-web-page)
+* [GeoJSON-vorming](#the-geojson-format)
+* [GPS-andmete kaardile kandmine GeoJSON-i abil](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Selles õppetunnis kasutatakse veidi HTML-i ja JavaScripti. Kui soovid rohkem õppida veebiarenduse kohta HTML-i ja JavaScripti abil, vaata [Veebiarendus algajatele](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Selles õppetunnis läheb vaja vähesel määral HTML-i ja JavaScripti. Kui soovite HTML-i ja JavaScripti abil veebiarenduse kohta rohkem teada saada, vaadake kursust [Veebiarendus algajatele](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## Mis on andmete visualiseerimine
 
-Andmete visualiseerimine, nagu nimigi viitab, seisneb andmete kujutamises viisil, mis muudab need inimestele kergemini mõistetavaks. Tavaliselt seostatakse seda diagrammide ja graafikutega, kuid see hõlmab igasugust andmete pildilist esitamist, mis aitab inimestel andmeid paremini mõista ja otsuseid teha.
+Andmete visualiseerimine tähendab, nagu nimigi ütleb, andmete esitamist viisil, mis muudab nende mõistmise inimestele lihtsamaks. Tavaliselt seostatakse seda diagrammide ja graafikutega, kuid see hõlmab kõiki andmete piltlikult esitamise viise, mis aitavad inimestel andmeid paremini mõista ja nende põhjal otsuseid teha.
 
-Lihtsa näitena - farmiprojektis salvestasid mulla niiskuse näidud. Tabel mulla niiskuse andmetega, mis on salvestatud iga tunni kohta 1. juunil 2021, võib välja näha järgmine:
+Lihtsa näitena: farmiprojektis salvestasite mulla niiskusnäite. 1. juunil 2021 iga tunni järel kogutud mulla niiskusandmete tabel võiks välja näha näiteks selline:
 
-| Kuupäev          | Näit    |
+| Kuupäev             | Näit |
 | ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
@@ -62,47 +62,47 @@ Lihtsa näitena - farmiprojektis salvestasid mulla niiskuse näidud. Tabel mulla
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Inimesena võib sellise andmestiku mõistmine olla keeruline. See on lihtsalt numbrite sein ilma tähenduseta. Esimese sammuna selle andmestiku visualiseerimiseks saab selle kujutada joondiagrammil:
+Inimesel võib olla keeruline neid andmeid mõista. See on tähenduseta arvude rägastik. Esimese sammuna saab andmeid visualiseerida joondiagrammina:
 
 ![Ülaltoodud andmete joondiagramm](../../../../../translated_images/et/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Seda saab veelgi täiustada, lisades joone, mis näitab, millal automaatne kastmissüsteem käivitati mulla niiskuse näidu 450 juures:
+Seda saab veelgi täiendada joonega, mis näitab, millal automaatne kastmissüsteem 450-se mulla niiskusnäidu juures sisse lülitus:
 
-![Mulla niiskuse joondiagramm koos joonega näidul 450](../../../../../translated_images/et/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Mulla niiskuse joondiagramm joonega 450 juures](../../../../../translated_images/et/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-See diagramm näitab kiiresti mitte ainult mulla niiskuse tasemeid, vaid ka punkte, kus kastmissüsteem käivitati.
+See diagramm näitab kiiresti nii mulla niiskustaset kui ka punkte, milles kastmissüsteem sisse lülitus.
 
-Diagrammid ei ole ainus vahend andmete visualiseerimiseks. IoT-seadmed, mis jälgivad ilma, võivad kasutada veebirakendusi või mobiilirakendusi, et visualiseerida ilmastikutingimusi sümbolite abil, näiteks pilvesümbol pilvise ilma jaoks, vihmapilv vihmase ilma jaoks jne. Andmete visualiseerimiseks on palju erinevaid viise, mõned tõsised, mõned lõbusad.
+Diagrammid pole ainsad andmete visualiseerimise vahendid. Ilma jälgivad IoT-seadmed võivad kasutada veebi- või mobiilirakendusi, mis esitavad ilmastikuolusid sümbolite abil, näiteks pilves ilma puhul pilve ja vihmase ilma puhul vihmapilvega. Andmete visualiseerimiseks on tohutult palju võimalusi – mõned on tõsised, mõned lõbusad.
 
-✅ Mõtle viisidele, kuidas oled näinud andmeid visualiseerituna. Millised meetodid on olnud kõige selgemad ja võimaldanud sul otsuseid kõige kiiremini teha?
+✅ Mõelge, kuidas olete näinud andmeid visualiseerituna. Millised viisid on olnud kõige selgemad ja aidanud teil kõige kiiremini otsuseid teha?
 
-Parimad visualiseeringud võimaldavad inimestel otsuseid kiiresti teha. Näiteks tööstusmasinate erinevate näitude sein täis mõõdikuid on raske mõista, kuid vilkuv punane tuli, kui midagi läheb valesti, võimaldab inimesel otsuse teha. Mõnikord on parim visualiseerimine vilkuv tuli!
+Parimad visualiseeringud aitavad inimestel kiiresti otsuseid teha. Näiteks on keeruline töödelda tervet seina tööstusmasinate näitude mõõdikuid, kuid tõrke korral vilkuv punane tuli aitab inimesel otsuse langetada. Mõnikord on parim visualiseering vilkuv tuli!
 
-GPS-andmetega töötamisel võib kõige selgem visualiseerimine olla andmete kaardile kandmine. Näiteks kaardil, mis näitab kohaletoimetamise veoautosid, saavad töötajad töötlemisettevõttes näha, millal autod saabuvad. Kui see kaart näitab rohkem kui lihtsalt veoautode pilte nende praegustes asukohtades, vaid annab aimu veoauto sisust, saavad töötajad tehases vastavalt planeerida - kui nad näevad lähedal külmutusveoautot, teavad nad, et peavad valmistama ruumi külmikus.
+GPS-andmetega töötades võib kõige selgem viis nende visualiseerimiseks olla andmete kaardile kandmine. Näiteks võib tarneautosid näitav kaart aidata töötlemistehase töötajatel näha, millal autod kohale jõuavad. Kui kaardil ei kuvata ainult autode asukohti, vaid antakse ka aimu nende sisust, saavad tehase töötajad vastavalt valmistuda: kui läheduses on külmutusauto, teavad nad külmikus ruumi teha.
 
 ## Kaarditeenused
 
-Kaartidega töötamine on huvitav ülesanne ja valikuid on palju, näiteks Bing Maps, Leaflet, Open Street Maps ja Google Maps. Selles õppetunnis õpid tundma [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) ja kuidas need saavad kuvada sinu GPS-andmeid.
+Kaartidega töötamine on huvitav ettevõtmine ja valida on palju võimalusi, näiteks Bing Maps, Leaflet, Open Street Maps ja Google Maps. Selles õppetunnis saate teada, kuidas kasutada [Azure Mapsi](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) ja kuvada selle abil oma GPS-andmeid.
 
-![Azure Maps logo](../../../../../translated_images/et/azure-maps-logo.35d01dcfbd81fe61.webp)
+![Azure Mapsi logo](../../../../../translated_images/et/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps on "georuumiliste teenuste ja SDK-de kogum, mis kasutab värskeid kaardiandmeid, et pakkuda geograafilist konteksti veebirakendustele ja mobiilirakendustele." Arendajatele pakutakse tööriistu, et luua kauneid, interaktiivseid kaarte, mis suudavad teha asju nagu soovitada liiklusmarsruute, anda teavet liiklusõnnetuste kohta, siseruumide navigeerimine, otsinguvõimalused, kõrgusteave, ilmateenused ja palju muud.
+Azure Maps on „georuumiliste teenuste ja SDK-de kogum, mis kasutab värskeid kaardiandmeid, et pakkuda veebi- ja mobiilirakendustele geograafilist konteksti”. Arendajatele pakutakse tööriistu kaunite interaktiivsete kaartide loomiseks, millega saab näiteks soovitada liiklusmarsruute, anda teavet liiklusjuhtumite kohta, pakkuda siseruumides navigeerimist ja otsinguvõimalusi ning kuvada kõrgusandmeid, ilmateenuseid ja muud.
 
-✅ Katseta mõningaid [kaardikoodi näiteid](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Katsetage mõningaid [kaardistamise koodinäiteid](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Kaardid saab kuvada tühja lõuendina, plaatidena, satelliidipiltidena, satelliidipiltidena koos teedega, erinevat tüüpi halltoonidega kaartidena, reljeefiga kaartidena, öövaate kaartidena ja kõrge kontrastsusega kaartidena. Reaalajas uuendusi kaartidel saab integreerida [Azure Event Gridiga](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Kaardi käitumist ja välimust saab kontrollida, lubades erinevaid juhtnuppe, mis võimaldavad kaardil reageerida sündmustele nagu näpistamine, lohistamine ja klõpsamine. Kaardi välimuse kontrollimiseks saab lisada kihte, mis sisaldavad mulli, jooni, polügoone, kuumakaarte ja palju muud. Millist kaardistiili rakendada, sõltub valitud SDK-st.
+Kaarte saab kuvada tühja lõuendi, plaatide, satelliidipiltide, teede pealejoonistusega satelliidipiltide, eri tüüpi halltoonides kaartide, kõrgust kujutava varjutatud reljeefiga kaartide, öövaatekaartide ja suure kontrastsusega kaartidena. Saate kaartidel reaalajas uuendusi kuvada, kui integreerite need teenusega [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Saate kaartide käitumist ja välimust juhtida, lubades eri juhtelemente, mis panevad kaardi reageerima näiteks näpistamisele, lohistamisele ja klõpsamisele. Kaardi välimuse juhtimiseks saate lisada kihte, mis sisaldavad mulle, jooni, hulknurki, soojuskaarte ja muud. Kaardi stiil sõltub valitud SDK-st.
 
-Azure Maps API-dele pääseb ligi, kasutades selle [REST API-d](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [veebi SDK-d](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn) või, kui ehitad mobiilirakendust, selle [Android SDK-d](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Azure Mapsi API-dele pääsete juurde, kasutades selle [REST API-t](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), selle [Web SDK-d](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)või mobiilirakenduse loomisel selle [Android SDK-d](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-Selles õppetunnis kasutad veebi SDK-d, et joonistada kaart ja kuvada oma sensori GPS-asukoha rada.
+Selles õppetunnis kasutate veebi SDK-d kaardi joonistamiseks ja anduri GPS-asukohtade teekonna kuvamiseks.
 
-## Azure Maps ressursi loomine
+## Azure Mapsi ressursi loomine
 
-Esimene samm on luua Azure Maps konto.
+Esimene samm on Azure Mapsi konto loomine.
 
-### Ülesanne - Azure Maps ressursi loomine
+### Ülesanne – Azure Mapsi ressursi loomine
 
-1. Käivita järgmine käsk oma terminalis või käsureal, et luua Azure Maps ressurss oma `gps-sensor` ressursigrupis:
+1. Käivitage terminalis või käsuviibas järgmine käsk, et luua Azure Mapsi ressurss oma `gps-sensor` ressursirühmas:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Esimene samm on luua Azure Maps konto.
                            --sku S1
     ```
 
-    See loob Azure Maps ressursi nimega `gps-sensor`. Kasutatav tase on `S1`, mis on tasuline tase, mis sisaldab mitmesuguseid funktsioone, kuid pakub heldet hulka tasuta kõnesid.
+    See loob Azure Mapsi ressursi nimega `gps-sensor`. Kasutatav hinnatase on `S1`, mis on tasuline hinnatase, mis hõlmab mitmesuguseid funktsioone, kuid pakub ka heldelt tasuta päringuid.
 
-    > 💁 Azure Mapsi kasutamise kulude nägemiseks vaata [Azure Maps hinnakujunduse lehte](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Sul on vaja API-võtit kaardiresursi jaoks. Kasuta järgmist käsku, et saada see võti:
+1. Kaardirressursi jaoks on vaja API-võtit. Kasutage selle hankimiseks järgmist käsku:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Esimene samm on luua Azure Maps konto.
                               --output table
     ```
 
-    Kopeeri `PrimaryKey` väärtus.
+    Kopeerige `PrimaryKey` väärtus.
 
 ## Kaardi kuvamine veebilehel
 
-Nüüd saad astuda järgmise sammu, mis on kaardi kuvamine veebilehel. Kasutame ainult ühte `html` faili sinu väikese veebirakenduse jaoks; pea meeles, et tootmis- või meeskonnakeskkonnas on sinu veebirakendusel tõenäoliselt rohkem liikuvaid osi!
+Nüüd saate astuda järgmise sammu ja kuvada kaardi veebilehel. Kasutame ainult ühte `html` faili teie väikese veebirakenduse jaoks; pidage meeles, et tootmiskeskkonnas või meeskonnatöös koosneb veebirakendus tõenäoliselt rohkematest osadest!
 
-### Ülesanne - kaardi kuvamine veebilehel
+### Ülesanne – kaardi kuvamine veebilehel
 
-1. Loo fail nimega index.html kaustas kuskil oma kohalikus arvutis. Lisa HTML-märgendid kaardi hoidmiseks:
+1. Looge oma arvutis mõnda kausta fail nimega index.html. Lisage kaardi jaoks HTML-märgistus:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Nüüd saad astuda järgmise sammu, mis on kaardi kuvamine veebilehel. Kasutame 
     </html>
     ```
 
-    Kaart laaditakse `myMap` `div`-i. Mõned stiilid võimaldavad sellel ulatuda lehe laiuse ja kõrguseni.
+    Kaart laaditakse elementi `myMap` `div`. Mõne stiiliga saab selle panna katma kogu lehe laiuse ja kõrguse.
 
-    > 🎓 `div` on veebilehe sektsioon, mida saab nimetada ja stiilida.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Ava `<head>` märgendi all väline stiilileht, et kontrollida kaardi kuvamist, ja väline skript veebi SDK-st, et hallata selle käitumist:
+1. Lisage avava `<head>` sildi alla väline laaditabel kaardi kuvamise juhtimiseks ja Web SDK väline skript selle käitumise haldamiseks:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    See stiilileht sisaldab seadeid, kuidas kaart välja näeb, ja skriptifail sisaldab koodi kaardi laadimiseks. Selle koodi lisamine on sarnane C++ päisefailide lisamise või Python moodulite importimisega.
+    See laaditabel sisaldab kaardi välimuse sätteid ja skriptifail sisaldab kaardi laadimiseks vajalikku koodi. Selle koodi lisamine sarnaneb C++ päisefailide lisamise või Pythoni moodulite importimisega.
 
-1. Lisa selle skripti alla skriptiplokk kaardi käivitamiseks.
+1. Lisage selle skripti alla kaardi käivitamiseks skriptiplokk.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Nüüd saad astuda järgmise sammu, mis on kaardi kuvamine veebilehel. Kasutame 
     </script>
     ```
 
-    Asenda `<subscription_key>` oma Azure Maps konto API-võtmega.
+    Asendage `<subscription_key>` oma Azure Mapsi konto API-võtmega.
 
-    Kui avad oma `index.html` lehe veebibrauseris, peaksid nägema kaarti, mis on keskendunud Seattle'i piirkonnale.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Kaart, mis näitab Seattle'i, linna Washingtoni osariigis, USA-s](../../../../../translated_images/et/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/et/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Katseta suumi ja keskpunkti parameetreid, et muuta oma kaardi kuvamist. Saad lisada erinevaid koordinaate, mis vastavad sinu andmete laius- ja pikkuskraadile, et kaarti ümber keskendada.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Parem viis veebirakendustega kohapeal töötamiseks on installida [http-server](https://www.npmjs.com/package/http-server). Sul on vaja [node.js](https://nodejs.org/) ja [npm](https://www.npmjs.com/) installitud enne selle tööriista kasutamist. Kui need tööriistad on installitud, saad navigeerida oma `index.html` faili asukohta ja sisestada `http-server`. Veebirakendus avaneb kohalikul veebiserveril [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Veebirakendustega kohapeal töötamiseks on parem paigaldada [http-server](https://www.npmjs.com/package/http-server). Vaja läheb [node.js](https://nodejs.org/) ja [npm-i](https://www.npmjs.com/) peate olema need tööriistad installinud, enne kui saate liikuda oma `index.html` faili asukohta ja sisestada käsu `http-server`. Veebirakendus avaneb kohalikus veebiserveris [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
-## GeoJSON formaat
+## GeoJSON-vorming
 
-Nüüd, kui sul on oma veebirakendus paigas ja kaart kuvatakse, pead oma salvestuskontolt GPS-andmed välja võtma ja kuvama need markerite kihina kaardi peal. Enne seda vaatame [GeoJSON](https://wikipedia.org/wiki/GeoJSON) formaati, mida Azure Maps nõuab.
+Nüüd, kui veebirakendus on valmis ja kaart kuvatakse, peate hankima salvestuskontolt GPS-andmed ning kuvama need kaardi peal markerite kihina. Enne seda vaatame [GeoJSON-i](https://wikipedia.org/wiki/GeoJSON) vormingut, mida Azure Maps nõuab.
 
-[GeoJSON](https://geojson.org/) on avatud standardiga JSON-spetsifikatsioon, millel on eriline vorming, mis on mõeldud geograafiliste andmete käsitlemiseks. Saad sellest õppida, testides näidisandmeid [geojson.io](https://geojson.io) abil, mis on samuti kasulik tööriist GeoJSON-failide silumiseks.
+[GeoJSON](https://geojson.org/) on avatud standardil põhinev JSON-i spetsifikatsioon, mille erivorming on mõeldud geograafiliste andmete käsitlemiseks. Saate sellega tutvuda, katsetades näidisandmeid veebisaidil [geojson.io](https://geojson.io), mis on ka kasulik tööriist GeoJSON-failide silumiseks.
 
-Näidis GeoJSON andmed näevad välja sellised:
+GeoJSON-i näidisandmed näevad välja sellised:
 
 ```json
 {
@@ -217,24 +217,25 @@ Näidis GeoJSON andmed näevad välja sellised:
 }
 ```
 
-Eriti huvitav on see, kuidas andmed on pesastatud `Feature`-na `FeatureCollection`-i sees. Selle objekti sees on `geometry` koos `coordinates`, mis näitavad laius- ja pikkuskraadi.
+Eriti huvitav on see, kuidas andmed on pesastatud kui `Feature` objektis `FeatureCollection`Sellest objektist leiab `geometry` koos `coordinates` mis näitab laius- ja pikkuskraadi.
 
-✅ GeoJSON-i koostamisel jälgi tähelepanelikult `latitude` ja `longitude` järjekorda objektis, vastasel juhul ei ilmu sinu punktid õigetesse kohtadesse! GeoJSON eeldab andmeid järjekorras `lon,lat` punktide jaoks, mitte `lat,lon`.
-`Geometry` võib olla erinevat tüüpi, näiteks üksik punkt või polügoon. Selles näites on tegemist punktiga, millel on määratud kaks koordinaati: pikkuskraad ja laiuskraad.
+✅ GeoJSON-i koostamisel pöörake tähelepanu objektis väärtuste järjekorrale: `latitude` ja `longitude` vastasel juhul ei ilmu teie punktid õigesse kohta! GeoJSON eeldab punktide puhul andmete järjekorda `lon,lat` mitte `lat,lon`.
 
-✅ Azure Maps toetab standardset GeoJSON-i ning mõningaid [laiendatud funktsioone](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), sealhulgas võimalust joonistada ringe ja muid geomeetrilisi kujundeid.
+`Geometry` võib olla eri tüüpi, näiteks üks punkt või hulknurk. Selles näites on tegemist punktiga, mille kaks koordinaati on pikkus- ja laiuskraad.
 
-## GPS-andmete kaardile kuvamine GeoJSON-i abil
+✅ Azure Maps toetab standardset GeoJSON-i ja ka mõningaid [täiustatud funktsioone](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) , sealhulgas ringide ja muude geomeetriliste kujundite joonistamist.
 
-Nüüd olete valmis tarbima andmeid salvestusest, mille lõite eelmises õppetükis. Meeldetuletuseks: andmed on salvestatud mitme failina blob-salvestuses, seega peate failid alla laadima ja neid töötlema, et Azure Maps saaks andmeid kasutada.
+## GPS-andmete kaardile kandmine GeoJSON-i abil
 
-### Ülesanne - seadista salvestus veebilehelt juurdepääsuks
+Nüüd saate kasutada eelmises õppetunnis loodud salvestusruumi andmeid. Meeldetuletuseks: need on salvestatud plobsalvestuses mitme failina, seega peate failid alla laadima ja läbi töötlema, et Azure Maps saaks andmeid kasutada.
 
-Kui teete salvestusele päringu, et andmeid hankida, võite üllatusega näha oma brauseri konsoolis ilmnevaid vigu. See juhtub, kuna peate seadistama [CORS-i](https://developer.mozilla.org/docs/Web/HTTP/CORS) õigused, et lubada välistel veebirakendustel teie andmeid lugeda.
+### Ülesanne – salvestusruumi seadistamine veebilehelt juurdepääsetavaks
 
-> 🎓 CORS tähendab "Cross-Origin Resource Sharing" ja tavaliselt tuleb see Azure'is turvakaalutlustel selgesõnaliselt seadistada. See takistab ootamatutel saitidel teie andmetele juurdepääsu.
+Kui teete andmete toomiseks salvestusruumi päringu, võite üllatusega märgata, et brauseri konsoolis kuvatakse tõrkeid. Selle põhjuseks on see, et peate määrama õigused [CORS-i](https://developer.mozilla.org/docs/Web/HTTP/CORS) jaoks selles salvestusruumis, et välised veebirakendused saaksid selle andmeid lugeda.
 
-1. Käivitage järgmine käsk, et CORS lubada:
+> 🎓 CORS on lühend väljendist „Cross-Origin Resource Sharing” (ressursside jagamine eri päritoluga allikate vahel) ning turvalisuse huvides tuleb see Azure’is tavaliselt selgesõnaliselt seadistada. See takistab ootamatutel veebisaitidel teie andmetele juurde pääsemast.
+
+1. CORS-i lubamiseks käivitage järgmine käsk:
 
     ```sh
     az storage cors add --methods GET \
@@ -246,11 +247,11 @@ Kui teete salvestusele päringu, et andmeid hankida, võite üllatusega näha om
 
     Asendage `<storage_name>` oma salvestuskonto nimega. Asendage `<key1>` oma salvestuskonto võtmega.
 
-    See käsk lubab igal veebisaidil (metamärk `*` tähendab kõiki) teha *GET*-päringu, st andmeid hankida, teie salvestuskontolt. `--services b` tähendab, et see seadistus rakendatakse ainult blobidele.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Ülesanne - GPS-andmete laadimine salvestusest
+### Ülesanne – GPS-andmete laadimine salvestusruumist
 
-1. Asendage `init` funktsiooni kogu sisu järgmise koodiga:
+1. Asendage kogu `init` funktsiooni sisu järgmise koodiga:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Kui teete salvestusele päringu, et andmeid hankida, võite üllatusega näha om
     })
     ```
 
-    Asendage `<storage_name>` oma salvestuskonto nimega. Asendage `<subscription_key>` oma Azure Mapsi API-võtmega.
+    Asendage `<storage_name>` oma salvestuskonto nimega. Asendage `<subscription_key>` oma Azure Mapsi konto API-võtmega.
 
-    Siin toimub mitu asja. Esiteks, kood hangib teie GPS-andmed blob-konteinerist, kasutades URL-i, mis on koostatud teie salvestuskonto nime abil. See URL hangib `gps-data`, mis näitab, et ressursi tüüp on konteiner (`restype=container`), ja loetleb teavet kõigi blobide kohta. See loend ei tagasta blobide sisu, kuid tagastab URL-i iga blobi kohta, mida saab kasutada blobi andmete laadimiseks.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Saate selle URL-i sisestada oma brauserisse, et näha kõigi konteineri blobide üksikasju. Igal üksusel on `Url` atribuut, mida saate samuti brauseris avada, et näha blobi sisu.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    See kood laadib seejärel iga blobi, kutsudes `loadJSON` funktsiooni, mille loome järgmisena. Seejärel luuakse kaardikontroll ja lisatakse kood `ready` sündmusele. See sündmus käivitatakse, kui kaart kuvatakse veebilehel.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    `Ready` sündmus loob Azure Mapsi andmeallika - konteineri, mis sisaldab GeoJSON-andmeid, mida hiljem täiendatakse. See andmeallikas kasutatakse mullikihi loomiseks - see tähendab, et kaardile kuvatakse ringid, mis on keskendatud iga GeoJSON-i punkti ümber.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Lisage `loadJSON` funktsioon oma skriptiplokki, `init` funktsiooni alla:
+1. Lisage `loadJSON` funktsioon oma skriptiplokki, allapoole `init` funktsiooni:
 
     ```javascript
     var map, features;
@@ -314,12 +315,12 @@ Kui teete salvestusele päringu, et andmeid hankida, võite üllatusega näha om
     }    
     ```
 
-    Seda funktsiooni kutsub fetch-rutiin, et JSON-andmeid läbi töötada ja need pikkus- ja laiuskraadide koordinaatidena GeoJSON-ina lugemiseks teisendada.
-    Kui andmed on töödeldud, määratakse need GeoJSON-i `Feature` osana. Kaart algatatakse ja väikesed mullid ilmuvad teekonna ümber, mida teie andmed kaardil kujutavad:
+    Toomisrutiin kutsub selle funktsiooni välja, et JSON-andmeid parsida ja teisendada need GeoJSON-vormingus loetavateks pikkus- ja laiuskraadide koordinaatideks.
+    Pärast parsimist määratakse andmed GeoJSON-i `Feature`osana. Kaart lähtestatakse ja andmetega tähistatud teekonna ümber ilmuvad väikesed ringid:
 
-1. Laadige HTML-leht oma brauserisse. See laadib kaardi, seejärel laadib kõik GPS-andmed salvestusest ja kuvab need kaardil.
+1. Laadige HTML-leht brauseris. See laadib kaardi, seejärel kõik GPS-andmed salvestusruumist ning kuvab need kaardil.
 
-    ![Saint Edward State Parki kaart Seattle'i lähedal, kus ringid näitavad teekonda pargi serva ümber](../../../../../translated_images/et/map-path.896832e72dc696ff.webp)
+    ![Seattle’i lähedal asuva Saint Edwardi looduspargi kaart, millel on ringidega tähistatud rada ümber pargi serva](../../../../../translated_images/et/map-path.896832e72dc696ff.webp)
 
 > 💁 Selle koodi leiate [koodi](../../../../../3-transport/lessons/3-visualize-location-data/code) kaustast.
 
@@ -327,24 +328,26 @@ Kui teete salvestusele päringu, et andmeid hankida, võite üllatusega näha om
 
 ## 🚀 Väljakutse
 
-On tore kuvada staatilisi andmeid kaardil markeritena. Kas saate täiustada seda veebirakendust, et lisada animatsioon ja näidata markerite teekonda aja jooksul, kasutades ajatemplit sisaldavaid JSON-faile? Siin on [mõned näited](https://azuremapscodesamples.azurewebsites.net/) animatsiooni kasutamisest kaartidel.
+Staatilisi andmeid on tore kaardil markeritena kuvada. Kas saate seda veebirakendust täiendada, lisades animatsiooni ja kuvades markerite liikumisteekonna aja jooksul, kasutades ajatemplitega JSON-faile? Siin on [mõned näited](https://azuremapscodesamples.azurewebsites.net/) animatsiooni kasutamise kohta kaartidel.
 
-## Loengu järgne viktoriin
+## Loengujärgne test
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Loengujärgne test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
 Azure Maps on eriti kasulik IoT-seadmetega töötamisel.
 
-* Uurige mõningaid kasutusvõimalusi [Azure Mapsi dokumentatsioonist Microsofti lehel](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Süvendage oma teadmisi kaardistamise ja teekonnapunktide kohta [Azure Mapsi esimese teekonna leidmise rakenduse loomise iseseisva õppe mooduliga Microsoft Learnis](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Uurige mõnda kasutusvõimalust [Microsoft Docsi Azure Mapsi dokumentatsioonis](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Täiendage oma teadmisi kaartide koostamise ja teekonnapunktide kohta, läbides [Microsoft Learni iseseisva õppe mooduli „Azure Mapsi abil esimese marsruudi leidmise rakenduse loomine”](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-## Ülesanne
+## Kodutöö
 
-[Paigaldage oma rakendus](assignment.md)
+[Rakenduse juurutamine](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

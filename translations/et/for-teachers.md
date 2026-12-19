@@ -1,32 +1,34 @@
 # Õpetajatele
 
-Kas soovite seda õppekava oma klassiruumis kasutada? Palun, kasutage julgelt!
+Kas soovite seda õppekava oma klassiruumis kasutada? Võite julgelt!
 
 Tegelikult saate seda kasutada otse GitHubis, kasutades GitHub Classroomi.
 
-Selleks forkige see repo. Teil on vaja luua iga õppetunni jaoks eraldi repo, seega peate iga kausta eraldama eraldi repoks. Nii saab [GitHub Classroom](https://classroom.github.com/classrooms) iga õppetunni eraldi üles leida.
+Selleks tehke sellest repositooriumist fork. Peate looma iga õppetunni jaoks eraldi repositooriumi, seega tuleb iga kaust eraldi repositooriumisse tõsta. Nii [GitHub Classroom](https://classroom.github.com/classrooms) saab iga õppetunni eraldi kätte.
 
-Need [täielikud juhised](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) annavad teile ülevaate, kuidas oma klassiruumi seadistada.
+Need [täielikud juhised](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) annavad teile aimu, kuidas oma klassiruumi seadistada.
 
-## Soovitatav õpimudel
+## Soovituslik õppemudel
 
-Soovitatava õpimudeli kohta, mida selle õppekava õpetamisel kasutada, saate rohkem lugeda meie [Soovitatava õpimudeli juhendist](recommended-learning-model.md).
+Lisateavet soovitusliku õppemudeli kohta selle õppekava õpetamisel leiate meie [soovitusliku õppemudeli juhendist](recommended-learning-model.md).
 
-## Repo kasutamine sellisena, nagu see on
+## Repositooriumi kasutamine praegusel kujul
 
-Kui soovite seda repot kasutada sellisena, nagu see praegu on, ilma GitHub Classroomi kasutamata, on see samuti võimalik. Teil tuleb oma õpilastele edastada, millise õppetunniga koos töötada.
+Soovi korral saate seda repositooriumi kasutada ka praegusel kujul, ilma GitHub Classroomi kasutamata. Peate oma õpilastele teada andma, milline õppetund ühiselt läbida.
 
-Veebiformaadis (Zoom, Teams või muu) võite moodustada väiksemaid rühmi viktoriinide jaoks ja juhendada õpilasi, et aidata neil õppimiseks valmistuda. Seejärel kutsuge õpilasi viktoriinides osalema ja esitama oma vastused kindlal ajal 'issues' kaudu. Sama võite teha ka ülesannetega, kui soovite, et õpilased töötaksid avalikult ja koostöös.
+Veebipõhises vormis (Zoomis, Teamsis või mõnes muus keskkonnas) võite viktoriinide ajaks moodustada eraldi rühmaruumid ja juhendada õpilasi, et aidata neil õppimiseks valmistuda. Seejärel kutsuge õpilased viktoriine tegema ja määrake aeg, millal nad vastused „probleemidena” esitavad. Sama võite teha ka ülesannetega, kui soovite, et õpilased teeksid neid koostöös ja avalikult.
 
-Kui eelistate privaatsemat formaati, paluge oma õpilastel forkida õppekava, õppetund õppetunni haaval, omaenda GitHubi privaatsetesse repodesse ja andke teile juurdepääs. Seejärel saavad nad viktoriinid ja ülesanded privaatselt täita ning esitada need teile teie klassiruumi repo 'issues' kaudu.
+Kui eelistate privaatsemat vormi, paluge õpilastel teha õppekava igast õppetunnist eraldi fork oma GitHubi repositooriumisse ja määrata see privaatseks ning anda teile juurdepääs. Siis saavad nad viktoriine ja ülesandeid privaatselt lahendada ning esitada need teile oma klassiruumi repositooriumis probleemidena.
 
-Veebiklassiruumi formaadis on palju võimalusi selle toimimiseks. Palun andke meile teada, mis teie jaoks kõige paremini töötab!
+Veebipõhises klassiruumis saab seda korraldada mitmel viisil. Andke meile teada, mis teile kõige paremini sobib!
 
-## Palun andke meile oma tagasiside!
+## Jagage meiega oma mõtteid!
 
-Me soovime, et see õppekava töötaks teie ja teie õpilaste jaoks. Palun andke meile [tagasisidet](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Soovime, et see õppekava sobiks teile ja teie õpilastele. Palun andke meile [tagasisidet](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

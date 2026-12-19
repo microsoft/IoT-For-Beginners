@@ -1,64 +1,64 @@
 # Virtuaalne üheplaadiarvuti
 
-Selle asemel, et osta IoT-seade koos sensorite ja täituritega, saate kasutada oma arvutit IoT-riistvara simuleerimiseks. [CounterFit projekt](https://github.com/CounterFit-IoT/CounterFit) võimaldab teil käivitada rakenduse lokaalselt, mis simuleerib IoT-riistvara, nagu sensorid ja täiturid, ning pääseda nendele ligi lokaalse Python-koodi kaudu, mis on kirjutatud samamoodi nagu füüsilise riistvara kasutamisel Raspberry Pi peal.
+Selle asemel, et osta asjade interneti seade koos andurite ja täituritega, saate kasutada arvutit asjade interneti riistvara simuleerimiseks. [CounterFit projekt](https://github.com/CounterFit-IoT/CounterFit) võimaldab käitada kohalikult rakendust, mis simuleerib asjade interneti riistvara, näiteks andureid ja täitureid, ning kasutada andureid ja täitureid kohalikust Pythoni koodist, mis on kirjutatud samamoodi nagu füüsilise riistvaraga Raspberry Pi jaoks kirjutatav kood.
 
 ## Seadistamine
 
-CounterFiti kasutamiseks peate oma arvutisse paigaldama tasuta tarkvara.
+CounterFiti kasutamiseks peate installima arvutisse mõned tasuta tarkvarad.
 
 ### Ülesanne
 
-Paigaldage vajalik tarkvara.
+Installige vajalik tarkvara.
 
-1. Paigaldage Python. Vaadake [Pythoni allalaadimise lehte](https://www.python.org/downloads/), et saada juhiseid Pythoni uusima versiooni paigaldamiseks.
+1. Installige Python. Juhised leiate lehelt [Pythoni allalaadimiste leht](https://www.python.org/downloads/) Pythoni uusima versiooni installimiseks.
 
-1. Paigaldage Visual Studio Code (VS Code). See on redaktor, mida kasutate oma virtuaalse seadme koodi kirjutamiseks Pythonis. Vaadake [VS Code dokumentatsiooni](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn), et saada juhiseid VS Code'i paigaldamiseks.
+1. Installige Visual Studio Code (VS Code). See on redaktor, mida kasutate virtuaalseadme koodi kirjutamiseks Pythonis. Juhised leiate [VS Code'i dokumentatsioonist](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) VS Code'i installimiseks.
 
-    > 💁 Teil on vabadus kasutada mis tahes Python IDE-d või redaktorit, kui eelistate mõnda muud tööriista, kuid õppetunnid põhinevad VS Code'i kasutamisel.
+    > 💁 Kui eelistate mõnda muud tööriista, võite nende õppetundide jaoks vabalt kasutada mis tahes Pythoni IDE-d või redaktorit, kuid õppetundides antakse juhised VS Code'i kasutamise kohta.
 
-1. Paigaldage VS Code'i Pylance laiendus. See on VS Code'i laiendus, mis pakub Pythoni keele tuge. Vaadake [Pylance laienduse dokumentatsiooni](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance), et saada juhiseid selle laienduse paigaldamiseks VS Code'i.
+1. Installige VS Code'i laiendus Pylance. See on VS Code'i laiendus, mis pakub Pythoni keele tuge. Juhised leiate [Pylance'i laienduse dokumentatsioonist](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) selle laienduse installimiseks VS Code'i.
 
-CounterFiti rakenduse paigaldamise ja seadistamise juhised antakse vastaval ajal ülesande juhistes, kuna see paigaldatakse iga projekti jaoks eraldi.
+Juhised CounterFiti rakenduse installimiseks ja konfigureerimiseks antakse vastava ülesande juhistes, kuna see installitakse iga projekti jaoks eraldi.
 
-## Tere maailm
+## Tere, maailm
 
-Traditsiooniliselt alustatakse uue programmeerimiskeele või tehnoloogiaga tutvumist "Tere maailm" rakenduse loomisega - väikese rakendusega, mis kuvab midagi sellist nagu tekst `"Tere maailm"`, et näidata, et kõik tööriistad on õigesti seadistatud.
+Uue programmeerimiskeele või tehnoloogiaga alustamisel on tavaks luua rakendus „Tere, maailm” – väike rakendus, mis väljastab näiteks teksti `"Hello World"` näitamaks, et kõik tööriistad on õigesti konfigureeritud.
 
-Virtuaalse IoT-riistvara "Tere maailm" rakendus tagab, et Python ja Visual Studio Code on õigesti paigaldatud. Samuti ühendatakse see CounterFitiga virtuaalsete IoT-sensorite ja täiturite jaoks. See ei kasuta riistvara, vaid ühendub, et tõestada, et kõik töötab.
+Virtuaalse asjade interneti riistvara rakendus „Tere, maailm” aitab veenduda, et Python ja Visual Studio Code on õigesti installitud. Samuti loob see ühenduse CounterFitiga, et kasutada virtuaalseid asjade interneti andureid ja täitureid. Riistvara ei kasutata, ühenduse loomise eesmärk on lihtsalt tõestada, et kõik töötab.
 
-See rakendus asub kaustas `nightlight` ja seda kasutatakse hiljem erineva koodiga, et ehitada öölambi rakendus.
+See rakendus asub kaustas nimega `nightlight`, ning seda kasutatakse selle ülesande hilisemates osades uuesti, et luua öölambi rakendus.
 
-### Pythoni virtuaalse keskkonna seadistamine
+### Pythoni virtuaalkeskkonna seadistamine
 
-Üks Pythoni võimsatest omadustest on [Pip pakettide](https://pypi.org) paigaldamise võimalus - need on teiste inimeste kirjutatud ja internetti üles laaditud koodipaketid. Saate Pip paketi oma arvutisse paigaldada ühe käsuga ja seejärel kasutada seda paketti oma koodis. Kasutate Pip'i CounterFitiga suhtlemiseks vajaliku paketi paigaldamiseks.
+Pythoni üks võimsaid omadusi on võimalus installida [Pipi pakette](https://pypi.org) – need on teiste inimeste kirjutatud koodipaketid, mis avaldatakse internetis. Pipi paketi saab ühe käsuga arvutisse installida ja seejärel oma koodis kasutada. Kasutate Pipi CounterFitiga suhtlemise paketi installimiseks.
 
-Vaikimisi, kui paigaldate paketi, on see saadaval kõikjal teie arvutis, mis võib põhjustada probleeme pakettide versioonidega - näiteks kui üks rakendus sõltub ühest paketi versioonist, mis katkeb, kui paigaldate uue versiooni teise rakenduse jaoks. Selle probleemi lahendamiseks saate kasutada [Pythoni virtuaalset keskkonda](https://docs.python.org/3/library/venv.html), mis on sisuliselt Pythoni koopia pühendatud kaustas, ja kui paigaldate Pip pakette, paigaldatakse need ainult sellesse kausta.
+Vaikimisi on installitud pakett saadaval kõikjal arvutis, mis võib tekitada probleeme pakettide versioonidega – näiteks võib üks rakendus sõltuda paketi versioonist, mis lakkab töötamast, kui installite teise rakenduse jaoks uuema versiooni. Selle probleemi vältimiseks võite kasutada [Pythoni virtuaalkeskkonda](https://docs.python.org/3/library/venv.html), mis on sisuliselt Pythoni koopia eraldi kaustas. Pipi paketid installitakse ainult sellesse kausta.
 
-> 💁 Kui kasutate Raspberry Pi-d, siis te ei seadista virtuaalset keskkonda sellel seadmel Pip pakettide haldamiseks, vaid kasutate globaalseid pakette, kuna Grove'i paketid paigaldatakse globaalselt installeri skripti abil.
+> 💁 Kui kasutate Raspberry Pi-d, ei seadistanud te selles seadmes Pipi pakettide haldamiseks virtuaalkeskkonda, vaid kasutate globaalseid pakette, kuna Grove'i paketid installitakse installiskriptiga globaalselt.
 
-#### Ülesanne - Pythoni virtuaalse keskkonna seadistamine
+#### Ülesanne – Pythoni virtuaalkeskkonna seadistamine
 
-Seadistage Pythoni virtuaalne keskkond ja paigaldage CounterFiti jaoks vajalikud Pip paketid.
+Seadistage Pythoni virtuaalkeskkond ja installige CounterFiti Pipi paketid.
 
-1. Käivitage oma terminalis või käsureal järgmised käsud, et luua ja liikuda uude kataloogi:
+1. Käivitage terminalis või käsureal enda valitud asukohas järgmine käsk, et luua uus kataloog ja liikuda sinna:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Nüüd käivitage järgmine käsk, et luua virtuaalne keskkond `.venv` kaustas:
+1. Seejärel käivitage virtuaalkeskkonna loomiseks järgmine käsk kaustas `.venv` kaust
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Virtuaalse keskkonna loomiseks peate selgesõnaliselt kutsuma `python3`, juhuks kui teil on lisaks Python 3-le paigaldatud ka Python 2. Kui Python 2 on paigaldatud, siis `python` kasutamine käivitab Python 2, mitte Python 3.
+    > 💁 Virtuaalkeskkonna loomiseks peate sõnaselgelt käivitama käsu `python3` juhuks, kui teil on lisaks Python 3-le installitud ka Python 2 (uusimat versiooni). Kui teil on installitud Python 2, siis käsu `python` käivitamisel kasutatakse Python 3 asemel Python 2
 
-1. Aktiveerige virtuaalne keskkond:
+1. Aktiveerige virtuaalkeskkond:
 
     * Windowsis:
-        * Kui kasutate käsurida või käsurida Windows Terminali kaudu, käivitage:
+        * Kui kasutate käsuviipa või Windows Terminali käsuviipa, käivitage:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -70,25 +70,25 @@ Seadistage Pythoni virtuaalne keskkond ja paigaldage CounterFiti jaoks vajalikud
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Kui saate veateate, et skriptide käivitamine on sellel süsteemil keelatud, peate lubama skriptide käivitamise, määrates sobiva täitmise poliitika. Seda saate teha, käivitades PowerShelli administraatorina ja seejärel käivitades järgmise käsu:
+            > Kui kuvatakse tõrge, et skriptide käivitamine on selles süsteemis keelatud, peate skriptide käitamise lubama, määrates sobiva käitamispoliitika. Selleks käivitage PowerShell administraatorina ja seejärel käivitage järgmine käsk:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Sisestage `Y`, kui palutakse kinnitada. Seejärel käivitage PowerShell uuesti ja proovige uuesti.
+            Sisestage `Y` kinnituse küsimisel. Seejärel käivitage PowerShell uuesti ja proovige uuesti.
 
-            Vajadusel saate hiljem selle täitmise poliitika lähtestada. Lisateavet leiate [Microsoft Docs'i täitmise poliitikate lehelt](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * macOS-is või Linuxis käivitage:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Need käsud tuleks käivitada samast asukohast, kus käivitasite virtuaalse keskkonna loomise käsu. Te ei pea kunagi `.venv` kausta sisse liikuma, peaksite alati käivitama aktiveerimiskäsu ja kõik käsud pakettide paigaldamiseks või koodi käivitamiseks kaustast, kus olite virtuaalse keskkonna loomisel.
+    > 💁 Need käsud tuleb käivitada samast asukohast, kus käivitasite virtuaalkeskkonna loomise käsu. Te ei pea kunagi liikuma `.venv` kausta; aktiveerimiskäsk ning kõik pakettide installimise või koodi käivitamise käsud tuleb alati käivitada kaustast, kus virtuaalkeskkonna lõite.
 
-1. Kui virtuaalne keskkond on aktiveeritud, käivitab vaikimisi `python` käsk Pythoni versiooni, mida kasutati virtuaalse keskkonna loomiseks. Käivitage järgmine käsk, et saada versioon:
+1. Kui virtuaalkeskkond on aktiveeritud, käivitab vaikimisi käsk `python` virtuaalkeskkonna loomisel kasutatud Pythoni versiooni. Versiooni kontrollimiseks käivitage järgmine käsk:
 
     ```sh
     python --version
@@ -101,9 +101,9 @@ Seadistage Pythoni virtuaalne keskkond ja paigaldage CounterFiti jaoks vajalikud
     Python 3.9.1
     ```
 
-    > 💁 Teie Pythoni versioon võib olla erinev - kui see on vähemalt versioon 3.6, on kõik korras. Kui ei, kustutage see kaust, paigaldage uuem Pythoni versioon ja proovige uuesti.
+    > 💁 Teie Pythoni versioon võib olla teistsugune – sobib iga versioon alates 3.6-st. Kui versioon on vanem, kustutage see kaust, installige uuem Pythoni versioon ja proovige uuesti.
 
-1. Käivitage järgmised käsud, et paigaldada CounterFiti jaoks vajalikud Pip paketid. Need paketid sisaldavad peamist CounterFiti rakendust ja Grove'i riistvara jaoks mõeldud shime. Need shimid võimaldavad teil kirjutada koodi nii, nagu programmeeriksite füüsiliste sensorite ja täituritega Grove'i ökosüsteemist, kuid ühendatuna virtuaalsete IoT-seadmetega.
+1. CounterFiti Pipi pakettide installimiseks käivitage järgmised käsud. Need paketid sisaldavad nii CounterFiti põhirakendust kui ka Grove'i riistvara ühilduvusmooduleid. Need moodulid võimaldavad kirjutada koodi nii, nagu programmeeriksite Grove'i ökosüsteemi füüsilisi andureid ja täitureid, mis on ühendatud virtuaalsete asjade interneti seadmetega.
 
     ```sh
     pip install CounterFit
@@ -111,17 +111,17 @@ Seadistage Pythoni virtuaalne keskkond ja paigaldage CounterFiti jaoks vajalikud
     pip install counterfit-shims-grove
     ```
 
-    Need Pip paketid paigaldatakse ainult virtuaalsesse keskkonda ja ei ole saadaval väljaspool seda.
+    Need Pipi paketid installitakse ainult virtuaalkeskkonda ja väljaspool seda pole need saadaval.
 
 ### Koodi kirjutamine
 
-Kui Pythoni virtuaalne keskkond on valmis, saate kirjutada "Tere maailm" rakenduse koodi.
+Kui Pythoni virtuaalkeskkond on valmis, saate kirjutada rakenduse „Tere, maailm” koodi
 
-#### Ülesanne - koodi kirjutamine
+#### Ülesanne – koodi kirjutamine
 
-Looge Pythoni rakendus, mis kuvab konsoolile `"Tere maailm"`.
+Looge Pythoni rakendus, mis väljastab `"Hello World"` konsooli.
 
-1. Käivitage oma terminalis või käsureal järgmised käsud virtuaalses keskkonnas, et luua Pythoni fail nimega `app.py`:
+1. Käivitage terminalis või käsureal virtuaalkeskkonnas järgmine käsk, et luua Pythoni fail nimega `app.py`:
 
     * Windowsis käivitage:
 
@@ -141,59 +141,59 @@ Looge Pythoni rakendus, mis kuvab konsoolile `"Tere maailm"`.
     code .
     ```
 
-    > 💁 Kui teie terminal tagastab macOS-is `command not found`, tähendab see, et VS Code'i pole lisatud PATH-i. Saate lisada VS Code'i PATH-i, järgides juhiseid [VS Code'i dokumentatsiooni jaotises "Käivitamine käsurealt"](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) ja käivitades käsu hiljem. VS Code lisatakse PATH-i vaikimisi Windowsis ja Linuxis.
+    > 💁 Kui terminal tagastab `command not found` macOS-is, tähendab see, et VS Code'i pole teie PATH-i lisatud. Saate VS Code'i PATH-i lisada, järgides juhiseid [VS Code'i dokumentatsiooni jaotises „Käivitamine käsurealt”](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) ning käivitades seejärel käsu. Windowsis ja Linuxis lisatakse VS Code vaikimisi PATH-i.
 
-1. Kui VS Code käivitub, aktiveerib see Pythoni virtuaalse keskkonna. Valitud virtuaalne keskkond kuvatakse alumises olekuribal:
+1. VS Code'i käivitamisel aktiveeritakse Pythoni virtuaalkeskkond. Valitud virtuaalkeskkond kuvatakse all olekuribal:
 
-    ![VS Code näitab valitud virtuaalset keskkonda](../../../../../translated_images/et/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code, kus on näha valitud virtuaalkeskkond](../../../../../translated_images/et/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Kui VS Code Terminal on juba käivitunud, kui VS Code käivitub, ei ole virtuaalne keskkond selles aktiveeritud. Kõige lihtsam on terminal sulgeda, kasutades nuppu **Kill the active terminal instance**:
+1. Kui VS Code'i käivitamisel on VS Code'i terminal juba avatud, pole virtuaalkeskkond seal aktiveeritud. Lihtsaim viis on terminal sulgeda, kasutades nuppu **Aktiivse terminali sulgemine** :
 
-    ![VS Code nupp Kill the active terminal instance](../../../../../translated_images/et/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Code'i nupp „Aktiivse terminali sulgemine”](../../../../../translated_images/et/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Saate aru, kas terminalis on virtuaalne keskkond aktiveeritud, kui terminali promptil on virtuaalse keskkonna nimi eesliitena. Näiteks võib see olla:
+    Saate aru, kas virtuaalkeskkond on terminalis aktiveeritud, kui virtuaalkeskkonna nimi on terminaliviiba eesliide. Näiteks võib see olla järgmine:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Kui promptil ei ole `.venv` eesliidet, siis virtuaalne keskkond ei ole terminalis aktiivne.
+    Kui terminaliviiba eesliitena ei kuvata `.venv` , siis pole virtuaalkeskkond terminalis aktiivne.
 
-1. Käivitage uus VS Code Terminal, valides *Terminal -> New Terminal* või vajutades `` CTRL+` ``. Uus terminal laadib virtuaalse keskkonna ja selle aktiveerimise käsk ilmub terminalis. Promptil on ka virtuaalse keskkonna nimi (`.venv`):
+1. Avage uus VS Code'i terminal, valides *Terminal –> Uus terminal või vajutades klahve `` CTRL+` ``. Uues terminalis laaditakse virtuaalkeskkond ja selle aktiveerimise käsk kuvatakse terminalis. Viibal kuvatakse ka virtuaalkeskkonna nimi (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Avage VS Code'i exploreris `app.py` fail ja lisage järgmine kood:
+1. Avage VS Code'i failihalduris fail `app.py` ja lisage järgmine kood:
 
     ```python
     print('Hello World!')
     ```
 
-    Funktsioon `print` kuvab konsoolile kõik, mis sellele edastatakse.
+    Funktsioon `print` väljastab konsooli kõik, mis sellele edastatakse.
 
-1. Käivitage VS Code'i terminalis järgmine käsk, et käivitada oma Pythoni rakendus:
+1. Pythoni rakenduse käivitamiseks käivitage VS Code'i terminalis järgmine käsk:
 
     ```sh
     python app.py
     ```
 
-    Väljundis peaks olema:
+    Väljundis kuvatakse järgmine:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 Teie "Tere maailm" programm õnnestus!
+😀 Teie „Tere, maailm” programm töötas edukalt!
 
-### Ühendage 'riistvara'
+### „Riistvara” ühendamine
 
-Teise "Tere maailm" sammuna käivitate CounterFiti rakenduse ja ühendate oma koodi sellega. See on virtuaalne ekvivalent IoT-riistvara ühendamisele arenduskomplektiga.
+Teise sammuna „Tere, maailm” rakenduse juures käivitate CounterFiti rakenduse ja ühendate sellega oma koodi. See on virtuaalne vaste asjade interneti riistvara ühendamisele arenduskomplektiga.
 
-#### Ülesanne - 'riistvara' ühendamine
+#### Ülesanne – „riistvara” ühendamine
 
 1. Käivitage VS Code'i terminalis CounterFiti rakendus järgmise käsuga:
 
@@ -201,36 +201,38 @@ Teise "Tere maailm" sammuna käivitate CounterFiti rakenduse ja ühendate oma ko
     counterfit
     ```
 
-    Rakendus hakkab tööle ja avaneb teie veebibrauseris:
+    Rakendus käivitub ja avaneb veebibrauseris:
 
-    ![CounterFit rakendus töötab brauseris](../../../../../translated_images/et/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/et/counterfit-first-run.433326358b669b31.webp)
 
-    See on märgitud kui *Disconnected* ja paremas ülanurgas olev LED on välja lülitatud.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Lisage järgmine kood `app.py` faili algusesse:
+1. Lisage järgmine kood faili `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    See kood impordib `CounterFitConnection` klassi moodulist `counterfit_connection`, mis pärineb varem paigaldatud `counterfit-connection` pip paketist. Seejärel algatatakse ühendus CounterFiti rakendusega, mis töötab aadressil `127.0.0.1`, mis on IP-aadress, mida saab alati kasutada kohaliku arvuti (tihti nimetatud *localhost*) juurde pääsemiseks, pordil 5000.
+    See kood impordib `CounterFitConnection` klassi moodulist `counterfit_connection` , mis pärineb moodulist `counterfit-connection` Pipi paketist, mille varem installisite. Seejärel loob see ühenduse CounterFiti rakendusega, mis töötab aadressil `127.0.0.1`, mis on IP-aadress, mille kaudu pääsete alati ligi oma kohalikule arvutile (mida nimetatakse sageli *lokaalarvutiks*), pordil 5000.
 
-    > 💁 Kui teil on teisi rakendusi, mis töötavad pordil 5000, saate seda muuta, uuendades koodi porti ja käivitades CounterFiti käsuga `CounterFit --port <port_number>`, asendades `<port_number>` soovitud pordiga.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Peate käivitama uue VS Code'i terminali, valides **Create a new integrated terminal** nupu. Seda seetõttu, et CounterFiti rakendus töötab praeguses terminalis.
+1. Uue VS Code'i terminali avamiseks peate valima nupu **Uue integreeritud terminali loomine** . Seda seetõttu, et CounterFiti rakendus töötab praeguses terminalis.
 
-    ![VS Code nupp Create a new integrated terminal](../../../../../translated_images/et/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![VS Code'i nupp „Uue integreeritud terminali loomine”](../../../../../translated_images/et/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. Käivitage selles uues terminalis `app.py` fail nagu varem. CounterFiti olek muutub **Connected** ja LED süttib.
+1. Käivitage selles uues terminalis fail `app.py` nagu varem. CounterFiti olekuks muutub **Ühendatud** ja LED süttib.
 
-    ![CounterFit näitab ühendatud olekut](../../../../../translated_images/et/counterfit-connected.ed30b46d8f79b092.webp)
+    ![CounterFit, mille olekuks on ühendatud](../../../../../translated_images/et/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Selle koodi leiate kaustast [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device).
+> 💁 Selle koodi leiate kaustast [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Teie ühendus riistvaraga õnnestus!
+😀 Ühendus riistvaraga loodi edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

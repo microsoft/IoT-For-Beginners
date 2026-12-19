@@ -1,22 +1,22 @@
-# Visualiseeri GDD andmeid Jupyter Notebooki abil
+# Visualiseeri GDD-andmeid Jupyter Notebooki abil
 
 ## Juhised
 
-Selles õppetükis kogusid sa GDD andmeid IoT sensori abil. Heade GDD andmete saamiseks tuleb andmeid koguda mitme päeva jooksul. Temperatuuriandmete visualiseerimiseks ja GDD arvutamiseks saad kasutada selliseid tööriistu nagu [Jupyter Notebooks](https://jupyter.org), et andmeid analüüsida.
+Selles õppetükis kogusid IoT-anduri abil GDD-andmeid. Heade GDD-andmete saamiseks pead koguma andmeid mitme päeva jooksul. Temperatuuriandmete visualiseerimiseks ja GDD arvutamiseks saad kasutada selliseid tööriistu nagu [Jupyter Notebooks](https://jupyter.org) andmete analüüsimiseks.
 
-Alusta andmete kogumisega mitme päeva jooksul. Pead tagama, et serveri kood töötab kogu aeg, kui IoT seade töötab, kas siis toitehalduse seadete kohandamisega või millegi sarnase käivitamisega nagu [see süsteemi aktiivsena hoidmise Python skript](https://github.com/jaqsparow/keep-system-active).
+Alusta andmete kogumisega mõne päeva jooksul. Pead tagama, et sinu serverikood töötaks kogu aja, mil sinu IoT-seade töötab, kas toitehalduse sätteid kohandades või käivitades näiteks [seda süsteemi aktiivsena hoidvat Pythoni skripti](https://github.com/jaqsparow/keep-system-active).
 
-Kui sul on temperatuuriandmed olemas, saad kasutada selle repo Jupyter Notebooki, et neid visualiseerida ja GDD arvutada. Jupyter Notebookid ühendavad koodi ja juhised plokkides, mida nimetatakse *rakkudeks*, sageli Pythonis. Sa saad juhiseid lugeda ja seejärel iga koodiploki ükshaaval käivitada. Samuti saad koodi redigeerida. Näiteks selles notebookis saad muuta baastemperatuuri, mida kasutatakse GDD arvutamiseks sinu taime jaoks.
+Kui sul on temperatuuriandmed olemas, saad kasutada selle hoidla Jupyter Notebooki nende visualiseerimiseks ja GDD arvutamiseks. Jupyter Notebookid ühendavad koodi ja juhised plokkides, mida nimetatakse *lahtriteks*, sageli sisaldavad need Pythoni koodi. Saad juhiseid lugeda ja seejärel käivitada iga koodiploki ükshaaval. Samuti saad koodi muuta. Näiteks saad selles märkmikus muuta baastemperatuuri, mida kasutatakse sinu taime GDD arvutamiseks.
 
 1. Loo kaust nimega `gdd-calculation`
 
 1. Laadi alla [gdd.ipynb](./code-notebook/gdd.ipynb) fail ja kopeeri see `gdd-calculation` kausta.
 
-1. Kopeeri MQTT serveri poolt loodud `temperature.csv` fail.
+1. Kopeeri `temperature.csv` MQTT-serveri loodud fail
 
-1. Loo `gdd-calculation` kaustas uus Python virtuaalne keskkond.
+1. Loo uus Pythoni virtuaalkeskkond `gdd-calculation` kaustas.
 
-1. Paigalda mõned pip paketid Jupyter Notebookide jaoks, koos raamatukogudega, mis on vajalikud andmete haldamiseks ja visualiseerimiseks:
+1. Installi Jupyter Notebookide jaoks mõned pip-paketid ning teegid, mida on vaja andmete haldamiseks ja visualiseerimiseks:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Kui sul on temperatuuriandmed olemas, saad kasutada selle repo Jupyter Notebooki
     pip install jupyter
     ```
 
-1. Käivita notebook Jupyteris:
+1. Käivita märkmik Jupyteris:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter käivitub ja avab notebooki sinu brauseris. Järgi notebookis olevaid juhiseid, et visualiseerida mõõdetud temperatuurid ja arvutada kasvukraadipäevad.
+    Jupyter käivitub ja avab märkmiku sinu brauseris. Järgi märkmikus olevaid juhiseid, et visualiseerida mõõdetud temperatuure ja arvutada kasvukraadpäevad.
 
-    ![Jupyter notebook](../../../../../translated_images/et/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/et/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
-## Hindamiskriteeriumid
+## Hindamismaatriks
 
-| Kriteerium | Näidislik | Piisav | Vajab parandamist |
-| ---------- | --------- | ------ | ----------------- |
-| Andmete kogumine | Kogutud vähemalt 2 täispäeva andmeid | Kogutud vähemalt 1 täispäeva andmeid | Kogutud mõned andmed |
-| GDD arvutamine | Notebook edukalt käivitatud ja GDD arvutatud | Notebook edukalt käivitatud | Notebooki käivitamine ebaõnnestus |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Andmete kogumine | Kogu andmeid vähemalt kahe täieliku päeva kohta | Kogu andmeid vähemalt ühe täieliku päeva kohta | Kogu mõningaid andmeid |
+| GDD arvutamine | Käivita märkmik edukalt ja arvuta GDD | Käivita märkmik edukalt | Märkmikku ei õnnestu käivitada |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

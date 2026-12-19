@@ -1,58 +1,58 @@
 # Geopiirded
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-14.63980c5150ae3c15.webp)
+![Selle tunni illustreeritud ülevaade](../../../../../translated_images/et/lesson-14.63980c5150ae3c15.webp)
 
-> Visuaal autorilt [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Illustratsiooni autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni vaatamiseks klõpsake pildil.
 
-See video annab ülevaate geopiiridest ja nende kasutamisest Azure Mapsis, teemadest, mida käsitletakse selles õppetunnis:
+Selles videos antakse ülevaade geopiiretest ja nende kasutamisest Azure Mapsis. Neid teemasid käsitleme selles tunnis:
 
-[![Geopiirded Azure Mapsiga Microsoft Developer IoT showst](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Geopiirded Azure Mapsiga – Microsofti arendajate IoT-saade](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil
 
-## Eeltest
+## Loengu-eelne viktoriin
 
-[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Loengu-eelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Sissejuhatus
 
-Viimase kolme õppetunni jooksul olete kasutanud IoT-d, et jälgida veoautosid, mis transpordivad teie farmist toodangut töötlemiskeskusesse. Olete kogunud GPS-andmeid, saatnud need pilve salvestamiseks ja visualiseerinud kaardil. Järgmine samm teie tarneahela efektiivsuse suurendamiseks on saada teavitus, kui veoauto on töötlemiskeskusele lähenemas, et mahalaadimismeeskond saaks olla valmis tõstukite ja muu varustusega kohe, kui sõiduk saabub. Nii saab mahalaadimine toimuda kiiresti ja te ei pea maksma veoauto ja juhi ooteaja eest.
+Viimase kolme tunni jooksul olete IoT abil jälginud veokeid, mis viivad teie talust pärit saadusi töötlemiskeskusesse. Olete salvestanud GPS-andmed, saatnud need pilve talletamiseks ja visualiseerinud need kaardil. Tarneahela tõhustamise järgmine samm on saada teavitus, kui veok hakkab töötlemiskeskusesse jõudma, et mahalaadimiseks vajalik meeskond saaks kohe tõstuki ja muu varustusega valmis olla. Nii saavad nad kauba kiiresti maha laadida ning te ei pea maksma veoki ja juhi ootamise eest.
 
-Selles õppetunnis õpite geopiirdeid - määratletud geograafilisi piirkondi, nagu ala, mis jääb töötlemiskeskusest 2 km kaugusele, ja kuidas testida, kas GPS-koordinaadid jäävad geopiirde sisse või väljapoole, et näha, kas teie GPS-sensor on piirkonda jõudnud või sealt lahkunud.
+Selles tunnis saate teada geopiiretest – määratletud geograafilistest piirkondadest, näiteks alast, mis jääb töötlemiskeskusest 2-minutilise autosõidu kaugusele – ning sellest, kuidas kontrollida, kas GPS-koordinaadid asuvad geopiirde sees või sellest väljas. Nii saate teada, kas teie GPS-andur on piirkonda jõudnud või sealt lahkunud.
 
-Selles õppetunnis käsitleme:
+Selles tunnis käsitleme järgmist:
 
-* [Mis on geopiirded](../../../../../3-transport/lessons/4-geofences)
-* [Geopiirde määratlemine](../../../../../3-transport/lessons/4-geofences)
-* [Punktide testimine geopiirde vastu](../../../../../3-transport/lessons/4-geofences)
-* [Geopiirete kasutamine serverivabas koodis](../../../../../3-transport/lessons/4-geofences)
+* [Mis on geopiirded](#what-are-geofences)
+* [Geopiirde määratlemine](#defining-a-geofence)
+* [Punktide kontrollimine geopiirde suhtes](#testing-points-against-a-geofence)
+* [Geopiirete kasutamine serverita koodis](#use-geofences-from-serverless-code)
 
-> 🗑 See on selle projekti viimane õppetund, nii et pärast õppetunni ja ülesande lõpetamist ärge unustage oma pilveteenuseid puhastada. Teenuseid on vaja ülesande täitmiseks, seega veenduge, et olete selle esmalt lõpetanud.
+> 🗑 See on selle projekti viimane tund. Pärast selle tunni ja ülesande lõpetamist ärge unustage pilveteenuseid kasutusest eemaldada. Ülesande täitmiseks läheb neid teenuseid vaja, seega lõpetage see kindlasti enne.
 >
-> Vajadusel vaadake juhiseid [projekti puhastamise juhendist](../../../clean-up.md).
+> Vajaduse korral vaadake juhiseid, kuidas seda teha, juhendist [projekti puhastamine](../../../clean-up.md) .
 
 ## Mis on geopiirded
 
-Geopiire on virtuaalne perimeeter reaalse maailma geograafilise piirkonna jaoks. Geopiirded võivad olla ringid, mis on määratletud punktina ja raadiusena (näiteks 100m laiune ring hoone ümber), või polügoonid, mis katavad ala, nagu koolitsoon, linnapiirid või ülikooli või kontori kampus.
+Geopiire on reaalse geograafilise piirkonna virtuaalne piir. Geopiirded võivad olla ringid, mis on määratletud punkti ja raadiusega ((näiteks hoone ümber 100 m laiune ring)), või hulknurgad, mis katavad näiteks koolitsooni, linna piiri või ülikooli- või kontorilinnaku ala.
 
-![Mõned geopiirde näited, mis näitavad ringikujulist geopiiret Microsofti ettevõtte poe ümber ja polügoon-geopiiret Microsofti läänekampuse ümber](../../../../../translated_images/et/geofence-examples.172fbc534665769f.webp)
+![Mõned näited geopiiretest: Microsofti ettevõtte poe ümber olev ringikujuline geopiire ja Microsofti läänepoolse linnaku ümber olev hulknurkne geopiire](../../../../../translated_images/et/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Võimalik, et olete juba geopiirdeid kasutanud seda teadvustamata. Kui olete seadnud meeldetuletuse iOS-i meeldetuletuste rakenduses või Google Keepis asukoha põhjal, olete kasutanud geopiiret. Need rakendused loovad geopiirde antud asukoha põhjal ja teavitavad teid, kui teie telefon siseneb geopiirdesse.
+> 💁 Võib-olla olete geopiirdeid juba kasutanud, ise sellest teadmata. Kui olete seadnud asukohapõhise meeldetuletuse iOS-i rakenduses Meeldetuletused või Google Keepis, olete kasutanud geopiiret. Need rakendused seavad antud asukoha põhjal geopiirde ja teavitavad teid, kui telefon selle piirkonda siseneb.
 
-Geopiirdeid on mitmel põhjusel kasulik kasutada, et teada saada, kas sõiduk on geopiirde sees või väljas:
+On palju põhjuseid, miks võiksite teada, kas sõiduk asub geopiirde sees või sellest väljas:
 
-* Mahalaadimise ettevalmistus - teavitus, et sõiduk on kohale jõudnud, võimaldab meeskonnal olla valmis sõidukit maha laadima, vähendades sõiduki ooteaega. See võimaldab juhil teha päevas rohkem tarnet vähem ooteajaga.
-* Maksude järgimine - mõned riigid, nagu Uus-Meremaa, võtavad diiselautodelt teekasutustasu sõiduki kaalu alusel ainult avalikel teedel sõitmise eest. Geopiirdeid kasutades saab jälgida läbitud kilomeetreid avalikel teedel võrreldes erateedega, näiteks farmides või metsaraie aladel.
-* Varguse jälgimine - kui sõiduk peaks jääma teatud piirkonda, näiteks farmi, ja lahkub geopiirdest, võib see olla varastatud.
-* Asukoha järgimine - mõnes töökoha, farmi või tehase osas võib teatud sõidukitel olla keelatud liikuda, näiteks hoida kunstväetisi ja pestitsiide vedavaid sõidukeid eemal orgaanilist toodangut kasvatavatest põldudest. Kui geopiire on ületatud, on sõiduk väljaspool nõuetele vastavust ja juhti saab teavitada.
+* Mahalaadimiseks valmistumine – teavitus sõiduki kohalejõudmise kohta võimaldab meeskonnal mahalaadimiseks valmis olla ja vähendab sõiduki ooteaega. Nii saab juht teha päeva jooksul rohkem tarneid ja vähem oodata.
+* Maksunõuete täitmine – mõnes riigis, näiteks Uus-Meremaal, arvestatakse diiselmootoriga sõidukite teemaksu sõiduki massi järgi, kuid ainult avalikel teedel sõites. Geopiirete abil saab jälgida avalikel teedel läbitud vahemaad, eristades seda näiteks taludes või raiealadel erateedel sõidetud vahemaast.
+* Varguste jälgimine – kui sõiduk peaks viibima ainult kindlas piirkonnas, näiteks talus, kuid lahkub geopiirdega määratletud alalt, võib see olla varastatud.
+* Asukohanõuete täitmine – tööala, talu või tehase mõned osad võivad teatud sõidukitele olla keelatud. Näiteks ei tohiks kunstväetisi ja pestitsiide vedavad sõidukid sõita mahepõllukultuuride kasvualadele. Kui sõiduk siseneb sellisele alale, rikub see nõudeid ja juhile saab saata teavituse.
 
-✅ Kas suudate mõelda teistele geopiirete kasutusviisidele?
+✅ Kas oskate tuua veel näiteid geopiirete kasutamisest?
 
-Azure Maps, teenus, mida kasutasite eelmises õppetunnis GPS-andmete visualiseerimiseks, võimaldab teil määratleda geopiirdeid ja testida, kas punkt on geopiirde sees või väljas.
+Azure Maps – teenus, mida kasutasite eelmises tunnis GPS-andmete visualiseerimiseks – võimaldab määratleda geopiirdeid ning kontrollida, kas punkt asub geopiirde sees või sellest väljas.
 
 ## Geopiirde määratlemine
 
-Geopiirded määratletakse GeoJSON-i abil, samamoodi nagu punktid, mis lisati kaardile eelmises õppetunnis. Sel juhul ei ole tegemist `Point` väärtuste `FeatureCollection`-iga, vaid `Polygon`-i `FeatureCollection`-iga.
+Geopiirded määratletakse GeoJSON-i abil, nagu ka eelmises tunnis kaardile lisatud punktid. Sel juhul ei ole tegemist `FeatureCollection` koosnevate `Point` väärtustega, vaid tegemist on `FeatureCollection` sisaldava `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geopiirded määratletakse GeoJSON-i abil, samamoodi nagu punktid, mis lisati ka
 }
 ```
 
-Iga polügooni punkt määratletakse pikkus- ja laiuskraadi paarina massiivis ning need punktid on massiivis, mis on määratud `coordinates`-ina. Eelmises õppetunnis oli `Point`-i `coordinates` massiiv, mis sisaldas kahte väärtust, laius- ja pikkuskraadi, `Polygon`-i puhul on see massiiv massiividest, mis sisaldavad kahte väärtust, pikkus- ja laiuskraadi.
+Hulknurga iga punkt määratletakse massiivi pikkus- ja laiuskraadide paarina ning need punktid asuvad massiivis, mis on määratud väärtuseks `coordinates`objektis `Point` oli eelmises tunnis `coordinates` massiiv, mis sisaldas punkti jaoks kahte väärtust: laius- ja pikkuskraadi; `Polygon` korral on see aga massiivide massiiv, mis sisaldab kahte väärtust: pikkus- ja laiuskraadi.
 
-> 💁 Pea meeles, GeoJSON kasutab punktide jaoks `pikkuskraad, laiuskraad`, mitte `laiuskraad, pikkuskraad`.
+> 💁 Pidage meeles, et GeoJSON kasutab punktide jaoks `longitude, latitude` , mitte `latitude, longitude`
 
-Polügooni koordinaatide massiivis on alati üks kirje rohkem kui polügooni punktide arv, kus viimane kirje on sama mis esimene, sulgedes polügooni. Näiteks ristküliku puhul oleks 5 punkti.
+Hulknurga koordinaatide massiivis on alati üks kirje rohkem kui hulknurgal punkte. Viimane kirje on sama mis esimene, sulgedes hulknurga. Näiteks ristküliku puhul oleks punkte viis.
 
-![Ristkülik koos koordinaatidega](../../../../../translated_images/et/polygon-points.302193da381cb415.webp)
+![Koordinaatidega ristkülik](../../../../../translated_images/et/polygon-points.302193da381cb415.webp)
 
-Ülaloleval pildil on ristkülik. Polügooni koordinaadid algavad vasakult ülevalt 47,-122, liiguvad paremale 47,-121, siis alla 46,-121, siis vasakule 46,-122 ja lõpuks tagasi alguspunkti 47,-122. See annab polügoonile 5 punkti - vasak ülemine, parem ülemine, parem alumine, vasak alumine ja vasak ülemine, et see sulgeda.
+Ülaloleval pildil on ristkülik. Hulknurga koordinaadid algavad üleval vasakus nurgas punktist 47,-122, liiguvad seejärel paremale punkti 47,-121, siis alla punkti 46,-121, seejärel paremale punkti 46, -122 ja lõpuks tagasi üles alguspunkti 47, -122. Nii on hulknurgal viis punkti: üleval vasakul, üleval paremal, all paremal, all vasakul ja sulgemiseks taas üleval vasakul.
 
-✅ Proovi luua GeoJSON-polügoon oma kodu või kooli ümber. Kasuta tööriista nagu [GeoJSON.io](https://geojson.io/).
+✅ Proovige luua GeoJSON-i hulknurk oma kodu või kooli ümber. Kasutage näiteks tööriista [GeoJSON.io](https://geojson.io/).
 
-### Ülesanne - geopiirde määratlemine
+### Ülesanne – geopiirde määratlemine
 
-Geopiirde kasutamiseks Azure Mapsis tuleb see esmalt üles laadida teie Azure Mapsi kontole. Kui see on üles laaditud, saate unikaalse ID, mida saate kasutada punkti testimiseks geopiirde vastu. Geopiirete üleslaadimiseks Azure Mapsi peate kasutama kaardi veebirakenduse API-d. Azure Mapsi veebirakenduse API-d saab kutsuda tööriista nimega [curl](https://curl.se) abil.
+Geopiirde kasutamiseks Azure Mapsis tuleb see kõigepealt oma Azure Mapsi kontole üles laadida. Pärast üleslaadimist saate kordumatu ID, mille abil saate kontrollida, kas punkt asub geopiirde sees. Geopiirete Azure Mapsi üleslaadimiseks tuleb kasutada Mapsi veebi-API-t. Azure Mapsi veebi-API-t saab kasutada tööriistaga [curl](https://curl.se).
 
-> 🎓 Curl on käsurea tööriist, millega saab teha päringuid veebipunktide vastu.
+> 🎓 Curl on käsureatööriist päringute saatmiseks veebiteenuste lõpp-punktidele
 
-1. Kui kasutate Linuxi, macOS-i või Windows 10 uuemat versiooni, on curl tõenäoliselt juba installitud. Kontrollige seda, käivitades terminalis või käsureal järgmise käsu:
+1. Kui kasutate Linuxit, macOS-i või Windows 10 uuemat versiooni, on curl tõenäoliselt juba installitud. Kontrollimiseks käivitage terminalis või käsureal järgmine käsk:
 
     ```sh
     curl --version
     ```
 
-    Kui te ei näe curl-i versiooniteavet, peate selle installima [curl-i allalaadimislehelt](https://curl.se/download.html).
+    Kui curl-i versiooniteavet ei kuvata, peate selle installima lehelt [curl-i allalaadimiste leht](https://curl.se/download.html).
 
-    > 💁 Kui olete kogenud Postmani kasutaja, võite soovi korral kasutada seda.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Looge GeoJSON-fail, mis sisaldab polügooni. Testite seda oma GPS-sensoriga, seega looge polügoon oma praeguse asukoha ümber. Saate selle luua käsitsi, redigeerides ülaltoodud GeoJSON-i näidet, või kasutada tööriista nagu [GeoJSON.io](https://geojson.io/).
+1. Looge hulknurka sisaldav GeoJSON-fail. Katsetate seda oma GPS-anduriga, seega looge hulknurk oma praeguse asukoha ümber. Võite selle ise luua, muutes ülaltoodud GeoJSON-i näidet, või kasutada näiteks tööriista [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON peab sisaldama `FeatureCollection`-i, mis sisaldab `Feature`-it, mille `geometry` tüüp on `Polygon`.
+    GeoJSON peab sisaldama elementi `FeatureCollection`, mis sisaldab elementi `Feature` elemendiga `geometry` tüübiga `Polygon`.
 
-    Samuti **PEATE** lisama `properties`-elemendi samal tasemel kui `geometry`-element, ja see peab sisaldama `geometryId`-d:
+    Lisaks **PEATE** lisama ka elemendi `properties` elemendiga samale tasemele ning see peab sisaldama elementi `geometry` elementi. `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Geopiirde kasutamiseks Azure Mapsis tuleb see esmalt üles laadida teie Azure Ma
     }
     ```
 
-    Kui kasutate [GeoJSON.io](https://geojson.io/), peate selle elemendi käsitsi lisama tühja `properties`-elemendi juurde, kas pärast JSON-faili allalaadimist või rakenduse JSON-redaktoris.
+    Kui kasutate tööriista [GeoJSON.io](https://geojson.io/), peate selle üksuse tühjale elemendile käsitsi lisama `properties` kas pärast JSON-faili allalaadimist või rakenduse JSON-redaktoris.
 
-    See `geometryId` peab olema selles failis unikaalne. Võite üles laadida mitu geopiiret mitme `Feature`-ina `FeatureCollection`-is samas GeoJSON-failis, kui igaühel on erinev `geometryId`. Polügoonidel võib olla sama `geometryId`, kui need on üles laaditud erinevast failist erineval ajal.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Salvestage see fail nimega `geofence.json` ja navigeerige terminalis või konsoolis selle salvestuskohta.
+1. Salvestage see fail nimega `geofence.json`ja liikuge terminalis või konsoolis kausta, kuhu see salvestati.
 
-1. Käivitage järgmine curl-käsk GeoFence'i loomiseks:
+1. GeoFence'i loomiseks käivitage järgmine curl-käsk:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -152,9 +152,9 @@ Geopiirde kasutamiseks Azure Mapsis tuleb see esmalt üles laadida teie Azure Ma
 
     Asendage `<subscription_key>` URL-is oma Azure Mapsi konto API-võtmega.
 
-    URL-i kasutatakse kaardiandmete üleslaadimiseks `https://atlas.microsoft.com/mapData/upload` API kaudu. Päring sisaldab `api-version`-parameetrit, et määrata, millist Azure Mapsi API-d kasutada; see võimaldab API-l aja jooksul muutuda, säilitades samal ajal tagurpidi ühilduvuse. Üleslaaditava andmeformaadi tüüp on määratud `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    See käivitab POST-päringu üleslaadimise API-le ja tagastab vastuse päiste loendi, mis sisaldab päist nimega `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Geopiirde kasutamiseks Azure Mapsis tuleb see esmalt üles laadida teie Azure Ma
     content-length: 0
     ```
 
-    > 🎓 Veebipunkti kutsumisel saate päringule parameetreid edastada, lisades `?`, millele järgneb võtme-väärtuse paarid kujul `key=value`, eraldades võtme-väärtuse paarid `&`-ga.
+    > 🎓 Veebiteenuse lõpp-punktile päringut saates saate päringule parameetreid lisada, lisades `?` millele järgnevad võtme-väärtuse paarid kujul `key=value`; eraldage võtme-väärtuse paarid märgiga `&`.
 
-1. Azure Maps ei töötle seda kohe, seega peate kontrollima, kas üleslaadimistaotlus on lõpetatud, kasutades `location`-päises antud URL-i. Tehke GET-päring sellele asukohale, et näha olekut. Peate lisama oma tellimuse võtme `location`-URL-i lõppu, lisades `&subscription-key=<subscription_key>` URL-i lõppu, asendades `<subscription_key>` oma Azure Mapsi konto API-võtmega. Käivitage järgmine käsk:
+1. Azure Maps ei töötle seda kohe, seega peate üleslaadimispäringu lõppemist kontrollima, kasutades päises `location` antud URL-i. Olekuteabe vaatamiseks tehke sellele aadressile GET-päring. Lisage tellimisvõti aadressi lõppu, lisades `location` URL-i lõppu `&subscription-key=<subscription_key>` ja asendades `<subscription_key>` oma Azure Mapsi konto API-võtmega. Käivitage järgmine käsk:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Asendage `<location>` `location`-päise väärtusega ja `<subscription_key>` oma Azure Mapsi konto API-võtmega.
+    Asendage `<location>` päise `location` väärtusega ning `<subscription_key>` oma Azure Mapsi konto API-võtmega.
 
-1. Kontrollige vastuses `status` väärtust. Kui see ei ole `Succeeded`, oodake minut ja proovige uuesti.
+1. Kontrollige vastuses väärtust `status` . Kui see pole `Succeeded`, oodake minut ja proovige uuesti.
 
-1. Kui olek tuleb tagasi kui `Succeeded`, vaadake vastusest `resourceLocation`-i. See sisaldab üksikasju GeoJSON-objekti unikaalse ID (tuntud kui UDID) kohta. UDID on väärtus pärast `metadata/`, kuid ei sisalda `api-version`. Näiteks kui `resourceLocation` oli:
+1. Kui olekuks on `Succeeded`, vaadake vastuses olevat väärtust `resourceLocation` . See sisaldab GeoJSON-objekti kordumatu ID üksikasju ((UDID)) . UDID on väärtus pärast `metadata/`ja see ei sisalda `api-version`. Näiteks kui `resourceLocation` oli järgmine:
 
     ```json
     {
@@ -187,69 +187,70 @@ Geopiirde kasutamiseks Azure Mapsis tuleb see esmalt üles laadida teie Azure Ma
     }
     ```
 
-    Siis oleks UDID `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    siis oleks UDID `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Hoidke selle UDID-i koopia, kuna vajate seda geopiirde testimiseks.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Punktide testimine geopiirde vastu
+## Punktide kontrollimine geopiirde suhtes
 
-Kui polügoon on Azure Mapsi üles laaditud, saate testida punkti, et näha, kas see on geopiirde sees või väljas. Seda tehakse veebirakenduse API-päringu abil, edastades geopiirde UDID-i ja testitava punkti laius- ja pikkuskraadi.
+Kui hulknurk on Azure Mapsi üles laaditud, saate kontrollida, kas punkt asub geopiirde sees või sellest väljas. Selleks saadate veebi-API-le päringu, milles annate geopiirde UDID ning kontrollitava punkti laius- ja pikkuskraadi.
 
-Selle päringu tegemisel saate edastada ka väärtuse nimega `searchBuffer`. See määrab, kui täpne peaks olema tulemuste tagastamine. Põhjus on selles, et GPS ei ole täiuslikult täpne ja mõnikord võivad asukohad olla meetrite võrra ebatäpsed. Otsingupuhvri vaikeväärtus on 50m, kuid saate määrata väärtusi vahemikus 0m kuni 500m.
+Selle päringu tegemisel saate edastada ka väärtuse nimega `searchBuffer`. See määrab, kui täpseid tulemusi Mapsi API tagastab. Seda on vaja, sest GPS pole täiesti täpne ja asukohad võivad vahel mitme meetri võrra nihkes olla. Otsingupuhvri vaikeväärtus on 50 m, kuid selle saab määrata vahemikus 0–500 m.
 
-Kui API-päringust tagastatakse tulemused, on üks osa tulemusest `distance`, mis mõõdetakse geopiirde serva lähima punktini, positiivse väärtusega, kui punkt on geopiirde väljas, ja negatiivsega, kui see on sees. Kui see kaugus on väiksem kui otsingupuhver, tagastatakse tegelik kaugus meetrites, vastasel juhul on väärtus 999 või -999. 999 tähendab, et punkt on geopiirde väljas rohkem kui otsingupuhvri võrra, -999 tähendab, et see on geopiirde sees rohkem kui otsingupuhvri võrra.
+API-päringu tulemuses on üks osa `distance` – kaugus geopiirde serva lähima punktini. Kui punkt asub geopiirdest väljas, on väärtus positiivne, ja kui see asub geopiirde sees, on väärtus negatiivne. Kui see kaugus on otsingupuhvrist väiksem, tagastatakse tegelik kaugus meetrites; vastasel juhul on väärtus 999 või -999. 999 tähendab, et punkt asub geopiirdest kaugemal kui otsingupuhver, ja -999 tähendab, et punkt asub geopiirde sees, otsingupuhvrist kaugemal.
 
-![Geopiire koos 50m otsingupuhvriga](../../../../../translated_images/et/search-buffer-and-distance.e6a79af3898183c7.webp)
+![50 m otsingupuhvriga geopiire ümbruses](../../../../../translated_images/et/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Ülaloleval pildil on geopiire koos 50m otsingupuhvriga.
+Ülaloleval pildil on geopiirdel 50 m otsingupuhver.
 
-* Punkt geopiirde keskel, hästi otsingupuhvri sees, on kaugusega **-999**
-* Punkt hästi otsingupuhvri väljas on kaugusega **999**
-* Punkt geopiirde sees ja otsingupuhvri sees, 6m kaugusel geopiirdest, on kaugusega **6m**
-* Punkt geopiirde väljas ja otsingupuhvri sees, 39m kaugusel geopiirdest, on kaugusega **39m**
+* Geopiirde keskel ja otsingupuhvri piirist kaugel asuva punkti kaugus on **-999**
+* Otsingupuhvri piirist kaugel väljaspool asuva punkti kaugus on **999**
+* Geopiirde sees ja otsingupuhvris asuva punkti kaugus geopiirdest on 6 m ning kauguse väärtus on **6 m**
+* Geopiirdest väljas, kuid otsingupuhvris asuva punkti kaugus geopiirdest on 39 m ning kauguse väärtus on **39 m**
 
-Oluline on teada kaugust geopiirde servani ja kombineerida see muu teabega, nagu teised GPS-i näidud, kiirus ja teede andmed, kui tehakse otsuseid sõiduki asukoha põhjal.
+Oluline on teada kaugust geopiirde servani ning võtta sõiduki asukoha põhjal otsuste tegemisel arvesse ka muud teavet, näiteks teisi GPS-näite, kiirust ja teeandmeid.
 
-Näiteks kujutage ette GPS-i näiteid, mis näitavad, et sõiduk sõidab mööda teed, mis kulgeb geopiirde kõrval. Kui üksik GPS-i väärtus on ebatäpne ja paigutab sõiduki geopiirde sisse, kuigi seal ei ole sõidukile juurdepääsu, siis võib selle ignoreerida.
+Kujutage näiteks ette, et GPS-näitude järgi sõitis sõiduk mööda teed, mis kulgeb geopiirde kõrval. Kui üksainus ebatäpne GPS-näit paigutab sõiduki geopiirde sisse, kuigi sinna ei pääse sõidukiga, võib selle näidu arvestamata jätta.
 
-![GPS-i rada, mis näitab sõidukit möödumas Microsofti kampusest mööda 520 teed, GPS-i näidud mööda teed, välja arvatud üks kampusel, geopiirde sees](../../../../../translated_images/et/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-Ülaloleval pildil on geopiire, mis katab osa Microsofti kampusest. Punane joon näitab veoauto liikumist mööda 520 maanteed, kus ringid tähistavad GPS-i lugemisi. Enamik neist on täpsed ja jäävad 520 maantee piiridesse, kuid üks ebatäpne lugemine asub geopiirde sees. See lugemine ei saa olla õige – ei ole teid, mille kaudu veoauto saaks äkitselt 520 maanteelt kampusele pöörata ja siis tagasi 520 maanteele. Geopiirde kontrollimiseks mõeldud kood peab arvestama varasemaid lugemisi enne, kui tegutseb geopiirde testi tulemuste põhjal.
+![GPS-jälg, millel sõiduk möödub mööda maanteed 520 Microsofti ülikoolilinnakust; GPS-näidud on maantee ääres, välja arvatud üks näit geotara sees](../../../../../translated_images/et/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Milliseid lisanduvaid andmeid oleks vaja kontrollida, et GPS-i lugemist saaks pidada korrektseks?
+Ülaloleval pildil on osa Microsofti ülikoolilinnakust geotaraga piiratud. Punane joon näitab 520 mööda sõitvat veoautot ning ringid tähistavad GPS-näite. Enamik neist on täpsed ja asuvad maantee 520 ääres, kuid üks ebatäpne näit asub geotara sees. See näit ei saa kuidagi õige olla – veoautol pole võimalik järsku maanteelt 520 ülikoolilinnakusse pöörata ja seejärel tagasi maanteele sõita, sest seal pole teid. Geotara kontrolliv kood peab enne geotara testi tulemuste põhjal tegutsemist arvesse võtma eelnevaid näite.
 
-### Ülesanne - punktide testimine geopiirde vastu
+✅ Milliseid lisaandmeid peaksite kontrollima, et teha kindlaks, kas GPS-näitu saab pidada õigeks?
 
-1. Alusta veebirakenduse API päringu URL-i koostamisest. Formaat on järgmine:
+### Ülesanne – punktide kontrollimine geotara suhtes
+
+1. Alustuseks koostage veebipäringu URL. Vorming on järgmine:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    Asenda `<subscription_key>` oma Azure Mapsi konto API võtmega.
+    Asendage `<subscription_key>` oma Azure Mapsi konto API-võtmega.
 
-    Asenda `<UDID>` geopiirde UDID-ga, mis saadi eelmisest ülesandest.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Asenda `<lat>` ja `<lon>` testitava punkti laius- ja pikkuskraadiga.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    See URL kasutab `https://atlas.microsoft.com/spatial/geofence/json` API-d, et pärida GeoJSON-i abil määratletud geopiiret. See sihib `1.0` API versiooni. `deviceId` parameeter on kohustuslik ja peaks olema seadme nimi, millelt laius- ja pikkuskraad pärinevad.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Vaikimisi otsingupuhver on 50m, mida saab muuta, lisades täiendava parameetri `searchBuffer=<distance>`, kus `<distance>` on otsingupuhvri kaugus meetrites, vahemikus 0 kuni 500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Kasuta curl-i, et teha GET-päring sellele URL-ile:
+1. Tehke selle URL-i jaoks curl-i abil GET-päring:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Kui saad vastuseks `BadRequest` koodiga vea:
+    > 💁 Kui saate vastusekoodi `BadRequest`, veateatega:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > siis sinu GeoJSON-ist puudub `properties` sektsioon koos `geometryId`-ga. Pead GeoJSON-i parandama ja kordama ülaltoodud samme, et uuesti üles laadida ja saada uus UDID.
+    > siis puudub teie GeoJSON-is `properties` jaotis koos `geometryId`-ga. Peate oma GeoJSON-i parandama ja seejärel kordama ülaltoodud samme, et see uuesti üles laadida ja uus UDID hankida.
 
-1. Vastus sisaldab `geometries` loendit, kus iga GeoJSON-is määratletud polügooni kohta on üks geomeetria. Igal geomeetrial on 3 huvipakkuvat välja: `distance`, `nearestLat` ja `nearestLon`.
+1. Vastus sisaldab loendit `geometries`-dest, ühe iga geomeetria kohta, mis on määratletud geotara loomiseks kasutatud GeoJSON-is. Iga geomeetria puhul on huvipakkuvad kolm välja, `distance`, `nearestLat` ja `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Näiteks kujutage ette GPS-i näiteid, mis näitavad, et sõiduk sõidab mööda
     }
     ```
 
-    * `nearestLat` ja `nearestLon` on geopiirde serva punkti laius- ja pikkuskraad, mis on testitavale asukohale kõige lähemal.
+    * `nearestLat` ning `nearestLon` näitavad selle testitava asukoha suhtes lähima geotara servapunkti laius- ja pikkuskraadi.
 
-    * `distance` on kaugus testitavast asukohast geopiirde serva lähimasse punkti. Negatiivsed väärtused tähendavad, et punkt on geopiirde sees, positiivsed väljaspool. See väärtus on väiksem kui 50 (vaikimisi otsingupuhver) või 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Korda seda mitu korda asukohtadega, mis asuvad geopiirde sees ja väljas.
+1. Korrake seda mitu korda geotara sees ja väljaspool asuvate asukohtadega.
 
-## Geopiirete kasutamine serverivabas koodis
+## Geotara kasutamine serverita koodis
 
-Nüüd saad lisada uue triggeri oma Functions rakendusse, et testida IoT Hubi GPS-i sündmuse andmeid geopiirde vastu.
+Nüüd saate oma Functionsi rakendusse lisada uue päästiku, et kontrollida IoT Hubi GPS-sündmuste andmeid geotara suhtes.
 
-### Tarbijarühmad
+### Tarbimisrühmad
 
-Nagu mäletad eelmistest õppetundidest, võimaldab IoT Hub taasesitada sündmusi, mis on hubi poolt vastu võetud, kuid mitte töödeldud. Aga mis juhtub, kui ühendatakse mitu triggerit? Kuidas teab süsteem, millised sündmused on töödeldud?
+Nagu eelmistest õppetundidest mäletate, võimaldab IoT Hub taasesitada sündmusi, mille keskus on vastu võtnud, kuid mida pole töödeldud. Mis aga juhtuks, kui ühenduks mitu päästikut? Kuidas teaks keskus, millised sündmused on töödeldud?
 
-Vastus on, et see ei tea! Selle asemel saad määratleda mitu eraldi ühendust, et lugeda sündmusi, ja igaüks neist saab hallata lugemata sõnumite taasesitamist. Neid nimetatakse *tarbijarühmadeks*. Kui ühendad lõpp-punktiga, saad määrata, millise tarbijarühmaga soovid ühenduda. Iga rakenduse komponent ühendub erineva tarbijarühmaga.
+Vastus on, et ta ei saagi seda teada! Selle asemel saate määratleda mitu eraldi ühendust sündmuste lugemiseks ning igaüks neist saab hallata lugemata sõnumite taasesitamist. Neid nimetatakse *tarbimisrühmadeks*. Lõpp-punktiga ühenduse loomisel saate määrata, millise tarbimisrühmaga soovite ühenduse luua. Teie rakenduse iga komponent loob ühenduse eri tarbimisrühmaga
 
-![Üks IoT Hub koos 3 tarbijarühmaga, mis jagavad samu sõnumeid 3 erinevale Functions rakendusele](../../../../../translated_images/et/consumer-groups.a3262e26fc27ba20.webp)
+![Üks IoT Hub, millel on kolm tarbimisrühma, mis edastavad samu sõnumeid kolmele erinevale Functionsi rakendusele](../../../../../translated_images/et/consumer-groups.a3262e26fc27ba20.webp)
 
-Teoreetiliselt saab iga tarbijarühmaga ühendada kuni 5 rakendust, ja kõik saavad sõnumeid, kui need saabuvad. Parim praktika on, et iga tarbijarühma kasutaks ainult üks rakendus, et vältida sõnumite dubleerimist ja tagada, et taaskäivitamisel töödeldakse kõik järjekorras olevad sõnumid korrektselt. Näiteks, kui käivitad oma Functions rakenduse lokaalselt ja pilves samaaegselt, töötlevad mõlemad sõnumeid, mis viib dubleeritud blobide salvestamiseni salvestuskontole.
+Teoreetiliselt saab iga tarbimisrühmaga ühenduda kuni viis rakendust ja kõik need saavad saabumisel sõnumid kätte. Hea tava on lubada igale tarbimisrühmale juurdepääs ainult ühel rakendusel, et vältida sõnumite topelttöötlust ja tagada, et taaskäivitamisel töödeldakse kõik järjekorras olevad sõnumid õigesti. Näiteks kui käivitaksite oma Functionsi rakenduse nii kohalikus keskkonnas kui ka pilves, töötleksid mõlemad sõnumeid ning salvestuskontole tekiksid dubleeritud bloobid.
 
-Kui vaatad IoT Hub triggeri `function.json` faili, mille lõid varasemas õppetunnis, näed tarbijarühma sündmuste hubi triggeri sidumise sektsioonis:
+Kui vaatate üle `function.json` faili varem koostatud IoT Hubi päästiku jaoks, näete sündmusekeskuse päästiku sidumise jaotises tarbimisrühma:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Kui lood IoT Hubi, saad vaikimisi loodud `$Default` tarbijarühma. Kui soovid lisada täiendava triggeri, saad selle lisada uue tarbijarühma abil.
+IoT Hubi loomisel luuakse vaikimisi `$Default` tarbimisrühm. Kui soovite lisada täiendava päästiku, saate selle jaoks luua uue tarbimisrühma.
 
-> 💁 Selles õppetunnis kasutad geopiirde testimiseks erinevat funktsiooni kui GPS-i andmete salvestamiseks. See näitab, kuidas kasutada tarbijarühmi ja eraldada koodi, et muuta see loetavamaks ja arusaadavamaks. Tootmisrakenduses on palju viise, kuidas seda arhitektuuriliselt lahendada – panna mõlemad ühte funktsiooni, kasutada salvestuskonto triggerit, et käivitada funktsioon geopiirde kontrollimiseks, või kasutada mitut funktsiooni. Ei ole ühte "õiget viisi", see sõltub sinu rakenduse ülejäänud osadest ja vajadustest.
+> 💁 Selles õppetunnis kasutate geotara kontrollimiseks teist funktsiooni kui seda, mida kasutati GPS-andmete salvestamiseks. Nii näitame, kuidas kasutada tarbimisrühmi ning eraldada koodi, et seda oleks lihtsam lugeda ja mõista. Tootmisrakenduse arhitektuuri kujundamiseks on palju võimalusi – mõlemad saab panna ühte funktsiooni, salvestuskonto päästikuga saab käivitada geotara kontrolliva funktsiooni või kasutada mitut funktsiooni. Ühtainsat „õiget viisi” pole; see sõltub ülejäänud rakendusest ja teie vajadustest.
 
-### Ülesanne - loo uus tarbijarühm
+### Ülesanne – uue tarbimisrühma loomine
 
-1. Käivita järgmine käsk, et luua uus tarbijarühm nimega `geofence` oma IoT Hubi jaoks:
+1. Käivitage järgmine käsk, et luua oma IoT Hubi jaoks uus tarbimisrühm nimega `geofence` :
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasid oma IoT Hubi jaoks.
+    Asendage `<hub_name>` oma IoT Hubi nimega.
 
-1. Kui soovid näha kõiki tarbijarühmi oma IoT Hubi jaoks, käivita järgmine käsk:
+1. Kõigi IoT Hubi tarbimisrühmade kuvamiseks käivitage järgmine käsk:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasid oma IoT Hubi jaoks. See loetleb kõik tarbijarühmad.
+    Asendage `<hub_name>` oma IoT Hubi nimega. See kuvab kõik tarbimisrühmad.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Kui lood IoT Hubi, saad vaikimisi loodud `$Default` tarbijarühma. Kui soovid li
     geofence  gps-sensor
     ```
 
-> 💁 Kui käivitasid IoT Hubi sündmuste monitori varasemas õppetunnis, see ühendas `$Default` tarbijarühmaga. Seetõttu ei saa käivitada sündmuste monitori ja sündmuste triggerit samaaegselt. Kui soovid käivitada mõlemad, saad kasutada teisi tarbijarühmi kõigi oma Functions rakenduste jaoks ja hoida `$Default` sündmuste monitori jaoks.
+> 💁 Kui käivitasite eelmises õppetunnis IoT Hubi sündmuste jälgimise tööriista, ühendus see `$Default` tarbimisrühmaga. Seetõttu ei saa sündmuste jälgimise tööriista ja sündmusepäästikut korraga käivitada. Kui soovite mõlemat kasutada, võite kõigi oma Functionsi rakenduste jaoks kasutada teisi tarbimisrühmi ning jätta `$Default` sündmuste jälgimise tööriista jaoks.
 
-### Ülesanne - loo uus IoT Hub trigger
+### Ülesanne – uue IoT Hubi päästiku loomine
 
-1. Lisa uus IoT Hubi sündmuste trigger oma `gps-trigger` funktsiooni rakendusse, mille lõid varasemas õppetunnis. Nimeta see funktsioon `geofence-trigger`.
+1. Lisage oma `gps-trigger` Functionsi rakendusse uus IoT Hubi sündmusepäästik, mille lõite eelmises õppetunnis. Pange sellele funktsioonile nimeks `geofence-trigger`.
 
-    > ⚠️ Viited [IoT Hubi sündmuste triggeri loomise juhistele projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Vajaduse korral vaadake [projekti 2 5. õppetunni juhiseid IoT Hubi sündmusepäästiku loomise kohta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Konfigureeri IoT Hubi ühenduse string `function.json` failis. `local.settings.json` jagatakse kõigi triggerite vahel Functions rakenduses.
+1. Seadistage IoT Hubi ühendusstring failis `function.json` . `local.settings.json` kehtib kõigi Function Appi päästikute kohta.
 
-1. Uuenda `consumerGroup` väärtust `function.json` failis, et viidata uuele `geofence` tarbijarühmale:
+1. Muutke väärtust `consumerGroup` failis `function.json` , et see viitaks uuele `geofence` tarbimisrühmale:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Sul on vaja oma Azure Mapsi konto tellimusvõtit selles triggeris, seega lisa uus kirje `local.settings.json` faili nimega `MAPS_KEY`.
+1. Selles päästikus peate kasutama oma Azure Mapsi konto tellimusvõtit, seega lisage faili uus kirje nimega `local.settings.json` fail `MAPS_KEY`.
 
-1. Käivita Functions rakendus, et veenduda, et see ühendub ja töötleb sõnumeid. Varasemast õppetunnist pärit `iot-hub-trigger` käivitub samuti ja laadib blobid salvestusse.
+1. Käivitage Functionsi rakendus, et veenduda selle ühenduse loomises ja sõnumite töötlemises. Ka eelmise õppetunni `iot-hub-trigger` käivitub ning laadib salvestusruumi bloobe üles.
 
-    > GPS-i lugemiste dubleerimise vältimiseks blobide salvestuses saad peatada Functions rakenduse, mis sul pilves töötab. Selleks kasuta järgmist käsku:
+    > GPS-näitude dubleerimise vältimiseks bloobi salvestusruumis saate peatada pilves töötava Functionsi rakenduse. Selleks kasutage järgmist käsku:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Asenda `<functions_app_name>` nimega, mida kasutasid oma Functions rakenduse jaoks.
+    > Asendage `<functions_app_name>` oma Functionsi rakenduse nimega.
     >
-    > Saad selle hiljem uuesti käivitada järgmise käsuga:
+    > Saate selle hiljem järgmise käsuga taaskäivitada:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Asenda `<functions_app_name>` nimega, mida kasutasid oma Functions rakenduse jaoks.
+    > Asendage `<functions_app_name>` oma Functionsi rakenduse nimega.
 
-### Ülesanne - testi geopiiret triggerist
+### Ülesanne – geotara kontrollimine päästikust
 
-Varasemas õppetunnis kasutasid curl-i, et pärida geopiiret ja kontrollida, kas punkt asub sees või väljas. Saad teha sarnase veebipäringu oma triggeri sees.
+Selles õppetunnis kasutasite varem curl-i geotara päringute tegemiseks, et näha, kas punkt asub selle sees või väljaspool. Sarnase veebipäringu saate teha ka oma päästiku seest.
 
-1. Geopiirde pärimiseks vajad selle UDID-d. Lisa uus kirje `local.settings.json` faili nimega `GEOFENCE_UDID` selle väärtusega.
+1. Geotara päringu tegemiseks vajate selle UDID-d. Lisage faili uus kirje nimega `local.settings.json` fail `GEOFENCE_UDID` selle väärtusega.
 
-1. Ava `__init__.py` fail uues `geofence-trigger` triggeris.
+1. Avage `__init__.py` fail uues `geofence-trigger` päästikus.
 
-1. Lisa järgmine import faili algusesse:
+1. Lisage faili algusesse järgmine importlause:
 
     ```python
     import json
@@ -379,16 +380,16 @@ Varasemas õppetunnis kasutasid curl-i, et pärida geopiiret ja kontrollida, kas
     import requests
     ```
 
-    `requests` pakett võimaldab teha veebirakenduse API päringuid. Azure Mapsil ei ole Python SDK-d, seega pead tegema veebirakenduse API päringuid, et seda Python koodist kasutada.
+    Pakett `requests` võimaldab teha veebipäringuid. Azure Mapsil pole Pythoni SDK-d, seega tuleb selle kasutamiseks Pythoni koodis teha veebipäringuid.
 
-1. Lisa järgmised 2 rida `main` meetodi algusesse, et saada Mapsi tellimusvõti:
+1. Lisage faili algusesse järgmised kaks rida, et hankida Mapsi tellimusvõti: `main` meetodisse:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. `for event in events` tsükli sees lisa järgmine kood, et saada iga sündmuse laius- ja pikkuskraad:
+1. Lisage `for event in events` tsüklisse järgmine kood, et saada igast sündmusest laius- ja pikkuskraad:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Varasemas õppetunnis kasutasid curl-i, et pärida geopiiret ja kontrollida, kas
     lon = event_body['gps']['lon']
     ```
 
-    See kood teisendab sündmuse keha JSON-i sõnastikuks ja eraldab `lat` ja `lon` `gps` väljast.
+    See kood teisendab sündmuse keha JSON-i sõnastikuks ja eraldab seejärel väljast `lat` ning `lon` välja `gps` .
 
-1. `requests` kasutamisel, selle asemel et koostada pikk URL nagu curl-iga, saad kasutada ainult URL-i osa ja edastada parameetrid sõnastikuna. Lisa järgmine kood, et määratleda URL ja konfigureerida parameetrid:
+1. Kasutades `requests`ei pea te erinevalt curl-i näitest pikka URL-i kokku panema. Võite kasutada ainult URL-i osa ning edastada parameetrid sõnastikuna. Lisage järgmine kood kutsutava URL-i määratlemiseks ja parameetrite seadistamiseks:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,18 +414,18 @@ Varasemas õppetunnis kasutasid curl-i, et pärida geopiiret ja kontrollida, kas
     }
     ```
 
-    `params` sõnastiku elemendid vastavad võtme-väärtuse paaridele, mida kasutasid veebirakenduse API päringus curl-i kaudu.
+    Sõnastiku `params` kirjed vastavad võtme-väärtuse paaridele, mida kasutasite veebipäringu tegemisel curl-i abil.
 
-1. Lisa järgmised koodiread, et teha veebirakenduse API päring:
+1. Lisage veebipäringu tegemiseks järgmised koodiread:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    See kutsub URL-i parameetritega ja saab vastuseks vastuse objekti.
+    See kutsub URL-i koos parameetritega ja saab vastuseks vastuseobjekti.
 
-1. Lisa sellele alla järgmine kood:
+1. Lisage selle alla järgmine kood:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,41 +440,43 @@ Varasemas õppetunnis kasutasid curl-i, et pärida geopiiret ja kontrollida, kas
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    See kood eeldab ühte geomeetriat ja eraldab kauguse sellest ühest geomeetriast. Seejärel logib erinevaid sõnumeid sõltuvalt kaugusest.
+    See kood eeldab üht geomeetriat ja eraldab selle üksiku geomeetria kauguse. Seejärel logib see kauguse põhjal erinevad sõnumid.
 
-1. Käivita see kood. Logi väljundis näed, kas GPS-i koordinaadid asuvad geopiirde sees või väljas, koos kaugusega, kui punkt on 50m raadiuses. Proovi seda koodi erinevate geopiiretega, lähtudes GPS-i sensori asukohast, proovi sensori liigutamist (näiteks mobiiltelefoni WiFi kaudu või virtuaalse IoT seadme erinevate koordinaatidega), et näha muutusi.
+1. Käivitage see kood. Logiväljundist näete, kas GPS-koordinaadid asuvad geotara sees või väljaspool; kui punkt on sellest kuni 50 m kaugusel, kuvatakse ka kaugus. Katsetage seda koodi eri geotaradega, lähtudes oma GPS-anduri asukohast, ning proovige andurit liigutada (näiteks ühendades selle mobiiltelefoni kaudu Wi-Fi-võrku või kasutades virtuaalses IoT-seadmes muid koordinaate) et näha, kuidas tulemus muutub.
 
-1. Kui oled valmis, laadi see kood üles oma Functions rakendusse pilves. Ära unusta uusi rakenduse seadeid üles laadida.
+1. Kui olete valmis, juurutage see kood pilves töötavasse Functionsi rakendusse. Ärge unustage juurutada ka uusi rakenduse sätteid.
 
-    > ⚠️ Viited [rakenduse seadete üleslaadimise juhistele projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Vajaduse korral vaadake [projekti 2 5. õppetunni juhiseid rakenduse sätete üleslaadimise kohta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Viited [Functions rakenduse üleslaadimise juhistele projektist 2, õppetund 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Vajaduse korral vaadake [projekti 2 5. õppetunni juhiseid Functionsi rakenduse juurutamise kohta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Selle koodi leiad [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) kaustast.
+> 💁 Selle koodi leiate kaustast [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) .
 
 ---
 
 ## 🚀 Väljakutse
 
-Selles õppetunnis lisasid ühe geopiirde, kasutades GeoJSON faili ühe polügooniga. Saad üles laadida mitu polügooni korraga, kui neil on `properties` sektsioonis erinevad `geometryId` väärtused.
+Selles õppetunnis lisasite ühe geotara, kasutades ühe hulknurgaga GeoJSON-faili. Saate korraga üles laadida mitu hulknurka, kui neil on erinevad `geometryId` väärtused jaotises `properties` .
 
-Proovi üles laadida GeoJSON fail mitme polügooniga ja kohanda oma koodi, et leida, millisele polügoonile GPS-i koordinaadid on kõige lähemal või milles need asuvad.
+Proovige üles laadida mitme hulknurgaga GeoJSON-fail ja muuta oma koodi nii, et see leiaks, millisele hulknurgale on GPS-koordinaadid kõige lähemal või millise sees need asuvad.
 
-## Loengu järgne viktoriin
+## Loengu järeltest
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+[Loengu järeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
 ## Ülevaade ja iseseisev õppimine
 
-* Loe rohkem geopiirete ja nende kasutusjuhtude kohta [Geopiirete lehelt Wikipedias](https://en.wikipedia.org/wiki/Geo-fence).
-* Loe rohkem Azure Mapsi geopiirete API kohta [Microsoft Azure Maps Spatial - Get Geofence dokumentatsioonist](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Loe rohkem tarbijarühmade kohta [Azure Event Hubi funktsioonide ja terminoloogia dokumentatsioonist Microsofti lehel](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Lugege geotarade ja nende kasutusjuhtude kohta lisaks [Vikipeedia geotarade lehelt](https://en.wikipedia.org/wiki/Geo-fence).
+* Lugege Azure Mapsi geotara API kohta lisaks [Microsoft Azure Mapsi ruumilise API „Get Geofence” dokumentatsioonist](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Lugege tarbimisrühmade kohta lisaks [Microsofti dokumentatsiooni Azure Event Hubsi funktsioonide ja terminoloogia lehelt „Event consumers”](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Ülesanne
 
-[Saada teavitusi Twilio abil](assignment.md)
+[Teavituste saatmine Twilio abil](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

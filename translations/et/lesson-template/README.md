@@ -1,56 +1,58 @@
-# [Õppetunni teema]
+# [Lesson Topic]
 
-![Lisa siia video](../../../lesson-template/video-url)
+![Manusta video siia](../../../lesson-template/video-url)
 
-## [Eelloengu viktoriin](../../../lesson-template/quiz-url)
+## [Loengueelne test](../../../lesson-template/quiz-url)
 
-[Kirjeldus, mida me õpime]
+[Describe what we will learn]
 
 ### Sissejuhatus
 
-Kirjeldus, mida käsitletakse
+Kirjelda, mida käsitletakse
 
 > Märkused
 
-### Eeltingimused
+### Eelteadmised
 
-Millised sammud peaksid olema enne seda õppetundi läbitud?
+Millised etapid peaksid olema enne seda õppetundi läbitud?
 
 ### Ettevalmistus
 
-Ettevalmistavad sammud õppetunni alustamiseks
+Ettevalmistavad sammud selle õppetunni alustamiseks
 
 ---
 
-[Liigu läbi sisu plokkide kaupa]
+[Step through content in blocks]
 
-## [Teema 1]
+## [Topic 1]
 
 ### Ülesanne:
 
-Töötage koos, et järk-järgult täiustada oma koodibaasi ja ehitada projekt jagatud koodiga:
+Tehke koostööd, et oma koodibaasi järk-järgult täiustada ja luua projekt jagatud koodiga:
 
 ```html
 code blocks
 ```
 
-✅ Teadmiste kontroll - kasutage seda hetke, et laiendada õpilaste teadmisi avatud küsimustega
+✅ Teadmiste kontroll – kasuta seda hetke õpilaste teadmiste avardamiseks avatud küsimustega
 
-## [Teema 2]
+## [Topic 2]
 
-## [Teema 3]
+## [Topic 3]
 
-🚀 Väljakutse: Lisage väljakutse, mille kallal õpilased saavad klassis koostööd teha, et projekti täiustada
+🚀 Väljakutse: lisa väljakutse, mille kallal õpilased saaksid tunnis koostööd teha, et projekti täiustada
 
-Valikuline: lisage ekraanipilt lõpetatud õppetunni kasutajaliidesest, kui see on asjakohane
+Valikuline: lisa vajaduse korral ekraanipilt õppetunni lõplikust kasutajaliidesest
 
-## [Järelloengu viktoriin](../../../lesson-template/quiz-url)
+## [Loengujärgne test](../../../lesson-template/quiz-url)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
 **Ülesande tähtaeg [MM/YY]**: [Ülesande nimi](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) na one small computer wey dey one board. You fit add sensors and actuators join am using plenty different devices and ecosystems, and for dis lessons we go use one hardware ecosystem wey dem dey call [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). You go write code for your Pi and use Python take access the Grove sensors.
+Di [Raspberry Pi](https://raspberrypi.org) na computer wey dey one board. You fit add sensors and actuators wit plenty different devices and ecosystems, and for dis lesson we go use one hardware ecosystem wey dem dey call [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). You go write code for your Pi and use Python to access di Grove sensors.
 
-![A Raspberry Pi 4](../../../../../translated_images/pcm/raspberry-pi-4.fd4590d308c3d456.webp)
+![One Raspberry Pi 4](../../../../../translated_images/pcm/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## Setup
 
-If you dey use Raspberry Pi as your IoT hardware, you get two options - you fit do all dis lessons and write code directly for the Pi, or you fit connect am remotely to one 'headless' Pi and write code from your computer.
+If you dey use Raspberry Pi as your IoT hardware, you get two choices — you fit do all dis lessons and write code direct for di Pi, or you fit connect to one 'headless' Pi from far and write code from your computer.
 
-Before you start, you go need connect the Grove Base Hat to your Pi.
+Before you start, you still need connect di Grove Base Hat to your Pi.
 
 ### Task - setup
 
-Install the Grove base hat for your Pi and configure the Pi
+Install di Grove base hat for your Pi and set up di Pi
 
-1. Connect the Grove base hat to your Pi. The socket for the hat go cover all the GPIO pins for the Pi, e go slide go down the pins well well make e sit tight for the base. E go dey on top the Pi, cover am.
+1. Connect di Grove base hat to your Pi. Di socket for di hat go fit over all di GPIO pins for di Pi. Slide am all di way down di pins make e sit well for di base. E go sit over di Pi and cover am.
 
-    ![Fitting the grove hat](../../../../../images/pi-grove-hat-fitting.gif)
+    ![How to fit di grove hat](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. Decide how you wan program your Pi, then go the section wey match your choice:
+1. Choose how you wan program your Pi, then go to di section wey dey below wey match your choice:
 
-    * [Work directly on your Pi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Remote access to code the Pi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [Work direct for your Pi](#work-directly-on-your-pi)
+    * [Use remote access to write code for di Pi](#remote-access-to-code-the-pi)
 
-### Work directly on your Pi
+### Work direct for your Pi
 
-If you wan work directly for your Pi, you fit use the desktop version of Raspberry Pi OS and install all the tools wey you need.
+If you wan work direct for your Pi, you fit use di desktop version of Raspberry Pi OS and install all di tools wey you need.
 
-#### Task - work directly on your Pi
+#### Task - work direct for your Pi
 
 Set up your Pi for development.
 
-1. Follow the instructions for the [Raspberry Pi setup guide](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) to set up your Pi, connect am to keyboard/mouse/monitor, connect am to your WiFi or ethernet network, and update the software.
+1. Follow di instructions for di [Raspberry Pi setup guide](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) to set up your Pi, connect am to keyboard/mouse/monitor, connect am to your WiFi or ethernet network, and update di software.
 
-To program the Pi using the Grove sensors and actuators, you go need install one editor wey go allow you write the device code, and some libraries and tools wey go work with the Grove hardware.
+To program di Pi with di Grove sensors and actuators, you go need install editor wey go let you write code for di device, plus different libraries and tools wey dey work with di Grove hardware.
 
-1. After your Pi don reboot, open the Terminal by clicking the **Terminal** icon for the top menu bar, or choose *Menu -> Accessories -> Terminal*
+1. After your Pi don restart, open Terminal by clicking di **Terminal** icon for di top menu bar, or choose *Menu -> Accessories -> Terminal*
 
-1. Run dis command to make sure say the OS and software wey dey installed dey up to date:
+1. Run dis command to make sure say di OS and software wey you don install dey up to date:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Run dis commands to install all the libraries wey you need for the Grove hardware:
+1. Run dis commands to install all di libraries wey di Grove hardware need:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@ To program the Pi using the Grove sensors and actuators, you go need install one
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Dis one go first install Git, plus Pip wey you go use install Python packages.
+    E start by installing Git, together with Pip to install Python packages.
 
-    One strong feature wey Python get na say you fit install [Pip packages](https://pypi.org) - dis na code wey other people don write and put for Internet. You fit install one Pip package for your computer with one command, then use am for your code.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    The Seeed Grove Python packages need make you install am from source. Dis commands go clone the repo wey get the source code for dis package, then install am locally.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Normally, when you install one package e go dey available everywhere for your computer, but dis fit cause wahala with package versions - like one application wey need one version of package wey go break if you install new version for another application. To avoid dis wahala, you fit use [Python virtual environment](https://docs.python.org/3/library/venv.html), wey be like copy of Python for one folder, and when you install Pip packages dem go dey only for dat folder. But for dis Pi setup, you no go use virtual environments. The Grove install script go install the Grove Python packages globally, so if you wan use virtual environment, you go need set am up then manually re-install the Grove packages inside dat environment. E dey easier to just use global packages, especially as plenty Pi developers dey re-flash clean SD card for each project.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Finally, dis go enable the I<sup>2</sup>C interface.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Reboot the Pi either by using the menu or running dis command for the Terminal:
+1. Restart di Pi either by using di menu or by running dis command for Terminal:
 
     ```sh
     sudo reboot
     ```
 
-1. After the Pi don reboot, open the Terminal again and run dis command to install [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - dis na the editor wey you go use write your device code for Python.
+1. After di Pi don restart, open Terminal again and run dis command to install [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - na di editor wey you go use write your device code for Python.
 
     ```sh
     sudo apt install code
     ```
 
-    After you don install am, VS Code go dey available for the top menu.
+    After you install am, you go find VS Code for di top menu.
 
-    > 💁 You fit use any Python IDE or editor for dis lessons if you get one wey you like, but the lessons go dey based on VS Code.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Install Pylance. Dis na extension for VS Code wey dey provide Python language support. Check the [Pylance extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) for instructions on how to install dis extension for VS Code.
+1. Install Pylance. Na extension for VS Code wey dey provide support for Python language. Check di [Pylance extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) to see how to install dis extension for VS Code.
 
-### Remote access to code the Pi
+### Use remote access to write code for di Pi
 
-Instead of coding directly for the Pi, e fit run 'headless', wey mean say e no go connect to keyboard/mouse/monitor, and you go configure and code am from your computer, using Visual Studio Code.
+Instead of writing code direct for di Pi, e fit run 'headless', wey mean say e no dey connected to keyboard/mouse/monitor, and you fit set am up and write code for am from your computer, using Visual Studio Code.
 
-#### Set up the Pi OS
+#### Set up di Pi OS
 
-To code remotely, the Pi OS need dey installed for one SD Card.
+To write code remotely, you need install Pi OS for SD Card.
 
-##### Task - set up the Pi OS
+##### Task - set up di Pi OS
 
-Set up the headless Pi OS.
+Set up di headless Pi OS.
 
-1. Download the **Raspberry Pi Imager** from the [Raspberry Pi OS software page](https://www.raspberrypi.org/software/) and install am
+1. Download di **Raspberry Pi Imager** from di [Raspberry Pi OS software page](https://www.raspberrypi.org/software/) and install am
 
-1. Put one SD card inside your computer, use adapter if e dey necessary
+1. Put SD card inside your computer, using adapter if you need am
 
-1. Open the Raspberry Pi Imager
+1. Open Raspberry Pi Imager
 
-1. For the Raspberry Pi Imager, click the **CHOOSE OS** button, then select *Raspberry Pi OS (Other)*, followed by *Raspberry Pi OS Lite (32-bit)*
+1. For Raspberry Pi Imager, select di **CHOOSE OS** button, then select *Raspberry Pi OS (Other)*, then choose *Raspberry Pi OS Lite (32-bit)*
 
-    ![The Raspberry Pi Imager with Raspberry Pi OS Lite selected](../../../../../translated_images/pcm/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Di Raspberry Pi Imager with Raspberry Pi OS Lite selected](../../../../../translated_images/pcm/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite na version of Raspberry Pi OS wey no get desktop UI or UI based tools. You no need dis ones for headless Pi and e go make the install small and boot up time fast.
+    > 💁 Raspberry Pi OS Lite na version of Raspberry Pi OS wey no get desktop UI or tools wey depend on UI. You no need dem for headless Pi, and dem dey make di installation bigger and boot-up time longer.
 
-1. Click the **CHOOSE STORAGE** button, then select your SD card
+1. Select di **CHOOSE STORAGE** button, then select your SD card
 
-1. Open the **Advanced Options** by pressing `Ctrl+Shift+X`. Dis options go allow you pre-configure the Raspberry Pi OS before e go dey written to the SD card.
+1. Open di **Advanced Options** by pressing `Ctrl+Shift+X`. Dis options dey allow you pre-configure Raspberry Pi OS small before dem write am to di SD card.
 
-    1. Check the **Enable SSH** check box, and set password for the `pi` user. Dis na the password wey you go use log in to the Pi later.
+    1. Tick di **Enable SSH** check box, and set password for di `pi` user. Na dis password you go use log in to di Pi later.
 
-    1. If you wan connect the Pi over WiFi, check the **Configure WiFi** check box, and enter your WiFi SSID and password, plus select your WiFi country. You no need do dis if you go use ethernet cable. Make sure say the network wey you connect to na the same one wey your computer dey.
+    1. If you plan to connect to di Pi through WiFi, tick di **Configure WiFi** check box, enter your WiFi SSID and password, and select your WiFi country. You no need do dis if you go use ethernet cable. Make sure say di network wey you connect to na di same one wey your computer dey use.
 
-    1. Check the **Set locale settings** check box, and set your country and timezone
+    1. Tick di **Set locale settings** check box, then set your country and timezone
 
-    1. Click the **SAVE** button
+    1. Select di **SAVE** button
 
-1. Click the **WRITE** button to write the OS to the SD card. If you dey use macOS, e go ask you to enter your password because the tool wey dey write disk images need privileged access.
+1. Select di **WRITE** button to write di OS to di SD card. If you dey use macOS, dem go ask you to enter your password because di tool wey dey write disk images need special access.
 
-The OS go dey written to the SD card, and when e finish the card go eject by the OS, and e go notify you. Remove the SD card from your computer, put am inside the Pi, power up the Pi and wait like 2 mins make e boot well.
+Dem go write di OS to di SD card. When e don finish, di OS go eject di card and notify you. Remove di SD card from your computer, put am inside di Pi, power up di Pi and wait about 2 minutes make e boot well.
 
-#### Connect to the Pi
+#### Connect to di Pi
 
-The next step na to access the Pi remotely. You fit do dis using `ssh`, wey dey available for macOS, Linux and recent Windows versions.
+Di next step na to access di Pi remotely. You fit do dis with `ssh`, wey dey available for macOS, Linux and recent versions of Windows.
 
-##### Task - connect to the Pi
+##### Task - connect to di Pi
 
-Access the Pi remotely.
+Access di Pi remotely.
 
-1. Open Terminal or Command Prompt, and enter dis command to connect to the Pi:
+1. Open Terminal or Command Prompt, then enter dis command to connect to di Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    If you dey use Windows wey no get `ssh` installed, you fit use OpenSSH. You fit find the installation instructions for the [OpenSSH installation documentation](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    If you dey use older version of Windows wey no get `ssh` installed, you fit use OpenSSH. You go find di installation instructions for di [OpenSSH installation documentation](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. Dis go connect to your Pi and ask for the password.
+1. Dis suppose connect you to your Pi and ask you for di password.
 
-    To find computers for your network using `<hostname>.local` na new feature for Linux and Windows. If you dey use Linux or Windows and you see error say Hostname no dey found, you go need install extra software to enable ZeroConf networking (Apple dey call am Bonjour):
+    To find computers for your network by using `<hostname>.local` na something wey Linux and Windows don add fairly recently. If you dey use Linux or Windows and you see error messages say e no fit find di Hostname, you go need install extra software to enable ZeroConf networking (wey Apple still dey call Bonjour):
 
-    1. If you dey use Linux, install Avahi using dis command:
+    1. If you dey use Linux, install Avahi with dis command:
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. If you dey use Windows, the easiest way to enable ZeroConf na to install [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). You fit also install [iTunes for Windows](https://www.apple.com/itunes/download/) to get newer version of the utility (wey no dey available standalone).
+    1. If you dey use Windows, di easiest way to enable ZeroConf na to install [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). You fit still install [iTunes for Windows](https://www.apple.com/itunes/download/) to get newer version of di utility (wey no dey available by itself).
 
-    > 💁 If you no fit connect using `raspberrypi.local`, you fit use the IP address of your Pi. Check the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on different ways to get the IP address.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Enter the password wey you set for the Raspberry Pi Imager Advanced Options
+1. Enter di password wey you set for Raspberry Pi Imager Advanced Options
 
-#### Configure software on the Pi
+#### Set up software for di Pi
 
-After you don connect to the Pi, you go need make sure say the OS dey up to date, and install some libraries and tools wey go work with the Grove hardware.
+After you don connect to di Pi, make sure say di OS dey up to date, and install different libraries and tools wey dey work with di Grove hardware.
 
-##### Task - configure software on the Pi
+##### Task - set up software for di Pi
 
-Configure the installed Pi software and install the Grove libraries.
+Set up di Pi software wey don install and install di Grove libraries.
 
-1. From your `ssh` session, run dis command to update then reboot the Pi:
+1. From your `ssh` session, run dis command to update di Pi, then restart am:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    The Pi go update and reboot. The `ssh` session go end when the Pi reboot, so leave am for like 30 seconds then reconnect.
+    Dem go update and restart di Pi. Di `ssh` session go end when di Pi restart, so leave am for about 30 seconds, then connect again.
 
-1. From the reconnected `ssh` session, run dis commands to install all the libraries wey you need for the Grove hardware:
+1. From di `ssh` session wey you don connect back to, run dis commands to install all di libraries wey di Grove hardware need:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@ Configure the installed Pi software and install the Grove libraries.
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Dis one go first install Git, plus Pip wey you go use install Python packages.
+    E start by installing Git, together with Pip to install Python packages.
 
-    One strong feature wey Python get na say you fit install [Pip packages](https://pypi.org) - dis na code wey other people don write and put for Internet. You fit install one Pip package for your computer with one command, then use am for your code.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    The Seeed Grove Python packages need make you install am from source. Dis commands go clone the repo wey get the source code for dis package, then install am locally.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Normally, when you install one package e go dey available everywhere for your computer, but dis fit cause wahala with package versions - like one application wey need one version of package wey go break if you install new version for another application. To avoid dis wahala, you fit use [Python virtual environment](https://docs.python.org/3/library/venv.html), wey be like copy of Python for one folder, and when you install Pip packages dem go dey only for dat folder. But for dis Pi setup, you no go use virtual environments. The Grove install script go install the Grove Python packages globally, so if you wan use virtual environment, you go need set am up then manually re-install the Grove packages inside dat environment. E dey easier to just use global packages, especially as plenty Pi developers dey re-flash clean SD card for each project.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Finally, dis go enable the I<sup>2</sup>C interface.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Reboot the Pi by running dis command:
+1. Restart di Pi by running dis command:
 
     ```sh
     sudo reboot
     ```
 
-    The `ssh` session go end when the Pi reboot. You no need reconnect.
+    Di `ssh` session go end when di Pi restart. You no need connect again.
 
-#### Configure VS Code for remote access
+#### Set up VS Code for remote access
 
-After the Pi don configure, you fit connect to am using Visual Studio Code (VS Code) from your computer - dis na free developer text editor wey you go use write your device code for Python.
+After you don set up di Pi, you fit connect to am with Visual Studio Code (VS Code) from your computer — na free text editor for developers wey you go use write your device code for Python.
 
-##### Task - configure VS Code for remote access
+##### Task - set up VS Code for remote access
 
-Install the software wey you need and connect remotely to your Pi.
+Install di software wey you need and connect to your Pi remotely.
 
-1. Install VS Code for your computer by following the [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+1. Install VS Code for your computer by following di [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. Follow the instructions for the [VS Code Remote Development using SSH documentation](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) to install the components wey you need
+1. Follow di instructions for di [VS Code Remote Development using SSH documentation](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) to install di components wey you need
 
-1. Follow the same instructions, connect VS Code to the Pi
-1. Once you don connect, follow di [managing extensions](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) instructions to install di [Pylance extension](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) for di Pi.
+1. Follow di same instructions to connect VS Code to di Pi
+
+1. After you don connect, follow di [managing extensions](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) instructions to install di [Pylance extension](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) remotely for di Pi
 
 ## Hello world
 
-E dey normal wen person dey start wit new programming language or technology to create 'Hello World' app - one small app wey go show text like `"Hello World"` to confirm say all di tools dey set well.
+E dey common when you start to learn new programming language or technology to create 'Hello World' application — small application wey go show something like di text `"Hello World"` to show say all di tools don set up well.
 
-Di Hello World app for di Pi go make sure say Python and Visual Studio Code dey install well.
+Di Hello World app for di Pi go make sure say you don install Python and Visual Studio Code well.
 
-Dis app go dey inside one folder wey dem call `nightlight`, and we go use am again wit different code for di later parts of dis assignment to build di nightlight app.
+Dis app go dey inside folder wey dem call `nightlight`, and dem go use am again with different code for later parts of dis assignment to build di nightlight application.
 
 ### Task - hello world
 
-Make di Hello World app.
+Create di Hello World app.
 
-1. Open VS Code, either directly for di Pi, or for your computer wey don connect to di Pi wit di Remote SSH extension.
+1. Open VS Code, either direct for di Pi, or for your computer after you connect am to di Pi with di Remote SSH extension
 
-1. Open di VS Code Terminal by selecting *Terminal -> New Terminal, or pressing `` CTRL+` ``. E go open for di `pi` user home directory.
+1. Start di VS Code Terminal by choosing *Terminal -> New Terminal, or press `` CTRL+` ``. E go open for di `pi` users dem home directory.
 
-1. Run di commands wey dey below to create one directory for your code, and create one Python file wey dem call `app.py` inside di directory:
+1. Run dis commands to create one directory for your code, and create one Python file wey dem call `app.py` inside dat directory:
 
     ```sh
     mkdir nightlight
@@ -240,40 +241,40 @@ Make di Hello World app.
     touch app.py
     ```
 
-1. Open dis folder for VS Code by selecting *File -> Open...* and selecting di *nightlight* folder, then select **OK**
+1. Open dis folder for VS Code by choosing *File -> Open...* and choose di *nightlight* folder, then choose **OK**
 
     ![Di VS Code open dialog wey dey show di nightlight folder](../../../../../translated_images/pcm/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. Open di `app.py` file from di VS Code explorer and add di code wey dey below:
+1. Open di `app.py` file from di VS Code explorer and add dis code:
 
     ```python
     print('Hello World!')
     ```
 
-    Di `print` function dey print anything wey dem pass give am for di console.
+    Di `print` function dey print anything wey dem pass give am to di console.
 
-1. From di VS Code Terminal, run di command wey dey below to run your Python app:
+1. From di VS Code Terminal, run dis to run your Python app:
 
     ```sh
     python app.py
     ```
 
-    > 💁 You fit need to call `python3` directly to run dis code if Python 2 dey your system join Python 3 (di latest version). If Python 2 dey your system, calling `python` go use Python 2 instead of Python 3. Normally, di latest Raspberry Pi OS versions dey only get Python 3.
+    > 💁 You fit need to call `python3` directly to run dis code if you get Python 2 installed along with Python 3 (di latest version). If you get Python2 installed, calling `python` go use Python 2 instead of Python 3. By default, di latest Raspberry Pi OS versions get only Python 3 installed.
 
-    Di output wey dey below go show for di terminal:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 You fit find dis code for di [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) folder.
+> 💁 You fit find dis code inside di [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) folder.
 
-😀 Your 'Hello World' program don work well!
+😀 Your 'Hello World' program don succeed!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say machine transleshion fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make professional human transleshion dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

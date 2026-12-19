@@ -1,31 +1,31 @@
-# Kutsu oma objektidetektorit IoT-seadmest - Virtuaalne IoT-riistvara ja Raspberry Pi
+# Kutsuge objektituvastit oma IoT-seadmest – virtuaalne IoT-riistvara ja Raspberry Pi
 
-Kui sinu objektidetektor on avaldatud, saab seda kasutada IoT-seadmest.
+Kui objektituvasti on avaldatud, saab seda kasutada teie IoT-seadmest.
 
-## Kopeeri pildiklassifitseerimise projekt
+## Kopeerige pildiklassifikaatori projekt
 
-Enamik sinu laoseisu detektori koodist on sama, mis pildiklassifitseerija, mille lõid eelmises õppetükis.
+Suurem osa teie laoseisutuvastist on sama mis pildiklassifikaator, mille lõite eelmises õppetunnis.
 
-### Ülesanne - kopeeri pildiklassifitseerimise projekt
+### Ülesanne – pildiklassifikaatori projekti kopeerimine
 
-1. Loo kaust nimega `stock-counter` kas oma arvutis, kui kasutad virtuaalset IoT-seadet, või Raspberry Pi-s. Kui kasutad virtuaalset IoT-seadet, veendu, et seadistad virtuaalse keskkonna.
+1. Looge kaust nimega `stock-counter` kas oma arvutis, kui kasutate virtuaalset IoT-seadet, või Raspberry Pi-s. Kui kasutate virtuaalset IoT-seadet, seadistage kindlasti virtuaalkeskkond.
 
-1. Seadista kaamera riistvara.
+1. Seadistage kaamera riistvara.
 
-    * Kui kasutad Raspberry Pi-d, pead paigaldama PiCamera. Võid kaamera fikseerida ühes asendis, näiteks riputades kaablit kasti või konservi kohale või kinnitades kaamera kasti külge kahepoolse teibiga.
-    * Kui kasutad virtuaalset IoT-seadet, pead installima CounterFit ja CounterFit PyCamera shimi. Kui plaanid kasutada staatilisi pilte, tee mõned pildid, mida sinu objektidetektor pole veel näinud. Kui plaanid kasutada veebikaamerat, veendu, et see on paigutatud nii, et näeb tuvastatavat laoseisu.
+    * Kui kasutate Raspberry Pi-d, peate paigaldama PiCamera. Võiksite ka kinnitada kaamera ühte kindlasse asendisse, näiteks riputades kaabli üle karbi või purgi või kinnitades kaamera kahepoolse teibiga karbi külge.
+    * Kui kasutate virtuaalset IoT-seadet, peate installima CounterFiti ja CounterFit PyCamera shim-i. Kui kasutate üksikpilte, jäädvustage mõned pildid, mida objektituvasti pole veel näinud. Kui kasutate veebikaamerat, veenduge, et see oleks paigutatud nii, et tuvastatav laovaru jääks vaatevälja.
 
-1. Korda samme [tootmisprojekti 2. õppetükist](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device), et kaamerast pilte jäädvustada.
+1. Järgige samu samme nagu [tootmisprojekti 2. õppetunnis](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) kaamerast piltide jäädvustamiseks.
 
-1. Korda samme [tootmisprojekti 2. õppetükist](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device), et kutsuda pildiklassifitseerijat. Enamik sellest koodist kasutatakse uuesti objektide tuvastamiseks.
+1. Järgige samu samme nagu [tootmisprojekti 2. õppetunnis](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pildiklassifikaatori käivitamiseks. Suurem osa sellest koodist on objektide tuvastamiseks taaskasutatav.
 
-## Muuda kood klassifitseerijast objektidetektoriks
+## Muutke kood klassifikaatorist pildituvastiks
 
-Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mida kasutatakse objektide tuvastamiseks. Peamine erinevus on meetod, mida kutsutakse Custom Vision SDK-s, ja kõne tulemused.
+Piltide klassifitseerimiseks kasutatud kood on väga sarnane objektide tuvastamise koodiga. Peamine erinevus on Custom Vision SDK meetodis ja selle kutse tulemustes.
 
-### Ülesanne - muuda kood klassifitseerijast objektidetektoriks
+### Ülesanne – muutke kood klassifikaatorist pildituvastiks
 
-1. Kustuta kolm koodirida, mis klassifitseerivad pildi ja töötlevad ennustusi:
+1. Kustutage kolm koodirida, mis klassifitseerivad pildi ja töötlevad ennustusi:
 
     ```python
     results = predictor.classify_image(project_id, iteration_name, image)
@@ -34,9 +34,9 @@ Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mid
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Eemalda need kolm rida.
+    Eemaldage need kolm rida.
 
-1. Lisa järgmine kood, et tuvastada objekte pildil:
+1. Lisage pildil olevate objektide tuvastamiseks järgmine kood:
 
     ```python
     results = predictor.detect_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@ Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mid
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    See kood kutsub `detect_image` meetodit prediktoril, et käivitada objektidetektor. Seejärel kogub kõik ennustused, mille tõenäosus ületab läve, ja prindib need konsooli.
+    See kood kutsub välja `detect_image` meetodi ennustajas, et käivitada objektituvasti. Seejärel kogub see kokku kõik ennustused, mille tõenäosus ületab lävendi, ja prindib need konsooli.
 
-    Erinevalt pildiklassifitseerijast, mis tagastab ainult ühe tulemuse iga sildi kohta, tagastab objektidetektor mitu tulemust, mistõttu tuleb madala tõenäosusega tulemused välja filtreerida.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Käivita see kood, mis jäädvustab pildi, saadab selle objektidetektorile ja prindib tuvastatud objektid. Kui kasutad virtuaalset IoT-seadet, veendu, et CounterFitis on seadistatud sobiv pilt või valitud veebikaamera. Kui kasutad Raspberry Pi-d, veendu, et kaamera on suunatud riiulil olevatele objektidele.
+1. Käivitage see kood. See jäädvustab pildi, saadab selle objektituvastile ja prindib tuvastatud objektid. Kui kasutate virtuaalset IoT-seadet, veenduge, et CounterFitis oleks määratud sobiv pilt või valitud meie veebikaamera. Kui kasutate Raspberry Pi-d, veenduge, et kaamera oleks suunatud riiulil olevatele objektidele.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,17 +63,19 @@ Kood, mida kasutasid piltide klassifitseerimiseks, on väga sarnane koodile, mid
     tomato paste:   32.80%
     ```
 
-    > 💁 Võid vajadusel kohandada `threshold` väärtust, et see sobiks sinu piltidega.
+    > 💁 Võimalik, et peate muutma `threshold` oma piltide jaoks sobivaks väärtuseks.
 
-    Saad vaadata tehtud pilti ja neid väärtusi **Predictions** vahekaardil Custom Visionis.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 tomatipasta purki riiulil koos ennustustega 35.8%, 33.5%, 25.7% ja 16.6%](../../../../../translated_images/et/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/et/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Selle koodi leiad [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) või [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) kaustast.
+> 💁 Selle koodi leiate [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) või [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) kaustast.
 
-😀 Sinu laoseisu loendamise programm oli edukas!
+Teie laoseisu loendamise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

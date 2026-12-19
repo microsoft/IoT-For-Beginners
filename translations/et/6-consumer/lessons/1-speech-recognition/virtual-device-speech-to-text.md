@@ -1,35 +1,35 @@
-# Kõne tekstiks - Virtuaalne IoT-seade
+# Kõne tekstiks – virtuaalne IoT-seade
 
-Selles õppetunni osas kirjutad koodi, et mikrofonist salvestatud kõne teisendada tekstiks, kasutades kõneteenust.
+Selles õppetunni osas kirjutate koodi, mis teisendab mikrofoniga salvestatud kõne kõneteenuse abil tekstiks.
 
-## Kõne tekstiks teisendamine
+## Kõne teisendamine tekstiks
 
-Windowsis, Linuxis ja macOS-is saab kõneteenuste Python SDK-d kasutada mikrofonist kuulamiseks ja tuvastatud kõne tekstiks teisendamiseks. See kuulab pidevalt, tuvastab helitaseme ja saadab kõne tekstiks teisendamiseks, kui helitase langeb, näiteks kõne lõpus.
+Windowsis, Linuxis ja macOS-is saab kõneteenuste Pythoni SDK-d kasutada mikrofoni kuulamiseks ja tuvastatud kõne tekstiks teisendamiseks. See kuulab pidevalt, tuvastab helitugevuse ja saadab kõne tekstiks teisendamiseks siis, kui helitugevus langeb, näiteks kõnelõigu lõpus.
 
-### Ülesanne - kõne tekstiks teisendamine
+### Ülesanne – kõne teisendamine tekstiks
 
-1. Loo oma arvutis kaustas `smart-timer` uus Python rakendus, millel on üks fail nimega `app.py` ja Python virtuaalne keskkond.
+1. Looge arvutis uus Pythoni rakendus kaustas nimega `smart-timer` ühe failiga, mille nimi on `app.py` ja Pythoni virtuaalkeskkonnaga.
 
-1. Paigalda kõneteenuste Pip pakett. Veendu, et paigaldad selle terminalist, kus virtuaalne keskkond on aktiveeritud.
+1. Installige kõneteenuste Pip-pakett. Veenduge, et installite selle terminalist, kus virtuaalkeskkond on aktiveeritud.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Kui saad järgmise vea:
+    > ⚠️ Kui kuvatakse järgmine tõrge:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Pead Pip-i uuendama. Tee seda järgmise käsuga ja proovi seejärel paketti uuesti paigaldada.
+    > Peate Pipi värskendama. Tehke seda järgmise käsuga ja proovige seejärel pakett uuesti installida
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Lisa `app.py` faili järgmised impordid:
+1. Lisage järgmised impordid faili `app.py` :
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Windowsis, Linuxis ja macOS-is saab kõneteenuste Python SDK-d kasutada mikrofon
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Need impordivad mõned klassid, mida kasutatakse kõne tuvastamiseks.
+    See impordib mõned kõne tuvastamiseks kasutatavad klassid.
 
-1. Lisa järgmine kood konfiguratsiooni määramiseks:
+1. Lisage konfiguratsiooni määratlemiseks järgmine kood:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Windowsis, Linuxis ja macOS-is saab kõneteenuste Python SDK-d kasutada mikrofon
                                      speech_recognition_language=language)
     ```
 
-    Asenda `<key>` oma kõneteenuse API võtmega. Asenda `<location>` asukohaga, mida kasutasid kõneteenuse ressursi loomisel.
+    Asendage `<key>` oma kõneteenuse API-võtmega. Asendage `<location>` asukohaga, mida kasutasite kõneteenuse ressursi loomisel.
 
-    Asenda `<language>` keele lokaadi nimega, milles räägid, näiteks `en-GB` inglise keele jaoks või `zn-HK` kantoni keele jaoks. Saad toetatud keelte ja nende lokaadi nimede loendi [Microsofti dokumentatsioonist keele ja hääle toe kohta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Seda konfiguratsiooni kasutatakse `SpeechConfig` objekti loomiseks, mis konfigureerib kõneteenused.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Lisa järgmine kood kõnetuvastaja loomiseks:
+1. Lisage kõnetuvasti loomiseks järgmine kood:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Kõnetuvastaja töötab taustal, kuulates heli ja teisendades kõne tekstiks. Teksti saad kätte tagasihelistamise funktsiooni abil - funktsioon, mille määrad ja edastad tuvastajale. Iga kord, kui kõne tuvastatakse, kutsutakse tagasihelistamise funktsioon. Lisa järgmine kood tagasihelistamise funktsiooni määramiseks ja selle edastamiseks tuvastajale, samuti funktsiooni määramiseks teksti töötlemiseks, kirjutades selle konsooli:
+1. Kõnetuvasti töötab taustalõimes, kuulab heli ja teisendab selles sisalduva kõne tekstiks. Teksti saamiseks saate kasutada tagasikutsefunktsiooni – funktsiooni, mille ise määratlete ja kõnetuvastile edastate. Iga kord, kui kõne tuvastatakse, kutsutakse tagasikutsefunktsioon välja. Lisage järgmine kood tagasikutsefunktsiooni määratlemiseks ja edastage see kõnetuvastile. Määratlege ka funktsioon teksti töötlemiseks ja konsooli kirjutamiseks:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Windowsis, Linuxis ja macOS-is saab kõneteenuste Python SDK-d kasutada mikrofon
     recognizer.recognized.connect(recognized)
     ```
 
-1. Tuvastaja alustab kuulamist ainult siis, kui seda selgesõnaliselt käivitatakse. Lisa järgmine kood tuvastamise käivitamiseks. See töötab taustal, seega vajab rakendus ka lõpmatut tsüklit, mis magab, et rakendus töötaks edasi.
+1. Kõnetuvasti hakkab kuulama alles siis, kui käivitate selle selgesõnaliselt. Lisage tuvastamise käivitamiseks järgmine kood. See töötab taustal, seega peab teie rakenduses olema ka lõpmatu tsükkel, mis rakenduse töös hoidmiseks ootab.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Windowsis, Linuxis ja macOS-is saab kõneteenuste Python SDK-d kasutada mikrofon
         time.sleep(1)
     ```
 
-1. Käivita see rakendus. Räägi oma mikrofoni ja konsooli kuvatakse tekstiks teisendatud heli.
+1. Käivitage see rakendus. Rääkige mikrofoni ja kõne tekstiks teisendatud tulemus kuvatakse konsoolis.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Windowsis, Linuxis ja macOS-is saab kõneteenuste Python SDK-d kasutada mikrofon
     Welcome to IoT for beginners.
     ```
 
-    Proovi erinevaid lausetüüpe, samuti lauseid, kus sõnad kõlavad samamoodi, kuid tähendused on erinevad. Näiteks, kui räägid inglise keeles, ütle 'I want to buy two bananas and an apple too' ja märka, kuidas see kasutab õiget 'to', 'two' ja 'too' vastavalt sõna kontekstile, mitte ainult selle kõlale.
+    Proovige eri tüüpi lauseid, sealhulgas lauseid, kus sõnad kõlavad ühtemoodi, kuid on erineva tähendusega. Näiteks kui räägite inglise keeles, öelge „I want to buy two bananas and an apple too“ ning pange tähele, kuidas süsteem valib konteksti, mitte ainult sõnade kõla põhjal õiged sõnad to, two ja too.
 
-> 💁 Selle koodi leiad kaustast [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Selle koodi leiate kaustast [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
-😀 Sinu kõne tekstiks programm oli edukas!
+😀 Kõne tekstiks teisendamise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

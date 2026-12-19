@@ -1,187 +1,188 @@
-# Hoia oma taim turvalisena
+# Kaitske oma taime
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-10.829c86b80b9403bb.webp)
+![Selle õppetunni visuaalne kokkuvõte sketšmärkmetena](../../../../../translated_images/et/lesson-10.829c86b80b9403bb.webp)
 
-> Visuaalne märkmik: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Sketšmärkmed&#58; [Nitya Narasimhan](https://github.com/nitya)&#46; Suurema versiooni nägemiseks klõpsake pildil&#46;
 
-## Eel-loengu viktoriin
+## Loengueelne viktoriin
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Loengueelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Sissejuhatus
 
-Viimastes tundides oled loonud IoT-seadme mulla jälgimiseks ja ühendanud selle pilvega. Aga mis juhtub, kui rivaalfarmeri palgatud häkkerid võtavad kontrolli sinu IoT-seadmete üle? Mis siis, kui nad saadavad kõrge mulla niiskuse näite, nii et sinu taimi ei kasteta, või lülitavad kastmissüsteemi pidevalt sisse, tappes taimed ülekastmisega ja tekitades sulle suuri veekulusid?
+Viimastes õppetundides lõite mulla seireks IoT&#45;seadme ja ühendasite selle pilvega&#46; Aga mis siis, kui rivaalitseva põllumehe heaks töötavad häkkerid suudaksid teie IoT&#45;seadmed enda kontrolli alla võtta? Mis siis, kui nad saadaksid kõrgeid mulla niiskusnäite, nii et teie taimi ei kastetaks kunagi, või paneksid kastmissüsteemi pidevalt tööle, tappes taimed ülekastmisega ja tekitades teile veearvelt väikese varanduse suuruse kulu?
 
-Selles õppetunnis õpid IoT-seadmete turvalisuse tagamist. Kuna see on projekti viimane tund, õpid ka, kuidas oma pilveressursse puhastada, et vähendada võimalikke kulusid.
+Selles õppetunnis õpite IoT&#45;seadmeid turvama&#46; Kuna see on selle projekti viimane õppetund, saate teada ka, kuidas pilveressursid kustutada, et vähendada võimalikke kulusid&#46;
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist&#58;
 
-* [Miks on vaja IoT-seadmeid turvata?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Krüptograafia](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [IoT-seadmete turvalisuse tagamine](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [X.509 sertifikaadi genereerimine ja kasutamine](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Miks tuleb IoT&#45;seadmeid turvata?](#why-do-you-need-to-secure-iot-devices)
+* [Krüptograafia](#cryptography)
+* [Turvake oma IoT&#45;seadmeid](#secure-your-iot-devices)
+* [Looge ja kasutage X&#46;509 sertifikaati](#generate-and-use-an-x.509-certificates)
 
-> 🗑 See on projekti viimane tund, seega pärast õppetunni ja ülesande lõpetamist ära unusta oma pilveteenuseid puhastada. Teenuseid on vaja ülesande täitmiseks, seega veendu, et teed selle kõigepealt ära.
+> 🗑 See on selle projekti viimane õppetund, seega ärge unustage pärast õppetunni ja ülesande lõpetamist oma pilveteenuseid eemaldada&#46; Ülesande tegemiseks läheb neid teenuseid vaja, nii et tehke see kindlasti enne ära&#46;
 >
-> Vajadusel vaata juhiseid [projekti puhastamise juhendist](../../../clean-up.md).
+> Vajaduse korral vaadake juhiseid [projekti ressursside eemaldamise juhendist](../../../clean-up.md) &#46;
 
-## Miks on vaja IoT-seadmeid turvata?
+## Miks tuleb IoT&#45;seadmeid turvata?
 
-IoT-turvalisus tähendab, et ainult oodatud seadmed saavad ühenduda sinu pilve IoT-teenusega ja saata telemeetriat, ning ainult sinu pilveteenus saab saata käsklusi sinu seadmetele. IoT-andmed võivad olla isiklikud, sealhulgas meditsiinilised või intiimsed andmed, seega peab kogu rakendus arvestama turvalisusega, et vältida andmete lekkimist.
+IoT&#45;turvalisuse tagamine tähendab, et teie pilve IoT&#45;teenusega saavad ühenduda ja sellele telemeetriat saata ainult eeldatud seadmed ning käske saavad teie seadmetele saata ainult teie pilveteenused&#46; IoT&#45;andmed võivad olla ka isiklikud, sealhulgas meditsiinilised või intiimsed andmed, seega peab turvalisusega arvestama kogu teie rakendus, et vältida andmete lekkimist&#46;
 
-Kui sinu IoT-rakendus ei ole turvaline, on mitmeid riske:
+Kui teie IoT&#45;rakendus pole turvaline, kaasneb sellega mitu ohtu&#58;
 
-* Võltsseade võib saata valeandmeid, põhjustades rakenduse valesid reaktsioone. Näiteks võivad nad saata pidevalt kõrge mulla niiskuse näite, mis tähendab, et kastmissüsteem ei lülitu kunagi sisse ja taimed surevad veepuuduse tõttu.
-* Volitamata kasutajad võivad lugeda IoT-seadmete andmeid, sealhulgas isiklikke või ärikriitilisi andmeid.
-* Häkkerid võivad saata käsklusi, et kontrollida seadet viisil, mis võib seadet või ühendatud riistvara kahjustada.
-* IoT-seadme ühendamise kaudu võivad häkkerid pääseda täiendavatele võrkudele, et saada juurdepääs privaatsetele süsteemidele.
-* Pahatahtlikud kasutajad võivad pääseda isikuandmetele ja kasutada neid väljapressimiseks.
+* Võltsseade võib saata valesid andmeid, mille tõttu rakendus reageerib valesti&#46; Näiteks võidakse saata pidevalt kõrgeid mulla niiskusnäite, nii et niisutussüsteem ei lülitu kunagi sisse ja taimed surevad veepuuduse tõttu
+* Volitamata kasutajad võivad lugeda IoT&#45;seadmete andmeid, sealhulgas isiklikke või äritegevuse seisukohalt kriitilisi andmeid
+* Häkkerid võivad saata käske, et juhtida seadet viisil, mis võib kahjustada seadet või sellega ühendatud riistvara
+* IoT&#45;seadmega ühenduse loomisel saavad häkkerid seda kasutada teistele võrkudele ligipääsemiseks ja seeläbi privaatsetesse süsteemidesse sisenemiseks
+* Pahatahtlikud kasutajad võivad pääseda ligi isikuandmetele ja kasutada neid väljapressimiseks
 
-Need on reaalsed olukorrad, mis juhtuvad pidevalt. Mõned näited toodi varasemates tundides, kuid siin on veel mõned:
+Need olukorrad on päriselus aset leidnud ja neid juhtub kogu aeg&#46; Mõningaid näiteid toodi varasemates õppetundides, kuid siin on veel mõned&#58;
 
-* 2018. aastal kasutasid häkkerid avatud WiFi-ühendust kalapaagi termostaadil, et pääseda kasiino võrku ja varastada andmeid. [The Hacker News - Kasiino häkkimine läbi internetiga ühendatud kalapaagi termomeetri](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* 2016. aastal käivitas Mirai Botnet teenusetõkestusrünnaku Dyni, internetiteenuse pakkuja vastu, võttes maha suure osa internetist. See botnet kasutas pahavara, et ühendada IoT-seadmetega nagu DVR-id ja kaamerad, mis kasutasid vaikimisi kasutajanimesid ja paroole, ning sealt käivitas rünnaku. [The Guardian - DDoS-rünnak, mis häiris internetti, oli ajaloo suurim omataoline, ütlevad eksperdid](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys'il oli nende CloudPets ühendatud mänguasjade kasutajate andmebaas avalikult internetis saadaval. [Troy Hunt - Andmed CloudPets ühendatud kaisukarudest lekkisid ja lunastati, paljastades laste häälsõnumeid](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava märgistas jooksjaid, keda sa möödusid, ja näitas nende marsruute, võimaldades võõrastel sisuliselt näha, kus sa elad. [Kim Komndo - Fitnessi rakendus võib viia võõra otse sinu kodu juurde — muuda seda seadet](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* 2018&#46; aastal kasutasid häkkerid akvaariumi termostaadi avatud WiFi&#45;pääsupunkti, et pääseda kasiino võrku ja varastada andmeid&#46; [The Hacker News – kasiino häkiti sisse internetiga ühendatud akvaariumi termomeetri kaudu](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* 2016&#46; aastal korraldas Mirai botivõrk teenusetõkestusrünnaku internetiteenuse pakkuja Dyni vastu, halvates suure osa internetist&#46; Botivõrk kasutas pahavara, et ühenduda selliste asjade interneti seadmetega nagu DVR&#45;id ja kaamerad, millel olid vaikimisi kasutajanimed ja paroolid, ning korraldas nende kaudu rünnaku&#46; [The Guardian – Ekspertide sõnul oli interneti tööd häirinud DDoS&#45;rünnak ajaloo suurim omataoline](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spiral Toys jättis oma CloudPetsiga ühendatud mänguasjade kasutajate andmebaasi internetis avalikult kättesaadavaks&#46; [Troy Hunt – Ühendatud CloudPetsi kaisukarude andmed lekkisid ja nende eest nõuti lunaraha, paljastades laste häälsõnumid](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava märkis ära jooksjad, kellest sa möödusid, ja näitas nende marsruute, võimaldades võõrastel sisuliselt näha, kus sa elad&#46; [Kim Komando – Spordirakendus võib juhatada võõra otse sinu koju — muuda seda seadet](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Tee uurimistööd: Otsi rohkem näiteid IoT-häkkidest ja IoT-andmete lekkimistest, eriti isiklike esemete, nagu internetiga ühendatud hambaharjad või kaalud, puhul. Mõtle, millist mõju need häkkimised võivad ohvritele või klientidele avaldada.
+✅ Uuri lähemalt&#58; otsi rohkem näiteid asjade interneti seadmete häkkimise ja nende andmetega seotud rikkumiste kohta, eriti isiklike esemete, näiteks internetiga ühendatud hambaharjade või kaalude puhul&#46; Mõtle, millist mõju võivad sellised häkkimised avaldada ohvritele või klientidele&#46;
 
-> 💁 Turvalisus on tohutu teema, ja see õppetund puudutab ainult mõningaid põhitõdesid, mis on seotud seadme ühendamisega pilvega. Muud teemad, mida ei käsitleta, hõlmavad andmete muutuste jälgimist transiidil, seadmete otsest häkkimist või seadme konfiguratsioonide muutusi. IoT-häkkimine on nii suur oht, et on välja töötatud tööriistad nagu [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn). Need tööriistad on sarnased viirusetõrje ja turvatööriistadega, mida võid oma arvutis kasutada, kuid on mõeldud väikestele, madala energiatarbega IoT-seadmetele.
+> 💁 Turvalisus on väga lai teema ning selles õppetunnis käsitletakse vaid mõningaid põhialuseid, mis puudutavad seadme pilvega ühendamist. Muude käsitlemata teemade hulka kuuluvad andmete muutumise jälgimine edastamise ajal, seadmete otsene häkkimine või seadme konfiguratsiooni muutmine. IoT-seadmete häkkimine on nii suur oht, et sellised tööriistad nagu [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) on välja töötatud. Need tööriistad sarnanevad viiruse- ja turvatööriistadega, mida võite oma arvutis kasutada, kuid need on loodud väikeste ja väikese energiatarbega IoT-seadmete jaoks.
 
 ## Krüptograafia
 
-Kui seade ühendub IoT-teenusega, kasutab see ID-d enda tuvastamiseks. Probleem on selles, et seda ID-d saab kloonida - häkker võib seadistada pahatahtliku seadme, mis kasutab sama ID-d kui päris seade, kuid saadab valeandmeid.
+Kui seade ühendub IoT-teenusega, kasutab see enda tuvastamiseks ID-d. Probleem on selles, et seda ID-d saab kloonida – häkker võib seadistada pahatahtliku seadme, mis kasutab päris seadmega sama ID-d, kuid saadab võltsandmeid.
 
-![Nii kehtivad kui pahatahtlikud seadmed võivad kasutada sama ID-d telemeetria saatmiseks](../../../../../translated_images/et/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Nii seaduslikud kui ka pahatahtlikud seadmed võivad telemeetria saatmiseks kasutada sama ID-d](../../../../../translated_images/et/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Lahendus sellele probleemile on andmete muutmine krüpteeritud vormingusse, kasutades mingit väärtust, mida teavad ainult seade ja pilv. Seda protsessi nimetatakse *krüpteerimiseks*, ja väärtust, mida kasutatakse andmete krüpteerimiseks, nimetatakse *krüpteerimisvõtmeks*.
+Lahendus on teisendada saadetavad andmed segatud kujule, kasutades andmete segamiseks mingit väärtust, mida teavad ainult seade ja pilv. Seda protsessi nimetatakse *krüptimiseks*, ning andmete krüptimiseks kasutatavat väärtust nimetatakse *krüptovõtmeks*.
 
-![Kui kasutatakse krüpteerimist, siis aktsepteeritakse ainult krüpteeritud sõnumeid, teised lükatakse tagasi](../../../../../translated_images/et/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Kui kasutatakse krüptimist, aktsepteeritakse ainult krüpteeritud sõnumeid, teised lükatakse tagasi](../../../../../translated_images/et/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Pilveteenus saab seejärel andmed tagasi loetavasse vormingusse muuta, kasutades protsessi, mida nimetatakse *dekrüpteerimiseks*, kas sama krüpteerimisvõtme või *dekrüpteerimisvõtme* abil. Kui krüpteeritud sõnumit ei saa võtmega dekrüpteerida, on seade häkitud ja sõnum lükatakse tagasi.
+Seejärel saab pilveteenus teisendada andmed tagasi loetavale kujule, kasutades protsessi, mida nimetatakse *dekrüptimiseks*, kasutades kas sama krüptovõtit või *dekrüptimisvõtit*. Kui krüpteeritud sõnumit ei saa võtmega dekrüpteerida, on seade häkitud ja sõnum lükatakse tagasi.
 
-Tehnikat, mida kasutatakse krüpteerimiseks ja dekrüpteerimiseks, nimetatakse *krüptograafiaks*.
+Krüptimise ja dekrüptimise tehnikat nimetatakse *krüptograafiaks*.
 
-### Varajane krüptograafia
+### Varane krüptograafia
 
-Varasemad krüptograafia tüübid olid asendusšifrid, mis ulatuvad tagasi 3500 aasta taha. Asendusšifrid hõlmavad ühe tähe asendamist teisega. Näiteks [Caesari šifris](https://wikipedia.org/wiki/Caesar_cipher) nihutatakse tähestikku kindla arvu võrra, kusjuures ainult krüpteeritud sõnumi saatja ja kavandatud saaja teavad, mitu tähte nihutada.
+Kõige varasemad krüptograafia tüübid olid asendusšifrid, mis pärinevad 3500 aasta tagusest ajast. Asendusšifrid asendavad ühe tähe teisega. Näiteks [Caesari šiffer](https://wikipedia.org/wiki/Caesar_cipher) seisneb tähestiku nihutamises kindla arvu võrra ning ainult krüpteeritud sõnumi saatja ja selle kavandatud saaja teavad, mitme tähe võrra nihutada.
 
-[Vigenère'i šifris](https://wikipedia.org/wiki/Vigenère_cipher) viidi see edasi, kasutades sõnu teksti krüpteerimiseks, nii et iga algteksti täht nihutati erineva arvu võrra, mitte alati sama arvu võrra.
+See [Vigenère’i šiffer](https://wikipedia.org/wiki/Vigenère_cipher) arendas seda edasi, kasutades teksti krüpteerimiseks sõnu, nii et algteksti iga tähte nihutati eri arvu kohtade võrra, mitte alati sama arvu tähtede võrra.
 
-Krüptograafiat kasutati mitmesugustel eesmärkidel, näiteks potisegu retsepti kaitsmiseks muistses Mesopotaamias, salajaste armastuskirjade kirjutamiseks Indias või iidsete Egiptuse maagiliste loitsude saladuses hoidmiseks.
+Krüptograafiat kasutati väga erinevatel eesmärkidel, näiteks keraamiku glasuuriretsepti kaitsmiseks muistses Mesopotaamias, salajaste armastuskirjade kirjutamiseks Indias või muistsete Egiptuse võlusõnade saladuses hoidmiseks.
 
 ### Kaasaegne krüptograafia
 
-Kaasaegne krüptograafia on palju arenenum, muutes selle varasemate meetoditega võrreldes raskemini murdmiseks. Kaasaegne krüptograafia kasutab keerulist matemaatikat andmete krüpteerimiseks, millel on liiga palju võimalikke võtmeid, et jõurünnakud oleksid võimalikud.
+Kaasaegne krüptograafia on palju keerukam, mistõttu on seda varasematest meetoditest raskem murda. Andmete krüptimiseks kasutatakse keerulist matemaatikat ja nii palju võimalikke võtmeid, et toore jõu rünnakud pole teostatavad.
 
-Krüptograafiat kasutatakse paljudel erinevatel viisidel turvaliseks suhtluseks. Kui loed seda lehte GitHubis, võid märgata, et veebisaidi aadress algab *HTTPS*-iga, mis tähendab, et suhtlus sinu brauseri ja GitHubi veebiserverite vahel on krüpteeritud. Kui keegi suudaks lugeda internetiliiklust sinu brauseri ja GitHubi vahel, ei saaks nad andmeid lugeda, kuna need on krüpteeritud. Sinu arvuti võib isegi krüpteerida kõik andmed kõvakettal, nii et kui keegi selle varastab, ei saa ta ilma sinu paroolita andmeid lugeda.
+Krüptograafiat kasutatakse turvaliseks suhtluseks mitmel viisil. Kui loed seda lehte GitHubis, võid märgata, et veebisaidi aadress algab tähisega *HTTPS*, mis tähendab, et sinu brauseri ja GitHubi veebiserverite vaheline suhtlus on krüpteeritud. Kui keegi suudaks lugeda sinu brauseri ja GitHubi vahel liikuvat internetiliiklust, ei saaks ta andmeid lugeda, sest need on krüpteeritud. Sinu arvuti võib isegi kõik kõvakettal olevad andmed krüpteerida, nii et kui keegi selle varastab, ei saa ta ilma sinu paroolita sinu andmeid lugeda.
 
-> 🎓 HTTPS tähistab HyperText Transfer Protocol **Secure**
+> 🎓 HTTPS on lühend sõnadest HyperText Transfer Protocol **Secure**
 
-Kahjuks ei ole kõik turvaline. Mõned seadmed ei ole üldse turvalised, teised on turvatud kergesti murdavate võtmetega või mõnikord isegi kõik sama tüüpi seadmed kasutavad sama võtit. On olnud juhtumeid väga isiklikest IoT-seadmetest, millel kõigil on sama parool, et nendega WiFi või Bluetoothi kaudu ühenduda. Kui saad ühenduse oma seadmega, saad ühenduse ka kellegi teise seadmega. Kui oled ühendatud, võid pääseda väga privaatsetele andmetele või kontrollida nende seadet.
+Kahjuks pole kõik turvaline. Mõnel seadmel puudub turvalisus, teisi kaitstakse kergesti murtavate võtmetega ning vahel kasutavad isegi kõik sama tüüpi seadmed üht ja sama võtit. On teada juhtumeid, kus väga isiklikel asjade interneti seadmetel on kõigil sama parool, millega WiFi või Bluetoothi kaudu ühenduda. Kui saad ühenduda enda seadmega, saad ühenduda ka kellegi teise omaga. Pärast ühenduse loomist võid pääseda ligi väga privaatsetele andmetele või saada kontrolli tema seadme üle.
 
-> 💁 Hoolimata kaasaegse krüptograafia keerukusest ja väidetest, et krüpteeringu murdmine võib võtta miljardeid aastaid, on kvantarvutite tõus toonud kaasa võimaluse murda kõik teadaolevad krüpteeringud väga lühikese aja jooksul!
+> 💁 Vaatamata kaasaegse krüptograafia keerukusele ja väidetele, et krüptimise murdmiseks võib kuluda miljardeid aastaid, on kvantarvutite areng tekitanud võimaluse murda kõik teadaolevad krüpteeringud väga lühikese ajaga!
 
-### Sümeetrilised ja asümeetrilised võtmed
+### Sümmeetrilised ja asümmeetrilised võtmed
 
-Krüpteerimine jaguneb kahte tüüpi - sümeetriline ja asümeetriline.
+Krüptimist on kahte tüüpi – sümmeetriline ja asümmeetriline.
 
-**Sümeetriline** krüpteerimine kasutab sama võtit andmete krüpteerimiseks ja dekrüpteerimiseks. Nii saatja kui ka vastuvõtja peavad teadma sama võtit. See on kõige vähem turvaline tüüp, kuna võti tuleb kuidagi jagada. Et saatja saaks saata krüpteeritud sõnumi vastuvõtjale, võib saatja kõigepealt pidada vajalikuks saata vastuvõtjale võti.
+**Sümmeetrilises** krüptimises kasutatakse andmete krüptimiseks ja dekrüptimiseks sama võtit. Nii saatja kui ka vastuvõtja peavad teadma sama võtit. See on kõige vähem turvaline tüüp, sest võtit tuleb kuidagi jagada. Krüpteeritud sõnumi saatmiseks saajale võib saatja esmalt olla sunnitud saatma talle võtme.
 
-![Sümeetriline võtmekrüpteerimine kasutab sama võtit sõnumi krüpteerimiseks ja dekrüpteerimiseks](../../../../../translated_images/et/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Sümmeetrilise võtmega krüptimisel kasutatakse sõnumi krüptimiseks ja dekrüptimiseks sama võtit](../../../../../translated_images/et/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Kui võti varastatakse transiidil või saatja või vastuvõtja häkitakse ja võti leitakse, saab krüpteeringu murda.
+Kui võti varastatakse edastamise käigus või saatja või vastuvõtja häkitakse sisse ja võti leitakse, saab krüpteeringu murda.
 
-![Sümeetriline võtmekrüpteerimine on turvaline ainult siis, kui häkker ei saa võtit - kui see juhtub, saab ta sõnumi pealt kuulata ja dekrüpteerida](../../../../../translated_images/et/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Sümmeetrilise võtmega krüptimine on turvaline ainult siis, kui häkker võtit kätte ei saa – vastasel juhul saab ta sõnumi kinni püüda ja dekrüptida](../../../../../translated_images/et/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Asümeetriline** krüpteerimine kasutab 2 võtit - krüpteerimisvõtit ja dekrüpteerimisvõtit, mida nimetatakse avaliku/privaatse võtme paariks. Avalikku võtit kasutatakse sõnumi krüpteerimiseks, kuid seda ei saa kasutada dekrüpteerimiseks, privaatset võtit kasutatakse sõnumi dekrüpteerimiseks, kuid seda ei saa kasutada krüpteerimiseks.
+**Asümmeetrilises** krüptimises kasutatakse kahte võtit – krüptimisvõtit ja dekrüptimisvõtit, mida nimetatakse avaliku/privaatvõtmepaariks. Avalikku võtit kasutatakse sõnumi krüptimiseks, kuid seda ei saa kasutada sõnumi dekrüptimiseks. Privaatvõtit kasutatakse sõnumi dekrüptimiseks, kuid seda ei saa kasutada krüptimiseks.
 
-![Asümeetriline krüpteerimine kasutab erinevat võtit krüpteerimiseks ja dekrüpteerimiseks. Krüpteerimisvõti saadetakse kõigile sõnumi saatjatele, et nad saaksid sõnumi krüpteerida enne selle saatmist võtmete omanikule](../../../../../translated_images/et/send-message-asymmetric.7abe327c62615b8c.webp)
+![Asümmeetrilise krüptimise puhul kasutatakse krüptimiseks ja dekrüptimiseks eri võtmeid. Krüptimisvõti saadetakse kõigile sõnumi saatjatele, et nad saaksid sõnumi enne selle võtmete omanikust saajale saatmist krüptida](../../../../../translated_images/et/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Vastuvõtja jagab oma avaliku võtme ja saatja kasutab seda sõnumi krüpteerimiseks. Kui sõnum on saadetud, dekrüpteerib vastuvõtja selle oma privaatse võtmega. Asümeetriline krüpteerimine on turvalisem, kuna privaatne võti hoitakse vastuvõtja poolt privaatsena ja seda ei jagata kunagi. Avaliku võtme võib saada igaüks, kuna seda saab kasutada ainult sõnumite krüpteerimiseks.
+Saaja jagab oma avalikku võtit ning saatja kasutab seda sõnumi krüptimiseks. Pärast sõnumi saatmist dekrüptib saaja selle oma privaatvõtmega. Asümmeetriline krüptimine on turvalisem, sest saaja hoiab privaatvõtit enda teada ega jaga seda kunagi. Avalik võti võib olla kõigil, sest seda saab kasutada ainult sõnumite krüptimiseks.
 
-Sümeetriline krüpteerimine on kiirem kui asümeetriline krüpteerimine, asümeetriline on turvalisem. Mõned süsteemid kasutavad mõlemat - kasutades asümeetrilist krüpteerimist sümeetrilise võtme krüpteerimiseks ja jagamiseks, seejärel kasutades sümeetrilist võtit kõigi andmete krüpteerimiseks. See muudab sümeetrilise võtme jagamise saatja ja vastuvõtja vahel turvalisemaks ning andmete krüpteerimise ja dekrüpteerimise kiiremaks.
+Sümmeetriline krüptimine on asümmeetrilisest kiirem, asümmeetriline aga turvalisem. Mõnes süsteemis kasutatakse mõlemat: asümmeetrilise krüptimisega krüptitakse ja jagatakse sümmeetrilist võtit ning seejärel krüptitakse kõik andmed sümmeetrilise võtmega. Nii on sümmeetrilise võtme jagamine saatja ja vastuvõtja vahel turvalisem ning andmete krüptimine ja dekrüptimine kiirem.
 
-## IoT-seadmete turvalisuse tagamine
+## Muuda oma asjade interneti seadmed turvaliseks
 
-IoT-seadmeid saab turvata sümeetrilise või asümeetrilise krüpteerimise abil. Sümeetriline on lihtsam, kuid vähem turvaline.
+Asjade interneti seadmeid saab turvaliseks muuta sümmeetrilise või asümmeetrilise krüptimise abil. Sümmeetriline krüptimine on lihtsam, kuid vähem turvaline.
 
-### Sümeetrilised võtmed
+### Sümmeetrilised võtmed
 
-Kui seadistasid oma IoT-seadme IoT Hubiga suhtlemiseks, kasutasid ühenduse stringi. Näidisühenduse string on:
+Kui seadistasid oma asjade interneti seadme IoT Hubiga suhtlema, kasutasid ühendusstringi. Näide ühendusstringist:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-See ühenduse string koosneb kolmest osast, mis on eraldatud semikoolonitega, kus iga osa on võti ja väärtus:
+See ühendusstring koosneb kolmest semikoolonitega eraldatud osast, millest igaüks sisaldab võtit ja väärtust:
 
 | Võti | Väärtus | Kirjeldus |
 | --- | ----- | ----------- |
 | HostName | `soil-moisture-sensor.azure-devices.net` | IoT Hubi URL |
-| DeviceId | `soil-moisture-sensor` | Seadme unikaalne ID |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Sümeetriline võti, mida teavad nii seade kui ka IoT Hub |
+| DeviceId | `soil-moisture-sensor` | Seadme kordumatu ID |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Sümmeetriline võti, mida teavad nii seade kui ka IoT Hub |
 
-Selle ühenduse stringi viimane osa, `SharedAccessKey`, on sümeetriline võti, mida teavad nii seade kui ka IoT Hub. Seda võtit ei saadeta kunagi seadme poolt pilvele ega pilve poolt seadmele. Selle asemel kasutatakse seda saadetud või vastuvõetud andmete krüpteerimiseks.
+Selle ühendusstringi viimane osa ehk `SharedAccessKey`, on sümmeetriline võti, mida teavad nii seade kui ka IoT Hub. Seda võtit ei saadeta kunagi seadmest pilve ega pilvest seadmesse. Selle asemel kasutatakse seda saadetavate või vastuvõetavate andmete krüptimiseks.
 
-✅ Tee katse. Mis sa arvad, mis juhtub, kui muudad ühenduse stringi `SharedAccessKey` osa, kui ühendad oma IoT-seadme? Proovi järele.
+✅ Katseta. Mis sa arvad, mis juhtub, kui muudad `SharedAccessKey` osa ühendusstringis, kui ühendad oma asjade interneti seadme? Proovi järele.
 
-Kui seade esimest korda ühendub, saadab see jagatud juurdepääsu allkirja (SAS) tokeni, mis koosneb IoT Hubi URL-ist, ajatemplitest, millal juurdepääsu allkiri aegub (tavaliselt 1 päev alates praegusest ajast), ja allkirjast. See allkiri koosneb URL-ist ja aegumisaegadest, mis on krüpteeritud ühenduse stringi jagatud juurdepääsu võtmega.
+Kui seade üritab esimest korda ühenduda, saadab see jagatud juurdepääsu allkirja (SAS) tokeni, mis koosneb IoT Hubi URL-ist, ajatemplist, mis määrab juurdepääsu allkirja aegumise aja ((tavaliselt üks päev alates praegusest hetkest))ja allkirjast. Allkiri koosneb URL-ist ja aegumisajast, mis on krüptitud ühendusstringis oleva jagatud juurdepääsuvõtmega.
 
-IoT Hub dekrüpteerib selle allkirja jagatud juurdepääsu võtmega ja kui dekrüpteeritud väärtus vastab URL-ile ja aegumisele, lubatakse seadmel ühenduda. Samuti kontrollib see, et praegune aeg oleks enne aegumist, et takistada pahatahtlikul seadmel pärisseadme SAS-tokeni püüdmist ja selle kasutamist.
+IoT Hub dekrüptib selle allkirja jagatud juurdepääsuvõtmega ning kui dekrüptitud väärtus vastab URL-ile ja aegumisajale, lubatakse seadmel ühenduda. Samuti kontrollitakse, et praegune aeg oleks enne aegumisaega, et takistada pahatahtlikul seadmel päris seadme SAS-tokeni hõivamist ja kasutamist.
 
-See on elegantne viis saatja seadme õigsuse kontrollimiseks. Saates osa teadaolevatest andmetest nii krüpteerimata kui ka krüpteeritud kujul, saab server kontrollida seadet, veendudes, et kui ta krüpteeritud andmed dekrüpteerib, vastab tulemus saadetud krüpteerimata versioonile. Kui see vastab, siis on nii saatjal kui ka vastuvõtjal sama sümeetriline krüpteerimisvõti.
-> 💁 Tänu aegumistähtajale peab teie IoT-seade teadma täpset aega, mida tavaliselt loetakse [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) serverist. Kui aeg pole täpne, siis ühendus ebaõnnestub.
+See on elegantne viis kontrollida, kas saatjaks on õige seade. Saates teadaolevad andmed nii dekrüptitud kui ka krüptitud kujul, saab server seadme ehtsust kontrollida, veendudes, et krüptitud andmete dekrüptimisel saadud tulemus vastab saadetud dekrüptitud versioonile. Kui need vastavad, on nii saatjal kui ka vastuvõtjal sama sümmeetriline krüptimisvõti.
 
-Pärast ühenduse loomist krüpteeritakse kogu IoT Hubi ja seadme vahel edastatav andmestik jagatud juurdepääsuvõtmega.
+> 💁 Aegumisaja tõttu peab sinu asjade interneti seade teadma täpset kellaaega, mis loetakse tavaliselt [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) serverist. Kui kellaaeg pole täpne, ühendus katkeb.
 
-✅ Mis teie arvates juhtub, kui mitu seadet jagavad sama ühenduse stringi?
+Pärast ühenduse loomist krüptitakse kõik seadme poolt IoT Hubile või IoT Hubi poolt seadmele saadetavad andmed jagatud juurdepääsuvõtmega.
 
-> 💁 On halb turvatava hoida seda võtit koodis. Kui häkker saab teie lähtekoodi, saab ta ka teie võtme. Samuti on keerulisem koodi välja anda, kuna iga seadme jaoks tuleks uuendatud võtmega kood uuesti kompileerida. Parem on laadida see võti riistvaralise turvamooduli kaudu – kiip IoT-seadmes, mis salvestab krüpteeritud väärtusi, mida teie kood saab lugeda.
+✅ Mis sa arvad, mis juhtub, kui mitu seadet kasutavad sama ühendusstringi?
+
+> 💁 Selle võtme koodi salvestamine on halb turvatava. Kui häkker saab teie lähtekoodi, võib ta saada ka teie võtme. See raskendab ka koodi väljalaskmist, sest iga seadme jaoks tuleks uue võtmega kood uuesti kompileerida. Parem on laadida see võti riistvaralisest turvamoodulist – IoT-seadmes olevast kiibist, mis salvestab krüptitud väärtusi, mida teie kood saab lugeda.
 >
-> IoT õppimisel on sageli lihtsam panna võti koodi, nagu tegite varasemas õppetükis, kuid peate tagama, et seda võtit ei salvestata avalikku lähtekoodi kontrolli.
+> IoT-d õppides on sageli lihtsam võti koodi lisada, nagu tegite varasemas õppetunnis, kuid peate tagama, et seda võtit ei lisataks avalikku lähtekoodihoidlasse.
 
-Seadmetel on 2 võtit ja 2 vastavat ühenduse stringi. See võimaldab teil võtmeid pöörata – vahetada ühelt võtmel teisele, kui esimene kompromiteeritakse, ja genereerida esimene võti uuesti.
+Seadmetel on 2 võtit ja 2 vastavat ühendusstringi. Nii saate võtmeid vahetada – st minna ühelt võtme teisele, kui esimene on ohtu sattunud, ja esimese võtme uuesti luua.
 
-### X.509 sertifikaadid
+### X.509-sertifikaadid
 
-Kui kasutate asümmeetrilist krüpteerimist avaliku/privaatse võtme paariga, peate oma avaliku võtme edastama kõigile, kes soovivad teile andmeid saata. Probleem on selles, kuidas saab teie võtme saaja olla kindel, et see on tegelikult teie avalik võti, mitte keegi teine, kes teeskleb teid? Selle asemel, et pakkuda võtit, saate pakkuda oma avalikku võtit sertifikaadi sees, mida on kontrollinud usaldusväärne kolmas osapool, mida nimetatakse X.509 sertifikaadiks.
+Kui kasutate asümmeetrilist krüptimist avaliku/ja privaatvõtme paariga, peate oma avaliku võtme andma kõigile, kes soovivad teile andmeid saata. Probleem seisneb selles, kuidas saab võtme saaja kindel olla, et see on tõesti teie avalik võti, mitte kellegi teise oma, kes teeskleb teid? Võtme andmise asemel võite anda oma avaliku võtme sertifikaadi sees, mille on kinnitanud usaldusväärne kolmas osapool. Sellist sertifikaati nimetatakse X.509-sertifikaadiks.
 
-X.509 sertifikaadid on digitaalsed dokumendid, mis sisaldavad avaliku/privaatse võtme paari avalikku võtit. Need väljastatakse tavaliselt ühe usaldusväärse organisatsiooni poolt, mida nimetatakse [sertifitseerimisasutusteks](https://wikipedia.org/wiki/Certificate_authority) (CA-d), ja CA digitaalselt allkirjastab need, et näidata, et võti on kehtiv ja pärineb teilt. Te usaldate sertifikaati ja et avalik võti pärineb isikult, kelle sertifikaat väidab, et see pärineb, kuna usaldate CA-d, sarnaselt sellele, kuidas usaldaksite passi või juhiluba, kuna usaldate seda väljastavat riiki. Sertifikaadid maksavad raha, seega saate ka ise allkirjastada, st luua ise sertifikaadi, mille olete ise allkirjastanud testimise eesmärgil.
+X.509-sertifikaadid on digitaalsed dokumendid, mis sisaldavad avaliku/ja privaatvõtme paari avalikku võtit. Tavaliselt väljastab neid üks mitmest usaldusväärsest organisatsioonist, mida nimetatakse [sertifitseerimiskeskusteks](https://wikipedia.org/wiki/Certificate_authority) (CA-deks), ning CA allkirjastab need digitaalselt, kinnitades, et võti on kehtiv ja pärineb teilt. Usaldate sertifikaati ja seda, et avalik võti pärineb inimeselt, kellelt sertifikaadi järgi see pärineb, sest usaldate CA-d – sarnaselt sellega, kuidas usaldate passi või juhiluba, sest usaldate selle väljastanud riiki. Sertifikaadid on tasulised, kuid testimiseks võite need ka ise allkirjastada, st luua ise sertifikaadi, mille allkirjastate ise.
 
-> 💁 Te ei tohiks kunagi kasutada ise allkirjastatud sertifikaati tootmisversioonis.
+> 💁 Tootmiskeskkonnas kasutatavas versioonis ei tohiks kunagi kasutada iseallkirjastatud sertifikaati.
 
-Need sertifikaadid sisaldavad mitmeid välju, sealhulgas teavet selle kohta, kellelt avalik võti pärineb, CA üksikasju, kes selle väljastas, kui kaua see kehtib, ja avalikku võtit ennast. Enne sertifikaadi kasutamist on hea tava kontrollida, kas selle on allkirjastanud algne CA.
+Need sertifikaadid sisaldavad mitut välja, sealhulgas teavet selle kohta, kellele avalik võti kuulub, sertifikaadi väljastanud CA andmeid, sertifikaadi kehtivusaega ja avalikku võtit ennast. Enne sertifikaadi kasutamist on hea tava kontrollida selle kehtivust, veendudes, et selle allkirjastas algne CA.
 
-✅ Täieliku loendi sertifikaadi väljadest leiate [Microsofti X.509 avaliku võtme sertifikaatide mõistmise juhendist](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields).
+✅ Sertifikaadi väljade täielikku loendit saate lugeda [Microsofti X.509 avaliku võtme sertifikaatide mõistmise juhendist](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-X.509 sertifikaate kasutades on nii saatjal kui ka saajal oma avalikud ja privaatsed võtmed, samuti X.509 sertifikaadid, mis sisaldavad avalikku võtit. Nad vahetavad kuidagi X.509 sertifikaate, kasutades üksteise avalikke võtmeid andmete krüpteerimiseks, mida nad saadavad, ja oma privaatset võtit andmete dekrüpteerimiseks, mida nad vastu võtavad.
+X.509-sertifikaate kasutades on nii saatjal kui ka saajal oma avalik ja privaatvõti ning mõlemal on ka avalikku võtit sisaldav X.509-sertifikaat. Seejärel vahetavad nad omavahel X.509-sertifikaate ning kasutavad saadetavate andmete krüptimiseks teise osapoole avalikku võtit ja vastuvõetud andmete dekrüptimiseks enda privaatvõtit.
 
-![Selle asemel, et jagada avalikku võtit, saate jagada sertifikaati. Sertifikaadi kasutaja saab kontrollida, et see pärineb teilt, kontrollides sertifitseerimisasutust, kes selle allkirjastas.](../../../../../translated_images/et/send-message-certificate.9cc576ac1e46b76e.webp)
+![Avaliku võtme jagamise asemel võite jagada sertifikaati. Sertifikaadi kasutaja saab kontrollida, kas see pärineb teilt, võttes ühendust sertifikaadi allkirjastanud sertifitseerimiskeskusega.](../../../../../translated_images/et/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Üks suur eelis X.509 sertifikaatide kasutamisel on see, et neid saab jagada seadmete vahel. Saate luua ühe sertifikaadi, laadida selle IoT Hubi ja kasutada seda kõigi oma seadmete jaoks. Iga seade peab siis teadma ainult privaatset võtit, et dekrüpteerida sõnumeid, mida ta IoT Hubilt saab.
+X.509-sertifikaatide kasutamise üks suur eelis on see, et neid saab seadmete vahel jagada. Saate luua ühe sertifikaadi, laadida selle üles IoT Hubi ja kasutada seda kõigi seadmete jaoks. Iga seade peab teadma vaid privaatvõtit, et dekrüptida sõnumid, mida ta IoT Hubilt vastu võtab.
 
-Sertifikaat, mida teie seade kasutab sõnumite krüpteerimiseks, mida ta IoT Hubile saadab, on Microsofti poolt avaldatud. See on sama sertifikaat, mida kasutavad paljud Azure'i teenused, ja see on mõnikord SDK-desse sisse ehitatud.
+Sertifikaadi, mida teie seade kasutab IoT Hubile saadetavate sõnumite krüptimiseks, avaldab Microsoft. See on sama sertifikaat, mida kasutavad paljud Azure'i teenused, ning mõnikord on see SDK-desse sisse ehitatud
 
-> 💁 Pidage meeles, et avalik võti on lihtsalt see – avalik. Azure'i avalikku võtit saab kasutada ainult Azure'ile saadetavate andmete krüpteerimiseks, mitte nende dekrüpteerimiseks, seega saab seda jagada kõikjal, sealhulgas lähtekoodis. Näiteks näete seda [Azure IoT C SDK lähtekoodis](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Pidage meeles, et avalik võti ongi avalik. Azure'i avalikku võtit saab kasutada ainult Azure'ile saadetavate andmete krüptimiseks, mitte nende dekrüptimiseks, seega võib seda kõikjal jagada, sealhulgas lähtekoodis. Näiteks näete seda [Azure IoT C SDK lähtekoodis](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ X.509 sertifikaatidega kaasneb palju erialatermineid. Mõnede terminite definitsioone, millega võite kokku puutuda, leiate [Microsofti X.509 sertifikaatide terminoloogia juhendist](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn).
+✅ X.509-sertifikaatidega kaasneb palju erialatermineid. Mõne kohatava termini selgitusi saate lugeda [X.509-sertifikaatide žargooni lihtsas keeles selgitavast juhendist](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## X.509 sertifikaadi genereerimine ja kasutamine
+## X.509-sertifikaadi loomine ja kasutamine
 
-X.509 sertifikaadi genereerimise sammud on:
+X.509-sertifikaadi loomise etapid on järgmised:
 
-1. Loo avaliku/privaatse võtme paar. Üks laialdaselt kasutatav algoritm avaliku/privaatse võtme paari genereerimiseks on [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
+1. Looge avaliku/ja privaatvõtme paar. Üks enim kasutatavaid algoritme avaliku/ja privaatvõtme paari loomiseks kannab nime [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Esita avalik võti koos seotud andmetega allkirjastamiseks, kas CA poolt või ise allkirjastades.
+1. Esitage avalik võti koos vajalike andmetega allkirjastamiseks kas CA-le või allkirjastage see ise
 
-Azure CLI-l on käsud uue seadme identiteedi loomiseks IoT Hubis, avaliku/privaatse võtme paari automaatseks genereerimiseks ja ise allkirjastatud sertifikaadi loomiseks.
+Azure CLI sisaldab käske IoT Hubis uue seadmeidentiteedi loomiseks ning avaliku/ja privaatvõtme paari automaatseks genereerimiseks ja iseallkirjastatud sertifikaadi loomiseks.
 
-> 💁 Kui soovite näha samme üksikasjalikult, mitte kasutada Azure CLI-d, leiate need [Microsofti IoT Hubi dokumentatsioonist OpenSSL-i kasutamise juhendis ise allkirjastatud sertifikaatide loomiseks](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn).
+> 💁 Kui soovite etappidega tutvuda üksikasjalikult, mitte kasutada Azure CLI-d, leiate juhised [Microsofti IoT Hubi dokumentatsiooni juhendist „OpenSSL-i kasutamine iseallkirjastatud sertifikaatide loomiseks“](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Ülesanne - loo seadme identiteet X.509 sertifikaadi abil
+### Ülesanne – seadmeidentiteedi loomine X.509-sertifikaadiga
 
-1. Käivitage järgmine käsk, et registreerida uus seadme identiteet, genereerides automaatselt võtmed ja sertifikaadid:
+1. Käivitage uue seadmeidentiteedi registreerimiseks järgmine käsk, mis loob automaatselt võtmed ja sertifikaadid:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -190,48 +191,50 @@ Azure CLI-l on käsud uue seadme identiteedi loomiseks IoT Hubis, avaliku/privaa
                                       --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasite oma IoT Hubi jaoks.
+    Asendage `<hub_name>` IoT Hubi nimega.
 
-    See loob seadme ID-ga `soil-moisture-sensor-x509`, et eristada seda seadme identiteedist, mille lõite eelmises õppetükis. See käsk loob ka 2 faili praeguses kataloogis:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - see fail sisaldab seadme privaatvõtit.
-    * `soil-moisture-sensor-x509-cert.pem` - see on seadme X.509 sertifikaadi fail.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Hoidke need failid turvaliselt! Privaatvõtme faili ei tohiks salvestada avalikku lähtekoodi kontrolli.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Ülesanne - kasuta X.509 sertifikaati oma seadme koodis
+### Ülesanne – X.509-sertifikaadi kasutamine seadmekoodis
 
-Töötage läbi vastav juhend, et ühendada oma IoT-seade pilvega, kasutades X.509 sertifikaati:
+Järgige sobivat juhendit, et ühendada oma IoT-seade pilvega X.509-sertifikaadi abil:
 
-* [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Üheplaadi arvuti - Raspberry Pi/virtuaalne IoT-seade](single-board-computer-x509.md)
+* [Arduino – Wio Terminal](wio-terminal-x509.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne IoT-seade](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Väljakutse
 
-Azure'i teenuste, nagu Ressursigrupid ja IoT Hubid, loomiseks, haldamiseks ja kustutamiseks on mitu võimalust. Üks viis on [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – veebipõhine liides, mis pakub GUI-d Azure'i teenuste haldamiseks.
+Azure'i teenuste, näiteks ressursirühmade ja IoT Hubide loomiseks, haldamiseks ja kustutamiseks on mitu võimalust. Üks neist on [Azure'i portaal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – veebipõhine kasutajaliides, mis võimaldab Azure'i teenuseid graafilise kasutajaliidese kaudu hallata.
 
-Minge [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) ja uurige portaali. Vaadake, kas suudate luua IoT Hubi portaali kaudu ja seejärel selle kustutada.
+Minge aadressile [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) ja uurige portaali. Proovige portaali abil luua IoT Hub ja seejärel see kustutada.
 
-**Vihje** - teenuseid portaali kaudu luues ei pea te Ressursigruppi eelnevalt looma, seda saab luua teenuse loomise ajal. Veenduge, et kustutate selle, kui olete lõpetanud!
+**Vihje** – portaalis teenuseid luues ei pea te ressursirühma ette ära looma; selle saab luua teenuse loomise käigus. Kui olete lõpetanud, kustutage see kindlasti!
 
-Leiate palju dokumentatsiooni, õpetusi ja juhendeid Azure'i portaali kohta [Azure'i portaali dokumentatsioonist](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Azure'i portaali kohta leiate rohkelt dokumentatsiooni, õpetusi ja juhendeid [Azure'i portaali dokumentatsioonist](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Loengu järgne viktoriin
+## Loengu lõpu viktoriin
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Loengu lõpu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-* Lugege krüptograafia ajalugu [Wikipedia krüptograafia ajaloo lehelt](https://wikipedia.org/wiki/History_of_cryptography).
-* Lugege X.509 sertifikaatide kohta [Wikipedia X.509 lehelt](https://wikipedia.org/wiki/X.509).
+* Lugege krüptograafia ajaloo kohta [Vikipeedia krüptograafia ajaloo lehelt](https://wikipedia.org/wiki/History_of_cryptography).
+* Lugege X.509-sertifikaatide kohta [Vikipeedia X.509 lehelt](https://wikipedia.org/wiki/X.509).
 
 ## Ülesanne
 
-[Loo uus IoT-seade](assignment.md)
+[Looge uus IoT-seade](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

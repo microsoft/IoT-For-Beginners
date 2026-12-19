@@ -1,70 +1,70 @@
-# Mõõda temperatuuri - Wio Terminal
+# Temperatuuri mõõtmine – Wio Terminal
 
-Selles õppetunni osas lisad oma Wio Terminalile temperatuurianduri ja loed sellelt temperatuuri väärtusi.
+Selles tunni osas lisad Wio Terminalile temperatuurianduri ja loed sellelt temperatuurinäite.
 
 ## Riistvara
 
 Wio Terminal vajab temperatuuriandurit.
 
-Andur, mida kasutad, on [DHT11 niiskuse ja temperatuuri andur](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), mis ühendab kaks andurit ühes pakendis. See on üsna populaarne, kuna paljud kaubanduslikult saadaval olevad andurid ühendavad temperatuuri, niiskuse ja mõnikord ka õhurõhu mõõtmise. Temperatuurianduri komponent on negatiivse temperatuurikoefitsiendiga (NTC) termistor, termistor, mille takistus väheneb temperatuuri tõustes.
+Kasutatav andur on [DHT11 niiskus- ja temperatuuriandur](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), milles on ühendatud kaks andurit. See on üsna populaarne lahendus: paljud müügil olevad andurid mõõdavad temperatuuri, niiskust ja mõnikord ka õhurõhku. Temperatuurianduri osa on negatiivse temperatuuriteguriga (NTC) termistor ehk termistor, mille takistus temperatuuri tõustes väheneb.
 
-See on digitaalne andur, millel on sisseehitatud ADC, mis loob digitaalse signaali, mis sisaldab temperatuuri ja niiskuse andmeid, mida mikrokontroller saab lugeda.
+See on digitaalne andur, millel on temperatuuri- ja niiskusandmeid sisaldava digitaalsignaali loomiseks sisseehitatud ADC. Mikrokontroller saab neid andmeid lugeda.
 
 ### Ühenda temperatuuriandur
 
-Grove temperatuurianduri saab ühendada Wio Terminali digitaalsesse porti.
+Grove'i temperatuurianduri saab ühendada Wio Terminali digitaalsisendiga.
 
-#### Ülesanne - ühenda temperatuuriandur
+#### Ülesanne – ühenda temperatuuriandur
 
 Ühenda temperatuuriandur.
 
-![Grove temperatuuriandur](../../../../../translated_images/et/grove-dht11.07f8eafceee17004.webp)
+![Grove'i temperatuuriandur](../../../../../translated_images/et/grove-dht11.07f8eafceee17004.webp)
 
-1. Sisesta Grove-kaabli üks ots niiskuse ja temperatuuri anduri pistikusse. Kaabel läheb sisse ainult ühes suunas.
+1. Ühenda Grove'i kaabli üks ots niiskus- ja temperatuurianduri pesaga. Kaabli saab ühendada ainult ühtpidi.
 
-1. Kui Wio Terminal on lahti ühendatud arvutist või muust toiteallikast, ühenda Grove-kaabli teine ots Wio Terminali parempoolse Grove-pistikuga, vaadates ekraani. See on pistik, mis asub kõige kaugemal toitenupust.
+1. Kui Wio Terminal pole arvuti ega muu toiteallikaga ühendatud, ühenda Grove'i kaabli teine ots ekraani vaadates Wio Terminali parempoolse Grove'i pesaga. See on toitenupust kõige kaugemal asuv pesa.
 
-![Grove temperatuuriandur ühendatud parempoolse pistikuga](../../../../../translated_images/et/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Grove'i temperatuuriandur on ühendatud parempoolse pesaga](../../../../../translated_images/et/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Programmeeri temperatuuriandur
+## Temperatuurianduri programmeerimine
 
-Nüüd saab Wio Terminali programmeerida kasutama ühendatud temperatuuriandurit.
+Nüüd saab Wio Terminali programmeerida ühendatud temperatuuriandurit kasutama.
 
-### Ülesanne - programmeeri temperatuuriandur
+### Ülesanne – programmeeri temperatuuriandur
 
-Programmeeeri seade.
+Programmeerige seade.
 
-1. Loo täiesti uus Wio Terminali projekt, kasutades PlatformIO-d. Nimeta see projekt `temperature-sensor`. Lisa kood `setup` funktsiooni, et seadistada serial port.
+1. Loo PlatformIO abil täiesti uus Wio Terminali projekt. Pane projektile nimeks `temperature-sensor`. Lisa kood `setup` funktsiooni, et seadistada jadaport.
 
-    > ⚠️ Vajadusel võid viidata [juhistele PlatformIO projekti loomiseks projektis 1, õppetund 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Vajaduse korral vaata [projekti 1, tunni 1 juhiseid PlatformIO projekti loomise kohta](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Lisa projekti `platformio.ini` faili sõltuvus Seeed Grove niiskuse ja temperatuuri anduri teegist:
+1. Lisa projektile Seeedi Grove'i niiskus- ja temperatuurianduri teegi sõltuvus `platformio.ini` faili:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Vajadusel võid viidata [juhistele teekide lisamiseks PlatformIO projekti projektis 1, õppetund 4](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Vajaduse korral vaata [projekti 1, tunni 4 juhiseid teekide lisamise kohta PlatformIO projekti](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Lisa järgmised `#include` direktiivid faili ülaossa, olemasoleva `#include <Arduino.h>` alla:
+1. Lisa järgmised `#include` direktiivid faili algusesse, olemasolevate alla `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    See impordib failid, mis on vajalikud anduriga suhtlemiseks. `DHT.h` päisefail sisaldab koodi anduri jaoks, ja `SPI.h` päisefaili lisamine tagab, et anduriga suhtlemiseks vajalik kood lingitakse rakenduse kompileerimisel.
+    See impordib andurid kasutamiseks vajalikud failid. Päisefail `DHT.h` sisaldab anduri enda koodi ning `SPI.h` päisefaili lisamine tagab, et rakenduse kompileerimisel lingitakse juurde anduriga suhtlemiseks vajalik kood.
 
-1. Deklareeri DHT andur enne `setup` funktsiooni:
+1. Enne`setup` funktsiooni deklareeri DHT-andur:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    See deklareerib `DHT` klassi instantsi, mis haldab **D**igitaalse **H**umidity ja **T**emperature andurit. See on ühendatud porti `D0`, mis on Wio Terminali parempoolne Grove-pistik. Teine parameeter ütleb koodile, et kasutatav andur on *DHT11* - teek, mida kasutad, toetab selle anduri teisi variante.
+    See deklareerib `DHT` klassi eksemplari, mis haldab **D**igitaalse **H**iiskus- ja **T**emperatuuriandurit. See on ühendatud pordiga `D0`, Wio Terminali parempoolse Grove'i pesaga. Teine parameeter ütleb koodile, et kasutatav andur on *DHT11* andur – kasutatav teek toetab ka teisi selle anduri variante.
 
-1. Lisa `setup` funktsiooni kood, et seadistada serial ühendus:
+1. Funktsioonis `setup` lisa kood jadaühenduse seadistamiseks:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Programmeeeri seade.
     }
     ```
 
-1. Lisa `setup` funktsiooni lõppu, pärast viimast `delay`, käsk DHT anduri käivitamiseks:
+1. Funktsiooni `setup` lõppu, pärast viimast `delay`lisa DHT-anduri käivitamise kutse:
 
     ```cpp
     dht.begin();
     ```
 
-1. Lisa `loop` funktsiooni kood, et kutsuda andurit ja printida temperatuur serial porti:
+1. Funktsioonis `loop` lisa kood andurilt lugemiseks ja temperatuuri jadaporti väljastamiseks:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Programmeeeri seade.
     }
     ```
 
-    See kood deklareerib tühja 2 float-tüüpi elemendiga massiivi ja edastab selle `readTempAndHumidity` meetodile `DHT` instantsil. See meetod täidab massiivi kahe väärtusega - niiskus läheb massiivi 0. elemendisse (pidage meeles, et C++ massiivid on 0-põhised, seega 0. element on massiivi "esimene" element) ja temperatuur läheb 1. elemendisse.
+    See kood deklareerib kahest ujukarvust koosneva tühja massiivi ja edastab selle funktsiooni kutsele `readTempAndHumidity` eksemplaril `DHT` . See kutse täidab massiivi kahe väärtusega – niiskus salvestatakse massiivi 0. elemendisse (pea meeles, et C++-is algavad massiivid nullist, seega on 0. element massiivi „esimene” element)ja temperatuur salvestatakse 1. elementi.
 
-    Temperatuur loetakse massiivi 1. elemendist ja prinditakse serial porti.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Temperatuur loetakse Celsiuse kraadides. Ameeriklaste jaoks, et teisendada see Fahrenheiti kraadideks, jagage loetud Celsiuse väärtus 5-ga, korrutage 9-ga ja lisage 32. Näiteks temperatuurinäit 20°C muutub ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Kompileeri ja laadi kood Wio Terminali.
+1. Ehita kood ja laadi see Wio Terminali üles.
 
-    > ⚠️ Vajadusel võid viidata [juhistele PlatformIO projekti loomiseks projektis 1, õppetund 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Vajaduse korral vaata [projekti 1, tunni 1 juhiseid PlatformIO projekti loomise kohta](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kui kood on üles laaditud, saad temperatuuri jälgida serial monitori abil:
+1. Pärast üleslaadimist saad temperatuuri jälgida jadamonitoriga:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Programmeeeri seade.
     Temperature: 24.00°C
     ```
 
-> 💁 Selle koodi leiad [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) kaustast.
+> 💁 Selle koodi leiad kaustast [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Sinu temperatuurianduri programm õnnestus!
+😀 Temperatuurianduri programm töötab edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

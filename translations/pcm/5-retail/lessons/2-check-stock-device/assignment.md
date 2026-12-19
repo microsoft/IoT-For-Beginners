@@ -2,17 +2,17 @@
 
 ## Instructions
 
-For di last project, you don deploy your image classifier for edge. Do di same tin wit your object detector, export am as small model wey fit run for edge, and make sure say you fit access di edge version from your IoT device.
+For the last project, you deploy your image classifier to edge. Do the same thing with your object detector, export am as compact model and run am for edge, access the edge version from your IoT device.
 
 ## Rubric
 
 | Criteria | Exemplary | Adequate | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Deploy your object detector to the edge | You fit use di correct compact domain, export di object detector and run am for edge | You fit use di correct compact domain, export di object detector, but you no fit run am for edge | You no fit use di correct compact domain, export di object detector, and run am for edge  |
+| Deploy your object detector to edge | You fit use the correct compact domain, export the object detector and run am for edge | You fit use the correct compact domain and export the object detector, but you no fit run am for edge | You no fit use the correct compact domain, export the object detector, and run am for edge  |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am correct, abeg make you sabi say AI translet fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di main source. For important mata, e good make you use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

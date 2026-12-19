@@ -1,32 +1,32 @@
-# Juhi oma öölampi Interneti kaudu - Wio Terminal
+# Juhi oma öölampi Interneti kaudu – Wio Terminal
 
-Selles õppetunni osas tellid käske, mis saadetakse MQTT brokerilt sinu Wio Terminalile.
+Selles õppetunni osas tellid MQTT-vahendajalt Wio Terminalile saadetavaid käske.
 
 ## Käskude tellimine
 
-Järgmine samm on tellida käske, mis saadetakse MQTT brokerilt, ja neile vastata.
+Järgmine samm on tellida MQTT-vahendajalt saadetavad käsud ja neile reageerida.
 
 ### Ülesanne
 
-Tellida käske.
+Telli käske.
 
-1. Ava öölambi projekt VS Code'is.
+1. Ava VS Code’is öölambi projekt.
 
-1. Lisa järgmine kood `config.h` faili lõppu, et määratleda käskude teema nimi:
+1. Lisa järgmine kood faili `config.h` lõppu, et määratleda käskude teema nimi:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-   `SERVER_COMMAND_TOPIC` on teema, millele seade tellib LED-käskude vastuvõtmiseks.
+    Muutuja `SERVER_COMMAND_TOPIC` on teema, mille seade tellib LED-käskude saamiseks.
 
-1. Lisa järgmine rida `reconnectMQTTClient` funktsiooni lõppu, et tellida käskude teema, kui MQTT klient uuesti ühendatakse:
+1. Lisa järgmine rida funktsiooni `reconnectMQTTClient` lõppu, et tellida MQTT-kliendi taasühendamisel käskude teema:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Lisa järgmine kood `reconnectMQTTClient` funktsiooni alla.
+1. Lisa järgmine kood funktsiooni `reconnectMQTTClient` alla.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Tellida käske.
     }
     ```
 
-   See funktsioon on tagasihelistus, mida MQTT klient kutsub, kui serverilt sõnum saadakse.
+    See funktsioon on tagasihelistusfunktsioon, mille MQTT-klient kutsub välja, kui saab serverilt sõnumi.
 
-   Sõnum saadakse unsigned 8-bitiste täisarvude massiivina, seega tuleb see teisendada tähemärkide massiiviks, et seda tekstina käsitleda.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-   Sõnum sisaldab JSON-dokumenti, mis dekodeeritakse ArduinoJson teegi abil. JSON-dokumendi `led_on` omadus loetakse ja sõltuvalt väärtusest lülitatakse LED sisse või välja.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Lisa järgmine kood `createMQTTClient` funktsiooni:
+1. Lisa järgmine kood funktsiooni `createMQTTClient` sisse:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-   See kood määrab `clientCallback` tagasihelistuse, mida kutsutakse, kui MQTT brokerilt sõnum saadakse.
+    See kood seab muutuja `clientCallback` sõnumi saabumisel MQTT-vahendajalt väljakutsutavaks tagasihelistusfunktsiooniks.
 
-   > 💁 `clientCallback` käsitleja kutsutakse kõigi tellitud teemade jaoks. Kui hiljem kirjutad koodi, mis kuulab mitut teemat, saad teema, millele sõnum saadeti, `topic` parameetrist, mis edastatakse tagasihelistusfunktsioonile.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Laadi kood oma Wio Terminalile ja kasuta Serial Monitori, et näha valguse tasemeid, mis saadetakse MQTT brokerile.
+1. Laadi kood oma Wio Terminalisse ja vaata jadapordi monitori abil MQTT-vahendajale saadetavaid valgustasemeid.
 
-1. Kohanda füüsilise või virtuaalse seadme tuvastatud valguse tasemeid. Näed terminalis sõnumeid, mis saadakse ja käske, mis saadetakse. Näed ka, kuidas LED lülitatakse sisse ja välja sõltuvalt valguse tasemest.
+1. Muuda füüsilise või virtuaalse seadme tuvastatavaid valgustasemeid. Näed terminalis vastuvõetud sõnumeid ja saadetud käske. Samuti näed, kuidas LED vastavalt valgustasemele sisse ja välja lülitub.
 
 > 💁 Selle koodi leiad [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) kaustast.
 
-😀 Oled edukalt kodeerinud oma seadme vastama käskudele, mis saadetakse MQTT brokerilt.
+😀 Oled edukalt programmeerinud oma seadme MQTT-vahendaja käskudele reageerima.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

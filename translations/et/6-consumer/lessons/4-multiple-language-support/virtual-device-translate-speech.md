@@ -1,16 +1,16 @@
-# Kõne tõlkimine - Virtuaalne IoT-seade
+# Kõne tõlkimine – virtuaalne IoT-seade
 
-Selles õppetüki osas kirjutad koodi, mis tõlgib kõne tekstiks kasutades kõneteenust, seejärel tõlgib teksti Translator-teenuse abil ja lõpuks genereerib kõneldava vastuse.
+Selles õppetüki osas kirjutad koodi kõne tekstiks teisendamisel kõne tõlkimiseks kõneteenuse abil ning seejärel teksti tõlkimiseks Translator-teenuse abil, enne kui genereerid kõnes vastuse.
 
-## Kasuta kõneteenust kõne tõlkimiseks
+## Kõne tõlkimine kõneteenuse abil
 
-Kõneteenus suudab mitte ainult teisendada kõne tekstiks samas keeles, vaid ka tõlkida tulemuse teistesse keeltesse.
+Kõneteenus saab kõne vastu võtta ja selle mitte ainult samas keeles tekstiks teisendada, vaid ka teistesse keeltesse tõlkida.
 
-### Ülesanne - kasuta kõneteenust kõne tõlkimiseks
+### Ülesanne – kõne tõlkimine kõneteenuse abil
 
-1. Ava projekt `smart-timer` VS Code'is ja veendu, et virtuaalne keskkond on terminalis laaditud.
+1. Ava `smart-timer` projekt VS Code'is ja veendu, et terminalis on virtuaalkeskkond aktiveeritud.
 
-1. Lisa järgmised import-lauseid olemasolevate importide alla:
+1. Lisa olemasolevate importlausete järele järgmised importlaused:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,26 +18,26 @@ Kõneteenus suudab mitte ainult teisendada kõne tekstiks samas keeles, vaid ka 
     import requests
     ```
 
-   See impordib klassid, mida kasutatakse kõne tõlkimiseks, ja `requests` teegi, mida kasutatakse hiljem Translator-teenuse API-kõne tegemiseks.
+    See impordib kõne tõlkimiseks kasutatavad klassid ja `requests` teegi, mida kasutatakse hiljem selles õppetükis Translator-teenusele päringu tegemiseks.
 
-1. Sinu nutikas taimer kasutab kahte keelt - serveri keelt, mida kasutati LUIS-i treenimiseks (sama keelt kasutatakse ka kasutajale suunatud sõnumite koostamiseks), ja kasutaja räägitavat keelt. Uuenda muutujat `language`, et see vastaks kasutaja räägitavale keelele, ja lisa uus muutuja `server_language`, mis tähistab LUIS-i treenimiseks kasutatud keelt:
+1. Sinu nutikal taimeril on määratud 2 keelt – LUIS-i treenimiseks kasutatud serveri keel (sama keelt kasutatakse ka kasutajale öeldavate sõnumite koostamiseks), ja kasutaja räägitav keel. Uuenda `language` muutujat nii, et see oleks kasutaja räägitav keel, ning lisa uus muutuja nimega `server_language` LUIS-i treenimiseks kasutatava keele jaoks:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-   Asenda `<user language>` selle keele lokaadi nimega, milles sa räägid, näiteks `fr-FR` prantsuse keele jaoks või `zn-HK` kantoni keele jaoks.
+    Asenda `<user language>` keelega, milles rääkima hakkad, näiteks `fr-FR` prantsuse keele puhul või `zn-HK` kantoni keele puhul.
 
-   Asenda `<server language>` lokaadi nimega, mida kasutati LUIS-i treenimiseks.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-   Toetatud keelte ja nende lokaadi nimede loendi leiad [Microsofti dokumentatsioonist keelte ja häälte toe kohta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-   > 💁 Kui sa ei räägi mitut keelt, võid kasutada teenuseid nagu [Bing Translate](https://www.bing.com/translator) või [Google Translate](https://translate.google.com), et tõlkida oma eelistatud keelest mõnda teise keelde. Need teenused suudavad mängida ka tõlgitud teksti heli. Ole teadlik, et kõnetuvastaja võib ignoreerida osa sinu seadme heliväljundist, seega võib sul vaja minna lisaseadet tõlgitud teksti esitamiseks.
-   >
-   > Näiteks, kui treenid LUIS-i inglise keeles, kuid soovid kasutada prantsuse keelt kasutaja keelena, võid tõlkida lauseid nagu "set a 2 minute and 27 second timer" inglise keelest prantsuse keelde kasutades Bing Translate'i, seejärel kasutada **Kuula tõlget** nuppu, et rääkida tõlge mikrofoni.
-   >
-   > ![Kuula tõlget nupp Bing Translate'is](../../../../../translated_images/et/bing-translate.348aa796d6efe2a9.webp)
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
+    >
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
+    >
+    > ![The listen translation button on Bing translate](../../../../../translated_images/et/bing-translate.348aa796d6efe2a9.webp)
 
 1. Asenda `recognizer_config` ja `recognizer` deklaratsioonid järgmisega:
 
@@ -50,11 +50,11 @@ Kõneteenus suudab mitte ainult teisendada kõne tekstiks samas keeles, vaid ka 
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-   See loob tõlke konfiguratsiooni, et tuvastada kõne kasutaja keeles ja luua tõlked kasutaja ja serveri keeles. Seejärel kasutab see konfiguratsiooni tõlkija-tuvastaja loomiseks - kõnetuvastaja, mis suudab tõlkida kõnetuvastuse tulemuse mitmesse keelde.
+    See loob tõlkekonfiguratsiooni, mis tuvastab kõne kasutaja keeles ja loob tõlked kasutaja ning serveri keeles. Seejärel kasutab see seda konfiguratsiooni tõlketuvasti loomiseks – kõnetuvastit, mis suudab kõnetuvastuse väljundi mitmesse keelde tõlkida.
 
-   > 💁 Algne keel tuleb määrata `target_languages` hulka, vastasel juhul ei saa tõlkeid.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Uuenda funktsiooni `recognized`, asendades kogu funktsiooni sisu järgmisega:
+1. Uuenda `recognized` funktsiooni, asendades kogu funktsiooni sisu järgmisega:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Kõneteenus suudab mitte ainult teisendada kõne tekstiks samas keeles, vaid ka 
             device_client.send_message(message)
     ```
 
-   See kood kontrollib, kas tuvastatud sündmus käivitati, kuna kõne tõlgiti (see sündmus võib käivituda ka muudel juhtudel, näiteks kui kõne tuvastati, kuid ei tõlgitud). Kui kõne tõlgiti, leiab see tõlke sõnastikus `args.result.translations`, mis vastab serveri keelele.
+    See kood kontrollib, kas tuvastatud sündmus käivitati kõne tõlkimise tõttu (see sündmus võib käivituda ka muul ajal, näiteks siis, kui kõne tuvastatakse, kuid seda ei tõlgita). Kui kõne tõlgiti, otsib see tõlke `args.result.translations` sõnastikust, mis vastab serveri keelele.
 
-   Sõnastik `args.result.translations` on indekseeritud lokaadi keele osa järgi, mitte kogu lokaadi järgi. Näiteks, kui taotled tõlget prantsuse keelde `fr-FR`, sisaldab sõnastik kirjet `fr`, mitte `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-   Tõlgitud tekst saadetakse seejärel IoT Hubi.
+    The translated text is then sent to the IoT Hub.
 
-1. Käivita see kood, et testida tõlkeid. Veendu, et sinu funktsioonirakendus töötab, ja taotle taimerit kasutaja keeles, kas siis ise seda keelt rääkides või tõlkerakendust kasutades.
+1. Käivita see kood tõlgete testimiseks. Veendu, et sinu funktsioonirakendus töötab, ja küsi taimerit kasutaja keeles, rääkides ise selles keeles või kasutades tõlkerakendust.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,27 +82,27 @@ Kõneteenus suudab mitte ainult teisendada kõne tekstiks samas keeles, vaid ka 
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## Tõlgi tekst Translator-teenuse abil
+## Teksti tõlkimine tõlketeenuse abil
 
-Kõneteenus ei toeta teksti tõlkimist tagasi kõneks, selle asemel saad kasutada Translator-teenust teksti tõlkimiseks. Sellel teenusel on REST API, mida saad kasutada teksti tõlkimiseks.
+Kõneteenus ei toeta teksti kõneks tagasi tõlkimist; selle asemel saad teksti tõlkimiseks kasutada Translator-teenust. Sellel teenusel on REST API, mida saad teksti tõlkimiseks kasutada.
 
-### Ülesanne - kasuta Translator-ressurssi teksti tõlkimiseks
+### Ülesanne – teksti tõlkimine Translator-ressursi abil
 
-1. Lisa Translator API võti `speech_api_key` alla:
+1. Lisa Translator API võti allpool `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-   Asenda `<key>` oma Translator-teenuse ressursi API võtmega.
+    Asenda `<key>` Translator-teenuse ressursi API võtmega.
 
-1. Defineeri funktsiooni `say` kohal funktsioon `translate_text`, mis tõlgib teksti serveri keelest kasutaja keelde:
+1. Määra `say` funktsiooni kohale `translate_text` funktsioon, mis tõlgib teksti serveri keelest kasutaja keelde:
 
     ```python
     def translate_text(text):
     ```
 
-1. Selle funktsiooni sees määra REST API kõne URL ja päised:
+1. Määra selle funktsiooni sees REST API päringu URL ja päised:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Kõneteenus ei toeta teksti tõlkimist tagasi kõneks, selle asemel saad kasutad
     }
     ```
 
-   Selle API URL ei ole asukohaspetsiifiline, selle asemel edastatakse asukoht päises. API võtit kasutatakse otse, seega erinevalt kõneteenusest ei ole vaja hankida juurdepääsuluba tokeni väljastaja API-st.
+    Selle API URL ei sõltu asukohast; asukoht edastatakse selle asemel päisena. API võtit kasutatakse otse, seega pole erinevalt kõneteenusest vaja hankida juurdepääsutõendit tokeni väljastamise API-st.
 
-1. Määra selle all API kõne parameetrid ja keha:
+1. Määra selle alla päringu parameetrid ja sisu:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Kõneteenus ei toeta teksti tõlkimist tagasi kõneks, selle asemel saad kasutad
     }]
     ```
 
-   `params` määrab API kõne parameetrid, edastades lähte- ja sihtkeeled. See kõne tõlgib teksti lähtekeelest sihtkeelde.
+    See `params` määratleb API-päringule edastatavad parameetrid, sealhulgas lähte- ja sihtkeele. See päring tõlgib teksti `from` keelest `to` keelde.
 
-   `body` sisaldab tõlgitavat teksti. See on massiiv, kuna sama kõnega saab tõlkida mitu tekstilõiku.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Tee REST API kõne ja saa vastus:
+1. Tee REST API päring ja saa vastus:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-   Tagastatav vastus on JSON-massiiv, mille esimene element sisaldab tõlkeid. See element sisaldab massiivi kõigi kehas edastatud elementide tõlgetega.
+    Tagastatav vastus on JSON-massiiv, milles on üks element, mis sisaldab tõlkeid. Sellel elemendil on massiiv kõigi päringu sisus edastatud üksuste tõlgetega.
 
     ```json
     [
@@ -154,13 +154,13 @@ Kõneteenus ei toeta teksti tõlkimist tagasi kõneks, selle asemel saad kasutad
     ]
     ```
 
-1. Tagasta esimese tõlke esimese elemendi `text` omadus:
+1. Tagasta `test` atribuut, mis sisaldab massiivi esimese elemendi esimest tõlget:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Uuenda funktsiooni `say`, et tõlkida öeldav tekst enne SSML-i genereerimist:
+1. Uuenda `say` funktsiooni, et tõlkida öeldav tekst enne SSML-i genereerimist:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Kõneteenus ei toeta teksti tõlkimist tagasi kõneks, selle asemel saad kasutad
     print('Translated:', text)
     ```
 
-   See kood prindib ka algse ja tõlgitud teksti konsooli.
+    See kood prindib konsooli ka teksti algse ja tõlgitud versiooni.
 
-1. Käivita oma kood. Veendu, et sinu funktsioonirakendus töötab, ja taotle taimerit kasutaja keeles, kas siis ise seda keelt rääkides või tõlkerakendust kasutades.
+1. Käivita kood. Veendu, et sinu funktsioonirakendus töötab, ja küsi taimerit kasutaja keeles, rääkides ise selles keeles või kasutades tõlkerakendust.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Kõneteenus ei toeta teksti tõlkimist tagasi kõneks, selle asemel saad kasutad
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-   > 💁 Erinevate keelte erinevate väljendusviiside tõttu võid saada tõlkeid, mis erinevad veidi näidetest, mida andsid LUIS-ile. Kui see juhtub, lisa LUIS-ile rohkem näiteid, treeni mudel uuesti ja avalda see uuesti.
+    > 💁 Kuna eri keeltes väljendatakse samu asju erinevalt, võivad saadud tõlked veidi erineda näidetest, mille LUIS-ile esitasid. Kui nii juhtub, lisa LUIS-ile veel näiteid, treeni mudel uuesti ja avalda seejärel uuesti.
 
-> 💁 Selle koodi leiad kaustast [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 Selle koodi leiad kaustast [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) kaustast.
 
-😀 Sinu mitmekeelne taimeriprogramm oli edukas!
+😀 Sinu mitmekeelne taimeriprogramm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud tehisintellekti tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada tõlke täpsuse, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

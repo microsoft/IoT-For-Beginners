@@ -1,66 +1,66 @@
-# Juhtige releed - Virtuaalne IoT riistvara
+# Relee juhtimine – virtuaalne asjade interneti riistvara
 
-Selles õppetunni osas lisate oma virtuaalsele IoT-seadmele relee lisaks mulla niiskuse andurile ja juhite seda mulla niiskustaseme põhjal.
+Selles õppetunni osas lisad oma virtuaalsele asjade interneti seadmele lisaks mulla niiskusandurile relee ja juhid seda mulla niiskustaseme põhjal.
 
 ## Virtuaalne riistvara
 
-Virtuaalne IoT-seade kasutab simuleeritud Grove-releed. See hoiab labori samasugusena nagu füüsilise Grove-releega Raspberry Pi kasutamine.
+Virtuaalne asjade interneti seade kasutab simuleeritud Grove'i releed. Nii on laboritöö sama, mis Raspberry Pi ja füüsilise Grove'i relee kasutamisel.
 
-Füüsilises IoT-seadmes oleks relee tavaliselt avatud relee (mis tähendab, et väljundring on avatud või lahti ühendatud, kui releele signaali ei saadeta). Selline relee suudab käsitleda väljundringi kuni 250V ja 10A.
+Füüsilises asjade interneti seadmes oleks relee tavaliselt avatud (see tähendab, et väljundahel on avatud ehk ühendamata, kui releele signaali ei saadeta). Selline relee talub väljundahela pinget kuni 250 V ja voolutugevust kuni 10 A.
 
-### Lisa relee CounterFit-i
+### Relee lisamine CounterFiti
 
-Virtuaalse relee kasutamiseks peate selle CounterFit rakendusse lisama.
+Virtuaalse relee kasutamiseks tuleb see lisada CounterFiti rakendusse
 
 #### Ülesanne
 
-Lisa relee CounterFit rakendusse.
+Lisa relee CounterFiti rakendusse.
 
-1. Ava VS Code'is `soil-moisture-sensor` projekt eelmisest õppetunnist, kui see pole juba avatud. Te lisate sellele projektile.
+1. Ava `soil-moisture-sensor` eelmise õppetunni projekt VS Code'is, kui see pole juba avatud. Lisad sellele projektile juurde.
 
-1. Veenduge, et CounterFit veebirakendus töötab.
+1. Veendu, et CounterFiti veebirakendus töötab
 
 1. Loo relee:
 
-    1. *Create actuator* kastis *Actuators* paneelil avage *Actuator type* rippmenüü ja valige *Relay*.
+    1. Vali *Loo ajam* kastis *Ajamid* paanil rippmenüüst *Ajami tüüp* kast ja vali *Relee*.
 
-    1. Määrake *Pin* väärtuseks *5*.
+    1. Määra *Viiguks* väärtus *5*
 
-    1. Valige **Add** nupp, et luua relee Pin 5-le.
+    1. Vali **Lisa** nupp, et luua viigule 5 relee
 
     ![Relee seaded](../../../../../translated_images/et/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Relee luuakse ja ilmub aktuaatorite loendisse.
+    Relee luuakse ja see ilmub ajamite loendisse.
 
     ![Loodud relee](../../../../../translated_images/et/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
-## Programmeeri relee
+## Relee programmeerimine
 
-Mulla niiskuse anduri rakendust saab nüüd programmeerida virtuaalse relee kasutamiseks.
+Mulla niiskusanduri rakenduse saab nüüd programmeerida kasutama virtuaalset releed.
 
 ### Ülesanne
 
-Programmeeri virtuaalne seade.
+Programmeerige virtuaalne seade.
 
-1. Ava VS Code'is `soil-moisture-sensor` projekt eelmisest õppetunnist, kui see pole juba avatud. Te lisate sellele projektile.
+1. Ava `soil-moisture-sensor` eelmise õppetunni projekt VS Code'is, kui see pole juba avatud. Lisad sellele projektile juurde.
 
-1. Lisa järgmine kood `app.py` faili olemasolevate importide alla:
+1. Lisa järgmine kood `app.py` faili, olemasolevate importlausete alla:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    See käsk impordib `GroveRelay` Grove Python shim teekidest, et suhelda virtuaalse Grove-releega.
+    See lause impordib `GroveRelay` Grove'i Pythoni shim-teekidest, et suhelda virtuaalse Grove'i releega.
 
-1. Lisa järgmine kood `ADC` klassi deklaratsiooni alla, et luua `GroveRelay` instants:
+1. Lisa järgmine kood pärast `ADC` klassi deklaratsiooni, et luua `GroveRelay` eksemplar:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    See loob relee, kasutades Pin **5**, millele te relee ühendasite.
+    See loob relee, kasutades viiku **5**, viiku, millega relee ühendasid.
 
-1. Testimaks, kas relee töötab, lisa järgmine kood `while True:` tsüklisse:
+1. Relee töötamise kontrollimiseks lisa järgmine kood `while True:` tsüklisse:
 
     ```python
     relay.on()
@@ -68,13 +68,13 @@ Programmeeri virtuaalne seade.
     relay.off()
     ```
 
-    Kood lülitab relee sisse, ootab 0,5 sekundit ja lülitab relee välja.
+    Kood lülitab relee sisse, ootab 0,5 sekundit ja seejärel lülitab relee välja.
 
-1. Käivita Python rakendus. Relee lülitub sisse ja välja iga 10 sekundi järel, poolsekundilise viivitusega sisse- ja väljalülitamise vahel. Näete, kuidas virtuaalne relee CounterFit rakenduses sulgub ja avaneb, kui relee sisse ja välja lülitatakse.
+1. Käivita Pythoni rakendus. Relee lülitub iga 10 sekundi järel sisse ja välja, nende vahele jääb poole sekundi pikkune viivitus. CounterFiti rakenduses näed, kuidas virtuaalne relee sulgub ja avaneb, kui see sisse ja välja lülitub.
 
-    ![Virtuaalne relee lülitub sisse ja välja](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Virtuaalse relee sisse- ja väljalülitumine](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Juhi releed mulla niiskuse põhjal
+## Relee juhtimine mulla niiskuse põhjal
 
 Nüüd, kui relee töötab, saab seda juhtida mulla niiskuse näitude põhjal.
 
@@ -82,7 +82,7 @@ Nüüd, kui relee töötab, saab seda juhtida mulla niiskuse näitude põhjal.
 
 Juhi releed.
 
-1. Kustuta 3 koodirida, mille lisasite relee testimiseks. Asenda need järgmise koodiga:
+1. Kustuta relee testimiseks lisatud kolm koodirida. Asenda need järgmise koodiga:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Juhi releed.
         relay.off()
     ```
 
-    See kood kontrollib mulla niiskustaset mulla niiskuse andurilt. Kui see on üle 450, lülitab see relee sisse, ja kui see langeb alla 450, lülitab relee välja.
+    See kood kontrollib mulla niiskusanduri näitu. Kui see on üle 450, lülitab kood relee sisse; kui näit langeb alla 450, lülitab see relee välja.
 
-    > 💁 Pea meeles, et mahtuvuslik mulla niiskuse andur loeb: mida madalam on mulla niiskustase, seda rohkem niiskust mullas on ja vastupidi.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Käivita Python rakendus. Näete, kuidas relee lülitub sisse või välja sõltuvalt mulla niiskustasemetest. Muutke mulla niiskuse anduri *Value* või *Random* seadeid, et näha väärtuse muutumist.
+1. Käivita Pythoni rakendus. Näed, et relee lülitub sisse või välja mulla niiskustaseme järgi. Muuda *väärtuse* või *juhuslikkuse* seadeid, et näha mulla niiskusanduri näidu muutumist.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Juhi releed.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Selle koodi leiate [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) kaustast.
+> 💁 Selle koodi leiad kaustast [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Teie virtuaalne mulla niiskuse andur, mis juhib releed, töötas edukalt!
+😀 Sinu programm, kus virtuaalne mulla niiskusandur juhib releed, töötab edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

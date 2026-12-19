@@ -1,14 +1,14 @@
-# Ehita öölamp - Raspberry Pi
+# Öölambi ehitamine – Raspberry Pi
 
-Selles õppetunni osas lisad oma Raspberry Pi-le LED-i ja kasutad seda öölambi loomiseks.
+Selles õppetunni osas lisad Raspberry Pi-le LED-i ja kasutad seda öölambi valmistamiseks.
 
 ## Riistvara
 
-Öölamp vajab nüüd täiturmehhanismi.
+Öölamp vajab nüüd täiturit.
 
-Täiturmehhanism on **LED**, [valgusdiood](https://wikipedia.org/wiki/Light-emitting_diode), mis kiirgab valgust, kui vool sellest läbi läheb. See on digitaalne täiturmehhanism, millel on kaks olekut: sisse ja välja. Väärtuse 1 saatmine lülitab LED-i sisse, väärtus 0 lülitab selle välja. LED on väline Grove täiturmehhanism ja tuleb ühendada Raspberry Pi Grove Base hat-iga.
+Täitur on **LED**, ehk [valgusdiood](https://wikipedia.org/wiki/Light-emitting_diode) mis kiirgab valgust, kui seda läbib elektrivool. See on digitaalne täitur, millel on kaks olekut: sees ja väljas. Väärtuse 1 saatmisel lülitub LED sisse ja väärtuse 0 saatmisel välja. LED on väline Grove'i täitur ning see tuleb ühendada Raspberry Pi Grove Base hatiga.
 
-Öölambi loogika pseudokoodis on järgmine:
+Öölambi loogika pseudokoodina:
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Ühenda LED
+### LED-i ühendamine
 
-Grove LED on moodul, millel on valik erinevaid LED-e, võimaldades valida oma lemmikvärvi.
+Grove'i LED on moodul, millel on valik LED-e, nii et saad valida sobiva värvi.
 
-#### Ülesanne - ühenda LED
+#### Ülesanne – LED-i ühendamine
 
 Ühenda LED.
 
-![Grove LED](../../../../../translated_images/et/grove-led.6c853be93f473cf2.webp)
+![Grove'i LED](../../../../../translated_images/et/grove-led.6c853be93f473cf2.webp)
 
-1. Vali oma lemmik LED ja sisesta selle jalad LED-mooduli kahte auku.
+1. Vali endale meelepärane LED ja pista selle jalad LED-mooduli kahte auku.
 
-    LED-id on valgusdioodid ja dioodid on elektroonikakomponendid, mis juhivad voolu ainult ühes suunas. See tähendab, et LED tuleb ühendada õigetpidi, vastasel juhul see ei tööta.
+    LED-id on valgusdioodid ning dioodid on elektroonikakomponendid, mis juhivad voolu ainult ühes suunas. See tähendab, et LED tuleb ühendada õigetpidi, muidu see ei tööta.
 
-    Üks LED-i jalgadest on positiivne klemm, teine negatiivne klemm. LED ei ole täiesti ümmargune ja on ühel küljel veidi lamedam. Veidi lamedam külg on negatiivne klemm. Kui ühendad LED-i mooduliga, veendu, et ümarama külje juures olev klemm on ühendatud mooduli välisküljel märgitud **+** pesaga ja lamedam külg on ühendatud mooduli keskele lähemal oleva pesaga.
+    LED-i üks jalg on positiivne viik ja teine negatiivne viik. LED ei ole täiesti ümmargune ja selle üks külg on veidi lamedam. Lamedam külg tähistab negatiivset viiku. LED-i mooduliga ühendamisel veendu, et ümarama külje poolne viik oleks ühendatud pesasse, mis on märgitud **+** +
 
-1. LED-moodulil on pöördnupp, mis võimaldab reguleerida heledust. Keera see alguses täielikult üles, keerates seda väikese ristpea kruvikeerajaga vastupäeva nii kaugele kui võimalik.
+1. LED-moodulil on pöördnupp, millega saad heledust reguleerida. Keera see alustuseks lõpuni põhja, pöörates seda väikese ristpeakruvikeerajaga vastupäeva nii kaugele kui võimalik.
 
-1. Sisesta Grove-kaabli üks ots LED-mooduli pesasse. See läheb sisse ainult ühes suunas.
+1. Ühenda Grove'i kaabli üks ots LED-mooduli pessa. Seda saab sisestada ainult ühtpidi.
 
-1. Kui Raspberry Pi on välja lülitatud, ühenda Grove-kaabli teine ots Grove Base hat-i digitaalsesse pesasse, mis on märgitud **D5**. See pesa on teine vasakult, GPIO-pesade kõrval asuvas reas.
+1. Kui Raspberry Pi on välja lülitatud, ühenda Grove'i kaabli teine ots digitaalsesse pessa, mis on märgitud **D5** Pi külge kinnitatud Grove Base hatil. See pesa on vasakult teine ja asub GPIO-viikude kõrval olevas pesade reas.
 
-![Grove LED ühendatud pesaga D5](../../../../../translated_images/et/pi-led.97f1d474981dc35d.webp)
+![D5-pessa ühendatud Grove'i LED](../../../../../translated_images/et/pi-led.97f1d474981dc35d.webp)
 
-## Programmeeri öölamp
+## Öölambi programmeerimine
 
-Nüüd saab öölampi programmeerida, kasutades Grove valgussensorit ja Grove LED-i.
+Nüüd saab öölambi programmeerida Grove'i valgusanduri ja Grove'i LED-i abil.
 
-### Ülesanne - programmeeri öölamp
+### Ülesanne – öölambi programmeerimine
 
-Programmeeri öölamp.
+Programmeerige öölamp.
 
 1. Lülita Pi sisse ja oota, kuni see käivitub.
 
-1. Ava VS Code'is öölambi projekt, mille lõid selle ülesande eelmises osas, kas otse Pi peal või kasutades Remote SSH laiendust.
+1. Ava VS Code'is eelmises ülesandeosas loodud öölambi projekt. Võid kasutada Pi peal töötavat VS Code'i või luua ühenduse Remote SSH laiendiga.
 
-1. Lisa järgmine kood `app.py` faili, et importida vajalik teek. See tuleks lisada ülaossa, teiste `import` ridade alla.
+1. Lisa järgmine kood faili `app.py` vajaliku teegi importimiseks. Lisa see faili algusesse, teiste `import` ridade alla.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    Rida `from grove.grove_led import GroveLed` impordib `GroveLed` Grove Python teekidest. See teek sisaldab koodi Grove LED-iga suhtlemiseks.
+    Lause `from grove.grove_led import GroveLed` impordib `GroveLed` Grove'i Pythoni teekidest. See teek sisaldab Grove'i LED-iga suhtlemiseks vajalikku koodi.
 
-1. Lisa järgmine kood pärast `light_sensor` deklaratsiooni, et luua klassi eksemplar, mis haldab LED-i:
+1. Lisa järgmine kood pärast `light_sensor` deklaratsiooni, et luua LED-i haldava klassi eksemplar:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Rida `led = GroveLed(5)` loob `GroveLed` klassi eksemplari, mis ühendub pin-iga **D5** - digitaalne Grove pesa, kuhu LED on ühendatud.
+    Rida `led = GroveLed(5)` loob klassi eksemplari, mis ühendatakse viiguga `GroveLed` klassist viiguga **D5** – digitaalse Grove'i viiguga, millega LED on ühendatud.
 
-    > 💁 Kõigil pesadel on unikaalsed pin-numbrid. Pin-id 0, 2, 4 ja 6 on analoogpesad, pin-id 5, 16, 18, 22, 24 ja 26 on digitaalsed pesad.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Lisa `while` tsükli sisse, enne `time.sleep` rida, kontroll, mis kontrollib valguse taset ja lülitab LED-i sisse või välja:
+1. Lisa kontroll `while` tsüklisse ja enne `time.sleep` et kontrollida valgustaset ning LED sisse või välja lülitada:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Programmeeri öölamp.
         led.off()
     ```
 
-    See kood kontrollib `light` väärtust. Kui see on väiksem kui 300, kutsub see välja `GroveLed` klassi `on` meetodi, mis saadab LED-ile digitaalse väärtuse 1, lülitades selle sisse. Kui valguse väärtus on 300 või suurem, kutsub see välja `off` meetodi, saates digitaalse väärtuse 0, lülitades LED-i välja.
+    See kood kontrollib `light` väärtust. Kui see on väiksem kui 300, kutsub see esile klassi `on` meetodi, mis saadab `GroveLed` klassi meetod saadab LED-ile digitaalse väärtuse 1 ja lülitab selle sisse. Kui valgustase on 300 või suurem, kutsub see esile `off` meetodi, mis saadab LED-ile digitaalse väärtuse 0 ja lülitab selle välja.
 
-    > 💁 See kood peaks olema samal tasemel taandatud kui rida `print('Light level:', light)`, et see oleks `while` tsükli sees!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Digitaalväärtuste saatmisel täiturmehhanismidele on väärtus 0 võrdne 0V-ga ja väärtus 1 seadme maksimaalse pingega. Raspberry Pi puhul koos Grove sensorite ja täiturmehhanismidega on väärtus 1 võrdne 3,3V-ga.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. Käivita oma Python rakendus VS Code terminalist järgmise käsuga:
+1. Käivita Python-rakendus VS Code'i terminalis järgmise käsuga:
 
     ```sh
     python3 app.py
     ```
 
-    Valguse väärtused kuvatakse konsoolis.
+    Valgustaseme väärtused kuvatakse konsoolis.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,17 +105,19 @@ Programmeeri öölamp.
     Light level: 290
     ```
 
-1. Kata ja ava valgussensor. Pane tähele, kuidas LED süttib, kui valguse tase on 300 või vähem, ja kustub, kui valguse tase on suurem kui 300.
+1. Kata valgusandur kinni ja võta kate ära. Pane tähele, et LED süttib, kui valgustase on 300 või väiksem, ning kustub, kui valgustase on suurem kui 300.
 
-    > 💁 Kui LED ei sütti, veendu, et see on õigesti ühendatud ja pöördnupp on täielikult sisse keeratud.
+    > 💁 Kui LED ei sütti, veendu, et see on ühendatud õigetpidi ja pöördnupp on keeratud lõpuni sisse lülitatud asendisse.
 
-![LED ühendatud Pi-ga, süttides ja kustudes vastavalt valguse taseme muutumisele](../../../../../images/pi-running-assignment-1-1.gif)
+![Pi-ga ühendatud LED lülitub valgustaseme muutudes sisse ja välja](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Selle koodi leiad kaustast [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi).
+> 💁 Selle koodi leiad kaustast [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) .
 
-😀 Sinu öölambi programm õnnestus!
+😀 Öölambi programm töötab!!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI-tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsuse, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,81 +1,81 @@
-# Mõõda mulla niiskust - Wio Terminal
+# Mõõda mulla niiskust – Wio Terminal
 
-Selles õppetunni osas lisad oma Wio Terminalile mahtuvusliku mulla niiskuse sensori ja loed sellest väärtusi.
+Selles õppetunni osas lisad Wio Terminalile mahtuvusliku mulla niiskuse anduri ja loed sellelt väärtusi.
 
 ## Riistvara
 
-Wio Terminal vajab mahtuvuslikku mulla niiskuse sensorit.
+Wio Terminal vajab mahtuvuslikku mulla niiskuse andurit.
 
-Sensor, mida kasutad, on [mahtuvuslik mulla niiskuse sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), mis mõõdab mulla niiskust, tuvastades mulla mahtuvust – omadust, mis muutub vastavalt mulla niiskuse tasemele. Kui mulla niiskus suureneb, väheneb pinge.
+Kasutad andurit, mida nimetatakse [mahtuvuslikuks mulla niiskuse anduriks](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), mis mõõdab mulla niiskust mulla mahtuvuse järgi. See omadus muutub koos mulla niiskusega. Mulla niiskuse suurenedes pinge väheneb.
 
-See on analoogsensor, mis ühendatakse Wio Terminali analoogpistikutesse, kasutades sisseehitatud ADC-d, et luua väärtus vahemikus 0–1023.
+See on analoogandur, nii et see ühendatakse Wio Terminali analoogviikudega, kasutades seadmesse ehitatud ADC-d väärtuse loomiseks vahemikus 0–1023.
 
-### Ühenda mulla niiskuse sensor
+### Ühenda mulla niiskuse andur
 
-Grove mulla niiskuse sensorit saab ühendada Wio Terminali konfigureeritava analoog/digitaalpordi külge.
+Grove'i mulla niiskuse anduri saab ühendada Wio Terminali konfigureeritava analoog-/digitaalpordiga.
 
-#### Ülesanne - ühenda mulla niiskuse sensor
+#### Ülesanne – ühenda mulla niiskuse andur
 
-Ühenda mulla niiskuse sensor.
+Ühenda mulla niiskuse andur.
 
-![Grove mulla niiskuse sensor](../../../../../translated_images/et/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Grove'i mulla niiskuse andur](../../../../../translated_images/et/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Sisesta Grove-kaabli üks ots mulla niiskuse sensori pistikusse. Kaabel läheb sisse ainult ühes suunas.
+1. Ühenda Grove'i kaabli üks ots mulla niiskuse anduri pesaga. Kaabli saab sisestada ainult ühes suunas.
 
-1. Kui Wio Terminal on arvutist või muust toiteallikast lahti ühendatud, ühenda Grove-kaabli teine ots Wio Terminali parempoolse Grove-pistiku külge, vaadates ekraani. See on pistik, mis asub kõige kaugemal toitenupust.
+1. Kui Wio Terminal pole arvuti ega muu toiteallikaga ühendatud, ühenda Grove'i kaabli teine ots Wio Terminali parempoolse Grove'i pesaga, kui vaatad ekraani. See on toitenupust kõige kaugemal asuv pesa.
 
-![Grove mulla niiskuse sensor ühendatud parempoolse pistikuga](../../../../../translated_images/et/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Parempoolsesse pessa ühendatud Grove'i mulla niiskuse andur](../../../../../translated_images/et/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Sisesta mulla niiskuse sensor mulda. Sellel on "kõrgeima positsiooni joon" – valge joon sensori peal. Sisesta sensor kuni selle jooneni, kuid mitte üle selle.
+1. Torka mulla niiskuse andur mulda. Sellel on „maksimaalse asendi joon” – anduril kulgev valge joon. Torka andur mulda kuni selle jooneni, kuid mitte sellest kaugemale.
 
-![Grove mulla niiskuse sensor mullas](../../../../../translated_images/et/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Mullas olev Grove'i mulla niiskuse andur](../../../../../translated_images/et/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Nüüd saad ühendada Wio Terminali oma arvutiga.
+1. Nüüd saad ühendada Wio Terminali arvutiga.
 
-## Programmeeri mulla niiskuse sensor
+## Programmi mulla niiskuse andur
 
-Wio Terminali saab nüüd programmeerida kasutama ühendatud mulla niiskuse sensorit.
+Nüüd saab Wio Terminali programmeerida nii, et see kasutaks ühendatud mulla niiskuse andurit.
 
-### Ülesanne - programmeeri mulla niiskuse sensor
+### Ülesanne – programmeeri mulla niiskuse andur
 
-Programmeeri seade.
+Programmi seade.
 
-1. Loo täiesti uus Wio Terminali projekt, kasutades PlatformIO-d. Nimeta see projekt `soil-moisture-sensor`. Lisa kood `setup` funktsiooni, et konfigureerida jadaport.
+1. Loo PlatformIO abil täiesti uus Wio Terminali projekt. Pane projektile nimeks `soil-moisture-sensor`. Lisa kood `setup` funktsiooni, et seadistada jadaport.
 
-    > ⚠️ Vajadusel viita [juhistele PlatformIO projekti loomiseks projektis 1, õppetunnis 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Vajaduse korral vaata [juhiseid PlatformIO projekti loomiseks 1. projekti 1. õppetunnis](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Selle sensori jaoks ei ole eraldi teeki, kuid analoogpinnilt saab lugeda sisseehitatud Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) funktsiooni abil. Alusta analoogpinna sisendiks konfigureerimisest, et saaks sealt väärtusi lugeda, lisades järgmise koodi `setup` funktsiooni:
+1. Selle anduri jaoks pole teeki, kuid analoogviigult saab väärtusi lugeda sisseehitatud Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) funktsiooni abil. Alustuseks seadista analoogviik sisendiks, et sellelt saaks väärtusi lugeda, lisades järgmise koodi `setup` funktsiooni.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    See määrab `A0` pinni, kombineeritud analoog/digitaalpinna, sisendpinniks, kust saab pinget lugeda.
+    See seadistab `A0` viigu, kombineeritud analoog-/digitaalviigu, sisendiks, et sellelt saaks pinget lugeda.
 
-1. Lisa järgmine kood `loop` funktsiooni, et lugeda pinget sellelt pinnilt:
+1. Lisa järgmine kood `loop` funktsiooni, et lugeda selle viigu pinget:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Selle koodi alla lisa järgmine kood, et printida väärtus jadapordile:
+1. Lisa selle koodi alla järgmine kood, et väljastada väärtus jadaporti:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Lõpuks lisa 10-sekundiline viivitus lõppu:
+1. Lisa viimaks lõppu 10-sekundiline viivitus:
 
     ```cpp
     delay(10000);
     ```
 
-1. Koosta ja laadi kood Wio Terminalile.
+1. Ehita kood ja laadi see Wio Terminalisse üles.
 
-    > ⚠️ Vajadusel viita [juhistele PlatformIO projekti loomiseks projektis 1, õppetunnis 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Vajaduse korral vaata [juhiseid PlatformIO projekti loomiseks 1. projekti 1. õppetunnis](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kui kood on üles laaditud, saad mulla niiskust jälgida jadamonitori abil. Lisa mulda vett või eemalda sensor mullast ja vaata, kuidas väärtus muutub.
+1. Pärast üleslaadimist saad mulla niiskust jälgida jadapordi monitori abil. Lisa mullale vett või eemalda andur mullast ning vaata, kuidas väärtus muutub.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,13 +96,15 @@ Programmeeri seade.
     Soil Moisture: 391
     ```
 
-    Näites toodud väljundis näed, kuidas pinge langeb, kui vett lisatakse.
+    Ülaltoodud väljundinäites on näha, kuidas pinge vee lisamisel langeb.
 
-> 💁 Selle koodi leiad [kaustast code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal).
+> 💁 Selle koodi leiad [koodi/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) kaustast.
 
-😀 Sinu mulla niiskuse sensori programm oli edukas!
+😀 Mulla niiskuse anduri programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

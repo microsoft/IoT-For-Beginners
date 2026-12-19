@@ -1,28 +1,28 @@
-# Seadista taimer - Wio Terminal
+# Taimeri seadistamine – Wio Terminal
 
-Selles õppetunni osas kutsud oma serverivaba koodi, et mõista kõnet, ja seadistad tulemuste põhjal taimeri oma Wio Terminalis.
+Selles tunni osas kutsud serverivaba koodi, et kõnet mõista, ja seadistad tulemuste põhjal Wio Terminalis taimeri.
 
 ## Taimeri seadistamine
 
-Kõneteksti teisendamise kõnest tagastatud tekst tuleb saata serverivabale koodile, et LUIS seda töötleks ja tagastaks taimeri sekundite arvu. Seda sekundite arvu saab kasutada taimeri seadistamiseks.
+Kõne tekstiks teisendamise päringust saadud tekst tuleb saata serverivabale koodile, kus LUIS seda töötleb ja tagastab taimeri jaoks vajaliku sekundite arvu. Seda sekundite arvu saab kasutada taimeri seadistamiseks.
 
-Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega pole standardseid taimeriklasse nagu Pythonis või teistes kõrgema taseme programmeerimiskeeltes. Selle asemel saab kasutada taimeri teeke, mis mõõdavad möödunud aega `loop` funktsioonis ja kutsuvad funktsioone, kui aeg on läbi.
+Mikrokontrollerid ei toeta Arduinos algselt mitut lõime, seega pole olemas standardseid taimeriklasse, mida võid leida Pythonis või teistes kõrgema taseme keeltes programmeerides. Selle asemel saad kasutada taimeriteeke, mis mõõdavad kulunud aega funktsioonis `loop` ja kutsuvad aja täitumisel funktsioone.
 
-### Ülesanne - teksti saatmine serverivabale funktsioonile
+### Ülesanne – saada tekst serverivabale funktsioonile
 
 1. Ava `smart-timer` projekt VS Code'is, kui see pole juba avatud.
 
-1. Ava `config.h` päisefail ja lisa oma funktsiooni rakenduse URL:
+1. Ava `config.h` päisefail ja lisa oma funktsioonirakenduse URL:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Asenda `<URL>` funktsiooni rakenduse URL-iga, mille sa said eelmise õppetunni viimases etapis, viidates sinu kohaliku masina IP-aadressile, kus funktsiooni rakendus töötab.
+    Asenda `<URL>` oma funktsioonirakenduse URL-iga, mille hankisid eelmise tunni viimases etapis, ning kasuta kohaliku masina IP-aadressi, kus funktsioonirakendus töötab.
 
-1. Loo `src` kausta uus fail nimega `language_understanding.h`. Seda kasutatakse klassi määratlemiseks, mis saadab tuvastatud kõne sinu funktsiooni rakendusele, et see teisendataks sekunditeks LUIS-i abil.
+1. Loo kausta `src` uus fail nimega `language_understanding.h`. Seda kasutatakse klassi määratlemiseks, mis saadab tuvastatud kõne sinu funktsioonirakendusele, et LUIS teisendaks selle sekunditeks.
 
-1. Lisa faili algusesse järgmine:
+1. Lisa selle faili algusesse järgmine kood:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     #include "config.h"
     ```
 
-    See sisaldab vajalikke päisefaile.
+    See lisab vajalikud päisefailid.
 
-1. Määra klass nimega `LanguageUnderstanding` ja deklareeri selle klassi eksemplar:
+1. Määra klass nimega `LanguageUnderstanding`ja deklareeri selle klassi eksemplar:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Funktsiooni rakenduse kutsumiseks pead deklareerima WiFi kliendi. Lisa järgmine klassi `private` sektsiooni:
+1. Funktsioonirakenduse kutsumiseks pead deklareerima WiFi-kliendi. Lisa klassi `private` ossa järgmine kood:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. `public` sektsiooni lisa meetod nimega `GetTimerDuration`, et kutsuda funktsiooni rakendust:
+1. Deklareeri klassi `public` osas meetod nimega `GetTimerDuration` funktsioonirakenduse kutsumiseks:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     }
     ```
 
-1. `GetTimerDuration` meetodis lisa järgmine kood JSON-i koostamiseks, mida funktsiooni rakendusele saata:
+1. Lisa meetodisse `GetTimerDuration` järgmine kood, mis loob funktsioonirakendusele saadetava JSON-i:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     serializeJson(doc, body);
     ```
 
-    See teisendab `GetTimerDuration` meetodile edastatud teksti järgmisesse JSON-i:
+    See teisendab meetodile `GetTimerDuration` edastatud teksti järgmisteks JSON-andmeteks:
 
     ```json
     {
@@ -81,9 +81,9 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     }
     ```
 
-    kus `<text>` on meetodile edastatud tekst.
+    kus `<text>` on funktsioonile edastatud tekst.
 
-1. Selle alla lisa järgmine kood funktsiooni rakenduse kutsumiseks:
+1. Lisa selle alla järgmine kood funktsioonirakenduse kutsumiseks:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    See teeb POST-päringu funktsiooni rakendusele, edastades JSON-i keha ja saades vastuse koodi.
+    See saadab funktsioonirakendusele POST-päringu, edastab JSON-i sisu ja saab vastusekoodi.
 
-1. Lisa sellele alla järgmine kood:
+1. Lisa selle alla järgmine kood:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     }
     ```
 
-    See kood kontrollib vastuse koodi. Kui see on 200 (õnnestumine), siis sekundite arv taimeri jaoks saadakse vastuse kehast. Vastasel juhul saadetakse veateade seeriamonitorile ja sekundite arv määratakse 0-ks.
+    See kood kontrollib vastusekoodi. Kui see on 200 (ehk edukas), hangitakse vastuse sisust taimeri sekundite arv. Vastasel juhul saadetakse jadamonitorile veateade ja sekundite arvuks määratakse 0.
 
-1. Lisa meetodi lõppu järgmine kood, et sulgeda HTTP-ühendus ja tagastada sekundite arv:
+1. Lisa selle meetodi lõppu järgmine kood, et sulgeda HTTP-ühendus ja tagastada sekundite arv:
 
     ```cpp
     httpClient.end();
@@ -126,37 +126,37 @@ Mikrokontrolleritel pole Arduino keskkonnas loomulikku mitme lõime tuge, seega 
     return seconds;
     ```
 
-1. `main.cpp` failis lisa selle uue päise kaasamine:
+1. Lisa faili `main.cpp` see uus päis:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. `processAudio` funktsiooni lõpus kutsu `GetTimerDuration` meetodit, et saada taimeri kestus:
+1. Funktsiooni `processAudio` lõpus kutsu meetodit `GetTimerDuration` taimeri kestuse saamiseks:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    See teisendab `SpeechToText` klassi kõne kõnest saadud teksti taimeri sekundite arvuks.
+    See teisendab meetodile `SpeechToText` edastatud teksti taimeri sekundite arvuks.
 
-### Ülesanne - taimeri seadistamine
+### Ülesanne – seadista taimer
 
 Sekundite arvu saab kasutada taimeri seadistamiseks.
 
-1. Lisa `platformio.ini` faili järgmine teegi sõltuvus, et lisada taimeri seadistamise teek:
+1. Lisa faili `platformio.ini` järgmine teegi sõltuvus, et lisada taimeri seadistamiseks vajalik teek:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Lisa `main.cpp` faili selle teegi kaasamise direktiiv:
+1. Lisa selle teegi jaoks päise kaasamise direktiiv faili `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. `processAudio` funktsiooni kohal lisa järgmine kood:
+1. Enne funktsiooni `processAudio` lisa järgmine kood:
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ Sekundite arvu saab kasutada taimeri seadistamiseks.
 
     See kood deklareerib taimeri nimega `timer`.
 
-1. Selle alla lisa järgmine kood:
+1. Lisa selle alla järgmine kood:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Sekundite arvu saab kasutada taimeri seadistamiseks.
     }
     ```
 
-    See `say` funktsioon teisendab lõpuks teksti kõneks, kuid praegu kirjutab see edastatud teksti lihtsalt seeriamonitorile.
+    See `say` funktsioon teisendab tulevikus teksti kõneks, kuid praegu kirjutab see edastatud teksti lihtsalt jadamonitorile.
 
-1. `say` funktsiooni alla lisa järgmine kood:
+1. Lisa funktsiooni `say` alla järgmine kood:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Sekundite arvu saab kasutada taimeri seadistamiseks.
     }
     ```
 
-    See on tagasikutse funktsioon, mida kutsutakse, kui taimer aegub. Sellele edastatakse sõnum, mida öelda, kui taimer aegub. Taimerid võivad korduda, ja seda saab kontrollida tagasikutse tagastusväärtusega - see tagastab `false`, et öelda taimerile, et see ei käivitu uuesti.
+    See on tagasihelistusfunktsioon, mida kutsutakse taimeri aegumisel. Sellele edastatakse teade, mis öeldakse taimeri aegumisel. Taimerid võivad korduda ja seda saab juhtida selle tagasihelistusfunktsiooni tagastusväärtusega – see tagastab `false`, et anda taimerile teada, et see enam ei käivituks.
 
-1. Lisa `processAudio` funktsiooni lõppu järgmine kood:
+1. Lisa funktsiooni `processAudio` lõppu järgmine kood:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Sekundite arvu saab kasutada taimeri seadistamiseks.
     int seconds = total_seconds % 60;
     ```
 
-    See kood kontrollib sekundite koguarvu ja kui see on 0, väljub funktsiooni kutsest, et taimerit ei seadistataks. Seejärel teisendab see sekundite koguarvu minutiteks ja sekunditeks.
+    See kood kontrollib sekundite koguarvu ja tagastab funktsioonikutsest, kui see on 0, nii et ühtegi taimerit ei seadistata. Seejärel teisendab kood sekundite koguarvu minutiteks ja sekunditeks.
 
-1. Selle koodi alla lisa järgmine, et luua sõnum, mida öelda, kui taimer käivitub:
+1. Lisa selle koodi alla järgmine kood, et luua teade, mis öeldakse taimeri käivitamisel:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Sekundite arvu saab kasutada taimeri seadistamiseks.
     begin_message += "timer started.";
     ```
 
-1. Selle alla lisa sarnane kood, et luua sõnum, mida öelda, kui taimer aegub:
+1. Lisa selle alla samalaadne kood teate loomiseks, mis öeldakse taimeri aegumisel:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Sekundite arvu saab kasutada taimeri seadistamiseks.
     end_message += "timer.";
     ```
 
-1. Pärast seda ütle taimeri käivitamise sõnum:
+1. Seejärel ütle taimeri käivitumise teade:
 
     ```cpp
     say(begin_message);
     ```
 
-1. Funktsiooni lõpus käivita taimer:
+1. Käivita selle funktsiooni lõpus taimer:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    See käivitab taimeri. Taimer seadistatakse millisekundites, seega sekundite koguarv korrutatakse 1,000-ga, et teisendada millisekunditeks. `timerExpired` funktsioon edastatakse tagasikutseks ja `end_message` edastatakse argumendina tagasikutsele. See tagasikutse võtab ainult `void *` argumente, seega string teisendatakse vastavalt.
+    See käivitab taimeri. Taimeri väärtus määratakse millisekundites, seega korrutatakse sekundite koguarv millisekunditeks teisendamiseks 1000-ga. Funktsioon `timerExpired` edastatakse tagasihelistusfunktsioonina ja `end_message` edastatakse tagasihelistusfunktsioonile argumendina. See tagasihelistusfunktsioon võtab vastu ainult `void *` argumenti, seega teisendatakse string sobivale kujule.
 
-1. Lõpuks peab taimer *tiksuma*, ja seda tehakse `loop` funktsioonis. Lisa järgmine kood `loop` funktsiooni lõppu:
+1. Lõpuks peab taimer *tiksuma*, ja seda tehakse funktsioonis `loop` Lisa järgmine kood funktsiooni `loop` lõppu:
 
     ```cpp
     timer.tick();
     ```
 
-1. Koosta see kood, laadi see oma Wio Terminali ja testi seda seeriamonitori kaudu. Kui näed seeriamonitoris `Ready`, vajuta C nuppu (vasakpoolne nupp, mis on kõige lähemal toitelülitile) ja räägi. 4 sekundit heli salvestatakse, teisendatakse tekstiks, saadetakse sinu funktsiooni rakendusele ja taimer seadistatakse. Veendu, et sinu funktsiooni rakendus töötab kohalikult.
+1. Koosta see kood, laadi see oma Wio Terminali üles ja testi seda jadamonitori kaudu. Kui näed jadamonitoris `Ready` , vajuta nuppu C (vasakpoolset nuppu, mis asub toitelülitile kõige lähemal)ja räägi. Salvestatakse 4 sekundit heli, see teisendatakse tekstiks, saadetakse seejärel sinu funktsioonirakendusele ja seadistatakse taimer. Veendu, et funktsioonirakendus töötaks kohapeal.
 
-    Näed, millal taimer käivitub ja millal see lõppeb.
+    Näed, millal taimer käivitub ja millal see lõpeb.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Sekundite arvu saab kasutada taimeri seadistamiseks.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Selle koodi leiad [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) kaustast.
+> 💁 Selle koodi leiad kaustast [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Sinu taimeriprogramm oli edukas!
+😀 Sinu taimeriprogramm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,32 @@
-# Set timer - Virtual IoT Hardware and Raspberry Pi
+# Set taima - Virtual IoT Hardware and Raspberry Pi
 
-For dis part of di lesson, you go call your serverless code to sabi di speech, and set timer for your virtual IoT device or Raspberry Pi based on di result.
+For dis part of di lesson, you go call your serverless code to sabi wetin di speech mean, then set taima for your virtual IoT device or Raspberry Pi based on wetin you get.
 
-## Set timer
+## Set taima
 
-Di text wey go come back from di speech to text call need to dey send go your serverless code make e process am with LUIS, wey go return di number of seconds for di timer. Dis number of seconds fit dey use to set timer.
+You need send di text wey come back from di speech-to-text call go your serverless code make LUIS process am and return di number of seconds for di taima. You fit use dis number of seconds set taima.
 
-You fit set timer using Python `threading.Timer` class. Dis class dey take delay time and one function, and after di delay time, di function go run.
+You fit set taima wit di Python `threading.Timer` class. Dis class dey take delay time and one function, and di function go run after di delay time don pass.
 
 ### Task - send di text go di serverless function
 
-1. Open di `smart-timer` project for VS Code, and make sure say di virtual environment dey load for di terminal if you dey use virtual IoT device.
+1. Open di `smart-timer` project for VS Code, and make sure say di virtual environment don load for di terminal if you dey use virtual IoT device.
 
-1. For di top of di `process_text` function, declare one function wey dem go call `get_timer_time` to call di REST endpoint wey you create:
+1. Above di `process_text` function, declare one function wey dem call `get_timer_time` to call di REST endpoint wey you create:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Add di code wey dey below to dis function to define di URL wey you go call:
+1. Add dis code to dis function to define di URL wey you wan call:
 
     ```python
     url = '<URL>'
     ```
 
-    Change `<URL>` to di URL of your REST endpoint wey you build for di last lesson, whether e dey for your computer or for di cloud.
+    Replace `<URL>` wit di URL of your REST endpoint wey you build for di last lesson, either for your computer or for di cloud.
 
-1. Add di code wey dey below to set di text as property wey dem go pass as JSON for di call:
+1. Add dis code to set di text as property wey you pass as JSON to di call:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ You fit set timer using Python `threading.Timer` class. Dis class dey take delay
     response = requests.post(url, json=body)
     ```
 
-1. For di bottom of dis, collect di `seconds` from di response payload, return 0 if di call no work:
+1. Under dis one, collect di `seconds` from di response payload, and return 0 if di call fail:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ You fit set timer using Python `threading.Timer` class. Dis class dey take delay
     return payload['seconds']
     ```
 
-    Successful HTTP calls dey return status code for di 200 range, and your serverless code dey return 200 if di text dey process and dem recognize am as di set timer intent.
+    Successful HTTP calls dey return status code for di 200 range, and your serverless code dey return 200 if e don process di text and recognize am as di set-timer intent.
 
-### Task - set timer for background thread
+### Task - set taima for background thread
 
-1. Add di import statement wey dey below for di top of di file to import di threading Python library:
+1. Add dis import statement for di top of di file to import di Python threading library:
 
     ```python
     import threading
     ```
 
-1. For di top of di `process_text` function, add one function to talk response. For now, e go just write for di console, but later for dis lesson e go talk di text.
+1. Above di `process_text` function, add one function to talk response. For now, e go only write to di console, but later for dis lesson e go talk di text.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. For di bottom of dis, add one function wey timer go call to announce say di timer don finish:
+1. Under dis one, add one function wey taima go call to announce say di taima don finish:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ You fit set timer using Python `threading.Timer` class. Dis class dey take delay
         say(announcement)
     ```
 
-    Dis function dey take di number of minutes and seconds for di timer, and e go build one sentence to talk say di timer don finish. E go check di number of minutes and seconds, and e go only include each time unit if e get number. For example, if di number of minutes na 0, e go only include seconds for di message. Dis sentence go then dey send go di `say` function.
+    Dis function dey take di number of minutes and seconds for di taima, then build one sentence to talk say di taima don finish. E go check di number of minutes and seconds, and only include each time unit if e get number. For example, if di number of minutes na 0, na only seconds dem go include for di message. Dem go then send dis sentence go di `say` function.
 
-1. For di bottom of dis, add di `create_timer` function wey dey below to create timer:
+1. Under dis one, add dis `create_timer` function to create taima:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ You fit set timer using Python `threading.Timer` class. Dis class dey take delay
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Dis function dey take di total number of seconds for di timer wey dem go send for di command, and e go convert am to minutes and seconds. E go then create and start timer object using di total number of seconds, pass di `announce_timer` function and one list wey get di minutes and seconds. When di timer finish, e go call di `announce_timer` function, and e go pass di content of dis list as di parameters - so di first item for di list go dey pass as di `minutes` parameter, and di second item as di `seconds` parameter.
+    Dis function dey take di total number of seconds for di taima wey dem go send for di command, then e dey change am to minutes and seconds. E go then create and start taima object wit di total number of seconds, and pass di `announce_timer` function and one list wey get di minutes and seconds. When di taima time reach, e go call di `announce_timer` function, then pass wetin dey inside dis list as di parameters - so di first item for di list go pass as di `minutes` parameter, and di second item as di `seconds` parameter.
 
-1. For di end of di `create_timer` function, add some code to build one message wey dem go talk to di user to announce say di timer dey start:
+1. For di end of di `create_timer` function, add small code to build message wey dem go talk to di user to announce say di taima dey start:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ You fit set timer using Python `threading.Timer` class. Dis class dey take delay
     say(announcement)
     ```
 
-    Again, e go only include di time unit wey get value. Dis sentence go then dey send go di `say` function.
+    Again, dis one go only include di time unit wey get value. Dem go then send dis sentence go di `say` function.
 
-1. Add di code wey dey below to di end of di `process_text` function to collect di time for di timer from di text, then create di timer:
+1. Add dis one for di end of di `process_text` function to get di time for di taima from di text, then create di taima:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ You fit set timer using Python `threading.Timer` class. Dis class dey take delay
         create_timer(seconds)
     ```
 
-    Di timer go only dey create if di number of seconds big pass 0.
+    Dem go only create di taima if di number of seconds pass 0.
 
-1. Run di app, and make sure say di function app dey run too. Set some timers, and di output go show say di timer dey set, and e go show when e finish:
+1. Run di app, and make sure say di function app dey run too. Set some taimas, and di output go show say dem don set di taima, then e go show when di time reach:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -123,11 +123,11 @@ You fit set timer using Python `threading.Timer` class. Dis class dey take delay
 
 > 💁 You fit find dis code for di [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) or [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) folder.
 
-😀 Your timer program work well!
+😀 Your taima program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am correct, abeg make you sabi say transleshion wey machine do fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

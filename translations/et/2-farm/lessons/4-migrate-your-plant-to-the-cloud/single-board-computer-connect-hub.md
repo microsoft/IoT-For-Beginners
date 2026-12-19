@@ -1,44 +1,44 @@
-# Ühenda oma IoT-seade pilvega - Virtuaalne IoT-riistvara ja Raspberry Pi
+# Ühenda oma IoT-seade pilvega – virtuaalne IoT-riistvara ja Raspberry Pi
 
-Selles õppetunni osas ühendad oma virtuaalse IoT-seadme või Raspberry Pi oma IoT Hubiga, et saata telemeetriat ja vastu võtta käske.
+Selles õppetüki osas ühendad oma virtuaalse IoT-seadme või Raspberry Pi IoT Hubiga, et saata telemeetriat ja võtta vastu käske.
 
 ## Ühenda oma seade IoT Hubiga
 
-Järgmine samm on ühendada oma seade IoT Hubiga.
+Järgmine samm on seadme ühendamine IoT Hubiga.
 
-### Ülesanne - ühendamine IoT Hubiga
+### Ülesanne – loo ühendus IoT Hubiga
 
-1. Ava `soil-moisture-sensor` kaust VS Code'is. Veendu, et virtuaalne keskkond töötab terminalis, kui kasutad virtuaalset IoT-seadet.
+1. Ava `soil-moisture-sensor` kaust VS Code'is. Kui kasutad virtuaalset IoT-seadet, veendu, et terminalis töötaks virtuaalkeskkond.
 
-1. Paigalda mõned täiendavad Pip-paketid:
+1. Paigalda mõned täiendavad Pipi paketid:
 
     ```sh
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device` on teek, mis võimaldab suhelda IoT Hubiga.
+    `azure-iot-device` on teek IoT Hubiga suhtlemiseks.
 
-1. Lisa järgmised impordid `app.py` faili ülaossa, olemasolevate importide alla:
+1. Lisa järgmised impordid `app.py` faili algusse, olemasolevate importlausete järele:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    See kood impordib SDK, et suhelda IoT Hubiga.
+    See kood impordib SDK, mille abil IoT Hubiga suhelda.
 
-1. Eemalda rida `import paho.mqtt.client as mqtt`, kuna seda teeki pole enam vaja. Eemalda kogu MQTT-kood, sealhulgas teemanimed, kogu kood, mis kasutab `mqtt_client` ja `handle_command`. Jäta alles `while True:` tsükkel, kuid kustuta selle tsükli seest rida `mqtt_client.publish`.
+1. Eemalda `import paho.mqtt.client as mqtt` rida, sest seda teeki pole enam vaja. Eemalda kogu MQTT-kood, sealhulgas teemade nimed ja kogu kood, mis kasutab `mqtt_client` ja `handle_command`. Jäta alles `while True:` tsükkel, kustuta sellest lihtsalt `mqtt_client.publish` rida.
 
-1. Lisa järgmine kood importide alla:
+1. Lisa järgmine kood impordilausete järele:
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    Asenda `<connection string>` ühenduse stringiga, mille sa varem selles õppetunnis seadme jaoks hankisid.
+    Asenda `<connection string>` selle seadme ühendusstringiga, mille hankisid selles õppetükis varem.
 
-    > 💁 See ei ole parim praktika. Ühenduse stringe ei tohiks kunagi salvestada lähtekoodi, kuna need võivad sattuda versioonihaldusse ja olla kättesaadavad kõigile. Me teeme seda siin lihtsuse huvides. Ideaalis peaksid kasutama midagi sellist nagu keskkonnamuutuja ja tööriista nagu [`python-dotenv`](https://pypi.org/project/python-dotenv/). Sa õpid sellest rohkem tulevases õppetunnis.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. Lisa selle koodi alla järgmine, et luua seadme kliendi objekt, mis saab IoT Hubiga suhelda, ja ühenda see:
+1. Lisa selle koodi järele järgmine kood, et luua seadmekliendi objekt, millega saab IoT Hubiga suhelda, ja luua ühendus:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ Järgmine samm on ühendada oma seade IoT Hubiga.
     print('Connected')
     ```
 
-1. Käivita see kood. Näed, kuidas su seade ühendub.
+1. Käivita see kood. Näed, kuidas seade loob ühenduse.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -57,26 +57,26 @@ Järgmine samm on ühendada oma seade IoT Hubiga.
     Soil moisture: 379
     ```
 
-## Telemeetria saatmine
+## Saada telemeetriat
 
-Nüüd, kui su seade on ühendatud, saad saata telemeetriat IoT Hubi asemel MQTT-brokerile.
+Nüüd, kui seade on ühendatud, saad MQTT-vahendaja asemel saata telemeetriat IoT Hubi.
 
-### Ülesanne - telemeetria saatmine
+### Ülesanne – saada telemeetriat
 
-1. Lisa järgmine kood `while True` tsükli sisse, vahetult enne `sleep`-i:
+1. Lisa järgmine kood `while True` tsükli sisse, vahetult enne unerežiimi käivitamist:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    See kood loob IoT Hubi `Message` objekti, mis sisaldab mulla niiskuse näitu JSON-stringina, ja saadab selle IoT Hubi seadme-pilve sõnumina.
+    See kood loob IoT Hubi `Message` mulla niiskuse näitu JSON-stringina sisaldava objekti ja saadab selle seejärel IoT Hubi seadme-pilve sõnumina.
 
-## Käskude käsitlemine
+## Käsitle käske
 
-Su seade peab käsitlema serveri koodi käsku, et juhtida releed. See saadetakse otsese meetodi päringuna.
+Sinu seade peab käsitlema serverikoodist saadetud käsku, millega juhitakse releed. See saadetakse otsemeetodi päringuna.
 
-## Ülesanne - otsese meetodi päringu käsitlemine
+## Ülesanne – käsitle otsemeetodi päringut
 
 1. Lisa järgmine kood enne `while True` tsüklit:
 
@@ -90,32 +90,34 @@ Su seade peab käsitlema serveri koodi käsku, et juhtida releed. See saadetakse
             relay.off()    
     ```
 
-    See määratleb meetodi `handle_method_request`, mida kutsutakse, kui IoT Hub kutsub otsest meetodit. Igal otsesel meetodil on nimi, ja see kood ootab meetodit nimega `relay_on`, et relee sisse lülitada, ja `relay_off`, et relee välja lülitada.
+    See määratleb meetodi, `handle_method_request`, mis kutsutakse välja siis, kui IoT Hub kutsub otsemeetodi. Igal otsemeetodil on nimi ja see kood ootab meetodit nimega `relay_on` relee sisselülitamiseks ja `relay_off` relee väljalülitamiseks.
 
-    > 💁 Seda võiks rakendada ka ühe otsese meetodi päringuna, edastades soovitud relee oleku koormuses, mida saab päringuga kaasa anda ja mis on saadaval `request` objektist.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. Otsesed meetodid vajavad vastust, et teavitada kutsuvat koodi, et need on käsitletud. Lisa järgmine kood `handle_method_request` funktsiooni lõppu, et luua päringule vastus:
+1. Otsemeetodid vajavad vastust, mis annab väljakutsuvale koodile teada, et need on käsitletud. Lisa järgmine kood `handle_method_request` funktsiooni lõppu, et luua päringule vastus:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    See kood saadab otsese meetodi päringule vastuse HTTP staatusekoodiga 200 ja edastab selle tagasi IoT Hubile.
+    See kood vastab otsemeetodi päringule HTTP olekukoodiga 200 ja saadab vastuse IoT Hubi tagasi.
 
-1. Lisa järgmine kood selle funktsiooni definitsiooni alla:
+1. Lisa järgmine kood selle funktsiooni määratluse järele:
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    See kood ütleb IoT Hubi kliendile, et kutsuda `handle_method_request` funktsiooni, kui otsest meetodit kutsutakse.
+    See kood annab IoT Hubi kliendile juhise kutsuda välja `handle_method_request` funktsioon, kui kutsutakse otsemeetod.
 
-> 💁 Selle koodi leiad [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) või [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) kaustast.
+> 💁 Selle koodi leiad kaustast [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) või [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) kaustast.
 
-😀 Su mulla niiskuse sensori programm on ühendatud IoT Hubiga!
+😀 Sinu mulla niiskusanduri programm on ühendatud IoT Hubiga!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

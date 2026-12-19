@@ -1,16 +1,16 @@
 # Translate speech - Virtual IoT Device
 
-For dis part of di lesson, you go write code wey go translate wetin person talk wen e dey convert am to text wit di speech service, den translate di text wit di Translator service before e go generate di spoken response.
+For dis part of di lesson, you go write code to translate speech wen you dey change am to text wit di speech service, then translate di text wit di Translator service before you generate spoken response.
 
-## Use di speech service to translate wetin person talk
+## Use di speech service to translate speech
 
-Di speech service fit take wetin person talk and no just convert am to text for di same language, but e fit also translate di output go oda languages.
+Di speech service fit take speech and no be only convert am to text for di same language, e fit still translate di output to other languages.
 
-### Task - use di speech service to translate wetin person talk
+### Task - use di speech service to translate speech
 
-1. Open di `smart-timer` project for VS Code, and make sure say di virtual environment dey load for di terminal.
+1. Open di `smart-timer` project for VS Code, and make sure say di virtual environment don load for di terminal.
 
-1. Add di import statements wey dey below di existing imports:
+1. Add dis import statements under di imports wey dey already:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,26 +18,26 @@ Di speech service fit take wetin person talk and no just convert am to text for 
     import requests
     ```
 
-    Dis one go import di classes wey dem dey use to translate wetin person talk, and di `requests` library wey dem go use to make call to di Translator service later for dis lesson.
+    Dis one imports classes wey dem dey use to translate speech, and one `requests` library wey dem go use make call to di Translator service later for dis lesson.
 
-1. Your smart timer go get 2 languages set - di language of di server wey dem use train LUIS (di same language dem dey use build di messages wey dem dey talk to di user), and di language wey di user dey talk. Update di `language` variable to be di language wey di user go dey talk, and add new variable wey dem call `server_language` for di language wey dem use train LUIS:
+1. Your smart timer go get 2 languages set - di language of di server wey dem use train LUIS (dem dey use di same language build di messages wey dem go talk to di user), and di language wey di user dey speak. Update di `language` variable make e be di language wey di user go speak, and add new variable wey dem call `server_language` for di language wey dem use train LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Replace `<user language>` wit di locale name for di language wey you go dey talk, like `fr-FR` for French, or `zn-HK` for Cantonese.
+    Replace `<user language>` wit di locale name for di language wey you go dey speak, for example `fr-FR` for French, or `zn-HK` for Cantonese.
 
-    Replace `<server language>` wit di locale name for di language wey dem use train LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    You fit find list of di supported languages and dia locale names for di [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 If you no sabi talk plenty languages, you fit use service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from di language wey you sabi to di language wey you choose. Dis services fit play audio of di translated text. But make you know say di speech recognizer go ignore some audio output from your device, so you fit need another device to play di translated text.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Example, if you train LUIS for English, but you wan use French as di user language, you fit translate sentences like "set a 2 minute and 27 second timer" from English go French wit Bing Translate, den use di **Listen translation** button to talk di translation into your microphone.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Di listen translation button for Bing translate](../../../../../translated_images/bing-translate.348aa796d6efe2a92f41ea74a5cf42bb4c63d6faaa08e7f46924e072a35daa48.pcm.png)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/pcm/bing-translate.348aa796d6efe2a9.webp)
 
 1. Replace di `recognizer_config` and `recognizer` declarations wit dis one:
 
@@ -50,9 +50,9 @@ Di speech service fit take wetin person talk and no just convert am to text for 
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Dis one go create translation config to recognize wetin person talk for di user language, and create translations for di user and server language. E go use dis config to create translation recognizer - speech recognizer wey fit translate di output of di speech recognition into plenty languages.
+    Dis one create translation config to recognize speech for di user language, and create translations for di user and server language. E come use dis config create translation recognizer - speech recognizer wey fit translate di output of speech recognition to plenty languages.
 
-    > 💁 Di original language need to dey specified for di `target_languages`, if not you no go get any translations.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
 1. Update di `recognized` function, replace di whole content of di function wit dis one:
 
@@ -67,13 +67,13 @@ Di speech service fit take wetin person talk and no just convert am to text for 
             device_client.send_message(message)
     ```
 
-    Dis code dey check if di recognized event fire because dem translate di speech (dis event fit fire for oda times, like wen dem recognize di speech but dem no translate am). If dem translate di speech, e go find di translation for di `args.result.translations` dictionary wey match di server language.
+    Dis code check whether dem fire di recognized event because dem translate di speech (dis event fit happen for other times too, like when dem recognize di speech but dem no translate am). If dem translate di speech, e go find di translation for di `args.result.translations` dictionary wey match di server language.
 
-    Di `args.result.translations` dictionary dey use di language part of di locale setting, no be di whole setting. Example, if you request translation into `fr-FR` for French, di dictionary go get entry for `fr`, no be `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Di translated text go then dey send go di IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Run dis code to test di translations. Make sure say your function app dey run, and request timer for di user language, either by talking dat language yourself, or using translation app.
+1. Run dis code make you test di translations. Make sure say your function app dey run, and request timer for di user language, either by speaking di language yourself or using translation app.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -84,11 +84,11 @@ Di speech service fit take wetin person talk and no just convert am to text for 
 
 ## Translate text wit di translator service
 
-Di speech service no dey support translation of text back to speech, instead you fit use di Translator service to translate di text. Dis service get REST API wey you fit use to translate di text.
+Di speech service no support translation of text back to speech; instead, you fit use di Translator service translate di text. Dis service get REST API wey you fit use translate di text.
 
 ### Task - use di translator resource to translate text
 
-1. Add di translator API key below di `speech_api_key`:
+1. Add di translator API key under di `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
@@ -96,7 +96,7 @@ Di speech service no dey support translation of text back to speech, instead you
 
     Replace `<key>` wit di API key for your translator service resource.
 
-1. Above di `say` function, define `translate_text` function wey go translate text from di server language go di user language:
+1. Above di `say` function, define one `translate_text` function wey go translate text from di server language to di user language:
 
     ```python
     def translate_text(text):
@@ -114,9 +114,9 @@ Di speech service no dey support translation of text back to speech, instead you
     }
     ```
 
-    Di URL for dis API no dey location specific, instead di location dey pass as header. Di API key dey use directly, so e no be like di speech service wey you need to get access token from di token issuer API.
+    Dis API URL no depend on location; instead, dem dey pass di location as header. Dem dey use di API key directly, so unlike di speech service, you no need get access token from di token issuer API.
 
-1. Below dis, define di parameters and body for di call:
+1. Under dis one, define di parameters and body for di call:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Di speech service no dey support translation of text back to speech, instead you
     }]
     ```
 
-    Di `params` dey define di parameters wey dem go pass to di API call, passing di from and to languages. Dis call go translate text for di `from` language go di `to` language.
+    Di `params` dey define di parameters wey dem go pass to di API call, passing di from and to languages. Dis call go translate text for di `from` language enter di `to` language.
 
-    Di `body` dey contain di text wey dem go translate. E be array, as plenty blocks of text fit dey translated for di same call.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Make di call to di REST API, and get di response:
+1. Make di REST API call, and get di response:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Di response wey go come back na JSON array, wit one item wey get di translations. Dis item get array for translations of all di items wey dem pass for di body.
+    Di response wey come back na JSON array, wit one item wey get di translations. Dis item get array for translations of all di items wey dem pass for di body.
 
     ```json
     [
@@ -154,13 +154,13 @@ Di speech service no dey support translation of text back to speech, instead you
     ]
     ```
 
-1. Return di `test` property from di first translation from di first item for di array:
+1. Return di `test` property from di first translation for di first item inside di array:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Update di `say` function to translate di text wey dem go talk before di SSML dey generate:
+1. Update di `say` function make e translate di text wey e go talk before dem generate di SSML:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Di speech service no dey support translation of text back to speech, instead you
     print('Translated:', text)
     ```
 
-    Dis code dey also print di original and translated versions of di text for di console.
+    Dis code still print di original and translated versions of di text for di console.
 
-1. Run your code. Make sure say your function app dey run, and request timer for di user language, either by talking dat language yourself, or using translation app.
+1. Run your code. Make sure say your function app dey run, and request timer for di user language, either by speaking di language yourself or using translation app.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,15 +183,15 @@ Di speech service no dey support translation of text back to speech, instead you
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Because of di different ways wey people dey talk something for different languages, you fit get translations wey dey small different from di examples wey you give LUIS. If dis one happen, add more examples to LUIS, retrain am, then re-publish di model.
+    > 💁 Because people dey talk things in different ways for different languages, di translations wey you get fit small different from di examples wey you give LUIS. If na so, add more examples to LUIS, train am again, then publish di model again.
 
-> 💁 You fit find dis code for di [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) folder.
+> You fit find dis code inside di [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) folder.
 
-😀 Your multilingual timer program na success!
+😀 Your multilingual timer program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate am wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make sure say e correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main correct source. For important information, e good make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

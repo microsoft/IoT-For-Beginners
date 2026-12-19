@@ -1,18 +1,18 @@
-# Ühenda oma IoT-seade pilvega - Wio Terminal
+# Ühenda oma asjade interneti seade pilvega – Wio Terminal
 
-Selles õppetunni osas ühendad oma Wio Terminali IoT Hubiga, et saata telemeetriat ja vastu võtta käske.
+Selles õppetunni osas ühendad oma Wio Terminali IoT Hubiga, et saata telemeetriat ja võtta vastu käske.
 
-## Ühenda oma seade IoT Hubiga
+## Ühenda seade IoT Hubiga
 
 Järgmine samm on seadme ühendamine IoT Hubiga.
 
-### Ülesanne - ühendamine IoT Hubiga
+### Ülesanne – loo ühendus IoT Hubiga
 
-1. Ava projekt `soil-moisture-sensor` VS Code'is.
+1. Ava `soil-moisture-sensor` projekt VS Code’is
 
-1. Ava fail `platformio.ini`. Eemalda `knolleary/PubSubClient` teegi sõltuvus. Seda kasutati avaliku MQTT maakleri ühendamiseks, kuid IoT Hubiga ühendamiseks pole seda vaja.
+1. Ava `platformio.ini` fail. Eemalda `knolleary/PubSubClient` teegi sõltuvus. Seda kasutati avaliku MQTT maakleriga ühenduse loomiseks, kuid IoT Hubiga ühenduse loomiseks pole seda vaja.
 
-1. Lisa järgmised teegi sõltuvused:
+1. Lisa järgmised teegisõltuvused:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,27 +23,27 @@ Järgmine samm on seadme ühendamine IoT Hubiga.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-   `Seeed Arduino RTC` teek pakub koodi, et suhelda Wio Terminali reaalaja kellaga, mida kasutatakse aja jälgimiseks. Ülejäänud teegid võimaldavad IoT-seadmel IoT Hubiga ühendust luua.
+    Teek `Seeed Arduino RTC` pakub koodi Wio Terminali reaalajakellaga suhtlemiseks, mida kasutatakse kellaaja jälgimiseks. Ülejäänud teegid võimaldavad sinu asjade interneti seadmel IoT Hubiga ühenduse luua.
 
-1. Lisa järgmine `platformio.ini` faili lõppu:
+1. Lisa järgmine faili `platformio.ini` lõppu:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-   See määrab kompilaatori lipu, mis on vajalik Arduino IoT Hub koodi kompileerimisel.
+    See määrab kompilaatorilipukese, mida on vaja Arduino IoT Hubi koodi kompileerimisel.
 
-1. Ava päisefail `config.h`. Eemalda kõik MQTT seaded ja lisa järgmine konstant seadme ühenduse stringi jaoks:
+1. Ava `config.h` päisefail. Eemalda kõik MQTT seaded ja lisa järgmine konstant seadme ühendusstringi jaoks:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-   Asenda `<connection string>` seadme ühenduse stringiga, mille varem kopeerisid.
+    Asenda `<connection string>` ühendusstringiga, mille seadme jaoks varem kopeerisid.
 
-1. IoT Hubiga ühendus kasutab ajapõhist tokenit. See tähendab, et IoT-seade peab teadma praegust aega. Erinevalt operatsioonisüsteemidest nagu Windows, macOS või Linux, ei sünkroniseeri mikrokontrollerid automaatselt praegust aega Interneti kaudu. Seetõttu pead lisama koodi, et saada praegune aeg [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) serverist. Kui aeg on saadud, saab selle salvestada Wio Terminali reaalaja kellas, mis võimaldab hiljem õiget aega küsida, eeldades, et seade ei kaota voolu. Lisa uus fail nimega `ntp.h` järgmise koodiga:
+1. IoT Hubiga ühenduse loomiseks kasutatakse ajapõhist luba. See tähendab, et asjade interneti seade peab teadma praegust kellaaega. Erinevalt operatsioonisüsteemidest nagu Windows, macOS või Linux ei sünkrooni mikrokontrollerid praegust kellaaega automaatselt Interneti kaudu. Seetõttu tuleb lisada kood praeguse kellaaja hankimiseks [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) serverist. Kui kellaaeg on hangitud, saab selle salvestada Wio Terminali reaalajakella, et hiljem oleks võimalik õiget kellaaega küsida, eeldusel et seadme toide ei katke. Lisa uus fail nimega `ntp.h` ja lisa sinna järgmine kood:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Järgmine samm on seadme ühendamine IoT Hubiga.
     }
     ```
 
-   Selle koodi üksikasjad jäävad õppetunni ulatusest välja. See määratleb funktsiooni `initTime`, mis saab praeguse aja NTP serverist ja kasutab seda Wio Terminali kella seadistamiseks.
+    Selle koodi üksikasjad jäävad selle õppetunni käsitlusalast välja. See määratleb funktsiooni nimega `initTime` mis hangib NTP-serverist praeguse kellaaja ja seab selle abil Wio Terminali kella.
 
-1. Ava fail `main.cpp` ja eemalda kogu MQTT kood, sealhulgas päisefail `PubSubClient.h`, `PubSubClient` muutuja deklaratsioon, meetodid `reconnectMQTTClient` ja `createMQTTClient` ning kõik viited nendele muutujatele ja meetoditele. Fail peaks sisaldama ainult koodi WiFi-ühenduse loomiseks, mulla niiskuse saamiseks ja selle JSON-dokumendiks muutmiseks.
+1. Ava `main.cpp` fail ja eemalda kogu MQTT-kood, sealhulgas `PubSubClient.h` päisefail, muutuja `PubSubClient` deklareerimine, `reconnectMQTTClient` ja `createMQTTClient` meetodid ning kõik nende muutujate ja meetodite väljakutsed. See fail peaks sisaldama ainult koodi, mis loob WiFi-ühenduse, hangib mulla niiskuse näidu ja loob sellest JSON-dokumendi.
 
-1. Lisa järgmised `#include` direktiivid faili `main.cpp` ülaossa, et lisada IoT Hubi teekide ja aja seadistamise päisefailid:
+1. Lisa järgmised `#include` direktiivid faili `main.cpp` päisesse, et kaasata IoT Hubi teekide päisefailid ja määrata kellaaeg:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,19 +104,19 @@ Järgmine samm on seadme ühendamine IoT Hubiga.
     #include "ntp.h"
     ```
 
-1. Lisa järgmine kutse `setup` funktsiooni lõppu, et määrata praegune aeg:
+1. Lisa järgmine kutse faili `setup` funktsiooni lõppu, et määrata praegune kellaaeg:
 
     ```cpp
     initTime();
     ```
 
-1. Lisa järgmine muutuja deklaratsioon faili ülaossa, kohe pärast `include` direktiive:
+1. Lisa järgmine muutujadeklaratsioon faili algusse, vahetult kaasamisdirektiivide alla:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-   See deklareerib `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, mis on käepide IoT Hubi ühenduse jaoks.
+    See deklareerib `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, IoT Hubiga ühenduse käepideme.
 
 1. Lisa selle alla järgmine kood:
 
@@ -134,9 +134,9 @@ Järgmine samm on seadme ühendamine IoT Hubiga.
     }
     ```
 
-   See määratleb tagasihelistamise funktsiooni, mida kutsutakse, kui IoT Hubi ühenduse olek muutub, näiteks ühendamine või lahtiühendamine. Oleku teave saadetakse serial porti.
+    See deklareerib tagasikutsefunktsiooni, mida kutsutakse siis, kui ühenduse olek IoT Hubiga muutub, näiteks ühenduse loomisel või katkestamisel. Olek saadetakse jadaporti.
 
-1. Lisa selle alla funktsioon IoT Hubiga ühendamiseks:
+1. Lisa selle alla funktsioon IoT Hubiga ühenduse loomiseks:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ Järgmine samm on seadme ühendamine IoT Hubiga.
     }
     ```
 
-   See kood algatab IoT Hubi teegi koodi, seejärel loob ühenduse, kasutades `config.h` päisefailis olevat ühenduse stringi. See ühendus põhineb MQTT-l. Kui ühendus ebaõnnestub, saadetakse see serial porti - kui näed seda väljundis, kontrolli ühenduse stringi. Lõpuks seadistatakse ühenduse oleku tagasihelistamine.
+    See kood lähtestab IoT Hubi teegi ja loob seejärel ühenduse, kasutades ühendusstringi, mis asub `config.h` päisefailis. Ühendus põhineb MQTT-l. Kui ühenduse loomine ebaõnnestub, saadetakse sellest teade jadaporti. Kui näed seda väljundis, kontrolli ühendusstringi. Lõpuks seadistatakse ühenduse oleku tagasikutse.
 
-1. Kutsu seda funktsiooni `setup` funktsioonis, kohe pärast `initTime` kutset:
+1. Kutsu seda funktsiooni `setup` funktsioonis pärast kutset funktsioonile `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Nagu MQTT kliendi puhul, töötab see kood ühel lõimel, seega vajab aega sõnumite töötlemiseks, mida saadetakse hubist ja hubi. Lisa järgmine kood `loop` funktsiooni algusesse, et seda teha:
+1. Nagu MQTT klientki, töötab see kood ühes lõimes, mistõttu peab sellele jääma aega jaoturi saadetud ja jaoturile saadetavate sõnumite töötlemiseks. Lisa selleks järgmine kood `loop` funktsiooni algusse:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Koosta ja laadi see kood üles. Näed ühendust serial monitoris:
+1. Kompileeri ja laadi see kood üles. Näed ühendust jadamonitoris:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Järgmine samm on seadme ühendamine IoT Hubiga.
     The device client is connected to iothub
     ```
 
-   Väljundis näed NTP aja hankimist, millele järgneb seadme kliendi ühendamine. Ühendamine võib võtta paar sekundit, seega võid näha mulla niiskust väljundis, samal ajal kui seade ühendub.
+    Väljundis näed, kuidas NTP-kellaaeg hangitakse ja seejärel loob seadme klient ühenduse. Ühenduse loomine võib võtta mõne sekundi, seega võid ühenduse loomise ajal väljundis näha mulla niiskuse näitu.
 
-   > 💁 Saad UNIX aja NTP jaoks muuta loetavamaks versiooniks, kasutades veebisaiti nagu [unixtimestamp.com](https://www.unixtimestamp.com).
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
-## Telemeetria saatmine
+## Saada telemeetriat
 
-Nüüd, kui seade on ühendatud, saad saata telemeetria IoT Hubi asemel MQTT maaklerile.
+Nüüd, kui seade on ühendatud, saad MQTT maakleri asemel saata telemeetriat IoT Hubi.
 
-### Ülesanne - telemeetria saatmine
+### Ülesanne – saada telemeetriat
 
-1. Lisa järgmine funktsioon `setup` funktsiooni kohale:
+1. Lisa järgmine funktsioon funktsiooni `setup` kohale:
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,21 +200,21 @@ Nüüd, kui seade on ühendatud, saad saata telemeetria IoT Hubi asemel MQTT maa
     }
     ```
 
-   See kood loob IoT Hubi sõnumi stringist, mis antakse parameetrina, saadab selle hubi, seejärel puhastab sõnumi objekti.
+    See kood loob parameetrina edastatud stringist IoT Hubi sõnumi, saadab selle jaoturile ning puhastab seejärel sõnumiobjekti.
 
-1. Kutsu seda koodi `loop` funktsioonis, kohe pärast rida, kus telemeetria saadetakse serial porti:
+1. Kutsu seda koodi `loop` funktsioonis kohe pärast rida, kus telemeetria saadetakse jadaporti:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
     ```
 
-## Käskude käsitlemine
+## Käsitle käske
 
-Sinu seade peab käsitlema serveri koodi käsku relee juhtimiseks. See saadetakse otsese meetodi päringuna.
+Sinu seade peab käsitlema serveripoolsest koodist tulevat käsku, millega juhitakse releed. See saadetakse otsemeetodi päringuna.
 
-## Ülesanne - otsese meetodi päringu käsitlemine
+## Ülesanne – käsitle otsemeetodi päringut
 
-1. Lisa järgmine kood enne funktsiooni `connectIoTHub`:
+1. Lisa järgmine kood funktsiooni `connectIoTHub` ette:
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,9 +232,9 @@ Sinu seade peab käsitlema serveri koodi käsku relee juhtimiseks. See saadetaks
     }
     ```
 
-   See kood määratleb tagasihelistamise meetodi, mida IoT Hubi teek saab kutsuda, kui see saab otsese meetodi päringu. Meetod, mida küsitakse, saadetakse parameetris `method_name`. See funktsioon prindib kutsutud meetodi serial porti, seejärel lülitab relee sisse või välja sõltuvalt meetodi nimest.
+    See kood määratleb tagasikutsemeetodi, mida IoT Hubi teek saab kutsuda otsemeetodi päringu saamisel. Küsitava meetodi nimi saadetakse parameetris `method_name` . See funktsioon väljastab kutsutud meetodi jadaporti ja lülitab seejärel relee meetodi nimest olenevalt sisse või välja.
 
-   > 💁 Seda võiks rakendada ka ühe otsese meetodi päringuna, edastades soovitud relee oleku koormuses, mida saab päringuga kaasa anda ja mis on saadaval parameetrist `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
 1. Lisa järgmine kood funktsiooni `directMethodCallback` lõppu:
 
@@ -248,7 +248,7 @@ Sinu seade peab käsitlema serveri koodi käsku relee juhtimiseks. See saadetaks
     return IOTHUB_CLIENT_OK;
     ```
 
-   Otsese meetodi päringud vajavad vastust, mis koosneb kahest osast - vastus tekstina ja tagastuskood. See kood loob tulemuse järgmise JSON-dokumendina:
+    Otsemeetodi päringutele tuleb vastata ja vastusel on kaks osa: tekstina esitatud vastus ja tagastuskood. See kood loob järgmise JSON-dokumendi kujul tulemuse:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Sinu seade peab käsitlema serveri koodi käsku relee juhtimiseks. See saadetaks
     }
     ```
 
-   See kopeeritakse parameetrisse `response` ja selle suurus määratakse parameetris `response_size`. See kood tagastab `IOTHUB_CLIENT_OK`, et näidata, et meetod käsitleti õigesti.
+    Seejärel kopeeritakse see parameetrisse `response` ja selle vastuse suurus määratakse parameetris `response_size` . Seejärel tagastab see kood väärtuse `IOTHUB_CLIENT_OK` näitamaks, et meetodit käsitleti õigesti.
 
-1. Ühenda tagasihelistamine, lisades järgmise funktsiooni `connectIoTHub` lõppu:
+1. Ühenda tagasikutse, lisades järgmise koodi funktsiooni `connectIoTHub` lõppu:
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Funktsioon `loop` kutsub funktsiooni `IoTHubDeviceClient_LL_DoWork`, et töödelda IoT Hubi saadetud sündmusi. Seda kutsutakse ainult iga 10 sekundi järel `delay` tõttu, mis tähendab, et otseseid meetodeid töödeldakse ainult iga 10 sekundi järel. Selle tõhusamaks muutmiseks saab 10-sekundilise viivituse rakendada mitme lühema viivitusena, kutsudes `IoTHubDeviceClient_LL_DoWork` iga kord. Selleks lisa järgmine kood `loop` funktsiooni kohale:
+1. Funktsioon `loop` kutsub funktsiooni `IoTHubDeviceClient_LL_DoWork` IoT Hubi saadetud sündmuste töötlemiseks. Seda kutsutakse iga 10 sekundi järel, sest `delay`, mistõttu töödeldakse otsemeetodeid ainult iga 10 sekundi järel. Tõhususe suurendamiseks saab 10-sekundilise viivituse jagada paljudeks lühemateks viivitusteks, kutsudes iga kord `IoTHubDeviceClient_LL_DoWork` Lisa selleks järgmine kood funktsiooni `loop` kohale:
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Sinu seade peab käsitlema serveri koodi käsku relee juhtimiseks. See saadetaks
     }
     ```
 
-   See kood kordab korduvalt, kutsudes `IoTHubDeviceClient_LL_DoWork` ja viivitades iga kord 100 ms. See teeb seda nii mitu korda, kui on vaja viivitada antud aja jooksul parameetris `delay_time`. See tähendab, et seade ootab maksimaalselt 100 ms, et töödelda otsese meetodi päringuid.
+    See kood kordab tsüklit, kutsudes iga kord välja funktsiooni `IoTHubDeviceClient_LL_DoWork` ja oodates 100 ms. Seda tehakse nii mitu korda, kui on vaja parameetris  `delay_time` määratud aja jooksul viivitamiseks. Nii ootab seade otsemeetodi päringute töötlemisega kõige rohkem 100 ms.
 
-1. Funktsioonis `loop` eemalda kutse `IoTHubDeviceClient_LL_DoWork` ja asenda `delay(10000)` järgmisega, et kutsuda uut funktsiooni:
+1. Funktsioonis `loop` eemalda kutse funktsioonile `IoTHubDeviceClient_LL_DoWork`ja asenda kutse funktsioonile `delay(10000)` järgmisega, et kutsuda uut funktsiooni:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Selle koodi leiad kaustast [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Selle koodi leiad kaustast [kood/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) kaustast.
 
-😀 Sinu mulla niiskuse sensori programm on ühendatud IoT Hubiga!
+😀 Sinu mulla niiskuse anduri programm on ühendatud IoT Hubiga!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

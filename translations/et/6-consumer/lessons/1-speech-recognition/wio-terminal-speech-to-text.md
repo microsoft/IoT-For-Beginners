@@ -1,16 +1,16 @@
-# Kõne tekstiks - Wio Terminal
+# Kõnest tekstiks – Wio Terminal
 
-Selles õppetunni osas kirjutad koodi, et muuta salvestatud heli kõne tekstiks, kasutades kõneteenust.
+Selles õppetunni osas kirjutad koodi, mis teisendab salvestatud helis oleva kõne kõneteenuse abil tekstiks.
 
-## Saada heli kõneteenusele
+## Heli saatmine kõneteenusele
 
-Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb esmalt taotleda juurdepääsutokenit ja seejärel kasutada seda tokenit REST API-le juurdepääsuks. Need juurdepääsutokenid aeguvad 10 minuti pärast, seega peaks sinu kood neid regulaarselt uuendama, et need oleksid alati ajakohased.
+Heli saab kõneteenusele saata REST API abil. Kõneteenuse kasutamiseks tuleb esmalt küsida juurdepääsutoken ja seejärel kasutada seda tokenit REST API-le juurdepääsemiseks. Juurdepääsutokenid aeguvad 10 minuti pärast, seega peaks kood neid regulaarselt küsima, et need oleksid alati ajakohased.
 
-### Ülesanne - juurdepääsutokeni hankimine
+### Ülesanne – juurdepääsutokeni hankimine
 
-1. Ava projekt `smart-timer`, kui see pole veel avatud.
+1. Ava `smart-timer` projekt, kui see pole juba avatud.
 
-1. Lisa `platformio.ini` faili järgmised teegisõltuvused, et pääseda WiFi-le ja käsitleda JSON-i:
+1. Lisa järgmised teegisõltuvused faili `platformio.ini` Wi-Fi kasutamiseks ja JSON-i käsitlemiseks:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Lisa `config.h` päisefaili järgmine kood:
+1. Lisa faili `config.h` päisefaili järgmine kood:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Asenda `<SSID>` ja `<PASSWORD>` vastavate väärtustega oma WiFi jaoks.
+    Asenda `<SSID>` ja `<PASSWORD>` oma Wi-Fi jaoks sobivate väärtustega.
 
-    Asenda `<API_KEY>` oma kõneteenuse ressursi API võtmega. Asenda `<LOCATION>` asukohaga, mida kasutasid kõneteenuse ressursi loomisel.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Asenda `<LANGUAGE>` keele lokaadi nimega, milles räägid, näiteks `en-GB` inglise keele jaoks või `zn-HK` kantoni keele jaoks. Saad toetatud keelte ja nende lokaadi nimede loendi [Microsofti dokumentatsioonist keele ja hääle toe kohta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    `TOKEN_URL` konstant on tokeni väljastaja URL ilma asukohata. See kombineeritakse hiljem asukohaga, et saada täielik URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Nagu Custom Visioniga ühenduse loomisel, pead kasutama HTTPS-ühendust, et ühendada tokeni väljastamise teenusega. Lisa `config.h` faili lõppu järgmine kood:
+1. Nagu Custom Visioniga ühenduse loomisel, tuleb tokeni väljastamise teenusega ühenduse loomiseks kasutada HTTPS-ühendust. Lisa aadressi lõppu `config.h`järgmine kood:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -83,7 +83,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
 
     See on sama sertifikaat, mida kasutasid Custom Visioniga ühenduse loomisel.
 
-1. Lisa `main.cpp` faili algusesse WiFi päisefaili ja config päisefaili kaasamine:
+1. Lisa faili `main.cpp` algusesse Wi-Fi päisfaili ja konfiguratsiooni päisfaili kaasamisdirektiivid:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     #include "config.h"
     ```
 
-1. Lisa kood WiFi-ga ühenduse loomiseks `main.cpp` faili `setup` funktsiooni kohale:
+1. Lisa faili `main.cpp` Wi-Fi-ga ühenduse loomise kood enne `setup` funktsiooni:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-1. Kutsu see funktsioon välja `setup` funktsioonis pärast seda, kui seeriaühendus on loodud:
+1. Kutsu seda funktsiooni `setup` funktsioonis pärast jadaühenduse loomist:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Loo `src` kausta uus päisefail nimega `speech_to_text.h`. Lisa sellesse päisefaili järgmine kood:
+1. Loo kausta `src` uus päisfail nimega `speech_to_text.h`. Lisa sellesse päisfaili järgmine kood:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     SpeechToText speechToText;
     ```
 
-    See sisaldab vajalikke päisefaile HTTP-ühenduse, konfiguratsiooni ja `mic.h` päisefaili jaoks ning defineerib klassi nimega `SpeechToText`, enne kui deklareerib selle klassi eksemplari, mida saab hiljem kasutada.
+    See kaasab mõned HTTP-ühenduse ja konfiguratsiooni jaoks vajalikud päisfailid ning faili `mic.h` päisfaili ja määratleb klassi nimega `SpeechToText`, enne kui deklareerib selle klassi eksemplari, mida saab hiljem kasutada.
 
-1. Lisa selle klassi `private` sektsiooni järgmised kaks välja:
+1. Lisa klassi jaotisse `private` järgmised kaks välja:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` on WiFi klient, mis kasutab HTTPS-i ja mida kasutatakse juurdepääsutokeni hankimiseks. See token salvestatakse `_access_token`-i.
+    Väli `_token_client` on Wi-Fi klient, mis kasutab HTTPS-i ja mida kasutatakse juurdepääsutokeni hankimiseks. See token salvestatakse seejärel muutujasse `_access_token`.
 
-1. Lisa `private` sektsiooni järgmine meetod:
+1. Lisa jaotisse `private` järgmine meetod:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-    See kood koostab URL-i tokeni väljastaja API jaoks, kasutades kõneressursi asukohta. Seejärel loob `HTTPClient` veebipäringu tegemiseks, seadistades selle kasutama WiFi klienti, mis on konfigureeritud tokeni lõpppunkti sertifikaadiga. API võti määratakse päringu päisesse. Seejärel tehakse POST-päring sertifikaadi hankimiseks, proovides uuesti, kui ilmnevad vead. Lõpuks tagastatakse juurdepääsutoken.
+    See kood koostab tokeni väljastamise API URL-i kõneressursi asukoha põhjal. Seejärel loob see `HTTPClient` veebipäringu tegemiseks ja seadistab selle kasutama Wi-Fi klienti, mis on konfigureeritud tokeni lõpp-punkti sertifikaadiga. See määrab päringu päiseks API võtme. Seejärel saadab sertifikaadi hankimiseks POST-päringu ja proovib uuesti, kui ilmneb tõrkeid. Lõpuks tagastatakse juurdepääsutoken.
 
-1. Lisa `public` sektsiooni meetod juurdepääsutokeni hankimiseks. Seda on vaja hilisemates õppetundides teksti kõneks muutmiseks.
+1. Lisa jaotisse `public` meetod juurdepääsutokeni hankimiseks. Seda läheb vaja hilisemates õppetundides teksti kõneks teisendamiseks.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-1. Lisa `public` sektsiooni `init` meetod, mis seadistab tokeni kliendi:
+1. Lisa jaotisse `public` meetod, mis seadistab tokeni kliendi: `init` Lisa jaotisse
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-    See määrab sertifikaadi WiFi kliendile ja seejärel hangib juurdepääsutokeni.
+    See määrab Wi-Fi kliendile sertifikaadi ja hangib seejärel juurdepääsutokeni.
 
-1. Lisa `main.cpp` faili uus päisefail kaasamisdirektiivide hulka:
+1. Failis `main.cpp`lisa see uus päisfail kaasamisdirektiivide hulka:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Initsialiseeri `SpeechToText` klass `setup` funktsiooni lõpus, pärast `mic.init` väljakutset, kuid enne kui `Ready` kirjutatakse seeriamonitori:
+1. Initsialiseeri klassi `SpeechToText` eksemplar funktsiooni `setup` lõpus, pärast kutset `mic.init` kuid enne, kui `Ready` kirjutatakse jadamonitorile:
 
     ```cpp
     speechToText.init();
     ```
 
-### Ülesanne - heli lugemine välkmälust
+### Ülesanne – heli lugemine välkmälust
 
-1. Õppetunni varasemas osas salvestati heli välkmällu. See heli tuleb saata kõneteenuse REST API-le, seega tuleb see välkmälust lugeda. Seda ei saa laadida mälupuhvrisse, kuna see oleks liiga suur. `HTTPClient` klass, mis teeb REST-päringuid, saab andmeid voogesitada, kasutades Arduino Streami - klassi, mis saab andmeid väikeste tükkidena laadida ja saata need ükshaaval päringu osana. Iga kord, kui kutsutakse `read` voogesituse puhul, tagastatakse järgmine andmeplokk. Arduino voogesitus saab luua, et lugeda välkmälust. Loo `src` kausta uus fail nimega `flash_stream.h` ja lisa sellesse järgmine kood:
+1. Selle õppetunni varasemas osas salvestati heli välkmällu. See heli tuleb saata kõneteenuste REST API-le, seega tuleb see välkmälust lugeda. Seda ei saa laadida mälupuhvrisse, sest see oleks liiga suur. Klass `HTTPClient` REST-päringute tegemiseks saab andmeid voogedastada Arduino Streami abil – see on klass, mis saab andmeid väikeste tükkidena laadida ja saata tükid päringu osana ükshaaval. Iga kord, kui kutsud voo peal välja `read` , tagastab see järgmise andmeploki. Võimalik on luua Arduino voog, mis loeb andmeid välkmälust. Loo uus fail nimega `flash_stream.h` kausta `src` ja lisa sinna järgmine kood:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     };
     ```
 
-    See deklareerib `FlashStream` klassi, mis pärineb Arduino `Stream` klassist. See on abstraktne klass - pärandklassid peavad rakendama mõned meetodid enne, kui klassi saab instantsida, ja need meetodid on selles klassis määratletud.
+    See deklareerib klassi `FlashStream` , mis pärineb Arduino klassist `Stream` . See on abstraktne klass – tuletatud klassid peavad enne eksemplari loomist mõned meetodid rakendama ning need meetodid on selles klassis määratletud.
 
-    ✅ Loe rohkem Arduino voogesituse kohta [Arduino Stream dokumentatsioonist](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Lisa `private` sektsiooni järgmised väljad:
+1. Lisa klassi jaotisse `private` järgmised väljad:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    See määratleb ajutise puhvri, et salvestada andmeid, mis on loetud välkmälust, koos väljadega, mis salvestavad praeguse positsiooni puhvrist lugemisel, praeguse aadressi välkmälust lugemiseks ja välkmälu seadme.
+    See määratleb ajutise puhvri välkmälust loetud andmete salvestamiseks ning väljad puhvrist lugemise praeguse asukoha, välkmälust loetava praeguse aadressi ja välkmäluseadme salvestamiseks.
 
-1. Lisa `private` sektsiooni järgmine meetod:
+1. Lisa jaotisse `private` järgmine meetod:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-    See kood loeb välkmälust praegusel aadressil ja salvestab andmed puhvris. Seejärel suurendab aadressi, nii et järgmine väljakutse loeb järgmise mäluploki. Puhvri suurus põhineb suurimal tükil, mida `HTTPClient` REST API-le korraga saadab.
+    See kood loeb andmeid välkmälust praeguselt aadressilt ja salvestab need puhvrisse. Seejärel suurendab see aadressi, nii et järgmine väljakutse loeb järgmise mälubloki. Puhvri suurus määratakse suurima andmetüki järgi, mille `HTTPClient` saadab korraga REST API-le.
 
-    > 💁 Välkmälu kustutamine tuleb teha terasuuruse järgi, lugemine seevastu ei pea.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Lisa selle klassi `public` sektsiooni konstruktor:
+1. Lisa selle klassi jaotisse `public` konstruktor:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-    See konstruktor seadistab kõik väljad, et alustada lugemist välkmälu ploki algusest, ja laadib esimese andmeploki puhvris.
+    See konstruktor seab kõik väljad nii, et lugemine algaks välkmälubloki algusest, ning laadib puhvrisse esimese andmetüki.
 
-1. Rakenda `write` meetod. See voogesitus loeb ainult andmeid, seega see ei tee midagi ja tagastab 0:
+1. Rakenda meetod `write` . See voog loeb ainult andmeid, seega ei pea see midagi tegema ja võib tagastada väärtuse 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-1. Rakenda `peek` meetod. See tagastab andmed praegusel positsioonil, liigutamata voogesitust edasi. `peek` korduv väljakutsumine tagastab alati samad andmed, kui voogesitusest pole andmeid loetud.
+1. Rakenda meetod `peek` . See tagastab andmed praegusest asukohast, ilma voos edasi liikumata. Meetodi `peek` mitmekordsel kutsumisel tagastatakse alati samad andmed, kui voost andmeid ei loeta.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-1. Rakenda `available` funktsioon. See tagastab, kui palju baite saab voogesitusest lugeda, või -1, kui voogesitus on lõppenud. Selle klassi puhul on maksimaalne saadav suurus mitte rohkem kui HTTPClienti tüki suurus. Kui voogesitust kasutatakse HTTP kliendis, kutsub see funktsiooni, et näha, kui palju andmeid on saadaval, ja seejärel taotleb nii palju andmeid, et saata REST API-le. Me ei taha, et iga tükk oleks suurem kui HTTP kliendi tüki suurus, seega kui rohkem on saadaval, tagastatakse tüki suurus. Kui vähem, siis tagastatakse saadaval olev suurus. Kui kõik andmed on voogesitatud, tagastatakse -1.
+1. Rakenda funktsioon `available` . See tagastab, mitu baiti saab voost lugeda, või väärtuse -1, kui voog on lõppenud. Selle klassi puhul ei ületa saadaolev maksimum HTTPClienti tüki suurust. Kui seda voogu kasutatakse HTTP-kliendis, kutsub klient selle funktsiooni välja, et vaadata, kui palju andmeid on saadaval, ning küsib seejärel REST API-le saatmiseks vastava koguse andmeid. Me ei taha, et ükski tükk oleks suurem kui HTTP-kliendi tüki suurus, seega tagastatakse selle ületamisel tüki suurus. Kui saadaval on vähem andmeid, tagastatakse saadaolev kogus. Kui kõik andmed on voogedastatud, tagastatakse -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-1. Rakenda `read` meetod, et tagastada järgmine bait puhvrist, suurendades positsiooni. Kui positsioon ületab puhvri suuruse, täidetakse puhver järgmise plokiga välkmälust ja positsioon lähtestatakse.
+1. Rakenda meetod `read` järgmise baidi tagastamiseks puhvrist ja asukoha suurendamiseks. Kui asukoht ületab puhvri suuruse, täidab see puhvri järgmise välkmälublokiga ja lähtestab asukoha.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-1. Lisa `speech_to_text.h` päisefaili kaasamisdirektiiv selle uue päisefaili jaoks:
+1. Faili `speech_to_text.h` päisefaili lisa selle uue päisefaili kaasamisdirektiiv:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Ülesanne - kõne tekstiks muutmine
+### Ülesanne – kõne teisendamine tekstiks
 
-1. Kõne saab tekstiks muuta, saates heli kõneteenuse REST API-le. Selle REST API-l on erinev sertifikaat kui tokeni väljastajal, seega lisa `config.h` päisefaili järgmine kood, et määratleda see sertifikaat:
+1. Kõne saab tekstiks teisendada, saates heli REST API kaudu kõneteenusele. Sellel REST API-l on tokeni väljastajast erinev sertifikaat, seega lisa järgmine kood faili `config.h` päisefaili selle sertifikaadi määratlemiseks:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Lisa sellele failile konstant kõne URL-i jaoks ilma asukohata. See kombineeritakse hiljem asukoha ja keelega, et saada täielik URL.
+1. Lisa sellesse faili kõne URL-i konstant ilma asukohata. See liidetakse hiljem asukoha ja keelega, et saada täielik URL.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. `speech_to_text.h` päisefailis, `SpeechToText` klassi `private` sektsioonis, defineeri väli WiFi kliendi jaoks, mis kasutab kõne sertifikaati:
+1. Faili `speech_to_text.h` päisefaili, klassi `private` jaotisse `SpeechToText` määratle Wi-Fi kliendi väli, mis kasutab kõnesertifikaati:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. `init` meetodis määra sertifikaat sellele WiFi kliendile:
+1. Lisa meetodisse `init` selle Wi-Fi kliendi sertifikaadi määramise kood:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Lisa `SpeechToText` klassi `public` sektsiooni järgmine kood, et defineerida meetod kõne tekstiks muutmiseks:
+1. Lisa faili `public` klassi jaotisse `SpeechToText` järgmine kood meetodi määratlemiseks, mis teisendab kõne tekstiks:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-1. Lisa sellele meetodile järgmine kood, et luua HTTP klient, kasutades WiFi klienti, mis on konfigureeritud kõne sertifikaadiga, ja kasutades kõne URL-i, mis on määratud asukoha ja keelega:
+1. Lisa sellele meetodile järgmine kood, et luua HTTP-klient, mis kasutab kõnesertifikaadiga konfigureeritud Wi-Fi klienti ning asukoha ja keelega määratud kõne URL-i:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     httpClient.begin(_speech_client, url);
     ```
 
-1. Mõned päised tuleb ühendusel määrata:
+1. Ühendusele tuleb määrata mõned päised:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    See määrab päised autoriseerimiseks, kasutades juurdepääsutokenit, audio formaati, kasutades näidissagedust, ja määrab, et klient ootab tulemust JSON-is.
+    See määrab päised autoriseerimiseks juurdepääsutokeni abil ja helivormingu jaoks diskreetimissageduse abil ning määrab, et klient ootab tulemust JSON-vormingus.
 
-1. Pärast seda lisa järgmine kood REST API päringu tegemiseks:
+1. Pärast seda lisa REST API päringu tegemiseks järgmine kood:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     Serial.println("Speech sent!");
     ```
 
-    See loob `FlashStream` ja kasutab seda andmete voogesitamiseks REST API-le.
+    See loob objekti `FlashStream` ja kasutab seda andmete REST API-sse voogedastamiseks.
 
-1. Selle alla lisa järgmine kood:
+1. Lisa selle alla järgmine kood:
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
 
     See kood kontrollib vastusekoodi.
 
-    Kui see on 200, mis on edukuse kood, siis tulemus hangitakse, dekodeeritakse JSON-ist ja `DisplayText` omadus määratakse `text` muutujasse. See on omadus, milles kõne tekstiversioon tagastatakse.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Kui vastusekood on 401, siis juurdepääsutoken on aegunud (need tokenid kehtivad ainult 10 minutit). Uus juurdepääsutoken taotletakse ja päring tehakse uuesti.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Vastasel juhul saadetakse veateade seeriamonitori ja `text` jäetakse tühjaks.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Lisa selle meetodi lõppu järgmine kood, et sulgeda HTTP klient ja tagastada tekst:
+1. Lisa selle meetodi lõppu järgmine kood, et sulgeda HTTP-klient ja tagastada tekst:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     return text;
     ```
 
-1. `main.cpp` failis kutsu `processAudio` funktsioonis välja uus `convertSpeechToText` meetod ja logi kõne seeriamonitori:
+1. Failis `main.cpp` kutsu seda uut meetodit `convertSpeechToText` funktsioonis ja väljasta seejärel kõne tekst jadamonitorile: `processAudio` Koosta kood, laadi see Wio Terminali üles ja katseta seda jadamonitori kaudu. Kui näed jadamonitoril teksti
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Koosta see kood, laadi see oma Wio Terminali ja testi seda seeriamonitori kaudu. Kui näed seeriamonitoris `Ready`, vajuta C nuppu (vasakpoolne nupp, mis on kõige lähemal toitelülitile) ja räägi. 4 sekundit heli salvestatakse ja seejärel muudetakse tekstiks.
+1. vajuta C-nuppu `Ready` see on vasakul pool, toitelülitile kõige lähemal (, ja räägi. Salvestatakse 4 sekundit heli, mis seejärel teisendatakse tekstiks.)💁 Selle koodi leiad kaustast
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Selle koodi leiad kaustast [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> code-speech-to-text [wio-terminal/.](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) 😀 Kõne tekstiks teisendamise programm töötas edukalt
 
-😀 Sinu kõne tekstiks programm oli edukas!
+!!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

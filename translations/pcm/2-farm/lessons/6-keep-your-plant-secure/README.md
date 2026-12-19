@@ -1,187 +1,188 @@
-# Make sure say your plant dey safe
+# Make sure your plant dey safe
 
-![A sketchnote overview of this lesson](../../../../../translated_images/lesson-10.829c86b80b9403bb770929ee553a1d293afe50dc23121aaf9be144673ae012cc.pcm.jpg)
+![Sketchnote wey give overview of this lesson](../../../../../translated_images/pcm/lesson-10.829c86b80b9403bb.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click di image for bigger version.
+> Sketchnote na by [Nitya Narasimhan](https://github.com/nitya). Click the image to see am bigger.
 
-## Pre-lecture quiz
+## Quiz before lesson
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Quiz before lesson](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Introduction
 
-For di last few lessons, you don build soil monitoring IoT device wey connect to di cloud. But wetin go happen if hackers wey dey work for rival farmer fit take control of your IoT devices? Wetin if dem send fake high soil moisture readings so your plants no go get water, or dem turn on your watering system make e dey run all di time, wey go kill your plants from too much water and go cost you plenty money for water?
+For the last few lessons, you don create IoT device wey dey monitor soil and connect am to cloud. But wetin go happen if hackers wey dey work for rival farmer fit take control of your IoT devices? Wetin if dem send high soil moisture readings so your plants no go ever get water, or turn on your watering system make e dey run all the time, kill your plants because dem get too much water, and make you spend plenty money on water?
 
-For dis lesson, you go learn how to secure IoT devices. Since na di last lesson for dis project, you go also learn how to clean up your cloud resources, so you no go dey pay extra money.
+For this lesson, you go learn how to secure IoT devices. Since na the last lesson for this project, you go also learn how to clean up your cloud resources and reduce any possible costs.
 
-For dis lesson, we go talk about:
+For this lesson, we go cover:
 
-* [Why e dey important to secure IoT devices?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Cryptography](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [How to secure your IoT devices](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [How to generate and use X.509 certificate](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Why you need to secure IoT devices?](#why-do-you-need-to-secure-iot-devices)
+* [Cryptography](#cryptography)
+* [Secure your IoT devices](#secure-your-iot-devices)
+* [Generate and use X.509 certificate](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Dis na di last lesson for dis project, so after you finish dis lesson and di assignment, no forget to clean up your cloud services. You go need di services to complete di assignment, so make sure say you finish am first.
+> 🗑 Na the last lesson for this project, so after you finish this lesson and the assignment, no forget to clean up your cloud services. You go need the services to finish the assignment, so make sure say you finish am first.
 >
-> Check [di clean up your project guide](../../../clean-up.md) if you need instructions on how to do am.
+> Check [the guide to clean up your project](../../../clean-up.md) if you need instructions on how to do am.
 
-## Why e dey important to secure IoT devices?
+## Why you need to secure IoT devices?
 
-IoT security na to make sure say only di devices wey you expect fit connect to your cloud IoT service and send telemetry, and only your cloud service fit send commands to your devices. IoT data fit be personal, like medical or private data, so your whole application need to think about security to stop di data from leaking.
+IoT security mean say na only devices wey suppose connect go fit connect to your cloud IoT service and send telemetry to am, and na only your cloud service go fit send commands to your devices. IoT data fit also be personal, including medical or private data, so your whole application need to consider security to stop anybody from leaking this data.
 
-If your IoT application no secure, e get plenty risks:
+If your IoT application no secure, plenty risks dey:
 
-* Fake device fit send wrong data, wey go make your application behave anyhow. For example, dem fit send constant high soil moisture readings, wey go make your irrigation system no turn on and your plants go die because dem no get water.
-* Unauthorized people fit read data from IoT devices, including personal or business-critical data.
-* Hackers fit send commands to control di device in way wey fit spoil di device or di hardware wey dey connected.
-* If hackers connect to IoT device, dem fit use am enter other networks to access private systems.
-* Bad people fit access personal data and use am for blackmail.
+* Fake device fit send wrong data, make your application respond the wrong way. For example, dem fit send high soil moisture readings all the time, so your irrigation system no go ever turn on and your plants go die because dem no get water
+* People wey no get permission fit read data from IoT devices, including personal or important business data
+* Hackers fit send commands to control device in a way wey fit damage the device or hardware wey connect to am
+* When hackers connect to IoT device, dem fit use am to enter other networks and access private systems
+* People wey get bad intention fit access personal data and use am to blackmail person
 
-Dis na real-life situations, and e dey happen all di time. Some examples don dey for earlier lessons, but here be more:
+These things dey happen for real life, and dem dey happen all the time. Some examples don come up for earlier lessons, but here be some more:
 
-* For 2018, hackers use open WiFi access point for fish tank thermostat take enter casino network to steal data. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* For 2016, di Mirai Botnet launch denial of service attack against Dyn, one Internet service provider, wey take down big parts of di Internet. Dis botnet use malware connect to IoT devices like DVRs and cameras wey dey use default usernames and passwords, and from there launch di attack. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys get database of users of their CloudPets connected toys wey dey public for Internet. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava dey tag runners wey you pass and show their routes, wey dey allow strangers see where you dey live. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* For 2018, hackers use open WiFi access point on fish tank thermostat to enter casino network and steal data. [The Hacker News - Dem hack casino through thermometer for internet-connected fish tank](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* For 2016, Mirai Botnet launch denial of service attack against Dyn, an Internet service provider, and shut down big parts of the Internet. This botnet use malware to connect to IoT devices like DVRs and cameras wey dey use default usernames and passwords, then use dem to launch the attack. [The Guardian - Experts say DDoS attack wey disrupt internet na the biggest of its kind for history](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spiral Toys make database of people wey use their CloudPets connected toys dey available to everybody for Internet. [Troy Hunt - Data from connected CloudPets teddy bears leak and dem demand ransom, exposing children voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava tag runners wey you run pass and show their routes, so strangers fit know where you dey live. [Kim Komndo - Fitness app fit lead stranger straight to your house — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Do some research: Search for more examples of IoT Hacks and breaches of IoT data, especially with personal items like Internet-connected toothbrushes or scales. Think about di impact wey dis hacks fit get on di victims or customers.
+✅ Do some research: Search for more examples of IoT hacks and IoT data leaks, especially with personal items like toothbrushes or scales wey connect to Internet. Think about how these hacks fit affect the victims or customers.
 
-> 💁 Security na big topic, and dis lesson go only touch di basics about connecting your device to di cloud. Other topics wey we no go cover include monitoring for data changes in transit, hacking devices directly, or changes to device configurations. IoT hacking na big threat, tools like [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) don dey developed. Dis tools dey similar to di anti-virus and security tools wey you fit get for your computer, but dem dey designed for small, low-powered IoT devices.
+> 💁 Security na big topic, and this lesson go only cover some of the basics about connecting your device to cloud. Other topics wey we no go cover include checking for data changes as e dey move, hacking devices directly, or changes to device settings. IoT hacking na serious threat, and tools like [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) don dey developed. These tools dey similar to antivirus and security tools wey you fit get for your computer, but dem design am for small IoT devices wey no get plenty power.
 
 ## Cryptography
 
-When device dey connect to IoT service, e dey use ID to identify itself. Di problem be say dis ID fit dey cloned - hacker fit set up bad device wey dey use di same ID as real device but dey send fake data.
+When device connect to IoT service, e dey use ID to identify itself. The problem be say person fit clone this ID — hacker fit set up bad device wey use the same ID as real device but dey send fake data.
 
-![Both valid and malicious devices could use the same ID to send telemetry](../../../../../translated_images/iot-device-and-hacked-device-connecting.e0671675df74d6d99eb1dedb5a670e606f698efa6202b1ad4c8ae548db299cc6.pcm.png)
+![Both real and harmful devices fit use the same ID to send telemetry](../../../../../translated_images/pcm/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Di way to solve dis na to change di data wey dem dey send into scrambled format, using one kind value wey only di device and di cloud sabi. Dis process na *encryption*, and di value wey dem dey use to encrypt di data na *encryption key*.
+One way to solve this na to change the data wey dem dey send into scrambled format, using some value wey only the device and cloud know to scramble the data. Dem dey call this process *encryption*, and the value wey dem use to encrypt the data na *encryption key*.
 
-![If encryption is used, then only encrypted messages will be accepted, others will be rejected](../../../../../translated_images/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f979e46f2849b573564eeb4a4dc5b52f669f62745397492fb.pcm.png)
+![If dem use encryption, na encrypted messages dem go accept; dem go reject the others](../../../../../translated_images/pcm/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Di cloud service go then change di data back to readable format, using process wey dem dey call *decryption*, using di same encryption key or *decryption key*. If di encrypted message no fit decrypt with di key, di device don dey hacked and di message go reject.
+The cloud service fit then change the data back to readable format, using process wey dem dey call *decryption*, using either the same encryption key or *decryption key*. If the key no fit decrypt the encrypted message, dem don hack the device and dem go reject the message.
 
-Di technique wey dem dey use for encryption and decryption na *cryptography*.
+The technique for encrypting and decrypting na *cryptography*.
 
 ### Early cryptography
 
-Di earliest types of cryptography na substitution ciphers, wey don dey since 3,500 years ago. Substitution ciphers na to replace one letter with another. For example, di [Caesar cipher](https://wikipedia.org/wiki/Caesar_cipher) dey shift di alphabet by defined amount, wey only di sender of di encrypted message and di person wey go receive am sabi how many letters dem shift.
+The earliest types of cryptography na substitution ciphers, and dem don dey since 3,500 years ago. Substitution ciphers dey replace one letter with another. For example, [Caesar cipher](https://wikipedia.org/wiki/Caesar_cipher) dey shift the alphabet by a set number. Na only the person wey send the encrypted message and the person wey suppose receive am know how many letters to shift.
 
-Di [Vigenère cipher](https://wikipedia.org/wiki/Vigenère_cipher) carry am go further by using words to encrypt text, so say each letter for di original text go shift by different amount, instead of always shifting by di same number of letters.
+The [Vigenère cipher](https://wikipedia.org/wiki/Vigenère_cipher) carry this idea further by using words to encrypt text, so each letter for the original text shift by different number, instead of always shifting by the same number of letters.
 
-Cryptography don dey used for plenty things, like protecting potters glaze recipe for ancient Mesopotamia, writing secret love notes for India, or keeping ancient Egyptian magical spells secret.
+People use cryptography for plenty different things, like protecting potter glaze recipe for ancient Mesopotamia, writing secret love notes for India, or keeping ancient Egyptian magic spells secret.
 
 ### Modern cryptography
 
-Modern cryptography don advance well, e dey harder to crack than di old methods. Modern cryptography dey use complicated mathematics to encrypt data wey get too many possible keys wey go make brute force attacks no possible.
+Modern cryptography don advance well-well, so e hard to crack pass the old methods. Modern cryptography dey use complicated maths to encrypt data, with too many possible keys for brute force attacks to work.
 
-Cryptography dey used for plenty ways for secure communications. If you dey read dis page for GitHub, you fit notice say di web site address dey start with *HTTPS*, wey mean say di communication between your browser and di web servers of GitHub don dey encrypted. If person fit read di internet traffic wey dey flow between your browser and GitHub, dem no go fit read di data because e don dey encrypted. Your computer fit even encrypt all di data for your hard drive so if person thief am, dem no go fit read any of your data without your password.
+People dey use cryptography for plenty different ways to make communication secure. If you dey read this page for GitHub, you fit notice say the website address start with *HTTPS*, meaning say the communication between your browser and GitHub web servers dey encrypted. If person fit read the internet traffic wey dey pass between your browser and GitHub, dem no go fit read the data because e dey encrypted. Your computer fit even encrypt all the data for your hard drive, so if person steal am, dem no go fit read any of your data without your password.
 
 > 🎓 HTTPS mean HyperText Transfer Protocol **Secure**
 
-But no be everything dey secure. Some devices no get security, others dey secured with easy-to-crack keys, or sometimes all di devices of di same type dey use di same key. E get stories of very personal IoT devices wey all get di same password to connect to dem over WiFi or Bluetooth. If you fit connect to your own device, you fit connect to another person own. Once you connect, you fit access some very private data, or control di person device.
+Unfortunately, no be everything dey secure. Some devices no get security at all, some dey use keys wey easy to crack, and sometimes all devices of the same type dey use the same key. People don report say some very personal IoT devices all get the same password to connect to dem through WiFi or Bluetooth. If you fit connect to your own device, you fit connect to another person own. Once you connect, you fit access private data or control their device.
 
-> 💁 Even though modern cryptography dey complex and dem dey talk say breaking encryption fit take billions of years, di rise of quantum computing don make am possible to break all known encryption for very short time!
+> 💁 Even though modern cryptography complex and people claim say e fit take billions of years to break encryption, quantum computing don make am possible to break all known encryption within very short time!
 
 ### Symmetric and asymmetric keys
 
-Encryption get two types - symmetric and asymmetric.
+Encryption get two types — symmetric and asymmetric.
 
-**Symmetric** encryption dey use di same key to encrypt and decrypt di data. Both di sender and receiver need to sabi di same key. Dis na di least secure type, because di key need to dey shared somehow. For sender to send encrypted message to recipient, di sender first fit need to send di recipient di key.
+**Symmetric** encryption dey use the same key to encrypt and decrypt data. Both the sender and receiver need to know the same key. This na the less secure type, because dem need to share the key somehow. Before sender fit send encrypted message to receiver, e fit need to send the key to the receiver first.
 
-![Symmetric key encryption uses the same key to encrypt and decrypt a message](../../../../../translated_images/pcm/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Symmetric key encryption dey use the same key to encrypt and decrypt message](../../../../../translated_images/pcm/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-If di key dey stolen for transit, or di sender or recipient dey hacked and di key dey found, di encryption fit dey cracked.
+If person steal the key as e dey move, or hacker enter sender or receiver device and find the key, dem fit crack the encryption.
 
-![Symmetric key encryption is only secure if a hacker doesn't get the key - if so they can intercept and decrypt the message](../../../../../translated_images/pcm/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Symmetric key encryption dey secure only if hacker no get the key — if dem get am, dem fit intercept and decrypt the message](../../../../../translated_images/pcm/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Asymmetric** encryption dey use 2 keys - one encryption key and one decryption key, wey dem dey call public/private key pair. Di public key dey used to encrypt di message, but e no fit dey used to decrypt am, di private key dey used to decrypt di message but e no fit dey used to encrypt am.
+**Asymmetric** encryption dey use 2 keys — encryption key and decryption key, wey dem dey call public/private key pair. Dem dey use the public key to encrypt message, but e no fit decrypt am. Dem dey use the private key to decrypt message, but e no fit encrypt am.
 
-![Asymmetric encryption uses a different key to encrypt and decrypt. The encryption key is sent to any message senders so they can encrypt a message before sending it to the recipient who owns the keys](../../../../../translated_images/pcm/send-message-asymmetric.7abe327c62615b8c.webp)
+![Asymmetric encryption dey use different keys to encrypt and decrypt. Dem dey send the encryption key to anybody wey wan send message, so dem fit encrypt the message before dem send am to the person wey get the keys](../../../../../translated_images/pcm/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Di recipient go share their public key, and di sender go use am to encrypt di message. Once di message don send, di recipient go decrypt am with their private key. Asymmetric encryption dey more secure because di private key dey kept private by di recipient and e no dey shared. Anybody fit get di public key because e only fit dey used to encrypt messages.
+The receiver dey share their public key, and the sender dey use am to encrypt the message. After dem send the message, the receiver go decrypt am with their private key. Asymmetric encryption more secure because the receiver keep the private key private and no dey share am. Anybody fit get the public key because na only to encrypt messages dem fit use am.
 
-Symmetric encryption dey faster than asymmetric encryption, asymmetric dey more secure. Some systems go use both - using asymmetric encryption to encrypt and share di symmetric key, then using di symmetric key to encrypt all data. Dis go make am more secure to share di symmetric key between sender and recipient, and faster when encrypting and decrypting data.
+Symmetric encryption dey faster than asymmetric encryption, but asymmetric more secure. Some systems dey use both — dem use asymmetric encryption to encrypt and share the symmetric key, then use the symmetric key to encrypt all data. This make sharing the symmetric key between sender and receiver more secure, and make encrypting and decrypting data faster.
 
-## How to secure your IoT devices
+## Secure your IoT devices
 
-IoT devices fit dey secured using symmetric or asymmetric encryption. Symmetric dey easier, but e no dey too secure.
+You fit secure IoT devices with symmetric or asymmetric encryption. Symmetric easier, but e no too secure.
 
 ### Symmetric keys
 
-When you set up your IoT device to interact with IoT Hub, you use connection string. Example connection string na:
+When you set up your IoT device to work with IoT Hub, you use connection string. Example connection string be:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Dis connection string get three parts wey dey separated by semi-colons, with each part na key and value:
+This connection string get three parts wey semi-colons separate, and each part get key and value:
 
 | Key | Value | Description |
 | --- | ----- | ----------- |
-| HostName | `soil-moisture-sensor.azure-devices.net` | Di URL of di IoT Hub |
-| DeviceId | `soil-moisture-sensor` | Di unique ID of di device |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Symmetric key wey di device and di IoT Hub sabi |
+| HostName | `soil-moisture-sensor.azure-devices.net` | The URL of the IoT Hub |
+| DeviceId | `soil-moisture-sensor` | The device unique ID |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Symmetric key wey the device and IoT Hub know |
 
-Di last part of dis connection string, di `SharedAccessKey`, na di symmetric key wey di device and di IoT Hub sabi. Dis key no dey sent from di device to di cloud, or di cloud to di device. Instead, e dey used to encrypt data wey dem dey send or receive.
+The last part of this connection string, the `SharedAccessKey`, na the symmetric key wey both the device and IoT Hub know. The device no dey send this key to cloud, and cloud no dey send am to the device. Instead, dem dey use am to encrypt data wey dem send or receive.
 
-✅ Do experiment. Wetin you think go happen if you change di `SharedAccessKey` part of di connection string when you dey connect your IoT device? Try am.
+✅ Do experiment. Wetin you think go happen if you change the `SharedAccessKey` part of the connection string when you dey connect your IoT device? Try am.
 
-When di device first try connect, e dey send shared access signature (SAS) token wey get di URL of di IoT Hub, timestamp wey di access signature go expire (usually 1 day from di current time), and signature. Dis signature get di URL and di expiry time wey don encrypt with di shared access key from di connection string.
+When the device first try to connect, e dey send shared access signature (SAS) token wey get the IoT Hub URL, timestamp wey show when the access signature go expire (usually 1 day from the current time), and signature. This signature get the URL and expiry time encrypted with the shared access key from the connection string.
 
-Di IoT Hub go decrypt dis signature with di shared access key, and if di decrypted value match di URL and expiry, di device go fit connect. E go also check say di current time dey before di expiry, to stop bad device wey fit capture di SAS token of real device and use am.
+The IoT Hub dey decrypt this signature with the shared access key, and if the value after decryption match the URL and expiry time, dem go allow the device to connect. E go also check say the current time no pass the expiry time, to stop bad device from capturing real device SAS token and using am.
 
-Dis na smart way to confirm say di sender na correct device. By sending some known data for both decrypted and encrypted form, di server fit confirm di device by making sure say when e decrypt di encrypted data, di result go match di decrypted version wey dem send. If e match, then di sender and recipient get di same symmetric encryption key.
-> 💁 Because di expiry time dey, your IoT device gatz sabi di correct time, wey e go usually read from one [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. If di time no correct, di connection no go work.
+This na simple and clever way to confirm say the sender na the correct device. When the sender send known data both in decrypted and encrypted form, the server fit check the device by making sure say when e decrypt the encrypted data, the result match the decrypted version wey dem send. If dem match, the sender and receiver get the same symmetric encryption key.
 
-Afta di connection, all di data wey di IoT Hub send go di device, or di one wey di device send go di IoT Hub, dem go encrypt am wit di shared access key.
+> 💁 Because the token get expiry time, your IoT device need to know the correct time, wey e usually dey get from [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. If the time no correct, the connection go fail.
 
-✅ Wetin you tink go happen if plenty devices dey use di same connection string?
+After dem connect, dem go encrypt all data wey the device send to IoT Hub, or IoT Hub send to the device, with the shared access key.
 
-> 💁 E no good at all to store dis key for inside code. If hacker fit see your source code, dem fit collect your key. E go still hard when you wan release code because you go need recompile am wit updated key for every device. E beta make you load dis key from hardware security module - na chip wey dey di IoT device wey dey store encrypted values wey your code fit read.
+✅ Wetin you think go happen if plenty devices dey use the same connection string?
 
-> When you dey learn IoT, e dey easy to put di key for inside code, like as you do for di earlier lesson, but you gatz make sure say dis key no dey public source code control.
+> 💁 E no good for security make you store dis key inside code. If hacker get your source code, dem fit get your key. E go still harder when you dey release code, because you go need compile am again with updated key for every device. E better make you load dis key from hardware security module — chip wey dey inside IoT device and dey store encrypted values wey your code fit read.
+>
+> When you dey learn IoT, e dey easier sometimes to put the key inside code, as you do for earlier lesson, but you gats make sure say dem no check in dis key to public source code control.
 
-Devices get 2 keys, and 2 connection strings wey match dem. Dis one go allow you fit rotate di keys - dat na to switch from one key go anoda if di first one don spoil, and you fit re-generate di first key.
+Devices get 2 keys, and 2 connection strings wey match dem. Dis one allow you change the keys — na to switch from one key to another if person compromise the first one, then generate the first key again.
 
 ### X.509 certificates
 
-If you dey use asymmetric encryption wit public/private key pair, you gatz give your public key to anybody wey wan send you data. Di wahala be say, how di person wey collect your key go sabi say na your real public key, no be another person wey dey pretend to be you? Instead of to give key, you fit give your public key inside certificate wey trusted third party don verify, dem dey call am X.509 certificate.
+When you dey use asymmetric encryption with public/private key pair, you need give your public key to anybody wey wan send you data. The wahala be, how the person wey receive your key go know for sure say na really your public key, no be another person wey dey pretend to be you? Instead of giving person a key, you fit give am your public key inside certificate wey trusted third party don verify, and dem dey call am X.509 certificate.
 
-X.509 certificates na digital document wey get di public key part of di public/private key pair. Dem dey usually issue am by trusted organizations wey dem dey call [Certification authorities](https://wikipedia.org/wiki/Certificate_authority) (CAs), and di CA go sign am digitally to show say di key dey valid and e come from you. You go trust di certificate and di public key because you trust di CA, just like how you go trust passport or driver license because you trust di country wey issue am. Certificates dey cost money, so you fit 'self-sign', dat na to create certificate by yourself wey you go sign for testing.
+X.509 certificates na digital documents wey get the public key part of the public/private key pair. Na usually one of many trusted organizations wey dem dey call [Certification authorities](https://wikipedia.org/wiki/Certificate_authority) (CAs), dey issue dem, and the CA dey sign dem digitally to show say the key dey valid and na you get am. You trust the certificate and say the public key belong to the person wey the certificate talk say e belong to, because you trust the CA, just as you go trust passport or driver license because you trust the country wey issue am. Certificates cost money, so you fit also 'self-sign' — na to create certificate by yourself and sign am yourself, for testing.
 
-> 💁 No ever use self-signed certificate for production release.
+> 💁 Make you no ever use self-signed certificate for production release.
 
-Dis certificates get plenty fields inside dem, like who di public key dey from, di CA wey issue am, how long e go valid, and di public key itself. Before you use certificate, e good make you verify am by checking say di original CA sign am.
+Dis certificates get plenty fields inside, including who the public key belong to, details of the CA wey issue am, how long e go remain valid, and the public key itself. Before you use certificate, e good make you verify am by checking say the original CA sign am.
 
-✅ You fit read full list of di fields wey dey di certificate for [Microsoft Understanding X.509 Public Key Certificates tutorial](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
+✅ You fit read the full list of fields wey dey inside the certificate for the [Microsoft Understanding X.509 Public Key Certificates tutorial](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-If you dey use X.509 certificates, both di sender and di receiver go get dia own public and private keys, and dem go still get X.509 certificates wey get di public key. Dem go exchange X.509 certificates somehow, use each other public keys to encrypt di data wey dem dey send, and use dia own private key to decrypt di data wey dem receive.
+When you dey use X.509 certificates, both the sender and the person wey receive am go get their own public and private keys, and both go still get X.509 certificates wey contain the public key. Dem go then exchange X.509 certificates somehow, use each other public keys to encrypt the data wey dem send, and use their own private key to decrypt the data wey dem receive.
 
-![Instead of sharing a public key, you can share a certificate. The user of the certificate can verify that it comes from you by checking with the certificate authority who signed it.](../../../../../translated_images/pcm/send-message-certificate.9cc576ac1e46b76e.webp)
+![Instead of sharing public key, you fit share certificate. The person wey use the certificate fit check say na you send am by confirming with the certificate authority wey sign am.](../../../../../translated_images/pcm/send-message-certificate.9cc576ac1e46b76e.webp)
 
-One big advantage of using X.509 certificates be say you fit share dem between devices. You fit create one certificate, upload am to IoT Hub, and use am for all your devices. Each device go just need di private key to decrypt di messages wey e receive from IoT Hub.
+One big benefit of using X.509 certificates na say dem fit share am between devices. You fit create one certificate, upload am to IoT Hub, and use am for all your devices. Each device just need to know the private key to decrypt the messages wey e receive from IoT Hub.
 
-Di certificate wey your device dey use to encrypt messages wey e dey send go IoT Hub na Microsoft publish am. Na di same certificate wey plenty Azure services dey use, and sometimes e dey already dey inside di SDKs.
+Microsoft publish the certificate wey your device dey use to encrypt messages wey e send to IoT Hub. Na the same certificate wey plenty Azure services dey use, and sometimes dem dey build am inside the SDKs
 
-> 💁 Remember, public key na public. Di Azure public key fit only dey used to encrypt data wey dem dey send go Azure, no be to decrypt am, so e fit dey shared anywhere, even for source code. For example, you fit see am for [Azure IoT C SDK source code](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Remember, public key na public thing. You fit only use Azure public key to encrypt data wey you send to Azure, you no fit use am to decrypt data, so anybody fit share am everywhere, including inside source code. For example, you fit see am for the [Azure IoT C SDK source code](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Plenty grammar dey for X.509 certificates. You fit read di meaning of some of di terms wey you fit see for [The layman’s guide to X.509 certificate jargon](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
+✅ Plenty technical talk dey around X.509 certificates. You fit read the meaning of some terms wey you fit come across for [The layman’s guide to X.509 certificate jargon](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## Generate and use an X.509 certificate
+## Generate and use X.509 certificate
 
-Di steps to generate X.509 certificate be:
+Na these steps you go follow to generate X.509 certificate:
 
-1. Create public/private key pair. One of di most common algorithm wey dem dey use to generate public/private key pair na [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
+1. Create public/private key pair. One of the algorithms wey dem dey use pass to generate public/private key pair na the one wey dem dey call [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Submit di public key wit di data wey follow am for signing, either by CA, or by self-signing.
+1. Send the public key with the data wey go with am for signing, either by CA or by self-signing
 
-Azure CLI get commands to create new device identity for IoT Hub, and e go automatically generate di public/private key pair and create self-signed certificate.
+Azure CLI get commands to create new device identity for IoT Hub, and automatically generate public/private key pair and create self-signed certificate.
 
-> 💁 If you wan see di steps in detail, instead of using Azure CLI, you fit find am for [Using OpenSSL to create self-signed certificates tutorial in di Microsoft IoT Hub documentation](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
+> 💁 If you wan see all the steps one by one instead of using Azure CLI, you fit find am for the [Using OpenSSL to create self-signed certificates tutorial inside Microsoft IoT Hub documentation](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Task - create device identity using X.509 certificate
+### Task - create device identity with X.509 certificate
 
-1. Run dis command to register di new device identity, e go automatically generate di keys and certificates:
+1. Run dis command to register the new device identity and automatically generate the keys and certificates:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -190,18 +191,18 @@ Azure CLI get commands to create new device identity for IoT Hub, and e go autom
                                       --hub-name <hub_name>
     ```
 
-    Replace `<hub_name>` wit di name wey you use for your IoT Hub.
+    Change `<hub_name>` to the name wey you use for your IoT Hub.
 
-    Dis one go create device wey get ID of `soil-moisture-sensor-x509` to make am different from di device identity wey you create for di last lesson. Dis command go still create 2 files for di current directory:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - dis file get di private key for di device.
-    * `soil-moisture-sensor-x509-cert.pem` - dis na di X.509 certificate file for di device.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Keep dis files safe! Di private key file no suppose dey public source code control.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Task - use di X.509 certificate for your device code
+### Task - use X.509 certificate for your device code
 
-Follow di correct guide to connect your IoT device to di cloud using di X.509 certificate:
+Follow the guide wey match your device to connect your IoT device to cloud with X.509 certificate:
 
 * [Arduino - Wio Terminal](wio-terminal-x509.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-x509.md)
@@ -210,30 +211,30 @@ Follow di correct guide to connect your IoT device to di cloud using di X.509 ce
 
 ## 🚀 Challenge
 
-Plenty ways dey to create, manage and delete Azure services like Resource Groups and IoT Hubs. One way na di [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - na web-based interface wey dey give you GUI to manage your Azure services.
+You fit create, manage, and delete Azure services like Resource Groups and IoT Hubs in different ways. One way na to use the [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) — web interface wey get GUI to help you manage your Azure services.
 
-Go [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) and check di portal. Try create IoT Hub using di portal, then delete am.
+Go to [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) and check the portal. See whether you fit use am create IoT Hub, then delete am.
 
-**Hint** - when you dey create services through di portal, you no need create Resource Group first, you fit create am when you dey create di service. Make sure say you delete am when you don finish!
+**Hint** - when you dey create services through the portal, you no need create Resource Group before you start; you fit create am while you dey create the service. Make sure say you delete am when you don finish!
 
-You fit find plenty documentation, tutorials and guides for di Azure Portal for [Azure portal documentation](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+You fit find plenty documentation, tutorials and guides about Azure Portal for the [Azure portal documentation](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Post-lecture quiz
+## Quiz after lecture
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Quiz after lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Review & Self Study
+## Review and study by yourself
 
-* Read about di history of cryptography for [History of cryptography page on Wikipedia](https://wikipedia.org/wiki/History_of_cryptography).
-* Read about X.509 certificates for [X.509 page on Wikipedia](https://wikipedia.org/wiki/X.509).
+* Read about the history of cryptography for the [History of cryptography page on Wikipedia](https://wikipedia.org/wiki/History_of_cryptography).
+* Read about X.509 certificates for the [X.509 page on Wikipedia](https://wikipedia.org/wiki/X.509).
 
 ## Assignment
 
-[Build a new IoT device](assignment.md)
+[Build new IoT device](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg sabi say automatic translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

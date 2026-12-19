@@ -4,41 +4,41 @@ For dis part of di lesson, you go add temperature sensor to your Raspberry Pi.
 
 ## Hardware
 
-Di sensor wey you go use na [DHT11 humidity and temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), wey combine 2 sensors for one package. E dey popular well well, and plenty sensors wey dem dey sell for market dey combine temperature, humidity, and sometimes atmospheric pressure. Di temperature sensor part na negative temperature coefficient (NTC) thermistor, wey be thermistor wey di resistance go reduce as di temperature dey increase.
+Di sensor wey you go use na [DHT11 humidity and temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), wey join 2 sensors inside one package. E dey popular well-well, and plenty sensors wey you fit buy join temperature, humidity and sometimes atmospheric pressure. Di temperature sensor part na negative temperature coefficient (NTC) thermistor, wey resistance dey reduce as temperature dey increase.
 
-Dis sensor na digital sensor, e get onboard ADC wey dey create digital signal wey get di temperature and humidity data wey di microcontroller fit read.
+Dis na digital sensor, so e get ADC inside wey dey create digital signal wey carry temperature and humidity data wey microcontroller fit read.
 
 ### Connect di temperature sensor
 
-Di Grove temperature sensor fit connect to di Raspberry Pi.
+You fit connect di Grove temperature sensor to di Raspberry Pi.
 
 #### Task
 
 Connect di temperature sensor
 
-![A grove temperature sensor](../../../../../translated_images/grove-dht11.07f8eafceee170043efbb53e1d15722bd4e00fbaa9ff74290b57e9f66eb82c17.pcm.png)
+![One Grove temperature sensor](../../../../../translated_images/pcm/grove-dht11.07f8eafceee17004.webp)
 
-1. Put one end of di Grove cable inside di socket for di humidity and temperature sensor. E go only enter one way.
+1. Put one end of Grove cable inside di socket for di humidity and temperature sensor. E go enter only for one direction.
 
-1. When di Raspberry Pi dey off, connect di other end of di Grove cable to di digital socket wey dem mark **D5** for di Grove Base hat wey dey attach to di Pi. Dis socket na di second one from di left, for di row of sockets wey dey near di GPIO pins.
+1. As di Raspberry Pi dey off, connect di other end of di Grove cable to di digital socket wey dem mark **D5** for di Grove Base hat wey dey attached to di Pi. Dis socket na di second one from di left, for di row of sockets beside di GPIO pins.
 
-![Di grove temperature sensor wey dem connect to socket A0](../../../../../translated_images/pcm/pi-temperature-sensor.3ff82fff672c8e56.webp)
+![Di Grove temperature sensor wey dem connect to socket A0](../../../../../translated_images/pcm/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
 ## Program di temperature sensor
 
-Now, di device fit program to use di temperature sensor wey dem attach.
+Now you fit program di device to use di temperature sensor wey you don connect.
 
 ### Task
 
 Program di device.
 
-1. On di Pi and wait make e boot finish.
+1. On di Pi and wait make e boot
 
-1. Open VS Code, either directly for di Pi, or connect am through di Remote SSH extension.
+1. Open VS Code, either directly for di Pi, or connect through di Remote SSH extension.
 
     > ⚠️ You fit check [di instructions for how to set up and open VS Code for lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. From di terminal, create new folder for di `pi` user home directory wey dem call `temperature-sensor`. Create file for dis folder wey dem call `app.py`:
+1. From di terminal, create new folder inside di `pi` users home directory wey dem call `temperature-sensor`. Create file inside dis folder wey dem call `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,9 +46,9 @@ Program di device.
     touch app.py
     ```
 
-1. Open dis folder for VS Code.
+1. Open dis folder for VS Code
 
-1. To use di temperature and humidity sensor, you go need install one extra Pip package. From di Terminal for VS Code, run dis command to install di Pip package for di Pi:
+1. To use di temperature and humidity sensor, you need install one extra Pip package. From di Terminal for VS Code, run dis command to install di Pip package for di Pi:
 
     ```sh
     pip3 install seeed-python-dht
@@ -61,19 +61,19 @@ Program di device.
     from seeed_dht import DHT
     ```
 
-    Di `from seeed_dht import DHT` statement dey import di `DHT` sensor class wey go help you interact with di Grove temperature sensor from di `seeed_dht` module.
+    Di `from seeed_dht import DHT` statement imports di `DHT` sensor class to work with Grove temperature sensor from di `seeed_dht` module.
 
-1. Add dis code after di one wey dey above to create one instance of di class wey dey manage di temperature sensor:
+1. Add dis code after di code above to create one instance of di class wey dey manage di temperature sensor:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Dis one dey declare one instance of di `DHT` class wey dey manage di **D**igital **H**umidity and **T**emperature sensor. Di first parameter dey tell di code say di sensor wey you dey use na *DHT11* sensor - di library wey you dey use dey support other types of dis sensor. Di second parameter dey tell di code say di sensor dey connect to digital port `D5` for di Grove base hat.
+    Dis dey declare one instance of di `DHT` class wey dey manage di **D**igital **H**umidity and **T**emperature sensor. Di first parameter dey tell di code say di sensor wey dem dey use na di *DHT11* sensor - di library wey you dey use fit also support other types of dis sensor. Di second parameter dey tell di code say dem connect di sensor to digital port `D5` for di Grove base hat.
 
-    > ✅ Remember say all di sockets get their own pin numbers. Pins 0, 2, 4, and 6 na analog pins, pins 5, 16, 18, 22, 24, and 26 na digital pins.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Add one infinite loop after di code wey dey above to dey check di temperature sensor value and print am for di console:
+1. Add infinite loop after di code above to check di temperature sensor value again and again, then print am for di console:
 
     ```python
     while True:
@@ -81,9 +81,9 @@ Program di device.
         print(f'Temperature {temp}°C')
     ```
 
-    Di call to `sensor.read()` dey return one tuple wey get humidity and temperature. You only need di temperature value, so you go ignore di humidity. Di temperature value go then print for di console.
+    Di call to `sensor.read()` dey return tuple of humidity and temperature. Na only di temperature value you need, so dem no use di humidity. Then dem print di temperature value for di console.
 
-1. Add small sleep of ten seconds for di end of di `loop` because di temperature levels no need dey check every time. Sleep dey help reduce di power wey di device dey use.
+1. Add small sleep of ten seconds for di end of di `loop` because dem no need to check di temperature levels all di time. Sleep dey reduce di device power use.
 
     ```python
     time.sleep(10)
@@ -95,7 +95,7 @@ Program di device.
     python3 app.py
     ```
 
-    You go see temperature values dey show for di console. Use something to warm di sensor, like pressing your thumb on top am, or use fan to see how di values go change:
+    You suppose see temperature values dey show for di console. Use something to warm di sensor, like press your thumb on am, or use fan to see di values change:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,13 +106,13 @@ Program di device.
     Temperature 32°C
     ```
 
-> 💁 You fit find dis code for di [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) folder.
+> 💁 You fit find dis code inside di [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) folder.
 
 😀 Your temperature sensor program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say transleshion wey machine do fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make professional human transleshion dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

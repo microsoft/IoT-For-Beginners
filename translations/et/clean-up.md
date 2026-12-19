@@ -1,46 +1,48 @@
-# Korista oma projekt
+# Puhastage oma projekt
 
-Pärast iga projekti lõpetamist on hea oma pilveressursid kustutada.
+Pärast iga projekti lõpetamist on hea pilveressursid kustutada.
 
-Iga projekti õppetundides võisid sa luua mõningaid järgmistest:
+Iga projekti õppetundides võisite luua mõne järgmistest:
 
-* Ressursigrupp
+* Ressursirühm
 * IoT Hub
-* IoT seadme registreeringud
+* IoT-seadmete registreeringud
 * Salvestuskonto
-* Funktsioonide rakendus
-* Azure Maps konto
-* Kohandatud visiooniprojekt
+* Functionsi rakendus
+* Azure Mapsi konto
+* kohandatud nägemise projekt
 * Azure Container Registry
-* Kognitiivsete teenuste ressurss
+* kognitiivteenuste ressurss
 
-Enamik neist ressurssidest ei tekita kulusid – kas need on täiesti tasuta või sa kasutasid tasuta taset. Teenuste puhul, mis nõuavad tasulist taset, kasutasid sa neid tõenäoliselt tasemel, mis on tasuta limiidi sees, või maksid vaid mõne sendi.
+Enamik neist ressurssidest ei maksa midagi – need on kas täiesti tasuta või kasutate tasuta paketti. Tasulist paketti nõudvaid teenuseid kasutasite tasuta kasutuspiirides või läheb nende kasutamine maksma vaid mõne sendi.
 
-Isegi suhteliselt madalate kulude korral tasub need ressursid kustutada, kui oled lõpetanud. Näiteks saab tasuta tasemel kasutada ainult ühte IoT Hubi, nii et kui soovid luua teise, pead kasutama tasulist taset.
+Kuigi kulud on suhteliselt väikesed, tasub need ressursid pärast kasutamise lõpetamist kustutada. Näiteks saab tasuta paketti kasutades olla ainult üks IoT Hub, nii et teise loomisel peate kasutama tasulist paketti.
 
-Kõik sinu teenused loodi ressursigruppide sees, mis teeb haldamise lihtsamaks. Sa saad kustutada ressursigrupi, ja kõik teenused selles ressursigrupis kustutatakse koos sellega.
+Kõik teie teenused loodi ressursirühmadesse, mis teeb nende haldamise lihtsamaks. Saate ressursirühma kustutada ning koos sellega kustutatakse ka kõik selles olevad teenused.
 
-Ressursigrupi kustutamiseks käivita oma terminalis või käsureal järgmine käsk:
+Ressursirühma kustutamiseks käivitage terminalis või käsuviibas järgmine käsk:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Asenda `<resource-group-name>` selle ressursigrupi nimega, mis sind huvitab.
+Asenda `<resource-group-name>` sind huvitava ressursirühma nimega.
 
-Ilmub kinnitus:
+Kuvatakse kinnitusviip:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Sisesta `y`, et kinnitada ja kustutada ressursigrupp.
+Sisesta `y` ressursirühma kustutamise kinnitamiseks.
 
-Kõigi teenuste kustutamine võtab aega.
+Kõigi teenuste kustutamine võtab veidi aega.
 
-> 💁 Sa saad lugeda rohkem ressursigruppide kustutamise kohta [Microsofti dokumentatsioonist Azure Resource Manageri ressursigruppide ja ressursside kustutamise kohta](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 Lisateavet ressursirühmade kustutamise kohta leiate [Microsoft Docsi Azure Resource Manageri ressursirühmade ja ressursside kustutamise dokumentatsioonist](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

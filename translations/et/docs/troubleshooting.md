@@ -1,7 +1,7 @@
 # Raspberry Pi tõrkeotsingu juhend
 
-See juhend pakub lahendusi levinud probleemidele, mis tekivad IoT-projektide käitamisel Raspberry Pi seadmetes.  
-See on mõeldud algajatele, kes järgivad IoT-For-Beginnersi õppekava, kuid on kasulik ka üldiseks Pi arenduseks.
+See juhend pakub lahendusi levinud probleemidele, mis võivad tekkida IoT-projektide käitamisel Raspberry Pi seadmetes.  
+See on mõeldud algajatele, kes järgivad õppekava IoT-For-Beginners, kuid on kasulik ka üldiseks Pi arenduseks.
 
 ---
 
@@ -16,14 +16,14 @@ pip3 install <module_name>
 ```
 
 ### ❗ Skriptide käivitamisel kuvatakse teade „Permission denied”
-Sageli on selle põhjuseks GPIO, I2C või süsteemi riistvara kasutamine kõrgendatud õigusteta.
+Sageli põhjustab seda GPIO-le, I2C-le või süsteemi riistvarale ligipääs ilma kõrgendatud õigusteta.
 
 **Kiirlahendus:**
 ```bash
 sudo python3 script.py
 ```
 
-**Soovitatav lahendus (väldib käsu `sudo` kasutamist iga kord):**
+**Soovitatav lahendus (ei nõua `sudo` kasutamist iga kord):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -35,7 +35,7 @@ sudo reboot
 
 ### ❗ `RuntimeError: No access to GPIO`
 
-Lisa kasutaja GPIO rühma:
+Lisa kasutaja GPIO-rühma:
 ```bash
 sudo usermod -aG gpio \$USER
 sudo reboot
@@ -50,17 +50,17 @@ sudo reboot
    → **Liidese valikud**
    
    → **Luba I2C** / **Luba SPI**
-2. Kontrolli, kas I2C-seade kuvatakse:
+2. Kontrolli, kas I2C-seade on nähtav:
    ```bash
    i2cdetect -y 1
    ```
 
 ---
 
-## 3. Kaamera / Videoprobleemid
+## 3. Kaamera / videoprobleemid
 ❗ Kaamerat ei tuvastata või see ei käivitu
 
-1. Luba kaamera liides:
+1. Luba kaameraliides:
    ```bash
    sudo raspi-config
    ```
@@ -79,30 +79,30 @@ sudo reboot
 | Probleem                          | Lahendus                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH-ühendusest keelduti           | `sudo raspi-config → Interface Options → SSH` |
-| Seadet ei kuvata võrgus    | Kontrolli IP-aadressi käsuga: `hostname -I`                 |
-| Aeglane Wi-Fi / ebastabiilne ühendus | Eelista 2,4 GHz sagedusriba, uuenda operatsioonisüsteemi                |
-| Pi-le ei pääse ligi ilma monitorita     | Lisa `ssh` fail alglaadimispartitsiooni              |
+| Seadet pole võrgus näha    | Kontrolli IP-aadressi käsuga: `hostname -I`                 |
+| Aeglane Wi-Fi / ebastabiilne ühendus | Eelista 2,4 GHz sagedusala ja uuenda operatsioonisüsteemi                |
+| Pi-le ei pääse ligi ilma monitorita ja klaviatuurita     | Lisa `ssh` fail alglaadimispartitsioonile              |
 
 ---
 
 ## 5. Jõudlusprobleemid
 
-### ❗ Raspberry Pi töötab aeglaselt / viivitab
+### ❗ Raspberry Pi töötab aeglaselt / viivitustega
 
 Sulge kasutamata rakendused
 
 Vähenda taustateenuste arvu
 
-Kui graafilist töölauda pole vaja, kasuta Lite OS-i
+Kui töölauakeskkonda pole vaja, kasuta Lite OS-i
 
-Veendu, et toiteallikas oleks piisav (5 V/3 A või rohkem)
+Veendu, et toiteallikas oleks piisava võimsusega (5 V/3 A või rohkem)
 
 * **Kontrolli protsessori / ja mälu koormust:** 
   ```bash
   top
   htop
   ```
-* **Salvestusruumiga seotud probleemid:**
+* **Salvestusruumi probleemid:**
   ```bash
   sudo apt autoremove
   sudo apt clean

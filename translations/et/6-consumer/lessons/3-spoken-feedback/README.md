@@ -1,93 +1,93 @@
-# Sea taimer ja anna kõne tagasisidet
+# Taimeri seadistamine ja kõnega tagasiside andmine
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-23.f38483e1d4df4828.webp)
+![Selle õppetunni sketšmärkmepõhine ülevaade](../../../../../translated_images/et/lesson-23.f38483e1d4df4828.webp)
 
-> Visuaal autorilt [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Sketšmärkmiku autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pildil.
 
-## Eel-loengu viktoriin
+## Loengueelne viktoriin
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
+[Loengueelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
 
 ## Sissejuhatus
 
-Nutikad assistendid ei ole ühepoolse suhtluse seadmed. Sa räägid nendega ja nad vastavad:
+Nutikad assistendid ei ole ühesuunalised suhtlusseadmed. Räägite nendega ja nad vastavad:
 
-"Alexa, sea 3-minutiline taimer"
+„Alexa, seadista 3-minutiline taimer”
 
-"Olgu, sinu taimer on seatud 3 minutiks"
+„Olgu, taimer on seadistatud 3 minutiks”
 
-Viimases kahes õppetunnis õppisid, kuidas kõnest luua tekst ja seejärel tekstist taimeri seadistamise päringut tuvastada. Selles õppetunnis õpid, kuidas seadistada taimer IoT-seadmel, vastates kasutajale kõne kaudu, kinnitades taimeri seadistamist ja teavitades, kui taimer on lõppenud.
+Viimase kahe õppetunni jooksul õppisite kõnest teksti looma ning seejärel sellest tekstist taimeri seadistamise päringut eraldama. Selles õppetunnis saate teada, kuidas IoT-seadmes taimer seadistada, kasutajale kõnega kinnitada, et taimer on seadistatud, ning anda märku, kui taimeri aeg saab täis.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Teksti teisendamine kõneks](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Taimeri seadistamine](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Teksti teisendamine kõneks](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Teksti kõneks teisendamine](#text-to-speech)
+* [Taimeri seadistamine](#set-the-timer)
+* [Teksti kõneks teisendamine](#convert-text-to-speech)
 
-## Teksti teisendamine kõneks
+## Teksti kõneks teisendamine
 
-Teksti teisendamine kõneks tähendab teksti muutmist heliks, mis sisaldab sõnu kõneldud kujul. Põhimõte seisneb sõnade jaotamises nende koostisosadeks (fonemideks) ning nende helide ühendamises, kas eelnevalt salvestatud helide või AI-mudelite abil genereeritud helide kaudu.
+Teksti kõneks teisendamine on, nagu nimigi ütleb, teksti muutmine heliks, milles tekst kõneldud sõnadena esitatakse. Põhimõte seisneb teksti sõnade jagamises nende koostisosadeks olevateks häälikuteks, mida nimetatakse (foneemideks), ja nende häälikute põhjal heli kokkupanemises, kasutades kas eelsalvestatud heli või tehisintellekti mudelite loodud heli.
 
-![Tüüpiliste teksti kõneks süsteemide kolm etappi](../../../../../translated_images/et/tts-overview.193843cf3f5ee09f.webp)
+![Tüüpilise teksti kõneks teisendamise süsteemi kolm etappi](../../../../../translated_images/et/tts-overview.193843cf3f5ee09f.webp)
 
-Teksti kõneks süsteemid koosnevad tavaliselt kolmest etapist:
+Teksti kõneks teisendamise süsteemides on tavaliselt kolm etappi:
 
 * Teksti analüüs
 * Keeleline analüüs
-* Helivormi genereerimine
+* Lainekuju genereerimine
 
 ### Teksti analüüs
 
-Teksti analüüs hõlmab antud teksti töötlemist ja selle muutmist sõnadeks, mida saab kõneks teisendada. Näiteks "Tere maailm" puhul ei ole teksti analüüsi vaja, kuna need kaks sõna saab otse kõneks muuta. Kui aga tekstiks on "1234", tuleb see kontekstist sõltuvalt muuta kas "Tuhat kakssada kolmkümmend neli" või "Üks, kaks, kolm, neli". Näiteks "Mul on 1234 õuna" puhul oleks see "Tuhat kakssada kolmkümmend neli", kuid "Laps luges 1234" puhul "Üks, kaks, kolm, neli".
+Teksti analüüsimisel võetakse sisestatud tekst ja teisendatakse see sõnadeks, mida saab kasutada kõne genereerimiseks. Näiteks lause „Hello world” teisendamisel pole teksti analüüsi vaja, sest need kaks sõna saab kõneks teisendada. Kui aga sisend on „1234”, võib selle olenevalt kontekstist teisendada kas sõnadeks „üks tuhat kakssada kolmkümmend neli” või „üks, kaks, kolm, neli”. Lauses „Mul on 1234 õuna” oleks sobiv „üks tuhat kakssada kolmkümmend neli”, kuid lauses „Laps luges 1234” oleks sobiv „üks, kaks, kolm, neli”.
 
-Sõnade loomine varieerub mitte ainult keele, vaid ka selle keele piirkonna järgi. Näiteks Ameerika inglise keeles on 120 "One hundred twenty", Briti inglise keeles aga "One hundred and twenty", kus "and" lisatakse sadade järel.
+Tekitatud sõnad sõltuvad nii keelest kui ka selle keele piirkondlikust variandist. Näiteks öeldakse Ameerika inglise keeles 120 kohta „One hundred twenty”, Briti inglise keeles aga „One hundred and twenty”, kus sadade järel kasutatakse sõna „and”.
 
-✅ Mõned muud näited, mis vajavad teksti analüüsi, hõlmavad "in" kui tolli lühendit ja "st" kui pühaku või tänava lühendit. Kas oskad oma keeles tuua näiteid sõnadest, mis on kontekstita mitmetähenduslikud?
+✅ Veel näiteid, mis vajavad teksti analüüsi: „in” kui sõna „inch” lühend ning „st” kui sõnade „saint” ja „street” lühend. Kas oskate oma keeles tuua näiteid sõnadest, mille tähendus on ilma kontekstita mitmetimõistetav?
 
-Kui sõnad on määratletud, saadetakse need keeleliseks analüüsiks.
+Kui sõnad on kindlaks määratud, saadetakse need keelelisele analüüsile.
 
 ### Keeleline analüüs
 
-Keeleline analüüs jaotab sõnad fonemideks. Fonemid sõltuvad mitte ainult kasutatud tähtedest, vaid ka teistest sõna tähtedest. Näiteks inglise keeles on 'a' heli sõnades 'car' ja 'care' erinev. Inglise keeles on 26 tähestiku tähe jaoks 44 erinevat fonemi, millest mõned jagatakse erinevate tähtede vahel, näiteks sama fonem sõnade 'circle' ja 'serpent' alguses.
+Keeleline analüüs jagab sõnad foneemideks. Foneemid ei sõltu ainult kasutatud tähtedest, vaid ka sõna teistest tähtedest. Näiteks inglise keeles kõlab täht „a” sõnades „car” ja „care” erinevalt. Inglise keeles on tähestiku 26 tähe jaoks 44 erinevat foneemi; osa neist on ühised mitmele tähele, näiteks sama foneem, millega algavad sõnad „circle” ja „serpent”.
 
-✅ Uuri: Millised on sinu keele fonemid?
+✅ Uurige järele: millised on teie keele foneemid?
 
-Kui sõnad on muudetud fonemideks, vajavad need täiendavat teavet intonatsiooni jaoks, kohandades tooni või kestust sõltuvalt kontekstist. Näiteks inglise keeles saab kõrgendatud tooniga muuta lause küsimuseks, tõstes viimase sõna tooni.
+Kui sõnad on foneemideks teisendatud, tuleb neile lisada andmeid intonatsiooni kohta ning kohandada tooni või kestust vastavalt kontekstile. Näiteks saab inglise keeles lause küsimuseks muuta helikõrguse tõstmisega; viimase sõna kõrgem toon viitab küsimusele.
 
-Näiteks - lause "Sul on õun" on väide, mis ütleb, et sul on õun. Kui tooni tõsta lõpus, tõstes sõna "õun" tooni, muutub see küsimuseks "Sul on õun?", küsides, kas sul on õun. Keeleline analüüs peab kasutama küsimärki lõpus, et otsustada tooni tõstmist.
+Näiteks lause „You have an apple” on väide, et teil on õun. Kui lause lõpus helikõrgus tõuseb ja sõna „apple” öeldakse kõrgema tooniga, muutub see küsimuseks „You have an apple?”, millega küsitakse, kas teil on õun. Keeleline analüüs peab helikõrguse tõstmise otsustamiseks arvestama lause lõpus oleva küsimärgiga.
 
-Kui fonemid on genereeritud, saadetakse need helivormi genereerimiseks, et luua heliväljund.
+Kui foneemid on loodud, saab need heli väljundiks muutmiseks saata lainekuju genereerimise etappi.
 
-### Helivormi genereerimine
+### Lainekuju genereerimine
 
-Esimesed elektroonilised teksti kõneks süsteemid kasutasid iga fonemi jaoks ühte helisalvestust, mis viis väga monotoonsete, robotilaadsete häälteni. Keeleline analüüs genereeris fonemid, need laaditi helide andmebaasist ja ühendati, et luua heli.
+Esimestes elektroonilistes teksti kõneks teisendamise süsteemides kasutati iga foneemi jaoks eraldi helisalvestist, mistõttu kõlasid hääled väga monotoonselt ja robotlikult. Keeleline analüüs tekitas foneemid, mis laaditi helide andmebaasist ja ühendati heli moodustamiseks kokku.
 
-✅ Uuri: Leia helisalvestusi varajastest kõnesünteesi süsteemidest. Võrdle neid kaasaegsete kõnesünteesi süsteemidega, nagu nutikates assistentides kasutatavad.
+✅ Uurige järele: leidke varaste kõnesünteesi süsteemide helisalvestisi. Võrrelge neid tänapäevase kõnesünteesiga, näiteks nutikates assistentides kasutatavaga.
 
-Kaasaegsem helivormi genereerimine kasutab ML-mudeleid, mis on ehitatud süvaõppe abil (väga suured närvivõrgud, mis toimivad sarnaselt ajurakkudele), et luua loomulikuma kõlaga hääli, mis võivad olla eristamatud inimhäältest.
+Tänapäevasem lainekuju genereerimine kasutab süvaõppe abil loodud ML-mudeleid (väga suuri närvivõrke, mis toimivad sarnaselt aju neuronitega) et luua loomulikumalt kõlavaid hääli, mida ei pruugi inimhäälest eristada.
 
-> 💁 Mõned neist ML-mudelitest saab ümber treenida, et kõlada nagu päris inimesed. See tähendab, et hääle kasutamine turvasüsteemina, mida pangad üha enam proovivad, ei ole enam hea idee, kuna igaüks, kellel on mõneminutiline salvestus sinu häälest, saab sind jäljendada.
+> 💁 Mõnda neist ML-mudelitest saab ülekandeõppe abil ümber treenida nii, et need kõlaksid nagu päris inimesed. Seetõttu pole hääle kasutamine turvasüsteemina enam hea mõte, kuigi pangad püüavad seda üha sagedamini teha: igaüks, kellel on mõne minuti pikkune salvestis teie häälest, võib teid jäljendada.
 
-Need suured ML-mudelid treenitakse, et kombineerida kõik kolm sammu end-to-end kõnesünteesijateks.
+Neid suuri ML-mudeleid treenitakse ühendama kõik kolm sammu terviklikeks kõnesünteesijateks.
 
 ## Taimeri seadistamine
 
-Taimeri seadistamiseks peab sinu IoT-seade kutsuma serverless-koodi abil loodud REST-lõpp-punkti ja kasutama saadud sekundite arvu taimeri seadistamiseks.
+Taimeri seadistamiseks peab teie IoT-seade kutsuma serverita koodi abil loodud REST-lõpp-punkti ning seadistama saadud sekundite arvu põhjal taimeri.
 
-### Ülesanne - kutsu serverless-funktsiooni, et saada taimeri aeg
+### Ülesanne – kutsuge serverita funktsioon taimeri kestuse saamiseks
 
-Järgi vastavat juhendit, et kutsuda REST-lõpp-punkti oma IoT-seadmest ja seadistada taimer vajalikuks ajaks:
+Järgige sobivat juhendit, et kutsuda IoT-seadmest REST-lõpp-punkti ja seadistada vajalikuks ajaks taimer:
 
-* [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Üheplaadiarvuti - Raspberry Pi/virtuaalne IoT-seade](single-board-computer-set-timer.md)
+* [Arduino – Wio Terminal](wio-terminal-set-timer.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne IoT-seade](single-board-computer-set-timer.md)
 
-## Teksti teisendamine kõneks
+## Teksti kõneks teisendamine
 
-Sama kõneteenust, mida kasutasid kõne tekstiks teisendamiseks, saab kasutada teksti tagasi kõneks teisendamiseks, mida saab esitada IoT-seadme kõlari kaudu. Tekst, mida soovitakse teisendada, saadetakse kõneteenusele koos vajaliku helitüübiga (näiteks näidissagedus) ja tagastatakse binaarandmed, mis sisaldavad heli.
+Sama kõneteenust, mida kasutasite kõne tekstiks teisendamiseks, saab kasutada ka teksti kõneks teisendamiseks ning heli saab esitada IoT-seadme kõlarist. Teisendatav tekst saadetakse kõneteenusele koos soovitud helitüübiga (näiteks diskreetimissagedusega)ning tagastatakse heli sisaldavad binaarandmed.
 
-Selle päringu saatmisel kasutatakse *Kõnesünteesi märgistuskeelt* (SSML), XML-põhist märgistuskeelt kõnesünteesi rakenduste jaoks. See määratleb mitte ainult teksti, mida tuleb teisendada, vaid ka teksti keele, kasutatava hääle ja võib isegi määratleda kiiruse, helitugevuse ja tooni mõne või kõigi sõnade jaoks tekstis.
+Selle päringu saatmisel kasutatakse *kõnesünteesi märgistuskeelt* (SSML-i), mis on XML-põhine märgistuskeel kõnesünteesirakenduste jaoks. Sellega määratakse lisaks teisendatavale tekstile ka teksti keel ja kasutatav hääl ning mõne või kõigi sõnade kiirus, helitugevus ja helikõrgus.
 
-Näiteks see SSML määratleb päringu, et teisendada tekst "Sinu 3-minutiline ja 5-sekundiline taimer on seatud" kõneks, kasutades Briti inglise häält nimega `en-GB-MiaNeural`.
+Näiteks määratleb see SSML-i päringu, millega teisendatakse tekst „Your 3 minute 5 second time has been set” kõneks, kasutades Briti inglise keele häält nimega `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,37 +97,39 @@ Näiteks see SSML määratleb päringu, et teisendada tekst "Sinu 3-minutiline j
 </speak>
 ```
 
-> 💁 Enamikul teksti kõneks süsteemidel on mitu häält erinevate keelte jaoks, asjakohaste aktsentidega, nagu Briti inglise hääl inglise aktsendiga ja Uus-Meremaa inglise hääl Uus-Meremaa aktsendiga.
+> 💁 Enamikul teksti kõneks teisendamise süsteemidel on eri keelte jaoks mitu häält ja sobivad aktsendid, näiteks inglise aktsendiga Briti inglise keele hääl ning Uus-Meremaa aktsendiga Uus-Meremaa inglise keele hääl.
 
-### Ülesanne - teksti teisendamine kõneks
+### Ülesanne – teisendage tekst kõneks
 
-Tee läbi vastav juhend, et teisendada tekst kõneks oma IoT-seadme abil:
+Järgige sobivat juhendit, et teisendada IoT-seadme abil tekst kõneks:
 
-* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Üheplaadiarvuti - Raspberry Pi](pi-text-to-speech.md)
-* [Üheplaadiarvuti - Virtuaalne seade](virtual-device-text-to-speech.md)
+* [Arduino – Wio Terminal](wio-terminal-text-to-speech.md)
+* [Üheplaadiarvuti – Raspberry Pi](pi-text-to-speech.md)
+* [Üheplaadiarvuti – virtuaalseade](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Väljakutse
 
-SSML võimaldab muuta, kuidas sõnu kõneldakse, näiteks lisades rõhku teatud sõnadele, lisades pause või muutes tooni. Proovi mõnda neist, saates oma IoT-seadmest erinevat SSML-i ja võrreldes väljundit. Saad rohkem lugeda SSML-i kohta, sealhulgas kuidas muuta sõnade kõnelemise viisi, [Kõnesünteesi märgistuskeele (SSML) versioon 1.1 spetsifikatsioonist World Wide Web konsortsiumilt](https://www.w3.org/TR/speech-synthesis11/).
+SSML-i abil saab muuta sõnade kõlamist, näiteks rõhutada teatud sõnu, lisada pause või muuta helikõrgust. Proovige neid võimalusi, saates IoT-seadmest erinevaid SSML-sõnumeid ja võrreldes väljundit. SSML-i kohta, sealhulgas sõnade kõlamise muutmise kohta, saate rohkem lugeda [kõnesünteesi märgistuskeele (SSML-i) World Wide Web Consortiumi spetsifikatsiooni versioonist 1.1](https://www.w3.org/TR/speech-synthesis11/).
 
-## Pärast loengu viktoriin
+## Loengujärgne viktoriin
 
-[Pärast loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-* Loe rohkem kõnesünteesi kohta [kõnesünteesi lehelt Wikipedias](https://wikipedia.org/wiki/Speech_synthesis)
-* Loe rohkem, kuidas kurjategijad kasutavad kõnesünteesi raha varastamiseks, [võltsitud hääled aitavad küberkurjategijatel raha varastada artiklist BBC uudistes](https://www.bbc.com/news/technology-48908736)
-* Uuri rohkem riske, mis tekivad häälnäitlejatele nende hääle sünteesitud versioonidest, [artiklist Vice'is TikToki kohtuasja kohta, mis toob esile, kuidas AI kahjustab häälnäitlejaid](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Lugege kõnesünteesi kohta lisaks [Vikipeedia kõnesünteesi lehelt](https://wikipedia.org/wiki/Speech_synthesis)
+* Lugege lisaks selle kohta, kuidas kurjategijad kasutavad kõnesünteesi varastamiseks [BBC Newsi loost „Fake voices 'help cyber crooks steal cash'”](https://www.bbc.com/news/technology-48908736)
+* Lugege lisaks sünteesitud häältega kaasnevate ohtude kohta häälnäitlejatele [Vice’i artiklist „This TikTok lawsuit is highlighting how AI is screwing over voice actors”](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
-## Ülesanne
+## Kodutöö
 
-[Tühista taimer](assignment.md)
+[Taimeri tühistamine](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

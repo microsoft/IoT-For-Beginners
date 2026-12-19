@@ -1,14 +1,14 @@
 # Text to speech - Wio Terminal
 
-For dis part of di lesson, you go change text to speech so e go fit give spoken feedback.
+For this part of the lesson, you go convert text to speech to give spoken feedback.
 
 ## Text to speech
 
-Di speech services SDK wey you use for di last lesson to change speech to text fit also change text back to speech.
+The speech services SDK wey you use for the last lesson to convert speech to text fit also convert text back to speech.
 
 ## Get list of voices
 
-When you dey request speech, you go need provide di voice wey you wan use because speech fit dey generate with different voices. Each language get different voices wey e support, and you fit get di list of voices wey dey available for each language from di speech services SDK. But di microcontroller get limitation - di call wey go get di list of voices wey text to speech services support na JSON document wey big reach 77KB, e too big to process for Wio Terminal. As at di time wey dem write dis, di full list get 215 voices, each one dey define with JSON document like dis:
+When you dey request speech, you need to provide the voice wey you wan use, because dem fit generate speech with plenty different voices. Each language get different voices, and you fit get the list of voices wey each language support from the speech services SDK. The limitations of microcontrollers show for here - the call to get the list of voices wey the text to speech services support na JSON document wey pass 77KB, e too big for Wio Terminal to process. As at the time wey dem write this, the full list get 215 voices, and dem define each one with JSON document like this:
 
 ```json
 {
@@ -33,32 +33,32 @@ When you dey request speech, you go need provide di voice wey you wan use becaus
 }
 ```
 
-Dis JSON na for di **Aria** voice, wey get plenty voice styles. Wetin you need when you dey change text to speech na di shortname, `en-US-AriaNeural`.
+This JSON na for the **Aria** voice, wey get plenty voice styles. The only thing wey you need when you dey convert text to speech na the shortname, `en-US-AriaNeural`.
 
-Instead make you download and decode di whole list for your microcontroller, you go need write serverless code wey go retrieve di list of voices for di language wey you dey use, and call am from your Wio Terminal. Your code fit then pick di correct voice from di list, like di first one wey e see.
+Instead of downloading and decoding this whole list for your microcontroller, you go need write some more serverless code to collect the list of voices for the language wey you dey use, then call am from your Wio Terminal. Your code fit then choose correct voice from the list, like the first one wey e find.
 
 ### Task - create serverless function to get list of voices
 
-1. Open your `smart-timer-trigger` project for VS Code, and open di terminal make sure say di virtual environment dey activated. If e no dey, kill di terminal and create am again.
+1. Open your `smart-timer-trigger` project for VS Code, then open the terminal and make sure say the virtual environment don activate. If e never activate, close the terminal and create am again.
 
-1. Open di `local.settings.json` file and add di settings for di speech API key and location:
+1. Open the `local.settings.json` file and add settings for the speech API key and location:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Replace `<key>` with di API key for your speech service resource. Replace `<location>` with di location wey you use when you create di speech service resource.
+    Replace `<key>` with the API key for your speech service resource. Replace `<location>` with the location wey you use when you create the speech service resource.
 
-1. Add new HTTP trigger to dis app wey dem call `get-voices` using dis command from inside di VS Code terminal for di root folder of di functions app project:
+1. Add new HTTP trigger to this app wey dem call `get-voices` with this command from inside the VS Code terminal for the root folder of the functions app project:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Dis one go create HTTP trigger wey dem call `get-voices`.
+    This one go create HTTP trigger wey dem call `get-voices`.
 
-1. Replace di content of di `__init__.py` file for di `get-voices` folder with dis:
+1. Replace the contents of the `__init__.py` file wey dey inside the `get-voices` folder with this:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Instead make you download and decode di whole list for your microcontroller, you
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Dis code dey make HTTP request to di endpoint wey go get di voices. Di voices list na big JSON block wey get voices for all languages, so di voices for di language wey dem pass for di request body go dey filter out, then di shortname go dey extract and return as JSON list. Di shortname na di value wey you need to change text to speech, so na only dis value dem go return.
+    This code dey make HTTP request to the endpoint to get the voices. This voices list na big JSON block wey get voices for all languages, so e go filter out the voices for the language wey dem pass inside the request body, then extract the shortname and return am as JSON list. The shortname na the value wey you need to convert text to speech, so na only this value dem go return.
 
-    > 💁 You fit change di filter as you like to select di voices wey you want.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Dis one go reduce di size of di data from 77KB (as at di time wey dem write am), to smaller JSON document. Example, for US voices na 408 bytes.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Run your function app locally. You fit then call am using tool like curl di same way wey you test your `text-to-timer` HTTP trigger. Make sure say you pass your language as JSON body:
+1. Run your function app for your computer. You fit then call am with tool like curl the same way wey you test your `text-to-timer` HTTP trigger. Make sure say you pass your language as JSON body:
 
     ```json
     {
@@ -105,23 +105,23 @@ Instead make you download and decode di whole list for your microcontroller, you
 
     Replace `<language>` with your language, like `en-GB`, or `zh-CN`.
 
-> 💁 You fit find dis code for di [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
+> 💁 You fit find this code for the [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
 
-### Task - retrieve di voice from your Wio Terminal
+### Task - collect the voice from your Wio Terminal
 
-1. Open di `smart-timer` project for VS Code if e never open.
+1. Open the `smart-timer` project for VS Code if e never open already.
 
-1. Open di `config.h` header file and add di URL for your function app:
+1. Open the `config.h` header file and add the URL for your function app:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Replace `<URL>` with di URL for di `get-voices` HTTP trigger for your function app. Dis one go be di same as di value for `TEXT_TO_TIMER_FUNCTION_URL`, but di function name go be `get-voices` instead of `text-to-timer`.
+    Replace `<URL>` with the URL for the `get-voices` HTTP trigger for your function app. E go be the same as the value for `TEXT_TO_TIMER_FUNCTION_URL`, but the function name go be `get-voices` instead of `text-to-timer`.
 
-1. Create new file for di `src` folder wey dem call `text_to_speech.h`. Dis one go dey use to define class wey go change text to speech.
+1. Create new file inside the `src` folder and call am `text_to_speech.h`. You go use am to define class wey go convert text to speech.
 
-1. Add di following include directives to di top of di new `text_to_speech.h` file:
+1. Add these include directives for the top of the new `text_to_speech.h` file:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Instead make you download and decode di whole list for your microcontroller, you
     #include "speech_to_text.h"
     ```
 
-1. Add di following code below dis to declare di `TextToSpeech` class, along with instance wey fit dey use for di rest of di application:
+1. Add this code underneath to declare the `TextToSpeech` class, together with one instance wey the rest of the application fit use:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Instead make you download and decode di whole list for your microcontroller, you
     TextToSpeech textToSpeech;
     ```
 
-1. To call your functions app, you go need declare WiFi client. Add dis one to di `private` section of di class:
+1. To call your functions app, you need to declare WiFi client. Add this to the `private` section of the class:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. For di `private` section, add field for di selected voice:
+1. For the `private` section, add field for the voice wey dem select:
 
     ```cpp
     String _voice;
     ```
 
-1. For di `public` section, add `init` function wey go get di first voice:
+1. For the `public` section, add one `init` function wey go get the first voice:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Instead make you download and decode di whole list for your microcontroller, you
     }
     ```
 
-1. To get di voices, JSON document go need dey send to di function app with di language. Add dis code to di `init` function to create dis JSON document:
+1. To get the voices, you need to send JSON document wey get the language to the function app. Add this code to the `init` function to create this JSON document:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Instead make you download and decode di whole list for your microcontroller, you
     serializeJson(doc, body);
     ```
 
-1. Next create `HTTPClient`, then use am call di functions app to get di voices, post di JSON document:
+1. Next, create an `HTTPClient`, then use am to call the functions app to get the voices by posting the JSON document:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Instead make you download and decode di whole list for your microcontroller, you
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Below dis add code to check di response code, and if e be 200 (success), then extract di list of voices, retrieve di first one from di list:
+1. Under this, add code to check the response code, and if e na 200 (success), then extract the list of voices and get the first one from the list:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Instead make you download and decode di whole list for your microcontroller, you
     }
     ```
 
-1. After dis, end di HTTP client connection:
+1. After this, end the HTTP client connection:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Open di `main.cpp` file, and add di following include directive for di top to include dis new header file:
+1. Open the `main.cpp` file, then add this include directive for the top to include this new header file:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. For di `setup` function, under di call to `speechToText.init();`, add dis one to initialize di `TextToSpeech` class:
+1. For the `setup` function, underneath the call to `speechToText.init();`, add this to initialize the `TextToSpeech` class:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Build dis code, upload am to your Wio Terminal and test am through di serial monitor. Make sure say your function app dey run.
+1. Build this code, upload am to your Wio Terminal, then test am through the serial monitor. Make sure say your function app dey run.
 
-    You go see di list of available voices wey di function app return, along with di selected voice.
+    You go see the list of voices wey dey available come back from the function app, together with the voice wey dem select.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Instead make you download and decode di whole list for your microcontroller, you
     Ready.
     ```
 
-## Change text to speech
+## Convert text to speech
 
-Once you get voice wey you wan use, e fit dey use to change text to speech. Di same memory limitation wey dey with voices also dey apply when you dey change speech to text, so you go need write di speech to SD card make e ready to play over di ReSpeaker.
+Once you get voice wey you wan use, you fit use am to convert text to speech. The same memory limitations wey affect voices still apply when you dey convert speech to text, so you go need write the speech to SD card, ready to play am through the ReSpeaker.
 
-> 💁 For di earlier lessons for dis project, you use flash memory to store speech wey microphone capture. Dis lesson dey use SD card because e dey easier to play audio from am using di Seeed audio libraries.
+> 💁 For earlier lessons for this project, you use flash memory to store speech wey microphone capture. This lesson dey use SD card because e dey easier to play audio from am with the Seeed audio libraries.
 
-Another limitation dey wey you go need consider, na di available audio data from di speech service, and di formats wey di Wio Terminal dey support. Unlike full computers, audio libraries for microcontrollers fit dey very limited for di audio formats wey dem dey support. Example, di Seeed Arduino Audio library wey fit play sound over di ReSpeaker only dey support audio wey get 44.1KHz sample rate. Di Azure speech services fit provide audio for plenty formats, but none of dem dey use dis sample rate, dem only dey provide 8KHz, 16KHz, 24KHz and 48KHz. Dis mean say di audio go need re-sample to 44.1KHz, something wey go need more resources wey di Wio Terminal no get, especially memory.
+Another limitation wey you need consider na the audio data wey the speech service get available, and the formats wey Wio Terminal support. Unlike full computers, audio libraries for microcontrollers fit support only few audio formats. For example, the Seeed Arduino Audio library wey fit play sound through the ReSpeaker only support audio with 44.1KHz sample rate. Azure speech services fit provide audio for different formats, but none of dem use this sample rate; na only 8KHz, 16KHz, 24KHz and 48KHz dem provide. This mean say dem need re-sample the audio to 44.1KHz, but Wio Terminal no get enough resources for that, especially memory.
 
-When you need manipulate data like dis, e better make you use serverless code, especially if di data dey come through web call. Di Wio Terminal fit call serverless function, pass di text wey e wan change, and di serverless function fit call di speech service to change text to speech, as well as re-sample di audio to di sample rate wey e need. E fit then return di audio for di form wey di Wio Terminal need to store am for di SD card and play am over di ReSpeaker.
+When you need to change data like this, e dey better to use serverless code, especially if the data come through web call. Wio Terminal fit call serverless function and pass the text wey e need convert. The serverless function fit call the speech service to convert text to speech, and also re-sample the audio to the sample rate wey dem need. E fit then return the audio for the format wey Wio Terminal need, so e fit store am for SD card and play am through the ReSpeaker.
 
-### Task - create serverless function to change text to speech
+### Task - create serverless function to convert text to speech
 
-1. Open your `smart-timer-trigger` project for VS Code, and open di terminal make sure say di virtual environment dey activated. If e no dey, kill di terminal and create am again.
+1. Open your `smart-timer-trigger` project for VS Code, then open the terminal and make sure say the virtual environment don activate. If e never activate, close the terminal and create am again.
 
-1. Add new HTTP trigger to dis app wey dem call `text-to-speech` using dis command from inside di VS Code terminal for di root folder of di functions app project:
+1. Add new HTTP trigger to this app wey dem call `text-to-speech` with this command from inside the VS Code terminal for the root folder of the functions app project:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Dis one go create HTTP trigger wey dem call `text-to-speech`.
+    This one go create HTTP trigger wey dem call `text-to-speech`.
 
-1. Di [librosa](https://librosa.org) Pip package get functions to re-sample audio, so add dis one to di `requirements.txt` file:
+1. The [librosa](https://librosa.org) Pip package get functions to re-sample audio, so add am to the `requirements.txt` file:
 
     ```sh
     librosa
     ```
 
-    Once you don add am, install di Pip packages using dis command from di VS Code terminal:
+    After you add am, install the Pip packages with this command from the VS Code terminal:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ If you dey use Linux, including Raspberry Pi OS, you fit need install `libsndfile` with dis command:
+    > ⚠️ If you dey use Linux, including Raspberry Pi OS, you fit need install `libsndfile` with this command:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. To change text to speech, you no fit use di speech API key directly, instead you go need request access token, use di API key to authenticate di access token request. Open di `__init__.py` file from di `text-to-speech` folder and replace all di code inside am with dis:
+1. To convert text to speech, you no fit use the speech API key directly. Instead, you need request access token, and use the API key to authenticate the access token request. Open the `__init__.py` file from the `text-to-speech` folder and replace all the code inside with this:
 
     ```python
     import io
@@ -313,9 +313,9 @@ When you need manipulate data like dis, e better make you use serverless code, e
         return str(response.text)
     ```
 
-    Dis one dey define constants for di location and speech key wey dem go read from di settings. E then dey define di `get_access_token` function wey go retrieve access token for di speech service.
+    This one dey define constants for the location and speech key wey e go read from the settings. E then dey define the `get_access_token` function wey go collect access token for the speech service.
 
-1. Below dis code, add di following:
+1. Add this underneath this code:
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@ When you need manipulate data like dis, e better make you use serverless code, e
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Dis one dey define di HTTP trigger wey dey change di text to speech. E dey extract di text wey e wan change, di language and di voice from di JSON body wey dem set for di request, build some SSML to request di speech, then call di REST API wey dey authenticate using di access token. Dis REST API call dey return di audio wey dem encode as 16-bit, 48KHz mono WAV file, wey di value of `playback_format` dey define, wey dem send to di REST API call.
+    This one dey define the HTTP trigger wey dey convert text to speech. E dey get the text wey dem need convert, the language and the voice from the JSON body wey dem set for the request, build some SSML to request the speech, then call the correct REST API and authenticate with the access token. This REST API call dey return the audio encoded as 16-bit, 48KHz mono WAV file, wey the value of `playback_format`dey define, and dem send am to the REST API call.
 
-    Dis one then dey re-sample by `librosa` from sample rate of 48KHz to sample rate of 44.1KHz, then dis audio dey save to binary buffer wey dem go return.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Run your function app locally, or deploy am to di cloud. You fit then call am using tool like curl di same way wey you test your `text-to-timer` HTTP trigger. Make sure say you pass di language, voice and text as di JSON body:
+1. Run your function app for your computer, or deploy am to cloud. You fit then call am with tool like curl the same way wey you test your `text-to-timer` HTTP trigger. Make sure say you pass the language, voice and text as the JSON body:
 
     ```json
     {
@@ -366,9 +366,9 @@ When you need manipulate data like dis, e better make you use serverless code, e
     }
     ```
 
-    Replace `<language>` with your language, like `en-GB`, or `zh-CN`. Replace `<voice>` with di voice wey you wan use. Replace `<text>` with di text wey you wan change to speech. You fit save di output to file and play am with any audio player wey fit play WAV files.
+    Replace `<language>` with your language, like `en-GB`, or `zh-CN`. Replace `<voice>` with the voice wey you wan use. Replace `<text>` with the text wey you wan convert to speech. You fit save the output to file and play am with any audio player wey fit play WAV files.
 
-    Example, to change "Hello" to speech using US English with di Jenny Neural voice, with di function app wey dey run locally, you fit use dis curl command:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ When you need manipulate data like dis, e better make you use serverless code, e
          }'
     ```
 
-    Dis one go save di audio to `hello.wav` for di current directory.
+    This one go save the audio to `hello.wav` for the current directory.
 
-> 💁 You fit find dis code for di [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
+> 💁 You fit find this code for the [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) folder.
 
-### Task - retrieve di speech from your Wio Terminal
+### Task - collect the speech from your Wio Terminal
 
-1. Open di `smart-timer` project for VS Code if e never open.
+1. Open the `smart-timer` project for VS Code if e never open already.
 
-1. Open di `config.h` header file and add di URL for your function app:
+1. Open the `config.h` header file and add the URL for your function app:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Replace `<URL>` with di URL for di `text-to-speech` HTTP trigger for your function app. Dis one go be di same as di value for `TEXT_TO_TIMER_FUNCTION_URL`, but di function name go be `text-to-speech` instead of `text-to-timer`.
+    Replace `<URL>` with the URL for the `text-to-speech` HTTP trigger for your function app. E go be the same as the value for `TEXT_TO_TIMER_FUNCTION_URL`, but the function name go be `text-to-speech` instead of `text-to-timer`.
 
-1. Open di `text_to_speech.h` header file, and add di following method to di `public` section of di `TextToSpeech` class:
+1. Open the `text_to_speech.h` header file, then add this method to the `public` section of the `TextToSpeech` class:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ When you need manipulate data like dis, e better make you use serverless code, e
     }
     ```
 
-1. To di `convertTextToSpeech` method, add di following code to create di JSON wey go send to di function app:
+1. For the `convertTextToSpeech` method, add this code to create the JSON wey you go send to the function app:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ When you need manipulate data like dis, e better make you use serverless code, e
     serializeJson(doc, body);
     ```
 
-    Dis one dey write di language, voice and text to di JSON document, then serialize am to string.
+    This one dey write the language, voice and text to the JSON document, then serialize am to string.
 
-1. Below dis, add di following code to call di function app:
+1. Under this, add this code to call the function app:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ When you need manipulate data like dis, e better make you use serverless code, e
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Dis one dey create HTTPClient, then make POST request using di JSON document to di text to speech HTTP trigger.
+    This one dey create HTTPClient, then make POST request with the JSON document to the text to speech HTTP trigger.
 
-1. If di call work, di raw binary data wey di function app call return fit dey stream to file for di SD card. Add dis code to do dis:
+1. If the call work, you fit stream the raw binary data wey the function app call return to file for the SD card. Add this code to do am:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,33 +446,33 @@ When you need manipulate data like dis, e better make you use serverless code, e
     }
     ```
 
-    Dis code dey check di response, and if e be 200 (success), di binary data dey stream to file for di root of di SD Card wey dem call `SPEECH.WAV`.
+    This code dey check the response, and if e na 200 (success), e go stream the binary data to file for the root of the SD Card wey dem call `SPEECH.WAV`.
 
-1. For di end of dis method, close di HTTP connection:
+1. For the end of this method, close the HTTP connection:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Di text wey you wan talk fit now turn to audio. For di `main.cpp` file, add dis line for di end of di `say` function to turn di text wey you wan talk to audio:
+1. Di text wey dem go talk fit now turn to audio. Inside di `main.cpp` file, add dis line for di end of di `say` function wey go convert di text wey dem wan talk to audio:
 
     ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Task - play audio from your Wio Terminal
+### Task - make Wio Terminal play audio
 
-**E go soon ready**
+**E dey come soon**
 
-## How to carry your functions app go cloud
+## Deploy your functions app to cloud
 
-Di reason why we dey run di functions app for local na because di `librosa` Pip package for linux get one dependency wey dey need one library wey no dey install by default, and you go need install am before di function app fit run. Function apps no dey use server - you no fit manage server by yourself, so you no fit install dis library before di app go run.
+Di reason why dem dey run di functions app for local na bikos di `librosa` Pip package for Linux depend on one library wey no dey installed by default, and dem need install am before di function app fit run. Function apps dey serverless - no servers dey wey you fit manage by yourself, so you no fit install dis library ahead of time.
 
-Di way to do am na to carry your functions app go cloud by using Docker container. Dis container go dey deploy by di cloud anytime e need to start new instance of your function app (like if di demand don pass di resources wey dey available, or if di function app never dey use for some time and dem don close am).
+Instead, you fit do dis by deploying your functions app with Docker container. Di cloud dey deploy dis container anytime e need to start new instance of your function app (like when demand pass di resources wey dey available, or if dem never use di function app for some time and e don shut down).
 
-You fit find di instructions to set up function app and deploy am with Docker for di [create a function on Linux using a custom container documentation on Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+You fit find di instructions to set up function app and deploy am through Docker for di [documentation about how to create function on Linux with custom container for Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Once you don deploy am, you fit move your Wio Terminal code to fit access dis function:
+Once dem don deploy am, you fit change your Wio Terminal code make e access dis function:
 
 1. Add di Azure Functions certificate to `config.h`:
 
@@ -511,11 +511,11 @@ Once you don deploy am, you fit move your Wio Terminal code to fit access dis fu
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Change all di `<WiFiClient.h>` to `<WiFiClientSecure.h>`.
+1. Change all includes of `<WiFiClient.h>` to `<WiFiClientSecure.h>`.
 
-1. Change all di `WiFiClient` fields to `WiFiClientSecure`.
+1. Change all `WiFiClient` fields to `WiFiClientSecure`.
 
-1. For every class wey get `WiFiClientSecure` field, add one constructor and set di certificate for dat constructor:
+1. For every class wey get one `WiFiClientSecure` field, add constructor and set di certificate inside dat constructor:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -524,6 +524,6 @@ Once you don deploy am, you fit move your Wio Terminal code to fit access dis fu
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for di language wey dem write am first na di main source wey you go trust. For important information, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

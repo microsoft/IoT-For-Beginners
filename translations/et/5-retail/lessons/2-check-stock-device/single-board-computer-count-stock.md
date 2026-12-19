@@ -1,22 +1,22 @@
-# Loenda varusid oma IoT-seadmest - Virtuaalne IoT-riistvara ja Raspberry Pi
+# Loenda laoseisu oma asjade interneti seadme abil – virtuaalne asjade interneti riistvara ja Raspberry Pi
 
-Ennustuste ja nende piirdekastide kombinatsiooni saab kasutada varude loendamiseks pildil.
+Ennustusi ja nende piirdekaste kombineerides saab pildil olevaid kaupu loendada
 
-## Näita piirdekaste
+## Kuva piirdekastid
 
-Kasulikuks silumiseks saate mitte ainult piirdekastid välja printida, vaid ka need joonistada pildile, mis salvestati kettale pildi jäädvustamisel.
+Kasuliku silumisvõttena saad piirdekastid mitte ainult välja printida, vaid ka joonistada need pildile, mis salvestati pildi jäädvustamisel kettale.
 
-### Ülesanne - prindi piirdekastid
+### Ülesanne – kuva piirdekastid
 
-1. Veendu, et projekt `stock-counter` on avatud VS Code'is ja virtuaalne keskkond on aktiveeritud, kui kasutad virtuaalset IoT-seadet.
+1. Veendu, et `stock-counter` projekt oleks VS Code’is avatud ja virtuaalne keskkond aktiveeritud, kui kasutad virtuaalset asjade interneti seadet.
 
-1. Muuda `print`-lause `for`-tsüklis järgnevaks, et piirdekastid konsooli printida:
+1. Muuda `print` lauset `for` tsüklis nii, et see prindiks piirdekastid konsooli järgmiselt:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Käivita rakendus, suunates kaamera riiulil olevatele varudele. Piirdekastid prinditakse konsooli, kus vasak, ülemine, laius ja kõrgus väärtused jäävad vahemikku 0-1.
+1. Käivita rakendus, suunates kaamera riiulil olevate kaupade poole. Piirdekastid prinditakse konsooli; vasaku ja ülemise serva väärtused ning laius ja kõrgus on vahemikus 0–1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Kasulikuks silumiseks saate mitte ainult piirdekastid välja printida, vaid ka n
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Ülesanne - joonista piirdekastid pildile
+### Ülesanne – joonista pildile piirdekastid
 
-1. Pip-paketti [Pillow](https://pypi.org/project/Pillow/) saab kasutada piltidele joonistamiseks. Installi see järgmise käsuga:
+1. Pipi paketti [Pillow](https://pypi.org/project/Pillow/) saab kasutada piltidele joonistamiseks. Paigalda see järgmise käsuga:
 
     ```sh
     pip3 install pillow
     ```
 
-    Kui kasutad virtuaalset IoT-seadet, veendu, et käivitad selle aktiveeritud virtuaalses keskkonnas.
+    Kui kasutad virtuaalset asjade interneti seadet, käivita see kindlasti aktiveeritud virtuaalsest keskkonnast.
 
-1. Lisa järgmine import-lause `app.py` faili algusesse:
+1. Lisa järgmine import-lause faili `app.py` algusesse:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    See impordib koodi, mis on vajalik pildi redigeerimiseks.
+    See impordib pildi muutmiseks vajaliku koodi.
 
-1. Lisa järgmine kood `app.py` faili lõppu:
+1. Lisa faili `app.py` lõppu järgmine kood:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Kasulikuks silumiseks saate mitte ainult piirdekastid välja printida, vaid ka n
         im.save('image.jpg')
     ```
 
-    See kood avab varem salvestatud pildi redigeerimiseks. Seejärel tsüklis ennustuste kaudu saadakse piirdekastid ja arvutatakse alumine parempoolne koordinaat, kasutades piirdekasti väärtusi vahemikus 0-1. Need väärtused teisendatakse pildikoordinaatideks, korrutades vastava pildi mõõtmega. Näiteks, kui vasak väärtus oli 0.5 pildil, mis oli 600 pikslit lai, siis see teisendatakse 300-ks (0.5 x 600 = 300).
+    See kood avab varem salvestatud pildi muutmiseks. Seejärel käib kood ennustused läbi, hangib piirdekastid ja arvutab nende abil alumise parempoolse koordinaadi, kasutades väärtusi vahemikus 0–1. Seejärel teisendatakse need pildi koordinaatideks, korrutades vastava pildimõõtmega. Näiteks kui 600 piksli laiuse pildi vasaku serva väärtus oleks 0,5, teisendataks see väärtuseks 300 (0,5 × 600 = 300).
 
-    Iga piirdekast joonistatakse pildile punase joonega. Lõpuks salvestatakse redigeeritud pilt, kirjutades üle algse pildi.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Käivita rakendus, suunates kaamera riiulil olevatele varudele. Näed `image.jpg` faili VS Code'i failihalduris ja saad selle valida, et näha piirdekaste.
+1. Käivita rakendus, suunates kaamera riiulil olevate kaupade poole. Näed VS Code’i failihalduris `image.jpg` faili ja saad selle avada, et näha piirdekaste.
 
-    ![4 tomatipasta purki, mille ümber on piirdekastid](../../../../../translated_images/et/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 tomatipüree purki, iga purgi ümber piirdekast](../../../../../translated_images/et/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Loenda varusid
+## Loenda laoseisu
 
-Ülaltoodud pildil on piirdekastidel väike kattuvus. Kui see kattuvus oleks palju suurem, siis piirdekastid võivad viidata samale objektile. Objektide korrektseks loendamiseks tuleb ignoreerida kaste, millel on märkimisväärne kattuvus.
+Ülaltoodud pildil kattuvad piirdekastid veidi. Kui kattuvus oleks palju suurem, võiksid piirdekastid tähistada sama objekti. Objektide õigeks loendamiseks tuleb olulise kattuvusega kastid kõrvale jätta.
 
-### Ülesanne - loenda varusid, ignoreerides kattuvust
+### Ülesanne – loenda laoseisu kattuvust arvestades
 
-1. Pip-paketti [Shapely](https://pypi.org/project/Shapely/) saab kasutada kattuvuse arvutamiseks. Kui kasutad Raspberry Pi-d, pead esmalt installima teegi sõltuvuse:
+1. Pipi paketti [Shapely](https://pypi.org/project/Shapely/) saab kasutada lõikepindala arvutamiseks. Kui kasutad Raspberry Pi-d, pead esmalt paigaldama teegi sõltuvuse:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Installi Shapely Pip-pakett:
+1. Paigalda Pipi pakett Shapely:
 
     ```sh
     pip3 install shapely
     ```
 
-    Kui kasutad virtuaalset IoT-seadet, veendu, et käivitad selle aktiveeritud virtuaalses keskkonnas.
+    Kui kasutad virtuaalset asjade interneti seadet, käivita see kindlasti aktiveeritud virtuaalsest keskkonnast.
 
-1. Lisa järgmine import-lause `app.py` faili algusesse:
+1. Lisa järgmine import-lause faili `app.py` algusesse:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    See impordib koodi, mis on vajalik polügoonide loomiseks kattuvuse arvutamiseks.
+    See impordib kattuvuse arvutamiseks hulknurkade loomiseks vajaliku koodi.
 
-1. Lisa järgmine kood piirdekastide joonistamise koodi kohale:
+1. Lisa piirdekaste joonistava koodi ette järgmine kood:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    See määratleb protsentuaalse kattuvuse, mille korral piirdekastid loetakse samaks objektiks. 0.20 määratleb 20% kattuvuse.
+    See määrab lubatud kattuvuse protsendi, millest suurema kattuvuse korral loetakse piirdekastid samaks objektiks. Väärtus 0,20 tähistab 20% kattuvust.
 
-1. Shapely abil kattuvuse arvutamiseks tuleb piirdekastid teisendada Shapely polügoonideks. Lisa järgmine funktsioon selleks:
+1. Shapely abil kattuvuse arvutamiseks tuleb piirdekastid teisendada Shapely hulknurkadeks. Lisa selleks järgmine funktsioon:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Kasulikuks silumiseks saate mitte ainult piirdekastid välja printida, vaid ka n
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    See loob polügooni, kasutades ennustuse piirdekasti.
+    See loob ennustuse piirdekasti põhjal hulknurga.
 
-1. Kattuvate objektide eemaldamise loogika hõlmab kõigi piirdekastide võrdlemist ja kui mõni ennustuste paaril on piirdekastid, mis kattuvad rohkem kui määratud lävi, kustutatakse üks ennustus. Kõigi ennustuste võrdlemiseks võrreldakse ennustust 1 ennustustega 2, 3, 4 jne, seejärel ennustust 2 ennustustega 3, 4 jne. Järgmine kood teeb seda:
+1. Kattuvate objektide eemaldamise loogika võrdleb kõiki piirdekaste ja kustutab ühe ennustustest, kui mõne ennustustepaari piirdekastide kattuvus ületab läviväärtuse. Kõigi ennustuste võrdlemiseks võrdle ennustust 1 ennustustega 2, 3, 4 jne, seejärel ennustust 2 ennustustega 3, 4 jne. Järgmine kood teeb seda:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Kasulikuks silumiseks saate mitte ainult piirdekastid välja printida, vaid ka n
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Kattuvus arvutatakse Shapely `Polygon.intersection` meetodiga, mis tagastab polügooni, millel on kattuvus. Ala arvutatakse seejärel sellest polügoonist. Kattuvuse lävi ei ole absoluutväärtus, vaid peab olema protsent piirdekastist, seega leitakse väikseim piirdekast ja kattuvuse lävi kasutatakse arvutamiseks, milline ala kattuvus võib olla, et mitte ületada väikseima piirdekasti protsentuaalset kattuvuse läve. Kui kattuvus ületab seda, märgitakse ennustus kustutamiseks.
+    Kattuvus arvutatakse Shapely `Polygon.intersection` meetodiga, mis tagastab kattuvust tähistava hulknurga. Seejärel arvutatakse hulknurga pindala. Kattuvuse läviväärtus pole absoluutväärtus, vaid peab olema piirdekasti protsent. Selleks leitakse väikseim piirdekast ja läviväärtuse abil arvutatakse, kui suur võib kattuvuse pindala olla, et väikseima piirdekasti kattuvuse protsendiline läviväärtus ei ületataks. Kui kattuvus seda ületab, märgitakse ennustus kustutamiseks.
 
-    Kui ennustus on märgitud kustutamiseks, ei pea seda enam kontrollima, seega sisemine tsükkel katkestatakse, et kontrollida järgmist ennustust. Sa ei saa loendist esemeid kustutada, kui seda läbi käid, seega lisatakse piirdekastid, mis kattuvad rohkem kui lävi, `to_delete` loendisse ja kustutatakse lõpuks.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Lõpuks prinditakse varude arv konsooli. See võiks seejärel saata IoT-teenusesse, et hoiatada, kui varude tase on madal. Kogu see kood on enne piirdekastide joonistamist, seega näed genereeritud piltidel ennustusi ilma kattuvusteta.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 See on väga lihtsustatud viis kattuvuste eemaldamiseks, kustutades lihtsalt esimese kattuva paari. Tootmiskoodis sooviksid siia lisada rohkem loogikat, näiteks arvestada kattuvusi mitme objekti vahel või kui üks piirdekast on teise sees.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Käivita rakendus, suunates kaamera riiulil olevatele varudele. Väljund näitab piirdekastide arvu, mille kattuvus ei ületa läve. Proovi muuta `overlap_threshold` väärtust, et näha, kuidas ennustusi ignoreeritakse.
+1. Käivita rakendus, suunates kaamera riiulil olevate kaupade poole. Väljund näitab piirdekastide arvu, jättes kõrvale need, mille kattuvus ületab läviväärtuse. Muuda `overlap_threshold` väärtust, et näha, kuidas ennustusi eiratakse.
 
-> 💁 Selle koodi leiad kaustast [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) või [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Selle koodi leiad kaustast [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) või [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) kaustast.
 
-😀 Sinu varude loendamise programm oli edukas!
+😀 Sinu laoseisu loendamise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

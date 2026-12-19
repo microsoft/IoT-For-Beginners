@@ -1,60 +1,60 @@
-# Mõista keelt
+# Keele mõistmine
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-22.6148ea28500d9e00.webp)
+![Selle õppetunni ülevaade visuaalsete märkmetena](../../../../../translated_images/et/lesson-22.6148ea28500d9e00.webp)
 
-> Visuaalne märkmik: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visuaalsed märkmed: [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni vaatamiseks klõpsake pilti.
 
-## Eel-loengu viktoriin
+## Loengueelne viktoriin
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Loengueelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis muundasid kõne tekstiks. Selleks, et seda kasutada nutika taimeri programmeerimiseks, peab sinu kood mõistma, mida öeldi. Võid eeldada, et kasutaja ütleb kindla fraasi, näiteks "Sea 3-minutiline taimer", ja analüüsida seda väljendit, et määrata taimeri kestus. Kuid see pole eriti kasutajasõbralik. Kui kasutaja ütleks "Sea taimer 3 minutiks", mõistaksid sina ja mina, mida ta tähendab, kuid sinu kood ei mõistaks, kuna see ootaks kindlat fraasi.
+Eelmises õppetunnis teisendasite kõne tekstiks. Selleks et kasutada seda nutika taimeri programmeerimiseks, peab teie kood mõistma, mida öeldi. Võiksite eeldada, et kasutaja ütleb kindla fraasi, näiteks „Seadista 3-minutiline taimer”, ja analüüsida seda fraasi, et leida taimeri kestus, kuid see pole kuigi kasutajasõbralik. Kui kasutaja ütleks „Seadista taimer kolmeks minutiks”, saaksime teie või mina aru, mida ta mõtleb, kuid teie kood ei saaks, sest see ootaks kindlat fraasi.
 
-Siin tulebki mängu keele mõistmine, kasutades AI-mudeleid teksti tõlgendamiseks ja vajalike detailide tagastamiseks. Näiteks suudaks mudel mõista nii "Sea 3-minutiline taimer" kui ka "Sea taimer 3 minutiks" ja tuvastada, et on vaja taimerit 3 minutiks.
+Siin tulebki mängu keele mõistmine, kus tehisintellekti mudelid tõlgendavad teksti ja tagastavad vajaliku teabe. Näiteks saavad need nii fraasist „Seadista 3-minutiline taimer” kui ka fraasist „Seadista taimer kolmeks minutiks” aru, et vaja on kolmeminutilist taimerit.
 
-Selles õppetunnis õpid keele mõistmise mudeleid, nende loomist, treenimist ja kasutamist oma koodis.
+Selles õppetunnis saate teada keele mõistmise mudelitest, nende loomisest ja treenimisest ning sellest, kuidas neid oma koodis kasutada.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Keele mõistmine](../../../../../6-consumer/lessons/2-language-understanding)
-* [Keele mõistmise mudeli loomine](../../../../../6-consumer/lessons/2-language-understanding)
-* [Intentsioonid ja entiteedid](../../../../../6-consumer/lessons/2-language-understanding)
-* [Keele mõistmise mudeli kasutamine](../../../../../6-consumer/lessons/2-language-understanding)
+* [Keele mõistmine](#language-understanding)
+* [Keele mõistmise mudeli loomine](#create-a-language-understanding-model)
+* [Kavatsused ja olemid](#intents-and-entities)
+* [Keele mõistmise mudeli kasutamine](#use-the-language-understanding-model)
 
 ## Keele mõistmine
 
-Inimesed on kasutanud keelt suhtlemiseks sadu tuhandeid aastaid. Me suhtleme sõnade, helide või tegevuste kaudu ja mõistame, mida öeldakse – nii sõnade, helide või tegevuste tähendust kui ka nende konteksti. Me mõistame siirust ja sarkasmi, mis võimaldab samadel sõnadel tähendada erinevaid asju sõltuvalt meie hääletoonist.
+Inimesed on kasutanud keelt suhtlemiseks sadu tuhandeid aastaid. Suhtleme sõnade, helide või tegevuste abil ning mõistame öeldut – nii sõnade, helide või tegevuste tähendust kui ka nende konteksti. Mõistame siirust ja sarkasmi, nii et samad sõnad võivad olenevalt hääletoonist tähendada eri asju.
 
-✅ Mõtle hiljutistele vestlustele, mida oled pidanud. Kui palju sellest vestlusest oleks arvutile raske mõista, kuna see vajab konteksti?
+✅ Mõelge hiljutistele vestlustele. Kui suur osa neist oleks arvutil raske mõista, sest selleks on vaja konteksti?
 
-Keele mõistmine, mida nimetatakse ka loomuliku keele mõistmiseks, on osa tehisintellekti valdkonnast, mida nimetatakse loomuliku keele töötlemiseks (NLP). See tegeleb lugemisoskusega, püüdes mõista sõnade või lausetega seotud detaile. Kui kasutad hääleassistenti, nagu Alexa või Siri, oled kasutanud keele mõistmise teenuseid. Need on taustal töötavad AI-teenused, mis muundavad "Alexa, mängi Taylor Swifti uusimat albumit" minu tütreks, kes tantsib elutoas oma lemmikmuusika saatel.
+Keele mõistmine, mida nimetatakse ka loomuliku keele mõistmiseks, kuulub tehisintellekti valdkonda, mida nimetatakse loomuliku keele töötlemiseks (ehk NLP-ks), ning tegeleb teksti mõistmisega, püüdes mõista sõnade või lausete üksikasju. Kui kasutate hääleassistenti, näiteks Alexat või Sirit, olete kasutanud keele mõistmise teenuseid. Need on taustal töötavad tehisintellekti teenused, mis muudavad fraasi „Alexa, pane mängima Taylor Swifti uusim album” selleks, et mu tütar tantsib elutoas oma lemmiklugude saatel.
 
-> 💁 Arvutid, hoolimata kõigist oma edusammudest, on endiselt kaugel tekstist tõelise arusaamise saavutamisest. Kui räägime arvutite keele mõistmisest, ei pea me silmas midagi kaugeltki nii arenenud kui inimestevaheline suhtlus, vaid pigem mõningate sõnade võtmedetailide väljavõtmist.
+> 💁 Arvutitel on kõigist edusammudest hoolimata teksti tõeliseks mõistmiseks veel pikk tee minna. Kui räägime arvutite puhul keele mõistmisest, ei pea me silmas midagi inimestevahelisele suhtlusele ligilähedastki, vaid mõne sõna töötlemist ja olulise teabe eraldamist.
 
-Inimestena mõistame keelt ilma sellele eriti mõtlemata. Kui ma paluksin teisel inimesel "mängida Taylor Swifti uusimat albumit", siis ta teaks instinktiivselt, mida ma mõtlen. Arvuti jaoks on see keerulisem. See peaks võtma sõnad, mis on muundatud kõnest tekstiks, ja tuvastama järgmised infokillud:
+Meie, inimesed, mõistame keelt sellele eriti mõtlemata. Kui paluksin teisel inimesel „panna mängima Taylor Swifti uusima albumi”, saaks ta vaistlikult aru, mida ma mõtlen. Arvuti jaoks on see keerulisem. See peaks võtma kõnest tekstiks teisendatud sõnad ja välja selgitama järgmise teabe:
 
-* Tuleb mängida muusikat
-* Muusika on artistilt Taylor Swift
-* Konkreetne muusika on terve album mitme järjestikuse looga
-* Taylor Swiftil on palju albumeid, seega tuleb need järjestada kronoloogiliselt ja valida kõige hiljuti avaldatud album
+* Muusika tuleb mängima panna
+* Muusika autor on artist Taylor Swift
+* Tegu on terve albumiga, mis sisaldab mitut järjestikust lugu
+* Taylor Swiftil on palju albumeid, seega tuleb need kronoloogiliselt järjestada ja vaja on kõige hiljem avaldatud albumit
 
-✅ Mõtle mõnele teisele lausele, mida oled öelnud, kui oled midagi palunud, näiteks kohvi tellimine või pereliikmelt millegi ulatamine. Proovi lahti võtta, millist infot arvuti peaks lause mõistmiseks välja võtma.
+✅ Mõelge mõnele muule lausele, mida olete kasutanud soovi esitamiseks, näiteks kohvi tellimiseks või pereliikmelt millegi ulatamiseks. Proovige lause jagada teabeosadeks, mida arvuti peaks selle mõistmiseks eraldama.
 
-Keele mõistmise mudelid on AI-mudelid, mis on treenitud teatud detailide väljavõtmiseks keelest ja seejärel treenitud konkreetsete ülesannete jaoks, kasutades ülekandeõpet, samamoodi nagu treenisid Custom Vision mudelit väikese pildikomplektiga. Võid võtta mudeli ja treenida seda tekstiga, mida soovid, et see mõistaks.
+Keele mõistmise mudelid on tehisintellekti mudelid, mis treenitakse keelest teatud üksikasju eraldama ja seejärel ülekandeõppe abil konkreetsete ülesannete jaoks kohandatakse, samamoodi nagu treenisite Custom Visioni mudelit väikese pildikogumi abil. Võite võtta mudeli ja treenida seda tekstiga, mida soovite, et see mõistaks.
 
 ## Keele mõistmise mudeli loomine
 
-![LUIS logo](../../../../../translated_images/et/luis-logo.5cb4f3e88c020ee6.webp)
+![LUIS-i logo](../../../../../translated_images/et/luis-logo.5cb4f3e88c020ee6.webp)
 
-Saad luua keele mõistmise mudeleid, kasutades LUIS-i, Microsofti keele mõistmise teenust, mis on osa Cognitive Services'ist.
+Keele mõistmise mudeleid saate luua Microsofti keele mõistmise teenusega LUIS, mis kuulub Cognitive Servicesi hulka.
 
-### Ülesanne – autoriseerimisressursi loomine
+### Ülesanne – loomisressursi loomine
 
-LUIS-i kasutamiseks pead looma autoriseerimisressursi.
+LUIS-i kasutamiseks peate looma loomisressursi.
 
-1. Kasuta järgmist käsku, et luua autoriseerimisressurss oma `smart-timer` ressursigrupis:
+1. Kasutage loomisressursi loomiseks oma `smart-timer` ressursirühmas järgmist käsku:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -65,136 +65,137 @@ LUIS-i kasutamiseks pead looma autoriseerimisressursi.
                                         --location <location>
     ```
 
-    Asenda `<location>` asukohaga, mida kasutasid ressursigrupi loomisel.
+    Asendage `<location>` selle asukohaga, mida kasutasite ressursirühma loomisel.
 
-    > ⚠️ LUIS pole saadaval kõigis piirkondades, seega kui saad järgmise vea:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
     > ```
     >
-    > vali teine piirkond.
+    > valige mõni muu piirkond.
 
-    See loob tasuta taseme LUIS autoriseerimisressursi.
+    This will create a free-tier LUIS authoring resource.
 
 ### Ülesanne – keele mõistmise rakenduse loomine
 
-1. Ava LUIS portaal [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) oma brauseris ja logi sisse sama kontoga, mida oled kasutanud Azure'is.
+1. Avage LUIS-i portaal aadressil [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) oma brauseris ja logige sisse sama kontoga, mida olete Azure'i jaoks kasutanud.
 
-1. Järgi dialoogi juhiseid, et valida oma Azure'i tellimus, seejärel vali just loodud `smart-timer-luis-authoring` ressurss.
+1. Järgige dialoogis olevaid juhiseid, et valida oma Azure'i tellimus, seejärel valige äsja loodud `smart-timer-luis-authoring` ressurss.
 
-1. *Conversation apps* loendist vali **New app** nupp, et luua uus rakendus. Nimetage uus rakendus `smart-timer` ja seadke *Culture* oma keelele.
+1. Valige loendist *Vestlusrakendused* üksus **Uus rakendus** uue rakenduse loomiseks. Pange uuele rakendusele nimeks `smart-timer`ja määrake *kultuuriks* oma keel.
 
-    > 💁 Seal on väli ennustamisressursi jaoks. Võid luua teise ressursi ainult ennustamiseks, kuid tasuta autoriseerimisressurss võimaldab 1000 ennustust kuus, mis peaks olema arendamiseks piisav, seega võid selle tühjaks jätta.
+    > 💁 Seal on ka ennustusressursi väli. Võite luua ennustamiseks eraldi ressursi, kuid tasuta loomisressurss võimaldab teha 1000 ennustust kuus, millest arenduseks peaks piisama, seega võite selle välja tühjaks jätta.
 
-1. Loe läbi juhend, mis ilmub pärast rakenduse loomist, et saada ülevaade sammudest, mida pead keele mõistmise mudeli treenimiseks tegema. Sulge juhend, kui oled valmis.
+1. Lugege läbi juhend, mis ilmub pärast rakenduse loomist, et saada ülevaade keele mõistmise mudeli treenimiseks vajalikest sammudest. Kui olete lõpetanud, sulgege juhend.
 
-## Intentsioonid ja entiteedid
+## Kavatsused ja olemid
 
-Keele mõistmine põhineb *intentsioonidel* ja *entiteetidel*. Intentsioonid on sõnade eesmärk, näiteks muusika mängimine, taimeri seadmine või toidu tellimine. Entiteedid on see, millele intentsioon viitab, näiteks album, taimeri kestus või toidu tüüp. Igal lausel, mida mudel tõlgendab, peaks olema vähemalt üks intentsioon ja valikuliselt üks või mitu entiteeti.
+Keele mõistmine põhineb *kavatsustel* ja *olemitel*. Kavatsused kirjeldavad sõnade eesmärki, näiteks muusika esitamine, taimeri seadistamine või toidu tellimine. Olemid näitavad, millele kavatsus viitab, näiteks albumile, taimeri kestusele või toidu liigile. Igal mudeli tõlgendataval lausel peaks olema vähemalt üks kavatsus ja soovi korral üks või mitu olemit.
 
 Mõned näited:
 
-| Lause                                              | Intentsioon      | Entiteedid                                 |
-| -------------------------------------------------- | ---------------- | ------------------------------------------ |
-| "Mängi Taylor Swifti uusimat albumit"              | *mängi muusikat* | *Taylor Swifti uusim album*                |
-| "Sea 3-minutiline taimer"                          | *sea taimer*     | *3 minutit*                                |
-| "Tühista minu taimer"                              | *tühista taimer* | Puudub                                     |
-| "Tellin 3 suurt ananassipitsat ja ühe Caesari salati" | *telli toit*     | *3 suurt ananassipitsat*, *Caesari salat*  |
+| Lause                                            | Kavatsus           | Olemid                                   |
+| --------------------------------------------------- | ---------------- | ------------------------------------------ |
+| „Esita Taylor Swifti uusim album”             | *muusika esitamine*     | *Taylor Swifti uusim album*         |
+| „Seadista 3-minutiline taimer”                              | *taimeri seadistamine*    | *3 minutit*                                |
+| „Tühista mu taimer”                                   | *taimeri tühistamine* | Puuduvad                                       |
+| „Telli 3 suurt ananassipitsat ja Caesari salat” | *toidu tellimine*     | *3 suurt ananassipitsat*, *Caesari salat* |
 
-✅ Võta laused, millele varem mõtlesid, ja mõtle, mis oleks intentsioon ja entiteedid nendes lausetes.
+✅ Milline oleks teie varem välja mõeldud lause kavatsus ja milliseid olemeid see sisaldaks?
 
-LUIS-i treenimiseks määrad esmalt entiteedid. Need võivad olla kindel loend termineid või õpitud tekstist. Näiteks võid pakkuda kindla loendi menüüs olevatest toitudest koos variatsioonidega (või sünonüümidega) iga sõna jaoks, nagu *baklažaan* ja *aubergine* kui *aubergine* variatsioonid. LUIS-il on ka eelnevalt loodud entiteedid, mida saab kasutada, näiteks numbrid ja asukohad.
+LUIS-i treenimiseks määrate kõigepealt olemid. Need võivad olla kindel terminite loend või tekstist õpitavad. Näiteks võiksite esitada menüüs pakutavate toitude kindla loendi koos iga sõna variantidega (ehk sünonüümidega) näiteks *baklažaan* ja *aubergine* sõna *aubergine*. variantidena. LUIS-is on ka valmisolemeid, mida saab kasutada, näiteks arvud ja asukohad.
 
-Taimeri seadmiseks võiksid olla kaks entiteeti: üks ajaühiku jaoks (minutid või sekundid) ja teine minutite või sekundite arvuks. Iga ühik võiks sisaldada mitmeid variatsioone, et katta nii ainsuse kui mitmuse vormid – näiteks minut ja minutid.
+Taimeri seadistamiseks võiks kasutada üht olemit, mille puhul kasutatakse kellaaja jaoks valmis arvulemeid, ja teist ajaühikute jaoks, näiteks minutid ja sekundid. Igal ühikul oleks mitu varianti, et hõlmata ainsuse ja mitmuse vorme, näiteks „minut” ja „minutit”.
 
-Kui entiteedid on määratud, lood intentsioonid. Need õpitakse mudeli poolt näidislauseid kasutades (mida nimetatakse *ütlusteks*). Näiteks intentsiooni *sea taimer* jaoks võiksid näidislauseid olla:
+Kui olemid on määratletud, loote kavatsused. Mudel õpib need teie esitatud näidislausete põhjal (mida nimetatakse lausungiteks). Näiteks kavatsuse *taimeri seadistamine* jaoks võiksite esitada järgmised laused:
 
-* `sea 1-sekundiline taimer`
-* `sea taimer 1 minutiks ja 12 sekundiks`
-* `sea taimer 3 minutiks`
-* `sea 9-minutiline ja 30-sekundiline taimer`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-Seejärel ütled LUIS-ile, millised osad nendest lausetest vastavad entiteetidele:
+Seejärel määrate LUIS-is, millised lauseosad vastavad olemitele:
 
-![Lause "sea taimer 1 minutiks ja 12 sekundiks" jagatud entiteetideks](../../../../../translated_images/et/sentence-as-intent-entities.301401696f992259.webp)
+![Lause „seadista taimer üheks minutiks ja 12 sekundiks” jaotatuna olemiteks](../../../../../translated_images/et/sentence-as-intent-entities.301401696f992259.webp)
 
-Lause `sea taimer 1 minutiks ja 12 sekundiks` intentsioon on `sea taimer`. Sellel on ka 2 entiteeti, millel on 2 väärtust:
+Lause `set a timer for 1 minute and 12 seconds` kavatsus on `set timer`. Sellel on ka kaks olemit, millest kummalgi on üks väärtus:
 
 |            | aeg | ühik   |
 | ---------- | ---: | ------ |
-| 1 minut    | 1    | minut  |
-| 12 sekundit| 12   | sekund |
+| 1 minut   | 1    | minut |
+| 12 sekundit | 12   | sekund |
 
-Hea mudeli treenimiseks on vaja mitmesuguseid näidislauseid, et katta erinevaid viise, kuidas keegi võiks sama asja küsida.
+Hea mudeli treenimiseks vajate mitmesuguseid näidislauseid, mis hõlmaksid eri viise sama soovi väljendamiseks.
 
-> 💁 Nagu iga AI-mudeli puhul, mida rohkem ja täpsemat andmeid treenimiseks kasutad, seda parem mudel.
+> 💁 Nagu iga tehisintellekti mudeli puhul, mida rohkem ja täpsemaid andmeid treenimiseks kasutate, seda parem on mudel.
 
-✅ Mõtle erinevatele viisidele, kuidas võiksid sama asja küsida ja eeldada, et inimene mõistab.
+✅ Mõelge eri viisidele, kuidas võiksite sama asja küsida ja eeldada, et inimene saab sellest aru.
 
-### Ülesanne – entiteetide lisamine keele mõistmise mudelisse
+### Ülesanne – olemite lisamine keele mõistmise mudelisse
 
-Taimeri jaoks pead lisama 2 entiteeti – ühe ajaühiku jaoks (minutid või sekundid) ja ühe minutite või sekundite arvu jaoks.
+Taimeri jaoks peate lisama kaks olemit – ühe ajaühiku jaoks (minutid või sekundid)ja teise minutite või sekundite arvu jaoks.
 
-LUIS portaali kasutamise juhised leiad [Microsofti dokumentatsioonist: Quickstart: Build your app in LUIS portal](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+LUIS-i portaali kasutamise juhised leiate Microsoft Docsi dokumentatsioonist [„Kiirjuhend: rakenduse loomine LUIS-i portaalis”.](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. LUIS portaalis vali *Entities* vahekaart ja lisa *number* eelnevalt loodud entiteet, valides **Add prebuilt entity** nupu ja valides loendist *number*.
+1. Valige LUIS-i portaalis vahekaart *Olemid* ja lisage *arvu* valmisolemid, valides nupu **Lisa valmisolemid** ja seejärel loendist *arvu* .
 
-1. Loo uus entiteet ajaühiku jaoks, kasutades **Create** nuppu. Nimetage entiteet `time unit` ja seadke tüüp *List*. Lisage väärtused `minute` ja `second` *Normalized values* loendisse, lisades ainsuse ja mitmuse vormid *synonyms* loendisse. Vajutage `return` pärast iga sünonüümi lisamist, et lisada see loendisse.
+1. Looge ajaühiku jaoks uus olem, kasutades nuppu **Loo** . Pange olemi nimeks `time unit` ja määrake tüübiks *Loend*. Lisage väärtused `minute` ja `second` loendisse *normaliseeritud väärtused* , lisades ainsuse ja mitmuse vormid loendisse *sünonüümid* . Pärast iga sünonüümi lisamist vajutage klahvi `return` , et lisada see loendisse.
 
     | Normaliseeritud väärtus | Sünonüümid        |
-    | ----------------------- | ----------------- |
-    | minut                  | minut, minutid    |
-    | sekund                 | sekund, sekundid  |
+    | ---------------- | --------------- |
+    | minut           | minut, minutid |
+    | sekund           | sekund, sekundid |
 
-### Ülesanne – intentsioonide lisamine keele mõistmise mudelisse
+### Ülesanne – kavatsuste lisamine keele mõistmise mudelisse
 
-1. *Intents* vahekaardilt vali **Create** nupp, et luua uus intentsioon. Nimetage intentsioon `set timer`.
+1. Valige vahekaardil *Kavatsused* nupp **Loo** uue kavatsuse loomiseks. Pange selle kavatsuse nimeks `set timer`.
 
-1. Näidetes sisestage erinevaid viise taimeri seadmiseks, kasutades nii minuteid, sekundeid kui ka minuteid ja sekundeid koos. Näited võiksid olla:
+1. Sisestage näidetesse eri viisid taimeri seadistamiseks, kasutades minuteid, sekundeid või nii minuteid kui ka sekundeid. Näiteks:
 
-    * `sea 1-sekundiline taimer`
-    * `sea 4-minutiline taimer`
-    * `sea neljaminutiline ja kuuesekundiline taimer`
-    * `sea 9-minutiline ja 30-sekundiline taimer`
-    * `sea taimer 1 minutiks ja 12 sekundiks`
-    * `sea taimer 3 minutiks`
-    * `sea taimer 3 minutiks ja 1 sekundiks`
-    * `sea taimer kolmeks minutiks ja üheks sekundiks`
-    * `sea taimer 1 minutiks ja 1 sekundiks`
-    * `sea taimer 30 sekundiks`
-    * `sea taimer 1 sekundiks`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Segage numbreid sõnade ja numbriliste väärtustena, et mudel õpiks mõlemat käsitlema.
+    Vaheldage sõnade ja numbritega kirjutatud arve, et mudel õpiks käsitlema mõlemaid.
 
-1. Kui sisestate iga näite, hakkab LUIS tuvastama entiteete ja allajoonima ning märgistama kõik, mida ta leiab.
+1. Iga näite sisestamisel hakkab LUIS olemeid tuvastama ning joonib leitud olemid alla ja märgistab need.
 
-    ![Näited, kus LUIS on allajooninud numbrid ja ajaühikud](../../../../../translated_images/et/luis-intent-examples.25716580b2d2723c.webp)
+    ![Näited, kus LUIS on arvud ja ajaühikud alla jooninud](../../../../../translated_images/et/luis-intent-examples.25716580b2d2723c.webp)
 
 ### Ülesanne – mudeli treenimine ja testimine
 
-1. Kui entiteedid ja intentsioonid on konfigureeritud, saate mudelit treenida, kasutades **Train** nuppu ülemises menüüs. Valige see nupp ja mudel peaks treenima mõne sekundi jooksul. Nupp on treenimise ajal hall ja aktiveeritakse uuesti, kui treenimine on lõpetatud.
+1. Kui olemid ja kavatsused on seadistatud, saate mudeli treenida, kasutades ülamenüü nuppu **Treeni** . Valige see nupp ja mudel peaks mõne sekundiga treenitud saama. Treenimise ajal on nupp hall, kuid pärast treenimise lõppu aktiveeritakse see uuesti.
 
-1. Valige **Test** nupp ülemisest menüüst, et testida keele mõistmise mudelit. Sisestage tekst, näiteks `sea taimer 5 minutiks ja 4 sekundiks`, ja vajutage return. Lause ilmub tekstikasti alla, kuhu selle sisestasite, ja selle all kuvatakse *top intent*, ehk intentsioon, mis tuvastati kõige suurema tõenäosusega. See peaks olema `set timer`. Intentsiooni nimi on järgitud tõenäosusega, et tuvastatud intentsioon oli õige.
+1. Valige ülamenüüst nupp **Testi** keele mõistmise mudeli testimiseks. Sisestage näiteks tekst `set a timer for 5 minutes and 4 seconds` ja vajutage sisestusklahvi. Lause kuvatakse tekstivälja all olevas kastis, kuhu selle sisestasite, ning selle all on *kõige tõenäolisem kavatsus*, ehk suurima tõenäosusega tuvastatud kavatsus. See peaks olema `set timer`. Kavatsuse nime järel kuvatakse tõenäosus, et tuvastatud kavatsus on õige.
 
-1. Valige **Inspect** valik, et näha tulemuste jaotust. Näete kõige kõrgema skooriga intentsiooni koos selle protsentuaalse tõenäosusega, samuti tuvastatud entiteetide loendeid.
+1. Valige **Kontrolli** suvand, et näha tulemuste üksikasjalikku jaotust. Näete suurima skooriga kavatsust koos selle tõenäosusprotsendiga ning tuvastatud olemite loendeid.
 
-1. Sulgege *Test* paneel, kui olete testimise lõpetanud.
+1. Pärast testimise lõpetamist sulgege *Testi* paan.
 
 ### Ülesanne – mudeli avaldamine
 
-Selle mudeli kasutamiseks koodist peate selle avaldama. LUIS-ist avaldamisel saate avaldada kas testimiseks mõeldud lavastuskeskkonda või täieliku väljalaske jaoks mõeldud tootmiskeskkonda. Selles õppetunnis sobib lavastuskeskkond.
+Selle mudeli kasutamiseks koodist peate selle avaldama. LUIS-is avaldades saate valida testimiseks ettevalmistuskeskkonna või täielikuks väljalaskeks tootmiskeskkonna. Selles õppetunnis sobib ettevalmistuskeskkond.
 
-1. LUIS portaalis valige **Publish** nupp ülemisest menüüst.
+1. Valige LUIS-i portaalis **Avalda** ülamenüüst.
 
-1. Veenduge, et *Staging slot* on valitud, ja valige **Done**. Näete teavitust, kui rakendus on avaldatud.
-1. Seda saab testida, kasutades curl-i. Curl-käsu koostamiseks on vaja kolme väärtust - lõpp-punkti, rakenduse ID-d (App ID) ja API-võtit. Need väärtused leiate **MANAGE** vahekaardilt, mille saab valida ülemisest menüüst.
+1. Veenduge, et valitud oleks *ettevalmistuspesa* , seejärel valige **Valmis**. . Rakenduse avaldamisel kuvatakse teatis.
 
-    1. *Settings* sektsioonist kopeerige App ID.
+1. Saate seda testida käsuga curl. Curl-käsu koostamiseks vajate kolme väärtust: lõpp-punkti, rakenduse ID-d (rakenduse ID) ja API-võtit. Need leiate ülamenüüst valitavalt vahekaardilt **HALDAMINE** .
 
-    1. *Azure Resources* sektsioonist valige *Authoring Resource* ja kopeerige *Primary Key* ning *Endpoint URL*.
+    1. Jaotises *Sätted* kopeerige rakenduse ID.
 
-1. Käivitage järgmine curl-käsk oma käsureal või terminalis:
+    1. Jaotises *Azure'i ressursid* valige *loomisressurss*, ja kopeerige *primaarvõti* ning *lõpp-punkti URL.*
+
+1. Käivitage järgmine curl-käsk käsuviibas või terminalis:
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -206,15 +207,15 @@ Selle mudeli kasutamiseks koodist peate selle avaldama. LUIS-ist avaldamisel saa
           --data-urlencode "query=<sentence>"
     ```
 
-    Asendage `<endpoint url>` *Azure Resources* sektsioonist saadud Endpoint URL-iga.
+    Asendage `<endpoint url>` Azure'i ressursside jaotises oleva lõpp-punkti URL-iga *Azure'i ressursid* jaotisest.
 
-    Asendage `<app id>` *Settings* sektsioonist saadud App ID-ga.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Asendage `<primary key>` *Azure Resources* sektsioonist saadud Primary Key-ga.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Asendage `<sentence>` lausega, mida soovite testida.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. Selle käsu tulemusena saadakse JSON-dokument, mis sisaldab päringu üksikasju, parimat intenti ja loetelu entiteetidest, mis on jaotatud tüüpide järgi.
+1. Selle päringu väljundiks on JSON-dokument, mis sisaldab päringut, peamist kavatsust ja tüüpide kaupa jaotatud olemite loendit.
 
     ```JSON
     {
@@ -247,35 +248,35 @@ Selle mudeli kasutamiseks koodist peate selle avaldama. LUIS-ist avaldamisel saa
     }
     ```
 
-    Ülaltoodud JSON pärineb päringust `set a timer for 45 minutes and 12 seconds`:
+    Ülaltoodud JSON saadi päringuga `set a timer for 45 minutes and 12 seconds`:
 
-    * `set timer` oli parim intent tõenäosusega 97%.
-    * Tuvastati kaks *number* entiteeti: `45` ja `12`.
-    * Tuvastati kaks *time-unit* entiteeti: `minute` ja `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
-## Keelemõistmise mudeli kasutamine
+## Kasuta keelemõistmise mudelit
 
-Kui LUIS-mudel on avaldatud, saab seda koodist kutsuda. Eelnevates õppetundides olete kasutanud IoT Hubi pilveteenustega suhtlemiseks, telemeetria saatmiseks ja käskude kuulamiseks. See on väga asünkroonne - kui telemeetria on saadetud, ei oota teie kood vastust, ja kui pilveteenus on maas, ei saa te sellest teada.
+Pärast avaldamist saab LUIS-i mudelit koodist välja kutsuda. Eelmistes õppetundides kasutasid IoT Hubi pilveteenustega suhtlemiseks, telemeetria saatmiseks ja käskude kuulamiseks. See on väga asünkroonne: pärast telemeetria saatmist ei oota sinu kood vastust ning kui pilveteenus ei tööta, ei saa sa sellest teada.
 
-Nutika taimeri jaoks soovime kohest vastust, et saaksime kasutajale öelda, et taimer on seadistatud, või hoiatada, et pilveteenused pole saadaval. Selleks kutsub meie IoT-seade otse veebipunkti, mitte ei tugine IoT Hubile.
+Nutika taimeri puhul soovime vastust kohe, et saaksime kasutajale öelda, et taimer on seadistatud, või teavitada teda, kui pilveteenused pole saadaval. Selleks kutsub meie IoT-seade IoT Hubile toetumise asemel otse veebipääsupunkti.
 
-LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teistsuguse käivitaja abil - HTTP-käivitaja. See võimaldab teie funktsioonirakendusel kuulata REST-päringuid ja neile vastata. See funktsioon toimib REST-lõpp-punktina, mida teie seade saab kutsuda.
+Selle asemel, et kutsuda LUIS-i IoT-seadmest, võid kasutada serverita koodi teist tüüpi päästikuga – HTTP-päästikuga. See võimaldab sinu funktsioonirakendusel REST-päringuid kuulata ja neile vastata. See funktsioon on REST-pääsupunkt, mida sinu seade saab välja kutsuda.
 
-> 💁 Kuigi LUIS-i saab otse IoT-seadmest kutsuda, on parem kasutada midagi serverivaba koodi sarnast. Nii saate LUIS-i rakendust, mida kutsute, hõlpsalt muuta, näiteks kui treenite parema mudeli või mudeli teises keeles. Sel juhul peate värskendama ainult pilvekoodi, mitte uuesti juurutama koodi potentsiaalselt tuhandetele või miljonitele IoT-seadmetele.
+> 💁 Kuigi saad LUIS-i otse oma IoT-seadmest välja kutsuda, on parem kasutada näiteks serverita koodi. Nii pead LUIS-i rakenduse muutmisel, näiteks parema mudeli või teises keeles mudeli treenimisel, värskendama ainult pilvekoodi, mitte juurutama koodi uuesti potentsiaalselt tuhandetesse või miljonitesse IoT-seadmetesse.
 
-### Ülesanne - loo serverivaba funktsioonirakendus
+### Ülesanne – loo serverita funktsioonirakendus
 
-1. Loo Azure Functions rakendus nimega `smart-timer-trigger` ja ava see VS Code'is.
+1. Loo Azure Functionsi rakendus nimega `smart-timer-trigger`, ja ava see VS Code'is
 
-1. Lisa sellele rakendusele HTTP-käivitaja nimega `speech-trigger`, kasutades järgmist käsku VS Code terminalis:
+1. Lisa sellele rakendusele HTTP-päästik nimega `speech-trigger` kasutades VS Code'i terminalis järgmist käsku:
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    See loob HTTP-käivitaja nimega `text-to-timer`.
+    See loob HTTP-päästiku nimega `text-to-timer`.
 
-1. Testi HTTP-käivitajat, käivitades funktsioonirakenduse. Kui see töötab, kuvatakse lõpp-punkt väljundis:
+1. Testi HTTP-päästikut, käivitades funktsioonirakenduse. Käivitamisel näed väljundis loetletud pääsupunkti:
 
     ```output
     Functions:
@@ -283,33 +284,33 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Testi seda, laadides [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL-i oma brauseris.
+    Testi seda, avades [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL-i oma brauseris.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
     ```
 
-### Ülesanne - kasuta keelemõistmise mudelit
+### Ülesanne – kasuta keelemõistmise mudelit
 
-1. LUIS-i SDK on saadaval Pip-paketi kaudu. Lisa järgmine rida `requirements.txt` faili, et lisada sõltuvus sellest paketist:
+1. LUIS-i SDK on saadaval Pipi paketina. Lisa järgmine rida faili `requirements.txt` selle paketi sõltuvuse lisamiseks:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Veendu, et VS Code terminalis oleks virtuaalne keskkond aktiveeritud, ja käivita järgmine käsk Pip-pakettide installimiseks:
+1. Veendu, et VS Code'i terminalis oleks virtuaalkeskkond aktiveeritud, ja käivita Pipi pakettide installimiseks järgmine käsk:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Kui saad veateateid, võib olla vajalik Pip-i uuendamine järgmise käsuga:
+    > 💁 Vigade korral võib olla vaja Pipi järgmise käsuga täiendada:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Lisa uued kirjed `local.settings.json` faili oma LUIS API-võtme, Endpoint URL-i ja App ID jaoks, mis on saadud LUIS portaali **MANAGE** vahekaardilt:
+1. Lisa faili `local.settings.json` uued kirjed, mis sisaldavad sinu LUIS-i API-võtit, lõpp-punkti URL-i ja rakenduse ID-d LUIS-i portaali vahekaardi **HALDAMINE** jaotisest:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Asendage `<endpoint url>` *Azure Resources* sektsioonist saadud Endpoint URL-iga **MANAGE** vahekaardil. See on `https://<location>.api.cognitive.microsoft.com/`.
+    Asenda `<endpoint url>` lõpp-punkti URL-iga jaotises *Azure'i ressursid* vahekaardi **HALDAMINE** jaotises. See on `https://<location>.api.cognitive.microsoft.com/`.
 
-    Asendage `<app id>` *Settings* sektsioonist saadud App ID-ga **MANAGE** vahekaardil.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Asendage `<primary key>` *Azure Resources* sektsioonist saadud Primary Key-ga **MANAGE** vahekaardil.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Lisa järgmised impordid `__init__.py` faili:
+1. Lisa faili `__init__.py` järgmised impordid:
 
     ```python
     import json
@@ -332,9 +333,9 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    See impordib mõned süsteemiraamatukogud, samuti raamatukogud LUIS-iga suhtlemiseks.
+    See impordib mõned süsteemiteegid ning LUIS-iga suhtlemiseks vajalikud teegid.
 
-1. Kustuta `main` meetodi sisu ja lisa järgmine kood:
+1. Kustuta faili `main` meetodi sisu ja lisa järgmine kood:
 
     ```python
     luis_key = os.environ['LUIS_KEY']
@@ -345,9 +346,9 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    See laadib väärtused, mille lisasite `local.settings.json` faili oma LUIS rakenduse jaoks, loob volituste objekti teie API-võtmega ja seejärel LUIS kliendi objekti, et suhelda teie LUIS rakendusega.
+    See laadib sinu LUIS-i rakenduse jaoks lisatud väärtused failist `local.settings.json` , loob sinu API-võtmega mandaadiobjekti ja seejärel LUIS-i kliendiobjekti LUIS-i rakendusega suhtlemiseks.
 
-1. Seda HTTP-käivitajat kutsutakse, edastades mõistetava teksti JSON-ina, kus tekst on omaduses `text`. Järgmine kood eraldab väärtuse HTTP-päringu kehast ja logib selle konsooli. Lisa see kood `main` funktsiooni:
+1. Seda HTTP-päästikut kutsutakse välja JSON-ina edastatud mõistetava tekstiga, mis asub atribuudis nimega `text`. Järgmine kood eraldab väärtuse HTTP-päringu sisust ja logib selle konsooli. Lisa see kood `main` funktsiooni:
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     logging.info(f'Request - {text}')
     ```
 
-1. Ennustusi küsitakse LUIS-ilt, saates ennustuspäringu - JSON-dokumendi, mis sisaldab ennustatavat teksti. Loo see järgmise koodiga:
+1. LUIS-ilt küsitakse ennustusi, saates ennustuspäringu – JSON-dokumendi, mis sisaldab ennustatavat teksti. Loo see järgmise koodiga:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. See päring saadetakse LUIS-ile, kasutades rakenduse avaldatud etappi:
+1. Seejärel saab selle päringu saata LUIS-ile, kasutades pesa, kuhu sinu rakendus avaldati:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Ennustuse vastus sisaldab parimat intenti - intenti, millel on kõrgeim ennustusskoor, koos entiteetidega. Kui parim intent on `set timer`, saab entiteetidest lugeda taimeri jaoks vajaliku aja:
+1. Ennustuse vastus sisaldab peamist kavatsust – suurima ennustusskooriga kavatsust – ja olemeid. Kui peamine kavatsus on `set timer`, saab taimeri jaoks vajaliku aja leidmiseks olemid läbi lugeda:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
         total_seconds = 0
     ```
 
-    `number` entiteedid on numbrite massiiv. Näiteks kui öelda *"Set a four minute 17 second timer."*, siis `number` massiiv sisaldab 2 täisarvu - 4 ja 17.
+    Olemi `number` väärtused on arvude massiiv. Näiteks kui ütlesid *"Seadista taimer neljaks minutiks ja 17 sekundiks."*, siis `number` massiiv sisaldab kahte täisarvu: 4 ja 17.
 
-    `time unit` entiteedid on stringide massiivide massiiv, kus iga ajaühik on stringide massiiv massiivi sees. Näiteks kui öelda *"Set a four minute 17 second timer."*, siis `time unit` massiiv sisaldab 2 massiivi, milles on üks väärtus - `['minute']` ja `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    Nende entiteetide JSON-versioon *"Set a four minute 17 second timer."* jaoks on:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     }
     ```
 
-    See kood määratleb ka loenduri taimeri koguaaja jaoks sekundites. See täidetakse entiteetide väärtustega.
+    See kood määrab ka taimeri kogukestuse sekundites. See väärtus arvutatakse olemite väärtuste põhjal.
 
-1. Entiteedid pole omavahel seotud, kuid me saame teha mõned eeldused nende kohta. Need on järjestatud vastavalt räägitud järjekorrale, seega saab massiivi positsiooni kasutada, et määrata, milline number vastab millisele ajaühikule. Näiteks:
+1. Olemid pole omavahel seotud, kuid võime teha nende kohta mõned eeldused. Need on kõnelemise järjekorras, seega saab massiivi positsiooni järgi määrata, milline arv millisele ajaühikule vastab. Näiteks:
 
-    * *"Set a 30 second timer"* - siin on üks number, `30`, ja üks ajaühik, `second`, seega üks number vastab ühele ajaühikule.
-    * *"Set a 2 minute and 30 second timer"* - siin on kaks numbrit, `2` ja `30`, ning kaks ajaühikut, `minute` ja `second`, seega esimene number vastab esimesele ajaühikule (2 minutit) ja teine number teisele ajaühikule (30 sekundit).
+    * *"Seadista taimer 30 sekundiks"* – sellel on üks arv, `30`ja üks ajaühik, `second` seega vastab ainus arv ainsale ajaühikule.
+    * *"Seadista taimer 2 minutiks ja 30 sekundiks"* – sellel on kaks arvu, `2` ja `30`, ning kaks ajaühikut, `minute` ja `second` , seega käib esimene arv esimese ajaühiku kohta (2 minutit), teine arv aga teise ajaühiku kohta (30 sekundit).
 
-    Järgmine kood loeb `number` entiteetide elementide arvu ja kasutab seda, et eraldada esimene element igast massiivist, seejärel teine ja nii edasi. Lisa see `if` ploki sisse.
+    Järgmine kood leiab arvuolemites olevate üksuste arvu ja kasutab seda iga massiivi esimese elemendi, seejärel teise jne eraldamiseks. Lisa see kood `if` ploki sisse.
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
         time_unit = time_units[i][0]
     ```
 
-    *"Set a four minute 17 second timer."* jaoks toimub tsükkel kaks korda, andes järgmised väärtused:
+    Päringu *"Seadista taimer neljaks minutiks ja 17 sekundiks."*, puhul käib see tsükkel kaks korda ja annab järgmised väärtused:
 
-    | tsükli arv | `number` | `time_unit` |
+    | loop count | `number` | `time_unit` |
     | ---------: | -------: | ----------- |
     | 0          | 4        | minute      |
     | 1          | 17       | second      |
 
-1. Selle tsükli sees kasuta numbrit ja ajaühikut, et arvutada taimeri koguaeg, lisades 60 sekundit iga minuti kohta ja sekundite arvu iga sekundi kohta.
+1. Selles tsüklis kasuta arvu ja ajaühikut taimeri kogukestuse arvutamiseks: lisa iga minuti eest 60 sekundit ning sekundite korral vastav arv sekundeid.
 
     ```python
     if time_unit == 'minute':
@@ -423,13 +424,13 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
         total_seconds += number
     ```
 
-1. Väljaspool seda entiteetide tsüklit logi taimeri koguaeg:
+1. Pärast seda olemite tsüklit logi taimeri kogukestus:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. Sekundite arv tuleb funktsioonist tagastada HTTP-vastusena. Lisa `if` ploki lõppu järgmine:
+1. Funktsioon peab tagastama sekundite arvu HTTP-vastusena. Lisa `if` ploki lõppu järgmine kood:
 
     ```python
     payload = {
@@ -438,17 +439,17 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    See kood loob koorma, mis sisaldab taimeri koguarvu sekundites, teisendab selle JSON-stringiks ja tagastab selle HTTP-tulemusega, mille olekukood on 200, mis tähendab, et kõne oli edukas.
+    See kood loob koormuse, mis sisaldab taimeri sekundite koguarvu, teisendab selle JSON-stringiks ja tagastab selle HTTP-tulemusena olekukoodiga 200, mis tähendab, et päring õnnestus.
 
-1. Lõpuks, väljaspool `if` plokki, käsitle juhtumit, kus intenti ei tuvastatud, tagastades veakoodi:
+1. Lõpuks, väljaspool `if` plokki, käsitle olukorda, kus kavatsust ei tuvastatud, tagastades veakoodi:
 
     ```python
     return func.HttpResponse(status_code=404)
     ```
 
-    404 on olekukood *not found*.
+    404 on olekukood, mis tähendab *ei leitud*.
 
-1. Käivita funktsioonirakendus ja testi seda curl-i abil.
+1. Käivita funktsioonirakendus ja katseta seda käsuga curl.
 
     ```sh
     curl --request POST 'http://localhost:7071/api/text-to-timer' \
@@ -457,9 +458,9 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
          --data '{"text":"<text>"}'
     ```
 
-    Asendage `<text>` oma päringu tekstiga, näiteks `set a 2 minutes 27 second timer`.
+    Asenda `<text>` oma päringu tekstiga, näiteks `set a 2 minutes 27 second timer`.
 
-    Näete funktsioonirakenduse väljundis järgmist:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -474,7 +475,7 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    Curl-kõne tagastab järgmise:
+    Käsk curl tagastab järgmise:
 
     ```output
     HTTP/1.1 200 OK
@@ -486,26 +487,26 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
     {"seconds": 147}
     ```
 
-    Taimeri sekundite arv on `"seconds"` väärtuses.
+    Taimeri sekundite arv on väärtuses `"seconds"` .
 
-> 💁 Selle koodi leiate [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) kaustast.
+> 💁 Selle koodi leiad kaustast [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) .
 
-### Ülesanne - tee oma funktsioon IoT-seadmele kättesaadavaks
+### Ülesanne – muuda oma funktsioon IoT-seadmele kättesaadavaks
 
-1. Selleks, et teie IoT-seade saaks kutsuda teie REST-lõpp-punkti, peab see teadma URL-i. Kui te sellele varem ligi pääsesite, kasutasite `localhost`, mis on otsetee REST-lõpp-punktide juurde pääsemiseks teie kohalikus masinas. Et võimaldada IoT-seadmel sellele ligi pääseda, peate kas avaldama selle pilves või hankima oma IP-aadressi, et sellele kohapeal ligi pääseda.
+1. Selleks et IoT-seade saaks sinu REST-pääsupunkti välja kutsuda, peab ta teadma URL-i. Varem kasutasid sellele juurdepääsuks `localhost`, mis on otsetee kohaliku arvuti REST-pääsupunktidele juurdepääsuks. Et sinu IoT-seade sellele ligi pääseks, pead kas avaldama funktsiooni pilves või hankima IP-aadressi, mille kaudu sellele kohalikult juurde pääseda.
 
-    > ⚠️ Kui kasutate Wio Terminali, on lihtsam käivitada funktsioonirakendus kohapeal, kuna seal on sõltuvusi raamatukogudest, mis tähendab, et te ei saa funktsioonirakendust juurutada samamoodi nagu varem. Käivitage funktsioonirakendus kohapeal ja pääsege sellele ligi oma arvuti IP-aadressi kaudu. Kui soovite siiski pilves juurutada, antakse hilisemas õppetunnis teavet selle kohta, kuidas seda teha.
+    > ⚠️ Kui kasutad Wio Terminali, on funktsioonirakendust lihtsam käitada kohalikult, sest see sõltub teekidest, mis ei võimalda funktsioonirakendust juurutada samal viisil nagu varem. Käivita funktsioonirakendus kohalikult ja pääse sellele ligi oma arvuti IP-aadressi kaudu. Kui soovid selle siiski pilve juurutada, antakse hilisemas õppetunnis selle kohta juhised.
 
-    * Avaldage funktsioonirakendus - järgige varasemates õppetundides antud juhiseid, et avaldada oma funktsioonirakendus pilves. Kui see on avaldatud, on URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, kus `<APP_NAME>` on teie funktsioonirakenduse nimi. Veenduge, et avaldate ka oma kohalikud seaded.
+    * Avalda Functionsi rakendus – järgi varasemate õppetundide juhiseid, et avaldada funktsioonirakendus pilves. Pärast avaldamist on URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, kus `<APP_NAME>` on sinu funktsioonirakenduse nimi. Avalda kindlasti ka kohalikud sätted.
 
-      HTTP-käivitajatega töötades on need vaikimisi turvatud funktsioonirakenduse võtmega. Selle võtme saamiseks käivitage järgmine käsk:
+      HTTP-päästikud on vaikimisi kaitstud funktsioonirakenduse võtmega. Selle võtme leidmiseks käivita järgmine käsk:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Kopeerige `default` kirje väärtus `functionKeys` sektsioonist.
+      Kopeeri väärtus `default` kirjest jaotisest `functionKeys` .
 
       ```output
       {
@@ -517,40 +518,41 @@ LUIS-i otsekutsumise asemel IoT-seadmest saate kasutada serverivaba koodi teists
       }
       ```
 
-      See võti tuleb lisada URL-i päringupärametrina, nii et lõplik URL on `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, kus `<APP_NAME>` on teie funktsioonirakenduse nimi ja `<FUNCTION_KEY>` on teie vaikimisi funktsioonivõti.
+      See võti tuleb lisada URL-ile päringuparameetrina, seega on lõplik URL `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, kus `<APP_NAME>` on sinu funktsioonirakenduse nimi ja  `<FUNCTION_KEY>` on sinu vaikefunktsiooni võti.
 
-      > 💁 HTTP-käivitaja autoriseerimise tüüpi saab muuta `authlevel` seadistusega `function.json` failis. Selle kohta saate rohkem lugeda [Microsofti dokumentatsiooni Azure Functions HTTP-käivitaja konfiguratsiooni sektsioonist](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Käivitage funktsioonirakendus kohapeal ja pääsege sellele ligi IP-aadressi kaudu - saate oma arvuti IP-aadressi kohalikus võrgus ja kasutage seda URL-i koostamiseks.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Leidke oma IP-aadress:
+      Find your IP address:
 
-      * Windows 10-s järgige [IP-aadressi leidmise juhendit](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * macOS-is järgige [kuidas leida IP-aadressi Macis juhendit](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Linuxis järgige [kuidas leida IP-aadressi Linuxis juhendi](https://opensource.com/article/18/5/how-find-ip-address-linux) privaatse IP-aadressi leidmise sektsiooni.
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Kui olete oma IP-aadressi leidnud, saate funktsioonile ligi `http://<IP_ADDRESS>:7071/api/text-to-timer`, kus `<IP_ADDRESS>` on teie IP-aadress, näiteks `http://192.168.1.10:7071/api/text-to-timer`.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-      > 💁 Pange tähele, et see kasutab porti 7071, seega pärast IP-aadressi peate lisama `:7071`.
-> 💁 See töötab ainult siis, kui sinu IoT-seade on samas võrgus sinu arvutiga.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-1. Testi lõpp-punkti, pääsedes sellele ligi curl-i abil.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
+
+1. Testi lõpp-punkti, kasutades sellele juurdepääsuks curl-i.
 
 ---
 
 ## 🚀 Väljakutse
 
-On palju erinevaid viise, kuidas taotleda sama asja, näiteks taimeri seadistamist. Mõtle erinevatele viisidele, kuidas seda teha, ja kasuta neid näiteid oma LUIS-i rakenduses. Testi neid, et näha, kui hästi sinu mudel suudab toime tulla mitmesuguste taimeri taotlemise viisidega.
+Sama asja taotlemiseks on palju võimalusi, näiteks taimeri seadistamine. Mõtle selle tegemiseks eri viisidele ja kasuta neid oma LUIS-i rakenduses näidetena. Katseta neid, et näha, kui hästi sinu mudel suudab tulla toime taimeri seadistamise eri viisidega.
 
-## Loengu järgne viktoriin
+## Loengujärgne viktoriin
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-* Loe rohkem LUIS-i ja selle võimaluste kohta [Language Understanding (LUIS) dokumentatsiooni lehelt Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Loe rohkem loomuliku keele mõistmise kohta [loomuliku keele mõistmise lehelt Wikipedias](https://wikipedia.org/wiki/Natural-language_understanding)
-* Loe rohkem HTTP päästikute kohta [Azure Functions HTTP päästiku dokumentatsiooni lehelt Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* Loe lisaks LUIS-i ja selle võimaluste kohta lehel [Keele mõistmine (LUIS) dokumentatsioonilehel Microsoft Docsis](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* Loe lisaks keele mõistmise kohta lehel [Vikipeedia loomuliku keele mõistmise lehel](https://wikipedia.org/wiki/Natural-language_understanding)
+* Loe lisaks HTTP-päästikute kohta [Azure Functionsi HTTP-päästikute dokumentatsioonis Microsoft Docsis](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Ülesanne
 
@@ -558,5 +560,7 @@ On palju erinevaid viise, kuidas taotleda sama asja, näiteks taimeri seadistami
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

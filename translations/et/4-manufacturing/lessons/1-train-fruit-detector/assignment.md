@@ -1,21 +1,23 @@
-# Treeni oma klassifikaatorit mitme puu- ja köögivilja jaoks
+# Treeni klassifikaatorit mitme puu- ja köögivilja jaoks
 
 ## Juhised
 
-Selles õppetunnis treenisid sa pildiklassifikaatorit, et eristada küpseid ja tooreid vilju, kuid ainult ühe viljaliigi puhul. Klassifikaatorit saab treenida mitme vilja äratundmiseks, kusjuures edukus sõltub viljaliigist ja erinevusest küpse ja toore vahel.
+Selles õppetunnis treenisid pildiklassifikaatorit, et see suudaks eristada küpseid ja tooreid puuvilju, kuid kasutasid ainult üht liiki puuvilju. Klassifikaatorit saab treenida ära tundma mitut liiki puuvilju, kuid edukus oleneb puuvilja liigist ja sellest, kui erinevad on küpsed ja toored puuviljad.
 
-Näiteks viljade puhul, mis küpsedes värvi muudavad, võivad pildiklassifikaatorid olla vähem tõhusad kui värvisensorid, kuna need töötavad tavaliselt halltoonidega piltide, mitte täisvärvidega.
+Näiteks võib pildiklassifikaator olla vähem tõhus kui värviandur selliste puuviljade puhul, mille värvus küpsemisel muutub, sest pildiklassifikaator töötab tavaliselt värviliste piltide asemel halltoonides piltidega.
 
-Treeni oma klassifikaatorit teiste viljadega, et näha, kui hästi see toimib, eriti kui viljad näevad sarnased välja. Näiteks õunad ja tomatid.
+Treenige klassifikaatorit ka teiste puuviljadega, et näha, kui hästi see töötab, eriti kui puuviljad näevad sarnased välja. Näiteks õunte ja tomatitega.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik | Piisav | Vajab parandamist |
-| ---------- | --------- | ------ | ----------------- |
-| Klassifikaatori treenimine mitme vilja jaoks | Oli võimeline treenima klassifikaatorit mitme vilja jaoks | Oli võimeline treenima klassifikaatorit ühe lisavilja jaoks | Ei olnud võimeline treenima klassifikaatorit rohkemate viljade jaoks |
-| Klassifikaatori toimimise hindamine | Oli võimeline õigesti kommenteerima, kuidas klassifikaator erinevate viljadega töötas | Oli võimeline jälgima ja pakkuma soovitusi, kuidas see töötas | Ei olnud võimeline kommenteerima, kuidas klassifikaator töötas |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Klassifikaatori treenimine mitme puuvilja jaoks | Suutis klassifikaatorit treenida mitme puuvilja jaoks | Suutis klassifikaatorit treenida veel ühe puuvilja jaoks | Ei suutnud klassifikaatorit treenida rohkemate puuviljade jaoks |
+| Selgita välja, kui hästi klassifikaator töötab | Suutis õigesti hinnata, kui hästi klassifikaator eri puuviljadega töötas | Suutis jälgida ja teha ettepanekuid selle kohta, kui hästi see töötas | Ei suutnud hinnata, kui hästi klassifikaator töötas |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

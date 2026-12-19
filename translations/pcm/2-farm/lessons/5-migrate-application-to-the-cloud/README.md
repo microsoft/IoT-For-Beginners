@@ -1,112 +1,113 @@
-# Move your app logic go cloud
+# Move your application logic go cloud
 
-![Sketchnote wey show wetin dis lesson dey about](../../../../../translated_images/lesson-9.dfe99c8e891f48e179724520da9f5794392cf9a625079281ccdcbf09bd85e1b6.pcm.jpg)
+![Sketchnote wey give overview of this lesson](../../../../../translated_images/pcm/lesson-9.dfe99c8e891f48e1.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click di image to see di bigger version.
+> Sketchnote na by [Nitya Narasimhan](https://github.com/nitya). Click di image make e big pass.
 
-Dis lesson na part of di [IoT for Beginners Project 2 - Digital Agriculture series](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) wey Microsoft Reactor teach. [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+
+Dem teach this lesson as part of [IoT for Beginners Project 2 - Digital Agriculture series](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) wey come from [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![Control your IoT device with serverless code](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-## Pre-lecture quiz
+## Quiz before lesson
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+[Quiz before lesson](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Introduction
 
-For di last lesson, you don learn how to connect di soil moisture monitor for your plant and relay control go cloud-based IoT service. Di next step na to move di server code wey dey control di relay timing go di cloud. For dis lesson, you go learn how to do am with serverless functions.
+For di last lesson, you learn how to connect your plant soil moisture monitoring and relay control to IoT service wey dey based for cloud. Di next step na to move di server code wey dey control di relay timing go cloud. For this lesson, you go learn how to do am with serverless functions.
 
-For dis lesson we go talk about:
+For this lesson we go cover:
 
-* [Wetin be serverless?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [How to create serverless application](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [How to create IoT Hub event trigger](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [How to send direct method requests from serverless code](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [How to deploy your serverless code go cloud](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Wetin be serverless?](#what-is-serverless)
+* [Create serverless application](#create-a-serverless-application)
+* [Create IoT Hub event trigger](#create-an-iot-hub-event-trigger)
+* [Send direct method requests from serverless code](#send-direct-method-requests-from-serverless-code)
+* [Deploy your serverless code go cloud](#deploy-your-serverless-code-to-the-cloud)
 
 ## Wetin be serverless?
 
-Serverless, or serverless computing, na di way wey you go fit create small code wey go run for cloud anytime event happen. When di event happen, your code go run and e go get di data wey dey about di event. Dis events fit come from different things like web requests, messages wey dem put for queue, changes wey happen for database, or messages wey IoT devices send go IoT service.
+Serverless, or serverless computing, na to create small pieces of code wey dey run for cloud when different kinds of events happen. When di event happen, dem go run your code and give am information about di event. Plenty different things fit cause these events, including web requests, messages wey dem put for queue, changes to data for database, or messages wey IoT devices send go IoT service.
 
-![Events wey dey come from IoT service go serverless service, all dey process at di same time by plenty functions wey dey run](../../../../../translated_images/iot-messages-to-serverless.0194da1cc0732bb7d0f823aed3fce54735c6b1ad3bf36089804d8aaefc0a774f.pcm.png)
+![Events wey dey go from IoT service to serverless service, as many functions dey process all of dem at di same time](../../../../../translated_images/pcm/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 If you don use database triggers before, you fit think am like di same thing, code wey dey triggered by event like inserting row.
+> 💁 If you don use database triggers before, you fit think of am as di same thing: event dey trigger code, for example when dem insert row.
 
-![When plenty events dey happen at di same time, di serverless service go scale up to run all di events at di same time](../../../../../translated_images/pcm/serverless-scaling.f8c769adf0413fd1.webp)
+![When plenty events dey come at di same time, di serverless service dey scale up to run all of dem at di same time](../../../../../translated_images/pcm/serverless-scaling.f8c769adf0413fd1.webp)
 
-Your code go only run when di event happen, e no dey alive for other times. Di event go happen, your code go load and run. Dis make serverless dey scalable - if plenty events happen at di same time, di cloud provider fit run your function as many times as you need am for di same time across di servers wey dem get. Di downside be say if you need to share information between events, you go need save am somewhere like database instead of memory.
+Dem go run your code only when di event happen; nothing dey keep am running for other times. Di event happen, dem load and run your code. Dis one make serverless fit scale well well — if plenty events happen at di same time, di cloud provider fit run your function as many times as you need at di same time across any servers wey dem get available. Di bad side be say, if you need to share information between events, you go need save am somewhere like database instead of keeping am for memory.
 
-Your code go dey written as function wey dey take di event details as parameter. You fit use plenty programming languages write dis serverless functions.
+You go write your code as function wey dey take details about di event as parameter. You fit use plenty different programming languages to write these serverless functions.
 
-> 🎓 Serverless dey also dey call Functions as a service (FaaS) because each event trigger dey work as function for code.
+> 🎓 Dem dey also call serverless Functions as a service (FaaS) because dem dey implement each event trigger as function for code.
 
-Even though di name na serverless, e still dey use servers. Di name dey because as developer, you no go need worry about di servers wey go run your code, all you go care about na say your code go run when event happen. Di cloud provider get serverless *runtime* wey dey manage di servers, networking, storage, CPU, memory and di rest wey your code need. Dis model mean say you no go pay per server, instead you go pay for di time wey your code dey run and di memory wey e use.
+Even though di name talk say serverless, e still dey use servers. Dem call am that one because as developer, you no need worry about di servers wey your code need to run. Wetin matter to you na say dem run your code when event happen. Di cloud provider get serverless *runtime* wey dey arrange servers, networking, storage, CPU, memory and everything else wey your code need to run. Dis model mean say you no fit pay per server for di service, because no server dey assigned to you. Instead, you dey pay for di time wey your code dey run and di amount of memory wey e use.
 
-> 💰 Serverless na one of di cheapest way to run code for cloud. For example, as of di time wey dem write dis, one cloud provider dey allow all your serverless functions run 1,000,000 times every month before dem go start to charge you, and after dat dem go charge US$0.20 for every 1,000,000 executions. If your code no dey run, you no go pay.
+> 💰 Serverless na one of di cheapest ways to run code for cloud. For example, as at di time dem write this, one cloud provider allow all your serverless functions to run 1,000,000 times altogether every month before dem start to charge you. After dat, dem charge US$0.20 for every 1,000,000 times wey dem run am. When your code no dey run, you no dey pay.
 
-As IoT developer, di serverless model dey perfect. You fit write function wey go dey called anytime message dey sent from any IoT device wey dey connected to your cloud-hosted IoT service. Your code go handle all di messages wey dem send, but e go only dey run when e need.
+As IoT developer, serverless model suit you well. You fit write function wey go run when messages come from any IoT device wey connect to your IoT service for cloud. Your code go handle all di messages wey dem send, but e go run only when e need to.
 
-✅ Look di code wey you write as server code wey dey listen to messages over MQTT. How e fit run for cloud using serverless? How you think say di code go change to support serverless computing?
+✅ Look back at di code wey you write as server code wey dey listen to messages over MQTT. How you think say e fit run for cloud with serverless? Wetin you think say you go change for di code to support serverless computing?
 
-> 💁 Di serverless model dey move go other cloud services apart from running code. For example, serverless databases dey for cloud wey dey use serverless pricing model wey you go pay per request wey dem make against di database, like query or insert, usually based on di work wey dem do to service di request. For example, one select of one row against primary key go cost less than one complicated operation wey dey join plenty tables and dey return thousands of rows.
+> 💁 Serverless model dey move go other cloud services too, no be only to run code. For example, serverless databases dey available for cloud with serverless pricing model, where you dey pay for each request wey you make to di database, like query or insert. Dem usually base di price on di amount of work wey dem do to handle di request. For example, one select wey return one row using primary key go cost less than complicated operation wey join plenty tables and return thousands of rows.
 
-## How to create serverless application
+## Create serverless application
 
-Di serverless computing service wey Microsoft get na Azure Functions.
+Dem dey call Microsoft serverless computing service Azure Functions.
 
-![Di Azure Functions logo](../../../../../translated_images/azure-functions-logo.1cfc8e3204c9c44aaf80fcf406fc8544d80d7f00f8d3e8ed6fed764563e17564.pcm.png)
+![Azure Functions logo](../../../../../translated_images/pcm/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Di short video wey dey below dey give overview of Azure Functions
+Di short video below give overview of Azure Functions
 
-[![Azure Functions overview video](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Video wey give overview of Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Click di image above to watch di video
+> 🎥 Click di image above make you watch video
 
 ✅ Take small time do research and read di overview of Azure Functions for di [Microsoft Azure Functions documentation](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-To write Azure Functions, you go start with Azure Functions app for di language wey you choose. Out of di box Azure Functions dey support Python, JavaScript, TypeScript, C#, F#, Java, and Powershell. For dis lesson, you go learn how to write Azure Functions app for Python.
+To write Azure Functions, first create Azure Functions app with di language wey you choose. From di start, Azure Functions dey support Python, JavaScript, TypeScript, C#, F#, Java, and Powershell. For this lesson, you go learn how to write Azure Functions app with Python.
 
-> 💁 Azure Functions dey also support custom handlers so you fit write your functions for any language wey dey support HTTP requests, including old languages like COBOL.
+> 💁 Azure Functions dey support custom handlers too, so you fit write your functions with any language wey dey support HTTP requests, including old languages like COBOL.
 
-Functions apps dey consist of one or more *triggers* - functions wey dey respond to events. You fit get plenty triggers inside one function app, all dey share di same configuration. For example, di configuration file for your Functions app fit get di connection details of your IoT Hub, and all di functions for di app fit use am connect and dey listen for events.
+Functions apps get one or more *triggers* — functions wey dey respond to events. You fit get plenty triggers inside one function app, and dem all go share common configuration. For example, for di configuration file for your Functions app, you fit put di connection details for your IoT Hub, and all di functions for di app fit use am to connect and listen for events.
 
-### Task - install di Azure Functions tools
+### Task - install Azure Functions tooling
 
-> As of di time wey dem write dis, di Azure Functions code tools no dey fully work for Apple Silicon with Python projects. You go need use Intel-based Mac, Windows PC, or Linux PC instead.
+> As at di time dem write this, Azure Functions code tools no dey work fully with Python projects on Apple Silicon. You go need use Intel-based Mac, Windows PC, or Linux PC instead.
 
-One better feature of Azure Functions na say you fit run am locally. Di same runtime wey dey used for cloud fit run for your computer, so you fit write code wey dey respond to IoT messages and run am locally. You fit even debug your code as events dey handled. Once you dey happy with your code, you fit deploy am go cloud.
+One fine thing about Azure Functions na say you fit run dem for your own computer. You fit run di same runtime wey dem dey use for cloud for your computer, so you fit write code wey dey respond to IoT messages and run am locally. You fit even debug your code as e dey handle events. Once you don satisfied with your code, you fit deploy am go cloud.
 
-Di Azure Functions tools dey available as CLI, wey dem dey call Azure Functions Core Tools.
+Azure Functions tooling dey available as CLI, wey dem dey call Azure Functions Core Tools.
 
-1. Install di Azure Functions core tools by following di instructions for di [Azure Functions Core Tools documentation](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
+1. Install Azure Functions core tools by following di instructions for di [Azure Functions Core Tools documentation](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Install di Azure Functions extension for VS Code. Dis extension dey provide support for creating, debugging and deploying Azure functions. Check di [Azure Functions extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) for instructions on how to install dis extension for VS Code.
+1. Install Azure Functions extension for VS Code. This extension dey support creating, debugging and deploying Azure functions. Check di [Azure Functions extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) for instructions on how to install this extension for VS Code.
 
-When you deploy your Azure Functions app go cloud, e go need small cloud storage to store things like di application files and log files. When you dey run your Functions app locally, you still go need connect to cloud storage, but instead of using actual cloud storage, you fit use storage emulator wey dem dey call [Azurite](https://github.com/Azure/Azurite). Dis one dey run locally but e dey act like cloud storage.
+When you deploy your Azure Functions app go cloud, e need small amount of cloud storage to keep things like application files and log files. When you run your Functions app locally, you still need connect to cloud storage, but instead of using real cloud storage, you fit use storage emulator wey dem dey call [Azurite](https://github.com/Azure/Azurite). E dey run locally but e dey behave like cloud storage.
 
-> 🎓 For Azure, di storage wey Azure Functions dey use na Azure Storage Account. Dis accounts fit store files, blobs, data for tables or data for queues. You fit share one storage account between plenty apps, like Functions app and web app.
+> 🎓 For Azure, di storage wey Azure Functions dey use na Azure Storage Account. These accounts fit store files, blobs, data for tables, or data for queues. You fit share one storage account between plenty apps, like Functions app and web app.
 
-1. Azurite na Node.js app, so you go need install Node.js. You fit find di download and installation instructions for di [Node.js website](https://nodejs.org/). If you dey use Mac, you fit also install am from [Homebrew](https://formulae.brew.sh/formula/node).
+1. Azurite na Node.js app, so you go need install Node.js. You fit find download and installation instructions for di [Node.js website](https://nodejs.org/). If you dey use Mac, you fit install am from [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. Install Azurite using dis command (`npm` na tool wey dey installed when you install Node.js):
+1. Install Azurite with dis command (`npm` na tool wey dey install when you install Node.js):
 
     ```sh
     npm install -g azurite
     ```
 
-1. Create folder wey you go call `azurite` for Azurite to use store data:
+1. Create folder wey dem call `azurite` make Azurite use am to store data:
 
     ```sh
     mkdir azurite
     ```
 
-1. Run Azurite, make e use dis new folder:
+1. Run Azurite, and give am this new folder:
 
     ```sh
     azurite --location azurite
     ```
 
-    Di Azurite storage emulator go launch and e go dey ready for di local Functions runtime to connect.
+    Di Azurite storage emulator go start up and ready for local Functions runtime to connect.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -120,16 +121,16 @@ When you deploy your Azure Functions app go cloud, e go need small cloud storage
 
 ### Task - create Azure Functions project
 
-Di Azure Functions CLI fit dey used to create new Functions app.
+You fit use Azure Functions CLI to create new Functions app.
 
-1. Create folder for your Functions app and enter di folder. Call am `soil-moisture-trigger`
+1. Create folder for your Functions app and go inside am. Call am `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Create Python virtual environment inside dis folder:
+1. Create Python virtual environment inside this folder:
 
     ```sh
     python3 -m venv .venv
@@ -156,41 +157,41 @@ Di Azure Functions CLI fit dey used to create new Functions app.
         source ./.venv/bin/activate
         ```
 
-    > 💁 Dis commands suppose dey run from di same location wey you run di command to create di virtual environment. You no go ever need enter di `.venv` folder, you suppose always run di activate command and any commands to install packages or run code from di folder wey you dey when you create di virtual environment.
+    > 💁 You suppose run these commands from di same place wey you run di command to create di virtual environment. You no go ever need enter di `.venv` folder. You suppose always run di activate command and any commands to install packages or run code from di folder wey you dey when you create di virtual environment.
 
-1. Run dis command to create Functions app for dis folder:
+1. Run dis command to create Functions app inside this folder:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    Dis go create three files inside di current folder:
+    Dis one go create three files inside di current folder:
 
-    * `host.json` - dis JSON document dey contain settings for your Functions app. You no go need modify di settings.
-    * `local.settings.json` - dis JSON document dey contain settings wey your app go use when e dey run locally, like connection strings for your IoT Hub. Dis settings na local only, and e no suppose dey added to source code control. When you deploy di app go cloud, dis settings no go dey deployed, instead your settings go dey loaded from application settings. Dis one go dey explained later for dis lesson.
-    * `requirements.txt` - dis na [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) wey dey contain di Pip packages wey di Functions app need.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. Di `local.settings.json` file get setting for di storage account wey di Functions app go use. E dey default to empty setting, so e need to dey set. To connect to di Azurite local storage emulator, set dis value to dis:
+1. Di `local.settings.json` file get setting for di storage account wey di Functions app go use. E dey default to empty setting, so you need set am. To connect to Azurite local storage emulator, set dis value to this:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Install di necessary Pip packages using di requirements file:
+1. Install di Pip packages wey you need with di requirements file:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Di required Pip packages suppose dey inside dis file, so dat when di Functions app dey deployed go cloud, di runtime fit make sure say e install di correct packages.
+    > 💁 Di Pip packages wey you need suppose dey inside this file, so when dem deploy di Functions app go cloud, di runtime fit make sure say e install di correct packages.
 
-1. To test say everything dey work well, you fit start di Functions runtime. Run dis command to do am:
+1. To test whether everything dey work well, you fit start di Functions runtime. Run dis command to do am:
 
     ```sh
     func start
     ```
 
-    You go see di runtime start up and e go talk say e no find any job functions (triggers).
+    You go see di runtime start up and report say e no find any job function (triggers).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -203,9 +204,9 @@ Di Azure Functions CLI fit dey used to create new Functions app.
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
 
-    > ⚠️ If you see firewall notification, allow am because di `func` application need to fit read and write for your network.
+    > ⚠️ If firewall notification show, allow access because di `func` application need to read and write to your network.
 
-    > ⚠️ If you dey use macOS, you fit see warnings for di output:
+    > ⚠️ If you are using macOS, there may be warnings in the output:
     >
     > ```output
     > (.venv) ➜  soil-moisture-trigger func start
@@ -220,46 +221,46 @@ Di Azure Functions CLI fit dey used to create new Functions app.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
     >
-    > You fit ignore dem as long as di Functions app start well and e list di running functions. As dem talk for [dis question for Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) e fit dey ignored.
+    > You fit ignore these warnings as long as di Functions app start well and list di functions wey dey run. As dem mention for [this question on the Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) you fit ignore am.
 
 1. Stop di Functions app by pressing `ctrl+c`.
 
-1. Open di current folder for VS Code, either by opening VS Code, then opening dis folder, or by running dis:
+1. Open di current folder for VS Code, either by opening VS Code and then opening this folder, or by running dis:
 
     ```sh
     code .
     ```
 
-VS Code go sabi your Functions project and go show one notification wey talk:
+    VS Code go detect your Functions project and show notification wey talk say:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
     VS Code. Initialize for optimal use with VS Code?
     ```
 
-![The notification](../../../../../translated_images/pcm/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
+    ![Di notification](../../../../../translated_images/pcm/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-Choose **Yes** for dis notification.
+    Select **Yes** from this notification.
 
-1. Make sure say Python virtual environment dey run for VS Code terminal. If e no dey run, stop am and start am again.
+1. Make sure Python virtual environment dey run for VS Code terminal. Stop am and start am again if e necessary.
 
 ## Create IoT Hub event trigger
 
-The Functions app na di shell for your serverless code. To fit respond to IoT hub events, you fit add IoT Hub trigger to dis app. Dis trigger go need connect to di stream of messages wey dem dey send go IoT Hub and respond to dem. To get dis stream of messages, your trigger go need connect to di IoT Hub *event hub compatible endpoint*.
+Functions app na shell for your serverless code. To respond to IoT Hub events, you fit add IoT Hub trigger to this app. This trigger need connect to the stream of messages wey dem dey send to IoT Hub and respond to dem. To get this stream of messages, your trigger need connect to the IoT Hubs *endpoint wey Event Hub fit use*.
 
-IoT Hub dey based on another Azure service wey dem dey call Azure Event Hubs. Event Hubs na service wey dey allow you send and receive messages, IoT Hub dey extend am to add features for IoT devices. Di way you go connect to read messages from IoT Hub na di same way wey you go use if na Event Hubs you dey use.
+IoT Hub dey based on another Azure service wey dem dey call Azure Event Hubs. Event Hubs na service wey allow you send and receive messages; IoT Hub extend am to add features for IoT devices. The way you go connect to read messages from IoT Hub na the same way you go do am if you dey use Event Hubs.
 
-✅ Do small research: Read di overview of Event Hubs for di [Azure Event Hubs documentation](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). How di basic features take compare to IoT Hub?
+✅ Do small research: Read overview of Event Hubs for the [Azure Event Hubs documentation](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). How the basic features compare with IoT Hub?
 
-For IoT device to connect to IoT Hub, e go need use secret key wey go make sure say na only allowed devices fit connect. Di same thing apply when you wan connect to read messages, your code go need connection string wey get secret key, plus di details of di IoT Hub.
+For IoT device to connect to IoT Hub, e must use secret key wey make sure say na devices wey get permission fit connect. Na the same thing apply when you connect to read messages; your code go need connection string wey get secret key, plus details about the IoT Hub.
 
-> 💁 Di default connection string wey you go get get **iothubowner** permissions, wey go give any code wey use am full permissions for di IoT Hub. Ideally, you suppose connect with di lowest level of permissions wey you need. We go talk about dis one for di next lesson.
+> 💁 The default connection string wey you get get **iothubowner** permissions, wey give any code wey use am full permissions for the IoT Hub. E better make you connect with the lowest level of permissions wey you need. Dem go cover this for the next lesson.
 
-Once your trigger don connect, di code wey dey inside di function go dey called for every message wey dem send go IoT Hub, no matter di device wey send am. Di trigger go carry di message as parameter.
+Once your trigger don connect, dem go call the code inside the function for every message wey dem send to IoT Hub, no matter which device send am. Dem go pass the message to the trigger as parameter.
 
-### Task - get di Event Hub compatible endpoint connection string
+### Task - get connection string for the Event Hub compatible endpoint
 
-1. From di VS Code terminal, run dis command to get di connection string for di IoT Hub Event Hub compatible endpoint:
+1. Run this command from VS Code terminal to get connection string for the IoT Hubs Event Hub compatible endpoint:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -267,33 +268,33 @@ Once your trigger don connect, di code wey dey inside di function go dey called 
                                       --hub-name <hub_name>
     ```
 
-Replace `<hub_name>` with di name wey you use for your IoT Hub.
+    Replace `<hub_name>` with the name wey you use for your IoT Hub.
 
-1. For VS Code, open di `local.settings.json` file. Add dis extra value inside di `Values` section:
+1. For VS Code, open the `local.settings.json` file. Add this extra value inside the `Values` section:
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-Replace `<connection string>` with di value wey you get for di previous step. You go need add comma after di line above to make am valid JSON.
+    Replace `<connection string>` with the value from the step before this one. You go need add comma after the line above to make this valid JSON.
 
 ### Task - create event trigger
 
-You don ready to create di event trigger.
+You don ready now to create the event trigger.
 
-1. From di VS Code terminal, run dis command from inside di `soil-moisture-trigger` folder:
+1. Run this command from inside the `soil-moisture-trigger` folder from VS Code terminal:
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-Dis one go create new Function wey dem dey call `iot-hub-trigger`. Di trigger go connect to di Event Hub compatible endpoint for di IoT Hub, so you fit use event hub trigger. No specific IoT Hub trigger dey.
+    This go create new Function wey dem call `iot-hub-trigger`. The trigger go connect to the Event Hub compatible endpoint for IoT Hub, so you fit use event hub trigger. No special IoT Hub trigger dey.
 
-Dis one go create folder inside di `soil-moisture-trigger` folder wey dem dey call `iot-hub-trigger` wey get dis function. Di folder go get di following files inside:
+This go create folder inside the `soil-moisture-trigger` folder wey dem call `iot-hub-trigger` wey get this function. This folder go get these files inside am:
 
-* `__init__.py` - dis na di Python code file wey get di trigger, using di standard Python file name convention to turn dis folder into Python module.
+* `__init__.py` - this na the Python code file wey get the trigger, e dey use the standard Python file name way to turn this folder into Python module.
 
-Dis file go get di following code:
+    This file go get this code inside am:
 
     ```python
     import logging
@@ -306,58 +307,58 @@ Dis file go get di following code:
                     event.get_body().decode('utf-8'))
     ```
 
-Di main thing for di trigger na di `main` function. Na dis function dem dey call with di events from IoT Hub. Dis function get one parameter wey dem dey call `event` wey get `EventHubEvent`. Anytime message dey sent to IoT Hub, dis function go dey called carry di message as `event`, plus properties wey be di same as di annotations wey you see for di last lesson.
+    The main part of the trigger na the `main` function. Na this function dem dey call with the events from IoT Hub. This function get parameter wey dem call `event` wey get an `EventHubEvent`. Every time dem send message to IoT Hub, dem dey call this function and pass the message as the `event`, together with properties wey be the same as the annotations wey you see for the last lesson.
 
-Di main thing for dis function na to log di event.
+    The core of this function logs the event.
 
-* `function.json` - dis one get configuration for di trigger. Di main configuration dey inside one section wey dem dey call `bindings`. Binding na di name for connection between Azure Functions and other Azure services. Dis function get input binding to event hub - e dey connect to event hub and dey receive data.
+* `function.json` - this get configuration for the trigger. The main configuration dey inside section wey dem call `bindings`. Binding na the name for connection between Azure Functions and other Azure services. This function get input binding to event hub - e connect to event hub and receive data.
 
-> 💁 You fit also get output bindings so dat di output of one function go dey sent to another service. For example, you fit add output binding to database and return di IoT Hub event from di function, and e go automatically enter di database.
+    > 💁 You fit also get output bindings so say output from function go another service. For example, you fit add output binding to database and return IoT Hub event from the function, and dem go put am inside the database automatically.
 
-✅ Do small research: Read about bindings for di [Azure Functions triggers and bindings concepts documentation](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Do small research: Read about bindings for the [Azure Functions triggers and bindings concepts documentation](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-Di `bindings` section get configuration for di binding. Di values wey dey important na:
+    The `bindings` section get configuration for the binding. The values wey matter na:
 
-* `"type": "eventHubTrigger"` - dis one dey tell di function say e need listen to events from Event Hub
-* `"name": "events"` - dis na di parameter name wey dem go use for di Event Hub events. E match di parameter name for di `main` function for di Python code.
-* `"direction": "in"` - dis na input binding, di data from di event hub dey enter di function
-* `"connection": ""` - dis one dey define di name of di setting to read di connection string from. When you dey run locally, e go read dis setting from di `local.settings.json` file.
+  * `"type": "eventHubTrigger"` - this dey tell the function say e need listen to events from Event Hub
+  * `"name": "events"` - this na the parameter name wey you go use for Event Hub events. E match the parameter name for the `main` function for the Python code.
+  * `"direction": "in"` - this na input binding; data from event hub dey enter the function
+  * `"connection": ""` - this dey set the name of the setting wey e go read connection string from. When you dey run am locally, e go read this setting from the `local.settings.json` file.
 
-> 💁 Di connection string no fit dey stored for di `function.json` file, e suppose dey read from di settings. Dis na to stop you from accidentally exposing your connection string.
+    > 💁 You no fit store connection string inside the `function.json` file; you must read am from the settings. This one dey prevent you from exposing your connection string by mistake.
 
-1. Because of [one bug for di Azure Functions template](https://github.com/Azure/azure-functions-templates/issues/1250), di `function.json` get wrong value for di `cardinality` field. Change dis field from `many` to `one`:
+1. Because of [one bug for Azure Functions template](https://github.com/Azure/azure-functions-templates/issues/1250), the `function.json` get wrong value for the `cardinality` field. Change this field from `many` to `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Change di value of `"connection"` for di `function.json` file to point to di new value wey you add for di `local.settings.json` file:
+1. Change the value of `"connection"` inside the `function.json` file make e point to the new value wey you add to the `local.settings.json` file:
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-> 💁 Remember - dis one suppose point to di setting, e no suppose contain di actual connection string.
+    > 💁 Remember - e need point to the setting, e no suppose contain the actual connection string.
 
-1. Di connection string get di `eventHubName` value, so di value for dis one for di `function.json` file suppose dey empty. Change dis value to empty string:
+1. The connection string get the `eventHubName` value, so you need clear the value for this inside the `function.json` file. Change this value to empty string:
 
     ```json
     "eventHubName": "",
     ```
 
-### Task - run di event trigger
+### Task - run the event trigger
 
-1. Make sure say you no dey run di IoT Hub event monitor. If e dey run di same time as di functions app, di functions app no go fit connect and consume events.
+1. Make sure say you no dey run IoT Hub event monitor. If e dey run at the same time as Functions app, Functions app no go fit connect and receive events.
 
-> 💁 Plenty apps fit connect to di IoT Hub endpoints using different *consumer groups*. We go talk about dis one for later lesson.
+    > 💁 Different apps fit connect to IoT Hub endpoints with different *consumer groups*. Dem go cover these for later lesson.
 
-1. To run di Functions app, run dis command from di VS Code terminal:
+1. To run Functions app, run this command from VS Code terminal
 
     ```sh
     func start
     ```
 
-Di Functions app go start, and e go discover di `iot-hub-trigger` function. E go then process any events wey dem don send go IoT Hub for di past day.
+    Functions app go start, and e go find the `iot-hub-trigger` function. E go then process any events wey dem don send to IoT Hub during the past day.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -380,49 +381,49 @@ Di Functions app go start, and e go discover di `iot-hub-trigger` function. E go
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-Each call to di function go dey surrounded by `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` block for di output, so you fit see how many messages dem process for each function call.
+    Dem go put each call to the function inside one `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` block for the output, so you fit see how many messages dem process for each function call.
 
-1. Make sure say your IoT device dey run. You go see new soil moisture messages dey appear for di Functions app.
+1. Make sure say your IoT device dey run. You go see new soil moisture messages dey appear for Functions app.
 
-1. Stop and restart di Functions app. You go see say e no go process old messages again, e go only process new messages.
+1. Stop and start Functions app again. You go see say e no go process old messages again; e go only process new messages.
 
-> 💁 VS Code dey support debugging your Functions. You fit set break points by clicking for di border near di start of each line of code, or put di cursor for one line of code and choose *Run -> Toggle breakpoint*, or press `F9`. You fit start di debugger by choosing *Run -> Start debugging*, press `F5`, or choose di *Run and debug* pane and choose di **Start debugging** button. By doing dis, you fit see di details of di events wey dem dey process.
+> 💁 VS Code fit help you debug your Functions too. You fit set break points by clicking the border beside the start of each line of code, or put cursor on one line of code and choose *Run -> Toggle breakpoint*, or press `F9`. You fit start debugger by choosing *Run -> Start debugging*, pressing `F5`, or choosing the *Run and debug* pane and choosing the **Start debugging** button. If you do this, you fit see details of the events wey dem dey process.
 
 #### Troubleshooting
 
-* If you see dis error:
+* If you get this error:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-Check say Azurite dey run and you don set di `AzureWebJobsStorage` for di `local.settings.json` file to `UseDevelopmentStorage=true`.
+    Check say Azurite dey run and say you don set the `AzureWebJobsStorage` inside the `local.settings.json` file to `UseDevelopmentStorage=true`.
 
-* If you see dis error:
+* If you get this error:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-Check say you don set di `cardinality` for di `function.json` file to `one`.
+    Check say you don set the `cardinality` inside the `function.json` file to `one`.
 
-* If you see dis error:
+* If you get this error:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-Check say you don set di `eventHubName` for di `function.json` file to empty string.
+    Check say you don set the `eventHubName` inside the `function.json` file to empty string.
 
 ## Send direct method requests from serverless code
 
-So far, your Functions app dey listen to messages from IoT Hub using di Event Hub compatible endpoint. Now, you need send commands to di IoT device. Dis one dey done by using different connection to IoT Hub via di *Registry Manager*. Di Registry Manager na tool wey dey allow you see wetin devices dey registered with di IoT Hub, and communicate with dem by sending cloud to device messages, direct method requests or updating di device twin. You fit also use am to register, update or delete IoT devices from di IoT Hub.
+Up till now, your Functions app dey listen to messages from IoT Hub through the Event Hub compatible end point. Now you need send commands to the IoT device. You go do this by using another connection to IoT Hub through the *Registry Manager*. Registry Manager na tool wey allow you see which devices don register with IoT Hub, and communicate with those devices by sending cloud to device messages, direct method requests or updating device twin. You fit also use am to register, update or delete IoT devices from IoT Hub.
 
-To connect to di Registry Manager, you go need connection string.
+To connect to Registry Manager, you need connection string.
 
-### Task - get di Registry Manager connection string
+### Task - get Registry Manager connection string
 
-1. To get di connection string, run dis command:
+1. To get the connection string, run this command:
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -430,35 +431,35 @@ To connect to di Registry Manager, you go need connection string.
                                       --hub-name <hub_name>
     ```
 
-Replace `<hub_name>` with di name wey you use for your IoT Hub.
+    Replace `<hub_name>` with the name wey you use for your IoT Hub.
 
-Di connection string dey requested for di *ServiceConnect* policy using di `--policy-name service` parameter. When you dey request connection string, you fit specify wetin permissions dat connection string go allow. Di ServiceConnect policy dey allow your code connect and send messages to IoT devices.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-✅ Do small research: Read about di different policies for di [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. For VS Code, open di `local.settings.json` file. Add dis extra value inside di `Values` section:
+1. For VS Code, open the `local.settings.json` file. Add this extra value inside the `Values` section:
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-Replace `<connection string>` with di value wey you get for di previous step. You go need add comma after di line above to make am valid JSON.
+    Replace `<connection string>` with the value from the step before this one. You go need add comma after the line above to make this valid JSON.
 
 ### Task - send direct method request to device
 
-1. Di SDK for di Registry Manager dey available via Pip package. Add dis line to di `requirements.txt` file to add di dependency for dis package:
+1. SDK for Registry Manager dey available through Pip package. Add this line to the `requirements.txt` file to add dependency on this package:
 
     ```sh
     azure-iot-hub
     ```
 
-1. Make sure say VS Code terminal get di virtual environment activated, and run dis command to install di Pip packages:
+1. Make sure say virtual environment dey active for VS Code terminal, then run this command to install the Pip packages:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Add dis imports to di `__init__.py` file:
+1. Add these imports to the `__init__.py` file:
 
     ```python
     import json
@@ -467,11 +468,11 @@ Replace `<connection string>` with di value wey you get for di previous step. Yo
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-Dis one dey import some system libraries, plus di libraries to interact with di Registry Manager and send direct method requests.
+    This dey import some system libraries, and the libraries wey you go use to interact with Registry Manager and send direct method requests.
 
-1. Remove di code wey dey inside di `main` method, but keep di method itself.
+1. Remove the code wey dey inside the `main` method, but leave the method itself.
 
-1. For di `main` method, add dis code:
+1. Inside the `main` method, add this code:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -480,13 +481,13 @@ Dis one dey import some system libraries, plus di libraries to interact with di 
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-Dis code dey extract di body of di event wey get di JSON message wey IoT device send.
+    This code dey extract the body of the event wey get the JSON message wey the IoT device send.
 
-E then dey get di device ID from di annotations wey dem pass with di message. Di body of di event get di message wey dem send as telemetry, di `iothub_metadata` dictionary get properties wey IoT Hub set like di device ID of di sender, and di time wey dem send di message.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-Dis information dey logged. You go see dis logging for di terminal when you dey run di Function app locally.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. Under dis, add dis code:
+1. Add this code underneath:
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -497,9 +498,9 @@ Dis information dey logged. You go see dis logging for di terminal when you dey 
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-Dis code dey get di soil moisture from di message. E then dey check di soil moisture, and depending on di value, e dey create helper class for di direct method request for di `relay_on` or `relay_off` direct method. Di method request no need payload, so empty JSON document dey sent.
+    This code dey get soil moisture from the message. E then check the soil moisture, and based on the value, e create helper class for direct method request for the `relay_on` or `relay_off` direct method. The method request no need payload, so dem dey send empty JSON document.
 
-1. Under dis, add dis code:
+1. Add this code underneath:
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -508,13 +509,13 @@ Dis code dey get di soil moisture from di message. E then dey check di soil mois
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
 
-Dis code dey load di `REGISTRY_MANAGER_CONNECTION_STRING` from di `local.settings.json` file. Di values for dis file dey available as environment variables, and you fit read dem using di `os.environ` function, one function wey dey return dictionary of all di environment variables.
+    This code dey load the `REGISTRY_MANAGER_CONNECTION_STRING` from the `local.settings.json` file. Dem dey make the values for this file available as environment variables, and you fit read dem with the `os.environ` function, wey dey return dictionary of all the environment variables.
 
-> 💁 When dis code dey deployed to di cloud, di values for di `local.settings.json` file go dey set as *Application Settings*, and you fit read dem from environment variables.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
 
-Di code then dey create instance of di Registry Manager helper class using di connection string.
+    The code then creates an instance of the Registry Manager helper class using the connection string.
 
-1. Under dis, add dis code:
+1. Add this code below:
 
     ```python
     registry_manager.invoke_device_method(device_id, direct_method)
@@ -522,22 +523,23 @@ Di code then dey create instance of di Registry Manager helper class using di co
     logging.info('Direct method request sent!')
     ```
 
-Dis code dey tell di registry manager to send di direct method request to di device wey send di telemetry.
-> 💁 For di app wey you don create for di earlier lessons wey dey use MQTT, di relay control commands dey go all di devices. Di code bin dey assume say you go only get one device. Dis version of di code dey send di method request go one device, so e go work if you get plenty setups of moisture sensors and relays, dey send di correct direct method request go di correct device.
+    This code dey tell the registry manager make e send the direct method request go the device wey send the telemetry.
 
-1. Run di Functions app, and make sure say your IoT device dey send data. You go see di messages wey dem dey process and di direct method requests wey dem dey send. Move di soil moisture sensor enter and comot for di soil to see how di values dey change and how di relay dey turn on and off.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-> 💁 You fit find dis code for di [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) folder.
+1. Run the Functions app, and make sure say your IoT device dey send data. You go see the messages dey process and the direct method requests dey send. Move the soil moisture sensor enter and comot from the soil to see the values change and the relay switch on and off
 
-## Deploy your serverless code go di cloud
+> 💁 You fit find this code for the [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) folder.
 
-Your code don dey work for your computer, so di next step na to deploy di Functions App go di cloud.
+## Deploy your serverless code go cloud
 
-### Task - create di cloud resources
+Your code don dey work for your computer now, so the next step na to deploy the Functions App go cloud.
 
-Your Functions app need to dey deploy go one Functions App resource for Azure, wey go dey inside di Resource Group wey you create for your IoT Hub. You go also need one Storage Account wey dem go create for Azure to replace di one wey you dey emulate for your computer.
+### Task - create the cloud resources
 
-1. Run dis command to create one storage account:
+You need to deploy your Functions app to a Functions App resource for Azure, inside the Resource Group wey you create for your IoT Hub. You go also need to create a Storage Account for Azure to replace the one wey you dey emulate locally.
+
+1. Run this command to create a storage account:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -545,13 +547,13 @@ Your Functions app need to dey deploy go one Functions App resource for Azure, w
                               --name <storage_name> 
     ```
 
-    Change `<storage_name>` to di name wey you wan give your storage account. Dis name go need to dey unique for di whole world because e go dey part of di URL wey dem go use access di storage account. You fit only use small letters and numbers for dis name, no other characters, and e no fit pass 24 characters. Use something like `sms` and add one unique identifier for di end, like random words or your name.
+    Replace `<storage_name>` with a name for your storage account. The name gats dey unique for everywhere because e form part of the URL wey people use to access the storage account. You fit use only small letters and numbers for this name, no other characters, and e no fit pass 24 characters. Use something like `sms` then add one unique identifier for the end, like some random words or your name.
 
-    Di `--sku Standard_LRS` dey select di pricing tier, wey be di lowest cost general-purpose account. No free tier dey for storage, and you go pay for wetin you use. Di cost no too high, di most expensive storage na less than US$0.05 per month per gigabyte wey you store.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Check di pricing for di [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Run dis command to create one Function App:
+1. Run this command to create a Function App:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -563,23 +565,23 @@ Your Functions app need to dey deploy go one Functions App resource for Azure, w
                           --name <functions_app_name>
     ```
 
-    Change `<location>` to di location wey you use when you dey create di Resource Group for di previous lesson.
+    Replace `<location>` with the location wey you use when you create the Resource Group for the previous lesson.
 
-    Change `<storage_name>` to di name of di storage account wey you create for di previous step.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Change `<functions_app_name>` to one unique name for your Functions App. Dis name go need to dey unique for di whole world because e go dey part of di URL wey dem go use access di Functions App. Use something like `soil-moisture-sensor-` and add one unique identifier for di end, like random words or your name.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    Di `--functions-version 3` dey set di version of Azure Functions wey you go use. Version 3 na di latest version.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    Di `--os-type Linux` dey tell di Functions runtime to use Linux as di OS wey go host di functions. Functions fit dey host for Linux or Windows, depending on di programming language wey you dey use. Python apps na only Linux dem dey support.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
 ### Task - upload your application settings
 
-When you dey develop your Functions App, you store some settings for di `local.settings.json` file for di connection strings for your IoT Hub. Dis ones need to dey write go Application Settings for your Function App for Azure so dat your code fit use dem.
+When you develop your Functions App, you store some settings inside the `local.settings.json` file for the connection strings for your IoT Hub. You need to write these settings to Application Settings inside your Function App for Azure, so your code fit use dem.
 
-> 🎓 Di `local.settings.json` file na for local development settings only, and you no suppose check am into source code control, like GitHub. When you deploy am go di cloud, na Application Settings dem dey use. Application Settings na key/value pairs wey dem dey host for di cloud and dem dey read from environment variables either for your code or by di runtime when e dey connect your code to IoT Hub.
+> 🎓 The `local.settings.json` file na only for local development settings, and you no suppose check am into source code control, like GitHub. When you deploy go cloud, you go use Application Settings. Application Settings na key/value pairs wey dey hosted for cloud, and your code or the runtime go read dem from environment variables when e dey connect your code to IoT Hub.
 
-1. Run dis command to set di `IOT_HUB_CONNECTION_STRING` setting for di Functions App Application Settings:
+1. Run this command to set the `IOT_HUB_CONNECTION_STRING` setting inside the Functions App Application Settings:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -587,29 +589,29 @@ When you dey develop your Functions App, you store some settings for di `local.s
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Change `<functions_app_name>` to di name wey you use for your Functions App.
+    Replace `<functions_app_name>` with the name wey you use for your Functions App.
 
-    Change `<connection string>` to di value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Repeat di step wey dey up, but set di value of `REGISTRY_MANAGER_CONNECTION_STRING` to di correct value from your `local.settings.json` file.
+1. Do the step wey dey above again, but set the value of `REGISTRY_MANAGER_CONNECTION_STRING` to the matching value from your `local.settings.json` file.
 
-When you run dis commands, dem go also show one list of all di Application Settings for di function app. You fit use dis one check say your values dey set correct.
+When you run these commands, dem go also show one list of all the Application Settings for the function app. You fit use am check say you set your values correct.
 
-> 💁 You go see one value wey dem don already set for `AzureWebJobsStorage`. For your `local.settings.json` file, dis one bin dey set to one value wey dey use di local storage emulator. When you create di Functions App, you dey pass di storage account as parameter, and dis one go dey set automatically for dis setting.
+> 💁 You go see say dem don already set one value for `AzureWebJobsStorage`. For your `local.settings.json` file, dem set this to a value wey use the local storage emulator. When you create the Functions App, you pass the storage account as one parameter, and e set this setting automatically.
 
-### Task - deploy your Functions App go di cloud
+### Task - deploy your Functions App go cloud
 
-Now wey di Functions App don ready, your code fit dey deploy.
+Now wey the Functions App don ready, you fit deploy your code.
 
-1. Run dis command from di VS Code terminal to publish your Functions App:
+1. Run this command from the VS Code terminal to publish your Functions App:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Change `<functions_app_name>` to di name wey you use for your Functions App.
+    Replace `<functions_app_name>` with the name wey you use for your Functions App.
 
-Di code go dey package and dem go send am go di Functions App, where dem go deploy am and start am. Plenty console output go dey, and e go end with confirmation of di deployment and one list of di functions wey dem deploy. For dis case, di list go only get di trigger.
+Dem go package the code and send am go the Functions App, where dem go deploy am and start am. You go see plenty console output, and e go end with confirmation say dem don deploy am and one list of the functions wey dem deploy. For this case, na only the trigger go dey for the list.
 
 ```output
 Deployment successful.
@@ -619,25 +621,25 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Make sure say your IoT device dey run. Change di moisture levels by adjusting di soil moisture, or move di sensor enter and comot for di soil. You go see di relay dey turn on and off as di soil moisture dey change.
+Make sure say your IoT device dey run. Change the moisture level by adjusting the soil moisture, or move the sensor enter and comot from the soil. You go see the relay switch on and off as the soil moisture change.
 
 ---
 
 ## 🚀 Challenge
 
-For di previous lesson, you manage di timing for di relay by unsubscribing from MQTT messages while di relay dey on, and for small time after e don turn off. You no fit use dis method here - you no fit unsubscribe your IoT Hub trigger.
+For the previous lesson, you manage timing for the relay by unsubscribing from MQTT messages while the relay dey on, and for small time after dem switch am off. You no fit use this method here - you no fit unsubscribe your IoT Hub trigger.
 
-Think about different ways wey you fit handle dis one for your Functions App.
+Think about different ways wey you fit handle this inside your Functions App.
 
-## Post-lecture quiz
+## Quiz after lecture
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Quiz after lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
 ## Review & Self Study
 
-* Read about serverless computing for di [Serverless Computing page for Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
-* Read about how to use serverless for Azure including some more examples for di [Go serverless for your IoT needs Azure blog post](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Learn more about Azure Functions for di [Azure Functions YouTube channel](https://www.youtube.com/c/AzureFunctions)
+* Read about serverless computing for the [Serverless Computing page for Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
+* Read about how to use serverless for Azure, plus some more examples for the [Go serverless for your IoT needs Azure blog post](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Learn more about Azure Functions for the [Azure Functions YouTube channel](https://www.youtube.com/c/AzureFunctions)
 
 ## Assignment
 
@@ -646,6 +648,6 @@ Think about different ways wey you fit handle dis one for your Functions App.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

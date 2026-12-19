@@ -1,16 +1,16 @@
-# Tok to Text - Wio Terminal
+# Speech go text - Wio Terminal
 
-For dis part of di lesson, you go write code wey go change di tok wey dey di audio wey you capture to text using di speech service.
+For dis part of di lesson, you go write code wey go change speech wey dem capture for di audio to text, using di speech service.
 
 ## Send di audio go di speech service
 
-You fit send di audio go di speech service using di REST API. To use di speech service, first you go need request access token, den use dat token take access di REST API. Dis access tokens dey expire after 10 minutes, so your code suppose dey request dem regularly to make sure say dem dey always up to date.
+You fit send di audio go di speech service through di REST API. To use di speech service, first you need to request access token, then use dat token to access di REST API. Dis access tokens dey expire after 10 minutes, so your code suppose dey request dem regularly to make sure say dem always dey up to date.
 
 ### Task - get access token
 
-1. Open di `smart-timer` project if e never open.
+1. Open di `smart-timer` project if e never open already.
 
-1. Add di library dependencies wey dey below to di `platformio.ini` file to access WiFi and handle JSON:
+1. Add dese library dependencies to di `platformio.ini` file to access WiFi and handle JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Add di code wey dey below to di `config.h` header file:
+1. Add dis code to di `config.h` header file:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Change `<SSID>` and `<PASSWORD>` to di correct values for your WiFi.
+    Replace `<SSID>` and `<PASSWORD>` with di correct values for your WiFi.
 
-    Change `<API_KEY>` to di API key for your speech service resource. Change `<LOCATION>` to di location wey you use when you create di speech service resource.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Change `<LANGUAGE>` to di locale name for di language wey you go dey tok, for example `en-GB` for English, or `zn-HK` for Cantonese. You fit find di list of di supported languages and dia locale names for di [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Di `TOKEN_URL` constant na di URL of di token issuer without di location. Later, dem go combine am with di location to get di full URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Just like how you take connect to Custom Vision, you go need use HTTPS connection to connect to di token issuing service. For di end of `config.h`, add di code wey dey below:
+1. Just like when you connect to Custom Vision, you need HTTPS connection to connect to di token issuing service. Add dis code to di end of `config.h`:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Na di same certificate wey you use when you dey connect to Custom Vision.
+    Na di same certificate wey you use when you connect to Custom Vision.
 
-1. Add include for di WiFi header file and di config header file to di top of di `main.cpp` file:
+1. Add include for di WiFi header file and di config header file for di top of di `main.cpp` file:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -107,13 +107,13 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-1. Call dis function from di `setup` function after di serial connection don establish:
+1. Call dis function from di `setup` function after you don establish di serial connection:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Create new header file for di `src` folder wey you go call `speech_to_text.h`. For dis header file, add di code wey dey below:
+1. Create new header file for di `src` folder wey dem call `speech_to_text.h`. For dis header file, add dis code:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     SpeechToText speechToText;
     ```
 
-    Dis one include some necessary header files for HTTP connection, configuration and di `mic.h` header file, and e define one class wey dem call `SpeechToText`, before e declare one instance of dat class wey you fit use later.
+    Dis one include some header files wey you need for HTTP connection, configuration and di `mic.h` header file, and e define class wey dem call `SpeechToText`, before e declare one instance of dat class wey you fit use later.
 
-1. Add di 2 fields wey dey below to di `private` section of dis class:
+1. Add dese 2 fields to di `private` section of dis class:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    Di `_token_client` na WiFi Client wey dey use HTTPS and e go dey used to get di access token. Dis token go later dey store for `_access_token`.
+    Di `_token_client` na WiFi Client wey dey use HTTPS, and you go use am to get di access token. Later, dem go store dis token for `_access_token`.
 
-1. Add di method wey dey below to di `private` section:
+1. Add dis method to di `private` section:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-    Dis code dey build di URL for di token issuer API using di location of di speech resource. E go then create `HTTPClient` to make di web request, set am up to use di WiFi client wey dem configure with di token endpoints certificate. E go set di API key as header for di call. E go then make POST request to get di certificate, retry if e get any error. Finally, di access token go return.
+    Dis code dey build di URL for di token issuer API using di location of di speech resource. E come create `HTTPClient` to make di web request, set am up to use di WiFi client wey dem configure with di certificate for di token endpoints. E set di API key as header for di call. E come make POST request to get di certificate, and try again if e get any errors. At last, e return di access token.
 
-1. For di `public` section, add method to get di access token. Dis one go dey needed for later lessons to change text to speech.
+1. For di `public` section, add method to get di access token. You go need dis one for later lessons to change text to speech.
 
     ```cpp
     String AccessToken()
@@ -199,7 +199,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-    Dis one go set di certificate for di WiFi client, then e go get di access token.
+    Dis one set di certificate for di WiFi client, then e get di access token.
 
 1. For `main.cpp`, add dis new header file to di include directives:
 
@@ -207,7 +207,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     #include "speech_to_text.h"
     ```
 
-1. Initialize di `SpeechToText` class for di end of di `setup` function, after di `mic.init` call but before `Ready` go show for di serial monitor:
+1. Set up di `SpeechToText` class for di end of di `setup` function, after di `mic.init` call but before dem write `Ready` to di serial monitor:
 
     ```cpp
     speechToText.init();
@@ -215,7 +215,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
 
 ### Task - read audio from flash memory
 
-1. For one earlier part of dis lesson, di audio don record to di flash memory. Dis audio go need to dey send to di Speech Services REST API, so e need to dey read from di flash memory. E no fit load am into in-memory buffer because e go too big. Di `HTTPClient` class wey dey make REST calls fit stream data using Arduino Stream - na class wey fit load data in small chunks, dey send di chunks one by one as part of di request. Anytime you call `read` for stream, e go return di next block of data. Arduino stream fit dey created wey fit read from di flash memory. Create new file wey you go call `flash_stream.h` for di `src` folder, and add di code wey dey below to am:
+1. For earlier part of dis lesson, dem record di audio enter di flash memory. Dem need send dis audio go di Speech Services REST API, so dem need read am from di flash memory. E no fit load am enter memory buffer because e go too big. Di `HTTPClient` class wey dey make REST calls fit stream data using Arduino Stream - na class wey fit load data small small, and send each chunk one by one as part of di request. Anytime wey you call `read` on a stream, e go return di next block of data. You fit create Arduino stream wey go read from di flash memory. Create new file wey dem call `flash_stream.h` inside di `src` folder, and add dis code inside am:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     };
     ```
 
-    Dis one dey declare di `FlashStream` class, wey dey derive from di Arduino `Stream` class. Dis na abstract class - di classes wey dey derive from am go need implement some methods before di class fit dey instantiated, and dem don define dis methods for dis class.
+    Dis one declare di `FlashStream` class, wey inherit from Arduino `Stream` class. Dis na abstract class - classes wey inherit from am must implement some methods before dem fit create instance of di class, and dem define dese methods for dis class.
 
-    ✅ Read more about Arduino Streams for di [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Add di fields wey dey below to di `private` section:
+1. Add dese fields to di `private` section:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Dis one dey define temporary buffer to store data wey dem read from di flash memory, along with fields to store di current position when dem dey read from di buffer, di current address to read from di flash memory, and di flash memory device.
+    Dis one define temporary buffer to store data wey e read from di flash memory, plus fields to store di current position as e dey read from di buffer, di current address to read from di flash memory, and di flash memory device.
 
-1. For di `private` section, add di method wey dey below:
+1. For di `private` section, add dis method:
 
     ```cpp
     void populateBuffer()
@@ -276,9 +276,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-    Dis code dey read from di flash memory for di current address and e dey store di data for buffer. E go then increase di address, so di next call go read di next block of memory. Di buffer size dey based on di largest chunk wey di `HTTPClient` go send to di REST API at one time.
+    Dis code dey read from di flash memory for di current address and store di data for buffer. E come increase di address, so di next call go read di next block of memory. Di buffer size depend on di biggest chunk wey di `HTTPClient` go send to di REST API at one time.
 
-    > 💁 To erase flash memory, you go need use di grain size, but to read no need.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
 1. For di `public` section of dis class, add constructor:
 
@@ -293,9 +293,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-    Dis constructor dey set up all di fields to start to dey read from di start of di flash memory block, and e dey load di first chunk of data into di buffer.
+    Dis constructor set up all di fields to start reading from di beginning of di flash memory block, and e load di first chunk of data enter di buffer.
 
-1. Implement di `write` method. Dis stream go only dey read data, so dis one no go do anything and e go return 0:
+1. Implement di `write` method. Dis stream go only read data, so dis method fit do nothing and return 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-1. Implement di `peek` method. Dis one dey return di data for di current position without moving di stream go front. If you call `peek` many times, e go always return di same data as long as dem never read data from di stream.
+1. Implement di `peek` method. Dis one dey return di data for di current position without moving di stream forward. If you call `peek` many times, e go always return di same data as long as nobody read data from di stream.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-1. Implement di `available` function. Dis one dey return how many bytes fit dey read from di stream, or -1 if di stream don complete. For dis class, di maximum wey fit dey available no go pass di HTTPClient chunk size. When dis stream dey used for di HTTP client, e dey call dis function to see how much data dey available, then e go request dat amount of data to send to di REST API. We no want make each chunk pass di HTTP client chunk size, so if more than dat dey available, na di chunk size e go return. If e small, na wetin dey available e go return. Once all di data don stream finish, e go return -1.
+1. Implement di `available` function. Dis one dey return how many bytes person fit read from di stream, or -1 if di stream don finish. For dis class, di maximum amount wey dey available no go pass di HTTPClient chunk size. When dem use dis stream inside di HTTP client, e go call dis function to check how much data dey available, then e go request dat amount of data to send to di REST API. We no want make any chunk big pass di HTTP client chunk size, so if more dan dat dey available, e go return di chunk size. If e small pass dat, e go return wetin dey available. Once e don stream all di data, e go return -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-1. Implement di `read` method to return di next byte from di buffer, dey increase di position. If di position pass di size of di buffer, e go populate di buffer with di next block from di flash memory and reset di position.
+1. Implement di `read` method to return di next byte from di buffer and increase di position. If di position pass di buffer size, e go put di next block from di flash memory inside di buffer and reset di position.
 
     ```cpp
     virtual int read()
@@ -352,9 +352,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     #include "flash_stream.h"
     ```
 
-### Task - change di tok to text
+### Task - change di speech to text
 
-1. Di tok fit change to text by sending di audio go di Speech Service via REST API. Dis REST API get different certificate from di token issuer, so add di code wey dey below to di `config.h` header file to define dis certificate:
+1. You fit change di speech to text by sending di audio go di Speech Service through REST API. Dis REST API get certificate wey different from di token issuer own, so add dis code to di `config.h` header file to define dis certificate:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,7 +394,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Add constant to dis file for di speech URL without di location. Later, dem go combine am with di location and language to get di full URL.
+1. Add constant for di speech URL wey no get di location inside dis file. Later, dem go combine am with di location and language to get di full URL.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
@@ -412,7 +412,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Add di code wey dey below to di `public` section of di `SpeechToText` class to define method to change tok to text:
+1. Add dis code to di `public` section of di `SpeechToText` class to define method wey go change speech to text:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     }
     ```
 
-1. Add di code wey dey below to dis method to create HTTP client wey dey use di WiFi client wey dem configure with di speech certificate, and dey use di speech URL wey dem set with di location and language:
+1. Add dis code to dis method to create HTTP client wey dey use di WiFi client wey dem configure with di speech certificate, and di speech URL wey dem set with di location and language:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     httpClient.begin(_speech_client, url);
     ```
 
-1. Some headers go need dey set for di connection:
+1. You need set some headers for di connection:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Dis one dey set headers for di authorization using di access token, di audio format using di sample rate, and e dey set say di client dey expect di result as JSON.
+    Dis one set headers for authorization using di access token, di audio format using di sample rate, and tell di client say e suppose expect di result as JSON.
 
-1. After dis one, add di code wey dey below to make di REST API call:
+1. After dis, add dis code to make di REST API call:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     Serial.println("Speech sent!");
     ```
 
-    Dis one dey create `FlashStream` and e dey use am to stream data go di REST API.
+    Dis one create `FlashStream` and use am to stream data go di REST API.
 
-1. Under dis one, add di code wey dey below:
+1. Add dis code underneath:
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@ You fit send di audio go di speech service using di REST API. To use di speech s
 
     Dis code dey check di response code.
 
-    If e be 200, di code for success, di result go dey retrieve, decode from JSON, and di `DisplayText` property go dey set into di `text` variable. Na dis property dem dey use return di text version of di tok.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    If di response code na 401, di access token don expire (dis tokens dey last only 10 minutes). New access token go dey request, and dem go make di call again.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    If na any other thing, error go dey send to di serial monitor, and di `text` go dey blank.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Add di code wey dey below to di end of dis method to close di HTTP client and return di text:
+1. Add dis code to di end of dis method to close di HTTP client and return di text:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     return text;
     ```
 
-1. For `main.cpp` call dis new `convertSpeechToText` method for di `processAudio` function, then log di tok to di serial monitor:
+1. For `main.cpp` call dis new `convertSpeechToText` method inside di `processAudio` function, then log di speech for di serial monitor:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Build dis code, upload am to your Wio Terminal and test am through di serial monitor. Once you see `Ready` for di serial monitor, press di C button (di one wey dey for di left-hand side, close to di power switch), and tok. 4 seconds of audio go dey capture, then e go change to text.
+1. Build dis code, upload am go your Wio Terminal and test am through di serial monitor. Once you see `Ready` for di serial monitor, press di C button (di one for di left side, wey dey closest to di power switch), and talk. Dem go capture 4 seconds of audio, then change am to text.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,13 +525,13 @@ You fit send di audio go di speech service using di REST API. To use di speech s
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 You fit find dis code for di [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) folder.
+> 💁 You fit find dis code inside di [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) folder.
 
-😀 Your tok to text program don work well!
+😀 Your speech-to-text program don work successfully!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am accurate, abeg make you sabi say transle-shon wey machine do fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

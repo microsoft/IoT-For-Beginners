@@ -1,24 +1,24 @@
-# Lisa sensor - Wio Terminal
+# Lisa andur – Wio Terminal
 
-Selles õppetunni osas kasutad Wio Terminali valgussensorit.
+Selles õppetunni osas kasutad Wio Terminali valgusandurit.
 
 ## Riistvara
 
-Selle õppetunni sensor on **valgussensor**, mis kasutab [fotodioodi](https://wikipedia.org/wiki/Photodiode), et muundada valgus elektriliseks signaaliks. See on analoogsensor, mis saadab täisarvu väärtuse vahemikus 0 kuni 1,023, näidates suhtelist valguse hulka, mis ei vasta ühelegi standardsele mõõtühikule, nagu näiteks [lux](https://wikipedia.org/wiki/Lux).
+Selle õppetunni andur on **valgusandur** mis kasutab [fotodioodi](https://wikipedia.org/wiki/Photodiode) valguse elektrisignaaliks teisendamiseks. See on analoogandur, mis saadab täisarvuna väärtuse vahemikus 0 kuni 1023, mis näitab valguse suhtelist hulka ega vasta ühelegi standardsele mõõtühikule, näiteks [luksile](https://wikipedia.org/wiki/Lux).
 
-Valgussensor on Wio Terminalisse sisse ehitatud ja nähtav läbi läbipaistva plastakna seadme tagaküljel.
+Valgusandur on Wio Terminalisse sisse ehitatud ja seda on näha seadme tagaküljel oleva läbipaistva plastakna kaudu.
 
-![Valgussensor Wio Terminali tagaküljel](../../../../../translated_images/et/wio-light-sensor.b1f529f3c95f5165.webp)
+![Wio Terminali tagaküljel asuv valgusandur](../../../../../translated_images/et/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## Programmeeri valgussensor
+## Valgusanduri programmeerimine
 
-Seadet saab nüüd programmeerida kasutama sisseehitatud valgussensorit.
+Nüüd saab seadme programmeerida kasutama sisseehitatud valgusandurit.
 
 ### Ülesanne
 
 Programmeerige seade.
 
-1. Ava öölambi projekt VS Code'is, mille lõid selle ülesande eelmises osas.
+1. Ava VS Code'is öövalgusti projekt, mille lõid selle ülesande eelmises osas
 
 1. Lisa järgmine rida `setup` funktsiooni lõppu:
 
@@ -26,11 +26,11 @@ Programmeerige seade.
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-   See rida konfigureerib sensoririistvaraga suhtlemiseks kasutatavad pinnid.
+    See rida seadistab anduri riistvaraga suhtlemiseks kasutatavad viigud.
 
-   `WIO_LIGHT` pin on GPIO pinni number, mis on ühendatud sisseehitatud valgussensoriga. See pin on seadistatud `INPUT`-iks, mis tähendab, et see on ühendatud sensoriga ja andmeid loetakse sellest pinnist.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Kustuta `loop` funktsiooni sisu.
+1. Kustuta funktsiooni sisu `loop` funktsioonist.
 
 1. Lisa järgmine kood nüüd tühja `loop` funktsiooni.
 
@@ -40,17 +40,17 @@ Programmeerige seade.
     Serial.println(light);
     ```
 
-   See kood loeb analoogväärtuse `WIO_LIGHT` pinnist. See loeb väärtuse vahemikus 0-1,023 sisseehitatud valgussensorist. See väärtus saadetakse seejärel jadaporti, et saaksid seda lugeda Serial Monitoris, kui kood töötab. `Serial.print` kirjutab teksti ilma uue reata lõpus, nii et iga rida algab `Light value:` ja lõpeb tegeliku valgusväärtusega.
+    See kood loeb analoogväärtuse viigust `WIO_LIGHT` . Nii loetakse sisseehitatud valgusandurilt väärtus vahemikus 0–1023. Seejärel saadetakse väärtus jadaporti, et saaksid seda koodi käitamise ajal jadamonitoris vaadata. `Serial.print` kirjutab teksti ilma reavahetuseta lõpus, nii et iga rida algab märgiga `Light value:` ja lõpeb tegeliku valgusväärtusega.
 
-1. Lisa `loop` funktsiooni lõppu väike viivitus ühe sekundi (1,000ms) ulatuses, kuna valguse taset ei ole vaja pidevalt kontrollida. Viivitus vähendab seadme energiatarbimist.
+1. Lisa ühe sekundi pikkune viivitus (1000 ms) funktsiooni lõppu `loop` , sest valgustaset pole vaja pidevalt kontrollida. Viivitus vähendab seadme energiatarbimist.
 
     ```cpp
     delay(1000);
     ```
 
-1. Ühenda Wio Terminal uuesti arvutiga ja laadi üles uus kood nagu varem.
+1. Ühenda Wio Terminal uuesti arvutiga ja laadi uus kood üles nagu enne.
 
-1. Ava Serial Monitor. Valgusväärtused kuvatakse terminalis. Kata ja ava Wio Terminali tagaküljel olev valgussensor ning väärtused muutuvad.
+1. Ava jadamonitor. Valgusväärtused kuvatakse terminalis. Kata Wio Terminali tagaküljel olev valgusandur kinni ja eemalda kate – väärtused muutuvad.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Programmeerige seade.
     Light value: 344
     ```
 
-> 💁 Selle koodi leiad [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) kaustast.
+> 💁 Selle koodi leiad kaustast [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) .
 
-😀 Sensori lisamine oma öölambi programmi oli edukas!
+😀 Anduri lisamine öövalgusti programmi õnnestus!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

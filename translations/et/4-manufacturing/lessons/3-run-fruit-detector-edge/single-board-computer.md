@@ -1,28 +1,28 @@
-# Klassifitseeri pilt IoT Edge-põhise pildiklassifikaatoriga - Virtuaalne IoT riistvara ja Raspberry Pi
+# Pildi klassifitseerimine IoT Edge'il põhineva pildiklassifikaatori abil – virtuaalne IoT-riistvara ja Raspberry Pi
 
-Selles õppetunni osas kasutate IoT Edge seadmel töötavat pildiklassifikaatorit.
+Selles õppetunni osas kasutad IoT Edge'i seadmes töötavat pildiklassifikaatorit.
 
-## Kasuta IoT Edge klassifikaatorit
+## IoT Edge'i klassifikaatori kasutamine
 
-IoT seadet saab suunata kasutama IoT Edge pildiklassifikaatorit. Pildiklassifikaatori URL on `http://<IP aadress või nimi>/image`, kus `<IP aadress või nimi>` asendatakse IoT Edge'i käitava arvuti IP-aadressi või hostinimega.
+IoT-seadme saab suunata kasutama IoT Edge'i pildiklassifikaatorit. Pildiklassifikaatori URL on `http://<IP address or name>/image`, asendades `<IP address or name>` selle IoT Edge'i kasutava arvuti IP-aadressi või hostinimega.
 
-Python'i teek Custom Vision töötab ainult pilves hostitud mudelitega, mitte IoT Edge'il hostitud mudelitega. See tähendab, et peate klassifikaatori kutsumiseks kasutama REST API-d.
+Custom Visioni Pythoni teek töötab ainult pilves majutatud mudelitega, mitte IoT Edge'is majutatud mudelitega. Seetõttu tuleb klassifikaatori kutsumiseks kasutada REST API-t.
 
-### Ülesanne - kasuta IoT Edge klassifikaatorit
+### Ülesanne – IoT Edge'i klassifikaatori kasutamine
 
-1. Ava projekt `fruit-quality-detector` VS Code'is, kui see pole juba avatud. Kui kasutate virtuaalset IoT seadet, veenduge, et virtuaalne keskkond on aktiveeritud.
+1. Ava `fruit-quality-detector` projekt VS Code'is, kui see pole juba avatud. Kui kasutad virtuaalset IoT-seadet, veendu, et virtuaalkeskkond oleks aktiveeritud.
 
-1. Ava fail `app.py` ja eemaldage import-lauseid `azure.cognitiveservices.vision.customvision.prediction` ja `msrest.authentication`.
+1. Ava `app.py` fail ja eemalda impordilaused alates `azure.cognitiveservices.vision.customvision.prediction` ja `msrest.authentication`.
 
-1. Lisage faili algusesse järgmine import-lause:
+1. Lisa faili algusse järgmine import:
 
     ```python
     import requests
     ```
 
-1. Kustutage kogu kood pärast seda, kui pilt on salvestatud faili, alates `image_file.write(image.read())` kuni faili lõpuni.
+1. Kustuta kogu kood pärast pildi faili salvestamist, alates `image_file.write(image.read())` kuni faili lõpuni.
 
-1. Lisage faili lõppu järgmine kood:
+1. Lisa faili lõppu järgmine kood:
 
     ```python
     prediction_url = '<URL>'
@@ -37,11 +37,11 @@ Python'i teek Custom Vision töötab ainult pilves hostitud mudelitega, mitte Io
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Asendage `<URL>` oma klassifikaatori URL-iga.
+    Asenda `<URL>` see oma klassifikaatori URL-iga.
 
-    See kood teeb REST POST-päringu klassifikaatorile, saates pildi päringu kehana. Tulemused tagastatakse JSON-vormingus, mis dekodeeritakse tõenäosuste kuvamiseks.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Käivitage oma kood, suunates kaamera mõnele puuviljale, sobivale pildikomplektile või puuviljadele, mis on nähtavad teie veebikaameras, kui kasutate virtuaalset IoT riistvara. Näete väljundit konsoolis:
+1. Käivita kood nii, et kaamera oleks suunatud mõnele puuviljale või sobivale pildikomplektile, või kui kasutad virtuaalset IoT-riistvara, siis et veebikaameras oleks näha puuvili. Väljund kuvatakse konsoolis:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Python'i teek Custom Vision töötab ainult pilves hostitud mudelitega, mitte Io
     unripe: 43.16%
     ```
 
-> 💁 Selle koodi leiate kaustast [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) või [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device).
+> 💁 Selle koodi leiad kaustast [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) või [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) .
 
-😀 Teie puuviljade kvaliteedi klassifikaatori programm oli edukas!
+😀 Sinu puuviljade kvaliteedi klassifitseerimise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
