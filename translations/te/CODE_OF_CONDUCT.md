@@ -1,16 +1,16 @@
-# Microsoft ఓపెన్ సోర్స్ కోడ్ ఆఫ్ కాన్డక్ట్
+# మైక్రోసాఫ్ట్ ఓపెన్ సోర్స్ ప్రవర్తనా నియమావళి
 
-ఈ ప్రాజెక్టు [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/)ని స్వీకరించింది.
+ఈ ప్రాజెక్ట్ స్వీకరించినది [మైక్రోసాఫ్ట్ ఓపెన్ సోర్స్ ప్రవర్తనా నియమావళి](https://opensource.microsoft.com/codeofconduct/).
 
 వనరులు:
 
-- [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/)
-- [Microsoft Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-- ప్రశ్నలు లేదా చింతల కోసం [opencode@microsoft.com](mailto:opencode@microsoft.com)తో సంప్రదించండి
+- [మైక్రోసాఫ్ట్ ఓపెన్ సోర్స్ ప్రవర్తనా నియమావళి](https://opensource.microsoft.com/codeofconduct/)
+- [మైక్రోసాఫ్ట్ ప్రవర్తనా నియమావళి తరచుగా అడిగే ప్రశ్నలు](https://opensource.microsoft.com/codeofconduct/faq/)
+- సంప్రదించండి [opencode@microsoft.com](mailto:opencode@microsoft.com) ను, ఏవైనా ప్రశ్నలు లేదా ఆందోళనలు ఉంటే
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**కార్యాచరణ నిరాకరణ**:  
-ఈ డాక్యుమెంట్‌ను AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించారు. మనం సత్యసంధతకు ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా లోపాలు ఉండొచ్చు. స్థానిక భాషలోని మౌలిక డాక్యుమెంట్‌ను అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికై, వ్యावసాయిక మానవ అనువాదం సిఫార్సు చేయబడింది. ఈ అనువాదం వలన కలిగే ఏవైనా అవగాహన తప్పులు లేదా అపార్థాల కోసం మేము బాధ్యులు కూతలేము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

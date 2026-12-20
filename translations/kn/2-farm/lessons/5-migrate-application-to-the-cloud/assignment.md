@@ -1,32 +1,32 @@
-#manuelige relay niyantrana seerike
+# ಕೈಯಾರೆ ರಿಲೇ ನಿಯಂತ್ರಣವನ್ನು ಸೇರಿಸಿ
 
-## Nirdeshagalu
+## ಸೂಚನೆಗಳು
 
-Serverless koDige bahu vividha samayadallAdare audyogika tAhuvala sUTi mADabahudu, HTTP nivedanagaLoo sahitavAgide. Nimma relay niyantrana mele mAnavige siddha niyantrana seerike mADalu HTTP tAhuvala kaTa bardu, halavu vyakti relay na tAhuvala nirdEsada mUlaka relay na ON athavA OFF mADabahudu.
+HTTP ವಿನಂತಿಗಳು ಸೇರಿದಂತೆ ಹಲವು ವಿಭಿನ್ನ ಸಂಗತಿಗಳಿಂದ ಸರ್ವರ್‌ಲೆಸ್ ಕೋಡ್ ಅನ್ನು ಪ್ರಚೋದಿಸಬಹುದು. ನಿಮ್ಮ ರಿಲೇ ನಿಯಂತ್ರಣಕ್ಕೆ ಕೈಯಾರೆ ನಿಯಂತ್ರಿಸುವ ಆಯ್ಕೆಯನ್ನು ಸೇರಿಸಲು HTTP ಟ್ರಿಗರ್‌ಗಳನ್ನು ಬಳಸಬಹುದು. ಇದರಿಂದ ವೆಬ್ ವಿನಂತಿಯ ಮೂಲಕ ಯಾರಾದರೂ ರಿಲೇಯನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಬಹುದು.
 
-ee Karyakarikege, relay na on mADuvudu mattu off mADuvudu nirdisalu nimma Functions App ge eraDu HTTP tAhuvali seerikey annu seerisuva beku, ee paatha nirdiSha mattu kalitava sahita mADi device ge aadeshagala kaLanisuva vidhanavanunu punarUpayogisi.
+ಈ ಕಾರ್ಯಕ್ಕಾಗಿ, ರಿಲೇಯನ್ನು ಆನ್ ಮತ್ತು ಆಫ್ ಮಾಡಲು ನಿಮ್ಮ Functions App ಗೆ ಎರಡು HTTP ಟ್ರಿಗರ್‌ಗಳನ್ನು ಸೇರಿಸಬೇಕು. ಸಾಧನಕ್ಕೆ ಆಜ್ಞೆಗಳನ್ನು ಕಳುಹಿಸಲು ಈ ಪಾಠದಲ್ಲಿ ಕಲಿತದ್ದನ್ನು ಮರುಬಳಸಿ.
 
-kelavu tipugaLu:
+ಕೆಲವು ಸಲಹೆಗಳು:
 
-* nivu nimma iruva Functions App ge HTTP tAhuvali seerike iMdu ide command nu seerisuva mAdhayamavide:
+* ಕೆಳಗಿನ ಆಜ್ಞೆಯನ್ನು ಬಳಸಿ ನಿಮ್ಮ ಈಗಿರುವ Functions App ಗೆ HTTP ಟ್ರಿಗರ್ ಸೇರಿಸಬಹುದು:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    `<trigger name>` na stala nAku HTTP tAhuvali hesarannu baradu. UdAharanege `relay_on` mattu `relay_off` hOgirtave.
+    ಇದನ್ನು ಬದಲಾಯಿಸಿ `<trigger name>` ನಿಮ್ಮ HTTP ಟ್ರಿಗರ್‌ಗೆ ಬೇಕಾದ ಹೆಸರಿನಿಂದ. ಉದಾಹರಣೆಗೆ, ಹೀಗೆ ಬಳಸಿ `relay_on` ಮತ್ತು `relay_off`
 
-* HTTP tAhuvalige parigraha niyantranavide. niyamagatavAgi function visheSha API key http URL togalike opapadutade. ee Karyakarikeya galu nivu ee badukana vilAku mADabahudu hAgU yAra kUDA eshtuvege nivu hELutitde nu mupayogamADabahudu. adakagi, HTTP tAhuvali gagi `function.json` fAyil nalli `authLevel` sEtTingannu hiMde ide vidha nalli mADabahudu:
+* HTTP ಟ್ರಿಗರ್‌ಗಳಿಗೆ ಪ್ರವೇಶ ನಿಯಂತ್ರಣ ಇರಬಹುದು. ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ, ಅವುಗಳನ್ನು ಚಲಾಯಿಸಲು URL ಜೊತೆಗೆ ಕಾರ್ಯಕ್ಕೆ ನಿರ್ದಿಷ್ಟವಾದ API ಕೀಲಿಯನ್ನು ಕಳುಹಿಸಬೇಕಾಗುತ್ತದೆ. ಈ ಕಾರ್ಯಕ್ಕಾಗಿ, ಯಾರಾದರೂ ಕಾರ್ಯವನ್ನು ಚಲಾಯಿಸಲು ಈ ನಿರ್ಬಂಧವನ್ನು ತೆಗೆದುಹಾಕಬಹುದು. ಇದಕ್ಕಾಗಿ, HTTP ಟ್ರಿಗರ್‌ಗಳಿಗಾಗಿ `authLevel` ಫೈಲ್‌ನಲ್ಲಿರುವ `function.json` ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಕೆಳಗಿನಂತೆ ನವೀಕರಿಸಿ:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 ee parigraha niyantranada visheShadeVVana tilidukollalu [Function access keys documentation](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys) parishiLisu.
+    > ಈ ಪ್ರವೇಶ ನಿಯಂತ್ರಣದ ಕುರಿತು ಇನ್ನಷ್ಟು ಓದಲು ನೀವು [ಕಾರ್ಯ ಪ್ರವೇಶ ಕೀಲಿಗಳ ದಸ್ತಾವೇಜನ್ನು](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP tAhuvali samanya vidhAnadalli GET mattu POST requestgalannu samarthisuvavu. Adarinda nimma web brauzarinda call mADabahudu - web brauzarugaLu GET requestgalannu maduve.
+* HTTP ಟ್ರಿಗರ್‌ಗಳು ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ GET ಮತ್ತು POST ವಿನಂತಿಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತವೆ. ಅಂದರೆ, ನಿಮ್ಮ ವೆಬ್ ಬ್ರೌಸರ್ ಬಳಸಿ ಅವುಗಳನ್ನು ಕರೆಯಬಹುದು — ವೆಬ್ ಬ್ರೌಸರ್‌ಗಳು GET ವಿನಂತಿಗಳನ್ನು ಕಳುಹಿಸುತ್ತವೆ.
 
-    nimma Functions App na sthalIya mADuvAga, tAhuvali URL nu noVDabahudu:
+    ನಿಮ್ಮ Functions App ಅನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಚಲಾಯಿಸಿದಾಗ, ಟ್ರಿಗರ್‌ನ URL ನಿಮಗೆ ಕಾಣಿಸುತ್ತದೆ:
 
     ```output
     Functions:
@@ -38,26 +38,26 @@ kelavu tipugaLu:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    URL nunu nimma brauzaralli hAkisi `return` nu aLisi, athava `Ctrl+click` (`Cmd+click` macOS nalli) terminal window nalli link mendirisi toDiyuvade nimma default brauzar alli mADabahudu. Idu tAhuvali na naDeyisuvudu.
+    URL ಅನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ಗೆ ಅಂಟಿಸಿ ಮತ್ತು ಒತ್ತಿರಿ `return`ಅಥವಾ `Ctrl+click` (`Cmd+click` macOS ನಲ್ಲಿ) VS Code ನ ಟರ್ಮಿನಲ್ ವಿಂಡೋದಲ್ಲಿರುವ ಲಿಂಕ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ ಅದನ್ನು ನಿಮ್ಮ ಪೂರ್ವನಿಯೋಜಿತ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ. ಇದರಿಂದ ಟ್ರಿಗರ್ ಚಲಿಸುತ್ತದೆ.
 
-    > 💁 URL alli `/api` iruvude, HTTP tAhuvali samanya vidhAnadalli `api` subdomain nalli iruttade.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* nimma Functions App na sudha mudidAga, HTTP tAhuvali URL eMdu iruttade:
+* Functions App ಅನ್ನು ನಿಯೋಜಿಸಿದಾಗ, HTTP ಟ್ರಿಗರ್‌ನ URL ಹೀಗಿರುತ್ತದೆ:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    `functions app name` nimma functions app na hesaru, `trigger name` nimma tAhuvali hesaru.
+    ಇಲ್ಲಿ `<functions app name>` ನಿಮ್ಮ Functions App ನ ಹೆಸರು, ಮತ್ತು `<trigger name>` ನಿಮ್ಮ ಟ್ರಿಗರ್‌ನ ಹೆಸರು.
 
-## Rubric
+## ಮೌಲ್ಯಮಾಪನ ಮಾನದಂಡ
 
-| MulyavanishthA | UtkrisTa | YathAvaStateya | SudhAraNeya Aavashyakate |
+| ಮಾನದಂಡಗಳು | ಅತ್ಯುತ್ತಮ | ಸಮರ್ಪಕ | ಸುಧಾರಣೆ ಅಗತ್ಯ |
 | -------- | --------- | -------- | ----------------- |
-| HTTP tAhuvalannu srushtisu | Relay on athava off mADuvAga eraDu tAhuvali srushtisiddu, sariyAda hesarinda | sariyAda hesarinda ondu tAhuvali srushtisiddu | yAva tAhuvali kUDa srushtisalu sAdhyavAgilalvayite |
-| HTTP tAhuvali mUlaka relay niyantrana | eraDu tAhuvali kUDa IoT Hub ge seerisiddu relay na sariyAgi niyantrisuva kshamata | ondu tAhuvali kUDa IoT Hub ge seerisiddu relay na sariyAgi niyantrisuva kshamata | tAhuvali gaLu IoT Hub ge seerisuvalilalvayite |
+| HTTP ಟ್ರಿಗರ್‌ಗಳನ್ನು ರಚಿಸಿ | ರಿಲೇಯನ್ನು ಆನ್ ಮತ್ತು ಆಫ್ ಮಾಡಲು ಸೂಕ್ತ ಹೆಸರುಗಳೊಂದಿಗೆ 2 ಟ್ರಿಗರ್‌ಗಳನ್ನು ರಚಿಸಲಾಗಿದೆ | ಸೂಕ್ತ ಹೆಸರಿನೊಂದಿಗೆ ಒಂದು ಟ್ರಿಗರ್ ರಚಿಸಲಾಗಿದೆ | ಯಾವುದೇ ಟ್ರಿಗರ್‌ಗಳನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ |
+| HTTP ಟ್ರಿಗರ್‌ಗಳಿಂದ ರಿಲೇಯನ್ನು ನಿಯಂತ್ರಿಸಿ | ಎರಡೂ ಟ್ರಿಗರ್‌ಗಳನ್ನು IoT Hub ಗೆ ಸಂಪರ್ಕಿಸಿ, ರಿಲೇಯನ್ನು ಸೂಕ್ತವಾಗಿ ನಿಯಂತ್ರಿಸಲು ಸಾಧ್ಯವಾಯಿತು | ಒಂದು ಟ್ರಿಗರ್ ಅನ್ನು IoT Hub ಗೆ ಸಂಪರ್ಕಿಸಿ, ರಿಲೇಯನ್ನು ಸೂಕ್ತವಾಗಿ ನಿಯಂತ್ರಿಸಲು ಸಾಧ್ಯವಾಯಿತು | ಟ್ರಿಗರ್‌ಗಳನ್ನು IoT Hub ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ವಿಮರ್ಶಾ ಸೂಚನೆ**:  
-ಈ ದಸ್ತಾವೇಜನ್ನು AI ಭಾಷಾಂತರ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಭಾಷಾಂತರಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯ ಕಡೆ ಗಮನಹರಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಭಾಷಾಂತರಗಳಲ್ಲಿ ತಪ್ಪುಗಳು ಅಥವಾ ಅಸತ್ವತೆಯಿರಬಹುದಾಗಿದೆ ಎಂಬುದನ್ನು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ದಸ್ತಾವೇಜಿನ ಸ್ಥಳೀಯ ಭಾಷೆಯ ಪ್ರತಿಯನ್ನು ಅಧಿಕೃತ ಮೂಲವಾಗಿ ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ ನಿಪುಣ ಮಾನವ ಭಾಷಾಂತರಿಯನ್ನು ಸಲಹೆ ಮಾಡಲಾಗಿದೆ. ಈ ಭಾಷಾಂತರದಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ಅವಗಾಹನೆಗಳು ಅಥವಾ ತಾತ್ಪರ್ಯ ತಪ್ಪುಗಳಿಗಾಗಿ ನಾವು ಜವಾಬ್ದಾರಿಯಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

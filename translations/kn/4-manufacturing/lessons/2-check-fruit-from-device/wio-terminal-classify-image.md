@@ -1,20 +1,20 @@
-# ಚಿತ್ರ ವರ್ಗೀಕರಿಸು - Wio ಟರ್ಮಿನಲ್
+# ಚಿತ್ರವನ್ನು ವರ್ಗೀಕರಿಸಿ - Wio Terminal
 
-ಪಾಠದ ಈ ಭಾಗದಲ್ಲಿ, ನೀವು ಕ್ಯಾಮೆರಾದ ಮೂಲಕ ಹಿಡಿದ ಚಿತ್ರವನ್ನು ಕಸ್ಟಮ್ ವಿಷನ್ ಸೇವೆಗೆ ಕಳುಹಿಸಿ ಅದನ್ನು ವರ್ಗೀಕರಿಸುವಿರಿ.
+ಪಾಠದ ಈ ಭಾಗದಲ್ಲಿ, ಕ್ಯಾಮೆರಾದಿಂದ ಸೆರೆಹಿಡಿದ ಚಿತ್ರವನ್ನು ವರ್ಗೀಕರಿಸಲು ನೀವು ಅದನ್ನು Custom Vision ಸೇವೆಗೆ ಕಳುಹಿಸುತ್ತೀರಿ.
 
-## ಚಿತ್ರವನ್ನು ವರ್ಗೀಕರಿಸು
+## ಚಿತ್ರವನ್ನು ವರ್ಗೀಕರಿಸಿ
 
-ಕಸ್ಟಮ್ ವಿಷನ್ ಸೇವೆಯು REST API ಹೊಂದಿದೆ, ನೀವು ಅದನ್ನು Wio ಟರ್ಮಿನಲ್ ಬಳಸಿ ಚಿತ್ರಗಳನ್ನು ವರ್ಗೀಕರಿಸಲು ಕರೆ ಮಾಡಲು ಸಾಧ್ಯ. ಈ REST API HTTPS ಸಂಪರ್ಕಮೂಲಕ ಪ್ರವೇಶಿಸಲಾಗುತ್ತದೆ - ಇದು ಸುರक्षित HTTP ಸಂಪರ್ಕ.
+ಚಿತ್ರಗಳನ್ನು ವರ್ಗೀಕರಿಸಲು Wio Terminal ನಿಂದ ಕರೆ ಮಾಡಬಹುದಾದ REST API ಅನ್ನು Custom Vision ಸೇವೆ ಒದಗಿಸುತ್ತದೆ. ಈ REST API ಅನ್ನು HTTPS ಸಂಪರ್ಕದ ಮೂಲಕ ಪ್ರವೇಶಿಸಲಾಗುತ್ತದೆ - ಇದು ಸುರಕ್ಷಿತ HTTP ಸಂಪರ್ಕವಾಗಿದೆ.
 
-HTTPS ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುವಾಗ, ಕ್ಲೈಂಟ್ ಕೋಡ್ ಪ್ರವೇಶಿಸುತ್ತಿರುವ ಸರ್ವರ್‌ನಿಂದ ಸಾರ್ವಜನಿಕ ಕೀ ಪ್ರಮಾಣಪತ್ರವನ್ನು ವಿನಂತಿಸಬೇಕಾಗಿ ಬರುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಬಳಸಿ ಟ್ರಾಫಿಕ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಬೇಕು. ನಿಮ್ಮ ವೆಬ್ ಬ್ರೌಸರ್ ಇದನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮಾಡುತ್ತದೆ, ಆದರೆ ಮೈಕ್ರ್ವಕಂಟ್ರೋಲ್ಲರ್‌ಗಳು ಅದು ಮಾಡೋದಿಲ್ಲ. ನೀವು ಈ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಕೈಗಾರಿಕವಾಗಿ ವಿನಂತಿಸಿ REST API ಗೆ ಸುರಕ್ಷಿತ ಸಂಪರ್ಕ ನಿರ್ಮಿಸಲು ಅದನ್ನು ಬಳಸಬೇಕಾಗುತ್ತದೆ. ಈ ಪ್ರಮಾಣಪತ್ರಗಳು ಬದಲಾಗಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಒಮ್ಮೆ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಹೊಂದಿದರೆ, ಅದು ನಿಮ್ಮ ಅನ್ವಯಿಕೆಯಲ್ಲಿ ಹಾರ್ಡ್ ಕೋಡ್ ಆಗಿರಬಹುದು.
+HTTPS ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಸಂವಹನ ಮಾಡುವಾಗ, ಕ್ಲೈಂಟ್ ಕೋಡ್ ಪ್ರವೇಶಿಸುತ್ತಿರುವ ಸರ್ವರ್‌ನ ಸಾರ್ವಜನಿಕ ಕೀ ಪ್ರಮಾಣಪತ್ರವನ್ನು ವಿನಂತಿಸಿ, ಕಳುಹಿಸುವ ಡೇಟಾವನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಅದನ್ನು ಬಳಸಬೇಕು. ನಿಮ್ಮ ವೆಬ್ ಬ್ರೌಸರ್ ಇದನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮಾಡುತ್ತದೆ, ಆದರೆ ಮೈಕ್ರೋಕಂಟ್ರೋಲರ್‌ಗಳು ಹಾಗೆ ಮಾಡುವುದಿಲ್ಲ. ನೀವು ಈ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಕೈಯಾರೆ ವಿನಂತಿಸಿ, REST API ಗೆ ಸುರಕ್ಷಿತ ಸಂಪರ್ಕವನ್ನು ರಚಿಸಲು ಅದನ್ನು ಬಳಸಬೇಕಾಗುತ್ತದೆ. ಈ ಪ್ರಮಾಣಪತ್ರಗಳು ಬದಲಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಒಮ್ಮೆ ಪ್ರಮಾಣಪತ್ರ ಪಡೆದ ನಂತರ ಅದನ್ನು ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಹಾರ್ಡ್‌ಕೋಡ್ ಮಾಡಬಹುದು.
 
-ಈ ಪ್ರಮಾಣಿ ಪತ್ರಗಳಲ್ಲಿ ಸಾರ್ವಜನಿಕ ಕೀಲಿಗಳು ಇರುತ್ತವೆ ಮತ್ತು ಅವುಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಇರಿಸಬೇಕಾಗಿಲ್ಲ. ನೀವು ಅವರನ್ನು ನಿಮ್ಮ ಮೂಲ ಕೋಡ್‌ನಲ್ಲಿ ಬಳಸಬಹುದು ಮತ್ತು GitHub ಮುಂತಾದ ಸಾರ್ವಜನಿಕ ಸ್ಥಳಗಳಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಬಹುದು.
+ಈ ಪ್ರಮಾಣಪತ್ರಗಳಲ್ಲಿ ಸಾರ್ವಜನಿಕ ಕೀಗಳಿರುತ್ತವೆ ಮತ್ತು ಅವುಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಇಡಬೇಕಾಗಿಲ್ಲ. ಅವುಗಳನ್ನು ನಿಮ್ಮ ಮೂಲ ಕೋಡ್‌ನಲ್ಲಿ ಬಳಸಬಹುದು ಮತ್ತು GitHub ನಂತಹ ಸ್ಥಳಗಳಲ್ಲಿ ಸಾರ್ವಜನಿಕವಾಗಿ ಹಂಚಿಕೊಳ್ಳಬಹುದು.
 
-### ಕಾರ್ಯ - SSL ಕ್ಲೈಂಟ್ ಸೆಟ್‌ಅಪ್‌ಮಾಡಿ
+### ಕಾರ್ಯ - SSL ಕ್ಲೈಂಟ್ ಅನ್ನು ಹೊಂದಿಸಿ
 
-1. `fruit-quality-detector` ಅಪ್ಲಿಕೇಶನ್ ಪ್ರಾಜೆಕ್ಟ್ ತೆರೆ, ಅದು ಈಗಾಗಲೇ ತೆರೆಯದಿದ್ದರೆ.
+1. ಈ `fruit-quality-detector` ಪ್ರಾಜೆಕ್ಟ್ ಈಗಾಗಲೇ ತೆರೆಯದಿದ್ದರೆ ತೆರೆಯಿರಿ.
 
-1. `config.h` ಹೆಡರ್ ಫೈಲ್ ತೆರೆಯಿರಿ, ಮತ್ತು ಕೆಳಕಂಡವುಗಳನ್ನು ಸೇರಿಸಿ:
+1. ಈ `config.h` ಹೆಡರ್ ಫೈಲ್ ತೆರೆಯಿರಿ ಮತ್ತು ಕೆಳಗಿನುದನ್ನು ಸೇರಿಸಿ:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ HTTPS ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಕಾರ�
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    ಇದು *Microsoft Azure DigiCert Global Root G2 ಪ್ರಮಾಣಪತ್ರ* - ಇದು ಆಜುರ್ ಸೇವೆಗಳ ಮೂಲಕ ಪ್ರಪಂಚದಾದ್ಯಾಂತ ಬಳಸಲಾಗುವ ಪ್ರಮಾಣಪತ್ರಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ.
+    ಇದು *Microsoft Azure DigiCert Global Root G2 ಪ್ರಮಾಣಪತ್ರ* - ಜಾಗತಿಕವಾಗಿ ಅನೇಕ Azure ಸೇವೆಗಳು ಬಳಸುವ ಪ್ರಮಾಣಪತ್ರಗಳಲ್ಲಿ ಇದೂ ಒಂದು.
 
-    > 💁 ಇದು ಬಳಸಬೇಕಾದ ಪ್ರಮಾಣಪತ್ರ ಇದಾಗಿದೆ ಎಂದು ನೋಡಲು, macOS ಅಥವಾ Linux ನಲ್ಲಿ ಕೆಳಗಿನ ಆಜ್ಞೆಯನ್ನು ಚಲಾಯಿಸಿ. ನೀವು Windows ಬಳಸಿ ಇದ್ದರೆ, ನೀವು ಈ ಆಜ್ಞೆಯನ್ನು [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) ಬಳಸಿ ಮುಂದುವರಿಸಬಹುದು:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > ಔಟ್‌ಪುಟ್ DigiCert Global Root G2 ಪ್ರಮಾಣಪತ್ರವನ್ನು ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ.
+    > ಔಟ್‌ಪುಟ್‌ನಲ್ಲಿ DigiCert Global Root G2 ಪ್ರಮಾಣಪತ್ರವನ್ನು ಪಟ್ಟಿ ಮಾಡಲಾಗುತ್ತದೆ.
 
-1. `main.cpp` ತೆರೆಯಿರಿ ಮತ್ತು ಕೆಳಗಿನ ಇನ್ಕ್ಲೂಡ್ ನಿರ್ದೇಶನವನ್ನು ಸೇರಿಸಿ:
+1. ತೆರೆಯಿರಿ `main.cpp` ಮತ್ತು ಕೆಳಗಿನ include ನಿರ್ದೇಶನವನ್ನು ಸೇರಿಸಿ:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. ಇನ್ಕ್ಲೂಡ್ ನಿರ್ದೇಶನಗಳ ಕೆಳಗೆ, `WifiClientSecure` ನ ಒಂದು ಉದಾಹರಣೆಯನ್ನು ಘೋಷಿಸಿ:
+1. include ನಿರ್ದೇಶನಗಳ ಕೆಳಗೆ, ಇದರ ಒಂದು ಇನ್‌ಸ್ಟನ್ಸ್ ಅನ್ನು ಘೋಷಿಸಿ `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    ಈ ವರ್ಗವು HTTPS ಮೂಲಕ ವೆಬ್ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಸಂವಹನ ನಡೆಸಲು ಸಂರಚಿಸಲಾಗಿದೆ.
+    ಈ ವರ್ಗದಲ್ಲಿ HTTPS ಮೂಲಕ ವೆಬ್ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಸಂವಹನ ನಡೆಸುವ ಕೋಡ್ ಇದೆ.
 
-1. `connectWiFi` ವಿಧಾನದಲ್ಲಿ, WiFiClientSecure ಅನ್ನು DigiCert Global Root G2 ಪ್ರಮಾಣಪತ್ರವನ್ನು ಬಳಸಲು ಸೆಟ್ ಮಾಡಿ:
+1. ಇದರ `connectWiFi` ವಿಧಾನದಲ್ಲಿ, DigiCert Global Root G2 ಪ್ರಮಾಣಪತ್ರವನ್ನು ಬಳಸುವಂತೆ WiFiClientSecure ಅನ್ನು ಹೊಂದಿಸಿ:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### ಕಾರ್ಯ - ಚಿತ್ರವನ್ನು ವರ್ಗೀಕರಿಸು
+### ಕಾರ್ಯ - ಚಿತ್ರವನ್ನು ವರ್ಗೀಕರಿಸಿ
 
-1. `platformio.ini` ಫೈಲ್‌ನ `lib_deps` ಪಟ್ಟಿಗೆ ಕೆಳಗಿನ ಸಾಲನ್ನು ಸೇರಿಸಿ:
+1. ಇದರ ಪಟ್ಟಿಗೆ ಹೆಚ್ಚುವರಿ ಸಾಲಾಗಿ ಕೆಳಗಿನುದನ್ನು ಸೇರಿಸಿ `lib_deps` ಇದರಲ್ಲಿರುವ `platformio.ini` ಫೈಲ್‌ಗೆ:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    ಇದು [ArduinoJson](https://arduinojson.org) ಅನ್ನು ಆಮದು ಮಾಡುತ್ತದೆ, ಒಂದು ಅರುಡಿನೋ JSON ಗ್ರಂಥಾಲಯ ಮತ್ತು REST API ನಿಂದ JSON ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಡಿಕೋಡ್ ಮಾಡಲು ಬಳಸಲಾಗುವುದು.
+    ಇದು ಆಮದು ಮಾಡಿಕೊಳ್ಳುತ್ತದೆ [ArduinoJson](https://arduinojson.org), ಇದು Arduino JSON ಲೈಬ್ರರಿಯಾಗಿದ್ದು, REST API ನಿಂದ ಬಂದ JSON ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಡಿಕೋಡ್ ಮಾಡಲು ಬಳಸಲಾಗುತ್ತದೆ.
 
-1. `config.h` ನಲ್ಲಿ, ಕಸ್ಟಮ್ ವಿಷನ್ ಸೇವೆಯಿಂದ ಪೂರ್ವಾನುಮಾನದ URL ಮತ್ತು ಕೀವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಸ್ಥಿರಾಂಕಗಳಾಗಿ ಸೇರಿಸಿ:
+1. ಇಲ್ಲಿ `config.h`Custom Vision ಸೇವೆಯಿಂದ ಭವಿಷ್ಯವಾಣಿ URL ಮತ್ತು ಕೀಗಾಗಿ ಸ್ಥಿರಾಂಕಗಳನ್ನು ಸೇರಿಸಿ:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` ಅನ್ನು ಕಸ್ಟಮ್ ವಿಷನ್‌ನ ಪೂರ್ವಾನುಮಾನದ URL ನಿಂದ ಬದಲಿಸಿ. `<PREDICTION_KEY>` ಅನ್ನು ಪೂರ್ವಾನುಮಾನದ ಕೀಲಿಯನ್ನು ಬದಲಿಸಿ.
+    ಇದನ್ನು ಬದಲಾಯಿಸಿ `<PREDICTION_URL>` Custom Vision ನಿಂದ ಪಡೆದ ಭವಿಷ್ಯವಾಣಿ URL ನೊಂದಿಗೆ. ಇದನ್ನು ಬದಲಾಯಿಸಿ `<PREDICTION_KEY>` ಭವಿಷ್ಯವಾಣಿ ಕೀಯೊಂದಿಗೆ.
 
-1. `main.cpp` ನಲ್ಲಿ, ArduinoJson ಗ್ರಂಥಾಲಯದ ಇನ್ಕ್ಲೂಡ್ ನಿರ್ದೇಶನವನ್ನು ಸೇರಿಸಿ:
+1. ಇಲ್ಲಿ `main.cpp`ArduinoJson ಲೈಬ್ರರಿಗಾಗಿ include ನಿರ್ದೇಶನವನ್ನು ಸೇರಿಸಿ:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `buttonPressed` ಫังก್ಷನ್ ಗೆ ಮೇಲ್ಪಟ್ಟಿದ್ದು, `main.cpp` ಗೆ ಕೆಳಗಿನ ಫังก್ಷನ್ ಅನ್ನು ಸೇರಿಸಿ.
+1. ಕೆಳಗಿನ ಕಾರ್ಯವನ್ನು ಇದಕ್ಕೆ ಸೇರಿಸಿ `main.cpp`, ಇದರ ಮೇಲ್ಭಾಗದಲ್ಲಿ `buttonPressed` ಕಾರ್ಯ.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPS ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಕಾರ�
     }
     ```
 
-    ಈ ಕೋಡ್ ಆರಂಭದಲ್ಲಿ `HTTPClient` ಘೋಷಿಸುತ್ತದೆ - REST API ಗಳೊಂದಿಗೆ ಸಂವಹನ ಮಾಡುವ ವಿಧಾನಗಳನ್ನು ಹೊಂದಿರುವ ವರ್ಗ. ನಂತರ `WiFiClientSecure` ಉದಾಹರಣೆಯನ್ನು ಬಳಸಿ ಆಜುರ್ ಸಾರ್ವಜನಿಕ ಕೀಲಿಯಿಂದ ಸೆಟ್ ಮಾಡಲಾದ ಪೂರ್ವಾನುಮಾನದ URL ಗೆ ಸಂಪರ್ಕ ಹೊಂದುತ್ತದೆ.
+    ಈ ಕೋಡ್ ಮೊದಲು ಒಂದು `HTTPClient` ಅನ್ನು ಘೋಷಿಸುತ್ತದೆ - ಇದು REST API ಗಳೊಂದಿಗೆ ಸಂವಹನ ನಡೆಸಲು ವಿಧಾನಗಳನ್ನು ಹೊಂದಿರುವ ವರ್ಗವಾಗಿದೆ. ನಂತರ Azure ಸಾರ್ವಜನಿಕ ಕೀಲಿಯೊಂದಿಗೆ ಹೊಂದಿಸಲಾದ `WiFiClientSecure` ಇನ್‌ಸ್ಟನ್ಸ್ ಬಳಸಿ ಕ್ಲೈಂಟ್ ಅನ್ನು ಭವಿಷ್ಯವಾಣಿ URL ಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ.
 
-    ಸಂಪರ್ಕಗೊಂಡ ಮೇಲೂ, ವಿಷಯದ ಶುಲ್ಕವನ್ನು ಸೂಚಿಸುವವನ್ನು ಒಳಗೊಂಡಂತೆ REST API ಗೆ ಮಾಡುವ ದಾವೆಯ ಕುರಿತು ಮಾಹಿತಿಯನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ. `Content-Type` ಹೆಡರ್ ಕಚ್ಚಾ ಬೈನರಿ ಡೇಟಾ ಕಳುಹಿಸಲು ಸೂಚಿಸುತ್ತದೆ, ಮತ್ತು `Prediction-Key` ಹೆಡರ್ ಕಸ್ಟಮ್ ವಿಷನ್ ಪೂರ್ವಾನುಮಾನದ ಕೀಲಿಯನ್ನು ಪಾಸ್ ಮಾಡುತ್ತದೆ.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    ನಂತರ, HTTP ಕ್ಲೈಂಟ್ ಗೆ ಬಿಟ್ ಅರೆ ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡುವ POST ವಿನಂತಿ ಇಡಲಾಗುತ್ತದೆ. ಇದು ಈ ಫังก್ಷನ್ ಕರೆ ಮಾಡಿದಾಗ ಕ್ಯಾಮೆರಾ ಹಿಡಿದ JPEG ಚಿತ್ರವನ್ನು ಒಳKubmetsAG0D.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST ವಿನಂತಿಗಳು ಡೇಟಾ ಕಳುಹಿಸುವುದಕ್ಕೆ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯುವುದಕ್ಕೆ ಉದ್ದೇಶಿತ. GET ವಿನಂತಿಗಳು ಡೇಟಾ ತರಲು ಬಳಸಲಾಗುತ್ತವೆ. ನಿಮ್ಮ ವೆಬ್ ಬ್ರೌಸರ್ ವೆಬ್ ಪುಟಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು GET ವಿನಂತಿಗಳನ್ನು ಬಳಸುತ್ತದೆ.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST ವಿನಂತಿ ಪ್ರತಿಕ್ರಿಯೆ ಸ್ಥಿತಿ ಕೋಡ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಇವು ಚೆನ್ನಾಗಿ ವ್ಯಾಖ್ಯಾನಿಸಲ್ಪಟ್ಟ ಮೌಲ್ಯಗಳು, 200 ಅಂದರೆ **OK** - POST ವಿನಂತಿ ಯಶಸ್ವಿಯಾದದ್ದು.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Wikipedia ನ [List of HTTP status codes](https://wikipedia.org/wiki/List_of_HTTP_status_codes) ಪುಟದಲ್ಲಿ ಎಲ್ಲಾ ಪ್ರತಿಕ್ರಿಯೆ ಸ್ಥಿತಿ ಕೋಡ್ ನೋಡಬಹುದು.
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    200 ಮರಳಿದರೆ, ಫಲಿತಾಂಶ HTTP ಕ್ಲೈಂಟ್ ನಿಂದ ಓದಲಾಗುತ್ತದೆ. ಇದು REST API ನಿಂದ ಬಂದ ಪಠ್ಯ ಪ್ರತಿಕ್ರಿಯೆ, ಪೂರ್ವಾನುಮಾನದ ಫಲಿತಾಂಶವನ್ನು JSON ದಾಖಲೆ ರೂಪದಲ್ಲಿ ಒಳಗೊಂಡಿದೆ. JSON ಕೆಳಕಂಡ ಹೀಗೆ ಲಭ್ಯವಿದೆ:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPS ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಕಾರ�
     }
     ```
 
-    ಇಲ್ಲಿ ಪ್ರಮುಖ ಭಾಗ `predictions` ಆರೆ ಇದೆ. ಇದು ಪೂರ್ವಾನುಮಾನದ ಫಲಿತಾಂಶಗಳನ್ನು ಹೊಂದಿದೆ, ಪ್ರತಿಯೊಂದು ಟ್ಯಾಗ್‌ಗೆ ಟ್ಯಾಗ್ ಹೆಸರು ಮತ್ತು ಸಮಭಾವನೆಯೊಂದಿಗೆ ಒಂದು ಎಂಟ್ರಿ ಇದೆ. ಮರಳಿದ ಸಮಭಾವನೆಗಳು ತೇಲುವ ಬಿಂದು ನಂಬಿಕೆಗಳಾಗಿದ್ದು 0-1 ರ ಮಧ್ಯೆ ಇರುತ್ತವೆ, 0 ಅಂದರೆ ಟ್ಯಾಗ್‌ಗೆ ಹೊಂದಿಕೊಳ್ಳಲು 0% ಅವಕಾಶ, ಮತ್ತು 1 ಅಂದರೆ 100% ಅವಕಾಶ.
+    ಇಲ್ಲಿನ ಮುಖ್ಯ ಭಾಗವೆಂದರೆ `predictions` ಅರೇ. ಇದರಲ್ಲಿ ಭವಿಷ್ಯವಾಣಿಗಳಿದ್ದು, ಪ್ರತಿ ಟ್ಯಾಗ್‌ಗೆ ಅದರ ಹೆಸರು ಮತ್ತು ಸಂಭವನೀಯತೆಯನ್ನು ಹೊಂದಿರುವ ಒಂದು ಎಂಟ್ರಿ ಇರುತ್ತದೆ. ಹಿಂತಿರುಗಿಸಲಾದ ಸಂಭವನೀಯತೆಗಳು 0-1 ನಡುವಿನ ಫ್ಲೋಟಿಂಗ್-ಪಾಯಿಂಟ್ ಸಂಖ್ಯೆಗಳಾಗಿವೆ; 0 ಎಂದರೆ ಟ್ಯಾಗ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಸಾಧ್ಯತೆ 0%, ಮತ್ತು 1 ಎಂದರೆ 100%.
 
-    > 💁 ಚಿತ್ರ ವರ್ಗೀಕರಣಕಾರರು ಬಳಕೆಯಾದ ಪ್ರತಿಯೊಂದು ಟ್ಯಾಗ್ಗೆ ಶೇಕಡಾವಾರಿಯ ಫಲಿತಾಂಶ ನೀಡುತ್ತಾರೆ. ಪ್ರತಿಯೊಂದು ಟ್ಯಾಗ್‌ಗೆ ಚಿತ್ರ ಹೊಂದಿಕೊಳ್ಳುವ ಸಾಧ್ಯತೆ ಇರುತ್ತದೆ.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    ಈ JSONತ್ಯಾಜ್ಯವಾಗುತ್ತದೆ, ಹಾಗೂ ಪ್ರತಿಯೊಂದು ಟ್ಯಾಗಿನ ಸಮಭಾವನೆಗಳನ್ನು ಸೀರಿಯಲ್ ಮಾನಿಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` ಫังก್ಷನ್‌ನಲ್ಲಿ, SD ಕಾರ್ಡ್‌ಗೆ ಸಂಗ್ರಹಿಸುವ ಕೋಡ್ ಅನ್ನು `classifyImage` ಕರೆದಿಂದ ಬದಲಾಯಿಸಬಹುದು ಅಥವಾ ಚಿತ್ರ ಬರೆಯಲಾದ ಬಳಿಕ, ಆದ್ರೆ ಬ್ಯುಫರ್ ಅಳಿಸುವ ಮೊದಲು ಅದನ್ನು ಸೇರಿಸಬಹುದು:
+1. ಇದರಲ್ಲಿನ `buttonPressed` ಕಾರ್ಯದಲ್ಲಿ, SD ಕಾರ್ಡ್‌ಗೆ ಉಳಿಸುವ ಕೋಡ್ ಅನ್ನು ಇದಕ್ಕೆ ಕರೆ ಮಾಡುವಂತೆ ಬದಲಾಯಿಸಿ `classifyImage`, ಅಥವಾ ಚಿತ್ರವನ್ನು ಬರೆದ ನಂತರ ಇದನ್ನು ಸೇರಿಸಿ, ಆದರೆ **ಇದಕ್ಕೂ ಮೊದಲು** ಬಫರ್ ಅಳಿಸಲಾಗುತ್ತದೆ:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 SD ಕಾರ್ಡ್‌ಗೆ ಸಂಗ್ರಹಿಸುವ ಕೋಡ್ ಅನ್ನು ಬದಲಿಸಿದರೆ, ನೀವು `setupSDCard` ಮತ್ತು `saveToSDCard` ಫังก್ಷನ್ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಕೋಡ್ ಕ್ಲೀನ್ ಮಾಡಬಹುದು.
+    > SD ಕಾರ್ಡ್‌ಗೆ ಉಳಿಸುವ ಕೋಡ್ ಅನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನಿಮ್ಮ ಕೋಡ್‌ನಿಂದ ಇವುಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಸರಳಗೊಳಿಸಬಹುದು `setupSDCard` ಮತ್ತು `saveToSDCard` ಕಾರ್ಯಗಳು.
 
-1. ನಿಮ್ಮ ಕೋಡ್ ಅಪ්ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಚಾಲನೆ ಮಾಡಿ. ಕ್ಯಾಮೆರಾವನ್ನು ಕೆಲವು ಹಣ್ಣಿನತ್ತ ಕೇಂದ್ರೀಕರಿಸಿ C ಬಟನ್ ಒತ್ತಿ. ನೀವು ಅನ್ಯದಲ್ಲಿ ಸರಿಯಾದ ಔಟ್‌ಪುಟ್ ನೋಡಬಹುದು:
+1. ನಿಮ್ಮ ಕೋಡ್ ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ರನ್ ಮಾಡಿ. ಕ್ಯಾಮೆರಾವನ್ನು ಕೆಲವು ಹಣ್ಣುಗಳತ್ತ ತೋರಿಸಿ C ಬಟನ್ ಒತ್ತಿರಿ. ಸರಣಿ ಮಾನಿಟರ್‌ನಲ್ಲಿ ಔಟ್‌ಪುಟ್ ಕಾಣಿಸುತ್ತದೆ:
 
     ```output
     Connecting to WiFi..
@@ -206,17 +206,17 @@ HTTPS ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳೊಂದಿಗೆ ಕಾರ�
     unripe: 43.16%
     ```
 
-    ತೆಗೆದುಕೊಂಡ ಚಿತ್ರವನ್ನು ಮತ್ತು ಈ ಮೌಲ್ಯಗಳನ್ನು ಕಸ್ಟಮ್ ವಿಷನ್‌ನ **Predictions** ಟ್ಯಾಬ್‌ನಲ್ಲಿ ನೋಡಬಹುದು.
+    ಸೆರೆಹಿಡಿದ ಚಿತ್ರವನ್ನು ಮತ್ತು ಈ ಮೌಲ್ಯಗಳನ್ನು Custom Vision ನ **Predictions** ಟ್ಯಾಬ್‌ನಲ್ಲಿ ನೋಡಬಹುದು.
 
-    ![ಕಸ್ಟಮ್ ವಿಷನ್‌ನಲ್ಲಿ ಬ Nonetheless ಬಾಳೆಗೆ 56.8% ಮತ್ತು ಬಾಳೆಪುಷ್ಪ ತಳಿ 43.1% ಎಂದು ಭವಿಷ್ಯದ ಸೂಚನೆ](../../../../../translated_images/kn/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/kn/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 ಈ ಕೋಡ್ ಅನ್ನು [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಕಾಣಬಹುದು.
+> ಈ ಕೋಡ್ ಅನ್ನು ನೀವು [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಕಾಣಬಹುದು.
 
-😀 ನಿಮ್ಮ ಹಣ್ಣಿನ ಗುಣಮಟ್ಟ ವರ್ಗೀಕರಣಗಾರ ಕಾರ್ಯಕ್ರಮ ಯಶಸ್ವಿಯಾದದ್ದು!
+😀 ನಿಮ್ಮ ಹಣ್ಣಿನ ಗುಣಮಟ್ಟ ವರ್ಗೀಕರಣ ಪ್ರೋಗ್ರಾಂ ಯಶಸ್ವಿಯಾಗಿದೆ!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ನಿರಾಕರಣೆ**:  
-ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು AI ಭಾಷಾಂತರ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಭಾಷಾಂತರಿಸಲಾಗಿದೆ. ನಾವು ಶುದ್ಧತೆಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಭಾಷಾಂತರಗಳಲ್ಲಿ ತಪ್ಪುಗಳು ಅಥವಾ ಅಸಮಾರಂಭತೆಗಳು ಇರುವ ಸಾಧ್ಯತೆ ಇದೆ ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿ ಇರುವ ಮೂಲ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ಅಧಿಕೃತ מקורವಾಗಿ ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವপূর্ণ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಭಾಷಾಂತರವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಭಾಷಾಂತರವನ್ನು ಬಳಸಿಕೊಳ್ಳುವಾಗ ಉಂಟಾಗಬಂದಿರುವ ಯಾವುದಾದರೂ ತಪ್ಪು ಅರ್ಥಗಳಿಗಾಗಿ ನಾವು ಹೊಣೆಗಾರರಾಗಿರುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
